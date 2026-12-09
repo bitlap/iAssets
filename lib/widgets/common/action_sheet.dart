@@ -39,8 +39,15 @@ class AppActionSheet extends StatelessWidget {
     child: ConstrainedBox(
       constraints: appSheetConstraints(context),
       child: Material(
-        color: AppColors.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        color: AppColors.surfaceOverlay,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          side: BorderSide(
+            color: AppColors.isDark
+                ? AppColors.overlayBorder
+                : Colors.transparent,
+          ),
+        ),
         clipBehavior: Clip.antiAlias,
         child: SafeArea(
           top: false,

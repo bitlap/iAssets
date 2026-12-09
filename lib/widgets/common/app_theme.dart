@@ -64,8 +64,28 @@ class AppTheme {
         foregroundColor: textPrimary,
         surfaceTintColor: Colors.transparent,
       ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: isDark ? AppColors.darkMenu : surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+            color: isDark ? AppColors.darkPanelBorder : const Color(0xFFD1D1D6),
+          ),
+        ),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: isDark ? AppColors.darkPanel : surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: isDark ? AppColors.darkPanelBorder : const Color(0xFFD1D1D6),
+          ),
+        ),
+      ),
       dialogTheme: DialogThemeData(
-        backgroundColor: surfaceElevated,
+        backgroundColor: isDark ? AppColors.darkPanel : surfaceElevated,
         surfaceTintColor: Colors.transparent,
       ),
       // 底部弹窗使用当前窗口的可用宽度，包括 iPad 横屏和分屏。

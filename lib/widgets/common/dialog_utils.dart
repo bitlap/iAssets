@@ -3,8 +3,8 @@ import '../../config/app_config.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 
-Color get _bg => AppColors.surface;
-Color get _borderColor => AppColors.border;
+Color get _bg => AppColors.surfaceOverlay;
+Color get _borderColor => AppColors.overlayBorder;
 
 BorderRadius _radius20 = BorderRadius.circular(20);
 BorderRadius _radius12 = BorderRadius.circular(12);
@@ -281,7 +281,7 @@ Future<DateTime?> showDatePickerDialog(
           colorScheme: Theme.of(context).colorScheme.copyWith(
             primary: AppColors.primaryButton,
             onPrimary: AppColors.onAccent,
-            surface: AppColors.surface,
+            surface: AppColors.surfaceOverlay,
             onSurface: AppColors.textPrimary,
           ),
         ),

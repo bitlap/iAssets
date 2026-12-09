@@ -12,10 +12,8 @@ class CryptoStyle {
       AppColors.isDark ? const Color(0xFF54DCC5) : const Color(0xFF087F72);
   static Color get caution =>
       AppColors.isDark ? AppColors.warning : const Color(0xFF8A5700);
-  static Color get panelBorder =>
-      AppColors.isDark ? const Color(0xFF2A2D39) : AppColors.border;
-  static Color get panel =>
-      AppColors.isDark ? const Color(0xFF15171F) : AppColors.surface;
+  static Color get panelBorder => AppColors.overlayBorder;
+  static Color get panel => AppColors.surfaceOverlay;
   static Color tint(Color color) =>
       color.withValues(alpha: AppColors.isDark ? .13 : .07);
   static Color border(Color color) =>

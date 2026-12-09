@@ -1,3 +1,5 @@
+import '../stock/stock_logo.dart';
+import 'record_card_sizing.dart';
 import '../stock/trade_entry_sheet.dart';
 import 'package:flutter/material.dart';
 import '../common/sensitive_text.dart';
@@ -13,6 +15,7 @@ import '../common/confirm_delete_dialog.dart';
 /// 派息记录标签页
 class DividendRecordsTab extends StatefulWidget {
   final StockModel stock;
+  final List<OperationRecord> operationRecords;
   final List<DividendRecord> dividendRecords;
   final void Function(String symbol, int index)? onDeleteRecord;
   final void Function(String symbol, int index, DividendRecord updated)?
@@ -21,6 +24,7 @@ class DividendRecordsTab extends StatefulWidget {
   const DividendRecordsTab({
     super.key,
     required this.stock,
+    this.operationRecords = const [],
     this.dividendRecords = const [],
     this.onDeleteRecord,
     this.onEditRecord,
@@ -61,78 +65,91 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
       );
     }
 
-    return ListView.builder(
-      shrinkWrap: true,
-      primary: false,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      itemCount: allRecords.length,
-      itemBuilder: (context, index) {
-        final record = allRecords[index];
-        return Dismissible(
-          key: ValueKey(
-            'div_${index}_${record.operationTime.millisecondsSinceEpoch}',
-          ),
-          direction: DismissDirection.endToStart,
-          background: Container(
-            margin: const EdgeInsets.only(bottom: 8),
-            decoration: BoxDecoration(
-              color: Colors.red.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.red.withValues(alpha: 0.4)),
-            ),
-            alignment: AlignmentDirectional.centerEnd,
-            padding: const EdgeInsetsDirectional.only(end: 16),
-            child: Icon(Icons.delete, color: AppColors.redAccent, size: 20),
-          ),
-          confirmDismiss: (_) => ConfirmDeleteDialog.show(
-            context,
-            title: AppConfig.btnConfirm,
-            content: StockConfig.recordsDeleteDivConfirm,
-          ),
-          onDismissed: (_) {
-            final originalIndex = widget.dividendRecords.indexOf(record);
-            setState(() => allRecords.removeAt(index));
-            widget.onDeleteRecord?.call(
-              widget.stock.symbol,
-              originalIndex < 0 ? index : originalIndex,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cardHeight = RecordCardSizing.height(
+          context,
+          constraints.maxWidth,
+          widget.stock,
+          widget.operationRecords,
+          allRecords,
+        );
+        return ListView.builder(
+          shrinkWrap: true,
+          primary: false,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          itemCount: allRecords.length,
+          itemBuilder: (context, index) {
+            final record = allRecords[index];
+            return Dismissible(
+              key: ValueKey(
+                'div_${index}_${record.operationTime.millisecondsSinceEpoch}',
+              ),
+              direction: DismissDirection.endToStart,
+              background: Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                decoration: BoxDecoration(
+                  color: Colors.red.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.red.withValues(alpha: 0.4)),
+                ),
+                alignment: AlignmentDirectional.centerEnd,
+                padding: const EdgeInsetsDirectional.only(end: 16),
+                child: Icon(Icons.delete, color: AppColors.redAccent, size: 20),
+              ),
+              confirmDismiss: (_) => ConfirmDeleteDialog.show(
+                context,
+                title: AppConfig.btnConfirm,
+                content: StockConfig.recordsDeleteDivConfirm,
+              ),
+              onDismissed: (_) {
+                final originalIndex = widget.dividendRecords.indexOf(record);
+                setState(() => allRecords.removeAt(index));
+                widget.onDeleteRecord?.call(
+                  widget.stock.symbol,
+                  originalIndex < 0 ? index : originalIndex,
+                );
+              },
+              child: InkWell(
+                onTap: () => _showEditDividendDialog(context, index, record),
+                child: Container(
+                  height: cardHeight,
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: AppColors.border, width: 0.5),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      _icon(),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _headerRow(record),
+                            const SizedBox(height: 4),
+                            _detailRow(record),
+                            const SizedBox(height: 2),
+                            Text(
+                              DateFormat(
+                                StockConfig.recordsDateTimePattern,
+                              ).format(record.operationTime),
+                              style: TextStyles.caption,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             );
           },
-          child: InkWell(
-            onTap: () => _showEditDividendDialog(context, index, record),
-            child: Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.border, width: 0.5),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  _icon(),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _headerRow(record),
-                        const SizedBox(height: 4),
-                        _detailRow(record),
-                        const SizedBox(height: 2),
-                        Text(
-                          DateFormat(
-                            StockConfig.recordsDateTimePattern,
-                          ).format(record.operationTime),
-                          style: TextStyles.caption,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
         );
       },
     );
@@ -146,7 +163,10 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
         color: Colors.amber.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Icon(Icons.monetization_on, color: AppColors.amber, size: 16),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: StockLogo(stock: widget.stock),
+      ),
     );
   }
 

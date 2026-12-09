@@ -1,5 +1,5 @@
-• Harap periksa: Aksi dan catatan saham, pencadangan, ekspor, serta formulir aset menggunakan panel bawah yang menyesuaikan tinggi dengan isi dan dapat digulir bila diperlukan.
-• Harap periksa: Editor transaksi, dividen, dan aset menampilkan perbandingan langsung hanya untuk kolom yang berubah. Mengembalikan nilai awal menyembunyikan perbandingan.
+• Kategori aset memakai judul ringkas: ikon, nama dan jumlah dalam tanda kurung di kiri, total di kanan. Jarak di atas kategori pertama diperkecil; tekan lama untuk mengurutkan tetap tersedia.
+• Menyamakan tata letak pengeditan transaksi dan dividen dengan logo saham serta kartu yang sama tinggi, sambil mempertahankan pembungkusan teks pada layar kecil dan font besar.
 
 Riwayat dimulai sejak pembaruan ini tanpa menyusun ulang masa lalu. Catat hasil penjualan sebagai kas secara terpisah. Tinjauan penutur asli, sinkronisasi iCloud nyata antarperangkat dan alur pada perangkat fisik belum diverifikasi. Sandbox TestFlight tidak dapat memverifikasi kelayakan pengguna lama di produksi.
 

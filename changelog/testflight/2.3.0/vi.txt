@@ -1,5 +1,5 @@
-• Vui lòng kiểm tra: Thao tác và lịch sử cổ phiếu, sao lưu, xuất dữ liệu và biểu mẫu tài sản dùng bảng mở từ dưới lên, tự điều chỉnh chiều cao theo nội dung và cho phép cuộn khi cần.
-• Vui lòng kiểm tra: Khi sửa giao dịch, cổ tức và tài sản, phần so sánh trước và sau cập nhật ngay và chỉ hiển thị các trường đã thay đổi. Khôi phục giá trị ban đầu sẽ ẩn phần so sánh.
+• Tiêu đề danh mục tài sản hiển thị biểu tượng, tên và số lượng trong ngoặc bên trái, tổng tiền bên phải. Giảm khoảng trống trên danh mục đầu tiên; vẫn có thể nhấn giữ để sắp xếp.
+• Thống nhất bố cục sửa giao dịch và cổ tức, hiển thị logo cổ phiếu và thẻ bản ghi có cùng chiều cao, vẫn giữ xuống dòng trên màn hình nhỏ và khi phóng to chữ.
 
 Lịch sử bắt đầu từ bản cập nhật này, không dựng lại quá khứ. Ghi riêng tiền bán vào tiền mặt. Chưa kiểm chứng việc hiệu đính bản ngữ, đồng bộ iCloud thực giữa thiết bị và quy trình trên máy thật. Môi trường thử nghiệm TestFlight không xác minh quyền của người dùng cũ trong môi trường chính thức.
 

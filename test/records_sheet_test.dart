@@ -1,3 +1,5 @@
+import 'package:assets/widgets/stock/stock_entry_header.dart';
+import 'package:assets/widgets/stock/stock_logo.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/widgets/records/records_op_tab.dart';
 import 'package:assets/widgets/records/records_div_tab.dart';
@@ -55,8 +57,14 @@ void main() {
                     context: context,
                     builder: (_) => RecordsDialog(
                       stock: stock(),
-                      operationRecords: [trade()],
-                      dividendRecords: [dividend()],
+                      operationRecords: [
+                        trade(),
+                        trade(price: 1234567.89, shares: 12345.6789),
+                      ],
+                      dividendRecords: [
+                        dividend(),
+                        dividend(amount: 12345.6789, shares: 123456.789),
+                      ],
                     ),
                   ),
                   child: const Text('Open'),
@@ -68,9 +76,63 @@ void main() {
         await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: language);
+        final operationCards = find.descendant(
+          of: find.byType(OperationRecordsTab),
+          matching: find.byType(Dismissible),
+        );
+        final operationHeight = tester.getSize(operationCards.first).height;
+        final operationScroll = tester.state<ScrollableState>(
+          find
+              .descendant(
+                of: find.byType(OperationRecordsTab),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        operationScroll.position.jumpTo(
+          operationScroll.position.maxScrollExtent,
+        );
+        await tester.pumpAndSettle();
+        expect(
+          operationCards.last.evaluate().single.widget.key.toString(),
+          contains('op_1_'),
+        );
+        expect(
+          tester.getSize(operationCards.last).height,
+          closeTo(operationHeight, .01),
+          reason: language,
+        );
         await tester.tap(find.text(StockConfig.recordsDivTab));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: language);
+        final dividendCards = find.descendant(
+          of: find.byType(DividendRecordsTab),
+          matching: find.byType(Dismissible),
+        );
+        expect(
+          tester.getSize(dividendCards.first).height,
+          closeTo(operationHeight, .01),
+          reason: language,
+        );
+        final dividendScroll = tester.state<ScrollableState>(
+          find
+              .descendant(
+                of: find.byType(DividendRecordsTab),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        dividendScroll.position.jumpTo(dividendScroll.position.maxScrollExtent);
+        await tester.pumpAndSettle();
+        expect(
+          dividendCards.last.evaluate().single.widget.key.toString(),
+          contains('div_1_'),
+        );
+        expect(
+          tester.getSize(dividendCards.last).height,
+          closeTo(operationHeight, .01),
+          reason: language,
+        );
         final rtl =
             Directionality.of(tester.element(find.byType(RecordsDialog))) ==
             TextDirection.rtl;
@@ -123,6 +185,15 @@ void main() {
       );
       await tester.tap(find.byType(InkWell).first);
       await tester.pumpAndSettle();
+      expect(find.byType(StockEntryHeader), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(StockEntryHeader),
+          matching: find.byType(StockLogo),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text(L10n.t('entryCurrentShares')), findsOneWidget);
       final height = tester.getSize(find.byType(BottomSheet)).height;
       expect(height, lessThan(800));
       tester.view.physicalSize = const Size(390, 1500);

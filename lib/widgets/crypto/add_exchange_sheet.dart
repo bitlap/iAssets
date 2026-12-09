@@ -347,10 +347,13 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
     selected: selected,
     showCheckmark: false,
     backgroundColor: AppColors.surface,
-    selectedColor: AppColors.accent.withValues(alpha: .14),
-    side: BorderSide(color: selected ? AppColors.accent : AppColors.border),
+    selectedColor: AppColors.primaryButton,
+    surfaceTintColor: Colors.transparent,
+    side: BorderSide(
+      color: selected ? AppColors.primaryButton : AppColors.controlBorder,
+    ),
     labelStyle: TextStyles.body13.copyWith(
-      color: selected ? AppColors.accent : AppColors.textPrimary,
+      color: selected ? AppColors.onAccent : AppColors.textPrimary,
     ),
     onSelected: onSelected == null ? null : (_) => onSelected(),
   );

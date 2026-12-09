@@ -32,6 +32,15 @@ class AppColors {
   static Color get surfaceMuted =>
       isDark ? const Color(0xFF111216) : const Color(0xFFF2F2F7);
 
+  // 浮层沿用数字币面板的灰蓝色，与纯黑页面分层。
+  static const darkPanel = Color(0xFF15171F);
+  static const darkPanelBorder = Color(0xFF2A2D39);
+  static const darkMenu = Color(0xFF252833);
+  static Color get surfaceOverlay => isDark ? darkPanel : surface;
+  static Color get surfaceMenu => isDark ? darkMenu : surface;
+  static Color get overlayBorder => isDark ? darkPanelBorder : border;
+  static Color get controlBorder => isDark ? const Color(0xFF444754) : border;
+
   // 边框
   static Color get border =>
       isDark ? const Color(0xFF1C1C1E) : const Color(0xFFD1D1D6);

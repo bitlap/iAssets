@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import '../../models/stock_model.dart';
+import '../../utils/currency_util.dart';
+import '../../utils/market_util.dart';
+import '../../l10n/l10n.dart';
+import '../common/app_colors.dart';
+import '../common/app_ui.dart';
+import '../common/sensitive_text.dart';
+import 'stock_style.dart';
+import 'stock_logo.dart';
+
+/// 交易及派息表单使用相同的股票标识、市场和持仓信息。
+class StockEntryHeader extends StatelessWidget {
+  final StockModel stock;
+  final String? currency;
+  const StockEntryHeader({super.key, required this.stock, this.currency});
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: AppColors.surfaceElevated,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        alignment: Alignment.center,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: StockLogo(stock: stock),
+        ),
+      ),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(stock.companyName, style: TextStyles.subtitle),
+            Wrap(
+              spacing: 6,
+              children: [
+                Text(stock.symbol, style: TextStyles.caption),
+                Text(
+                  MarketUtil.marketLabel(stock.marketType),
+                  key: const ValueKey('entry-market'),
+                  style: TextStyles.caption.copyWith(
+                    color: StockStyle.marketColor(stock.marketType),
+                  ),
+                ),
+                Text(currency ?? stock.currency, style: TextStyles.caption),
+              ],
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(width: 8),
+      Flexible(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              L10n.t('entryCurrentShares'),
+              textAlign: TextAlign.end,
+              style: TextStyles.caption,
+            ),
+            SensitiveText(
+              CurrencyUtil.formatDecimal(stock.shares, digits: 4),
+              textAlign: TextAlign.end,
+              style: TextStyles.body13,
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
+}

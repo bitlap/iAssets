@@ -1,5 +1,5 @@
-• Comprueba: Las acciones e historiales de acciones, copias de seguridad, exportaciones y formularios de activos usan paneles inferiores que ajustan su altura al contenido y permiten desplazarse cuando es necesario.
-• Comprueba: Los editores de operaciones, dividendos y activos comparan en tiempo real solo los campos modificados. Al recuperar el valor original, la comparación desaparece.
+• Las categorías de activos muestran icono, nombre y cantidad entre paréntesis a la izquierda, y total a la derecha. Se reduce el espacio sobre la primera categoría y se mantiene la ordenación con pulsación prolongada.
+• Se unifica la edición de operaciones y dividendos con logotipos de las acciones y tarjetas de igual altura, manteniendo el ajuste de texto en pantallas pequeñas y con fuentes grandes.
 
 El historial comienza con esta actualización, sin reconstruir el pasado. Registra las ventas por separado como efectivo. No se han verificado la revisión nativa, la sincronización iCloud real entre dispositivos ni los flujos en dispositivos físicos. El entorno de pruebas de TestFlight no verifica la elegibilidad de usuarios antiguos en producción.
 

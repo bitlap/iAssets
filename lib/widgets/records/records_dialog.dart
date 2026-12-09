@@ -39,17 +39,32 @@ class _RecordsDialogState extends State<RecordsDialog>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int _selectedTab = 0;
+  late List<OperationRecord> _operations;
+  late List<DividendRecord> _dividends;
   double _dragDistance = 0;
 
   @override
   void initState() {
     super.initState();
+    _operations = List.of(widget.operationRecords);
+    _dividends = List.of(widget.dividendRecords);
     _tabController = TabController(length: 2, vsync: this);
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
         setState(() => _selectedTab = _tabController.index);
       }
     });
+  }
+
+  @override
+  void didUpdateWidget(covariant RecordsDialog oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.operationRecords != oldWidget.operationRecords) {
+      _operations = List.of(widget.operationRecords);
+    }
+    if (widget.dividendRecords != oldWidget.dividendRecords) {
+      _dividends = List.of(widget.dividendRecords);
+    }
   }
 
   @override
@@ -132,18 +147,55 @@ class _RecordsDialogState extends State<RecordsDialog>
                     offstage: _selectedTab != 0,
                     child: OperationRecordsTab(
                       stock: widget.stock,
-                      operationRecords: widget.operationRecords,
-                      onDeleteRecord: widget.onDeleteOperationRecord,
-                      onEditRecord: widget.onEditOperationRecord,
+                      operationRecords: _operations,
+                      dividendRecords: _dividends,
+                      onDeleteRecord: (symbol, index) {
+                        setState(
+                          () =>
+                              _operations = List.of(_operations)
+                                ..removeAt(index),
+                        );
+                        widget.onDeleteOperationRecord?.call(symbol, index);
+                      },
+                      onEditRecord: (symbol, index, updated) {
+                        setState(
+                          () =>
+                              _operations = List.of(_operations)
+                                ..[index] = updated,
+                        );
+                        widget.onEditOperationRecord?.call(
+                          symbol,
+                          index,
+                          updated,
+                        );
+                      },
                     ),
                   ),
                   Offstage(
                     offstage: _selectedTab != 1,
                     child: DividendRecordsTab(
                       stock: widget.stock,
-                      dividendRecords: widget.dividendRecords,
-                      onDeleteRecord: widget.onDeleteDividendRecord,
-                      onEditRecord: widget.onEditDividendRecord,
+                      dividendRecords: _dividends,
+                      operationRecords: _operations,
+                      onDeleteRecord: (symbol, index) {
+                        setState(
+                          () =>
+                              _dividends = List.of(_dividends)..removeAt(index),
+                        );
+                        widget.onDeleteDividendRecord?.call(symbol, index);
+                      },
+                      onEditRecord: (symbol, index, updated) {
+                        setState(
+                          () =>
+                              _dividends = List.of(_dividends)
+                                ..[index] = updated,
+                        );
+                        widget.onEditDividendRecord?.call(
+                          symbol,
+                          index,
+                          updated,
+                        );
+                      },
                     ),
                   ),
                 ],

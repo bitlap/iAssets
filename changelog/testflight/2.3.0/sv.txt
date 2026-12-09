@@ -1,5 +1,5 @@
-• Kontrollera: Aktieåtgärder och historik, säkerhetskopiering, export och tillgångsformulär använder nedre paneler som anpassas efter innehållet och kan rullas vid behov.
-• Kontrollera: När affärer, utdelningar och tillgångar redigeras jämförs bara ändrade fält direkt med sina tidigare värden. Jämförelsen döljs när ursprungsvärdet återställs.
+• Tillgångskategorier har kompakta rubriker med ikon, namn och antal inom parentes till vänster och summa till höger. Mindre utrymme ovanför den första kategorin; håll in för att ändra ordning som tidigare.
+• Enhetlig redigering av affärs- och utdelningsposter med aktielogotyper och lika höga kort. Radbrytning på små skärmar och med större text behålls.
 
 Historiken börjar med denna uppdatering utan att återskapa tidigare aktivitet. Registrera försäljningar separat som kontanter. Modersmålsgranskning, verklig iCloud-synkronisering mellan enheter och flöden på fysiska enheter är inte verifierade. TestFlight-sandlådan kan inte verifiera äldre användares behörighet i produktion.
 

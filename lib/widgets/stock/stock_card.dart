@@ -5,9 +5,7 @@ import '../common/app_colors.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/stock_calculator.dart';
 import '../../utils/profit_util.dart';
-import '../../utils/logo_cacher.dart';
-import '../../utils/market_util.dart';
-import '../../utils/stock_logo_urls.dart';
+import 'stock_logo.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
 import 'market_badges.dart';
@@ -147,10 +145,6 @@ class StockCard extends StatelessWidget {
   }
 
   Widget _buildLogo() {
-    final fallbackChar = StockLogoUrls.fallbackText(
-      stock.companyName,
-      stock.symbol,
-    );
     return Container(
       width: StockColumns.logoWidth,
       height: 40,
@@ -171,60 +165,9 @@ class StockCard extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(10),
-        child: _buildLogoContent(fallbackChar),
+        child: StockLogo(stock: stock),
       ),
     );
-  }
-
-  Widget _buildLogoContent(String fallbackChar) {
-    final key = stock.isCustom
-        ? stock.symbol
-        : StockLogoUrls.cacheKey(stock.symbol, stock.marketType);
-    // 旧版本只下载美股公司图标，已有美股缓存仍可离线使用。
-    final cached =
-        LogoCacher.syncCached(key) ??
-        (!stock.isCustom && MarketUtil.isUSMarket(stock.marketType)
-            ? LogoCacher.syncCached(stock.symbol)
-            : null);
-    if (cached != null) {
-      return Image(
-        image: cached,
-        fit: stock.isCustom ? BoxFit.cover : BoxFit.contain,
-        errorBuilder: (_, _, _) => _buildFallbackChar(fallbackChar),
-      );
-    }
-    if (stock.isCustom) return _buildFallbackChar(fallbackChar);
-    final urls = StockLogoUrls.forStock(
-      stock.symbol,
-      stock.marketType,
-      secid: stock.secid,
-    );
-    if (urls.isEmpty) return _buildFallbackChar(fallbackChar);
-    final logoFuture = LogoCacher.getStockLogo(
-      stock.symbol,
-      stock.marketType,
-      secid: stock.secid,
-    );
-    return FutureBuilder<ImageProvider?>(
-      future: logoFuture,
-      builder: (_, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done) {
-          if (snapshot.hasData) {
-            return Image(
-              image: snapshot.data!,
-              fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => _buildFallbackChar(fallbackChar),
-            );
-          }
-          return _buildFallbackChar(fallbackChar);
-        }
-        return Container(color: AppColors.surfaceElevated);
-      },
-    );
-  }
-
-  Widget _buildFallbackChar(String char) {
-    return Center(child: Text(char, style: TextStyles.dialogTitle));
   }
 
   Widget _buildCompanyInfo() {

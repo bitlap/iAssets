@@ -1,5 +1,5 @@
-• Sila semak: Tindakan dan rekod saham, sandaran, eksport serta borang aset menggunakan panel bawah yang menyesuaikan ketinggian dengan kandungan dan boleh ditatal apabila perlu.
-• Sila semak: Penyunting urus niaga, dividen dan aset menunjukkan perbandingan sebelum dan selepas secara langsung untuk medan yang berubah sahaja. Perbandingan disembunyikan apabila nilai asal dipulihkan.
+• Kategori aset menggunakan tajuk ringkas dengan ikon, nama dan bilangan dalam kurungan di kiri serta jumlah di kanan. Ruang di atas kategori pertama dikurangkan; tekan lama untuk menyusun semula masih tersedia.
+• Menyelaraskan susun atur penyuntingan rekod dagangan dan dividen dengan logo saham serta kad sama tinggi, sambil mengekalkan pembalutan teks pada skrin kecil dan fon besar.
 
 Sejarah bermula dengan kemas kini ini tanpa membina semula masa lalu. Rekodkan jualan berasingan sebagai tunai. Semakan penutur asli, penyegerakan iCloud sebenar antara peranti dan aliran pada peranti fizikal belum disahkan. Kotak pasir TestFlight tidak dapat mengesahkan kelayakan pengguna lama dalam pengeluaran.
 

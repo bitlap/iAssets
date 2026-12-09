@@ -3,17 +3,19 @@ import 'app_colors.dart';
 import 'app_ui.dart';
 import 'form_sheet.dart';
 
-/// 资产组合筛选共用的选择器，支持以空值表示“全部”。
+/// 表单与资产组合筛选共用的选择器，支持以空值表示“全部”。
 class AppFilterDropdown<T> extends StatefulWidget {
   final T? value;
   final List<DropdownMenuItem<T>> items;
   final ValueChanged<T?> onChanged;
+  final TextStyle? style;
 
   const AppFilterDropdown({
     super.key,
     required this.value,
     required this.items,
     required this.onChanged,
+    this.style,
   });
 
   @override
@@ -43,10 +45,10 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
           initialValue: selectedValue,
           focusNode: _focusNode,
           decoration: appInputDecoration(),
-          dropdownColor: AppColors.surface,
+          dropdownColor: AppColors.surfaceMenu,
           style: Theme.of(
             context,
-          ).textTheme.bodyMedium!.merge(TextStyles.body13),
+          ).textTheme.bodyMedium!.merge(widget.style ?? TextStyles.body13),
           isExpanded: true,
           borderRadius: BorderRadius.circular(12),
           menuMaxHeight: MediaQuery.sizeOf(context).height * .45,
