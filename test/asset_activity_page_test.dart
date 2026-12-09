@@ -18,8 +18,10 @@ void main() {
   testWidgets('资产记录筛选和详情支持全部语言的窄屏大字体', (tester) async {
     tester.view.physicalSize = const Size(320, 900);
     tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.4;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.runAsync(() async {
       await IcloudStorage.saveAssets([], restoredActivity: []);
       await IcloudStorage.saveAssets([
@@ -28,17 +30,7 @@ void main() {
     });
     for (final language in L10n.languages.keys) {
       L10n.applyLanguage(language);
-      await tester.pumpWidget(
-        host(
-          const MediaQuery(
-            data: MediaQueryData(
-              size: Size(320, 900),
-              textScaler: TextScaler.linear(1.4),
-            ),
-            child: AssetActivityPage(),
-          ),
-        ),
-      );
+      await tester.pumpWidget(host(const AssetActivityPage()));
       await settleStorage(tester);
       expect(tester.takeException(), isNull, reason: language);
       await tester.tap(find.byType(ListTile).first);
