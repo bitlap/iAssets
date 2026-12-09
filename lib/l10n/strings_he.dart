@@ -19,6 +19,8 @@ const Map<String, String> stringsHe = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'הגדרות מערכת',
+  'homeMenuImportExport': 'ייבוא וייצוא',
   "settingsTitle": "הגדרות",
   "sectionGeneral": "כללי",
   "themeLabel": "מראה",

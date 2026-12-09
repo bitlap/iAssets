@@ -19,6 +19,8 @@ const Map<String, String> stringsBn = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'সিস্টেম সেটিংস',
+  'homeMenuImportExport': 'ইমপোর্ট ও এক্সপোর্ট',
   "settingsTitle": "সেটিংস",
   "sectionGeneral": "সাধারণ",
   "themeLabel": "চেহারা",

@@ -19,6 +19,8 @@ const Map<String, String> stringsFil = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Mga setting ng system',
+  'homeMenuImportExport': 'Mag-import at mag-export',
   "settingsTitle": "Mga setting",
   "sectionGeneral": "Heneral",
   "themeLabel": "Hitsura",

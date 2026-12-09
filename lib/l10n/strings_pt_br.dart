@@ -19,6 +19,8 @@ const Map<String, String> stringsPtBr = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Configurações do sistema',
+  'homeMenuImportExport': 'Importar e exportar',
   "settingsTitle": "Configurações",
   "sectionGeneral": "Geral",
   "themeLabel": "Aparência",

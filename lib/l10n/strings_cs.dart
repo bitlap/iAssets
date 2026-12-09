@@ -19,6 +19,8 @@ const Map<String, String> stringsCs = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Systémová nastavení',
+  'homeMenuImportExport': 'Import a export',
   "settingsTitle": "Nastavení",
   "sectionGeneral": "Generál",
   "themeLabel": "Vzhled",

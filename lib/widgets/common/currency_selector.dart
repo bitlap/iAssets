@@ -20,8 +20,7 @@ class CurrencySelector {
       context: context,
       builder: (sheetContext) => AppActionSheet(
         title: StockConfig.assetSelectCurrency,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: AppOptionList(
           children: [
             for (final currency in ExchangeRateService.supportedCurrencies)
               appOptionTile(

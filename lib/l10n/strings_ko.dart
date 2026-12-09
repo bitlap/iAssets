@@ -19,6 +19,8 @@ const Map<String, String> stringsKo = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': '시스템 설정',
+  'homeMenuImportExport': '가져오기 및 내보내기',
   "settingsTitle": "설정",
   "sectionGeneral": "일반",
   "themeLabel": "외관",

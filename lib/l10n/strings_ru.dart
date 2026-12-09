@@ -19,6 +19,8 @@ const Map<String, String> stringsRu = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Системные настройки',
+  'homeMenuImportExport': 'Импорт и экспорт',
   "settingsTitle": "Настройки",
   "sectionGeneral": "Общий",
   "themeLabel": "Внешний вид",

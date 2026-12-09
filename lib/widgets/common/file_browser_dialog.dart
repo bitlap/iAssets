@@ -221,7 +221,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        if (dir.parent.path != dir.path)
+                        if (dir.parent.path != dir.path) ...[
                           appOptionTile(
                             contentPadding: EdgeInsets.zero,
                             leading: Icon(
@@ -234,6 +234,8 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
                             ),
                             onTap: _navigateUp,
                           ),
+                          if (entities.isNotEmpty) const AppDivider(height: 1),
+                        ],
                         if (snapshot.hasError)
                           TextButton(
                             onPressed: () => _navigateTo(dir),
@@ -252,10 +254,11 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
                       ],
                     ),
                   ),
-                  SliverList.builder(
+                  SliverList.separated(
                     itemCount: entities.length,
                     itemBuilder: (context, index) =>
                         _entityTile(entities[index]),
+                    separatorBuilder: (_, _) => const AppDivider(height: 1),
                   ),
                 ],
               );

@@ -41,8 +41,7 @@ Future<AddStockMethod?> showAddStockMethodSheet(BuildContext context) {
     context: context,
     builder: (context) => AppActionSheet(
       title: StockConfig.addStockMethodTitle,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: AppOptionList(
         children: [
           _MethodTile(
             icon: Icons.search,
@@ -50,7 +49,6 @@ Future<AddStockMethod?> showAddStockMethodSheet(BuildContext context) {
             title: StockConfig.addStockBySearch,
             onTap: () => Navigator.pop(context, AddStockMethod.search),
           ),
-          const AppDivider(height: 1),
           _MethodTile(
             icon: Icons.edit_note,
             color: AppColors.warning,

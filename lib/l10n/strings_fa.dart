@@ -19,6 +19,8 @@ const Map<String, String> stringsFa = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'تنظیمات سیستم',
+  'homeMenuImportExport': 'درون‌ریزی و برون‌بری',
   "settingsTitle": "تنظیمات",
   "sectionGeneral": "ژنرال",
   "themeLabel": "ظاهر",

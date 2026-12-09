@@ -122,7 +122,7 @@ class AppActionSheet extends StatelessWidget {
   );
 }
 
-/// 普通操作使用主题强调色，破坏性操作单独分组并使用危险色。
+/// 普通操作使用主题强调色，破坏性操作使用危险色，选项间距保持一致。
 class AppSheetAction extends StatelessWidget {
   final IconData icon;
   final String title;

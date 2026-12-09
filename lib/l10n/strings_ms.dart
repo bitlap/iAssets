@@ -19,6 +19,8 @@ const Map<String, String> stringsMs = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Tetapan sistem',
+  'homeMenuImportExport': 'Import dan eksport',
   "settingsTitle": "tetapan",
   "sectionGeneral": "Umum",
   "themeLabel": "Penampilan",

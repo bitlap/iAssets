@@ -19,6 +19,8 @@ const Map<String, String> stringsAr = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'إعدادات النظام',
+  'homeMenuImportExport': 'استيراد وتصدير',
   "settingsTitle": "الإعدادات",
   "sectionGeneral": "عام",
   "themeLabel": "المظهر",

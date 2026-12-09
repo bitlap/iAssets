@@ -19,6 +19,8 @@ const Map<String, String> stringsFi = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Järjestelmäasetukset',
+  'homeMenuImportExport': 'Tuo ja vie',
   "settingsTitle": "Asetukset",
   "sectionGeneral": "Kenraali",
   "themeLabel": "Ulkonäkö",
