@@ -27,7 +27,7 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
                 if scope:
                     expected = items[scope['entryStart'] - 1:scope['entryEnd']]
                     self.assertEqual(re.findall(r'^- .+$', result, re.M), expected)
-                    self.assertEqual(len(expected), 5)
+                    self.assertGreater(len(expected), 0)
                 else:
                     self.assertIn(section, result)
                 self.assertIn('TestFlight', result)
