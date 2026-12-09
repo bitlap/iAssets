@@ -184,7 +184,7 @@ class _CategorySheetState extends State<_CategorySheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (var i = 0; i < categories.length; i++) ...[
-            if (i > 0) Divider(height: 1, color: AppColors.border),
+            if (i > 0) Divider(height: 1, color: AppColors.overlayBorder),
             _categoryTile(categories[i]),
           ],
         ],
@@ -267,7 +267,7 @@ Future<AssetCategory?> _showTemplateDialog(
                 ),
                 const SizedBox(height: 12),
                 for (var i = 0; i < templates.length; i++) ...[
-                  if (i > 0) Divider(height: 1, color: AppColors.border),
+                  if (i > 0) Divider(height: 1, color: AppColors.overlayBorder),
                   _templateTile(dialogContext, templates[i], existing),
                 ],
               ],
