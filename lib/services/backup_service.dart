@@ -1,3 +1,4 @@
+import '../models/asset_activity.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -32,6 +33,9 @@ class BackupService {
       'dividendRecords': dividendRecordsToJson(dividendRecords),
       'settings': settings,
       'assets': assetsToJson(assets),
+      'assetActivity': (await IcloudStorage.loadAssetActivity())
+          .map((r) => r.toJson())
+          .toList(),
     };
   }
 
@@ -112,7 +116,16 @@ class BackupService {
             .map((e) => e as Map<String, dynamic>)
             .toList();
         final assets = assetsFromJson(assetsList);
-        await IcloudStorage.saveAssets(assets);
+        await IcloudStorage.saveAssets(
+          assets,
+          requireSuccess: true,
+          restoredActivity: (data['assetActivity'] as List? ?? [])
+              .map(
+                (r) =>
+                    AssetActivity.fromJson((r as Map).cast<String, dynamic>()),
+              )
+              .toList(),
+        );
       }
 
       return true;

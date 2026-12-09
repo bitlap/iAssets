@@ -1,12 +1,11 @@
+import 'trade_entry_sheet.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../models/stock_model.dart';
 import '../../models/stock_search_models.dart';
-import '../../services/settings_service.dart';
 import '../../services/stock_search_service.dart';
 import '../../services/stock_quote_service.dart';
-import '../../services/exchange_rate_service.dart';
 import '../../utils/center_toast.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/logo_cacher.dart';
@@ -14,9 +13,6 @@ import '../../utils/stock_logo_urls.dart';
 import '../../utils/market_util.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
-import '../common/app_number_field.dart';
-import '../common/info_row_widget.dart';
-import '../common/dialog_utils.dart';
 import '../common/app_ui.dart';
 import '../common/form_sheet.dart';
 import 'stock_style.dart';
@@ -186,9 +182,11 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
     // 弹出输入价格和股数的弹窗
     if (!mounted) return;
-    final result = await showDialog<Map<String, dynamic>>(
+    final result = await showModalBottomSheet<Map<String, dynamic>>(
       context: context,
-      barrierDismissible: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
       builder: (_) => _AddStockConfirmDialog(
         stockCode: stock.code,
         stockName: quote?.name ?? stock.name,
@@ -647,7 +645,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                 ],
               ),
             ),
-            // Keep quote and action readable when translated labels are longer.
+            // 翻译文案较长时，仍保证报价及操作入口可读。
             SizedBox(
               width: MediaQuery.of(context).size.width * 0.35,
               child: Column(
@@ -744,15 +742,11 @@ class FlexibleChild extends StatelessWidget {
   }
 }
 
-/// 添加股票确认弹窗 - 输入价格和股数
-class _AddStockConfirmDialog extends StatefulWidget {
-  final String stockCode;
-  final String stockName;
-  final String market;
+/// 开仓与后续加减仓共用同一套交易表单。
+class _AddStockConfirmDialog extends StatelessWidget {
+  final String stockCode, stockName, market, currency;
   final double defaultPrice;
-  final String currency;
   final bool canSelectCurrency;
-
   const _AddStockConfirmDialog({
     required this.stockCode,
     required this.stockName,
@@ -761,209 +755,28 @@ class _AddStockConfirmDialog extends StatefulWidget {
     required this.currency,
     required this.canSelectCurrency,
   });
-
   @override
-  State<_AddStockConfirmDialog> createState() => _AddStockConfirmDialogState();
-}
-
-class _AddStockConfirmDialogState extends State<_AddStockConfirmDialog> {
-  late String _currency;
-  late final TextEditingController _priceController;
-  late final TextEditingController _sharesController;
-  late final TextEditingController _feeController;
-  String _feeType = SettingsService.feeTypePercentage;
-  double _feeSettingValue = 0.0;
-
-  @override
-  void initState() {
-    super.initState();
-    _currency = widget.currency;
-    _priceController = TextEditingController(
-      text: widget.defaultPrice > 0
-          ? CurrencyUtil.formatInput(widget.defaultPrice)
-          : '',
-    );
-    _sharesController = TextEditingController();
-    _feeController = TextEditingController();
-    _loadFeeSettings();
-    _priceController.addListener(_updateFeeFromInput);
-    _sharesController.addListener(_updateFeeFromInput);
-  }
-
-  void _updateFeeFromInput() {
-    if (_feeType != SettingsService.feeTypePercentage ||
-        _feeSettingValue <= 0) {
-      return;
-    }
-    final price = CurrencyUtil.parseInput(_priceController.text);
-    final shares = CurrencyUtil.parseInput(_sharesController.text);
-    if (price == null || shares == null || price <= 0 || shares <= 0) return;
-    final fee = price * shares * _feeSettingValue / 100;
-    _feeController.text = CurrencyUtil.formatInput(fee);
-    setState(() {});
-  }
-
-  Future<void> _loadFeeSettings() async {
-    final feeType = await SettingsService.getDefaultFeeType();
-    final feeValue = await SettingsService.getDefaultFeeValue();
-    if (!mounted) return;
-    _feeType = feeType;
-    _feeSettingValue = feeValue;
-    if (feeValue <= 0) return;
-    if (feeType == SettingsService.feeTypeFixed) {
-      _feeController.text = CurrencyUtil.formatInput(feeValue);
-      return;
-    }
-    _updateFeeFromInput();
-  }
-
-  @override
-  void dispose() {
-    _priceController.removeListener(_updateFeeFromInput);
-    _sharesController.removeListener(_updateFeeFromInput);
-    _priceController.dispose();
-    _sharesController.dispose();
-    _feeController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return dialogFrame(
-      context: context,
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Text(
-                StockConfig.searchAddTitle.replaceAll(
-                  '{code}',
-                  widget.stockCode,
-                ),
-                style: TextStyles.dialogTitle,
-              ),
-            ),
-            const SizedBox(height: 16),
-            _buildInfoSection(),
-            const SizedBox(height: 16),
-            AppNumberField(
-              controller: _priceController,
-              label: StockConfig.searchBuyPrice,
-              hintText: StockConfig.searchBuyPriceHint,
-            ),
-            const SizedBox(height: 12),
-            AppNumberField(
-              controller: _sharesController,
-              label: StockConfig.searchShares,
-              hintText: StockConfig.searchSharesHint,
-            ),
-            const SizedBox(height: 12),
-            AppNumberField(
-              controller: _feeController,
-              label: StockConfig.editFeeLabel,
-              hintText: StockConfig.editFeePlaceholder,
-            ),
-            const SizedBox(height: 20),
-            actionButtonRow(
-              onCancel: () => Navigator.pop(context),
-              onConfirm: _onConfirm,
-              confirmText: AppConfig.btnConfirmAdd,
-              confirmGradient: const LinearGradient(
-                colors: [AppColors.blueDark, AppColors.blueAccent],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInfoSection() {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          InfoRowWidget(
-            label: StockConfig.searchStockName,
-            value: widget.stockName,
-          ),
-          const SizedBox(height: 8),
-          InfoRowWidget(
-            label: StockConfig.searchMarket,
-            value: MarketUtil.marketLabel(widget.market),
-            valueColor: StockStyle.marketColor(widget.market),
-          ),
-          const SizedBox(height: 8),
-          if (widget.canSelectCurrency)
-            DropdownButtonFormField<String>(
-              initialValue: _currency,
-              decoration: InputDecoration(
-                labelText: StockConfig.customStockCurrency,
-              ),
-              items: ExchangeRateService.supportedCurrencies
-                  .map(
-                    (currency) => DropdownMenuItem(
-                      value: currency,
-                      child: Text(currency),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (currency) {
-                if (currency != null) setState(() => _currency = currency);
-              },
-            )
-          else
-            InfoRowWidget(
-              label: StockConfig.customStockCurrency,
-              value: _currency,
-            ),
-          if (widget.defaultPrice > 0) ...[
-            const SizedBox(height: 8),
-            InfoRowWidget(
-              label: StockConfig.searchRealtimePrice,
-              value:
-                  '${CurrencyUtil.formatRate(widget.defaultPrice)} $_currency',
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  void _onConfirm() {
-    final price = CurrencyUtil.parseInput(_priceController.text);
-    final shares = CurrencyUtil.parseInput(_sharesController.text);
-    final fee = _feeController.text.isEmpty
-        ? 0.0
-        : CurrencyUtil.parseInput(_feeController.text);
-
-    if (price == null || price <= 0) {
-      CenterToast.error(context, StockConfig.searchInvalidPrice);
-      return;
-    }
-    if (shares == null || shares <= 0) {
-      CenterToast.error(context, StockConfig.searchInvalidShares);
-      return;
-    }
-
-    if (fee == null || fee < 0) {
-      CenterToast.error(context, AssetConfig.toastInvalidBalance);
-      return;
-    }
-
-    Navigator.pop(context, {
+  Widget build(BuildContext context) => TradeEntrySheet(
+    stock: StockModel(
+      symbol: stockCode,
+      companyName: stockName,
+      currentPrice: defaultPrice,
+      shares: 0,
+      totalValue: 0,
+      profitLossPercent: 0,
+      profitLossAmount: 0,
+      isPositive: true,
+      currency: currency,
+      marketType: market,
+      secid: '',
+    ),
+    mode: TradeEntryMode.open,
+    canSelectCurrency: canSelectCurrency,
+    onTrade: (price, shares, fee, currency) => Navigator.pop(context, {
       'price': price,
       'shares': shares,
       'fee': fee,
-      'currency': _currency,
-    });
-  }
+      'currency': currency,
+    }),
+  );
 }

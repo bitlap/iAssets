@@ -55,6 +55,8 @@ class AppColors {
   // 功能色
   static Color get accent =>
       isDark ? const Color(0xFF5B9CF6) : const Color(0xFF007AFF);
+  // 实心按钮独立使用深蓝底色，保证深浅主题下白字均有足够对比度。
+  static const Color primaryButton = Color(0xFF0066DD);
   static const Color onAccent = Colors.white;
   static const Color warning = Color(0xFFFF9F0A);
   static const Color success = Color(0xFF34C759);

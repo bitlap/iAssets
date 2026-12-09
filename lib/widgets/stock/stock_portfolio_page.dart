@@ -576,17 +576,20 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
-    showDialog(
+    showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
       builder: (_) => DividendDialog(
         stock: stock,
-        onConfirm: (date, amountPerShare, taxRate) {
+        onConfirm: (date, amountPerShare, taxRate, shares) {
           if (!_canUseStock(stock)) return;
           setState(() {
             final record = DividendRecord(
               date: date,
               amount: amountPerShare,
-              shares: stock.shares,
+              shares: shares,
               taxRate: taxRate,
               currency: stock.currency,
             );
@@ -607,8 +610,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return;
     }
     final records = _operationRecords[stock.symbol] ?? [];
-    showDialog(
+    showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
       builder: (_) => EditStockDialog(
         stock: stock,
         onSave: _onEditStock,

@@ -7,7 +7,6 @@ import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/common/app_ui.dart';
-import 'package:assets/widgets/common/info_row_widget.dart';
 import 'package:assets/widgets/dividend/dividend_filter_row.dart';
 import 'package:assets/widgets/stock/search_stock_dialog.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
@@ -120,14 +119,10 @@ void main() {
             await tester.tap(find.text(code));
             await tester.pumpAndSettle();
             final inputs = find.byType(TextField);
-            final marketInfo = tester.widget<InfoRowWidget>(
-              find.byWidgetPredicate(
-                (widget) =>
-                    widget is InfoRowWidget &&
-                    widget.label == StockConfig.searchMarket,
-              ),
+            final marketInfo = tester.widget<Text>(
+              find.byKey(const ValueKey('entry-market')),
             );
-            expect(marketInfo.valueColor, StockStyle.marketColor(entry.key));
+            expect(marketInfo.style!.color, StockStyle.marketColor(entry.key));
             expect(find.text(currency), findsOneWidget);
             expect(
               tester.widget<TextField>(inputs.at(1)).controller!.text,
@@ -136,7 +131,7 @@ void main() {
             // 搜索输入框仍保留在确认弹窗后方。
             await tester.enterText(inputs.at(1), '10');
             await tester.enterText(inputs.at(2), '2');
-            await tester.tap(find.text(AppConfig.btnConfirmAdd));
+            await tester.tap(find.byKey(const ValueKey('trade-submit')));
             await tester.pumpAndSettle();
             expect(added, isNotNull);
             expect(added!.marketType, entry.key);

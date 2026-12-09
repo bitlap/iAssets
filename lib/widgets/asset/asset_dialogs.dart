@@ -1,3 +1,4 @@
+import '../common/form_sheet.dart';
 import 'package:flutter/material.dart';
 import '../../models/asset_account.dart';
 import '../../utils/currency_util.dart';
@@ -258,14 +259,14 @@ class _BalanceDialogState extends State<_BalanceDialog> {
             AssetConfig.fieldName,
             style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppFormSpacing.label),
           _dialogTextField(nameCtrl, widget.hintName),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppFormSpacing.field),
           Text(
             AssetConfig.fieldBalance,
             style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppFormSpacing.label),
           Row(
             children: [
               Expanded(
@@ -282,7 +283,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppFormSpacing.section),
           actionButtonRow(
             onCancel: () => Navigator.pop(context),
             onConfirm: () {
@@ -443,17 +444,17 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           const SizedBox(height: 16),
           if (widget.rollover) ...[
             Text(AssetConfig.depositRolloverHint, style: TextStyles.body13),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppFormSpacing.field),
           ],
           _label(AssetConfig.fieldName),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppFormSpacing.label),
           _dialogTextField(nameCtrl, AssetConfig.hintTDName),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppFormSpacing.field),
           Text(
             AssetConfig.fieldPrincipal,
             style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppFormSpacing.label),
           Row(
             children: [
               Expanded(
@@ -473,14 +474,14 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
                 ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppFormSpacing.field),
           LayoutBuilder(
             builder: (context, constraints) {
               final rateField = Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _label(AssetConfig.fieldAnnualRate),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: AppFormSpacing.label),
                   AppNumberField(controller: rateCtrl, hintText: '2.5'),
                 ],
               );
@@ -488,7 +489,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _label(AssetConfig.fieldDuration),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: AppFormSpacing.label),
                   _durationSelector(
                     durationMonths,
                     (v) => setState(() => durationMonths = v),
@@ -500,7 +501,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
                 return Column(
                   children: [
                     rateField,
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppFormSpacing.field),
                     durationField,
                   ],
                 );
@@ -515,9 +516,9 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
               );
             },
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppFormSpacing.field),
           _label(AssetConfig.fieldStartDate),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppFormSpacing.label),
           _dateButton(startDate, () async {
             final picked = await showDatePickerDialog(
               context,
@@ -525,7 +526,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
             );
             if (picked != null && mounted) setState(() => startDate = picked);
           }),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppFormSpacing.field),
           SwitchListTile(
             activeTrackColor: AppColors.accent.withValues(alpha: .6),
             activeThumbColor: AppColors.accent,
@@ -668,21 +669,21 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
           ),
           const SizedBox(height: 16),
           _label(AssetConfig.fieldName),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppFormSpacing.label),
           _dialogTextField(nameCtrl, AssetConfig.hintWPName),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppFormSpacing.field),
           Text(
             AssetConfig.fieldShares,
             style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppFormSpacing.label),
           AppNumberField(controller: sharesCtrl, hintText: '0.00'),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppFormSpacing.field),
           Text(
             AssetConfig.fieldNav,
             style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppFormSpacing.label),
           Row(
             children: [
               Expanded(
@@ -696,7 +697,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppFormSpacing.section),
           actionButtonRow(
             onCancel: () => Navigator.pop(context),
             onConfirm: () {

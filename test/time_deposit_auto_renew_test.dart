@@ -401,7 +401,7 @@ void main() {
       await settleStorage(tester);
       await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
       await tester.pumpAndSettle();
-      final file = File('${storage.path}/assets.json');
+      final file = File('${storage.path}/asset_state.json');
       final backup = '${storage.path}/backup.json';
       final before = file.readAsStringSync();
       file.renameSync(backup);
@@ -427,7 +427,10 @@ void main() {
       await tester.pumpAndSettle();
       await delete();
       expect(find.byKey(const ValueKey('asset_deposit')), findsNothing);
-      expect(jsonDecode(file.readAsStringSync()), isEmpty);
+      expect(
+        (jsonDecode(file.readAsStringSync()) as List).single['assets'],
+        isEmpty,
+      );
       expect(tester.takeException(), isNull);
       await tester.pump(const Duration(seconds: 4));
       await tester.pumpAndSettle();
@@ -447,7 +450,7 @@ void main() {
       await settleStorage(tester);
       await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
       await tester.pumpAndSettle();
-      final file = File('${storage.path}/assets.json');
+      final file = File('${storage.path}/asset_state.json');
       final backup = '${storage.path}/backup.json';
       file.renameSync(backup);
       final blocker = Directory(file.path)..createSync();

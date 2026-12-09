@@ -69,14 +69,14 @@ void main() {
       find.descendant(of: dialog, matching: find.byType(TextField)).at(1),
       '10',
     );
-    await tester.tap(find.text(AppConfig.btnConfirmSell));
+    await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
-    expect(find.text(StockConfig.closeRemovesData), findsOneWidget);
+    expect(find.text(StockConfig.closeRemovesData), findsNWidgets(2));
     await tester.tap(find.text(AppConfig.btnCancel).last);
     await tester.pumpAndSettle();
     expect(key.currentState!.stocks, hasLength(1));
 
-    await tester.tap(find.text(AppConfig.btnConfirmSell));
+    await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
     await tester.tap(find.text(StockConfig.opClosePosition).last);
     await tester.pumpAndSettle();

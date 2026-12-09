@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsUk = {
   "appName": "iAssets",
   "btnClose": "добре",
@@ -727,4 +727,43 @@ const Map<String, String> stringsUk = {
   "depositAutoRenewHint":
       "Після завершення строку сума та відсотки поновлюються на той самий строк за тією самою ставкою. Пропущені поновлення враховуються під час наступного відкриття застосунку. Суми приблизні — звіряйте з банком.",
   "depositMaturityDate": "Строк до {date}",
+  // 新增交易表单和资产记录文案暂用英文回退，待完成本语言翻译及审校。
+  "entryCurrentShares": "Current shares",
+  "entryInvalidFee": "Check the fee and trade amount.",
+  "entryReferencePrice": "Use reference price",
+  "entrySellAll": "Sell all",
+  "entryDividendSharesHint":
+      "Use the shares held on the dividend date, independent of your current position.",
+  "entryGrossDividend": "Gross dividend",
+  "entryTradeAmount": "Trade amount",
+  "entryTax": "Withholding tax",
+  "entryBuyTotal": "Total purchase cost",
+  "entrySharesAfter": "Shares after trade",
+  "entrySaveRecord": "Save {action} record",
+  "entryCashHint": "Record sale proceeds separately in your cash assets.",
+  "entryRecordOnly": "For record keeping only. No broker order will be placed.",
+  "activityTitle": "Asset activity",
+  "activityAllAssets": "All assets",
+  "activityLast30": "Last 30 days",
+  "activityAllTime": "All time",
+  "activityAll": "All",
+  "activityCreate": "Added",
+  "activityEdit": "Edited",
+  "activityRenew": "Renewed",
+  "activityMove": "Moved",
+  "activityDelete": "Deleted",
+  "activityRetry": "Could not load. Tap to retry.",
+  "activityEmpty": "No activity in this range",
+  "activityHistoryHint":
+      "Activity starts with this update. Balance changes are not investment returns.",
+  "activityDetails": "Activity details",
+  "activityBefore": "Before",
+  "activityAfter": "After",
+  "activitySnapshotHint":
+      "These are snapshots at the time of the operation. Later edits do not rewrite them.",
+  "activityEnabled": "Enabled",
+  "activityDisabled": "Disabled",
+  "activityNote": "Note",
+  "activitySaveNote": "Save note",
+  "entrySellNet": "Net sale proceeds",
 };

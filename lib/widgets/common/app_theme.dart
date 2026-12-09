@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_colors.dart';
 
 class AppTheme {
   AppTheme._();
@@ -48,6 +49,15 @@ class AppTheme {
       brightness: brightness,
       colorScheme: colorScheme,
       useMaterial3: true,
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.primaryButton,
+          foregroundColor: AppColors.onAccent,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: accent),
+      ),
       scaffoldBackgroundColor: surface,
       appBarTheme: AppBarTheme(
         backgroundColor: surface,
