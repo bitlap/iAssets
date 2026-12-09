@@ -112,6 +112,81 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  for (final brightness in Brightness.values) {
+    for (final editing in [false, true]) {
+      testWidgets('派息税率菜单贴合字段并保存选择：$brightness/edit=$editing', (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+        AppColors.applyBrightness(brightness);
+        addTearDown(() => AppColors.applyBrightness(previous));
+        DividendRecord? saved;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: Scaffold(
+              body: TradeEntrySheet(
+                stock: stock(shares: 100),
+                mode: TradeEntryMode.dividend,
+                dividend: editing
+                    ? DividendRecord(
+                        date: DateTime(2026, 12, 1),
+                        amount: 2,
+                        shares: 100,
+                        taxRate: .23,
+                        currency: 'USD',
+                      )
+                    : null,
+                onDividend: (record) => saved = record,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        if (!editing) {
+          await tester.enterText(find.byType(TextField).first, '2');
+        }
+        final field = find.byType(DropdownButtonFormField<double>);
+        await tester.ensureVisible(field);
+        await tester.pumpAndSettle();
+        final anchor = tester.getRect(field);
+        await tester.tap(field);
+        await tester.pumpAndSettle();
+        final option = find.text('20.00%').last;
+        final menu = find
+            .ancestor(of: option, matching: find.byType(Material))
+            .first;
+        final bounds = tester.getRect(menu);
+        expect(bounds.left, greaterThanOrEqualTo(anchor.left - 1));
+        expect(bounds.right, lessThanOrEqualTo(anchor.right + 1));
+        expect(bounds.height, lessThanOrEqualTo(844 * .45 + 1));
+        final selector = tester.widget<DropdownButton<double>>(
+          find.descendant(
+            of: field,
+            matching: find.byType(DropdownButton<double>),
+          ),
+        );
+        expect(selector.dropdownColor, AppColors.surfaceMenu);
+        expect(selector.borderRadius, BorderRadius.circular(12));
+        if (editing) expect(find.text('23.00%'), findsWidgets);
+        await tester.tap(option);
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(of: field, matching: find.text('20.00%')),
+          findsOneWidget,
+        );
+        await tester.tap(find.byKey(const ValueKey('trade-submit')));
+        await tester.pumpAndSettle();
+        expect(saved, isNotNull);
+        expect(saved!.taxRate, .2);
+        expect(saved!.afterTaxAmount, closeTo(160, .001));
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
   testWidgets('dividend quantity is independent and zero cannot be saved', (
     tester,
   ) async {

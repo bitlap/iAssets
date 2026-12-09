@@ -646,7 +646,7 @@ void main() {
                 ),
               )
               .dropdownColor,
-          AppColors.surface,
+          AppColors.surfaceMenu,
         );
         expect(tester.takeException(), isNull);
         await tester.tap(option);

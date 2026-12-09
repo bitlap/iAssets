@@ -98,7 +98,9 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
       for (final r in _records.reversed) r.assetId: _name(r),
     };
     return Scaffold(
-      appBar: AppBar(title: Text(L10n.t('activityTitle'))),
+      appBar: AppBar(
+        title: Text(L10n.t('activityTitle'), style: TextStyles.sectionTitle),
+      ),
       body: Column(
         children: [
           Padding(
@@ -272,7 +274,12 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
       context,
       MaterialPageRoute<void>(
         builder: (detailContext) => Scaffold(
-          appBar: AppBar(title: Text(L10n.t('activityDetails'))),
+          appBar: AppBar(
+            title: Text(
+              L10n.t('activityDetails'),
+              style: TextStyles.sectionTitle,
+            ),
+          ),
           body: ListView(
             padding: const EdgeInsets.all(20),
             children: [

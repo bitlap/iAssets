@@ -1,3 +1,6 @@
+import '../stock/stock_logo.dart';
+import 'record_card_sizing.dart';
+import '../stock/stock_entry_header.dart';
 import '../common/change_preview.dart';
 import '../common/app_number_field.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +20,7 @@ import '../common/form_sheet.dart';
 /// 操作记录标签页
 class OperationRecordsTab extends StatefulWidget {
   final StockModel stock;
+  final List<DividendRecord> dividendRecords;
   final List<OperationRecord> operationRecords;
   final void Function(String symbol, int index)? onDeleteRecord;
   final void Function(String symbol, int index, OperationRecord updated)?
@@ -25,6 +29,7 @@ class OperationRecordsTab extends StatefulWidget {
   const OperationRecordsTab({
     super.key,
     required this.stock,
+    this.dividendRecords = const [],
     required this.operationRecords,
     this.onDeleteRecord,
     this.onEditRecord,
@@ -44,6 +49,14 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
   }
 
   @override
+  void didUpdateWidget(covariant OperationRecordsTab oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.operationRecords != oldWidget.operationRecords) {
+      allRecords = List.of(widget.operationRecords);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     if (allRecords.isEmpty) {
       return SingleChildScrollView(
@@ -55,75 +68,88 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
       );
     }
 
-    return ListView.builder(
-      shrinkWrap: true,
-      primary: false,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      itemCount: allRecords.length,
-      itemBuilder: (context, index) {
-        final record = allRecords[index];
-        final isBuy = record.type == StockConfig.opBuyType;
-        return Dismissible(
-          key: ValueKey(
-            'op_${index}_${record.operationTime.millisecondsSinceEpoch}',
-          ),
-          direction: DismissDirection.endToStart,
-          background: Container(
-            margin: const EdgeInsets.only(bottom: 8),
-            decoration: BoxDecoration(
-              color: Colors.red.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.red.withValues(alpha: 0.4)),
-            ),
-            alignment: AlignmentDirectional.centerEnd,
-            padding: const EdgeInsetsDirectional.only(end: 16),
-            child: Icon(Icons.delete, color: AppColors.redAccent, size: 20),
-          ),
-          confirmDismiss: (_) => ConfirmDeleteDialog.show(
-            context,
-            title: AppConfig.btnConfirm,
-            content: StockConfig.recordsDeleteOpConfirm,
-          ),
-          onDismissed: (_) {
-            setState(() => allRecords.removeAt(index));
-            widget.onDeleteRecord?.call(widget.stock.symbol, index);
-          },
-          child: InkWell(
-            onTap: () => _showEditRecordDialog(context, index, record),
-            child: Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.border, width: 0.5),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cardHeight = RecordCardSizing.height(
+          context,
+          constraints.maxWidth,
+          widget.stock,
+          allRecords,
+          widget.dividendRecords,
+        );
+        return ListView.builder(
+          shrinkWrap: true,
+          primary: false,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          itemCount: allRecords.length,
+          itemBuilder: (context, index) {
+            final record = allRecords[index];
+            final isBuy = record.type == StockConfig.opBuyType;
+            return Dismissible(
+              key: ValueKey(
+                'op_${index}_${record.operationTime.millisecondsSinceEpoch}',
               ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  _icon(isBuy),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _headerRow(record, isBuy),
-                        const SizedBox(height: 4),
-                        _detailRow(record, isBuy),
-                        const SizedBox(height: 2),
-                        Text(
-                          DateFormat(
-                            StockConfig.recordsDateTimePattern,
-                          ).format(record.operationTime),
-                          style: TextStyles.caption,
-                        ),
-                      ],
-                    ),
+              direction: DismissDirection.endToStart,
+              background: Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                decoration: BoxDecoration(
+                  color: Colors.red.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.red.withValues(alpha: 0.4)),
+                ),
+                alignment: AlignmentDirectional.centerEnd,
+                padding: const EdgeInsetsDirectional.only(end: 16),
+                child: Icon(Icons.delete, color: AppColors.redAccent, size: 20),
+              ),
+              confirmDismiss: (_) => ConfirmDeleteDialog.show(
+                context,
+                title: AppConfig.btnConfirm,
+                content: StockConfig.recordsDeleteOpConfirm,
+              ),
+              onDismissed: (_) {
+                setState(() => allRecords.removeAt(index));
+                widget.onDeleteRecord?.call(widget.stock.symbol, index);
+              },
+              child: InkWell(
+                onTap: () => _showEditRecordDialog(context, index, record),
+                child: Container(
+                  height: cardHeight,
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: AppColors.border, width: 0.5),
                   ),
-                ],
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      _icon(isBuy),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _headerRow(record, isBuy),
+                            const SizedBox(height: 4),
+                            _detailRow(record, isBuy),
+                            const SizedBox(height: 2),
+                            Text(
+                              DateFormat(
+                                StockConfig.recordsDateTimePattern,
+                              ).format(record.operationTime),
+                              style: TextStyles.caption,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
+            );
+          },
         );
       },
     );
@@ -139,10 +165,9 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
         ),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Icon(
-        isBuy ? Icons.arrow_upward : Icons.arrow_downward,
-        color: isBuy ? AppColors.rise : AppColors.fall,
-        size: 16,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: StockLogo(stock: widget.stock),
       ),
     );
   }
@@ -283,6 +308,7 @@ class _OperationRecordEditorState extends State<_OperationRecordEditor> {
         type: widget.record.type,
       ),
     ),
+    closeButtonOnRight: false,
     confirmText: AppConfig.btnSave,
     onConfirm: () {
       if (!_valid) return;
@@ -290,6 +316,8 @@ class _OperationRecordEditorState extends State<_OperationRecordEditor> {
       Navigator.pop(context);
     },
     fields: [
+      StockEntryHeader(stock: widget.stock),
+      const SizedBox(height: AppFormSpacing.field),
       AppFormFieldGroup(
         label: StockConfig.recordsEditPrice,
         child: _buildTextField(priceCtrl),
@@ -338,6 +366,12 @@ class _OperationRecordEditorState extends State<_OperationRecordEditor> {
             summary: true,
           ),
         ],
+      ),
+      const SizedBox(height: AppFormSpacing.action),
+      Text(
+        L10n.t('entryRecordOnly'),
+        textAlign: TextAlign.center,
+        style: TextStyles.caption,
       ),
     ],
   );

@@ -93,6 +93,8 @@ void main() {
             );
             await tester.pumpAndSettle();
             expect(find.text(code), findsOneWidget);
+            expect(find.text(AppConfig.btnAdd), findsOneWidget);
+            expect(find.text(AppConfig.btnSave), findsNothing);
             expect(find.text('10.0000 $currency'), findsOneWidget);
             final resultLabel = tester.widget<Text>(
               find.text(MarketUtil.marketLabel(entry.key)).last,

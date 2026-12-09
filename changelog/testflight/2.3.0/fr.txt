@@ -1,5 +1,5 @@
-• À vérifier : Les actions et historiques des actions, la sauvegarde, l’exportation et les formulaires d’actifs utilisent des panneaux inférieurs adaptés au contenu, avec défilement si nécessaire.
-• À vérifier : Les éditeurs de transactions, dividendes et actifs comparent en direct uniquement les champs modifiés. Revenir à la valeur initiale masque la comparaison.
+• Les catégories d’actifs ont des en-têtes épurés : icône, nom et nombre entre parenthèses à gauche, total à droite. L’espace avant la première catégorie est réduit ; le tri par appui long est conservé. Des séparateurs distinguent les catégories dans les listes d’ajout d’actifs et de modèles. Les titres de l’historique des actifs reprennent la taille et la graisse des titres des opérations boursières.
+• L’édition des opérations et des dividendes adopte une présentation commune avec les logos des titres et des cartes de même hauteur, tout en conservant le retour à la ligne sur petit écran et avec de grands caractères.
 
 L’historique commence avec cette mise à jour, sans reconstituer le passé. Enregistrez séparément les ventes en liquidités. La relecture native, la synchronisation iCloud réelle entre appareils et les parcours sur appareil physique restent non vérifiés. Le bac à sable TestFlight ne vérifie pas l’éligibilité des anciens utilisateurs en production.
 

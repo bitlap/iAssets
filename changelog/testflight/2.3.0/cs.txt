@@ -1,5 +1,5 @@
-• Zkontrolujte: Akce a záznamy akcií, zálohování, export a formuláře aktiv používají spodní panely, které přizpůsobují výšku obsahu a podle potřeby umožňují posouvání.
-• Zkontrolujte: Při úpravě obchodů, dividend a aktiv se průběžně porovnávají pouze změněná pole s původními hodnotami. Po obnovení původní hodnoty se porovnání skryje.
+• Kategorie aktiv mají jednoduchá záhlaví s ikonou, názvem a počtem v závorce vlevo a součtem vpravo. Menší mezera nad první kategorií; řazení dlouhým stiskem zůstává k dispozici. Do seznamů aktiv a šablon byly přidány oddělovací čáry mezi kategoriemi. Velikost a tloušťka písma nadpisů historie aktiv odpovídají akciovým záznamům.
+• Sjednocena úprava obchodních a dividendových záznamů s logy akcií a stejně vysokými kartami. Zalamování textu na malých obrazovkách a při větším písmu zůstává zachováno.
 
 Historie začíná touto aktualizací bez rekonstrukce minulosti. Prodeje zapisujte zvlášť jako hotovost. Korektura rodilým mluvčím, skutečná synchronizace iCloud mezi zařízeními a postupy na fyzických zařízeních nejsou ověřeny. Sandbox TestFlight nemůže ověřit nároky původních uživatelů v produkci.
 

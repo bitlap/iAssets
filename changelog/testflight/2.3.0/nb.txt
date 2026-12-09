@@ -1,5 +1,5 @@
-• Kontroller: Aksjehandlinger og historikk, sikkerhetskopiering, eksport og aktivaskjemaer bruker bunnpaneler som tilpasser høyden til innholdet og kan rulles ved behov.
-• Kontroller: Ved redigering av handler, utbytte og aktiva sammenlignes bare endrede felt fortløpende med sine opprinnelige verdier. Sammenligningen skjules når den opprinnelige verdien gjenopprettes.
+• Eiendelskategorier har enkle overskrifter med ikon, navn og antall i parentes til venstre og sum til høyre. Mindre luft over første kategori; hold inne for å endre rekkefølgen som før. Skillelinjer er lagt til mellom kategorier i listene for eiendeler og maler. Titler i eiendelshistorikken har samme skriftstørrelse og tykkelse som aksjeposter.
+• Enhetlig redigering av handels- og utbytteposter med aksjelogoer og kort med lik høyde. Tekstbryting på små skjermer og med større skrift beholdes.
 
 Historikken starter med denne oppdateringen uten å gjenskape tidligere aktivitet. Registrer salg separat som kontanter. Morsmålsgjennomgang, ekte iCloud-synkronisering mellom enheter og flyt på fysiske enheter er ikke verifisert. TestFlight-sandkassen kan ikke verifisere eldre brukeres rettigheter i produksjon.
 

@@ -182,7 +182,12 @@ class _CategorySheetState extends State<_CategorySheet> {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [for (final category in categories) _categoryTile(category)],
+        children: [
+          for (var i = 0; i < categories.length; i++) ...[
+            if (i > 0) Divider(height: 1, color: AppColors.overlayBorder),
+            _categoryTile(categories[i]),
+          ],
+        ],
       ),
     );
   }
@@ -205,7 +210,7 @@ class _CategorySheetState extends State<_CategorySheet> {
       ),
       trailing: PopupMenuButton<String>(
         tooltip: AssetConfig.categoryManage,
-        color: AppColors.surface,
+        color: AppColors.surfaceMenu,
         icon: Icon(Icons.more_horiz, color: AppColors.textSecondary),
         onSelected: (action) =>
             action == 'rename' ? _rename(category) : _delete(category),
@@ -261,24 +266,10 @@ Future<AssetCategory?> _showTemplateDialog(
                   onSelected: (value) => setState(() => region = value),
                 ),
                 const SizedBox(height: 12),
-                for (final template in templates)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      AssetConfig.labelForCategory(template),
-                      style: TextStyles.bodyRegular,
-                    ),
-                    subtitle: Text(
-                      _valueTypeLabel(template.calculationType),
-                      style: TextStyles.body13.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    enabled: !existing.any((item) => item.id == template.id),
-                    onTap: existing.any((item) => item.id == template.id)
-                        ? null
-                        : () => Navigator.of(dialogContext).pop(template),
-                  ),
+                for (var i = 0; i < templates.length; i++) ...[
+                  if (i > 0) Divider(height: 1, color: AppColors.overlayBorder),
+                  _templateTile(dialogContext, templates[i], existing),
+                ],
               ],
             ),
           ),
@@ -286,6 +277,26 @@ Future<AssetCategory?> _showTemplateDialog(
       },
     );
   },
+);
+
+Widget _templateTile(
+  BuildContext context,
+  AssetCategory template,
+  List<AssetCategory> existing,
+) => ListTile(
+  contentPadding: EdgeInsets.zero,
+  title: Text(
+    AssetConfig.labelForCategory(template),
+    style: TextStyles.bodyRegular,
+  ),
+  subtitle: Text(
+    _valueTypeLabel(template.calculationType),
+    style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+  ),
+  enabled: !existing.any((item) => item.id == template.id),
+  onTap: existing.any((item) => item.id == template.id)
+      ? null
+      : () => Navigator.of(context).pop(template),
 );
 
 Future<AssetCategory?> _showCustomDialog(BuildContext context) =>
@@ -312,10 +323,10 @@ Widget _templateRegionMenu({
     position: PopupMenuPosition.under,
     offset: const Offset(0, 4),
     constraints: BoxConstraints.tightFor(width: constraints.maxWidth),
-    color: AppColors.surface,
+    color: AppColors.surfaceMenu,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12),
-      side: BorderSide(color: AppColors.border),
+      side: BorderSide(color: AppColors.overlayBorder),
     ),
     onSelected: onSelected,
     itemBuilder: (context) => [
@@ -341,7 +352,7 @@ Widget _templateRegionMenu({
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.controlBorder),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -479,7 +490,7 @@ Widget _categoryDropdown<T>({
   isExpanded: true,
   borderRadius: BorderRadius.circular(12),
   menuMaxHeight: 280,
-  dropdownColor: AppColors.surface,
+  dropdownColor: AppColors.surfaceMenu,
   iconEnabledColor: AppColors.textSecondary,
   style: TextStyles.bodyRegular,
   decoration: appInputDecoration(),

@@ -669,7 +669,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      isExisting ? AppConfig.btnAdded : AppConfig.btnSave,
+                      isExisting ? AppConfig.btnAdded : AppConfig.btnAdd,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyles.body13,

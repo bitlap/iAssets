@@ -1,7 +1,8 @@
+import 'stock_entry_header.dart';
+import '../common/app_filter_dropdown.dart';
 import '../common/change_preview.dart';
 import '../../models/stock_search_models.dart';
 import '../../services/stock_quote_service.dart';
-import 'stock_style.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../config/app_config.dart';
@@ -10,7 +11,6 @@ import '../../models/stock_model.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../services/settings_service.dart';
 import '../../utils/currency_util.dart';
-import '../../utils/market_util.dart';
 import '../common/app_colors.dart';
 import '../common/app_number_field.dart';
 import '../common/app_ui.dart';
@@ -278,82 +278,19 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: AppFormSpacing.field,
                     children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceElevated,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            alignment: Alignment.center,
-                            child: Icon(
-                              Icons.show_chart,
-                              color: AppColors.accent,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.stock.companyName,
-                                  style: TextStyles.subtitle,
-                                ),
-                                Wrap(
-                                  spacing: 6,
-                                  children: [
-                                    Text(
-                                      widget.stock.symbol,
-                                      style: TextStyles.caption,
-                                    ),
-                                    Text(
-                                      MarketUtil.marketLabel(
-                                        widget.stock.marketType,
-                                      ),
-                                      key: const ValueKey('entry-market'),
-                                      style: TextStyles.caption.copyWith(
-                                        color: StockStyle.marketColor(
-                                          widget.stock.marketType,
-                                        ),
-                                      ),
-                                    ),
-                                    Text(_currency, style: TextStyles.caption),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  L10n.t('entryCurrentShares'),
-                                  textAlign: TextAlign.end,
-                                  style: TextStyles.caption,
-                                ),
-                                SensitiveText(
-                                  CurrencyUtil.formatDecimal(
-                                    widget.stock.shares,
-                                    digits: 4,
-                                  ),
-                                  textAlign: TextAlign.end,
-                                  style: TextStyles.body13,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                      StockEntryHeader(
+                        stock: widget.stock,
+                        currency: _currency,
                       ),
                       if (widget.canSelectCurrency)
                         AppFormFieldGroup(
                           label: L10n.t('customStockCurrency'),
                           child: DropdownButtonFormField<String>(
                             initialValue: _currency,
+                            dropdownColor: AppColors.surfaceMenu,
+                            borderRadius: BorderRadius.circular(12),
+                            menuMaxHeight:
+                                MediaQuery.sizeOf(context).height * .45,
                             decoration: appInputDecoration(),
                             items: ExchangeRateService.supportedCurrencies
                                 .map(
@@ -467,9 +404,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                             ? L10n.t('dividendTaxRateLabel')
                             : '${StockConfig.editFeeLabel} · $_currency',
                         child: _dividend
-                            ? DropdownButtonFormField<double>(
-                                initialValue: _tax,
-                                decoration: appInputDecoration(),
+                            ? AppFilterDropdown<double>(
+                                value: _tax,
+                                style: TextStyles.inputText,
                                 items:
                                     ([
                                           ...{0.0, .05, .1, .15, .2, .3, _tax},

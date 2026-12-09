@@ -827,8 +827,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                   ),
                 ),
               ),
-              if (_flatItems.isNotEmpty)
-                const SliverToBoxAdapter(child: SizedBox(height: 4)),
               if (_flatItems.isEmpty)
                 SliverFillRemaining(
                   hasScrollBody: false,
@@ -874,87 +872,76 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
 
   Widget _buildSectionHeader(String categoryId, bool expanded, int index) {
     final category = _categories.firstWhere((item) => item.id == categoryId);
-    final items = _assets
+    final count = _assets
         .where((asset) => asset.categoryKey == categoryId)
-        .toList();
-    final count = items.length;
+        .length;
     final total = _totalByCategory(widget.currency)[categoryId] ?? 0;
-    final icon = assetCategoryIcon(category);
-    final iconColor = assetCategoryColor(category);
     final label = AssetConfig.labelForCategory(category);
-
     final sym = CurrencyUtil.getSymbol(widget.currency);
-
     return ReorderableDelayedDragStartListener(
       key: ValueKey('section_$categoryId'),
       index: index,
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        decoration: BoxDecoration(
-          color: AssetStyle.tint(iconColor),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AssetStyle.border(iconColor)),
-        ),
-        child: Row(
-          children: [
-            ReorderableDragStartListener(
-              index: index,
-              child: Container(
-                width: 24,
-                height: 24,
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.drag_indicator,
-                  size: 20,
-                  color: iconColor.withValues(alpha: 0.5),
+      child: Padding(
+        padding: EdgeInsetsDirectional.fromSTEB(20, index == 0 ? 0 : 12, 20, 6),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _toggleSection(categoryId),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 28),
+            child: Row(
+              children: [
+                Icon(
+                  assetCategoryIcon(category),
+                  size: 18,
+                  color: assetCategoryColor(category),
                 ),
-              ),
-            ),
-            Icon(icon, size: 20, color: iconColor),
-            const SizedBox(width: 6),
-            Expanded(
-              child: GestureDetector(
-                onTap: () => _toggleSection(categoryId),
-                behavior: HitTestBehavior.opaque,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text.rich(
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
                         TextSpan(
-                          children: [
-                            TextSpan(text: label, style: TextStyles.subtitle),
-                            TextSpan(
-                              text: ' ($count)',
-                              style: TextStyles.body13.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textSecondary,
-                              ),
-                            ),
-                          ],
+                          text: label,
+                          style: TextStyles.listTileTitle.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                        TextSpan(
+                          text: '($count)',
+                          style: TextStyles.body13.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    SensitiveText(
-                      '$sym${CurrencyUtil.formatCompact(total)}',
-                      style: TextStyles.bodyMedium,
-                    ),
-                    const SizedBox(width: 4),
-                    Icon(
-                      expanded
-                          ? Icons.keyboard_arrow_up
-                          : Icons.keyboard_arrow_down,
-                      size: 18,
-                      color: AppColors.textTertiary,
-                    ),
-                  ],
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-              ),
+                const SizedBox(width: 12),
+                Flexible(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: SensitiveText(
+                      '$sym${CurrencyUtil.formatCompact(total)}',
+                      style: TextStyles.listTileTitle.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                      textAlign: TextAlign.end,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Icon(
+                  expanded
+                      ? Icons.keyboard_arrow_up
+                      : Icons.keyboard_arrow_down,
+                  size: 18,
+                  color: AppColors.textTertiary,
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -1112,7 +1099,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           ? null
           : PopupMenuButton<Object>(
               tooltip: AssetConfig.assetActions,
-              color: AppColors.surface,
+              color: AppColors.surfaceMenu,
               icon: Icon(
                 Icons.more_horiz,
                 size: 18,

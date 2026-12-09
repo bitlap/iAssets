@@ -101,7 +101,7 @@ void main() {
               await tester.tap(find.byType(DropdownButtonFormField<String>));
               await tester.pumpAndSettle();
               await tester.scrollUntilVisible(
-                find.text('SEK').last,
+                find.text('SEK'),
                 100,
                 scrollable: find.byType(Scrollable).last,
               );

@@ -1,5 +1,5 @@
-• Kontrollér: Aktiehandlinger og historik, sikkerhedskopiering, eksport og aktivformularer bruger bundpaneler, der tilpasser højden til indholdet og kan rulles efter behov.
-• Kontrollér: Ved redigering af handler, udbytte og aktiver sammenlignes kun ændrede felter løbende med deres oprindelige værdier. Sammenligningen skjules, når den oprindelige værdi gendannes.
+• Aktivkategorier har enkle overskrifter med ikon, navn og antal i parentes til venstre og total til højre. Mindre luft over første kategori; tryk og hold for at ændre rækkefølgen som før. Der er tilføjet skillelinjer mellem kategorier i listerne for aktiver og skabeloner. Titler i aktivhistorikken har samme skriftstørrelse og vægt som aktieposter.
+• Ensartet redigering af handels- og udbytteposter med aktielogoer og kort i samme højde. Tekstombrydning på små skærme og med større skrift bevares.
 
 Historikken starter med denne opdatering uden at genskabe tidligere aktivitet. Registrér salg separat som kontanter. Modersmålsrevision, reel iCloud-synkronisering mellem enheder og forløb på fysiske enheder er ikke verificeret. TestFlight-sandkassen kan ikke verificere ældre brugeres berettigelse i produktion.
 

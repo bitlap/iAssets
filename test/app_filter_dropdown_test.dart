@@ -46,6 +46,7 @@ void main() {
           matching: find.byType(DropdownButton<String>),
         ),
       );
+      expect(button.dropdownColor, AppColors.surfaceMenu);
       expect(button.style!.fontFamily, 'ReviewFont');
       expect(button.style!.fontFamilyFallback, ['ReviewCJK']);
       FocusNode focus() => tester

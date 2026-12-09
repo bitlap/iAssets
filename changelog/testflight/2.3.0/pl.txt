@@ -1,5 +1,5 @@
-• Sprawdź: Operacje i historia akcji, kopie zapasowe, eksport oraz formularze aktywów korzystają z dolnych paneli, które dopasowują wysokość do treści i umożliwiają przewijanie.
-• Sprawdź: Podczas edycji transakcji, dywidend i aktywów porównanie przed i po aktualizuje się na bieżąco i pokazuje tylko zmienione pola. Przywrócenie pierwotnej wartości ukrywa porównanie.
+• Kategorie aktywów mają proste nagłówki: ikona, nazwa i liczba w nawiasach po lewej, suma po prawej. Zmniejszono odstęp nad pierwszą kategorią; zmiana kolejności przez przytrzymanie nadal działa. Dodano separatory kategorii na listach dodawania aktywów i szablonów. Rozmiar i grubość czcionki tytułów historii aktywów są takie same jak w rejestrze akcji.
+• Ujednolicono edycję transakcji i dywidend, dodano logotypy akcji i karty o równej wysokości, zachowując zawijanie tekstu na małych ekranach i przy dużej czcionce.
 
 Historia zaczyna się od tej aktualizacji, bez odtwarzania przeszłości. Sprzedaż zapisuj osobno jako gotówkę. Nie zweryfikowano korekty przez rodzimych użytkowników języka, rzeczywistej synchronizacji iCloud między urządzeniami ani obsługi na urządzeniach fizycznych. Piaskownica TestFlight nie weryfikuje uprawnień dawnych użytkowników w środowisku produkcyjnym.
 

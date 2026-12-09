@@ -1,5 +1,5 @@
-• Verifique: Ações e registros de ações, backup, exportação e formulários de ativos usam painéis inferiores que se ajustam ao conteúdo, com rolagem quando necessário.
-• Verifique: Os editores de operações, dividendos e ativos comparam em tempo real apenas os campos alterados. Ao restaurar o valor original, a comparação é ocultada.
+• As categorias de ativos têm cabeçalhos simples com ícone, nome e quantidade entre parênteses à esquerda e total à direita. Menos espaço acima da primeira categoria; mantenha pressionado para reordenar. Adicionadas divisórias entre categorias nas listas de ativos e modelos; os títulos do histórico de ativos usam o mesmo tamanho e peso de fonte dos registros de ações.
+• Edição de operações e dividendos unificada com logos das ações e cartões de mesma altura, preservando a quebra de linha em telas pequenas e com fontes maiores.
 
 O histórico começa nesta atualização, sem reconstruir o passado. Registre as vendas separadamente em dinheiro. A revisão por falantes nativos, a sincronização real do iCloud entre dispositivos e os fluxos em aparelhos físicos não foram verificados. O ambiente de testes do TestFlight não verifica a elegibilidade de usuários antigos em produção.
 

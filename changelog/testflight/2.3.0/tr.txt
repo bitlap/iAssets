@@ -1,5 +1,5 @@
-• Lütfen kontrol edin: Hisse işlemleri ve kayıtları, yedekleme, dışa aktarma ve varlık formları içeriğe göre yüksekliği ayarlanan ve gerektiğinde kaydırılabilen alt paneller kullanır.
-• Lütfen kontrol edin: İşlem, temettü ve varlık düzenleyicileri yalnızca değişen alanları anında önce ve sonra olarak karşılaştırır. İlk değere dönüldüğünde karşılaştırma gizlenir.
+• Varlık kategorileri solda simge, ad ve parantez içinde adet, sağda toplam içeren sade başlıklar kullanır. İlk kategorinin üstündeki boşluk azaltıldı; basılı tutarak sıralama korunur. Varlık ekleme ve şablon listelerinde kategoriler arasına ayraçlar eklendi. Varlık etkinliği başlıklarının yazı boyutu ve kalınlığı hisse kayıtlarıyla eşleştirildi.
+• İşlem ve temettü kayıtlarının düzenleme görünümü, hisse logoları ve eşit yükseklikte kartlarla birleştirildi. Küçük ekranlarda ve büyük yazı tiplerinde satır kaydırma korundu.
 
 Geçmiş bu güncellemeyle başlar; eski işlemler oluşturulmaz. Satış gelirini ayrıca nakit olarak kaydedin. Ana dil incelemesi, gerçek cihazlar arası iCloud eşzamanlama ve fiziksel cihaz akışları doğrulanmadı. TestFlight test ortamı üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
 

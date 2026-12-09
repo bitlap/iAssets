@@ -1,5 +1,5 @@
-• Controleer: Aandelenacties en -gegevens, back-ups, export en vermogensformulieren gebruiken onderste panelen die zich aan de inhoud aanpassen en zo nodig kunnen scrollen.
-• Controleer: Bij het bewerken van transacties, dividend en vermogen worden alleen gewijzigde velden direct naast hun oude waarden getoond. Bij herstel van de oorspronkelijke waarde verdwijnt de vergelijking.
+• Vermogenscategorieën hebben compacte koppen met links het pictogram, de naam en het aantal tussen haakjes, en rechts het totaal. Minder ruimte boven de eerste categorie; lang indrukken om te sorteren blijft mogelijk. Scheidingslijnen onderscheiden categorieën in de lijsten voor activa en sjablonen. Titels van de vermogenshistorie hebben dezelfde lettergrootte en dikte als aandelenrecords.
+• Handels- en dividendrecords krijgen dezelfde bewerkingsindeling met aandelenlogo’s en even hoge kaarten, met behoud van tekstomloop op kleine schermen en bij grotere letters.
 
 De historie begint bij deze update, zonder eerdere activiteiten te reconstrueren. Leg verkopen apart vast als liquide middelen. Controle door moedertaalsprekers, echte iCloud-synchronisatie tussen apparaten en stappen op fysieke apparaten zijn niet geverifieerd. De TestFlight-sandbox verifieert geen rechten van bestaande gebruikers in productie.
 

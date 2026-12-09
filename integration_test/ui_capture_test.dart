@@ -1,3 +1,5 @@
+import 'package:assets/services/crypto/crypto_store.dart';
+import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
 import 'package:assets/widgets/settings_page.dart';
 import 'package:assets/widgets/records/records_div_tab.dart';
 import 'package:assets/widgets/common/change_preview.dart';
@@ -66,6 +68,17 @@ void main() {
         shares: 100,
       ),
     ];
+    trades.add(
+      OperationRecord(
+        date: DateTime(2026, 11, 20),
+        type: StockConfig.opSellType,
+        description: 'Close AAPL',
+        action: TradeAction.close,
+        amount: 230,
+        shares: 20,
+        fee: 1.5,
+      ),
+    );
     await IcloudStorage.saveStocks([stock], {'AAPL': trades}, {});
     await IcloudStorage.saveAssets([], restoredActivity: []);
     final cash = CashAccount(
@@ -115,9 +128,13 @@ void main() {
       await tester.pump();
     }
 
-    Future<void> capture(String name, {bool comparison = false}) async {
+    Future<void> capture(
+      String name, {
+      bool comparison = false,
+      bool preserveScroll = false,
+    }) async {
       final forms = find.byType(TradeEntrySheet);
-      if (forms.evaluate().isNotEmpty) {
+      if (!preserveScroll && forms.evaluate().isNotEmpty) {
         final scroll = find.descendant(
           of: forms,
           matching: find.byType(Scrollable),
@@ -134,8 +151,10 @@ void main() {
         }
       }
       FocusManager.instance.primaryFocus?.unfocus();
-      // 页面或主题切换后完整重绘，再进行原生截图。
-      await binding.reassembleApplication();
+      // 刷新所有绘制层，避免模拟器复用主题切换前的文字图层。
+      for (final renderObject in tester.allRenderObjects) {
+        renderObject.markNeedsPaint();
+      }
       await tester.pumpAndSettle(
         const Duration(milliseconds: 100),
         EnginePhase.sendSemanticsUpdate,
@@ -177,6 +196,22 @@ void main() {
         );
       }
 
+      if (const bool.fromEnvironment('IASSETS_CRYPTO_ONLY')) {
+        final cryptoStore = CryptoStore();
+        await sheet(AddExchangeSheet(store: cryptoStore));
+        await capture('$theme-crypto-account-regular');
+        await tester.tap(find.byKey(const ValueKey('crypto-role-lead')));
+        await tester.pumpAndSettle();
+        await capture('$theme-crypto-lead-futures');
+        await tester.tap(find.byKey(const ValueKey('crypto-market-spot')));
+        await tester.pumpAndSettle();
+        await capture('$theme-crypto-lead-spot');
+        Navigator.of(tester.element(find.byType(AddExchangeSheet))).pop();
+        await tester.pumpAndSettle();
+        cryptoStore.dispose();
+        continue;
+      }
+
       await sheet(
         RecordsDialog(
           stock: stock,
@@ -200,6 +235,12 @@ void main() {
       await capture('$theme-stock-record-edit');
       await tester.tap(find.byIcon(Icons.close).last);
       await tester.pumpAndSettle();
+      await tester.tap(find.text('${StockConfig.opClosePosition} AAPL'));
+      await tester.pumpAndSettle();
+      await type(find.byType(TextField).first, '235');
+      await capture('$theme-stock-close-edit');
+      await tester.tap(find.byIcon(Icons.close).last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text(StockConfig.recordsDivTab));
       await tester.pumpAndSettle();
       await capture('$theme-stock-dividends');
@@ -215,6 +256,15 @@ void main() {
       await type(find.byType(TextField).at(0), '0.30');
       await type(find.byType(TextField).at(1), '80');
       await capture('$theme-dividend-edit');
+      final taxField = find.byType(DropdownButtonFormField<double>);
+      await tester.ensureVisible(taxField);
+      await tester.pumpAndSettle();
+      await tester.tap(taxField);
+      await tester.pumpAndSettle();
+      await capture('$theme-dividend-tax-menu', preserveScroll: true);
+      await tester.tap(find.text('20.00%').last);
+      await tester.pumpAndSettle();
+
       await capture('$theme-dividend-comparison', comparison: true);
       Navigator.of(tester.element(find.byType(TradeEntrySheet))).pop();
       await tester.pumpAndSettle();

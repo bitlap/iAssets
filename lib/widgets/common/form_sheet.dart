@@ -9,18 +9,20 @@ class AppSheetForm extends StatelessWidget {
   final List<Widget> fields;
   final VoidCallback onConfirm;
   final String confirmText;
+  final bool closeButtonOnRight;
   const AppSheetForm({
     super.key,
     required this.title,
     required this.fields,
     required this.onConfirm,
     required this.confirmText,
+    this.closeButtonOnRight = true,
   });
 
   @override
   Widget build(BuildContext context) => AppFormSheet(
     title: title,
-    closeButtonOnRight: true,
+    closeButtonOnRight: closeButtonOnRight,
     onClose: () => Navigator.pop(context),
     child: Column(
       mainAxisSize: MainAxisSize.min,
@@ -142,8 +144,16 @@ class AppFormSheet extends StatelessWidget {
     child: ConstrainedBox(
       constraints: appSheetConstraints(context),
       child: Material(
-        color: backgroundColor ?? AppColors.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        color: backgroundColor ?? AppColors.surfaceOverlay,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          side: BorderSide(
+            color: AppColors.isDark
+                ? AppColors.overlayBorder
+                : Colors.transparent,
+          ),
+        ),
         child: SafeArea(
           top: false,
           child: Column(
@@ -221,7 +231,7 @@ InputDecoration appInputDecoration({
 }) {
   final border = OutlineInputBorder(
     borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: AppColors.border),
+    borderSide: BorderSide(color: AppColors.controlBorder),
   );
   return InputDecoration(
     labelText: labelText,
