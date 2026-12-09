@@ -1,6 +1,6 @@
 # 更新日志与产品描述
 
-当前源码版本为 **2.3.0+28**，[2.3.0 更新说明](2.3.0.md) 已覆盖语言注册表中的全部 33 种语言。本轮只修改源码与本地文案，未上传 TestFlight、提交商店审核或发布 GitHub Release。
+当前源码版本为 **2.3.0+28**，[2.3.0 更新说明](2.3.0.md) 已覆盖语言注册表中的全部 33 种语言。[构建 28](../docs/release-checks/2.3.0-28-testflight.md) 已上传并通过 Apple 处理，可供 TestFlight 内部测试，32 个平台语言条目的测试说明已逐项保存并回读。本轮未提交商店审核或发布 GitHub Release。
 
 上一轮 2.2.0 的内测说明对应 [TestFlight 构建 27](../docs/release-checks/2.2.0-27-testflight.md)。App Store 从原构建 22 替换为 [构建 27 并重新送审](../docs/release-checks/2.2.0-27-app-store.md) 的结果按该次记录保留，不代表当前后台状态。GitHub Release 仅显示简体中文、繁体中文和英文；本地更新日志保留全部语言。GitHub Latest、内测可用和商店上架是不同状态，完整时序见 [发布记录索引](../docs/release-checks/README.md)。
 
