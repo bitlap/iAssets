@@ -1,14 +1,16 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 import 'dialog_utils.dart';
 
 /// 编辑表单共用固定底部按钮，正文随键盘和窗口变化滚动。
-class AppSheetForm extends StatelessWidget {
+class AppSheetForm extends StatefulWidget {
   final String title;
   final List<Widget> fields;
-  final VoidCallback onConfirm;
+  final FutureOr<void> Function() onConfirm;
   final String confirmText;
+  final String? errorText;
   final bool closeButtonOnRight;
   const AppSheetForm({
     super.key,
@@ -16,39 +18,83 @@ class AppSheetForm extends StatelessWidget {
     required this.fields,
     required this.onConfirm,
     required this.confirmText,
+    this.errorText,
     this.closeButtonOnRight = true,
   });
 
   @override
-  Widget build(BuildContext context) => AppFormSheet(
-    title: title,
-    closeButtonOnRight: closeButtonOnRight,
-    onClose: () => Navigator.pop(context),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Flexible(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppFormSpacing.inset),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: fields,
+  State<AppSheetForm> createState() => _AppSheetFormState();
+}
+
+class _AppSheetFormState extends State<AppSheetForm> {
+  bool _saving = false;
+
+  Future<void> _submit() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    FocusScope.of(context).unfocus();
+    try {
+      await widget.onConfirm();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: !_saving,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onVerticalDragUpdate: _saving ? (_) {} : null,
+      child: AppFormSheet(
+        title: widget.title,
+        closeButtonOnRight: widget.closeButtonOnRight,
+        onClose: _saving ? null : () => Navigator.pop(context),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: AbsorbPointer(
+                absorbing: _saving,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(AppFormSpacing.inset),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: widget.fields,
+                  ),
+                ),
+              ),
             ),
-          ),
-        ),
-        Divider(height: 1, color: AppColors.border),
-        Padding(
-          padding: const EdgeInsets.all(AppFormSpacing.inset),
-          child: SizedBox(
-            width: double.infinity,
-            child: confirmButton(
-              onTap: onConfirm,
-              text: confirmText,
-              bgColor: AppColors.primaryButton,
+            const AppDivider(height: 1),
+            Padding(
+              padding: const EdgeInsets.all(AppFormSpacing.inset),
+              child: SizedBox(
+                width: double.infinity,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (widget.errorText != null) ...[
+                      Text(
+                        widget.errorText!,
+                        style: TextStyles.body13.copyWith(
+                          color: AppColors.danger,
+                        ),
+                      ),
+                      const SizedBox(height: AppFormSpacing.label),
+                    ],
+                    confirmButton(
+                      onTap: _saving ? null : _submit,
+                      text: widget.confirmText,
+                      bgColor: AppColors.primaryButton,
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
+          ],
         ),
-      ],
+      ),
     ),
   );
 }
@@ -134,7 +180,7 @@ class AppFormSheet extends StatelessWidget {
     this.onClose,
     this.action,
     this.backgroundColor,
-    this.closeButtonOnRight = false,
+    this.closeButtonOnRight = true,
   });
 
   @override
@@ -142,7 +188,9 @@ class AppFormSheet extends StatelessWidget {
     duration: const Duration(milliseconds: 180),
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
     child: ConstrainedBox(
-      constraints: appSheetConstraints(context),
+      constraints: appSheetConstraints(
+        context,
+      ).copyWith(minWidth: MediaQuery.sizeOf(context).width),
       child: Material(
         color: backgroundColor ?? AppColors.surfaceOverlay,
         clipBehavior: Clip.antiAlias,
@@ -207,7 +255,7 @@ class AppFormSheet extends StatelessWidget {
                   ],
                 ),
               ),
-              Divider(height: 1, color: AppColors.border),
+              const AppDivider(height: 1),
               Flexible(child: child),
             ],
           ),

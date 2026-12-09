@@ -87,6 +87,7 @@ class _BalanceDialog extends StatefulWidget {
   final String hintName;
   final String defaultCurrency;
   final int assetCount;
+  final Future<bool> Function(AssetBase)? onSave;
   final AssetBase? asset;
 
   const _BalanceDialog({
@@ -96,6 +97,7 @@ class _BalanceDialog extends StatefulWidget {
     required this.hintName,
     required this.defaultCurrency,
     required this.assetCount,
+    this.onSave,
     this.asset,
   });
 
@@ -104,6 +106,7 @@ class _BalanceDialog extends StatefulWidget {
 }
 
 class _BalanceDialogState extends State<_BalanceDialog> {
+  final _draftId = DateTime.now().microsecondsSinceEpoch.toString();
   late TextEditingController nameCtrl;
   late TextEditingController balanceCtrl;
   late String currency;
@@ -136,8 +139,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
   }
 
   AssetBase _buildResult(double balance) {
-    final id =
-        widget.asset?.id ?? DateTime.now().millisecondsSinceEpoch.toString();
+    final id = widget.asset?.id ?? _draftId;
     switch (widget.assetType) {
       case AssetType.cash:
         return CashAccount(
@@ -179,13 +181,15 @@ class _BalanceDialogState extends State<_BalanceDialog> {
     return AppSheetForm(
       title: isEdit ? widget.titleEdit : widget.titleAdd,
       confirmText: AssetConfig.categorySave,
-      onConfirm: () {
+      onConfirm: () async {
         final balance = CurrencyUtil.parseInput(balanceCtrl.text);
         if (balance == null || balance < 0) {
           CenterToast.error(context, AssetConfig.toastInvalidBalance);
           return;
         }
-        Navigator.pop(context, _buildResult(balance));
+        final result = _buildResult(balance);
+        if (widget.onSave != null && !await widget.onSave!(result)) return;
+        if (context.mounted) Navigator.pop(context, result);
       },
       fields: [
         Text(
@@ -246,6 +250,7 @@ Future<CashAccount?> showCashAssetDialog(
   CashAccount? cash,
   required String defaultCurrency,
   required int assetCount,
+  Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<CashAccount>(
     context: context,
@@ -256,6 +261,7 @@ Future<CashAccount?> showCashAssetDialog(
       hintName: AssetConfig.hintCashName,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      onSave: onSave,
       asset: cash,
     ),
   );
@@ -266,6 +272,7 @@ Future<CurrentAccount?> showCurrentAssetDialog(
   CurrentAccount? account,
   required String defaultCurrency,
   required int assetCount,
+  Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<CurrentAccount>(
     context: context,
@@ -276,6 +283,7 @@ Future<CurrentAccount?> showCurrentAssetDialog(
       hintName: AssetConfig.hintCurrentName,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      onSave: onSave,
       asset: account,
     ),
   );
@@ -286,6 +294,7 @@ Future<ProvidentFundAccount?> showProvidentFundAssetDialog(
   ProvidentFundAccount? account,
   required String defaultCurrency,
   required int assetCount,
+  Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<ProvidentFundAccount>(
     context: context,
@@ -296,6 +305,7 @@ Future<ProvidentFundAccount?> showProvidentFundAssetDialog(
       hintName: AssetConfig.hintProvidentFundName,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      onSave: onSave,
       asset: account,
     ),
   );
@@ -308,12 +318,14 @@ class _TimeDepositDialog extends StatefulWidget {
   final bool rollover;
   final String defaultCurrency;
   final int assetCount;
+  final Future<bool> Function(AssetBase)? onSave;
 
   const _TimeDepositDialog({
     this.td,
     this.rollover = false,
     required this.defaultCurrency,
     required this.assetCount,
+    this.onSave,
   });
 
   @override
@@ -321,6 +333,7 @@ class _TimeDepositDialog extends StatefulWidget {
 }
 
 class _TimeDepositDialogState extends State<_TimeDepositDialog> {
+  final _draftId = DateTime.now().microsecondsSinceEpoch.toString();
   late TextEditingController nameCtrl;
   late TextEditingController principalCtrl;
   late TextEditingController rateCtrl;
@@ -373,7 +386,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           ? AssetConfig.titleEditTD
           : AssetConfig.titleAddTD,
       confirmText: AssetConfig.categorySave,
-      onConfirm: () {
+      onConfirm: () async {
         final principal = CurrencyUtil.parseInput(principalCtrl.text);
         final rate = CurrencyUtil.parseInput(rateCtrl.text);
         if (principal == null || principal <= 0) {
@@ -385,7 +398,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           return;
         }
         final updated = TimeDeposit(
-          id: widget.td?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+          id: widget.td?.id ?? _draftId,
           sortOrder: widget.td?.sortOrder ?? widget.assetCount,
           categoryId: widget.td?.categoryId,
           currency: currency,
@@ -398,7 +411,8 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           createdAt: widget.td?.createdAt ?? DateTime.now(),
           updatedAt: DateTime.now(),
         );
-        Navigator.pop(context, updated);
+        if (widget.onSave != null && !await widget.onSave!(updated)) return;
+        if (context.mounted) Navigator.pop(context, updated);
       },
       fields: [
         if (widget.rollover) ...[
@@ -598,6 +612,7 @@ Future<TimeDeposit?> showTimeDepositDialog(
   bool rollover = false,
   required String defaultCurrency,
   required int assetCount,
+  Future<bool> Function(AssetBase)? onSave,
 }) {
   assert(!rollover || td != null);
   return showAppBottomSheet<TimeDeposit>(
@@ -607,6 +622,7 @@ Future<TimeDeposit?> showTimeDepositDialog(
       rollover: rollover,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      onSave: onSave,
     ),
   );
 }
@@ -617,11 +633,13 @@ class _WealthProductDialog extends StatefulWidget {
   final WealthProduct? wp;
   final String defaultCurrency;
   final int assetCount;
+  final Future<bool> Function(AssetBase)? onSave;
 
   const _WealthProductDialog({
     this.wp,
     required this.defaultCurrency,
     required this.assetCount,
+    this.onSave,
   });
 
   @override
@@ -629,6 +647,7 @@ class _WealthProductDialog extends StatefulWidget {
 }
 
 class _WealthProductDialogState extends State<_WealthProductDialog> {
+  final _draftId = DateTime.now().microsecondsSinceEpoch.toString();
   late TextEditingController nameCtrl;
   late TextEditingController sharesCtrl;
   late TextEditingController navCtrl;
@@ -667,7 +686,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
     return AppSheetForm(
       title: isEdit ? AssetConfig.titleEditWP : AssetConfig.titleAddWP,
       confirmText: AssetConfig.categorySave,
-      onConfirm: () {
+      onConfirm: () async {
         final shares = CurrencyUtil.parseInput(sharesCtrl.text);
         final nav = CurrencyUtil.parseInput(navCtrl.text);
         if (shares == null || shares <= 0) {
@@ -679,7 +698,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
           return;
         }
         final updated = WealthProduct(
-          id: widget.wp?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+          id: widget.wp?.id ?? _draftId,
           sortOrder: widget.wp?.sortOrder ?? widget.assetCount,
           currency: currency,
           name: nameCtrl.text.trim(),
@@ -688,7 +707,8 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
           createdAt: widget.wp?.createdAt ?? DateTime.now(),
           updatedAt: DateTime.now(),
         );
-        Navigator.pop(context, updated);
+        if (widget.onSave != null && !await widget.onSave!(updated)) return;
+        if (context.mounted) Navigator.pop(context, updated);
       },
       fields: [
         _label(AssetConfig.fieldName),
@@ -774,6 +794,7 @@ Future<WealthProduct?> showWealthProductDialog(
   WealthProduct? wp,
   required String defaultCurrency,
   required int assetCount,
+  Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<WealthProduct>(
     context: context,
@@ -781,6 +802,7 @@ Future<WealthProduct?> showWealthProductDialog(
       wp: wp,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      onSave: onSave,
     ),
   );
 }
@@ -799,28 +821,7 @@ Widget _dialogTextField(TextEditingController ctrl, String hint) {
     controller: ctrl,
     keyboardType: TextInputType.text,
     style: TextStyles.sectionTitleRegular,
-    decoration: InputDecoration(
-      hintText: hint,
-      hintStyle: TextStyles.hintText.copyWith(
-        fontSize: 13,
-        color: AppColors.textTertiary,
-      ),
-      filled: true,
-      fillColor: AppColors.surface,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: AppColors.border),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: AppColors.border),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: AppColors.textTertiary),
-      ),
-    ),
+    decoration: appInputDecoration(hintText: hint),
   );
 }
 
@@ -839,7 +840,7 @@ Widget _dateButton(DateTime date, VoidCallback onTap) {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.controlBorder),
       ),
       child: Row(
         children: [
@@ -877,17 +878,19 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
                   button.size,
               Offset.zero & overlay.size,
             ),
-            color: AppColors.surface,
+            color: AppColors.surfaceMenu,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-              side: BorderSide(color: AppColors.border),
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: AppColors.overlayBorder),
             ),
-            constraints: const BoxConstraints(maxHeight: 300),
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(btnCtx).height * .45,
+            ),
             items: options.map((m) {
               final isSel = m == selected;
               return PopupMenuItem<int>(
                 value: m,
-                height: 36,
+                height: 48,
                 child: Row(
                   children: [
                     SizedBox(
@@ -921,7 +924,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: AppColors.controlBorder),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

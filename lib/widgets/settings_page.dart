@@ -1,3 +1,5 @@
+import 'common/app_choice_chip.dart';
+import 'common/app_option_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -275,6 +277,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ValueListenableBuilder<bool>(
             valueListenable: PrivacyService.instance.biometricLock,
             builder: (context, enabled, _) => SwitchListTile(
+              minTileHeight: AppOptionSpacing.height,
               secondary: Icon(Icons.fingerprint, color: AppColors.accent),
               title: Text(L10n.t('privacyBiometricLock')),
               subtitle: Text(L10n.t('privacyBiometricHint')),
@@ -317,6 +320,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ValueListenableBuilder<bool>(
             valueListenable: PrivacyService.instance.hideAmounts,
             builder: (context, hidden, _) => SwitchListTile(
+              minTileHeight: AppOptionSpacing.height,
               secondary: Icon(Icons.shield_outlined, color: AppColors.accent),
               title: Text(L10n.t('privacyHideAmounts')),
               subtitle: Text(L10n.t('privacyHideHint')),
@@ -343,7 +347,12 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Widget _buildMarketColorTile() {
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 8, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        14,
+        AppOptionSpacing.vertical,
+        8,
+        AppOptionSpacing.vertical,
+      ),
       child: Row(
         children: [
           Container(
@@ -416,6 +425,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
+        minTileHeight: AppOptionSpacing.height,
         initiallyExpanded: isExpanded,
         onExpansionChanged: onExpansionChanged,
         tilePadding: const EdgeInsetsDirectional.fromSTEB(14, 0, 12, 0),
@@ -586,6 +596,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
+        minTileHeight: AppOptionSpacing.height,
         initiallyExpanded: _isFeeExpanded,
         onExpansionChanged: (expanded) =>
             setState(() => _isFeeExpanded = expanded),
@@ -677,34 +688,15 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Widget _buildFeeTypeChip(String label, String type) {
     final isSelected = _selectedFeeType == type;
-    return GestureDetector(
-      onTap: () async {
+    return appChoiceChip(
+      label: Text(label),
+      selected: isSelected,
+      showCheckmark: false,
+      onSelected: (_) async {
         setState(() => _selectedFeeType = type);
         await SettingsService.setDefaultFeeType(type);
         widget.onSettingsChanged?.call();
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? Colors.teal.withValues(alpha: 0.2)
-              : AppColors.surface,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: isSelected
-                ? Colors.teal.withValues(alpha: 0.5)
-                : AppColors.border,
-            width: 0.5,
-          ),
-        ),
-        child: Text(
-          label,
-          style: TextStyles.body13.copyWith(
-            color: isSelected ? Colors.teal : Colors.grey[300],
-            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-          ),
-        ),
-      ),
     );
   }
 
@@ -737,7 +729,7 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget _buildGroupDivider() {
     return Padding(
       padding: const EdgeInsetsDirectional.only(start: 48),
-      child: Divider(height: 1, color: AppColors.border, thickness: 0.5),
+      child: const AppDivider(height: 1),
     );
   }
 
@@ -749,6 +741,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
+        minTileHeight: AppOptionSpacing.height,
         initiallyExpanded: _isSortExpanded,
         onExpansionChanged: (expanded) =>
             setState(() => _isSortExpanded = expanded),
@@ -788,50 +781,19 @@ class _SettingsPageState extends State<SettingsPage> {
           size: 22,
         ),
         children: [
-          ...sortOptions.map((option) {
-            final key = option['key']!;
-            final label = option['label']!;
-            final isSelected = _selectedSortColumn == key;
-            return InkWell(
-              onTap: () => _onSortChanged(key),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? AppColors.accent.withValues(alpha: 0.08)
-                      : null,
-                ),
-                child: Row(
-                  children: [
-                    const SizedBox(width: 42),
-                    Expanded(
-                      child: Text(
-                        label,
-                        style: TextStyles.body13.copyWith(
-                          fontSize: 14,
-                          color: isSelected
-                              ? AppColors.accent
-                              : Colors.grey[300],
-                          fontWeight: isSelected
-                              ? FontWeight.w600
-                              : FontWeight.normal,
-                        ),
-                      ),
-                    ),
-                    if (isSelected)
-                      Icon(Icons.check, size: 18, color: AppColors.accent),
-                  ],
-                ),
-              ),
+          ...sortOptions.asMap().entries.map((entry) {
+            final option = entry.value;
+            return SettingsSelectableItem(
+              label: option['label']!,
+              isSelected: _selectedSortColumn == option['key'],
+              isLast: entry.key == sortOptions.length - 1,
+              onTap: () => _onSortChanged(option['key']!),
             );
           }),
           // 排序方向切换
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 56),
-            child: Divider(height: 1, color: AppColors.border, thickness: 0.5),
+            child: const AppDivider(height: 1),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
@@ -847,7 +809,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    ChoiceChip(
+                    appChoiceChip(
                       avatar: const Icon(Icons.arrow_upward, size: 16),
                       label: Text(SettingsConfig.sortAscending),
                       selected: _isSortAscending,
@@ -858,7 +820,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         }
                       },
                     ),
-                    ChoiceChip(
+                    appChoiceChip(
                       avatar: const Icon(Icons.arrow_downward, size: 16),
                       label: Text(SettingsConfig.sortDescending),
                       selected: !_isSortAscending,
@@ -953,7 +915,12 @@ class _SettingsPageState extends State<SettingsPage> {
     VoidCallback? onHelp,
   }) {
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 8, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        14,
+        AppOptionSpacing.vertical,
+        8,
+        AppOptionSpacing.vertical,
+      ),
       child: Row(
         children: [
           Container(
@@ -1027,11 +994,20 @@ class _SettingsPageState extends State<SettingsPage> {
         backgroundColor: AppColors.surfaceOverlay,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: Container(
-          constraints: const BoxConstraints(maxWidth: 400, maxHeight: 420),
+          constraints: BoxConstraints(
+            maxWidth: 560,
+            maxHeight:
+                (MediaQuery.sizeOf(ctx).height -
+                        MediaQuery.viewInsetsOf(ctx).bottom -
+                        MediaQuery.paddingOf(ctx).vertical -
+                        48)
+                    .clamp(0.0, double.infinity) *
+                .9,
+          ),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.border, width: 0.5),
+            border: Border.all(color: AppColors.overlayBorder, width: 0.5),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1078,21 +1054,10 @@ class _SettingsPageState extends State<SettingsPage> {
               const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
-                child: TextButton(
-                  onPressed: () => Navigator.pop(ctx),
-                  style: TextButton.styleFrom(
-                    backgroundColor: AppColors.primaryButton,
-                    foregroundColor: AppColors.onAccent,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: Text(
-                    AppConfig.btnClose,
-                    style: TextStyles.body13.copyWith(
-                      color: AppColors.onAccent,
-                    ),
-                  ),
+                child: confirmButton(
+                  onTap: () => Navigator.pop(ctx),
+                  text: AppConfig.btnClose,
+                  bgColor: AppColors.primaryButton,
                 ),
               ),
             ],
@@ -1157,26 +1122,32 @@ class _SettingsPageState extends State<SettingsPage> {
   }) {
     return InkWell(
       onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 11, 14, 11),
-        child: Row(
-          children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: iconColor.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(8),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppOptionSpacing.height),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: AppOptionSpacing.vertical,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icon, size: 18, color: iconColor),
               ),
-              child: Icon(icon, size: 18, color: iconColor),
-            ),
-            const SizedBox(width: 10),
-            Expanded(child: Text(label, style: TextStyles.bodyMedium)),
-            if (trailing != null)
-              Text(trailing, style: TextStyles.caption.copyWith(fontSize: 14))
-            else if (onTap != null)
-              Icon(Icons.chevron_right, size: 18, color: AppColors.grey600),
-          ],
+              const SizedBox(width: 10),
+              Expanded(child: Text(label, style: TextStyles.bodyMedium)),
+              if (trailing != null)
+                Text(trailing, style: TextStyles.caption.copyWith(fontSize: 14))
+              else if (onTap != null)
+                Icon(Icons.chevron_right, size: 18, color: AppColors.grey600),
+            ],
+          ),
         ),
       ),
     );
@@ -1223,7 +1194,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
             const SizedBox(height: 16),
-            Divider(height: 1, color: AppColors.border),
+            const AppDivider(height: 1),
             const SizedBox(height: 16),
             Text(
               L10n.t('feedbackOpenSource'),
@@ -1245,9 +1216,10 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
             const SizedBox(height: 20),
-            cancelButton(
+            confirmButton(
               onTap: () => Navigator.pop(ctx),
               text: AppConfig.btnClose,
+              bgColor: AppColors.primaryButton,
             ),
           ],
         ),
@@ -1331,11 +1303,20 @@ class _SettingsPageState extends State<SettingsPage> {
         backgroundColor: AppColors.surfaceOverlay,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: Container(
-          constraints: const BoxConstraints(maxWidth: 400, maxHeight: 560),
+          constraints: BoxConstraints(
+            maxWidth: 560,
+            maxHeight:
+                (MediaQuery.sizeOf(ctx).height -
+                        MediaQuery.viewInsetsOf(ctx).bottom -
+                        MediaQuery.paddingOf(ctx).vertical -
+                        48)
+                    .clamp(0.0, double.infinity) *
+                .9,
+          ),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.border, width: 0.5),
+            border: Border.all(color: AppColors.overlayBorder, width: 0.5),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1368,21 +1349,10 @@ class _SettingsPageState extends State<SettingsPage> {
               const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
-                child: TextButton(
-                  onPressed: () => Navigator.pop(ctx),
-                  style: TextButton.styleFrom(
-                    backgroundColor: AppColors.primaryButton,
-                    foregroundColor: AppColors.onAccent,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: Text(
-                    AppConfig.btnClose,
-                    style: TextStyles.body13.copyWith(
-                      color: AppColors.onAccent,
-                    ),
-                  ),
+                child: confirmButton(
+                  onTap: () => Navigator.pop(ctx),
+                  text: AppConfig.btnClose,
+                  bgColor: AppColors.primaryButton,
                 ),
               ),
             ],

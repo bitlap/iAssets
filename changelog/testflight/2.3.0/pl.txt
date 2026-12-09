@@ -1,5 +1,5 @@
-• Kurs odniesienia ma cztery miejsca po przecinku i odpowiada wpisanej wartości oraz wybranej walucie. Zmniejszono puste miejsce na listach transakcji i dywidend.
-• Dodano separatory przy zmianie kategorii, zwarte menu zmiany nazwy/usuwania oraz biały tekst na niebieskim tle filtrów aktywności w obu motywach.
+• Formularze aktywów zachowują dane po błędzie zapisu i pozwalają ponowić próbę; edycja transakcji sygnalizuje nieprawidłowe dane.
+• Ujednolicono wybór waluty i terminu, fokus pól, puste stany i ładowanie; nieudany odczyt pliku można ponowić. Poprawiono układ dla dużego tekstu, różnych ekranów i orientacji poziomej; panele iPada zajmują dostępną szerokość, a przyciski krypto pozostają na dole.
 
 Historia zaczyna się od tej aktualizacji, bez odtwarzania przeszłości. Sprzedaż zapisuj osobno jako gotówkę. Nie zweryfikowano korekty przez rodzimych użytkowników języka, rzeczywistej synchronizacji iCloud między urządzeniami ani obsługi na urządzeniach fizycznych. Piaskownica TestFlight nie weryfikuje uprawnień dawnych użytkowników w środowisku produkcyjnym.
 

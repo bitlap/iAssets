@@ -1,8 +1,8 @@
+import 'app_ui.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../config/app_config.dart';
-import 'app_colors.dart';
 import '../../utils/center_toast.dart';
 import 'action_sheet.dart';
 import '../common/confirm_delete_dialog.dart';
@@ -49,7 +49,7 @@ class _BackupDialogState extends State<BackupDialog> {
             subtitle: StockConfig.backupExportDesc,
             onTap: _handleExport,
           ),
-          Divider(height: 1, color: AppColors.border),
+          const AppDivider(height: 1),
           AppSheetAction(
             icon: Icons.download_outlined,
             title: StockConfig.backupImport,
@@ -58,7 +58,7 @@ class _BackupDialogState extends State<BackupDialog> {
           ),
           if (_hasBackup) ...[
             const SizedBox(height: 12),
-            Divider(height: 1, color: AppColors.border),
+            const AppDivider(height: 1),
             AppSheetAction(
               icon: Icons.restore,
               title: StockConfig.backupRollback,

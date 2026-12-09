@@ -168,10 +168,7 @@ class AssetCardFrame extends StatelessWidget {
                           ),
                           if (createdAt != null || updatedAt != null) ...[
                             const SizedBox(height: 10),
-                            Divider(
-                              height: 1,
-                              color: color.withValues(alpha: .14),
-                            ),
+                            const AppDivider(height: 1),
                             const SizedBox(height: 8),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,

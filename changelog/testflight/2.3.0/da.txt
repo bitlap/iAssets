@@ -1,5 +1,5 @@
-• Referencekursen viser fire decimaler og matcher den udfyldte værdi og valgte valuta. Mindre tom plads i tomme transaktions- og udbyttelister.
-• Skillelinjer ved kategoriskift, kompakte menuer til omdøbning/sletning og aktivitetsfiltre med hvid tekst på blåt i begge temaer.
+• Aktivformularer bevarer indtastninger ved mislykket lagring og giver mulighed for at prøve igen; ugyldige data vises ved redigering af handler.
+• Ensartet valg af valuta og løbetid, feltfokus, tomme tilstande og indlæsning; mislykket fillæsning kan gentages. Forbedret layout til stor tekst, skærmstørrelser og liggende visning; iPad-paneler fylder den tilgængelige bredde, og kryptoknapper bliver nederst.
 
 Historikken starter med denne opdatering uden at genskabe tidligere aktivitet. Registrér salg separat som kontanter. Modersmålsrevision, reel iCloud-synkronisering mellem enheder og forløb på fysiske enheder er ikke verificeret. TestFlight-sandkassen kan ikke verificere ældre brugeres berettigelse i produktion.
 

@@ -35,18 +35,14 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
-      final actionContainers = tester.widgetList<Container>(
-        find.ancestor(of: find.text('OK'), matching: find.byType(Container)),
+      final action = tester.widget<FilledButton>(
+        find.ancestor(of: find.text('OK'), matching: find.byType(FilledButton)),
       );
       expect(
-        actionContainers.any(
-          (container) =>
-              container.decoration is BoxDecoration &&
-              (container.decoration! as BoxDecoration).color ==
-                  AppColors.primaryButton,
-        ),
-        isTrue,
+        action.style!.backgroundColor!.resolve({}),
+        AppColors.primaryButton,
       );
+      expect(action.style!.foregroundColor!.resolve({}), AppColors.onAccent);
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
       expect(find.text('Help'), findsNothing);

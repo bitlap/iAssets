@@ -1,3 +1,4 @@
+import 'app_option_tile.dart';
 import '../../l10n/l10n.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -58,6 +59,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
   late Future<List<FileSystemEntity>> _entitiesFuture;
   late final TextEditingController _fileNameController;
   String? _selectedPath;
+  bool _initialFailed = false;
 
   @override
   void initState() {
@@ -86,6 +88,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
       dir = await getApplicationDocumentsDirectory();
     } catch (e) {
       debugPrint('[FileBrowser] get documents dir failed: $e');
+      if (mounted) setState(() => _initialFailed = true);
       return [];
     }
     if (mounted) {
@@ -114,7 +117,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
       return entities;
     } catch (e) {
       debugPrint('[FileBrowser] list directory failed: $e');
-      return [];
+      rethrow;
     }
   }
 
@@ -170,6 +173,15 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
 
   Widget _buildContent() {
     final dir = _currentDir;
+    if (dir == null && _initialFailed) {
+      return TextButton(
+        onPressed: () => setState(() {
+          _initialFailed = false;
+          _entitiesFuture = _initAndList();
+        }),
+        child: Text(L10n.t('activityRetry')),
+      );
+    }
     if (dir == null) {
       return const Padding(
         padding: EdgeInsets.all(20),
@@ -210,7 +222,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
                           overflow: TextOverflow.ellipsis,
                         ),
                         if (dir.parent.path != dir.path)
-                          ListTile(
+                          appOptionTile(
                             contentPadding: EdgeInsets.zero,
                             leading: Icon(
                               Icons.chevron_left,
@@ -222,7 +234,12 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
                             ),
                             onTap: _navigateUp,
                           ),
-                        if (!snapshot.hasData)
+                        if (snapshot.hasError)
+                          TextButton(
+                            onPressed: () => _navigateTo(dir),
+                            child: Text(L10n.t('activityRetry')),
+                          )
+                        else if (!snapshot.hasData)
                           const Center(child: CircularProgressIndicator())
                         else if (entities.isEmpty)
                           Padding(
@@ -262,7 +279,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
   Widget _entityTile(FileSystemEntity entity) {
     final name = _nameOf(entity);
     if (entity is Directory) {
-      return ListTile(
+      return appOptionTile(
         leading: Icon(Icons.folder, color: AppColors.warning),
         title: Text(name, style: TextStyles.listTileTitle),
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
@@ -272,7 +289,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
       final isJson = entity.path.endsWith('.json');
       if (widget.isSaveMode) {
         // 保存模式下文件不可选，点击仅用于快速填入文件名
-        return ListTile(
+        return appOptionTile(
           leading: Icon(
             Icons.insert_drive_file,
             color: isJson ? AppColors.accent : AppColors.textSecondary,
@@ -289,7 +306,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
       }
       final canSelect = widget.fileFilter == null || widget.fileFilter!(entity);
       final selected = _selectedPath == entity.path;
-      return ListTile(
+      return appOptionTile(
         leading: Icon(
           Icons.insert_drive_file,
           color: isJson ? AppColors.accent : AppColors.textSecondary,

@@ -1,5 +1,5 @@
-• Il prezzo di riferimento mostra quattro decimali e corrisponde al valore inserito e alla valuta scelta. Ridotto lo spazio vuoto negli elenchi di operazioni e dividendi.
-• Aggiunti separatori al cambio di categoria, menu rinomina/elimina più compatti e filtri attività con testo bianco su blu in entrambi i temi.
+• I moduli delle attività conservano i dati dopo un salvataggio non riuscito e consentono di riprovare; la modifica delle operazioni segnala i dati non validi.
+• Uniformati i selettori di valuta e durata, il focus, gli stati vuoti e il caricamento; è possibile riprovare la lettura dei file. Migliorati testo grande, diverse dimensioni e orientamento orizzontale; i pannelli iPad occupano tutta la larghezza disponibile e le azioni cripto restano in basso.
 
 La cronologia inizia con questo aggiornamento, senza ricostruire il passato. Registra le vendite separatamente come liquidità. La revisione madrelingua, la sincronizzazione iCloud reale tra dispositivi e i flussi su dispositivi fisici non sono verificati. La sandbox TestFlight non verifica l’idoneità degli utenti storici in produzione.
 

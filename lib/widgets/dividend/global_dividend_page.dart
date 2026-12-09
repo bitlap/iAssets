@@ -160,7 +160,7 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
       ),
       body: RefreshIndicator(
         onRefresh: _handleRefresh,
-        color: AppColors.textSecondary,
+        color: AppColors.accent,
         backgroundColor: AppColors.surface,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),

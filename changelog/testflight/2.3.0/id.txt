@@ -1,5 +1,5 @@
-• Harga acuan menampilkan empat angka desimal dan sesuai dengan nilai yang diisikan serta mata uang pilihan. Mengurangi ruang kosong pada daftar transaksi dan dividen.
-• Pemisah ditambahkan saat mengganti kategori, menu ubah nama/hapus lebih ringkas, dan filter aktivitas memakai teks putih pada biru di kedua tema.
+• Formulir aset mempertahankan isian saat gagal disimpan dan memungkinkan percobaan ulang; penyuntingan transaksi menampilkan peringatan input tidak valid.
+• Menyamakan pemilih mata uang dan jangka waktu, fokus input, keadaan kosong, dan indikator pemuatan; pembacaan berkas yang gagal dapat dicoba lagi. Memperbaiki tata letak teks besar, berbagai ukuran layar, dan lanskap; panel iPad memenuhi lebar tersedia dan tombol kripto tetap di bawah.
 
 Riwayat dimulai sejak pembaruan ini tanpa menyusun ulang masa lalu. Catat hasil penjualan sebagai kas secara terpisah. Tinjauan penutur asli, sinkronisasi iCloud nyata antarperangkat dan alur pada perangkat fisik belum diverifikasi. Sandbox TestFlight tidak dapat memverifikasi kelayakan pengguna lama di produksi.
 

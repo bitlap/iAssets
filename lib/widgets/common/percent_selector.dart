@@ -22,17 +22,19 @@ Widget buildPercentSelector(
                   button.size,
               Offset.zero & overlay.size,
             ),
-            color: AppColors.surface,
+            color: AppColors.surfaceMenu,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-              side: BorderSide(color: AppColors.border),
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: AppColors.overlayBorder),
             ),
-            constraints: const BoxConstraints(maxHeight: 300),
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * .45,
+            ),
             items: values.map((v) {
               final isSel = v == selected;
               return PopupMenuItem<double>(
                 value: v,
-                height: 36,
+                height: 48,
                 child: Row(
                   children: [
                     SizedBox(
@@ -64,7 +66,7 @@ Widget buildPercentSelector(
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: AppColors.controlBorder),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

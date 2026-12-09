@@ -1,3 +1,4 @@
+import '../common/app_choice_chip.dart';
 import 'package:flutter/material.dart';
 import '../common/app_colors.dart';
 import '../../l10n/l10n.dart';
@@ -138,199 +139,230 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
       onClose: _busy ? null : () => Navigator.pop(context),
       child: Form(
         key: _form,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              InputDecorator(
-                decoration: appInputDecoration(
-                  labelText: L10n.t('cryptoExchange'),
-                ),
-                child: const Text('Binance'),
-              ),
-              const SizedBox(height: 12),
-              InputDecorator(
-                decoration: appInputDecoration(
-                  labelText: L10n.t('cryptoAccountRole'),
-                ),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final role in [
-                      CryptoAccountRole.regular,
-                      CryptoAccountRole.lead,
-                    ])
-                      _optionChip(
-                        key: ValueKey('crypto-role-${role.name}'),
-                        label: L10n.t(switch (role) {
-                          CryptoAccountRole.regular => 'cryptoRegularAccount',
-                          CryptoAccountRole.lead => 'cryptoLeadEquity',
-                          CryptoAccountRole.copy => 'cryptoCopyEquity',
-                        }),
-                        selected: _role == role,
-                        onSelected: _busy
-                            ? null
-                            : () => setState(() {
-                                _role = role;
-                                _acknowledged = false;
-                                _tested = null;
-                                _error = null;
+                    AppFormFieldGroup(
+                      label: L10n.t('cryptoExchange'),
+                      child: InputDecorator(
+                        decoration: appInputDecoration(),
+                        child: const Text('Binance'),
+                      ),
+                    ),
+                    const SizedBox(height: AppFormSpacing.field),
+                    AppFormFieldGroup(
+                      label: L10n.t('cryptoAccountRole'),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final role in [
+                            CryptoAccountRole.regular,
+                            CryptoAccountRole.lead,
+                          ])
+                            _optionChip(
+                              key: ValueKey('crypto-role-${role.name}'),
+                              label: L10n.t(switch (role) {
+                                CryptoAccountRole.regular =>
+                                  'cryptoRegularAccount',
+                                CryptoAccountRole.lead => 'cryptoLeadEquity',
+                                CryptoAccountRole.copy => 'cryptoCopyEquity',
                               }),
+                              selected: _role == role,
+                              onSelected: _busy
+                                  ? null
+                                  : () => setState(() {
+                                      _role = role;
+                                      _acknowledged = false;
+                                      _tested = null;
+                                      _error = null;
+                                    }),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AppFormSpacing.field),
+                    if (_binanceLead) ...[
+                      AppFormFieldGroup(
+                        label: L10n.t('cryptoLeadMarket'),
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final market in CryptoLeadMarket.values)
+                              _optionChip(
+                                key: ValueKey('crypto-market-${market.name}'),
+                                label: L10n.t(
+                                  market == CryptoLeadMarket.spot
+                                      ? 'cryptoSpotLead'
+                                      : 'cryptoFuturesLead',
+                                ),
+                                selected: _leadMarket == market,
+                                onSelected: _busy
+                                    ? null
+                                    : () => setState(() {
+                                        _leadMarket = market;
+                                        _tested = null;
+                                        _error = null;
+                                        _acknowledged = false;
+                                      }),
+                              ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppFormSpacing.field),
+                    ],
+                    _field(_name, L10n.t('cryptoName')),
+                    const SizedBox(height: AppFormSpacing.field),
+                    _field(_key, L10n.t('cryptoApiKey'), secret: true),
+                    const SizedBox(height: AppFormSpacing.field),
+                    _field(_secret, L10n.t('cryptoApiSecret'), secret: true),
+                    const SizedBox(height: 16),
+                    _infoPanel(
+                      title: L10n.t('cryptoNotes'),
+                      body: L10n.t(_notes),
+                      icon: Icons.shield_outlined,
+                      color: CryptoStyle.caution,
+                      footer: L10n.t('cryptoRefreshHint'),
+                    ),
+                    const SizedBox(height: AppFormSpacing.field),
+                    _infoPanel(
+                      title: L10n.t('cryptoScope'),
+                      body: L10n.t(_scope),
+                      icon: Icons.info_outline,
+                      color: CryptoStyle.futures,
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      activeColor: AppColors.accent,
+                      checkColor: AppColors.onAccent,
+                      value: _acknowledged,
+                      title: Text(
+                        L10n.t(
+                          _binanceLead
+                              ? 'cryptoLeadAcknowledge'
+                              : 'cryptoAcknowledge',
+                        ),
+                        style: TextStyles.body13,
+                      ),
+                      onChanged: _busy
+                          ? null
+                          : (v) {
+                              setState(() {
+                                _acknowledged = v!;
+                                _tested = null;
+                              });
+                            },
+                    ),
+                    if (_error != null)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Text(
+                          _error!,
+                          style: TextStyles.body13.copyWith(
+                            color: AppColors.danger,
+                          ),
+                        ),
+                      ),
+                    if (_tested != null) ...[
+                      Text(
+                        L10n.t(
+                          _hasTradingRisk
+                              ? 'cryptoRiskTestPassed'
+                              : (_binanceLead
+                                    ? 'cryptoLeadTestPassed'
+                                    : 'cryptoTestPassed'),
+                        ),
+                        style: TextStyles.body13.copyWith(
+                          color: AppColors.success,
+                        ),
+                      ),
+                      if (!_tested!.snapshot.complete)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            L10n.t('cryptoPartial'),
+                            style: TextStyles.bodySmall,
+                          ),
+                        ),
+                      for (final code
+                          in _tested!.snapshot.notices.toSet().where(
+                            (code) => cryptoNotice(code) != L10n.t(_scope),
+                          ))
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            cryptoNotice(code),
+                            style: TextStyles.bodySmall.copyWith(
+                              color:
+                                  code == 'tradingPermission' ||
+                                      code == 'leadTradingPermission'
+                                  ? CryptoStyle.caution
+                                  : null,
+                            ),
+                          ),
+                        ),
+                    ],
+                    if (_busy)
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.accent,
+                          ),
+                        ),
                       ),
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
-              if (_binanceLead) ...[
-                InputDecorator(
-                  decoration: appInputDecoration(
-                    labelText: L10n.t('cryptoLeadMarket'),
-                  ),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final market in CryptoLeadMarket.values)
-                        _optionChip(
-                          key: ValueKey('crypto-market-${market.name}'),
-                          label: L10n.t(
-                            market == CryptoLeadMarket.spot
-                                ? 'cryptoSpotLead'
-                                : 'cryptoFuturesLead',
-                          ),
-                          selected: _leadMarket == market,
-                          onSelected: _busy
-                              ? null
-                              : () => setState(() {
-                                  _leadMarket = market;
-                                  _tested = null;
-                                  _error = null;
-                                  _acknowledged = false;
-                                }),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 12),
-              ],
-              _field(_name, L10n.t('cryptoName')),
-              const SizedBox(height: 12),
-              _field(_key, L10n.t('cryptoApiKey'), secret: true),
-              const SizedBox(height: 12),
-              _field(_secret, L10n.t('cryptoApiSecret'), secret: true),
-              const SizedBox(height: 16),
-              _infoPanel(
-                title: L10n.t('cryptoNotes'),
-                body: L10n.t(_notes),
-                icon: Icons.shield_outlined,
-                color: CryptoStyle.caution,
-                footer: L10n.t('cryptoRefreshHint'),
+            ),
+            const AppDivider(height: 1),
+            Padding(
+              padding: const EdgeInsets.all(AppFormSpacing.inset),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final vertical =
+                      (constraints.maxWidth < 340 ||
+                          MediaQuery.textScalerOf(context).scale(1) > 1.3) &&
+                      appSheetConstraints(context).maxHeight > 400;
+                  final test = cancelButton(
+                    key: const ValueKey('crypto-test'),
+                    onTap: _busy || !_acknowledged ? null : _test,
+                    text: L10n.t('cryptoTest'),
+                  );
+                  final save = confirmButton(
+                    key: const ValueKey('crypto-save'),
+                    onTap: _busy || _tested == null ? null : _save,
+                    text: L10n.t('btnSave'),
+                    bgColor: AppColors.primaryButton,
+                  );
+                  return vertical
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            test,
+                            const SizedBox(height: AppFormSpacing.field),
+                            save,
+                          ],
+                        )
+                      : Row(
+                          children: [
+                            Expanded(child: test),
+                            const SizedBox(width: 12),
+                            Expanded(child: save),
+                          ],
+                        );
+                },
               ),
-              const SizedBox(height: 12),
-              _infoPanel(
-                title: L10n.t('cryptoScope'),
-                body: L10n.t(_scope),
-                icon: Icons.info_outline,
-                color: CryptoStyle.futures,
-              ),
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                activeColor: AppColors.accent,
-                checkColor: AppColors.onAccent,
-                value: _acknowledged,
-                title: Text(
-                  L10n.t(
-                    _binanceLead
-                        ? 'cryptoLeadAcknowledge'
-                        : 'cryptoAcknowledge',
-                  ),
-                  style: TextStyles.body13,
-                ),
-                onChanged: _busy
-                    ? null
-                    : (v) {
-                        setState(() {
-                          _acknowledged = v!;
-                          _tested = null;
-                        });
-                      },
-              ),
-              if (_error != null)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    _error!,
-                    style: TextStyles.body13.copyWith(color: AppColors.danger),
-                  ),
-                ),
-              if (_tested != null) ...[
-                Text(
-                  L10n.t(
-                    _hasTradingRisk
-                        ? 'cryptoRiskTestPassed'
-                        : (_binanceLead
-                              ? 'cryptoLeadTestPassed'
-                              : 'cryptoTestPassed'),
-                  ),
-                  style: TextStyles.body13.copyWith(color: AppColors.success),
-                ),
-                if (!_tested!.snapshot.complete)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      L10n.t('cryptoPartial'),
-                      style: TextStyles.bodySmall,
-                    ),
-                  ),
-                for (final code in _tested!.snapshot.notices.toSet().where(
-                  (code) => cryptoNotice(code) != L10n.t(_scope),
-                ))
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      cryptoNotice(code),
-                      style: TextStyles.bodySmall.copyWith(
-                        color:
-                            code == 'tradingPermission' ||
-                                code == 'leadTradingPermission'
-                            ? CryptoStyle.caution
-                            : null,
-                      ),
-                    ),
-                  ),
-              ],
-              if (_busy)
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Center(
-                    child: CircularProgressIndicator(color: AppColors.accent),
-                  ),
-                ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: cancelButton(
-                      key: const ValueKey('crypto-test'),
-                      onTap: _busy || !_acknowledged ? null : _test,
-                      text: L10n.t('cryptoTest'),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: confirmButton(
-                      key: const ValueKey('crypto-save'),
-                      onTap: _busy || _tested == null ? null : _save,
-                      text: L10n.t('btnSave'),
-                      bgColor: AppColors.primaryButton,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     ),
@@ -341,20 +373,11 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
     required String label,
     required bool selected,
     required VoidCallback? onSelected,
-  }) => ChoiceChip(
+  }) => appChoiceChip(
     key: key,
     label: Text(label),
     selected: selected,
     showCheckmark: false,
-    backgroundColor: AppColors.surface,
-    selectedColor: AppColors.primaryButton,
-    surfaceTintColor: Colors.transparent,
-    side: BorderSide(
-      color: selected ? AppColors.primaryButton : AppColors.controlBorder,
-    ),
-    labelStyle: TextStyles.body13.copyWith(
-      color: selected ? AppColors.onAccent : AppColors.textPrimary,
-    ),
     onSelected: onSelected == null ? null : (_) => onSelected(),
   );
 
@@ -400,17 +423,21 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
     TextEditingController controller,
     String label, {
     bool secret = false,
-  }) => TextFormField(
-    controller: controller,
-    style: TextStyles.inputText,
-    enabled: !_busy,
-    obscureText: secret,
-    autocorrect: false,
-    enableSuggestions: false,
-    enableIMEPersonalizedLearning: !secret,
-    maxLength: secret ? 256 : 40,
-    decoration: appInputDecoration(labelText: label).copyWith(counterText: ''),
-    validator: (value) =>
-        value == null || value.trim().isEmpty ? L10n.t('cryptoRequired') : null,
+  }) => AppFormFieldGroup(
+    label: label,
+    child: TextFormField(
+      controller: controller,
+      style: TextStyles.inputText,
+      enabled: !_busy,
+      obscureText: secret,
+      autocorrect: false,
+      enableSuggestions: false,
+      enableIMEPersonalizedLearning: !secret,
+      maxLength: secret ? 256 : 40,
+      decoration: appInputDecoration().copyWith(counterText: ''),
+      validator: (value) => value == null || value.trim().isEmpty
+          ? L10n.t('cryptoRequired')
+          : null,
+    ),
   );
 }

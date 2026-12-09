@@ -1,5 +1,5 @@
-• Giá tham chiếu hiển thị bốn chữ số thập phân, khớp với giá được điền và loại tiền đã chọn. Giảm khoảng trống trong danh sách giao dịch và cổ tức rỗng.
-• Thêm đường phân cách khi đổi danh mục, thu gọn menu đổi tên/xóa và dùng chữ trắng nền xanh cho bộ lọc lịch sử ở cả hai giao diện.
+• Biểu mẫu tài sản giữ lại dữ liệu khi lưu thất bại và cho phép thử lại; chỉnh sửa giao dịch hiển thị thông báo nhập không hợp lệ.
+• Thống nhất bộ chọn tiền tệ và kỳ hạn, tiêu điểm nhập, trạng thái trống và tải; có thể thử đọc lại tệp khi thất bại. Cải thiện bố cục chữ lớn, nhiều kích thước màn hình và chiều ngang; bảng iPad dùng toàn bộ chiều rộng khả dụng, nút tiền số cố định ở dưới.
 
 Lịch sử bắt đầu từ bản cập nhật này, không dựng lại quá khứ. Ghi riêng tiền bán vào tiền mặt. Chưa kiểm chứng việc hiệu đính bản ngữ, đồng bộ iCloud thực giữa thiết bị và quy trình trên máy thật. Môi trường thử nghiệm TestFlight không xác minh quyền của người dùng cũ trong môi trường chính thức.
 

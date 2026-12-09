@@ -42,8 +42,8 @@ class AppColors {
   static Color get controlBorder => isDark ? const Color(0xFF444754) : border;
 
   // 边框
-  static Color get border =>
-      isDark ? const Color(0xFF1C1C1E) : const Color(0xFFD1D1D6);
+  static const lightBorder = Color(0xFFD1D1D6);
+  static Color get border => isDark ? const Color(0xFF1C1C1E) : lightBorder;
 
   // 文字
   static Color get textPrimary =>

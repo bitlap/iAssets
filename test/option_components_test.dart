@@ -1,0 +1,113 @@
+import 'package:assets/widgets/common/app_choice_chip.dart';
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_option_tile.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/dialog_utils.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  for (final brightness in Brightness.values) {
+    testWidgets('选项、主次按钮与标签在 $brightness 使用统一尺寸和配色', (tester) async {
+      final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+      AppColors.applyBrightness(brightness);
+      addTearDown(() => AppColors.applyBrightness(previous));
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: Column(
+              children: [
+                appOptionTile(
+                  key: const ValueKey('one'),
+                  title: const Text('现金'),
+                  leading: const Icon(Icons.payments),
+                ),
+                appOptionTile(
+                  key: const ValueKey('two'),
+                  title: const Text('现金'),
+                  subtitle: const Text('当前余额'),
+                  leading: const Icon(Icons.payments),
+                ),
+                appChoiceChip(
+                  key: const ValueKey('selected'),
+                  label: const Text('降序'),
+                  selected: true,
+                  avatar: const Icon(Icons.arrow_downward),
+                  onSelected: (_) {},
+                ),
+                confirmButton(
+                  key: const ValueKey('primary'),
+                  onTap: () {},
+                  text: '确定',
+                  bgColor: AppColors.primaryButton,
+                ),
+                cancelButton(
+                  key: const ValueKey('secondary'),
+                  onTap: () {},
+                  text: '取消',
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(find.byKey(const ValueKey('one'))).height,
+        AppOptionSpacing.height,
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('two'))).height,
+        AppOptionSpacing.height,
+      );
+      final selected = tester.widget<ChoiceChip>(
+        find.byKey(const ValueKey('selected')),
+      );
+      expect(selected.selectedColor, AppColors.primaryButton);
+      expect(selected.labelStyle!.color, AppColors.onAccent);
+      expect(
+        IconTheme.of(tester.element(find.byIcon(Icons.arrow_downward))).color,
+        AppColors.onAccent,
+      );
+      final primary = tester
+          .getSize(find.byKey(const ValueKey('primary')))
+          .height;
+      final secondary = tester
+          .getSize(find.byKey(const ValueKey('secondary')))
+          .height;
+      expect(primary, greaterThanOrEqualTo(48));
+      expect(secondary, closeTo(primary, .01));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('选项的长文字在窄屏和大字体下自然增高', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: appOptionTile(
+              key: const ValueKey('long'),
+              title: const Text('这是一个较长的自定义资产分类名称，应该保持完整换行'),
+              subtitle: const Text('按当前余额记录该资产，说明文字随屏幕宽度和系统字体自然展开'),
+              leading: const Icon(Icons.account_balance),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSize(find.byKey(const ValueKey('long'))).height,
+      greaterThan(AppOptionSpacing.height),
+    );
+    expect(tester.takeException(), isNull);
+  });
+}

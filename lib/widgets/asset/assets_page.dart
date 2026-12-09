@@ -1,3 +1,4 @@
+import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import 'asset_activity_page.dart';
 import 'dart:async';
@@ -311,8 +312,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (var i = 0; i < destinations.length; i++) ...[
-              if (i > 0) Divider(height: 1, color: AppColors.overlayBorder),
-              ListTile(
+              if (i > 0) const AppDivider(height: 1),
+              appOptionTile(
                 key: ValueKey('move_category_${destinations[i].id}'),
                 leading: Icon(
                   assetCategoryIcon(destinations[i]),
@@ -523,9 +524,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      onSave: (r) => _addDialogAsset(r, categoryId),
     ),
-    onAdd: (r) => _addAsset(r),
-    categoryId: categoryId,
   );
 
   void _onEditCash(CashAccount cash) => _openDialog<CashAccount>(
@@ -534,8 +534,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       cash: cash,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      onSave: (r) => _updateAsset(cash.id, r),
     ),
-    onUpdate: (r) => _updateAsset(cash.id, r),
   );
 
   void _onAddTD(String categoryId) => _openDialog<TimeDeposit>(
@@ -543,9 +543,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      onSave: (r) => _addDialogAsset(r, categoryId),
     ),
-    onAdd: (r) => _addAsset(r),
-    categoryId: categoryId,
   );
 
   void _onEditTD(TimeDeposit td) => _openDialog<TimeDeposit>(
@@ -554,8 +553,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       td: td,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      onSave: (r) => _updateAsset(td.id, r),
     ),
-    onUpdate: (r) => _updateAsset(td.id, r),
   );
 
   Future<void> _onRolloverTD(TimeDeposit deposit) async {
@@ -568,28 +567,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         rollover: true,
         defaultCurrency: deposit.currency,
         assetCount: _assets.length,
+        onSave: (updated) => _updateAsset(deposit.id, updated),
       );
-      if (!mounted || result == null) return;
-      final index = _assets.indexWhere((asset) => asset.id == deposit.id);
-      if (index < 0) return;
-      result.categoryId = _assets[index].categoryId;
-      final updated = List<AssetBase>.of(_assets)..[index] = result;
-      setState(() => _isLoading = true);
-      try {
-        await AssetDataManager.saveAssets(updated, requireSuccess: true);
-      } catch (_) {
-        if (mounted) CenterToast.error(context, AssetConfig.assetSaveFailed);
-        return;
+      if (mounted && result != null) {
+        CenterToast.success(context, AssetConfig.toastSaved);
       }
-      final saved = await IcloudStorage.loadAssets(renewDeposits: false);
-      if (!mounted) return;
-      setState(() {
-        _assets = saved;
-        _rebuildFlatItems();
-      });
-      _scheduleAutoRenewals();
-      widget.onHeaderChanged?.call();
-      CenterToast.success(context, AssetConfig.toastSaved);
     } finally {
       _rolloverOpen = false;
       if (mounted && _isLoading) setState(() => _isLoading = false);
@@ -601,9 +583,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      onSave: (r) => _addDialogAsset(r, categoryId),
     ),
-    onAdd: (r) => _addAsset(r),
-    categoryId: categoryId,
   );
 
   void _onEditWP(WealthProduct wp) => _openDialog<WealthProduct>(
@@ -612,8 +593,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       wp: wp,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      onSave: (r) => _updateAsset(wp.id, r),
     ),
-    onUpdate: (r) => _updateAsset(wp.id, r),
   );
 
   void _onAddCurrent(String categoryId) => _openDialog<CurrentAccount>(
@@ -621,9 +602,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      onSave: (r) => _addDialogAsset(r, categoryId),
     ),
-    onAdd: (r) => _addAsset(r),
-    categoryId: categoryId,
   );
 
   void _onEditCurrent(CurrentAccount account) => _openDialog<CurrentAccount>(
@@ -632,8 +612,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       account: account,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      onSave: (r) => _updateAsset(account.id, r),
     ),
-    onUpdate: (r) => _updateAsset(account.id, r),
   );
 
   void _onAddProvidentFund(String categoryId) =>
@@ -642,9 +622,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           context,
           defaultCurrency: widget.currency,
           assetCount: _assets.length,
+          onSave: (r) => _addDialogAsset(r, categoryId),
         ),
-        onAdd: (r) => _addAsset(r),
-        categoryId: categoryId,
       );
 
   void _onEditProvidentFund(ProvidentFundAccount account) =>
@@ -654,24 +633,21 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           account: account,
           defaultCurrency: widget.currency,
           assetCount: _assets.length,
+          onSave: (r) => _updateAsset(account.id, r),
         ),
-        onUpdate: (r) => _updateAsset(account.id, r),
       );
 
-  void _openDialog<T extends AssetBase>(
-    Future<T?> dialog, {
-    Future<bool> Function(T)? onAdd,
-    Future<bool> Function(T)? onUpdate,
-    String? categoryId,
-  }) async {
+  Future<bool> _addDialogAsset(AssetBase asset, String categoryId) {
+    asset.categoryId = categoryId;
+    return _addAsset(asset);
+  }
+
+  void _openDialog<T extends AssetBase>(Future<T?> dialog) async {
     _assetDialogOpen = true;
     try {
       final result = await dialog;
       if (result != null && mounted) {
-        if (categoryId != null) result.categoryId = categoryId;
-        if (onAdd != null && !await onAdd(result)) return;
-        if (onUpdate != null && !await onUpdate(result)) return;
-        if (mounted) CenterToast.success(context, AssetConfig.toastSaved);
+        CenterToast.success(context, AssetConfig.toastSaved);
       }
     } finally {
       _assetDialogOpen = false;
@@ -864,7 +840,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           Container(
             color: Colors.black26,
             alignment: Alignment.center,
-            child: CircularProgressIndicator(color: AppColors.textSecondary),
+            child: CircularProgressIndicator(color: AppColors.accent),
           ),
       ],
     );

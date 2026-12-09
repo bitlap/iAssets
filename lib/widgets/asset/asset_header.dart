@@ -218,7 +218,7 @@ class AssetHeader extends StatelessWidget {
               style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
             ),
             const SizedBox(height: 12),
-            Divider(color: AppColors.border, thickness: 0.5),
+            const AppDivider(),
             const SizedBox(height: 8),
             for (final (icon, color, label, value) in entries)
               Padding(

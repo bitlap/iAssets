@@ -1,3 +1,4 @@
+import 'app_option_tile.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
@@ -39,6 +40,7 @@ class _SettingsExpansionCardState extends State<SettingsExpansionCard> {
         child: Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
+            minTileHeight: AppOptionSpacing.height,
             initiallyExpanded: widget.initiallyExpanded,
             onExpansionChanged: widget.onExpansionChanged,
             tilePadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -75,11 +77,13 @@ class SettingsSelectableItem extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        constraints: const BoxConstraints(minHeight: 48),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: AppOptionSpacing.vertical,
+        ),
         decoration: BoxDecoration(
-          border: isLast
-              ? null
-              : Border(bottom: BorderSide(color: AppColors.border, width: 0.5)),
+          border: isLast ? null : Border(bottom: AppDivider.side),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,

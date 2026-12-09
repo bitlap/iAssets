@@ -1,3 +1,5 @@
+import 'action_sheet.dart';
+import 'app_option_tile.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import '../../config/app_config.dart';
@@ -5,149 +7,39 @@ import '../../utils/currency_util.dart';
 import '../../services/exchange_rate_service.dart';
 import 'app_ui.dart';
 
-/// 通用货币选择浮动弹窗 - 与股票汇总卡片的样式一致
+/// 币种选择使用导航路由，返回键、遮罩和页面退出遵循同一关闭规则。
 class CurrencySelector {
-  static OverlayEntry? _entry;
-
-  static void show({
+  static Future<void> show({
     required BuildContext context,
     required String selectedCurrency,
     required ValueChanged<String> onCurrencyChanged,
     VoidCallback? onOpen,
-  }) {
+  }) async {
     onOpen?.call();
-    _close();
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
-    final dropdownWidth = screenWidth * 2 / 3;
-
-    _entry = OverlayEntry(
-      builder: (ctx) => Stack(
-        children: [
-          Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: _close,
-              child: Container(color: Colors.black.withValues(alpha: 0.4)),
-            ),
-          ),
-          Center(
-            child: Material(
-              color: Colors.transparent,
-              child: Container(
-                width: dropdownWidth,
-                constraints: BoxConstraints(maxHeight: screenHeight * 0.6),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.border),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.6),
-                      blurRadius: 20,
-                      spreadRadius: 2,
-                    ),
-                  ],
+    final currency = await showAppBottomSheet<String>(
+      context: context,
+      builder: (sheetContext) => AppActionSheet(
+        title: StockConfig.assetSelectCurrency,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final currency in ExchangeRateService.supportedCurrencies)
+              appOptionTile(
+                title: Text(currency, style: TextStyles.listTileTitle),
+                subtitle: Text(
+                  '${CurrencyUtil.getSymbol(currency)} ${CurrencyUtil.formatRate(ExchangeRateService().effectiveRates[currency])}',
+                  style: TextStyles.body13Grey,
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              StockConfig.assetSelectCurrency,
-                              style: TextStyles.bodyMedium,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: _close,
-                            child: Icon(
-                              Icons.close,
-                              size: 18,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Divider(thickness: 0.5, color: AppColors.border),
-                    Flexible(
-                      child: ListView(
-                        padding: EdgeInsets.zero,
-                        shrinkWrap: true,
-                        children: ExchangeRateService.supportedCurrencies.map((
-                          currency,
-                        ) {
-                          final isSelected = currency == selectedCurrency;
-                          final rate =
-                              ExchangeRateService().effectiveRates[currency];
-                          final symbol = CurrencyUtil.getSymbol(currency);
-                          return InkWell(
-                            onTap: () {
-                              onCurrencyChanged(currency);
-                              _close();
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 12,
-                              ),
-                              color: Colors.transparent,
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 16,
-                                    child: isSelected
-                                        ? Icon(
-                                            Icons.check,
-                                            size: 16,
-                                            color: AppColors.textPrimary,
-                                          )
-                                        : null,
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Expanded(
-                                    child: Text(
-                                      currency,
-                                      style: TextStyles.listTileTitle,
-                                    ),
-                                  ),
-                                  Flexible(
-                                    flex: 2,
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      alignment: AlignmentDirectional.centerEnd,
-                                      child: Text(
-                                        '$symbol ${CurrencyUtil.formatRate(rate)}',
-                                        style: TextStyles.body13Grey,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ),
-                  ],
-                ),
+                trailing: currency == selectedCurrency
+                    ? Icon(Icons.check, color: AppColors.accent)
+                    : null,
+                onTap: () => Navigator.pop(sheetContext, currency),
               ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
-
-    Overlay.of(context).insert(_entry!);
-  }
-
-  static void _close() {
-    _entry?.remove();
-    _entry = null;
+    if (context.mounted && currency != null) onCurrencyChanged(currency);
   }
 }
 
@@ -161,28 +53,25 @@ class CurrencySelectorButton extends StatelessWidget {
     required this.onTap,
   });
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTap: onTap,
-    child: Container(
+  Widget build(BuildContext context) => TextButton(
+    onPressed: onTap,
+    style: TextButton.styleFrom(
+      minimumSize: const Size(44, 44),
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(
-        color: AppColors.tertiaryBg,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            currency,
-            style: TextStyles.body13.copyWith(
-              fontWeight: FontWeight.w600,
-              height: 1,
-            ),
-          ),
-          const SizedBox(width: 2),
-          Icon(Icons.arrow_drop_down, size: 18, color: AppColors.textPrimary),
-        ],
-      ),
+      backgroundColor: AppColors.tertiaryBg,
+      foregroundColor: AppColors.textPrimary,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          currency,
+          style: TextStyles.body13.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(width: 2),
+        Icon(Icons.arrow_drop_down, size: 18, color: AppColors.textPrimary),
+      ],
     ),
   );
 }
@@ -199,84 +88,45 @@ class CompactCurrencySelector extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final currencies = ExchangeRateService.supportedCurrencies.toList();
-    return Builder(
-      builder: (btnCtx) {
-        return GestureDetector(
-          onTap: () async {
-            final RenderBox button = btnCtx.findRenderObject() as RenderBox;
-            final overlay =
-                Overlay.of(context).context.findRenderObject() as RenderBox;
-            final result = await showMenu<String>(
-              context: context,
-              position: RelativeRect.fromRect(
-                button.localToGlobal(Offset.zero, ancestor: overlay) &
-                    button.size,
-                Offset.zero & overlay.size,
-              ),
-              color: AppColors.surface,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: BorderSide(color: AppColors.border),
-              ),
-              constraints: const BoxConstraints(maxHeight: 300),
-              items: currencies.map((c) {
-                final isSel = c == currency;
-                return PopupMenuItem<String>(
-                  value: c,
-                  height: 36,
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 16,
-                        child: isSel
-                            ? Icon(
-                                Icons.check,
-                                color: AppColors.textPrimary,
-                                size: 16,
-                              )
-                            : null,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        c,
-                        style: TextStyles.subtitle.copyWith(
-                          fontWeight: isSel
-                              ? FontWeight.w600
-                              : FontWeight.normal,
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }).toList(),
-            );
-            if (result != null) onChanged(result);
-          },
-          child: Container(
-            height: 48,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(currency, style: TextStyles.subtitleRegular),
-                const SizedBox(width: 4),
-                Icon(
-                  Icons.expand_more,
-                  color: AppColors.textSecondary,
-                  size: 20,
-                ),
-              ],
-            ),
+  Widget build(BuildContext context) => PopupMenuButton<String>(
+    tooltip: StockConfig.assetSelectCurrency,
+    initialValue: currency,
+    position: PopupMenuPosition.under,
+    color: AppColors.surfaceMenu,
+    constraints: BoxConstraints(
+      maxHeight: MediaQuery.sizeOf(context).height * .45,
+    ),
+    onSelected: onChanged,
+    itemBuilder: (_) => [
+      for (final value in ExchangeRateService.supportedCurrencies)
+        PopupMenuItem(
+          value: value,
+          height: 48,
+          child: Row(
+            children: [
+              Expanded(child: Text(value, style: TextStyles.inputText)),
+              if (value == currency)
+                Icon(Icons.check, size: 18, color: AppColors.accent),
+            ],
           ),
-        );
-      },
-    );
-  }
+        ),
+    ],
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 48),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.controlBorder),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(currency, style: TextStyles.inputText),
+          const SizedBox(width: 4),
+          Icon(Icons.expand_more, color: AppColors.textSecondary, size: 20),
+        ],
+      ),
+    ),
+  );
 }

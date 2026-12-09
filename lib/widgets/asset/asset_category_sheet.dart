@@ -1,3 +1,4 @@
+import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import 'package:flutter/material.dart';
 
@@ -163,8 +164,9 @@ class _CategorySheetState extends State<_CategorySheet> {
               bgColor: AppColors.primaryButton,
             ),
           );
-          if (constraints.maxWidth < 360 ||
-              MediaQuery.textScalerOf(context).scale(1) > 1.2) {
+          if ((constraints.maxWidth < 360 ||
+                  MediaQuery.textScalerOf(context).scale(1) > 1.2) &&
+              appSheetConstraints(context).maxHeight > 400) {
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -184,7 +186,7 @@ class _CategorySheetState extends State<_CategorySheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (var i = 0; i < categories.length; i++) ...[
-            if (i > 0) Divider(height: 1, color: AppColors.overlayBorder),
+            if (i > 0) const AppDivider(height: 1),
             _categoryTile(categories[i]),
           ],
         ],
@@ -194,7 +196,7 @@ class _CategorySheetState extends State<_CategorySheet> {
 
   Widget _categoryTile(AssetCategory category) {
     final color = assetCategoryColor(category);
-    return ListTile(
+    return appOptionTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
       leading: CircleAvatar(
         backgroundColor: color.withValues(alpha: .12),
@@ -273,7 +275,7 @@ Future<AssetCategory?> _showTemplateDialog(
                 ),
                 const SizedBox(height: 12),
                 for (var i = 0; i < templates.length; i++) ...[
-                  if (i > 0) Divider(height: 1, color: AppColors.overlayBorder),
+                  if (i > 0) const AppDivider(height: 1),
                   _templateTile(dialogContext, templates[i], existing),
                 ],
               ],
@@ -289,7 +291,7 @@ Widget _templateTile(
   BuildContext context,
   AssetCategory template,
   List<AssetCategory> existing,
-) => ListTile(
+) => appOptionTile(
   contentPadding: EdgeInsets.zero,
   title: Text(
     AssetConfig.labelForCategory(template),
@@ -491,15 +493,17 @@ Widget _categoryDropdown<T>({
   required T value,
   required List<DropdownMenuItem<T>> items,
   required ValueChanged<T?> onChanged,
-}) => DropdownButtonFormField<T>(
-  initialValue: value,
-  isExpanded: true,
-  borderRadius: BorderRadius.circular(12),
-  menuMaxHeight: 280,
-  dropdownColor: AppColors.surfaceMenu,
-  iconEnabledColor: AppColors.textSecondary,
-  style: TextStyles.bodyRegular,
-  decoration: appInputDecoration(),
-  items: items,
-  onChanged: onChanged,
+}) => Builder(
+  builder: (context) => DropdownButtonFormField<T>(
+    initialValue: value,
+    isExpanded: true,
+    borderRadius: BorderRadius.circular(12),
+    menuMaxHeight: MediaQuery.sizeOf(context).height * .45,
+    dropdownColor: AppColors.surfaceMenu,
+    iconEnabledColor: AppColors.textSecondary,
+    style: TextStyles.bodyRegular,
+    decoration: appInputDecoration(),
+    items: items,
+    onChanged: onChanged,
+  ),
 );

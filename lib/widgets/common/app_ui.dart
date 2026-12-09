@@ -231,6 +231,30 @@ class YieldTile extends StatelessWidget {
   }
 }
 
+/// 列表、表单及弹窗共用的细分隔线；高度仅控制周围留白。
+class AppDivider extends StatelessWidget {
+  static const double thickness = 0.5;
+  static BorderSide get side =>
+      BorderSide(color: AppColors.overlayBorder, width: thickness);
+
+  static Color colorFor(Brightness brightness) => brightness == Brightness.dark
+      ? AppColors.darkPanelBorder
+      : AppColors.lightBorder;
+
+  final double height;
+
+  const AppDivider({super.key, this.height = 16});
+
+  @override
+  Widget build(BuildContext context) => Divider(
+    height: height,
+    thickness: thickness,
+    color: colorFor(Theme.brightnessOf(context)),
+    indent: 0,
+    endIndent: 0,
+  );
+}
+
 // ═══════════════════════════════════════
 //  虚线分割线
 // ═══════════════════════════════════════
@@ -240,23 +264,27 @@ class DashedDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const CustomPaint(
-      size: Size(double.infinity, 0.5),
-      painter: _DashedLinePainter(),
+    return CustomPaint(
+      size: const Size(double.infinity, AppDivider.thickness),
+      painter: _DashedLinePainter(
+        AppDivider.colorFor(Theme.brightnessOf(context)),
+      ),
     );
   }
 }
 
 class _DashedLinePainter extends CustomPainter {
-  const _DashedLinePainter();
+  final Color color;
+
+  const _DashedLinePainter(this.color);
 
   @override
   void paint(Canvas canvas, Size size) {
     const dashWidth = 4.0;
     const dashGap = 3.0;
     final paint = Paint()
-      ..color = AppColors.border
-      ..strokeWidth = 0.5;
+      ..color = color
+      ..strokeWidth = AppDivider.thickness;
     double x = 0;
     while (x < size.width) {
       final end = min(x + dashWidth, size.width);
@@ -266,7 +294,8 @@ class _DashedLinePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _DashedLinePainter oldDelegate) => false;
+  bool shouldRepaint(covariant _DashedLinePainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 // ═══════════════════════════════════════
@@ -297,6 +326,7 @@ class FilterPill extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
           color: selected

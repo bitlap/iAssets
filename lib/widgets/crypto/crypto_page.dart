@@ -42,6 +42,32 @@ class CryptoPageState extends State<CryptoPage>
   int _tab = 0;
   String? _connection;
   String _search = '';
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _clearFilters() {
+    _searchController.clear();
+    setState(() {
+      _search = '';
+      _hideSmall = false;
+    });
+  }
+
+  Widget _emptyResults(String title) => Column(
+    children: [
+      EmptyStateWidget(icon: Icons.search_off, title: title),
+      if (_search.isNotEmpty || _hideSmall)
+        TextButton(
+          onPressed: _clearFilters,
+          child: Text(L10n.t('activityAll')),
+        ),
+    ],
+  );
   bool _hideSmall = false;
   @override
   bool get wantKeepAlive => true;
@@ -303,6 +329,7 @@ class CryptoPageState extends State<CryptoPage>
                 if (_tab != 0) const SizedBox(height: 8),
                 if (_tab != 0)
                   TextField(
+                    controller: _searchController,
                     style: TextStyles.inputText,
                     decoration: appInputDecoration(
                       prefixIcon: const Icon(Icons.search),
@@ -439,12 +466,7 @@ class CryptoPageState extends State<CryptoPage>
             ),
           );
     if (balances.isEmpty) {
-      return [
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(L10n.t('cryptoNoBalances'), style: TextStyles.bodySmall),
-        ),
-      ];
+      return [_emptyResults(L10n.t('cryptoNoBalances'))];
     }
     return balances
         .map(
@@ -505,11 +527,7 @@ class CryptoPageState extends State<CryptoPage>
           padding: const EdgeInsets.only(top: 8),
           child: _card(_row(_walletLabel(wallet), _money(wallet.equityUsd))),
         ),
-      if (positions.isEmpty)
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(L10n.t('cryptoNoPositions'), style: TextStyles.bodySmall),
-        ),
+      if (positions.isEmpty) _emptyResults(L10n.t('cryptoNoPositions')),
       for (final p in positions)
         Padding(
           padding: const EdgeInsets.only(top: 8),

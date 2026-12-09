@@ -1,5 +1,5 @@
-• May apat na decimal ang reference price at tugma ito sa inilagay na halaga at napiling currency. Binawasan ang bakanteng espasyo sa mga listahan ng transaksyon at dibidendo.
-• May mga divider na sa pagpapalit ng kategorya, mas maliit na menu ng pagpapalit ng pangalan/pagbura, at puting teksto sa asul na mga filter sa parehong tema.
+• Pinapanatili ng mga form ng asset ang input kapag nabigo ang pag-save at maaaring subukan muli; may abiso sa di-wastong input kapag nag-eedit ng transaksyon.
+• Pinag-isa ang pagpili ng currency at termino, focus, empty state at loading; maaaring ulitin ang nabigong pagbasa ng file. Inayos ang malaking teksto, iba’t ibang laki ng screen at landscape; pinupuno ng mga panel sa iPad ang available na lapad at nananatili sa ibaba ang mga aksyon sa crypto.
 
 Nagsisimula ang kasaysayan sa update na ito; hindi muling binubuo ang nakaraan. Hiwalay na itala ang pinagbentahan bilang salapi. Hindi pa nasuri ng katutubong tagapagsalita ang salin, at hindi pa napatunayan ang tunay na iCloud sync sa iba’t ibang device o mga daloy sa pisikal na device. Hindi mapapatunayan ng sandbox ng TestFlight ang pagiging karapat-dapat ng dating gumagamit sa production.
 

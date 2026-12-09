@@ -308,14 +308,7 @@ void main() {
       final saved = (await IcloudStorage.loadAssets()).single as TimeDeposit;
       expect(saved.principal, 1000);
     });
-    final menu = find.descendant(
-      of: find.byKey(const ValueKey('asset_deposit')),
-      matching: find.byType(PopupMenuButton<Object>),
-    );
-    await tester.tap(menu);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(L10n.t('depositRollover')));
-    await tester.pumpAndSettle();
+    // 写入恢复后直接在仍打开的转存表单中重试，输入无需重填。
     await tester.ensureVisible(find.text(L10n.t('btnSave')));
     await tester.tap(find.text(L10n.t('btnSave')));
     await settleStorage(tester);

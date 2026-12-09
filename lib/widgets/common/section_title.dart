@@ -153,37 +153,30 @@ class AnimatedHomeHeader extends StatelessWidget {
     final progress = page.clamp(0.0, 2.0);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: SizedBox(
-              height: 54,
-              child: Stack(
-                alignment: AlignmentDirectional.topStart,
-                children: [
-                  _buildTitle(
-                    title: stockTitle,
-                    subtitle: stockSubtitle,
-                    opacity: (1 - progress).clamp(0.0, 1.0),
-                    showDividend: true,
-                  ),
-                  _buildTitle(
-                    title: cryptoTitle,
-                    subtitle: cryptoSubtitle,
-                    opacity: (1 - (progress - 1).abs()).clamp(0.0, 1.0),
-                  ),
-                  _buildTitle(
-                    title: assetTitle,
-                    subtitle: assetSubtitle,
-                    opacity: (progress - 1).clamp(0.0, 1.0),
-                  ),
-                ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final title = Stack(
+            alignment: AlignmentDirectional.topStart,
+            children: [
+              _buildTitle(
+                title: stockTitle,
+                subtitle: stockSubtitle,
+                opacity: (1 - progress).clamp(0.0, 1.0),
+                showDividend: true,
               ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Row(
+              _buildTitle(
+                title: cryptoTitle,
+                subtitle: cryptoSubtitle,
+                opacity: (1 - (progress - 1).abs()).clamp(0.0, 1.0),
+              ),
+              _buildTitle(
+                title: assetTitle,
+                subtitle: assetSubtitle,
+                opacity: (progress - 1).clamp(0.0, 1.0),
+              ),
+            ],
+          );
+          final tools = Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               _circleButton(Icons.backup_outlined, onBackup),
@@ -203,6 +196,9 @@ class AnimatedHomeHeader extends StatelessWidget {
                     child: _circleButton(
                       hidden ? Icons.shield : Icons.shield_outlined,
                       onPrivacy,
+                      tooltip: L10n.t(
+                        hidden ? 'privacyShowAmounts' : 'privacyHideAmounts',
+                      ),
                     ),
                   ),
                 ),
@@ -210,8 +206,32 @@ class AnimatedHomeHeader extends StatelessWidget {
               const SizedBox(width: 8),
               _circleButton(Icons.settings, onSettings),
             ],
-          ),
-        ],
+          );
+          final vertical =
+              constraints.maxWidth < 360 ||
+              MediaQuery.textScalerOf(context).scale(1) > 1.3;
+          return vertical
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    title,
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: tools,
+                    ),
+                  ],
+                )
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: title),
+                    const SizedBox(width: 8),
+                    tools,
+                  ],
+                );
+        },
       ),
     );
   }
@@ -230,43 +250,36 @@ class AnimatedHomeHeader extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
-              height: 32,
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyles.headline.copyWith(
-                          fontSize: 22,
-                          height: 1.2,
-                        ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(
+                      title,
+                      style: TextStyles.headline.copyWith(
+                        fontSize: 22,
+                        height: 1.2,
                       ),
                     ),
-                    if (showDividend) ...[
-                      const SizedBox(width: 8),
-                      Opacity(
-                        opacity: opacity,
-                        child: _circleButton(
-                          Icons.payments_outlined,
-                          onDividendOverview,
-                        ),
+                  ),
+                  if (showDividend) ...[
+                    const SizedBox(width: 8),
+                    Opacity(
+                      opacity: opacity,
+                      child: _circleButton(
+                        Icons.payments_outlined,
+                        onDividendOverview,
                       ),
-                    ],
+                    ),
                   ],
-                ),
+                ],
               ),
             ),
             const SizedBox(height: 2),
             Text(
               subtitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
             ),
           ],
@@ -275,18 +288,21 @@ class AnimatedHomeHeader extends StatelessWidget {
     );
   }
 
-  Widget _circleButton(IconData icon, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 32,
-        height: 32,
-        decoration: BoxDecoration(
-          color: AppColors.surfaceElevated,
-          shape: BoxShape.circle,
-        ),
-        child: Icon(icon, color: AppColors.textPrimary, size: 18),
-      ),
-    );
-  }
+  Widget _circleButton(IconData icon, VoidCallback onTap, {String? tooltip}) =>
+      IconButton(
+        onPressed: onTap,
+        tooltip:
+            tooltip ??
+            (icon == Icons.settings
+                ? L10n.t('settingsTitle')
+                : icon == Icons.backup_outlined
+                ? L10n.t('backupTitle')
+                : icon == Icons.payments_outlined
+                ? L10n.t('dividendOverviewTitle')
+                : L10n.t('privacyHideAmounts')),
+        constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+        padding: const EdgeInsets.all(10),
+        style: IconButton.styleFrom(backgroundColor: AppColors.surfaceElevated),
+        icon: Icon(icon, color: AppColors.textPrimary, size: 18),
+      );
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression checks for localized, build-specific TestFlight metadata."""
 import re
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,9 +21,34 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
                 self.assertTrue(result.startswith(f'{version} ({build})\n'))
                 source = (renderer.ROOT / f'changelog/{version}.md').read_text()
                 section = source.split(f'## {name}\n', 1)[1].split('\n## ', 1)[0].strip()
-                self.assertIn(section, result)
+                scope_file = renderer.ROOT / f'changelog/testflight/{version}/builds.json'
+                scope = json.loads(scope_file.read_text()).get(build) if scope_file.exists() else None
+                items = re.findall(r'^- .+$', section, re.M)
+                if scope:
+                    expected = items[scope['entryStart'] - 1:scope['entryEnd']]
+                    self.assertEqual(re.findall(r'^- .+$', result, re.M), expected)
+                    self.assertEqual(len(expected), 5)
+                else:
+                    self.assertIn(section, result)
                 self.assertIn('TestFlight', result)
                 self.assertLessEqual(len(result.strip()), 4000)
+
+    def test_invalid_build_range_is_rejected(self):
+        original = renderer.ROOT
+        with tempfile.TemporaryDirectory() as temp:
+            renderer.ROOT = Path(temp)
+            try:
+                target = renderer.ROOT / 'changelog/2.2.0.md'
+                target.parent.mkdir()
+                target.write_text((original / 'changelog/2.2.0.md').read_text())
+                scope = renderer.ROOT / 'changelog/testflight/2.2.0/builds.json'
+                scope.parent.mkdir(parents=True)
+                for start, end in [(0, 1), (2, 1), (1, 999), (True, 2)]:
+                    scope.write_text(json.dumps({'22': {'entryStart': start, 'entryEnd': end}}))
+                    with self.assertRaisesRegex(ValueError, 'range'):
+                        renderer.render('2.2.0', '22', 'en')
+            finally:
+                renderer.ROOT = original
 
     def test_invalid_language_and_build_are_rejected(self):
         with self.assertRaisesRegex(ValueError, 'registry'):

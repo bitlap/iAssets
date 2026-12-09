@@ -535,7 +535,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                 ),
                               ],
                             ),
-                            Divider(color: AppColors.border, height: 16),
+                            const AppDivider(height: 16),
                           ],
                           Row(
                             children: [
@@ -609,7 +609,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
               ),
             ),
           ),
-          Divider(height: 1, color: AppColors.border),
+          const AppDivider(height: 1),
           Padding(
             padding: const EdgeInsets.all(AppFormSpacing.inset),
             child: SizedBox(
