@@ -1,5 +1,5 @@
-• Açılış, alış, satış, tümünü satarken ikinci onay, ayrı temettü hisse adedi ve komisyonları test edin. Tutar önizlemelerini kontrol edin.
-• Eski sürümden güncelleyip varlık kayıtlarını, filtreleri, notları ve yedekten geri yüklemeyi, açık/koyu temaları, dar ekranları ve büyük yazıyı kontrol edin.
+• Lütfen kontrol edin: Hisse işlemleri ve kayıtları, yedekleme, dışa aktarma ve varlık formları içeriğe göre yüksekliği ayarlanan ve gerektiğinde kaydırılabilen alt paneller kullanır.
+• Lütfen kontrol edin: İşlem, temettü ve varlık düzenleyicileri yalnızca değişen alanları anında önce ve sonra olarak karşılaştırır. İlk değere dönüldüğünde karşılaştırma gizlenir.
 
 Geçmiş bu güncellemeyle başlar; eski işlemler oluşturulmaz. Satış gelirini ayrıca nakit olarak kaydedin. Ana dil incelemesi, gerçek cihazlar arası iCloud eşzamanlama ve fiziksel cihaz akışları doğrulanmadı. TestFlight test ortamı üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
 

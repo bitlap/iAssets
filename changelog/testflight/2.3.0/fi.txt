@@ -1,5 +1,5 @@
-• Testaa avaus, osto, myynti, kaikkien myynnin toinen vahvistus, osinkojen erilliset osakemäärät ja palkkiot. Tarkista summien esikatselut.
-• Päivitä vanhasta versiosta ja tarkista varojen tilannekuvat, suodattimet, muistiinpanot ja varmuuskopion palautus sekä molemmat teemat, kapeat näytöt ja suuri teksti.
+• Tarkista: Osaketoiminnot ja -tiedot, varmuuskopiointi, vienti ja varallisuuslomakkeet käyttävät alapaneeleita, joiden korkeus mukautuu sisältöön ja joita voi tarvittaessa vierittää.
+• Tarkista: Kauppojen, osinkojen ja varallisuuden muokkauksessa vain muuttuneet kentät näytetään reaaliaikaisessa ennen–jälkeen-vertailussa. Vertailu piilotetaan, kun alkuperäinen arvo palautetaan.
 
 Historia alkaa tästä päivityksestä, eikä vanhoja tapahtumia luoda. Kirjaa myynnit erikseen käteisvaroiksi. Äidinkielistä tarkistusta, todellista laitteiden välistä iCloud-synkronointia tai fyysisen laitteen työnkulkuja ei ole varmennettu. TestFlight-hiekkalaatikko ei varmista vanhojen käyttäjien oikeuksia tuotannossa.
 

@@ -22,6 +22,10 @@ class ReleaseNotesTests(unittest.TestCase):
         shutil.copytree(self.original / 'changelog', self.root / 'changelog')
         checker.ROOT = self.root
         self.notes = self.root / 'changelog/2.2.0.md'
+        # 发布后草稿可能已归档，使用真实历史文案构造独立的草稿校验样例。
+        draft = self.root / 'changelog/UNRELEASED.md'
+        if not draft.exists():
+            draft.write_text(self.notes.read_text().replace('# 2.2.0\n', '# 未发布\n', 1))
 
     def tearDown(self):
         checker.ROOT = self.original

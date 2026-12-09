@@ -1,5 +1,5 @@
-• Testa öppning, köp, försäljning, den andra bekräftelsen för att sälja allt, separata aktieantal för utdelningar och avgifter. Kontrollera beloppsförhandsvisningarna.
-• Uppdatera från en äldre version och kontrollera ögonblicksbilder, filter, anteckningar och återställning av säkerhetskopior, ljust/mörkt tema, smala skärmar och stor text.
+• Kontrollera: Aktieåtgärder och historik, säkerhetskopiering, export och tillgångsformulär använder nedre paneler som anpassas efter innehållet och kan rullas vid behov.
+• Kontrollera: När affärer, utdelningar och tillgångar redigeras jämförs bara ändrade fält direkt med sina tidigare värden. Jämförelsen döljs när ursprungsvärdet återställs.
 
 Historiken börjar med denna uppdatering utan att återskapa tidigare aktivitet. Registrera försäljningar separat som kontanter. Modersmålsgranskning, verklig iCloud-synkronisering mellan enheter och flöden på fysiska enheter är inte verifierade. TestFlight-sandlådan kan inte verifiera äldre användares behörighet i produktion.
 
