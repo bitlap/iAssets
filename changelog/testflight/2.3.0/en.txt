@@ -1,5 +1,5 @@
-• Asset forms retain entries after a failed save and allow retrying; editing trade records now shows invalid-input feedback.
-• Unified currency and term pickers, input focus, empty states and loading feedback; failed file reads can be retried. Improved large-text layouts across screen sizes and landscape; iPad sheets fill the available width, and crypto actions stay at the bottom.
+• Aligned the Stocks, Crypto and Assets page titles and grouped dividend history, import/export, amount privacy and settings into an icon menu that sizes to its content. Currency selectors outside Settings now share a dropdown, with the exchange rate in smaller text below each currency.
+• Stocks, dividends, crypto, assets and dividend records share centered empty states with consistent icons and spacing, less blank space and large-text support. Asset activity filters now include current assets with no activity; deleted assets remain available in history. Fixed custom stocks opening Photos from “Choose from Files”; images can now be selected with the system file picker. Unified option spacing and dividers in action sheets, removing extra space before delete and rollback options.
 
 History starts with this update; past activity is not reconstructed. Record sale proceeds separately as cash. Native-language review, real cross-device iCloud sync and physical-device flows remain unverified. TestFlight uses a sandbox and cannot verify production legacy-user eligibility.
 

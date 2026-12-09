@@ -1,5 +1,5 @@
-• Formuláře aktiv zachovají údaje při neúspěšném uložení a umožní opakování; úprava obchodů upozorní na neplatný vstup.
-• Sjednocen výběr měny a doby, fokus polí, prázdné stavy a načítání; neúspěšné čtení souboru lze zopakovat. Lepší rozvržení pro velký text, různé obrazovky a zobrazení na šířku; panely iPadu vyplní dostupnou šířku a kryptotlačítka zůstávají dole.
+• Sjednoceno zarovnání nadpisů stránek Akcie, Krypto a Majetek. Historie dividend, import/export, soukromí částek a nastavení jsou v nabídce s ikonami, jejíž šířka odpovídá obsahu. Výběr měny mimo Nastavení používá stejnou rozbalovací nabídku s kurzem menším písmem pod každou měnou.
+• Akcie, dividendy, krypto, majetek i dividendové záznamy mají společné vystředěné prázdné stavy s jednotnými ikonami a rozestupy, menšími mezerami a podporou velkého písma. Filtr historie majetku nyní obsahuje i současná aktiva bez operací; historie smazaných aktiv zůstává dostupná. U vlastních akcií nyní „Vybrat ze Souborů“ otevírá systémový výběr souborů místo Fotek. Sjednoceny rozestupy a oddělovače v nabídkách akcí; odstraněno přebytečné místo před smazáním a obnovením.
 
 Historie začíná touto aktualizací bez rekonstrukce minulosti. Prodeje zapisujte zvlášť jako hotovost. Korektura rodilým mluvčím, skutečná synchronizace iCloud mezi zařízeními a postupy na fyzických zařízeních nejsou ověřeny. Sandbox TestFlight nemůže ověřit nároky původních uživatelů v produkci.
 
