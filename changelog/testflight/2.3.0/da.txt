@@ -1,4 +1,4 @@
-• Aktivkategorier har enkle overskrifter med ikon, navn og antal i parentes til venstre og total til højre. Mindre luft over første kategori; tryk og hold for at ændre rækkefølgen som før.
+• Aktivkategorier har enkle overskrifter med ikon, navn og antal i parentes til venstre og total til højre. Mindre luft over første kategori; tryk og hold for at ændre rækkefølgen som før. Der er tilføjet skillelinjer mellem kategorier i listerne for aktiver og skabeloner. Titler i aktivhistorikken har samme skriftstørrelse og vægt som aktieposter.
 • Ensartet redigering af handels- og udbytteposter med aktielogoer og kort i samme højde. Tekstombrydning på små skærme og med større skrift bevares.
 
 Historikken starter med denne opdatering uden at genskabe tidligere aktivitet. Registrér salg separat som kontanter. Modersmålsrevision, reel iCloud-synkronisering mellem enheder og forløb på fysiske enheder er ikke verificeret. TestFlight-sandkassen kan ikke verificere ældre brugeres berettigelse i produktion.

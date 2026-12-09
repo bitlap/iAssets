@@ -1,4 +1,4 @@
-• Le categorie di attività hanno intestazioni essenziali con icona, nome e conteggio tra parentesi a sinistra e totale a destra. Ridotto lo spazio sopra la prima categoria; resta il riordino con pressione prolungata.
+• Le categorie di attività hanno intestazioni essenziali con icona, nome e conteggio tra parentesi a sinistra e totale a destra. Ridotto lo spazio sopra la prima categoria; resta il riordino con pressione prolungata. Aggiunti separatori tra le categorie negli elenchi di attività e modelli; i titoli della cronologia delle attività usano le stesse dimensioni e lo stesso peso dei registri azionari.
 • Modifica di operazioni e dividendi uniformata con loghi delle azioni e schede della stessa altezza, mantenendo il testo a capo su schermi piccoli e con caratteri grandi.
 
 La cronologia inizia con questo aggiornamento, senza ricostruire il passato. Registra le vendite separatamente come liquidità. La revisione madrelingua, la sincronizzazione iCloud reale tra dispositivi e i flussi su dispositivi fisici non sono verificati. La sandbox TestFlight non verifica l’idoneità degli utenti storici in produzione.

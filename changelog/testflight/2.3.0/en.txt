@@ -1,4 +1,4 @@
-• Asset categories use compact headers with an icon, name and count in parentheses on the left and total on the right. Reduced space above the first category; long-press to reorder remains available.
+• Asset categories use compact headers with an icon, name and count in parentheses on the left and total on the right. Reduced space above the first category; long-press to reorder remains available. Add separators between categories in the asset and template pickers, and match asset activity titles to stock records in font size and weight.
 • Unify trade and dividend record editing with stock logos and equal-height record cards, preserving text wrapping on small screens and with larger fonts.
 
 History starts with this update; past activity is not reconstructed. Record sale proceeds separately as cash. Native-language review, real cross-device iCloud sync and physical-device flows remain unverified. TestFlight uses a sandbox and cannot verify production legacy-user eligibility.

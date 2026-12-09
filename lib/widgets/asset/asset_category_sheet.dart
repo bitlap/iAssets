@@ -182,7 +182,12 @@ class _CategorySheetState extends State<_CategorySheet> {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [for (final category in categories) _categoryTile(category)],
+        children: [
+          for (var i = 0; i < categories.length; i++) ...[
+            if (i > 0) Divider(height: 1, color: AppColors.border),
+            _categoryTile(categories[i]),
+          ],
+        ],
       ),
     );
   }
@@ -261,24 +266,10 @@ Future<AssetCategory?> _showTemplateDialog(
                   onSelected: (value) => setState(() => region = value),
                 ),
                 const SizedBox(height: 12),
-                for (final template in templates)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      AssetConfig.labelForCategory(template),
-                      style: TextStyles.bodyRegular,
-                    ),
-                    subtitle: Text(
-                      _valueTypeLabel(template.calculationType),
-                      style: TextStyles.body13.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    enabled: !existing.any((item) => item.id == template.id),
-                    onTap: existing.any((item) => item.id == template.id)
-                        ? null
-                        : () => Navigator.of(dialogContext).pop(template),
-                  ),
+                for (var i = 0; i < templates.length; i++) ...[
+                  if (i > 0) Divider(height: 1, color: AppColors.border),
+                  _templateTile(dialogContext, templates[i], existing),
+                ],
               ],
             ),
           ),
@@ -286,6 +277,26 @@ Future<AssetCategory?> _showTemplateDialog(
       },
     );
   },
+);
+
+Widget _templateTile(
+  BuildContext context,
+  AssetCategory template,
+  List<AssetCategory> existing,
+) => ListTile(
+  contentPadding: EdgeInsets.zero,
+  title: Text(
+    AssetConfig.labelForCategory(template),
+    style: TextStyles.bodyRegular,
+  ),
+  subtitle: Text(
+    _valueTypeLabel(template.calculationType),
+    style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+  ),
+  enabled: !existing.any((item) => item.id == template.id),
+  onTap: existing.any((item) => item.id == template.id)
+      ? null
+      : () => Navigator.of(context).pop(template),
 );
 
 Future<AssetCategory?> _showCustomDialog(BuildContext context) =>

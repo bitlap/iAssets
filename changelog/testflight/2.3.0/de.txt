@@ -1,4 +1,4 @@
-• Anlagekategorien haben kompakte Überschriften mit Symbol, Name und Anzahl in Klammern links sowie der Summe rechts. Weniger Abstand vor der ersten Kategorie; Sortieren per langem Drücken bleibt möglich.
+• Anlagekategorien haben kompakte Überschriften mit Symbol, Name und Anzahl in Klammern links sowie der Summe rechts. Weniger Abstand vor der ersten Kategorie; Sortieren per langem Drücken bleibt möglich. Trennlinien gliedern die Kategorien bei der Anlage- und Vorlagenauswahl. Schriftgröße und -stärke der Titel im Anlagenverlauf entsprechen den Aktienbuchungen.
 • Einheitliche Bearbeitung von Handels- und Dividendenbuchungen mit Aktienlogos und gleich hohen Karten. Zeilenumbrüche auf kleinen Bildschirmen und bei großer Schrift bleiben erhalten.
 
 Die Historie beginnt mit diesem Update; frühere Vorgänge werden nicht rekonstruiert. Verkaufserlöse separat als Barvermögen erfassen. Muttersprachliche Prüfung, echte geräteübergreifende iCloud-Synchronisierung und Abläufe auf realen Geräten sind nicht verifiziert. Die TestFlight-Sandbox kann die Berechtigung bestehender Nutzer in Produktion nicht prüfen.

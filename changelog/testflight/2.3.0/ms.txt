@@ -1,4 +1,4 @@
-• Kategori aset menggunakan tajuk ringkas dengan ikon, nama dan bilangan dalam kurungan di kiri serta jumlah di kanan. Ruang di atas kategori pertama dikurangkan; tekan lama untuk menyusun semula masih tersedia.
+• Kategori aset menggunakan tajuk ringkas dengan ikon, nama dan bilangan dalam kurungan di kiri serta jumlah di kanan. Ruang di atas kategori pertama dikurangkan; tekan lama untuk menyusun semula masih tersedia. Pemisah ditambah antara kategori dalam senarai aset dan templat. Saiz dan ketebalan tajuk aktiviti aset diselaraskan dengan rekod saham.
 • Menyelaraskan susun atur penyuntingan rekod dagangan dan dividen dengan logo saham serta kad sama tinggi, sambil mengekalkan pembalutan teks pada skrin kecil dan fon besar.
 
 Sejarah bermula dengan kemas kini ini tanpa membina semula masa lalu. Rekodkan jualan berasingan sebagai tunai. Semakan penutur asli, penyegerakan iCloud sebenar antara peranti dan aliran pada peranti fizikal belum disahkan. Kotak pasir TestFlight tidak dapat mengesahkan kelayakan pengguna lama dalam pengeluaran.

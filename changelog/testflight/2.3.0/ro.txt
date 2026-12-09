@@ -1,4 +1,4 @@
-• Categoriile de active au antete simple, cu pictogramă, nume și număr între paranteze în stânga și total în dreapta. Spațiu redus deasupra primei categorii; reordonarea prin apăsare lungă se păstrează.
+• Categoriile de active au antete simple, cu pictogramă, nume și număr între paranteze în stânga și total în dreapta. Spațiu redus deasupra primei categorii; reordonarea prin apăsare lungă se păstrează. Au fost adăugate separatoare între categorii în listele de active și șabloane. Titlurile istoricului activelor au aceeași dimensiune și grosime a fontului ca înregistrările bursiere.
 • Editarea tranzacțiilor și dividendelor are acum un aspect comun, cu siglele acțiunilor și carduri de înălțime egală, păstrând încadrarea textului pe ecrane mici și cu fonturi mari.
 
 Istoricul începe cu această actualizare, fără reconstituirea trecutului. Înregistrează vânzările separat ca numerar. Revizia de către vorbitori nativi, sincronizarea iCloud reală între dispozitive și fluxurile pe dispozitive fizice nu sunt verificate. Mediul de test TestFlight nu verifică eligibilitatea utilizatorilor vechi în producție.
