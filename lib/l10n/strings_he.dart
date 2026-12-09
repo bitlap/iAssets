@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
   "appName": "iAssets",
+  'btnSave': 'שמור',
   "btnClose": "בסדר",
   "btnCancel": "בטל",
   "btnDelete": "מחק",
@@ -382,6 +383,7 @@ const Map<String, String> stringsHe = {
   "daysRemaining": "נותרו {days} ימים",
   "expired": "פג תוקף",
   "durationMonths": "{m} חודשים",
+  'assetListTitle': 'הנכסים שלי',
   "assetCountLabel": "נכסי {count}",
   "assetSubtitleRefresh": "עודכן: {time}",
   "depositWealthLabel": "נכסים אחרים",

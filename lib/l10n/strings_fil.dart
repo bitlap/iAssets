@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
   "appName": "iAssets",
+  'btnSave': 'I-save',
   "btnClose": "OK",
   "btnCancel": "Kanselahin",
   "btnDelete": "Tanggalin",
@@ -395,6 +396,7 @@ const Map<String, String> stringsFil = {
   "daysRemaining": "{days} araw ang natitira",
   "expired": "Nag-expire na",
   "durationMonths": "{m} buwan",
+  'assetListTitle': 'Mga asset ko',
   "assetCountLabel": "{count} asset",
   "assetSubtitleRefresh": "Na-update: {time}",
   "depositWealthLabel": "Iba pang mga Asset",

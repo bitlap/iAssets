@@ -70,8 +70,8 @@ void main() {
         expect(find.text('变更前'), findsOneWidget);
         await tester.ensureVisible(find.byType(TextField));
         await tester.enterText(find.byType(TextField), '账户已停用');
-        await tester.ensureVisible(find.text('保存备注'));
-        await tester.tap(find.text('保存备注'));
+        await tester.ensureVisible(find.text(L10n.t('btnSave')));
+        await tester.tap(find.text(L10n.t('btnSave')));
         for (
           var i = 0;
           i < 150 && find.text('资产操作记录').evaluate().isEmpty;

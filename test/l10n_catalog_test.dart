@@ -226,7 +226,6 @@ void main() {
                     onMoreTap: () {},
                   ),
                   AssetCardFrame(
-                    icon: Icons.savings,
                     name: 'Savings',
                     colorSeed: 'Savings',
                     currency: 'USD',

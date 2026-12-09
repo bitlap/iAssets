@@ -47,7 +47,6 @@ void main() {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: AssetCardFrame(
-                        icon: Icons.savings,
                         name: language == L10n.langEn
                             ? 'Long-term savings account for family travel and education'
                             : '招商银行家庭教育与旅行三年定期存款账户',
@@ -113,7 +112,6 @@ void main() {
           body: Padding(
             padding: const EdgeInsets.all(16),
             child: AssetCardFrame(
-              icon: Icons.savings,
               name: '三年定期存款',
               colorSeed: '三年定期存款',
               currency: 'USD',

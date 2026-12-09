@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
   "appName": "iAssets",
+  'btnSave': 'บันทึก',
   "btnClose": "ตกลง",
   "btnCancel": "ยกเลิก",
   "btnDelete": "ลบ",
@@ -382,6 +383,7 @@ const Map<String, String> stringsTh = {
   "daysRemaining": "{days} เหลืออีกวัน",
   "expired": "หมดอายุแล้ว",
   "durationMonths": "เดือน {m}",
+  'assetListTitle': 'สินทรัพย์ของฉัน',
   "assetCountLabel": "สินทรัพย์ {count}",
   "assetSubtitleRefresh": "อัปเดต: {time}",
   "depositWealthLabel": "ทรัพย์สินอื่นๆ",

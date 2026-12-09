@@ -78,7 +78,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(StockConfig.opClosePosition).last);
+    await tester.tap(find.text(AppConfig.btnSave).last);
     await tester.pumpAndSettle();
 
     expect(key.currentState!.stocks, isEmpty);

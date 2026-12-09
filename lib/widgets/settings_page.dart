@@ -890,7 +890,7 @@ class _SettingsPageState extends State<SettingsPage> {
         children: [
           _buildSyncTile(
             Icons.cloud_outlined,
-            Colors.blueAccent,
+            AppColors.accent,
             SettingsConfig.syncSettingsLabel,
             _syncSettings,
             (v) => setState(() {
@@ -912,13 +912,13 @@ class _SettingsPageState extends State<SettingsPage> {
       context,
       title: SettingsConfig.syncSettingsLabel,
       icon: Icons.info_outline,
-      iconColor: Colors.blueAccent,
+      iconColor: AppColors.accent,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           HintRow(
-            color: Colors.blueAccent,
+            color: AppColors.accent,
             label: SettingsConfig.syncItemSettings,
             desc: SettingsConfig.syncHelpSettingsDesc,
           ),
@@ -1081,12 +1081,18 @@ class _SettingsPageState extends State<SettingsPage> {
                 child: TextButton(
                   onPressed: () => Navigator.pop(ctx),
                   style: TextButton.styleFrom(
-                    backgroundColor: AppColors.blueDark,
+                    backgroundColor: AppColors.primaryButton,
+                    foregroundColor: AppColors.onAccent,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: Text(AppConfig.btnClose, style: TextStyles.body13),
+                  child: Text(
+                    AppConfig.btnClose,
+                    style: TextStyles.body13.copyWith(
+                      color: AppColors.onAccent,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -1365,12 +1371,18 @@ class _SettingsPageState extends State<SettingsPage> {
                 child: TextButton(
                   onPressed: () => Navigator.pop(ctx),
                   style: TextButton.styleFrom(
-                    backgroundColor: AppColors.blueDark,
+                    backgroundColor: AppColors.primaryButton,
+                    foregroundColor: AppColors.onAccent,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: Text(AppConfig.btnClose, style: TextStyles.body13),
+                  child: Text(
+                    AppConfig.btnClose,
+                    style: TextStyles.body13.copyWith(
+                      color: AppColors.onAccent,
+                    ),
+                  ),
                 ),
               ),
             ],

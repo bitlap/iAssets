@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRu = {
   "appName": "iAssets",
+  'btnSave': 'Сохранить',
   "btnClose": "ОК",
   "btnCancel": "Отмена",
   "btnDelete": "Удалить",
@@ -391,6 +392,7 @@ const Map<String, String> stringsRu = {
   "daysRemaining": "{days} дней осталось",
   "expired": "Срок действия истек",
   "durationMonths": "{m} месяцев",
+  'assetListTitle': 'Мои активы',
   "assetCountLabel": "{count} активы",
   "assetSubtitleRefresh": "Обновлено: {time}",
   "depositWealthLabel": "Другие активы",

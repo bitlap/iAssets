@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
   "appName": "iAssets",
+  'btnSave': 'حفظ',
   "btnClose": "حسنًا",
   "btnCancel": "إلغاء",
   "btnDelete": "حذف",
@@ -382,6 +383,7 @@ const Map<String, String> stringsAr = {
   "daysRemaining": "{days} أيام متبقية",
   "expired": "انتهت صلاحيتها",
   "durationMonths": "{m} أشهر",
+  'assetListTitle': 'أصولي',
   "assetCountLabel": "الأصول {count}",
   "assetSubtitleRefresh": "تم التحديث: {time}",
   "depositWealthLabel": "أصول أخرى",

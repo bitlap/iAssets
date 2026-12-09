@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
   "appName": "iAssets",
+  'btnSave': 'Simpan',
   "btnClose": "Oke",
   "btnCancel": "Batalkan",
   "btnDelete": "Hapus",
@@ -390,6 +391,7 @@ const Map<String, String> stringsId = {
   "daysRemaining": "{days} hari tersisa",
   "expired": "Kedaluwarsa",
   "durationMonths": "{m} bulan",
+  'assetListTitle': 'Aset saya',
   "assetCountLabel": "Aset {count}",
   "assetSubtitleRefresh": "Diperbarui: {time}",
   "depositWealthLabel": "Aset Lainnya",

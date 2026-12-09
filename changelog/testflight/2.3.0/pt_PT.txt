@@ -1,5 +1,5 @@
-• Teste a abertura, compra, venda, segunda confirmação da venda total, ações independentes por dividendo e comissões. Confira as pré-visualizações dos valores.
-• Atualize de uma versão anterior e verifique os instantâneos, filtros, notas e restauro de cópias de segurança, temas claro/escuro, ecrãs estreitos e texto grande.
+• Verifique: As ações e os registos de ações, as cópias de segurança, a exportação e os formulários de ativos usam painéis inferiores com altura ajustada ao conteúdo e deslocação quando necessário.
+• Verifique: A edição de operações, dividendos e ativos compara em tempo real apenas os campos alterados. Ao repor o valor original, a comparação desaparece.
 
 O histórico começa com esta atualização, sem reconstituir o passado. Registe as vendas separadamente como numerário. A revisão por falantes nativos, a sincronização real do iCloud entre dispositivos e os percursos em aparelhos físicos não foram verificados. O ambiente de testes do TestFlight não verifica a elegibilidade de utilizadores antigos em produção.
 

@@ -1,6 +1,55 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
+import 'dialog_utils.dart';
+
+/// 编辑表单共用固定底部按钮，正文随键盘和窗口变化滚动。
+class AppSheetForm extends StatelessWidget {
+  final String title;
+  final List<Widget> fields;
+  final VoidCallback onConfirm;
+  final String confirmText;
+  const AppSheetForm({
+    super.key,
+    required this.title,
+    required this.fields,
+    required this.onConfirm,
+    required this.confirmText,
+  });
+
+  @override
+  Widget build(BuildContext context) => AppFormSheet(
+    title: title,
+    closeButtonOnRight: true,
+    onClose: () => Navigator.pop(context),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppFormSpacing.inset),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: fields,
+            ),
+          ),
+        ),
+        Divider(height: 1, color: AppColors.border),
+        Padding(
+          padding: const EdgeInsets.all(AppFormSpacing.inset),
+          child: SizedBox(
+            width: double.infinity,
+            child: confirmButton(
+              onTap: onConfirm,
+              text: confirmText,
+              bgColor: AppColors.primaryButton,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
 
 /// 底部表单和弹窗共用的标签、字段及分组间距。
 class AppFormSpacing {
@@ -54,11 +103,22 @@ class AppFormFieldGroup extends StatelessWidget {
   );
 }
 
+/// 内容自然展开，仅以可用窗口的九成为上限，不预占空白高度。
+BoxConstraints appSheetConstraints(BuildContext context) => BoxConstraints(
+  maxHeight:
+      (MediaQuery.sizeOf(context).height -
+              MediaQuery.viewInsetsOf(context).bottom -
+              MediaQuery.paddingOf(context).top)
+          .clamp(0, double.infinity) *
+      AppFormSheet.heightFactor,
+);
+
 /// 股票与账户表单共用的底部弹窗，处理键盘、安全区域与固定标题。
 class AppFormSheet extends StatelessWidget {
   static const heightFactor = .9;
 
   final String title;
+  final String? subtitle;
   final Widget child;
   final VoidCallback? onClose;
   final Widget? action;
@@ -67,6 +127,7 @@ class AppFormSheet extends StatelessWidget {
   const AppFormSheet({
     super.key,
     required this.title,
+    this.subtitle,
     required this.child,
     this.onClose,
     this.action,
@@ -78,14 +139,15 @@ class AppFormSheet extends StatelessWidget {
   Widget build(BuildContext context) => AnimatedPadding(
     duration: const Duration(milliseconds: 180),
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: FractionallySizedBox(
-      heightFactor: heightFactor,
+    child: ConstrainedBox(
+      constraints: appSheetConstraints(context),
       child: Material(
         color: backgroundColor ?? AppColors.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         child: SafeArea(
           top: false,
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 10, 8, 8),
@@ -107,10 +169,23 @@ class AppFormSheet extends StatelessWidget {
                         else
                           _closeButton(context),
                         Expanded(
-                          child: Text(
-                            title,
-                            textAlign: TextAlign.center,
-                            style: TextStyles.sectionTitle,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                title,
+                                textAlign: TextAlign.center,
+                                style: TextStyles.sectionTitle,
+                              ),
+                              if (subtitle != null) ...[
+                                const SizedBox(height: AppFormSpacing.label),
+                                Text(
+                                  subtitle!,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyles.body13Grey,
+                                ),
+                              ],
+                            ],
                           ),
                         ),
                         if (closeButtonOnRight)
@@ -123,7 +198,7 @@ class AppFormSheet extends StatelessWidget {
                 ),
               ),
               Divider(height: 1, color: AppColors.border),
-              Expanded(child: child),
+              Flexible(child: child),
             ],
           ),
         ),

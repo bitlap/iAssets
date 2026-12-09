@@ -22,6 +22,10 @@ class ReleaseNotesTests(unittest.TestCase):
         shutil.copytree(self.original / 'changelog', self.root / 'changelog')
         checker.ROOT = self.root
         self.notes = self.root / 'changelog/2.2.0.md'
+        # 发布后草稿可能已归档，使用真实历史文案构造独立的草稿校验样例。
+        draft = self.root / 'changelog/UNRELEASED.md'
+        if not draft.exists():
+            draft.write_text(self.notes.read_text().replace('# 2.2.0\n', '# 未发布\n', 1))
 
     def tearDown(self):
         checker.ROOT = self.original
@@ -30,6 +34,16 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_current_release_covers_the_complete_registry(self):
         with contextlib.redirect_stdout(io.StringIO()):
             checker.validate('2.2.0')
+
+    def test_unreleased_notes_cover_the_registry(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            checker.validate('unreleased')
+
+    def test_unreleased_notes_reject_missing_languages(self):
+        notes = self.root / 'changelog/UNRELEASED.md'
+        notes.write_text(notes.read_text().split('## 日本語', 1)[0])
+        with self.assertRaisesRegex(ValueError, 'Language headings'):
+            checker.validate('unreleased')
 
     def test_three_languages_cannot_pass_as_full_coverage(self):
         self.notes.write_text(self.notes.read_text().split('## 日本語', 1)[0])

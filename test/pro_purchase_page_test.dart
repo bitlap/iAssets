@@ -147,7 +147,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: dialog,
-          matching: find.text(L10n.t(confirm ? 'btnConfirm' : 'btnCancel')),
+          matching: find.text(L10n.t(confirm ? 'proContinue' : 'btnCancel')),
         ),
       );
       await tester.pumpAndSettle();

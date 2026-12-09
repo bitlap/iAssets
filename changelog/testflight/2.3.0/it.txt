@@ -1,5 +1,5 @@
-• Prova apertura, acquisto, vendita, seconda conferma per la vendita totale, azioni indipendenti per dividendo e commissioni. Controlla le anteprime degli importi.
-• Aggiorna da una versione precedente e verifica istantanee, filtri, note e ripristino degli asset, temi chiaro/scuro, schermi stretti e testo grande.
+• Da verificare: Azioni e registri delle azioni, backup, esportazione e moduli delle attività usano pannelli inferiori che adattano l’altezza al contenuto e scorrono quando necessario.
+• Da verificare: Gli editor di operazioni, dividendi e attività confrontano in tempo reale solo i campi modificati. Ripristinando il valore originale, il confronto scompare.
 
 La cronologia inizia con questo aggiornamento, senza ricostruire il passato. Registra le vendite separatamente come liquidità. La revisione madrelingua, la sincronizzazione iCloud reale tra dispositivi e i flussi su dispositivi fisici non sono verificati. La sandbox TestFlight non verifica l’idoneità degli utenti storici in produzione.
 

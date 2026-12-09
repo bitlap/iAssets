@@ -4,7 +4,7 @@ import '../../utils/stock_calculator.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
 import '../common/confirm_delete_dialog.dart';
-import '../common/app_ui.dart';
+import '../common/action_sheet.dart';
 import 'trade_entry_sheet.dart';
 
 /// 加仓与减仓入口共用同一套交易表单及校验规则。
@@ -93,89 +93,43 @@ class MoreOptionsDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: AppColors.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width * AppLayout.dialogWidthRatio,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.border),
+    void select(VoidCallback action) {
+      Navigator.pop(context);
+      action();
+    }
+
+    return AppActionSheet(
+      title: StockConfig.opMoreActions,
+      subtitle: '${stock.companyName} · ${stock.symbol} · ${stock.currency}',
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppSheetAction(
+            icon: Icons.add,
+            title: StockConfig.opAddPosition,
+            onTap: () => select(onAdd),
           ),
-          child: Material(
-            color: Colors.transparent,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: Text(
-                    StockConfig.opMoreActions,
-                    style: TextStyles.sectionTitle.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                Divider(thickness: 0.5, color: AppColors.border),
-                ListTile(
-                  leading: Icon(Icons.add_circle, color: AppColors.rise),
-                  title: Text(
-                    StockConfig.opAddPosition,
-                    style: TextStyles.listTileTitle,
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                    onAdd();
-                  },
-                ),
-                Divider(thickness: 0.5, color: AppColors.border),
-                ListTile(
-                  leading: Icon(Icons.remove_circle, color: AppColors.fall),
-                  title: Text(
-                    StockConfig.opReducePosition,
-                    style: TextStyles.listTileTitle,
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                    onReduce();
-                  },
-                ),
-                Divider(thickness: 0.5, color: AppColors.border),
-                ListTile(
-                  leading: Icon(
-                    Icons.monetization_on,
-                    color: AppColors.warning,
-                  ),
-                  title: Text(
-                    StockConfig.opDividend,
-                    style: TextStyles.bodyRegular,
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                    onDividend();
-                  },
-                ),
-                Divider(thickness: 0.5, color: AppColors.border),
-                ListTile(
-                  leading: Icon(Icons.delete, color: AppColors.danger),
-                  title: Text(
-                    StockConfig.opDeleteStock,
-                    style: TextStyles.listTileTitle.copyWith(
-                      color: AppColors.danger,
-                    ),
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                    onDelete();
-                  },
-                ),
-              ],
-            ),
+          Divider(height: 1, color: AppColors.border),
+          AppSheetAction(
+            icon: Icons.remove,
+            title: StockConfig.opReducePosition,
+            onTap: () => select(onReduce),
           ),
-        ),
+          Divider(height: 1, color: AppColors.border),
+          AppSheetAction(
+            icon: Icons.monetization_on_outlined,
+            title: StockConfig.opDividend,
+            onTap: () => select(onDividend),
+          ),
+          const SizedBox(height: 12),
+          Divider(height: 1, color: AppColors.border),
+          AppSheetAction(
+            icon: Icons.delete_outline,
+            title: StockConfig.opDeleteStock,
+            destructive: true,
+            onTap: () => select(onDelete),
+          ),
+        ],
       ),
     );
   }

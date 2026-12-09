@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
   "appName": "iAssets",
+  'btnSave': 'Kaydet',
   "btnClose": "tamam",
   "btnCancel": "İptal",
   "btnDelete": "Sil",
@@ -390,6 +391,7 @@ const Map<String, String> stringsTr = {
   "daysRemaining": "{days} gün kaldı",
   "expired": "Süresi dolmuş",
   "durationMonths": "{m} ay",
+  'assetListTitle': 'Varlıklarım',
   "assetCountLabel": "{count} varlıkları",
   "assetSubtitleRefresh": "Güncellendi: {time}",
   "depositWealthLabel": "Diğer Varlıklar",

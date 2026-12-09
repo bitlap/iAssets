@@ -1,5 +1,5 @@
-• Test åbning, køb, salg, den anden bekræftelse ved salg af alt, særskilt aktieantal for udbytte og gebyrer. Kontrollér beløbsvisningen.
-• Opdatér fra en ældre version, og kontrollér øjebliksbilleder, filtre, noter og gendannelse af sikkerhedskopier, lyst/mørkt tema, smalle skærme og stor tekst.
+• Kontrollér: Aktiehandlinger og historik, sikkerhedskopiering, eksport og aktivformularer bruger bundpaneler, der tilpasser højden til indholdet og kan rulles efter behov.
+• Kontrollér: Ved redigering af handler, udbytte og aktiver sammenlignes kun ændrede felter løbende med deres oprindelige værdier. Sammenligningen skjules, når den oprindelige værdi gendannes.
 
 Historikken starter med denne opdatering uden at genskabe tidligere aktivitet. Registrér salg separat som kontanter. Modersmålsrevision, reel iCloud-synkronisering mellem enheder og forløb på fysiske enheder er ikke verificeret. TestFlight-sandkassen kan ikke verificere ældre brugeres berettigelse i produktion.
 

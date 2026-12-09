@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_category.dart';
@@ -121,8 +120,8 @@ void main() {
           '1030.0000',
           reason: language,
         );
-        await tester.ensureVisible(find.text(L10n.t('depositRollover')).last);
-        await tester.tap(find.text(L10n.t('depositRollover')).last);
+        await tester.ensureVisible(find.text(L10n.t('btnSave')));
+        await tester.tap(find.text(L10n.t('btnSave')));
         await tester.pumpAndSettle();
         expect(saved, isNotNull, reason: language);
         expect(saved!.principal, 1030, reason: language);
@@ -166,8 +165,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).at(1), '1299,32');
       await tester.enterText(find.byType(TextField).at(2), '3,65');
-      await tester.ensureVisible(find.text(L10n.t('depositRollover')).last);
-      await tester.tap(find.text(L10n.t('depositRollover')).last);
+      await tester.ensureVisible(find.text(L10n.t('btnSave')));
+      await tester.tap(find.text(L10n.t('btnSave')));
       await tester.pumpAndSettle();
       expect(saved!.principal, 1299.32);
       expect(saved!.annualRate, 3.65);
@@ -214,16 +213,11 @@ void main() {
         expect(find.byType(TextField), findsNothing);
         await tester.tap(find.text(L10n.t('depositRollover')));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(
-          find
-              .text(cancel ? AppConfig.btnCancel : L10n.t('depositRollover'))
-              .last,
-        );
-        await tester.tap(
-          find
-              .text(cancel ? AppConfig.btnCancel : L10n.t('depositRollover'))
-              .last,
-        );
+        if (cancel) {
+          await tester.tap(find.byIcon(Icons.close).last);
+        } else {
+          await tester.tap(find.text(L10n.t('btnSave')));
+        }
         await settleStorage(tester);
         await tester.runAsync(() async {
           final assets = await IcloudStorage.loadAssets();
@@ -303,8 +297,8 @@ void main() {
     final backup = '${storage.path}/assets-original.json';
     file.renameSync(backup);
     final blocker = Directory(file.path)..createSync();
-    await tester.ensureVisible(find.text(L10n.t('depositRollover')).last);
-    await tester.tap(find.text(L10n.t('depositRollover')).last);
+    await tester.ensureVisible(find.text(L10n.t('btnSave')));
+    await tester.tap(find.text(L10n.t('btnSave')));
     await settleStorage(tester);
     expect(find.text(L10n.t('assetSaveFailed')), findsOneWidget);
     expect(find.text(r'$1030.00'), findsWidgets);
@@ -322,8 +316,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(L10n.t('depositRollover')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text(L10n.t('depositRollover')).last);
-    await tester.tap(find.text(L10n.t('depositRollover')).last);
+    await tester.ensureVisible(find.text(L10n.t('btnSave')));
+    await tester.tap(find.text(L10n.t('btnSave')));
     await settleStorage(tester);
     await tester.runAsync(
       () async => expect(

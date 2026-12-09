@@ -1,15 +1,18 @@
+import '../common/change_preview.dart';
 import '../common/app_number_field.dart';
 import 'package:flutter/material.dart';
 import '../common/sensitive_text.dart';
 import 'package:intl/intl.dart';
 import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
+import '../../l10n/l10n.dart';
 import '../common/app_colors.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
 import '../common/empty_state_widget.dart';
 import '../common/confirm_delete_dialog.dart';
-import '../common/dialog_utils.dart';
+import '../common/action_sheet.dart';
+import '../common/form_sheet.dart';
 
 /// 操作记录标签页
 class OperationRecordsTab extends StatefulWidget {
@@ -43,14 +46,18 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
   @override
   Widget build(BuildContext context) {
     if (allRecords.isEmpty) {
-      return EmptyStateWidget(
-        icon: Icons.list_alt,
-        title: StockConfig.recordsEmptyOp,
-        subtitle: StockConfig.recordsEmptyOpHint,
+      return SingleChildScrollView(
+        child: EmptyStateWidget(
+          icon: Icons.list_alt,
+          title: StockConfig.recordsEmptyOp,
+          subtitle: StockConfig.recordsEmptyOpHint,
+        ),
       );
     }
 
     return ListView.builder(
+      shrinkWrap: true,
+      primary: false,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       itemCount: allRecords.length,
       itemBuilder: (context, index) {
@@ -155,137 +162,191 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        SensitiveText(
-          '${isBuy ? "+" : "-"}${CurrencyUtil.formatRate(record.shares)}${StockConfig.stockSharesSuffix}',
-          style: TextStyles.body13.copyWith(
-            fontWeight: FontWeight.bold,
-            color: isBuy ? AppColors.rise : AppColors.fall,
+        Flexible(
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: SensitiveText(
+              textAlign: TextAlign.end,
+              '${isBuy ? "+" : "-"}${CurrencyUtil.formatRate(record.shares)}${StockConfig.stockSharesSuffix}',
+              style: TextStyles.body13.copyWith(
+                fontWeight: FontWeight.bold,
+                color: isBuy ? AppColors.rise : AppColors.fall,
+              ),
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget _detailRow(OperationRecord record, bool isBuy) {
-    return Row(
-      children: [
-        if (record.amount > 0)
-          SensitiveText(
-            '${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}',
-            style: TextStyles.caption,
-          )
-        else
-          Text('-', style: TextStyles.caption),
-        const Spacer(),
-        SensitiveText(
+  Widget _detailRow(OperationRecord record, bool isBuy) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: record.amount > 0
+            ? SensitiveText(
+                '${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}',
+                style: TextStyles.caption,
+              )
+            : Text('-', style: TextStyles.caption),
+      ),
+      const SizedBox(width: 12),
+      Expanded(
+        child: SensitiveText(
           '${CurrencyUtil.getSymbol(widget.stock.currency)}${CurrencyUtil.formatRate(record.amount * record.shares)}',
+          textAlign: TextAlign.end,
           style: TextStyles.smallBold.copyWith(
             color: isBuy ? AppColors.rise : AppColors.fall,
           ),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 
   void _showEditRecordDialog(
     BuildContext context,
     int index,
     OperationRecord record,
   ) {
-    final priceCtrl = TextEditingController(
-      text: CurrencyUtil.formatInput(record.amount),
-    );
-    final sharesCtrl = TextEditingController(
-      text: CurrencyUtil.formatInput(record.shares),
-    );
-
-    showDialog(
+    showAppBottomSheet<void>(
       context: context,
-      builder: (ctx) => dialogFrame(
-        context: ctx,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Text(
-                StockConfig.recordsEditTitle.replaceAll(
-                  '{desc}',
-                  StockConfig.recordTitle(
-                    record.description,
-                    widget.stock.symbol,
-                    action: record.action,
-                    type: record.type,
-                  ),
-                ),
-                style: TextStyles.dialogTitle,
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(StockConfig.recordsEditPrice, style: TextStyles.body13Grey),
-            const SizedBox(height: 6),
-            _buildTextField(priceCtrl),
-            const SizedBox(height: 12),
-            Text(StockConfig.recordsEditShares, style: TextStyles.body13Grey),
-            const SizedBox(height: 6),
-            _buildTextField(sharesCtrl),
-            const SizedBox(height: 16),
-            actionButtonRow(
-              onCancel: () => Navigator.pop(ctx),
-              onConfirm: () {
-                final newPrice = CurrencyUtil.parseInput(priceCtrl.text);
-                final newShares = CurrencyUtil.parseInput(sharesCtrl.text);
-                if (newPrice == null ||
-                    newPrice <= 0 ||
-                    newShares == null ||
-                    newShares <= 0) {
-                  return;
-                }
-                final updated = record.copyWith(
-                  amount: newPrice,
-                  shares: newShares,
-                );
-                setState(() => allRecords[index] = updated);
-                widget.onEditRecord?.call(widget.stock.symbol, index, updated);
-                Navigator.pop(ctx);
-              },
-              confirmText: AppConfig.btnClose,
-              confirmGradient: const LinearGradient(
-                colors: [AppColors.blueDark, AppColors.blueAccent],
-              ),
-            ),
-          ],
-        ),
+      builder: (_) => _OperationRecordEditor(
+        stock: widget.stock,
+        record: record,
+        onSave: (updated) {
+          if (!mounted) return;
+          setState(() => allRecords[index] = updated);
+          widget.onEditRecord?.call(widget.stock.symbol, index, updated);
+        },
       ),
     );
+  }
+}
+
+/// 控制器随编辑弹窗释放，避免关闭动画期间继续引用已释放的输入框。
+class _OperationRecordEditor extends StatefulWidget {
+  final StockModel stock;
+  final OperationRecord record;
+  final ValueChanged<OperationRecord> onSave;
+  const _OperationRecordEditor({
+    required this.stock,
+    required this.record,
+    required this.onSave,
+  });
+  @override
+  State<_OperationRecordEditor> createState() => _OperationRecordEditorState();
+}
+
+class _OperationRecordEditorState extends State<_OperationRecordEditor> {
+  late final priceCtrl = TextEditingController(
+    text: CurrencyUtil.formatInput(widget.record.amount),
+  );
+  late final sharesCtrl = TextEditingController(
+    text: CurrencyUtil.formatInput(widget.record.shares),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    priceCtrl.addListener(_refreshPreview);
+    sharesCtrl.addListener(_refreshPreview);
   }
 
-  Widget _buildTextField(TextEditingController controller) {
-    return TextField(
-      controller: controller,
-      inputFormatters: [const LocalizedDecimalInputFormatter()],
-      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      style: TextStyles.inputText,
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: AppColors.surface,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 12,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: AppColors.border, width: 0.5),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: AppColors.border, width: 0.5),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.blue),
-        ),
-      ),
-    );
+  void _refreshPreview() => setState(() {});
+
+  double? get _price => CurrencyUtil.parseInput(priceCtrl.text);
+  double? get _shares => CurrencyUtil.parseInput(sharesCtrl.text);
+  bool get _valid =>
+      _price != null &&
+      _price! > 0 &&
+      _shares != null &&
+      _shares! > 0 &&
+      (_price! * _shares!).isFinite;
+
+  @override
+  void dispose() {
+    priceCtrl.removeListener(_refreshPreview);
+    sharesCtrl.removeListener(_refreshPreview);
+    priceCtrl.dispose();
+    sharesCtrl.dispose();
+    super.dispose();
   }
+
+  @override
+  Widget build(BuildContext context) => AppSheetForm(
+    title: StockConfig.recordsEditTitle.replaceAll(
+      '{desc}',
+      StockConfig.recordTitle(
+        widget.record.description,
+        widget.stock.symbol,
+        action: widget.record.action,
+        type: widget.record.type,
+      ),
+    ),
+    confirmText: AppConfig.btnSave,
+    onConfirm: () {
+      if (!_valid) return;
+      widget.onSave(widget.record.copyWith(amount: _price, shares: _shares));
+      Navigator.pop(context);
+    },
+    fields: [
+      AppFormFieldGroup(
+        label: StockConfig.recordsEditPrice,
+        child: _buildTextField(priceCtrl),
+      ),
+      const SizedBox(height: AppFormSpacing.field),
+      AppFormFieldGroup(
+        label: StockConfig.recordsEditShares,
+        child: _buildTextField(sharesCtrl),
+      ),
+      const SizedBox(height: AppFormSpacing.section),
+      ChangePreview(
+        key: const ValueKey('record-edit-comparison'),
+        namespace: 'record',
+        rows: [
+          ChangePreviewRow(
+            id: 'price',
+            label: StockConfig.recordsEditPrice,
+            before: changePreviewNumber(
+              widget.record.amount,
+              currency: widget.stock.currency,
+            ),
+            after: changePreviewNumber(
+              _price != null && _price! > 0 ? _price : null,
+              currency: widget.stock.currency,
+            ),
+          ),
+          ChangePreviewRow(
+            id: 'shares',
+            label: StockConfig.recordsEditShares,
+            before: changePreviewNumber(widget.record.shares),
+            after: changePreviewNumber(
+              _shares != null && _shares! > 0 ? _shares : null,
+            ),
+          ),
+          ChangePreviewRow(
+            id: 'gross',
+            label: '${L10n.t('entryTradeAmount')} · ${widget.stock.currency}',
+            before: changePreviewNumber(
+              widget.record.amount * widget.record.shares,
+              currency: widget.stock.currency,
+            ),
+            after: changePreviewNumber(
+              _valid ? _price! * _shares! : null,
+              currency: widget.stock.currency,
+            ),
+            summary: true,
+          ),
+        ],
+      ),
+    ],
+  );
+
+  Widget _buildTextField(TextEditingController controller) => TextField(
+    controller: controller,
+    inputFormatters: [const LocalizedDecimalInputFormatter()],
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    style: TextStyles.inputText,
+    decoration: appInputDecoration(),
+  );
 }

@@ -48,7 +48,7 @@ void main() {
     await tester.tap(find.text('Custom Category'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'Property');
-    await tester.tap(find.text('Create'));
+    await tester.tap(find.text(L10n.t('btnSave')));
     await tester.pumpAndSettle();
     expect(selected?.customName, 'Property');
     expect(selected?.calculationType, AssetType.cash);
@@ -56,7 +56,7 @@ void main() {
   });
 
   testWidgets(
-    'region menu opens below and shows only the selected region templates',
+    'region menu stays in the window and shows only selected region templates',
     (tester) async {
       final previousLocale = L10n.deviceLocale;
       L10n.deviceLocale = const Locale('en', 'US');
@@ -108,10 +108,15 @@ void main() {
       );
       await tester.tap(selector);
       await tester.pumpAndSettle();
-      expect(
-        tester.getTopLeft(find.byType(PopupMenuItem<String>).first).dy,
-        greaterThanOrEqualTo(tester.getBottomLeft(selector).dy),
-      );
+      // 内容高度自适应后，菜单按可用空间选择展开方向。
+      final menuTop = tester
+          .getTopLeft(find.byType(PopupMenuItem<String>).first)
+          .dy;
+      final menuBottom = tester
+          .getBottomLeft(find.byType(PopupMenuItem<String>).last)
+          .dy;
+      expect(menuTop, greaterThanOrEqualTo(0));
+      expect(menuBottom, lessThanOrEqualTo(568));
       await tester.tap(find.text('Mainland China').last);
       await tester.pumpAndSettle();
       expect(find.text('Provident Fund'), findsOneWidget);

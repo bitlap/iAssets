@@ -1,5 +1,5 @@
-• Testează deschiderea, cumpărarea, vânzarea, a doua confirmare pentru vânzarea integrală, numărul separat de acțiuni pentru dividende și comisioanele. Verifică previzualizările sumelor.
-• Actualizează de la o versiune veche și verifică instantaneele, filtrele, notele și restaurarea copiilor de siguranță, temele deschisă/întunecată, ecranele înguste și textul mare.
+• Verificați: Acțiunile și istoricul acțiunilor, copiile de siguranță, exportul și formularele activelor folosesc panouri inferioare care își adaptează înălțimea la conținut și permit derularea când este necesar.
+• Verificați: La editarea tranzacțiilor, dividendelor și activelor, comparația înainte și după se actualizează imediat și arată doar câmpurile modificate. Revenirea la valoarea inițială ascunde comparația.
 
 Istoricul începe cu această actualizare, fără reconstituirea trecutului. Înregistrează vânzările separat ca numerar. Revizia de către vorbitori nativi, sincronizarea iCloud reală între dispozitive și fluxurile pe dispozitive fizice nu sunt verificate. Mediul de test TestFlight nu verifică eligibilitatea utilizatorilor vechi în producție.
 

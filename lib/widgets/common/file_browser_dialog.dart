@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
@@ -5,6 +6,8 @@ import '../../config/app_config.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 import 'dialog_utils.dart';
+import 'action_sheet.dart';
+import 'form_sheet.dart';
 
 /// 自定义文件浏览器对话框 - 固定宽度，支持目录导航，筛选 .json 文件
 ///
@@ -36,9 +39,8 @@ class FileBrowserDialog extends StatefulWidget {
     bool isSaveMode = false,
     String? defaultFileName,
   }) {
-    return showDialog<String>(
+    return showAppBottomSheet<String>(
       context: context,
-      barrierDismissible: true,
       builder: (dialogContext) => FileBrowserDialog(
         fileFilter: fileFilter,
         isSaveMode: isSaveMode,
@@ -153,16 +155,15 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: AppColors.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width * AppLayout.dialogWidthRatio,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: _buildContent(),
-        ),
+    return AppFormSheet(
+      title: widget.isSaveMode
+          ? StockConfig.fileBrowserExportTitle
+          : StockConfig.fileBrowserTitle,
+      closeButtonOnRight: true,
+      onClose: () => Navigator.pop(context),
+      child: Padding(
+        padding: const EdgeInsets.all(AppFormSpacing.inset),
+        child: _buildContent(),
       ),
     );
   }
@@ -171,219 +172,153 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
     final dir = _currentDir;
     if (dir == null) {
       return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 20),
-        child: Center(child: CircularProgressIndicator()),
+        padding: EdgeInsets.all(20),
+        child: Center(heightFactor: 1, child: CircularProgressIndicator()),
       );
     }
-
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          widget.isSaveMode
-              ? StockConfig.fileBrowserExportTitle
-              : StockConfig.fileBrowserTitle,
-          style: TextStyles.sectionTitle.copyWith(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        // 当前路径
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
-            color: AppColors.surfaceElevated,
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: Text(
-            dir.path,
-            style: TextStyles.bodySmall.copyWith(
-              color: AppColors.textSecondary,
-              fontSize: 11,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        const SizedBox(height: 8),
-        // 返回上级目录按钮
-        if (dir.parent.path != dir.path)
-          ListTile(
-            leading: Icon(Icons.chevron_left, size: 20),
-            title: Text(
-              StockConfig.fileBrowserGoUp,
-              style: TextStyles.listTileTitle,
-            ),
-            onTap: _navigateUp,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-          ),
-        const SizedBox(height: 8),
-        // 文件列表
-        SizedBox(
-          height: 200,
+        Flexible(
           child: FutureBuilder<List<FileSystemEntity>>(
             future: _entitiesFuture,
             builder: (context, snapshot) {
-              if (!snapshot.hasData) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              final entities = snapshot.data!;
-              if (entities.isEmpty) {
-                return Center(
-                  child: Text(
-                    StockConfig.fileBrowserEmpty,
-                    style: TextStyles.bodySmall,
-                  ),
-                );
-              }
-              return Scrollbar(
-                child: ListView.builder(
-                  itemCount: entities.length,
-                  itemBuilder: (context, index) {
-                    final entity = entities[index];
-                    final name = _nameOf(entity);
-                    if (entity is Directory) {
-                      return ListTile(
-                        leading: Icon(Icons.folder, color: AppColors.warning),
-                        title: Text(name, style: TextStyles.listTileTitle),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                        ),
-                        onTap: () => _navigateTo(entity),
-                      );
-                    } else if (entity is File) {
-                      final isJson = entity.path.endsWith('.json');
-                      if (widget.isSaveMode) {
-                        // 保存模式下文件不可选，点击仅用于快速填入文件名
-                        return ListTile(
-                          leading: Icon(
-                            Icons.insert_drive_file,
-                            color: isJson
-                                ? AppColors.accent
-                                : AppColors.textSecondary,
-                          ),
-                          title: Text(
-                            name,
-                            style: TextStyles.listTileTitle.copyWith(
-                              color: isJson ? null : AppColors.textSecondary,
+              final entities = snapshot.data ?? [];
+              return CustomScrollView(
+                shrinkWrap: true,
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (widget.isSaveMode) ...[
+                          AppFormFieldGroup(
+                            label: StockConfig.fileBrowserFileName,
+                            child: TextField(
+                              controller: _fileNameController,
+                              style: TextStyles.inputText,
+                              decoration: appInputDecoration(),
                             ),
                           ),
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 12,
+                          const SizedBox(height: AppFormSpacing.field),
+                        ],
+                        Text(
+                          dir.path,
+                          style: TextStyles.body13Grey,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        if (dir.parent.path != dir.path)
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading: Icon(
+                              Icons.chevron_left,
+                              color: AppColors.textSecondary,
+                            ),
+                            title: Text(
+                              StockConfig.fileBrowserGoUp,
+                              style: TextStyles.bodyRegular,
+                            ),
+                            onTap: _navigateUp,
                           ),
-                          onTap: isJson
-                              ? () => _fileNameController.text = name
-                              : null,
-                        );
-                      }
-                      final canSelect =
-                          widget.fileFilter == null ||
-                          widget.fileFilter!(entity);
-                      final selected = _selectedPath == entity.path;
-                      return ListTile(
-                        leading: Icon(
-                          Icons.insert_drive_file,
-                          color: isJson
-                              ? AppColors.accent
-                              : AppColors.textSecondary,
-                        ),
-                        title: Text(
-                          name,
-                          style: TextStyles.listTileTitle.copyWith(
-                            color: isJson && canSelect
-                                ? (selected ? AppColors.accent : null)
-                                : AppColors.textSecondary,
+                        if (!snapshot.hasData)
+                          const Center(child: CircularProgressIndicator())
+                        else if (entities.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Text(
+                              StockConfig.fileBrowserEmpty,
+                              style: TextStyles.body13Grey,
+                            ),
                           ),
-                        ),
-                        trailing: isJson && canSelect
-                            ? Icon(
-                                selected
-                                    ? Icons.check_circle
-                                    : Icons.check_circle_outline,
-                                color: selected
-                                    ? AppColors.accent
-                                    : AppColors.textSecondary,
-                                size: 20,
-                              )
-                            : null,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                        ),
-                        onTap: isJson && canSelect
-                            ? () {
-                                setState(() {
-                                  _selectedPath = selected ? null : entity.path;
-                                });
-                              }
-                            : null,
-                      );
-                    }
-                    return const SizedBox.shrink();
-                  },
-                ),
+                      ],
+                    ),
+                  ),
+                  SliverList.builder(
+                    itemCount: entities.length,
+                    itemBuilder: (context, index) =>
+                        _entityTile(entities[index]),
+                  ),
+                ],
               );
             },
           ),
         ),
-        if (!widget.isSaveMode) ...[
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: Opacity(
-              opacity: _selectedPath == null ? 0.4 : 1.0,
-              child: confirmButton(
-                onTap: _selectedPath == null ? () {} : _handleConfirmSelect,
-                text: StockConfig.fileBrowserImportConfirm,
-                gradient: const LinearGradient(
-                  colors: [AppColors.blueDark, AppColors.blueAccent],
-                ),
-              ),
-            ),
-          ),
-        ],
-        if (widget.isSaveMode) ...[
-          const SizedBox(height: 12),
-          // 文件名输入框
-          TextField(
-            controller: _fileNameController,
-            style: TextStyles.inputText,
-            decoration: InputDecoration(
-              labelText: StockConfig.fileBrowserFileName,
-              labelStyle: TextStyles.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide(color: AppColors.border, width: 0.5),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide(color: AppColors.accent, width: 1),
-              ),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 10,
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          // 保存按钮
-          SizedBox(
-            width: double.infinity,
-            child: Opacity(
-              opacity: _fileNameController.text.trim().isEmpty ? 0.4 : 1.0,
-              child: confirmButton(
-                onTap: _fileNameController.text.trim().isEmpty
-                    ? () {}
-                    : _handleSave,
-                text: StockConfig.fileBrowserSave,
-                gradient: const LinearGradient(
-                  colors: [AppColors.blueDark, AppColors.blueAccent],
-                ),
-              ),
-            ),
-          ),
-        ],
+        const SizedBox(height: AppFormSpacing.field),
+        confirmButton(
+          onTap: widget.isSaveMode
+              ? (_fileNameController.text.trim().isEmpty ? null : _handleSave)
+              : (_selectedPath == null ? null : _handleConfirmSelect),
+          text: widget.isSaveMode
+              ? L10n.t('btnSave')
+              : StockConfig.fileBrowserImportConfirm,
+          bgColor: AppColors.primaryButton,
+        ),
       ],
     );
+  }
+
+  Widget _entityTile(FileSystemEntity entity) {
+    final name = _nameOf(entity);
+    if (entity is Directory) {
+      return ListTile(
+        leading: Icon(Icons.folder, color: AppColors.warning),
+        title: Text(name, style: TextStyles.listTileTitle),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        onTap: () => _navigateTo(entity),
+      );
+    } else if (entity is File) {
+      final isJson = entity.path.endsWith('.json');
+      if (widget.isSaveMode) {
+        // 保存模式下文件不可选，点击仅用于快速填入文件名
+        return ListTile(
+          leading: Icon(
+            Icons.insert_drive_file,
+            color: isJson ? AppColors.accent : AppColors.textSecondary,
+          ),
+          title: Text(
+            name,
+            style: TextStyles.listTileTitle.copyWith(
+              color: isJson ? null : AppColors.textSecondary,
+            ),
+          ),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+          onTap: isJson ? () => _fileNameController.text = name : null,
+        );
+      }
+      final canSelect = widget.fileFilter == null || widget.fileFilter!(entity);
+      final selected = _selectedPath == entity.path;
+      return ListTile(
+        leading: Icon(
+          Icons.insert_drive_file,
+          color: isJson ? AppColors.accent : AppColors.textSecondary,
+        ),
+        title: Text(
+          name,
+          style: TextStyles.listTileTitle.copyWith(
+            color: isJson && canSelect
+                ? (selected ? AppColors.accent : null)
+                : AppColors.textSecondary,
+          ),
+        ),
+        trailing: isJson && canSelect
+            ? Icon(
+                selected ? Icons.check_circle : Icons.check_circle_outline,
+                color: selected ? AppColors.accent : AppColors.textSecondary,
+                size: 20,
+              )
+            : null,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        onTap: isJson && canSelect
+            ? () {
+                setState(() {
+                  _selectedPath = selected ? null : entity.path;
+                });
+              }
+            : null,
+      );
+    }
+    return const SizedBox.shrink();
   }
 }

@@ -180,10 +180,8 @@ class _ProPageState extends State<ProPage> {
                 onCancel: () => Navigator.pop(context, false),
                 onConfirm: () => Navigator.pop(context, true),
                 cancelText: L10n.t('btnCancel'),
-                confirmText: L10n.t('btnConfirm'),
-                confirmGradient: const LinearGradient(
-                  colors: [AppColors.blueDark, AppColors.blueAccent],
-                ),
+                confirmText: L10n.t('proContinue'),
+                confirmBgColor: AppColors.primaryButton,
               ),
             ],
           ),

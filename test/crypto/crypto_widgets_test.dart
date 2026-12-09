@@ -754,7 +754,7 @@ void main() {
             tester.getCenter(find.text(StockConfig.addCustomStock)).dx,
           ),
         );
-        final submit = find.widgetWithText(GestureDetector, AppConfig.btnAdd);
+        final submit = find.widgetWithText(GestureDetector, AppConfig.btnSave);
         expect(submit, findsOneWidget);
         await tester.ensureVisible(find.byType(CompactCurrencySelector));
         await tester.pumpAndSettle();

@@ -1,3 +1,4 @@
+import '../common/action_sheet.dart';
 import 'asset_activity_page.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -302,66 +303,24 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       CenterToast.warning(context, AssetConfig.toastCrossSection);
       return;
     }
-    final target = await showModalBottomSheet<AssetCategory>(
+    final target = await showAppBottomSheet<AssetCategory>(
       context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      constraints: const BoxConstraints(maxWidth: double.infinity),
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      builder: (sheetContext) => SafeArea(
-        top: false,
-        child: SizedBox(
-          width: double.infinity,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(sheetContext).height * .7,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 8, 4),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          AssetConfig.categoryMove,
-                          style: Theme.of(sheetContext).textTheme.titleLarge,
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: MaterialLocalizations.of(
-                          sheetContext,
-                        ).closeButtonTooltip,
-                        icon: const Icon(Icons.close),
-                        onPressed: () => Navigator.pop(sheetContext),
-                      ),
-                    ],
-                  ),
+      builder: (sheetContext) => AppActionSheet(
+        title: AssetConfig.categoryMove,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final category in destinations)
+              ListTile(
+                key: ValueKey('move_category_${category.id}'),
+                leading: Icon(
+                  assetCategoryIcon(category),
+                  color: assetCategoryColor(category),
                 ),
-                Flexible(
-                  child: ListView(
-                    shrinkWrap: true,
-                    children: [
-                      for (final category in destinations)
-                        ListTile(
-                          key: ValueKey('move_category_${category.id}'),
-                          leading: Icon(
-                            assetCategoryIcon(category),
-                            color: assetCategoryColor(category),
-                          ),
-                          title: Text(AssetConfig.labelForCategory(category)),
-                          onTap: () => Navigator.pop(sheetContext, category),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+                title: Text(AssetConfig.labelForCategory(category)),
+                onTap: () => Navigator.pop(sheetContext, category),
+              ),
+          ],
         ),
       ),
     );
@@ -816,18 +775,55 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 ),
               ),
               SliverToBoxAdapter(
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton.icon(
-                    key: const ValueKey('asset-activity'),
-                    onPressed: () => Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => const AssetActivityPage(),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 16, 0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Wrap(
+                          spacing: 8,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              L10n.t('assetListTitle'),
+                              style: TextStyles.sectionTitle,
+                            ),
+                            Text(
+                              AssetConfig.assetCountLabel.replaceAll(
+                                '{count}',
+                                '${_assets.length}',
+                              ),
+                              style: TextStyles.body13Grey,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    icon: const Icon(Icons.history, size: 18),
-                    label: Text(L10n.t('activityTitle')),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: TextButton.icon(
+                            key: const ValueKey('asset-activity'),
+                            style: TextButton.styleFrom(
+                              alignment: AlignmentDirectional.centerEnd,
+                              padding: EdgeInsets.zero,
+                              minimumSize: const Size(0, 44),
+                            ),
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder: (_) => const AssetActivityPage(),
+                              ),
+                            ),
+                            icon: const Icon(Icons.history, size: 18),
+                            label: Text(
+                              L10n.t('activityTitle'),
+                              textAlign: TextAlign.end,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -974,7 +970,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         key: ValueKey('del_${asset.id}'),
         direction: DismissDirection.endToStart,
         background: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
           decoration: BoxDecoration(
             color: AppColors.danger.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(18),
@@ -993,7 +989,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           return false;
         },
         child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
           child: _buildAssetCard(asset, index),
         ),
       ),
@@ -1097,7 +1093,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           ),
         ),
       ),
-      icon: assetCategoryIcon(category),
       categoryColor: assetCategoryColor(category),
       name: name,
       colorSeed: asset.name.trim().isNotEmpty

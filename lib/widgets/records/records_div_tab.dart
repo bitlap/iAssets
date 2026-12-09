@@ -52,14 +52,18 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
   @override
   Widget build(BuildContext context) {
     if (allRecords.isEmpty) {
-      return EmptyStateWidget(
-        icon: Icons.attach_money,
-        title: StockConfig.recordsEmptyDiv,
-        subtitle: StockConfig.recordsEmptyDivHint,
+      return SingleChildScrollView(
+        child: EmptyStateWidget(
+          icon: Icons.attach_money,
+          title: StockConfig.recordsEmptyDiv,
+          subtitle: StockConfig.recordsEmptyDivHint,
+        ),
       );
     }
 
     return ListView.builder(
+      shrinkWrap: true,
+      primary: false,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       itemCount: allRecords.length,
       itemBuilder: (context, index) {
@@ -156,32 +160,42 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        SensitiveText(
-          '${CurrencyUtil.getSymbol(widget.stock.currency)}${CurrencyUtil.formatRate(record.totalAmount)}',
-          style: TextStyles.body13.copyWith(
-            fontWeight: FontWeight.bold,
-            color: AppColors.amber,
+        Flexible(
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: SensitiveText(
+              textAlign: TextAlign.end,
+              '${CurrencyUtil.getSymbol(widget.stock.currency)}${CurrencyUtil.formatRate(record.totalAmount)}',
+              style: TextStyles.body13.copyWith(
+                fontWeight: FontWeight.bold,
+                color: AppColors.amber,
+              ),
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget _detailRow(DividendRecord record) {
-    return Row(
-      children: [
-        SensitiveText(
+  Widget _detailRow(DividendRecord record) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: SensitiveText(
           '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
           style: TextStyles.caption,
         ),
-        const Spacer(),
-        Text(
+      ),
+      const SizedBox(width: 12),
+      Expanded(
+        child: Text(
           DateFormat(StockConfig.recordsDatePattern).format(record.date),
+          textAlign: TextAlign.end,
           style: TextStyles.caption,
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 
   void _showEditDividendDialog(
     BuildContext context,

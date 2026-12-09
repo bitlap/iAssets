@@ -1,3 +1,4 @@
+import '../common/form_sheet.dart';
 import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
@@ -38,6 +39,7 @@ class _RecordsDialogState extends State<RecordsDialog>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int _selectedTab = 0;
+  double _dragDistance = 0;
 
   @override
   void initState() {
@@ -58,190 +60,125 @@ class _RecordsDialogState extends State<RecordsDialog>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        border: Border(
-          top: BorderSide(color: AppColors.border, width: 0.5),
-          left: BorderSide(color: AppColors.border, width: 0.5),
-          right: BorderSide(color: AppColors.border, width: 0.5),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          children: [
-            // 拖拽手柄
-            Padding(
-              padding: const EdgeInsets.only(top: 12, bottom: 4),
-              child: Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.grey600,
-                  borderRadius: BorderRadius.circular(2),
-                ),
+    return AppFormSheet(
+      title: StockConfig.stockRecord,
+      subtitle:
+          '${widget.stock.companyName} · ${widget.stock.symbol} · ${widget.stock.currency}',
+      closeButtonOnRight: true,
+      onClose: () => Navigator.pop(context),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(AppFormSpacing.inset),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.surfaceElevated,
+                borderRadius: BorderRadius.circular(12),
               ),
-            ),
-            // 标题
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            widget.stock.companyName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyles.dialogTitle,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          widget.stock.symbol,
-                          maxLines: 1,
-                          style: TextStyles.dialogTitle.copyWith(
-                            color: AppColors.textSecondary,
-                            fontSize: 15,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.blue.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            StockConfig.stockRecord,
-                            style: TextStyles.body13.copyWith(
-                              fontSize: 12,
-                              color: AppColors.accent,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.border, width: 0.5),
-                      ),
-                      child: Icon(Icons.close, color: AppColors.grey, size: 14),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
+              child: TabBar(
+                controller: _tabController,
+                indicator: BoxDecoration(
+                  color: AppColors.primaryButton,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: TabBar(
-                  controller: _tabController,
-                  indicator: BoxDecoration(
-                    color: AppColors.blueAccent,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  labelColor: Colors.white,
-                  unselectedLabelColor: AppColors.grey,
-                  labelStyle: TextStyles.body13.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                  unselectedLabelStyle: TextStyles.body13.copyWith(
-                    fontWeight: FontWeight.w400,
-                  ),
-                  dividerColor: Colors.transparent,
-                  splashBorderRadius: BorderRadius.circular(10),
-                  tabs: [
-                    Tab(
-                      height: 36,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(StockConfig.recordsOpTab),
-                          const SizedBox(width: 3),
-                          GestureDetector(
-                            onTap: _showOpDeleteHint,
-                            child: Icon(
-                              Icons.help_outline,
-                              size: 14,
-                              color: _selectedTab == 0
-                                  ? Colors.white
-                                  : AppColors.blueAccent,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Tab(
-                      height: 36,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(StockConfig.recordsDivTab),
-                          const SizedBox(width: 3),
-                          GestureDetector(
-                            onTap: _showDivDeleteHint,
-                            child: Icon(
-                              Icons.help_outline,
-                              size: 14,
-                              color: _selectedTab == 1
-                                  ? Colors.white
-                                  : AppColors.blueAccent,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                indicatorPadding: const EdgeInsets.all(3),
+                indicatorSize: TabBarIndicatorSize.tab,
+                labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+                labelColor: AppColors.onAccent,
+                unselectedLabelColor: AppColors.textSecondary,
+                labelStyle: TextStyles.body13.copyWith(
+                  fontWeight: FontWeight.w600,
                 ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                children: [
-                  OperationRecordsTab(
-                    stock: widget.stock,
-                    operationRecords: widget.operationRecords,
-                    onDeleteRecord: widget.onDeleteOperationRecord,
-                    onEditRecord: widget.onEditOperationRecord,
+                unselectedLabelStyle: TextStyles.body13,
+                dividerColor: Colors.transparent,
+                splashBorderRadius: BorderRadius.circular(12),
+                tabs: [
+                  _recordTab(
+                    context,
+                    StockConfig.recordsOpTab,
+                    0,
+                    _showOpDeleteHint,
                   ),
-                  DividendRecordsTab(
-                    stock: widget.stock,
-                    dividendRecords: widget.dividendRecords,
-                    onDeleteRecord: widget.onDeleteDividendRecord,
-                    onEditRecord: widget.onEditDividendRecord,
+                  _recordTab(
+                    context,
+                    StockConfig.recordsDivTab,
+                    1,
+                    _showDivDeleteHint,
                   ),
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+          Flexible(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onHorizontalDragStart: (_) => _dragDistance = 0,
+              onHorizontalDragUpdate: (details) =>
+                  _dragDistance += details.primaryDelta ?? 0,
+              onHorizontalDragEnd: (details) {
+                final velocity = details.primaryVelocity ?? 0;
+                if (velocity.abs() < 100 && _dragDistance.abs() < 40) return;
+                final rtl = Directionality.of(context) == TextDirection.rtl;
+                final direction = velocity.abs() >= 100
+                    ? velocity
+                    : _dragDistance;
+                final next = (direction < 0) != rtl ? 1 : 0;
+                _tabController.animateTo(next);
+              },
+              child: Stack(
+                children: [
+                  Offstage(
+                    offstage: _selectedTab != 0,
+                    child: OperationRecordsTab(
+                      stock: widget.stock,
+                      operationRecords: widget.operationRecords,
+                      onDeleteRecord: widget.onDeleteOperationRecord,
+                      onEditRecord: widget.onEditOperationRecord,
+                    ),
+                  ),
+                  Offstage(
+                    offstage: _selectedTab != 1,
+                    child: DividendRecordsTab(
+                      stock: widget.stock,
+                      dividendRecords: widget.dividendRecords,
+                      onDeleteRecord: widget.onDeleteDividendRecord,
+                      onEditRecord: widget.onEditDividendRecord,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
+
+  Widget _recordTab(
+    BuildContext context,
+    String title,
+    int index,
+    VoidCallback onHelp,
+  ) => Tab(
+    height: 48 * MediaQuery.textScalerOf(context).scale(1).clamp(1, 2),
+    child: Row(
+      children: [
+        Expanded(child: Text(title, textAlign: TextAlign.center)),
+        IconButton(
+          tooltip: title,
+          onPressed: onHelp,
+          icon: Icon(
+            Icons.help_outline,
+            size: 16,
+            color: _selectedTab == index
+                ? AppColors.onAccent
+                : AppColors.accent,
+          ),
+        ),
+      ],
+    ),
+  );
 
   void _showOpDeleteHint() {
     showHelpDialog(

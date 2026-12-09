@@ -1,5 +1,5 @@
-• Kiểm tra mở vị thế, mua, bán, xác nhận lần hai khi bán hết, số cổ phiếu riêng cho cổ tức và phí. Đối chiếu số tiền xem trước.
-• Nâng cấp từ bản cũ rồi kiểm tra dữ liệu trước/sau, bộ lọc, ghi chú, khôi phục sao lưu, giao diện sáng/tối, màn hình hẹp và chữ lớn.
+• Vui lòng kiểm tra: Thao tác và lịch sử cổ phiếu, sao lưu, xuất dữ liệu và biểu mẫu tài sản dùng bảng mở từ dưới lên, tự điều chỉnh chiều cao theo nội dung và cho phép cuộn khi cần.
+• Vui lòng kiểm tra: Khi sửa giao dịch, cổ tức và tài sản, phần so sánh trước và sau cập nhật ngay và chỉ hiển thị các trường đã thay đổi. Khôi phục giá trị ban đầu sẽ ẩn phần so sánh.
 
 Lịch sử bắt đầu từ bản cập nhật này, không dựng lại quá khứ. Ghi riêng tiền bán vào tiền mặt. Chưa kiểm chứng việc hiệu đính bản ngữ, đồng bộ iCloud thực giữa thiết bị và quy trình trên máy thật. Môi trường thử nghiệm TestFlight không xác minh quyền của người dùng cũ trong môi trường chính thức.
 

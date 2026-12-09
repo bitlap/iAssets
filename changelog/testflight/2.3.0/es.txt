@@ -1,5 +1,5 @@
-• Prueba la apertura, compra, venta, segunda confirmación al vender todo, acciones independientes por dividendo y comisiones. Comprueba los importes previstos.
-• Actualiza desde una versión anterior y comprueba instantáneas, filtros, notas y restauración de activos, temas claro/oscuro, pantallas estrechas y texto grande.
+• Comprueba: Las acciones e historiales de acciones, copias de seguridad, exportaciones y formularios de activos usan paneles inferiores que ajustan su altura al contenido y permiten desplazarse cuando es necesario.
+• Comprueba: Los editores de operaciones, dividendos y activos comparan en tiempo real solo los campos modificados. Al recuperar el valor original, la comparación desaparece.
 
 El historial comienza con esta actualización, sin reconstruir el pasado. Registra las ventas por separado como efectivo. No se han verificado la revisión nativa, la sincronización iCloud real entre dispositivos ni los flujos en dispositivos físicos. El entorno de pruebas de TestFlight no verifica la elegibilidad de usuarios antiguos en producción.
 

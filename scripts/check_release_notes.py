@@ -23,11 +23,16 @@ def product_path(code):
 
 
 def validate(version):
-    if not re.fullmatch(r'\d+\.\d+\.\d+', version):
-        raise ValueError('Expected a numeric release version, such as 2.2.0')
-    path = ROOT / 'changelog' / f'{version}.md'
+    if version == 'unreleased':
+        path = ROOT / 'changelog' / 'UNRELEASED.md'
+        heading = '# 未发布\n'
+    else:
+        if not re.fullmatch(r'\d+\.\d+\.\d+', version):
+            raise ValueError('Expected a numeric release version, such as 2.2.0')
+        path = ROOT / 'changelog' / f'{version}.md'
+        heading = f'# {version}\n'
     source = path.read_text()
-    if not source.startswith(f'# {version}\n'):
+    if not source.startswith(heading):
         raise ValueError(f'{path.name}: version heading does not match')
     sections = re.split(r'^## (.+)\n', source, flags=re.M)
     headings, texts = sections[1::2], sections[2::2]
@@ -79,8 +84,9 @@ def validate(version):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version', help='Current release version; defaults to pubspec.yaml')
+    parser.add_argument('--unreleased', action='store_true', help='仅核对未发布更新日志')
     args = parser.parse_args()
-    version = args.version
+    version = 'unreleased' if args.unreleased else args.version
     if version is None:
         match = re.search(r'^version:\s*(\d+\.\d+\.\d+)',
                           (ROOT / 'pubspec.yaml').read_text(), re.M)
@@ -89,6 +95,8 @@ def main():
         version = match.group(1)
     try:
         validate(version)
+        if version != 'unreleased' and (ROOT / 'changelog/UNRELEASED.md').exists():
+            validate('unreleased')
     except (ValueError, OSError) as error:
         parser.exit(1, f'Release documentation check failed: {error}\n')
 

@@ -343,7 +343,7 @@ class StockCard extends StatelessWidget {
                 StockConfig.stockRecord,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyles.smallBold,
+                style: TextStyles.smallBold.copyWith(color: AppColors.accent),
               ),
             ),
           ],

@@ -430,7 +430,7 @@ class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
         ),
       FilledButton(
         onPressed: _saving ? null : _save,
-        child: Text(L10n.t('activitySaveNote')),
+        child: Text(L10n.t('btnSave')),
       ),
     ],
   );

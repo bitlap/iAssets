@@ -24,6 +24,7 @@ class AppConfig {
   static const String developerWechat = 'naive_dddd';
 
   // 通用按钮
+  static String get btnSave => L10n.t('btnSave');
   static String get btnClose => L10n.t('btnClose');
   static String get btnCancel => L10n.t('btnCancel');
   static String get btnDelete => L10n.t('btnDelete');

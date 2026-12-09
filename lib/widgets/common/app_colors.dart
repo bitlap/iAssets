@@ -57,6 +57,8 @@ class AppColors {
       isDark ? const Color(0xFF5B9CF6) : const Color(0xFF007AFF);
   // 实心按钮独立使用深蓝底色，保证深浅主题下白字均有足够对比度。
   static const Color primaryButton = Color(0xFF0066DD);
+  // 破坏性操作使用深红实心底，保证白字在黑白主题下清晰。
+  static const Color destructiveButton = Color(0xFFC62828);
   static const Color onAccent = Colors.white;
   static const Color warning = Color(0xFFFF9F0A);
   static const Color success = Color(0xFF34C759);

@@ -141,7 +141,6 @@ void main() {
       find.descendant(of: card, matching: find.byType(AssetCardFrame)),
     );
     final target = AssetCategory.builtIns.firstWhere((c) => c.id == 'current');
-    expect(frame.icon, assetCategoryIcon(target));
     expect(frame.categoryColor, assetCategoryColor(target));
     await tester.runAsync(() async {
       final saved = (await IcloudStorage.loadAssets()).firstWhere(
@@ -225,7 +224,6 @@ void main() {
         final target = AssetCategory.builtIns.firstWhere(
           (c) => c.id == 'current',
         );
-        expect(frame.icon, assetCategoryIcon(target));
         expect(frame.categoryColor, assetCategoryColor(target));
         await tester.pump(const Duration(seconds: 4));
         await tester.pumpAndSettle();
@@ -302,7 +300,10 @@ void main() {
         matching: find.byType(AssetCardFrame),
       ),
     );
-    expect(frame.icon, assetCategoryIcon(AssetCategory.builtIns.first));
+    expect(
+      frame.categoryColor,
+      assetCategoryColor(AssetCategory.builtIns.first),
+    );
     blocker.deleteSync();
     File(backup).renameSync(file.path);
     expect(file.readAsStringSync(), before);

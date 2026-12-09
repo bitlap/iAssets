@@ -1,0 +1,155 @@
+import 'package:flutter/material.dart';
+
+import 'app_colors.dart';
+import 'app_ui.dart';
+import 'form_sheet.dart';
+
+/// 统一底部入口，保留完整宽度，并给长文案和键盘留出空间。
+Future<T?> showAppBottomSheet<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+}) => showModalBottomSheet<T>(
+  context: context,
+  useRootNavigator: true,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: Colors.transparent,
+  builder: builder,
+);
+
+/// 操作菜单随内容展开，较小窗口下正文滚动，标题和底部操作保留。
+class AppActionSheet extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  final Widget child;
+  final Widget? footer;
+
+  const AppActionSheet({
+    super.key,
+    required this.title,
+    this.subtitle,
+    required this.child,
+    this.footer,
+  });
+
+  @override
+  Widget build(BuildContext context) => AnimatedPadding(
+    duration: const Duration(milliseconds: 180),
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: ConstrainedBox(
+      constraints: appSheetConstraints(context),
+      child: Material(
+        color: AppColors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        clipBehavior: Clip.antiAlias,
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 10),
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: AppColors.separator,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 8, 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(title, style: TextStyles.sectionTitle),
+                          if (subtitle != null) ...[
+                            const SizedBox(height: AppFormSpacing.label),
+                            Text(subtitle!, style: TextStyles.body13Grey),
+                          ],
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).closeButtonTooltip,
+                      onPressed: () => Navigator.pop(context),
+                      icon: Icon(Icons.close, color: AppColors.textSecondary),
+                    ),
+                  ],
+                ),
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                  child: child,
+                ),
+              ),
+              if (footer != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                  child: footer,
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// 普通操作使用主题强调色，破坏性操作单独分组并使用危险色。
+class AppSheetAction extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final VoidCallback? onTap;
+  final bool destructive;
+  const AppSheetAction({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.onTap,
+    this.destructive = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = destructive ? AppColors.danger : AppColors.accent;
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(vertical: 4),
+      minVerticalPadding: 12,
+      leading: Container(
+        width: 38,
+        height: 38,
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: AppColors.isDark ? .16 : .08),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(icon, color: color, size: 20),
+      ),
+      title: Text(
+        title,
+        style: TextStyles.bodyRegular.copyWith(
+          color: destructive ? AppColors.danger : AppColors.textPrimary,
+        ),
+      ),
+      subtitle: subtitle == null
+          ? null
+          : Text(subtitle!, style: TextStyles.body13Grey),
+      trailing: Icon(
+        Icons.chevron_right,
+        color: AppColors.textSecondary,
+        size: 18,
+      ),
+      onTap: onTap,
+    );
+  }
+}

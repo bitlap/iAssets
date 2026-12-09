@@ -2,6 +2,7 @@
 const Map<String, String> stringsZh = {
   // 应用通用文案
   'appName': '股票',
+  'btnSave': '保存',
   'btnClose': '确定',
   'btnCancel': '取消',
   'btnDelete': '删除',
@@ -398,6 +399,7 @@ const Map<String, String> stringsZh = {
   'daysRemaining': '还剩 {days}天',
   'expired': '已到期',
   'durationMonths': '{m}个月',
+  'assetListTitle': '我的资产',
   'assetCountLabel': '共 {count} 项资产',
   'assetSubtitleRefresh': '最近更新：{time}',
   'depositWealthLabel': '存款理财',

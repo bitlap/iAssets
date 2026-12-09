@@ -1,3 +1,12 @@
+import 'package:assets/widgets/settings_page.dart';
+import 'package:assets/widgets/records/records_div_tab.dart';
+import 'package:assets/widgets/common/change_preview.dart';
+import 'package:assets/widgets/stock/add_stock_sheet.dart';
+import 'package:assets/widgets/records/records_dialog.dart';
+import 'package:assets/widgets/common/form_sheet.dart';
+import 'package:assets/widgets/common/backup_dialog.dart';
+import 'package:assets/widgets/common/file_browser_dialog.dart';
+import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -86,7 +95,11 @@ void main() {
       startDate: DateTime(2026, 12, 9),
       durationMonths: 12,
     );
-    await IcloudStorage.saveAssets([cash, renewed]);
+    await IcloudStorage.saveAssets([
+      cash,
+      renewed,
+      CashAccount(id: 'travel', name: '旅行备用金', currency: 'CNY', balance: 8500),
+    ]);
     app.main();
     for (var i = 0; i < 100 && find.byType(app.MyApp).evaluate().isEmpty; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -102,7 +115,7 @@ void main() {
       await tester.pump();
     }
 
-    Future<void> capture(String name) async {
+    Future<void> capture(String name, {bool comparison = false}) async {
       final forms = find.byType(TradeEntrySheet);
       if (forms.evaluate().isNotEmpty) {
         final scroll = find.descendant(
@@ -111,6 +124,13 @@ void main() {
         );
         if (scroll.evaluate().isNotEmpty) {
           tester.state<ScrollableState>(scroll.first).position.jumpTo(0);
+        }
+      }
+      if (comparison) {
+        final preview = tester.element(find.byType(ChangePreview).last);
+        final scroll = preview.findAncestorStateOfType<ScrollableState>();
+        if (scroll != null) {
+          scroll.position.jumpTo(scroll.position.maxScrollExtent);
         }
       }
       FocusManager.instance.primaryFocus?.unfocus();
@@ -157,6 +177,84 @@ void main() {
         );
       }
 
+      await sheet(
+        RecordsDialog(
+          stock: stock,
+          operationRecords: trades,
+          dividendRecords: [
+            DividendRecord(
+              date: DateTime(2026, 12, 1),
+              amount: .25,
+              shares: 100,
+              taxRate: .1,
+              currency: 'USD',
+            ),
+          ],
+        ),
+      );
+      await capture('$theme-stock-records');
+      await tester.tap(find.text('${StockConfig.opOpenPosition} AAPL'));
+      await tester.pumpAndSettle();
+      await type(find.byType(TextField).first, '225');
+      await type(find.byType(TextField).last, '90');
+      await capture('$theme-stock-record-edit');
+      await tester.tap(find.byIcon(Icons.close).last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(StockConfig.recordsDivTab));
+      await tester.pumpAndSettle();
+      await capture('$theme-stock-dividends');
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(DividendRecordsTab),
+              matching: find.byType(InkWell),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      await type(find.byType(TextField).at(0), '0.30');
+      await type(find.byType(TextField).at(1), '80');
+      await capture('$theme-dividend-edit');
+      await capture('$theme-dividend-comparison', comparison: true);
+      Navigator.of(tester.element(find.byType(TradeEntrySheet))).pop();
+      await tester.pumpAndSettle();
+      Navigator.of(tester.element(find.byType(RecordsDialog))).pop();
+      await tester.pumpAndSettle();
+      if (const bool.fromEnvironment('IASSETS_RECORDS_ONLY')) continue;
+      await sheet(
+        MoreOptionsDialog(
+          stock: stock,
+          onAdd: () {},
+          onReduce: () {},
+          onDividend: () {},
+          onDelete: () {},
+        ),
+      );
+      await capture('$theme-stock-more');
+      Navigator.of(tester.element(find.byType(MoreOptionsDialog))).pop();
+      await tester.pumpAndSettle();
+      showCustomStockSheet(
+        context,
+        initialCurrency: 'USD',
+        existingSymbols: {'AAPL'},
+      );
+      await tester.pumpAndSettle();
+      await capture('$theme-add-stock');
+      Navigator.of(tester.element(find.byType(AppFormSheet).last)).pop();
+      await tester.pumpAndSettle();
+      await sheet(BackupDialog(rootContext: context));
+      await capture('$theme-backup');
+      Navigator.of(tester.element(find.byType(BackupDialog))).pop();
+      await tester.pumpAndSettle();
+      FileBrowserDialog.show(
+        context,
+        isSaveMode: true,
+        defaultFileName: 'iassets_backup_20261209.json',
+      );
+      await tester.pumpAndSettle();
+      await capture('$theme-export-file');
+      Navigator.of(tester.element(find.byType(FileBrowserDialog))).pop();
+      await tester.pumpAndSettle();
       await sheet(
         TradeEntrySheet(
           stock: stock.copyWith(shares: 0),
@@ -236,8 +334,9 @@ void main() {
         assetCount: 2,
       );
       await tester.pumpAndSettle();
+      await type(find.byType(TextField).at(1), '20000');
       await capture('$theme-cash-form');
-      Navigator.of(tester.element(find.byType(Dialog).last)).pop();
+      Navigator.of(tester.element(find.byType(AppFormSheet).last)).pop();
       await tester.pumpAndSettle();
       showTimeDepositDialog(
         context,
@@ -246,8 +345,57 @@ void main() {
         assetCount: 2,
       );
       await tester.pumpAndSettle();
+      await type(find.byType(TextField).at(1), '53000');
+      await type(find.byType(TextField).at(2), '2');
       await capture('$theme-deposit-form');
-      Navigator.of(tester.element(find.byType(Dialog).last)).pop();
+      await capture('$theme-deposit-comparison', comparison: true);
+      Navigator.of(tester.element(find.byType(AppFormSheet).last)).pop();
+      await tester.pumpAndSettle();
+      showWealthProductDialog(
+        context,
+        wp: WealthProduct(
+          id: 'preview-wealth',
+          name: '稳健理财',
+          currency: 'CNY',
+          shares: 10000,
+          nav: 1.05,
+        ),
+        defaultCurrency: 'CNY',
+        assetCount: 2,
+      );
+      await tester.pumpAndSettle();
+      await type(find.byType(TextField).at(1), '12000');
+      await type(find.byType(TextField).at(2), '1.08');
+      await capture('$theme-wealth-form', comparison: true);
+      Navigator.of(tester.element(find.byType(AppFormSheet).last)).pop();
+      await tester.pumpAndSettle();
+      final pageView = tester.widget<PageView>(find.byType(PageView).first);
+      pageView.controller!.jumpToPage(2);
+      await tester.pumpAndSettle();
+      if (find.byKey(const ValueKey('asset_reserve')).evaluate().isEmpty) {
+        await tester.tap(find.byKey(const ValueKey('section_cash')));
+        await tester.pumpAndSettle();
+      }
+      await capture('$theme-assets-page');
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const ValueKey('asset_reserve')),
+          matching: find.byType(PopupMenuButton<Object>),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AssetConfig.categoryMove));
+      await tester.pumpAndSettle();
+      await capture('$theme-move-category');
+      Navigator.of(tester.element(find.byType(BottomSheet).last)).pop();
+      await tester.pumpAndSettle();
+      final assetPage = tester.state<AssetsPageState>(find.byType(AssetsPage));
+      assetPage.showAddAssetPicker();
+      await tester.pumpAndSettle();
+      await capture('$theme-asset-picker');
+      Navigator.of(tester.element(find.byType(BottomSheet).last)).pop();
+      await tester.pumpAndSettle();
+      pageView.controller!.jumpToPage(0);
       await tester.pumpAndSettle();
       Navigator.of(context).push(
         MaterialPageRoute<void>(builder: (_) => const AssetActivityPage()),
@@ -277,6 +425,48 @@ void main() {
         EnginePhase.sendSemanticsUpdate,
         const Duration(seconds: 30),
       );
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SettingsPage(
+            currentCurrency: 'USD',
+            onCurrencyChanged: (_) {},
+            onSortChanged: (_) {},
+            onSortDirectionChanged: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (final entry in [
+        (SettingsConfig.sectionFormula, 'formulas'),
+        (SettingsConfig.openSourceLabel, 'open-source'),
+      ]) {
+        final scroll = find
+            .descendant(
+              of: find.byType(SettingsPage),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        await tester.scrollUntilVisible(
+          find.text(entry.$1),
+          250,
+          scrollable: scroll,
+        );
+        await tester.ensureVisible(find.text(entry.$1));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(entry.$1));
+        await tester.pumpAndSettle();
+        expect(find.byType(Dialog), findsOneWidget);
+        await capture('$theme-${entry.$2}');
+        await tester.tap(
+          find.descendant(
+            of: find.byType(Dialog),
+            matching: find.text(AppConfig.btnClose),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+      Navigator.of(tester.element(find.byType(SettingsPage))).pop();
+      await tester.pumpAndSettle();
     }
   });
 }

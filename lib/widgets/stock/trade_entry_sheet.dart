@@ -1,3 +1,4 @@
+import '../common/change_preview.dart';
 import '../../models/stock_search_models.dart';
 import '../../services/stock_quote_service.dart';
 import 'stock_style.dart';
@@ -195,7 +196,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
           title: StockConfig.opClosePosition,
           content: StockConfig.closeRemovesData,
           icon: Icons.sell_outlined,
-          confirmText: StockConfig.opClosePosition,
+          confirmText: AppConfig.btnSave,
         );
         if (!mounted || !confirmed) return;
       }
@@ -265,384 +266,453 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       title: _title,
       onClose: () => Navigator.pop(context),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
+          Flexible(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                AppFormSpacing.inset,
-                AppFormSpacing.section,
-                AppFormSpacing.inset,
-                AppFormSpacing.field,
-              ),
+              padding: const EdgeInsets.all(AppFormSpacing.inset),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppFormSpacing.field,
                 children: [
-                  Row(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: AppFormSpacing.field,
                     children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceElevated,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        alignment: Alignment.center,
-                        child: Icon(Icons.show_chart, color: AppColors.accent),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              widget.stock.companyName,
-                              style: TextStyles.subtitle,
+                      Row(
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceElevated,
+                              borderRadius: BorderRadius.circular(12),
                             ),
-                            Wrap(
-                              spacing: 6,
+                            alignment: Alignment.center,
+                            child: Icon(
+                              Icons.show_chart,
+                              color: AppColors.accent,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  widget.stock.symbol,
-                                  style: TextStyles.caption,
+                                  widget.stock.companyName,
+                                  style: TextStyles.subtitle,
                                 ),
-                                Text(
-                                  MarketUtil.marketLabel(
-                                    widget.stock.marketType,
-                                  ),
-                                  key: const ValueKey('entry-market'),
-                                  style: TextStyles.caption.copyWith(
-                                    color: StockStyle.marketColor(
-                                      widget.stock.marketType,
+                                Wrap(
+                                  spacing: 6,
+                                  children: [
+                                    Text(
+                                      widget.stock.symbol,
+                                      style: TextStyles.caption,
                                     ),
-                                  ),
+                                    Text(
+                                      MarketUtil.marketLabel(
+                                        widget.stock.marketType,
+                                      ),
+                                      key: const ValueKey('entry-market'),
+                                      style: TextStyles.caption.copyWith(
+                                        color: StockStyle.marketColor(
+                                          widget.stock.marketType,
+                                        ),
+                                      ),
+                                    ),
+                                    Text(_currency, style: TextStyles.caption),
+                                  ],
                                 ),
-                                Text(_currency, style: TextStyles.caption),
                               ],
                             ),
-                          ],
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  L10n.t('entryCurrentShares'),
+                                  textAlign: TextAlign.end,
+                                  style: TextStyles.caption,
+                                ),
+                                SensitiveText(
+                                  CurrencyUtil.formatDecimal(
+                                    widget.stock.shares,
+                                    digits: 4,
+                                  ),
+                                  textAlign: TextAlign.end,
+                                  style: TextStyles.body13,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (widget.canSelectCurrency)
+                        AppFormFieldGroup(
+                          label: L10n.t('customStockCurrency'),
+                          child: DropdownButtonFormField<String>(
+                            initialValue: _currency,
+                            decoration: appInputDecoration(),
+                            items: ExchangeRateService.supportedCurrencies
+                                .map(
+                                  (c) => DropdownMenuItem(
+                                    value: c,
+                                    child: Text(c),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (c) {
+                              if (c != null) setState(() => _currency = c);
+                            },
+                          ),
+                        ),
+                      if (_dividend)
+                        AppFormFieldGroup(
+                          label: StockConfig.dividendDateLabel,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(12),
+                            onTap: () async {
+                              final date = await showDatePickerDialog(
+                                context,
+                                initialDate: _date,
+                              );
+                              if (mounted && date != null) {
+                                setState(() => _date = date);
+                              }
+                            },
+                            child: InputDecorator(
+                              decoration: appInputDecoration(),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      DateFormat(
+                                        StockConfig.recordsDatePattern,
+                                      ).format(_date),
+                                      style: TextStyles.inputText,
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.calendar_today_outlined,
+                                    size: 20,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      AppFormFieldGroup(
+                        key: const ValueKey('trade-price-group'),
+                        label:
+                            '${_dividend ? StockConfig.dividendAmountLabel : StockConfig.editPriceHint} · $_currency',
+                        action: _dividend
+                            ? null
+                            : TextButton(
+                                onPressed: _useReference,
+                                style: _inlineActionStyle,
+                                child: Text(
+                                  '${L10n.t('entryReferencePrice')}: ${_money(widget.stock.currentPrice)}',
+                                  textAlign: TextAlign.end,
+                                  style: TextStyles.body13.copyWith(
+                                    color: AppColors.accent,
+                                  ),
+                                ),
+                              ),
+                        child: AppNumberField(
+                          controller: _price,
+                          hintText: _dividend
+                              ? StockConfig.dividendAmountHint
+                              : StockConfig.editPricePlaceholder,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              L10n.t('entryCurrentShares'),
-                              textAlign: TextAlign.end,
-                              style: TextStyles.caption,
-                            ),
-                            SensitiveText(
-                              CurrencyUtil.formatDecimal(
-                                widget.stock.shares,
-                                digits: 4,
-                              ),
-                              textAlign: TextAlign.end,
-                              style: TextStyles.body13,
-                            ),
-                          ],
+                      AppFormFieldGroup(
+                        key: const ValueKey('trade-shares-group'),
+                        label: _dividend
+                            ? StockConfig.dividendEditSharesLabel
+                            : _sell
+                            ? StockConfig.editReduceSharesLabel
+                            : widget.mode == TradeEntryMode.open
+                            ? StockConfig.searchShares
+                            : StockConfig.editAddSharesLabel,
+                        action: _sell
+                            ? TextButton(
+                                key: const ValueKey('trade-sell-all'),
+                                onPressed: () => _shares.text = widget
+                                    .stock
+                                    .shares
+                                    .toString(),
+                                style: _inlineActionStyle,
+                                child: Text(
+                                  L10n.t('entrySellAll'),
+                                  style: TextStyles.body13.copyWith(
+                                    color: AppColors.accent,
+                                  ),
+                                ),
+                              )
+                            : null,
+                        helper: _dividend
+                            ? L10n.t('entryDividendSharesHint')
+                            : null,
+                        child: AppNumberField(
+                          controller: _shares,
+                          hintText: StockConfig.searchSharesHint,
                         ),
+                      ),
+                      AppFormFieldGroup(
+                        key: const ValueKey('trade-fee-group'),
+                        label: _dividend
+                            ? L10n.t('dividendTaxRateLabel')
+                            : '${StockConfig.editFeeLabel} · $_currency',
+                        child: _dividend
+                            ? DropdownButtonFormField<double>(
+                                initialValue: _tax,
+                                decoration: appInputDecoration(),
+                                items:
+                                    ([
+                                          ...{0.0, .05, .1, .15, .2, .3, _tax},
+                                        ]..sort())
+                                        .map(
+                                          (rate) => DropdownMenuItem(
+                                            value: rate,
+                                            child: Text(
+                                              '${CurrencyUtil.formatDecimal(rate * 100)}%',
+                                            ),
+                                          ),
+                                        )
+                                        .toList(),
+                                onChanged: (value) {
+                                  if (value != null) {
+                                    setState(() => _tax = value);
+                                  }
+                                },
+                              )
+                            : AppNumberField(
+                                controller: _fee,
+                                hintText: StockConfig.editFeePlaceholder,
+                              ),
                       ),
                     ],
                   ),
-                  if (widget.canSelectCurrency)
-                    AppFormFieldGroup(
-                      label: L10n.t('customStockCurrency'),
-                      child: DropdownButtonFormField<String>(
-                        initialValue: _currency,
-                        decoration: appInputDecoration(),
-                        items: ExchangeRateService.supportedCurrencies
-                            .map(
-                              (c) => DropdownMenuItem(value: c, child: Text(c)),
-                            )
-                            .toList(),
-                        onChanged: (c) {
-                          if (c != null) setState(() => _currency = c);
-                        },
+                  const SizedBox(height: AppFormSpacing.section),
+                  if (_dividend && widget.dividend != null)
+                    _dividendComparison(valid, gross, fee, total)
+                  else
+                    Container(
+                      key: const ValueKey('trade-summary'),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceElevated,
+                        borderRadius: BorderRadius.circular(14),
                       ),
-                    ),
-                  if (_dividend)
-                    AppFormFieldGroup(
-                      label: StockConfig.dividendDateLabel,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(12),
-                        onTap: () async {
-                          final date = await showDatePickerDialog(
-                            context,
-                            initialDate: _date,
-                          );
-                          if (mounted && date != null) {
-                            setState(() => _date = date);
-                          }
-                        },
-                        child: InputDecorator(
-                          decoration: appInputDecoration(),
-                          child: Row(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ...[
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        L10n.t(
+                                          _dividend
+                                              ? 'entryGrossDividend'
+                                              : 'entryTradeAmount',
+                                        ),
+                                        style: TextStyles.caption,
+                                      ),
+                                      SensitiveText(
+                                        valid ? _money(gross) : '—',
+                                        style: TextStyles.body13,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Text(
+                                        _dividend
+                                            ? L10n.t('entryTax')
+                                            : StockConfig.editFeeLabel,
+                                        style: TextStyles.caption,
+                                        textAlign: TextAlign.end,
+                                      ),
+                                      SensitiveText(
+                                        valid
+                                            ? '${_dividend || _sell ? '−' : '+'} ${_money(fee)}'
+                                            : '—',
+                                        style: TextStyles.body13,
+                                        textAlign: TextAlign.end,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Divider(color: AppColors.border, height: 16),
+                          ],
+                          Row(
                             children: [
                               Expanded(
                                 child: Text(
-                                  DateFormat(
-                                    StockConfig.recordsDatePattern,
-                                  ).format(_date),
-                                  style: TextStyles.inputText,
+                                  '${L10n.t(_dividend
+                                      ? 'assetAfterTaxDividendsLabel'
+                                      : _sell
+                                      ? 'entrySellNet'
+                                      : 'entryBuyTotal')} · $_currency',
+                                  style: TextStyles.caption,
                                 ),
                               ),
-                              Icon(
-                                Icons.calendar_today_outlined,
-                                size: 20,
-                                color: AppColors.textSecondary,
+                              const SizedBox(width: 10),
+                              Flexible(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: SensitiveText(
+                                    valid ? _money(total) : '—',
+                                    key: const ValueKey('trade-net'),
+                                    style: TextStyles.sectionTitle.copyWith(
+                                      fontSize: 26,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ],
                           ),
+                          if (!_dividend)
+                            _row(
+                              L10n.t('entrySharesAfter'),
+                              valid
+                                  ? '${CurrencyUtil.formatDecimal(widget.stock.shares, digits: 4)} → ${CurrencyUtil.formatDecimal(after, digits: 4)}'
+                                  : '—',
+                            ),
+                        ],
+                      ),
+                    ),
+                  if (_closed)
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: AppFormSpacing.action,
+                      ),
+                      child: Text(
+                        StockConfig.closeRemovesData,
+                        style: TextStyles.caption.copyWith(
+                          color: AppColors.warning,
                         ),
                       ),
                     ),
-                  AppFormFieldGroup(
-                    key: const ValueKey('trade-price-group'),
-                    label:
-                        '${_dividend ? StockConfig.dividendAmountLabel : StockConfig.editPriceHint} · $_currency',
-                    action: _dividend
-                        ? null
-                        : TextButton(
-                            onPressed: _useReference,
-                            style: _inlineActionStyle,
-                            child: Text(
-                              '${L10n.t('entryReferencePrice')}: ${_money(widget.stock.currentPrice)}',
-                              textAlign: TextAlign.end,
-                              style: TextStyles.body13.copyWith(
-                                color: AppColors.accent,
-                              ),
-                            ),
-                          ),
-                    child: AppNumberField(
-                      controller: _price,
-                      hintText: _dividend
-                          ? StockConfig.dividendAmountHint
-                          : StockConfig.editPricePlaceholder,
+                  if (_submitted && _error != null)
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: AppFormSpacing.action,
+                      ),
+                      child: Text(
+                        _error!,
+                        key: const ValueKey('trade-error'),
+                        style: TextStyles.body13.copyWith(
+                          color: AppColors.danger,
+                        ),
+                      ),
                     ),
-                  ),
-                  AppFormFieldGroup(
-                    key: const ValueKey('trade-shares-group'),
-                    label: _dividend
-                        ? StockConfig.dividendEditSharesLabel
-                        : _sell
-                        ? StockConfig.editReduceSharesLabel
-                        : widget.mode == TradeEntryMode.open
-                        ? StockConfig.searchShares
-                        : StockConfig.editAddSharesLabel,
-                    action: _sell
-                        ? TextButton(
-                            key: const ValueKey('trade-sell-all'),
-                            onPressed: () =>
-                                _shares.text = widget.stock.shares.toString(),
-                            style: _inlineActionStyle,
-                            child: Text(
-                              L10n.t('entrySellAll'),
-                              style: TextStyles.body13.copyWith(
-                                color: AppColors.accent,
-                              ),
-                            ),
-                          )
-                        : null,
-                    helper: _dividend
-                        ? L10n.t('entryDividendSharesHint')
-                        : null,
-                    child: AppNumberField(
-                      controller: _shares,
-                      hintText: StockConfig.searchSharesHint,
-                    ),
-                  ),
-                  AppFormFieldGroup(
-                    key: const ValueKey('trade-fee-group'),
-                    label: _dividend
-                        ? L10n.t('dividendTaxRateLabel')
-                        : '${StockConfig.editFeeLabel} · $_currency',
-                    child: _dividend
-                        ? DropdownButtonFormField<double>(
-                            initialValue: _tax,
-                            decoration: appInputDecoration(),
-                            items:
-                                ([
-                                      ...{0.0, .05, .1, .15, .2, .3, _tax},
-                                    ]..sort())
-                                    .map(
-                                      (rate) => DropdownMenuItem(
-                                        value: rate,
-                                        child: Text(
-                                          '${CurrencyUtil.formatDecimal(rate * 100)}%',
-                                        ),
-                                      ),
-                                    )
-                                    .toList(),
-                            onChanged: (value) {
-                              if (value != null) setState(() => _tax = value);
-                            },
-                          )
-                        : AppNumberField(
-                            controller: _fee,
-                            hintText: StockConfig.editFeePlaceholder,
-                          ),
+                  const SizedBox(height: AppFormSpacing.action),
+                  Text(
+                    L10n.t(_sell ? 'entryCashHint' : 'entryRecordOnly'),
+                    textAlign: TextAlign.center,
+                    style: TextStyles.caption,
                   ),
                 ],
               ),
             ),
           ),
+          Divider(height: 1, color: AppColors.border),
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppFormSpacing.inset,
-              AppFormSpacing.action,
-              AppFormSpacing.inset,
-              AppFormSpacing.field,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  key: const ValueKey('trade-summary'),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceElevated,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (MediaQuery.sizeOf(context).height -
-                              MediaQuery.viewInsetsOf(context).bottom >=
-                          600) ...[
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    L10n.t(
-                                      _dividend
-                                          ? 'entryGrossDividend'
-                                          : 'entryTradeAmount',
-                                    ),
-                                    style: TextStyles.caption,
-                                  ),
-                                  SensitiveText(
-                                    valid ? _money(gross) : '—',
-                                    style: TextStyles.body13,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Text(
-                                    _dividend
-                                        ? L10n.t('entryTax')
-                                        : StockConfig.editFeeLabel,
-                                    style: TextStyles.caption,
-                                    textAlign: TextAlign.end,
-                                  ),
-                                  SensitiveText(
-                                    valid
-                                        ? '${_dividend || _sell ? '−' : '+'} ${_money(fee)}'
-                                        : '—',
-                                    style: TextStyles.body13,
-                                    textAlign: TextAlign.end,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        Divider(color: AppColors.border, height: 16),
-                      ],
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              '${L10n.t(_dividend
-                                  ? 'assetAfterTaxDividendsLabel'
-                                  : _sell
-                                  ? 'entrySellNet'
-                                  : 'entryBuyTotal')} · $_currency',
-                              style: TextStyles.caption,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Flexible(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: SensitiveText(
-                                valid ? _money(total) : '—',
-                                key: const ValueKey('trade-net'),
-                                style: TextStyles.sectionTitle.copyWith(
-                                  fontSize: 26,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (!_dividend)
-                        _row(
-                          L10n.t('entrySharesAfter'),
-                          valid
-                              ? '${CurrencyUtil.formatDecimal(widget.stock.shares, digits: 4)} → ${CurrencyUtil.formatDecimal(after, digits: 4)}'
-                              : '—',
-                        ),
-                    ],
-                  ),
+            padding: const EdgeInsets.all(AppFormSpacing.inset),
+            child: SizedBox(
+              width: double.infinity,
+              child: Semantics(
+                key: const ValueKey('trade-submit'),
+                button: true,
+                child: confirmButton(
+                  onTap: _submit,
+                  bgColor: AppColors.primaryButton,
+                  text: AppConfig.btnSave,
                 ),
-                if (_closed)
-                  Padding(
-                    padding: const EdgeInsets.only(top: AppFormSpacing.action),
-                    child: Text(
-                      StockConfig.closeRemovesData,
-                      style: TextStyles.caption.copyWith(
-                        color: AppColors.warning,
-                      ),
-                    ),
-                  ),
-                if (_submitted && _error != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: AppFormSpacing.action),
-                    child: Text(
-                      _error!,
-                      key: const ValueKey('trade-error'),
-                      style: TextStyles.body13.copyWith(
-                        color: AppColors.danger,
-                      ),
-                    ),
-                  ),
-                const SizedBox(height: AppFormSpacing.action),
-                Semantics(
-                  key: const ValueKey('trade-submit'),
-                  button: true,
-                  child: confirmButton(
-                    onTap: _submit,
-                    bgColor: AppColors.primaryButton,
-                    text: _closed
-                        ? StockConfig.opClosePosition
-                        : L10n.t('entrySaveRecord').replaceAll(
-                            '{action}',
-                            _dividend ? StockConfig.dividendTitle : _title,
-                          ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  L10n.t(_sell ? 'entryCashHint' : 'entryRecordOnly'),
-                  textAlign: TextAlign.center,
-                  style: TextStyles.caption,
-                ),
-              ],
+              ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _dividendComparison(bool valid, double gross, double tax, double net) {
+    final original = widget.dividend!;
+    String money(double? value) =>
+        changePreviewNumber(value, currency: original.currency, digits: 2);
+    return ChangePreview(
+      key: const ValueKey('dividend-edit-comparison'),
+      namespace: 'dividend',
+      rows: [
+        ChangePreviewRow(
+          id: 'date',
+          label: StockConfig.dividendDateLabel,
+          before: DateFormat.yMd(L10n.intlLocale).format(original.date),
+          after: DateFormat.yMd(L10n.intlLocale).format(_date),
+          sensitive: false,
+        ),
+        ChangePreviewRow(
+          id: 'price',
+          label: StockConfig.dividendAmountLabel,
+          before: changePreviewNumber(
+            original.amount,
+            currency: original.currency,
+          ),
+          after: changePreviewNumber(
+            _p != null && _p! > 0 ? _p : null,
+            currency: original.currency,
+          ),
+        ),
+        ChangePreviewRow(
+          id: 'shares',
+          label: StockConfig.dividendEditSharesLabel,
+          before: changePreviewNumber(original.shares),
+          after: changePreviewNumber(_q != null && _q! > 0 ? _q : null),
+        ),
+        ChangePreviewRow(
+          id: 'rate',
+          label: StockConfig.dividendTaxRateLabel,
+          before: '${changePreviewNumber(original.taxRate * 100, digits: 2)}%',
+          after: '${changePreviewNumber(_tax * 100, digits: 2)}%',
+        ),
+        ChangePreviewRow(
+          id: 'gross',
+          label: L10n.t('entryGrossDividend'),
+          before: money(original.totalAmount),
+          after: money(valid ? gross : null),
+        ),
+        ChangePreviewRow(
+          id: 'tax',
+          label: L10n.t('entryTax'),
+          before: money(original.totalAmount * original.taxRate),
+          after: money(valid ? tax : null),
+        ),
+        ChangePreviewRow(
+          id: 'net',
+          label: '${StockConfig.dividendTotalAfterTax} · ${original.currency}',
+          before: money(original.afterTaxAmount),
+          after: money(valid ? net : null),
+          summary: true,
+        ),
+      ],
     );
   }
 

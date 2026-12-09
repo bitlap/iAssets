@@ -2,6 +2,7 @@
 const Map<String, String> stringsEn = {
   // 应用通用文案
   'appName': 'Stocks',
+  'btnSave': 'Save',
   'btnClose': 'OK',
   'btnCancel': 'Cancel',
   'btnDelete': 'Delete',
@@ -413,6 +414,7 @@ const Map<String, String> stringsEn = {
   'daysRemaining': '{days} days left',
   'expired': 'Expired',
   'durationMonths': '{m} months',
+  'assetListTitle': 'My assets',
   'assetCountLabel': '{count} assets',
   'assetSubtitleRefresh': 'Updated: {time}',
   'depositWealthLabel': 'Other Assets',

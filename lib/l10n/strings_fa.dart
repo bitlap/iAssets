@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFa = {
   "appName": "iAssets",
+  'btnSave': 'ذخیره کنید',
   "btnClose": "باشه",
   "btnCancel": "لغو کنید",
   "btnDelete": "حذف کنید",
@@ -388,6 +389,7 @@ const Map<String, String> stringsFa = {
   "daysRemaining": "{days} روز باقی مانده است",
   "expired": "منقضی شده است",
   "durationMonths": "ماه {m}",
+  'assetListTitle': 'دارایی‌های من',
   "assetCountLabel": "دارایی های {count}",
   "assetSubtitleRefresh": "به روز شده: {time}",
   "depositWealthLabel": "سایر دارایی ها",

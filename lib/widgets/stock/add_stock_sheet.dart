@@ -1,3 +1,4 @@
+import '../common/action_sheet.dart';
 import '../../utils/currency_util.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -35,11 +36,9 @@ class CustomStockDraft {
 }
 
 Future<AddStockMethod?> showAddStockMethodSheet(BuildContext context) {
-  return showModalBottomSheet<AddStockMethod>(
+  return showAppBottomSheet<AddStockMethod>(
     context: context,
-    useSafeArea: true,
-    backgroundColor: Colors.transparent,
-    builder: (context) => _BottomSheetFrame(
+    builder: (context) => AppActionSheet(
       title: StockConfig.addStockMethodTitle,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -78,54 +77,6 @@ Future<CustomStockDraft?> showCustomStockSheet(
       existingSymbols: existingSymbols,
     ),
   );
-}
-
-class _BottomSheetFrame extends StatelessWidget {
-  final String title;
-  final Widget child;
-
-  const _BottomSheetFrame({required this.title, required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(top: BorderSide(color: AppColors.border, width: 0.5)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.separator,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Text(title, style: TextStyles.sectionTitle),
-              const SizedBox(height: 12),
-              Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.border, width: 0.5),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Material(color: Colors.transparent, child: child),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _MethodTile extends StatelessWidget {
@@ -285,8 +236,9 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
       onClose: () => Navigator.pop(context),
       closeButtonOnRight: true,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
+          Flexible(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
               child: Column(
@@ -311,13 +263,10 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
             child: SizedBox(
               width: double.infinity,
-              height: 48,
               child: confirmButton(
                 onTap: _submit,
-                text: AppConfig.btnAdd,
-                gradient: const LinearGradient(
-                  colors: [AppColors.blueDark, AppColors.blueAccent],
-                ),
+                text: AppConfig.btnSave,
+                bgColor: AppColors.primaryButton,
               ),
             ),
           ),

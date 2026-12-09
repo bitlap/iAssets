@@ -242,36 +242,18 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    return AnimatedPadding(
-      duration: const Duration(milliseconds: 180),
-      padding: EdgeInsets.only(bottom: bottomInset),
-      child: FractionallySizedBox(
-        heightFactor: AppFormSheet.heightFactor,
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-            border: Border(
-              top: BorderSide(color: AppColors.border, width: 0.5),
-            ),
-          ),
-          child: Column(
-            children: [
-              const SizedBox(height: 10),
-              Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.separator,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              _buildSearchBar(),
-              Divider(thickness: 0.5, color: AppColors.border),
-              Expanded(child: _buildResultsList()),
-            ],
-          ),
+    return AppFormSheet(
+      title: StockConfig.searchTitle,
+      closeButtonOnRight: true,
+      onClose: () => Navigator.pop(context),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildSearchBar(),
+            Divider(height: 1, color: AppColors.border),
+            _buildResultsList(),
+          ],
         ),
       ),
     );
@@ -284,28 +266,6 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  StockConfig.searchTitle,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyles.dialogTitle,
-                ),
-              ),
-              const SizedBox(width: 8),
-              GestureDetector(
-                onTap: () => Navigator.of(context).pop(),
-                child: Icon(
-                  Icons.close,
-                  color: AppColors.textSecondary,
-                  size: 22,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
           Container(
             decoration: BoxDecoration(
               color: AppColors.surface,
@@ -364,12 +324,12 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
               for (final market in MarketUtil.searchMarkets)
                 _buildTag(market, _selectedMarket == market),
               if (_isLoading)
-                const SizedBox(
+                SizedBox(
                   width: 14,
                   height: 14,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Colors.white,
+                    color: AppColors.accent,
                   ),
                 ),
             ],
@@ -514,6 +474,8 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
     return ListView.builder(
       shrinkWrap: true,
+      primary: false,
+      physics: const NeverScrollableScrollPhysics(),
       itemCount: _results.length,
       padding: const EdgeInsets.symmetric(vertical: 4),
       itemBuilder: (context, index) {
@@ -707,7 +669,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      isExisting ? AppConfig.btnAdded : AppConfig.btnAdd,
+                      isExisting ? AppConfig.btnAdded : AppConfig.btnSave,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyles.body13,
