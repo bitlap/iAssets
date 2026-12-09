@@ -506,9 +506,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     _rebuildFlatItems();
   }
 
-  void _showCurrencyMenu() {
+  void _showCurrencyMenu(BuildContext buttonContext) {
     CurrencySelector.show(
-      context: context,
+      context: buttonContext,
       selectedCurrency: widget.currency,
       onCurrencyChanged: (c) => widget.onCurrencyChanged?.call(c),
     );
@@ -809,8 +809,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     icon: Icons.account_balance_wallet_outlined,
                     title: AssetConfig.emptyTitle,
                     subtitle: AssetConfig.emptySubtitle,
-                    iconSize: 64,
-                    padding: EdgeInsets.symmetric(vertical: 40),
                   ),
                 )
               else

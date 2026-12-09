@@ -204,6 +204,23 @@ class _HomeActionsMenu extends StatelessWidget {
             onSettings!,
           ),
       ];
+      final textStyle = DefaultTextStyle.of(
+        context,
+      ).style.merge(TextStyles.bodyRegular);
+      // 原生菜单默认按 56 点递增宽度；按最长文案计算，避免右侧多出空白。
+      var textWidth = 0.0;
+      for (final action in actions) {
+        final painter = TextPainter(
+          text: TextSpan(text: action.$3, style: textStyle),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          locale: Localizations.maybeLocaleOf(context),
+        )..layout();
+        if (painter.width > textWidth) textWidth = painter.width;
+        painter.dispose();
+      }
+      // 两侧各 12 点，图标 20 点，图文间隔 8 点；长文本仍受屏宽约束。
+      final menuWidth = (textWidth.ceilToDouble() + 52).clamp(0.0, maxWidth);
       return PopupMenuButton<_HomeAction>(
         key: const ValueKey('home-actions-menu'),
         tooltip: L10n.t('opMoreActions'),
@@ -216,12 +233,14 @@ class _HomeActionsMenu extends StatelessWidget {
           side: BorderSide(color: AppColors.overlayBorder),
         ),
         constraints: BoxConstraints(
-          minWidth: maxWidth.clamp(0.0, 200.0),
-          maxWidth: maxWidth,
+          minWidth: menuWidth,
+          maxWidth: menuWidth,
           maxHeight: MediaQuery.sizeOf(context).height * .65,
         ),
         style: IconButton.styleFrom(
           minimumSize: const Size(44, 44),
+          fixedSize: const Size(44, 44),
+          padding: EdgeInsets.zero,
           backgroundColor: AppColors.surfaceElevated,
           shape: const CircleBorder(),
         ),
@@ -232,14 +251,13 @@ class _HomeActionsMenu extends StatelessWidget {
             PopupMenuItem(
               value: action.$1,
               height: 48,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(action.$2, color: AppColors.textPrimary, size: 20),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(action.$3, style: TextStyles.bodyRegular),
-                  ),
+                  const SizedBox(width: 8),
+                  Flexible(child: Text(action.$3, style: textStyle)),
                 ],
               ),
             ),

@@ -529,7 +529,7 @@ void main() {
                     cryptoIncomplete: true,
                     cryptoUpdatedAt: time,
                     currency: 'USD',
-                    onCurrencyTap: () {},
+                    onCurrencyTap: (_) {},
                     totalsByType: const {},
                   ),
                 ),

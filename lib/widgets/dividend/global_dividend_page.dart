@@ -183,13 +183,10 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
               ),
               const SizedBox(height: 8),
               if (items.isEmpty)
-                SizedBox(
-                  height: 200,
-                  child: EmptyStateWidget(
-                    icon: Icons.attach_money,
-                    title: StockConfig.dividendOverviewEmpty,
-                    subtitle: StockConfig.dividendOverviewEmptyHint,
-                  ),
+                EmptyStateWidget(
+                  icon: Icons.attach_money,
+                  title: StockConfig.dividendOverviewEmpty,
+                  subtitle: StockConfig.dividendOverviewEmptyHint,
                 )
               else
                 ...items.map(

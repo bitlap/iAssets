@@ -1,3 +1,4 @@
+import '../common/currency_selector.dart';
 import 'stock_entry_header.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/change_preview.dart';
@@ -318,29 +319,12 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                       if (widget.canSelectCurrency)
                         AppFormFieldGroup(
                           label: L10n.t('customStockCurrency'),
-                          child: DropdownButtonFormField<String>(
-                            initialValue: _currency,
-                            dropdownColor: AppColors.surfaceMenu,
-                            borderRadius: BorderRadius.circular(12),
-                            menuMaxHeight:
-                                MediaQuery.sizeOf(context).height * .45,
-                            decoration: appInputDecoration(),
-                            items: ExchangeRateService.supportedCurrencies
-                                .map(
-                                  (c) => DropdownMenuItem(
-                                    value: c,
-                                    child: Text(c),
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (c) {
-                              if (c != null) {
-                                setState(() {
-                                  _referenceRequest++;
-                                  _currency = c;
-                                });
-                              }
-                            },
+                          child: CompactCurrencySelector(
+                            currency: _currency,
+                            onChanged: (c) => setState(() {
+                              _referenceRequest++;
+                              _currency = c;
+                            }),
                           ),
                         ),
                       if (_dividend)

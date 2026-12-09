@@ -18,12 +18,6 @@ class RecordEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     primary: false,
-    padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-    child: EmptyStateWidget(
-      icon: icon,
-      title: title,
-      subtitle: subtitle,
-      padding: EdgeInsets.zero,
-    ),
+    child: EmptyStateWidget(icon: icon, title: title, subtitle: subtitle),
   );
 }

@@ -25,10 +25,11 @@ class EmptyStateWidget extends StatelessWidget {
       child: Padding(
         padding: padding,
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: iconSize, color: AppColors.iconMuted),
             const SizedBox(width: 12),
-            Expanded(
+            Flexible(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,

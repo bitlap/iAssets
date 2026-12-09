@@ -22,7 +22,7 @@ class AssetHeader extends StatelessWidget {
   final bool cryptoIncomplete;
   final DateTime? cryptoUpdatedAt;
   final String currency;
-  final VoidCallback onCurrencyTap;
+  final ValueChanged<BuildContext> onCurrencyTap;
   final Map<AssetType, double> totalsByType;
   final List<AssetCategory> categories;
   final Map<String, double> totalsByCategory;

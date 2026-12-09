@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/currency_selector.dart';
 import 'dart:async';
 import 'dart:io';
 import 'package:http/http.dart' as http;
@@ -84,7 +85,7 @@ void main() {
       stock(custom: true, price: 1.2345),
       selectCurrency: true,
     );
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.tap(find.byType(CompactCurrencySelector));
     await tester.pumpAndSettle();
     await tester.tap(find.text('CNY').last);
     await tester.pumpAndSettle();
@@ -102,7 +103,7 @@ void main() {
         selectCurrency: true,
       );
       await tester.enterText(find.byType(TextField).first, '9.8765');
-      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.tap(find.byType(CompactCurrencySelector));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.text('CHF'),
@@ -133,7 +134,7 @@ void main() {
         await tester.tap(getReferenceButton());
         await tester.pump();
         if (changeCurrency) {
-          await tester.tap(find.byType(DropdownButtonFormField<String>));
+          await tester.tap(find.byType(CompactCurrencySelector));
           await tester.pumpAndSettle();
           await tester.tap(find.text('CNY').last);
           await tester.pumpAndSettle();

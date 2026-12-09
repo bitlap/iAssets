@@ -173,8 +173,8 @@ class CryptoPageState extends State<CryptoPage>
                         ),
                         CurrencySelectorButton(
                           currency: widget.currency,
-                          onTap: () => CurrencySelector.show(
-                            context: context,
+                          onTap: (buttonContext) => CurrencySelector.show(
+                            context: buttonContext,
                             selectedCurrency: widget.currency,
                             onCurrencyChanged: widget.onCurrencyChanged,
                           ),

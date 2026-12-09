@@ -60,6 +60,9 @@ void main() {
             expect(tester.getTopLeft(menu), menuPosition);
             expect(find.byType(IconButton), findsOneWidget);
             expect(tester.getSize(menu).height, greaterThanOrEqualTo(44));
+            // 外层保留 Material 的 48 点触控区域，圆形视觉尺寸为 44 点。
+            expect(tester.getSize(menu).width, 48);
+            expect(tester.getRect(menu).right, width - 16);
             expect(find.byIcon(Icons.payments_outlined), findsNothing);
             expect(tester.takeException(), isNull);
           }
@@ -88,6 +91,18 @@ void main() {
         await tester.tap(menu);
         await tester.pumpAndSettle();
         expect(find.byIcon(item.$3), findsOneWidget);
+        final option = find.byWidgetPredicate((w) => w is PopupMenuItem).first;
+        final bounds = tester.getRect(option);
+        final iconBounds = tester.getRect(find.byIcon(Icons.payments_outlined));
+        final textBounds = tester.getRect(find.text('股息记录'));
+        expect(iconBounds.left - bounds.left, closeTo(12, .01));
+        expect(bounds.right - textBounds.right, closeTo(12, 1));
+        expect(
+          tester
+              .getSize(find.byWidgetPredicate((w) => w is PopupMenuItem).first)
+              .width,
+          lessThanOrEqualTo(113),
+        );
         await tester.tap(find.text(item.$1));
         await tester.pumpAndSettle();
         expect(selections, hasLength(count + 1));

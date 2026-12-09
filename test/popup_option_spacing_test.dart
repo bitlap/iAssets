@@ -9,7 +9,6 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_option_tile.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/backup_dialog.dart';
-import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/stock/add_stock_sheet.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:flutter/material.dart';
@@ -71,14 +70,6 @@ void main() {
               onCreate: (_) async => true,
               onRename: (_, _) async => true,
               onDelete: (_) async => true,
-            ),
-          ),
-          'currency': (
-            0,
-            (context) => CurrencySelector.show(
-              context: context,
-              selectedCurrency: 'USD',
-              onCurrencyChanged: (_) {},
             ),
           ),
         };

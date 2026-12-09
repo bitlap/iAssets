@@ -98,7 +98,7 @@ void main() {
             await tester.pumpAndSettle();
             if (row.$3 == 0) {
               // 缺少报价时，仍须允许用户选择输入金额的币种。
-              await tester.tap(find.byType(DropdownButtonFormField<String>));
+              await tester.tap(find.byType(CompactCurrencySelector));
               await tester.pumpAndSettle();
               await tester.scrollUntilVisible(
                 find.text('SEK'),
