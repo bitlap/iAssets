@@ -915,8 +915,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                         icon: Icons.show_chart,
                         title: StockConfig.homeEmptyTitle,
                         subtitle: StockConfig.homeEmptySubtitle,
-                        iconSize: 64,
-                        padding: EdgeInsets.symmetric(vertical: 60),
                       ),
                     ] else ...[
                       Column(

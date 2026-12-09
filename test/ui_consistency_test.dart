@@ -310,10 +310,10 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: '$size');
-        for (final button in tester.widgetList<IconButton>(
-          find.byType(IconButton),
-        )) {
-          expect(button.constraints!.minHeight, greaterThanOrEqualTo(44));
+        for (final button in find.byType(IconButton).evaluate()) {
+          final size = tester.getSize(find.byWidget(button.widget));
+          expect(size.height, greaterThanOrEqualTo(44));
+          expect(size.width, greaterThanOrEqualTo(44));
         }
       }
     });

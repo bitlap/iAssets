@@ -19,6 +19,8 @@ const Map<String, String> stringsTh = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'การตั้งค่าระบบ',
+  'homeMenuImportExport': 'นำเข้าและส่งออก',
   "settingsTitle": "การตั้งค่า",
   "sectionGeneral": "ทั่วไป",
   "themeLabel": "ลักษณะที่ปรากฏ",

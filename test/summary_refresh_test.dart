@@ -71,7 +71,7 @@ void main() {
         totalAssets: 100,
         stockTotalValue: 50,
         currency: 'USD',
-        onCurrencyTap: () {},
+        onCurrencyTap: (_) {},
         totalsByType: const {},
       );
 
@@ -225,7 +225,7 @@ void main() {
             totalAssets: 150,
             stockTotalValue: 90,
             currency: 'USD',
-            onCurrencyTap: () {},
+            onCurrencyTap: (_) {},
             totalsByType: const {},
           ),
         ),
@@ -292,7 +292,7 @@ void main() {
               totalAssets: 100,
               stockTotalValue: 100,
               currency: 'USD',
-              onCurrencyTap: () {},
+              onCurrencyTap: (_) {},
               totalsByType: const {},
             ),
           ),

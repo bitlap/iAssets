@@ -1,9 +1,11 @@
 import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
+import 'package:assets/models/asset_activity.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +17,115 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage('zh'));
+  for (final brightness in Brightness.values) {
+    testWidgets('无操作记录的现有资产可筛选：$brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      AppColors.applyBrightness(brightness);
+      await tester.runAsync(() async {
+        await IcloudStorage.saveAssets([
+          CashAccount(id: 'baseline', name: '日常备用金', balance: 200),
+          CurrentAccount(id: 'unnamed', balance: 100),
+        ], restoredActivity: []);
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: const AssetActivityPage(assetId: 'baseline'),
+        ),
+      );
+      await settleStorage(tester);
+      final filter = find.byType(AppFilterDropdown<String>);
+      final options = tester.widget<AppFilterDropdown<String>>(filter);
+      expect(options.value, 'baseline');
+      expect(options.items.map((item) => item.value), [
+        null,
+        'baseline',
+        'unnamed',
+      ]);
+      await tester.tap(filter);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(L10n.t('current')).last);
+      await tester.pumpAndSettle();
+      expect(tester.widget<AppFilterDropdown<String>>(filter).value, 'unnamed');
+      expect(find.text(L10n.t('activityEmpty')), findsOneWidget);
+      await tester.runAsync(() async {
+        expect(await IcloudStorage.loadAssetActivity(), isEmpty);
+        expect(
+          (await IcloudStorage.loadAssets(renewDeposits: false)).length,
+          2,
+        );
+      });
+      expect(tester.takeException(), isNull);
+    });
+  }
+  testWidgets('资产筛选保留历史资产且现有资产使用当前名称，不受记录筛选影响', (tester) async {
+    L10n.applyLanguage('zh');
+    final current = CashAccount(id: 'current', name: '新名称', balance: 200);
+    final deleted = CashAccount(id: 'deleted', name: '已注销账户', balance: 100);
+    await tester.runAsync(() async {
+      await IcloudStorage.saveAssets(
+        [current],
+        restoredActivity: [
+          AssetActivity(
+            id: 'old-edit',
+            assetId: 'current',
+            action: 'edit',
+            time: DateTime.now(),
+            after: {...current.toJson(), 'name': '旧名称'},
+          ),
+          AssetActivity(
+            id: 'old-delete',
+            assetId: 'deleted',
+            action: 'delete',
+            time: DateTime(2000),
+            before: deleted.toJson(),
+          ),
+        ],
+      );
+    });
+    await tester.pumpWidget(host(const AssetActivityPage()));
+    await settleStorage(tester);
+    final filter = find.byType(AppFilterDropdown<String>);
+    final options = tester.widget<AppFilterDropdown<String>>(filter);
+    expect(options.items.map((item) => item.value), [
+      null,
+      'current',
+      'deleted',
+    ]);
+    await tester.tap(filter);
+    await tester.pumpAndSettle();
+    expect(find.text('新名称'), findsWidgets);
+    await tester.tap(find.text('已注销账户').last);
+    await tester.pumpAndSettle();
+    expect(tester.widget<AppFilterDropdown<String>>(filter).value, 'deleted');
+    expect(find.text(L10n.t('activityEmpty')), findsOneWidget);
+    final days = find.byType(AppFilterDropdown<int>);
+    await tester.tap(days);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(L10n.t('activityAllTime')).last);
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsOneWidget);
+    await tester.runAsync(() async {
+      await IcloudStorage.saveAssets([], restoredActivity: []);
+    });
+    final refresh = tester
+        .state<RefreshIndicatorState>(find.byType(RefreshIndicator))
+        .show();
+    // 刷新动画完成后才开始读取文件，期间持续给真实 I/O 执行机会。
+    for (var i = 0; i < 100; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      if (tester.widget<AppFilterDropdown<String>>(filter).items.length == 1) {
+        break;
+      }
+    }
+    await tester.pumpAndSettle();
+    await refresh;
+    expect(tester.widget<AppFilterDropdown<String>>(filter).value, isNull);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('资产记录筛选和详情支持全部语言的窄屏大字体', (tester) async {
     tester.view.physicalSize = const Size(320, 900);
     tester.view.devicePixelRatio = 1;

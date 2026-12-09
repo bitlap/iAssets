@@ -19,6 +19,8 @@ const Map<String, String> stringsEl = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Ρυθμίσεις συστήματος',
+  'homeMenuImportExport': 'Εισαγωγή και εξαγωγή',
   "settingsTitle": "Ρυθμίσεις",
   "sectionGeneral": "Στρατηγός",
   "themeLabel": "Εμφάνιση",

@@ -215,7 +215,7 @@ void main() {
                     totalAssets: 100,
                     stockTotalValue: 50,
                     currency: 'USD',
-                    onCurrencyTap: () {},
+                    onCurrencyTap: (_) {},
                     totalsByType: const {},
                   ),
                   StockCard(

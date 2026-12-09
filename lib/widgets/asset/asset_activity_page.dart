@@ -25,6 +25,7 @@ class AssetActivityPage extends StatefulWidget {
 
 class _AssetActivityPageState extends State<AssetActivityPage> {
   List<AssetActivity> _records = [];
+  List<AssetBase> _currentAssets = [];
   bool _loading = true, _failed = false;
   String _action = 'all';
   int _days = 30;
@@ -38,11 +39,19 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
 
   Future<void> _load() async {
     try {
+      // 筛选也包含尚无操作记录的现有资产，查看记录不触发自动转存。
+      final assets = await IcloudStorage.loadAssets(renewDeposits: false);
       final records = await IcloudStorage.loadAssetActivity();
       records.sort((a, b) => b.time.compareTo(a.time));
       if (mounted) {
         setState(() {
           _records = records;
+          _currentAssets = assets;
+          if (_asset != null &&
+              !assets.any((a) => a.id == _asset) &&
+              !records.any((r) => r.assetId == _asset)) {
+            _asset = null;
+          }
           _loading = false;
           _failed = false;
         });
@@ -99,8 +108,13 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         )
         .toList();
     final assets = <String, String>{
-      for (final r in _records.reversed) r.assetId: _name(r),
+      for (final asset in _currentAssets)
+        asset.id: asset.name.isNotEmpty ? asset.name : L10n.t(asset.type.name),
     };
+    // 已删除资产仍使用最新历史快照；现有资产优先使用当前名称。
+    for (final record in _records) {
+      assets.putIfAbsent(record.assetId, () => _name(record));
+    }
     return Scaffold(
       appBar: AppBar(
         title: Text(L10n.t('activityTitle'), style: TextStyles.appBarTitle),

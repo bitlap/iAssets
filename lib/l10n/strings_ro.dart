@@ -19,6 +19,8 @@ const Map<String, String> stringsRo = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Setări de sistem',
+  'homeMenuImportExport': 'Import și export',
   "settingsTitle": "Setări",
   "sectionGeneral": "general",
   "themeLabel": "Aspectul",

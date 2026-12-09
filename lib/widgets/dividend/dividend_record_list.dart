@@ -6,6 +6,7 @@ import '../../config/app_config.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
+import '../common/empty_state_widget.dart';
 
 /// 展开的股息记录列表
 class DividendRecordList extends StatelessWidget {
@@ -21,9 +22,10 @@ class DividendRecordList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (records.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        child: Text(StockConfig.profitNoData, style: TextStyles.bodySmall),
+      return EmptyStateWidget(
+        icon: Icons.attach_money,
+        title: StockConfig.recordsEmptyDiv,
+        subtitle: StockConfig.recordsEmptyDivHint,
       );
     }
     final sorted = List<DividendRecord>.from(records)

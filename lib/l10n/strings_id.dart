@@ -19,6 +19,8 @@ const Map<String, String> stringsId = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Pengaturan sistem',
+  'homeMenuImportExport': 'Impor dan ekspor',
   "settingsTitle": "Pengaturan",
   "sectionGeneral": "Umum",
   "themeLabel": "Penampilan",

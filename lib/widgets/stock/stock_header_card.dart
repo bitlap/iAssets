@@ -50,9 +50,9 @@ class StockHeaderCard extends StatefulWidget {
 }
 
 class _StockHeaderCardState extends State<StockHeaderCard> {
-  void _toggleDropdown() {
+  void _toggleDropdown(BuildContext buttonContext) {
     CurrencySelector.show(
-      context: context,
+      context: buttonContext,
       selectedCurrency: widget.selectedCurrency,
       onCurrencyChanged: widget.onCurrencyChanged,
       onOpen: widget.onCollapse,

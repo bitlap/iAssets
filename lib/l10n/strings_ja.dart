@@ -19,6 +19,8 @@ const Map<String, String> stringsJa = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'システム設定',
+  'homeMenuImportExport': 'インポート／エクスポート',
   "settingsTitle": "設定",
   "sectionGeneral": "一般",
   "themeLabel": "外観",

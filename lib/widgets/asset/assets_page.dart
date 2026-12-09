@@ -308,11 +308,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context: context,
       builder: (sheetContext) => AppActionSheet(
         title: AssetConfig.categoryMove,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: AppOptionList(
           children: [
-            for (var i = 0; i < destinations.length; i++) ...[
-              if (i > 0) const AppDivider(height: 1),
+            for (var i = 0; i < destinations.length; i++)
               appOptionTile(
                 key: ValueKey('move_category_${destinations[i].id}'),
                 leading: Icon(
@@ -322,7 +320,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 title: Text(AssetConfig.labelForCategory(destinations[i])),
                 onTap: () => Navigator.pop(sheetContext, destinations[i]),
               ),
-            ],
           ],
         ),
       ),
@@ -509,9 +506,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     _rebuildFlatItems();
   }
 
-  void _showCurrencyMenu() {
+  void _showCurrencyMenu(BuildContext buttonContext) {
     CurrencySelector.show(
-      context: context,
+      context: buttonContext,
       selectedCurrency: widget.currency,
       onCurrencyChanged: (c) => widget.onCurrencyChanged?.call(c),
     );
@@ -812,8 +809,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     icon: Icons.account_balance_wallet_outlined,
                     title: AssetConfig.emptyTitle,
                     subtitle: AssetConfig.emptySubtitle,
-                    iconSize: 64,
-                    padding: EdgeInsets.symmetric(vertical: 40),
                   ),
                 )
               else

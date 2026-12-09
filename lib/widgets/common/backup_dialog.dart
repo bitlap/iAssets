@@ -1,4 +1,4 @@
-import 'app_ui.dart';
+import 'app_option_tile.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -40,8 +40,7 @@ class _BackupDialogState extends State<BackupDialog> {
   Widget build(BuildContext context) {
     return AppActionSheet(
       title: StockConfig.backupTitle,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: AppOptionList(
         children: [
           AppSheetAction(
             icon: Icons.upload_file_outlined,
@@ -49,16 +48,13 @@ class _BackupDialogState extends State<BackupDialog> {
             subtitle: StockConfig.backupExportDesc,
             onTap: _handleExport,
           ),
-          const AppDivider(height: 1),
           AppSheetAction(
             icon: Icons.download_outlined,
             title: StockConfig.backupImport,
             subtitle: StockConfig.backupImportDesc,
             onTap: _handleImport,
           ),
-          if (_hasBackup) ...[
-            const SizedBox(height: 12),
-            const AppDivider(height: 1),
+          if (_hasBackup)
             AppSheetAction(
               icon: Icons.restore,
               title: StockConfig.backupRollback,
@@ -66,7 +62,6 @@ class _BackupDialogState extends State<BackupDialog> {
               destructive: true,
               onTap: _handleRollback,
             ),
-          ],
         ],
       ),
     );

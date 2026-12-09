@@ -19,6 +19,8 @@ const Map<String, String> stringsSv = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Systeminställningar',
+  'homeMenuImportExport': 'Importera och exportera',
   "settingsTitle": "Inställningar",
   "sectionGeneral": "Allmänt",
   "themeLabel": "Utseende",

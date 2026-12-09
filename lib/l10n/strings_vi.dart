@@ -19,6 +19,8 @@ const Map<String, String> stringsVi = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Cài đặt hệ thống',
+  'homeMenuImportExport': 'Nhập và xuất',
   "settingsTitle": "Cài đặt",
   "sectionGeneral": "chung",
   "themeLabel": "Ngoại hình",

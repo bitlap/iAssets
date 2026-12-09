@@ -182,14 +182,8 @@ class _CategorySheetState extends State<_CategorySheet> {
           );
         },
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < categories.length; i++) ...[
-            if (i > 0) const AppDivider(height: 1),
-            _categoryTile(categories[i]),
-          ],
-        ],
+      child: AppOptionList(
+        children: [for (final category in categories) _categoryTile(category)],
       ),
     );
   }
@@ -274,10 +268,12 @@ Future<AssetCategory?> _showTemplateDialog(
                   onSelected: (value) => setState(() => region = value),
                 ),
                 const SizedBox(height: 12),
-                for (var i = 0; i < templates.length; i++) ...[
-                  if (i > 0) const AppDivider(height: 1),
-                  _templateTile(dialogContext, templates[i], existing),
-                ],
+                AppOptionList(
+                  children: [
+                    for (final template in templates)
+                      _templateTile(dialogContext, template, existing),
+                  ],
+                ),
               ],
             ),
           ),

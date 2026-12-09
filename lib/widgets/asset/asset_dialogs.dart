@@ -1,4 +1,5 @@
 import '../common/change_preview.dart';
+import '../common/app_option_tile.dart';
 import '../../l10n/l10n.dart';
 import 'package:intl/intl.dart';
 import '../common/action_sheet.dart';
@@ -64,8 +65,7 @@ Future<AssetType?> showAddAssetSheet(BuildContext context) =>
       context: context,
       builder: (context) => AppActionSheet(
         title: AssetConfig.titleAddAsset,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: AppOptionList(
           children: [
             for (final option in _assetOptions)
               AppSheetAction(

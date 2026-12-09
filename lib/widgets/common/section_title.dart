@@ -23,103 +23,30 @@ class SectionTitle extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(child: Text(title, style: TextStyles.headline)),
-                    if (onDividendOverview != null) ...[
-                      const SizedBox(width: 8),
-                      GestureDetector(
-                        onTap: onDividendOverview,
-                        child: Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: AppColors.surfaceElevated,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.payments_outlined,
-                            color: AppColors.textPrimary,
-                            size: 18,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyles.body13.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: _HeaderTitle(title: title, subtitle: subtitle),
+        ),
+        if (onDividendOverview != null ||
+            onBackup != null ||
+            onSettings != null) ...[
           const SizedBox(width: 8),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (onBackup != null)
-                GestureDetector(
-                  onTap: onBackup,
-                  child: Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceElevated,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.backup_outlined,
-                      color: AppColors.textPrimary,
-                      size: 18,
-                    ),
-                  ),
-                ),
-              if (onBackup != null && onSettings != null)
-                const SizedBox(width: 8),
-              if (onSettings != null)
-                GestureDetector(
-                  onTap: onSettings,
-                  child: Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceElevated,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.settings,
-                      color: AppColors.textPrimary,
-                      size: 18,
-                    ),
-                  ),
-                ),
-            ],
+          _HomeActionsMenu(
+            onDividendOverview: onDividendOverview,
+            onBackup: onBackup,
+            onSettings: onSettings,
           ),
         ],
-      ),
-    );
-  }
+      ],
+    ),
+  );
 }
 
-/// 固定在 PageView 外层的首页标题栏。
-///
-/// 右侧操作按钮保持静止，左侧标题在同一位置根据页面滑动进度交叉淡入。
+/// 三页标题共用相同位置和字号，切换页面时仅交叉淡入文字。
 class AnimatedHomeHeader extends StatelessWidget {
   final double page;
   final String stockTitle;
@@ -151,158 +78,191 @@ class AnimatedHomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progress = page.clamp(0.0, 2.0);
+    Widget title(String text, String subtitle, double opacity) =>
+        ExcludeSemantics(
+          excluding: opacity < .5,
+          child: Opacity(
+            opacity: opacity,
+            child: _HeaderTitle(title: text, subtitle: subtitle),
+          ),
+        );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final title = Stack(
-            alignment: AlignmentDirectional.topStart,
-            children: [
-              _buildTitle(
-                title: stockTitle,
-                subtitle: stockSubtitle,
-                opacity: (1 - progress).clamp(0.0, 1.0),
-                showDividend: true,
-              ),
-              _buildTitle(
-                title: cryptoTitle,
-                subtitle: cryptoSubtitle,
-                opacity: (1 - (progress - 1).abs()).clamp(0.0, 1.0),
-              ),
-              _buildTitle(
-                title: assetTitle,
-                subtitle: assetSubtitle,
-                opacity: (progress - 1).clamp(0.0, 1.0),
-              ),
-            ],
-          );
-          final tools = Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _circleButton(Icons.backup_outlined, onBackup),
-              const SizedBox(width: 8),
-              ValueListenableBuilder<bool>(
-                valueListenable: PrivacyService.instance.hideAmounts,
-                builder: (context, hidden, _) => Semantics(
-                  button: true,
-                  toggled: hidden,
-                  label: L10n.t(
-                    hidden ? 'privacyShowAmounts' : 'privacyHideAmounts',
-                  ),
-                  child: Tooltip(
-                    message: L10n.t(
-                      hidden ? 'privacyShowAmounts' : 'privacyHideAmounts',
-                    ),
-                    child: _circleButton(
-                      hidden ? Icons.shield : Icons.shield_outlined,
-                      onPrivacy,
-                      tooltip: L10n.t(
-                        hidden ? 'privacyShowAmounts' : 'privacyHideAmounts',
-                      ),
-                    ),
-                  ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Stack(
+              alignment: AlignmentDirectional.topStart,
+              children: [
+                title(
+                  stockTitle,
+                  stockSubtitle,
+                  (1 - progress).clamp(0.0, 1.0),
                 ),
-              ),
-              const SizedBox(width: 8),
-              _circleButton(Icons.settings, onSettings),
-            ],
-          );
-          final vertical =
-              constraints.maxWidth < 360 ||
-              MediaQuery.textScalerOf(context).scale(1) > 1.3;
-          return vertical
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    title,
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: tools,
-                    ),
-                  ],
-                )
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: title),
-                    const SizedBox(width: 8),
-                    tools,
-                  ],
-                );
-        },
+                title(
+                  cryptoTitle,
+                  cryptoSubtitle,
+                  (1 - (progress - 1).abs()).clamp(0.0, 1.0),
+                ),
+                title(
+                  assetTitle,
+                  assetSubtitle,
+                  (progress - 1).clamp(0.0, 1.0),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          _HomeActionsMenu(
+            onDividendOverview: onDividendOverview,
+            onBackup: onBackup,
+            onSettings: onSettings,
+            onPrivacy: onPrivacy,
+          ),
+        ],
       ),
     );
   }
+}
 
-  Widget _buildTitle({
-    required String title,
-    required String subtitle,
-    required double opacity,
-    bool showDividend = false,
-  }) {
-    return Opacity(
-      opacity: opacity,
-      child: IgnorePointer(
-        ignoring: opacity < 0.5,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
+class _HeaderTitle extends StatelessWidget {
+  final String title;
+  final String subtitle;
+
+  const _HeaderTitle({required this.title, required this.subtitle});
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        title,
+        style: TextStyles.headline.copyWith(fontSize: 22, height: 1.2),
+      ),
+      const SizedBox(height: 2),
+      Text(
+        subtitle,
+        style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+      ),
+    ],
+  );
+}
+
+enum _HomeAction { dividends, backup, privacy, settings }
+
+/// 首页快捷入口统一收进原生下拉菜单，保留键盘、返回和主题行为。
+class _HomeActionsMenu extends StatelessWidget {
+  final VoidCallback? onDividendOverview;
+  final VoidCallback? onBackup;
+  final VoidCallback? onPrivacy;
+  final VoidCallback? onSettings;
+
+  const _HomeActionsMenu({
+    this.onDividendOverview,
+    this.onBackup,
+    this.onPrivacy,
+    this.onSettings,
+  });
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: PrivacyService.instance.hideAmounts,
+    builder: (context, hidden, _) {
+      final maxWidth = (MediaQuery.sizeOf(context).width - 32).clamp(
+        0.0,
+        320.0,
+      );
+      final actions = [
+        if (onDividendOverview != null)
+          (
+            _HomeAction.dividends,
+            Icons.payments_outlined,
+            L10n.t('dividendOverviewTitle'),
+            onDividendOverview!,
+          ),
+        if (onBackup != null)
+          (
+            _HomeAction.backup,
+            Icons.import_export,
+            L10n.t('homeMenuImportExport'),
+            onBackup!,
+          ),
+        if (onPrivacy != null)
+          (
+            _HomeAction.privacy,
+            hidden ? Icons.shield : Icons.shield_outlined,
+            L10n.t(hidden ? 'privacyShowAmounts' : 'privacyHideAmounts'),
+            onPrivacy!,
+          ),
+        if (onSettings != null)
+          (
+            _HomeAction.settings,
+            Icons.settings_outlined,
+            L10n.t('homeMenuSettings'),
+            onSettings!,
+          ),
+      ];
+      final textStyle = DefaultTextStyle.of(
+        context,
+      ).style.merge(TextStyles.bodyRegular);
+      // 原生菜单默认按 56 点递增宽度；按最长文案计算，避免右侧多出空白。
+      var textWidth = 0.0;
+      for (final action in actions) {
+        final painter = TextPainter(
+          text: TextSpan(text: action.$3, style: textStyle),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          locale: Localizations.maybeLocaleOf(context),
+        )..layout();
+        if (painter.width > textWidth) textWidth = painter.width;
+        painter.dispose();
+      }
+      // 两侧各 12 点，图标 20 点，图文间隔 8 点；长文本仍受屏宽约束。
+      final menuWidth = (textWidth.ceilToDouble() + 52).clamp(0.0, maxWidth);
+      return PopupMenuButton<_HomeAction>(
+        key: const ValueKey('home-actions-menu'),
+        tooltip: L10n.t('opMoreActions'),
+        position: PopupMenuPosition.under,
+        offset: const Offset(0, 8),
+        color: AppColors.surfaceMenu,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: AppColors.overlayBorder),
+        ),
+        constraints: BoxConstraints(
+          minWidth: menuWidth,
+          maxWidth: menuWidth,
+          maxHeight: MediaQuery.sizeOf(context).height * .65,
+        ),
+        style: IconButton.styleFrom(
+          minimumSize: const Size(44, 44),
+          fixedSize: const Size(44, 44),
+          padding: EdgeInsets.zero,
+          backgroundColor: AppColors.surfaceElevated,
+          shape: const CircleBorder(),
+        ),
+        icon: Icon(Icons.more_horiz, color: AppColors.textPrimary, size: 20),
+        onSelected: (value) => actions.firstWhere((a) => a.$1 == value).$4(),
+        itemBuilder: (_) => [
+          for (final action in actions)
+            PopupMenuItem(
+              value: action.$1,
+              height: 48,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Flexible(
-                    child: Text(
-                      title,
-                      style: TextStyles.headline.copyWith(
-                        fontSize: 22,
-                        height: 1.2,
-                      ),
-                    ),
-                  ),
-                  if (showDividend) ...[
-                    const SizedBox(width: 8),
-                    Opacity(
-                      opacity: opacity,
-                      child: _circleButton(
-                        Icons.payments_outlined,
-                        onDividendOverview,
-                      ),
-                    ),
-                  ],
+                  Icon(action.$2, color: AppColors.textPrimary, size: 20),
+                  const SizedBox(width: 8),
+                  Flexible(child: Text(action.$3, style: textStyle)),
                 ],
               ),
             ),
-            const SizedBox(height: 2),
-            Text(
-              subtitle,
-              style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _circleButton(IconData icon, VoidCallback onTap, {String? tooltip}) =>
-      IconButton(
-        onPressed: onTap,
-        tooltip:
-            tooltip ??
-            (icon == Icons.settings
-                ? L10n.t('settingsTitle')
-                : icon == Icons.backup_outlined
-                ? L10n.t('backupTitle')
-                : icon == Icons.payments_outlined
-                ? L10n.t('dividendOverviewTitle')
-                : L10n.t('privacyHideAmounts')),
-        constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-        padding: const EdgeInsets.all(10),
-        style: IconButton.styleFrom(backgroundColor: AppColors.surfaceElevated),
-        icon: Icon(icon, color: AppColors.textPrimary, size: 18),
+        ],
       );
+    },
+  );
 }

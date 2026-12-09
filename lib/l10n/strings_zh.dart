@@ -19,6 +19,8 @@ const Map<String, String> stringsZh = {
   'suffixCount': '次',
   'suffixWan': '万',
   'suffixYi': '亿',
+  'homeMenuSettings': '系统设置',
+  'homeMenuImportExport': '导入导出',
   'settingsTitle': '设置',
   'sectionGeneral': '通用',
   'themeLabel': '主题',

@@ -19,6 +19,8 @@ const Map<String, String> stringsEn = {
   'suffixCount': '',
   'suffixWan': '',
   'suffixYi': '',
+  'homeMenuSettings': 'System settings',
+  'homeMenuImportExport': 'Import & export',
   'settingsTitle': 'Settings',
   'sectionGeneral': 'General',
   'themeLabel': 'Theme',

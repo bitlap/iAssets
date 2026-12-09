@@ -19,6 +19,8 @@ const Map<String, String> stringsUk = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'Системні налаштування',
+  'homeMenuImportExport': 'Імпорт і експорт',
   "settingsTitle": "Налаштування",
   "sectionGeneral": "Загальний",
   "themeLabel": "Зовнішній вигляд",

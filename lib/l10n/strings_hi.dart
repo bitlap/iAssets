@@ -19,6 +19,8 @@ const Map<String, String> stringsHi = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuSettings': 'सिस्टम सेटिंग',
+  'homeMenuImportExport': 'इंपोर्ट और एक्सपोर्ट',
   "settingsTitle": "सेटिंग्स",
   "sectionGeneral": "सामान्य",
   "themeLabel": "दिखावट",

@@ -41,8 +41,7 @@ Future<AddStockMethod?> showAddStockMethodSheet(BuildContext context) {
     context: context,
     builder: (context) => AppActionSheet(
       title: StockConfig.addStockMethodTitle,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: AppOptionList(
         children: [
           _MethodTile(
             icon: Icons.search,
@@ -50,7 +49,6 @@ Future<AddStockMethod?> showAddStockMethodSheet(BuildContext context) {
             title: StockConfig.addStockBySearch,
             onTap: () => Navigator.pop(context, AddStockMethod.search),
           ),
-          const AppDivider(height: 1),
           _MethodTile(
             icon: Icons.edit_note,
             color: AppColors.warning,
@@ -165,7 +163,20 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
 
   Future<void> _pickFromFiles() async {
     await _pickImage(() async {
-      final files = await FilePicker.pickFiles(type: FileType.image);
+      // iOS 的 image 类型会打开相册；自定义扩展名才会使用系统文件选择器。
+      final files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: [
+          'jpg',
+          'jpeg',
+          'png',
+          'webp',
+          'gif',
+          'bmp',
+          'heic',
+          'heif',
+        ],
+      );
       final file = files.firstOrNull;
       return file?.readAsBytes();
     });

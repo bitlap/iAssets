@@ -1,4 +1,4 @@
-import '../common/app_ui.dart';
+import '../common/app_option_tile.dart';
 import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
 import '../../utils/stock_calculator.dart';
@@ -101,28 +101,23 @@ class MoreOptionsDialog extends StatelessWidget {
     return AppActionSheet(
       title: StockConfig.opMoreActions,
       subtitle: '${stock.companyName} · ${stock.symbol} · ${stock.currency}',
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: AppOptionList(
         children: [
           AppSheetAction(
             icon: Icons.add,
             title: StockConfig.opAddPosition,
             onTap: () => select(onAdd),
           ),
-          const AppDivider(height: 1),
           AppSheetAction(
             icon: Icons.remove,
             title: StockConfig.opReducePosition,
             onTap: () => select(onReduce),
           ),
-          const AppDivider(height: 1),
           AppSheetAction(
             icon: Icons.monetization_on_outlined,
             title: StockConfig.opDividend,
             onTap: () => select(onDividend),
           ),
-          const SizedBox(height: 12),
-          const AppDivider(height: 1),
           AppSheetAction(
             icon: Icons.delete_outline,
             title: StockConfig.opDeleteStock,
