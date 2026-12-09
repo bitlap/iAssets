@@ -60,6 +60,37 @@ void main() {
       }
     },
   );
+  testWidgets('全部语言的派息和减仓表单适配窄屏及大字体', (tester) async {
+    tester.view.physicalSize = const Size(320, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      for (final mode in [TradeEntryMode.dividend, TradeEntryMode.reduce]) {
+        await tester.pumpWidget(
+          host(
+            MediaQuery(
+              data: const MediaQueryData(
+                size: Size(320, 900),
+                textScaler: TextScaler.linear(1.4),
+              ),
+              child: TradeEntrySheet(stock: stock(shares: 100), mode: mode),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('trade-fee-group')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$language/$mode');
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpAndSettle();
+      }
+    }
+  });
+
   Future<void> open(WidgetTester tester, TradeEntrySheet sheet) async {
     await tester.pumpWidget(
       host(

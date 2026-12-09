@@ -8,12 +8,47 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'support/core_fixtures.dart';
-import 'time_deposit_rollover_test.dart' show settleStorage;
+import 'time_deposit_rollover_test.dart' show host, settleStorage;
 
 void main() {
   late Directory storage;
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
+  tearDown(() => L10n.applyLanguage('zh'));
+  testWidgets('资产记录筛选和详情支持全部语言的窄屏大字体', (tester) async {
+    tester.view.physicalSize = const Size(320, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.runAsync(() async {
+      await IcloudStorage.saveAssets([], restoredActivity: []);
+      await IcloudStorage.saveAssets([
+        CashAccount(id: 'cash', name: '日常备用金', balance: 200),
+      ]);
+    });
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      await tester.pumpWidget(
+        host(
+          const MediaQuery(
+            data: MediaQueryData(
+              size: Size(320, 900),
+              textScaler: TextScaler.linear(1.4),
+            ),
+            child: AssetActivityPage(),
+          ),
+        ),
+      );
+      await settleStorage(tester);
+      expect(tester.takeException(), isNull, reason: language);
+      await tester.tap(find.byType(ListTile).first);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byType(TextField));
+      expect(tester.takeException(), isNull, reason: '$language/详情');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+    }
+  });
   for (final brightness in Brightness.values) {
     testWidgets(
       'deleted asset details and editable notes survive navigation in $brightness',

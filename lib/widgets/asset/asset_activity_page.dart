@@ -113,7 +113,11 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                     items: [
                       DropdownMenuItem(
                         value: null,
-                        child: Text(L10n.t('activityAllAssets')),
+                        child: Text(
+                          L10n.t('activityAllAssets'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       ...assets.entries.map(
                         (a) => DropdownMenuItem(
@@ -126,20 +130,26 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                   ),
                 ),
                 const SizedBox(width: 16),
-                DropdownButton<int>(
-                  value: _days,
-                  underline: const SizedBox(),
-                  items: [
-                    DropdownMenuItem(
-                      value: 30,
-                      child: Text(L10n.t('activityLast30')),
-                    ),
-                    DropdownMenuItem(
-                      value: 0,
-                      child: Text(L10n.t('activityAllTime')),
-                    ),
-                  ],
-                  onChanged: (value) => setState(() => _days = value ?? 30),
+                Expanded(
+                  child: DropdownButton<int>(
+                    value: _days,
+                    isExpanded: true,
+                    underline: const SizedBox(),
+                    items: [
+                      for (final days in [30, 0])
+                        DropdownMenuItem(
+                          value: days,
+                          child: Text(
+                            L10n.t(
+                              days == 30 ? 'activityLast30' : 'activityAllTime',
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
+                    onChanged: (value) => setState(() => _days = value ?? 30),
+                  ),
                 ),
               ],
             ),

@@ -324,21 +324,25 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            L10n.t('entryCurrentShares'),
-                            style: TextStyles.caption,
-                          ),
-                          SensitiveText(
-                            CurrencyUtil.formatDecimal(
-                              widget.stock.shares,
-                              digits: 4,
+                      Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              L10n.t('entryCurrentShares'),
+                              textAlign: TextAlign.end,
+                              style: TextStyles.caption,
                             ),
-                            style: TextStyles.body13,
-                          ),
-                        ],
+                            SensitiveText(
+                              CurrencyUtil.formatDecimal(
+                                widget.stock.shares,
+                                digits: 4,
+                              ),
+                              textAlign: TextAlign.end,
+                              style: TextStyles.body13,
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

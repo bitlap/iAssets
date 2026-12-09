@@ -1,0 +1,6 @@
+• Test openen, kopen, verkopen, de tweede bevestiging bij alles verkopen, aparte dividendaantallen en kosten. Controleer de bedragvoorbeelden.
+• Werk bij vanaf een oudere versie en controleer momentopnamen, filters, notities en back-upherstel, lichte/donkere thema’s, smalle schermen en grote tekst.
+
+De historie begint bij deze update, zonder eerdere activiteiten te reconstrueren. Leg verkopen apart vast als liquide middelen. Controle door moedertaalsprekers, echte iCloud-synchronisatie tussen apparaten en stappen op fysieke apparaten zijn niet geverifieerd. De TestFlight-sandbox verifieert geen rechten van bestaande gebruikers in productie.
+
+https://github.com/bitlap/iAssets/issues

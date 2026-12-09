@@ -43,6 +43,26 @@ void main() {
     }
   });
 
+  test('交易表单和资产操作记录的新增文案不使用英文回退', () {
+    final english = L10n.translations[L10n.langEn]!;
+    final keys = english.keys.where(
+      (key) => key.startsWith('entry') || key.startsWith('activity'),
+    );
+    expect(keys.length, 35);
+    for (final language in L10n.languages.keys) {
+      if (language == L10n.langEn) continue;
+      final table = L10n.translations[language]!;
+      for (final key in keys) {
+        // 法语和丹麦语的「备注」本身也写作 Note，属于同形词。
+        if (key == 'activityNote' && {'fr', 'da'}.contains(language)) {
+          expect(table[key], 'Note');
+          continue;
+        }
+        expect(table[key], isNot(english[key]), reason: '$language/$key');
+      }
+    }
+  });
+
   test(
     'every language resolves from system locale and explicit preference',
     () {

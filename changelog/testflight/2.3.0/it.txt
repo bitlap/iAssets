@@ -1,0 +1,6 @@
+• Prova apertura, acquisto, vendita, seconda conferma per la vendita totale, azioni indipendenti per dividendo e commissioni. Controlla le anteprime degli importi.
+• Aggiorna da una versione precedente e verifica istantanee, filtri, note e ripristino degli asset, temi chiaro/scuro, schermi stretti e testo grande.
+
+La cronologia inizia con questo aggiornamento, senza ricostruire il passato. Registra le vendite separatamente come liquidità. La revisione madrelingua, la sincronizzazione iCloud reale tra dispositivi e i flussi su dispositivi fisici non sono verificati. La sandbox TestFlight non verifica l’idoneità degli utenti storici in produzione.
+
+https://github.com/bitlap/iAssets/issues

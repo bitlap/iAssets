@@ -1,0 +1,6 @@
+• Testa öppning, köp, försäljning, den andra bekräftelsen för att sälja allt, separata aktieantal för utdelningar och avgifter. Kontrollera beloppsförhandsvisningarna.
+• Uppdatera från en äldre version och kontrollera ögonblicksbilder, filter, anteckningar och återställning av säkerhetskopior, ljust/mörkt tema, smala skärmar och stor text.
+
+Historiken börjar med denna uppdatering utan att återskapa tidigare aktivitet. Registrera försäljningar separat som kontanter. Modersmålsgranskning, verklig iCloud-synkronisering mellan enheter och flöden på fysiska enheter är inte verifierade. TestFlight-sandlådan kan inte verifiera äldre användares behörighet i produktion.
+
+https://github.com/bitlap/iAssets/issues

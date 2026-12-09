@@ -1,0 +1,6 @@
+• Testez l’ouverture, l’achat, la vente, la seconde confirmation de vente totale, les actions propres à chaque dividende et les frais. Vérifiez les aperçus des montants.
+• Mettez à jour une ancienne version et vérifiez les instantanés, filtres, notes et restaurations des actifs, les thèmes clair/sombre, les écrans étroits et les grands caractères.
+
+L’historique commence avec cette mise à jour, sans reconstituer le passé. Enregistrez séparément les ventes en liquidités. La relecture native, la synchronisation iCloud réelle entre appareils et les parcours sur appareil physique restent non vérifiés. Le bac à sable TestFlight ne vérifie pas l’éligibilité des anciens utilisateurs en production.
+
+https://github.com/bitlap/iAssets/issues
