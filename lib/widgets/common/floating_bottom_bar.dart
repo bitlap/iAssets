@@ -23,6 +23,12 @@ class FloatingBottomBar extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF007AFF);
     final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19191B);
+    // 标签字号放大时，添加按钮同步增高，避免与导航胶囊比例失衡。
+    final labelHeight = MediaQuery.textScalerOf(context).scale(10) * 1.2;
+    final addDiameter = (44 + labelHeight.ceilToDouble()).clamp(
+      56.0,
+      double.infinity,
+    );
     final duration = Duration(
       milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 240,
     );
@@ -161,7 +167,7 @@ class FloatingBottomBar extends StatelessWidget {
               const SizedBox(width: 8),
               glass(
                 SizedBox.square(
-                  dimension: 56,
+                  dimension: addDiameter,
                   child: Material(
                     color: Colors.transparent,
                     child: IconButton(
@@ -169,7 +175,7 @@ class FloatingBottomBar extends StatelessWidget {
                       onPressed: onAdd,
                       icon: Icon(
                         Icons.add_rounded,
-                        size: 28,
+                        size: addDiameter / 2,
                         color: foreground,
                       ),
                     ),

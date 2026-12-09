@@ -4,8 +4,37 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final width in [393.0, 768.0]) {
+    testWidgets('大字体中文导航与添加按钮等高：$width', (tester) async {
+      tester.view.physicalSize = Size(width, 1024);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(1.8)),
+            child: Scaffold(
+              bottomNavigationBar: FloatingBottomBar(
+                selectedIndex: 0,
+                labels: const ['股票', '数字币', '资产', '添加'],
+                onSelected: (_) {},
+                onAdd: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      final capsule = tester.getRect(find.byType(ClipRRect).first);
+      final add = tester.getRect(find.byTooltip('添加'));
+      expect(add.height, closeTo(capsule.height, 0.1));
+      expect(add.top, closeTo(capsule.top, 0.1));
+      expect(add.width, add.height);
+      expect(tester.takeException(), isNull);
+    });
+  }
   for (final brightness in Brightness.values) {
-    for (final scale in [1.0, 2.0]) {
+    for (final scale in [1.0, 1.8, 2.0, 3.0]) {
       testWidgets(
         'floating tabs work on a narrow phone: $brightness / $scale',
         (tester) async {
@@ -61,7 +90,13 @@ void main() {
           expect(additions, 1);
           expect(selected, 1);
           expect(find.byIcon(Icons.search), findsNothing);
-          expect(tester.getSize(find.byTooltip('Add')), const Size(56, 56));
+          final addSize = tester.getSize(find.byTooltip('Add'));
+          expect(addSize.width, addSize.height);
+          expect(addSize.height, scale == 1 ? 56 : 44 + (12 * scale).ceil());
+          expect(
+            tester.getSize(find.byIcon(Icons.add_rounded)).height,
+            addSize.height / 2,
+          );
           expect(
             tester.getRect(find.byType(ClipRRect).first).right,
             lessThan(tester.getRect(find.byTooltip('Add')).left),
