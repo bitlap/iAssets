@@ -32,13 +32,17 @@ Widget dialogFrame({
   EdgeInsets? padding,
   double? widthRatio,
 }) {
-  final view = View.of(context);
-  final pixRatio = view.devicePixelRatio;
-  final bottomInset = view.viewInsets.bottom / pixRatio;
-  final screenHeight = view.physicalSize.height / pixRatio;
-  final vInset = (insetPadding?.vertical ?? 48);
-  final vPad = (padding?.vertical ?? 40);
-  final maxContentHeight = screenHeight - bottomInset - vInset - vPad - 16;
+  final media = MediaQuery.of(context);
+  final vInset = insetPadding?.vertical ?? 48;
+  final vPad = padding?.vertical ?? 40;
+  final maxContentHeight =
+      (media.size.height -
+              media.viewInsets.bottom -
+              media.padding.vertical -
+              vInset -
+              vPad -
+              16)
+          .clamp(0.0, double.infinity);
 
   return Dialog(
     backgroundColor: bgColor ?? _bg,
@@ -208,9 +212,7 @@ class InfoDialog extends StatelessWidget {
           confirmButton(
             onTap: () => Navigator.pop(context),
             text: closeText ?? AppConfig.btnClose,
-            gradient: const LinearGradient(
-              colors: [AppColors.blueDark, AppColors.blueAccent],
-            ),
+            bgColor: AppColors.primaryButton,
           ),
         ],
       ),
@@ -277,7 +279,7 @@ Future<DateTime?> showDatePickerDialog(
       return Theme(
         data: Theme.of(context).copyWith(
           colorScheme: Theme.of(context).colorScheme.copyWith(
-            primary: AppColors.accent,
+            primary: AppColors.primaryButton,
             onPrimary: AppColors.onAccent,
             surface: AppColors.surface,
             onSurface: AppColors.textPrimary,

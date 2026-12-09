@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../../config/app_config.dart';
 import 'app_colors.dart';
 import '../../utils/center_toast.dart';
-import '../common/app_ui.dart';
+import 'action_sheet.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/file_browser_dialog.dart';
 import '../../services/backup_service.dart';
@@ -38,80 +38,36 @@ class _BackupDialogState extends State<BackupDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: AppColors.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width * AppLayout.dialogWidthRatio,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.border),
+    return AppActionSheet(
+      title: StockConfig.backupTitle,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppSheetAction(
+            icon: Icons.upload_file_outlined,
+            title: StockConfig.backupExport,
+            subtitle: StockConfig.backupExportDesc,
+            onTap: _handleExport,
           ),
-          child: Material(
-            color: Colors.transparent,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: Text(
-                    StockConfig.backupTitle,
-                    style: TextStyles.sectionTitle.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                Divider(thickness: 0.5, color: AppColors.border),
-                ListTile(
-                  leading: Icon(Icons.upload_file, color: AppColors.accent),
-                  title: Text(
-                    StockConfig.backupExport,
-                    style: TextStyles.listTileTitle,
-                  ),
-                  subtitle: Text(
-                    StockConfig.backupExportDesc,
-                    style: TextStyles.bodySmall,
-                  ),
-                  onTap: _handleExport,
-                ),
-                Divider(thickness: 0.5, color: AppColors.border),
-                ListTile(
-                  leading: Icon(Icons.download, color: AppColors.warning),
-                  title: Text(
-                    StockConfig.backupImport,
-                    style: TextStyles.listTileTitle,
-                  ),
-                  subtitle: Text(
-                    StockConfig.backupImportDesc,
-                    style: TextStyles.bodySmall,
-                  ),
-                  onTap: _handleImport,
-                ),
-                if (_hasBackup) ...[
-                  Divider(thickness: 0.5, color: AppColors.border),
-                  ListTile(
-                    leading: Icon(Icons.restore, color: AppColors.danger),
-                    title: Text(
-                      StockConfig.backupRollback,
-                      style: TextStyles.listTileTitle.copyWith(
-                        color: AppColors.danger,
-                      ),
-                    ),
-                    subtitle: Text(
-                      StockConfig.backupRollbackDesc,
-                      style: TextStyles.bodySmall,
-                    ),
-                    onTap: _handleRollback,
-                  ),
-                ],
-                const SizedBox(height: 4),
-              ],
+          Divider(height: 1, color: AppColors.border),
+          AppSheetAction(
+            icon: Icons.download_outlined,
+            title: StockConfig.backupImport,
+            subtitle: StockConfig.backupImportDesc,
+            onTap: _handleImport,
+          ),
+          if (_hasBackup) ...[
+            const SizedBox(height: 12),
+            Divider(height: 1, color: AppColors.border),
+            AppSheetAction(
+              icon: Icons.restore,
+              title: StockConfig.backupRollback,
+              subtitle: StockConfig.backupRollbackDesc,
+              destructive: true,
+              onTap: _handleRollback,
             ),
-          ),
-        ),
+          ],
+        ],
       ),
     );
   }

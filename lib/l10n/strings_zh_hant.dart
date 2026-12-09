@@ -2,6 +2,7 @@
 const Map<String, String> stringsZhHant = {
   // 应用通用文案
   'appName': '股票',
+  'btnSave': '儲存',
   'btnClose': '確定',
   'btnCancel': '取消',
   'btnDelete': '刪除',
@@ -399,6 +400,7 @@ const Map<String, String> stringsZhHant = {
   'daysRemaining': '還剩 {days}天',
   'expired': '已到期',
   'durationMonths': '{m}個月',
+  'assetListTitle': '我的資產',
   'assetCountLabel': '共 {count} 項資產',
   'assetSubtitleRefresh': '最近更新：{time}',
   'depositWealthLabel': '存款理財',

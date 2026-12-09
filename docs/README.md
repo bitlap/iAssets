@@ -14,6 +14,7 @@
 | [资产分类](asset-categories.md) | 分类、模板、估值方式、排序与迁移。 |
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
 | [交易表单与资产操作记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产操作快照及深浅主题。 |
+| [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
 | [更新日志](../changelog/README.md) | 当前及历史版本说明，产品描述源文件。 |
 

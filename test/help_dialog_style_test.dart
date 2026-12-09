@@ -42,7 +42,8 @@ void main() {
         actionContainers.any(
           (container) =>
               container.decoration is BoxDecoration &&
-              (container.decoration! as BoxDecoration).gradient != null,
+              (container.decoration! as BoxDecoration).color ==
+                  AppColors.primaryButton,
         ),
         isTrue,
       );

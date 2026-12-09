@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsKo = {
   "appName": "iAssets",
+  'btnSave': '저장',
   "btnClose": "알았어",
   "btnCancel": "취소",
   "btnDelete": "삭제",
@@ -375,6 +376,7 @@ const Map<String, String> stringsKo = {
   "daysRemaining": "{days}일 남음",
   "expired": "만료됨",
   "durationMonths": "{m}개월",
+  'assetListTitle': '내 자산',
   "assetCountLabel": "{count} 자산",
   "assetSubtitleRefresh": "업데이트됨: {time}",
   "depositWealthLabel": "기타 자산",

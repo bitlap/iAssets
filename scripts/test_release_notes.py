@@ -31,6 +31,16 @@ class ReleaseNotesTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             checker.validate('2.2.0')
 
+    def test_unreleased_notes_cover_the_registry(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            checker.validate('unreleased')
+
+    def test_unreleased_notes_reject_missing_languages(self):
+        notes = self.root / 'changelog/UNRELEASED.md'
+        notes.write_text(notes.read_text().split('## 日本語', 1)[0])
+        with self.assertRaisesRegex(ValueError, 'Language headings'):
+            checker.validate('unreleased')
+
     def test_three_languages_cannot_pass_as_full_coverage(self):
         self.notes.write_text(self.notes.read_text().split('## 日本語', 1)[0])
         with self.assertRaisesRegex(ValueError, 'Language headings'):

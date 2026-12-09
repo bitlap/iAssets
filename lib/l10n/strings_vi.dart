@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
   "appName": "iAssets",
+  'btnSave': 'Lưu',
   "btnClose": "được rồi",
   "btnCancel": "Hủy bỏ",
   "btnDelete": "Xóa",
@@ -386,6 +387,7 @@ const Map<String, String> stringsVi = {
   "daysRemaining": "{days} ngày còn lại",
   "expired": "Đã hết hạn",
   "durationMonths": "{m} tháng",
+  'assetListTitle': 'Tài sản của tôi',
   "assetCountLabel": "Tài sản {count}",
   "assetSubtitleRefresh": "Đã cập nhật: {time}",
   "depositWealthLabel": "Tài sản khác",

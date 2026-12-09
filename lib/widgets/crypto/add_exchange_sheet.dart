@@ -323,8 +323,8 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                     child: confirmButton(
                       key: const ValueKey('crypto-save'),
                       onTap: _busy || _tested == null ? null : _save,
-                      text: L10n.t('cryptoSave'),
-                      bgColor: AppColors.accent,
+                      text: L10n.t('btnSave'),
+                      bgColor: AppColors.primaryButton,
                     ),
                   ),
                 ],

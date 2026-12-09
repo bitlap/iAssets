@@ -1,0 +1,109 @@
+import 'package:assets/config/app_config.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/confirm_delete_dialog.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
+import 'time_deposit_rollover_test.dart' show host;
+
+void main() {
+  for (final brightness in Brightness.values) {
+    testWidgets('确认弹窗在全部语言的小屏大字体下可滚动并返回结果：$brightness', (tester) async {
+      final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+      AppColors.applyBrightness(brightness);
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      tester.view.viewInsets = const FakeViewPadding(bottom: 200);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+      addTearDown(() {
+        AppColors.applyBrightness(previous);
+        L10n.applyLanguage('zh');
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.view.resetViewInsets();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      for (final language in L10n.languages.keys) {
+        L10n.applyLanguage(language);
+        bool? confirmed;
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey(language),
+            theme: AppTheme.data(brightness),
+            locale: L10n.currentLocale,
+            supportedLocales: L10n.supportedLocales,
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () async =>
+                      confirmed = await ConfirmDeleteDialog.show(
+                        context,
+                        title: StockConfig.opClosePosition,
+                        content: StockConfig.closeRemovesData,
+                        confirmText: AppConfig.btnSave,
+                      ),
+                  child: const Text('Open'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+        final action = find.text(AppConfig.btnSave);
+        await tester.ensureVisible(action);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: language);
+        final label = tester.widget<Text>(action);
+        expect(label.style!.color, AppColors.onAccent);
+        final contrast =
+            (AppColors.onAccent.computeLuminance() + .05) /
+            (AppColors.destructiveButton.computeLuminance() + .05);
+        expect(contrast, greaterThanOrEqualTo(4.5));
+        await tester.tap(action);
+        await tester.pumpAndSettle();
+        expect(confirmed, isTrue, reason: language);
+      }
+    });
+  }
+
+  testWidgets('删除组件的取消不执行回调，确认仅执行一次', (tester) async {
+    var deleted = 0;
+    await tester.pumpWidget(
+      host(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (_) => ConfirmDeleteDialog(
+                title: 'Delete asset',
+                content: 'Remove this asset?',
+                onConfirm: () => deleted++,
+              ),
+            ),
+            child: const Text('Open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppConfig.btnCancel));
+    await tester.pumpAndSettle();
+    expect(deleted, 0);
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppConfig.btnDelete));
+    await tester.pumpAndSettle();
+    expect(deleted, 1);
+    expect(find.byType(Dialog), findsNothing);
+  });
+}

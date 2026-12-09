@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDa = {
   "appName": "iAssets",
+  'btnSave': 'Gem',
   "btnClose": "OK",
   "btnCancel": "Annuller",
   "btnDelete": "Slet",
@@ -388,6 +389,7 @@ const Map<String, String> stringsDa = {
   "daysRemaining": "{days} dage tilbage",
   "expired": "Udløbet",
   "durationMonths": "{m} måneder",
+  'assetListTitle': 'Mine aktiver',
   "assetCountLabel": "{count} aktiver",
   "assetSubtitleRefresh": "Opdateret: {time}",
   "depositWealthLabel": "Andre aktiver",

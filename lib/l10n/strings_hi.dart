@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
   "appName": "iAssets",
+  'btnSave': 'सहेजें',
   "btnClose": "ठीक है",
   "btnCancel": "रद्द करें",
   "btnDelete": "हटाएँ",
@@ -386,6 +387,7 @@ const Map<String, String> stringsHi = {
   "daysRemaining": "{days} दिन बचे हैं",
   "expired": "समाप्त हो गया",
   "durationMonths": "{m} महीने",
+  'assetListTitle': 'मेरी संपत्तियाँ',
   "assetCountLabel": "{count} संपत्ति",
   "assetSubtitleRefresh": "अपडेट किया गया: {time}",
   "depositWealthLabel": "अन्य संपत्ति",

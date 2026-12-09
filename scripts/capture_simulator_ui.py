@@ -12,6 +12,7 @@ import subprocess
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", required=True, help="专用模拟器的 UUID")
+    parser.add_argument("--records-only", action="store_true", help="仅采集股票记录与编辑页面")
     parser.add_argument(
         "--output", default="output/simulator-review", help="截图输出目录"
     )
@@ -50,6 +51,8 @@ def main():
         "-d",
         args.device,
     ]
+    if args.records_only:
+        command.append("--dart-define=IASSETS_RECORDS_ONLY=true")
     # 页面稳定后通过标准输出发出信号；使用模拟器原生截图保留完整屏幕。
     with subprocess.Popen(
         command,

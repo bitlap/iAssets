@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
   "appName": "iAssets",
+  'btnSave': 'সংরক্ষণ করুন',
   "btnClose": "ঠিক আছে",
   "btnCancel": "বাতিল করুন",
   "btnDelete": "মুছে দিন",
@@ -387,6 +388,7 @@ const Map<String, String> stringsBn = {
   "daysRemaining": "{days} দিন বাকি",
   "expired": "মেয়াদ শেষ",
   "durationMonths": "{m} মাস",
+  'assetListTitle': 'আমার সম্পদ',
   "assetCountLabel": "{count} সম্পদ",
   "assetSubtitleRefresh": "আপডেট করা হয়েছে: {time}",
   "depositWealthLabel": "অন্যান্য সম্পদ",

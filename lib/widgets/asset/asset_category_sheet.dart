@@ -1,3 +1,4 @@
+import '../common/action_sheet.dart';
 import 'package:flutter/material.dart';
 
 import '../../config/asset_config.dart';
@@ -52,14 +53,8 @@ Future<AssetCategory?> showAssetCategorySheet(
   required Future<bool> Function(AssetCategory) onCreate,
   required Future<bool> Function(AssetCategory, String) onRename,
   required Future<bool> Function(AssetCategory) onDelete,
-}) => showModalBottomSheet<AssetCategory>(
+}) => showAppBottomSheet<AssetCategory>(
   context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  backgroundColor: AppColors.surface,
-  shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-  ),
   builder: (sheetContext) => _CategorySheet(
     categories: categories.where((category) {
       return AssetCategory.availableInPicker(
@@ -149,117 +144,84 @@ class _CategorySheetState extends State<_CategorySheet> {
 
   @override
   Widget build(BuildContext context) {
-    return FractionallySizedBox(
-      heightFactor: .75,
-      child: SafeArea(
-        top: false,
-        child: Column(
-          children: [
-            const SizedBox(height: 10),
-            Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.separator,
-                borderRadius: BorderRadius.circular(2),
-              ),
+    return AppActionSheet(
+      title: AssetConfig.titleAddAsset,
+      footer: LayoutBuilder(
+        builder: (context, constraints) {
+          final template = ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: cancelButton(
+              onTap: _createTemplate,
+              text: AssetConfig.categoryTemplates,
             ),
-            const SizedBox(height: 16),
-            Text(AssetConfig.categoryChoose, style: TextStyles.sectionTitle),
-            const SizedBox(height: 8),
-            Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: categories.length,
-                separatorBuilder: (_, _) =>
-                    Divider(height: 1, color: AppColors.border),
-                itemBuilder: (context, index) {
-                  final category = categories[index];
-                  final color = assetCategoryColor(category);
-                  return ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                    leading: CircleAvatar(
-                      backgroundColor: color.withValues(alpha: .12),
-                      child: Icon(assetCategoryIcon(category), color: color),
-                    ),
-                    title: Text(
-                      AssetConfig.labelForCategory(category),
-                      style: TextStyles.bodyRegular,
-                    ),
-                    subtitle: Text(
-                      _valueTypeLabel(category.calculationType),
-                      style: TextStyles.body13.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    trailing: PopupMenuButton<String>(
-                      tooltip: AssetConfig.categoryManage,
-                      color: AppColors.surface,
-                      icon: Icon(
-                        Icons.more_horiz,
-                        color: AppColors.textSecondary,
-                      ),
-                      onSelected: (action) => action == 'rename'
-                          ? _rename(category)
-                          : _delete(category),
-                      itemBuilder: (_) => [
-                        PopupMenuItem(
-                          value: 'rename',
-                          child: Text(AssetConfig.categoryRename),
-                        ),
-                        if (!category.isBuiltIn)
-                          PopupMenuItem(
-                            value: 'delete',
-                            child: Text(AssetConfig.categoryDelete),
-                          ),
-                      ],
-                    ),
-                    onTap: () => Navigator.of(context).pop(category),
-                  );
-                },
-              ),
+          );
+          final custom = ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: confirmButton(
+              onTap: _createCustom,
+              text: AssetConfig.categoryCustom,
+              bgColor: AppColors.primaryButton,
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final template = SizedBox(
-                    height: 48,
-                    child: cancelButton(
-                      onTap: _createTemplate,
-                      text: AssetConfig.categoryTemplates,
-                    ),
-                  );
-                  final custom = SizedBox(
-                    height: 48,
-                    child: confirmButton(
-                      onTap: _createCustom,
-                      text: AssetConfig.categoryCustom,
-                      gradient: const LinearGradient(
-                        colors: [AppColors.blueDark, AppColors.blueAccent],
-                      ),
-                    ),
-                  );
-                  if (constraints.maxWidth < 360) {
-                    return Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [template, const SizedBox(height: 12), custom],
-                    );
-                  }
-                  return Row(
-                    children: [
-                      Expanded(child: template),
-                      const SizedBox(width: 12),
-                      Expanded(child: custom),
-                    ],
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
+          );
+          if (constraints.maxWidth < 360 ||
+              MediaQuery.textScalerOf(context).scale(1) > 1.2) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [template, const SizedBox(height: 12), custom],
+            );
+          }
+          return Row(
+            children: [
+              Expanded(child: template),
+              const SizedBox(width: 12),
+              Expanded(child: custom),
+            ],
+          );
+        },
       ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [for (final category in categories) _categoryTile(category)],
+      ),
+    );
+  }
+
+  Widget _categoryTile(AssetCategory category) {
+    final color = assetCategoryColor(category);
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+      leading: CircleAvatar(
+        backgroundColor: color.withValues(alpha: .12),
+        child: Icon(assetCategoryIcon(category), color: color),
+      ),
+      title: Text(
+        AssetConfig.labelForCategory(category),
+        style: TextStyles.bodyRegular,
+      ),
+      subtitle: Text(
+        _valueTypeLabel(category.calculationType),
+        style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+      ),
+      trailing: PopupMenuButton<String>(
+        tooltip: AssetConfig.categoryManage,
+        color: AppColors.surface,
+        icon: Icon(Icons.more_horiz, color: AppColors.textSecondary),
+        onSelected: (action) =>
+            action == 'rename' ? _rename(category) : _delete(category),
+        itemBuilder: (_) => [
+          PopupMenuItem(
+            value: 'rename',
+            child: Text(AssetConfig.categoryRename),
+          ),
+          if (!category.isBuiltIn)
+            PopupMenuItem(
+              value: 'delete',
+              child: Text(AssetConfig.categoryDelete),
+            ),
+        ],
+      ),
+      onTap: () => Navigator.of(context).pop(category),
     );
   }
 }
@@ -273,7 +235,7 @@ String _valueTypeLabel(AssetType type) => switch (type) {
 Future<AssetCategory?> _showTemplateDialog(
   BuildContext context,
   List<AssetCategory> existing,
-) => showDialog<AssetCategory>(
+) => showAppBottomSheet<AssetCategory>(
   context: context,
   builder: (dialogContext) {
     var region = AssetCategory.defaultTemplateRegion(
@@ -282,50 +244,43 @@ Future<AssetCategory?> _showTemplateDialog(
     return StatefulBuilder(
       builder: (context, setState) {
         final templates = AssetCategory.templatesForRegion(region);
-        return dialogFrame(
-          context: context,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Text(
-                  AssetConfig.categoryTemplates,
-                  style: TextStyles.dialogTitle,
+        return AppFormSheet(
+          title: AssetConfig.categoryTemplates,
+          closeButtonOnRight: true,
+          onClose: () => Navigator.pop(context),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppFormSpacing.inset),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _categoryFieldLabel(AssetConfig.categoryRegion),
+                const SizedBox(height: 6),
+                _templateRegionMenu(
+                  value: region,
+                  onSelected: (value) => setState(() => region = value),
                 ),
-              ),
-              const SizedBox(height: 16),
-              _categoryFieldLabel(AssetConfig.categoryRegion),
-              const SizedBox(height: 6),
-              _templateRegionMenu(
-                value: region,
-                onSelected: (value) => setState(() => region = value),
-              ),
-              const SizedBox(height: 12),
-              for (final template in templates)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    AssetConfig.labelForCategory(template),
-                    style: TextStyles.bodyRegular,
-                  ),
-                  subtitle: Text(
-                    _valueTypeLabel(template.calculationType),
-                    style: TextStyles.body13.copyWith(
-                      color: AppColors.textSecondary,
+                const SizedBox(height: 12),
+                for (final template in templates)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      AssetConfig.labelForCategory(template),
+                      style: TextStyles.bodyRegular,
                     ),
+                    subtitle: Text(
+                      _valueTypeLabel(template.calculationType),
+                      style: TextStyles.body13.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                    enabled: !existing.any((item) => item.id == template.id),
+                    onTap: existing.any((item) => item.id == template.id)
+                        ? null
+                        : () => Navigator.of(dialogContext).pop(template),
                   ),
-                  enabled: !existing.any((item) => item.id == template.id),
-                  onTap: existing.any((item) => item.id == template.id)
-                      ? null
-                      : () => Navigator.of(dialogContext).pop(template),
-                ),
-              const SizedBox(height: 20),
-              cancelButton(
-                onTap: () => Navigator.of(dialogContext).pop(),
-                text: AssetConfig.categoryCancel,
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -334,7 +289,7 @@ Future<AssetCategory?> _showTemplateDialog(
 );
 
 Future<AssetCategory?> _showCustomDialog(BuildContext context) =>
-    showDialog<AssetCategory>(
+    showAppBottomSheet<AssetCategory>(
       context: context,
       builder: (dialogContext) => const _CustomCategoryDialog(),
     );
@@ -415,74 +370,52 @@ class _CustomCategoryDialogState extends State<_CustomCategoryDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => dialogFrame(
-    context: context,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Center(
-          child: Text(
-            AssetConfig.categoryCustom,
-            style: TextStyles.dialogTitle,
-          ),
-        ),
-        const SizedBox(height: 16),
-        _categoryFieldLabel(AssetConfig.categoryName),
-        const SizedBox(height: 6),
-        TextField(
-          controller: nameController,
-          maxLength: 32,
-          autofocus: true,
-          style: TextStyles.bodyRegular,
-          decoration: appInputDecoration(hintText: AssetConfig.categoryName),
-        ),
-        const SizedBox(height: 12),
-        _categoryFieldLabel(AssetConfig.categoryCalculation),
-        const SizedBox(height: 6),
-        _categoryDropdown<AssetType>(
-          value: type,
-          items: [
-            for (final value in [
-              AssetType.cash,
-              AssetType.timeDeposit,
-              AssetType.wealthProduct,
-            ])
-              DropdownMenuItem(
-                value: value,
-                child: Text(_valueTypeLabel(value)),
-              ),
-          ],
-          onChanged: (value) {
-            if (value != null) setState(() => type = value);
-          },
-        ),
-        const SizedBox(height: 20),
-        actionButtonRow(
-          onCancel: () => Navigator.of(context).pop(),
-          onConfirm: () {
-            final name = nameController.text.trim();
-            if (name.isEmpty) {
-              CenterToast.error(context, AssetConfig.categoryNameInvalid);
-              return;
-            }
-            Navigator.of(context).pop(AssetCategory.custom(name, type));
-          },
-          cancelText: AssetConfig.categoryCancel,
-          confirmText: AssetConfig.categoryCreate,
-          confirmGradient: const LinearGradient(
-            colors: [AppColors.blueDark, AppColors.blueAccent],
-          ),
-        ),
-      ],
-    ),
+  Widget build(BuildContext context) => AppSheetForm(
+    title: AssetConfig.categoryCustom,
+    confirmText: L10n.t('btnSave'),
+    onConfirm: () {
+      final name = nameController.text.trim();
+      if (name.isEmpty) {
+        CenterToast.error(context, AssetConfig.categoryNameInvalid);
+        return;
+      }
+      Navigator.of(context).pop(AssetCategory.custom(name, type));
+    },
+    fields: [
+      _categoryFieldLabel(AssetConfig.categoryName),
+      const SizedBox(height: 6),
+      TextField(
+        controller: nameController,
+        maxLength: 32,
+        autofocus: true,
+        style: TextStyles.bodyRegular,
+        decoration: appInputDecoration(hintText: AssetConfig.categoryName),
+      ),
+      const SizedBox(height: 12),
+      _categoryFieldLabel(AssetConfig.categoryCalculation),
+      const SizedBox(height: 6),
+      _categoryDropdown<AssetType>(
+        value: type,
+        items: [
+          for (final value in [
+            AssetType.cash,
+            AssetType.timeDeposit,
+            AssetType.wealthProduct,
+          ])
+            DropdownMenuItem(value: value, child: Text(_valueTypeLabel(value))),
+        ],
+        onChanged: (value) {
+          if (value != null) setState(() => type = value);
+        },
+      ),
+    ],
   );
 }
 
 Future<String?> showRenameAssetCategoryDialog(
   BuildContext context,
   AssetCategory category,
-) => showDialog<String>(
+) => showAppBottomSheet<String>(
   context: context,
   builder: (dialogContext) => _RenameCategoryDialog(category: category),
 );
@@ -514,40 +447,21 @@ class _RenameCategoryDialogState extends State<_RenameCategoryDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => dialogFrame(
-    context: context,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Center(
-          child: Text(
-            AssetConfig.categoryRename,
-            style: TextStyles.dialogTitle,
-          ),
-        ),
-        const SizedBox(height: 16),
-        _categoryFieldLabel(AssetConfig.categoryName),
-        const SizedBox(height: 6),
-        TextField(
-          controller: controller,
-          maxLength: 32,
-          autofocus: true,
-          style: TextStyles.bodyRegular,
-          decoration: appInputDecoration(hintText: AssetConfig.categoryName),
-        ),
-        const SizedBox(height: 20),
-        actionButtonRow(
-          onCancel: () => Navigator.of(context).pop(),
-          onConfirm: () => Navigator.of(context).pop(controller.text),
-          cancelText: AssetConfig.categoryCancel,
-          confirmText: AssetConfig.categorySave,
-          confirmGradient: const LinearGradient(
-            colors: [AppColors.blueDark, AppColors.blueAccent],
-          ),
-        ),
-      ],
-    ),
+  Widget build(BuildContext context) => AppSheetForm(
+    title: AssetConfig.categoryRename,
+    confirmText: AssetConfig.categorySave,
+    onConfirm: () => Navigator.of(context).pop(controller.text),
+    fields: [
+      _categoryFieldLabel(AssetConfig.categoryName),
+      const SizedBox(height: 6),
+      TextField(
+        controller: controller,
+        maxLength: 32,
+        autofocus: true,
+        style: TextStyles.bodyRegular,
+        decoration: appInputDecoration(hintText: AssetConfig.categoryName),
+      ),
+    ],
   );
 }
 

@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
   "appName": "iAssets",
+  'btnSave': 'Uložit',
   "btnClose": "OK",
   "btnCancel": "Zrušit",
   "btnDelete": "Smazat",
@@ -386,6 +387,7 @@ const Map<String, String> stringsCs = {
   "daysRemaining": "{days} dní zbývá",
   "expired": "Platnost vypršela",
   "durationMonths": "{m} měsíců",
+  'assetListTitle': 'Moje aktiva',
   "assetCountLabel": "aktiva {count}",
   "assetSubtitleRefresh": "Aktualizováno: {time}",
   "depositWealthLabel": "Ostatní aktiva",

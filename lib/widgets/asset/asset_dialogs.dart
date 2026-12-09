@@ -1,3 +1,7 @@
+import '../common/change_preview.dart';
+import '../../l10n/l10n.dart';
+import 'package:intl/intl.dart';
+import '../common/action_sheet.dart';
 import '../common/form_sheet.dart';
 import 'package:flutter/material.dart';
 import '../../models/asset_account.dart';
@@ -55,99 +59,24 @@ List<_AssetOption> get _assetOptions => [
   ),
 ];
 
-Future<AssetType?> showAddAssetSheet(BuildContext context) {
-  return showModalBottomSheet<AssetType>(
-    context: context,
-    useSafeArea: true,
-    backgroundColor: Colors.transparent,
-    builder: (ctx) => Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(top: BorderSide(color: AppColors.border, width: 0.5)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.separator,
-                  borderRadius: BorderRadius.circular(2),
-                ),
+Future<AssetType?> showAddAssetSheet(BuildContext context) =>
+    showAppBottomSheet<AssetType>(
+      context: context,
+      builder: (context) => AppActionSheet(
+        title: AssetConfig.titleAddAsset,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final option in _assetOptions)
+              AppSheetAction(
+                icon: option.icon,
+                title: option.label,
+                onTap: () => Navigator.pop(context, option.type),
               ),
-              const SizedBox(height: 14),
-              Text(AssetConfig.titleAddAsset, style: TextStyles.sectionTitle),
-              const SizedBox(height: 12),
-              Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.border, width: 0.5),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Material(
-                  color: Colors.transparent,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (var i = 0; i < _assetOptions.length; i++) ...[
-                        if (i > 0)
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(
-                              start: 62,
-                            ),
-                            child: Divider(
-                              thickness: 0.5,
-                              height: 1,
-                              color: AppColors.border,
-                            ),
-                          ),
-                        _addOption(
-                          _assetOptions[i].icon,
-                          _assetOptions[i].color,
-                          _assetOptions[i].label,
-                          onTap: () =>
-                              Navigator.pop(ctx, _assetOptions[i].type),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
+          ],
         ),
       ),
-    ),
-  );
-}
-
-Widget _addOption(
-  IconData icon,
-  Color color,
-  String label, {
-  required VoidCallback onTap,
-}) {
-  return ListTile(
-    leading: Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Icon(icon, size: 18, color: color),
-    ),
-    title: Text(label, style: TextStyles.bodyRegular),
-    trailing: Icon(Icons.chevron_right, color: AppColors.textSecondary),
-    onTap: onTap,
-  );
-}
+    );
 
 // 余额弹窗（现金、活期存款和公积金共用）
 
@@ -192,7 +121,12 @@ class _BalanceDialogState extends State<_BalanceDialog> {
           : '',
     );
     currency = a?.currency ?? widget.defaultCurrency;
+    for (final controller in [nameCtrl, balanceCtrl]) {
+      controller.addListener(_refreshPreview);
+    }
   }
+
+  void _refreshPreview() => setState(() {});
 
   @override
   void dispose() {
@@ -242,65 +176,67 @@ class _BalanceDialogState extends State<_BalanceDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return dialogFrame(
-      context: context,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Text(
-              isEdit ? widget.titleEdit : widget.titleAdd,
-              style: TextStyles.dialogTitle,
+    return AppSheetForm(
+      title: isEdit ? widget.titleEdit : widget.titleAdd,
+      confirmText: AssetConfig.categorySave,
+      onConfirm: () {
+        final balance = CurrencyUtil.parseInput(balanceCtrl.text);
+        if (balance == null || balance < 0) {
+          CenterToast.error(context, AssetConfig.toastInvalidBalance);
+          return;
+        }
+        Navigator.pop(context, _buildResult(balance));
+      },
+      fields: [
+        Text(
+          AssetConfig.fieldName,
+          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+        ),
+        const SizedBox(height: AppFormSpacing.label),
+        _dialogTextField(nameCtrl, widget.hintName),
+        const SizedBox(height: AppFormSpacing.field),
+        Text(
+          AssetConfig.fieldBalance,
+          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+        ),
+        const SizedBox(height: AppFormSpacing.label),
+        Row(
+          children: [
+            Expanded(
+              child: AppNumberField(controller: balanceCtrl, hintText: '0.00'),
             ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            AssetConfig.fieldName,
-            style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: AppFormSpacing.label),
-          _dialogTextField(nameCtrl, widget.hintName),
-          const SizedBox(height: AppFormSpacing.field),
-          Text(
-            AssetConfig.fieldBalance,
-            style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: AppFormSpacing.label),
-          Row(
-            children: [
-              Expanded(
-                child: AppNumberField(
-                  controller: balanceCtrl,
-                  hintText: '0.00',
+            const SizedBox(width: 8),
+            _currencySelector(
+              context,
+              currency,
+              (c) => setState(() => currency = c),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppFormSpacing.section),
+        if (widget.asset != null)
+          ChangePreview(
+            namespace: 'asset',
+            rows: [
+              ..._assetIdentityPreview(widget.asset!, nameCtrl.text, currency),
+              ChangePreviewRow(
+                id: 'balance',
+                label: AssetConfig.fieldBalance,
+                before: changePreviewNumber(
+                  (widget.asset as dynamic).balance as double,
+                  currency: widget.asset!.currency,
+                  digits: 2,
                 ),
-              ),
-              const SizedBox(width: 8),
-              _currencySelector(
-                context,
-                currency,
-                (c) => setState(() => currency = c),
+                after: changePreviewNumber(
+                  _previewInput(balanceCtrl, allowZero: true),
+                  currency: currency,
+                  digits: 2,
+                ),
+                summary: true,
               ),
             ],
           ),
-          const SizedBox(height: AppFormSpacing.section),
-          actionButtonRow(
-            onCancel: () => Navigator.pop(context),
-            onConfirm: () {
-              final balance = CurrencyUtil.parseInput(balanceCtrl.text);
-              if (balance == null || balance < 0) {
-                CenterToast.error(context, AssetConfig.toastInvalidBalance);
-                return;
-              }
-              Navigator.pop(context, _buildResult(balance));
-            },
-            confirmText: isEdit ? AppConfig.btnClose : AppConfig.btnAdd,
-            confirmGradient: const LinearGradient(
-              colors: [AppColors.blueDark, AppColors.blueAccent],
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -311,7 +247,7 @@ Future<CashAccount?> showCashAssetDialog(
   required String defaultCurrency,
   required int assetCount,
 }) {
-  return showDialog<CashAccount>(
+  return showAppBottomSheet<CashAccount>(
     context: context,
     builder: (_) => _BalanceDialog(
       assetType: AssetType.cash,
@@ -331,7 +267,7 @@ Future<CurrentAccount?> showCurrentAssetDialog(
   required String defaultCurrency,
   required int assetCount,
 }) {
-  return showDialog<CurrentAccount>(
+  return showAppBottomSheet<CurrentAccount>(
     context: context,
     builder: (_) => _BalanceDialog(
       assetType: AssetType.current,
@@ -351,7 +287,7 @@ Future<ProvidentFundAccount?> showProvidentFundAssetDialog(
   required String defaultCurrency,
   required int assetCount,
 }) {
-  return showDialog<ProvidentFundAccount>(
+  return showAppBottomSheet<ProvidentFundAccount>(
     context: context,
     builder: (_) => _BalanceDialog(
       assetType: AssetType.providentFund,
@@ -412,7 +348,12 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
     durationMonths = td?.durationMonths ?? 12;
     autoRenew = td?.autoRenew ?? false;
     currency = td?.currency ?? widget.defaultCurrency;
+    for (final controller in [nameCtrl, principalCtrl, rateCtrl]) {
+      controller.addListener(_refreshPreview);
+    }
   }
+
+  void _refreshPreview() => setState(() {});
 
   @override
   void dispose() {
@@ -425,165 +366,228 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
   @override
   Widget build(BuildContext context) {
     final isEdit = widget.td != null;
-    return dialogFrame(
-      context: context,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Text(
-              widget.rollover
-                  ? AssetConfig.depositRollover
-                  : isEdit
-                  ? AssetConfig.titleEditTD
-                  : AssetConfig.titleAddTD,
-              style: TextStyles.dialogTitle,
-            ),
-          ),
-          const SizedBox(height: 16),
-          if (widget.rollover) ...[
-            Text(AssetConfig.depositRolloverHint, style: TextStyles.body13),
-            const SizedBox(height: AppFormSpacing.field),
-          ],
-          _label(AssetConfig.fieldName),
-          const SizedBox(height: AppFormSpacing.label),
-          _dialogTextField(nameCtrl, AssetConfig.hintTDName),
+    return AppSheetForm(
+      title: widget.rollover
+          ? AssetConfig.depositRollover
+          : isEdit
+          ? AssetConfig.titleEditTD
+          : AssetConfig.titleAddTD,
+      confirmText: AssetConfig.categorySave,
+      onConfirm: () {
+        final principal = CurrencyUtil.parseInput(principalCtrl.text);
+        final rate = CurrencyUtil.parseInput(rateCtrl.text);
+        if (principal == null || principal <= 0) {
+          CenterToast.error(context, AssetConfig.toastInvalidPrincipal);
+          return;
+        }
+        if (rate == null || rate < 0) {
+          CenterToast.error(context, AssetConfig.toastInvalidRate);
+          return;
+        }
+        final updated = TimeDeposit(
+          id: widget.td?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+          sortOrder: widget.td?.sortOrder ?? widget.assetCount,
+          categoryId: widget.td?.categoryId,
+          currency: currency,
+          name: nameCtrl.text.trim(),
+          principal: principal,
+          annualRate: rate,
+          startDate: startDate,
+          durationMonths: durationMonths,
+          autoRenew: autoRenew,
+          createdAt: widget.td?.createdAt ?? DateTime.now(),
+          updatedAt: DateTime.now(),
+        );
+        Navigator.pop(context, updated);
+      },
+      fields: [
+        if (widget.rollover) ...[
+          Text(AssetConfig.depositRolloverHint, style: TextStyles.body13),
           const SizedBox(height: AppFormSpacing.field),
-          Text(
-            AssetConfig.fieldPrincipal,
-            style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+        ],
+        _label(AssetConfig.fieldName),
+        const SizedBox(height: AppFormSpacing.label),
+        _dialogTextField(nameCtrl, AssetConfig.hintTDName),
+        const SizedBox(height: AppFormSpacing.field),
+        Text(
+          AssetConfig.fieldPrincipal,
+          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+        ),
+        const SizedBox(height: AppFormSpacing.label),
+        Row(
+          children: [
+            Expanded(
+              child: AppNumberField(
+                controller: principalCtrl,
+                hintText: '0.00',
+              ),
+            ),
+            const SizedBox(width: 8),
+            if (widget.rollover)
+              Text(currency, style: TextStyles.body13)
+            else
+              _currencySelector(
+                context,
+                currency,
+                (c) => setState(() => currency = c),
+              ),
+          ],
+        ),
+        const SizedBox(height: AppFormSpacing.field),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final rateField = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _label(AssetConfig.fieldAnnualRate),
+                const SizedBox(height: AppFormSpacing.label),
+                AppNumberField(controller: rateCtrl, hintText: '2.5'),
+              ],
+            );
+            final durationField = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _label(AssetConfig.fieldDuration),
+                const SizedBox(height: AppFormSpacing.label),
+                _durationSelector(
+                  durationMonths,
+                  (v) => setState(() => durationMonths = v),
+                ),
+              ],
+            );
+            if (constraints.maxWidth < 180 ||
+                MediaQuery.textScalerOf(context).scale(1) > 1.2) {
+              return Column(
+                children: [
+                  rateField,
+                  const SizedBox(height: AppFormSpacing.field),
+                  durationField,
+                ],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: rateField),
+                const SizedBox(width: 12),
+                Expanded(child: durationField),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: AppFormSpacing.field),
+        _label(AssetConfig.fieldStartDate),
+        const SizedBox(height: AppFormSpacing.label),
+        _dateButton(startDate, () async {
+          final picked = await showDatePickerDialog(
+            context,
+            initialDate: startDate,
+          );
+          if (picked != null && mounted) setState(() => startDate = picked);
+        }),
+        const SizedBox(height: AppFormSpacing.field),
+        SwitchListTile(
+          activeTrackColor: AppColors.accent.withValues(alpha: .6),
+          activeThumbColor: AppColors.accent,
+          inactiveThumbColor: AppColors.switchInactiveThumb,
+          inactiveTrackColor: AppColors.switchInactiveTrack,
+          contentPadding: EdgeInsets.zero,
+          title: Text(AssetConfig.depositAutoRenew, style: TextStyles.body13),
+          subtitle: Text(
+            AssetConfig.depositAutoRenewHint,
+            style: TextStyles.caption,
           ),
-          const SizedBox(height: AppFormSpacing.label),
-          Row(
-            children: [
-              Expanded(
-                child: AppNumberField(
-                  controller: principalCtrl,
-                  hintText: '0.00',
+          value: autoRenew,
+          onChanged: (value) => setState(() => autoRenew = value),
+        ),
+        const SizedBox(height: 16),
+        if (widget.td != null)
+          ChangePreview(
+            namespace: 'asset',
+            rows: [
+              ..._assetIdentityPreview(widget.td!, nameCtrl.text, currency),
+              ChangePreviewRow(
+                id: 'rate',
+                label: AssetConfig.fieldAnnualRate,
+                before:
+                    '${changePreviewNumber(widget.td!.annualRate, digits: 2)}%',
+                after: _previewInput(rateCtrl, allowZero: true) == null
+                    ? '—'
+                    : '${changePreviewNumber(_previewInput(rateCtrl, allowZero: true), digits: 2)}%',
+              ),
+              ChangePreviewRow(
+                id: 'duration',
+                label: AssetConfig.fieldDuration,
+                before: AssetConfig.durationMonths.replaceAll(
+                  '{m}',
+                  '${widget.td!.durationMonths}',
+                ),
+                after: AssetConfig.durationMonths.replaceAll(
+                  '{m}',
+                  '$durationMonths',
+                ),
+                sensitive: false,
+              ),
+              ChangePreviewRow(
+                id: 'date',
+                label: AssetConfig.fieldStartDate,
+                before: DateFormat.yMd(
+                  L10n.intlLocale,
+                ).format(widget.td!.startDate),
+                after: DateFormat.yMd(L10n.intlLocale).format(startDate),
+                sensitive: false,
+              ),
+              ChangePreviewRow(
+                id: 'renew',
+                label: AssetConfig.depositAutoRenew,
+                before: L10n.t(
+                  widget.td!.autoRenew ? 'activityEnabled' : 'activityDisabled',
+                ),
+                after: L10n.t(
+                  autoRenew ? 'activityEnabled' : 'activityDisabled',
+                ),
+                sensitive: false,
+              ),
+              ChangePreviewRow(
+                id: 'principal',
+                label: AssetConfig.fieldPrincipal,
+                before: changePreviewNumber(
+                  widget.td!.principal,
+                  currency: widget.td!.currency,
+                  digits: 2,
+                ),
+                after: changePreviewNumber(
+                  _previewInput(principalCtrl),
+                  currency: currency,
+                  digits: 2,
                 ),
               ),
-              const SizedBox(width: 8),
-              if (widget.rollover)
-                Text(currency, style: TextStyles.body13)
-              else
-                _currencySelector(
-                  context,
-                  currency,
-                  (c) => setState(() => currency = c),
+              ChangePreviewRow(
+                id: 'total',
+                label: AssetConfig.categoryValueDeposit,
+                before: changePreviewNumber(
+                  widget.td!.totalValue,
+                  currency: widget.td!.currency,
+                  digits: 2,
                 ),
+                after: changePreviewNumber(
+                  _previewInput(principalCtrl) == null ||
+                          _previewInput(rateCtrl, allowZero: true) == null
+                      ? null
+                      : _previewInput(principalCtrl)! *
+                            (1 +
+                                _previewInput(rateCtrl, allowZero: true)! /
+                                    100 *
+                                    durationMonths /
+                                    12),
+                  currency: currency,
+                  digits: 2,
+                ),
+                summary: true,
+              ),
             ],
           ),
-          const SizedBox(height: AppFormSpacing.field),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final rateField = Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _label(AssetConfig.fieldAnnualRate),
-                  const SizedBox(height: AppFormSpacing.label),
-                  AppNumberField(controller: rateCtrl, hintText: '2.5'),
-                ],
-              );
-              final durationField = Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _label(AssetConfig.fieldDuration),
-                  const SizedBox(height: AppFormSpacing.label),
-                  _durationSelector(
-                    durationMonths,
-                    (v) => setState(() => durationMonths = v),
-                  ),
-                ],
-              );
-              if (constraints.maxWidth < 180 ||
-                  MediaQuery.textScalerOf(context).scale(1) > 1.2) {
-                return Column(
-                  children: [
-                    rateField,
-                    const SizedBox(height: AppFormSpacing.field),
-                    durationField,
-                  ],
-                );
-              }
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: rateField),
-                  const SizedBox(width: 12),
-                  Expanded(child: durationField),
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: AppFormSpacing.field),
-          _label(AssetConfig.fieldStartDate),
-          const SizedBox(height: AppFormSpacing.label),
-          _dateButton(startDate, () async {
-            final picked = await showDatePickerDialog(
-              context,
-              initialDate: startDate,
-            );
-            if (picked != null && mounted) setState(() => startDate = picked);
-          }),
-          const SizedBox(height: AppFormSpacing.field),
-          SwitchListTile(
-            activeTrackColor: AppColors.accent.withValues(alpha: .6),
-            activeThumbColor: AppColors.accent,
-            inactiveThumbColor: AppColors.switchInactiveThumb,
-            inactiveTrackColor: AppColors.switchInactiveTrack,
-            contentPadding: EdgeInsets.zero,
-            title: Text(AssetConfig.depositAutoRenew, style: TextStyles.body13),
-            subtitle: Text(
-              AssetConfig.depositAutoRenewHint,
-              style: TextStyles.caption,
-            ),
-            value: autoRenew,
-            onChanged: (value) => setState(() => autoRenew = value),
-          ),
-          const SizedBox(height: 16),
-          actionButtonRow(
-            onCancel: () => Navigator.pop(context),
-            onConfirm: () {
-              final principal = CurrencyUtil.parseInput(principalCtrl.text);
-              final rate = CurrencyUtil.parseInput(rateCtrl.text);
-              if (principal == null || principal <= 0) {
-                CenterToast.error(context, AssetConfig.toastInvalidPrincipal);
-                return;
-              }
-              if (rate == null || rate < 0) {
-                CenterToast.error(context, AssetConfig.toastInvalidRate);
-                return;
-              }
-              final updated = TimeDeposit(
-                id:
-                    widget.td?.id ??
-                    DateTime.now().millisecondsSinceEpoch.toString(),
-                sortOrder: widget.td?.sortOrder ?? widget.assetCount,
-                categoryId: widget.td?.categoryId,
-                currency: currency,
-                name: nameCtrl.text.trim(),
-                principal: principal,
-                annualRate: rate,
-                startDate: startDate,
-                durationMonths: durationMonths,
-                autoRenew: autoRenew,
-                createdAt: widget.td?.createdAt ?? DateTime.now(),
-                updatedAt: DateTime.now(),
-              );
-              Navigator.pop(context, updated);
-            },
-            confirmText: widget.rollover
-                ? AssetConfig.depositRollover
-                : isEdit
-                ? AppConfig.btnClose
-                : AppConfig.btnAdd,
-            confirmGradient: const LinearGradient(
-              colors: [AppColors.blueDark, AppColors.blueAccent],
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -596,7 +600,7 @@ Future<TimeDeposit?> showTimeDepositDialog(
   required int assetCount,
 }) {
   assert(!rollover || td != null);
-  return showDialog<TimeDeposit>(
+  return showAppBottomSheet<TimeDeposit>(
     context: context,
     builder: (_) => _TimeDepositDialog(
       td: td,
@@ -642,7 +646,12 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
       text: wp != null ? CurrencyUtil.formatInput(wp.nav) : '',
     );
     currency = wp?.currency ?? widget.defaultCurrency;
+    for (final controller in [nameCtrl, sharesCtrl, navCtrl]) {
+      controller.addListener(_refreshPreview);
+    }
   }
+
+  void _refreshPreview() => setState(() {});
 
   @override
   void dispose() {
@@ -655,83 +664,107 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
   @override
   Widget build(BuildContext context) {
     final isEdit = widget.wp != null;
-    return dialogFrame(
-      context: context,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Text(
-              isEdit ? AssetConfig.titleEditWP : AssetConfig.titleAddWP,
-              style: TextStyles.dialogTitle,
+    return AppSheetForm(
+      title: isEdit ? AssetConfig.titleEditWP : AssetConfig.titleAddWP,
+      confirmText: AssetConfig.categorySave,
+      onConfirm: () {
+        final shares = CurrencyUtil.parseInput(sharesCtrl.text);
+        final nav = CurrencyUtil.parseInput(navCtrl.text);
+        if (shares == null || shares <= 0) {
+          CenterToast.error(context, AssetConfig.toastInvalidShares);
+          return;
+        }
+        if (nav == null || nav <= 0) {
+          CenterToast.error(context, AssetConfig.toastInvalidNav);
+          return;
+        }
+        final updated = WealthProduct(
+          id: widget.wp?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+          sortOrder: widget.wp?.sortOrder ?? widget.assetCount,
+          currency: currency,
+          name: nameCtrl.text.trim(),
+          shares: shares,
+          nav: nav,
+          createdAt: widget.wp?.createdAt ?? DateTime.now(),
+          updatedAt: DateTime.now(),
+        );
+        Navigator.pop(context, updated);
+      },
+      fields: [
+        _label(AssetConfig.fieldName),
+        const SizedBox(height: AppFormSpacing.label),
+        _dialogTextField(nameCtrl, AssetConfig.hintWPName),
+        const SizedBox(height: AppFormSpacing.field),
+        Text(
+          AssetConfig.fieldShares,
+          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+        ),
+        const SizedBox(height: AppFormSpacing.label),
+        AppNumberField(controller: sharesCtrl, hintText: '0.00'),
+        const SizedBox(height: AppFormSpacing.field),
+        Text(
+          AssetConfig.fieldNav,
+          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+        ),
+        const SizedBox(height: AppFormSpacing.label),
+        Row(
+          children: [
+            Expanded(
+              child: AppNumberField(controller: navCtrl, hintText: '1.0000'),
             ),
-          ),
-          const SizedBox(height: 16),
-          _label(AssetConfig.fieldName),
-          const SizedBox(height: AppFormSpacing.label),
-          _dialogTextField(nameCtrl, AssetConfig.hintWPName),
-          const SizedBox(height: AppFormSpacing.field),
-          Text(
-            AssetConfig.fieldShares,
-            style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: AppFormSpacing.label),
-          AppNumberField(controller: sharesCtrl, hintText: '0.00'),
-          const SizedBox(height: AppFormSpacing.field),
-          Text(
-            AssetConfig.fieldNav,
-            style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: AppFormSpacing.label),
-          Row(
-            children: [
-              Expanded(
-                child: AppNumberField(controller: navCtrl, hintText: '1.0000'),
+            const SizedBox(width: 8),
+            _currencySelector(
+              context,
+              currency,
+              (c) => setState(() => currency = c),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppFormSpacing.section),
+        if (widget.wp != null)
+          ChangePreview(
+            namespace: 'asset',
+            rows: [
+              ..._assetIdentityPreview(widget.wp!, nameCtrl.text, currency),
+              ChangePreviewRow(
+                id: 'shares',
+                label: AssetConfig.fieldShares,
+                before: changePreviewNumber(widget.wp!.shares),
+                after: changePreviewNumber(_previewInput(sharesCtrl)),
               ),
-              const SizedBox(width: 8),
-              _currencySelector(
-                context,
-                currency,
-                (c) => setState(() => currency = c),
+              ChangePreviewRow(
+                id: 'nav',
+                label: AssetConfig.fieldNav,
+                before: changePreviewNumber(
+                  widget.wp!.nav,
+                  currency: widget.wp!.currency,
+                ),
+                after: changePreviewNumber(
+                  _previewInput(navCtrl),
+                  currency: currency,
+                ),
+              ),
+              ChangePreviewRow(
+                id: 'total',
+                label: AssetConfig.categoryValueNav,
+                before: changePreviewNumber(
+                  widget.wp!.totalValue,
+                  currency: widget.wp!.currency,
+                  digits: 2,
+                ),
+                after: changePreviewNumber(
+                  _previewInput(sharesCtrl) == null ||
+                          _previewInput(navCtrl) == null
+                      ? null
+                      : _previewInput(sharesCtrl)! * _previewInput(navCtrl)!,
+                  currency: currency,
+                  digits: 2,
+                ),
+                summary: true,
               ),
             ],
           ),
-          const SizedBox(height: AppFormSpacing.section),
-          actionButtonRow(
-            onCancel: () => Navigator.pop(context),
-            onConfirm: () {
-              final shares = CurrencyUtil.parseInput(sharesCtrl.text);
-              final nav = CurrencyUtil.parseInput(navCtrl.text);
-              if (shares == null || shares <= 0) {
-                CenterToast.error(context, AssetConfig.toastInvalidShares);
-                return;
-              }
-              if (nav == null || nav <= 0) {
-                CenterToast.error(context, AssetConfig.toastInvalidNav);
-                return;
-              }
-              final updated = WealthProduct(
-                id:
-                    widget.wp?.id ??
-                    DateTime.now().millisecondsSinceEpoch.toString(),
-                sortOrder: widget.wp?.sortOrder ?? widget.assetCount,
-                currency: currency,
-                name: nameCtrl.text.trim(),
-                shares: shares,
-                nav: nav,
-                createdAt: widget.wp?.createdAt ?? DateTime.now(),
-                updatedAt: DateTime.now(),
-              );
-              Navigator.pop(context, updated);
-            },
-            confirmText: isEdit ? AppConfig.btnClose : AppConfig.btnAdd,
-            confirmGradient: const LinearGradient(
-              colors: [AppColors.blueDark, AppColors.blueAccent],
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -742,7 +775,7 @@ Future<WealthProduct?> showWealthProductDialog(
   required String defaultCurrency,
   required int assetCount,
 }) {
-  return showDialog<WealthProduct>(
+  return showAppBottomSheet<WealthProduct>(
     context: context,
     builder: (_) => _WealthProductDialog(
       wp: wp,
@@ -907,4 +940,34 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
       );
     },
   );
+}
+
+// 编辑预览读取输入快照，不构造或保存资产对象。
+List<ChangePreviewRow> _assetIdentityPreview(
+  AssetBase original,
+  String name,
+  String currency,
+) => [
+  ChangePreviewRow(
+    id: 'name',
+    label: AssetConfig.fieldName,
+    before: original.name.trim().isEmpty ? '—' : original.name,
+    after: name.trim().isEmpty ? '—' : name.trim(),
+    sensitive: false,
+  ),
+  ChangePreviewRow(
+    id: 'currency',
+    label: StockConfig.customStockCurrency,
+    before: original.currency,
+    after: currency,
+    sensitive: false,
+  ),
+];
+
+double? _previewInput(
+  TextEditingController controller, {
+  bool allowZero = false,
+}) {
+  final value = CurrencyUtil.parseInput(controller.text);
+  return value == null || (allowZero ? value < 0 : value <= 0) ? null : value;
 }

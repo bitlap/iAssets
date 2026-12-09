@@ -242,9 +242,7 @@ class AssetHeader extends StatelessWidget {
             confirmButton(
               onTap: () => Navigator.of(ctx).pop(),
               text: AppConfig.btnClose,
-              gradient: const LinearGradient(
-                colors: [AppColors.blueDark, AppColors.blueAccent],
-              ),
+              bgColor: AppColors.primaryButton,
             ),
           ],
         ),

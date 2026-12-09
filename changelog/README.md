@@ -4,6 +4,8 @@
 
 上一轮 2.2.0 的内测说明对应 [TestFlight 构建 27](../docs/release-checks/2.2.0-27-testflight.md)。App Store 从原构建 22 替换为 [构建 27 并重新送审](../docs/release-checks/2.2.0-27-app-store.md) 的结果按该次记录保留，不代表当前后台状态。GitHub Release 仅显示简体中文、繁体中文和英文；本地更新日志保留全部语言。GitHub Latest、内测可用和商店上架是不同状态，完整时序见 [发布记录索引](../docs/release-checks/README.md)。
 
+本轮底部弹窗、编辑对照、卡片间距和按钮文案的后续修改见[未发布更新日志](UNRELEASED.md)，覆盖全部 33 种语言，每种 4 条。应用版本仍为 2.3.0+28；这些源码改动尚未上传到 TestFlight，不改写构建 28 的历史说明。默认更新日志检查同时核对正式版本和未发布文案，也可执行 `python3 scripts/check_release_notes.py --unreleased` 单独检查。
+
 ## 版本记录
 
 - [2.3.0](2.3.0.md)：统一交易表单、独立派息股数、资产操作记录及深浅主题修复。

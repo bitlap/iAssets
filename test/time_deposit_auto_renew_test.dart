@@ -233,14 +233,20 @@ void main() {
           if (language == 'zh' && scale == 1) {
             final rate = tester.getRect(find.byType(TextField).at(2));
             final duration = tester.getRect(
-              find.text(L10n.t('durationMonths').replaceAll('{m}', '3')),
+              find.byWidgetPredicate(
+                (widget) =>
+                    widget is Text &&
+                    widget.key == null &&
+                    widget.data ==
+                        L10n.t('durationMonths').replaceAll('{m}', '3'),
+              ),
             );
             expect((rate.center.dy - duration.center.dy).abs(), lessThan(8));
             final start = tester.getRect(find.text('2100-01-15'));
             expect(start.top, greaterThan(rate.bottom));
           }
-          await tester.ensureVisible(find.text(AppConfig.btnClose).last);
-          await tester.tap(find.text(AppConfig.btnClose).last);
+          await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
+          await tester.tap(find.text(AssetConfig.categorySave).last);
           await tester.pumpAndSettle();
           expect(result!.autoRenew, isTrue, reason: language);
           expect(result!.principal, 1000, reason: language);
@@ -273,8 +279,8 @@ void main() {
         );
         await tester.ensureVisible(find.byType(SwitchListTile));
         await tester.tap(find.byType(SwitchListTile));
-        await tester.ensureVisible(find.text(AppConfig.btnClose).last);
-        await tester.tap(find.text(AppConfig.btnClose).last);
+        await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
+        await tester.tap(find.text(AssetConfig.categorySave).last);
         await settleStorage(tester);
         final card = tester.widget<AssetCardFrame>(find.byType(AssetCardFrame));
         expect(card.detail!.contains(L10n.t('depositAutoRenew')), enabled);
@@ -458,8 +464,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.byType(SwitchListTile));
       await tester.tap(find.byType(SwitchListTile));
-      await tester.ensureVisible(find.text(AppConfig.btnClose).last);
-      await tester.tap(find.text(AppConfig.btnClose).last);
+      await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
+      await tester.tap(find.text(AssetConfig.categorySave).last);
       await settleStorage(tester);
       expect(find.text(L10n.t('assetSaveFailed')), findsOneWidget);
       expect(
@@ -474,8 +480,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.byType(SwitchListTile));
       await tester.tap(find.byType(SwitchListTile));
-      await tester.ensureVisible(find.text(AppConfig.btnClose).last);
-      await tester.tap(find.text(AppConfig.btnClose).last);
+      await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
+      await tester.tap(find.text(AssetConfig.categorySave).last);
       await settleStorage(tester);
       expect(
         tester.widget<AssetCardFrame>(find.byType(AssetCardFrame)).detail,

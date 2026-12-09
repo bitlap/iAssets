@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEl = {
   "appName": "iAssets",
+  'btnSave': 'Αποθήκευση',
   "btnClose": "ΟΚ",
   "btnCancel": "Ακύρωση",
   "btnDelete": "Διαγραφή",
@@ -391,6 +392,7 @@ const Map<String, String> stringsEl = {
   "daysRemaining": "{days} απομένουν μέρες",
   "expired": "Λήξη",
   "durationMonths": "{m} μήνες",
+  'assetListTitle': 'Τα περιουσιακά μου στοιχεία',
   "assetCountLabel": "{count} περιουσιακά στοιχεία",
   "assetSubtitleRefresh": "Ενημερώθηκε: {time}",
   "depositWealthLabel": "Άλλα περιουσιακά στοιχεία",

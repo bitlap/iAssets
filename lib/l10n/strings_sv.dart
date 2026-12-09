@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
   "appName": "iAssets",
+  'btnSave': 'Spara',
   "btnClose": "OK",
   "btnCancel": "Avbryt",
   "btnDelete": "Ta bort",
@@ -388,6 +389,7 @@ const Map<String, String> stringsSv = {
   "daysRemaining": "{days} dagar kvar",
   "expired": "Utgått",
   "durationMonths": "{m} månader",
+  'assetListTitle': 'Mina tillgångar',
   "assetCountLabel": "{count} tillgångar",
   "assetSubtitleRefresh": "Uppdaterad: {time}",
   "depositWealthLabel": "Övriga tillgångar",

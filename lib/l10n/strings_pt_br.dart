@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtBr = {
   "appName": "iAssets",
+  'btnSave': 'Salvar',
   "btnClose": "OK",
   "btnCancel": "Cancelar",
   "btnDelete": "Excluir",
@@ -393,6 +394,7 @@ const Map<String, String> stringsPtBr = {
   "daysRemaining": "{days} dias restantes",
   "expired": "Expirado",
   "durationMonths": "Meses {m}",
+  'assetListTitle': 'Meus ativos',
   "assetCountLabel": "Ativos {count}",
   "assetSubtitleRefresh": "Atualizado: {time}",
   "depositWealthLabel": "Outros ativos",

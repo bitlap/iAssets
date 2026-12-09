@@ -106,7 +106,7 @@ class AssetConfig {
   static String get categoryValueNav => L10n.t('assetCategoryValueNav');
   static String get categoryCancel => L10n.t('assetCategoryCancel');
   static String get categoryCreate => L10n.t('assetCategoryCreate');
-  static String get categorySave => L10n.t('assetCategorySave');
+  static String get categorySave => L10n.t('btnSave');
   static String get categoryAlreadyExists => L10n.t('assetCategoryExists');
   static String get categoryNameInvalid => L10n.t('assetCategoryInvalidName');
   static String get categoryDeleteBlocked =>

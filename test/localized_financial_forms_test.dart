@@ -173,8 +173,8 @@ void main() {
           '1234.5600',
         );
         await tester.enterText(find.byType(TextField).first, 'Renamed savings');
-        await tester.ensureVisible(find.text(AppConfig.btnClose));
-        await tester.tap(find.text(AppConfig.btnClose));
+        await tester.ensureVisible(find.text(AssetConfig.categorySave));
+        await tester.tap(find.text(AssetConfig.categorySave));
         await tester.pumpAndSettle();
         expect(saved, isNotNull);
         expect(saved!.balance, 1234.56);
@@ -216,7 +216,7 @@ void main() {
               .text,
           '12.3400',
         );
-        await tester.tap(find.text(AppConfig.btnClose));
+        await tester.tap(find.text(AppConfig.btnSave));
         await tester.pumpAndSettle();
         expect(savedTrade, isNotNull);
         expect(savedTrade!.amount, 12.34);

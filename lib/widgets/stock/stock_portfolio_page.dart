@@ -1,3 +1,4 @@
+import '../common/action_sheet.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 
@@ -15,7 +16,6 @@ import '../../services/settings_service.dart';
 import '../../services/stock_data_manager.dart';
 import '../common/empty_state_widget.dart';
 import '../common/app_ui.dart';
-import '../common/form_sheet.dart';
 import 'stock_card.dart';
 import 'stock_list_header.dart';
 import '../records/records_dialog.dart';
@@ -479,46 +479,22 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
     final records = _operationRecords[stock.symbol] ?? [];
     final divRecords = _dividendRecords[stock.symbol] ?? [];
-    showModalBottomSheet(
+    showAppBottomSheet<void>(
       context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      barrierColor: Colors.black54,
-      builder: (_) => FractionallySizedBox(
-        heightFactor: AppFormSheet.heightFactor,
-        child: RecordsDialog(
-          stock: stock,
-          operationRecords: records,
-          dividendRecords: divRecords,
-          onDeleteOperationRecord: (symbol, index) {
-            if (!_canUseStock(stock)) return;
-            setState(() {
-              final list = _operationRecords[symbol];
-              if (list != null && index < list.length) {
-                list.removeAt(index);
-              }
-              if (list == null || list.isEmpty) {
-                _removeStockData(symbol);
-              } else {
-                final i = stocks.indexWhere((s) => s.symbol == symbol);
-                if (i != -1) {
-                  stocks[i] = StockDataManager.recalculateStock(
-                    stocks[i],
-                    _operationRecords[symbol],
-                  );
-                }
-              }
-            });
-            _markDirty();
-          },
-          onEditOperationRecord: (symbol, index, updated) {
-            if (!_canUseStock(stock)) return;
-            setState(() {
-              final list = _operationRecords[symbol];
-              if (list != null && index < list.length) {
-                list[index] = updated;
-              }
+      builder: (_) => RecordsDialog(
+        stock: stock,
+        operationRecords: records,
+        dividendRecords: divRecords,
+        onDeleteOperationRecord: (symbol, index) {
+          if (!_canUseStock(stock)) return;
+          setState(() {
+            final list = _operationRecords[symbol];
+            if (list != null && index < list.length) {
+              list.removeAt(index);
+            }
+            if (list == null || list.isEmpty) {
+              _removeStockData(symbol);
+            } else {
               final i = stocks.indexWhere((s) => s.symbol == symbol);
               if (i != -1) {
                 stocks[i] = StockDataManager.recalculateStock(
@@ -526,30 +502,47 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   _operationRecords[symbol],
                 );
               }
-            });
-            _markDirty();
-          },
-          onDeleteDividendRecord: (symbol, index) {
-            if (!_canUseStock(stock)) return;
-            setState(() {
-              final list = _dividendRecords[symbol];
-              if (list != null && index < list.length) {
-                list.removeAt(index);
-              }
-            });
-            _markDirty();
-          },
-          onEditDividendRecord: (symbol, index, updated) {
-            if (!_canUseStock(stock)) return;
-            setState(() {
-              final list = _dividendRecords[symbol];
-              if (list != null && index < list.length) {
-                list[index] = updated;
-              }
-            });
-            _markDirty();
-          },
-        ),
+            }
+          });
+          _markDirty();
+        },
+        onEditOperationRecord: (symbol, index, updated) {
+          if (!_canUseStock(stock)) return;
+          setState(() {
+            final list = _operationRecords[symbol];
+            if (list != null && index < list.length) {
+              list[index] = updated;
+            }
+            final i = stocks.indexWhere((s) => s.symbol == symbol);
+            if (i != -1) {
+              stocks[i] = StockDataManager.recalculateStock(
+                stocks[i],
+                _operationRecords[symbol],
+              );
+            }
+          });
+          _markDirty();
+        },
+        onDeleteDividendRecord: (symbol, index) {
+          if (!_canUseStock(stock)) return;
+          setState(() {
+            final list = _dividendRecords[symbol];
+            if (list != null && index < list.length) {
+              list.removeAt(index);
+            }
+          });
+          _markDirty();
+        },
+        onEditDividendRecord: (symbol, index, updated) {
+          if (!_canUseStock(stock)) return;
+          setState(() {
+            final list = _dividendRecords[symbol];
+            if (list != null && index < list.length) {
+              list[index] = updated;
+            }
+          });
+          _markDirty();
+        },
       ),
     );
   }
@@ -559,7 +552,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
-    showDialog(
+    showAppBottomSheet<void>(
       context: context,
       builder: (_) => MoreOptionsDialog(
         stock: stock,
@@ -813,7 +806,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Future<void> _showBackupDialog() async {
     if (!await ensurePro(context, reason: ProReason.backup) || !mounted) return;
     _collapseExpandedStock();
-    showDialog(
+    showAppBottomSheet<void>(
       context: context,
       builder: (dialogContext) => BackupDialog(
         onDataChanged: () {

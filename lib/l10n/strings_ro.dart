@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
   "appName": "iAssets",
+  'btnSave': 'Salvați',
   "btnClose": "OK",
   "btnCancel": "Anulează",
   "btnDelete": "Ștergeți",
@@ -390,6 +391,7 @@ const Map<String, String> stringsRo = {
   "daysRemaining": "{days} zile rămase",
   "expired": "A expirat",
   "durationMonths": "{m} luni",
+  'assetListTitle': 'Activele mele',
   "assetCountLabel": "activele {count}",
   "assetSubtitleRefresh": "Actualizat: {time}",
   "depositWealthLabel": "Alte Active",

@@ -6,7 +6,6 @@ import '../common/sensitive_text.dart';
 import 'asset_style.dart';
 
 class AssetCardFrame extends StatelessWidget {
-  final IconData icon;
   final String name;
   final String colorSeed;
   final String currency;
@@ -24,7 +23,6 @@ class AssetCardFrame extends StatelessWidget {
 
   const AssetCardFrame({
     super.key,
-    required this.icon,
     required this.name,
     required this.colorSeed,
     required this.currency,
@@ -84,16 +82,6 @@ class AssetCardFrame extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Container(
-                                width: 30,
-                                height: 30,
-                                decoration: BoxDecoration(
-                                  color: color.withValues(alpha: .15),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Icon(icon, size: 17, color: color),
-                              ),
-                              const SizedBox(width: 9),
                               Expanded(
                                 child: Text(
                                   name,

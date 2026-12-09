@@ -2,6 +2,7 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
   "appName": "iAssets",
+  'btnSave': 'Tallenna',
   "btnClose": "OK",
   "btnCancel": "Peruuta",
   "btnDelete": "Poista",
@@ -389,6 +390,7 @@ const Map<String, String> stringsFi = {
   "daysRemaining": "{days} päivää jäljellä",
   "expired": "Vanhentunut",
   "durationMonths": "{m} kuukautta",
+  'assetListTitle': 'Omat varat',
   "assetCountLabel": "{count} omaisuutta",
   "assetSubtitleRefresh": "Päivitetty: {time}",
   "depositWealthLabel": "Muut varat",
