@@ -16,14 +16,15 @@
 
 | 功能 | 检查场景 | 测试入口示例 |
 | --- | --- | --- |
+| 自定义股票文件选图 | 文件入口与相册分离、图片类型筛选、取消后重选 | `test/custom_stock_file_picker_test.dart`；另做系统文件权限与跨设备文件来源实测 |
 | 股票搜索与行情 | 各市场搜索、报价币种/单位、延迟/缺失、数据源隔离、失败重试 | `test/global_stock_widgets_test.dart`、`test/services/global_stock_search_test.dart`、`test/services/lse_currency_quote_test.dart`、`test/services/quote_source_isolation_test.dart` |
 | 交易与收益 | 买卖、部分卖出、平仓、费用、股息税率、历史记录和收益曲线 | `test/utils/stock_calculator_test.dart`、`test/services/stock_data_manager_test.dart`、`test/stock_close_widget_test.dart`、`test/trade_entry_sheet_test.dart`（参考价精度与币种换算、异步输入保护、独立派息股数、超量卖出、平仓取消、手续费及 33 语言窄屏/大字）、`test/profit_chart_test.dart` |
 | 资产分类与记录 | 内置/地区/自定义分类、增删改、排序、移动和金额汇总 | `test/asset_categories_test.dart`、`test/asset_category_sheet_test.dart`、`test/utils/asset_calculator_test.dart`、`test/utils/asset_reorder_test.dart`、`test/asset_reorder_widget_test.dart`、`test/asset_move_test.dart`（同模板拖动/修改分类、选择取消、iPad 列表宽度、样式切换、错误提示与空菜单） |
-| 资产操作记录 | 旧资产基线、原子保存失败、快照及分类名称、编辑/移动/删除/转存、备注、筛选、损坏数据保护、备份恢复不重复事件 | `test/services/asset_activity_test.dart`、`test/asset_activity_page_test.dart`；另做旧版真机升级与 iCloud 多设备验收 |
+| 资产操作记录 | 旧资产基线、原子保存失败、快照及分类名称、编辑/移动/删除/转存、备注、筛选、损坏数据保护、备份恢复不重复事件 | `test/services/asset_activity_test.dart`、`test/asset_activity_page_test.dart`（无历史/已删除/重命名资产筛选及失效选择复位）；另做旧版真机升级与 iCloud 多设备验收 |
 | 定期自动转存 | 默认关闭与序列化、到期/闰月、跨多期补算、并发读取幂等、金额溢出/保存失败恢复、删除失败后重试、开关持久化、33 语言窄屏/大字体布局、到期日期标记 | `test/time_deposit_auto_renew_test.dart`；另做真机跨日、重启、iCloud 多设备和银行金额核对 |
 | 定期本息转存 | 33 语言预填、实际银行金额/新利率、到期限制、取消、免费超额记录更新、保存失败重试、单笔落盘与金额汇总 | `test/time_deposit_rollover_test.dart`；另做真机到期转存验收 |
 | 数字币 | 普通/带单账户、只读权限、现货/合约、估值不完整、断网和缓存保留 | `test/crypto/exchange_client_test.dart`、`test/crypto/crypto_store_test.dart`、`test/crypto/crypto_widgets_test.dart` |
-| 汇率与数字输入 | 币种换算、旧单位兼容、本地小数/数字、非法输入和回填后保存 | `test/utils/currency_profit_test.dart`、`test/native_currency_widgets_test.dart`、`test/localized_number_input_test.dart`、`test/localized_financial_forms_test.dart` |
+| 汇率与数字输入 | 币种换算、旧单位兼容、本地小数/数字、非法输入和回填后保存 | `test/utils/currency_profit_test.dart`、`test/currency_popup_layout_test.dart`（首页与表单的汇率副标题、回调和滚动）、`test/native_currency_widgets_test.dart`、`test/localized_number_input_test.dart`、`test/localized_financial_forms_test.dart` |
 | 存储、同步与备份 | 旧数据读取、往返序列化、导入导出、冲突、损坏备份、恢复失败 | `test/services/serde_test.dart`、`test/services/backup_service_test.dart`；另做 iCloud 多设备实测 |
 | Pro 与购买 | 免费额度、老用户、订阅/买断、取消/待批准、恢复、到期/退款、跨设备 | `test/services/pro_service_test.dart`、`test/services/pro_purchase_test.dart`、`test/pro_limits_widget_test.dart`、`ios/RunnerTests/`；另做 StoreKit/沙盒及生产凭据验证 |
 | 隐私与应用锁 | 隐藏金额、Face ID/Touch ID、后台预览、共享快照脱敏和恢复 | `test/privacy_widget_test.dart`、`test/widget_snapshot_service_test.dart`、`ios/RunnerTests/RunnerTests.swift`；另做真机验证 |
@@ -31,7 +32,7 @@
 | 多语言与旧记录 | 全量键/参数、语言切换、系统语言、金融术语和旧记录标题 | `test/l10n_catalog_test.dart`、`test/l10n_locale_test.dart`、`test/trade_action_localization_test.dart` |
 | 编辑前后对照 | 只显示变化项、改回原值隐藏、无效输入、零余额、派息独立股数、定存与理财总值、保存后保留历史字段 | `test/change_preview_test.dart`、`test/records_sheet_test.dart`（空记录紧凑高度、黑白主题及 33 语言窄屏大字体） |
 | 确认弹窗 | 黑白主题及纯黑页面的浮层分层与边界、大字体、键盘、长文案滚动、取消不保存、确认仅执行一次、危险按钮字色对比度 | `test/confirmation_dialog_test.dart`、`test/stock_close_widget_test.dart`、`test/pro_purchase_page_test.dart` |
-| 布局与交互 | iPhone 窄屏、iPad 横竖屏/分屏、键盘、深浅主题、长文案和 RTL | `test/floating_bottom_bar_test.dart`（底部导航及添加按钮的字号、尺寸、点击和主题）、`test/ui_consistency_test.dart`、`test/app_divider_test.dart`、`test/overlay_surface_test.dart`、`test/bottom_sheet_layout_test.dart`、`test/settings_l10n_layout_test.dart`、`test/asset_card_layout_test.dart`；另做设备实测 |
+| 布局与交互 | iPhone 窄屏、iPad 横竖屏/分屏、键盘、深浅主题、长文案和 RTL | `test/floating_bottom_bar_test.dart`（底部导航及添加按钮的字号、尺寸、点击和主题）、`test/home_actions_header_test.dart`（三页标题、更多菜单宽度和隐私回调）、`test/empty_state_layout_test.dart`、`test/home_empty_pages_test.dart`（空状态居中及大字体）、`test/popup_option_spacing_test.dart`、`test/ui_consistency_test.dart`、`test/app_divider_test.dart`、`test/overlay_surface_test.dart`、`test/bottom_sheet_layout_test.dart`、`test/settings_l10n_layout_test.dart`、`test/asset_card_layout_test.dart`；另做设备实测 |
 | 设置与外部入口 | 设置持久化、主题/排序、反馈、GitHub 链接和帮助内容 | `test/services/settings_service_test.dart`、`test/services/settings_locale_test.dart`、`test/help_dialog_style_test.dart`、`test/option_components_test.dart`（选项行高度、主次按钮尺寸、选中图标颜色及大字体换行）；另做链接和操作实测 |
 
 ## 设备与语言矩阵
