@@ -189,6 +189,8 @@ class CryptoPageState extends State<CryptoPage>
                             : total,
                       ),
                       style: TextStyles.amountLarge,
+                      fitWidth:
+                          snapshots.isNotEmpty && !widget.store.incomplete,
                     ),
                     const SizedBox(height: 8),
                     Row(

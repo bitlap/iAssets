@@ -86,6 +86,7 @@ class AssetHeader extends StatelessWidget {
                 ? '${CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatCompact(totalAssets)}'
                 : L10n.t('exchangeRateCannotValue'),
             style: TextStyles.amountLarge,
+            fitWidth: totalAssets.isFinite,
           ),
           const SizedBox(height: 8),
           Row(

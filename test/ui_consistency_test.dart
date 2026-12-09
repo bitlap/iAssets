@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/services/privacy_service.dart';
+import 'package:assets/widgets/common/sensitive_text.dart';
+import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/services/crypto/crypto_store.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/common/action_sheet.dart';
@@ -16,6 +19,7 @@ import 'package:assets/widgets/dividend/dividend_filter_row.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
@@ -197,6 +201,56 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('汇总金额在大字体和窄宽度下保持完整单行并遵守隐私隐藏', (tester) async {
+    final privacy = PrivacyService.instance.hideAmounts;
+    final previous = privacy.value;
+    privacy.value = false;
+    addTearDown(() => privacy.value = previous);
+    for (final scale in [1.0, 2.0, 3.0]) {
+      for (final width in [120.0, 280.0, 760.0]) {
+        const value = r'$225000000000.00';
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+              child: Scaffold(
+                body: Center(
+                  child: SizedBox(
+                    width: width,
+                    child: SensitiveText(
+                      value,
+                      fitWidth: true,
+                      style: TextStyles.amountLarge,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.text(value),
+        );
+        final boxes = paragraph.getBoxesForSelection(
+          const TextSelection(baseOffset: 0, extentOffset: value.length),
+        );
+        expect(boxes.map((b) => b.top.round()).toSet().length, 1);
+        expect(
+          tester.getSize(find.byType(SensitiveText)).width,
+          lessThanOrEqualTo(width),
+        );
+        privacy.value = true;
+        await tester.pump();
+        expect(find.text(value), findsNothing);
+        expect(find.text('••••'), findsOneWidget);
+        privacy.value = false;
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+      }
     }
   });
 
