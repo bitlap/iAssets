@@ -17,7 +17,7 @@
 | 功能 | 检查场景 | 测试入口示例 |
 | --- | --- | --- |
 | 股票搜索与行情 | 各市场搜索、报价币种/单位、延迟/缺失、数据源隔离、失败重试 | `test/global_stock_widgets_test.dart`、`test/services/global_stock_search_test.dart`、`test/services/lse_currency_quote_test.dart`、`test/services/quote_source_isolation_test.dart` |
-| 交易与收益 | 买卖、部分卖出、平仓、费用、股息税率、历史记录和收益曲线 | `test/utils/stock_calculator_test.dart`、`test/services/stock_data_manager_test.dart`、`test/stock_close_widget_test.dart`、`test/trade_entry_sheet_test.dart`（独立派息股数、超量卖出、平仓取消、手续费及 33 语言窄屏/大字）、`test/profit_chart_test.dart` |
+| 交易与收益 | 买卖、部分卖出、平仓、费用、股息税率、历史记录和收益曲线 | `test/utils/stock_calculator_test.dart`、`test/services/stock_data_manager_test.dart`、`test/stock_close_widget_test.dart`、`test/trade_entry_sheet_test.dart`（参考价精度与币种换算、异步输入保护、独立派息股数、超量卖出、平仓取消、手续费及 33 语言窄屏/大字）、`test/profit_chart_test.dart` |
 | 资产分类与记录 | 内置/地区/自定义分类、增删改、排序、移动和金额汇总 | `test/asset_categories_test.dart`、`test/asset_category_sheet_test.dart`、`test/utils/asset_calculator_test.dart`、`test/utils/asset_reorder_test.dart`、`test/asset_reorder_widget_test.dart`、`test/asset_move_test.dart`（同模板拖动/修改分类、选择取消、iPad 列表宽度、样式切换、错误提示与空菜单） |
 | 资产操作记录 | 旧资产基线、原子保存失败、快照及分类名称、编辑/移动/删除/转存、备注、筛选、损坏数据保护、备份恢复不重复事件 | `test/services/asset_activity_test.dart`、`test/asset_activity_page_test.dart`；另做旧版真机升级与 iCloud 多设备验收 |
 | 定期自动转存 | 默认关闭与序列化、到期/闰月、跨多期补算、并发读取幂等、金额溢出/保存失败恢复、删除失败后重试、开关持久化、33 语言窄屏/大字体布局、到期日期标记 | `test/time_deposit_auto_renew_test.dart`；另做真机跨日、重启、iCloud 多设备和银行金额核对 |
@@ -29,7 +29,7 @@
 | 隐私与应用锁 | 隐藏金额、Face ID/Touch ID、后台预览、共享快照脱敏和恢复 | `test/privacy_widget_test.dart`、`test/widget_snapshot_service_test.dart`、`ios/RunnerTests/RunnerTests.swift`；另做真机验证 |
 | 桌面与锁屏组件 | 四种尺寸、语言、日期/金额、空数据、过期/不完整、隐藏金额、点击跳转 | `test/widget_snapshot_service_test.dart`、`scripts/test_native_l10n.py`；另做 WidgetKit 实测 |
 | 多语言与旧记录 | 全量键/参数、语言切换、系统语言、金融术语和旧记录标题 | `test/l10n_catalog_test.dart`、`test/l10n_locale_test.dart`、`test/trade_action_localization_test.dart` |
-| 编辑前后对照 | 只显示变化项、改回原值隐藏、无效输入、零余额、派息独立股数、定存与理财总值、保存后保留历史字段 | `test/change_preview_test.dart`、`test/records_sheet_test.dart` |
+| 编辑前后对照 | 只显示变化项、改回原值隐藏、无效输入、零余额、派息独立股数、定存与理财总值、保存后保留历史字段 | `test/change_preview_test.dart`、`test/records_sheet_test.dart`（空记录紧凑高度、黑白主题及 33 语言窄屏大字体） |
 | 确认弹窗 | 黑白主题及纯黑页面的浮层分层与边界、大字体、键盘、长文案滚动、取消不保存、确认仅执行一次、危险按钮字色对比度 | `test/confirmation_dialog_test.dart`、`test/stock_close_widget_test.dart`、`test/pro_purchase_page_test.dart` |
 | 布局与交互 | iPhone 窄屏、iPad 横竖屏/分屏、键盘、深浅主题、长文案和 RTL | `test/overlay_surface_test.dart`、`test/bottom_sheet_layout_test.dart`、`test/settings_l10n_layout_test.dart`、`test/asset_card_layout_test.dart`；另做设备实测 |
 | 设置与外部入口 | 设置持久化、主题/排序、反馈、GitHub 链接和帮助内容 | `test/services/settings_service_test.dart`、`test/services/settings_locale_test.dart`、`test/help_dialog_style_test.dart`；另做链接和操作实测 |

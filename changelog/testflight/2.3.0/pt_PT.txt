@@ -1,5 +1,5 @@
-• As categorias de ativos têm cabeçalhos simples com ícone, nome e quantidade entre parênteses à esquerda e total à direita. Menos espaço acima da primeira categoria; prima sem soltar para reordenar. Adicionados separadores entre categorias nas listas de ativos e modelos; os títulos do histórico de ativos usam o mesmo tamanho e peso de letra dos registos de ações.
-• Edição de operações e dividendos uniformizada com logótipos das ações e cartões da mesma altura, mantendo a quebra de linha em ecrãs pequenos e com letras maiores.
+• A cotação de referência mostra quatro casas decimais e corresponde ao valor preenchido e à moeda escolhida. Menos espaço vazio nas listas de operações e dividendos.
+• A mudança de categoria tem separadores, os menus de mudar o nome/apagar são mais compactos e os filtros usam texto branco sobre azul nos dois temas.
 
 O histórico começa com esta atualização, sem reconstituir o passado. Registe as vendas separadamente como numerário. A revisão por falantes nativos, a sincronização real do iCloud entre dispositivos e os percursos em aparelhos físicos não foram verificados. O ambiente de testes do TestFlight não verifica a elegibilidade de utilizadores antigos em produção.
 

@@ -310,16 +310,18 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final category in destinations)
+            for (var i = 0; i < destinations.length; i++) ...[
+              if (i > 0) Divider(height: 1, color: AppColors.overlayBorder),
               ListTile(
-                key: ValueKey('move_category_${category.id}'),
+                key: ValueKey('move_category_${destinations[i].id}'),
                 leading: Icon(
-                  assetCategoryIcon(category),
-                  color: assetCategoryColor(category),
+                  assetCategoryIcon(destinations[i]),
+                  color: assetCategoryColor(destinations[i]),
                 ),
-                title: Text(AssetConfig.labelForCategory(category)),
-                onTap: () => Navigator.pop(sheetContext, category),
+                title: Text(AssetConfig.labelForCategory(destinations[i])),
+                onTap: () => Navigator.pop(sheetContext, destinations[i]),
               ),
+            ],
           ],
         ),
       ),

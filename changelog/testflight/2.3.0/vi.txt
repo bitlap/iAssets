@@ -1,5 +1,5 @@
-• Tiêu đề danh mục tài sản hiển thị biểu tượng, tên và số lượng trong ngoặc bên trái, tổng tiền bên phải. Giảm khoảng trống trên danh mục đầu tiên; vẫn có thể nhấn giữ để sắp xếp. Thêm đường phân cách giữa các danh mục trong danh sách thêm tài sản và mẫu; đồng bộ cỡ chữ và độ đậm của tiêu đề lịch sử tài sản với bản ghi cổ phiếu.
-• Thống nhất bố cục sửa giao dịch và cổ tức, hiển thị logo cổ phiếu và thẻ bản ghi có cùng chiều cao, vẫn giữ xuống dòng trên màn hình nhỏ và khi phóng to chữ.
+• Giá tham chiếu hiển thị bốn chữ số thập phân, khớp với giá được điền và loại tiền đã chọn. Giảm khoảng trống trong danh sách giao dịch và cổ tức rỗng.
+• Thêm đường phân cách khi đổi danh mục, thu gọn menu đổi tên/xóa và dùng chữ trắng nền xanh cho bộ lọc lịch sử ở cả hai giao diện.
 
 Lịch sử bắt đầu từ bản cập nhật này, không dựng lại quá khứ. Ghi riêng tiền bán vào tiền mặt. Chưa kiểm chứng việc hiệu đính bản ngữ, đồng bộ iCloud thực giữa thiết bị và quy trình trên máy thật. Môi trường thử nghiệm TestFlight không xác minh quyền của người dùng cũ trong môi trường chính thức.
 

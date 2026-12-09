@@ -1,5 +1,5 @@
-• Vermogenscategorieën hebben compacte koppen met links het pictogram, de naam en het aantal tussen haakjes, en rechts het totaal. Minder ruimte boven de eerste categorie; lang indrukken om te sorteren blijft mogelijk. Scheidingslijnen onderscheiden categorieën in de lijsten voor activa en sjablonen. Titels van de vermogenshistorie hebben dezelfde lettergrootte en dikte als aandelenrecords.
-• Handels- en dividendrecords krijgen dezelfde bewerkingsindeling met aandelenlogo’s en even hoge kaarten, met behoud van tekstomloop op kleine schermen en bij grotere letters.
+• De referentiekoers toont vier decimalen en komt overeen met de ingevulde waarde en gekozen valuta. Minder witruimte in lege transactie- en dividendlijsten.
+• Scheidingslijnen bij categoriewijzigingen, compactere menu’s voor hernoemen/verwijderen en activiteitsfilters met witte tekst op blauw in beide thema’s.
 
 De historie begint bij deze update, zonder eerdere activiteiten te reconstrueren. Leg verkopen apart vast als liquide middelen. Controle door moedertaalsprekers, echte iCloud-synchronisatie tussen apparaten en stappen op fysieke apparaten zijn niet geverifieerd. De TestFlight-sandbox verifieert geen rechten van bestaande gebruikers in productie.
 

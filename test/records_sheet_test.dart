@@ -155,6 +155,98 @@ void main() {
       }
     });
   }
+  for (final brightness in Brightness.values) {
+    testWidgets('空股息弹窗低于单条交易记录，两个空标签保持紧凑：$brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+      AppColors.applyBrightness(brightness);
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+        L10n.applyLanguage('zh');
+        AppColors.applyBrightness(previous);
+      });
+      Future<void> open(List<OperationRecord> operations) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey(L10n.currentLang),
+            theme: AppTheme.data(brightness),
+            locale: L10n.currentLocale,
+            supportedLocales: L10n.supportedLocales,
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => showAppBottomSheet<void>(
+                    context: context,
+                    builder: (_) => RecordsDialog(
+                      stock: stock(),
+                      operationRecords: operations,
+                    ),
+                  ),
+                  child: const Text('Open'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+      }
+
+      await open([trade()]);
+      final withRecord = tester.getSize(find.byType(BottomSheet)).height;
+      await tester.tap(find.text(StockConfig.recordsDivTab));
+      await tester.pumpAndSettle();
+      final emptyDividend = tester.getSize(find.byType(BottomSheet)).height;
+      expect(emptyDividend, lessThan(withRecord));
+      expect(
+        tester.getSize(find.byType(DividendRecordsTab)).height,
+        lessThan(100),
+      );
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      await open([]);
+      final emptyOperation = tester.getSize(find.byType(BottomSheet)).height;
+      expect(
+        tester.getSize(find.byType(OperationRecordsTab)).height,
+        lessThan(100),
+      );
+      expect(emptyOperation, lessThan(withRecord));
+      await tester.tap(find.text(StockConfig.recordsDivTab));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(find.byType(BottomSheet)).height,
+        closeTo(emptyDividend, .01),
+      );
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      tester.view.physicalSize = const Size(320, 568);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      for (final language in L10n.languages.keys) {
+        L10n.applyLanguage(language);
+        await open([]);
+        expect(find.text(StockConfig.recordsEmptyOpHint), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: language);
+        await tester.tap(find.text(StockConfig.recordsDivTab));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text(StockConfig.recordsEmptyDivHint));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: language);
+        await tester.tap(find.byIcon(Icons.close));
+        await tester.pumpAndSettle();
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final action in [TradeAction.open, TradeAction.close]) {
     testWidgets('编辑 ${action.name} 实时显示前后对照，按内容展开并保留原记录字段', (tester) async {
       L10n.applyLanguage('zh');

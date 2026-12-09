@@ -211,17 +211,23 @@ class _CategorySheetState extends State<_CategorySheet> {
       trailing: PopupMenuButton<String>(
         tooltip: AssetConfig.categoryManage,
         color: AppColors.surfaceMenu,
-        icon: Icon(Icons.more_horiz, color: AppColors.textSecondary),
+        icon: Icon(Icons.more_horiz, size: 18, color: AppColors.textSecondary),
+        iconSize: 18,
+        padding: EdgeInsets.zero,
+        menuPadding: const EdgeInsets.symmetric(vertical: 4),
+        constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
         onSelected: (action) =>
             action == 'rename' ? _rename(category) : _delete(category),
         itemBuilder: (_) => [
           PopupMenuItem(
             value: 'rename',
+            height: 36,
             child: Text(AssetConfig.categoryRename),
           ),
           if (!category.isBuiltIn)
             PopupMenuItem(
               value: 'delete',
+              height: 36,
               child: Text(AssetConfig.categoryDelete),
             ),
         ],

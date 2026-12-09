@@ -1,5 +1,5 @@
-• Kategori aset memakai judul ringkas: ikon, nama dan jumlah dalam tanda kurung di kiri, total di kanan. Jarak di atas kategori pertama diperkecil; tekan lama untuk mengurutkan tetap tersedia. Pemisah ditambahkan antarkategori pada daftar aset dan templat. Ukuran dan ketebalan judul aktivitas aset disamakan dengan catatan saham.
-• Menyamakan tata letak pengeditan transaksi dan dividen dengan logo saham serta kartu yang sama tinggi, sambil mempertahankan pembungkusan teks pada layar kecil dan font besar.
+• Harga acuan menampilkan empat angka desimal dan sesuai dengan nilai yang diisikan serta mata uang pilihan. Mengurangi ruang kosong pada daftar transaksi dan dividen.
+• Pemisah ditambahkan saat mengganti kategori, menu ubah nama/hapus lebih ringkas, dan filter aktivitas memakai teks putih pada biru di kedua tema.
 
 Riwayat dimulai sejak pembaruan ini tanpa menyusun ulang masa lalu. Catat hasil penjualan sebagai kas secara terpisah. Tinjauan penutur asli, sinkronisasi iCloud nyata antarperangkat dan alur pada perangkat fisik belum diverifikasi. Sandbox TestFlight tidak dapat memverifikasi kelayakan pengguna lama di produksi.
 
