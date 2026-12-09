@@ -1,5 +1,5 @@
-• Las categorías de activos muestran icono, nombre y cantidad entre paréntesis a la izquierda, y total a la derecha. Se reduce el espacio sobre la primera categoría y se mantiene la ordenación con pulsación prolongada. Se añaden separadores entre categorías en las listas de activos y plantillas, y se igualan el tamaño y el grosor de los títulos de actividad de activos con los de registros bursátiles.
-• Se unifica la edición de operaciones y dividendos con logotipos de las acciones y tarjetas de igual altura, manteniendo el ajuste de texto en pantallas pequeñas y con fuentes grandes.
+• El precio de referencia muestra cuatro decimales y coincide con el valor introducido y la moneda elegida. Menos espacio vacío en las listas de operaciones y dividendos.
+• El cambio de categoría incluye separadores, los menús de renombrar/eliminar son más compactos y los filtros usan texto blanco sobre azul en ambos temas.
 
 El historial comienza con esta actualización, sin reconstruir el pasado. Registra las ventas por separado como efectivo. No se han verificado la revisión nativa, la sincronización iCloud real entre dispositivos ni los flujos en dispositivos físicos. El entorno de pruebas de TestFlight no verifica la elegibilidad de usuarios antiguos en producción.
 

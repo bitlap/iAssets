@@ -9,7 +9,7 @@ import '../../config/app_config.dart';
 import '../common/app_colors.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
-import '../common/empty_state_widget.dart';
+import 'record_empty_state.dart';
 import '../common/confirm_delete_dialog.dart';
 
 /// 派息记录标签页
@@ -56,12 +56,10 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
   @override
   Widget build(BuildContext context) {
     if (allRecords.isEmpty) {
-      return SingleChildScrollView(
-        child: EmptyStateWidget(
-          icon: Icons.attach_money,
-          title: StockConfig.recordsEmptyDiv,
-          subtitle: StockConfig.recordsEmptyDivHint,
-        ),
+      return RecordEmptyState(
+        icon: Icons.attach_money,
+        title: StockConfig.recordsEmptyDiv,
+        subtitle: StockConfig.recordsEmptyDivHint,
       );
     }
 

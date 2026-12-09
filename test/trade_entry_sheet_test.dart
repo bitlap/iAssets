@@ -1,4 +1,7 @@
+import 'dart:async';
 import 'dart:io';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
@@ -15,6 +18,135 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage('zh'));
+  Finder getReferenceButton() =>
+      find.byKey(const ValueKey('trade-reference-price'));
+  String enteredPrice(WidgetTester tester) =>
+      tester.widget<TextField>(find.byType(TextField).first).controller!.text;
+  Future<void> showTrade(
+    WidgetTester tester,
+    StockModel holding, {
+    bool selectCurrency = false,
+  }) async {
+    await tester.pumpWidget(
+      host(
+        TradeEntrySheet(
+          stock: holding,
+          mode: TradeEntryMode.open,
+          canSelectCurrency: selectCurrency,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('参考价保留四位精度，刷新后按钮与填入值同步', (tester) async {
+    await http.runWithClient(
+      () async {
+        await showTrade(
+          tester,
+          stock(symbol: 'REFERENCE_FRESH', price: 1.2345),
+        );
+        expect(find.text('填入参考价: \$1.2345'), findsOneWidget);
+        await tester.enterText(find.byType(TextField).first, '9');
+        await tester.tap(getReferenceButton());
+        await tester.pumpAndSettle();
+        expect(enteredPrice(tester), '1.2367');
+        expect(find.text('填入参考价: \$1.2367'), findsOneWidget);
+        expect(find.text('填入参考价: \$1.2345'), findsNothing);
+      },
+      () => MockClient(
+        (_) async => http.Response('v="0~TEST~TEST~1.2367~0";', 200),
+      ),
+    );
+  });
+
+  testWidgets('在线参考价按持仓币种换算，按钮与输入一致', (tester) async {
+    await http.runWithClient(
+      () async {
+        await showTrade(
+          tester,
+          stock(symbol: 'REFERENCE_FX', currency: 'CNY', price: 7),
+        );
+        await tester.tap(getReferenceButton());
+        await tester.pumpAndSettle();
+        expect(enteredPrice(tester), '8.6394');
+        expect(find.text('填入参考价: ¥8.6394'), findsOneWidget);
+      },
+      () => MockClient(
+        (_) async => http.Response('v="0~TEST~TEST~1.2342~0";', 200),
+      ),
+    );
+  });
+
+  testWidgets('自定义股票切换币种后参考价按汇率换算', (tester) async {
+    await showTrade(
+      tester,
+      stock(custom: true, price: 1.2345),
+      selectCurrency: true,
+    );
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('CNY').last);
+    await tester.pumpAndSettle();
+    expect(find.text('填入参考价: ¥8.6415'), findsOneWidget);
+    await tester.tap(getReferenceButton());
+    await tester.pumpAndSettle();
+    expect(enteredPrice(tester), '8.6415');
+  });
+
+  testWidgets('缺少汇率时保留输入并显示参考价原币种', (tester) async {
+    await http.runWithClient(() async {
+      await showTrade(
+        tester,
+        stock(custom: true, price: 1.2345),
+        selectCurrency: true,
+      );
+      await tester.enterText(find.byType(TextField).first, '9.8765');
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('CHF'),
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.text('CHF').last);
+      await tester.pumpAndSettle();
+      expect(find.text('填入参考价: \$1.2345'), findsOneWidget);
+      await tester.tap(getReferenceButton());
+      await tester.pumpAndSettle();
+      expect(enteredPrice(tester), '9.8765');
+      expect(find.text('填入参考价: \$1.2345'), findsOneWidget);
+    }, () => MockClient((_) async => http.Response('{}', 400)));
+  });
+
+  for (final changeCurrency in [false, true]) {
+    testWidgets('等待参考价时${changeCurrency ? '切换币种' : '修改价格'}不会被旧请求覆盖', (
+      tester,
+    ) async {
+      final response = Completer<http.Response>();
+      await http.runWithClient(() async {
+        await showTrade(
+          tester,
+          stock(symbol: 'REFERENCE_PENDING_$changeCurrency'),
+          selectCurrency: true,
+        );
+        await tester.tap(getReferenceButton());
+        await tester.pump();
+        if (changeCurrency) {
+          await tester.tap(find.byType(DropdownButtonFormField<String>));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('CNY').last);
+          await tester.pumpAndSettle();
+        } else {
+          await tester.enterText(find.byType(TextField).first, '9.8765');
+        }
+        response.complete(http.Response('v="0~TEST~TEST~1.2345~0";', 200));
+        await tester.pumpAndSettle();
+        expect(enteredPrice(tester), changeCurrency ? '12.0000' : '9.8765');
+      }, () => MockClient((_) => response.future));
+    });
+  }
+
   testWidgets(
     'filled actions keep readable white text and uniform field spacing in both themes',
     (tester) async {

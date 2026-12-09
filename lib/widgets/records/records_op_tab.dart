@@ -12,7 +12,7 @@ import '../../l10n/l10n.dart';
 import '../common/app_colors.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
-import '../common/empty_state_widget.dart';
+import 'record_empty_state.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/action_sheet.dart';
 import '../common/form_sheet.dart';
@@ -59,12 +59,10 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
   @override
   Widget build(BuildContext context) {
     if (allRecords.isEmpty) {
-      return SingleChildScrollView(
-        child: EmptyStateWidget(
-          icon: Icons.list_alt,
-          title: StockConfig.recordsEmptyOp,
-          subtitle: StockConfig.recordsEmptyOpHint,
-        ),
+      return RecordEmptyState(
+        icon: Icons.list_alt,
+        title: StockConfig.recordsEmptyOp,
+        subtitle: StockConfig.recordsEmptyOpHint,
       );
     }
 

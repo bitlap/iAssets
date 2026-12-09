@@ -179,6 +179,19 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                         ),
                       ),
                       selected: _action == action,
+                      selectedColor: AppColors.primaryButton,
+                      surfaceTintColor: Colors.transparent,
+                      checkmarkColor: AppColors.onAccent,
+                      labelStyle: TextStyle(
+                        color: _action == action
+                            ? AppColors.onAccent
+                            : AppColors.textPrimary,
+                      ),
+                      side: BorderSide(
+                        color: _action == action
+                            ? AppColors.primaryButton
+                            : AppColors.controlBorder,
+                      ),
                       onSelected: (_) => setState(() => _action = action),
                     ),
                 ],

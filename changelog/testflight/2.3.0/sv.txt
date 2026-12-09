@@ -1,5 +1,5 @@
-• Tillgångskategorier har kompakta rubriker med ikon, namn och antal inom parentes till vänster och summa till höger. Mindre utrymme ovanför den första kategorin; håll in för att ändra ordning som tidigare. Avdelare har lagts till mellan kategorier i listorna för tillgångar och mallar. Titlar i tillgångshistoriken har samma teckenstorlek och tyngd som aktieposter.
-• Enhetlig redigering av affärs- och utdelningsposter med aktielogotyper och lika höga kort. Radbrytning på små skärmar och med större text behålls.
+• Referenskursen visar fyra decimaler och stämmer med det ifyllda värdet och vald valuta. Mindre tomrum i tomma transaktions- och utdelningslistor.
+• Avdelare vid kategoribyte, kompaktare menyer för namnbyte/radering och aktivitetsfilter med vit text på blått i båda temana.
 
 Historiken börjar med denna uppdatering utan att återskapa tidigare aktivitet. Registrera försäljningar separat som kontanter. Modersmålsgranskning, verklig iCloud-synkronisering mellan enheter och flöden på fysiska enheter är inte verifierade. TestFlight-sandlådan kan inte verifiera äldre användares behörighet i produktion.
 

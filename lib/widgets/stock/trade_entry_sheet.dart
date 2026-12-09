@@ -46,7 +46,9 @@ class TradeEntrySheet extends StatefulWidget {
 
 class _TradeEntrySheetState extends State<TradeEntrySheet> {
   late final TextEditingController _price, _shares, _fee;
-  late String _currency;
+  late String _currency, _referenceCurrency;
+  late double _referencePrice;
+  int _priceRevision = 0, _referenceRequest = 0;
   late DateTime _date;
   double _tax = .1;
   String _feeType = SettingsService.feeTypeFixed;
@@ -79,6 +81,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     super.initState();
     final record = widget.dividend;
     _currency = record?.currency ?? widget.stock.currency;
+    _referencePrice = widget.stock.currentPrice;
+    _referenceCurrency = widget.stock.currency;
     _date = record?.date ?? DateTime.now();
     _tax = record?.taxRate ?? .1;
     _price = TextEditingController(
@@ -96,7 +100,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
           : '',
     );
     _fee = TextEditingController();
-    _price.addListener(_changed);
+    _price.addListener(_priceChanged);
     _shares.addListener(_changed);
     _fee.addListener(_feeChanged);
     if (!_dividend) _loadFee();
@@ -119,6 +123,11 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     _changingFee = true;
     _fee.text = CurrencyUtil.formatInput(amount);
     _changingFee = false;
+  }
+
+  void _priceChanged() {
+    _priceRevision++;
+    _changed();
   }
 
   void _changed() {
@@ -150,34 +159,58 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     return null;
   }
 
-  Future<void> _useReference() async {
-    final entered = _price.text;
-    if (widget.stock.secid.isEmpty || widget.stock.isCustom) {
-      if (widget.stock.currentPrice > 0) {
-        _price.text = CurrencyUtil.formatInput(widget.stock.currentPrice);
-      }
-      return;
-    }
-    final request = StockSearchResult(
-      code: widget.stock.symbol,
-      name: widget.stock.companyName,
-      market: widget.stock.marketType,
-      secid: widget.stock.secid,
+  String get _referenceLabel {
+    final rate = ExchangeRateService().cachedConversionRate(
+      _referenceCurrency,
+      _currency,
     );
+    // 缺少汇率时显示原报价币种，不能只替换货币符号。
+    final currency = rate == null ? _referenceCurrency : _currency;
+    final price = rate == null ? _referencePrice : _referencePrice * rate;
+    return '${L10n.t('entryReferencePrice')}: ${CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatRate(price)}';
+  }
+
+  Future<void> _useReference() async {
+    final revision = _priceRevision;
+    final requestId = ++_referenceRequest;
+    final currency = _currency;
+    bool canApply() =>
+        mounted &&
+        requestId == _referenceRequest &&
+        revision == _priceRevision &&
+        currency == _currency;
+    var price = _referencePrice;
+    var sourceCurrency = _referenceCurrency;
     try {
-      final quotes = await StockQuoteService().getStockQuotesBatch([request]);
-      if (!mounted || _price.text != entered) return;
-      final quote = quotes[widget.stock.secid];
-      if (quote == null || quote.currentPrice <= 0) return;
+      if (widget.stock.secid.isNotEmpty && !widget.stock.isCustom) {
+        final request = StockSearchResult(
+          code: widget.stock.symbol,
+          name: widget.stock.companyName,
+          market: widget.stock.marketType,
+          secid: widget.stock.secid,
+        );
+        final quotes = await StockQuoteService().getStockQuotesBatch([request]);
+        if (!canApply()) return;
+        final quote = quotes[widget.stock.secid];
+        if (quote == null) return;
+        price = quote.currentPrice;
+        sourceCurrency = quote.currency;
+      }
+      if (!price.isFinite || price <= 0) return;
       final rate =
           ExchangeRateService().cachedConversionRate(
-            quote.currency,
-            _currency,
+            sourceCurrency,
+            currency,
           ) ??
-          await ExchangeRateService().conversionRate(quote.currency, _currency);
-      if (mounted && _price.text == entered && rate != null) {
-        _price.text = CurrencyUtil.formatInput(quote.currentPrice * rate);
-      }
+          await ExchangeRateService().conversionRate(sourceCurrency, currency);
+      if (!canApply() || rate == null) return;
+      final converted = price * rate;
+      if (!converted.isFinite || converted <= 0) return;
+      // 按钮与输入框使用同一份行情、币种和精度，避免刷新后显示旧参考价。
+      _referencePrice = converted;
+      _referenceCurrency = currency;
+      _price.text = CurrencyUtil.formatInput(converted);
+      setState(() {});
     } catch (_) {
       // 刷新或汇率换算不可用时，保留用户输入的价格及币种。
     }
@@ -301,7 +334,12 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                 )
                                 .toList(),
                             onChanged: (c) {
-                              if (c != null) setState(() => _currency = c);
+                              if (c != null) {
+                                setState(() {
+                                  _referenceRequest++;
+                                  _currency = c;
+                                });
+                              }
                             },
                           ),
                         ),
@@ -348,10 +386,11 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                         action: _dividend
                             ? null
                             : TextButton(
+                                key: const ValueKey('trade-reference-price'),
                                 onPressed: _useReference,
                                 style: _inlineActionStyle,
                                 child: Text(
-                                  '${L10n.t('entryReferencePrice')}: ${_money(widget.stock.currentPrice)}',
+                                  _referenceLabel,
                                   textAlign: TextAlign.end,
                                   style: TextStyles.body13.copyWith(
                                     color: AppColors.accent,
