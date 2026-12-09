@@ -1,5 +1,5 @@
-• Tillgångsformulär behåller inmatningen när sparandet misslyckas och tillåter nya försök; ogiltig inmatning visas vid redigering av transaktioner.
-• Enhetliga valuta- och löptidsval, inmatningsfokus, tomma lägen och laddning; misslyckad filläsning kan göras om. Förbättrad layout för stor text, skärmstorlekar och liggande läge; iPad-paneler fyller tillgänglig bredd och kryptoåtgärder ligger kvar längst ned.
+• Rubrikerna för Aktier, Krypto och Tillgångar har justerats. Utdelningshistorik, import/export, beloppssekretess och inställningar finns i en ikonmeny vars bredd följer innehållet. Utanför Inställningar använder valutaväljare samma rullgardinsmeny, med växelkursen i mindre text under varje valuta.
+• Aktier, utdelningar, krypto, tillgångar och utdelningsposter har gemensamma centrerade tomlägen med enhetliga ikoner och avstånd, mindre tomrum och stöd för stor text. Filtret för tillgångshistorik omfattar nu befintliga tillgångar utan aktivitet; historiken för borttagna tillgångar är fortfarande tillgänglig. För egna aktier öppnar ”Välj från Filer” nu systemets filväljare i stället för Bilder. Avstånd och avdelare i åtgärdsmenyer är enhetliga; extra tomrum före radering och återställning har tagits bort.
 
 Historiken börjar med denna uppdatering utan att återskapa tidigare aktivitet. Registrera försäljningar separat som kontanter. Modersmålsgranskning, verklig iCloud-synkronisering mellan enheter och flöden på fysiska enheter är inte verifierade. TestFlight-sandlådan kan inte verifiera äldre användares behörighet i produktion.
 

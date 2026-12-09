@@ -1,5 +1,5 @@
-• Eiendelsskjemaer beholder inndata når lagring mislykkes og lar deg prøve igjen; ugyldige inndata vises ved redigering av handler.
-• Ensartet valg av valuta og løpetid, feltfokus, tomme tilstander og lasting; mislykket fillesing kan prøves på nytt. Forbedret oppsett for stor tekst, skjermstørrelser og liggende visning; iPad-paneler fyller tilgjengelig bredde, og kryptoknapper blir nederst.
+• Overskriftene for Aksjer, Krypto og Eiendeler er justert. Utbyttehistorikk, import/eksport, beløpsvern og innstillinger er samlet i en ikonmeny med bredde tilpasset innholdet. Utenfor Innstillinger bruker valutavelgere samme nedtrekksmeny, med valutakursen i mindre tekst under hver valuta.
+• Aksjer, utbytte, krypto, eiendeler og utbytteposter har felles sentrerte tomtilstander med like ikoner og avstander, mindre tomrom og støtte for stor tekst. Filteret for eiendelshistorikk omfatter nå eksisterende eiendeler uten aktivitet; historikken for slettede eiendeler er fortsatt tilgjengelig. For egendefinerte aksjer åpner «Velg fra Filer» nå systemets filvelger i stedet for Bilder. Avstander og skillelinjer i handlingsmenyer er ensartede; ekstra plass før sletting og gjenoppretting er fjernet.
 
 Historikken starter med denne oppdateringen uten å gjenskape tidligere aktivitet. Registrer salg separat som kontanter. Morsmålsgjennomgang, ekte iCloud-synkronisering mellom enheter og flyt på fysiske enheter er ikke verifisert. TestFlight-sandkassen kan ikke verifisere eldre brukeres rettigheter i produksjon.
 

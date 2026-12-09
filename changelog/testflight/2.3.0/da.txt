@@ -1,5 +1,5 @@
-• Aktivformularer bevarer indtastninger ved mislykket lagring og giver mulighed for at prøve igen; ugyldige data vises ved redigering af handler.
-• Ensartet valg af valuta og løbetid, feltfokus, tomme tilstande og indlæsning; mislykket fillæsning kan gentages. Forbedret layout til stor tekst, skærmstørrelser og liggende visning; iPad-paneler fylder den tilgængelige bredde, og kryptoknapper bliver nederst.
+• Overskrifterne for Aktier, Krypto og Aktiver er justeret. Udbyttehistorik, import/eksport, beløbsbeskyttelse og indstillinger er samlet i en ikonmenu med bredde efter indholdet. Uden for Indstillinger bruger valutavælgere samme rullemenu med vekselkursen i mindre tekst under hver valuta.
+• Aktier, udbytte, krypto, aktiver og udbytteposter deler centrerede tomme tilstande med ens ikoner og afstande, mindre tomrum og understøttelse af stor tekst. Filteret for aktivhistorik omfatter nu eksisterende aktiver uden aktivitet; historikken for slettede aktiver er stadig tilgængelig. For brugerdefinerede aktier åbner ”Vælg fra Arkiver” nu systemets filvælger i stedet for Fotos. Afstande og skillelinjer i handlingsmenuer er ensartede; ekstra plads før sletning og gendannelse er fjernet.
 
 Historikken starter med denne opdatering uden at genskabe tidligere aktivitet. Registrér salg separat som kontanter. Modersmålsrevision, reel iCloud-synkronisering mellem enheder og forløb på fysiske enheder er ikke verificeret. TestFlight-sandkassen kan ikke verificere ældre brugeres berettigelse i produktion.
 
