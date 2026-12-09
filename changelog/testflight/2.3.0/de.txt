@@ -1,0 +1,6 @@
+• Testen Sie Eröffnung, Kauf, Verkauf, die zweite Bestätigung beim Gesamtverkauf, eigene Aktienzahlen je Dividende und Gebühren. Prüfen Sie die Betragsvorschau.
+• Prüfen Sie nach einem Update von einer älteren Version die Vermögensaufnahmen, Filter, Notizen und Sicherungswiederherstellung sowie beide Designs, schmale Bildschirme und große Schrift.
+
+Die Historie beginnt mit diesem Update; frühere Vorgänge werden nicht rekonstruiert. Verkaufserlöse separat als Barvermögen erfassen. Muttersprachliche Prüfung, echte geräteübergreifende iCloud-Synchronisierung und Abläufe auf realen Geräten sind nicht verifiziert. Die TestFlight-Sandbox kann die Berechtigung bestehender Nutzer in Produktion nicht prüfen.
+
+https://github.com/bitlap/iAssets/issues

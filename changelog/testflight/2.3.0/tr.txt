@@ -1,0 +1,6 @@
+• Açılış, alış, satış, tümünü satarken ikinci onay, ayrı temettü hisse adedi ve komisyonları test edin. Tutar önizlemelerini kontrol edin.
+• Eski sürümden güncelleyip varlık kayıtlarını, filtreleri, notları ve yedekten geri yüklemeyi, açık/koyu temaları, dar ekranları ve büyük yazıyı kontrol edin.
+
+Geçmiş bu güncellemeyle başlar; eski işlemler oluşturulmaz. Satış gelirini ayrıca nakit olarak kaydedin. Ana dil incelemesi, gerçek cihazlar arası iCloud eşzamanlama ve fiziksel cihaz akışları doğrulanmadı. TestFlight test ortamı üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
+
+https://github.com/bitlap/iAssets/issues

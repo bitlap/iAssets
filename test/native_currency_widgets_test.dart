@@ -11,7 +11,6 @@ import 'package:assets/services/exchange_rate_service.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/serde/converters.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
-import 'package:assets/widgets/common/info_row_widget.dart';
 import 'package:assets/widgets/stock/search_stock_dialog.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:flutter/material.dart';
@@ -110,21 +109,14 @@ void main() {
               await tester.tap(find.text('SEK').last);
               await tester.pumpAndSettle();
             } else {
-              final currency = tester.widget<InfoRowWidget>(
-                find.byWidgetPredicate(
-                  (w) =>
-                      w is InfoRowWidget &&
-                      w.label == StockConfig.customStockCurrency,
-                ),
-              );
-              expect(currency.value, row.$2);
+              expect(find.text(row.$2), findsOneWidget);
             }
             final fields = find.byType(TextField);
             if (row.$3 == 0) {
               await tester.enterText(fields.at(1), '10');
             }
             await tester.enterText(fields.at(2), '2');
-            await tester.tap(find.text(AppConfig.btnConfirmAdd));
+            await tester.tap(find.byKey(const ValueKey('trade-submit')));
             await tester.pumpAndSettle();
             expect(addedRecord!.amount, row.$3 > 0 ? row.$3 : 10);
             expect(addedRecord!.action, TradeAction.open);
@@ -275,6 +267,10 @@ void main() {
             );
             await tester.tap(find.text('Record'));
             await tester.pumpAndSettle();
+            await tester.tap(
+              find.textContaining(L10n.t('entryReferencePrice')),
+            );
+            await tester.pumpAndSettle();
             final fields = find.byType(TextField);
             final expected = availableFx
                 ? (24.565 / .9 * .8).toStringAsFixed(4)
@@ -287,7 +283,7 @@ void main() {
             expect(CircuitBreaker.eastMoney.isInCooldown, isTrue);
             expect(CircuitBreaker.stockSearch.isInCooldown, isTrue);
             await tester.enterText(fields.at(1), '1');
-            await tester.tap(find.text(AppConfig.btnConfirmBuy));
+            await tester.tap(find.byKey(const ValueKey('trade-submit')));
             await tester.pumpAndSettle();
             expect(savedRecord!.amount, double.parse(expected));
             expect(holding.currency, 'GBP');

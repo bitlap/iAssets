@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
   "appName": "iAssets",
   "btnClose": "Oké",
@@ -229,11 +229,11 @@ const Map<String, String> stringsNl = {
   "opConfirmDelete": "Bevestig verwijderen",
   "editPriceHint": "Prijs",
   "editPricePlaceholder": "Voer prijs in",
-  "editFeeLabel": "Vergoeding (optioneel)",
-  "editFeePlaceholder": "Voer vergoeding in",
-  "editAddSharesLabel": "Aandelen om toe te voegen",
-  "editReduceSharesLabel": "Aandelen om te verminderen",
-  "editAddSharesHint": "Voer aandelen in om toe te voegen",
+  "editFeeLabel": "Transactiekosten (optioneel)",
+  "editFeePlaceholder": "Vul de transactiekosten in",
+  "editAddSharesLabel": "Aantal te kopen aandelen",
+  "editReduceSharesLabel": "Aantal te verkopen aandelen",
+  "editAddSharesHint": "Vul het aantal te kopen aandelen in",
   "editReduceSharesHint": "Voer aandelen in om te verminderen",
   "editInvalidInput": "Voer een geldig aantal aandelen en prijs in",
   "editOverflow": "Kan niet meer aandelen verminderen dan er gehouden worden",
@@ -248,7 +248,7 @@ const Map<String, String> stringsNl = {
   "dividendSuccess": "Dividend opgenomen",
   "dividendEditTitle": "Dividend bewerken",
   "dividendEditAmountLabel": "Dividend per aandeel",
-  "dividendEditSharesLabel": "Aandelen gehouden",
+  "dividendEditSharesLabel": "Aandelen voor dit dividend",
   "dividendEditDateLabel": "Dividenddatum",
   "searchTitle": "Aandeel toevoegen",
   "searchHint": "Zoeken op naam of code (bijv. AAPL, Tencent)",
@@ -268,7 +268,7 @@ const Map<String, String> stringsNl = {
   "searchBuyPrice": "Koop prijs",
   "searchBuyPriceHint": "Voer de koopprijs in",
   "searchShares": "Aandelen",
-  "searchSharesHint": "Voer het aantal aandelen in",
+  "searchSharesHint": "Vul het aantal aandelen in",
   "searchInvalidPrice": "Voer een geldige koopprijs in",
   "searchInvalidShares": "Voer een geldig aantal aandelen in",
   "searchQuoteUnavailable": "Niet beschikbaar",
@@ -734,4 +734,44 @@ const Map<String, String> stringsNl = {
   "depositAutoRenewHint":
       "Op de vervaldatum worden hoofdsom en rente tegen dezelfde rente en looptijd verlengd. Gemiste verlengingen worden bij de volgende keer openen verwerkt. Bedragen zijn schattingen; controleer ze bij de bank.",
   "depositMaturityDate": "Vervalt {date}",
+  "entryCurrentShares": "Huidig aantal aandelen",
+  "entryInvalidFee": "Controleer de kosten en het transactiebedrag.",
+  "entryReferencePrice": "Referentiekoers gebruiken",
+  "entrySellAll": "Alles verkopen",
+  "entryDividendSharesHint":
+      "Vul het aantal aandelen in waarmee dit dividend is berekend. Dit mag afwijken van uw huidige bezit.",
+  "entryGrossDividend": "Brutodividend",
+  "entryTradeAmount": "Transactiebedrag",
+  "entryTax": "Bronbelasting",
+  "entryBuyTotal": "Totale aankoopkosten",
+  "entrySharesAfter": "Aandelen na transactie",
+  "entrySaveRecord": "{action} vastleggen",
+  "entryCashHint":
+      "Leg de verkoopopbrengst apart vast bij uw liquide middelen.",
+  "entryRecordOnly":
+      "Alleen voor administratie. Er wordt geen order naar een broker gestuurd.",
+  "activityTitle": "Vermogenshistorie",
+  "activityAllAssets": "Alle bezittingen",
+  "activityLast30": "Afgelopen 30 dagen",
+  "activityAllTime": "Gehele periode",
+  "activityAll": "Alles",
+  "activityCreate": "Toegevoegd",
+  "activityEdit": "Bewerkt",
+  "activityRenew": "Verlengd",
+  "activityMove": "Categorie gewijzigd",
+  "activityDelete": "Verwijderd",
+  "activityRetry": "Laden mislukt. Tik om opnieuw te proberen.",
+  "activityEmpty": "Geen activiteiten in deze periode",
+  "activityHistoryHint":
+      "De historie begint bij deze update. Saldowijzigingen zijn geen beleggingsrendement.",
+  "activityDetails": "Activiteitsdetails",
+  "activityBefore": "Voor",
+  "activityAfter": "Na",
+  "activitySnapshotHint":
+      "Dit zijn momentopnamen van de activiteit. Latere wijzigingen overschrijven ze niet.",
+  "activityEnabled": "Ingeschakeld",
+  "activityDisabled": "Uitgeschakeld",
+  "activityNote": "Notitie",
+  "activitySaveNote": "Notitie opslaan",
+  "entrySellNet": "Nettoverkoopopbrengst",
 };

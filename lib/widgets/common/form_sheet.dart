@@ -2,6 +2,58 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 
+/// 底部表单和弹窗共用的标签、字段及分组间距。
+class AppFormSpacing {
+  AppFormSpacing._();
+  static const double label = 6;
+  static const double field = 16;
+  static const double section = 20;
+  static const double inset = 20;
+  static const double action = 12;
+}
+
+class AppFormFieldGroup extends StatelessWidget {
+  final String label;
+  final Widget child;
+  final Widget? action;
+  final String? helper;
+  const AppFormFieldGroup({
+    super.key,
+    required this.label,
+    required this.child,
+    this.action,
+    this.helper,
+  });
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (action == null)
+        Text(label, style: TextStyles.body13Grey)
+      else
+        Row(
+          children: [
+            Expanded(child: Text(label, style: TextStyles.body13Grey)),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: action!,
+              ),
+            ),
+          ],
+        ),
+      const SizedBox(height: AppFormSpacing.label),
+      child,
+      if (helper != null) ...[
+        const SizedBox(height: AppFormSpacing.label),
+        Text(helper!, style: TextStyles.caption),
+      ],
+    ],
+  );
+}
+
 /// 股票与账户表单共用的底部弹窗，处理键盘、安全区域与固定标题。
 class AppFormSheet extends StatelessWidget {
   static const heightFactor = .9;

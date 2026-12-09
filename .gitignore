@@ -37,6 +37,9 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# 本地 UI 原型、模拟器截图和检查产物；评审截图另存于 docs/images/。
+/output/
+
 # 符号化文件
 app.*.symbols
 

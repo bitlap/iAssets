@@ -1,0 +1,6 @@
+• Kiểm tra mở vị thế, mua, bán, xác nhận lần hai khi bán hết, số cổ phiếu riêng cho cổ tức và phí. Đối chiếu số tiền xem trước.
+• Nâng cấp từ bản cũ rồi kiểm tra dữ liệu trước/sau, bộ lọc, ghi chú, khôi phục sao lưu, giao diện sáng/tối, màn hình hẹp và chữ lớn.
+
+Lịch sử bắt đầu từ bản cập nhật này, không dựng lại quá khứ. Ghi riêng tiền bán vào tiền mặt. Chưa kiểm chứng việc hiệu đính bản ngữ, đồng bộ iCloud thực giữa thiết bị và quy trình trên máy thật. Môi trường thử nghiệm TestFlight không xác minh quyền của người dùng cũ trong môi trường chính thức.
+
+https://github.com/bitlap/iAssets/issues

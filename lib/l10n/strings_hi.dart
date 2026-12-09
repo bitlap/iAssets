@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
   "appName": "iAssets",
   "btnClose": "ठीक है",
@@ -228,9 +228,9 @@ const Map<String, String> stringsHi = {
   "editPricePlaceholder": "कीमत दर्ज करें",
   "editFeeLabel": "शुल्क (वैकल्पिक)",
   "editFeePlaceholder": "शुल्क दर्ज करें",
-  "editAddSharesLabel": "जोड़ने के लिए शेयर",
-  "editReduceSharesLabel": "शेयर कम करने हैं",
-  "editAddSharesHint": "जोड़ने के लिए शेयर दर्ज करें",
+  "editAddSharesLabel": "खरीदने वाले शेयरों की संख्या",
+  "editReduceSharesLabel": "बेचने वाले शेयरों की संख्या",
+  "editAddSharesHint": "खरीदने वाले शेयरों की संख्या दर्ज करें",
   "editReduceSharesHint": "कम करने के लिए शेयर दर्ज करें",
   "editInvalidInput": "शेयरों की वैध संख्या और कीमत दर्ज करें",
   "editOverflow": "धारित से अधिक शेयर कम नहीं कर सकते",
@@ -245,7 +245,7 @@ const Map<String, String> stringsHi = {
   "dividendSuccess": "लाभांश दर्ज किया गया",
   "dividendEditTitle": "लाभांश संपादित करें",
   "dividendEditAmountLabel": "प्रति शेयर लाभांश",
-  "dividendEditSharesLabel": "धारित शेयर",
+  "dividendEditSharesLabel": "इस लाभांश के लिए शेयर संख्या",
   "dividendEditDateLabel": "लाभांश तिथि",
   "searchTitle": "शेयर जोड़ें",
   "searchHint": "नाम या कोड से खोजें (उदा. AAPL, Tencent)",
@@ -724,4 +724,44 @@ const Map<String, String> stringsHi = {
   "depositAutoRenewHint":
       "परिपक्वता पर मूलधन और ब्याज उसी दर और अवधि पर फिर जमा किए जाते हैं। छूटे नवीनीकरण ऐप अगली बार खोलने पर लागू होते हैं। राशि अनुमानित है; बैंक की वास्तविक राशि जाँचें।",
   "depositMaturityDate": "परिपक्वता {date}",
+  "entryCurrentShares": "मौजूदा शेयर",
+  "entryInvalidFee": "शुल्क और लेनदेन राशि जाँचें।",
+  "entryReferencePrice": "संदर्भ मूल्य भरें",
+  "entrySellAll": "सभी बेचें",
+  "entryDividendSharesHint":
+      "इस लाभांश की गणना में इस्तेमाल की गई शेयर संख्या दर्ज करें। यह मौजूदा होल्डिंग से अलग हो सकती है।",
+  "entryGrossDividend": "कर से पहले लाभांश",
+  "entryTradeAmount": "लेनदेन राशि",
+  "entryTax": "स्रोत पर कर कटौती",
+  "entryBuyTotal": "खरीद की कुल लागत",
+  "entrySharesAfter": "लेनदेन के बाद शेयर",
+  "entrySaveRecord": "{action} का रिकॉर्ड सहेजें",
+  "entryCashHint":
+      "बिक्री से मिली राशि अपनी नकद संपत्तियों में अलग से दर्ज करें।",
+  "entryRecordOnly":
+      "केवल रिकॉर्ड रखने के लिए। ब्रोकर को कोई ऑर्डर नहीं भेजा जाएगा।",
+  "activityTitle": "संपत्ति का इतिहास",
+  "activityAllAssets": "सभी संपत्तियाँ",
+  "activityLast30": "पिछले 30 दिन",
+  "activityAllTime": "पूरी अवधि",
+  "activityAll": "सभी",
+  "activityCreate": "जोड़ा गया",
+  "activityEdit": "बदला गया",
+  "activityRenew": "नवीनीकृत",
+  "activityMove": "श्रेणी बदली गई",
+  "activityDelete": "हटाया गया",
+  "activityRetry": "लोड नहीं हो सका। दोबारा कोशिश के लिए टैप करें।",
+  "activityEmpty": "इस अवधि में कोई गतिविधि नहीं",
+  "activityHistoryHint":
+      "इतिहास इस अपडेट से शुरू होता है। शेष राशि में बदलाव निवेश का प्रतिफल नहीं है।",
+  "activityDetails": "गतिविधि का विवरण",
+  "activityBefore": "पहले",
+  "activityAfter": "बाद में",
+  "activitySnapshotHint":
+      "ये गतिविधि के समय के स्नैपशॉट हैं। बाद के बदलाव इन्हें नहीं बदलते।",
+  "activityEnabled": "चालू",
+  "activityDisabled": "बंद",
+  "activityNote": "नोट",
+  "activitySaveNote": "नोट सहेजें",
+  "entrySellNet": "बिक्री की शुद्ध प्राप्ति",
 };

@@ -293,7 +293,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildImagePicker(),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppFormSpacing.section),
                   _buildIdentityFields(),
                   const SizedBox(height: 16),
                   AppNumberField(
@@ -362,7 +362,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
                     ),
                     label: Text(StockConfig.customStockChooseAlbum),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: AppFormSpacing.label),
                   OutlinedButton.icon(
                     onPressed: _pickingImage ? null : _pickFromFiles,
                     style: _imagePickerButtonStyle(),

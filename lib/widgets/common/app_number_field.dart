@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
+import 'form_sheet.dart';
 
-/// Normalize decimal keyboards to the canonical numeric text parsed by forms.
+/// 将不同小数键盘的输入统一为表单可解析的标准数字文本。
 class LocalizedDecimalInputFormatter extends TextInputFormatter {
   const LocalizedDecimalInputFormatter();
 
@@ -26,7 +27,7 @@ class LocalizedDecimalInputFormatter extends TextInputFormatter {
         return rune == 0x066b ? 0x2e : rune;
       }),
     );
-    // Group separators are never stripped: a pasted amount must not change scale.
+    // 不移除千位分隔符，避免粘贴金额时误改数量级。
     if (digits.contains(',') && symbols.DECIMAL_SEP != ',') return oldValue;
     final normalized = digits.replaceAll(',', '.');
     final inserted = newValue.text.length - oldValue.text.length;
@@ -94,7 +95,7 @@ class AppNumberField extends StatelessWidget {
             label!,
             style: TextStyles.body13Bold.copyWith(fontWeight: FontWeight.w500),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppFormSpacing.label),
         ],
         TextField(
           controller: controller,

@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
   "appName": "iAssets",
   "btnClose": "OK",
@@ -231,9 +231,9 @@ const Map<String, String> stringsFi = {
   "editPricePlaceholder": "Syötä hinta",
   "editFeeLabel": "Maksu (valinnainen)",
   "editFeePlaceholder": "Syötä maksu",
-  "editAddSharesLabel": "Lisättävät osakkeet",
-  "editReduceSharesLabel": "Osakkeita vähennettäväksi",
-  "editAddSharesHint": "Anna lisättävät osakkeet",
+  "editAddSharesLabel": "Ostettavien osakkeiden määrä",
+  "editReduceSharesLabel": "Myytävien osakkeiden määrä",
+  "editAddSharesHint": "Anna ostettavien osakkeiden määrä",
   "editReduceSharesHint": "Syötä osakkeita vähentääksesi",
   "editInvalidInput": "Syötä kelvollinen osakkeiden määrä ja hinta",
   "editOverflow": "Osakkeita ei voi alentaa enempää kuin omistaa",
@@ -248,7 +248,7 @@ const Map<String, String> stringsFi = {
   "dividendSuccess": "Osinko kirjattu",
   "dividendEditTitle": "Muokkaa osinkoa",
   "dividendEditAmountLabel": "Osinko per osake",
-  "dividendEditSharesLabel": "Otetut osakkeet",
+  "dividendEditSharesLabel": "Tämän osingon osakemäärä",
   "dividendEditDateLabel": "Osingon päivämäärä",
   "searchTitle": "Lisää osake",
   "searchHint": "Hae nimellä tai koodilla (esim. AAPL, Tencent)",
@@ -268,7 +268,7 @@ const Map<String, String> stringsFi = {
   "searchBuyPrice": "Osta Hinta",
   "searchBuyPriceHint": "Syötä ostohinta",
   "searchShares": "Osakkeet",
-  "searchSharesHint": "Syötä osakkeiden määrä",
+  "searchSharesHint": "Anna osakkeiden määrä",
   "searchInvalidPrice": "Anna kelvollinen ostohinta",
   "searchInvalidShares": "Anna kelvollinen osakkeiden määrä",
   "searchQuoteUnavailable": "Ei saatavilla",
@@ -727,4 +727,43 @@ const Map<String, String> stringsFi = {
   "depositAutoRenewHint":
       "Eräpäivänä pääoma ja korot uusitaan samalla korolla ja ajalla. Väliin jääneet uusimiset lasketaan, kun sovellus seuraavan kerran avataan. Summat ovat arvioita; tarkista ne pankista.",
   "depositMaturityDate": "Erääntyy {date}",
+  "entryCurrentShares": "Nykyinen osakemäärä",
+  "entryInvalidFee": "Tarkista palkkio ja kaupan arvo.",
+  "entryReferencePrice": "Käytä viitehintaa",
+  "entrySellAll": "Myy kaikki",
+  "entryDividendSharesHint":
+      "Anna osakemäärä, jonka perusteella tämä osinko laskettiin. Se voi poiketa nykyisestä omistuksestasi.",
+  "entryGrossDividend": "Osinko ennen veroja",
+  "entryTradeAmount": "Kaupan arvo",
+  "entryTax": "Lähdevero",
+  "entryBuyTotal": "Oston kokonaiskustannus",
+  "entrySharesAfter": "Osakkeet kaupan jälkeen",
+  "entrySaveRecord": "Tallenna: {action}",
+  "entryCashHint": "Kirjaa myyntitulot erikseen käteisvaroihin.",
+  "entryRecordOnly":
+      "Vain kirjaamista varten. Välittäjälle ei lähetetä toimeksiantoa.",
+  "activityTitle": "Varojen muutoshistoria",
+  "activityAllAssets": "Kaikki varat",
+  "activityLast30": "Viimeiset 30 päivää",
+  "activityAllTime": "Koko ajalta",
+  "activityAll": "Kaikki",
+  "activityCreate": "Lisätty",
+  "activityEdit": "Muokattu",
+  "activityRenew": "Uusittu",
+  "activityMove": "Luokka vaihdettu",
+  "activityDelete": "Poistettu",
+  "activityRetry": "Lataaminen epäonnistui. Yritä uudelleen napauttamalla.",
+  "activityEmpty": "Ei tapahtumia tällä ajanjaksolla",
+  "activityHistoryHint":
+      "Historia alkaa tästä päivityksestä. Saldon muutokset eivät ole sijoitustuottoa.",
+  "activityDetails": "Tapahtuman tiedot",
+  "activityBefore": "Ennen",
+  "activityAfter": "Jälkeen",
+  "activitySnapshotHint":
+      "Nämä ovat tilannekuvia tapahtumahetkeltä. Myöhemmät muokkaukset eivät muuta niitä.",
+  "activityEnabled": "Käytössä",
+  "activityDisabled": "Ei käytössä",
+  "activityNote": "Muistiinpano",
+  "activitySaveNote": "Tallenna muistiinpano",
+  "entrySellNet": "Nettomyyntitulot",
 };

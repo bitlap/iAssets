@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEl = {
   "appName": "iAssets",
   "btnClose": "ΟΚ",
@@ -230,9 +230,9 @@ const Map<String, String> stringsEl = {
   "editPricePlaceholder": "Εισαγάγετε τιμή",
   "editFeeLabel": "Χρέωση (προαιρετικό)",
   "editFeePlaceholder": "Εισαγάγετε το τέλος",
-  "editAddSharesLabel": "Κοινή χρήση για προσθήκη",
-  "editReduceSharesLabel": "Μετοχές προς μείωση",
-  "editAddSharesHint": "Εισαγάγετε κοινές χρήσεις για προσθήκη",
+  "editAddSharesLabel": "Αριθμός μετοχών προς αγορά",
+  "editReduceSharesLabel": "Αριθμός μετοχών προς πώληση",
+  "editAddSharesHint": "Εισαγάγετε τον αριθμό μετοχών προς αγορά",
   "editReduceSharesHint": "Εισαγάγετε μετοχές για μείωση",
   "editInvalidInput": "Εισαγάγετε έναν έγκυρο αριθμό μετοχών και τιμή",
   "editOverflow":
@@ -248,7 +248,7 @@ const Map<String, String> stringsEl = {
   "dividendSuccess": "Καταγράφηκε μέρισμα",
   "dividendEditTitle": "Επεξεργασία μερίσματος",
   "dividendEditAmountLabel": "Μέρισμα ανά μετοχή",
-  "dividendEditSharesLabel": "Μετοχές που κατέχονται",
+  "dividendEditSharesLabel": "Μετοχές για αυτό το μέρισμα",
   "dividendEditDateLabel": "Ημερομηνία Μερίσματος",
   "searchTitle": "Προσθήκη μετοχής",
   "searchHint": "Αναζήτηση με όνομα ή κωδικό (π.χ. AAPL, Tencent)",
@@ -268,7 +268,7 @@ const Map<String, String> stringsEl = {
   "searchBuyPrice": "Αγορά Τιμή",
   "searchBuyPriceHint": "Εισαγάγετε τιμή αγοράς",
   "searchShares": "Μετοχές",
-  "searchSharesHint": "Εισαγάγετε τον αριθμό των μετοχών",
+  "searchSharesHint": "Εισαγάγετε τον αριθμό μετοχών",
   "searchInvalidPrice": "Εισαγάγετε μια έγκυρη τιμή αγοράς",
   "searchInvalidShares": "Εισαγάγετε έναν έγκυρο αριθμό μετοχών",
   "searchQuoteUnavailable": "Μη διαθέσιμο",
@@ -742,4 +742,44 @@ const Map<String, String> stringsEl = {
   "depositAutoRenewHint":
       "Στη λήξη, το κεφάλαιο και οι τόκοι ανανεώνονται με το ίδιο επιτόκιο και διάρκεια. Οι ανανεώσεις που παραλείφθηκαν υπολογίζονται στο επόμενο άνοιγμα. Τα ποσά είναι εκτιμήσεις· ελέγξτε τα με την τράπεζα.",
   "depositMaturityDate": "Λήξη {date}",
+  "entryCurrentShares": "Τρέχων αριθμός μετοχών",
+  "entryInvalidFee": "Ελέγξτε την προμήθεια και το ποσό συναλλαγής.",
+  "entryReferencePrice": "Χρήση τιμής αναφοράς",
+  "entrySellAll": "Πώληση όλων",
+  "entryDividendSharesHint":
+      "Εισαγάγετε τον αριθμό μετοχών που χρησιμοποιήθηκε για τον υπολογισμό αυτού του μερίσματος. Μπορεί να διαφέρει από την τρέχουσα κατοχή σας.",
+  "entryGrossDividend": "Μικτό μέρισμα",
+  "entryTradeAmount": "Ποσό συναλλαγής",
+  "entryTax": "Παρακρατούμενος φόρος",
+  "entryBuyTotal": "Συνολικό κόστος αγοράς",
+  "entrySharesAfter": "Μετοχές μετά τη συναλλαγή",
+  "entrySaveRecord": "Αποθήκευση εγγραφής: {action}",
+  "entryCashHint":
+      "Καταγράψτε χωριστά τα έσοδα πώλησης στα περιουσιακά στοιχεία σε μετρητά.",
+  "entryRecordOnly":
+      "Μόνο για καταγραφή. Δεν αποστέλλεται εντολή σε χρηματιστή.",
+  "activityTitle": "Ιστορικό περιουσιακών στοιχείων",
+  "activityAllAssets": "Όλα τα περιουσιακά στοιχεία",
+  "activityLast30": "Τελευταίες 30 ημέρες",
+  "activityAllTime": "Όλο το διάστημα",
+  "activityAll": "Όλα",
+  "activityCreate": "Προσθήκη",
+  "activityEdit": "Επεξεργασία",
+  "activityRenew": "Ανανέωση",
+  "activityMove": "Αλλαγή κατηγορίας",
+  "activityDelete": "Διαγραφή",
+  "activityRetry": "Αποτυχία φόρτωσης. Πατήστε για επανάληψη.",
+  "activityEmpty": "Δεν υπάρχει δραστηριότητα σε αυτό το διάστημα",
+  "activityHistoryHint":
+      "Το ιστορικό αρχίζει με αυτήν την ενημέρωση. Οι μεταβολές υπολοίπου δεν είναι επενδυτικές αποδόσεις.",
+  "activityDetails": "Λεπτομέρειες δραστηριότητας",
+  "activityBefore": "Πριν",
+  "activityAfter": "Μετά",
+  "activitySnapshotHint":
+      "Αυτά είναι στιγμιότυπα κατά την εκτέλεση της ενέργειας. Οι μεταγενέστερες αλλαγές δεν τα αντικαθιστούν.",
+  "activityEnabled": "Ενεργό",
+  "activityDisabled": "Ανενεργό",
+  "activityNote": "Σημείωση",
+  "activitySaveNote": "Αποθήκευση σημείωσης",
+  "entrySellNet": "Καθαρά έσοδα πώλησης",
 };

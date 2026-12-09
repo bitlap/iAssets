@@ -81,8 +81,10 @@ void main() {
           final expected = feeType == SettingsService.feeTypeFixed
               ? 1.23
               : .2952;
-          await tester.ensureVisible(find.text(AppConfig.btnConfirmBuy));
-          await tester.tap(find.text(AppConfig.btnConfirmBuy));
+          await tester.ensureVisible(
+            find.byKey(const ValueKey('trade-submit')),
+          );
+          await tester.tap(find.byKey(const ValueKey('trade-submit')));
           await tester.pumpAndSettle();
           expect(saved, isNotNull, reason: language);
           expect(saved!.amount, 12, reason: language);
@@ -122,14 +124,14 @@ void main() {
     await tester.enterText(find.byType(TextField).at(1), '2');
     tester.widget<TextField>(find.byType(TextField).at(2)).controller!.text =
         '1,23';
-    await tester.tap(find.text(AppConfig.btnConfirmBuy));
+    await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
     expect(saved, isNull);
-    expect(find.text(AssetConfig.toastInvalidBalance), findsOneWidget);
+    expect(find.text(L10n.t('entryInvalidFee')), findsOneWidget);
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(2), '1.23');
-    await tester.tap(find.text(AppConfig.btnConfirmBuy));
+    await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
     expect(saved!.fee, 1.23);
   });
@@ -243,8 +245,8 @@ void main() {
               .text,
           '1.2300',
         );
-        await tester.ensureVisible(find.text(AppConfig.btnClose));
-        await tester.tap(find.text(AppConfig.btnClose));
+        await tester.ensureVisible(find.byKey(const ValueKey('trade-submit')));
+        await tester.tap(find.byKey(const ValueKey('trade-submit')));
         await tester.pumpAndSettle();
         expect(savedDividend, isNotNull);
         expect(savedDividend!.amount, 1.23);

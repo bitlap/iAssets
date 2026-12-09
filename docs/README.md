@@ -13,9 +13,10 @@
 | [数字币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
 | [资产分类](asset-categories.md) | 分类、模板、估值方式、排序与迁移。 |
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
+| [交易表单与资产操作记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产操作快照及深浅主题。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
 | [更新日志](../changelog/README.md) | 当前及历史版本说明，产品描述源文件。 |
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [构建 27 后文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-`docs/images/` 为文档演示截图，仅说明截图对应时点和语言的界面；不代表全部 33 种语言或本轮真机流程已完成验收。
+仓库仅保留 README 使用的图片，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。

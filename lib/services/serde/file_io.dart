@@ -9,6 +9,7 @@ const String profitHistoryFile = 'profit_history.json';
 const String dailyProfitFile = 'profit_history_daily.json';
 const String intradayProfitFile = 'profit_history_intraday.json';
 const String settingsFile = 'settings.json';
+const String assetStateFile = 'asset_state.json';
 const String assetsFile = 'assets.json';
 const String exchangeRatesFile = 'exchange_rates.json';
 const String todayBaselineFile = 'today_baseline.json';
@@ -46,7 +47,7 @@ Future<void> writeJson(
   final file = File(localFilePath(localPath, name));
   try {
     if (requireSuccess) {
-      // Stage destructive asset replacements before atomically replacing the file.
+      // 先写入临时文件，再原子替换，避免替换失败时损坏原资产文件。
       final pending = File(
         '${file.path}.${DateTime.now().microsecondsSinceEpoch}.tmp',
       );

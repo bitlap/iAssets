@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsIt = {
   "appName": "iAssets",
   "btnClose": "Va bene",
@@ -230,10 +230,10 @@ const Map<String, String> stringsIt = {
   "editPriceHint": "Prezzo",
   "editPricePlaceholder": "Inserisci il prezzo",
   "editFeeLabel": "Commissione (facoltativa)",
-  "editFeePlaceholder": "Inserisci la tariffa",
-  "editAddSharesLabel": "Azioni da aggiungere",
-  "editReduceSharesLabel": "Azioni da ridurre",
-  "editAddSharesHint": "Inserisci le condivisioni da aggiungere",
+  "editFeePlaceholder": "Inserisci la commissione",
+  "editAddSharesLabel": "Azioni da acquistare",
+  "editReduceSharesLabel": "Azioni da vendere",
+  "editAddSharesHint": "Inserisci il numero di azioni da acquistare",
   "editReduceSharesHint": "Inserisci le quote da ridurre",
   "editInvalidInput": "Inserisci un numero valido di azioni e un prezzo",
   "editOverflow": "Non è possibile ridurre più azioni di quelle possedute",
@@ -248,7 +248,7 @@ const Map<String, String> stringsIt = {
   "dividendSuccess": "Dividendo registrato",
   "dividendEditTitle": "Modifica dividendo",
   "dividendEditAmountLabel": "Dividendo per azione",
-  "dividendEditSharesLabel": "Azioni possedute",
+  "dividendEditSharesLabel": "Azioni per questo dividendo",
   "dividendEditDateLabel": "Data del dividendo",
   "searchTitle": "Aggiungi azione",
   "searchHint": "Cerca per nome o codice (es. AAPL, Tencent)",
@@ -733,4 +733,44 @@ const Map<String, String> stringsIt = {
   "depositAutoRenewHint":
       "Alla scadenza reinveste capitale e interessi allo stesso tasso e per la stessa durata. I rinnovi mancati vengono applicati alla successiva apertura. Gli importi sono stimati: verifica quelli della banca.",
   "depositMaturityDate": "Scadenza {date}",
+  "entryCurrentShares": "Azioni attuali",
+  "entryInvalidFee": "Controlla la commissione e l’importo dell’operazione.",
+  "entryReferencePrice": "Usa prezzo di riferimento",
+  "entrySellAll": "Vendi tutto",
+  "entryDividendSharesHint":
+      "Inserisci il numero di azioni usato per calcolare questo dividendo. Può essere diverso dalla posizione attuale.",
+  "entryGrossDividend": "Dividendo lordo",
+  "entryTradeAmount": "Importo dell’operazione",
+  "entryTax": "Ritenuta fiscale",
+  "entryBuyTotal": "Costo totale di acquisto",
+  "entrySharesAfter": "Azioni dopo l’operazione",
+  "entrySaveRecord": "Salva registrazione: {action}",
+  "entryCashHint":
+      "Registra separatamente il ricavato della vendita nelle attività liquide.",
+  "entryRecordOnly":
+      "Solo per la registrazione. Non verrà inviato alcun ordine a un intermediario.",
+  "activityTitle": "Cronologia delle attività",
+  "activityAllAssets": "Tutte le attività",
+  "activityLast30": "Ultimi 30 giorni",
+  "activityAllTime": "Tutto il periodo",
+  "activityAll": "Tutto",
+  "activityCreate": "Aggiunta",
+  "activityEdit": "Modifica",
+  "activityRenew": "Rinnovo",
+  "activityMove": "Cambio categoria",
+  "activityDelete": "Eliminazione",
+  "activityRetry": "Caricamento non riuscito. Tocca per riprovare.",
+  "activityEmpty": "Nessuna operazione in questo periodo",
+  "activityHistoryHint":
+      "La cronologia inizia con questo aggiornamento. Le variazioni del saldo non sono rendimenti degli investimenti.",
+  "activityDetails": "Dettagli dell’operazione",
+  "activityBefore": "Prima",
+  "activityAfter": "Dopo",
+  "activitySnapshotHint":
+      "Sono istantanee al momento dell’operazione. Le modifiche successive non le alterano.",
+  "activityEnabled": "Attivato",
+  "activityDisabled": "Disattivato",
+  "activityNote": "Nota",
+  "activitySaveNote": "Salva nota",
+  "entrySellNet": "Ricavato netto della vendita",
 };

@@ -1,3 +1,4 @@
+import '../stock/trade_entry_sheet.dart';
 import 'package:flutter/material.dart';
 import '../common/sensitive_text.dart';
 import 'package:intl/intl.dart';
@@ -8,9 +9,6 @@ import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
 import '../common/empty_state_widget.dart';
 import '../common/confirm_delete_dialog.dart';
-import '../common/app_number_field.dart';
-import '../common/dialog_utils.dart';
-import '../common/percent_selector.dart';
 
 /// 派息记录标签页
 class DividendRecordsTab extends StatefulWidget {
@@ -190,137 +188,25 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
     int index,
     DividendRecord record,
   ) {
-    final amountCtrl = TextEditingController(
-      text: CurrencyUtil.formatInput(record.amount),
-    );
-    final sharesCtrl = TextEditingController(
-      text: CurrencyUtil.formatInput(record.shares),
-    );
-    DateTime selectedDate = record.date;
-    double editTaxRate = record.taxRate * 100;
-
-    showDialog(
+    showModalBottomSheet(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => dialogFrame(
-          context: ctx,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Text(
-                  StockConfig.dividendEditTitle,
-                  style: TextStyles.dialogTitle,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                StockConfig.dividendEditDateLabel,
-                style: TextStyles.body13Grey,
-              ),
-              const SizedBox(height: 8),
-              GestureDetector(
-                onTap: () async {
-                  final picked = await showDatePickerDialog(
-                    ctx,
-                    initialDate: selectedDate,
-                  );
-                  if (picked != null) {
-                    setDialogState(() => selectedDate = picked);
-                  }
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border, width: 0.5),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        DateFormat(
-                          StockConfig.recordsDatePattern,
-                        ).format(selectedDate),
-                        style: TextStyles.inputText,
-                      ),
-                      const Spacer(),
-                      Icon(
-                        Icons.calendar_today,
-                        size: 18,
-                        color: AppColors.grey600,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                StockConfig.dividendEditAmountLabel,
-                style: TextStyles.body13Grey,
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: AppNumberField(
-                      controller: amountCtrl,
-                      hintText: StockConfig.dividendAmountHint,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  buildPercentSelector(
-                    ctx,
-                    editTaxRate,
-                    (v) => setDialogState(() => editTaxRate = v),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              AppNumberField(
-                controller: sharesCtrl,
-                label: StockConfig.dividendEditSharesLabel,
-                hintText: StockConfig.editAddSharesHint,
-              ),
-              const SizedBox(height: 16),
-              actionButtonRow(
-                onCancel: () => Navigator.pop(ctx),
-                onConfirm: () {
-                  final newAmount = CurrencyUtil.parseInput(amountCtrl.text);
-                  final newShares = CurrencyUtil.parseInput(sharesCtrl.text);
-                  if (newAmount == null ||
-                      newAmount <= 0 ||
-                      newShares == null ||
-                      newShares <= 0) {
-                    return;
-                  }
-                  final updated = record.copyWith(
-                    date: selectedDate,
-                    amount: newAmount,
-                    shares: newShares,
-                    taxRate: editTaxRate / 100,
-                  );
-                  setState(() => allRecords[index] = updated);
-                  final originalIndex = widget.dividendRecords.indexOf(record);
-                  widget.onEditRecord?.call(
-                    widget.stock.symbol,
-                    originalIndex < 0 ? index : originalIndex,
-                    updated,
-                  );
-                  Navigator.pop(ctx);
-                },
-                confirmText: AppConfig.btnClose,
-                confirmGradient: const LinearGradient(
-                  colors: [AppColors.blueDark, AppColors.blueAccent],
-                ),
-              ),
-            ],
-          ),
-        ),
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => TradeEntrySheet(
+        stock: widget.stock,
+        mode: TradeEntryMode.dividend,
+        dividend: record,
+        onDividend: (updated) {
+          final originalIndex = widget.dividendRecords.indexOf(record);
+          setState(() => allRecords[index] = updated);
+          widget.onEditRecord?.call(
+            widget.stock.symbol,
+            originalIndex < 0 ? index : originalIndex,
+            updated,
+          );
+          Navigator.pop(ctx);
+        },
       ),
     );
   }

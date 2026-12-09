@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
   "appName": "iAssets",
   "btnClose": "OK",
@@ -228,11 +228,11 @@ const Map<String, String> stringsMs = {
   "opConfirmDelete": "Sahkan Padam",
   "editPriceHint": "harga",
   "editPricePlaceholder": "Masukkan harga",
-  "editFeeLabel": "Yuran (pilihan)",
-  "editFeePlaceholder": "Masukkan yuran",
-  "editAddSharesLabel": "Kongsi untuk ditambah",
-  "editReduceSharesLabel": "Saham untuk mengurangkan",
-  "editAddSharesHint": "Masukkan saham untuk ditambah",
+  "editFeeLabel": "Fi (pilihan)",
+  "editFeePlaceholder": "Masukkan fi",
+  "editAddSharesLabel": "Bilangan saham untuk dibeli",
+  "editReduceSharesLabel": "Bilangan saham untuk dijual",
+  "editAddSharesHint": "Masukkan bilangan saham yang hendak dibeli",
   "editReduceSharesHint": "Masukkan saham untuk mengurangkan",
   "editInvalidInput": "Masukkan bilangan saham dan harga yang sah",
   "editOverflow":
@@ -248,7 +248,7 @@ const Map<String, String> stringsMs = {
   "dividendSuccess": "Dividen direkodkan",
   "dividendEditTitle": "Edit Dividen",
   "dividendEditAmountLabel": "Dividen Sesaham",
-  "dividendEditSharesLabel": "Saham Dipegang",
+  "dividendEditSharesLabel": "Bilangan saham untuk dividen ini",
   "dividendEditDateLabel": "Tarikh Dividen",
   "searchTitle": "Tambah saham",
   "searchHint": "Cari mengikut nama atau kod (cth. AAPL, Tencent)",
@@ -267,7 +267,7 @@ const Map<String, String> stringsMs = {
   "searchRealtimePrice": "Harga Langsung",
   "searchBuyPrice": "Harga Beli",
   "searchBuyPriceHint": "Masukkan harga beli",
-  "searchShares": "Perkongsian",
+  "searchShares": "Bilangan saham",
   "searchSharesHint": "Masukkan bilangan saham",
   "searchInvalidPrice": "Masukkan harga belian yang sah",
   "searchInvalidShares": "Masukkan bilangan saham yang sah",
@@ -729,4 +729,44 @@ const Map<String, String> stringsMs = {
   "depositAutoRenewHint":
       "Pada tarikh matang, prinsipal dan faedah diperbaharui pada kadar dan tempoh yang sama. Pembaharuan tertunggak digunakan apabila aplikasi dibuka semula. Amaun ialah anggaran; semak dengan bank.",
   "depositMaturityDate": "Matang {date}",
+  "entryCurrentShares": "Bilangan saham semasa",
+  "entryInvalidFee": "Semak fi dan amaun urus niaga.",
+  "entryReferencePrice": "Gunakan harga rujukan",
+  "entrySellAll": "Jual semua",
+  "entryDividendSharesHint":
+      "Masukkan bilangan saham yang digunakan untuk mengira dividen ini. Bilangan ini boleh berbeza daripada pegangan semasa.",
+  "entryGrossDividend": "Dividen kasar",
+  "entryTradeAmount": "Amaun urus niaga",
+  "entryTax": "Cukai pegangan",
+  "entryBuyTotal": "Jumlah kos belian",
+  "entrySharesAfter": "Saham selepas urus niaga",
+  "entrySaveRecord": "Simpan rekod {action}",
+  "entryCashHint":
+      "Rekodkan hasil jualan secara berasingan dalam aset tunai anda.",
+  "entryRecordOnly":
+      "Untuk rekod sahaja. Tiada pesanan akan dihantar kepada broker.",
+  "activityTitle": "Sejarah aset",
+  "activityAllAssets": "Semua aset",
+  "activityLast30": "30 hari lalu",
+  "activityAllTime": "Sepanjang masa",
+  "activityAll": "Semua",
+  "activityCreate": "Ditambah",
+  "activityEdit": "Disunting",
+  "activityRenew": "Diperbaharui",
+  "activityMove": "Kategori ditukar",
+  "activityDelete": "Dipadam",
+  "activityRetry": "Gagal dimuatkan. Ketik untuk cuba lagi.",
+  "activityEmpty": "Tiada aktiviti dalam tempoh ini",
+  "activityHistoryHint":
+      "Sejarah bermula dengan kemas kini ini. Perubahan baki bukan pulangan pelaburan.",
+  "activityDetails": "Butiran aktiviti",
+  "activityBefore": "Sebelum",
+  "activityAfter": "Selepas",
+  "activitySnapshotHint":
+      "Ini ialah petikan pada masa aktiviti dilakukan. Suntingan kemudian tidak mengubahnya.",
+  "activityEnabled": "Diaktifkan",
+  "activityDisabled": "Dinyahaktifkan",
+  "activityNote": "Nota",
+  "activitySaveNote": "Simpan nota",
+  "entrySellNet": "Hasil jualan bersih",
 };

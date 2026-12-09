@@ -1,0 +1,6 @@
+• Uji pembukaan, belian, jualan, pengesahan kedua bagi jual semua, bilangan saham dividen berasingan dan fi. Semak pratonton amaun.
+• Kemas kini daripada versi lama dan semak petikan aset, penapis, nota dan pemulihan sandaran, tema cerah/gelap, skrin sempit dan teks besar.
+
+Sejarah bermula dengan kemas kini ini tanpa membina semula masa lalu. Rekodkan jualan berasingan sebagai tunai. Semakan penutur asli, penyegerakan iCloud sebenar antara peranti dan aliran pada peranti fizikal belum disahkan. Kotak pasir TestFlight tidak dapat mengesahkan kelayakan pengguna lama dalam pengeluaran.
+
+https://github.com/bitlap/iAssets/issues

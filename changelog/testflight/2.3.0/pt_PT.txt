@@ -1,0 +1,6 @@
+• Teste a abertura, compra, venda, segunda confirmação da venda total, ações independentes por dividendo e comissões. Confira as pré-visualizações dos valores.
+• Atualize de uma versão anterior e verifique os instantâneos, filtros, notas e restauro de cópias de segurança, temas claro/escuro, ecrãs estreitos e texto grande.
+
+O histórico começa com esta atualização, sem reconstituir o passado. Registe as vendas separadamente como numerário. A revisão por falantes nativos, a sincronização real do iCloud entre dispositivos e os percursos em aparelhos físicos não foram verificados. O ambiente de testes do TestFlight não verifica a elegibilidade de utilizadores antigos em produção.
+
+https://github.com/bitlap/iAssets/issues

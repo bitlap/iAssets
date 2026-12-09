@@ -1,3 +1,4 @@
+import '../models/asset_activity.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -191,6 +192,7 @@ class IcloudStorage {
           return;
         }
         await local.writeAsString(cloudContent);
+        await local.setLastModified(cloudTime);
         debugPrint(
           '[${DateTime.now().toString().substring(11, 19)}][iCloud] ===> 从 iCloud 同步到本地: $name',
         );
@@ -270,7 +272,7 @@ class IcloudStorage {
     await _syncToCloud(intradayProfitFile);
   }
 
-  // Serialize asset reads, automatic renewal and saves within this isolate.
+  // 在当前 isolate 内串行处理资产读取、自动转存及保存。
   static bool _assetBusy = false;
   static final List<void Function()> _assetJobs = [];
 
@@ -306,13 +308,72 @@ class IcloudStorage {
           asset is TimeDeposit ? asset.renewedThrough(now) : asset,
       ];
 
-  static Future<List<AssetBase>> _readAssets() async {
-    await ensureInit();
-    await _syncFromCloud(assetsFile);
-    return assetsFromJson(await readJson(_localPath!, assetsFile));
+  static Future<List<Map<String, dynamic>>> _readAssetState() async {
+    final file = File(localFilePath(_localPath!, assetStateFile));
+    if (!await file.exists()) return [];
+    // 状态文件损坏时必须报错，避免静默清空已有操作记录。
+    final state = (jsonDecode(await file.readAsString()) as List)
+        .cast<Map<String, dynamic>>();
+    if (state.length != 1 ||
+        state.single['version'] != 1 ||
+        state.single['activity'] is! List ||
+        state.single['assets'] is! List) {
+      throw const FormatException('Invalid asset state');
+    }
+    return state;
   }
 
-  /// Auto-renewals are committed before returning updated balances to any caller.
+  static Future<List<AssetBase>> _readAssets() async {
+    await ensureInit();
+    await _syncFromCloud(assetStateFile);
+    await _syncFromCloud(assetsFile);
+    final state = await _readAssetState();
+    if (state.isEmpty) {
+      // 升级时以旧资产作为起点，不补造历史操作记录。
+      return assetsFromJson(await readJson(_localPath!, assetsFile));
+    }
+    final current = assetsFromJson(
+      (state.single['assets'] as List).cast<Map<String, dynamic>>(),
+    );
+    final legacy = File(localFilePath(_localPath!, assetsFile));
+    final canonical = File(localFilePath(_localPath!, assetStateFile));
+    if (await legacy.exists() &&
+        (await legacy.lastModified()).isAfter(await canonical.lastModified())) {
+      // 旧设备仍写入 assets.json；合并较新的有效快照时，
+      // 保留已有操作记录，并记录资产变化。
+      List<AssetBase>? updated;
+      try {
+        updated = assetsFromJson(
+          (jsonDecode(await legacy.readAsString()) as List)
+              .cast<Map<String, dynamic>>(),
+        );
+      } catch (_) {
+        // 兼容文件损坏时保留主状态文件，不覆盖有效数据。
+      }
+      if (updated != null &&
+          jsonEncode(assetsToJson(updated)) !=
+              jsonEncode(assetsToJson(current))) {
+        final records = (state.single['activity'] as List).map(
+          (r) => AssetActivity.fromJson((r as Map).cast<String, dynamic>()),
+        );
+        await writeJson(_localPath!, assetStateFile, [
+          {
+            'version': 1,
+            'assets': assetsToJson(updated),
+            'activity': [
+              ...records,
+              ...AssetActivity.changes(current, updated),
+            ].map((r) => r.toJson()).toList(),
+          },
+        ], requireSuccess: true);
+        await _syncToCloud(assetStateFile);
+        return updated;
+      }
+    }
+    return current;
+  }
+
+  /// 自动转存必须先保存成功，再向调用方返回更新后的余额。
   static Future<List<AssetBase>> loadAssets({
     bool renewDeposits = true,
     DateTime? asOf,
@@ -354,32 +415,101 @@ class IcloudStorage {
   static Future<void> saveAssets(
     List<AssetBase> assets, {
     bool requireSuccess = false,
+    List<AssetActivity>? restoredActivity,
   }) => _withAssetLock(() async {
     final updated = _renewDeposits(assets, DateTime.now());
     await _writeAssets(
       updated,
+      restoredActivity: restoredActivity,
       requireSuccess:
           requireSuccess ||
           updated.any((asset) => asset is TimeDeposit && asset.autoRenew),
     );
   });
 
+  static Future<List<AssetActivity>> _readActivity() async {
+    await ensureInit();
+    await _syncFromCloud(assetStateFile);
+    final state = await _readAssetState();
+    if (state.isEmpty) return [];
+    return (state.single['activity'] as List? ?? [])
+        .map(
+          (item) =>
+              AssetActivity.fromJson((item as Map).cast<String, dynamic>()),
+        )
+        .toList();
+  }
+
+  static Future<List<AssetActivity>> loadAssetActivity() =>
+      _withAssetLock(_readActivity);
+
+  static Future<void> annotateAssetActivity(
+    String id,
+    String note,
+  ) => _withAssetLock(() async {
+    if (note.length > 500) throw ArgumentError('Note exceeds 500 characters');
+    final assets = await _readAssets();
+    final records = await _readActivity();
+    final index = records.indexWhere((record) => record.id == id);
+    if (index < 0) throw StateError('Activity not found');
+    records[index] = records[index].withNote(note.trim());
+    await _writeAssets(assets, requireSuccess: true, restoredActivity: records);
+  });
+
   static Future<void> _writeAssets(
     List<AssetBase> assets, {
     required bool requireSuccess,
+    List<AssetActivity>? restoredActivity,
   }) async {
-    await ensureInit();
-    await writeJson(
-      _localPath!,
-      assetsFile,
-      assetsToJson(assets),
-      requireSuccess: requireSuccess,
-    );
+    final previous = await _readAssets();
+    final categoryNames = <String, String>{
+      for (final category in await SettingsService.getAssetCategories())
+        if (category['customName'] is String)
+          category['id'] as String: category['customName'] as String,
+    };
+    Map<String, dynamic>? snapshot(Map<String, dynamic>? data) => data == null
+        ? null
+        : {
+            ...data,
+            if (categoryNames[data['categoryId']] != null)
+              '_categoryName': categoryNames[data['categoryId']],
+          };
+    final activity =
+        restoredActivity ??
+        [
+          ...await _readActivity(),
+          for (final change in AssetActivity.changes(previous, assets))
+            AssetActivity(
+              id: change.id,
+              assetId: change.assetId,
+              action: change.action,
+              time: change.time,
+              before: snapshot(change.before),
+              after: snapshot(change.after),
+            ),
+        ];
+    // 余额与操作记录一起原子保存，也覆盖清空全部资产的情况。
+    // 提交成功后，旧格式文件仅作为兼容镜像写入。
+    await writeJson(_localPath!, assetStateFile, [
+      {
+        'version': 1,
+        'assets': assetsToJson(assets),
+        'activity': activity.map((record) => record.toJson()).toList(),
+      },
+    ], requireSuccess: true);
     try {
+      await writeJson(
+        _localPath!,
+        assetsFile,
+        assetsToJson(assets),
+        requireSuccess: true,
+      );
+      await _syncToCloud(assetStateFile);
       await _syncToCloud(assetsFile);
     } catch (error) {
-      if (!requireSuccess) rethrow;
-      debugPrint('Asset cloud sync deferred after local save: $error');
+      debugPrint(
+        'Asset mirror/cloud sync deferred after atomic local save: $error',
+      );
     }
   }
 

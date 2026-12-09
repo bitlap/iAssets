@@ -1,9 +1,12 @@
 # 更新日志与产品描述
 
-[2.2.0](2.2.0.md) 的更新说明覆盖语言注册表中的全部 33 种语言，当前源码和内测说明对应 [TestFlight 构建 27](../docs/release-checks/2.2.0-27-testflight.md)。App Store 已从原构建 22 替换为 [构建 27 并重新送审](../docs/release-checks/2.2.0-27-app-store.md)，32 个平台语言条目的商店文案已同步并回读一致，最新状态为等待审核。GitHub Release 仅显示简体中文、繁体中文和英文；本地更新日志保留全部语言。GitHub Latest、内测可用和商店上架是不同状态，完整时序见 [发布记录索引](../docs/release-checks/README.md)。
+当前源码版本为 **2.3.0+28**，[2.3.0 更新说明](2.3.0.md) 已覆盖语言注册表中的全部 33 种语言。本轮只修改源码与本地文案，未上传 TestFlight、提交商店审核或发布 GitHub Release。
+
+上一轮 2.2.0 的内测说明对应 [TestFlight 构建 27](../docs/release-checks/2.2.0-27-testflight.md)。App Store 从原构建 22 替换为 [构建 27 并重新送审](../docs/release-checks/2.2.0-27-app-store.md) 的结果按该次记录保留，不代表当前后台状态。GitHub Release 仅显示简体中文、繁体中文和英文；本地更新日志保留全部语言。GitHub Latest、内测可用和商店上架是不同状态，完整时序见 [发布记录索引](../docs/release-checks/README.md)。
 
 ## 版本记录
 
+- [2.3.0](2.3.0.md)：统一交易表单、独立派息股数、资产操作记录及深浅主题修复。
 - [2.2.0](2.2.0.md)：定期本息及自动转存、同模板修改分类、33 种语言和卡片布局改进。
 - [2.1.0](2.1.0.md)：应用锁、隐藏金额和资产组件。
 - [2.0.1](2.0.1.md)：更新截图。
@@ -35,5 +38,5 @@
 - 按 [Changelog 写作规则](../RELEASE_CHECKLIST.md#changelog-写作规则) 简述用户能感知的变化，保持各语言主题及顺序一致。
 - `python3 scripts/check_release_notes.py` 核对当前版本的全量语言、条目数量和产品描述源文件。
 - `python3 scripts/test_release_notes.py` 验证缺失语言、英文回退及缺失产品文案等情况会被拒绝。
-- `python3 scripts/github_release_notes.py --version 2.2.0` 提取 GitHub 使用的中简、中繁和英文；`python3 scripts/test_github_release_notes.py` 验证筛选及缺失语言检查。
+- `python3 scripts/github_release_notes.py --version 2.3.0` 提取 GitHub 使用的中简、中繁和英文；`python3 scripts/test_github_release_notes.py` 验证筛选及缺失语言检查。
 - 自动化不代替母语校对、真机测试或后台发布验证；实现、测试日志和提交记录写入发布检查记录。

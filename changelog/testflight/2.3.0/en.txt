@@ -1,0 +1,6 @@
+• Test opening, buying, selling, the second confirmation for selling all, independent dividend shares and fees. Check the amount previews.
+• Upgrade from an older version and check asset snapshots, filters, notes and backup restoration, plus light/dark themes, narrow screens and large text.
+
+History starts with this update; past activity is not reconstructed. Record sale proceeds separately as cash. Native-language review, real cross-device iCloud sync and physical-device flows remain unverified. TestFlight uses a sandbox and cannot verify production legacy-user eligibility.
+
+https://github.com/bitlap/iAssets/issues

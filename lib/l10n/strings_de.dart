@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDe = {
   "appName": "iAssets",
   "btnClose": "Okay",
@@ -233,9 +233,9 @@ const Map<String, String> stringsDe = {
   "editPricePlaceholder": "Geben Sie den Preis ein",
   "editFeeLabel": "Gebühr (optional)",
   "editFeePlaceholder": "Gebühr eingeben",
-  "editAddSharesLabel": "Freigaben zum Hinzufügen",
-  "editReduceSharesLabel": "Anteile reduzieren",
-  "editAddSharesHint": "Geben Sie die hinzuzufügenden Anteile ein",
+  "editAddSharesLabel": "Zu kaufende Aktien",
+  "editReduceSharesLabel": "Zu verkaufende Aktien",
+  "editAddSharesHint": "Anzahl der zu kaufenden Aktien eingeben",
   "editReduceSharesHint": "Geben Sie die zu reduzierenden Anteile ein",
   "editInvalidInput":
       "Geben Sie eine gültige Aktienanzahl und einen gültigen Preis ein",
@@ -252,7 +252,7 @@ const Map<String, String> stringsDe = {
   "dividendSuccess": "Dividende verbucht",
   "dividendEditTitle": "Dividende bearbeiten",
   "dividendEditAmountLabel": "Dividende pro Aktie",
-  "dividendEditSharesLabel": "Gehaltene Aktien",
+  "dividendEditSharesLabel": "Aktienzahl für diese Dividende",
   "dividendEditDateLabel": "Dividendendatum",
   "searchTitle": "Aktie hinzufügen",
   "searchHint": "Suche nach Name oder Code (z. B. AAPL, Tencent)",
@@ -273,7 +273,7 @@ const Map<String, String> stringsDe = {
   "searchBuyPrice": "Kaufpreis",
   "searchBuyPriceHint": "Kaufpreis eingeben",
   "searchShares": "Aktien",
-  "searchSharesHint": "Geben Sie die Anzahl der Aktien ein",
+  "searchSharesHint": "Anzahl der Aktien eingeben",
   "searchInvalidPrice": "Geben Sie einen gültigen Kaufpreis ein",
   "searchInvalidShares": "Geben Sie eine gültige Anzahl an Aktien ein",
   "searchQuoteUnavailable": "Nicht verfügbar",
@@ -749,4 +749,43 @@ const Map<String, String> stringsDe = {
   "depositAutoRenewHint":
       "Bei Fälligkeit werden Kapital und Zinsen zum gleichen Satz und für die gleiche Laufzeit erneut angelegt. Verpasste Verlängerungen werden beim nächsten Öffnen nachgeholt. Beträge sind geschätzt; bitte mit der Bank abgleichen.",
   "depositMaturityDate": "Fällig {date}",
+  "entryCurrentShares": "Aktueller Aktienbestand",
+  "entryInvalidFee": "Bitte Gebühren und Handelsbetrag prüfen.",
+  "entryReferencePrice": "Referenzkurs übernehmen",
+  "entrySellAll": "Alle verkaufen",
+  "entryDividendSharesHint":
+      "Geben Sie die Aktienzahl ein, die dieser Dividende zugrunde liegt. Sie kann vom aktuellen Bestand abweichen.",
+  "entryGrossDividend": "Bruttodividende",
+  "entryTradeAmount": "Handelsbetrag",
+  "entryTax": "Quellensteuer",
+  "entryBuyTotal": "Gesamtkaufkosten",
+  "entrySharesAfter": "Aktienbestand nach Handel",
+  "entrySaveRecord": "Eintrag speichern: {action}",
+  "entryCashHint": "Verkaufserlöse bitte separat im Barvermögen erfassen.",
+  "entryRecordOnly":
+      "Nur zur Dokumentation. Es wird keine Order an einen Broker gesendet.",
+  "activityTitle": "Vermögenshistorie",
+  "activityAllAssets": "Alle Vermögenswerte",
+  "activityLast30": "Letzte 30 Tage",
+  "activityAllTime": "Gesamter Zeitraum",
+  "activityAll": "Alle",
+  "activityCreate": "Hinzugefügt",
+  "activityEdit": "Bearbeitet",
+  "activityRenew": "Verlängert",
+  "activityMove": "Kategorie geändert",
+  "activityDelete": "Gelöscht",
+  "activityRetry": "Laden fehlgeschlagen. Zum Wiederholen tippen.",
+  "activityEmpty": "Keine Vorgänge in diesem Zeitraum",
+  "activityHistoryHint":
+      "Die Historie beginnt mit diesem Update. Saldoänderungen sind keine Anlagerenditen.",
+  "activityDetails": "Vorgangsdetails",
+  "activityBefore": "Vorher",
+  "activityAfter": "Nachher",
+  "activitySnapshotHint":
+      "Dies sind Momentaufnahmen zum Zeitpunkt des Vorgangs. Spätere Änderungen überschreiben sie nicht.",
+  "activityEnabled": "Aktiviert",
+  "activityDisabled": "Deaktiviert",
+  "activityNote": "Notiz",
+  "activitySaveNote": "Notiz speichern",
+  "entrySellNet": "Nettoverkaufserlös",
 };

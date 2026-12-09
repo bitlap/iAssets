@@ -1,0 +1,89 @@
+import 'dart:convert';
+import 'asset_account.dart';
+
+/// 保存操作前后的不可变快照，资产删除后仍可查看当时信息。
+class AssetActivity {
+  final String id, assetId, action;
+  final String note;
+  final DateTime time;
+  final Map<String, dynamic>? before, after;
+  AssetActivity({
+    required this.id,
+    required this.assetId,
+    required this.action,
+    required this.time,
+    this.note = '',
+    Map<String, dynamic>? before,
+    Map<String, dynamic>? after,
+  }) : before = before == null ? null : Map.unmodifiable(before),
+       after = after == null ? null : Map.unmodifiable(after);
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'assetId': assetId,
+    'action': action,
+    'note': note,
+    'time': time.toIso8601String(),
+    'before': before,
+    'after': after,
+  };
+  factory AssetActivity.fromJson(Map<String, dynamic> json) => AssetActivity(
+    id: json['id'] as String,
+    assetId: json['assetId'] as String,
+    action: json['action'] as String,
+    note: json['note'] as String? ?? '',
+    time: DateTime.parse(json['time'] as String),
+    before: (json['before'] as Map?)?.cast<String, dynamic>(),
+    after: (json['after'] as Map?)?.cast<String, dynamic>(),
+  );
+
+  AssetActivity withNote(String value) => AssetActivity(
+    id: id,
+    assetId: assetId,
+    action: action,
+    time: time,
+    before: before,
+    after: after,
+    note: value,
+  );
+
+  static List<AssetActivity> changes(
+    List<AssetBase> before,
+    List<AssetBase> after, {
+    DateTime? time,
+  }) {
+    final now = time ?? DateTime.now();
+    final old = {for (final asset in before) asset.id: asset.toJson()};
+    final current = {for (final asset in after) asset.id: asset.toJson()};
+    Map<String, dynamic>? comparable(Map<String, dynamic>? item) => item == null
+        ? null
+        : (Map<String, dynamic>.of(item)
+            ..remove('sortOrder')
+            ..remove('updatedAt')
+            ..remove('createdAt'));
+    final result = <AssetActivity>[];
+    for (final id in {...old.keys, ...current.keys}) {
+      final a = old[id], b = current[id];
+      if (jsonEncode(comparable(a)) == jsonEncode(comparable(b))) continue;
+      final action = a == null
+          ? 'create'
+          : b == null
+          ? 'delete'
+          : (a['categoryId'] ?? a['type']) != (b['categoryId'] ?? b['type'])
+          ? 'move'
+          : a['type'] == 'timeDeposit' && a['startDate'] != b['startDate']
+          ? 'renew'
+          : 'edit';
+      result.add(
+        AssetActivity(
+          id: '${now.microsecondsSinceEpoch}:${result.length}:$id',
+          assetId: id,
+          action: action,
+          time: now,
+          before: a,
+          after: b,
+        ),
+      );
+    }
+    return result;
+  }
+}

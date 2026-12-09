@@ -1,0 +1,6 @@
+• Uji pembukaan, pembelian, penjualan, konfirmasi kedua untuk menjual semua, jumlah saham dividen tersendiri dan biaya. Periksa pratinjau nilai.
+• Perbarui dari versi lama lalu periksa cuplikan aset, filter, catatan dan pemulihan cadangan, tema terang/gelap, layar sempit dan teks besar.
+
+Riwayat dimulai sejak pembaruan ini tanpa menyusun ulang masa lalu. Catat hasil penjualan sebagai kas secara terpisah. Tinjauan penutur asli, sinkronisasi iCloud nyata antarperangkat dan alur pada perangkat fisik belum diverifikasi. Sandbox TestFlight tidak dapat memverifikasi kelayakan pengguna lama di produksi.
+
+https://github.com/bitlap/iAssets/issues

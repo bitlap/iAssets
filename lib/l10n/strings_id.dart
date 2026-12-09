@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
   "appName": "iAssets",
   "btnClose": "Oke",
@@ -229,9 +229,9 @@ const Map<String, String> stringsId = {
   "editPricePlaceholder": "Masukkan harga",
   "editFeeLabel": "Biaya (opsional)",
   "editFeePlaceholder": "Masukkan biaya",
-  "editAddSharesLabel": "Bagikan untuk ditambahkan",
-  "editReduceSharesLabel": "Bagikan untuk dikurangi",
-  "editAddSharesHint": "Masukkan bagian yang ingin ditambahkan",
+  "editAddSharesLabel": "Jumlah saham untuk dibeli",
+  "editReduceSharesLabel": "Jumlah saham untuk dijual",
+  "editAddSharesHint": "Masukkan jumlah saham yang akan dibeli",
   "editReduceSharesHint": "Masukkan bagian yang akan dikurangi",
   "editInvalidInput": "Masukkan jumlah saham dan harga yang valid",
   "editOverflow":
@@ -247,7 +247,7 @@ const Map<String, String> stringsId = {
   "dividendSuccess": "Dividen dicatat",
   "dividendEditTitle": "Sunting Dividen",
   "dividendEditAmountLabel": "Dividen Per Saham",
-  "dividendEditSharesLabel": "Saham yang Dimiliki",
+  "dividendEditSharesLabel": "Jumlah saham untuk dividen ini",
   "dividendEditDateLabel": "Tanggal Dividen",
   "searchTitle": "Tambah saham",
   "searchHint": "Cari berdasarkan nama atau kode (misalnya AAPL, Tencent)",
@@ -266,8 +266,8 @@ const Map<String, String> stringsId = {
   "searchRealtimePrice": "Harga Langsung",
   "searchBuyPrice": "Harga Beli",
   "searchBuyPriceHint": "Masukkan harga beli",
-  "searchShares": "Bagikan",
-  "searchSharesHint": "Masukkan jumlah share",
+  "searchShares": "Jumlah saham",
+  "searchSharesHint": "Masukkan jumlah saham",
   "searchInvalidPrice": "Masukkan harga beli yang valid",
   "searchInvalidShares": "Masukkan jumlah saham yang valid",
   "searchQuoteUnavailable": "Tidak tersedia",
@@ -729,4 +729,43 @@ const Map<String, String> stringsId = {
   "depositAutoRenewHint":
       "Saat jatuh tempo, pokok dan bunga diperpanjang dengan suku bunga dan tenor yang sama. Perpanjangan tertunda diterapkan saat aplikasi dibuka kembali. Nilainya perkiraan; cocokkan dengan bank.",
   "depositMaturityDate": "Jatuh tempo {date}",
+  "entryCurrentShares": "Jumlah saham saat ini",
+  "entryInvalidFee": "Periksa biaya dan nilai transaksi.",
+  "entryReferencePrice": "Gunakan harga acuan",
+  "entrySellAll": "Jual semua",
+  "entryDividendSharesHint":
+      "Masukkan jumlah saham yang digunakan untuk menghitung dividen ini. Jumlahnya boleh berbeda dari kepemilikan saat ini.",
+  "entryGrossDividend": "Dividen bruto",
+  "entryTradeAmount": "Nilai transaksi",
+  "entryTax": "Potongan pajak",
+  "entryBuyTotal": "Total biaya pembelian",
+  "entrySharesAfter": "Saham setelah transaksi",
+  "entrySaveRecord": "Simpan catatan {action}",
+  "entryCashHint": "Catat hasil penjualan secara terpisah dalam aset kas Anda.",
+  "entryRecordOnly":
+      "Hanya untuk pencatatan. Tidak ada order yang dikirim ke broker.",
+  "activityTitle": "Riwayat aset",
+  "activityAllAssets": "Semua aset",
+  "activityLast30": "30 hari terakhir",
+  "activityAllTime": "Sepanjang waktu",
+  "activityAll": "Semua",
+  "activityCreate": "Ditambahkan",
+  "activityEdit": "Diubah",
+  "activityRenew": "Diperpanjang",
+  "activityMove": "Kategori diubah",
+  "activityDelete": "Dihapus",
+  "activityRetry": "Gagal memuat. Ketuk untuk mencoba lagi.",
+  "activityEmpty": "Tidak ada aktivitas pada periode ini",
+  "activityHistoryHint":
+      "Riwayat dimulai sejak pembaruan ini. Perubahan saldo bukan imbal hasil investasi.",
+  "activityDetails": "Detail aktivitas",
+  "activityBefore": "Sebelum",
+  "activityAfter": "Sesudah",
+  "activitySnapshotHint":
+      "Ini adalah cuplikan saat aktivitas dilakukan. Perubahan berikutnya tidak mengubahnya.",
+  "activityEnabled": "Aktif",
+  "activityDisabled": "Nonaktif",
+  "activityNote": "Catatan",
+  "activitySaveNote": "Simpan catatan",
+  "entrySellNet": "Hasil bersih penjualan",
 };

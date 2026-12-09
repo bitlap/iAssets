@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
   "appName": "iAssets",
   "btnClose": "OK",
@@ -228,11 +228,11 @@ const Map<String, String> stringsRo = {
   "opConfirmDelete": "Confirmați ștergerea",
   "editPriceHint": "Preț",
   "editPricePlaceholder": "Introduceți prețul",
-  "editFeeLabel": "Taxa (optional)",
-  "editFeePlaceholder": "Introdu taxa",
-  "editAddSharesLabel": "Partajări de adăugat",
-  "editReduceSharesLabel": "Acțiuni de redus",
-  "editAddSharesHint": "Introduceți share-uri pentru a adăuga",
+  "editFeeLabel": "Comision (opțional)",
+  "editFeePlaceholder": "Introdu comisionul",
+  "editAddSharesLabel": "Număr de acțiuni de cumpărat",
+  "editReduceSharesLabel": "Număr de acțiuni de vândut",
+  "editAddSharesHint": "Introdu numărul de acțiuni de cumpărat",
   "editReduceSharesHint": "Introduceți acțiuni pentru a reduce",
   "editInvalidInput": "Introduceți un număr valid de acțiuni și preț",
   "editOverflow": "Nu se pot reduce mai multe acțiuni decât cele deținute",
@@ -247,7 +247,7 @@ const Map<String, String> stringsRo = {
   "dividendSuccess": "Dividende înregistrate",
   "dividendEditTitle": "Editați dividendul",
   "dividendEditAmountLabel": "Dividende pe acțiune",
-  "dividendEditSharesLabel": "Acțiuni deținute",
+  "dividendEditSharesLabel": "Acțiuni pentru acest dividend",
   "dividendEditDateLabel": "Data dividendului",
   "searchTitle": "Adaugă acțiune",
   "searchHint": "Căutați după nume sau cod (de exemplu, AAPL, Tencent)",
@@ -267,7 +267,7 @@ const Map<String, String> stringsRo = {
   "searchBuyPrice": "Preț de cumpărare",
   "searchBuyPriceHint": "Introduceți prețul de cumpărare",
   "searchShares": "Acțiuni",
-  "searchSharesHint": "Introduceți numărul de acțiuni",
+  "searchSharesHint": "Introdu numărul de acțiuni",
   "searchInvalidPrice": "Introduceți un preț de cumpărare valid",
   "searchInvalidShares": "Introduceți un număr valid de acțiuni",
   "searchQuoteUnavailable": "Indisponibil",
@@ -736,4 +736,44 @@ const Map<String, String> stringsRo = {
   "depositAutoRenewHint":
       "La scadență, principalul și dobânda se reînnoiesc cu aceeași rată și perioadă. Reînnoirile omise se calculează la următoarea deschidere a aplicației. Sumele sunt estimative; verifică-le cu banca.",
   "depositMaturityDate": "Scadență {date}",
+  "entryCurrentShares": "Număr actual de acțiuni",
+  "entryInvalidFee": "Verifică comisionul și valoarea tranzacției.",
+  "entryReferencePrice": "Folosește prețul de referință",
+  "entrySellAll": "Vinde tot",
+  "entryDividendSharesHint":
+      "Introdu numărul de acțiuni folosit la calcularea acestui dividend. Poate fi diferit de deținerea actuală.",
+  "entryGrossDividend": "Dividend brut",
+  "entryTradeAmount": "Valoarea tranzacției",
+  "entryTax": "Impozit reținut la sursă",
+  "entryBuyTotal": "Cost total de cumpărare",
+  "entrySharesAfter": "Acțiuni după tranzacție",
+  "entrySaveRecord": "Salvează înregistrarea: {action}",
+  "entryCashHint":
+      "Înregistrează separat încasările din vânzare în activele în numerar.",
+  "entryRecordOnly":
+      "Doar pentru evidență. Nu se trimite niciun ordin către un broker.",
+  "activityTitle": "Istoricul activelor",
+  "activityAllAssets": "Toate activele",
+  "activityLast30": "Ultimele 30 de zile",
+  "activityAllTime": "Întreaga perioadă",
+  "activityAll": "Toate",
+  "activityCreate": "Adăugat",
+  "activityEdit": "Editat",
+  "activityRenew": "Reînnoit",
+  "activityMove": "Categorie schimbată",
+  "activityDelete": "Șters",
+  "activityRetry": "Nu s-a putut încărca. Atinge pentru a reîncerca.",
+  "activityEmpty": "Nicio activitate în această perioadă",
+  "activityHistoryHint":
+      "Istoricul începe cu această actualizare. Modificările soldului nu sunt randamente ale investițiilor.",
+  "activityDetails": "Detalii activitate",
+  "activityBefore": "Înainte",
+  "activityAfter": "După",
+  "activitySnapshotHint":
+      "Acestea sunt instantanee din momentul operațiunii. Editările ulterioare nu le modifică.",
+  "activityEnabled": "Activat",
+  "activityDisabled": "Dezactivat",
+  "activityNote": "Notă",
+  "activitySaveNote": "Salvează nota",
+  "entrySellNet": "Încasări nete din vânzare",
 };

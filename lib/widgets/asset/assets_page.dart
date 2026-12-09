@@ -1,3 +1,4 @@
+import 'asset_activity_page.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -476,7 +477,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           adjEnd--;
         }
         if (newIndex <= sectionStart || newIndex > adjEnd) {
-          // Destination indices refer to the list after removing the dragged card.
+          // 目标下标以移除被拖动卡片后的列表为准。
           final remainingItems = List<AssetFlatItem>.of(_flatItems)
             ..removeAt(oldIndex);
           String? targetId;
@@ -814,6 +815,22 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                   onCurrencyTap: _showCurrencyMenu,
                 ),
               ),
+              SliverToBoxAdapter(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
+                    key: const ValueKey('asset-activity'),
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => const AssetActivityPage(),
+                      ),
+                    ),
+                    icon: const Icon(Icons.history, size: 18),
+                    label: Text(L10n.t('activityTitle')),
+                  ),
+                ),
+              ),
               if (_flatItems.isNotEmpty)
                 const SliverToBoxAdapter(child: SizedBox(height: 4)),
               if (_flatItems.isEmpty)
@@ -971,7 +988,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           if (_isLoading || !await _confirmDelete(asset) || !mounted) {
             return false;
           }
-          // Keep the card until the transaction commits; failed saves can undo the swipe.
+          // 保存成功后才移除卡片；保存失败时保留卡片，允许重试。
           await _deleteAsset(asset.id);
           return false;
         },

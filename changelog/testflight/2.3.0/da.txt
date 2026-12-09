@@ -1,0 +1,6 @@
+• Test åbning, køb, salg, den anden bekræftelse ved salg af alt, særskilt aktieantal for udbytte og gebyrer. Kontrollér beløbsvisningen.
+• Opdatér fra en ældre version, og kontrollér øjebliksbilleder, filtre, noter og gendannelse af sikkerhedskopier, lyst/mørkt tema, smalle skærme og stor tekst.
+
+Historikken starter med denne opdatering uden at genskabe tidligere aktivitet. Registrér salg separat som kontanter. Modersmålsrevision, reel iCloud-synkronisering mellem enheder og forløb på fysiske enheder er ikke verificeret. TestFlight-sandkassen kan ikke verificere ældre brugeres berettigelse i produktion.
+
+https://github.com/bitlap/iAssets/issues

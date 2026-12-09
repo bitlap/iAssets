@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtPt = {
   "appName": "iAssets",
   "btnClose": "OK",
@@ -233,9 +233,9 @@ const Map<String, String> stringsPtPt = {
   "editPricePlaceholder": "Insira o preço",
   "editFeeLabel": "Taxa (opcional)",
   "editFeePlaceholder": "Introduza a taxa",
-  "editAddSharesLabel": "Partilhas para adicionar",
-  "editReduceSharesLabel": "Ações para reduzir",
-  "editAddSharesHint": "Insira partilhas para adicionar",
+  "editAddSharesLabel": "Ações a comprar",
+  "editReduceSharesLabel": "Ações a vender",
+  "editAddSharesHint": "Indique o número de ações a comprar",
   "editReduceSharesHint": "Insira ações para reduzir",
   "editInvalidInput": "Introduza um número válido de ações e preço",
   "editOverflow": "Não é possível reduzir mais ações do que as detidas",
@@ -250,7 +250,7 @@ const Map<String, String> stringsPtPt = {
   "dividendSuccess": "Dividendo registado",
   "dividendEditTitle": "Editar Dividendo",
   "dividendEditAmountLabel": "Dividendo por ação",
-  "dividendEditSharesLabel": "Ações detidas",
+  "dividendEditSharesLabel": "Ações deste dividendo",
   "dividendEditDateLabel": "Data do Dividendo",
   "searchTitle": "Adicionar ação",
   "searchHint": "Pesquise por nome ou código (por exemplo, AAPL, Tencent)",
@@ -270,9 +270,9 @@ const Map<String, String> stringsPtPt = {
   "searchBuyPrice": "Preço de compra",
   "searchBuyPriceHint": "Introduza o preço de compra",
   "searchShares": "Ações",
-  "searchSharesHint": "Introduza o número de ações",
+  "searchSharesHint": "Indique o número de ações",
   "searchInvalidPrice": "Introduza um preço de compra válido",
-  "searchInvalidShares": "Introduza um número válido de partilhas",
+  "searchInvalidShares": "Indique um número válido de ações",
   "searchQuoteUnavailable": "Indisponível",
   "recordsOpTab": "Negociações",
   "recordsDivTab": "Dividendos",
@@ -738,4 +738,44 @@ const Map<String, String> stringsPtPt = {
   "depositAutoRenewHint":
       "No vencimento, renova o capital e os juros com a mesma taxa e prazo. As renovações pendentes são aplicadas na próxima abertura da app. Os valores são estimados; confirme com o banco.",
   "depositMaturityDate": "Vencimento {date}",
+  "entryCurrentShares": "Ações atuais",
+  "entryInvalidFee": "Verifique a comissão e o valor da operação.",
+  "entryReferencePrice": "Usar cotação de referência",
+  "entrySellAll": "Vender tudo",
+  "entryDividendSharesHint":
+      "Indique o número de ações utilizado para calcular este dividendo. Pode ser diferente da posição atual.",
+  "entryGrossDividend": "Dividendo bruto",
+  "entryTradeAmount": "Valor da operação",
+  "entryTax": "Retenção na fonte",
+  "entryBuyTotal": "Custo total de compra",
+  "entrySharesAfter": "Ações após a operação",
+  "entrySaveRecord": "Guardar registo: {action}",
+  "entryCashHint":
+      "Registe separadamente o produto da venda nos seus ativos em numerário.",
+  "entryRecordOnly":
+      "Apenas para registo. Não será enviada nenhuma ordem a uma corretora.",
+  "activityTitle": "Histórico de ativos",
+  "activityAllAssets": "Todos os ativos",
+  "activityLast30": "Últimos 30 dias",
+  "activityAllTime": "Todo o período",
+  "activityAll": "Tudo",
+  "activityCreate": "Adicionado",
+  "activityEdit": "Editado",
+  "activityRenew": "Renovado",
+  "activityMove": "Mudança de categoria",
+  "activityDelete": "Eliminado",
+  "activityRetry": "Não foi possível carregar. Toque para tentar novamente.",
+  "activityEmpty": "Sem operações neste período",
+  "activityHistoryHint":
+      "O histórico começa com esta atualização. As variações de saldo não são rendimentos de investimento.",
+  "activityDetails": "Detalhes da operação",
+  "activityBefore": "Antes",
+  "activityAfter": "Depois",
+  "activitySnapshotHint":
+      "São instantâneos do momento da operação. As edições posteriores não os alteram.",
+  "activityEnabled": "Ativado",
+  "activityDisabled": "Desativado",
+  "activityNote": "Nota",
+  "activitySaveNote": "Guardar nota",
+  "entrySellNet": "Produto líquido da venda",
 };

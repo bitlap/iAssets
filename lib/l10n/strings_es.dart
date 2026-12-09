@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEs = {
   "appName": "iAssets",
   "btnClose": "bien",
@@ -231,11 +231,11 @@ const Map<String, String> stringsEs = {
   "opConfirmDelete": "Confirmar eliminación",
   "editPriceHint": "Precio",
   "editPricePlaceholder": "Introduce el precio",
-  "editFeeLabel": "Tarifa (opcional)",
-  "editFeePlaceholder": "Introducir tarifa",
-  "editAddSharesLabel": "Acciones para agregar",
-  "editReduceSharesLabel": "Acciones para reducir",
-  "editAddSharesHint": "Ingrese acciones para agregar",
+  "editFeeLabel": "Comisión (opcional)",
+  "editFeePlaceholder": "Introduce la comisión",
+  "editAddSharesLabel": "Acciones que comprar",
+  "editReduceSharesLabel": "Acciones que vender",
+  "editAddSharesHint": "Introduce el número de acciones que quieres comprar",
   "editReduceSharesHint": "Introduzca acciones para reducir",
   "editInvalidInput": "Ingrese un número válido de acciones y precio",
   "editOverflow": "No se pueden reducir más acciones de las que se tienen",
@@ -250,7 +250,7 @@ const Map<String, String> stringsEs = {
   "dividendSuccess": "Dividendo registrado",
   "dividendEditTitle": "Editar dividendo",
   "dividendEditAmountLabel": "Dividendo por acción",
-  "dividendEditSharesLabel": "Acciones mantenidas",
+  "dividendEditSharesLabel": "Acciones para este dividendo",
   "dividendEditDateLabel": "Fecha del dividendo",
   "searchTitle": "Añadir acción",
   "searchHint": "Buscar por nombre o código (por ejemplo, AAPL, Tencent)",
@@ -271,7 +271,7 @@ const Map<String, String> stringsEs = {
   "searchBuyPrice": "Precio de compra",
   "searchBuyPriceHint": "Introduzca el precio de compra",
   "searchShares": "Acciones",
-  "searchSharesHint": "Introduzca el número de acciones",
+  "searchSharesHint": "Introduce el número de acciones",
   "searchInvalidPrice": "Introduzca un precio de compra válido",
   "searchInvalidShares": "Ingrese un número válido de acciones",
   "searchQuoteUnavailable": "No disponible",
@@ -740,4 +740,44 @@ const Map<String, String> stringsEs = {
   "depositAutoRenewHint":
       "Al vencimiento se renuevan capital e intereses con la misma tasa y plazo. Las renovaciones pendientes se aplican al volver a abrir la app. Los importes son estimados; compáralos con los del banco.",
   "depositMaturityDate": "Vence {date}",
+  "entryCurrentShares": "Acciones actuales",
+  "entryInvalidFee": "Comprueba la comisión y el importe de la operación.",
+  "entryReferencePrice": "Usar precio de referencia",
+  "entrySellAll": "Vender todo",
+  "entryDividendSharesHint":
+      "Introduce el número de acciones usado para calcular este dividendo. Puede ser distinto de tu posición actual.",
+  "entryGrossDividend": "Dividendo bruto",
+  "entryTradeAmount": "Importe de la operación",
+  "entryTax": "Retención fiscal",
+  "entryBuyTotal": "Coste total de compra",
+  "entrySharesAfter": "Acciones tras la operación",
+  "entrySaveRecord": "Guardar registro: {action}",
+  "entryCashHint":
+      "Registra por separado el producto de la venta en tus activos en efectivo.",
+  "entryRecordOnly":
+      "Solo para llevar registros. No se enviará ninguna orden a un bróker.",
+  "activityTitle": "Historial de activos",
+  "activityAllAssets": "Todos los activos",
+  "activityLast30": "Últimos 30 días",
+  "activityAllTime": "Todo el período",
+  "activityAll": "Todo",
+  "activityCreate": "Añadido",
+  "activityEdit": "Editado",
+  "activityRenew": "Renovado",
+  "activityMove": "Cambio de categoría",
+  "activityDelete": "Eliminado",
+  "activityRetry": "No se pudo cargar. Toca para reintentar.",
+  "activityEmpty": "Sin operaciones en este período",
+  "activityHistoryHint":
+      "El historial comienza con esta actualización. Los cambios de saldo no son rendimientos de inversión.",
+  "activityDetails": "Detalles de la operación",
+  "activityBefore": "Antes",
+  "activityAfter": "Después",
+  "activitySnapshotHint":
+      "Son instantáneas del momento de la operación. Las ediciones posteriores no las modifican.",
+  "activityEnabled": "Activado",
+  "activityDisabled": "Desactivado",
+  "activityNote": "Nota",
+  "activitySaveNote": "Guardar nota",
+  "entrySellNet": "Importe neto de venta",
 };

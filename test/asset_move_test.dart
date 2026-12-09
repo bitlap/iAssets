@@ -248,7 +248,7 @@ void main() {
         expect(saved.map((a) => a.id), ['b', 'a']);
         expect(saved.every((a) => a is CurrentAccount), isTrue);
       });
-      // Moving into a nonempty compatible category in the opposite direction.
+      // 反向移入已有资产且填写模板兼容的分类。
       await tester.pump(const Duration(seconds: 4));
       await tester.pumpAndSettle();
       await tester.pumpWidget(const SizedBox.shrink());
@@ -289,7 +289,7 @@ void main() {
       CashAccount(id: 'a', balance: 100),
       CurrentAccount(id: 'b', balance: 200),
     ]);
-    final file = File('${storage.path}/assets.json');
+    final file = File('${storage.path}/asset_state.json');
     final backup = '${storage.path}/assets-backup.json';
     final before = file.readAsStringSync();
     file.renameSync(backup);

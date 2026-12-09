@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
   "appName": "iAssets",
   "btnClose": "OK",
@@ -228,9 +228,9 @@ const Map<String, String> stringsSv = {
   "editPricePlaceholder": "Ange pris",
   "editFeeLabel": "Avgift (valfritt)",
   "editFeePlaceholder": "Ange avgift",
-  "editAddSharesLabel": "Aktier att lägga till",
-  "editReduceSharesLabel": "Aktier att minska",
-  "editAddSharesHint": "Ange andelar att lägga till",
+  "editAddSharesLabel": "Antal aktier att köpa",
+  "editReduceSharesLabel": "Antal aktier att sälja",
+  "editAddSharesHint": "Ange antalet aktier att köpa",
   "editReduceSharesHint": "Ange andelar för att minska",
   "editInvalidInput": "Ange ett giltigt antal aktier och pris",
   "editOverflow": "Kan inte minska fler aktier än innehavet",
@@ -245,7 +245,7 @@ const Map<String, String> stringsSv = {
   "dividendSuccess": "Utdelning registrerad",
   "dividendEditTitle": "Redigera utdelning",
   "dividendEditAmountLabel": "Utdelning per aktie",
-  "dividendEditSharesLabel": "Innehavda aktier",
+  "dividendEditSharesLabel": "Aktier för denna utdelning",
   "dividendEditDateLabel": "Utdelningsdatum",
   "searchTitle": "Lägg till aktie",
   "searchHint": "Sök efter namn eller kod (t.ex. AAPL, Tencent)",
@@ -265,7 +265,7 @@ const Map<String, String> stringsSv = {
   "searchBuyPrice": "Köp Pris",
   "searchBuyPriceHint": "Ange köppris",
   "searchShares": "Aktier",
-  "searchSharesHint": "Ange antal aktier",
+  "searchSharesHint": "Ange antalet aktier",
   "searchInvalidPrice": "Ange ett giltigt köppris",
   "searchInvalidShares": "Ange ett giltigt antal aktier",
   "searchQuoteUnavailable": "Ej tillgänglig",
@@ -729,4 +729,44 @@ const Map<String, String> stringsSv = {
   "depositAutoRenewHint":
       "Vid förfall förnyas kapital och ränta med samma räntesats och löptid. Missade förnyelser beräknas nästa gång appen öppnas. Beloppen är uppskattningar; kontrollera dem mot banken.",
   "depositMaturityDate": "Förfaller {date}",
+  "entryCurrentShares": "Nuvarande antal aktier",
+  "entryInvalidFee": "Kontrollera avgiften och handelsbeloppet.",
+  "entryReferencePrice": "Använd referenskurs",
+  "entrySellAll": "Sälj allt",
+  "entryDividendSharesHint":
+      "Ange antalet aktier som användes för att beräkna denna utdelning. Det kan skilja sig från ditt nuvarande innehav.",
+  "entryGrossDividend": "Utdelning före skatt",
+  "entryTradeAmount": "Handelsbelopp",
+  "entryTax": "Källskatt",
+  "entryBuyTotal": "Total köpkostnad",
+  "entrySharesAfter": "Aktier efter affären",
+  "entrySaveRecord": "Spara post: {action}",
+  "entryCashHint":
+      "Registrera försäljningslikviden separat bland dina kontanta tillgångar.",
+  "entryRecordOnly":
+      "Endast för dokumentation. Ingen order skickas till en mäklare.",
+  "activityTitle": "Tillgångshistorik",
+  "activityAllAssets": "Alla tillgångar",
+  "activityLast30": "Senaste 30 dagarna",
+  "activityAllTime": "Hela perioden",
+  "activityAll": "Alla",
+  "activityCreate": "Tillagd",
+  "activityEdit": "Ändrad",
+  "activityRenew": "Förnyad",
+  "activityMove": "Kategori ändrad",
+  "activityDelete": "Raderad",
+  "activityRetry": "Kunde inte läsa in. Tryck för att försöka igen.",
+  "activityEmpty": "Ingen aktivitet under perioden",
+  "activityHistoryHint":
+      "Historiken börjar med denna uppdatering. Saldoförändringar är inte investeringsavkastning.",
+  "activityDetails": "Aktivitetsdetaljer",
+  "activityBefore": "Före",
+  "activityAfter": "Efter",
+  "activitySnapshotHint":
+      "Detta är ögonblicksbilder från åtgärdstillfället. Senare ändringar skriver inte över dem.",
+  "activityEnabled": "Aktiverad",
+  "activityDisabled": "Inaktiverad",
+  "activityNote": "Anteckning",
+  "activitySaveNote": "Spara anteckning",
+  "entrySellNet": "Nettoförsäljningslikvid",
 };

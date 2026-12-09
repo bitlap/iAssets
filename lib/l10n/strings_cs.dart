@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
   "appName": "iAssets",
   "btnClose": "OK",
@@ -227,14 +227,14 @@ const Map<String, String> stringsCs = {
   "editPricePlaceholder": "Zadejte cenu",
   "editFeeLabel": "Poplatek (volitelné)",
   "editFeePlaceholder": "Zadejte poplatek",
-  "editAddSharesLabel": "Sdílení k přidání",
-  "editReduceSharesLabel": "Akcie snížit",
-  "editAddSharesHint": "Zadejte podíly, které chcete přidat",
+  "editAddSharesLabel": "Počet akcií k nákupu",
+  "editReduceSharesLabel": "Počet akcií k prodeji",
+  "editAddSharesHint": "Zadejte počet akcií k nákupu",
   "editReduceSharesHint": "Zadejte akcie ke snížení",
   "editInvalidInput": "Zadejte platný počet akcií a cenu",
   "editOverflow": "Nelze snížit více akcií, než kolik drží",
   "deleteConfirmContent": "Smazat {symbol} ({name})?",
-  "dividendTitle": "Dividendu",
+  "dividendTitle": "Dividenda",
   "dividendDateLabel": "Datum dividendy",
   "dividendAmountLabel": "Dividenda na akcii",
   "dividendAmountHint": "Zadejte dividendu na akcii",
@@ -244,7 +244,7 @@ const Map<String, String> stringsCs = {
   "dividendSuccess": "Zaúčtovaná dividenda",
   "dividendEditTitle": "Upravit dividendu",
   "dividendEditAmountLabel": "Dividenda na akcii",
-  "dividendEditSharesLabel": "Držené akcie",
+  "dividendEditSharesLabel": "Počet akcií pro tuto dividendu",
   "dividendEditDateLabel": "Datum dividendy",
   "searchTitle": "Přidat akcii",
   "searchHint": "Vyhledávání podle názvu nebo kódu (např. AAPL, Tencent)",
@@ -725,4 +725,44 @@ const Map<String, String> stringsCs = {
   "depositAutoRenewHint":
       "Při splatnosti se jistina a úroky obnoví se stejnou sazbou a dobou. Zmeškaná obnovení se dopočítají při příštím otevření aplikace. Částky jsou odhady; ověřte je u banky.",
   "depositMaturityDate": "Splatnost {date}",
+  "entryCurrentShares": "Aktuální počet akcií",
+  "entryInvalidFee": "Zkontrolujte poplatek a částku obchodu.",
+  "entryReferencePrice": "Použít referenční cenu",
+  "entrySellAll": "Prodat vše",
+  "entryDividendSharesHint":
+      "Zadejte počet akcií, ze kterého byla tato dividenda vypočtena. Může se lišit od aktuálního počtu akcií.",
+  "entryGrossDividend": "Hrubá dividenda",
+  "entryTradeAmount": "Částka obchodu",
+  "entryTax": "Srážková daň",
+  "entryBuyTotal": "Celkové náklady na nákup",
+  "entrySharesAfter": "Akcie po obchodu",
+  "entrySaveRecord": "Uložit záznam: {action}",
+  "entryCashHint":
+      "Výnos z prodeje zaznamenejte zvlášť v hotovostních aktivech.",
+  "entryRecordOnly":
+      "Pouze pro evidenci. Brokerovi nebude odeslán žádný pokyn.",
+  "activityTitle": "Historie aktiv",
+  "activityAllAssets": "Všechna aktiva",
+  "activityLast30": "Posledních 30 dní",
+  "activityAllTime": "Celé období",
+  "activityAll": "Vše",
+  "activityCreate": "Přidáno",
+  "activityEdit": "Upraveno",
+  "activityRenew": "Obnoveno",
+  "activityMove": "Změněna kategorie",
+  "activityDelete": "Smazáno",
+  "activityRetry": "Načtení se nezdařilo. Klepnutím to zkuste znovu.",
+  "activityEmpty": "V tomto období nejsou žádné operace",
+  "activityHistoryHint":
+      "Historie začíná touto aktualizací. Změny zůstatku nejsou investiční výnosy.",
+  "activityDetails": "Podrobnosti operace",
+  "activityBefore": "Před",
+  "activityAfter": "Po",
+  "activitySnapshotHint":
+      "Jde o snímky v okamžiku operace. Pozdější úpravy je nepřepisují.",
+  "activityEnabled": "Zapnuto",
+  "activityDisabled": "Vypnuto",
+  "activityNote": "Poznámka",
+  "activitySaveNote": "Uložit poznámku",
+  "entrySellNet": "Čistý výnos z prodeje",
 };

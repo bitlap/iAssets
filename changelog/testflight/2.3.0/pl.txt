@@ -1,0 +1,6 @@
+• Sprawdź otwieranie pozycji, kupno, sprzedaż, drugie potwierdzenie sprzedaży całości, osobną liczbę akcji dywidendy i prowizje. Zweryfikuj podgląd kwot.
+• Zaktualizuj starszą wersję i sprawdź migawki aktywów, filtry, notatki, przywracanie kopii, oba motywy, wąskie ekrany i duży tekst.
+
+Historia zaczyna się od tej aktualizacji, bez odtwarzania przeszłości. Sprzedaż zapisuj osobno jako gotówkę. Nie zweryfikowano korekty przez rodzimych użytkowników języka, rzeczywistej synchronizacji iCloud między urządzeniami ani obsługi na urządzeniach fizycznych. Piaskownica TestFlight nie weryfikuje uprawnień dawnych użytkowników w środowisku produkcyjnym.
+
+https://github.com/bitlap/iAssets/issues

@@ -299,7 +299,7 @@ void main() {
     await openCardMenu(tester, 'deposit');
     await tester.tap(find.text(L10n.t('depositRollover')));
     await tester.pumpAndSettle();
-    final file = File('${storage.path}/assets.json');
+    final file = File('${storage.path}/asset_state.json');
     final backup = '${storage.path}/assets-original.json';
     file.renameSync(backup);
     final blocker = Directory(file.path)..createSync();

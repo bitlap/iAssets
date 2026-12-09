@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNb = {
   "appName": "iAssets",
   "btnClose": "OK",
@@ -228,9 +228,9 @@ const Map<String, String> stringsNb = {
   "editPricePlaceholder": "Skriv inn pris",
   "editFeeLabel": "Gebyr (valgfritt)",
   "editFeePlaceholder": "Angi gebyr",
-  "editAddSharesLabel": "Deler å legge til",
-  "editReduceSharesLabel": "Aksjer å redusere",
-  "editAddSharesHint": "Angi aksjer for å legge til",
+  "editAddSharesLabel": "Antall aksjer som skal kjøpes",
+  "editReduceSharesLabel": "Antall aksjer som skal selges",
+  "editAddSharesHint": "Oppgi antall aksjer som skal kjøpes",
   "editReduceSharesHint": "Angi andeler for å redusere",
   "editInvalidInput": "Angi et gyldig antall aksjer og pris",
   "editOverflow": "Kan ikke redusere flere aksjer enn de har",
@@ -245,7 +245,7 @@ const Map<String, String> stringsNb = {
   "dividendSuccess": "Utbytte registrert",
   "dividendEditTitle": "Rediger utbytte",
   "dividendEditAmountLabel": "Utbytte per aksje",
-  "dividendEditSharesLabel": "Aksjer",
+  "dividendEditSharesLabel": "Aksjer for dette utbyttet",
   "dividendEditDateLabel": "Utbyttedato",
   "searchTitle": "Legg til aksje",
   "searchHint": "Søk etter navn eller kode (f.eks. AAPL, Tencent)",
@@ -265,7 +265,7 @@ const Map<String, String> stringsNb = {
   "searchBuyPrice": "Kjøp pris",
   "searchBuyPriceHint": "Skriv inn kjøpspris",
   "searchShares": "Aksjer",
-  "searchSharesHint": "Skriv inn antall aksjer",
+  "searchSharesHint": "Oppgi antall aksjer",
   "searchInvalidPrice": "Angi en gyldig kjøpspris",
   "searchInvalidShares": "Angi et gyldig antall aksjer",
   "searchQuoteUnavailable": "Utilgjengelig",
@@ -730,4 +730,43 @@ const Map<String, String> stringsNb = {
   "depositAutoRenewHint":
       "Ved forfall fornyes hovedstol og renter med samme rente og løpetid. Manglende fornyelser beregnes neste gang appen åpnes. Beløpene er anslag; kontroller dem mot banken.",
   "depositMaturityDate": "Forfaller {date}",
+  "entryCurrentShares": "Nåværende antall aksjer",
+  "entryInvalidFee": "Kontroller gebyret og handelsbeløpet.",
+  "entryReferencePrice": "Bruk referansekurs",
+  "entrySellAll": "Selg alt",
+  "entryDividendSharesHint":
+      "Oppgi antall aksjer som dette utbyttet ble beregnet ut fra. Det kan avvike fra dagens beholdning.",
+  "entryGrossDividend": "Utbytte før skatt",
+  "entryTradeAmount": "Handelsbeløp",
+  "entryTax": "Kildeskatt",
+  "entryBuyTotal": "Total kjøpskostnad",
+  "entrySharesAfter": "Aksjer etter handelen",
+  "entrySaveRecord": "Lagre post: {action}",
+  "entryCashHint":
+      "Registrer salgsinntekten separat i dine kontante eiendeler.",
+  "entryRecordOnly": "Kun for registrering. Ingen ordre sendes til en megler.",
+  "activityTitle": "Eiendelshistorikk",
+  "activityAllAssets": "Alle eiendeler",
+  "activityLast30": "Siste 30 dager",
+  "activityAllTime": "Hele perioden",
+  "activityAll": "Alle",
+  "activityCreate": "Lagt til",
+  "activityEdit": "Redigert",
+  "activityRenew": "Fornyet",
+  "activityMove": "Kategori endret",
+  "activityDelete": "Slettet",
+  "activityRetry": "Kunne ikke laste inn. Trykk for å prøve igjen.",
+  "activityEmpty": "Ingen aktivitet i denne perioden",
+  "activityHistoryHint":
+      "Historikken starter med denne oppdateringen. Saldoendringer er ikke investeringsavkastning.",
+  "activityDetails": "Aktivitetsdetaljer",
+  "activityBefore": "Før",
+  "activityAfter": "Etter",
+  "activitySnapshotHint":
+      "Dette er øyeblikksbilder fra handlingstidspunktet. Senere endringer overskriver dem ikke.",
+  "activityEnabled": "Aktivert",
+  "activityDisabled": "Deaktivert",
+  "activityNote": "Notat",
+  "activitySaveNote": "Lagre notat",
+  "entrySellNet": "Netto salgsinntekt",
 };

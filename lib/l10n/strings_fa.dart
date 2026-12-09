@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFa = {
   "appName": "iAssets",
   "btnClose": "باشه",
@@ -229,9 +229,9 @@ const Map<String, String> stringsFa = {
   "editPricePlaceholder": "قیمت را وارد کنید",
   "editFeeLabel": "هزینه (اختیاری)",
   "editFeePlaceholder": "هزینه را وارد کنید",
-  "editAddSharesLabel": "سهام برای افزودن",
-  "editReduceSharesLabel": "سهام برای کاهش",
-  "editAddSharesHint": "اشتراک‌ها را برای افزودن وارد کنید",
+  "editAddSharesLabel": "تعداد سهام برای خرید",
+  "editReduceSharesLabel": "تعداد سهام برای فروش",
+  "editAddSharesHint": "تعداد سهام مورد نظر برای خرید را وارد کنید",
   "editReduceSharesHint": "سهام را برای کاهش وارد کنید",
   "editInvalidInput": "تعداد معتبر سهام و قیمت را وارد کنید",
   "editOverflow": "نمی توان بیشتر از سهامی که در اختیار داشت کاهش داد",
@@ -246,7 +246,7 @@ const Map<String, String> stringsFa = {
   "dividendSuccess": "سود سهام ثبت شد",
   "dividendEditTitle": "ویرایش سود سهام",
   "dividendEditAmountLabel": "سود سهام به ازای هر سهم",
-  "dividendEditSharesLabel": "سهام نگه داشته شده است",
+  "dividendEditSharesLabel": "تعداد سهام برای این سود نقدی",
   "dividendEditDateLabel": "تاریخ تقسیم سود",
   "searchTitle": "افزودن سهم",
   "searchHint": "جستجو بر اساس نام یا کد (به عنوان مثال AAPL، Tencent)",
@@ -725,4 +725,42 @@ const Map<String, String> stringsFa = {
   "depositAutoRenewHint":
       "در سررسید، اصل و سود با همان نرخ و مدت تمدید می‌شوند. تمدیدهای انجام‌نشده در بازکردن بعدی برنامه محاسبه می‌شوند. مبلغ‌ها تخمینی‌اند؛ با مبلغ واقعی بانک تطبیق دهید.",
   "depositMaturityDate": "سررسید {date}",
+  "entryCurrentShares": "تعداد سهام فعلی",
+  "entryInvalidFee": "کارمزد و مبلغ معامله را بررسی کنید.",
+  "entryReferencePrice": "استفاده از قیمت مرجع",
+  "entrySellAll": "فروش همه",
+  "entryDividendSharesHint":
+      "تعداد سهامی را وارد کنید که این سود نقدی بر اساس آن محاسبه شده است. این تعداد می‌تواند با موجودی فعلی متفاوت باشد.",
+  "entryGrossDividend": "سود نقدی پیش از مالیات",
+  "entryTradeAmount": "مبلغ معامله",
+  "entryTax": "مالیات تکلیفی",
+  "entryBuyTotal": "هزینه کل خرید",
+  "entrySharesAfter": "سهام پس از معامله",
+  "entrySaveRecord": "ذخیره سابقه {action}",
+  "entryCashHint": "وجه حاصل از فروش را جداگانه در دارایی‌های نقدی ثبت کنید.",
+  "entryRecordOnly": "فقط برای ثبت سوابق است. سفارشی به کارگزار ارسال نمی‌شود.",
+  "activityTitle": "تاریخچه دارایی‌ها",
+  "activityAllAssets": "همه دارایی‌ها",
+  "activityLast30": "۳۰ روز گذشته",
+  "activityAllTime": "همه زمان‌ها",
+  "activityAll": "همه",
+  "activityCreate": "افزوده شد",
+  "activityEdit": "ویرایش شد",
+  "activityRenew": "تمدید شد",
+  "activityMove": "دسته تغییر کرد",
+  "activityDelete": "حذف شد",
+  "activityRetry": "بارگیری نشد. برای تلاش دوباره ضربه بزنید.",
+  "activityEmpty": "در این بازه فعالیتی وجود ندارد",
+  "activityHistoryHint":
+      "تاریخچه از این به‌روزرسانی آغاز می‌شود. تغییرات موجودی، بازده سرمایه‌گذاری نیست.",
+  "activityDetails": "جزئیات فعالیت",
+  "activityBefore": "پیش از تغییر",
+  "activityAfter": "پس از تغییر",
+  "activitySnapshotHint":
+      "این‌ها تصویر وضعیت در زمان انجام عملیات هستند. ویرایش‌های بعدی آن‌ها را تغییر نمی‌دهند.",
+  "activityEnabled": "فعال",
+  "activityDisabled": "غیرفعال",
+  "activityNote": "یادداشت",
+  "activitySaveNote": "ذخیره یادداشت",
+  "entrySellNet": "خالص وجه حاصل از فروش",
 };

@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
   "appName": "iAssets",
   "btnClose": "ঠিক আছে",
@@ -229,9 +229,9 @@ const Map<String, String> stringsBn = {
   "editPricePlaceholder": "মূল্য লিখুন",
   "editFeeLabel": "ফি (ঐচ্ছিক)",
   "editFeePlaceholder": "ফি লিখুন",
-  "editAddSharesLabel": "যোগ করার জন্য শেয়ার",
-  "editReduceSharesLabel": "শেয়ার কমাতে হবে",
-  "editAddSharesHint": "যোগ করতে শেয়ার লিখুন",
+  "editAddSharesLabel": "কেনার শেয়ার সংখ্যা",
+  "editReduceSharesLabel": "বিক্রির শেয়ার সংখ্যা",
+  "editAddSharesHint": "কত শেয়ার কিনবেন লিখুন",
   "editReduceSharesHint": "কমাতে শেয়ার লিখুন",
   "editInvalidInput": "শেয়ার এবং মূল্য একটি বৈধ সংখ্যা লিখুন",
   "editOverflow": "হোল্ডের চেয়ে বেশি শেয়ার কমানো যাবে না",
@@ -246,7 +246,7 @@ const Map<String, String> stringsBn = {
   "dividendSuccess": "লভ্যাংশ রেকর্ড করা হয়েছে",
   "dividendEditTitle": "লভ্যাংশ সম্পাদনা করুন",
   "dividendEditAmountLabel": "শেয়ার প্রতি লভ্যাংশ",
-  "dividendEditSharesLabel": "শেয়ার অনুষ্ঠিত",
+  "dividendEditSharesLabel": "এই লভ্যাংশের জন্য শেয়ার সংখ্যা",
   "dividendEditDateLabel": "লভ্যাংশের তারিখ",
   "searchTitle": "শেয়ার যোগ করুন",
   "searchHint": "নাম বা কোড দ্বারা অনুসন্ধান করুন (যেমন AAPL, Tencent)",
@@ -266,7 +266,7 @@ const Map<String, String> stringsBn = {
   "searchBuyPrice": "দাম কিনুন",
   "searchBuyPriceHint": "ক্রয় মূল্য লিখুন",
   "searchShares": "শেয়ার",
-  "searchSharesHint": "শেয়ার সংখ্যা লিখুন",
+  "searchSharesHint": "শেয়ারের সংখ্যা লিখুন",
   "searchInvalidPrice": "একটি বৈধ ক্রয় মূল্য লিখুন",
   "searchInvalidShares": "শেয়ারের একটি বৈধ সংখ্যা লিখুন",
   "searchQuoteUnavailable": "অনুপলব্ধ",
@@ -721,4 +721,43 @@ const Map<String, String> stringsBn = {
   "depositAutoRenewHint":
       "মেয়াদপূর্তিতে মূলধন ও সুদ একই হার ও মেয়াদে নবায়ন হয়। বাদ পড়া নবায়ন পরের বার অ্যাপ খুললে গণনা হয়। অর্থের পরিমাণ আনুমানিক; ব্যাংকের প্রকৃত পরিমাণ মিলিয়ে নিন।",
   "depositMaturityDate": "মেয়াদপূর্তি {date}",
+  "entryCurrentShares": "বর্তমান শেয়ার সংখ্যা",
+  "entryInvalidFee": "ফি ও লেনদেনের পরিমাণ যাচাই করুন।",
+  "entryReferencePrice": "রেফারেন্স মূল্য ব্যবহার করুন",
+  "entrySellAll": "সব বিক্রি করুন",
+  "entryDividendSharesHint":
+      "এই লভ্যাংশ গণনায় ব্যবহৃত শেয়ারের সংখ্যা লিখুন। এটি বর্তমানে থাকা শেয়ারের সংখ্যা থেকে আলাদা হতে পারে।",
+  "entryGrossDividend": "কর-পূর্ব লভ্যাংশ",
+  "entryTradeAmount": "লেনদেনের পরিমাণ",
+  "entryTax": "উৎসে কর",
+  "entryBuyTotal": "কেনার মোট খরচ",
+  "entrySharesAfter": "লেনদেনের পর শেয়ার",
+  "entrySaveRecord": "{action} রেকর্ড সংরক্ষণ করুন",
+  "entryCashHint": "বিক্রির অর্থ আপনার নগদ সম্পদে আলাদাভাবে নথিভুক্ত করুন।",
+  "entryRecordOnly":
+      "শুধু হিসাব রাখার জন্য। ব্রোকারের কাছে কোনো অর্ডার পাঠানো হবে না।",
+  "activityTitle": "সম্পদের ইতিহাস",
+  "activityAllAssets": "সব সম্পদ",
+  "activityLast30": "গত ৩০ দিন",
+  "activityAllTime": "সমস্ত সময়",
+  "activityAll": "সব",
+  "activityCreate": "যোগ করা হয়েছে",
+  "activityEdit": "সম্পাদিত",
+  "activityRenew": "নবায়িত",
+  "activityMove": "বিভাগ পরিবর্তিত",
+  "activityDelete": "মুছে ফেলা হয়েছে",
+  "activityRetry": "লোড করা যায়নি। আবার চেষ্টা করতে ট্যাপ করুন।",
+  "activityEmpty": "এই সময়ে কোনো কার্যকলাপ নেই",
+  "activityHistoryHint":
+      "এই আপডেট থেকে ইতিহাস শুরু হয়। ব্যালেন্সের পরিবর্তন বিনিয়োগের মুনাফা নয়।",
+  "activityDetails": "কার্যকলাপের বিবরণ",
+  "activityBefore": "আগে",
+  "activityAfter": "পরে",
+  "activitySnapshotHint":
+      "এগুলো কার্যকলাপের সময়ের স্ন্যাপশট। পরবর্তী সম্পাদনা এগুলো বদলায় না।",
+  "activityEnabled": "সক্রিয়",
+  "activityDisabled": "নিষ্ক্রিয়",
+  "activityNote": "নোট",
+  "activitySaveNote": "নোট সংরক্ষণ করুন",
+  "entrySellNet": "বিক্রির নিট প্রাপ্তি",
 };

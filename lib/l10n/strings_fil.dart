@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
   "appName": "iAssets",
   "btnClose": "OK",
@@ -233,9 +233,9 @@ const Map<String, String> stringsFil = {
   "editPricePlaceholder": "Ilagay ang presyo",
   "editFeeLabel": "Bayad (opsyonal)",
   "editFeePlaceholder": "Ipasok ang bayad",
-  "editAddSharesLabel": "Pagbabahagi upang idagdag",
-  "editReduceSharesLabel": "Shares para mabawasan",
-  "editAddSharesHint": "Maglagay ng mga share na idaragdag",
+  "editAddSharesLabel": "Bilang ng share na bibilhin",
+  "editReduceSharesLabel": "Bilang ng share na ibebenta",
+  "editAddSharesHint": "Ilagay ang bilang ng share na bibilhin",
   "editReduceSharesHint": "Ipasok ang mga pagbabahagi upang mabawasan",
   "editInvalidInput": "Maglagay ng wastong bilang ng mga pagbabahagi at presyo",
   "editOverflow":
@@ -250,8 +250,8 @@ const Map<String, String> stringsFil = {
   "dividendInvalidAmount": "Maglagay ng wastong halaga ng dibidendo",
   "dividendSuccess": "Naitala ang dividend",
   "dividendEditTitle": "I-edit ang Dividend",
-  "dividendEditAmountLabel": "Dividend Per Share",
-  "dividendEditSharesLabel": "Mga Hawak na Pagbabahagi",
+  "dividendEditAmountLabel": "Dibidendo bawat share",
+  "dividendEditSharesLabel": "Bilang ng share para sa dibidendong ito",
   "dividendEditDateLabel": "Petsa ng Dibidendo",
   "searchTitle": "Magdagdag ng stock",
   "searchHint": "Maghanap ayon sa pangalan o code (hal. AAPL, Tencent)",
@@ -272,10 +272,10 @@ const Map<String, String> stringsFil = {
   "searchRealtimePrice": "Live na Presyo",
   "searchBuyPrice": "Bilhin ang Presyo",
   "searchBuyPriceHint": "Ipasok ang presyo ng pagbili",
-  "searchShares": "Mga pagbabahagi",
-  "searchSharesHint": "Ipasok ang bilang ng mga pagbabahagi",
+  "searchShares": "Bilang ng share",
+  "searchSharesHint": "Ilagay ang bilang ng share",
   "searchInvalidPrice": "Maglagay ng wastong presyo ng pagbili",
-  "searchInvalidShares": "Maglagay ng wastong bilang ng mga pagbabahagi",
+  "searchInvalidShares": "Maglagay ng wastong bilang ng share",
   "searchQuoteUnavailable": "Hindi magagamit",
   "recordsOpTab": "Trades",
   "recordsDivTab": "Dibidendo",
@@ -741,4 +741,44 @@ const Map<String, String> stringsFil = {
   "depositAutoRenewHint":
       "Sa maturity, ire-renew ang puhunan at interes sa parehong rate at termino. Ilalapat ang mga nalampasang renewal sa susunod na pagbukas ng app. Tantiya ang mga halaga; ihambing sa aktuwal na halaga ng bangko.",
   "depositMaturityDate": "Maturity {date}",
+  "entryCurrentShares": "Kasalukuyang bilang ng share",
+  "entryInvalidFee": "Suriin ang bayad at halaga ng transaksyon.",
+  "entryReferencePrice": "Gamitin ang presyong sanggunian",
+  "entrySellAll": "Ibenta lahat",
+  "entryDividendSharesHint":
+      "Ilagay ang bilang ng share na ginamit sa pagkalkula ng dibidendong ito. Maaari itong maiba sa kasalukuyang hawak.",
+  "entryGrossDividend": "Dibidendo bago ang buwis",
+  "entryTradeAmount": "Halaga ng transaksyon",
+  "entryTax": "Kinaltas na buwis",
+  "entryBuyTotal": "Kabuuang gastos sa pagbili",
+  "entrySharesAfter": "Bilang ng share pagkatapos ng transaksyon",
+  "entrySaveRecord": "I-save ang tala ng {action}",
+  "entryCashHint":
+      "Hiwalay na itala ang pinagbentahan sa iyong mga asset na salapi.",
+  "entryRecordOnly":
+      "Para sa pagtatala lamang. Walang order na ipapadala sa broker.",
+  "activityTitle": "Kasaysayan ng mga asset",
+  "activityAllAssets": "Lahat ng asset",
+  "activityLast30": "Nakaraang 30 araw",
+  "activityAllTime": "Lahat ng panahon",
+  "activityAll": "Lahat",
+  "activityCreate": "Idinagdag",
+  "activityEdit": "Binago",
+  "activityRenew": "Ni-renew",
+  "activityMove": "Inilipat sa ibang kategorya",
+  "activityDelete": "Tinanggal",
+  "activityRetry": "Hindi ma-load. I-tap upang subukan muli.",
+  "activityEmpty": "Walang aktibidad sa panahong ito",
+  "activityHistoryHint":
+      "Nagsisimula ang kasaysayan sa update na ito. Ang pagbabago ng balanse ay hindi kita sa pamumuhunan.",
+  "activityDetails": "Detalye ng aktibidad",
+  "activityBefore": "Bago",
+  "activityAfter": "Pagkatapos",
+  "activitySnapshotHint":
+      "Mga snapshot ito noong ginawa ang aktibidad. Hindi ito mababago ng mga susunod na pag-edit.",
+  "activityEnabled": "Naka-enable",
+  "activityDisabled": "Naka-disable",
+  "activityNote": "Tala",
+  "activitySaveNote": "I-save ang tala",
+  "entrySellNet": "Netong pinagbentahan",
 };

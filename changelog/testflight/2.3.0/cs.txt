@@ -1,0 +1,6 @@
+• Otestujte otevření pozice, nákup, prodej, druhé potvrzení prodeje všeho, samostatný počet akcií dividendy a poplatky. Zkontrolujte náhled částek.
+• Aktualizujte ze starší verze a zkontrolujte snímky aktiv, filtry, poznámky a obnovu záloh, světlý/tmavý motiv, úzké obrazovky a velký text.
+
+Historie začíná touto aktualizací bez rekonstrukce minulosti. Prodeje zapisujte zvlášť jako hotovost. Korektura rodilým mluvčím, skutečná synchronizace iCloud mezi zařízeními a postupy na fyzických zařízeních nejsou ověřeny. Sandbox TestFlight nemůže ověřit nároky původních uživatelů v produkci.
+
+https://github.com/bitlap/iAssets/issues

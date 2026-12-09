@@ -1,5 +1,5 @@
-// Translated from strings_en.dart; core trading terms and valuation explanations
-// have been revised. Remaining copy still benefits from native-language review.
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
+// 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFr = {
   "appName": "iAssets",
   "btnClose": "D'accord",
@@ -233,9 +233,9 @@ const Map<String, String> stringsFr = {
   "editPricePlaceholder": "Entrez le prix",
   "editFeeLabel": "Frais (facultatif)",
   "editFeePlaceholder": "Entrez les frais",
-  "editAddSharesLabel": "Partages à ajouter",
-  "editReduceSharesLabel": "Actions à réduire",
-  "editAddSharesHint": "Entrez les partages à ajouter",
+  "editAddSharesLabel": "Nombre d’actions à acheter",
+  "editReduceSharesLabel": "Nombre d’actions à vendre",
+  "editAddSharesHint": "Indiquez le nombre d’actions à acheter",
   "editReduceSharesHint": "Saisir les parts à réduire",
   "editInvalidInput": "Entrez un nombre d'actions et un prix valides",
   "editOverflow": "Impossible de réduire plus d’actions que celles détenues",
@@ -250,7 +250,7 @@ const Map<String, String> stringsFr = {
   "dividendSuccess": "Dividende enregistré",
   "dividendEditTitle": "Modifier le dividende",
   "dividendEditAmountLabel": "Dividende par action",
-  "dividendEditSharesLabel": "Actions détenues",
+  "dividendEditSharesLabel": "Actions concernées par ce dividende",
   "dividendEditDateLabel": "Date de dividende",
   "searchTitle": "Ajouter une action",
   "searchHint": "Recherche par nom ou code (par exemple AAPL, Tencent)",
@@ -270,7 +270,7 @@ const Map<String, String> stringsFr = {
   "searchBuyPrice": "Prix d'achat",
   "searchBuyPriceHint": "Entrez le prix d'achat",
   "searchShares": "Actions",
-  "searchSharesHint": "Entrez le nombre d'actions",
+  "searchSharesHint": "Indiquez le nombre d’actions",
   "searchInvalidPrice": "Entrez un prix d'achat valide",
   "searchInvalidShares": "Entrez un nombre d'actions valide",
   "searchQuoteUnavailable": "Indisponible",
@@ -743,4 +743,44 @@ const Map<String, String> stringsFr = {
   "depositAutoRenewHint":
       "À échéance, le capital et les intérêts sont renouvelés au même taux et pour la même durée. Les échéances manquées sont appliquées à la prochaine ouverture. Les montants sont estimés : vérifiez ceux de la banque.",
   "depositMaturityDate": "Échéance {date}",
+  "entryCurrentShares": "Actions détenues",
+  "entryInvalidFee": "Vérifiez les frais et le montant de la transaction.",
+  "entryReferencePrice": "Utiliser le cours de référence",
+  "entrySellAll": "Tout vendre",
+  "entryDividendSharesHint":
+      "Indiquez le nombre d’actions utilisé pour calculer ce dividende. Il peut différer de votre nombre d’actions actuel.",
+  "entryGrossDividend": "Dividende brut",
+  "entryTradeAmount": "Montant de la transaction",
+  "entryTax": "Retenue à la source",
+  "entryBuyTotal": "Coût total d’achat",
+  "entrySharesAfter": "Actions après transaction",
+  "entrySaveRecord": "Enregistrer : {action}",
+  "entryCashHint":
+      "Enregistrez séparément le produit de la vente dans vos liquidités.",
+  "entryRecordOnly":
+      "À des fins de suivi uniquement. Aucun ordre ne sera envoyé à un courtier.",
+  "activityTitle": "Historique des actifs",
+  "activityAllAssets": "Tous les actifs",
+  "activityLast30": "30 derniers jours",
+  "activityAllTime": "Toute la période",
+  "activityAll": "Tout",
+  "activityCreate": "Ajout",
+  "activityEdit": "Modification",
+  "activityRenew": "Renouvellement",
+  "activityMove": "Changement de catégorie",
+  "activityDelete": "Suppression",
+  "activityRetry": "Échec du chargement. Touchez pour réessayer.",
+  "activityEmpty": "Aucune opération sur cette période",
+  "activityHistoryHint":
+      "L’historique commence avec cette mise à jour. Les variations de solde ne sont pas des rendements d’investissement.",
+  "activityDetails": "Détails de l’opération",
+  "activityBefore": "Avant",
+  "activityAfter": "Après",
+  "activitySnapshotHint":
+      "Ces instantanés correspondent au moment de l’opération. Les modifications ultérieures ne les changent pas.",
+  "activityEnabled": "Activé",
+  "activityDisabled": "Désactivé",
+  "activityNote": "Note",
+  "activitySaveNote": "Enregistrer la note",
+  "entrySellNet": "Produit net de la vente",
 };
