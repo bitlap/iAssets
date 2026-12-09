@@ -1,4 +1,4 @@
-• Subukan ang pagbubukas, pagbili, pagbenta, ikalawang kumpirmasyon sa pagbenta ng lahat, hiwalay na bilang ng sapi sa dibidendo at bayad. Suriin ang mga preview ng halaga.
+• Subukan ang pagbubukas, pagbili, pagbenta, ikalawang kumpirmasyon sa pagbenta ng lahat, hiwalay na bilang ng share sa dibidendo at bayad. Suriin ang mga preview ng halaga.
 • Mag-update mula sa lumang bersyon at suriin ang mga snapshot, filter, tala at pagbabalik ng backup ng asset, maliwanag/madilim na tema, makitid na screen at malaking teksto.
 
 Nagsisimula ang kasaysayan sa update na ito; hindi muling binubuo ang nakaraan. Hiwalay na itala ang pinagbentahan bilang salapi. Hindi pa nasuri ng katutubong tagapagsalita ang salin, at hindi pa napatunayan ang tunay na iCloud sync sa iba’t ibang device o mga daloy sa pisikal na device. Hindi mapapatunayan ng sandbox ng TestFlight ang pagiging karapat-dapat ng dating gumagamit sa production.

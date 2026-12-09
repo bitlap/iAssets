@@ -10,6 +10,8 @@
 
 ## 平台语言映射
 
+本版已补做 [33 种语言文案质量复核](implementation-checks/2.3.0-language-review.md)，统一「本次派息股数」语义，修正股数误译、手续费术语及更新说明表达。该记录区分 AI 复核与母语者人工审校，后者尚无验收记录。
+
 下表是准备文案时的 App Store locale 参考，不代表后台已建立该语言，也不保证 TestFlight 接受相同代码。发布时分别确认 App Store 与 TestFlight 的可用语言、保存结果及回退，并按构建记录实际状态。
 
 Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations)列有 Bangla，未列 Filipino 和 Persian 的专属语言。不能因界面支持这些语言就宣称商店同样支持；也不能把英文回退记为完成翻译。元数据最终展示受已配置语言、主语言、用户设备和商店地区影响，见 [Apple 本地化说明](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information)。平台支持范围会变化，发布时重新核对。

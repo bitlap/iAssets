@@ -450,7 +450,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                         : null,
                     child: AppNumberField(
                       controller: _shares,
-                      hintText: StockConfig.editAddSharesHint,
+                      hintText: StockConfig.searchSharesHint,
                     ),
                   ),
                   AppFormFieldGroup(

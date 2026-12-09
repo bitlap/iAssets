@@ -38,7 +38,7 @@
 - 全量 Flutter 测试 490 项通过；格式检查、静态分析、差异空白检查通过。发布文案结构及 10 项回归、GitHub 文案 4 项、TestFlight 文案 4 项、原生语言 2 项检查通过。完整本地日志位于 `/tmp/iassets-230-*.log`，远端结果以本轮提交的 PR 检查为准。
 - 专用模拟器再次构建并读取 App 包版本，确认 `CFBundleShortVersionString=2.3.0`、`CFBundleVersion=28`。真实页面集成检查通过，重新采集深浅主题 20 张截图，保存在本地 `output/simulator-230-review/`，不纳入仓库。
 - README、多语言说明及更新日志索引已区分当前源码与历史发布状态。除 README 外的文档不嵌入图片，评审截图仅保留在忽略版本控制的 `output/`。
-- 所有语言的母语审校、真实 iCloud 跨设备传输及真机流程尚未验证。本轮不执行 TestFlight、App Store、tag 或 GitHub Release 发布。
+- 已补做 [2.3.0 多语言文案复核](2.3.0-language-review.md)，修正派息股数语义、旧股数误译、手续费术语和生硬表达。该项是 AI 语言质量复核；所有语言的母语者人工审校、真实 iCloud 跨设备传输及真机流程仍未验证。本轮不执行 TestFlight、App Store、tag 或 GitHub Release 发布。
 
 ## 模拟器截图
 
