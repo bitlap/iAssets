@@ -476,10 +476,11 @@ void main() {
       File(backup).renameSync(file.path);
       await tester.pump(const Duration(seconds: 4));
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(AssetCardFrame));
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byType(SwitchListTile));
-      await tester.tap(find.byType(SwitchListTile));
+      // 失败后仍在同一表单，开关保留本次编辑值，直接重试。
+      expect(
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        isTrue,
+      );
       await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
       await tester.tap(find.text(AssetConfig.categorySave).last);
       await settleStorage(tester);

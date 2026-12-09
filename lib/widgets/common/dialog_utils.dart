@@ -278,8 +278,16 @@ Future<DateTime?> showDatePickerDialog(
   return showDatePicker(
     context: context,
     initialDate: initialDate,
-    firstDate: firstDate ?? DateTime(2000),
-    lastDate: lastDate ?? DateTime(2100),
+    firstDate:
+        firstDate ??
+        (initialDate.isBefore(DateTime(2000))
+            ? DateUtils.dateOnly(initialDate)
+            : DateTime(2000)),
+    lastDate:
+        lastDate ??
+        (initialDate.isAfter(DateTime(2100, 12, 31))
+            ? DateUtils.dateOnly(initialDate)
+            : DateTime(2100, 12, 31)),
     builder: (context, child) {
       return Theme(
         data: Theme.of(context).copyWith(

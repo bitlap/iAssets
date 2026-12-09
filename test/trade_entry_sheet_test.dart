@@ -164,15 +164,17 @@ void main() {
         );
         await tester.pumpAndSettle();
         final button = find.byKey(const ValueKey('trade-submit'));
-        final surface = tester.widget<Container>(
-          find.descendant(of: button, matching: find.byType(Container)).first,
+        final surface = tester.widget<FilledButton>(
+          find
+              .descendant(of: button, matching: find.byType(FilledButton))
+              .first,
         );
         final label = tester.widget<Text>(
           find.descendant(of: button, matching: find.byType(Text)),
         );
         expect(label.data, L10n.t('btnSave'));
-        final background = (surface.decoration! as BoxDecoration).color!;
-        final foreground = label.style!.color!;
+        final background = surface.style!.backgroundColor!.resolve({})!;
+        final foreground = surface.style!.foregroundColor!.resolve({})!;
         expect(background, AppColors.primaryButton);
         expect(
           (foreground.computeLuminance() + .05) /

@@ -62,8 +62,10 @@ void main() {
         await tester.ensureVisible(action);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: language);
-        final label = tester.widget<Text>(action);
-        expect(label.style!.color, AppColors.onAccent);
+        final button = tester.widget<FilledButton>(
+          find.ancestor(of: action, matching: find.byType(FilledButton)),
+        );
+        expect(button.style!.foregroundColor!.resolve({}), AppColors.onAccent);
         final contrast =
             (AppColors.onAccent.computeLuminance() + .05) /
             (AppColors.destructiveButton.computeLuminance() + .05);

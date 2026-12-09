@@ -8,6 +8,7 @@ import 'package:assets/widgets/common/action_sheet.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
+import 'package:assets/widgets/common/dialog_utils.dart';
 import 'package:assets/widgets/common/file_browser_dialog.dart';
 import 'package:assets/widgets/common/section_title.dart';
 import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
@@ -163,6 +164,40 @@ void main() {
     expect(find.text(L10n.t('activityRetry')), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('既有日期超出默认年份范围仍能打开并保留原日期', (tester) async {
+    for (final date in [
+      DateTime(1998, 12, 20),
+      DateTime(2100, 1, 15),
+      DateTime(2102, 5, 1),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () =>
+                    showDatePickerDialog(context, initialDate: date),
+                child: const Text('日期'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('日期'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<DatePickerDialog>(find.byType(DatePickerDialog))
+            .initialDate,
+        date,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
   });
 
   for (final brightness in Brightness.values) {
