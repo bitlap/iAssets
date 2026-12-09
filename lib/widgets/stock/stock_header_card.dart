@@ -106,6 +106,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
                 ? '${CurrencyUtil.getSymbol(widget.selectedCurrency)}${CurrencyUtil.formatCompact(widget.totalAssets)}'
                 : L10n.t('exchangeRateCannotValue'),
             style: TextStyles.amountLarge,
+            fitWidth: widget.totalAssets.isFinite,
           ),
           const SizedBox(height: 8),
           // 资产金额已等于当前股票持仓市值；保留今日和累计盈亏，
@@ -365,11 +366,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       iconColor: iconColor,
       content: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          Divider(color: AppColors.border, thickness: 0.5),
-          const SizedBox(height: 12),
-          ...children,
-        ],
+        children: [const AppDivider(), const SizedBox(height: 12), ...children],
       ),
     );
   }

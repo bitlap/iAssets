@@ -36,10 +36,9 @@ class StockListHeader extends StatelessWidget {
         children: [
           Text(StockConfig.stockMarketTitle, style: TextStyles.bodyMedium),
           const SizedBox(height: 8),
-          SizedBox(
-            height: 32,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
               children: [
                 for (var i = 0; i < markets.length; i++)
                   Padding(

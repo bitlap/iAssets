@@ -50,10 +50,9 @@ class DividendFilterRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            height: 32,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
               children: List.generate(marketLabels.length, (i) {
                 final selected = filterMarket == markets[i];
                 return Padding(
@@ -73,10 +72,9 @@ class DividendFilterRow extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          SizedBox(
-            height: 32,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
               children: List.generate(sortOptions.length, (i) {
                 final selected = sortKey == sortKeys[i];
                 final icon = selected

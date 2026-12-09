@@ -1,5 +1,5 @@
-• A cotação de referência mostra quatro casas decimais e corresponde ao valor preenchido e à moeda escolhida. Menos espaço vazio nas listas de operações e dividendos.
-• A mudança de categoria tem separadores, os menus de mudar o nome/apagar são mais compactos e os filtros usam texto branco sobre azul nos dois temas.
+• Os formulários de ativos mantêm os dados quando a gravação falha e permitem repetir; a edição de operações indica entradas inválidas.
+• Uniformizados os seletores de moeda e prazo, o foco, os estados vazios e o carregamento; a leitura de ficheiros pode ser repetida em caso de falha. Melhor adaptação a texto grande, tamanhos de ecrã e orientação horizontal; os painéis do iPad ocupam a largura disponível e as ações cripto ficam fixas em baixo.
 
 O histórico começa com esta atualização, sem reconstituir o passado. Registe as vendas separadamente como numerário. A revisão por falantes nativos, a sincronização real do iCloud entre dispositivos e os percursos em aparelhos físicos não foram verificados. O ambiente de testes do TestFlight não verifica a elegibilidade de utilizadores antigos em produção.
 

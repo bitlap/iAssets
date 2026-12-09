@@ -1,5 +1,5 @@
-• Prețul de referință arată patru zecimale și corespunde valorii completate și monedei alese. Mai puțin spațiu gol în listele de tranzacții și dividende.
-• Separatoare la schimbarea categoriei, meniuri compacte de redenumire/ștergere și filtre de activitate cu text alb pe albastru în ambele teme.
+• Formularele de active păstrează datele când salvarea eșuează și permit reîncercarea; editarea tranzacțiilor semnalează datele nevalide.
+• Selectoare uniforme de monedă și termen, focalizare, stări goale și încărcare; citirea fișierelor poate fi reîncercată. Aspect îmbunătățit pentru text mare, ecrane diferite și orientare peisaj; panourile iPad ocupă lățimea disponibilă, iar acțiunile cripto rămân jos.
 
 Istoricul începe cu această actualizare, fără reconstituirea trecutului. Înregistrează vânzările separat ca numerar. Revizia de către vorbitori nativi, sincronizarea iCloud reală între dispozitive și fluxurile pe dispozitive fizice nu sunt verificate. Mediul de test TestFlight nu verifică eligibilitatea utilizatorilor vechi în producție.
 

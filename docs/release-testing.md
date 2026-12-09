@@ -31,8 +31,8 @@
 | 多语言与旧记录 | 全量键/参数、语言切换、系统语言、金融术语和旧记录标题 | `test/l10n_catalog_test.dart`、`test/l10n_locale_test.dart`、`test/trade_action_localization_test.dart` |
 | 编辑前后对照 | 只显示变化项、改回原值隐藏、无效输入、零余额、派息独立股数、定存与理财总值、保存后保留历史字段 | `test/change_preview_test.dart`、`test/records_sheet_test.dart`（空记录紧凑高度、黑白主题及 33 语言窄屏大字体） |
 | 确认弹窗 | 黑白主题及纯黑页面的浮层分层与边界、大字体、键盘、长文案滚动、取消不保存、确认仅执行一次、危险按钮字色对比度 | `test/confirmation_dialog_test.dart`、`test/stock_close_widget_test.dart`、`test/pro_purchase_page_test.dart` |
-| 布局与交互 | iPhone 窄屏、iPad 横竖屏/分屏、键盘、深浅主题、长文案和 RTL | `test/overlay_surface_test.dart`、`test/bottom_sheet_layout_test.dart`、`test/settings_l10n_layout_test.dart`、`test/asset_card_layout_test.dart`；另做设备实测 |
-| 设置与外部入口 | 设置持久化、主题/排序、反馈、GitHub 链接和帮助内容 | `test/services/settings_service_test.dart`、`test/services/settings_locale_test.dart`、`test/help_dialog_style_test.dart`；另做链接和操作实测 |
+| 布局与交互 | iPhone 窄屏、iPad 横竖屏/分屏、键盘、深浅主题、长文案和 RTL | `test/ui_consistency_test.dart`、`test/app_divider_test.dart`、`test/overlay_surface_test.dart`、`test/bottom_sheet_layout_test.dart`、`test/settings_l10n_layout_test.dart`、`test/asset_card_layout_test.dart`；另做设备实测 |
+| 设置与外部入口 | 设置持久化、主题/排序、反馈、GitHub 链接和帮助内容 | `test/services/settings_service_test.dart`、`test/services/settings_locale_test.dart`、`test/help_dialog_style_test.dart`、`test/option_components_test.dart`（选项行高度、主次按钮尺寸、选中图标颜色及大字体换行）；另做链接和操作实测 |
 
 ## 设备与语言矩阵
 

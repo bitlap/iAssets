@@ -754,7 +754,7 @@ void main() {
             tester.getCenter(find.text(StockConfig.addCustomStock)).dx,
           ),
         );
-        final submit = find.widgetWithText(GestureDetector, AppConfig.btnSave);
+        final submit = find.widgetWithText(FilledButton, AppConfig.btnSave);
         expect(submit, findsOneWidget);
         await tester.ensureVisible(find.byType(CompactCurrencySelector));
         await tester.pumpAndSettle();
@@ -954,10 +954,10 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        GestureDetector addButton() => tester.widget<GestureDetector>(
+        FilledButton addButton() => tester.widget<FilledButton>(
           find.byKey(const ValueKey('crypto-save')),
         );
-        expect(addButton().onTap, isNull);
+        expect(addButton().onPressed, isNull);
         expect(find.text('Binance'), findsOneWidget);
         expect(find.text('OKX'), findsNothing);
         expect(find.text('Bybit'), findsNothing);
@@ -977,7 +977,7 @@ void main() {
         await tester.ensureVisible(find.text(L10n.t('cryptoTest')));
         await tester.tap(find.text(L10n.t('cryptoTest')));
         await tester.pumpAndSettle();
-        expect(addButton().onTap, isNotNull);
+        expect(addButton().onPressed, isNotNull);
         if (tradingRisk) {
           expect(
             find.text(L10n.t('cryptoLeadTradingPermission')),
@@ -988,7 +988,7 @@ void main() {
         await tester.ensureVisible(fields.at(1));
         await tester.enterText(fields.at(1), 'changed-key');
         await tester.pumpAndSettle();
-        expect(addButton().onTap, isNull);
+        expect(addButton().onPressed, isNull);
         expect(store.connections, isEmpty);
         await tester.pumpWidget(const SizedBox());
         store.dispose();
@@ -1039,16 +1039,16 @@ void main() {
       await tester.ensureVisible(find.text(L10n.t('cryptoTest')));
       await tester.tap(find.text(L10n.t('cryptoTest')));
       await tester.pumpAndSettle();
-      GestureDetector addButton() => tester.widget<GestureDetector>(
+      FilledButton addButton() => tester.widget<FilledButton>(
         find.byKey(const ValueKey('crypto-save')),
       );
-      expect(addButton().onTap, isNotNull);
+      expect(addButton().onPressed, isNotNull);
       await tester.ensureVisible(
         find.byKey(const ValueKey('crypto-market-futures')),
       );
       await tester.tap(find.byKey(const ValueKey('crypto-market-futures')));
       await tester.pumpAndSettle();
-      expect(addButton().onTap, isNull);
+      expect(addButton().onPressed, isNull);
       expect(
         tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value,
         false,

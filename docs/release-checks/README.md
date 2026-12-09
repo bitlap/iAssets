@@ -37,3 +37,5 @@
 | 文档审查 | [早期审查](documentation-review.md)、[构建 27 后审查](documentation-review-build27.md) |
 
 发布记录中的 `build/` 与 `/tmp/` 证据路径指执行机器上的本地文件，不是 GitHub 下载附件；归档、IPA 和 dSYM 另行保存。发布前仍须重新执行 [检查清单](../../RELEASE_CHECKLIST.md)，不能沿用历史“通过”。
+
+- [2.3.0（32）内部测试发布，执行中](2.3.0-32-testflight.md)。

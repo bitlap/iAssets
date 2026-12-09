@@ -15,8 +15,8 @@ class EmptyStateWidget extends StatelessWidget {
     required this.icon,
     required this.title,
     this.subtitle,
-    this.iconSize = 48,
-    this.padding = const EdgeInsets.all(40),
+    this.iconSize = 28,
+    this.padding = const EdgeInsets.all(20),
   });
 
   @override
@@ -24,26 +24,23 @@ class EmptyStateWidget extends StatelessWidget {
     return Center(
       child: Padding(
         padding: padding,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: Row(
           children: [
             Icon(icon, size: iconSize, color: AppColors.iconMuted),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              style: TextStyles.subtitle.copyWith(
-                color: AppColors.textSecondary,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: TextStyles.body13Grey),
+                  if (subtitle != null && subtitle!.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(subtitle!, style: TextStyles.caption),
+                  ],
+                ],
               ),
             ),
-            if (subtitle != null) ...[
-              const SizedBox(height: 6),
-              Text(
-                subtitle!,
-                style: TextStyles.bodySmall.copyWith(
-                  color: AppColors.textTertiary,
-                ),
-              ),
-            ],
           ],
         ),
       ),

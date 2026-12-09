@@ -1,5 +1,5 @@
-• Le cours de référence affiche quatre décimales et correspond à la valeur saisie et à la devise choisie. Moins d’espace vide dans les listes de transactions et de dividendes.
-• Ajout de séparateurs au changement de catégorie, menus renommer/supprimer plus compacts et filtres d’activité en blanc sur bleu dans les deux thèmes.
+• Les formulaires d’actifs conservent les saisies après un échec et permettent de réessayer ; les entrées incorrectes sont signalées lors de la modification des opérations.
+• Harmonisation des sélecteurs de devise et de durée, du focus, des états vides et du chargement ; une lecture de fichier échouée peut être relancée. Meilleure adaptation aux grands caractères, aux tailles d’écran et au paysage : les panneaux iPad occupent toute la largeur disponible et les actions crypto restent en bas.
 
 L’historique commence avec cette mise à jour, sans reconstituer le passé. Enregistrez séparément les ventes en liquidités. La relecture native, la synchronisation iCloud réelle entre appareils et les parcours sur appareil physique restent non vérifiés. Le bac à sable TestFlight ne vérifie pas l’éligibilité des anciens utilisateurs en production.
 

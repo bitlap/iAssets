@@ -1,0 +1,379 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/services/privacy_service.dart';
+import 'package:assets/widgets/common/sensitive_text.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/services/crypto/crypto_store.dart';
+import 'package:assets/widgets/asset/asset_dialogs.dart';
+import 'package:assets/widgets/common/action_sheet.dart';
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/currency_selector.dart';
+import 'package:assets/widgets/common/dialog_utils.dart';
+import 'package:assets/widgets/common/file_browser_dialog.dart';
+import 'package:assets/widgets/common/section_title.dart';
+import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
+import 'package:assets/widgets/dividend/dividend_filter_row.dart';
+import 'package:assets/widgets/stock/stock_list_header.dart';
+import 'package:assets/widgets/stock/trade_entry_sheet.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support/core_fixtures.dart';
+
+void main() {
+  late Directory storage;
+  setUpAll(() async => storage = await initializeTestStorage());
+  tearDownAll(() => storage.deleteSync(recursive: true));
+  tearDown(() => L10n.applyLanguage(L10n.langZh));
+
+  testWidgets('资产保存等待持久化，失败保留输入且不重复提交', (tester) async {
+    var calls = 0;
+    String? draftId;
+    var pending = Completer<bool>();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showCashAssetDialog(
+                context,
+                defaultCurrency: 'USD',
+                assetCount: 0,
+                onSave: (asset) {
+                  calls++;
+                  expect(asset.name, '工资账户');
+                  draftId ??= asset.id;
+                  expect(asset.id, draftId);
+                  return pending.future;
+                },
+              ),
+              child: const Text('打开'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('打开'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, '工资账户');
+    await tester.enterText(find.byType(TextField).last, '123.45');
+    await tester.tap(find.text(L10n.t('btnSave')));
+    await tester.pump();
+    await tester.tap(find.text(L10n.t('btnSave')));
+    expect(calls, 1);
+    await tester.drag(find.byType(BottomSheet), const Offset(0, 500));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+    pending.complete(false);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(find.byType(TextField).last).controller!.text,
+      '123.45',
+    );
+    pending = Completer<bool>();
+    await tester.tap(find.text(L10n.t('btnSave')));
+    await tester.pump();
+    pending.complete(true);
+    await tester.pumpAndSettle();
+    expect(calls, 2);
+    expect(find.byType(BottomSheet), findsNothing);
+  });
+
+  testWidgets('币种选择返回只关闭浮层，选取后回调一次', (tester) async {
+    var calls = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.dark),
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => CurrencySelector.show(
+                context: context,
+                selectedCurrency: 'USD',
+                onCurrencyChanged: (_) => calls++,
+              ),
+              child: const Text('打开'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('打开'));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('打开'), findsOneWidget);
+    expect(calls, 0);
+    await tester.tap(find.text('打开'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('USD'));
+    await tester.pumpAndSettle();
+    expect(calls, 1);
+    expect(find.byType(BottomSheet), findsNothing);
+  });
+
+  testWidgets('目录读取失败显示重试而非空目录，恢复后可继续浏览', (tester) async {
+    final folder = Directory('${storage.path}/不可读目录')..createSync();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => FileBrowserDialog.show(context),
+              child: const Text('打开'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('打开'));
+    for (var i = 0; i < 30; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+      if (find.text('不可读目录').evaluate().isNotEmpty) break;
+    }
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('不可读目录'));
+    folder.deleteSync();
+    await tester.tap(find.text('不可读目录'));
+    for (var i = 0; i < 30; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+      if (find.text(L10n.t('activityRetry')).evaluate().isNotEmpty) break;
+    }
+    expect(find.text(L10n.t('activityRetry')), findsOneWidget);
+    expect(find.text(L10n.t('fileBrowserEmpty')), findsNothing);
+    folder.createSync();
+    await tester.tap(find.text(L10n.t('activityRetry')));
+    for (var i = 0; i < 30; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+      if (find.text(L10n.t('fileBrowserEmpty')).evaluate().isNotEmpty) break;
+    }
+    expect(find.text(L10n.t('fileBrowserEmpty')), findsOneWidget);
+    expect(find.text(L10n.t('activityRetry')), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('既有日期超出默认年份范围仍能打开并保留原日期', (tester) async {
+    for (final date in [
+      DateTime(1998, 12, 20),
+      DateTime(2100, 1, 15),
+      DateTime(2102, 5, 1),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () =>
+                    showDatePickerDialog(context, initialDate: date),
+                child: const Text('日期'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('日期'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<DatePickerDialog>(find.byType(DatePickerDialog))
+            .initialDate,
+        date,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('汇总金额在大字体和窄宽度下保持完整单行并遵守隐私隐藏', (tester) async {
+    final privacy = PrivacyService.instance.hideAmounts;
+    final previous = privacy.value;
+    privacy.value = false;
+    addTearDown(() => privacy.value = previous);
+    for (final scale in [1.0, 2.0, 3.0]) {
+      for (final width in [120.0, 280.0, 760.0]) {
+        const value = r'$225000000000.00';
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+              child: Scaffold(
+                body: Center(
+                  child: SizedBox(
+                    width: width,
+                    child: SensitiveText(
+                      value,
+                      fitWidth: true,
+                      style: TextStyles.amountLarge,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.text(value),
+        );
+        final boxes = paragraph.getBoxesForSelection(
+          const TextSelection(baseOffset: 0, extentOffset: value.length),
+        );
+        expect(boxes.map((b) => b.top.round()).toSet().length, 1);
+        expect(
+          tester.getSize(find.byType(SensitiveText)).width,
+          lessThanOrEqualTo(width),
+        );
+        privacy.value = true;
+        await tester.pump();
+        expect(find.text(value), findsNothing);
+        expect(find.text('••••'), findsOneWidget);
+        privacy.value = false;
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+      }
+    }
+  });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('大字体标题和筛选按内容展开：$brightness', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      for (final size in const [
+        Size(320, 568),
+        Size(568, 320),
+        Size(768, 1024),
+        Size(1366, 768),
+      ]) {
+        tester.view.physicalSize = size;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    AnimatedHomeHeader(
+                      page: 0,
+                      stockTitle: '股票',
+                      stockSubtitle: '最近更新：2026-12-09 20:00',
+                      cryptoTitle: '数字币',
+                      cryptoSubtitle: '',
+                      assetTitle: '资产',
+                      assetSubtitle: '',
+                      onDividendOverview: () {},
+                      onBackup: () {},
+                      onSettings: () {},
+                      onPrivacy: () {},
+                    ),
+                    StockListHeader(
+                      sortColumn: 'name',
+                      sortAscending: true,
+                      onColumnTap: (_) {},
+                      onMarketChanged: (_) {},
+                      filterMarket: null,
+                    ),
+                    DividendFilterRow(
+                      filterMarket: null,
+                      sortKey: 'name',
+                      sortAscending: true,
+                      onFilterChanged: (_) {},
+                      onSortChanged: (_) {},
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$size');
+        for (final button in tester.widgetList<IconButton>(
+          find.byType(IconButton),
+        )) {
+          expect(button.constraints!.minHeight, greaterThanOrEqualTo(44));
+        }
+      }
+    });
+
+    testWidgets('大字体底部表单适应大小屏、横屏和平板全宽：$brightness', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+      AppColors.applyBrightness(brightness);
+      addTearDown(() => AppColors.applyBrightness(previous));
+      final store = CryptoStore();
+      addTearDown(store.dispose);
+      for (final size in const [
+        Size(320, 568),
+        Size(568, 320),
+        Size(768, 1024),
+        Size(1366, 768),
+        Size(600, 900),
+      ]) {
+        tester.view.physicalSize = size;
+        for (final open in <void Function(BuildContext)>[
+          (context) => showCashAssetDialog(
+            context,
+            defaultCurrency: 'USD',
+            assetCount: 0,
+          ),
+          (context) => showAppBottomSheet<void>(
+            context: context,
+            builder: (_) =>
+                TradeEntrySheet(stock: stock(), mode: TradeEntryMode.dividend),
+          ),
+          (context) => showAddExchangeSheet(context, store),
+        ]) {
+          await tester.pumpWidget(
+            MaterialApp(
+              key: UniqueKey(),
+              theme: AppTheme.data(brightness),
+              home: Scaffold(
+                body: Builder(
+                  builder: (context) => TextButton(
+                    onPressed: () => open(context),
+                    child: const Text('打开'),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.tap(find.text('打开'));
+          await tester.pumpAndSettle();
+          final rect = tester.getRect(find.byType(BottomSheet));
+          expect(rect.width, closeTo(size.width, .01));
+          expect(rect.height, lessThanOrEqualTo(size.height));
+          expect(tester.takeException(), isNull, reason: '$size');
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pumpAndSettle();
+        }
+      }
+    });
+  }
+}

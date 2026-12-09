@@ -1,5 +1,5 @@
-• Referenční cena má čtyři desetinná místa a odpovídá vyplněné hodnotě i zvolené měně. Méně prázdného místa v prázdných seznamech transakcí a dividend.
-• Oddělovače při změně kategorie, kompaktní nabídky přejmenování/smazání a filtry aktivit s bílým textem na modré v obou motivech.
+• Formuláře aktiv zachovají údaje při neúspěšném uložení a umožní opakování; úprava obchodů upozorní na neplatný vstup.
+• Sjednocen výběr měny a doby, fokus polí, prázdné stavy a načítání; neúspěšné čtení souboru lze zopakovat. Lepší rozvržení pro velký text, různé obrazovky a zobrazení na šířku; panely iPadu vyplní dostupnou šířku a kryptotlačítka zůstávají dole.
 
 Historie začíná touto aktualizací bez rekonstrukce minulosti. Prodeje zapisujte zvlášť jako hotovost. Korektura rodilým mluvčím, skutečná synchronizace iCloud mezi zařízeními a postupy na fyzických zařízeních nejsou ověřeny. Sandbox TestFlight nemůže ověřit nároky původních uživatelů v produkci.
 

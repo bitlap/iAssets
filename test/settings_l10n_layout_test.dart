@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_theme.dart';
 import 'dart:io';
 
 import 'package:assets/l10n/l10n.dart';
@@ -16,6 +18,56 @@ void main() {
   setUpAll(() async => directory = await initializeTestStorage());
   tearDownAll(() => directory.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage(L10n.langZh));
+
+  for (final brightness in Brightness.values) {
+    testWidgets('设置说明弹窗关闭按钮统一蓝底白字及高度：$brightness', (tester) async {
+      final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
+      AppColors.applyBrightness(brightness);
+      addTearDown(() => AppColors.applyBrightness(previous));
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: SettingsPage(
+            currentCurrency: 'USD',
+            onCurrencyChanged: (_) {},
+            onSortChanged: (_) {},
+            onSortDirectionChanged: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (final label in [
+        SettingsConfig.feedbackLabel,
+        SettingsConfig.sectionFormula,
+        SettingsConfig.openSourceLabel,
+      ]) {
+        final scroll = find.byType(Scrollable).first;
+        await tester.scrollUntilVisible(
+          find.text(label),
+          300,
+          scrollable: scroll,
+        );
+        await tester.ensureVisible(find.text(label));
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        final text = find.text(AppConfig.btnClose).last;
+        final action = find
+            .ancestor(of: text, matching: find.byType(FilledButton))
+            .first;
+        final button = tester.widget<FilledButton>(action);
+        expect(
+          button.style!.backgroundColor!.resolve({}),
+          AppColors.primaryButton,
+          reason: label,
+        );
+        expect(button.style!.foregroundColor!.resolve({}), AppColors.onAccent);
+        expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
+        await tester.tap(text);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: label);
+      }
+    });
+  }
 
   testWidgets('settings remain readable at 320px in all 33 languages', (
     tester,

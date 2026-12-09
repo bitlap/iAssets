@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render per-build TestFlight notes with localized test focus and limitations."""
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -27,6 +28,17 @@ def render(version, build, language):
     notes = dict(zip(headings, texts)).get(registry[language], '').strip()
     if not re.search(r'^- .+', notes, flags=re.M):
         raise ValueError('Missing localized changelog section')
+    # 同一版本的后续内测只列本构建新增条目，完整版本日志继续保留。
+    ranges_path = ROOT / 'changelog' / 'testflight' / version / 'builds.json'
+    if ranges_path.exists():
+        scope = json.loads(ranges_path.read_text()).get(str(build))
+        if scope is not None:
+            items = re.findall(r'^- .+$', notes, flags=re.M)
+            start, end = scope['entryStart'], scope['entryEnd']
+            if (type(start) is not int or type(end) is not int or
+                    not 1 <= start <= end <= len(items)):
+                raise ValueError('Invalid build-specific changelog range')
+            notes = '\n'.join(items[start - 1:end])
     focus = (ROOT / 'changelog' / 'testflight' / version / f'{language}.txt').read_text().strip()
     if (len(re.findall(r'^• .+', focus, re.M)) != 2 or
             'TestFlight' not in focus or

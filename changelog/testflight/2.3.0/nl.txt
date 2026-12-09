@@ -1,5 +1,5 @@
-• De referentiekoers toont vier decimalen en komt overeen met de ingevulde waarde en gekozen valuta. Minder witruimte in lege transactie- en dividendlijsten.
-• Scheidingslijnen bij categoriewijzigingen, compactere menu’s voor hernoemen/verwijderen en activiteitsfilters met witte tekst op blauw in beide thema’s.
+• Bezittingenformulieren behouden invoer na een opslagfout en bieden opnieuw proberen; ongeldige invoer bij het bewerken van transacties wordt gemeld.
+• Valuta- en looptijdkeuze, invoerfocus, lege toestanden en laadmeldingen gelijkgetrokken; mislukte bestandslezingen kunnen opnieuw worden geprobeerd. Verbeterde indeling voor grote tekst, schermformaten en liggende stand; iPad-panelen vullen de beschikbare breedte en crypto-acties blijven onderaan.
 
 De historie begint bij deze update, zonder eerdere activiteiten te reconstrueren. Leg verkopen apart vast als liquide middelen. Controle door moedertaalsprekers, echte iCloud-synchronisatie tussen apparaten en stappen op fysieke apparaten zijn niet geverifieerd. De TestFlight-sandbox verifieert geen rechten van bestaande gebruikers in productie.
 

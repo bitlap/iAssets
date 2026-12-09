@@ -1,5 +1,5 @@
-• Reference prices show four decimal places and match the entered value and selected currency. Reduced empty space in trade and dividend lists.
-• Category changes have separators, rename/delete menus are compact, and activity filters use white text on blue in both themes.
+• Asset forms retain entries after a failed save and allow retrying; editing trade records now shows invalid-input feedback.
+• Unified currency and term pickers, input focus, empty states and loading feedback; failed file reads can be retried. Improved large-text layouts across screen sizes and landscape; iPad sheets fill the available width, and crypto actions stay at the bottom.
 
 History starts with this update; past activity is not reconstructed. Record sale proceeds separately as cash. Native-language review, real cross-device iCloud sync and physical-device flows remain unverified. TestFlight uses a sandbox and cannot verify production legacy-user eligibility.
 

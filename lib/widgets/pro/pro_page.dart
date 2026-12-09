@@ -738,7 +738,7 @@ class _ProPageState extends State<ProPage> {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.border, width: .5)),
+        border: Border(top: AppDivider.side),
       ),
       child: SafeArea(
         top: false,

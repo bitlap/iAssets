@@ -279,6 +279,7 @@ class _OperationRecordEditorState extends State<_OperationRecordEditor> {
 
   double? get _price => CurrencyUtil.parseInput(priceCtrl.text);
   double? get _shares => CurrencyUtil.parseInput(sharesCtrl.text);
+  bool _showError = false;
   bool get _valid =>
       _price != null &&
       _price! > 0 &&
@@ -306,10 +307,14 @@ class _OperationRecordEditorState extends State<_OperationRecordEditor> {
         type: widget.record.type,
       ),
     ),
-    closeButtonOnRight: false,
+    closeButtonOnRight: true,
     confirmText: AppConfig.btnSave,
+    errorText: _showError && !_valid ? StockConfig.editInvalidInput : null,
     onConfirm: () {
-      if (!_valid) return;
+      if (!_valid) {
+        setState(() => _showError = true);
+        return;
+      }
       widget.onSave(widget.record.copyWith(amount: _price, shares: _shares));
       Navigator.pop(context);
     },

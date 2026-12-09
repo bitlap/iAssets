@@ -1,5 +1,5 @@
-• Referenzkurse zeigen vier Nachkommastellen und stimmen mit Eingabewert und gewählter Währung überein. Weniger Leerraum in leeren Transaktions- und Dividendenlisten.
-• Trennlinien beim Kategorienwechsel, kompakte Menüs zum Umbenennen/Löschen und Aktivitätsfilter mit weißer Schrift auf Blau in beiden Designs.
+• Anlagenformulare behalten Eingaben bei fehlgeschlagenem Speichern und erlauben einen neuen Versuch. Ungültige Eingaben beim Bearbeiten von Transaktionen werden angezeigt.
+• Einheitliche Währungs- und Laufzeitauswahl, Eingabefokus, Leerzustände und Ladeanzeigen; fehlgeschlagene Dateizugriffe lassen sich wiederholen. Verbesserte Darstellung bei großer Schrift, verschiedenen Bildschirmgrößen und im Querformat. iPad-Dialoge nutzen die verfügbare Breite, Krypto-Aktionen bleiben unten.
 
 Die Historie beginnt mit diesem Update; frühere Vorgänge werden nicht rekonstruiert. Verkaufserlöse separat als Barvermögen erfassen. Muttersprachliche Prüfung, echte geräteübergreifende iCloud-Synchronisierung und Abläufe auf realen Geräten sind nicht verifiziert. Die TestFlight-Sandbox kann die Berechtigung bestehender Nutzer in Produktion nicht prüfen.
 

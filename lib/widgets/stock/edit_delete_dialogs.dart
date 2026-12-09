@@ -1,8 +1,8 @@
+import '../common/app_ui.dart';
 import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
 import '../../utils/stock_calculator.dart';
 import '../../config/app_config.dart';
-import '../common/app_colors.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/action_sheet.dart';
 import 'trade_entry_sheet.dart';
@@ -109,20 +109,20 @@ class MoreOptionsDialog extends StatelessWidget {
             title: StockConfig.opAddPosition,
             onTap: () => select(onAdd),
           ),
-          Divider(height: 1, color: AppColors.border),
+          const AppDivider(height: 1),
           AppSheetAction(
             icon: Icons.remove,
             title: StockConfig.opReducePosition,
             onTap: () => select(onReduce),
           ),
-          Divider(height: 1, color: AppColors.border),
+          const AppDivider(height: 1),
           AppSheetAction(
             icon: Icons.monetization_on_outlined,
             title: StockConfig.opDividend,
             onTap: () => select(onDividend),
           ),
           const SizedBox(height: 12),
-          Divider(height: 1, color: AppColors.border),
+          const AppDivider(height: 1),
           AppSheetAction(
             icon: Icons.delete_outline,
             title: StockConfig.opDeleteStock,

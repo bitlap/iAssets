@@ -70,29 +70,34 @@ Widget dialogFrame({
   );
 }
 
-Widget cancelButton({required VoidCallback? onTap, String? text, Key? key}) {
-  return GestureDetector(
-    key: key,
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        borderRadius: _radius12,
-        border: Border.all(color: _borderColor),
+ButtonStyle _actionStyle({
+  required Color background,
+  required Color foreground,
+  Color? border,
+}) => FilledButton.styleFrom(
+  backgroundColor: background,
+  foregroundColor: foreground,
+  disabledBackgroundColor: AppColors.surfaceElevated,
+  disabledForegroundColor: AppColors.textSecondary,
+  minimumSize: const Size(0, 48),
+  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  textStyle: TextStyles.bodyMedium,
+  shape: RoundedRectangleBorder(borderRadius: _radius12),
+  side: BorderSide(color: border ?? Colors.transparent),
+);
+
+Widget cancelButton({required VoidCallback? onTap, String? text, Key? key}) =>
+    OutlinedButton(
+      key: key,
+      onPressed: onTap,
+      style: _actionStyle(
+        background: Colors.transparent,
+        foreground: AppColors.textPrimary,
+        border: _borderColor,
       ),
-      child: Center(
-        child: Text(
-          text ?? AppConfig.btnCancel,
-          style: TextStyles.bodyMedium.copyWith(
-            color: onTap == null
-                ? AppColors.textSecondary
-                : AppColors.textPrimary,
-          ),
-        ),
-      ),
-    ),
-  );
-}
+      child: Text(text ?? AppConfig.btnCancel, textAlign: TextAlign.center),
+    );
 
 Widget confirmButton({
   required VoidCallback? onTap,
@@ -102,26 +107,26 @@ Widget confirmButton({
   Gradient? gradient,
 }) {
   assert(bgColor != null || gradient != null);
-  return GestureDetector(
+  final button = FilledButton(
     key: key,
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        borderRadius: _radius12,
-        color: onTap == null ? AppColors.surfaceElevated : bgColor,
-        gradient: onTap == null ? null : gradient,
-      ),
-      child: Center(
-        child: Text(
-          text,
-          style: TextStyles.bodyMedium.copyWith(
-            color: onTap == null ? AppColors.textSecondary : AppColors.onAccent,
-          ),
-        ),
-      ),
+    onPressed: onTap,
+    style: _actionStyle(
+      background: gradient != null && onTap != null
+          ? Colors.transparent
+          : bgColor ?? AppColors.primaryButton,
+      foreground: AppColors.onAccent,
     ),
+    child: Text(text, textAlign: TextAlign.center),
   );
+  return gradient == null || onTap == null
+      ? button
+      : DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: gradient,
+            borderRadius: _radius12,
+          ),
+          child: button,
+        );
 }
 
 Widget actionButtonRow({
@@ -273,8 +278,16 @@ Future<DateTime?> showDatePickerDialog(
   return showDatePicker(
     context: context,
     initialDate: initialDate,
-    firstDate: firstDate ?? DateTime(2000),
-    lastDate: lastDate ?? DateTime(2100),
+    firstDate:
+        firstDate ??
+        (initialDate.isBefore(DateTime(2000))
+            ? DateUtils.dateOnly(initialDate)
+            : DateTime(2000)),
+    lastDate:
+        lastDate ??
+        (initialDate.isAfter(DateTime(2100, 12, 31))
+            ? DateUtils.dateOnly(initialDate)
+            : DateTime(2100, 12, 31)),
     builder: (context, child) {
       return Theme(
         data: Theme.of(context).copyWith(

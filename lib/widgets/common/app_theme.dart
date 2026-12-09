@@ -49,6 +49,8 @@ class AppTheme {
       brightness: brightness,
       colorScheme: colorScheme,
       useMaterial3: true,
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: accent),
+
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.primaryButton,

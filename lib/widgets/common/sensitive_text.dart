@@ -11,6 +11,7 @@ class SensitiveText extends StatelessWidget {
     this.overflow,
     this.textAlign,
     this.softWrap,
+    this.fitWidth = false,
   });
 
   final String value;
@@ -19,17 +20,28 @@ class SensitiveText extends StatelessWidget {
   final TextOverflow? overflow;
   final TextAlign? textAlign;
   final bool? softWrap;
+  final bool fitWidth;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
     valueListenable: PrivacyService.instance.hideAmounts,
-    builder: (context, hidden, _) => Text(
-      hidden ? '••••' : value,
-      style: style,
-      maxLines: maxLines,
-      overflow: overflow,
-      textAlign: textAlign,
-      softWrap: softWrap,
-    ),
+    builder: (context, hidden, _) {
+      final text = Text(
+        hidden ? '••••' : value,
+        style: style,
+        maxLines: fitWidth ? 1 : maxLines,
+        overflow: overflow,
+        textAlign: textAlign,
+        softWrap: fitWidth ? false : softWrap,
+      );
+      // 汇总金额保留完整数值，空间不足时整体缩放，不拆开末尾数字。
+      return fitWidth
+          ? FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: text,
+            )
+          : text;
+    },
   );
 }

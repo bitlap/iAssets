@@ -50,7 +50,7 @@ class _DraggableFabState extends State<DraggableFab> {
               ),
             ],
           ),
-          child: Icon(Icons.add, color: Colors.white, size: 28),
+          child: Icon(Icons.add, color: AppColors.textPrimary, size: 28),
         ),
       ),
     );

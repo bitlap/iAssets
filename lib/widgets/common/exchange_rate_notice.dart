@@ -37,9 +37,7 @@ class ExchangeRateNotice extends StatelessWidget {
           width: double.infinity,
           margin: const EdgeInsets.only(top: 10),
           padding: const EdgeInsets.only(top: 8),
-          decoration: BoxDecoration(
-            border: Border(top: BorderSide(color: AppColors.border, width: .5)),
-          ),
+          decoration: BoxDecoration(border: Border(top: AppDivider.side)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [

@@ -1,3 +1,4 @@
+import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import '../../utils/currency_util.dart';
 import 'package:file_picker/file_picker.dart';
@@ -49,7 +50,7 @@ Future<AddStockMethod?> showAddStockMethodSheet(BuildContext context) {
             title: StockConfig.addStockBySearch,
             onTap: () => Navigator.pop(context, AddStockMethod.search),
           ),
-          Divider(height: 1, color: AppColors.border),
+          const AppDivider(height: 1),
           _MethodTile(
             icon: Icons.edit_note,
             color: AppColors.warning,
@@ -94,9 +95,9 @@ class _MethodTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
+    return appOptionTile(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
       leading: Container(
         width: 40,
         height: 40,

@@ -40,13 +40,13 @@ void main() {
         expect(tester.takeException(), isNull);
         final filters = find.descendant(
           of: find.byType(StockListHeader),
-          matching: find.byType(ListView),
+          matching: find.byType(SingleChildScrollView),
         );
         final filtersRect = tester.getRect(filters);
         expect(filtersRect.width, 288);
-        expect(filtersRect.height, 32);
+        expect(filtersRect.height, greaterThanOrEqualTo(44));
         expect(
-          tester.widget<ListView>(filters).scrollDirection,
+          tester.widget<SingleChildScrollView>(filters).scrollDirection,
           Axis.horizontal,
         );
         expect(

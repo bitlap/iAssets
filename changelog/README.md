@@ -1,8 +1,8 @@
 # 更新日志与产品描述
 
-构建 31 已合并并完成内部测试发布，补充参考价一致性、紧凑空状态和资产菜单/筛选修复；实际上传与平台状态见[构建 31 发布记录](../docs/release-checks/2.3.0-31-testflight.md)。
+构建 32 修复 UI/UX 一致性、保存失败重试、大字体及 iPad 全宽弹窗，正在执行本轮发布检查；实际阶段见[构建 32 发布记录](../docs/release-checks/2.3.0-32-testflight.md)。已上传的构建 31 及其说明保持原样。
 
-当前源码版本为 **2.3.0+31**，[2.3.0 更新说明](2.3.0.md) 已覆盖语言注册表中的全部 33 种语言，每种 17 条。[构建 31](../docs/release-checks/2.3.0-31-testflight.md) 已上传并通过 Apple 处理，可供 TestFlight 内部测试；32 个平台语言条目的测试说明已逐项保存并回读。
+当前源码版本为 **2.3.0+32**，[2.3.0 更新说明](2.3.0.md) 已覆盖语言注册表中的全部 33 种语言，每种 22 条。[构建 31](../docs/release-checks/2.3.0-31-testflight.md) 已上传并通过 Apple 处理，可供 TestFlight 内部测试；32 个平台语言条目的测试说明已逐项保存并回读。
 
 上一轮 2.2.0 的内测说明对应 [TestFlight 构建 27](../docs/release-checks/2.2.0-27-testflight.md)。App Store 从原构建 22 替换为 [构建 27 并重新送审](../docs/release-checks/2.2.0-27-app-store.md) 的结果按该次记录保留，不代表当前后台状态。GitHub Release 仅显示简体中文、繁体中文和英文；本地更新日志保留全部语言。GitHub Latest、内测可用和商店上架是不同状态，完整时序见 [发布记录索引](../docs/release-checks/README.md)。
 

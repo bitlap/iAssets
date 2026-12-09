@@ -1,5 +1,5 @@
-• Viitehinta näyttää neljä desimaalia ja vastaa täytettyä arvoa ja valittua valuuttaa. Vähemmän tyhjää tilaa tyhjissä tapahtuma- ja osinkolistoissa.
-• Luokan vaihtoon lisättiin erotinviivat, nimeämis- ja poistovalikot tiivistettiin ja toimintasuodattimet käyttävät valkoista tekstiä sinisellä molemmissa teemoissa.
+• Omaisuuslomakkeet säilyttävät syötteet tallennuksen epäonnistuessa ja sallivat uuden yrityksen; tapahtumien muokkaus ilmoittaa virheellisistä syötteistä.
+• Yhtenäistetty valuutan ja määräajan valinta, kenttien kohdistus, tyhjät tilat ja lataus; epäonnistunutta tiedostonlukua voi yrittää uudelleen. Parannettu suurta tekstiä, eri näyttökokoja ja vaakanäkymää; iPad-paneelit täyttävät käytettävissä olevan leveyden ja kryptopainikkeet pysyvät alhaalla.
 
 Historia alkaa tästä päivityksestä, eikä vanhoja tapahtumia luoda. Kirjaa myynnit erikseen käteisvaroiksi. Äidinkielistä tarkistusta, todellista laitteiden välistä iCloud-synkronointia tai fyysisen laitteen työnkulkuja ei ole varmennettu. TestFlight-hiekkalaatikko ei varmista vanhojen käyttäjien oikeuksia tuotannossa.
 

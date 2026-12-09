@@ -1,5 +1,5 @@
-• Harga rujukan memaparkan empat tempat perpuluhan dan sepadan dengan nilai yang diisi serta mata wang pilihan. Kurangkan ruang kosong dalam senarai urus niaga dan dividen.
-• Tambah pemisah semasa menukar kategori, ringkaskan menu namakan semula/padam, dan gunakan teks putih berlatar biru untuk penapis aktiviti dalam kedua-dua tema.
+• Borang aset mengekalkan input apabila simpanan gagal dan membolehkan cubaan semula; suntingan transaksi memaparkan input tidak sah.
+• Menyeragamkan pemilih mata wang dan tempoh, fokus input, keadaan kosong dan pemuatan; bacaan fail yang gagal boleh dicuba semula. Memperbaik susun atur teks besar, pelbagai saiz skrin dan landskap; panel iPad memenuhi lebar tersedia dan butang kripto kekal di bawah.
 
 Sejarah bermula dengan kemas kini ini tanpa membina semula masa lalu. Rekodkan jualan berasingan sebagai tunai. Semakan penutur asli, penyegerakan iCloud sebenar antara peranti dan aliran pada peranti fizikal belum disahkan. Kotak pasir TestFlight tidak dapat mengesahkan kelayakan pengguna lama dalam pengeluaran.
 

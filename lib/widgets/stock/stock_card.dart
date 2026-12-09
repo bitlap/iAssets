@@ -127,9 +127,9 @@ class StockCard extends StatelessWidget {
           ),
           if (isExpanded) ...[
             const SizedBox(height: 4),
-            Divider(thickness: 0.5, color: AppColors.border),
+            const AppDivider(),
             ..._buildExpandedDetails(),
-            Divider(thickness: 0.5, color: AppColors.border),
+            const AppDivider(),
             const SizedBox(height: 4),
             Row(
               children: [

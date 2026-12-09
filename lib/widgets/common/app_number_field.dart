@@ -74,7 +74,7 @@ class AppNumberField extends StatelessWidget {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: AppColors.textTertiary),
+        borderSide: BorderSide(color: AppColors.accent),
       ),
       hintText: hintText,
       hintStyle: TextStyles.hintText.copyWith(

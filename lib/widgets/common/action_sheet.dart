@@ -1,3 +1,4 @@
+import 'app_option_tile.dart';
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
@@ -37,7 +38,9 @@ class AppActionSheet extends StatelessWidget {
     duration: const Duration(milliseconds: 180),
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
     child: ConstrainedBox(
-      constraints: appSheetConstraints(context),
+      constraints: appSheetConstraints(
+        context,
+      ).copyWith(minWidth: MediaQuery.sizeOf(context).width),
       child: Material(
         color: AppColors.surfaceOverlay,
         shape: RoundedRectangleBorder(
@@ -67,17 +70,25 @@ class AppActionSheet extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 8, 12),
+                padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
                 child: Row(
                   children: [
+                    const SizedBox(width: 48),
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(title, style: TextStyles.sectionTitle),
+                          Text(
+                            title,
+                            textAlign: TextAlign.center,
+                            style: TextStyles.sectionTitle,
+                          ),
                           if (subtitle != null) ...[
                             const SizedBox(height: AppFormSpacing.label),
-                            Text(subtitle!, style: TextStyles.body13Grey),
+                            Text(
+                              subtitle!,
+                              textAlign: TextAlign.center,
+                              style: TextStyles.body13Grey,
+                            ),
                           ],
                         ],
                       ),
@@ -130,9 +141,8 @@ class AppSheetAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = destructive ? AppColors.danger : AppColors.accent;
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(vertical: 4),
-      minVerticalPadding: 12,
+    return appOptionTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
       leading: Container(
         width: 38,
         height: 38,

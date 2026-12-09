@@ -1,3 +1,7 @@
+import '../common/app_filter_dropdown.dart';
+import '../common/dialog_utils.dart';
+import '../records/record_empty_state.dart';
+import '../common/app_choice_chip.dart';
 import '../common/form_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -99,185 +103,195 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     };
     return Scaffold(
       appBar: AppBar(
-        title: Text(L10n.t('activityTitle'), style: TextStyles.sectionTitle),
+        title: Text(L10n.t('activityTitle'), style: TextStyles.appBarTitle),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: DropdownButton<String?>(
-                    value: assets.containsKey(_asset) ? _asset : null,
-                    isExpanded: true,
-                    underline: const SizedBox(),
-                    items: [
-                      DropdownMenuItem(
-                        value: null,
-                        child: Text(
-                          L10n.t('activityAllAssets'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      ...assets.entries.map(
-                        (a) => DropdownMenuItem(
-                          value: a.key,
-                          child: Text(a.value, overflow: TextOverflow.ellipsis),
-                        ),
-                      ),
-                    ],
-                    onChanged: (value) => setState(() => _asset = value),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: DropdownButton<int>(
-                    value: _days,
-                    isExpanded: true,
-                    underline: const SizedBox(),
-                    items: [
-                      for (final days in [30, 0])
-                        DropdownMenuItem(
-                          value: days,
-                          child: Text(
-                            L10n.t(
-                              days == 30 ? 'activityLast30' : 'activityAllTime',
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                    ],
-                    onChanged: (value) => setState(() => _days = value ?? 30),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Wrap(
-                spacing: 7,
-                runSpacing: 4,
-                children: [
-                  for (final action in [
-                    'all',
-                    'create',
-                    'edit',
-                    'renew',
-                    'move',
-                    'delete',
-                  ])
-                    ChoiceChip(
-                      label: Text(
-                        L10n.t(
-                          'activity${action[0].toUpperCase()}${action.substring(1)}',
-                        ),
-                      ),
-                      selected: _action == action,
-                      selectedColor: AppColors.primaryButton,
-                      surfaceTintColor: Colors.transparent,
-                      checkmarkColor: AppColors.onAccent,
-                      labelStyle: TextStyle(
-                        color: _action == action
-                            ? AppColors.onAccent
-                            : AppColors.textPrimary,
-                      ),
-                      side: BorderSide(
-                        color: _action == action
-                            ? AppColors.primaryButton
-                            : AppColors.controlBorder,
-                      ),
-                      onSelected: (_) => setState(() => _action = action),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          Expanded(
-            child: _loading
-                ? const Center(child: CircularProgressIndicator())
-                : _failed
-                ? Center(
-                    child: TextButton(
-                      onPressed: _load,
-                      child: Text(L10n.t('activityRetry')),
-                    ),
-                  )
-                : RefreshIndicator(
-                    onRefresh: _load,
-                    child: ListView(
-                      padding: const EdgeInsets.all(16),
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      children: [
-                        if (visible.isEmpty)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 64),
+      body: RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final vertical =
+                      constraints.maxWidth < 380 ||
+                      MediaQuery.textScalerOf(context).scale(1) > 1.3;
+                  Widget field(Widget child) =>
+                      vertical ? child : Expanded(child: child);
+                  final fields = [
+                    field(
+                      AppFilterDropdown<String>(
+                        value: assets.containsKey(_asset) ? _asset : null,
+                        items: [
+                          DropdownMenuItem(
+                            value: null,
                             child: Text(
-                              L10n.t('activityEmpty'),
-                              textAlign: TextAlign.center,
-                              style: TextStyles.body13Grey,
+                              L10n.t('activityAllAssets'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                        for (final record in visible)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: Material(
-                              color: AppColors.surfaceElevated,
-                              borderRadius: BorderRadius.circular(15),
-                              child: ListTile(
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(15),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                  vertical: 8,
-                                ),
-                                leading: Icon(
-                                  _icon(record.action),
-                                  color: AppColors.accent,
-                                ),
-                                title: Text(
-                                  _name(record),
-                                  style: TextStyles.subtitle,
-                                ),
-                                subtitle: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const SizedBox(height: 5),
-                                    SensitiveText(
-                                      '${_amount(record.before)} → ${_amount(record.after)}',
-                                      style: TextStyles.body13,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${DateFormat.yMd(L10n.intlLocale).add_Hm().format(record.time)}',
-                                      style: TextStyles.caption,
-                                    ),
-                                  ],
-                                ),
-                                trailing: const Icon(Icons.chevron_right),
-                                onTap: () => _details(record),
+                          ...assets.entries.map(
+                            (a) => DropdownMenuItem(
+                              value: a.key,
+                              child: Text(
+                                a.value,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          child: Text(
-                            L10n.t('activityHistoryHint'),
-                            style: TextStyles.caption,
-                            textAlign: TextAlign.center,
+                        ],
+                        onChanged: (value) => setState(() => _asset = value),
+                      ),
+                    ),
+                    SizedBox(
+                      width: vertical ? 0 : 16,
+                      height: vertical ? 12 : 0,
+                    ),
+                    field(
+                      AppFilterDropdown<int>(
+                        value: _days,
+                        items: [
+                          for (final days in [30, 0])
+                            DropdownMenuItem(
+                              value: days,
+                              child: Text(
+                                L10n.t(
+                                  days == 30
+                                      ? 'activityLast30'
+                                      : 'activityAllTime',
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                        ],
+                        onChanged: (value) =>
+                            setState(() => _days = value ?? 30),
+                      ),
+                    ),
+                  ];
+                  return vertical
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: fields,
+                        )
+                      : Row(children: fields);
+                },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Wrap(
+                  spacing: 7,
+                  runSpacing: 4,
+                  children: [
+                    for (final action in [
+                      'all',
+                      'create',
+                      'edit',
+                      'renew',
+                      'move',
+                      'delete',
+                    ])
+                      appChoiceChip(
+                        label: Text(
+                          L10n.t(
+                            'activity${action[0].toUpperCase()}${action.substring(1)}',
                           ),
                         ),
-                      ],
+                        selected: _action == action,
+                        onSelected: (_) => setState(() => _action = action),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            if (_loading)
+              const Center(child: CircularProgressIndicator())
+            else if (_failed)
+              Center(
+                child: TextButton(
+                  onPressed: _load,
+                  child: Text(L10n.t('activityRetry')),
+                ),
+              )
+            else ...[
+              if (visible.isEmpty)
+                Padding(
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    children: [
+                      RecordEmptyState(
+                        icon: Icons.history,
+                        title: L10n.t('activityEmpty'),
+                        subtitle: '',
+                      ),
+                      if (_asset != null || _action != 'all' || _days != 0)
+                        TextButton(
+                          onPressed: () => setState(() {
+                            _asset = null;
+                            _action = 'all';
+                            _days = 0;
+                          }),
+                          child: Text(L10n.t('activityAll')),
+                        ),
+                    ],
+                  ),
+                ),
+              for (final record in visible)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Material(
+                    color: AppColors.surfaceElevated,
+                    borderRadius: BorderRadius.circular(15),
+                    child: ListTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      leading: Icon(
+                        _icon(record.action),
+                        color: AppColors.accent,
+                      ),
+                      title: Text(_name(record), style: TextStyles.subtitle),
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 5),
+                          SensitiveText(
+                            '${_amount(record.before)} → ${_amount(record.after)}',
+                            style: TextStyles.body13,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${DateFormat.yMd(L10n.intlLocale).add_Hm().format(record.time)}',
+                            style: TextStyles.caption,
+                          ),
+                        ],
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _details(record),
                     ),
                   ),
-          ),
-        ],
+                ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  L10n.t('activityHistoryHint'),
+                  style: TextStyles.caption,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -290,7 +304,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           appBar: AppBar(
             title: Text(
               L10n.t('activityDetails'),
-              style: TextStyles.sectionTitle,
+              style: TextStyles.appBarTitle,
             ),
           ),
           body: ListView(
@@ -448,9 +462,14 @@ class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
           _error!,
           style: TextStyles.caption.copyWith(color: AppColors.danger),
         ),
-      FilledButton(
-        onPressed: _saving ? null : _save,
-        child: Text(L10n.t('btnSave')),
+      const SizedBox(height: AppFormSpacing.action),
+      SizedBox(
+        width: double.infinity,
+        child: confirmButton(
+          onTap: _saving ? null : _save,
+          text: L10n.t('btnSave'),
+          bgColor: AppColors.primaryButton,
+        ),
       ),
     ],
   );

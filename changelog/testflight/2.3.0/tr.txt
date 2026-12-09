@@ -1,5 +1,5 @@
-• Referans fiyat dört ondalık basamakla gösterilir; girilen değer ve seçilen para birimiyle eşleşir. Boş işlem ve temettü listelerindeki boşluk azaltıldı.
-• Kategori değiştirmeye ayırıcılar eklendi, yeniden adlandırma/silme menüleri küçültüldü; etkinlik filtreleri her iki temada mavi üzerine beyaz yazı kullanır.
+• Varlık formları kayıt hatasında girdileri koruyup yeniden denemeyi sağlar; işlem düzenlerken geçersiz girdiler bildirilir.
+• Para birimi ve vade seçimi, alan odağı, boş durumlar ve yükleme göstergeleri birleştirildi; başarısız dosya okumaları yeniden denenebilir. Büyük yazı, farklı ekran boyutları ve yatay düzen iyileştirildi; iPad panelleri kullanılabilir genişliği doldurur, kripto düğmeleri altta sabit kalır.
 
 Geçmiş bu güncellemeyle başlar; eski işlemler oluşturulmaz. Satış gelirini ayrıca nakit olarak kaydedin. Ana dil incelemesi, gerçek cihazlar arası iCloud eşzamanlama ve fiziksel cihaz akışları doğrulanmadı. TestFlight test ortamı üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
 

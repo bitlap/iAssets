@@ -251,7 +251,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             _buildSearchBar(),
-            Divider(height: 1, color: AppColors.border),
+            const AppDivider(height: 1),
             _buildResultsList(),
           ],
         ),
@@ -419,7 +419,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(40),
-          child: CircularProgressIndicator(color: AppColors.textSecondary),
+          child: CircularProgressIndicator(color: AppColors.accent),
         ),
       );
     }
@@ -518,11 +518,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       onTap: isExisting ? null : () => _addStock(stock),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: AppColors.border, width: 0.5),
-          ),
-        ),
+        decoration: BoxDecoration(border: Border(bottom: AppDivider.side)),
         child: Row(
           children: [
             // 股票图标

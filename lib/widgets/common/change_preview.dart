@@ -65,7 +65,7 @@ class ChangePreview extends StatelessWidget {
           ),
           for (final row in changedRows) ...[
             if (row.summary)
-              Divider(color: AppColors.border, height: 24)
+              const AppDivider(height: 24)
             else
               const SizedBox(height: 12),
             Row(
