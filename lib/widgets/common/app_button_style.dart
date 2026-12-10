@@ -78,7 +78,7 @@ class AppButtonStyle {
     );
   }
 
-  static ButtonStyle outlined({bool? dark}) {
+  static ButtonStyle outlined({bool? dark, Color? borderColor}) {
     final isDark = dark ?? AppColors.isDark;
     final color = isDark ? Colors.white : const Color(0xFF111111);
     return base().copyWith(
@@ -90,6 +90,7 @@ class AppButtonStyle {
       ),
       side: WidgetStatePropertyAll(
         AppBorders.side(
+          color: borderColor,
           brightness: isDark ? Brightness.dark : Brightness.light,
         ),
       ),

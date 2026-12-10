@@ -80,7 +80,8 @@ Widget cancelButton({required VoidCallback? onTap, String? text, Key? key}) =>
     OutlinedButton(
       key: key,
       onPressed: onTap,
-      style: AppButtonStyle.outlined(),
+      // 弹窗背景高于页面底色，取消按钮使用弹窗分隔线保持可辨识的轮廓。
+      style: AppButtonStyle.outlined(borderColor: AppColors.overlayBorder),
       child: Text(text ?? AppConfig.btnCancel, textAlign: TextAlign.center),
     );
 
