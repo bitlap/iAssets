@@ -284,8 +284,14 @@ class _SettingsPageState extends State<SettingsPage> {
             builder: (context, enabled, _) => SwitchListTile(
               minTileHeight: AppOptionSpacing.height,
               secondary: Icon(Icons.fingerprint, color: AppColors.accent),
-              title: Text(L10n.t('privacyBiometricLock')),
-              subtitle: Text(L10n.t('privacyBiometricHint')),
+              title: Text(
+                L10n.t('privacyBiometricLock'),
+                style: TextStyles.bodyMedium,
+              ),
+              subtitle: Text(
+                L10n.t('privacyBiometricHint'),
+                style: TextStyles.body13Grey,
+              ),
               value: enabled,
               activeTrackColor: AppColors.accent.withValues(alpha: .45),
               activeThumbColor: AppColors.accent,
@@ -327,8 +333,14 @@ class _SettingsPageState extends State<SettingsPage> {
             builder: (context, hidden, _) => SwitchListTile(
               minTileHeight: AppOptionSpacing.height,
               secondary: Icon(Icons.shield_outlined, color: AppColors.accent),
-              title: Text(L10n.t('privacyHideAmounts')),
-              subtitle: Text(L10n.t('privacyHideHint')),
+              title: Text(
+                L10n.t('privacyHideAmounts'),
+                style: TextStyles.bodyMedium,
+              ),
+              subtitle: Text(
+                L10n.t('privacyHideHint'),
+                style: TextStyles.body13Grey,
+              ),
               value: hidden,
               activeTrackColor: AppColors.accent.withValues(alpha: .45),
               activeThumbColor: AppColors.accent,
