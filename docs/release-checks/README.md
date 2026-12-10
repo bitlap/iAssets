@@ -8,7 +8,8 @@
 | --- | --- | --- |
 | TestFlight | 2.3.0（47）内部组可用，32 个平台 locale 保存并回读 | [构建 47 内测](2.3.0-47-testflight.md) |
 | 归档 | 主 App／Widget、IPA、dSYM 与完整日志独立保留 | [本轮证据](2.3.0-47-testflight.md) |
-| CI | 异步核对，平台容量问题与实际状态分别记录 | [检查结果](2.3.0-47-testflight.md) |
+| GitHub | [PR #86](https://github.com/bitlap/iAssets/pull/86) 已合并，上传源码与合并后 App 代码相同 | [完整提交及记录](2.3.0-47-testflight.md) |
+| CI | 355／356 排队中，平台容量问题与本地结果分别记录 | [检查结果](2.3.0-47-testflight.md) |
 | App Store | 本轮仅内部测试，未送审或上架 | [发布范围](2.3.0-47-testflight.md) |
 | 人工验收 | 真机、云同步、购买、VoiceOver 与母语者审校未验证 | [逐语言及待测记录](2.3.0-47-testflight.md) |
 
