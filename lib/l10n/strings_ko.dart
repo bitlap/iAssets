@@ -106,8 +106,6 @@ const Map<String, String> stringsKo = {
   "feeHelpDesc": "포지션을 추가하거나 축소할 때 기본 수수료가 자동으로 채워집니다. 수동으로 편집할 수 있습니다",
   "feeHelpRate": "거래금액×비율",
   "feeHelpFixed": "거래당 고정 수수료",
-  "sectionFormula": "수식",
-  "formulaDialogSubtitle": "자산 카드의 각 측정항목에 사용되는 수식",
   "licenseDescFlutter": "크로스 플랫폼 UI 프레임워크",
   "licenseDescDart": "프로그래밍 언어/런타임",
   "licenseDescCupertino": "iOS 스타일 아이콘 세트",

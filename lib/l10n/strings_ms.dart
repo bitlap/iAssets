@@ -111,9 +111,6 @@ const Map<String, String> stringsMs = {
       "Yuran lalai diisi secara automatik apabila menambah atau mengurangkan kedudukan; boleh diedit secara manual",
   "feeHelpRate": "Jumlah dagangan × kadar",
   "feeHelpFixed": "Yuran tetap setiap dagangan",
-  "sectionFormula": "Formula",
-  "formulaDialogSubtitle":
-      "Formula yang digunakan untuk setiap metrik pada kad aset",
   "licenseDescFlutter": "Rangka kerja UI merentas platform",
   "licenseDescDart": "Bahasa pengaturcaraan / masa jalan",
   "licenseDescCupertino": "Set ikon gaya iOS",

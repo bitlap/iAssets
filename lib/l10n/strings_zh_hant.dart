@@ -108,8 +108,6 @@ const Map<String, String> stringsZhHant = {
   'feeHelpDesc': '設定在加倉/減倉時自動填入的手續費預設值，可手動修改',
   'feeHelpRate': '成交金額 × 費率',
   'feeHelpFixed': '每筆交易固定的手續費',
-  'sectionFormula': '計算公式',
-  'formulaDialogSubtitle': '資產卡片中各資料的計算公式',
   'licenseDescFlutter': '跨平台 UI 框架',
   'licenseDescDart': '程式語言 / 執行環境',
   'licenseDescCupertino': 'iOS 風格圖示集',

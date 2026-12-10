@@ -973,112 +973,6 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  static List<_FormulaItem> get _formulas => [
-    _FormulaItem(
-      StockConfig.assetTotalAssets,
-      StockConfig.assetOverallAssetsHelp,
-    ),
-    _FormulaItem(StockConfig.assetTotalCost, StockConfig.assetTotalCostHelp),
-    _FormulaItem(
-      StockConfig.assetTotalProfit,
-      StockConfig.assetTotalProfitHelp,
-    ),
-    _FormulaItem(
-      StockConfig.assetDividendRateLabel,
-      StockConfig.assetTotalDividendsHelp,
-    ),
-    _FormulaItem(
-      StockConfig.assetPositionRatioLabel,
-      StockConfig.assetPositionRatioHelp,
-    ),
-  ];
-
-  void _showFormulaDialog() {
-    showDialog(
-      context: context,
-      builder: (ctx) => Dialog(
-        backgroundColor: AppColors.surfaceOverlay,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        child: Container(
-          constraints: BoxConstraints(
-            maxWidth: 560,
-            maxHeight:
-                (MediaQuery.sizeOf(ctx).height -
-                        MediaQuery.viewInsetsOf(ctx).bottom -
-                        MediaQuery.paddingOf(ctx).vertical -
-                        48)
-                    .clamp(0.0, double.infinity) *
-                .9,
-          ),
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: AppColors.overlayBorder,
-              width: AppBorders.width,
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                SettingsConfig.sectionFormula,
-                style: TextStyles.dialogTitle.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                SettingsConfig.formulaDialogSubtitle,
-                style: TextStyles.bodySmall,
-              ),
-              const SizedBox(height: 16),
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: _formulas.map((f) {
-                    return Container(
-                      margin: const EdgeInsets.only(bottom: 8),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: AppColors.border,
-                          width: AppBorders.width,
-                        ),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 10,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(f.label, style: TextStyles.subtitle),
-                          const SizedBox(height: 2),
-                          Text(f.formula, style: TextStyles.bodySmall),
-                        ],
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: confirmButton(
-                  onTap: () => Navigator.pop(ctx),
-                  text: AppConfig.btnClose,
-                  bgColor: AppColors.primaryButton,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildOtherGroup() {
     return Container(
       decoration: BoxDecoration(
@@ -1097,13 +991,6 @@ class _SettingsPageState extends State<SettingsPage> {
               iconColor: AppColors.amber,
               label: SettingsConfig.feedbackLabel,
               onTap: _showFeedbackDialog,
-            ),
-            _buildGroupDivider(),
-            _buildGroupItem(
-              icon: Icons.calculate_outlined,
-              iconColor: Colors.teal,
-              label: SettingsConfig.sectionFormula,
-              onTap: _showFormulaDialog,
             ),
             _buildGroupDivider(),
             _buildGroupItem(
@@ -1450,10 +1337,4 @@ class _SettingsPageState extends State<SettingsPage> {
       ],
     );
   }
-}
-
-class _FormulaItem {
-  final String label;
-  final String formula;
-  const _FormulaItem(this.label, this.formula);
 }

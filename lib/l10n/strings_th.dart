@@ -109,8 +109,6 @@ const Map<String, String> stringsTh = {
       "ค่าธรรมเนียมเริ่มต้นจะถูกกรอกอัตโนมัติเมื่อเพิ่มหรือลดตำแหน่ง สามารถแก้ไขได้ด้วยตนเอง",
   "feeHelpRate": "จำนวนการค้า × อัตรา",
   "feeHelpFixed": "ค่าธรรมเนียมคงที่ต่อการซื้อขาย",
-  "sectionFormula": "สูตร",
-  "formulaDialogSubtitle": "สูตรที่ใช้สำหรับแต่ละเมตริกบนการ์ดเนื้อหา",
   "licenseDescFlutter": "กรอบงาน UI ข้ามแพลตฟอร์ม",
   "licenseDescDart": "ภาษาโปรแกรม / รันไทม์",
   "licenseDescCupertino": "ชุดไอคอนสไตล์ iOS",

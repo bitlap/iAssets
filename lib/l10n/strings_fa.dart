@@ -111,9 +111,6 @@ const Map<String, String> stringsFa = {
       "هزینه پیش‌فرض هنگام افزودن یا کاهش یک موقعیت به صورت خودکار پر می‌شود. را می توان به صورت دستی ویرایش کرد",
   "feeHelpRate": "مبلغ معامله × نرخ",
   "feeHelpFixed": "کارمزد ثابت در هر معامله",
-  "sectionFormula": "فرمول ها",
-  "formulaDialogSubtitle":
-      "فرمول های مورد استفاده برای هر معیار در کارت های دارایی",
   "licenseDescFlutter": "چارچوب UI چند پلتفرمی",
   "licenseDescDart": "زبان برنامه نویسی / زمان اجرا",
   "licenseDescCupertino": "مجموعه آیکون به سبک iOS",

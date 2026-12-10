@@ -114,9 +114,6 @@ const Map<String, String> stringsFil = {
       "Awtomatikong napupunan ang default na bayad kapag nagdaragdag o nagbabawas ng posisyon; maaaring i-edit nang manu-mano",
   "feeHelpRate": "Halaga ng kalakalan × rate",
   "feeHelpFixed": "Nakapirming bayad sa bawat kalakalan",
-  "sectionFormula": "Mga pormula",
-  "formulaDialogSubtitle":
-      "Mga formula na ginagamit para sa bawat sukatan sa mga asset card",
   "licenseDescFlutter": "Cross-platform UI framework",
   "licenseDescDart": "Programming language / runtime",
   "licenseDescCupertino": "Set ng icon na istilo ng iOS",

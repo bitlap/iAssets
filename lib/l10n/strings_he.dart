@@ -109,8 +109,6 @@ const Map<String, String> stringsHe = {
       "עמלת ברירת מחדל מילוי אוטומטית בעת הוספה או הפחתה של עמדה; ניתן לערוך באופן ידני",
   "feeHelpRate": "סכום סחר × שער",
   "feeHelpFixed": "עמלה קבועה לכל עסקה",
-  "sectionFormula": "נוסחאות",
-  "formulaDialogSubtitle": "נוסחאות המשמשות עבור כל מדד בכרטיסי הנכס",
   "licenseDescFlutter": "מסגרת ממשק משתמש חוצה פלטפורמות",
   "licenseDescDart": "שפת תכנות / זמן ריצה",
   "licenseDescCupertino": "סט אייקונים בסגנון iOS",

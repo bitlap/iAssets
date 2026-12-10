@@ -38,7 +38,6 @@ void main() {
       await tester.pumpAndSettle();
       for (final label in [
         SettingsConfig.feedbackLabel,
-        SettingsConfig.sectionFormula,
         SettingsConfig.openSourceLabel,
       ]) {
         final scroll = find.byType(Scrollable).first;

@@ -111,9 +111,6 @@ const Map<String, String> stringsVi = {
       "Phí mặc định tự động được điền khi thêm hoặc giảm vị thế; có thể được chỉnh sửa bằng tay",
   "feeHelpRate": "Số tiền giao dịch × tỷ lệ",
   "feeHelpFixed": "Phí cố định cho mỗi giao dịch",
-  "sectionFormula": "Công thức",
-  "formulaDialogSubtitle":
-      "Công thức được sử dụng cho từng số liệu trên thẻ nội dung",
   "licenseDescFlutter": "Khung giao diện người dùng đa nền tảng",
   "licenseDescDart": "Ngôn ngữ lập trình/thời gian chạy",
   "licenseDescCupertino": "Bộ biểu tượng phong cách iOS",

@@ -111,8 +111,6 @@ const Map<String, String> stringsEn = {
       'Default fee auto-filled when adding or reducing a position; can be edited manually',
   'feeHelpRate': 'Trade amount × rate',
   'feeHelpFixed': 'Fixed fee per trade',
-  'sectionFormula': 'Formulas',
-  'formulaDialogSubtitle': 'Formulas used for each metric on the asset cards',
   'licenseDescFlutter': 'Cross-platform UI framework',
   'licenseDescDart': 'Programming language / runtime',
   'licenseDescCupertino': 'iOS-style icon set',

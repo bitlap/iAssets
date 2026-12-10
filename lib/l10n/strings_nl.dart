@@ -113,9 +113,6 @@ const Map<String, String> stringsNl = {
       "Standaardvergoeding wordt automatisch ingevuld bij het toevoegen of verlagen van een positie; kan handmatig worden bewerkt",
   "feeHelpRate": "Handelsbedrag x tarief",
   "feeHelpFixed": "Vaste vergoeding per transactie",
-  "sectionFormula": "Formules",
-  "formulaDialogSubtitle":
-      "Formules die voor elke metriek op de activakaarten worden gebruikt",
   "licenseDescFlutter": "Platformonafhankelijk UI-framework",
   "licenseDescDart": "Programmeertaal / runtime",
   "licenseDescCupertino": "Pictogramserie in iOS-stijl",

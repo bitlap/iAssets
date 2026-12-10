@@ -110,9 +110,6 @@ const Map<String, String> stringsHi = {
       "किसी पद को जोड़ते या घटाते समय डिफ़ॉल्ट शुल्क स्वतः भरा जाता है; मैन्युअल रूप से संपादित किया जा सकता है",
   "feeHelpRate": "व्यापार राशि × दर",
   "feeHelpFixed": "प्रति व्यापार निश्चित शुल्क",
-  "sectionFormula": "सूत्र",
-  "formulaDialogSubtitle":
-      "परिसंपत्ति कार्ड पर प्रत्येक मीट्रिक के लिए उपयोग किए जाने वाले सूत्र",
   "licenseDescFlutter": "क्रॉस-प्लेटफॉर्म यूआई ढांचा",
   "licenseDescDart": "प्रोग्रामिंग भाषा/रनटाइम",
   "licenseDescCupertino": "iOS-शैली आइकन सेट",

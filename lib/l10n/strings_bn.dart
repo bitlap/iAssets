@@ -113,8 +113,6 @@ const Map<String, String> stringsBn = {
       "একটি অবস্থান যোগ বা হ্রাস করার সময় ডিফল্ট ফি স্বয়ংক্রিয়ভাবে পূরণ করা হয়; ম্যানুয়ালি সম্পাদনা করা যেতে পারে",
   "feeHelpRate": "বাণিজ্যের পরিমাণ × হার",
   "feeHelpFixed": "ট্রেড প্রতি নির্দিষ্ট ফি",
-  "sectionFormula": "সূত্র",
-  "formulaDialogSubtitle": "সম্পদ কার্ডে প্রতিটি মেট্রিকের জন্য ব্যবহৃত সূত্র",
   "licenseDescFlutter": "ক্রস-প্ল্যাটফর্ম UI ফ্রেমওয়ার্ক",
   "licenseDescDart": "প্রোগ্রামিং ভাষা / রানটাইম",
   "licenseDescCupertino": "iOS-শৈলী আইকন সেট",

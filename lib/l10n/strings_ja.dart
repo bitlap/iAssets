@@ -106,8 +106,6 @@ const Map<String, String> stringsJa = {
   "feeHelpDesc": "ポジションを追加または削減するときにデフォルト料金が自動入力されます。手動で編集できます",
   "feeHelpRate": "取引額×レート",
   "feeHelpFixed": "取引ごとの固定手数料",
-  "sectionFormula": "数式",
-  "formulaDialogSubtitle": "資産カードの各メトリックに使用される式",
   "licenseDescFlutter": "クロスプラットフォーム UI フレームワーク",
   "licenseDescDart": "プログラミング言語/ランタイム",
   "licenseDescCupertino": "iOS風のアイコンセット",

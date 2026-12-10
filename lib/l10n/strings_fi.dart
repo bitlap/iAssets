@@ -112,9 +112,6 @@ const Map<String, String> stringsFi = {
       "Oletusmaksu täytetään automaattisesti, kun lisätään tai vähennetään paikkaa; voidaan muokata manuaalisesti",
   "feeHelpRate": "Kaupan määrä × korko",
   "feeHelpFixed": "Kiinteä maksu per kauppa",
-  "sectionFormula": "Kaavat",
-  "formulaDialogSubtitle":
-      "Kaavat, joita käytetään kohdekorttien jokaiselle mittarille",
   "licenseDescFlutter": "Monialustainen käyttöliittymäkehys",
   "licenseDescDart": "Ohjelmointikieli/ajoaika",
   "licenseDescCupertino": "iOS-tyylinen kuvakesarja",

@@ -499,10 +499,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      for (final entry in [
-        (SettingsConfig.sectionFormula, 'formulas'),
-        (SettingsConfig.openSourceLabel, 'open-source'),
-      ]) {
+      for (final entry in [(SettingsConfig.openSourceLabel, 'open-source')]) {
         final scroll = find
             .descendant(
               of: find.byType(SettingsPage),
