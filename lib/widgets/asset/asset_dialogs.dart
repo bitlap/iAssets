@@ -1,5 +1,6 @@
 import '../common/app_tap_surface.dart';
 import '../common/app_menu_layout.dart';
+import '../common/app_menu_selection.dart';
 import '../common/change_preview.dart';
 import '../common/app_option_tile.dart';
 import '../../l10n/l10n.dart';
@@ -891,30 +892,18 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
               return PopupMenuItem<int>(
                 value: m,
                 height: 48,
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 16,
-                      child: isSel
-                          ? Icon(
-                              Icons.check,
-                              color: AppColors.textPrimary,
-                              size: 16,
-                            )
-                          : null,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                child: AppMenuSelection(
+                  selected: isSel,
+                  child: Text(
+                    AssetConfig.durationMonths.replaceAll('{m}', '$m'),
+                    style: TextStyles.subtitle.copyWith(
+                      fontWeight: isSel ? FontWeight.w600 : FontWeight.normal,
                     ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        AssetConfig.durationMonths.replaceAll('{m}', '$m'),
-                        style: TextStyles.subtitle.copyWith(
-                          fontWeight: isSel
-                              ? FontWeight.w600
-                              : FontWeight.normal,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               );
             }).toList(),

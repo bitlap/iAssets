@@ -1,4 +1,5 @@
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
+import 'package:assets/widgets/common/app_menu_selection.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -16,19 +17,18 @@ void main() {
         });
         await tester.pumpWidget(
           MaterialApp(
-            home: Directionality(
-              textDirection: direction,
-              child: Scaffold(
-                body: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: AppFilterDropdown<String>(
-                    value: 'a',
-                    items: const [
-                      DropdownMenuItem(value: 'a', child: Text('当前选项')),
-                      DropdownMenuItem(value: 'b', child: Text('其他选项')),
-                    ],
-                    onChanged: (_) {},
-                  ),
+            builder: (context, child) =>
+                Directionality(textDirection: direction, child: child!),
+            home: Scaffold(
+              body: Padding(
+                padding: const EdgeInsets.all(24),
+                child: AppFilterDropdown<String>(
+                  value: 'a',
+                  items: const [
+                    DropdownMenuItem(value: 'a', child: Text('当前选项')),
+                    DropdownMenuItem(value: 'b', child: Text('其他选项')),
+                  ],
+                  onChanged: (_) {},
                 ),
               ),
             ),
@@ -48,6 +48,29 @@ void main() {
         );
         expect(menuRect.width, closeTo(fieldRect.width, 1));
         expect(menuRect.left, closeTo(fieldRect.left, 1));
+        final check = find.byIcon(Icons.check);
+        expect(check, findsOneWidget);
+        final selectedRow = find.ancestor(
+          of: check,
+          matching: find.byType(AppMenuSelection),
+        );
+        final labelRect = tester.getRect(
+          find.descendant(of: selectedRow, matching: find.text('当前选项')),
+        );
+        final checkRect = tester.getRect(check);
+        if (direction == TextDirection.ltr) {
+          expect(checkRect.left, greaterThan(labelRect.right));
+          expect(
+            labelRect.left - menuRect.left,
+            closeTo(menuRect.right - checkRect.right, 1),
+          );
+        } else {
+          expect(checkRect.right, lessThan(labelRect.left));
+          expect(
+            menuRect.right - labelRect.right,
+            closeTo(checkRect.left - menuRect.left, 1),
+          );
+        }
         expect(tester.takeException(), isNull);
       });
     }

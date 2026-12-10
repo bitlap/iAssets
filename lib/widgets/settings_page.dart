@@ -791,7 +791,7 @@ class _SettingsPageState extends State<SettingsPage> {
           }),
           // 排序方向切换
           Padding(
-            padding: const EdgeInsetsDirectional.only(start: 56),
+            padding: const EdgeInsetsDirectional.only(start: 16),
             child: const AppDivider(height: 1),
           ),
           Padding(

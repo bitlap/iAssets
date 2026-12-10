@@ -1,5 +1,6 @@
 import '../common/app_filter_dropdown.dart';
 import '../common/app_menu_layout.dart';
+import '../common/app_menu_selection.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import 'package:flutter/material.dart';
@@ -349,22 +350,12 @@ Widget _templateRegionMenu({
         PopupMenuItem(
           value: region,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  AssetConfig.regionLabel(region),
-                  style: TextStyles.bodyRegular,
-                ),
-              ),
-              const SizedBox(width: 8),
-              SizedBox(
-                width: 18,
-                child: region == value
-                    ? Icon(Icons.check, size: 18, color: AppColors.textPrimary)
-                    : null,
-              ),
-            ],
+          child: AppMenuSelection(
+            selected: region == value,
+            child: Text(
+              AssetConfig.regionLabel(region),
+              style: TextStyles.bodyRegular,
+            ),
           ),
         ),
     ],

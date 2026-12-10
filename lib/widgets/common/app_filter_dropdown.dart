@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_menu_selection.dart';
 import 'app_ui.dart';
 import 'form_sheet.dart';
 
@@ -83,9 +84,12 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
                 onTap: widget.items[i].onTap,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: labels[i].isNotEmpty
-                      ? Text(labels[i], style: textStyle)
-                      : widget.items[i].child,
+                  child: AppMenuSelection(
+                    selected: widget.items[i].value == selectedValue,
+                    child: labels[i].isNotEmpty
+                        ? Text(labels[i], style: textStyle)
+                        : widget.items[i].child,
+                  ),
                 ),
               ),
           ],

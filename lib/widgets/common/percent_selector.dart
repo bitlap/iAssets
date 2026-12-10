@@ -1,6 +1,7 @@
 import 'app_tap_surface.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_menu_selection.dart';
 import 'app_ui.dart';
 import 'app_menu_layout.dart';
 
@@ -35,30 +36,18 @@ Widget buildPercentSelector(
               return PopupMenuItem<double>(
                 value: v,
                 height: 48,
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 16,
-                      child: isSel
-                          ? Icon(
-                              Icons.check,
-                              color: AppColors.textPrimary,
-                              size: 16,
-                            )
-                          : null,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                child: AppMenuSelection(
+                  selected: isSel,
+                  child: Text(
+                    '${v.toInt()}%',
+                    style: TextStyles.body13.copyWith(
+                      fontWeight: isSel ? FontWeight.w600 : FontWeight.normal,
                     ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        '${v.toInt()}%',
-                        style: TextStyles.body13.copyWith(
-                          fontWeight: isSel
-                              ? FontWeight.w600
-                              : FontWeight.normal,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               );
             }).toList(),
