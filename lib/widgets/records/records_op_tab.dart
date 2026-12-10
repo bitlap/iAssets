@@ -70,7 +70,13 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
         return ListView.builder(
           shrinkWrap: true,
           primary: false,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          // 最后一项自带 4 点外边距，合计底部留白与顶部相同。
+          padding: const EdgeInsets.fromLTRB(
+            12,
+            AppLayout.sectionGap,
+            12,
+            AppLayout.sectionGap - AppLayout.listItemGap,
+          ),
           itemCount: allRecords.length,
           itemBuilder: (context, index) {
             final record = allRecords[index];
@@ -84,7 +90,7 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
                 onTap: () => _showRecordDetails(context, record),
                 child: Container(
                   height: cardHeight,
-                  margin: const EdgeInsets.only(bottom: 8),
+                  margin: const EdgeInsets.only(bottom: AppLayout.listItemGap),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: AppColors.surface,

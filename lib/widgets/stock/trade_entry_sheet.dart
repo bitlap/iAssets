@@ -289,9 +289,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   }
 
   ButtonStyle get _inlineActionStyle => TextButton.styleFrom(
-    // 点击区域向文字上方延伸，文字底边与字段标题对齐，不挤大下方间距。
+    // 行内操作随文字增高，不用按钮最小高度把字段标题上方撑空。
     padding: EdgeInsets.zero,
-    minimumSize: const Size(44, 44),
+    minimumSize: const Size(44, 0),
     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
     alignment: AlignmentDirectional.bottomEnd,
     foregroundColor: AppColors.accent,

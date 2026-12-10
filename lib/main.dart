@@ -148,6 +148,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     'org.bitlap.assets/widget-navigation',
   );
   int _currentIndex = 0;
+  int _tabTransition = 0;
+  bool _isTabAnimating = false;
   final GlobalKey<StockPortfolioPageState> _stockKey = GlobalKey();
   final GlobalKey<AssetsPageState> _assetKey = GlobalKey();
   final GlobalKey<CryptoPageState> _cryptoKey = GlobalKey();
@@ -313,14 +315,32 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     }
   }
 
-  void _onTabChanged(int index) {
+  Future<void> _onTabChanged(int index) async {
+    final transition = ++_tabTransition;
     _syncStockTotalValue();
-    setState(() => _currentIndex = index);
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
+    setState(() {
+      _currentIndex = index;
+      _isTabAnimating = true;
+    });
+    try {
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _pageController.jumpToPage(index);
+      } else {
+        await _pageController.animateToPage(
+          index,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+        );
+      }
+    } finally {
+      // 跨页动画会经过中间页，导航保持点击目标；快速连点只结算最后一次。
+      if (mounted && transition == _tabTransition) {
+        setState(() {
+          _isTabAnimating = false;
+          _currentIndex = _pageController.page?.round() ?? index;
+        });
+      }
+    }
   }
 
   @override
@@ -398,7 +418,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           controller: _pageController,
                           onPageChanged: (i) {
                             _syncStockTotalValue();
-                            setState(() => _currentIndex = i);
+                            if (!_isTabAnimating) {
+                              setState(() => _currentIndex = i);
+                            }
                           },
                           children: [
                             StockPortfolioPage(

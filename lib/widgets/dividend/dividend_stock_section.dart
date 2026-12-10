@@ -25,7 +25,8 @@ class DividendStockSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      // 首项前的组件间距由页面提供，卡片只在后方留下列表间距。
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, AppLayout.listItemGap),
       child: GestureDetector(
         onTap: onTap,
         child: Container(

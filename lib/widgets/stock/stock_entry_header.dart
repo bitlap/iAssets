@@ -34,6 +34,7 @@ class StockEntryHeader extends StatelessWidget {
       Expanded(
         flex: 2,
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(stock.companyName, style: TextStyles.subtitle),
