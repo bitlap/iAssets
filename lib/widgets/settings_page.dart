@@ -189,6 +189,9 @@ class _SettingsPageState extends State<SettingsPage> {
           ListenableBuilder(
             listenable: ProService.instance,
             builder: (context, _) => ListTile(
+              // 不叠加 ListTile 的默认双行高度；组间留白由下方统一控制。
+              minTileHeight: 44,
+              minVerticalPadding: 0,
               leading: Icon(
                 Icons.workspace_premium_outlined,
                 color: AppColors.accent,
@@ -281,8 +284,14 @@ class _SettingsPageState extends State<SettingsPage> {
             builder: (context, enabled, _) => SwitchListTile(
               minTileHeight: AppOptionSpacing.height,
               secondary: Icon(Icons.fingerprint, color: AppColors.accent),
-              title: Text(L10n.t('privacyBiometricLock')),
-              subtitle: Text(L10n.t('privacyBiometricHint')),
+              title: Text(
+                L10n.t('privacyBiometricLock'),
+                style: TextStyles.bodyMedium,
+              ),
+              subtitle: Text(
+                L10n.t('privacyBiometricHint'),
+                style: TextStyles.body13Grey,
+              ),
               value: enabled,
               activeTrackColor: AppColors.accent.withValues(alpha: .45),
               activeThumbColor: AppColors.accent,
@@ -324,8 +333,14 @@ class _SettingsPageState extends State<SettingsPage> {
             builder: (context, hidden, _) => SwitchListTile(
               minTileHeight: AppOptionSpacing.height,
               secondary: Icon(Icons.shield_outlined, color: AppColors.accent),
-              title: Text(L10n.t('privacyHideAmounts')),
-              subtitle: Text(L10n.t('privacyHideHint')),
+              title: Text(
+                L10n.t('privacyHideAmounts'),
+                style: TextStyles.bodyMedium,
+              ),
+              subtitle: Text(
+                L10n.t('privacyHideHint'),
+                style: TextStyles.body13Grey,
+              ),
               value: hidden,
               activeTrackColor: AppColors.accent.withValues(alpha: .45),
               activeThumbColor: AppColors.accent,

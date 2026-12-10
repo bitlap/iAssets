@@ -68,7 +68,9 @@ void main() {
       final heading = tester.getRect(
         find.byKey(const ValueKey('asset-list-heading')),
       );
-      final headingText = tester.getRect(find.text(L10n.t('assetListTitle')));
+      final headingText = tester.getRect(
+        find.text('${L10n.t('assetListTitle')}(3)'),
+      );
       expect(heading.left, 16);
       if (scale == 1 && sample.$1 == 1024) {
         expect(heading.height, closeTo(headingText.height, .01));

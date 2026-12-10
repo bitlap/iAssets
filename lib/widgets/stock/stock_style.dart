@@ -53,8 +53,7 @@ class StockStyle {
   }
 
   static Color get imagePickerBorder => AppColors.border;
-  static Color get imagePickerBackground =>
-      AppColors.isDark ? const Color(0xFF111216) : const Color(0xFFF8FAFE);
+  static Color get imagePickerBackground => AppColors.surface;
 
   static Gradient get summaryGradient => LinearGradient(
     begin: Alignment.topLeft,

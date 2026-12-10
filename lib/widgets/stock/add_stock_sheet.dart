@@ -379,6 +379,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     return OutlinedButton.styleFrom(
       foregroundColor: AppColors.accent,
       backgroundColor: StockStyle.imagePickerBackground,
+      disabledBackgroundColor: StockStyle.imagePickerBackground,
       side: BorderSide(
         color: StockStyle.imagePickerBorder,
         width: AppBorders.width,
