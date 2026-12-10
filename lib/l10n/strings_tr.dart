@@ -212,7 +212,7 @@ const Map<String, String> stringsTr = {
   "assetComingSoonDesc": "Yakında",
   "stockTotalValue": "Piyasa Değeri",
   "stockRecord": "İşlem geçmişi",
-  "stockMore": "Daha Fazla",
+  "stockMore": "İşlemler",
   "stockSharesSuffix": "hisseler",
   "stockDetailTradingActivity": "Ticaret Faaliyeti",
   "stockDetailTotalCost": "Net yatırılan sermaye",
@@ -278,7 +278,7 @@ const Map<String, String> stringsTr = {
   "searchInvalidPrice": "Geçerli bir satın alma fiyatı girin",
   "searchInvalidShares": "Geçerli bir hisse sayısı girin",
   "searchQuoteUnavailable": "Kullanılamıyor",
-  "recordsOpTab": "İşlemler",
+  "recordsOpTab": "İşlem geçmişi",
   "recordsDivTab": "Temettüler",
   "recordsEmptyOp": "Henüz işlem yok",
   "recordsEmptyOpHint": "İlk alım veya satım işleminizi ekleyin",
@@ -299,7 +299,7 @@ const Map<String, String> stringsTr = {
   "recordsDeleteOpConfirm": "Bu işlem kaydı silinsin mi?",
   "recordsDeleteDivConfirm": "Bu temettü kaydı silinsin mi?",
   "recordsDeleteHint":
-      "Silmek için sola kaydırın. Silinen kayıtlar kurtarılamaz ve konum verileri yeniden hesaplanacaktır",
+      "İşlem ve pozisyon düzeltme kayıtları salt okunurdur; düzenlenemez veya silinemez. Hataları yeni bir pozisyon düzeltmesiyle giderin.",
   "recordsDivDeleteHint":
       "Silmek için sola kaydırın. Silinen kayıtlar kurtarılamaz ve varlık verileri yeniden hesaplanacaktır",
   "recordsFormulaLabel": "Formül",
@@ -775,4 +775,21 @@ const Map<String, String> stringsTr = {
   "activityNote": "Not",
   "activitySaveNote": "Notu kaydet",
   "entrySellNet": "Net satış geliri",
+  "opAdjustPosition": "Pozisyonu düzelt",
+  "positionFinalShares": "Son hisse adedi",
+  "positionSharesHint": "Son hisse adedini girin",
+  "positionTotalCost": "Toplam pozisyon maliyeti",
+  "positionCostHint": "Toplam maliyeti girin",
+  "positionCostHelper":
+      "Ücretler dahil, aracı kurumun pozisyon maliyetini kullanın",
+  "positionAverageCost": "Ortalama maliyet",
+  "positionAdjustmentHint":
+      "Düzeltmeler ayrı kaydedilir. Asıl işlemler korunur.",
+  "positionInvalidInput":
+      "Hisse adedi 0’dan büyük, maliyet geçerli bir sayı olmalıdır.",
+  "positionAdjustmentStale": "Pozisyon değişti. Formu yeniden açın.",
+  "positionAdjustmentDeleteConfirm":
+      "Bu düzeltme silinince pozisyon kalan kayıtlardan yeniden hesaplanır. Silinsin mi?",
+  "positionPerformanceHint":
+      "Pozisyon kâr/zararı düzeltilmiş maliyeti kullanır. Getiri grafikleri ve bugünkü kâr/zarar, pozisyon düzeltmelerinin muhasebe farklarını içermez.",
 };

@@ -120,7 +120,9 @@ void main() {
           '1030.0000',
           reason: language,
         );
+        await tester.enterText(find.byType(TextField).first, 'Renewed savings');
         await tester.ensureVisible(find.text(L10n.t('btnSave')));
+        await tester.pump();
         await tester.tap(find.text(L10n.t('btnSave')));
         await tester.pumpAndSettle();
         expect(saved, isNotNull, reason: language);
@@ -166,6 +168,7 @@ void main() {
       await tester.enterText(find.byType(TextField).at(1), '1299,32');
       await tester.enterText(find.byType(TextField).at(2), '3,65');
       await tester.ensureVisible(find.text(L10n.t('btnSave')));
+      await tester.pump();
       await tester.tap(find.text(L10n.t('btnSave')));
       await tester.pumpAndSettle();
       expect(saved!.principal, 1299.32);
@@ -216,6 +219,11 @@ void main() {
         if (cancel) {
           await tester.tap(find.byIcon(Icons.close).last);
         } else {
+          await tester.enterText(
+            find.byType(TextField).first,
+            'Renewed savings',
+          );
+          await tester.pump();
           await tester.tap(find.text(L10n.t('btnSave')));
         }
         await settleStorage(tester);
@@ -293,11 +301,14 @@ void main() {
     await openCardMenu(tester, 'deposit');
     await tester.tap(find.text(L10n.t('depositRollover')));
     await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Renewed savings');
+    await tester.pump();
     final file = File('${storage.path}/asset_state.json');
     final backup = '${storage.path}/assets-original.json';
     file.renameSync(backup);
     final blocker = Directory(file.path)..createSync();
     await tester.ensureVisible(find.text(L10n.t('btnSave')));
+    await tester.pump();
     await tester.tap(find.text(L10n.t('btnSave')));
     await settleStorage(tester);
     expect(find.text(L10n.t('assetSaveFailed')), findsOneWidget);
@@ -310,6 +321,7 @@ void main() {
     });
     // 写入恢复后直接在仍打开的转存表单中重试，输入无需重填。
     await tester.ensureVisible(find.text(L10n.t('btnSave')));
+    await tester.pump();
     await tester.tap(find.text(L10n.t('btnSave')));
     await settleStorage(tester);
     await tester.runAsync(

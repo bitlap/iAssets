@@ -1,9 +1,8 @@
+import 'package:assets/widgets/common/sensitive_text.dart';
 import 'package:assets/widgets/stock/stock_entry_header.dart';
 import 'package:assets/widgets/stock/stock_logo.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/widgets/records/records_op_tab.dart';
-import 'package:assets/widgets/records/records_div_tab.dart';
-import 'package:assets/widgets/common/sensitive_text.dart';
 import 'dart:io';
 
 import 'package:assets/config/app_config.dart';
@@ -18,13 +17,30 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
 
+Widget recordHost(Brightness brightness, Widget records) => MaterialApp(
+  key: UniqueKey(),
+  theme: AppTheme.data(brightness),
+  locale: L10n.currentLocale,
+  supportedLocales: L10n.supportedLocales,
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  home: Scaffold(
+    body: Builder(
+      builder: (context) => TextButton(
+        onPressed: () =>
+            showAppBottomSheet<void>(context: context, builder: (_) => records),
+        child: const Text('Open'),
+      ),
+    ),
+  ),
+);
+
 void main() {
   late Directory storage;
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
   for (final brightness in Brightness.values) {
-    testWidgets('股票记录在全部语言的小屏大字体下可切换标签：$brightness', (tester) async {
+    testWidgets('独立记录列表在全部语言、小屏大字体下等高且可滚动：$brightness', (tester) async {
       tester.view.physicalSize = const Size(320, 568);
       tester.view.devicePixelRatio = 1;
       tester.platformDispatcher.textScaleFactorTestValue = 1.5;
@@ -38,126 +54,49 @@ void main() {
         AppColors.applyBrightness(previous);
       });
       for (final language in L10n.languages.keys) {
-        L10n.applyLanguage(language);
-        await tester.pumpWidget(
-          MaterialApp(
-            key: ValueKey(language),
-            theme: AppTheme.data(brightness),
-            locale: L10n.currentLocale,
-            supportedLocales: L10n.supportedLocales,
-            localizationsDelegates: const [
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            home: Scaffold(
-              body: Builder(
-                builder: (context) => TextButton(
-                  onPressed: () => showAppBottomSheet<void>(
-                    context: context,
-                    builder: (_) => RecordsDialog(
-                      stock: stock(),
-                      operationRecords: [
-                        trade(),
-                        trade(price: 1234567.89, shares: 12345.6789),
-                      ],
-                      dividendRecords: [
-                        dividend(),
-                        dividend(amount: 12345.6789, shares: 123456.789),
-                      ],
-                    ),
-                  ),
-                  child: const Text('Open'),
-                ),
+        double? commonHeight;
+        for (final kind in StockRecordKind.values) {
+          L10n.applyLanguage(language);
+          await tester.pumpWidget(
+            recordHost(
+              brightness,
+              RecordsDialog(
+                stock: stock(),
+                kind: kind,
+                operationRecords: [
+                  trade(),
+                  trade(price: 1234567.89, shares: 12345.6789),
+                ],
+                dividendRecords: [
+                  dividend(),
+                  dividend(amount: 12345.6789, shares: 123456.789),
+                ],
               ),
             ),
-          ),
-        );
-        await tester.tap(find.text('Open'));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull, reason: language);
-        final operationCards = find.descendant(
-          of: find.byType(OperationRecordsTab),
-          matching: find.byType(Dismissible),
-        );
-        final operationHeight = tester.getSize(operationCards.first).height;
-        final operationScroll = tester.state<ScrollableState>(
-          find
-              .descendant(
-                of: find.byType(OperationRecordsTab),
-                matching: find.byType(Scrollable),
-              )
-              .first,
-        );
-        operationScroll.position.jumpTo(
-          operationScroll.position.maxScrollExtent,
-        );
-        await tester.pumpAndSettle();
-        expect(
-          operationCards.last.evaluate().single.widget.key.toString(),
-          contains('op_1_'),
-        );
-        expect(
-          tester.getSize(operationCards.last).height,
-          closeTo(operationHeight, .01),
-          reason: language,
-        );
-        await tester.tap(find.text(StockConfig.recordsDivTab));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull, reason: language);
-        final dividendCards = find.descendant(
-          of: find.byType(DividendRecordsTab),
-          matching: find.byType(Dismissible),
-        );
-        expect(
-          tester.getSize(dividendCards.first).height,
-          closeTo(operationHeight, .01),
-          reason: language,
-        );
-        final dividendScroll = tester.state<ScrollableState>(
-          find
-              .descendant(
-                of: find.byType(DividendRecordsTab),
-                matching: find.byType(Scrollable),
-              )
-              .first,
-        );
-        dividendScroll.position.jumpTo(dividendScroll.position.maxScrollExtent);
-        await tester.pumpAndSettle();
-        expect(
-          dividendCards.last.evaluate().single.widget.key.toString(),
-          contains('div_1_'),
-        );
-        expect(
-          tester.getSize(dividendCards.last).height,
-          closeTo(operationHeight, .01),
-          reason: language,
-        );
-        final rtl =
-            Directionality.of(tester.element(find.byType(RecordsDialog))) ==
-            TextDirection.rtl;
-        // 从列表边缘的留白起滑，卡片上的横向手势继续保留给删除。
-        final body = tester.getRect(find.byType(DividendRecordsTab));
-        await tester.timedDragFrom(
-          Offset(rtl ? body.right - 2 : body.left + 2, body.center.dy),
-          Offset(rtl ? -160 : 160, 0),
-          const Duration(seconds: 1),
-        );
-        await tester.pumpAndSettle();
-        expect(
-          tester.widget<TabBar>(find.byType(TabBar)).controller!.index,
-          0,
-          reason: language,
-        );
-        await tester.tap(find.byIcon(Icons.close));
-        await tester.pumpAndSettle();
-        expect(find.byType(RecordsDialog), findsNothing);
+          );
+          await tester.tap(find.text('Open'));
+          await tester.pumpAndSettle();
+          expect(find.byType(TabBar), findsNothing);
+          final cards = find.byType(Dismissible);
+          commonHeight ??= tester.getSize(cards.first).height;
+          expect(
+            tester.getSize(cards.first).height,
+            closeTo(commonHeight, .01),
+          );
+          final scroll = tester.state<ScrollableState>(
+            find.byType(Scrollable).last,
+          );
+          scroll.position.jumpTo(scroll.position.maxScrollExtent);
+          await tester.pumpAndSettle();
+          expect(tester.getSize(cards.last).height, closeTo(commonHeight, .01));
+          expect(tester.takeException(), isNull, reason: '$language/$kind');
+          await tester.tap(find.byIcon(Icons.close));
+          await tester.pumpAndSettle();
+        }
       }
     });
-  }
-  for (final brightness in Brightness.values) {
-    testWidgets('空股息弹窗低于单条交易记录，两个空标签保持紧凑：$brightness', (tester) async {
-      L10n.applyLanguage('zh');
+
+    testWidgets('独立空记录按内容展开，全部语言无多余空白：$brightness', (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
@@ -169,86 +108,133 @@ void main() {
         L10n.applyLanguage('zh');
         AppColors.applyBrightness(previous);
       });
-      Future<void> open(List<OperationRecord> operations) async {
+      L10n.applyLanguage('zh');
+      await tester.pumpWidget(
+        recordHost(
+          brightness,
+          RecordsDialog(stock: stock(), operationRecords: [trade()]),
+        ),
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      final populatedHeight = tester.getSize(find.byType(BottomSheet)).height;
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      for (final kind in StockRecordKind.values) {
         await tester.pumpWidget(
-          MaterialApp(
-            key: ValueKey(L10n.currentLang),
-            theme: AppTheme.data(brightness),
-            locale: L10n.currentLocale,
-            supportedLocales: L10n.supportedLocales,
-            localizationsDelegates: const [
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            home: Scaffold(
-              body: Builder(
-                builder: (context) => TextButton(
-                  onPressed: () => showAppBottomSheet<void>(
-                    context: context,
-                    builder: (_) => RecordsDialog(
-                      stock: stock(),
-                      operationRecords: operations,
-                    ),
-                  ),
-                  child: const Text('Open'),
-                ),
-              ),
-            ),
-          ),
+          recordHost(brightness, RecordsDialog(stock: stock(), kind: kind)),
         );
         await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
+        expect(
+          tester.getSize(find.byType(BottomSheet)).height,
+          lessThan(populatedHeight),
+        );
+        await tester.tap(find.byIcon(Icons.close));
+        await tester.pumpAndSettle();
       }
-
-      await open([trade()]);
-      final withRecord = tester.getSize(find.byType(BottomSheet)).height;
-      await tester.tap(find.text(StockConfig.recordsDivTab));
-      await tester.pumpAndSettle();
-      final emptyDividend = tester.getSize(find.byType(BottomSheet)).height;
-      expect(emptyDividend, lessThan(withRecord));
-      expect(
-        tester.getSize(find.byType(DividendRecordsTab)).height,
-        lessThan(100),
-      );
-      await tester.tap(find.byIcon(Icons.close));
-      await tester.pumpAndSettle();
-      await open([]);
-      final emptyOperation = tester.getSize(find.byType(BottomSheet)).height;
-      expect(
-        tester.getSize(find.byType(OperationRecordsTab)).height,
-        lessThan(100),
-      );
-      expect(emptyOperation, lessThan(withRecord));
-      await tester.tap(find.text(StockConfig.recordsDivTab));
-      await tester.pumpAndSettle();
-      expect(
-        tester.getSize(find.byType(BottomSheet)).height,
-        closeTo(emptyDividend, .01),
-      );
-      await tester.tap(find.byIcon(Icons.close));
-      await tester.pumpAndSettle();
       tester.view.physicalSize = const Size(320, 568);
       tester.platformDispatcher.textScaleFactorTestValue = 1.5;
       for (final language in L10n.languages.keys) {
         L10n.applyLanguage(language);
-        await open([]);
-        expect(find.text(StockConfig.recordsEmptyOpHint), findsOneWidget);
-        expect(tester.takeException(), isNull, reason: language);
-        await tester.tap(find.text(StockConfig.recordsDivTab));
-        await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text(StockConfig.recordsEmptyDivHint));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull, reason: language);
-        await tester.tap(find.byIcon(Icons.close));
-        await tester.pumpAndSettle();
+        for (final kind in StockRecordKind.values) {
+          await tester.pumpWidget(
+            recordHost(brightness, RecordsDialog(stock: stock(), kind: kind)),
+          );
+          await tester.tap(find.text('Open'));
+          await tester.pumpAndSettle();
+          expect(
+            find.text(
+              kind == StockRecordKind.operations
+                  ? StockConfig.recordsEmptyOpHint
+                  : StockConfig.recordsEmptyDivHint,
+            ),
+            findsOneWidget,
+          );
+          expect(find.byType(TabBar), findsNothing);
+          expect(tester.takeException(), isNull, reason: '$language/$kind');
+          await tester.tap(find.byIcon(Icons.close));
+          await tester.pumpAndSettle();
+        }
       }
-      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('记录菜单与操作共用选项，选择后关闭菜单并进入独立列表：$brightness', (tester) async {
+      tester.view.physicalSize = const Size(320, 700);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      AppColors.applyBrightness(brightness);
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+        L10n.applyLanguage('zh');
+      });
+      for (final language in L10n.languages.keys) {
+        L10n.applyLanguage(language);
+        for (final kind in StockRecordKind.values) {
+          StockRecordKind? selected;
+          await tester.pumpWidget(
+            MaterialApp(
+              key: UniqueKey(),
+              theme: AppTheme.data(brightness),
+              locale: L10n.currentLocale,
+              supportedLocales: L10n.supportedLocales,
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
+              home: Scaffold(
+                body: Builder(
+                  builder: (context) => TextButton(
+                    onPressed: () => showAppBottomSheet<void>(
+                      context: context,
+                      builder: (_) => StockRecordsMenu(
+                        stock: stock(),
+                        onSelect: (value) {
+                          selected = value;
+                          showAppBottomSheet<void>(
+                            context: context,
+                            builder: (_) =>
+                                RecordsDialog(stock: stock(), kind: value),
+                          );
+                        },
+                      ),
+                    ),
+                    child: const Text('Open'),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.tap(find.text('Open'));
+          await tester.pumpAndSettle();
+          expect(find.byType(AppSheetAction), findsNWidgets(2));
+          expect(tester.getSize(find.byType(BottomSheet)).width, 320);
+          final option = find.descendant(
+            of: find.byType(AppSheetAction),
+            matching: find.text(kind.title),
+          );
+          await tester.ensureVisible(option);
+          await tester.tap(option);
+          await tester.pumpAndSettle();
+          expect(selected, kind);
+          expect(find.byType(StockRecordsMenu), findsNothing);
+          expect(find.byType(RecordsDialog), findsOneWidget);
+          expect(find.byType(TabBar), findsNothing);
+          expect(find.text(kind.title), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: '$language/$kind');
+          await tester.tap(find.byIcon(Icons.close));
+          await tester.pumpAndSettle();
+        }
+      }
     });
   }
 
-  for (final action in [TradeAction.open, TradeAction.close]) {
-    testWidgets('编辑 ${action.name} 实时显示前后对照，按内容展开并保留原记录字段', (tester) async {
+  for (final action in [
+    TradeAction.open,
+    TradeAction.add,
+    TradeAction.reduce,
+    TradeAction.close,
+  ]) {
+    testWidgets('${action.name} 仅可查看，禁止编辑和左滑删除，详情高度自适应', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.physicalSize = const Size(390, 1100);
       tester.view.devicePixelRatio = 1;
@@ -259,18 +245,16 @@ void main() {
       });
       final original = trade(fee: 1.23).copyWith(
         action: action,
-        type: action == TradeAction.close
+        type: action == TradeAction.close || action == TradeAction.reduce
             ? StockConfig.opSellType
             : StockConfig.opBuyType,
       );
-      OperationRecord? saved;
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: OperationRecordsTab(
               stock: stock(),
               operationRecords: [original],
-              onEditRecord: (_, _, value) => saved = value,
             ),
           ),
         ),
@@ -286,37 +270,51 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(L10n.t('entryCurrentShares')), findsOneWidget);
+      final priceRow = find
+          .ancestor(
+            of: find.text(StockConfig.recordsEditPrice),
+            matching: find.byType(Row),
+          )
+          .first;
+      final priceValue = find.descendant(
+        of: priceRow,
+        matching: find.byType(SensitiveText),
+      );
+      expect(
+        tester.getRect(priceValue).right,
+        closeTo(tester.getRect(priceRow).right, .01),
+      );
+
       final height = tester.getSize(find.byType(BottomSheet)).height;
-      expect(height, lessThan(800));
+      expect(height, lessThan(400));
+      final time = find.byKey(const ValueKey('record-detail-time'));
+      final hint = find.byKey(const ValueKey('record-detail-hint'));
+      expect(
+        tester.getRect(time).top,
+        closeTo(tester.getRect(hint).bottom + 6, .01),
+      );
+      expect(
+        tester.getRect(find.byType(BottomSheet)).bottom -
+            tester.getRect(time).bottom,
+        closeTo(12, .01),
+      );
       tester.view.physicalSize = const Size(390, 1500);
       await tester.pumpAndSettle();
       expect(
         tester.getSize(find.byType(BottomSheet)).height,
         closeTo(height, .01),
       );
-      String preview(String key) =>
-          tester.widget<SensitiveText>(find.byKey(ValueKey(key))).value;
-      expect(find.byKey(const ValueKey('record-before-gross')), findsNothing);
-      await tester.enterText(find.byType(TextField).first, '12.5');
-      await tester.enterText(find.byType(TextField).last, '12');
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text(AppConfig.btnSave), findsNothing);
+      expect(find.text(AppConfig.btnDelete), findsNothing);
+      await tester.tap(find.byIcon(Icons.close).last);
       await tester.pumpAndSettle();
-      expect(preview('record-after-gross'), r'$150.0000');
-      expect(preview('record-before-gross'), r'$100.0000');
-      await tester.enterText(find.byType(TextField).last, '');
+      final card = find.byType(Dismissible).first;
+      expect(tester.widget<Dismissible>(card).direction, DismissDirection.none);
+      await tester.drag(card, const Offset(-600, 0));
       await tester.pumpAndSettle();
-      expect(preview('record-after-gross'), '—');
-      await tester.tap(find.text(AppConfig.btnSave));
-      await tester.pumpAndSettle();
-      expect(saved, isNull);
-      await tester.enterText(find.byType(TextField).last, '12');
-      await tester.tap(find.text(AppConfig.btnSave));
-      await tester.pumpAndSettle();
-      expect(saved!.amount, 12.5);
-      expect(saved!.shares, 12);
-      expect(saved!.fee, original.fee);
-      expect(saved!.date, original.date);
-      expect(saved!.type, original.type);
-      expect(saved!.action, original.action);
+      expect(find.byType(Dismissible), findsOneWidget);
+      expect(find.text(AppConfig.btnDelete), findsNothing);
       expect(original.amount, 10);
       expect(original.shares, 10);
       expect(tester.takeException(), isNull);

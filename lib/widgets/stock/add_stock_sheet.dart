@@ -139,6 +139,31 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
   void initState() {
     super.initState();
     _currency = widget.initialCurrency;
+    for (final controller in [
+      _nameController,
+      _codeController,
+      _sharesController,
+      _priceController,
+    ]) {
+      controller.addListener(_refresh);
+    }
+  }
+
+  void _refresh() => setState(() {});
+  bool get _canSave {
+    final code = _codeController.text.trim().toUpperCase();
+    final shares = CurrencyUtil.parseInput(_sharesController.text);
+    final price = CurrencyUtil.parseInput(_priceController.text);
+    return _nameController.text.trim().isNotEmpty &&
+        code.isNotEmpty &&
+        !widget.existingSymbols.any(
+          (symbol) => symbol.trim().toUpperCase() == code,
+        ) &&
+        shares != null &&
+        shares > 0 &&
+        price != null &&
+        price > 0 &&
+        (shares * price).isFinite;
   }
 
   @override
@@ -199,6 +224,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
   }
 
   void _submit() {
+    if (!_canSave) return;
     final name = _nameController.text.trim();
     final code = _codeController.text.trim().toUpperCase();
     final shares = CurrencyUtil.parseInput(_sharesController.text);
@@ -277,7 +303,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
             child: SizedBox(
               width: double.infinity,
               child: confirmButton(
-                onTap: _submit,
+                onTap: _canSave ? _submit : null,
                 text: AppConfig.btnSave,
                 bgColor: AppColors.primaryButton,
               ),

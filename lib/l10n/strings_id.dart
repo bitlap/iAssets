@@ -209,7 +209,7 @@ const Map<String, String> stringsId = {
   "assetComingSoonDesc": "Segera hadir",
   "stockTotalValue": "Nilai Pasar",
   "stockRecord": "Riwayat transaksi",
-  "stockMore": "Lebih lanjut",
+  "stockMore": "Tindakan",
   "stockSharesSuffix": "saham",
   "stockDetailTradingActivity": "Aktivitas Perdagangan",
   "stockDetailTotalCost": "Modal bersih yang diinvestasikan",
@@ -276,7 +276,7 @@ const Map<String, String> stringsId = {
   "searchInvalidPrice": "Masukkan harga beli yang valid",
   "searchInvalidShares": "Masukkan jumlah saham yang valid",
   "searchQuoteUnavailable": "Tidak tersedia",
-  "recordsOpTab": "Perdagangan",
+  "recordsOpTab": "Riwayat transaksi",
   "recordsDivTab": "Dividen",
   "recordsEmptyOp": "Belum ada perdagangan",
   "recordsEmptyOpHint": "Tambahkan perdagangan beli atau jual pertama Anda",
@@ -297,7 +297,7 @@ const Map<String, String> stringsId = {
   "recordsDeleteOpConfirm": "Hapus catatan operasi ini?",
   "recordsDeleteDivConfirm": "Hapus catatan dividen ini?",
   "recordsDeleteHint":
-      "Geser ke kiri untuk menghapus. Catatan yang dihapus tidak dapat dipulihkan dan data posisi akan dihitung ulang",
+      "Catatan transaksi dan penyesuaian posisi hanya dapat dilihat, tidak dapat diedit atau dihapus. Perbaiki kesalahan dengan penyesuaian posisi baru.",
   "recordsDivDeleteHint":
       "Geser ke kiri untuk menghapus. Catatan yang dihapus tidak dapat dipulihkan dan data aset akan dihitung ulang",
   "recordsFormulaLabel": "Rumus",
@@ -774,4 +774,20 @@ const Map<String, String> stringsId = {
   "activityNote": "Catatan",
   "activitySaveNote": "Simpan catatan",
   "entrySellNet": "Hasil bersih penjualan",
+  "opAdjustPosition": "Koreksi posisi",
+  "positionFinalShares": "Jumlah saham akhir",
+  "positionSharesHint": "Masukkan jumlah saham akhir",
+  "positionTotalCost": "Total biaya posisi",
+  "positionCostHint": "Masukkan total biaya",
+  "positionCostHelper": "Termasuk biaya, sesuai biaya posisi di broker",
+  "positionAverageCost": "Biaya rata-rata",
+  "positionAdjustmentHint":
+      "Koreksi dicatat terpisah. Transaksi asli tetap disimpan.",
+  "positionInvalidInput":
+      "Jumlah saham harus lebih dari 0 dan biaya harus berupa angka valid.",
+  "positionAdjustmentStale": "Posisi telah berubah. Buka kembali formulir.",
+  "positionAdjustmentDeleteConfirm":
+      "Menghapus koreksi ini menghitung ulang posisi dari catatan yang tersisa. Hapus?",
+  "positionPerformanceHint":
+      "Laba/rugi posisi memakai biaya yang dikoreksi. Grafik imbal hasil dan laba/rugi hari ini tidak mencakup perubahan pembukuan dari koreksi posisi.",
 };

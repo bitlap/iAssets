@@ -217,7 +217,7 @@ const Map<String, String> stringsEn = {
   // 股票卡片
   'stockTotalValue': 'Market Value',
   'stockRecord': 'Records',
-  'stockMore': 'More',
+  'stockMore': 'Actions',
   'stockSharesSuffix': 'sh',
   'stockDetailTradingActivity': 'Trading Activity',
   'stockDetailTotalCost': 'Net Invested',
@@ -293,7 +293,7 @@ const Map<String, String> stringsEn = {
   'searchQuoteUnavailable': 'Unavailable',
 
   // 记录
-  'recordsOpTab': 'Trades',
+  "recordsOpTab": "Trade records",
   'recordsDivTab': 'Dividends',
   'recordsEmptyOp': 'No trades yet',
   'recordsEmptyOpHint': 'Add your first buy or sell trade',
@@ -312,8 +312,8 @@ const Map<String, String> stringsEn = {
   'recordsOpTotalCost': 'Total Cost',
   'recordsDeleteOpConfirm': 'Delete this operation record?',
   'recordsDeleteDivConfirm': 'Delete this dividend record?',
-  'recordsDeleteHint':
-      'Swipe left to delete. Deleted records cannot be recovered and position data will be recalculated',
+  "recordsDeleteHint":
+      "Trade and position adjustment records are read-only and cannot be edited or deleted. Adjust the position again to correct it.",
   'recordsDivDeleteHint':
       'Swipe left to delete. Deleted records cannot be recovered and asset data will be recalculated',
   'recordsFormulaLabel': 'Formula',
@@ -797,4 +797,21 @@ const Map<String, String> stringsEn = {
   "activityNote": "Note",
   "activitySaveNote": "Save note",
   "entrySellNet": "Net sale proceeds",
+  "opAdjustPosition": "Adjust position",
+  "positionFinalShares": "Final share count",
+  "positionSharesHint": "Enter the final share count",
+  "positionTotalCost": "Total position cost",
+  "positionCostHint": "Enter total position cost",
+  "positionCostHelper": "Include fees; use your broker’s position cost",
+  "positionAverageCost": "Average cost",
+  "positionAdjustmentHint":
+      "Adjustments are recorded separately. Original trades are retained.",
+  "positionInvalidInput":
+      "Shares must exceed 0 and cost must be a valid number.",
+  "positionAdjustmentStale":
+      "The position has changed. Reopen the form to adjust it.",
+  "positionAdjustmentDeleteConfirm":
+      "Deleting this adjustment recalculates the position from the remaining records. Delete it?",
+  "positionPerformanceHint":
+      "Position P&L uses the corrected cost. Return charts and today’s P&L exclude accounting changes from position adjustments.",
 };

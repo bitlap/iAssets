@@ -62,6 +62,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, '工资账户');
     await tester.enterText(find.byType(TextField).last, '123.45');
+    await tester.pump();
     await tester.tap(find.text(L10n.t('btnSave')));
     await tester.pump();
     await tester.tap(
@@ -85,6 +86,7 @@ void main() {
       '123.45',
     );
     pending = Completer<bool>();
+    await tester.pump();
     await tester.tap(find.text(L10n.t('btnSave')));
     await tester.pump();
     pending.complete(true);

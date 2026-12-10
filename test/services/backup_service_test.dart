@@ -1,3 +1,6 @@
+import 'package:assets/models/stock_model.dart';
+import 'package:assets/services/stock_data_manager.dart';
+import 'package:assets/utils/stock_calculator.dart';
 import '../support/pro_fixtures.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -59,6 +62,51 @@ void main() {
     expect(exported['version'], 1);
     expect(DateTime.tryParse(exported['exportedAt'] as String), isNotNull);
   }
+
+  test('损坏的校正快照在覆盖任何数据前拒绝导入', () async {
+    final before = bundle('BEFORE', 1000);
+    expect(await BackupService.importAll(before), isTrue);
+    final invalid = bundle('AFTER', 2000);
+    final operation =
+        ((invalid['operationRecords'] as List).single['records'] as List).single
+            as Map;
+    operation['action'] = 'adjust'; // 故意缺少必需的校正快照。
+    expect(await BackupService.importAll(invalid), isFalse);
+    await expectRestored(before);
+  });
+
+  test('持仓校正随完整备份导入导出，恢复后的股数成本及历史股息一致', () async {
+    final corrected = OperationRecord(
+      date: DateTime.utc(2026, 2),
+      type: 'positionAdjustment',
+      description: '',
+      action: TradeAction.adjust,
+      amount: 0,
+      shares: 0,
+      adjustment: const PositionAdjustment(
+        beforeShares: 10,
+        beforeCost: 100,
+        shares: 12,
+        cost: 120,
+        referencePrice: 12,
+      ),
+    );
+    final data = bundle('TEST', 1000);
+    data['operationRecords'] = recordsToJson({
+      'TEST': [corrected, trade()],
+    });
+    expect(await BackupService.importAll(data), isTrue);
+    final exported = await BackupService.exportAll();
+    expect(exported['operationRecords'], data['operationRecords']);
+    expect(await BackupService.importAll(exported), isTrue);
+    final loaded = await StockDataManager.loadStocks();
+    expect(loaded.$1.single.shares, 12);
+    expect(
+      StockCalculator.calculateRecordStats(loaded.$2['TEST']!).netCost,
+      120,
+    );
+    expect(loaded.$3['TEST']!.single.shares, 10);
+  });
 
   test(
     'full backup import and export retain all core data categories',

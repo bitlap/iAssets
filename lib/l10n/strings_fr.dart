@@ -213,7 +213,7 @@ const Map<String, String> stringsFr = {
   "assetComingSoonDesc": "Bientôt disponible",
   "stockTotalValue": "Valeur marchande",
   "stockRecord": "Historique des transactions",
-  "stockMore": "Plus",
+  "stockMore": "Actions",
   "stockSharesSuffix": "actions",
   "stockDetailTradingActivity": "Activité commerciale",
   "stockDetailTotalCost": "Capital net investi",
@@ -279,7 +279,7 @@ const Map<String, String> stringsFr = {
   "searchInvalidPrice": "Entrez un prix d'achat valide",
   "searchInvalidShares": "Entrez un nombre d'actions valide",
   "searchQuoteUnavailable": "Indisponible",
-  "recordsOpTab": "Métiers",
+  "recordsOpTab": "Historique des opérations",
   "recordsDivTab": "Dividendes",
   "recordsEmptyOp": "Pas encore d'échanges",
   "recordsEmptyOpHint":
@@ -301,7 +301,7 @@ const Map<String, String> stringsFr = {
   "recordsDeleteOpConfirm": "Supprimer cet enregistrement d'opération ?",
   "recordsDeleteDivConfirm": "Supprimer cet enregistrement de dividendes ?",
   "recordsDeleteHint":
-      "Balayez vers la gauche pour supprimer. Les enregistrements supprimés ne peuvent pas être récupérés et les données de position seront recalculées",
+      "Les opérations et ajustements de position sont en lecture seule et ne peuvent être ni modifiés ni supprimés. Corrigez les erreurs avec un nouvel ajustement de position.",
   "recordsDivDeleteHint":
       "Balayez vers la gauche pour supprimer. Les enregistrements supprimés ne peuvent pas être récupérés et les données des actifs seront recalculées",
   "recordsFormulaLabel": "Formule",
@@ -789,4 +789,21 @@ const Map<String, String> stringsFr = {
   "activityNote": "Note",
   "activitySaveNote": "Enregistrer la note",
   "entrySellNet": "Produit net de la vente",
+  "opAdjustPosition": "Corriger la position",
+  "positionFinalShares": "Nombre final d’actions",
+  "positionSharesHint": "Saisir le nombre final d’actions",
+  "positionTotalCost": "Coût total de la position",
+  "positionCostHint": "Saisir le coût total",
+  "positionCostHelper":
+      "Frais inclus, selon le coût indiqué par votre courtier",
+  "positionAverageCost": "Coût moyen",
+  "positionAdjustmentHint":
+      "Les corrections sont enregistrées séparément. Les opérations initiales sont conservées.",
+  "positionInvalidInput":
+      "Le nombre d’actions doit dépasser 0 et le coût doit être un nombre valide.",
+  "positionAdjustmentStale": "La position a changé. Rouvrez le formulaire.",
+  "positionAdjustmentDeleteConfirm":
+      "Supprimer cette correction recalcule la position à partir des autres enregistrements. Supprimer ?",
+  "positionPerformanceHint":
+      "Le résultat de la position utilise le coût corrigé. Les graphiques de rendement et le résultat du jour excluent les écarts comptables dus aux corrections de position.",
 };

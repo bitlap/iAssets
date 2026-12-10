@@ -332,7 +332,7 @@ class StockCard extends StatelessWidget {
   /// 优先展示成本，买入价格和交易活动作为补充信息。
   List<Widget> _buildExpandedDetails() {
     final stats = StockCalculator.calculateRecordStats(operationRecords);
-    final totalCost = stats.totalBuyAmount - stats.totalSellAmount;
+    final totalCost = stats.netCost;
     return [
       const SizedBox(height: 6),
       Padding(

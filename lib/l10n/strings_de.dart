@@ -213,7 +213,7 @@ const Map<String, String> stringsDe = {
   "assetComingSoonDesc": "Kommt bald",
   "stockTotalValue": "Marktwert",
   "stockRecord": "Transaktionsverlauf",
-  "stockMore": "Mehr",
+  "stockMore": "Aktionen",
   "stockSharesSuffix": "Aktien",
   "stockDetailTradingActivity": "Handelsaktivität",
   "stockDetailTotalCost": "Netto investiertes Kapital",
@@ -282,7 +282,7 @@ const Map<String, String> stringsDe = {
   "searchInvalidPrice": "Geben Sie einen gültigen Kaufpreis ein",
   "searchInvalidShares": "Geben Sie eine gültige Anzahl an Aktien ein",
   "searchQuoteUnavailable": "Nicht verfügbar",
-  "recordsOpTab": "Gewerbe",
+  "recordsOpTab": "Handelsverlauf",
   "recordsDivTab": "Dividenden",
   "recordsEmptyOp": "Noch keine Trades",
   "recordsEmptyOpHint":
@@ -304,7 +304,7 @@ const Map<String, String> stringsDe = {
   "recordsDeleteOpConfirm": "Diesen Vorgangsdatensatz löschen?",
   "recordsDeleteDivConfirm": "Diesen Dividendendatensatz löschen?",
   "recordsDeleteHint":
-      "Zum Löschen nach links wischen. Gelöschte Datensätze können nicht wiederhergestellt werden und die Positionsdaten werden neu berechnet",
+      "Handels- und Positionskorrekturen können nur angezeigt, nicht bearbeitet oder gelöscht werden. Korrigieren Sie Fehler mit einer neuen Positionskorrektur.",
   "recordsDivDeleteHint":
       "Zum Löschen nach links wischen. Gelöschte Datensätze können nicht wiederhergestellt werden und die Asset-Daten werden neu berechnet",
   "recordsFormulaLabel": "Formel",
@@ -794,4 +794,21 @@ const Map<String, String> stringsDe = {
   "activityNote": "Notiz",
   "activitySaveNote": "Notiz speichern",
   "entrySellNet": "Nettoverkaufserlös",
+  "opAdjustPosition": "Position korrigieren",
+  "positionFinalShares": "Endgültige Stückzahl",
+  "positionSharesHint": "Endgültige Stückzahl eingeben",
+  "positionTotalCost": "Gesamte Positionskosten",
+  "positionCostHint": "Gesamte Positionskosten eingeben",
+  "positionCostHelper": "Inklusive Gebühren, gemäß den Kosten beim Broker",
+  "positionAverageCost": "Durchschnittskosten",
+  "positionAdjustmentHint":
+      "Korrekturen werden separat erfasst. Ursprüngliche Transaktionen bleiben erhalten.",
+  "positionInvalidInput":
+      "Die Stückzahl muss größer als 0 und der Kostenwert gültig sein.",
+  "positionAdjustmentStale":
+      "Die Position hat sich geändert. Öffnen Sie das Formular erneut.",
+  "positionAdjustmentDeleteConfirm":
+      "Diese Korrektur löschen und die Position aus den übrigen Einträgen neu berechnen?",
+  "positionPerformanceHint":
+      "Der Positionsgewinn/-verlust verwendet die korrigierten Kosten. Renditekurven und der heutige Gewinn/Verlust schließen buchhalterische Änderungen durch Positionskorrekturen aus.",
 };

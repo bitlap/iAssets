@@ -1,3 +1,4 @@
+import '../common/form_change_tracker.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_menu_layout.dart';
 import '../common/app_menu_selection.dart';
@@ -116,6 +117,17 @@ class _BalanceDialogState extends State<_BalanceDialog> {
 
   bool get isEdit => widget.asset != null;
 
+  late final FormChangeTracker _changes;
+  List<Object?> get _draft => [
+    nameCtrl.text.trim(),
+    CurrencyUtil.parseInput(balanceCtrl.text),
+    currency,
+  ];
+  bool get _canSave =>
+      _changes.hasChanges(_draft) &&
+      CurrencyUtil.parseInput(balanceCtrl.text) != null &&
+      CurrencyUtil.parseInput(balanceCtrl.text)! >= 0;
+
   @override
   void initState() {
     super.initState();
@@ -130,6 +142,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
     for (final controller in [nameCtrl, balanceCtrl]) {
       controller.addListener(_refreshPreview);
     }
+    _changes = FormChangeTracker(_draft);
   }
 
   void _refreshPreview() => setState(() {});
@@ -184,6 +197,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
     return AppSheetForm(
       title: isEdit ? widget.titleEdit : widget.titleAdd,
       confirmText: AssetConfig.categorySave,
+      confirmEnabled: _canSave,
       onConfirm: () async {
         final balance = CurrencyUtil.parseInput(balanceCtrl.text);
         if (balance == null || balance < 0) {
@@ -340,6 +354,23 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
   late String currency;
   late bool autoRenew;
 
+  late final FormChangeTracker _changes;
+  List<Object?> get _draft => [
+    nameCtrl.text.trim(),
+    CurrencyUtil.parseInput(principalCtrl.text),
+    CurrencyUtil.parseInput(rateCtrl.text),
+    DateUtils.dateOnly(startDate),
+    durationMonths,
+    currency,
+    autoRenew,
+  ];
+  bool get _canSave =>
+      _changes.hasChanges(_draft) &&
+      CurrencyUtil.parseInput(principalCtrl.text) != null &&
+      CurrencyUtil.parseInput(principalCtrl.text)! > 0 &&
+      CurrencyUtil.parseInput(rateCtrl.text) != null &&
+      CurrencyUtil.parseInput(rateCtrl.text)! >= 0;
+
   @override
   void initState() {
     super.initState();
@@ -362,6 +393,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
     for (final controller in [nameCtrl, principalCtrl, rateCtrl]) {
       controller.addListener(_refreshPreview);
     }
+    _changes = FormChangeTracker(_draft);
   }
 
   void _refreshPreview() => setState(() {});
@@ -384,6 +416,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           ? AssetConfig.titleEditTD
           : AssetConfig.titleAddTD,
       confirmText: AssetConfig.categorySave,
+      confirmEnabled: _canSave,
       onConfirm: () async {
         final principal = CurrencyUtil.parseInput(principalCtrl.text);
         final rate = CurrencyUtil.parseInput(rateCtrl.text);
@@ -697,6 +730,23 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
   late TextEditingController navCtrl;
   late String currency;
 
+  late final FormChangeTracker _changes;
+  List<Object?> get _draft => [
+    nameCtrl.text.trim(),
+    CurrencyUtil.parseInput(sharesCtrl.text),
+    CurrencyUtil.parseInput(navCtrl.text),
+    currency,
+  ];
+  bool get _canSave =>
+      _changes.hasChanges(_draft) &&
+      CurrencyUtil.parseInput(sharesCtrl.text) != null &&
+      CurrencyUtil.parseInput(sharesCtrl.text)! > 0 &&
+      CurrencyUtil.parseInput(navCtrl.text) != null &&
+      CurrencyUtil.parseInput(navCtrl.text)! > 0 &&
+      (CurrencyUtil.parseInput(sharesCtrl.text)! *
+              CurrencyUtil.parseInput(navCtrl.text)!)
+          .isFinite;
+
   @override
   void initState() {
     super.initState();
@@ -712,6 +762,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
     for (final controller in [nameCtrl, sharesCtrl, navCtrl]) {
       controller.addListener(_refreshPreview);
     }
+    _changes = FormChangeTracker(_draft);
   }
 
   void _refreshPreview() => setState(() {});
@@ -730,6 +781,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
     return AppSheetForm(
       title: isEdit ? AssetConfig.titleEditWP : AssetConfig.titleAddWP,
       confirmText: AssetConfig.categorySave,
+      confirmEnabled: _canSave,
       onConfirm: () async {
         final shares = CurrencyUtil.parseInput(sharesCtrl.text);
         final nav = CurrencyUtil.parseInput(navCtrl.text);

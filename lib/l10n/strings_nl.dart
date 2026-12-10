@@ -211,7 +211,7 @@ const Map<String, String> stringsNl = {
   "assetComingSoonDesc": "Binnenkort beschikbaar",
   "stockTotalValue": "Marktwaarde",
   "stockRecord": "Transactiegeschiedenis",
-  "stockMore": "Meer",
+  "stockMore": "Acties",
   "stockSharesSuffix": "aandelen",
   "stockDetailTradingActivity": "Handelsactiviteit",
   "stockDetailTotalCost": "Netto belegd kapitaal",
@@ -277,7 +277,7 @@ const Map<String, String> stringsNl = {
   "searchInvalidPrice": "Voer een geldige koopprijs in",
   "searchInvalidShares": "Voer een geldig aantal aandelen in",
   "searchQuoteUnavailable": "Niet beschikbaar",
-  "recordsOpTab": "Transacties",
+  "recordsOpTab": "Transactiegeschiedenis",
   "recordsDivTab": "Dividenden",
   "recordsEmptyOp": "Nog geen transacties",
   "recordsEmptyOpHint": "Voeg uw eerste koop- of verkooptransactie toe",
@@ -298,7 +298,7 @@ const Map<String, String> stringsNl = {
   "recordsDeleteOpConfirm": "Dit bewerkingsrecord verwijderen?",
   "recordsDeleteDivConfirm": "Dit dividendrecord verwijderen?",
   "recordsDeleteHint":
-      "Veeg naar links om te verwijderen. Verwijderde records kunnen niet worden hersteld en positiegegevens worden opnieuw berekend",
+      "Transacties en positiecorrecties zijn alleen-lezen en kunnen niet worden bewerkt of verwijderd. Corrigeer fouten met een nieuwe positiecorrectie.",
   "recordsDivDeleteHint":
       "Veeg naar links om te verwijderen. Verwijderde records kunnen niet worden hersteld en de activagegevens worden opnieuw berekend",
   "recordsFormulaLabel": "Formule",
@@ -780,4 +780,21 @@ const Map<String, String> stringsNl = {
   "activityNote": "Notitie",
   "activitySaveNote": "Notitie opslaan",
   "entrySellNet": "Nettoverkoopopbrengst",
+  "opAdjustPosition": "Positie corrigeren",
+  "positionFinalShares": "Definitief aantal aandelen",
+  "positionSharesHint": "Voer het definitieve aantal in",
+  "positionTotalCost": "Totale positiekosten",
+  "positionCostHint": "Voer de totale kosten in",
+  "positionCostHelper": "Inclusief kosten, volgens de positie bij uw broker",
+  "positionAverageCost": "Gemiddelde kosten",
+  "positionAdjustmentHint":
+      "Correcties worden apart vastgelegd. Oorspronkelijke transacties blijven bewaard.",
+  "positionInvalidInput":
+      "Het aantal moet groter zijn dan 0 en de kosten moeten een geldig getal zijn.",
+  "positionAdjustmentStale":
+      "De positie is gewijzigd. Open het formulier opnieuw.",
+  "positionAdjustmentDeleteConfirm":
+      "Deze correctie verwijderen en de positie herberekenen uit de overige gegevens?",
+  "positionPerformanceHint":
+      "Het positieresultaat gebruikt de gecorrigeerde kosten. Rendementsgrafieken en het resultaat van vandaag sluiten boekhoudkundige wijzigingen door positiecorrecties uit.",
 };

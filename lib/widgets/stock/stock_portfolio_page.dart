@@ -1,3 +1,6 @@
+import 'position_adjustment_sheet.dart';
+import '../../utils/stock_calculator.dart';
+import '../../services/icloud_storage.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import '../common/action_sheet.dart';
@@ -53,6 +56,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   // 状态
   List<StockModel> stocks = [];
   bool _stocksLoaded = false;
+  bool _positionSaving = false;
   String selectedCurrency = AppConfig.defaultCurrency;
   String? _expandedStockSymbol;
   // 每只股票的操作记录
@@ -236,7 +240,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   /// 统一刷新：同步云端→推送本地脏数据→拉取汇率→加载股票→拉取行情
   Future<void> _refreshAll() {
-    if (!_isForeground || !mounted) return Future.value();
+    if (!_isForeground || !mounted || _positionSaving) return Future.value();
     if (_refreshInFlight != null) return _refreshInFlight!;
     final future = _performRefresh();
     _refreshInFlight = future;
@@ -265,7 +269,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       );
       if (mounted) setState(() => stocks = updated);
       await StockDataManager.recordProfitIfNeeded(
-        totalProfit,
+        performanceProfit,
         selectedCurrency,
       );
       await _loadTodayBaseline();
@@ -298,7 +302,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       _dividendRecords,
     );
     if (mounted) setState(() => stocks = updated);
-    await StockDataManager.recordProfitIfNeeded(totalProfit, selectedCurrency);
+    await StockDataManager.recordProfitIfNeeded(
+      performanceProfit,
+      selectedCurrency,
+    );
     await _loadTodayBaseline();
     if (mounted) {
       setState(() => _lastRefreshTime = DateTime.now());
@@ -312,6 +319,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   Future<void> _recordProfitOnPaused() async {
+    if (_positionSaving) return;
     await StockDataManager.fetchExchangeRates(_exchangeRateService);
     stocks = await StockDataManager.fetchQuotesAndSave(
       _quoteService,
@@ -319,7 +327,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       _operationRecords,
       _dividendRecords,
     );
-    await StockDataManager.recordProfitIfNeeded(totalProfit, selectedCurrency);
+    await StockDataManager.recordProfitIfNeeded(
+      performanceProfit,
+      selectedCurrency,
+    );
     await _loadTodayBaseline();
   }
 
@@ -336,6 +347,14 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   double get totalMarketValue => _assetSummary.totalMarketValue;
   double get totalCost => _assetSummary.totalCost;
   double get totalProfit => _assetSummary.totalProfit;
+  // 累计持仓盈亏保留校正后成本口径，日收益及曲线剔除校正账面差额。
+  double get performanceProfit =>
+      totalProfit -
+      StockCalculator.performanceAdjustment(
+        stocks,
+        _operationRecords,
+        selectedCurrency,
+      );
   double get totalAfterTaxDividends => _assetSummary.totalAfterTaxDividends;
   String get headerSubtitle => _buildSubtitle();
   void showDividendOverview() => _showDividendOverview();
@@ -352,7 +371,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       AppConfig.defaultCurrency,
       selectedCurrency,
     );
-    return totalProfit - baseline;
+    return performanceProfit - baseline;
   }
 
   /// 今日盈亏率 = 今日盈亏 ÷（当前总资产 − 今日盈亏）；分母非正时为 0。
@@ -479,52 +498,26 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
+    showAppBottomSheet<void>(
+      context: context,
+      builder: (_) => StockRecordsMenu(
+        stock: stock,
+        onSelect: (kind) => _showRecordList(stock, kind),
+      ),
+    );
+  }
+
+  void _showRecordList(StockModel stock, StockRecordKind kind) {
+    if (!mounted) return;
     final records = _operationRecords[stock.symbol] ?? [];
     final divRecords = _dividendRecords[stock.symbol] ?? [];
     showAppBottomSheet<void>(
       context: context,
       builder: (_) => RecordsDialog(
         stock: stock,
+        kind: kind,
         operationRecords: records,
         dividendRecords: divRecords,
-        onDeleteOperationRecord: (symbol, index) {
-          if (!_canUseStock(stock)) return;
-          setState(() {
-            final list = _operationRecords[symbol];
-            if (list != null && index < list.length) {
-              list.removeAt(index);
-            }
-            if (list == null || list.isEmpty) {
-              _removeStockData(symbol);
-            } else {
-              final i = stocks.indexWhere((s) => s.symbol == symbol);
-              if (i != -1) {
-                stocks[i] = StockDataManager.recalculateStock(
-                  stocks[i],
-                  _operationRecords[symbol],
-                );
-              }
-            }
-          });
-          _markDirty();
-        },
-        onEditOperationRecord: (symbol, index, updated) {
-          if (!_canUseStock(stock)) return;
-          setState(() {
-            final list = _operationRecords[symbol];
-            if (list != null && index < list.length) {
-              list[index] = updated;
-            }
-            final i = stocks.indexWhere((s) => s.symbol == symbol);
-            if (i != -1) {
-              stocks[i] = StockDataManager.recalculateStock(
-                stocks[i],
-                _operationRecords[symbol],
-              );
-            }
-          });
-          _markDirty();
-        },
         onDeleteDividendRecord: (symbol, index) {
           if (!_canUseStock(stock)) return;
           setState(() {
@@ -562,8 +555,88 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         onReduce: () => _showEditDialog(stock, isAdd: false),
         onDelete: () => _showDeleteDialog(stock),
         onDividend: () => _showDividendDialog(stock),
+        onAdjust: () => _showPositionAdjustment(stock),
       ),
     );
+  }
+
+  void _showPositionAdjustment(StockModel stock) {
+    final initial = StockCalculator.calculateRecordStats(
+      _operationRecords[stock.symbol] ?? [],
+    );
+    showAppBottomSheet<void>(
+      context: context,
+      builder: (_) => PositionAdjustmentSheet(
+        stock: stock,
+        initialCost: initial.netCost,
+        onSave: (shares, cost) =>
+            _savePositionAdjustment(stock, initial.netCost, shares, cost),
+      ),
+    );
+  }
+
+  Future<void> _savePositionAdjustment(
+    StockModel original,
+    double initialCost,
+    double shares,
+    double cost,
+  ) async {
+    if (_positionSaving || !_canUseStock(original)) {
+      throw StateError('Position unavailable');
+    }
+    _positionSaving = true;
+    try {
+      // 等待正在进行的刷新及保存，防止旧行情回写覆盖新校正。
+      await _refreshInFlight;
+      await _saveAll();
+      if (!mounted) throw StateError('Page disposed');
+      final index = stocks.indexWhere((s) => s.symbol == original.symbol);
+      if (index < 0) throw PositionChangedException();
+      final current = stocks[index];
+      final records = _operationRecords[current.symbol] ?? [];
+      final stats = StockCalculator.calculateRecordStats(records);
+      if (current.shares != original.shares || stats.netCost != initialCost) {
+        throw PositionChangedException();
+      }
+      final correction = PositionAdjustment(
+        beforeShares: stats.currentShares,
+        beforeCost: stats.netCost,
+        shares: shares,
+        cost: cost,
+        referencePrice: current.currentPrice,
+      );
+      if (!correction.isValid) {
+        throw const FormatException('Invalid position adjustment');
+      }
+      final now = DateTime.now();
+      final record = OperationRecord(
+        date: now,
+        operationTime: now,
+        type: 'positionAdjustment',
+        description: '',
+        action: TradeAction.adjust,
+        amount: 0,
+        shares: 0,
+        adjustment: correction,
+      );
+      final updatedRecords = [record, ...records];
+      final updated = StockDataManager.recalculateStock(
+        current,
+        updatedRecords,
+      );
+      await IcloudStorage.saveOperationRecords({
+        ..._operationRecords,
+        current.symbol: updatedRecords,
+      });
+      if (!mounted) return;
+      setState(() {
+        stocks[index] = updated;
+        _operationRecords[current.symbol] = updatedRecords;
+      });
+      _markDirty();
+    } finally {
+      _positionSaving = false;
+    }
   }
 
   void _showDividendDialog(StockModel stock) {

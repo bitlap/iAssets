@@ -517,7 +517,18 @@ class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
   );
   bool _saving = false;
   String? _error;
+  @override
+  void initState() {
+    super.initState();
+    _note.addListener(_refresh);
+  }
+
+  void _refresh() => setState(() {});
+  bool get _changed =>
+      _note.text.trim() != widget.record.note.trim() &&
+      _note.text.length <= 500;
   Future<void> _save() async {
+    if (_saving || !_changed) return;
     setState(() {
       _saving = true;
       _error = null;
@@ -560,7 +571,7 @@ class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
       SizedBox(
         width: double.infinity,
         child: confirmButton(
-          onTap: _saving ? null : _save,
+          onTap: _saving || !_changed ? null : _save,
           text: L10n.t('btnSave'),
           bgColor: AppColors.primaryButton,
         ),

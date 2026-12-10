@@ -213,7 +213,7 @@ const Map<String, String> stringsPtPt = {
   "assetComingSoonDesc": "Em breve",
   "stockTotalValue": "Valor de mercado",
   "stockRecord": "Histórico de transações",
-  "stockMore": "Mais",
+  "stockMore": "Ações",
   "stockSharesSuffix": "ações",
   "stockDetailTradingActivity": "Atividade de negociação",
   "stockDetailTotalCost": "Capital líquido investido",
@@ -279,7 +279,7 @@ const Map<String, String> stringsPtPt = {
   "searchInvalidPrice": "Introduza um preço de compra válido",
   "searchInvalidShares": "Indique um número válido de ações",
   "searchQuoteUnavailable": "Indisponível",
-  "recordsOpTab": "Negociações",
+  "recordsOpTab": "Histórico de operações",
   "recordsDivTab": "Dividendos",
   "recordsEmptyOp": "Ainda não há negociações",
   "recordsEmptyOpHint": "Adicione a sua primeira negociação de compra ou venda",
@@ -300,7 +300,7 @@ const Map<String, String> stringsPtPt = {
   "recordsDeleteOpConfirm": "Apagar este registo de operação?",
   "recordsDeleteDivConfirm": "Apagar este registo de dividendos?",
   "recordsDeleteHint":
-      "Deslize para a esquerda para eliminar. Os registos eliminados não podem ser recuperados e os dados de posição serão recalculados",
+      "Os registos de operações e ajustes de posição são apenas de leitura e não podem ser editados nem eliminados. Corrija erros com um novo ajuste de posição.",
   "recordsDivDeleteHint":
       "Deslize para a esquerda para eliminar. Os registos eliminados não podem ser recuperados e os dados dos ativos serão recalculados",
   "recordsFormulaLabel": "Fórmula",
@@ -784,4 +784,21 @@ const Map<String, String> stringsPtPt = {
   "activityNote": "Nota",
   "activitySaveNote": "Guardar nota",
   "entrySellNet": "Produto líquido da venda",
+  "opAdjustPosition": "Corrigir posição",
+  "positionFinalShares": "Quantidade final de ações",
+  "positionSharesHint": "Introduza a quantidade final",
+  "positionTotalCost": "Custo total da posição",
+  "positionCostHint": "Introduza o custo total",
+  "positionCostHelper":
+      "Inclua comissões e use o custo indicado pela corretora",
+  "positionAverageCost": "Custo médio",
+  "positionAdjustmentHint":
+      "As correções são registadas separadamente. As operações originais são mantidas.",
+  "positionInvalidInput":
+      "A quantidade deve ser superior a 0 e o custo deve ser um número válido.",
+  "positionAdjustmentStale": "A posição foi alterada. Reabra o formulário.",
+  "positionAdjustmentDeleteConfirm":
+      "Eliminar esta correção recalcula a posição com os restantes registos. Eliminar?",
+  "positionPerformanceHint":
+      "O resultado da posição usa o custo corrigido. Os gráficos de rendibilidade e o resultado de hoje excluem diferenças contabilísticas das correções de posição.",
 };

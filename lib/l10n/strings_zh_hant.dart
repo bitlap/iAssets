@@ -208,7 +208,7 @@ const Map<String, String> stringsZhHant = {
   // 股票卡片
   'stockTotalValue': '總市值',
   'stockRecord': '記錄',
-  'stockMore': '更多',
+  'stockMore': '操作',
   'stockSharesSuffix': '股',
   'stockDetailTradingActivity': '交易統計',
   'stockDetailTotalCost': '淨投入',
@@ -283,7 +283,7 @@ const Map<String, String> stringsZhHant = {
   'searchQuoteUnavailable': '暫無法取得',
 
   // 记录
-  'recordsOpTab': '操作',
+  "recordsOpTab": "操作紀錄",
   'recordsDivTab': '派息',
   'recordsEmptyOp': '尚無操作記錄',
   'recordsEmptyOpHint': '新增第一筆買入或賣出交易',
@@ -302,7 +302,7 @@ const Map<String, String> stringsZhHant = {
   'recordsOpTotalCost': '總成本',
   'recordsDeleteOpConfirm': '確定刪除此操作記錄？',
   'recordsDeleteDivConfirm': '確定刪除此派息記錄？',
-  'recordsDeleteHint': '左滑可刪除，刪除後不可復原，持倉資料將自動重算，請謹慎操作',
+  "recordsDeleteHint": "開倉、平倉和校正紀錄僅供檢視，不可編輯或刪除。持倉有誤時請再次校正。",
   'recordsDivDeleteHint': '左滑可刪除，刪除後不可復原，資產資料將自動重算，請謹慎操作',
   'recordsFormulaLabel': '計算公式',
   'recordsOpLabel': '市值',
@@ -727,4 +727,16 @@ const Map<String, String> stringsZhHant = {
   "activityNote": "備註",
   "activitySaveNote": "儲存備註",
   "entrySellNet": "賣出淨額",
+  "opAdjustPosition": "校正持倉",
+  "positionFinalShares": "校正後股數",
+  "positionSharesHint": "填寫最終持倉股數",
+  "positionTotalCost": "持倉總成本",
+  "positionCostHint": "填寫持倉總成本",
+  "positionCostHelper": "含手續費，以券商持倉成本為準",
+  "positionAverageCost": "平均成本",
+  "positionAdjustmentHint": "校正將獨立記錄，保留原有成交紀錄。",
+  "positionInvalidInput": "股數須大於 0，成本須為有效數字。",
+  "positionAdjustmentStale": "持倉已變更，請重新開啟後校正。",
+  "positionAdjustmentDeleteConfirm": "刪除校正紀錄後，將依其餘紀錄重新計算持倉。確定刪除？",
+  "positionPerformanceHint": "持倉損益依校正後的成本計算。收益曲線與今日損益不計入持倉校正產生的帳面差額。",
 };

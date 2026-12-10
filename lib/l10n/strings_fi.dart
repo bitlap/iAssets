@@ -211,7 +211,7 @@ const Map<String, String> stringsFi = {
   "assetComingSoonDesc": "Tulossa pian",
   "stockTotalValue": "Markkina-arvo",
   "stockRecord": "Tapahtumahistoria",
-  "stockMore": "Lisää",
+  "stockMore": "Toiminnot",
   "stockSharesSuffix": "osakkeita",
   "stockDetailTradingActivity": "Kaupankäyntitoiminta",
   "stockDetailTotalCost": "Sijoitettu nettopääoma",
@@ -277,7 +277,7 @@ const Map<String, String> stringsFi = {
   "searchInvalidPrice": "Anna kelvollinen ostohinta",
   "searchInvalidShares": "Anna kelvollinen osakkeiden määrä",
   "searchQuoteUnavailable": "Ei saatavilla",
-  "recordsOpTab": "Kaupat",
+  "recordsOpTab": "Kauppahistoria",
   "recordsDivTab": "Osingot",
   "recordsEmptyOp": "Ei vielä kauppoja",
   "recordsEmptyOpHint": "Lisää ensimmäinen osto- tai myyntikauppasi",
@@ -297,7 +297,7 @@ const Map<String, String> stringsFi = {
   "recordsDeleteOpConfirm": "Poistetaanko tämä toimintatietue?",
   "recordsDeleteDivConfirm": "Poistetaanko tämä osinkotietue?",
   "recordsDeleteHint":
-      "Pyyhkäise vasemmalle poistaaksesi. Poistettuja tietueita ei voi palauttaa ja sijaintitiedot lasketaan uudelleen",
+      "Kauppa- ja position korjaustietueita voi vain tarkastella, ei muokata tai poistaa. Korjaa virheet uudella position korjauksella.",
   "recordsDivDeleteHint":
       "Pyyhkäise vasemmalle poistaaksesi. Poistettuja tietueita ei voi palauttaa, ja omaisuustiedot lasketaan uudelleen",
   "recordsFormulaLabel": "kaava",
@@ -772,4 +772,20 @@ const Map<String, String> stringsFi = {
   "activityNote": "Muistiinpano",
   "activitySaveNote": "Tallenna muistiinpano",
   "entrySellNet": "Nettomyyntitulot",
+  "opAdjustPosition": "Korjaa positio",
+  "positionFinalShares": "Lopullinen osakemäärä",
+  "positionSharesHint": "Anna lopullinen osakemäärä",
+  "positionTotalCost": "Position kokonaiskustannus",
+  "positionCostHint": "Anna kokonaiskustannus",
+  "positionCostHelper": "Sisältää kulut, käytä välittäjän position kustannusta",
+  "positionAverageCost": "Keskimääräinen kustannus",
+  "positionAdjustmentHint":
+      "Korjaukset tallennetaan erikseen. Alkuperäiset kaupat säilyvät.",
+  "positionInvalidInput":
+      "Määrän on oltava yli 0 ja kustannuksen kelvollinen luku.",
+  "positionAdjustmentStale": "Positio on muuttunut. Avaa lomake uudelleen.",
+  "positionAdjustmentDeleteConfirm":
+      "Korjauksen poistaminen laskee position uudelleen muista tiedoista. Poistetaanko?",
+  "positionPerformanceHint":
+      "Position tulos käyttää korjattua kustannusta. Tuottokaaviot ja päivän tulos eivät sisällä positiokorjausten kirjanpidollisia muutoksia.",
 };

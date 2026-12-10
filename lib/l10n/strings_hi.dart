@@ -208,7 +208,7 @@ const Map<String, String> stringsHi = {
   "assetComingSoonDesc": "जल्द आ रहा है",
   "stockTotalValue": "बाज़ार मूल्य",
   "stockRecord": "लेन-देन का इतिहास",
-  "stockMore": "अधिक",
+  "stockMore": "कार्रवाइयाँ",
   "stockSharesSuffix": "शेयर",
   "stockDetailTradingActivity": "ट्रेडिंग गतिविधि",
   "stockDetailTotalCost": "शुद्ध निवेशित पूंजी",
@@ -274,7 +274,7 @@ const Map<String, String> stringsHi = {
   "searchInvalidPrice": "एक वैध खरीद मूल्य दर्ज करें",
   "searchInvalidShares": "शेयरों की वैध संख्या दर्ज करें",
   "searchQuoteUnavailable": "अनुपलब्ध",
-  "recordsOpTab": "व्यापार",
+  "recordsOpTab": "ट्रेड रिकॉर्ड",
   "recordsDivTab": "लाभांश",
   "recordsEmptyOp": "अभी तक कोई व्यापार नहीं",
   "recordsEmptyOpHint": "अपना पहला खरीद या बिक्री व्यापार जोड़ें",
@@ -295,7 +295,7 @@ const Map<String, String> stringsHi = {
   "recordsDeleteOpConfirm": "यह ऑपरेशन रिकॉर्ड हटाएं?",
   "recordsDeleteDivConfirm": "यह लाभांश रिकॉर्ड हटाएं?",
   "recordsDeleteHint":
-      "हटाने के लिए बाएं स्वाइप करें. हटाए गए रिकॉर्ड पुनर्प्राप्त नहीं किए जा सकते और स्थिति डेटा की पुनर्गणना की जाएगी",
+      "ट्रेड और पोज़िशन सुधार के रिकॉर्ड केवल देखे जा सकते हैं; उन्हें संपादित या हटाया नहीं जा सकता। गलती सुधारने के लिए पोज़िशन फिर से समायोजित करें।",
   "recordsDivDeleteHint":
       "हटाने के लिए बाएं स्वाइप करें. हटाए गए रिकॉर्ड पुनर्प्राप्त नहीं किए जा सकते और परिसंपत्ति डेटा की पुनर्गणना की जाएगी",
   "recordsFormulaLabel": "सूत्र",
@@ -770,4 +770,20 @@ const Map<String, String> stringsHi = {
   "activityNote": "नोट",
   "activitySaveNote": "नोट सहेजें",
   "entrySellNet": "बिक्री की शुद्ध प्राप्ति",
+  "opAdjustPosition": "पोज़िशन सुधारें",
+  "positionFinalShares": "अंतिम शेयर संख्या",
+  "positionSharesHint": "अंतिम शेयर संख्या भरें",
+  "positionTotalCost": "पोज़िशन की कुल लागत",
+  "positionCostHint": "कुल लागत भरें",
+  "positionCostHelper": "शुल्क सहित ब्रोकर की पोज़िशन लागत का उपयोग करें",
+  "positionAverageCost": "औसत लागत",
+  "positionAdjustmentHint":
+      "सुधार अलग दर्ज किए जाते हैं। मूल लेनदेन सुरक्षित रहते हैं।",
+  "positionInvalidInput":
+      "शेयर संख्या 0 से अधिक और लागत एक मान्य संख्या होनी चाहिए।",
+  "positionAdjustmentStale": "पोज़िशन बदल गई है। फ़ॉर्म फिर से खोलें।",
+  "positionAdjustmentDeleteConfirm":
+      "यह सुधार हटाने पर शेष रिकॉर्ड से पोज़िशन की पुनर्गणना होगी। हटाएं?",
+  "positionPerformanceHint":
+      "पोज़िशन का लाभ-हानि सुधारी गई लागत से गणना होता है। रिटर्न चार्ट और आज के लाभ-हानि में पोज़िशन सुधार के लेखांकन अंतर शामिल नहीं होते।",
 };

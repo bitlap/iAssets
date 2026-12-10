@@ -12,7 +12,7 @@ import subprocess
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", required=True, help="专用模拟器的 UUID")
-    parser.add_argument("--records-only", action="store_true", help="仅采集股票记录与编辑页面")
+    parser.add_argument("--records-only", action="store_true", help="仅采集只读股票详情与可编辑派息页面")
     parser.add_argument(
         "--output", default="output/simulator-review", help="截图输出目录"
     )

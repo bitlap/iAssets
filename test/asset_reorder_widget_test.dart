@@ -5,6 +5,7 @@ import 'package:assets/models/asset_category.dart';
 import 'package:assets/services/asset_data_manager.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
+import 'package:assets/widgets/common/app_tap_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -14,6 +15,73 @@ void main() {
   late Directory storage;
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
+
+  testWidgets('资产总标题留白不小于分类间距，大字体与展开后仍保持层级', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(600, 2000);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.runAsync(() async {
+      await IcloudStorage.saveAssets([
+        CashAccount(id: 'cash'),
+        CurrentAccount(id: 'current'),
+        TimeDeposit(id: 'deposit'),
+      ]);
+      await AssetDataManager.saveCategoryState(AssetCategory.builtIns, [
+        'cash',
+        'current',
+        'timeDeposit',
+        'wealthProduct',
+        'providentFund',
+      ]);
+    });
+    for (final sample in [
+      for (final width in [320.0, 1024.0])
+        for (final scale in [1.0, 2.0, 3.0]) (width, scale),
+    ]) {
+      tester.view.physicalSize = Size(sample.$1, 2000);
+      final scale = sample.$2;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            child: const Scaffold(
+              body: AssetsPage(stockTotalValue: 0, currency: 'USD'),
+            ),
+          ),
+        ),
+      );
+      for (var i = 0; i < 100; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+        if (find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
+      }
+      Finder surface(String id) => find.descendant(
+        of: find.byKey(ValueKey('section_$id')),
+        matching: find.byType(AppTapSurface),
+      );
+      final heading = tester.getRect(
+        find.byKey(const ValueKey('asset-list-heading')),
+      );
+      final cash = tester.getRect(surface('cash'));
+      final current = tester.getRect(surface('current'));
+      expect(cash.top - heading.bottom, closeTo(12, .01));
+      expect(current.top - cash.bottom, closeTo(6, .01));
+      expect(cash.height, greaterThanOrEqualTo(44));
+      await tester.tap(surface('cash'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(surface('cash')).top - heading.bottom,
+        closeTo(12, .01),
+      );
+      expect(find.byKey(const ValueKey('asset_cash')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 
   testWidgets(
     'category reordering uses adjusted destination in both directions',

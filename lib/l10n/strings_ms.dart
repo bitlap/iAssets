@@ -210,7 +210,7 @@ const Map<String, String> stringsMs = {
   "assetComingSoonDesc": "Akan datang",
   "stockTotalValue": "Nilai Pasaran",
   "stockRecord": "Sejarah transaksi",
-  "stockMore": "Lagi",
+  "stockMore": "Tindakan",
   "stockSharesSuffix": "saham",
   "stockDetailTradingActivity": "Aktiviti Perdagangan",
   "stockDetailTotalCost": "Modal bersih yang dilaburkan",
@@ -277,7 +277,7 @@ const Map<String, String> stringsMs = {
   "searchInvalidPrice": "Masukkan harga belian yang sah",
   "searchInvalidShares": "Masukkan bilangan saham yang sah",
   "searchQuoteUnavailable": "Tidak tersedia",
-  "recordsOpTab": "Perdagangan",
+  "recordsOpTab": "Rekod dagangan",
   "recordsDivTab": "Dividen",
   "recordsEmptyOp": "Tiada dagangan lagi",
   "recordsEmptyOpHint": "Tambah dagangan beli atau jual pertama anda",
@@ -298,7 +298,7 @@ const Map<String, String> stringsMs = {
   "recordsDeleteOpConfirm": "Padamkan rekod operasi ini?",
   "recordsDeleteDivConfirm": "Padamkan rekod dividen ini?",
   "recordsDeleteHint":
-      "Leret ke kiri untuk memadam. Rekod yang dipadam tidak boleh dipulihkan dan data kedudukan akan dikira semula",
+      "Rekod dagangan dan pelarasan pegangan hanya boleh dilihat, bukan diedit atau dipadam. Betulkan kesilapan dengan pelarasan pegangan baharu.",
   "recordsDivDeleteHint":
       "Leret ke kiri untuk memadam. Rekod yang dipadam tidak boleh dipulihkan dan data aset akan dikira semula",
   "recordsFormulaLabel": "Formula",
@@ -775,4 +775,20 @@ const Map<String, String> stringsMs = {
   "activityNote": "Nota",
   "activitySaveNote": "Simpan nota",
   "entrySellNet": "Hasil jualan bersih",
+  "opAdjustPosition": "Betulkan posisi",
+  "positionFinalShares": "Bilangan saham akhir",
+  "positionSharesHint": "Masukkan bilangan saham akhir",
+  "positionTotalCost": "Jumlah kos posisi",
+  "positionCostHint": "Masukkan jumlah kos",
+  "positionCostHelper": "Termasuk fi, mengikut kos posisi broker",
+  "positionAverageCost": "Kos purata",
+  "positionAdjustmentHint":
+      "Pembetulan direkodkan berasingan. Urus niaga asal dikekalkan.",
+  "positionInvalidInput":
+      "Bilangan saham mesti melebihi 0 dan kos mestilah nombor yang sah.",
+  "positionAdjustmentStale": "Posisi telah berubah. Buka semula borang.",
+  "positionAdjustmentDeleteConfirm":
+      "Memadam pembetulan ini mengira semula posisi daripada rekod selebihnya. Padam?",
+  "positionPerformanceHint":
+      "Untung/rugi posisi menggunakan kos yang dibetulkan. Carta pulangan dan untung/rugi hari ini tidak termasuk perubahan perakaunan daripada pembetulan posisi.",
 };

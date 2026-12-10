@@ -209,7 +209,7 @@ const Map<String, String> stringsUk = {
   "assetComingSoonDesc": "Скоро буде",
   "stockTotalValue": "Ринкова вартість",
   "stockRecord": "Історія транзакцій",
-  "stockMore": "більше",
+  "stockMore": "Дії",
   "stockSharesSuffix": "акції",
   "stockDetailTradingActivity": "Торгова діяльність",
   "stockDetailTotalCost": "Чистий вкладений капітал",
@@ -275,7 +275,7 @@ const Map<String, String> stringsUk = {
   "searchInvalidPrice": "Введіть дійсну ціну покупки",
   "searchInvalidShares": "Введіть дійсну кількість акцій",
   "searchQuoteUnavailable": "Недоступний",
-  "recordsOpTab": "Торги",
+  "recordsOpTab": "Історія угод",
   "recordsDivTab": "Дивіденди",
   "recordsEmptyOp": "Угод ще немає",
   "recordsEmptyOpHint": "Додайте першу угоду купівлі або продажу",
@@ -296,7 +296,7 @@ const Map<String, String> stringsUk = {
   "recordsDeleteOpConfirm": "Видалити цей запис операції?",
   "recordsDeleteDivConfirm": "Видалити цей запис про дивіденди?",
   "recordsDeleteHint":
-      "Проведіть пальцем ліворуч, щоб видалити. Видалені записи не можна відновити, а дані про місцезнаходження буде перераховано",
+      "Записи угод і коригувань позиції доступні лише для перегляду, їх не можна редагувати або видаляти. Для виправлення виконайте нове коригування позиції.",
   "recordsDivDeleteHint":
       "Проведіть пальцем ліворуч, щоб видалити. Видалені записи не можна відновити, а дані активів буде перераховано",
   "recordsFormulaLabel": "Формула",
@@ -771,4 +771,20 @@ const Map<String, String> stringsUk = {
   "activityNote": "Нотатка",
   "activitySaveNote": "Зберегти нотатку",
   "entrySellNet": "Чиста виручка від продажу",
+  "opAdjustPosition": "Скоригувати позицію",
+  "positionFinalShares": "Підсумкова кількість акцій",
+  "positionSharesHint": "Введіть підсумкову кількість",
+  "positionTotalCost": "Загальна вартість позиції",
+  "positionCostHint": "Введіть загальну вартість",
+  "positionCostHelper": "З комісіями, за даними брокера",
+  "positionAverageCost": "Середня вартість",
+  "positionAdjustmentHint":
+      "Коригування записуються окремо. Початкові угоди зберігаються.",
+  "positionInvalidInput":
+      "Кількість акцій має бути більшою за 0, а вартість — допустимим числом.",
+  "positionAdjustmentStale": "Позиція змінилася. Відкрийте форму знову.",
+  "positionAdjustmentDeleteConfirm":
+      "Видалення коригування перерахує позицію за рештою записів. Видалити?",
+  "positionPerformanceHint":
+      "Прибуток і збиток позиції обчислюються за скоригованою вартістю. Графіки дохідності та результат за сьогодні не враховують облікові зміни від коригувань позиції.",
 };

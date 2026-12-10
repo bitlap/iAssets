@@ -206,7 +206,7 @@ const Map<String, String> stringsAr = {
   "assetComingSoonDesc": "قريبا",
   "stockTotalValue": "القيمة السوقية",
   "stockRecord": "تاريخ المعاملات",
-  "stockMore": "المزيد",
+  "stockMore": "إجراءات",
   "stockSharesSuffix": "أسهم",
   "stockDetailTradingActivity": "نشاط التداول",
   "stockDetailTotalCost": "صافي رأس المال المستثمر",
@@ -272,7 +272,7 @@ const Map<String, String> stringsAr = {
   "searchInvalidPrice": "أدخل سعر شراء صالحًا",
   "searchInvalidShares": "أدخل عددًا صالحًا من الأسهم",
   "searchQuoteUnavailable": "غير متاح",
-  "recordsOpTab": "الصفقات",
+  "recordsOpTab": "سجل التداول",
   "recordsDivTab": "توزيعات الأرباح",
   "recordsEmptyOp": "لا الصفقات حتى الآن",
   "recordsEmptyOpHint": "أضف أول عملية شراء أو بيع لك",
@@ -292,7 +292,7 @@ const Map<String, String> stringsAr = {
   "recordsDeleteOpConfirm": "هل تريد حذف سجل العملية هذا؟",
   "recordsDeleteDivConfirm": "هل تريد حذف سجل الأرباح هذا؟",
   "recordsDeleteHint":
-      "اسحب لليسار للحذف. لا يمكن استرداد السجلات المحذوفة وسيتم إعادة حساب بيانات الموقع",
+      "سجلات التداول وتصحيح المراكز للعرض فقط ولا يمكن تعديلها أو حذفها. لتصحيح المركز، أجرِ تصحيحًا جديدًا.",
   "recordsDivDeleteHint":
       "اسحب لليسار للحذف. لا يمكن استرداد السجلات المحذوفة وسيتم إعادة حساب بيانات الأصول",
   "recordsFormulaLabel": "صيغة",
@@ -754,4 +754,20 @@ const Map<String, String> stringsAr = {
   "activityNote": "ملاحظة",
   "activitySaveNote": "حفظ الملاحظة",
   "entrySellNet": "صافي حصيلة البيع",
+  "opAdjustPosition": "تصحيح المركز",
+  "positionFinalShares": "عدد الأسهم النهائي",
+  "positionSharesHint": "أدخل عدد الأسهم النهائي",
+  "positionTotalCost": "إجمالي تكلفة المركز",
+  "positionCostHint": "أدخل إجمالي التكلفة",
+  "positionCostHelper": "شاملة الرسوم، وفق تكلفة المركز لدى الوسيط",
+  "positionAverageCost": "متوسط التكلفة",
+  "positionAdjustmentHint":
+      "تُسجّل التصحيحات بشكل منفصل وتُحفظ الصفقات الأصلية.",
+  "positionInvalidInput":
+      "يجب أن يتجاوز عدد الأسهم 0 وأن تكون التكلفة رقمًا صالحًا.",
+  "positionAdjustmentStale": "تغير المركز. أعد فتح النموذج.",
+  "positionAdjustmentDeleteConfirm":
+      "سيُعاد حساب المركز من السجلات المتبقية بعد حذف هذا التصحيح. هل تريد الحذف؟",
+  "positionPerformanceHint":
+      "يُحسب ربح وخسارة المركز باستخدام التكلفة المصححة. تستبعد رسوم العائد وربح وخسارة اليوم التغيرات المحاسبية الناتجة عن تصحيح المركز.",
 };

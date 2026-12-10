@@ -10,6 +10,8 @@ class RecordStats {
   final double maxBuyPrice; // 最高买入价
   final double minBuyPrice; // 最低买入价
   final double avgBuyPrice; // 每股净投入，扣除累计卖出净额，不是买入成交均价
+  final double netCost; // 校正后的净投入，独立累计以避免大额历史流水相减丢失精度
+  final double profitAdjustment;
 
   const RecordStats({
     this.currentShares = 0,
@@ -20,6 +22,8 @@ class RecordStats {
     this.maxBuyPrice = 0,
     this.minBuyPrice = 0,
     this.avgBuyPrice = 0,
+    this.netCost = 0,
+    this.profitAdjustment = 0,
   });
 }
 
@@ -27,10 +31,10 @@ class RecordStats {
 class AssetSummary {
   final double totalAssets; // 股票当前资产 = 当前持仓市值
   final double totalMarketValue; // 总市值，仅当前持仓
-  final double totalCost; // 未平仓股票净投入 = 累计买入成本 - 累计卖出净额
+  final double totalCost; // 未平仓股票有效净投入，包含持仓校正后的成本
   final double totalProfit; // 未平仓股票累计盈亏 + 历史已平仓股票盈亏
   final double totalRealizedPL; // 历史已平仓股票盈亏，不含部分卖出
-  final double totalProfitPercent; // 总盈亏百分比 = 总盈亏 / 总买入金额
+  final double totalProfitPercent; // 总盈亏率，以包含成本校正的有效投入基数为分母
   final double totalSellAmount; // 累计卖出净额，仅作为历史交易统计
   final double totalAfterTaxDividends; // 总税后股息
 

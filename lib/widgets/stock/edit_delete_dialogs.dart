@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import '../common/app_option_tile.dart';
 import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
@@ -74,13 +75,14 @@ class DeleteStockDialog extends StatelessWidget {
   }
 }
 
-/// 更多操作对话框
+/// 股票操作菜单，与记录菜单共用底部弹窗及选项组件。
 class MoreOptionsDialog extends StatelessWidget {
   final StockModel stock;
   final VoidCallback onAdd;
   final VoidCallback onReduce;
   final VoidCallback onDelete;
   final VoidCallback onDividend;
+  final VoidCallback? onAdjust;
 
   const MoreOptionsDialog({
     super.key,
@@ -89,6 +91,7 @@ class MoreOptionsDialog extends StatelessWidget {
     required this.onReduce,
     required this.onDelete,
     required this.onDividend,
+    this.onAdjust,
   });
 
   @override
@@ -99,7 +102,7 @@ class MoreOptionsDialog extends StatelessWidget {
     }
 
     return AppActionSheet(
-      title: StockConfig.opMoreActions,
+      title: StockConfig.stockMore,
       subtitle: '${stock.companyName} · ${stock.symbol} · ${stock.currency}',
       child: AppOptionList(
         children: [
@@ -118,6 +121,12 @@ class MoreOptionsDialog extends StatelessWidget {
             title: StockConfig.opDividend,
             onTap: () => select(onDividend),
           ),
+          if (onAdjust != null)
+            AppSheetAction(
+              icon: Icons.tune,
+              title: L10n.t('opAdjustPosition'),
+              onTap: () => select(onAdjust!),
+            ),
           AppSheetAction(
             icon: Icons.delete_outline,
             title: StockConfig.opDeleteStock,

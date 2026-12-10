@@ -209,7 +209,7 @@ const Map<String, String> stringsVi = {
   "assetComingSoonDesc": "Sắp có",
   "stockTotalValue": "Giá trị thị trường",
   "stockRecord": "Lịch sử giao dịch",
-  "stockMore": "Thêm",
+  "stockMore": "Thao tác",
   "stockSharesSuffix": "cổ phần",
   "stockDetailTradingActivity": "Hoạt động giao dịch",
   "stockDetailTotalCost": "Vốn đầu tư ròng",
@@ -275,7 +275,7 @@ const Map<String, String> stringsVi = {
   "searchInvalidPrice": "Nhập giá mua hợp lệ",
   "searchInvalidShares": "Nhập số lượng cổ phần hợp lệ",
   "searchQuoteUnavailable": "Không có sẵn",
-  "recordsOpTab": "Giao dịch",
+  "recordsOpTab": "Lịch sử giao dịch",
   "recordsDivTab": "Cổ tức",
   "recordsEmptyOp": "Chưa có giao dịch nào",
   "recordsEmptyOpHint": "Thêm giao dịch mua hoặc bán đầu tiên của bạn",
@@ -295,7 +295,7 @@ const Map<String, String> stringsVi = {
   "recordsDeleteOpConfirm": "Xóa bản ghi hoạt động này?",
   "recordsDeleteDivConfirm": "Xóa bản ghi cổ tức này?",
   "recordsDeleteHint":
-      "Vuốt sang trái để xóa. Bản ghi đã xóa không thể phục hồi được và dữ liệu vị trí sẽ được tính toán lại",
+      "Bản ghi giao dịch và điều chỉnh vị thế chỉ để xem, không thể sửa hoặc xóa. Hãy điều chỉnh vị thế lần nữa để sửa sai.",
   "recordsDivDeleteHint":
       "Vuốt sang trái để xóa. Không thể khôi phục các bản ghi đã xóa và dữ liệu tài sản sẽ được tính toán lại",
   "recordsFormulaLabel": "Công thức",
@@ -768,4 +768,20 @@ const Map<String, String> stringsVi = {
   "activityNote": "Ghi chú",
   "activitySaveNote": "Lưu ghi chú",
   "entrySellNet": "Tiền bán ròng",
+  "opAdjustPosition": "Điều chỉnh vị thế",
+  "positionFinalShares": "Số cổ phiếu cuối cùng",
+  "positionSharesHint": "Nhập số cổ phiếu cuối cùng",
+  "positionTotalCost": "Tổng chi phí vị thế",
+  "positionCostHint": "Nhập tổng chi phí",
+  "positionCostHelper": "Gồm phí, theo chi phí vị thế tại công ty chứng khoán",
+  "positionAverageCost": "Chi phí trung bình",
+  "positionAdjustmentHint":
+      "Điều chỉnh được ghi riêng. Giao dịch gốc được giữ lại.",
+  "positionInvalidInput":
+      "Số cổ phiếu phải lớn hơn 0 và chi phí phải là số hợp lệ.",
+  "positionAdjustmentStale": "Vị thế đã thay đổi. Hãy mở lại biểu mẫu.",
+  "positionAdjustmentDeleteConfirm":
+      "Xóa điều chỉnh này sẽ tính lại vị thế từ các bản ghi còn lại. Xóa?",
+  "positionPerformanceHint":
+      "Lãi/lỗ vị thế được tính theo chi phí đã điều chỉnh. Biểu đồ lợi nhuận và lãi/lỗ hôm nay không tính chênh lệch kế toán do điều chỉnh vị thế.",
 };

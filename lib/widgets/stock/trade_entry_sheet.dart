@@ -1,3 +1,4 @@
+import '../common/form_change_tracker.dart';
 import 'dart:async';
 import '../common/currency_selector.dart';
 import 'stock_entry_header.dart';
@@ -56,6 +57,15 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   late String _currency, _referenceCurrency;
   late double _referencePrice;
   int _priceRevision = 0, _referenceRequest = 0;
+  late final FormChangeTracker _changes;
+  List<Object?> get _draft => [
+    _p,
+    _q,
+    _f,
+    _currency,
+    if (_dividend) ...[DateUtils.dateOnly(_date), _tax],
+  ];
+  bool get _canSave => _changes.hasChanges(_draft) && _error == null;
   late DateTime _date;
   double _tax = .1;
   String _feeType = SettingsService.feeTypeFixed;
@@ -111,6 +121,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     _price.addListener(_priceChanged);
     _shares.addListener(_changed);
     _fee.addListener(_feeChanged);
+    _changes = FormChangeTracker(_draft);
     if (!_dividend) _loadFee();
   }
 
@@ -225,7 +236,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   }
 
   Future<void> _submit() async {
-    if (_saving) return;
+    if (_saving || !_canSave) return;
     setState(() => _submitted = true);
     if (_error != null) return;
     setState(() {
@@ -641,7 +652,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                   key: const ValueKey('trade-submit'),
                   button: true,
                   child: confirmButton(
-                    onTap: _saving ? null : _submit,
+                    onTap: _saving || !_canSave ? null : _submit,
                     loading: _saving && !_confirming,
                     autoLoading: false,
                     bgColor: AppColors.primaryButton,

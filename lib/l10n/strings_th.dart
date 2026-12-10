@@ -206,7 +206,7 @@ const Map<String, String> stringsTh = {
   "assetComingSoonDesc": "เร็วๆ นี้",
   "stockTotalValue": "มูลค่าตลาด",
   "stockRecord": "ประวัติการทำธุรกรรม",
-  "stockMore": "เพิ่มเติม",
+  "stockMore": "การดำเนินการ",
   "stockSharesSuffix": "หุ้น",
   "stockDetailTradingActivity": "กิจกรรมการซื้อขาย",
   "stockDetailTotalCost": "เงินลงทุนสุทธิ",
@@ -272,7 +272,7 @@ const Map<String, String> stringsTh = {
   "searchInvalidPrice": "ป้อนราคาซื้อที่ถูกต้อง",
   "searchInvalidShares": "ป้อนจำนวนหุ้นที่ถูกต้อง",
   "searchQuoteUnavailable": "ไม่พร้อมใช้งาน",
-  "recordsOpTab": "การค้าขาย",
+  "recordsOpTab": "ประวัติการซื้อขาย",
   "recordsDivTab": "เงินปันผล",
   "recordsEmptyOp": "ยังไม่มีการซื้อขาย",
   "recordsEmptyOpHint": "เพิ่มการซื้อขายครั้งแรกหรือการขายของคุณ",
@@ -292,7 +292,7 @@ const Map<String, String> stringsTh = {
   "recordsDeleteOpConfirm": "ลบบันทึกการดำเนินการนี้หรือไม่",
   "recordsDeleteDivConfirm": "ลบบันทึกการจ่ายเงินปันผลนี้ใช่ไหม",
   "recordsDeleteHint":
-      "ปัดไปทางซ้ายเพื่อลบ บันทึกที่ถูกลบไม่สามารถกู้คืนได้และข้อมูลตำแหน่งจะถูกคำนวณใหม่",
+      "บันทึกการซื้อขายและการปรับสถานะดูได้อย่างเดียว ไม่สามารถแก้ไขหรือลบได้ หากมีข้อผิดพลาดให้ปรับสถานะอีกครั้ง",
   "recordsDivDeleteHint":
       "ปัดไปทางซ้ายเพื่อลบ บันทึกที่ถูกลบไม่สามารถกู้คืนได้และข้อมูลสินทรัพย์จะถูกคำนวณใหม่",
   "recordsFormulaLabel": "สูตร",
@@ -759,4 +759,20 @@ const Map<String, String> stringsTh = {
   "activityNote": "หมายเหตุ",
   "activitySaveNote": "บันทึกหมายเหตุ",
   "entrySellNet": "เงินสุทธิจากการขาย",
+  "opAdjustPosition": "ปรับแก้สถานะ",
+  "positionFinalShares": "จำนวนหุ้นสุดท้าย",
+  "positionSharesHint": "กรอกจำนวนหุ้นสุดท้าย",
+  "positionTotalCost": "ต้นทุนรวมของสถานะ",
+  "positionCostHint": "กรอกต้นทุนรวม",
+  "positionCostHelper": "รวมค่าธรรมเนียม โดยใช้ต้นทุนสถานะจากโบรกเกอร์",
+  "positionAverageCost": "ต้นทุนเฉลี่ย",
+  "positionAdjustmentHint":
+      "บันทึกการปรับแก้แยกต่างหากและเก็บรายการซื้อขายเดิมไว้",
+  "positionInvalidInput":
+      "จำนวนหุ้นต้องมากกว่า 0 และต้นทุนต้องเป็นตัวเลขที่ถูกต้อง",
+  "positionAdjustmentStale": "สถานะเปลี่ยนแปลงแล้ว กรุณาเปิดแบบฟอร์มใหม่",
+  "positionAdjustmentDeleteConfirm":
+      "การลบการปรับแก้นี้จะคำนวณสถานะใหม่จากรายการที่เหลือ ต้องการลบหรือไม่?",
+  "positionPerformanceHint":
+      "กำไรขาดทุนของสถานะคำนวณจากต้นทุนที่ปรับแก้แล้ว กราฟผลตอบแทนและกำไรขาดทุนวันนี้ไม่รวมผลต่างทางบัญชีจากการปรับแก้สถานะ",
 };

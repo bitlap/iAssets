@@ -208,7 +208,7 @@ const Map<String, String> stringsNb = {
   "assetComingSoonDesc": "Kommer snart",
   "stockTotalValue": "Markedsverdi",
   "stockRecord": "Transaksjonshistorikk",
-  "stockMore": "Mer",
+  "stockMore": "Handlinger",
   "stockSharesSuffix": "aksjer",
   "stockDetailTradingActivity": "Handelsaktivitet",
   "stockDetailTotalCost": "Netto investert kapital",
@@ -274,7 +274,7 @@ const Map<String, String> stringsNb = {
   "searchInvalidPrice": "Angi en gyldig kjøpspris",
   "searchInvalidShares": "Angi et gyldig antall aksjer",
   "searchQuoteUnavailable": "Utilgjengelig",
-  "recordsOpTab": "Handler",
+  "recordsOpTab": "Handelshistorikk",
   "recordsDivTab": "Utbytte",
   "recordsEmptyOp": "Ingen handler ennå",
   "recordsEmptyOpHint": "Legg til ditt første kjøp eller salg",
@@ -295,7 +295,7 @@ const Map<String, String> stringsNb = {
   "recordsDeleteOpConfirm": "Vil du slette denne operasjonsposten?",
   "recordsDeleteDivConfirm": "Vil du slette denne utbytteposten?",
   "recordsDeleteHint":
-      "Sveip til venstre for å slette. Slettede poster kan ikke gjenopprettes og posisjonsdata vil bli beregnet på nytt",
+      "Handels- og posisjonsjusteringer kan bare vises, ikke redigeres eller slettes. Rett feil med en ny posisjonsjustering.",
   "recordsDivDeleteHint":
       "Sveip til venstre for å slette. Slettede poster kan ikke gjenopprettes og aktivadata vil bli beregnet på nytt",
   "recordsFormulaLabel": "Formel",
@@ -775,4 +775,20 @@ const Map<String, String> stringsNb = {
   "activityNote": "Notat",
   "activitySaveNote": "Lagre notat",
   "entrySellNet": "Netto salgsinntekt",
+  "opAdjustPosition": "Korriger posisjon",
+  "positionFinalShares": "Endelig antall aksjer",
+  "positionSharesHint": "Skriv inn endelig antall aksjer",
+  "positionTotalCost": "Samlet posisjonskostnad",
+  "positionCostHint": "Skriv inn samlet kostnad",
+  "positionCostHelper": "Inkludert gebyrer, etter meglerens posisjonskostnad",
+  "positionAverageCost": "Gjennomsnittskostnad",
+  "positionAdjustmentHint":
+      "Korrigeringer registreres separat. Opprinnelige handler beholdes.",
+  "positionInvalidInput":
+      "Antallet må være over 0, og kostnaden må være et gyldig tall.",
+  "positionAdjustmentStale": "Posisjonen er endret. Åpne skjemaet på nytt.",
+  "positionAdjustmentDeleteConfirm":
+      "Sletting av korrigeringen beregner posisjonen på nytt fra de øvrige postene. Slette?",
+  "positionPerformanceHint":
+      "Posisjonsresultatet bruker den korrigerte kostnaden. Avkastningsgrafer og dagens resultat utelater regnskapsendringer fra posisjonskorrigeringer.",
 };

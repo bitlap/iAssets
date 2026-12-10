@@ -207,7 +207,7 @@ const Map<String, String> stringsZh = {
   // 股票卡片
   'stockTotalValue': '总市值',
   'stockRecord': '记录',
-  'stockMore': '更多',
+  'stockMore': '操作',
   'stockSharesSuffix': '股',
   'stockDetailTradingActivity': '交易统计',
   'stockDetailTotalCost': '净投入',
@@ -282,7 +282,7 @@ const Map<String, String> stringsZh = {
   'searchQuoteUnavailable': '暂无法获取',
 
   // 记录对话框
-  'recordsOpTab': '操作',
+  "recordsOpTab": "操作记录",
   'recordsDivTab': '派息',
   'recordsEmptyOp': '暂无操作记录',
   'recordsEmptyOpHint': '添加第一笔买入或卖出交易',
@@ -301,7 +301,7 @@ const Map<String, String> stringsZh = {
   'recordsOpTotalCost': '总成本',
   'recordsDeleteOpConfirm': '确定删除此条操作记录？',
   'recordsDeleteDivConfirm': '确定删除此条派息记录？',
-  'recordsDeleteHint': '左滑可删除，删除后不可恢复，持仓数据将自动重算，请谨慎操作',
+  "recordsDeleteHint": "开仓、平仓和校正记录仅供查看，不可编辑或删除。持仓有误时请再次校正。",
   'recordsDivDeleteHint': '左滑可删除，删除后不可恢复，资产数据将自动重算，请谨慎操作',
   'recordsFormulaLabel': '计算公式',
   'recordsOpLabel': '市值',
@@ -726,4 +726,16 @@ const Map<String, String> stringsZh = {
   "activityNote": "备注",
   "activitySaveNote": "保存备注",
   "entrySellNet": "卖出净额",
+  "opAdjustPosition": "校正持仓",
+  "positionFinalShares": "校正后股数",
+  "positionSharesHint": "填写最终持仓股数",
+  "positionTotalCost": "持仓总成本",
+  "positionCostHint": "填写持仓总成本",
+  "positionCostHelper": "含手续费，以券商持仓成本为准",
+  "positionAverageCost": "平均成本",
+  "positionAdjustmentHint": "校正将单独记录，历史成交记录保留。",
+  "positionInvalidInput": "股数须大于 0，成本须为有效数字。",
+  "positionAdjustmentStale": "持仓已变化，请重新打开后校正。",
+  "positionAdjustmentDeleteConfirm": "删除校正记录后，将按其余记录重新计算持仓。确定删除？",
+  "positionPerformanceHint": "持仓盈亏按校正后的成本计算。收益曲线与今日盈亏不计入持仓校正产生的账面差额。",
 };

@@ -10,6 +10,8 @@ import 'package:assets/config/stock_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
+import 'package:assets/widgets/common/summary_metric.dart';
+import 'package:assets/widgets/common/exchange_rate_notice.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -47,6 +49,35 @@ void main() {
       );
 
       await tester.pumpWidget(page(stock()));
+      final metrics = find.byType(SummaryMetric);
+      expect(metrics, findsNWidgets(2));
+      final total = tester.getRect(find.text(r'$100.00'));
+      expect(tester.getRect(metrics.first).top - total.bottom, closeTo(8, .01));
+      for (final metric in metrics.evaluate()) {
+        final widget = metric.widget as SummaryMetric;
+        final labelRow = find
+            .descendant(of: find.byWidget(widget), matching: find.byType(Row))
+            .first;
+        expect(
+          tester.getRect(find.byWidget(widget.value)).top -
+              tester.getRect(labelRow).bottom,
+          closeTo(4, .01),
+        );
+        expect(
+          tester.getSize(find.byWidget(widget)).height,
+          greaterThanOrEqualTo(44),
+        );
+      }
+      final notice = find.byType(ExchangeRateNotice);
+      final noticeContent = find
+          .descendant(of: notice, matching: find.byType(Column))
+          .first;
+      final footer = tester.getRect(notice);
+      final content = tester.getRect(noticeContent);
+      // 顶部 margin 不属于分隔线以内的页脚，边框与卡片各半点。
+      expect(content.top - footer.top - 8, closeTo(8.5, .01));
+      expect(footer.bottom - content.bottom, closeTo(8, .01));
+      expect(content.center.dx, closeTo(footer.center.dx, .01));
       final stockGradient =
           tester
                   .widget<SummaryCardFrame>(find.byType(SummaryCardFrame))
@@ -314,45 +345,49 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
-    testWidgets('stock summary stays readable on iPad / $brightness', (
-      tester,
-    ) async {
+    testWidgets('股票汇总在窄屏、平板与大字体下保持可读：$brightness', (tester) async {
       tester.view.physicalSize = const Size(1024, 1366);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       L10n.applyLanguage(L10n.langEn);
       AppColors.applyBrightness(brightness);
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.data(brightness),
-          home: Scaffold(
-            body: MediaQuery(
-              data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
-              child: SingleChildScrollView(
-                child: StockHeaderCard(
-                  selectedCurrency: 'USD',
-                  totalAssets: 1000,
-                  totalMarketValue: 1000,
-                  totalCost: 700,
-                  totalProfit: 300,
-                  totalRealizedPL: 100,
-                  totalProfitPercent: 30,
-                  todayProfit: -12,
-                  todayProfitPercent: -1.2,
-                  totalAfterTaxDividends: 20,
-                  totalSellAmount: 300,
-                  onCurrencyChanged: (_) {},
+      for (final sample in [
+        for (final width in [320.0, 1024.0])
+          for (final scale in [1.0, 2.0, 3.0]) (width, scale),
+      ]) {
+        tester.view.physicalSize = Size(sample.$1, 1800);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: Scaffold(
+              body: MediaQuery(
+                data: MediaQueryData(textScaler: TextScaler.linear(sample.$2)),
+                child: SingleChildScrollView(
+                  child: StockHeaderCard(
+                    selectedCurrency: 'USD',
+                    totalAssets: 1000,
+                    totalMarketValue: 1000,
+                    totalCost: 700,
+                    totalProfit: 300,
+                    totalRealizedPL: 100,
+                    totalProfitPercent: 30,
+                    todayProfit: -12,
+                    todayProfitPercent: -1.2,
+                    totalAfterTaxDividends: 20,
+                    totalSellAmount: 300,
+                    onCurrencyChanged: (_) {},
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      );
-      expect(find.text(StockConfig.assetTotalAssets), findsOneWidget);
-      expect(find.text(StockConfig.assetTotalProfit), findsOneWidget);
-      expect(find.text(StockConfig.assetTodayProfit), findsOneWidget);
-      expect(tester.takeException(), isNull);
+        );
+        expect(find.text(StockConfig.assetTotalAssets), findsOneWidget);
+        expect(find.text(StockConfig.assetTotalProfit), findsOneWidget);
+        expect(find.text(StockConfig.assetTodayProfit), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
     });
   }
 }

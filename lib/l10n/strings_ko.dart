@@ -199,7 +199,7 @@ const Map<String, String> stringsKo = {
   "assetComingSoonDesc": "곧 출시 예정",
   "stockTotalValue": "시장 가치",
   "stockRecord": "거래 내역",
-  "stockMore": "더보기",
+  "stockMore": "작업",
   "stockSharesSuffix": "주",
   "stockDetailTradingActivity": "거래 활동",
   "stockDetailTotalCost": "순투자금",
@@ -265,7 +265,7 @@ const Map<String, String> stringsKo = {
   "searchInvalidPrice": "유효한 구매 가격을 입력하세요.",
   "searchInvalidShares": "유효한 주식 수를 입력하세요.",
   "searchQuoteUnavailable": "이용 불가",
-  "recordsOpTab": "거래",
+  "recordsOpTab": "거래 내역",
   "recordsDivTab": "배당금",
   "recordsEmptyOp": "아직 거래가 없습니다",
   "recordsEmptyOpHint": "첫 번째 구매 또는 판매 거래를 추가하세요",
@@ -285,7 +285,7 @@ const Map<String, String> stringsKo = {
   "recordsDeleteOpConfirm": "이 작업 기록을 삭제하시겠습니까?",
   "recordsDeleteDivConfirm": "이 배당 기록을 삭제하시겠습니까?",
   "recordsDeleteHint":
-      "삭제하려면 왼쪽으로 스와이프하세요. 삭제된 기록은 복구할 수 없으며 위치 데이터가 다시 계산됩니다.",
+      "거래 및 보유 내역 보정 기록은 조회만 가능하며 편집하거나 삭제할 수 없습니다. 오류가 있으면 보유 내역을 다시 보정하세요.",
   "recordsDivDeleteHint":
       "삭제하려면 왼쪽으로 스와이프하세요. 삭제된 기록은 복구할 수 없으며 자산 데이터가 다시 계산됩니다.",
   "recordsFormulaLabel": "공식",
@@ -711,4 +711,18 @@ const Map<String, String> stringsKo = {
   "activityNote": "메모",
   "activitySaveNote": "메모 저장",
   "entrySellNet": "순매도 대금",
+  "opAdjustPosition": "보유 내역 조정",
+  "positionFinalShares": "조정 후 주식 수",
+  "positionSharesHint": "최종 보유 주식 수 입력",
+  "positionTotalCost": "총 보유 비용",
+  "positionCostHint": "총 보유 비용 입력",
+  "positionCostHelper": "수수료를 포함한 증권사의 보유 비용 기준",
+  "positionAverageCost": "평균 비용",
+  "positionAdjustmentHint": "조정은 별도로 기록되며 기존 거래 기록은 유지됩니다.",
+  "positionInvalidInput": "주식 수는 0보다 커야 하며 비용은 유효한 숫자여야 합니다.",
+  "positionAdjustmentStale": "보유 내역이 변경되었습니다. 양식을 다시 열어 주세요.",
+  "positionAdjustmentDeleteConfirm":
+      "이 조정을 삭제하면 나머지 기록으로 보유 내역을 다시 계산합니다. 삭제할까요?",
+  "positionPerformanceHint":
+      "보유 손익은 조정된 비용으로 계산합니다. 수익 차트와 오늘 손익에는 보유 조정으로 인한 장부상 차액이 포함되지 않습니다.",
 };

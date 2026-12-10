@@ -1,5 +1,5 @@
-• Bitte Namen und Kategorien ändern sowie Währungsanzeige und Wiederherstellung aus Sicherungen testen.
-• Menübreiten und Datumsauswahl in beiden Designs auf kleinen und großen Bildschirmen, mit großer Schrift und auf dem iPad prüfen. Leere Ansichten für Aktien, Dividenden, Kryptowährungen, Anlagen und Vorgänge sind im verfügbaren Bereich horizontal und vertikal zentriert; die untere Navigation und große Schrift werden berücksichtigt.
+• Daten mit Korrekturen erfordern eine unterstützende Version; ein Downgrade kann Korrekturergebnisse verlieren. Bitte heutigen Gewinn/Verlust, Renditediagramme und Backup-Wiederherstellung vor und nach einer Korrektur testen.
+• Bitte deaktiviertes Speichern bei unveränderten, zurückgesetzten oder ungültigen Eingaben prüfen; Trades/Korrekturen nur lesbar, Dividenden bearbeitbar/löschbar. Verlauf/Aktionen-Menüs in beiden Designs, auf kleinen/großen Displays und mit großer Schrift testen.
 
 Die Historie beginnt mit diesem Update; frühere Vorgänge werden nicht rekonstruiert. Verkaufserlöse separat als Barvermögen erfassen. Muttersprachliche Prüfung, echte geräteübergreifende iCloud-Synchronisierung und Abläufe auf realen Geräten sind nicht verifiziert. Die TestFlight-Sandbox kann die Berechtigung bestehender Nutzer in Produktion nicht prüfen.
 

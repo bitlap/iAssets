@@ -1,5 +1,5 @@
-• Testați redenumirea activelor, schimbarea categoriilor, afișarea monedelor și restaurarea copiilor de siguranță.
-• Verificați meniurile și selectarea datei în ambele teme pe ecrane mici și mari, cu text mare și pe iPad. Stările goale pentru acțiuni, dividende, criptomonede, active și istoric sunt centrate orizontal și vertical în zona disponibilă, ținând cont de navigarea de jos și de textul mare.
+• Folosiți o versiune compatibilă pentru datele cu corecții; revenirea la o versiune veche poate pierde rezultatele. Testați profitul/pierderea de azi, graficele de randament și restaurarea copiei înainte și după corecție.
+• Verificați salvarea dezactivată pentru valori neschimbate, restabilite sau nevalide; tranzacții/corecții doar pentru citire, dividende editabile/ștergibile. Testați meniurile Înregistrări/Acțiuni în ambele teme, ecrane mici/mari și text mare.
 
 Istoricul începe cu această actualizare, fără reconstituirea trecutului. Înregistrează vânzările separat ca numerar. Revizia de către vorbitori nativi, sincronizarea iCloud reală între dispozitive și fluxurile pe dispozitive fizice nu sunt verificate. Mediul de test TestFlight nu verifică eligibilitatea utilizatorilor vechi în producție.
 

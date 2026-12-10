@@ -1,5 +1,5 @@
-• Sprawdź zmiany nazw aktywów i kategorii, waluty oraz przywracanie kopii zapasowych.
-• Sprawdź szerokość menu i wybór daty w obu motywach na małych i dużych ekranach, z dużym tekstem oraz na iPadzie. Puste widoki akcji, dywidend, kryptowalut, aktywów i historii są wyśrodkowane poziomo i pionowo w dostępnym obszarze, z miejscem na dolną nawigację i duży tekst.
+• Dane z korektami otwieraj w obsługującej je wersji; powrót do starszej wersji może utracić wyniki korekt. Sprawdź dzisiejszy zysk/stratę, wykresy zwrotu i przywracanie kopii przed korektą i po niej.
+• Sprawdź nieaktywny zapis przy braku zmian, przywróceniu wartości i nieprawidłowych danych; transakcje/korekty tylko do odczytu, dywidendy edytowalne/usuwalne. Przetestuj menu Historii/Działań w obu motywach, na małych/dużych ekranach i z dużym tekstem.
 
 Historia zaczyna się od tej aktualizacji, bez odtwarzania przeszłości. Sprzedaż zapisuj osobno jako gotówkę. Nie zweryfikowano korekty przez rodzimych użytkowników języka, rzeczywistej synchronizacji iCloud między urządzeniami ani obsługi na urządzeniach fizycznych. Piaskownica TestFlight nie weryfikuje uprawnień dawnych użytkowników w środowisku produkcyjnym.
 

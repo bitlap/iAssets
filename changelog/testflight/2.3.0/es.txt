@@ -1,5 +1,5 @@
-• Prueba los cambios de nombre y categoría, las divisas y la restauración de copias de seguridad.
-• Comprueba los menús y la selección de fecha en ambos temas, en pantallas pequeñas y grandes, con texto grande y en iPad. Los estados vacíos de acciones, dividendos, criptomonedas, activos e historial se centran horizontal y verticalmente en el espacio disponible, respetando la navegación inferior y el texto grande.
+• Usa una versión compatible para los datos con ajustes; volver a una versión anterior puede perder los resultados. Prueba las ganancias/pérdidas de hoy, los gráficos y la restauración de copias antes y después de ajustar.
+• Comprueba Guardar desactivado sin cambios, al restablecer valores o con datos inválidos; operaciones y ajustes de solo lectura, dividendos editables y eliminables. Prueba los menús Registros/Acciones en ambos temas, pantallas pequeñas/grandes y texto grande.
 
 El historial comienza con esta actualización, sin reconstruir el pasado. Registra las ventas por separado como efectivo. No se han verificado la revisión nativa, la sincronización iCloud real entre dispositivos ni los flujos en dispositivos físicos. El entorno de pruebas de TestFlight no verifica la elegibilidad de usuarios antiguos en producción.
 

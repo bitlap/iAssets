@@ -205,7 +205,7 @@ const Map<String, String> stringsHe = {
   "assetComingSoonDesc": "בקרוב",
   "stockTotalValue": "ערך שוק",
   "stockRecord": "היסטוריית עסקאות",
-  "stockMore": "עוד",
+  "stockMore": "פעולות",
   "stockSharesSuffix": "מניות",
   "stockDetailTradingActivity": "פעילות מסחר",
   "stockDetailTotalCost": "הון מושקע נטו",
@@ -271,7 +271,7 @@ const Map<String, String> stringsHe = {
   "searchInvalidPrice": "הזן מחיר קנייה תקף",
   "searchInvalidShares": "הזן מספר חוקי של מניות",
   "searchQuoteUnavailable": "לא זמין",
-  "recordsOpTab": "עסקאות",
+  "recordsOpTab": "היסטוריית עסקאות",
   "recordsDivTab": "דיבידנדים",
   "recordsEmptyOp": "עדיין אין עסקאות",
   "recordsEmptyOpHint": "הוסף את עסקת הקנייה או המכירה הראשונה שלך",
@@ -291,7 +291,7 @@ const Map<String, String> stringsHe = {
   "recordsDeleteOpConfirm": "למחוק את רשומת הפעולה הזו?",
   "recordsDeleteDivConfirm": "למחוק את רשומת הדיבידנד הזו?",
   "recordsDeleteHint":
-      "החלק שמאלה כדי למחוק. לא ניתן לשחזר רשומות שנמחקו ונתוני המיקום יחושבו מחדש",
+      "רישומי מסחר והתאמות פוזיציה הם לקריאה בלבד ואי אפשר לערוך או למחוק אותם. לתיקון טעות יש לבצע התאמת פוזיציה חדשה.",
   "recordsDivDeleteHint":
       "החלק שמאלה כדי למחוק. לא ניתן לשחזר רשומות שנמחקו ונתוני הנכסים יחושבו מחדש",
   "recordsFormulaLabel": "נוסחה",
@@ -745,4 +745,19 @@ const Map<String, String> stringsHe = {
   "activityNote": "הערה",
   "activitySaveNote": "שמירת הערה",
   "entrySellNet": "תמורת מכירה נטו",
+  "opAdjustPosition": "תיקון פוזיציה",
+  "positionFinalShares": "מספר מניות סופי",
+  "positionSharesHint": "הזנת מספר המניות הסופי",
+  "positionTotalCost": "עלות כוללת של הפוזיציה",
+  "positionCostHint": "הזנת העלות הכוללת",
+  "positionCostHelper": "כולל עמלות, לפי עלות הפוזיציה אצל הברוקר",
+  "positionAverageCost": "עלות ממוצעת",
+  "positionAdjustmentHint": "התיקונים נרשמים בנפרד. העסקאות המקוריות נשמרות.",
+  "positionInvalidInput":
+      "מספר המניות חייב להיות גדול מ־0 והעלות חייבת להיות מספר תקין.",
+  "positionAdjustmentStale": "הפוזיציה השתנתה. יש לפתוח שוב את הטופס.",
+  "positionAdjustmentDeleteConfirm":
+      "מחיקת התיקון תחשב מחדש את הפוזיציה לפי יתר הרשומות. למחוק?",
+  "positionPerformanceHint":
+      "הרווח וההפסד של הפוזיציה מחושבים לפי העלות המתוקנת. גרפי התשואה והרווח וההפסד היומי אינם כוללים שינויים חשבונאיים מתיקוני פוזיציה.",
 };

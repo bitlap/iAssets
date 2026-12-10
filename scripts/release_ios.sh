@@ -20,7 +20,7 @@ Optional environment variables:
   APPLE_TEAM_ID      Signing team; defaults to ios/Config.xcconfig
   BUILD_NAME         App version; defaults to pubspec.yaml
   BUILD_NUMBER       Build number; defaults to pubspec.yaml suffix or 1
-  RELEASE_OUTPUT_DIR Output directory; defaults to build/ios/releases/<timestamp>
+  RELEASE_OUTPUT_DIR Output directory; defaults to output/ios-releases/<timestamp>
   IOS_APP_PROFILE_NAME    App Store profile name for org.bitlap.assets
   IOS_WIDGET_PROFILE_NAME App Store profile name for the widget extension
 
@@ -117,7 +117,7 @@ if [[ -n "${IOS_APP_PROFILE_NAME:-}" || -n "${IOS_WIDGET_PROFILE_NAME:-}" ]]; th
   [[ -n "${IOS_APP_PROFILE_NAME:-}" && -n "${IOS_WIDGET_PROFILE_NAME:-}" ]] || fail 'Set both IOS_APP_PROFILE_NAME and IOS_WIDGET_PROFILE_NAME.'
 fi
 
-output_dir="${RELEASE_OUTPUT_DIR:-$project_dir/build/ios/releases/$(date +%Y%m%d-%H%M%S)-$$}"
+output_dir="${RELEASE_OUTPUT_DIR:-$project_dir/output/ios-releases/$(date +%Y%m%d-%H%M%S)-$$}"
 [[ "$output_dir" = /* ]] || output_dir="$project_dir/$output_dir"
 # 不得覆盖已有归档、IPA 文件或上传日志。
 mkdir -p "$(dirname "$output_dir")"

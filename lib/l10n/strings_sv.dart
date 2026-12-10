@@ -208,7 +208,7 @@ const Map<String, String> stringsSv = {
   "assetComingSoonDesc": "Kommer snart",
   "stockTotalValue": "Marknadsvärde",
   "stockRecord": "Transaktionshistorik",
-  "stockMore": "Mer",
+  "stockMore": "Åtgärder",
   "stockSharesSuffix": "aktier",
   "stockDetailTradingActivity": "Handelsaktivitet",
   "stockDetailTotalCost": "Nettoinvesterat kapital",
@@ -274,7 +274,7 @@ const Map<String, String> stringsSv = {
   "searchInvalidPrice": "Ange ett giltigt köppris",
   "searchInvalidShares": "Ange ett giltigt antal aktier",
   "searchQuoteUnavailable": "Ej tillgänglig",
-  "recordsOpTab": "Handlar",
+  "recordsOpTab": "Handelshistorik",
   "recordsDivTab": "Utdelningar",
   "recordsEmptyOp": "Inga byten ännu",
   "recordsEmptyOpHint": "Lägg till din första köp- eller säljhandel",
@@ -295,7 +295,7 @@ const Map<String, String> stringsSv = {
   "recordsDeleteOpConfirm": "Ta bort denna operationspost?",
   "recordsDeleteDivConfirm": "Ta bort denna utdelningspost?",
   "recordsDeleteHint":
-      "Svep åt vänster för att radera. Raderade poster kan inte återställas och positionsdata kommer att beräknas om",
+      "Handels- och positionsjusteringar kan bara visas, inte redigeras eller raderas. Rätta fel med en ny positionsjustering.",
   "recordsDivDeleteHint":
       "Svep åt vänster för att radera. Raderade poster kan inte återställas och tillgångsdata kommer att beräknas om",
   "recordsFormulaLabel": "Formel",
@@ -775,4 +775,20 @@ const Map<String, String> stringsSv = {
   "activityNote": "Anteckning",
   "activitySaveNote": "Spara anteckning",
   "entrySellNet": "Nettoförsäljningslikvid",
+  "opAdjustPosition": "Korrigera position",
+  "positionFinalShares": "Slutligt antal aktier",
+  "positionSharesHint": "Ange slutligt antal aktier",
+  "positionTotalCost": "Total positionskostnad",
+  "positionCostHint": "Ange total kostnad",
+  "positionCostHelper": "Inklusive avgifter, enligt mäklarens positionskostnad",
+  "positionAverageCost": "Genomsnittskostnad",
+  "positionAdjustmentHint":
+      "Korrigeringar registreras separat. Ursprungliga affärer behålls.",
+  "positionInvalidInput":
+      "Antalet måste överstiga 0 och kostnaden vara ett giltigt tal.",
+  "positionAdjustmentStale": "Positionen har ändrats. Öppna formuläret igen.",
+  "positionAdjustmentDeleteConfirm":
+      "Om korrigeringen tas bort räknas positionen om från återstående poster. Ta bort?",
+  "positionPerformanceHint":
+      "Positionens resultat använder den korrigerade kostnaden. Avkastningsgrafer och dagens resultat utesluter bokföringsändringar från positionskorrigeringar.",
 };

@@ -207,7 +207,7 @@ const Map<String, String> stringsCs = {
   "assetComingSoonDesc": "Již brzy",
   "stockTotalValue": "Tržní hodnota",
   "stockRecord": "Historie transakcí",
-  "stockMore": "více",
+  "stockMore": "Akce",
   "stockSharesSuffix": "akcií",
   "stockDetailTradingActivity": "Obchodní činnost",
   "stockDetailTotalCost": "Čistý investovaný kapitál",
@@ -273,7 +273,7 @@ const Map<String, String> stringsCs = {
   "searchInvalidPrice": "Zadejte platnou kupní cenu",
   "searchInvalidShares": "Zadejte platný počet akcií",
   "searchQuoteUnavailable": "Není k dispozici",
-  "recordsOpTab": "Obchody",
+  "recordsOpTab": "Záznamy obchodů",
   "recordsDivTab": "Dividendy",
   "recordsEmptyOp": "Zatím žádné obchody",
   "recordsEmptyOpHint": "Přidejte svůj první nákup nebo prodej obchodu",
@@ -294,7 +294,7 @@ const Map<String, String> stringsCs = {
   "recordsDeleteOpConfirm": "Smazat tento záznam operace?",
   "recordsDeleteDivConfirm": "Smazat tento záznam o dividendě?",
   "recordsDeleteHint":
-      "Přejetím doleva smažete. Smazané záznamy nelze obnovit a údaje o poloze budou přepočítány",
+      "Záznamy obchodů a úprav pozice jsou pouze pro čtení a nelze je upravit ani smazat. Chybu opravte novou úpravou pozice.",
   "recordsDivDeleteHint":
       "Přejetím doleva smažete. Smazané záznamy nelze obnovit a data majetku budou přepočítána",
   "recordsFormulaLabel": "Vzorec",
@@ -771,4 +771,20 @@ const Map<String, String> stringsCs = {
   "activityNote": "Poznámka",
   "activitySaveNote": "Uložit poznámku",
   "entrySellNet": "Čistý výnos z prodeje",
+  "opAdjustPosition": "Opravit pozici",
+  "positionFinalShares": "Konečný počet akcií",
+  "positionSharesHint": "Zadejte konečný počet akcií",
+  "positionTotalCost": "Celkové náklady pozice",
+  "positionCostHint": "Zadejte celkové náklady",
+  "positionCostHelper": "Včetně poplatků, podle nákladů u brokera",
+  "positionAverageCost": "Průměrné náklady",
+  "positionAdjustmentHint":
+      "Opravy se ukládají samostatně. Původní obchody zůstávají zachovány.",
+  "positionInvalidInput":
+      "Počet musí být větší než 0 a náklady musí být platné číslo.",
+  "positionAdjustmentStale": "Pozice se změnila. Otevřete formulář znovu.",
+  "positionAdjustmentDeleteConfirm":
+      "Smazání opravy přepočítá pozici ze zbývajících záznamů. Smazat?",
+  "positionPerformanceHint":
+      "Výsledek pozice používá opravené náklady. Grafy výnosů a dnešní výsledek nezahrnují účetní změny způsobené opravami pozice.",
 };

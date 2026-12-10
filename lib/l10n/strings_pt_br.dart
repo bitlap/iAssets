@@ -213,7 +213,7 @@ const Map<String, String> stringsPtBr = {
   "assetComingSoonDesc": "Em breve",
   "stockTotalValue": "Valor de mercado",
   "stockRecord": "Histórico de transações",
-  "stockMore": "Mais",
+  "stockMore": "Ações",
   "stockSharesSuffix": "ações",
   "stockDetailTradingActivity": "Atividade de negociação",
   "stockDetailTotalCost": "Capital líquido investido",
@@ -279,7 +279,7 @@ const Map<String, String> stringsPtBr = {
   "searchInvalidPrice": "Insira um preço de compra válido",
   "searchInvalidShares": "Informe uma quantidade válida de ações",
   "searchQuoteUnavailable": "Indisponível",
-  "recordsOpTab": "Negociações",
+  "recordsOpTab": "Histórico de operações",
   "recordsDivTab": "Dividendos",
   "recordsEmptyOp": "Ainda não há negociações",
   "recordsEmptyOpHint": "Adicione sua primeira negociação de compra ou venda",
@@ -300,7 +300,7 @@ const Map<String, String> stringsPtBr = {
   "recordsDeleteOpConfirm": "Excluir este registro de operação?",
   "recordsDeleteDivConfirm": "Excluir este registro de dividendos?",
   "recordsDeleteHint":
-      "Deslize para a esquerda para excluir. Os registros excluídos não podem ser recuperados e os dados de posição serão recalculados",
+      "Os registros de operações e ajustes de posição são somente para leitura e não podem ser editados ou excluídos. Corrija erros com um novo ajuste de posição.",
   "recordsDivDeleteHint":
       "Deslize para a esquerda para excluir. Os registros excluídos não podem ser recuperados e os dados dos ativos serão recalculados",
   "recordsFormulaLabel": "Fórmula",
@@ -782,4 +782,20 @@ const Map<String, String> stringsPtBr = {
   "activityNote": "Nota",
   "activitySaveNote": "Salvar nota",
   "entrySellNet": "Valor líquido da venda",
+  "opAdjustPosition": "Ajustar posição",
+  "positionFinalShares": "Quantidade final de ações",
+  "positionSharesHint": "Informe a quantidade final",
+  "positionTotalCost": "Custo total da posição",
+  "positionCostHint": "Informe o custo total",
+  "positionCostHelper": "Inclua taxas e use o custo informado pela corretora",
+  "positionAverageCost": "Custo médio",
+  "positionAdjustmentHint":
+      "Os ajustes são registrados separadamente. As operações originais são mantidas.",
+  "positionInvalidInput":
+      "A quantidade deve ser maior que 0 e o custo deve ser um número válido.",
+  "positionAdjustmentStale": "A posição mudou. Reabra o formulário.",
+  "positionAdjustmentDeleteConfirm":
+      "Excluir este ajuste recalcula a posição com os registros restantes. Excluir?",
+  "positionPerformanceHint":
+      "O resultado da posição usa o custo ajustado. Os gráficos de retorno e o resultado de hoje excluem diferenças contábeis dos ajustes de posição.",
 };

@@ -301,7 +301,9 @@ void main() {
           final start = tester.getRect(find.text('2100-01-15'));
           expect(start.top, greaterThan(rate.bottom));
         }
+        await tester.enterText(find.byType(TextField).first, 'Renamed savings');
         await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
+        await tester.pump();
         await tester.tap(find.text(AssetConfig.categorySave).last);
         await tester.pumpAndSettle();
         expect(result!.autoRenew, isTrue, reason: language);
@@ -335,6 +337,7 @@ void main() {
         await tester.ensureVisible(find.byType(SwitchListTile));
         await tester.tap(find.byType(SwitchListTile));
         await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
+        await tester.pump();
         await tester.tap(find.text(AssetConfig.categorySave).last);
         await settleStorage(tester);
         final card = tester.widget<AssetCardFrame>(find.byType(AssetCardFrame));
@@ -520,6 +523,7 @@ void main() {
       await tester.ensureVisible(find.byType(SwitchListTile));
       await tester.tap(find.byType(SwitchListTile));
       await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
+      await tester.pump();
       await tester.tap(find.text(AssetConfig.categorySave).last);
       await settleStorage(tester);
       expect(find.text(L10n.t('assetSaveFailed')), findsOneWidget);
@@ -537,6 +541,7 @@ void main() {
         isTrue,
       );
       await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
+      await tester.pump();
       await tester.tap(find.text(AssetConfig.categorySave).last);
       await settleStorage(tester);
       expect(

@@ -210,7 +210,7 @@ const Map<String, String> stringsEl = {
   "assetComingSoonDesc": "Προσεχώς",
   "stockTotalValue": "Αγοραία αξία",
   "stockRecord": "Ιστορικό συναλλαγών",
-  "stockMore": "Περισσότερα",
+  "stockMore": "Ενέργειες",
   "stockSharesSuffix": "μετοχές",
   "stockDetailTradingActivity": "Εμπορική Δραστηριότητα",
   "stockDetailTotalCost": "Καθαρό επενδεδυμένο κεφάλαιο",
@@ -277,7 +277,7 @@ const Map<String, String> stringsEl = {
   "searchInvalidPrice": "Εισαγάγετε μια έγκυρη τιμή αγοράς",
   "searchInvalidShares": "Εισαγάγετε έναν έγκυρο αριθμό μετοχών",
   "searchQuoteUnavailable": "Μη διαθέσιμο",
-  "recordsOpTab": "Συναλλαγές",
+  "recordsOpTab": "Ιστορικό συναλλαγών",
   "recordsDivTab": "Μερίσματα",
   "recordsEmptyOp": "Δεν υπάρχουν ακόμη συναλλαγές",
   "recordsEmptyOpHint": "Προσθέστε την πρώτη σας συναλλαγή αγοράς ή πώλησης",
@@ -298,7 +298,7 @@ const Map<String, String> stringsEl = {
   "recordsDeleteOpConfirm": "Διαγραφή αυτής της εγγραφής λειτουργίας;",
   "recordsDeleteDivConfirm": "Διαγραφή αυτής της εγγραφής μερίσματος;",
   "recordsDeleteHint":
-      "Σύρετε προς τα αριστερά για διαγραφή. Δεν είναι δυνατή η ανάκτηση των διαγραμμένων εγγραφών και τα δεδομένα θέσης θα υπολογιστούν εκ νέου",
+      "Οι εγγραφές συναλλαγών και διορθώσεων θέσης είναι μόνο για ανάγνωση και δεν μπορούν να τροποποιηθούν ή να διαγραφούν. Για διόρθωση, κάντε νέα προσαρμογή θέσης.",
   "recordsDivDeleteHint":
       "Σύρετε προς τα αριστερά για διαγραφή. Δεν είναι δυνατή η ανάκτηση των διαγραμμένων εγγραφών και τα δεδομένα περιουσιακών στοιχείων θα υπολογιστούν εκ νέου",
   "recordsFormulaLabel": "Φόρμουλα",
@@ -788,4 +788,20 @@ const Map<String, String> stringsEl = {
   "activityNote": "Σημείωση",
   "activitySaveNote": "Αποθήκευση σημείωσης",
   "entrySellNet": "Καθαρά έσοδα πώλησης",
+  "opAdjustPosition": "Διόρθωση θέσης",
+  "positionFinalShares": "Τελικός αριθμός μετοχών",
+  "positionSharesHint": "Εισαγάγετε τον τελικό αριθμό",
+  "positionTotalCost": "Συνολικό κόστος θέσης",
+  "positionCostHint": "Εισαγάγετε το συνολικό κόστος",
+  "positionCostHelper": "Με προμήθειες, σύμφωνα με το κόστος στον χρηματιστή",
+  "positionAverageCost": "Μέσο κόστος",
+  "positionAdjustmentHint":
+      "Οι διορθώσεις καταγράφονται χωριστά. Οι αρχικές συναλλαγές διατηρούνται.",
+  "positionInvalidInput":
+      "Ο αριθμός πρέπει να υπερβαίνει το 0 και το κόστος να είναι έγκυρος αριθμός.",
+  "positionAdjustmentStale": "Η θέση άλλαξε. Ανοίξτε ξανά τη φόρμα.",
+  "positionAdjustmentDeleteConfirm":
+      "Η διαγραφή θα επανυπολογίσει τη θέση από τις υπόλοιπες εγγραφές. Διαγραφή;",
+  "positionPerformanceHint":
+      "Το αποτέλεσμα της θέσης χρησιμοποιεί το διορθωμένο κόστος. Τα γραφήματα απόδοσης και το σημερινό αποτέλεσμα εξαιρούν λογιστικές αλλαγές από διορθώσεις θέσης.",
 };

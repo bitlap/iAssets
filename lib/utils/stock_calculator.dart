@@ -17,16 +17,38 @@ class StockCalculator {
     int buyCount = 0;
     int sellCount = 0;
 
-    for (final record in records) {
+    double netCost = 0, profitAdjustment = 0;
+    // 新记录通常倒序保存；有绝对校正时按创建时间回放，编辑时间不改变顺序。
+    var ordered = records;
+    if (records.any((r) => r.isAdjustment)) {
+      final indexed = records.indexed.toList()
+        ..sort((a, b) {
+          final date = a.$2.date.compareTo(b.$2.date);
+          return date == 0 ? b.$1.compareTo(a.$1) : date;
+        });
+      ordered = indexed.map((e) => e.$2).toList();
+    }
+    for (final record in ordered) {
+      if (record.adjustment case final correction?) {
+        if (!correction.isValid) {
+          throw const FormatException('Invalid position adjustment');
+        }
+        netCost = correction.cost;
+        currentShares = correction.shares;
+        profitAdjustment += correction.profitChange;
+        continue;
+      }
       if (record.type == StockConfig.opBuyType) {
         currentShares += record.shares;
         totalBuyAmount += record.amount * record.shares + record.fee;
+        netCost += record.amount * record.shares + record.fee;
         buyCount++;
         if (record.amount > maxBuyPrice) maxBuyPrice = record.amount;
         if (record.amount < minBuyPrice) minBuyPrice = record.amount;
       } else if (record.type == StockConfig.opSellType) {
         currentShares -= record.shares;
         totalSellAmount += record.amount * record.shares - record.fee;
+        netCost -= record.amount * record.shares - record.fee;
         sellCount++;
       }
     }
@@ -35,12 +57,12 @@ class StockCalculator {
     if (currentShares < 0) currentShares = 0;
     if (minBuyPrice == double.infinity) minBuyPrice = 0.0;
 
-    // 每股净投入 =（累计买入金额（含费）− 累计卖出净额）÷ 当前持股数。
-    final avgBuyPrice = currentShares > 0
-        ? (totalBuyAmount - totalSellAmount) / currentShares
-        : 0.0;
+    // 每股净投入 = 有效净投入 ÷ 当前持股数；校正替换净投入，之后继续累计真实买卖。
+    final avgBuyPrice = currentShares > 0 ? netCost / currentShares : 0.0;
 
     return RecordStats(
+      netCost: netCost,
+      profitAdjustment: profitAdjustment,
       currentShares: currentShares,
       totalBuyAmount: totalBuyAmount,
       totalSellAmount: totalSellAmount,
@@ -54,20 +76,7 @@ class StockCalculator {
 
   /// 从操作记录计算每股净投入；扣除卖出净额，不是买入成交均价。
   static double calculateAvgBuyPrice(List<OperationRecord> records) {
-    double totalBuyAmount = 0.0;
-    double totalSellAmount = 0.0;
-    double currentShares = 0.0;
-    for (final r in records) {
-      if (r.type == StockConfig.opBuyType) {
-        totalBuyAmount += r.amount * r.shares + r.fee;
-        currentShares += r.shares;
-      } else if (r.type == StockConfig.opSellType) {
-        totalSellAmount += r.amount * r.shares - r.fee;
-        currentShares -= r.shares;
-      }
-    }
-    if (currentShares <= 0) return 0.0;
-    return (totalBuyAmount - totalSellAmount) / currentShares;
+    return calculateRecordStats(records).avgBuyPrice;
   }
 
   /// 计算资产汇总（所有金额转换为目标币种）
@@ -111,7 +120,7 @@ class StockCalculator {
       final records = operationRecords[stock.symbol] ?? [];
       final stats = calculateRecordStats(records);
       totalBuyAmount += CurrencyUtil.convertCurrency(
-        stats.totalBuyAmount,
+        stats.netCost + stats.totalSellAmount,
         stock.currency,
         targetCurrency,
       );
@@ -122,7 +131,7 @@ class StockCalculator {
       );
       if (stock.shares > 0) {
         totalCost += CurrencyUtil.convertCurrency(
-          stats.totalBuyAmount - stats.totalSellAmount,
+          stats.netCost,
           stock.currency,
           targetCurrency,
         );
@@ -147,7 +156,7 @@ class StockCalculator {
           );
     });
 
-    // 总盈亏百分比 = 总盈亏 / 总买入金额
+    // 总盈亏率以有效投入基数为分母；校正修正成本，不增加真实买入流水。
     final double totalProfitPercent;
     if (totalBuyAmount > 0) {
       totalProfitPercent = totalProfit / totalBuyAmount * 100;
@@ -166,6 +175,21 @@ class StockCalculator {
       totalAfterTaxDividends: totalAfterTaxDividends,
     );
   }
+
+  static double performanceAdjustment(
+    List<StockModel> stocks,
+    Map<String, List<OperationRecord>> records,
+    String currency,
+  ) => stocks.fold(
+    0.0,
+    (sum, stock) =>
+        sum +
+        CurrencyUtil.convertCurrency(
+          calculateRecordStats(records[stock.symbol] ?? []).profitAdjustment,
+          stock.currency,
+          currency,
+        ),
+  );
 
   /// 排序股票列表
   /// [sortColumn] 'name' = 按代码, 'holdings' = 按持仓价值, 'profit' = 按盈亏
@@ -245,7 +269,7 @@ class StockCalculator {
 
     // 如果当前没有持股，已实现盈亏 = 总卖出 - 总买入
     if (stats.currentShares == 0) {
-      final realizedPL = stats.totalSellAmount - stats.totalBuyAmount;
+      final realizedPL = -stats.netCost;
       return stock.copyWith(
         shares: 0,
         totalValue: 0,

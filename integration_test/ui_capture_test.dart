@@ -31,9 +31,7 @@ import 'package:path_provider/path_provider.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
-  testWidgets('capture production forms and activity in both appearances', (
-    tester,
-  ) async {
+  testWidgets('采集黑白主题的真实表单与操作记录', (tester) async {
     // 仅在专用 UI Review 模拟器运行：此处会写入示例记录。
     final directory = await getApplicationDocumentsDirectory();
     binding.testTextInput.register();
@@ -230,19 +228,34 @@ void main() {
       await capture('$theme-stock-records');
       await tester.tap(find.text('${StockConfig.opOpenPosition} AAPL'));
       await tester.pumpAndSettle();
-      await type(find.byType(TextField).first, '225');
-      await type(find.byType(TextField).last, '90');
-      await capture('$theme-stock-record-edit');
+      expect(find.byType(TextField), findsNothing);
+      await capture('$theme-stock-record-detail');
       await tester.tap(find.byIcon(Icons.close).last);
       await tester.pumpAndSettle();
       await tester.tap(find.text('${StockConfig.opClosePosition} AAPL'));
       await tester.pumpAndSettle();
-      await type(find.byType(TextField).first, '235');
-      await capture('$theme-stock-close-edit');
+      expect(find.byType(TextField), findsNothing);
+      await capture('$theme-stock-close-detail');
       await tester.tap(find.byIcon(Icons.close).last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text(StockConfig.recordsDivTab));
+      await tester.tap(find.byIcon(Icons.close).last);
       await tester.pumpAndSettle();
+      await sheet(
+        RecordsDialog(
+          stock: stock,
+          kind: StockRecordKind.dividends,
+          operationRecords: trades,
+          dividendRecords: [
+            DividendRecord(
+              date: DateTime(2026, 12, 1),
+              amount: .25,
+              shares: 100,
+              taxRate: .1,
+              currency: 'USD',
+            ),
+          ],
+        ),
+      );
       await capture('$theme-stock-dividends');
       await tester.tap(
         find

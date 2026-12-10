@@ -1,5 +1,5 @@
-• Uji penamaan semula aset, perubahan kategori, paparan mata wang dan pemulihan sandaran.
-• Semak lebar menu dan pemilihan tarikh dalam kedua-dua tema pada skrin kecil dan besar, dengan teks besar serta pada iPad. Paparan kosong saham, dividen, kripto, aset dan sejarah kini berada di tengah secara mendatar dan menegak dalam ruang tersedia, dengan ruang untuk navigasi bawah serta teks besar.
+• Gunakan versi yang menyokong pelarasan untuk data yang mengandunginya; penurunan versi boleh kehilangan hasil pelarasan. Uji untung/rugi hari ini, carta pulangan dan pemulihan sandaran sebelum dan selepas pelarasan.
+• Semak Simpan dinyahaktifkan bagi input tidak berubah, dikembalikan atau tidak sah; dagangan/pelarasan baca sahaja dan dividen boleh diedit/dipadam. Uji menu Rekod/Tindakan dalam kedua-dua tema, skrin kecil/besar dan teks besar.
 
 Sejarah bermula dengan kemas kini ini tanpa membina semula masa lalu. Rekodkan jualan berasingan sebagai tunai. Semakan penutur asli, penyegerakan iCloud sebenar antara peranti dan aliran pada peranti fizikal belum disahkan. Kotak pasir TestFlight tidak dapat mengesahkan kelayakan pengguna lama dalam pengeluaran.
 

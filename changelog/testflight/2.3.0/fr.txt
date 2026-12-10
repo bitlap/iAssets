@@ -1,5 +1,5 @@
-• Testez le renommage des actifs, les changements de catégorie, les devises et la restauration des sauvegardes.
-• Vérifiez les menus et la sélection de date dans les deux thèmes, sur petits et grands écrans, avec du texte agrandi et sur iPad. Les états vides des actions, dividendes, cryptomonnaies, actifs et historiques sont centrés horizontalement et verticalement dans l’espace disponible, en tenant compte de la navigation inférieure et du texte agrandi.
+• Utilisez une version compatible pour les données contenant des corrections ; revenir à une ancienne version peut perdre les résultats. Testez le gain/perte du jour, les graphiques et la restauration des sauvegardes avant et après correction.
+• Vérifiez Enregistrer désactivé sans changement, après rétablissement ou avec des données invalides ; opérations/corrections en lecture seule, dividendes modifiables/supprimables. Testez les menus Historique/Actions dans les deux thèmes, petits/grands écrans et grands caractères.
 
 L’historique commence avec cette mise à jour, sans reconstituer le passé. Enregistrez séparément les ventes en liquidités. La relecture native, la synchronisation iCloud réelle entre appareils et les parcours sur appareil physique restent non vérifiés. Le bac à sable TestFlight ne vérifie pas l’éligibilité des anciens utilisateurs en production.
 

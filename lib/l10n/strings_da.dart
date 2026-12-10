@@ -208,7 +208,7 @@ const Map<String, String> stringsDa = {
   "assetComingSoonDesc": "Kommer snart",
   "stockTotalValue": "Markedsværdi",
   "stockRecord": "Transaktionshistorik",
-  "stockMore": "Mere",
+  "stockMore": "Handlinger",
   "stockSharesSuffix": "aktier",
   "stockDetailTradingActivity": "Handelsaktivitet",
   "stockDetailTotalCost": "Nettoinvesteret kapital",
@@ -274,7 +274,7 @@ const Map<String, String> stringsDa = {
   "searchInvalidPrice": "Indtast en gyldig købspris",
   "searchInvalidShares": "Indtast et gyldigt antal aktier",
   "searchQuoteUnavailable": "Ikke tilgængelig",
-  "recordsOpTab": "Handler",
+  "recordsOpTab": "Handelshistorik",
   "recordsDivTab": "Udbytte",
   "recordsEmptyOp": "Ingen handler endnu",
   "recordsEmptyOpHint": "Tilføj din første køb eller salg handel",
@@ -295,7 +295,7 @@ const Map<String, String> stringsDa = {
   "recordsDeleteOpConfirm": "Vil du slette denne operationspost?",
   "recordsDeleteDivConfirm": "Vil du slette denne udbyttepost?",
   "recordsDeleteHint":
-      "Stryg til venstre for at slette. Slettede poster kan ikke gendannes, og positionsdata vil blive genberegnet",
+      "Handels- og positionsjusteringer kan kun vises og kan ikke redigeres eller slettes. Ret fejl med en ny positionsjustering.",
   "recordsDivDeleteHint":
       "Stryg til venstre for at slette. Slettede poster kan ikke gendannes, og aktivdata vil blive genberegnet",
   "recordsFormulaLabel": "Formel",
@@ -770,4 +770,21 @@ const Map<String, String> stringsDa = {
   "activityNote": "Note",
   "activitySaveNote": "Gem note",
   "entrySellNet": "Nettosalgsprovenu",
+  "opAdjustPosition": "Ret position",
+  "positionFinalShares": "Endeligt antal aktier",
+  "positionSharesHint": "Indtast endeligt antal aktier",
+  "positionTotalCost": "Samlet positionsomkostning",
+  "positionCostHint": "Indtast samlet omkostning",
+  "positionCostHelper":
+      "Inklusive gebyrer, efter mæglerens positionsomkostning",
+  "positionAverageCost": "Gennemsnitlig omkostning",
+  "positionAdjustmentHint":
+      "Rettelser registreres separat. De oprindelige handler bevares.",
+  "positionInvalidInput":
+      "Antallet skal være over 0, og omkostningen skal være et gyldigt tal.",
+  "positionAdjustmentStale": "Positionen er ændret. Åbn formularen igen.",
+  "positionAdjustmentDeleteConfirm":
+      "Hvis rettelsen slettes, genberegnes positionen ud fra de øvrige poster. Slet?",
+  "positionPerformanceHint":
+      "Positionens resultat bruger den korrigerede omkostning. Afkastgrafer og dagens resultat udelukker regnskabsændringer fra positionsrettelser.",
 };

@@ -209,7 +209,7 @@ const Map<String, String> stringsFa = {
   "assetComingSoonDesc": "به زودی",
   "stockTotalValue": "ارزش بازار",
   "stockRecord": "تاریخچه معاملات",
-  "stockMore": "بیشتر",
+  "stockMore": "عملیات",
   "stockSharesSuffix": "سهام",
   "stockDetailTradingActivity": "فعالیت تجاری",
   "stockDetailTotalCost": "سرمایه خالص سرمایه‌گذاری‌شده",
@@ -275,7 +275,7 @@ const Map<String, String> stringsFa = {
   "searchInvalidPrice": "یک قیمت خرید معتبر وارد کنید",
   "searchInvalidShares": "تعداد سهام معتبری وارد کنید",
   "searchQuoteUnavailable": "در دسترس نیست",
-  "recordsOpTab": "معاملات",
+  "recordsOpTab": "سوابق معاملات",
   "recordsDivTab": "سود سهام",
   "recordsEmptyOp": "هنوز هیچ معامله ای وجود ندارد",
   "recordsEmptyOpHint": "اولین معامله خرید یا فروش خود را اضافه کنید",
@@ -296,7 +296,7 @@ const Map<String, String> stringsFa = {
   "recordsDeleteOpConfirm": "این سابقه عملیات حذف شود؟",
   "recordsDeleteDivConfirm": "این سابقه سود سهام حذف شود؟",
   "recordsDeleteHint":
-      "برای حذف، انگشت خود را به چپ بکشید. رکوردهای حذف شده قابل بازیابی نیستند و داده های موقعیت مجدداً محاسبه می شوند",
+      "سوابق معامله و اصلاح موقعیت فقط قابل مشاهده‌اند و نمی‌توان آن‌ها را ویرایش یا حذف کرد. برای رفع خطا، موقعیت را دوباره اصلاح کنید.",
   "recordsDivDeleteHint":
       "برای حذف، انگشت خود را به چپ بکشید. سوابق حذف شده قابل بازیابی نیستند و داده های دارایی مجدداً محاسبه می شوند",
   "recordsFormulaLabel": "فرمول",
@@ -769,4 +769,20 @@ const Map<String, String> stringsFa = {
   "activityNote": "یادداشت",
   "activitySaveNote": "ذخیره یادداشت",
   "entrySellNet": "خالص وجه حاصل از فروش",
+  "opAdjustPosition": "اصلاح موقعیت",
+  "positionFinalShares": "تعداد نهایی سهام",
+  "positionSharesHint": "تعداد نهایی سهام را وارد کنید",
+  "positionTotalCost": "کل هزینه موقعیت",
+  "positionCostHint": "کل هزینه را وارد کنید",
+  "positionCostHelper": "شامل کارمزد، مطابق هزینه موقعیت نزد کارگزار",
+  "positionAverageCost": "میانگین هزینه",
+  "positionAdjustmentHint":
+      "اصلاحات جداگانه ثبت می‌شوند. معاملات اصلی حفظ می‌شوند.",
+  "positionInvalidInput":
+      "تعداد سهام باید بیشتر از 0 و هزینه یک عدد معتبر باشد.",
+  "positionAdjustmentStale": "موقعیت تغییر کرده است. فرم را دوباره باز کنید.",
+  "positionAdjustmentDeleteConfirm":
+      "با حذف این اصلاح، موقعیت از روی سوابق باقی‌مانده محاسبه می‌شود. حذف شود؟",
+  "positionPerformanceHint":
+      "سود و زیان موقعیت بر اساس هزینه اصلاح‌شده محاسبه می‌شود. نمودار بازده و سود و زیان امروز، تغییرات حسابداری ناشی از اصلاح موقعیت را شامل نمی‌شوند.",
 };

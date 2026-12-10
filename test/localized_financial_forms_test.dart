@@ -84,6 +84,7 @@ void main() {
           await tester.ensureVisible(
             find.byKey(const ValueKey('trade-submit')),
           );
+          await tester.pump();
           await tester.tap(find.byKey(const ValueKey('trade-submit')));
           await tester.pumpAndSettle();
           expect(saved, isNotNull, reason: language);
@@ -124,13 +125,16 @@ void main() {
     await tester.enterText(find.byType(TextField).at(1), '2');
     tester.widget<TextField>(find.byType(TextField).at(2)).controller!.text =
         '1,23';
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
     expect(saved, isNull);
-    expect(find.text(L10n.t('entryInvalidFee')), findsOneWidget);
+    expect(find.text(L10n.t('entryInvalidFee')), findsNothing);
+    // 无效手续费使保存按钮禁用，不触发提交。
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(2), '1.23');
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
     expect(saved!.fee, 1.23);
@@ -174,6 +178,7 @@ void main() {
         );
         await tester.enterText(find.byType(TextField).first, 'Renamed savings');
         await tester.ensureVisible(find.text(AssetConfig.categorySave));
+        await tester.pump();
         await tester.tap(find.text(AssetConfig.categorySave));
         await tester.pumpAndSettle();
         expect(saved, isNotNull);
@@ -183,77 +188,56 @@ void main() {
       },
     );
 
-    testWidgets(
-      'trade and dividend edits preserve unchanged numeric fields in $language',
-      (tester) async {
-        L10n.applyLanguage(language);
-        OperationRecord? savedTrade;
-        final original = OperationRecord(
-          date: DateTime(2026, 11, 8),
-          type: StockConfig.opBuyType,
-          description: 'Open TEST',
-          action: TradeAction.open,
-          amount: 12.34,
-          shares: 2,
-          fee: 1.23,
-        );
-        await tester.pumpWidget(
-          host(
-            OperationRecordsTab(
-              stock: stock(),
-              operationRecords: [original],
-              onEditRecord: (_, _, record) => savedTrade = record,
-            ),
+    testWidgets('交易记录只读，派息修改保留未变化数值：$language', (tester) async {
+      L10n.applyLanguage(language);
+      final original = OperationRecord(
+        date: DateTime(2026, 11, 8),
+        type: StockConfig.opBuyType,
+        description: 'Open TEST',
+        action: TradeAction.open,
+        amount: 12.34,
+        shares: 2,
+        fee: 1.23,
+      );
+      await tester.pumpWidget(
+        host(OperationRecordsTab(stock: stock(), operationRecords: [original])),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('${StockConfig.opOpenPosition} TEST'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text(AppConfig.btnSave), findsNothing);
+      await tester.tap(find.byIcon(Icons.close).last);
+      await tester.pumpAndSettle();
+      DividendRecord? savedDividend;
+      final originalDividend = dividend(amount: 1.23, shares: 2, tax: .15);
+      await tester.pumpWidget(
+        host(
+          DividendRecordsTab(
+            stock: stock(),
+            dividendRecords: [originalDividend],
+            onEditRecord: (_, _, record) => savedDividend = record,
           ),
-        );
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('${StockConfig.opOpenPosition} TEST'));
-        await tester.pumpAndSettle();
-        expect(
-          tester
-              .widget<TextField>(find.byType(TextField).first)
-              .controller!
-              .text,
-          '12.3400',
-        );
-        await tester.tap(find.text(AppConfig.btnSave));
-        await tester.pumpAndSettle();
-        expect(savedTrade, isNotNull);
-        expect(savedTrade!.amount, 12.34);
-        expect(savedTrade!.shares, 2);
-        expect(savedTrade!.fee, 1.23);
-        expect(savedTrade!.action, TradeAction.open);
-        DividendRecord? savedDividend;
-        final originalDividend = dividend(amount: 1.23, shares: 2, tax: .15);
-        await tester.pumpWidget(
-          host(
-            DividendRecordsTab(
-              stock: stock(),
-              dividendRecords: [originalDividend],
-              onEditRecord: (_, _, record) => savedDividend = record,
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        await tester.tap(find.byType(InkWell).first);
-        await tester.pumpAndSettle();
-        expect(find.byType(TextField), findsNWidgets(2));
-        expect(
-          tester
-              .widget<TextField>(find.byType(TextField).first)
-              .controller!
-              .text,
-          '1.2300',
-        );
-        await tester.ensureVisible(find.byKey(const ValueKey('trade-submit')));
-        await tester.tap(find.byKey(const ValueKey('trade-submit')));
-        await tester.pumpAndSettle();
-        expect(savedDividend, isNotNull);
-        expect(savedDividend!.amount, 1.23);
-        expect(savedDividend!.shares, 2);
-        expect(savedDividend!.taxRate, .15);
-        expect(tester.takeException(), isNull);
-      },
-    );
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(InkWell).first);
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsNWidgets(2));
+      expect(
+        tester.widget<TextField>(find.byType(TextField).first).controller!.text,
+        '1.2300',
+      );
+      await tester.enterText(find.byType(TextField).last, '3');
+      await tester.ensureVisible(find.byKey(const ValueKey('trade-submit')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('trade-submit')));
+      await tester.pumpAndSettle();
+      expect(savedDividend, isNotNull);
+      expect(savedDividend!.amount, 1.23);
+      expect(savedDividend!.shares, 3);
+      expect(savedDividend!.taxRate, .15);
+      expect(tester.takeException(), isNull);
+    });
   }
 }

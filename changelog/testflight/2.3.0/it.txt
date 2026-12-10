@@ -1,5 +1,5 @@
-• Prova le modifiche a nomi e categorie, le valute e il ripristino dei backup.
-• Controlla i menu e la scelta della data in entrambi i temi su schermi piccoli e grandi, con testo grande e su iPad. Gli stati vuoti di azioni, dividendi, criptovalute, attività e registro sono centrati orizzontalmente e verticalmente nello spazio disponibile, tenendo conto della navigazione inferiore e del testo grande.
+• Usa una versione compatibile per i dati con rettifiche; tornare a una versione precedente può perdere i risultati. Prova profitto/perdita odierno, grafici e ripristino dei backup prima e dopo la rettifica.
+• Controlla Salva disattivato senza modifiche, ripristinando i valori o con dati non validi; operazioni/rettifiche di sola lettura, dividendi modificabili/eliminabili. Prova i menu Registri/Operazioni con entrambi i temi, schermi piccoli/grandi e testo grande.
 
 La cronologia inizia con questo aggiornamento, senza ricostruire il passato. Registra le vendite separatamente come liquidità. La revisione madrelingua, la sincronizzazione iCloud reale tra dispositivi e i flussi su dispositivi fisici non sono verificati. La sandbox TestFlight non verifica l’idoneità degli utenti storici in produzione.
 

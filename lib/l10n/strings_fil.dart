@@ -213,7 +213,7 @@ const Map<String, String> stringsFil = {
   "assetComingSoonDesc": "Malapit na",
   "stockTotalValue": "Halaga sa Pamilihan",
   "stockRecord": "Kasaysayan ng transaksyon",
-  "stockMore": "Higit pa",
+  "stockMore": "Mga aksyon",
   "stockSharesSuffix": "pagbabahagi",
   "stockDetailTradingActivity": "Aktibidad sa pangangalakal",
   "stockDetailTotalCost": "Netong kapital na namuhunan",
@@ -282,7 +282,7 @@ const Map<String, String> stringsFil = {
   "searchInvalidPrice": "Maglagay ng wastong presyo ng pagbili",
   "searchInvalidShares": "Maglagay ng wastong bilang ng share",
   "searchQuoteUnavailable": "Hindi magagamit",
-  "recordsOpTab": "Trades",
+  "recordsOpTab": "Mga tala ng kalakalan",
   "recordsDivTab": "Dibidendo",
   "recordsEmptyOp": "Wala pang trades",
   "recordsEmptyOpHint": "Idagdag ang iyong unang buy o sell trade",
@@ -303,7 +303,7 @@ const Map<String, String> stringsFil = {
   "recordsDeleteOpConfirm": "Tanggalin ang talaan ng operasyong ito?",
   "recordsDeleteDivConfirm": "Tanggalin ang talaan ng dibidendo na ito?",
   "recordsDeleteHint":
-      "Mag-swipe pakaliwa para tanggalin. Hindi na mababawi ang mga natanggal na tala at muling kakalkulahin ang data ng posisyon",
+      "Para sa pagtingin lang ang mga tala ng kalakalan at pagsasaayos ng posisyon; hindi maaaring i-edit o burahin. Gumawa ng bagong pagsasaayos upang itama ang posisyon.",
   "recordsDivDeleteHint":
       "Mag-swipe pakaliwa para tanggalin. Hindi na mababawi ang mga natanggal na tala at muling kakalkulahin ang data ng asset",
   "recordsFormulaLabel": "Formula",
@@ -787,4 +787,20 @@ const Map<String, String> stringsFil = {
   "activityNote": "Tala",
   "activitySaveNote": "I-save ang tala",
   "entrySellNet": "Netong pinagbentahan",
+  "opAdjustPosition": "Iwasto ang posisyon",
+  "positionFinalShares": "Panghuling bilang ng share",
+  "positionSharesHint": "Ilagay ang panghuling bilang",
+  "positionTotalCost": "Kabuuang halaga ng posisyon",
+  "positionCostHint": "Ilagay ang kabuuang halaga",
+  "positionCostHelper": "Kasama ang bayarin, ayon sa halaga sa broker",
+  "positionAverageCost": "Karaniwang halaga",
+  "positionAdjustmentHint":
+      "Hiwalay na itinatala ang pagwawasto. Nananatili ang orihinal na mga transaksyon.",
+  "positionInvalidInput":
+      "Dapat higit sa 0 ang bilang at wastong numero ang halaga.",
+  "positionAdjustmentStale": "Nagbago ang posisyon. Buksan muli ang form.",
+  "positionAdjustmentDeleteConfirm":
+      "Muling kakalkulahin ang posisyon mula sa natitirang tala kapag binura ito. Burahin?",
+  "positionPerformanceHint":
+      "Ginagamit sa kita/lugi ng posisyon ang iwinastong halaga. Hindi kasama sa mga tsart ng return at kita/lugi ngayon ang pagbabagong pang-accounting mula sa pagwawasto.",
 };

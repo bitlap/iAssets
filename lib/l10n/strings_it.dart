@@ -211,7 +211,7 @@ const Map<String, String> stringsIt = {
   "assetComingSoonDesc": "Prossimamente",
   "stockTotalValue": "Valore di mercato",
   "stockRecord": "Cronologia delle transazioni",
-  "stockMore": "Di più",
+  "stockMore": "Operazioni",
   "stockSharesSuffix": "azioni",
   "stockDetailTradingActivity": "Attività commerciale",
   "stockDetailTotalCost": "Capitale netto investito",
@@ -277,7 +277,7 @@ const Map<String, String> stringsIt = {
   "searchInvalidPrice": "Inserisci un prezzo di acquisto valido",
   "searchInvalidShares": "Inserisci un numero valido di azioni",
   "searchQuoteUnavailable": "Non disponibile",
-  "recordsOpTab": "Commerci",
+  "recordsOpTab": "Storico operazioni",
   "recordsDivTab": "Dividendi",
   "recordsEmptyOp": "Ancora nessuno scambio",
   "recordsEmptyOpHint": "Aggiungi il tuo primo acquisto o vendita",
@@ -298,7 +298,7 @@ const Map<String, String> stringsIt = {
   "recordsDeleteOpConfirm": "Eliminare questo record dell'operazione?",
   "recordsDeleteDivConfirm": "Eliminare questo record di dividendi?",
   "recordsDeleteHint":
-      "Scorri verso sinistra per eliminare. I record eliminati non potranno essere recuperati e i dati di posizione verranno ricalcolati",
+      "I registri delle operazioni e delle rettifiche di posizione sono di sola lettura e non possono essere modificati o eliminati. Correggi gli errori con una nuova rettifica.",
   "recordsDivDeleteHint":
       "Scorri verso sinistra per eliminare. I record eliminati non potranno essere recuperati e i dati delle risorse verranno ricalcolati",
   "recordsFormulaLabel": "Formula",
@@ -779,4 +779,20 @@ const Map<String, String> stringsIt = {
   "activityNote": "Nota",
   "activitySaveNote": "Salva nota",
   "entrySellNet": "Ricavato netto della vendita",
+  "opAdjustPosition": "Correggi posizione",
+  "positionFinalShares": "Numero finale di azioni",
+  "positionSharesHint": "Inserisci il numero finale",
+  "positionTotalCost": "Costo totale della posizione",
+  "positionCostHint": "Inserisci il costo totale",
+  "positionCostHelper": "Incluse le commissioni, secondo il costo del broker",
+  "positionAverageCost": "Costo medio",
+  "positionAdjustmentHint":
+      "Le correzioni sono registrate separatamente. Le operazioni originali restano invariate.",
+  "positionInvalidInput":
+      "Le azioni devono superare 0 e il costo deve essere un numero valido.",
+  "positionAdjustmentStale": "La posizione è cambiata. Riapri il modulo.",
+  "positionAdjustmentDeleteConfirm":
+      "Eliminando questa correzione la posizione viene ricalcolata dai record rimanenti. Eliminare?",
+  "positionPerformanceHint":
+      "Il risultato della posizione usa il costo corretto. I grafici di rendimento e il risultato odierno escludono le variazioni contabili dovute alle correzioni di posizione.",
 };

@@ -1,5 +1,5 @@
-• Test het hernoemen van activa, categoriewijzigingen, valutaweergave en het terugzetten van back-ups.
-• Controleer menu’s en datumselectie in beide thema’s op kleine en grote schermen, met grote tekst en op iPad. Lege weergaven voor aandelen, dividend, crypto, vermogen en historie staan horizontaal en verticaal in het midden van de beschikbare ruimte, met plaats voor de navigatie onderaan en grote tekst.
+• Gebruik een ondersteunde versie voor gegevens met correcties; bij downgraden kunnen correctieresultaten verloren gaan. Test de winst/verlies van vandaag, rendementsgrafieken en back-upherstel voor en na een correctie.
+• Controleer Opslaan uitgeschakeld bij ongewijzigde, teruggezette of ongeldige invoer; transacties/correcties alleen-lezen en dividenden bewerkbaar/verwijderbaar. Test Records/Acties in beide thema’s, kleine/grote schermen en met grote tekst.
 
 De historie begint bij deze update, zonder eerdere activiteiten te reconstrueren. Leg verkopen apart vast als liquide middelen. Controle door moedertaalsprekers, echte iCloud-synchronisatie tussen apparaten en stappen op fysieke apparaten zijn niet geverifieerd. De TestFlight-sandbox verifieert geen rechten van bestaande gebruikers in productie.
 

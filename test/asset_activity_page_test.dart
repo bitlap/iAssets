@@ -324,6 +324,7 @@ void main() {
         );
         await tester.enterText(find.byType(TextField), '账户已停用');
         await tester.ensureVisible(find.text(L10n.t('btnSave')));
+        await tester.pump();
         await tester.tap(find.text(L10n.t('btnSave')));
         for (
           var i = 0;

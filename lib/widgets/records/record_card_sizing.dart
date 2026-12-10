@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -66,11 +67,17 @@ class RecordCardSizing {
     for (final record in operations) {
       final buy = record.type == StockConfig.opBuyType;
       include(
-        '${buy ? '+' : '-'}${CurrencyUtil.formatRate(record.shares)}${StockConfig.stockSharesSuffix}',
-        record.amount > 0
+        '${record.isAdjustment
+            ? ''
+            : buy
+            ? '+'
+            : '-'}${CurrencyUtil.formatRate(record.adjustment?.shares ?? record.shares)}${StockConfig.stockSharesSuffix}',
+        record.isAdjustment
+            ? L10n.t('positionTotalCost')
+            : record.amount > 0
             ? '${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}'
             : '-',
-        '${CurrencyUtil.getSymbol(stock.currency)}${CurrencyUtil.formatRate(record.amount * record.shares)}',
+        '${CurrencyUtil.getSymbol(stock.currency)}${CurrencyUtil.formatRate(record.adjustment?.cost ?? record.amount * record.shares)}',
         record.operationTime,
         TextStyles.smallBold,
       );
