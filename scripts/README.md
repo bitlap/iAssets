@@ -32,6 +32,8 @@ BUILD_NUMBER=2 ./scripts/release_ios.sh
 
 清理构建缓存时保留发布归档、IPA、dSYM 和验证日志。`flutter clean` 或整体删除 `build/` 会同时移除默认位置的发布证据；执行前先将需要保留的发布目录备份到 `build/` 之外，或在发布时用 `RELEASE_OUTPUT_DIR` 指定独立保存位置。编译缓存可重新生成，已上传包对应的签名归档与符号文件应单独保留。
 
+`pubspec.lock` 与 `ios/Podfile.lock` 均提交到仓库。构建后锁文件出现差异时，先核对实际依赖和包管理器迁移，再提交对应变更；不能仅因它由工具生成就还原。已迁移到 Swift Package Manager 的插件不再列入 CocoaPods 锁文件，仍由 Dart 依赖锁定版本。
+
 本地原生 XCTest 与 Release 归档配置顺序执行，不并发运行。依赖解析会重建临时插件包；若原生测试提示插件最低系统为 iOS 13，先执行 `flutter build ios --simulator --debug --config-only --no-codesign --no-pub` 恢复配置，再运行 XCTest，中间不再执行 `flutter pub get`。应用最低 iOS 版本维持 16，不手工提交生成的插件配置。
 
 `--internal-testflight` 使用 Xcode 的内部测试专用标记。此类构建不能转为外部测试或正式上架；正式版必须以最终固定的 `PRO_LEGACY_CUTOFF` 重新构建并上传。内测时可通过环境变量临时覆盖该值，不要把测试分界时间写入正式发布配置。
