@@ -70,6 +70,16 @@ void main() {
             ),
           ),
         );
+        final sections = find.byType(DividendStockSection);
+        Rect cardRect(int index) => tester.getRect(
+          find
+              .descendant(
+                of: sections.at(index),
+                matching: find.byType(GestureDetector),
+              )
+              .first,
+        );
+        expect(cardRect(1).top - cardRect(0).bottom, closeTo(4, .01));
         expect(tester.takeException(), isNull);
         if (language == L10n.langEn) {
           expect(find.text('ABC · 1 dividend record'), findsOneWidget);

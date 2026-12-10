@@ -86,7 +86,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
               ),
               direction: DismissDirection.endToStart,
               background: Container(
-                margin: const EdgeInsets.only(bottom: 8),
+                margin: const EdgeInsets.only(bottom: AppLayout.listItemGap),
                 decoration: BoxDecoration(
                   color: Colors.red.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
@@ -113,7 +113,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
                 onTap: () => _showEditDividendDialog(context, index, record),
                 child: Container(
                   height: cardHeight,
-                  margin: const EdgeInsets.only(bottom: 8),
+                  margin: const EdgeInsets.only(bottom: AppLayout.listItemGap),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: AppColors.surface,

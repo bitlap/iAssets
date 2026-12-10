@@ -84,7 +84,7 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
                 onTap: () => _showRecordDetails(context, record),
                 child: Container(
                   height: cardHeight,
-                  margin: const EdgeInsets.only(bottom: 8),
+                  margin: const EdgeInsets.only(bottom: AppLayout.listItemGap),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: AppColors.surface,

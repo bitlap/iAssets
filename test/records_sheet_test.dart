@@ -96,6 +96,59 @@ void main() {
       }
     });
 
+    testWidgets('记录卡片可见间距为4点，操作与股息等高：$brightness', (tester) async {
+      tester.view.physicalSize = const Size(390, 1600);
+      tester.view.devicePixelRatio = 1;
+      AppColors.applyBrightness(brightness);
+      L10n.applyLanguage('zh');
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      for (final scale in [1.0, 2.0]) {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        double? commonHeight;
+        for (final kind in StockRecordKind.values) {
+          await tester.pumpWidget(
+            recordHost(
+              brightness,
+              RecordsDialog(
+                stock: stock(),
+                kind: kind,
+                operationRecords: [trade(), trade(shares: 2)],
+                dividendRecords: [dividend(), dividend(shares: 2)],
+              ),
+            ),
+          );
+          await tester.tap(find.text('Open'));
+          await tester.pumpAndSettle();
+          final cards = find.byType(Dismissible);
+          Rect visibleCard(int index) => tester.getRect(
+            find.descendant(
+              of: cards.at(index),
+              matching: find.byWidgetPredicate(
+                (widget) =>
+                    widget is DecoratedBox &&
+                    widget.decoration is BoxDecoration &&
+                    (widget.decoration as BoxDecoration).border ==
+                        Border.all(color: AppColors.border, width: .5),
+              ),
+            ),
+          );
+          final first = visibleCard(0);
+          final second = visibleCard(1);
+          expect(second.top - first.bottom, closeTo(4, .01));
+          commonHeight ??= first.height;
+          expect(first.height, closeTo(commonHeight, .01));
+          expect(second.height, closeTo(commonHeight, .01));
+          expect(tester.takeException(), isNull);
+          await tester.tap(find.byIcon(Icons.close));
+          await tester.pumpAndSettle();
+        }
+      }
+    });
+
     testWidgets('独立空记录按内容展开，全部语言无多余空白：$brightness', (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;

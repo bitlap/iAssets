@@ -91,7 +91,7 @@ class RecordCardSizing {
         TextStyles.caption,
       );
     }
-    // 统一包含卡片下方的 8px 间距，避免固定高度截断大字体内容。
-    return result.ceilToDouble() + 8;
+    // 外层高度包含统一列表间距；调整间距时保持卡片内容高度不变。
+    return result.ceilToDouble() + AppLayout.listItemGap;
   }
 }
