@@ -875,12 +875,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       key: ValueKey('section_$categoryId'),
       index: index,
       child: Padding(
-        // 首项与标题留 8 点，分类间隔与股票卡片一致；大字按内容撑高。
-        padding: EdgeInsetsDirectional.fromSTEB(
+        // 分类是主要组件，统一在前方留白；内部卡片自行留紧凑间距。
+        padding: const EdgeInsetsDirectional.fromSTEB(
           16,
-          index == 0 ? AppLayout.listHeaderGap : AppLayout.listItemGap / 2,
+          AppLayout.sectionGap,
           16,
-          AppLayout.listItemGap / 2,
+          0,
         ),
         child: AppTapSurface(
           scaleOnPress: false,
@@ -957,7 +957,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         key: ValueKey('del_${asset.id}'),
         direction: DismissDirection.endToStart,
         background: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+          margin: const EdgeInsets.fromLTRB(16, AppLayout.listItemGap, 16, 0),
           decoration: BoxDecoration(
             color: AppColors.danger.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(18),
@@ -976,7 +976,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           return false;
         },
         child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+          margin: const EdgeInsets.fromLTRB(16, AppLayout.listItemGap, 16, 0),
           child: _buildAssetCard(asset, index),
         ),
       ),

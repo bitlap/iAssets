@@ -1,0 +1,77 @@
+import 'dart:io';
+
+import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/widgets/stock/stock_card.dart';
+import 'package:assets/widgets/stock/stock_header_card.dart';
+import 'package:assets/widgets/stock/stock_list_header.dart';
+import 'package:assets/widgets/stock/stock_portfolio_page.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support/core_fixtures.dart';
+
+void main() {
+  late Directory storage;
+  setUpAll(() async => storage = await initializeTestStorage());
+  tearDownAll(() => storage.deleteSync(recursive: true));
+
+  testWidgets('实际股票页主要组件上下 8 点、卡片之间 4 点，随屏宽和字号保持一致', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.runAsync(
+      () => IcloudStorage.saveStocks(
+        [
+          stock(symbol: 'AAA', custom: true),
+          stock(symbol: 'BBB', custom: true),
+        ],
+        {
+          'AAA': [trade()],
+          'BBB': [trade()],
+        },
+        {},
+      ),
+    );
+    for (final width in [320.0, 1024.0]) {
+      for (final scale in [1.0, 2.0]) {
+        tester.view.physicalSize = Size(width, 2200);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+              child: const Scaffold(
+                body: StockPortfolioPage(selectedCurrency: 'USD'),
+              ),
+            ),
+          ),
+        );
+        for (var i = 0; i < 100; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 10)),
+          );
+          await tester.pump();
+          if (find.byType(StockCard).evaluate().length == 2) break;
+        }
+        final summary = tester.getRect(find.byType(StockHeaderCard));
+        final header = tester.getRect(find.byType(StockListHeader));
+        final cards = find.byType(StockCard);
+        Rect surface(int index) => tester.getRect(
+          find
+              .descendant(
+                of: cards.at(index),
+                matching: find.byType(DecoratedBox),
+              )
+              .first,
+        );
+        expect(header.top - summary.bottom, closeTo(8, .01));
+        expect(surface(0).top - header.bottom, closeTo(8, .01));
+        expect(surface(1).top - surface(0).bottom, closeTo(4, .01));
+        expect(tester.takeException(), isNull);
+      }
+    }
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+  });
+}

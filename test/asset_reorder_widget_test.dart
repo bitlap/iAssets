@@ -1,3 +1,4 @@
+import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'dart:io';
 
@@ -17,7 +18,7 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
-  testWidgets('资产分类与股票卡片保持相同间距，窄屏大字和展开不撑出额外留白', (tester) async {
+  testWidgets('主要分类间隔 8 点、内部卡片 4 点，窄屏大字自然撑高', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(600, 2000);
     addTearDown(tester.view.resetPhysicalSize);
@@ -99,6 +100,18 @@ void main() {
         closeTo(8, .01),
       );
       expect(find.byKey(const ValueKey('asset_cash')), findsOneWidget);
+      final card = find.descendant(
+        of: find.byKey(const ValueKey('asset_cash')),
+        matching: find.byType(AssetCardFrame),
+      );
+      expect(
+        tester.getRect(card).top - tester.getRect(surface('cash')).bottom,
+        closeTo(4, .01),
+      );
+      expect(
+        tester.getRect(surface('current')).top - tester.getRect(card).bottom,
+        closeTo(8, .01),
+      );
       expect(tester.takeException(), isNull);
     }
     await tester.pumpWidget(const SizedBox.shrink());

@@ -186,7 +186,7 @@ void main() {
             .first;
         expect(
           tester.getTopLeft(cards.first).dy,
-          closeTo(tester.getBottomLeft(title).dy, .01),
+          closeTo(tester.getBottomLeft(title).dy + AppLayout.sectionGap, .01),
         );
         if (cards.evaluate().length > 1) {
           expect(

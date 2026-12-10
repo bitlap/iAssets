@@ -157,7 +157,7 @@ class CryptoPageState extends State<CryptoPage>
         );
         final content = <Widget>[
           for (final c in selected) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppLayout.sectionGap),
             _connectionStatus(c),
             ..._connectionDetails(c),
           ],
@@ -238,7 +238,7 @@ class CryptoPageState extends State<CryptoPage>
                           ),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppLayout.sectionGap),
                       PortfolioSectionHeading(
                         title: Text(
                           L10n.t('cryptoConnections'),
@@ -270,7 +270,7 @@ class CryptoPageState extends State<CryptoPage>
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverList.list(
                     children: [
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppLayout.sectionGap),
                       if (connections.length > 1)
                         AppFilterDropdown<String>(
                           value: _connection,
@@ -297,7 +297,8 @@ class CryptoPageState extends State<CryptoPage>
                           ],
                           onChanged: (v) => setState(() => _connection = v),
                         ),
-                      if (connections.length > 1) const SizedBox(height: 8),
+                      if (connections.length > 1)
+                        const SizedBox(height: AppLayout.sectionGap),
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
@@ -325,7 +326,8 @@ class CryptoPageState extends State<CryptoPage>
                           ],
                         ),
                       ),
-                      if (_tab != 0) const SizedBox(height: 8),
+                      if (_tab != 0)
+                        const SizedBox(height: AppLayout.sectionGap),
                       if (_tab != 0)
                         TextField(
                           controller: _searchController,
@@ -337,6 +339,8 @@ class CryptoPageState extends State<CryptoPage>
                           onChanged: (v) =>
                               setState(() => _search = v.trim().toUpperCase()),
                         ),
+                      if (_tab == 1)
+                        const SizedBox(height: AppLayout.sectionGap),
                       if (_tab == 1)
                         CheckboxListTile(
                           contentPadding: EdgeInsets.zero,
@@ -379,10 +383,12 @@ class CryptoPageState extends State<CryptoPage>
       2 => _positions(connection),
       _ => [_overview(connection)],
     };
-    // 三种视图的首张卡片紧接账户标题，仅在后续卡片之间留白。
+    // 账户标题到内容与主要组件一致，后续卡片使用紧凑间距。
     return [
       for (final (index, detail) in details.indexed) ...[
-        if (index > 0) const SizedBox(height: AppLayout.listItemGap),
+        SizedBox(
+          height: index == 0 ? AppLayout.sectionGap : AppLayout.listItemGap,
+        ),
         detail,
       ],
     ];

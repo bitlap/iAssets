@@ -12,8 +12,10 @@ class AppLayout {
   AppLayout._();
 
   static const double dialogWidthRatio = 0.75;
-  static const double listItemGap = 8;
-  static const double listHeaderGap = 8;
+  // 参照股息页：主要组件留 8 点，卡片及分类内部使用 4 点。
+  static const double sectionGap = 8;
+  static const double listItemGap = 4;
+  static const double listHeaderGap = sectionGap;
 }
 
 // ═══════════════════════════════════════

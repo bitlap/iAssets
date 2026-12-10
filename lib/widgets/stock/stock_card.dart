@@ -36,10 +36,7 @@ class StockCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: AppButtonStyle.duration(context, 200),
-      margin: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: AppLayout.listItemGap / 2,
-      ),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
         color: AppColors.surface,

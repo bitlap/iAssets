@@ -31,7 +31,7 @@ class StockListHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final markets = <String?>[null, ...MarketUtil.holdingMarkets];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 2),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +42,7 @@ class StockListHeader extends StatelessWidget {
               style: TextStyles.sectionTitle,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppLayout.sectionGap),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -66,7 +66,7 @@ class StockListHeader extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppLayout.sectionGap),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10.5),
             child: StockColumns(

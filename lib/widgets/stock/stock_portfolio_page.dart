@@ -973,7 +973,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   onCurrencyChanged: _onCurrencyChanged,
                   onCollapse: _collapseExpandedStock,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppLayout.sectionGap),
                 StockListHeader(
                   sortColumn: _sortColumn,
                   sortAscending: _sortAscending,
@@ -983,7 +983,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       setState(() => _filterMarket = market),
                   stockCount: _sortedStocks.length,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppLayout.sectionGap),
               ],
             ),
           ),
@@ -999,16 +999,20 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           else ...[
             SliverToBoxAdapter(
               child: Column(
-                children: _sortedStocks.map((stock) {
-                  return StockCard(
-                    stock: stock,
-                    isExpanded: _expandedStockSymbol == stock.symbol,
-                    onExpandTap: () => _onStockTap(stock),
-                    onRecordTap: () => _showRecordsDialog(stock),
-                    onMoreTap: () => _showMoreOptions(stock),
-                    operationRecords: _operationRecords[stock.symbol] ?? [],
-                  );
-                }).toList(),
+                children: [
+                  for (final (index, stock) in _sortedStocks.indexed) ...[
+                    if (index > 0)
+                      const SizedBox(height: AppLayout.listItemGap),
+                    StockCard(
+                      stock: stock,
+                      isExpanded: _expandedStockSymbol == stock.symbol,
+                      onExpandTap: () => _onStockTap(stock),
+                      onRecordTap: () => _showRecordsDialog(stock),
+                      onMoreTap: () => _showMoreOptions(stock),
+                      operationRecords: _operationRecords[stock.symbol] ?? [],
+                    ),
+                  ],
+                ],
               ),
             ),
             SliverToBoxAdapter(
