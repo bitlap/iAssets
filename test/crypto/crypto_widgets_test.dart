@@ -175,6 +175,11 @@ void main() {
           expect(label1.height, closeTo(value1.height, .01));
           expect(label2.top - label1.bottom, closeTo(4, .01));
           expect(value2.top - value1.bottom, closeTo(4, .01));
+          expect(value1.right, closeTo(value2.right, .01));
+          expect(
+            tester.getRect(card).right - value1.right - .5,
+            closeTo(12, .01),
+          );
         }
 
         expect(

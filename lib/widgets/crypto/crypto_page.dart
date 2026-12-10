@@ -704,7 +704,7 @@ class CryptoPageState extends State<CryptoPage>
           children: [
             Expanded(child: labelText),
             const SizedBox(width: 8),
-            Flexible(child: valueText),
+            valueText,
           ],
         );
       },

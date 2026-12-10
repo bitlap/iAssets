@@ -130,6 +130,14 @@ void main() {
             of: panels.first,
             matching: find.byType(Row),
           );
+          final snapshotValue = find.descendant(
+            of: panels.first,
+            matching: find.text('旧名称'),
+          );
+          expect(
+            panel.right - tester.getRect(snapshotValue).right,
+            closeTo(14, .01),
+          );
           for (var i = 1; i < labels.evaluate().length; i++) {
             expect(
               tester.getRect(labels.at(i)).top -

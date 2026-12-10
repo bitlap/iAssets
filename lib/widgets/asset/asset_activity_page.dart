@@ -526,7 +526,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         ),
       ),
       const SizedBox(width: 12),
-      Flexible(
+      Expanded(
         child: SensitiveText(
           value,
           textAlign: TextAlign.end,
