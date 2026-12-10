@@ -193,68 +193,110 @@ void main() {
     },
   );
 
-  for (final scale in [1.0, 1.5]) {
-    testWidgets(
-      'deposit form preserves auto-renew and fits all languages at 320px / $scale',
-      (tester) async {
-        tester.view.physicalSize = const Size(320, 1100);
-        tester.view.devicePixelRatio = 1;
-        tester.platformDispatcher.textScaleFactorTestValue = scale;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
-        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        for (final language in L10n.languages.keys) {
-          L10n.applyLanguage(language);
-          TimeDeposit? result;
-          await tester.pumpWidget(
-            host(
-              Builder(
-                builder: (context) => TextButton(
-                  onPressed: () async {
-                    result = await showTimeDepositDialog(
-                      context,
-                      td: sample(),
-                      defaultCurrency: 'USD',
-                      assetCount: 1,
-                    );
-                  },
-                  child: const Text('Open'),
-                ),
+  for (final scenario in [
+    (320.0, 1.0),
+    (320.0, 1.5),
+    (320.0, 2.0),
+    (1024.0, 2.0),
+  ]) {
+    final (width, scale) = scenario;
+    testWidgets('定期存款在全部语言下保留自动转存并保持列宽对齐：${width}px / $scale', (tester) async {
+      tester.view.physicalSize = Size(width, 1100);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      for (final language in L10n.languages.keys) {
+        L10n.applyLanguage(language);
+        TimeDeposit? result;
+        await tester.pumpWidget(
+          host(
+            Builder(
+              builder: (context) => TextButton(
+                onPressed: () async {
+                  result = await showTimeDepositDialog(
+                    context,
+                    td: sample(),
+                    defaultCurrency: 'USD',
+                    assetCount: 1,
+                  );
+                },
+                child: const Text('Open'),
               ),
-              key: ValueKey(language),
+            ),
+            key: ValueKey(language),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+          isTrue,
+        );
+        final principalBounds = tester.getRect(
+          find.byKey(const ValueKey('deposit-principal-input')),
+        );
+        final rateBounds = tester.getRect(
+          find.byKey(const ValueKey('deposit-rate-input')),
+        );
+        final currencyBounds = tester.getRect(
+          find.byKey(const ValueKey('deposit-currency-control')),
+        );
+        final durationBounds = tester.getRect(
+          find.byKey(const ValueKey('deposit-duration-control')),
+        );
+        expect(
+          rateBounds.left,
+          closeTo(principalBounds.left, 1),
+          reason: language,
+        );
+        expect(
+          rateBounds.width,
+          closeTo(principalBounds.width, 1),
+          reason: language,
+        );
+        expect(
+          durationBounds.left,
+          closeTo(currencyBounds.left, 1),
+          reason: language,
+        );
+        expect(
+          durationBounds.width,
+          closeTo(currencyBounds.width, 1),
+          reason: language,
+        );
+        expect(
+          currencyBounds.left > principalBounds.left
+              ? currencyBounds.left - principalBounds.right
+              : principalBounds.left - currencyBounds.right,
+          closeTo(8, 1),
+          reason: language,
+        );
+        if (language == 'zh' && scale == 1) {
+          final rate = tester.getRect(find.byType(TextField).at(2));
+          final duration = tester.getRect(
+            find.byWidgetPredicate(
+              (widget) =>
+                  widget is Text &&
+                  widget.key == null &&
+                  widget.data ==
+                      L10n.t('durationMonths').replaceAll('{m}', '3'),
             ),
           );
-          await tester.tap(find.text('Open'));
-          await tester.pumpAndSettle();
-          expect(
-            tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-            isTrue,
-          );
-          if (language == 'zh' && scale == 1) {
-            final rate = tester.getRect(find.byType(TextField).at(2));
-            final duration = tester.getRect(
-              find.byWidgetPredicate(
-                (widget) =>
-                    widget is Text &&
-                    widget.key == null &&
-                    widget.data ==
-                        L10n.t('durationMonths').replaceAll('{m}', '3'),
-              ),
-            );
-            expect((rate.center.dy - duration.center.dy).abs(), lessThan(8));
-            final start = tester.getRect(find.text('2100-01-15'));
-            expect(start.top, greaterThan(rate.bottom));
-          }
-          await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
-          await tester.tap(find.text(AssetConfig.categorySave).last);
-          await tester.pumpAndSettle();
-          expect(result!.autoRenew, isTrue, reason: language);
-          expect(result!.principal, 1000, reason: language);
-          expect(tester.takeException(), isNull, reason: language);
+          expect((rate.center.dy - duration.center.dy).abs(), lessThan(8));
+          final start = tester.getRect(find.text('2100-01-15'));
+          expect(start.top, greaterThan(rate.bottom));
         }
-        await tester.pumpWidget(const SizedBox.shrink());
-      },
-    );
+        await tester.ensureVisible(find.text(AssetConfig.categorySave).last);
+        await tester.tap(find.text(AssetConfig.categorySave).last);
+        await tester.pumpAndSettle();
+        expect(result!.autoRenew, isTrue, reason: language);
+        expect(result!.principal, 1000, reason: language);
+        expect(tester.takeException(), isNull, reason: language);
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
   }
 
   testWidgets(

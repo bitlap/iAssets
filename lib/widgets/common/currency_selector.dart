@@ -138,8 +138,9 @@ class CompactCurrencySelector extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(currency, style: TextStyles.inputText),
+          Flexible(child: Text(currency, style: TextStyles.inputText)),
           const SizedBox(width: 4),
           Icon(Icons.expand_more, color: AppColors.textSecondary, size: 20),
         ],

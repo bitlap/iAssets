@@ -426,68 +426,111 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, AssetConfig.hintTDName),
         const SizedBox(height: AppFormSpacing.field),
-        Text(
-          AssetConfig.fieldPrincipal,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
-        const SizedBox(height: AppFormSpacing.label),
-        Row(
-          children: [
-            Expanded(
-              child: AppNumberField(
-                controller: principalCtrl,
-                hintText: '0.00',
-              ),
-            ),
-            const SizedBox(width: 8),
-            if (widget.rollover)
-              Text(currency, style: TextStyles.body13)
-            else
-              _currencySelector(
-                context,
-                currency,
-                (c) => setState(() => currency = c),
-              ),
-          ],
-        ),
-        const SizedBox(height: AppFormSpacing.field),
         LayoutBuilder(
           builder: (context, constraints) {
-            final rateField = Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _label(AssetConfig.fieldAnnualRate),
-                const SizedBox(height: AppFormSpacing.label),
-                AppNumberField(controller: rateCtrl, hintText: '2.5'),
-              ],
-            );
-            final durationField = Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _label(AssetConfig.fieldDuration),
-                const SizedBox(height: AppFormSpacing.label),
-                _durationSelector(
-                  durationMonths,
-                  (v) => setState(() => durationMonths = v),
+            // 两行共享辅助列宽；大字体和长译文在列内换行，不改变左右对齐。
+            var textWidth = 0.0;
+            for (final label in [
+              currency,
+              for (final months in [1, 3, 6, 12, 24, 36, 60])
+                AssetConfig.durationMonths.replaceAll('{m}', '$months'),
+            ]) {
+              final painter = TextPainter(
+                text: TextSpan(
+                  text: label,
+                  style: DefaultTextStyle.of(
+                    context,
+                  ).style.merge(TextStyles.inputText),
                 ),
-              ],
-            );
-            if (constraints.maxWidth < 180 ||
-                MediaQuery.textScalerOf(context).scale(1) > 1.2) {
-              return Column(
-                children: [
-                  rateField,
-                  const SizedBox(height: AppFormSpacing.field),
-                  durationField,
-                ],
-              );
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+                locale: Localizations.maybeLocaleOf(context),
+              )..layout();
+              if (painter.width > textWidth) textWidth = painter.width;
+              painter.dispose();
             }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            final auxiliaryWidth = (textWidth.ceilToDouble() + 48).clamp(
+              0.0,
+              constraints.maxWidth * .45,
+            );
+            Widget label(String value) => Padding(
+              padding: const EdgeInsets.only(bottom: AppFormSpacing.label),
+              child: _label(value),
+            );
+            return Table(
+              columnWidths: {
+                0: const FlexColumnWidth(),
+                1: const FixedColumnWidth(8),
+                2: FixedColumnWidth(auxiliaryWidth),
+              },
+              defaultVerticalAlignment: TableCellVerticalAlignment.middle,
               children: [
-                Expanded(child: rateField),
-                const SizedBox(width: 12),
-                Expanded(child: durationField),
+                TableRow(
+                  children: [
+                    label(AssetConfig.fieldPrincipal),
+                    const SizedBox.shrink(),
+                    const SizedBox.shrink(),
+                  ],
+                ),
+                TableRow(
+                  children: [
+                    AppNumberField(
+                      key: const ValueKey('deposit-principal-input'),
+                      controller: principalCtrl,
+                      hintText: '0.00',
+                    ),
+                    const SizedBox.shrink(),
+                    KeyedSubtree(
+                      key: const ValueKey('deposit-currency-control'),
+                      child: widget.rollover
+                          ? InputDecorator(
+                              decoration: appInputDecoration().copyWith(
+                                enabled: false,
+                              ),
+                              child: Text(
+                                currency,
+                                style: TextStyles.inputText,
+                              ),
+                            )
+                          : _currencySelector(
+                              context,
+                              currency,
+                              (c) => setState(() => currency = c),
+                            ),
+                    ),
+                  ],
+                ),
+                const TableRow(
+                  children: [
+                    SizedBox(height: AppFormSpacing.field),
+                    SizedBox.shrink(),
+                    SizedBox.shrink(),
+                  ],
+                ),
+                TableRow(
+                  children: [
+                    label(AssetConfig.fieldAnnualRate),
+                    const SizedBox.shrink(),
+                    label(AssetConfig.fieldDuration),
+                  ],
+                ),
+                TableRow(
+                  children: [
+                    AppNumberField(
+                      key: const ValueKey('deposit-rate-input'),
+                      controller: rateCtrl,
+                      hintText: '2.5',
+                    ),
+                    const SizedBox.shrink(),
+                    KeyedSubtree(
+                      key: const ValueKey('deposit-duration-control'),
+                      child: _durationSelector(
+                        durationMonths,
+                        (v) => setState(() => durationMonths = v),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             );
           },
@@ -912,7 +955,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
         },
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: AppColors.surface,
@@ -920,12 +963,13 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
             border: Border.all(color: AppColors.controlBorder),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Flexible(
                 child: Text(
                   AssetConfig.durationMonths.replaceAll('{m}', '$selected'),
-                  style: TextStyles.subtitleRegular,
+                  style: TextStyles.inputText,
                 ),
               ),
               const SizedBox(width: 4),
