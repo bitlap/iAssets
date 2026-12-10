@@ -120,7 +120,14 @@ class StockDataManager {
       Map<String, List<DividendRecord>>,
     )
   >
-  loadStocks() => IcloudStorage.loadStocks();
+  loadStocks() async {
+    final data = await IcloudStorage.loadStocks();
+    return (
+      data.$1.map((s) => recalculateStock(s, data.$2[s.symbol])).toList(),
+      data.$2,
+      data.$3,
+    );
+  }
 
   /// 保存股票 + 操作记录 + 派息记录 + 设置到本地
   static Future<void> saveAll(

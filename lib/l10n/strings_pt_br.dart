@@ -782,4 +782,20 @@ const Map<String, String> stringsPtBr = {
   "activityNote": "Nota",
   "activitySaveNote": "Salvar nota",
   "entrySellNet": "Valor líquido da venda",
+  "opAdjustPosition": "Ajustar posição",
+  "positionFinalShares": "Quantidade final de ações",
+  "positionSharesHint": "Informe a quantidade final",
+  "positionTotalCost": "Custo total da posição",
+  "positionCostHint": "Informe o custo total",
+  "positionCostHelper": "Inclua taxas e use o custo informado pela corretora",
+  "positionAverageCost": "Custo médio",
+  "positionAdjustmentHint":
+      "Os ajustes são registrados separadamente. As operações originais são mantidas.",
+  "positionInvalidInput":
+      "A quantidade deve ser maior que 0 e o custo deve ser um número válido.",
+  "positionAdjustmentStale": "A posição mudou. Reabra o formulário.",
+  "positionAdjustmentDeleteConfirm":
+      "Excluir este ajuste recalcula a posição com os registros restantes. Excluir?",
+  "positionPerformanceHint":
+      "O resultado da posição usa o custo ajustado. Os gráficos de retorno e o resultado de hoje excluem diferenças contábeis dos ajustes de posição.",
 };

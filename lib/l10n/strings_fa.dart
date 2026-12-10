@@ -769,4 +769,20 @@ const Map<String, String> stringsFa = {
   "activityNote": "یادداشت",
   "activitySaveNote": "ذخیره یادداشت",
   "entrySellNet": "خالص وجه حاصل از فروش",
+  "opAdjustPosition": "اصلاح موقعیت",
+  "positionFinalShares": "تعداد نهایی سهام",
+  "positionSharesHint": "تعداد نهایی سهام را وارد کنید",
+  "positionTotalCost": "کل هزینه موقعیت",
+  "positionCostHint": "کل هزینه را وارد کنید",
+  "positionCostHelper": "شامل کارمزد، مطابق هزینه موقعیت نزد کارگزار",
+  "positionAverageCost": "میانگین هزینه",
+  "positionAdjustmentHint":
+      "اصلاحات جداگانه ثبت می‌شوند. معاملات اصلی حفظ می‌شوند.",
+  "positionInvalidInput":
+      "تعداد سهام باید بیشتر از 0 و هزینه یک عدد معتبر باشد.",
+  "positionAdjustmentStale": "موقعیت تغییر کرده است. فرم را دوباره باز کنید.",
+  "positionAdjustmentDeleteConfirm":
+      "با حذف این اصلاح، موقعیت از روی سوابق باقی‌مانده محاسبه می‌شود. حذف شود؟",
+  "positionPerformanceHint":
+      "سود و زیان موقعیت بر اساس هزینه اصلاح‌شده محاسبه می‌شود. نمودار بازده و سود و زیان امروز، تغییرات حسابداری ناشی از اصلاح موقعیت را شامل نمی‌شوند.",
 };

@@ -68,6 +68,8 @@ List<Map<String, dynamic>> recordsToJson(
                   'amount': r.amount,
                   'shares': r.shares,
                   'fee': r.fee,
+                  if (r.adjustment != null)
+                    'adjustment': r.adjustment!.toJson(),
                 },
               )
               .toList(),
@@ -81,6 +83,13 @@ Map<String, List<OperationRecord>> recordsFromJson(
 ) {
   final map = <String, List<OperationRecord>>{};
   for (final entry in json) {
+    for (final record in entry['records'] as List) {
+      if ((record['action'] == 'adjust' ||
+              record['type'] == 'positionAdjustment') &&
+          record['adjustment'] == null) {
+        throw const FormatException('Missing position adjustment snapshot');
+      }
+    }
     map[entry['symbol'] as String] = (entry['records'] as List)
         .map(
           (r) => OperationRecord(
@@ -96,6 +105,11 @@ Map<String, List<OperationRecord>> recordsFromJson(
             amount: (r['amount'] as num).toDouble(),
             shares: (r['shares'] as num).toDouble(),
             fee: (r['fee'] as num?)?.toDouble() ?? 0.0,
+            adjustment: r['adjustment'] == null
+                ? null
+                : PositionAdjustment.fromJson(
+                    (r['adjustment'] as Map).cast<String, dynamic>(),
+                  ),
           ),
         )
         .toList();

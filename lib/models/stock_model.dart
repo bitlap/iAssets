@@ -88,6 +88,8 @@ class OperationRecord {
   final double amount;
   final double shares;
   final double fee; // 交易手续费（可选，默认0）
+  final PositionAdjustment? adjustment;
+  bool get isAdjustment => adjustment != null;
 
   OperationRecord({
     required this.date,
@@ -98,6 +100,7 @@ class OperationRecord {
     required this.amount,
     required this.shares,
     this.fee = 0.0,
+    this.adjustment,
   }) : operationTime = operationTime ?? DateTime.now();
 
   /// 复制并修改
@@ -110,6 +113,7 @@ class OperationRecord {
     double? amount,
     double? shares,
     double? fee,
+    PositionAdjustment? adjustment,
   }) {
     return OperationRecord(
       date: date ?? this.date,
@@ -120,7 +124,59 @@ class OperationRecord {
       amount: amount ?? this.amount,
       shares: shares ?? this.shares,
       fee: fee ?? this.fee,
+      adjustment: adjustment ?? this.adjustment,
     );
+  }
+}
+
+/// 持仓校正是绝对快照，独立于买卖现金流；原始成交记录保持不变。
+class PositionAdjustment {
+  final double beforeShares, beforeCost, shares, cost, referencePrice;
+  const PositionAdjustment({
+    required this.beforeShares,
+    required this.beforeCost,
+    required this.shares,
+    required this.cost,
+    required this.referencePrice,
+  });
+
+  /// 以校正时行情计算账面变化，收益快照排除此差额。
+  double get profitChange =>
+      referencePrice * (shares - beforeShares) - (cost - beforeCost);
+
+  bool get isValid =>
+      [
+        beforeShares,
+        beforeCost,
+        shares,
+        cost,
+        referencePrice,
+        profitChange,
+      ].every((v) => v.isFinite) &&
+      beforeShares >= 0 &&
+      shares > 0 &&
+      referencePrice >= 0;
+
+  Map<String, dynamic> toJson() => {
+    'beforeShares': beforeShares,
+    'beforeCost': beforeCost,
+    'shares': shares,
+    'cost': cost,
+    'referencePrice': referencePrice,
+  };
+
+  factory PositionAdjustment.fromJson(Map<String, dynamic> json) {
+    final value = PositionAdjustment(
+      beforeShares: (json['beforeShares'] as num).toDouble(),
+      beforeCost: (json['beforeCost'] as num).toDouble(),
+      shares: (json['shares'] as num).toDouble(),
+      cost: (json['cost'] as num).toDouble(),
+      referencePrice: (json['referencePrice'] as num).toDouble(),
+    );
+    if (!value.isValid) {
+      throw const FormatException('Invalid position adjustment');
+    }
+    return value;
   }
 }
 

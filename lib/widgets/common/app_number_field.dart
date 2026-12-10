@@ -8,7 +8,8 @@ import 'form_sheet.dart';
 
 /// 将不同小数键盘的输入统一为表单可解析的标准数字文本。
 class LocalizedDecimalInputFormatter extends TextInputFormatter {
-  const LocalizedDecimalInputFormatter();
+  final bool allowNegative;
+  const LocalizedDecimalInputFormatter({this.allowNegative = false});
 
   @override
   TextEditingValue formatEditUpdate(
@@ -34,10 +35,14 @@ class LocalizedDecimalInputFormatter extends TextInputFormatter {
     final replacesSelection = !oldValue.selection.isCollapsed;
     if (symbols.GROUP_SEP == '.' &&
         (oldValue.text.isEmpty || inserted > 1 || replacesSelection) &&
-        RegExp(r'^\d{1,3}(?:\.\d{3})+$').hasMatch(digits)) {
+        RegExp(
+          r'^\d{1,3}(?:\.\d{3})+$',
+        ).hasMatch(digits.replaceFirst(RegExp(r'^-'), ''))) {
       return oldValue;
     }
-    return RegExp(r'^\d*\.?\d*$').hasMatch(normalized)
+    return RegExp(
+          allowNegative ? r'^-?\d*\.?\d*$' : r'^\d*\.?\d*$',
+        ).hasMatch(normalized)
         ? newValue.copyWith(text: normalized)
         : oldValue;
   }
@@ -49,6 +54,7 @@ class AppNumberField extends StatelessWidget {
   final String hintText;
   final String? label;
   final bool autoFocus;
+  final bool allowNegative;
 
   const AppNumberField({
     super.key,
@@ -56,6 +62,7 @@ class AppNumberField extends StatelessWidget {
     required this.hintText,
     this.label,
     this.autoFocus = false,
+    this.allowNegative = false,
   });
 
   /// 统一的输入框装饰
@@ -96,8 +103,13 @@ class AppNumberField extends StatelessWidget {
         ],
         TextField(
           controller: controller,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [const LocalizedDecimalInputFormatter()],
+          keyboardType: TextInputType.numberWithOptions(
+            decimal: true,
+            signed: allowNegative,
+          ),
+          inputFormatters: [
+            LocalizedDecimalInputFormatter(allowNegative: allowNegative),
+          ],
           style: TextStyles.inputText,
           decoration: _decoration(hintText),
         ),

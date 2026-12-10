@@ -712,4 +712,17 @@ const Map<String, String> stringsJa = {
   "activityNote": "メモ",
   "activitySaveNote": "メモを保存",
   "entrySellNet": "売却手取額",
+  "opAdjustPosition": "保有情報を修正",
+  "positionFinalShares": "修正後の株数",
+  "positionSharesHint": "最終的な保有株数を入力",
+  "positionTotalCost": "保有総コスト",
+  "positionCostHint": "保有総コストを入力",
+  "positionCostHelper": "手数料を含む証券会社の保有コストを入力",
+  "positionAverageCost": "平均コスト",
+  "positionAdjustmentHint": "修正は個別に記録し、元の取引記録は保持します。",
+  "positionInvalidInput": "株数は0より大きく、コストは有効な数値で入力してください。",
+  "positionAdjustmentStale": "保有情報が変わりました。フォームを開き直してください。",
+  "positionAdjustmentDeleteConfirm": "この修正を削除すると、残りの記録から保有情報を再計算します。削除しますか？",
+  "positionPerformanceHint":
+      "保有損益は修正後のコストで計算します。収益グラフと当日損益には保有情報修正による帳簿上の差額を含めません。",
 };

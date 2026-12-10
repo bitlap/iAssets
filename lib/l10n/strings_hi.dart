@@ -770,4 +770,20 @@ const Map<String, String> stringsHi = {
   "activityNote": "नोट",
   "activitySaveNote": "नोट सहेजें",
   "entrySellNet": "बिक्री की शुद्ध प्राप्ति",
+  "opAdjustPosition": "पोज़िशन सुधारें",
+  "positionFinalShares": "अंतिम शेयर संख्या",
+  "positionSharesHint": "अंतिम शेयर संख्या भरें",
+  "positionTotalCost": "पोज़िशन की कुल लागत",
+  "positionCostHint": "कुल लागत भरें",
+  "positionCostHelper": "शुल्क सहित ब्रोकर की पोज़िशन लागत का उपयोग करें",
+  "positionAverageCost": "औसत लागत",
+  "positionAdjustmentHint":
+      "सुधार अलग दर्ज किए जाते हैं। मूल लेनदेन सुरक्षित रहते हैं।",
+  "positionInvalidInput":
+      "शेयर संख्या 0 से अधिक और लागत एक मान्य संख्या होनी चाहिए।",
+  "positionAdjustmentStale": "पोज़िशन बदल गई है। फ़ॉर्म फिर से खोलें।",
+  "positionAdjustmentDeleteConfirm":
+      "यह सुधार हटाने पर शेष रिकॉर्ड से पोज़िशन की पुनर्गणना होगी। हटाएं?",
+  "positionPerformanceHint":
+      "पोज़िशन का लाभ-हानि सुधारी गई लागत से गणना होता है। रिटर्न चार्ट और आज के लाभ-हानि में पोज़िशन सुधार के लेखांकन अंतर शामिल नहीं होते।",
 };

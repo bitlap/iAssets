@@ -771,4 +771,20 @@ const Map<String, String> stringsUk = {
   "activityNote": "Нотатка",
   "activitySaveNote": "Зберегти нотатку",
   "entrySellNet": "Чиста виручка від продажу",
+  "opAdjustPosition": "Скоригувати позицію",
+  "positionFinalShares": "Підсумкова кількість акцій",
+  "positionSharesHint": "Введіть підсумкову кількість",
+  "positionTotalCost": "Загальна вартість позиції",
+  "positionCostHint": "Введіть загальну вартість",
+  "positionCostHelper": "З комісіями, за даними брокера",
+  "positionAverageCost": "Середня вартість",
+  "positionAdjustmentHint":
+      "Коригування записуються окремо. Початкові угоди зберігаються.",
+  "positionInvalidInput":
+      "Кількість акцій має бути більшою за 0, а вартість — допустимим числом.",
+  "positionAdjustmentStale": "Позиція змінилася. Відкрийте форму знову.",
+  "positionAdjustmentDeleteConfirm":
+      "Видалення коригування перерахує позицію за рештою записів. Видалити?",
+  "positionPerformanceHint":
+      "Прибуток і збиток позиції обчислюються за скоригованою вартістю. Графіки дохідності та результат за сьогодні не враховують облікові зміни від коригувань позиції.",
 };

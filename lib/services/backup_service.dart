@@ -66,6 +66,15 @@ class BackupService {
         return false;
       }
 
+      // 校正快照必须先完整解析，不能先覆盖股票再发现记录损坏。
+      final importedOperations = data['operationRecords'] == null
+          ? null
+          : recordsFromJson(
+              (data['operationRecords'] as List)
+                  .map((r) => (r as Map).cast<String, dynamic>())
+                  .toList(),
+            );
+
       // 备份当前数据到 .bak
       await _backupCurrent();
       ProService.instance.requirePro();
@@ -85,12 +94,15 @@ class BackupService {
 
       // 导入操作记录
       if (data['operationRecords'] != null) {
-        final opsList = (data['operationRecords'] as List)
-            .map((e) => e as Map<String, dynamic>)
-            .toList();
-        final ops = recordsFromJson(opsList);
-        // 需要连同股票一起保存
-        final (stocks, _, _) = await IcloudStorage.loadStocks();
+        final ops = importedOperations!;
+        // 同时导入股票时使用备份原始快照，避免旧校正混入新备份。
+        final stocks = data['stocks'] != null
+            ? stocksFromJson(
+                (data['stocks'] as List)
+                    .map((r) => (r as Map).cast<String, dynamic>())
+                    .toList(),
+              )
+            : (await IcloudStorage.loadStocks()).$1;
         await IcloudStorage.saveStocks(stocks, ops, null);
       }
 

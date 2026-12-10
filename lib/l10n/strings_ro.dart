@@ -782,4 +782,20 @@ const Map<String, String> stringsRo = {
   "activityNote": "Notă",
   "activitySaveNote": "Salvează nota",
   "entrySellNet": "Încasări nete din vânzare",
+  "opAdjustPosition": "Corectează poziția",
+  "positionFinalShares": "Număr final de acțiuni",
+  "positionSharesHint": "Introdu numărul final",
+  "positionTotalCost": "Costul total al poziției",
+  "positionCostHint": "Introdu costul total",
+  "positionCostHelper": "Include comisioanele, conform costului de la broker",
+  "positionAverageCost": "Cost mediu",
+  "positionAdjustmentHint":
+      "Corecțiile sunt înregistrate separat. Tranzacțiile originale sunt păstrate.",
+  "positionInvalidInput":
+      "Numărul trebuie să depășească 0, iar costul să fie un număr valid.",
+  "positionAdjustmentStale": "Poziția s-a schimbat. Redeschide formularul.",
+  "positionAdjustmentDeleteConfirm":
+      "Ștergerea corecției recalculează poziția din înregistrările rămase. Ștergi?",
+  "positionPerformanceHint":
+      "Rezultatul poziției folosește costul corectat. Graficele de randament și rezultatul de azi exclud modificările contabile din corecțiile de poziție.",
 };

@@ -774,4 +774,20 @@ const Map<String, String> stringsId = {
   "activityNote": "Catatan",
   "activitySaveNote": "Simpan catatan",
   "entrySellNet": "Hasil bersih penjualan",
+  "opAdjustPosition": "Koreksi posisi",
+  "positionFinalShares": "Jumlah saham akhir",
+  "positionSharesHint": "Masukkan jumlah saham akhir",
+  "positionTotalCost": "Total biaya posisi",
+  "positionCostHint": "Masukkan total biaya",
+  "positionCostHelper": "Termasuk biaya, sesuai biaya posisi di broker",
+  "positionAverageCost": "Biaya rata-rata",
+  "positionAdjustmentHint":
+      "Koreksi dicatat terpisah. Transaksi asli tetap disimpan.",
+  "positionInvalidInput":
+      "Jumlah saham harus lebih dari 0 dan biaya harus berupa angka valid.",
+  "positionAdjustmentStale": "Posisi telah berubah. Buka kembali formulir.",
+  "positionAdjustmentDeleteConfirm":
+      "Menghapus koreksi ini menghitung ulang posisi dari catatan yang tersisa. Hapus?",
+  "positionPerformanceHint":
+      "Laba/rugi posisi memakai biaya yang dikoreksi. Grafik imbal hasil dan laba/rugi hari ini tidak mencakup perubahan pembukuan dari koreksi posisi.",
 };

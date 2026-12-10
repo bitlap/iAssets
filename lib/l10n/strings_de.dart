@@ -794,4 +794,21 @@ const Map<String, String> stringsDe = {
   "activityNote": "Notiz",
   "activitySaveNote": "Notiz speichern",
   "entrySellNet": "Nettoverkaufserlös",
+  "opAdjustPosition": "Position korrigieren",
+  "positionFinalShares": "Endgültige Stückzahl",
+  "positionSharesHint": "Endgültige Stückzahl eingeben",
+  "positionTotalCost": "Gesamte Positionskosten",
+  "positionCostHint": "Gesamte Positionskosten eingeben",
+  "positionCostHelper": "Inklusive Gebühren, gemäß den Kosten beim Broker",
+  "positionAverageCost": "Durchschnittskosten",
+  "positionAdjustmentHint":
+      "Korrekturen werden separat erfasst. Ursprüngliche Transaktionen bleiben erhalten.",
+  "positionInvalidInput":
+      "Die Stückzahl muss größer als 0 und der Kostenwert gültig sein.",
+  "positionAdjustmentStale":
+      "Die Position hat sich geändert. Öffnen Sie das Formular erneut.",
+  "positionAdjustmentDeleteConfirm":
+      "Diese Korrektur löschen und die Position aus den übrigen Einträgen neu berechnen?",
+  "positionPerformanceHint":
+      "Der Positionsgewinn/-verlust verwendet die korrigierten Kosten. Renditekurven und der heutige Gewinn/Verlust schließen buchhalterische Änderungen durch Positionskorrekturen aus.",
 };

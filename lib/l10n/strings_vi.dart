@@ -768,4 +768,20 @@ const Map<String, String> stringsVi = {
   "activityNote": "Ghi chú",
   "activitySaveNote": "Lưu ghi chú",
   "entrySellNet": "Tiền bán ròng",
+  "opAdjustPosition": "Điều chỉnh vị thế",
+  "positionFinalShares": "Số cổ phiếu cuối cùng",
+  "positionSharesHint": "Nhập số cổ phiếu cuối cùng",
+  "positionTotalCost": "Tổng chi phí vị thế",
+  "positionCostHint": "Nhập tổng chi phí",
+  "positionCostHelper": "Gồm phí, theo chi phí vị thế tại công ty chứng khoán",
+  "positionAverageCost": "Chi phí trung bình",
+  "positionAdjustmentHint":
+      "Điều chỉnh được ghi riêng. Giao dịch gốc được giữ lại.",
+  "positionInvalidInput":
+      "Số cổ phiếu phải lớn hơn 0 và chi phí phải là số hợp lệ.",
+  "positionAdjustmentStale": "Vị thế đã thay đổi. Hãy mở lại biểu mẫu.",
+  "positionAdjustmentDeleteConfirm":
+      "Xóa điều chỉnh này sẽ tính lại vị thế từ các bản ghi còn lại. Xóa?",
+  "positionPerformanceHint":
+      "Lãi/lỗ vị thế được tính theo chi phí đã điều chỉnh. Biểu đồ lợi nhuận và lãi/lỗ hôm nay không tính chênh lệch kế toán do điều chỉnh vị thế.",
 };

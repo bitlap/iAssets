@@ -1,3 +1,4 @@
+import '../utils/stock_calculator.dart';
 import '../models/asset_activity.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -70,6 +71,20 @@ class IcloudStorage {
     }
   }
 
+  /// 操作记录是持仓计算的权威来源，校正必须原子落盘成功后才更新页面。
+  static Future<void> saveOperationRecords(
+    Map<String, List<OperationRecord>> records,
+  ) async {
+    await ensureInit();
+    await writeJson(
+      _localPath!,
+      recordsFile,
+      recordsToJson(records),
+      requireSuccess: true,
+    );
+    await _syncToCloud(recordsFile);
+  }
+
   /// 从本地加载股票和记录
   static Future<
     (
@@ -90,7 +105,14 @@ class IcloudStorage {
     final dividendRecords = dividendRecordsFromJson(
       await readJson(_localPath!, dividendRecordsFile),
     );
-    return (stocks, records, dividendRecords);
+    // 含校正的记录优先于股票缓存，资产总览及备份读取也得到一致结果。
+    final corrected = stocks.map((stock) {
+      final history = records[stock.symbol] ?? [];
+      return history.any((r) => r.isAdjustment)
+          ? StockCalculator.recalculateFromRecords(stock, history)
+          : stock;
+    }).toList();
+    return (corrected, records, dividendRecords);
   }
 
   /// 保存设置到本地 + 同步 iCloud

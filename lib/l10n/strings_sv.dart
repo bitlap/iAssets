@@ -775,4 +775,20 @@ const Map<String, String> stringsSv = {
   "activityNote": "Anteckning",
   "activitySaveNote": "Spara anteckning",
   "entrySellNet": "Nettoförsäljningslikvid",
+  "opAdjustPosition": "Korrigera position",
+  "positionFinalShares": "Slutligt antal aktier",
+  "positionSharesHint": "Ange slutligt antal aktier",
+  "positionTotalCost": "Total positionskostnad",
+  "positionCostHint": "Ange total kostnad",
+  "positionCostHelper": "Inklusive avgifter, enligt mäklarens positionskostnad",
+  "positionAverageCost": "Genomsnittskostnad",
+  "positionAdjustmentHint":
+      "Korrigeringar registreras separat. Ursprungliga affärer behålls.",
+  "positionInvalidInput":
+      "Antalet måste överstiga 0 och kostnaden vara ett giltigt tal.",
+  "positionAdjustmentStale": "Positionen har ändrats. Öppna formuläret igen.",
+  "positionAdjustmentDeleteConfirm":
+      "Om korrigeringen tas bort räknas positionen om från återstående poster. Ta bort?",
+  "positionPerformanceHint":
+      "Positionens resultat använder den korrigerade kostnaden. Avkastningsgrafer och dagens resultat utesluter bokföringsändringar från positionskorrigeringar.",
 };

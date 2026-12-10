@@ -775,4 +775,20 @@ const Map<String, String> stringsNb = {
   "activityNote": "Notat",
   "activitySaveNote": "Lagre notat",
   "entrySellNet": "Netto salgsinntekt",
+  "opAdjustPosition": "Korriger posisjon",
+  "positionFinalShares": "Endelig antall aksjer",
+  "positionSharesHint": "Skriv inn endelig antall aksjer",
+  "positionTotalCost": "Samlet posisjonskostnad",
+  "positionCostHint": "Skriv inn samlet kostnad",
+  "positionCostHelper": "Inkludert gebyrer, etter meglerens posisjonskostnad",
+  "positionAverageCost": "Gjennomsnittskostnad",
+  "positionAdjustmentHint":
+      "Korrigeringer registreres separat. Opprinnelige handler beholdes.",
+  "positionInvalidInput":
+      "Antallet må være over 0, og kostnaden må være et gyldig tall.",
+  "positionAdjustmentStale": "Posisjonen er endret. Åpne skjemaet på nytt.",
+  "positionAdjustmentDeleteConfirm":
+      "Sletting av korrigeringen beregner posisjonen på nytt fra de øvrige postene. Slette?",
+  "positionPerformanceHint":
+      "Posisjonsresultatet bruker den korrigerte kostnaden. Avkastningsgrafer og dagens resultat utelater regnskapsendringer fra posisjonskorrigeringer.",
 };

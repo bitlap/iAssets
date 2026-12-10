@@ -787,4 +787,20 @@ const Map<String, String> stringsFil = {
   "activityNote": "Tala",
   "activitySaveNote": "I-save ang tala",
   "entrySellNet": "Netong pinagbentahan",
+  "opAdjustPosition": "Iwasto ang posisyon",
+  "positionFinalShares": "Panghuling bilang ng share",
+  "positionSharesHint": "Ilagay ang panghuling bilang",
+  "positionTotalCost": "Kabuuang halaga ng posisyon",
+  "positionCostHint": "Ilagay ang kabuuang halaga",
+  "positionCostHelper": "Kasama ang bayarin, ayon sa halaga sa broker",
+  "positionAverageCost": "Karaniwang halaga",
+  "positionAdjustmentHint":
+      "Hiwalay na itinatala ang pagwawasto. Nananatili ang orihinal na mga transaksyon.",
+  "positionInvalidInput":
+      "Dapat higit sa 0 ang bilang at wastong numero ang halaga.",
+  "positionAdjustmentStale": "Nagbago ang posisyon. Buksan muli ang form.",
+  "positionAdjustmentDeleteConfirm":
+      "Muling kakalkulahin ang posisyon mula sa natitirang tala kapag binura ito. Burahin?",
+  "positionPerformanceHint":
+      "Ginagamit sa kita/lugi ng posisyon ang iwinastong halaga. Hindi kasama sa mga tsart ng return at kita/lugi ngayon ang pagbabagong pang-accounting mula sa pagwawasto.",
 };

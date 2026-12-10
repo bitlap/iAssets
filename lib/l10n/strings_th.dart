@@ -759,4 +759,20 @@ const Map<String, String> stringsTh = {
   "activityNote": "หมายเหตุ",
   "activitySaveNote": "บันทึกหมายเหตุ",
   "entrySellNet": "เงินสุทธิจากการขาย",
+  "opAdjustPosition": "ปรับแก้สถานะ",
+  "positionFinalShares": "จำนวนหุ้นสุดท้าย",
+  "positionSharesHint": "กรอกจำนวนหุ้นสุดท้าย",
+  "positionTotalCost": "ต้นทุนรวมของสถานะ",
+  "positionCostHint": "กรอกต้นทุนรวม",
+  "positionCostHelper": "รวมค่าธรรมเนียม โดยใช้ต้นทุนสถานะจากโบรกเกอร์",
+  "positionAverageCost": "ต้นทุนเฉลี่ย",
+  "positionAdjustmentHint":
+      "บันทึกการปรับแก้แยกต่างหากและเก็บรายการซื้อขายเดิมไว้",
+  "positionInvalidInput":
+      "จำนวนหุ้นต้องมากกว่า 0 และต้นทุนต้องเป็นตัวเลขที่ถูกต้อง",
+  "positionAdjustmentStale": "สถานะเปลี่ยนแปลงแล้ว กรุณาเปิดแบบฟอร์มใหม่",
+  "positionAdjustmentDeleteConfirm":
+      "การลบการปรับแก้นี้จะคำนวณสถานะใหม่จากรายการที่เหลือ ต้องการลบหรือไม่?",
+  "positionPerformanceHint":
+      "กำไรขาดทุนของสถานะคำนวณจากต้นทุนที่ปรับแก้แล้ว กราฟผลตอบแทนและกำไรขาดทุนวันนี้ไม่รวมผลต่างทางบัญชีจากการปรับแก้สถานะ",
 };

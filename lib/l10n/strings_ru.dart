@@ -778,4 +778,20 @@ const Map<String, String> stringsRu = {
   "activityNote": "Заметка",
   "activitySaveNote": "Сохранить заметку",
   "entrySellNet": "Чистая выручка от продажи",
+  "opAdjustPosition": "Скорректировать позицию",
+  "positionFinalShares": "Итоговое число акций",
+  "positionSharesHint": "Введите итоговое число акций",
+  "positionTotalCost": "Общая стоимость позиции",
+  "positionCostHint": "Введите общую стоимость",
+  "positionCostHelper": "С учётом комиссий, по данным брокера",
+  "positionAverageCost": "Средняя стоимость",
+  "positionAdjustmentHint":
+      "Корректировки записываются отдельно. Исходные сделки сохраняются.",
+  "positionInvalidInput":
+      "Число акций должно быть больше 0, а стоимость — допустимым числом.",
+  "positionAdjustmentStale": "Позиция изменилась. Откройте форму заново.",
+  "positionAdjustmentDeleteConfirm":
+      "После удаления корректировки позиция будет пересчитана по оставшимся записям. Удалить?",
+  "positionPerformanceHint":
+      "Прибыль и убыток позиции рассчитываются по скорректированной стоимости. Графики доходности и результат за сегодня не включают учётные изменения от корректировок позиции.",
 };

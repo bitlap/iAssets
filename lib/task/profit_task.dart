@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:workmanager/workmanager.dart';
 import '../config/app_config.dart';
-import '../models/stock_search_models.dart';
 import '../services/settings_service.dart';
 import '../services/stock_data_manager.dart';
 import '../services/stock_quote_service.dart';
@@ -15,60 +14,7 @@ import '../utils/stock_calculator.dart';
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     try {
-      final data = await StockDataManager.loadStocks();
-      final stocks = data.$1;
-      final records = data.$2;
-      final dividendRecords = data.$3;
-
-      // 获取最新行情，再计算盈亏
-      if (stocks.isNotEmpty) {
-        final searchResults = stocks
-            .map(
-              (s) => StockSearchResult(
-                code: s.symbol,
-                name: s.companyName,
-                market: s.marketType,
-                secid: s.secid,
-              ),
-            )
-            .toList();
-        final quotes = await StockQuoteService().getStockQuotesBatch(
-          searchResults,
-        );
-        for (final stock in stocks) {
-          final secid = stock.secid;
-          final quote = quotes[secid];
-          if (quote != null) {
-            final idx = stocks.indexWhere((s) => s.symbol == stock.symbol);
-            if (idx != -1) {
-              stocks[idx] = stock.copyWith(
-                currentPrice: quote.currentPrice,
-                changePercent: quote.changePercent,
-              );
-              stocks[idx] = StockCalculator.recalculateFromRecords(
-                stocks[idx],
-                records[stock.symbol] ?? [],
-              );
-            }
-          }
-        }
-      }
-
-      await ExchangeRateService().fetchRates();
-      final currency = await _readCurrency();
-      final summary = StockCalculator.calculateAssetSummary(
-        stocks,
-        records,
-        dividendRecords,
-        currency,
-      );
-      await StockDataManager.recordProfitIfNeeded(
-        summary.totalProfit,
-        currency,
-      );
-      debugPrint(
-        '[${DateTime.now().toString().substring(11, 19)}][WorkManager] ===> 后台任务执行成功 totalProfit: ${summary.totalProfit} ($currency)',
-      );
+      await updateBackgroundProfit();
     } catch (e) {
       debugPrint(
         '[${DateTime.now().toString().substring(11, 19)}][WorkManager] ===> 后台任务失败: $e',
@@ -76,6 +22,37 @@ void callbackDispatcher() {
     }
     return Future.value(true);
   });
+}
+
+/// 前后台共用行情币种换算和持仓校正口径；校正差额不得成为后台收益。
+Future<void> updateBackgroundProfit({StockQuoteService? quoteService}) async {
+  final data = await StockDataManager.loadStocks();
+  var stocks = data.$1;
+  final records = data.$2;
+  final dividendRecords = data.$3;
+  await ExchangeRateService().fetchRates();
+  if (stocks.isNotEmpty) {
+    final quotes = await StockDataManager.fetchQuotes(
+      quoteService ?? StockQuoteService(),
+      stocks,
+    );
+    stocks = StockDataManager.applyQuotes(stocks, quotes, records);
+  }
+  final currency = await _readCurrency();
+  final summary = StockCalculator.calculateAssetSummary(
+    stocks,
+    records,
+    dividendRecords,
+    currency,
+  );
+  await StockDataManager.recordProfitIfNeeded(
+    summary.totalProfit -
+        StockCalculator.performanceAdjustment(stocks, records, currency),
+    currency,
+  );
+  debugPrint(
+    '[${DateTime.now().toString().substring(11, 19)}][WorkManager] ===> 后台任务执行成功 totalProfit: ${summary.totalProfit} ($currency)',
+  );
 }
 
 Future<String> _readCurrency() async {

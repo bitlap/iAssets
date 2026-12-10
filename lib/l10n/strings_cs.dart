@@ -771,4 +771,20 @@ const Map<String, String> stringsCs = {
   "activityNote": "Poznámka",
   "activitySaveNote": "Uložit poznámku",
   "entrySellNet": "Čistý výnos z prodeje",
+  "opAdjustPosition": "Opravit pozici",
+  "positionFinalShares": "Konečný počet akcií",
+  "positionSharesHint": "Zadejte konečný počet akcií",
+  "positionTotalCost": "Celkové náklady pozice",
+  "positionCostHint": "Zadejte celkové náklady",
+  "positionCostHelper": "Včetně poplatků, podle nákladů u brokera",
+  "positionAverageCost": "Průměrné náklady",
+  "positionAdjustmentHint":
+      "Opravy se ukládají samostatně. Původní obchody zůstávají zachovány.",
+  "positionInvalidInput":
+      "Počet musí být větší než 0 a náklady musí být platné číslo.",
+  "positionAdjustmentStale": "Pozice se změnila. Otevřete formulář znovu.",
+  "positionAdjustmentDeleteConfirm":
+      "Smazání opravy přepočítá pozici ze zbývajících záznamů. Smazat?",
+  "positionPerformanceHint":
+      "Výsledek pozice používá opravené náklady. Grafy výnosů a dnešní výsledek nezahrnují účetní změny způsobené opravami pozice.",
 };

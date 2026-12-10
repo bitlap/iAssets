@@ -775,4 +775,21 @@ const Map<String, String> stringsTr = {
   "activityNote": "Not",
   "activitySaveNote": "Notu kaydet",
   "entrySellNet": "Net satış geliri",
+  "opAdjustPosition": "Pozisyonu düzelt",
+  "positionFinalShares": "Son hisse adedi",
+  "positionSharesHint": "Son hisse adedini girin",
+  "positionTotalCost": "Toplam pozisyon maliyeti",
+  "positionCostHint": "Toplam maliyeti girin",
+  "positionCostHelper":
+      "Ücretler dahil, aracı kurumun pozisyon maliyetini kullanın",
+  "positionAverageCost": "Ortalama maliyet",
+  "positionAdjustmentHint":
+      "Düzeltmeler ayrı kaydedilir. Asıl işlemler korunur.",
+  "positionInvalidInput":
+      "Hisse adedi 0’dan büyük, maliyet geçerli bir sayı olmalıdır.",
+  "positionAdjustmentStale": "Pozisyon değişti. Formu yeniden açın.",
+  "positionAdjustmentDeleteConfirm":
+      "Bu düzeltme silinince pozisyon kalan kayıtlardan yeniden hesaplanır. Silinsin mi?",
+  "positionPerformanceHint":
+      "Pozisyon kâr/zararı düzeltilmiş maliyeti kullanır. Getiri grafikleri ve bugünkü kâr/zarar, pozisyon düzeltmelerinin muhasebe farklarını içermez.",
 };

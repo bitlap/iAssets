@@ -1,3 +1,4 @@
+import '../stock/position_adjustment_sheet.dart';
 import '../stock/stock_logo.dart';
 import 'record_card_sizing.dart';
 import '../stock/stock_entry_header.dart';
@@ -102,7 +103,9 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
               confirmDismiss: (_) => ConfirmDeleteDialog.show(
                 context,
                 title: AppConfig.btnConfirm,
-                content: StockConfig.recordsDeleteOpConfirm,
+                content: record.isAdjustment
+                    ? L10n.t('positionAdjustmentDeleteConfirm')
+                    : StockConfig.recordsDeleteOpConfirm,
               ),
               onDismissed: (_) {
                 setState(() => allRecords.removeAt(index));
@@ -122,7 +125,7 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      _icon(isBuy),
+                      _icon(isBuy, record.isAdjustment),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -153,14 +156,18 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
     );
   }
 
-  Widget _icon(bool isBuy) {
+  Widget _icon(bool isBuy, bool adjustment) {
     return Container(
       width: 36,
       height: 36,
       decoration: BoxDecoration(
-        color: (isBuy ? AppColors.rise : AppColors.fall).withValues(
-          alpha: 0.15,
-        ),
+        color:
+            (adjustment
+                    ? AppColors.accent
+                    : isBuy
+                    ? AppColors.rise
+                    : AppColors.fall)
+                .withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(10),
       ),
       child: ClipRRect(
@@ -190,10 +197,18 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
             alignment: AlignmentDirectional.centerEnd,
             child: SensitiveText(
               textAlign: TextAlign.end,
-              '${isBuy ? "+" : "-"}${CurrencyUtil.formatRate(record.shares)}${StockConfig.stockSharesSuffix}',
+              '${record.isAdjustment
+                  ? ''
+                  : isBuy
+                  ? "+"
+                  : "-"}${CurrencyUtil.formatRate(record.adjustment?.shares ?? record.shares)}${StockConfig.stockSharesSuffix}',
               style: TextStyles.body13.copyWith(
                 fontWeight: FontWeight.bold,
-                color: isBuy ? AppColors.rise : AppColors.fall,
+                color: record.isAdjustment
+                    ? AppColors.accent
+                    : isBuy
+                    ? AppColors.rise
+                    : AppColors.fall,
               ),
             ),
           ),
@@ -206,7 +221,9 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Expanded(
-        child: record.amount > 0
+        child: record.isAdjustment
+            ? Text(L10n.t('positionTotalCost'), style: TextStyles.caption)
+            : record.amount > 0
             ? SensitiveText(
                 '${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}',
                 style: TextStyles.caption,
@@ -216,10 +233,14 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
       const SizedBox(width: 12),
       Expanded(
         child: SensitiveText(
-          '${CurrencyUtil.getSymbol(widget.stock.currency)}${CurrencyUtil.formatRate(record.amount * record.shares)}',
+          '${CurrencyUtil.getSymbol(widget.stock.currency)}${CurrencyUtil.formatRate(record.adjustment?.cost ?? record.amount * record.shares)}',
           textAlign: TextAlign.end,
           style: TextStyles.smallBold.copyWith(
-            color: isBuy ? AppColors.rise : AppColors.fall,
+            color: record.isAdjustment
+                ? AppColors.accent
+                : isBuy
+                ? AppColors.rise
+                : AppColors.fall,
           ),
         ),
       ),
@@ -231,6 +252,42 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
     int index,
     OperationRecord record,
   ) {
+    if (record.adjustment case final adjustment?) {
+      showAppBottomSheet<void>(
+        context: context,
+        builder: (_) => AppActionSheet(
+          title: L10n.t('opAdjustPosition'),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppFormSpacing.field,
+            children: [
+              StockEntryHeader(stock: widget.stock),
+              PositionAdjustmentPreview(
+                stock: widget.stock,
+                beforeShares: adjustment.beforeShares,
+                beforeCost: adjustment.beforeCost,
+                shares: adjustment.shares,
+                cost: adjustment.cost,
+              ),
+              Text(
+                DateFormat(
+                  StockConfig.recordsDateTimePattern,
+                ).format(record.operationTime),
+                style: TextStyles.caption,
+                textAlign: TextAlign.center,
+              ),
+              Text(
+                L10n.t('positionAdjustmentHint'),
+                style: TextStyles.caption,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      );
+      return;
+    }
     showAppBottomSheet<void>(
       context: context,
       builder: (_) => _OperationRecordEditor(

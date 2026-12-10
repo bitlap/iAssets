@@ -797,4 +797,21 @@ const Map<String, String> stringsEn = {
   "activityNote": "Note",
   "activitySaveNote": "Save note",
   "entrySellNet": "Net sale proceeds",
+  "opAdjustPosition": "Adjust position",
+  "positionFinalShares": "Final share count",
+  "positionSharesHint": "Enter the final share count",
+  "positionTotalCost": "Total position cost",
+  "positionCostHint": "Enter total position cost",
+  "positionCostHelper": "Include fees; use your broker’s position cost",
+  "positionAverageCost": "Average cost",
+  "positionAdjustmentHint":
+      "Adjustments are recorded separately. Original trades are retained.",
+  "positionInvalidInput":
+      "Shares must exceed 0 and cost must be a valid number.",
+  "positionAdjustmentStale":
+      "The position has changed. Reopen the form to adjust it.",
+  "positionAdjustmentDeleteConfirm":
+      "Deleting this adjustment recalculates the position from the remaining records. Delete it?",
+  "positionPerformanceHint":
+      "Position P&L uses the corrected cost. Return charts and today’s P&L exclude accounting changes from position adjustments.",
 };

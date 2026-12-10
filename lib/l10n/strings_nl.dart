@@ -780,4 +780,21 @@ const Map<String, String> stringsNl = {
   "activityNote": "Notitie",
   "activitySaveNote": "Notitie opslaan",
   "entrySellNet": "Nettoverkoopopbrengst",
+  "opAdjustPosition": "Positie corrigeren",
+  "positionFinalShares": "Definitief aantal aandelen",
+  "positionSharesHint": "Voer het definitieve aantal in",
+  "positionTotalCost": "Totale positiekosten",
+  "positionCostHint": "Voer de totale kosten in",
+  "positionCostHelper": "Inclusief kosten, volgens de positie bij uw broker",
+  "positionAverageCost": "Gemiddelde kosten",
+  "positionAdjustmentHint":
+      "Correcties worden apart vastgelegd. Oorspronkelijke transacties blijven bewaard.",
+  "positionInvalidInput":
+      "Het aantal moet groter zijn dan 0 en de kosten moeten een geldig getal zijn.",
+  "positionAdjustmentStale":
+      "De positie is gewijzigd. Open het formulier opnieuw.",
+  "positionAdjustmentDeleteConfirm":
+      "Deze correctie verwijderen en de positie herberekenen uit de overige gegevens?",
+  "positionPerformanceHint":
+      "Het positieresultaat gebruikt de gecorrigeerde kosten. Rendementsgrafieken en het resultaat van vandaag sluiten boekhoudkundige wijzigingen door positiecorrecties uit.",
 };

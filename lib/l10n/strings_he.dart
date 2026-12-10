@@ -745,4 +745,19 @@ const Map<String, String> stringsHe = {
   "activityNote": "הערה",
   "activitySaveNote": "שמירת הערה",
   "entrySellNet": "תמורת מכירה נטו",
+  "opAdjustPosition": "תיקון פוזיציה",
+  "positionFinalShares": "מספר מניות סופי",
+  "positionSharesHint": "הזנת מספר המניות הסופי",
+  "positionTotalCost": "עלות כוללת של הפוזיציה",
+  "positionCostHint": "הזנת העלות הכוללת",
+  "positionCostHelper": "כולל עמלות, לפי עלות הפוזיציה אצל הברוקר",
+  "positionAverageCost": "עלות ממוצעת",
+  "positionAdjustmentHint": "התיקונים נרשמים בנפרד. העסקאות המקוריות נשמרות.",
+  "positionInvalidInput":
+      "מספר המניות חייב להיות גדול מ־0 והעלות חייבת להיות מספר תקין.",
+  "positionAdjustmentStale": "הפוזיציה השתנתה. יש לפתוח שוב את הטופס.",
+  "positionAdjustmentDeleteConfirm":
+      "מחיקת התיקון תחשב מחדש את הפוזיציה לפי יתר הרשומות. למחוק?",
+  "positionPerformanceHint":
+      "הרווח וההפסד של הפוזיציה מחושבים לפי העלות המתוקנת. גרפי התשואה והרווח וההפסד היומי אינם כוללים שינויים חשבונאיים מתיקוני פוזיציה.",
 };

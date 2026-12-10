@@ -788,4 +788,20 @@ const Map<String, String> stringsEl = {
   "activityNote": "Σημείωση",
   "activitySaveNote": "Αποθήκευση σημείωσης",
   "entrySellNet": "Καθαρά έσοδα πώλησης",
+  "opAdjustPosition": "Διόρθωση θέσης",
+  "positionFinalShares": "Τελικός αριθμός μετοχών",
+  "positionSharesHint": "Εισαγάγετε τον τελικό αριθμό",
+  "positionTotalCost": "Συνολικό κόστος θέσης",
+  "positionCostHint": "Εισαγάγετε το συνολικό κόστος",
+  "positionCostHelper": "Με προμήθειες, σύμφωνα με το κόστος στον χρηματιστή",
+  "positionAverageCost": "Μέσο κόστος",
+  "positionAdjustmentHint":
+      "Οι διορθώσεις καταγράφονται χωριστά. Οι αρχικές συναλλαγές διατηρούνται.",
+  "positionInvalidInput":
+      "Ο αριθμός πρέπει να υπερβαίνει το 0 και το κόστος να είναι έγκυρος αριθμός.",
+  "positionAdjustmentStale": "Η θέση άλλαξε. Ανοίξτε ξανά τη φόρμα.",
+  "positionAdjustmentDeleteConfirm":
+      "Η διαγραφή θα επανυπολογίσει τη θέση από τις υπόλοιπες εγγραφές. Διαγραφή;",
+  "positionPerformanceHint":
+      "Το αποτέλεσμα της θέσης χρησιμοποιεί το διορθωμένο κόστος. Τα γραφήματα απόδοσης και το σημερινό αποτέλεσμα εξαιρούν λογιστικές αλλαγές από διορθώσεις θέσης.",
 };

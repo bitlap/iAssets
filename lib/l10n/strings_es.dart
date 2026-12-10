@@ -786,4 +786,22 @@ const Map<String, String> stringsEs = {
   "activityNote": "Nota",
   "activitySaveNote": "Guardar nota",
   "entrySellNet": "Importe neto de venta",
+  "opAdjustPosition": "Corregir posición",
+  "positionFinalShares": "Cantidad final de acciones",
+  "positionSharesHint": "Introduce la cantidad final",
+  "positionTotalCost": "Coste total de la posición",
+  "positionCostHint": "Introduce el coste total",
+  "positionCostHelper":
+      "Incluye comisiones; usa el coste indicado por tu bróker",
+  "positionAverageCost": "Coste medio",
+  "positionAdjustmentHint":
+      "Las correcciones se registran por separado. Se conservan las operaciones originales.",
+  "positionInvalidInput":
+      "La cantidad debe ser mayor que 0 y el coste debe ser un número válido.",
+  "positionAdjustmentStale":
+      "La posición ha cambiado. Vuelve a abrir el formulario.",
+  "positionAdjustmentDeleteConfirm":
+      "Al eliminar esta corrección se recalcula la posición con los registros restantes. ¿Eliminar?",
+  "positionPerformanceHint":
+      "El resultado de la posición usa el coste corregido. Los gráficos de rentabilidad y el resultado de hoy excluyen los cambios contables por correcciones de posición.",
 };

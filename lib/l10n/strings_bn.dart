@@ -766,4 +766,19 @@ const Map<String, String> stringsBn = {
   "activityNote": "নোট",
   "activitySaveNote": "নোট সংরক্ষণ করুন",
   "entrySellNet": "বিক্রির নিট প্রাপ্তি",
+  "opAdjustPosition": "পজিশন সংশোধন",
+  "positionFinalShares": "চূড়ান্ত শেয়ার সংখ্যা",
+  "positionSharesHint": "চূড়ান্ত শেয়ার সংখ্যা লিখুন",
+  "positionTotalCost": "পজিশনের মোট খরচ",
+  "positionCostHint": "মোট খরচ লিখুন",
+  "positionCostHelper": "ফিসহ ব্রোকারের পজিশনের খরচ ব্যবহার করুন",
+  "positionAverageCost": "গড় খরচ",
+  "positionAdjustmentHint":
+      "সংশোধন আলাদাভাবে রেকর্ড হয়। মূল লেনদেন সংরক্ষিত থাকে।",
+  "positionInvalidInput": "শেয়ার সংখ্যা 0-এর বেশি এবং খরচ বৈধ সংখ্যা হতে হবে।",
+  "positionAdjustmentStale": "পজিশন বদলেছে। ফর্মটি আবার খুলুন।",
+  "positionAdjustmentDeleteConfirm":
+      "এই সংশোধন মুছলে বাকি রেকর্ড থেকে পজিশন আবার গণনা হবে। মুছবেন?",
+  "positionPerformanceHint":
+      "পজিশনের লাভ-ক্ষতি সংশোধিত খরচ দিয়ে হিসাব করা হয়। রিটার্ন চার্ট ও আজকের লাভ-ক্ষতিতে পজিশন সংশোধনের হিসাবগত পরিবর্তন ধরা হয় না।",
 };

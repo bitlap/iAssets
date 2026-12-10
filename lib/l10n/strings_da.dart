@@ -770,4 +770,21 @@ const Map<String, String> stringsDa = {
   "activityNote": "Note",
   "activitySaveNote": "Gem note",
   "entrySellNet": "Nettosalgsprovenu",
+  "opAdjustPosition": "Ret position",
+  "positionFinalShares": "Endeligt antal aktier",
+  "positionSharesHint": "Indtast endeligt antal aktier",
+  "positionTotalCost": "Samlet positionsomkostning",
+  "positionCostHint": "Indtast samlet omkostning",
+  "positionCostHelper":
+      "Inklusive gebyrer, efter mæglerens positionsomkostning",
+  "positionAverageCost": "Gennemsnitlig omkostning",
+  "positionAdjustmentHint":
+      "Rettelser registreres separat. De oprindelige handler bevares.",
+  "positionInvalidInput":
+      "Antallet skal være over 0, og omkostningen skal være et gyldigt tal.",
+  "positionAdjustmentStale": "Positionen er ændret. Åbn formularen igen.",
+  "positionAdjustmentDeleteConfirm":
+      "Hvis rettelsen slettes, genberegnes positionen ud fra de øvrige poster. Slet?",
+  "positionPerformanceHint":
+      "Positionens resultat bruger den korrigerede omkostning. Afkastgrafer og dagens resultat udelukker regnskabsændringer fra positionsrettelser.",
 };

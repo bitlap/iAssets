@@ -772,4 +772,20 @@ const Map<String, String> stringsFi = {
   "activityNote": "Muistiinpano",
   "activitySaveNote": "Tallenna muistiinpano",
   "entrySellNet": "Nettomyyntitulot",
+  "opAdjustPosition": "Korjaa positio",
+  "positionFinalShares": "Lopullinen osakemäärä",
+  "positionSharesHint": "Anna lopullinen osakemäärä",
+  "positionTotalCost": "Position kokonaiskustannus",
+  "positionCostHint": "Anna kokonaiskustannus",
+  "positionCostHelper": "Sisältää kulut, käytä välittäjän position kustannusta",
+  "positionAverageCost": "Keskimääräinen kustannus",
+  "positionAdjustmentHint":
+      "Korjaukset tallennetaan erikseen. Alkuperäiset kaupat säilyvät.",
+  "positionInvalidInput":
+      "Määrän on oltava yli 0 ja kustannuksen kelvollinen luku.",
+  "positionAdjustmentStale": "Positio on muuttunut. Avaa lomake uudelleen.",
+  "positionAdjustmentDeleteConfirm":
+      "Korjauksen poistaminen laskee position uudelleen muista tiedoista. Poistetaanko?",
+  "positionPerformanceHint":
+      "Position tulos käyttää korjattua kustannusta. Tuottokaaviot ja päivän tulos eivät sisällä positiokorjausten kirjanpidollisia muutoksia.",
 };

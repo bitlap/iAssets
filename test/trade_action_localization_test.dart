@@ -68,6 +68,15 @@ void main() {
         type: 'buy',
         description: 'legacy custom text',
         action: action,
+        adjustment: action == TradeAction.adjust
+            ? const PositionAdjustment(
+                beforeShares: 1,
+                beforeCost: 10,
+                shares: 2,
+                cost: 24.68,
+                referencePrice: 12.34,
+              )
+            : null,
         amount: 12.34,
         shares: 2,
         fee: 1.23,

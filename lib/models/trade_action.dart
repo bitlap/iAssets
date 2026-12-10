@@ -3,7 +3,8 @@ enum TradeAction {
   open,
   add,
   reduce,
-  close;
+  close,
+  adjust;
 
   static TradeAction? fromName(Object? name) {
     for (final action in values) {
