@@ -1,3 +1,4 @@
+import '../common/summary_metric.dart';
 import 'package:flutter/material.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_category.dart';
@@ -93,6 +94,7 @@ class AssetHeader extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _summaryChip(
                 Icons.show_chart,
@@ -269,27 +271,11 @@ Widget _summaryChip(
 }) {
   iconColor ??= AppColors.textSecondary;
   return Expanded(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          children: [
-            Icon(icon, size: 10, color: iconColor),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyles.caption,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        SensitiveText(value, style: TextStyles.valueMedium),
-      ],
+    child: SummaryMetric(
+      icon: icon,
+      iconColor: iconColor,
+      label: label,
+      value: SensitiveText(value, style: TextStyles.valueMedium),
     ),
   );
 }

@@ -12,6 +12,7 @@ import '../common/exchange_rate_notice.dart';
 import '../common/sensitive_text.dart';
 import '../../services/privacy_service.dart';
 import 'stock_style.dart';
+import '../common/summary_metric.dart';
 
 class StockHeaderCard extends StatefulWidget {
   final String selectedCurrency;
@@ -150,46 +151,23 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
 
   Widget _buildTodayProfitSummaryCard() {
     final color = ProfitUtil.colorOf(widget.todayProfit);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(Icons.today, size: 10, color: color),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                StockConfig.assetTodayProfit,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyles.caption,
-              ),
-            ),
-            const SizedBox(width: 2),
-            IconButton(
-              onPressed: _showTodayProfitHelpDialog,
-              tooltip: StockConfig.assetTodayProfitHelp,
-              icon: Icon(Icons.help_outline, color: color),
-              iconSize: 14,
-              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-              padding: EdgeInsets.zero,
-            ),
-          ],
+    return SummaryMetric(
+      icon: Icons.today,
+      iconColor: color,
+      label: StockConfig.assetTodayProfit,
+      helpText: StockConfig.assetTodayProfitHelp,
+      onHelp: _showTodayProfitHelpDialog,
+      value: SensitiveText(
+        ProfitUtil.amount(widget.todayProfit),
+        style: TextStyles.valueMedium.copyWith(color: color),
+      ),
+      secondary: SensitiveText(
+        ProfitUtil.percent(widget.todayProfitPercent),
+        style: TextStyles.caption.copyWith(
+          color: color,
+          fontWeight: FontWeight.w600,
         ),
-        SensitiveText(
-          ProfitUtil.amount(widget.todayProfit),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyles.valueMedium.copyWith(color: color),
-        ),
-        SensitiveText(
-          ProfitUtil.percent(widget.todayProfitPercent),
-          style: TextStyles.caption.copyWith(
-            color: color,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
+      ),
     );
   }
 
@@ -239,44 +217,14 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
   }
 
   Widget _buildProfitSummaryCard() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(
-              Icons.trending_up,
-              size: 10,
-              color: ProfitUtil.colorOf(widget.totalProfit),
-            ),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                StockConfig.assetTotalProfit,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyles.caption,
-              ),
-            ),
-            const SizedBox(width: 2),
-            IconButton(
-              onPressed: _showProfitHelpDialog,
-              tooltip: StockConfig.assetTotalProfitHelp,
-              icon: Icon(
-                Icons.help_outline,
-                color: ProfitUtil.colorOf(widget.totalProfit),
-              ),
-              iconSize: 14,
-              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-              padding: EdgeInsets.zero,
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        _buildProfitText(),
-        const SizedBox(height: 1),
-        _buildProfitPercent(),
-      ],
+    return SummaryMetric(
+      icon: Icons.trending_up,
+      iconColor: ProfitUtil.colorOf(widget.totalProfit),
+      label: StockConfig.assetTotalProfit,
+      helpText: StockConfig.assetTotalProfitHelp,
+      onHelp: _showProfitHelpDialog,
+      value: _buildProfitText(),
+      secondary: _buildProfitPercent(),
     );
   }
 

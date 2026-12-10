@@ -35,8 +35,8 @@ class ExchangeRateNotice extends StatelessWidget {
             freshness == ExchangeRateFreshness.stale;
         return Container(
           width: double.infinity,
-          margin: const EdgeInsets.only(top: 10),
-          padding: const EdgeInsets.only(top: 8),
+          margin: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(border: Border(top: AppDivider.side)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -58,6 +58,7 @@ class ExchangeRateNotice extends StatelessWidget {
                   ),
                   Text(
                     '${L10n.t('exchangeRateStatus')}: $status',
+                    textAlign: TextAlign.center,
                     style: TextStyles.caption.copyWith(
                       color: warning
                           ? AppColors.warning
@@ -67,6 +68,7 @@ class ExchangeRateNotice extends StatelessWidget {
                   if (date != null) ...[
                     Text(
                       dateText,
+                      textAlign: TextAlign.center,
                       semanticsLabel:
                           '${L10n.t('exchangeRateDate')}: $dateText',
                       style: TextStyles.caption,

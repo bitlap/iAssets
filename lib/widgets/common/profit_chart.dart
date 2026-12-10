@@ -150,7 +150,6 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             child: _buildChart(),
           ),
         ],
-        const SizedBox(height: 6),
         Semantics(
           expanded: _isExpanded,
           label:
@@ -190,7 +189,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         .toList();
     if (data.length < 2) {
       return Container(
-        height: 50,
+        height: 44,
         alignment: Alignment.center,
         child: Text(StockConfig.profitNoData, style: TextStyles.caption),
       );
@@ -198,11 +197,8 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
       child: Container(
-        height: 50,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: ProfitChartWidget.footerSpacing,
-        ),
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
         child: CustomPaint(
           size: const Size(double.infinity, 38),
           painter: _MiniChartPainter(

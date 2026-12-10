@@ -59,7 +59,7 @@ class _SettingsExpansionCardState extends State<SettingsExpansionCard> {
 /// 设置页可选列表项 - 用于 ExpansionTile 内的每一行
 class SettingsSelectableItem extends StatelessWidget {
   final String label;
-  final String? trailingText;
+  final String? detailText;
   final bool isSelected;
   final bool isLast;
   final VoidCallback onTap;
@@ -67,7 +67,7 @@ class SettingsSelectableItem extends StatelessWidget {
   const SettingsSelectableItem({
     super.key,
     required this.label,
-    this.trailingText,
+    this.detailText,
     required this.isSelected,
     required this.isLast,
     required this.onTap,
@@ -88,13 +88,15 @@ class SettingsSelectableItem extends StatelessWidget {
         ),
         child: AppMenuSelection(
           selected: isSelected,
-          child: Row(
+          // 补充信息紧随名称；空间不足时换行，末尾勾由外层固定占位。
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Expanded(child: Text(label, style: TextStyles.bodyMedium)),
-              if (trailingText != null) ...[
-                const SizedBox(width: 8),
-                Text(trailingText!, style: TextStyles.body13Grey),
-              ],
+              Text(label, style: TextStyles.bodyMedium),
+              if (detailText != null)
+                Text(detailText!, style: TextStyles.body13Grey),
             ],
           ),
         ),

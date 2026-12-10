@@ -12,9 +12,9 @@
 | [Pro 说明](pro.md) / [购买测试](pro-testing.md) | 免费限制、权益、固定老用户分界、StoreKit 与沙盒验证。 |
 | [数字币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
 | [资产分类](asset-categories.md) | 分类、模板、估值方式、排序与迁移。 |
-| [记录菜单](implementation-checks/record-choice-menu.md) | 操作与派息独立底部列表、移除 Tab、共用「更多」选项样式（尚未发布）。 |
-| [表单保存与记录权限](form-save-and-record-permissions.md) | 未修改时禁用保存、校正与交易记录只读、派息可编辑删除（尚未发布）。 |
-| [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围（尚未发布）。 |
+| [记录菜单](implementation-checks/record-choice-menu.md) | 操作与派息独立底部列表、移除 Tab、共用「操作」选项样式（TestFlight 构建 39）。 |
+| [表单保存与记录权限](form-save-and-record-permissions.md) | 未修改时禁用保存、校正与交易记录只读、派息可编辑删除（TestFlight 构建 39）。 |
+| [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围（TestFlight 构建 39）。 |
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
 | [交易表单与资产操作记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产操作快照及深浅主题。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
@@ -26,3 +26,5 @@
 仓库仅保留 README 使用的图片，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
 
 - [股票操作入口与只读详情本地检查](implementation-checks/record-actions-compact.md)
+
+- [首页汇总、设置与 README 截图检查](implementation-checks/settings-currency-readme.md)

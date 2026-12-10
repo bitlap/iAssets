@@ -1,6 +1,6 @@
 # 持仓校正
 
-对应 [Issue #3](https://github.com/bitlap/iAssets/issues/3)。本功能基于 `master` 合并提交 `3e0bb3eb9dad7b15476ac49686f337a474fdb7d6` 开发，仅本地实现与提交，尚未包含在 TestFlight 2.3.0（38）中。未推送、未合并、未发布，版本日志新增第 45 条不会写回构建 38 的线上说明。
+对应 [Issue #3](https://github.com/bitlap/iAssets/issues/3)，基于 `master` 合并提交 `3e0bb3eb9dad7b15476ac49686f337a474fdb7d6` 开发。已包含在 TestFlight 2.3.0（39）内部测试中，归档源码为 `a2951e2d15f14fc994ec8789deeb71c55c29afce`；未提交 App Store 审核；功能 PR 同时覆盖后续 UI 与文档调整，合并状态以 GitHub 记录为准。构建 38 的历史说明保持不变，实际发布和待测项见[发布记录](release-checks/2.3.0-39-testflight.md)。
 
 股票或基金卡片展开后，从「操作 → 校正持仓」进入。填写最终股数和持仓总成本，平均成本自动计算。只显示变化字段的前后对照；未修改或输入无效时禁用保存。使用股票自身 Logo、固定币种、共用底部弹窗及蓝色保存按钮，支持黑白主题、大字体、键盘、窄屏及 iPad 全宽窗口。标签到输入框保持 6 点间距，正文超高时滚动。
 

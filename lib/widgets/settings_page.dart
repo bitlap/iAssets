@@ -566,7 +566,7 @@ class _SettingsPageState extends State<SettingsPage> {
         final isLast = currency == ExchangeRateService.supportedCurrencies.last;
         return SettingsSelectableItem(
           label: currency,
-          trailingText: '$symbol ${CurrencyUtil.formatRate(rate)}',
+          detailText: '$symbol ${CurrencyUtil.formatRate(rate)}',
           isSelected: isSelected,
           isLast: isLast,
           onTap: () => _onCurrencySelected(currency),

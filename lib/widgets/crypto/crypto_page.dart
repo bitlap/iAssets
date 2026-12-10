@@ -1,3 +1,4 @@
+import '../common/summary_metric.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import 'package:decimal/decimal.dart';
@@ -218,6 +219,7 @@ class CryptoPageState extends State<CryptoPage>
                             ),
                             const SizedBox(height: 8),
                             Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 for (final entry in [
                                   (
@@ -236,39 +238,17 @@ class CryptoPageState extends State<CryptoPage>
                                   if (entry.$1 != CryptoWalletKind.futures)
                                     const SizedBox(width: 8),
                                   Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Icon(
-                                              CryptoStyle.icon(entry.$1),
-                                              size: 10,
-                                              color: CryptoStyle.category(
-                                                entry.$1,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 4),
-                                            Flexible(
-                                              child: Text(
-                                                L10n.t(entry.$2),
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: TextStyles.caption,
-                                              ),
-                                            ),
-                                          ],
+                                    child: SummaryMetric(
+                                      icon: CryptoStyle.icon(entry.$1),
+                                      iconColor: CryptoStyle.category(entry.$1),
+                                      label: L10n.t(entry.$2),
+                                      value: SensitiveText(
+                                        _summaryMoney(
+                                          _categoryAmount(entry.$1),
+                                          showSymbol: false,
                                         ),
-                                        const SizedBox(height: 4),
-                                        SensitiveText(
-                                          _summaryMoney(
-                                            _categoryAmount(entry.$1),
-                                            showSymbol: false,
-                                          ),
-                                          style: TextStyles.valueMedium,
-                                        ),
-                                      ],
+                                        style: TextStyles.valueMedium,
+                                      ),
                                     ),
                                   ),
                                 ],

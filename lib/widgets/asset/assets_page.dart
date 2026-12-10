@@ -771,6 +771,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 child: Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 16, 0),
                   child: Row(
+                    key: const ValueKey('asset-list-heading'),
                     children: [
                       Expanded(
                         child: Wrap(
@@ -874,7 +875,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       key: ValueKey('section_$categoryId'),
       index: index,
       child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(20, index == 0 ? 0 : 12, 20, 6),
+        // 总标题与首个分类留出层级间距，后续分类稍紧凑；内容仍随字号撑高。
+        padding: EdgeInsetsDirectional.fromSTEB(20, index == 0 ? 12 : 0, 20, 6),
         child: AppTapSurface(
           scaleOnPress: false,
           onTap: () => _toggleSection(categoryId),

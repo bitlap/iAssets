@@ -28,9 +28,9 @@ BUILD_NUMBER=2 ./scripts/release_ios.sh
 
 版本默认读取 `pubspec.yaml`，构建号读取 `+` 后缀（缺省为 `1`），可通过 `BUILD_NAME`、`BUILD_NUMBER` 覆盖。团队默认读取 `ios/Config.xcconfig`，也可指定 `APPLE_TEAM_ID`。Xcode 在上传时管理构建号以避免重复，因此上传后的构建号可能与本地导出的 IPA 不同。
 
-归档、IPA、导出配置及各阶段日志保存在 `build/ios/releases/` 的独立目录；可用 `RELEASE_OUTPUT_DIR` 指定一个尚不存在的目录。任何阶段失败立即停止，上传成功后仍需等待 Apple 处理，不会自动提交审核或发布。
+归档、IPA、导出配置及各阶段日志默认保存在 `output/ios-releases/` 的独立目录；可用 `RELEASE_OUTPUT_DIR` 指定一个尚不存在的目录。任何阶段失败立即停止，上传成功后仍需等待 Apple 处理，不会自动提交审核或发布。
 
-清理构建缓存时保留发布归档、IPA、dSYM 和验证日志。`flutter clean` 或整体删除 `build/` 会同时移除默认位置的发布证据；执行前先将需要保留的发布目录备份到 `build/` 之外，或在发布时用 `RELEASE_OUTPUT_DIR` 指定独立保存位置。编译缓存可重新生成，已上传包对应的签名归档与符号文件应单独保留。
+清理构建缓存时保留发布归档、IPA、dSYM 和验证日志。新发布默认与 `build/` 分开保存，避免 `flutter clean` 同时删除发布证据。历史版本仍可能位于 `build/ios/releases/`，清理前必须迁移并核对其归档、IPA、dSYM 和日志；也可用 `RELEASE_OUTPUT_DIR` 指定独立保存位置。编译缓存可重新生成，已上传包对应的签名归档与符号文件应单独保留。
 
 `pubspec.lock` 与 `ios/Podfile.lock` 均提交到仓库。构建后锁文件出现差异时，先核对实际依赖和包管理器迁移，再提交对应变更；不能仅因它由工具生成就还原。已迁移到 Swift Package Manager 的插件不再列入 CocoaPods 锁文件，仍由 Dart 依赖锁定版本。
 
@@ -54,16 +54,16 @@ App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_stor
 TestFlight 的 What to Test 在对应语言更新说明后追加测试重点与已知限制。源文件位于 `changelog/testflight/<版本>/<App 语言代码>.txt`，按实际构建号生成，例如：
 
 ```bash
-python3 scripts/testflight_release_notes.py --version 2.3.0 --build 38 --language en
+python3 scripts/testflight_release_notes.py --version 2.3.0 --build 39 --language en
 
 # 其他语言需先准备带版本标题和对应语言段的 <语言代码>.md
-python3 scripts/testflight_release_notes.py --version 2.3.0 --build 38 --language ja --translations-dir build/ios/releases/2.3.0-38-preflight/localized-changelog
+python3 scripts/testflight_release_notes.py --version 2.3.0 --build 39 --language ja --translations-dir output/ios-releases/本轮目录/localized-changelog
 python3 scripts/test_testflight_release_notes.py
 ```
 
-同版本后续内测可在 `changelog/testflight/<版本>/builds.json` 显式指定本构建的更新条目范围；构建 32 使用第 18—22 条，构建 33 使用第 23 条，构建 34 使用第 24—29 条，构建 35 使用第 30—34 条，构建 36 使用第 35—36 条，构建 37 使用第 37 条，构建 38 使用第 38—44 条，完整 48 条仍保存在版本 changelog（第 45—48 条持仓校正、表单保存状态、记录权限、记录菜单及详情优化尚未发布）。未配置范围的构建继续使用完整日志；历史构建必须从其对应源码生成，不能用当前文案覆盖。
+同版本后续内测可在 `changelog/testflight/<版本>/builds.json` 显式指定本构建的更新条目范围；构建 32 使用第 18—22 条，构建 33 使用第 23 条，构建 34 使用第 24—29 条，构建 35 使用第 30—34 条，构建 36 使用第 35—36 条，构建 37 使用第 37 条，构建 38 使用第 38—44 条，构建 39 使用第 45—48 条，完整 51 条仍保存在版本 changelog（第 49—51 条为后续源码，尚未入包）。未配置范围的构建继续使用完整日志；历史构建必须从其对应源码生成，不能用当前文案覆盖。
 
-按后台实际可用的 locale 保存并回读每个字段，不能用本地翻译代表线上成功。[内部测试包构建 38](../docs/release-checks/2.3.0-38-testflight.md) 对应 2.3.0+38，已通过 Apple 处理，32 个平台语言条目已保存并回读；33 种项目语言的本地来源按本次发布证据保留，fil/fa 无独立平台条目。Beta 产品描述是 App 级共享字段；测试说明绑定构建，更新旧构建前先核对其实际源码，不能把后续修复写成旧构建已有功能。2.3.0（28）、（29）、（30）、（31）、（32）、（33）、（34）、（35）、（36）、（37）及 2.2.0（10）、（22）、（23）、（24）、（26）及（27）的历史说明按各自源码保留；构建（27）对应自动转存、开关配色、卡片详情顺序及紧凑操作菜单的测试重点。重新生成旧构建说明时必须使用其对应提交的源文件；不能使用包含后续功能的当前文案。构建 9 保留原测试说明。平台未接受的语言需记录实际错误与回退，不伪造语言支持。
+按后台实际可用的 locale 保存并回读每个字段，不能用本地翻译代表线上成功。[内部测试包构建 39](../docs/release-checks/2.3.0-39-testflight.md) 对应 2.3.0+39，已通过 Apple 处理，32 个平台语言条目已保存并回读；33 种项目语言的本地来源按本次发布证据保留，fil/fa 无独立平台条目。Beta 产品描述是 App 级共享字段；测试说明绑定构建，更新旧构建前先核对其实际源码，不能把后续修复写成旧构建已有功能。2.3.0（28）、（29）、（30）、（31）、（32）、（33）、（34）、（35）、（36）、（37）、（38）及 2.2.0（10）、（22）、（23）、（24）、（26）及（27）的历史说明按各自源码保留；构建（27）对应自动转存、开关配色、卡片详情顺序及紧凑操作菜单的测试重点。重新生成旧构建说明时必须使用其对应提交的源文件；不能使用包含后续功能的当前文案。构建 9 保留原测试说明。平台未接受的语言需记录实际错误与回退，不伪造语言支持。
 
 ## Pro 发布配置
 
@@ -94,3 +94,5 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 最低支持 iOS 16，AppTransaction 用于验证老用户身份。首次获取信息暂时无法验证时保留已有数据并禁用购买，提示联网恢复验证，避免误向老用户收费。
 
 真机/沙盒验证建议覆盖：首次购买、取消、待批准购买、恢复、跨设备恢复、订阅到期、续订、退款撤销、宽限期、订阅转买断，以及网络断开/恢复；生产环境老用户凭据单独记录验证状态。未完成的项目如实标记，不要求用户先提供人工验收证明才能继续已授权送审。Flutter 单元测试中的模拟权益不代表真实付款链路已验证。
+
+README 截图使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>`，仅允许专用 UI／README 模拟器。脚本调用真实 App 入口和页面，以演示接口代替行情和交易所请求，不使用真实凭证。默认采集 40 张，包括四组中英文／黑白主题的 8 个既有功能页面、设置货币及收起分类状态；`--details-only` 仅更新自定义股票与资产的 12 张原图。原图先存本地忽略目录，经检查后以无损 WebP 更新现有 `docs/images/`，只在 README 中嵌入图片；此脚本不构建发布包或上传。
