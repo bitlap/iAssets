@@ -12,7 +12,10 @@ def main():
     parser.add_argument('--device', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--details-only', action='store_true', help='仅更新资产和自定义股票页面')
+    parser.add_argument('--summary-only', action='store_true', help='仅采集中文黑白主题的三页汇总、展开图表与资产分类')
     args = parser.parse_args()
+    if args.summary_only and args.details_only:
+        parser.error('两种定向采集模式不能同时使用')
     root = Path(__file__).resolve().parents[1]
     inventory = json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', 'devices', 'available', '-j'], text=True))
     device = next((d for group in inventory['devices'].values() for d in group if d['udid'] == args.device), None)
@@ -24,9 +27,11 @@ def main():
     subprocess.run(['xcrun', 'simctl', 'status_bar', args.device, 'override', '--time', '9:41', '--dataNetwork', 'wifi', '--wifiMode', 'active', '--wifiBars', '3', '--batteryState', 'charged', '--batteryLevel', '100'], check=True)
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    command = ['flutter', 'drive', '--no-pub', '--dart-define=IASSETS_README_CAPTURE=true', '--dart-define=IASSETS_README_REVISION=3', '--driver=test_driver/ui_capture_driver.dart', '--target=integration_test/readme_capture_test.dart', '-d', args.device]
+    command = ['flutter', 'drive', '--no-pub', '--dart-define=IASSETS_README_CAPTURE=true', '--dart-define=IASSETS_README_REVISION=4', '--driver=test_driver/ui_capture_driver.dart', '--target=integration_test/readme_capture_test.dart', '-d', args.device]
     if args.details_only:
         command.append('--dart-define=IASSETS_README_DETAILS_ONLY=true')
+    if args.summary_only:
+        command.append('--dart-define=IASSETS_SUMMARY_CAPTURE=true')
     names = []
     with subprocess.Popen(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1) as process:
         for line in process.stdout:
@@ -45,10 +50,10 @@ def main():
         code = process.wait()
     if code:
         raise SystemExit(code)
-    expected = 12 if args.details_only else 40
+    expected = 10 if args.summary_only else 12 if args.details_only else 40
     if len(names) != expected:
         raise RuntimeError(f'预期 {expected} 张截图，实际 {len(names)} 张')
-    manifest = 'captures-details.json' if args.details_only else 'captures.json'
+    manifest = 'captures-summary.json' if args.summary_only else 'captures-details.json' if args.details_only else 'captures.json'
     (output / manifest).write_text(json.dumps({'deviceId': args.device, 'deviceName': device['name'], 'target': 'integration_test/readme_capture_test.dart', 'names': names}, ensure_ascii=False, indent=2) + '\n')
 
 

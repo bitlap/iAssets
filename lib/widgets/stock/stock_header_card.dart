@@ -8,7 +8,7 @@ import '../common/profit_chart.dart';
 import '../common/dialog_utils.dart';
 import '../common/currency_selector.dart';
 import '../common/app_ui.dart';
-import '../common/exchange_rate_notice.dart';
+import '../common/portfolio_summary_content.dart';
 import '../common/sensitive_text.dart';
 import '../../services/privacy_service.dart';
 import 'stock_style.dart';
@@ -66,80 +66,36 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       gradient: StockStyle.summaryGradient,
       borderColor: StockStyle.summaryBorder,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // 标题高度不随今日盈亏的数值变化。
-          Row(
+      child: PortfolioSummaryContent(
+        currencyButton: _buildCurrencyButton(),
+        onHelp: _showTotalAssetsHelpDialog,
+        amount: widget.totalAssets.isFinite
+            ? '${CurrencyUtil.getSymbol(widget.selectedCurrency)}${CurrencyUtil.formatCompact(widget.totalAssets)}'
+            : L10n.t('exchangeRateCannotValue'),
+        fitAmount: widget.totalAssets.isFinite,
+        incomplete: !widget.totalAssets.isFinite,
+        metrics: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        StockConfig.assetTotalAssets,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyles.body13,
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    IconButton(
-                      tooltip: StockConfig.assetTotalAssets,
-                      padding: EdgeInsets.zero,
-                      alignment: AlignmentDirectional.centerStart,
-                      onPressed: _showTotalAssetsHelpDialog,
-                      icon: Icon(
-                        Icons.help_outline,
-                        size: 13,
-                        color: AppColors.warning,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              Expanded(child: _buildProfitSummaryCard()),
               const SizedBox(width: 8),
-              _buildCurrencyButton(),
+              Expanded(child: _buildTodayProfitSummaryCard()),
             ],
           ),
-          const SizedBox(height: 4),
-          // 总金额（已经是目标币种，直接格式化）
-          SensitiveText(
-            widget.totalAssets.isFinite
-                ? '${CurrencyUtil.getSymbol(widget.selectedCurrency)}${CurrencyUtil.formatCompact(widget.totalAssets)}'
-                : L10n.t('exchangeRateCannotValue'),
-            style: TextStyles.amountLarge,
-            fitWidth: widget.totalAssets.isFinite,
-          ),
-          const SizedBox(height: 8),
-          // 资产金额已等于当前股票持仓市值；保留今日和累计盈亏，
-          // 其余汇总统计移至帮助说明。
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: _buildProfitSummaryCard()),
-                const SizedBox(width: 12),
-                Expanded(child: _buildTodayProfitSummaryCard()),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          ValueListenableBuilder<bool>(
-            valueListenable: PrivacyService.instance.hideAmounts,
-            builder: (context, hidden, _) => hidden
-                ? const SizedBox(
-                    height: 44,
-                    child: Center(child: Icon(Icons.shield_outlined)),
-                  )
-                : ProfitChartWidget(
-                    totalProfit: widget.totalProfit,
-                    targetCurrency: widget.selectedCurrency,
-                  ),
-          ),
-          ExchangeRateNotice(incomplete: !widget.totalAssets.isFinite),
-        ],
+        ),
+        chart: ValueListenableBuilder<bool>(
+          valueListenable: PrivacyService.instance.hideAmounts,
+          builder: (context, hidden, _) => hidden
+              ? const SizedBox(
+                  height: 44,
+                  child: Center(child: Icon(Icons.shield_outlined)),
+                )
+              : ProfitChartWidget(
+                  totalProfit: widget.totalProfit,
+                  targetCurrency: widget.selectedCurrency,
+                ),
+        ),
       ),
     );
   }

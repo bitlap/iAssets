@@ -4,7 +4,6 @@ import '../common/floating_bottom_bar.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import '../common/app_colors.dart';
-import '../../config/stock_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/crypto/crypto_models.dart';
 import '../../services/crypto/crypto_store.dart';
@@ -16,7 +15,7 @@ import '../common/currency_selector.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/empty_state_widget.dart';
 import '../common/form_sheet.dart';
-import '../common/exchange_rate_notice.dart';
+import '../common/portfolio_summary_content.dart';
 import '../common/sensitive_text.dart';
 import 'add_exchange_sheet.dart';
 import 'crypto_text.dart';
@@ -182,90 +181,61 @@ class CryptoPageState extends State<CryptoPage>
                       SummaryCardFrame(
                         gradient: CryptoStyle.summaryGradient,
                         borderColor: CryptoStyle.border(CryptoStyle.lead),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
+                        child: PortfolioSummaryContent(
+                          currencyButton: CurrencySelectorButton(
+                            currency: widget.currency,
+                            onTap: (buttonContext) => CurrencySelector.show(
+                              context: buttonContext,
+                              selectedCurrency: widget.currency,
+                              onCurrencyChanged: widget.onCurrencyChanged,
+                            ),
+                          ),
+                          amount: _summaryMoney(
+                            snapshots.isEmpty || widget.store.incomplete
+                                ? null
+                                : total,
+                          ),
+                          fitAmount:
+                              snapshots.isNotEmpty && !widget.store.incomplete,
+                          incomplete:
+                              widget.store.incomplete ||
+                              (snapshots.isNotEmpty &&
+                                  CurrencyUtil.tryConvertCurrency(
+                                        total.toDouble(),
+                                        'USD',
+                                        widget.currency,
+                                      ) ==
+                                      null),
+                          metrics: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              for (final entry in [
+                                (
+                                  CryptoWalletKind.futures,
+                                  'cryptoBreakdownFutures',
+                                ),
+                                (CryptoWalletKind.spot, 'cryptoBreakdownSpot'),
+                                (CryptoWalletKind.lead, 'cryptoBreakdownLead'),
+                              ]) ...[
+                                if (entry.$1 != CryptoWalletKind.futures)
+                                  const SizedBox(width: 8),
                                 Expanded(
-                                  child: Text(
-                                    StockConfig.assetTotalAssets,
-                                    style: TextStyles.body13,
-                                  ),
-                                ),
-                                CurrencySelectorButton(
-                                  currency: widget.currency,
-                                  onTap: (buttonContext) =>
-                                      CurrencySelector.show(
-                                        context: buttonContext,
-                                        selectedCurrency: widget.currency,
-                                        onCurrencyChanged:
-                                            widget.onCurrencyChanged,
+                                  child: SummaryMetric(
+                                    icon: CryptoStyle.icon(entry.$1),
+                                    iconColor: CryptoStyle.category(entry.$1),
+                                    label: L10n.t(entry.$2),
+                                    value: SensitiveText(
+                                      _summaryMoney(
+                                        _categoryAmount(entry.$1),
+                                        showSymbol: false,
                                       ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            SensitiveText(
-                              _summaryMoney(
-                                snapshots.isEmpty || widget.store.incomplete
-                                    ? null
-                                    : total,
-                              ),
-                              style: TextStyles.amountLarge,
-                              fitWidth:
-                                  snapshots.isNotEmpty &&
-                                  !widget.store.incomplete,
-                            ),
-                            const SizedBox(height: 8),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                for (final entry in [
-                                  (
-                                    CryptoWalletKind.futures,
-                                    'cryptoBreakdownFutures',
-                                  ),
-                                  (
-                                    CryptoWalletKind.spot,
-                                    'cryptoBreakdownSpot',
-                                  ),
-                                  (
-                                    CryptoWalletKind.lead,
-                                    'cryptoBreakdownLead',
-                                  ),
-                                ]) ...[
-                                  if (entry.$1 != CryptoWalletKind.futures)
-                                    const SizedBox(width: 8),
-                                  Expanded(
-                                    child: SummaryMetric(
-                                      icon: CryptoStyle.icon(entry.$1),
-                                      iconColor: CryptoStyle.category(entry.$1),
-                                      label: L10n.t(entry.$2),
-                                      value: SensitiveText(
-                                        _summaryMoney(
-                                          _categoryAmount(entry.$1),
-                                          showSymbol: false,
-                                        ),
-                                        style: TextStyles.valueMedium,
-                                      ),
+                                      style: TextStyles.valueMedium,
                                     ),
                                   ),
-                                ],
+                                ),
                               ],
-                            ),
-                            ExchangeRateNotice(
-                              incomplete:
-                                  widget.store.incomplete ||
-                                  (snapshots.isNotEmpty &&
-                                      CurrencyUtil.tryConvertCurrency(
-                                            total.toDouble(),
-                                            'USD',
-                                            widget.currency,
-                                          ) ==
-                                          null),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                       const SizedBox(height: 8),

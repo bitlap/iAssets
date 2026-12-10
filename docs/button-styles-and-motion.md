@@ -64,3 +64,7 @@ TestFlight 构建 39 的[持仓校正](stock-position-adjustments.md)沿用上�
 ## 构建 39 的保存与记录规则
 
 表单保存须有有效的业务值变化，改回原值后再次禁用；统一规则和适用入口见[表单保存与记录权限](form-save-and-record-permissions.md)。股票交易与校正记录现为只读，只有派息记录继续允许编辑删除。上文涉及旧构建的交易编辑布局为历史行为，不表示当前源码仍提供交易编辑入口。
+
+## 首页卡片紧凑布局
+
+三页顶部共用 `PortfolioSummaryContent`，标题、总金额、汇总及汇率栏的字号和间距统一；股票在同一布局中插入收益图。展开按钮为全宽 28 点行，上下各 4 点；资产分类使用可随字号撑高的紧凑行，与股票卡片共用 8 点列表间距。检查与截图范围见[本轮记录](implementation-checks/portfolio-summary-compact.md)。

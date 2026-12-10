@@ -12,6 +12,8 @@ class AppLayout {
   AppLayout._();
 
   static const double dialogWidthRatio = 0.75;
+  static const double listItemGap = 8;
+  static const double listHeaderGap = 8;
 }
 
 // ═══════════════════════════════════════

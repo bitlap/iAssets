@@ -28,3 +28,5 @@
 - [股票操作入口与只读详情本地检查](implementation-checks/record-actions-compact.md)
 
 - [首页汇总、设置与 README 截图检查](implementation-checks/settings-currency-readme.md)
+
+- [首页汇总和资产分类紧凑布局检查](implementation-checks/portfolio-summary-compact.md)：共用顶部排版、等距图表按钮及股票／分类列表间距。

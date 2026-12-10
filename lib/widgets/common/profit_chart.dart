@@ -139,17 +139,20 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (!_isExpanded) _buildMiniChart(),
+        if (!_isExpanded)
+          KeyedSubtree(
+            key: const ValueKey('profit-preview'),
+            child: _buildMiniChart(),
+          ),
         if (_isExpanded) ...[
           _buildRangeSelector(),
           const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.only(
-              bottom: ProfitChartWidget.footerSpacing,
-            ),
+          KeyedSubtree(
+            key: const ValueKey('profit-expanded-chart'),
             child: _buildChart(),
           ),
         ],
+        const SizedBox(height: 4),
         Semantics(
           expanded: _isExpanded,
           label:
@@ -159,8 +162,9 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             child: TextButton(
               onPressed: _toggleExpanded,
               style: TextButton.styleFrom(
-                minimumSize: const Size(44, 44),
-                tapTargetSize: MaterialTapTargetSize.padded,
+                minimumSize: const Size(44, 28),
+                fixedSize: const Size.fromHeight(28),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 padding: EdgeInsets.zero,
                 splashFactory: NoSplash.splashFactory,
                 enableFeedback: false,
@@ -172,7 +176,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
                 height: 28,
                 child: Icon(
                   _isExpanded ? Icons.expand_less : Icons.expand_more,
-                  size: 22,
+                  size: 18,
                   color: AppColors.textSecondary,
                 ),
               ),
