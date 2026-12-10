@@ -20,7 +20,7 @@
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
 | [仓库视觉、国际化与截图审查](implementation-checks/repository-visual-localization-review.md) | 主要组件 8 点、卡片 4 点，33 语言检查与三设备截图来源。 |
-| [数字币与资产逐行复查](implementation-checks/crypto-asset-row-spacing.md) | 信息行行高、操作记录筛选和卡片间距；构建 42 后本地修订。 |
+| [数字币与资产逐行复查](implementation-checks/crypto-asset-row-spacing.md) | 信息行行高、操作记录筛选和卡片间距；构建 43 已发布。 |
 | [首页留白复查](implementation-checks/portfolio-spacing-audit.md) | 构建 40 的汇总、列表与底部避让检查；后续间距规则见仓库审查。 |
 | [更新日志](../changelog/README.md) | 当前及历史版本说明，产品描述源文件。 |
 
