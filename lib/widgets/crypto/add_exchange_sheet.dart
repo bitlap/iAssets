@@ -138,6 +138,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
       title: L10n.t('cryptoAdd'),
       backgroundColor: CryptoStyle.panel,
       closeButtonOnRight: true,
+      showHeaderDivider: false,
       onClose: _busy ? null : () => Navigator.pop(context),
       child: Form(
         key: _form,

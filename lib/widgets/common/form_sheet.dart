@@ -175,6 +175,7 @@ class AppFormSheet extends StatelessWidget {
   final Widget? action;
   final Color? backgroundColor;
   final bool closeButtonOnRight;
+  final bool showHeaderDivider;
   const AppFormSheet({
     super.key,
     required this.title,
@@ -184,6 +185,7 @@ class AppFormSheet extends StatelessWidget {
     this.action,
     this.backgroundColor,
     this.closeButtonOnRight = true,
+    this.showHeaderDivider = true,
   });
 
   @override
@@ -258,7 +260,7 @@ class AppFormSheet extends StatelessWidget {
                   ],
                 ),
               ),
-              const AppDivider(height: 1),
+              if (showHeaderDivider) const AppDivider(height: 1),
               Flexible(child: child),
             ],
           ),
