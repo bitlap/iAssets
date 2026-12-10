@@ -404,6 +404,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                 ),
                           child: widget.canSelectCurrency
                               ? Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(child: priceField),
                                     const SizedBox(width: 8),

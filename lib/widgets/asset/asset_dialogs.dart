@@ -195,19 +195,14 @@ class _BalanceDialogState extends State<_BalanceDialog> {
         if (context.mounted) Navigator.pop(context, result);
       },
       fields: [
-        Text(
-          AssetConfig.fieldName,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
+        Text(AssetConfig.fieldName, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, widget.hintName),
         const SizedBox(height: AppFormSpacing.field),
-        Text(
-          AssetConfig.fieldBalance,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
+        Text(AssetConfig.fieldBalance, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: AppNumberField(controller: balanceCtrl, hintText: '0.00'),
@@ -453,9 +448,12 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
               0.0,
               constraints.maxWidth * .45,
             );
-            Widget label(String value) => Padding(
-              padding: const EdgeInsets.only(bottom: AppFormSpacing.label),
-              child: _label(value),
+            Widget label(String value) => TableCell(
+              verticalAlignment: TableCellVerticalAlignment.bottom,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: AppFormSpacing.label),
+                child: _label(value),
+              ),
             );
             return Table(
               columnWidths: {
@@ -463,7 +461,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
                 1: const FixedColumnWidth(8),
                 2: FixedColumnWidth(auxiliaryWidth),
               },
-              defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+              defaultVerticalAlignment: TableCellVerticalAlignment.top,
               children: [
                 TableRow(
                   children: [
@@ -761,19 +759,14 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, AssetConfig.hintWPName),
         const SizedBox(height: AppFormSpacing.field),
-        Text(
-          AssetConfig.fieldShares,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
+        Text(AssetConfig.fieldShares, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         AppNumberField(controller: sharesCtrl, hintText: '0.00'),
         const SizedBox(height: AppFormSpacing.field),
-        Text(
-          AssetConfig.fieldNav,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
+        Text(AssetConfig.fieldNav, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: AppNumberField(controller: navCtrl, hintText: '1.0000'),
@@ -856,10 +849,7 @@ Future<WealthProduct?> showWealthProductDialog(
 // 共用表单组件
 
 Widget _label(String text) {
-  return Text(
-    text,
-    style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-  );
+  return Text(text, style: TextStyles.body13Grey);
 }
 
 Widget _dialogTextField(TextEditingController ctrl, String hint) {

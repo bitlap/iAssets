@@ -280,11 +280,12 @@ Future<AssetCategory?> _showTemplateDialog(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _categoryFieldLabel(AssetConfig.categoryRegion),
-                const SizedBox(height: 6),
-                _templateRegionMenu(
-                  value: region,
-                  onSelected: (value) => setState(() => region = value),
+                AppFormFieldGroup(
+                  label: AssetConfig.categoryRegion,
+                  child: _templateRegionMenu(
+                    value: region,
+                    onSelected: (value) => setState(() => region = value),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 AppOptionList(
@@ -413,31 +414,36 @@ class _CustomCategoryDialogState extends State<_CustomCategoryDialog> {
       Navigator.of(context).pop(AssetCategory.custom(name, type));
     },
     fields: [
-      _categoryFieldLabel(AssetConfig.categoryName),
-      const SizedBox(height: 6),
-      TextField(
-        controller: nameController,
-        maxLength: 32,
-        autofocus: true,
-        style: TextStyles.bodyRegular,
-        decoration: appInputDecoration(hintText: AssetConfig.categoryName),
+      AppFormFieldGroup(
+        label: AssetConfig.categoryName,
+        child: TextField(
+          controller: nameController,
+          maxLength: 32,
+          autofocus: true,
+          style: TextStyles.bodyRegular,
+          decoration: appInputDecoration(hintText: AssetConfig.categoryName),
+        ),
       ),
       const SizedBox(height: 12),
-      _categoryFieldLabel(AssetConfig.categoryCalculation),
-      const SizedBox(height: 6),
-      _categoryDropdown<AssetType>(
-        value: type,
-        items: [
-          for (final value in [
-            AssetType.cash,
-            AssetType.timeDeposit,
-            AssetType.wealthProduct,
-          ])
-            DropdownMenuItem(value: value, child: Text(_valueTypeLabel(value))),
-        ],
-        onChanged: (value) {
-          if (value != null) setState(() => type = value);
-        },
+      AppFormFieldGroup(
+        label: AssetConfig.categoryCalculation,
+        child: _categoryDropdown<AssetType>(
+          value: type,
+          items: [
+            for (final value in [
+              AssetType.cash,
+              AssetType.timeDeposit,
+              AssetType.wealthProduct,
+            ])
+              DropdownMenuItem(
+                value: value,
+                child: Text(_valueTypeLabel(value)),
+              ),
+          ],
+          onChanged: (value) {
+            if (value != null) setState(() => type = value);
+          },
+        ),
       ),
     ],
   );
@@ -483,23 +489,19 @@ class _RenameCategoryDialogState extends State<_RenameCategoryDialog> {
     confirmText: AssetConfig.categorySave,
     onConfirm: () => Navigator.of(context).pop(controller.text),
     fields: [
-      _categoryFieldLabel(AssetConfig.categoryName),
-      const SizedBox(height: 6),
-      TextField(
-        controller: controller,
-        maxLength: 32,
-        autofocus: true,
-        style: TextStyles.bodyRegular,
-        decoration: appInputDecoration(hintText: AssetConfig.categoryName),
+      AppFormFieldGroup(
+        label: AssetConfig.categoryName,
+        child: TextField(
+          controller: controller,
+          maxLength: 32,
+          autofocus: true,
+          style: TextStyles.bodyRegular,
+          decoration: appInputDecoration(hintText: AssetConfig.categoryName),
+        ),
       ),
     ],
   );
 }
-
-Widget _categoryFieldLabel(String label) => Text(
-  label,
-  style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-);
 
 Widget _categoryDropdown<T>({
   required T value,

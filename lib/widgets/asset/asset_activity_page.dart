@@ -540,11 +540,16 @@ class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      TextField(
-        controller: _note,
-        maxLines: 3,
-        maxLength: 500,
-        decoration: appInputDecoration(labelText: L10n.t('activityNote')),
+      AppFormFieldGroup(
+        key: const ValueKey('activity-note-group'),
+        label: L10n.t('activityNote'),
+        child: TextField(
+          controller: _note,
+          maxLines: 3,
+          maxLength: 500,
+          style: TextStyles.inputText,
+          decoration: appInputDecoration(),
+        ),
       ),
       if (_error != null)
         Text(

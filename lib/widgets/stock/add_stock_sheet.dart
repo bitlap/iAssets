@@ -412,6 +412,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
         Text(StockConfig.customStockPrice, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: AppNumberField(

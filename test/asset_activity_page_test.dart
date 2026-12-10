@@ -310,6 +310,18 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('变更前'), findsOneWidget);
         await tester.ensureVisible(find.byType(TextField));
+        final labelBounds = tester.getRect(
+          find.text(L10n.t('activityNote')).last,
+        );
+        final inputBounds = tester.getRect(find.byType(TextField));
+        expect(inputBounds.top - labelBounds.bottom, closeTo(6, .01));
+        expect(
+          tester
+              .widget<TextField>(find.byType(TextField))
+              .decoration!
+              .labelText,
+          isNull,
+        );
         await tester.enterText(find.byType(TextField), '账户已停用');
         await tester.ensureVisible(find.text(L10n.t('btnSave')));
         await tester.tap(find.text(L10n.t('btnSave')));

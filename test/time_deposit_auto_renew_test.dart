@@ -273,6 +273,19 @@ void main() {
           closeTo(8, 1),
           reason: language,
         );
+        for (final field in [
+          (AssetConfig.fieldPrincipal, 'deposit-principal-input'),
+          (AssetConfig.fieldAnnualRate, 'deposit-rate-input'),
+          (AssetConfig.fieldDuration, 'deposit-duration-control'),
+        ]) {
+          final labelBounds = tester.getRect(find.text(field.$1).first);
+          final inputBounds = tester.getRect(find.byKey(ValueKey(field.$2)));
+          expect(
+            inputBounds.top - labelBounds.bottom,
+            closeTo(6, .01),
+            reason: '$language/$width/$scale/${field.$1}',
+          );
+        }
         if (language == 'zh' && scale == 1) {
           final rate = tester.getRect(find.byType(TextField).at(2));
           final duration = tester.getRect(
