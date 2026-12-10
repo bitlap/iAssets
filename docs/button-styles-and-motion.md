@@ -23,6 +23,6 @@
 
 底部弹窗继续铺满 iPad 当前窗口可用宽度，保留内容边距；大小屏、横屏、分屏宽度和大字体按内容布局。原生截图位于本地忽略目录 `output/button-ui-review/`，未嵌入文档或纳入 Git；按下诊断帧中的触点十字来自自动化工具，应用本身不显示。
 
-验证入口：`test/button_interactions_test.dart`、`test/confirmation_dialog_test.dart`、`test/ui_consistency_test.dart`、`test/profit_chart_test.dart` 及交易、分类、数字币和 Pro 回归。实际发布与待测范围见 [构建 36 记录](release-checks/2.3.0-36-testflight.md)。
+验证入口：`test/button_interactions_test.dart`、`test/confirmation_dialog_test.dart`、`test/ui_consistency_test.dart`、`test/profit_chart_test.dart` 及交易、分类、数字币和 Pro 回归。按钮交互首次发布见 [构建 36 记录](release-checks/2.3.0-36-testflight.md)，菜单及数字币标题修正见 [构建 37 记录](release-checks/2.3.0-37-testflight.md)。
 
-输入框等宽菜单是构建 36 之后的源码修正，未包含在已上传的构建 36 中。该修正新增窄屏、平板及双向文字布局的边沿对齐检查，完整 Flutter 回归 586 项通过；黑白主题实际页面截图另存于同一忽略目录，不嵌入仓库文档。
+输入框等宽菜单及数字币添加弹窗标题分隔线修正随构建 37 发布。该修正新增窄屏、平板及双向文字布局的边沿对齐检查，完整 Flutter 回归 586 项通过；黑白主题实际页面截图另存于同一忽略目录，不嵌入仓库文档。
