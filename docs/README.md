@@ -19,18 +19,13 @@
 | [交易表单与资产操作记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产操作快照及深浅主题。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
+| [仓库视觉、国际化与截图审查](implementation-checks/repository-visual-localization-review.md) | 主要组件 8 点、卡片 4 点，33 语言检查与三设备截图来源。 |
+| [首页留白复查](implementation-checks/portfolio-spacing-audit.md) | 构建 40 的汇总、列表与底部避让检查；后续间距规则见仓库审查。 |
 | [更新日志](../changelog/README.md) | 当前及历史版本说明，产品描述源文件。 |
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [构建 27 后文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
 仓库仅保留 README 使用的图片，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
 
-- [股票操作入口与只读详情本地检查](implementation-checks/record-actions-compact.md)
 
-- [首页汇总、设置与 README 截图检查](implementation-checks/settings-currency-readme.md)
-
-- [首页汇总和资产分类紧凑布局检查](implementation-checks/portfolio-summary-compact.md)：共用顶部排版、等距图表按钮及股票／分类列表间距。
-
-- [股票、资产与数字币留白复查](implementation-checks/portfolio-spacing-audit.md)
-
-- [2.3.0（40）TestFlight 发布检查](release-checks/2.3.0-40-testflight.md)
+历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[构建 40 汇总布局](implementation-checks/portfolio-summary-compact.md)。
