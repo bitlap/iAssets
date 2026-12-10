@@ -89,7 +89,10 @@ class AssetCardFrame extends StatelessWidget {
                                   name,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyles.subtitle,
+                                  // 与右侧 20 点操作图标共用行高，消除标题上下隐形留白。
+                                  style: TextStyles.subtitle.copyWith(
+                                    height: 20 / 14,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 8),
@@ -97,6 +100,7 @@ class AssetCardFrame extends StatelessWidget {
                                 currency,
                                 style: TextStyles.label.copyWith(
                                   color: AppColors.textSecondary,
+                                  height: 20 / 10,
                                 ),
                               ),
                               ?trailing,
@@ -143,7 +147,9 @@ class AssetCardFrame extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     amountText,
-                                    const SizedBox(height: 4),
+                                    const SizedBox(
+                                      height: AppLayout.listItemGap,
+                                    ),
                                     detailText,
                                   ],
                                 );

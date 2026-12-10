@@ -152,6 +152,31 @@ void main() {
         expect(first.top - tester.getRect(card).top - .5, closeTo(8, .01));
         expect(second.top - first.bottom, closeTo(4, .01));
         expect(third.top - second.bottom, closeTo(4, .01));
+        // 短文案并排时，左右两列的文字行高和留白也相同。
+        if (width == 1024 && scale == 1) {
+          final label1 = tester.getRect(
+            find.descendant(
+              of: card,
+              matching: find.text(L10n.t('cryptoBreakdownSpot')),
+            ),
+          );
+          final label2 = tester.getRect(
+            find.descendant(
+              of: card,
+              matching: find.text(L10n.t('cryptoUsdMarginedWallet')),
+            ),
+          );
+          final value1 = tester.getRect(
+            find.descendant(of: card, matching: find.text(r'$11')),
+          );
+          final value2 = tester.getRect(
+            find.descendant(of: card, matching: find.text(r'$22')),
+          );
+          expect(label1.height, closeTo(value1.height, .01));
+          expect(label2.top - label1.bottom, closeTo(4, .01));
+          expect(value2.top - value1.bottom, closeTo(4, .01));
+        }
+
         expect(
           tester.getRect(card).bottom - third.bottom - .5,
           closeTo(8, .01),

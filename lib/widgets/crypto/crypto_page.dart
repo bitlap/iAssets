@@ -657,7 +657,12 @@ class CryptoPageState extends State<CryptoPage>
     padding: const EdgeInsets.symmetric(vertical: AppLayout.listItemGap / 2),
     child: LayoutBuilder(
       builder: (context, constraints) {
-        final valueStyle = TextStyles.subtitle.copyWith(color: valueColor);
+        // 标签与数值字号不同，但使用同一行高，避免两侧视觉行距不同。
+        final valueStyle = TextStyles.subtitle.copyWith(
+          color: valueColor,
+          height: 1.2,
+        );
+        final labelStyle = TextStyles.bodySmall.copyWith(height: 14 * 1.2 / 12);
         double textWidth(String text, TextStyle style) {
           final painter = TextPainter(
             text: TextSpan(text: text, style: style),
@@ -669,7 +674,7 @@ class CryptoPageState extends State<CryptoPage>
           return width;
         }
 
-        final labelText = Text(label, style: TextStyles.bodySmall);
+        final labelText = Text(label, style: labelStyle);
         final Widget valueText = sensitive
             ? SensitiveText(
                 value,
@@ -683,13 +688,15 @@ class CryptoPageState extends State<CryptoPage>
                 style: valueStyle,
                 softWrap: true,
               );
-        if (textWidth(label, TextStyles.bodySmall) +
-                8 +
-                textWidth(value, valueStyle) >
+        if (textWidth(label, labelStyle) + 8 + textWidth(value, valueStyle) >
             constraints.maxWidth) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [labelText, const SizedBox(height: 4), valueText],
+            children: [
+              labelText,
+              const SizedBox(height: AppLayout.listItemGap),
+              valueText,
+            ],
           );
         }
         return Row(
