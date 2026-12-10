@@ -1,3 +1,4 @@
+import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_menu_layout.dart';
 import '../common/sliver_empty_state.dart';
@@ -769,55 +770,49 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
               ),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 16, 0),
-                  child: Row(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
+                  child: PortfolioSectionHeading(
                     key: const ValueKey('asset-list-heading'),
-                    children: [
-                      Expanded(
-                        child: Wrap(
-                          spacing: 8,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Text(
-                              L10n.t('assetListTitle'),
-                              style: TextStyles.sectionTitle,
-                            ),
-                            Text(
-                              AssetConfig.assetCountLabel.replaceAll(
-                                '{count}',
-                                '${_assets.length}',
-                              ),
-                              style: TextStyles.body13Grey,
-                            ),
-                          ],
+                    title: Wrap(
+                      spacing: 8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          L10n.t('assetListTitle'),
+                          style: TextStyles.sectionTitle,
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: TextButton.icon(
-                            key: const ValueKey('asset-activity'),
-                            style: TextButton.styleFrom(
-                              alignment: AlignmentDirectional.centerEnd,
-                              padding: EdgeInsets.zero,
-                              minimumSize: const Size(0, 44),
-                            ),
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute<void>(
-                                builder: (_) => const AssetActivityPage(),
-                              ),
-                            ),
-                            icon: const Icon(Icons.history, size: 18),
-                            label: Text(
-                              L10n.t('activityTitle'),
-                              textAlign: TextAlign.end,
-                            ),
+                        Text(
+                          AssetConfig.assetCountLabel.replaceAll(
+                            '{count}',
+                            '${_assets.length}',
                           ),
+                          style: TextStyles.body13Grey,
+                        ),
+                      ],
+                    ),
+                    action: TextButton.icon(
+                      key: const ValueKey('asset-activity'),
+                      style: TextButton.styleFrom(
+                        alignment: AlignmentDirectional.centerEnd,
+                        padding: EdgeInsets.zero,
+                        minimumSize: const Size(0, 28),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const AssetActivityPage(),
                         ),
                       ),
-                    ],
+                      icon: const Icon(Icons.history, size: 18),
+                      label: Text(
+                        L10n.t('activityTitle'),
+                        textAlign: TextAlign.end,
+                        style: TextStyles.body13.copyWith(
+                          color: AppColors.accent,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -847,7 +842,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                   },
                 ),
               if (_flatItems.isNotEmpty)
-                const SliverToBoxAdapter(child: SizedBox(height: 80)),
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    key: const ValueKey('portfolio-content-inset'),
+                    height: FloatingBottomBar.contentInset(context),
+                  ),
+                ),
             ],
           ),
         ),
@@ -877,9 +877,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       child: Padding(
         // 首项与标题留 8 点，分类间隔与股票卡片一致；大字按内容撑高。
         padding: EdgeInsetsDirectional.fromSTEB(
-          20,
+          16,
           index == 0 ? AppLayout.listHeaderGap : AppLayout.listItemGap / 2,
-          20,
+          16,
           AppLayout.listItemGap / 2,
         ),
         child: AppTapSurface(

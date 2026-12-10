@@ -12,7 +12,7 @@ def main():
     parser.add_argument('--device', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--details-only', action='store_true', help='仅更新资产和自定义股票页面')
-    parser.add_argument('--summary-only', action='store_true', help='仅采集中文黑白主题的三页汇总、展开图表与资产分类')
+    parser.add_argument('--summary-only', action='store_true', help='仅采集中文黑白主题的三页汇总、展开图表、现货／合约与资产分类')
     args = parser.parse_args()
     if args.summary_only and args.details_only:
         parser.error('两种定向采集模式不能同时使用')
@@ -50,7 +50,7 @@ def main():
         code = process.wait()
     if code:
         raise SystemExit(code)
-    expected = 10 if args.summary_only else 12 if args.details_only else 40
+    expected = 14 if args.summary_only else 12 if args.details_only else 40
     if len(names) != expected:
         raise RuntimeError(f'预期 {expected} 张截图，实际 {len(names)} 张')
     manifest = 'captures-summary.json' if args.summary_only else 'captures-details.json' if args.details_only else 'captures.json'

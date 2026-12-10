@@ -147,7 +147,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
           children: [
             Flexible(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                padding: const EdgeInsets.all(AppFormSpacing.inset),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -226,7 +226,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                     _field(_key, L10n.t('cryptoApiKey'), secret: true),
                     const SizedBox(height: AppFormSpacing.field),
                     _field(_secret, L10n.t('cryptoApiSecret'), secret: true),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppFormSpacing.field),
                     _infoPanel(
                       title: L10n.t('cryptoNotes'),
                       body: L10n.t(_notes),

@@ -1011,7 +1011,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                 }).toList(),
               ),
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: 80)),
+            SliverToBoxAdapter(
+              child: SizedBox(
+                key: const ValueKey('portfolio-content-inset'),
+                height: FloatingBottomBar.contentInset(context),
+              ),
+            ),
           ],
         ],
       ),

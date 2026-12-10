@@ -279,27 +279,28 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
         children: [
           Flexible(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+              padding: const EdgeInsets.all(AppFormSpacing.inset),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildImagePicker(),
                   const SizedBox(height: AppFormSpacing.section),
                   _buildIdentityFields(),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppFormSpacing.field),
                   AppNumberField(
                     controller: _sharesController,
                     label: StockConfig.customStockShares,
                     hintText: StockConfig.customStockSharesHint,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppFormSpacing.field),
                   _buildPriceField(),
                 ],
               ),
             ),
           ),
+          const AppDivider(height: 1),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+            padding: const EdgeInsets.all(AppFormSpacing.inset),
             child: SizedBox(
               width: double.infinity,
               child: confirmButton(

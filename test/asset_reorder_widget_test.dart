@@ -1,3 +1,4 @@
+import 'package:assets/l10n/l10n.dart';
 import 'dart:io';
 
 import 'package:assets/models/asset_account.dart';
@@ -66,11 +67,31 @@ void main() {
       final heading = tester.getRect(
         find.byKey(const ValueKey('asset-list-heading')),
       );
+      final headingText = tester.getRect(find.text(L10n.t('assetListTitle')));
+      expect(heading.left, 16);
+      if (scale == 1 && sample.$1 == 1024) {
+        expect(heading.height, 28);
+        expect(headingText.center.dy, closeTo(heading.center.dy, .01));
+      }
       final cash = tester.getRect(surface('cash'));
       final current = tester.getRect(surface('current'));
+      expect(cash.left, heading.left);
+      expect(cash.right, heading.right);
       expect(cash.top - heading.bottom, closeTo(8, .01));
       expect(current.top - cash.bottom, closeTo(8, .01));
       expect(cash.height, greaterThanOrEqualTo(28));
+      if (scale == 1 && sample.$1 == 1024) {
+        Rect categoryText(String id) => tester.getRect(
+          find.descendant(of: surface(id), matching: find.byType(Text)).first,
+        );
+        final firstText = categoryText('cash');
+        final secondText = categoryText('current');
+        // 同时检查文字中心距，不能只靠外层容器的 8 点间距判定视觉一致。
+        expect(
+          firstText.center.dy - headingText.center.dy,
+          closeTo(secondText.center.dy - firstText.center.dy, .01),
+        );
+      }
       await tester.tap(surface('cash'));
       await tester.pumpAndSettle();
       expect(

@@ -30,3 +30,5 @@
 - [首页汇总、设置与 README 截图检查](implementation-checks/settings-currency-readme.md)
 
 - [首页汇总和资产分类紧凑布局检查](implementation-checks/portfolio-summary-compact.md)：共用顶部排版、等距图表按钮及股票／分类列表间距。
+
+- [股票、资产与数字币留白复查](implementation-checks/portfolio-spacing-audit.md)

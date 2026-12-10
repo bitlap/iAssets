@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/portfolio_section_heading.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import '../support/pro_fixtures.dart';
 import 'dart:convert';
@@ -163,6 +164,13 @@ void main() {
       }
 
       void expectAccountContentSpacing() {
+        final heading = tester.getRect(find.byType(PortfolioSectionHeading));
+        final headingText = tester.getRect(
+          find.text(L10n.t('cryptoConnections')),
+        );
+        expect(heading.height, 28);
+        expect(heading.left, 16);
+        expect(headingText.center.dy, closeTo(heading.center.dy, .01));
         final cards = find.byWidgetPredicate(
           (widget) =>
               widget is Container &&

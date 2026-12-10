@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/portfolio_section_heading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:assets/l10n/l10n.dart';
@@ -42,7 +43,20 @@ void main() {
           of: find.byType(StockListHeader),
           matching: find.byType(SingleChildScrollView),
         );
+        final heading = tester.getRect(find.byType(PortfolioSectionHeading));
+        final headingText = tester.getRect(
+          find.text(StockConfig.stockMarketTitle),
+        );
+        expect(heading.height, 28);
+        expect(heading.top, 0);
+        expect(heading.left, 16);
+        expect(headingText.center.dy, closeTo(heading.center.dy, .01));
+        expect(
+          tester.widget<Text>(find.text(StockConfig.stockMarketTitle)).style,
+          TextStyles.sectionTitle,
+        );
         final filtersRect = tester.getRect(filters);
+        expect(filtersRect.top - heading.bottom, 8);
         expect(filtersRect.width, 288);
         expect(filtersRect.height, greaterThanOrEqualTo(44));
         expect(

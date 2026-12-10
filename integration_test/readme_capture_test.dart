@@ -253,6 +253,16 @@ void main() {
               await tester.tap(overview);
               await tester.pumpAndSettle();
               await capture('$language-$theme-crypto');
+              for (final (label, scene) in [
+                ('cryptoSpot', 'crypto-spot'),
+                ('cryptoContracts', 'crypto-futures'),
+              ]) {
+                await tester.tap(
+                  find.widgetWithText(FilterPill, L10n.t(label)),
+                );
+                await tester.pumpAndSettle();
+                await capture('$language-$theme-$scene');
+              }
               await navigation(2);
               final cash = find.byKey(const ValueKey('section_cash'));
               if (find

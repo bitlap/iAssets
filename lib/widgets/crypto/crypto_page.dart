@@ -1,3 +1,4 @@
+import '../common/portfolio_section_heading.dart';
 import '../common/summary_metric.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
@@ -237,15 +238,11 @@ class CryptoPageState extends State<CryptoPage>
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              L10n.t('cryptoConnections'),
-                              style: TextStyles.sectionTitle,
-                            ),
-                          ),
-                        ],
+                      PortfolioSectionHeading(
+                        title: Text(
+                          L10n.t('cryptoConnections'),
+                          style: TextStyles.sectionTitle,
+                        ),
                       ),
                       if (widget.store.storageError != null)
                         Text(
@@ -310,8 +307,8 @@ class CryptoPageState extends State<CryptoPage>
                               (2, 'cryptoContracts'),
                             ])
                               Padding(
-                                padding: const EdgeInsetsDirectional.only(
-                                  end: 8,
+                                padding: EdgeInsetsDirectional.only(
+                                  end: entry.$1 == 2 ? 0 : 8,
                                 ),
                                 child: FilterPill(
                                   label: L10n.t(entry.$2),
@@ -361,7 +358,12 @@ class CryptoPageState extends State<CryptoPage>
                     child: content.last,
                   )
                 else
-                  const SliverToBoxAdapter(child: SizedBox(height: 110)),
+                  SliverToBoxAdapter(
+                    child: SizedBox(
+                      key: const ValueKey('portfolio-content-inset'),
+                      height: FloatingBottomBar.contentInset(context),
+                    ),
+                  ),
               ],
             ],
           ),
