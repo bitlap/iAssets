@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../common/app_tap_surface.dart';
 import '../common/portfolio_section_heading.dart';
 import '../common/summary_metric.dart';
@@ -718,7 +719,10 @@ class CryptoPageState extends State<CryptoPage>
     decoration: BoxDecoration(
       color: CryptoStyle.panel,
       borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: CryptoStyle.panelBorder, width: .5),
+      border: Border.all(
+        color: CryptoStyle.panelBorder,
+        width: AppBorders.width,
+      ),
     ),
     child: child,
   );

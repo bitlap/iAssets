@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/app_menu_layout.dart';
 import '../common/app_menu_selection.dart';
@@ -351,7 +352,7 @@ Widget _templateRegionMenu({
     surfaceTintColor: Colors.transparent,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12),
-      side: BorderSide(color: AppColors.overlayBorder),
+      side: BorderSide(color: AppColors.overlayBorder, width: AppBorders.width),
     ),
     onSelected: onSelected,
     itemBuilder: (context) => [
@@ -373,7 +374,10 @@ Widget _templateRegionMenu({
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        border: Border.all(color: AppColors.controlBorder),
+        border: Border.all(
+          color: AppColors.controlBorder,
+          width: AppBorders.width,
+        ),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(

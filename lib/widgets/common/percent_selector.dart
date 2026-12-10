@@ -1,3 +1,4 @@
+import 'app_borders.dart';
 import 'app_tap_surface.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
@@ -28,7 +29,10 @@ Widget buildPercentSelector(
             color: AppColors.surfaceMenu,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: AppColors.overlayBorder),
+              side: BorderSide(
+                color: AppColors.overlayBorder,
+                width: AppBorders.width,
+              ),
             ),
             constraints: appFieldMenuConstraints(context, button.size.width),
             items: values.map((v) {
@@ -59,7 +63,10 @@ Widget buildPercentSelector(
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.controlBorder),
+            border: Border.all(
+              color: AppColors.controlBorder,
+              width: AppBorders.width,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

@@ -1,3 +1,4 @@
+import 'app_borders.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_menu_selection.dart';
@@ -39,7 +40,7 @@ BoxConstraints _currencyMenuConstraints(BuildContext context) => BoxConstraints(
 
 ShapeBorder _currencyMenuShape() => RoundedRectangleBorder(
   borderRadius: BorderRadius.circular(12),
-  side: BorderSide(color: AppColors.overlayBorder),
+  side: BorderSide(color: AppColors.overlayBorder, width: AppBorders.width),
 );
 
 /// 从货币按钮下方展开，返回和点击遮罩均只关闭菜单。
@@ -134,7 +135,10 @@ class CompactCurrencySelector extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.controlBorder),
+        border: Border.all(
+          color: AppColors.controlBorder,
+          width: AppBorders.width,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

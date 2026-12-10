@@ -31,7 +31,6 @@ void main() {
                         label: 'USD',
                         detailText: r'$ 1.0000',
                         isSelected: true,
-                        isLast: false,
                         onTap: () {},
                       ),
                     ),

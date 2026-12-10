@@ -1,3 +1,4 @@
+import 'app_borders.dart';
 import 'app_option_tile.dart';
 import 'app_button_style.dart';
 import 'package:flutter/material.dart';
@@ -59,6 +60,7 @@ class AppActionSheet extends StatelessWidget {
             color: AppColors.isDark
                 ? AppColors.overlayBorder
                 : Colors.transparent,
+            width: AppBorders.width,
           ),
         ),
         clipBehavior: Clip.antiAlias,

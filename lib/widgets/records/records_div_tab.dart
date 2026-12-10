@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
 import '../stock/stock_logo.dart';
 import 'record_card_sizing.dart';
@@ -96,7 +97,10 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
                 decoration: BoxDecoration(
                   color: Colors.red.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.red.withValues(alpha: 0.4)),
+                  border: Border.all(
+                    color: Colors.red.withValues(alpha: 0.4),
+                    width: AppBorders.width,
+                  ),
                 ),
                 alignment: AlignmentDirectional.centerEnd,
                 padding: const EdgeInsetsDirectional.only(end: 16),
@@ -124,7 +128,10 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
                   decoration: BoxDecoration(
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border, width: 0.5),
+                    border: Border.all(
+                      color: AppColors.border,
+                      width: AppBorders.width,
+                    ),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,

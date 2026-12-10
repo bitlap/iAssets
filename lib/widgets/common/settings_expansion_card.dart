@@ -1,3 +1,4 @@
+import 'app_borders.dart';
 import 'app_option_tile.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
@@ -32,7 +33,7 @@ class _SettingsExpansionCardState extends State<SettingsExpansionCard> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: AppColors.border, width: AppBorders.width),
       ),
       child: Material(
         color: Colors.transparent,
@@ -61,7 +62,6 @@ class SettingsSelectableItem extends StatelessWidget {
   final String label;
   final String? detailText;
   final bool isSelected;
-  final bool isLast;
   final VoidCallback onTap;
 
   const SettingsSelectableItem({
@@ -69,7 +69,6 @@ class SettingsSelectableItem extends StatelessWidget {
     required this.label,
     this.detailText,
     required this.isSelected,
-    required this.isLast,
     required this.onTap,
   });
 
@@ -82,9 +81,6 @@ class SettingsSelectableItem extends StatelessWidget {
         padding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: AppOptionSpacing.vertical,
-        ),
-        decoration: BoxDecoration(
-          border: isLast ? null : Border(bottom: AppDivider.side),
         ),
         child: AppMenuSelection(
           selected: isSelected,

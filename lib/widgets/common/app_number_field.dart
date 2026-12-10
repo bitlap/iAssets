@@ -67,23 +67,7 @@ class AppNumberField extends StatelessWidget {
 
   /// 统一的输入框装饰
   static InputDecoration _decoration(String hintText) {
-    return InputDecoration(
-      filled: true,
-      fillColor: AppColors.surface,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: AppColors.controlBorder),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: AppColors.controlBorder),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: AppColors.accent),
-      ),
-      hintText: hintText,
+    return appInputDecoration(hintText: hintText).copyWith(
       hintStyle: TextStyles.hintText.copyWith(
         fontSize: 13,
         color: AppColors.textTertiary,

@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../common/form_change_tracker.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_menu_layout.dart';
@@ -928,7 +929,10 @@ Widget _dateButton(DateTime date, VoidCallback onTap) {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.controlBorder),
+        border: Border.all(
+          color: AppColors.controlBorder,
+          width: AppBorders.width,
+        ),
       ),
       child: Row(
         children: [
@@ -969,7 +973,10 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
             color: AppColors.surfaceMenu,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: AppColors.overlayBorder),
+              side: BorderSide(
+                color: AppColors.overlayBorder,
+                width: AppBorders.width,
+              ),
             ),
             constraints: appFieldMenuConstraints(btnCtx, button.size.width),
             items: options.map((m) {
@@ -1002,7 +1009,10 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.controlBorder),
+            border: Border.all(
+              color: AppColors.controlBorder,
+              width: AppBorders.width,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.max,

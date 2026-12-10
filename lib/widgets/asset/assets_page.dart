@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_menu_layout.dart';
@@ -961,7 +962,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           decoration: BoxDecoration(
             color: AppColors.danger.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.danger.withValues(alpha: 0.4)),
+            border: Border.all(
+              color: AppColors.danger.withValues(alpha: 0.4),
+              width: AppBorders.width,
+            ),
           ),
           alignment: AlignmentDirectional.centerEnd,
           padding: const EdgeInsetsDirectional.only(end: 20),

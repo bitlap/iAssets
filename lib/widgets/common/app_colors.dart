@@ -39,7 +39,7 @@ class AppColors {
   static Color get surfaceOverlay => isDark ? darkPanel : surface;
   static Color get surfaceMenu => isDark ? darkMenu : surface;
   static Color get overlayBorder => isDark ? darkPanelBorder : border;
-  static Color get controlBorder => isDark ? const Color(0xFF444754) : border;
+  static Color get controlBorder => border;
 
   // 边框
   static const lightBorder = Color(0xFFD1D1D6);

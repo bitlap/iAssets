@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_borders.dart';
 import 'app_button_style.dart';
 
 class AppTheme {
@@ -80,10 +81,38 @@ class AppTheme {
         backgroundColor: Colors.transparent,
         checkmarkColor: Colors.white,
         labelStyle: TextStyle(color: textPrimary),
-        side: BorderSide(
-          color: isDark ? const Color(0xFF515563) : const Color(0xFFD1D1D6),
-        ),
+        side: AppBorders.side(brightness: brightness),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      ),
+      dividerTheme: DividerThemeData(
+        color: AppBorders.dividerColorFor(brightness),
+        thickness: AppBorders.width,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: AppBorders.side(brightness: brightness),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: AppBorders.side(brightness: brightness),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: AppBorders.side(brightness: brightness),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: AppBorders.side(color: accent),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: AppBorders.side(color: AppColors.danger),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: AppBorders.side(color: AppColors.danger),
+        ),
       ),
       scaffoldBackgroundColor: surface,
       appBarTheme: AppBarTheme(
@@ -98,6 +127,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           side: BorderSide(
             color: isDark ? AppColors.darkPanelBorder : const Color(0xFFD1D1D6),
+            width: AppBorders.width,
           ),
         ),
       ),
@@ -132,6 +162,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(
             color: isDark ? AppColors.darkPanelBorder : const Color(0xFFD1D1D6),
+            width: AppBorders.width,
           ),
         ),
       ),
@@ -142,6 +173,17 @@ class AppTheme {
       // 底部弹窗使用当前窗口的可用宽度，包括 iPad 横屏和分屏。
       bottomSheetTheme: const BottomSheetThemeData(
         constraints: BoxConstraints(maxWidth: double.infinity),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        side: WidgetStateBorderSide.resolveWith(
+          (states) => AppBorders.side(
+            color: states.contains(WidgetState.error)
+                ? AppColors.danger
+                : states.contains(WidgetState.selected)
+                ? Colors.transparent
+                : AppBorders.colorFor(brightness),
+          ),
+        ),
       ),
       switchTheme: const SwitchThemeData(
         trackOutlineColor: WidgetStatePropertyAll(Colors.transparent),

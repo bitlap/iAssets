@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
 import '../common/app_choice_chip.dart';
 import 'package:flutter/material.dart';
@@ -396,7 +397,10 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
     decoration: BoxDecoration(
       color: CryptoStyle.tint(color),
       borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: CryptoStyle.border(color), width: .5),
+      border: Border.all(
+        color: CryptoStyle.border(color),
+        width: AppBorders.width,
+      ),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
 import '../../config/asset_config.dart';
 import '../common/app_colors.dart';
@@ -52,7 +53,10 @@ class AssetCardFrame extends StatelessWidget {
           AppColors.surface,
         ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: color.withValues(alpha: .16), width: .5),
+        border: Border.all(
+          color: color.withValues(alpha: .16),
+          width: AppBorders.width,
+        ),
       ),
       child: Stack(
         children: [

@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../models/calculator_models.dart';
@@ -33,7 +34,10 @@ class DividendStockSection extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border, width: 0.5),
+            border: Border.all(
+              color: AppColors.border,
+              width: AppBorders.width,
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

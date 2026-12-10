@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_borders.dart';
 import 'app_ui.dart';
 import 'dialog_utils.dart';
 import 'app_button_style.dart';
@@ -208,6 +209,7 @@ class AppFormSheet extends StatelessWidget {
             color: AppColors.isDark
                 ? AppColors.overlayBorder
                 : Colors.transparent,
+            width: AppBorders.width,
           ),
         ),
         child: SafeArea(
@@ -287,7 +289,7 @@ InputDecoration appInputDecoration({
 }) {
   final border = OutlineInputBorder(
     borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: AppColors.controlBorder),
+    borderSide: AppBorders.side(),
   );
   return InputDecoration(
     labelText: labelText,
@@ -302,9 +304,17 @@ InputDecoration appInputDecoration({
     border: border,
     enabledBorder: border,
     disabledBorder: border,
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: AppBorders.side(color: AppColors.danger),
+    ),
+    focusedErrorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: AppBorders.side(color: AppColors.danger),
+    ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide(color: AppColors.accent),
+      borderSide: AppBorders.side(color: AppColors.accent),
     ),
   );
 }
