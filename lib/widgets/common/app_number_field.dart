@@ -93,7 +93,7 @@ class AppNumberField extends StatelessWidget {
         if (label != null) ...[
           Text(
             label!,
-            style: TextStyles.body13Bold.copyWith(fontWeight: FontWeight.w500),
+            style: TextStyles.body13Grey,
           ),
           const SizedBox(height: AppFormSpacing.label),
         ],

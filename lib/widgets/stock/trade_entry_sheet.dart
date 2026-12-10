@@ -378,19 +378,25 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           ),
                         AppFormFieldGroup(
                           key: const ValueKey('trade-price-group'),
-                          label:
-                              '${_dividend ? StockConfig.dividendAmountLabel : StockConfig.editPriceHint}${widget.canSelectCurrency ? '' : ' · $_currency'}',
+                          label: _dividend
+                              ? StockConfig.dividendAmountLabel
+                              : StockConfig.editPriceHint,
                           action: _dividend
                               ? null
-                              : TextButton(
-                                  key: const ValueKey('trade-reference-price'),
-                                  onPressed: _useReference,
-                                  style: _inlineActionStyle,
-                                  child: Text(
-                                    _referenceLabel,
-                                    textAlign: TextAlign.end,
-                                    style: TextStyles.body13.copyWith(
-                                      color: AppColors.accent,
+                              : Tooltip(
+                                  message: _referenceLabel,
+                                  child: TextButton(
+                                    key: const ValueKey(
+                                      'trade-reference-price',
+                                    ),
+                                    onPressed: _useReference,
+                                    style: _inlineActionStyle,
+                                    child: Text(
+                                      L10n.t('entryReferencePrice'),
+                                      textAlign: TextAlign.end,
+                                      style: TextStyles.body13.copyWith(
+                                        color: AppColors.accent,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -447,7 +453,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           key: const ValueKey('trade-fee-group'),
                           label: _dividend
                               ? L10n.t('dividendTaxRateLabel')
-                              : '${StockConfig.editFeeLabel} · $_currency',
+                              : StockConfig.editFeeLabel,
                           child: _dividend
                               ? AppFilterDropdown<double>(
                                   value: _tax,

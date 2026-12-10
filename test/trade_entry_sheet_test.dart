@@ -41,20 +41,23 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('参考价保留四位精度，刷新后按钮与填入值同步', (tester) async {
+  testWidgets('参考价明细保留四位精度，刷新后提示与填入值同步', (tester) async {
     await http.runWithClient(
       () async {
         await showTrade(
           tester,
           stock(symbol: 'REFERENCE_FRESH', price: 1.2345),
         );
-        expect(find.text('填入参考价: \$1.2345'), findsOneWidget);
+        expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
+        expect(find.text('填入参考价'), findsOneWidget);
+        expect(find.text('成交价 · USD'), findsNothing);
+        expect(find.text('手续费（可选） · USD'), findsNothing);
         await tester.enterText(find.byType(TextField).first, '9');
         await tester.tap(getReferenceButton());
         await tester.pumpAndSettle();
         expect(enteredPrice(tester), '1.2367');
-        expect(find.text('填入参考价: \$1.2367'), findsOneWidget);
-        expect(find.text('填入参考价: \$1.2345'), findsNothing);
+        expect(find.byTooltip('填入参考价: \$1.2367'), findsOneWidget);
+        expect(find.byTooltip('填入参考价: \$1.2345'), findsNothing);
       },
       () => MockClient(
         (_) async => http.Response('v="0~TEST~TEST~1.2367~0";', 200),
@@ -62,7 +65,7 @@ void main() {
     );
   });
 
-  testWidgets('在线参考价按持仓币种换算，按钮与输入一致', (tester) async {
+  testWidgets('在线参考价按持仓币种换算，提示与输入一致', (tester) async {
     await http.runWithClient(
       () async {
         await showTrade(
@@ -72,7 +75,7 @@ void main() {
         await tester.tap(getReferenceButton());
         await tester.pumpAndSettle();
         expect(enteredPrice(tester), '8.6394');
-        expect(find.text('填入参考价: ¥8.6394'), findsOneWidget);
+        expect(find.byTooltip('填入参考价: ¥8.6394'), findsOneWidget);
       },
       () => MockClient(
         (_) async => http.Response('v="0~TEST~TEST~1.2342~0";', 200),
@@ -90,7 +93,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('CNY').last);
     await tester.pumpAndSettle();
-    expect(find.text('填入参考价: ¥8.6415'), findsOneWidget);
+    expect(find.byTooltip('填入参考价: ¥8.6415'), findsOneWidget);
     await tester.tap(getReferenceButton());
     await tester.pumpAndSettle();
     expect(enteredPrice(tester), '8.6415');
@@ -113,11 +116,11 @@ void main() {
       );
       await tester.tap(find.text('CHF').last);
       await tester.pumpAndSettle();
-      expect(find.text('填入参考价: \$1.2345'), findsOneWidget);
+      expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
       await tester.tap(getReferenceButton());
       await tester.pumpAndSettle();
       expect(enteredPrice(tester), '9.8765');
-      expect(find.text('填入参考价: \$1.2345'), findsOneWidget);
+      expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
     }, () => MockClient((_) async => http.Response('{}', 400)));
   });
 
