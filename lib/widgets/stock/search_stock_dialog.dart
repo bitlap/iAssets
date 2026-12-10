@@ -355,6 +355,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
     return FilterPill(
       label: MarketUtil.marketLabel(market),
       selected: isSelected,
+      borderColor: AppDivider.colorFor(Theme.brightnessOf(context)),
       color: market == MarketUtil.searchAll
           ? null
           : StockStyle.marketColor(market),
