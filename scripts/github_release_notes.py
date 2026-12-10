@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render Chinese and English GitHub notes from the full multilingual changelog."""
+"""从版本日志提取简体中文、繁体中文和英文 GitHub 更新说明。"""
 import argparse
 import re
 from pathlib import Path

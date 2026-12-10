@@ -1,3 +1,8 @@
+import 'package:assets/widgets/stock/stock_portfolio_page.dart';
+import 'package:assets/widgets/dividend/global_dividend_page.dart';
+import 'package:assets/widgets/asset/asset_activity_page.dart';
+import 'package:assets/widgets/common/sliver_empty_state.dart';
+import 'package:flutter/rendering.dart';
 import 'dart:io';
 
 import 'package:assets/services/crypto/crypto_store.dart';
@@ -20,8 +25,8 @@ void main() {
   });
   tearDownAll(() => storage.deleteSync(recursive: true));
 
-  for (final assets in [false, true]) {
-    testWidgets('${assets ? '资产' : '数字币'}实际页面空状态整体居中', (tester) async {
+  for (final page in ['股票', '股息', '资产', '数字币', '操作记录']) {
+    testWidgets('$page 实际页面空状态在剩余区域上下左右居中', (tester) async {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
@@ -44,13 +49,22 @@ void main() {
               key: UniqueKey(),
               theme: AppTheme.data(brightness),
               home: Scaffold(
-                body: assets
-                    ? const AssetsPage(stockTotalValue: 0, currency: 'USD')
-                    : CryptoPage(
-                        store: store,
-                        currency: 'USD',
-                        onCurrencyChanged: (_) {},
-                      ),
+                body: switch (page) {
+                  '股票' => const StockPortfolioPage(selectedCurrency: 'USD'),
+                  '股息' => const GlobalDividendPage(
+                    stocks: [],
+                    operationRecords: {},
+                    dividendRecords: {},
+                    selectedCurrency: 'USD',
+                  ),
+                  '资产' => const AssetsPage(stockTotalValue: 0, currency: 'USD'),
+                  '数字币' => CryptoPage(
+                    store: store,
+                    currency: 'USD',
+                    onCurrencyChanged: (_) {},
+                  ),
+                  _ => const AssetActivityPage(),
+                },
               ),
             ),
           );
@@ -61,13 +75,41 @@ void main() {
             await tester.pump();
             if (find.byType(EmptyStateWidget).evaluate().isNotEmpty) break;
           }
+          // 首页会先显示空内容，再异步读取本地文件；卸载前等待这些读取完成。
+          for (var i = 0; i < 15; i++) {
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
+            await tester.pump();
+          }
           expect(find.byType(EmptyStateWidget), findsOneWidget);
           final row = find.descendant(
             of: find.byType(EmptyStateWidget),
             matching: find.byType(Row),
           );
           expect(tester.getRect(row).center.dx, closeTo(width / 2, .01));
+          final empty = tester.widget<SliverEmptyState>(
+            find.byType(SliverEmptyState),
+          );
+          final header = tester.renderObject<RenderSliverToBoxAdapter>(
+            find.byType(SliverToBoxAdapter).last,
+          );
+          final top = header.child!
+              .localToGlobal(Offset(0, header.child!.size.height))
+              .dy;
+          final bottom =
+              tester.getBottomLeft(find.byType(CustomScrollView).first).dy -
+              empty.bottomInset;
+          final group = page == '操作记录' ? find.byWidget(empty.child) : row;
+          expect(
+            tester.getRect(group).center.dy,
+            closeTo((top + bottom) / 2, .1),
+            reason: '$page/$brightness/$width/$scale',
+          );
           expect(tester.takeException(), isNull);
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pump(const Duration(seconds: 3));
+          await tester.pumpAndSettle();
         }
       }
     });

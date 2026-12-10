@@ -1,6 +1,6 @@
 name: Release Drafter
 
-# master 更新时创建/更新 Release 草稿，正文从对应版本的全语言 changelog 提取中简、中繁和英文。
+# master 更新时创建/更新 Release 草稿，正文从对应版本的三语 changelog 提取中简、中繁和英文。
 # 版本号直接取自 pubspec.yaml（如 1.5.0 → v1.5.0），无需给 PR 打标签
 # 配置见 .github/release-drafter.yml
 on:

@@ -10,7 +10,7 @@ from check_release_notes import languages
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def render(version, build, language):
+def render(version, build, language, translations_dir=None):
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
         raise ValueError('Expected a numeric release version')
     if not re.fullmatch(r'[1-9]\d*', str(build)):
@@ -26,6 +26,15 @@ def render(version, build, language):
     if len(headings) != len(set(headings)):
         raise ValueError('Duplicate language headings')
     notes = dict(zip(headings, texts)).get(registry[language], '').strip()
+    # 发布时的其他语言译文单独归档，不写回三语版本日志，也不静默回退英文。
+    if not notes and translations_dir is not None:
+        translated = (Path(translations_dir) / f'{language}.md').read_text()
+        if not translated.startswith(f'# {version}\n'):
+            raise ValueError('Translation version heading does not match')
+        translated_parts = re.split(r'^## (.+)\n', translated, flags=re.M)
+        if translated_parts[1::2] != [registry[language]]:
+            raise ValueError('Translation language heading does not match')
+        notes = translated_parts[2].strip()
     if not re.search(r'^- .+', notes, flags=re.M):
         raise ValueError('Missing localized changelog section')
     # 同一版本的后续内测只列本构建新增条目，完整版本日志继续保留。
@@ -56,9 +65,10 @@ def main():
     parser.add_argument('--build', required=True)
     parser.add_argument('--language', required=True)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--translations-dir', type=Path, help='发布时生成的其他语言版本日志目录')
     args = parser.parse_args()
     try:
-        result = render(args.version, args.build, args.language)
+        result = render(args.version, args.build, args.language, args.translations_dir)
         if args.output:
             args.output.write_text(result)
         else:

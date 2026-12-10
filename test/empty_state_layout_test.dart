@@ -1,8 +1,84 @@
+import 'package:assets/widgets/common/sliver_empty_state.dart';
+import 'package:assets/widgets/records/record_empty_state.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('空状态填满剩余区域，内容超出小屏时可以滚动', (tester) async {
+    tester.view.physicalSize = const Size(320, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final headerHeight in [80.0, 640.0]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(child: SizedBox(height: headerHeight)),
+                const SliverEmptyState(
+                  bottomInset: 80,
+                  child: EmptyStateWidget(
+                    icon: Icons.history,
+                    title: '暂无记录',
+                    subtitle: '更改筛选条件后重试',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      final row = find.descendant(
+        of: find.byType(EmptyStateWidget),
+        matching: find.byType(Row),
+      );
+      if (headerHeight < 600) {
+        expect(tester.getRect(row).center, const Offset(160, 300));
+      } else {
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+        await tester.pumpAndSettle();
+        expect(find.text('暂无记录').hitTestable(), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('有固定高度的记录区域上下左右居中，弹窗保持紧凑', (tester) async {
+    for (final fixed in [true, false]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: 320,
+                height: fixed ? 400 : null,
+                child: const RecordEmptyState(
+                  icon: Icons.history,
+                  title: '暂无记录',
+                  subtitle: '添加后显示',
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      final area = tester.getRect(find.byType(RecordEmptyState));
+      final row = tester.getRect(
+        find.descendant(
+          of: find.byType(EmptyStateWidget),
+          matching: find.byType(Row),
+        ),
+      );
+      expect(row.center.dx, area.center.dx);
+      expect(row.center.dy, area.center.dy);
+      if (!fixed) expect(area.height, lessThan(100));
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('空状态图标和文字整体居中，窄屏大字体自然换行', (tester) async {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetDevicePixelRatio);

@@ -1,3 +1,5 @@
+import '../common/sliver_empty_state.dart';
+import '../common/floating_bottom_bar.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import '../common/app_colors.dart';
@@ -59,6 +61,8 @@ class CryptoPageState extends State<CryptoPage>
   }
 
   Widget _emptyResults(String title) => Column(
+    key: const ValueKey('crypto-empty-results'),
+    mainAxisSize: MainAxisSize.min,
     children: [
       EmptyStateWidget(icon: Icons.search_off, title: title),
       if (_search.isNotEmpty || _hideSmall)
@@ -150,215 +154,266 @@ class CryptoPageState extends State<CryptoPage>
           Decimal.zero,
           (v, s) => v + s.totalUsd,
         );
+        final content = <Widget>[
+          for (final c in selected) ...[
+            const SizedBox(height: 8),
+            _connectionStatus(c),
+            if (_tab == 0) _overview(c),
+            if (_tab == 1) ..._balances(c),
+            if (_tab == 2) ..._positions(c),
+          ],
+        ];
+        final trailingEmpty =
+            content.isNotEmpty &&
+            content.last.key == const ValueKey('crypto-empty-results');
         return RefreshIndicator(
           onRefresh: widget.onRefresh ?? widget.store.refresh,
           color: AppColors.accent,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 110),
+          child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            children: [
-              SummaryCardFrame(
-                gradient: CryptoStyle.summaryGradient,
-                borderColor: CryptoStyle.border(CryptoStyle.lead),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            StockConfig.assetTotalAssets,
-                            style: TextStyles.body13,
-                          ),
-                        ),
-                        CurrencySelectorButton(
-                          currency: widget.currency,
-                          onTap: (buttonContext) => CurrencySelector.show(
-                            context: buttonContext,
-                            selectedCurrency: widget.currency,
-                            onCurrencyChanged: widget.onCurrencyChanged,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    SensitiveText(
-                      _summaryMoney(
-                        snapshots.isEmpty || widget.store.incomplete
-                            ? null
-                            : total,
-                      ),
-                      style: TextStyles.amountLarge,
-                      fitWidth:
-                          snapshots.isNotEmpty && !widget.store.incomplete,
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        for (final entry in [
-                          (CryptoWalletKind.futures, 'cryptoBreakdownFutures'),
-                          (CryptoWalletKind.spot, 'cryptoBreakdownSpot'),
-                          (CryptoWalletKind.lead, 'cryptoBreakdownLead'),
-                        ]) ...[
-                          if (entry.$1 != CryptoWalletKind.futures)
-                            const SizedBox(width: 8),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SummaryCardFrame(
+                        gradient: CryptoStyle.summaryGradient,
+                        borderColor: CryptoStyle.border(CryptoStyle.lead),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
                               children: [
-                                Row(
-                                  children: [
-                                    Icon(
-                                      CryptoStyle.icon(entry.$1),
-                                      size: 10,
-                                      color: CryptoStyle.category(entry.$1),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Flexible(
-                                      child: Text(
-                                        L10n.t(entry.$2),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyles.caption,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 4),
-                                SensitiveText(
-                                  _summaryMoney(
-                                    _categoryAmount(entry.$1),
-                                    showSymbol: false,
+                                Expanded(
+                                  child: Text(
+                                    StockConfig.assetTotalAssets,
+                                    style: TextStyles.body13,
                                   ),
-                                  style: TextStyles.valueMedium,
+                                ),
+                                CurrencySelectorButton(
+                                  currency: widget.currency,
+                                  onTap: (buttonContext) =>
+                                      CurrencySelector.show(
+                                        context: buttonContext,
+                                        selectedCurrency: widget.currency,
+                                        onCurrencyChanged:
+                                            widget.onCurrencyChanged,
+                                      ),
                                 ),
                               ],
                             ),
+                            const SizedBox(height: 4),
+                            SensitiveText(
+                              _summaryMoney(
+                                snapshots.isEmpty || widget.store.incomplete
+                                    ? null
+                                    : total,
+                              ),
+                              style: TextStyles.amountLarge,
+                              fitWidth:
+                                  snapshots.isNotEmpty &&
+                                  !widget.store.incomplete,
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                for (final entry in [
+                                  (
+                                    CryptoWalletKind.futures,
+                                    'cryptoBreakdownFutures',
+                                  ),
+                                  (
+                                    CryptoWalletKind.spot,
+                                    'cryptoBreakdownSpot',
+                                  ),
+                                  (
+                                    CryptoWalletKind.lead,
+                                    'cryptoBreakdownLead',
+                                  ),
+                                ]) ...[
+                                  if (entry.$1 != CryptoWalletKind.futures)
+                                    const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Icon(
+                                              CryptoStyle.icon(entry.$1),
+                                              size: 10,
+                                              color: CryptoStyle.category(
+                                                entry.$1,
+                                              ),
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Flexible(
+                                              child: Text(
+                                                L10n.t(entry.$2),
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyles.caption,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 4),
+                                        SensitiveText(
+                                          _summaryMoney(
+                                            _categoryAmount(entry.$1),
+                                            showSymbol: false,
+                                          ),
+                                          style: TextStyles.valueMedium,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                            ExchangeRateNotice(
+                              incomplete:
+                                  widget.store.incomplete ||
+                                  (snapshots.isNotEmpty &&
+                                      CurrencyUtil.tryConvertCurrency(
+                                            total.toDouble(),
+                                            'USD',
+                                            widget.currency,
+                                          ) ==
+                                          null),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              L10n.t('cryptoConnections'),
+                              style: TextStyles.sectionTitle,
+                            ),
                           ),
                         ],
-                      ],
-                    ),
-                    ExchangeRateNotice(
-                      incomplete:
-                          widget.store.incomplete ||
-                          (snapshots.isNotEmpty &&
-                              CurrencyUtil.tryConvertCurrency(
-                                    total.toDouble(),
-                                    'USD',
-                                    widget.currency,
-                                  ) ==
-                                  null),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      L10n.t('cryptoConnections'),
-                      style: TextStyles.sectionTitle,
-                    ),
+                      ),
+                      if (widget.store.storageError != null)
+                        Text(
+                          cryptoError(widget.store.storageError!),
+                          style: TextStyles.bodySmall.copyWith(
+                            color: AppColors.danger,
+                          ),
+                        ),
+                    ],
                   ),
-                ],
-              ),
-              if (widget.store.storageError != null)
-                Text(
-                  cryptoError(widget.store.storageError!),
-                  style: TextStyles.bodySmall.copyWith(color: AppColors.danger),
                 ),
+              ),
               if (connections.isEmpty)
-                EmptyStateWidget(
-                  icon: Icons.currency_bitcoin,
-                  title: L10n.t('cryptoEmpty'),
-                  subtitle: L10n.t('cryptoEmptyHint'),
-                ),
-              if (connections.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                if (connections.length > 1)
-                  AppFilterDropdown<String>(
-                    value: _connection,
-                    items: [
-                      DropdownMenuItem(
-                        value: null,
-                        child: Text(
-                          L10n.t('cryptoAll'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      ...connections.map(
-                        (c) => DropdownMenuItem(
-                          value: c.id,
-                          child: Text(
-                            '${cryptoExchangeName(c.exchange)}-${c.name}',
-                            maxLines: 1,
-                            softWrap: false,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ),
-                    ],
-                    onChanged: (v) => setState(() => _connection = v),
+                SliverEmptyState(
+                  bottomInset: FloatingBottomBar.contentInset(context),
+                  child: EmptyStateWidget(
+                    icon: Icons.currency_bitcoin,
+                    title: L10n.t('cryptoEmpty'),
+                    subtitle: L10n.t('cryptoEmptyHint'),
                   ),
-                if (connections.length > 1) const SizedBox(height: 8),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
+                )
+              else ...[
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  sliver: SliverList.list(
                     children: [
-                      for (final entry in [
-                        (0, 'cryptoOverview'),
-                        (1, 'cryptoSpot'),
-                        (2, 'cryptoContracts'),
-                      ])
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(end: 8),
-                          child: FilterPill(
-                            label: L10n.t(entry.$2),
-                            selected: _tab == entry.$1,
-                            selectionColor: entry.$1 == 0
-                                ? CryptoStyle.lead
-                                : entry.$1 == 1
-                                ? CryptoStyle.spot
-                                : CryptoStyle.futures,
-                            onTap: () => setState(() => _tab = entry.$1),
+                      const SizedBox(height: 8),
+                      if (connections.length > 1)
+                        AppFilterDropdown<String>(
+                          value: _connection,
+                          items: [
+                            DropdownMenuItem(
+                              value: null,
+                              child: Text(
+                                L10n.t('cryptoAll'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            ...connections.map(
+                              (c) => DropdownMenuItem(
+                                value: c.id,
+                                child: Text(
+                                  '${cryptoExchangeName(c.exchange)}-${c.name}',
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ),
+                          ],
+                          onChanged: (v) => setState(() => _connection = v),
+                        ),
+                      if (connections.length > 1) const SizedBox(height: 8),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            for (final entry in [
+                              (0, 'cryptoOverview'),
+                              (1, 'cryptoSpot'),
+                              (2, 'cryptoContracts'),
+                            ])
+                              Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  end: 8,
+                                ),
+                                child: FilterPill(
+                                  label: L10n.t(entry.$2),
+                                  selected: _tab == entry.$1,
+                                  selectionColor: entry.$1 == 0
+                                      ? CryptoStyle.lead
+                                      : entry.$1 == 1
+                                      ? CryptoStyle.spot
+                                      : CryptoStyle.futures,
+                                  onTap: () => setState(() => _tab = entry.$1),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (_tab != 0) const SizedBox(height: 8),
+                      if (_tab != 0)
+                        TextField(
+                          controller: _searchController,
+                          style: TextStyles.inputText,
+                          decoration: appInputDecoration(
+                            prefixIcon: const Icon(Icons.search),
+                            hintText: L10n.t('cryptoSearch'),
+                          ),
+                          onChanged: (v) =>
+                              setState(() => _search = v.trim().toUpperCase()),
+                        ),
+                      if (_tab == 1)
+                        CheckboxListTile(
+                          contentPadding: EdgeInsets.zero,
+                          activeColor: AppColors.accent,
+                          checkColor: AppColors.onAccent,
+                          value: _hideSmall,
+                          onChanged: (v) => setState(() => _hideSmall = v!),
+                          title: Text(
+                            L10n.t('cryptoHideSmall'),
+                            style: TextStyles.bodySmall,
                           ),
                         ),
+                      ...content.take(content.length - (trailingEmpty ? 1 : 0)),
                     ],
                   ),
                 ),
-                if (_tab != 0) const SizedBox(height: 8),
-                if (_tab != 0)
-                  TextField(
-                    controller: _searchController,
-                    style: TextStyles.inputText,
-                    decoration: appInputDecoration(
-                      prefixIcon: const Icon(Icons.search),
-                      hintText: L10n.t('cryptoSearch'),
-                    ),
-                    onChanged: (v) =>
-                        setState(() => _search = v.trim().toUpperCase()),
-                  ),
-                if (_tab == 1)
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    activeColor: AppColors.accent,
-                    checkColor: AppColors.onAccent,
-                    value: _hideSmall,
-                    onChanged: (v) => setState(() => _hideSmall = v!),
-                    title: Text(
-                      L10n.t('cryptoHideSmall'),
-                      style: TextStyles.bodySmall,
-                    ),
-                  ),
-                for (final c in selected) ...[
-                  const SizedBox(height: 8),
-                  _connectionStatus(c),
-                  if (_tab == 0) _overview(c),
-                  if (_tab == 1) ..._balances(c),
-                  if (_tab == 2) ..._positions(c),
-                ],
+                if (trailingEmpty)
+                  SliverEmptyState(
+                    bottomInset: FloatingBottomBar.contentInset(context),
+                    child: content.last,
+                  )
+                else
+                  const SliverToBoxAdapter(child: SizedBox(height: 110)),
               ],
             ],
           ),

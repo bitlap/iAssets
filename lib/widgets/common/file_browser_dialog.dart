@@ -1,3 +1,4 @@
+import 'empty_state_widget.dart';
 import 'app_option_tile.dart';
 import '../../l10n/l10n.dart';
 import 'dart:io';
@@ -244,12 +245,9 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
                         else if (!snapshot.hasData)
                           const Center(child: CircularProgressIndicator())
                         else if (entities.isEmpty)
-                          Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Text(
-                              StockConfig.fileBrowserEmpty,
-                              style: TextStyles.body13Grey,
-                            ),
+                          EmptyStateWidget(
+                            icon: Icons.folder_open_outlined,
+                            title: StockConfig.fileBrowserEmpty,
                           ),
                       ],
                     ),

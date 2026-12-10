@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
 import 'dart:async';
 import 'dart:io';
@@ -283,7 +284,7 @@ void main() {
         if (!editing) {
           await tester.enterText(find.byType(TextField).first, '2');
         }
-        final field = find.byType(DropdownButtonFormField<double>);
+        final field = find.byType(AppFilterDropdown<double>);
         await tester.ensureVisible(field);
         await tester.pumpAndSettle();
         final anchor = tester.getRect(field);

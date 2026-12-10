@@ -1,10 +1,10 @@
 # 更新日志与产品描述
 
-构建 34 已完成首页菜单、货币下拉、居中空状态、资产筛选及文件选图修复并可供内部测试，见[本轮记录](../docs/release-checks/2.3.0-34-testflight.md)。构建 32 已完成内部发布，修复 UI/UX 一致性、保存失败重试、大字体及 iPad 全宽弹窗；实际上传与平台状态见[构建 32 发布记录](../docs/release-checks/2.3.0-32-testflight.md)。
+上一轮构建 34 已完成首页菜单、货币下拉、居中空状态、资产筛选及文件选图修复并可供内部测试，见[构建 34 记录](../docs/release-checks/2.3.0-34-testflight.md)。构建 32 已完成内部发布，修复 UI/UX 一致性、保存失败重试、大字体及 iPad 全宽弹窗；实际上传与平台状态见[构建 32 发布记录](../docs/release-checks/2.3.0-32-testflight.md)。
 
-当前源码版本为 **2.3.0+34**，[2.3.0 更新说明](2.3.0.md) 已覆盖语言注册表中的全部 33 种语言，每种 29 条。[构建 34](../docs/release-checks/2.3.0-34-testflight.md) 已上传并通过 Apple 处理，可供 TestFlight 内部测试；32 个平台语言条目的测试说明已逐项保存并回读。
+当前源码版本为 **2.3.0+35**，[2.3.0 更新说明](2.3.0.md) 仅保留简体中文、繁体中文和英文，每种 34 条。[构建 35](../docs/release-checks/2.3.0-35-testflight.md) 已通过 Apple 处理，可供内部测试；32 个平台语言测试说明已逐项保存并回读。版本日志之外的译文按发布需要单独准备并保留证据。
 
-上一轮 2.2.0 的内测说明对应 [TestFlight 构建 27](../docs/release-checks/2.2.0-27-testflight.md)。App Store 从原构建 22 替换为 [构建 27 并重新送审](../docs/release-checks/2.2.0-27-app-store.md) 的结果按该次记录保留，不代表当前后台状态。GitHub Release 仅显示简体中文、繁体中文和英文；本地更新日志保留全部语言。GitHub Latest、内测可用和商店上架是不同状态，完整时序见 [发布记录索引](../docs/release-checks/README.md)。
+上一轮 2.2.0 的内测说明对应 [TestFlight 构建 27](../docs/release-checks/2.2.0-27-testflight.md)。App Store 从原构建 22 替换为 [构建 27 并重新送审](../docs/release-checks/2.2.0-27-app-store.md) 的结果按该次记录保留，不代表当前后台状态。GitHub Release 仅显示简体中文、繁体中文和英文；本地版本更新日志保留同样三语，历史版本不批量改写。GitHub Latest、内测可用和商店上架是不同状态，完整时序见 [发布记录索引](../docs/release-checks/README.md)。
 
 构建 29 发布时的说明为 33 种语言、每种 8 条，其线上测试说明保持原样。构建 30 扩充后的文案只绑定新构建，历史来源与状态见各次发布记录。
 
@@ -37,12 +37,12 @@
 
 ## TestFlight 测试说明
 
-[测试重点与已知限制](testflight/README.md) 按版本及 App 语言代码保存，与对应语言 changelog 组合后生成每个构建的 What to Test。产品描述仍使用 `app_store/`，GitHub 的中英文范围不影响这两类全语言文案。
+[测试重点与已知限制](testflight/README.md) 按版本及 App 语言代码保存，与三语版本日志或发布时单独准备的译文组合后生成每个构建的 What to Test。产品描述仍使用 `app_store/`，平台文案按发布需要准备，分别核对支持范围与回读结果。
 
 ## 维护与检查
 
 - 按 [Changelog 写作规则](../RELEASE_CHECKLIST.md#changelog-写作规则) 简述用户能感知的变化，保持各语言主题及顺序一致。
-- `python3 scripts/check_release_notes.py` 核对当前版本的全量语言、条目数量和产品描述源文件。
+- `python3 scripts/check_release_notes.py` 核对当前版本的三语、条目数量及全部 App 语言的产品描述源文件。
 - `python3 scripts/test_release_notes.py` 验证缺失语言、英文回退及缺失产品文案等情况会被拒绝。
 - `python3 scripts/github_release_notes.py --version 2.3.0` 提取 GitHub 使用的中简、中繁和英文；`python3 scripts/test_github_release_notes.py` 验证筛选及缺失语言检查。
 - 自动化不代替母语校对、真机测试或后台发布验证；实现、测试日志和提交记录写入发布检查记录。

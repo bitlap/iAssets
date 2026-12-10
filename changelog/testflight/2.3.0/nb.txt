@@ -1,5 +1,5 @@
-• Overskriftene for Aksjer, Krypto og Eiendeler er justert. Utbyttehistorikk, import/eksport, beløpsvern og innstillinger er samlet i en ikonmeny med bredde tilpasset innholdet. Utenfor Innstillinger bruker valutavelgere samme nedtrekksmeny, med valutakursen i mindre tekst under hver valuta.
-• Aksjer, utbytte, krypto, eiendeler og utbytteposter har felles sentrerte tomtilstander med like ikoner og avstander, mindre tomrom og støtte for stor tekst. Filteret for eiendelshistorikk omfatter nå eksisterende eiendeler uten aktivitet; historikken for slettede eiendeler er fortsatt tilgjengelig. For egendefinerte aksjer åpner «Velg fra Filer» nå systemets filvelger i stedet for Bilder. Avstander og skillelinjer i handlingsmenyer er ensartede; ekstra plass før sletting og gjenoppretting er fjernet.
+• Test navne- og kategoriendringer, valutavisning og gjenoppretting av sikkerhetskopier.
+• Kontroller menyer og datovalg i begge temaer på små og store skjermer, med stor tekst og på iPad. Tomme visninger for aksjer, utbytte, krypto, aktiva og historikk sentreres vannrett og loddrett i det tilgjengelige området, med plass til navigasjonen nederst og stor tekst.
 
 Historikken starter med denne oppdateringen uten å gjenskape tidligere aktivitet. Registrer salg separat som kontanter. Morsmålsgjennomgang, ekte iCloud-synkronisering mellom enheter og flyt på fysiske enheter er ikke verifisert. TestFlight-sandkassen kan ikke verifisere eldre brukeres rettigheter i produksjon.
 

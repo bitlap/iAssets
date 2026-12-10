@@ -18,17 +18,21 @@ class FloatingBottomBar extends StatelessWidget {
   }) : assert(labels.length == 4),
        assert(selectedIndex >= 0 && selectedIndex < 3);
 
+  static double addButtonDiameter(BuildContext context) =>
+      (44 + (MediaQuery.textScalerOf(context).scale(10) * 1.2).ceilToDouble())
+          .clamp(56.0, double.infinity);
+
+  /// 为悬浮栏本身、底部留白及内容间距预留空间，随系统字号调整。
+  static double contentInset(BuildContext context) =>
+      addButtonDiameter(context) + 24;
+
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF007AFF);
     final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19191B);
     // 标签字号放大时，添加按钮同步增高，避免与导航胶囊比例失衡。
-    final labelHeight = MediaQuery.textScalerOf(context).scale(10) * 1.2;
-    final addDiameter = (44 + labelHeight.ceilToDouble()).clamp(
-      56.0,
-      double.infinity,
-    );
+    final addDiameter = addButtonDiameter(context);
     final duration = Duration(
       milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 240,
     );

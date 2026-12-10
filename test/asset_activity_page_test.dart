@@ -58,6 +58,136 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+  for (final brightness in Brightness.values) {
+    testWidgets('名称和分类修改直接显示前后变化：$brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      final asset = CashAccount(id: 'summary', name: '新账户', balance: 200);
+      await tester.runAsync(
+        () => IcloudStorage.saveAssets(
+          [asset],
+          restoredActivity: [
+            AssetActivity(
+              id: 'rename',
+              assetId: asset.id,
+              action: 'edit',
+              time: DateTime.now(),
+              before: {
+                ...asset.toJson(),
+                'name': '旧账户',
+                '_categoryName': '原分类',
+              },
+              after: {...asset.toJson(), '_categoryName': '新分类'},
+            ),
+          ],
+        ),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: const AssetActivityPage(),
+        ),
+      );
+      await settleStorage(tester);
+      expect(find.textContaining('旧账户 → 新账户'), findsOneWidget);
+      expect(find.textContaining('原分类 → 新分类'), findsOneWidget);
+      expect(find.textContaining('200.00 USD → 200.00 USD'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
+  for (final brightness in Brightness.values) {
+    testWidgets('同名资产合并筛选、金额不重复且类型单行滑动：$brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.physicalSize = const Size(320, 900);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.4;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final assets = [
+        CashAccount(id: 'same-1', name: '旅行基金', balance: 200, currency: 'CNY'),
+        CashAccount(id: 'same-2', name: '旅行基金', balance: 300, currency: 'CNY'),
+      ];
+      await tester.runAsync(
+        () => IcloudStorage.saveAssets(
+          assets,
+          restoredActivity: [
+            for (final asset in assets)
+              AssetActivity(
+                id: 'edit-${asset.id}',
+                assetId: asset.id,
+                action: 'edit',
+                time: DateTime.now(),
+                before: {...asset.toJson(), 'balance': 100},
+                after: asset.toJson(),
+              ),
+          ],
+        ),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: const AssetActivityPage(assetId: 'same-2'),
+        ),
+      );
+      await settleStorage(tester);
+      final filter = tester.widget<AppFilterDropdown<String>>(
+        find.byType(AppFilterDropdown<String>),
+      );
+      expect(filter.items.map((item) => item.value), [null, 'same-1']);
+      expect(filter.value, 'same-1');
+      expect(find.byType(ListTile), findsNWidgets(2));
+      expect(find.text('100.00 CNY → 200.00 CNY'), findsOneWidget);
+      final row = find.byKey(const ValueKey('asset-activity-actions'));
+      final chips = find.descendant(of: row, matching: find.byType(ChoiceChip));
+      final y = tester.getTopLeft(chips.first).dy;
+      for (final chip in chips.evaluate()) {
+        expect(tester.getTopLeft(find.byWidget(chip.widget)).dy, y);
+      }
+      await tester.drag(row, const Offset(-900, 0));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('activityDelete')).hitTestable(), findsOneWidget);
+      await tester.tap(find.text('100.00 CNY → 200.00 CNY'));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('feeAmountLabel')), findsNWidgets(2));
+      expect(find.text('100.00 CNY'), findsOneWidget);
+      expect(find.text('200.00 CNY'), findsOneWidget);
+      expect(find.text('100.00'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
+  testWidgets('定存本金和理财净值显示快照币种', (tester) async {
+    L10n.applyLanguage('zh');
+    for (final asset in <AssetBase>[
+      TimeDeposit(id: 'deposit-unit', principal: 250, currency: 'HKD'),
+      WealthProduct(id: 'wealth-unit', shares: 10, nav: 2.5, currency: 'EUR'),
+    ]) {
+      await tester.runAsync(
+        () => IcloudStorage.saveAssets(
+          [asset],
+          restoredActivity: [
+            AssetActivity(
+              id: asset.id,
+              assetId: asset.id,
+              action: 'create',
+              time: DateTime.now(),
+              after: asset.toJson(),
+            ),
+          ],
+        ),
+      );
+      await tester.pumpWidget(host(const AssetActivityPage()));
+      await settleStorage(tester);
+      await tester.tap(find.byType(ListTile).first);
+      await tester.pumpAndSettle();
+      expect(
+        find.text(asset is TimeDeposit ? '250.00 HKD' : '2.5000 EUR'),
+        findsWidgets,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+    }
+  });
   testWidgets('资产筛选保留历史资产且现有资产使用当前名称，不受记录筛选影响', (tester) async {
     L10n.applyLanguage('zh');
     final current = CashAccount(id: 'current', name: '新名称', balance: 200);

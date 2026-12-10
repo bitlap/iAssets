@@ -1,5 +1,5 @@
-• Hisse, Kripto ve Varlıklar sayfalarının başlıkları hizalandı. Temettü geçmişi, içe/dışa aktarma, tutar gizliliği ve ayarlar, genişliği içeriğe göre değişen simgeli bir menüde toplandı. Ayarlar dışındaki para birimi seçimleri aynı açılır listeyi kullanıyor; döviz kuru her para biriminin altında küçük yazıyla gösteriliyor.
-• Hisse, temettü, kripto, varlık ve temettü kayıtlarının boş durumları ortalandı; simgeler ve aralıklar birleştirildi, boş alan azaltıldı ve büyük yazı desteği korundu. Varlık etkinlik filtresi artık kaydı olmayan mevcut varlıkları da içeriyor; silinen varlıkların geçmişi erişilebilir kalıyor. Özel hisselerde “Dosyalardan seç” seçeneğinin Fotoğraflar’ı açması düzeltildi; görseller artık sistem dosya seçicisinden seçilebiliyor. İşlem menülerindeki aralıklar ve ayırıcılar birleştirildi; silme ve geri alma seçeneklerinin önündeki fazla boşluk kaldırıldı.
+• Varlık adı ve kategori değişikliklerini, para birimi gösterimini ve yedek geri yüklemeyi test edin.
+• Küçük ve büyük ekranlarda, büyük metinle ve iPad’de her iki temanın menü genişliklerini ve tarih seçimini kontrol edin. Hisse, temettü, kripto, varlık ve geçmişin boş durumları, alt gezinme ve büyük metin için alan bırakılarak kullanılabilir bölümde yatay ve dikey olarak ortalanır.
 
 Geçmiş bu güncellemeyle başlar; eski işlemler oluşturulmaz. Satış gelirini ayrıca nakit olarak kaydedin. Ana dil incelemesi, gerçek cihazlar arası iCloud eşzamanlama ve fiziksel cihaz akışları doğrulanmadı. TestFlight test ortamı üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
 

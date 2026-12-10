@@ -37,13 +37,18 @@ def validate(version):
     sections = re.split(r'^## (.+)\n', source, flags=re.M)
     headings, texts = sections[1::2], sections[2::2]
     expected = languages()
-    if headings != [name for _, name in expected]:
-        missing = set(name for _, name in expected) - set(headings)
-        extra = set(headings) - set(name for _, name in expected)
+    # 新版本日志仅维护中简、中繁、英文；历史全语言日志仍可校验。
+    notes_languages = [row for row in expected if row[0] in ('zh', 'zh_Hant', 'en')]
+    legacy = version != 'unreleased' and tuple(map(int, version.split('.'))) < (2, 3, 0)
+    if legacy and headings == [name for _, name in expected]:
+        notes_languages = expected
+    if headings != [name for _, name in notes_languages]:
+        missing = set(name for _, name in notes_languages) - set(headings)
+        extra = set(headings) - set(name for _, name in notes_languages)
         raise ValueError(f'Language headings/order differ from registry; missing={sorted(missing)}, extra={sorted(extra)}')
     counts = []
-    english = texts[[code for code, _ in expected].index('en')].strip()
-    for (code, name), text in zip(expected, texts):
+    english = texts[[code for code, _ in notes_languages].index('en')].strip()
+    for (code, name), text in zip(notes_languages, texts):
         items = re.findall(r'^- (.+)$', text, re.M)
         if not items or any(not item.strip() for item in items):
             raise ValueError(f'{name}: missing update entries')
@@ -52,6 +57,10 @@ def validate(version):
         if code != 'en' and text.strip() == english:
             raise ValueError(f'{name}: copied English fallback is not a translation')
         counts.append(len(items))
+    if len(set(counts)) != 1:
+        raise ValueError(f'Entry counts differ by language: {counts}')
+    # 产品描述继续覆盖 App 的全部语言，与版本日志范围分开检查。
+    for code, name in expected:
         product = product_path(code)
         copy = product.read_text().strip()
         if not copy.startswith('iAssets') or len(copy) > 4000:
@@ -75,9 +84,7 @@ def validate(version):
             raise ValueError(f'{product.relative_to(ROOT)}: missing repository link')
         if re.search(r'\{\w+\}|ZXQ|\bTODO\b|\bTBD\b', copy):
             raise ValueError(f'{product.relative_to(ROOT)}: unresolved placeholder')
-    if len(set(counts)) != 1:
-        raise ValueError(f'Entry counts differ by language: {counts}')
-    print(f'{version}: {len(expected)} languages, {counts[0]} entries each; all product-copy files validated.')
+    print(f'{version}: {len(notes_languages)} changelog languages, {counts[0]} entries each; {len(expected)} product-copy languages validated.')
     print('Structural validation only; translation quality and platform publishing need separate verification.')
 
 

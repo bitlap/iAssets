@@ -1,5 +1,5 @@
-• Tajuk halaman Saham, Kripto dan Aset kini sejajar. Sejarah dividen, import/eksport, privasi amaun dan tetapan dihimpunkan dalam menu berikon yang lebarnya mengikut kandungan. Pemilih mata wang di luar Tetapan kini menggunakan menu lungsur yang sama, dengan kadar pertukaran dalam teks kecil di bawah setiap mata wang.
-• Saham, dividen, kripto, aset dan rekod dividen berkongsi keadaan kosong berpusat dengan ikon dan jarak seragam, kurang ruang kosong dan sokongan teks besar. Penapis sejarah aset kini merangkumi aset semasa tanpa aktiviti; sejarah aset yang dipadam masih boleh dilihat. Membaiki “Pilih daripada Fail” bagi saham tersuai yang membuka Foto; imej kini boleh dipilih melalui pemilih fail sistem. Menyeragamkan jarak dan pemisah dalam menu tindakan serta membuang ruang berlebihan sebelum pilihan padam dan pulihkan.
+• Uji penamaan semula aset, perubahan kategori, paparan mata wang dan pemulihan sandaran.
+• Semak lebar menu dan pemilihan tarikh dalam kedua-dua tema pada skrin kecil dan besar, dengan teks besar serta pada iPad. Paparan kosong saham, dividen, kripto, aset dan sejarah kini berada di tengah secara mendatar dan menegak dalam ruang tersedia, dengan ruang untuk navigasi bawah serta teks besar.
 
 Sejarah bermula dengan kemas kini ini tanpa membina semula masa lalu. Rekodkan jualan berasingan sebagai tunai. Semakan penutur asli, penyegerakan iCloud sebenar antara peranti dan aliran pada peranti fizikal belum disahkan. Kotak pasir TestFlight tidak dapat mengesahkan kelayakan pengguna lama dalam pengeluaran.
 

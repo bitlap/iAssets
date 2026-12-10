@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import '../support/pro_fixtures.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -262,7 +263,7 @@ void main() {
         await tester.pumpAndSettle();
         final scrollable = find
             .descendant(
-              of: find.byType(ListView),
+              of: find.byType(CustomScrollView),
               matching: find.byType(Scrollable),
             )
             .first;
@@ -623,7 +624,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text(r'$1250.00'), findsOneWidget);
-        final filterField = find.byType(DropdownButtonFormField<String>);
+        final filterField = find.byType(AppFilterDropdown<String>);
         final fieldRect = tester.getRect(filterField);
         await tester.tap(filterField);
         await tester.pumpAndSettle();
@@ -635,8 +636,8 @@ void main() {
         final menuRect = tester.getRect(
           find.ancestor(of: option, matching: find.byType(ClipRRect)).first,
         );
-        expect(menuRect.left, closeTo(fieldRect.left, 1));
-        expect(menuRect.right, closeTo(fieldRect.right, 1));
+        expect(menuRect.left, greaterThanOrEqualTo(fieldRect.left - 1));
+        expect(menuRect.right, lessThanOrEqualTo(fieldRect.right + 1));
         expect(
           tester
               .widget<DropdownButton<String>>(
