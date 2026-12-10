@@ -107,8 +107,6 @@ const Map<String, String> stringsZh = {
   'feeHelpDesc': '设置在加仓/减仓时自动填入的手续费默认值，可手动修改',
   'feeHelpRate': '成交金额 × 费率',
   'feeHelpFixed': '每笔交易固定的手续费',
-  'sectionFormula': '计算公式',
-  'formulaDialogSubtitle': '资产卡片中各数据的计算公式',
   'licenseDescFlutter': '跨平台 UI 框架',
   'licenseDescDart': '编程语言 / 运行时',
   'licenseDescCupertino': 'iOS 风格图标集',

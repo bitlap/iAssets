@@ -73,8 +73,6 @@ class SettingsConfig {
   static String get feeHelpFixed => L10n.t('feeHelpFixed');
 
   // 公式
-  static String get sectionFormula => L10n.t('sectionFormula');
-  static String get formulaDialogSubtitle => L10n.t('formulaDialogSubtitle');
 
   // 开源软件 / 数据来源 文案
   static String get licenseDescFlutter => L10n.t('licenseDescFlutter');

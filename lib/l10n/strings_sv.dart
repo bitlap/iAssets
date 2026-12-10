@@ -110,9 +110,6 @@ const Map<String, String> stringsSv = {
       "Standardavgift fylls i automatiskt när en position läggs till eller minskas; kan redigeras manuellt",
   "feeHelpRate": "Handelsbelopp × kurs",
   "feeHelpFixed": "Fast avgift per handel",
-  "sectionFormula": "Formler",
-  "formulaDialogSubtitle":
-      "Formler som används för varje mätvärde på tillgångskorten",
   "licenseDescFlutter": "Ramverk för gränssnitt för plattformar",
   "licenseDescDart": "Programmeringsspråk / körtid",
   "licenseDescCupertino": "Ikonuppsättning i iOS-stil",

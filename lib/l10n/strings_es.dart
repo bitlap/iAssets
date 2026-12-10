@@ -114,9 +114,6 @@ const Map<String, String> stringsEs = {
       "Tarifa predeterminada que se completa automáticamente al agregar o reducir una posición; se puede editar manualmente",
   "feeHelpRate": "Monto comercial × tasa",
   "feeHelpFixed": "Tarifa fija por operación",
-  "sectionFormula": "Fórmulas",
-  "formulaDialogSubtitle":
-      "Fórmulas utilizadas para cada métrica en las tarjetas de activos",
   "licenseDescFlutter": "Marco de interfaz de usuario multiplataforma",
   "licenseDescDart": "Lenguaje de programación/tiempo de ejecución",
   "licenseDescCupertino": "Conjunto de iconos estilo iOS",

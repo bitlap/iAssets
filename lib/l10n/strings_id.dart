@@ -111,9 +111,6 @@ const Map<String, String> stringsId = {
       "Biaya default terisi secara otomatis saat menambah atau mengurangi posisi; dapat diedit secara manual",
   "feeHelpRate": "Jumlah perdagangan × tarif",
   "feeHelpFixed": "Biaya tetap per perdagangan",
-  "sectionFormula": "Rumus",
-  "formulaDialogSubtitle":
-      "Rumus yang digunakan untuk setiap metrik pada kartu aset",
   "licenseDescFlutter": "Kerangka UI lintas platform",
   "licenseDescDart": "Bahasa pemrograman/waktu proses",
   "licenseDescCupertino": "Kumpulan ikon bergaya iOS",

@@ -113,9 +113,6 @@ const Map<String, String> stringsIt = {
       "Commissione predefinita compilata automaticamente quando si aggiunge o si riduce una posizione; può essere modificato manualmente",
   "feeHelpRate": "Importo commerciale × tasso",
   "feeHelpFixed": "Commissione fissa per operazione",
-  "sectionFormula": "Formule",
-  "formulaDialogSubtitle":
-      "Formule utilizzate per ciascuna metrica sulle schede delle risorse",
   "licenseDescFlutter": "Framework dell'interfaccia utente multipiattaforma",
   "licenseDescDart": "Linguaggio di programmazione/runtime",
   "licenseDescCupertino": "Set di icone in stile iOS",

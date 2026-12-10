@@ -110,9 +110,6 @@ const Map<String, String> stringsDa = {
       "Standardgebyr automatisk udfyldt ved tilføjelse eller reduktion af en position; kan redigeres manuelt",
   "feeHelpRate": "Handelsbeløb × kurs",
   "feeHelpFixed": "Fast gebyr pr. handel",
-  "sectionFormula": "Formler",
-  "formulaDialogSubtitle":
-      "Formler, der bruges til hver metrik på aktivkortene",
   "licenseDescFlutter": "UI-ramme på tværs af platforme",
   "licenseDescDart": "Programmeringssprog / runtime",
   "licenseDescCupertino": "Ikonsæt i iOS-stil",

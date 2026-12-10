@@ -114,9 +114,6 @@ const Map<String, String> stringsTr = {
       "Bir pozisyon eklenirken veya azaltılırken varsayılan ücret otomatik olarak doldurulur; manuel olarak düzenlenebilir",
   "feeHelpRate": "İşlem tutarı × oran",
   "feeHelpFixed": "İşlem başına sabit ücret",
-  "sectionFormula": "Formüller",
-  "formulaDialogSubtitle":
-      "Varlık kartlarındaki her metrik için kullanılan formüller",
   "licenseDescFlutter": "Platformlar arası kullanıcı arayüzü çerçevesi",
   "licenseDescDart": "Programlama dili / çalışma zamanı",
   "licenseDescCupertino": "iOS tarzı simge seti",

@@ -110,8 +110,6 @@ const Map<String, String> stringsAr = {
       "يتم ملء الرسوم الافتراضية تلقائيًا عند إضافة مركز أو تقليله؛ يمكن تحريرها يدويا",
   "feeHelpRate": "مبلغ التداول × المعدل",
   "feeHelpFixed": "رسوم ثابتة لكل التجارة",
-  "sectionFormula": "الصيغ",
-  "formulaDialogSubtitle": "الصيغ المستخدمة لكل مقياس في بطاقات الأصول",
   "licenseDescFlutter": "إطار عمل واجهة المستخدم عبر الأنظمة الأساسية",
   "licenseDescDart": "لغة البرمجة / وقت التشغيل",
   "licenseDescCupertino": "مجموعة أيقونات على نمط iOS",

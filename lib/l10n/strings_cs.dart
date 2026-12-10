@@ -110,9 +110,6 @@ const Map<String, String> stringsCs = {
       "Výchozí poplatek se automaticky plní při přidávání nebo snižování pozice; lze upravit ručně",
   "feeHelpRate": "Částka obchodu × kurz",
   "feeHelpFixed": "Pevný poplatek za obchod",
-  "sectionFormula": "Vzorce",
-  "formulaDialogSubtitle":
-      "Vzorce používané pro každou metriku na kartách aktiv",
   "licenseDescFlutter": "Rámec uživatelského rozhraní pro více platforem",
   "licenseDescDart": "Programovací jazyk / runtime",
   "licenseDescCupertino": "Sada ikon ve stylu iOS",

@@ -114,9 +114,6 @@ const Map<String, String> stringsDe = {
       "Standardgebühr wird beim Hinzufügen oder Reduzieren einer Position automatisch ausgefüllt; können manuell bearbeitet werden",
   "feeHelpRate": "Handelsbetrag × Kurs",
   "feeHelpFixed": "Feste Gebühr pro Trade",
-  "sectionFormula": "Formeln",
-  "formulaDialogSubtitle":
-      "Formeln, die für jede Metrik auf den Asset-Karten verwendet werden",
   "licenseDescFlutter": "Plattformübergreifendes UI-Framework",
   "licenseDescDart": "Programmiersprache / Laufzeit",
   "licenseDescCupertino": "Icon-Set im iOS-Stil",

@@ -114,9 +114,6 @@ const Map<String, String> stringsPtBr = {
       "Taxa padrão preenchida automaticamente ao adicionar ou reduzir uma posição; pode ser editado manualmente",
   "feeHelpRate": "Valor da negociação × taxa",
   "feeHelpFixed": "Taxa fixa por negociação",
-  "sectionFormula": "Fórmulas",
-  "formulaDialogSubtitle":
-      "Fórmulas usadas para cada métrica nos cartões de ativos",
   "licenseDescFlutter": "Estrutura de UI multiplataforma",
   "licenseDescDart": "Linguagem de programação/tempo de execução",
   "licenseDescCupertino": "Conjunto de ícones estilo iOS",

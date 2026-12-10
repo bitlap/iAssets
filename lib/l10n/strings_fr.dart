@@ -115,9 +115,6 @@ const Map<String, String> stringsFr = {
       "Frais par défaut renseignés automatiquement lors de l'ajout ou de la réduction d'une position ; peut être modifié manuellement",
   "feeHelpRate": "Montant de l'échange × taux",
   "feeHelpFixed": "Frais fixes par transaction",
-  "sectionFormula": "Formules",
-  "formulaDialogSubtitle":
-      "Formules utilisées pour chaque métrique sur les fiches d'actifs",
   "licenseDescFlutter": "Cadre d'interface utilisateur multiplateforme",
   "licenseDescDart": "Langage de programmation/environnement d'exécution",
   "licenseDescCupertino": "Jeu d'icônes de style iOS",

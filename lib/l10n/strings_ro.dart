@@ -113,9 +113,6 @@ const Map<String, String> stringsRo = {
       "Taxa implicită completată automat la adăugarea sau reducerea unei poziții; poate fi editat manual",
   "feeHelpRate": "Valoarea tranzacției × rata",
   "feeHelpFixed": "Comision fixă pe tranzacție",
-  "sectionFormula": "Formule",
-  "formulaDialogSubtitle":
-      "Formule utilizate pentru fiecare valoare de pe cardurile de active",
   "licenseDescFlutter": "Cadrul UI multiplatform",
   "licenseDescDart": "Limbajul de programare / runtime",
   "licenseDescCupertino": "Set de pictograme în stil iOS",

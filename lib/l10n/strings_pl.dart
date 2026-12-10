@@ -112,9 +112,6 @@ const Map<String, String> stringsPl = {
       "Domyślna opłata naliczana automatycznie przy dodawaniu lub zmniejszaniu pozycji; można edytować ręcznie",
   "feeHelpRate": "Kwota transakcji × stawka",
   "feeHelpFixed": "Stała opłata za transakcję",
-  "sectionFormula": "Formuły",
-  "formulaDialogSubtitle":
-      "Formuły używane dla każdej metryki na kartach zasobów",
   "licenseDescFlutter": "Wieloplatformowy framework interfejsu użytkownika",
   "licenseDescDart": "Język programowania / środowisko wykonawcze",
   "licenseDescCupertino": "Zestaw ikon w stylu iOS",
