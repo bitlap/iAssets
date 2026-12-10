@@ -25,13 +25,23 @@ class ReleaseNotesTests(unittest.TestCase):
         # 发布后草稿可能已归档，使用真实历史文案构造独立的草稿校验样例。
         draft = self.root / 'changelog/UNRELEASED.md'
         if not draft.exists():
-            draft.write_text(self.notes.read_text().replace('# 2.2.0\n', '# 未发布\n', 1))
+            draft.write_text(self.notes.read_text().split('## 日本語', 1)[0].replace('# 2.2.0\n', '# 未发布\n', 1))
 
     def tearDown(self):
         checker.ROOT = self.original
         self.temp.cleanup()
 
-    def test_current_release_covers_the_complete_registry(self):
+    def test_current_release_uses_three_languages(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            checker.validate('2.3.0')
+
+    def test_new_release_rejects_full_legacy_language_set(self):
+        notes = self.root / 'changelog/2.3.0.md'
+        notes.write_text(self.notes.read_text().replace('# 2.2.0\n', '# 2.3.0\n', 1))
+        with self.assertRaisesRegex(ValueError, 'Language headings'):
+            checker.validate('2.3.0')
+
+    def test_legacy_release_covers_the_complete_registry(self):
         with contextlib.redirect_stdout(io.StringIO()):
             checker.validate('2.2.0')
 
@@ -41,13 +51,16 @@ class ReleaseNotesTests(unittest.TestCase):
 
     def test_unreleased_notes_reject_missing_languages(self):
         notes = self.root / 'changelog/UNRELEASED.md'
-        notes.write_text(notes.read_text().split('## 日本語', 1)[0])
+        notes.write_text(notes.read_text().split('## English', 1)[0])
         with self.assertRaisesRegex(ValueError, 'Language headings'):
             checker.validate('unreleased')
 
-    def test_three_languages_cannot_pass_as_full_coverage(self):
+    def test_three_language_changelog_keeps_all_product_copy_checks(self):
         self.notes.write_text(self.notes.read_text().split('## 日本語', 1)[0])
-        with self.assertRaisesRegex(ValueError, 'Language headings'):
+        with contextlib.redirect_stdout(io.StringIO()):
+            checker.validate('2.2.0')
+        checker.product_path('ja').unlink()
+        with self.assertRaises(OSError):
             checker.validate('2.2.0')
 
     def test_english_fallback_is_not_a_translation(self):

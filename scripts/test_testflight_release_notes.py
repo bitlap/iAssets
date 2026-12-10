@@ -10,12 +10,14 @@ import testflight_release_notes as renderer
 
 
 class TestFlightReleaseNotesTests(unittest.TestCase):
-    def test_every_language_has_notes_for_current_build(self):
+    def test_three_changelog_languages_have_notes_for_current_build(self):
         version, build = re.search(
             r'^version:\s*(\d+\.\d+\.\d+)\+(\d+)',
             (renderer.ROOT / 'pubspec.yaml').read_text(), re.M,
         ).groups()
         for code, name in renderer.languages():
+            if code not in ('zh', 'zh_Hant', 'en'):
+                continue
             with self.subTest(language=code, build=build):
                 result = renderer.render(version, build, code)
                 self.assertTrue(result.startswith(f'{version} ({build})\n'))
@@ -32,6 +34,18 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
                     self.assertIn(section, result)
                 self.assertIn('TestFlight', result)
                 self.assertLessEqual(len(result.strip()), 4000)
+
+    def test_release_time_translation_is_required_and_used(self):
+        with self.assertRaisesRegex(ValueError, 'Missing localized'):
+            renderer.render('2.3.0', '35', 'ja')
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'ja.md'
+            path.write_text('# 2.3.0\n\n## 日本語\n' + '- 翻訳済みの更新項目\n' * 34)
+            result = renderer.render('2.3.0', '35', 'ja', Path(temp))
+            self.assertEqual(result.count('- 翻訳済みの更新項目'), 5)
+            path.write_text(path.read_text().replace('# 2.3.0', '# 2.2.0', 1))
+            with self.assertRaisesRegex(ValueError, 'Translation version'):
+                renderer.render('2.3.0', '35', 'ja', Path(temp))
 
     def test_invalid_build_range_is_rejected(self):
         original = renderer.ROOT

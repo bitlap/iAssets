@@ -1,6 +1,6 @@
 # iOS Release 编译与上传
 
-每次发布前先执行 [发布前检查清单](../RELEASE_CHECKLIST.md)，记录检查证据、问题和修复结果；上传、送审和正式发布分别核验。
+发布顺序为本地检查通过、本地提交、执行已授权发布，最后检查文档和注释、创建或更新中文 PR；CI 异步核对，不作为上传前置条件。每次发布前先执行 [发布前检查清单](../RELEASE_CHECKLIST.md)，记录检查证据、问题和修复结果；上传、送审和正式发布分别核验。
 
 使用 App Store Connect **团队 API Key**，从 App Store Connect 获取 Key ID、Issuer ID 和 `.p8` 私钥；账号/API Key 需要具有该 App 的上传权限。私钥保存在仓库外，本机需安装 Flutter、完整 Xcode、CocoaPods，并准备签名证书或启用 Xcode 自动签名。
 
@@ -39,18 +39,21 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 ## GitHub Release 草稿
 
-`master` 更新后，Release Drafter 工作流按 `pubspec.yaml` 的版本创建或更新草稿，再用 `scripts/github_release_notes.py` 从 `changelog/<版本>.md` 提取简体中文、繁体中文和英文作为正文，包含直接提交的改动。本地 changelog 及 App Store 产品描述仍覆盖全部项目语言。运行 `python3 scripts/check_release_notes.py` 核对语言、条目数量及产品描述文件；缺少任一语言内容或草稿版本不匹配时工作流失败，不将空说明视为成功。语言与平台文案映射见 [多语言维护说明](../docs/localization.md)。
+`master` 更新后，Release Drafter 工作流按 `pubspec.yaml` 的版本创建或更新草稿，再用 `scripts/github_release_notes.py` 从 `changelog/<版本>.md` 提取简体中文、繁体中文和英文作为正文，包含直接提交的改动。版本 changelog 仅保留简体中文、繁体中文和英文；App Store 产品描述继续覆盖全部项目语言。运行 `python3 scripts/check_release_notes.py` 核对语言、条目数量及产品描述文件；缺少任一三语日志、产品描述语言或草稿版本不匹配时工作流失败，不将空说明视为成功。语言与平台文案映射见 [多语言维护说明](../docs/localization.md)。
 
 该流程只维护草稿，不自动发布、创建正式 tag 或改变 Latest。已公开的同版本会在草稿动作前跳过；仅清理旧工作流遗留、正文完全一致且无附件的同版本机器人重复草稿。正式发布前仍需按检查清单核对正文、源码版本及实际 App Store/TestFlight 状态。
 
 ## App Store 与 TestFlight 文案
 
-App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。App Store 更新说明取 `changelog/<版本>.md` 的对应语言段，仍覆盖平台支持的全部语言；GitHub 的中英文显示规则不适用于商店或 TestFlight。
+App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
 
 TestFlight 的 What to Test 在对应语言更新说明后追加测试重点与已知限制。源文件位于 `changelog/testflight/<版本>/<App 语言代码>.txt`，按实际构建号生成，例如：
 
 ```bash
 python3 scripts/testflight_release_notes.py --version 2.3.0 --build 33 --language en
+
+# 其他语言需先准备带版本标题和对应语言段的 <语言代码>.md
+python3 scripts/testflight_release_notes.py --version 2.3.0 --build 35 --language ja --translations-dir build/ios/releases/2.3.0-35-preflight/localized-changelog
 python3 scripts/test_testflight_release_notes.py
 ```
 

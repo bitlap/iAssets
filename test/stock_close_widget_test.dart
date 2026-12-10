@@ -58,7 +58,9 @@ void main() {
       find.descendant(of: find.byType(StockCard), matching: find.text('TEST')),
     );
     await tester.pumpAndSettle();
+    // Sliver 滚动完成并稳定布局后再点击，避免点到视口外的旧坐标。
     await tester.ensureVisible(find.byIcon(Icons.more_horiz));
+    await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.more_horiz));
     await tester.pumpAndSettle();
     await tester.tap(find.text(StockConfig.opReducePosition));
