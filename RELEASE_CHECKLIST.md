@@ -50,7 +50,7 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 ```
 
 - [ ] 格式化、静态分析、完整 Flutter 测试和原生语言检查通过；告警逐项记录处理，不将既有告警默认为通过。
-- [ ] 原生 XCTest 通过，命令见 [CI 的 ios-pro-tests 作业](.github/workflows/flutter-ci.yml)；异步核对对应源码提交的 CI 结果，运行中不能标记通过，但不阻塞本地检查通过后的上传。
+- [ ] 本地原生 XCTest 通过，命令见 [CI 的 ios-pro-tests 作业](.github/workflows/flutter-ci.yml)。远程 macOS 原生校验仅在推送 tag 时运行；普通分支和 PR 跳过，不能视为原生通过。按实际事件异步核对 CI 结果，运行中不能标记通过，但不阻塞本地检查通过后的上传。
 - [ ] 按 [测试索引](docs/release-testing.md) 为每个新增、修改及受共享逻辑影响的功能记录用例和结果，覆盖正常、边界、失败及旧版升级。
 - [ ] 以 `lib/l10n/l10n.dart` 的语言注册表为准（目前 33 种），逐一核对键/参数、回退、金融术语、日期/数字、RTL 和长文案；检查 iPhone 窄屏、iPad 横竖屏/分屏、主题、键盘及辅助功能。
 - [ ] 语言表变更后运行 `python3 scripts/sync_native_l10n.py` 并审查差异；核对 App、iOS 权限说明及组件正文/预览/选择页的语言一致性。

@@ -3,13 +3,14 @@ name: Flutter CI
 on:
   push:
     branches: [ master, develop ]
+    tags: [ '**' ]
   pull_request:
     branches: [ master, develop ]
 
 jobs:
   analyze-and-format:
     name: Code Analysis & Format Check
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     
     steps:
       - name: Checkout repository
@@ -35,7 +36,8 @@ jobs:
           python3 scripts/test_github_release_notes.py
           python3 scripts/test_testflight_release_notes.py
 
-      - name: Verify native widget languages
+      # Ubuntu 运行语言声明检查，Swift 语言解析测试留给 tag 的 macOS 作业。
+      - name: Verify native widget language declarations
         run: python3 scripts/test_native_l10n.py
       
       - name: Analyze project source
@@ -68,6 +70,8 @@ jobs:
 
   ios-pro-tests:
     name: iOS Pro Entitlement Tests
+    # 普通分支和 PR 不占用 macOS；仅推送 tag 时运行完整原生校验。
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     runs-on: macos-latest
     timeout-minutes: 30
 
@@ -87,6 +91,9 @@ jobs:
           cp ios/Config.example.xcconfig ios/Config.xcconfig
           # 让生成的 Swift 包与主应用的 iOS 16 部署目标保持一致。
           flutter build ios --simulator --debug --config-only --no-codesign
+
+      - name: Verify native widget languages
+        run: python3 scripts/test_native_l10n.py
 
       - name: Run native Pro tests
         shell: bash
