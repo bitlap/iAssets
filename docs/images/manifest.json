@@ -19,33 +19,51 @@
     },
     {
       "path": "docs/images/iphone-17-pro/zh-light-assets.webp",
-      "sourceCommit": "654c8e32f33e020ac45a56242bdd8d43840304a8",
-      "capturedAt": "2026-12-10T12:16:49.097822+00:00",
+      "sourceCommit": "4f825b1184ba7aa21e95cb79b26cf4a2abe0de21",
+      "capturedAt": "2026-12-10T12:51:36.996198+00:00",
       "device": "iphone-17-pro",
       "deviceName": "iAssets UI Review",
       "language": "zh",
       "theme": "light",
       "width": 1206,
       "height": 2622,
-      "sourcePngSha256": "6cc6a7db909d54a9fdffd8d257397eca225541bb2098875a6104f9d01de4a4f2",
-      "webpSha256": "7d4871b2674c1d3cde6f04241ac20ddf1eb1790ca1041ead48be648f43da1b56",
-      "rgbSha256": "9a6b2be1898f173b1fac75aaa9f1cb8133b9aa74cd73f9ff43a5f7df978c7fa4",
-      "losslessPixelCheck": true
+      "sourcePngSha256": "17b6e62d268509ba8023aa4bbd1cff2f53b915ba34630485b4ea366ade1523b4",
+      "webpSha256": "f45d095d9505f07eaa422b4deda99c325d1a8f8a73e47cfb5832ce9cc9697137",
+      "rgbSha256": "e8f6c79f367a813219422b3eb265315c804db29b30138188b4e850e236fed354",
+      "losslessPixelCheck": true,
+      "captureBaseCommit": "e2f0f2d61604aac4695f03d49fac13b927e3e280",
+      "captureDirtyTrackedFiles": [
+        " M lib/widgets/asset/asset_activity_page.dart",
+        " M lib/widgets/crypto/crypto_page.dart",
+        " M test/asset_activity_page_test.dart",
+        " M test/crypto/crypto_widgets_test.dart"
+      ],
+      "captureTarget": "output/row-spacing-review/row_capture_test.dart",
+      "sourceNote": "采集时含本地修改；生产界面源码与随后提交 4f825b1 一致，版本 43 仅改版本及说明范围。"
     },
     {
       "path": "docs/images/iphone-17-pro/zh-light-crypto.webp",
-      "sourceCommit": "654c8e32f33e020ac45a56242bdd8d43840304a8",
-      "capturedAt": "2026-12-10T12:16:49.097822+00:00",
+      "sourceCommit": "4f825b1184ba7aa21e95cb79b26cf4a2abe0de21",
+      "capturedAt": "2026-12-10T12:51:36.996198+00:00",
       "device": "iphone-17-pro",
       "deviceName": "iAssets UI Review",
       "language": "zh",
       "theme": "light",
       "width": 1206,
       "height": 2622,
-      "sourcePngSha256": "198eb8c15d1e66deed0ee273575f910f5eac82cf07cf7e5857439830c83af44b",
-      "webpSha256": "b2f702a106b0dc31a637006c0fc0475f82a977830e37af933ef97fecbeac23a6",
-      "rgbSha256": "8ced4b69a4bebc349b91df8477e6070921bcc4dc0e57456459a4e3fdfa2b5126",
-      "losslessPixelCheck": true
+      "sourcePngSha256": "dd34ffb48e2ea9981f9dd2ea9d3f1d364d838f5771aaebdf421f988c5a6862d0",
+      "webpSha256": "2a6bf9c0ebf1cce900b45548faf8f55465a44ed3bb38a929f508da8e98f76bcf",
+      "rgbSha256": "136c5b0e3faa4472dd8c7f600162ed642839f26de0372570eba4ea2226a97519",
+      "losslessPixelCheck": true,
+      "captureBaseCommit": "e2f0f2d61604aac4695f03d49fac13b927e3e280",
+      "captureDirtyTrackedFiles": [
+        " M lib/widgets/asset/asset_activity_page.dart",
+        " M lib/widgets/crypto/crypto_page.dart",
+        " M test/asset_activity_page_test.dart",
+        " M test/crypto/crypto_widgets_test.dart"
+      ],
+      "captureTarget": "output/row-spacing-review/row_capture_test.dart",
+      "sourceNote": "采集时含本地修改；生产界面源码与随后提交 4f825b1 一致，版本 43 仅改版本及说明范围。"
     },
     {
       "path": "docs/images/iphone-17-pro/zh-light-custom-stock.webp",
