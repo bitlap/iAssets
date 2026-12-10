@@ -1,10 +1,10 @@
+import '../common/portfolio_section_heading.dart';
 import '../common/summary_metric.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import '../common/app_colors.dart';
-import '../../config/stock_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/crypto/crypto_models.dart';
 import '../../services/crypto/crypto_store.dart';
@@ -16,7 +16,7 @@ import '../common/currency_selector.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/empty_state_widget.dart';
 import '../common/form_sheet.dart';
-import '../common/exchange_rate_notice.dart';
+import '../common/portfolio_summary_content.dart';
 import '../common/sensitive_text.dart';
 import 'add_exchange_sheet.dart';
 import 'crypto_text.dart';
@@ -157,11 +157,9 @@ class CryptoPageState extends State<CryptoPage>
         );
         final content = <Widget>[
           for (final c in selected) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppLayout.sectionGap),
             _connectionStatus(c),
-            if (_tab == 0) _overview(c),
-            if (_tab == 1) ..._balances(c),
-            if (_tab == 2) ..._positions(c),
+            ..._connectionDetails(c),
           ],
         ];
         final trailingEmpty =
@@ -170,6 +168,7 @@ class CryptoPageState extends State<CryptoPage>
         return RefreshIndicator(
           onRefresh: widget.onRefresh ?? widget.store.refresh,
           color: AppColors.accent,
+          backgroundColor: AppColors.surface,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
@@ -182,102 +181,69 @@ class CryptoPageState extends State<CryptoPage>
                       SummaryCardFrame(
                         gradient: CryptoStyle.summaryGradient,
                         borderColor: CryptoStyle.border(CryptoStyle.lead),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    StockConfig.assetTotalAssets,
-                                    style: TextStyles.body13,
-                                  ),
-                                ),
-                                CurrencySelectorButton(
-                                  currency: widget.currency,
-                                  onTap: (buttonContext) =>
-                                      CurrencySelector.show(
-                                        context: buttonContext,
-                                        selectedCurrency: widget.currency,
-                                        onCurrencyChanged:
-                                            widget.onCurrencyChanged,
-                                      ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            SensitiveText(
-                              _summaryMoney(
-                                snapshots.isEmpty || widget.store.incomplete
-                                    ? null
-                                    : total,
-                              ),
-                              style: TextStyles.amountLarge,
-                              fitWidth:
-                                  snapshots.isNotEmpty &&
-                                  !widget.store.incomplete,
-                            ),
-                            const SizedBox(height: 8),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                for (final entry in [
-                                  (
-                                    CryptoWalletKind.futures,
-                                    'cryptoBreakdownFutures',
-                                  ),
-                                  (
-                                    CryptoWalletKind.spot,
-                                    'cryptoBreakdownSpot',
-                                  ),
-                                  (
-                                    CryptoWalletKind.lead,
-                                    'cryptoBreakdownLead',
-                                  ),
-                                ]) ...[
-                                  if (entry.$1 != CryptoWalletKind.futures)
-                                    const SizedBox(width: 8),
-                                  Expanded(
-                                    child: SummaryMetric(
-                                      icon: CryptoStyle.icon(entry.$1),
-                                      iconColor: CryptoStyle.category(entry.$1),
-                                      label: L10n.t(entry.$2),
-                                      value: SensitiveText(
-                                        _summaryMoney(
-                                          _categoryAmount(entry.$1),
-                                          showSymbol: false,
-                                        ),
-                                        style: TextStyles.valueMedium,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                            ExchangeRateNotice(
-                              incomplete:
-                                  widget.store.incomplete ||
-                                  (snapshots.isNotEmpty &&
-                                      CurrencyUtil.tryConvertCurrency(
-                                            total.toDouble(),
-                                            'USD',
-                                            widget.currency,
-                                          ) ==
-                                          null),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              L10n.t('cryptoConnections'),
-                              style: TextStyles.sectionTitle,
+                        child: PortfolioSummaryContent(
+                          currencyButton: CurrencySelectorButton(
+                            currency: widget.currency,
+                            onTap: (buttonContext) => CurrencySelector.show(
+                              context: buttonContext,
+                              selectedCurrency: widget.currency,
+                              onCurrencyChanged: widget.onCurrencyChanged,
                             ),
                           ),
-                        ],
+                          amount: _summaryMoney(
+                            snapshots.isEmpty || widget.store.incomplete
+                                ? null
+                                : total,
+                          ),
+                          fitAmount:
+                              snapshots.isNotEmpty && !widget.store.incomplete,
+                          incomplete:
+                              widget.store.incomplete ||
+                              (snapshots.isNotEmpty &&
+                                  CurrencyUtil.tryConvertCurrency(
+                                        total.toDouble(),
+                                        'USD',
+                                        widget.currency,
+                                      ) ==
+                                      null),
+                          metrics: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              for (final entry in [
+                                (
+                                  CryptoWalletKind.futures,
+                                  'cryptoBreakdownFutures',
+                                ),
+                                (CryptoWalletKind.spot, 'cryptoBreakdownSpot'),
+                                (CryptoWalletKind.lead, 'cryptoBreakdownLead'),
+                              ]) ...[
+                                if (entry.$1 != CryptoWalletKind.futures)
+                                  const SizedBox(width: 8),
+                                Expanded(
+                                  child: SummaryMetric(
+                                    icon: CryptoStyle.icon(entry.$1),
+                                    iconColor: CryptoStyle.category(entry.$1),
+                                    label: L10n.t(entry.$2),
+                                    value: SensitiveText(
+                                      _summaryMoney(
+                                        _categoryAmount(entry.$1),
+                                        showSymbol: false,
+                                      ),
+                                      style: TextStyles.valueMedium,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppLayout.sectionGap),
+                      PortfolioSectionHeading(
+                        title: Text(
+                          L10n.t('cryptoConnections'),
+                          style: TextStyles.sectionTitle,
+                        ),
                       ),
                       if (widget.store.storageError != null)
                         Text(
@@ -304,7 +270,7 @@ class CryptoPageState extends State<CryptoPage>
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverList.list(
                     children: [
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppLayout.sectionGap),
                       if (connections.length > 1)
                         AppFilterDropdown<String>(
                           value: _connection,
@@ -331,7 +297,8 @@ class CryptoPageState extends State<CryptoPage>
                           ],
                           onChanged: (v) => setState(() => _connection = v),
                         ),
-                      if (connections.length > 1) const SizedBox(height: 8),
+                      if (connections.length > 1)
+                        const SizedBox(height: AppLayout.sectionGap),
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
@@ -342,8 +309,8 @@ class CryptoPageState extends State<CryptoPage>
                               (2, 'cryptoContracts'),
                             ])
                               Padding(
-                                padding: const EdgeInsetsDirectional.only(
-                                  end: 8,
+                                padding: EdgeInsetsDirectional.only(
+                                  end: entry.$1 == 2 ? 0 : 8,
                                 ),
                                 child: FilterPill(
                                   label: L10n.t(entry.$2),
@@ -359,7 +326,8 @@ class CryptoPageState extends State<CryptoPage>
                           ],
                         ),
                       ),
-                      if (_tab != 0) const SizedBox(height: 8),
+                      if (_tab != 0)
+                        const SizedBox(height: AppLayout.sectionGap),
                       if (_tab != 0)
                         TextField(
                           controller: _searchController,
@@ -371,6 +339,8 @@ class CryptoPageState extends State<CryptoPage>
                           onChanged: (v) =>
                               setState(() => _search = v.trim().toUpperCase()),
                         ),
+                      if (_tab == 1)
+                        const SizedBox(height: AppLayout.sectionGap),
                       if (_tab == 1)
                         CheckboxListTile(
                           contentPadding: EdgeInsets.zero,
@@ -393,13 +363,35 @@ class CryptoPageState extends State<CryptoPage>
                     child: content.last,
                   )
                 else
-                  const SliverToBoxAdapter(child: SizedBox(height: 110)),
+                  SliverToBoxAdapter(
+                    child: SizedBox(
+                      key: const ValueKey('portfolio-content-inset'),
+                      height: FloatingBottomBar.contentInset(context),
+                    ),
+                  ),
               ],
             ],
           ),
         );
       },
     );
+  }
+
+  List<Widget> _connectionDetails(ExchangeConnection connection) {
+    final details = switch (_tab) {
+      1 => _balances(connection),
+      2 => _positions(connection),
+      _ => [_overview(connection)],
+    };
+    // 账户标题到内容与主要组件一致，后续卡片使用紧凑间距。
+    return [
+      for (final (index, detail) in details.indexed) ...[
+        SizedBox(
+          height: index == 0 ? AppLayout.sectionGap : AppLayout.listItemGap,
+        ),
+        detail,
+      ],
+    ];
   }
 
   Widget _connectionStatus(ExchangeConnection c) {
@@ -507,30 +499,27 @@ class CryptoPageState extends State<CryptoPage>
     }
     return balances
         .map(
-          (b) => Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: _card(
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _row(b.asset, _money(b.valueUsd)),
+          (b) => _card(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _row(b.asset, _money(b.valueUsd)),
+                _row(
+                  L10n.t('cryptoQuantity'),
+                  '${_decimal(b.quantity)} ${b.asset}',
+                ),
+                _row(L10n.t('cryptoPrice'), _money(b.priceUsd)),
+                if (b.available != null)
                   _row(
-                    L10n.t('cryptoQuantity'),
-                    '${_decimal(b.quantity)} ${b.asset}',
+                    L10n.t('cryptoAvailable'),
+                    '${_decimal(b.available)} ${b.asset}',
                   ),
-                  _row(L10n.t('cryptoPrice'), _money(b.priceUsd)),
-                  if (b.available != null)
-                    _row(
-                      L10n.t('cryptoAvailable'),
-                      '${_decimal(b.available)} ${b.asset}',
-                    ),
-                  if (b.frozen != null)
-                    _row(
-                      L10n.t('cryptoFrozen'),
-                      '${_decimal(b.frozen)} ${b.asset}',
-                    ),
-                ],
-              ),
+                if (b.frozen != null)
+                  _row(
+                    L10n.t('cryptoFrozen'),
+                    '${_decimal(b.frozen)} ${b.asset}',
+                  ),
+              ],
             ),
           ),
         )
@@ -560,52 +549,46 @@ class CryptoPageState extends State<CryptoPage>
       for (final wallet in snapshot.wallets.where(
         (w) => w.kind != CryptoWalletKind.spot,
       ))
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: _card(_row(_walletLabel(wallet), _money(wallet.equityUsd))),
-        ),
+        _card(_row(_walletLabel(wallet), _money(wallet.equityUsd))),
       if (positions.isEmpty) _emptyResults(L10n.t('cryptoNoPositions')),
       for (final p in positions)
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: _card(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+        _card(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _row(
+                p.symbol,
+                L10n.t(p.isLong ? 'cryptoLong' : 'cryptoShort'),
+                valueColor: p.isLong ? AppColors.rise : AppColors.fall,
+                sensitive: false,
+              ),
+              const SizedBox(height: 6),
+              _row(
+                L10n.t('cryptoQuantity'),
+                '${_decimal(p.quantity)} ${p.unit == 'contracts' ? L10n.t('cryptoUnitContracts') : p.unit}',
+              ),
+              _row(
+                L10n.t('cryptoMarkPrice'),
+                '${_decimal(p.markPrice)} ${_priceUnit(p)}',
+              ),
+              _row(
+                L10n.t('cryptoPnl'),
+                '${_decimal(p.unrealizedPnl)} ${p.settlement}',
+                valueColor: _pnlColor(p.unrealizedPnl),
+              ),
+              if (p.leverage != null)
                 _row(
-                  p.symbol,
-                  L10n.t(p.isLong ? 'cryptoLong' : 'cryptoShort'),
-                  valueColor: p.isLong ? AppColors.rise : AppColors.fall,
+                  L10n.t('cryptoLeverage'),
+                  '${p.leverage!.truncate().toString()}×',
                   sensitive: false,
                 ),
-                const SizedBox(height: 6),
+              if (p.liquidationPrice != null &&
+                  p.liquidationPrice! > Decimal.zero)
                 _row(
-                  L10n.t('cryptoQuantity'),
-                  '${_decimal(p.quantity)} ${p.unit == 'contracts' ? L10n.t('cryptoUnitContracts') : p.unit}',
+                  L10n.t('cryptoLiquidation'),
+                  '${_decimal(p.liquidationPrice)} ${_priceUnit(p)}',
                 ),
-                _row(
-                  L10n.t('cryptoMarkPrice'),
-                  '${_decimal(p.markPrice)} ${_priceUnit(p)}',
-                ),
-                _row(
-                  L10n.t('cryptoPnl'),
-                  '${_decimal(p.unrealizedPnl)} ${p.settlement}',
-                  valueColor: _pnlColor(p.unrealizedPnl),
-                ),
-                if (p.leverage != null)
-                  _row(
-                    L10n.t('cryptoLeverage'),
-                    '${p.leverage!.truncate().toString()}×',
-                    sensitive: false,
-                  ),
-                if (p.liquidationPrice != null &&
-                    p.liquidationPrice! > Decimal.zero)
-                  _row(
-                    L10n.t('cryptoLiquidation'),
-                    '${_decimal(p.liquidationPrice)} ${_priceUnit(p)}',
-                  ),
-              ],
-            ),
+            ],
           ),
         ),
     ];

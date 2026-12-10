@@ -11,7 +11,7 @@ const Map<String, String> stringsIt = {
   "btnConfirm": "Conferma eliminazione",
   "btnAdd": "Aggiungi",
   "btnAdded": "Aggiunto",
-  "btnConfirmAdd": "Conferma Aggiungi",
+  "btnConfirmAdd": "Conferma aggiunta",
   "btnConfirmBuy": "Conferma l'acquisto",
   "btnConfirmSell": "Conferma vendita",
   "btnConfirmRollback": "Conferma il ripristino",

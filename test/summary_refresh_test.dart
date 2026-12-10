@@ -68,14 +68,27 @@ void main() {
           greaterThanOrEqualTo(44),
         );
       }
+      final toggle = find.widgetWithIcon(TextButton, Icons.expand_more);
+      final toggleRect = tester.getRect(toggle);
+      expect(toggleRect.height, closeTo(28, .01));
+      expect(
+        toggleRect.top -
+            tester.getRect(find.byKey(const ValueKey('profit-preview'))).bottom,
+        closeTo(4, .01),
+      );
       final notice = find.byType(ExchangeRateNotice);
       final noticeContent = find
           .descendant(of: notice, matching: find.byType(Column))
           .first;
       final footer = tester.getRect(notice);
+      expect(footer.top, closeTo(toggleRect.bottom, .01));
+      final footerContainer = tester.widget<Container>(
+        find.descendant(of: notice, matching: find.byType(Container)).first,
+      );
+      expect(footerContainer.margin, const EdgeInsets.only(top: 4));
       final content = tester.getRect(noticeContent);
       // 顶部 margin 不属于分隔线以内的页脚，边框与卡片各半点。
-      expect(content.top - footer.top - 8, closeTo(8.5, .01));
+      expect(content.top - footer.top - 4, closeTo(8.5, .01));
       expect(footer.bottom - content.bottom, closeTo(8, .01));
       expect(content.center.dx, closeTo(footer.center.dx, .01));
       final stockGradient =

@@ -1,3 +1,5 @@
+import 'package:assets/widgets/asset/asset_card.dart';
+import 'package:assets/l10n/l10n.dart';
 import 'dart:io';
 
 import 'package:assets/models/asset_account.dart';
@@ -16,7 +18,7 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
-  testWidgets('资产总标题留白不小于分类间距，大字体与展开后仍保持层级', (tester) async {
+  testWidgets('主要分类间隔 8 点、内部卡片 4 点，窄屏大字自然撑高', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(600, 2000);
     addTearDown(tester.view.resetPhysicalSize);
@@ -66,18 +68,50 @@ void main() {
       final heading = tester.getRect(
         find.byKey(const ValueKey('asset-list-heading')),
       );
+      final headingText = tester.getRect(find.text(L10n.t('assetListTitle')));
+      expect(heading.left, 16);
+      if (scale == 1 && sample.$1 == 1024) {
+        expect(heading.height, 28);
+        expect(headingText.center.dy, closeTo(heading.center.dy, .01));
+      }
       final cash = tester.getRect(surface('cash'));
       final current = tester.getRect(surface('current'));
-      expect(cash.top - heading.bottom, closeTo(12, .01));
-      expect(current.top - cash.bottom, closeTo(6, .01));
-      expect(cash.height, greaterThanOrEqualTo(44));
+      expect(cash.left, heading.left);
+      expect(cash.right, heading.right);
+      expect(cash.top - heading.bottom, closeTo(8, .01));
+      expect(current.top - cash.bottom, closeTo(8, .01));
+      expect(cash.height, greaterThanOrEqualTo(28));
+      if (scale == 1 && sample.$1 == 1024) {
+        Rect categoryText(String id) => tester.getRect(
+          find.descendant(of: surface(id), matching: find.byType(Text)).first,
+        );
+        final firstText = categoryText('cash');
+        final secondText = categoryText('current');
+        // 同时检查文字中心距，不能只靠外层容器的 8 点间距判定视觉一致。
+        expect(
+          firstText.center.dy - headingText.center.dy,
+          closeTo(secondText.center.dy - firstText.center.dy, .01),
+        );
+      }
       await tester.tap(surface('cash'));
       await tester.pumpAndSettle();
       expect(
         tester.getRect(surface('cash')).top - heading.bottom,
-        closeTo(12, .01),
+        closeTo(8, .01),
       );
       expect(find.byKey(const ValueKey('asset_cash')), findsOneWidget);
+      final card = find.descendant(
+        of: find.byKey(const ValueKey('asset_cash')),
+        matching: find.byType(AssetCardFrame),
+      );
+      expect(
+        tester.getRect(card).top - tester.getRect(surface('cash')).bottom,
+        closeTo(4, .01),
+      );
+      expect(
+        tester.getRect(surface('current')).top - tester.getRect(card).bottom,
+        closeTo(8, .01),
+      );
       expect(tester.takeException(), isNull);
     }
     await tester.pumpWidget(const SizedBox.shrink());

@@ -5,7 +5,7 @@ const Map<String, String> stringsFa = {
   'btnSaving': 'در حال ذخیره…',
   'btnProcessing': 'در حال پردازش…',
   'btnSave': 'ذخیره کنید',
-  "btnClose": "باشه",
+  "btnClose": "تأیید",
   "btnCancel": "لغو کنید",
   "btnDelete": "حذف کنید",
   "btnConfirm": "حذف را تایید کنید",

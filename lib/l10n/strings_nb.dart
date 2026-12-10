@@ -11,7 +11,7 @@ const Map<String, String> stringsNb = {
   "btnConfirm": "Bekreft sletting",
   "btnAdd": "Legg til",
   "btnAdded": "Lagt til",
-  "btnConfirmAdd": "Bekreft Legg til",
+  "btnConfirmAdd": "Bekreft tillegg",
   "btnConfirmBuy": "Bekreft kjøp",
   "btnConfirmSell": "Bekreft salg",
   "btnConfirmRollback": "Bekreft tilbakeføring",

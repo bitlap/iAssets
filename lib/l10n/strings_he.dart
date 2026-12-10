@@ -11,7 +11,7 @@ const Map<String, String> stringsHe = {
   "btnConfirm": "אשר את המחיקה",
   "btnAdd": "הוסף",
   "btnAdded": "נוסף",
-  "btnConfirmAdd": "אשר הוסף",
+  "btnConfirmAdd": "אישור הוספה",
   "btnConfirmBuy": "אשר קנייה",
   "btnConfirmSell": "אשר מכירה",
   "btnConfirmRollback": "אשר החזרה",

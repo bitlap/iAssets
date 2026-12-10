@@ -26,11 +26,11 @@ iAssets 是开源 iOS 个人资产记录工具，支持 33 种界面语言、黑
 
 免费版支持最多 3 只股票、3 个资产分类及每类 3 条资产。Pro 解锁不限数量、数字币、导入导出和自定义股票；订阅、买断及老用户规则见 [Pro 说明](docs/pro.md)。数字币凭证仅保存在本机 Keychain，不参与云同步或导出。
 
-行情与估值仅供记录参考，卖出所得现金需另记资产。计算口径、兼容性及功能限制见[文档索引](docs/README.md)。最近内测为 [2.3.0（39）](docs/release-checks/2.3.0-39-testflight.md)，当前源码的后续改动尚未入包。
+行情与估值仅供记录参考，卖出所得现金需另记资产。计算口径、兼容性及功能限制见[文档索引](docs/README.md)。最近内测为 [2.3.0（40）](docs/release-checks/2.3.0-40-testflight.md)；本轮组件间距、按钮译文和刷新提示修订属于后续源码。
 
 ## 界面预览
 
-以下为当前源码在专用 iOS 模拟器中的真实页面，使用演示数据。点击查看原图；完整中英文、黑白主题及三种设备截图位于 [docs/images](docs/images)。
+以下为专用 iOS 模拟器中采集的真实页面，使用演示数据。点击查看原图；三种设备的中英文、黑白主题图片均已按同一源码刷新，原图来源与尺寸见[截图清单](docs/images/manifest.json)。
 
 | 股票 · 浅色 | 数字币 · 浅色 | 资产 · 浅色 |
 | --- | --- | --- |
@@ -71,6 +71,6 @@ cp ios/Config.example.xcconfig ios/Config.xcconfig
 flutter run
 ```
 
-签名、发布及检查命令见 [iOS 发布指南](scripts/README.md)和[发布清单](RELEASE_CHECKLIST.md)。界面贡献请兼顾窄屏、大字体、RTL 和黑白主题；文档与注释使用中文。
+签名、发布及检查命令见 [iOS 发布指南](scripts/README.md) 和[发布清单](RELEASE_CHECKLIST.md)。界面贡献请兼顾窄屏、大字体、RTL 和黑白主题；文档与注释使用中文。
 
 项目采用 [BSD 3-Clause License](LICENSE)。欢迎提交 Issue 或 Pull Request。

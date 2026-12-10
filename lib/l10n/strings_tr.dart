@@ -5,7 +5,7 @@ const Map<String, String> stringsTr = {
   'btnSaving': 'Kaydediliyor…',
   'btnProcessing': 'İşleniyor…',
   'btnSave': 'Kaydet',
-  "btnClose": "tamam",
+  "btnClose": "Tamam",
   "btnCancel": "İptal",
   "btnDelete": "Sil",
   "btnConfirm": "Silmeyi Onayla",

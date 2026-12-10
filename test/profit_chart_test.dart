@@ -46,7 +46,7 @@ void main() {
           final button = find.byType(TextButton);
           final rect = tester.getRect(button);
           expect(rect.width, 264);
-          expect(rect.height, greaterThanOrEqualTo(44));
+          expect(rect.height, closeTo(28, .01));
           final style = tester.widget<TextButton>(button).style!;
           expect(
             (style.overlayColor ??
@@ -79,6 +79,15 @@ void main() {
           expect(find.byIcon(Icons.expand_less), findsOneWidget);
           expect(find.text(StockConfig.profitRange7d), findsOneWidget);
           final expandedRect = tester.getRect(button);
+          expect(
+            expandedRect.top -
+                tester
+                    .getRect(
+                      find.byKey(const ValueKey('profit-expanded-chart')),
+                    )
+                    .bottom,
+            closeTo(4, .01),
+          );
           expect(expandedRect.top, greaterThan(rect.top));
           expect(
             expandedRect.bottom,

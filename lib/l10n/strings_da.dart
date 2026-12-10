@@ -11,7 +11,7 @@ const Map<String, String> stringsDa = {
   "btnConfirm": "Bekræft sletning",
   "btnAdd": "Tilføj",
   "btnAdded": "Tilføjet",
-  "btnConfirmAdd": "Bekræft Tilføj",
+  "btnConfirmAdd": "Bekræft tilføjelse",
   "btnConfirmBuy": "Bekræft køb",
   "btnConfirmSell": "Bekræft salg",
   "btnConfirmRollback": "Bekræft tilbagerulning",

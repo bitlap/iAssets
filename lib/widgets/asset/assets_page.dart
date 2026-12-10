@@ -1,3 +1,4 @@
+import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_menu_layout.dart';
 import '../common/sliver_empty_state.dart';
@@ -769,55 +770,49 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
               ),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 16, 0),
-                  child: Row(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
+                  child: PortfolioSectionHeading(
                     key: const ValueKey('asset-list-heading'),
-                    children: [
-                      Expanded(
-                        child: Wrap(
-                          spacing: 8,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Text(
-                              L10n.t('assetListTitle'),
-                              style: TextStyles.sectionTitle,
-                            ),
-                            Text(
-                              AssetConfig.assetCountLabel.replaceAll(
-                                '{count}',
-                                '${_assets.length}',
-                              ),
-                              style: TextStyles.body13Grey,
-                            ),
-                          ],
+                    title: Wrap(
+                      spacing: 8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          L10n.t('assetListTitle'),
+                          style: TextStyles.sectionTitle,
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: TextButton.icon(
-                            key: const ValueKey('asset-activity'),
-                            style: TextButton.styleFrom(
-                              alignment: AlignmentDirectional.centerEnd,
-                              padding: EdgeInsets.zero,
-                              minimumSize: const Size(0, 44),
-                            ),
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute<void>(
-                                builder: (_) => const AssetActivityPage(),
-                              ),
-                            ),
-                            icon: const Icon(Icons.history, size: 18),
-                            label: Text(
-                              L10n.t('activityTitle'),
-                              textAlign: TextAlign.end,
-                            ),
+                        Text(
+                          AssetConfig.assetCountLabel.replaceAll(
+                            '{count}',
+                            '${_assets.length}',
                           ),
+                          style: TextStyles.body13Grey,
+                        ),
+                      ],
+                    ),
+                    action: TextButton.icon(
+                      key: const ValueKey('asset-activity'),
+                      style: TextButton.styleFrom(
+                        alignment: AlignmentDirectional.centerEnd,
+                        padding: EdgeInsets.zero,
+                        minimumSize: const Size(0, 28),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const AssetActivityPage(),
                         ),
                       ),
-                    ],
+                      icon: const Icon(Icons.history, size: 18),
+                      label: Text(
+                        L10n.t('activityTitle'),
+                        textAlign: TextAlign.end,
+                        style: TextStyles.body13.copyWith(
+                          color: AppColors.accent,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -847,7 +842,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                   },
                 ),
               if (_flatItems.isNotEmpty)
-                const SliverToBoxAdapter(child: SizedBox(height: 80)),
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    key: const ValueKey('portfolio-content-inset'),
+                    height: FloatingBottomBar.contentInset(context),
+                  ),
+                ),
             ],
           ),
         ),
@@ -875,13 +875,19 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       key: ValueKey('section_$categoryId'),
       index: index,
       child: Padding(
-        // 总标题与首个分类留出层级间距，后续分类稍紧凑；内容仍随字号撑高。
-        padding: EdgeInsetsDirectional.fromSTEB(20, index == 0 ? 12 : 0, 20, 6),
+        // 分类是主要组件，统一在前方留白；内部卡片自行留紧凑间距。
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          16,
+          AppLayout.sectionGap,
+          16,
+          0,
+        ),
         child: AppTapSurface(
           scaleOnPress: false,
+          minimumSize: const Size(44, 28),
           onTap: () => _toggleSection(categoryId),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
+            constraints: const BoxConstraints(minHeight: 28),
             child: Row(
               children: [
                 Icon(
@@ -951,7 +957,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         key: ValueKey('del_${asset.id}'),
         direction: DismissDirection.endToStart,
         background: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+          margin: const EdgeInsets.fromLTRB(16, AppLayout.listItemGap, 16, 0),
           decoration: BoxDecoration(
             color: AppColors.danger.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(18),
@@ -970,7 +976,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           return false;
         },
         child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+          margin: const EdgeInsets.fromLTRB(16, AppLayout.listItemGap, 16, 0),
           child: _buildAssetCard(asset, index),
         ),
       ),

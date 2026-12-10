@@ -945,7 +945,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 股票标签页内容
   Widget _buildStockTab() => RefreshIndicator(
     onRefresh: _refreshAll,
-    color: AppColors.textSecondary,
+    color: AppColors.accent,
     backgroundColor: AppColors.surface,
     child: GestureDetector(
       behavior: HitTestBehavior.deferToChild,
@@ -973,7 +973,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   onCurrencyChanged: _onCurrencyChanged,
                   onCollapse: _collapseExpandedStock,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppLayout.sectionGap),
                 StockListHeader(
                   sortColumn: _sortColumn,
                   sortAscending: _sortAscending,
@@ -983,7 +983,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       setState(() => _filterMarket = market),
                   stockCount: _sortedStocks.length,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppLayout.sectionGap),
               ],
             ),
           ),
@@ -999,19 +999,28 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           else ...[
             SliverToBoxAdapter(
               child: Column(
-                children: _sortedStocks.map((stock) {
-                  return StockCard(
-                    stock: stock,
-                    isExpanded: _expandedStockSymbol == stock.symbol,
-                    onExpandTap: () => _onStockTap(stock),
-                    onRecordTap: () => _showRecordsDialog(stock),
-                    onMoreTap: () => _showMoreOptions(stock),
-                    operationRecords: _operationRecords[stock.symbol] ?? [],
-                  );
-                }).toList(),
+                children: [
+                  for (final (index, stock) in _sortedStocks.indexed) ...[
+                    if (index > 0)
+                      const SizedBox(height: AppLayout.listItemGap),
+                    StockCard(
+                      stock: stock,
+                      isExpanded: _expandedStockSymbol == stock.symbol,
+                      onExpandTap: () => _onStockTap(stock),
+                      onRecordTap: () => _showRecordsDialog(stock),
+                      onMoreTap: () => _showMoreOptions(stock),
+                      operationRecords: _operationRecords[stock.symbol] ?? [],
+                    ),
+                  ],
+                ],
               ),
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: 80)),
+            SliverToBoxAdapter(
+              child: SizedBox(
+                key: const ValueKey('portfolio-content-inset'),
+                height: FloatingBottomBar.contentInset(context),
+              ),
+            ),
           ],
         ],
       ),

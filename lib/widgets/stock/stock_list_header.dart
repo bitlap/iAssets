@@ -1,3 +1,4 @@
+import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
 import 'package:flutter/material.dart';
 import '../common/app_colors.dart';
@@ -30,13 +31,18 @@ class StockListHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final markets = <String?>[null, ...MarketUtil.holdingMarkets];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 2, 16, 2),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(StockConfig.stockMarketTitle, style: TextStyles.bodyMedium),
-          const SizedBox(height: 8),
+          PortfolioSectionHeading(
+            title: Text(
+              StockConfig.stockMarketTitle,
+              style: TextStyles.sectionTitle,
+            ),
+          ),
+          const SizedBox(height: AppLayout.sectionGap),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -60,7 +66,7 @@ class StockListHeader extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppLayout.sectionGap),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10.5),
             child: StockColumns(

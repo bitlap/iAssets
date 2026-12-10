@@ -222,7 +222,10 @@ void main() {
           await tester.pumpAndSettle();
         }
 
-        for (final language in ['zh', 'en']) {
+        for (final language
+            in (const bool.fromEnvironment('IASSETS_SUMMARY_CAPTURE')
+                ? ['zh']
+                : ['zh', 'en'])) {
           L10n.applyLanguage(language);
           await SettingsService.setPreferredLanguage(language);
           await tester.pumpAndSettle();
@@ -234,6 +237,50 @@ void main() {
             final state = tester.state<StockPortfolioPageState>(
               find.byType(StockPortfolioPage),
             );
+            if (const bool.fromEnvironment('IASSETS_SUMMARY_CAPTURE')) {
+              await capture('$language-$theme-stocks');
+              await tester.tap(find.byIcon(Icons.expand_more));
+              await tester.pumpAndSettle();
+              await capture('$language-$theme-stocks-expanded');
+              await tester.tap(find.byIcon(Icons.expand_less));
+              await tester.pumpAndSettle();
+              await navigation(1);
+              final overview = find.widgetWithText(
+                FilterPill,
+                L10n.t('cryptoOverview'),
+              );
+              await tester.ensureVisible(overview);
+              await tester.tap(overview);
+              await tester.pumpAndSettle();
+              await capture('$language-$theme-crypto');
+              for (final (label, scene) in [
+                ('cryptoSpot', 'crypto-spot'),
+                ('cryptoContracts', 'crypto-futures'),
+              ]) {
+                await tester.tap(
+                  find.widgetWithText(FilterPill, L10n.t(label)),
+                );
+                await tester.pumpAndSettle();
+                await capture('$language-$theme-$scene');
+              }
+              await navigation(2);
+              final cash = find.byKey(const ValueKey('section_cash'));
+              if (find
+                  .descendant(
+                    of: cash,
+                    matching: find.byIcon(Icons.keyboard_arrow_up),
+                  )
+                  .evaluate()
+                  .isNotEmpty) {
+                await tester.tap(cash);
+                await tester.pumpAndSettle();
+              }
+              await capture('$language-$theme-assets-collapsed');
+              await tester.tap(cash);
+              await tester.pumpAndSettle();
+              await capture('$language-$theme-assets');
+              continue;
+            }
             if (!const bool.fromEnvironment('IASSETS_README_DETAILS_ONLY')) {
               await capture('$language-$theme-stocks');
               state.showSearchStockDialog();

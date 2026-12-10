@@ -8,7 +8,7 @@ import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/currency_selector.dart';
 import '../common/dialog_utils.dart';
-import '../common/exchange_rate_notice.dart';
+import '../common/portfolio_summary_content.dart';
 import '../common/sensitive_text.dart';
 import '../../l10n/l10n.dart';
 import 'asset_style.dart';
@@ -48,84 +48,46 @@ class AssetHeader extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       gradient: AssetStyle.summaryGradient,
       borderColor: AssetStyle.summaryBorder,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        StockConfig.assetTotalAssets,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyles.body13,
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    IconButton(
-                      tooltip: StockConfig.assetTotalAssets,
-                      padding: EdgeInsets.zero,
-                      alignment: AlignmentDirectional.centerStart,
-                      onPressed: () => _showRatioHelpDialog(context),
-                      icon: Icon(
-                        Icons.help_outline,
-                        size: 13,
-                        color: AppColors.warning,
-                      ),
-                    ),
-                  ],
-                ),
+      child: PortfolioSummaryContent(
+        currencyButton: CurrencySelectorButton(
+          currency: currency,
+          onTap: onCurrencyTap,
+        ),
+        onHelp: () => _showRatioHelpDialog(context),
+        amount: totalAssets.isFinite
+            ? '${CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatCompact(totalAssets)}'
+            : L10n.t('exchangeRateCannotValue'),
+        fitAmount: totalAssets.isFinite,
+        incomplete: !totalAssets.isFinite || cryptoIncomplete,
+        metrics: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _summaryChip(
+              Icons.show_chart,
+              StockConfig.tabStock,
+              CurrencyUtil.formatCompact(stockTotalValue),
+              iconColor: AppColors.accent,
+            ),
+            const SizedBox(width: 8),
+            _summaryChip(
+              Icons.currency_bitcoin,
+              L10n.t('cryptoTitle'),
+              cryptoIncomplete && cryptoUpdatedAt == null
+                  ? '—'
+                  : CurrencyUtil.formatCompact(cryptoTotalValue),
+              iconColor: AssetStyle.crypto,
+            ),
+            const SizedBox(width: 8),
+            _summaryChip(
+              Icons.account_balance,
+              AssetConfig.depositWealthLabel,
+              CurrencyUtil.formatCompact(
+                totalAssets - stockTotalValue - cryptoTotalValue,
               ),
-              const SizedBox(width: 8),
-              CurrencySelectorButton(currency: currency, onTap: onCurrencyTap),
-            ],
-          ),
-          const SizedBox(height: 4),
-          SensitiveText(
-            totalAssets.isFinite
-                ? '${CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatCompact(totalAssets)}'
-                : L10n.t('exchangeRateCannotValue'),
-            style: TextStyles.amountLarge,
-            fitWidth: totalAssets.isFinite,
-          ),
-          const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _summaryChip(
-                Icons.show_chart,
-                StockConfig.tabStock,
-                CurrencyUtil.formatCompact(stockTotalValue),
-                iconColor: AppColors.accent,
-              ),
-              const SizedBox(width: 8),
-              _summaryChip(
-                Icons.currency_bitcoin,
-                L10n.t('cryptoTitle'),
-                cryptoIncomplete && cryptoUpdatedAt == null
-                    ? '—'
-                    : CurrencyUtil.formatCompact(cryptoTotalValue),
-                iconColor: AssetStyle.crypto,
-              ),
-              const SizedBox(width: 8),
-              _summaryChip(
-                Icons.account_balance,
-                AssetConfig.depositWealthLabel,
-                CurrencyUtil.formatCompact(
-                  totalAssets - stockTotalValue - cryptoTotalValue,
-                ),
-                iconColor: AssetStyle.deposit,
-              ),
-            ],
-          ),
-          ExchangeRateNotice(
-            incomplete: !totalAssets.isFinite || cryptoIncomplete,
-          ),
-        ],
+              iconColor: AssetStyle.deposit,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -11,7 +11,7 @@ const Map<String, String> stringsSv = {
   "btnConfirm": "Bekräfta radering",
   "btnAdd": "Lägg till",
   "btnAdded": "Tillagd",
-  "btnConfirmAdd": "Bekräfta Lägg till",
+  "btnConfirmAdd": "Bekräfta tillägg",
   "btnConfirmBuy": "Bekräfta köp",
   "btnConfirmSell": "Bekräfta försäljning",
   "btnConfirmRollback": "Bekräfta återställning",
