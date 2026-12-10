@@ -283,7 +283,7 @@ const Map<String, String> stringsZhHant = {
   'searchQuoteUnavailable': '暫無法取得',
 
   // 记录
-  'recordsOpTab': '操作',
+  "recordsOpTab": "操作紀錄",
   'recordsDivTab': '派息',
   'recordsEmptyOp': '尚無操作記錄',
   'recordsEmptyOpHint': '新增第一筆買入或賣出交易',

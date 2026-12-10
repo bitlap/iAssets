@@ -282,7 +282,7 @@ const Map<String, String> stringsDe = {
   "searchInvalidPrice": "Geben Sie einen gültigen Kaufpreis ein",
   "searchInvalidShares": "Geben Sie eine gültige Anzahl an Aktien ein",
   "searchQuoteUnavailable": "Nicht verfügbar",
-  "recordsOpTab": "Gewerbe",
+  "recordsOpTab": "Handelsverlauf",
   "recordsDivTab": "Dividenden",
   "recordsEmptyOp": "Noch keine Trades",
   "recordsEmptyOpHint":

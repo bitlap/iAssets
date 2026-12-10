@@ -272,7 +272,7 @@ const Map<String, String> stringsTh = {
   "searchInvalidPrice": "ป้อนราคาซื้อที่ถูกต้อง",
   "searchInvalidShares": "ป้อนจำนวนหุ้นที่ถูกต้อง",
   "searchQuoteUnavailable": "ไม่พร้อมใช้งาน",
-  "recordsOpTab": "การค้าขาย",
+  "recordsOpTab": "ประวัติการซื้อขาย",
   "recordsDivTab": "เงินปันผล",
   "recordsEmptyOp": "ยังไม่มีการซื้อขาย",
   "recordsEmptyOpHint": "เพิ่มการซื้อขายครั้งแรกหรือการขายของคุณ",

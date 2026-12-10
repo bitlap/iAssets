@@ -277,7 +277,7 @@ const Map<String, String> stringsIt = {
   "searchInvalidPrice": "Inserisci un prezzo di acquisto valido",
   "searchInvalidShares": "Inserisci un numero valido di azioni",
   "searchQuoteUnavailable": "Non disponibile",
-  "recordsOpTab": "Commerci",
+  "recordsOpTab": "Storico operazioni",
   "recordsDivTab": "Dividendi",
   "recordsEmptyOp": "Ancora nessuno scambio",
   "recordsEmptyOpHint": "Aggiungi il tuo primo acquisto o vendita",

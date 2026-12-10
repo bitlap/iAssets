@@ -276,7 +276,7 @@ const Map<String, String> stringsRo = {
   "searchInvalidPrice": "Introduceți un preț de cumpărare valid",
   "searchInvalidShares": "Introduceți un număr valid de acțiuni",
   "searchQuoteUnavailable": "Indisponibil",
-  "recordsOpTab": "meserii",
+  "recordsOpTab": "Istoric tranzacții",
   "recordsDivTab": "Dividende",
   "recordsEmptyOp": "Nicio tranzacție încă",
   "recordsEmptyOpHint": "Adăugați prima tranzacție de cumpărare sau vânzare",

@@ -277,7 +277,7 @@ const Map<String, String> stringsFi = {
   "searchInvalidPrice": "Anna kelvollinen ostohinta",
   "searchInvalidShares": "Anna kelvollinen osakkeiden määrä",
   "searchQuoteUnavailable": "Ei saatavilla",
-  "recordsOpTab": "Kaupat",
+  "recordsOpTab": "Kauppahistoria",
   "recordsDivTab": "Osingot",
   "recordsEmptyOp": "Ei vielä kauppoja",
   "recordsEmptyOpHint": "Lisää ensimmäinen osto- tai myyntikauppasi",

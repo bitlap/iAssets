@@ -278,7 +278,7 @@ const Map<String, String> stringsTr = {
   "searchInvalidPrice": "Geçerli bir satın alma fiyatı girin",
   "searchInvalidShares": "Geçerli bir hisse sayısı girin",
   "searchQuoteUnavailable": "Kullanılamıyor",
-  "recordsOpTab": "İşlemler",
+  "recordsOpTab": "İşlem geçmişi",
   "recordsDivTab": "Temettüler",
   "recordsEmptyOp": "Henüz işlem yok",
   "recordsEmptyOpHint": "İlk alım veya satım işleminizi ekleyin",

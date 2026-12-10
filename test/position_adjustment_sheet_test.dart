@@ -111,9 +111,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.drag(opCards.first, const Offset(-600, 0));
     await tester.pumpAndSettle();
-    // 水平手势仍可切换记录标签，切回后确认原记录没有删除。
-    await tester.tap(find.text(StockConfig.recordsOpTab).first);
-    await tester.pumpAndSettle();
+    // 左滑不会删除或切换到派息列表。
+    expect(find.byType(DividendRecordsTab), findsNothing);
     expect(
       tester.widget<Dismissible>(opCards.first).direction,
       DismissDirection.none,
@@ -121,7 +120,16 @@ void main() {
     expect(opCards, findsNWidgets(2));
     expect(find.text(AppConfig.btnDelete), findsNothing);
     final remainingHeight = tester.getSize(opCards.first).height;
-    await tester.tap(find.text(StockConfig.recordsDivTab).first);
+    await tester.pumpWidget(
+      host(
+        RecordsDialog(
+          stock: stock(custom: true, shares: 12),
+          kind: StockRecordKind.dividends,
+          operationRecords: [correction, trade()],
+          dividendRecords: [dividend()],
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
     final divCards = find.descendant(
       of: find.byType(DividendRecordsTab),

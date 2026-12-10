@@ -277,7 +277,7 @@ const Map<String, String> stringsNl = {
   "searchInvalidPrice": "Voer een geldige koopprijs in",
   "searchInvalidShares": "Voer een geldig aantal aandelen in",
   "searchQuoteUnavailable": "Niet beschikbaar",
-  "recordsOpTab": "Transacties",
+  "recordsOpTab": "Transactiegeschiedenis",
   "recordsDivTab": "Dividenden",
   "recordsEmptyOp": "Nog geen transacties",
   "recordsEmptyOpHint": "Voeg uw eerste koop- of verkooptransactie toe",

@@ -271,7 +271,7 @@ const Map<String, String> stringsHe = {
   "searchInvalidPrice": "הזן מחיר קנייה תקף",
   "searchInvalidShares": "הזן מספר חוקי של מניות",
   "searchQuoteUnavailable": "לא זמין",
-  "recordsOpTab": "עסקאות",
+  "recordsOpTab": "היסטוריית עסקאות",
   "recordsDivTab": "דיבידנדים",
   "recordsEmptyOp": "עדיין אין עסקאות",
   "recordsEmptyOpHint": "הוסף את עסקת הקנייה או המכירה הראשונה שלך",

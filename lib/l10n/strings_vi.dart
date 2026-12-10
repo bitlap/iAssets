@@ -275,7 +275,7 @@ const Map<String, String> stringsVi = {
   "searchInvalidPrice": "Nhập giá mua hợp lệ",
   "searchInvalidShares": "Nhập số lượng cổ phần hợp lệ",
   "searchQuoteUnavailable": "Không có sẵn",
-  "recordsOpTab": "Giao dịch",
+  "recordsOpTab": "Lịch sử giao dịch",
   "recordsDivTab": "Cổ tức",
   "recordsEmptyOp": "Chưa có giao dịch nào",
   "recordsEmptyOpHint": "Thêm giao dịch mua hoặc bán đầu tiên của bạn",

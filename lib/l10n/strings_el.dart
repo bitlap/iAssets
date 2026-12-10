@@ -277,7 +277,7 @@ const Map<String, String> stringsEl = {
   "searchInvalidPrice": "Εισαγάγετε μια έγκυρη τιμή αγοράς",
   "searchInvalidShares": "Εισαγάγετε έναν έγκυρο αριθμό μετοχών",
   "searchQuoteUnavailable": "Μη διαθέσιμο",
-  "recordsOpTab": "Συναλλαγές",
+  "recordsOpTab": "Ιστορικό συναλλαγών",
   "recordsDivTab": "Μερίσματα",
   "recordsEmptyOp": "Δεν υπάρχουν ακόμη συναλλαγές",
   "recordsEmptyOpHint": "Προσθέστε την πρώτη σας συναλλαγή αγοράς ή πώλησης",

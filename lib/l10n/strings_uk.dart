@@ -275,7 +275,7 @@ const Map<String, String> stringsUk = {
   "searchInvalidPrice": "Введіть дійсну ціну покупки",
   "searchInvalidShares": "Введіть дійсну кількість акцій",
   "searchQuoteUnavailable": "Недоступний",
-  "recordsOpTab": "Торги",
+  "recordsOpTab": "Історія угод",
   "recordsDivTab": "Дивіденди",
   "recordsEmptyOp": "Угод ще немає",
   "recordsEmptyOpHint": "Додайте першу угоду купівлі або продажу",

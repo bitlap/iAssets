@@ -282,7 +282,7 @@ const Map<String, String> stringsFil = {
   "searchInvalidPrice": "Maglagay ng wastong presyo ng pagbili",
   "searchInvalidShares": "Maglagay ng wastong bilang ng share",
   "searchQuoteUnavailable": "Hindi magagamit",
-  "recordsOpTab": "Trades",
+  "recordsOpTab": "Mga tala ng kalakalan",
   "recordsDivTab": "Dibidendo",
   "recordsEmptyOp": "Wala pang trades",
   "recordsEmptyOpHint": "Idagdag ang iyong unang buy o sell trade",

@@ -273,7 +273,7 @@ const Map<String, String> stringsCs = {
   "searchInvalidPrice": "Zadejte platnou kupní cenu",
   "searchInvalidShares": "Zadejte platný počet akcií",
   "searchQuoteUnavailable": "Není k dispozici",
-  "recordsOpTab": "Obchody",
+  "recordsOpTab": "Záznamy obchodů",
   "recordsDivTab": "Dividendy",
   "recordsEmptyOp": "Zatím žádné obchody",
   "recordsEmptyOpHint": "Přidejte svůj první nákup nebo prodej obchodu",

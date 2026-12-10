@@ -265,7 +265,7 @@ const Map<String, String> stringsJa = {
   "searchInvalidPrice": "有効な購入価格を入力してください",
   "searchInvalidShares": "有効な株数を入力してください",
   "searchQuoteUnavailable": "利用不可",
-  "recordsOpTab": "取引",
+  "recordsOpTab": "取引履歴",
   "recordsDivTab": "配当金",
   "recordsEmptyOp": "まだ取引はありません",
   "recordsEmptyOpHint": "最初の売買取引を追加する",

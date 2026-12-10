@@ -279,7 +279,7 @@ const Map<String, String> stringsPtBr = {
   "searchInvalidPrice": "Insira um preço de compra válido",
   "searchInvalidShares": "Informe uma quantidade válida de ações",
   "searchQuoteUnavailable": "Indisponível",
-  "recordsOpTab": "Negociações",
+  "recordsOpTab": "Histórico de operações",
   "recordsDivTab": "Dividendos",
   "recordsEmptyOp": "Ainda não há negociações",
   "recordsEmptyOpHint": "Adicione sua primeira negociação de compra ou venda",

@@ -272,7 +272,7 @@ const Map<String, String> stringsAr = {
   "searchInvalidPrice": "أدخل سعر شراء صالحًا",
   "searchInvalidShares": "أدخل عددًا صالحًا من الأسهم",
   "searchQuoteUnavailable": "غير متاح",
-  "recordsOpTab": "الصفقات",
+  "recordsOpTab": "سجل التداول",
   "recordsDivTab": "توزيعات الأرباح",
   "recordsEmptyOp": "لا الصفقات حتى الآن",
   "recordsEmptyOpHint": "أضف أول عملية شراء أو بيع لك",

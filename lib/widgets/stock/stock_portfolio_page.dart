@@ -498,12 +498,24 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
+    showAppBottomSheet<void>(
+      context: context,
+      builder: (_) => StockRecordsMenu(
+        stock: stock,
+        onSelect: (kind) => _showRecordList(stock, kind),
+      ),
+    );
+  }
+
+  void _showRecordList(StockModel stock, StockRecordKind kind) {
+    if (!mounted) return;
     final records = _operationRecords[stock.symbol] ?? [];
     final divRecords = _dividendRecords[stock.symbol] ?? [];
     showAppBottomSheet<void>(
       context: context,
       builder: (_) => RecordsDialog(
         stock: stock,
+        kind: kind,
         operationRecords: records,
         dividendRecords: divRecords,
         onDeleteDividendRecord: (symbol, index) {

@@ -274,7 +274,7 @@ const Map<String, String> stringsHi = {
   "searchInvalidPrice": "एक वैध खरीद मूल्य दर्ज करें",
   "searchInvalidShares": "शेयरों की वैध संख्या दर्ज करें",
   "searchQuoteUnavailable": "अनुपलब्ध",
-  "recordsOpTab": "व्यापार",
+  "recordsOpTab": "ट्रेड रिकॉर्ड",
   "recordsDivTab": "लाभांश",
   "recordsEmptyOp": "अभी तक कोई व्यापार नहीं",
   "recordsEmptyOpHint": "अपना पहला खरीद या बिक्री व्यापार जोड़ें",

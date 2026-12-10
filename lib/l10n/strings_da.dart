@@ -274,7 +274,7 @@ const Map<String, String> stringsDa = {
   "searchInvalidPrice": "Indtast en gyldig købspris",
   "searchInvalidShares": "Indtast et gyldigt antal aktier",
   "searchQuoteUnavailable": "Ikke tilgængelig",
-  "recordsOpTab": "Handler",
+  "recordsOpTab": "Handelshistorik",
   "recordsDivTab": "Udbytte",
   "recordsEmptyOp": "Ingen handler endnu",
   "recordsEmptyOpHint": "Tilføj din første køb eller salg handel",

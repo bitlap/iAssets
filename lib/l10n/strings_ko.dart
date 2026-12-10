@@ -265,7 +265,7 @@ const Map<String, String> stringsKo = {
   "searchInvalidPrice": "유효한 구매 가격을 입력하세요.",
   "searchInvalidShares": "유효한 주식 수를 입력하세요.",
   "searchQuoteUnavailable": "이용 불가",
-  "recordsOpTab": "거래",
+  "recordsOpTab": "거래 내역",
   "recordsDivTab": "배당금",
   "recordsEmptyOp": "아직 거래가 없습니다",
   "recordsEmptyOpHint": "첫 번째 구매 또는 판매 거래를 추가하세요",

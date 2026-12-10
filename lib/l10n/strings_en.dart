@@ -293,7 +293,7 @@ const Map<String, String> stringsEn = {
   'searchQuoteUnavailable': 'Unavailable',
 
   // 记录
-  'recordsOpTab': 'Trades',
+  "recordsOpTab": "Trade records",
   'recordsDivTab': 'Dividends',
   'recordsEmptyOp': 'No trades yet',
   'recordsEmptyOpHint': 'Add your first buy or sell trade',

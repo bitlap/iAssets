@@ -275,7 +275,7 @@ const Map<String, String> stringsBn = {
   "searchInvalidPrice": "একটি বৈধ ক্রয় মূল্য লিখুন",
   "searchInvalidShares": "শেয়ারের একটি বৈধ সংখ্যা লিখুন",
   "searchQuoteUnavailable": "অনুপলব্ধ",
-  "recordsOpTab": "ট্রেডস",
+  "recordsOpTab": "লেনদেনের রেকর্ড",
   "recordsDivTab": "লভ্যাংশ",
   "recordsEmptyOp": "এখনও কোন ব্যবসা",
   "recordsEmptyOpHint": "আপনার প্রথম ক্রয় বা বিক্রয় বাণিজ্য যোগ করুন",

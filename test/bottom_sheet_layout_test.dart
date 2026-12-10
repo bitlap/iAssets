@@ -61,6 +61,10 @@ void main() {
           onRename: (_, _) async => true,
           onDelete: (_) async => true,
         ),
+        'stock record selector': (context) => showAppBottomSheet<void>(
+          context: context,
+          builder: (_) => StockRecordsMenu(stock: stock(), onSelect: (_) {}),
+        ),
         'stock records': (context) => showAppBottomSheet<void>(
           context: context,
           builder: (_) => RecordsDialog(

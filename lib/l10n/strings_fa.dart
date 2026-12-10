@@ -275,7 +275,7 @@ const Map<String, String> stringsFa = {
   "searchInvalidPrice": "یک قیمت خرید معتبر وارد کنید",
   "searchInvalidShares": "تعداد سهام معتبری وارد کنید",
   "searchQuoteUnavailable": "در دسترس نیست",
-  "recordsOpTab": "معاملات",
+  "recordsOpTab": "سوابق معاملات",
   "recordsDivTab": "سود سهام",
   "recordsEmptyOp": "هنوز هیچ معامله ای وجود ندارد",
   "recordsEmptyOpHint": "اولین معامله خرید یا فروش خود را اضافه کنید",

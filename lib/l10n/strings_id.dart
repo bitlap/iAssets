@@ -276,7 +276,7 @@ const Map<String, String> stringsId = {
   "searchInvalidPrice": "Masukkan harga beli yang valid",
   "searchInvalidShares": "Masukkan jumlah saham yang valid",
   "searchQuoteUnavailable": "Tidak tersedia",
-  "recordsOpTab": "Perdagangan",
+  "recordsOpTab": "Riwayat transaksi",
   "recordsDivTab": "Dividen",
   "recordsEmptyOp": "Belum ada perdagangan",
   "recordsEmptyOpHint": "Tambahkan perdagangan beli atau jual pertama Anda",

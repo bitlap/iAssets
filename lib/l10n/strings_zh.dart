@@ -282,7 +282,7 @@ const Map<String, String> stringsZh = {
   'searchQuoteUnavailable': '暂无法获取',
 
   // 记录对话框
-  'recordsOpTab': '操作',
+  "recordsOpTab": "操作记录",
   'recordsDivTab': '派息',
   'recordsEmptyOp': '暂无操作记录',
   'recordsEmptyOpHint': '添加第一笔买入或卖出交易',

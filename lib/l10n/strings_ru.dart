@@ -278,7 +278,7 @@ const Map<String, String> stringsRu = {
   "searchInvalidPrice": "Введите действительную цену покупки",
   "searchInvalidShares": "Введите действительное количество акций",
   "searchQuoteUnavailable": "Недоступно",
-  "recordsOpTab": "Сделки",
+  "recordsOpTab": "История сделок",
   "recordsDivTab": "Дивиденды",
   "recordsEmptyOp": "Торгов пока нет",
   "recordsEmptyOpHint": "Добавьте свою первую сделку на покупку или продажу",
