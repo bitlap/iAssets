@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
+import 'package:assets/widgets/stock/stock_entry_header.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
@@ -41,6 +42,86 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('交易和派息表单的股票信息下方不叠加按钮留白，高度随内容变化', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    for (final brightness in Brightness.values) {
+      AppColors.applyBrightness(brightness);
+      for (final width in [320.0, 1024.0]) {
+        for (final scale in [1.0, 2.0]) {
+          tester.view.physicalSize = Size(width, 1600);
+          for (final mode in TradeEntryMode.values) {
+            await tester.pumpWidget(const SizedBox.shrink());
+            await tester.pumpWidget(
+              MaterialApp(
+                theme: AppTheme.data(brightness),
+                home: MediaQuery(
+                  data: MediaQueryData(
+                    size: Size(width, 1600),
+                    textScaler: TextScaler.linear(scale),
+                  ),
+                  child: Scaffold(
+                    body: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: TradeEntrySheet(
+                        stock: stock(shares: 100),
+                        mode: mode,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+            await tester.pumpAndSettle();
+            final header = tester.getRect(find.byType(StockEntryHeader));
+            final groups = find.byType(AppFormFieldGroup);
+            final first = tester.widget<AppFormFieldGroup>(groups.first);
+            final label = tester.getRect(
+              find.descendant(
+                of: groups.first,
+                matching: find.text(first.label),
+              ),
+            );
+            expect(
+              label.top - header.bottom,
+              closeTo(AppFormSpacing.field, 1),
+              reason: '$mode/$width/$scale',
+            );
+            if (mode == TradeEntryMode.reduce) {
+              final before = tester.getRect(
+                find.byKey(const ValueKey('trade-price-group')),
+              );
+              final sharesGroup = find.byKey(
+                const ValueKey('trade-shares-group'),
+              );
+              final shares = tester.widget<AppFormFieldGroup>(sharesGroup);
+              final sharesLabel = tester.getRect(
+                find.descendant(
+                  of: sharesGroup,
+                  matching: find.text(shares.label),
+                ),
+              );
+              expect(
+                sharesLabel.top - before.bottom,
+                closeTo(AppFormSpacing.field, 1),
+              );
+            }
+            final save = tester.getRect(
+              find.byKey(const ValueKey('trade-submit')),
+            );
+            final sheet = tester.getRect(find.byType(AppFormSheet));
+            expect(sheet.height, lessThan(1600 * AppFormSheet.heightFactor));
+            expect(
+              sheet.bottom - save.bottom,
+              closeTo(AppFormSpacing.inset, .01),
+            );
+            expect(tester.takeException(), isNull);
+          }
+        }
+      }
+    }
+  });
   testWidgets('参考价明细保留四位精度，刷新后提示与填入值同步', (tester) async {
     await http.runWithClient(
       () async {
@@ -214,7 +295,7 @@ void main() {
           );
         }
         final reference = find.byKey(const ValueKey('trade-reference-price'));
-        expect(tester.getSize(reference).height, greaterThanOrEqualTo(44));
+        expect(tester.getSize(reference).width, greaterThanOrEqualTo(44));
         final referenceLabel = tester.getRect(
           find.descendant(
             of: reference,
