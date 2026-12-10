@@ -158,9 +158,7 @@ class CryptoPageState extends State<CryptoPage>
           for (final c in selected) ...[
             const SizedBox(height: 8),
             _connectionStatus(c),
-            if (_tab == 0) _overview(c),
-            if (_tab == 1) ..._balances(c),
-            if (_tab == 2) ..._positions(c),
+            ..._connectionDetails(c),
           ],
         ];
         final trailingEmpty =
@@ -372,6 +370,21 @@ class CryptoPageState extends State<CryptoPage>
     );
   }
 
+  List<Widget> _connectionDetails(ExchangeConnection connection) {
+    final details = switch (_tab) {
+      1 => _balances(connection),
+      2 => _positions(connection),
+      _ => [_overview(connection)],
+    };
+    // 三种视图的首张卡片紧接账户标题，仅在后续卡片之间留白。
+    return [
+      for (final (index, detail) in details.indexed) ...[
+        if (index > 0) const SizedBox(height: AppLayout.listItemGap),
+        detail,
+      ],
+    ];
+  }
+
   Widget _connectionStatus(ExchangeConnection c) {
     final error = widget.store.errors[c.id];
     return Column(
@@ -477,30 +490,27 @@ class CryptoPageState extends State<CryptoPage>
     }
     return balances
         .map(
-          (b) => Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: _card(
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _row(b.asset, _money(b.valueUsd)),
+          (b) => _card(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _row(b.asset, _money(b.valueUsd)),
+                _row(
+                  L10n.t('cryptoQuantity'),
+                  '${_decimal(b.quantity)} ${b.asset}',
+                ),
+                _row(L10n.t('cryptoPrice'), _money(b.priceUsd)),
+                if (b.available != null)
                   _row(
-                    L10n.t('cryptoQuantity'),
-                    '${_decimal(b.quantity)} ${b.asset}',
+                    L10n.t('cryptoAvailable'),
+                    '${_decimal(b.available)} ${b.asset}',
                   ),
-                  _row(L10n.t('cryptoPrice'), _money(b.priceUsd)),
-                  if (b.available != null)
-                    _row(
-                      L10n.t('cryptoAvailable'),
-                      '${_decimal(b.available)} ${b.asset}',
-                    ),
-                  if (b.frozen != null)
-                    _row(
-                      L10n.t('cryptoFrozen'),
-                      '${_decimal(b.frozen)} ${b.asset}',
-                    ),
-                ],
-              ),
+                if (b.frozen != null)
+                  _row(
+                    L10n.t('cryptoFrozen'),
+                    '${_decimal(b.frozen)} ${b.asset}',
+                  ),
+              ],
             ),
           ),
         )
@@ -530,52 +540,46 @@ class CryptoPageState extends State<CryptoPage>
       for (final wallet in snapshot.wallets.where(
         (w) => w.kind != CryptoWalletKind.spot,
       ))
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: _card(_row(_walletLabel(wallet), _money(wallet.equityUsd))),
-        ),
+        _card(_row(_walletLabel(wallet), _money(wallet.equityUsd))),
       if (positions.isEmpty) _emptyResults(L10n.t('cryptoNoPositions')),
       for (final p in positions)
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: _card(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+        _card(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _row(
+                p.symbol,
+                L10n.t(p.isLong ? 'cryptoLong' : 'cryptoShort'),
+                valueColor: p.isLong ? AppColors.rise : AppColors.fall,
+                sensitive: false,
+              ),
+              const SizedBox(height: 6),
+              _row(
+                L10n.t('cryptoQuantity'),
+                '${_decimal(p.quantity)} ${p.unit == 'contracts' ? L10n.t('cryptoUnitContracts') : p.unit}',
+              ),
+              _row(
+                L10n.t('cryptoMarkPrice'),
+                '${_decimal(p.markPrice)} ${_priceUnit(p)}',
+              ),
+              _row(
+                L10n.t('cryptoPnl'),
+                '${_decimal(p.unrealizedPnl)} ${p.settlement}',
+                valueColor: _pnlColor(p.unrealizedPnl),
+              ),
+              if (p.leverage != null)
                 _row(
-                  p.symbol,
-                  L10n.t(p.isLong ? 'cryptoLong' : 'cryptoShort'),
-                  valueColor: p.isLong ? AppColors.rise : AppColors.fall,
+                  L10n.t('cryptoLeverage'),
+                  '${p.leverage!.truncate().toString()}×',
                   sensitive: false,
                 ),
-                const SizedBox(height: 6),
+              if (p.liquidationPrice != null &&
+                  p.liquidationPrice! > Decimal.zero)
                 _row(
-                  L10n.t('cryptoQuantity'),
-                  '${_decimal(p.quantity)} ${p.unit == 'contracts' ? L10n.t('cryptoUnitContracts') : p.unit}',
+                  L10n.t('cryptoLiquidation'),
+                  '${_decimal(p.liquidationPrice)} ${_priceUnit(p)}',
                 ),
-                _row(
-                  L10n.t('cryptoMarkPrice'),
-                  '${_decimal(p.markPrice)} ${_priceUnit(p)}',
-                ),
-                _row(
-                  L10n.t('cryptoPnl'),
-                  '${_decimal(p.unrealizedPnl)} ${p.settlement}',
-                  valueColor: _pnlColor(p.unrealizedPnl),
-                ),
-                if (p.leverage != null)
-                  _row(
-                    L10n.t('cryptoLeverage'),
-                    '${p.leverage!.truncate().toString()}×',
-                    sensitive: false,
-                  ),
-                if (p.liquidationPrice != null &&
-                    p.liquidationPrice! > Decimal.zero)
-                  _row(
-                    L10n.t('cryptoLiquidation'),
-                    '${_decimal(p.liquidationPrice)} ${_priceUnit(p)}',
-                  ),
-              ],
-            ),
+            ],
           ),
         ),
     ];

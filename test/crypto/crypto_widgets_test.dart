@@ -162,11 +162,40 @@ void main() {
         await tester.pumpAndSettle();
       }
 
+      void expectAccountContentSpacing() {
+        final cards = find.byWidgetPredicate(
+          (widget) =>
+              widget is Container &&
+              widget.decoration is BoxDecoration &&
+              (widget.decoration! as BoxDecoration).borderRadius ==
+                  BorderRadius.circular(14),
+        );
+        final title = find
+            .ancestor(
+              of: find.byTooltip(L10n.t('cryptoRemove')),
+              matching: find.byType(Row),
+            )
+            .first;
+        expect(
+          tester.getTopLeft(cards.first).dy,
+          closeTo(tester.getBottomLeft(title).dy, .01),
+        );
+        if (cards.evaluate().length > 1) {
+          expect(
+            tester.getTopLeft(cards.at(1)).dy -
+                tester.getBottomLeft(cards.first).dy,
+            closeTo(AppLayout.listItemGap, .01),
+          );
+        }
+      }
+
       await showCurrency('USD');
+      expectAccountContentSpacing();
       expect(find.text(L10n.t('cryptoUnknown')), findsOneWidget);
       expect(find.text(r'$123456.12345678'), findsOneWidget);
       await tester.tap(find.text(L10n.t('cryptoSpot')));
       await tester.pumpAndSettle();
+      expectAccountContentSpacing();
       expect(find.text('0 TINY'), findsNWidgets(3));
       expect(find.text('1 UNKNOWN'), findsOneWidget);
       expect(find.text('0.12 UNKNOWN'), findsOneWidget);
@@ -182,6 +211,7 @@ void main() {
       expect(find.text(L10n.t('cryptoUnknown')), findsNWidgets(3));
       await tester.tap(find.text(L10n.t('cryptoContracts')));
       await tester.pumpAndSettle();
+      expectAccountContentSpacing();
       expect(find.text('¥835797.95580246'), findsOneWidget);
       expect(find.text('0.12345678 BTC'), findsOneWidget);
       expect(find.text('123456.12345678 USDT'), findsOneWidget);
