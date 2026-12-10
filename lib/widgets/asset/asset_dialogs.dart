@@ -885,14 +885,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(color: AppColors.overlayBorder),
             ),
-            constraints: appMenuConstraints(
-              btnCtx,
-              options.map(
-                (m) => AssetConfig.durationMonths.replaceAll('{m}', '$m'),
-              ),
-              style: TextStyles.subtitle.copyWith(fontWeight: FontWeight.w600),
-              extraWidth: 56,
-            ),
+            constraints: appFieldMenuConstraints(btnCtx, button.size.width),
             items: options.map((m) {
               final isSel = m == selected;
               return PopupMenuItem<int>(

@@ -29,12 +29,7 @@ Widget buildPercentSelector(
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(color: AppColors.overlayBorder),
             ),
-            constraints: appMenuConstraints(
-              context,
-              values.map((v) => '${v.toInt()}%'),
-              style: TextStyles.body13.copyWith(fontWeight: FontWeight.w600),
-              extraWidth: 56,
-            ),
+            constraints: appFieldMenuConstraints(context, button.size.width),
             items: values.map((v) {
               final isSel = v == selected;
               return PopupMenuItem<double>(

@@ -336,12 +336,7 @@ Widget _templateRegionMenu({
     initialValue: value,
     position: PopupMenuPosition.under,
     offset: const Offset(0, 4),
-    constraints: appMenuConstraints(
-      context,
-      ['global', 'US', 'HK', 'CN'].map(AssetConfig.regionLabel),
-      style: TextStyles.bodyRegular,
-      extraWidth: 50,
-    ),
+    constraints: appFieldMenuConstraints(context, constraints.maxWidth),
     color: AppColors.surfaceMenu,
     surfaceTintColor: Colors.transparent,
     shape: RoundedRectangleBorder(
