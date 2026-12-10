@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
   "appName": "iAssets",
+  'btnSaving': 'Kaydediliyor…',
+  'btnProcessing': 'İşleniyor…',
   'btnSave': 'Kaydet',
   "btnClose": "tamam",
   "btnCancel": "İptal",

@@ -1,3 +1,4 @@
+import '../common/app_tap_surface.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import '../../services/settings_service.dart';
@@ -873,11 +874,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       index: index,
       child: Padding(
         padding: EdgeInsetsDirectional.fromSTEB(20, index == 0 ? 0 : 12, 20, 6),
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
+        child: AppTapSurface(
+          scaleOnPress: false,
           onTap: () => _toggleSection(categoryId),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 28),
+            constraints: const BoxConstraints(minHeight: 44),
             child: Row(
               children: [
                 Icon(
@@ -1111,13 +1112,13 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 if (canRollover)
                   PopupMenuItem<Object>(
                     value: _AssetCardAction.rollover,
-                    height: 36,
+                    height: 48,
                     child: Text(AssetConfig.depositRollover),
                   ),
                 if (canChangeCategory)
                   PopupMenuItem<Object>(
                     value: _AssetCardAction.changeCategory,
-                    height: 36,
+                    height: 48,
                     child: Text(AssetConfig.categoryMove),
                   ),
               ],

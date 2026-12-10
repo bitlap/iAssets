@@ -169,6 +169,7 @@ class _CategorySheetState extends State<_CategorySheet> {
             constraints: const BoxConstraints(minHeight: 48),
             child: confirmButton(
               onTap: _createCustom,
+              autoLoading: false,
               text: AssetConfig.categoryCustom,
               bgColor: AppColors.primaryButton,
             ),
@@ -226,13 +227,13 @@ class _CategorySheetState extends State<_CategorySheet> {
         itemBuilder: (_) => [
           PopupMenuItem(
             value: 'rename',
-            height: 36,
+            height: 48,
             child: Text(AssetConfig.categoryRename),
           ),
           if (!category.isBuiltIn)
             PopupMenuItem(
               value: 'delete',
-              height: 36,
+              height: 48,
               child: Text(AssetConfig.categoryDelete),
             ),
         ],

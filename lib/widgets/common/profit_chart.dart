@@ -160,10 +160,9 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             child: TextButton(
               onPressed: _toggleExpanded,
               style: TextButton.styleFrom(
-                minimumSize: const Size.fromHeight(28),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                minimumSize: const Size(44, 44),
+                tapTargetSize: MaterialTapTargetSize.padded,
                 padding: EdgeInsets.zero,
-                overlayColor: Colors.transparent,
                 splashFactory: NoSplash.splashFactory,
                 enableFeedback: false,
                 shape: RoundedRectangleBorder(

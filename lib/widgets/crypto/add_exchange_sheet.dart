@@ -1,3 +1,4 @@
+import '../common/action_sheet.dart';
 import '../common/app_choice_chip.dart';
 import 'package:flutter/material.dart';
 import '../common/app_colors.dart';
@@ -13,6 +14,7 @@ import 'crypto_style.dart';
 Future<void> showAddExchangeSheet(BuildContext context, CryptoStore store) =>
     showModalBottomSheet<void>(
       context: context,
+      sheetAnimationStyle: appSheetAnimationStyle(context),
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
@@ -309,7 +311,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                           ),
                         ),
                     ],
-                    if (_busy)
+                    if (_busy && !_saving)
                       Padding(
                         padding: const EdgeInsets.all(12),
                         child: Center(
@@ -338,6 +340,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                   );
                   final save = confirmButton(
                     key: const ValueKey('crypto-save'),
+                    loading: _saving,
                     onTap: _busy || _tested == null ? null : _save,
                     text: L10n.t('btnSave'),
                     bgColor: AppColors.primaryButton,

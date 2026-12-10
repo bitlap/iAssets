@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
   "appName": "iAssets",
+  'btnSaving': 'সংরক্ষণ করা হচ্ছে…',
+  'btnProcessing': 'প্রক্রিয়া চলছে…',
   'btnSave': 'সংরক্ষণ করুন',
   "btnClose": "ঠিক আছে",
   "btnCancel": "বাতিল করুন",

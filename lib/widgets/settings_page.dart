@@ -1,3 +1,4 @@
+import 'common/app_tap_surface.dart';
 import 'common/app_choice_chip.dart';
 import 'common/app_option_tile.dart';
 import 'package:flutter/material.dart';
@@ -624,15 +625,13 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  GestureDetector(
-                    onTap: _showFeeHelp,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 2),
-                      child: Icon(
-                        Icons.help_outline,
-                        size: 16,
-                        color: Colors.teal,
-                      ),
+                  IconButton(
+                    tooltip: SettingsConfig.sectionFee,
+                    onPressed: _showFeeHelp,
+                    icon: const Icon(
+                      Icons.help_outline,
+                      size: 16,
+                      color: Colors.teal,
                     ),
                   ),
                 ],
@@ -946,9 +945,10 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 if (onHelp != null) ...[
                   const SizedBox(width: 4),
-                  GestureDetector(
-                    onTap: onHelp,
-                    child: Icon(Icons.help_outline, size: 16, color: iconColor),
+                  IconButton(
+                    tooltip: label,
+                    onPressed: onHelp,
+                    icon: Icon(Icons.help_outline, size: 16, color: iconColor),
                   ),
                 ],
               ],
@@ -1233,35 +1233,38 @@ class _SettingsPageState extends State<SettingsPage> {
     String value, {
     VoidCallback? onTap,
   }) {
-    return GestureDetector(
+    return AppTapSurface(
       onTap: onTap,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 18, color: AppColors.grey500),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: TextStyles.body13.copyWith(color: AppColors.grey400),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  value,
-                  textDirection: TextDirection.ltr,
-                  style: TextStyles.body13.copyWith(
-                    color: onTap != null
-                        ? AppColors.accent
-                        : AppColors.textPrimary,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 18, color: AppColors.grey500),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: TextStyles.body13.copyWith(color: AppColors.grey400),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  Text(
+                    value,
+                    textDirection: TextDirection.ltr,
+                    style: TextStyles.body13.copyWith(
+                      color: onTap != null
+                          ? AppColors.accent
+                          : AppColors.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../common/app_tap_surface.dart';
+import '../common/app_button_style.dart';
 import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
@@ -33,7 +35,7 @@ class StockCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
+      duration: AppButtonStyle.duration(context, 200),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
@@ -93,7 +95,7 @@ class StockCard extends StatelessWidget {
                               ),
                               AnimatedRotation(
                                 turns: isExpanded ? 0.5 : 0,
-                                duration: const Duration(milliseconds: 200),
+                                duration: AppButtonStyle.duration(context, 200),
                                 child: Icon(
                                   Icons.keyboard_arrow_down,
                                   size: 20,
@@ -265,7 +267,7 @@ class StockCard extends StatelessWidget {
   }
 
   Widget _buildRecordButton() {
-    return GestureDetector(
+    return AppTapSurface(
       onTap: onRecordTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 44),
@@ -296,21 +298,19 @@ class StockCard extends StatelessWidget {
   }
 
   Widget _buildMoreButton() {
-    return GestureDetector(
+    return AppTapSurface(
       onTap: onMoreTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: AppColors.warning.withValues(
-            alpha: AppColors.isDark ? .17 : .09,
-          ),
+          color: AppColors.surfaceElevated,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.more_horiz, size: 14, color: AppColors.warning),
+            Icon(Icons.more_horiz, size: 14, color: AppColors.textSecondary),
             const SizedBox(width: 4),
             Flexible(
               child: Text(
@@ -318,6 +318,7 @@ class StockCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyles.whiteBold12.copyWith(
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w500,
                 ),
               ),

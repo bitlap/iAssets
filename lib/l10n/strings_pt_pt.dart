@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtPt = {
   "appName": "iAssets",
+  'btnSaving': 'A guardar…',
+  'btnProcessing': 'A processar…',
   'btnSave': 'Guardar',
   "btnClose": "OK",
   "btnCancel": "Cancelar",

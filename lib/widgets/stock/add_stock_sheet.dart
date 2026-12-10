@@ -68,6 +68,7 @@ Future<CustomStockDraft?> showCustomStockSheet(
 }) {
   return showModalBottomSheet<CustomStockDraft>(
     context: context,
+    sheetAnimationStyle: appSheetAnimationStyle(context),
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,

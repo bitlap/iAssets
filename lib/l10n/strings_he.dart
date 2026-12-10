@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
   "appName": "iAssets",
+  'btnSaving': 'שומר…',
+  'btnProcessing': 'מעבד…',
   'btnSave': 'שמור',
   "btnClose": "בסדר",
   "btnCancel": "בטל",

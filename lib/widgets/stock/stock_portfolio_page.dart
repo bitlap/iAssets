@@ -573,6 +573,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
     showModalBottomSheet(
       context: context,
+      sheetAnimationStyle: appSheetAnimationStyle(context),
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
@@ -607,6 +608,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final records = _operationRecords[stock.symbol] ?? [];
     showModalBottomSheet(
       context: context,
+      sheetAnimationStyle: appSheetAnimationStyle(context),
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
@@ -727,6 +729,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final existingSymbols = stocks.map((s) => s.symbol).toSet();
     showModalBottomSheet(
       context: context,
+      sheetAnimationStyle: appSheetAnimationStyle(context),
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,

@@ -65,9 +65,12 @@ class AssetHeader extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 4),
-                    GestureDetector(
-                      onTap: () => _showRatioHelpDialog(context),
-                      child: Icon(
+                    IconButton(
+                      tooltip: StockConfig.assetTotalAssets,
+                      padding: EdgeInsets.zero,
+                      alignment: AlignmentDirectional.centerStart,
+                      onPressed: () => _showRatioHelpDialog(context),
+                      icon: Icon(
                         Icons.help_outline,
                         size: 13,
                         color: AppColors.warning,

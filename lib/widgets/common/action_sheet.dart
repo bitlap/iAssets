@@ -1,4 +1,5 @@
 import 'app_option_tile.dart';
+import 'app_button_style.dart';
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
@@ -12,11 +13,20 @@ Future<T?> showAppBottomSheet<T>({
 }) => showModalBottomSheet<T>(
   context: context,
   useRootNavigator: true,
+  sheetAnimationStyle: appSheetAnimationStyle(context),
   isScrollControlled: true,
   useSafeArea: true,
   backgroundColor: Colors.transparent,
   builder: builder,
 );
+
+AnimationStyle appSheetAnimationStyle(BuildContext context) =>
+    MediaQuery.disableAnimationsOf(context)
+    ? AnimationStyle.noAnimation
+    : const AnimationStyle(
+        duration: Duration(milliseconds: 260),
+        reverseDuration: Duration(milliseconds: 220),
+      );
 
 /// 操作菜单随内容展开，较小窗口下正文滚动，标题和底部操作保留。
 class AppActionSheet extends StatelessWidget {
@@ -35,7 +45,7 @@ class AppActionSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedPadding(
-    duration: const Duration(milliseconds: 180),
+    duration: AppButtonStyle.duration(context, 240),
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
     child: ConstrainedBox(
       constraints: appSheetConstraints(

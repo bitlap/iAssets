@@ -172,7 +172,7 @@ void main() {
               .first,
         );
         final label = tester.widget<Text>(
-          find.descendant(of: button, matching: find.byType(Text)),
+          find.descendant(of: button, matching: find.text(L10n.t('btnSave'))),
         );
         expect(label.data, L10n.t('btnSave'));
         final background = surface.style!.backgroundColor!.resolve({})!;

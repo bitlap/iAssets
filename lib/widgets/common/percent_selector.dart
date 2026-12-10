@@ -1,3 +1,4 @@
+import 'app_tap_surface.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
@@ -11,7 +12,7 @@ Widget buildPercentSelector(
   final values = List.generate(21, (i) => i * 5.0);
   return Builder(
     builder: (btnCtx) {
-      return GestureDetector(
+      return AppTapSurface(
         onTap: () async {
           final RenderBox button = btnCtx.findRenderObject() as RenderBox;
           final overlay =

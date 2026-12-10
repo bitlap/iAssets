@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
   "appName": "iAssets",
+  'btnSaving': 'Se salvează…',
+  'btnProcessing': 'Se procesează…',
   'btnSave': 'Salvați',
   "btnClose": "OK",
   "btnCancel": "Anulează",

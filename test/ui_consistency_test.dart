@@ -64,12 +64,19 @@ void main() {
     await tester.enterText(find.byType(TextField).last, '123.45');
     await tester.tap(find.text(L10n.t('btnSave')));
     await tester.pump();
-    await tester.tap(find.text(L10n.t('btnSave')));
+    await tester.tap(
+      find.ancestor(
+        of: find.text(L10n.t('btnSave')),
+        matching: find.byType(FilledButton),
+      ),
+    );
     expect(calls, 1);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
     await tester.drag(find.byType(BottomSheet), const Offset(0, 500));
-    await tester.pumpAndSettle();
+    // 保存进度会持续旋转，只推进布局与路由动画，不等待进度自行结束。
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(BottomSheet), findsOneWidget);
     pending.complete(false);
     await tester.pumpAndSettle();

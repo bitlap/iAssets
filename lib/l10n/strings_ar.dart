@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
   "appName": "iAssets",
+  'btnSaving': 'جارٍ الحفظ…',
+  'btnProcessing': 'جارٍ المعالجة…',
   'btnSave': 'حفظ',
   "btnClose": "حسنًا",
   "btnCancel": "إلغاء",

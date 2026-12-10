@@ -1,3 +1,4 @@
+import '../common/app_tap_surface.dart';
 import '../common/app_menu_layout.dart';
 import '../common/change_preview.dart';
 import '../common/app_option_tile.dart';
@@ -833,7 +834,7 @@ Widget _currencySelector(
 ) => CompactCurrencySelector(currency: selected, onChanged: onChanged);
 
 Widget _dateButton(DateTime date, VoidCallback onTap) {
-  return GestureDetector(
+  return AppTapSurface(
     onTap: onTap,
     child: Container(
       constraints: const BoxConstraints(minHeight: 48),
@@ -867,7 +868,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
   const options = [1, 3, 6, 12, 24, 36, 60];
   return Builder(
     builder: (btnCtx) {
-      return GestureDetector(
+      return AppTapSurface(
         onTap: () async {
           final RenderBox button = btnCtx.findRenderObject() as RenderBox;
           final overlay =

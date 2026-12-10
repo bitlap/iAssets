@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
   "appName": "iAssets",
+  'btnSaving': 'सहेजा जा रहा है…',
+  'btnProcessing': 'प्रक्रिया जारी है…',
   'btnSave': 'सहेजें',
   "btnClose": "ठीक है",
   "btnCancel": "रद्द करें",
