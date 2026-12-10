@@ -12,6 +12,7 @@ class AppSheetForm extends StatefulWidget {
   final FutureOr<void> Function() onConfirm;
   final String confirmText;
   final String? errorText;
+  final bool confirmEnabled;
   final bool closeButtonOnRight;
   const AppSheetForm({
     super.key,
@@ -20,6 +21,7 @@ class AppSheetForm extends StatefulWidget {
     required this.onConfirm,
     required this.confirmText,
     this.errorText,
+    this.confirmEnabled = true,
     this.closeButtonOnRight = true,
   });
 
@@ -31,7 +33,7 @@ class _AppSheetFormState extends State<AppSheetForm> {
   bool _saving = false;
 
   Future<void> _submit() async {
-    if (_saving) return;
+    if (_saving || !widget.confirmEnabled) return;
     setState(() => _saving = true);
     FocusScope.of(context).unfocus();
     try {
@@ -85,7 +87,7 @@ class _AppSheetFormState extends State<AppSheetForm> {
                       const SizedBox(height: AppFormSpacing.label),
                     ],
                     confirmButton(
-                      onTap: _saving ? null : _submit,
+                      onTap: _saving || !widget.confirmEnabled ? null : _submit,
                       loading: _saving,
                       autoLoading: false,
                       text: widget.confirmText,

@@ -294,7 +294,7 @@ const Map<String, String> stringsCs = {
   "recordsDeleteOpConfirm": "Smazat tento záznam operace?",
   "recordsDeleteDivConfirm": "Smazat tento záznam o dividendě?",
   "recordsDeleteHint":
-      "Přejetím doleva smažete. Smazané záznamy nelze obnovit a údaje o poloze budou přepočítány",
+      "Záznamy obchodů a úprav pozice jsou pouze pro čtení a nelze je upravit ani smazat. Chybu opravte novou úpravou pozice.",
   "recordsDivDeleteHint":
       "Přejetím doleva smažete. Smazané záznamy nelze obnovit a data majetku budou přepočítána",
   "recordsFormulaLabel": "Vzorec",

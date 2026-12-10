@@ -298,7 +298,7 @@ const Map<String, String> stringsNl = {
   "recordsDeleteOpConfirm": "Dit bewerkingsrecord verwijderen?",
   "recordsDeleteDivConfirm": "Dit dividendrecord verwijderen?",
   "recordsDeleteHint":
-      "Veeg naar links om te verwijderen. Verwijderde records kunnen niet worden hersteld en positiegegevens worden opnieuw berekend",
+      "Transacties en positiecorrecties zijn alleen-lezen en kunnen niet worden bewerkt of verwijderd. Corrigeer fouten met een nieuwe positiecorrectie.",
   "recordsDivDeleteHint":
       "Veeg naar links om te verwijderen. Verwijderde records kunnen niet worden hersteld en de activagegevens worden opnieuw berekend",
   "recordsFormulaLabel": "Formule",

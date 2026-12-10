@@ -300,7 +300,7 @@ const Map<String, String> stringsPtPt = {
   "recordsDeleteOpConfirm": "Apagar este registo de operação?",
   "recordsDeleteDivConfirm": "Apagar este registo de dividendos?",
   "recordsDeleteHint":
-      "Deslize para a esquerda para eliminar. Os registos eliminados não podem ser recuperados e os dados de posição serão recalculados",
+      "Os registos de operações e ajustes de posição são apenas de leitura e não podem ser editados nem eliminados. Corrija erros com um novo ajuste de posição.",
   "recordsDivDeleteHint":
       "Deslize para a esquerda para eliminar. Os registos eliminados não podem ser recuperados e os dados dos ativos serão recalculados",
   "recordsFormulaLabel": "Fórmula",

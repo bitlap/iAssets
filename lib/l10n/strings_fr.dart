@@ -301,7 +301,7 @@ const Map<String, String> stringsFr = {
   "recordsDeleteOpConfirm": "Supprimer cet enregistrement d'opération ?",
   "recordsDeleteDivConfirm": "Supprimer cet enregistrement de dividendes ?",
   "recordsDeleteHint":
-      "Balayez vers la gauche pour supprimer. Les enregistrements supprimés ne peuvent pas être récupérés et les données de position seront recalculées",
+      "Les opérations et ajustements de position sont en lecture seule et ne peuvent être ni modifiés ni supprimés. Corrigez les erreurs avec un nouvel ajustement de position.",
   "recordsDivDeleteHint":
       "Balayez vers la gauche pour supprimer. Les enregistrements supprimés ne peuvent pas être récupérés et les données des actifs seront recalculées",
   "recordsFormulaLabel": "Formule",

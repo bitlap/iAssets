@@ -297,7 +297,7 @@ const Map<String, String> stringsFi = {
   "recordsDeleteOpConfirm": "Poistetaanko tämä toimintatietue?",
   "recordsDeleteDivConfirm": "Poistetaanko tämä osinkotietue?",
   "recordsDeleteHint":
-      "Pyyhkäise vasemmalle poistaaksesi. Poistettuja tietueita ei voi palauttaa ja sijaintitiedot lasketaan uudelleen",
+      "Kauppa- ja position korjaustietueita voi vain tarkastella, ei muokata tai poistaa. Korjaa virheet uudella position korjauksella.",
   "recordsDivDeleteHint":
       "Pyyhkäise vasemmalle poistaaksesi. Poistettuja tietueita ei voi palauttaa, ja omaisuustiedot lasketaan uudelleen",
   "recordsFormulaLabel": "kaava",

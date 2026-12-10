@@ -303,7 +303,7 @@ const Map<String, String> stringsFil = {
   "recordsDeleteOpConfirm": "Tanggalin ang talaan ng operasyong ito?",
   "recordsDeleteDivConfirm": "Tanggalin ang talaan ng dibidendo na ito?",
   "recordsDeleteHint":
-      "Mag-swipe pakaliwa para tanggalin. Hindi na mababawi ang mga natanggal na tala at muling kakalkulahin ang data ng posisyon",
+      "Para sa pagtingin lang ang mga tala ng kalakalan at pagsasaayos ng posisyon; hindi maaaring i-edit o burahin. Gumawa ng bagong pagsasaayos upang itama ang posisyon.",
   "recordsDivDeleteHint":
       "Mag-swipe pakaliwa para tanggalin. Hindi na mababawi ang mga natanggal na tala at muling kakalkulahin ang data ng asset",
   "recordsFormulaLabel": "Formula",

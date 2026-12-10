@@ -506,44 +506,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         stock: stock,
         operationRecords: records,
         dividendRecords: divRecords,
-        onDeleteOperationRecord: (symbol, index) {
-          if (!_canUseStock(stock)) return;
-          setState(() {
-            final list = _operationRecords[symbol];
-            if (list != null && index < list.length) {
-              list.removeAt(index);
-            }
-            if (list == null || list.isEmpty) {
-              _removeStockData(symbol);
-            } else {
-              final i = stocks.indexWhere((s) => s.symbol == symbol);
-              if (i != -1) {
-                stocks[i] = StockDataManager.recalculateStock(
-                  stocks[i],
-                  _operationRecords[symbol],
-                );
-              }
-            }
-          });
-          _markDirty();
-        },
-        onEditOperationRecord: (symbol, index, updated) {
-          if (!_canUseStock(stock)) return;
-          setState(() {
-            final list = _operationRecords[symbol];
-            if (list != null && index < list.length) {
-              list[index] = updated;
-            }
-            final i = stocks.indexWhere((s) => s.symbol == symbol);
-            if (i != -1) {
-              stocks[i] = StockDataManager.recalculateStock(
-                stocks[i],
-                _operationRecords[symbol],
-              );
-            }
-          });
-          _markDirty();
-        },
         onDeleteDividendRecord: (symbol, index) {
           if (!_canUseStock(stock)) return;
           setState(() {

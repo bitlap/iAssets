@@ -133,6 +133,7 @@ void main() {
             // 搜索输入框仍保留在确认弹窗后方。
             await tester.enterText(inputs.at(1), '10');
             await tester.enterText(inputs.at(2), '2');
+            await tester.pump();
             await tester.tap(find.byKey(const ValueKey('trade-submit')));
             await tester.pumpAndSettle();
             expect(added, isNotNull);

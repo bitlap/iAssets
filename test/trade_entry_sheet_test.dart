@@ -370,6 +370,7 @@ void main() {
           find.descendant(of: field, matching: find.text('20.00%')),
           findsOneWidget,
         );
+        await tester.pump();
         await tester.tap(find.byKey(const ValueKey('trade-submit')));
         await tester.pumpAndSettle();
         expect(saved, isNotNull);
@@ -395,13 +396,16 @@ void main() {
     );
     await tester.enterText(find.byType(TextField).at(0), '.25');
     await tester.enterText(find.byType(TextField).at(1), '0');
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pump();
     expect(saved, isNull);
-    expect(find.byKey(const ValueKey('trade-error')), findsOneWidget);
+    expect(find.byKey(const ValueKey('trade-error')), findsNothing);
+    // 无效输入时按钮直接禁用，不触发提交或错误提示。
     await tester.enterText(find.byType(TextField).at(1), '80');
     await tester.pump();
     expect(find.text('\$18.00'), findsOneWidget);
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('trade-submit')));
     expect(saved!.shares, 80);
     expect(saved!.afterTaxAmount, 18);
@@ -421,6 +425,7 @@ void main() {
         ),
       );
       await tester.enterText(find.byType(TextField).at(1), '101');
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('trade-submit')));
       await tester.pump();
       expect(saved, isFalse);
@@ -431,6 +436,7 @@ void main() {
         tester.widget<TextField>(find.byType(TextField).at(1)).controller!.text,
         '100.0',
       );
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('trade-submit')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Cancel').last);

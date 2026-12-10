@@ -304,7 +304,7 @@ const Map<String, String> stringsDe = {
   "recordsDeleteOpConfirm": "Diesen Vorgangsdatensatz löschen?",
   "recordsDeleteDivConfirm": "Diesen Dividendendatensatz löschen?",
   "recordsDeleteHint":
-      "Zum Löschen nach links wischen. Gelöschte Datensätze können nicht wiederhergestellt werden und die Positionsdaten werden neu berechnet",
+      "Handels- und Positionskorrekturen können nur angezeigt, nicht bearbeitet oder gelöscht werden. Korrigieren Sie Fehler mit einer neuen Positionskorrektur.",
   "recordsDivDeleteHint":
       "Zum Löschen nach links wischen. Gelöschte Datensätze können nicht wiederhergestellt werden und die Asset-Daten werden neu berechnet",
   "recordsFormulaLabel": "Formel",

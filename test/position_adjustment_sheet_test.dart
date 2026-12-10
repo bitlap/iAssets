@@ -67,7 +67,7 @@ void main() {
     onSave: save ?? (_, _) async {},
   );
 
-  testWidgets('校正记录用独立快照查看，记录与股息卡片等高，删除提示重算', (tester) async {
+  testWidgets('校正记录快照只读不可删除，记录与股息卡片等高', (tester) async {
     final correction = OperationRecord(
       date: DateTime.now(),
       type: 'positionAdjustment',
@@ -83,14 +83,12 @@ void main() {
         referencePrice: 225,
       ),
     );
-    int? deleted;
     await tester.pumpWidget(
       host(
         RecordsDialog(
           stock: stock(custom: true, shares: 12),
           operationRecords: [correction, trade()],
           dividendRecords: [dividend()],
-          onDeleteOperationRecord: (_, index) => deleted = index,
         ),
       ),
     );
@@ -113,18 +111,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.drag(opCards.first, const Offset(-600, 0));
     await tester.pumpAndSettle();
+    // 水平手势仍可切换记录标签，切回后确认原记录没有删除。
+    await tester.tap(find.text(StockConfig.recordsOpTab).first);
+    await tester.pumpAndSettle();
     expect(
-      find.text(L10n.t('positionAdjustmentDeleteConfirm')),
-      findsOneWidget,
+      tester.widget<Dismissible>(opCards.first).direction,
+      DismissDirection.none,
     );
-    await tester.tap(find.text(AppConfig.btnCancel));
-    await tester.pumpAndSettle();
-    expect(deleted, isNull);
-    await tester.drag(opCards.first, const Offset(-600, 0));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(AppConfig.btnDelete));
-    await tester.pumpAndSettle();
-    expect(deleted, 0);
+    expect(opCards, findsNWidgets(2));
+    expect(find.text(AppConfig.btnDelete), findsNothing);
     final remainingHeight = tester.getSize(opCards.first).height;
     await tester.tap(find.text(StockConfig.recordsDivTab).first);
     await tester.pumpAndSettle();
@@ -132,7 +127,7 @@ void main() {
       of: find.byType(DividendRecordsTab),
       matching: find.byType(Dismissible),
     );
-    // 删除校正后同样使用统一的记录卡片高度规则。
+    // 只读交易与可编辑派息仍使用相同的记录卡片高度规则。
     expect(tester.getSize(divCards.first).height, remainingHeight);
   });
 

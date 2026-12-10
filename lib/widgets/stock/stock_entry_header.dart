@@ -32,6 +32,7 @@ class StockEntryHeader extends StatelessWidget {
       ),
       const SizedBox(width: 10),
       Expanded(
+        flex: 2,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -54,8 +55,9 @@ class StockEntryHeader extends StatelessWidget {
         ),
       ),
       const SizedBox(width: 8),
-      Flexible(
+      Expanded(
         child: Column(
+          key: const ValueKey('entry-current-position'),
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(

@@ -295,7 +295,7 @@ const Map<String, String> stringsSv = {
   "recordsDeleteOpConfirm": "Ta bort denna operationspost?",
   "recordsDeleteDivConfirm": "Ta bort denna utdelningspost?",
   "recordsDeleteHint":
-      "Svep åt vänster för att radera. Raderade poster kan inte återställas och positionsdata kommer att beräknas om",
+      "Handels- och positionsjusteringar kan bara visas, inte redigeras eller raderas. Rätta fel med en ny positionsjustering.",
   "recordsDivDeleteHint":
       "Svep åt vänster för att radera. Raderade poster kan inte återställas och tillgångsdata kommer att beräknas om",
   "recordsFormulaLabel": "Formel",

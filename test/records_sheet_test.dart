@@ -1,9 +1,9 @@
+import 'package:assets/widgets/common/sensitive_text.dart';
 import 'package:assets/widgets/stock/stock_entry_header.dart';
 import 'package:assets/widgets/stock/stock_logo.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/widgets/records/records_op_tab.dart';
 import 'package:assets/widgets/records/records_div_tab.dart';
-import 'package:assets/widgets/common/sensitive_text.dart';
 import 'dart:io';
 
 import 'package:assets/config/app_config.dart';
@@ -247,8 +247,13 @@ void main() {
     });
   }
 
-  for (final action in [TradeAction.open, TradeAction.close]) {
-    testWidgets('编辑 ${action.name} 实时显示前后对照，按内容展开并保留原记录字段', (tester) async {
+  for (final action in [
+    TradeAction.open,
+    TradeAction.add,
+    TradeAction.reduce,
+    TradeAction.close,
+  ]) {
+    testWidgets('${action.name} 仅可查看，禁止编辑和左滑删除，详情高度自适应', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.physicalSize = const Size(390, 1100);
       tester.view.devicePixelRatio = 1;
@@ -259,18 +264,16 @@ void main() {
       });
       final original = trade(fee: 1.23).copyWith(
         action: action,
-        type: action == TradeAction.close
+        type: action == TradeAction.close || action == TradeAction.reduce
             ? StockConfig.opSellType
             : StockConfig.opBuyType,
       );
-      OperationRecord? saved;
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: OperationRecordsTab(
               stock: stock(),
               operationRecords: [original],
-              onEditRecord: (_, _, value) => saved = value,
             ),
           ),
         ),
@@ -286,6 +289,21 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(L10n.t('entryCurrentShares')), findsOneWidget);
+      final priceRow = find
+          .ancestor(
+            of: find.text(StockConfig.recordsEditPrice),
+            matching: find.byType(Row),
+          )
+          .first;
+      final priceValue = find.descendant(
+        of: priceRow,
+        matching: find.byType(SensitiveText),
+      );
+      expect(
+        tester.getRect(priceValue).right,
+        closeTo(tester.getRect(priceRow).right, .01),
+      );
+
       final height = tester.getSize(find.byType(BottomSheet)).height;
       expect(height, lessThan(800));
       tester.view.physicalSize = const Size(390, 1500);
@@ -294,29 +312,17 @@ void main() {
         tester.getSize(find.byType(BottomSheet)).height,
         closeTo(height, .01),
       );
-      String preview(String key) =>
-          tester.widget<SensitiveText>(find.byKey(ValueKey(key))).value;
-      expect(find.byKey(const ValueKey('record-before-gross')), findsNothing);
-      await tester.enterText(find.byType(TextField).first, '12.5');
-      await tester.enterText(find.byType(TextField).last, '12');
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text(AppConfig.btnSave), findsNothing);
+      expect(find.text(AppConfig.btnDelete), findsNothing);
+      await tester.tap(find.byIcon(Icons.close).last);
       await tester.pumpAndSettle();
-      expect(preview('record-after-gross'), r'$150.0000');
-      expect(preview('record-before-gross'), r'$100.0000');
-      await tester.enterText(find.byType(TextField).last, '');
+      final card = find.byType(Dismissible).first;
+      expect(tester.widget<Dismissible>(card).direction, DismissDirection.none);
+      await tester.drag(card, const Offset(-600, 0));
       await tester.pumpAndSettle();
-      expect(preview('record-after-gross'), '—');
-      await tester.tap(find.text(AppConfig.btnSave));
-      await tester.pumpAndSettle();
-      expect(saved, isNull);
-      await tester.enterText(find.byType(TextField).last, '12');
-      await tester.tap(find.text(AppConfig.btnSave));
-      await tester.pumpAndSettle();
-      expect(saved!.amount, 12.5);
-      expect(saved!.shares, 12);
-      expect(saved!.fee, original.fee);
-      expect(saved!.date, original.date);
-      expect(saved!.type, original.type);
-      expect(saved!.action, original.action);
+      expect(find.byType(Dismissible), findsOneWidget);
+      expect(find.text(AppConfig.btnDelete), findsNothing);
       expect(original.amount, 10);
       expect(original.shares, 10);
       expect(tester.takeException(), isNull);

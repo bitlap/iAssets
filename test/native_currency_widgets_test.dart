@@ -116,6 +116,7 @@ void main() {
               await tester.enterText(fields.at(1), '10');
             }
             await tester.enterText(fields.at(2), '2');
+            await tester.pump();
             await tester.tap(find.byKey(const ValueKey('trade-submit')));
             await tester.pumpAndSettle();
             expect(addedRecord!.amount, row.$3 > 0 ? row.$3 : 10);
@@ -283,6 +284,7 @@ void main() {
             expect(CircuitBreaker.eastMoney.isInCooldown, isTrue);
             expect(CircuitBreaker.stockSearch.isInCooldown, isTrue);
             await tester.enterText(fields.at(1), '1');
+            await tester.pump();
             await tester.tap(find.byKey(const ValueKey('trade-submit')));
             await tester.pumpAndSettle();
             expect(savedRecord!.amount, double.parse(expected));

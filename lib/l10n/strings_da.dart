@@ -295,7 +295,7 @@ const Map<String, String> stringsDa = {
   "recordsDeleteOpConfirm": "Vil du slette denne operationspost?",
   "recordsDeleteDivConfirm": "Vil du slette denne udbyttepost?",
   "recordsDeleteHint":
-      "Stryg til venstre for at slette. Slettede poster kan ikke gendannes, og positionsdata vil blive genberegnet",
+      "Handels- og positionsjusteringer kan kun vises og kan ikke redigeres eller slettes. Ret fejl med en ny positionsjustering.",
   "recordsDivDeleteHint":
       "Stryg til venstre for at slette. Slettede poster kan ikke gendannes, og aktivdata vil blive genberegnet",
   "recordsFormulaLabel": "Formel",

@@ -301,7 +301,7 @@ const Map<String, String> stringsZh = {
   'recordsOpTotalCost': '总成本',
   'recordsDeleteOpConfirm': '确定删除此条操作记录？',
   'recordsDeleteDivConfirm': '确定删除此条派息记录？',
-  'recordsDeleteHint': '左滑可删除，删除后不可恢复，持仓数据将自动重算，请谨慎操作',
+  "recordsDeleteHint": "开仓、平仓和校正记录仅供查看，不可编辑或删除。持仓有误时请再次校正。",
   'recordsDivDeleteHint': '左滑可删除，删除后不可恢复，资产数据将自动重算，请谨慎操作',
   'recordsFormulaLabel': '计算公式',
   'recordsOpLabel': '市值',

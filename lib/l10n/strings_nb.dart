@@ -295,7 +295,7 @@ const Map<String, String> stringsNb = {
   "recordsDeleteOpConfirm": "Vil du slette denne operasjonsposten?",
   "recordsDeleteDivConfirm": "Vil du slette denne utbytteposten?",
   "recordsDeleteHint":
-      "Sveip til venstre for å slette. Slettede poster kan ikke gjenopprettes og posisjonsdata vil bli beregnet på nytt",
+      "Handels- og posisjonsjusteringer kan bare vises, ikke redigeres eller slettes. Rett feil med en ny posisjonsjustering.",
   "recordsDivDeleteHint":
       "Sveip til venstre for å slette. Slettede poster kan ikke gjenopprettes og aktivadata vil bli beregnet på nytt",
   "recordsFormulaLabel": "Formel",

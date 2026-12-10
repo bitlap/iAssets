@@ -297,7 +297,7 @@ const Map<String, String> stringsPl = {
   "recordsDeleteOpConfirm": "Usunąć ten rekord operacji?",
   "recordsDeleteDivConfirm": "Usunąć ten rekord dywidendy?",
   "recordsDeleteHint":
-      "Przesuń w lewo, aby usunąć. Usuniętych rekordów nie można odzyskać, a dane dotyczące pozycji zostaną przeliczone",
+      "Zapisy transakcji i korekt pozycji są tylko do odczytu i nie można ich edytować ani usuwać. Błędy popraw przez nową korektę pozycji.",
   "recordsDivDeleteHint":
       "Przesuń w lewo, aby usunąć. Usuniętych rekordów nie można odzyskać, a dane zasobów zostaną przeliczone",
   "recordsFormulaLabel": "Formuła",

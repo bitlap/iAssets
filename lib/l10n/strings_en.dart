@@ -312,8 +312,8 @@ const Map<String, String> stringsEn = {
   'recordsOpTotalCost': 'Total Cost',
   'recordsDeleteOpConfirm': 'Delete this operation record?',
   'recordsDeleteDivConfirm': 'Delete this dividend record?',
-  'recordsDeleteHint':
-      'Swipe left to delete. Deleted records cannot be recovered and position data will be recalculated',
+  "recordsDeleteHint":
+      "Trade and position adjustment records are read-only and cannot be edited or deleted. Adjust the position again to correct it.",
   'recordsDivDeleteHint':
       'Swipe left to delete. Deleted records cannot be recovered and asset data will be recalculated',
   'recordsFormulaLabel': 'Formula',

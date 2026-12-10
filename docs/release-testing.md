@@ -48,3 +48,5 @@
 | 真实链路 | TestFlight 安装、iCloud 多设备、行情/交易所只读连接、StoreKit 沙盒及生产老用户凭据分别记录。 |
 
 修改功能或测试文件后同步维护此索引。详细行为见 [组件](widgets.md)、[数字币同步](crypto-sync.md)、[资产分类](asset-categories.md)、[Pro](pro.md) 和 [购买测试](pro-testing.md)。
+
+本地尚未发布的表单保存状态及股票记录权限，检查入口与边界见[表单保存与记录权限](form-save-and-record-permissions.md)。普通交易和校正无编辑删除入口，只有派息可编辑删除；已有测试中的历史交易编辑预期已替换为只读与防删除检查。

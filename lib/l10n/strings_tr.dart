@@ -299,7 +299,7 @@ const Map<String, String> stringsTr = {
   "recordsDeleteOpConfirm": "Bu işlem kaydı silinsin mi?",
   "recordsDeleteDivConfirm": "Bu temettü kaydı silinsin mi?",
   "recordsDeleteHint":
-      "Silmek için sola kaydırın. Silinen kayıtlar kurtarılamaz ve konum verileri yeniden hesaplanacaktır",
+      "İşlem ve pozisyon düzeltme kayıtları salt okunurdur; düzenlenemez veya silinemez. Hataları yeni bir pozisyon düzeltmesiyle giderin.",
   "recordsDivDeleteHint":
       "Silmek için sola kaydırın. Silinen kayıtlar kurtarılamaz ve varlık verileri yeniden hesaplanacaktır",
   "recordsFormulaLabel": "Formül",

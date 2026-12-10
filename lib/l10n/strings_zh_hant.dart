@@ -302,7 +302,7 @@ const Map<String, String> stringsZhHant = {
   'recordsOpTotalCost': '總成本',
   'recordsDeleteOpConfirm': '確定刪除此操作記錄？',
   'recordsDeleteDivConfirm': '確定刪除此派息記錄？',
-  'recordsDeleteHint': '左滑可刪除，刪除後不可復原，持倉資料將自動重算，請謹慎操作',
+  "recordsDeleteHint": "開倉、平倉和校正紀錄僅供檢視，不可編輯或刪除。持倉有誤時請再次校正。",
   'recordsDivDeleteHint': '左滑可刪除，刪除後不可復原，資產資料將自動重算，請謹慎操作',
   'recordsFormulaLabel': '計算公式',
   'recordsOpLabel': '市值',

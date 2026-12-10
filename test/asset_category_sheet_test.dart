@@ -72,6 +72,7 @@ void main() {
       await tester.tap(option);
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text(L10n.t('btnSave')));
+      await tester.pump();
       await tester.tap(find.text(L10n.t('btnSave')));
       await tester.pumpAndSettle();
       expect(created?.calculationType, AssetType.wealthProduct);
@@ -119,6 +120,7 @@ void main() {
     await tester.tap(find.text('Custom Category'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'Property');
+    await tester.pump();
     await tester.tap(find.text(L10n.t('btnSave')));
     await tester.pumpAndSettle();
     expect(selected?.customName, 'Property');
@@ -259,6 +261,7 @@ void main() {
     await tester.tap(find.text('Rename'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'New name');
+    await tester.pump();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(renamed, 'New name');

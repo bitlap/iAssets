@@ -297,7 +297,7 @@ const Map<String, String> stringsRo = {
   "recordsDeleteOpConfirm": "Ștergeți această înregistrare a operațiunii?",
   "recordsDeleteDivConfirm": "Ștergeți această înregistrare a dividendelor?",
   "recordsDeleteHint":
-      "Glisați spre stânga pentru a șterge. Înregistrările șterse nu pot fi recuperate, iar datele de poziție vor fi recalculate",
+      "Înregistrările tranzacțiilor și ajustărilor de poziție pot fi doar vizualizate, nu editate sau șterse. Corectați erorile printr-o nouă ajustare de poziție.",
   "recordsDivDeleteHint":
       "Glisați spre stânga pentru a șterge. Înregistrările șterse nu pot fi recuperate, iar datele activelor vor fi recalculate",
   "recordsFormulaLabel": "Formula",

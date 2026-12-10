@@ -13,9 +13,6 @@ class RecordsDialog extends StatefulWidget {
   final StockModel stock;
   final List<OperationRecord> operationRecords;
   final List<DividendRecord> dividendRecords;
-  final void Function(String symbol, int index)? onDeleteOperationRecord;
-  final void Function(String symbol, int index, OperationRecord updated)?
-  onEditOperationRecord;
   final void Function(String symbol, int index)? onDeleteDividendRecord;
   final void Function(String symbol, int index, DividendRecord updated)?
   onEditDividendRecord;
@@ -25,8 +22,6 @@ class RecordsDialog extends StatefulWidget {
     required this.stock,
     this.operationRecords = const [],
     this.dividendRecords = const [],
-    this.onDeleteOperationRecord,
-    this.onEditOperationRecord,
     this.onDeleteDividendRecord,
     this.onEditDividendRecord,
   });
@@ -113,7 +108,7 @@ class _RecordsDialogState extends State<RecordsDialog>
                     context,
                     StockConfig.recordsOpTab,
                     0,
-                    _showOpDeleteHint,
+                    _showOpReadOnlyHint,
                   ),
                   _recordTab(
                     context,
@@ -149,26 +144,6 @@ class _RecordsDialogState extends State<RecordsDialog>
                       stock: widget.stock,
                       operationRecords: _operations,
                       dividendRecords: _dividends,
-                      onDeleteRecord: (symbol, index) {
-                        setState(
-                          () =>
-                              _operations = List.of(_operations)
-                                ..removeAt(index),
-                        );
-                        widget.onDeleteOperationRecord?.call(symbol, index);
-                      },
-                      onEditRecord: (symbol, index, updated) {
-                        setState(
-                          () =>
-                              _operations = List.of(_operations)
-                                ..[index] = updated,
-                        );
-                        widget.onEditOperationRecord?.call(
-                          symbol,
-                          index,
-                          updated,
-                        );
-                      },
                     ),
                   ),
                   Offstage(
@@ -232,7 +207,7 @@ class _RecordsDialogState extends State<RecordsDialog>
     ),
   );
 
-  void _showOpDeleteHint() {
+  void _showOpReadOnlyHint() {
     showHelpDialog(
       context,
       title: StockConfig.recordsOpTab,

@@ -392,6 +392,13 @@ Widget _templateRegionMenu({
 );
 
 class _CustomCategoryDialogState extends State<_CustomCategoryDialog> {
+  @override
+  void initState() {
+    super.initState();
+    nameController.addListener(_refresh);
+  }
+
+  void _refresh() => setState(() {});
   final nameController = TextEditingController();
   AssetType type = AssetType.cash;
 
@@ -405,6 +412,7 @@ class _CustomCategoryDialogState extends State<_CustomCategoryDialog> {
   Widget build(BuildContext context) => AppSheetForm(
     title: AssetConfig.categoryCustom,
     confirmText: L10n.t('btnSave'),
+    confirmEnabled: nameController.text.trim().isNotEmpty,
     onConfirm: () {
       final name = nameController.text.trim();
       if (name.isEmpty) {
@@ -475,7 +483,10 @@ class _RenameCategoryDialogState extends State<_RenameCategoryDialog> {
     controller = TextEditingController(
       text: AssetConfig.labelForCategory(widget.category),
     );
+    controller.addListener(_refresh);
   }
+
+  void _refresh() => setState(() {});
 
   @override
   void dispose() {
@@ -487,7 +498,11 @@ class _RenameCategoryDialogState extends State<_RenameCategoryDialog> {
   Widget build(BuildContext context) => AppSheetForm(
     title: AssetConfig.categoryRename,
     confirmText: AssetConfig.categorySave,
-    onConfirm: () => Navigator.of(context).pop(controller.text),
+    confirmEnabled:
+        controller.text.trim().isNotEmpty &&
+        controller.text.trim() !=
+            AssetConfig.labelForCategory(widget.category).trim(),
+    onConfirm: () => Navigator.of(context).pop(controller.text.trim()),
     fields: [
       AppFormFieldGroup(
         label: AssetConfig.categoryName,

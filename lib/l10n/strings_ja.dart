@@ -284,7 +284,8 @@ const Map<String, String> stringsJa = {
   "recordsOpTotalCost": "総コスト",
   "recordsDeleteOpConfirm": "この操作記録を削除しますか?",
   "recordsDeleteDivConfirm": "この配当記録を削除しますか?",
-  "recordsDeleteHint": "左にスワイプして削除します。削除されたレコードは復元できず、位置データが再計算されます。",
+  "recordsDeleteHint":
+      "売買・保有残高の修正記録は閲覧専用で、編集・削除できません。保有残高に誤りがある場合は、再度修正してください。",
   "recordsDivDeleteHint": "左にスワイプして削除します。削除されたレコードは復元できず、資産データが再計算されます。",
   "recordsFormulaLabel": "計算式",
   "recordsOpLabel": "値",

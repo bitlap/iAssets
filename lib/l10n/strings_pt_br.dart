@@ -300,7 +300,7 @@ const Map<String, String> stringsPtBr = {
   "recordsDeleteOpConfirm": "Excluir este registro de operação?",
   "recordsDeleteDivConfirm": "Excluir este registro de dividendos?",
   "recordsDeleteHint":
-      "Deslize para a esquerda para excluir. Os registros excluídos não podem ser recuperados e os dados de posição serão recalculados",
+      "Os registros de operações e ajustes de posição são somente para leitura e não podem ser editados ou excluídos. Corrija erros com um novo ajuste de posição.",
   "recordsDivDeleteHint":
       "Deslize para a esquerda para excluir. Os registros excluídos não podem ser recuperados e os dados dos ativos serão recalculados",
   "recordsFormulaLabel": "Fórmula",
