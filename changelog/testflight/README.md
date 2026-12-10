@@ -1,13 +1,14 @@
-# TestFlight 测试重点与已知限制
+# TestFlight 测试说明
 
-`<版本>/<App 语言代码>.txt` 保存各语言的测试重点、已知限制与反馈入口。2.3.0 已提供全部 33 种 App 语言的本地文案，[构建 43](../../docs/release-checks/2.3.0-43-testflight.md) 已在内部测试组可用，32 个平台语言条目已保存并回读。Filipino 和波斯语独立条目仍被平台拒绝，本地译文保留并记录平台回退限制。2.2.0 文件保留为历史说明。这些文件是测试说明的补充部分，不代替三语版本日志；其他更新说明译文按发布需要单独准备。
-
-生成 What to Test：
+`<版本>/<App 语言代码>.txt` 保存两条测试重点、必要限制及反馈链接，覆盖语言注册表全部语言。What to Test 面向本次测试，不重复完整版本日志；产品描述另见 `changelog/app_store/`。
 
 ```bash
-python3 scripts/testflight_release_notes.py --version 2.3.0 --build 43 --language zh
+python3 scripts/testflight_release_notes.py --version <版本> --build <构建号> --language zh
+python3 scripts/test_testflight_release_notes.py
 ```
 
-生成器依次输出实际版本/构建号、三语版本日志或通过 `--translations-dir` 提供的对应译文、测试重点与已知限制，并检查 4000 字符上限。`--build` 会选择 `builds.json` 中显式配置的条目范围（构建 43 为第 54 条），未配置的构建使用该源码的完整说明；它不会自动读取该构建的历史文案；生成旧构建说明时，必须先切换到其对应源码提交或在独立检出目录运行。后台必须逐构建、逐平台语言保存和回读。不要把新修复复制到尚未包含相应代码的旧构建；平台不支持的语言仅保留本地文案并记录回退，不声称线上已翻译。
+`builds.json` 可用 `includeChangelog: false` 仅输出版本、构建号及测试说明；需要更新条目时可指定 `entryStart` / `entryEnd`，未配置则使用完整日志。其他语言的更新条目需以 `--translations-dir` 提供对应译文，缺失时不回退英文。生成器检查两条测试重点、反馈链接及 4000 字符上限。
 
-构建 27 已同步 32 个平台 locale 的测试说明，结果与限制见 [内测记录](../../docs/release-checks/2.2.0-27-testflight.md)。构建 10 和 22 的历史覆盖见 [同步记录](../../docs/release-checks/2.2.0-22-metadata-sync.md)。完整发布流程见 [发布指南](../../scripts/README.md)。
+日志整理后，旧范围标为 `historical`，当前源码拒绝重建历史说明；须在对应发布记录的原始源码提交中生成。不得用新文案覆盖旧构建。实际上传时逐构建、逐平台 locale 保存并回读；平台不支持的语言保留本地译文，记录拒绝结果和回退限制。
+
+流程见 [发布指南](../../scripts/README.md)，逐次结果见 [发布记录](../../docs/release-checks/index.md)。本地译文、后台保存、母语者审校与真机验证分别记录。

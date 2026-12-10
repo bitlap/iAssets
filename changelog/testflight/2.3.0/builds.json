@@ -1,66 +1,85 @@
 {
   "32": {
     "entryStart": 18,
-    "entryEnd": 22
+    "entryEnd": 22,
+    "historical": true
   },
   "33": {
     "entryStart": 23,
-    "entryEnd": 23
+    "entryEnd": 23,
+    "historical": true
   },
   "34": {
     "entryStart": 24,
-    "entryEnd": 29
+    "entryEnd": 29,
+    "historical": true
   },
   "35": {
     "entryStart": 30,
-    "entryEnd": 34
+    "entryEnd": 34,
+    "historical": true
   },
   "36": {
     "entryStart": 35,
-    "entryEnd": 36
+    "entryEnd": 36,
+    "historical": true
   },
   "37": {
     "entryStart": 37,
-    "entryEnd": 37
+    "entryEnd": 37,
+    "historical": true
   },
   "38": {
     "entryStart": 38,
-    "entryEnd": 44
+    "entryEnd": 44,
+    "historical": true
   },
   "39": {
     "entryStart": 45,
-    "entryEnd": 48
+    "entryEnd": 48,
+    "historical": true
   },
   "40": {
     "entryStart": 49,
-    "entryEnd": 51
+    "entryEnd": 51,
+    "historical": true
   },
   "41": {
     "entryStart": 52,
-    "entryEnd": 52
+    "entryEnd": 52,
+    "historical": true
   },
   "42": {
     "entryStart": 52,
-    "entryEnd": 53
+    "entryEnd": 53,
+    "historical": true
   },
   "43": {
     "entryStart": 54,
-    "entryEnd": 54
+    "entryEnd": 54,
+    "historical": true
   },
   "44": {
     "entryStart": 55,
-    "entryEnd": 57
+    "entryEnd": 57,
+    "historical": true
   },
   "45": {
     "entryStart": 55,
-    "entryEnd": 60
+    "entryEnd": 60,
+    "historical": true
   },
   "46": {
     "entryStart": 61,
-    "entryEnd": 61
+    "entryEnd": 61,
+    "historical": true
   },
   "47": {
     "entryStart": 61,
-    "entryEnd": 63
+    "entryEnd": 63,
+    "historical": true
+  },
+  "48": {
+    "includeChangelog": false
   }
 }

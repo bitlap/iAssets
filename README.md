@@ -26,7 +26,7 @@ iAssets 是开源 iOS 个人资产记录工具，支持 33 种界面语言、黑
 
 免费版支持最多 3 只股票、3 个资产分类及每类 3 条资产。Pro 解锁不限数量、数字币、导入导出和自定义股票；订阅、买断及老用户规则见 [Pro 说明](docs/pro.md)。数字币凭证仅保存在本机 Keychain，不参与云同步或导出。
 
-行情与估值仅供记录参考，卖出所得现金需另记资产。计算口径、兼容性及功能限制见[文档索引](docs/README.md)。最近内测为 [2.3.0（47）](docs/release-checks/2.3.0-47-testflight.md)，统一细线与主题样式，修复筛选和取消按钮边框，并精简设置。
+行情与估值仅供记录参考，卖出所得现金需另记资产。计算口径、兼容性及功能限制见[文档索引](docs/README.md)。
 
 ## 界面预览
 
@@ -42,7 +42,7 @@ iAssets 是开源 iOS 个人资产记录工具，支持 33 种界面语言、黑
 
 ## 本地运行
 
-需要 macOS、Xcode 和 Flutter 3.44.4（与 CI 一致），最低支持 iOS 16。
+需要 macOS、Xcode 和兼容的 Flutter SDK（CI 基线为 3.44.4），最低支持 iOS 16。
 
 ```bash
 git clone https://github.com/bitlap/iAssets.git
