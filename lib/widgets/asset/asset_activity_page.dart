@@ -208,7 +208,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                           ),
                           SizedBox(
                             width: vertical ? 0 : 16,
-                            height: vertical ? 12 : 0,
+                            height: vertical ? AppLayout.sectionGap : 0,
                           ),
                           field(
                             AppFilterDropdown<int>(
@@ -248,7 +248,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                       key: const ValueKey('asset-activity-actions'),
                       scrollDirection: Axis.horizontal,
                       child: Row(
-                        spacing: 7,
+                        spacing: AppLayout.sectionGap,
                         children: [
                           for (final action in [
                             'all',
@@ -259,9 +259,24 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                             'delete',
                           ])
                             appChoiceChip(
-                              label: Text(
-                                L10n.t(
-                                  'activity${action[0].toUpperCase()}${action.substring(1)}',
+                              materialTapTargetSize:
+                                  MaterialTapTargetSize.shrinkWrap,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 8,
+                                horizontal: 4,
+                              ),
+                              label: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  minHeight: 28,
+                                ),
+                                child: Align(
+                                  widthFactor: 1,
+                                  heightFactor: 1,
+                                  child: Text(
+                                    L10n.t(
+                                      'activity${action[0].toUpperCase()}${action.substring(1)}',
+                                    ),
+                                  ),
                                 ),
                               ),
                               selected: _action == action,
@@ -309,7 +324,9 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                         child: Text(L10n.t('activityAll')),
                       ),
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AppLayout.sectionGap,
+                      ),
                       child: Text(
                         L10n.t('activityHistoryHint'),
                         style: TextStyles.caption,
@@ -322,13 +339,23 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
             else
               SliverList.list(
                 children: [
-                  for (final record in visible)
+                  for (final (index, record) in visible.indexed)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                      padding: EdgeInsets.fromLTRB(
+                        16,
+                        index == 0
+                            ? AppLayout.sectionGap
+                            : AppLayout.listItemGap,
+                        16,
+                        0,
+                      ),
                       child: Material(
                         color: AppColors.surfaceElevated,
                         borderRadius: BorderRadius.circular(15),
                         child: ListTile(
+                          key: ValueKey('activity-card-${record.id}'),
+                          minTileHeight: 0,
+                          minVerticalPadding: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(15),
                           ),
@@ -340,16 +367,12 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                             _icon(record.action),
                             color: AppColors.accent,
                           ),
-                          title: Text(
-                            _name(record),
-                            style: TextStyles.subtitle,
-                          ),
-                          subtitle: Column(
+                          title: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: AppLayout.listItemGap,
                             children: [
-                              const SizedBox(height: 5),
+                              Text(_name(record), style: TextStyles.subtitle),
                               ..._changeSummary(record),
-                              const SizedBox(height: 4),
                               Text(
                                 '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${DateFormat.yMd(L10n.intlLocale).add_Hm().format(record.time)}',
                                 style: TextStyles.caption,
@@ -362,7 +385,9 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                       ),
                     ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppLayout.sectionGap,
+                    ),
                     child: Text(
                       L10n.t('activityHistoryHint'),
                       style: TextStyles.caption,
@@ -389,23 +414,29 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
             ),
           ),
           body: ListView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: AppLayout.sectionGap,
+            ),
             children: [
               Text(_name(record), style: TextStyles.sectionTitle),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppLayout.sectionGap),
               Text(
                 '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${DateFormat.yMd(L10n.intlLocale).add_Hms().format(record.time)}',
                 style: TextStyles.caption,
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppLayout.sectionGap),
               for (final entry in [
                 (L10n.t('activityBefore'), record.before),
                 (L10n.t('activityAfter'), record.after),
               ]) ...[
                 Text(entry.$1, style: TextStyles.subtitle),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppLayout.sectionGap),
                 Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: AppLayout.sectionGap,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceElevated,
                     borderRadius: BorderRadius.circular(16),
@@ -414,6 +445,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                       ? Text('—', style: TextStyles.body13Grey)
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: AppLayout.listItemGap,
                           children: [
                             _detailRow(
                               L10n.t('fieldName'),
@@ -448,10 +480,10 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                           ],
                         ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppLayout.sectionGap),
               ],
               _ActivityNoteEditor(record: record, onSaved: _load),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppLayout.sectionGap),
               Text(L10n.t('activitySnapshotHint'), style: TextStyles.caption),
             ],
           ),
@@ -484,22 +516,24 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     return value.toString();
   }
 
-  Widget _detailRow(String label, String value) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 6),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: Text(label, style: TextStyles.caption)),
-        const SizedBox(width: 12),
-        Flexible(
-          child: SensitiveText(
-            value,
-            textAlign: TextAlign.end,
-            style: TextStyles.body13,
-          ),
+  Widget _detailRow(String label, String value) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: Text(
+          label,
+          style: TextStyles.caption.copyWith(height: 13 * 1.2 / 11),
         ),
-      ],
-    ),
+      ),
+      const SizedBox(width: 12),
+      Expanded(
+        child: SensitiveText(
+          value,
+          textAlign: TextAlign.end,
+          style: TextStyles.body13.copyWith(height: 1.2),
+        ),
+      ),
+    ],
   );
 }
 

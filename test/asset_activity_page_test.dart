@@ -17,6 +17,139 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage('zh'));
+  testWidgets('记录筛选、卡片和详情逐行使用统一间距并适配大字体', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final asset = CashAccount(id: 'spacing', name: '新名称', balance: 200);
+    await tester.runAsync(
+      () => IcloudStorage.saveAssets(
+        [asset],
+        restoredActivity: [
+          for (var i = 0; i < 2; i++)
+            AssetActivity(
+              id: 'spacing-$i',
+              assetId: asset.id,
+              action: 'edit',
+              time: DateTime.now().subtract(Duration(seconds: i)),
+              before: {
+                ...asset.toJson(),
+                'name': '旧名称',
+                '_categoryName': '旧分类',
+              },
+              after: {...asset.toJson(), '_categoryName': '新分类'},
+            ),
+        ],
+      ),
+    );
+    for (final brightness in Brightness.values) {
+      AppColors.applyBrightness(brightness);
+      for (final width in [320.0, 1024.0]) {
+        for (final scale in [1.0, 2.0]) {
+          tester.view.physicalSize = Size(width, 2400);
+          tester.platformDispatcher.textScaleFactorTestValue = scale;
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.data(brightness),
+              home: const AssetActivityPage(),
+            ),
+          );
+          await settleStorage(tester);
+          final cards = find.byType(ListTile);
+          final first = tester.getRect(cards.first);
+          final second = tester.getRect(cards.last);
+          final chips = find.descendant(
+            of: find.byKey(const ValueKey('asset-activity-actions')),
+            matching: find.byType(ChoiceChip),
+          );
+          // ChoiceChip 的 MaterialTapTarget 会附加透明边，核对实际绘制的卡片。
+          final chipBody = find.descendant(
+            of: chips.first,
+            matching: find.byType(RawChip),
+          );
+          final chipMaterial = find
+              .descendant(of: chipBody, matching: find.byType(Material))
+              .first;
+          expect(
+            first.top - tester.getRect(chipMaterial).bottom,
+            closeTo(8, .01),
+          );
+          final chipRect = tester.getRect(chipMaterial);
+          expect(chipRect.height, greaterThanOrEqualTo(44));
+          final assetFilter = tester.getRect(
+            find.byType(AppFilterDropdown<String>),
+          );
+          final timeFilter = tester.getRect(
+            find.byType(AppFilterDropdown<int>),
+          );
+          expect(chipRect.top - timeFilter.bottom, closeTo(8, .01));
+          if (width < 380 || scale > 1.3) {
+            expect(timeFilter.top - assetFilter.bottom, closeTo(8, .01));
+          }
+
+          expect(second.top - first.bottom, closeTo(4, .01));
+          final names = find.descendant(
+            of: cards.first,
+            matching: find.text('新名称'),
+          );
+          final rename = find.descendant(
+            of: cards.first,
+            matching: find.textContaining('旧名称 → 新名称'),
+          );
+          final category = find.descendant(
+            of: cards.first,
+            matching: find.textContaining('旧分类 → 新分类'),
+          );
+          expect(tester.getRect(names).top - first.top, closeTo(8, .01));
+          expect(
+            tester.getRect(rename).top - tester.getRect(names).bottom,
+            closeTo(4, .01),
+          );
+          expect(
+            tester.getRect(category).top - tester.getRect(rename).bottom,
+            closeTo(4, .01),
+          );
+          await tester.tap(cards.first);
+          await tester.pumpAndSettle();
+          final before = find.text(L10n.t('activityBefore'));
+          final after = find.text(L10n.t('activityAfter'));
+          final panels = find.byWidgetPredicate(
+            (w) =>
+                w is Container &&
+                w.decoration is BoxDecoration &&
+                (w.decoration! as BoxDecoration).borderRadius ==
+                    BorderRadius.circular(16),
+          );
+          final panel = tester.getRect(panels.first);
+          expect(panel.top - tester.getRect(before).bottom, closeTo(8, .01));
+          expect(tester.getRect(after).top - panel.bottom, closeTo(8, .01));
+          final labels = find.descendant(
+            of: panels.first,
+            matching: find.byType(Row),
+          );
+          final snapshotValue = find.descendant(
+            of: panels.first,
+            matching: find.text('旧名称'),
+          );
+          expect(
+            panel.right - tester.getRect(snapshotValue).right,
+            closeTo(14, .01),
+          );
+          for (var i = 1; i < labels.evaluate().length; i++) {
+            expect(
+              tester.getRect(labels.at(i)).top -
+                  tester.getRect(labels.at(i - 1)).bottom,
+              closeTo(4, .01),
+            );
+          }
+          expect(tester.takeException(), isNull);
+        }
+      }
+    }
+  });
   for (final brightness in Brightness.values) {
     testWidgets('无操作记录的现有资产可筛选：$brightness', (tester) async {
       L10n.applyLanguage('zh');

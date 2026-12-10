@@ -13,6 +13,8 @@ Widget appChoiceChip({
   required ValueChanged<bool>? onSelected,
   Widget? avatar,
   bool showCheckmark = true,
+  MaterialTapTargetSize materialTapTargetSize = MaterialTapTargetSize.padded,
+  EdgeInsetsGeometry? padding,
 }) => Builder(
   builder: (context) => ChoiceChip(
     chipAnimationStyle: ChipAnimationStyle(
@@ -24,7 +26,8 @@ Widget appChoiceChip({
       ),
     ),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    materialTapTargetSize: MaterialTapTargetSize.padded,
+    materialTapTargetSize: materialTapTargetSize,
+    padding: padding,
     key: key,
     label: label,
     selected: selected,

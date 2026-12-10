@@ -8,6 +8,59 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 
 void main() {
+  testWidgets('资产卡片标题、币种与操作按钮同行，内部各行间距为 4 点', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    for (final brightness in Brightness.values) {
+      AppColors.applyBrightness(brightness);
+      for (final width in [320.0, 1024.0]) {
+        for (final scale in [1.0, 2.0]) {
+          tester.view.physicalSize = Size(width, 1200);
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.data(brightness),
+              home: MediaQuery(
+                data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+                child: Scaffold(
+                  body: Align(
+                    alignment: Alignment.topCenter,
+                    child: AssetCardFrame(
+                      name: '备用金',
+                      colorSeed: '备用金',
+                      currency: 'USD',
+                      amount: '200.00',
+                      detail: '账户余额',
+                      createdAt: DateTime(2026, 12, 10),
+                      onTap: () {},
+                      trailing: const SizedBox.square(
+                        dimension: 20,
+                        child: Icon(Icons.more_horiz, size: 20),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          final title = tester.getRect(find.text('备用金'));
+          final currency = tester.getRect(find.text('USD'));
+          final amount = tester.getRect(find.text('200.00'));
+          final detail = tester.getRect(find.text('账户余额'));
+          expect(title.height, closeTo(currency.height, .01));
+          expect(
+            title.top - tester.getRect(find.byType(AssetCardFrame)).top - .5,
+            closeTo(8, .01),
+          );
+          expect(amount.top - title.bottom, closeTo(4, .01));
+          if (width == 320 || scale > 1.2) {
+            expect(detail.top - amount.bottom, closeTo(4, .01));
+          }
+          expect(tester.takeException(), isNull);
+        }
+      }
+    }
+  });
   test('asset name color stays stable across sorting and language changes', () {
     AppColors.applyBrightness(Brightness.light);
     final color = AssetStyle.nameColor('日常备用金');
