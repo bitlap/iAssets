@@ -5,7 +5,7 @@ const Map<String, String> stringsEs = {
   'btnSaving': 'Guardando…',
   'btnProcessing': 'Procesando…',
   'btnSave': 'Guardar',
-  "btnClose": "bien",
+  "btnClose": "Aceptar",
   "btnCancel": "Cancelar",
   "btnDelete": "Eliminar",
   "btnConfirm": "Confirmar eliminación",

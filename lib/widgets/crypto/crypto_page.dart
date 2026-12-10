@@ -168,6 +168,7 @@ class CryptoPageState extends State<CryptoPage>
         return RefreshIndicator(
           onRefresh: widget.onRefresh ?? widget.store.refresh,
           color: AppColors.accent,
+          backgroundColor: AppColors.surface,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [

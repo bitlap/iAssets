@@ -5,7 +5,7 @@ const Map<String, String> stringsKo = {
   'btnSaving': '저장 중…',
   'btnProcessing': '처리 중…',
   'btnSave': '저장',
-  "btnClose": "알았어",
+  "btnClose": "확인",
   "btnCancel": "취소",
   "btnDelete": "삭제",
   "btnConfirm": "삭제 확인",

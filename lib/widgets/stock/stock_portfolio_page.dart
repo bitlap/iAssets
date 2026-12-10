@@ -945,7 +945,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 股票标签页内容
   Widget _buildStockTab() => RefreshIndicator(
     onRefresh: _refreshAll,
-    color: AppColors.textSecondary,
+    color: AppColors.accent,
     backgroundColor: AppColors.surface,
     child: GestureDetector(
       behavior: HitTestBehavior.deferToChild,

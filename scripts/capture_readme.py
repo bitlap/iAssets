@@ -2,6 +2,9 @@
 """在隔离的原生模拟器采集 README 页面，稳定画面落盘后才继续导航。"""
 import argparse
 import json
+import hashlib
+from datetime import datetime, timezone
+import struct
 from pathlib import Path
 import re
 import subprocess
@@ -32,6 +35,9 @@ def main():
         command.append('--dart-define=IASSETS_README_DETAILS_ONLY=true')
     if args.summary_only:
         command.append('--dart-define=IASSETS_SUMMARY_CAPTURE=true')
+    source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+    dirty_files = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=root, text=True).splitlines()
+    started_at = datetime.now(timezone.utc).isoformat()
     names = []
     with subprocess.Popen(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1) as process:
         for line in process.stdout:
@@ -54,7 +60,22 @@ def main():
     if len(names) != expected:
         raise RuntimeError(f'预期 {expected} 张截图，实际 {len(names)} 张')
     manifest = 'captures-summary.json' if args.summary_only else 'captures-details.json' if args.details_only else 'captures.json'
-    (output / manifest).write_text(json.dumps({'deviceId': args.device, 'deviceName': device['name'], 'target': 'integration_test/readme_capture_test.dart', 'names': names}, ensure_ascii=False, indent=2) + '\n')
+    files = []
+    for name in names:
+        path = output / (name + '.png')
+        data = path.read_bytes()
+        if data[:8] != b'\x89PNG\r\n\x1a\n':
+            raise RuntimeError('截图不是有效 PNG：' + name)
+        width, height = struct.unpack('>II', data[16:24])
+        files.append({'name': name, 'width': width, 'height': height,
+                      'sha256': hashlib.sha256(data).hexdigest()})
+    (output / manifest).write_text(json.dumps({
+        'deviceId': args.device, 'deviceName': device['name'],
+        'target': 'integration_test/readme_capture_test.dart',
+        'sourceCommit': source_commit, 'dirtyTrackedFiles': dirty_files,
+        'startedAt': started_at, 'completedAt': datetime.now(timezone.utc).isoformat(),
+        'names': names, 'files': files,
+    }, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':
