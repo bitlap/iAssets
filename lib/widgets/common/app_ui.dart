@@ -317,6 +317,7 @@ class FilterPill extends StatelessWidget {
   final IconData? trailingIcon;
   final Color? color;
   final Color? selectionColor;
+  final Color? borderColor;
 
   const FilterPill({
     super.key,
@@ -326,6 +327,7 @@ class FilterPill extends StatelessWidget {
     this.trailingIcon,
     this.color,
     this.selectionColor,
+    this.borderColor,
   });
 
   @override
@@ -354,7 +356,7 @@ class FilterPill extends StatelessWidget {
                 ? AppColors.primaryButton
                 : selected && selectionColor != null
                 ? selectionColor!.withValues(alpha: .35)
-                : AppColors.border,
+                : borderColor ?? AppColors.border,
             width: AppBorders.width,
           ),
         ),
