@@ -1,5 +1,5 @@
 • Testați redenumirea activelor, schimbarea categoriilor, afișarea monedelor și restaurarea copiilor de siguranță.
-• Verificați meniurile și selectarea datei în ambele teme pe ecrane mici și mari, cu text mare și pe iPad.
+• Verificați meniurile și selectarea datei în ambele teme pe ecrane mici și mari, cu text mare și pe iPad. Stările goale pentru acțiuni, dividende, criptomonede, active și istoric sunt centrate orizontal și vertical în zona disponibilă, ținând cont de navigarea de jos și de textul mare.
 
 Istoricul începe cu această actualizare, fără reconstituirea trecutului. Înregistrează vânzările separat ca numerar. Revizia de către vorbitori nativi, sincronizarea iCloud reală între dispozitive și fluxurile pe dispozitive fizice nu sunt verificate. Mediul de test TestFlight nu verifică eligibilitatea utilizatorilor vechi în producție.
 

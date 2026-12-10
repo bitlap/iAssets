@@ -1,3 +1,5 @@
+import '../common/sliver_empty_state.dart';
+import '../common/floating_bottom_bar.dart';
 import '../../services/settings_service.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
@@ -817,8 +819,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 ),
               ),
               if (_flatItems.isEmpty)
-                SliverFillRemaining(
-                  hasScrollBody: false,
+                SliverEmptyState(
+                  bottomInset: FloatingBottomBar.contentInset(context),
                   child: EmptyStateWidget(
                     icon: Icons.account_balance_wallet_outlined,
                     title: AssetConfig.emptyTitle,
@@ -841,7 +843,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     };
                   },
                 ),
-              const SliverToBoxAdapter(child: SizedBox(height: 80)),
+              if (_flatItems.isNotEmpty)
+                const SliverToBoxAdapter(child: SizedBox(height: 80)),
             ],
           ),
         ),

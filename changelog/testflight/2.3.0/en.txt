@@ -1,5 +1,5 @@
 • Test asset renames, category changes, currency display and backup restore.
-• Check menu widths and date selection in both themes on small and large screens, with large text and on iPad.
+• Check menu widths and date selection in both themes on small and large screens, with large text and on iPad. Empty states in Stocks, dividends, Crypto, Assets and activity now center horizontally and vertically in the available content area, allowing for bottom navigation and large text.
 
 History starts with this update; past activity is not reconstructed. Record sale proceeds separately as cash. Native-language review, real cross-device iCloud sync and physical-device flows remain unverified. TestFlight uses a sandbox and cannot verify production legacy-user eligibility.
 

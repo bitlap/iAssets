@@ -1,6 +1,7 @@
 import '../common/app_filter_dropdown.dart';
 import '../common/dialog_utils.dart';
-import '../records/record_empty_state.dart';
+import '../common/empty_state_widget.dart';
+import '../common/sliver_empty_state.dart';
 import '../common/app_choice_chip.dart';
 import '../common/form_sheet.dart';
 import 'package:flutter/material.dart';
@@ -160,186 +161,216 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
       ),
       body: RefreshIndicator(
         onRefresh: _load,
-        child: ListView(
+        child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final vertical =
-                      constraints.maxWidth < 380 ||
-                      MediaQuery.textScalerOf(context).scale(1) > 1.3;
-                  Widget field(Widget child) =>
-                      vertical ? child : Expanded(child: child);
-                  final fields = [
-                    field(
-                      AppFilterDropdown<String>(
-                        value: assetGroups[selectedName],
-                        items: [
-                          DropdownMenuItem(
-                            value: null,
-                            child: Text(
-                              L10n.t('activityAllAssets'),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          ...assetGroups.entries.map(
-                            (a) => DropdownMenuItem(
-                              value: a.value,
-                              child: Text(
-                                a.key,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ),
-                        ],
-                        onChanged: (value) => setState(() => _asset = value),
-                      ),
+          slivers: [
+            SliverToBoxAdapter(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
                     ),
-                    SizedBox(
-                      width: vertical ? 0 : 16,
-                      height: vertical ? 12 : 0,
-                    ),
-                    field(
-                      AppFilterDropdown<int>(
-                        value: _days,
-                        items: [
-                          for (final days in [30, 0])
-                            DropdownMenuItem(
-                              value: days,
-                              child: Text(
-                                L10n.t(
-                                  days == 30
-                                      ? 'activityLast30'
-                                      : 'activityAllTime',
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final vertical =
+                            constraints.maxWidth < 380 ||
+                            MediaQuery.textScalerOf(context).scale(1) > 1.3;
+                        Widget field(Widget child) =>
+                            vertical ? child : Expanded(child: child);
+                        final fields = [
+                          field(
+                            AppFilterDropdown<String>(
+                              value: assetGroups[selectedName],
+                              items: [
+                                DropdownMenuItem(
+                                  value: null,
+                                  child: Text(
+                                    L10n.t('activityAllAssets'),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                                ...assetGroups.entries.map(
+                                  (a) => DropdownMenuItem(
+                                    value: a.value,
+                                    child: Text(
+                                      a.key,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                              onChanged: (value) =>
+                                  setState(() => _asset = value),
+                            ),
+                          ),
+                          SizedBox(
+                            width: vertical ? 0 : 16,
+                            height: vertical ? 12 : 0,
+                          ),
+                          field(
+                            AppFilterDropdown<int>(
+                              value: _days,
+                              items: [
+                                for (final days in [30, 0])
+                                  DropdownMenuItem(
+                                    value: days,
+                                    child: Text(
+                                      L10n.t(
+                                        days == 30
+                                            ? 'activityLast30'
+                                            : 'activityAllTime',
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                              ],
+                              onChanged: (value) =>
+                                  setState(() => _days = value ?? 30),
+                            ),
+                          ),
+                        ];
+                        return vertical
+                            ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: fields,
+                              )
+                            : Row(children: fields);
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: SingleChildScrollView(
+                      key: const ValueKey('asset-activity-actions'),
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        spacing: 7,
+                        children: [
+                          for (final action in [
+                            'all',
+                            'create',
+                            'edit',
+                            'renew',
+                            'move',
+                            'delete',
+                          ])
+                            appChoiceChip(
+                              label: Text(
+                                L10n.t(
+                                  'activity${action[0].toUpperCase()}${action.substring(1)}',
+                                ),
                               ),
+                              selected: _action == action,
+                              onSelected: (_) =>
+                                  setState(() => _action = action),
                             ),
                         ],
-                        onChanged: (value) =>
-                            setState(() => _days = value ?? 30),
                       ),
                     ),
-                  ];
-                  return vertical
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: fields,
-                        )
-                      : Row(children: fields);
-                },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SingleChildScrollView(
-                key: const ValueKey('asset-activity-actions'),
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  spacing: 7,
-                  children: [
-                    for (final action in [
-                      'all',
-                      'create',
-                      'edit',
-                      'renew',
-                      'move',
-                      'delete',
-                    ])
-                      appChoiceChip(
-                        label: Text(
-                          L10n.t(
-                            'activity${action[0].toUpperCase()}${action.substring(1)}',
-                          ),
-                        ),
-                        selected: _action == action,
-                        onSelected: (_) => setState(() => _action = action),
-                      ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
             if (_loading)
-              const Center(child: CircularProgressIndicator())
+              const SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(child: CircularProgressIndicator()),
+              )
             else if (_failed)
-              Center(
-                child: TextButton(
-                  onPressed: _load,
-                  child: Text(L10n.t('activityRetry')),
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
+                  child: TextButton(
+                    onPressed: _load,
+                    child: Text(L10n.t('activityRetry')),
+                  ),
                 ),
               )
-            else ...[
-              if (visible.isEmpty)
-                Padding(
-                  padding: EdgeInsets.zero,
-                  child: Column(
-                    children: [
-                      RecordEmptyState(
-                        icon: Icons.history,
-                        title: L10n.t('activityEmpty'),
-                        subtitle: '',
+            else if (visible.isEmpty)
+              SliverEmptyState(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    EmptyStateWidget(
+                      icon: Icons.history,
+                      title: L10n.t('activityEmpty'),
+                    ),
+                    if (_asset != null || _action != 'all' || _days != 0)
+                      TextButton(
+                        onPressed: () => setState(() {
+                          _asset = null;
+                          _action = 'all';
+                          _days = 0;
+                        }),
+                        child: Text(L10n.t('activityAll')),
                       ),
-                      if (_asset != null || _action != 'all' || _days != 0)
-                        TextButton(
-                          onPressed: () => setState(() {
-                            _asset = null;
-                            _action = 'all';
-                            _days = 0;
-                          }),
-                          child: Text(L10n.t('activityAll')),
-                        ),
-                    ],
-                  ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: Text(
+                        L10n.t('activityHistoryHint'),
+                        style: TextStyles.caption,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ],
                 ),
-              for (final record in visible)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-                  child: Material(
-                    color: AppColors.surfaceElevated,
-                    borderRadius: BorderRadius.circular(15),
-                    child: ListTile(
-                      shape: RoundedRectangleBorder(
+              )
+            else
+              SliverList.list(
+                children: [
+                  for (final record in visible)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                      child: Material(
+                        color: AppColors.surfaceElevated,
                         borderRadius: BorderRadius.circular(15),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
-                      ),
-                      leading: Icon(
-                        _icon(record.action),
-                        color: AppColors.accent,
-                      ),
-                      title: Text(_name(record), style: TextStyles.subtitle),
-                      subtitle: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const SizedBox(height: 5),
-                          ..._changeSummary(record),
-                          const SizedBox(height: 4),
-                          Text(
-                            '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${DateFormat.yMd(L10n.intlLocale).add_Hm().format(record.time)}',
-                            style: TextStyles.caption,
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(15),
                           ),
-                        ],
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
+                          leading: Icon(
+                            _icon(record.action),
+                            color: AppColors.accent,
+                          ),
+                          title: Text(
+                            _name(record),
+                            style: TextStyles.subtitle,
+                          ),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: 5),
+                              ..._changeSummary(record),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${DateFormat.yMd(L10n.intlLocale).add_Hm().format(record.time)}',
+                                style: TextStyles.caption,
+                              ),
+                            ],
+                          ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => _details(record),
+                        ),
                       ),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => _details(record),
+                    ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Text(
+                      L10n.t('activityHistoryHint'),
+                      style: TextStyles.caption,
+                      textAlign: TextAlign.center,
                     ),
                   ),
-                ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Text(
-                  L10n.t('activityHistoryHint'),
-                  style: TextStyles.caption,
-                  textAlign: TextAlign.center,
-                ),
+                ],
               ),
-            ],
           ],
         ),
       ),

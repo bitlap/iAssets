@@ -1,5 +1,5 @@
 • Uji penggantian nama aset, perubahan kategori, tampilan mata uang, dan pemulihan cadangan.
-• Periksa lebar menu dan pemilihan tanggal dalam kedua tema di layar kecil dan besar, dengan teks besar, serta di iPad.
+• Periksa lebar menu dan pemilihan tanggal dalam kedua tema di layar kecil dan besar, dengan teks besar, serta di iPad. Tampilan kosong pada saham, dividen, kripto, aset, dan riwayat kini berada di tengah secara horizontal dan vertikal dalam area tersedia, dengan ruang untuk navigasi bawah dan teks besar.
 
 Riwayat dimulai sejak pembaruan ini tanpa menyusun ulang masa lalu. Catat hasil penjualan sebagai kas secara terpisah. Tinjauan penutur asli, sinkronisasi iCloud nyata antarperangkat dan alur pada perangkat fisik belum diverifikasi. Sandbox TestFlight tidak dapat memverifikasi kelayakan pengguna lama di produksi.
 

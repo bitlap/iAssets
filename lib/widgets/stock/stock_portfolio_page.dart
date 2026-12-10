@@ -1,3 +1,5 @@
+import '../common/sliver_empty_state.dart';
+import '../common/floating_bottom_bar.dart';
 import '../common/action_sheet.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -865,80 +867,78 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   /// 股票标签页内容
-  Widget _buildStockTab() {
-    return RefreshIndicator(
-      onRefresh: _refreshAll,
-      color: AppColors.textSecondary,
-      backgroundColor: AppColors.surface,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            controller: _scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              // 点击空白区域自动收缩已展开的股票卡片
-              child: GestureDetector(
-                behavior: HitTestBehavior.deferToChild,
-                onTap: _collapseExpandedStock,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    StockHeaderCard(
-                      selectedCurrency: selectedCurrency,
-                      totalAssets: totalAssets,
-                      totalMarketValue: totalMarketValue,
-                      totalCost: totalCost,
-                      totalProfit: totalProfit,
-                      totalRealizedPL: totalRealizedPL,
-                      totalProfitPercent: totalProfitPercent,
-                      todayProfit: todayProfit,
-                      todayProfitPercent: todayProfitPercent,
-                      totalAfterTaxDividends: totalAfterTaxDividends,
-                      totalSellAmount: totalSellAmount,
-                      onCurrencyChanged: _onCurrencyChanged,
-                      onCollapse: _collapseExpandedStock,
-                    ),
-                    const SizedBox(height: 8),
-                    StockListHeader(
-                      sortColumn: _sortColumn,
-                      sortAscending: _sortAscending,
-                      onColumnTap: _onColumnTap,
-                      filterMarket: _filterMarket,
-                      onMarketChanged: (market) =>
-                          setState(() => _filterMarket = market),
-                      stockCount: _sortedStocks.length,
-                    ),
-                    const SizedBox(height: 2),
-                    if (_sortedStocks.isEmpty) ...[
-                      EmptyStateWidget(
-                        icon: Icons.show_chart,
-                        title: StockConfig.homeEmptyTitle,
-                        subtitle: StockConfig.homeEmptySubtitle,
-                      ),
-                    ] else ...[
-                      Column(
-                        children: _sortedStocks.map((stock) {
-                          return StockCard(
-                            stock: stock,
-                            isExpanded: _expandedStockSymbol == stock.symbol,
-                            onExpandTap: () => _onStockTap(stock),
-                            onRecordTap: () => _showRecordsDialog(stock),
-                            onMoreTap: () => _showMoreOptions(stock),
-                            operationRecords:
-                                _operationRecords[stock.symbol] ?? [],
-                          );
-                        }).toList(),
-                      ),
-                    ],
-                    const SizedBox(height: 80),
-                  ],
+  Widget _buildStockTab() => RefreshIndicator(
+    onRefresh: _refreshAll,
+    color: AppColors.textSecondary,
+    backgroundColor: AppColors.surface,
+    child: GestureDetector(
+      behavior: HitTestBehavior.deferToChild,
+      onTap: _collapseExpandedStock,
+      child: CustomScrollView(
+        controller: _scrollController,
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                StockHeaderCard(
+                  selectedCurrency: selectedCurrency,
+                  totalAssets: totalAssets,
+                  totalMarketValue: totalMarketValue,
+                  totalCost: totalCost,
+                  totalProfit: totalProfit,
+                  totalRealizedPL: totalRealizedPL,
+                  totalProfitPercent: totalProfitPercent,
+                  todayProfit: todayProfit,
+                  todayProfitPercent: todayProfitPercent,
+                  totalAfterTaxDividends: totalAfterTaxDividends,
+                  totalSellAmount: totalSellAmount,
+                  onCurrencyChanged: _onCurrencyChanged,
+                  onCollapse: _collapseExpandedStock,
                 ),
+                const SizedBox(height: 8),
+                StockListHeader(
+                  sortColumn: _sortColumn,
+                  sortAscending: _sortAscending,
+                  onColumnTap: _onColumnTap,
+                  filterMarket: _filterMarket,
+                  onMarketChanged: (market) =>
+                      setState(() => _filterMarket = market),
+                  stockCount: _sortedStocks.length,
+                ),
+                const SizedBox(height: 2),
+              ],
+            ),
+          ),
+          if (_sortedStocks.isEmpty)
+            SliverEmptyState(
+              bottomInset: FloatingBottomBar.contentInset(context),
+              child: EmptyStateWidget(
+                icon: Icons.show_chart,
+                title: StockConfig.homeEmptyTitle,
+                subtitle: StockConfig.homeEmptySubtitle,
+              ),
+            )
+          else ...[
+            SliverToBoxAdapter(
+              child: Column(
+                children: _sortedStocks.map((stock) {
+                  return StockCard(
+                    stock: stock,
+                    isExpanded: _expandedStockSymbol == stock.symbol,
+                    onExpandTap: () => _onStockTap(stock),
+                    onRecordTap: () => _showRecordsDialog(stock),
+                    onMoreTap: () => _showMoreOptions(stock),
+                    operationRecords: _operationRecords[stock.symbol] ?? [],
+                  );
+                }).toList(),
               ),
             ),
-          );
-        },
+            const SliverToBoxAdapter(child: SizedBox(height: 80)),
+          ],
+        ],
       ),
-    );
-  }
+    ),
+  );
 }

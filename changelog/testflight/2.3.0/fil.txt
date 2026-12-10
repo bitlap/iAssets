@@ -1,5 +1,5 @@
 • Subukan ang pagpapalit ng pangalan at kategorya ng asset, pagpapakita ng pera at pagpapanumbalik ng backup.
-• Suriin ang lapad ng menu at pagpili ng petsa sa parehong tema sa maliliit at malalaking screen, malaking teksto at iPad.
+• Suriin ang lapad ng menu at pagpili ng petsa sa parehong tema sa maliliit at malalaking screen, malaking teksto at iPad. Nakasentro na nang pahalang at patayo sa magagamit na lugar ang mga walang-lamang view ng stocks, dibidendo, crypto, asset at kasaysayan, na may puwang para sa nabigasyon sa ibaba at malaking teksto.
 
 Nagsisimula ang kasaysayan sa update na ito; hindi muling binubuo ang nakaraan. Hiwalay na itala ang pinagbentahan bilang salapi. Hindi pa nasuri ng katutubong tagapagsalita ang salin, at hindi pa napatunayan ang tunay na iCloud sync sa iba’t ibang device o mga daloy sa pisikal na device. Hindi mapapatunayan ng sandbox ng TestFlight ang pagiging karapat-dapat ng dating gumagamit sa production.
 

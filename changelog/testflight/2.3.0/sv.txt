@@ -1,5 +1,5 @@
 • Testa namn- och kategoribyten, valutavisning och återställning av säkerhetskopior.
-• Kontrollera menyer och datumval i båda teman på små och stora skärmar, med stor text och på iPad.
+• Kontrollera menyer och datumval i båda teman på små och stora skärmar, med stor text och på iPad. Tomma vyer för aktier, utdelningar, krypto, tillgångar och historik centreras vågrätt och lodrätt i tillgängligt utrymme, med plats för navigeringen nedtill och stor text.
 
 Historiken börjar med denna uppdatering utan att återskapa tidigare aktivitet. Registrera försäljningar separat som kontanter. Modersmålsgranskning, verklig iCloud-synkronisering mellan enheter och flöden på fysiska enheter är inte verifierade. TestFlight-sandlådan kan inte verifiera äldre användares behörighet i produktion.
 

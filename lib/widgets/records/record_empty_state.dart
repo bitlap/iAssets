@@ -16,8 +16,15 @@ class RecordEmptyState extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    primary: false,
-    child: EmptyStateWidget(icon: icon, title: title, subtitle: subtitle),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => SingleChildScrollView(
+      primary: false,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: constraints.hasTightHeight ? constraints.maxHeight : 0,
+        ),
+        child: EmptyStateWidget(icon: icon, title: title, subtitle: subtitle),
+      ),
+    ),
   );
 }

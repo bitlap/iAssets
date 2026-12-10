@@ -1,5 +1,5 @@
 • Teste as alterações de nome e categoria, a apresentação de moedas e o restauro de cópias de segurança.
-• Verifique os menus e a seleção de datas nos dois temas, em ecrãs pequenos e grandes, com texto grande e no iPad.
+• Verifique os menus e a seleção de datas nos dois temas, em ecrãs pequenos e grandes, com texto grande e no iPad. Os estados vazios de ações, dividendos, criptomoedas, ativos e histórico ficam centrados na horizontal e na vertical na área disponível, com espaço para a navegação inferior e texto grande.
 
 O histórico começa com esta atualização, sem reconstituir o passado. Registe as vendas separadamente como numerário. A revisão por falantes nativos, a sincronização real do iCloud entre dispositivos e os percursos em aparelhos físicos não foram verificados. O ambiente de testes do TestFlight não verifica a elegibilidade de utilizadores antigos em produção.
 

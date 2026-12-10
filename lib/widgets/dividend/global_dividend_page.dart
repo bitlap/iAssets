@@ -1,3 +1,4 @@
+import '../common/sliver_empty_state.dart';
 import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
 import '../../models/calculator_models.dart';
@@ -162,46 +163,57 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
         onRefresh: _handleRefresh,
         color: AppColors.accent,
         backgroundColor: AppColors.surface,
-        child: SingleChildScrollView(
+        child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.only(bottom: 40),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 4),
-              DividendHeader(
-                overview: _overview,
-                currency: widget.selectedCurrency,
+          slivers: [
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 4),
+                  DividendHeader(
+                    overview: _overview,
+                    currency: widget.selectedCurrency,
+                  ),
+                  const SizedBox(height: 8),
+                  DividendFilterRow(
+                    filterMarket: _filterMarket,
+                    sortKey: _sortKey,
+                    sortAscending: _sortAscending,
+                    onFilterChanged: (m) => setState(() => _filterMarket = m),
+                    onSortChanged: _toggleSort,
+                  ),
+                  const SizedBox(height: 8),
+                ],
               ),
-              const SizedBox(height: 8),
-              DividendFilterRow(
-                filterMarket: _filterMarket,
-                sortKey: _sortKey,
-                sortAscending: _sortAscending,
-                onFilterChanged: (m) => setState(() => _filterMarket = m),
-                onSortChanged: _toggleSort,
-              ),
-              const SizedBox(height: 8),
-              if (items.isEmpty)
-                EmptyStateWidget(
+            ),
+            if (items.isEmpty)
+              SliverEmptyState(
+                child: EmptyStateWidget(
                   icon: Icons.attach_money,
                   title: StockConfig.dividendOverviewEmpty,
                   subtitle: StockConfig.dividendOverviewEmptyHint,
-                )
-              else
-                ...items.map(
-                  (item) => DividendStockSection(
-                    item: item,
-                    isExpanded: _expandedSymbol == item.symbol,
-                    onTap: () => setState(() {
-                      _expandedSymbol = _expandedSymbol == item.symbol
-                          ? null
-                          : item.symbol;
-                    }),
-                  ),
                 ),
+              )
+            else ...[
+              SliverList.list(
+                children: items
+                    .map(
+                      (item) => DividendStockSection(
+                        item: item,
+                        isExpanded: _expandedSymbol == item.symbol,
+                        onTap: () => setState(() {
+                          _expandedSymbol = _expandedSymbol == item.symbol
+                              ? null
+                              : item.symbol;
+                        }),
+                      ),
+                    )
+                    .toList(),
+              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 40)),
             ],
-          ),
+          ],
         ),
       ),
     );

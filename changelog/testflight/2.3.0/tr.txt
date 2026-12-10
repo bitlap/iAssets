@@ -1,5 +1,5 @@
 • Varlık adı ve kategori değişikliklerini, para birimi gösterimini ve yedek geri yüklemeyi test edin.
-• Küçük ve büyük ekranlarda, büyük metinle ve iPad’de her iki temanın menü genişliklerini ve tarih seçimini kontrol edin.
+• Küçük ve büyük ekranlarda, büyük metinle ve iPad’de her iki temanın menü genişliklerini ve tarih seçimini kontrol edin. Hisse, temettü, kripto, varlık ve geçmişin boş durumları, alt gezinme ve büyük metin için alan bırakılarak kullanılabilir bölümde yatay ve dikey olarak ortalanır.
 
 Geçmiş bu güncellemeyle başlar; eski işlemler oluşturulmaz. Satış gelirini ayrıca nakit olarak kaydedin. Ana dil incelemesi, gerçek cihazlar arası iCloud eşzamanlama ve fiziksel cihaz akışları doğrulanmadı. TestFlight test ortamı üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
 

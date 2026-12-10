@@ -1,5 +1,5 @@
 • Hãy thử đổi tên và danh mục tài sản, hiển thị tiền tệ và khôi phục bản sao lưu.
-• Kiểm tra độ rộng menu và chọn ngày ở cả hai giao diện trên màn hình nhỏ, lớn, với chữ lớn và trên iPad.
+• Kiểm tra độ rộng menu và chọn ngày ở cả hai giao diện trên màn hình nhỏ, lớn, với chữ lớn và trên iPad. Trạng thái trống của cổ phiếu, cổ tức, tiền mã hóa, tài sản và lịch sử nay được căn giữa theo cả hai chiều trong vùng còn lại, có chừa chỗ cho thanh điều hướng dưới và hỗ trợ chữ lớn.
 
 Lịch sử bắt đầu từ bản cập nhật này, không dựng lại quá khứ. Ghi riêng tiền bán vào tiền mặt. Chưa kiểm chứng việc hiệu đính bản ngữ, đồng bộ iCloud thực giữa thiết bị và quy trình trên máy thật. Môi trường thử nghiệm TestFlight không xác minh quyền của người dùng cũ trong môi trường chính thức.
 

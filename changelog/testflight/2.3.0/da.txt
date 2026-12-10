@@ -1,5 +1,5 @@
 • Test omdøbning af aktiver, kategoriændringer, valutavisning og gendannelse af sikkerhedskopier.
-• Kontrollér menuer og datovalg i begge temaer på små og store skærme, med stor tekst og på iPad.
+• Kontrollér menuer og datovalg i begge temaer på små og store skærme, med stor tekst og på iPad. Tomme visninger for aktier, udbytte, krypto, aktiver og historik centreres vandret og lodret i det tilgængelige område med plads til navigation nederst og stor tekst.
 
 Historikken starter med denne opdatering uden at genskabe tidligere aktivitet. Registrér salg separat som kontanter. Modersmålsrevision, reel iCloud-synkronisering mellem enheder og forløb på fysiske enheder er ikke verificeret. TestFlight-sandkassen kan ikke verificere ældre brugeres berettigelse i produktion.
 

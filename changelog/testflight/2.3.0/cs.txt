@@ -1,5 +1,5 @@
 • Otestujte přejmenování majetku, změny kategorií, zobrazení měn a obnovu záloh.
-• Zkontrolujte nabídky a výběr data v obou motivech na malých i velkých obrazovkách, s velkým písmem a na iPadu.
+• Zkontrolujte nabídky a výběr data v obou motivech na malých i velkých obrazovkách, s velkým písmem a na iPadu. Prázdné přehledy akcií, dividend, kryptoměn, majetku a historie jsou vycentrovány vodorovně i svisle v dostupné oblasti s místem pro dolní navigaci a velké písmo.
 
 Historie začíná touto aktualizací bez rekonstrukce minulosti. Prodeje zapisujte zvlášť jako hotovost. Korektura rodilým mluvčím, skutečná synchronizace iCloud mezi zařízeními a postupy na fyzických zařízeních nejsou ověřeny. Sandbox TestFlight nemůže ověřit nároky původních uživatelů v produkci.
 

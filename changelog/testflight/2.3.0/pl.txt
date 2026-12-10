@@ -1,5 +1,5 @@
 • Sprawdź zmiany nazw aktywów i kategorii, waluty oraz przywracanie kopii zapasowych.
-• Sprawdź szerokość menu i wybór daty w obu motywach na małych i dużych ekranach, z dużym tekstem oraz na iPadzie.
+• Sprawdź szerokość menu i wybór daty w obu motywach na małych i dużych ekranach, z dużym tekstem oraz na iPadzie. Puste widoki akcji, dywidend, kryptowalut, aktywów i historii są wyśrodkowane poziomo i pionowo w dostępnym obszarze, z miejscem na dolną nawigację i duży tekst.
 
 Historia zaczyna się od tej aktualizacji, bez odtwarzania przeszłości. Sprzedaż zapisuj osobno jako gotówkę. Nie zweryfikowano korekty przez rodzimych użytkowników języka, rzeczywistej synchronizacji iCloud między urządzeniami ani obsługi na urządzeniach fizycznych. Piaskownica TestFlight nie weryfikuje uprawnień dawnych użytkowników w środowisku produkcyjnym.
 
