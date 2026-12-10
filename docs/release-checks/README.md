@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | TestFlight | 2.3.0（43）内部组可用，32 个平台 locale 保存并回读 | [构建 43 内测](2.3.0-43-testflight.md) |
 | 归档 | 主 App／Widget、IPA、dSYM、完整日志独立保留 | [本轮证据](2.3.0-43-testflight.md) |
-| GitHub | PR #80 已合并且 CI 337 通过，本轮新 PR 随后创建并按授权合并 | [仓库 PR](https://github.com/bitlap/iAssets/pulls) |
+| GitHub | PR #80 已合并且 CI 337 通过，本轮修订与发布记录见 PR #81，CI 异步核对 | [本轮 PR](https://github.com/bitlap/iAssets/pull/81) |
 | App Store | 本轮仅内部测试，无送审或上架操作 | [发布范围](2.3.0-43-testflight.md) |
 | 人工验收 | 真机升级、云同步、购买、VoiceOver 与母语者审校仍未验证 | [逐语言与待测记录](2.3.0-43-testflight.md) |
 
