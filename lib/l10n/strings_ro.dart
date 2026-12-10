@@ -210,7 +210,7 @@ const Map<String, String> stringsRo = {
   "assetComingSoonDesc": "În curând",
   "stockTotalValue": "Valoarea de piata",
   "stockRecord": "Istoricul tranzacțiilor",
-  "stockMore": "Mai mult",
+  "stockMore": "Acțiuni",
   "stockSharesSuffix": "acțiuni",
   "stockDetailTradingActivity": "Activitate de tranzacționare",
   "stockDetailTotalCost": "Capital net investit",

@@ -210,7 +210,7 @@ const Map<String, String> stringsMs = {
   "assetComingSoonDesc": "Akan datang",
   "stockTotalValue": "Nilai Pasaran",
   "stockRecord": "Sejarah transaksi",
-  "stockMore": "Lagi",
+  "stockMore": "Tindakan",
   "stockSharesSuffix": "saham",
   "stockDetailTradingActivity": "Aktiviti Perdagangan",
   "stockDetailTotalCost": "Modal bersih yang dilaburkan",

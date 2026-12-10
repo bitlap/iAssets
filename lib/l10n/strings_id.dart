@@ -209,7 +209,7 @@ const Map<String, String> stringsId = {
   "assetComingSoonDesc": "Segera hadir",
   "stockTotalValue": "Nilai Pasar",
   "stockRecord": "Riwayat transaksi",
-  "stockMore": "Lebih lanjut",
+  "stockMore": "Tindakan",
   "stockSharesSuffix": "saham",
   "stockDetailTradingActivity": "Aktivitas Perdagangan",
   "stockDetailTotalCost": "Modal bersih yang diinvestasikan",

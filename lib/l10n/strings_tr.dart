@@ -212,7 +212,7 @@ const Map<String, String> stringsTr = {
   "assetComingSoonDesc": "Yakında",
   "stockTotalValue": "Piyasa Değeri",
   "stockRecord": "İşlem geçmişi",
-  "stockMore": "Daha Fazla",
+  "stockMore": "İşlemler",
   "stockSharesSuffix": "hisseler",
   "stockDetailTradingActivity": "Ticaret Faaliyeti",
   "stockDetailTotalCost": "Net yatırılan sermaye",

@@ -206,7 +206,7 @@ const Map<String, String> stringsAr = {
   "assetComingSoonDesc": "قريبا",
   "stockTotalValue": "القيمة السوقية",
   "stockRecord": "تاريخ المعاملات",
-  "stockMore": "المزيد",
+  "stockMore": "إجراءات",
   "stockSharesSuffix": "أسهم",
   "stockDetailTradingActivity": "نشاط التداول",
   "stockDetailTotalCost": "صافي رأس المال المستثمر",

@@ -208,7 +208,7 @@ const Map<String, String> stringsHi = {
   "assetComingSoonDesc": "जल्द आ रहा है",
   "stockTotalValue": "बाज़ार मूल्य",
   "stockRecord": "लेन-देन का इतिहास",
-  "stockMore": "अधिक",
+  "stockMore": "कार्रवाइयाँ",
   "stockSharesSuffix": "शेयर",
   "stockDetailTradingActivity": "ट्रेडिंग गतिविधि",
   "stockDetailTotalCost": "शुद्ध निवेशित पूंजी",

@@ -211,7 +211,7 @@ const Map<String, String> stringsIt = {
   "assetComingSoonDesc": "Prossimamente",
   "stockTotalValue": "Valore di mercato",
   "stockRecord": "Cronologia delle transazioni",
-  "stockMore": "Di più",
+  "stockMore": "Operazioni",
   "stockSharesSuffix": "azioni",
   "stockDetailTradingActivity": "Attività commerciale",
   "stockDetailTotalCost": "Capitale netto investito",

@@ -206,7 +206,7 @@ const Map<String, String> stringsTh = {
   "assetComingSoonDesc": "เร็วๆ นี้",
   "stockTotalValue": "มูลค่าตลาด",
   "stockRecord": "ประวัติการทำธุรกรรม",
-  "stockMore": "เพิ่มเติม",
+  "stockMore": "การดำเนินการ",
   "stockSharesSuffix": "หุ้น",
   "stockDetailTradingActivity": "กิจกรรมการซื้อขาย",
   "stockDetailTotalCost": "เงินลงทุนสุทธิ",

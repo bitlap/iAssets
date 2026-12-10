@@ -75,7 +75,7 @@ class DeleteStockDialog extends StatelessWidget {
   }
 }
 
-/// 更多操作对话框
+/// 股票操作菜单，与记录菜单共用底部弹窗及选项组件。
 class MoreOptionsDialog extends StatelessWidget {
   final StockModel stock;
   final VoidCallback onAdd;
@@ -102,7 +102,7 @@ class MoreOptionsDialog extends StatelessWidget {
     }
 
     return AppActionSheet(
-      title: StockConfig.opMoreActions,
+      title: StockConfig.stockMore,
       subtitle: '${stock.companyName} · ${stock.symbol} · ${stock.currency}',
       child: AppOptionList(
         children: [

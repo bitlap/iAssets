@@ -207,7 +207,7 @@ const Map<String, String> stringsZh = {
   // 股票卡片
   'stockTotalValue': '总市值',
   'stockRecord': '记录',
-  'stockMore': '更多',
+  'stockMore': '操作',
   'stockSharesSuffix': '股',
   'stockDetailTradingActivity': '交易统计',
   'stockDetailTotalCost': '净投入',

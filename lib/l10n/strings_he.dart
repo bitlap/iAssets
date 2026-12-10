@@ -205,7 +205,7 @@ const Map<String, String> stringsHe = {
   "assetComingSoonDesc": "בקרוב",
   "stockTotalValue": "ערך שוק",
   "stockRecord": "היסטוריית עסקאות",
-  "stockMore": "עוד",
+  "stockMore": "פעולות",
   "stockSharesSuffix": "מניות",
   "stockDetailTradingActivity": "פעילות מסחר",
   "stockDetailTotalCost": "הון מושקע נטו",

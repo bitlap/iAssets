@@ -13,9 +13,8 @@ import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
 import 'record_empty_state.dart';
 import '../common/action_sheet.dart';
-import '../common/form_sheet.dart';
 
-/// 操作记录标签页
+/// 不可编辑的股票操作记录列表
 class OperationRecordsTab extends StatefulWidget {
   final StockModel stock;
   final List<DividendRecord> dividendRecords;
@@ -223,32 +222,16 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
         context: context,
         builder: (_) => AppActionSheet(
           title: L10n.t('opAdjustPosition'),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppFormSpacing.field,
-            children: [
-              StockEntryHeader(stock: widget.stock),
-              PositionAdjustmentPreview(
-                stock: widget.stock,
-                beforeShares: adjustment.beforeShares,
-                beforeCost: adjustment.beforeCost,
-                shares: adjustment.shares,
-                cost: adjustment.cost,
-              ),
-              Text(
-                DateFormat(
-                  StockConfig.recordsDateTimePattern,
-                ).format(record.operationTime),
-                style: TextStyles.caption,
-                textAlign: TextAlign.center,
-              ),
-              Text(
-                L10n.t('positionAdjustmentHint'),
-                style: TextStyles.caption,
-                textAlign: TextAlign.center,
-              ),
-            ],
+          child: _detailContent(
+            record,
+            hint: L10n.t('positionAdjustmentHint'),
+            content: PositionAdjustmentPreview(
+              stock: widget.stock,
+              beforeShares: adjustment.beforeShares,
+              beforeCost: adjustment.beforeCost,
+              shares: adjustment.shares,
+              cost: adjustment.cost,
+            ),
           ),
         ),
       );
@@ -263,40 +246,60 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
           action: record.action,
           type: record.type,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppFormSpacing.field,
-          children: [
-            StockEntryHeader(stock: widget.stock),
-            _value(
-              StockConfig.recordsEditPrice,
-              record.amount,
-              currency: widget.stock.currency,
-            ),
-            _value(StockConfig.recordsEditShares, record.shares),
-            _value(
-              StockConfig.editFeeLabel,
-              record.fee,
-              currency: widget.stock.currency,
-            ),
-            Text(
-              DateFormat(
-                StockConfig.recordsDateTimePattern,
-              ).format(record.operationTime),
-              style: TextStyles.caption,
-              textAlign: TextAlign.center,
-            ),
-            Text(
-              StockConfig.recordsDeleteHint,
-              style: TextStyles.caption,
-              textAlign: TextAlign.center,
-            ),
-          ],
+        child: _detailContent(
+          record,
+          hint: StockConfig.recordsDeleteHint,
+          content: Column(
+            spacing: 8,
+            children: [
+              _value(
+                StockConfig.recordsEditPrice,
+                record.amount,
+                currency: widget.stock.currency,
+              ),
+              _value(StockConfig.recordsEditShares, record.shares),
+              _value(
+                StockConfig.editFeeLabel,
+                record.fee,
+                currency: widget.stock.currency,
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  /// 详情按内容收拢；时间统一置于末尾，正文过长时由弹窗滚动。
+  Widget _detailContent(
+    OperationRecord record, {
+    required String hint,
+    required Widget content,
+  }) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      StockEntryHeader(stock: widget.stock),
+      const SizedBox(height: 12),
+      content,
+      const SizedBox(height: 12),
+      Text(
+        hint,
+        key: const ValueKey('record-detail-hint'),
+        style: TextStyles.caption,
+        textAlign: TextAlign.center,
+      ),
+      const SizedBox(height: 6),
+      Text(
+        DateFormat(
+          StockConfig.recordsDateTimePattern,
+        ).format(record.operationTime),
+        key: const ValueKey('record-detail-time'),
+        style: TextStyles.caption,
+        textAlign: TextAlign.center,
+      ),
+    ],
+  );
 
   Widget _value(String label, double value, {String? currency}) => Row(
     children: [

@@ -199,7 +199,7 @@ const Map<String, String> stringsKo = {
   "assetComingSoonDesc": "곧 출시 예정",
   "stockTotalValue": "시장 가치",
   "stockRecord": "거래 내역",
-  "stockMore": "더보기",
+  "stockMore": "작업",
   "stockSharesSuffix": "주",
   "stockDetailTradingActivity": "거래 활동",
   "stockDetailTotalCost": "순투자금",

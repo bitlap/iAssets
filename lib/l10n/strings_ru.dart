@@ -212,7 +212,7 @@ const Map<String, String> stringsRu = {
   "assetComingSoonDesc": "Скоро",
   "stockTotalValue": "Рыночная стоимость",
   "stockRecord": "История транзакций",
-  "stockMore": "Подробнее",
+  "stockMore": "Действия",
   "stockSharesSuffix": "акции",
   "stockDetailTradingActivity": "Торговая деятельность",
   "stockDetailTotalCost": "Чистый вложенный капитал",

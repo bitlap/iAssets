@@ -209,7 +209,7 @@ const Map<String, String> stringsVi = {
   "assetComingSoonDesc": "Sắp có",
   "stockTotalValue": "Giá trị thị trường",
   "stockRecord": "Lịch sử giao dịch",
-  "stockMore": "Thêm",
+  "stockMore": "Thao tác",
   "stockSharesSuffix": "cổ phần",
   "stockDetailTradingActivity": "Hoạt động giao dịch",
   "stockDetailTotalCost": "Vốn đầu tư ròng",

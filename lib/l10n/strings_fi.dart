@@ -211,7 +211,7 @@ const Map<String, String> stringsFi = {
   "assetComingSoonDesc": "Tulossa pian",
   "stockTotalValue": "Markkina-arvo",
   "stockRecord": "Tapahtumahistoria",
-  "stockMore": "Lisää",
+  "stockMore": "Toiminnot",
   "stockSharesSuffix": "osakkeita",
   "stockDetailTradingActivity": "Kaupankäyntitoiminta",
   "stockDetailTotalCost": "Sijoitettu nettopääoma",

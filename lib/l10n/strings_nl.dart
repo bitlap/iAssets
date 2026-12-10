@@ -211,7 +211,7 @@ const Map<String, String> stringsNl = {
   "assetComingSoonDesc": "Binnenkort beschikbaar",
   "stockTotalValue": "Marktwaarde",
   "stockRecord": "Transactiegeschiedenis",
-  "stockMore": "Meer",
+  "stockMore": "Acties",
   "stockSharesSuffix": "aandelen",
   "stockDetailTradingActivity": "Handelsactiviteit",
   "stockDetailTotalCost": "Netto belegd kapitaal",

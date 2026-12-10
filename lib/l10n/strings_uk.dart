@@ -209,7 +209,7 @@ const Map<String, String> stringsUk = {
   "assetComingSoonDesc": "Скоро буде",
   "stockTotalValue": "Ринкова вартість",
   "stockRecord": "Історія транзакцій",
-  "stockMore": "більше",
+  "stockMore": "Дії",
   "stockSharesSuffix": "акції",
   "stockDetailTradingActivity": "Торгова діяльність",
   "stockDetailTotalCost": "Чистий вкладений капітал",

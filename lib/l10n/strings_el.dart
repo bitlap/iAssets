@@ -210,7 +210,7 @@ const Map<String, String> stringsEl = {
   "assetComingSoonDesc": "Προσεχώς",
   "stockTotalValue": "Αγοραία αξία",
   "stockRecord": "Ιστορικό συναλλαγών",
-  "stockMore": "Περισσότερα",
+  "stockMore": "Ενέργειες",
   "stockSharesSuffix": "μετοχές",
   "stockDetailTradingActivity": "Εμπορική Δραστηριότητα",
   "stockDetailTotalCost": "Καθαρό επενδεδυμένο κεφάλαιο",

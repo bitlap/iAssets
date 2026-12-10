@@ -213,7 +213,7 @@ const Map<String, String> stringsFil = {
   "assetComingSoonDesc": "Malapit na",
   "stockTotalValue": "Halaga sa Pamilihan",
   "stockRecord": "Kasaysayan ng transaksyon",
-  "stockMore": "Higit pa",
+  "stockMore": "Mga aksyon",
   "stockSharesSuffix": "pagbabahagi",
   "stockDetailTradingActivity": "Aktibidad sa pangangalakal",
   "stockDetailTotalCost": "Netong kapital na namuhunan",

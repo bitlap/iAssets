@@ -199,7 +199,7 @@ const Map<String, String> stringsJa = {
   "assetComingSoonDesc": "近日公開予定",
   "stockTotalValue": "市場価値",
   "stockRecord": "取引履歴",
-  "stockMore": "もっと見る",
+  "stockMore": "操作",
   "stockSharesSuffix": "株",
   "stockDetailTradingActivity": "取引活動",
   "stockDetailTotalCost": "純投資額",

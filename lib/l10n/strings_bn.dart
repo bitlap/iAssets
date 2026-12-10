@@ -209,7 +209,7 @@ const Map<String, String> stringsBn = {
   "assetComingSoonDesc": "শীঘ্রই আসছে",
   "stockTotalValue": "বাজার মূল্য",
   "stockRecord": "লেনদেনের ইতিহাস",
-  "stockMore": "আরও",
+  "stockMore": "কার্যক্রম",
   "stockSharesSuffix": "শেয়ার",
   "stockDetailTradingActivity": "ট্রেডিং কার্যকলাপ",
   "stockDetailTotalCost": "নিট বিনিয়োগকৃত মূলধন",

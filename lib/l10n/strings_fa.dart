@@ -209,7 +209,7 @@ const Map<String, String> stringsFa = {
   "assetComingSoonDesc": "به زودی",
   "stockTotalValue": "ارزش بازار",
   "stockRecord": "تاریخچه معاملات",
-  "stockMore": "بیشتر",
+  "stockMore": "عملیات",
   "stockSharesSuffix": "سهام",
   "stockDetailTradingActivity": "فعالیت تجاری",
   "stockDetailTotalCost": "سرمایه خالص سرمایه‌گذاری‌شده",

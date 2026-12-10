@@ -207,7 +207,7 @@ const Map<String, String> stringsCs = {
   "assetComingSoonDesc": "Již brzy",
   "stockTotalValue": "Tržní hodnota",
   "stockRecord": "Historie transakcí",
-  "stockMore": "více",
+  "stockMore": "Akce",
   "stockSharesSuffix": "akcií",
   "stockDetailTradingActivity": "Obchodní činnost",
   "stockDetailTotalCost": "Čistý investovaný kapitál",

@@ -210,7 +210,7 @@ const Map<String, String> stringsPl = {
   "assetComingSoonDesc": "Już wkrótce",
   "stockTotalValue": "Wartość rynkowa",
   "stockRecord": "Historia transakcji",
-  "stockMore": "Więcej",
+  "stockMore": "Działania",
   "stockSharesSuffix": "akcje",
   "stockDetailTradingActivity": "Działalność handlowa",
   "stockDetailTotalCost": "Zainwestowany kapitał netto",

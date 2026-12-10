@@ -217,7 +217,7 @@ const Map<String, String> stringsEn = {
   // 股票卡片
   'stockTotalValue': 'Market Value',
   'stockRecord': 'Records',
-  'stockMore': 'More',
+  'stockMore': 'Actions',
   'stockSharesSuffix': 'sh',
   'stockDetailTradingActivity': 'Trading Activity',
   'stockDetailTotalCost': 'Net Invested',

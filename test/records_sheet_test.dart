@@ -159,7 +159,7 @@ void main() {
       }
     });
 
-    testWidgets('记录菜单与更多共用选项，选择后关闭菜单并进入独立列表：$brightness', (tester) async {
+    testWidgets('记录菜单与操作共用选项，选择后关闭菜单并进入独立列表：$brightness', (tester) async {
       tester.view.physicalSize = const Size(320, 700);
       tester.view.devicePixelRatio = 1;
       tester.platformDispatcher.textScaleFactorTestValue = 2;
@@ -286,7 +286,18 @@ void main() {
       );
 
       final height = tester.getSize(find.byType(BottomSheet)).height;
-      expect(height, lessThan(800));
+      expect(height, lessThan(400));
+      final time = find.byKey(const ValueKey('record-detail-time'));
+      final hint = find.byKey(const ValueKey('record-detail-hint'));
+      expect(
+        tester.getRect(time).top,
+        closeTo(tester.getRect(hint).bottom + 6, .01),
+      );
+      expect(
+        tester.getRect(find.byType(BottomSheet)).bottom -
+            tester.getRect(time).bottom,
+        closeTo(12, .01),
+      );
       tester.view.physicalSize = const Size(390, 1500);
       await tester.pumpAndSettle();
       expect(

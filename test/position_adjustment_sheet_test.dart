@@ -103,6 +103,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PositionAdjustmentPreview), findsOneWidget);
     expect(find.byType(TextField), findsNothing);
+    final time = find.byKey(const ValueKey('record-detail-time'));
+    final hint = find.byKey(const ValueKey('record-detail-hint'));
+    expect(
+      tester.getRect(time).top,
+      closeTo(tester.getRect(hint).bottom + 6, .01),
+    );
     expect(
       find.byKey(const ValueKey('position-before-shares')),
       findsOneWidget,
