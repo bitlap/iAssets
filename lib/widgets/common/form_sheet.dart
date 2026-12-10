@@ -133,6 +133,7 @@ class AppFormFieldGroup extends StatelessWidget {
         Text(label, style: TextStyles.body13Grey)
       else
         Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Expanded(child: Text(label, style: TextStyles.body13Grey)),
             const SizedBox(width: 8),

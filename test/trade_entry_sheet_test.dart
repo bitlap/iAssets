@@ -194,6 +194,43 @@ void main() {
           final after = tester.getRect(find.byKey(ValueKey(pair.$2)));
           expect(after.top - before.bottom, closeTo(AppFormSpacing.field, .01));
         }
+        for (final key in [
+          'trade-price-group',
+          'trade-shares-group',
+          'trade-fee-group',
+        ]) {
+          final group = find.byKey(ValueKey(key));
+          final field = tester.widget<AppFormFieldGroup>(group);
+          final labelBounds = tester.getRect(
+            find.descendant(of: group, matching: find.text(field.label)),
+          );
+          final inputBounds = tester.getRect(
+            find.descendant(of: group, matching: find.byType(TextField)),
+          );
+          expect(
+            inputBounds.top - labelBounds.bottom,
+            closeTo(AppFormSpacing.label, .01),
+            reason: key,
+          );
+        }
+        final reference = find.byKey(const ValueKey('trade-reference-price'));
+        expect(tester.getSize(reference).height, greaterThanOrEqualTo(44));
+        final referenceLabel = tester.getRect(
+          find.descendant(
+            of: reference,
+            matching: find.text(L10n.t('entryReferencePrice')),
+          ),
+        );
+        final priceInput = tester.getRect(
+          find.descendant(
+            of: find.byKey(const ValueKey('trade-price-group')),
+            matching: find.byType(TextField),
+          ),
+        );
+        expect(
+          priceInput.top - referenceLabel.bottom,
+          closeTo(AppFormSpacing.label, .01),
+        );
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pumpAndSettle();
@@ -224,6 +261,23 @@ void main() {
           find.byKey(const ValueKey('trade-fee-group')),
         );
         await tester.pumpAndSettle();
+        for (final key in [
+          'trade-price-group',
+          'trade-shares-group',
+          'trade-fee-group',
+        ]) {
+          final group = find.byKey(ValueKey(key));
+          final field = tester.widget<AppFormFieldGroup>(group);
+          final labelBounds = tester.getRect(
+            find.descendant(of: group, matching: find.text(field.label)),
+          );
+          final inputBounds = tester.getRect(find.byWidget(field.child));
+          expect(
+            inputBounds.top - labelBounds.bottom,
+            closeTo(AppFormSpacing.label, .01),
+            reason: '$language/$mode/$key',
+          );
+        }
         expect(tester.takeException(), isNull, reason: '$language/$mode');
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pumpAndSettle();
