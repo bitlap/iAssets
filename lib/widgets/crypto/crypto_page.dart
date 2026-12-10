@@ -1,3 +1,4 @@
+import '../common/app_tap_surface.dart';
 import '../common/portfolio_section_heading.dart';
 import '../common/summary_metric.dart';
 import '../common/sliver_empty_state.dart';
@@ -342,15 +343,37 @@ class CryptoPageState extends State<CryptoPage>
                       if (_tab == 1)
                         const SizedBox(height: AppLayout.sectionGap),
                       if (_tab == 1)
-                        CheckboxListTile(
-                          contentPadding: EdgeInsets.zero,
-                          activeColor: AppColors.accent,
-                          checkColor: AppColors.onAccent,
-                          value: _hideSmall,
-                          onChanged: (v) => setState(() => _hideSmall = v!),
-                          title: Text(
-                            L10n.t('cryptoHideSmall'),
-                            style: TextStyles.bodySmall,
+                        MergeSemantics(
+                          child: AppTapSurface(
+                            key: const ValueKey('crypto-small-balance-filter'),
+                            minimumSize: Size.zero,
+                            scaleOnPress: false,
+                            onTap: () =>
+                                setState(() => _hideSmall = !_hideSmall),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    L10n.t('cryptoHideSmall'),
+                                    style: TextStyles.bodySmall,
+                                  ),
+                                ),
+                                const SizedBox(width: AppLayout.sectionGap),
+                                SizedBox.square(
+                                  dimension: 18,
+                                  child: Checkbox(
+                                    materialTapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    visualDensity: VisualDensity.compact,
+                                    activeColor: AppColors.accent,
+                                    checkColor: AppColors.onAccent,
+                                    value: _hideSmall,
+                                    onChanged: (v) =>
+                                        setState(() => _hideSmall = v!),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ...content.take(content.length - (trailingEmpty ? 1 : 0)),
@@ -425,6 +448,14 @@ class CryptoPageState extends State<CryptoPage>
             Expanded(child: Text(c.name, style: TextStyles.subtitle)),
             IconButton(
               tooltip: L10n.t('cryptoRemove'),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+              style: IconButton.styleFrom(
+                fixedSize: const Size.square(34),
+                minimumSize: Size.zero,
+                padding: EdgeInsets.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
               onPressed: () => _remove(c),
               icon: Icon(
                 Icons.link_off,
@@ -436,7 +467,7 @@ class CryptoPageState extends State<CryptoPage>
         ),
         if (error != null)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+            padding: const EdgeInsets.only(top: AppLayout.sectionGap),
             child: Text(
               cryptoError(error),
               style: TextStyles.bodySmall.copyWith(color: AppColors.danger),
@@ -532,7 +563,7 @@ class CryptoPageState extends State<CryptoPage>
         c.leadMarket == CryptoLeadMarket.spot) {
       return [
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.zero,
           child: Text(
             L10n.t('cryptoSpotLeadNoContracts'),
             style: TextStyles.bodySmall,
@@ -562,7 +593,6 @@ class CryptoPageState extends State<CryptoPage>
                 valueColor: p.isLong ? AppColors.rise : AppColors.fall,
                 sensitive: false,
               ),
-              const SizedBox(height: 6),
               _row(
                 L10n.t('cryptoQuantity'),
                 '${_decimal(p.quantity)} ${p.unit == 'contracts' ? L10n.t('cryptoUnitContracts') : p.unit}',
@@ -623,7 +653,8 @@ class CryptoPageState extends State<CryptoPage>
     Color? valueColor,
     bool sensitive = true,
   }) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 5),
+    // 相邻行各留一半内部间距，首尾由卡片补足至 8 点。
+    padding: const EdgeInsets.symmetric(vertical: AppLayout.listItemGap / 2),
     child: LayoutBuilder(
       builder: (context, constraints) {
         final valueStyle = TextStyles.subtitle.copyWith(color: valueColor);
@@ -673,7 +704,10 @@ class CryptoPageState extends State<CryptoPage>
     ),
   );
   Widget _card(Widget child) => Container(
-    padding: const EdgeInsets.all(12),
+    padding: const EdgeInsets.symmetric(
+      horizontal: 12,
+      vertical: AppLayout.sectionGap - AppLayout.listItemGap / 2,
+    ),
     decoration: BoxDecoration(
       color: CryptoStyle.panel,
       borderRadius: BorderRadius.circular(14),

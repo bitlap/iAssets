@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// 首页列表标题共用紧凑行高；长标题与辅助操作随字号自然增高。
+/// 标题按内容自然增高，避免最小行高在统一间距之外再叠加留白。
 class PortfolioSectionHeading extends StatelessWidget {
   final Widget title;
   final Widget? action;
@@ -8,21 +8,18 @@ class PortfolioSectionHeading extends StatelessWidget {
   const PortfolioSectionHeading({super.key, required this.title, this.action});
 
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(minHeight: 28),
-    child: Row(
-      children: [
-        Expanded(child: title),
-        if (action != null) ...[
-          const SizedBox(width: 8),
-          Flexible(
-            child: Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: action!,
-            ),
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(child: title),
+      if (action != null) ...[
+        const SizedBox(width: 8),
+        Flexible(
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: action!,
           ),
-        ],
+        ),
       ],
-    ),
+    ],
   );
 }

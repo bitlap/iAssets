@@ -71,7 +71,7 @@ void main() {
       final headingText = tester.getRect(find.text(L10n.t('assetListTitle')));
       expect(heading.left, 16);
       if (scale == 1 && sample.$1 == 1024) {
-        expect(heading.height, 28);
+        expect(heading.height, closeTo(headingText.height, .01));
         expect(headingText.center.dy, closeTo(heading.center.dy, .01));
       }
       final cash = tester.getRect(surface('cash'));
@@ -80,18 +80,16 @@ void main() {
       expect(cash.right, heading.right);
       expect(cash.top - heading.bottom, closeTo(8, .01));
       expect(current.top - cash.bottom, closeTo(8, .01));
-      expect(cash.height, greaterThanOrEqualTo(28));
+      expect(cash.height, greaterThanOrEqualTo(18));
       if (scale == 1 && sample.$1 == 1024) {
         Rect categoryText(String id) => tester.getRect(
           find.descendant(of: surface(id), matching: find.byType(Text)).first,
         );
         final firstText = categoryText('cash');
         final secondText = categoryText('current');
-        // 同时检查文字中心距，不能只靠外层容器的 8 点间距判定视觉一致。
-        expect(
-          firstText.center.dy - headingText.center.dy,
-          closeTo(secondText.center.dy - firstText.center.dy, .01),
-        );
+        // 检查实际文字边缘，不能用带额外内边距的行容器代替可见内容。
+        expect(firstText.top - headingText.bottom, closeTo(8, .01));
+        expect(secondText.top - firstText.bottom, closeTo(8, .01));
       }
       await tester.tap(surface('cash'));
       await tester.pumpAndSettle();

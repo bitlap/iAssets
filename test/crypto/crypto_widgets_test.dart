@@ -47,6 +47,145 @@ void main() {
           (call) async => testDirectory.path,
         );
   });
+  testWidgets('多账户的可见组件间距不叠加默认行高，卡片内容行间距为一半', (tester) async {
+    final time = DateTime(2026, 12, 10);
+    CryptoSnapshot snapshot(String uid) {
+      final base = fixtures.sample(time, uid: uid);
+      return CryptoSnapshot(
+        accountId: uid,
+        updatedAt: time,
+        balances: base.balances,
+        positions: base.positions,
+        wallets: [
+          CryptoWallet(
+            name: 'Spot',
+            kind: CryptoWalletKind.spot,
+            equityUsd: amount('11'),
+          ),
+          CryptoWallet(
+            name: 'USD-M',
+            kind: CryptoWalletKind.futures,
+            equityUsd: amount('22'),
+          ),
+          CryptoWallet(
+            name: 'Lead',
+            kind: CryptoWalletKind.lead,
+            equityUsd: amount('33'),
+          ),
+        ],
+      );
+    }
+
+    final reader = fixtures.FakeReader(snapshot('one'));
+    final store = CryptoStore(
+      reader: reader,
+      persistence: fixtures.MemoryPersistence(),
+      clock: () => time,
+    );
+    addTearDown(store.dispose);
+    await store.add(
+      await store.test(fixtures.connection(id: 'one', key: 'one')),
+    );
+    reader.snapshot = snapshot('two');
+    await store.add(
+      await store.test(fixtures.connection(id: 'two', key: 'two')),
+    );
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    for (final width in [320.0, 1024.0]) {
+      for (final scale in [1.0, 2.0]) {
+        tester.view.physicalSize = Size(width, 2200);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(Brightness.light),
+            home: MediaQuery(
+              data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+              child: Scaffold(
+                body: CryptoPage(
+                  store: store,
+                  currency: 'USD',
+                  onCurrencyChanged: (_) {},
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final title = tester.getRect(find.text(L10n.t('cryptoConnections')));
+        final dropdown = tester.getRect(find.byType(AppFilterDropdown<String>));
+        final pills = tester.getRect(
+          find.widgetWithText(FilterPill, L10n.t('cryptoOverview')),
+        );
+        expect(dropdown.top - title.bottom, closeTo(8, .01));
+        expect(pills.top - dropdown.bottom, closeTo(8, .01));
+        final remove = find.byTooltip(L10n.t('cryptoRemove')).first;
+        final account = find
+            .ancestor(of: remove, matching: find.byType(Row))
+            .first;
+        final nameHeight = tester.getRect(find.text('Account').first).height;
+        expect(
+          tester.getRect(account).height,
+          closeTo(nameHeight > 34 ? nameHeight : 34, .01),
+        );
+        expect(tester.getRect(account).top - pills.bottom, closeTo(8, .01));
+        final card = find
+            .byWidgetPredicate(
+              (widget) =>
+                  widget is Container &&
+                  widget.decoration is BoxDecoration &&
+                  (widget.decoration! as BoxDecoration).borderRadius ==
+                      BorderRadius.circular(14),
+            )
+            .first;
+        Rect contentRow(String label, String value) => tester
+            .getRect(find.descendant(of: card, matching: find.text(label)))
+            .expandToInclude(
+              tester.getRect(
+                find.descendant(of: card, matching: find.text(value)),
+              ),
+            );
+        final first = contentRow(L10n.t('cryptoBreakdownSpot'), r'$11');
+        final second = contentRow(L10n.t('cryptoUsdMarginedWallet'), r'$22');
+        final third = contentRow(L10n.t('cryptoAccountEquity'), r'$33');
+        expect(first.top - tester.getRect(card).top - .5, closeTo(8, .01));
+        expect(second.top - first.bottom, closeTo(4, .01));
+        expect(third.top - second.bottom, closeTo(4, .01));
+        expect(
+          tester.getRect(card).bottom - third.bottom - .5,
+          closeTo(8, .01),
+        );
+        await tester.tap(find.widgetWithText(FilterPill, L10n.t('cryptoSpot')));
+        await tester.pumpAndSettle();
+        final spotPill = tester.getRect(
+          find.widgetWithText(FilterPill, L10n.t('cryptoSpot')),
+        );
+        final search = tester.getRect(find.byType(TextField));
+        final toggle = tester.getRect(
+          find.byKey(const ValueKey('crypto-small-balance-filter')),
+        );
+        final spotAccount = tester.getRect(
+          find
+              .ancestor(
+                of: find.byTooltip(L10n.t('cryptoRemove')).first,
+                matching: find.byType(Row),
+              )
+              .first,
+        );
+        expect(search.top - spotPill.bottom, closeTo(8, .01));
+        expect(toggle.top - search.bottom, closeTo(8, .01));
+        expect(spotAccount.top - toggle.bottom, closeTo(8, .01));
+        await tester.tap(
+          find.byKey(const ValueKey('crypto-small-balance-filter')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isTrue);
+        expect(tester.takeException(), isNull);
+      }
+    }
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
   testWidgets('pull refresh delegates to the host refresh', (tester) async {
     final store = CryptoStore(
       reader: fixtures.FakeReader(fixtures.sample(DateTime.now())),
@@ -168,7 +307,7 @@ void main() {
         final headingText = tester.getRect(
           find.text(L10n.t('cryptoConnections')),
         );
-        expect(heading.height, 28);
+        expect(heading.height, closeTo(headingText.height, .01));
         expect(heading.left, 16);
         expect(headingText.center.dy, closeTo(heading.center.dy, .01));
         final cards = find.byWidgetPredicate(

@@ -47,7 +47,7 @@ void main() {
         final headingText = tester.getRect(
           find.text(StockConfig.stockMarketTitle),
         );
-        expect(heading.height, 28);
+        expect(heading.height, closeTo(headingText.height, .01));
         expect(heading.top, 0);
         expect(heading.left, 16);
         expect(headingText.center.dy, closeTo(heading.center.dy, .01));

@@ -67,6 +67,6 @@ TestFlight 构建 39 的[持仓校正](stock-position-adjustments.md)沿用上�
 
 ## 首页卡片紧凑布局
 
-三页顶部共用 `PortfolioSummaryContent`，标题、总金额、汇总及汇率栏的字号和间距统一；股票在同一布局中插入收益图。展开按钮为全宽 28 点行，上下各 4 点；资产分类使用可随字号撑高的紧凑行，与股票卡片共用 8 点列表间距。检查与截图范围见[本轮记录](implementation-checks/portfolio-summary-compact.md)。
+三页顶部共用 `PortfolioSummaryContent`，标题、总金额、汇总及汇率栏的字号和间距统一；股票在同一布局中插入收益图。展开按钮为全宽 28 点行，上下各 4 点；资产分类使用可随字号撑高的紧凑行，分类之间使用 8 点，股票列表及同分类卡片之间使用 4 点。检查与截图范围见[本轮记录](implementation-checks/portfolio-summary-compact.md)。
 
-最新首页列表标题共用 28 点最小高度和 16 号字；资产操作记录入口为紧凑行内操作，分类与标题两侧边界对齐，窄屏大字按内容增高。三页主要组件之间统一 8 点，卡片及分类内部统一 4 点；下拉刷新统一蓝色指示和主题背景。本轮组件间距、刷新提示及按钮译文修订尚未另行入包，验证范围见[仓库收尾审查](implementation-checks/repository-visual-localization-review.md)。
+最新首页列表标题使用 16 号字并按内容自然增高，不再附加固定行高；资产操作记录入口为紧凑行内操作，分类与标题两侧边界对齐，窄屏大字按内容增高。三页主要组件之间统一 8 点，卡片及分类内部统一 4 点；下拉刷新统一蓝色指示和主题背景。组件间距、刷新提示及按钮译文修订已随[构建 42 内测](release-checks/2.3.0-42-testflight.md)发布，验证范围见[仓库收尾审查](implementation-checks/repository-visual-localization-review.md)。
