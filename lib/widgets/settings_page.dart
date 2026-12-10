@@ -189,6 +189,9 @@ class _SettingsPageState extends State<SettingsPage> {
           ListenableBuilder(
             listenable: ProService.instance,
             builder: (context, _) => ListTile(
+              // 不叠加 ListTile 的默认双行高度；组间留白由下方统一控制。
+              minTileHeight: 44,
+              minVerticalPadding: 0,
               leading: Icon(
                 Icons.workspace_premium_outlined,
                 color: AppColors.accent,
