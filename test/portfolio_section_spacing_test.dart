@@ -1,3 +1,4 @@
+import 'package:assets/config/stock_config.dart';
 import 'dart:io';
 
 import 'package:assets/services/icloud_storage.dart';
@@ -64,7 +65,21 @@ void main() {
               )
               .first,
         );
-        expect(header.top - summary.bottom, closeTo(8, .01));
+        final title = tester.getRect(find.text(StockConfig.stockMarketTitle));
+        final filters = tester.getRect(
+          find.descendant(
+            of: find.byType(StockListHeader),
+            matching: find.byType(SingleChildScrollView),
+          ),
+        );
+        final columns = tester.getRect(
+          find.text(StockConfig.homeHoldingHeader),
+        );
+        expect(title.top - summary.bottom, closeTo(8, .01));
+        expect(filters.top - title.bottom, closeTo(8, .01));
+        expect(columns.top - filters.bottom, closeTo(8, .01));
+        expect(surface(0).top - columns.bottom, closeTo(8, .01));
+        expect(tester.widget<StockCard>(cards.first).isExpanded, isFalse);
         expect(surface(0).top - header.bottom, closeTo(8, .01));
         expect(surface(1).top - surface(0).bottom, closeTo(4, .01));
         expect(tester.takeException(), isNull);

@@ -108,7 +108,7 @@ class StockCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppLayout.listItemGap),
                   StockColumns(
                     name: Row(
                       children: [
@@ -128,11 +128,11 @@ class StockCard extends StatelessWidget {
             ),
           ),
           if (isExpanded) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: AppLayout.listItemGap),
             const AppDivider(),
             ..._buildExpandedDetails(),
             const AppDivider(),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppLayout.listItemGap),
             Row(
               children: [
                 Expanded(child: _buildRecordButton()),
@@ -183,7 +183,7 @@ class StockCard extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: TextStyles.caption,
         ),
-        const SizedBox(height: 2),
+        const SizedBox(height: AppLayout.listItemGap),
         Text(
           stock.symbol,
           style: TextStyles.smallBold.copyWith(fontWeight: FontWeight.bold),
@@ -208,7 +208,7 @@ class StockCard extends StatelessWidget {
               style: TextStyles.smallBold.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppLayout.listItemGap),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
@@ -245,7 +245,6 @@ class StockCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SizedBox(height: 4),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: AlignmentDirectional.centerEnd,
@@ -254,6 +253,7 @@ class StockCard extends StatelessWidget {
             style: TextStyles.smallBold.copyWith(color: profitColor),
           ),
         ),
+        const SizedBox(height: AppLayout.listItemGap),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: AlignmentDirectional.centerEnd,
@@ -334,7 +334,7 @@ class StockCard extends StatelessWidget {
     final stats = StockCalculator.calculateRecordStats(operationRecords);
     final totalCost = stats.netCost;
     return [
-      const SizedBox(height: 6),
+      const SizedBox(height: AppLayout.listItemGap),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(
@@ -358,9 +358,12 @@ class StockCard extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: AppLayout.listItemGap),
       Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: AppLayout.sectionGap,
+        ),
         decoration: BoxDecoration(
           color: AppColors.surfaceMuted,
           borderRadius: BorderRadius.circular(10),
@@ -384,7 +387,7 @@ class StockCard extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: AppLayout.listItemGap),
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -409,7 +412,7 @@ class StockCard extends StatelessWidget {
           ),
         ],
       ),
-      const SizedBox(height: 4),
+      const SizedBox(height: AppLayout.listItemGap),
     ];
   }
 
@@ -423,7 +426,7 @@ class StockCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(label, style: TextStyles.caption),
-        const SizedBox(height: 5),
+        const SizedBox(height: AppLayout.listItemGap),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: AlignmentDirectional.centerStart,

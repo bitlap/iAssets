@@ -770,7 +770,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
               ),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    16,
+                    AppLayout.sectionGap,
+                    16,
+                    0,
+                  ),
                   child: PortfolioSectionHeading(
                     key: const ValueKey('asset-list-heading'),
                     title: Wrap(
@@ -795,7 +800,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                       style: TextButton.styleFrom(
                         alignment: AlignmentDirectional.centerEnd,
                         padding: EdgeInsets.zero,
-                        minimumSize: const Size(0, 28),
+                        minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       onPressed: () => Navigator.push(
@@ -884,63 +889,58 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         ),
         child: AppTapSurface(
           scaleOnPress: false,
-          minimumSize: const Size(44, 28),
+          minimumSize: const Size(44, 0),
           onTap: () => _toggleSection(categoryId),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 28),
-            child: Row(
-              children: [
-                Icon(
-                  assetCategoryIcon(category),
-                  size: 18,
-                  color: assetCategoryColor(category),
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: label,
-                          style: TextStyles.listTileTitle.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
+          child: Row(
+            children: [
+              Icon(
+                assetCategoryIcon(category),
+                size: 18,
+                color: assetCategoryColor(category),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: label,
+                        style: TextStyles.listTileTitle.copyWith(
+                          fontWeight: FontWeight.w600,
                         ),
-                        TextSpan(
-                          text: '($count)',
-                          style: TextStyles.body13.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Flexible(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: SensitiveText(
-                      '$sym${CurrencyUtil.formatCompact(total)}',
-                      style: TextStyles.listTileTitle.copyWith(
-                        fontWeight: FontWeight.w600,
                       ),
-                      textAlign: TextAlign.end,
+                      TextSpan(
+                        text: '($count)',
+                        style: TextStyles.body13.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Flexible(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: SensitiveText(
+                    '$sym${CurrencyUtil.formatCompact(total)}',
+                    style: TextStyles.listTileTitle.copyWith(
+                      fontWeight: FontWeight.w600,
                     ),
+                    textAlign: TextAlign.end,
                   ),
                 ),
-                const SizedBox(width: 6),
-                Icon(
-                  expanded
-                      ? Icons.keyboard_arrow_up
-                      : Icons.keyboard_arrow_down,
-                  size: 18,
-                  color: AppColors.textTertiary,
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 6),
+              Icon(
+                expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                size: 18,
+                color: AppColors.textTertiary,
+              ),
+            ],
           ),
         ),
       ),
@@ -1100,54 +1100,60 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       onTap: onTap,
       trailing: !canRollover && !canChangeCategory
           ? null
-          : PopupMenuButton<Object>(
-              tooltip: AssetConfig.assetActions,
-              color: AppColors.surfaceMenu,
-              icon: Icon(
-                Icons.more_horiz,
-                size: 18,
-                color: AppColors.textSecondary,
+          : SizedBox(
+              height: 20,
+              child: PopupMenuButton<Object>(
+                tooltip: AssetConfig.assetActions,
+                color: AppColors.surfaceMenu,
+                icon: Icon(
+                  Icons.more_horiz,
+                  size: 18,
+                  color: AppColors.textSecondary,
+                ),
+                iconSize: 18,
+                padding: EdgeInsets.zero,
+                menuPadding: const EdgeInsets.symmetric(vertical: 4),
+                constraints: appTextMenuConstraints(context, [
+                  if (canRollover) AssetConfig.depositRollover,
+                  if (canChangeCategory) AssetConfig.categoryMove,
+                ], menuTextStyle),
+                onSelected: (action) {
+                  if (action == _AssetCardAction.rollover &&
+                      asset is TimeDeposit) {
+                    _onRolloverTD(asset);
+                  } else if (action == _AssetCardAction.changeCategory) {
+                    _onChangeCategory(asset);
+                  }
+                },
+                itemBuilder: (_) => [
+                  if (canRollover)
+                    PopupMenuItem<Object>(
+                      value: _AssetCardAction.rollover,
+                      height: 48,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      child: Text(
+                        AssetConfig.depositRollover,
+                        style: menuTextStyle,
+                      ),
+                    ),
+                  if (canChangeCategory)
+                    PopupMenuItem<Object>(
+                      value: _AssetCardAction.changeCategory,
+                      height: 48,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      child: Text(
+                        AssetConfig.categoryMove,
+                        style: menuTextStyle,
+                      ),
+                    ),
+                ],
               ),
-              iconSize: 18,
-              padding: EdgeInsets.zero,
-              menuPadding: const EdgeInsets.symmetric(vertical: 4),
-              constraints: appTextMenuConstraints(context, [
-                if (canRollover) AssetConfig.depositRollover,
-                if (canChangeCategory) AssetConfig.categoryMove,
-              ], menuTextStyle),
-              onSelected: (action) {
-                if (action == _AssetCardAction.rollover &&
-                    asset is TimeDeposit) {
-                  _onRolloverTD(asset);
-                } else if (action == _AssetCardAction.changeCategory) {
-                  _onChangeCategory(asset);
-                }
-              },
-              itemBuilder: (_) => [
-                if (canRollover)
-                  PopupMenuItem<Object>(
-                    value: _AssetCardAction.rollover,
-                    height: 48,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
-                    ),
-                    child: Text(
-                      AssetConfig.depositRollover,
-                      style: menuTextStyle,
-                    ),
-                  ),
-                if (canChangeCategory)
-                  PopupMenuItem<Object>(
-                    value: _AssetCardAction.changeCategory,
-                    height: 48,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
-                    ),
-                    child: Text(AssetConfig.categoryMove, style: menuTextStyle),
-                  ),
-              ],
             ),
     );
   }

@@ -71,6 +71,7 @@ class StockListHeader extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10.5),
             child: StockColumns(
               name: AppTapSurface(
+                minimumSize: const Size(44, 0),
                 onTap: () => onColumnTap('name'),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -102,6 +103,7 @@ class StockListHeader extends StatelessWidget {
                 ),
               ),
               holdings: AppTapSurface(
+                minimumSize: const Size(44, 0),
                 onTap: () => onColumnTap('holdings'),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -128,6 +130,7 @@ class StockListHeader extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerEnd,
                 child: AppTapSurface(
+                  minimumSize: const Size(44, 0),
                   onTap: () => onColumnTap('profit'),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,

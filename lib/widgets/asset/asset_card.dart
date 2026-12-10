@@ -52,7 +52,7 @@ class AssetCardFrame extends StatelessWidget {
           AppColors.surface,
         ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: color.withValues(alpha: .16)),
+        border: Border.all(color: color.withValues(alpha: .16), width: .5),
       ),
       child: Stack(
         children: [
@@ -69,7 +69,9 @@ class AssetCardFrame extends StatelessWidget {
             onTap: onTap,
             behavior: HitTestBehavior.opaque,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: const EdgeInsets.symmetric(
+                vertical: AppLayout.sectionGap,
+              ),
               child: Row(
                 children: [
                   leading ?? const SizedBox(width: 16),
@@ -100,7 +102,7 @@ class AssetCardFrame extends StatelessWidget {
                               ?trailing,
                             ],
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: AppLayout.listItemGap),
                           LayoutBuilder(
                             builder: (context, constraints) {
                               final stacked =
@@ -167,9 +169,9 @@ class AssetCardFrame extends StatelessWidget {
                             },
                           ),
                           if (createdAt != null || updatedAt != null) ...[
-                            const SizedBox(height: 10),
+                            const SizedBox(height: AppLayout.listItemGap),
                             const AppDivider(height: 1),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: AppLayout.listItemGap),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [

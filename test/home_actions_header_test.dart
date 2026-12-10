@@ -30,6 +30,44 @@ void main() {
     L10n.applyLanguage('zh');
     PrivacyService.instance.hideAmounts.value = false;
   });
+  testWidgets('顶部标题到汇总卡片不叠加底部内边距', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    for (final width in [320.0, 1024.0]) {
+      for (final scale in [1.0, 2.0]) {
+        tester.view.physicalSize = Size(width, 1200);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+              child: Scaffold(
+                body: Column(
+                  children: [
+                    header(),
+                    const SizedBox(height: 8),
+                    const SizedBox(
+                      key: ValueKey('summary-card-boundary'),
+                      height: 100,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final subtitle = tester.getRect(
+          find.text('最近更新：2026-12-09 21:30').first,
+        );
+        final summary = tester.getRect(
+          find.byKey(const ValueKey('summary-card-boundary')),
+        );
+        expect(summary.top - subtitle.bottom, closeTo(8, .01));
+        expect(tester.takeException(), isNull);
+      }
+    }
+  });
   for (final brightness in Brightness.values) {
     testWidgets('三页标题位置一致且只保留一个菜单按钮：$brightness', (tester) async {
       L10n.applyLanguage('zh');

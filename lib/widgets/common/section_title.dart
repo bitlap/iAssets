@@ -24,7 +24,7 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -87,7 +87,7 @@ class AnimatedHomeHeader extends StatelessWidget {
           ),
         );
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -141,7 +141,7 @@ class _HeaderTitle extends StatelessWidget {
         title,
         style: TextStyles.headline.copyWith(fontSize: 22, height: 1.2),
       ),
-      const SizedBox(height: 2),
+      const SizedBox(height: AppLayout.listItemGap),
       Text(
         subtitle,
         style: TextStyles.body13.copyWith(color: AppColors.textSecondary),

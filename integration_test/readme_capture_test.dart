@@ -98,11 +98,22 @@ void main() {
           secret: 'demo-no-real-secret',
           accountId: 'demo',
         );
+        const secondConnection = ExchangeConnection(
+          id: 'readme-second',
+          exchange: CryptoExchange.binance,
+          name: 'Reserve',
+          apiKey: 'demo-second-key',
+          secret: 'demo-no-real-secret',
+          accountId: 'demo-second',
+        );
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(
               const MethodChannel('org.bitlap.assets/crypto-storage'),
               (call) async => call.method == 'readConnections'
-                  ? jsonEncode([connection.toSecureJson()])
+                  ? jsonEncode([
+                      connection.toSecureJson(),
+                      secondConnection.toSecureJson(),
+                    ])
                   : null,
             );
         final stocks = [
@@ -363,6 +374,11 @@ void main() {
       },
       () => MockClient((request) async {
         final path = request.url.path, host = request.url.host;
+        final isSecondAccount = request.headers.entries.any(
+          (entry) =>
+              entry.key.toLowerCase() == 'x-mbx-apikey' &&
+              entry.value == 'demo-second-key',
+        );
         if (host == 'open.er-api.com') {
           return jsonResponse({
             'result': 'success',
@@ -421,7 +437,7 @@ void main() {
         }
         if (path == '/api/v3/account') {
           return jsonResponse({
-            'uid': 'demo',
+            'uid': isSecondAccount ? 'demo-second' : 'demo',
             'balances': [
               {'asset': 'BTC', 'free': '.25', 'locked': '0'},
               {'asset': 'ETH', 'free': '3', 'locked': '0'},
@@ -448,7 +464,7 @@ void main() {
         }
         if (path.endsWith('/balance')) {
           return jsonResponse([
-            {'accountAlias': 'demo-$host'},
+            {'accountAlias': '${isSecondAccount ? 'second' : 'demo'}-$host'},
           ]);
         }
         if (path.endsWith('/positionRisk')) {
