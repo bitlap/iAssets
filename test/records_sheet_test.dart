@@ -138,6 +138,9 @@ void main() {
           );
           final first = visibleCard(0);
           final second = visibleCard(1);
+          final list = tester.getRect(find.byType(ListView));
+          expect(first.top - list.top, closeTo(8, .01));
+          expect(list.bottom - second.bottom, closeTo(8, .01));
           expect(second.top - first.bottom, closeTo(4, .01));
           commonHeight ??= first.height;
           expect(first.height, closeTo(commonHeight, .01));

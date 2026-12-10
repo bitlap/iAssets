@@ -1,4 +1,7 @@
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/widgets/dividend/global_dividend_page.dart';
+import 'package:assets/widgets/dividend/dividend_filter_row.dart';
+import 'support/core_fixtures.dart';
 import 'package:assets/models/calculator_models.dart';
 import 'package:assets/widgets/dividend/dividend_header.dart';
 import 'package:assets/widgets/dividend/dividend_stock_section.dart';
@@ -87,6 +90,45 @@ void main() {
           expect(find.text('Yield on Cost'), findsNWidgets(3));
           expect(find.text('Trailing Dividend Yield'), findsNWidgets(3));
         }
+        // 在实际页面测量筛选栏到首卡片，避免卡片与页面留白叠加。
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(brightness: brightness),
+            home: MediaQuery(
+              data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
+              child: GlobalDividendPage(
+                stocks: [
+                  stock(symbol: 'AAA'),
+                  stock(symbol: 'BBB'),
+                ],
+                operationRecords: {
+                  'AAA': [trade()],
+                  'BBB': [trade()],
+                },
+                dividendRecords: {
+                  'AAA': [dividend()],
+                  'BBB': [dividend()],
+                },
+                selectedCurrency: 'USD',
+              ),
+            ),
+          ),
+        );
+        final actualSections = find.byType(DividendStockSection);
+        Rect actualCard(int index) => tester.getRect(
+          find
+              .descendant(
+                of: actualSections.at(index),
+                matching: find.byType(GestureDetector),
+              )
+              .first,
+        );
+        expect(
+          actualCard(0).top -
+              tester.getBottomLeft(find.byType(DividendFilterRow)).dy,
+          closeTo(8, .01),
+        );
+        expect(tester.takeException(), isNull);
       });
     }
   }
