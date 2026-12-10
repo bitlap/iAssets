@@ -312,6 +312,12 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     final after =
         (widget.mode == TradeEntryMode.open ? 0.0 : widget.stock.shares) +
         (_sell ? -(_q ?? 0.0) : _q ?? 0.0);
+    final priceField = AppNumberField(
+      controller: _price,
+      hintText: _dividend
+          ? StockConfig.dividendAmountHint
+          : StockConfig.editPricePlaceholder,
+    );
     return PopScope(
       canPop: !_saving,
       child: AppFormSheet(
@@ -334,17 +340,6 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           stock: widget.stock,
                           currency: _currency,
                         ),
-                        if (widget.canSelectCurrency)
-                          AppFormFieldGroup(
-                            label: L10n.t('customStockCurrency'),
-                            child: CompactCurrencySelector(
-                              currency: _currency,
-                              onChanged: (c) => setState(() {
-                                _referenceRequest++;
-                                _currency = c;
-                              }),
-                            ),
-                          ),
                         if (_dividend)
                           AppFormFieldGroup(
                             label: StockConfig.dividendDateLabel,
@@ -384,7 +379,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                         AppFormFieldGroup(
                           key: const ValueKey('trade-price-group'),
                           label:
-                              '${_dividend ? StockConfig.dividendAmountLabel : StockConfig.editPriceHint} · $_currency',
+                              '${_dividend ? StockConfig.dividendAmountLabel : StockConfig.editPriceHint}${widget.canSelectCurrency ? '' : ' · $_currency'}',
                           action: _dividend
                               ? null
                               : TextButton(
@@ -399,12 +394,21 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                     ),
                                   ),
                                 ),
-                          child: AppNumberField(
-                            controller: _price,
-                            hintText: _dividend
-                                ? StockConfig.dividendAmountHint
-                                : StockConfig.editPricePlaceholder,
-                          ),
+                          child: widget.canSelectCurrency
+                              ? Row(
+                                  children: [
+                                    Expanded(child: priceField),
+                                    const SizedBox(width: 8),
+                                    CompactCurrencySelector(
+                                      currency: _currency,
+                                      onChanged: (c) => setState(() {
+                                        _referenceRequest++;
+                                        _currency = c;
+                                      }),
+                                    ),
+                                  ],
+                                )
+                              : priceField,
                         ),
                         AppFormFieldGroup(
                           key: const ValueKey('trade-shares-group'),
