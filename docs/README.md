@@ -7,26 +7,26 @@
 | [多语言维护](localization.md) | 33 种语言、更新日志、产品描述源文件及平台映射。 |
 | [发布前检查清单](../RELEASE_CHECKLIST.md) | 各发布阶段的检查与问题处理规则。 |
 | [发布测试索引](release-testing.md) | 每项功能的测试入口、场景、设备与语言矩阵。 |
-| [发布记录索引](release-checks/README.md) | 最新内测、待审及 GitHub tag/Release 的时点与历史记录。 |
+| [发布记录索引](release-checks/index.md) | 最新内测、待审及 GitHub tag/Release 的时点与历史记录。 |
 | [iOS 发布指南](../scripts/README.md) | 签名、归档、TestFlight 上传及正式配置。 |
 | [Pro 说明](pro.md) / [购买测试](pro-testing.md) | 免费限制、权益、固定老用户分界、StoreKit 与沙盒验证。 |
 | [数字币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
 | [资产分类](asset-categories.md) | 分类、模板、估值方式、排序与迁移。 |
-| [记录菜单](implementation-checks/record-choice-menu.md) | 操作与派息独立底部列表、移除 Tab、共用「操作」选项样式（TestFlight 构建 39）。 |
-| [表单保存与记录权限](form-save-and-record-permissions.md) | 未修改时禁用保存、校正与交易记录只读、派息可编辑删除（TestFlight 构建 39）。 |
-| [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围（TestFlight 构建 39）。 |
+| [记录菜单](implementation-checks/record-choice-menu.md) | 操作与派息独立底部列表、移除 Tab、共用「操作」选项样式。 |
+| [表单保存与记录权限](form-save-and-record-permissions.md) | 未修改时禁用保存、校正与交易记录只读、派息可编辑删除。 |
+| [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围。 |
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
 | [交易表单与资产操作记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产操作快照及深浅主题。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
 | [仓库视觉、国际化与截图审查](implementation-checks/repository-visual-localization-review.md) | 主要组件 8 点、卡片 4 点，33 语言检查与三设备截图来源。 |
-| [数字币与资产逐行复查](implementation-checks/crypto-asset-row-spacing.md) | 信息行行高、操作记录筛选和卡片间距；构建 43 已发布。 |
-| [首页留白复查](implementation-checks/portfolio-spacing-audit.md) | 构建 40 的汇总、列表与底部避让检查；后续间距规则见仓库审查。 |
+| [数字币与资产逐行复查](implementation-checks/crypto-asset-row-spacing.md) | 信息行行高、操作记录筛选和卡片间距。 |
+| [首页留白复查](implementation-checks/portfolio-spacing-audit.md) | 首页汇总、列表与底部避让检查；后续间距规则见仓库审查。 |
 | [更新日志](../changelog/README.md) | 当前及历史版本说明，产品描述源文件。 |
 
-`docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [构建 27 后文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
+`docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
 仓库仅保留 README 使用的图片，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
 
 
-历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[构建 40 汇总布局](implementation-checks/portfolio-summary-compact.md)。
+历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[首页汇总布局](implementation-checks/portfolio-summary-compact.md)。

@@ -53,23 +53,14 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
 
-TestFlight 的 What to Test 在对应语言更新说明后追加测试重点与已知限制。源文件位于 `changelog/testflight/<版本>/<App 语言代码>.txt`，按实际构建号生成，例如：
+TestFlight 的 What to Test 保留两条测试重点与必要限制，可按构建选择省略重复的版本日志。生成方式、历史构建保护和翻译规则见 [测试说明维护](../changelog/testflight/README.md)。
 
 ```bash
-python3 scripts/testflight_release_notes.py --version 2.3.0 --build 44 --language en
-
-# 其他语言需先准备带版本标题和对应语言段的 <语言代码>.md
-python3 scripts/testflight_release_notes.py --version 2.3.0 --build 44 --language ja --translations-dir output/ios-releases/本轮目录/localized-changelog
+python3 scripts/testflight_release_notes.py --version <版本> --build <构建号> --language en
 python3 scripts/test_testflight_release_notes.py
 ```
 
-同版本后续内测可在 `changelog/testflight/<版本>/builds.json` 显式指定本构建的更新条目范围；构建 32 使用第 18—22 条，构建 33 使用第 23 条，构建 34 使用第 24—29 条，构建 35 使用第 30—34 条，构建 36 使用第 35—36 条，构建 37 使用第 37 条，构建 38 使用第 38—44 条，构建 39 使用第 45—48 条，构建 40 使用第 49—51 条，构建 41 使用第 52 条，构建 42 使用第 52—53 条，构建 43 使用第 54 条，构建 44 使用第 55—57 条，构建 45 使用第 55—60 条，构建 46 原计划第 61 条（仅预留、未上传），构建 47 使用第 61—63 条；完整 63 条仍保存在版本 changelog，第 58—60 条已进入构建 45；第 61—63 条股票搜索筛选与确认弹窗取消按钮边框修复、设置计算公式入口移除已进入[构建 47 内测](../docs/release-checks/2.3.0-47-testflight.md)。未配置范围的构建继续使用完整日志；历史构建必须从其对应源码生成，不能用当前文案覆盖。
-
-按后台实际可用的 locale 保存并回读每个字段，不能用本地翻译代表线上成功。[构建 44 内测](../docs/release-checks/2.3.0-44-testflight.md) 已发布第 55—57 条修订，32 个平台 locale 已保存并回读；逐语言状态、告警和真机待测项见发布记录。
-
-[内部测试包构建 42](../docs/release-checks/2.3.0-42-testflight.md) 对应 2.3.0+42，已通过 Apple 处理并在既有内部组可用；32 个平台语言说明保存并回读，33 种项目语言来源独立保留，fil/fa 无独立平台条目。归档、IPA、符号和完整日志保存在 `output/ios-releases/`，逐项结果见本次发布记录。
-
-[内部测试包构建 40](../docs/release-checks/2.3.0-40-testflight.md) 对应 2.3.0+40，已通过 Apple 处理并在既有内部组可用；32 个平台语言条目已保存并回读，fil/fa 无独立平台条目。本次归档、IPA、符号和完整日志独立保留于本地 `output/ios-releases/`。[内部测试包构建 39](../docs/release-checks/2.3.0-39-testflight.md) 对应 2.3.0+39，已通过 Apple 处理，32 个平台语言条目已保存并回读；33 种项目语言的本地来源按本次发布证据保留，fil/fa 无独立平台条目。Beta 产品描述是 App 级共享字段；测试说明绑定构建，更新旧构建前先核对其实际源码，不能把后续修复写成旧构建已有功能。2.3.0（28）、（29）、（30）、（31）、（32）、（33）、（34）、（35）、（36）、（37）、（38）及 2.2.0（10）、（22）、（23）、（24）、（26）及（27）的历史说明按各自源码保留；构建（27）对应自动转存、开关配色、卡片详情顺序及紧凑操作菜单的测试重点。重新生成旧构建说明时必须使用其对应提交的源文件；不能使用包含后续功能的当前文案。构建 9 保留原测试说明。平台未接受的语言需记录实际错误与回退，不伪造语言支持。
+按后台实际可用的 locale 保存并回读，不能用本地文件代表线上成功。Beta 产品描述为 App 级共享字段，测试说明绑定构建；发布前后核对旧构建说明及共享字段未被覆盖。逐次构建、平台拒绝、签名、处理状态及待验证项统一记录于 [发布记录](../docs/release-checks/index.md)。
 
 ## Pro 发布配置
 

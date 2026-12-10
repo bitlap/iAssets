@@ -18,30 +18,36 @@ def render(version, build, language, translations_dir=None):
     registry = dict(languages())
     if language not in registry:
         raise ValueError('Language is not in the app registry')
-    source = (ROOT / 'changelog' / f'{version}.md').read_text()
-    if not source.startswith(f'# {version}\n'):
-        raise ValueError('Changelog version heading does not match')
-    parts = re.split(r'^## (.+)\n', source, flags=re.M)
-    headings, texts = parts[1::2], parts[2::2]
-    if len(headings) != len(set(headings)):
-        raise ValueError('Duplicate language headings')
-    notes = dict(zip(headings, texts)).get(registry[language], '').strip()
-    # 发布时的其他语言译文单独归档，不写回三语版本日志，也不静默回退英文。
-    if not notes and translations_dir is not None:
-        translated = (Path(translations_dir) / f'{language}.md').read_text()
-        if not translated.startswith(f'# {version}\n'):
-            raise ValueError('Translation version heading does not match')
-        translated_parts = re.split(r'^## (.+)\n', translated, flags=re.M)
-        if translated_parts[1::2] != [registry[language]]:
-            raise ValueError('Translation language heading does not match')
-        notes = translated_parts[2].strip()
-    if not re.search(r'^- .+', notes, flags=re.M):
-        raise ValueError('Missing localized changelog section')
-    # 同一版本的后续内测只列本构建新增条目，完整版本日志继续保留。
-    ranges_path = ROOT / 'changelog' / 'testflight' / version / 'builds.json'
-    if ranges_path.exists():
-        scope = json.loads(ranges_path.read_text()).get(str(build))
-        if scope is not None:
+    profiles = ROOT / 'changelog' / 'testflight' / version / 'builds.json'
+    scope = json.loads(profiles.read_text()).get(str(build)) if profiles.exists() else None
+    if scope is not None and scope.get('historical'):
+        raise ValueError('Historical build: use its original release source commit')
+    include_changelog = scope.get('includeChangelog', True) if scope is not None else True
+    if type(include_changelog) is not bool:
+        raise ValueError('includeChangelog must be a boolean')
+    # 简洁模式复用全语言测试重点，不重复完整更新日志；旧范围须从原提交重建。
+    notes = ''
+    if include_changelog:
+        source = (ROOT / 'changelog' / f'{version}.md').read_text()
+        if not source.startswith(f'# {version}\n'):
+            raise ValueError('Changelog version heading does not match')
+        parts = re.split(r'^## (.+)\n', source, flags=re.M)
+        headings, texts = parts[1::2], parts[2::2]
+        if len(headings) != len(set(headings)):
+            raise ValueError('Duplicate language headings')
+        notes = dict(zip(headings, texts)).get(registry[language], '').strip()
+        # 发布时的其他语言译文单独归档，不写回三语版本日志，也不静默回退英文。
+        if not notes and translations_dir is not None:
+            translated = (Path(translations_dir) / f'{language}.md').read_text()
+            if not translated.startswith(f'# {version}\n'):
+                raise ValueError('Translation version heading does not match')
+            translated_parts = re.split(r'^## (.+)\n', translated, flags=re.M)
+            if translated_parts[1::2] != [registry[language]]:
+                raise ValueError('Translation language heading does not match')
+            notes = translated_parts[2].strip()
+        if not re.search(r'^- .+', notes, flags=re.M):
+            raise ValueError('Missing localized changelog section')
+        if scope is not None and 'entryStart' in scope:
             items = re.findall(r'^- .+$', notes, flags=re.M)
             start, end = scope['entryStart'], scope['entryEnd']
             if (type(start) is not int or type(end) is not int or
@@ -53,7 +59,7 @@ def render(version, build, language, translations_dir=None):
             'TestFlight' not in focus or
             'https://github.com/bitlap/iAssets/issues' not in focus):
         raise ValueError('Missing test focus, limitations or feedback link')
-    result = f'{version} ({build})\n\n{notes}\n\n{focus}\n'
+    result = '\n\n'.join(part for part in (f'{version} ({build})', notes, focus) if part) + '\n'
     if len(result.strip()) > 4000:
         raise ValueError('TestFlight notes exceed 4000 characters')
     return result
