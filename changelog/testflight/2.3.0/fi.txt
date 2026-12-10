@@ -1,5 +1,5 @@
-• Testaa nimien ja luokkien muutokset, valuuttojen näyttäminen ja varmuuskopioiden palautus.
-• Tarkista valikoiden leveydet ja päivämäärän valinta molemmissa teemoissa pienillä ja suurilla näytöillä, suurella tekstillä ja iPadilla. Osakkeiden, osinkojen, kryptovarojen, varallisuuden ja historian tyhjät näkymät keskitetään vaaka- ja pystysuunnassa käytettävään tilaan, alareunan navigointi ja suuri teksti huomioiden.
+• Käytä oikaisuja tukevaa versiota niitä sisältäville tiedoille; vanhempaan versioon palaaminen voi menettää oikaisutulokset. Testaa päivän voitto/tappio, tuottokaaviot ja varmuuskopion palautus ennen ja jälkeen oikaisun.
+• Tarkista, ettei muuttumattomia, palautettuja tai virheellisiä tietoja voi tallentaa; kaupat ja oikaisut vain luettavissa, osingot muokattavissa/poistettavissa. Testaa Kirjaukset/Toiminnot-valikot molemmissa teemoissa, eri näyttökoilla ja suurella tekstillä.
 
 Historia alkaa tästä päivityksestä, eikä vanhoja tapahtumia luoda. Kirjaa myynnit erikseen käteisvaroiksi. Äidinkielistä tarkistusta, todellista laitteiden välistä iCloud-synkronointia tai fyysisen laitteen työnkulkuja ei ole varmennettu. TestFlight-hiekkalaatikko ei varmista vanhojen käyttäjien oikeuksia tuotannossa.
 

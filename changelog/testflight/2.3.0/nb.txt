@@ -1,5 +1,5 @@
-• Test navne- og kategoriendringer, valutavisning og gjenoppretting av sikkerhetskopier.
-• Kontroller menyer og datovalg i begge temaer på små og store skjermer, med stor tekst og på iPad. Tomme visninger for aksjer, utbytte, krypto, aktiva og historikk sentreres vannrett og loddrett i det tilgjengelige området, med plass til navigasjonen nederst og stor tekst.
+• Bruk en versjon som støtter korrigeringer for data med slike poster; nedgradering kan miste resultatene. Test dagens gevinst/tap, avkastningsgrafer og gjenoppretting av sikkerhetskopier før og etter korrigering.
+• Kontroller at Lagre er deaktivert for uendrede, tilbakestilte eller ugyldige verdier; handler/korrigeringer er skrivebeskyttet og utbytter kan redigeres/slettes. Test Historikk/Handlinger i begge temaer, på små/store skjermer og med stor tekst.
 
 Historikken starter med denne oppdateringen uten å gjenskape tidligere aktivitet. Registrer salg separat som kontanter. Morsmålsgjennomgang, ekte iCloud-synkronisering mellom enheter og flyt på fysiske enheter er ikke verifisert. TestFlight-sandkassen kan ikke verifisere eldre brukeres rettigheter i produksjon.
 
