@@ -66,7 +66,7 @@ class SettingsService {
     return _cache!;
   }
 
-  static Future<void> _save() async {
+  static Future<void> _save({bool requireSuccess = false}) async {
     if (_cache == null) return;
     final path = await _getPath();
     final file = File('$path/settings.json');
@@ -74,6 +74,7 @@ class SettingsService {
       await file.writeAsString(jsonEncode(_cache));
     } catch (e) {
       debugPrint('[SettingsService] ===> 写入设置失败: $e');
+      if (requireSuccess) rethrow;
     }
   }
 
@@ -183,8 +184,14 @@ class SettingsService {
     List<Map<String, dynamic>> categories,
   ) async {
     final settings = await _load();
-    settings[keyAssetCategories] = categories;
-    await _save();
+    final previous = Map<String, dynamic>.from(settings);
+    try {
+      settings[keyAssetCategories] = categories;
+      await _save(requireSuccess: true);
+    } catch (_) {
+      _cache = previous;
+      rethrow;
+    }
   }
 
   /// 读取默认手续费类型

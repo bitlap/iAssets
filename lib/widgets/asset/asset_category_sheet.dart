@@ -1,3 +1,5 @@
+import '../common/app_filter_dropdown.dart';
+import '../common/app_menu_layout.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import 'package:flutter/material.dart';
@@ -123,8 +125,15 @@ class _CategorySheetState extends State<_CategorySheet> {
   Future<void> _rename(AssetCategory category) async {
     final name = await showRenameAssetCategoryDialog(context, category);
     if (name == null || !mounted) return;
-    if (!await widget.onRename(category, name)) {
-      if (mounted) CenterToast.error(context, AssetConfig.categoryNameInvalid);
+    try {
+      if (!await widget.onRename(category, name)) {
+        if (mounted) {
+          CenterToast.error(context, AssetConfig.categoryNameInvalid);
+        }
+        return;
+      }
+    } catch (_) {
+      if (mounted) CenterToast.error(context, AssetConfig.assetSaveFailed);
       return;
     }
     setState(() {
@@ -326,8 +335,14 @@ Widget _templateRegionMenu({
     initialValue: value,
     position: PopupMenuPosition.under,
     offset: const Offset(0, 4),
-    constraints: BoxConstraints.tightFor(width: constraints.maxWidth),
+    constraints: appMenuConstraints(
+      context,
+      ['global', 'US', 'HK', 'CN'].map(AssetConfig.regionLabel),
+      style: TextStyles.bodyRegular,
+      extraWidth: 50,
+    ),
     color: AppColors.surfaceMenu,
+    surfaceTintColor: Colors.transparent,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12),
       side: BorderSide(color: AppColors.overlayBorder),
@@ -337,6 +352,7 @@ Widget _templateRegionMenu({
       for (final region in ['global', 'US', 'HK', 'CN'])
         PopupMenuItem(
           value: region,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
               Expanded(
@@ -345,8 +361,13 @@ Widget _templateRegionMenu({
                   style: TextStyles.bodyRegular,
                 ),
               ),
-              if (region == value)
-                Icon(Icons.check, size: 18, color: AppColors.textPrimary),
+              const SizedBox(width: 8),
+              SizedBox(
+                width: 18,
+                child: region == value
+                    ? Icon(Icons.check, size: 18, color: AppColors.textPrimary)
+                    : null,
+              ),
             ],
           ),
         ),
@@ -489,17 +510,9 @@ Widget _categoryDropdown<T>({
   required T value,
   required List<DropdownMenuItem<T>> items,
   required ValueChanged<T?> onChanged,
-}) => Builder(
-  builder: (context) => DropdownButtonFormField<T>(
-    initialValue: value,
-    isExpanded: true,
-    borderRadius: BorderRadius.circular(12),
-    menuMaxHeight: MediaQuery.sizeOf(context).height * .45,
-    dropdownColor: AppColors.surfaceMenu,
-    iconEnabledColor: AppColors.textSecondary,
-    style: TextStyles.bodyRegular,
-    decoration: appInputDecoration(),
-    items: items,
-    onChanged: onChanged,
-  ),
+}) => AppFilterDropdown<T>(
+  value: value,
+  items: items,
+  style: TextStyles.bodyRegular,
+  onChanged: onChanged,
 );

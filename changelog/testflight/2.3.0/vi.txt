@@ -1,5 +1,5 @@
-• Căn chỉnh tiêu đề trang Cổ phiếu, Tiền mã hóa và Tài sản; gom lịch sử cổ tức, nhập/xuất, ẩn số tiền và cài đặt vào menu có biểu tượng, tự điều chỉnh độ rộng theo nội dung. Các bộ chọn tiền tệ ngoài trang Cài đặt dùng chung danh sách thả xuống, với tỷ giá bằng chữ nhỏ bên dưới mỗi tiền tệ.
-• Cổ phiếu, cổ tức, tiền mã hóa, tài sản và bản ghi cổ tức dùng chung trạng thái trống căn giữa, thống nhất biểu tượng và khoảng cách, giảm khoảng trắng và hỗ trợ chữ lớn. Bộ lọc lịch sử tài sản nay có cả tài sản hiện tại chưa có thao tác; vẫn tra cứu được lịch sử tài sản đã xóa. Sửa lỗi “Chọn từ Tệp” của cổ phiếu tùy chỉnh mở Ảnh; nay có thể chọn ảnh qua trình chọn tệp hệ thống. Thống nhất khoảng cách và đường phân cách trong menu thao tác, bỏ khoảng trắng thừa trước tùy chọn xóa và khôi phục.
+• Hãy thử đổi tên và danh mục tài sản, hiển thị tiền tệ và khôi phục bản sao lưu.
+• Kiểm tra độ rộng menu và chọn ngày ở cả hai giao diện trên màn hình nhỏ, lớn, với chữ lớn và trên iPad.
 
 Lịch sử bắt đầu từ bản cập nhật này, không dựng lại quá khứ. Ghi riêng tiền bán vào tiền mặt. Chưa kiểm chứng việc hiệu đính bản ngữ, đồng bộ iCloud thực giữa thiết bị và quy trình trên máy thật. Môi trường thử nghiệm TestFlight không xác minh quyền của người dùng cũ trong môi trường chính thức.
 

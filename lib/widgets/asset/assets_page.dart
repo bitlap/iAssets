@@ -1,3 +1,4 @@
+import '../../services/settings_service.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import 'asset_activity_page.dart';
@@ -704,8 +705,21 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     final index = _categories.indexWhere((item) => item.id == category.id);
     if (index < 0) return false;
     setState(() => _categories[index] = category.renamed(trimmed));
-    await _saveSectionOrder();
-    return true;
+    try {
+      await _saveSectionOrder();
+      return true;
+    } catch (_) {
+      // 分类文件可能已保存、日志暂时失败；界面按实际持久化结果恢复。
+      final saved = await SettingsService.getAssetCategories();
+      final matches = saved.where((item) => item['id'] == category.id);
+      final persisted = matches.isEmpty
+          ? category
+          : AssetCategory.fromJson(matches.first) ?? category;
+      if (mounted) {
+        setState(() => _categories[index] = persisted);
+      }
+      rethrow;
+    }
   }
 
   Future<bool> _deleteCategory(AssetCategory category) async {

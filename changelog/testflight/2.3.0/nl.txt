@@ -1,5 +1,5 @@
-• De titels van Aandelen, Crypto en Vermogen zijn uitgelijnd. Dividendgeschiedenis, import/export, bedragprivacy en instellingen staan in een menu met pictogrammen dat zich aan de inhoud aanpast. Buiten Instellingen gebruiken valutakiezers dezelfde keuzelijst, met de wisselkoers in kleinere tekst onder elke valuta.
-• Aandelen, dividenden, crypto, vermogen en dividendboekingen delen gecentreerde lege toestanden met gelijke pictogrammen en afstanden, minder witruimte en ondersteuning voor grote tekst. Het filter voor vermogensgeschiedenis bevat nu ook huidige bezittingen zonder activiteit; verwijderde bezittingen blijven in de geschiedenis beschikbaar. Bij aangepaste aandelen opent “Kiezen uit Bestanden” nu de systeembestandskiezer in plaats van Foto’s. Afstanden en scheidingslijnen in actiemenu’s zijn gelijkgetrokken; extra ruimte vóór verwijderen en terugzetten is verwijderd.
+• Test het hernoemen van activa, categoriewijzigingen, valutaweergave en het terugzetten van back-ups.
+• Controleer menu’s en datumselectie in beide thema’s op kleine en grote schermen, met grote tekst en op iPad.
 
 De historie begint bij deze update, zonder eerdere activiteiten te reconstrueren. Leg verkopen apart vast als liquide middelen. Controle door moedertaalsprekers, echte iCloud-synchronisatie tussen apparaten en stappen op fysieke apparaten zijn niet geverifieerd. De TestFlight-sandbox verifieert geen rechten van bestaande gebruikers in productie.
 

@@ -1,5 +1,5 @@
-• Die Titel von Aktien, Krypto und Vermögen sind einheitlich ausgerichtet. Dividendenverlauf, Import/Export, Betragsanzeige und Einstellungen stehen in einem Symbolmenü mit inhaltsabhängiger Breite. Außerhalb der Einstellungen verwenden Währungsauswahlen dasselbe Dropdown; der Wechselkurs steht kleiner unter der jeweiligen Währung.
-• Aktien, Dividenden, Krypto, Vermögen und Dividendenbuchungen haben zentrierte Leerzustände mit einheitlichen Symbolen und Abständen, weniger Leerraum und Unterstützung für große Schrift. Der Filter für Vermögensaktivitäten enthält jetzt auch bestehende Vermögenswerte ohne Einträge; gelöschte Werte bleiben im Verlauf abrufbar. Bei eigenen Aktien öffnet „Aus Dateien wählen“ nun die Dateiauswahl des Systems statt Fotos. Abstände und Trennlinien in Aktionsdialogen sind einheitlich; zusätzlicher Leerraum vor Löschen und Wiederherstellen wurde entfernt.
+• Bitte Namen und Kategorien ändern sowie Währungsanzeige und Wiederherstellung aus Sicherungen testen.
+• Menübreiten und Datumsauswahl in beiden Designs auf kleinen und großen Bildschirmen, mit großer Schrift und auf dem iPad prüfen.
 
 Die Historie beginnt mit diesem Update; frühere Vorgänge werden nicht rekonstruiert. Verkaufserlöse separat als Barvermögen erfassen. Muttersprachliche Prüfung, echte geräteübergreifende iCloud-Synchronisierung und Abläufe auf realen Geräten sind nicht verifiziert. Die TestFlight-Sandbox kann die Berechtigung bestehender Nutzer in Produktion nicht prüfen.
 

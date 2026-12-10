@@ -1,3 +1,6 @@
+import 'package:assets/config/asset_config.dart';
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
+import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_category.dart';
@@ -7,6 +10,75 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final scenario in [
+    (Brightness.dark, 320.0, 1.4, 'zh'),
+    (Brightness.light, 1024.0, 1.0, 'zh'),
+    (Brightness.dark, 320.0, 2.0, 'de'),
+  ]) {
+    testWidgets('估值方式菜单按内容定宽并支持选择：$scenario', (tester) async {
+      L10n.applyLanguage(scenario.$4);
+      AppColors.applyBrightness(scenario.$1);
+      tester.view.physicalSize = Size(scenario.$2, 1000);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = scenario.$3;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+        L10n.applyLanguage('zh');
+      });
+      AssetCategory? created;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(scenario.$1),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showAssetCategorySheet(
+                  context,
+                  categories: AssetCategory.builtIns,
+                  onCreate: (category) async {
+                    created = category;
+                    return true;
+                  },
+                  onRename: (_, _) async => true,
+                  onDelete: (_) async => true,
+                ),
+                child: const Text('Open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(AssetConfig.categoryCustom));
+      await tester.tap(find.text(AssetConfig.categoryCustom));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, 'Preview');
+      final selector = find.byType(AppFilterDropdown<AssetType>);
+      await tester.ensureVisible(selector);
+      await tester.tap(selector);
+      await tester.pumpAndSettle();
+      final option = find.text(AssetConfig.categoryValueNav).last;
+      final bounds = tester.getRect(
+        find.ancestor(of: option, matching: find.byType(ClipRRect)).first,
+      );
+      expect(bounds.width, lessThanOrEqualTo(360));
+      expect(bounds.left, greaterThanOrEqualTo(0));
+      expect(bounds.right, lessThanOrEqualTo(scenario.$2));
+      if (scenario.$4 == 'zh') {
+        expect(bounds.width, lessThan(tester.getSize(selector).width));
+      }
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(L10n.t('btnSave')));
+      await tester.tap(find.text(L10n.t('btnSave')));
+      await tester.pumpAndSettle();
+      expect(created?.calculationType, AssetType.wealthProduct);
+      expect(tester.takeException(), isNull);
+    });
+  }
   testWidgets('custom category can be created on a narrow English screen', (
     tester,
   ) async {

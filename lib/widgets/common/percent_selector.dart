@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
+import 'app_menu_layout.dart';
 
 Widget buildPercentSelector(
   BuildContext context,
@@ -27,8 +28,11 @@ Widget buildPercentSelector(
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(color: AppColors.overlayBorder),
             ),
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(context).height * .45,
+            constraints: appMenuConstraints(
+              context,
+              values.map((v) => '${v.toInt()}%'),
+              style: TextStyles.body13.copyWith(fontWeight: FontWeight.w600),
+              extraWidth: 56,
             ),
             items: values.map((v) {
               final isSel = v == selected;
@@ -48,10 +52,14 @@ Widget buildPercentSelector(
                           : null,
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      '${v.toInt()}%',
-                      style: TextStyles.body13.copyWith(
-                        fontWeight: isSel ? FontWeight.w600 : FontWeight.normal,
+                    Flexible(
+                      child: Text(
+                        '${v.toInt()}%',
+                        style: TextStyles.body13.copyWith(
+                          fontWeight: isSel
+                              ? FontWeight.w600
+                              : FontWeight.normal,
+                        ),
                       ),
                     ),
                   ],

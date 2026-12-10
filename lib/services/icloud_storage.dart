@@ -358,6 +358,7 @@ class IcloudStorage {
         );
         await writeJson(_localPath!, assetStateFile, [
           {
+            ...state.single,
             'version': 1,
             'assets': assetsToJson(updated),
             'activity': [
@@ -440,8 +441,39 @@ class IcloudStorage {
         .toList();
   }
 
+  static Future<Map<String, String>> _categoryNames() async => {
+    for (final category in await SettingsService.getAssetCategories())
+      if (category['customName'] is String &&
+          (category['customName'] as String).trim().isNotEmpty)
+        category['id'] as String: category['customName'] as String,
+  };
+
+  /// 分类保存与日志比较串行执行，避免快速连续改名丢失中间变化。
+  static Future<void> saveAssetCategoryChanges(Future<void> Function() save) =>
+      _withAssetLock(() async {
+        await _refreshAssetCategoryActivity(ensureBaseline: true);
+        await save();
+        await _refreshAssetCategoryActivity();
+      });
+
   static Future<List<AssetActivity>> loadAssetActivity() =>
-      _withAssetLock(_readActivity);
+      _withAssetLock(() async {
+        await _refreshAssetCategoryActivity();
+        return _readActivity();
+      });
+
+  static Future<void> _refreshAssetCategoryActivity({
+    bool ensureBaseline = false,
+  }) async {
+    final assets = await _readAssets();
+    final state = await _readAssetState();
+    final names = await _categoryNames();
+    final savedNames = state.isEmpty ? null : state.single['categoryNames'];
+    if (savedNames is Map ? !mapEquals(savedNames, names) : ensureBaseline) {
+      // 分类与日志属于不同文件；失败后保留旧基线，下次读取可安全重试。
+      await _writeAssets(assets, requireSuccess: true);
+    }
+  }
 
   static Future<void> annotateAssetActivity(
     String id,
@@ -462,31 +494,22 @@ class IcloudStorage {
     List<AssetActivity>? restoredActivity,
   }) async {
     final previous = await _readAssets();
-    final categoryNames = <String, String>{
-      for (final category in await SettingsService.getAssetCategories())
-        if (category['customName'] is String)
-          category['id'] as String: category['customName'] as String,
-    };
-    Map<String, dynamic>? snapshot(Map<String, dynamic>? data) => data == null
-        ? null
-        : {
-            ...data,
-            if (categoryNames[data['categoryId']] != null)
-              '_categoryName': categoryNames[data['categoryId']],
-          };
+    final categoryNames = await _categoryNames();
+    final state = await _readAssetState();
+    final storedNames = state.isEmpty ? null : state.single['categoryNames'];
+    final previousNames = storedNames is Map
+        ? storedNames.cast<String, String>()
+        : categoryNames;
     final activity =
         restoredActivity ??
         [
           ...await _readActivity(),
-          for (final change in AssetActivity.changes(previous, assets))
-            AssetActivity(
-              id: change.id,
-              assetId: change.assetId,
-              action: change.action,
-              time: change.time,
-              before: snapshot(change.before),
-              after: snapshot(change.after),
-            ),
+          ...AssetActivity.changes(
+            previous,
+            assets,
+            beforeCategoryNames: previousNames,
+            afterCategoryNames: categoryNames,
+          ),
         ];
     // 余额与操作记录一起原子保存，也覆盖清空全部资产的情况。
     // 提交成功后，旧格式文件仅作为兼容镜像写入。
@@ -494,6 +517,7 @@ class IcloudStorage {
       {
         'version': 1,
         'assets': assetsToJson(assets),
+        'categoryNames': categoryNames,
         'activity': activity.map((record) => record.toJson()).toList(),
       },
     ], requireSuccess: true);

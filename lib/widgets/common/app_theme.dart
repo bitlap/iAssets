@@ -79,6 +79,30 @@ class AppTheme {
       datePickerTheme: DatePickerThemeData(
         backgroundColor: isDark ? AppColors.darkPanel : surface,
         surfaceTintColor: Colors.transparent,
+        // “今天”的默认描边会叠在选中蓝底上，统一用文字颜色区分未选中的今天。
+        todayBorder: BorderSide.none,
+        dayShape: const WidgetStatePropertyAll(CircleBorder()),
+        dayForegroundColor: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.selected) ? AppColors.onAccent : null,
+        ),
+        dayBackgroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.primaryButton
+              : null,
+        ),
+        todayForegroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? textSecondary.withValues(alpha: .38)
+              : states.contains(WidgetState.selected)
+              ? AppColors.onAccent
+              : accent,
+        ),
+        todayBackgroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.primaryButton
+              : Colors.transparent,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(

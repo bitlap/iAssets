@@ -50,10 +50,12 @@ class AssetDataManager {
     List<AssetCategory> categories,
     List<String> order,
   ) async {
-    await SettingsService.setAssetCategories(
-      categories.map((category) => category.toJson()).toList(),
-    );
-    await SettingsService.setAssetSectionOrder(order);
+    await IcloudStorage.saveAssetCategoryChanges(() async {
+      await SettingsService.setAssetCategories(
+        categories.map((category) => category.toJson()).toList(),
+      );
+      await SettingsService.setAssetSectionOrder(order);
+    });
     await IcloudStorage.saveSettings();
   }
 

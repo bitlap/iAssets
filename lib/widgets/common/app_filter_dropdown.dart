@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 import 'form_sheet.dart';
+import 'app_menu_layout.dart';
 
 /// 表单与资产组合筛选共用的选择器，支持以空值表示“全部”。
 class AppFilterDropdown<T> extends StatefulWidget {
@@ -36,28 +37,72 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
     final selectedValue = widget.items.any((item) => item.value == widget.value)
         ? widget.value
         : null;
+    final textStyle = Theme.of(
+      context,
+    ).textTheme.bodyMedium!.merge(widget.style ?? TextStyles.body13);
+    final labels = widget.items.map((item) {
+      final child = item.child;
+      return child is Text
+          ? child.data ?? child.textSpan?.toPlainText() ?? ''
+          : '';
+    }).toList();
+    final menu = appMenuConstraints(context, labels, style: textStyle);
     return TapRegion(
       onTapOutside: (_) => _focusNode.unfocus(),
       child: ButtonTheme.fromButtonThemeData(
-        data: ButtonTheme.of(context).copyWith(alignedDropdown: true),
-        child: DropdownButtonFormField<T>(
-          key: ValueKey((selectedValue, widget.items.length)),
-          initialValue: selectedValue,
-          focusNode: _focusNode,
-          decoration: appInputDecoration(),
-          dropdownColor: AppColors.surfaceMenu,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium!.merge(widget.style ?? TextStyles.body13),
-          isExpanded: true,
-          borderRadius: BorderRadius.circular(12),
-          menuMaxHeight: MediaQuery.sizeOf(context).height * .45,
-          iconEnabledColor: AppColors.textSecondary,
-          items: widget.items,
-          onChanged: (value) {
-            _focusNode.unfocus();
-            widget.onChanged(value);
-          },
+        data: ButtonTheme.of(context).copyWith(alignedDropdown: false),
+        child: AnimatedBuilder(
+          animation: _focusNode,
+          builder: (context, _) => InputDecorator(
+            isFocused: _focusNode.hasFocus,
+            decoration: appInputDecoration(),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<T>(
+                value: selectedValue,
+                focusNode: _focusNode,
+                dropdownColor: AppColors.surfaceMenu,
+                style: textStyle,
+                isExpanded: true,
+                isDense: true,
+                itemHeight: null,
+                menuWidth: menu.maxWidth,
+                borderRadius: BorderRadius.circular(12),
+                menuMaxHeight: menu.maxHeight,
+                iconEnabledColor: AppColors.textSecondary,
+                selectedItemBuilder: (_) => [
+                  for (var i = 0; i < widget.items.length; i++)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: labels[i].isNotEmpty
+                          ? Text(
+                              labels[i],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            )
+                          : widget.items[i].child,
+                    ),
+                ],
+                items: [
+                  for (var i = 0; i < widget.items.length; i++)
+                    DropdownMenuItem<T>(
+                      value: widget.items[i].value,
+                      enabled: widget.items[i].enabled,
+                      onTap: widget.items[i].onTap,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: labels[i].isNotEmpty
+                            ? Text(labels[i], style: textStyle)
+                            : widget.items[i].child,
+                      ),
+                    ),
+                ],
+                onChanged: (value) {
+                  _focusNode.unfocus();
+                  widget.onChanged(value);
+                },
+              ),
+            ),
+          ),
         ),
       ),
     );

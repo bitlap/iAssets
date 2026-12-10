@@ -50,10 +50,23 @@ class AssetActivity {
     List<AssetBase> before,
     List<AssetBase> after, {
     DateTime? time,
+    Map<String, String> beforeCategoryNames = const {},
+    Map<String, String> afterCategoryNames = const {},
   }) {
     final now = time ?? DateTime.now();
-    final old = {for (final asset in before) asset.id: asset.toJson()};
-    final current = {for (final asset in after) asset.id: asset.toJson()};
+    Map<String, dynamic> snapshot(AssetBase asset, Map<String, String> names) =>
+        {
+          ...asset.toJson(),
+          if (names[asset.categoryKey] != null)
+            '_categoryName': names[asset.categoryKey],
+        };
+    final old = {
+      for (final asset in before)
+        asset.id: snapshot(asset, beforeCategoryNames),
+    };
+    final current = {
+      for (final asset in after) asset.id: snapshot(asset, afterCategoryNames),
+    };
     Map<String, dynamic>? comparable(Map<String, dynamic>? item) => item == null
         ? null
         : (Map<String, dynamic>.of(item)

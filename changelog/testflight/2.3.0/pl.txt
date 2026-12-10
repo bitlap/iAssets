@@ -1,5 +1,5 @@
-• Wyrównano tytuły stron Akcje, Kryptowaluty i Aktywa. Historię dywidend, import/eksport, ukrywanie kwot i ustawienia zebrano w menu z ikonami, którego szerokość dostosowuje się do treści. Poza Ustawieniami wybór waluty korzysta z jednej listy rozwijanej; kurs jest widoczny mniejszą czcionką pod każdą walutą.
-• Akcje, dywidendy, kryptowaluty, aktywa i zapisy dywidend mają wspólne, wyśrodkowane widoki pustego stanu, spójne ikony i odstępy, mniej pustej przestrzeni i obsługę dużej czcionki. Filtr historii aktywów obejmuje teraz także bieżące aktywa bez operacji; historia usuniętych aktywów pozostaje dostępna. Naprawiono otwieranie Zdjęć przez „Wybierz z Plików” dla własnych akcji; obrazy można wybierać w systemowym oknie plików. Ujednolicono odstępy i separatory w menu działań, usuwając dodatkową przestrzeń przed usuwaniem i przywracaniem.
+• Sprawdź zmiany nazw aktywów i kategorii, waluty oraz przywracanie kopii zapasowych.
+• Sprawdź szerokość menu i wybór daty w obu motywach na małych i dużych ekranach, z dużym tekstem oraz na iPadzie.
 
 Historia zaczyna się od tej aktualizacji, bez odtwarzania przeszłości. Sprzedaż zapisuj osobno jako gotówkę. Nie zweryfikowano korekty przez rodzimych użytkowników języka, rzeczywistej synchronizacji iCloud między urządzeniami ani obsługi na urządzeniach fizycznych. Piaskownica TestFlight nie weryfikuje uprawnień dawnych użytkowników w środowisku produkcyjnym.
 

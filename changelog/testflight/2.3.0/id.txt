@@ -1,5 +1,5 @@
-• Judul halaman Saham, Kripto, dan Aset kini sejajar. Riwayat dividen, impor/ekspor, privasi nominal, dan pengaturan digabung dalam menu berikon yang lebarnya mengikuti isi. Pemilih mata uang di luar Pengaturan kini memakai dropdown yang sama, dengan kurs dalam teks kecil di bawah setiap mata uang.
-• Saham, dividen, kripto, aset, dan catatan dividen memakai tampilan kosong terpusat dengan ikon dan jarak seragam, lebih sedikit ruang kosong, serta dukungan teks besar. Filter riwayat aset kini mencakup aset saat ini yang belum memiliki aktivitas; riwayat aset yang dihapus tetap dapat dilihat. Memperbaiki “Pilih dari File” pada saham kustom yang membuka Foto; gambar kini dapat dipilih melalui pemilih file sistem. Menyamakan jarak dan pemisah pada menu tindakan serta menghapus ruang berlebih sebelum opsi hapus dan pemulihan.
+• Uji penggantian nama aset, perubahan kategori, tampilan mata uang, dan pemulihan cadangan.
+• Periksa lebar menu dan pemilihan tanggal dalam kedua tema di layar kecil dan besar, dengan teks besar, serta di iPad.
 
 Riwayat dimulai sejak pembaruan ini tanpa menyusun ulang masa lalu. Catat hasil penjualan sebagai kas secara terpisah. Tinjauan penutur asli, sinkronisasi iCloud nyata antarperangkat dan alur pada perangkat fisik belum diverifikasi. Sandbox TestFlight tidak dapat memverifikasi kelayakan pengguna lama di produksi.
 

@@ -1,3 +1,4 @@
+import '../common/app_menu_layout.dart';
 import '../common/change_preview.dart';
 import '../common/app_option_tile.dart';
 import '../../l10n/l10n.dart';
@@ -883,8 +884,13 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(color: AppColors.overlayBorder),
             ),
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(btnCtx).height * .45,
+            constraints: appMenuConstraints(
+              btnCtx,
+              options.map(
+                (m) => AssetConfig.durationMonths.replaceAll('{m}', '$m'),
+              ),
+              style: TextStyles.subtitle.copyWith(fontWeight: FontWeight.w600),
+              extraWidth: 56,
             ),
             items: options.map((m) {
               final isSel = m == selected;
@@ -904,10 +910,14 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
                           : null,
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      AssetConfig.durationMonths.replaceAll('{m}', '$m'),
-                      style: TextStyles.subtitle.copyWith(
-                        fontWeight: isSel ? FontWeight.w600 : FontWeight.normal,
+                    Flexible(
+                      child: Text(
+                        AssetConfig.durationMonths.replaceAll('{m}', '$m'),
+                        style: TextStyles.subtitle.copyWith(
+                          fontWeight: isSel
+                              ? FontWeight.w600
+                              : FontWeight.normal,
+                        ),
                       ),
                     ),
                   ],

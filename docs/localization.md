@@ -80,4 +80,4 @@ GitHub 草稿工作流在创建草稿前执行全量语言覆盖检查，再由 
 
 最新描述一致性审查及 GitHub 显示规则调整见 [文案对齐记录](release-checks/2.2.0-22-copy-parity.md)。
 
-2.3.0 的 TestFlight 测试重点与已知限制按 33 种 App 语言保存于 `changelog/testflight/2.3.0/`，用 `scripts/testflight_release_notes.py` 与对应构建的 changelog 条目组合并写入实际构建号；`builds.json` 为构建 32 指定第 18—22 条、构建 33 指定第 23 条、构建 34 指定第 24—29 条，完整 29 条保留在版本日志，避免超出平台 4,000 字符上限；构建 34 已按平台支持范围同步并逐项回读，具体结果见[本轮内测记录](release-checks/2.3.0-34-testflight.md)。商店/TestFlight 保持平台支持的全量语言，不使用 GitHub 的三段筛选结果，旧版本文件按历史保留。
+2.3.0 的 TestFlight 测试重点与已知限制按 33 种 App 语言保存于 `changelog/testflight/2.3.0/`，用 `scripts/testflight_release_notes.py` 与对应构建的 changelog 条目组合并写入实际构建号；`builds.json` 为构建 32 指定第 18—22 条、构建 33 指定第 23 条、构建 34 指定第 24—29 条，构建 35 指定第 30—33 条，完整 33 条保留在版本日志，避免超出平台 4,000 字符上限；构建 34 已按平台支持范围同步并逐项回读，具体结果见[本轮内测记录](release-checks/2.3.0-34-testflight.md)。商店/TestFlight 保持平台支持的全量语言，不使用 GitHub 的三段筛选结果，旧版本文件按历史保留。

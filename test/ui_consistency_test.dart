@@ -170,6 +170,70 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  for (final brightness in Brightness.values) {
+    testWidgets('日期选中无描边，未选中今天保留文字标记：$brightness', (tester) async {
+      AppColors.applyBrightness(brightness);
+      final today = DateUtils.dateOnly(DateTime.now());
+      final other = today.day < 28
+          ? today.add(const Duration(days: 1))
+          : today.subtract(const Duration(days: 1));
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () =>
+                    showDatePickerDialog(context, initialDate: today),
+                child: const Text('日期'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('日期'));
+      await tester.pumpAndSettle();
+      Finder day(DateTime date) => find.descendant(
+        of: find.byType(CalendarDatePicker),
+        matching: find.text('${date.day}'),
+      );
+      ShapeDecoration decoration(DateTime date) =>
+          tester
+                  .widget<Ink>(
+                    find
+                        .ancestor(of: day(date), matching: find.byType(Ink))
+                        .first,
+                  )
+                  .decoration!
+              as ShapeDecoration;
+      expect(
+        (decoration(today).shape as OutlinedBorder).side.style,
+        BorderStyle.none,
+      );
+      expect(decoration(today).color, AppColors.primaryButton);
+      expect(tester.widget<Text>(day(today)).style!.color, AppColors.onAccent);
+      await tester.tap(day(other));
+      await tester.pumpAndSettle();
+      expect(
+        (decoration(other).shape as OutlinedBorder).side.style,
+        BorderStyle.none,
+      );
+      expect(decoration(other).color, AppColors.primaryButton);
+      expect(
+        (decoration(today).shape as OutlinedBorder).side.style,
+        BorderStyle.none,
+      );
+      expect(decoration(today).color, Colors.transparent);
+      expect(
+        tester.widget<Text>(day(today)).style!.color,
+        brightness == Brightness.dark
+            ? const Color(0xFF5B9CF6)
+            : const Color(0xFF007AFF),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('既有日期超出默认年份范围仍能打开并保留原日期', (tester) async {
     for (final date in [
       DateTime(1998, 12, 20),

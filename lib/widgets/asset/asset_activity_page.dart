@@ -88,6 +88,38 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     return id;
   }
 
+  List<Widget> _changeSummary(AssetActivity record) {
+    final before = record.before, after = record.after;
+    final rows = <Widget>[];
+    if (before != null && after != null) {
+      if (before['name'] != after['name']) {
+        rows.add(
+          Text(
+            '${L10n.t('fieldName')}: ${before['name']?.toString().isNotEmpty == true ? before['name'] : '—'} → ${after['name']?.toString().isNotEmpty == true ? after['name'] : '—'}',
+            style: TextStyles.body13,
+          ),
+        );
+      }
+      if (_category(before) != _category(after)) {
+        rows.add(
+          Text(
+            '${L10n.t('assetCategoryName')}: ${_category(before)} → ${_category(after)}',
+            style: TextStyles.body13,
+          ),
+        );
+      }
+    }
+    if (rows.isEmpty || _amount(before) != _amount(after)) {
+      rows.add(
+        SensitiveText(
+          '${_amount(before)} → ${_amount(after)}',
+          style: TextStyles.body13,
+        ),
+      );
+    }
+    return rows;
+  }
+
   IconData _icon(String action) => switch (action) {
     'create' => Icons.add_circle_outline,
     'delete' => Icons.delete_outline,
@@ -98,23 +130,30 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
 
   @override
   Widget build(BuildContext context) {
+    final assets = <String, String>{
+      for (final asset in _currentAssets)
+        asset.id: asset.name.trim().isNotEmpty
+            ? asset.name.trim()
+            : L10n.t(asset.type.name),
+    };
+    // 已删除资产使用最新快照；同名资产共用选项，并保留全部相关记录。
+    for (final record in _records) {
+      assets.putIfAbsent(record.assetId, () => _name(record).trim());
+    }
+    final assetGroups = <String, String>{};
+    for (final entry in assets.entries) {
+      assetGroups.putIfAbsent(entry.value, () => entry.key);
+    }
+    final selectedName = assets[_asset];
     final cutoff = DateTime.now().subtract(Duration(days: _days));
     final visible = _records
         .where(
           (r) =>
               (_days == 0 || !r.time.isBefore(cutoff)) &&
               (_action == 'all' || r.action == _action) &&
-              (_asset == null || r.assetId == _asset),
+              (selectedName == null || assets[r.assetId] == selectedName),
         )
         .toList();
-    final assets = <String, String>{
-      for (final asset in _currentAssets)
-        asset.id: asset.name.isNotEmpty ? asset.name : L10n.t(asset.type.name),
-    };
-    // 已删除资产仍使用最新历史快照；现有资产优先使用当前名称。
-    for (final record in _records) {
-      assets.putIfAbsent(record.assetId, () => _name(record));
-    }
     return Scaffold(
       appBar: AppBar(
         title: Text(L10n.t('activityTitle'), style: TextStyles.appBarTitle),
@@ -136,7 +175,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                   final fields = [
                     field(
                       AppFilterDropdown<String>(
-                        value: assets.containsKey(_asset) ? _asset : null,
+                        value: assetGroups[selectedName],
                         items: [
                           DropdownMenuItem(
                             value: null,
@@ -146,11 +185,11 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          ...assets.entries.map(
+                          ...assetGroups.entries.map(
                             (a) => DropdownMenuItem(
-                              value: a.key,
+                              value: a.value,
                               child: Text(
-                                a.value,
+                                a.key,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
@@ -197,11 +236,11 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Wrap(
+              child: SingleChildScrollView(
+                key: const ValueKey('asset-activity-actions'),
+                scrollDirection: Axis.horizontal,
+                child: Row(
                   spacing: 7,
-                  runSpacing: 4,
                   children: [
                     for (final action in [
                       'all',
@@ -258,7 +297,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                 ),
               for (final record in visible)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
                   child: Material(
                     color: AppColors.surfaceElevated,
                     borderRadius: BorderRadius.circular(15),
@@ -279,10 +318,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 5),
-                          SensitiveText(
-                            '${_amount(record.before)} → ${_amount(record.after)}',
-                            style: TextStyles.body13,
-                          ),
+                          ..._changeSummary(record),
                           const SizedBox(height: 4),
                           Text(
                             '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${DateFormat.yMd(L10n.intlLocale).add_Hm().format(record.time)}',
@@ -353,7 +389,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                               (entry.$2!['name'] as String?) ?? '',
                             ),
                             _detailRow(
-                              L10n.t('assetCategoryChoose'),
+                              L10n.t('assetCategoryName'),
                               _category(entry.$2!),
                             ),
                             _detailRow(
@@ -361,7 +397,6 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                               _amount(entry.$2!),
                             ),
                             for (final field in <String, String>{
-                              'balance': 'feeAmountLabel',
                               'principal': 'fieldPrincipal',
                               'annualRate': 'fieldAnnualRate',
                               'durationMonths': 'fieldDuration',
@@ -373,7 +408,11 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                               if (entry.$2!.containsKey(field.key))
                                 _detailRow(
                                   L10n.t(field.value),
-                                  _value(field.key, entry.$2![field.key]),
+                                  _value(
+                                    field.key,
+                                    entry.$2![field.key],
+                                    entry.$2!['currency'] as String? ?? 'USD',
+                                  ),
                                 ),
                           ],
                         ),
@@ -390,7 +429,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     );
   }
 
-  String _value(String key, dynamic value) {
+  String _value(String key, dynamic value, String currency) {
     if (value is bool) {
       return L10n.t(value ? 'activityEnabled' : 'activityDisabled');
     }
@@ -400,11 +439,16 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
       ).format(DateTime.parse(value as String));
     }
     if (value is num) {
+      final unit = key == 'annualRate'
+          ? '%'
+          : key == 'principal' || key == 'nav'
+          ? ' $currency'
+          : '';
       return '${CurrencyUtil.formatDecimal(value.toDouble(), digits: key == 'shares' || key == 'nav'
           ? 4
           : key == 'durationMonths'
           ? 0
-          : 2)}${key == 'annualRate' ? '%' : ''}';
+          : 2)}$unit';
     }
     return value.toString();
   }
