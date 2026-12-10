@@ -28,3 +28,7 @@
 验证入口：`test/button_interactions_test.dart`、`test/confirmation_dialog_test.dart`、`test/ui_consistency_test.dart`、`test/profit_chart_test.dart` 及交易、分类、数字币和 Pro 回归。按钮交互首次发布见 [构建 36 记录](release-checks/2.3.0-36-testflight.md)，菜单及数字币标题修正见 [构建 37 记录](release-checks/2.3.0-37-testflight.md)。
 
 输入框等宽菜单及数字币添加弹窗标题分隔线修正随构建 37 发布。该修正新增窄屏、平板及双向文字布局的边沿对齐检查，完整 Flutter 回归 586 项通过；黑白主题实际页面截图另存于同一忽略目录，不嵌入仓库文档。
+
+资产卡片的本息转存／修改分类，以及分类管理的重命名／移除菜单，按当前语言和系统字号测量最长文案，左右各留 12 点，固定菜单宽度以避免系统按 56 点档位扩宽。长文案仍受窗口宽度限制并可换行；菜单高度限制为窗口的 65%，超出时滚动。此项与末尾勾修正均尚未发布。
+
+该操作菜单修正通过相关 Flutter 回归 17 项；专用 iPhone 模拟器在黑白主题及 1／2 倍字体下完成 12 张截图，并检查最长选项文字到两侧菜单边沿均为 12 点（允许 1 点取整误差）。截图保存在本地忽略目录 `output/action-menu-spacing-review/`，未嵌入仓库文档。

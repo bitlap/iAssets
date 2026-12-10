@@ -1,4 +1,5 @@
 import '../common/app_tap_surface.dart';
+import '../common/app_menu_layout.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import '../../services/settings_service.dart';
@@ -1052,6 +1053,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         labelKey: asset.type.name,
       ),
     );
+    final menuTextStyle = DefaultTextStyle.of(
+      context,
+    ).style.merge(TextStyles.bodyRegular);
     final canChangeCategory = _moveDestinations(asset).isNotEmpty;
     final canRollover =
         asset is TimeDeposit &&
@@ -1099,7 +1103,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
               iconSize: 18,
               padding: EdgeInsets.zero,
               menuPadding: const EdgeInsets.symmetric(vertical: 4),
-              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              constraints: appTextMenuConstraints(context, [
+                if (canRollover) AssetConfig.depositRollover,
+                if (canChangeCategory) AssetConfig.categoryMove,
+              ], menuTextStyle),
               onSelected: (action) {
                 if (action == _AssetCardAction.rollover &&
                     asset is TimeDeposit) {
@@ -1113,13 +1120,24 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                   PopupMenuItem<Object>(
                     value: _AssetCardAction.rollover,
                     height: 48,
-                    child: Text(AssetConfig.depositRollover),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    child: Text(
+                      AssetConfig.depositRollover,
+                      style: menuTextStyle,
+                    ),
                   ),
                 if (canChangeCategory)
                   PopupMenuItem<Object>(
                     value: _AssetCardAction.changeCategory,
                     height: 48,
-                    child: Text(AssetConfig.categoryMove),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    child: Text(AssetConfig.categoryMove, style: menuTextStyle),
                   ),
               ],
             ),

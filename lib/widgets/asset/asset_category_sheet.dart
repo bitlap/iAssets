@@ -201,6 +201,9 @@ class _CategorySheetState extends State<_CategorySheet> {
 
   Widget _categoryTile(AssetCategory category) {
     final color = assetCategoryColor(category);
+    final menuTextStyle = DefaultTextStyle.of(
+      context,
+    ).style.merge(TextStyles.bodyRegular);
     return appOptionTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
       leading: CircleAvatar(
@@ -222,20 +225,25 @@ class _CategorySheetState extends State<_CategorySheet> {
         iconSize: 18,
         padding: EdgeInsets.zero,
         menuPadding: const EdgeInsets.symmetric(vertical: 4),
-        constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+        constraints: appTextMenuConstraints(context, [
+          AssetConfig.categoryRename,
+          if (!category.isBuiltIn) AssetConfig.categoryDelete,
+        ], menuTextStyle),
         onSelected: (action) =>
             action == 'rename' ? _rename(category) : _delete(category),
         itemBuilder: (_) => [
           PopupMenuItem(
             value: 'rename',
             height: 48,
-            child: Text(AssetConfig.categoryRename),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Text(AssetConfig.categoryRename, style: menuTextStyle),
           ),
           if (!category.isBuiltIn)
             PopupMenuItem(
               value: 'delete',
               height: 48,
-              child: Text(AssetConfig.categoryDelete),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              child: Text(AssetConfig.categoryDelete, style: menuTextStyle),
             ),
         ],
       ),
