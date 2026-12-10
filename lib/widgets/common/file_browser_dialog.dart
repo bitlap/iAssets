@@ -265,6 +265,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
         ),
         const SizedBox(height: AppFormSpacing.field),
         confirmButton(
+          autoLoading: false,
           onTap: widget.isSaveMode
               ? (_fileNameController.text.trim().isEmpty ? null : _handleSave)
               : (_selectedPath == null ? null : _handleConfirmSelect),

@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'app_button_style.dart';
+import 'app_action_button.dart';
 import 'package:flutter/material.dart';
 import '../../config/app_config.dart';
 import 'app_colors.dart';
@@ -7,7 +10,6 @@ Color get _bg => AppColors.surfaceOverlay;
 Color get _borderColor => AppColors.overlayBorder;
 
 BorderRadius _radius20 = BorderRadius.circular(20);
-BorderRadius _radius12 = BorderRadius.circular(12);
 
 BoxDecoration dialogFrameDecoration({
   BorderRadius? borderRadius,
@@ -70,64 +72,31 @@ Widget dialogFrame({
   );
 }
 
-ButtonStyle _actionStyle({
-  required Color background,
-  required Color foreground,
-  Color? border,
-}) => FilledButton.styleFrom(
-  backgroundColor: background,
-  foregroundColor: foreground,
-  disabledBackgroundColor: AppColors.surfaceElevated,
-  disabledForegroundColor: AppColors.textSecondary,
-  minimumSize: const Size(0, 48),
-  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-  textStyle: TextStyles.bodyMedium,
-  shape: RoundedRectangleBorder(borderRadius: _radius12),
-  side: BorderSide(color: border ?? Colors.transparent),
-);
-
 Widget cancelButton({required VoidCallback? onTap, String? text, Key? key}) =>
     OutlinedButton(
       key: key,
       onPressed: onTap,
-      style: _actionStyle(
-        background: Colors.transparent,
-        foreground: AppColors.textPrimary,
-        border: _borderColor,
-      ),
+      style: AppButtonStyle.outlined(),
       child: Text(text ?? AppConfig.btnCancel, textAlign: TextAlign.center),
     );
 
 Widget confirmButton({
-  required VoidCallback? onTap,
+  required FutureOr<void> Function()? onTap,
   Key? key,
   required String text,
   Color? bgColor,
   Gradient? gradient,
-}) {
-  assert(bgColor != null || gradient != null);
-  final button = FilledButton(
-    key: key,
-    onPressed: onTap,
-    style: _actionStyle(
-      background: gradient != null && onTap != null
-          ? Colors.transparent
-          : bgColor ?? AppColors.primaryButton,
-      foreground: AppColors.onAccent,
-    ),
-    child: Text(text, textAlign: TextAlign.center),
-  );
-  return gradient == null || onTap == null
-      ? button
-      : DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: gradient,
-            borderRadius: _radius12,
-          ),
-          child: button,
-        );
-}
+  bool loading = false,
+  bool autoLoading = true,
+}) => AppActionButton(
+  buttonKey: key,
+  onTap: onTap,
+  text: text,
+  background: bgColor,
+  gradient: gradient,
+  loading: loading,
+  autoLoading: autoLoading,
+);
 
 Widget actionButtonRow({
   required VoidCallback onCancel,
@@ -137,21 +106,52 @@ Widget actionButtonRow({
   Gradient? confirmGradient,
   String? cancelText,
 }) {
-  return Row(
-    children: [
-      Expanded(
-        child: cancelButton(onTap: onCancel, text: cancelText),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: confirmButton(
-          onTap: onConfirm,
-          text: confirmText,
-          bgColor: confirmBgColor,
-          gradient: confirmGradient,
+  final cancel = cancelButton(onTap: onCancel, text: cancelText);
+  final confirm = confirmButton(
+    onTap: onConfirm,
+    text: confirmText,
+    bgColor: confirmBgColor,
+    gradient: confirmGradient,
+  );
+  return LayoutBuilder(
+    builder: (context, constraints) {
+      final scaler = MediaQuery.textScalerOf(context);
+      final longest = [cancelText ?? AppConfig.btnCancel, confirmText]
+          .map((text) {
+            final painter = TextPainter(
+              text: TextSpan(
+                text: text,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              textDirection: Directionality.of(context),
+              textScaler: scaler,
+            )..layout();
+            final width = painter.width;
+            painter.dispose();
+            return width;
+          })
+          .reduce((a, b) => a > b ? a : b);
+      if (longest * 2 + 76 > constraints.maxWidth) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [cancel, const SizedBox(height: 12), confirm],
+        );
+      }
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: cancel),
+            const SizedBox(width: 12),
+            Expanded(child: confirm),
+          ],
         ),
-      ),
-    ],
+      );
+    },
   );
 }
 

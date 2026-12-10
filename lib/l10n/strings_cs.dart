@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
   "appName": "iAssets",
+  'btnSaving': 'Ukládání…',
+  'btnProcessing': 'Zpracování…',
   'btnSave': 'Uložit',
   "btnClose": "OK",
   "btnCancel": "Zrušit",

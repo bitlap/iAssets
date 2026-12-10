@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRu = {
   "appName": "iAssets",
+  'btnSaving': 'Сохранение…',
+  'btnProcessing': 'Обработка…',
   'btnSave': 'Сохранить',
   "btnClose": "ОК",
   "btnCancel": "Отмена",

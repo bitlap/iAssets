@@ -2,6 +2,8 @@
 const Map<String, String> stringsEn = {
   // 应用通用文案
   'appName': 'Stocks',
+  'btnSaving': 'Saving…',
+  'btnProcessing': 'Working…',
   'btnSave': 'Save',
   'btnClose': 'OK',
   'btnCancel': 'Cancel',

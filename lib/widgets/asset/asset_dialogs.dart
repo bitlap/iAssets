@@ -1,4 +1,6 @@
+import '../common/app_tap_surface.dart';
 import '../common/app_menu_layout.dart';
+import '../common/app_menu_selection.dart';
 import '../common/change_preview.dart';
 import '../common/app_option_tile.dart';
 import '../../l10n/l10n.dart';
@@ -193,19 +195,14 @@ class _BalanceDialogState extends State<_BalanceDialog> {
         if (context.mounted) Navigator.pop(context, result);
       },
       fields: [
-        Text(
-          AssetConfig.fieldName,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
+        Text(AssetConfig.fieldName, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, widget.hintName),
         const SizedBox(height: AppFormSpacing.field),
-        Text(
-          AssetConfig.fieldBalance,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
+        Text(AssetConfig.fieldBalance, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: AppNumberField(controller: balanceCtrl, hintText: '0.00'),
@@ -424,68 +421,114 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, AssetConfig.hintTDName),
         const SizedBox(height: AppFormSpacing.field),
-        Text(
-          AssetConfig.fieldPrincipal,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
-        const SizedBox(height: AppFormSpacing.label),
-        Row(
-          children: [
-            Expanded(
-              child: AppNumberField(
-                controller: principalCtrl,
-                hintText: '0.00',
-              ),
-            ),
-            const SizedBox(width: 8),
-            if (widget.rollover)
-              Text(currency, style: TextStyles.body13)
-            else
-              _currencySelector(
-                context,
-                currency,
-                (c) => setState(() => currency = c),
-              ),
-          ],
-        ),
-        const SizedBox(height: AppFormSpacing.field),
         LayoutBuilder(
           builder: (context, constraints) {
-            final rateField = Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _label(AssetConfig.fieldAnnualRate),
-                const SizedBox(height: AppFormSpacing.label),
-                AppNumberField(controller: rateCtrl, hintText: '2.5'),
-              ],
-            );
-            final durationField = Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _label(AssetConfig.fieldDuration),
-                const SizedBox(height: AppFormSpacing.label),
-                _durationSelector(
-                  durationMonths,
-                  (v) => setState(() => durationMonths = v),
+            // 两行共享辅助列宽；大字体和长译文在列内换行，不改变左右对齐。
+            var textWidth = 0.0;
+            for (final label in [
+              currency,
+              for (final months in [1, 3, 6, 12, 24, 36, 60])
+                AssetConfig.durationMonths.replaceAll('{m}', '$months'),
+            ]) {
+              final painter = TextPainter(
+                text: TextSpan(
+                  text: label,
+                  style: DefaultTextStyle.of(
+                    context,
+                  ).style.merge(TextStyles.inputText),
                 ),
-              ],
-            );
-            if (constraints.maxWidth < 180 ||
-                MediaQuery.textScalerOf(context).scale(1) > 1.2) {
-              return Column(
-                children: [
-                  rateField,
-                  const SizedBox(height: AppFormSpacing.field),
-                  durationField,
-                ],
-              );
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+                locale: Localizations.maybeLocaleOf(context),
+              )..layout();
+              if (painter.width > textWidth) textWidth = painter.width;
+              painter.dispose();
             }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            final auxiliaryWidth = (textWidth.ceilToDouble() + 48).clamp(
+              0.0,
+              constraints.maxWidth * .45,
+            );
+            Widget label(String value) => TableCell(
+              verticalAlignment: TableCellVerticalAlignment.bottom,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: AppFormSpacing.label),
+                child: _label(value),
+              ),
+            );
+            return Table(
+              columnWidths: {
+                0: const FlexColumnWidth(),
+                1: const FixedColumnWidth(8),
+                2: FixedColumnWidth(auxiliaryWidth),
+              },
+              defaultVerticalAlignment: TableCellVerticalAlignment.top,
               children: [
-                Expanded(child: rateField),
-                const SizedBox(width: 12),
-                Expanded(child: durationField),
+                TableRow(
+                  children: [
+                    label(AssetConfig.fieldPrincipal),
+                    const SizedBox.shrink(),
+                    const SizedBox.shrink(),
+                  ],
+                ),
+                TableRow(
+                  children: [
+                    AppNumberField(
+                      key: const ValueKey('deposit-principal-input'),
+                      controller: principalCtrl,
+                      hintText: '0.00',
+                    ),
+                    const SizedBox.shrink(),
+                    KeyedSubtree(
+                      key: const ValueKey('deposit-currency-control'),
+                      child: widget.rollover
+                          ? InputDecorator(
+                              decoration: appInputDecoration().copyWith(
+                                enabled: false,
+                              ),
+                              child: Text(
+                                currency,
+                                style: TextStyles.inputText,
+                              ),
+                            )
+                          : _currencySelector(
+                              context,
+                              currency,
+                              (c) => setState(() => currency = c),
+                            ),
+                    ),
+                  ],
+                ),
+                const TableRow(
+                  children: [
+                    SizedBox(height: AppFormSpacing.field),
+                    SizedBox.shrink(),
+                    SizedBox.shrink(),
+                  ],
+                ),
+                TableRow(
+                  children: [
+                    label(AssetConfig.fieldAnnualRate),
+                    const SizedBox.shrink(),
+                    label(AssetConfig.fieldDuration),
+                  ],
+                ),
+                TableRow(
+                  children: [
+                    AppNumberField(
+                      key: const ValueKey('deposit-rate-input'),
+                      controller: rateCtrl,
+                      hintText: '2.5',
+                    ),
+                    const SizedBox.shrink(),
+                    KeyedSubtree(
+                      key: const ValueKey('deposit-duration-control'),
+                      child: _durationSelector(
+                        durationMonths,
+                        (v) => setState(() => durationMonths = v),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             );
           },
@@ -716,19 +759,14 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, AssetConfig.hintWPName),
         const SizedBox(height: AppFormSpacing.field),
-        Text(
-          AssetConfig.fieldShares,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
+        Text(AssetConfig.fieldShares, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         AppNumberField(controller: sharesCtrl, hintText: '0.00'),
         const SizedBox(height: AppFormSpacing.field),
-        Text(
-          AssetConfig.fieldNav,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
+        Text(AssetConfig.fieldNav, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: AppNumberField(controller: navCtrl, hintText: '1.0000'),
@@ -811,10 +849,7 @@ Future<WealthProduct?> showWealthProductDialog(
 // 共用表单组件
 
 Widget _label(String text) {
-  return Text(
-    text,
-    style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-  );
+  return Text(text, style: TextStyles.body13Grey);
 }
 
 Widget _dialogTextField(TextEditingController ctrl, String hint) {
@@ -833,7 +868,7 @@ Widget _currencySelector(
 ) => CompactCurrencySelector(currency: selected, onChanged: onChanged);
 
 Widget _dateButton(DateTime date, VoidCallback onTap) {
-  return GestureDetector(
+  return AppTapSurface(
     onTap: onTap,
     child: Container(
       constraints: const BoxConstraints(minHeight: 48),
@@ -867,7 +902,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
   const options = [1, 3, 6, 12, 24, 36, 60];
   return Builder(
     builder: (btnCtx) {
-      return GestureDetector(
+      return AppTapSurface(
         onTap: () async {
           final RenderBox button = btnCtx.findRenderObject() as RenderBox;
           final overlay =
@@ -884,43 +919,24 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(color: AppColors.overlayBorder),
             ),
-            constraints: appMenuConstraints(
-              btnCtx,
-              options.map(
-                (m) => AssetConfig.durationMonths.replaceAll('{m}', '$m'),
-              ),
-              style: TextStyles.subtitle.copyWith(fontWeight: FontWeight.w600),
-              extraWidth: 56,
-            ),
+            constraints: appFieldMenuConstraints(btnCtx, button.size.width),
             items: options.map((m) {
               final isSel = m == selected;
               return PopupMenuItem<int>(
                 value: m,
                 height: 48,
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 16,
-                      child: isSel
-                          ? Icon(
-                              Icons.check,
-                              color: AppColors.textPrimary,
-                              size: 16,
-                            )
-                          : null,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                child: AppMenuSelection(
+                  selected: isSel,
+                  child: Text(
+                    AssetConfig.durationMonths.replaceAll('{m}', '$m'),
+                    style: TextStyles.subtitle.copyWith(
+                      fontWeight: isSel ? FontWeight.w600 : FontWeight.normal,
                     ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        AssetConfig.durationMonths.replaceAll('{m}', '$m'),
-                        style: TextStyles.subtitle.copyWith(
-                          fontWeight: isSel
-                              ? FontWeight.w600
-                              : FontWeight.normal,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               );
             }).toList(),
@@ -929,7 +945,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
         },
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: AppColors.surface,
@@ -937,12 +953,13 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
             border: Border.all(color: AppColors.controlBorder),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Flexible(
                 child: Text(
                   AssetConfig.durationMonths.replaceAll('{m}', '$selected'),
-                  style: TextStyles.subtitleRegular,
+                  style: TextStyles.inputText,
                 ),
               ),
               const SizedBox(width: 4),

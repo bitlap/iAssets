@@ -32,6 +32,10 @@ BUILD_NUMBER=2 ./scripts/release_ios.sh
 
 清理构建缓存时保留发布归档、IPA、dSYM 和验证日志。`flutter clean` 或整体删除 `build/` 会同时移除默认位置的发布证据；执行前先将需要保留的发布目录备份到 `build/` 之外，或在发布时用 `RELEASE_OUTPUT_DIR` 指定独立保存位置。编译缓存可重新生成，已上传包对应的签名归档与符号文件应单独保留。
 
+`pubspec.lock` 与 `ios/Podfile.lock` 均提交到仓库。构建后锁文件出现差异时，先核对实际依赖和包管理器迁移，再提交对应变更；不能仅因它由工具生成就还原。已迁移到 Swift Package Manager 的插件不再列入 CocoaPods 锁文件，仍由 Dart 依赖锁定版本。
+
+本地原生 XCTest 与 Release 归档配置顺序执行，不并发运行。依赖解析会重建临时插件包；若原生测试提示插件最低系统为 iOS 13，先执行 `flutter build ios --simulator --debug --config-only --no-codesign --no-pub` 恢复配置，再运行 XCTest，中间不再执行 `flutter pub get`。应用最低 iOS 版本维持 16，不手工提交生成的插件配置。
+
 `--internal-testflight` 使用 Xcode 的内部测试专用标记。此类构建不能转为外部测试或正式上架；正式版必须以最终固定的 `PRO_LEGACY_CUTOFF` 重新构建并上传。内测时可通过环境变量临时覆盖该值，不要把测试分界时间写入正式发布配置。
 
 包含桌面和锁屏组件的版本需要主 App 与 Widget 扩展分别使用含 App Groups 权限的 App Store 描述文件。在 `release_ios.env` 中配置 `IOS_APP_PROFILE_NAME` 和 `IOS_WIDGET_PROFILE_NAME` 两个名称；脚本在导出和上传时会显式选用它们。
@@ -50,16 +54,16 @@ App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_stor
 TestFlight 的 What to Test 在对应语言更新说明后追加测试重点与已知限制。源文件位于 `changelog/testflight/<版本>/<App 语言代码>.txt`，按实际构建号生成，例如：
 
 ```bash
-python3 scripts/testflight_release_notes.py --version 2.3.0 --build 33 --language en
+python3 scripts/testflight_release_notes.py --version 2.3.0 --build 38 --language en
 
 # 其他语言需先准备带版本标题和对应语言段的 <语言代码>.md
-python3 scripts/testflight_release_notes.py --version 2.3.0 --build 35 --language ja --translations-dir build/ios/releases/2.3.0-35-preflight/localized-changelog
+python3 scripts/testflight_release_notes.py --version 2.3.0 --build 38 --language ja --translations-dir build/ios/releases/2.3.0-38-preflight/localized-changelog
 python3 scripts/test_testflight_release_notes.py
 ```
 
-同版本后续内测可在 `changelog/testflight/<版本>/builds.json` 显式指定本构建的更新条目范围；构建 32 使用第 18—22 条，构建 33 使用第 23 条，构建 34 使用第 24—29 条，构建 35 使用第 30—34 条，完整 34 条仍保存在版本 changelog。未配置范围的构建继续使用完整日志；历史构建必须从其对应源码生成，不能用当前文案覆盖。
+同版本后续内测可在 `changelog/testflight/<版本>/builds.json` 显式指定本构建的更新条目范围；构建 32 使用第 18—22 条，构建 33 使用第 23 条，构建 34 使用第 24—29 条，构建 35 使用第 30—34 条，构建 36 使用第 35—36 条，构建 37 使用第 37 条，构建 38 使用第 38—44 条，完整 44 条仍保存在版本 changelog。未配置范围的构建继续使用完整日志；历史构建必须从其对应源码生成，不能用当前文案覆盖。
 
-按后台实际可用的 locale 保存并回读每个字段，不能用本地翻译代表线上成功。[内部测试包构建 35](../docs/release-checks/2.3.0-35-testflight.md) 对应 2.3.0+35，已通过 Apple 处理，32 个平台语言条目已保存并回读；33 种项目语言的本地来源按本次发布证据保留，fil/fa 无独立平台条目。Beta 产品描述是 App 级共享字段；测试说明绑定构建，更新旧构建前先核对其实际源码，不能把后续修复写成旧构建已有功能。2.3.0（28）、（29）、（30）、（31）、（32）、（33）、（34）及 2.2.0（10）、（22）、（23）、（24）、（26）及（27）的历史说明按各自源码保留；构建（27）对应自动转存、开关配色、卡片详情顺序及紧凑操作菜单的测试重点。重新生成旧构建说明时必须使用其对应提交的源文件；不能使用包含后续功能的当前文案。构建 9 保留原测试说明。平台未接受的语言需记录实际错误与回退，不伪造语言支持。
+按后台实际可用的 locale 保存并回读每个字段，不能用本地翻译代表线上成功。[内部测试包构建 38](../docs/release-checks/2.3.0-38-testflight.md) 对应 2.3.0+38，已通过 Apple 处理，32 个平台语言条目已保存并回读；33 种项目语言的本地来源按本次发布证据保留，fil/fa 无独立平台条目。Beta 产品描述是 App 级共享字段；测试说明绑定构建，更新旧构建前先核对其实际源码，不能把后续修复写成旧构建已有功能。2.3.0（28）、（29）、（30）、（31）、（32）、（33）、（34）、（35）、（36）、（37）及 2.2.0（10）、（22）、（23）、（24）、（26）及（27）的历史说明按各自源码保留；构建（27）对应自动转存、开关配色、卡片详情顺序及紧凑操作菜单的测试重点。重新生成旧构建说明时必须使用其对应提交的源文件；不能使用包含后续功能的当前文案。构建 9 保留原测试说明。平台未接受的语言需记录实际错误与回退，不伪造语言支持。
 
 ## Pro 发布配置
 

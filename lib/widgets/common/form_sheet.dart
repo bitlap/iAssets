@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 import 'dialog_utils.dart';
+import 'app_button_style.dart';
 
 /// 编辑表单共用固定底部按钮，正文随键盘和窗口变化滚动。
 class AppSheetForm extends StatefulWidget {
@@ -85,6 +86,8 @@ class _AppSheetFormState extends State<AppSheetForm> {
                     ],
                     confirmButton(
                       onTap: _saving ? null : _submit,
+                      loading: _saving,
+                      autoLoading: false,
                       text: widget.confirmText,
                       bgColor: AppColors.primaryButton,
                     ),
@@ -130,6 +133,7 @@ class AppFormFieldGroup extends StatelessWidget {
         Text(label, style: TextStyles.body13Grey)
       else
         Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Expanded(child: Text(label, style: TextStyles.body13Grey)),
             const SizedBox(width: 8),
@@ -172,6 +176,7 @@ class AppFormSheet extends StatelessWidget {
   final Widget? action;
   final Color? backgroundColor;
   final bool closeButtonOnRight;
+  final bool showHeaderDivider;
   const AppFormSheet({
     super.key,
     required this.title,
@@ -181,11 +186,12 @@ class AppFormSheet extends StatelessWidget {
     this.action,
     this.backgroundColor,
     this.closeButtonOnRight = true,
+    this.showHeaderDivider = true,
   });
 
   @override
   Widget build(BuildContext context) => AnimatedPadding(
-    duration: const Duration(milliseconds: 180),
+    duration: AppButtonStyle.duration(context, 240),
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
     child: ConstrainedBox(
       constraints: appSheetConstraints(
@@ -255,7 +261,7 @@ class AppFormSheet extends StatelessWidget {
                   ],
                 ),
               ),
-              const AppDivider(height: 1),
+              if (showHeaderDivider) const AppDivider(height: 1),
               Flexible(child: child),
             ],
           ),

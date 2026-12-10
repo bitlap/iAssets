@@ -1,8 +1,10 @@
+import 'app_action_button.dart';
+import 'app_button_style.dart';
+import 'app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../l10n/l10n.dart';
 import '../../services/privacy_service.dart';
-import 'app_colors.dart';
 import 'app_ui.dart';
 
 /// 本地身份验证完成前，遮盖所有页面和弹窗。
@@ -163,7 +165,22 @@ class _PrivacyGateState extends State<PrivacyGate> with WidgetsBindingObserver {
                             const SizedBox(height: 20),
                             FilledButton(
                               onPressed: _authenticating ? null : _unlock,
-                              child: Text(L10n.t('privacyUnlock')),
+                              style: _authenticating
+                                  ? AppButtonStyle.filled().copyWith(
+                                      backgroundColor:
+                                          const WidgetStatePropertyAll(
+                                            AppColors.primaryButton,
+                                          ),
+                                      foregroundColor:
+                                          const WidgetStatePropertyAll(
+                                            AppColors.onAccent,
+                                          ),
+                                    )
+                                  : null,
+                              child: AppButtonLabel(
+                                text: L10n.t('privacyUnlock'),
+                                loading: _authenticating,
+                              ),
                             ),
                           ],
                         )

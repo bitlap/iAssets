@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFa = {
   "appName": "iAssets",
+  'btnSaving': 'در حال ذخیره…',
+  'btnProcessing': 'در حال پردازش…',
   'btnSave': 'ذخیره کنید',
   "btnClose": "باشه",
   "btnCancel": "لغو کنید",

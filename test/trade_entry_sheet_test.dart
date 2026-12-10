@@ -41,20 +41,23 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('参考价保留四位精度，刷新后按钮与填入值同步', (tester) async {
+  testWidgets('参考价明细保留四位精度，刷新后提示与填入值同步', (tester) async {
     await http.runWithClient(
       () async {
         await showTrade(
           tester,
           stock(symbol: 'REFERENCE_FRESH', price: 1.2345),
         );
-        expect(find.text('填入参考价: \$1.2345'), findsOneWidget);
+        expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
+        expect(find.text('填入参考价'), findsOneWidget);
+        expect(find.text('成交价 · USD'), findsNothing);
+        expect(find.text('手续费（可选） · USD'), findsNothing);
         await tester.enterText(find.byType(TextField).first, '9');
         await tester.tap(getReferenceButton());
         await tester.pumpAndSettle();
         expect(enteredPrice(tester), '1.2367');
-        expect(find.text('填入参考价: \$1.2367'), findsOneWidget);
-        expect(find.text('填入参考价: \$1.2345'), findsNothing);
+        expect(find.byTooltip('填入参考价: \$1.2367'), findsOneWidget);
+        expect(find.byTooltip('填入参考价: \$1.2345'), findsNothing);
       },
       () => MockClient(
         (_) async => http.Response('v="0~TEST~TEST~1.2367~0";', 200),
@@ -62,7 +65,7 @@ void main() {
     );
   });
 
-  testWidgets('在线参考价按持仓币种换算，按钮与输入一致', (tester) async {
+  testWidgets('在线参考价按持仓币种换算，提示与输入一致', (tester) async {
     await http.runWithClient(
       () async {
         await showTrade(
@@ -72,7 +75,7 @@ void main() {
         await tester.tap(getReferenceButton());
         await tester.pumpAndSettle();
         expect(enteredPrice(tester), '8.6394');
-        expect(find.text('填入参考价: ¥8.6394'), findsOneWidget);
+        expect(find.byTooltip('填入参考价: ¥8.6394'), findsOneWidget);
       },
       () => MockClient(
         (_) async => http.Response('v="0~TEST~TEST~1.2342~0";', 200),
@@ -90,7 +93,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('CNY').last);
     await tester.pumpAndSettle();
-    expect(find.text('填入参考价: ¥8.6415'), findsOneWidget);
+    expect(find.byTooltip('填入参考价: ¥8.6415'), findsOneWidget);
     await tester.tap(getReferenceButton());
     await tester.pumpAndSettle();
     expect(enteredPrice(tester), '8.6415');
@@ -113,11 +116,11 @@ void main() {
       );
       await tester.tap(find.text('CHF').last);
       await tester.pumpAndSettle();
-      expect(find.text('填入参考价: \$1.2345'), findsOneWidget);
+      expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
       await tester.tap(getReferenceButton());
       await tester.pumpAndSettle();
       expect(enteredPrice(tester), '9.8765');
-      expect(find.text('填入参考价: \$1.2345'), findsOneWidget);
+      expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
     }, () => MockClient((_) async => http.Response('{}', 400)));
   });
 
@@ -172,7 +175,7 @@ void main() {
               .first,
         );
         final label = tester.widget<Text>(
-          find.descendant(of: button, matching: find.byType(Text)),
+          find.descendant(of: button, matching: find.text(L10n.t('btnSave'))),
         );
         expect(label.data, L10n.t('btnSave'));
         final background = surface.style!.backgroundColor!.resolve({})!;
@@ -191,6 +194,43 @@ void main() {
           final after = tester.getRect(find.byKey(ValueKey(pair.$2)));
           expect(after.top - before.bottom, closeTo(AppFormSpacing.field, .01));
         }
+        for (final key in [
+          'trade-price-group',
+          'trade-shares-group',
+          'trade-fee-group',
+        ]) {
+          final group = find.byKey(ValueKey(key));
+          final field = tester.widget<AppFormFieldGroup>(group);
+          final labelBounds = tester.getRect(
+            find.descendant(of: group, matching: find.text(field.label)),
+          );
+          final inputBounds = tester.getRect(
+            find.descendant(of: group, matching: find.byType(TextField)),
+          );
+          expect(
+            inputBounds.top - labelBounds.bottom,
+            closeTo(AppFormSpacing.label, .01),
+            reason: key,
+          );
+        }
+        final reference = find.byKey(const ValueKey('trade-reference-price'));
+        expect(tester.getSize(reference).height, greaterThanOrEqualTo(44));
+        final referenceLabel = tester.getRect(
+          find.descendant(
+            of: reference,
+            matching: find.text(L10n.t('entryReferencePrice')),
+          ),
+        );
+        final priceInput = tester.getRect(
+          find.descendant(
+            of: find.byKey(const ValueKey('trade-price-group')),
+            matching: find.byType(TextField),
+          ),
+        );
+        expect(
+          priceInput.top - referenceLabel.bottom,
+          closeTo(AppFormSpacing.label, .01),
+        );
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pumpAndSettle();
@@ -221,6 +261,23 @@ void main() {
           find.byKey(const ValueKey('trade-fee-group')),
         );
         await tester.pumpAndSettle();
+        for (final key in [
+          'trade-price-group',
+          'trade-shares-group',
+          'trade-fee-group',
+        ]) {
+          final group = find.byKey(ValueKey(key));
+          final field = tester.widget<AppFormFieldGroup>(group);
+          final labelBounds = tester.getRect(
+            find.descendant(of: group, matching: find.text(field.label)),
+          );
+          final inputBounds = tester.getRect(find.byWidget(field.child));
+          expect(
+            inputBounds.top - labelBounds.bottom,
+            closeTo(AppFormSpacing.label, .01),
+            reason: '$language/$mode/$key',
+          );
+        }
         expect(tester.takeException(), isNull, reason: '$language/$mode');
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pumpAndSettle();

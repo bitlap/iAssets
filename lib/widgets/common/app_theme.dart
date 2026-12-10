@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_button_style.dart';
 
 class AppTheme {
   AppTheme._();
@@ -49,16 +50,40 @@ class AppTheme {
       brightness: brightness,
       colorScheme: colorScheme,
       useMaterial3: true,
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: accent.withValues(alpha: .06),
+      hoverColor: accent.withValues(alpha: .04),
+      focusColor: accent.withValues(alpha: .10),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: accent),
 
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          backgroundColor: AppColors.primaryButton,
-          foregroundColor: AppColors.onAccent,
-        ),
+        style: AppButtonStyle.filled(dark: isDark),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: AppButtonStyle.filled(dark: isDark),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: AppButtonStyle.outlined(dark: isDark),
       ),
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: accent),
+        style: AppButtonStyle.text(dark: isDark),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: AppButtonStyle.base(compact: true).copyWith(
+          padding: const WidgetStatePropertyAll(EdgeInsets.all(10)),
+          shape: const WidgetStatePropertyAll(CircleBorder()),
+          overlayColor: WidgetStatePropertyAll(accent.withValues(alpha: .10)),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        selectedColor: AppColors.primaryButton,
+        backgroundColor: Colors.transparent,
+        checkmarkColor: Colors.white,
+        labelStyle: TextStyle(color: textPrimary),
+        side: BorderSide(
+          color: isDark ? const Color(0xFF515563) : const Color(0xFFD1D1D6),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       ),
       scaffoldBackgroundColor: surface,
       appBarTheme: AppBarTheme(

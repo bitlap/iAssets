@@ -84,9 +84,12 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
                       ),
                     ),
                     const SizedBox(width: 4),
-                    GestureDetector(
-                      onTap: _showTotalAssetsHelpDialog,
-                      child: Icon(
+                    IconButton(
+                      tooltip: StockConfig.assetTotalAssets,
+                      padding: EdgeInsets.zero,
+                      alignment: AlignmentDirectional.centerStart,
+                      onPressed: _showTotalAssetsHelpDialog,
+                      icon: Icon(
                         Icons.help_outline,
                         size: 13,
                         color: AppColors.warning,

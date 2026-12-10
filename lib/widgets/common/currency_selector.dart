@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_menu_selection.dart';
 import '../../config/app_config.dart';
 import '../../utils/currency_util.dart';
 import '../../services/exchange_rate_service.dart';
@@ -12,30 +13,20 @@ List<PopupMenuEntry<String>> _currencyItems(String selectedCurrency) => [
       value: currency,
       height: 56,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(currency, style: TextStyles.inputText),
-                const SizedBox(height: 2),
-                Text(
-                  '${CurrencyUtil.getSymbol(currency)} ${CurrencyUtil.formatRate(ExchangeRateService().effectiveRates[currency])}',
-                  style: TextStyles.caption,
-                ),
-              ],
+      child: AppMenuSelection(
+        selected: currency == selectedCurrency,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(currency, style: TextStyles.inputText),
+            const SizedBox(height: 2),
+            Text(
+              '${CurrencyUtil.getSymbol(currency)} ${CurrencyUtil.formatRate(ExchangeRateService().effectiveRates[currency])}',
+              style: TextStyles.caption,
             ),
-          ),
-          const SizedBox(width: 8),
-          SizedBox(
-            width: 18,
-            child: currency == selectedCurrency
-                ? Icon(Icons.check, size: 18, color: AppColors.accent)
-                : null,
-          ),
-        ],
+          ],
+        ),
       ),
     ),
 ];
@@ -147,8 +138,9 @@ class CompactCurrencySelector extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(currency, style: TextStyles.inputText),
+          Flexible(child: Text(currency, style: TextStyles.inputText)),
           const SizedBox(width: 4),
           Icon(Icons.expand_more, color: AppColors.textSecondary, size: 20),
         ],

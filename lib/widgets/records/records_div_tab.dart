@@ -1,3 +1,4 @@
+import '../common/action_sheet.dart';
 import '../stock/stock_logo.dart';
 import 'record_card_sizing.dart';
 import '../stock/trade_entry_sheet.dart';
@@ -222,6 +223,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
   ) {
     showModalBottomSheet(
       context: context,
+      sheetAnimationStyle: appSheetAnimationStyle(context),
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,

@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsUk = {
   "appName": "iAssets",
+  'btnSaving': 'Збереження…',
+  'btnProcessing': 'Обробка…',
   'btnSave': 'зберегти',
   "btnClose": "добре",
   "btnCancel": "Скасувати",

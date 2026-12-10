@@ -67,6 +67,17 @@ void main() {
             lessThan(tester.widget<Text>(title).style!.fontSize!),
           );
           expect(find.byIcon(Icons.check), findsOneWidget);
+          final check = find.descendant(
+            of: option,
+            matching: find.byIcon(Icons.check),
+          );
+          final menuRect = tester.getRect(option);
+          final checkRect = tester.getRect(check);
+          expect(checkRect.left, greaterThan(tester.getRect(title).right));
+          expect(
+            tester.getRect(title).left - menuRect.left,
+            closeTo(menuRect.right - checkRect.right, 1),
+          );
           await tester.scrollUntilVisible(
             find.text('EUR'),
             100,

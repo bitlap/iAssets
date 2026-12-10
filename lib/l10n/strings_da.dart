@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDa = {
   "appName": "iAssets",
+  'btnSaving': 'Gemmer…',
+  'btnProcessing': 'Behandler…',
   'btnSave': 'Gem',
   "btnClose": "OK",
   "btnCancel": "Annuller",

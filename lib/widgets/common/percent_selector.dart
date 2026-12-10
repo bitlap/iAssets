@@ -1,5 +1,7 @@
+import 'app_tap_surface.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_menu_selection.dart';
 import 'app_ui.dart';
 import 'app_menu_layout.dart';
 
@@ -11,7 +13,7 @@ Widget buildPercentSelector(
   final values = List.generate(21, (i) => i * 5.0);
   return Builder(
     builder: (btnCtx) {
-      return GestureDetector(
+      return AppTapSurface(
         onTap: () async {
           final RenderBox button = btnCtx.findRenderObject() as RenderBox;
           final overlay =
@@ -28,41 +30,24 @@ Widget buildPercentSelector(
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(color: AppColors.overlayBorder),
             ),
-            constraints: appMenuConstraints(
-              context,
-              values.map((v) => '${v.toInt()}%'),
-              style: TextStyles.body13.copyWith(fontWeight: FontWeight.w600),
-              extraWidth: 56,
-            ),
+            constraints: appFieldMenuConstraints(context, button.size.width),
             items: values.map((v) {
               final isSel = v == selected;
               return PopupMenuItem<double>(
                 value: v,
                 height: 48,
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 16,
-                      child: isSel
-                          ? Icon(
-                              Icons.check,
-                              color: AppColors.textPrimary,
-                              size: 16,
-                            )
-                          : null,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                child: AppMenuSelection(
+                  selected: isSel,
+                  child: Text(
+                    '${v.toInt()}%',
+                    style: TextStyles.body13.copyWith(
+                      fontWeight: isSel ? FontWeight.w600 : FontWeight.normal,
                     ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        '${v.toInt()}%',
-                        style: TextStyles.body13.copyWith(
-                          fontWeight: isSel
-                              ? FontWeight.w600
-                              : FontWeight.normal,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               );
             }).toList(),

@@ -2,6 +2,8 @@
 const Map<String, String> stringsZhHant = {
   // 应用通用文案
   'appName': '股票',
+  'btnSaving': '儲存中…',
+  'btnProcessing': '處理中…',
   'btnSave': '儲存',
   'btnClose': '確定',
   'btnCancel': '取消',

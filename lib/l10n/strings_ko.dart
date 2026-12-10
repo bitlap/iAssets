@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsKo = {
   "appName": "iAssets",
+  'btnSaving': '저장 중…',
+  'btnProcessing': '처리 중…',
   'btnSave': '저장',
   "btnClose": "알았어",
   "btnCancel": "취소",

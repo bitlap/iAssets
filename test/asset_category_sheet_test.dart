@@ -15,7 +15,7 @@ void main() {
     (Brightness.light, 1024.0, 1.0, 'zh'),
     (Brightness.dark, 320.0, 2.0, 'de'),
   ]) {
-    testWidgets('估值方式菜单按内容定宽并支持选择：$scenario', (tester) async {
+    testWidgets('估值方式菜单与输入框等宽并支持选择：$scenario', (tester) async {
       L10n.applyLanguage(scenario.$4);
       AppColors.applyBrightness(scenario.$1);
       tester.view.physicalSize = Size(scenario.$2, 1000);
@@ -64,12 +64,11 @@ void main() {
       final bounds = tester.getRect(
         find.ancestor(of: option, matching: find.byType(ClipRRect)).first,
       );
-      expect(bounds.width, lessThanOrEqualTo(360));
+      final fieldBounds = tester.getRect(selector);
+      expect(bounds.width, closeTo(fieldBounds.width, 1));
+      expect(bounds.left, closeTo(fieldBounds.left, 1));
       expect(bounds.left, greaterThanOrEqualTo(0));
       expect(bounds.right, lessThanOrEqualTo(scenario.$2));
-      if (scenario.$4 == 'zh') {
-        expect(bounds.width, lessThan(tester.getSize(selector).width));
-      }
       await tester.tap(option);
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text(L10n.t('btnSave')));

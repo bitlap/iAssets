@@ -1,3 +1,4 @@
+import '../common/action_sheet.dart';
 import 'trade_entry_sheet.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -184,6 +185,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
     if (!mounted) return;
     final result = await showModalBottomSheet<Map<String, dynamic>>(
       context: context,
+      sheetAnimationStyle: appSheetAnimationStyle(context),
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
@@ -293,8 +295,11 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                   ),
                 ),
                 if (_controller.text.isNotEmpty)
-                  GestureDetector(
-                    onTap: () {
+                  IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).clearButtonTooltip,
+                    onPressed: () {
                       _controller.clear();
                       setState(() {
                         _results = [];
@@ -302,13 +307,10 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                         _errorMessage = '';
                       });
                     },
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 12),
-                      child: Icon(
-                        Icons.clear,
-                        color: AppColors.textSecondary,
-                        size: 18,
-                      ),
+                    icon: Icon(
+                      Icons.clear,
+                      color: AppColors.textSecondary,
+                      size: 18,
                     ),
                   ),
               ],

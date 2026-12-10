@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
   "appName": "iAssets",
+  'btnSaving': 'Menyimpan…',
+  'btnProcessing': 'Memproses…',
   'btnSave': 'Simpan',
   "btnClose": "OK",
   "btnCancel": "Batal",

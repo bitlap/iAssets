@@ -1,3 +1,5 @@
+import '../common/app_tap_surface.dart';
+import '../common/app_menu_layout.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import '../../services/settings_service.dart';
@@ -873,11 +875,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       index: index,
       child: Padding(
         padding: EdgeInsetsDirectional.fromSTEB(20, index == 0 ? 0 : 12, 20, 6),
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
+        child: AppTapSurface(
+          scaleOnPress: false,
           onTap: () => _toggleSection(categoryId),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 28),
+            constraints: const BoxConstraints(minHeight: 44),
             child: Row(
               children: [
                 Icon(
@@ -1051,6 +1053,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         labelKey: asset.type.name,
       ),
     );
+    final menuTextStyle = DefaultTextStyle.of(
+      context,
+    ).style.merge(TextStyles.bodyRegular);
     final canChangeCategory = _moveDestinations(asset).isNotEmpty;
     final canRollover =
         asset is TimeDeposit &&
@@ -1098,7 +1103,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
               iconSize: 18,
               padding: EdgeInsets.zero,
               menuPadding: const EdgeInsets.symmetric(vertical: 4),
-              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              constraints: appTextMenuConstraints(context, [
+                if (canRollover) AssetConfig.depositRollover,
+                if (canChangeCategory) AssetConfig.categoryMove,
+              ], menuTextStyle),
               onSelected: (action) {
                 if (action == _AssetCardAction.rollover &&
                     asset is TimeDeposit) {
@@ -1111,14 +1119,25 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 if (canRollover)
                   PopupMenuItem<Object>(
                     value: _AssetCardAction.rollover,
-                    height: 36,
-                    child: Text(AssetConfig.depositRollover),
+                    height: 48,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    child: Text(
+                      AssetConfig.depositRollover,
+                      style: menuTextStyle,
+                    ),
                   ),
                 if (canChangeCategory)
                   PopupMenuItem<Object>(
                     value: _AssetCardAction.changeCategory,
-                    height: 36,
-                    child: Text(AssetConfig.categoryMove),
+                    height: 48,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    child: Text(AssetConfig.categoryMove, style: menuTextStyle),
                   ),
               ],
             ),

@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
   "appName": "iAssets",
+  'btnSaving': 'Sine-save…',
+  'btnProcessing': 'Pinoproseso…',
   'btnSave': 'I-save',
   "btnClose": "OK",
   "btnCancel": "Kanselahin",

@@ -1,3 +1,4 @@
+import '../common/app_tap_surface.dart';
 import 'package:flutter/material.dart';
 import '../common/app_colors.dart';
 import '../../config/app_config.dart';
@@ -63,9 +64,8 @@ class StockListHeader extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10.5),
             child: StockColumns(
-              name: GestureDetector(
+              name: AppTapSurface(
                 onTap: () => onColumnTap('name'),
-                behavior: HitTestBehavior.opaque,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
@@ -95,9 +95,8 @@ class StockListHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              holdings: GestureDetector(
+              holdings: AppTapSurface(
                 onTap: () => onColumnTap('holdings'),
-                behavior: HitTestBehavior.opaque,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
@@ -122,9 +121,8 @@ class StockListHeader extends StatelessWidget {
               profit: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerEnd,
-                child: GestureDetector(
+                child: AppTapSurface(
                   onTap: () => onColumnTap('profit'),
-                  behavior: HitTestBehavior.opaque,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

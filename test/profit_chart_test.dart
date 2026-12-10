@@ -46,11 +46,16 @@ void main() {
           final button = find.byType(TextButton);
           final rect = tester.getRect(button);
           expect(rect.width, 264);
-          expect(rect.height, 28);
+          expect(rect.height, greaterThanOrEqualTo(44));
           final style = tester.widget<TextButton>(button).style!;
           expect(
-            style.overlayColor!.resolve({WidgetState.pressed}),
-            Colors.transparent,
+            (style.overlayColor ??
+                    Theme.of(
+                      tester.element(button),
+                    ).textButtonTheme.style!.overlayColor)!
+                .resolve({WidgetState.pressed})!
+                .a,
+            greaterThan(0),
           );
           expect(style.splashFactory, NoSplash.splashFactory);
           expect(style.enableFeedback, isFalse);

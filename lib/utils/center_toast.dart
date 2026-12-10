@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../widgets/common/app_colors.dart';
 import '../widgets/common/app_ui.dart';
@@ -7,6 +8,7 @@ import '../widgets/common/app_ui.dart';
 class CenterToast {
   /// 显示成功提示（绿色）
   static void success(BuildContext context, String message) {
+    HapticFeedback.lightImpact();
     _show(context, message, Icons.check_circle_outline, AppColors.success);
   }
 
@@ -93,6 +95,15 @@ class _CenterToastWidgetState extends State<_CenterToastWidget>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    _controller.duration = Duration(milliseconds: reduced ? 0 : 220);
+    _controller.reverseDuration = Duration(milliseconds: reduced ? 0 : 180);
+    if (reduced) _controller.value = 1;
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -108,7 +119,9 @@ class _CenterToastWidgetState extends State<_CenterToastWidget>
             return FadeTransition(
               opacity: _fadeAnimation,
               child: SlideTransition(
-                position: _slideAnimation,
+                position: MediaQuery.disableAnimationsOf(context)
+                    ? const AlwaysStoppedAnimation(Offset.zero)
+                    : _slideAnimation,
                 child: Center(
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 40),

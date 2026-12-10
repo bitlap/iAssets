@@ -68,6 +68,7 @@ Future<CustomStockDraft?> showCustomStockSheet(
 }) {
   return showModalBottomSheet<CustomStockDraft>(
     context: context,
+    sheetAnimationStyle: appSheetAnimationStyle(context),
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
@@ -291,8 +292,8 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(StockConfig.customStockImage, style: TextStyles.body13Bold),
-        const SizedBox(height: 10),
+        Text(StockConfig.customStockImage, style: TextStyles.body13Grey),
+        const SizedBox(height: AppFormSpacing.label),
         Row(
           children: [
             Container(
@@ -390,8 +391,8 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyles.body13Bold),
-        const SizedBox(height: 8),
+        Text(label, style: TextStyles.body13Grey),
+        const SizedBox(height: AppFormSpacing.label),
         TextField(
           controller: controller,
           textInputAction: TextInputAction.next,
@@ -408,9 +409,10 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(StockConfig.customStockPrice, style: TextStyles.body13Bold),
-        const SizedBox(height: 8),
+        Text(StockConfig.customStockPrice, style: TextStyles.body13Grey),
+        const SizedBox(height: AppFormSpacing.label),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: AppNumberField(

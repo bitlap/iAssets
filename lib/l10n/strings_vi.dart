@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
   "appName": "iAssets",
+  'btnSaving': 'Đang lưu…',
+  'btnProcessing': 'Đang xử lý…',
   'btnSave': 'Lưu',
   "btnClose": "được rồi",
   "btnCancel": "Hủy bỏ",

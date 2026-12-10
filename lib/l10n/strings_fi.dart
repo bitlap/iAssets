@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
   "appName": "iAssets",
+  'btnSaving': 'Tallennetaan…',
+  'btnProcessing': 'Käsitellään…',
   'btnSave': 'Tallenna',
   "btnClose": "OK",
   "btnCancel": "Peruuta",

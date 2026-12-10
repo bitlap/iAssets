@@ -1,3 +1,5 @@
+import '../common/app_button_style.dart';
+import '../common/app_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../l10n/l10n.dart';
@@ -90,7 +92,7 @@ class ProGate extends StatelessWidget {
           const SizedBox(height: 28),
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: _navy,
+              backgroundColor: AppColors.primaryButton,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
             ),
@@ -751,12 +753,15 @@ class _ProPageState extends State<ProPage> {
                 width: double.infinity,
                 child: FilledButton(
                   key: const ValueKey('pro-purchase'),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.isDark ? _gold : _navy,
-                    foregroundColor: AppColors.isDark ? _navy : Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
+                  style: AppButtonStyle.filled().copyWith(
+                    backgroundColor: service.busy || service.loading
+                        ? const WidgetStatePropertyAll(AppColors.primaryButton)
+                        : null,
+                    foregroundColor: service.busy || service.loading
+                        ? const WidgetStatePropertyAll(AppColors.onAccent)
+                        : null,
+                    padding: const WidgetStatePropertyAll(
+                      EdgeInsets.symmetric(vertical: 16),
                     ),
                   ),
                   onPressed: service.busy || service.loading
@@ -766,25 +771,16 @@ class _ProPageState extends State<ProPage> {
                       : canBuy
                       ? _purchase
                       : null,
-                  child: service.busy || service.loading
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(
-                          L10n.t(
-                            continuePro
-                                ? 'proContinue'
-                                : _selectedId == ProService.lifetime
-                                ? 'proUnlockLifetime'
-                                : 'proSubscribe',
-                          ),
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                  child: AppButtonLabel(
+                    loading: service.busy || service.loading,
+                    text: L10n.t(
+                      continuePro
+                          ? 'proContinue'
+                          : _selectedId == ProService.lifetime
+                          ? 'proUnlockLifetime'
+                          : 'proSubscribe',
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 8),

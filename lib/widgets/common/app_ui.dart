@@ -4,6 +4,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'sensitive_text.dart';
+import 'app_tap_surface.dart';
+import 'app_button_style.dart';
+import 'app_action_button.dart';
 
 class AppLayout {
   AppLayout._();
@@ -323,19 +326,29 @@ class FilterPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
+    final generic = color == null && selectionColor == null;
+    return AppTapSurface(
+      scaleOnPress: false,
+      onTap: () {
+        appSelectionFeedback();
+        onTap();
+      },
+      child: AnimatedContainer(
+        duration: AppButtonStyle.duration(context),
         constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: selected
+          color: selected && generic
+              ? AppColors.primaryButton
+              : selected
               ? selectionColor?.withValues(alpha: .12) ??
                     AppColors.surfaceElevated
               : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected && selectionColor != null
+            color: selected && generic
+                ? AppColors.primaryButton
+                : selected && selectionColor != null
                 ? selectionColor!.withValues(alpha: .35)
                 : AppColors.border,
             width: 0.5,
@@ -348,7 +361,7 @@ class FilterPill extends StatelessWidget {
               label,
               style: TextStyles.bodySmall.copyWith(
                 color:
-                    color ??
+                    (selected && generic ? AppColors.onAccent : color) ??
                     (selected && selectionColor != null
                         ? selectionColor
                         : selected
@@ -359,7 +372,13 @@ class FilterPill extends StatelessWidget {
             ),
             if (trailingIcon != null) ...[
               const SizedBox(width: 2),
-              Icon(trailingIcon, size: 12, color: AppColors.textPrimary),
+              Icon(
+                trailingIcon,
+                size: 12,
+                color: selected && generic
+                    ? AppColors.onAccent
+                    : color ?? AppColors.textPrimary,
+              ),
             ],
           ],
         ),

@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
   "appName": "iAssets",
+  'btnSaving': 'กำลังบันทึก…',
+  'btnProcessing': 'กำลังดำเนินการ…',
   'btnSave': 'บันทึก',
   "btnClose": "ตกลง",
   "btnCancel": "ยกเลิก",

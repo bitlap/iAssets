@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
   "appName": "iAssets",
+  'btnSaving': '保存中…',
+  'btnProcessing': '処理中…',
   'btnSave': '保存',
   "btnClose": "OK",
   "btnCancel": "キャンセル",

@@ -1,6 +1,7 @@
 import 'app_option_tile.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_menu_selection.dart';
 import 'app_ui.dart';
 
 /// 设置页通用折叠卡片 - 统一设置页中所有 ExpansionTile 卡片的样式
@@ -85,25 +86,17 @@ class SettingsSelectableItem extends StatelessWidget {
         decoration: BoxDecoration(
           border: isLast ? null : Border(bottom: AppDivider.side),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(
-              width: 20,
-              height: 20,
-              child: isSelected
-                  ? Icon(Icons.check_circle, size: 20, color: AppColors.accent)
-                  : Icon(
-                      Icons.circle_outlined,
-                      size: 20,
-                      color: AppColors.textTertiary,
-                    ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(child: Text(label, style: TextStyles.bodyMedium)),
-            if (trailingText != null)
-              Text(trailingText!, style: TextStyles.body13Grey),
-          ],
+        child: AppMenuSelection(
+          selected: isSelected,
+          child: Row(
+            children: [
+              Expanded(child: Text(label, style: TextStyles.bodyMedium)),
+              if (trailingText != null) ...[
+                const SizedBox(width: 8),
+                Text(trailingText!, style: TextStyles.body13Grey),
+              ],
+            ],
+          ),
         ),
       ),
     );

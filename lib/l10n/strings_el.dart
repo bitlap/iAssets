@@ -2,6 +2,8 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEl = {
   "appName": "iAssets",
+  'btnSaving': 'Αποθήκευση…',
+  'btnProcessing': 'Επεξεργασία…',
   'btnSave': 'Αποθήκευση',
   "btnClose": "ΟΚ",
   "btnCancel": "Ακύρωση",
