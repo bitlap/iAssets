@@ -785,14 +785,14 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                       children: [
                         Text(
                           L10n.t('assetListTitle'),
-                          style: TextStyles.sectionTitle,
+                          style: TextStyles.sectionTitle.copyWith(fontSize: 18),
                         ),
                         Text(
                           AssetConfig.assetCountLabel.replaceAll(
                             '{count}',
                             '${_assets.length}',
                           ),
-                          style: TextStyles.body13Grey,
+                          style: TextStyles.body13Grey.copyWith(fontSize: 14),
                         ),
                       ],
                     ),
@@ -907,12 +907,14 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                       TextSpan(
                         text: label,
                         style: TextStyles.listTileTitle.copyWith(
+                          fontSize: 17,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       TextSpan(
                         text: '($count)',
                         style: TextStyles.body13.copyWith(
+                          fontSize: 14,
                           color: AppColors.textSecondary,
                         ),
                       ),
@@ -929,6 +931,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                   child: SensitiveText(
                     '$sym${CurrencyUtil.formatCompact(total)}',
                     style: TextStyles.listTileTitle.copyWith(
+                      fontSize: 17,
                       fontWeight: FontWeight.w600,
                     ),
                     textAlign: TextAlign.end,
