@@ -36,6 +36,8 @@ BUILD_NUMBER=2 ./scripts/release_ios.sh
 
 本地原生 XCTest 与 Release 归档配置顺序执行，不并发运行。依赖解析会重建临时插件包；若原生测试提示插件最低系统为 iOS 13，先执行 `flutter build ios --simulator --debug --config-only --no-codesign --no-pub` 恢复配置，再运行 XCTest，中间不再执行 `flutter pub get`。应用最低 iOS 版本维持 16，不手工提交生成的插件配置。
 
+CI 的格式、静态分析、发布文案、语言声明及 Flutter 测试在 Ubuntu 运行，保留 `master`／`develop` 推送及 PR 检查；推送任意 tag 时也运行。只有 tag 推送会启动 macOS 原生作业，执行 Swift 组件语言解析和 iOS XCTest；普通分支与 PR 跳过该作业。该调整不替代发布前的本地原生检查，也不会自动创建或推送 tag。
+
 `--internal-testflight` 使用 Xcode 的内部测试专用标记。此类构建不能转为外部测试或正式上架；正式版必须以最终固定的 `PRO_LEGACY_CUTOFF` 重新构建并上传。内测时可通过环境变量临时覆盖该值，不要把测试分界时间写入正式发布配置。
 
 包含桌面和锁屏组件的版本需要主 App 与 Widget 扩展分别使用含 App Groups 权限的 App Store 描述文件。在 `release_ios.env` 中配置 `IOS_APP_PROFILE_NAME` 和 `IOS_WIDGET_PROFILE_NAME` 两个名称；脚本在导出和上传时会显式选用它们。
