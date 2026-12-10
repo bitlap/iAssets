@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_borders.dart';
 import 'sensitive_text.dart';
 import 'app_tap_surface.dart';
 import 'app_button_style.dart';
@@ -240,13 +241,12 @@ class YieldTile extends StatelessWidget {
 
 /// 列表、表单及弹窗共用的细分隔线；高度仅控制周围留白。
 class AppDivider extends StatelessWidget {
-  static const double thickness = 0.5;
+  static const double thickness = AppBorders.width;
   static BorderSide get side =>
       BorderSide(color: AppColors.overlayBorder, width: thickness);
 
-  static Color colorFor(Brightness brightness) => brightness == Brightness.dark
-      ? AppColors.darkPanelBorder
-      : AppColors.lightBorder;
+  static Color colorFor(Brightness brightness) =>
+      AppBorders.dividerColorFor(brightness);
 
   final double height;
 
@@ -355,7 +355,7 @@ class FilterPill extends StatelessWidget {
                 : selected && selectionColor != null
                 ? selectionColor!.withValues(alpha: .35)
                 : AppColors.border,
-            width: 0.5,
+            width: AppBorders.width,
           ),
         ),
         child: Row(
@@ -415,7 +415,7 @@ class StatMetricCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: AppColors.border, width: AppBorders.width),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -456,7 +456,10 @@ class SummaryCardFrame extends StatelessWidget {
       gradient: gradient,
       borderRadius: BorderRadius.circular(24),
       boxShadow: AppColors.summaryCardShadow,
-      border: Border.all(color: borderColor ?? AppColors.border, width: .5),
+      border: Border.all(
+        color: borderColor ?? AppColors.border,
+        width: AppBorders.width,
+      ),
     ),
     child: child,
   );

@@ -54,16 +54,16 @@ App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_stor
 TestFlight 的 What to Test 在对应语言更新说明后追加测试重点与已知限制。源文件位于 `changelog/testflight/<版本>/<App 语言代码>.txt`，按实际构建号生成，例如：
 
 ```bash
-python3 scripts/testflight_release_notes.py --version 2.3.0 --build 43 --language en
+python3 scripts/testflight_release_notes.py --version 2.3.0 --build 44 --language en
 
 # 其他语言需先准备带版本标题和对应语言段的 <语言代码>.md
-python3 scripts/testflight_release_notes.py --version 2.3.0 --build 43 --language ja --translations-dir output/ios-releases/本轮目录/localized-changelog
+python3 scripts/testflight_release_notes.py --version 2.3.0 --build 44 --language ja --translations-dir output/ios-releases/本轮目录/localized-changelog
 python3 scripts/test_testflight_release_notes.py
 ```
 
-同版本后续内测可在 `changelog/testflight/<版本>/builds.json` 显式指定本构建的更新条目范围；构建 32 使用第 18—22 条，构建 33 使用第 23 条，构建 34 使用第 24—29 条，构建 35 使用第 30—34 条，构建 36 使用第 35—36 条，构建 37 使用第 37 条，构建 38 使用第 38—44 条，构建 39 使用第 45—48 条，构建 40 使用第 49—51 条，构建 41 使用第 52 条，构建 42 使用第 52—53 条，构建 43 使用第 54 条；完整 57 条仍保存在版本 changelog，第 55—57 条为后续本地修订，尚未另行入包。未配置范围的构建继续使用完整日志；历史构建必须从其对应源码生成，不能用当前文案覆盖。
+同版本后续内测可在 `changelog/testflight/<版本>/builds.json` 显式指定本构建的更新条目范围；构建 32 使用第 18—22 条，构建 33 使用第 23 条，构建 34 使用第 24—29 条，构建 35 使用第 30—34 条，构建 36 使用第 35—36 条，构建 37 使用第 37 条，构建 38 使用第 38—44 条，构建 39 使用第 45—48 条，构建 40 使用第 49—51 条，构建 41 使用第 52 条，构建 42 使用第 52—53 条，构建 43 使用第 54 条，构建 44 使用第 55—57 条，构建 45 计划第 55—58 条；完整 58 条仍保存在版本 changelog，第 58 条全局细线轮廓为后续本地修订，准备进入构建 45。未配置范围的构建继续使用完整日志；历史构建必须从其对应源码生成，不能用当前文案覆盖。
 
-按后台实际可用的 locale 保存并回读每个字段，不能用本地翻译代表线上成功。[构建 43 内测](../docs/release-checks/2.3.0-43-testflight.md) 已发布第 54 条修订，32 个平台 locale 已保存并回读；逐语言状态、告警和真机待测项见发布记录。
+按后台实际可用的 locale 保存并回读每个字段，不能用本地翻译代表线上成功。[构建 44 内测](../docs/release-checks/2.3.0-44-testflight.md) 已发布第 55—57 条修订，32 个平台 locale 已保存并回读；逐语言状态、告警和真机待测项见发布记录。
 
 [内部测试包构建 42](../docs/release-checks/2.3.0-42-testflight.md) 对应 2.3.0+42，已通过 Apple 处理并在既有内部组可用；32 个平台语言说明保存并回读，33 种项目语言来源独立保留，fil/fa 无独立平台条目。归档、IPA、符号和完整日志保存在 `output/ios-releases/`，逐项结果见本次发布记录。
 

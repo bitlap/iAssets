@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_button_style.dart';
@@ -45,7 +46,7 @@ class StockCard extends StatelessWidget {
           color: isExpanded
               ? AppColors.accent.withValues(alpha: AppColors.isDark ? .38 : .25)
               : AppColors.border,
-          width: 0.5,
+          width: AppBorders.width,
         ),
       ),
       child: Column(

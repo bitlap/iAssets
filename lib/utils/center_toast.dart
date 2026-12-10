@@ -1,3 +1,4 @@
+import '../widgets/common/app_borders.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -134,7 +135,7 @@ class _CenterToastWidgetState extends State<_CenterToastWidget>
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: AppColors.toastBorder,
-                        width: 0.5,
+                        width: AppBorders.width,
                       ),
                       boxShadow: AppColors.toastShadow,
                     ),

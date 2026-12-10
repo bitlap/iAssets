@@ -1,3 +1,4 @@
+import 'app_borders.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
@@ -230,7 +231,10 @@ class _HomeActionsMenu extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: AppColors.overlayBorder),
+          side: BorderSide(
+            color: AppColors.overlayBorder,
+            width: AppBorders.width,
+          ),
         ),
         constraints: BoxConstraints(
           minWidth: menuWidth,

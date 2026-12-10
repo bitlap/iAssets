@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../common/app_button_style.dart';
 import '../common/app_action_button.dart';
 import 'package:flutter/material.dart';
@@ -617,7 +618,7 @@ class _ProPageState extends State<ProPage> {
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(
               color: selected ? const Color(0xFFC39A57) : AppColors.border,
-              width: selected ? 1.5 : .7,
+              width: AppBorders.width,
             ),
           ),
           clipBehavior: Clip.antiAlias,

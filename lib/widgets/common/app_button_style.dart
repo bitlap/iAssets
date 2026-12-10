@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_borders.dart';
 
 /// 按钮共用的尺寸、状态和动效；最小高度不限制大字体自然增高。
 class AppButtonStyle {
@@ -88,8 +89,8 @@ class AppButtonStyle {
             : color,
       ),
       side: WidgetStatePropertyAll(
-        BorderSide(
-          color: isDark ? const Color(0xFF515563) : const Color(0xFFC7C9D1),
+        AppBorders.side(
+          brightness: isDark ? Brightness.dark : Brightness.light,
         ),
       ),
       overlayColor: WidgetStatePropertyAll(color.withValues(alpha: .06)),

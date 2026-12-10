@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import '../../utils/currency_util.dart';
@@ -329,7 +330,10 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
               decoration: BoxDecoration(
                 color: AppColors.surfaceElevated,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(
+                  color: AppColors.border,
+                  width: AppBorders.width,
+                ),
               ),
               clipBehavior: Clip.antiAlias,
               child: _imageBytes == null
@@ -375,7 +379,10 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     return OutlinedButton.styleFrom(
       foregroundColor: AppColors.accent,
       backgroundColor: StockStyle.imagePickerBackground,
-      side: BorderSide(color: StockStyle.imagePickerBorder, width: 0.7),
+      side: BorderSide(
+        color: StockStyle.imagePickerBorder,
+        width: AppBorders.width,
+      ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     );
   }

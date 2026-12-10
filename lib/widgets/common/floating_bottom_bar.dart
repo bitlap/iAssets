@@ -1,3 +1,4 @@
+import 'app_borders.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -64,8 +65,8 @@ class FloatingBottomBar extends StatelessWidget {
               ),
               borderRadius: BorderRadius.circular(100),
               border: Border.all(
-                color: Colors.white.withValues(alpha: dark ? .12 : .8),
-                width: .75,
+                color: AppBorders.colorFor(Theme.brightnessOf(context)),
+                width: AppBorders.width,
               ),
             ),
             child: child,

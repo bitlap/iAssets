@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
 import 'trade_entry_sheet.dart';
 import 'dart:async';
@@ -272,7 +273,10 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
             decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(
+                color: AppColors.border,
+                width: AppBorders.width,
+              ),
             ),
             child: Row(
               children: [
@@ -288,7 +292,13 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                     decoration: InputDecoration(
                       hintText: StockConfig.searchHint,
                       hintStyle: TextStyles.hintText,
+                      // 外层已有细线，所有状态都避免再叠一圈输入框描边。
                       border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      focusedErrorBorder: InputBorder.none,
                       isDense: true,
                       contentPadding: EdgeInsets.symmetric(vertical: 12),
                     ),

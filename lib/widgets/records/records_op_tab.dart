@@ -1,3 +1,4 @@
+import '../common/app_borders.dart';
 import '../stock/position_adjustment_sheet.dart';
 import '../stock/stock_logo.dart';
 import 'record_card_sizing.dart';
@@ -95,7 +96,10 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
                   decoration: BoxDecoration(
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border, width: 0.5),
+                    border: Border.all(
+                      color: AppColors.border,
+                      width: AppBorders.width,
+                    ),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,

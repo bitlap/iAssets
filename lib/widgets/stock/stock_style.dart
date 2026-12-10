@@ -52,8 +52,7 @@ class StockStyle {
     };
   }
 
-  static Color get imagePickerBorder =>
-      AppColors.isDark ? const Color(0xFF48484A) : const Color(0xFFDCE7F7);
+  static Color get imagePickerBorder => AppColors.border;
   static Color get imagePickerBackground =>
       AppColors.isDark ? const Color(0xFF111216) : const Color(0xFFF8FAFE);
 

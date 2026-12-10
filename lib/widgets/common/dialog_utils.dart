@@ -1,3 +1,4 @@
+import 'app_borders.dart';
 import 'dart:async';
 import 'app_button_style.dart';
 import 'app_action_button.dart';
@@ -19,7 +20,10 @@ BoxDecoration dialogFrameDecoration({
 }) {
   return BoxDecoration(
     borderRadius: borderRadius ?? _radius20,
-    border: Border.all(color: borderColor ?? _borderColor),
+    border: Border.all(
+      color: borderColor ?? _borderColor,
+      width: AppBorders.width,
+    ),
     color: bgColor,
   );
 }

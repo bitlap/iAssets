@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_borders.dart';
 import 'app_action_button.dart';
 import 'app_button_style.dart';
 import 'app_ui.dart';
@@ -53,7 +54,7 @@ Widget appChoiceChip({
     labelStyle: TextStyles.body13.copyWith(
       color: selected ? AppColors.onAccent : AppColors.textPrimary,
     ),
-    side: BorderSide(
+    side: AppBorders.side(
       color: selected ? AppColors.primaryButton : AppColors.controlBorder,
     ),
   ),

@@ -1,3 +1,4 @@
+import 'common/app_borders.dart';
 import 'common/app_tap_surface.dart';
 import 'common/app_choice_chip.dart';
 import 'common/app_option_tile.dart';
@@ -244,7 +245,7 @@ class _SettingsPageState extends State<SettingsPage> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: AppColors.border, width: AppBorders.width),
       ),
       child: Material(
         color: Colors.transparent,
@@ -267,7 +268,7 @@ class _SettingsPageState extends State<SettingsPage> {
     decoration: BoxDecoration(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: AppColors.border, width: 0.5),
+      border: Border.all(color: AppColors.border, width: AppBorders.width),
     ),
     child: Material(
       color: Colors.transparent,
@@ -464,12 +465,10 @@ class _SettingsPageState extends State<SettingsPage> {
           color: AppColors.grey500,
           size: 22,
         ),
-        children: options.asMap().entries.map((entry) {
-          final option = entry.value;
+        children: options.map((option) {
           return SettingsSelectableItem(
             label: option.label,
             isSelected: option.value == value,
-            isLast: entry.key == options.length - 1,
             onTap: () => onChanged(option.value),
           );
         }).toList(),
@@ -563,12 +562,10 @@ class _SettingsPageState extends State<SettingsPage> {
         final isSelected = currency == _selectedCurrency;
         final rate = effectiveRates[currency];
         final symbol = CurrencyUtil.getSymbol(currency);
-        final isLast = currency == ExchangeRateService.supportedCurrencies.last;
         return SettingsSelectableItem(
           label: currency,
           detailText: '$symbol ${CurrencyUtil.formatRate(rate)}',
           isSelected: isSelected,
-          isLast: isLast,
           onTap: () => _onCurrencySelected(currency),
         );
       }).toList(),
@@ -580,7 +577,7 @@ class _SettingsPageState extends State<SettingsPage> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: AppColors.border, width: AppBorders.width),
       ),
       child: Material(
         color: Colors.transparent,
@@ -780,20 +777,14 @@ class _SettingsPageState extends State<SettingsPage> {
           size: 22,
         ),
         children: [
-          ...sortOptions.asMap().entries.map((entry) {
-            final option = entry.value;
+          ...sortOptions.map((option) {
             return SettingsSelectableItem(
               label: option['label']!,
               isSelected: _selectedSortColumn == option['key'],
-              isLast: entry.key == sortOptions.length - 1,
               onTap: () => _onSortChanged(option['key']!),
             );
           }),
           // 排序方向切换
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 16),
-            child: const AppDivider(height: 1),
-          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
             child: Column(
@@ -845,7 +836,7 @@ class _SettingsPageState extends State<SettingsPage> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: AppColors.border, width: AppBorders.width),
       ),
       child: Column(
         children: [
@@ -1007,7 +998,10 @@ class _SettingsPageState extends State<SettingsPage> {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.overlayBorder, width: 0.5),
+            border: Border.all(
+              color: AppColors.overlayBorder,
+              width: AppBorders.width,
+            ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1033,7 +1027,10 @@ class _SettingsPageState extends State<SettingsPage> {
                       decoration: BoxDecoration(
                         color: AppColors.surface,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.border, width: 0.5),
+                        border: Border.all(
+                          color: AppColors.border,
+                          width: AppBorders.width,
+                        ),
                       ),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
@@ -1072,7 +1069,7 @@ class _SettingsPageState extends State<SettingsPage> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border, width: 0.5),
+        border: Border.all(color: AppColors.border, width: AppBorders.width),
       ),
       child: Material(
         color: Colors.transparent,
@@ -1319,7 +1316,10 @@ class _SettingsPageState extends State<SettingsPage> {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.overlayBorder, width: 0.5),
+            border: Border.all(
+              color: AppColors.overlayBorder,
+              width: AppBorders.width,
+            ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1381,7 +1381,10 @@ class _SettingsPageState extends State<SettingsPage> {
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border, width: 0.5),
+            border: Border.all(
+              color: AppColors.border,
+              width: AppBorders.width,
+            ),
           ),
           child: Column(
             children: libs.map((lib) {
