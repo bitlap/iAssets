@@ -30,33 +30,15 @@ iAssets 是开源 iOS 个人资产记录工具，支持 33 种界面语言、黑
 
 ## 界面预览
 
-以下为专用 iOS 模拟器中采集的真实页面，使用演示数据。点击查看原图；三种设备的中英文、黑白主题图片均已按同一源码刷新，原图来源与尺寸见[截图清单](docs/images/manifest.json)。
+以下为原生 iOS 模拟器的真实页面，使用演示数据。仓库仅保留以下 6 张展示图，点击可查看原图；来源与尺寸见[截图清单](docs/images/manifest.json)。
 
-| 股票 · 浅色 | 数字币 · 浅色 | 资产 · 浅色 |
+| 股票 | 数字币 | 资产 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="股票持仓，浅色主题">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="数字币总览，浅色主题">](docs/images/iphone-17-pro/zh-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="资产分类，浅色主题">](docs/images/iphone-17-pro/zh-light-assets.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="股票持仓">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="数字币总览">](docs/images/iphone-17-pro/zh-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="资产分类">](docs/images/iphone-17-pro/zh-light-assets.webp) |
 
-| 股票 · 深色 | 数字币 · 深色 | 资产 · 深色 |
+| 股息 · 深色 | 自定义股票 | iPad |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-dark-stocks.webp" width="220" alt="股票持仓，深色主题">](docs/images/iphone-17-pro/zh-dark-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-dark-crypto.webp" width="220" alt="数字币总览，深色主题">](docs/images/iphone-17-pro/zh-dark-crypto.webp) | [<img src="docs/images/iphone-17-pro/zh-dark-assets.webp" width="220" alt="资产分类，深色主题">](docs/images/iphone-17-pro/zh-dark-assets.webp) |
-
-<details>
-<summary>更多功能 · English</summary>
-
-| Stock search | Dividends | Custom stock |
-| --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro-max/en-light-search.webp" width="220" alt="Stock search">](docs/images/iphone-17-pro-max/en-light-search.webp) | [<img src="docs/images/iphone-17-pro-max/en-light-dividends.webp" width="220" alt="Dividend overview">](docs/images/iphone-17-pro-max/en-light-dividends.webp) | [<img src="docs/images/iphone-17-pro-max/en-light-custom-stock.webp" width="220" alt="Custom stock form">](docs/images/iphone-17-pro-max/en-light-custom-stock.webp) |
-
-</details>
-
-<details>
-<summary>iPad</summary>
-
-| 股票 | 现货 | 合约 |
-| --- | --- | --- |
-| [<img src="docs/images/ipad-air-13/zh-light-stocks.webp" width="220" alt="iPad 股票持仓">](docs/images/ipad-air-13/zh-light-stocks.webp) | [<img src="docs/images/ipad-air-13/zh-light-crypto-spot.webp" width="220" alt="iPad 数字币现货">](docs/images/ipad-air-13/zh-light-crypto-spot.webp) | [<img src="docs/images/ipad-air-13/zh-light-crypto-futures.webp" width="220" alt="iPad 数字币合约">](docs/images/ipad-air-13/zh-light-crypto-futures.webp) |
-
-</details>
+| [<img src="docs/images/iphone-17-pro/zh-dark-dividends.webp" width="220" alt="深色主题股息汇总">](docs/images/iphone-17-pro/zh-dark-dividends.webp) | [<img src="docs/images/iphone-17-pro/zh-light-custom-stock.webp" width="220" alt="自定义股票表单">](docs/images/iphone-17-pro/zh-light-custom-stock.webp) | [<img src="docs/images/ipad-air-13/zh-light-stocks.webp" width="220" alt="iPad 股票持仓">](docs/images/ipad-air-13/zh-light-stocks.webp) |
 
 ## 本地运行
 
