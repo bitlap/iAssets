@@ -1,6 +1,6 @@
-• Data s korekcemi otevírejte ve verzi, která je podporuje; návrat ke starší verzi může výsledky korekcí ztratit. Otestujte dnešní zisk/ztrátu, grafy výnosu a obnovení zálohy před a po korekci.
-• Zkontrolujte neaktivní uložení beze změn, po vrácení hodnot a při neplatném zadání; obchody a korekce pouze ke čtení, dividendy lze upravit/smazat. Otestujte nabídky Záznamy/Akce v obou motivech, různých velikostech okna a s velkým písmem.
+• Test Dividendový kalendář, Roční statistiky a Analýza holdingů v části Analýza. Zkontrolujte měny, částky po zdanění a zdroje; chybějící pole oznámení musí zůstat nepotvrzená a nesmí se počítat jako přijaté platby.
+• Otestujte záznam platby za oznámení, zamezení duplicitě, úpravu skutečně přijaté částky a export/obnovu zálohy. Zkontrolujte karty a listy se světlými/tmavými motivy, na malých obrazovkách, ve velkých velikostech textu a na iPadu.
 
-Historie začíná touto aktualizací bez rekonstrukce minulosti. Prodeje zapisujte zvlášť jako hotovost. Korektura rodilým mluvčím, skutečná synchronizace iCloud mezi zařízeními a postupy na fyzických zařízeních nejsou ověřeny. Sandbox TestFlight nemůže ověřit nároky původních uživatelů v produkci.
+Rozvrhy dividend používají veřejné agregátory a mohou mít neúplné pokrytí nebo pole. Formát zálohy je nyní 2; starší verze aplikace nemohou importovat nové zálohy. Použijte tuto verzi nebo novější. Oznámení automaticky nezvyšují majetek. Jiné překlady neprošly kontrolou v lidském rodném jazyce. Toky skutečných zařízení, synchronizace iCloud mezi zařízeními a nákupy zůstávají neověřené. TestFlight používá sandbox a nemůže ověřit způsobilost produkčního staršího uživatele.
 
 https://github.com/bitlap/iAssets/issues

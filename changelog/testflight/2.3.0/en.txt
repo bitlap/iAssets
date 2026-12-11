@@ -1,6 +1,6 @@
-• Use a version that supports adjustments for data containing them; downgrading may lose correction results. Test today’s P&L, return charts and backup restoration before and after adjustment.
-• Check that Save is disabled for unchanged, reverted or invalid inputs; trades and adjustments are read-only while dividends remain editable/deletable. Check Records/Actions menus in both themes, small/large screens and large text.
+• Test Dividend calendar, Annual statistics and Holdings analysis under Analysis. Check currencies, after-tax amounts and sources; missing announcement fields must stay unconfirmed and must not count as received payments.
+• Test recording an announcement payment, duplicate prevention, editing the actual received amount, and backup export/restore. Check cards and sheets in light/dark themes, on small screens, at large text sizes and on iPad.
 
-History starts with this update; past activity is not reconstructed. Record sale proceeds separately as cash. Native-language review, real cross-device iCloud sync and physical-device flows remain unverified. TestFlight uses a sandbox and cannot verify production legacy-user eligibility.
+Dividend schedules use public aggregators and may have incomplete coverage or fields. Backup format is now 2; older app versions cannot import new backups. Use this version or newer. Announcements do not automatically increase assets. Other translations have not had human native-language review. Real-device flows, cross-device iCloud sync and purchases remain unverified. TestFlight uses a sandbox and cannot verify production legacy-user eligibility.
 
 https://github.com/bitlap/iAssets/issues

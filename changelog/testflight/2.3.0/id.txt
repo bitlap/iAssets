@@ -1,6 +1,6 @@
-• Gunakan versi yang mendukung penyesuaian untuk data yang memuatnya; penurunan versi dapat menghilangkan hasilnya. Uji laba/rugi hari ini, grafik imbal hasil dan pemulihan cadangan sebelum serta sesudah penyesuaian.
-• Periksa Simpan nonaktif untuk input yang tidak berubah, dikembalikan atau tidak valid; transaksi/penyesuaian hanya baca dan dividen dapat diedit/dihapus. Uji menu Catatan/Tindakan pada kedua tema, layar kecil/besar dan teks besar.
+• Uji kalender Dividen, statistik Tahunan, dan analisis Kepemilikan di bawah Analisis. Periksa mata uang, jumlah dan sumber setelah pajak; bidang pengumuman yang hilang harus tetap belum dikonfirmasi dan tidak boleh dihitung sebagai pembayaran yang diterima.
+• Uji pencatatan pembayaran pengumuman, pencegahan duplikat, pengeditan jumlah aktual yang diterima, dan ekspor/pemulihan cadangan. Periksa kartu dan lembaran dalam tema terang/gelap, di layar kecil, dengan ukuran teks besar, dan di iPad.
 
-Riwayat dimulai sejak pembaruan ini tanpa menyusun ulang masa lalu. Catat hasil penjualan sebagai kas secara terpisah. Tinjauan penutur asli, sinkronisasi iCloud nyata antarperangkat dan alur pada perangkat fisik belum diverifikasi. Sandbox TestFlight tidak dapat memverifikasi kelayakan pengguna lama di produksi.
+Jadwal dividen menggunakan agregator publik dan mungkin memiliki cakupan atau bidang yang tidak lengkap. Format cadangan sekarang 2; versi aplikasi yang lebih lama tidak dapat mengimpor cadangan baru. Gunakan versi ini atau yang lebih baru. Pengumuman tidak otomatis menambah harta. Terjemahan lain belum ditinjau dalam bahasa asli manusia. Aliran perangkat sebenarnya, sinkronisasi iCloud lintas perangkat, dan pembelian masih belum terverifikasi. TestFlight menggunakan kotak pasir dan tidak dapat memverifikasi kelayakan pengguna lama produksi.
 
 https://github.com/bitlap/iAssets/issues

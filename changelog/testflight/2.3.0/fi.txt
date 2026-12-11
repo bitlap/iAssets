@@ -1,6 +1,6 @@
-• Käytä oikaisuja tukevaa versiota niitä sisältäville tiedoille; vanhempaan versioon palaaminen voi menettää oikaisutulokset. Testaa päivän voitto/tappio, tuottokaaviot ja varmuuskopion palautus ennen ja jälkeen oikaisun.
-• Tarkista, ettei muuttumattomia, palautettuja tai virheellisiä tietoja voi tallentaa; kaupat ja oikaisut vain luettavissa, osingot muokattavissa/poistettavissa. Testaa Kirjaukset/Toiminnot-valikot molemmissa teemoissa, eri näyttökoilla ja suurella tekstillä.
+• Testaa osinkokalenteri, vuositilastot ja omistusosuudet analyysissä. Tarkista valuutat, verojen jälkeiset määrät ja lähteet; puuttuvien ilmoituskenttien on pysyttävä vahvistamattomina, eikä niitä saa laskea vastaanotetuiksi maksuiksi.
+• Testaa ilmoitusmaksun tallennus, kaksoiskappaleiden esto, todellisen vastaanotetun summan muokkaaminen ja varmuuskopion vienti/palautus. Tarkista kortit ja arkit vaaleissa/tummissa teemoissa, pienillä näytöillä, suurilla tekstikooilla ja iPadilla.
 
-Historia alkaa tästä päivityksestä, eikä vanhoja tapahtumia luoda. Kirjaa myynnit erikseen käteisvaroiksi. Äidinkielistä tarkistusta, todellista laitteiden välistä iCloud-synkronointia tai fyysisen laitteen työnkulkuja ei ole varmennettu. TestFlight-hiekkalaatikko ei varmista vanhojen käyttäjien oikeuksia tuotannossa.
+Osinkoaikatauluissa käytetään julkisia kerääjiä, ja kattavuus tai kentät voivat olla puutteellisia. Varmuuskopiomuoto on nyt 2; vanhemmat sovellusversiot eivät voi tuoda uusia varmuuskopioita. Käytä tätä tai uudempaa versiota. Ilmoitukset eivät automaattisesti lisää omaisuutta. Muilla käännöksillä ei ole ollut ihmisen äidinkielistä arvostelua. Tosilaitteiden kulku, laitteiden välinen iCloud-synkronointi ja ostokset jäävät vahvistamatta. TestFlight käyttää hiekkalaatikkoa, eikä se voi vahvistaa tuotantokäytön vanhojen käyttäjien kelpoisuutta.
 
 https://github.com/bitlap/iAssets/issues

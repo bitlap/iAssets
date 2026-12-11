@@ -1,6 +1,6 @@
-• Brug en version, der understøtter korrektioner, til data med korrektioner; nedgradering kan miste resultaterne. Test dagens gevinst/tab, afkastgrafer og gendannelse af sikkerhedskopi før og efter korrektion.
-• Kontrollér deaktiveret Gem ved uændrede, gendannede eller ugyldige værdier; handler og korrektioner er skrivebeskyttede, mens udbytter kan redigeres/slettes. Test menuerne Historik/Handlinger i begge temaer, på små/store skærme og med stor tekst.
+• Test Udbyttekalender, Årlig statistik og Beholdningsanalyse under Analyse. Tjek valutaer, beløb efter skat og kilder; manglende meddelelsesfelter skal forblive ubekræftede og må ikke tælle som modtagne betalinger.
+• Testoptagelse af en meddelelsesbetaling, duplikatforebyggelse, redigering af det faktisk modtagne beløb og backup-eksport/gendannelse. Tjek kort og ark i lyse/mørke temaer, på små skærme, i store tekststørrelser og på iPad.
 
-Historikken starter med denne opdatering uden at genskabe tidligere aktivitet. Registrér salg separat som kontanter. Modersmålsrevision, reel iCloud-synkronisering mellem enheder og forløb på fysiske enheder er ikke verificeret. TestFlight-sandkassen kan ikke verificere ældre brugeres berettigelse i produktion.
+Udbytteplaner bruger offentlige aggregatorer og kan have ufuldstændig dækning eller felter. Sikkerhedskopieringsformatet er nu 2; ældre appversioner kan ikke importere nye sikkerhedskopier. Brug denne version eller nyere. Meddelelser øger ikke automatisk aktiver. Andre oversættelser har ikke gennemgået et menneskeligt modersmål. Real-enhedsflows, iCloud-synkronisering på tværs af enheder og køb forbliver ubekræftede. TestFlight bruger en sandbox og kan ikke bekræfte, at den er berettiget til ældre produktionsbrugere.
 
 https://github.com/bitlap/iAssets/issues

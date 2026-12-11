@@ -1,6 +1,6 @@
-• Düzeltme içeren veriler için destekleyen bir sürüm kullanın; eski sürüme dönmek sonuçları kaybettirebilir. Düzeltmeden önce ve sonra bugünkü kâr/zararı, getiri grafiklerini ve yedek geri yüklemeyi test edin.
-• Değişmeyen, geri alınan veya geçersiz girdilerde Kaydet’in devre dışı olduğunu; işlemler/düzeltmelerin salt okunur, temettülerin düzenlenebilir/silinebilir olduğunu kontrol edin. Kayıtlar/İşlemler menülerini iki temada, küçük/büyük ekranda ve büyük yazıyla test edin.
+• Analiz kapsamında Temettü takvimini, Yıllık istatistikleri ve Holding analizini test edin. Para birimlerini, vergi sonrası tutarları ve kaynakları kontrol edin; eksik duyuru alanları onaylanmadan kalmalı ve alınan ödemeler olarak sayılmamalıdır.
+• Bir duyuru ödemesini kaydetmeyi, mükerrer önlemeyi, alınan fiili tutarı düzenlemeyi ve yedek dışa aktarmayı/geri yüklemeyi test edin. Açık/koyu temalı kartları ve sayfaları küçük ekranlarda, büyük metin boyutlarında ve iPad'de kontrol edin.
 
-Geçmiş bu güncellemeyle başlar; eski işlemler oluşturulmaz. Satış gelirini ayrıca nakit olarak kaydedin. Ana dil incelemesi, gerçek cihazlar arası iCloud eşzamanlama ve fiziksel cihaz akışları doğrulanmadı. TestFlight test ortamı üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
+Temettü planları halka açık toplayıcıları kullanır ve eksik kapsam veya alanlara sahip olabilir. Yedekleme formatı artık 2'dir; eski uygulama sürümleri yeni yedeklemeleri içe aktaramaz. Bu sürümü veya daha yenisini kullanın. Duyurular varlıkları otomatik olarak artırmaz. Diğer çeviriler insan ana dilinde incelemeye tabi tutulmamıştır. Gerçek cihaz akışları, cihazlar arası iCloud senkronizasyonu ve satın alma işlemleri doğrulanmamış olarak kalır. TestFlight bir korumalı alan kullanır ve üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
 
 https://github.com/bitlap/iAssets/issues

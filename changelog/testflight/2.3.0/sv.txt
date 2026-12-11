@@ -1,6 +1,6 @@
-• Använd en version som stöder korrigeringar för data med sådana poster; nedgradering kan förlora resultaten. Testa dagens vinst/förlust, avkastningsdiagram och återställning av säkerhetskopior före och efter korrigering.
-• Kontrollera att Spara är inaktiverat för oförändrade, återställda eller ogiltiga värden; affärer/korrigeringar är skrivskyddade och utdelningar kan redigeras/raderas. Testa Historik/Åtgärder i båda teman, små/stora skärmar och med stor text.
+• Testa Utdelningskalender, Årlig statistik och Innehavsanalys under Analys. Kontrollera valutor, belopp efter skatt och källor; saknade meddelandefält måste förbli obekräftade och får inte räknas som mottagna betalningar.
+• Testa att spela in en meddelandebetalning, förhindra dubbletter, redigera det faktiska mottagna beloppet och säkerhetskopiera export/återställning. Kolla kort och ark i ljusa/mörka teman, på små skärmar, vid stora textstorlekar och på iPad.
 
-Historiken börjar med denna uppdatering utan att återskapa tidigare aktivitet. Registrera försäljningar separat som kontanter. Modersmålsgranskning, verklig iCloud-synkronisering mellan enheter och flöden på fysiska enheter är inte verifierade. TestFlight-sandlådan kan inte verifiera äldre användares behörighet i produktion.
+Utdelningsscheman använder offentliga aggregatorer och kan ha ofullständig täckning eller fält. Säkerhetskopieringsformatet är nu 2; äldre appversioner kan inte importera nya säkerhetskopior. Använd den här versionen eller nyare. Meddelanden ökar inte automatiskt tillgångarna. Andra översättningar har inte granskats på mänskligt modersmål. Verkliga enhetsflöden, iCloud-synkronisering över flera enheter och köp förblir overifierade. TestFlight använder en sandlåda och kan inte verifiera kvalificering för äldre produktionsanvändare.
 
 https://github.com/bitlap/iAssets/issues

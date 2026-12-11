@@ -1,6 +1,6 @@
-• Gunakan versi yang menyokong pelarasan untuk data yang mengandunginya; penurunan versi boleh kehilangan hasil pelarasan. Uji untung/rugi hari ini, carta pulangan dan pemulihan sandaran sebelum dan selepas pelarasan.
-• Semak Simpan dinyahaktifkan bagi input tidak berubah, dikembalikan atau tidak sah; dagangan/pelarasan baca sahaja dan dividen boleh diedit/dipadam. Uji menu Rekod/Tindakan dalam kedua-dua tema, skrin kecil/besar dan teks besar.
+• Kalendar Dividen Ujian, statistik Tahunan dan analisis Pegangan di bawah Analisis. Semak mata wang, jumlah dan sumber selepas cukai; medan pengumuman yang tiada mesti kekal tidak disahkan dan tidak boleh dikira sebagai pembayaran yang diterima.
+• Uji merekod pembayaran pengumuman, pencegahan pendua, mengedit jumlah sebenar yang diterima dan eksport/pemulihan sandaran. Semak kad dan helaian dalam tema terang/gelap, pada skrin kecil, pada saiz teks yang besar dan pada iPad.
 
-Sejarah bermula dengan kemas kini ini tanpa membina semula masa lalu. Rekodkan jualan berasingan sebagai tunai. Semakan penutur asli, penyegerakan iCloud sebenar antara peranti dan aliran pada peranti fizikal belum disahkan. Kotak pasir TestFlight tidak dapat mengesahkan kelayakan pengguna lama dalam pengeluaran.
+Jadual dividen menggunakan agregator awam dan mungkin mempunyai liputan atau medan yang tidak lengkap. Format sandaran kini 2; versi aplikasi lama tidak boleh mengimport sandaran baharu. Gunakan versi ini atau lebih baharu. Pengumuman tidak meningkatkan aset secara automatik. Terjemahan lain tidak mempunyai semakan bahasa ibunda manusia. Aliran peranti sebenar, penyegerakan iCloud merentas peranti dan pembelian kekal tidak disahkan. TestFlight menggunakan kotak pasir dan tidak boleh mengesahkan kelayakan pengguna legasi pengeluaran.
 
 https://github.com/bitlap/iAssets/issues

@@ -1,6 +1,6 @@
-• Bruk en versjon som støtter korrigeringer for data med slike poster; nedgradering kan miste resultatene. Test dagens gevinst/tap, avkastningsgrafer og gjenoppretting av sikkerhetskopier før og etter korrigering.
-• Kontroller at Lagre er deaktivert for uendrede, tilbakestilte eller ugyldige verdier; handler/korrigeringer er skrivebeskyttet og utbytter kan redigeres/slettes. Test Historikk/Handlinger i begge temaer, på små/store skjermer og med stor tekst.
+• Test Utbyttekalender, Årsstatistikk og Beholdningsanalyse under Analyse. Sjekk valutaer, beløp etter skatt og kilder; manglende kunngjøringsfelt må forbli ubekreftede og må ikke telle som mottatte betalinger.
+• Testregistrering av en kunngjøringsbetaling, duplikatforebygging, redigering av det faktiske mottatte beløpet og reserveeksport/gjenoppretting. Sjekk kort og ark i lyse/mørke temaer, på små skjermer, i store tekststørrelser og på iPad.
 
-Historikken starter med denne oppdateringen uten å gjenskape tidligere aktivitet. Registrer salg separat som kontanter. Morsmålsgjennomgang, ekte iCloud-synkronisering mellom enheter og flyt på fysiske enheter er ikke verifisert. TestFlight-sandkassen kan ikke verifisere eldre brukeres rettigheter i produksjon.
+Utbytteplaner bruker offentlige aggregatorer og kan ha ufullstendig dekning eller felt. Sikkerhetskopieringsformatet er nå 2; eldre appversjoner kan ikke importere nye sikkerhetskopier. Bruk denne versjonen eller nyere. Kunngjøringer øker ikke automatisk aktiva. Andre oversettelser har ikke gjennomgått menneskelig morsmål. Ekte enhetsflyter, iCloud-synkronisering på tvers av enheter og kjøp forblir ubekreftede. TestFlight bruker en sandkasse og kan ikke bekrefte kvalifisering for eldre brukere.
 
 https://github.com/bitlap/iAssets/issues

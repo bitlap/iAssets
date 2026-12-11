@@ -1,6 +1,6 @@
-• Dùng phiên bản hỗ trợ để đọc dữ liệu có hiệu chỉnh; hạ cấp có thể làm mất kết quả. Hãy thử lãi/lỗ hôm nay, biểu đồ lợi suất và khôi phục bản sao lưu trước và sau hiệu chỉnh.
-• Kiểm tra không lưu được khi chưa đổi, trở về giá trị gốc hoặc nhập sai; giao dịch/hiệu chỉnh chỉ đọc, cổ tức vẫn sửa/xóa được. Thử menu Bản ghi/Thao tác ở hai giao diện, màn hình nhỏ/lớn và chữ lớn.
+• Kiểm tra lịch cổ tức, số liệu thống kê hàng năm và phân tích nắm giữ trong phần Phân tích. Kiểm tra tiền tệ, số tiền và nguồn sau thuế; các trường thông báo bị thiếu phải ở trạng thái chưa được xác nhận và không được tính là các khoản thanh toán đã nhận.
+• Kiểm tra việc ghi lại khoản thanh toán thông báo, ngăn ngừa trùng lặp, chỉnh sửa số tiền thực tế nhận được và xuất/khôi phục bản sao lưu. Kiểm tra thẻ và trang tính theo chủ đề sáng/tối, trên màn hình nhỏ, kích thước văn bản lớn và trên iPad.
 
-Lịch sử bắt đầu từ bản cập nhật này, không dựng lại quá khứ. Ghi riêng tiền bán vào tiền mặt. Chưa kiểm chứng việc hiệu đính bản ngữ, đồng bộ iCloud thực giữa thiết bị và quy trình trên máy thật. Môi trường thử nghiệm TestFlight không xác minh quyền của người dùng cũ trong môi trường chính thức.
+Lịch trình cổ tức sử dụng các công cụ tổng hợp công khai và có thể có phạm vi hoặc trường không đầy đủ. Định dạng sao lưu bây giờ là 2; phiên bản ứng dụng cũ hơn không thể nhập bản sao lưu mới. Sử dụng phiên bản này hoặc mới hơn. Thông báo không tự động tăng tài sản. Các bản dịch khác chưa được đánh giá bằng ngôn ngữ mẹ đẻ của con người. Luồng thiết bị thực, đồng bộ hóa iCloud trên nhiều thiết bị và giao dịch mua vẫn chưa được xác minh. TestFlight sử dụng hộp cát và không thể xác minh tính đủ điều kiện của người dùng cũ trong sản xuất.
 
 https://github.com/bitlap/iAssets/issues

@@ -1,6 +1,6 @@
-• Use uma versão compatível para dados com ajustes; voltar a uma versão anterior pode perder os resultados. Teste lucro/prejuízo de hoje, gráficos de retorno e restauração de backup antes e depois do ajuste.
-• Confira Salvar desativado sem alterações, ao restaurar valores ou com dados inválidos; operações/ajustes somente leitura e dividendos editáveis/excluíveis. Teste Registros/Ações nos dois temas, telas pequenas/grandes e texto grande.
+• Teste calendário de dividendos, estatísticas anuais e análise de participações em análise. Verifique moedas, valores e fontes após impostos; os campos de anúncio ausentes não devem ser confirmados e não devem contar como pagamentos recebidos.
+• Teste o registro de um anúncio de pagamento, prevenção de duplicação, edição do valor real recebido e exportação/restauração de backup. Verifique cartões e planilhas em temas claros/escuros, em telas pequenas, em tamanhos de texto grandes e no iPad.
 
-O histórico começa nesta atualização, sem reconstruir o passado. Registre as vendas separadamente em dinheiro. A revisão por falantes nativos, a sincronização real do iCloud entre dispositivos e os fluxos em aparelhos físicos não foram verificados. O ambiente de testes do TestFlight não verifica a elegibilidade de usuários antigos em produção.
+As programações de dividendos usam agregadores públicos e podem ter cobertura ou campos incompletos. O formato de backup agora é 2; versões mais antigas do aplicativo não podem importar novos backups. Use esta versão ou mais recente. Os anúncios não aumentam automaticamente os ativos. Outras traduções não foram revisadas no idioma nativo humano. Fluxos de dispositivos reais, sincronização e compras do iCloud entre dispositivos permanecem não verificados. TestFlight usa um sandbox e não pode verificar a elegibilidade do usuário legado de produção.
 
 https://github.com/bitlap/iAssets/issues

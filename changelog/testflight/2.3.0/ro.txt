@@ -1,6 +1,6 @@
-• Folosiți o versiune compatibilă pentru datele cu corecții; revenirea la o versiune veche poate pierde rezultatele. Testați profitul/pierderea de azi, graficele de randament și restaurarea copiei înainte și după corecție.
-• Verificați salvarea dezactivată pentru valori neschimbate, restabilite sau nevalide; tranzacții/corecții doar pentru citire, dividende editabile/ștergibile. Testați meniurile Înregistrări/Acțiuni în ambele teme, ecrane mici/mari și text mare.
+• Testați calendarul dividendelor, statisticile anuale și analiza deținerii sub analiză. Verificați valutele, sumele și sursele după impozitare; câmpurile de anunț lipsă trebuie să rămână neconfirmate și nu trebuie să conteze drept plăți primite.
+• Testați înregistrarea unui anunț de plată, prevenirea dublării, editarea sumei reale primite și export/restaurare de rezervă. Verificați carduri și foi în teme deschise/întunecate, pe ecrane mici, la dimensiuni mari de text și pe iPad.
 
-Istoricul începe cu această actualizare, fără reconstituirea trecutului. Înregistrează vânzările separat ca numerar. Revizia de către vorbitori nativi, sincronizarea iCloud reală între dispozitive și fluxurile pe dispozitive fizice nu sunt verificate. Mediul de test TestFlight nu verifică eligibilitatea utilizatorilor vechi în producție.
+Programele de dividende folosesc agregatoare publice și pot avea acoperire sau câmpuri incomplete. Formatul de backup este acum 2; versiunile mai vechi de aplicații nu pot importa copii de rezervă noi. Utilizați această versiune sau mai nouă. Anunțurile nu măresc automat activele. Alte traduceri nu au fost revizuite în limba maternă umană. Fluxurile pe dispozitive reale, sincronizarea iCloud între dispozitive și achizițiile rămân neverificate. TestFlight folosește un sandbox și nu poate verifica eligibilitatea utilizatorului vechi de producție.
 
 https://github.com/bitlap/iAssets/issues

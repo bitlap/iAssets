@@ -1,6 +1,6 @@
-• Gebruik een ondersteunde versie voor gegevens met correcties; bij downgraden kunnen correctieresultaten verloren gaan. Test de winst/verlies van vandaag, rendementsgrafieken en back-upherstel voor en na een correctie.
-• Controleer Opslaan uitgeschakeld bij ongewijzigde, teruggezette of ongeldige invoer; transacties/correcties alleen-lezen en dividenden bewerkbaar/verwijderbaar. Test Records/Acties in beide thema’s, kleine/grote schermen en met grote tekst.
+• Test Dividendkalender, Jaarstatistieken en Holdingsanalyse onder Analyse. Valuta's, bedragen na belastingen en bronnen controleren; ontbrekende aankondigingsvelden moeten onbevestigd blijven en mogen niet tellen als ontvangen betalingen.
+• Test het opnemen van een aankondigingsbetaling, preventie van duplicaten, bewerken van het daadwerkelijk ontvangen bedrag en back-up exporteren/herstellen. Controleer kaarten en vellen in licht/donker thema's, op kleine schermen, met grote tekstformaten en op iPad.
 
-De historie begint bij deze update, zonder eerdere activiteiten te reconstrueren. Leg verkopen apart vast als liquide middelen. Controle door moedertaalsprekers, echte iCloud-synchronisatie tussen apparaten en stappen op fysieke apparaten zijn niet geverifieerd. De TestFlight-sandbox verifieert geen rechten van bestaande gebruikers in productie.
+Dividendschema's maken gebruik van openbare aggregators en kunnen een onvolledige dekking of velden hebben. Het back-upformaat is nu 2; oudere app-versies kunnen geen nieuwe back-ups importeren. Gebruik deze versie of nieuwer. Aankondigingen vergroten niet automatisch het vermogen. Andere vertalingen hebben geen beoordeling in de menselijke moedertaal gehad. Stromen op echte apparaten, iCloud-synchronisatie tussen verschillende apparaten en aankopen blijven niet geverifieerd. TestFlight gebruikt een sandbox en kan de geschiktheid van oudere productiegebruikers niet verifiëren.
 
 https://github.com/bitlap/iAssets/issues
