@@ -151,7 +151,7 @@ const Map<String, String> stringsZh = {
   'assetTotalProfitHelp': '总盈亏＝当前持仓市值＋累计卖出净额－累计买入成本（含手续费）；总盈亏率以累计买入成本为分母。',
   'assetTotalAssetsHelp': '股票总资产＝当前持仓市值。累计卖出是历史交易流水，不计入资产；卖出所得现金如仍持有，请在资产页记录。',
   'assetOverallAssetsHelp':
-      '资产总额＝股票当前持仓市值＋数字币估值＋手动资产余额（均换算为所选币种）。累计卖出流水不单独计入；卖出所得现金如仍持有，请在资产页记录。',
+      '资产总额＝股票持仓市值＋数字币估值＋手动资产余额（均换算为所选币种）。累计卖出流水不单独计入；卖出所得现金如仍持有，请在资产页记录。',
   'assetTotalDividendsHelp': '累计税后股息 / 股票当前持仓市值；没有持仓时显示 0%',
   'assetTotalSellAmount': '累计卖出净额',
   'assetCostDetailLabel': '持仓成本',
