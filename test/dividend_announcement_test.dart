@@ -290,26 +290,30 @@ void main() {
   });
   test('来源失败不能变成无公告；命中缓存不重复请求且刷新失败保留旧数据', () async {
     var requests = 0, fail = false;
+    var clock = now;
     final service = DividendAnnouncementService(
       client: MockClient((request) async {
         requests++;
         if (fail) return http.Response('', 429);
         return http.Response(jsonEncode(fixture('nasdaq-aapl')), 200);
       }),
-      clock: () => now,
+      clock: () => clock,
     );
     addTearDown(service.dispose);
     final security = stock(symbol: 'AAPL', market: MarketUtil.exchangeNASDAQ);
-    expect(
-      (await service.fetch(security)).status,
-      DividendSourceStatus.available,
-    );
-    await service.fetch(security);
+    final initial = await service.fetch(security);
+    expect(initial.status, DividendSourceStatus.available);
+    expect(initial.requestedAt, now);
+    clock = now.add(const Duration(hours: 1));
+    expect((await service.fetch(security)).requestedAt, now);
     expect(requests, 1);
     fail = true;
     final stale = await service.fetch(security, force: true);
     expect(stale.status, DividendSourceStatus.cached);
     expect(stale.announcements, isNotEmpty);
+    expect(stale.requestedAt, now);
+    fail = false;
+    expect((await service.fetch(security, force: true)).requestedAt, clock);
   });
   test('Yahoo认证接口不可用时只请求公开页面，不获取登录凭证', () async {
     final uris = <Uri>[];

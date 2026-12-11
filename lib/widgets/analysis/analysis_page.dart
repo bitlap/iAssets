@@ -39,6 +39,7 @@ class AnalysisPage extends StatefulWidget {
   final ValueChanged<String> onCurrencyChanged;
   final void Function(StockModel, DividendRecord?) onRegister;
   final DividendAnnouncementService? service;
+  final ValueChanged<DateTime>? onDataUpdated;
   const AnalysisPage({
     super.key,
     required this.stocks,
@@ -49,6 +50,7 @@ class AnalysisPage extends StatefulWidget {
     required this.onCurrencyChanged,
     required this.onRegister,
     this.service,
+    this.onDataUpdated,
   });
   @override
   State<AnalysisPage> createState() => AnalysisPageState();
@@ -66,6 +68,7 @@ class AnalysisPageState extends State<AnalysisPage>
   late DateTime _month = DateTime(_selected.year, _selected.month);
   int _year = DateTime.now().year;
   String _requestedStocks = '';
+  DateTime? _lastDataRequest;
   String get _signature => widget.stocks
       .map((s) => '${s.marketType}/${s.symbol}/${s.secid}/${s.isCustom}')
       .join('|');
@@ -114,6 +117,15 @@ class AnalysisPageState extends State<AnalysisPage>
             _results[value.$1] = value.$2;
           }
         });
+        for (final value in values) {
+          final requestedAt = value.$2.requestedAt;
+          if (requestedAt != null &&
+              (_lastDataRequest == null ||
+                  requestedAt.isAfter(_lastDataRequest!))) {
+            _lastDataRequest = requestedAt;
+            widget.onDataUpdated?.call(requestedAt);
+          }
+        }
       }
     } finally {
       if (mounted && generation == _request) {

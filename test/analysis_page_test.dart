@@ -24,9 +24,11 @@ class FixtureDividendService extends DividendAnnouncementService {
   Future<DividendAnnouncementResult> fetch(
     StockModel stock, {
     bool force = false,
-  }) async => DividendAnnouncementResult([
-    announcement,
-  ], DividendSourceStatus.available);
+  }) async => DividendAnnouncementResult(
+    [announcement],
+    DividendSourceStatus.available,
+    requestedAt: announcement.fetchedAt,
+  );
 }
 
 void main() {
@@ -74,6 +76,7 @@ void main() {
         addTearDown(service.dispose);
         final key = GlobalKey<AnalysisPageState>();
         DividendRecord? registered;
+        DateTime? updatedAt;
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.data(brightness),
@@ -102,11 +105,13 @@ void main() {
                 onCurrencyChanged: (_) {},
                 onRegister: (_, record) => registered = record,
                 service: service,
+                onDataUpdated: (time) => updatedAt = time,
               ),
             ),
           ),
         );
         await tester.pumpAndSettle();
+        expect(updatedAt, now);
         expect(find.text(L10n.t('analysisReceived')), findsWidgets);
         for (final label in [
           'analysisAnnual',

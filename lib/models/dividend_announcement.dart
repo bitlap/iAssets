@@ -62,7 +62,14 @@ enum DividendSourceStatus { available, empty, unsupported, failed, cached }
 class DividendAnnouncementResult {
   final List<DividendAnnouncement> announcements;
   final DividendSourceStatus status;
-  const DividendAnnouncementResult(this.announcements, this.status);
+
+  /// 本批数据实际发起接口请求的时间；缓存命中及失败回退保留原时间。
+  final DateTime? requestedAt;
+  const DividendAnnouncementResult(
+    this.announcements,
+    this.status, {
+    this.requestedAt,
+  });
 }
 
 /// 用户只校正估算股数及税率，不改写供应商公告。实际到账复用股息表单。

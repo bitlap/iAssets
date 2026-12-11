@@ -28,12 +28,22 @@ class DividendAnnouncementService {
         _clock().difference(_cacheTime[key]!) < const Duration(hours: 6)) {
       return _cache[key]!;
     }
+    final requestedAt = _clock();
     final pending = _fetch(stock).then((result) {
       if (result.status == DividendSourceStatus.failed &&
           _cache[key]?.announcements.isNotEmpty == true) {
         return DividendAnnouncementResult(
           _cache[key]!.announcements,
           DividendSourceStatus.cached,
+          requestedAt: _cache[key]!.requestedAt,
+        );
+      }
+      if (result.status == DividendSourceStatus.available ||
+          result.status == DividendSourceStatus.empty) {
+        result = DividendAnnouncementResult(
+          result.announcements,
+          result.status,
+          requestedAt: requestedAt,
         );
       }
       if (result.status != DividendSourceStatus.failed) {

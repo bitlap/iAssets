@@ -166,6 +166,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   final PageController _pageController = PageController(initialPage: 1);
   String _selectedCurrency = AppConfig.defaultCurrency;
   double _stockTotalValue = 0;
+  DateTime? _analysisUpdatedAt;
 
   @override
   void initState() {
@@ -287,6 +288,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       _stockKey.currentState?.headerSubtitle ??
       StockConfig.homeSubtitleRefresh.replaceAll('{time}', '-');
 
+  String get _analysisSubtitle => StockConfig.homeSubtitleRefresh.replaceAll(
+    '{time}',
+    _analysisUpdatedAt == null ? '-' : formatRefreshTime(_analysisUpdatedAt!),
+  );
+
   String get _cryptoSubtitle => StockConfig.homeSubtitleRefresh.replaceAll(
     '{time}',
     _crypto.oldestUpdate == null
@@ -397,7 +403,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               : _currentIndex.toDouble()) -
                           1,
                       analysisTitle: L10n.t('analysisTitle'),
-                      analysisSubtitle: L10n.t('analysisSubtitle'),
+                      analysisSubtitle: _analysisSubtitle,
                       stockTitle: StockConfig.homeTitle,
                       stockSubtitle: _stockSubtitle,
                       cryptoTitle: L10n.t('cryptoTitle'),
@@ -444,6 +450,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             AnalysisPage(
                               key: _analysisKey,
                               service: widget.dividendService,
+                              onDataUpdated: (time) {
+                                if (mounted) {
+                                  setState(() => _analysisUpdatedAt = time);
+                                }
+                              },
                               stocks: _stockKey.currentState?.stocks ?? [],
                               operations:
                                   _stockKey.currentState?.operationRecords ??
