@@ -459,6 +459,8 @@ const Map<String, String> stringsPtPt = {
   "fileBrowserEmpty": "Diretório vazio",
   "fileBrowserFileName": "Nome do ficheiro",
   "fileBrowserSave": "Salvar",
+  'backupInvalidFileName':
+      "Escolha outro nome para o ficheiro de cópia de segurança. Os ficheiros internos da app estão protegidos.",
   "fileBrowserSaveFail": "Falha ao guardar",
   "fileBrowserImportConfirm": "Importar",
   "cryptoAccountEquity": "Património da conta",

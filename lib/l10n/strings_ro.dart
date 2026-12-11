@@ -458,6 +458,8 @@ const Map<String, String> stringsRo = {
   "fileBrowserEmpty": "Director gol",
   "fileBrowserFileName": "Nume fișier",
   "fileBrowserSave": "Salvați",
+  'backupInvalidFileName':
+      "Alegeți alt nume pentru fișierul de rezervă. Fișierele interne ale aplicației sunt protejate.",
   "fileBrowserSaveFail": "Salvarea nu a reușit",
   "fileBrowserImportConfirm": "Import",
   "cryptoAccountEquity": "Capitalul propriu al contului",

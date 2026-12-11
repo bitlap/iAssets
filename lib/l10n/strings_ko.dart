@@ -437,6 +437,7 @@ const Map<String, String> stringsKo = {
   "fileBrowserEmpty": "빈 디렉토리",
   "fileBrowserFileName": "파일 이름",
   "fileBrowserSave": "저장",
+  'backupInvalidFileName': "다른 백업 파일명을 사용하세요. 앱 내부 파일은 덮어쓸 수 없습니다.",
   "fileBrowserSaveFail": "저장 실패",
   "fileBrowserImportConfirm": "가져오기",
   "cryptoAccountEquity": "계좌 자산",

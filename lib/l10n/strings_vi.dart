@@ -453,6 +453,8 @@ const Map<String, String> stringsVi = {
   "fileBrowserEmpty": "Thư mục trống",
   "fileBrowserFileName": "Tên tập tin",
   "fileBrowserSave": "Lưu",
+  'backupInvalidFileName':
+      "Chọn tên khác cho tệp sao lưu. Các tệp nội bộ của ứng dụng được bảo vệ.",
   "fileBrowserSaveFail": "Lưu không thành công",
   "fileBrowserImportConfirm": "Nhập khẩu",
   "cryptoAccountEquity": "Vốn chủ sở hữu tài khoản",

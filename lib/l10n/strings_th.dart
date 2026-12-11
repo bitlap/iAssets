@@ -448,6 +448,8 @@ const Map<String, String> stringsTh = {
   "fileBrowserEmpty": "ไดเร็กทอรีว่างเปล่า",
   "fileBrowserFileName": "ชื่อไฟล์",
   "fileBrowserSave": "บันทึก",
+  'backupInvalidFileName':
+      "เลือกชื่อไฟล์สำรองข้อมูลอื่น ไฟล์ภายในแอปได้รับการป้องกัน",
   "fileBrowserSaveFail": "บันทึกล้มเหลว",
   "fileBrowserImportConfirm": "นำเข้า",
   "cryptoAccountEquity": "ส่วนของบัญชี",

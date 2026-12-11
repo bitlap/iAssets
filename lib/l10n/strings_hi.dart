@@ -451,6 +451,8 @@ const Map<String, String> stringsHi = {
   "fileBrowserEmpty": "खाली निर्देशिका",
   "fileBrowserFileName": "फ़ाइल का नाम",
   "fileBrowserSave": "सहेजें",
+  'backupInvalidFileName':
+      "बैकअप फ़ाइल के लिए दूसरा नाम चुनें। ऐप की आंतरिक फ़ाइलें सुरक्षित हैं।",
   "fileBrowserSaveFail": "सहेजना विफल",
   "fileBrowserImportConfirm": "आयात करें",
   "cryptoAccountEquity": "खाता इक्विटी",

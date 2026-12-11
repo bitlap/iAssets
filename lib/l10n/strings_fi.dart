@@ -455,6 +455,8 @@ const Map<String, String> stringsFi = {
   "fileBrowserEmpty": "Tyhjä hakemisto",
   "fileBrowserFileName": "Tiedoston nimi",
   "fileBrowserSave": "Tallenna",
+  'backupInvalidFileName':
+      "Valitse varmuuskopiolle toinen tiedostonimi. Sovelluksen sisäiset tiedostot on suojattu.",
   "fileBrowserSaveFail": "Tallennus epäonnistui",
   "fileBrowserImportConfirm": "Tuo",
   "cryptoAccountEquity": "Tilin pääoma",

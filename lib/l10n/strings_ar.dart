@@ -450,6 +450,8 @@ const Map<String, String> stringsAr = {
   "fileBrowserEmpty": "دليل فارغ",
   "fileBrowserFileName": "اسم الملف",
   "fileBrowserSave": "حفظ",
+  'backupInvalidFileName':
+      "اختر اسمًا آخر لملف النسخة الاحتياطية. ملفات التطبيق الداخلية محمية.",
   "fileBrowserSaveFail": "فشل الحفظ",
   "fileBrowserImportConfirm": "استيراد",
   "cryptoAccountEquity": "حقوق الملكية في الحساب",

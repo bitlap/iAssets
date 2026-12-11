@@ -453,6 +453,8 @@ const Map<String, String> stringsBn = {
   "fileBrowserEmpty": "খালি ডিরেক্টরি",
   "fileBrowserFileName": "ফাইলের নাম",
   "fileBrowserSave": "সংরক্ষণ করুন",
+  'backupInvalidFileName':
+      "ব্যাকআপ ফাইলের জন্য অন্য নাম বেছে নিন। অ্যাপের অভ্যন্তরীণ ফাইল সুরক্ষিত।",
   "fileBrowserSaveFail": "সংরক্ষণ ব্যর্থ হয়েছে",
   "fileBrowserImportConfirm": "আমদানি",
   "cryptoAccountEquity": "অ্যাকাউন্ট ইক্যুইটি",

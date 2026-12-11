@@ -466,6 +466,7 @@ const Map<String, String> stringsZh = {
   'fileBrowserEmpty': '空目录',
   'fileBrowserFileName': '文件名',
   'fileBrowserSave': '保存',
+  'backupInvalidFileName': "请使用其他备份文件名，不能覆盖 App 内部文件。",
   'fileBrowserSaveFail': '保存失败',
   'fileBrowserImportConfirm': '确定导入',
 

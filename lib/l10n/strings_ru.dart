@@ -456,6 +456,8 @@ const Map<String, String> stringsRu = {
   "fileBrowserEmpty": "Пустой каталог",
   "fileBrowserFileName": "Имя файла",
   "fileBrowserSave": "Сохранить",
+  'backupInvalidFileName':
+      "Выберите другое имя файла резервной копии. Внутренние файлы приложения защищены.",
   "fileBrowserSaveFail": "Сохранить не удалось",
   "fileBrowserImportConfirm": "Импорт",
   "cryptoAccountEquity": "Средства на счете",

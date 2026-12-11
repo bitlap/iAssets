@@ -458,6 +458,8 @@ const Map<String, String> stringsPtBr = {
   "fileBrowserEmpty": "Diretório vazio",
   "fileBrowserFileName": "Nome do arquivo",
   "fileBrowserSave": "Salvar",
+  'backupInvalidFileName':
+      "Escolha outro nome para o arquivo de backup. Os arquivos internos do app são protegidos.",
   "fileBrowserSaveFail": "Falha ao salvar",
   "fileBrowserImportConfirm": "Importar",
   "cryptoAccountEquity": "Patrimônio da conta",

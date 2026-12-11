@@ -483,6 +483,8 @@ const Map<String, String> stringsEn = {
   'fileBrowserEmpty': 'Empty directory',
   'fileBrowserFileName': 'File name',
   'fileBrowserSave': 'Save',
+  'backupInvalidFileName':
+      "Choose another backup filename. App data files are protected.",
   'fileBrowserSaveFail': 'Save failed',
   'fileBrowserImportConfirm': 'Import',
 

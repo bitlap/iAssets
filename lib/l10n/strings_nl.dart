@@ -458,6 +458,8 @@ const Map<String, String> stringsNl = {
   "fileBrowserEmpty": "Lege map",
   "fileBrowserFileName": "Bestandsnaam",
   "fileBrowserSave": "Opslaan",
+  'backupInvalidFileName':
+      "Kies een andere naam voor het back-upbestand. Interne app-bestanden zijn beveiligd.",
   "fileBrowserSaveFail": "Opslaan mislukt",
   "fileBrowserImportConfirm": "Importeren",
   "cryptoAccountEquity": "Rekeningvermogen",

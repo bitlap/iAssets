@@ -461,6 +461,8 @@ const Map<String, String> stringsFil = {
   "fileBrowserEmpty": "Walang laman na direktoryo",
   "fileBrowserFileName": "Pangalan ng file",
   "fileBrowserSave": "I-save",
+  'backupInvalidFileName':
+      "Pumili ng ibang pangalan para sa backup file. Protektado ang mga panloob na file ng app.",
   "fileBrowserSaveFail": "Nabigo ang pag-save",
   "fileBrowserImportConfirm": "Mag-import",
   "cryptoAccountEquity": "Equity ng account",

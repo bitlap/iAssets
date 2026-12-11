@@ -455,6 +455,8 @@ const Map<String, String> stringsPl = {
   "fileBrowserEmpty": "Pusty katalog",
   "fileBrowserFileName": "Nazwa pliku",
   "fileBrowserSave": "Zapisz",
+  'backupInvalidFileName':
+      "Wybierz inną nazwę pliku kopii zapasowej. Wewnętrzne pliki aplikacji są chronione.",
   "fileBrowserSaveFail": "Zapisywanie nie powiodło się",
   "fileBrowserImportConfirm": "Importuj",
   "cryptoAccountEquity": "Kapitał własny konta",

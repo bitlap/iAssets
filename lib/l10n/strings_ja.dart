@@ -436,6 +436,7 @@ const Map<String, String> stringsJa = {
   "fileBrowserEmpty": "空のディレクトリ",
   "fileBrowserFileName": "ファイル名",
   "fileBrowserSave": "保存",
+  'backupInvalidFileName': "別のバックアップファイル名を指定してください。アプリ内部のファイルは上書きできません。",
   "fileBrowserSaveFail": "保存に失敗しました",
   "fileBrowserImportConfirm": "インポート",
   "cryptoAccountEquity": "口座資本",

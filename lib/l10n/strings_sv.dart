@@ -457,6 +457,8 @@ const Map<String, String> stringsSv = {
   "fileBrowserEmpty": "Tom katalog",
   "fileBrowserFileName": "Filnamn",
   "fileBrowserSave": "Spara",
+  'backupInvalidFileName':
+      "Välj ett annat namn för säkerhetskopian. Appens interna filer är skyddade.",
   "fileBrowserSaveFail": "Det gick inte att spara",
   "fileBrowserImportConfirm": "Importera",
   "cryptoAccountEquity": "Kontot eget kapital",

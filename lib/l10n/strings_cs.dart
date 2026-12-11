@@ -451,6 +451,8 @@ const Map<String, String> stringsCs = {
   "fileBrowserEmpty": "Prázdný adresář",
   "fileBrowserFileName": "Název souboru",
   "fileBrowserSave": "Uložit",
+  'backupInvalidFileName':
+      "Zvolte jiný název záložního souboru. Interní soubory aplikace jsou chráněné.",
   "fileBrowserSaveFail": "Uložení se nezdařilo",
   "fileBrowserImportConfirm": "Importovat",
   "cryptoAccountEquity": "Vlastní kapitál účtu",

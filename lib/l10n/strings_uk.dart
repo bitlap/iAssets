@@ -452,6 +452,8 @@ const Map<String, String> stringsUk = {
   "fileBrowserEmpty": "Порожній каталог",
   "fileBrowserFileName": "Ім'я файлу",
   "fileBrowserSave": "зберегти",
+  'backupInvalidFileName':
+      "Виберіть іншу назву файлу резервної копії. Внутрішні файли застосунку захищені.",
   "fileBrowserSaveFail": "Не вдалося зберегти",
   "fileBrowserImportConfirm": "Імпорт",
   "cryptoAccountEquity": "Власний капітал",

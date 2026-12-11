@@ -459,6 +459,8 @@ const Map<String, String> stringsEl = {
   "fileBrowserEmpty": "Κενός κατάλογος",
   "fileBrowserFileName": "Όνομα αρχείου",
   "fileBrowserSave": "Αποθήκευση",
+  'backupInvalidFileName':
+      "Επιλέξτε άλλο όνομα αρχείου αντιγράφου ασφαλείας. Τα εσωτερικά αρχεία της εφαρμογής προστατεύονται.",
   "fileBrowserSaveFail": "Η αποθήκευση απέτυχε",
   "fileBrowserImportConfirm": "Εισαγωγή",
   "cryptoAccountEquity": "Ίδια κεφάλαια λογαριασμού",

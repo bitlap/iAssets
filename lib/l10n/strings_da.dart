@@ -452,6 +452,8 @@ const Map<String, String> stringsDa = {
   "fileBrowserEmpty": "Tom mappe",
   "fileBrowserFileName": "Filnavn",
   "fileBrowserSave": "Gem",
+  'backupInvalidFileName':
+      "Vælg et andet navn til sikkerhedskopien. Appens interne filer er beskyttede.",
   "fileBrowserSaveFail": "Gem mislykkedes",
   "fileBrowserImportConfirm": "Importer",
   "cryptoAccountEquity": "Kontoens egenkapital",

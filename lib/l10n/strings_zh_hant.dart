@@ -466,6 +466,7 @@ const Map<String, String> stringsZhHant = {
   'fileBrowserEmpty': '空目錄',
   'fileBrowserFileName': '檔案名稱',
   'fileBrowserSave': '儲存',
+  'backupInvalidFileName': "請使用其他備份檔名，不能覆寫 App 內部檔案。",
   'fileBrowserSaveFail': '儲存失敗',
   'fileBrowserImportConfirm': '確認匯入',
 

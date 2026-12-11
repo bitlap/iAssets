@@ -463,6 +463,8 @@ const Map<String, String> stringsFr = {
   "fileBrowserEmpty": "Répertoire vide",
   "fileBrowserFileName": "Nom du fichier",
   "fileBrowserSave": "Enregistrer",
+  'backupInvalidFileName':
+      "Choisissez un autre nom de sauvegarde. Les fichiers internes de l’app sont protégés.",
   "fileBrowserSaveFail": "Échec de l'enregistrement",
   "fileBrowserImportConfirm": "Importer",
   "cryptoAccountEquity": "Avoir du compte",

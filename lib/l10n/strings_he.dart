@@ -446,6 +446,8 @@ const Map<String, String> stringsHe = {
   "fileBrowserEmpty": "ספרייה ריקה",
   "fileBrowserFileName": "שם הקובץ",
   "fileBrowserSave": "שמור",
+  'backupInvalidFileName':
+      "בחרו שם אחר לקובץ הגיבוי. הקבצים הפנימיים של האפליקציה מוגנים.",
   "fileBrowserSaveFail": "השמירה נכשלה",
   "fileBrowserImportConfirm": "ייבוא",
   "cryptoAccountEquity": "הון עצמי בחשבון",

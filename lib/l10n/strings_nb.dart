@@ -456,6 +456,8 @@ const Map<String, String> stringsNb = {
   "fileBrowserEmpty": "Tom katalog",
   "fileBrowserFileName": "Filnavn",
   "fileBrowserSave": "Lagre",
+  'backupInvalidFileName':
+      "Velg et annet navn for sikkerhetskopien. Appens interne filer er beskyttet.",
   "fileBrowserSaveFail": "Lagring mislyktes",
   "fileBrowserImportConfirm": "Importer",
   "cryptoAccountEquity": "Konto egenkapital",

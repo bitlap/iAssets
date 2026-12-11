@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/services/backup_service.dart';
+import 'package:assets/services/backup_export_policy.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/serde/converters.dart';
 import 'package:assets/services/settings_service.dart';
@@ -217,6 +218,83 @@ void main() {
       await BackupService.exportToFile('${dir.path}/missing/export.json'),
       isFalse,
     );
+  });
+  test('导出拒绝所有内部文件名及大小写和临时副本，不修改原文件', () async {
+    for (final name in BackupExportPolicy.reservedFileNames) {
+      final file = File('${dir.path}/$name');
+      await file.writeAsString('internal-$name');
+      for (final candidate in [name, name.toUpperCase(), '$name.tmp.json']) {
+        expect(
+          await BackupService.exportToFile('${dir.path}/$candidate'),
+          isFalse,
+          reason: candidate,
+        );
+        expect(await file.readAsString(), 'internal-$name', reason: name);
+      }
+      await file.delete();
+      expect(await BackupService.exportToFile(file.path), isFalse);
+      expect(await file.exists(), isFalse);
+    }
+  });
+  test('普通备份可导出和覆盖，完成后没有导出临时目录', () async {
+    final file = File('${dir.path}/stocks_backup.json');
+    await file.writeAsString('old backup');
+    expect(await BackupService.exportToFile(file.path), isTrue);
+    expect((jsonDecode(await file.readAsString()) as Map)['version'], 2);
+    expect(
+      dir.listSync().where((e) => e.path.contains('.iassets-export-')),
+      isEmpty,
+    );
+  });
+  test('不能通过符号链接别名覆盖内部文件', () async {
+    final original = File('${dir.path}/records.json');
+    await original.writeAsString('[]');
+    final alias = Link('${dir.path}/holiday.json');
+    await alias.create(original.path);
+    expect(await BackupService.exportToFile(alias.path), isFalse);
+    expect(await original.readAsString(), '[]');
+    expect(await alias.exists(), isTrue);
+  }, skip: Platform.isWindows);
+  test('不能通过同目录硬链接别名覆盖内部文件', () async {
+    final original = File('${dir.path}/stocks.json');
+    await original.writeAsString('[]');
+    final alias = '${dir.path}/holiday.json';
+    final linked = await Process.run('ln', [original.path, alias]);
+    expect(linked.exitCode, 0);
+    expect(await BackupService.exportToFile(alias), isFalse);
+    expect(await original.readAsString(), '[]');
+    expect(await File(alias).readAsString(), '[]');
+  }, skip: Platform.isWindows);
+  test('文件名校验补齐json后检查，拒绝目录路径并保留普通名称', () {
+    for (final name in [
+      'stocks',
+      ' Stocks.JSON ',
+      'records',
+      '../stocks',
+      'dir/backup',
+      r'dir\backup',
+      'settings.json.tmp',
+    ]) {
+      expect(BackupExportPolicy.fileNameForInput(name), isNull, reason: name);
+    }
+    expect(BackupExportPolicy.fileNameForInput(' weekly '), 'weekly.json');
+    expect(BackupExportPolicy.fileNameForInput('Weekly.JSON'), 'Weekly.json');
+    expect(
+      BackupExportPolicy.fileNameForInput('records_backup.json'),
+      'records_backup.json',
+    );
+  });
+  test('持久化文件名注册表新增文件时也必须加入导出保护', () {
+    final source = File('lib/services/serde/file_io.dart').readAsStringSync();
+    final names = RegExp(r"const String \w+ = '([^']+)';").allMatches(source);
+    expect(names, isNotEmpty);
+    for (final name in names) {
+      expect(
+        BackupExportPolicy.isReservedName(name[1]!),
+        isTrue,
+        reason: name[1],
+      );
+    }
   });
   test('empty data can be exported and validated for later import', () async {
     final data = await BackupService.exportAll();

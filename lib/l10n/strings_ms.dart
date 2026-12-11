@@ -455,6 +455,8 @@ const Map<String, String> stringsMs = {
   "fileBrowserEmpty": "Direktori kosong",
   "fileBrowserFileName": "Nama fail",
   "fileBrowserSave": "Jimat",
+  'backupInvalidFileName':
+      "Pilih nama fail sandaran lain. Fail dalaman aplikasi dilindungi.",
   "fileBrowserSaveFail": "Simpan gagal",
   "fileBrowserImportConfirm": "Import",
   "cryptoAccountEquity": "Ekuiti akaun",

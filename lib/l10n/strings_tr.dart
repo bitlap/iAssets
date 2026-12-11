@@ -456,6 +456,8 @@ const Map<String, String> stringsTr = {
   "fileBrowserEmpty": "Boş dizin",
   "fileBrowserFileName": "Dosya adı",
   "fileBrowserSave": "Kaydet",
+  'backupInvalidFileName':
+      "Yedek dosyası için başka bir ad seçin. Uygulamanın dahili dosyaları korunmaktadır.",
   "fileBrowserSaveFail": "Kaydetme başarısız oldu",
   "fileBrowserImportConfirm": "İthalat",
   "cryptoAccountEquity": "Hesap özsermayesi",

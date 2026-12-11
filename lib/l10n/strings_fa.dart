@@ -454,6 +454,8 @@ const Map<String, String> stringsFa = {
   "fileBrowserEmpty": "دایرکتوری خالی",
   "fileBrowserFileName": "نام فایل",
   "fileBrowserSave": "ذخیره کنید",
+  'backupInvalidFileName':
+      "نام دیگری برای فایل پشتیبان انتخاب کنید. فایل‌های داخلی برنامه محافظت می‌شوند.",
   "fileBrowserSaveFail": "ذخیره انجام نشد",
   "fileBrowserImportConfirm": "واردات",
   "cryptoAccountEquity": "حقوق صاحبان سهام",

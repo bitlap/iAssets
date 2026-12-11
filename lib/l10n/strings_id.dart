@@ -455,6 +455,8 @@ const Map<String, String> stringsId = {
   "fileBrowserEmpty": "Direktori kosong",
   "fileBrowserFileName": "Nama berkas",
   "fileBrowserSave": "Simpan",
+  'backupInvalidFileName':
+      "Pilih nama file cadangan lain. File internal aplikasi dilindungi.",
   "fileBrowserSaveFail": "Gagal menyimpan",
   "fileBrowserImportConfirm": "Impor",
   "cryptoAccountEquity": "Ekuitas akun",
