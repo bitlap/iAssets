@@ -3,7 +3,6 @@ import '../common/app_filter_dropdown.dart';
 import '../common/dialog_utils.dart';
 import '../common/empty_state_widget.dart';
 import '../common/sliver_empty_state.dart';
-import '../common/app_choice_chip.dart';
 import '../common/form_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -260,31 +259,12 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                             'move',
                             'delete',
                           ])
-                            appChoiceChip(
-                              showCheckmark: false,
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 8,
-                                horizontal: 4,
-                              ),
-                              label: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  minHeight: 28,
-                                ),
-                                child: Align(
-                                  widthFactor: 1,
-                                  heightFactor: 1,
-                                  child: Text(
-                                    L10n.t(
-                                      'activity${action[0].toUpperCase()}${action.substring(1)}',
-                                    ),
-                                  ),
-                                ),
+                            FilterPill(
+                              label: L10n.t(
+                                'activity${action[0].toUpperCase()}${action.substring(1)}',
                               ),
                               selected: _action == action,
-                              onSelected: (_) =>
-                                  setState(() => _action = action),
+                              onTap: () => setState(() => _action = action),
                             ),
                         ],
                       ),

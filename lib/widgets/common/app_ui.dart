@@ -43,6 +43,10 @@ class TextStyles {
   static TextStyle get bodySmall =>
       TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.2);
 
+  /// 筛选及分段选项共用字号、字重和行高；颜色由选中状态决定。
+  static TextStyle get filterLabel =>
+      bodySmall.copyWith(fontWeight: FontWeight.w500);
+
   static TextStyle get valueSmall => TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w600,
@@ -359,7 +363,7 @@ class FilterPill extends StatelessWidget {
           children: [
             Text(
               label,
-              style: TextStyles.bodySmall.copyWith(
+              style: TextStyles.filterLabel.copyWith(
                 color:
                     (selected && solidSelection ? AppColors.onAccent : color) ??
                     (selected && selectionColor != null
@@ -367,7 +371,6 @@ class FilterPill extends StatelessWidget {
                         : selected
                         ? AppColors.textPrimary
                         : AppColors.textSecondary),
-                fontWeight: FontWeight.w500,
               ),
             ),
             if (trailingIcon != null) ...[

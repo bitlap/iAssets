@@ -7,6 +7,7 @@ import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'support/core_fixtures.dart';
@@ -63,21 +64,10 @@ void main() {
           final second = tester.getRect(cards.last);
           final chips = find.descendant(
             of: find.byKey(const ValueKey('asset-activity-actions')),
-            matching: find.byType(ChoiceChip),
+            matching: find.byType(FilterPill),
           );
-          // ChoiceChip 的 MaterialTapTarget 会附加透明边，核对实际绘制的卡片。
-          final chipBody = find.descendant(
-            of: chips.first,
-            matching: find.byType(RawChip),
-          );
-          final chipMaterial = find
-              .descendant(of: chipBody, matching: find.byType(Material))
-              .first;
-          expect(
-            first.top - tester.getRect(chipMaterial).bottom,
-            closeTo(8, .01),
-          );
-          final chipRect = tester.getRect(chipMaterial);
+          final chipRect = tester.getRect(chips.first);
+          expect(first.top - chipRect.bottom, closeTo(8, .01));
           expect(chipRect.height, greaterThanOrEqualTo(44));
           final assetFilter = tester.getRect(
             find.byType(AppFilterDropdown<String>),
@@ -271,7 +261,7 @@ void main() {
       expect(find.byType(ListTile), findsNWidgets(2));
       expect(find.text('100.00 CNY → 200.00 CNY'), findsOneWidget);
       final row = find.byKey(const ValueKey('asset-activity-actions'));
-      final chips = find.descendant(of: row, matching: find.byType(ChoiceChip));
+      final chips = find.descendant(of: row, matching: find.byType(FilterPill));
       final y = tester.getTopLeft(chips.first).dy;
       for (final chip in chips.evaluate()) {
         expect(tester.getTopLeft(find.byWidget(chip.widget)).dy, y);

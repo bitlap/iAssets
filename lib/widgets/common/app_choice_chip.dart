@@ -51,7 +51,7 @@ Widget appChoiceChip({
     backgroundColor: AppColors.surface,
     surfaceTintColor: Colors.transparent,
     checkmarkColor: AppColors.onAccent,
-    labelStyle: TextStyles.body13.copyWith(
+    labelStyle: TextStyles.filterLabel.copyWith(
       color: selected ? AppColors.onAccent : AppColors.textPrimary,
     ),
     side: AppBorders.side(
