@@ -57,20 +57,20 @@ void main() {
               // 短触也应立即响应，不能等到 InkWell 的点击手势判定窗口结束。
               expect(
                 tester.widget<AnimatedScale>(animation).scale,
-                reduceMotion ? 1 : 1.08,
+                reduceMotion ? 1 : 1.28,
               );
               await tester.pump(const Duration(milliseconds: 150));
               await tester.pump(const Duration(milliseconds: 100));
               expect(
                 tester.widget<AnimatedScale>(animation).scale,
-                reduceMotion ? 1 : 1.08,
+                reduceMotion ? 1 : 1.28,
               );
               expect(
                 tester.widget<ScaleTransition>(transition).scale.value,
                 reduceMotion ? 1 : greaterThan(1),
               );
               expect(tester.getRect(tab), bounds);
-              final factor = reduceMotion ? 1.0 : 1.08;
+              final factor = reduceMotion ? 1.0 : 1.28;
               expect(
                 tester.getRect(background).width,
                 closeTo(backgroundBounds.width * factor, .1),
@@ -79,6 +79,19 @@ void main() {
                 tester.getRect(background).height,
                 closeTo(backgroundBounds.height * factor, .1),
               );
+              // 浮层真实越过胶囊边缘，不能只在裁切区域内放大内容。
+              final capsule = tester.getRect(find.byType(ClipRRect).first);
+              expect(
+                find.ancestor(of: background, matching: find.byType(ClipRRect)),
+                findsNothing,
+              );
+              if (!reduceMotion) {
+                expect(tester.getRect(background).top, lessThan(capsule.top));
+                expect(
+                  tester.getRect(background).bottom,
+                  greaterThan(capsule.bottom),
+                );
+              }
               expect(taps, index);
               await gesture.up();
               await tester.pumpAndSettle();
@@ -111,7 +124,7 @@ void main() {
             await tester.pump(const Duration(milliseconds: 120));
             expect(
               tester.getRect(glass).width,
-              closeTo(original.width * (reduceMotion ? 1 : 1.08), .1),
+              closeTo(original.width * (reduceMotion ? 1 : 1.28), .1),
             );
             await gesture.up();
             await tester.pumpAndSettle();
