@@ -6,10 +6,10 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
-| TestFlight | 2.3.0（48）内部组可用；32 个平台 locale 保存并回读，fil/fa 无独立条目 | [本轮内测](2.3.0-48-testflight.md) |
-| 源码与归档 | PR #89 已合并，主 App/Widget、IPA、dSYM 及完整 SHA 独立保存 | [检查证据](2.3.0-48-testflight.md) |
-| 文档与说明 | 三语日志各 12 条，TestFlight 保留两条重点及限制，README 不记录内测版本进度 | [本轮整理](2.3.0-48-testflight.md) |
-| 正式发布与人工验收 | 未送审/上架；真机、真实云同步、购买及母语者审校未验证 | [范围与待测](2.3.0-48-testflight.md) |
+| TestFlight | 2.3.0（49）上传已接收，等待 Apple 处理与内部组核验 | [本轮内测](2.3.0-49-testflight.md) |
+| 源码与归档 | 完整 SHA、主 App/Widget、IPA 及 dSYM 独立保存；上传后创建中文 PR；尚未合并 | [检查证据](2.3.0-49-testflight.md) |
+| 文档与说明 | 三语日志各 13 条，测试说明保留两条重点和限制；README 六张白色展示图 | [本轮整理](2.3.0-49-testflight.md) |
+| 正式发布与人工验收 | 未送审/上架；真机、真实云同步、购买及母语者审校未验证 | [范围与待测](2.3.0-49-testflight.md) |
 
 历史记录使用当时条目编号，不对应整理后的 12 条日志；须从对应原始提交生成旧说明。构建 46 仅被 Xcode 预留，未上传文件。当前展示截图范围与语言、设备组合以 [README](../../README.md) 和[图片清单](../images/manifest.json) 为准；发布记录中的数量按当时状态保留。
 
@@ -53,3 +53,5 @@
 | 文档审查 | [早期审查](documentation-review.md)、[构建 27 后审查](documentation-review-build27.md) |
 
 发布记录中的 `build/` 与 `/tmp/` 证据路径指执行机器上的本地文件，不是 GitHub 下载附件；归档、IPA 和 dSYM 另行保存。发布前仍须重新执行 [检查清单](../../RELEASE_CHECKLIST.md)，不能沿用历史“通过”。
+
+| 构建 49 股息日历、年度与持仓分析、实际到账额及六场景白色展示图 | [内测](2.3.0-49-testflight.md) |
