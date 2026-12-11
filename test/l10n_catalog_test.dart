@@ -43,6 +43,32 @@ void main() {
     }
   });
 
+  test('deposit principal uses financial terms rather than school titles', () {
+    const financialPrincipal = {
+      'ja': '元金',
+      'ko': '원금',
+      'fr': 'Capital',
+      'de': 'Anlagebetrag',
+      'id': 'Pokok',
+      'ms': 'Pokok',
+      'vi': 'Tiền gốc',
+      'he': 'קרן',
+      'ru': 'Сумма вклада',
+      'uk': 'Сума вкладу',
+      'hi': 'मूलधन',
+    };
+    for (final entry in financialPrincipal.entries) {
+      final table = L10n.translations[entry.key]!;
+      expect(table['fieldPrincipal'], entry.value, reason: entry.key);
+    }
+    expect(L10n.translations['ja']!['durationMonths'], '{m}か月');
+    expect(
+      L10n.translations['ms']!['assetCategoryValueDeposit'],
+      'Pokok + Faedah',
+    );
+    expect(L10n.translations['ko']!['toastInvalidRate'], contains('이율'));
+  });
+
   test('交易表单和资产操作记录的新增文案不使用英文回退', () {
     final english = L10n.translations[L10n.langEn]!;
     final keys = english.keys.where(
