@@ -297,7 +297,11 @@ void main() {
             ),
           );
           expect((rate.center.dy - duration.center.dy).abs(), lessThan(8));
-          final start = tester.getRect(find.text('2100-01-15'));
+          final start = tester.getRect(
+            find.text(
+              DateFormat.yMd(L10n.intlLocale).format(DateTime(2100, 1, 15)),
+            ),
+          );
           expect(start.top, greaterThan(rate.bottom));
         }
         await tester.enterText(find.byType(TextField).first, 'Renamed savings');

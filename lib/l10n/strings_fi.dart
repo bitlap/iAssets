@@ -138,7 +138,7 @@ const Map<String, String> stringsFi = {
   "assetTodayProfitHelp":
       "Tämän päivän P&L on nykyinen kokonais-P&L miinus P&L-perusviiva kello 9.00 itäistä aikaa. Raja noudattaa Yhdysvaltain kesäaikaa.",
   "assetTotalCost": "Markkina-arvo",
-  "assetTotalProfit": "Sijoitustoiminnan voitto ja tappio yhteensä",
+  "assetTotalProfit": "Omistusten voitto/tappio",
   "assetTotalDividends": "Osingot yhteensä",
   "assetExchangeRate": "Valuuttakurssi",
   "exchangeRateStatus": "Valuuttakurssit",
@@ -156,16 +156,16 @@ const Map<String, String> stringsFi = {
       "Tämänhetkinen osakekohtainen hinta × hallussa olevat osakkeet",
   "assetTotalRealizedPL": "Realisoitunut voitto/tappio",
   "assetTotalProfitHelp":
-      "Kokonaisvoitto/-tappio = Nykyinen markkina-arvo + Nettomyyntitulot − Ostojen kokonaiskustannus (kulut mukaan lukien).\nTuottoprosentti = Kokonaisvoitto/-tappio / Ostojen kokonaiskustannus (kulut mukaan lukien) × 100%.\n\nVain sovelluksessa säilytetyt osakkeet ja kirjaukset lasketaan, ilman osinkoja. Omistettujen osakkeiden tulos sisältää osittaiset myynnit. Suljettujen positioiden tulos koskee vain ennen päivitystä säilytettyjä tietoja. Täysi sulkeminen poistaa nyt osakkeen sekä sen kauppa- ja osinkokirjaukset näistä summista. Siksi 0 ei tarkoita kaupan olleen voitoton ja tappioton; tämä ei ole tilin koko historian tuotto. Korjaukset muuttavat nettosijoitusta ja tuloslaskennan perustaa.",
+      "Omistusten voitto/tappio = omistusten markkina-arvo − omistusten hankintameno. Hankintameno sisältää ostokulut ja palkkiot, joista on vähennetty myyntien nettotuotot ja joihin on sovellettu positiokorjaukset. Sisältää vain edelleen omistetut osakkeet sekä niiden osittaisten myyntien voitot ja tappiot.",
   "assetTotalAssetsHelp":
       "Osakevarat ovat tällä hetkellä omistettujen osakkeiden markkina-arvo. Aiempien myyntien nettotuottoja ei lisätä nykyisiin varoihin. Kirjaa jäljellä oleva käteinen erikseen Varat-sivulle.",
   "assetOverallAssetsHelp":
-      "Kokonaisvarat sisältävät nykyiset osakkeet, kryptovarat ja muut kirjatut varat valitussa valuutassa. Aiempien myyntien nettotuottoja ei lisätä erikseen. Kirjaa jäljellä oleva käteinen Varat-sivulle.",
+      "Varat yhteensä = osakeomistusten markkina-arvo + kryptovarojen arvo + muiden varojen saldot valittuun valuuttaan muunnettuina. Osinkoja ja myyntituottoja ei lisätä erikseen. Käteiseksi kirjattuina ne sisältyvät varojen saldoihin.",
   "assetTotalDividendsHelp":
       "Kumulatiivinen osingot verojen jälkeen / nykyinen osakemarkkina-arvo; näyttää 0 %, kun omistuksia ei ole. Tämä ei ole vuositasoinen osinkotuotto.",
   "assetTotalSellAmount": "Nettomyyntitulot",
-  "assetCostDetailLabel": "Sijoitettu nettopääoma",
-  "assetFloatProfitLabel": "Realisoitumaton voitto/tappio",
+  "assetCostDetailLabel": "Omistusten hankintameno",
+  "assetFloatProfitLabel": "Omistusten voitto/tappio",
   "assetAfterTaxDividendsLabel": "Osingot verojen jälkeen",
   "assetDividendRateLabel": "Kumulatiivinen osinkosuhde",
   "assetPositionRatioLabel": "Omaisuuden allokointi",

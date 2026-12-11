@@ -129,7 +129,7 @@ const Map<String, String> stringsJa = {
   "assetTodayProfitHelp":
       "今日の P&L は、現在の合計 P&L から東部時間午前 9 時のベースライン P&L を引いたものです。境界は米国の夏時間に従います。",
   "assetTotalCost": "市場価値",
-  "assetTotalProfit": "合計損益",
+  "assetTotalProfit": "保有損益",
   "assetTotalDividends": "配当金総額",
   "assetExchangeRate": "為替レート",
   "exchangeRateStatus": "為替レート",
@@ -145,16 +145,16 @@ const Map<String, String> stringsJa = {
   "assetTotalCostHelp": "現在の一株当たりの価格 × 保有株式数",
   "assetTotalRealizedPL": "実現損益",
   "assetTotalProfitHelp":
-      "合計損益 = 現在の時価評価額 + 売却手取額 − 買付総額 (手数料込み).\n損益率 = 合計損益 / 買付総額 (手数料込み) × 100%.\n\nアプリに残っている銘柄と記録のみが対象で、配当は含みません。保有銘柄の損益には一部売却分も含まれます。決済済み損益はアップグレード前から保持されている決済済みデータのみです。現在は全株売却すると銘柄と売買・配当記録が削除され、集計から外れます。そのため決済済み損益が0でも、その取引の損益がなかったことを意味せず、口座の全期間収益でもありません。保有内容の補正は純投資額と損益の基準を変えます。",
+      "保有損益＝保有時価－保有コスト。保有コストは手数料を含む買付金額から売却手取額を差し引き、保有ポジションの訂正を反映した金額です。保有中の株式のみを対象とし、その一部売却による損益を含みます。",
   "assetTotalAssetsHelp":
       "株式資産は、現在保有している株式の時価評価額です。過去の売却手取額は現在の資産に加算しません。売却代金を現金として保有している場合は、資産ページに別途記録してください。",
   "assetOverallAssetsHelp":
-      "総資産は、現在の株式保有額、暗号資産評価額、その他の記録済み資産を選択通貨に換算した合計です。過去の売却手取額は別途加算しません。保有中の現金は資産ページに記録してください。",
+      "総資産＝保有株式の時価＋暗号資産評価額＋その他の資産残高（選択した通貨に換算）。配当金と売却代金は別途加算しません。現金として記録した場合は、資産残高に含まれます。",
   "assetTotalDividendsHelp":
       "累積税引き後の配当金 / 現在の株式市場価値。保有資産がない場合は0%を表示します。これは年換算の配当利回りではありません。",
   "assetTotalSellAmount": "売却手取額",
-  "assetCostDetailLabel": "純投資額",
-  "assetFloatProfitLabel": "含み損益",
+  "assetCostDetailLabel": "保有コスト",
+  "assetFloatProfitLabel": "保有損益",
   "assetAfterTaxDividendsLabel": "税引き後の配当金",
   "assetDividendRateLabel": "累計配当性向",
   "assetPositionRatioLabel": "資産配分",
@@ -409,8 +409,8 @@ const Map<String, String> stringsJa = {
   "assetCategoryUsRetirement": "401(k) / IRA",
   "assetCategoryHkMpf": "MPF",
   "assetCategoryCnPension": "年金",
-  "createdLabel": "作成者: {date}",
-  "updatedLabel": "更新日: {date}",
+  "createdLabel": "作成日時: {date}",
+  "updatedLabel": "更新日時: {date}",
   "backupTitle": "データのバックアップ",
   "backupExport": "データのエクスポート",
   "backupImport": "データのインポート",

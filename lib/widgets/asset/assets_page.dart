@@ -709,6 +709,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   }
 
   Future<bool> _renameCategory(AssetCategory category, String name) async {
+    if (category.isBuiltIn) return false;
     final trimmed = name.trim();
     if (trimmed.isEmpty ||
         _categories.any(
@@ -902,42 +903,46 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           scaleOnPress: false,
           minimumSize: const Size(44, 0),
           onTap: () => _toggleSection(categoryId),
-          child: Row(
-            children: [
-              Icon(
-                assetCategoryIcon(category),
-                size: 18,
-                color: assetCategoryColor(category),
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: label,
-                        style: TextStyles.listTileTitle.copyWith(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      TextSpan(
-                        text: '($count)',
-                        style: TextStyles.body13.copyWith(
-                          fontSize: 14,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+          child: LayoutBuilder(
+            builder: (context, constraints) => Row(
+              children: [
+                Icon(
+                  assetCategoryIcon(category),
+                  size: 18,
+                  color: assetCategoryColor(category),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Flexible(
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: label,
+                          style: TextStyles.listTileTitle.copyWith(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        TextSpan(
+                          text: '($count)',
+                          style: TextStyles.body13.copyWith(
+                            fontSize: 14,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    softWrap: true,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                ConstrainedBox(
+                  // 金额只占实际所需宽度；极端金额或大字时限宽缩放，给名称保留空间。
+                  constraints: BoxConstraints(
+                    maxWidth:
+                        (constraints.maxWidth - 60).clamp(0, double.infinity) /
+                        2,
+                  ),
                   child: SensitiveText(
                     CurrencyUtil.formatMoney(
                       total,
@@ -949,16 +954,19 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                       fontWeight: FontWeight.w600,
                     ),
                     textAlign: TextAlign.end,
+                    fitWidth: true,
                   ),
                 ),
-              ),
-              const SizedBox(width: 6),
-              Icon(
-                expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                size: 18,
-                color: AppColors.textTertiary,
-              ),
-            ],
+                const SizedBox(width: 6),
+                Icon(
+                  expanded
+                      ? Icons.keyboard_arrow_up
+                      : Icons.keyboard_arrow_down,
+                  size: 18,
+                  color: AppColors.textTertiary,
+                ),
+              ],
+            ),
           ),
         ),
       ),

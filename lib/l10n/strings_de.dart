@@ -140,7 +140,7 @@ const Map<String, String> stringsDe = {
   "assetTodayProfitHelp":
       "Der heutige P&L ist der aktuelle Gesamtwert von P&L minus der Basislinie P&L um 9:00 Uhr Eastern Time. Die Grenze folgt der US-Sommerzeit.",
   "assetTotalCost": "Marktwert",
-  "assetTotalProfit": "Gesamtinvestitionsgewinn und -verlust",
+  "assetTotalProfit": "Gewinn/Verlust der gehaltenen Positionen",
   "assetTotalDividends": "Gesamtdividenden",
   "assetExchangeRate": "Wechselkurs",
   "exchangeRateStatus": "Wechselkurse",
@@ -157,16 +157,16 @@ const Map<String, String> stringsDe = {
   "assetTotalCostHelp": "Aktueller Preis pro Aktie × gehaltene Aktien",
   "assetTotalRealizedPL": "Realisierter Gewinn/Verlust",
   "assetTotalProfitHelp":
-      "Gesamtgewinn/-verlust = Aktueller Marktwert + Nettoverkaufserlös − Gesamte Kaufkosten (einschließlich Gebühren).\nRendite = Gesamtgewinn/-verlust / Gesamte Kaufkosten (einschließlich Gebühren) × 100%.\n\nBerücksichtigt werden nur noch in der App gespeicherte Aktien und Einträge, ohne Dividenden. Das Ergebnis gehaltener Aktien enthält Teilverkäufe. Das Ergebnis geschlossener Positionen umfasst nur vor dem Upgrade aufbewahrte Daten. Ein vollständiger Verkauf löscht jetzt die Aktie und ihre Handels-/Dividendenaufzeichnungen aus diesen Summen. Ein geschlossener Gewinn/Verlust von 0 bedeutet daher nicht, dass der Handel ohne Gewinn oder Verlust war; dies ist keine Gesamtrendite des Kontos. Korrekturen ändern Nettoinvestition und Ergebnisbasis.",
+      "Gewinn/Verlust der gehaltenen Positionen = Marktwert der gehaltenen Positionen − Kosten der gehaltenen Positionen. Die Kosten entsprechen den Kaufkosten einschließlich Gebühren abzüglich der Nettoverkaufserlöse unter Berücksichtigung von Positionskorrekturen. Berücksichtigt nur weiterhin gehaltene Aktien, einschließlich ihrer Gewinne und Verluste aus Teilverkäufen.",
   "assetTotalAssetsHelp":
       "Das Aktienvermögen entspricht dem Marktwert der aktuell gehaltenen Aktien. Nettoerlöse aus früheren Verkäufen werden nicht zum aktuellen Vermögen addiert. Erfassen Sie noch vorhandenes Bargeld separat auf der Seite Vermögen.",
   "assetOverallAssetsHelp":
-      "Das Gesamtvermögen umfasst aktuelle Aktienbestände, Kryptowährungen und andere erfasste Vermögenswerte, umgerechnet in die ausgewählte Währung. Nettoerlöse aus früheren Verkäufen werden nicht separat addiert. Erfassen Sie noch vorhandenes Bargeld auf der Seite Vermögen.",
+      "Gesamtvermögen = Marktwert der gehaltenen Aktien + Kryptowert + sonstige Vermögensbestände, umgerechnet in die gewählte Währung. Dividenden und Verkaufserlöse werden nicht separat addiert. Als Bargeld erfasst sind sie in den Vermögensbeständen enthalten.",
   "assetTotalDividendsHelp":
       "Kumulierte Dividenden nach Steuern / aktueller Börsenwert; zeigt 0 %, wenn keine Bestände vorhanden sind. Dabei handelt es sich nicht um eine annualisierte Dividendenrendite.",
   "assetTotalSellAmount": "Nettoverkaufserlös",
-  "assetCostDetailLabel": "Netto investiertes Kapital",
-  "assetFloatProfitLabel": "Unrealisierter Gewinn/Verlust",
+  "assetCostDetailLabel": "Kosten der gehaltenen Positionen",
+  "assetFloatProfitLabel": "Gewinn/Verlust der gehaltenen Positionen",
   "assetAfterTaxDividendsLabel": "Dividenden nach Steuern",
   "assetDividendRateLabel": "Kumulierte Dividendenquote",
   "assetPositionRatioLabel": "Vermögensaufteilung",

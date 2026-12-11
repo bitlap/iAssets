@@ -129,7 +129,7 @@ const Map<String, String> stringsKo = {
   "assetTodayProfitHelp":
       "오늘의 P&L는 현재 총 P&L에서 동부 표준시 오전 9시의 P&L 기준선을 뺀 값입니다. 경계는 미국 일광 절약 시간을 따릅니다.",
   "assetTotalCost": "시장 가치",
-  "assetTotalProfit": "총손익",
+  "assetTotalProfit": "보유 손익",
   "assetTotalDividends": "총 배당금",
   "assetExchangeRate": "환율",
   "exchangeRateStatus": "FX 환율",
@@ -145,16 +145,16 @@ const Map<String, String> stringsKo = {
   "assetTotalCostHelp": "주당 현재 가격 × 보유 주식 수",
   "assetTotalRealizedPL": "실현손익",
   "assetTotalProfitHelp":
-      "총손익 = 현재 평가금액 + 순매도대금 − 총매수금액 (수수료 포함).\n수익률 = 총손익 / 총매수금액 (수수료 포함) × 100%.\n\n앱에 남아 있는 종목과 기록만 집계하며 배당은 제외합니다. 보유 종목 손익에는 일부 매도 손익도 포함됩니다. 청산 손익은 업그레이드 전부터 보존된 청산 데이터만 반영합니다. 현재 전량 매도하면 해당 종목과 매매·배당 기록이 삭제되어 집계에서 제외됩니다. 따라서 청산 손익이 0이어도 거래 손익이 없었다는 뜻이 아니며, 계좌의 전체 기간 수익도 아닙니다. 보정은 순투자액과 손익 기준을 변경합니다.",
+      "보유 손익 = 보유 평가금액 − 보유 원가. 보유 원가는 수수료를 포함한 매수 비용에서 순매도 대금을 차감하고 포지션 정정을 반영한 금액입니다. 현재 보유 중인 주식만 집계하며 해당 주식의 일부 매도 손익을 포함합니다.",
   "assetTotalAssetsHelp":
       "주식 자산은 현재 보유 주식의 평가금액입니다. 과거 순매도대금은 현재 자산에 더하지 않습니다. 매도대금을 현금으로 보유 중이면 자산 페이지에 별도로 기록하세요.",
   "assetOverallAssetsHelp":
-      "총자산은 현재 보유 주식, 암호화폐, 기타 기록된 자산을 선택한 통화로 환산한 합계입니다. 과거 순매도대금은 별도로 더하지 않습니다. 보유 중인 현금은 자산 페이지에 기록하세요.",
+      "총자산 = 보유 주식 평가금액 + 암호화폐 평가금액 + 기타 자산 잔액으로, 선택한 통화로 환산합니다. 배당금과 매도 대금은 별도로 더하지 않습니다. 현금으로 기록하면 자산 잔액에 포함됩니다.",
   "assetTotalDividendsHelp":
       "누적 세후 배당금 / 현재 주식 시장 가치 보유자산이 없을 경우 0%로 표시됩니다. 이는 연간 배당수익률이 아닙니다.",
   "assetTotalSellAmount": "순매도대금",
-  "assetCostDetailLabel": "순투자금",
-  "assetFloatProfitLabel": "미실현손익",
+  "assetCostDetailLabel": "보유 원가",
+  "assetFloatProfitLabel": "보유 손익",
   "assetAfterTaxDividendsLabel": "세후 배당금",
   "assetDividendRateLabel": "누적배당비율",
   "assetPositionRatioLabel": "자산배분",

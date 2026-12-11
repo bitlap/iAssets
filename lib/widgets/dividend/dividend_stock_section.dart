@@ -1,7 +1,7 @@
+import '../../utils/date_time_util.dart';
 import '../../l10n/l10n.dart';
 import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import '../../models/calculator_models.dart';
 import '../common/app_colors.dart';
 import '../../config/app_config.dart';
@@ -34,7 +34,7 @@ class DividendStockSection extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppLayout.cardRadius),
             border: Border.all(
               color: AppColors.border,
               width: AppBorders.width,
@@ -181,7 +181,7 @@ class DividendStockSection extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              '${StockConfig.dividendLatestDate} ${item.latestDividendDate != null ? DateFormat(StockConfig.recordsDatePattern).format(item.latestDividendDate!) : '-'}',
+              '${StockConfig.dividendLatestDate} ${item.latestDividendDate != null ? AppDateTime.date(item.latestDividendDate!) : '-'}',
               style: TextStyles.caption,
             ),
           ),

@@ -137,7 +137,7 @@ const Map<String, String> stringsMs = {
   "assetTodayProfitHelp":
       "P&L hari ini ialah jumlah P&L semasa tolak garis dasar P&L pada 9:00 PG Waktu Timur. Sempadan itu mengikuti waktu penjimatan siang A.S.",
   "assetTotalCost": "Nilai Pasaran",
-  "assetTotalProfit": "Jumlah keuntungan dan kerugian pelaburan",
+  "assetTotalProfit": "Untung/Rugi Pegangan",
   "assetTotalDividends": "Jumlah Dividen",
   "assetExchangeRate": "Kadar pertukaran",
   "exchangeRateStatus": "Kadar FX",
@@ -154,16 +154,16 @@ const Map<String, String> stringsMs = {
   "assetTotalCostHelp": "Harga semasa sesaham × saham dipegang",
   "assetTotalRealizedPL": "Untung/rugi direalisasi",
   "assetTotalProfitHelp":
-      "Jumlah untung/rugi = Nilai pasaran semasa + Hasil jualan bersih − Jumlah kos pembelian (termasuk fi).\nKadar pulangan = Jumlah untung/rugi / Jumlah kos pembelian (termasuk fi) × 100%.\n\nHanya saham dan rekod yang masih disimpan dalam aplikasi dikira, tidak termasuk dividen. Untung/rugi saham yang dipegang termasuk jualan separa. Untung/rugi posisi ditutup hanya merangkumi data yang dikekalkan sebelum naik taraf. Penutupan penuh kini memadam saham serta rekod dagangan/dividennya daripada jumlah ini. Jadi nilai 0 tidak bermakna dagangan pulang modal; ini bukan prestasi akaun sepanjang masa. Pembetulan mengubah pelaburan bersih dan asas untung/rugi.",
+      "Untung/Rugi Pegangan = nilai pasaran pegangan − kos pegangan. Kos pegangan ialah kos belian termasuk yuran, ditolak hasil jualan bersih, selepas pembetulan posisi. Hanya merangkumi saham yang masih dipegang, termasuk untung dan rugi daripada jualan sebahagian.",
   "assetTotalAssetsHelp":
       "Aset saham ialah nilai pasaran saham yang dipegang pada masa ini. Hasil jualan bersih terdahulu tidak ditambah pada aset semasa. Catat tunai yang masih dipegang secara berasingan di halaman Aset.",
   "assetOverallAssetsHelp":
-      "Jumlah aset merangkumi saham semasa, kripto dan aset lain yang dicatat, ditukar kepada mata wang pilihan. Hasil jualan bersih terdahulu tidak ditambah secara berasingan. Catat tunai yang masih dipegang di halaman Aset.",
+      "Jumlah aset = nilai pasaran saham dipegang + nilai kripto + baki aset lain, dalam mata wang pilihan. Dividen dan hasil jualan tidak ditambah secara berasingan. Jika direkodkan sebagai tunai, nilainya termasuk dalam baki aset.",
   "assetTotalDividendsHelp":
       "Dividen selepas cukai kumulatif / nilai pasaran saham semasa; menunjukkan 0% apabila tiada pegangan. Ini bukan hasil dividen tahunan.",
   "assetTotalSellAmount": "Hasil jualan bersih",
-  "assetCostDetailLabel": "Modal bersih yang dilaburkan",
-  "assetFloatProfitLabel": "Untung/rugi belum direalisasi",
+  "assetCostDetailLabel": "Kos Pegangan",
+  "assetFloatProfitLabel": "Untung/Rugi Pegangan",
   "assetAfterTaxDividendsLabel": "Dividen selepas cukai",
   "assetDividendRateLabel": "Nisbah Dividen Terkumpul",
   "assetPositionRatioLabel": "Peruntukan Aset",

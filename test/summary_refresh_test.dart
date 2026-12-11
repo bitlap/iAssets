@@ -261,8 +261,16 @@ void main() {
         await tester.tap(find.byIcon(Icons.help_outline).at(1));
         await tester.pumpAndSettle();
         expect(find.text(StockConfig.assetTotalProfitHelp), findsOneWidget);
-        expect(find.text(StockConfig.assetFloatProfitLabel), findsOneWidget);
-        expect(find.text(StockConfig.assetTotalRealizedPL), findsOneWidget);
+        expect(find.text(StockConfig.assetCostDetailLabel), findsOneWidget);
+        // 标题已统一为持仓盈亏，同名文字在弹窗中只能出现一次。
+        expect(
+          find.descendant(
+            of: find.byType(Dialog),
+            matching: find.text(StockConfig.assetFloatProfitLabel),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text(StockConfig.assetTotalRealizedPL), findsNothing);
         expect(tester.takeException(), isNull);
         Navigator.of(
           tester.element(find.text(StockConfig.assetTotalProfitHelp)),
@@ -359,9 +367,11 @@ void main() {
   }
 
   test('refresh subtitle omits seconds', () {
+    L10n.applyLanguage('en');
+    addTearDown(() => L10n.applyLanguage('zh'));
     expect(
       formatRefreshTime(DateTime(2026, 11, 4, 9, 7, 59)),
-      '2026-11-04 09:07',
+      '11/4/2026 9:07\u202fAM',
     );
   });
 

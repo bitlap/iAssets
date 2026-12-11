@@ -1,3 +1,4 @@
+import '../../utils/date_time_util.dart';
 import '../common/app_borders.dart';
 import '../common/form_change_tracker.dart';
 import '../common/app_tap_surface.dart';
@@ -935,10 +936,7 @@ Widget _dateButton(DateTime date, VoidCallback onTap) {
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                DateFormat(
-                  StockConfig.recordsDatePattern,
-                  L10n.intlLocale,
-                ).format(date),
+                AppDateTime.date(date),
                 style: TextStyles.subtitleRegular,
               ),
             ),

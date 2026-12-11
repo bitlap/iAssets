@@ -140,7 +140,7 @@ const Map<String, String> stringsFil = {
   "assetTodayProfitHelp":
       "Ang P&L ngayon ay kasalukuyang kabuuang P&L minus ang P&L baseline sa 9:00 AM Eastern Time. Ang hangganan ay sumusunod sa U.S. daylight saving time.",
   "assetTotalCost": "Halaga sa Pamilihan",
-  "assetTotalProfit": "Kabuuang kita at pagkawala ng pamumuhunan",
+  "assetTotalProfit": "Kita/Lugi ng mga hawak",
   "assetTotalDividends": "Kabuuang Dibidendo",
   "assetExchangeRate": "Palitan ng salapi",
   "exchangeRateStatus": "Mga rate ng FX",
@@ -157,16 +157,16 @@ const Map<String, String> stringsFil = {
   "assetTotalCostHelp": "Kasalukuyang presyo sa bawat bahagi × bahaging hawak",
   "assetTotalRealizedPL": "Naisakatuparang kita/pagkalugi",
   "assetTotalProfitHelp":
-      "Kabuuang kita/pagkalugi = Kasalukuyang halaga sa merkado + Netong nalikom sa pagbebenta − Kabuuang gastos sa pagbili (kasama ang mga bayarin).\nPorsiyento ng balik sa puhunan = Kabuuang kita/pagkalugi / Kabuuang gastos sa pagbili (kasama ang mga bayarin) × 100%.\n\nMga stock at rekord na nasa app pa lamang ang kasama, hindi ang dibidendo. Kasama sa tubo/lugi ng hawak na stock ang bahagyang pagbebenta. Ang tubo/lugi ng saradong posisyon ay mula lamang sa datos na napanatili bago ang upgrade. Ang buong pagsasara ngayon ay nagtatanggal sa stock at mga rekord ng trade/dibidendo nito sa mga kabuuang ito. Kaya ang 0 ay hindi nangangahulugang walang tubo o lugi ang trade; hindi ito panghabambuhay na resulta ng account. Binabago ng pagwawasto ang netong puhunan at batayan ng tubo/lugi.",
+      "Kita/Lugi ng mga hawak = halaga sa merkado ng mga hawak − gastos ng mga hawak. Kasama sa gastos ang bayarin sa pagbili, ibinawas ang netong nalikom sa pagbenta, at inilapat ang mga pagwawasto ng posisyon. Mga stock na hawak pa lamang ang kasama, pati kita at lugi mula sa bahagyang pagbenta ng mga ito.",
   "assetTotalAssetsHelp":
       "Ang mga asset na stock ay ang halaga sa merkado ng mga stock na kasalukuyang hawak. Hindi idinadagdag sa kasalukuyang asset ang netong nalikom sa mga nakaraang pagbebenta. Itala nang hiwalay ang natitirang cash sa pahina ng Mga Asset.",
   "assetOverallAssetsHelp":
-      "Kasama sa kabuuang asset ang kasalukuyang stock, crypto at iba pang naitalang asset, na kino-convert sa napiling pera. Hindi hiwalay na idinadagdag ang netong nalikom sa mga nakaraang pagbebenta. Itala ang natitirang cash sa pahina ng Mga Asset.",
+      "Kabuuang asset = halaga sa merkado ng mga hawak na stock + halaga ng crypto + balanse ng ibang asset, sa napiling currency. Hindi hiwalay na idinaragdag ang mga dibidendo at nalikom sa pagbenta. Kapag naitala bilang cash, kasama ang mga ito sa balanse ng asset.",
   "assetTotalDividendsHelp":
       "Pinagsama-samang mga dibidendo pagkatapos ng buwis / kasalukuyang halaga ng stock market; nagpapakita ng 0% kapag walang hawak. Ito ay hindi isang annualized dividend yield.",
   "assetTotalSellAmount": "Netong nalikom sa pagbebenta",
-  "assetCostDetailLabel": "Netong kapital na namuhunan",
-  "assetFloatProfitLabel": "Hindi pa naisakatuparang kita/pagkalugi",
+  "assetCostDetailLabel": "Gastos ng mga hawak",
+  "assetFloatProfitLabel": "Kita/Lugi ng mga hawak",
   "assetAfterTaxDividendsLabel": "Mga Dibidendo Pagkatapos ng Buwis",
   "assetDividendRateLabel": "Pinagsama-samang Dividend Ratio",
   "assetPositionRatioLabel": "Paglalaan ng Asset",

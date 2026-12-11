@@ -136,7 +136,7 @@ const Map<String, String> stringsSv = {
   "assetTodayProfitHelp":
       "Dagens P&L är nuvarande totala P&L minus P&L-baslinjen klockan 9:00 Eastern Time. Gränsen följer amerikansk sommartid.",
   "assetTotalCost": "Marknadsvärde",
-  "assetTotalProfit": "Total investeringsvinst och förlust",
+  "assetTotalProfit": "Vinst/förlust på innehav",
   "assetTotalDividends": "Totala utdelningar",
   "assetExchangeRate": "Växelkurs",
   "exchangeRateStatus": "FX-kurser",
@@ -153,16 +153,16 @@ const Map<String, String> stringsSv = {
   "assetTotalCostHelp": "Aktuellt pris per aktie × innehav av aktier",
   "assetTotalRealizedPL": "Realiserad vinst/förlust",
   "assetTotalProfitHelp":
-      "Total vinst/förlust = Aktuellt marknadsvärde + Nettoförsäljningslikvid − Total inköpskostnad (inklusive avgifter).\nAvkastning = Total vinst/förlust / Total inköpskostnad (inklusive avgifter) × 100%.\n\nEndast aktier och poster som finns kvar i appen räknas, utan utdelningar. Resultatet för innehavda aktier inkluderar delförsäljningar. Resultatet för stängda positioner omfattar bara data bevarade från före uppgraderingen. En fullständig stängning tar nu bort aktien och dess handels-/utdelningsposter från dessa summor. Ett stängt resultat på 0 betyder därför inte att affären gick jämnt upp; detta är inte kontots historiska totalavkastning. Korrigeringar ändrar nettoinvesteringen och resultatbasen.",
+      "Vinst/förlust på innehav = innehavens marknadsvärde − anskaffningsvärde för innehav. Anskaffningsvärdet är köpkostnader inklusive avgifter minus nettoförsäljningsintäkter, med positionskorrigeringar. Omfattar endast aktier som fortfarande innehas, inklusive vinster och förluster från delförsäljningar.",
   "assetTotalAssetsHelp":
       "Aktietillgångarna är marknadsvärdet av de aktier som innehas nu. Nettolikvid från tidigare försäljningar läggs inte till nuvarande tillgångar. Registrera kvarvarande kontanter separat på sidan Tillgångar.",
   "assetOverallAssetsHelp":
-      "Totala tillgångar omfattar nuvarande aktier, krypto och andra registrerade tillgångar, omräknade till vald valuta. Nettolikvid från tidigare försäljningar läggs inte till separat. Registrera kvarvarande kontanter på sidan Tillgångar.",
+      "Totala tillgångar = aktieinnehavens marknadsvärde + kryptovärde + övriga tillgångssaldon, omräknade till vald valuta. Utdelningar och försäljningsintäkter läggs inte till separat. Registrerade som kontanter ingår de i tillgångssaldona.",
   "assetTotalDividendsHelp":
       "Kumulativ utdelning efter skatt / aktuellt börsvärde; visar 0 % när det inte finns några innehav. Detta är inte en årlig utdelningsavkastning.",
   "assetTotalSellAmount": "Nettoförsäljningslikvid",
-  "assetCostDetailLabel": "Nettoinvesterat kapital",
-  "assetFloatProfitLabel": "Orealiserad vinst/förlust",
+  "assetCostDetailLabel": "Anskaffningsvärde för innehav",
+  "assetFloatProfitLabel": "Vinst/förlust på innehav",
   "assetAfterTaxDividendsLabel": "Utdelning efter skatt",
   "assetDividendRateLabel": "Kumulativ utdelningskvot",
   "assetPositionRatioLabel": "Tillgångsallokering",

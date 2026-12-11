@@ -140,7 +140,7 @@ const Map<String, String> stringsTr = {
   "assetTodayProfitHelp":
       "Bugünkü P&L, mevcut toplam P&L eksi P&L doğu saatiyle 09:00'daki taban çizgisidir. Sınır, ABD yaz saati uygulamasına uygundur.",
   "assetTotalCost": "Piyasa Değeri",
-  "assetTotalProfit": "Toplam yatırım karı ve zararı",
+  "assetTotalProfit": "Pozisyon Kâr/Zararı",
   "assetTotalDividends": "Toplam Temettü",
   "assetExchangeRate": "Döviz kuru",
   "exchangeRateStatus": "Döviz kurları",
@@ -156,16 +156,16 @@ const Map<String, String> stringsTr = {
   "assetTotalCostHelp": "Hisse başına güncel fiyat × elde tutulan hisseler",
   "assetTotalRealizedPL": "Gerçekleşmiş kâr/zarar",
   "assetTotalProfitHelp":
-      "Toplam kâr/zarar = Güncel piyasa değeri + Net satış hasılatı − Toplam alış maliyeti (ücretler dahil).\nGetiri oranı = Toplam kâr/zarar / Toplam alış maliyeti (ücretler dahil) × 100%.\n\nYalnızca uygulamada tutulan hisseler ve kayıtlar sayılır; temettüler hariçtir. Elde tutulan hisselerin kâr/zararı kısmi satışları içerir. Kapanmış pozisyon kâr/zararı yalnızca yükseltme öncesinden korunan verileri kapsar. Artık tam kapatma, hisseyi ve işlem/temettü kayıtlarını bu toplamlardan siler. Bu nedenle 0, işlemin başa baş olduğu anlamına gelmez; bu, hesabın tüm geçmiş performansı değildir. Düzeltmeler net yatırımı ve kâr/zarar temelini değiştirir.",
+      "Pozisyon Kâr/Zararı = pozisyonların piyasa değeri − pozisyon maliyeti. Pozisyon maliyeti, ücretler dahil alım maliyetinden net satış gelirleri düşülerek ve pozisyon düzeltmeleri uygulanarak hesaplanır. Yalnızca hâlâ tutulan hisseleri ve bunların kısmi satış kâr ve zararlarını kapsar.",
   "assetTotalAssetsHelp":
       "Hisse varlıkları, şu anda tutulan hisselerin piyasa değeridir. Geçmiş satışların net hasılatı mevcut varlıklara eklenmez. Hâlâ elinizde bulunan nakdi Varlıklar sayfasında ayrıca kaydedin.",
   "assetOverallAssetsHelp":
-      "Toplam varlıklar; mevcut hisseler, kripto ve kayıtlı diğer varlıkların seçili para birimine çevrilmiş toplamıdır. Geçmiş satışların net hasılatı ayrıca eklenmez. Elinizdeki nakdi Varlıklar sayfasında kaydedin.",
+      "Toplam varlıklar = tutulan hisselerin piyasa değeri + kripto değeri + diğer varlık bakiyeleri, seçili para biriminde. Temettüler ve satış gelirleri ayrıca eklenmez. Nakit olarak kaydedilmişlerse varlık bakiyelerine dahildir.",
   "assetTotalDividendsHelp":
       "Kümülatif vergi sonrası temettüler / mevcut borsa değeri; hiç varlık olmadığında %0'ı gösterir. Bu yıllık temettü getirisi değil.",
   "assetTotalSellAmount": "Net satış hasılatı",
-  "assetCostDetailLabel": "Net yatırılan sermaye",
-  "assetFloatProfitLabel": "Gerçekleşmemiş kâr/zarar",
+  "assetCostDetailLabel": "Pozisyon Maliyeti",
+  "assetFloatProfitLabel": "Pozisyon Kâr/Zararı",
   "assetAfterTaxDividendsLabel": "Vergi Sonrası Temettüler",
   "assetDividendRateLabel": "Kümülatif Temettü Oranı",
   "assetPositionRatioLabel": "Varlık Tahsisi",

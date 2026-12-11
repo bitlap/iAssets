@@ -140,8 +140,18 @@ class RunnerTests: XCTestCase {
       incomplete: false, hidden: false, total: nil, stocks: nil, crypto: nil, other: nil)
     let timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
     XCTAssertEqual(snapshot.formattedUpdateTime(language: "zh", timeZone: timeZone), "11月5日 21:25:58")
-    XCTAssertEqual(snapshot.formattedUpdateTime(language: "zh_Hant", timeZone: timeZone), "11月5日 21:25:58")
-    XCTAssertEqual(snapshot.formattedUpdateTime(language: "en", timeZone: timeZone), "Nov 5, 21:25:58")
+    let traditional = snapshot.formattedUpdateTime(language: "zh_Hant", timeZone: timeZone)
+    XCTAssertTrue(traditional.contains("11月5日"))
+    XCTAssertTrue(traditional.contains("9:25:58"))
+    XCTAssertTrue(traditional.contains("下午"))
+    let english = snapshot.formattedUpdateTime(language: "en", timeZone: timeZone)
+    XCTAssertTrue(english.contains("Nov 5"))
+    XCTAssertTrue(english.contains("9:25:58"))
+    XCTAssertTrue(english.contains("PM"))
+    let french = snapshot.formattedUpdateTime(language: "fr", timeZone: timeZone)
+    XCTAssertTrue(french.contains("21:25:58"))
+    let previousDay = snapshot.formattedUpdateTime(language: "en", timeZone: TimeZone(secondsFromGMT: -14 * 3600)!)
+    XCTAssertTrue(previousDay.contains("Nov 4"))
   }
 
 }

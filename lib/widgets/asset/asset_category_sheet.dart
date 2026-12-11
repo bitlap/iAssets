@@ -125,6 +125,7 @@ class _CategorySheetState extends State<_CategorySheet> {
   }
 
   Future<void> _rename(AssetCategory category) async {
+    if (category.isBuiltIn) return;
     final name = await showRenameAssetCategoryDialog(context, category);
     if (name == null || !mounted) return;
     try {
@@ -219,35 +220,50 @@ class _CategorySheetState extends State<_CategorySheet> {
         _valueTypeLabel(category.calculationType),
         style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
       ),
-      trailing: PopupMenuButton<String>(
-        tooltip: AssetConfig.categoryManage,
-        color: AppColors.surfaceMenu,
-        icon: Icon(Icons.more_horiz, size: 18, color: AppColors.textSecondary),
-        iconSize: 18,
-        padding: EdgeInsets.zero,
-        menuPadding: const EdgeInsets.symmetric(vertical: 4),
-        constraints: appTextMenuConstraints(context, [
-          AssetConfig.categoryRename,
-          if (!category.isBuiltIn) AssetConfig.categoryDelete,
-        ], menuTextStyle),
-        onSelected: (action) =>
-            action == 'rename' ? _rename(category) : _delete(category),
-        itemBuilder: (_) => [
-          PopupMenuItem(
-            value: 'rename',
-            height: 48,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Text(AssetConfig.categoryRename, style: menuTextStyle),
-          ),
-          if (!category.isBuiltIn)
-            PopupMenuItem(
-              value: 'delete',
-              height: 48,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              child: Text(AssetConfig.categoryDelete, style: menuTextStyle),
+      trailing: category.isBuiltIn
+          ? null
+          : PopupMenuButton<String>(
+              tooltip: AssetConfig.categoryManage,
+              color: AppColors.surfaceMenu,
+              icon: Icon(
+                Icons.more_horiz,
+                size: 18,
+                color: AppColors.textSecondary,
+              ),
+              iconSize: 18,
+              padding: EdgeInsets.zero,
+              menuPadding: const EdgeInsets.symmetric(vertical: 4),
+              constraints: appTextMenuConstraints(context, [
+                AssetConfig.categoryRename,
+                if (!category.isBuiltIn) AssetConfig.categoryDelete,
+              ], menuTextStyle),
+              onSelected: (action) =>
+                  action == 'rename' ? _rename(category) : _delete(category),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: 'rename',
+                  height: 48,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  child: Text(AssetConfig.categoryRename, style: menuTextStyle),
+                ),
+                if (!category.isBuiltIn)
+                  PopupMenuItem(
+                    value: 'delete',
+                    height: 48,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    child: Text(
+                      AssetConfig.categoryDelete,
+                      style: menuTextStyle,
+                    ),
+                  ),
+              ],
             ),
-        ],
-      ),
       onTap: () => Navigator.of(context).pop(category),
     );
   }
@@ -464,10 +480,12 @@ class _CustomCategoryDialogState extends State<_CustomCategoryDialog> {
 Future<String?> showRenameAssetCategoryDialog(
   BuildContext context,
   AssetCategory category,
-) => showAppBottomSheet<String>(
-  context: context,
-  builder: (dialogContext) => _RenameCategoryDialog(category: category),
-);
+) => category.isBuiltIn
+    ? Future.value(null)
+    : showAppBottomSheet<String>(
+        context: context,
+        builder: (dialogContext) => _RenameCategoryDialog(category: category),
+      );
 
 class _RenameCategoryDialog extends StatefulWidget {
   final AssetCategory category;

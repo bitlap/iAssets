@@ -140,7 +140,7 @@ const Map<String, String> stringsPtPt = {
   "assetTodayProfitHelp":
       "O P&L de hoje é o total atual de P&L menos a linha de base P&L às 9h, horário do leste dos EUA. O limite segue o horário de verão dos EUA.",
   "assetTotalCost": "Valor de mercado",
-  "assetTotalProfit": "Lucro e perda total do investimento",
+  "assetTotalProfit": "Ganhos/perdas das posições",
   "assetTotalDividends": "Dividendos totais",
   "assetExchangeRate": "Taxa de câmbio",
   "exchangeRateStatus": "Taxas de câmbio",
@@ -157,16 +157,16 @@ const Map<String, String> stringsPtPt = {
   "assetTotalCostHelp": "Preço atual por ação × ações detidas",
   "assetTotalRealizedPL": "Lucro/prejuízo realizado",
   "assetTotalProfitHelp":
-      "Lucro/prejuízo total = Valor de mercado atual + Receita líquida de vendas − Custo total de compra (incluindo comissões).\nRentabilidade = Lucro/prejuízo total / Custo total de compra (incluindo comissões) × 100%.\n\nSão incluídas apenas ações e registos mantidos na app, sem dividendos. O resultado das ações em carteira inclui vendas parciais. O resultado de posições encerradas abrange apenas dados preservados antes da atualização. Encerrar toda a posição elimina agora a ação e os seus registos de operações e dividendos destes totais. Um resultado encerrado de 0 não significa que a operação não teve lucro nem prejuízo; não é o desempenho histórico da conta. As correções alteram o investimento líquido e a base do resultado.",
+      "Ganhos/perdas das posições = valor de mercado das posições − custo das posições. O custo inclui compras e comissões, desconta os valores líquidos das vendas e reflete as correções das posições. Inclui apenas ações ainda detidas, com os ganhos e perdas das suas vendas parciais.",
   "assetTotalAssetsHelp":
       "Os ativos em ações equivalem ao valor de mercado das ações detidas atualmente. A receita líquida de vendas anteriores não é somada aos ativos atuais. Registe separadamente o dinheiro que ainda detém na página Ativos.",
   "assetOverallAssetsHelp":
-      "O total de ativos inclui as ações atuais, as criptomoedas e os restantes ativos registados, convertidos para a moeda selecionada. A receita líquida de vendas anteriores não é somada separadamente. Registe o dinheiro que ainda detém na página Ativos.",
+      "Ativos totais = valor de mercado das ações detidas + valor das criptomoedas + saldos dos restantes ativos, na moeda selecionada. Dividendos e valores de vendas não são somados separadamente. Registados como dinheiro, são incluídos nos saldos.",
   "assetTotalDividendsHelp":
       "Dividendos acumulados após impostos/valor atual do mercado bolsista; mostra 0% quando não há participações. Este não é um rendimento de dividendos anualizado.",
   "assetTotalSellAmount": "Receita líquida de vendas",
-  "assetCostDetailLabel": "Capital líquido investido",
-  "assetFloatProfitLabel": "Lucro/prejuízo não realizado",
+  "assetCostDetailLabel": "Custo das posições",
+  "assetFloatProfitLabel": "Ganhos/perdas das posições",
   "assetAfterTaxDividendsLabel": "Dividendos após impostos",
   "assetDividendRateLabel": "Taxa de Dividendos Cumulativos",
   "assetPositionRatioLabel": "Alocação de ativos",

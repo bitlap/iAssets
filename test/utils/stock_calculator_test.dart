@@ -155,7 +155,7 @@ void main() {
     });
 
     test(
-      'open and closed positions convert once and keep dividends separate',
+      'holding profit excludes closed positions while keeping historical statistics separate',
       () {
         final result = StockCalculator.calculateAssetSummary(
           [
@@ -180,11 +180,24 @@ void main() {
         expect(result.totalAssets, 120);
         expect(result.totalCost, 100);
         expect(result.totalRealizedPL, 10);
-        expect(result.totalProfit, 30);
-        expect(result.totalProfitPercent, 15);
+        expect(result.totalProfit, 20);
+        expect(result.totalProfitPercent, 20);
         expect(result.totalAfterTaxDividends, 18);
       },
     );
+
+    test('closed-only portfolio has zero holding profit and return', () {
+      final result = StockCalculator.calculateAssetSummary(
+        [stock(symbol: 'CLOSED', shares: 0, profit: 25)],
+        {
+          'CLOSED': [trade(), trade(type: StockConfig.opSellType, price: 12.5)],
+        },
+      );
+      expect(result.totalProfit, 0);
+      expect(result.totalProfitPercent, 0);
+      expect(result.totalCost, 0);
+      expect(result.totalRealizedPL, 25);
+    });
 
     test(
       'partial sale changes holdings without treating proceeds as stock assets',

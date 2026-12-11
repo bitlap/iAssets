@@ -136,7 +136,7 @@ const Map<String, String> stringsCs = {
   "assetTodayProfitHelp":
       "Dnešní P&L je aktuální celkový počet P&L mínus základní čára P&L v 9:00 východního času. Hranice sleduje letní čas v USA.",
   "assetTotalCost": "Tržní hodnota",
-  "assetTotalProfit": "Celkový zisk a ztráta investice",
+  "assetTotalProfit": "Zisk a ztráta držených pozic",
   "assetTotalDividends": "Celkové dividendy",
   "assetExchangeRate": "Směnný kurz",
   "exchangeRateStatus": "FX kurzy",
@@ -152,16 +152,16 @@ const Map<String, String> stringsCs = {
   "assetTotalCostHelp": "Aktuální cena za akcii × držené akcie",
   "assetTotalRealizedPL": "Realizovaný zisk/ztráta",
   "assetTotalProfitHelp":
-      "Celkový zisk/ztráta = Aktuální tržní hodnota + Čisté příjmy z prodeje − Celkové nákupní náklady (včetně poplatků).\nMíra výnosu = Celkový zisk/ztráta / Celkové nákupní náklady (včetně poplatků) × 100%.\n\nZapočítávají se jen akcie a záznamy zachované v aplikaci, bez dividend. Výsledek držených akcií zahrnuje částečné prodeje. Výsledek uzavřených pozic zahrnuje jen údaje zachované před aktualizací. Úplné uzavření nyní odstraní akcii a její obchodní/dividendové záznamy z těchto součtů. Nulový výsledek proto neznamená obchod bez zisku či ztráty; nejde o výnos účtu za celou historii. Opravy mění čistou investici a základ výsledku.",
+      "Zisk a ztráta držených pozic = tržní hodnota držených pozic − náklady na držbu. Náklady na držbu jsou nákupní náklady včetně poplatků po odečtení čistých výnosů z prodeje a zohlednění oprav pozic. Zahrnuje pouze stále držené akcie včetně zisků a ztrát z jejich částečných prodejů.",
   "assetTotalAssetsHelp":
       "Akciová aktiva odpovídají tržní hodnotě aktuálně držených akcií. Čisté příjmy z minulých prodejů se k současným aktivům nepřičítají. Zbývající hotovost evidujte samostatně na stránce Aktiva.",
   "assetOverallAssetsHelp":
-      "Celková aktiva zahrnují aktuální akcie, kryptoměny a další evidovaná aktiva přepočtená do vybrané měny. Čisté příjmy z minulých prodejů se nepřičítají samostatně. Zbývající hotovost evidujte na stránce Aktiva.",
+      "Celková aktiva = tržní hodnota držených akcií + hodnota kryptoměn + zůstatky ostatních aktiv, přepočtené do vybrané měny. Dividendy a výnosy z prodeje se nepřičítají zvlášť. Pokud jsou evidovány jako hotovost, jsou zahrnuty v zůstatcích aktiv.",
   "assetTotalDividendsHelp":
       "Kumulativní dividendy po zdanění / aktuální hodnota akciového trhu; ukazuje 0 %, když nejsou žádné podíly. Nejedná se o roční dividendový výnos.",
   "assetTotalSellAmount": "Čisté příjmy z prodeje",
-  "assetCostDetailLabel": "Čistý investovaný kapitál",
-  "assetFloatProfitLabel": "Nerealizovaný zisk/ztráta",
+  "assetCostDetailLabel": "Náklady na držbu",
+  "assetFloatProfitLabel": "Zisk a ztráta držených pozic",
   "assetAfterTaxDividendsLabel": "Dividendy po zdanění",
   "assetDividendRateLabel": "Kumulativní dividendový poměr",
   "assetPositionRatioLabel": "Alokace aktiv",

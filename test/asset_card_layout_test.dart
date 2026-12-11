@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:assets/config/asset_config.dart';
@@ -128,13 +129,19 @@ void main() {
           expect(tester.takeException(), isNull);
           expect(
             find.text(
-              AssetConfig.createdLabel.replaceAll('{date}', '2026-10-23 15:40'),
+              AssetConfig.createdLabel.replaceAll(
+                '{date}',
+                formatRefreshTime(date),
+              ),
             ),
             findsOneWidget,
           );
           expect(
             find.text(
-              AssetConfig.updatedLabel.replaceAll('{date}', '2026-10-23 15:40'),
+              AssetConfig.updatedLabel.replaceAll(
+                '{date}',
+                formatRefreshTime(date),
+              ),
             ),
             findsOneWidget,
           );

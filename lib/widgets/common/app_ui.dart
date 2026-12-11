@@ -1,5 +1,4 @@
-import '../../l10n/l10n.dart';
-import 'package:intl/intl.dart';
+import '../../utils/date_time_util.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
@@ -13,6 +12,8 @@ class AppLayout {
   AppLayout._();
 
   static const double dialogWidthRatio = 0.75;
+  // 分析页各分页的主卡片统一使用股息记录卡片的圆角。
+  static const double cardRadius = 12;
   // 参照股息页：主要组件留 8 点，卡片及分类内部使用 4 点。
   static const double sectionGap = 8;
   static const double listItemGap = 4;
@@ -188,16 +189,8 @@ class TextStyles {
 //  通用工具函数
 // ═══════════════════════════════════════
 
-/// 格式化时间用于“最近更新”副标题
-String formatRefreshTime(DateTime t) {
-  return const {
-        L10n.langZh,
-        L10n.langZhHant,
-        L10n.langEn,
-      }.contains(L10n.currentLang)
-      ? DateFormat('yyyy-MM-dd HH:mm').format(t)
-      : DateFormat.yMd(L10n.intlLocale).add_Hm().format(t);
-}
+/// 创建、更新等时间戳共用的分钟级展示。
+String formatRefreshTime(DateTime t) => AppDateTime.timestamp(t);
 
 // ═══════════════════════════════════════
 //  标签组件
@@ -333,6 +326,8 @@ class FilterPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final generic = color == null && selectionColor == null;
+    // 市场专属文字颜色不影响选中蓝底；显式 selectionColor 仍用于彩色筛选。
+    final solidSelection = selectionColor == null;
     return AppTapSurface(
       scaleOnPress: false,
       onTap: () {
@@ -344,7 +339,7 @@ class FilterPill extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: selected && generic
+          color: selected && solidSelection
               ? AppColors.primaryButton
               : selected
               ? selectionColor?.withValues(alpha: .12) ??
@@ -352,7 +347,7 @@ class FilterPill extends StatelessWidget {
               : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected && generic
+            color: selected && solidSelection
                 ? AppColors.primaryButton
                 : selected && selectionColor != null
                 ? selectionColor!.withValues(alpha: .35)
@@ -416,7 +411,7 @@ class StatMetricCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppLayout.cardRadius),
         border: Border.all(color: AppColors.border, width: AppBorders.width),
       ),
       child: Column(

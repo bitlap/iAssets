@@ -139,7 +139,7 @@ const Map<String, String> stringsIt = {
   "assetTodayProfitHelp":
       "Lo P&L di oggi corrisponde allo P&L totale attuale meno la linea di base P&L alle 9:00 ora di New York. Il confine segue l'ora legale degli Stati Uniti.",
   "assetTotalCost": "Valore di mercato",
-  "assetTotalProfit": "Profitti e perdite totali dell'investimento",
+  "assetTotalProfit": "Profitti/perdite delle posizioni",
   "assetTotalDividends": "Dividendi totali",
   "assetExchangeRate": "Tasso di cambio",
   "exchangeRateStatus": "Tassi di cambio",
@@ -156,16 +156,16 @@ const Map<String, String> stringsIt = {
   "assetTotalCostHelp": "Prezzo attuale per azione × azioni possedute",
   "assetTotalRealizedPL": "Guadagni/perdite realizzati",
   "assetTotalProfitHelp":
-      "Profitto/perdita totale = Valore di mercato attuale + Ricavi netti delle vendite − Costo totale degli acquisti (commissioni incluse).\nRendimento = Profitto/perdita totale / Costo totale degli acquisti (commissioni incluse) × 100%.\n\nSono inclusi solo titoli e registrazioni conservati nell’app, esclusi i dividendi. Il risultato dei titoli detenuti include le vendite parziali. Il risultato delle posizioni chiuse comprende solo dati conservati prima dell’aggiornamento. La chiusura totale ora elimina il titolo e le sue registrazioni di operazioni e dividendi da questi totali. Un risultato chiuso pari a 0 non indica quindi un’operazione in pareggio; non è la performance storica del conto. Le correzioni modificano l’investimento netto e la base del risultato.",
+      "Profitti/perdite delle posizioni = valore di mercato delle posizioni − costo delle posizioni. Il costo comprende gli acquisti e le commissioni, al netto dei ricavi di vendita e delle rettifiche delle posizioni. Include solo le azioni ancora detenute, con utili e perdite derivanti dalle loro vendite parziali.",
   "assetTotalAssetsHelp":
       "Il patrimonio azionario corrisponde al valore di mercato delle azioni attualmente detenute. I ricavi netti delle vendite passate non vengono aggiunti al patrimonio attuale. Registra separatamente la liquidità ancora detenuta nella pagina Patrimonio.",
   "assetOverallAssetsHelp":
-      "Il patrimonio totale comprende le azioni attuali, le criptovalute e gli altri beni registrati, convertiti nella valuta selezionata. I ricavi netti delle vendite passate non vengono aggiunti separatamente. Registra la liquidità ancora detenuta nella pagina Patrimonio.",
+      "Patrimonio totale = valore di mercato delle azioni detenute + valore delle criptovalute + saldi degli altri beni, convertiti nella valuta scelta. Dividendi e ricavi delle vendite non si aggiungono separatamente. Se registrati come liquidità, sono inclusi nei saldi.",
   "assetTotalDividendsHelp":
       "Dividendi cumulativi al netto delle imposte/valore corrente del mercato azionario; mostra 0% quando non ci sono partecipazioni. Questo non è un rendimento da dividendi annualizzato.",
   "assetTotalSellAmount": "Ricavi netti delle vendite",
-  "assetCostDetailLabel": "Capitale netto investito",
-  "assetFloatProfitLabel": "Guadagni/perdite non realizzati",
+  "assetCostDetailLabel": "Costo delle posizioni",
+  "assetFloatProfitLabel": "Profitti/perdite delle posizioni",
   "assetAfterTaxDividendsLabel": "Dividendi al netto delle imposte",
   "assetDividendRateLabel": "Rapporto dividendi cumulativi",
   "assetPositionRatioLabel": "Allocazione delle risorse",

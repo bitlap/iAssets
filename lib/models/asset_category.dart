@@ -42,12 +42,15 @@ class AssetCategory {
 
   bool get isBuiltIn => AssetType.values.any((type) => type.name == id);
 
-  AssetCategory renamed(String name) => AssetCategory(
-    id: id,
-    calculationType: calculationType,
-    labelKey: labelKey,
-    customName: name.trim(),
-  );
+  AssetCategory renamed(String name) {
+    if (isBuiltIn) throw StateError('Built-in category names are localized');
+    return AssetCategory(
+      id: id,
+      calculationType: calculationType,
+      labelKey: labelKey,
+      customName: name.trim(),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     'id': id,

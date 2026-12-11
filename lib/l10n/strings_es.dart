@@ -140,7 +140,7 @@ const Map<String, String> stringsEs = {
   "assetTodayProfitHelp":
       "El P&L de hoy es el total actual P&L menos la línea de base P&L a las 9:00 a. m., hora del este. El límite sigue el horario de verano de EE. UU.",
   "assetTotalCost": "Valor de mercado",
-  "assetTotalProfit": "Ganancias y pérdidas totales de inversión",
+  "assetTotalProfit": "Ganancias/pérdidas de las posiciones",
   "assetTotalDividends": "Dividendos totales",
   "assetExchangeRate": "Tipo de cambio",
   "exchangeRateStatus": "tipos de cambio",
@@ -157,16 +157,16 @@ const Map<String, String> stringsEs = {
   "assetTotalCostHelp": "Precio actual por acción × acciones poseídas",
   "assetTotalRealizedPL": "Ganancias/pérdidas realizadas",
   "assetTotalProfitHelp":
-      "Ganancia/pérdida total = Valor de mercado actual + Ingresos netos por ventas − Coste total de las compras (comisiones incluidas).\nRentabilidad = Ganancia/pérdida total / Coste total de las compras (comisiones incluidas) × 100%.\n\nSolo se incluyen acciones y registros conservados en la app, sin dividendos. El resultado de las acciones en cartera incluye ventas parciales. El resultado de posiciones cerradas solo abarca datos conservados antes de la actualización. Cerrar toda la posición ahora elimina la acción y sus registros de operaciones y dividendos de estos totales. Un resultado cerrado de 0 no significa que la operación no tuviera ganancias ni pérdidas; no es el rendimiento histórico de la cuenta. Las correcciones cambian la inversión neta y la base del resultado.",
+      "Ganancias/pérdidas de las posiciones = valor de mercado de las posiciones − coste de las posiciones. El coste incluye las comisiones de compra, descuenta los ingresos netos por ventas y refleja las correcciones de posiciones. Solo incluye acciones que aún se mantienen, con las ganancias y pérdidas de sus ventas parciales.",
   "assetTotalAssetsHelp":
       "Los activos en acciones equivalen al valor de mercado de las acciones que mantienes actualmente. Los ingresos netos de ventas pasadas no se suman a los activos actuales. Registra por separado el efectivo que conserves en la página Activos.",
   "assetOverallAssetsHelp":
-      "El total de activos incluye las acciones actuales, las criptomonedas y los demás activos registrados, convertidos a la moneda seleccionada. Los ingresos netos de ventas pasadas no se suman por separado. Registra el efectivo que conserves en la página Activos.",
+      "Activos totales = valor de mercado de las acciones mantenidas + valor de las criptomonedas + saldos de otros activos, convertidos a la moneda seleccionada. Los dividendos y los ingresos por ventas no se suman por separado. Si se registran como efectivo, se incluyen en los saldos.",
   "assetTotalDividendsHelp":
       "Dividendos acumulados después de impuestos / valor actual del mercado de valores; muestra 0% cuando no hay participaciones. Este no es un rendimiento por dividendo anualizado.",
   "assetTotalSellAmount": "Ingresos netos por ventas",
-  "assetCostDetailLabel": "Capital neto invertido",
-  "assetFloatProfitLabel": "Ganancias/pérdidas no realizadas",
+  "assetCostDetailLabel": "Coste de las posiciones",
+  "assetFloatProfitLabel": "Ganancias/pérdidas de las posiciones",
   "assetAfterTaxDividendsLabel": "Dividendos después de impuestos",
   "assetDividendRateLabel": "Ratio de dividendos acumulados",
   "assetPositionRatioLabel": "Asignación de activos",

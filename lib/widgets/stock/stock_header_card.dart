@@ -172,8 +172,6 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
   }
 
   void _showProfitHelpDialog() {
-    final realizedText = ProfitUtil.amount(widget.totalRealizedPL);
-    final openPL = widget.totalMarketValue - widget.totalCost;
     _helpDialogFrame(
       title: StockConfig.assetTotalProfit,
       icon: Icons.trending_up,
@@ -187,18 +185,6 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
         _helpLine(
           StockConfig.assetCostDetailLabel,
           CurrencyUtil.formatCompact(widget.totalCost),
-        ),
-        const SizedBox(height: 6),
-        _helpLine(
-          StockConfig.assetFloatProfitLabel,
-          ProfitUtil.amount(openPL),
-          ProfitUtil.colorOf(openPL),
-        ),
-        const SizedBox(height: 6),
-        _helpLine(
-          StockConfig.assetTotalRealizedPL,
-          realizedText,
-          ProfitUtil.colorOf(widget.totalRealizedPL),
         ),
       ],
     );
@@ -258,10 +244,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       title: title,
       icon: icon,
       iconColor: iconColor,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [const AppDivider(), const SizedBox(height: 12), ...children],
-      ),
+      content: Column(mainAxisSize: MainAxisSize.min, children: children),
     );
   }
 }

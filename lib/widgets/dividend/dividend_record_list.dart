@@ -1,6 +1,6 @@
+import '../../utils/date_time_util.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
-import 'package:intl/intl.dart';
 import '../../models/stock_model.dart';
 import '../common/app_colors.dart';
 import '../../config/app_config.dart';
@@ -74,9 +74,7 @@ class _DividendRecordItem extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      DateFormat(
-                        StockConfig.recordsDatePattern,
-                      ).format(record.date),
+                      AppDateTime.date(record.date),
                       style: TextStyles.valueSmall,
                     ),
                     const Spacer(),

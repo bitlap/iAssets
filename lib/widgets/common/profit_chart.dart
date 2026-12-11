@@ -1,3 +1,4 @@
+import '../../utils/date_time_util.dart';
 import '../../l10n/l10n.dart';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
@@ -515,8 +516,8 @@ class _ProfitChartPainter extends CustomPainter {
 
       // 底部日期标签
       final dateText = selectedRange == 0
-          ? DateFormat.Hm(L10n.intlLocale).format(selSnapshot.time)
-          : DateFormat.Md(L10n.intlLocale).format(selSnapshot.time);
+          ? AppDateTime.time(selSnapshot.time)
+          : DateFormat.Md(L10n.intlLocale).format(selSnapshot.time.toLocal());
       final dateTp = TextPainter(
         text: TextSpan(
           text: dateText,

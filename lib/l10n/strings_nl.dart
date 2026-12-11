@@ -139,7 +139,7 @@ const Map<String, String> stringsNl = {
   "assetTodayProfitHelp":
       "De P&L van vandaag is de huidige totale P&L minus de P&L-basislijn om 9:00 uur Eastern Time. De grens volgt de Amerikaanse zomertijd.",
   "assetTotalCost": "Marktwaarde",
-  "assetTotalProfit": "Totale beleggingswinst en -verlies",
+  "assetTotalProfit": "Winst/verlies op posities",
   "assetTotalDividends": "Totale dividenden",
   "assetExchangeRate": "Wisselkoers",
   "exchangeRateStatus": "FX-tarieven",
@@ -156,16 +156,16 @@ const Map<String, String> stringsNl = {
   "assetTotalCostHelp": "Huidige prijs per aandeel × gehouden aandelen",
   "assetTotalRealizedPL": "Gerealiseerde winst/verlies",
   "assetTotalProfitHelp":
-      "Totale winst/verlies = Huidige marktwaarde + Nettoverkoopopbrengst − Totale aankoopkosten (inclusief kosten).\nRendement = Totale winst/verlies / Totale aankoopkosten (inclusief kosten) × 100%.\n\nAlleen aandelen en gegevens die nog in de app staan tellen mee, zonder dividend. Het resultaat van aangehouden aandelen omvat gedeeltelijke verkopen. Het resultaat van gesloten posities omvat alleen gegevens die van vóór de upgrade bewaard zijn. Volledig sluiten verwijdert nu het aandeel en zijn transactie-/dividendgegevens uit deze totalen. Een gesloten resultaat van 0 betekent dus niet dat de transactie quitte speelde; dit is niet het levenslange rekeningrendement. Correcties veranderen de netto-inleg en resultaatbasis.",
+      "Winst/verlies op posities = marktwaarde van posities − kosten van posities. De kosten omvatten aankopen en transactiekosten, verminderd met de nettoverkoopopbrengsten en aangepast voor positiecorrecties. Omvat alleen aandelen die nog worden aangehouden, inclusief winst en verlies uit gedeeltelijke verkopen.",
   "assetTotalAssetsHelp":
       "Het aandelenvermogen is de marktwaarde van de momenteel gehouden aandelen. Netto-opbrengsten uit eerdere verkopen worden niet bij het huidige vermogen opgeteld. Registreer nog aangehouden contanten apart op de pagina Vermogen.",
   "assetOverallAssetsHelp":
-      "Het totale vermogen omvat huidige aandelen, crypto en andere geregistreerde bezittingen, omgerekend naar de gekozen valuta. Netto-opbrengsten uit eerdere verkopen worden niet apart opgeteld. Registreer nog aangehouden contanten op de pagina Vermogen.",
+      "Totaal vermogen = marktwaarde van aangehouden aandelen + cryptowaarde + overige vermogenssaldi, omgerekend naar de gekozen valuta. Dividenden en verkoopopbrengsten worden niet apart opgeteld. Als contanten geregistreerd, zijn ze opgenomen in de saldi.",
   "assetTotalDividendsHelp":
       "Cumulatieve dividenden na belastingen / huidige beurswaarde; toont 0% als er geen holdings zijn. Dit is geen dividendrendement op jaarbasis.",
   "assetTotalSellAmount": "Nettoverkoopopbrengst",
-  "assetCostDetailLabel": "Netto belegd kapitaal",
-  "assetFloatProfitLabel": "Ongerealiseerde winst/verlies",
+  "assetCostDetailLabel": "Kosten van posities",
+  "assetFloatProfitLabel": "Winst/verlies op posities",
   "assetAfterTaxDividendsLabel": "Dividenden na belastingen",
   "assetDividendRateLabel": "Cumulatieve dividendratio",
   "assetPositionRatioLabel": "Toewijzing van activa",

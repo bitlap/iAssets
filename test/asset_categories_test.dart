@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:assets/config/asset_config.dart';
+import 'package:assets/l10n/l10n.dart';
+
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_category.dart';
 import 'package:assets/models/asset_flat_item.dart';
@@ -80,6 +83,73 @@ void main() {
     expect(
       AssetCategory.availableInPicker(provident, 'US', hasAssets: true),
       isTrue,
+    );
+  });
+
+  test('默认分类忽略旧别名并随33语言切换，模板和自定义名称保留', () {
+    addTearDown(() => L10n.applyLanguage('zh'));
+    final template = AssetCategory.globalTemplates.first.renamed('My property');
+    final custom = AssetCategory.custom('My savings', AssetType.timeDeposit);
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      for (final category in AssetCategory.builtIns) {
+        final legacy = AssetCategory.fromJson({
+          ...category.toJson(),
+          'customName': '定期存款',
+          'labelKey': 'obsoleteLabel',
+        })!;
+        expect(
+          AssetConfig.labelForCategory(legacy),
+          L10n.t(category.id),
+          reason: '$language/${category.id}',
+        );
+        expect(() => legacy.renamed('Changed'), throwsStateError);
+      }
+      expect(AssetConfig.labelForCategory(template), 'My property');
+      expect(AssetConfig.labelForCategory(custom), 'My savings');
+    }
+  });
+
+  test('旧默认别名加载及排序保存不改资产、不补记分类变化', () async {
+    final deposit = AssetCategory.builtIns.firstWhere(
+      (c) => c.id == 'timeDeposit',
+    );
+    await SettingsService.setAssetCategories([
+      {...deposit.toJson(), 'customName': '定期存款'},
+    ]);
+    await IcloudStorage.saveAssets([
+      TimeDeposit(
+        id: 'legacy-alias',
+        createdAt: DateTime(2025, 1, 1),
+        updatedAt: DateTime(2025, 1, 1),
+        principal: 1000,
+        annualRate: 2,
+        durationMonths: 12,
+      ),
+    ], restoredActivity: []);
+    final before = (await IcloudStorage.loadAssets()).single.toJson();
+    final (assets, categories, order) =
+        await AssetDataManager.loadCategoryState(renewDeposits: false);
+    addTearDown(() => L10n.applyLanguage('zh'));
+    L10n.applyLanguage('en');
+    expect(
+      AssetConfig.labelForCategory(
+        categories.firstWhere((c) => c.id == deposit.id),
+      ),
+      'Time Deposit',
+    );
+    await AssetDataManager.saveCategoryState(
+      categories,
+      order.reversed.toList(),
+    );
+    expect(assets.single.toJson(), before);
+    expect((await IcloudStorage.loadAssets()).single.toJson(), before);
+    expect(await IcloudStorage.loadAssetActivity(), isEmpty);
+    expect(
+      (await SettingsService.getAssetCategories()).firstWhere(
+        (c) => c['id'] == deposit.id,
+      )['customName'],
+      '定期存款',
     );
   });
 

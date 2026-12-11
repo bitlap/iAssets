@@ -219,9 +219,9 @@ class AnalysisPageState extends State<AnalysisPage>
             child: Row(
               children: [
                 for (final entry in [
+                  'analysisCalendar',
                   'analysisHoldings',
                   'analysisAnnual',
-                  'analysisCalendar',
                   'dividendOverviewTitle',
                 ].indexed) ...[
                   if (entry.$1 > 0) const SizedBox(width: 8),
@@ -277,9 +277,9 @@ class AnalysisPageState extends State<AnalysisPage>
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         sliver: SliverList.list(
                           children: [
-                            ...(_tab == 2
+                            ...(_tab == 0
                                 ? _calendar()
-                                : _tab == 1
+                                : _tab == 2
                                 ? _annual()
                                 : _holdings()),
                             SizedBox(
@@ -321,7 +321,7 @@ class AnalysisPageState extends State<AnalysisPage>
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: fill ? AppColors.surfaceMuted : AppColors.surface,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
       border: Border.all(color: AppColors.border, width: AppBorders.width),
     ),
     child: DefaultTextHeightBehavior(
@@ -754,7 +754,7 @@ class AnalysisPageState extends State<AnalysisPage>
   Widget _announcementCard(StockModel stock, DividendAnnouncement row) {
     final gross = _gross(stock, row);
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
       onTap: () => _showDetail(stock, row),
       child: _panel(
         Column(
@@ -803,7 +803,7 @@ class AnalysisPageState extends State<AnalysisPage>
   }
 
   Widget _sourceStatus() => InkWell(
-    borderRadius: BorderRadius.circular(16),
+    borderRadius: BorderRadius.circular(AppLayout.cardRadius),
     onTap: _loading ? null : () => refresh(force: true),
     child: _panel(
       Column(
@@ -1079,7 +1079,7 @@ class AnalysisPageState extends State<AnalysisPage>
   );
 
   List<Widget> _holdings() {
-    final stocks = widget.stocks.toList()
+    final stocks = widget.stocks.where((stock) => stock.shares > 0).toList()
       ..sort(
         (a, b) =>
             (CurrencyUtil.tryConvertCurrency(
@@ -1311,7 +1311,7 @@ class AnalysisPageState extends State<AnalysisPage>
                   ),
                   _gap(),
                   InkWell(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppLayout.cardRadius),
                     onTap: () async {
                       final uri = Uri.tryParse(row.sourceUrl);
                       if (uri != null && uri.scheme == 'https') {
@@ -1329,9 +1329,7 @@ class AnalysisPageState extends State<AnalysisPage>
                           _line(L10n.t('analysisSource'), row.source),
                           _line(
                             L10n.t('analysisRetrieved'),
-                            DateFormat.yMd(
-                              L10n.intlLocale,
-                            ).add_Hm().format(row.fetchedAt),
+                            formatRefreshTime(row.fetchedAt),
                           ),
                           if (row.description != null)
                             Text(row.description!, style: TextStyles.caption),

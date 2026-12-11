@@ -138,7 +138,7 @@ const Map<String, String> stringsPl = {
   "assetTodayProfitHelp":
       "Dzisiejsze P&L to bieżąca suma P&L minus wartość bazowa P&L o godzinie 9:00 czasu wschodniego. Granica jest zgodna z czasem letnim w USA.",
   "assetTotalCost": "Wartość rynkowa",
-  "assetTotalProfit": "Całkowity zysk i strata z inwestycji",
+  "assetTotalProfit": "Zysk/strata posiadanych pozycji",
   "assetTotalDividends": "Razem dywidendy",
   "assetExchangeRate": "Kurs wymiany",
   "exchangeRateStatus": "Kursy walut",
@@ -155,16 +155,16 @@ const Map<String, String> stringsPl = {
   "assetTotalCostHelp": "Aktualna cena za akcję × posiadane akcje",
   "assetTotalRealizedPL": "Zrealizowany zysk/strata",
   "assetTotalProfitHelp":
-      "Całkowity zysk/strata = Bieżąca wartość rynkowa + Wpływy netto ze sprzedaży − Łączny koszt zakupu (z opłatami).\nStopa zwrotu = Całkowity zysk/strata / Łączny koszt zakupu (z opłatami) × 100%.\n\nUwzględniane są tylko akcje i zapisy nadal przechowywane w aplikacji, bez dywidend. Wynik posiadanych akcji obejmuje częściową sprzedaż. Wynik zamkniętych pozycji obejmuje tylko dane zachowane sprzed aktualizacji. Całkowite zamknięcie usuwa teraz akcję oraz zapisy transakcji/dywidend z tych sum. Wynik 0 nie oznacza więc transakcji bez zysku lub straty; nie jest to wynik rachunku za cały okres. Korekty zmieniają inwestycję netto i podstawę wyniku.",
+      "Zysk/strata posiadanych pozycji = wartość rynkowa posiadanych pozycji − koszt posiadanych pozycji. Koszt obejmuje zakupy i prowizje, pomniejszone o wpływy netto ze sprzedaży, z uwzględnieniem korekt pozycji. Obejmuje tylko nadal posiadane akcje, w tym zyski i straty z ich częściowej sprzedaży.",
   "assetTotalAssetsHelp":
       "Aktywa w akcjach to wartość rynkowa aktualnie posiadanych akcji. Wpływy netto z wcześniejszych sprzedaży nie są dodawane do bieżących aktywów. Pozostałą gotówkę zapisz osobno na stronie Aktywa.",
   "assetOverallAssetsHelp":
-      "Łączne aktywa obejmują obecne akcje, kryptowaluty i inne zapisane aktywa, przeliczone na wybraną walutę. Wpływy netto z wcześniejszych sprzedaży nie są dodawane osobno. Pozostałą gotówkę zapisz na stronie Aktywa.",
+      "Łączne aktywa = wartość rynkowa posiadanych akcji + wartość kryptowalut + salda innych aktywów, w wybranej walucie. Dywidendy i wpływy ze sprzedaży nie są dodawane osobno. Zapisane jako gotówka są uwzględnione w saldach aktywów.",
   "assetTotalDividendsHelp":
       "Skumulowane dywidendy po opodatkowaniu / bieżąca wartość giełdowa; pokazuje 0%, gdy nie ma żadnych udziałów. Nie jest to roczna stopa dywidendy.",
   "assetTotalSellAmount": "Wpływy netto ze sprzedaży",
-  "assetCostDetailLabel": "Zainwestowany kapitał netto",
-  "assetFloatProfitLabel": "Niezrealizowany zysk/strata",
+  "assetCostDetailLabel": "Koszt posiadanych pozycji",
+  "assetFloatProfitLabel": "Zysk/strata posiadanych pozycji",
   "assetAfterTaxDividendsLabel": "Dywidendy po opodatkowaniu",
   "assetDividendRateLabel": "Skumulowany współczynnik dywidendy",
   "assetPositionRatioLabel": "Alokacja aktywów",

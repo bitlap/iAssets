@@ -246,7 +246,7 @@ void main() {
   );
 
   test('localized amount and date formatting works for every new locale', () {
-    for (final language in L10n.languages.keys.skip(3)) {
+    for (final language in L10n.languages.keys) {
       L10n.applyLanguage(language);
       expect(CurrencyUtil.formatCompact(1500000), isNotEmpty, reason: language);
       expect(
@@ -258,7 +258,7 @@ void main() {
         formatRefreshTime(DateTime(2026, 11, 8, 9, 7)),
         DateFormat.yMd(
           L10n.intlLocale,
-        ).add_Hm().format(DateTime(2026, 11, 8, 9, 7)),
+        ).add_jm().format(DateTime(2026, 11, 8, 9, 7)),
       );
     }
     L10n.applyLanguage('de');

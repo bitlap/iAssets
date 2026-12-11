@@ -137,7 +137,7 @@ const Map<String, String> stringsId = {
   "assetTodayProfitHelp":
       "P&L hari ini adalah total P&L dikurangi garis dasar P&L pada pukul 09.00 Waktu Bagian Timur. Batasnya mengikuti waktu musim panas AS.",
   "assetTotalCost": "Nilai Pasar",
-  "assetTotalProfit": "Total keuntungan dan kerugian investasi",
+  "assetTotalProfit": "Laba/Rugi Kepemilikan",
   "assetTotalDividends": "Jumlah Dividen",
   "assetExchangeRate": "Kurs",
   "exchangeRateStatus": "Tarif Valas",
@@ -154,16 +154,16 @@ const Map<String, String> stringsId = {
   "assetTotalCostHelp": "Harga per saham saat ini × saham yang dimiliki",
   "assetTotalRealizedPL": "Laba/rugi terealisasi",
   "assetTotalProfitHelp":
-      "Total laba/rugi = Nilai pasar saat ini + Hasil penjualan bersih − Total biaya pembelian (termasuk biaya transaksi).\nTingkat imbal hasil = Total laba/rugi / Total biaya pembelian (termasuk biaya transaksi) × 100%.\n\nHanya saham dan catatan yang masih disimpan dalam aplikasi yang dihitung, tanpa dividen. Laba/rugi saham yang dimiliki mencakup penjualan sebagian. Laba/rugi posisi ditutup hanya mencakup data yang dipertahankan sebelum pembaruan. Penutupan penuh kini menghapus saham beserta catatan transaksi/dividennya dari total ini. Jadi nilai 0 tidak berarti transaksi impas; ini bukan kinerja akun sepanjang waktu. Koreksi mengubah investasi bersih dan dasar laba/rugi.",
+      "Laba/Rugi Kepemilikan = nilai pasar kepemilikan − biaya kepemilikan. Biaya kepemilikan adalah biaya pembelian termasuk biaya transaksi, dikurangi hasil penjualan bersih, setelah koreksi posisi. Hanya mencakup saham yang masih dimiliki, termasuk laba dan rugi dari penjualan sebagian.",
   "assetTotalAssetsHelp":
       "Aset saham adalah nilai pasar saham yang saat ini dimiliki. Hasil penjualan bersih sebelumnya tidak ditambahkan ke aset saat ini. Catat kas yang masih dimiliki secara terpisah di halaman Aset.",
   "assetOverallAssetsHelp":
-      "Total aset mencakup saham yang saat ini dimiliki, kripto, dan aset tercatat lainnya, dikonversi ke mata uang pilihan. Hasil penjualan bersih sebelumnya tidak ditambahkan lagi. Catat kas yang masih dimiliki di halaman Aset.",
+      "Total aset = nilai pasar saham yang dimiliki + nilai kripto + saldo aset lainnya, dalam mata uang pilihan. Dividen dan hasil penjualan tidak ditambahkan secara terpisah. Jika dicatat sebagai kas, nilainya termasuk dalam saldo aset.",
   "assetTotalDividendsHelp":
       "Dividen kumulatif setelah pajak/nilai pasar saham saat ini; menunjukkan 0% ketika tidak ada kepemilikan. Ini bukan hasil dividen tahunan.",
   "assetTotalSellAmount": "Hasil penjualan bersih",
-  "assetCostDetailLabel": "Modal bersih yang diinvestasikan",
-  "assetFloatProfitLabel": "Laba/rugi belum terealisasi",
+  "assetCostDetailLabel": "Biaya Kepemilikan",
+  "assetFloatProfitLabel": "Laba/Rugi Kepemilikan",
   "assetAfterTaxDividendsLabel": "Dividen Setelah Pajak",
   "assetDividendRateLabel": "Rasio Dividen Kumulatif",
   "assetPositionRatioLabel": "Alokasi Aset",

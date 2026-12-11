@@ -141,7 +141,7 @@ const Map<String, String> stringsFr = {
   "assetTodayProfitHelp":
       "Le P&L d’aujourd’hui correspond au total actuel P&L moins la ligne de base P&L à 9h00, heure de l’Est. La frontière suit l’heure d’été aux États-Unis.",
   "assetTotalCost": "Valeur marchande",
-  "assetTotalProfit": "Gain/perte total",
+  "assetTotalProfit": "Pertes et profits des positions",
   "assetTotalDividends": "Dividendes totaux",
   "assetExchangeRate": "Taux de change",
   "exchangeRateStatus": "Taux de change",
@@ -158,16 +158,16 @@ const Map<String, String> stringsFr = {
   "assetTotalCostHelp": "Prix actuel par action × actions détenues",
   "assetTotalRealizedPL": "Gains/pertes réalisés",
   "assetTotalProfitHelp":
-      "Gain/perte total = Valeur de marché actuelle + Produit net des ventes − Coût total des achats (frais inclus).\nRendement = Gain/perte total / Coût total des achats (frais inclus) × 100%.\n\nSeuls les titres et historiques conservés dans l’app sont comptés, hors dividendes. Le résultat des titres détenus inclut les ventes partielles. Le résultat des positions clôturées ne couvre que les données conservées avant la mise à jour. Une clôture totale supprime désormais le titre et ses historiques de transactions et de dividendes de ces totaux. Un résultat clôturé nul ne signifie donc pas une opération sans gain ni perte ; ce n’est pas la performance historique du compte. Les corrections modifient l’investissement net et la base du résultat.",
+      "Pertes et profits des positions = valeur de marché des positions − coût des positions. Le coût correspond aux achats, frais compris, moins le produit net des ventes, après corrections des positions. Inclut uniquement les actions encore détenues, avec les gains et pertes de leurs ventes partielles.",
   "assetTotalAssetsHelp":
       "Les actifs en actions correspondent à la valeur de marché des titres actuellement détenus. Le produit net des ventes passées n’est pas ajouté aux actifs actuels. Enregistrez séparément les liquidités encore détenues sur la page Actifs.",
   "assetOverallAssetsHelp":
-      "Le total des actifs comprend les actions actuellement détenues, les cryptomonnaies et les autres actifs enregistrés, convertis dans la devise choisie. Le produit net des ventes passées n’est pas ajouté séparément. Enregistrez les liquidités encore détenues sur la page Actifs.",
+      "Total des actifs = valeur de marché des actions détenues + valeur des cryptos + soldes des autres actifs, convertis dans la devise choisie. Dividendes et produits des ventes ne sont pas ajoutés séparément. Enregistrés en espèces, ils sont inclus dans les soldes.",
   "assetTotalDividendsHelp":
       "Dividendes cumulatifs après impôts / valeur boursière actuelle ; affiche 0 % lorsqu’il n’y a aucun avoir. Il ne s’agit pas d’un rendement de dividende annualisé.",
   "assetTotalSellAmount": "Produit net des ventes",
-  "assetCostDetailLabel": "Capital net investi",
-  "assetFloatProfitLabel": "Gains/pertes latents",
+  "assetCostDetailLabel": "Coût des positions",
+  "assetFloatProfitLabel": "Pertes et profits des positions",
   "assetAfterTaxDividendsLabel": "Dividendes après impôts",
   "assetDividendRateLabel": "Ratio de dividendes cumulé",
   "assetPositionRatioLabel": "Répartition de l'actif",

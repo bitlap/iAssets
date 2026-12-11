@@ -137,7 +137,7 @@ const Map<String, String> stringsVi = {
   "assetTodayProfitHelp":
       "P&L của ngày hôm nay là tổng P&L hiện tại trừ đi đường cơ sở P&L lúc 9:00 sáng theo giờ miền Đông. Ranh giới tuân theo giờ tiết kiệm ánh sáng ban ngày của Hoa Kỳ.",
   "assetTotalCost": "Giá trị thị trường",
-  "assetTotalProfit": "Tổng lãi lỗ đầu tư",
+  "assetTotalProfit": "Lãi/lỗ nắm giữ",
   "assetTotalDividends": "Tổng cổ tức",
   "assetExchangeRate": "Tỷ giá",
   "exchangeRateStatus": "tỷ giá hối đoái",
@@ -154,16 +154,16 @@ const Map<String, String> stringsVi = {
   "assetTotalCostHelp": "Giá hiện tại trên mỗi cổ phiếu × số cổ phiếu nắm giữ",
   "assetTotalRealizedPL": "Lãi/lỗ đã thực hiện",
   "assetTotalProfitHelp":
-      "Tổng lãi/lỗ = Giá trị thị trường hiện tại + Tiền thu ròng từ bán − Tổng chi phí mua (bao gồm phí).\nTỷ suất sinh lời = Tổng lãi/lỗ / Tổng chi phí mua (bao gồm phí) × 100%.\n\nChỉ tính cổ phiếu và bản ghi còn lưu trong ứng dụng, không gồm cổ tức. Lãi/lỗ cổ phiếu đang giữ bao gồm bán một phần. Lãi/lỗ vị thế đã đóng chỉ gồm dữ liệu giữ lại từ trước khi nâng cấp. Hiện nay đóng toàn bộ sẽ xóa cổ phiếu cùng bản ghi giao dịch/cổ tức khỏi tổng này. Vì vậy số 0 không có nghĩa giao dịch không lãi/lỗ; đây không phải hiệu quả tài khoản từ trước đến nay. Hiệu chỉnh thay đổi vốn đầu tư ròng và cơ sở lãi/lỗ.",
+      "Lãi/lỗ nắm giữ = giá trị thị trường nắm giữ − giá vốn nắm giữ. Giá vốn nắm giữ là chi phí mua gồm phí, trừ tiền bán ròng, sau khi áp dụng điều chỉnh vị thế. Chỉ tính cổ phiếu còn nắm giữ, bao gồm lãi lỗ từ việc bán một phần các cổ phiếu đó.",
   "assetTotalAssetsHelp":
       "Tài sản cổ phiếu bằng giá trị thị trường của cổ phiếu đang nắm giữ. Tiền thu ròng từ các giao dịch bán trước đây không được cộng vào tài sản hiện tại. Ghi riêng tiền mặt còn giữ ở trang Tài sản.",
   "assetOverallAssetsHelp":
-      "Tổng tài sản gồm cổ phiếu đang nắm giữ, tiền mã hóa và các tài sản khác đã ghi nhận, quy đổi sang đồng tiền đã chọn. Tiền thu ròng từ các giao dịch bán trước đây không được cộng riêng. Ghi tiền mặt còn giữ ở trang Tài sản.",
+      "Tổng tài sản = giá trị thị trường cổ phiếu đang nắm giữ + giá trị tiền mã hóa + số dư tài sản khác, quy đổi sang đồng tiền đã chọn. Cổ tức và tiền bán không được cộng riêng. Nếu đã ghi nhận là tiền mặt, chúng được tính trong số dư tài sản.",
   "assetTotalDividendsHelp":
       "Cổ tức tích lũy sau thuế/giá trị thị trường chứng khoán hiện tại; hiển thị 0% khi không có cổ phần. Đây không phải là tỷ suất cổ tức hàng năm.",
   "assetTotalSellAmount": "Tiền thu ròng từ bán",
-  "assetCostDetailLabel": "Vốn đầu tư ròng",
-  "assetFloatProfitLabel": "Lãi/lỗ chưa thực hiện",
+  "assetCostDetailLabel": "Giá vốn nắm giữ",
+  "assetFloatProfitLabel": "Lãi/lỗ nắm giữ",
   "assetAfterTaxDividendsLabel": "Cổ tức sau thuế",
   "assetDividendRateLabel": "Tỷ lệ cổ tức tích lũy",
   "assetPositionRatioLabel": "Phân bổ tài sản",

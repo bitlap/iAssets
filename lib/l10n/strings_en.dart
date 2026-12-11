@@ -137,9 +137,9 @@ const Map<String, String> stringsEn = {
   'assetTotalAssets': 'Total Assets',
   'assetTodayProfit': "Today's P&L",
   'assetTodayProfitHelp':
-      'Today’s P&L is current total P&L minus the P&L baseline at 9:00 AM Eastern Time. The boundary follows U.S. daylight saving time.',
+      'Today’s P&L is current Holding P&L minus the P&L baseline at 9:00 AM Eastern Time. The boundary follows U.S. daylight saving time.',
   'assetTotalCost': 'Market Value',
-  'assetTotalProfit': 'Total P&L',
+  'assetTotalProfit': 'Holding P&L',
   'assetTotalDividends': 'Total Dividends',
   'assetExchangeRate': 'Exchange rate',
   'exchangeRateStatus': 'FX rates',
@@ -155,16 +155,16 @@ const Map<String, String> stringsEn = {
   'assetTotalCostHelp': 'Current price per share × shares held',
   'assetTotalRealizedPL': 'Closed-position P&L',
   'assetTotalProfitHelp':
-      'Total P&L = current market value + net sale proceeds − total purchase cost (including fees). The return percentage uses total purchase cost as its denominator.\n\nOnly stocks and records still retained in the app are included; dividends are excluded. Open-stock P&L includes partial sales. Closed-position P&L only covers closed positions retained from before the upgrade. Closing all shares now deletes that stock and its trade/dividend records and removes them from these totals. A zero closed-position P&L therefore does not mean the trade broke even; this is not lifetime account performance. Corrections change net investment and the P&L basis.',
+      'Holding P&L = holding market value − holding cost. Holding cost is purchase cost including fees, less net sale proceeds, with position corrections applied. Includes only stocks still held, including their partial-sale gains and losses.',
   'assetTotalAssetsHelp':
-      'Stock assets equal the market value of current holdings. Net sale proceeds are historical transactions, not current assets. If you still hold the cash, record it on the Assets page.',
+      'Stock assets equal the market value of holdings. Net sale proceeds are not included in stock assets. If you still hold the cash, record it on the Assets page.',
   'assetOverallAssetsHelp':
-      'Total assets equal current stock holdings, crypto value, and manually tracked assets, all converted to the selected currency. Net sale proceeds are not added separately; record any cash you still hold on the Assets page.',
+      'Total assets = stock holdings market value + crypto value + other asset balances, converted to the selected currency. Dividends and sale proceeds are not added separately. If recorded as cash, they are included in asset balances.',
   'assetTotalDividendsHelp':
       'Cumulative after-tax dividends / current stock market value; shows 0% when there are no holdings. This is not an annualized dividend yield.',
   'assetTotalSellAmount': 'Net Sale Proceeds',
-  'assetCostDetailLabel': 'Net Capital Invested',
-  'assetFloatProfitLabel': 'P&L on Open Stocks',
+  'assetCostDetailLabel': 'Holding Cost',
+  'assetFloatProfitLabel': 'Holding P&L',
   'assetAfterTaxDividendsLabel': 'After-tax Dividends',
   'assetDividendRateLabel': 'Cumulative Dividend Ratio',
   'assetPositionRatioLabel': 'Asset Allocation',

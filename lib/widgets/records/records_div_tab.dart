@@ -1,3 +1,4 @@
+import '../../utils/date_time_util.dart';
 import '../common/app_borders.dart';
 import '../../l10n/l10n.dart';
 import '../common/action_sheet.dart';
@@ -6,7 +7,6 @@ import 'record_card_sizing.dart';
 import '../stock/trade_entry_sheet.dart';
 import 'package:flutter/material.dart';
 import '../common/sensitive_text.dart';
-import 'package:intl/intl.dart';
 import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
@@ -149,9 +149,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
                             _detailRow(record),
                             const SizedBox(height: 2),
                             Text(
-                              DateFormat(
-                                StockConfig.recordsDateTimePattern,
-                              ).format(record.operationTime),
+                              AppDateTime.timestamp(record.operationTime),
                               style: TextStyles.caption,
                             ),
                           ],
@@ -224,7 +222,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
       const SizedBox(width: 12),
       Expanded(
         child: Text(
-          DateFormat(StockConfig.recordsDatePattern).format(record.date),
+          AppDateTime.date(record.date),
           textAlign: TextAlign.end,
           style: TextStyles.caption,
         ),

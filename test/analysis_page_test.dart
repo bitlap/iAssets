@@ -70,7 +70,10 @@ void main() {
             theme: AppTheme.data(brightness),
             home: Scaffold(
               body: AnalysisPage(
-                stocks: [stock(symbol: 'AAPL', profit: profit)],
+                stocks: [
+                  stock(symbol: 'AAPL', profit: profit),
+                  stock(symbol: 'CLOSED', shares: 0, profit: 999),
+                ],
                 operations: const {},
                 dividends: const {},
                 currency: 'USD',
@@ -81,6 +84,13 @@ void main() {
               ),
             ),
           ),
+        );
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
+        );
+        await tester.tap(
+          find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
         );
         await tester.pumpAndSettle();
         expect(
@@ -233,7 +243,7 @@ void main() {
         expect(
           tester
               .widget<FilterPill>(
-                find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
+                find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
               )
               .selected,
           isTrue,

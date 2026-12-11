@@ -139,7 +139,7 @@ const Map<String, String> stringsRo = {
   "assetTodayProfitHelp":
       "P&L de astăzi este P&L total actual minus valoarea de bază P&L la 9:00 AM, ora de Est. Limita urmează ora de vară din SUA.",
   "assetTotalCost": "Valoarea de piata",
-  "assetTotalProfit": "Total profit și pierdere din investiții",
+  "assetTotalProfit": "Profit/pierdere din dețineri",
   "assetTotalDividends": "Total Dividende",
   "assetExchangeRate": "Curs valutar",
   "exchangeRateStatus": "Ratele valutare",
@@ -155,16 +155,16 @@ const Map<String, String> stringsRo = {
   "assetTotalCostHelp": "Prețul curent pe acțiune × acțiuni deținute",
   "assetTotalRealizedPL": "Câștig/pierdere realizată",
   "assetTotalProfitHelp":
-      "Profit/pierdere totală = Valoare de piață curentă + Încasări nete din vânzări − Cost total de cumpărare (inclusiv comisioane).\nRata rentabilității = Profit/pierdere totală / Cost total de cumpărare (inclusiv comisioane) × 100%.\n\nSunt incluse doar acțiunile și înregistrările păstrate în aplicație, fără dividende. Rezultatul acțiunilor deținute include vânzările parțiale. Rezultatul pozițiilor închise acoperă doar date păstrate dinaintea actualizării. Închiderea completă șterge acum acțiunea și înregistrările sale de tranzacții/dividende din aceste totaluri. Un rezultat închis de 0 nu înseamnă că tranzacția nu a avut profit sau pierdere; nu este performanța contului pe întreaga perioadă. Corecțiile schimbă investiția netă și baza rezultatului.",
+      "Profit/pierdere din dețineri = valoarea de piață a deținerilor − costul deținerilor. Costul include achizițiile și comisioanele, minus încasările nete din vânzări, cu corecțiile pozițiilor aplicate. Include doar acțiunile încă deținute, cu profiturile și pierderile din vânzările lor parțiale.",
   "assetTotalAssetsHelp":
       "Activele în acțiuni reprezintă valoarea de piață a acțiunilor deținute în prezent. Încasările nete din vânzările anterioare nu se adaugă activelor curente. Înregistrează separat numerarul rămas pe pagina Active.",
   "assetOverallAssetsHelp":
-      "Totalul activelor include acțiunile curente, criptomonedele și celelalte active înregistrate, convertite în moneda selectată. Încasările nete din vânzările anterioare nu se adaugă separat. Înregistrează numerarul rămas pe pagina Active.",
+      "Active totale = valoarea de piață a acțiunilor deținute + valoarea cripto + soldurile celorlalte active, în moneda selectată. Dividendele și încasările din vânzări nu se adaugă separat. Înregistrate ca numerar, sunt incluse în solduri.",
   "assetTotalDividendsHelp":
       "Dividende cumulate după impozitare / valoarea curentă de bursă; arată 0% atunci când nu există participații. Acesta nu este un randament anualizat de dividende.",
   "assetTotalSellAmount": "Încasări nete din vânzări",
-  "assetCostDetailLabel": "Capital net investit",
-  "assetFloatProfitLabel": "Câștig/pierdere nerealizată",
+  "assetCostDetailLabel": "Costul deținerilor",
+  "assetFloatProfitLabel": "Profit/pierdere din dețineri",
   "assetAfterTaxDividendsLabel": "Dividende după impozitare",
   "assetDividendRateLabel": "Raportul cumulativ al dividendelor",
   "assetPositionRatioLabel": "Alocarea activelor",
