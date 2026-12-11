@@ -254,6 +254,22 @@ void main() {
         await tester.pumpAndSettle();
         await tester.pumpWidget(app.MyApp(dividendService: dividendService));
         await tester.pumpAndSettle();
+        // 首张股票图也必须完成演示行情请求，不能把初始未知时间当作稳定画面。
+        final stockState = tester.state<StockPortfolioPageState>(
+          find.byType(StockPortfolioPage),
+        );
+        for (
+          var i = 0;
+          i < 200 && stockState.stocks.length != stocks.length;
+          i++
+        ) {
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+          await tester.pump();
+        }
+        expect(stockState.stocks, hasLength(stocks.length));
+        await stockState.refreshData();
+        await tester.pumpAndSettle();
+        expect(stockState.lastRefreshedAt, isNotNull);
         Future<void> capture(String name) async {
           FocusManager.instance.primaryFocus?.unfocus();
           for (final r in tester.allRenderObjects) {
