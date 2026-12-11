@@ -118,132 +118,141 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
                   clipBehavior: Clip.none,
                   children: [
                     Positioned.fill(child: glass(const SizedBox.shrink())),
-                    Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Positioned.fill(
-                            child: AnimatedAlign(
-                              duration: _pressedIndex == null
-                                  ? duration
-                                  : AppButtonStyle.duration(context, 90),
-                              curve: Curves.easeOutCubic,
-                              alignment: AlignmentDirectional(
-                                -1 +
-                                    (_pressedIndex ?? selectedIndex) *
-                                        2 /
-                                        (labels.length - 2),
-                                0,
-                              ),
-                              child: FractionallySizedBox(
-                                widthFactor: 1 / (labels.length - 1),
-                                heightFactor: 1,
-                                child: AnimatedScale(
-                                  key: const ValueKey(
-                                    'bottom-tab-background-scale',
-                                  ),
-                                  scale:
-                                      _pressedIndex != null &&
-                                          !MediaQuery.disableAnimationsOf(
-                                            context,
-                                          )
-                                      ? 1.28
-                                      : 1,
-                                  duration: AppButtonStyle.duration(
-                                    context,
-                                    _pressedIndex != null ? 90 : 180,
-                                  ),
-                                  curve: Curves.easeOutCubic,
-                                  child: DecoratedBox(
+                    ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: addDiameter),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          clipBehavior: Clip.none,
+                          children: [
+                            Positioned.fill(
+                              child: AnimatedAlign(
+                                duration: _pressedIndex == null
+                                    ? duration
+                                    : AppButtonStyle.duration(context, 90),
+                                curve: Curves.easeOutCubic,
+                                alignment: AlignmentDirectional(
+                                  -1 +
+                                      (_pressedIndex ?? selectedIndex) *
+                                          2 /
+                                          (labels.length - 2),
+                                  0,
+                                ),
+                                child: FractionallySizedBox(
+                                  widthFactor: 1 / (labels.length - 1),
+                                  heightFactor: 1,
+                                  child: AnimatedScale(
                                     key: const ValueKey(
-                                      'bottom-tab-background',
+                                      'bottom-tab-background-scale',
                                     ),
-                                    decoration: BoxDecoration(
-                                      color:
-                                          (dark
-                                                  ? const Color(0xFF3B3B40)
-                                                  : const Color(0xFFEDEDEE))
-                                              .withValues(
-                                                alpha: highContrast ? 1 : .82,
-                                              ),
-                                      borderRadius: BorderRadius.circular(100),
-                                      boxShadow: _pressedIndex == null
-                                          ? null
-                                          : [
-                                              BoxShadow(
-                                                color: Colors.black.withValues(
-                                                  alpha: dark ? .18 : .08,
+                                    scale:
+                                        _pressedIndex != null &&
+                                            !MediaQuery.disableAnimationsOf(
+                                              context,
+                                            )
+                                        ? 1.28
+                                        : 1,
+                                    duration: AppButtonStyle.duration(
+                                      context,
+                                      _pressedIndex != null ? 90 : 180,
+                                    ),
+                                    curve: Curves.easeOutCubic,
+                                    child: DecoratedBox(
+                                      key: const ValueKey(
+                                        'bottom-tab-background',
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color:
+                                            (dark
+                                                    ? const Color(0xFF3B3B40)
+                                                    : const Color(0xFFEDEDEE))
+                                                .withValues(
+                                                  alpha: highContrast ? 1 : .82,
                                                 ),
-                                                blurRadius: 8,
-                                                offset: const Offset(0, 2),
-                                              ),
-                                            ],
+                                        borderRadius: BorderRadius.circular(
+                                          100,
+                                        ),
+                                        boxShadow: _pressedIndex == null
+                                            ? null
+                                            : [
+                                                BoxShadow(
+                                                  color: Colors.black
+                                                      .withValues(
+                                                        alpha: dark ? .18 : .08,
+                                                      ),
+                                                  blurRadius: 8,
+                                                  offset: const Offset(0, 2),
+                                                ),
+                                              ],
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                          Row(
-                            children: List.generate(labels.length - 1, (index) {
-                              final selected =
-                                  index == (_pressedIndex ?? selectedIndex);
-                              final color = selected ? accent : foreground;
-                              return Expanded(
-                                child: Semantics(
-                                  button: true,
-                                  selected: index == selectedIndex,
-                                  child: _NavigationTab(
-                                    onTap: () => widget.onSelected(index),
-                                    onPressedChanged: (pressed) => setState(
-                                      () => _pressedIndex = pressed
-                                          ? index
-                                          : null,
-                                    ),
-                                    child: ConstrainedBox(
-                                      constraints: const BoxConstraints(
-                                        minHeight: 48,
+                            Row(
+                              children: List.generate(labels.length - 1, (
+                                index,
+                              ) {
+                                final selected =
+                                    index == (_pressedIndex ?? selectedIndex);
+                                final color = selected ? accent : foreground;
+                                return Expanded(
+                                  child: Semantics(
+                                    button: true,
+                                    selected: index == selectedIndex,
+                                    child: _NavigationTab(
+                                      onTap: () => widget.onSelected(index),
+                                      onPressedChanged: (pressed) => setState(
+                                        () => _pressedIndex = pressed
+                                            ? index
+                                            : null,
                                       ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 4,
-                                          vertical: 5,
+                                      child: ConstrainedBox(
+                                        constraints: const BoxConstraints(
+                                          minHeight: 48,
                                         ),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Icon(
-                                              icons[index],
-                                              size: 24,
-                                              color: color,
-                                            ),
-                                            const SizedBox(height: 2),
-                                            FittedBox(
-                                              fit: BoxFit.scaleDown,
-                                              child: Text(
-                                                labels[index],
-                                                maxLines: 1,
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                  fontSize: 10,
-                                                  height: 1.2,
-                                                  letterSpacing: 0,
-                                                  fontWeight: FontWeight.w600,
-                                                  color: color,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 4,
+                                            vertical: 5,
+                                          ),
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Icon(
+                                                icons[index],
+                                                size: 24,
+                                                color: color,
+                                              ),
+                                              const SizedBox(height: 2),
+                                              FittedBox(
+                                                fit: BoxFit.scaleDown,
+                                                child: Text(
+                                                  labels[index],
+                                                  maxLines: 1,
+                                                  textAlign: TextAlign.center,
+                                                  style: TextStyle(
+                                                    fontSize: 10,
+                                                    height: 1.2,
+                                                    letterSpacing: 0,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: color,
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ],
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              );
-                            }),
-                          ),
-                        ],
+                                );
+                              }),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],
