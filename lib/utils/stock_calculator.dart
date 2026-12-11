@@ -99,9 +99,8 @@ class StockCalculator {
         stock.currency,
         targetCurrency,
       );
-      totalMarketValue += mv;
-
       if (stock.shares > 0) {
+        totalMarketValue += mv;
         final pl = CurrencyUtil.convertCurrency(
           stock.profitLossAmount,
           stock.currency,
@@ -119,17 +118,17 @@ class StockCalculator {
 
       final records = operationRecords[stock.symbol] ?? [];
       final stats = calculateRecordStats(records);
-      totalBuyAmount += CurrencyUtil.convertCurrency(
-        stats.netCost + stats.totalSellAmount,
-        stock.currency,
-        targetCurrency,
-      );
       totalSellAmount += CurrencyUtil.convertCurrency(
         stats.totalSellAmount,
         stock.currency,
         targetCurrency,
       );
       if (stock.shares > 0) {
+        totalBuyAmount += CurrencyUtil.convertCurrency(
+          stats.netCost + stats.totalSellAmount,
+          stock.currency,
+          targetCurrency,
+        );
         totalCost += CurrencyUtil.convertCurrency(
           stats.netCost,
           stock.currency,
@@ -138,8 +137,8 @@ class StockCalculator {
       }
     }
 
-    // 未平仓股票的盈亏已包含部分卖出的收益；另加历史已平仓股票的盈亏。
-    final totalProfit = openPositionPL + closedPositionPL;
+    // 持仓盈亏仅统计仍有持股的股票，包含这些股票部分卖出的收益。
+    final totalProfit = openPositionPL;
 
     // 股票当前资产只包含仍持有的股票。累计卖出是历史流水，所得现金由资产页单独记录。
     final totalAssets = totalMarketValue;
@@ -186,16 +185,20 @@ class StockCalculator {
     List<StockModel> stocks,
     Map<String, List<OperationRecord>> records,
     String currency,
-  ) => stocks.fold(
-    0.0,
-    (sum, stock) =>
-        sum +
-        CurrencyUtil.convertCurrency(
-          calculateRecordStats(records[stock.symbol] ?? []).profitAdjustment,
-          stock.currency,
-          currency,
-        ),
-  );
+  ) => stocks
+      .where((stock) => stock.shares > 0)
+      .fold(
+        0.0,
+        (sum, stock) =>
+            sum +
+            CurrencyUtil.convertCurrency(
+              calculateRecordStats(
+                records[stock.symbol] ?? [],
+              ).profitAdjustment,
+              stock.currency,
+              currency,
+            ),
+      );
 
   /// 排序股票列表
   /// [sortColumn] 'name' = 按代码, 'holdings' = 按持仓价值, 'profit' = 按盈亏

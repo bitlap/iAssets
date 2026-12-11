@@ -156,7 +156,7 @@ const Map<String, String> stringsTr = {
   "assetTotalCostHelp": "Hisse başına güncel fiyat × elde tutulan hisseler",
   "assetTotalRealizedPL": "Gerçekleşmiş kâr/zarar",
   "assetTotalProfitHelp":
-      "Pozisyon Kâr/Zararı = pozisyonların piyasa değeri − pozisyon maliyeti + kapatılmış pozisyonların kâr/zararı. Pozisyon maliyeti, ücretler dahil alım maliyetinden net satış gelirleri düşülerek ve pozisyon düzeltmeleri uygulanarak hesaplanır.",
+      "Pozisyon Kâr/Zararı = pozisyonların piyasa değeri − pozisyon maliyeti. Pozisyon maliyeti, ücretler dahil alım maliyetinden net satış gelirleri düşülerek ve pozisyon düzeltmeleri uygulanarak hesaplanır. Yalnızca hâlâ tutulan hisseleri ve bunların kısmi satış kâr ve zararlarını kapsar. Tamamen kapatılmış pozisyonlar ve temettüler hariçtir.",
   "assetTotalAssetsHelp":
       "Hisse varlıkları, şu anda tutulan hisselerin piyasa değeridir. Geçmiş satışların net hasılatı mevcut varlıklara eklenmez. Hâlâ elinizde bulunan nakdi Varlıklar sayfasında ayrıca kaydedin.",
   "assetOverallAssetsHelp":

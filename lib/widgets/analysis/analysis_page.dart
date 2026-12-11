@@ -1079,7 +1079,7 @@ class AnalysisPageState extends State<AnalysisPage>
   );
 
   List<Widget> _holdings() {
-    final stocks = widget.stocks.toList()
+    final stocks = widget.stocks.where((stock) => stock.shares > 0).toList()
       ..sort(
         (a, b) =>
             (CurrencyUtil.tryConvertCurrency(

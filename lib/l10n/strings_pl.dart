@@ -155,7 +155,7 @@ const Map<String, String> stringsPl = {
   "assetTotalCostHelp": "Aktualna cena za akcję × posiadane akcje",
   "assetTotalRealizedPL": "Zrealizowany zysk/strata",
   "assetTotalProfitHelp":
-      "Zysk/strata posiadanych pozycji = wartość rynkowa posiadanych pozycji − koszt posiadanych pozycji + zysk/strata zamkniętych pozycji. Koszt obejmuje zakupy i prowizje, pomniejszone o wpływy netto ze sprzedaży, z uwzględnieniem korekt pozycji.",
+      "Zysk/strata posiadanych pozycji = wartość rynkowa posiadanych pozycji − koszt posiadanych pozycji. Koszt obejmuje zakupy i prowizje, pomniejszone o wpływy netto ze sprzedaży, z uwzględnieniem korekt pozycji. Obejmuje tylko nadal posiadane akcje, w tym zyski i straty z ich częściowej sprzedaży. Wyklucza całkowicie zamknięte pozycje i dywidendy.",
   "assetTotalAssetsHelp":
       "Aktywa w akcjach to wartość rynkowa aktualnie posiadanych akcji. Wpływy netto z wcześniejszych sprzedaży nie są dodawane do bieżących aktywów. Pozostałą gotówkę zapisz osobno na stronie Aktywa.",
   "assetOverallAssetsHelp":

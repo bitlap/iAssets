@@ -157,7 +157,7 @@ const Map<String, String> stringsPtPt = {
   "assetTotalCostHelp": "Preço atual por ação × ações detidas",
   "assetTotalRealizedPL": "Lucro/prejuízo realizado",
   "assetTotalProfitHelp":
-      "Ganhos/perdas das posições = valor de mercado das posições − custo das posições + ganhos/perdas das posições encerradas. O custo inclui compras e comissões, desconta os valores líquidos das vendas e reflete as correções das posições.",
+      "Ganhos/perdas das posições = valor de mercado das posições − custo das posições. O custo inclui compras e comissões, desconta os valores líquidos das vendas e reflete as correções das posições. Inclui apenas ações ainda detidas, com os ganhos e perdas das suas vendas parciais. Exclui posições totalmente encerradas e dividendos.",
   "assetTotalAssetsHelp":
       "Os ativos em ações equivalem ao valor de mercado das ações detidas atualmente. A receita líquida de vendas anteriores não é somada aos ativos atuais. Registe separadamente o dinheiro que ainda detém na página Ativos.",
   "assetOverallAssetsHelp":

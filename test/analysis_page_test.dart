@@ -70,7 +70,10 @@ void main() {
             theme: AppTheme.data(brightness),
             home: Scaffold(
               body: AnalysisPage(
-                stocks: [stock(symbol: 'AAPL', profit: profit)],
+                stocks: [
+                  stock(symbol: 'AAPL', profit: profit),
+                  stock(symbol: 'CLOSED', shares: 0, profit: 999),
+                ],
                 operations: const {},
                 dividends: const {},
                 currency: 'USD',
