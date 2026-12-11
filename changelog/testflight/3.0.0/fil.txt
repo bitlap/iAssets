@@ -1,0 +1,6 @@
+• Suriin na pinoprotektahan ng pag-export ng backup ang mga internal na file tulad ng stocks at records. Maaari pa ring i-export at i-import ang karaniwang backup; dapat mapanatili ang mga file kapag pumalya ang pag-export.
+• Suriin ang mga abiso ng matagumpay na pag-save ng transaksyon, dibidendo, kategorya at tala, at ang magkakatugmang font ng filter, maliwanag/madilim na tema at malaking teksto sa aktibidad ng asset at ibang pahina. Hindi nagbago ang kulay ng market filter.
+
+Gumagamit ang mga pangalan sa Ingles at mga anunsyo ng dibidendo sa mga pampublikong mapagkukunan at maaaring nawawala, naantala o hindi tama; hindi ginagarantiyahan ang real-time o kumpletong coverage. Maaaring kulang pa rin sa mga anunsyo ang VUG at iba pang mga ETF, na hindi awtomatikong nagpapataas ng mga asset. Ang backup na format 2 ay tumatanggap ng format 1; hindi makakapag-import ng mga bagong backup ang mga lumang app. Ang ibang mga pagsasalin ay kulang sa pagsusuri sa katutubong wika ng tao. Ang mga real-device na upgrade, cross-device na iCloud sync at mga pagbili ay nananatiling hindi na-verify. Gumagamit ang TestFlight ng sandbox at hindi ma-verify ang pagiging kwalipikado ng user sa legacy ng produksyon.
+
+https://github.com/bitlap/iAssets/issues

@@ -1,0 +1,6 @@
+• Verificați că exportul copiilor protejează fișierele interne precum stocks și records. Copiile obișnuite pot fi exportate și importate în continuare; exportul eșuat trebuie să păstreze fișierele existente.
+• Verificați confirmările de salvare pentru tranzacții, dividende, categorii și note, fonturile uniforme ale filtrelor, temele deschis/închis și textul mare în activitatea activelor și alte pagini. Culorile filtrelor de piață rămân neschimbate.
+
+Numele în limba engleză și anunțurile privind dividendele folosesc surse publice și pot lipsi, întârziate sau incorecte; acoperirea în timp real sau completă nu este garantată. VUG și alte ETF-uri pot lipsi în continuare anunțuri, care nu cresc automat activele. Formatul de rezervă 2 acceptă formatul 1; aplicațiile mai vechi nu pot importa copii de rezervă noi. Alte traduceri le lipsește recenzia umană în limba maternă. Actualizările pentru dispozitive reale, sincronizarea iCloud între dispozitive și achizițiile rămân neverificate. TestFlight folosește un sandbox și nu poate verifica eligibilitatea utilizatorului vechi de producție.
+
+https://github.com/bitlap/iAssets/issues

@@ -1,0 +1,6 @@
+• Periksa bahwa ekspor cadangan melindungi berkas internal seperti stocks dan records. Cadangan biasa tetap dapat diekspor dan diimpor; kegagalan ekspor harus menjaga berkas yang ada.
+• Periksa notifikasi sukses menyimpan transaksi, dividen, kategori dan catatan, serta keseragaman font filter, tema terang/gelap dan teks besar di aktivitas aset dan halaman lain. Warna filter pasar tetap sama.
+
+Nama dalam bahasa Inggris dan pengumuman dividen menggunakan sumber publik dan mungkin hilang, tertunda, atau salah; cakupan real-time atau lengkap tidak dijamin. VUG dan ETF lainnya mungkin masih kekurangan pengumuman, yang tidak secara otomatis meningkatkan aset. Format cadangan 2 menerima format 1; aplikasi lama tidak dapat mengimpor cadangan baru. Terjemahan lain tidak memiliki tinjauan bahasa asli manusia. Peningkatan perangkat nyata, sinkronisasi iCloud lintas perangkat, dan pembelian masih belum terverifikasi. TestFlight menggunakan kotak pasir dan tidak dapat memverifikasi kelayakan pengguna lama produksi.
+
+https://github.com/bitlap/iAssets/issues

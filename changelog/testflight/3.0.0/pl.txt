@@ -1,0 +1,6 @@
+• Sprawdź, czy eksport kopii chroni pliki wewnętrzne, takie jak stocks i records. Zwykłe kopie nadal można eksportować i importować; błędy nie mogą uszkodzić istniejących plików.
+• Sprawdź potwierdzenia zapisu transakcji, dywidend, kategorii i notatek oraz spójne czcionki filtrów, jasny/ciemny motyw i duży tekst w historii aktywów i innych widokach. Kolory filtrów rynków pozostają bez zmian.
+
+Nazwy angielskie i ogłoszenia o dywidendzie pochodzą ze źródeł publicznych i mogą ich brakować, być opóźnione lub nieprawidłowe; Nie gwarantuje się zasięgu w czasie rzeczywistym ani pełnego zasięgu. VUG i innym ETF-om może w dalszym ciągu brakować ogłoszeń, które nie zwiększają automatycznie aktywów. Format kopii zapasowej 2 akceptuje format 1; starsze aplikacje nie mogą importować nowych kopii zapasowych. W innych tłumaczeniach brakuje sprawdzenia w języku ojczystym człowieka. Aktualizacje na rzeczywistych urządzeniach, synchronizacja między urządzeniami iCloud i zakupy pozostają niezweryfikowane. TestFlight korzysta z piaskownicy i nie może zweryfikować uprawnień starszych użytkowników produkcyjnych.
+
+https://github.com/bitlap/iAssets/issues

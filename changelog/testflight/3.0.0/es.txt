@@ -1,0 +1,6 @@
+• Comprueba que exportar copias protege archivos internos como stocks y records. Las copias normales siguen pudiéndose exportar e importar; los fallos deben conservar los archivos existentes.
+• Comprueba las confirmaciones al guardar operaciones, dividendos, categorías y notas, y la tipografía uniforme de filtros, temas claro/oscuro y texto grande en la actividad de activos y otras páginas. Los colores de mercado no cambian.
+
+Los nombres en inglés y los anuncios de dividendos utilizan fuentes públicas y pueden faltar, estar retrasados ​​o ser incorrectos; No se garantiza una cobertura completa o en tiempo real. Es posible que VUG y otros ETF aún carezcan de anuncios, que no aumentan automáticamente los activos. El formato de copia de seguridad 2 acepta el formato 1; Las aplicaciones más antiguas no pueden importar nuevas copias de seguridad. Otras traducciones carecen de revisión humana en el idioma nativo. Las actualizaciones de dispositivos reales, la sincronización de iCloud entre dispositivos y las compras no están verificadas. TestFlight utiliza una zona de pruebas y no puede verificar la elegibilidad de los usuarios heredados de producción.
+
+https://github.com/bitlap/iAssets/issues
