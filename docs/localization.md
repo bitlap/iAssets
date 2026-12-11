@@ -8,6 +8,23 @@
 
 产品描述的本地源文件也覆盖全部语言。[搜索关键词源文件](../changelog/app_store/keywords.json) 按 App 代码保存；发布时沿用既有平台关键词并补齐新语言的必填项，逐条核对 100 字符上限及后台回读。全部产品描述统一放在 `changelog/app_store/<App 语言代码>.txt`；各语言描述以中英文为基准，对应 4 项主要功能、4 项隐私与体验说明，并保持相同的 EULA、隐私政策及反馈链接。逐条检查含义，不以相同条数代替语义核对；本地修改不自动代表后台已更新。TestFlight 的 What to Test 应在更新说明之外补充本构建的测试重点和已知限制。
 
+## 金融术语依据
+
+数字币以币安官方帮助中心、交易界面及API字段定义为主要依据；OKX、Bybit专属账户和产品名称再核对各自官方文档。股票以Yahoo Finance帮助中心及证券交易所、券商等金融机构的术语为依据。不得用普通词典的字面含义替换行业惯用词，也不得因为界面中出现英文就认定漏译。修改须记录术语、目标语言、实际读取的来源正文、对应字段及理由。
+
+英文合约方向保留 **Long / Short**，它们是标准交易术语，不是待翻译的“长／短”。其他语言采用对应金融语境的惯用表达；不能一律强制翻译，也不能一律替换成英文。官方页面URL含目标语言但正文回退英文时，只能作为英文依据，不能标记为已核对目标语言译文。未取得来源的项目保留待核对状态，不根据AI判断批量改写。
+
+| 场景 | 参考术语及使用边界 | 依据 |
+| --- | --- | --- |
+| 合约方向 | Long / Short；中文做多／做空、多头／空头，区别于长度、期限 | [币安英文方向说明](https://www.binance.com/en/support/faq/detail/489c90b44dbe454d85fc4cbdca10dcb1)、[币安中文合约指南](https://www.binance.com/zh-CN/support/faq/detail/360039304272) |
+| 合约产品及估值 | Futures、USDⓈ-M、COIN-M、Mark Price、Unrealized PNL、Leverage；参考价不能改称标记价格 | [币安合约指南](https://www.binance.com/en/support/faq/detail/360039304272) |
+| 带单与跟单 | Lead Trader、Copy Trader、Copy Trading；lead不是潜在客户或金属铅，copy不是复制按钮 | [币安现货跟单参数](https://www.binance.com/en/support/faq/detail/08f6143fc9d84ced97213d35f08ad60b) |
+| 股票盈亏 | Unrealized / Realized Gains/Losses须与计算范围匹配；采用术语不代表照搬网站公式 | [Yahoo Finance组合说明](https://help.yahoo.com/kb/finance-for-web/started-yahoo-finance-portfolio-sln36927.html) |
+
+2026-12-11核对：当前英文 `cryptoLong` / `cryptoShort` 仍为Long / Short，从未在前次复查中改成普通形容词。其他语言已有的金融表达不因与英文不同而判错。本次补充来源规范并纠正前次审查记录的笼统表述，不将其追溯标记为33语言均经官方资料核验。
+
+App当前保留股票的盈亏包含部分卖出影响，并不等于纯未实现盈亏；旧版保留的已平仓股票统计也不等于账户完整已实现收益。因此英文说明中的 `P&L on Open Stocks`、`Closed-position P&L` 保留本App范围限定，不机械替换为Yahoo的指标名或计算公式。
+
 ## 平台语言映射
 
 本版已补做 [33 种语言文案质量复核](implementation-checks/2.3.0-language-review.md)，统一「本次派息股数」语义，修正股数误译、手续费术语及更新说明表达。该记录区分 AI 复核与母语者人工审校，后者尚无验收记录。
