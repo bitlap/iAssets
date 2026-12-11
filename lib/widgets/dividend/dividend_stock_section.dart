@@ -34,7 +34,7 @@ class DividendStockSection extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppLayout.cardRadius),
             border: Border.all(
               color: AppColors.border,
               width: AppBorders.width,

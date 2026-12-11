@@ -321,7 +321,7 @@ class AnalysisPageState extends State<AnalysisPage>
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: fill ? AppColors.surfaceMuted : AppColors.surface,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
       border: Border.all(color: AppColors.border, width: AppBorders.width),
     ),
     child: DefaultTextHeightBehavior(
@@ -754,7 +754,7 @@ class AnalysisPageState extends State<AnalysisPage>
   Widget _announcementCard(StockModel stock, DividendAnnouncement row) {
     final gross = _gross(stock, row);
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
       onTap: () => _showDetail(stock, row),
       child: _panel(
         Column(
@@ -803,7 +803,7 @@ class AnalysisPageState extends State<AnalysisPage>
   }
 
   Widget _sourceStatus() => InkWell(
-    borderRadius: BorderRadius.circular(16),
+    borderRadius: BorderRadius.circular(AppLayout.cardRadius),
     onTap: _loading ? null : () => refresh(force: true),
     child: _panel(
       Column(
@@ -1311,7 +1311,7 @@ class AnalysisPageState extends State<AnalysisPage>
                   ),
                   _gap(),
                   InkWell(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppLayout.cardRadius),
                     onTap: () async {
                       final uri = Uri.tryParse(row.sourceUrl);
                       if (uri != null && uri.scheme == 'https') {

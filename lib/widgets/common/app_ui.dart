@@ -12,6 +12,8 @@ class AppLayout {
   AppLayout._();
 
   static const double dialogWidthRatio = 0.75;
+  // 分析页各分页的主卡片与股票卡片保持相同圆角。
+  static const double cardRadius = 16;
   // 参照股息页：主要组件留 8 点，卡片及分类内部使用 4 点。
   static const double sectionGap = 8;
   static const double listItemGap = 4;
@@ -407,7 +409,7 @@ class StatMetricCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppLayout.cardRadius),
         border: Border.all(color: AppColors.border, width: AppBorders.width),
       ),
       child: Column(
