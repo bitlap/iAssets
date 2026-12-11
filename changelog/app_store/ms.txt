@@ -3,7 +3,7 @@ iAssets — Aset jelas, catatan mudah
 Lihat saham, kripto dan aset lain dalam satu aplikasi, dengan gambaran jelas tentang jumlah, agihan dan pulangan.
 
 Ciri Utama
-• Jejaki saham di pelbagai pasaran, rekod urus niaga dan dividen, laraskan pegangan berdasarkan bilangan saham akhir dan jumlah kos, serta lihat nilai dan pulangan
+• Jejaki saham di pelbagai pasaran, rekod urus niaga dan dividen, laraskan pegangan berdasarkan bilangan saham akhir dan jumlah kos, serta lihat nilai dan pulangan. Nama sumber dikekalkan dalam bahasa Cina Ringkas; bahasa lain mengutamakan nama Inggeris jika tersedia
 • Lihat aset spot, niaga hadapan dan pedagang utama Binance melalui akses API baca sahaja
 • Urus tunai, deposit, pelaburan dan kategori tersuai dalam pelbagai mata wang; semak sejarah aktiviti aset, bandingkan sebelum dan selepas perubahan serta tambah nota
 • Semak gambaran keseluruhan aset dengan widget Skrin Utama dan Skrin Kunci

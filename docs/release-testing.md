@@ -17,7 +17,7 @@
 | 功能 | 检查场景 | 测试入口示例 |
 | --- | --- | --- |
 | 自定义股票文件选图 | 文件入口与相册分离、图片类型筛选、取消后重选 | `test/custom_stock_file_picker_test.dart`；另做系统文件权限与跨设备文件来源实测 |
-| 股票搜索与行情 | 各市场搜索、报价币种/单位、延迟/缺失、数据源隔离、失败重试 | `test/global_stock_widgets_test.dart`、`test/services/global_stock_search_test.dart`、`test/services/lse_currency_quote_test.dart`、`test/services/quote_source_isolation_test.dart` |
+| 股票搜索与行情 | 各市场搜索、中英名称身份核对与失败回退、搜索补取竞态、双语保存及语言切换、报价币种/单位、延迟/缺失、数据源隔离、失败重试 | `test/global_stock_widgets_test.dart`、`test/services/stock_name_service_test.dart`、`test/services/global_stock_search_test.dart`、`test/services/lse_currency_quote_test.dart`、`test/services/quote_source_isolation_test.dart` |
 | 股息日历与股票分析 | 公开源身份、日期、币种及每十股单位；缺字段、失败缓存、重复登记、实际税后到账额及格式 1/2 备份；四标签顺序及股息记录状态保留；7/30/180天与全部日程的自然日边界、历史公告和无日期；年度与持仓统计、隐私、大字体和卡片边框距离 | `test/dividend_announcement_test.dart`、`test/analysis_page_test.dart`、`test/trade_entry_sheet_test.dart`、`test/services/backup_service_test.dart`；公开源限流、真机升级与 iCloud 跨设备另验收 |
 | 持仓校正 | 绝对股数与成本、后续买卖、删除重算、独立快照、零／负净投入、精度、磁盘失败重试、今日收益排除差额、备份恢复及 33 语言大字体 | `test/position_adjustment_test.dart`、`test/position_adjustment_sheet_test.dart`、`test/position_adjustment_flow_test.dart`、`test/services/position_adjustment_background_test.dart`、`test/services/backup_service_test.dart`；真机升级和多设备同步另验收 |
 | 交易与收益 | 买卖、部分卖出、平仓、费用、股息税率、历史记录和收益曲线 | `test/utils/stock_calculator_test.dart`、`test/services/stock_data_manager_test.dart`、`test/stock_close_widget_test.dart`、`test/trade_entry_sheet_test.dart`（参考价精度与币种换算、异步输入保护、独立派息股数、超量卖出、平仓取消、手续费及 33 语言窄屏/大字）、`test/profit_chart_test.dart` |

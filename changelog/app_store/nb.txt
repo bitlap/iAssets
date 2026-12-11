@@ -3,7 +3,7 @@ iAssets — Klar oversikt, enkel registrering
 Se aksjer, krypto og andre eiendeler i én app, med tydelig oversikt over totalverdi, fordeling og avkastning.
 
 Hovedfunksjoner
-• Følg aksjer i flere markeder, registrer handler og utbytte, korriger beholdninger etter endelig antall aksjer og samlet anskaffelseskost, og se verdi og avkastning
+• Følg aksjer i flere markeder, registrer handler og utbytte, korriger beholdninger etter endelig antall aksjer og samlet anskaffelseskost, og se verdi og avkastning. Forenklet kinesisk beholder kildenavnene; andre språk foretrekker engelske navn når de finnes
 • Se Binance-eiendeler for spot, futures og lead trader gjennom API-tilgang med bare leserettigheter
 • Administrer kontanter, innskudd, investeringer og egne kategorier i flere valutaer; se aktivitetshistorikk, sammenlign før og etter endringer og legg til notater
 • Se oversikten over eiendeler med widgeter på Hjem-skjermen og låseskjermen

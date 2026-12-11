@@ -65,7 +65,8 @@ class StockDataManager {
         .map(
           (stock) => StockSearchResult(
             code: stock.symbol,
-            name: stock.companyName,
+            name: stock.originalCompanyName,
+            englishName: stock.englishName,
             market: stock.marketType,
             secid: stock.secid,
           ),

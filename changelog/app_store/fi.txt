@@ -3,7 +3,7 @@ iAssets — Selkeä kokonaiskuva, helppo kirjanpito
 Näe osakkeet, kryptovarat ja muu omaisuus yhdessä sovelluksessa sekä selkeä yhteenveto kokonaisarvosta, jakaumasta ja tuotoista.
 
 Tärkeimmät ominaisuudet
-• Seuraa osakkeita eri markkinoilla, kirjaa kaupat ja osingot, korjaa omistuksia lopullisen osakemäärän ja kokonaishankintamenon perusteella ja tarkastele arvoa ja tuottoa
+• Seuraa osakkeita eri markkinoilla, kirjaa kaupat ja osingot, korjaa omistuksia lopullisen osakemäärän ja kokonaishankintamenon perusteella ja tarkastele arvoa ja tuottoa. Yksinkertaistettu kiina säilyttää lähdenimet; muilla kielillä käytetään englanninkielistä nimeä, jos se on saatavilla
 • Tarkastele Binancen spot-, futuuri- ja johtavan kaupankävijän varoja vain luku -oikeuksin toimivan API-yhteyden kautta
 • Hallitse käteistä, talletuksia, sijoituksia ja omia luokkia useissa valuutoissa; tarkastele tapahtumahistoriaa, vertaa muutoksia edeltäviä ja seuraavia tietoja ja lisää muistiinpanoja
 • Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä

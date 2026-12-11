@@ -3,7 +3,7 @@ iAssets — Tus activos claros, tu registro sencillo
 Consulta acciones, criptomonedas y otros activos en una sola app, con una visión clara del total, la distribución y los rendimientos.
 
 Funciones principales
-• Sigue acciones en varios mercados, registra operaciones y dividendos, corrige posiciones según el número final de acciones y el coste total, y consulta su valor y rendimiento
+• Sigue acciones en varios mercados, registra operaciones y dividendos, corrige posiciones según el número final de acciones y el coste total, y consulta su valor y rendimiento. En chino simplificado se conservan los nombres de origen; otros idiomas prefieren el nombre en inglés cuando existe
 • Consulta activos de Binance al contado, de futuros y de trader principal mediante acceso API de solo lectura
 • Organiza efectivo, depósitos, inversiones y categorías personalizadas en varias divisas; consulta la actividad de los activos, compara el antes y el después y añade notas
 • Consulta tus activos con widgets para la pantalla de inicio y la pantalla de bloqueo

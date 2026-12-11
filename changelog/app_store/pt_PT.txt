@@ -3,7 +3,7 @@ iAssets — Ativos com clareza, registos sem esforço
 Veja ações, criptomoedas e outros ativos numa só app, com uma visão clara do total, da distribuição e dos retornos.
 
 Funcionalidades principais
-• Acompanhe ações em vários mercados, registe operações e dividendos, corrija posições pela quantidade final de ações e pelo custo total e consulte valores e rendimentos
+• Acompanhe ações em vários mercados, registe operações e dividendos, corrija posições pela quantidade final de ações e pelo custo total e consulte valores e rendimentos. Em chinês simplificado mantêm-se os nomes de origem; nos restantes idiomas prefere-se o nome em inglês, quando disponível
 • Consulte ativos spot, de futuros e de lead trader da Binance através de acesso à API apenas de leitura
 • Organize numerário, depósitos, investimentos e categorias personalizadas em várias moedas; consulte o histórico de operações dos ativos, compare os dados antes e depois e adicione notas
 • Consulte os seus ativos com widgets no ecrã principal e no ecrã bloqueado

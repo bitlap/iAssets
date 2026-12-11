@@ -3,7 +3,7 @@ iAssets — Helder inzicht, eenvoudig bijhouden
 Bekijk aandelen, crypto en andere bezittingen in één app, met een helder overzicht van totalen, verdeling en rendement.
 
 Belangrijkste functies
-• Volg aandelen op meerdere markten, registreer transacties en dividenden, corrigeer posities op basis van het uiteindelijke aantal aandelen en de totale kostprijs en bekijk waarde en rendement
+• Volg aandelen op meerdere markten, registreer transacties en dividenden, corrigeer posities op basis van het uiteindelijke aantal aandelen en de totale kostprijs en bekijk waarde en rendement. Vereenvoudigd Chinees behoudt bronnamen; andere talen gebruiken bij voorkeur de Engelse naam als die beschikbaar is
 • Bekijk Binance-spot-, futures- en lead-traderbezittingen via API-toegang met alleen leesrechten
 • Beheer contant geld, deposito’s, beleggingen en eigen categorieën in meerdere valuta’s; bekijk de activageschiedenis, vergelijk gegevens vóór en na wijzigingen en voeg notities toe
 • Bekijk je vermogen met widgets op het beginscherm en toegangsscherm

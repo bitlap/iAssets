@@ -3,7 +3,7 @@ iAssets — Tydlig överblick, enkel registrering
 Se aktier, krypto och andra tillgångar i en app, med en tydlig bild av totalvärde, fördelning och avkastning.
 
 Huvudfunktioner
-• Följ aktier på flera marknader, registrera affärer och utdelningar, korrigera innehav utifrån slutligt antal aktier och total anskaffningskostnad och se värde och avkastning
+• Följ aktier på flera marknader, registrera affärer och utdelningar, korrigera innehav utifrån slutligt antal aktier och total anskaffningskostnad och se värde och avkastning. Förenklad kinesiska behåller källnamnen; andra språk föredrar engelska namn när de finns
 • Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet
 • Hantera kontanter, insättningar, investeringar och egna kategorier i flera valutor; granska tillgångarnas aktivitetshistorik, jämför före och efter ändringar och lägg till anteckningar
 • Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen

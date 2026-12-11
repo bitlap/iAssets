@@ -3,7 +3,7 @@ iAssets — Klart overblik, nem registrering
 Se aktier, krypto og andre aktiver i én app med et klart overblik over samlet værdi, fordeling og afkast.
 
 Vigtigste funktioner
-• Følg aktier på flere markeder, registrer handler og udbytter, korriger beholdninger efter det endelige antal aktier og den samlede anskaffelsespris, og se værdi og afkast
+• Følg aktier på flere markeder, registrer handler og udbytter, korriger beholdninger efter det endelige antal aktier og den samlede anskaffelsespris, og se værdi og afkast. Forenklet kinesisk bevarer kildens navne; andre sprog foretrækker engelske navne, når de findes
 • Se Binance-aktiver for spot, futures og lead trader via API-adgang med kun læserettigheder
 • Administrer kontanter, indskud, investeringer og egne kategorier i flere valutaer; gennemse aktivernes historik, sammenlign før og efter ændringer, og tilføj noter
 • Se aktivoversigten med widgets på hjemmeskærmen og låseskærmen

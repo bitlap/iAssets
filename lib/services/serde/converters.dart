@@ -8,7 +8,8 @@ List<Map<String, dynamic>> stocksToJson(List<StockModel> stocks) {
       .map(
         (s) => {
           'symbol': s.symbol,
-          'companyName': s.companyName,
+          'companyName': s.originalCompanyName,
+          if (s.englishName != null) 'englishName': s.englishName,
           'currentPrice': s.currentPrice,
           'shares': s.shares,
           'totalValue': s.totalValue,
@@ -32,6 +33,9 @@ List<StockModel> stocksFromJson(List<Map<String, dynamic>> json) {
         (j) => StockModel(
           symbol: j['symbol'] as String,
           companyName: j['companyName'] as String,
+          englishName: j['englishName'] is String
+              ? j['englishName'] as String
+              : null,
           currentPrice: (j['currentPrice'] as num).toDouble(),
           shares: (j['shares'] as num).toDouble(),
           totalValue: (j['totalValue'] as num).toDouble(),

@@ -3,7 +3,7 @@ iAssets — Clear Overview, Easy Tracking
 See your stocks, crypto and other assets in one app, with a clear view of totals, allocation and returns.
 
 Key Features
-• Track stocks across multiple markets, record trades and dividends, adjust holdings by final share count and total cost, and view market values and returns
+• Track stocks across multiple markets, record trades and dividends, adjust holdings by final share count and total cost, and view market values and returns. Stock names keep their source form in Simplified Chinese; other languages prefer English names when available
 • View Binance spot, futures and lead trader assets through read-only API access
 • Organize cash, deposits, investments and custom asset categories across currencies; review asset activity with before-and-after details and notes
 • Check your asset overview with Home Screen and Lock Screen widgets

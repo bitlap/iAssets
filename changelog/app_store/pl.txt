@@ -3,7 +3,7 @@ iAssets — Majątek pod kontrolą, proste zapisy
 Zobacz akcje, kryptowaluty i inne aktywa w jednej aplikacji, z przejrzystym podsumowaniem wartości, podziału i stóp zwrotu.
 
 Główne funkcje
-• Śledź akcje na wielu rynkach, zapisuj transakcje i dywidendy, koryguj pozycje według końcowej liczby akcji i łącznego kosztu oraz sprawdzaj wartość i zwroty
+• Śledź akcje na wielu rynkach, zapisuj transakcje i dywidendy, koryguj pozycje według końcowej liczby akcji i łącznego kosztu oraz sprawdzaj wartość i zwroty. W uproszczonym chińskim pozostają nazwy źródłowe; inne języki preferują nazwę angielską, jeśli jest dostępna
 • Przeglądaj aktywa spot, futures i głównego tradera Binance przez API tylko do odczytu
 • Zarządzaj gotówką, lokatami, inwestycjami i własnymi kategoriami w wielu walutach; przeglądaj historię działań, porównuj dane przed zmianą i po niej oraz dodawaj notatki
 • Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady

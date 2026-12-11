@@ -93,6 +93,12 @@ void main() {
             );
             await tester.pumpAndSettle();
             expect(find.text(code), findsOneWidget);
+            if (entry.key == 'NASDAQ') {
+              expect(
+                find.text(language == 'zh' ? '苹果' : 'Apple Inc.'),
+                findsOneWidget,
+              );
+            }
             expect(find.text(AppConfig.btnAdd), findsOneWidget);
             expect(find.text(AppConfig.btnSave), findsNothing);
             expect(find.text('10.0000 $currency'), findsOneWidget);
@@ -137,6 +143,14 @@ void main() {
             await tester.tap(find.byKey(const ValueKey('trade-submit')));
             await tester.pumpAndSettle();
             expect(added, isNotNull);
+            if (entry.key == 'NASDAQ') {
+              expect(added!.originalCompanyName, '苹果');
+              expect(added!.englishName, 'Apple Inc.');
+              expect(
+                added!.companyName,
+                language == 'zh' ? '苹果' : 'Apple Inc.',
+              );
+            }
             expect(added!.marketType, entry.key);
             expect(added!.currency, currency);
             expect(added!.secid, '$exchange.$code');
@@ -146,6 +160,23 @@ void main() {
             expect(tester.takeException(), isNull);
           },
           () => MockClient((request) async {
+            if (request.url.host == 'query1.finance.yahoo.com' &&
+                request.url.path == '/v1/finance/search') {
+              return http.Response(
+                jsonEncode({
+                  'quotes': [
+                    if (entry.key == 'NASDAQ')
+                      {
+                        'symbol': code,
+                        'exchange': 'NMS',
+                        'quoteType': 'EQUITY',
+                        'longname': 'Apple Inc.',
+                      },
+                  ],
+                }),
+                200,
+              );
+            }
             if (request.url.host == 'query1.finance.yahoo.com') {
               return http.Response(
                 jsonEncode({
@@ -187,7 +218,7 @@ void main() {
                   'Data': [
                     {
                       'Code': code,
-                      'Name': 'Global company',
+                      'Name': entry.key == 'NASDAQ' ? '苹果' : 'Global company',
                       'SecurityTypeName':
                           {
                             'NASDAQ': '美股',

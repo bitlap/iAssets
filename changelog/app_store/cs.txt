@@ -3,7 +3,7 @@ iAssets — Jasný přehled, snadné záznamy
 Sledujte akcie, kryptoměny a další aktiva v jedné aplikaci s přehledným souhrnem hodnoty, rozložení a výnosů.
 
 Hlavní funkce
-• Sledujte akcie na více trzích, zaznamenávejte obchody a dividendy, opravujte pozice podle konečného počtu akcií a celkových pořizovacích nákladů a zobrazujte hodnotu a výnosy
+• Sledujte akcie na více trzích, zaznamenávejte obchody a dividendy, opravujte pozice podle konečného počtu akcií a celkových pořizovacích nákladů a zobrazujte hodnotu a výnosy. Ve zjednodušené čínštině se zachovají původní názvy; ostatní jazyky upřednostní anglické názvy, pokud jsou dostupné
 • Prohlížejte spotová, futures a lead trader aktiva Binance přes API pouze pro čtení
 • Spravujte hotovost, vklady, investice a vlastní kategorie ve více měnách; prohlížejte historii činností, porovnávejte údaje před změnou a po ní a přidávejte poznámky
 • Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce

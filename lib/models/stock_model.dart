@@ -3,11 +3,16 @@ export 'trade_action.dart';
 import 'package:assets/utils/currency_util.dart';
 
 import '../utils/market_util.dart';
+import '../utils/stock_name.dart';
 
 /// 股票数据模型
 class StockModel {
   final String symbol;
-  final String companyName;
+  final String originalCompanyName;
+  final String? englishName;
+  String get companyName => isCustom
+      ? originalCompanyName
+      : localizedStockName(originalCompanyName, englishName);
   final double currentPrice; // 股票自身币种价格
   final double shares;
   final double totalValue; // 股票自身币种总值
@@ -25,7 +30,8 @@ class StockModel {
 
   StockModel({
     required this.symbol,
-    required this.companyName,
+    required String companyName,
+    this.englishName,
     required this.currentPrice,
     required this.shares,
     required this.totalValue,
@@ -38,7 +44,8 @@ class StockModel {
     this._currency,
     required this.secid,
     this.isCustom = false,
-  }) : marketType = isCustom
+  }) : originalCompanyName = companyName,
+       marketType = isCustom
            ? marketType
            : MarketUtil.marketFromProvider(marketType, secid: secid);
 
@@ -46,6 +53,7 @@ class StockModel {
   StockModel copyWith({
     String? symbol,
     String? companyName,
+    String? englishName,
     double? currentPrice,
     double? shares,
     double? totalValue,
@@ -61,7 +69,8 @@ class StockModel {
   }) {
     return StockModel(
       symbol: symbol ?? this.symbol,
-      companyName: companyName ?? this.companyName,
+      companyName: companyName ?? originalCompanyName,
+      englishName: englishName ?? this.englishName,
       currentPrice: currentPrice ?? this.currentPrice,
       shares: shares ?? this.shares,
       totalValue: totalValue ?? this.totalValue,
