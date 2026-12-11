@@ -198,34 +198,44 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('普通筛选蓝底白字，市场筛选保留专属文字颜色', (tester) async {
-    AppColors.applyBrightness(Brightness.dark);
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.data(Brightness.dark),
-        home: Scaffold(
-          body: Column(
-            children: [
-              FilterPill(label: '新增', selected: true, onTap: () {}),
-              FilterPill(
-                label: '纳斯达克',
-                selected: true,
-                color: Colors.red,
-                onTap: () {},
-              ),
-            ],
+  for (final brightness in Brightness.values) {
+    testWidgets('筛选选中蓝底，市场文字保留专属颜色：$brightness', (tester) async {
+      AppColors.applyBrightness(brightness);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: Column(
+              children: [
+                FilterPill(label: '新增', selected: true, onTap: () {}),
+                FilterPill(
+                  label: '纳斯达克',
+                  selected: true,
+                  color: Colors.red,
+                  onTap: () {},
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-    final pills = tester
-        .widgetList<AnimatedContainer>(find.byType(AnimatedContainer))
-        .toList();
-    expect(
-      (pills[0].decoration! as BoxDecoration).color,
-      AppColors.primaryButton,
-    );
-    expect(tester.widget<Text>(find.text('新增')).style!.color, Colors.white);
-    expect(tester.widget<Text>(find.text('纳斯达克')).style!.color, Colors.red);
-  });
+      );
+      final pills = tester
+          .widgetList<AnimatedContainer>(find.byType(AnimatedContainer))
+          .toList();
+      expect(
+        (pills[0].decoration! as BoxDecoration).color,
+        AppColors.primaryButton,
+      );
+      expect(
+        (pills[1].decoration! as BoxDecoration).color,
+        AppColors.primaryButton,
+      );
+      expect(
+        (pills[1].decoration! as BoxDecoration).border,
+        Border.all(color: AppColors.primaryButton, width: .5),
+      );
+      expect(tester.widget<Text>(find.text('新增')).style!.color, Colors.white);
+      expect(tester.widget<Text>(find.text('纳斯达克')).style!.color, Colors.red);
+    });
+  }
 }

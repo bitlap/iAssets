@@ -326,6 +326,8 @@ class FilterPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final generic = color == null && selectionColor == null;
+    // 市场专属文字颜色不影响选中蓝底；显式 selectionColor 仍用于彩色筛选。
+    final solidSelection = selectionColor == null;
     return AppTapSurface(
       scaleOnPress: false,
       onTap: () {
@@ -337,7 +339,7 @@ class FilterPill extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: selected && generic
+          color: selected && solidSelection
               ? AppColors.primaryButton
               : selected
               ? selectionColor?.withValues(alpha: .12) ??
@@ -345,7 +347,7 @@ class FilterPill extends StatelessWidget {
               : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected && generic
+            color: selected && solidSelection
                 ? AppColors.primaryButton
                 : selected && selectionColor != null
                 ? selectionColor!.withValues(alpha: .35)
