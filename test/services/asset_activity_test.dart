@@ -92,10 +92,10 @@ void main() {
   });
 
   test('连续并发分类改名保留每一步变化', () async {
-    final cash = AssetCategory.builtIns.firstWhere((c) => c.id == 'cash');
+    final cash = AssetCategory.custom('Custom cash', AssetType.cash);
     await AssetDataManager.saveCategoryState([cash.renamed('原分类')], [cash.id]);
     await IcloudStorage.saveAssets([
-      CashAccount(id: 'concurrent-category', balance: 50),
+      CashAccount(id: 'concurrent-category', categoryId: cash.id, balance: 50),
     ], restoredActivity: []);
     await Future.wait([
       AssetDataManager.saveCategoryState([cash.renamed('中间分类')], [cash.id]),
@@ -109,23 +109,21 @@ void main() {
     expect(records[1].after!['_categoryName'], '最终分类');
   });
 
-  test('内置分类重命名支持未显式设置 categoryId 的资产', () async {
+  test('内置分类拒绝改名且不产生操作记录', () async {
     final cash = AssetCategory.builtIns.firstWhere((c) => c.id == 'cash');
     await IcloudStorage.saveAssets([
       CashAccount(id: 'built-in', balance: 50),
     ], restoredActivity: []);
-    await AssetDataManager.saveCategoryState([cash.renamed('日常现金')], [cash.id]);
-    final record = (await IcloudStorage.loadAssetActivity()).single;
-    expect(record.before!['_categoryName'], isNull);
-    expect(record.after!['_categoryName'], '日常现金');
-    expect(record.action, 'edit');
+    expect(() => cash.renamed('日常现金'), throwsStateError);
+    expect(await IcloudStorage.loadAssetActivity(), isEmpty);
+    expect((await IcloudStorage.loadAssets()).single.categoryKey, cash.id);
   });
 
   test('分类记录写入失败后保留旧基线，恢复后只补记一次已发生的变化', () async {
-    final cash = AssetCategory.builtIns.firstWhere((c) => c.id == 'cash');
+    final cash = AssetCategory.custom('Custom cash', AssetType.cash);
     await AssetDataManager.saveCategoryState([cash.renamed('原分类')], [cash.id]);
     await IcloudStorage.saveAssets([
-      CashAccount(id: 'retry', balance: 50),
+      CashAccount(id: 'retry', categoryId: cash.id, balance: 50),
     ], restoredActivity: []);
     await SettingsService.setAssetCategories([cash.renamed('新分类').toJson()]);
     final file = File('${storage.path}/asset_state.json');
@@ -133,7 +131,7 @@ void main() {
     final blocker = Directory(file.path)..createSync();
     await expectLater(
       IcloudStorage.saveAssets([
-        CashAccount(id: 'retry', balance: 50),
+        CashAccount(id: 'retry', categoryId: cash.id, balance: 50),
       ], requireSuccess: true),
       throwsA(isA<FileSystemException>()),
     );
@@ -146,13 +144,13 @@ void main() {
   });
 
   test('分类设置保存失败不记日志，也不保留未落盘名称', () async {
-    final cash = AssetCategory.builtIns.firstWhere((c) => c.id == 'cash');
+    final cash = AssetCategory.custom('Custom cash', AssetType.cash);
     await AssetDataManager.saveCategoryState(
       [cash.renamed('已保存分类')],
       [cash.id],
     );
     await IcloudStorage.saveAssets([
-      CashAccount(id: 'settings-failure', balance: 50),
+      CashAccount(id: 'settings-failure', categoryId: cash.id, balance: 50),
     ], restoredActivity: []);
     final file = File('${storage.path}/settings.json');
     file.renameSync('${file.path}.bak');
@@ -172,10 +170,10 @@ void main() {
 
   test('旧状态建立分类基线不补历史，备份恢复保留改名快照', () async {
     await setTestPro();
-    final cash = AssetCategory.builtIns.firstWhere((c) => c.id == 'cash');
+    final cash = AssetCategory.custom('Custom cash', AssetType.cash);
     await SettingsService.setAssetCategories([cash.renamed('升级前分类').toJson()]);
     await IcloudStorage.saveAssets([
-      CashAccount(id: 'legacy-category', balance: 10),
+      CashAccount(id: 'legacy-category', categoryId: cash.id, balance: 10),
     ], restoredActivity: []);
     final file = File('${storage.path}/asset_state.json');
     final old = jsonDecode(file.readAsStringSync()) as List;

@@ -10,6 +10,74 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final brightness in Brightness.values) {
+    testWidgets('默认分类没有改名菜单，模板与自定义分类仍可改名：$brightness', (tester) async {
+      L10n.applyLanguage('en');
+      AppColors.applyBrightness(brightness);
+      addTearDown(() {
+        L10n.applyLanguage('zh');
+        AppColors.applyBrightness(Brightness.light);
+      });
+      final template = AssetCategory.globalTemplates.first;
+      final custom = AssetCategory.custom('My category', AssetType.cash);
+      AssetCategory? renamed;
+      String? newName;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showAssetCategorySheet(
+                  context,
+                  categories: [
+                    for (final c in AssetCategory.builtIns)
+                      AssetCategory.fromJson({
+                        ...c.toJson(),
+                        'customName': '定期存款',
+                      })!,
+                    template,
+                    custom,
+                  ],
+                  onCreate: (_) async => true,
+                  onRename: (category, name) async {
+                    renamed = category;
+                    newName = name;
+                    return true;
+                  },
+                  onDelete: (_) async => true,
+                ),
+                child: const Text('Open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      expect(find.text('Time Deposit'), findsOneWidget);
+      expect(find.text('定期存款'), findsNothing);
+      expect(find.byType(PopupMenuButton<String>), findsNWidgets(2));
+      for (final label in ['Property', 'My category']) {
+        final index = label == 'Property' ? 0 : 1;
+        final menu = find.byType(PopupMenuButton<String>).at(index);
+        await tester.ensureVisible(menu);
+        await tester.tap(menu);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(AssetConfig.categoryRename));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), '$label renamed');
+        await tester.pump();
+        await tester.tap(find.text(AssetConfig.categorySave));
+        await tester.pumpAndSettle();
+        expect(renamed?.id, label == 'Property' ? template.id : custom.id);
+        expect(newName, '$label renamed');
+        expect(find.text('$label renamed'), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final scenario in [
     (Brightness.dark, 320.0, 1.4, 'zh'),
     (Brightness.light, 1024.0, 1.0, 'zh'),

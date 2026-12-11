@@ -23,7 +23,14 @@ class AssetDataManager {
       if (category == null) continue;
       final builtIn = byId[category.id];
       byId[category.id] = builtIn != null && builtIn.isBuiltIn
-          ? builtIn.renamed(category.customName ?? '')
+          ? AssetCategory(
+              id: builtIn.id,
+              calculationType: builtIn.calculationType,
+              labelKey: builtIn.labelKey,
+              // 保留旧版别名元数据，避免仅加载或保存排序就生成改名记录。
+              // 展示与改名权限均不再使用默认分类的别名。
+              customName: category.customName,
+            )
           : category;
     }
     for (final asset in assets) {

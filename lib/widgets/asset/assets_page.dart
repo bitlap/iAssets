@@ -709,6 +709,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   }
 
   Future<bool> _renameCategory(AssetCategory category, String name) async {
+    if (category.isBuiltIn) return false;
     final trimmed = name.trim();
     if (trimmed.isEmpty ||
         _categories.any(

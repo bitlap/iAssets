@@ -129,6 +129,8 @@ class AssetConfig {
   }
 
   static String labelForCategory(AssetCategory category) {
+    // 默认分类始终使用注册表译文，旧版保存的别名只保留作兼容元数据。
+    if (category.isBuiltIn) return L10n.t(category.id);
     final name = category.customName?.trim();
     return name != null && name.isNotEmpty ? name : L10n.t(category.labelKey);
   }
