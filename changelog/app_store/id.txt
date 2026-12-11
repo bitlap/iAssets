@@ -8,7 +8,7 @@ Fitur Utama
 • Kelola uang tunai, deposito, investasi, dan kategori khusus dalam berbagai mata uang; tinjau aktivitas aset, bandingkan data sebelum dan sesudah, dan tambahkan catatan
 • Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci
 
-Analisis menampilkan kepemilikan saat ini, alokasi pasar, statistik dividen tahunan setelah pajak, kalender dan riwayat dividen, serta filter periode untuk jadwal mendatang. Jadwal dan estimasi dari sumber publik ditampilkan terpisah dari penerimaan aktual yang dapat dicatat secara manual setelah diperiksa. Harga, kurs, dan pengumuman bisa terlambat atau tidak tersedia; data waktu nyata dan cakupan lengkap tidak dijamin. Pengumuman tidak otomatis menambah aset.
+Analisis menampilkan kepemilikan saat ini, alokasi pasar, statistik dividen tahunan setelah pajak, kalender dan riwayat dividen, serta filter periode untuk jadwal mendatang. Jadwal dan estimasi dari sumber publik ditampilkan terpisah dari penerimaan aktual yang dapat dicatat secara manual setelah diperiksa. Harga, kurs, dan pengumuman bisa terlambat atau tidak tersedia; data waktu nyata dan cakupan lengkap tidak dijamin. Pengumuman tidak otomatis menambah aset. Laba/rugi saham hanya mencakup saham dan catatan yang disimpan dalam aplikasi, bukan seluruh imbal hasil historis akun. Catat uang tunai yang disimpan setelah penjualan secara terpisah sebagai aset.
 
 Privasi dan Pengalaman
 • Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan

@@ -8,7 +8,7 @@ Funciones principales
 • Organiza efectivo, depósitos, inversiones y categorías personalizadas en varias divisas; consulta la actividad de los activos, compara el antes y el después y añade notas
 • Consulta tus activos con widgets para la pantalla de inicio y la pantalla de bloqueo
 
-En Análisis, consulta posiciones actuales, distribución por mercado, estadísticas anuales de dividendos netos, calendario e historial de dividendos, y filtra los próximos eventos por periodo. Los calendarios públicos y las estimaciones se muestran aparte de los cobros reales, que puedes registrar manualmente tras comprobar los datos. Las cotizaciones, los tipos de cambio y los anuncios pueden retrasarse o faltar; no se garantiza información en tiempo real ni cobertura completa. Los anuncios no aumentan los activos automáticamente.
+En Análisis, consulta posiciones actuales, distribución por mercado, estadísticas anuales de dividendos netos, calendario e historial de dividendos, y filtra los próximos eventos por periodo. Los calendarios públicos y las estimaciones se muestran aparte de los cobros reales, que puedes registrar manualmente tras comprobar los datos. Las cotizaciones, los tipos de cambio y los anuncios pueden retrasarse o faltar; no se garantiza información en tiempo real ni cobertura completa. Los anuncios no aumentan los activos automáticamente. El resultado bursátil solo refleja acciones y registros conservados en la app, no toda la rentabilidad histórica de la cuenta. Registra por separado como activo el efectivo que conserves tras una venta.
 
 Privacidad y experiencia
 • Protege la app con Face ID / Touch ID y oculta los importes con un toque

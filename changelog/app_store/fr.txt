@@ -8,7 +8,7 @@ Fonctionnalités principales
 • Organisez espèces, dépôts, placements et catégories personnalisées dans plusieurs devises ; consultez l’historique des actifs, comparez les valeurs avant et après et ajoutez des notes
 • Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé
 
-Analyse présente les positions actuelles, la répartition par marché, les statistiques annuelles de dividendes nets, le calendrier et l’historique des dividendes, avec un filtre de période pour les échéances à venir. Les calendriers publics et les estimations sont séparés des versements reçus, à vérifier puis à enregistrer manuellement. Cours, taux de change et annonces peuvent être retardés ou manquer ; leur actualité et leur exhaustivité ne sont pas garanties. Les annonces n’augmentent pas automatiquement les actifs.
+Analyse présente les positions actuelles, la répartition par marché, les statistiques annuelles de dividendes nets, le calendrier et l’historique des dividendes, avec un filtre de période pour les échéances à venir. Les calendriers publics et les estimations sont séparés des versements reçus, à vérifier puis à enregistrer manuellement. Cours, taux de change et annonces peuvent être retardés ou manquer ; leur actualité et leur exhaustivité ne sont pas garanties. Les annonces n’augmentent pas automatiquement les actifs. Le résultat des actions ne porte que sur les titres et les données conservés dans l’app, pas sur toute la performance historique du compte. Enregistrez séparément comme actif les liquidités conservées après une vente.
 
 Confidentialité et utilisation
 • Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste

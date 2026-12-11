@@ -8,7 +8,7 @@ Tính năng chính
 • Quản lý tiền mặt, tiền gửi, đầu tư và danh mục tùy chỉnh bằng nhiều loại tiền; xem lịch sử thao tác tài sản, so sánh trước và sau thay đổi và thêm ghi chú
 • Xem nhanh tổng quan tài sản bằng tiện ích trên Màn hình chính và Màn hình khóa
 
-Phân tích hiển thị vị thế hiện tại, phân bổ thị trường, thống kê cổ tức hằng năm sau thuế, lịch và lịch sử cổ tức, cùng bộ lọc thời gian cho các sự kiện sắp tới. Lịch và ước tính từ nguồn công khai tách biệt với khoản thực nhận, có thể ghi thủ công sau khi kiểm tra. Giá, tỷ giá và thông báo có thể chậm hoặc thiếu; không bảo đảm thời gian thực hay phạm vi đầy đủ. Thông báo không tự động làm tăng tài sản.
+Phân tích hiển thị vị thế hiện tại, phân bổ thị trường, thống kê cổ tức hằng năm sau thuế, lịch và lịch sử cổ tức, cùng bộ lọc thời gian cho các sự kiện sắp tới. Lịch và ước tính từ nguồn công khai tách biệt với khoản thực nhận, có thể ghi thủ công sau khi kiểm tra. Giá, tỷ giá và thông báo có thể chậm hoặc thiếu; không bảo đảm thời gian thực hay phạm vi đầy đủ. Thông báo không tự động làm tăng tài sản. Lãi/lỗ cổ phiếu chỉ phản ánh cổ phiếu và bản ghi còn lưu trong ứng dụng, không phải toàn bộ lợi nhuận lịch sử của tài khoản. Ghi riêng tiền mặt còn giữ sau khi bán thành tài sản.
 
 Quyền riêng tư và trải nghiệm
 • Khóa ứng dụng bằng Face ID / Touch ID và ẩn số tiền bằng một lần chạm

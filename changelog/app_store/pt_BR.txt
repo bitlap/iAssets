@@ -8,7 +8,7 @@ Principais recursos
 • Organize dinheiro, depósitos, investimentos e categorias personalizadas em várias moedas; consulte o histórico dos ativos, compare os dados antes e depois e adicione notas
 • Confira seus ativos com widgets na Tela de Início e na Tela Bloqueada
 
-Em Análise, veja posições atuais, distribuição por mercado, estatísticas anuais de dividendos líquidos, calendário e histórico de dividendos, com filtros de período para os próximos eventos. As datas públicas e estimativas aparecem separadas dos recebimentos reais, que podem ser registrados manualmente após a conferência. Cotações, taxas de câmbio e anúncios podem atrasar ou estar ausentes; não há garantia de dados em tempo real nem de cobertura completa. Anúncios não aumentam os ativos automaticamente.
+Em Análise, veja posições atuais, distribuição por mercado, estatísticas anuais de dividendos líquidos, calendário e histórico de dividendos, com filtros de período para os próximos eventos. As datas públicas e estimativas aparecem separadas dos recebimentos reais, que podem ser registrados manualmente após a conferência. Cotações, taxas de câmbio e anúncios podem atrasar ou estar ausentes; não há garantia de dados em tempo real nem de cobertura completa. Anúncios não aumentam os ativos automaticamente. O resultado das ações reflete apenas ações e registros mantidos no app, não todo o retorno histórico da conta. Registre separadamente como ativo o dinheiro mantido após uma venda.
 
 Privacidade e experiência
 • Proteja o app com Face ID / Touch ID e oculte os valores com um toque

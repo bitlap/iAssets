@@ -8,7 +8,7 @@ Huvudfunktioner
 • Hantera kontanter, insättningar, investeringar och egna kategorier i flera valutor; granska tillgångarnas aktivitetshistorik, jämför före och efter ändringar och lägg till anteckningar
 • Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen
 
-Analys visar aktuella innehav, marknadsfördelning, årlig utdelningsstatistik efter skatt, utdelningskalender och historik samt tidsfilter för kommande händelser. Offentliga datum och uppskattningar visas separat från faktiska inbetalningar, som du kan registrera manuellt efter kontroll. Kurser, valutakurser och meddelanden kan vara försenade eller saknas; realtidsdata och fullständig täckning garanteras inte. Meddelanden ökar inte tillgångarna automatiskt.
+Analys visar aktuella innehav, marknadsfördelning, årlig utdelningsstatistik efter skatt, utdelningskalender och historik samt tidsfilter för kommande händelser. Offentliga datum och uppskattningar visas separat från faktiska inbetalningar, som du kan registrera manuellt efter kontroll. Kurser, valutakurser och meddelanden kan vara försenade eller saknas; realtidsdata och fullständig täckning garanteras inte. Meddelanden ökar inte tillgångarna automatiskt. Aktieresultatet omfattar bara aktier och poster som finns kvar i appen, inte kontots fullständiga historiska avkastning. Registrera kontanter som behålls efter försäljning separat som en tillgång.
 
 Integritet och användning
 • Lås appen med Face ID / Touch ID och dölj belopp med ett tryck

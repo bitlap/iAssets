@@ -8,7 +8,7 @@ Hovedfunksjoner
 • Administrer kontanter, innskudd, investeringer og egne kategorier i flere valutaer; se aktivitetshistorikk, sammenlign før og etter endringer og legg til notater
 • Se oversikten over eiendeler med widgeter på Hjem-skjermen og låseskjermen
 
-Analyse viser nåværende beholdninger, markedsfordeling, årlig utbyttestatistikk etter skatt, utbyttekalender og historikk, med periodefiltre for kommende hendelser. Offentlige datoer og anslag vises atskilt fra faktiske innbetalinger, som kan registreres manuelt etter kontroll. Kurser, valutakurser og kunngjøringer kan være forsinket eller mangle; sanntidsdata og full dekning garanteres ikke. Kunngjøringer øker ikke eiendelene automatisk.
+Analyse viser nåværende beholdninger, markedsfordeling, årlig utbyttestatistikk etter skatt, utbyttekalender og historikk, med periodefiltre for kommende hendelser. Offentlige datoer og anslag vises atskilt fra faktiske innbetalinger, som kan registreres manuelt etter kontroll. Kurser, valutakurser og kunngjøringer kan være forsinket eller mangle; sanntidsdata og full dekning garanteres ikke. Kunngjøringer øker ikke eiendelene automatisk. Aksjeresultatet omfatter bare aksjer og poster som er lagret i appen, ikke kontoens samlede historiske avkastning. Registrer kontanter som beholdes etter salg separat som en eiendel.
 
 Personvern og bruk
 • Lås appen med Face ID / Touch ID og skjul beløp med ett trykk

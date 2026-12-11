@@ -8,7 +8,7 @@ Belangrijkste functies
 • Beheer contant geld, deposito’s, beleggingen en eigen categorieën in meerdere valuta’s; bekijk de activageschiedenis, vergelijk gegevens vóór en na wijzigingen en voeg notities toe
 • Bekijk je vermogen met widgets op het beginscherm en toegangsscherm
 
-Analyse toont huidige posities, marktverdeling, jaarlijkse dividendstatistieken na belasting, een dividendkalender en dividendgeschiedenis, met periodefilters voor komende gebeurtenissen. Openbare datums en schattingen staan los van daadwerkelijke ontvangsten, die u na controle handmatig kunt vastleggen. Koersen, wisselkoersen en aankondigingen kunnen vertraagd zijn of ontbreken; realtimegegevens en volledige dekking worden niet gegarandeerd. Aankondigingen verhogen het vermogen niet automatisch.
+Analyse toont huidige posities, marktverdeling, jaarlijkse dividendstatistieken na belasting, een dividendkalender en dividendgeschiedenis, met periodefilters voor komende gebeurtenissen. Openbare datums en schattingen staan los van daadwerkelijke ontvangsten, die u na controle handmatig kunt vastleggen. Koersen, wisselkoersen en aankondigingen kunnen vertraagd zijn of ontbreken; realtimegegevens en volledige dekking worden niet gegarandeerd. Aankondigingen verhogen het vermogen niet automatisch. Het aandelenresultaat omvat alleen aandelen en gegevens die in de app bewaard zijn, niet het volledige historische rekeningrendement. Registreer contanten die u na verkoop behoudt afzonderlijk als bezitting.
 
 Privacy en gebruik
 • Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik

@@ -8,7 +8,7 @@ Temel Özellikler
 • Nakit, mevduat, yatırım ve özel kategorileri farklı para birimlerinde yönetin; varlık işlem geçmişini inceleyin, değişiklik öncesi ve sonrasını karşılaştırıp not ekleyin
 • Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin
 
-Analiz bölümünde mevcut pozisyonları, piyasa dağılımını, yıllık vergi sonrası temettü istatistiklerini, temettü takvimini ve geçmişini görün; yaklaşan takvimi döneme göre filtreleyin. Kamuya açık tarihler ve tahminler, kontrol sonrası elle kaydedilebilen gerçek tahsilatlardan ayrı gösterilir. Fiyatlar, döviz kurları ve duyurular gecikebilir veya eksik olabilir; gerçek zamanlı ya da tam kapsam garanti edilmez. Duyurular varlıkları otomatik olarak artırmaz.
+Analiz bölümünde mevcut pozisyonları, piyasa dağılımını, yıllık vergi sonrası temettü istatistiklerini, temettü takvimini ve geçmişini görün; yaklaşan takvimi döneme göre filtreleyin. Kamuya açık tarihler ve tahminler, kontrol sonrası elle kaydedilebilen gerçek tahsilatlardan ayrı gösterilir. Fiyatlar, döviz kurları ve duyurular gecikebilir veya eksik olabilir; gerçek zamanlı ya da tam kapsam garanti edilmez. Duyurular varlıkları otomatik olarak artırmaz. Hisse kâr/zararı yalnızca uygulamada tutulan hisseleri ve kayıtları kapsar, hesabın tüm geçmiş getirisini değil. Satıştan sonra tutulan nakdi ayrı bir varlık olarak kaydedin.
 
 Gizlilik ve Kullanım
 • Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin

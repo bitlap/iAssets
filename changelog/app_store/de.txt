@@ -8,7 +8,7 @@ Hauptfunktionen
 • Verwalten Sie Bargeld, Einlagen, Anlagen und eigene Kategorien in mehreren Währungen; prüfen Sie den Aktivitätsverlauf mit Vorher-Nachher-Vergleich und Notizen
 • Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm
 
-Die Analyse zeigt aktuelle Bestände und Marktverteilung, jährliche Dividenden nach Steuern sowie Dividendenkalender und -verlauf. Kommende Termine lassen sich nach Zeitraum filtern. Öffentliche Zahlungstermine und Schätzungen werden getrennt von tatsächlichen Eingängen angezeigt, die Sie nach Prüfung manuell erfassen. Kurse, Wechselkurse und Ankündigungen können verzögert oder unvollständig sein; Echtzeitdaten und vollständige Abdeckung werden nicht garantiert. Ankündigungen erhöhen das Vermögen nicht automatisch.
+Die Analyse zeigt aktuelle Bestände und Marktverteilung, jährliche Dividenden nach Steuern sowie Dividendenkalender und -verlauf. Kommende Termine lassen sich nach Zeitraum filtern. Öffentliche Zahlungstermine und Schätzungen werden getrennt von tatsächlichen Eingängen angezeigt, die Sie nach Prüfung manuell erfassen. Kurse, Wechselkurse und Ankündigungen können verzögert oder unvollständig sein; Echtzeitdaten und vollständige Abdeckung werden nicht garantiert. Ankündigungen erhöhen das Vermögen nicht automatisch. Aktiengewinne und -verluste beziehen sich nur auf die in der App gespeicherten Aktien und Einträge, nicht auf die gesamte historische Kontorendite. Erfassen Sie nach einem Verkauf behaltenes Bargeld separat als Vermögenswert.
 
 Datenschutz und Bedienung
 • Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus

@@ -8,7 +8,7 @@ Funzioni principali
 • Organizza contanti, depositi, investimenti e categorie personalizzate in più valute; consulta lo storico delle attività, confronta i dati prima e dopo e aggiungi note
 • Consulta il patrimonio con i widget della schermata Home e della schermata di blocco
 
-Analisi mostra le posizioni attuali, la distribuzione per mercato, le statistiche annuali dei dividendi netti, il calendario e lo storico dei dividendi, con filtri temporali per i prossimi eventi. Le scadenze pubbliche e le stime sono separate dagli incassi effettivi, da registrare manualmente dopo la verifica. Quotazioni, tassi di cambio e annunci possono essere in ritardo o mancanti; non sono garantite informazioni in tempo reale o una copertura completa. Gli annunci non aumentano automaticamente il patrimonio.
+Analisi mostra le posizioni attuali, la distribuzione per mercato, le statistiche annuali dei dividendi netti, il calendario e lo storico dei dividendi, con filtri temporali per i prossimi eventi. Le scadenze pubbliche e le stime sono separate dagli incassi effettivi, da registrare manualmente dopo la verifica. Quotazioni, tassi di cambio e annunci possono essere in ritardo o mancanti; non sono garantite informazioni in tempo reale o una copertura completa. Gli annunci non aumentano automaticamente il patrimonio. Il risultato azionario riflette solo i titoli e i dati conservati nell’app, non l’intero rendimento storico del conto. Registra separatamente come attività il contante conservato dopo una vendita.
 
 Privacy ed esperienza
 • Proteggi l’app con Face ID / Touch ID e nascondi gli importi con un tocco

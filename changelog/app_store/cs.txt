@@ -8,7 +8,7 @@ Hlavní funkce
 • Spravujte hotovost, vklady, investice a vlastní kategorie ve více měnách; prohlížejte historii činností, porovnávejte údaje před změnou a po ní a přidávejte poznámky
 • Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce
 
-Analýza zobrazuje aktuální pozice, rozdělení podle trhů, roční statistiky dividend po zdanění, dividendový kalendář a historii i časové filtry pro nadcházející události. Veřejné termíny a odhady jsou oddělené od skutečných příjmů, které lze po ověření ručně zaznamenat. Kurzy, směnné kurzy a oznámení mohou být opožděné nebo chybět; údaje v reálném čase ani úplné pokrytí nejsou zaručeny. Oznámení automaticky nezvyšují aktiva.
+Analýza zobrazuje aktuální pozice, rozdělení podle trhů, roční statistiky dividend po zdanění, dividendový kalendář a historii i časové filtry pro nadcházející události. Veřejné termíny a odhady jsou oddělené od skutečných příjmů, které lze po ověření ručně zaznamenat. Kurzy, směnné kurzy a oznámení mohou být opožděné nebo chybět; údaje v reálném čase ani úplné pokrytí nejsou zaručeny. Oznámení automaticky nezvyšují aktiva. Výsledek akcií zahrnuje jen akcie a záznamy zachované v aplikaci, nikoli úplný historický výnos účtu. Hotovost ponechanou po prodeji evidujte samostatně jako aktivum.
 
 Soukromí a používání
 • Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím
