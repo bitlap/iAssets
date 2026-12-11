@@ -60,7 +60,7 @@ class FloatingBottomBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(100),
         child: BackdropFilter(
           enabled: !highContrast,
-          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+          filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: (dark ? const Color(0xFF232326) : Colors.white).withValues(
