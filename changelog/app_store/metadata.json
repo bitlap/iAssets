@@ -1,6 +1,6 @@
 {
   "status": "local_ready",
-  "scope": "33种 App 语言的本地产品文案；32个商店 locale 明确映射，fil/fa 保留本地译文并按平台回退。尚未上传。",
+  "scope": "33种 App 语言的产品文案来源；32个商店locale明确映射，fil/fa保留本地译文。后台同步状态以docs/release-checks/3.0.0-55-aso.md的逐次回读记录为准。",
   "keywords_source": "keywords.json",
   "description_source": "<app_language>.txt",
   "localizations": {
