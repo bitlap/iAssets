@@ -244,10 +244,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       title: title,
       icon: icon,
       iconColor: iconColor,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [const AppDivider(), const SizedBox(height: 12), ...children],
-      ),
+      content: Column(mainAxisSize: MainAxisSize.min, children: children),
     );
   }
 }
