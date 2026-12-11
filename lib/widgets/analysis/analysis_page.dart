@@ -518,12 +518,9 @@ class AnalysisPageState extends State<AnalysisPage>
             _announcementCard(stock, row),
         ]),
       if (selectedRecords.isEmpty && selectedEvents.isEmpty)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
-          child: EmptyStateWidget(
-            icon: Icons.event_available_outlined,
-            title: L10n.t('analysisNoEvents'),
-          ),
+        EmptyStateWidget(
+          icon: Icons.event_available_outlined,
+          title: L10n.t('analysisNoEvents'),
         ),
       if (upcoming.isNotEmpty) ...[
         _gap(),
