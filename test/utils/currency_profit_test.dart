@@ -80,6 +80,29 @@ void main() {
       );
     }
   });
+  test(
+    'exact decimal display localizes separators without losing precision',
+    () {
+      L10n.applyLanguage('fr');
+      expect(
+        CurrencyUtil.localizeNumericText('1856.41924497'),
+        '1856,41924497',
+      );
+      expect(
+        CurrencyUtil.moneyFromNumericText('-0.00000001', 'USD'),
+        r'-$0,00000001',
+      );
+      expect(
+        CurrencyUtil.localizeNumericText('9999999999999999.12345678'),
+        '9999999999999999,12345678',
+      );
+      L10n.applyLanguage('ar');
+      // intl 的通用 ar 区域默认使用拉丁数字，与现有金额格式保持一致。
+      expect(CurrencyUtil.localizeNumericText('12.34'), '12.34');
+      expect(CurrencyUtil.formatInput(12.34), '12.3400');
+      expect(CurrencyUtil.localizeNumericText('--'), '--');
+    },
+  );
   test('currency symbols and unknown currency labels', () {
     expect(
       [

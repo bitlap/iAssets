@@ -73,8 +73,12 @@ class AssetConfig {
 
   // 定期存款
   static String get daysRemaining => L10n.t('daysRemaining');
+  static String remainingDays(int days) =>
+      L10n.counted('daysRemaining', days, parameter: 'days');
   static String get expired => L10n.t('expired');
   static String get durationMonths => L10n.t('durationMonths');
+  static String monthDuration(int months) =>
+      L10n.counted('durationMonths', months, parameter: 'm');
   static String get depositAutoRenew => L10n.t('depositAutoRenew');
   static String get depositAutoRenewHint => L10n.t('depositAutoRenewHint');
   static String get depositMaturityDate => L10n.t('depositMaturityDate');

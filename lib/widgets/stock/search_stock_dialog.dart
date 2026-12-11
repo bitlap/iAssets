@@ -691,7 +691,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${isPositive ? '+' : '-'}${changePercent.abs().toStringAsFixed(2)}%',
+                          '${isPositive ? '+' : '-'}${CurrencyUtil.formatDecimal(changePercent.abs())}%',
                           style: TextStyles.smallBold.copyWith(
                             color: priceColor,
                           ),

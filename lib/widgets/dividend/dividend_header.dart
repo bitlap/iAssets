@@ -55,7 +55,8 @@ class DividendHeader extends StatelessWidget {
               Expanded(
                 child: StatMetricCard(
                   label: StockConfig.dividendCostYield,
-                  value: '${overview.costDividendYield.toStringAsFixed(2)}%',
+                  value:
+                      '${CurrencyUtil.formatDecimal(overview.costDividendYield)}%',
                   valueColor: AppColors.success,
                 ),
               ),
@@ -63,7 +64,8 @@ class DividendHeader extends StatelessWidget {
               Expanded(
                 child: StatMetricCard(
                   label: StockConfig.dividendMarketYield,
-                  value: '${overview.marketDividendYield.toStringAsFixed(2)}%',
+                  value:
+                      '${CurrencyUtil.formatDecimal(overview.marketDividendYield)}%',
                   valueColor: AppColors.danger,
                 ),
               ),

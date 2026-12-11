@@ -1065,7 +1065,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         asset.endDate,
       ).difference(DateUtils.dateOnly(DateTime.now())).inDays;
       final term = daysLeft > 0
-          ? AssetConfig.daysRemaining.replaceAll('{days}', '$daysLeft')
+          ? AssetConfig.remainingDays(daysLeft)
           : AssetConfig.expired;
       detail =
           '$term\n${AssetConfig.fieldAnnualRate.replaceAll(' (%)', '')} ${CurrencyUtil.formatCompact(asset.annualRate)}%\n${AssetConfig.depositMaturityDate.replaceAll('{date}', DateFormat.yMd(L10n.intlLocale).format(asset.endDate))}${asset.autoRenew ? ' · ${AssetConfig.depositAutoRenew}' : ''}';

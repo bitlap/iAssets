@@ -20,6 +20,7 @@
 | [交易表单与资产操作记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产操作快照及深浅主题。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
+| [全语言国际化复查](implementation-checks/2026-12-11-i18n-audit.md) | 33语言术语、数量词形、键/参数、原生权限及区域格式；区分自动检查与真人验收。 |
 | [仓库视觉、国际化与截图审查](implementation-checks/repository-visual-localization-review.md) | 主要组件 8 点、卡片 4 点，33 语言检查与三设备截图来源。 |
 | [数字币与资产逐行复查](implementation-checks/crypto-asset-row-spacing.md) | 信息行行高、操作记录筛选和卡片间距。 |
 | [首页留白复查](implementation-checks/portfolio-spacing-audit.md) | 首页汇总、列表与底部避让检查；后续间距规则见仓库审查。 |

@@ -119,8 +119,9 @@ class CryptoPageState extends State<CryptoPage>
     return total;
   }
 
-  String _decimal(Decimal? value) =>
-      value == null ? '--' : value.truncate(scale: 8).toString();
+  String _decimal(Decimal? value) => value == null
+      ? '--'
+      : CurrencyUtil.localizeNumericText(value.truncate(scale: 8).toString());
 
   String _money(Decimal? usd) {
     if (usd == null) return L10n.t('cryptoUnknown');

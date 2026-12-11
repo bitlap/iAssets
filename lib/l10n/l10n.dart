@@ -163,6 +163,26 @@ class L10n {
       stringsZh[key] ??
       key;
 
+  /// 基数变化使用当前语言的 CLDR 规则，不以 count == 1 代替所有语言。
+  static String counted(String key, int count, {String? parameter}) {
+    final result = Intl.plural(
+      count,
+      zero: currentLang == 'ar' ? t('${key}Few') : null,
+      one: t('${key}One'),
+      two: t('${key}Two'),
+      few: t('${key}Few'),
+      many: t(key),
+      other: t(key),
+      locale: intlLocale,
+    );
+    return parameter == null
+        ? result
+        : result.replaceAll(
+            '{$parameter}',
+            NumberFormat('0', intlLocale).format(count),
+          );
+  }
+
   static String resolveSystemLang(Locale locale) {
     final code = switch (locale.languageCode) {
       'tl' => 'fil',

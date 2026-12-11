@@ -1,4 +1,5 @@
 import '../../l10n/l10n.dart';
+import '../common/app_ui.dart';
 import '../../models/crypto/crypto_models.dart';
 
 String cryptoExchangeName(CryptoExchange exchange) => switch (exchange) {
@@ -72,7 +73,6 @@ String scopeKey(
 String updateText(DateTime? time) {
   if (time == null) return L10n.t('cryptoNoTime');
   final local = time.toLocal();
-  final text =
-      '${local.month}/${local.day} ${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
+  final text = formatRefreshTime(local);
   return L10n.t('cryptoUpdated').replaceAll('{time}', text);
 }

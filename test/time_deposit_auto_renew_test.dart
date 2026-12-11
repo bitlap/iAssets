@@ -293,8 +293,7 @@ void main() {
               (widget) =>
                   widget is Text &&
                   widget.key == null &&
-                  widget.data ==
-                      L10n.t('durationMonths').replaceAll('{m}', '3'),
+                  widget.data == AssetConfig.monthDuration(3),
             ),
           );
           expect((rate.center.dy - duration.center.dy).abs(), lessThan(8));

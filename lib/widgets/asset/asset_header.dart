@@ -221,7 +221,7 @@ class AssetHeader extends StatelessWidget {
   String _formatRatio(double value) {
     if (!totalAssets.isFinite || !value.isFinite) return '—';
     if (totalAssets <= 0) return '0.0%';
-    return '${(value / totalAssets * 100).toStringAsFixed(1)}%';
+    return '${CurrencyUtil.formatDecimal(value / totalAssets * 100, digits: 1)}%';
   }
 }
 

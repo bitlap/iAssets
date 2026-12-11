@@ -52,7 +52,24 @@ class CurrencyUtil {
   static String moneyFromNumericText(String number, String currency) {
     final signed = number.startsWith('-') || number.startsWith('+');
     final sign = signed ? number[0] : '';
-    return '$sign${getSymbol(currency)}${signed ? number.substring(1) : number}';
+    final magnitude = signed ? number.substring(1) : number;
+    return '$sign${getSymbol(currency)}${localizeNumericText(magnitude)}';
+  }
+
+  /// 精确数字文本仅替换显示分隔符和数字字形，避免 Decimal 转 double 丢失精度。
+  static String localizeNumericText(String number) {
+    if (!RegExp(r'^[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$').hasMatch(number)) {
+      return number;
+    }
+    final symbols = NumberFormat.decimalPattern(L10n.intlLocale).symbols;
+    final zero = symbols.ZERO_DIGIT.runes.single;
+    return number.split('').map((character) {
+      if (character == '.') return symbols.DECIMAL_SEP;
+      final code = character.codeUnitAt(0);
+      return code >= 48 && code <= 57
+          ? String.fromCharCode(zero + code - 48)
+          : character;
+    }).join();
   }
 
   /// 格式化价格显示（统一4位小数）
