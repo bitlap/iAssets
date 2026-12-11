@@ -28,7 +28,6 @@ import 'edit_delete_dialogs.dart';
 import 'search_stock_dialog.dart';
 import 'add_stock_sheet.dart';
 import 'stock_header_card.dart';
-import '../dividend/global_dividend_page.dart';
 import '../common/backup_dialog.dart';
 import '../settings_page.dart';
 import 'trade_entry_sheet.dart';
@@ -410,7 +409,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       );
   double get totalAfterTaxDividends => _assetSummary.totalAfterTaxDividends;
   String get headerSubtitle => _buildSubtitle();
-  void showDividendOverview() => _showDividendOverview();
+  Future<void> refreshData() => _refreshAll();
   void showBackupDialog() => _showBackupDialog();
   void showSettingsPage() => _showSettingsPage();
   double get totalSellAmount => _assetSummary.totalSellAmount;
@@ -888,23 +887,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     } else {
       await _syncStockData();
     }
-  }
-
-  /// 打开全局股息页面
-  void _showDividendOverview() {
-    _collapseExpandedStock();
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => GlobalDividendPage(
-          stocks: stocks,
-          operationRecords: _operationRecords,
-          dividendRecords: _dividendRecords,
-          selectedCurrency: selectedCurrency,
-          onRefresh: _refreshAll,
-        ),
-      ),
-    );
   }
 
   /// 打开数据备份弹窗

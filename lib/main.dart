@@ -418,8 +418,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                       cryptoSubtitle: _cryptoSubtitle,
                       assetTitle: StockConfig.tabAsset,
                       assetSubtitle: _assetSubtitle,
-                      onDividendOverview: () =>
-                          _stockKey.currentState?.showDividendOverview(),
                       onBackup: () =>
                           _stockKey.currentState?.showBackupDialog(),
                       onSettings: () =>
@@ -458,6 +456,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             AnalysisPage(
                               key: _analysisKey,
                               service: widget.dividendService,
+                              onRefreshRecords: () =>
+                                  _stockKey.currentState?.refreshData() ??
+                                  Future<void>.value(),
                               onDataUpdated: (time) {
                                 if (mounted) {
                                   setState(() => _analysisUpdatedAt = time);

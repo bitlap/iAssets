@@ -356,7 +356,6 @@ void main() {
                       cryptoSubtitle: '',
                       assetTitle: '资产',
                       assetSubtitle: '',
-                      onDividendOverview: () {},
                       onBackup: () {},
                       onSettings: () {},
                       onPrivacy: () {},

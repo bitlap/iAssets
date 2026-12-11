@@ -15,6 +15,8 @@ import '../../utils/currency_util.dart';
 import '../../utils/dividend_analysis.dart';
 import '../../utils/market_util.dart';
 import '../common/action_sheet.dart';
+import '../common/app_option_tile.dart';
+import '../dividend/global_dividend_page.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
@@ -40,6 +42,7 @@ class AnalysisPage extends StatefulWidget {
   final void Function(StockModel, DividendRecord?) onRegister;
   final DividendAnnouncementService? service;
   final ValueChanged<DateTime>? onDataUpdated;
+  final Future<void> Function()? onRefreshRecords;
   const AnalysisPage({
     super.key,
     required this.stocks,
@@ -51,6 +54,7 @@ class AnalysisPage extends StatefulWidget {
     required this.onRegister,
     this.service,
     this.onDataUpdated,
+    this.onRefreshRecords,
   });
   @override
   State<AnalysisPage> createState() => AnalysisPageState();
@@ -199,83 +203,98 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return RefreshIndicator(
-      onRefresh: () => refresh(force: true),
-      color: AppColors.accent,
-      backgroundColor: AppColors.surface,
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            sliver: SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: [
-                              for (final entry in [
-                                'analysisCalendar',
-                                'analysisAnnual',
-                                'analysisHoldings',
-                              ].indexed) ...[
-                                if (entry.$1 > 0) const SizedBox(width: 8),
-                                FilterPill(
-                                  label: L10n.t(entry.$2),
-                                  selected: _tab == entry.$1,
-                                  onTap: () => setState(() => _tab = entry.$1),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      CurrencySelectorButton(
-                        currency: widget.currency,
-                        onTap: (ctx) => CurrencySelector.show(
-                          context: ctx,
-                          selectedCurrency: widget.currency,
-                          onCurrencyChanged: widget.onCurrencyChanged,
-                        ),
-                      ),
-                    ],
+    final tabs = Row(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final entry in [
+                  'analysisHoldings',
+                  'analysisAnnual',
+                  'analysisCalendar',
+                  'dividendOverviewTitle',
+                ].indexed) ...[
+                  if (entry.$1 > 0) const SizedBox(width: 8),
+                  FilterPill(
+                    label: L10n.t(entry.$2),
+                    selected: _tab == entry.$1,
+                    onTap: () => setState(() => _tab = entry.$1),
                   ),
-                  _gap(),
                 ],
-              ),
+              ],
             ),
           ),
-          if (widget.stocks.isEmpty)
-            SliverEmptyState(
-              bottomInset: FloatingBottomBar.contentInset(context),
-              child: EmptyStateWidget(
-                icon: Icons.insights_outlined,
-                title: L10n.t('homeEmptyTitle'),
-                subtitle: L10n.t('analysisNoStocksHint'),
+        ),
+        const SizedBox(width: 8),
+        CurrencySelectorButton(
+          currency: widget.currency,
+          onTap: (ctx) => CurrencySelector.show(
+            context: ctx,
+            selectedCurrency: widget.currency,
+            onCurrencyChanged: widget.onCurrencyChanged,
+          ),
+        ),
+      ],
+    );
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, AppLayout.sectionGap),
+          child: tabs,
+        ),
+        Expanded(
+          child: IndexedStack(
+            index: _tab == 3 ? 1 : 0,
+            children: [
+              RefreshIndicator(
+                onRefresh: () => refresh(force: true),
+                color: AppColors.accent,
+                backgroundColor: AppColors.surface,
+                child: CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    if (widget.stocks.isEmpty)
+                      SliverEmptyState(
+                        bottomInset: FloatingBottomBar.contentInset(context),
+                        child: EmptyStateWidget(
+                          icon: Icons.insights_outlined,
+                          title: L10n.t('homeEmptyTitle'),
+                          subtitle: L10n.t('analysisNoStocksHint'),
+                        ),
+                      )
+                    else
+                      SliverPadding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        sliver: SliverList.list(
+                          children: [
+                            ...(_tab == 2
+                                ? _calendar()
+                                : _tab == 1
+                                ? _annual()
+                                : _holdings()),
+                            SizedBox(
+                              height: FloatingBottomBar.contentInset(context),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            )
-          else
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              sliver: SliverList.list(
-                children: [
-                  ...(_tab == 0
-                      ? _calendar()
-                      : _tab == 1
-                      ? _annual()
-                      : _holdings()),
-                  SizedBox(height: FloatingBottomBar.contentInset(context)),
-                ],
+              GlobalDividendPage(
+                embedded: true,
+                stocks: widget.stocks,
+                operationRecords: widget.operations,
+                dividendRecords: widget.dividends,
+                selectedCurrency: widget.currency,
+                onRefresh: widget.onRefreshRecords,
               ),
-            ),
-        ],
-      ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -1307,11 +1326,10 @@ class AnalysisPageState extends State<AnalysisPage>
       context: context,
       builder: (ctx) => AppActionSheet(
         title: L10n.t('analysisSelectStock'),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: AppOptionList(
           children: [
             for (final stock in widget.stocks)
-              ListTile(
+              appOptionTile(
                 leading: SizedBox(
                   width: 32,
                   height: 32,

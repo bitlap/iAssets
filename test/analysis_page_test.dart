@@ -5,6 +5,9 @@ import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/dividend_announcement_service.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
+import 'package:assets/widgets/dividend/global_dividend_page.dart';
+import 'package:assets/widgets/dividend/dividend_header.dart';
+import 'package:assets/widgets/common/app_option_tile.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
@@ -46,7 +49,7 @@ void main() {
     (1024.0, 768.0, 2.0),
   ]) {
     for (final brightness in Brightness.values) {
-      testWidgets('分析三页及详情适配黑白主题、小屏与大字：$width/$scale/$brightness', (
+      testWidgets('分析四页及详情适配黑白主题、小屏与大字：$width/$scale/$brightness', (
         tester,
       ) async {
         tester.view.physicalSize = Size(width, height);
@@ -112,10 +115,26 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(updatedAt, now);
+        expect(
+          tester
+              .widget<FilterPill>(
+                find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
+              )
+              .selected,
+          isTrue,
+        );
+        await tester.ensureVisible(
+          find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+        );
+        await tester.tap(
+          find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+        );
+        await tester.pumpAndSettle();
         expect(find.text(L10n.t('analysisReceived')), findsWidgets);
         for (final label in [
           'analysisAnnual',
           'analysisHoldings',
+          'dividendOverviewTitle',
           'analysisCalendar',
         ]) {
           await tester.ensureVisible(
@@ -133,6 +152,16 @@ void main() {
             isTrue,
           );
           await tester.pumpAndSettle();
+          if (label == 'dividendOverviewTitle') {
+            expect(
+              tester
+                  .widget<GlobalDividendPage>(find.byType(GlobalDividendPage))
+                  .embedded,
+              isTrue,
+            );
+            expect(find.byType(DividendHeader), findsOneWidget);
+            expect(find.byType(AppBar), findsNothing);
+          }
           expect(tester.takeException(), isNull);
         }
         final details = find.text(L10n.t('analysisDetails'));
@@ -210,6 +239,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+      );
+      await tester.tap(
+        find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+      );
+      await tester.pumpAndSettle();
       final bodies = <Rect>[];
       final cards = <Rect>[];
       for (final label in ['analysisReceived', 'analysisAnnounced']) {
@@ -239,6 +275,56 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       L10n.applyLanguage('zh');
+    });
+  }
+  for (final brightness in Brightness.values) {
+    testWidgets('分析添加股息使用统一选项分割线并打开所选股票：$brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      AppColors.applyBrightness(brightness);
+      final key = GlobalKey<AnalysisPageState>();
+      String? selectedSymbol;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: AnalysisPage(
+              key: key,
+              stocks: [
+                stock(symbol: 'AAA'),
+                stock(symbol: 'BBB'),
+              ],
+              operations: const {},
+              dividends: const {},
+              currency: 'USD',
+              active: false,
+              onCurrencyChanged: (_) {},
+              onRegister: (stock, record) {
+                selectedSymbol = stock.symbol;
+                expect(record, isNull);
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      key.currentState!.showAddDividendPicker();
+      await tester.pumpAndSettle();
+      final options = find.byType(AppOptionList);
+      expect(options, findsOneWidget);
+      expect(
+        find.descendant(of: options, matching: find.byType(AppDivider)),
+        findsOneWidget,
+      );
+      final tiles = find.descendant(
+        of: options,
+        matching: find.byType(ListTile),
+      );
+      expect(tiles, findsNWidgets(2));
+      await tester.tap(tiles.last);
+      await tester.pumpAndSettle();
+      expect(selectedSymbol, 'BBB');
+      expect(find.byType(AppOptionList), findsNothing);
+      expect(tester.takeException(), isNull);
     });
   }
   testWidgets('四个底栏入口和独立添加按钮，按下不改变点击区域', (tester) async {

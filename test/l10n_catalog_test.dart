@@ -192,7 +192,6 @@ void main() {
                     cryptoSubtitle: 'Updated',
                     assetTitle: L10n.t('tabAsset'),
                     assetSubtitle: 'Updated',
-                    onDividendOverview: () {},
                     onBackup: () {},
                     onSettings: () {},
                     onPrivacy: () {},
