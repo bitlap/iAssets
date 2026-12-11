@@ -51,7 +51,7 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 ## App Store 与 TestFlight 文案
 
-App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
+App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
 
 TestFlight 的 What to Test 保留两条测试重点与必要限制，可按构建选择省略重复的版本日志。生成方式、历史构建保护和翻译规则见 [测试说明维护](../changelog/testflight/README.md)。
 

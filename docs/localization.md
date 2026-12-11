@@ -62,7 +62,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 1. 修改语言注册表和 `lib/l10n/strings_*.dart`，保持键及动态参数一致。
 2. 执行 `python3 scripts/sync_native_l10n.py`，核对原生权限说明、组件文案和语言声明。
-3. 版本 changelog 只更新中简、中繁和英文，保持含义、顺序及限制一致；产品描述仍维护全部 App 语言，其他发布译文按平台需要准备。
+3. 版本 changelog 只更新中简、中繁和英文，保持含义、顺序及限制一致；重要功能同时更新全部 App 语言的产品描述及关键词，不以 TestFlight 说明代替。产品描述保持4项主要功能、分析说明与数据限制、4项隐私与体验的对应结构；其他发布译文按平台需要准备。
 4. 执行 `python3 scripts/check_release_notes.py` 和 `python3 scripts/test_release_notes.py`。缺少三语日志、英文整段回退、条目数量不一致、任一 App 语言产品描述缺失或缺少条款链接都会失败。
 5. 发布文案时按平台映射逐语言保存并回读，区分本地准备、后台保存、人工校对及实际可见状态。
 
@@ -73,3 +73,5 @@ GitHub 草稿工作流在创建草稿前执行三语版本日志及全语言产�
 最新描述一致性审查及 GitHub 显示规则调整见 [文案对齐记录](release-checks/2.2.0-22-copy-parity.md)。
 
 TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成；简洁模式不重复版本日志。需要其他语言更新条目时以 `--translations-dir` 提供独立译文，缺失会报错。历史范围整理后禁止在当前源码重建旧说明，须使用原始发布提交；详见 [测试说明维护](../changelog/testflight/README.md)。
+
+2026-12-11 产品描述已补齐分析、持仓校正与操作记录等重要功能，核对范围、检查结果及未验证项见[本轮文案审查](implementation-checks/product-copy-2.3.0-review.md)。这次仅更新本地来源，构建50上传时的后台文案不自动改变。

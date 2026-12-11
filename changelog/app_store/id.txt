@@ -3,10 +3,12 @@ iAssets — Aset terlihat jelas, pencatatan lebih mudah
 Lihat saham, kripto, dan aset lainnya dalam satu aplikasi, dengan ringkasan total, alokasi, dan imbal hasil yang jelas.
 
 Fitur Utama
-• Pantau kepemilikan saham di berbagai pasar, catat pembelian, penjualan, dan dividen, serta lihat nilai pasar dan imbal hasil
+• Pantau saham di berbagai pasar, catat transaksi dan dividen, koreksi kepemilikan berdasarkan jumlah saham akhir dan total biaya, serta lihat nilai dan imbal hasil
 • Lihat aset spot, futures, dan lead trader Binance melalui akses API hanya baca
-• Kelola uang tunai, deposito, investasi, dan kategori aset kustom, lalu rangkum aset dalam berbagai mata uang
+• Kelola uang tunai, deposito, investasi, dan kategori khusus dalam berbagai mata uang; tinjau aktivitas aset, bandingkan data sebelum dan sesudah, dan tambahkan catatan
 • Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci
+
+Analisis menampilkan kepemilikan saat ini, alokasi pasar, statistik dividen tahunan setelah pajak, kalender dan riwayat dividen, serta filter periode untuk jadwal mendatang. Jadwal dan estimasi dari sumber publik ditampilkan terpisah dari penerimaan aktual yang dapat dicatat secara manual setelah diperiksa. Harga, kurs, dan pengumuman bisa terlambat atau tidak tersedia; data waktu nyata dan cakupan lengkap tidak dijamin. Pengumuman tidak otomatis menambah aset.
 
 Privasi dan Pengalaman
 • Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan
