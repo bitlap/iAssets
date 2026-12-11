@@ -31,6 +31,7 @@ class FloatingBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final highContrast = MediaQuery.highContrastOf(context);
     final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF007AFF);
     final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19191B);
     // 标签字号放大时，添加按钮同步增高，避免与导航胶囊比例失衡。
@@ -58,11 +59,13 @@ class FloatingBottomBar extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(100),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          enabled: !highContrast,
+          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: (dark ? const Color(0xFF232326) : Colors.white).withValues(
-                alpha: .86,
+                // 仅背景透出下方内容，文字及图标保持原有对比度。
+                alpha: highContrast ? 1 : (dark ? .72 : .68),
               ),
               borderRadius: BorderRadius.circular(100),
               border: Border.all(
@@ -104,9 +107,13 @@ class FloatingBottomBar extends StatelessWidget {
                               heightFactor: 1,
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
-                                  color: dark
-                                      ? const Color(0xFF3B3B40)
-                                      : const Color(0xFFEDEDEE),
+                                  color:
+                                      (dark
+                                              ? const Color(0xFF3B3B40)
+                                              : const Color(0xFFEDEDEE))
+                                          .withValues(
+                                            alpha: highContrast ? 1 : .82,
+                                          ),
                                   borderRadius: BorderRadius.circular(100),
                                 ),
                               ),
