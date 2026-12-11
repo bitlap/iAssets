@@ -1,4 +1,5 @@
 import 'app_borders.dart';
+import 'app_button_style.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -23,13 +24,20 @@ class FloatingBottomBar extends StatelessWidget {
       (44 + (MediaQuery.textScalerOf(context).scale(10) * 1.2).ceilToDouble())
           .clamp(56.0, double.infinity);
 
-  /// 为悬浮栏本身、底部留白及内容间距预留空间，随系统字号调整。
+  /// 悬浮导航靠近底边，仍与 Home 指示条保持距离；无手势区时保留 8 点。
+  static double bottomSpacing(BuildContext context) {
+    final inset = MediaQuery.viewPaddingOf(context).bottom;
+    return inset > 0 ? (inset - 12).clamp(12.0, double.infinity) : 8;
+  }
+
+  /// 列表尾部与导航保持原有间距，随系统字号和底部手势区调整。
   static double contentInset(BuildContext context) =>
-      addButtonDiameter(context) + 24;
+      addButtonDiameter(context) + bottomSpacing(context) + 16;
 
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final highContrast = MediaQuery.highContrastOf(context);
     final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF007AFF);
     final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19191B);
     // 标签字号放大时，添加按钮同步增高，避免与导航胶囊比例失衡。
@@ -57,11 +65,13 @@ class FloatingBottomBar extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(100),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          enabled: !highContrast,
+          filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: (dark ? const Color(0xFF232326) : Colors.white).withValues(
-                alpha: .86,
+                // 仅背景透出下方内容，文字及图标保持原有对比度。
+                alpha: highContrast ? 1 : (dark ? .72 : .68),
               ),
               borderRadius: BorderRadius.circular(100),
               border: Border.all(
@@ -76,7 +86,7 @@ class FloatingBottomBar extends StatelessWidget {
     );
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+      padding: EdgeInsets.fromLTRB(20, 0, 20, bottomSpacing(context)),
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(
@@ -103,9 +113,13 @@ class FloatingBottomBar extends StatelessWidget {
                               heightFactor: 1,
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
-                                  color: dark
-                                      ? const Color(0xFF3B3B40)
-                                      : const Color(0xFFEDEDEE),
+                                  color:
+                                      (dark
+                                              ? const Color(0xFF3B3B40)
+                                              : const Color(0xFFEDEDEE))
+                                          .withValues(
+                                            alpha: highContrast ? 1 : .82,
+                                          ),
                                   borderRadius: BorderRadius.circular(100),
                                 ),
                               ),
@@ -120,42 +134,38 @@ class FloatingBottomBar extends StatelessWidget {
                               child: Semantics(
                                 button: true,
                                 selected: selected,
-                                child: Material(
-                                  color: Colors.transparent,
-                                  child: InkWell(
-                                    borderRadius: BorderRadius.circular(100),
-                                    onTap: () => onSelected(index),
-                                    child: ConstrainedBox(
-                                      constraints: const BoxConstraints(
-                                        minHeight: 48,
+                                child: _NavigationTab(
+                                  onTap: () => onSelected(index),
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      minHeight: 48,
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 4,
+                                        vertical: 5,
                                       ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 4,
-                                          vertical: 5,
-                                        ),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Icon(
-                                              icons[index],
-                                              size: 24,
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            icons[index],
+                                            size: 24,
+                                            color: color,
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            labels[index],
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              fontSize: 10,
+                                              height: 1.2,
+                                              letterSpacing: 0,
+                                              fontWeight: FontWeight.w600,
                                               color: color,
                                             ),
-                                            const SizedBox(height: 2),
-                                            Text(
-                                              labels[index],
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                                height: 1.2,
-                                                letterSpacing: 0,
-                                                fontWeight: FontWeight.w600,
-                                                color: color,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
@@ -193,4 +203,57 @@ class FloatingBottomBar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 仅缩放标签内容，保持点击区域及选中背景的位置和尺寸稳定。
+class _NavigationTab extends StatefulWidget {
+  final VoidCallback onTap;
+  final Widget child;
+
+  const _NavigationTab({required this.onTap, required this.child});
+
+  @override
+  State<_NavigationTab> createState() => _NavigationTabState();
+}
+
+class _NavigationTabState extends State<_NavigationTab> {
+  bool _pressed = false;
+
+  void _setPressed(bool pressed) {
+    if (_pressed != pressed) setState(() => _pressed = pressed);
+  }
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.transparent,
+    child: Listener(
+      // 触摸落下立即开始放大，不等待点击手势判定；键盘反馈沿用高亮状态。
+      onPointerDown: (_) => _setPressed(true),
+      onPointerUp: (_) => _setPressed(false),
+      onPointerCancel: (_) => _setPressed(false),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(100),
+        splashFactory: NoSplash.splashFactory,
+        overlayColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.focused)) {
+            return Theme.of(context).focusColor;
+          }
+          if (states.contains(WidgetState.hovered)) {
+            return Theme.of(context).hoverColor;
+          }
+          return Colors.transparent;
+        }),
+        onTap: widget.onTap,
+        onHighlightChanged: _setPressed,
+        child: AnimatedScale(
+          scale: _pressed && !MediaQuery.disableAnimationsOf(context)
+              ? 1.08
+              : 1,
+          duration: AppButtonStyle.duration(context, _pressed ? 90 : 180),
+          curve: Curves.easeOutCubic,
+          child: widget.child,
+        ),
+      ),
+    ),
+  );
 }

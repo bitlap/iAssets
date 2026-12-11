@@ -4,6 +4,78 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final brightness in Brightness.values) {
+    for (final reduceMotion in [false, true]) {
+      testWidgets('导航按下放大，松开或取消复原：$brightness/$reduceMotion', (tester) async {
+        var taps = 0;
+        var selected = 0;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: MediaQuery(
+              data: MediaQueryData(disableAnimations: reduceMotion),
+              child: StatefulBuilder(
+                builder: (context, setState) => Scaffold(
+                  bottomNavigationBar: FloatingBottomBar(
+                    selectedIndex: selected,
+                    labels: const ['股票', '数字币', '资产', '添加'],
+                    onSelected: (index) => setState(() {
+                      selected = index;
+                      taps++;
+                    }),
+                    onAdd: () {},
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        for (final (index, label) in ['股票', '数字币', '资产'].indexed) {
+          final tab = find.widgetWithText(InkWell, label);
+          final animation = find.descendant(
+            of: tab,
+            matching: find.byType(AnimatedScale),
+          );
+          final transition = find.descendant(
+            of: tab,
+            matching: find.byType(ScaleTransition),
+          );
+          final bounds = tester.getRect(tab);
+          final gesture = await tester.startGesture(bounds.center);
+          await tester.pump(const Duration(milliseconds: 16));
+          // 短触也应立即响应，不能等到 InkWell 的点击手势判定窗口结束。
+          expect(
+            tester.widget<AnimatedScale>(animation).scale,
+            reduceMotion ? 1 : 1.08,
+          );
+          await tester.pump(const Duration(milliseconds: 150));
+          await tester.pump(const Duration(milliseconds: 100));
+          expect(
+            tester.widget<AnimatedScale>(animation).scale,
+            reduceMotion ? 1 : 1.08,
+          );
+          expect(
+            tester.widget<ScaleTransition>(transition).scale.value,
+            reduceMotion ? 1 : greaterThan(1),
+          );
+          expect(tester.getRect(tab), bounds);
+          expect(taps, index);
+          await gesture.up();
+          await tester.pumpAndSettle();
+          expect(tester.widget<ScaleTransition>(transition).scale.value, 1);
+          expect(selected, index);
+          expect(taps, index + 1);
+          final cancelled = await tester.startGesture(bounds.center);
+          await tester.pump(const Duration(milliseconds: 150));
+          await cancelled.cancel();
+          await tester.pumpAndSettle();
+          expect(tester.widget<ScaleTransition>(transition).scale.value, 1);
+          expect(taps, index + 1);
+        }
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
   for (final width in [393.0, 768.0]) {
     testWidgets('大字体中文导航与添加按钮等高：$width', (tester) async {
       tester.view.physicalSize = Size(width, 1024);

@@ -372,6 +372,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
             resizeToAvoidBottomInset: false,
             backgroundColor: AppColors.surface,
             body: SafeArea(
+              // 悬浮导航自行处理底部手势留白，避免整页安全区将导航额外托高。
+              bottom: false,
               child: Column(
                 children: [
                   AnimatedBuilder(
