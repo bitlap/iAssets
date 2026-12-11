@@ -3,11 +3,16 @@ export 'trade_action.dart';
 import 'package:assets/utils/currency_util.dart';
 
 import '../utils/market_util.dart';
+import '../utils/stock_name.dart';
 
 /// 股票数据模型
 class StockModel {
   final String symbol;
-  final String companyName;
+  final String originalCompanyName;
+  final String? englishName;
+  String get companyName => isCustom
+      ? originalCompanyName
+      : localizedStockName(originalCompanyName, englishName);
   final double currentPrice; // 股票自身币种价格
   final double shares;
   final double totalValue; // 股票自身币种总值
@@ -25,7 +30,8 @@ class StockModel {
 
   StockModel({
     required this.symbol,
-    required this.companyName,
+    required String companyName,
+    this.englishName,
     required this.currentPrice,
     required this.shares,
     required this.totalValue,
@@ -38,7 +44,8 @@ class StockModel {
     this._currency,
     required this.secid,
     this.isCustom = false,
-  }) : marketType = isCustom
+  }) : originalCompanyName = companyName,
+       marketType = isCustom
            ? marketType
            : MarketUtil.marketFromProvider(marketType, secid: secid);
 
@@ -46,6 +53,7 @@ class StockModel {
   StockModel copyWith({
     String? symbol,
     String? companyName,
+    String? englishName,
     double? currentPrice,
     double? shares,
     double? totalValue,
@@ -61,7 +69,8 @@ class StockModel {
   }) {
     return StockModel(
       symbol: symbol ?? this.symbol,
-      companyName: companyName ?? this.companyName,
+      companyName: companyName ?? originalCompanyName,
+      englishName: englishName ?? this.englishName,
       currentPrice: currentPrice ?? this.currentPrice,
       shares: shares ?? this.shares,
       totalValue: totalValue ?? this.totalValue,
@@ -182,6 +191,8 @@ class PositionAdjustment {
 
 /// 股息记录模型
 class DividendRecord {
+  final String? announcementId; // 关联公告，避免同一期重复登记；旧记录可为空。
+  final double? receivedAmount; // 券商实际税后到账额，为空时按股数与税率计算。
   final DateTime date; // 派息日期（仅日期）
   final DateTime operationTime; // 操作时间（含时分秒，编辑时更新）
   final double amount; // 每股派息金额
@@ -190,22 +201,31 @@ class DividendRecord {
   final String currency;
 
   DividendRecord({
+    this.announcementId,
+    this.receivedAmount,
     required this.date,
     DateTime? operationTime,
     required this.amount,
     required this.shares,
     this.taxRate = 0.1,
     required this.currency,
-  }) : operationTime = operationTime ?? DateTime.now();
+  }) : operationTime = operationTime ?? DateTime.now() {
+    if (receivedAmount != null &&
+        (!receivedAmount!.isFinite || receivedAmount! < 0)) {
+      throw const FormatException('Invalid received dividend amount');
+    }
+  }
 
   /// 总派息金额（税前）
   double get totalAmount => amount * shares;
 
   /// 税后股息
-  double get afterTaxAmount => totalAmount * (1 - taxRate);
+  double get afterTaxAmount => receivedAmount ?? totalAmount * (1 - taxRate);
 
   /// 复制并修改
   DividendRecord copyWith({
+    double? receivedAmount,
+    bool clearReceivedAmount = false,
     DateTime? date,
     DateTime? operationTime,
     double? amount,
@@ -214,6 +234,10 @@ class DividendRecord {
     String? currency,
   }) {
     return DividendRecord(
+      announcementId: announcementId,
+      receivedAmount: clearReceivedAmount
+          ? null
+          : receivedAmount ?? this.receivedAmount,
       date: date ?? this.date,
       operationTime: operationTime ?? DateTime.now(),
       amount: amount ?? this.amount,

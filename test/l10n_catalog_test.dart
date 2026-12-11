@@ -1,4 +1,7 @@
+import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/config/asset_config.dart';
+import 'package:assets/config/stock_config.dart';
 import 'package:assets/utils/currency_util.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +20,25 @@ import 'package:assets/widgets/common/section_title.dart';
 void main() {
   setUpAll(() => initializeDateFormatting());
   tearDown(() => L10n.applyLanguage(L10n.langZh));
+
+  test('literal translation calls never refer to missing keys', () {
+    final pattern = RegExp(r'''L10n\.t\(['"]([^'"\$]+)['"]\)''');
+    final catalog = L10n.translations[L10n.langEn]!;
+    for (final file in Directory(
+      'lib',
+    ).listSync(recursive: true).whereType<File>()) {
+      if (!file.path.endsWith('.dart') || file.path.contains('/l10n/')) {
+        continue;
+      }
+      for (final match in pattern.allMatches(file.readAsStringSync())) {
+        expect(
+          catalog,
+          contains(match.group(1)),
+          reason: '${file.path}: ${match.group(1)}',
+        );
+      }
+    }
+  });
 
   test('all 33 catalogs have every key and preserve dynamic arguments', () {
     expect(L10n.languages.length, 33);
@@ -41,6 +63,128 @@ void main() {
         expect(text, isNot(contains('ZXQ')), reason: '$language/${entry.key}');
       }
     }
+  });
+
+  test(
+    'financial quantities follow locale plural rules and current action labels',
+    () {
+      for (final language in L10n.languages.keys) {
+        L10n.applyLanguage(language);
+        for (final count in [0, 1, 2, 3, 5, 11, 21]) {
+          for (final text in [
+            AssetConfig.monthDuration(count),
+            AssetConfig.remainingDays(count),
+            L10n.counted('dividendRecordCount', count),
+          ]) {
+            expect(text, isNot(contains('{')), reason: '$language/$count');
+            expect(text, isNot(contains('durationMonths')), reason: language);
+            expect(text, isNot(contains('daysRemaining')), reason: language);
+            expect(
+              text,
+              isNot(contains('dividendRecordCount')),
+              reason: language,
+            );
+          }
+        }
+        expect(
+          StockConfig.recordsEmptyDivHint,
+          contains(StockConfig.stockMore),
+          reason: language,
+        );
+        expect(
+          StockConfig.dividendOverviewEmptyHint,
+          contains(StockConfig.stockMore),
+          reason: language,
+        );
+        expect(StockConfig.recordsEmptyDivHint, isNot(contains('{action}')));
+      }
+      L10n.applyLanguage('en');
+      expect(AssetConfig.monthDuration(1), '1 month');
+      expect(AssetConfig.monthDuration(12), '12 months');
+      expect(AssetConfig.remainingDays(1), '1 day left');
+      L10n.applyLanguage('ru');
+      expect(AssetConfig.monthDuration(1), '1 месяц');
+      expect(AssetConfig.monthDuration(3), '3 месяца');
+      expect(AssetConfig.monthDuration(12), '12 месяцев');
+      expect(AssetConfig.remainingDays(21), 'Остался 21 день');
+      expect(L10n.counted('dividendRecordCount', 3), 'записи о дивидендах');
+      L10n.applyLanguage('pl');
+      expect(AssetConfig.monthDuration(3), '3 miesiące');
+      expect(AssetConfig.monthDuration(12), '12 miesięcy');
+      L10n.applyLanguage('ja');
+      expect(AssetConfig.monthDuration(1), '1か月');
+    },
+  );
+
+  test('stock modules and lead portfolios keep their financial meaning', () {
+    for (final entry in L10n.translations.entries) {
+      final table = entry.value;
+      expect(table['homeStockHeader'], table['tabStock'], reason: entry.key);
+      expect(
+        table['proBenefitCustom'],
+        table['addCustomStock'],
+        reason: entry.key,
+      );
+      expect(
+        table['feeHelpRate'],
+        contains(table['feeValueLabel']!),
+        reason: entry.key,
+      );
+    }
+    const wrongLeadTerms = {
+      'fr': ['prospects'],
+      'ro': ['clienți potențiali'],
+      'ar': ['الرصاص'],
+      'fa': ['سرب', 'سرنخ'],
+      'tr': ['potansiyel müşteri'],
+      'ru': ['потенциальных клиентов'],
+      'uk': ['потенційних клієнтів'],
+      'sv': ['potentiella kunder'],
+      'id': ['prospek'],
+      'he': ['לידים'],
+    };
+    for (final language in wrongLeadTerms.entries) {
+      for (final entry in L10n.translations[language.key]!.entries) {
+        if (!entry.key.startsWith('crypto')) continue;
+        for (final wrong in language.value) {
+          expect(
+            entry.value.toLowerCase(),
+            isNot(contains(wrong)),
+            reason: '${language.key}/${entry.key}',
+          );
+        }
+      }
+    }
+    expect(L10n.translations['ja']!['fieldBalance'], '残高');
+    expect(L10n.translations['de']!['fieldBalance'], 'Guthaben');
+    expect(L10n.translations['fr']!['assetExchangeRate'], 'Taux de change');
+    expect(L10n.translations['ko']!['cryptoLeverage'], '레버리지');
+  });
+
+  test('deposit principal uses financial terms rather than school titles', () {
+    const financialPrincipal = {
+      'ja': '元金',
+      'ko': '원금',
+      'fr': 'Capital',
+      'de': 'Anlagebetrag',
+      'id': 'Pokok',
+      'ms': 'Pokok',
+      'vi': 'Tiền gốc',
+      'he': 'קרן',
+      'ru': 'Сумма вклада',
+      'uk': 'Сума вкладу',
+      'hi': 'मूलधन',
+    };
+    for (final entry in financialPrincipal.entries) {
+      final table = L10n.translations[entry.key]!;
+      expect(table['fieldPrincipal'], entry.value, reason: entry.key);
+    }
+    expect(L10n.translations['ja']!['durationMonths'], '{m}か月');
+    expect(
+      L10n.translations['ms']!['assetCategoryValueDeposit'],
+      'Pokok + Faedah',
+    );
+    expect(L10n.translations['ko']!['toastInvalidRate'], contains('이율'));
   });
 
   test('交易表单和资产操作记录的新增文案不使用英文回退', () {
@@ -192,7 +336,6 @@ void main() {
                     cryptoSubtitle: 'Updated',
                     assetTitle: L10n.t('tabAsset'),
                     assetSubtitle: 'Updated',
-                    onDividendOverview: () {},
                     onBackup: () {},
                     onSettings: () {},
                     onPrivacy: () {},

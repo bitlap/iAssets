@@ -3,10 +3,12 @@ iAssets — Vos actifs en un coup d’œil, un suivi simplifié
 Retrouvez vos actions, cryptomonnaies et autres actifs dans une seule app, avec une vue claire du total, de la répartition et des rendements.
 
 Fonctionnalités principales
-• Suivez vos positions sur plusieurs marchés boursiers, enregistrez achats, ventes et dividendes, et consultez leur valeur et leurs rendements
+• Suivez vos actions sur plusieurs marchés, enregistrez opérations et dividendes, ajustez les positions selon le nombre final de titres et le coût total, et consultez valeur et rendement. Les noms restent ceux de la source en chinois simplifié ; les autres langues privilégient l’anglais si disponible
 • Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule
-• Organisez espèces, dépôts, placements et catégories personnalisées, et regroupez vos actifs dans plusieurs devises
+• Organisez espèces, dépôts, placements et catégories personnalisées dans plusieurs devises ; consultez l’historique des actifs, comparez les valeurs avant et après et ajoutez des notes
 • Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé
+
+Analyse présente les positions actuelles, la répartition par marché, les statistiques annuelles de dividendes nets, le calendrier et l’historique des dividendes, avec un filtre de période pour les échéances à venir. Les calendriers publics et les estimations sont séparés des versements reçus, à vérifier puis à enregistrer manuellement. Cours, taux de change et annonces peuvent être retardés ou manquer ; leur actualité et leur exhaustivité ne sont pas garanties. Les annonces n’augmentent pas automatiquement les actifs. Le résultat des actions ne porte que sur les titres et les données conservés dans l’app, pas sur toute la performance historique du compte. Enregistrez séparément comme actif les liquidités conservées après une vente.
 
 Confidentialité et utilisation
 • Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste

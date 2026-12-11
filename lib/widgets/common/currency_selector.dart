@@ -23,7 +23,14 @@ List<PopupMenuEntry<String>> _currencyItems(String selectedCurrency) => [
             Text(currency, style: TextStyles.inputText),
             const SizedBox(height: 2),
             Text(
-              '${CurrencyUtil.getSymbol(currency)} ${CurrencyUtil.formatRate(ExchangeRateService().effectiveRates[currency])}',
+              ExchangeRateService().effectiveRates[currency] == null
+                  ? '—'
+                  : CurrencyUtil.formatMoney(
+                      ExchangeRateService().effectiveRates[currency]!,
+                      currency,
+                      digits: 4,
+                      symbolSeparator: ' ',
+                    ),
               style: TextStyles.caption,
             ),
           ],

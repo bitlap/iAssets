@@ -156,12 +156,24 @@ class ExchangeClient implements ExchangeReader {
 
   @override
   Future<CryptoSnapshot> read(ExchangeConnection c) async {
+    final requestedAt = now();
     try {
-      return await switch (c.exchange) {
+      final snapshot = await switch (c.exchange) {
         CryptoExchange.binance => _binance(c),
         CryptoExchange.okx => _okx(c),
         CryptoExchange.bybit => _bybit(c),
       };
+      // 时间代表本批成功读取的请求时间，并非交易所保证的实时行情时间。
+      return CryptoSnapshot(
+        accountId: snapshot.accountId,
+        updatedAt: requestedAt,
+        balances: snapshot.balances,
+        positions: snapshot.positions,
+        wallets: snapshot.wallets,
+        notices: snapshot.notices,
+        coverageComplete: snapshot.coverageComplete,
+        accountReferences: snapshot.accountReferences,
+      );
     } on CryptoSyncException {
       rethrow;
     } catch (_) {

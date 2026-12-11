@@ -3,10 +3,12 @@ iAssets — Vermögen im Blick, einfach erfasst
 Sehen Sie Aktien, Kryptowährungen und andere Vermögenswerte in einer App, mit einem klaren Überblick über Gesamtwert, Verteilung und Renditen.
 
 Hauptfunktionen
-• Verfolgen Sie Aktienbestände an mehreren Märkten, erfassen Sie Käufe, Verkäufe und Dividenden und sehen Sie Marktwerte und Renditen
+• Verfolgen Sie Aktien an mehreren Märkten, erfassen Sie Käufe, Verkäufe und Dividenden, korrigieren Sie Bestände anhand der endgültigen Stückzahl und Gesamtkosten und sehen Sie Marktwerte und Renditen. In vereinfachtem Chinesisch bleiben die Quellnamen erhalten; andere Sprachen bevorzugen verfügbare englische Namen
 • Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten
-• Verwalten Sie Bargeld, Einlagen, Anlagen und eigene Anlagekategorien und fassen Sie Werte in mehreren Währungen zusammen
+• Verwalten Sie Bargeld, Einlagen, Anlagen und eigene Kategorien in mehreren Währungen; prüfen Sie den Aktivitätsverlauf mit Vorher-Nachher-Vergleich und Notizen
 • Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm
+
+Die Analyse zeigt aktuelle Bestände und Marktverteilung, jährliche Dividenden nach Steuern sowie Dividendenkalender und -verlauf. Kommende Termine lassen sich nach Zeitraum filtern. Öffentliche Zahlungstermine und Schätzungen werden getrennt von tatsächlichen Eingängen angezeigt, die Sie nach Prüfung manuell erfassen. Kurse, Wechselkurse und Ankündigungen können verzögert oder unvollständig sein; Echtzeitdaten und vollständige Abdeckung werden nicht garantiert. Ankündigungen erhöhen das Vermögen nicht automatisch. Aktiengewinne und -verluste beziehen sich nur auf die in der App gespeicherten Aktien und Einträge, nicht auf die gesamte historische Kontorendite. Erfassen Sie nach einem Verkauf behaltenes Bargeld separat als Vermögenswert.
 
 Datenschutz und Bedienung
 • Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus

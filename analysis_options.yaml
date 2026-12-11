@@ -6,6 +6,11 @@
 # 启用 Flutter 应用、软件包和插件的推荐代码规范。
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  # 本地截图、发布证据及临时脚本不属于应用源码。
+  exclude:
+    - output/**
+
 linter:
   # 可在下方禁用推荐规则，或启用其他检查规则。
   # 完整规则列表及文档：https://dart.dev/lints

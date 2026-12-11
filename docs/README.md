@@ -4,7 +4,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [多语言维护](localization.md) | 33 种语言、更新日志、产品描述源文件及平台映射。 |
+| [多语言维护](localization.md) | 33 种语言、[股票名称适配](implementation-checks/stock-name-localization.md)、更新日志、产品描述源文件及平台映射；[2.3.0 文案核对](implementation-checks/product-copy-2.3.0-review.md)。 |
 | [发布前检查清单](../RELEASE_CHECKLIST.md) | 各发布阶段的检查与问题处理规则。 |
 | [发布测试索引](release-testing.md) | 每项功能的测试入口、场景、设备与语言矩阵。 |
 | [发布记录索引](release-checks/index.md) | 最新内测、待审及 GitHub tag/Release 的时点与历史记录。 |
@@ -16,9 +16,11 @@
 | [表单保存与记录权限](form-save-and-record-permissions.md) | 未修改时禁用保存、校正与交易记录只读、派息可编辑删除。 |
 | [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围。 |
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
+| [股息日历与分析](dividend-analysis.md) | 免登录数据来源、已到账与来源日程、估算校正及统计口径。 |
 | [交易表单与资产操作记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产操作快照及深浅主题。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
+| [全语言国际化复查](implementation-checks/2026-12-11-i18n-audit.md) | 33语言术语、数量词形、键/参数、原生权限及区域格式；区分自动检查与真人验收。 |
 | [仓库视觉、国际化与截图审查](implementation-checks/repository-visual-localization-review.md) | 主要组件 8 点、卡片 4 点，33 语言检查与三设备截图来源。 |
 | [数字币与资产逐行复查](implementation-checks/crypto-asset-row-spacing.md) | 信息行行高、操作记录筛选和卡片间距。 |
 | [首页留白复查](implementation-checks/portfolio-spacing-audit.md) | 首页汇总、列表与底部避让检查；后续间距规则见仓库审查。 |
@@ -26,7 +28,7 @@
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-仓库仅保留 README 使用的图片，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
+仓库只保留六个展示场景的简体、英文、繁体手机和 iPad 白色主题截图，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
 
 
 历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[首页汇总布局](implementation-checks/portfolio-summary-compact.md)。

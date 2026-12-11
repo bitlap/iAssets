@@ -1,0 +1,606 @@
+import 'dart:io';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/models/dividend_announcement.dart';
+import 'package:assets/models/stock_model.dart';
+import 'package:assets/services/dividend_announcement_service.dart';
+import 'package:assets/services/privacy_service.dart';
+import 'package:assets/widgets/analysis/analysis_page.dart';
+import 'package:assets/widgets/dividend/global_dividend_page.dart';
+import 'package:assets/widgets/dividend/dividend_header.dart';
+import 'package:assets/widgets/common/app_option_tile.dart';
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/floating_bottom_bar.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/testing.dart';
+import 'package:http/http.dart' as http;
+import 'support/core_fixtures.dart';
+
+class FixtureDividendService extends DividendAnnouncementService {
+  final DividendAnnouncement announcement;
+  final List<DividendAnnouncement> additional;
+  FixtureDividendService(this.announcement, {this.additional = const []})
+    : super(client: MockClient((_) async => http.Response('', 404)));
+  @override
+  Future<DividendAnnouncementResult> fetch(
+    StockModel stock, {
+    bool force = false,
+  }) async => DividendAnnouncementResult(
+    [announcement, ...additional],
+    DividendSourceStatus.available,
+    requestedAt: announcement.fetchedAt,
+  );
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory directory;
+  setUpAll(() async {
+    directory = await initializeTestStorage();
+  });
+  tearDownAll(() async {
+    await directory.delete(recursive: true);
+  });
+  for (final brightness in Brightness.values) {
+    testWidgets('holdings profit uses sign before symbol in $brightness', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(400, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      L10n.applyLanguage('en');
+      AppColors.applyBrightness(brightness);
+      PrivacyService.instance.hideAmounts.value = false;
+      final service = FixtureDividendService(
+        DividendAnnouncement(
+          symbol: 'AAPL',
+          source: 'test',
+          sourceUrl: 'https://example.com',
+          fetchedAt: DateTime.now(),
+        ),
+      );
+      addTearDown(service.dispose);
+      for (final profit in [-339.36, 339.36]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: Scaffold(
+              body: AnalysisPage(
+                stocks: [stock(symbol: 'AAPL', profit: profit)],
+                operations: const {},
+                dividends: const {},
+                currency: 'USD',
+                active: true,
+                onCurrencyChanged: (_) {},
+                onRegister: (_, _) {},
+                service: service,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(profit < 0 ? r'-$339.36' : r'+$339.36'),
+          findsOneWidget,
+        );
+        expect(find.text(r'$-339.36'), findsNothing);
+        expect(tester.takeException(), isNull);
+      }
+    });
+  }
+
+  testWidgets('后续日程按时间范围筛选且不再截断三条', (tester) async {
+    tester.view.physicalSize = const Size(400, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    L10n.applyLanguage('zh');
+    final now = DateTime.now();
+    final events = [
+      for (final offset in [1, 2, 3, 4, 6, 7, 29, 30, 179, 180, -1])
+        DividendAnnouncement(
+          symbol: 'AAPL',
+          source: 'test',
+          sourceUrl: 'https://example.com',
+          fetchedAt: now,
+          paymentDate: DateTime(now.year, now.month, now.day + offset),
+          amount: .5,
+          currency: 'USD',
+        ),
+    ];
+    final service = FixtureDividendService(
+      events.first,
+      additional: events.skip(1).toList(),
+    );
+    addTearDown(service.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: Scaffold(
+          body: AnalysisPage(
+            stocks: [stock(symbol: 'AAPL')],
+            operations: const {},
+            dividends: const {},
+            currency: 'USD',
+            active: true,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            service: service,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+    );
+    await tester.pumpAndSettle();
+    Finder cards() => find.descendant(
+      of: find.byKey(const ValueKey('upcoming-announcements')),
+      matching: find.byType(InkWell),
+    );
+    expect(cards(), findsNWidgets(7));
+    for (final (range, count) in [
+      ('7', 5),
+      ('180', 9),
+      ('all', 10),
+      ('30', 7),
+    ]) {
+      final button = find.byKey(ValueKey('upcoming-range-$range'));
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(cards(), findsNWidgets(count), reason: range);
+    }
+    expect(tester.takeException(), isNull);
+  });
+  for (final (width, height, scale) in [
+    (320.0, 667.0, 1.0),
+    (320.0, 667.0, 2.0),
+    (1024.0, 768.0, 2.0),
+  ]) {
+    for (final brightness in Brightness.values) {
+      testWidgets('分析四页及详情适配黑白主题、小屏与大字：$width/$scale/$brightness', (
+        tester,
+      ) async {
+        tester.view.physicalSize = Size(width, height);
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+          tester.platformDispatcher.clearTextScaleFactorTestValue();
+        });
+        AppColors.applyBrightness(brightness);
+        L10n.applyLanguage('zh');
+        final now = DateTime.now(),
+            security = stock(symbol: 'AAPL', shares: 40);
+        final date = DateTime(now.year, now.month, now.day);
+        final announcement = DividendAnnouncement(
+          symbol: 'AAPL',
+          source: 'Nasdaq',
+          sourceUrl: 'https://www.nasdaq.com',
+          fetchedAt: now,
+          exDate: DateTime(now.year, now.month, 1),
+          paymentDate: date,
+          amount: .5,
+          currency: 'USD',
+        );
+        final service = FixtureDividendService(announcement);
+        addTearDown(service.dispose);
+        final key = GlobalKey<AnalysisPageState>();
+        DividendRecord? registered;
+        DateTime? updatedAt;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            locale: const Locale('zh'),
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            supportedLocales: L10n.supportedLocales,
+            home: Scaffold(
+              body: AnalysisPage(
+                key: key,
+                stocks: [security],
+                operations: {
+                  'AAPL': [trade(shares: 40)],
+                },
+                dividends: {
+                  'AAPL': [
+                    DividendRecord(
+                      date: DateTime(now.year, now.month, 1),
+                      amount: .1,
+                      shares: 40,
+                      currency: 'USD',
+                    ),
+                  ],
+                },
+                currency: 'USD',
+                active: true,
+                onCurrencyChanged: (_) {},
+                onRegister: (_, record) => registered = record,
+                service: service,
+                onDataUpdated: (time) => updatedAt = time,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(updatedAt, now);
+        expect(
+          tester
+              .widget<FilterPill>(
+                find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
+              )
+              .selected,
+          isTrue,
+        );
+        await tester.ensureVisible(
+          find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+        );
+        await tester.tap(
+          find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('analysisReceived')), findsWidgets);
+        for (final label in [
+          'analysisAnnual',
+          'analysisHoldings',
+          'dividendOverviewTitle',
+          'analysisCalendar',
+        ]) {
+          await tester.ensureVisible(
+            find.widgetWithText(FilterPill, L10n.t(label)),
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.widgetWithText(FilterPill, L10n.t(label)));
+          await tester.pumpAndSettle();
+          expect(
+            tester
+                .widget<FilterPill>(
+                  find.widgetWithText(FilterPill, L10n.t(label)),
+                )
+                .selected,
+            isTrue,
+          );
+          await tester.pumpAndSettle();
+          if (label == 'dividendOverviewTitle') {
+            expect(
+              tester
+                  .widget<GlobalDividendPage>(find.byType(GlobalDividendPage))
+                  .embedded,
+              isTrue,
+            );
+            expect(find.byType(DividendHeader), findsOneWidget);
+            expect(find.byType(AppBar), findsNothing);
+          }
+          expect(tester.takeException(), isNull);
+        }
+        final details = find.text(L10n.t('analysisDetails'));
+        await tester.scrollUntilVisible(
+          details,
+          200,
+          scrollable: find
+              .descendant(
+                of: find.byType(CustomScrollView),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.ensureVisible(details);
+        await tester.pumpAndSettle();
+        await tester.tap(details);
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('analysisSource')), findsOneWidget);
+        final button = find.widgetWithText(
+          FilledButton,
+          L10n.t('analysisRegister'),
+        );
+        await tester.ensureVisible(button);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(registered?.announcementId, announcement.id);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
+  }
+  for (final brightness in Brightness.values) {
+    testWidgets('等高统计卡片换行后上下边框留白对称：$brightness', (tester) async {
+      tester.view.physicalSize = const Size(400, 900);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.35;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      AppColors.applyBrightness(brightness);
+      L10n.applyLanguage('de');
+      final now = DateTime.now();
+      final service = FixtureDividendService(
+        DividendAnnouncement(
+          symbol: 'AAPL',
+          source: 'Nasdaq',
+          sourceUrl: 'https://www.nasdaq.com',
+          fetchedAt: now,
+          paymentDate: now,
+          amount: .5,
+          currency: 'USD',
+        ),
+      );
+      addTearDown(service.dispose);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          locale: const Locale('de'),
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          supportedLocales: const [Locale('de')],
+          home: Scaffold(
+            body: AnalysisPage(
+              stocks: [stock(symbol: 'AAPL')],
+              operations: const {},
+              dividends: const {},
+              currency: 'USD',
+              active: true,
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) {},
+              service: service,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+      );
+      await tester.tap(
+        find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+      );
+      await tester.pumpAndSettle();
+      final bodies = <Rect>[];
+      final cards = <Rect>[];
+      for (final label in ['analysisReceived', 'analysisAnnounced']) {
+        final text = find.text(L10n.t(label)).first;
+        final card = find
+            .ancestor(of: text, matching: find.byType(Container))
+            .first;
+        final body = find
+            .descendant(of: card, matching: find.byType(Column))
+            .last;
+        final border = tester.getRect(card), content = tester.getRect(body);
+        cards.add(border);
+        bodies.add(content);
+        expect(
+          content.top - border.top,
+          closeTo(border.bottom - content.bottom, .1),
+        );
+        expect(
+          content.left - border.left,
+          closeTo(border.right - content.right, .1),
+        );
+        expect(content.top - border.top, greaterThanOrEqualTo(12));
+      }
+      expect(cards.first.height, closeTo(cards.last.height, .1));
+      // 确认实际覆盖两张卡片文字换行高度不同的场景。
+      expect(bodies.first.height, isNot(closeTo(bodies.last.height, .1)));
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      L10n.applyLanguage('zh');
+    });
+  }
+  for (final brightness in Brightness.values) {
+    testWidgets('分析添加股息使用统一选项分割线并打开所选股票：$brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      AppColors.applyBrightness(brightness);
+      final key = GlobalKey<AnalysisPageState>();
+      String? selectedSymbol;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: AnalysisPage(
+              key: key,
+              stocks: [
+                stock(symbol: 'AAA'),
+                stock(symbol: 'BBB'),
+              ],
+              operations: const {},
+              dividends: const {},
+              currency: 'USD',
+              active: false,
+              onCurrencyChanged: (_) {},
+              onRegister: (stock, record) {
+                selectedSymbol = stock.symbol;
+                expect(record, isNull);
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      key.currentState!.showAddDividendPicker();
+      await tester.pumpAndSettle();
+      final options = find.byType(AppOptionList);
+      expect(options, findsOneWidget);
+      expect(
+        find.descendant(of: options, matching: find.byType(AppDivider)),
+        findsOneWidget,
+      );
+      final tiles = find.descendant(
+        of: options,
+        matching: find.byType(ListTile),
+      );
+      expect(tiles, findsNWidgets(2));
+      await tester.tap(tiles.last);
+      await tester.pumpAndSettle();
+      expect(selectedSymbol, 'BBB');
+      expect(find.byType(AppOptionList), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
+  testWidgets('四个底栏入口和独立添加按钮，按下不改变点击区域', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          bottomNavigationBar: FloatingBottomBar(
+            selectedIndex: 0,
+            labels: const ['分析', '股票', '数字币', '资产', '添加'],
+            onSelected: (_) {},
+            onAdd: () {},
+          ),
+        ),
+      ),
+    );
+    expect(find.byTooltip('添加'), findsOneWidget);
+    for (final label in ['分析', '股票', '数字币', '资产']) {
+      expect(find.text(label), findsOneWidget);
+    }
+  });
+  testWidgets('四入口英文大字在小屏保持添加按钮与胶囊等高', (tester) async {
+    tester.view.physicalSize = const Size(320, 667);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: Scaffold(
+            bottomNavigationBar: FloatingBottomBar(
+              selectedIndex: 0,
+              labels: const ['Analysis', 'Stocks', 'Crypto', 'Assets', 'Add'],
+              onSelected: (_) {},
+              onAdd: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    final bar = find.byType(FloatingBottomBar);
+    final capsule = tester.getRect(
+      find.descendant(of: bar, matching: find.byType(ClipRRect)).first,
+    );
+    final add = tester.getRect(find.byTooltip('Add'));
+    expect(capsule.height, closeTo(add.height, .1));
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('月度到账点按在柱形附近显示金额，不使用底部提示', (tester) async {
+    L10n.applyLanguage('zh');
+    final now = DateTime.now();
+    for (final brightness in [Brightness.light, Brightness.dark]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: AnalysisPage(
+              stocks: [stock(symbol: 'AAPL')],
+              operations: const {},
+              dividends: {
+                'AAPL': [
+                  DividendRecord(
+                    date: DateTime(now.year, 1, 2),
+                    amount: 1,
+                    shares: 10,
+                    receivedAmount: 12.34,
+                    currency: 'USD',
+                  ),
+                ],
+              },
+              currency: 'USD',
+              active: false,
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(FilterPill, L10n.t('analysisAnnual')),
+      );
+      await tester.pumpAndSettle();
+      final bar = find.byKey(const ValueKey('monthly-bar-0'));
+      await tester.tap(bar);
+      await tester.pumpAndSettle();
+      final tip = find.textContaining('\n\$12.34', findRichText: true);
+      expect(tip, findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(tester.getRect(tip).bottom, lessThan(tester.getRect(bar).top));
+      await tester.tap(find.byKey(const ValueKey('monthly-bar-11')));
+      await tester.pumpAndSettle();
+      expect(tip, findsNothing);
+      expect(
+        find.textContaining('\n\$0.00', findRichText: true),
+        findsOneWidget,
+      );
+      PrivacyService.instance.hideAmounts.value = true;
+      await tester.pumpAndSettle();
+      expect(find.textContaining('\n\$0.00', findRichText: true), findsNothing);
+      await tester.tap(bar);
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('\n\$12.34', findRichText: true),
+        findsNothing,
+      );
+      PrivacyService.instance.hideAmounts.value = false;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
+  testWidgets('隐藏金额同时隐藏年度图形与无障碍金额', (tester) async {
+    L10n.applyLanguage('zh');
+    final now = DateTime.now(), security = stock(symbol: 'AAPL');
+    final service = FixtureDividendService(
+      DividendAnnouncement(
+        symbol: 'AAPL',
+        source: 'test',
+        sourceUrl: 'https://example.com',
+        fetchedAt: now,
+      ),
+    );
+    addTearDown(service.dispose);
+    PrivacyService.instance.hideAmounts.value = true;
+    addTearDown(() => PrivacyService.instance.hideAmounts.value = false);
+    final semantics = tester.ensureSemantics();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: Scaffold(
+          body: AnalysisPage(
+            stocks: [security],
+            operations: const {},
+            dividends: {
+              'AAPL': [
+                DividendRecord(
+                  date: now,
+                  amount: 1,
+                  shares: 10,
+                  currency: 'USD',
+                ),
+              ],
+            },
+            currency: 'USD',
+            active: true,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            service: service,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilterPill, L10n.t('analysisAnnual')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(r'$10'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp(r'\$10')), findsNothing);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+}

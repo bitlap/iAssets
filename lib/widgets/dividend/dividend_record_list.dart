@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/l10n.dart';
 import 'package:intl/intl.dart';
 import '../../models/stock_model.dart';
 import '../common/app_colors.dart';
@@ -51,7 +52,6 @@ class _DividendRecordItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sym = CurrencyUtil.getSymbol(currency);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Row(
@@ -81,7 +81,7 @@ class _DividendRecordItem extends StatelessWidget {
                     ),
                     const Spacer(),
                     SensitiveText(
-                      '${StockConfig.recordsDivLabel}: $sym${CurrencyUtil.formatCompact(record.afterTaxAmount)}',
+                      '${StockConfig.recordsDivLabel}: ${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, compact: true)} ${record.currency}',
                       style: TextStyles.whiteBold12.copyWith(
                         color: AppColors.warning,
                       ),
@@ -90,7 +90,9 @@ class _DividendRecordItem extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 SensitiveText(
-                  '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
+                  record.receivedAmount != null
+                      ? L10n.t('dividendReceivedAmount')
+                      : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
                   style: TextStyles.caption,
                 ),
               ],

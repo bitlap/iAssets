@@ -53,9 +53,10 @@ class StockQuoteService {
     // 腾讯逐个查
     final tencentFailed = <StockSearchResult>[];
     for (final stock in needFetch) {
+      final requestedAt = DateTime.now();
       final quote = await _tencent.fetchQuote(stock);
       if (quote != null) {
-        _setCache(stock.secid, quote);
+        _setCache(stock.secid, quote, requestedAt);
         result[stock.secid] = quote;
       } else {
         tencentFailed.add(stock);
@@ -69,8 +70,9 @@ class StockQuoteService {
         .where((stock) => !MarketUtil.isUKMarket(stock.market))
         .toList();
     if (eastMoneyStocks.isNotEmpty) {
+      final requestedAt = DateTime.now();
       await _eastMoney.fetchBatch(eastMoneyStocks, (secid, quote) {
-        _setCache(secid, quote);
+        _setCache(secid, quote, requestedAt);
         result[secid] = quote;
       });
     }
@@ -84,9 +86,10 @@ class StockQuoteService {
                 _yahoo.supports(stock.market),
           )
           .map((stock) async {
+            final requestedAt = DateTime.now();
             final quote = await _yahoo.fetchQuote(stock);
             if (quote != null) {
-              _setCache(stock.secid, quote);
+              _setCache(stock.secid, quote, requestedAt);
               result[stock.secid] = quote;
             }
           }),
@@ -110,8 +113,11 @@ class StockQuoteService {
     return urls.isEmpty ? null : urls.first;
   }
 
-  void _setCache(String secid, StockQuote quote) {
-    _cacheTime[secid] = DateTime.now();
+  /// 缓存中的行情仍使用实际请求时间，读取缓存不刷新时间。
+  DateTime? requestedAt(String secid) => _cacheTime[secid];
+
+  void _setCache(String secid, StockQuote quote, DateTime requestedAt) {
+    _cacheTime[secid] = requestedAt;
     _cacheValue[secid] = quote;
   }
 }

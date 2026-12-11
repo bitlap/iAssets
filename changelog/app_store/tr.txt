@@ -3,10 +3,12 @@ iAssets — Varlıklar net, kayıtlar kolay
 Hisse, kripto ve diğer varlıklarınızı tek uygulamada görün; toplam değer, dağılım ve getirileri kolayca takip edin.
 
 Temel Özellikler
-• Birden fazla piyasadaki hisse varlıklarını izleyin, alım satım ve temettüleri kaydedin, piyasa değerini ve getirileri görün
+• Birden fazla piyasada hisseleri takip edin, işlemleri ve temettüleri kaydedin, pozisyonları nihai hisse adedi ve toplam maliyete göre düzeltin, değer ve getirileri görün. Basitleştirilmiş Çince özgün adları korur; diğer diller varsa İngilizce adları tercih eder
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin
-• Nakit, mevduat, yatırımlar ve özel varlık kategorilerini yönetin; farklı para birimlerindeki varlıkları bir araya getirin
+• Nakit, mevduat, yatırım ve özel kategorileri farklı para birimlerinde yönetin; varlık işlem geçmişini inceleyin, değişiklik öncesi ve sonrasını karşılaştırıp not ekleyin
 • Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin
+
+Analiz bölümünde mevcut pozisyonları, piyasa dağılımını, yıllık vergi sonrası temettü istatistiklerini, temettü takvimini ve geçmişini görün; yaklaşan takvimi döneme göre filtreleyin. Kamuya açık tarihler ve tahminler, kontrol sonrası elle kaydedilebilen gerçek tahsilatlardan ayrı gösterilir. Fiyatlar, döviz kurları ve duyurular gecikebilir veya eksik olabilir; gerçek zamanlı ya da tam kapsam garanti edilmez. Duyurular varlıkları otomatik olarak artırmaz. Hisse kâr/zararı yalnızca uygulamada tutulan hisseleri ve kayıtları kapsar, hesabın tüm geçmiş getirisini değil. Satıştan sonra tutulan nakdi ayrı bir varlık olarak kaydedin.
 
 Gizlilik ve Kullanım
 • Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin

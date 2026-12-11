@@ -462,7 +462,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
             for (final label in [
               currency,
               for (final months in [1, 3, 6, 12, 24, 36, 60])
-                AssetConfig.durationMonths.replaceAll('{m}', '$months'),
+                AssetConfig.monthDuration(months),
             ]) {
               final painter = TextPainter(
                 text: TextSpan(
@@ -610,14 +610,8 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
               ChangePreviewRow(
                 id: 'duration',
                 label: AssetConfig.fieldDuration,
-                before: AssetConfig.durationMonths.replaceAll(
-                  '{m}',
-                  '${widget.td!.durationMonths}',
-                ),
-                after: AssetConfig.durationMonths.replaceAll(
-                  '{m}',
-                  '$durationMonths',
-                ),
+                before: AssetConfig.monthDuration(widget.td!.durationMonths),
+                after: AssetConfig.monthDuration(durationMonths),
                 sensitive: false,
               ),
               ChangePreviewRow(
@@ -941,7 +935,10 @@ Widget _dateButton(DateTime date, VoidCallback onTap) {
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}',
+                DateFormat(
+                  StockConfig.recordsDatePattern,
+                  L10n.intlLocale,
+                ).format(date),
                 style: TextStyles.subtitleRegular,
               ),
             ),
@@ -991,7 +988,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
                 child: AppMenuSelection(
                   selected: isSel,
                   child: Text(
-                    AssetConfig.durationMonths.replaceAll('{m}', '$m'),
+                    AssetConfig.monthDuration(m),
                     style: TextStyles.subtitle.copyWith(
                       fontWeight: isSel ? FontWeight.w600 : FontWeight.normal,
                     ),
@@ -1020,7 +1017,7 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
             children: [
               Flexible(
                 child: Text(
-                  AssetConfig.durationMonths.replaceAll('{m}', '$selected'),
+                  AssetConfig.monthDuration(selected),
                   style: TextStyles.inputText,
                 ),
               ),

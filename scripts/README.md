@@ -51,7 +51,7 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 ## App Store 与 TestFlight 文案
 
-App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
+App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
 
 TestFlight 的 What to Test 保留两条测试重点与必要限制，可按构建选择省略重复的版本日志。生成方式、历史构建保护和翻译规则见 [测试说明维护](../changelog/testflight/README.md)。
 
@@ -92,4 +92,4 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 真机/沙盒验证建议覆盖：首次购买、取消、待批准购买、恢复、跨设备恢复、订阅到期、续订、退款撤销、宽限期、订阅转买断，以及网络断开/恢复；生产环境老用户凭据单独记录验证状态。未完成的项目如实标记，不要求用户先提供人工验收证明才能继续已授权送审。Flutter 单元测试中的模拟权益不代表真实付款链路已验证。
 
-README 截图使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>`，仅允许专用 UI／README 模拟器。脚本调用真实 App 入口和页面，以演示接口代替行情和交易所请求，不使用真实凭证。默认采集 40 张，包括四组中英文／黑白主题的 8 个既有功能页面、设置货币及收起分类状态；`--details-only` 仅更新自定义股票与资产的 12 张原图；`--summary-only` 定向采集中文黑白主题的三页汇总、收益图展开、数字币现货／合约及分类状态，共 14 张，不与前者混用。原图先存本地忽略目录，采集清单记录源码 SHA、未提交文件、时间、PNG 尺寸和校验值；仅挑选 README 与发布展示实际使用的 6 张，以无损 WebP 更新 `docs/images/`；不将所有语言、主题和设备组合加入仓库。仓库的 `manifest.json` 只记录保留图片的来源及尺寸，其余评审截图留在本地忽略目录，只在 README 中嵌入图片；此脚本不构建发布包或上传。
+README 截图使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>`，仅允许专用 UI／README 模拟器。脚本调用真实 App 入口和页面，以演示接口代替行情和交易所请求，不使用真实凭证。每台设备只采集股息日历、年度统计、持仓分析、股票、数字币、资产六个页面，简体、英文、繁体全部使用白色主题，共 18 张。手机和 iPad 顺序采集后，以原始分辨率无损 WebP 更新 `docs/images/`，只保留这六个场景的 36 张图片，README 展示其中六张简体手机版；旧的股息、自定义股票等场景不再保留。原始 PNG 和评审截图留在本地忽略目录，采集清单记录源码 SHA、未提交文件、时间、设备、尺寸与校验值，仓库 `manifest.json` 记录全部保留图片的来源。其他 Markdown 文档不嵌入图片；此脚本不构建发布包或上传。

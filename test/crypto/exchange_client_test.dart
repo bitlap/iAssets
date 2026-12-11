@@ -23,8 +23,12 @@ void main() {
     'Spot lead reads all free plus locked balances and makes no Futures calls',
     () async {
       final paths = <String>[];
+      final requestedAt = DateTime.utc(2026, 12, 11, 12);
+      var clock = requestedAt;
       final client = ExchangeClient(
+        clock: () => clock,
         client: MockClient((request) async {
+          clock = clock.add(const Duration(seconds: 1));
           paths.add(request.url.path);
           return switch (request.url.path) {
             '/api/v3/account' => json({
@@ -63,6 +67,7 @@ void main() {
         ),
       );
       expect(snapshot.accountId, 'spot:spot-project-A');
+      expect(snapshot.updatedAt, requestedAt);
       expect(snapshot.balances.length, 2);
       expect(snapshot.balances.first.quantity, amount('.125'));
       expect(snapshot.balances.first.available, amount('.1'));

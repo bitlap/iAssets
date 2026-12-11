@@ -28,9 +28,9 @@ import 'edit_delete_dialogs.dart';
 import 'search_stock_dialog.dart';
 import 'add_stock_sheet.dart';
 import 'stock_header_card.dart';
-import '../dividend/global_dividend_page.dart';
 import '../common/backup_dialog.dart';
 import '../settings_page.dart';
+import 'trade_entry_sheet.dart';
 import '../../services/pro_service.dart';
 import '../pro/pro_page.dart';
 
@@ -63,6 +63,51 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   final Map<String, List<OperationRecord>> _operationRecords = {};
   // 每只股票的派息记录
   final Map<String, List<DividendRecord>> _dividendRecords = {};
+  Map<String, List<DividendRecord>> get dividendRecords =>
+      Map.unmodifiable(_dividendRecords);
+  Map<String, List<OperationRecord>> get operationRecords =>
+      Map.unmodifiable(_operationRecords);
+
+  /// 所有派息登记共用表单、权益检查及原子保存。
+  void showDividendEntry(StockModel stock, DividendRecord? initial) {
+    if (!_canUseStock(stock)) return;
+    showAppBottomSheet<void>(
+      context: context,
+      builder: (ctx) => TradeEntrySheet(
+        stock: stock,
+        mode: TradeEntryMode.dividend,
+        initialDividend: initial,
+        canSelectCurrency: true,
+        onDividend: (record) async {
+          if (!_canUseStock(stock)) return;
+          if (record.announcementId != null &&
+              (_dividendRecords[stock.symbol] ?? []).any(
+                (r) => r.announcementId == record.announcementId,
+              )) {
+            return;
+          }
+          try {
+            await _refreshInFlight;
+            await _saveAll();
+            if (!mounted || !_canUseStock(stock)) return;
+            final updated = [...?_dividendRecords[stock.symbol], record];
+            await IcloudStorage.saveDividendRecords({
+              ..._dividendRecords,
+              stock.symbol: updated,
+            });
+            if (!mounted) return;
+            setState(() => _dividendRecords[stock.symbol] = updated);
+            widget.onHeaderChanged?.call();
+            if (ctx.mounted) Navigator.pop(ctx);
+          } catch (_) {
+            if (ctx.mounted) {
+              CenterToast.error(ctx, AssetConfig.assetSaveFailed);
+            }
+          }
+        },
+      ),
+    );
+  }
 
   // 行情服务实例和定时刷新
   final StockQuoteService _quoteService = StockQuoteService();
@@ -90,7 +135,17 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Future<void> _saveInFlight = Future.value();
 
   final ScrollController _scrollController = ScrollController();
-  DateTime? _lastRefreshTime;
+  // 汇总采用现有行情中最早的请求时间，避免部分刷新掩盖旧行情。
+  DateTime? get _lastRefreshTime {
+    final times =
+        stocks
+            .where((stock) => !stock.isCustom)
+            .map((stock) => _quoteService.requestedAt(stock.secid))
+            .whereType<DateTime>()
+            .toList()
+          ..sort();
+    return times.isEmpty ? null : times.first;
+  }
 
   @override
   bool get wantKeepAlive => true;
@@ -156,7 +211,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             ),
           )
           .toList();
-      _lastRefreshTime = DateTime.now();
     });
     widget.onHeaderChanged?.call();
     await _loadTodayBaseline();
@@ -274,7 +328,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       );
       await _loadTodayBaseline();
       if (mounted) {
-        setState(() => _lastRefreshTime = DateTime.now());
         widget.onHeaderChanged?.call();
         _scrollController.animateTo(
           0,
@@ -308,7 +361,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
     await _loadTodayBaseline();
     if (mounted) {
-      setState(() => _lastRefreshTime = DateTime.now());
       widget.onHeaderChanged?.call();
       _scrollController.animateTo(
         0,
@@ -357,7 +409,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       );
   double get totalAfterTaxDividends => _assetSummary.totalAfterTaxDividends;
   String get headerSubtitle => _buildSubtitle();
-  void showDividendOverview() => _showDividendOverview();
+  Future<void> refreshData() => _refreshAll();
   void showBackupDialog() => _showBackupDialog();
   void showSettingsPage() => _showSettingsPage();
   double get totalSellAmount => _assetSummary.totalSellAmount;
@@ -644,33 +696,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
-    showModalBottomSheet(
-      context: context,
-      sheetAnimationStyle: appSheetAnimationStyle(context),
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => DividendDialog(
-        stock: stock,
-        onConfirm: (date, amountPerShare, taxRate, shares) {
-          if (!_canUseStock(stock)) return;
-          setState(() {
-            final record = DividendRecord(
-              date: date,
-              amount: amountPerShare,
-              shares: shares,
-              taxRate: taxRate,
-              currency: stock.currency,
-            );
-            _dividendRecords.putIfAbsent(stock.symbol, () => []);
-            _dividendRecords[stock.symbol]!.add(record);
-          });
-          _markDirty();
-          Navigator.pop(context);
-          CenterToast.success(context, StockConfig.dividendSuccess);
-        },
-      ),
-    );
+    showDividendEntry(stock, null);
   }
 
   void _showEditDialog(StockModel stock, {required bool isAdd}) {
@@ -861,23 +887,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     } else {
       await _syncStockData();
     }
-  }
-
-  /// 打开全局股息页面
-  void _showDividendOverview() {
-    _collapseExpandedStock();
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => GlobalDividendPage(
-          stocks: stocks,
-          operationRecords: _operationRecords,
-          dividendRecords: _dividendRecords,
-          selectedCurrency: selectedCurrency,
-          onRefresh: _refreshAll,
-        ),
-      ),
-    );
   }
 
   /// 打开数据备份弹窗

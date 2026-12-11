@@ -85,7 +85,11 @@ class StockCard extends StatelessWidget {
                               ],
                               Flexible(
                                 child: SensitiveText(
-                                  '${CurrencyUtil.getSymbol(stock.currency)}${CurrencyUtil.formatCompact(stock.totalValue)}',
+                                  CurrencyUtil.formatMoney(
+                                    stock.totalValue,
+                                    stock.currency,
+                                    compact: true,
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyles.valueSmall.copyWith(

@@ -15,7 +15,6 @@ AnimatedHomeHeader header({double page = 0, ValueChanged<String>? selected}) =>
       cryptoSubtitle: '',
       assetTitle: L10n.t('tabAsset'),
       assetSubtitle: '最近更新：2026-12-09 21:30',
-      onDividendOverview: () => selected?.call('dividends'),
       onBackup: () => selected?.call('backup'),
       onSettings: () => selected?.call('settings'),
       onPrivacy: () {
@@ -119,7 +118,6 @@ void main() {
       );
       final menu = find.byKey(const ValueKey('home-actions-menu'));
       for (final item in [
-        ('股息记录', 'dividends', Icons.payments_outlined),
         ('导入导出', 'backup', Icons.import_export),
         ('系统设置', 'settings', Icons.settings_outlined),
         ('隐藏金额', 'privacy', Icons.shield_outlined),
@@ -128,11 +126,12 @@ void main() {
         final count = selections.length;
         await tester.tap(menu);
         await tester.pumpAndSettle();
+        expect(find.text(L10n.t('dividendOverviewTitle')), findsNothing);
         expect(find.byIcon(item.$3), findsOneWidget);
         final option = find.byWidgetPredicate((w) => w is PopupMenuItem).first;
         final bounds = tester.getRect(option);
-        final iconBounds = tester.getRect(find.byIcon(Icons.payments_outlined));
-        final textBounds = tester.getRect(find.text('股息记录'));
+        final iconBounds = tester.getRect(find.byIcon(Icons.import_export));
+        final textBounds = tester.getRect(find.text('导入导出'));
         expect(iconBounds.left - bounds.left, closeTo(12, .01));
         expect(bounds.right - textBounds.right, closeTo(12, 1));
         expect(
@@ -183,7 +182,6 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('home-actions-menu')));
       await tester.pumpAndSettle();
       for (final key in [
-        'dividendOverviewTitle',
         'homeMenuImportExport',
         'privacyHideAmounts',
         'homeMenuSettings',

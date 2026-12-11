@@ -168,7 +168,8 @@ class StockConfig {
   static String get recordsEmptyOp => L10n.t('recordsEmptyOp');
   static String get recordsEmptyOpHint => L10n.t('recordsEmptyOpHint');
   static String get recordsEmptyDiv => L10n.t('recordsEmptyDiv');
-  static String get recordsEmptyDivHint => L10n.t('recordsEmptyDivHint');
+  static String get recordsEmptyDivHint =>
+      L10n.t('recordsEmptyDivHint').replaceAll('{action}', stockMore);
   static String get profitNoData => L10n.t('profitNoData');
   static String get stockMarketTitle => L10n.t('stockMarketTitle');
   static String get filterMarketTitle => L10n.t('filterMarketTitle');
@@ -234,7 +235,7 @@ class StockConfig {
   static String get dividendOverviewTitle => L10n.t('dividendOverviewTitle');
   static String get dividendOverviewEmpty => L10n.t('dividendOverviewEmpty');
   static String get dividendOverviewEmptyHint =>
-      L10n.t('dividendOverviewEmptyHint');
+      L10n.t('dividendOverviewEmptyHint').replaceAll('{action}', stockMore);
   static String get dividendTabByStock => L10n.t('dividendTabByStock');
   static String get dividendTabByRecord => L10n.t('dividendTabByRecord');
   static String get dividendCostYield => L10n.t('dividendCostYield');

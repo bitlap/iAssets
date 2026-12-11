@@ -55,6 +55,13 @@ void main() {
           if (find.byType(StockCard).evaluate().length == 2) break;
         }
         final summary = tester.getRect(find.byType(StockHeaderCard));
+        expect(
+          tester
+              .state<StockPortfolioPageState>(find.byType(StockPortfolioPage))
+              .lastRefreshedAt,
+          isNull,
+          reason: '只加载本地自定义股票，不应伪造行情请求时间',
+        );
         final header = tester.getRect(find.byType(StockListHeader));
         final cards = find.byType(StockCard);
         Rect surface(int index) => tester.getRect(

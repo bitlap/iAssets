@@ -91,7 +91,9 @@ class CryptoPageState extends State<CryptoPage>
       widget.currency,
     );
     if (amount == null) return L10n.t('exchangeRateCannotValue');
-    return '${showSymbol ? CurrencyUtil.getSymbol(widget.currency) : ''}${CurrencyUtil.formatCompact(amount)}';
+    return showSymbol
+        ? CurrencyUtil.formatMoney(amount, widget.currency, compact: true)
+        : CurrencyUtil.formatCompact(amount);
   }
 
   Decimal? _categoryAmount(CryptoWalletKind kind) {
@@ -117,8 +119,9 @@ class CryptoPageState extends State<CryptoPage>
     return total;
   }
 
-  String _decimal(Decimal? value) =>
-      value == null ? '--' : value.truncate(scale: 8).toString();
+  String _decimal(Decimal? value) => value == null
+      ? '--'
+      : CurrencyUtil.localizeNumericText(value.truncate(scale: 8).toString());
 
   String _money(Decimal? usd) {
     if (usd == null) return L10n.t('cryptoUnknown');
@@ -130,7 +133,10 @@ class CryptoPageState extends State<CryptoPage>
     );
     if (rawRate == null) return L10n.t('exchangeRateCannotValue');
     final rate = Decimal.parse(rawRate.toString());
-    return '${CurrencyUtil.getSymbol(widget.currency)}${_decimal(usd * rate)}';
+    return CurrencyUtil.moneyFromNumericText(
+      _decimal(usd * rate),
+      widget.currency,
+    );
   }
 
   @override

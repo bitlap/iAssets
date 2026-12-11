@@ -3,10 +3,12 @@ iAssets — Tài sản rõ ràng, ghi chép dễ dàng
 Xem cổ phiếu, tiền mã hóa và các tài sản khác trong một ứng dụng, với tổng giá trị, phân bổ và lợi nhuận rõ ràng.
 
 Tính năng chính
-• Theo dõi cổ phiếu trên nhiều thị trường, ghi lại giao dịch mua bán và cổ tức, xem giá trị thị trường và lợi nhuận
+• Theo dõi cổ phiếu trên nhiều thị trường, ghi giao dịch và cổ tức, điều chỉnh vị thế theo số cổ phiếu cuối cùng và tổng giá vốn, xem giá trị và lợi nhuận. Giao diện tiếng Trung giản thể giữ tên nguồn; các ngôn ngữ khác ưu tiên tên tiếng Anh nếu có, nếu không giữ tên gốc
 • Xem tài sản giao ngay, hợp đồng tương lai và nhà giao dịch dẫn dắt trên Binance qua API chỉ đọc
-• Quản lý tiền mặt, tiền gửi, khoản đầu tư và danh mục tài sản tùy chỉnh, tổng hợp tài sản bằng nhiều loại tiền tệ
+• Quản lý tiền mặt, tiền gửi, đầu tư và danh mục tùy chỉnh bằng nhiều loại tiền; xem lịch sử thao tác tài sản, so sánh trước và sau thay đổi và thêm ghi chú
 • Xem nhanh tổng quan tài sản bằng tiện ích trên Màn hình chính và Màn hình khóa
+
+Phân tích hiển thị vị thế hiện tại, phân bổ thị trường, thống kê cổ tức hằng năm sau thuế, lịch và lịch sử cổ tức, cùng bộ lọc thời gian cho các sự kiện sắp tới. Lịch và ước tính từ nguồn công khai tách biệt với khoản thực nhận, có thể ghi thủ công sau khi kiểm tra. Giá, tỷ giá và thông báo có thể chậm hoặc thiếu; không bảo đảm thời gian thực hay phạm vi đầy đủ. Thông báo không tự động làm tăng tài sản. Lãi/lỗ cổ phiếu chỉ phản ánh cổ phiếu và bản ghi còn lưu trong ứng dụng, không phải toàn bộ lợi nhuận lịch sử của tài khoản. Ghi riêng tiền mặt còn giữ sau khi bán thành tài sản.
 
 Quyền riêng tư và trải nghiệm
 • Khóa ứng dụng bằng Face ID / Touch ID và ẩn số tiền bằng một lần chạm

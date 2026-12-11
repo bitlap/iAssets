@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -77,7 +78,7 @@ class DividendStockSection extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${item.symbol} · ${item.recordCount} ${item.recordCount == 1 ? StockConfig.dividendRecordCountOne : StockConfig.dividendRecordCount}',
+                  '${item.symbol} · ${item.recordCount} ${L10n.counted('dividendRecordCount', item.recordCount)}',
                   style: TextStyles.bodySmall,
                 ),
               ],
@@ -101,7 +102,7 @@ class DividendStockSection extends StatelessWidget {
           Expanded(
             child: YieldTile(
               label: StockConfig.dividendCostYield,
-              value: '${item.costDividendYield.toStringAsFixed(2)}%',
+              value: '${CurrencyUtil.formatDecimal(item.costDividendYield)}%',
               valueColor: AppColors.success,
             ),
           ),
@@ -109,7 +110,7 @@ class DividendStockSection extends StatelessWidget {
           Expanded(
             child: YieldTile(
               label: StockConfig.dividendMarketYield,
-              value: '${item.marketDividendYield.toStringAsFixed(2)}%',
+              value: '${CurrencyUtil.formatDecimal(item.marketDividendYield)}%',
               valueColor: AppColors.danger,
             ),
           ),
@@ -119,7 +120,6 @@ class DividendStockSection extends StatelessWidget {
   }
 
   Widget _buildDetailRow() {
-    final sym = CurrencyUtil.getSymbol(item.currency);
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
       child: Row(
@@ -127,19 +127,31 @@ class DividendStockSection extends StatelessWidget {
           Expanded(
             child: _buildDetailCell(
               StockConfig.dividendTotalAfterTax,
-              '$sym${CurrencyUtil.formatCompact(item.totalAfterTaxDividends)}',
+              CurrencyUtil.formatMoney(
+                item.totalAfterTaxDividends,
+                item.currency,
+                compact: true,
+              ),
             ),
           ),
           Expanded(
             child: _buildDetailCell(
               StockConfig.dividendCurrentCost,
-              '$sym${CurrencyUtil.formatCompact(item.currentCost)}',
+              CurrencyUtil.formatMoney(
+                item.currentCost,
+                item.currency,
+                compact: true,
+              ),
             ),
           ),
           Expanded(
             child: _buildDetailCell(
               StockConfig.dividendCurrentValue,
-              '$sym${CurrencyUtil.formatCompact(item.currentMarketValue)}',
+              CurrencyUtil.formatMoney(
+                item.currentMarketValue,
+                item.currency,
+                compact: true,
+              ),
             ),
           ),
         ],

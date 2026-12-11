@@ -77,15 +77,21 @@ class RecordCardSizing {
             : record.amount > 0
             ? '${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}'
             : '-',
-        '${CurrencyUtil.getSymbol(stock.currency)}${CurrencyUtil.formatRate(record.adjustment?.cost ?? record.amount * record.shares)}',
+        CurrencyUtil.formatMoney(
+          record.adjustment?.cost ?? record.amount * record.shares,
+          stock.currency,
+          digits: 4,
+        ),
         record.operationTime,
         TextStyles.smallBold,
       );
     }
     for (final record in dividends) {
       include(
-        '${CurrencyUtil.getSymbol(stock.currency)}${CurrencyUtil.formatRate(record.totalAmount)}',
-        '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
+        '${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, digits: 4)} ${record.currency}',
+        record.receivedAmount != null
+            ? L10n.t('dividendReceivedAmount')
+            : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
         DateFormat(StockConfig.recordsDatePattern).format(record.date),
         record.operationTime,
         TextStyles.caption,

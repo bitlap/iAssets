@@ -24,6 +24,10 @@ import '../common/sensitive_text.dart';
 
 enum TradeEntryMode { open, add, reduce, dividend }
 
+// 沿用四位展示；公告及实际到账有更多小数时保留，不在预填或编辑时截断。
+String _dividendInput(double value) =>
+    NumberFormat('0.0000############', 'en_US').format(value);
+
 /// 开仓、加仓、减仓和派息共用的记录表单。
 /// 行情仅供参考，后台刷新不得覆盖用户输入。
 class TradeEntrySheet extends StatefulWidget {
@@ -31,6 +35,7 @@ class TradeEntrySheet extends StatefulWidget {
   final TradeEntryMode mode;
   final bool canSelectCurrency;
   final DividendRecord? dividend;
+  final DividendRecord? initialDividend;
   final FutureOr<void> Function(
     double price,
     double shares,
@@ -45,6 +50,7 @@ class TradeEntrySheet extends StatefulWidget {
     required this.mode,
     this.canSelectCurrency = false,
     this.dividend,
+    this.initialDividend,
     this.onTrade,
     this.onDividend,
   });
@@ -53,7 +59,7 @@ class TradeEntrySheet extends StatefulWidget {
 }
 
 class _TradeEntrySheetState extends State<TradeEntrySheet> {
-  late final TextEditingController _price, _shares, _fee;
+  late final TextEditingController _price, _shares, _fee, _received;
   late String _currency, _referenceCurrency;
   late double _referencePrice;
   int _priceRevision = 0, _referenceRequest = 0;
@@ -63,7 +69,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     _q,
     _f,
     _currency,
-    if (_dividend) ...[DateUtils.dateOnly(_date), _tax],
+    if (_dividend) ...[DateUtils.dateOnly(_date), _tax, _actualReceived],
   ];
   bool get _canSave => _changes.hasChanges(_draft) && _error == null;
   late DateTime _date;
@@ -79,6 +85,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   bool get _sell => widget.mode == TradeEntryMode.reduce;
   double? get _p => CurrencyUtil.parseInput(_price.text);
   double? get _q => CurrencyUtil.parseInput(_shares.text);
+  double? get _actualReceived => _received.text.trim().isEmpty
+      ? null
+      : CurrencyUtil.parseInput(_received.text);
   double? get _f => _fee.text.isEmpty ? 0 : CurrencyUtil.parseInput(_fee.text);
   bool get _closed =>
       _sell && _q != null && (_q! - widget.stock.shares).abs() < 1e-9;
@@ -97,7 +106,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   @override
   void initState() {
     super.initState();
-    final record = widget.dividend;
+    final record = widget.dividend ?? widget.initialDividend;
     _currency = record?.currency ?? widget.stock.currency;
     _referencePrice = widget.stock.currentPrice;
     _referenceCurrency = widget.stock.currency;
@@ -107,21 +116,29 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       text: _dividend
           ? record == null
                 ? ''
-                : CurrencyUtil.formatInput(record.amount)
+                : _dividendInput(record.amount)
           : widget.stock.currentPrice > 0
           ? CurrencyUtil.formatInput(widget.stock.currentPrice)
           : '',
     );
     _shares = TextEditingController(
       text: _dividend
-          ? CurrencyUtil.formatInput(record?.shares ?? widget.stock.shares)
+          ? _dividendInput(record?.shares ?? widget.stock.shares)
           : '',
     );
     _fee = TextEditingController();
+    _received = TextEditingController(
+      text: record?.receivedAmount == null
+          ? ''
+          : _dividendInput(record!.receivedAmount!),
+    );
+    _received.addListener(_changed);
     _price.addListener(_priceChanged);
     _shares.addListener(_changed);
     _fee.addListener(_feeChanged);
-    _changes = FormChangeTracker(_draft);
+    _changes = FormChangeTracker(
+      widget.initialDividend == null ? _draft : const [],
+    );
     if (!_dividend) _loadFee();
   }
 
@@ -161,6 +178,16 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   }
 
   String? get _error {
+    if (_dividend &&
+        _received.text.trim().isNotEmpty &&
+        (_actualReceived == null || _actualReceived! < 0)) {
+      return StockConfig.editInvalidInput;
+    }
+    if (_dividend &&
+        widget.initialDividend != null &&
+        DateUtils.dateOnly(_date).isAfter(DateUtils.dateOnly(DateTime.now()))) {
+      return L10n.t('analysisReceiptDateError');
+    }
     if (_p == null || _p! <= 0 || _q == null || _q! <= 0) {
       return StockConfig.editInvalidInput;
     }
@@ -186,7 +213,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     // 缺少汇率时显示原报价币种，不能只替换货币符号。
     final currency = rate == null ? _referenceCurrency : _currency;
     final price = rate == null ? _referencePrice : _referencePrice * rate;
-    return '${L10n.t('entryReferencePrice')}: ${CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatRate(price)}';
+    return '${L10n.t('entryReferencePrice')}: ${CurrencyUtil.formatMoney(price, currency, digits: 4)}';
   }
 
   Future<void> _useReference() async {
@@ -261,6 +288,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
         await widget.onDividend?.call(
           old == null
               ? DividendRecord(
+                  receivedAmount: _actualReceived,
+                  announcementId: widget.initialDividend?.announcementId,
                   date: _date,
                   amount: _p!,
                   shares: _q!,
@@ -268,6 +297,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                   currency: _currency,
                 )
               : old.copyWith(
+                  receivedAmount: _actualReceived,
+                  clearReceivedAmount: _actualReceived == null,
                   date: _date,
                   amount: _p!,
                   shares: _q!,
@@ -297,8 +328,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     foregroundColor: AppColors.accent,
   );
 
-  String _money(double value) =>
-      '${CurrencyUtil.getSymbol(_currency)}${CurrencyUtil.formatDecimal(value)}';
+  String _money(double value) => CurrencyUtil.formatMoney(value, _currency);
   Widget _row(String label, String value) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 3),
     child: Row(
@@ -321,7 +351,11 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     final valid = _error == null;
     final gross = valid ? _p! * _q! : double.nan;
     final fee = _dividend ? gross * _tax : _f ?? 0;
-    final total = _dividend || _sell ? gross - fee : gross + fee;
+    final total = _dividend
+        ? _actualReceived ?? gross - fee
+        : _sell
+        ? gross - fee
+        : gross + fee;
     final after =
         (widget.mode == TradeEntryMode.open ? 0.0 : widget.stock.shares) +
         (_sell ? -(_q ?? 0.0) : _q ?? 0.0);
@@ -506,6 +540,18 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                         ),
                       ],
                     ),
+                    if (_dividend) ...[
+                      const SizedBox(height: AppFormSpacing.field),
+                      AppFormFieldGroup(
+                        label: L10n.t('dividendReceivedAmount'),
+                        helper: L10n.t('dividendReceivedHint'),
+                        child: AppNumberField(
+                          key: const ValueKey('dividend-received-amount'),
+                          controller: _received,
+                          hintText: L10n.t('dividendReceivedAmount'),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: AppFormSpacing.section),
                     if (_dividend && widget.dividend != null)
                       _dividendComparison(valid, gross, fee, total)
@@ -559,7 +605,13 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                         ),
                                         SensitiveText(
                                           valid
-                                              ? '${_dividend || _sell ? '−' : '+'} ${_money(fee)}'
+                                              ? CurrencyUtil.formatMoney(
+                                                  _dividend || _sell
+                                                      ? -fee
+                                                      : fee,
+                                                  _currency,
+                                                  showPositiveSign: true,
+                                                )
                                               : '—',
                                           style: TextStyles.body13,
                                           textAlign: TextAlign.end,
@@ -620,7 +672,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           ),
                         ),
                       ),
-                    if (_submitted && _error != null)
+                    if ((_submitted || widget.initialDividend != null) &&
+                        _error != null)
                       Padding(
                         padding: const EdgeInsets.only(
                           top: AppFormSpacing.action,
@@ -734,6 +787,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     _price.dispose();
     _shares.dispose();
     _fee.dispose();
+    _received.dispose();
     super.dispose();
   }
 }

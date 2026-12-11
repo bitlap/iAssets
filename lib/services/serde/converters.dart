@@ -8,7 +8,8 @@ List<Map<String, dynamic>> stocksToJson(List<StockModel> stocks) {
       .map(
         (s) => {
           'symbol': s.symbol,
-          'companyName': s.companyName,
+          'companyName': s.originalCompanyName,
+          if (s.englishName != null) 'englishName': s.englishName,
           'currentPrice': s.currentPrice,
           'shares': s.shares,
           'totalValue': s.totalValue,
@@ -32,6 +33,9 @@ List<StockModel> stocksFromJson(List<Map<String, dynamic>> json) {
         (j) => StockModel(
           symbol: j['symbol'] as String,
           companyName: j['companyName'] as String,
+          englishName: j['englishName'] is String
+              ? j['englishName'] as String
+              : null,
           currentPrice: (j['currentPrice'] as num).toDouble(),
           shares: (j['shares'] as num).toDouble(),
           totalValue: (j['totalValue'] as num).toDouble(),
@@ -133,6 +137,10 @@ List<Map<String, dynamic>> dividendRecordsToJson(
                   'amount': r.amount,
                   'shares': r.shares,
                   'taxRate': r.taxRate,
+                  if (r.receivedAmount != null)
+                    'receivedAmount': r.receivedAmount,
+                  if (r.announcementId != null)
+                    'announcementId': r.announcementId,
                   'currency': r.currency,
                 },
               )
@@ -158,6 +166,8 @@ Map<String, List<DividendRecord>> dividendRecordsFromJson(
     map[entry['symbol'] as String] = (entry['records'] as List)
         .map(
           (r) => DividendRecord(
+            receivedAmount: (r['receivedAmount'] as num?)?.toDouble(),
+            announcementId: r['announcementId'] as String?,
             date: r.containsKey('date')
                 ? DateTime.parse(r['date'] as String)
                 : DateTime.now(),

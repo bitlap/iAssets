@@ -202,10 +202,22 @@ void main() {
     await tester.enterText(find.byType(TextField).first, '1.250000');
     await tester.pump();
     expect(canSave(tester), isFalse);
-    await tester.enterText(find.byType(TextField).last, '11');
+    await tester.enterText(
+      find.descendant(
+        of: find.byKey(const ValueKey('trade-shares-group')),
+        matching: find.byType(TextField),
+      ),
+      '11',
+    );
     await tester.pump();
     expect(canSave(tester), isTrue);
-    await tester.enterText(find.byType(TextField).last, '10');
+    await tester.enterText(
+      find.descendant(
+        of: find.byKey(const ValueKey('trade-shares-group')),
+        matching: find.byType(TextField),
+      ),
+      '10',
+    );
     await tester.pump();
     expect(canSave(tester), isFalse);
     final menu = find.byType(AppFilterDropdown<double>);

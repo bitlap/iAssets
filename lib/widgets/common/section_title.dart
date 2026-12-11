@@ -10,7 +10,6 @@ class SectionTitle extends StatelessWidget {
   final String subtitle;
   final VoidCallback? onAdd;
   final VoidCallback? onSettings;
-  final VoidCallback? onDividendOverview;
   final VoidCallback? onBackup;
 
   const SectionTitle({
@@ -19,7 +18,6 @@ class SectionTitle extends StatelessWidget {
     required this.subtitle,
     this.onAdd,
     this.onSettings,
-    this.onDividendOverview,
     this.onBackup,
   });
 
@@ -32,31 +30,26 @@ class SectionTitle extends StatelessWidget {
         Expanded(
           child: _HeaderTitle(title: title, subtitle: subtitle),
         ),
-        if (onDividendOverview != null ||
-            onBackup != null ||
-            onSettings != null) ...[
+        if (onBackup != null || onSettings != null) ...[
           const SizedBox(width: 8),
-          _HomeActionsMenu(
-            onDividendOverview: onDividendOverview,
-            onBackup: onBackup,
-            onSettings: onSettings,
-          ),
+          _HomeActionsMenu(onBackup: onBackup, onSettings: onSettings),
         ],
       ],
     ),
   );
 }
 
-/// 三页标题共用相同位置和字号，切换页面时仅交叉淡入文字。
+/// 首页各页标题共用相同位置和字号，切换页面时仅交叉淡入文字。
 class AnimatedHomeHeader extends StatelessWidget {
   final double page;
+  final String? analysisTitle;
+  final String? analysisSubtitle;
   final String stockTitle;
   final String stockSubtitle;
   final String cryptoTitle;
   final String cryptoSubtitle;
   final String assetTitle;
   final String assetSubtitle;
-  final VoidCallback onDividendOverview;
   final VoidCallback onBackup;
   final VoidCallback onSettings;
   final VoidCallback onPrivacy;
@@ -64,13 +57,14 @@ class AnimatedHomeHeader extends StatelessWidget {
   const AnimatedHomeHeader({
     super.key,
     required this.page,
+    this.analysisTitle,
+    this.analysisSubtitle,
     required this.stockTitle,
     required this.stockSubtitle,
     required this.cryptoTitle,
     required this.cryptoSubtitle,
     required this.assetTitle,
     required this.assetSubtitle,
-    required this.onDividendOverview,
     required this.onBackup,
     required this.onSettings,
     required this.onPrivacy,
@@ -78,7 +72,7 @@ class AnimatedHomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final progress = page.clamp(0.0, 2.0);
+    final progress = page.clamp(analysisTitle == null ? 0.0 : -1.0, 2.0);
     Widget title(String text, String subtitle, double opacity) =>
         ExcludeSemantics(
           excluding: opacity < .5,
@@ -96,10 +90,16 @@ class AnimatedHomeHeader extends StatelessWidget {
             child: Stack(
               alignment: AlignmentDirectional.topStart,
               children: [
+                if (analysisTitle != null)
+                  title(
+                    analysisTitle!,
+                    analysisSubtitle ?? '',
+                    (1 - (progress + 1).abs()).clamp(0.0, 1.0),
+                  ),
                 title(
                   stockTitle,
                   stockSubtitle,
-                  (1 - progress).clamp(0.0, 1.0),
+                  (1 - progress.abs()).clamp(0.0, 1.0),
                 ),
                 title(
                   cryptoTitle,
@@ -116,7 +116,6 @@ class AnimatedHomeHeader extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           _HomeActionsMenu(
-            onDividendOverview: onDividendOverview,
             onBackup: onBackup,
             onSettings: onSettings,
             onPrivacy: onPrivacy,
@@ -151,21 +150,15 @@ class _HeaderTitle extends StatelessWidget {
   );
 }
 
-enum _HomeAction { dividends, backup, privacy, settings }
+enum _HomeAction { backup, privacy, settings }
 
 /// 首页快捷入口统一收进原生下拉菜单，保留键盘、返回和主题行为。
 class _HomeActionsMenu extends StatelessWidget {
-  final VoidCallback? onDividendOverview;
   final VoidCallback? onBackup;
   final VoidCallback? onPrivacy;
   final VoidCallback? onSettings;
 
-  const _HomeActionsMenu({
-    this.onDividendOverview,
-    this.onBackup,
-    this.onPrivacy,
-    this.onSettings,
-  });
+  const _HomeActionsMenu({this.onBackup, this.onPrivacy, this.onSettings});
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
@@ -176,13 +169,6 @@ class _HomeActionsMenu extends StatelessWidget {
         320.0,
       );
       final actions = [
-        if (onDividendOverview != null)
-          (
-            _HomeAction.dividends,
-            Icons.payments_outlined,
-            L10n.t('dividendOverviewTitle'),
-            onDividendOverview!,
-          ),
         if (onBackup != null)
           (
             _HomeAction.backup,

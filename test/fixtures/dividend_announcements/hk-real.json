@@ -1,0 +1,68 @@
+{
+  "version": "62e49833cfea7f7a808ca0b181e31e02",
+  "result": {
+    "pages": 10,
+    "data": [
+      {
+        "SECURITY_INNER_CODE": "1000145950",
+        "SECURITY_CODE": "00700",
+        "NOTICE_DATE": "2026-11-18 00:00:00",
+        "UPDATE_DATE": "2026-11-18 00:00:00",
+        "REPORT_TYPE": "三季度分配",
+        "EX_DIVIDEND_DATE": null,
+        "DIVIDEND_DATE": null,
+        "TRANSFER_END_DATE": null,
+        "YEAR": "2026",
+        "PLAN_EXPLAIN": "未派发或宣派股息",
+        "IS_BFP": "1",
+        "SECUCODE": "00700.HK"
+      },
+      {
+        "SECURITY_INNER_CODE": "1000145950",
+        "SECURITY_CODE": "00700",
+        "NOTICE_DATE": "2026-08-12 00:00:00",
+        "UPDATE_DATE": "2026-08-12 00:00:00",
+        "REPORT_TYPE": "中期分配",
+        "EX_DIVIDEND_DATE": null,
+        "DIVIDEND_DATE": null,
+        "TRANSFER_END_DATE": null,
+        "YEAR": "2026",
+        "PLAN_EXPLAIN": "未派发或宣派股息",
+        "IS_BFP": "1",
+        "SECUCODE": "00700.HK"
+      },
+      {
+        "SECURITY_INNER_CODE": "1000145950",
+        "SECURITY_CODE": "00700",
+        "NOTICE_DATE": "2026-05-13 00:00:00",
+        "UPDATE_DATE": "2026-05-13 00:00:00",
+        "REPORT_TYPE": "一季度分配",
+        "EX_DIVIDEND_DATE": null,
+        "DIVIDEND_DATE": null,
+        "TRANSFER_END_DATE": null,
+        "YEAR": "2026",
+        "PLAN_EXPLAIN": "未派发或宣派股息",
+        "IS_BFP": "1",
+        "SECUCODE": "00700.HK"
+      },
+      {
+        "SECURITY_INNER_CODE": "1000145950",
+        "SECURITY_CODE": "00700",
+        "NOTICE_DATE": "2026-03-18 00:00:00",
+        "UPDATE_DATE": "2026-05-13 00:00:00",
+        "REPORT_TYPE": "年度分配",
+        "EX_DIVIDEND_DATE": "2026/05/15",
+        "DIVIDEND_DATE": "2026/06/01",
+        "TRANSFER_END_DATE": "2026/05/19-2026/05/20",
+        "YEAR": "2025",
+        "PLAN_EXPLAIN": "每股派港币5.3元",
+        "IS_BFP": "0",
+        "SECUCODE": "00700.HK"
+      }
+    ],
+    "count": 92
+  },
+  "success": true,
+  "message": "ok",
+  "code": 0
+}

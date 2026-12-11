@@ -380,7 +380,7 @@ void main() {
         EnginePhase.sendSemanticsUpdate,
         const Duration(seconds: 30),
       );
-      await sheet(DividendDialog(stock: stock, onConfirm: (_, _, _, _) {}));
+      await sheet(DividendDialog(stock: stock, onConfirm: (_) {}));
       await type(find.byType(TextField).at(0), '0.25');
       await type(find.byType(TextField).at(1), '80');
       await capture('$theme-dividend');

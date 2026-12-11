@@ -1,4 +1,5 @@
 import '../common/sliver_empty_state.dart';
+import '../common/floating_bottom_bar.dart';
 import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
 import '../../models/calculator_models.dart';
@@ -21,6 +22,7 @@ class GlobalDividendPage extends StatefulWidget {
   final Map<String, List<DividendRecord>> dividendRecords;
   final String selectedCurrency;
   final Future<void> Function()? onRefresh;
+  final bool embedded;
 
   const GlobalDividendPage({
     super.key,
@@ -29,6 +31,7 @@ class GlobalDividendPage extends StatefulWidget {
     required this.dividendRecords,
     required this.selectedCurrency,
     this.onRefresh,
+    this.embedded = false,
   });
 
   @override
@@ -129,6 +132,73 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
   @override
   Widget build(BuildContext context) {
     final items = _sortedItems;
+    final body = RefreshIndicator(
+      onRefresh: _handleRefresh,
+      color: AppColors.accent,
+      backgroundColor: AppColors.surface,
+      child: CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: widget.embedded ? 0 : 4),
+                DividendHeader(
+                  overview: _overview,
+                  currency: widget.selectedCurrency,
+                ),
+                const SizedBox(height: 8),
+                DividendFilterRow(
+                  filterMarket: _filterMarket,
+                  sortKey: _sortKey,
+                  sortAscending: _sortAscending,
+                  onFilterChanged: (m) => setState(() => _filterMarket = m),
+                  onSortChanged: _toggleSort,
+                ),
+                const SizedBox(height: 8),
+              ],
+            ),
+          ),
+          if (items.isEmpty)
+            SliverEmptyState(
+              bottomInset: widget.embedded
+                  ? FloatingBottomBar.contentInset(context)
+                  : 0,
+              child: EmptyStateWidget(
+                icon: Icons.attach_money,
+                title: StockConfig.dividendOverviewEmpty,
+                subtitle: StockConfig.dividendOverviewEmptyHint,
+              ),
+            )
+          else ...[
+            SliverList.list(
+              children: items
+                  .map(
+                    (item) => DividendStockSection(
+                      item: item,
+                      isExpanded: _expandedSymbol == item.symbol,
+                      onTap: () => setState(() {
+                        _expandedSymbol = _expandedSymbol == item.symbol
+                            ? null
+                            : item.symbol;
+                      }),
+                    ),
+                  )
+                  .toList(),
+            ),
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: widget.embedded
+                    ? FloatingBottomBar.contentInset(context)
+                    : 40,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+    if (widget.embedded) return body;
     return Scaffold(
       backgroundColor: AppColors.surface,
       appBar: AppBar(
@@ -159,63 +229,7 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
         ),
         centerTitle: true,
       ),
-      body: RefreshIndicator(
-        onRefresh: _handleRefresh,
-        color: AppColors.accent,
-        backgroundColor: AppColors.surface,
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 4),
-                  DividendHeader(
-                    overview: _overview,
-                    currency: widget.selectedCurrency,
-                  ),
-                  const SizedBox(height: 8),
-                  DividendFilterRow(
-                    filterMarket: _filterMarket,
-                    sortKey: _sortKey,
-                    sortAscending: _sortAscending,
-                    onFilterChanged: (m) => setState(() => _filterMarket = m),
-                    onSortChanged: _toggleSort,
-                  ),
-                  const SizedBox(height: 8),
-                ],
-              ),
-            ),
-            if (items.isEmpty)
-              SliverEmptyState(
-                child: EmptyStateWidget(
-                  icon: Icons.attach_money,
-                  title: StockConfig.dividendOverviewEmpty,
-                  subtitle: StockConfig.dividendOverviewEmptyHint,
-                ),
-              )
-            else ...[
-              SliverList.list(
-                children: items
-                    .map(
-                      (item) => DividendStockSection(
-                        item: item,
-                        isExpanded: _expandedSymbol == item.symbol,
-                        onTap: () => setState(() {
-                          _expandedSymbol = _expandedSymbol == item.symbol
-                              ? null
-                              : item.symbol;
-                        }),
-                      ),
-                    )
-                    .toList(),
-              ),
-              const SliverToBoxAdapter(child: SizedBox(height: 40)),
-            ],
-          ],
-        ),
-      ),
+      body: body,
     );
   }
 }

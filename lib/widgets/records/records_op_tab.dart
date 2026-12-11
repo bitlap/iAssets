@@ -212,7 +212,11 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
       const SizedBox(width: 12),
       Expanded(
         child: SensitiveText(
-          '${CurrencyUtil.getSymbol(widget.stock.currency)}${CurrencyUtil.formatRate(record.adjustment?.cost ?? record.amount * record.shares)}',
+          CurrencyUtil.formatMoney(
+            record.adjustment?.cost ?? record.amount * record.shares,
+            widget.stock.currency,
+            digits: 4,
+          ),
           textAlign: TextAlign.end,
           style: TextStyles.smallBold.copyWith(
             color: record.isAdjustment
@@ -317,7 +321,9 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
       const SizedBox(width: 12),
       Expanded(
         child: SensitiveText(
-          '${currency == null ? '' : CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatRate(value)}',
+          currency == null
+              ? CurrencyUtil.formatRate(value)
+              : CurrencyUtil.formatMoney(value, currency, digits: 4),
           style: TextStyles.bodyRegular,
           textAlign: TextAlign.end,
         ),

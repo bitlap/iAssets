@@ -22,6 +22,15 @@ void main() {
   setUp(() => L10n.applyLanguage('en'));
   tearDown(() => L10n.applyLanguage('zh'));
 
+  test('negative cost preview puts its sign before the currency symbol', () {
+    expect(
+      changePreviewNumber(-339.36, currency: 'USD', digits: 2),
+      r'-$339.36',
+    );
+    expect(changePreviewNumber(-339.36, digits: 2), '-339.36');
+    expect(changePreviewNumber(null, currency: 'USD'), '—');
+  });
+
   testWidgets('现金编辑对照实时更新、允许零余额且不修改原资产', (tester) async {
     final original = CashAccount(
       id: 'cash',

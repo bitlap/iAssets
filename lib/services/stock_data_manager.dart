@@ -3,6 +3,7 @@ import '../../models/stock_model.dart';
 import '../../models/stock_search_models.dart';
 import '../../models/calculator_models.dart';
 import '../../services/stock_quote_service.dart';
+import 'stock_name_service.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../services/icloud_storage.dart';
 import '../../utils/stock_calculator.dart';
@@ -65,7 +66,8 @@ class StockDataManager {
         .map(
           (stock) => StockSearchResult(
             code: stock.symbol,
-            name: stock.companyName,
+            name: stock.originalCompanyName,
+            englishName: stock.englishName,
             market: stock.marketType,
             secid: stock.secid,
           ),
@@ -92,11 +94,17 @@ class StockDataManager {
     StockQuoteService quoteService,
     List<StockModel> stocks,
     Map<String, List<OperationRecord>> operationRecords,
-    Map<String, List<DividendRecord>> dividendRecords,
-  ) async {
+    Map<String, List<DividendRecord>> dividendRecords, {
+    StockNameService? nameService,
+  }) async {
     if (stocks.isEmpty) return stocks;
+    // 名称与行情并行查询；英文名不作为行情更新时间，也不改写成本或记录。
+    final namesFuture = (nameService ?? StockNameService.instance)
+        .fillMissing(stocks)
+        .catchError((Object _, StackTrace _) => stocks);
     final quotes = await fetchQuotes(quoteService, stocks);
-    if (quotes.isEmpty) return stocks;
+    final named = await namesFuture;
+    if (quotes.isEmpty && identical(named, stocks)) return stocks;
     if (stocks.any(
       (stock) =>
           quotes[stock.secid] != null &&
@@ -104,7 +112,9 @@ class StockDataManager {
     )) {
       await ExchangeRateService().fetchRates();
     }
-    final updated = applyQuotes(stocks, quotes, operationRecords);
+    final updated = quotes.isEmpty
+        ? named
+        : applyQuotes(named, quotes, operationRecords);
     await IcloudStorage.saveStocks(updated, operationRecords, dividendRecords);
     return updated;
   }

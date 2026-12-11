@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
 import '../../models/stock_search_models.dart';
 import '../../services/stock_search_service.dart';
+import '../../services/stock_name_service.dart';
 import '../../services/stock_quote_service.dart';
 import '../../utils/center_toast.dart';
 import '../../utils/currency_util.dart';
@@ -51,6 +52,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
   bool _hasSearched = false;
   String _errorMessage = '';
   Timer? _debounceTimer;
+  int _searchGeneration = 0;
   String? _selectedMarket; // 按原始市场名称筛选，null 表示全部
 
   // 正在获取行情的股票（加载状态）
@@ -81,9 +83,12 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
   /// 触发搜索（带防抖）
   void _onSearchChanged(String keyword) {
     _debounceTimer?.cancel();
+    ++_searchGeneration;
     if (keyword.trim().isEmpty) {
       setState(() {
+        _allResults = [];
         _results = [];
+        _isLoading = false;
         _hasSearched = false;
         _errorMessage = '';
       });
@@ -99,6 +104,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
   /// 执行搜索
   Future<void> _doSearch(String keyword) async {
+    final generation = ++_searchGeneration;
     // 检查是否在冷却期
     final cooldownSecs = _searchService.cooldownRemainingSeconds;
     if (cooldownSecs > 0) {
@@ -122,7 +128,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
     try {
       final results = await _searchService.searchStocks(keyword);
-      if (!mounted) return;
+      if (!mounted || generation != _searchGeneration) return;
 
       // 搜索后再次检查冷却状态
       if (_searchService.cooldownRemainingSeconds > 0 && results.isEmpty) {
@@ -150,12 +156,34 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       });
       // 从服务缓存中恢复已有行情
       _restoreCachedQuotes();
+      unawaited(_resolveNames(results, generation));
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || generation != _searchGeneration) return;
       setState(() {
         _isLoading = false;
         _hasSearched = true;
         _errorMessage = StockConfig.searchFailed;
+      });
+    }
+  }
+
+  /// 先展示原始结果，再每批补齐三个名称；旧搜索不可覆盖新结果。
+  Future<void> _resolveNames(
+    List<StockSearchResult> results,
+    int generation,
+  ) async {
+    for (var offset = 0; offset < results.length; offset += 3) {
+      if (!mounted || generation != _searchGeneration) return;
+      final named = await Future.wait(
+        results.skip(offset).take(3).map(StockNameService.instance.resolve),
+      );
+      if (!mounted || generation != _searchGeneration) return;
+      final byId = {for (final stock in named) stock.secid: stock};
+      setState(() {
+        _allResults = [
+          for (final stock in _allResults) byId[stock.secid] ?? stock,
+        ];
+        _results = _applyMarketFilter(_allResults);
       });
     }
   }
@@ -180,6 +208,8 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       quote = quotes[stock.secid];
     }
 
+    stock = await StockNameService.instance.resolve(stock);
+    if (!mounted) return;
     final defaultPrice = quote?.currentPrice ?? 0.0;
 
     // 弹出输入价格和股数的弹窗
@@ -192,7 +222,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       backgroundColor: Colors.transparent,
       builder: (_) => _AddStockConfirmDialog(
         stockCode: stock.code,
-        stockName: quote?.name ?? stock.name,
+        stockName: stock.name,
         market: stock.market,
         defaultPrice: defaultPrice,
         currency:
@@ -210,7 +240,8 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
     final stockModel = StockModel(
       symbol: stock.code,
-      companyName: quote?.name ?? stock.name,
+      companyName: stock.originalName,
+      englishName: stock.englishName,
       currentPrice: defaultPrice > 0 ? defaultPrice : price, // 优先使用真实价格，回退到用户输入
       shares: shares,
       totalValue: defaultPrice > 0
@@ -311,8 +342,12 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                     ).clearButtonTooltip,
                     onPressed: () {
                       _controller.clear();
+                      _debounceTimer?.cancel();
+                      ++_searchGeneration;
+                      _allResults = [];
                       setState(() {
                         _results = [];
+                        _isLoading = false;
                         _hasSearched = false;
                         _errorMessage = '';
                       });
@@ -656,7 +691,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${isPositive ? '+' : '-'}${changePercent.abs().toStringAsFixed(2)}%',
+                          '${isPositive ? '+' : '-'}${CurrencyUtil.formatDecimal(changePercent.abs())}%',
                           style: TextStyles.smallBold.copyWith(
                             color: priceColor,
                           ),

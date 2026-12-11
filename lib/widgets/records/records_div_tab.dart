@@ -1,4 +1,5 @@
 import '../common/app_borders.dart';
+import '../../l10n/l10n.dart';
 import '../common/action_sheet.dart';
 import '../stock/stock_logo.dart';
 import 'record_card_sizing.dart';
@@ -197,7 +198,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
             alignment: AlignmentDirectional.centerEnd,
             child: SensitiveText(
               textAlign: TextAlign.end,
-              '${CurrencyUtil.getSymbol(widget.stock.currency)}${CurrencyUtil.formatRate(record.totalAmount)}',
+              '${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, digits: 4)} ${record.currency}',
               style: TextStyles.body13.copyWith(
                 fontWeight: FontWeight.bold,
                 color: AppColors.amber,
@@ -214,7 +215,9 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
     children: [
       Expanded(
         child: SensitiveText(
-          '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
+          record.receivedAmount != null
+              ? L10n.t('dividendReceivedAmount')
+              : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
           style: TextStyles.caption,
         ),
       ),

@@ -3,10 +3,12 @@ iAssets — Aset jelas, catatan mudah
 Lihat saham, kripto dan aset lain dalam satu aplikasi, dengan gambaran jelas tentang jumlah, agihan dan pulangan.
 
 Ciri Utama
-• Jejaki pegangan saham di pelbagai pasaran, catat pembelian, jualan dan dividen, serta lihat nilai pasaran dan pulangan
+• Jejaki saham di pelbagai pasaran, rekod urus niaga dan dividen, laraskan pegangan berdasarkan bilangan saham akhir dan jumlah kos, serta lihat nilai dan pulangan. Nama sumber dikekalkan dalam bahasa Cina Ringkas; bahasa lain mengutamakan nama Inggeris jika tersedia
 • Lihat aset spot, niaga hadapan dan pedagang utama Binance melalui akses API baca sahaja
-• Urus wang tunai, deposit, pelaburan dan kategori aset tersuai serta gabungkan aset dalam pelbagai mata wang
+• Urus tunai, deposit, pelaburan dan kategori tersuai dalam pelbagai mata wang; semak sejarah aktiviti aset, bandingkan sebelum dan selepas perubahan serta tambah nota
 • Semak gambaran keseluruhan aset dengan widget Skrin Utama dan Skrin Kunci
+
+Analisis memaparkan pegangan semasa, agihan pasaran, statistik dividen tahunan selepas cukai, kalendar dan sejarah dividen, serta penapis tempoh untuk jadual akan datang. Jadual dan anggaran sumber awam dipaparkan berasingan daripada penerimaan sebenar yang boleh direkod secara manual selepas disemak. Harga, kadar pertukaran dan pengumuman mungkin lewat atau tiada; data masa nyata dan liputan lengkap tidak dijamin. Pengumuman tidak menambah aset secara automatik. Untung/rugi saham hanya merangkumi saham dan rekod yang disimpan dalam aplikasi, bukan keseluruhan pulangan sejarah akaun. Catat tunai yang disimpan selepas jualan secara berasingan sebagai aset.
 
 Privasi dan Pengalaman
 • Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan amaun dengan satu ketikan

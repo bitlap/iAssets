@@ -4,76 +4,135 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  for (final brightness in Brightness.values) {
-    for (final reduceMotion in [false, true]) {
-      testWidgets('导航按下放大，松开或取消复原：$brightness/$reduceMotion', (tester) async {
-        var taps = 0;
-        var selected = 0;
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.data(brightness),
-            home: MediaQuery(
-              data: MediaQueryData(disableAnimations: reduceMotion),
-              child: StatefulBuilder(
-                builder: (context, setState) => Scaffold(
-                  bottomNavigationBar: FloatingBottomBar(
-                    selectedIndex: selected,
-                    labels: const ['股票', '数字币', '资产', '添加'],
-                    onSelected: (index) => setState(() {
-                      selected = index;
-                      taps++;
-                    }),
-                    onAdd: () {},
+  for (final labels in [
+    const ['股票', '数字币', '资产', '添加'],
+    const ['分析', '股票', '数字币', '资产', '添加'],
+  ]) {
+    for (final brightness in Brightness.values) {
+      for (final reduceMotion in [false, true]) {
+        testWidgets(
+          '导航背景与内容同步放大，松开或取消复原：${labels.length}/$brightness/$reduceMotion',
+          (tester) async {
+            var taps = 0;
+            var selected = 0;
+            await tester.pumpWidget(
+              MaterialApp(
+                theme: AppTheme.data(brightness),
+                home: MediaQuery(
+                  data: MediaQueryData(disableAnimations: reduceMotion),
+                  child: StatefulBuilder(
+                    builder: (context, setState) => Scaffold(
+                      bottomNavigationBar: FloatingBottomBar(
+                        selectedIndex: selected,
+                        labels: labels,
+                        onSelected: (index) => setState(() {
+                          selected = index;
+                          taps++;
+                        }),
+                        onAdd: () {},
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
+            );
+            for (final (index, label)
+                in labels.take(labels.length - 1).indexed) {
+              final tab = find.widgetWithText(InkWell, label);
+              final animation = find.descendant(
+                of: tab,
+                matching: find.byType(AnimatedScale),
+              );
+              final transition = find.descendant(
+                of: tab,
+                matching: find.byType(ScaleTransition),
+              );
+              final bounds = tester.getRect(tab);
+              final background = find.byKey(
+                const ValueKey('bottom-tab-background'),
+              );
+              final backgroundBounds = tester.getRect(background);
+              final gesture = await tester.startGesture(bounds.center);
+              await tester.pump(const Duration(milliseconds: 16));
+              // 短触也应立即响应，不能等到 InkWell 的点击手势判定窗口结束。
+              expect(
+                tester.widget<AnimatedScale>(animation).scale,
+                reduceMotion ? 1 : 1.28,
+              );
+              await tester.pump(const Duration(milliseconds: 150));
+              await tester.pump(const Duration(milliseconds: 100));
+              expect(
+                tester.widget<AnimatedScale>(animation).scale,
+                reduceMotion ? 1 : 1.28,
+              );
+              expect(
+                tester.widget<ScaleTransition>(transition).scale.value,
+                reduceMotion ? 1 : greaterThan(1),
+              );
+              expect(tester.getRect(tab), bounds);
+              final factor = reduceMotion ? 1.0 : 1.28;
+              expect(
+                tester.getRect(background).width,
+                closeTo(backgroundBounds.width * factor, .1),
+              );
+              expect(
+                tester.getRect(background).height,
+                closeTo(backgroundBounds.height * factor, .1),
+              );
+              // 浮层真实越过胶囊边缘，不能只在裁切区域内放大内容。
+              final capsule = tester.getRect(find.byType(ClipRRect).first);
+              expect(
+                find.ancestor(of: background, matching: find.byType(ClipRRect)),
+                findsNothing,
+              );
+              if (!reduceMotion) {
+                expect(tester.getRect(background).top, lessThan(capsule.top));
+                expect(
+                  tester.getRect(background).bottom,
+                  greaterThan(capsule.bottom),
+                );
+              }
+              expect(taps, index);
+              await gesture.up();
+              await tester.pumpAndSettle();
+              expect(tester.widget<ScaleTransition>(transition).scale.value, 1);
+              expect(
+                tester.getRect(background).width,
+                closeTo(backgroundBounds.width, .1),
+              );
+              expect(
+                tester.getRect(background).height,
+                closeTo(backgroundBounds.height, .1),
+              );
+              expect(selected, index);
+              expect(taps, index + 1);
+              final cancelled = await tester.startGesture(bounds.center);
+              await tester.pump(const Duration(milliseconds: 150));
+              await cancelled.cancel();
+              await tester.pumpAndSettle();
+              expect(tester.widget<ScaleTransition>(transition).scale.value, 1);
+              expect(taps, index + 1);
+            }
+            final add = find.byTooltip('添加');
+            final glass = find.descendant(
+              of: add,
+              matching: find.byType(ClipRRect),
+            );
+            final original = tester.getRect(glass);
+            final gesture = await tester.startGesture(tester.getCenter(add));
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 120));
+            expect(
+              tester.getRect(glass).width,
+              closeTo(original.width * (reduceMotion ? 1 : 1.28), .1),
+            );
+            await gesture.up();
+            await tester.pumpAndSettle();
+            expect(tester.getRect(glass), original);
+            expect(tester.takeException(), isNull);
+          },
         );
-        for (final (index, label) in ['股票', '数字币', '资产'].indexed) {
-          final tab = find.widgetWithText(InkWell, label);
-          final animation = find.descendant(
-            of: tab,
-            matching: find.byType(AnimatedScale),
-          );
-          final transition = find.descendant(
-            of: tab,
-            matching: find.byType(ScaleTransition),
-          );
-          final bounds = tester.getRect(tab);
-          final gesture = await tester.startGesture(bounds.center);
-          await tester.pump(const Duration(milliseconds: 16));
-          // 短触也应立即响应，不能等到 InkWell 的点击手势判定窗口结束。
-          expect(
-            tester.widget<AnimatedScale>(animation).scale,
-            reduceMotion ? 1 : 1.08,
-          );
-          await tester.pump(const Duration(milliseconds: 150));
-          await tester.pump(const Duration(milliseconds: 100));
-          expect(
-            tester.widget<AnimatedScale>(animation).scale,
-            reduceMotion ? 1 : 1.08,
-          );
-          expect(
-            tester.widget<ScaleTransition>(transition).scale.value,
-            reduceMotion ? 1 : greaterThan(1),
-          );
-          expect(tester.getRect(tab), bounds);
-          expect(taps, index);
-          await gesture.up();
-          await tester.pumpAndSettle();
-          expect(tester.widget<ScaleTransition>(transition).scale.value, 1);
-          expect(selected, index);
-          expect(taps, index + 1);
-          final cancelled = await tester.startGesture(bounds.center);
-          await tester.pump(const Duration(milliseconds: 150));
-          await cancelled.cancel();
-          await tester.pumpAndSettle();
-          expect(tester.widget<ScaleTransition>(transition).scale.value, 1);
-          expect(taps, index + 1);
-        }
-        expect(tester.takeException(), isNull);
-      });
+      }
     }
   }
   for (final width in [393.0, 768.0]) {

@@ -193,7 +193,7 @@ class ExchangeRateService extends ChangeNotifier {
     }
   }
 
-  /// 可用汇率：实时汇率或文件缓存；USD 自身及便士单位换算是精确关系。
+  /// 可用汇率：成功请求的数据或文件缓存；USD 自身及便士单位换算是精确关系。
   Map<String, double> get effectiveRates {
     if (_cachedRates == null) {
       final fileRates = _loadFromFileSync();
@@ -225,9 +225,10 @@ class ExchangeRateService extends ChangeNotifier {
         : ExchangeRateFreshness.cached;
   }
 
+  /// 成功获取当前汇率的请求时间；供应商数据日期另用于 freshness 判断。
   DateTime? get lastUpdatedAt {
     effectiveRates;
-    return _sourceUpdatedAt;
+    return _lastFetchTime;
   }
 
   /// 是否已有有效缓存
@@ -243,7 +244,7 @@ class ExchangeRateService extends ChangeNotifier {
     return true;
   }
 
-  /// 获取实时汇率，返回各币种对 USD 的汇率
+  /// 获取数据源汇率（不保证实时），返回各币种对 USD 的汇率
   /// 1 USD = X 目标货币
   Future<Map<String, double>?> fetchRates() {
     return _pendingFetch ??= _fetchRates().whenComplete(
@@ -315,6 +316,7 @@ class ExchangeRateService extends ChangeNotifier {
     debugPrint(
       '[${DateTime.now().toString().substring(11, 19)}][汇率] ===> 开始请求汇率...',
     );
+    final requestedAt = DateTime.now();
     Client? client;
     try {
       client = Client();
@@ -338,7 +340,7 @@ class ExchangeRateService extends ChangeNotifier {
         }
         _onRequestSuccess();
         _cachedRates = rates;
-        _lastFetchTime = DateTime.now();
+        _lastFetchTime = requestedAt;
         final sourceAt = data['time_last_update_unix'];
         _sourceUpdatedAt = sourceAt is num
             ? DateTime.fromMillisecondsSinceEpoch(sourceAt.toInt() * 1000)

@@ -37,7 +37,7 @@ migrate_working_dir/
 /build/
 /coverage/
 
-# 本地 UI 原型、模拟器截图和检查产物；仅 README 正式使用的图片纳入仓库。
+# 本地 UI 原型、模拟器截图和检查产物；仅 README 与发布展示所需的图片纳入仓库。
 /output/
 
 # 符号化文件

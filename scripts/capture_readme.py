@@ -14,11 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', required=True)
     parser.add_argument('--output', required=True)
-    parser.add_argument('--details-only', action='store_true', help='仅更新资产和自定义股票页面')
-    parser.add_argument('--summary-only', action='store_true', help='仅采集中文黑白主题的三页汇总、展开图表、现货／合约与资产分类')
     args = parser.parse_args()
-    if args.summary_only and args.details_only:
-        parser.error('两种定向采集模式不能同时使用')
     root = Path(__file__).resolve().parents[1]
     inventory = json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', 'devices', 'available', '-j'], text=True))
     device = next((d for group in inventory['devices'].values() for d in group if d['udid'] == args.device), None)
@@ -30,11 +26,7 @@ def main():
     subprocess.run(['xcrun', 'simctl', 'status_bar', args.device, 'override', '--time', '9:41', '--dataNetwork', 'wifi', '--wifiMode', 'active', '--wifiBars', '3', '--batteryState', 'charged', '--batteryLevel', '100'], check=True)
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    command = ['flutter', 'drive', '--no-pub', '--dart-define=IASSETS_README_CAPTURE=true', '--dart-define=IASSETS_README_REVISION=4', '--driver=test_driver/ui_capture_driver.dart', '--target=integration_test/readme_capture_test.dart', '-d', args.device]
-    if args.details_only:
-        command.append('--dart-define=IASSETS_README_DETAILS_ONLY=true')
-    if args.summary_only:
-        command.append('--dart-define=IASSETS_SUMMARY_CAPTURE=true')
+    command = ['flutter', 'drive', '--no-pub', '--dart-define=IASSETS_README_CAPTURE=true', '--dart-define=IASSETS_README_REVISION=6', '--driver=test_driver/ui_capture_driver.dart', '--target=integration_test/readme_capture_test.dart', '-d', args.device]
     source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
     dirty_files = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=root, text=True).splitlines()
     started_at = datetime.now(timezone.utc).isoformat()
@@ -56,10 +48,15 @@ def main():
         code = process.wait()
     if code:
         raise SystemExit(code)
-    expected = 14 if args.summary_only else 12 if args.details_only else 40
+    expected = 18
+    expected_names = {f'{language}-light-{scene}'
+                      for language in ('zh', 'en', 'zh-hant')
+                      for scene in ('analysis-calendar', 'analysis-annual', 'analysis-holdings', 'stocks', 'crypto', 'assets')}
+    if set(names) != expected_names:
+        raise RuntimeError('采集场景、语言或主题不符合展示清单')
     if len(names) != expected:
         raise RuntimeError(f'预期 {expected} 张截图，实际 {len(names)} 张')
-    manifest = 'captures-summary.json' if args.summary_only else 'captures-details.json' if args.details_only else 'captures.json'
+    manifest = 'captures.json'
     files = []
     for name in names:
         path = output / (name + '.png')
@@ -73,6 +70,7 @@ def main():
         'deviceId': args.device, 'deviceName': device['name'],
         'target': 'integration_test/readme_capture_test.dart',
         'sourceCommit': source_commit, 'dirtyTrackedFiles': dirty_files,
+        'fixtureSha256': hashlib.sha256((root / 'integration_test/readme_capture_test.dart').read_bytes()).hexdigest(),
         'startedAt': started_at, 'completedAt': datetime.now(timezone.utc).isoformat(),
         'names': names, 'files': files,
     }, ensure_ascii=False, indent=2) + '\n')

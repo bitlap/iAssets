@@ -563,7 +563,14 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const SizedBox(width: 8),
           Text(
-            '${CurrencyUtil.getSymbol(_selectedCurrency)} ${CurrencyUtil.formatRate(effectiveRates[_selectedCurrency])}',
+            effectiveRates[_selectedCurrency] == null
+                ? '—'
+                : CurrencyUtil.formatMoney(
+                    effectiveRates[_selectedCurrency]!,
+                    _selectedCurrency,
+                    digits: 4,
+                    symbolSeparator: ' ',
+                  ),
             style: TextStyles.bodySmall,
           ),
         ],
@@ -576,10 +583,16 @@ class _SettingsPageState extends State<SettingsPage> {
       children: ExchangeRateService.supportedCurrencies.map((currency) {
         final isSelected = currency == _selectedCurrency;
         final rate = effectiveRates[currency];
-        final symbol = CurrencyUtil.getSymbol(currency);
         return SettingsSelectableItem(
           label: currency,
-          detailText: '$symbol ${CurrencyUtil.formatRate(rate)}',
+          detailText: rate == null
+              ? '—'
+              : CurrencyUtil.formatMoney(
+                  rate,
+                  currency,
+                  digits: 4,
+                  symbolSeparator: ' ',
+                ),
           isSelected: isSelected,
           onTap: () => _onCurrencySelected(currency),
         );
