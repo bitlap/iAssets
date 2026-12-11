@@ -235,13 +235,6 @@ class AnalysisPageState extends State<AnalysisPage>
                     ],
                   ),
                   _gap(),
-                  if (_loading) ...[
-                    LinearProgressIndicator(
-                      minHeight: 2,
-                      color: AppColors.accent,
-                    ),
-                    _gap(),
-                  ],
                 ],
               ),
             ),
@@ -755,19 +748,28 @@ class AnalysisPageState extends State<AnalysisPage>
                   _ => 'analysisUnavailable',
                 }),
               ),
-          _panelAction(L10n.t('analysisRetry')),
+          _panelAction(L10n.t('analysisRetry'), loading: _loading),
         ],
       ),
       fill: true,
     ),
   );
 
-  Widget _panelAction(String label) => Row(
+  Widget _panelAction(String label, {bool loading = false}) => Row(
     mainAxisAlignment: MainAxisAlignment.end,
     children: [
       Flexible(child: Text(label, style: TextStyles.accentLink)),
       const SizedBox(width: AppLayout.listItemGap),
-      const Icon(Icons.chevron_right, size: 16),
+      SizedBox.square(
+        dimension: 16,
+        child: loading
+            ? CircularProgressIndicator(
+                strokeWidth: 2,
+                color: AppColors.accent,
+                semanticsLabel: label,
+              )
+            : const Icon(Icons.chevron_right, size: 16),
+      ),
     ],
   );
 
