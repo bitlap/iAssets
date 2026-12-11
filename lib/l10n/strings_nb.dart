@@ -153,7 +153,7 @@ const Map<String, String> stringsNb = {
   "assetTotalCostHelp": "Gjeldende kurs per aksje × aksjer",
   "assetTotalRealizedPL": "Realisert gevinst/tap",
   "assetTotalProfitHelp":
-      "Samlet gevinst/tap = Gjeldende markedsverdi + Netto salgsproveny − Samlet kjøpskostnad (inkludert gebyrer).\nAvkastning = Samlet gevinst/tap / Samlet kjøpskostnad (inkludert gebyrer) × 100%.",
+      "Samlet gevinst/tap = beholdningenes markedsverdi − kostpris for beholdninger + gevinst/tap på lukkede posisjoner. Kostprisen er kjøpskostnader inkludert gebyrer minus netto salgsproveny, med posisjonskorrigeringer.",
   "assetTotalAssetsHelp":
       "Aksjeverdien er markedsverdien av aksjene du eier nå. Netto proveny fra tidligere salg legges ikke til dagens eiendeler. Registrer gjenværende kontanter separat på siden Eiendeler.",
   "assetOverallAssetsHelp":

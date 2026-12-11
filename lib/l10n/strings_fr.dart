@@ -158,7 +158,7 @@ const Map<String, String> stringsFr = {
   "assetTotalCostHelp": "Prix actuel par action × actions détenues",
   "assetTotalRealizedPL": "Gains/pertes réalisés",
   "assetTotalProfitHelp":
-      "Gain/perte total = Valeur de marché actuelle + Produit net des ventes − Coût total des achats (frais inclus).\nRendement = Gain/perte total / Coût total des achats (frais inclus) × 100%.",
+      "Pertes et profits totaux = valeur de marché des positions − coût des positions + pertes et profits des positions clôturées. Le coût correspond aux achats, frais compris, moins le produit net des ventes, après corrections des positions.",
   "assetTotalAssetsHelp":
       "Les actifs en actions correspondent à la valeur de marché des titres actuellement détenus. Le produit net des ventes passées n’est pas ajouté aux actifs actuels. Enregistrez séparément les liquidités encore détenues sur la page Actifs.",
   "assetOverallAssetsHelp":

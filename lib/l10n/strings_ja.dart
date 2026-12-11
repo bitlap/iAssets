@@ -145,7 +145,7 @@ const Map<String, String> stringsJa = {
   "assetTotalCostHelp": "現在の一株当たりの価格 × 保有株式数",
   "assetTotalRealizedPL": "実現損益",
   "assetTotalProfitHelp":
-      "合計損益 = 現在の時価評価額 + 売却手取額 − 買付総額 (手数料込み).\n損益率 = 合計損益 / 買付総額 (手数料込み) × 100%.",
+      "総損益＝保有時価－保有コスト＋決済済みポジションの損益。保有コストは手数料を含む買付金額から売却手取額を差し引き、保有ポジションの訂正を反映した金額です。",
   "assetTotalAssetsHelp":
       "株式資産は、現在保有している株式の時価評価額です。過去の売却手取額は現在の資産に加算しません。売却代金を現金として保有している場合は、資産ページに別途記録してください。",
   "assetOverallAssetsHelp":

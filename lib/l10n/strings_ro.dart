@@ -155,7 +155,7 @@ const Map<String, String> stringsRo = {
   "assetTotalCostHelp": "Prețul curent pe acțiune × acțiuni deținute",
   "assetTotalRealizedPL": "Câștig/pierdere realizată",
   "assetTotalProfitHelp":
-      "Profit/pierdere totală = Valoare de piață curentă + Încasări nete din vânzări − Cost total de cumpărare (inclusiv comisioane).\nRata rentabilității = Profit/pierdere totală / Cost total de cumpărare (inclusiv comisioane) × 100%.",
+      "Profit/pierdere totală = valoarea de piață a deținerilor − costul deținerilor + profit/pierdere din poziții închise. Costul include achizițiile și comisioanele, minus încasările nete din vânzări, cu corecțiile pozițiilor aplicate.",
   "assetTotalAssetsHelp":
       "Activele în acțiuni reprezintă valoarea de piață a acțiunilor deținute în prezent. Încasările nete din vânzările anterioare nu se adaugă activelor curente. Înregistrează separat numerarul rămas pe pagina Active.",
   "assetOverallAssetsHelp":

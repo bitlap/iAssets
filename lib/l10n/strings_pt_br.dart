@@ -157,7 +157,7 @@ const Map<String, String> stringsPtBr = {
   "assetTotalCostHelp": "Preço atual por ação × ações detidas",
   "assetTotalRealizedPL": "Lucro/prejuízo realizado",
   "assetTotalProfitHelp":
-      "Lucro/prejuízo total = Valor de mercado atual + Receita líquida de vendas − Custo total de compra (incluindo taxas).\nRentabilidade = Lucro/prejuízo total / Custo total de compra (incluindo taxas) × 100%.",
+      "Lucro/prejuízo total = valor de mercado das posições − custo das posições + lucro/prejuízo das posições encerradas. O custo inclui compras e taxas, desconta os valores líquidos das vendas e reflete as correções das posições.",
   "assetTotalAssetsHelp":
       "Os ativos em ações equivalem ao valor de mercado das ações mantidas atualmente. A receita líquida de vendas anteriores não é somada aos ativos atuais. Registre separadamente o dinheiro que ainda possui na página Ativos.",
   "assetOverallAssetsHelp":

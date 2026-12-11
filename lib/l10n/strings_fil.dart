@@ -157,7 +157,7 @@ const Map<String, String> stringsFil = {
   "assetTotalCostHelp": "Kasalukuyang presyo sa bawat bahagi × bahaging hawak",
   "assetTotalRealizedPL": "Naisakatuparang kita/pagkalugi",
   "assetTotalProfitHelp":
-      "Kabuuang kita/pagkalugi = Kasalukuyang halaga sa merkado + Netong nalikom sa pagbebenta − Kabuuang gastos sa pagbili (kasama ang mga bayarin).\nPorsiyento ng balik sa puhunan = Kabuuang kita/pagkalugi / Kabuuang gastos sa pagbili (kasama ang mga bayarin) × 100%.",
+      "Kabuuang Kita/Lugi = halaga sa merkado ng mga hawak − gastos ng mga hawak + kita/lugi ng mga saradong posisyon. Kasama sa gastos ang bayarin sa pagbili, ibinawas ang netong nalikom sa pagbenta, at inilapat ang mga pagwawasto ng posisyon.",
   "assetTotalAssetsHelp":
       "Ang mga asset na stock ay ang halaga sa merkado ng mga stock na kasalukuyang hawak. Hindi idinadagdag sa kasalukuyang asset ang netong nalikom sa mga nakaraang pagbebenta. Itala nang hiwalay ang natitirang cash sa pahina ng Mga Asset.",
   "assetOverallAssetsHelp":

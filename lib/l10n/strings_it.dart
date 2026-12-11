@@ -156,7 +156,7 @@ const Map<String, String> stringsIt = {
   "assetTotalCostHelp": "Prezzo attuale per azione × azioni possedute",
   "assetTotalRealizedPL": "Guadagni/perdite realizzati",
   "assetTotalProfitHelp":
-      "Profitto/perdita totale = Valore di mercato attuale + Ricavi netti delle vendite − Costo totale degli acquisti (commissioni incluse).\nRendimento = Profitto/perdita totale / Costo totale degli acquisti (commissioni incluse) × 100%.",
+      "Profitti/perdite totali = valore di mercato delle posizioni − costo delle posizioni + profitti/perdite delle posizioni chiuse. Il costo comprende gli acquisti e le commissioni, al netto dei ricavi di vendita e delle rettifiche delle posizioni.",
   "assetTotalAssetsHelp":
       "Il patrimonio azionario corrisponde al valore di mercato delle azioni attualmente detenute. I ricavi netti delle vendite passate non vengono aggiunti al patrimonio attuale. Registra separatamente la liquidità ancora detenuta nella pagina Patrimonio.",
   "assetOverallAssetsHelp":

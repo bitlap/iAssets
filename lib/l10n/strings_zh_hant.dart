@@ -148,8 +148,9 @@ const Map<String, String> stringsZhHant = {
   'assetSelectCurrency': '選擇貨幣',
   'assetTotalCostHelp': '每股現價 × 持股數',
   'assetTotalRealizedPL': '已平倉盈虧',
-  'assetTotalProfitHelp': '總盈虧＝目前持倉市值＋累計賣出淨額－累計買入成本（含手續費）；總盈虧率以累計買入成本為分母。',
-  'assetTotalAssetsHelp': '股票總資產＝目前持倉市值。累計賣出是歷史交易流水，不計入資產；賣出所得現金若仍持有，請在資產頁記錄。',
+  'assetTotalProfitHelp':
+      '總盈虧＝持倉市值－持倉成本＋已平倉盈虧。持倉成本為扣除賣出淨額後的買入成本（含手續費，並計入持倉校正）。',
+  'assetTotalAssetsHelp': '股票總資產＝持倉市值。賣出淨額不計入股票總資產；賣出所得現金若仍持有，請在資產頁記錄。',
   'assetOverallAssetsHelp':
       '資產總額＝股票持倉市值＋數字幣估值＋手動資產餘額（均換算為所選幣種）。累計賣出流水不另外計入；賣出所得現金若仍持有，請在資產頁記錄。',
   'assetTotalDividendsHelp': '累計稅後股息 / 股票目前持倉市值；沒有持倉時顯示 0%',

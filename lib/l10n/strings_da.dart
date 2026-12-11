@@ -153,7 +153,7 @@ const Map<String, String> stringsDa = {
   "assetTotalCostHelp": "Aktuel kurs pr. aktie × aktier",
   "assetTotalRealizedPL": "Realiseret gevinst/tab",
   "assetTotalProfitHelp":
-      "Samlet gevinst/tab = Aktuel markedsværdi + Nettosalgsprovenu − Samlet købsomkostning (inklusive gebyrer).\nAfkast = Samlet gevinst/tab / Samlet købsomkostning (inklusive gebyrer) × 100%.",
+      "Samlet gevinst/tab = beholdningernes markedsværdi − beholdningsomkostninger + gevinst/tab på lukkede positioner. Beholdningsomkostninger er købsomkostninger inklusive gebyrer minus nettoprovenu fra salg, justeret for positionskorrektioner.",
   "assetTotalAssetsHelp":
       "Aktieaktiver er markedsværdien af de aktier, du ejer nu. Nettoprovenu fra tidligere salg lægges ikke til de nuværende aktiver. Registrer resterende kontanter separat på siden Aktiver.",
   "assetOverallAssetsHelp":

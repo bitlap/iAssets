@@ -152,7 +152,7 @@ const Map<String, String> stringsCs = {
   "assetTotalCostHelp": "Aktuální cena za akcii × držené akcie",
   "assetTotalRealizedPL": "Realizovaný zisk/ztráta",
   "assetTotalProfitHelp":
-      "Celkový zisk/ztráta = Aktuální tržní hodnota + Čisté příjmy z prodeje − Celkové nákupní náklady (včetně poplatků).\nMíra výnosu = Celkový zisk/ztráta / Celkové nákupní náklady (včetně poplatků) × 100%.",
+      "Celkový zisk/ztráta = tržní hodnota držených pozic − náklady na držbu + zisk/ztráta uzavřených pozic. Náklady na držbu jsou nákupní náklady včetně poplatků po odečtení čistých výnosů z prodeje a zohlednění oprav pozic.",
   "assetTotalAssetsHelp":
       "Akciová aktiva odpovídají tržní hodnotě aktuálně držených akcií. Čisté příjmy z minulých prodejů se k současným aktivům nepřičítají. Zbývající hotovost evidujte samostatně na stránce Aktiva.",
   "assetOverallAssetsHelp":

@@ -145,7 +145,7 @@ const Map<String, String> stringsKo = {
   "assetTotalCostHelp": "주당 현재 가격 × 보유 주식 수",
   "assetTotalRealizedPL": "실현손익",
   "assetTotalProfitHelp":
-      "총손익 = 현재 평가금액 + 순매도대금 − 총매수금액 (수수료 포함).\n수익률 = 총손익 / 총매수금액 (수수료 포함) × 100%.",
+      "총손익 = 보유 평가금액 − 보유 원가 + 청산 포지션 손익. 보유 원가는 수수료를 포함한 매수 비용에서 순매도 대금을 차감하고 포지션 정정을 반영한 금액입니다.",
   "assetTotalAssetsHelp":
       "주식 자산은 현재 보유 주식의 평가금액입니다. 과거 순매도대금은 현재 자산에 더하지 않습니다. 매도대금을 현금으로 보유 중이면 자산 페이지에 별도로 기록하세요.",
   "assetOverallAssetsHelp":

@@ -153,7 +153,7 @@ const Map<String, String> stringsSv = {
   "assetTotalCostHelp": "Aktuellt pris per aktie × innehav av aktier",
   "assetTotalRealizedPL": "Realiserad vinst/förlust",
   "assetTotalProfitHelp":
-      "Total vinst/förlust = Aktuellt marknadsvärde + Nettoförsäljningslikvid − Total inköpskostnad (inklusive avgifter).\nAvkastning = Total vinst/förlust / Total inköpskostnad (inklusive avgifter) × 100%.",
+      "Total vinst/förlust = innehavens marknadsvärde − anskaffningsvärde för innehav + vinst/förlust på stängda positioner. Anskaffningsvärdet är köpkostnader inklusive avgifter minus nettoförsäljningsintäkter, med positionskorrigeringar.",
   "assetTotalAssetsHelp":
       "Aktietillgångarna är marknadsvärdet av de aktier som innehas nu. Nettolikvid från tidigare försäljningar läggs inte till nuvarande tillgångar. Registrera kvarvarande kontanter separat på sidan Tillgångar.",
   "assetOverallAssetsHelp":

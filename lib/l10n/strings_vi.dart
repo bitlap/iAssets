@@ -154,7 +154,7 @@ const Map<String, String> stringsVi = {
   "assetTotalCostHelp": "Giá hiện tại trên mỗi cổ phiếu × số cổ phiếu nắm giữ",
   "assetTotalRealizedPL": "Lãi/lỗ đã thực hiện",
   "assetTotalProfitHelp":
-      "Tổng lãi/lỗ = Giá trị thị trường hiện tại + Tiền thu ròng từ bán − Tổng chi phí mua (bao gồm phí).\nTỷ suất sinh lời = Tổng lãi/lỗ / Tổng chi phí mua (bao gồm phí) × 100%.",
+      "Tổng lãi/lỗ = giá trị thị trường nắm giữ − giá vốn nắm giữ + lãi/lỗ vị thế đã đóng. Giá vốn nắm giữ là chi phí mua gồm phí, trừ tiền bán ròng, sau khi áp dụng điều chỉnh vị thế.",
   "assetTotalAssetsHelp":
       "Tài sản cổ phiếu bằng giá trị thị trường của cổ phiếu đang nắm giữ. Tiền thu ròng từ các giao dịch bán trước đây không được cộng vào tài sản hiện tại. Ghi riêng tiền mặt còn giữ ở trang Tài sản.",
   "assetOverallAssetsHelp":
