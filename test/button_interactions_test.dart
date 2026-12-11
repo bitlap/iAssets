@@ -199,7 +199,7 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
-    testWidgets('筛选选中蓝底，市场文字保留专属颜色：$brightness', (tester) async {
+    testWidgets('市场筛选选中蓝底白字，未选中保留市场颜色：$brightness', (tester) async {
       AppColors.applyBrightness(brightness);
       await tester.pumpWidget(
         MaterialApp(
@@ -211,6 +211,12 @@ void main() {
                 FilterPill(
                   label: '纳斯达克',
                   selected: true,
+                  color: Colors.red,
+                  onTap: () {},
+                ),
+                FilterPill(
+                  label: '纽交所',
+                  selected: false,
                   color: Colors.red,
                   onTap: () {},
                 ),
@@ -235,7 +241,9 @@ void main() {
         Border.all(color: AppColors.primaryButton, width: .5),
       );
       expect(tester.widget<Text>(find.text('新增')).style!.color, Colors.white);
-      expect(tester.widget<Text>(find.text('纳斯达克')).style!.color, Colors.red);
+      expect(tester.widget<Text>(find.text('纳斯达克')).style!.color, Colors.white);
+      expect(tester.widget<Text>(find.text('纽交所')).style!.color, Colors.red);
+      expect((pills[2].decoration! as BoxDecoration).color, Colors.transparent);
     });
   }
 }
