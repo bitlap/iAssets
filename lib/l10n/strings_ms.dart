@@ -850,4 +850,7 @@ const Map<String, String> stringsMs = {
   "analysisReceiptDateError":
       "Tarikh penerimaan dividen sebenar tidak boleh pada masa hadapan.",
   "analysisUpcoming": "Jadual akan datang",
+  "dividendReceivedAmount": "Dividen selepas cukai sebenar diterima",
+  "dividendReceivedHint":
+      "Pilihan. Gunakan dividen bersih sebenar broker dan bukannya jumlah yang dikira.",
 };

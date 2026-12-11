@@ -856,4 +856,7 @@ const Map<String, String> stringsNl = {
   "analysisReceiptDateError":
       "De feitelijke ontvangstdatum van het dividend kan niet in de toekomst liggen.",
   "analysisUpcoming": "Komende datums",
+  "dividendReceivedAmount": "Feitelijk ontvangen dividend na belastingen",
+  "dividendReceivedHint":
+      "Optioneel. Gebruik het werkelijke nettodividend van de makelaar in plaats van het berekende bedrag.",
 };

@@ -183,6 +183,7 @@ class PositionAdjustment {
 /// 股息记录模型
 class DividendRecord {
   final String? announcementId; // 关联公告，避免同一期重复登记；旧记录可为空。
+  final double? receivedAmount; // 券商实际税后到账额，为空时按股数与税率计算。
   final DateTime date; // 派息日期（仅日期）
   final DateTime operationTime; // 操作时间（含时分秒，编辑时更新）
   final double amount; // 每股派息金额
@@ -192,22 +193,30 @@ class DividendRecord {
 
   DividendRecord({
     this.announcementId,
+    this.receivedAmount,
     required this.date,
     DateTime? operationTime,
     required this.amount,
     required this.shares,
     this.taxRate = 0.1,
     required this.currency,
-  }) : operationTime = operationTime ?? DateTime.now();
+  }) : operationTime = operationTime ?? DateTime.now() {
+    if (receivedAmount != null &&
+        (!receivedAmount!.isFinite || receivedAmount! < 0)) {
+      throw const FormatException('Invalid received dividend amount');
+    }
+  }
 
   /// 总派息金额（税前）
   double get totalAmount => amount * shares;
 
   /// 税后股息
-  double get afterTaxAmount => totalAmount * (1 - taxRate);
+  double get afterTaxAmount => receivedAmount ?? totalAmount * (1 - taxRate);
 
   /// 复制并修改
   DividendRecord copyWith({
+    double? receivedAmount,
+    bool clearReceivedAmount = false,
     DateTime? date,
     DateTime? operationTime,
     double? amount,
@@ -217,6 +226,9 @@ class DividendRecord {
   }) {
     return DividendRecord(
       announcementId: announcementId,
+      receivedAmount: clearReceivedAmount
+          ? null
+          : receivedAmount ?? this.receivedAmount,
       date: date ?? this.date,
       operationTime: operationTime ?? DateTime.now(),
       amount: amount ?? this.amount,

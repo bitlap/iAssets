@@ -850,4 +850,7 @@ const Map<String, String> stringsSv = {
   "analysisReceiptDateError":
       "Det faktiska datumet för mottagande av utdelning kan inte ligga i framtiden.",
   "analysisUpcoming": "Kommande datum",
+  "dividendReceivedAmount": "Faktisk erhållen utdelning efter skatt",
+  "dividendReceivedHint":
+      "Valfritt. Använd mäklarens faktiska nettoutdelning istället för det beräknade beloppet.",
 };

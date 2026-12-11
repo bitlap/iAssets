@@ -23,6 +23,51 @@ void main() {
   tearDown(() => L10n.applyLanguage('zh'));
   Finder getReferenceButton() =>
       find.byKey(const ValueKey('trade-reference-price'));
+  testWidgets('实际到账独立保存且不截断股息精度，清空后恢复计算', (tester) async {
+    L10n.applyLanguage('zh');
+    DividendRecord? saved;
+    final original = DividendRecord(
+      date: DateTime(2026, 1, 1),
+      amount: .123456,
+      shares: 10,
+      taxRate: .1,
+      currency: 'USD',
+      receivedAmount: 1.034567,
+      announcementId: 'period',
+    );
+    await tester.pumpWidget(
+      host(
+        TradeEntrySheet(
+          stock: stock(),
+          mode: TradeEntryMode.dividend,
+          dividend: original,
+          onDividend: (value) => saved = value,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(find.byType(TextField).first).controller!.text,
+      '0.123456',
+    );
+    final received = find.descendant(
+      of: find.byKey(const ValueKey('dividend-received-amount')),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(received, '1.044321');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('trade-submit')));
+    await tester.pumpAndSettle();
+    expect(saved!.afterTaxAmount, 1.044321);
+    expect(saved!.amount, .123456);
+    expect(saved!.announcementId, 'period');
+    await tester.enterText(received, '');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('trade-submit')));
+    await tester.pumpAndSettle();
+    expect(saved!.receivedAmount, isNull);
+    expect(saved!.afterTaxAmount, closeTo(.123456 * 10 * .9, 1e-12));
+  });
   testWidgets('公告预填不允许把未来派息保存为已到账，实际到账关联保留', (tester) async {
     L10n.applyLanguage('zh');
     final tomorrow = DateTime.now().add(const Duration(days: 1));
@@ -138,7 +183,10 @@ void main() {
               find.byKey(const ValueKey('trade-submit')),
             );
             final sheet = tester.getRect(find.byType(AppFormSheet));
-            expect(sheet.height, lessThan(1600 * AppFormSheet.heightFactor));
+            expect(
+              sheet.height,
+              lessThanOrEqualTo(1600 * AppFormSheet.heightFactor),
+            );
             expect(
               sheet.bottom - save.bottom,
               closeTo(AppFormSpacing.inset, .01),

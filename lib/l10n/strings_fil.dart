@@ -862,4 +862,8 @@ const Map<String, String> stringsFil = {
   "analysisReceiptDateError":
       "Ang aktwal na petsa ng pagtanggap ng dibidendo ay hindi maaaring sa hinaharap.",
   "analysisUpcoming": "Mga paparating na iskedyul",
+  "dividendReceivedAmount":
+      "Aktwal na natanggap na dibidendo pagkatapos ng buwis",
+  "dividendReceivedHint":
+      "Opsyonal. Gamitin ang aktwal na net dividend ng broker sa halip na ang kinakalkulang halaga.",
 };

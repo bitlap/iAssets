@@ -846,4 +846,7 @@ const Map<String, String> stringsUk = {
   "analysisReceiptDateError":
       "Фактична дата отримання дивідендів не може бути в майбутньому.",
   "analysisUpcoming": "Майбутні події",
+  "dividendReceivedAmount": "Фактично отримані дивіденди після оподаткування",
+  "dividendReceivedHint":
+      "Додатково. Використовуйте фактичні чисті дивіденди брокера замість розрахованої суми.",
 };

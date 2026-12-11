@@ -780,4 +780,6 @@ const Map<String, String> stringsJa = {
   "analysisUnverified": "ソーススケジュール;発表は未確認",
   "analysisReceiptDateError": "実際の配当金受領日を将来にすることはできません。",
   "analysisUpcoming": "今後の予定",
+  "dividendReceivedAmount": "実際に受け取った税引後の配当金",
+  "dividendReceivedHint": "オプション。計算された金額ではなく、ブローカーの実際の純配当を使用します。",
 };

@@ -863,4 +863,7 @@ const Map<String, String> stringsEl = {
   "analysisReceiptDateError":
       "Η πραγματική ημερομηνία λήψης μερίσματος δεν μπορεί να είναι μελλοντική.",
   "analysisUpcoming": "Προσεχείς ημερομηνίες",
+  "dividendReceivedAmount": "Λήφθηκε πραγματικό μέρισμα μετά από φόρους",
+  "dividendReceivedHint":
+      "Προαιρετικό. Χρησιμοποιήστε το πραγματικό καθαρό μέρισμα του μεσίτη αντί του υπολογιζόμενου ποσού.",
 };

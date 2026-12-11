@@ -1092,7 +1092,7 @@ class AnalysisPageState extends State<AnalysisPage>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  StockEntryHeader(stock: stock, currency: row.currency),
+                  StockEntryHeader(stock: stock, currency: row.currency ?? '—'),
                   _gap(16),
                   _panel(
                     Column(

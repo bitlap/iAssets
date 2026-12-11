@@ -829,4 +829,7 @@ const Map<String, String> stringsAr = {
   "analysisReceiptDateError":
       "لا يمكن أن يكون تاريخ استلام الأرباح الفعلي في المستقبل.",
   "analysisUpcoming": "المواعيد القادمة",
+  "dividendReceivedAmount": "الأرباح الفعلية بعد خصم الضرائب المستلمة",
+  "dividendReceivedHint":
+      "اختياري. استخدم صافي الأرباح الفعلية للوسيط بدلاً من المبلغ المحسوب.",
 };

@@ -849,4 +849,7 @@ const Map<String, String> stringsId = {
   "analysisReceiptDateError":
       "Tanggal penerimaan dividen sebenarnya tidak boleh di masa yang akan datang.",
   "analysisUpcoming": "Jadwal mendatang",
+  "dividendReceivedAmount": "Dividen aktual setelah pajak diterima",
+  "dividendReceivedHint":
+      "Opsional. Gunakan dividen bersih aktual broker, bukan jumlah yang dihitung.",
 };

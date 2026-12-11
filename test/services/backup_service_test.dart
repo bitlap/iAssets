@@ -59,9 +59,51 @@ void main() {
     ]) {
       expect(exported[key], expected[key], reason: 'restored $key');
     }
-    expect(exported['version'], 1);
+    expect(exported['version'], 2);
     expect(DateTime.tryParse(exported['exportedAt'] as String), isNotNull);
   }
+
+  test('格式2保留实际到账，格式1可导入，非法到账在覆盖前拒绝', () async {
+    final before = bundle('BEFORE', 1000);
+    expect(await BackupService.importAll(before), isTrue);
+    final record =
+        (before['dividendRecords'] as List).first['records'][0] as Map;
+    record['receivedAmount'] = 17.424321;
+    record['announcementId'] = 'dividend-announcement';
+    expect(await BackupService.importAll({...before, 'version': 2}), isTrue);
+    await expectRestored(before);
+    final invalid = bundle('AFTER', 10);
+    (invalid['dividendRecords'] as List).first['records'][0]['receivedAmount'] =
+        -1;
+    expect(await BackupService.importAll(invalid), isFalse);
+    await expectRestored(before);
+    expect(await BackupService.importAll({...before, 'version': 3}), isFalse);
+  });
+  test('股息统计按记录币种换算实际到账，编辑可恢复原计算金额', () {
+    final security = stock(symbol: 'HK-HOLDING', currency: 'HKD');
+    final actual = DividendRecord(
+      date: DateTime(2026, 1, 1),
+      amount: .123456,
+      shares: 10,
+      taxRate: .1,
+      currency: 'USD',
+      receivedAmount: 1.044321,
+    );
+    final overview = StockCalculator.calculateGlobalDividendOverview(
+      [security],
+      {},
+      {
+        security.symbol: [actual],
+      },
+      'HKD',
+    );
+    expect(overview.totalAfterTaxDividends, closeTo(1.044321 * 8, 1e-9));
+    expect(
+      actual.copyWith(clearReceivedAmount: true).afterTaxAmount,
+      closeTo(.123456 * 10 * .9, 1e-12),
+    );
+    expect(() => actual.copyWith(receivedAmount: -1), throwsFormatException);
+  });
 
   test('损坏的校正快照在覆盖任何数据前拒绝导入', () async {
     final before = bundle('BEFORE', 1000);

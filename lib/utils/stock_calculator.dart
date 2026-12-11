@@ -147,13 +147,19 @@ class StockCalculator {
     // 总股息
     final totalAfterTaxDividends = stocks.fold(0.0, (sum, stock) {
       final divs = dividendRecords?[stock.symbol] ?? [];
-      final stockDivTotal = divs.fold(0.0, (s, r) => s + r.afterTaxAmount);
       return sum +
-          CurrencyUtil.convertCurrency(
-            stockDivTotal,
-            stock.currency,
-            targetCurrency,
-          );
+          divs
+              .where((r) => !r.date.isAfter(DateTime.now()))
+              .fold(
+                0.0,
+                (s, r) =>
+                    s +
+                    CurrencyUtil.convertCurrency(
+                      r.afterTaxAmount,
+                      r.currency,
+                      targetCurrency,
+                    ),
+              );
     });
 
     // 总盈亏率以有效投入基数为分母；校正修正成本，不增加真实买入流水。
@@ -318,10 +324,16 @@ class StockCalculator {
     double trailingAfterTax = 0;
     DateTime? latestDate;
     for (final r in dividendRecords) {
+      if (r.date.isAfter(now)) continue;
       if (latestDate == null || r.date.isAfter(latestDate)) latestDate = r.date;
-      totalAfterTax += r.afterTaxAmount;
+      final amount = CurrencyUtil.convertCurrency(
+        r.afterTaxAmount,
+        r.currency,
+        stock.currency,
+      );
+      totalAfterTax += amount;
       if (!r.date.isBefore(trailingCutoff)) {
-        trailingAfterTax += r.afterTaxAmount;
+        trailingAfterTax += amount;
       }
     }
     return GlobalDividendStockItem(

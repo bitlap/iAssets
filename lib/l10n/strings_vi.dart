@@ -843,4 +843,7 @@ const Map<String, String> stringsVi = {
   "analysisReceiptDateError":
       "Ngày nhận cổ tức thực tế không thể ở trong tương lai.",
   "analysisUpcoming": "Lịch sắp tới",
+  "dividendReceivedAmount": "Cổ tức thực tế sau thuế nhận được",
+  "dividendReceivedHint":
+      "Tùy chọn. Sử dụng cổ tức ròng thực tế của nhà môi giới thay vì số tiền được tính toán.",
 };

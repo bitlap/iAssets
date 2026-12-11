@@ -846,4 +846,7 @@ const Map<String, String> stringsCs = {
   "analysisReceiptDateError":
       "Skutečné datum přijetí dividendy nemůže být v budoucnosti.",
   "analysisUpcoming": "Nadcházející termíny",
+  "dividendReceivedAmount": "Skutečná přijatá dividenda po zdanění",
+  "dividendReceivedHint":
+      "Volitelné. Místo vypočítané částky použijte skutečnou čistou dividendu makléře.",
 };

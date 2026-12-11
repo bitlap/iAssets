@@ -142,7 +142,7 @@ class MoreOptionsDialog extends StatelessWidget {
 /// 派息股数保存为独立快照，不依赖当前持仓。
 class DividendDialog extends StatelessWidget {
   final StockModel stock;
-  final void Function(DateTime, double, double, double) onConfirm;
+  final ValueChanged<DividendRecord> onConfirm;
   const DividendDialog({
     super.key,
     required this.stock,
@@ -152,7 +152,6 @@ class DividendDialog extends StatelessWidget {
   Widget build(BuildContext context) => TradeEntrySheet(
     stock: stock,
     mode: TradeEntryMode.dividend,
-    onDividend: (record) =>
-        onConfirm(record.date, record.amount, record.taxRate, record.shares),
+    onDividend: onConfirm,
   );
 }

@@ -854,4 +854,8 @@ const Map<String, String> stringsIt = {
   "analysisReceiptDateError":
       "La data effettiva di ricezione del dividendo non può essere futura.",
   "analysisUpcoming": "Prossime date",
+  "dividendReceivedAmount":
+      "Dividendo effettivo al netto delle imposte ricevuto",
+  "dividendReceivedHint":
+      "Facoltativo. Utilizza il dividendo netto effettivo del broker anziché l’importo calcolato.",
 };

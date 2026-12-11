@@ -844,4 +844,7 @@ const Map<String, String> stringsFa = {
   "analysisReceiptDateError":
       "تاریخ واقعی دریافت سود سهام نمی تواند در آینده باشد.",
   "analysisUpcoming": "برنامه پیش رو",
+  "dividendReceivedAmount": "سود واقعی دریافتی پس از مالیات",
+  "dividendReceivedHint":
+      "اختیاری. به جای مقدار محاسبه شده از سود خالص واقعی کارگزار استفاده کنید.",
 };

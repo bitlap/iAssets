@@ -834,4 +834,7 @@ const Map<String, String> stringsTh = {
   "analysisReceiptDateError":
       "วันที่รับเงินปันผลจริงไม่สามารถเป็นวันที่ในอนาคตได้",
   "analysisUpcoming": "กำหนดการที่จะมาถึง",
+  "dividendReceivedAmount": "ได้รับเงินปันผลหลังหักภาษีตามจริง",
+  "dividendReceivedHint":
+      "ไม่จำเป็น ใช้เงินปันผลสุทธิตามจริงของนายหน้าแทนจำนวนเงินที่คำนวณได้",
 };

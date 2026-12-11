@@ -133,6 +133,8 @@ List<Map<String, dynamic>> dividendRecordsToJson(
                   'amount': r.amount,
                   'shares': r.shares,
                   'taxRate': r.taxRate,
+                  if (r.receivedAmount != null)
+                    'receivedAmount': r.receivedAmount,
                   if (r.announcementId != null)
                     'announcementId': r.announcementId,
                   'currency': r.currency,
@@ -160,6 +162,7 @@ Map<String, List<DividendRecord>> dividendRecordsFromJson(
     map[entry['symbol'] as String] = (entry['records'] as List)
         .map(
           (r) => DividendRecord(
+            receivedAmount: (r['receivedAmount'] as num?)?.toDouble(),
             announcementId: r['announcementId'] as String?,
             date: r.containsKey('date')
                 ? DateTime.parse(r['date'] as String)

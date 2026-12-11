@@ -847,4 +847,7 @@ const Map<String, String> stringsFi = {
   "analysisReceiptDateError":
       "Todellinen osingon vastaanottopäivä ei voi olla tulevaisuudessa.",
   "analysisUpcoming": "Tulevat päivämäärät",
+  "dividendReceivedAmount": "Todellinen osinko saatu verojen jälkeen",
+  "dividendReceivedHint":
+      "Valinnainen. Käytä välittäjän todellista nettoosinkoa lasketun määrän sijaan.",
 };

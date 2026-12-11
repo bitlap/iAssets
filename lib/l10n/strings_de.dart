@@ -870,4 +870,7 @@ const Map<String, String> stringsDe = {
   "analysisReceiptDateError":
       "Das tatsächliche Dividendeneingangsdatum darf nicht in der Zukunft liegen.",
   "analysisUpcoming": "Anstehende Termine",
+  "dividendReceivedAmount": "Tatsächlich erhaltene Dividende nach Steuern",
+  "dividendReceivedHint":
+      "Optional. Verwenden Sie statt des berechneten Betrags die tatsächliche Nettodividende des Brokers.",
 };

@@ -865,4 +865,7 @@ const Map<String, String> stringsFr = {
   "analysisReceiptDateError":
       "La date réelle de réception du dividende ne peut pas être postérieure.",
   "analysisUpcoming": "Calendrier à venir",
+  "dividendReceivedAmount": "Dividende réel après impôt reçu",
+  "dividendReceivedHint":
+      "Facultatif. Utilisez le dividende net réel du courtier au lieu du montant calculé.",
 };

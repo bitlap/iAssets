@@ -840,4 +840,7 @@ const Map<String, String> stringsBn = {
   "analysisReceiptDateError":
       "প্রকৃত লভ্যাংশ প্রাপ্তির তারিখ ভবিষ্যতে হতে পারে না।",
   "analysisUpcoming": "আসন্ন সময়সূচি",
+  "dividendReceivedAmount": "প্রকৃত কর-পরবর্তী লভ্যাংশ প্রাপ্ত",
+  "dividendReceivedHint":
+      "ঐচ্ছিক। গণনাকৃত পরিমাণের পরিবর্তে ব্রোকারের প্রকৃত নেট লভ্যাংশ ব্যবহার করুন।",
 };

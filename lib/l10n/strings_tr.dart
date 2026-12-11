@@ -850,4 +850,7 @@ const Map<String, String> stringsTr = {
   "analysisUnverified": "Kaynak programı; duyuru doğrulanmadı",
   "analysisReceiptDateError": "Gerçek temettü alma tarihi gelecekte olamaz.",
   "analysisUpcoming": "Yaklaşan takvim",
+  "dividendReceivedAmount": "Alınan fiili vergi sonrası temettü",
+  "dividendReceivedHint":
+      "İsteğe bağlı. Hesaplanan tutar yerine komisyoncunun fiili net temettüsünü kullanın.",
 };

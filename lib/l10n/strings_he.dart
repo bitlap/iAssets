@@ -818,4 +818,7 @@ const Map<String, String> stringsHe = {
   "analysisUnverified": "לוח זמנים של המקור; הודעה לא אומתה",
   "analysisReceiptDateError": "תאריך קבלת הדיבידנד בפועל לא יכול להיות בעתיד.",
   "analysisUpcoming": "מועדים קרובים",
+  "dividendReceivedAmount": "דיבידנד בפועל לאחר מס שהתקבל",
+  "dividendReceivedHint":
+      "אופציונלי. השתמש בדיבידנד נטו בפועל של הברוקר במקום בסכום המחושב.",
 };

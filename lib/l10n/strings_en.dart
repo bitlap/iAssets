@@ -873,4 +873,7 @@ const Map<String, String> stringsEn = {
   "analysisReceiptDateError":
       "The actual dividend receipt date cannot be in the future.",
   "analysisUpcoming": "Upcoming schedule",
+  "dividendReceivedAmount": "Actual after-tax dividend received",
+  "dividendReceivedHint":
+      "Optional. Use the broker’s actual net dividend instead of the calculated amount.",
 };

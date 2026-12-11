@@ -853,4 +853,8 @@ const Map<String, String> stringsRu = {
   "analysisReceiptDateError":
       "Фактическая дата получения дивидендов не может быть в будущем.",
   "analysisUpcoming": "Предстоящие события",
+  "dividendReceivedAmount":
+      "Фактически полученные дивиденды после уплаты налогов",
+  "dividendReceivedHint":
+      "Необязательно. Используйте фактический чистый дивиденд брокера вместо расчетной суммы.",
 };

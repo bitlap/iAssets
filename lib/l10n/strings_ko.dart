@@ -781,4 +781,6 @@ const Map<String, String> stringsKo = {
   "analysisUnverified": "소스 일정; 확인되지 않은 공지",
   "analysisReceiptDateError": "실제 배당금 수령 날짜는 미래일 수 없습니다.",
   "analysisUpcoming": "예정된 일정",
+  "dividendReceivedAmount": "실제 세후 배당금 수령",
+  "dividendReceivedHint": "선택사항. 계산된 금액 대신 브로커의 실제 순배당금을 사용하세요.",
 };

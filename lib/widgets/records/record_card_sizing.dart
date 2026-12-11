@@ -84,8 +84,10 @@ class RecordCardSizing {
     }
     for (final record in dividends) {
       include(
-        '${CurrencyUtil.getSymbol(stock.currency)}${CurrencyUtil.formatRate(record.totalAmount)}',
-        '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
+        '${CurrencyUtil.getSymbol(record.currency)}${CurrencyUtil.formatRate(record.afterTaxAmount)} ${record.currency}',
+        record.receivedAmount != null
+            ? L10n.t('dividendReceivedAmount')
+            : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
         DateFormat(StockConfig.recordsDatePattern).format(record.date),
         record.operationTime,
         TextStyles.caption,

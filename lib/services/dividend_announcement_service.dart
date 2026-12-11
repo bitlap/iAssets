@@ -125,7 +125,30 @@ class DividendAnnouncementService {
     // 只保留可定位日期的有效事件；相同来源重复返回时只展示一次。
     final unique = <String, DividendAnnouncement>{};
     for (final row in rows) {
-      if (row.calendarDate != null) unique.putIfAbsent(row.id, () => row);
+      if (row.calendarDate == null) continue;
+      final previous = unique[row.id];
+      if (previous != null &&
+          (previous.amount != row.amount ||
+              previous.currency != row.currency ||
+              previous.paymentDate != row.paymentDate)) {
+        // 同期数据冲突或包含不同现金组成时，不丢掉一项后冒充完整金额。
+        unique[row.id] = DividendAnnouncement(
+          symbol: row.symbol,
+          source: row.source,
+          sourceUrl: row.sourceUrl,
+          fetchedAt: row.fetchedAt,
+          exDate: row.exDate,
+          paymentDate: previous.paymentDate == row.paymentDate
+              ? row.paymentDate
+              : null,
+          declaredDate: row.declaredDate,
+          currency: previous.currency == row.currency ? row.currency : null,
+          description:
+              '${previous.description ?? '${previous.amount} ${previous.currency}'} / ${row.description ?? '${row.amount} ${row.currency}'}',
+        );
+      } else {
+        unique.putIfAbsent(row.id, () => row);
+      }
     }
     return DividendAnnouncementResult(
       unique.values.toList()
@@ -355,7 +378,7 @@ class DividendAnnouncementService {
             : null;
         final rawCurrency = data['price']?['currency'];
         final currency = rawCurrency == 'GBp' || rawCurrency == 'GBX'
-            ? 'GBP'
+            ? null
             : rawCurrency is String &&
                   RegExp(r'^[A-Z]{3}$').hasMatch(rawCurrency)
             ? rawCurrency

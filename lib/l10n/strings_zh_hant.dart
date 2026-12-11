@@ -790,4 +790,6 @@ const Map<String, String> stringsZhHant = {
   "analysisUnverified": "來源日程，公告待核驗",
   "analysisReceiptDateError": "實際到帳日期不能晚於今天。",
   "analysisUpcoming": "後續日程",
+  "dividendReceivedAmount": "實際稅後到帳",
+  "dividendReceivedHint": "選填。未填寫時按股數與稅率計算；填寫後以券商實際稅後到帳額為準。",
 };

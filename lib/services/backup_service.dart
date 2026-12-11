@@ -14,7 +14,7 @@ import '../services/serde/converters.dart';
 class BackupService {
   BackupService._();
 
-  static const int _backupVersion = 1;
+  static const int _backupVersion = 2;
 
   /// 导出支持备份的数据为统一 JSON Map，须先通过 Pro 权益检查。
   static Future<Map<String, dynamic>> exportAll() async {
@@ -75,6 +75,15 @@ class BackupService {
                   .toList(),
             );
 
+      // 先解析实际到账额，不能覆盖股票后才发现新字段损坏。
+      final importedDividends = data['dividendRecords'] == null
+          ? null
+          : dividendRecordsFromJson(
+              (data['dividendRecords'] as List)
+                  .map((r) => (r as Map).cast<String, dynamic>())
+                  .toList(),
+            );
+
       // 备份当前数据到 .bak
       await _backupCurrent();
       ProService.instance.requirePro();
@@ -108,10 +117,7 @@ class BackupService {
 
       // 导入派息记录
       if (data['dividendRecords'] != null) {
-        final divsList = (data['dividendRecords'] as List)
-            .map((e) => e as Map<String, dynamic>)
-            .toList();
-        final divs = dividendRecordsFromJson(divsList);
+        final divs = importedDividends!;
         final (stocks, ops, _) = await IcloudStorage.loadStocks();
         await IcloudStorage.saveStocks(stocks, ops, divs);
       }

@@ -20,9 +20,9 @@ class DividendAnnouncement {
     this.description,
   });
 
-  // 用证券、除息日及派息日标识一期，校正不依赖易变的数据商名称。
+  // 派息日调整仍属同一期；有除息日时不把派息日纳入标识。
   String get id =>
-      '$symbol/${exDate?.toIso8601String()}/${paymentDate?.toIso8601String()}';
+      '$symbol/${exDate != null ? 'ex:${exDate!.toIso8601String()}' : 'pay:${paymentDate?.toIso8601String()}'}';
   DateTime? get calendarDate => paymentDate ?? exDate;
   bool get announcementConfirmed =>
       declaredDate != null && !declaredDate!.isAfter(fetchedAt);

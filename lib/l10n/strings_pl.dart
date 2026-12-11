@@ -850,4 +850,7 @@ const Map<String, String> stringsPl = {
   "analysisReceiptDateError":
       "Rzeczywisty dzień otrzymania dywidendy nie może przypadać w przyszłości.",
   "analysisUpcoming": "Nadchodzące terminy",
+  "dividendReceivedAmount": "Rzeczywista otrzymana dywidenda po opodatkowaniu",
+  "dividendReceivedHint":
+      "Opcjonalne. Użyj rzeczywistej dywidendy netto brokera zamiast obliczonej kwoty.",
 };

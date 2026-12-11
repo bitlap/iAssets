@@ -857,4 +857,7 @@ const Map<String, String> stringsRo = {
   "analysisReceiptDateError":
       "Data reală de primire a dividendelor nu poate fi în viitor.",
   "analysisUpcoming": "Date viitoare",
+  "dividendReceivedAmount": "Dividende efectiv după impozitare primite",
+  "dividendReceivedHint":
+      "Opțional. Utilizați dividendul net real al brokerului în loc de suma calculată.",
 };

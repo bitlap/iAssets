@@ -455,7 +455,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               onCurrencyChanged: _changeCurrency,
                               onRegister: (stock, initial) => _stockKey
                                   .currentState
-                                  ?.showAnalysisDividend(stock, initial),
+                                  ?.showDividendEntry(stock, initial),
                             ),
                             StockPortfolioPage(
                               key: _stockKey,

@@ -845,4 +845,7 @@ const Map<String, String> stringsHi = {
   "analysisReceiptDateError":
       "वास्तविक लाभांश प्राप्ति तिथि भविष्य में नहीं हो सकती।",
   "analysisUpcoming": "आगामी कार्यक्रम",
+  "dividendReceivedAmount": "वास्तविक कर-पश्चात लाभांश प्राप्त हुआ",
+  "dividendReceivedHint":
+      "वैकल्पिक. गणना की गई राशि के बजाय ब्रोकर के वास्तविक शुद्ध लाभांश का उपयोग करें।",
 };

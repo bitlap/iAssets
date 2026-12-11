@@ -69,8 +69,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Map<String, List<OperationRecord>> get operationRecords =>
       Map.unmodifiable(_operationRecords);
 
-  /// 分析页登记到账仍走现有派息表单、权益检查及串行保存。
-  void showAnalysisDividend(StockModel stock, DividendRecord? initial) {
+  /// 所有派息登记共用表单、权益检查及原子保存。
+  void showDividendEntry(StockModel stock, DividendRecord? initial) {
     if (!_canUseStock(stock)) return;
     showAppBottomSheet<void>(
       context: context,
@@ -690,33 +690,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
-    showModalBottomSheet(
-      context: context,
-      sheetAnimationStyle: appSheetAnimationStyle(context),
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => DividendDialog(
-        stock: stock,
-        onConfirm: (date, amountPerShare, taxRate, shares) {
-          if (!_canUseStock(stock)) return;
-          setState(() {
-            final record = DividendRecord(
-              date: date,
-              amount: amountPerShare,
-              shares: shares,
-              taxRate: taxRate,
-              currency: stock.currency,
-            );
-            _dividendRecords.putIfAbsent(stock.symbol, () => []);
-            _dividendRecords[stock.symbol]!.add(record);
-          });
-          _markDirty();
-          Navigator.pop(context);
-          CenterToast.success(context, StockConfig.dividendSuccess);
-        },
-      ),
-    );
+    showDividendEntry(stock, null);
   }
 
   void _showEditDialog(StockModel stock, {required bool isAdd}) {

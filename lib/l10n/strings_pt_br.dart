@@ -857,4 +857,7 @@ const Map<String, String> stringsPtBr = {
   "analysisReceiptDateError":
       "A data real de recebimento de dividendos não pode ser no futuro.",
   "analysisUpcoming": "Próximas datas",
+  "dividendReceivedAmount": "Dividendo real recebido após impostos",
+  "dividendReceivedHint":
+      "Opcional. Use o dividendo líquido real da corretora em vez do valor calculado.",
 };

@@ -37,6 +37,36 @@ StockModel stock({
 
 void main() {
   final now = DateTime(2026, 12, 11);
+  test('派息日调整仍属同一期，冲突的现金组成不冒充完整金额', () async {
+    final json = fixture('nasdaq-aapl');
+    final first = Map<String, dynamic>.from(
+      json['data']['dividends']['rows'][0] as Map,
+    );
+    json['data']['dividends']['rows'] = [
+      first,
+      {...first, 'amount': r'$0.30'},
+    ];
+    final service = DividendAnnouncementService(
+      client: MockClient((_) async => http.Response(jsonEncode(json), 200)),
+      clock: () => now,
+    );
+    addTearDown(service.dispose);
+    final result = await service.fetch(
+      stock(symbol: 'AAPL', market: MarketUtil.exchangeNASDAQ),
+    );
+    expect(result.announcements.length, 1);
+    expect(result.announcements.single.amount, isNull);
+    final row = result.announcements.single;
+    final rescheduled = DividendAnnouncement(
+      symbol: row.symbol,
+      source: row.source,
+      sourceUrl: row.sourceUrl,
+      fetchedAt: now,
+      exDate: row.exDate,
+      paymentDate: now.add(const Duration(days: 5)),
+    );
+    expect(rescheduled.id, row.id);
+  });
   test('海外证券首页补齐日、英、场外日程；缺派息日和便士单位不猜', () {
     for (final (symbol, market, currency) in [
       ('7203.T', MarketUtil.exchangeJPX, 'JPY'),
@@ -52,7 +82,7 @@ void main() {
         providerSymbol: symbol,
         fetchedAt: now,
       )!.single;
-      expect(row.currency, currency);
+      expect(row.currency, symbol == 'SHEL.L' ? null : currency);
       expect(row.announcementConfirmed, isFalse);
       if (symbol != 'NSRGY') expect(row.paymentDate, isNull);
       if (symbol == 'SHEL.L') expect(row.amount, isNull);

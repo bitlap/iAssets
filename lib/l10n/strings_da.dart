@@ -846,4 +846,7 @@ const Map<String, String> stringsDa = {
   "analysisReceiptDateError":
       "Den faktiske udbyttemodtagelsesdato kan ikke ligge i fremtiden.",
   "analysisUpcoming": "Kommende datoer",
+  "dividendReceivedAmount": "Faktisk modtaget udbytte efter skat",
+  "dividendReceivedHint":
+      "Valgfrit. Brug mæglerens faktiske nettoudbytte i stedet for det beregnede beløb.",
 };

@@ -849,4 +849,7 @@ const Map<String, String> stringsNb = {
   "analysisReceiptDateError":
       "Den faktiske datoen for mottak av utbytte kan ikke være i fremtiden.",
   "analysisUpcoming": "Kommende datoer",
+  "dividendReceivedAmount": "Faktisk mottatt utbytte etter skatt",
+  "dividendReceivedHint":
+      "Valgfritt. Bruk meglerens faktiske netto utbytte i stedet for det beregnede beløpet.",
 };

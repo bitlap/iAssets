@@ -223,12 +223,18 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byType(InkWell).first);
       await tester.pumpAndSettle();
-      expect(find.byType(TextField), findsNWidgets(2));
+      expect(find.byType(TextField), findsNWidgets(3));
       expect(
         tester.widget<TextField>(find.byType(TextField).first).controller!.text,
         '1.2300',
       );
-      await tester.enterText(find.byType(TextField).last, '3');
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const ValueKey('trade-shares-group')),
+          matching: find.byType(TextField),
+        ),
+        '3',
+      );
       await tester.ensureVisible(find.byKey(const ValueKey('trade-submit')));
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('trade-submit')));
@@ -237,6 +243,7 @@ void main() {
       expect(savedDividend!.amount, 1.23);
       expect(savedDividend!.shares, 3);
       expect(savedDividend!.taxRate, .15);
+      expect(savedDividend!.receivedAmount, isNull);
       expect(tester.takeException(), isNull);
     });
   }

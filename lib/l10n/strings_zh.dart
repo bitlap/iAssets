@@ -789,4 +789,6 @@ const Map<String, String> stringsZh = {
   "analysisUnverified": "来源日程，公告待核验",
   "analysisReceiptDateError": "实际到账日期不能晚于今天。",
   "analysisUpcoming": "后续日程",
+  "dividendReceivedAmount": "实际税后到账",
+  "dividendReceivedHint": "可选。不填写时按股数与税率计算；填写后以券商实际税后到账额为准。",
 };
