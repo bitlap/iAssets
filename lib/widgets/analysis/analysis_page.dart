@@ -219,9 +219,9 @@ class AnalysisPageState extends State<AnalysisPage>
             child: Row(
               children: [
                 for (final entry in [
+                  'analysisCalendar',
                   'analysisHoldings',
                   'analysisAnnual',
-                  'analysisCalendar',
                   'dividendOverviewTitle',
                 ].indexed) ...[
                   if (entry.$1 > 0) const SizedBox(width: 8),
@@ -277,9 +277,9 @@ class AnalysisPageState extends State<AnalysisPage>
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         sliver: SliverList.list(
                           children: [
-                            ...(_tab == 2
+                            ...(_tab == 0
                                 ? _calendar()
-                                : _tab == 1
+                                : _tab == 2
                                 ? _annual()
                                 : _holdings()),
                             SizedBox(

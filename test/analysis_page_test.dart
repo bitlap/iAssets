@@ -83,6 +83,13 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
+        );
+        await tester.tap(
+          find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
+        );
+        await tester.pumpAndSettle();
         expect(
           find.text(profit < 0 ? r'-$339.36' : r'+$339.36'),
           findsOneWidget,
@@ -233,7 +240,7 @@ void main() {
         expect(
           tester
               .widget<FilterPill>(
-                find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
+                find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
               )
               .selected,
           isTrue,
