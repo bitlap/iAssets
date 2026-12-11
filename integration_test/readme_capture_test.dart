@@ -326,7 +326,12 @@ void main() {
                   find
                       .descendant(
                         of: find.byType(AnalysisPage),
-                        matching: find.byType(Scrollable),
+                        // 只重置正文，避免把横向标签栏滚回起点后截断当前标签。
+                        matching: find.byWidgetPredicate(
+                          (widget) =>
+                              widget is Scrollable &&
+                              widget.axisDirection == AxisDirection.down,
+                        ),
                       )
                       .first,
                 )
