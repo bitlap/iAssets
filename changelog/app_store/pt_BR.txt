@@ -3,9 +3,9 @@ iAssets — Seus ativos com clareza, registros sem esforço
 Veja ações, criptomoedas e outros ativos em um só app, com uma visão clara do total, da distribuição e dos retornos.
 
 Principais recursos
-• Acompanhe ações em vários mercados, registre operações e dividendos, ajuste posições pela quantidade final de ações e pelo custo total e consulte valores e retornos. Em chinês simplificado, os nomes originais são mantidos; nos outros idiomas, o nome em inglês é usado quando disponível
+• Acompanhe ações em vários mercados, registre operações e dividendos, ajuste posições pela quantidade final de ações e pelo custo total e consulte valores e retornos. Em chinês simplificado, os nomes originais são mantidos; nos outros idiomas, o nome em inglês é usado quando disponível Inclui apenas ações ainda mantidas, com os ganhos e perdas de suas vendas parciais. Exclui posições totalmente encerradas e dividendos.
 • Consulte ativos spot, de futuros e de lead trader da Binance por meio de acesso à API somente para leitura
-• Organize dinheiro, depósitos, investimentos e categorias personalizadas em várias moedas; consulte o histórico dos ativos, compare os dados antes e depois e adicione notas
+• Organize dinheiro, depósitos, investimentos e categorias personalizadas em várias moedas; consulte o histórico dos ativos, compare os dados antes e depois e adicione notas As categorias integradas seguem o idioma do app e não podem ser renomeadas; categorias de modelos e personalizadas podem ser renomeadas.
 • Confira seus ativos com widgets na Tela de Início e na Tela Bloqueada
 
 Em Análise, veja posições atuais, distribuição por mercado, estatísticas anuais de dividendos líquidos, calendário e histórico de dividendos, com filtros de período para os próximos eventos. As datas públicas e estimativas aparecem separadas dos recebimentos reais, que podem ser registrados manualmente após a conferência. Cotações, taxas de câmbio e anúncios podem atrasar ou estar ausentes; não há garantia de dados em tempo real nem de cobertura completa. Anúncios não aumentam os ativos automaticamente. O resultado das ações reflete apenas ações e registros mantidos no app, não todo o retorno histórico da conta. Registre separadamente como ativo o dinheiro mantido após uma venda.

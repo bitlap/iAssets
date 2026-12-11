@@ -3,9 +3,9 @@ iAssets — Varlıklar net, kayıtlar kolay
 Hisse, kripto ve diğer varlıklarınızı tek uygulamada görün; toplam değer, dağılım ve getirileri kolayca takip edin.
 
 Temel Özellikler
-• Birden fazla piyasada hisseleri takip edin, işlemleri ve temettüleri kaydedin, pozisyonları nihai hisse adedi ve toplam maliyete göre düzeltin, değer ve getirileri görün. Basitleştirilmiş Çince özgün adları korur; diğer diller varsa İngilizce adları tercih eder
+• Birden fazla piyasada hisseleri takip edin, işlemleri ve temettüleri kaydedin, pozisyonları nihai hisse adedi ve toplam maliyete göre düzeltin, değer ve getirileri görün. Basitleştirilmiş Çince özgün adları korur; diğer diller varsa İngilizce adları tercih eder Yalnızca hâlâ tutulan hisseleri ve bunların kısmi satış kâr ve zararlarını kapsar. Tamamen kapatılmış pozisyonlar ve temettüler hariçtir.
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin
-• Nakit, mevduat, yatırım ve özel kategorileri farklı para birimlerinde yönetin; varlık işlem geçmişini inceleyin, değişiklik öncesi ve sonrasını karşılaştırıp not ekleyin
+• Nakit, mevduat, yatırım ve özel kategorileri farklı para birimlerinde yönetin; varlık işlem geçmişini inceleyin, değişiklik öncesi ve sonrasını karşılaştırıp not ekleyin Yerleşik varlık kategorileri uygulama dilini izler ve yeniden adlandırılamaz; şablondan eklenen ve özel kategoriler yeniden adlandırılabilir.
 • Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin
 
 Analiz bölümünde mevcut pozisyonları, piyasa dağılımını, yıllık vergi sonrası temettü istatistiklerini, temettü takvimini ve geçmişini görün; yaklaşan takvimi döneme göre filtreleyin. Kamuya açık tarihler ve tahminler, kontrol sonrası elle kaydedilebilen gerçek tahsilatlardan ayrı gösterilir. Fiyatlar, döviz kurları ve duyurular gecikebilir veya eksik olabilir; gerçek zamanlı ya da tam kapsam garanti edilmez. Duyurular varlıkları otomatik olarak artırmaz. Hisse kâr/zararı yalnızca uygulamada tutulan hisseleri ve kayıtları kapsar, hesabın tüm geçmiş getirisini değil. Satıştan sonra tutulan nakdi ayrı bir varlık olarak kaydedin.

@@ -3,9 +3,9 @@ iAssets — Clear Overview, Easy Tracking
 See your stocks, crypto and other assets in one app, with a clear view of totals, allocation and returns.
 
 Key Features
-• Track stocks across multiple markets, record trades and dividends, adjust holdings by final share count and total cost, and view market values and returns. Stock names keep their source form in Simplified Chinese; other languages prefer English names when available
+• Track stocks across multiple markets, record trades and dividends, adjust holdings by final share count and total cost, and view market values and returns. Stock names keep their source form in Simplified Chinese; other languages prefer English names when available Includes only stocks still held, including their partial-sale gains and losses. Fully closed stocks and dividends are excluded.
 • View Binance spot, futures and lead trader assets through read-only API access
-• Organize cash, deposits, investments and custom asset categories across currencies; review asset activity with before-and-after details and notes
+• Organize cash, deposits, investments and custom asset categories across currencies; review asset activity with before-and-after details and notes Built-in asset category names follow the app language and cannot be renamed; template-based and custom categories can still be renamed.
 • Check your asset overview with Home Screen and Lock Screen widgets
 
 Use Analysis to view current holdings and market allocation, annual after-tax dividend statistics, a dividend calendar and dividend history, with time filters for upcoming schedules. Public dividend schedules and estimates are separate from actual receipts; check the details before manually recording payments. Quotes, exchange rates and announcements may be delayed or missing, with no guarantee of real-time or complete coverage. Announcements do not automatically increase assets. Stock P&L only reflects stocks and records retained in the app, not the account’s complete historical return. Record any cash kept after a sale separately as an asset.

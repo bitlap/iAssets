@@ -3,9 +3,9 @@ iAssets — Klart overblik, nem registrering
 Se aktier, krypto og andre aktiver i én app med et klart overblik over samlet værdi, fordeling og afkast.
 
 Vigtigste funktioner
-• Følg aktier på flere markeder, registrer handler og udbytter, korriger beholdninger efter det endelige antal aktier og den samlede anskaffelsespris, og se værdi og afkast. Forenklet kinesisk bevarer kildens navne; andre sprog foretrækker engelske navne, når de findes
+• Følg aktier på flere markeder, registrer handler og udbytter, korriger beholdninger efter det endelige antal aktier og den samlede anskaffelsespris, og se værdi og afkast. Forenklet kinesisk bevarer kildens navne; andre sprog foretrækker engelske navne, når de findes Omfatter kun aktier, der stadig ejes, inklusive gevinst og tab fra delvise salg. Fuldt lukkede positioner og udbytter er udeladt.
 • Se Binance-aktiver for spot, futures og lead trader via API-adgang med kun læserettigheder
-• Administrer kontanter, indskud, investeringer og egne kategorier i flere valutaer; gennemse aktivernes historik, sammenlign før og efter ændringer, og tilføj noter
+• Administrer kontanter, indskud, investeringer og egne kategorier i flere valutaer; gennemse aktivernes historik, sammenlign før og efter ændringer, og tilføj noter Indbyggede aktivkategorier følger appens sprog og kan ikke omdøbes; kategorier fra skabeloner og egne kategorier kan stadig omdøbes.
 • Se aktivoversigten med widgets på hjemmeskærmen og låseskærmen
 
 Analyse viser aktuelle beholdninger, markedsfordeling, årlig udbyttestatistik efter skat, udbyttekalender og historik samt periodefiltre for kommende begivenheder. Offentlige datoer og estimater vises adskilt fra faktiske indbetalinger, som kan registreres manuelt efter kontrol. Kurser, valutakurser og meddelelser kan være forsinkede eller mangle; realtidsdata og fuld dækning garanteres ikke. Meddelelser øger ikke aktiver automatisk. Aktieresultatet omfatter kun aktier og poster, der er gemt i appen, ikke kontoens samlede historiske afkast. Registrer kontanter, som beholdes efter salg, separat som et aktiv.
