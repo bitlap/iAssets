@@ -121,7 +121,7 @@ const Map<String, String> stringsZh = {
   'dataSourceDescTencent': '实时股价 / 涨跌幅',
   'dataSourceDescYahoo': '伦交所行情／日股、韩股及场外备用行情（可能延迟）',
   'dataSourceDescStockLogos': '股票公司图标；北交所支持公司官网备用来源',
-  'dataSourceDescExchangeRate': '实时汇率数据',
+  'dataSourceDescExchangeRate': "汇率数据",
   'dataSourceNameEastMoney': '东方财富 API',
   'dataSourceAuthorEastMoney': '东方财富',
   'dataSourceNameTencent': '腾讯股票行情',
@@ -131,7 +131,7 @@ const Map<String, String> stringsZh = {
   'assetTotalAssets': '总资产',
   'assetTodayProfit': '今日盈亏',
   'assetTodayProfitHelp':
-      '当前持仓盈亏 − 基线持仓盈亏。基线为美股市场（美东时间）每天早上9点（日界线，即昨收）的持仓盈亏；自动适配夏令时与本地时区，覆盖美股开盘时段',
+      "今日盈亏＝剔除累计校正账面差额后的持仓盈亏－美东时间9:00交易日基线。基线按相同口径保存，日界随美国夏令时调整。",
   'assetTotalCost': '持仓市值',
   'assetTotalProfit': '持仓盈亏',
   'assetTotalDividends': '总股息',
@@ -466,6 +466,7 @@ const Map<String, String> stringsZh = {
   'fileBrowserEmpty': '空目录',
   'fileBrowserFileName': '文件名',
   'fileBrowserSave': '保存',
+  'backupInvalidFileName': "请使用其他备份文件名，不能覆盖 App 内部文件。",
   'fileBrowserSaveFail': '保存失败',
   'fileBrowserImportConfirm': '确定导入',
 

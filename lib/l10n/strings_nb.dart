@@ -126,7 +126,7 @@ const Map<String, String> stringsNb = {
       "London-tilbud / reservetilbud for Japan, Korea og OTC (kan bli forsinket)",
   "dataSourceDescStockLogos":
       "Firmalogoer; Beijing-aksjer kan falle tilbake til selskapets nettsteder",
-  "dataSourceDescExchangeRate": "Sanntids valutakurser",
+  "dataSourceDescExchangeRate": "Valutakursdata",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent aksjekurser",
@@ -134,7 +134,7 @@ const Map<String, String> stringsNb = {
   "assetTotalAssets": "Totale eiendeler",
   "assetTodayProfit": "Dagens gevinst/tap",
   "assetTodayProfitHelp":
-      "Dagens P&L er gjeldende total P&L minus P&L-grunnlinjen klokken 9:00 Eastern Time. Grensen følger amerikansk sommertid.",
+      "Dagens resultat er resultatet for aksjer som fortsatt eies, uten akkumulerte bokføringsforskjeller fra beholdningskorrigeringer, minus handelsdagens basis kl. 9 Eastern Time. Basis bruker samme beregning og følger amerikansk sommertid.",
   "assetTotalCost": "Markedsverdi",
   "assetTotalProfit": "Gevinst/tap på beholdninger",
   "assetTotalDividends": "Totalt utbytte",
@@ -456,6 +456,8 @@ const Map<String, String> stringsNb = {
   "fileBrowserEmpty": "Tom katalog",
   "fileBrowserFileName": "Filnavn",
   "fileBrowserSave": "Lagre",
+  'backupInvalidFileName':
+      "Velg et annet navn for sikkerhetskopien. Appens interne filer er beskyttet.",
   "fileBrowserSaveFail": "Lagring mislyktes",
   "fileBrowserImportConfirm": "Importer",
   "cryptoAccountEquity": "Konto egenkapital",

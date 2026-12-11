@@ -129,7 +129,7 @@ const Map<String, String> stringsBn = {
       "জাপান, কোরিয়া এবং ওটিসির জন্য লন্ডনের উদ্ধৃতি / ব্যাকআপ উদ্ধৃতি (বিলম্বিত হতে পারে)",
   "dataSourceDescStockLogos":
       "কোম্পানির লোগো; বেইজিং স্টক কোম্পানির ওয়েবসাইটে ফিরে যেতে পারে",
-  "dataSourceDescExchangeRate": "রিয়েল-টাইম বিনিময় হার",
+  "dataSourceDescExchangeRate": "বিনিময় হারের তথ্য",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent স্টক কোটস",
@@ -137,7 +137,7 @@ const Map<String, String> stringsBn = {
   "assetTotalAssets": "মোট সম্পদ",
   "assetTodayProfit": "আজকের লাভ/ক্ষতি",
   "assetTodayProfitHelp":
-      "আজকের P&L হল বর্তমান মোট P&L বিয়োগ P&L বেসলাইন পূর্ব সময় সকাল 9:00 এ। সীমানা মার্কিন দিনের আলো সংরক্ষণের সময় অনুসরণ করে।",
+      "আজকের লাভ/ক্ষতি হলো ধরে রাখা শেয়ারের লাভ/ক্ষতি থেকে হোল্ডিং সংশোধনের জমা হিসাবগত পার্থক্য বাদ দিয়ে, মার্কিন পূর্বাঞ্চলীয় সময় সকাল ৯টার লেনদেন দিনের ভিত্তিমান বিয়োগ করা ফল। ভিত্তিমানও একই পদ্ধতিতে গণনা করা হয় এবং মার্কিন ডেলাইট সেভিং সময় অনুসরণ করে।",
   "assetTotalCost": "বাজার মূল্য",
   "assetTotalProfit": "হোল্ডিংয়ের লাভ ও ক্ষতি",
   "assetTotalDividends": "মোট লভ্যাংশ",
@@ -453,6 +453,8 @@ const Map<String, String> stringsBn = {
   "fileBrowserEmpty": "খালি ডিরেক্টরি",
   "fileBrowserFileName": "ফাইলের নাম",
   "fileBrowserSave": "সংরক্ষণ করুন",
+  'backupInvalidFileName':
+      "ব্যাকআপ ফাইলের জন্য অন্য নাম বেছে নিন। অ্যাপের অভ্যন্তরীণ ফাইল সুরক্ষিত।",
   "fileBrowserSaveFail": "সংরক্ষণ ব্যর্থ হয়েছে",
   "fileBrowserImportConfirm": "আমদানি",
   "cryptoAccountEquity": "অ্যাকাউন্ট ইক্যুইটি",

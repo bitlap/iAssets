@@ -580,7 +580,7 @@ class IcloudStorage {
     await _syncToCloud(intradayProfitFile);
   }
 
-  /// 读取今日盈亏基线（总盈亏，存于 defaultCurrency）
+  /// 读取今日盈亏基线（剔除校正账面差额后的持仓盈亏，存于 defaultCurrency）
   static Future<(String, double)?> loadTodayBaseline() async {
     await ensureInit();
     await _syncFromCloud(todayBaselineFile);

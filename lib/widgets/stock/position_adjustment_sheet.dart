@@ -12,6 +12,7 @@ import '../common/change_preview.dart';
 import '../common/dialog_utils.dart';
 import '../common/form_sheet.dart';
 import 'stock_entry_header.dart';
+import '../../utils/center_toast.dart';
 
 /// 校正最终持仓，不创建虚构买卖。保存失败保留输入，成功后由弹窗关闭。
 class PositionAdjustmentSheet extends StatefulWidget {
@@ -100,7 +101,10 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
     });
     try {
       await widget.onSave(_shares!, _cost!);
-      if (mounted) Navigator.pop(context);
+      if (mounted) {
+        CenterToast.saved(context);
+        Navigator.pop(context);
+      }
     } catch (e) {
       if (mounted) {
         setState(

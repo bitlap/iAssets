@@ -98,6 +98,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             if (!mounted) return;
             setState(() => _dividendRecords[stock.symbol] = updated);
             widget.onHeaderChanged?.call();
+            CenterToast.saved(context);
             if (ctx.mounted) Navigator.pop(ctx);
           } catch (_) {
             if (ctx.mounted) {
@@ -116,7 +117,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   bool _isForeground = true;
   Future<void>? _refreshInFlight;
 
-  /// 今日盈亏基线（存于 defaultCurrency 的总盈亏）
+  /// 今日盈亏基线（剔除校正账面差额后的持仓盈亏，存于 defaultCurrency）
   double _todayBaseline = 0;
 
   // 排序状态
@@ -416,7 +417,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   double get totalRealizedPL => _assetSummary.totalRealizedPL;
   double get totalProfitPercent => _assetSummary.totalProfitPercent;
 
-  /// 今日盈亏 = 当前总盈亏 − 基线（已换算到当前币种）
+  /// 今日盈亏 = 剔除校正账面差额后的持仓盈亏 − 同口径基线（换算到当前币种）
   double get todayProfit {
     final baseline = CurrencyUtil.convertCurrency(
       _todayBaseline,
@@ -580,15 +581,22 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           });
           _markDirty();
         },
-        onEditDividendRecord: (symbol, index, updated) {
-          if (!_canUseStock(stock)) return;
-          setState(() {
-            final list = _dividendRecords[symbol];
-            if (list != null && index < list.length) {
-              list[index] = updated;
-            }
+        onEditDividendRecord: (symbol, index, updated) async {
+          if (!_canUseStock(stock)) throw StateError('Position unavailable');
+          await _refreshInFlight;
+          await _saveAll();
+          final list = List<DividendRecord>.of(_dividendRecords[symbol] ?? []);
+          if (index < 0 || index >= list.length) {
+            throw StateError('Dividend unavailable');
+          }
+          list[index] = updated;
+          await IcloudStorage.saveDividendRecords({
+            ..._dividendRecords,
+            symbol: list,
           });
-          _markDirty();
+          if (!mounted) return;
+          setState(() => _dividendRecords[symbol] = list);
+          widget.onHeaderChanged?.call();
         },
       ),
     );

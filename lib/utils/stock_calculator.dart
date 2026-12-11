@@ -137,7 +137,7 @@ class StockCalculator {
       }
     }
 
-    // 持仓盈亏仅统计仍有持股的股票，包含这些股票部分卖出的收益。
+    // 持仓盈亏仅统计仍有持股的股票，包含这些股票部分卖出的盈亏。
     final totalProfit = openPositionPL;
 
     // 股票当前资产只包含仍持有的股票。累计卖出是历史流水，所得现金由资产页单独记录。
@@ -161,7 +161,7 @@ class StockCalculator {
               );
     });
 
-    // 总盈亏率以有效投入基数为分母；校正修正成本，不增加真实买入流水。
+    // 持仓盈亏率以仍有持仓股票的有效投入基数为分母；校正修正成本，不增加真实买入流水。
     final double totalProfitPercent;
     if (totalBuyAmount > 0) {
       totalProfitPercent = totalProfit / totalBuyAmount * 100;

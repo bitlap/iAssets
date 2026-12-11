@@ -129,7 +129,7 @@ const Map<String, String> stringsNl = {
       "Londense koersen / back-up koersen voor Japan, Korea en OTC (kan vertraging oplopen)",
   "dataSourceDescStockLogos":
       "Bedrijfslogo's; Aandelen in Peking kunnen terugvallen op bedrijfswebsites",
-  "dataSourceDescExchangeRate": "Realtime wisselkoersen",
+  "dataSourceDescExchangeRate": "Wisselkoersgegevens",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent-aandelenkoersen",
@@ -137,7 +137,7 @@ const Map<String, String> stringsNl = {
   "assetTotalAssets": "Totaal activa",
   "assetTodayProfit": "Winst/verlies vandaag",
   "assetTodayProfitHelp":
-      "De P&L van vandaag is de huidige totale P&L minus de P&L-basislijn om 9:00 uur Eastern Time. De grens volgt de Amerikaanse zomertijd.",
+      "Het resultaat van vandaag is het resultaat van aangehouden aandelen zonder cumulatieve boekhoudkundige verschillen door positiecorrecties, min de handelsdagbasis om 9.00 uur Eastern Time. De basis gebruikt dezelfde berekening en volgt de Amerikaanse zomertijd.",
   "assetTotalCost": "Marktwaarde",
   "assetTotalProfit": "Winst/verlies op posities",
   "assetTotalDividends": "Totale dividenden",
@@ -458,6 +458,8 @@ const Map<String, String> stringsNl = {
   "fileBrowserEmpty": "Lege map",
   "fileBrowserFileName": "Bestandsnaam",
   "fileBrowserSave": "Opslaan",
+  'backupInvalidFileName':
+      "Kies een andere naam voor het back-upbestand. Interne app-bestanden zijn beveiligd.",
   "fileBrowserSaveFail": "Opslaan mislukt",
   "fileBrowserImportConfirm": "Importeren",
   "cryptoAccountEquity": "Rekeningvermogen",

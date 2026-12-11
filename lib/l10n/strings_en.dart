@@ -127,7 +127,7 @@ const Map<String, String> stringsEn = {
       'London quotes / backup quotes for Japan, Korea and OTC (may be delayed)',
   'dataSourceDescStockLogos':
       'Company logos; Beijing stocks can fall back to company websites',
-  'dataSourceDescExchangeRate': 'Real-time exchange rates',
+  'dataSourceDescExchangeRate': "Exchange rate data",
   'dataSourceNameEastMoney': 'Eastmoney API',
   'dataSourceAuthorEastMoney': 'Eastmoney',
   'dataSourceNameTencent': 'Tencent Stock Quotes',
@@ -137,7 +137,7 @@ const Map<String, String> stringsEn = {
   'assetTotalAssets': 'Total Assets',
   'assetTodayProfit': "Today's P&L",
   'assetTodayProfitHelp':
-      'Today’s P&L is current Holding P&L minus the P&L baseline at 9:00 AM Eastern Time. The boundary follows U.S. daylight saving time.',
+      "Today’s P&L is holding P&L excluding cumulative position-adjustment differences, minus the trading-day baseline at 9:00 AM Eastern Time. The baseline uses the same calculation and follows U.S. daylight saving time.",
   'assetTotalCost': 'Market Value',
   'assetTotalProfit': 'Holding P&L',
   'assetTotalDividends': 'Total Dividends',
@@ -483,6 +483,8 @@ const Map<String, String> stringsEn = {
   'fileBrowserEmpty': 'Empty directory',
   'fileBrowserFileName': 'File name',
   'fileBrowserSave': 'Save',
+  'backupInvalidFileName':
+      "Choose another backup filename. App data files are protected.",
   'fileBrowserSaveFail': 'Save failed',
   'fileBrowserImportConfirm': 'Import',
 

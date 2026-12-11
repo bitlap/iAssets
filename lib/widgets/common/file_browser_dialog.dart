@@ -1,6 +1,7 @@
 import 'empty_state_widget.dart';
 import 'app_option_tile.dart';
 import '../../l10n/l10n.dart';
+import '../../services/backup_export_policy.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
@@ -61,6 +62,8 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
   late final TextEditingController _fileNameController;
   String? _selectedPath;
   bool _initialFailed = false;
+  bool _checkingDestination = false;
+  String? _saveError;
 
   @override
   void initState() {
@@ -80,7 +83,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
   }
 
   void _onFileNameChanged() {
-    setState(() {});
+    setState(() => _saveError = null);
   }
 
   Future<List<FileSystemEntity>> _initAndList() async {
@@ -136,18 +139,30 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
     }
   }
 
-  void _handleSave() {
+  String? get _exportFileName =>
+      BackupExportPolicy.fileNameForInput(_fileNameController.text);
+
+  String? get _fileNameError =>
+      _saveError ??
+      (_fileNameController.text.trim().isNotEmpty && _exportFileName == null
+          ? L10n.t('backupInvalidFileName')
+          : null);
+
+  Future<void> _handleSave() async {
     final dir = _currentDir;
-    final fileName = _fileNameController.text.trim();
-    if (dir == null || fileName.isEmpty) return;
-    var name = fileName;
-    if (!name.endsWith('.json')) {
-      name = '$name.json';
+    final name = _exportFileName;
+    if (dir == null || name == null || _checkingDestination) return;
+    setState(() => _checkingDestination = true);
+    final destination = await BackupExportPolicy.destination(
+      '${dir.path}${Platform.pathSeparator}$name',
+    );
+    if (!mounted) return;
+    setState(() => _checkingDestination = false);
+    if (destination == null) {
+      setState(() => _saveError = L10n.t('backupInvalidFileName'));
+      return;
     }
-    final sep = dir.path.endsWith(Platform.pathSeparator)
-        ? ''
-        : Platform.pathSeparator;
-    Navigator.pop(context, '${dir.path}$sep$name');
+    Navigator.pop(context, destination);
   }
 
   /// 确认选择当前高亮的文件并返回其路径
@@ -211,7 +226,16 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
                             child: TextField(
                               controller: _fileNameController,
                               style: TextStyles.inputText,
-                              decoration: appInputDecoration(),
+                              decoration: appInputDecoration().copyWith(
+                                error: _fileNameError == null
+                                    ? null
+                                    : Text(
+                                        _fileNameError!,
+                                        style: TextStyles.caption.copyWith(
+                                          color: AppColors.danger,
+                                        ),
+                                      ),
+                              ),
                             ),
                           ),
                           const SizedBox(height: AppFormSpacing.field),
@@ -267,7 +291,9 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
         confirmButton(
           autoLoading: false,
           onTap: widget.isSaveMode
-              ? (_fileNameController.text.trim().isEmpty ? null : _handleSave)
+              ? (_exportFileName == null || _checkingDestination
+                    ? null
+                    : _handleSave)
               : (_selectedPath == null ? null : _handleConfirmSelect),
           text: widget.isSaveMode
               ? L10n.t('btnSave')
@@ -290,20 +316,35 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
     } else if (entity is File) {
       final isJson = entity.path.endsWith('.json');
       if (widget.isSaveMode) {
+        final protected = BackupExportPolicy.isReservedName(name);
         // 保存模式下文件不可选，点击仅用于快速填入文件名
         return appOptionTile(
           leading: Icon(
             Icons.insert_drive_file,
-            color: isJson ? AppColors.accent : AppColors.textSecondary,
+            color: isJson && !protected
+                ? AppColors.accent
+                : AppColors.textSecondary,
           ),
           title: Text(
             name,
             style: TextStyles.listTileTitle.copyWith(
-              color: isJson ? null : AppColors.textSecondary,
+              color: isJson && !protected ? null : AppColors.textSecondary,
             ),
           ),
           contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-          onTap: isJson ? () => _fileNameController.text = name : null,
+          trailing: protected
+              ? Tooltip(
+                  message: L10n.t('backupInvalidFileName'),
+                  child: Icon(
+                    Icons.lock_outline,
+                    color: AppColors.textSecondary,
+                    size: 18,
+                  ),
+                )
+              : null,
+          onTap: isJson && !protected
+              ? () => _fileNameController.text = name
+              : null,
         );
       }
       final canSelect = widget.fileFilter == null || widget.fileFilter!(entity);

@@ -128,7 +128,7 @@ const Map<String, String> stringsPl = {
       "Notowania londyńskie / notowania zapasowe dla Japonii, Korei i OTC (mogą być opóźnione)",
   "dataSourceDescStockLogos":
       "logo firmy; Akcje Pekinu mogą spaść na strony internetowe firm",
-  "dataSourceDescExchangeRate": "Kursy wymiany w czasie rzeczywistym",
+  "dataSourceDescExchangeRate": "Dane kursów walut",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent Notowania akcji",
@@ -136,7 +136,7 @@ const Map<String, String> stringsPl = {
   "assetTotalAssets": "Aktywa ogółem",
   "assetTodayProfit": "Dzisiejszy zysk/strata",
   "assetTodayProfitHelp":
-      "Dzisiejsze P&L to bieżąca suma P&L minus wartość bazowa P&L o godzinie 9:00 czasu wschodniego. Granica jest zgodna z czasem letnim w USA.",
+      "Dzisiejszy wynik to wynik posiadanych akcji bez skumulowanych różnic księgowych z korekt pozycji, pomniejszony o bazę dnia handlowego z godziny 9:00 czasu wschodniego USA. Baza jest liczona tak samo i uwzględnia amerykański czas letni.",
   "assetTotalCost": "Wartość rynkowa",
   "assetTotalProfit": "Zysk/strata posiadanych pozycji",
   "assetTotalDividends": "Razem dywidendy",
@@ -455,6 +455,8 @@ const Map<String, String> stringsPl = {
   "fileBrowserEmpty": "Pusty katalog",
   "fileBrowserFileName": "Nazwa pliku",
   "fileBrowserSave": "Zapisz",
+  'backupInvalidFileName':
+      "Wybierz inną nazwę pliku kopii zapasowej. Wewnętrzne pliki aplikacji są chronione.",
   "fileBrowserSaveFail": "Zapisywanie nie powiodło się",
   "fileBrowserImportConfirm": "Importuj",
   "cryptoAccountEquity": "Kapitał własny konta",

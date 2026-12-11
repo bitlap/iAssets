@@ -130,7 +130,7 @@ const Map<String, String> stringsFil = {
       "London quotes / backup quotes para sa Japan, Korea at OTC (maaaring maantala)",
   "dataSourceDescStockLogos":
       "Mga logo ng kumpanya; Maaaring bumalik ang mga stock ng Beijing sa mga website ng kumpanya",
-  "dataSourceDescExchangeRate": "Real-time na halaga ng palitan",
+  "dataSourceDescExchangeRate": "Datos ng palitan ng pera",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Mga Stock Quote ng Tencent",
@@ -138,7 +138,7 @@ const Map<String, String> stringsFil = {
   "assetTotalAssets": "Kabuuang Mga Asset",
   "assetTodayProfit": "Kita/pagkalugi ngayong araw",
   "assetTodayProfitHelp":
-      "Ang P&L ngayon ay kasalukuyang kabuuang P&L minus ang P&L baseline sa 9:00 AM Eastern Time. Ang hangganan ay sumusunod sa U.S. daylight saving time.",
+      "Ang kita/lugi ngayong araw ay kita/lugi ng mga hawak na stock, hindi kasama ang naipong pagkakaiba sa tala mula sa pagwawasto ng hawak, bawas ang batayan ng araw ng kalakalan sa 9:00 AM Eastern Time. Pareho ang pagkalkula ng batayan at sumusunod ito sa daylight saving time ng U.S.",
   "assetTotalCost": "Halaga sa Pamilihan",
   "assetTotalProfit": "Kita/Lugi ng mga hawak",
   "assetTotalDividends": "Kabuuang Dibidendo",
@@ -461,6 +461,8 @@ const Map<String, String> stringsFil = {
   "fileBrowserEmpty": "Walang laman na direktoryo",
   "fileBrowserFileName": "Pangalan ng file",
   "fileBrowserSave": "I-save",
+  'backupInvalidFileName':
+      "Pumili ng ibang pangalan para sa backup file. Protektado ang mga panloob na file ng app.",
   "fileBrowserSaveFail": "Nabigo ang pag-save",
   "fileBrowserImportConfirm": "Mag-import",
   "cryptoAccountEquity": "Equity ng account",

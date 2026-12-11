@@ -14,6 +14,8 @@ import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
 import 'record_empty_state.dart';
 import '../common/confirm_delete_dialog.dart';
+import 'dart:async';
+import '../../utils/center_toast.dart';
 
 /// 派息记录标签页
 class DividendRecordsTab extends StatefulWidget {
@@ -21,7 +23,11 @@ class DividendRecordsTab extends StatefulWidget {
   final List<OperationRecord> operationRecords;
   final List<DividendRecord> dividendRecords;
   final void Function(String symbol, int index)? onDeleteRecord;
-  final void Function(String symbol, int index, DividendRecord updated)?
+  final FutureOr<void> Function(
+    String symbol,
+    int index,
+    DividendRecord updated,
+  )?
   onEditRecord;
 
   const DividendRecordsTab({
@@ -245,15 +251,22 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
         stock: widget.stock,
         mode: TradeEntryMode.dividend,
         dividend: record,
-        onDividend: (updated) {
+        onDividend: (updated) async {
           final originalIndex = widget.dividendRecords.indexOf(record);
-          setState(() => allRecords[index] = updated);
-          widget.onEditRecord?.call(
-            widget.stock.symbol,
-            originalIndex < 0 ? index : originalIndex,
-            updated,
-          );
-          Navigator.pop(ctx);
+          try {
+            await widget.onEditRecord?.call(
+              widget.stock.symbol,
+              originalIndex < 0 ? index : originalIndex,
+              updated,
+            );
+            if (mounted) setState(() => allRecords[index] = updated);
+            if (ctx.mounted) {
+              CenterToast.saved(ctx);
+              Navigator.pop(ctx);
+            }
+          } catch (_) {
+            if (ctx.mounted) CenterToast.error(ctx, L10n.t('assetSaveFailed'));
+          }
         },
       ),
     );

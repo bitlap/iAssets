@@ -125,7 +125,7 @@ const Map<String, String> stringsHe = {
       "הצעות מחיר בלונדון / הצעות גיבוי עבור יפן, קוריאה ו-OTC (עשוי להתעכב)",
   "dataSourceDescStockLogos":
       "לוגו החברה; מניות בייג'ינג יכולות לרדת בחזרה לאתרי החברה",
-  "dataSourceDescExchangeRate": "שערי חליפין בזמן אמת",
+  "dataSourceDescExchangeRate": "נתוני שערי חליפין",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "ציטוטי מניית Tencent",
@@ -133,7 +133,7 @@ const Map<String, String> stringsHe = {
   "assetTotalAssets": "סך הנכסים",
   "assetTodayProfit": "רווח/הפסד היום",
   "assetTodayProfitHelp":
-      "ה-P&L של היום הוא ה-P&L הכולל הנוכחי פחות קו הבסיס של P&L בשעה 9:00 בבוקר שעון המזרח. הגבול עוקב אחר שעון הקיץ בארה\"ב.",
+      "הרווח/הפסד היומי הוא הרווח/הפסד של המניות המוחזקות ללא הפרשים חשבונאיים מצטברים מתיקוני החזקות, פחות בסיס יום המסחר בשעה 9:00 לפי שעון החוף המזרחי בארה״ב. הבסיס מחושב באותה שיטה ומתחשב בשעון הקיץ האמריקאי.",
   "assetTotalCost": "ערך שוק",
   "assetTotalProfit": "רווח והפסד מההחזקות",
   "assetTotalDividends": "סך הדיבידנדים",
@@ -446,6 +446,8 @@ const Map<String, String> stringsHe = {
   "fileBrowserEmpty": "ספרייה ריקה",
   "fileBrowserFileName": "שם הקובץ",
   "fileBrowserSave": "שמור",
+  'backupInvalidFileName':
+      "בחרו שם אחר לקובץ הגיבוי. הקבצים הפנימיים של האפליקציה מוגנים.",
   "fileBrowserSaveFail": "השמירה נכשלה",
   "fileBrowserImportConfirm": "ייבוא",
   "cryptoAccountEquity": "הון עצמי בחשבון",

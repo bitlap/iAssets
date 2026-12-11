@@ -170,7 +170,7 @@ class StockDataManager {
     String targetCurrency = AppConfig.defaultCurrency,
   }) => IcloudStorage.loadIntradayProfitHistory(targetCurrency: targetCurrency);
 
-  /// 读取今日盈亏基线（总盈亏，存于 defaultCurrency）
+  /// 读取今日盈亏基线（剔除校正账面差额后的持仓盈亏，存于 defaultCurrency）
   static Future<(String, double)?> loadTodayBaseline() =>
       IcloudStorage.loadTodayBaseline();
 

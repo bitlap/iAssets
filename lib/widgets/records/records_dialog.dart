@@ -10,6 +10,7 @@ import '../common/app_ui.dart';
 import '../common/dialog_utils.dart';
 import 'records_op_tab.dart';
 import 'records_div_tab.dart';
+import 'dart:async';
 
 enum StockRecordKind {
   operations,
@@ -58,7 +59,11 @@ class RecordsDialog extends StatefulWidget {
   final List<OperationRecord> operationRecords;
   final List<DividendRecord> dividendRecords;
   final void Function(String symbol, int index)? onDeleteDividendRecord;
-  final void Function(String symbol, int index, DividendRecord updated)?
+  final FutureOr<void> Function(
+    String symbol,
+    int index,
+    DividendRecord updated,
+  )?
   onEditDividendRecord;
 
   const RecordsDialog({
@@ -118,11 +123,13 @@ class _RecordsDialogState extends State<RecordsDialog> {
               setState(() => _dividends = List.of(_dividends)..removeAt(index));
               widget.onDeleteDividendRecord?.call(symbol, index);
             },
-            onEditRecord: (symbol, index, updated) {
-              setState(
-                () => _dividends = List.of(_dividends)..[index] = updated,
-              );
-              widget.onEditDividendRecord?.call(symbol, index, updated);
+            onEditRecord: (symbol, index, updated) async {
+              await widget.onEditDividendRecord?.call(symbol, index, updated);
+              if (mounted) {
+                setState(
+                  () => _dividends = List.of(_dividends)..[index] = updated,
+                );
+              }
             },
           ),
   );

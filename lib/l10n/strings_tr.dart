@@ -130,7 +130,7 @@ const Map<String, String> stringsTr = {
       "Japonya, Kore ve OTC için Londra kotasyonları / yedek kotasyonlar (gecikmiş olabilir)",
   "dataSourceDescStockLogos":
       "Şirket logoları; Pekin hisseleri şirket web sitelerine geri dönebilir",
-  "dataSourceDescExchangeRate": "Gerçek zamanlı döviz kurları",
+  "dataSourceDescExchangeRate": "Döviz kuru verileri",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent Hisse Senedi Fiyatları",
@@ -138,7 +138,7 @@ const Map<String, String> stringsTr = {
   "assetTotalAssets": "Toplam Varlıklar",
   "assetTodayProfit": "Bugünkü kâr/zarar",
   "assetTodayProfitHelp":
-      "Bugünkü P&L, mevcut toplam P&L eksi P&L doğu saatiyle 09:00'daki taban çizgisidir. Sınır, ABD yaz saati uygulamasına uygundur.",
+      "Bugünkü kâr/zarar, birikmiş pozisyon düzeltme farkları çıkarılmış elde tutulan hisse kâr/zararından, ABD Doğu Saati 09.00 işlem günü bazının çıkarılmasıdır. Baz aynı yöntemle hesaplanır ve ABD yaz saatine uyar.",
   "assetTotalCost": "Piyasa Değeri",
   "assetTotalProfit": "Pozisyon Kâr/Zararı",
   "assetTotalDividends": "Toplam Temettü",
@@ -456,6 +456,8 @@ const Map<String, String> stringsTr = {
   "fileBrowserEmpty": "Boş dizin",
   "fileBrowserFileName": "Dosya adı",
   "fileBrowserSave": "Kaydet",
+  'backupInvalidFileName':
+      "Yedek dosyası için başka bir ad seçin. Uygulamanın dahili dosyaları korunmaktadır.",
   "fileBrowserSaveFail": "Kaydetme başarısız oldu",
   "fileBrowserImportConfirm": "İthalat",
   "cryptoAccountEquity": "Hesap özsermayesi",

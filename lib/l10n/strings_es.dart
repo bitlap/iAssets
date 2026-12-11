@@ -130,7 +130,7 @@ const Map<String, String> stringsEs = {
       "Cotizaciones de Londres/cotizaciones de respaldo para Japón, Corea y OTC (pueden retrasarse)",
   "dataSourceDescStockLogos":
       "Logotipos de empresas; Las acciones de Beijing pueden volver a los sitios web de las empresas",
-  "dataSourceDescExchangeRate": "Tipos de cambio en tiempo real",
+  "dataSourceDescExchangeRate": "Datos de tipos de cambio",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Cotizaciones de acciones Tencent",
@@ -138,7 +138,7 @@ const Map<String, String> stringsEs = {
   "assetTotalAssets": "Activos totales",
   "assetTodayProfit": "Ganancia/pérdida del día",
   "assetTodayProfitHelp":
-      "El P&L de hoy es el total actual P&L menos la línea de base P&L a las 9:00 a. m., hora del este. El límite sigue el horario de verano de EE. UU.",
+      "El resultado de hoy es el resultado de las posiciones mantenidas, sin las diferencias contables acumuladas de ajustes, menos la referencia del día bursátil a las 9:00 de la hora del Este. La referencia usa el mismo cálculo y sigue el horario de verano de EE. UU.",
   "assetTotalCost": "Valor de mercado",
   "assetTotalProfit": "Ganancias/pérdidas de las posiciones",
   "assetTotalDividends": "Dividendos totales",
@@ -461,6 +461,8 @@ const Map<String, String> stringsEs = {
   "fileBrowserEmpty": "directorio vacio",
   "fileBrowserFileName": "Nombre de archivo",
   "fileBrowserSave": "Guardar",
+  'backupInvalidFileName':
+      "Elige otro nombre para la copia de seguridad. Los archivos internos de la app están protegidos.",
   "fileBrowserSaveFail": "Error al guardar",
   "fileBrowserImportConfirm": "Importar",
   "cryptoAccountEquity": "Patrimonio de la cuenta",

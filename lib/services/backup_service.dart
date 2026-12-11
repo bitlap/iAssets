@@ -7,6 +7,7 @@ import '../config/app_config.dart';
 import 'icloud_storage.dart';
 import 'settings_service.dart';
 import 'pro_service.dart';
+import 'backup_export_policy.dart';
 import '../services/serde/converters.dart';
 
 /// 将股票、操作/股息记录、手动资产及设置合并为 JSON 备份。
@@ -42,17 +43,34 @@ class BackupService {
   /// 将数据导出为 JSON 并写入指定路径
   static Future<bool> exportToFile(String path) async {
     ProService.instance.requirePro();
+    Directory? temporary;
     try {
+      final destination = await BackupExportPolicy.destination(path);
+      if (destination == null) return false;
       final data = await exportAll();
       final jsonStr = const JsonEncoder.withIndent('  ').convert(data);
-      final file = File(path);
+      // 在目标目录内原子替换，避免直接截断现有文件或写穿硬链接别名。
+      temporary = await File(destination).parent.createTemp('.iassets-export-');
+      final file = File('${temporary.path}/backup.json');
+      await file.writeAsString(jsonStr, flush: true);
       ProService.instance.requirePro();
-      await file.writeAsString(jsonStr);
+      if (await BackupExportPolicy.destination(destination) != destination) {
+        return false;
+      }
+      await file.rename(destination);
       debugPrint('[Backup] ===> 导出成功: $path');
       return true;
     } catch (e) {
       debugPrint('[Backup] ===> 导出失败: $e');
       return false;
+    } finally {
+      if (temporary != null) {
+        try {
+          await temporary.delete(recursive: true);
+        } on FileSystemException {
+          debugPrint('[Backup] ===> 导出临时目录清理失败');
+        }
+      }
     }
   }
 

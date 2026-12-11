@@ -127,7 +127,7 @@ const Map<String, String> stringsFa = {
       "مظنه های لندن / مظنه های پشتیبان برای ژاپن، کره و OTC (ممکن است به تعویق بیفتد)",
   "dataSourceDescStockLogos":
       "آرم شرکت؛ سهام پکن می تواند به وب سایت های شرکت بازگردد",
-  "dataSourceDescExchangeRate": "نرخ ارز لحظه ای",
+  "dataSourceDescExchangeRate": "داده‌های نرخ ارز",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "قیمت سهام Tencent",
@@ -135,7 +135,7 @@ const Map<String, String> stringsFa = {
   "assetTotalAssets": "کل دارایی ها",
   "assetTodayProfit": "سود و زیان امروز",
   "assetTodayProfitHelp":
-      "P&L امروز کل P&L منهای خط پایه P&L در ساعت 9:00 صبح به وقت شرقی است. این مرز از ساعت تابستانی ایالات متحده پیروی می کند.",
+      "سود/زیان امروز برابر است با سود/زیان سهام نگهداری‌شده پس از حذف تفاوت‌های دفتری انباشته ناشی از اصلاح موقعیت، منهای مبنای روز معاملاتی در ساعت ۹ صبح به وقت شرق آمریکا. مبنا با همین روش محاسبه می‌شود و از ساعت تابستانی آمریکا پیروی می‌کند.",
   "assetTotalCost": "ارزش بازار",
   "assetTotalProfit": "سود و زیان دارایی‌های نگهداری‌شده",
   "assetTotalDividends": "کل سود سهام",
@@ -454,6 +454,8 @@ const Map<String, String> stringsFa = {
   "fileBrowserEmpty": "دایرکتوری خالی",
   "fileBrowserFileName": "نام فایل",
   "fileBrowserSave": "ذخیره کنید",
+  'backupInvalidFileName':
+      "نام دیگری برای فایل پشتیبان انتخاب کنید. فایل‌های داخلی برنامه محافظت می‌شوند.",
   "fileBrowserSaveFail": "ذخیره انجام نشد",
   "fileBrowserImportConfirm": "واردات",
   "cryptoAccountEquity": "حقوق صاحبان سهام",

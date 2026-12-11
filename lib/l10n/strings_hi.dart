@@ -126,7 +126,7 @@ const Map<String, String> stringsHi = {
       "जापान, कोरिया और ओटीसी के लिए लंदन उद्धरण/बैकअप उद्धरण (देरी हो सकती है)",
   "dataSourceDescStockLogos":
       "कंपनी के लोगो; बीजिंग के शेयर कंपनी की वेबसाइटों पर वापस आ सकते हैं",
-  "dataSourceDescExchangeRate": "वास्तविक समय विनिमय दरें",
+  "dataSourceDescExchangeRate": "विनिमय दर डेटा",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent स्टॉक उद्धरण",
@@ -134,7 +134,7 @@ const Map<String, String> stringsHi = {
   "assetTotalAssets": "कुल संपत्ति",
   "assetTodayProfit": "आज का लाभ/हानि",
   "assetTodayProfitHelp":
-      "आज का P&L, पूर्वी समयानुसार सुबह 9:00 बजे वर्तमान कुल P&L घटा P&L बेसलाइन है। सीमा अमेरिकी डेलाइट सेविंग टाइम का अनुसरण करती है।",
+      "आज का लाभ/हानि, होल्डिंग के लाभ/हानि से संचित होल्डिंग सुधारों के लेखा अंतर हटाने के बाद, अमेरिकी पूर्वी समय सुबह 9 बजे के कारोबारी दिन के आधार मान को घटाकर मिलता है। आधार मान भी इसी तरीके से गणना किया जाता है और अमेरिकी डेलाइट सेविंग समय का पालन करता है।",
   "assetTotalCost": "बाज़ार मूल्य",
   "assetTotalProfit": "होल्डिंग लाभ/हानि",
   "assetTotalDividends": "कुल लाभांश",
@@ -451,6 +451,8 @@ const Map<String, String> stringsHi = {
   "fileBrowserEmpty": "खाली निर्देशिका",
   "fileBrowserFileName": "फ़ाइल का नाम",
   "fileBrowserSave": "सहेजें",
+  'backupInvalidFileName':
+      "बैकअप फ़ाइल के लिए दूसरा नाम चुनें। ऐप की आंतरिक फ़ाइलें सुरक्षित हैं।",
   "fileBrowserSaveFail": "सहेजना विफल",
   "fileBrowserImportConfirm": "आयात करें",
   "cryptoAccountEquity": "खाता इक्विटी",
