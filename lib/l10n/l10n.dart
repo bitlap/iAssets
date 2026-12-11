@@ -138,7 +138,11 @@ class L10n {
   ];
 
   static bool get isRtl => const {'ar', 'fa', 'he'}.contains(currentLang);
-  static String get intlLocale => currentLocale.toString();
+  static String get intlLocale {
+    // 本地符号同步装载，独立组件首次格式化时也能使用默认语言。
+    unawaited(_dateFormatting);
+    return currentLocale.toString();
+  }
 
   // Local intl symbols initialize synchronously; cache the completed future.
   static final Future<void> _dateFormatting = initializeDateFormatting();

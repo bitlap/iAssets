@@ -1,3 +1,4 @@
+import '../../utils/date_time_util.dart';
 import '../common/form_change_tracker.dart';
 import 'dart:async';
 import '../common/currency_selector.dart';
@@ -407,9 +408,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        DateFormat(
-                                          StockConfig.recordsDatePattern,
-                                        ).format(_date),
+                                        AppDateTime.date(_date),
                                         style: TextStyles.inputText,
                                       ),
                                     ),

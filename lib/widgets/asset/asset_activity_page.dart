@@ -1,3 +1,4 @@
+import '../../utils/date_time_util.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/dialog_utils.dart';
 import '../common/empty_state_widget.dart';
@@ -374,7 +375,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                               Text(_name(record), style: TextStyles.subtitle),
                               ..._changeSummary(record),
                               Text(
-                                '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${DateFormat.yMd(L10n.intlLocale).add_Hm().format(record.time)}',
+                                '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${AppDateTime.timestamp(record.time)}',
                                 style: TextStyles.caption,
                               ),
                             ],
@@ -422,7 +423,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
               Text(_name(record), style: TextStyles.sectionTitle),
               const SizedBox(height: AppLayout.sectionGap),
               Text(
-                '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${DateFormat.yMd(L10n.intlLocale).add_Hms().format(record.time)}',
+                '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${AppDateTime.timestamp(record.time, seconds: true)}',
                 style: TextStyles.caption,
               ),
               const SizedBox(height: AppLayout.sectionGap),

@@ -359,9 +359,11 @@ void main() {
   }
 
   test('refresh subtitle omits seconds', () {
+    L10n.applyLanguage('en');
+    addTearDown(() => L10n.applyLanguage('zh'));
     expect(
       formatRefreshTime(DateTime(2026, 11, 4, 9, 7, 59)),
-      '2026-11-04 09:07',
+      '11/4/2026 9:07\u202fAM',
     );
   });
 

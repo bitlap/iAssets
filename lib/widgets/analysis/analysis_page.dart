@@ -1329,9 +1329,7 @@ class AnalysisPageState extends State<AnalysisPage>
                           _line(L10n.t('analysisSource'), row.source),
                           _line(
                             L10n.t('analysisRetrieved'),
-                            DateFormat.yMd(
-                              L10n.intlLocale,
-                            ).add_Hm().format(row.fetchedAt),
+                            formatRefreshTime(row.fetchedAt),
                           ),
                           if (row.description != null)
                             Text(row.description!, style: TextStyles.caption),

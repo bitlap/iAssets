@@ -1,5 +1,4 @@
-import '../../l10n/l10n.dart';
-import 'package:intl/intl.dart';
+import '../../utils/date_time_util.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
@@ -188,16 +187,8 @@ class TextStyles {
 //  通用工具函数
 // ═══════════════════════════════════════
 
-/// 格式化时间用于“最近更新”副标题
-String formatRefreshTime(DateTime t) {
-  return const {
-        L10n.langZh,
-        L10n.langZhHant,
-        L10n.langEn,
-      }.contains(L10n.currentLang)
-      ? DateFormat('yyyy-MM-dd HH:mm').format(t)
-      : DateFormat.yMd(L10n.intlLocale).add_Hm().format(t);
-}
+/// 创建、更新等时间戳共用的分钟级展示。
+String formatRefreshTime(DateTime t) => AppDateTime.timestamp(t);
 
 // ═══════════════════════════════════════
 //  标签组件

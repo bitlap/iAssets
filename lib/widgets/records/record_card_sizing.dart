@@ -1,7 +1,7 @@
+import '../../utils/date_time_util.dart';
 import '../../l10n/l10n.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import '../../config/app_config.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_util.dart';
@@ -54,7 +54,7 @@ class RecordCardSizing {
         measure(trailing, trailingStyle, (bodyWidth - 12) / 2),
       );
       final timestamp = measure(
-        DateFormat(StockConfig.recordsDateTimePattern).format(time),
+        AppDateTime.timestamp(time),
         TextStyles.caption,
         bodyWidth,
       );
@@ -92,7 +92,7 @@ class RecordCardSizing {
         record.receivedAmount != null
             ? L10n.t('dividendReceivedAmount')
             : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
-        DateFormat(StockConfig.recordsDatePattern).format(record.date),
+        AppDateTime.date(record.date),
         record.operationTime,
         TextStyles.caption,
       );

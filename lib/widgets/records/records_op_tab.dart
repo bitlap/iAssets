@@ -1,3 +1,4 @@
+import '../../utils/date_time_util.dart';
 import '../common/app_borders.dart';
 import '../stock/position_adjustment_sheet.dart';
 import '../stock/stock_logo.dart';
@@ -5,7 +6,6 @@ import 'record_card_sizing.dart';
 import '../stock/stock_entry_header.dart';
 import 'package:flutter/material.dart';
 import '../common/sensitive_text.dart';
-import 'package:intl/intl.dart';
 import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
@@ -116,9 +116,7 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
                             _detailRow(record, isBuy),
                             const SizedBox(height: 2),
                             Text(
-                              DateFormat(
-                                StockConfig.recordsDateTimePattern,
-                              ).format(record.operationTime),
+                              AppDateTime.timestamp(record.operationTime),
                               style: TextStyles.caption,
                             ),
                           ],
@@ -305,9 +303,7 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
       ),
       const SizedBox(height: 6),
       Text(
-        DateFormat(
-          StockConfig.recordsDateTimePattern,
-        ).format(record.operationTime),
+        AppDateTime.timestamp(record.operationTime),
         key: const ValueKey('record-detail-time'),
         style: TextStyles.caption,
         textAlign: TextAlign.center,
