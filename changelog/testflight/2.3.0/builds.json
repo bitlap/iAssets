@@ -100,6 +100,10 @@
     "historical": true
   },
   "53": {
+    "includeChangelog": false,
+    "historical": true
+  },
+  "54": {
     "includeChangelog": false
   }
 }
