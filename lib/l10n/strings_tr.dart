@@ -140,7 +140,7 @@ const Map<String, String> stringsTr = {
   "assetTodayProfitHelp":
       "Bugünkü P&L, mevcut toplam P&L eksi P&L doğu saatiyle 09:00'daki taban çizgisidir. Sınır, ABD yaz saati uygulamasına uygundur.",
   "assetTotalCost": "Piyasa Değeri",
-  "assetTotalProfit": "Toplam yatırım karı ve zararı",
+  "assetTotalProfit": "Pozisyon Kâr/Zararı",
   "assetTotalDividends": "Toplam Temettü",
   "assetExchangeRate": "Döviz kuru",
   "exchangeRateStatus": "Döviz kurları",
@@ -156,7 +156,7 @@ const Map<String, String> stringsTr = {
   "assetTotalCostHelp": "Hisse başına güncel fiyat × elde tutulan hisseler",
   "assetTotalRealizedPL": "Gerçekleşmiş kâr/zarar",
   "assetTotalProfitHelp":
-      "Toplam Kâr/Zarar = pozisyonların piyasa değeri − pozisyon maliyeti + kapatılmış pozisyonların kâr/zararı. Pozisyon maliyeti, ücretler dahil alım maliyetinden net satış gelirleri düşülerek ve pozisyon düzeltmeleri uygulanarak hesaplanır.",
+      "Pozisyon Kâr/Zararı = pozisyonların piyasa değeri − pozisyon maliyeti + kapatılmış pozisyonların kâr/zararı. Pozisyon maliyeti, ücretler dahil alım maliyetinden net satış gelirleri düşülerek ve pozisyon düzeltmeleri uygulanarak hesaplanır.",
   "assetTotalAssetsHelp":
       "Hisse varlıkları, şu anda tutulan hisselerin piyasa değeridir. Geçmiş satışların net hasılatı mevcut varlıklara eklenmez. Hâlâ elinizde bulunan nakdi Varlıklar sayfasında ayrıca kaydedin.",
   "assetOverallAssetsHelp":

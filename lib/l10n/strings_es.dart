@@ -140,7 +140,7 @@ const Map<String, String> stringsEs = {
   "assetTodayProfitHelp":
       "El P&L de hoy es el total actual P&L menos la línea de base P&L a las 9:00 a. m., hora del este. El límite sigue el horario de verano de EE. UU.",
   "assetTotalCost": "Valor de mercado",
-  "assetTotalProfit": "Ganancias y pérdidas totales de inversión",
+  "assetTotalProfit": "Ganancias/pérdidas de las posiciones",
   "assetTotalDividends": "Dividendos totales",
   "assetExchangeRate": "Tipo de cambio",
   "exchangeRateStatus": "tipos de cambio",
@@ -157,7 +157,7 @@ const Map<String, String> stringsEs = {
   "assetTotalCostHelp": "Precio actual por acción × acciones poseídas",
   "assetTotalRealizedPL": "Ganancias/pérdidas realizadas",
   "assetTotalProfitHelp":
-      "Ganancias/pérdidas totales = valor de mercado de las posiciones − coste de las posiciones + ganancias/pérdidas de posiciones cerradas. El coste incluye las comisiones de compra, descuenta los ingresos netos por ventas y refleja las correcciones de posiciones.",
+      "Ganancias/pérdidas de las posiciones = valor de mercado de las posiciones − coste de las posiciones + ganancias/pérdidas de posiciones cerradas. El coste incluye las comisiones de compra, descuenta los ingresos netos por ventas y refleja las correcciones de posiciones.",
   "assetTotalAssetsHelp":
       "Los activos en acciones equivalen al valor de mercado de las acciones que mantienes actualmente. Los ingresos netos de ventas pasadas no se suman a los activos actuales. Registra por separado el efectivo que conserves en la página Activos.",
   "assetOverallAssetsHelp":

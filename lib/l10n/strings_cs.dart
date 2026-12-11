@@ -136,7 +136,7 @@ const Map<String, String> stringsCs = {
   "assetTodayProfitHelp":
       "Dnešní P&L je aktuální celkový počet P&L mínus základní čára P&L v 9:00 východního času. Hranice sleduje letní čas v USA.",
   "assetTotalCost": "Tržní hodnota",
-  "assetTotalProfit": "Celkový zisk a ztráta investice",
+  "assetTotalProfit": "Zisk a ztráta držených pozic",
   "assetTotalDividends": "Celkové dividendy",
   "assetExchangeRate": "Směnný kurz",
   "exchangeRateStatus": "FX kurzy",
@@ -152,7 +152,7 @@ const Map<String, String> stringsCs = {
   "assetTotalCostHelp": "Aktuální cena za akcii × držené akcie",
   "assetTotalRealizedPL": "Realizovaný zisk/ztráta",
   "assetTotalProfitHelp":
-      "Celkový zisk/ztráta = tržní hodnota držených pozic − náklady na držbu + zisk/ztráta uzavřených pozic. Náklady na držbu jsou nákupní náklady včetně poplatků po odečtení čistých výnosů z prodeje a zohlednění oprav pozic.",
+      "Zisk a ztráta držených pozic = tržní hodnota držených pozic − náklady na držbu + zisk/ztráta uzavřených pozic. Náklady na držbu jsou nákupní náklady včetně poplatků po odečtení čistých výnosů z prodeje a zohlednění oprav pozic.",
   "assetTotalAssetsHelp":
       "Akciová aktiva odpovídají tržní hodnotě aktuálně držených akcií. Čisté příjmy z minulých prodejů se k současným aktivům nepřičítají. Zbývající hotovost evidujte samostatně na stránce Aktiva.",
   "assetOverallAssetsHelp":

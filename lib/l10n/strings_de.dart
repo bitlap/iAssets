@@ -140,7 +140,7 @@ const Map<String, String> stringsDe = {
   "assetTodayProfitHelp":
       "Der heutige P&L ist der aktuelle Gesamtwert von P&L minus der Basislinie P&L um 9:00 Uhr Eastern Time. Die Grenze folgt der US-Sommerzeit.",
   "assetTotalCost": "Marktwert",
-  "assetTotalProfit": "Gesamtinvestitionsgewinn und -verlust",
+  "assetTotalProfit": "Gewinn/Verlust der gehaltenen Positionen",
   "assetTotalDividends": "Gesamtdividenden",
   "assetExchangeRate": "Wechselkurs",
   "exchangeRateStatus": "Wechselkurse",
@@ -157,7 +157,7 @@ const Map<String, String> stringsDe = {
   "assetTotalCostHelp": "Aktueller Preis pro Aktie × gehaltene Aktien",
   "assetTotalRealizedPL": "Realisierter Gewinn/Verlust",
   "assetTotalProfitHelp":
-      "Gesamtgewinn/-verlust = Marktwert der gehaltenen Positionen − Kosten der gehaltenen Positionen + Gewinn/Verlust geschlossener Positionen. Die Kosten entsprechen den Kaufkosten einschließlich Gebühren abzüglich der Nettoverkaufserlöse unter Berücksichtigung von Positionskorrekturen.",
+      "Gewinn/Verlust der gehaltenen Positionen = Marktwert der gehaltenen Positionen − Kosten der gehaltenen Positionen + Gewinn/Verlust geschlossener Positionen. Die Kosten entsprechen den Kaufkosten einschließlich Gebühren abzüglich der Nettoverkaufserlöse unter Berücksichtigung von Positionskorrekturen.",
   "assetTotalAssetsHelp":
       "Das Aktienvermögen entspricht dem Marktwert der aktuell gehaltenen Aktien. Nettoerlöse aus früheren Verkäufen werden nicht zum aktuellen Vermögen addiert. Erfassen Sie noch vorhandenes Bargeld separat auf der Seite Vermögen.",
   "assetOverallAssetsHelp":

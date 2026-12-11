@@ -129,7 +129,7 @@ const Map<String, String> stringsKo = {
   "assetTodayProfitHelp":
       "오늘의 P&L는 현재 총 P&L에서 동부 표준시 오전 9시의 P&L 기준선을 뺀 값입니다. 경계는 미국 일광 절약 시간을 따릅니다.",
   "assetTotalCost": "시장 가치",
-  "assetTotalProfit": "총손익",
+  "assetTotalProfit": "보유 손익",
   "assetTotalDividends": "총 배당금",
   "assetExchangeRate": "환율",
   "exchangeRateStatus": "FX 환율",
@@ -145,7 +145,7 @@ const Map<String, String> stringsKo = {
   "assetTotalCostHelp": "주당 현재 가격 × 보유 주식 수",
   "assetTotalRealizedPL": "실현손익",
   "assetTotalProfitHelp":
-      "총손익 = 보유 평가금액 − 보유 원가 + 청산 포지션 손익. 보유 원가는 수수료를 포함한 매수 비용에서 순매도 대금을 차감하고 포지션 정정을 반영한 금액입니다.",
+      "보유 손익 = 보유 평가금액 − 보유 원가 + 청산 포지션 손익. 보유 원가는 수수료를 포함한 매수 비용에서 순매도 대금을 차감하고 포지션 정정을 반영한 금액입니다.",
   "assetTotalAssetsHelp":
       "주식 자산은 현재 보유 주식의 평가금액입니다. 과거 순매도대금은 현재 자산에 더하지 않습니다. 매도대금을 현금으로 보유 중이면 자산 페이지에 별도로 기록하세요.",
   "assetOverallAssetsHelp":

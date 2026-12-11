@@ -131,9 +131,9 @@ const Map<String, String> stringsZhHant = {
   'assetTotalAssets': '總資產',
   'assetTodayProfit': '今日盈虧',
   'assetTodayProfitHelp':
-      '目前總盈虧 − 基準總盈虧。基準為美股市場（美東時間）每天早上9點（日界線，即昨收）的總盈虧；自動適應夏令時間與本機時區，涵蓋美股開盤時段',
+      '目前持倉損益 − 基準持倉損益。基準為美股市場（美東時間）每天早上9點（日界線，即昨收）的持倉損益；自動適應夏令時間與本機時區，涵蓋美股開盤時段',
   'assetTotalCost': '持倉市值',
-  'assetTotalProfit': '總盈虧',
+  'assetTotalProfit': '持倉損益',
   'assetTotalDividends': '總股息',
   'assetExchangeRate': '匯率',
   'exchangeRateStatus': '匯率',
@@ -149,7 +149,7 @@ const Map<String, String> stringsZhHant = {
   'assetTotalCostHelp': '每股現價 × 持股數',
   'assetTotalRealizedPL': '已平倉盈虧',
   'assetTotalProfitHelp':
-      '總盈虧＝持倉市值－持倉成本＋已平倉盈虧。持倉成本為扣除賣出淨額後的買入成本（含手續費，並計入持倉校正）。',
+      '持倉損益＝持倉市值－持倉成本＋已平倉盈虧。持倉成本為扣除賣出淨額後的買入成本（含手續費，並計入持倉校正）。',
   'assetTotalAssetsHelp': '股票總資產＝持倉市值。賣出淨額不計入股票總資產；賣出所得現金若仍持有，請在資產頁記錄。',
   'assetOverallAssetsHelp':
       '資產總額＝股票持倉市值＋數字幣估值＋手動資產餘額（均換算為所選幣種）。累計賣出流水不另外計入；賣出所得現金若仍持有，請在資產頁記錄。',

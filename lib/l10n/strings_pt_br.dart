@@ -140,7 +140,7 @@ const Map<String, String> stringsPtBr = {
   "assetTodayProfitHelp":
       "O P&L de hoje é o total atual de P&L menos a linha de base P&L às 9h, horário do leste dos EUA. O limite segue o horário de verão dos EUA.",
   "assetTotalCost": "Valor de mercado",
-  "assetTotalProfit": "Lucro e perda total do investimento",
+  "assetTotalProfit": "Lucro/prejuízo das posições",
   "assetTotalDividends": "Dividendos totais",
   "assetExchangeRate": "Taxa de câmbio",
   "exchangeRateStatus": "Taxas de câmbio",
@@ -157,7 +157,7 @@ const Map<String, String> stringsPtBr = {
   "assetTotalCostHelp": "Preço atual por ação × ações detidas",
   "assetTotalRealizedPL": "Lucro/prejuízo realizado",
   "assetTotalProfitHelp":
-      "Lucro/prejuízo total = valor de mercado das posições − custo das posições + lucro/prejuízo das posições encerradas. O custo inclui compras e taxas, desconta os valores líquidos das vendas e reflete as correções das posições.",
+      "Lucro/prejuízo das posições = valor de mercado das posições − custo das posições + lucro/prejuízo das posições encerradas. O custo inclui compras e taxas, desconta os valores líquidos das vendas e reflete as correções das posições.",
   "assetTotalAssetsHelp":
       "Os ativos em ações equivalem ao valor de mercado das ações mantidas atualmente. A receita líquida de vendas anteriores não é somada aos ativos atuais. Registre separadamente o dinheiro que ainda possui na página Ativos.",
   "assetOverallAssetsHelp":

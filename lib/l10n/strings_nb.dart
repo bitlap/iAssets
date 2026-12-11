@@ -136,7 +136,7 @@ const Map<String, String> stringsNb = {
   "assetTodayProfitHelp":
       "Dagens P&L er gjeldende total P&L minus P&L-grunnlinjen klokken 9:00 Eastern Time. Grensen følger amerikansk sommertid.",
   "assetTotalCost": "Markedsverdi",
-  "assetTotalProfit": "Totalt investeringsresultat",
+  "assetTotalProfit": "Gevinst/tap på beholdninger",
   "assetTotalDividends": "Totalt utbytte",
   "assetExchangeRate": "Valutakurs",
   "exchangeRateStatus": "FX-kurser",
@@ -153,7 +153,7 @@ const Map<String, String> stringsNb = {
   "assetTotalCostHelp": "Gjeldende kurs per aksje × aksjer",
   "assetTotalRealizedPL": "Realisert gevinst/tap",
   "assetTotalProfitHelp":
-      "Samlet gevinst/tap = beholdningenes markedsverdi − kostpris for beholdninger + gevinst/tap på lukkede posisjoner. Kostprisen er kjøpskostnader inkludert gebyrer minus netto salgsproveny, med posisjonskorrigeringer.",
+      "Gevinst/tap på beholdninger = beholdningenes markedsverdi − kostpris for beholdninger + gevinst/tap på lukkede posisjoner. Kostprisen er kjøpskostnader inkludert gebyrer minus netto salgsproveny, med posisjonskorrigeringer.",
   "assetTotalAssetsHelp":
       "Aksjeverdien er markedsverdien av aksjene du eier nå. Netto proveny fra tidligere salg legges ikke til dagens eiendeler. Registrer gjenværende kontanter separat på siden Eiendeler.",
   "assetOverallAssetsHelp":

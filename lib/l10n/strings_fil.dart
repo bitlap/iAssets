@@ -140,7 +140,7 @@ const Map<String, String> stringsFil = {
   "assetTodayProfitHelp":
       "Ang P&L ngayon ay kasalukuyang kabuuang P&L minus ang P&L baseline sa 9:00 AM Eastern Time. Ang hangganan ay sumusunod sa U.S. daylight saving time.",
   "assetTotalCost": "Halaga sa Pamilihan",
-  "assetTotalProfit": "Kabuuang kita at pagkawala ng pamumuhunan",
+  "assetTotalProfit": "Kita/Lugi ng mga hawak",
   "assetTotalDividends": "Kabuuang Dibidendo",
   "assetExchangeRate": "Palitan ng salapi",
   "exchangeRateStatus": "Mga rate ng FX",
@@ -157,7 +157,7 @@ const Map<String, String> stringsFil = {
   "assetTotalCostHelp": "Kasalukuyang presyo sa bawat bahagi × bahaging hawak",
   "assetTotalRealizedPL": "Naisakatuparang kita/pagkalugi",
   "assetTotalProfitHelp":
-      "Kabuuang Kita/Lugi = halaga sa merkado ng mga hawak − gastos ng mga hawak + kita/lugi ng mga saradong posisyon. Kasama sa gastos ang bayarin sa pagbili, ibinawas ang netong nalikom sa pagbenta, at inilapat ang mga pagwawasto ng posisyon.",
+      "Kita/Lugi ng mga hawak = halaga sa merkado ng mga hawak − gastos ng mga hawak + kita/lugi ng mga saradong posisyon. Kasama sa gastos ang bayarin sa pagbili, ibinawas ang netong nalikom sa pagbenta, at inilapat ang mga pagwawasto ng posisyon.",
   "assetTotalAssetsHelp":
       "Ang mga asset na stock ay ang halaga sa merkado ng mga stock na kasalukuyang hawak. Hindi idinadagdag sa kasalukuyang asset ang netong nalikom sa mga nakaraang pagbebenta. Itala nang hiwalay ang natitirang cash sa pahina ng Mga Asset.",
   "assetOverallAssetsHelp":

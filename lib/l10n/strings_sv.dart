@@ -136,7 +136,7 @@ const Map<String, String> stringsSv = {
   "assetTodayProfitHelp":
       "Dagens P&L är nuvarande totala P&L minus P&L-baslinjen klockan 9:00 Eastern Time. Gränsen följer amerikansk sommartid.",
   "assetTotalCost": "Marknadsvärde",
-  "assetTotalProfit": "Total investeringsvinst och förlust",
+  "assetTotalProfit": "Vinst/förlust på innehav",
   "assetTotalDividends": "Totala utdelningar",
   "assetExchangeRate": "Växelkurs",
   "exchangeRateStatus": "FX-kurser",
@@ -153,7 +153,7 @@ const Map<String, String> stringsSv = {
   "assetTotalCostHelp": "Aktuellt pris per aktie × innehav av aktier",
   "assetTotalRealizedPL": "Realiserad vinst/förlust",
   "assetTotalProfitHelp":
-      "Total vinst/förlust = innehavens marknadsvärde − anskaffningsvärde för innehav + vinst/förlust på stängda positioner. Anskaffningsvärdet är köpkostnader inklusive avgifter minus nettoförsäljningsintäkter, med positionskorrigeringar.",
+      "Vinst/förlust på innehav = innehavens marknadsvärde − anskaffningsvärde för innehav + vinst/förlust på stängda positioner. Anskaffningsvärdet är köpkostnader inklusive avgifter minus nettoförsäljningsintäkter, med positionskorrigeringar.",
   "assetTotalAssetsHelp":
       "Aktietillgångarna är marknadsvärdet av de aktier som innehas nu. Nettolikvid från tidigare försäljningar läggs inte till nuvarande tillgångar. Registrera kvarvarande kontanter separat på sidan Tillgångar.",
   "assetOverallAssetsHelp":

@@ -137,7 +137,7 @@ const Map<String, String> stringsId = {
   "assetTodayProfitHelp":
       "P&L hari ini adalah total P&L dikurangi garis dasar P&L pada pukul 09.00 Waktu Bagian Timur. Batasnya mengikuti waktu musim panas AS.",
   "assetTotalCost": "Nilai Pasar",
-  "assetTotalProfit": "Total keuntungan dan kerugian investasi",
+  "assetTotalProfit": "Laba/Rugi Kepemilikan",
   "assetTotalDividends": "Jumlah Dividen",
   "assetExchangeRate": "Kurs",
   "exchangeRateStatus": "Tarif Valas",
@@ -154,7 +154,7 @@ const Map<String, String> stringsId = {
   "assetTotalCostHelp": "Harga per saham saat ini × saham yang dimiliki",
   "assetTotalRealizedPL": "Laba/rugi terealisasi",
   "assetTotalProfitHelp":
-      "Total Laba/Rugi = nilai pasar kepemilikan − biaya kepemilikan + laba/rugi posisi tertutup. Biaya kepemilikan adalah biaya pembelian termasuk biaya transaksi, dikurangi hasil penjualan bersih, setelah koreksi posisi.",
+      "Laba/Rugi Kepemilikan = nilai pasar kepemilikan − biaya kepemilikan + laba/rugi posisi tertutup. Biaya kepemilikan adalah biaya pembelian termasuk biaya transaksi, dikurangi hasil penjualan bersih, setelah koreksi posisi.",
   "assetTotalAssetsHelp":
       "Aset saham adalah nilai pasar saham yang saat ini dimiliki. Hasil penjualan bersih sebelumnya tidak ditambahkan ke aset saat ini. Catat kas yang masih dimiliki secara terpisah di halaman Aset.",
   "assetOverallAssetsHelp":

@@ -137,9 +137,9 @@ const Map<String, String> stringsEn = {
   'assetTotalAssets': 'Total Assets',
   'assetTodayProfit': "Today's P&L",
   'assetTodayProfitHelp':
-      'Today’s P&L is current total P&L minus the P&L baseline at 9:00 AM Eastern Time. The boundary follows U.S. daylight saving time.',
+      'Today’s P&L is current Holding P&L minus the P&L baseline at 9:00 AM Eastern Time. The boundary follows U.S. daylight saving time.',
   'assetTotalCost': 'Market Value',
-  'assetTotalProfit': 'Total P&L',
+  'assetTotalProfit': 'Holding P&L',
   'assetTotalDividends': 'Total Dividends',
   'assetExchangeRate': 'Exchange rate',
   'exchangeRateStatus': 'FX rates',
@@ -155,7 +155,7 @@ const Map<String, String> stringsEn = {
   'assetTotalCostHelp': 'Current price per share × shares held',
   'assetTotalRealizedPL': 'Closed-position P&L',
   'assetTotalProfitHelp':
-      'Total P&L = holding market value − holding cost + closed-position P&L. Holding cost is purchase cost including fees, less net sale proceeds, with position corrections applied.',
+      'Holding P&L = holding market value − holding cost + closed-position P&L. Holding cost is purchase cost including fees, less net sale proceeds, with position corrections applied.',
   'assetTotalAssetsHelp':
       'Stock assets equal the market value of holdings. Net sale proceeds are not included in stock assets. If you still hold the cash, record it on the Assets page.',
   'assetOverallAssetsHelp':

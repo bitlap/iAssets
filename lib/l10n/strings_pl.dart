@@ -138,7 +138,7 @@ const Map<String, String> stringsPl = {
   "assetTodayProfitHelp":
       "Dzisiejsze P&L to bieżąca suma P&L minus wartość bazowa P&L o godzinie 9:00 czasu wschodniego. Granica jest zgodna z czasem letnim w USA.",
   "assetTotalCost": "Wartość rynkowa",
-  "assetTotalProfit": "Całkowity zysk i strata z inwestycji",
+  "assetTotalProfit": "Zysk/strata posiadanych pozycji",
   "assetTotalDividends": "Razem dywidendy",
   "assetExchangeRate": "Kurs wymiany",
   "exchangeRateStatus": "Kursy walut",
@@ -155,7 +155,7 @@ const Map<String, String> stringsPl = {
   "assetTotalCostHelp": "Aktualna cena za akcję × posiadane akcje",
   "assetTotalRealizedPL": "Zrealizowany zysk/strata",
   "assetTotalProfitHelp":
-      "Łączny zysk/strata = wartość rynkowa posiadanych pozycji − koszt posiadanych pozycji + zysk/strata zamkniętych pozycji. Koszt obejmuje zakupy i prowizje, pomniejszone o wpływy netto ze sprzedaży, z uwzględnieniem korekt pozycji.",
+      "Zysk/strata posiadanych pozycji = wartość rynkowa posiadanych pozycji − koszt posiadanych pozycji + zysk/strata zamkniętych pozycji. Koszt obejmuje zakupy i prowizje, pomniejszone o wpływy netto ze sprzedaży, z uwzględnieniem korekt pozycji.",
   "assetTotalAssetsHelp":
       "Aktywa w akcjach to wartość rynkowa aktualnie posiadanych akcji. Wpływy netto z wcześniejszych sprzedaży nie są dodawane do bieżących aktywów. Pozostałą gotówkę zapisz osobno na stronie Aktywa.",
   "assetOverallAssetsHelp":

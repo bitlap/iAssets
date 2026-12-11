@@ -138,7 +138,7 @@ const Map<String, String> stringsFi = {
   "assetTodayProfitHelp":
       "Tämän päivän P&L on nykyinen kokonais-P&L miinus P&L-perusviiva kello 9.00 itäistä aikaa. Raja noudattaa Yhdysvaltain kesäaikaa.",
   "assetTotalCost": "Markkina-arvo",
-  "assetTotalProfit": "Sijoitustoiminnan voitto ja tappio yhteensä",
+  "assetTotalProfit": "Omistusten voitto/tappio",
   "assetTotalDividends": "Osingot yhteensä",
   "assetExchangeRate": "Valuuttakurssi",
   "exchangeRateStatus": "Valuuttakurssit",
@@ -156,7 +156,7 @@ const Map<String, String> stringsFi = {
       "Tämänhetkinen osakekohtainen hinta × hallussa olevat osakkeet",
   "assetTotalRealizedPL": "Realisoitunut voitto/tappio",
   "assetTotalProfitHelp":
-      "Kokonaisvoitto/-tappio = omistusten markkina-arvo − omistusten hankintameno + suljettujen positioiden voitto/tappio. Hankintameno sisältää ostokulut ja palkkiot, joista on vähennetty myyntien nettotuotot ja joihin on sovellettu positiokorjaukset.",
+      "Omistusten voitto/tappio = omistusten markkina-arvo − omistusten hankintameno + suljettujen positioiden voitto/tappio. Hankintameno sisältää ostokulut ja palkkiot, joista on vähennetty myyntien nettotuotot ja joihin on sovellettu positiokorjaukset.",
   "assetTotalAssetsHelp":
       "Osakevarat ovat tällä hetkellä omistettujen osakkeiden markkina-arvo. Aiempien myyntien nettotuottoja ei lisätä nykyisiin varoihin. Kirjaa jäljellä oleva käteinen erikseen Varat-sivulle.",
   "assetOverallAssetsHelp":

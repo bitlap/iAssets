@@ -262,7 +262,14 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(StockConfig.assetTotalProfitHelp), findsOneWidget);
         expect(find.text(StockConfig.assetCostDetailLabel), findsOneWidget);
-        expect(find.text(StockConfig.assetFloatProfitLabel), findsNothing);
+        // 标题已统一为持仓盈亏，同名文字在弹窗中只能出现一次。
+        expect(
+          find.descendant(
+            of: find.byType(Dialog),
+            matching: find.text(StockConfig.assetFloatProfitLabel),
+          ),
+          findsOneWidget,
+        );
         expect(find.text(StockConfig.assetTotalRealizedPL), findsNothing);
         expect(tester.takeException(), isNull);
         Navigator.of(

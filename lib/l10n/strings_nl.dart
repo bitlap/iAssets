@@ -139,7 +139,7 @@ const Map<String, String> stringsNl = {
   "assetTodayProfitHelp":
       "De P&L van vandaag is de huidige totale P&L minus de P&L-basislijn om 9:00 uur Eastern Time. De grens volgt de Amerikaanse zomertijd.",
   "assetTotalCost": "Marktwaarde",
-  "assetTotalProfit": "Totale beleggingswinst en -verlies",
+  "assetTotalProfit": "Winst/verlies op posities",
   "assetTotalDividends": "Totale dividenden",
   "assetExchangeRate": "Wisselkoers",
   "exchangeRateStatus": "FX-tarieven",
@@ -156,7 +156,7 @@ const Map<String, String> stringsNl = {
   "assetTotalCostHelp": "Huidige prijs per aandeel × gehouden aandelen",
   "assetTotalRealizedPL": "Gerealiseerde winst/verlies",
   "assetTotalProfitHelp":
-      "Totale winst/verlies = marktwaarde van posities − kosten van posities + winst/verlies op gesloten posities. De kosten omvatten aankopen en transactiekosten, verminderd met de nettoverkoopopbrengsten en aangepast voor positiecorrecties.",
+      "Winst/verlies op posities = marktwaarde van posities − kosten van posities + winst/verlies op gesloten posities. De kosten omvatten aankopen en transactiekosten, verminderd met de nettoverkoopopbrengsten en aangepast voor positiecorrecties.",
   "assetTotalAssetsHelp":
       "Het aandelenvermogen is de marktwaarde van de momenteel gehouden aandelen. Netto-opbrengsten uit eerdere verkopen worden niet bij het huidige vermogen opgeteld. Registreer nog aangehouden contanten apart op de pagina Vermogen.",
   "assetOverallAssetsHelp":

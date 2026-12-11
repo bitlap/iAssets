@@ -131,9 +131,9 @@ const Map<String, String> stringsZh = {
   'assetTotalAssets': '总资产',
   'assetTodayProfit': '今日盈亏',
   'assetTodayProfitHelp':
-      '当前总盈亏 − 基线总盈亏。基线为美股市场（美东时间）每天早上9点（日界线，即昨收）的总盈亏；自动适配夏令时与本地时区，覆盖美股开盘时段',
+      '当前持仓盈亏 − 基线持仓盈亏。基线为美股市场（美东时间）每天早上9点（日界线，即昨收）的持仓盈亏；自动适配夏令时与本地时区，覆盖美股开盘时段',
   'assetTotalCost': '持仓市值',
-  'assetTotalProfit': '总盈亏',
+  'assetTotalProfit': '持仓盈亏',
   'assetTotalDividends': '总股息',
   'assetExchangeRate': '汇率',
   'exchangeRateStatus': '汇率',
@@ -149,7 +149,7 @@ const Map<String, String> stringsZh = {
   'assetTotalCostHelp': '每股现价 × 持仓股数',
   'assetTotalRealizedPL': '已平仓盈亏',
   'assetTotalProfitHelp':
-      '总盈亏＝持仓市值－持仓成本＋已平仓盈亏。持仓成本为扣除卖出净额后的买入成本（含手续费，并计入持仓校正）。',
+      '持仓盈亏＝持仓市值－持仓成本＋已平仓盈亏。持仓成本为扣除卖出净额后的买入成本（含手续费，并计入持仓校正）。',
   'assetTotalAssetsHelp': '股票总资产＝持仓市值。卖出净额不计入股票总资产；卖出所得现金如仍持有，请在资产页记录。',
   'assetOverallAssetsHelp':
       '资产总额＝股票持仓市值＋数字币估值＋手动资产余额（均换算为所选币种）。累计卖出流水不单独计入；卖出所得现金如仍持有，请在资产页记录。',

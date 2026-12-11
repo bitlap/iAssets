@@ -139,7 +139,7 @@ const Map<String, String> stringsRo = {
   "assetTodayProfitHelp":
       "P&L de astăzi este P&L total actual minus valoarea de bază P&L la 9:00 AM, ora de Est. Limita urmează ora de vară din SUA.",
   "assetTotalCost": "Valoarea de piata",
-  "assetTotalProfit": "Total profit și pierdere din investiții",
+  "assetTotalProfit": "Profit/pierdere din dețineri",
   "assetTotalDividends": "Total Dividende",
   "assetExchangeRate": "Curs valutar",
   "exchangeRateStatus": "Ratele valutare",
@@ -155,7 +155,7 @@ const Map<String, String> stringsRo = {
   "assetTotalCostHelp": "Prețul curent pe acțiune × acțiuni deținute",
   "assetTotalRealizedPL": "Câștig/pierdere realizată",
   "assetTotalProfitHelp":
-      "Profit/pierdere totală = valoarea de piață a deținerilor − costul deținerilor + profit/pierdere din poziții închise. Costul include achizițiile și comisioanele, minus încasările nete din vânzări, cu corecțiile pozițiilor aplicate.",
+      "Profit/pierdere din dețineri = valoarea de piață a deținerilor − costul deținerilor + profit/pierdere din poziții închise. Costul include achizițiile și comisioanele, minus încasările nete din vânzări, cu corecțiile pozițiilor aplicate.",
   "assetTotalAssetsHelp":
       "Activele în acțiuni reprezintă valoarea de piață a acțiunilor deținute în prezent. Încasările nete din vânzările anterioare nu se adaugă activelor curente. Înregistrează separat numerarul rămas pe pagina Active.",
   "assetOverallAssetsHelp":

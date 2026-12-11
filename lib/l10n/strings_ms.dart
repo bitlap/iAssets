@@ -137,7 +137,7 @@ const Map<String, String> stringsMs = {
   "assetTodayProfitHelp":
       "P&L hari ini ialah jumlah P&L semasa tolak garis dasar P&L pada 9:00 PG Waktu Timur. Sempadan itu mengikuti waktu penjimatan siang A.S.",
   "assetTotalCost": "Nilai Pasaran",
-  "assetTotalProfit": "Jumlah keuntungan dan kerugian pelaburan",
+  "assetTotalProfit": "Untung/Rugi Pegangan",
   "assetTotalDividends": "Jumlah Dividen",
   "assetExchangeRate": "Kadar pertukaran",
   "exchangeRateStatus": "Kadar FX",
@@ -154,7 +154,7 @@ const Map<String, String> stringsMs = {
   "assetTotalCostHelp": "Harga semasa sesaham × saham dipegang",
   "assetTotalRealizedPL": "Untung/rugi direalisasi",
   "assetTotalProfitHelp":
-      "Jumlah Untung/Rugi = nilai pasaran pegangan − kos pegangan + untung/rugi posisi ditutup. Kos pegangan ialah kos belian termasuk yuran, ditolak hasil jualan bersih, selepas pembetulan posisi.",
+      "Untung/Rugi Pegangan = nilai pasaran pegangan − kos pegangan + untung/rugi posisi ditutup. Kos pegangan ialah kos belian termasuk yuran, ditolak hasil jualan bersih, selepas pembetulan posisi.",
   "assetTotalAssetsHelp":
       "Aset saham ialah nilai pasaran saham yang dipegang pada masa ini. Hasil jualan bersih terdahulu tidak ditambah pada aset semasa. Catat tunai yang masih dipegang secara berasingan di halaman Aset.",
   "assetOverallAssetsHelp":

@@ -129,7 +129,7 @@ const Map<String, String> stringsJa = {
   "assetTodayProfitHelp":
       "今日の P&L は、現在の合計 P&L から東部時間午前 9 時のベースライン P&L を引いたものです。境界は米国の夏時間に従います。",
   "assetTotalCost": "市場価値",
-  "assetTotalProfit": "合計損益",
+  "assetTotalProfit": "保有損益",
   "assetTotalDividends": "配当金総額",
   "assetExchangeRate": "為替レート",
   "exchangeRateStatus": "為替レート",
@@ -145,7 +145,7 @@ const Map<String, String> stringsJa = {
   "assetTotalCostHelp": "現在の一株当たりの価格 × 保有株式数",
   "assetTotalRealizedPL": "実現損益",
   "assetTotalProfitHelp":
-      "総損益＝保有時価－保有コスト＋決済済みポジションの損益。保有コストは手数料を含む買付金額から売却手取額を差し引き、保有ポジションの訂正を反映した金額です。",
+      "保有損益＝保有時価－保有コスト＋決済済みポジションの損益。保有コストは手数料を含む買付金額から売却手取額を差し引き、保有ポジションの訂正を反映した金額です。",
   "assetTotalAssetsHelp":
       "株式資産は、現在保有している株式の時価評価額です。過去の売却手取額は現在の資産に加算しません。売却代金を現金として保有している場合は、資産ページに別途記録してください。",
   "assetOverallAssetsHelp":

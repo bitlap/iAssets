@@ -137,7 +137,7 @@ const Map<String, String> stringsVi = {
   "assetTodayProfitHelp":
       "P&L của ngày hôm nay là tổng P&L hiện tại trừ đi đường cơ sở P&L lúc 9:00 sáng theo giờ miền Đông. Ranh giới tuân theo giờ tiết kiệm ánh sáng ban ngày của Hoa Kỳ.",
   "assetTotalCost": "Giá trị thị trường",
-  "assetTotalProfit": "Tổng lãi lỗ đầu tư",
+  "assetTotalProfit": "Lãi/lỗ nắm giữ",
   "assetTotalDividends": "Tổng cổ tức",
   "assetExchangeRate": "Tỷ giá",
   "exchangeRateStatus": "tỷ giá hối đoái",
@@ -154,7 +154,7 @@ const Map<String, String> stringsVi = {
   "assetTotalCostHelp": "Giá hiện tại trên mỗi cổ phiếu × số cổ phiếu nắm giữ",
   "assetTotalRealizedPL": "Lãi/lỗ đã thực hiện",
   "assetTotalProfitHelp":
-      "Tổng lãi/lỗ = giá trị thị trường nắm giữ − giá vốn nắm giữ + lãi/lỗ vị thế đã đóng. Giá vốn nắm giữ là chi phí mua gồm phí, trừ tiền bán ròng, sau khi áp dụng điều chỉnh vị thế.",
+      "Lãi/lỗ nắm giữ = giá trị thị trường nắm giữ − giá vốn nắm giữ + lãi/lỗ vị thế đã đóng. Giá vốn nắm giữ là chi phí mua gồm phí, trừ tiền bán ròng, sau khi áp dụng điều chỉnh vị thế.",
   "assetTotalAssetsHelp":
       "Tài sản cổ phiếu bằng giá trị thị trường của cổ phiếu đang nắm giữ. Tiền thu ròng từ các giao dịch bán trước đây không được cộng vào tài sản hiện tại. Ghi riêng tiền mặt còn giữ ở trang Tài sản.",
   "assetOverallAssetsHelp":
