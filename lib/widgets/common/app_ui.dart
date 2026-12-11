@@ -12,8 +12,8 @@ class AppLayout {
   AppLayout._();
 
   static const double dialogWidthRatio = 0.75;
-  // 分析页各分页的主卡片与股票卡片保持相同圆角。
-  static const double cardRadius = 16;
+  // 分析页各分页的主卡片统一使用股息记录卡片的圆角。
+  static const double cardRadius = 12;
   // 参照股息页：主要组件留 8 点，卡片及分类内部使用 4 点。
   static const double sectionGap = 8;
   static const double listItemGap = 4;
