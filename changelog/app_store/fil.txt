@@ -3,12 +3,12 @@ iAssets — Malinaw ang mga asset, madaling itala
 Tingnan ang mga stock, crypto at iba pang asset sa iisang app, na may malinaw na kabuuan, alokasyon at kita.
 
 Mga Pangunahing Tampok
-• Subaybayan ang mga stock sa iba’t ibang merkado, itala ang mga transaksiyon at dibidendo, iwasto ang hawak batay sa huling bilang ng share at kabuuang gastos, at tingnan ang halaga at kita. Pinananatili ang orihinal na pangalan sa Simplified Chinese; sa ibang wika, ginagamit ang pangalang Ingles kung mayroon.
+• Subaybayan ang mga stock sa iba’t ibang merkado, itala ang transaksyon at dibidendo, at ayusin ang holdings. Saklaw ng P&L ang hawak pang stock at bahagyang pagbenta nito, hindi ang dibidendo; itala nang hiwalay ang cash mula sa pagbenta.
 • Tingnan ang mga asset sa Binance spot, futures at lead trader sa pamamagitan ng read-only na access sa API
-• Ayusin ang cash, deposito, pamumuhunan at sariling mga kategorya sa iba’t ibang pera; tingnan ang kasaysayan ng aktibidad, ihambing ang bago at pagkatapos ng pagbabago, at magdagdag ng tala. Sumusunod sa wika ng app ang mga pangalan ng built-in na kategorya at hindi mapapalitan; maaaring palitan ang mga pangalan ng kategoryang mula sa template at custom na kategorya.
+• Pamahalaan ang cash, deposito, investment product at sariling kategorya, na may kabuuang halaga sa iba’t ibang currency, history, paghahambing ng pagbabago at tala.
 • Tingnan agad ang buod ng mga asset gamit ang mga widget sa Home Screen at Lock Screen
 
-Sa Pagsusuri, tingnan ang kasalukuyang hawak, alokasyon sa merkado, taunang dibidendo pagkatapos ng buwis, kalendaryo at kasaysayan ng dibidendo, at salain ang paparating na iskedyul ayon sa panahon. Hiwalay ang pampublikong iskedyul at mga pagtataya sa aktuwal na natanggap na maaari mong itala nang manu-mano matapos suriin. Maaaring huli o kulang ang presyo, palitan at anunsiyo; hindi garantisado ang real-time o kumpletong saklaw. Hindi awtomatikong nadaragdagan ang mga asset dahil sa anunsiyo. Kita/Lugi ng mga hawak: Mga stock na hawak pa lamang ang kasama, pati kita at lugi mula sa bahagyang pagbenta ng mga ito. Hindi kasama ang ganap na saradong posisyon at mga dibidendo. Hindi ito ang buong kasaysayan ng kita ng account. Itala nang hiwalay bilang asset ang perang itinabi pagkatapos magbenta.
+Makikita sa Analysis ang alokasyon ng holdings, taunang dibidendo matapos ang buwis, kalendaryo at history ng dibidendo, na may date filter. Maaaring maantala o mawala ang pampublikong data; manu-manong itala ang aktuwal na natanggap.
 
 Pagkapribado at Karanasan
 • I-lock ang app gamit ang Face ID / Touch ID at itago ang mga halaga sa isang tap

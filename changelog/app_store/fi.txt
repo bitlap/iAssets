@@ -3,12 +3,12 @@ iAssets — Selkeä kokonaiskuva, helppo kirjanpito
 Näe osakkeet, kryptovarat ja muu omaisuus yhdessä sovelluksessa sekä selkeä yhteenveto kokonaisarvosta, jakaumasta ja tuotoista.
 
 Tärkeimmät ominaisuudet
-• Seuraa osakkeita eri markkinoilla, kirjaa kaupat ja osingot, korjaa omistuksia lopullisen osakemäärän ja kokonaishankintamenon perusteella ja tarkastele arvoa ja tuottoa. Yksinkertaistettu kiina säilyttää lähdenimet; muilla kielillä käytetään englanninkielistä nimeä, jos se on saatavilla.
+• Seuraa eri markkinoiden osakkeita, kirjaa kaupat ja osingot sekä korjaa omistuksia. Omistusten tulos kattaa yhä omistetut osakkeet ja niiden osittaiset myynnit, ei osinkoja; kirjaa myyntitulot erikseen käteisenä.
 • Tarkastele Binancen spot-, futuuri- ja johtavan kaupankävijän varoja vain luku -oikeuksin toimivan API-yhteyden kautta
-• Hallitse käteistä, talletuksia, sijoituksia ja omia luokkia useissa valuutoissa; tarkastele tapahtumahistoriaa, vertaa muutoksia edeltäviä ja seuraavia tietoja ja lisää muistiinpanoja. Sisäänrakennettujen omaisuusluokkien nimet seuraavat sovelluksen kieltä eikä niitä voi nimetä uudelleen; mallipohjaiset ja omat luokat voi nimetä uudelleen.
+• Hallitse käteistä, talletuksia, sijoitustuotteita ja omia luokkia monivaluuttasummilla, tapahtumahistorialla, muutosvertailuilla ja muistiinpanoilla.
 • Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä
 
-Analyysi näyttää nykyiset omistukset, markkinajakauman, vuosittaiset osinkotilastot verojen jälkeen, osinkokalenterin ja -historian sekä tulevien tapahtumien aikarajaukset. Julkiset ajankohdat ja arviot näkyvät erillään toteutuneista maksuista, jotka voi kirjata käsin tarkistuksen jälkeen. Kurssit, valuuttakurssit ja ilmoitukset voivat viivästyä tai puuttua; reaaliaikaisuutta tai täydellistä kattavuutta ei taata. Ilmoitukset eivät kasvata varoja automaattisesti. Omistusten voitto/tappio: Sisältää vain edelleen omistetut osakkeet sekä niiden osittaisten myyntien voitot ja tappiot. Kokonaan suljetut positiot ja osingot eivät sisälly. Tämä ei ole tilin koko historian tuotto. Kirjaa myynnin jälkeen pidetty käteinen erikseen varallisuudeksi.
+Analyysi näyttää omistusjakauman, vuotuiset netto-osingot, osinkokalenterin ja historian päivämääräsuodattimilla. Julkiset tiedot voivat viivästyä tai puuttua; kirjaa toteutuneet maksut käsin.
 
 Tietosuoja ja käyttö
 • Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella

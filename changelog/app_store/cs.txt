@@ -3,12 +3,12 @@ iAssets — Jasný přehled, snadné záznamy
 Sledujte akcie, kryptoměny a další aktiva v jedné aplikaci s přehledným souhrnem hodnoty, rozložení a výnosů.
 
 Hlavní funkce
-• Sledujte akcie na více trzích, zaznamenávejte obchody a dividendy, opravujte pozice podle konečného počtu akcií a celkových pořizovacích nákladů a zobrazujte hodnotu a výnosy. Ve zjednodušené čínštině se zachovají původní názvy; ostatní jazyky upřednostní anglické názvy, pokud jsou dostupné.
+• Sledujte akcie více trhů, zapisujte obchody a dividendy a upravujte pozice. Výsledek pozic zahrnuje stále držené akcie a jejich částečné prodeje, bez dividend; hotovost z prodejů zapisujte zvlášť.
 • Prohlížejte spotová, futures a lead trader aktiva Binance přes API pouze pro čtení
-• Spravujte hotovost, vklady, investice a vlastní kategorie ve více měnách; prohlížejte historii činností, porovnávejte údaje před změnou a po ní a přidávejte poznámky. Názvy vestavěných kategorií aktiv se řídí jazykem aplikace a nelze je přejmenovat; kategorie ze šablon a vlastní kategorie přejmenovat lze.
+• Spravujte hotovost, vklady, investiční produkty a vlastní kategorie se součty více měn, historií aktivit, porovnáním změn a poznámkami.
 • Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce
 
-Analýza zobrazuje aktuální pozice, rozdělení podle trhů, roční statistiky dividend po zdanění, dividendový kalendář a historii i časové filtry pro nadcházející události. Veřejné termíny a odhady jsou oddělené od skutečných příjmů, které lze po ověření ručně zaznamenat. Kurzy, směnné kurzy a oznámení mohou být opožděné nebo chybět; údaje v reálném čase ani úplné pokrytí nejsou zaručeny. Oznámení automaticky nezvyšují aktiva. Zisk a ztráta držených pozic: Zahrnuje pouze stále držené akcie včetně zisků a ztrát z jejich částečných prodejů. Plně uzavřené pozice a dividendy jsou vyloučeny. Nejde o úplný historický výnos účtu. Hotovost ponechanou po prodeji evidujte samostatně jako aktivum.
+Analýza nabízí rozložení pozic, roční čisté dividendy, dividendový kalendář a historii s filtry dat. Veřejná data mohou být opožděná nebo chybět; skutečné příjmy zapisujte ručně.
 
 Soukromí a používání
 • Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím

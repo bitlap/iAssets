@@ -3,12 +3,12 @@ iAssets — Vermögen im Blick, einfach erfasst
 Sehen Sie Aktien, Kryptowährungen und andere Vermögenswerte in einer App, mit einem klaren Überblick über Gesamtwert, Verteilung und Renditen.
 
 Hauptfunktionen
-• Verfolgen Sie Aktien an mehreren Märkten, erfassen Sie Käufe, Verkäufe und Dividenden, korrigieren Sie Bestände anhand der endgültigen Stückzahl und Gesamtkosten und sehen Sie Marktwerte und Renditen. In vereinfachtem Chinesisch bleiben die Quellnamen erhalten; andere Sprachen bevorzugen verfügbare englische Namen.
+• Verfolgen Sie Aktien verschiedener Märkte, Transaktionen und Dividenden und korrigieren Sie Positionen. Positionsgewinne und -verluste umfassen noch gehaltene Aktien samt Teilverkäufen, ohne Dividenden; Verkaufserlöse als Bargeld separat erfassen.
 • Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten
-• Verwalten Sie Bargeld, Einlagen, Anlagen und eigene Kategorien in mehreren Währungen; prüfen Sie den Aktivitätsverlauf mit Vorher-Nachher-Vergleich und Notizen. Integrierte Vermögenskategorien folgen der App-Sprache und können nicht umbenannt werden; Kategorien aus Vorlagen und eigene Kategorien bleiben umbenennbar.
+• Verwalten Sie Bargeld, Einlagen, Anlageprodukte und eigene Kategorien mit Mehrwährungssummen, Aktivitätsverlauf, Änderungsvergleichen und Notizen.
 • Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm
 
-Die Analyse zeigt aktuelle Bestände und Marktverteilung, jährliche Dividenden nach Steuern sowie Dividendenkalender und -verlauf. Kommende Termine lassen sich nach Zeitraum filtern. Öffentliche Zahlungstermine und Schätzungen werden getrennt von tatsächlichen Eingängen angezeigt, die Sie nach Prüfung manuell erfassen. Kurse, Wechselkurse und Ankündigungen können verzögert oder unvollständig sein; Echtzeitdaten und vollständige Abdeckung werden nicht garantiert. Ankündigungen erhöhen das Vermögen nicht automatisch. Gewinn/Verlust der gehaltenen Positionen: Berücksichtigt nur weiterhin gehaltene Aktien, einschließlich ihrer Gewinne und Verluste aus Teilverkäufen. Vollständig geschlossene Positionen und Dividenden sind ausgeschlossen. Dies ist nicht die gesamte historische Kontorendite. Erfassen Sie nach einem Verkauf behaltenes Bargeld separat als Vermögenswert.
+Analyse zeigt Positionsverteilung, jährliche Nettodividenden, Dividendenkalender und Verlauf mit Datumsfiltern. Öffentliche Daten können verspätet oder unvollständig sein; tatsächliche Zahlungen manuell erfassen.
 
 Datenschutz und Bedienung
 • Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus

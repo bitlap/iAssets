@@ -3,12 +3,12 @@ iAssets — Helder inzicht, eenvoudig bijhouden
 Bekijk aandelen, crypto en andere bezittingen in één app, met een helder overzicht van totalen, verdeling en rendement.
 
 Belangrijkste functies
-• Volg aandelen op meerdere markten, registreer transacties en dividenden, corrigeer posities op basis van het uiteindelijke aantal aandelen en de totale kostprijs en bekijk waarde en rendement. Vereenvoudigd Chinees behoudt bronnamen; andere talen gebruiken bij voorkeur de Engelse naam als die beschikbaar is.
+• Volg aandelen op meerdere markten, registreer transacties en dividenden en corrigeer posities. Positieresultaten omvatten nog aangehouden aandelen en hun gedeeltelijke verkopen, zonder dividenden; registreer verkoopopbrengsten apart als contant geld.
 • Bekijk Binance-spot-, futures- en lead-traderbezittingen via API-toegang met alleen leesrechten
-• Beheer contant geld, deposito’s, beleggingen en eigen categorieën in meerdere valuta’s; bekijk de activageschiedenis, vergelijk gegevens vóór en na wijzigingen en voeg notities toe. Ingebouwde vermogenscategorieën volgen de app-taal en kunnen niet worden hernoemd; categorieën uit sjablonen en eigen categorieën wel.
+• Beheer contanten, deposito’s, beleggingsproducten en eigen categorieën met totalen in meerdere valuta, activiteitshistorie, wijzigingsvergelijkingen en notities.
 • Bekijk je vermogen met widgets op het beginscherm en toegangsscherm
 
-Analyse toont huidige posities, marktverdeling, jaarlijkse dividendstatistieken na belasting, een dividendkalender en dividendgeschiedenis, met periodefilters voor komende gebeurtenissen. Openbare datums en schattingen staan los van daadwerkelijke ontvangsten, die u na controle handmatig kunt vastleggen. Koersen, wisselkoersen en aankondigingen kunnen vertraagd zijn of ontbreken; realtimegegevens en volledige dekking worden niet gegarandeerd. Aankondigingen verhogen het vermogen niet automatisch. Winst/verlies op posities: Omvat alleen aandelen die nog worden aangehouden, inclusief winst en verlies uit gedeeltelijke verkopen. Volledig gesloten posities en dividenden zijn uitgesloten. Dit is niet het volledige historische rekeningrendement. Registreer contanten die u na verkoop behoudt afzonderlijk als bezitting.
+Analyse toont positieverdeling, jaarlijkse nettodividenden, een dividendkalender en historie met datumfilters. Openbare gegevens kunnen vertraagd zijn of ontbreken; registreer werkelijke ontvangsten handmatig.
 
 Privacy en gebruik
 • Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik
