@@ -3,9 +3,9 @@ iAssets — Majątek pod kontrolą, proste zapisy
 Zobacz akcje, kryptowaluty i inne aktywa w jednej aplikacji, z przejrzystym podsumowaniem wartości, podziału i stóp zwrotu.
 
 Główne funkcje
-• Śledź akcje na wielu rynkach, zapisuj transakcje i dywidendy, koryguj pozycje według końcowej liczby akcji i łącznego kosztu oraz sprawdzaj wartość i zwroty. W uproszczonym chińskim pozostają nazwy źródłowe; inne języki preferują nazwę angielską, jeśli jest dostępna
+• Śledź akcje na wielu rynkach, zapisuj transakcje i dywidendy, koryguj pozycje według końcowej liczby akcji i łącznego kosztu oraz sprawdzaj wartość i zwroty. W uproszczonym chińskim pozostają nazwy źródłowe; inne języki preferują nazwę angielską, jeśli jest dostępna Obejmuje tylko nadal posiadane akcje, w tym zyski i straty z ich częściowej sprzedaży. Wyklucza całkowicie zamknięte pozycje i dywidendy.
 • Przeglądaj aktywa spot, futures i głównego tradera Binance przez API tylko do odczytu
-• Zarządzaj gotówką, lokatami, inwestycjami i własnymi kategoriami w wielu walutach; przeglądaj historię działań, porównuj dane przed zmianą i po niej oraz dodawaj notatki
+• Zarządzaj gotówką, lokatami, inwestycjami i własnymi kategoriami w wielu walutach; przeglądaj historię działań, porównuj dane przed zmianą i po niej oraz dodawaj notatki Nazwy wbudowanych kategorii aktywów są zgodne z językiem aplikacji i nie można ich zmieniać; kategorie z szablonów i własne można zmieniać.
 • Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady
 
 Analiza pokazuje bieżące pozycje, podział według rynków, roczne statystyki dywidend po opodatkowaniu, kalendarz i historię dywidend oraz filtry okresu dla nadchodzących zdarzeń. Publiczne terminy i szacunki są oddzielone od rzeczywistych wpływów, które można zapisać ręcznie po sprawdzeniu. Notowania, kursy walut i ogłoszenia mogą być opóźnione lub niepełne; dane w czasie rzeczywistym i pełne pokrycie nie są gwarantowane. Ogłoszenia nie zwiększają automatycznie aktywów. Wynik akcji obejmuje tylko akcje i zapisy zachowane w aplikacji, nie pełną historyczną stopę zwrotu z rachunku. Gotówkę zachowaną po sprzedaży zapisz osobno jako aktywo.

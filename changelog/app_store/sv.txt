@@ -3,9 +3,9 @@ iAssets — Tydlig överblick, enkel registrering
 Se aktier, krypto och andra tillgångar i en app, med en tydlig bild av totalvärde, fördelning och avkastning.
 
 Huvudfunktioner
-• Följ aktier på flera marknader, registrera affärer och utdelningar, korrigera innehav utifrån slutligt antal aktier och total anskaffningskostnad och se värde och avkastning. Förenklad kinesiska behåller källnamnen; andra språk föredrar engelska namn när de finns
+• Följ aktier på flera marknader, registrera affärer och utdelningar, korrigera innehav utifrån slutligt antal aktier och total anskaffningskostnad och se värde och avkastning. Förenklad kinesiska behåller källnamnen; andra språk föredrar engelska namn när de finns Omfattar endast aktier som fortfarande innehas, inklusive vinster och förluster från delförsäljningar. Helt stängda positioner och utdelningar ingår inte.
 • Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet
-• Hantera kontanter, insättningar, investeringar och egna kategorier i flera valutor; granska tillgångarnas aktivitetshistorik, jämför före och efter ändringar och lägg till anteckningar
+• Hantera kontanter, insättningar, investeringar och egna kategorier i flera valutor; granska tillgångarnas aktivitetshistorik, jämför före och efter ändringar och lägg till anteckningar Inbyggda tillgångskategorier följer appens språk och kan inte döpas om; kategorier från mallar och egna kategorier kan fortfarande döpas om.
 • Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen
 
 Analys visar aktuella innehav, marknadsfördelning, årlig utdelningsstatistik efter skatt, utdelningskalender och historik samt tidsfilter för kommande händelser. Offentliga datum och uppskattningar visas separat från faktiska inbetalningar, som du kan registrera manuellt efter kontroll. Kurser, valutakurser och meddelanden kan vara försenade eller saknas; realtidsdata och fullständig täckning garanteras inte. Meddelanden ökar inte tillgångarna automatiskt. Aktieresultatet omfattar bara aktier och poster som finns kvar i appen, inte kontots fullständiga historiska avkastning. Registrera kontanter som behålls efter försäljning separat som en tillgång.

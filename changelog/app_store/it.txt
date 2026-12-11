@@ -3,9 +3,9 @@ iAssets — Il patrimonio a colpo d’occhio, registrazioni semplici
 Visualizza azioni, criptovalute e altri beni in un’unica app, con una panoramica chiara di totale, distribuzione e rendimenti.
 
 Funzioni principali
-• Segui azioni su più mercati, registra operazioni e dividendi, rettifica le posizioni in base al numero finale di azioni e al costo totale e consulta valori e rendimenti. In cinese semplificato si mantengono i nomi della fonte; nelle altre lingue si preferisce il nome inglese, se disponibile
+• Segui azioni su più mercati, registra operazioni e dividendi, rettifica le posizioni in base al numero finale di azioni e al costo totale e consulta valori e rendimenti. In cinese semplificato si mantengono i nomi della fonte; nelle altre lingue si preferisce il nome inglese, se disponibile Include solo le azioni ancora detenute, con utili e perdite derivanti dalle loro vendite parziali. Esclude posizioni interamente chiuse e dividendi.
 • Consulta i beni Binance spot, futures e del lead trader tramite accesso API in sola lettura
-• Organizza contanti, depositi, investimenti e categorie personalizzate in più valute; consulta lo storico delle attività, confronta i dati prima e dopo e aggiungi note
+• Organizza contanti, depositi, investimenti e categorie personalizzate in più valute; consulta lo storico delle attività, confronta i dati prima e dopo e aggiungi note I nomi delle categorie integrate seguono la lingua dell’app e non sono modificabili; le categorie da modelli e quelle personalizzate possono essere rinominate.
 • Consulta il patrimonio con i widget della schermata Home e della schermata di blocco
 
 Analisi mostra le posizioni attuali, la distribuzione per mercato, le statistiche annuali dei dividendi netti, il calendario e lo storico dei dividendi, con filtri temporali per i prossimi eventi. Le scadenze pubbliche e le stime sono separate dagli incassi effettivi, da registrare manualmente dopo la verifica. Quotazioni, tassi di cambio e annunci possono essere in ritardo o mancanti; non sono garantite informazioni in tempo reale o una copertura completa. Gli annunci non aumentano automaticamente il patrimonio. Il risultato azionario riflette solo i titoli e i dati conservati nell’app, non l’intero rendimento storico del conto. Registra separatamente come attività il contante conservato dopo una vendita.
