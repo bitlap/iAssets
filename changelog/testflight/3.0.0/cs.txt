@@ -1,0 +1,6 @@
+• Ověřte, že export zálohy chrání interní soubory jako stocks a records. Běžné zálohy lze nadále exportovat a importovat; chyba exportu musí zachovat stávající soubory.
+• Ověřte potvrzení uložení obchodů, dividend, kategorií a poznámek, jednotné písmo filtrů, světlý/tmavý motiv a velký text v aktivitě aktiv i na dalších stránkách. Barvy tržních filtrů se nemění.
+
+Anglické názvy a oznámení o dividendách využívají veřejné zdroje a mohou chybět, být opožděné nebo nesprávné; není zaručeno úplné pokrytí v reálném čase. VUG a další ETF mohou stále postrádat oznámení, která automaticky nenavyšují aktiva. Záložní formát 2 přijímá formát 1; starší aplikace nemohou importovat nové zálohy. Jiné překlady postrádají kontrolu v lidském rodném jazyce. Aktualizace skutečných zařízení, synchronizace iCloud mezi zařízeními a nákupy zůstávají neověřené. TestFlight používá sandbox a nemůže ověřit způsobilost produkčního staršího uživatele.
+
+https://github.com/bitlap/iAssets/issues

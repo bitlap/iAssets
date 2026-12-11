@@ -1,0 +1,6 @@
+• Vérifiez que l’exportation protège les fichiers internes comme stocks et records. Les sauvegardes ordinaires restent exportables et importables ; un échec doit préserver les fichiers existants.
+• Vérifiez les confirmations d’enregistrement des opérations, dividendes, catégories et notes, ainsi que la typographie des filtres, les thèmes clair/sombre et le texte agrandi dans l’activité des actifs et ailleurs. Les couleurs des filtres de marché sont conservées.
+
+Les noms anglais et les annonces de dividendes utilisent des sources publiques et peuvent être manquants, retardés ou incorrects ; une couverture en temps réel ou complète n’est pas garantie. VUG et d'autres ETF peuvent encore manquer d'annonces, qui n'augmentent pas automatiquement les actifs. Le format de sauvegarde 2 accepte le format 1 ; les anciennes applications ne peuvent pas importer de nouvelles sauvegardes. D’autres traductions manquent de révision humaine dans la langue maternelle. Les mises à niveau d'appareils réels, la synchronisation iCloud entre appareils et les achats restent non vérifiés. TestFlight utilise un bac à sable et ne peut pas vérifier l'éligibilité des anciens utilisateurs de production.
+
+https://github.com/bitlap/iAssets/issues

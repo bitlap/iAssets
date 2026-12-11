@@ -1,0 +1,6 @@
+• Kiểm tra xuất bản sao lưu bảo vệ các tệp nội bộ như stocks và records. Bản sao lưu thông thường vẫn xuất và nhập được; xuất thất bại phải giữ nguyên tệp hiện có.
+• Kiểm tra thông báo lưu thành công giao dịch, cổ tức, danh mục và ghi chú, cùng phông chữ bộ lọc, giao diện sáng/tối và chữ lớn trong hoạt động tài sản và các trang khác. Màu bộ lọc thị trường không đổi.
+
+Tên tiếng Anh và thông báo chia cổ tức sử dụng các nguồn công khai và có thể bị thiếu, chậm trễ hoặc không chính xác; phạm vi bảo hiểm theo thời gian thực hoặc toàn bộ không được đảm bảo. VUG và các quỹ ETF khác có thể vẫn thiếu thông báo không tự động tăng tài sản. Định dạng sao lưu 2 chấp nhận định dạng 1; ứng dụng cũ hơn không thể nhập bản sao lưu mới. Các bản dịch khác thiếu sự đánh giá bằng ngôn ngữ mẹ đẻ của con người. Nâng cấp thiết bị thực, đồng bộ hóa iCloud trên nhiều thiết bị và giao dịch mua vẫn chưa được xác minh. TestFlight sử dụng hộp cát và không thể xác minh tính đủ điều kiện của người dùng cũ trong sản xuất.
+
+https://github.com/bitlap/iAssets/issues

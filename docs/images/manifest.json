@@ -1,5 +1,5 @@
 {
-  "description": "六个白色展示场景：股息日历、年度统计、持仓分析、股票、数字币、资产；简体、英文、繁体各含手机与 iPad，共 36 张无损原生截图。README 仅展示六张简体手机图，其余 Markdown 不嵌入图片。",
+  "description": "六个白色展示场景：股息日历、年度统计、持仓分析、股票、数字币、资产；简体、英文、繁体各含手机与 iPad，共 36 张无损原生截图。默认英文 README 展示六张英文手机图，README.zh-CN.md 展示六张简体手机图，其余 Markdown 不嵌入图片。",
   "captureTarget": "integration_test/readme_capture_test.dart",
   "files": [
     {

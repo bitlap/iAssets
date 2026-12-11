@@ -1,0 +1,6 @@
+• Semak bahawa eksport sandaran melindungi fail dalaman seperti stocks dan records. Sandaran biasa masih boleh dieksport dan diimport; kegagalan eksport mesti mengekalkan fail sedia ada.
+• Semak pemberitahuan simpan berjaya untuk transaksi, dividen, kategori dan nota, serta fon penapis, tema cerah/gelap dan teks besar dalam aktiviti aset dan halaman lain. Warna penapis pasaran dikekalkan.
+
+Nama Inggeris dan pengumuman dividen menggunakan sumber awam dan mungkin hilang, tertangguh atau tidak betul; liputan masa nyata atau lengkap tidak dijamin. VUG dan ETF lain mungkin masih kekurangan pengumuman, yang tidak meningkatkan aset secara automatik. Format sandaran 2 menerima format 1; apl lama tidak boleh mengimport sandaran baharu. Terjemahan lain tidak mempunyai ulasan bahasa ibunda manusia. Peningkatan peranti sebenar, penyegerakan iCloud merentas peranti dan pembelian kekal tidak disahkan. TestFlight menggunakan kotak pasir dan tidak boleh mengesahkan kelayakan pengguna legasi pengeluaran.
+
+https://github.com/bitlap/iAssets/issues

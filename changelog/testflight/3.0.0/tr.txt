@@ -1,0 +1,6 @@
+• Yedek dışa aktarmanın stocks ve records gibi uygulama içi dosyaları koruduğunu kontrol edin. Normal yedekler dışa ve içe aktarılabilir; başarısız dışa aktarma mevcut dosyaları korumalıdır.
+• İşlem, temettü, kategori ve not kaydetme bildirimlerini; varlık etkinliği ve diğer sayfalardaki filtre yazılarını, açık/koyu temaları ve büyük metin düzenlerini kontrol edin. Piyasa filtresi renkleri değişmedi.
+
+İngilizce isimler ve temettü duyuruları kamuya açık kaynakları kullanır ve eksik, gecikmeli veya yanlış olabilir; gerçek zamanlı veya tam kapsam garanti edilmez. VUG ve diğer ETF'lerde varlıkları otomatik olarak artırmayan duyurular hâlâ eksik olabilir. Yedekleme formatı 2, format 1'i kabul eder; eski uygulamalar yeni yedeklemeleri içe aktaramaz. Diğer çeviriler insan ana dili incelemesinden yoksundur. Gerçek cihaz yükseltmeleri, cihazlar arası iCloud senkronizasyonu ve satın alma işlemleri doğrulanmadan kalır. TestFlight bir korumalı alan kullanır ve üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
+
+https://github.com/bitlap/iAssets/issues

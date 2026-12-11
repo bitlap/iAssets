@@ -1,0 +1,6 @@
+• Kontrollér, at eksport af sikkerhedskopier beskytter interne filer som stocks og records. Almindelige sikkerhedskopier kan stadig eksporteres og importeres; fejl skal bevare eksisterende filer.
+• Kontrollér gemmebekræftelser for handler, udbytter, kategorier og noter samt ens filterskrifter, lyst/mørkt tema og stor tekst i aktivaktivitet og andre sider. Markedsfiltrenes farver er uændrede.
+
+Engelske navne og udbyttemeddelelser bruger offentlige kilder og kan være manglende, forsinkede eller forkerte; realtid eller fuldstændig dækning er ikke garanteret. VUG og andre ETF'er kan stadig mangle meddelelser, som ikke automatisk øger formuen. Backup format 2 accepterer format 1; ældre apps kan ikke importere nye sikkerhedskopier. Andre oversættelser mangler menneskelig gennemgang på modersmål. Opgraderinger af rigtige enheder, iCloud-synkronisering på tværs af enheder og køb forbliver ubekræftede. TestFlight bruger en sandbox og kan ikke bekræfte, at den er berettiget til ældre produktionsbrugere.
+
+https://github.com/bitlap/iAssets/issues

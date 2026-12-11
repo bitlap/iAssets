@@ -1,0 +1,6 @@
+• Controleer of back-upexport interne bestanden zoals stocks en records beschermt. Gewone back-ups blijven exporteerbaar en importeerbaar; mislukte exports moeten bestaande bestanden behouden.
+• Controleer opslagbevestigingen voor transacties, dividenden, categorieën en notities, consistente filterletters, lichte/donkere thema’s en grote tekst bij vermogensactiviteit en andere pagina’s. Marktfilterkleuren blijven behouden.
+
+Engelse namen en dividendaankondigingen maken gebruik van openbare bronnen en kunnen ontbreken, vertraagd of onjuist zijn; real-time of volledige dekking is niet gegarandeerd. Het kan zijn dat VUG en andere ETF's nog steeds geen aankondigingen hebben, waardoor de activa niet automatisch toenemen. Back-upformaat 2 accepteert formaat 1; oudere apps kunnen geen nieuwe back-ups importeren. Bij andere vertalingen ontbreekt de beoordeling van de menselijke moedertaal. Upgrades op echte apparaten, iCloud-synchronisatie tussen verschillende apparaten en aankopen blijven niet geverifieerd. TestFlight gebruikt een sandbox en kan de geschiktheid van oudere productiegebruikers niet verifiëren.
+
+https://github.com/bitlap/iAssets/issues
