@@ -142,7 +142,6 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
   }
 
   void _showTotalAssetsHelpDialog() {
-    final sellText = CurrencyUtil.formatCompact(widget.totalSellAmount);
     _helpDialogFrame(
       title: StockConfig.assetTotalAssets,
       icon: Icons.account_balance_wallet,
@@ -151,22 +150,6 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
         Text(
           StockConfig.assetTotalAssetsHelp,
           style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
-        const SizedBox(height: 8),
-        _helpLine(
-          StockConfig.assetTotalCost,
-          CurrencyUtil.formatCompact(widget.totalMarketValue),
-        ),
-        const SizedBox(height: 6),
-        _helpLine(
-          StockConfig.assetTotalDividends,
-          CurrencyUtil.formatCompact(widget.totalAfterTaxDividends),
-        ),
-        const SizedBox(height: 6),
-        _helpLine(
-          StockConfig.assetTotalSellAmount,
-          sellText,
-          AppColors.textPrimary,
         ),
       ],
     );

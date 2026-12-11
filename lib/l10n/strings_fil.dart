@@ -157,7 +157,7 @@ const Map<String, String> stringsFil = {
   "assetTotalCostHelp": "Kasalukuyang presyo sa bawat bahagi × bahaging hawak",
   "assetTotalRealizedPL": "Naisakatuparang kita/pagkalugi",
   "assetTotalProfitHelp":
-      "Kabuuang kita/pagkalugi = Kasalukuyang halaga sa merkado + Netong nalikom sa pagbebenta − Kabuuang gastos sa pagbili (kasama ang mga bayarin).\nPorsiyento ng balik sa puhunan = Kabuuang kita/pagkalugi / Kabuuang gastos sa pagbili (kasama ang mga bayarin) × 100%.",
+      "Kabuuang kita/pagkalugi = Kasalukuyang halaga sa merkado + Netong nalikom sa pagbebenta − Kabuuang gastos sa pagbili (kasama ang mga bayarin).\nPorsiyento ng balik sa puhunan = Kabuuang kita/pagkalugi / Kabuuang gastos sa pagbili (kasama ang mga bayarin) × 100%.\n\nMga stock at rekord na nasa app pa lamang ang kasama, hindi ang dibidendo. Kasama sa tubo/lugi ng hawak na stock ang bahagyang pagbebenta. Ang tubo/lugi ng saradong posisyon ay mula lamang sa datos na napanatili bago ang upgrade. Ang buong pagsasara ngayon ay nagtatanggal sa stock at mga rekord ng trade/dibidendo nito sa mga kabuuang ito. Kaya ang 0 ay hindi nangangahulugang walang tubo o lugi ang trade; hindi ito panghabambuhay na resulta ng account. Binabago ng pagwawasto ang netong puhunan at batayan ng tubo/lugi.",
   "assetTotalAssetsHelp":
       "Ang mga asset na stock ay ang halaga sa merkado ng mga stock na kasalukuyang hawak. Hindi idinadagdag sa kasalukuyang asset ang netong nalikom sa mga nakaraang pagbebenta. Itala nang hiwalay ang natitirang cash sa pahina ng Mga Asset.",
   "assetOverallAssetsHelp":

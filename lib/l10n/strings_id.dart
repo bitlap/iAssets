@@ -154,7 +154,7 @@ const Map<String, String> stringsId = {
   "assetTotalCostHelp": "Harga per saham saat ini × saham yang dimiliki",
   "assetTotalRealizedPL": "Laba/rugi terealisasi",
   "assetTotalProfitHelp":
-      "Total laba/rugi = Nilai pasar saat ini + Hasil penjualan bersih − Total biaya pembelian (termasuk biaya transaksi).\nTingkat imbal hasil = Total laba/rugi / Total biaya pembelian (termasuk biaya transaksi) × 100%.",
+      "Total laba/rugi = Nilai pasar saat ini + Hasil penjualan bersih − Total biaya pembelian (termasuk biaya transaksi).\nTingkat imbal hasil = Total laba/rugi / Total biaya pembelian (termasuk biaya transaksi) × 100%.\n\nHanya saham dan catatan yang masih disimpan dalam aplikasi yang dihitung, tanpa dividen. Laba/rugi saham yang dimiliki mencakup penjualan sebagian. Laba/rugi posisi ditutup hanya mencakup data yang dipertahankan sebelum pembaruan. Penutupan penuh kini menghapus saham beserta catatan transaksi/dividennya dari total ini. Jadi nilai 0 tidak berarti transaksi impas; ini bukan kinerja akun sepanjang waktu. Koreksi mengubah investasi bersih dan dasar laba/rugi.",
   "assetTotalAssetsHelp":
       "Aset saham adalah nilai pasar saham yang saat ini dimiliki. Hasil penjualan bersih sebelumnya tidak ditambahkan ke aset saat ini. Catat kas yang masih dimiliki secara terpisah di halaman Aset.",
   "assetOverallAssetsHelp":

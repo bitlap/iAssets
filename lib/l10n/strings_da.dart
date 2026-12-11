@@ -153,7 +153,7 @@ const Map<String, String> stringsDa = {
   "assetTotalCostHelp": "Aktuel kurs pr. aktie × aktier",
   "assetTotalRealizedPL": "Realiseret gevinst/tab",
   "assetTotalProfitHelp":
-      "Samlet gevinst/tab = Aktuel markedsværdi + Nettosalgsprovenu − Samlet købsomkostning (inklusive gebyrer).\nAfkast = Samlet gevinst/tab / Samlet købsomkostning (inklusive gebyrer) × 100%.",
+      "Samlet gevinst/tab = Aktuel markedsværdi + Nettosalgsprovenu − Samlet købsomkostning (inklusive gebyrer).\nAfkast = Samlet gevinst/tab / Samlet købsomkostning (inklusive gebyrer) × 100%.\n\nKun aktier og poster, der stadig er gemt i appen, tælles med, uden udbytte. Resultatet for beholdte aktier omfatter delvise salg. Resultatet for lukkede positioner omfatter kun data bevaret fra før opgraderingen. Fuld lukning sletter nu aktien og dens handels-/udbytteposter fra disse summer. Et lukket resultat på 0 betyder derfor ikke, at handlen gik i nul; dette er ikke kontoens afkast for hele perioden. Korrektioner ændrer nettoinvesteringen og resultatgrundlaget.",
   "assetTotalAssetsHelp":
       "Aktieaktiver er markedsværdien af de aktier, du ejer nu. Nettoprovenu fra tidligere salg lægges ikke til de nuværende aktiver. Registrer resterende kontanter separat på siden Aktiver.",
   "assetOverallAssetsHelp":

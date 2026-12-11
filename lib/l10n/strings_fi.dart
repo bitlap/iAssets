@@ -156,7 +156,7 @@ const Map<String, String> stringsFi = {
       "Tämänhetkinen osakekohtainen hinta × hallussa olevat osakkeet",
   "assetTotalRealizedPL": "Realisoitunut voitto/tappio",
   "assetTotalProfitHelp":
-      "Kokonaisvoitto/-tappio = Nykyinen markkina-arvo + Nettomyyntitulot − Ostojen kokonaiskustannus (kulut mukaan lukien).\nTuottoprosentti = Kokonaisvoitto/-tappio / Ostojen kokonaiskustannus (kulut mukaan lukien) × 100%.",
+      "Kokonaisvoitto/-tappio = Nykyinen markkina-arvo + Nettomyyntitulot − Ostojen kokonaiskustannus (kulut mukaan lukien).\nTuottoprosentti = Kokonaisvoitto/-tappio / Ostojen kokonaiskustannus (kulut mukaan lukien) × 100%.\n\nVain sovelluksessa säilytetyt osakkeet ja kirjaukset lasketaan, ilman osinkoja. Omistettujen osakkeiden tulos sisältää osittaiset myynnit. Suljettujen positioiden tulos koskee vain ennen päivitystä säilytettyjä tietoja. Täysi sulkeminen poistaa nyt osakkeen sekä sen kauppa- ja osinkokirjaukset näistä summista. Siksi 0 ei tarkoita kaupan olleen voitoton ja tappioton; tämä ei ole tilin koko historian tuotto. Korjaukset muuttavat nettosijoitusta ja tuloslaskennan perustaa.",
   "assetTotalAssetsHelp":
       "Osakevarat ovat tällä hetkellä omistettujen osakkeiden markkina-arvo. Aiempien myyntien nettotuottoja ei lisätä nykyisiin varoihin. Kirjaa jäljellä oleva käteinen erikseen Varat-sivulle.",
   "assetOverallAssetsHelp":

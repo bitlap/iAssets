@@ -155,7 +155,7 @@ const Map<String, String> stringsPl = {
   "assetTotalCostHelp": "Aktualna cena za akcję × posiadane akcje",
   "assetTotalRealizedPL": "Zrealizowany zysk/strata",
   "assetTotalProfitHelp":
-      "Całkowity zysk/strata = Bieżąca wartość rynkowa + Wpływy netto ze sprzedaży − Łączny koszt zakupu (z opłatami).\nStopa zwrotu = Całkowity zysk/strata / Łączny koszt zakupu (z opłatami) × 100%.",
+      "Całkowity zysk/strata = Bieżąca wartość rynkowa + Wpływy netto ze sprzedaży − Łączny koszt zakupu (z opłatami).\nStopa zwrotu = Całkowity zysk/strata / Łączny koszt zakupu (z opłatami) × 100%.\n\nUwzględniane są tylko akcje i zapisy nadal przechowywane w aplikacji, bez dywidend. Wynik posiadanych akcji obejmuje częściową sprzedaż. Wynik zamkniętych pozycji obejmuje tylko dane zachowane sprzed aktualizacji. Całkowite zamknięcie usuwa teraz akcję oraz zapisy transakcji/dywidend z tych sum. Wynik 0 nie oznacza więc transakcji bez zysku lub straty; nie jest to wynik rachunku za cały okres. Korekty zmieniają inwestycję netto i podstawę wyniku.",
   "assetTotalAssetsHelp":
       "Aktywa w akcjach to wartość rynkowa aktualnie posiadanych akcji. Wpływy netto z wcześniejszych sprzedaży nie są dodawane do bieżących aktywów. Pozostałą gotówkę zapisz osobno na stronie Aktywa.",
   "assetOverallAssetsHelp":

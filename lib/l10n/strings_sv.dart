@@ -153,7 +153,7 @@ const Map<String, String> stringsSv = {
   "assetTotalCostHelp": "Aktuellt pris per aktie × innehav av aktier",
   "assetTotalRealizedPL": "Realiserad vinst/förlust",
   "assetTotalProfitHelp":
-      "Total vinst/förlust = Aktuellt marknadsvärde + Nettoförsäljningslikvid − Total inköpskostnad (inklusive avgifter).\nAvkastning = Total vinst/förlust / Total inköpskostnad (inklusive avgifter) × 100%.",
+      "Total vinst/förlust = Aktuellt marknadsvärde + Nettoförsäljningslikvid − Total inköpskostnad (inklusive avgifter).\nAvkastning = Total vinst/förlust / Total inköpskostnad (inklusive avgifter) × 100%.\n\nEndast aktier och poster som finns kvar i appen räknas, utan utdelningar. Resultatet för innehavda aktier inkluderar delförsäljningar. Resultatet för stängda positioner omfattar bara data bevarade från före uppgraderingen. En fullständig stängning tar nu bort aktien och dess handels-/utdelningsposter från dessa summor. Ett stängt resultat på 0 betyder därför inte att affären gick jämnt upp; detta är inte kontots historiska totalavkastning. Korrigeringar ändrar nettoinvesteringen och resultatbasen.",
   "assetTotalAssetsHelp":
       "Aktietillgångarna är marknadsvärdet av de aktier som innehas nu. Nettolikvid från tidigare försäljningar läggs inte till nuvarande tillgångar. Registrera kvarvarande kontanter separat på sidan Tillgångar.",
   "assetOverallAssetsHelp":

@@ -157,7 +157,7 @@ const Map<String, String> stringsDe = {
   "assetTotalCostHelp": "Aktueller Preis pro Aktie × gehaltene Aktien",
   "assetTotalRealizedPL": "Realisierter Gewinn/Verlust",
   "assetTotalProfitHelp":
-      "Gesamtgewinn/-verlust = Aktueller Marktwert + Nettoverkaufserlös − Gesamte Kaufkosten (einschließlich Gebühren).\nRendite = Gesamtgewinn/-verlust / Gesamte Kaufkosten (einschließlich Gebühren) × 100%.",
+      "Gesamtgewinn/-verlust = Aktueller Marktwert + Nettoverkaufserlös − Gesamte Kaufkosten (einschließlich Gebühren).\nRendite = Gesamtgewinn/-verlust / Gesamte Kaufkosten (einschließlich Gebühren) × 100%.\n\nBerücksichtigt werden nur noch in der App gespeicherte Aktien und Einträge, ohne Dividenden. Das Ergebnis gehaltener Aktien enthält Teilverkäufe. Das Ergebnis geschlossener Positionen umfasst nur vor dem Upgrade aufbewahrte Daten. Ein vollständiger Verkauf löscht jetzt die Aktie und ihre Handels-/Dividendenaufzeichnungen aus diesen Summen. Ein geschlossener Gewinn/Verlust von 0 bedeutet daher nicht, dass der Handel ohne Gewinn oder Verlust war; dies ist keine Gesamtrendite des Kontos. Korrekturen ändern Nettoinvestition und Ergebnisbasis.",
   "assetTotalAssetsHelp":
       "Das Aktienvermögen entspricht dem Marktwert der aktuell gehaltenen Aktien. Nettoerlöse aus früheren Verkäufen werden nicht zum aktuellen Vermögen addiert. Erfassen Sie noch vorhandenes Bargeld separat auf der Seite Vermögen.",
   "assetOverallAssetsHelp":

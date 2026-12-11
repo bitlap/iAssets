@@ -212,74 +212,82 @@ void main() {
     );
   });
 
+  for (final language in L10n.languages.keys) {
+    testWidgets(
+      'asset help fits a narrow screen with large text in $language',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        L10n.applyLanguage(language);
+        tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+        Widget page(Widget child) => MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: Scaffold(body: SingleChildScrollView(child: child)),
+        );
+        await tester.pumpWidget(
+          page(
+            StockHeaderCard(
+              selectedCurrency: 'USD',
+              totalAssets: 90,
+              totalMarketValue: 90,
+              totalCost: 40,
+              totalProfit: 50,
+              totalRealizedPL: 0,
+              totalProfitPercent: 50,
+              todayProfit: 0,
+              todayProfitPercent: 0,
+              totalAfterTaxDividends: 0,
+              totalSellAmount: 60,
+              onCurrencyChanged: (_) {},
+            ),
+          ),
+        );
+        await tester.tap(find.byIcon(Icons.help_outline).first);
+        await tester.pumpAndSettle();
+        expect(find.text(StockConfig.assetTotalAssetsHelp), findsOneWidget);
+        expect(find.text(StockConfig.assetTotalSellAmount), findsNothing);
+        expect(find.text(StockConfig.assetTotalDividends), findsNothing);
+        expect(find.text(StockConfig.assetTotalCost), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        Navigator.of(
+          tester.element(find.text(StockConfig.assetTotalAssetsHelp)),
+        ).pop();
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(Icons.help_outline).at(1));
+        await tester.pumpAndSettle();
+        expect(find.text(StockConfig.assetTotalProfitHelp), findsOneWidget);
+        expect(find.text(StockConfig.assetFloatProfitLabel), findsOneWidget);
+        expect(find.text(StockConfig.assetTotalRealizedPL), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        Navigator.of(
+          tester.element(find.text(StockConfig.assetTotalProfitHelp)),
+        ).pop();
+        await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          page(
+            AssetHeader(
+              totalAssets: 150,
+              stockTotalValue: 90,
+              currency: 'USD',
+              onCurrencyTap: (_) {},
+              totalsByType: const {},
+            ),
+          ),
+        );
+        await tester.tap(find.byIcon(Icons.help_outline).first);
+        await tester.pumpAndSettle();
+        expect(find.text(StockConfig.assetOverallAssetsHelp), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   for (final language in [L10n.langZh, L10n.langEn, L10n.langZhHant]) {
-    testWidgets('asset formulas fit a narrow screen in $language', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(320, 900);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      L10n.applyLanguage(language);
-
-      Widget page(Widget child) => MaterialApp(
-        theme: AppTheme.data(Brightness.light),
-        home: Scaffold(body: SingleChildScrollView(child: child)),
-      );
-      await tester.pumpWidget(
-        page(
-          StockHeaderCard(
-            selectedCurrency: 'USD',
-            totalAssets: 90,
-            totalMarketValue: 90,
-            totalCost: 40,
-            totalProfit: 50,
-            totalRealizedPL: 0,
-            totalProfitPercent: 50,
-            todayProfit: 0,
-            todayProfitPercent: 0,
-            totalAfterTaxDividends: 0,
-            totalSellAmount: 60,
-            onCurrencyChanged: (_) {},
-          ),
-        ),
-      );
-      await tester.tap(find.byIcon(Icons.help_outline).first);
-      await tester.pumpAndSettle();
-      expect(find.text(StockConfig.assetTotalAssetsHelp), findsOneWidget);
-      expect(find.text(StockConfig.assetTotalSellAmount), findsOneWidget);
-      expect(tester.takeException(), isNull);
-
-      Navigator.of(
-        tester.element(find.text(StockConfig.assetTotalAssetsHelp)),
-      ).pop();
-      await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.help_outline).at(1));
-      await tester.pumpAndSettle();
-      expect(find.text(StockConfig.assetTotalProfitHelp), findsOneWidget);
-      expect(find.text(StockConfig.assetFloatProfitLabel), findsOneWidget);
-      expect(find.text(StockConfig.assetTotalRealizedPL), findsOneWidget);
-      Navigator.of(
-        tester.element(find.text(StockConfig.assetTotalProfitHelp)),
-      ).pop();
-      await tester.pumpAndSettle();
-      await tester.pumpWidget(
-        page(
-          AssetHeader(
-            totalAssets: 150,
-            stockTotalValue: 90,
-            currency: 'USD',
-            onCurrencyTap: (_) {},
-            totalsByType: const {},
-          ),
-        ),
-      );
-      await tester.tap(find.byIcon(Icons.help_outline).first);
-      await tester.pumpAndSettle();
-      expect(find.text(StockConfig.assetOverallAssetsHelp), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-
     testWidgets(
       'daily performance does not shift the asset total in $language',
       (tester) async {

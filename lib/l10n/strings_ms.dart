@@ -154,7 +154,7 @@ const Map<String, String> stringsMs = {
   "assetTotalCostHelp": "Harga semasa sesaham × saham dipegang",
   "assetTotalRealizedPL": "Untung/rugi direalisasi",
   "assetTotalProfitHelp":
-      "Jumlah untung/rugi = Nilai pasaran semasa + Hasil jualan bersih − Jumlah kos pembelian (termasuk fi).\nKadar pulangan = Jumlah untung/rugi / Jumlah kos pembelian (termasuk fi) × 100%.",
+      "Jumlah untung/rugi = Nilai pasaran semasa + Hasil jualan bersih − Jumlah kos pembelian (termasuk fi).\nKadar pulangan = Jumlah untung/rugi / Jumlah kos pembelian (termasuk fi) × 100%.\n\nHanya saham dan rekod yang masih disimpan dalam aplikasi dikira, tidak termasuk dividen. Untung/rugi saham yang dipegang termasuk jualan separa. Untung/rugi posisi ditutup hanya merangkumi data yang dikekalkan sebelum naik taraf. Penutupan penuh kini memadam saham serta rekod dagangan/dividennya daripada jumlah ini. Jadi nilai 0 tidak bermakna dagangan pulang modal; ini bukan prestasi akaun sepanjang masa. Pembetulan mengubah pelaburan bersih dan asas untung/rugi.",
   "assetTotalAssetsHelp":
       "Aset saham ialah nilai pasaran saham yang dipegang pada masa ini. Hasil jualan bersih terdahulu tidak ditambah pada aset semasa. Catat tunai yang masih dipegang secara berasingan di halaman Aset.",
   "assetOverallAssetsHelp":

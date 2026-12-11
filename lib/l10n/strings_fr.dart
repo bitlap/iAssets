@@ -158,7 +158,7 @@ const Map<String, String> stringsFr = {
   "assetTotalCostHelp": "Prix actuel par action × actions détenues",
   "assetTotalRealizedPL": "Gains/pertes réalisés",
   "assetTotalProfitHelp":
-      "Gain/perte total = Valeur de marché actuelle + Produit net des ventes − Coût total des achats (frais inclus).\nRendement = Gain/perte total / Coût total des achats (frais inclus) × 100%.",
+      "Gain/perte total = Valeur de marché actuelle + Produit net des ventes − Coût total des achats (frais inclus).\nRendement = Gain/perte total / Coût total des achats (frais inclus) × 100%.\n\nSeuls les titres et historiques conservés dans l’app sont comptés, hors dividendes. Le résultat des titres détenus inclut les ventes partielles. Le résultat des positions clôturées ne couvre que les données conservées avant la mise à jour. Une clôture totale supprime désormais le titre et ses historiques de transactions et de dividendes de ces totaux. Un résultat clôturé nul ne signifie donc pas une opération sans gain ni perte ; ce n’est pas la performance historique du compte. Les corrections modifient l’investissement net et la base du résultat.",
   "assetTotalAssetsHelp":
       "Les actifs en actions correspondent à la valeur de marché des titres actuellement détenus. Le produit net des ventes passées n’est pas ajouté aux actifs actuels. Enregistrez séparément les liquidités encore détenues sur la page Actifs.",
   "assetOverallAssetsHelp":
