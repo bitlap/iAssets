@@ -152,7 +152,7 @@ const Map<String, String> stringsCs = {
   "assetTotalCostHelp": "Aktuální cena za akcii × držené akcie",
   "assetTotalRealizedPL": "Realizovaný zisk/ztráta",
   "assetTotalProfitHelp":
-      "Zisk a ztráta držených pozic = tržní hodnota držených pozic − náklady na držbu. Náklady na držbu jsou nákupní náklady včetně poplatků po odečtení čistých výnosů z prodeje a zohlednění oprav pozic. Zahrnuje pouze stále držené akcie včetně zisků a ztrát z jejich částečných prodejů. Plně uzavřené pozice a dividendy jsou vyloučeny.",
+      "Zisk a ztráta držených pozic = tržní hodnota držených pozic − náklady na držbu. Náklady na držbu jsou nákupní náklady včetně poplatků po odečtení čistých výnosů z prodeje a zohlednění oprav pozic. Zahrnuje pouze stále držené akcie včetně zisků a ztrát z jejich částečných prodejů.",
   "assetTotalAssetsHelp":
       "Akciová aktiva odpovídají tržní hodnotě aktuálně držených akcií. Čisté příjmy z minulých prodejů se k současným aktivům nepřičítají. Zbývající hotovost evidujte samostatně na stránce Aktiva.",
   "assetOverallAssetsHelp":

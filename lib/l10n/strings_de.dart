@@ -157,7 +157,7 @@ const Map<String, String> stringsDe = {
   "assetTotalCostHelp": "Aktueller Preis pro Aktie × gehaltene Aktien",
   "assetTotalRealizedPL": "Realisierter Gewinn/Verlust",
   "assetTotalProfitHelp":
-      "Gewinn/Verlust der gehaltenen Positionen = Marktwert der gehaltenen Positionen − Kosten der gehaltenen Positionen. Die Kosten entsprechen den Kaufkosten einschließlich Gebühren abzüglich der Nettoverkaufserlöse unter Berücksichtigung von Positionskorrekturen. Berücksichtigt nur weiterhin gehaltene Aktien, einschließlich ihrer Gewinne und Verluste aus Teilverkäufen. Vollständig geschlossene Positionen und Dividenden sind ausgeschlossen.",
+      "Gewinn/Verlust der gehaltenen Positionen = Marktwert der gehaltenen Positionen − Kosten der gehaltenen Positionen. Die Kosten entsprechen den Kaufkosten einschließlich Gebühren abzüglich der Nettoverkaufserlöse unter Berücksichtigung von Positionskorrekturen. Berücksichtigt nur weiterhin gehaltene Aktien, einschließlich ihrer Gewinne und Verluste aus Teilverkäufen.",
   "assetTotalAssetsHelp":
       "Das Aktienvermögen entspricht dem Marktwert der aktuell gehaltenen Aktien. Nettoerlöse aus früheren Verkäufen werden nicht zum aktuellen Vermögen addiert. Erfassen Sie noch vorhandenes Bargeld separat auf der Seite Vermögen.",
   "assetOverallAssetsHelp":

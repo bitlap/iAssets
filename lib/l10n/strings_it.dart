@@ -156,7 +156,7 @@ const Map<String, String> stringsIt = {
   "assetTotalCostHelp": "Prezzo attuale per azione × azioni possedute",
   "assetTotalRealizedPL": "Guadagni/perdite realizzati",
   "assetTotalProfitHelp":
-      "Profitti/perdite delle posizioni = valore di mercato delle posizioni − costo delle posizioni. Il costo comprende gli acquisti e le commissioni, al netto dei ricavi di vendita e delle rettifiche delle posizioni. Include solo le azioni ancora detenute, con utili e perdite derivanti dalle loro vendite parziali. Esclude posizioni interamente chiuse e dividendi.",
+      "Profitti/perdite delle posizioni = valore di mercato delle posizioni − costo delle posizioni. Il costo comprende gli acquisti e le commissioni, al netto dei ricavi di vendita e delle rettifiche delle posizioni. Include solo le azioni ancora detenute, con utili e perdite derivanti dalle loro vendite parziali.",
   "assetTotalAssetsHelp":
       "Il patrimonio azionario corrisponde al valore di mercato delle azioni attualmente detenute. I ricavi netti delle vendite passate non vengono aggiunti al patrimonio attuale. Registra separatamente la liquidità ancora detenuta nella pagina Patrimonio.",
   "assetOverallAssetsHelp":

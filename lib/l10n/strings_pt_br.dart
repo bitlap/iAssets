@@ -157,7 +157,7 @@ const Map<String, String> stringsPtBr = {
   "assetTotalCostHelp": "Preço atual por ação × ações detidas",
   "assetTotalRealizedPL": "Lucro/prejuízo realizado",
   "assetTotalProfitHelp":
-      "Lucro/prejuízo das posições = valor de mercado das posições − custo das posições. O custo inclui compras e taxas, desconta os valores líquidos das vendas e reflete as correções das posições. Inclui apenas ações ainda mantidas, com os ganhos e perdas de suas vendas parciais. Exclui posições totalmente encerradas e dividendos.",
+      "Lucro/prejuízo das posições = valor de mercado das posições − custo das posições. O custo inclui compras e taxas, desconta os valores líquidos das vendas e reflete as correções das posições. Inclui apenas ações ainda mantidas, com os ganhos e perdas de suas vendas parciais.",
   "assetTotalAssetsHelp":
       "Os ativos em ações equivalem ao valor de mercado das ações mantidas atualmente. A receita líquida de vendas anteriores não é somada aos ativos atuais. Registre separadamente o dinheiro que ainda possui na página Ativos.",
   "assetOverallAssetsHelp":

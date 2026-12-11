@@ -154,7 +154,7 @@ const Map<String, String> stringsId = {
   "assetTotalCostHelp": "Harga per saham saat ini × saham yang dimiliki",
   "assetTotalRealizedPL": "Laba/rugi terealisasi",
   "assetTotalProfitHelp":
-      "Laba/Rugi Kepemilikan = nilai pasar kepemilikan − biaya kepemilikan. Biaya kepemilikan adalah biaya pembelian termasuk biaya transaksi, dikurangi hasil penjualan bersih, setelah koreksi posisi. Hanya mencakup saham yang masih dimiliki, termasuk laba dan rugi dari penjualan sebagian. Posisi yang ditutup seluruhnya dan dividen tidak termasuk.",
+      "Laba/Rugi Kepemilikan = nilai pasar kepemilikan − biaya kepemilikan. Biaya kepemilikan adalah biaya pembelian termasuk biaya transaksi, dikurangi hasil penjualan bersih, setelah koreksi posisi. Hanya mencakup saham yang masih dimiliki, termasuk laba dan rugi dari penjualan sebagian.",
   "assetTotalAssetsHelp":
       "Aset saham adalah nilai pasar saham yang saat ini dimiliki. Hasil penjualan bersih sebelumnya tidak ditambahkan ke aset saat ini. Catat kas yang masih dimiliki secara terpisah di halaman Aset.",
   "assetOverallAssetsHelp":

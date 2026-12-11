@@ -154,7 +154,7 @@ const Map<String, String> stringsMs = {
   "assetTotalCostHelp": "Harga semasa sesaham × saham dipegang",
   "assetTotalRealizedPL": "Untung/rugi direalisasi",
   "assetTotalProfitHelp":
-      "Untung/Rugi Pegangan = nilai pasaran pegangan − kos pegangan. Kos pegangan ialah kos belian termasuk yuran, ditolak hasil jualan bersih, selepas pembetulan posisi. Hanya merangkumi saham yang masih dipegang, termasuk untung dan rugi daripada jualan sebahagian. Posisi ditutup sepenuhnya dan dividen tidak termasuk.",
+      "Untung/Rugi Pegangan = nilai pasaran pegangan − kos pegangan. Kos pegangan ialah kos belian termasuk yuran, ditolak hasil jualan bersih, selepas pembetulan posisi. Hanya merangkumi saham yang masih dipegang, termasuk untung dan rugi daripada jualan sebahagian.",
   "assetTotalAssetsHelp":
       "Aset saham ialah nilai pasaran saham yang dipegang pada masa ini. Hasil jualan bersih terdahulu tidak ditambah pada aset semasa. Catat tunai yang masih dipegang secara berasingan di halaman Aset.",
   "assetOverallAssetsHelp":

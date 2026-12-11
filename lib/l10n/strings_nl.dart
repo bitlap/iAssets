@@ -156,7 +156,7 @@ const Map<String, String> stringsNl = {
   "assetTotalCostHelp": "Huidige prijs per aandeel × gehouden aandelen",
   "assetTotalRealizedPL": "Gerealiseerde winst/verlies",
   "assetTotalProfitHelp":
-      "Winst/verlies op posities = marktwaarde van posities − kosten van posities. De kosten omvatten aankopen en transactiekosten, verminderd met de nettoverkoopopbrengsten en aangepast voor positiecorrecties. Omvat alleen aandelen die nog worden aangehouden, inclusief winst en verlies uit gedeeltelijke verkopen. Volledig gesloten posities en dividenden zijn uitgesloten.",
+      "Winst/verlies op posities = marktwaarde van posities − kosten van posities. De kosten omvatten aankopen en transactiekosten, verminderd met de nettoverkoopopbrengsten en aangepast voor positiecorrecties. Omvat alleen aandelen die nog worden aangehouden, inclusief winst en verlies uit gedeeltelijke verkopen.",
   "assetTotalAssetsHelp":
       "Het aandelenvermogen is de marktwaarde van de momenteel gehouden aandelen. Netto-opbrengsten uit eerdere verkopen worden niet bij het huidige vermogen opgeteld. Registreer nog aangehouden contanten apart op de pagina Vermogen.",
   "assetOverallAssetsHelp":

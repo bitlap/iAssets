@@ -157,7 +157,7 @@ const Map<String, String> stringsFil = {
   "assetTotalCostHelp": "Kasalukuyang presyo sa bawat bahagi × bahaging hawak",
   "assetTotalRealizedPL": "Naisakatuparang kita/pagkalugi",
   "assetTotalProfitHelp":
-      "Kita/Lugi ng mga hawak = halaga sa merkado ng mga hawak − gastos ng mga hawak. Kasama sa gastos ang bayarin sa pagbili, ibinawas ang netong nalikom sa pagbenta, at inilapat ang mga pagwawasto ng posisyon. Mga stock na hawak pa lamang ang kasama, pati kita at lugi mula sa bahagyang pagbenta ng mga ito. Hindi kasama ang ganap na saradong posisyon at mga dibidendo.",
+      "Kita/Lugi ng mga hawak = halaga sa merkado ng mga hawak − gastos ng mga hawak. Kasama sa gastos ang bayarin sa pagbili, ibinawas ang netong nalikom sa pagbenta, at inilapat ang mga pagwawasto ng posisyon. Mga stock na hawak pa lamang ang kasama, pati kita at lugi mula sa bahagyang pagbenta ng mga ito.",
   "assetTotalAssetsHelp":
       "Ang mga asset na stock ay ang halaga sa merkado ng mga stock na kasalukuyang hawak. Hindi idinadagdag sa kasalukuyang asset ang netong nalikom sa mga nakaraang pagbebenta. Itala nang hiwalay ang natitirang cash sa pahina ng Mga Asset.",
   "assetOverallAssetsHelp":

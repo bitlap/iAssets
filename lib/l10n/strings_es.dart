@@ -157,7 +157,7 @@ const Map<String, String> stringsEs = {
   "assetTotalCostHelp": "Precio actual por acción × acciones poseídas",
   "assetTotalRealizedPL": "Ganancias/pérdidas realizadas",
   "assetTotalProfitHelp":
-      "Ganancias/pérdidas de las posiciones = valor de mercado de las posiciones − coste de las posiciones. El coste incluye las comisiones de compra, descuenta los ingresos netos por ventas y refleja las correcciones de posiciones. Solo incluye acciones que aún se mantienen, con las ganancias y pérdidas de sus ventas parciales. Excluye posiciones totalmente cerradas y dividendos.",
+      "Ganancias/pérdidas de las posiciones = valor de mercado de las posiciones − coste de las posiciones. El coste incluye las comisiones de compra, descuenta los ingresos netos por ventas y refleja las correcciones de posiciones. Solo incluye acciones que aún se mantienen, con las ganancias y pérdidas de sus ventas parciales.",
   "assetTotalAssetsHelp":
       "Los activos en acciones equivalen al valor de mercado de las acciones que mantienes actualmente. Los ingresos netos de ventas pasadas no se suman a los activos actuales. Registra por separado el efectivo que conserves en la página Activos.",
   "assetOverallAssetsHelp":

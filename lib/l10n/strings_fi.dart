@@ -156,7 +156,7 @@ const Map<String, String> stringsFi = {
       "Tämänhetkinen osakekohtainen hinta × hallussa olevat osakkeet",
   "assetTotalRealizedPL": "Realisoitunut voitto/tappio",
   "assetTotalProfitHelp":
-      "Omistusten voitto/tappio = omistusten markkina-arvo − omistusten hankintameno. Hankintameno sisältää ostokulut ja palkkiot, joista on vähennetty myyntien nettotuotot ja joihin on sovellettu positiokorjaukset. Sisältää vain edelleen omistetut osakkeet sekä niiden osittaisten myyntien voitot ja tappiot. Kokonaan suljetut positiot ja osingot eivät sisälly.",
+      "Omistusten voitto/tappio = omistusten markkina-arvo − omistusten hankintameno. Hankintameno sisältää ostokulut ja palkkiot, joista on vähennetty myyntien nettotuotot ja joihin on sovellettu positiokorjaukset. Sisältää vain edelleen omistetut osakkeet sekä niiden osittaisten myyntien voitot ja tappiot.",
   "assetTotalAssetsHelp":
       "Osakevarat ovat tällä hetkellä omistettujen osakkeiden markkina-arvo. Aiempien myyntien nettotuottoja ei lisätä nykyisiin varoihin. Kirjaa jäljellä oleva käteinen erikseen Varat-sivulle.",
   "assetOverallAssetsHelp":
