@@ -4,8 +4,8 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-/// 悬浮胶囊栏包含三个页面标签，并提供独立的圆形添加按钮。
-class FloatingBottomBar extends StatelessWidget {
+/// 悬浮胶囊栏包含页面标签，并提供独立的圆形添加按钮。
+class FloatingBottomBar extends StatefulWidget {
   final int selectedIndex;
   final List<String> labels;
   final ValueChanged<int> onSelected;
@@ -35,13 +35,22 @@ class FloatingBottomBar extends StatelessWidget {
       addButtonDiameter(context) + bottomSpacing(context) + 16;
 
   @override
+  State<FloatingBottomBar> createState() => _FloatingBottomBarState();
+}
+
+class _FloatingBottomBarState extends State<FloatingBottomBar> {
+  int? _pressedIndex;
+  List<String> get labels => widget.labels;
+  int get selectedIndex => widget.selectedIndex;
+
+  @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final highContrast = MediaQuery.highContrastOf(context);
     final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF007AFF);
     final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19191B);
     // 标签字号放大时，添加按钮同步增高，避免与导航胶囊比例失衡。
-    final addDiameter = addButtonDiameter(context);
+    final addDiameter = FloatingBottomBar.addButtonDiameter(context);
     final duration = Duration(
       milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 240,
     );
@@ -90,7 +99,12 @@ class FloatingBottomBar extends StatelessWidget {
     );
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(20, 0, 20, bottomSpacing(context)),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        0,
+        20,
+        FloatingBottomBar.bottomSpacing(context),
+      ),
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(
@@ -106,25 +120,57 @@ class FloatingBottomBar extends StatelessWidget {
                       children: [
                         Positioned.fill(
                           child: AnimatedAlign(
-                            duration: duration,
+                            duration: _pressedIndex == null
+                                ? duration
+                                : AppButtonStyle.duration(context, 90),
                             curve: Curves.easeOutCubic,
                             alignment: AlignmentDirectional(
-                              -1 + selectedIndex * 2 / (labels.length - 2),
+                              -1 +
+                                  (_pressedIndex ?? selectedIndex) *
+                                      2 /
+                                      (labels.length - 2),
                               0,
                             ),
                             child: FractionallySizedBox(
                               widthFactor: 1 / (labels.length - 1),
                               heightFactor: 1,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color:
-                                      (dark
-                                              ? const Color(0xFF3B3B40)
-                                              : const Color(0xFFEDEDEE))
-                                          .withValues(
-                                            alpha: highContrast ? 1 : .82,
-                                          ),
-                                  borderRadius: BorderRadius.circular(100),
+                              child: AnimatedScale(
+                                key: const ValueKey(
+                                  'bottom-tab-background-scale',
+                                ),
+                                scale:
+                                    _pressedIndex != null &&
+                                        !MediaQuery.disableAnimationsOf(context)
+                                    ? 1.08
+                                    : 1,
+                                duration: AppButtonStyle.duration(
+                                  context,
+                                  _pressedIndex != null ? 90 : 180,
+                                ),
+                                curve: Curves.easeOutCubic,
+                                child: DecoratedBox(
+                                  key: const ValueKey('bottom-tab-background'),
+                                  decoration: BoxDecoration(
+                                    color:
+                                        (dark
+                                                ? const Color(0xFF3B3B40)
+                                                : const Color(0xFFEDEDEE))
+                                            .withValues(
+                                              alpha: highContrast ? 1 : .82,
+                                            ),
+                                    borderRadius: BorderRadius.circular(100),
+                                    boxShadow: _pressedIndex == null
+                                        ? null
+                                        : [
+                                            BoxShadow(
+                                              color: Colors.black.withValues(
+                                                alpha: dark ? .18 : .08,
+                                              ),
+                                              blurRadius: 8,
+                                              offset: const Offset(0, 2),
+                                            ),
+                                          ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -132,14 +178,19 @@ class FloatingBottomBar extends StatelessWidget {
                         ),
                         Row(
                           children: List.generate(labels.length - 1, (index) {
-                            final selected = index == selectedIndex;
+                            final selected =
+                                index == (_pressedIndex ?? selectedIndex);
                             final color = selected ? accent : foreground;
                             return Expanded(
                               child: Semantics(
                                 button: true,
-                                selected: selected,
+                                selected: index == selectedIndex,
                                 child: _NavigationTab(
-                                  onTap: () => onSelected(index),
+                                  onTap: () => widget.onSelected(index),
+                                  onPressedChanged: (pressed) => setState(
+                                    () =>
+                                        _pressedIndex = pressed ? index : null,
+                                  ),
                                   child: ConstrainedBox(
                                     constraints: const BoxConstraints(
                                       minHeight: 48,
@@ -188,18 +239,23 @@ class FloatingBottomBar extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              glass(
-                SizedBox.square(
-                  dimension: addDiameter,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: IconButton(
-                      tooltip: labels.last,
-                      onPressed: onAdd,
-                      icon: Icon(
-                        Icons.add_rounded,
-                        size: addDiameter / 2,
-                        color: foreground,
+              Tooltip(
+                message: labels.last,
+                child: Semantics(
+                  button: true,
+                  label: labels.last,
+                  child: _NavigationTab(
+                    onTap: widget.onAdd,
+                    child: glass(
+                      SizedBox.square(
+                        dimension: addDiameter,
+                        child: Center(
+                          child: Icon(
+                            Icons.add_rounded,
+                            size: addDiameter / 2,
+                            color: foreground,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -213,12 +269,17 @@ class FloatingBottomBar extends StatelessWidget {
   }
 }
 
-/// 仅缩放标签内容，保持点击区域及选中背景的位置和尺寸稳定。
+/// 点击区域保持稳定；视觉内容与背景同步缩放，添加按钮包含完整玻璃背景和阴影。
 class _NavigationTab extends StatefulWidget {
   final VoidCallback onTap;
   final Widget child;
 
-  const _NavigationTab({required this.onTap, required this.child});
+  final ValueChanged<bool>? onPressedChanged;
+  const _NavigationTab({
+    required this.onTap,
+    required this.child,
+    this.onPressedChanged,
+  });
 
   @override
   State<_NavigationTab> createState() => _NavigationTabState();
@@ -228,7 +289,10 @@ class _NavigationTabState extends State<_NavigationTab> {
   bool _pressed = false;
 
   void _setPressed(bool pressed) {
-    if (_pressed != pressed) setState(() => _pressed = pressed);
+    if (_pressed != pressed) {
+      setState(() => _pressed = pressed);
+      widget.onPressedChanged?.call(pressed);
+    }
   }
 
   @override
