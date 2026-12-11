@@ -439,6 +439,70 @@ void main() {
     expect(capsule.height, closeTo(add.height, .1));
     expect(tester.takeException(), isNull);
   });
+  testWidgets('月度到账点按在柱形附近显示金额，不使用底部提示', (tester) async {
+    L10n.applyLanguage('zh');
+    final now = DateTime.now();
+    for (final brightness in [Brightness.light, Brightness.dark]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: AnalysisPage(
+              stocks: [stock(symbol: 'AAPL')],
+              operations: const {},
+              dividends: {
+                'AAPL': [
+                  DividendRecord(
+                    date: DateTime(now.year, 1, 2),
+                    amount: 1,
+                    shares: 10,
+                    receivedAmount: 12.34,
+                    currency: 'USD',
+                  ),
+                ],
+              },
+              currency: 'USD',
+              active: false,
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(FilterPill, L10n.t('analysisAnnual')),
+      );
+      await tester.pumpAndSettle();
+      final bar = find.byKey(const ValueKey('monthly-bar-0'));
+      await tester.tap(bar);
+      await tester.pumpAndSettle();
+      final tip = find.textContaining('\n\$12.34', findRichText: true);
+      expect(tip, findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(tester.getRect(tip).bottom, lessThan(tester.getRect(bar).top));
+      await tester.tap(find.byKey(const ValueKey('monthly-bar-11')));
+      await tester.pumpAndSettle();
+      expect(tip, findsNothing);
+      expect(
+        find.textContaining('\n\$0.00', findRichText: true),
+        findsOneWidget,
+      );
+      PrivacyService.instance.hideAmounts.value = true;
+      await tester.pumpAndSettle();
+      expect(find.textContaining('\n\$0.00', findRichText: true), findsNothing);
+      await tester.tap(bar);
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('\n\$12.34', findRichText: true),
+        findsNothing,
+      );
+      PrivacyService.instance.hideAmounts.value = false;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('隐藏金额同时隐藏年度图形与无障碍金额', (tester) async {
     L10n.applyLanguage('zh');
     final now = DateTime.now(), security = stock(symbol: 'AAPL');

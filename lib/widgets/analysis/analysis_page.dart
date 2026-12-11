@@ -72,6 +72,7 @@ class AnalysisPageState extends State<AnalysisPage>
   late DateTime _month = DateTime(_selected.year, _selected.month);
   int _year = DateTime.now().year;
   int? _upcomingDays = 30;
+  final _monthTooltips = List.generate(12, (_) => GlobalKey<TooltipState>());
   String _requestedStocks = '';
   DateTime? _lastDataRequest;
   String get _signature => widget.stocks
@@ -923,7 +924,7 @@ class AnalysisPageState extends State<AnalysisPage>
               trailing: Text(widget.currency, style: TextStyles.caption),
             ),
             _gap(AppLayout.listItemGap),
-            // 每个柱可点击查看金额；隐藏金额时同时隐藏柱形高度。
+            // 点按整列，在柱顶附近显示月份和金额；隐藏金额时不显示浮层或高度。
             ValueListenableBuilder<bool>(
               valueListenable: _hiddenAmounts,
               builder: (context, hidden, _) => Row(
@@ -936,31 +937,61 @@ class AnalysisPageState extends State<AnalysisPage>
                         label:
                             '${DateFormat.MMMM(L10n.intlLocale).format(DateTime(_year, i + 1))}: ${hidden ? '••••' : _total(monthly[i])}',
                         child: InkWell(
-                          onTap: () {
-                            if (!hidden) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    '${DateFormat.yMMMM(L10n.intlLocale).format(DateTime(_year, i + 1))} · ${_total(monthly[i])}',
-                                  ),
-                                ),
-                              );
-                            }
-                          },
+                          key: ValueKey('monthly-bar-$i'),
+                          onTap: hidden
+                              ? null
+                              : () {
+                                  Tooltip.dismissAllToolTips();
+                                  _monthTooltips[i].currentState
+                                      ?.ensureTooltipVisible();
+                                },
                           child: Column(
                             children: [
                               SizedBox(
                                 height: 100,
                                 child: Align(
                                   alignment: Alignment.bottomCenter,
-                                  child: Container(
-                                    width: 12,
-                                    height: hidden
-                                        ? 0
-                                        : monthly[i].$1 / maxValue * 100,
+                                  child: Tooltip(
+                                    key: _monthTooltips[i],
+                                    message: hidden
+                                        ? ''
+                                        : '${DateFormat.yMMMM(L10n.intlLocale).format(DateTime(_year, i + 1))}\n${_total(monthly[i])}',
+                                    triggerMode: TooltipTriggerMode.manual,
+                                    preferBelow: false,
+                                    verticalOffset:
+                                        monthly[i].$1 / maxValue * 50 + 8,
+                                    excludeFromSemantics: true,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 8,
+                                    ),
                                     decoration: BoxDecoration(
-                                      color: AppColors.accent,
-                                      borderRadius: BorderRadius.circular(3),
+                                      color: AppColors.surfaceOverlay,
+                                      borderRadius: BorderRadius.circular(10),
+                                      border: Border.fromBorderSide(
+                                        AppBorders.side(
+                                          color: AppColors.overlayBorder,
+                                        ),
+                                      ),
+                                      boxShadow: const [
+                                        BoxShadow(
+                                          color: Color(0x14000000),
+                                          blurRadius: 12,
+                                          offset: Offset(0, 3),
+                                        ),
+                                      ],
+                                    ),
+                                    textStyle: TextStyles.valueSmall,
+                                    textAlign: TextAlign.center,
+                                    child: Container(
+                                      width: 12,
+                                      height: hidden
+                                          ? 0
+                                          : monthly[i].$1 / maxValue * 100,
+                                      decoration: BoxDecoration(
+                                        color: AppColors.accent,
+                                        borderRadius: BorderRadius.circular(3),
+                                      ),
                                     ),
                                   ),
                                 ),
