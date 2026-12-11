@@ -34,13 +34,13 @@ class ReleaseNotesTests(unittest.TestCase):
 
     def test_current_release_uses_three_languages(self):
         with contextlib.redirect_stdout(io.StringIO()):
-            checker.validate('2.3.0')
+            checker.validate('3.0.0')
 
     def test_new_release_rejects_full_legacy_language_set(self):
-        notes = self.root / 'changelog/2.3.0.md'
-        notes.write_text(self.notes.read_text().replace('# 2.2.0\n', '# 2.3.0\n', 1))
+        notes = self.root / 'changelog/3.0.0.md'
+        notes.write_text(self.notes.read_text().replace('# 2.2.0\n', '# 3.0.0\n', 1))
         with self.assertRaisesRegex(ValueError, 'Language headings'):
-            checker.validate('2.3.0')
+            checker.validate('3.0.0')
 
     def test_legacy_release_covers_the_complete_registry(self):
         with contextlib.redirect_stdout(io.StringIO()):

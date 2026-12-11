@@ -26,15 +26,15 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
 
     def test_release_time_translation_is_required_and_used(self):
         with self.assertRaisesRegex(ValueError, 'Missing localized'):
-            renderer.render('2.3.0', '99', 'ja')
+            renderer.render('3.0.0', '99', 'ja')
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / 'ja.md'
-            path.write_text('# 2.3.0\n\n## 日本語\n' + '- 翻訳済みの更新項目\n' * 12)
-            result = renderer.render('2.3.0', '99', 'ja', Path(temp))
+            path.write_text('# 3.0.0\n\n## 日本語\n' + '- 翻訳済みの更新項目\n' * 12)
+            result = renderer.render('3.0.0', '99', 'ja', Path(temp))
             self.assertEqual(result.count('- 翻訳済みの更新項目'), 12)
-            path.write_text(path.read_text().replace('# 2.3.0', '# 2.2.0', 1))
+            path.write_text(path.read_text().replace('# 3.0.0', '# 2.2.0', 1))
             with self.assertRaisesRegex(ValueError, 'Translation version'):
-                renderer.render('2.3.0', '99', 'ja', Path(temp))
+                renderer.render('3.0.0', '99', 'ja', Path(temp))
 
     def test_historical_build_requires_original_source(self):
         for build in ('32', '45', '47'):
