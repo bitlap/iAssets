@@ -159,6 +159,83 @@ void main() {
       });
     }
   }
+  for (final brightness in Brightness.values) {
+    testWidgets('等高统计卡片换行后上下边框留白对称：$brightness', (tester) async {
+      tester.view.physicalSize = const Size(400, 900);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.35;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      AppColors.applyBrightness(brightness);
+      L10n.applyLanguage('de');
+      final now = DateTime.now();
+      final service = FixtureDividendService(
+        DividendAnnouncement(
+          symbol: 'AAPL',
+          source: 'Nasdaq',
+          sourceUrl: 'https://www.nasdaq.com',
+          fetchedAt: now,
+          paymentDate: now,
+          amount: .5,
+          currency: 'USD',
+        ),
+      );
+      addTearDown(service.dispose);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          locale: const Locale('de'),
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          supportedLocales: const [Locale('de')],
+          home: Scaffold(
+            body: AnalysisPage(
+              stocks: [stock(symbol: 'AAPL')],
+              operations: const {},
+              dividends: const {},
+              currency: 'USD',
+              active: true,
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) {},
+              service: service,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final bodies = <Rect>[];
+      final cards = <Rect>[];
+      for (final label in ['analysisReceived', 'analysisAnnounced']) {
+        final text = find.text(L10n.t(label)).first;
+        final card = find
+            .ancestor(of: text, matching: find.byType(Container))
+            .first;
+        final body = find
+            .descendant(of: card, matching: find.byType(Column))
+            .last;
+        final border = tester.getRect(card), content = tester.getRect(body);
+        cards.add(border);
+        bodies.add(content);
+        expect(
+          content.top - border.top,
+          closeTo(border.bottom - content.bottom, .1),
+        );
+        expect(
+          content.left - border.left,
+          closeTo(border.right - content.right, .1),
+        );
+        expect(content.top - border.top, greaterThanOrEqualTo(12));
+      }
+      expect(cards.first.height, closeTo(cards.last.height, .1));
+      // 确认实际覆盖两张卡片文字换行高度不同的场景。
+      expect(bodies.first.height, isNot(closeTo(bodies.last.height, .1)));
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      L10n.applyLanguage('zh');
+    });
+  }
   testWidgets('四个底栏入口和独立添加按钮，按下不改变点击区域', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

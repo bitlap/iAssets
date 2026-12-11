@@ -285,13 +285,26 @@ class AnalysisPageState extends State<AnalysisPage>
   );
   Widget _panel(Widget child, {bool fill = false}) => Container(
     width: double.infinity,
+    alignment: AlignmentDirectional.centerStart,
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: fill ? AppColors.surfaceMuted : AppColors.surface,
       borderRadius: BorderRadius.circular(16),
       border: Border.all(color: AppColors.border, width: AppBorders.width),
     ),
-    child: child,
+    child: DefaultTextHeightBehavior(
+      textHeightBehavior: const TextHeightBehavior(
+        applyHeightToFirstAscent: false,
+        applyHeightToLastDescent: false,
+        leadingDistribution: TextLeadingDistribution.even,
+      ),
+      // 并排卡片等高时，正文按内容收缩并居中，不把额外高度留在底部。
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [child],
+      ),
+    ),
   );
   Widget _heading(String title, {Widget? trailing}) => Row(
     children: [
@@ -554,7 +567,7 @@ class AnalysisPageState extends State<AnalysisPage>
         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
       ),
       const SizedBox(width: 4),
-      Text(label, style: TextStyles.caption),
+      Flexible(child: Text(label, style: TextStyles.caption)),
     ],
   );
   Widget _day(int number) {
@@ -703,7 +716,13 @@ class AnalysisPageState extends State<AnalysisPage>
             Row(
               children: [
                 Expanded(child: Text(row.source, style: TextStyles.caption)),
-                Text(L10n.t('analysisDetails'), style: TextStyles.accentLink),
+                Expanded(
+                  child: Text(
+                    L10n.t('analysisDetails'),
+                    style: TextStyles.accentLink,
+                    textAlign: TextAlign.end,
+                  ),
+                ),
                 const Icon(Icons.chevron_right, size: 16),
               ],
             ),
@@ -713,33 +732,43 @@ class AnalysisPageState extends State<AnalysisPage>
     );
   }
 
-  Widget _sourceStatus() => _panel(
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppLayout.listItemGap,
-      children: [
-        Text(L10n.t('analysisSourceHelp'), style: TextStyles.caption),
-        for (final stock in widget.stocks)
-          if ({
-            DividendSourceStatus.failed,
-            DividendSourceStatus.unsupported,
-            DividendSourceStatus.cached,
-          }.contains(_results[stock.symbol]?.status))
-            _line(
-              stock.symbol,
-              L10n.t(switch (_results[stock.symbol]!.status) {
-                DividendSourceStatus.unsupported => 'analysisUnsupported',
-                DividendSourceStatus.cached => 'analysisCached',
-                _ => 'analysisUnavailable',
-              }),
-            ),
-        TextButton(
-          onPressed: _loading ? null : () => refresh(force: true),
-          child: Text(L10n.t('analysisRetry')),
-        ),
-      ],
+  Widget _sourceStatus() => InkWell(
+    borderRadius: BorderRadius.circular(16),
+    onTap: _loading ? null : () => refresh(force: true),
+    child: _panel(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppLayout.listItemGap,
+        children: [
+          Text(L10n.t('analysisSourceHelp'), style: TextStyles.caption),
+          for (final stock in widget.stocks)
+            if ({
+              DividendSourceStatus.failed,
+              DividendSourceStatus.unsupported,
+              DividendSourceStatus.cached,
+            }.contains(_results[stock.symbol]?.status))
+              _line(
+                stock.symbol,
+                L10n.t(switch (_results[stock.symbol]!.status) {
+                  DividendSourceStatus.unsupported => 'analysisUnsupported',
+                  DividendSourceStatus.cached => 'analysisCached',
+                  _ => 'analysisUnavailable',
+                }),
+              ),
+          _panelAction(L10n.t('analysisRetry')),
+        ],
+      ),
+      fill: true,
     ),
-    fill: true,
+  );
+
+  Widget _panelAction(String label) => Row(
+    mainAxisAlignment: MainAxisAlignment.end,
+    children: [
+      Flexible(child: Text(label, style: TextStyles.accentLink)),
+      const SizedBox(width: AppLayout.listItemGap),
+      const Icon(Icons.chevron_right, size: 16),
+    ],
   );
 
   List<Widget> _annual() {
@@ -1172,33 +1201,34 @@ class AnalysisPageState extends State<AnalysisPage>
                     ),
                   ),
                   _gap(),
-                  _panel(
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: AppLayout.listItemGap,
-                      children: [
-                        _line(L10n.t('analysisSource'), row.source),
-                        _line(
-                          L10n.t('analysisRetrieved'),
-                          DateFormat.yMd(
-                            L10n.intlLocale,
-                          ).add_Hm().format(row.fetchedAt),
-                        ),
-                        if (row.description != null)
-                          Text(row.description!, style: TextStyles.caption),
-                        TextButton(
-                          onPressed: () async {
-                            final uri = Uri.tryParse(row.sourceUrl);
-                            if (uri != null && uri.scheme == 'https') {
-                              await launchUrl(
-                                uri,
-                                mode: LaunchMode.externalApplication,
-                              );
-                            }
-                          },
-                          child: Text(L10n.t('analysisViewSource')),
-                        ),
-                      ],
+                  InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () async {
+                      final uri = Uri.tryParse(row.sourceUrl);
+                      if (uri != null && uri.scheme == 'https') {
+                        await launchUrl(
+                          uri,
+                          mode: LaunchMode.externalApplication,
+                        );
+                      }
+                    },
+                    child: _panel(
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: AppLayout.listItemGap,
+                        children: [
+                          _line(L10n.t('analysisSource'), row.source),
+                          _line(
+                            L10n.t('analysisRetrieved'),
+                            DateFormat.yMd(
+                              L10n.intlLocale,
+                            ).add_Hm().format(row.fetchedAt),
+                          ),
+                          if (row.description != null)
+                            Text(row.description!, style: TextStyles.caption),
+                          _panelAction(L10n.t('analysisViewSource')),
+                        ],
+                      ),
                     ),
                   ),
                   _gap(),
