@@ -274,7 +274,15 @@ class AnalysisPageState extends State<AnalysisPage>
     );
   }
 
-  Widget _gap([double height = 8]) => SizedBox(height: height);
+  Widget _gap([double height = AppLayout.sectionGap]) =>
+      SizedBox(height: height);
+
+  // 间距由父级单独控制，避免标题内边距、列表尾间距重复叠加。
+  Widget _cardList(List<Widget> cards) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppLayout.listItemGap,
+    children: cards,
+  );
   Widget _panel(Widget child, {bool fill = false}) => Container(
     width: double.infinity,
     padding: const EdgeInsets.all(12),
@@ -285,45 +293,39 @@ class AnalysisPageState extends State<AnalysisPage>
     ),
     child: child,
   );
-  Widget _heading(String title, {Widget? trailing}) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Row(
-      children: [
-        Expanded(child: Text(title, style: TextStyles.sectionTitle)),
-        ?trailing,
-      ],
-    ),
+  Widget _heading(String title, {Widget? trailing}) => Row(
+    children: [
+      Expanded(child: Text(title, style: TextStyles.sectionTitle)),
+      ?trailing,
+    ],
   );
   Widget _line(
     String label,
     String value, {
     bool sensitive = false,
     Color? color,
-  }) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: Text(label, style: TextStyles.body13Grey)),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Align(
-            alignment: AlignmentDirectional.topEnd,
-            child: sensitive
-                ? SensitiveText(
-                    value,
-                    textAlign: TextAlign.end,
-                    style: TextStyles.body13.copyWith(color: color),
-                  )
-                : Text(
-                    value,
-                    textAlign: TextAlign.end,
-                    style: TextStyles.body13.copyWith(color: color),
-                  ),
-          ),
+  }) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(child: Text(label, style: TextStyles.body13Grey)),
+      const SizedBox(width: AppLayout.sectionGap),
+      Expanded(
+        child: Align(
+          alignment: AlignmentDirectional.topEnd,
+          child: sensitive
+              ? SensitiveText(
+                  value,
+                  textAlign: TextAlign.end,
+                  style: TextStyles.body13.copyWith(color: color),
+                )
+              : Text(
+                  value,
+                  textAlign: TextAlign.end,
+                  style: TextStyles.body13.copyWith(color: color),
+                ),
         ),
-      ],
-    ),
+      ),
+    ],
   );
   Widget _metric(String label, String value, String hint, Color color) =>
       _panel(
@@ -331,7 +333,7 @@ class AnalysisPageState extends State<AnalysisPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(label, style: TextStyles.caption),
-            _gap(6),
+            _gap(AppLayout.listItemGap),
             SensitiveText(
               value,
               style: TextStyles.headline.copyWith(color: color),
@@ -495,8 +497,8 @@ class AnalysisPageState extends State<AnalysisPage>
               ),
             _gap(4),
             Wrap(
-              spacing: 16,
-              runSpacing: 4,
+              spacing: AppLayout.sectionGap,
+              runSpacing: AppLayout.listItemGap,
               alignment: WrapAlignment.center,
               children: [
                 _legend(L10n.t('analysisReceived'), AppColors.warning),
@@ -508,17 +510,16 @@ class AnalysisPageState extends State<AnalysisPage>
       ),
       _gap(),
       _heading(DateFormat.yMMMMEEEEd(L10n.intlLocale).format(_selected)),
-      for (final (stock, row) in selectedRecords) ...[
-        _recordCard(stock, row),
-        _gap(4),
-      ],
-      for (final (stock, row) in selectedEvents) ...[
-        _announcementCard(stock, row),
-        _gap(4),
-      ],
+      _gap(),
+      if (selectedRecords.isNotEmpty || selectedEvents.isNotEmpty)
+        _cardList([
+          for (final (stock, row) in selectedRecords) _recordCard(stock, row),
+          for (final (stock, row) in selectedEvents)
+            _announcementCard(stock, row),
+        ]),
       if (selectedRecords.isEmpty && selectedEvents.isEmpty)
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 24),
+          padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
           child: EmptyStateWidget(
             icon: Icons.event_available_outlined,
             title: L10n.t('analysisNoEvents'),
@@ -527,10 +528,11 @@ class AnalysisPageState extends State<AnalysisPage>
       if (upcoming.isNotEmpty) ...[
         _gap(),
         _heading(L10n.t('analysisUpcoming')),
-        for (final (stock, row) in upcoming.take(3)) ...[
-          _announcementCard(stock, row),
-          _gap(4),
-        ],
+        _gap(),
+        _cardList([
+          for (final (stock, row) in upcoming.take(3))
+            _announcementCard(stock, row),
+        ]),
       ],
       if (received.$2 || forecast.$2) ...[
         _gap(),
@@ -629,7 +631,7 @@ class AnalysisPageState extends State<AnalysisPage>
           child: StockLogo(stock: stock),
         ),
       ),
-      const SizedBox(width: 10),
+      const SizedBox(width: AppLayout.sectionGap),
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -653,6 +655,7 @@ class AnalysisPageState extends State<AnalysisPage>
   );
   Widget _recordCard(StockModel stock, DividendRecord row) => _panel(
     Column(
+      spacing: AppLayout.listItemGap,
       children: [
         _stockTitle(
           stock,
@@ -661,7 +664,6 @@ class AnalysisPageState extends State<AnalysisPage>
             style: TextStyles.subtitle.copyWith(color: AppColors.warning),
           ),
         ),
-        _gap(4),
         _line(
           L10n.t('analysisReceived'),
           '${_date(row.date)} · ${row.currency}',
@@ -677,6 +679,7 @@ class AnalysisPageState extends State<AnalysisPage>
       child: _panel(
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AppLayout.listItemGap,
           children: [
             _stockTitle(
               stock,
@@ -693,7 +696,6 @@ class AnalysisPageState extends State<AnalysisPage>
                 ],
               ),
             ),
-            _gap(),
             if (!row.announcementConfirmed)
               Text(
                 L10n.t('analysisUnverified'),
@@ -701,7 +703,6 @@ class AnalysisPageState extends State<AnalysisPage>
               ),
             _line(L10n.t('analysisExDate'), _date(row.exDate)),
             _line(L10n.t('analysisPaymentDate'), _date(row.paymentDate)),
-            _gap(4),
             Row(
               children: [
                 Expanded(child: Text(row.source, style: TextStyles.caption)),
@@ -718,9 +719,9 @@ class AnalysisPageState extends State<AnalysisPage>
   Widget _sourceStatus() => _panel(
     Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.listItemGap,
       children: [
         Text(L10n.t('analysisSourceHelp'), style: TextStyles.caption),
-        _gap(4),
         for (final stock in widget.stocks)
           if ({
             DividendSourceStatus.failed,
@@ -823,7 +824,7 @@ class AnalysisPageState extends State<AnalysisPage>
               L10n.t('analysisMonthly'),
               trailing: Text(widget.currency, style: TextStyles.caption),
             ),
-            _gap(),
+            _gap(AppLayout.listItemGap),
             // 每个柱可点击查看金额；隐藏金额时同时隐藏柱形高度。
             ValueListenableBuilder<bool>(
               valueListenable: _hiddenAmounts,
@@ -866,7 +867,7 @@ class AnalysisPageState extends State<AnalysisPage>
                                   ),
                                 ),
                               ),
-                              _gap(6),
+                              _gap(AppLayout.listItemGap),
                               Text(
                                 NumberFormat.decimalPattern(
                                   L10n.intlLocale,
@@ -881,13 +882,14 @@ class AnalysisPageState extends State<AnalysisPage>
                 ],
               ),
             ),
-            _gap(),
+            _gap(AppLayout.listItemGap),
             Text(L10n.t('analysisAfterTax'), style: TextStyles.caption),
           ],
         ),
       ),
       _gap(),
       _heading(L10n.t('analysisContribution')),
+      _gap(),
       if (contributors.every((e) => e.$2.$1 == 0))
         EmptyStateWidget(
           icon: Icons.payments_outlined,
@@ -896,17 +898,15 @@ class AnalysisPageState extends State<AnalysisPage>
       else
         _panel(
           Column(
+            spacing: AppLayout.listItemGap,
             children: [
               for (final (stock, value) in contributors.where(
                 (e) => e.$2.$1 > 0,
               ))
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: _contribution(
-                    stock.companyName,
-                    _total(value),
-                    total.$1 > 0 ? value.$1 / total.$1 : 0,
-                  ),
+                _contribution(
+                  stock.companyName,
+                  _total(value),
+                  total.$1 > 0 ? value.$1 / total.$1 : 0,
                 ),
             ],
           ),
@@ -993,6 +993,7 @@ class AnalysisPageState extends State<AnalysisPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _heading(L10n.t('analysisHoldings')),
+            _gap(4),
             SensitiveText(_total(total), style: TextStyles.amountLarge),
             _gap(4),
             Text(
@@ -1004,35 +1005,36 @@ class AnalysisPageState extends State<AnalysisPage>
       ),
       _gap(),
       _heading(L10n.t('analysisConcentration')),
+      _gap(),
       _panel(
         Column(
+          spacing: AppLayout.listItemGap,
           children: [
             for (final s in stocks.take(3))
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: _contribution(
-                  s.companyName,
-                  total.$1 > 0 && !total.$2
-                      ? '${CurrencyUtil.formatDecimal((CurrencyUtil.tryConvertCurrency(s.totalValue, s.currency, widget.currency) ?? 0) / total.$1 * 100)}%'
-                      : '—',
-                  total.$1 > 0 && !total.$2
-                      ? (CurrencyUtil.tryConvertCurrency(
-                                  s.totalValue,
-                                  s.currency,
-                                  widget.currency,
-                                ) ??
-                                0) /
-                            total.$1
-                      : 0,
-                ),
+              _contribution(
+                s.companyName,
+                total.$1 > 0 && !total.$2
+                    ? '${CurrencyUtil.formatDecimal((CurrencyUtil.tryConvertCurrency(s.totalValue, s.currency, widget.currency) ?? 0) / total.$1 * 100)}%'
+                    : '—',
+                total.$1 > 0 && !total.$2
+                    ? (CurrencyUtil.tryConvertCurrency(
+                                s.totalValue,
+                                s.currency,
+                                widget.currency,
+                              ) ??
+                              0) /
+                          total.$1
+                    : 0,
               ),
           ],
         ),
       ),
       _gap(),
       _heading(L10n.t('analysisMarketDistribution')),
+      _gap(),
       _panel(
         Column(
+          spacing: AppLayout.listItemGap,
           children: [
             for (final entry in market.entries)
               _line(
@@ -1047,8 +1049,10 @@ class AnalysisPageState extends State<AnalysisPage>
       ),
       _gap(),
       _heading(L10n.t('analysisProfitBreakdown')),
+      _gap(),
       _panel(
         Column(
+          spacing: AppLayout.listItemGap,
           children: [
             _line(
               L10n.t('assetFloatProfitLabel'),
@@ -1087,15 +1091,16 @@ class AnalysisPageState extends State<AnalysisPage>
           onClose: () => Navigator.pop(ctx),
           child: SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+              padding: const EdgeInsets.all(AppFormSpacing.inset),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   StockEntryHeader(stock: stock, currency: row.currency ?? '—'),
-                  _gap(16),
+                  _gap(),
                   _panel(
                     Column(
+                      spacing: AppLayout.listItemGap,
                       children: [
                         if (!row.announcementConfirmed)
                           Text(
@@ -1158,7 +1163,7 @@ class AnalysisPageState extends State<AnalysisPage>
                     L10n.t('analysisEstimateHelp'),
                     style: TextStyles.caption,
                   ),
-                  _gap(4),
+                  _gap(),
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: TextButton(
@@ -1169,9 +1174,11 @@ class AnalysisPageState extends State<AnalysisPage>
                       child: Text(L10n.t('analysisAdjust')),
                     ),
                   ),
+                  _gap(),
                   _panel(
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: AppLayout.listItemGap,
                       children: [
                         _line(L10n.t('analysisSource'), row.source),
                         _line(
@@ -1197,7 +1204,7 @@ class AnalysisPageState extends State<AnalysisPage>
                       ],
                     ),
                   ),
-                  _gap(12),
+                  _gap(),
                   FilledButton(
                     onPressed: _recorded(row)
                         ? null
@@ -1340,7 +1347,7 @@ class _EstimateSheetState extends State<_EstimateSheet> {
           hintText: L10n.t('analysisEstimatedShares'),
           label: L10n.t('analysisEstimatedShares'),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppFormSpacing.field),
         AppNumberField(
           controller: tax,
           hintText: '0–100',
