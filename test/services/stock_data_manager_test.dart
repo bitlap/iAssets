@@ -1,4 +1,8 @@
 import 'dart:io';
+import 'dart:async';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/services/stock_name_service.dart';
+import 'package:assets/services/serde/converters.dart';
 
 import 'package:assets/models/stock_search_models.dart';
 import 'package:assets/services/stock_quote_service.dart';
@@ -27,11 +31,110 @@ class StubQuoteService implements StockQuoteService {
   StockQuote? getCachedQuote(String secid) => quotes[secid];
 }
 
+class StubNameService extends StockNameService {
+  final Future<StockSearchResult> Function(StockSearchResult) resolver;
+  StubNameService(this.resolver);
+  @override
+  Future<StockSearchResult> resolve(StockSearchResult stock) => resolver(stock);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory dir;
   setUpAll(() async => dir = await initializeTestStorage());
   tearDownAll(() => dir.deleteSync(recursive: true));
+
+  tearDown(() => L10n.applyLanguage('zh'));
+
+  test('旧持仓首次刷新补齐并持久化，已有英文和自定义股票不重复请求', () async {
+    final original = stock(symbol: 'OLD').copyWith(companyName: '旧中文名');
+    final existing = stock(
+      symbol: 'KNOWN',
+    ).copyWith(englishName: 'Existing name');
+    final custom = stock(symbol: 'CUSTOM', custom: true);
+    var requests = 0;
+    final names = StubNameService((value) async {
+      requests++;
+      expect(value.secid, original.secid);
+      return StockSearchResult(
+        code: value.code,
+        name: value.originalName,
+        market: value.market,
+        secid: value.secid,
+        englishName: 'Verified old company',
+      );
+    });
+    final records = {
+      'OLD': [trade()],
+    };
+    final dividends = {
+      'OLD': [dividend()],
+    };
+    final source = [original, existing, custom];
+    final result = await StockDataManager.fetchQuotesAndSave(
+      StubQuoteService({}),
+      source,
+      records,
+      dividends,
+      nameService: names,
+    );
+    expect(requests, 1);
+    expect(result.first.originalCompanyName, '旧中文名');
+    expect(result.first.englishName, 'Verified old company');
+    for (var i = 0; i < source.length; i++) {
+      final before = stocksToJson([source[i]]).single..remove('englishName');
+      final after = stocksToJson([result[i]]).single..remove('englishName');
+      expect(after, before);
+    }
+    final saved = await IcloudStorage.loadStocks();
+    L10n.applyLanguage('en');
+    expect(saved.$1.first.companyName, 'Verified old company');
+    L10n.applyLanguage('zh');
+    expect(saved.$1.first.companyName, '旧中文名');
+    expect(saved.$2['OLD']!.length, 1);
+    expect(saved.$3['OLD']!.length, 1);
+    await StockDataManager.fetchQuotesAndSave(
+      StubQuoteService({}),
+      saved.$1,
+      saved.$2,
+      saved.$3,
+      nameService: names,
+    );
+    expect(requests, 1);
+  });
+
+  test('名称请求与行情并行，失败不能阻止行情计算及保存', () async {
+    final original = stock();
+    final pending = Completer<StockSearchResult>();
+    final names = StubNameService((_) => pending.future);
+    final quotes = StubQuoteService({
+      original.secid: StockQuote(
+        code: original.symbol,
+        name: 'quote name',
+        currentPrice: 15,
+        changePercent: 2,
+        market: original.marketType,
+      ),
+    });
+    final future = StockDataManager.fetchQuotesAndSave(
+      quotes,
+      [original],
+      {
+        original.symbol: [trade()],
+      },
+      {},
+      nameService: names,
+    );
+    expect(quotes.requested.single.secid, original.secid);
+    pending.completeError(StateError('name source failed'));
+    final result = await future;
+    expect(result.single.currentPrice, 15);
+    expect(result.single.totalValue, 150);
+    expect(result.single.originalCompanyName, original.originalCompanyName);
+    expect(result.single.englishName, isNull);
+    expect((await IcloudStorage.loadStocks()).$1.single.currentPrice, 15);
+    expect(quotes.requestedAt(original.secid), isNull);
+  });
 
   test(
     'quote application matches secid and recalculates holdings from trades',

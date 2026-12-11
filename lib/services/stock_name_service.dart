@@ -3,15 +3,18 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/stock_search_models.dart';
+import '../models/stock_model.dart';
 
-/// 英文名称仅作搜索补充，失败不影响主搜索、报价或证券身份。
+/// 英文名称用于搜索和旧持仓补齐，失败不影响主搜索、报价或证券身份。
 class StockNameService {
   static final instance = StockNameService();
   final _cache = <String, (DateTime, String?)>{};
   final _pending = <String, Future<String?>>{};
 
   Future<StockSearchResult> resolve(StockSearchResult stock) async {
-    final english = stock.englishName ?? await _english(stock);
+    final english = stock.englishName?.trim().isNotEmpty == true
+        ? stock.englishName
+        : await _english(stock);
     return StockSearchResult(
       code: stock.code,
       name: stock.originalName,
@@ -19,6 +22,50 @@ class StockNameService {
       market: stock.market,
       secid: stock.secid,
     );
+  }
+
+  /// 刷新时补齐旧持仓名称，跳过已有名称和自定义股票，只复制名称字段。
+  Future<List<StockModel>> fillMissing(List<StockModel> stocks) async {
+    final missing = stocks
+        .where(
+          (stock) =>
+              !stock.isCustom && stock.englishName?.trim().isNotEmpty != true,
+        )
+        .toList();
+    if (missing.isEmpty) return stocks;
+    final names = <String, String>{};
+    for (var offset = 0; offset < missing.length; offset += 3) {
+      final results = await Future.wait(
+        missing
+            .skip(offset)
+            .take(3)
+            .map(
+              (stock) => resolve(
+                StockSearchResult(
+                  code: stock.symbol,
+                  name: stock.originalCompanyName,
+                  englishName: stock.englishName,
+                  market: stock.marketType,
+                  secid: stock.secid,
+                ),
+              ),
+            ),
+      );
+      for (final result in results) {
+        if (result.englishName?.trim().isNotEmpty == true) {
+          names[result.secid] = result.englishName!;
+        }
+      }
+    }
+    if (names.isEmpty) return stocks;
+    return [
+      for (final stock in stocks)
+        !stock.isCustom &&
+                names.containsKey(stock.secid) &&
+                stock.englishName?.trim().isNotEmpty != true
+            ? stock.copyWith(englishName: names[stock.secid])
+            : stock,
+    ];
   }
 
   // 以交易所及后缀核对同一上市证券，不采用模糊搜索的第一项。
