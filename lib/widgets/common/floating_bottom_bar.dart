@@ -24,9 +24,15 @@ class FloatingBottomBar extends StatelessWidget {
       (44 + (MediaQuery.textScalerOf(context).scale(10) * 1.2).ceilToDouble())
           .clamp(56.0, double.infinity);
 
-  /// 为悬浮栏本身、底部留白及内容间距预留空间，随系统字号调整。
+  /// 悬浮导航靠近底边，仍与 Home 指示条保持距离；无手势区时保留 8 点。
+  static double bottomSpacing(BuildContext context) {
+    final inset = MediaQuery.viewPaddingOf(context).bottom;
+    return inset > 0 ? (inset - 12).clamp(12.0, double.infinity) : 8;
+  }
+
+  /// 列表尾部与导航保持原有间距，随系统字号和底部手势区调整。
   static double contentInset(BuildContext context) =>
-      addButtonDiameter(context) + 24;
+      addButtonDiameter(context) + bottomSpacing(context) + 16;
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +86,7 @@ class FloatingBottomBar extends StatelessWidget {
     );
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+      padding: EdgeInsets.fromLTRB(20, 0, 20, bottomSpacing(context)),
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(

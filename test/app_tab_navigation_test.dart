@@ -15,6 +15,55 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
+  for (final (theme, width, height, inset, scale) in [
+    ('light', 390.0, 844.0, 34.0, 1.0),
+    ('dark', 390.0, 844.0, 34.0, 2.0),
+    ('light', 1024.0, 1366.0, 20.0, 1.0),
+    ('dark', 844.0, 390.0, 21.0, 1.0),
+    ('light', 375.0, 667.0, 0.0, 1.0),
+  ]) {
+    testWidgets('真实首页底栏不重复叠加安全区：$width/$height/$inset/$scale', (tester) async {
+      tester.view.physicalSize = Size(width, height);
+      tester.view.devicePixelRatio = 1;
+      tester.view.viewPadding = FakeViewPadding(bottom: inset);
+      tester.view.padding = FakeViewPadding(bottom: inset);
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.view.resetViewPadding();
+        tester.view.resetPadding();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      AppTheme.apply(theme);
+      L10n.applyLanguage('zh');
+      await tester.pumpWidget(const MyApp());
+      for (var i = 0; i < 25; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+      }
+      final bar = find.byType(FloatingBottomBar);
+      final capsule = tester.getRect(
+        find.descendant(of: bar, matching: find.byType(ClipRRect)).first,
+      );
+      final add = tester.getRect(find.byTooltip('添加'));
+      final gap = height - capsule.bottom;
+      expect(add.bottom, closeTo(capsule.bottom, .1));
+      if (inset > 0) {
+        expect(gap, greaterThanOrEqualTo(12));
+        expect(gap, lessThan(inset));
+      } else {
+        expect(gap, closeTo(8, .1));
+      }
+      expect(tester.takeException(), isNull);
+      // 先销毁真实首页，再推进时间，清理首页初始化的延迟刷新。
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 5));
+    });
+  }
+
   for (final (theme, width, scale, reduceMotion) in [
     ('light', 390.0, 1.0, false),
     ('dark', 390.0, 1.0, false),
