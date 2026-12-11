@@ -27,7 +27,7 @@
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-仓库仅保留 README 使用的图片，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
+仓库只保留六个展示场景的简体、英文、繁体手机和 iPad 白色主题截图，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
 
 
 历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[首页汇总布局](implementation-checks/portfolio-summary-compact.md)。

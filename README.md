@@ -31,15 +31,15 @@ iAssets 是开源 iOS 个人资产记录工具，支持 33 种界面语言、黑
 
 ## 界面预览
 
-以下为当前界面的原生 iOS 模拟器截图，使用演示数据。仓库仅保留以下 6 张展示图，点击可查看原图；来源与尺寸见[截图清单](docs/images/manifest.json)。
+以下为六个页面的白色主题原生模拟器截图，使用演示数据。仓库同时保留简体、英文、繁体的手机和 iPad 版本，来源与尺寸见[截图清单](docs/images/manifest.json)。
+
+| 股息日历 | 年度统计 | 持仓分析 |
+| --- | --- | --- |
+| [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="股息日历">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="年度到账统计">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="股票持仓分析">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) |
 
 | 股票 | 数字币 | 资产 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="股票持仓">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="数字币总览">](docs/images/iphone-17-pro/zh-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="资产分类">](docs/images/iphone-17-pro/zh-light-assets.webp) |
-
-| 股息 · 深色 | 自定义股票 | iPad |
-| --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-dark-dividends.webp" width="220" alt="深色主题股息汇总">](docs/images/iphone-17-pro/zh-dark-dividends.webp) | [<img src="docs/images/iphone-17-pro/zh-light-custom-stock.webp" width="220" alt="自定义股票表单">](docs/images/iphone-17-pro/zh-light-custom-stock.webp) | [<img src="docs/images/ipad-air-13/zh-light-stocks.webp" width="220" alt="iPad 股票持仓">](docs/images/ipad-air-13/zh-light-stocks.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="股票持仓">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="数字币总览">](docs/images/iphone-17-pro/zh-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="资产分类与卡片">](docs/images/iphone-17-pro/zh-light-assets.webp) |
 
 ## 本地运行
 

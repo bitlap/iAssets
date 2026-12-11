@@ -12,7 +12,8 @@ import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import 'package:assets/widgets/common/app_ui.dart';
-import 'package:assets/widgets/stock/add_stock_sheet.dart';
+import 'package:intl/intl.dart';
+import 'package:assets/services/dividend_announcement_service.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -24,12 +25,14 @@ import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../test/support/pro_fixtures.dart';
+import 'package:assets/widgets/analysis/analysis_page.dart';
+import 'package:assets/utils/logo_cacher.dart';
 
 /// 只由 scripts/capture_readme.py 在专用模拟器运行，不连接真实交易所。
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
-  testWidgets('采集当前应用中英文、黑白主题的现有功能', (tester) async {
+  testWidgets('采集六个白色展示页面：简体、英文与繁体', (tester) async {
     if (!const bool.fromEnvironment('IASSETS_README_CAPTURE')) {
       fail('请使用专用 README 截图脚本');
     }
@@ -193,7 +196,53 @@ void main() {
               totalProfit: 650 + i * 31 + (i % 3) * 18,
             ),
         ]);
+        // 使用同一真实图标源预热演示缓存，避免首次联网加载中的占位画面。
+        await LogoCacher.cacheLocalImageBytes(
+          'NASDAQ:MSFT',
+          base64Decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAEmUExURf/////+/v729P708f/8+/3++/f77/j88v7//vePcfVyTfV0T/Z4U/7Z0ePyypzKO5nJNpjINK3TXfNPIPNRIvNVKP7PxdzvvIO9CX+7A366APNTJfNXKv7QxtzvvYS+DIG8BvNSJIG8BfRbMP7Rx93vv4e/Ev/Zzv/Qwv/SxP/y7/X77t3uv9ztvdvtvePxyvr+/8ft/rnp/rvp/uz5///67f/twP/tvv/tvf/wyv/+++/5/jq58win8Auo8BGq8bvo///uvP+9FP+8Dv+7C//JPf/77zW38wKl8AWm8ASm8Lnn///tuv+6B/+6CP+5Bf/HN//HODO28wCk8Ljn///tuf+4Av/HNf/67/L6/lzF9cfs///xyP/SXv/78v7///r9/////o4SLnYAAAABYktHRACIBR1IAAAAB3RJTUUH6gQCCC4hbf+0xQAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0wNC0wMlQwMzo1NDozNCswMDowMK8TV/UAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjQtMDgtMDJUMTg6MjM6MDArMDA6MDDbNkVxAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTA0LTAyVDA4OjQ2OjMzKzAwOjAwbk5ARgAAAOVJREFUWMPtzOdagQEYBuAvMysUGZERESFlZe8RWQ0j8/xPosuv7/l+vZefXO99ALcgMMbO1IVMLqFQqiTUl0Qg02h1QG+4MpqA+VpNBHLtjQVYb212B3CaVVSgs9wBl/ve4wUOEwccnGLgOwT+4wK91QUeAsFHD7AbqUARCqOnSPQ5BuIJJRG8JF/RWyqdyYLce54ICsVSGVSqtXoDNFttKuh0e6KPcn/Q+ByKRuPjgt4hGGIw4YCDEwmmX11Q+v5pjsDvbE4Ei+W0A4p/q9Z4IpqtN0SwXRQkdvk2mm/2AmPsTP0DSiTcRgUcuoMAAAAASUVORK5CYII=',
+          ),
+        );
+        await LogoCacher.cacheLocalImageBytes(
+          'NASDAQ:AAPL',
+          base64Decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAD/h4/MvwAAAAd0SU1FB+oEAggcOOTkSHQAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMDQtMDJUMDM6NTQ6MjMrMDA6MDCmHmnlAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI0LTA4LTAyVDE4OjIzOjEzKzAwOjAwJnRfcgAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0wNC0wMlQwODoyODo1NiswMDowMAxlnJYAAAHbSURBVFjDY2AYBaNgFDAwMDAwE6OIR/bHHwrsEMs7eMOAAv02R/7/f69Pvn6H+////78mQbZ+2TP/////P5ORbAPq/v////+NNdn6RS/8////XyP5DjD/+P//7ym8ZOhkFhTnZ2RgcP3162IaK6OAhBALDoXYHSfi5aXO+ena3oNMXg8vsjs7qfD8uL19yyuiDXCrs2BmYGBg+Pfg5FUGHSs5BgYGBoZ/p1u2/ifK9YxJr/9jBe+yWYgyIPj9fxzgpQUx+tVu4NSfykWMAZ249H+MJMoDUtdwGdBHXHJy/45D/1MtrOqZ0AU0OHCYfPo2cQbgzLi3fxNnABsuA74zEGcAzsQmQqQBn3AZoMtLnAFPcBmgb0KcAbe/4jCAN5cbmzBGvfA7CIdnGVT/Hv1HhAHfzPRwGMBkKXQVZwghgag//3GCSzaEw4Bh/3Xchgu9J8KA5ytwG7DiKhFeYFC4jssHd9SJ0c/AkIUjFP7kEqefgXcjdgM2EF0/6N/Gpv+WLrH6GRgCsZTLL32xKsXeQrnxyIyfgYHh783tm/bfYhRmZmBgeFiwAatSXOWcUZol2+31O5//Z2AQdgrT+nN85nkGkgxgYBRief8LymYV+Pf+H8MoGAWjYJgDAG9jk/Sy1LAkAAAAAElFTkSuQmCC',
+          ),
+        );
+        await LogoCacher.cacheLocalImageBytes(
+          'NASDAQ:NVDA',
+          base64Decode(
+            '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',
+          ),
+        );
         app.main();
+        // 公告服务显式注入演示响应；原生触摸回调不会继承 HTTP 测试 zone。
+        final dividendService = DividendAnnouncementService(
+          client: MockClient((request) async {
+            final usDate = DateFormat('MM/dd/yyyy');
+            return jsonResponse({
+              'data': {
+                'dividends': {
+                  'rows': [
+                    {
+                      'type': 'Cash',
+                      'amount': r'$0.50',
+                      'currency': 'USD',
+                      'declarationDate': usDate.format(
+                        now.subtract(const Duration(days: 20)),
+                      ),
+                      'exOrEffDate': usDate.format(
+                        now.subtract(const Duration(days: 5)),
+                      ),
+                      'paymentDate': usDate.format(now),
+                    },
+                  ],
+                },
+              },
+            });
+          }),
+        );
+        addTearDown(dividendService.dispose);
         for (
           var i = 0;
           i < 200 && find.byType(StockPortfolioPage).evaluate().isEmpty;
@@ -202,6 +251,8 @@ void main() {
           await Future<void>.delayed(const Duration(milliseconds: 100));
           await tester.pump();
         }
+        await tester.pumpAndSettle();
+        await tester.pumpWidget(app.MyApp(dividendService: dividendService));
         await tester.pumpAndSettle();
         Future<void> capture(String name) async {
           FocusManager.instance.primaryFocus?.unfocus();
@@ -228,147 +279,60 @@ void main() {
           await tester.pumpAndSettle();
         }
 
-        Future<void> closeRoute() async {
-          tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-          await tester.pumpAndSettle();
-        }
-
-        for (final language
-            in (const bool.fromEnvironment('IASSETS_SUMMARY_CAPTURE')
-                ? ['zh']
-                : ['zh', 'en'])) {
+        AppTheme.apply('light');
+        await SettingsService.setThemeMode('light');
+        for (final (language, prefix) in [
+          (L10n.langZh, 'zh'),
+          (L10n.langEn, 'en'),
+          (L10n.langZhHant, 'zh-hant'),
+        ]) {
           L10n.applyLanguage(language);
           await SettingsService.setPreferredLanguage(language);
           await tester.pumpAndSettle();
-          for (final theme in ['light', 'dark']) {
-            AppTheme.apply(theme);
-            await SettingsService.setThemeMode(theme);
-            await tester.pumpAndSettle();
-            await navigation(0);
-            final state = tester.state<StockPortfolioPageState>(
-              find.byType(StockPortfolioPage),
-            );
-            if (const bool.fromEnvironment('IASSETS_SUMMARY_CAPTURE')) {
-              await capture('$language-$theme-stocks');
-              await tester.tap(find.byIcon(Icons.expand_more));
-              await tester.pumpAndSettle();
-              await capture('$language-$theme-stocks-expanded');
-              await tester.tap(find.byIcon(Icons.expand_less));
-              await tester.pumpAndSettle();
-              await navigation(1);
-              final overview = find.widgetWithText(
-                FilterPill,
-                L10n.t('cryptoOverview'),
-              );
-              await tester.ensureVisible(overview);
-              await tester.tap(overview);
-              await tester.pumpAndSettle();
-              await capture('$language-$theme-crypto');
-              for (final (label, scene) in [
-                ('cryptoSpot', 'crypto-spot'),
-                ('cryptoContracts', 'crypto-futures'),
-              ]) {
-                await tester.tap(
-                  find.widgetWithText(FilterPill, L10n.t(label)),
-                );
-                await tester.pumpAndSettle();
-                await capture('$language-$theme-$scene');
-              }
-              await navigation(2);
-              final cash = find.byKey(const ValueKey('section_cash'));
-              if (find
-                  .descendant(
-                    of: cash,
-                    matching: find.byIcon(Icons.keyboard_arrow_up),
-                  )
-                  .evaluate()
-                  .isNotEmpty) {
-                await tester.tap(cash);
-                await tester.pumpAndSettle();
-              }
-              await capture('$language-$theme-assets-collapsed');
-              await tester.tap(cash);
-              await tester.pumpAndSettle();
-              await capture('$language-$theme-assets');
-              continue;
-            }
-            if (!const bool.fromEnvironment('IASSETS_README_DETAILS_ONLY')) {
-              await capture('$language-$theme-stocks');
-              state.showSearchStockDialog();
-              await tester.pumpAndSettle();
-              await tester.enterText(find.byType(TextField).first, 'A');
-              await tester.pump(const Duration(milliseconds: 400));
-              await Future<void>.delayed(const Duration(seconds: 2));
-              await tester.pumpAndSettle();
-              await capture('$language-$theme-search');
-              await closeRoute();
-              state.showDividendOverview();
-              await tester.pumpAndSettle();
-              await capture('$language-$theme-dividends');
-              await closeRoute();
-            }
-            showCustomStockSheet(
-              tester.element(find.byType(StockPortfolioPage)),
-              initialCurrency: 'USD',
-              existingSymbols: {for (final s in stocks) s.symbol},
-            );
-            await tester.pumpAndSettle();
-            await tester.enterText(
-              find.byType(TextField).at(0),
-              'Global Index',
-            );
-            await tester.enterText(find.byType(TextField).at(1), 'WORLD');
-            await tester.enterText(find.byType(TextField).at(2), '12');
-            await tester.enterText(find.byType(TextField).at(3), '140.25');
-            await capture('$language-$theme-custom-stock');
-            await closeRoute();
-            if (!const bool.fromEnvironment('IASSETS_README_DETAILS_ONLY')) {
-              state.showSettingsPage();
-              await tester.pumpAndSettle();
-              final currency = find.widgetWithText(ExpansionTile, 'USD').first;
-              await tester.ensureVisible(currency);
-              await tester.pumpAndSettle();
-              await tester.tap(currency);
-              await tester.pumpAndSettle();
-              await capture('$language-$theme-settings-currency');
-              await closeRoute();
-              await navigation(1);
-              final overview = find.widgetWithText(
-                FilterPill,
-                L10n.t('cryptoOverview'),
-              );
-              await tester.ensureVisible(overview);
-              await tester.tap(overview);
-              await tester.pumpAndSettle();
-              await capture('$language-$theme-crypto');
-              for (final item in [
-                ('cryptoSpot', 'crypto-spot'),
-                ('cryptoContracts', 'crypto-futures'),
-              ]) {
-                final label = find.text(L10n.t(item.$1)).last;
-                await tester.ensureVisible(label);
-                await tester.tap(label);
-                await tester.pumpAndSettle();
-                await capture('$language-$theme-${item.$2}');
-              }
-            }
-            await navigation(2);
-            // 每轮先收起，保留分类层级的截图，再展示卡片内容。
-            final cash = find.byKey(const ValueKey('section_cash'));
-            if (find
-                .descendant(
-                  of: cash,
-                  matching: find.byIcon(Icons.keyboard_arrow_up),
-                )
-                .evaluate()
-                .isNotEmpty) {
-              await tester.tap(cash);
-              await tester.pumpAndSettle();
-            }
-            await capture('$language-$theme-assets-collapsed');
+          await navigation(0);
+          await capture('$prefix-light-stocks');
+          await navigation(1);
+          await capture('$prefix-light-crypto');
+          await navigation(2);
+          final cash = find.byKey(const ValueKey('section_cash'));
+          if (find
+              .descendant(
+                of: cash,
+                matching: find.byIcon(Icons.keyboard_arrow_down),
+              )
+              .evaluate()
+              .isNotEmpty) {
             await tester.tap(cash);
             await tester.pumpAndSettle();
-            await capture('$language-$theme-assets');
+          }
+          await capture('$prefix-light-assets');
+          tester
+              .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
+              .onSelected(0);
+          await tester.pumpAndSettle();
+          await Future<void>.delayed(const Duration(milliseconds: 900));
+          await tester.pumpAndSettle();
+          for (final (label, scene) in [
+            ('analysisCalendar', 'analysis-calendar'),
+            ('analysisAnnual', 'analysis-annual'),
+            ('analysisHoldings', 'analysis-holdings'),
+          ]) {
+            final filter = find.widgetWithText(FilterPill, L10n.t(label));
+            await tester.ensureVisible(filter);
+            await tester.tap(filter);
+            await tester.pumpAndSettle();
+            final scroll = tester
+                .state<ScrollableState>(
+                  find
+                      .descendant(
+                        of: find.byType(AnalysisPage),
+                        matching: find.byType(Scrollable),
+                      )
+                      .first,
+                )
+                .position;
+            scroll.jumpTo(0);
+            await capture('$prefix-light-$scene');
           }
         }
       },
@@ -379,6 +343,29 @@ void main() {
               entry.key.toLowerCase() == 'x-mbx-apikey' &&
               entry.value == 'demo-second-key',
         );
+        if (host == 'api.nasdaq.com') {
+          final usDate = DateFormat('MM/dd/yyyy');
+          return jsonResponse({
+            'data': {
+              'dividends': {
+                'rows': [
+                  {
+                    'type': 'Cash',
+                    'amount': r'$0.50',
+                    'currency': 'USD',
+                    'declarationDate': usDate.format(
+                      now.subtract(const Duration(days: 20)),
+                    ),
+                    'exOrEffDate': usDate.format(
+                      now.subtract(const Duration(days: 5)),
+                    ),
+                    'paymentDate': usDate.format(now),
+                  },
+                ],
+              },
+            },
+          });
+        }
         if (host == 'open.er-api.com') {
           return jsonResponse({
             'result': 'success',
