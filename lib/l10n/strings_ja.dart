@@ -145,7 +145,7 @@ const Map<String, String> stringsJa = {
   "assetTotalCostHelp": "現在の一株当たりの価格 × 保有株式数",
   "assetTotalRealizedPL": "実現損益",
   "assetTotalProfitHelp":
-      "合計損益 = 現在の時価評価額 + 売却手取額 − 買付総額 (手数料込み).\n損益率 = 合計損益 / 買付総額 (手数料込み) × 100%.\n\nアプリに残っている銘柄と記録のみが対象で、配当は含みません。保有銘柄の損益には一部売却分も含まれます。決済済み損益はアップグレード前から保持されている決済済みデータのみです。現在は全株売却すると銘柄と売買・配当記録が削除され、集計から外れます。そのため決済済み損益が0でも、その取引の損益がなかったことを意味せず、口座の全期間収益でもありません。保有内容の補正は純投資額と損益の基準を変えます。",
+      "合計損益 = 現在の時価評価額 + 売却手取額 − 買付総額 (手数料込み).\n損益率 = 合計損益 / 買付総額 (手数料込み) × 100%.",
   "assetTotalAssetsHelp":
       "株式資産は、現在保有している株式の時価評価額です。過去の売却手取額は現在の資産に加算しません。売却代金を現金として保有している場合は、資産ページに別途記録してください。",
   "assetOverallAssetsHelp":
@@ -153,8 +153,8 @@ const Map<String, String> stringsJa = {
   "assetTotalDividendsHelp":
       "累積税引き後の配当金 / 現在の株式市場価値。保有資産がない場合は0%を表示します。これは年換算の配当利回りではありません。",
   "assetTotalSellAmount": "売却手取額",
-  "assetCostDetailLabel": "純投資額",
-  "assetFloatProfitLabel": "含み損益",
+  "assetCostDetailLabel": "保有コスト",
+  "assetFloatProfitLabel": "保有損益",
   "assetAfterTaxDividendsLabel": "税引き後の配当金",
   "assetDividendRateLabel": "累計配当性向",
   "assetPositionRatioLabel": "資産配分",

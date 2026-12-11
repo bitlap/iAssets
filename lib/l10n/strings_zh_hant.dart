@@ -148,15 +148,14 @@ const Map<String, String> stringsZhHant = {
   'assetSelectCurrency': '選擇貨幣',
   'assetTotalCostHelp': '每股現價 × 持股數',
   'assetTotalRealizedPL': '已平倉盈虧',
-  'assetTotalProfitHelp':
-      '總盈虧＝目前持倉市值＋累計賣出淨額－累計買入成本（含手續費）；總盈虧率以累計買入成本為分母。\n\n僅統計仍保留在 App 中的股票及紀錄，不含股息。持倉股票的損益已包含部分減倉收益；已平倉損益僅來自升級前保留的平倉資料。目前全部平倉會刪除該股票及其買賣、派息紀錄，並退出彙總，因此已平倉損益可能為 0，不代表該筆交易沒有損益，也不代表帳戶歷史總報酬。校正會改變淨投入與損益基準。',
+  'assetTotalProfitHelp': '總盈虧＝目前持倉市值＋累計賣出淨額－累計買入成本（含手續費）；總盈虧率以累計買入成本為分母。',
   'assetTotalAssetsHelp': '股票總資產＝目前持倉市值。累計賣出是歷史交易流水，不計入資產；賣出所得現金若仍持有，請在資產頁記錄。',
   'assetOverallAssetsHelp':
       '資產總額＝股票目前持倉市值＋數字幣估值＋手動資產餘額（均換算為所選幣種）。累計賣出流水不另外計入；賣出所得現金若仍持有，請在資產頁記錄。',
   'assetTotalDividendsHelp': '累計稅後股息 / 股票目前持倉市值；沒有持倉時顯示 0%',
   'assetTotalSellAmount': '累計賣出淨額',
-  'assetCostDetailLabel': '持倉淨投入',
-  'assetFloatProfitLabel': '持倉股票累計盈虧',
+  'assetCostDetailLabel': '持倉成本',
+  'assetFloatProfitLabel': '持倉損益',
   'assetAfterTaxDividendsLabel': '稅後總股息',
   'assetDividendRateLabel': '累計股息佔比',
   'assetPositionRatioLabel': '資產配置',

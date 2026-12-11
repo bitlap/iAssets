@@ -155,7 +155,7 @@ const Map<String, String> stringsEn = {
   'assetTotalCostHelp': 'Current price per share × shares held',
   'assetTotalRealizedPL': 'Closed-position P&L',
   'assetTotalProfitHelp':
-      'Total P&L = current market value + net sale proceeds − total purchase cost (including fees). The return percentage uses total purchase cost as its denominator.\n\nOnly stocks and records still retained in the app are included; dividends are excluded. Open-stock P&L includes partial sales. Closed-position P&L only covers closed positions retained from before the upgrade. Closing all shares now deletes that stock and its trade/dividend records and removes them from these totals. A zero closed-position P&L therefore does not mean the trade broke even; this is not lifetime account performance. Corrections change net investment and the P&L basis.',
+      'Total P&L = current market value + net sale proceeds − total purchase cost (including fees). The return percentage uses total purchase cost as its denominator.',
   'assetTotalAssetsHelp':
       'Stock assets equal the market value of current holdings. Net sale proceeds are historical transactions, not current assets. If you still hold the cash, record it on the Assets page.',
   'assetOverallAssetsHelp':
@@ -163,8 +163,8 @@ const Map<String, String> stringsEn = {
   'assetTotalDividendsHelp':
       'Cumulative after-tax dividends / current stock market value; shows 0% when there are no holdings. This is not an annualized dividend yield.',
   'assetTotalSellAmount': 'Net Sale Proceeds',
-  'assetCostDetailLabel': 'Net Capital Invested',
-  'assetFloatProfitLabel': 'P&L on Open Stocks',
+  'assetCostDetailLabel': 'Holding Cost',
+  'assetFloatProfitLabel': 'Holding P&L',
   'assetAfterTaxDividendsLabel': 'After-tax Dividends',
   'assetDividendRateLabel': 'Cumulative Dividend Ratio',
   'assetPositionRatioLabel': 'Asset Allocation',

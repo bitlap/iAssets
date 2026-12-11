@@ -152,7 +152,7 @@ const Map<String, String> stringsCs = {
   "assetTotalCostHelp": "Aktuální cena za akcii × držené akcie",
   "assetTotalRealizedPL": "Realizovaný zisk/ztráta",
   "assetTotalProfitHelp":
-      "Celkový zisk/ztráta = Aktuální tržní hodnota + Čisté příjmy z prodeje − Celkové nákupní náklady (včetně poplatků).\nMíra výnosu = Celkový zisk/ztráta / Celkové nákupní náklady (včetně poplatků) × 100%.\n\nZapočítávají se jen akcie a záznamy zachované v aplikaci, bez dividend. Výsledek držených akcií zahrnuje částečné prodeje. Výsledek uzavřených pozic zahrnuje jen údaje zachované před aktualizací. Úplné uzavření nyní odstraní akcii a její obchodní/dividendové záznamy z těchto součtů. Nulový výsledek proto neznamená obchod bez zisku či ztráty; nejde o výnos účtu za celou historii. Opravy mění čistou investici a základ výsledku.",
+      "Celkový zisk/ztráta = Aktuální tržní hodnota + Čisté příjmy z prodeje − Celkové nákupní náklady (včetně poplatků).\nMíra výnosu = Celkový zisk/ztráta / Celkové nákupní náklady (včetně poplatků) × 100%.",
   "assetTotalAssetsHelp":
       "Akciová aktiva odpovídají tržní hodnotě aktuálně držených akcií. Čisté příjmy z minulých prodejů se k současným aktivům nepřičítají. Zbývající hotovost evidujte samostatně na stránce Aktiva.",
   "assetOverallAssetsHelp":
@@ -160,8 +160,8 @@ const Map<String, String> stringsCs = {
   "assetTotalDividendsHelp":
       "Kumulativní dividendy po zdanění / aktuální hodnota akciového trhu; ukazuje 0 %, když nejsou žádné podíly. Nejedná se o roční dividendový výnos.",
   "assetTotalSellAmount": "Čisté příjmy z prodeje",
-  "assetCostDetailLabel": "Čistý investovaný kapitál",
-  "assetFloatProfitLabel": "Nerealizovaný zisk/ztráta",
+  "assetCostDetailLabel": "Náklady na držbu",
+  "assetFloatProfitLabel": "Zisk a ztráta držených pozic",
   "assetAfterTaxDividendsLabel": "Dividendy po zdanění",
   "assetDividendRateLabel": "Kumulativní dividendový poměr",
   "assetPositionRatioLabel": "Alokace aktiv",

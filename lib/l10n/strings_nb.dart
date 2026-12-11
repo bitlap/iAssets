@@ -153,7 +153,7 @@ const Map<String, String> stringsNb = {
   "assetTotalCostHelp": "Gjeldende kurs per aksje × aksjer",
   "assetTotalRealizedPL": "Realisert gevinst/tap",
   "assetTotalProfitHelp":
-      "Samlet gevinst/tap = Gjeldende markedsverdi + Netto salgsproveny − Samlet kjøpskostnad (inkludert gebyrer).\nAvkastning = Samlet gevinst/tap / Samlet kjøpskostnad (inkludert gebyrer) × 100%.\n\nBare aksjer og poster som fortsatt er lagret i appen tas med, uten utbytte. Resultatet for aksjer som beholdes inkluderer delvise salg. Resultatet for lukkede posisjoner omfatter bare data bevart fra før oppgraderingen. Full lukking sletter nå aksjen og handels-/utbyttepostene fra disse summene. Et lukket resultat på 0 betyr derfor ikke at handelen gikk i null; dette er ikke kontoens avkastning for hele perioden. Korrigeringer endrer nettoinvesteringen og resultatgrunnlaget.",
+      "Samlet gevinst/tap = Gjeldende markedsverdi + Netto salgsproveny − Samlet kjøpskostnad (inkludert gebyrer).\nAvkastning = Samlet gevinst/tap / Samlet kjøpskostnad (inkludert gebyrer) × 100%.",
   "assetTotalAssetsHelp":
       "Aksjeverdien er markedsverdien av aksjene du eier nå. Netto proveny fra tidligere salg legges ikke til dagens eiendeler. Registrer gjenværende kontanter separat på siden Eiendeler.",
   "assetOverallAssetsHelp":
@@ -161,8 +161,8 @@ const Map<String, String> stringsNb = {
   "assetTotalDividendsHelp":
       "Akkumulert utbytte etter skatt / nåværende børsverdi; viser 0 % når det ikke er beholdning. Dette er ikke et årlig utbytteavkastning.",
   "assetTotalSellAmount": "Netto salgsproveny",
-  "assetCostDetailLabel": "Netto investert kapital",
-  "assetFloatProfitLabel": "Urealisert gevinst/tap",
+  "assetCostDetailLabel": "Kostpris for beholdninger",
+  "assetFloatProfitLabel": "Gevinst/tap på beholdninger",
   "assetAfterTaxDividendsLabel": "Utbytte etter skatt",
   "assetDividendRateLabel": "Kumulativt utbytteforhold",
   "assetPositionRatioLabel": "Fordeling av aktiva",

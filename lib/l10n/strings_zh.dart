@@ -148,15 +148,14 @@ const Map<String, String> stringsZh = {
   'assetSelectCurrency': '选择货币',
   'assetTotalCostHelp': '每股现价 × 持仓股数',
   'assetTotalRealizedPL': '已平仓盈亏',
-  'assetTotalProfitHelp':
-      '总盈亏＝当前持仓市值＋累计卖出净额－累计买入成本（含手续费）；总盈亏率以累计买入成本为分母。\n\n仅统计仍保留在 App 中的股票及记录，不含股息。持仓股票的盈亏已包含部分减仓收益；已平仓盈亏仅来自升级前保留的平仓数据。现在全部平仓会删除该股票及其买卖、派息记录，并退出汇总，因此已平仓盈亏可能为 0，不代表该笔交易没有盈亏，也不代表账户历史总收益。校正会改变净投入和盈亏基准。',
+  'assetTotalProfitHelp': '总盈亏＝当前持仓市值＋累计卖出净额－累计买入成本（含手续费）；总盈亏率以累计买入成本为分母。',
   'assetTotalAssetsHelp': '股票总资产＝当前持仓市值。累计卖出是历史交易流水，不计入资产；卖出所得现金如仍持有，请在资产页记录。',
   'assetOverallAssetsHelp':
       '资产总额＝股票当前持仓市值＋数字币估值＋手动资产余额（均换算为所选币种）。累计卖出流水不单独计入；卖出所得现金如仍持有，请在资产页记录。',
   'assetTotalDividendsHelp': '累计税后股息 / 股票当前持仓市值；没有持仓时显示 0%',
   'assetTotalSellAmount': '累计卖出净额',
-  'assetCostDetailLabel': '持仓净投入',
-  'assetFloatProfitLabel': '持仓股票累计盈亏',
+  'assetCostDetailLabel': '持仓成本',
+  'assetFloatProfitLabel': '持仓盈亏',
   'assetAfterTaxDividendsLabel': '税后总股息',
   'assetDividendRateLabel': '累计股息占比',
   'assetPositionRatioLabel': '资产分布',

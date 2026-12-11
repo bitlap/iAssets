@@ -156,7 +156,7 @@ const Map<String, String> stringsTr = {
   "assetTotalCostHelp": "Hisse başına güncel fiyat × elde tutulan hisseler",
   "assetTotalRealizedPL": "Gerçekleşmiş kâr/zarar",
   "assetTotalProfitHelp":
-      "Toplam kâr/zarar = Güncel piyasa değeri + Net satış hasılatı − Toplam alış maliyeti (ücretler dahil).\nGetiri oranı = Toplam kâr/zarar / Toplam alış maliyeti (ücretler dahil) × 100%.\n\nYalnızca uygulamada tutulan hisseler ve kayıtlar sayılır; temettüler hariçtir. Elde tutulan hisselerin kâr/zararı kısmi satışları içerir. Kapanmış pozisyon kâr/zararı yalnızca yükseltme öncesinden korunan verileri kapsar. Artık tam kapatma, hisseyi ve işlem/temettü kayıtlarını bu toplamlardan siler. Bu nedenle 0, işlemin başa baş olduğu anlamına gelmez; bu, hesabın tüm geçmiş performansı değildir. Düzeltmeler net yatırımı ve kâr/zarar temelini değiştirir.",
+      "Toplam kâr/zarar = Güncel piyasa değeri + Net satış hasılatı − Toplam alış maliyeti (ücretler dahil).\nGetiri oranı = Toplam kâr/zarar / Toplam alış maliyeti (ücretler dahil) × 100%.",
   "assetTotalAssetsHelp":
       "Hisse varlıkları, şu anda tutulan hisselerin piyasa değeridir. Geçmiş satışların net hasılatı mevcut varlıklara eklenmez. Hâlâ elinizde bulunan nakdi Varlıklar sayfasında ayrıca kaydedin.",
   "assetOverallAssetsHelp":
@@ -164,8 +164,8 @@ const Map<String, String> stringsTr = {
   "assetTotalDividendsHelp":
       "Kümülatif vergi sonrası temettüler / mevcut borsa değeri; hiç varlık olmadığında %0'ı gösterir. Bu yıllık temettü getirisi değil.",
   "assetTotalSellAmount": "Net satış hasılatı",
-  "assetCostDetailLabel": "Net yatırılan sermaye",
-  "assetFloatProfitLabel": "Gerçekleşmemiş kâr/zarar",
+  "assetCostDetailLabel": "Pozisyon Maliyeti",
+  "assetFloatProfitLabel": "Pozisyon Kâr/Zararı",
   "assetAfterTaxDividendsLabel": "Vergi Sonrası Temettüler",
   "assetDividendRateLabel": "Kümülatif Temettü Oranı",
   "assetPositionRatioLabel": "Varlık Tahsisi",

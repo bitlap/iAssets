@@ -145,7 +145,7 @@ const Map<String, String> stringsKo = {
   "assetTotalCostHelp": "주당 현재 가격 × 보유 주식 수",
   "assetTotalRealizedPL": "실현손익",
   "assetTotalProfitHelp":
-      "총손익 = 현재 평가금액 + 순매도대금 − 총매수금액 (수수료 포함).\n수익률 = 총손익 / 총매수금액 (수수료 포함) × 100%.\n\n앱에 남아 있는 종목과 기록만 집계하며 배당은 제외합니다. 보유 종목 손익에는 일부 매도 손익도 포함됩니다. 청산 손익은 업그레이드 전부터 보존된 청산 데이터만 반영합니다. 현재 전량 매도하면 해당 종목과 매매·배당 기록이 삭제되어 집계에서 제외됩니다. 따라서 청산 손익이 0이어도 거래 손익이 없었다는 뜻이 아니며, 계좌의 전체 기간 수익도 아닙니다. 보정은 순투자액과 손익 기준을 변경합니다.",
+      "총손익 = 현재 평가금액 + 순매도대금 − 총매수금액 (수수료 포함).\n수익률 = 총손익 / 총매수금액 (수수료 포함) × 100%.",
   "assetTotalAssetsHelp":
       "주식 자산은 현재 보유 주식의 평가금액입니다. 과거 순매도대금은 현재 자산에 더하지 않습니다. 매도대금을 현금으로 보유 중이면 자산 페이지에 별도로 기록하세요.",
   "assetOverallAssetsHelp":
@@ -153,8 +153,8 @@ const Map<String, String> stringsKo = {
   "assetTotalDividendsHelp":
       "누적 세후 배당금 / 현재 주식 시장 가치 보유자산이 없을 경우 0%로 표시됩니다. 이는 연간 배당수익률이 아닙니다.",
   "assetTotalSellAmount": "순매도대금",
-  "assetCostDetailLabel": "순투자금",
-  "assetFloatProfitLabel": "미실현손익",
+  "assetCostDetailLabel": "보유 원가",
+  "assetFloatProfitLabel": "보유 손익",
   "assetAfterTaxDividendsLabel": "세후 배당금",
   "assetDividendRateLabel": "누적배당비율",
   "assetPositionRatioLabel": "자산배분",

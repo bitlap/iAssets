@@ -157,7 +157,7 @@ const Map<String, String> stringsPtPt = {
   "assetTotalCostHelp": "Preço atual por ação × ações detidas",
   "assetTotalRealizedPL": "Lucro/prejuízo realizado",
   "assetTotalProfitHelp":
-      "Lucro/prejuízo total = Valor de mercado atual + Receita líquida de vendas − Custo total de compra (incluindo comissões).\nRentabilidade = Lucro/prejuízo total / Custo total de compra (incluindo comissões) × 100%.\n\nSão incluídas apenas ações e registos mantidos na app, sem dividendos. O resultado das ações em carteira inclui vendas parciais. O resultado de posições encerradas abrange apenas dados preservados antes da atualização. Encerrar toda a posição elimina agora a ação e os seus registos de operações e dividendos destes totais. Um resultado encerrado de 0 não significa que a operação não teve lucro nem prejuízo; não é o desempenho histórico da conta. As correções alteram o investimento líquido e a base do resultado.",
+      "Lucro/prejuízo total = Valor de mercado atual + Receita líquida de vendas − Custo total de compra (incluindo comissões).\nRentabilidade = Lucro/prejuízo total / Custo total de compra (incluindo comissões) × 100%.",
   "assetTotalAssetsHelp":
       "Os ativos em ações equivalem ao valor de mercado das ações detidas atualmente. A receita líquida de vendas anteriores não é somada aos ativos atuais. Registe separadamente o dinheiro que ainda detém na página Ativos.",
   "assetOverallAssetsHelp":
@@ -165,8 +165,8 @@ const Map<String, String> stringsPtPt = {
   "assetTotalDividendsHelp":
       "Dividendos acumulados após impostos/valor atual do mercado bolsista; mostra 0% quando não há participações. Este não é um rendimento de dividendos anualizado.",
   "assetTotalSellAmount": "Receita líquida de vendas",
-  "assetCostDetailLabel": "Capital líquido investido",
-  "assetFloatProfitLabel": "Lucro/prejuízo não realizado",
+  "assetCostDetailLabel": "Custo das posições",
+  "assetFloatProfitLabel": "Ganhos/perdas das posições",
   "assetAfterTaxDividendsLabel": "Dividendos após impostos",
   "assetDividendRateLabel": "Taxa de Dividendos Cumulativos",
   "assetPositionRatioLabel": "Alocação de ativos",

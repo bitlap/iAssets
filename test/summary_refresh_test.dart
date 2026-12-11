@@ -261,8 +261,9 @@ void main() {
         await tester.tap(find.byIcon(Icons.help_outline).at(1));
         await tester.pumpAndSettle();
         expect(find.text(StockConfig.assetTotalProfitHelp), findsOneWidget);
-        expect(find.text(StockConfig.assetFloatProfitLabel), findsOneWidget);
-        expect(find.text(StockConfig.assetTotalRealizedPL), findsOneWidget);
+        expect(find.text(StockConfig.assetCostDetailLabel), findsOneWidget);
+        expect(find.text(StockConfig.assetFloatProfitLabel), findsNothing);
+        expect(find.text(StockConfig.assetTotalRealizedPL), findsNothing);
         expect(tester.takeException(), isNull);
         Navigator.of(
           tester.element(find.text(StockConfig.assetTotalProfitHelp)),

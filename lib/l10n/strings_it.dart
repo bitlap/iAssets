@@ -156,7 +156,7 @@ const Map<String, String> stringsIt = {
   "assetTotalCostHelp": "Prezzo attuale per azione × azioni possedute",
   "assetTotalRealizedPL": "Guadagni/perdite realizzati",
   "assetTotalProfitHelp":
-      "Profitto/perdita totale = Valore di mercato attuale + Ricavi netti delle vendite − Costo totale degli acquisti (commissioni incluse).\nRendimento = Profitto/perdita totale / Costo totale degli acquisti (commissioni incluse) × 100%.\n\nSono inclusi solo titoli e registrazioni conservati nell’app, esclusi i dividendi. Il risultato dei titoli detenuti include le vendite parziali. Il risultato delle posizioni chiuse comprende solo dati conservati prima dell’aggiornamento. La chiusura totale ora elimina il titolo e le sue registrazioni di operazioni e dividendi da questi totali. Un risultato chiuso pari a 0 non indica quindi un’operazione in pareggio; non è la performance storica del conto. Le correzioni modificano l’investimento netto e la base del risultato.",
+      "Profitto/perdita totale = Valore di mercato attuale + Ricavi netti delle vendite − Costo totale degli acquisti (commissioni incluse).\nRendimento = Profitto/perdita totale / Costo totale degli acquisti (commissioni incluse) × 100%.",
   "assetTotalAssetsHelp":
       "Il patrimonio azionario corrisponde al valore di mercato delle azioni attualmente detenute. I ricavi netti delle vendite passate non vengono aggiunti al patrimonio attuale. Registra separatamente la liquidità ancora detenuta nella pagina Patrimonio.",
   "assetOverallAssetsHelp":
@@ -164,8 +164,8 @@ const Map<String, String> stringsIt = {
   "assetTotalDividendsHelp":
       "Dividendi cumulativi al netto delle imposte/valore corrente del mercato azionario; mostra 0% quando non ci sono partecipazioni. Questo non è un rendimento da dividendi annualizzato.",
   "assetTotalSellAmount": "Ricavi netti delle vendite",
-  "assetCostDetailLabel": "Capitale netto investito",
-  "assetFloatProfitLabel": "Guadagni/perdite non realizzati",
+  "assetCostDetailLabel": "Costo delle posizioni",
+  "assetFloatProfitLabel": "Profitti/perdite delle posizioni",
   "assetAfterTaxDividendsLabel": "Dividendi al netto delle imposte",
   "assetDividendRateLabel": "Rapporto dividendi cumulativi",
   "assetPositionRatioLabel": "Allocazione delle risorse",
