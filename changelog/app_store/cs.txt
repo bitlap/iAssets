@@ -1,4 +1,4 @@
-iAssets: Přehled majetku
+iAssets: Majetek a dividendy
 
 Sledujte akcie, krypto, hotovost a vklady v iAssets. Zaznamenávejte obchody a dividendy, kontrolujte termíny výplat a celkovou hodnotu, rozložení i výsledky svých aktiv.
 

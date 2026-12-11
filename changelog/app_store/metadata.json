@@ -48,7 +48,7 @@
     },
     "de-DE": {
       "app_language": "de",
-      "name": "iAssets: Vermögensübersicht",
+      "name": "iAssets: Vermögen & Dividenden",
       "subtitle": "Aktien, Dividenden & Krypto",
       "promotional_text": "Vermögensverteilung und Dividendentermine im Blick. Tatsächliche Zahlungen selbst erfassen. Krypto-Funktionen erfordern Pro."
     },
@@ -72,7 +72,7 @@
     },
     "ru": {
       "app_language": "ru",
-      "name": "iAssets: Учёт активов",
+      "name": "iAssets: Активы и дивиденды",
       "subtitle": "Акции, дивиденды и крипто",
       "promotional_text": "Смотрите распределение активов и даты дивидендов. Записывайте фактические поступления. Для криптовалютных функций нужен Pro."
     },
@@ -84,13 +84,13 @@
     },
     "hi": {
       "app_language": "hi",
-      "name": "iAssets: संपत्ति प्रबंधन",
+      "name": "iAssets: संपत्ति और लाभांश",
       "subtitle": "शेयर, लाभांश और क्रिप्टो",
       "promotional_text": "संपत्ति का आवंटन और लाभांश की तारीखें देखें। वास्तविक प्राप्तियाँ दर्ज करें। क्रिप्टो सुविधाओं के लिए Pro ज़रूरी है।"
     },
     "id": {
       "app_language": "id",
-      "name": "iAssets: Pantau aset",
+      "name": "iAssets: Aset dan dividen",
       "subtitle": "Saham, dividen & kripto",
       "promotional_text": "Lihat alokasi aset dan jadwal dividen, lalu catat pembayaran yang diterima. Fitur kripto memerlukan Pro."
     },
@@ -108,13 +108,13 @@
     },
     "tr": {
       "app_language": "tr",
-      "name": "iAssets: Varlık takibi",
+      "name": "iAssets: Varlık ve temettü",
       "subtitle": "Hisse, temettü ve kripto",
       "promotional_text": "Varlık dağılımını ve temettü takvimini görün, gerçekleşen ödemeleri kaydedin. Kripto özellikleri Pro gerektirir."
     },
     "nl-NL": {
       "app_language": "nl",
-      "name": "iAssets: Vermogensoverzicht",
+      "name": "iAssets: Vermogen & dividend",
       "subtitle": "Aandelen, dividend en crypto",
       "promotional_text": "Bekijk uw vermogensverdeling en dividenddata. Leg ontvangen betalingen vast. Cryptofuncties vereisen Pro."
     },
@@ -132,7 +132,7 @@
     },
     "uk": {
       "app_language": "uk",
-      "name": "iAssets: Облік активів",
+      "name": "iAssets: Активи та дивіденди",
       "subtitle": "Акції, дивіденди та крипто",
       "promotional_text": "Переглядайте розподіл активів і дати дивідендів. Записуйте фактичні надходження. Криптовалютні функції потребують Pro."
     },
@@ -180,7 +180,7 @@
     },
     "cs": {
       "app_language": "cs",
-      "name": "iAssets: Přehled majetku",
+      "name": "iAssets: Majetek a dividendy",
       "subtitle": "Akcie, dividendy a krypto",
       "promotional_text": "Sledujte rozložení aktiv a termíny dividend. Zaznamenávejte přijaté platby. Kryptofunkce vyžadují Pro."
     },

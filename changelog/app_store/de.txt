@@ -1,4 +1,4 @@
-iAssets: Vermögensübersicht
+iAssets: Vermögen & Dividenden
 
 Aktien, Krypto, Bargeld und Einlagen in iAssets im Blick behalten. Erfassen Sie Käufe, Verkäufe und Dividenden und sehen Sie Termine, Gesamtwerte, Verteilung und Ergebnisse.
 

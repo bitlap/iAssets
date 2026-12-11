@@ -1,4 +1,4 @@
-iAssets: Vermogensoverzicht
+iAssets: Vermogen & dividend
 
 Volg aandelen, crypto, contant geld en deposito’s in iAssets. Leg transacties en dividenden vast en bekijk betaaldata, de totale waarde, verdeling en resultaten van uw bezittingen.
 

@@ -9,7 +9,7 @@
   "es": "activos,patrimonio,inversión,finanzas,divisas,análisis",
   "pt_BR": "ativos,carteira,investimentos,finanças,câmbio,análise",
   "it": "patrimonio,investimenti,finanza,valute,analisi",
-  "ru": "активы,портфель,инвестиции,финансы,валюта,анализ",
+  "ru": "портфель,инвестиции,финансы,валюта,анализ",
   "ar": "محفظة,استثمار,مالية,عملات,ثروة,تحليل",
   "hi": "पोर्टफोलियो,निवेश,वित्त,मुद्रा",
   "id": "portofolio,investasi,keuangan,kurs,kekayaan,analisis",
@@ -19,7 +19,7 @@
   "nl": "portefeuille,beleggen,financiën,valuta,analyse",
   "pl": "aktywa,inwestycje,finanse,waluty,majątek,analiza",
   "pt_PT": "ativos,carteira,investimentos,finanças,câmbio,análise",
-  "uk": "активи,портфель,інвестиції,фінанси,валюта,аналіз",
+  "uk": "портфель,інвестиції,фінанси,валюта,аналіз",
   "ms": "portfolio,pelaburan,kewangan,mata wang,kekayaan,analisis",
   "fil": "portfolio,pamumuhunan,pananalapi,pera,pagsusuri",
   "bn": "পোর্টফোলিও,বিনিয়োগ,অর্থ,মুদ্রা",
@@ -29,7 +29,7 @@
   "da": "formue,portefølje,investering,finans,valuta,analyse",
   "nb": "formue,portefølje,investering,finans,valuta,analyse",
   "fi": "varat,varallisuus,salkku,sijoitukset,talous,valuutat,analyysi",
-  "cs": "aktiva,majetek,portfolio,investice,finance,měny,analýza",
+  "cs": "aktiva,portfolio,investice,finance,měny,analýza",
   "ro": "avere,portofoliu,investiții,finanțe,valută,analiză",
   "el": "περιουσία,επενδύσεις,οικονομικά,νομίσματα,ανάλυση"
 }
