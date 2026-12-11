@@ -2,6 +2,16 @@ import '../models/dividend_announcement.dart';
 import '../models/stock_model.dart';
 import 'stock_calculator.dart';
 
+/// 后续日程按自然日筛选，包含今天；有限范围的结束日不包含在内。
+bool isUpcomingDividendDate(DateTime? date, DateTime today, int? days) {
+  if (date == null || (days != null && days < 1)) return false;
+  final start = DateTime(today.year, today.month, today.day);
+  final day = DateTime(date.year, date.month, date.day);
+  return !day.isBefore(start) &&
+      (days == null ||
+          day.isBefore(DateTime(start.year, start.month, start.day + days)));
+}
+
 /// 只有交易历史能完整回放到当前持仓时，才自动回放除息日前参考股数。
 /// 拆股及券商实际资格仍需用户确认，人工校正优先且不改历史持仓。
 double? dividendReferenceShares(

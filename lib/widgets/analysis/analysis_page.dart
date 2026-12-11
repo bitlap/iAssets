@@ -71,6 +71,7 @@ class AnalysisPageState extends State<AnalysisPage>
   DateTime _selected = DateUtils.dateOnly(DateTime.now());
   late DateTime _month = DateTime(_selected.year, _selected.month);
   int _year = DateTime.now().year;
+  int? _upcomingDays = 30;
   String _requestedStocks = '';
   DateTime? _lastDataRequest;
   String get _signature => widget.stocks
@@ -429,14 +430,16 @@ class AnalysisPageState extends State<AnalysisPage>
               _sameDay(e.$2.calendarDate!, _selected),
         )
         .toList();
+    final today = DateUtils.dateOnly(DateTime.now());
     final upcoming =
         _announcements
             .where(
               (e) =>
                   !_recorded(e.$2) &&
-                  e.$2.calendarDate != null &&
-                  !e.$2.calendarDate!.isBefore(
-                    DateUtils.dateOnly(DateTime.now()),
+                  isUpcomingDividendDate(
+                    e.$2.calendarDate,
+                    today,
+                    _upcomingDays,
                   ) &&
                   !_sameDay(e.$2.calendarDate!, _selected),
             )
@@ -559,15 +562,51 @@ class AnalysisPageState extends State<AnalysisPage>
           icon: Icons.event_available_outlined,
           title: L10n.t('analysisNoEvents'),
         ),
-      if (upcoming.isNotEmpty) ...[
-        _gap(),
-        _heading(L10n.t('analysisUpcoming')),
-        _gap(),
-        _cardList([
-          for (final (stock, row) in upcoming.take(3))
-            _announcementCard(stock, row),
-        ]),
-      ],
+      _gap(),
+      _heading(L10n.t('analysisUpcoming')),
+      _gap(),
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            for (final (index, entry) in <(int?, String)>[
+              (7, 'profitRange7d'),
+              (30, 'profitRange30d'),
+              (180, 'profitRange180d'),
+              (null, 'marketAll'),
+            ].indexed) ...[
+              if (index > 0) const SizedBox(width: AppLayout.sectionGap),
+              FilterPill(
+                key: ValueKey('upcoming-range-${entry.$1 ?? 'all'}'),
+                label: L10n.t(entry.$2),
+                selected: _upcomingDays == entry.$1,
+                onTap: () => setState(() => _upcomingDays = entry.$1),
+              ),
+            ],
+          ],
+        ),
+      ),
+      _gap(),
+      Text(
+        _upcomingDays == null
+            ? '≥ ${DateFormat.yMd(L10n.intlLocale).format(today)}'
+            : '${DateFormat.yMd(L10n.intlLocale).format(today)} – '
+                  '${DateFormat.yMd(L10n.intlLocale).format(DateTime(today.year, today.month, today.day + _upcomingDays! - 1))}',
+        style: TextStyles.caption,
+      ),
+      _gap(),
+      if (upcoming.isNotEmpty)
+        KeyedSubtree(
+          key: const ValueKey('upcoming-announcements'),
+          child: _cardList([
+            for (final (stock, row) in upcoming) _announcementCard(stock, row),
+          ]),
+        )
+      else
+        EmptyStateWidget(
+          icon: Icons.event_available_outlined,
+          title: L10n.t('profitNoData'),
+        ),
       if (received.$2 || forecast.$2) ...[
         _gap(),
         Text(L10n.t('analysisPartialData'), style: TextStyles.caption),

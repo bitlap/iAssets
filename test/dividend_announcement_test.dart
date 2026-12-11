@@ -37,6 +37,19 @@ StockModel stock({
 
 void main() {
   final now = DateTime(2026, 12, 11);
+  test('后续日程包含今天及范围最后一天，排除过去和结束边界，全部不设上限', () {
+    final today = DateTime(2026, 12, 11, 23, 59);
+    DateTime day(int offset) => DateTime(2026, 12, 11 + offset);
+    for (final days in [7, 30, 180]) {
+      expect(isUpcomingDividendDate(day(-1), today, days), isFalse);
+      expect(isUpcomingDividendDate(day(0), today, days), isTrue);
+      expect(isUpcomingDividendDate(day(days - 1), today, days), isTrue);
+      expect(isUpcomingDividendDate(day(days), today, days), isFalse);
+    }
+    expect(isUpcomingDividendDate(day(1000), today, null), isTrue);
+    expect(isUpcomingDividendDate(day(-1), today, null), isFalse);
+    expect(isUpcomingDividendDate(null, today, null), isFalse);
+  });
   for (final stockStatus in [200, 404]) {
     test('普通股接口为空或失败仍查询 ETF，保留 ETF 来源链接：$stockStatus', () async {
       final uris = <Uri>[];

@@ -21,14 +21,15 @@ import 'support/core_fixtures.dart';
 
 class FixtureDividendService extends DividendAnnouncementService {
   final DividendAnnouncement announcement;
-  FixtureDividendService(this.announcement)
+  final List<DividendAnnouncement> additional;
+  FixtureDividendService(this.announcement, {this.additional = const []})
     : super(client: MockClient((_) async => http.Response('', 404)));
   @override
   Future<DividendAnnouncementResult> fetch(
     StockModel stock, {
     bool force = false,
   }) async => DividendAnnouncementResult(
-    [announcement],
+    [announcement, ...additional],
     DividendSourceStatus.available,
     requestedAt: announcement.fetchedAt,
   );
@@ -42,6 +43,71 @@ void main() {
   });
   tearDownAll(() async {
     await directory.delete(recursive: true);
+  });
+  testWidgets('后续日程按时间范围筛选且不再截断三条', (tester) async {
+    tester.view.physicalSize = const Size(400, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    L10n.applyLanguage('zh');
+    final now = DateTime.now();
+    final events = [
+      for (final offset in [1, 2, 3, 4, 6, 7, 29, 30, 179, 180, -1])
+        DividendAnnouncement(
+          symbol: 'AAPL',
+          source: 'test',
+          sourceUrl: 'https://example.com',
+          fetchedAt: now,
+          paymentDate: DateTime(now.year, now.month, now.day + offset),
+          amount: .5,
+          currency: 'USD',
+        ),
+    ];
+    final service = FixtureDividendService(
+      events.first,
+      additional: events.skip(1).toList(),
+    );
+    addTearDown(service.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: Scaffold(
+          body: AnalysisPage(
+            stocks: [stock(symbol: 'AAPL')],
+            operations: const {},
+            dividends: const {},
+            currency: 'USD',
+            active: true,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            service: service,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+    );
+    await tester.pumpAndSettle();
+    Finder cards() => find.descendant(
+      of: find.byKey(const ValueKey('upcoming-announcements')),
+      matching: find.byType(InkWell),
+    );
+    expect(cards(), findsNWidgets(7));
+    for (final (range, count) in [
+      ('7', 5),
+      ('180', 9),
+      ('all', 10),
+      ('30', 7),
+    ]) {
+      final button = find.byKey(ValueKey('upcoming-range-$range'));
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(cards(), findsNWidgets(count), reason: range);
+    }
+    expect(tester.takeException(), isNull);
   });
   for (final (width, height, scale) in [
     (320.0, 667.0, 1.0),
