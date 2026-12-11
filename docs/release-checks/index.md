@@ -6,8 +6,8 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
-| GitHub源码 | v3.0.0 tag/Release已公开且为Latest，源码246fde8 | [正式源码与送审](3.0.0-55-app-store.md) |
-| App Store | 3.0.0（55）WAITING_FOR_REVIEW，审核通过后自动发布，尚未确认上架 | [本轮送审](3.0.0-55-app-store.md) |
+| GitHub源码 | v3.0.0 tag 固定源码246fde8；公开 Release 正文已精简为中英繁六项 | [文案修订](3.0.0-55-copy-refresh.md) |
+| App Store | 3.0.0（55）文案精简后重新送审：WAITING_FOR_REVIEW，审核通过后自动发布，尚未确认上架 | [文案修订与重新送审](3.0.0-55-copy-refresh.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
 | 文档与图片 | 默认英文README及中文入口；36张原图，32商店locale各设备六张，共384张均已核对 | [映射与证据](3.0.0-55-app-store.md) |
 | 待验证 | 审核及实际下载、真机、隐私标签UI独立回读、云同步、购买及母语者审校 | [检查边界](3.0.0-55-app-store.md) |
