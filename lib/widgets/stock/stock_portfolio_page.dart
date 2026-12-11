@@ -116,7 +116,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   bool _isForeground = true;
   Future<void>? _refreshInFlight;
 
-  /// 今日盈亏基线（存于 defaultCurrency 的总盈亏）
+  /// 今日盈亏基线（剔除校正账面差额后的持仓盈亏，存于 defaultCurrency）
   double _todayBaseline = 0;
 
   // 排序状态
@@ -416,7 +416,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   double get totalRealizedPL => _assetSummary.totalRealizedPL;
   double get totalProfitPercent => _assetSummary.totalProfitPercent;
 
-  /// 今日盈亏 = 当前总盈亏 − 基线（已换算到当前币种）
+  /// 今日盈亏 = 剔除校正账面差额后的持仓盈亏 − 同口径基线（换算到当前币种）
   double get todayProfit {
     final baseline = CurrencyUtil.convertCurrency(
       _todayBaseline,

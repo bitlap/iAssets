@@ -128,7 +128,7 @@ const Map<String, String> stringsUk = {
       "Лондонські котирування / резервні котирування для Японії, Кореї та OTC (може бути відкладено)",
   "dataSourceDescStockLogos":
       "логотипи компаній; Пекінські акції можуть повернутися до веб-сайтів компаній",
-  "dataSourceDescExchangeRate": "Курси валют у реальному часі",
+  "dataSourceDescExchangeRate": "Дані валютних курсів",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent Котирування акцій",
@@ -136,7 +136,7 @@ const Map<String, String> stringsUk = {
   "assetTotalAssets": "Загальні активи",
   "assetTodayProfit": "Прибуток/збиток за день",
   "assetTodayProfitHelp":
-      "Сьогоднішній P&L — це поточний загальний P&L мінус базовий рівень P&L на 9:00 за східним часом. Межа відповідає літньому часу США.",
+      "Результат за сьогодні — результат утримуваних акцій без накопичених облікових різниць від коригувань позицій, мінус база торгового дня на 9:00 за східним часом США. База розраховується так само й враховує перехід США на літній час.",
   "assetTotalCost": "Ринкова вартість",
   "assetTotalProfit": "Прибуток/збиток за позиціями",
   "assetTotalDividends": "Загальні дивіденди",

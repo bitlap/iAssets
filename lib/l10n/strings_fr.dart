@@ -131,7 +131,7 @@ const Map<String, String> stringsFr = {
       "Cotations de Londres / cotations de sauvegarde pour le Japon, la Corée et l'OTC (peut être retardée)",
   "dataSourceDescStockLogos":
       "Logos d'entreprise ; Les actions de Pékin peuvent se rabattre sur les sites Web des entreprises",
-  "dataSourceDescExchangeRate": "Taux de change en temps réel",
+  "dataSourceDescExchangeRate": "Données de change",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Cotations boursières de la société Tencent",
@@ -139,7 +139,7 @@ const Map<String, String> stringsFr = {
   "assetTotalAssets": "Actif total",
   "assetTodayProfit": "Gain/perte du jour",
   "assetTodayProfitHelp":
-      "Le P&L d’aujourd’hui correspond au total actuel P&L moins la ligne de base P&L à 9h00, heure de l’Est. La frontière suit l’heure d’été aux États-Unis.",
+      "Le résultat du jour correspond au résultat des positions détenues, hors écarts comptables cumulés des ajustements, moins la référence de la journée à 9 h, heure de l’Est. Cette référence utilise le même calcul et suit l’heure d’été américaine.",
   "assetTotalCost": "Valeur marchande",
   "assetTotalProfit": "Pertes et profits des positions",
   "assetTotalDividends": "Dividendes totaux",

@@ -127,7 +127,7 @@ const Map<String, String> stringsMs = {
       "Sebut harga London / sebut harga sandaran untuk Jepun, Korea dan OTC (mungkin ditangguhkan)",
   "dataSourceDescStockLogos":
       "Logo syarikat; Saham Beijing boleh jatuh kembali ke laman web syarikat",
-  "dataSourceDescExchangeRate": "Kadar pertukaran masa nyata",
+  "dataSourceDescExchangeRate": "Data kadar pertukaran",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Sebut Harga Saham Tencent",
@@ -135,7 +135,7 @@ const Map<String, String> stringsMs = {
   "assetTotalAssets": "Jumlah Aset",
   "assetTodayProfit": "Untung/rugi hari ini",
   "assetTodayProfitHelp":
-      "P&L hari ini ialah jumlah P&L semasa tolak garis dasar P&L pada 9:00 PG Waktu Timur. Sempadan itu mengikuti waktu penjimatan siang A.S.",
+      "Untung/rugi hari ini ialah untung/rugi saham yang masih dipegang tanpa perbezaan perakaunan terkumpul daripada pelarasan pegangan, ditolak garis dasar hari dagangan pada 9 pagi Waktu Timur AS. Garis dasar menggunakan pengiraan yang sama dan mengikut waktu musim panas AS.",
   "assetTotalCost": "Nilai Pasaran",
   "assetTotalProfit": "Untung/Rugi Pegangan",
   "assetTotalDividends": "Jumlah Dividen",

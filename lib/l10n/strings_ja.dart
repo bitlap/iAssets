@@ -119,7 +119,7 @@ const Map<String, String> stringsJa = {
   "dataSourceDescTencent": "リアルタイム相場/変動",
   "dataSourceDescYahoo": "ロンドン相場 / 日本、韓国、OTC のバックアップ相場 (遅延する可能性があります)",
   "dataSourceDescStockLogos": "会社のロゴ。北京株は企業ウェブサイトに戻る可能性がある",
-  "dataSourceDescExchangeRate": "リアルタイムの為替レート",
+  "dataSourceDescExchangeRate": "為替レート情報",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent 株価情報",
@@ -127,7 +127,7 @@ const Map<String, String> stringsJa = {
   "assetTotalAssets": "総資産",
   "assetTodayProfit": "本日の損益",
   "assetTodayProfitHelp":
-      "今日の P&L は、現在の合計 P&L から東部時間午前 9 時のベースライン P&L を引いたものです。境界は米国の夏時間に従います。",
+      "本日の損益は、累積した保有補正による帳簿上の差額を除いた保有損益から、米国東部時間午前9時の取引日基準値を差し引いた額です。基準値も同じ方法で計算し、米国の夏時間に対応します。",
   "assetTotalCost": "市場価値",
   "assetTotalProfit": "保有損益",
   "assetTotalDividends": "配当金総額",

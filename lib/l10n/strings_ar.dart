@@ -126,7 +126,7 @@ const Map<String, String> stringsAr = {
       "عروض أسعار لندن / عروض الأسعار الاحتياطية لليابان وكوريا وOTC (قد تتأخر)",
   "dataSourceDescStockLogos":
       "شعارات الشركة؛ يمكن أن تعود أسهم بكين إلى مواقع الشركة",
-  "dataSourceDescExchangeRate": "أسعار الصرف في الوقت الحقيقي",
+  "dataSourceDescExchangeRate": "بيانات أسعار الصرف",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "أسعار الأسهم Tencent",
@@ -134,7 +134,7 @@ const Map<String, String> stringsAr = {
   "assetTotalAssets": "إجمالي الأصول",
   "assetTodayProfit": "الربح والخسارة اليوم",
   "assetTodayProfitHelp":
-      "P&L اليوم هو إجمالي P&L الحالي مطروحًا منه خط الأساس P&L في الساعة 9:00 صباحًا بالتوقيت الشرقي. تتبع الحدود التوقيت الصيفي للولايات المتحدة.",
+      "ربح أو خسارة اليوم هو ربح أو خسارة الحيازات بعد استبعاد الفروق الدفترية التراكمية لتصحيحات الحيازات، ناقص خط أساس يوم التداول عند التاسعة صباحًا بالتوقيت الشرقي الأمريكي. يُحسب خط الأساس بالطريقة نفسها ويتبع التوقيت الصيفي الأمريكي.",
   "assetTotalCost": "القيمة السوقية",
   "assetTotalProfit": "ربح وخسارة الحيازة",
   "assetTotalDividends": "إجمالي التوزيعات النقدية",

@@ -127,7 +127,7 @@ const Map<String, String> stringsId = {
       "Kutipan London / kutipan cadangan untuk Jepang, Korea dan OTC (mungkin tertunda)",
   "dataSourceDescStockLogos":
       "logo perusahaan; Saham Beijing dapat jatuh kembali ke situs web perusahaan",
-  "dataSourceDescExchangeRate": "Nilai tukar waktu nyata",
+  "dataSourceDescExchangeRate": "Data kurs",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Harga Saham Tencent",
@@ -135,7 +135,7 @@ const Map<String, String> stringsId = {
   "assetTotalAssets": "Jumlah Aset",
   "assetTodayProfit": "Laba/rugi hari ini",
   "assetTodayProfitHelp":
-      "P&L hari ini adalah total P&L dikurangi garis dasar P&L pada pukul 09.00 Waktu Bagian Timur. Batasnya mengikuti waktu musim panas AS.",
+      "Laba/rugi hari ini adalah laba/rugi saham yang masih dimiliki tanpa selisih pembukuan kumulatif dari penyesuaian posisi, dikurangi acuan hari perdagangan pukul 09.00 Waktu Timur AS. Acuan menggunakan perhitungan yang sama dan mengikuti waktu musim panas AS.",
   "assetTotalCost": "Nilai Pasar",
   "assetTotalProfit": "Laba/Rugi Kepemilikan",
   "assetTotalDividends": "Jumlah Dividen",

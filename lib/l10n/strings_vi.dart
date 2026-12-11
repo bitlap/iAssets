@@ -127,7 +127,7 @@ const Map<String, String> stringsVi = {
       "Báo giá London/báo giá dự phòng cho Nhật Bản, Hàn Quốc và OTC (có thể bị trì hoãn)",
   "dataSourceDescStockLogos":
       "Logo công ty; Chứng khoán Bắc Kinh có thể quay trở lại trang web của công ty",
-  "dataSourceDescExchangeRate": "Tỷ giá hối đoái theo thời gian thực",
+  "dataSourceDescExchangeRate": "Dữ liệu tỷ giá",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Báo giá cổ phiếu Tencent",
@@ -135,7 +135,7 @@ const Map<String, String> stringsVi = {
   "assetTotalAssets": "Tổng tài sản",
   "assetTodayProfit": "Lãi/lỗ hôm nay",
   "assetTodayProfitHelp":
-      "P&L của ngày hôm nay là tổng P&L hiện tại trừ đi đường cơ sở P&L lúc 9:00 sáng theo giờ miền Đông. Ranh giới tuân theo giờ tiết kiệm ánh sáng ban ngày của Hoa Kỳ.",
+      "Lãi/lỗ hôm nay là lãi/lỗ cổ phiếu còn nắm giữ sau khi loại trừ chênh lệch sổ sách lũy kế do điều chỉnh vị thế, trừ mốc ngày giao dịch lúc 9 giờ sáng miền Đông Hoa Kỳ. Mốc được tính cùng phương pháp và theo giờ mùa hè của Hoa Kỳ.",
   "assetTotalCost": "Giá trị thị trường",
   "assetTotalProfit": "Lãi/lỗ nắm giữ",
   "assetTotalDividends": "Tổng cổ tức",

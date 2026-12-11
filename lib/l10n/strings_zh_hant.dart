@@ -121,7 +121,7 @@ const Map<String, String> stringsZhHant = {
   'dataSourceDescTencent': '即時股價 / 漲跌幅',
   'dataSourceDescYahoo': '倫交所行情／日股、韓股及場外備用行情（可能延遲）',
   'dataSourceDescStockLogos': '股票公司圖示；北交所支援公司官網備用來源',
-  'dataSourceDescExchangeRate': '即時匯率資料',
+  'dataSourceDescExchangeRate': "匯率資料",
   'dataSourceNameEastMoney': '東方財富 API',
   'dataSourceAuthorEastMoney': '東方財富',
   'dataSourceNameTencent': '騰訊股票行情',
@@ -131,7 +131,7 @@ const Map<String, String> stringsZhHant = {
   'assetTotalAssets': '總資產',
   'assetTodayProfit': '今日盈虧',
   'assetTodayProfitHelp':
-      '目前持倉損益 − 基準持倉損益。基準為美股市場（美東時間）每天早上9點（日界線，即昨收）的持倉損益；自動適應夏令時間與本機時區，涵蓋美股開盤時段',
+      "今日損益＝扣除累計校正帳面差額後的持倉損益－美東時間9:00交易日基準。基準依相同口徑儲存，日界隨美國夏令時間調整。",
   'assetTotalCost': '持倉市值',
   'assetTotalProfit': '持倉損益',
   'assetTotalDividends': '總股息',

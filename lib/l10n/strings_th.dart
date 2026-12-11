@@ -125,7 +125,7 @@ const Map<String, String> stringsTh = {
       "ราคาลอนดอน / ราคาสำรองสำหรับญี่ปุ่น เกาหลี และ OTC (อาจล่าช้า)",
   "dataSourceDescStockLogos":
       "โลโก้บริษัท หุ้นปักกิ่งอาจถอยกลับเข้าเว็บบริษัทได้",
-  "dataSourceDescExchangeRate": "อัตราแลกเปลี่ยนแบบเรียลไทม์",
+  "dataSourceDescExchangeRate": "ข้อมูลอัตราแลกเปลี่ยน",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "ราคาหุ้น Tencent",
@@ -133,7 +133,7 @@ const Map<String, String> stringsTh = {
   "assetTotalAssets": "สินทรัพย์รวม",
   "assetTodayProfit": "กำไร/ขาดทุนวันนี้",
   "assetTodayProfitHelp":
-      "P&L ของวันนี้คือยอดรวมปัจจุบันของ P&L ลบด้วยเส้นฐาน P&L เวลา 9.00 น. ตามเวลาตะวันออก ขอบเขตเป็นไปตามเวลาออมแสงของสหรัฐอเมริกา",
+      "กำไร/ขาดทุนวันนี้คือกำไร/ขาดทุนของหุ้นที่ยังถือครองหลังหักผลต่างทางบัญชีสะสมจากการปรับสถานะ ลบด้วยค่าฐานของวันซื้อขายเวลา 9:00 น. ตามเวลาฝั่งตะวันออกของสหรัฐฯ ค่าฐานใช้วิธีคำนวณเดียวกันและปรับตามเวลาออมแสงของสหรัฐฯ",
   "assetTotalCost": "มูลค่าตลาด",
   "assetTotalProfit": "กำไร/ขาดทุนจากการถือครอง",
   "assetTotalDividends": "เงินปันผลรวม",

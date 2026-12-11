@@ -128,7 +128,7 @@ const Map<String, String> stringsFi = {
       "Lontoon tarjoukset / varatarjoukset Japanille, Korealle ja OTC:lle (voi viivästyä)",
   "dataSourceDescStockLogos":
       "Yritysten logot; Pekingin osakkeet voivat pudota takaisin yritysten verkkosivuille",
-  "dataSourceDescExchangeRate": "Reaaliaikaiset valuuttakurssit",
+  "dataSourceDescExchangeRate": "Valuuttakurssitiedot",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent Osakekurssit",
@@ -136,7 +136,7 @@ const Map<String, String> stringsFi = {
   "assetTotalAssets": "Omaisuus yhteensä",
   "assetTodayProfit": "Päivän voitto/tappio",
   "assetTodayProfitHelp":
-      "Tämän päivän P&L on nykyinen kokonais-P&L miinus P&L-perusviiva kello 9.00 itäistä aikaa. Raja noudattaa Yhdysvaltain kesäaikaa.",
+      "Päivän tulos on omistettujen osakkeiden tulos ilman omistusten korjauksista kertyneitä kirjanpidollisia eroja, vähennettynä kaupankäyntipäivän vertailuarvolla kello 9 Yhdysvaltain itäistä aikaa. Vertailuarvo lasketaan samalla tavalla ja noudattaa Yhdysvaltain kesäaikaa.",
   "assetTotalCost": "Markkina-arvo",
   "assetTotalProfit": "Omistusten voitto/tappio",
   "assetTotalDividends": "Osingot yhteensä",

@@ -129,7 +129,7 @@ const Map<String, String> stringsRo = {
       "Cotații de la Londra / de rezervă pentru Japonia, Coreea și OTC (poate fi amânate)",
   "dataSourceDescStockLogos":
       "Logo-uri ale companiei; Acțiunile din Beijing pot reveni pe site-urile web ale companiilor",
-  "dataSourceDescExchangeRate": "Rate de schimb în timp real",
+  "dataSourceDescExchangeRate": "Date despre cursurile de schimb",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Cotațiile acțiunilor Tencent",
@@ -137,7 +137,7 @@ const Map<String, String> stringsRo = {
   "assetTotalAssets": "Active totale",
   "assetTodayProfit": "Câștig/pierdere de azi",
   "assetTodayProfitHelp":
-      "P&L de astăzi este P&L total actual minus valoarea de bază P&L la 9:00 AM, ora de Est. Limita urmează ora de vară din SUA.",
+      "Rezultatul de azi este rezultatul acțiunilor deținute, fără diferențele contabile cumulate din corecțiile pozițiilor, minus baza zilei de tranzacționare de la ora 9:00, ora de est a SUA. Baza folosește același calcul și respectă ora de vară din SUA.",
   "assetTotalCost": "Valoarea de piata",
   "assetTotalProfit": "Profit/pierdere din dețineri",
   "assetTotalDividends": "Total Dividende",

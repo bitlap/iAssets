@@ -130,7 +130,7 @@ const Map<String, String> stringsDe = {
       "London-Kurse/Backup-Kurse für Japan, Korea und OTC (kann sich verzögern)",
   "dataSourceDescStockLogos":
       "Firmenlogos; Pekinger Aktien können auf Unternehmenswebsites zurückgreifen",
-  "dataSourceDescExchangeRate": "Wechselkurse in Echtzeit",
+  "dataSourceDescExchangeRate": "Wechselkursdaten",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent Aktienkurse",
@@ -138,7 +138,7 @@ const Map<String, String> stringsDe = {
   "assetTotalAssets": "Gesamtvermögen",
   "assetTodayProfit": "Gewinn/Verlust heute",
   "assetTodayProfitHelp":
-      "Der heutige P&L ist der aktuelle Gesamtwert von P&L minus der Basislinie P&L um 9:00 Uhr Eastern Time. Die Grenze folgt der US-Sommerzeit.",
+      "Das heutige Ergebnis entspricht dem Ergebnis gehaltener Aktien ohne kumulierte Buchdifferenzen aus Bestandskorrekturen, abzüglich des Tagesbasiswerts um 9 Uhr Eastern Time. Der Basiswert nutzt dieselbe Berechnung und folgt der US-Sommerzeit.",
   "assetTotalCost": "Marktwert",
   "assetTotalProfit": "Gewinn/Verlust der gehaltenen Positionen",
   "assetTotalDividends": "Gesamtdividenden",

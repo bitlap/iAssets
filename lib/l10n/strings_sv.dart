@@ -126,7 +126,7 @@ const Map<String, String> stringsSv = {
       "London offerter / reservpriser för Japan, Korea och OTC (kan bli försenade)",
   "dataSourceDescStockLogos":
       "Företagets logotyper; Pekingaktier kan falla tillbaka till företagets webbplatser",
-  "dataSourceDescExchangeRate": "Realtidsväxelkurser",
+  "dataSourceDescExchangeRate": "Valutakursdata",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent Aktiekurser",
@@ -134,7 +134,7 @@ const Map<String, String> stringsSv = {
   "assetTotalAssets": "Totala tillgångar",
   "assetTodayProfit": "Dagens vinst/förlust",
   "assetTodayProfitHelp":
-      "Dagens P&L är nuvarande totala P&L minus P&L-baslinjen klockan 9:00 Eastern Time. Gränsen följer amerikansk sommartid.",
+      "Dagens resultat är resultatet för innehavda aktier utan ackumulerade bokföringsskillnader från innehavskorrigeringar, minus handelsdagens basvärde kl. 9 Eastern Time. Basvärdet använder samma beräkning och följer amerikansk sommartid.",
   "assetTotalCost": "Marknadsvärde",
   "assetTotalProfit": "Vinst/förlust på innehav",
   "assetTotalDividends": "Totala utdelningar",

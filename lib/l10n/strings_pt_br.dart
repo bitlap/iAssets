@@ -130,7 +130,7 @@ const Map<String, String> stringsPtBr = {
       "Cotações de Londres/cotações de backup para Japão, Coreia e OTC (podem sofrer atrasos)",
   "dataSourceDescStockLogos":
       "Logotipos de empresas; Ações de Pequim podem voltar aos sites das empresas",
-  "dataSourceDescExchangeRate": "Taxas de câmbio em tempo real",
+  "dataSourceDescExchangeRate": "Dados de câmbio",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Cotações de ações Tencent",
@@ -138,7 +138,7 @@ const Map<String, String> stringsPtBr = {
   "assetTotalAssets": "Ativos totais",
   "assetTodayProfit": "Lucro/prejuízo de hoje",
   "assetTodayProfitHelp":
-      "O P&L de hoje é o total atual de P&L menos a linha de base P&L às 9h, horário do leste dos EUA. O limite segue o horário de verão dos EUA.",
+      "O resultado de hoje é o resultado das posições mantidas, excluindo diferenças contábeis acumuladas dos ajustes, menos a referência do dia de negociação às 9h no horário do leste dos EUA. A referência usa o mesmo cálculo e segue o horário de verão dos EUA.",
   "assetTotalCost": "Valor de mercado",
   "assetTotalProfit": "Lucro/prejuízo das posições",
   "assetTotalDividends": "Dividendos totais",

@@ -66,7 +66,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     setState(() => _intradaySnapshots = intraday);
   }
 
-  /// 今日盈亏曲线：日内总盈亏快照减去当日保存的总盈亏基线。
+  /// 今日盈亏曲线：剔除校正账面差额后的日内快照减去同口径的当日基线。
   /// 以美东 9:00 日界筛选（覆盖美股开盘）
   Future<List<ProfitSnapshot>> _loadTodaySnapshots() async {
     final baseline = await StockDataManager.loadTodayBaseline();

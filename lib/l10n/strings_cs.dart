@@ -126,7 +126,7 @@ const Map<String, String> stringsCs = {
       "Londýnské nabídky / záložní nabídky pro Japonsko, Koreu a OTC (mohou být zpožděny)",
   "dataSourceDescStockLogos":
       "Firemní loga; Pekingské akcie se mohou vrátit zpět na webové stránky společnosti",
-  "dataSourceDescExchangeRate": "Směnné kurzy v reálném čase",
+  "dataSourceDescExchangeRate": "Údaje o směnných kurzech",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Tencent Kurzy akcií",
@@ -134,7 +134,7 @@ const Map<String, String> stringsCs = {
   "assetTotalAssets": "Celková aktiva",
   "assetTodayProfit": "Dnešní zisk/ztráta",
   "assetTodayProfitHelp":
-      "Dnešní P&L je aktuální celkový počet P&L mínus základní čára P&L v 9:00 východního času. Hranice sleduje letní čas v USA.",
+      "Dnešní výsledek je výsledek držených akcií bez kumulovaných účetních rozdílů z oprav pozic, snížený o základ obchodního dne v 9:00 východního času USA. Základ používá stejný výpočet a zohledňuje americký letní čas.",
   "assetTotalCost": "Tržní hodnota",
   "assetTotalProfit": "Zisk a ztráta držených pozic",
   "assetTotalDividends": "Celkové dividendy",

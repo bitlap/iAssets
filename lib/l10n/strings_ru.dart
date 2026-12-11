@@ -129,7 +129,7 @@ const Map<String, String> stringsRu = {
       "Лондонские котировки/резервные котировки для Японии, Кореи и внебиржевых рынков (может быть с задержкой)",
   "dataSourceDescStockLogos":
       "Логотипы компании; Акции Пекина могут вернуться на сайты компаний",
-  "dataSourceDescExchangeRate": "Курсы валют в реальном времени",
+  "dataSourceDescExchangeRate": "Данные о валютных курсах",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
   "dataSourceNameTencent": "Котировки акций Tencent",
@@ -137,7 +137,7 @@ const Map<String, String> stringsRu = {
   "assetTotalAssets": "Всего активов",
   "assetTodayProfit": "Прибыль/убыток за день",
   "assetTodayProfitHelp":
-      "Сегодняшний P&L равен текущему общему значению P&L минус базовый уровень P&L в 9:00 утра по восточному времени. Граница соответствует летнему времени США.",
+      "Результат за сегодня — результат удерживаемых акций без накопленных учётных разниц от корректировок позиций, минус база торгового дня на 9:00 по восточному времени США. База рассчитывается так же и учитывает переход США на летнее время.",
   "assetTotalCost": "Рыночная стоимость",
   "assetTotalProfit": "Прибыль/убыток по позициям",
   "assetTotalDividends": "Итого дивидендов",
