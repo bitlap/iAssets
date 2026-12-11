@@ -6,11 +6,13 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'config/app_config.dart';
+import 'widgets/analysis/analysis_page.dart';
 import 'widgets/common/app_colors.dart';
 import 'widgets/common/app_theme.dart';
 import 'widgets/common/floating_bottom_bar.dart';
 import 'l10n/l10n.dart';
 import 'services/settings_service.dart';
+import 'services/dividend_announcement_service.dart';
 import 'services/privacy_service.dart';
 import 'services/widget_snapshot_service.dart';
 import 'services/asset_data_manager.dart';
@@ -63,7 +65,8 @@ void main() async {
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  final DividendAnnouncementService? dividendService;
+  const MyApp({super.key, this.dividendService});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -126,7 +129,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 themeMode: AppTheme.mode,
                 builder: (context, child) =>
                     PrivacyGate(child: child ?? const SizedBox.shrink()),
-                home: const _AppShell(),
+                home: _AppShell(dividendService: widget.dividendService),
               ),
             );
           },
@@ -137,7 +140,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 }
 
 class _AppShell extends StatefulWidget {
-  const _AppShell();
+  final DividendAnnouncementService? dividendService;
+  const _AppShell({this.dividendService});
 
   @override
   State<_AppShell> createState() => _AppShellState();
@@ -147,18 +151,19 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   static const _widgetNavigation = MethodChannel(
     'org.bitlap.assets/widget-navigation',
   );
-  int _currentIndex = 0;
+  int _currentIndex = 1;
   int _tabTransition = 0;
   bool _isTabAnimating = false;
   final GlobalKey<StockPortfolioPageState> _stockKey = GlobalKey();
   final GlobalKey<AssetsPageState> _assetKey = GlobalKey();
   final GlobalKey<CryptoPageState> _cryptoKey = GlobalKey();
+  final GlobalKey<AnalysisPageState> _analysisKey = GlobalKey();
   final CryptoStore _crypto = CryptoStore.instance;
   Timer? _cryptoTimer;
   Timer? _widgetSnapshotTimer;
   int _widgetSnapshotGeneration = 0;
   bool _foreground = true;
-  final PageController _pageController = PageController();
+  final PageController _pageController = PageController(initialPage: 1);
   String _selectedCurrency = AppConfig.defaultCurrency;
   double _stockTotalValue = 0;
 
@@ -235,7 +240,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   void _openAssetsFromWidget() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _onTabChanged(2);
+      if (mounted) _onTabChanged(3);
     });
   }
 
@@ -307,10 +312,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   void _onAddTap() {
     switch (_currentIndex) {
       case 0:
-        _stockKey.currentState?.showAddStockMenu();
+        if (_stockKey.currentState?.stocks.isNotEmpty == true) {
+          _analysisKey.currentState?.showAddDividendPicker();
+        } else {
+          _stockKey.currentState?.showAddStockMenu();
+        }
       case 1:
-        _cryptoKey.currentState?.addConnection();
+        _stockKey.currentState?.showAddStockMenu();
       case 2:
+        _cryptoKey.currentState?.addConnection();
+      case 3:
         _assetKey.currentState?.showAddAssetPicker();
     }
   }
@@ -379,9 +390,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                   AnimatedBuilder(
                     animation: _pageController,
                     builder: (context, _) => AnimatedHomeHeader(
-                      page: _pageController.hasClients
-                          ? (_pageController.page ?? _currentIndex.toDouble())
-                          : _currentIndex.toDouble(),
+                      page:
+                          (_pageController.hasClients
+                              ? (_pageController.page ??
+                                    _currentIndex.toDouble())
+                              : _currentIndex.toDouble()) -
+                          1,
+                      analysisTitle: L10n.t('analysisTitle'),
+                      analysisSubtitle: L10n.t('analysisSubtitle'),
                       stockTitle: StockConfig.homeTitle,
                       stockSubtitle: _stockSubtitle,
                       cryptoTitle: L10n.t('cryptoTitle'),
@@ -425,6 +441,22 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             }
                           },
                           children: [
+                            AnalysisPage(
+                              key: _analysisKey,
+                              service: widget.dividendService,
+                              stocks: _stockKey.currentState?.stocks ?? [],
+                              operations:
+                                  _stockKey.currentState?.operationRecords ??
+                                  {},
+                              dividends:
+                                  _stockKey.currentState?.dividendRecords ?? {},
+                              currency: _selectedCurrency,
+                              active: _currentIndex == 0,
+                              onCurrencyChanged: _changeCurrency,
+                              onRegister: (stock, initial) => _stockKey
+                                  .currentState
+                                  ?.showAnalysisDividend(stock, initial),
+                            ),
                             StockPortfolioPage(
                               key: _stockKey,
                               selectedCurrency: _selectedCurrency,
@@ -483,6 +515,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   Widget _buildBottomTabBar() => FloatingBottomBar(
     selectedIndex: _currentIndex,
     labels: [
+      L10n.t('analysisTitle'),
       StockConfig.tabStock,
       L10n.t('cryptoTitle'),
       StockConfig.tabAsset,

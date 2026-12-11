@@ -31,6 +31,7 @@ class TradeEntrySheet extends StatefulWidget {
   final TradeEntryMode mode;
   final bool canSelectCurrency;
   final DividendRecord? dividend;
+  final DividendRecord? initialDividend;
   final FutureOr<void> Function(
     double price,
     double shares,
@@ -45,6 +46,7 @@ class TradeEntrySheet extends StatefulWidget {
     required this.mode,
     this.canSelectCurrency = false,
     this.dividend,
+    this.initialDividend,
     this.onTrade,
     this.onDividend,
   });
@@ -97,7 +99,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   @override
   void initState() {
     super.initState();
-    final record = widget.dividend;
+    final record = widget.dividend ?? widget.initialDividend;
     _currency = record?.currency ?? widget.stock.currency;
     _referencePrice = widget.stock.currentPrice;
     _referenceCurrency = widget.stock.currency;
@@ -121,7 +123,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     _price.addListener(_priceChanged);
     _shares.addListener(_changed);
     _fee.addListener(_feeChanged);
-    _changes = FormChangeTracker(_draft);
+    _changes = FormChangeTracker(
+      widget.initialDividend == null ? _draft : const [],
+    );
     if (!_dividend) _loadFee();
   }
 
@@ -161,6 +165,11 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   }
 
   String? get _error {
+    if (_dividend &&
+        widget.initialDividend != null &&
+        DateUtils.dateOnly(_date).isAfter(DateUtils.dateOnly(DateTime.now()))) {
+      return L10n.t('analysisReceiptDateError');
+    }
     if (_p == null || _p! <= 0 || _q == null || _q! <= 0) {
       return StockConfig.editInvalidInput;
     }
@@ -261,6 +270,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
         await widget.onDividend?.call(
           old == null
               ? DividendRecord(
+                  announcementId: widget.initialDividend?.announcementId,
                   date: _date,
                   amount: _p!,
                   shares: _q!,
@@ -620,7 +630,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           ),
                         ),
                       ),
-                    if (_submitted && _error != null)
+                    if ((_submitted || widget.initialDividend != null) &&
+                        _error != null)
                       Padding(
                         padding: const EdgeInsets.only(
                           top: AppFormSpacing.action,

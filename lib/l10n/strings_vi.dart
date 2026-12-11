@@ -781,4 +781,66 @@ const Map<String, String> stringsVi = {
       "Xóa điều chỉnh này sẽ tính lại vị thế từ các bản ghi còn lại. Xóa?",
   "positionPerformanceHint":
       "Lãi/lỗ vị thế được tính theo chi phí đã điều chỉnh. Biểu đồ lợi nhuận và lãi/lỗ hôm nay không tính chênh lệch kế toán do điều chỉnh vị thế.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Phân tích",
+  "analysisSubtitle": "Cổ tức và nắm giữ cổ phiếu",
+  "analysisCalendar": "Lịch cổ tức",
+  "analysisAnnual": "Thống kê hàng năm",
+  "analysisHoldings": "Phân tích nắm giữ",
+  "analysisReceived": "Các khoản thanh toán cổ tức được ghi nhận",
+  "analysisAnnounced": "Cổ tức công bố chưa ghi nhận",
+  "analysisAfterTax": "Sau thuế",
+  "analysisBeforeTax": "Ước tính trước thuế",
+  "analysisDateUnknown": "Ngày không được công bố",
+  "analysisAmountUnknown": "Số tiền chưa được xác nhận",
+  "analysisSharesUnknown": "Xác nhận cổ phiếu đủ điều kiện",
+  "analysisTaxUnknown": "Xác nhận thuế suất",
+  "analysisExDate": "Ngày giao dịch không hưởng quyền",
+  "analysisPaymentDate": "Ngày thanh toán",
+  "analysisDeclaredDate": "Ngày thông báo",
+  "analysisEstimatedShares": "Chia sẻ tham khảo",
+  "analysisDetails": "Chi tiết cổ tức",
+  "analysisAdjust": "Điều chỉnh ước tính",
+  "analysisRegister": "Ghi nhận chi trả cổ tức",
+  "analysisRecorded": "Đã ghi lại",
+  "analysisSource": "Nguồn dữ liệu",
+  "analysisRetrieved": "Lấy tại",
+  "analysisViewSource": "Trang nguồn mở",
+  "analysisEstimateHelp":
+      "Chỉ tham khảo. Thiếu giao dịch hoặc chia tách cổ phiếu có thể thay đổi cổ phiếu đủ điều kiện. Xác nhận cổ phiếu và thuế trước khi ghi nhận việc trả cổ tức.",
+  "analysisConfirmReceipt":
+      "Xác nhận ngày trả cổ tức thực tế, loại tiền tệ, cổ phiếu, thuế và số tiền theo mẫu tiếp theo. Không có gì được ghi lại cho đến khi bạn lưu.",
+  "analysisDataNotice":
+      "Lịch trình cổ tức của bên thứ ba không được xác nhận thanh toán. Chỉ ngày xuất bản mới được hiển thị; cổ tức trong tương lai không được dự kiến.",
+  "analysisPartialData":
+      "* Tổng một phần: số tiền còn thiếu, cổ phiếu hoặc tỷ giá hối đoái không được loại trừ.",
+  "analysisSourceHelp":
+      "Một số nguồn không có sẵn hoặc không được hỗ trợ. Thiếu lịch trình không có nghĩa là không có cổ tức.",
+  "analysisUnavailable": "Tạm thời không có",
+  "analysisUnsupported": "Không được hỗ trợ",
+  "analysisCached": "Dữ liệu được lưu vào bộ nhớ đệm, làm mới không thành công",
+  "analysisRetry": "Thử lại",
+  "analysisNoEvents": "Không có sự kiện nào vào ngày này",
+  "analysisNoStocksHint":
+      "Thêm một cổ phiếu vào tab Cổ phiếu để xem phân tích của cổ phiếu đó.",
+  "analysisAnnualReceived": "Cổ tức sau thuế hàng năm",
+  "analysisMonthly": "Thu nhập cổ tức hàng tháng",
+  "analysisContribution": "Đóng góp cổ tức",
+  "analysisCurrentRates":
+      "Ngoại tệ sử dụng tỷ giá hiện hành, không phải tỷ giá ngày nhận trước đây.",
+  "analysisConcentration": "Sự tập trung nắm giữ",
+  "analysisMarketDistribution": "Phân bổ thị trường",
+  "analysisProfitBreakdown": "Thành phần lợi nhuận",
+  "analysisFees": "Phí giao dịch được ghi nhận",
+  "analysisHoldingsNotice":
+      "Chỉ nắm giữ hiện tại. Các thành phần được hiển thị riêng biệt và không được cộng vào dưới dạng tổng lợi nhuận.",
+  "analysisSelectStock": "Chọn một cổ phiếu",
+  "analysisPreviousMonth": "Tháng trước",
+  "analysisNextMonth": "Tháng tiếp theo",
+  "analysisToday": "hôm nay",
+  "analysisUnverified": "Lịch trình nguồn; thông báo chưa được xác minh",
+  "analysisReceiptDateError":
+      "Ngày nhận cổ tức thực tế không thể ở trong tương lai.",
+  "analysisUpcoming": "Lịch sắp tới",
 };

@@ -182,6 +182,7 @@ class PositionAdjustment {
 
 /// 股息记录模型
 class DividendRecord {
+  final String? announcementId; // 关联公告，避免同一期重复登记；旧记录可为空。
   final DateTime date; // 派息日期（仅日期）
   final DateTime operationTime; // 操作时间（含时分秒，编辑时更新）
   final double amount; // 每股派息金额
@@ -190,6 +191,7 @@ class DividendRecord {
   final String currency;
 
   DividendRecord({
+    this.announcementId,
     required this.date,
     DateTime? operationTime,
     required this.amount,
@@ -214,6 +216,7 @@ class DividendRecord {
     String? currency,
   }) {
     return DividendRecord(
+      announcementId: announcementId,
       date: date ?? this.date,
       operationTime: operationTime ?? DateTime.now(),
       amount: amount ?? this.amount,

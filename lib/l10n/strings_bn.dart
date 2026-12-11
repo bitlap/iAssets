@@ -779,4 +779,65 @@ const Map<String, String> stringsBn = {
       "এই সংশোধন মুছলে বাকি রেকর্ড থেকে পজিশন আবার গণনা হবে। মুছবেন?",
   "positionPerformanceHint":
       "পজিশনের লাভ-ক্ষতি সংশোধিত খরচ দিয়ে হিসাব করা হয়। রিটার্ন চার্ট ও আজকের লাভ-ক্ষতিতে পজিশন সংশোধনের হিসাবগত পরিবর্তন ধরা হয় না।",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "বিশ্লেষণ",
+  "analysisSubtitle": "লভ্যাংশ এবং স্টক হোল্ডিং",
+  "analysisCalendar": "লভ্যাংশ ক্যালেন্ডার",
+  "analysisAnnual": "বার্ষিক পরিসংখ্যান",
+  "analysisHoldings": "হোল্ডিংস বিশ্লেষণ",
+  "analysisReceived": "রেকর্ডকৃত লভ্যাংশ প্রদান",
+  "analysisAnnounced": "নথিভুক্ত না হওয়া লভ্যাংশ ঘোষণা",
+  "analysisAfterTax": "ট্যাক্স পরে",
+  "analysisBeforeTax": "ট্যাক্সের আগে আনুমানিক",
+  "analysisDateUnknown": "তারিখ প্রকাশিত হয়নি",
+  "analysisAmountUnknown": "পরিমাণ নিশ্চিত করা হয়নি",
+  "analysisSharesUnknown": "যোগ্য শেয়ার নিশ্চিত করুন",
+  "analysisTaxUnknown": "ট্যাক্স হার নিশ্চিত করুন",
+  "analysisExDate": "প্রাক্তন লভ্যাংশ তারিখ",
+  "analysisPaymentDate": "পেমেন্ট তারিখ",
+  "analysisDeclaredDate": "ঘোষণার তারিখ",
+  "analysisEstimatedShares": "রেফারেন্স শেয়ার",
+  "analysisDetails": "লভ্যাংশের বিবরণ",
+  "analysisAdjust": "অনুমান সামঞ্জস্য করুন",
+  "analysisRegister": "রেকর্ড লভ্যাংশ প্রদান",
+  "analysisRecorded": "ইতিমধ্যে রেকর্ড করা হয়েছে",
+  "analysisSource": "তথ্য উৎস",
+  "analysisRetrieved": "এ পুনরুদ্ধার করা হয়েছে",
+  "analysisViewSource": "ওপেন সোর্স পেজ",
+  "analysisEstimateHelp":
+      "শুধুমাত্র রেফারেন্স। অনুপস্থিত ট্রেড বা স্টক বিভাজন যোগ্য শেয়ার পরিবর্তন করতে পারে। ডিভিডেন্ড পেমেন্ট রেকর্ড করার আগে শেয়ার এবং ট্যাক্স নিশ্চিত করুন।",
+  "analysisConfirmReceipt":
+      "পরবর্তী ফর্মে প্রকৃত লভ্যাংশ প্রদানের তারিখ, মুদ্রা, শেয়ার, ট্যাক্স এবং পরিমাণ নিশ্চিত করুন। আপনি সংরক্ষণ না করা পর্যন্ত কিছুই রেকর্ড করা হয় না।",
+  "analysisDataNotice":
+      "তৃতীয় পক্ষের লভ্যাংশের সময়সূচী নিশ্চিতকৃত অর্থপ্রদান নয়। শুধুমাত্র প্রকাশিত তারিখ দেখানো হয়; ভবিষ্যত লভ্যাংশ অনুমান করা হয় না.",
+  "analysisPartialData":
+      "* আংশিক মোট: অনুপস্থিত পরিমাণ, শেয়ার বা বিনিময় হার বাদ দেওয়া হয়।",
+  "analysisSourceHelp":
+      "কিছু উৎস অনুপলব্ধ বা অসমর্থিত. একটি অনুপস্থিত সময়সূচী মানে কোন লভ্যাংশ নয়.",
+  "analysisUnavailable": "সাময়িকভাবে অনুপলব্ধ",
+  "analysisUnsupported": "সমর্থিত নয়",
+  "analysisCached": "ক্যাশ করা ডেটা, রিফ্রেশ ব্যর্থ হয়েছে৷",
+  "analysisRetry": "আবার চেষ্টা করুন",
+  "analysisNoEvents": "এই তারিখে কোন ঘটনা নেই",
+  "analysisNoStocksHint": "এর বিশ্লেষণ দেখতে স্টক ট্যাবে একটি স্টক যোগ করুন।",
+  "analysisAnnualReceived": "ট্যাক্স-পরবর্তী বার্ষিক লভ্যাংশ",
+  "analysisMonthly": "মাসিক লভ্যাংশ আয়",
+  "analysisContribution": "লভ্যাংশ অবদান",
+  "analysisCurrentRates":
+      "বিদেশী মুদ্রাগুলি উপলব্ধ বর্তমান হার ব্যবহার করে, ঐতিহাসিক প্রাপ্তি-তারিখের হার নয়।",
+  "analysisConcentration": "হোল্ডিংস ঘনত্ব",
+  "analysisMarketDistribution": "বাজার বরাদ্দ",
+  "analysisProfitBreakdown": "লাভের উপাদান",
+  "analysisFees": "রেকর্ড করা ট্রেডিং ফি",
+  "analysisHoldingsNotice":
+      "শুধুমাত্র বর্তমান হোল্ডিংস। উপাদানগুলি আলাদাভাবে দেখানো হয়েছে এবং মোট রিটার্ন হিসাবে যোগ করা উচিত নয়।",
+  "analysisSelectStock": "একটি স্টক নির্বাচন করুন",
+  "analysisPreviousMonth": "আগের মাস",
+  "analysisNextMonth": "পরের মাসে",
+  "analysisToday": "আজ",
+  "analysisUnverified": "উত্স সময়সূচী; ঘোষণা যাচাই করা হয়নি",
+  "analysisReceiptDateError":
+      "প্রকৃত লভ্যাংশ প্রাপ্তির তারিখ ভবিষ্যতে হতে পারে না।",
+  "analysisUpcoming": "আসন্ন সময়সূচি",
 };

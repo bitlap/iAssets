@@ -782,4 +782,66 @@ const Map<String, String> stringsFa = {
       "با حذف این اصلاح، موقعیت از روی سوابق باقی‌مانده محاسبه می‌شود. حذف شود؟",
   "positionPerformanceHint":
       "سود و زیان موقعیت بر اساس هزینه اصلاح‌شده محاسبه می‌شود. نمودار بازده و سود و زیان امروز، تغییرات حسابداری ناشی از اصلاح موقعیت را شامل نمی‌شوند.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "تجزیه و تحلیل",
+  "analysisSubtitle": "سود سهام و دارایی سهام",
+  "analysisCalendar": "تقویم سود سهام",
+  "analysisAnnual": "آمار سالانه",
+  "analysisHoldings": "تجزیه و تحلیل هلدینگ",
+  "analysisReceived": "پرداخت سود سهام ثبت شده",
+  "analysisAnnounced": "اعلام سود سهام ثبت‌نشده",
+  "analysisAfterTax": "بعد از کسر مالیات",
+  "analysisBeforeTax": "تخمین زده شده قبل از مالیات",
+  "analysisDateUnknown": "تاریخ منتشر نشده است",
+  "analysisAmountUnknown": "مبلغ تایید نشده است",
+  "analysisSharesUnknown": "سهام واجد شرایط را تأیید کنید",
+  "analysisTaxUnknown": "تایید نرخ مالیات",
+  "analysisExDate": "تاریخ تقسیم سود قبلی",
+  "analysisPaymentDate": "تاریخ پرداخت",
+  "analysisDeclaredDate": "تاریخ اعلام",
+  "analysisEstimatedShares": "سهام مرجع",
+  "analysisDetails": "جزئیات سود سهام",
+  "analysisAdjust": "برآورد را تنظیم کنید",
+  "analysisRegister": "ثبت پرداخت سود سهام",
+  "analysisRecorded": "قبلاً ضبط شده است",
+  "analysisSource": "منبع داده",
+  "analysisRetrieved": "بازیابی شده در",
+  "analysisViewSource": "صفحه منبع باز",
+  "analysisEstimateHelp":
+      "فقط مرجع. معاملات از دست رفته یا تقسیم سهام ممکن است سهام واجد شرایط را تغییر دهد. قبل از ثبت پرداخت سود سهام و مالیات را تأیید کنید.",
+  "analysisConfirmReceipt":
+      "تاریخ پرداخت واقعی سود سهام، ارز، سهام، مالیات و مبلغ را در فرم بعدی تأیید کنید. تا زمانی که ذخیره نکنید چیزی ضبط نمی شود.",
+  "analysisDataNotice":
+      "برنامه‌های سود سهام شخص ثالث، پرداخت‌های تایید شده نیستند. فقط تاریخ های منتشر شده نشان داده شده است. سود سهام آینده پیش بینی نمی شود.",
+  "analysisPartialData":
+      "* مجموع جزئی: مقادیر گمشده، سهام یا نرخ ارز مستثنی هستند.",
+  "analysisSourceHelp":
+      "برخی از منابع در دسترس نیستند یا پشتیبانی نمی شوند. برنامه از دست رفته به معنای عدم سود سهام نیست.",
+  "analysisUnavailable": "به طور موقت در دسترس نیست",
+  "analysisUnsupported": "پشتیبانی نمی شود",
+  "analysisCached": "داده های ذخیره شده در حافظه پنهان، بازخوانی انجام نشد",
+  "analysisRetry": "دوباره امتحان کنید",
+  "analysisNoEvents": "هیچ رویدادی در این تاریخ وجود ندارد",
+  "analysisNoStocksHint":
+      "یک سهام را در برگه سهام اضافه کنید تا تجزیه و تحلیل آن را مشاهده کنید.",
+  "analysisAnnualReceived": "سود سالانه پس از کسر مالیات",
+  "analysisMonthly": "درآمد سود سهام ماهیانه",
+  "analysisContribution": "سهم سود سهام",
+  "analysisCurrentRates":
+      "ارزهای خارجی از نرخ‌های جاری موجود استفاده می‌کنند، نه نرخ‌های تاریخی دریافت.",
+  "analysisConcentration": "تمرکز هلدینگ ها",
+  "analysisMarketDistribution": "تخصیص بازار",
+  "analysisProfitBreakdown": "اجزای سود",
+  "analysisFees": "کارمزد معاملات ثبت شده",
+  "analysisHoldingsNotice":
+      "فقط دارایی های فعلی اجزا به طور جداگانه نشان داده می شوند و نباید به عنوان بازده کل اضافه شوند.",
+  "analysisSelectStock": "یک سهام را انتخاب کنید",
+  "analysisPreviousMonth": "ماه قبل",
+  "analysisNextMonth": "ماه آینده",
+  "analysisToday": "امروز",
+  "analysisUnverified": "برنامه زمانبندی منبع; اعلامیه تایید نشده است",
+  "analysisReceiptDateError":
+      "تاریخ واقعی دریافت سود سهام نمی تواند در آینده باشد.",
+  "analysisUpcoming": "برنامه پیش رو",
 };

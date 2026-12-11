@@ -788,4 +788,66 @@ const Map<String, String> stringsSv = {
       "Om korrigeringen tas bort räknas positionen om från återstående poster. Ta bort?",
   "positionPerformanceHint":
       "Positionens resultat använder den korrigerade kostnaden. Avkastningsgrafer och dagens resultat utesluter bokföringsändringar från positionskorrigeringar.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analys",
+  "analysisSubtitle": "Utdelningar och aktieinnehav",
+  "analysisCalendar": "Utdelningskalender",
+  "analysisAnnual": "Årlig statistik",
+  "analysisHoldings": "Innehavsanalys",
+  "analysisReceived": "Bokförda utdelningar",
+  "analysisAnnounced": "Ej registrerade utdelningsbesked",
+  "analysisAfterTax": "Efter skatt",
+  "analysisBeforeTax": "Beräknad före skatt",
+  "analysisDateUnknown": "Datum ej publicerat",
+  "analysisAmountUnknown": "Belopp ej bekräftat",
+  "analysisSharesUnknown": "Bekräfta kvalificerade aktier",
+  "analysisTaxUnknown": "Bekräfta skattesatsen",
+  "analysisExDate": "Ex-utdelningsdatum",
+  "analysisPaymentDate": "Betalningsdatum",
+  "analysisDeclaredDate": "Annonsdatum",
+  "analysisEstimatedShares": "Referensaktier",
+  "analysisDetails": "Utdelningsdetaljer",
+  "analysisAdjust": "Justera uppskattningen",
+  "analysisRegister": "Rekordutdelning",
+  "analysisRecorded": "Redan inspelad",
+  "analysisSource": "Datakälla",
+  "analysisRetrieved": "Hämtad kl",
+  "analysisViewSource": "Öppna källkod sida",
+  "analysisEstimateHelp":
+      "Endast referens. Saknade affärer eller aktiesplit kan ändra kvalificerade aktier. Bekräfta aktier och skatt innan du bokför en utdelning.",
+  "analysisConfirmReceipt":
+      "Bekräfta det faktiska utdelningsdatumet, valutan, aktierna, skatten och beloppet i nästa formulär. Inget registreras förrän du sparar.",
+  "analysisDataNotice":
+      "Utdelningsplaner för tredje part är inte bekräftade betalningar. Endast publicerade datum visas; framtida utdelningar beräknas inte.",
+  "analysisPartialData":
+      "* Delvis summa: saknade belopp, aktier eller växelkurser är exkluderade.",
+  "analysisSourceHelp":
+      "Vissa källor är inte tillgängliga eller stöds inte. Ett saknat schema betyder inte att ingen utdelning.",
+  "analysisUnavailable": "Tillfälligt otillgänglig",
+  "analysisUnsupported": "Stöds inte",
+  "analysisCached": "Cachad data, uppdatering misslyckades",
+  "analysisRetry": "Försök igen",
+  "analysisNoEvents": "Inga händelser det här datumet",
+  "analysisNoStocksHint":
+      "Lägg till en aktie på fliken Aktier för att se dess analys.",
+  "analysisAnnualReceived": "Årlig utdelning efter skatt",
+  "analysisMonthly": "Månatlig utdelningsinkomst",
+  "analysisContribution": "Utdelningsbidrag",
+  "analysisCurrentRates":
+      "Utländska valutor använder tillgängliga aktuella kurser, inte historiska mottagningsdatum.",
+  "analysisConcentration": "Innehav koncentration",
+  "analysisMarketDistribution": "Marknadsfördelning",
+  "analysisProfitBreakdown": "Vinstkomponenter",
+  "analysisFees": "Inspelade handelsavgifter",
+  "analysisHoldingsNotice":
+      "Endast nuvarande innehav. Komponenter visas separat och får inte läggas till som totalavkastning.",
+  "analysisSelectStock": "Välj ett lager",
+  "analysisPreviousMonth": "Föregående månad",
+  "analysisNextMonth": "Nästa månad",
+  "analysisToday": "Idag",
+  "analysisUnverified": "Källschema; meddelande inte verifierat",
+  "analysisReceiptDateError":
+      "Det faktiska datumet för mottagande av utdelning kan inte ligga i framtiden.",
+  "analysisUpcoming": "Kommande datum",
 };

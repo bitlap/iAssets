@@ -85,6 +85,20 @@ class IcloudStorage {
     await _syncToCloud(recordsFile);
   }
 
+  /// 实际股息记录原子落盘后才更新分析页，写入失败时保留原记录。
+  static Future<void> saveDividendRecords(
+    Map<String, List<DividendRecord>> records,
+  ) async {
+    await ensureInit();
+    await writeJson(
+      _localPath!,
+      dividendRecordsFile,
+      dividendRecordsToJson(records),
+      requireSuccess: true,
+    );
+    await _syncToCloud(dividendRecordsFile);
+  }
+
   /// 从本地加载股票和记录
   static Future<
     (

@@ -787,4 +787,66 @@ const Map<String, String> stringsId = {
       "Menghapus koreksi ini menghitung ulang posisi dari catatan yang tersisa. Hapus?",
   "positionPerformanceHint":
       "Laba/rugi posisi memakai biaya yang dikoreksi. Grafik imbal hasil dan laba/rugi hari ini tidak mencakup perubahan pembukuan dari koreksi posisi.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analisis",
+  "analysisSubtitle": "Dividen dan kepemilikan saham",
+  "analysisCalendar": "Kalender dividen",
+  "analysisAnnual": "Statistik tahunan",
+  "analysisHoldings": "Analisis kepemilikan",
+  "analysisReceived": "Pembayaran dividen yang dicatat",
+  "analysisAnnounced": "Pengumuman dividen belum dicatat",
+  "analysisAfterTax": "Setelah pajak",
+  "analysisBeforeTax": "Perkiraan sebelum pajak",
+  "analysisDateUnknown": "Tanggal tidak dipublikasikan",
+  "analysisAmountUnknown": "Jumlahnya belum dikonfirmasi",
+  "analysisSharesUnknown": "Konfirmasikan pembagian yang memenuhi syarat",
+  "analysisTaxUnknown": "Konfirmasikan tarif pajak",
+  "analysisExDate": "Tanggal ex-dividen",
+  "analysisPaymentDate": "Tanggal pembayaran",
+  "analysisDeclaredDate": "Tanggal pengumuman",
+  "analysisEstimatedShares": "Saham referensi",
+  "analysisDetails": "Detail dividen",
+  "analysisAdjust": "Sesuaikan perkiraan",
+  "analysisRegister": "Catat pembayaran dividen",
+  "analysisRecorded": "Sudah tercatat",
+  "analysisSource": "Sumber data",
+  "analysisRetrieved": "Diperoleh di",
+  "analysisViewSource": "Halaman sumber terbuka",
+  "analysisEstimateHelp":
+      "Hanya referensi. Perdagangan yang hilang atau pemecahan saham dapat mengubah saham yang memenuhi syarat. Konfirmasikan saham dan pajak sebelum mencatat pembayaran dividen.",
+  "analysisConfirmReceipt":
+      "Konfirmasikan tanggal pembayaran dividen sebenarnya, mata uang, saham, pajak dan jumlah di formulir berikutnya. Tidak ada yang direkam sampai Anda menyimpannya.",
+  "analysisDataNotice":
+      "Jadwal dividen pihak ketiga bukanlah pembayaran yang dikonfirmasi. Hanya tanggal publikasi yang ditampilkan; dividen masa depan tidak diproyeksikan.",
+  "analysisPartialData":
+      "* Total sebagian: jumlah, saham, atau nilai tukar yang hilang tidak termasuk.",
+  "analysisSourceHelp":
+      "Beberapa sumber tidak tersedia atau tidak didukung. Jadwal yang hilang bukan berarti tidak ada dividen.",
+  "analysisUnavailable": "Untuk sementara tidak tersedia",
+  "analysisUnsupported": "Tidak didukung",
+  "analysisCached": "Data di-cache, penyegaran gagal",
+  "analysisRetry": "Coba lagi",
+  "analysisNoEvents": "Tidak ada acara pada tanggal ini",
+  "analysisNoStocksHint":
+      "Tambahkan saham di tab Saham untuk melihat analisisnya.",
+  "analysisAnnualReceived": "Dividen tahunan setelah pajak",
+  "analysisMonthly": "Pendapatan dividen bulanan",
+  "analysisContribution": "Kontribusi dividen",
+  "analysisCurrentRates":
+      "Mata uang asing menggunakan kurs terkini yang tersedia, bukan kurs tanggal penerimaan historis.",
+  "analysisConcentration": "Memegang konsentrasi",
+  "analysisMarketDistribution": "Alokasi pasar",
+  "analysisProfitBreakdown": "Komponen keuntungan",
+  "analysisFees": "Biaya perdagangan yang tercatat",
+  "analysisHoldingsNotice":
+      "Hanya kepemilikan saat ini. Komponen ditampilkan secara terpisah dan tidak boleh ditambahkan sebagai pengembalian total.",
+  "analysisSelectStock": "Pilih saham",
+  "analysisPreviousMonth": "Bulan sebelumnya",
+  "analysisNextMonth": "Bulan depan",
+  "analysisToday": "Hari ini",
+  "analysisUnverified": "Jadwal sumber; pengumuman tidak diverifikasi",
+  "analysisReceiptDateError":
+      "Tanggal penerimaan dividen sebenarnya tidak boleh di masa yang akan datang.",
+  "analysisUpcoming": "Jadwal mendatang",
 };

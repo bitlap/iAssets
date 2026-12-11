@@ -224,7 +224,7 @@ void main() {
         Future<void> navigation(int index) async {
           tester
               .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
-              .onSelected(index);
+              .onSelected(index + 1);
           await tester.pumpAndSettle();
         }
 

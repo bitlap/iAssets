@@ -773,4 +773,65 @@ const Map<String, String> stringsTh = {
       "การลบการปรับแก้นี้จะคำนวณสถานะใหม่จากรายการที่เหลือ ต้องการลบหรือไม่?",
   "positionPerformanceHint":
       "กำไรขาดทุนของสถานะคำนวณจากต้นทุนที่ปรับแก้แล้ว กราฟผลตอบแทนและกำไรขาดทุนวันนี้ไม่รวมผลต่างทางบัญชีจากการปรับแก้สถานะ",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "การวิเคราะห์",
+  "analysisSubtitle": "เงินปันผลและการถือครองหุ้น",
+  "analysisCalendar": "ปฏิทินการจ่ายเงินปันผล",
+  "analysisAnnual": "สถิติประจำปี",
+  "analysisHoldings": "การวิเคราะห์การถือครอง",
+  "analysisReceived": "บันทึกการจ่ายเงินปันผล",
+  "analysisAnnounced": "เงินปันผลประกาศที่ยังไม่บันทึก",
+  "analysisAfterTax": "หลังหักภาษี",
+  "analysisBeforeTax": "ประมาณก่อนหักภาษี",
+  "analysisDateUnknown": "วันที่ไม่ได้เผยแพร่",
+  "analysisAmountUnknown": "จำนวนเงินไม่ได้รับการยืนยัน",
+  "analysisSharesUnknown": "ยืนยันหุ้นที่มีสิทธิ์",
+  "analysisTaxUnknown": "ยืนยันอัตราภาษี",
+  "analysisExDate": "วันจ่ายเงินปันผล",
+  "analysisPaymentDate": "วันที่ชำระเงิน",
+  "analysisDeclaredDate": "วันที่ประกาศ",
+  "analysisEstimatedShares": "หุ้นอ้างอิง",
+  "analysisDetails": "รายละเอียดการจ่ายเงินปันผล",
+  "analysisAdjust": "ปรับประมาณการ",
+  "analysisRegister": "บันทึกการจ่ายเงินปันผล",
+  "analysisRecorded": "บันทึกไว้แล้ว",
+  "analysisSource": "แหล่งข้อมูล",
+  "analysisRetrieved": "สืบค้นได้ที่",
+  "analysisViewSource": "หน้าโอเพ่นซอร์ส",
+  "analysisEstimateHelp":
+      "อ้างอิงเท่านั้น การซื้อขายที่ขาดหายไปหรือการแยกหุ้นอาจเปลี่ยนแปลงหุ้นที่มีสิทธิ์ ยืนยันหุ้นและภาษีก่อนบันทึกการจ่ายเงินปันผล",
+  "analysisConfirmReceipt":
+      "ยืนยันวันจ่ายเงินปันผลจริง สกุลเงิน หุ้น ภาษี และจำนวนเงินตามแบบฟอร์มถัดไป ไม่มีการบันทึกจนกว่าคุณจะบันทึก",
+  "analysisDataNotice":
+      "ตารางการจ่ายเงินปันผลของบุคคลที่สามไม่ได้รับการยืนยันการจ่าย แสดงเฉพาะวันที่เผยแพร่เท่านั้น ไม่มีการประมาณการเงินปันผลในอนาคต",
+  "analysisPartialData":
+      "* ยอดรวมบางส่วน: ไม่รวมจำนวนเงิน หุ้น หรืออัตราแลกเปลี่ยนที่ขาดหายไป",
+  "analysisSourceHelp":
+      "แหล่งข้อมูลบางแห่งไม่พร้อมใช้งานหรือไม่รองรับ กำหนดการที่ขาดหายไปไม่ได้หมายความว่าไม่มีการจ่ายเงินปันผล",
+  "analysisUnavailable": "ไม่สามารถใช้งานได้ชั่วคราว",
+  "analysisUnsupported": "ไม่รองรับ",
+  "analysisCached": "ข้อมูลแคช การรีเฟรชล้มเหลว",
+  "analysisRetry": "ลองอีกครั้ง",
+  "analysisNoEvents": "ไม่มีกิจกรรมในวันที่นี้",
+  "analysisNoStocksHint": "เพิ่มหุ้นในแท็บหุ้นเพื่อดูการวิเคราะห์",
+  "analysisAnnualReceived": "เงินปันผลหลังหักภาษีประจำปี",
+  "analysisMonthly": "รายได้เงินปันผลรายเดือน",
+  "analysisContribution": "การจ่ายเงินปันผล",
+  "analysisCurrentRates":
+      "สกุลเงินต่างประเทศใช้อัตราปัจจุบันที่มีอยู่ ไม่ใช่อัตราวันที่รับในอดีต",
+  "analysisConcentration": "ความเข้มข้นของการถือครอง",
+  "analysisMarketDistribution": "การจัดสรรตลาด",
+  "analysisProfitBreakdown": "องค์ประกอบกำไร",
+  "analysisFees": "ค่าธรรมเนียมการซื้อขายที่บันทึกไว้",
+  "analysisHoldingsNotice":
+      "การถือครองในปัจจุบันเท่านั้น ส่วนประกอบจะแสดงแยกกันและต้องไม่เพิ่มเป็นผลตอบแทนรวม",
+  "analysisSelectStock": "เลือกหุ้น",
+  "analysisPreviousMonth": "เดือนที่แล้ว",
+  "analysisNextMonth": "เดือนหน้า",
+  "analysisToday": "วันนี้",
+  "analysisUnverified": "กำหนดการแหล่งที่มา ประกาศไม่ได้รับการยืนยัน",
+  "analysisReceiptDateError":
+      "วันที่รับเงินปันผลจริงไม่สามารถเป็นวันที่ในอนาคตได้",
+  "analysisUpcoming": "กำหนดการที่จะมาถึง",
 };

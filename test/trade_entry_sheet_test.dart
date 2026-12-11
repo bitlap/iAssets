@@ -23,6 +23,33 @@ void main() {
   tearDown(() => L10n.applyLanguage('zh'));
   Finder getReferenceButton() =>
       find.byKey(const ValueKey('trade-reference-price'));
+  testWidgets('公告预填不允许把未来派息保存为已到账，实际到账关联保留', (tester) async {
+    L10n.applyLanguage('zh');
+    final tomorrow = DateTime.now().add(const Duration(days: 1));
+    DividendRecord? saved;
+    await tester.pumpWidget(
+      host(
+        TradeEntrySheet(
+          stock: stock(),
+          mode: TradeEntryMode.dividend,
+          initialDividend: DividendRecord(
+            date: tomorrow,
+            amount: .5,
+            shares: 10,
+            currency: 'USD',
+            announcementId: 'test-announcement',
+          ),
+          onDividend: (value) => saved = value,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('trade-submit')));
+    await tester.pumpAndSettle();
+    expect(saved, isNull);
+    expect(find.text(L10n.t('analysisReceiptDateError')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
   String enteredPrice(WidgetTester tester) =>
       tester.widget<TextField>(find.byType(TextField).first).controller!.text;
   Future<void> showTrade(

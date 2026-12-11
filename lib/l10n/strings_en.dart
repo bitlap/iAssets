@@ -812,4 +812,65 @@ const Map<String, String> stringsEn = {
       "Deleting this adjustment recalculates the position from the remaining records. Delete it?",
   "positionPerformanceHint":
       "Position P&L uses the corrected cost. Return charts and today’s P&L exclude accounting changes from position adjustments.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analysis",
+  "analysisSubtitle": "Dividends and stock holdings",
+  "analysisCalendar": "Dividend calendar",
+  "analysisAnnual": "Annual statistics",
+  "analysisHoldings": "Holdings analysis",
+  "analysisReceived": "Recorded dividend payments",
+  "analysisAnnounced": "Unrecorded dividend announcements",
+  "analysisAfterTax": "After tax",
+  "analysisBeforeTax": "Estimated before tax",
+  "analysisDateUnknown": "Date not published",
+  "analysisAmountUnknown": "Amount not confirmed",
+  "analysisSharesUnknown": "Confirm eligible shares",
+  "analysisTaxUnknown": "Confirm tax rate",
+  "analysisExDate": "Ex-dividend date",
+  "analysisPaymentDate": "Payment date",
+  "analysisDeclaredDate": "Announcement date",
+  "analysisEstimatedShares": "Reference shares",
+  "analysisDetails": "Dividend details",
+  "analysisAdjust": "Adjust estimate",
+  "analysisRegister": "Record dividend payment",
+  "analysisRecorded": "Already recorded",
+  "analysisSource": "Data source",
+  "analysisRetrieved": "Retrieved at",
+  "analysisViewSource": "Open source page",
+  "analysisEstimateHelp":
+      "Reference only. Missing trades or stock splits may change eligible shares. Confirm shares and tax before recording a dividend payment.",
+  "analysisConfirmReceipt":
+      "Confirm the actual dividend payment date, currency, shares, tax and amount in the next form. Nothing is recorded until you save.",
+  "analysisDataNotice":
+      "Third-party dividend schedules are not confirmed payments. Only published dates are shown; future dividends are not projected.",
+  "analysisPartialData":
+      "* Partial total: missing amounts, shares or exchange rates are excluded.",
+  "analysisSourceHelp":
+      "Some sources are unavailable or unsupported. A missing schedule does not mean no dividend.",
+  "analysisUnavailable": "Temporarily unavailable",
+  "analysisUnsupported": "Not supported",
+  "analysisCached": "Cached data, refresh failed",
+  "analysisRetry": "Retry",
+  "analysisNoEvents": "No events on this date",
+  "analysisNoStocksHint": "Add a stock in the Stocks tab to view its analysis.",
+  "analysisAnnualReceived": "Annual after-tax dividends",
+  "analysisMonthly": "Monthly dividend income",
+  "analysisContribution": "Dividend contribution",
+  "analysisCurrentRates":
+      "Foreign currencies use available current rates, not historical receipt-date rates.",
+  "analysisConcentration": "Holdings concentration",
+  "analysisMarketDistribution": "Market allocation",
+  "analysisProfitBreakdown": "Profit components",
+  "analysisFees": "Recorded trading fees",
+  "analysisHoldingsNotice":
+      "Current holdings only. Components are shown separately and must not be added as total return.",
+  "analysisSelectStock": "Select a stock",
+  "analysisPreviousMonth": "Previous month",
+  "analysisNextMonth": "Next month",
+  "analysisToday": "Today",
+  "analysisUnverified": "Source schedule; announcement not verified",
+  "analysisReceiptDateError":
+      "The actual dividend receipt date cannot be in the future.",
+  "analysisUpcoming": "Upcoming schedule",
 };

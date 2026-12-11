@@ -795,4 +795,66 @@ const Map<String, String> stringsRo = {
       "Ștergerea corecției recalculează poziția din înregistrările rămase. Ștergi?",
   "positionPerformanceHint":
       "Rezultatul poziției folosește costul corectat. Graficele de randament și rezultatul de azi exclud modificările contabile din corecțiile de poziție.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analiza",
+  "analysisSubtitle": "Dividende și acțiuni",
+  "analysisCalendar": "Calendarul dividendelor",
+  "analysisAnnual": "Statistici anuale",
+  "analysisHoldings": "Analiza exploatațiilor",
+  "analysisReceived": "Plăți de dividende înregistrate",
+  "analysisAnnounced": "Dividende anunțate neînregistrate",
+  "analysisAfterTax": "După impozitare",
+  "analysisBeforeTax": "Estimată înainte de impozitare",
+  "analysisDateUnknown": "Data nepublicată",
+  "analysisAmountUnknown": "Suma neconfirmata",
+  "analysisSharesUnknown": "Confirmați acțiunile eligibile",
+  "analysisTaxUnknown": "Confirmați cota de impozitare",
+  "analysisExDate": "Data ex-dividend",
+  "analysisPaymentDate": "Data platii",
+  "analysisDeclaredDate": "Data anunțului",
+  "analysisEstimatedShares": "Acțiuni de referință",
+  "analysisDetails": "Detalii despre dividende",
+  "analysisAdjust": "Ajustați estimarea",
+  "analysisRegister": "Înregistrați plata dividendelor",
+  "analysisRecorded": "Deja înregistrate",
+  "analysisSource": "Sursa datelor",
+  "analysisRetrieved": "Preluat la",
+  "analysisViewSource": "Pagina cu sursă deschisă",
+  "analysisEstimateHelp":
+      "Doar referință. Tranzacțiile sau împărțirile de acțiuni lipsă pot schimba acțiunile eligibile. Confirmați acțiunile și impozitul înainte de a înregistra o plată a dividendelor.",
+  "analysisConfirmReceipt":
+      "Confirmați data reală a plății dividendului, moneda, acțiunile, impozitul și suma în formularul următor. Nu se înregistrează nimic până când nu salvezi.",
+  "analysisDataNotice":
+      "Programele de dividende ale terților nu sunt plăți confirmate. Sunt afișate doar datele publicate; dividendele viitoare nu sunt proiectate.",
+  "analysisPartialData":
+      "* Total parțial: sumele lipsă, acțiunile sau cursurile de schimb sunt excluse.",
+  "analysisSourceHelp":
+      "Unele surse sunt indisponibile sau neacceptate. Un program lipsă nu înseamnă că nu există dividende.",
+  "analysisUnavailable": "Temporar indisponibil",
+  "analysisUnsupported": "Nu este acceptat",
+  "analysisCached": "Date stocate în cache, reîmprospătare eșuată",
+  "analysisRetry": "Reîncercați",
+  "analysisNoEvents": "Nu există evenimente la această dată",
+  "analysisNoStocksHint":
+      "Adăugați un stoc în fila Acțiuni pentru a vedea analiza acestuia.",
+  "analysisAnnualReceived": "Dividende anuale după impozitare",
+  "analysisMonthly": "Venituri lunare din dividende",
+  "analysisContribution": "Contribuția la dividende",
+  "analysisCurrentRates":
+      "Monedele străine folosesc ratele curente disponibile, nu ratele istorice la data încasării.",
+  "analysisConcentration": "Concentrarea exploatațiilor",
+  "analysisMarketDistribution": "Alocarea pieței",
+  "analysisProfitBreakdown": "Componentele profitului",
+  "analysisFees": "Taxe de tranzacționare înregistrate",
+  "analysisHoldingsNotice":
+      "Numai deținerile curente. Componentele sunt afișate separat și nu trebuie adăugate ca profit total.",
+  "analysisSelectStock": "Selectați un stoc",
+  "analysisPreviousMonth": "Luna anterioară",
+  "analysisNextMonth": "Luna viitoare",
+  "analysisToday": "Astăzi",
+  "analysisUnverified": "Programul sursei; anunț neverificat",
+  "analysisReceiptDateError":
+      "Data reală de primire a dividendelor nu poate fi în viitor.",
+  "analysisUpcoming": "Date viitoare",
 };

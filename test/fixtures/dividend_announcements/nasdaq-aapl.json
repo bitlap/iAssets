@@ -1,0 +1,26 @@
+{
+  "data": {
+    "dividends": {
+      "rows": [
+        {
+          "exOrEffDate": "11/12/2026",
+          "type": "Cash",
+          "amount": "$0.27",
+          "declarationDate": "11/02/2026",
+          "recordDate": "11/12/2026",
+          "paymentDate": "11/16/2026",
+          "currency": "USD"
+        },
+        {
+          "exOrEffDate": "08/10/2026",
+          "type": "Cash",
+          "amount": "$0.27",
+          "declarationDate": "07/30/2026",
+          "recordDate": "08/10/2026",
+          "paymentDate": "08/13/2026",
+          "currency": "USD"
+        }
+      ]
+    }
+  }
+}

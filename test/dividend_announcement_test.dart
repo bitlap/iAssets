@@ -1,0 +1,328 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:assets/config/app_config.dart';
+import 'package:assets/models/dividend_announcement.dart';
+import 'package:assets/models/stock_model.dart';
+import 'package:assets/services/dividend_announcement_service.dart';
+import 'package:assets/services/serde/converters.dart';
+import 'package:assets/utils/dividend_analysis.dart';
+import 'package:assets/utils/market_util.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+Map<String, dynamic> fixture(String name) =>
+    jsonDecode(
+          File(
+            'test/fixtures/dividend_announcements/$name.json',
+          ).readAsStringSync(),
+        )
+        as Map<String, dynamic>;
+StockModel stock({
+  String symbol = 'KO',
+  String market = MarketUtil.exchangeNYSE,
+  double shares = 40,
+}) => StockModel(
+  symbol: symbol,
+  companyName: symbol,
+  currentPrice: 100,
+  shares: shares,
+  totalValue: shares * 100,
+  profitLossPercent: 0,
+  profitLossAmount: 0,
+  isPositive: true,
+  marketType: market,
+  secid: '106.$symbol',
+);
+
+void main() {
+  final now = DateTime(2026, 12, 11);
+  test('海外证券首页补齐日、英、场外日程；缺派息日和便士单位不猜', () {
+    for (final (symbol, market, currency) in [
+      ('7203.T', MarketUtil.exchangeJPX, 'JPY'),
+      ('SHEL.L', MarketUtil.exchangeLSE, 'GBP'),
+      ('NSRGY', MarketUtil.exchangeOTCBB, 'USD'),
+    ]) {
+      final html = File(
+        'test/fixtures/dividend_announcements/yahoo-${symbol.toLowerCase()}.html',
+      ).readAsStringSync();
+      final row = DividendAnnouncementService.parseYahooPage(
+        html,
+        stock: stock(symbol: symbol, market: market),
+        providerSymbol: symbol,
+        fetchedAt: now,
+      )!.single;
+      expect(row.currency, currency);
+      expect(row.announcementConfirmed, isFalse);
+      if (symbol != 'NSRGY') expect(row.paymentDate, isNull);
+      if (symbol == 'SHEL.L') expect(row.amount, isNull);
+    }
+  });
+  test('A股每十股转每股，缺少派息日不能当作除息日', () {
+    final rows = DividendAnnouncementService.parseEastMoney(
+      fixture('east-cn'),
+      symbol: '600519',
+      hk: false,
+      fetchedAt: now,
+    );
+    expect(rows.first.amount, closeTo(28.02423, 1e-8));
+    expect(rows.first.currency, 'CNY');
+    expect(rows.first.paymentDate, isNull);
+    expect(rows.first.exDate, DateTime(2026, 6, 26));
+    final json = fixture('east-cn');
+    json['result']['data'][0]['ASSIGN_PROGRESS'] = '董事会预案';
+    expect(
+      DividendAnnouncementService.parseEastMoney(
+        json,
+        symbol: '600519',
+        hk: false,
+        fetchedAt: now,
+      ).length,
+      rows.length - 1,
+    );
+  });
+  test('港股过滤不派息方案，币种及日期从本期方案读取', () {
+    final rows = DividendAnnouncementService.parseEastMoney(
+      fixture('hk-real'),
+      symbol: '00700',
+      hk: true,
+      fetchedAt: now,
+    );
+    expect(rows.length, 1);
+    expect(rows.single.amount, 5.3);
+    expect(rows.single.currency, 'HKD');
+    expect(rows.single.paymentDate, DateTime(2026, 6, 1));
+    final json = fixture('hk-real');
+    json['result']['data'][3]['PLAN_EXPLAIN'] = '每股派港币5.3元及实物分派';
+    final complex = DividendAnnouncementService.parseEastMoney(
+      json,
+      symbol: '00700',
+      hk: true,
+      fetchedAt: now,
+    ).single;
+    expect(complex.amount, isNull);
+    expect(complex.currency, isNull);
+  });
+  test('Nasdaq现金记录保留本期日期，非现金及无效日期过滤', () {
+    final json = fixture('nasdaq-aapl');
+    final rows = DividendAnnouncementService.parseNasdaq(
+      json,
+      symbol: 'AAPL',
+      fetchedAt: now,
+    );
+    expect(rows.first.amount, .27);
+    expect(rows.first.paymentDate, DateTime(2026, 11, 16));
+    json['data']['dividends']['rows'][0]['exOrEffDate'] = '02/30/2026';
+    json['data']['dividends']['rows'][1]['type'] = 'Stock';
+    expect(
+      DividendAnnouncementService.parseNasdaq(
+        json,
+        symbol: 'AAPL',
+        fetchedAt: now,
+      ),
+      isEmpty,
+    );
+  });
+  test('Yahoo核对证券身份及本期除息日，不能用年化金额推算', () {
+    final html = File(
+      'test/fixtures/dividend_announcements/yahoo-ko.html',
+    ).readAsStringSync();
+    final row = DividendAnnouncementService.parseYahooPage(
+      html,
+      stock: stock(),
+      providerSymbol: 'KO',
+      fetchedAt: now,
+    )!.single;
+    expect(row.amount, .53);
+    expect(row.paymentDate, DateTime(2026, 12, 15));
+    expect(
+      DividendAnnouncementService.parseYahooPage(
+        html,
+        stock: stock(),
+        providerSymbol: 'AAPL',
+        fetchedAt: now,
+      ),
+      isNull,
+    );
+    final mismatch = html
+        .replaceAll('1796083200', '1796169600')
+        .replaceFirst('1796169600', '1796083200');
+    expect(
+      DividendAnnouncementService.parseYahooPage(
+        mismatch,
+        stock: stock(),
+        providerSymbol: 'KO',
+        fetchedAt: now,
+      )!.single.amount,
+      isNull,
+    );
+    expect(
+      DividendAnnouncementService.parseYahooPage(
+        '<html>Consent required</html>',
+        stock: stock(),
+        providerSymbol: 'KO',
+        fetchedAt: now,
+      ),
+      isNull,
+    );
+  });
+  test('海外证券映射保持前导零、伦敦代码和美股类别股', () {
+    expect(
+      DividendAnnouncementService.yahooSymbols(
+        stock(symbol: '00700', market: MarketUtil.exchangeHK),
+      ),
+      ['0700.HK'],
+    );
+    expect(
+      DividendAnnouncementService.yahooSymbols(
+        stock(symbol: '005930', market: MarketUtil.exchangeKRX),
+      ),
+      ['005930.KS', '005930.KQ'],
+    );
+    expect(
+      DividendAnnouncementService.yahooSymbols(
+        stock(symbol: '7203', market: MarketUtil.exchangeJPX),
+      ),
+      ['7203.T'],
+    );
+    expect(
+      DividendAnnouncementService.yahooSymbols(
+        stock(symbol: 'BT.A', market: MarketUtil.exchangeLSE),
+      ),
+      ['BT-A.L'],
+    );
+    expect(DividendAnnouncementService.yahooSymbols(stock(symbol: 'BRK.B')), [
+      'BRK-B',
+    ]);
+  });
+  test('来源失败不能变成无公告；命中缓存不重复请求且刷新失败保留旧数据', () async {
+    var requests = 0, fail = false;
+    final service = DividendAnnouncementService(
+      client: MockClient((request) async {
+        requests++;
+        if (fail) return http.Response('', 429);
+        return http.Response(jsonEncode(fixture('nasdaq-aapl')), 200);
+      }),
+      clock: () => now,
+    );
+    addTearDown(service.dispose);
+    final security = stock(symbol: 'AAPL', market: MarketUtil.exchangeNASDAQ);
+    expect(
+      (await service.fetch(security)).status,
+      DividendSourceStatus.available,
+    );
+    await service.fetch(security);
+    expect(requests, 1);
+    fail = true;
+    final stale = await service.fetch(security, force: true);
+    expect(stale.status, DividendSourceStatus.cached);
+    expect(stale.announcements, isNotEmpty);
+  });
+  test('Yahoo认证接口不可用时只请求公开页面，不获取登录凭证', () async {
+    final uris = <Uri>[];
+    final service = DividendAnnouncementService(
+      client: MockClient((request) async {
+        uris.add(request.url);
+        if (request.url.host == 'api.nasdaq.com') {
+          return http.Response('{"data":{"dividends":{"rows":null}}}', 200);
+        }
+        return http.Response(
+          File(
+            'test/fixtures/dividend_announcements/yahoo-ko.html',
+          ).readAsStringSync(),
+          200,
+        );
+      }),
+      clock: () => now,
+    );
+    addTearDown(service.dispose);
+    expect((await service.fetch(stock())).announcements.single.amount, .53);
+    expect(uris.last.host, 'finance.yahoo.com');
+    expect(
+      uris.any(
+        (u) => u.path.contains('crumb') || u.path.contains('quoteSummary'),
+      ),
+      isFalse,
+    );
+  });
+  test('估算只回放除息日前记录，历史缺失或校正时不猜股数', () {
+    final announcement = DividendAnnouncement(
+      symbol: 'KO',
+      source: 'test',
+      sourceUrl: 'https://example.com',
+      fetchedAt: now,
+      exDate: DateTime(2026, 12, 1),
+      paymentDate: DateTime(2026, 12, 15),
+      amount: .53,
+      currency: 'USD',
+    );
+    final records = [
+      OperationRecord(
+        date: DateTime(2026, 11, 1),
+        type: StockConfig.opBuyType,
+        description: '',
+        amount: 100,
+        shares: 30,
+      ),
+      OperationRecord(
+        date: DateTime(2026, 12, 1),
+        type: StockConfig.opBuyType,
+        description: '',
+        amount: 100,
+        shares: 10,
+      ),
+    ];
+    expect(dividendReferenceShares(stock(), records, announcement, null), 30);
+    expect(dividendReferenceShares(stock(), [], announcement, null), isNull);
+    expect(
+      dividendReferenceShares(stock(shares: 50), records, announcement, null),
+      isNull,
+    );
+    expect(
+      dividendReferenceShares(
+        stock(),
+        [],
+        announcement,
+        const DividendEstimateOverride(shares: 12, taxRate: .3),
+      ),
+      12,
+    );
+  });
+  test('公告登记关联在导出导入和编辑后保留，兼容旧备份', () {
+    final announcement = DividendAnnouncement(
+      symbol: 'KO',
+      source: 'test',
+      sourceUrl: 'https://example.com',
+      fetchedAt: now,
+      exDate: DateTime(2026, 12, 1),
+      paymentDate: DateTime(2026, 12, 15),
+      amount: .53,
+      currency: 'USD',
+    );
+    final record = DividendRecord(
+      date: DateTime(2026, 12, 16),
+      amount: .53,
+      shares: 40,
+      currency: 'USD',
+      announcementId: announcement.id,
+    );
+    final restored = dividendRecordsFromJson(
+      dividendRecordsToJson({
+        'KO': [record.copyWith(amount: .54)],
+      }),
+    )['KO']!.single;
+    expect(restored.announcementId, announcement.id);
+    expect(dividendAlreadyRecorded(announcement, [restored]), isTrue);
+    final legacy = DividendRecord(
+      date: announcement.paymentDate!,
+      amount: .53,
+      shares: 40,
+      currency: 'USD',
+    );
+    expect(dividendAlreadyRecorded(announcement, [legacy]), isTrue);
+    expect(
+      DividendAnnouncement.fromJson(announcement.toJson()).id,
+      announcement.id,
+    );
+  });
+}

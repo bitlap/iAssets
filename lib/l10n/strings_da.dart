@@ -784,4 +784,66 @@ const Map<String, String> stringsDa = {
       "Hvis rettelsen slettes, genberegnes positionen ud fra de øvrige poster. Slet?",
   "positionPerformanceHint":
       "Positionens resultat bruger den korrigerede omkostning. Afkastgrafer og dagens resultat udelukker regnskabsændringer fra positionsrettelser.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analyse",
+  "analysisSubtitle": "Udbytte og aktiebeholdning",
+  "analysisCalendar": "Udbyttekalender",
+  "analysisAnnual": "Årlig statistik",
+  "analysisHoldings": "Beholdningsanalyse",
+  "analysisReceived": "Registrerede udbyttebetalinger",
+  "analysisAnnounced": "Ikke registrerede udbyttemeddelelser",
+  "analysisAfterTax": "Efter skat",
+  "analysisBeforeTax": "Anslået før skat",
+  "analysisDateUnknown": "Dato ikke offentliggjort",
+  "analysisAmountUnknown": "Beløb ikke bekræftet",
+  "analysisSharesUnknown": "Bekræft berettigede aktier",
+  "analysisTaxUnknown": "Bekræft skattesats",
+  "analysisExDate": "Ex-udbytte dato",
+  "analysisPaymentDate": "Betalingsdato",
+  "analysisDeclaredDate": "Annoncedato",
+  "analysisEstimatedShares": "Referenceaktier",
+  "analysisDetails": "Udbytte detaljer",
+  "analysisAdjust": "Juster estimat",
+  "analysisRegister": "Rekordudbetaling af udbytte",
+  "analysisRecorded": "Allerede optaget",
+  "analysisSource": "Datakilde",
+  "analysisRetrieved": "Hentes kl",
+  "analysisViewSource": "Open source side",
+  "analysisEstimateHelp":
+      "Kun reference. Manglende handler eller aktieopdelinger kan ændre berettigede aktier. Bekræft aktier og skat, før der registreres en udbyttebetaling.",
+  "analysisConfirmReceipt":
+      "Bekræft den faktiske udbyttebetalingsdato, valuta, aktier, skat og beløb i den næste formular. Der bliver ikke registreret noget, før du gemmer.",
+  "analysisDataNotice":
+      "Tredjeparts udbytteplaner er ikke bekræftede betalinger. Kun offentliggjorte datoer vises; fremtidige udbytter forventes ikke.",
+  "analysisPartialData":
+      "* Delvis total: manglende beløb, aktier eller valutakurser er ekskluderet.",
+  "analysisSourceHelp":
+      "Nogle kilder er ikke tilgængelige eller understøttes ikke. En manglende tidsplan betyder ikke noget udbytte.",
+  "analysisUnavailable": "Midlertidigt utilgængelig",
+  "analysisUnsupported": "Ikke understøttet",
+  "analysisCached": "Cachelagrede data, opdatering mislykkedes",
+  "analysisRetry": "Prøv igen",
+  "analysisNoEvents": "Ingen begivenheder på denne dato",
+  "analysisNoStocksHint":
+      "Tilføj en aktie på fanen Aktier for at se dens analyse.",
+  "analysisAnnualReceived": "Årligt udbytte efter skat",
+  "analysisMonthly": "Månedlig udbytteindkomst",
+  "analysisContribution": "Udbyttebidrag",
+  "analysisCurrentRates":
+      "Fremmede valutaer bruger tilgængelige aktuelle kurser, ikke historiske modtagelsesdatokurser.",
+  "analysisConcentration": "Besiddelser koncentration",
+  "analysisMarketDistribution": "Markedsfordeling",
+  "analysisProfitBreakdown": "Overskudskomponenter",
+  "analysisFees": "Registrerede handelsgebyrer",
+  "analysisHoldingsNotice":
+      "Kun nuværende beholdninger. Komponenter vises separat og må ikke tilføjes som samlet afkast.",
+  "analysisSelectStock": "Vælg en aktie",
+  "analysisPreviousMonth": "Forrige måned",
+  "analysisNextMonth": "Næste måned",
+  "analysisToday": "I dag",
+  "analysisUnverified": "Kilde tidsplan; meddelelse ikke bekræftet",
+  "analysisReceiptDateError":
+      "Den faktiske udbyttemodtagelsesdato kan ikke ligge i fremtiden.",
+  "analysisUpcoming": "Kommende datoer",
 };

@@ -789,4 +789,65 @@ const Map<String, String> stringsTr = {
       "Bu düzeltme silinince pozisyon kalan kayıtlardan yeniden hesaplanır. Silinsin mi?",
   "positionPerformanceHint":
       "Pozisyon kâr/zararı düzeltilmiş maliyeti kullanır. Getiri grafikleri ve bugünkü kâr/zarar, pozisyon düzeltmelerinin muhasebe farklarını içermez.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analiz",
+  "analysisSubtitle": "Temettüler ve stoklar",
+  "analysisCalendar": "Temettü takvimi",
+  "analysisAnnual": "Yıllık istatistikler",
+  "analysisHoldings": "Varlık analizi",
+  "analysisReceived": "Kaydedilen temettü ödemeleri",
+  "analysisAnnounced": "Kaydedilmemiş temettü duyuruları",
+  "analysisAfterTax": "Vergiden sonra",
+  "analysisBeforeTax": "Vergi öncesi tahmini",
+  "analysisDateUnknown": "Tarih yayınlanmadı",
+  "analysisAmountUnknown": "Tutar onaylanmadı",
+  "analysisSharesUnknown": "Uygun paylaşımları onaylayın",
+  "analysisTaxUnknown": "Vergi oranını onaylayın",
+  "analysisExDate": "Eski temettü tarihi",
+  "analysisPaymentDate": "Ödeme tarihi",
+  "analysisDeclaredDate": "Duyuru tarihi",
+  "analysisEstimatedShares": "Referans paylaşımları",
+  "analysisDetails": "Temettü ayrıntıları",
+  "analysisAdjust": "Tahmini ayarla",
+  "analysisRegister": "Temettü ödemesini kaydedin",
+  "analysisRecorded": "Zaten kaydedildi",
+  "analysisSource": "Veri kaynağı",
+  "analysisRetrieved": "Şu saatte alındı:",
+  "analysisViewSource": "Kaynak sayfasını aç",
+  "analysisEstimateHelp":
+      "Yalnızca referans. Eksik işlemler veya hisse bölünmeleri uygun hisseleri değiştirebilir. Temettü ödemesini kaydetmeden önce hisseleri ve vergiyi onaylayın.",
+  "analysisConfirmReceipt":
+      "Bir sonraki formda fiili temettü ödeme tarihini, para birimini, hisseleri, vergiyi ve tutarı onaylayın. Siz kaydedene kadar hiçbir şey kaydedilmez.",
+  "analysisDataNotice":
+      "Üçüncü taraf temettü planları onaylanmış ödemeler değildir. Yalnızca yayınlanan tarihler gösterilir; gelecekteki temettüler öngörülmemektedir.",
+  "analysisPartialData":
+      "* Kısmi toplam: eksik tutarlar, hisseler veya döviz kurları hariçtir.",
+  "analysisSourceHelp":
+      "Bazı kaynaklar kullanılamıyor veya desteklenmiyor. Eksik bir program, temettü olmadığı anlamına gelmez.",
+  "analysisUnavailable": "Geçici olarak kullanılamıyor",
+  "analysisUnsupported": "Desteklenmiyor",
+  "analysisCached": "Veriler önbelleğe alındı, yenileme başarısız oldu",
+  "analysisRetry": "Yeniden dene",
+  "analysisNoEvents": "Bu tarihte etkinlik yok",
+  "analysisNoStocksHint":
+      "Analizini görüntülemek için Hisse Senetleri sekmesine bir hisse senedi ekleyin.",
+  "analysisAnnualReceived": "Yıllık vergi sonrası temettüler",
+  "analysisMonthly": "Aylık temettü geliri",
+  "analysisContribution": "Temettü katkısı",
+  "analysisCurrentRates":
+      "Yabancı para birimleri, geçmişteki tahsilat tarihi kurlarını değil, mevcut cari kurları kullanır.",
+  "analysisConcentration": "Varlık konsantrasyonu",
+  "analysisMarketDistribution": "Piyasa tahsisi",
+  "analysisProfitBreakdown": "Kâr bileşenleri",
+  "analysisFees": "Kaydedilen işlem ücretleri",
+  "analysisHoldingsNotice":
+      "Yalnızca mevcut varlıklar. Bileşenler ayrı ayrı gösterilir ve toplam getiri olarak eklenmemelidir.",
+  "analysisSelectStock": "Bir hisse senedi seçin",
+  "analysisPreviousMonth": "Önceki ay",
+  "analysisNextMonth": "Gelecek ay",
+  "analysisToday": "Bugün",
+  "analysisUnverified": "Kaynak programı; duyuru doğrulanmadı",
+  "analysisReceiptDateError": "Gerçek temettü alma tarihi gelecekte olamaz.",
+  "analysisUpcoming": "Yaklaşan takvim",
 };

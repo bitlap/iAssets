@@ -788,4 +788,66 @@ const Map<String, String> stringsPl = {
       "Usunięcie korekty przeliczy pozycję z pozostałych zapisów. Usunąć?",
   "positionPerformanceHint":
       "Wynik pozycji jest obliczany według skorygowanego kosztu. Wykresy zwrotu i dzisiejszy wynik nie obejmują zmian księgowych wynikających z korekt pozycji.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analiza",
+  "analysisSubtitle": "Dywidendy i udziały w akcjach",
+  "analysisCalendar": "Kalendarz dywidend",
+  "analysisAnnual": "Statystyki roczne",
+  "analysisHoldings": "Analiza holdingów",
+  "analysisReceived": "Zarejestrowane wypłaty dywidendy",
+  "analysisAnnounced": "Niezapisane zapowiedzi dywidend",
+  "analysisAfterTax": "Po podatku",
+  "analysisBeforeTax": "Szacunkowo przed opodatkowaniem",
+  "analysisDateUnknown": "Data nieopublikowana",
+  "analysisAmountUnknown": "Kwota niepotwierdzona",
+  "analysisSharesUnknown": "Potwierdź kwalifikujące się udziały",
+  "analysisTaxUnknown": "Potwierdź stawkę podatku",
+  "analysisExDate": "Data byłej dywidendy",
+  "analysisPaymentDate": "Data płatności",
+  "analysisDeclaredDate": "Data ogłoszenia",
+  "analysisEstimatedShares": "Akcje referencyjne",
+  "analysisDetails": "Szczegóły dywidendy",
+  "analysisAdjust": "Dostosuj szacunki",
+  "analysisRegister": "Rekordowa wypłata dywidendy",
+  "analysisRecorded": "Już nagrano",
+  "analysisSource": "Źródło danych",
+  "analysisRetrieved": "Pobrano o godz",
+  "analysisViewSource": "Strona o otwartym kodzie źródłowym",
+  "analysisEstimateHelp":
+      "Tylko referencyjne. Brakujące transakcje lub podziały akcji mogą spowodować zmianę kwalifikujących się akcji. Przed zarejestrowaniem wypłaty dywidendy potwierdź udziały i podatek.",
+  "analysisConfirmReceipt":
+      "W kolejnym formularzu potwierdź faktyczny termin wypłaty dywidendy, walutę, akcje, podatek i kwotę. Nic nie jest rejestrowane, dopóki nie zapiszesz.",
+  "analysisDataNotice":
+      "Harmonogramy dywidend stron trzecich nie stanowią potwierdzonych płatności. Wyświetlane są tylko opublikowane daty; nie przewiduje się przyszłych dywidend.",
+  "analysisPartialData":
+      "* Suma częściowa: brakujące kwoty, udziały lub kursy wymiany są wyłączone.",
+  "analysisSourceHelp":
+      "Niektóre źródła są niedostępne lub nieobsługiwane. Brak harmonogramu nie oznacza braku dywidendy.",
+  "analysisUnavailable": "Tymczasowo niedostępne",
+  "analysisUnsupported": "Nieobsługiwane",
+  "analysisCached": "Dane w pamięci podręcznej, odświeżenie nie powiodło się",
+  "analysisRetry": "Spróbuj ponownie",
+  "analysisNoEvents": "Brak wydarzeń w tym dniu",
+  "analysisNoStocksHint":
+      "Dodaj akcje na karcie Akcje, aby wyświetlić ich analizę.",
+  "analysisAnnualReceived": "Roczne dywidendy po opodatkowaniu",
+  "analysisMonthly": "Miesięczny dochód z dywidendy",
+  "analysisContribution": "Wkład w dywidendę",
+  "analysisCurrentRates":
+      "Waluty obce korzystają z dostępnych kursów bieżących, a nie historycznych kursów z dnia otrzymania.",
+  "analysisConcentration": "Koncentracja holdingów",
+  "analysisMarketDistribution": "Alokacja rynkowa",
+  "analysisProfitBreakdown": "Składniki zysku",
+  "analysisFees": "Zarejestrowane opłaty transakcyjne",
+  "analysisHoldingsNotice":
+      "Tylko bieżące udziały. Składniki są pokazane osobno i nie należy ich dodawać jako całkowitego zwrotu.",
+  "analysisSelectStock": "Wybierz akcje",
+  "analysisPreviousMonth": "Poprzedni miesiąc",
+  "analysisNextMonth": "Następny miesiąc",
+  "analysisToday": "Dzisiaj",
+  "analysisUnverified": "Harmonogram źródłowy; ogłoszenie niezweryfikowane",
+  "analysisReceiptDateError":
+      "Rzeczywisty dzień otrzymania dywidendy nie może przypadać w przyszłości.",
+  "analysisUpcoming": "Nadchodzące terminy",
 };

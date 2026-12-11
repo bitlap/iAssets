@@ -768,4 +768,65 @@ const Map<String, String> stringsAr = {
       "سيُعاد حساب المركز من السجلات المتبقية بعد حذف هذا التصحيح. هل تريد الحذف؟",
   "positionPerformanceHint":
       "يُحسب ربح وخسارة المركز باستخدام التكلفة المصححة. تستبعد رسوم العائد وربح وخسارة اليوم التغيرات المحاسبية الناتجة عن تصحيح المركز.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "التحليل",
+  "analysisSubtitle": "توزيعات الأرباح وحيازات الأسهم",
+  "analysisCalendar": "تقويم الأرباح",
+  "analysisAnnual": "الإحصائيات السنوية",
+  "analysisHoldings": "تحليل المقتنيات",
+  "analysisReceived": "مدفوعات الأرباح المسجلة",
+  "analysisAnnounced": "توزيعات أرباح معلنة غير مسجلة",
+  "analysisAfterTax": "بعد الضريبة",
+  "analysisBeforeTax": "يقدر قبل الضريبة",
+  "analysisDateUnknown": "تاريخ لم ينشر",
+  "analysisAmountUnknown": "المبلغ غير مؤكد",
+  "analysisSharesUnknown": "تأكيد الأسهم المؤهلة",
+  "analysisTaxUnknown": "تأكيد معدل الضريبة",
+  "analysisExDate": "تاريخ الأرباح السابقة",
+  "analysisPaymentDate": "تاريخ الدفع",
+  "analysisDeclaredDate": "تاريخ الإعلان",
+  "analysisEstimatedShares": "الأسهم المرجعية",
+  "analysisDetails": "تفاصيل الأرباح",
+  "analysisAdjust": "ضبط التقدير",
+  "analysisRegister": "سجل دفع الأرباح",
+  "analysisRecorded": "تم تسجيلها بالفعل",
+  "analysisSource": "مصدر البيانات",
+  "analysisRetrieved": "تم الاسترجاع في",
+  "analysisViewSource": "صفحة مفتوحة المصدر",
+  "analysisEstimateHelp":
+      "مرجع فقط. قد تؤدي الصفقات المفقودة أو تقسيمات الأسهم إلى تغيير الأسهم المؤهلة. قم بتأكيد الأسهم والضرائب قبل تسجيل دفع الأرباح.",
+  "analysisConfirmReceipt":
+      "قم بتأكيد تاريخ دفع الأرباح الفعلي والعملة والأسهم والضريبة والمبلغ في النموذج التالي. لا يتم تسجيل أي شيء حتى تقوم بالحفظ.",
+  "analysisDataNotice":
+      "جداول توزيع أرباح الطرف الثالث ليست مدفوعات مؤكدة. يتم عرض التواريخ المنشورة فقط؛ لا يتم توقع توزيعات الأرباح المستقبلية.",
+  "analysisPartialData":
+      "* الإجمالي الجزئي: يتم استبعاد المبالغ المفقودة أو الأسهم أو أسعار الصرف.",
+  "analysisSourceHelp":
+      "بعض المصادر غير متوفرة أو غير مدعومة. الجدول الزمني المفقود لا يعني عدم وجود أرباح.",
+  "analysisUnavailable": "غير متاح مؤقتا",
+  "analysisUnsupported": "غير معتمد",
+  "analysisCached": "البيانات المخزنة مؤقتًا، فشل التحديث",
+  "analysisRetry": "أعد المحاولة",
+  "analysisNoEvents": "لا توجد أحداث في هذا التاريخ",
+  "analysisNoStocksHint": "أضف سهمًا في علامة تبويب الأسهم لعرض تحليله.",
+  "analysisAnnualReceived": "أرباح سنوية بعد الضريبة",
+  "analysisMonthly": "دخل الأرباح الشهرية",
+  "analysisContribution": "مساهمة الأرباح",
+  "analysisCurrentRates":
+      "تستخدم العملات الأجنبية الأسعار الحالية المتاحة، وليس أسعار تاريخ الاستلام التاريخية.",
+  "analysisConcentration": "تركيز الحيازات",
+  "analysisMarketDistribution": "تخصيص السوق",
+  "analysisProfitBreakdown": "مكونات الربح",
+  "analysisFees": "رسوم التداول المسجلة",
+  "analysisHoldingsNotice":
+      "الممتلكات الحالية فقط. يتم عرض المكونات بشكل منفصل ولا يجب إضافتها كعائد إجمالي.",
+  "analysisSelectStock": "حدد السهم",
+  "analysisPreviousMonth": "الشهر السابق",
+  "analysisNextMonth": "الشهر القادم",
+  "analysisToday": "اليوم",
+  "analysisUnverified": "جدول المصدر؛ لم يتم التحقق من الإعلان",
+  "analysisReceiptDateError":
+      "لا يمكن أن يكون تاريخ استلام الأرباح الفعلي في المستقبل.",
+  "analysisUpcoming": "المواعيد القادمة",
 };

@@ -785,4 +785,66 @@ const Map<String, String> stringsFi = {
       "Korjauksen poistaminen laskee position uudelleen muista tiedoista. Poistetaanko?",
   "positionPerformanceHint":
       "Position tulos käyttää korjattua kustannusta. Tuottokaaviot ja päivän tulos eivät sisällä positiokorjausten kirjanpidollisia muutoksia.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analyysi",
+  "analysisSubtitle": "Osingot ja osakeomistukset",
+  "analysisCalendar": "Osinkokalenteri",
+  "analysisAnnual": "Vuosittaiset tilastot",
+  "analysisHoldings": "Osakkeiden analyysi",
+  "analysisReceived": "Kirjatut osingonmaksut",
+  "analysisAnnounced": "Kirjaamattomat osinkoilmoitukset",
+  "analysisAfterTax": "Verojen jälkeen",
+  "analysisBeforeTax": "Arvioitu ennen veroja",
+  "analysisDateUnknown": "Päivämäärää ei julkaistu",
+  "analysisAmountUnknown": "Summaa ei vahvistettu",
+  "analysisSharesUnknown": "Vahvista kelvolliset osakkeet",
+  "analysisTaxUnknown": "Vahvista veroprosentti",
+  "analysisExDate": "Entinen osingonjakopäivä",
+  "analysisPaymentDate": "Maksupäivä",
+  "analysisDeclaredDate": "Ilmoituksen päivämäärä",
+  "analysisEstimatedShares": "Viiteosakkeet",
+  "analysisDetails": "Osingon yksityiskohdat",
+  "analysisAdjust": "Säädä arviota",
+  "analysisRegister": "Ennätys osingonmaksuun",
+  "analysisRecorded": "Jo tallennettu",
+  "analysisSource": "Tietolähde",
+  "analysisRetrieved": "Haettu klo",
+  "analysisViewSource": "Avoimen lähdekoodin sivu",
+  "analysisEstimateHelp":
+      "Vain viite. Puuttuvat kaupat tai osakesplit voivat muuttaa hyväksyttäviä osakkeita. Vahvista osakkeet ja verot ennen osingonmaksun kirjaamista.",
+  "analysisConfirmReceipt":
+      "Vahvista todellinen osingonmaksupäivä, valuutta, osakkeet, vero ja määrä seuraavassa lomakkeessa. Mitään ei tallenneta ennen kuin tallennat.",
+  "analysisDataNotice":
+      "Kolmannen osapuolen osinkoaikataulut eivät ole vahvistettuja maksuja. Vain julkaistut päivämäärät näytetään; tulevia osinkoja ei ennusteta.",
+  "analysisPartialData":
+      "* Osittainen summa: puuttuvat summat, osakkeet tai valuuttakurssit eivät sisälly.",
+  "analysisSourceHelp":
+      "Jotkut lähteet eivät ole käytettävissä tai niitä ei tueta. Puuttuva aikataulu ei tarkoita, ettei osinkoa ole.",
+  "analysisUnavailable": "Tilapäisesti poissa käytöstä",
+  "analysisUnsupported": "Ei tuettu",
+  "analysisCached": "Välimuistissa olevat tiedot, päivitys epäonnistui",
+  "analysisRetry": "Yritä uudelleen",
+  "analysisNoEvents": "Ei tapahtumia tälle päivälle",
+  "analysisNoStocksHint":
+      "Lisää osake Osakkeet-välilehteen nähdäksesi sen analyysin.",
+  "analysisAnnualReceived": "Vuosittaiset osingot verojen jälkeen",
+  "analysisMonthly": "Kuukausittainen osinkotulo",
+  "analysisContribution": "Osingonmaksu",
+  "analysisCurrentRates":
+      "Ulkomaan valuutat käyttävät saatavilla olevia nykyisiä kursseja, eivät historiallisia vastaanottopäiväkursseja.",
+  "analysisConcentration": "Holdings keskittyminen",
+  "analysisMarketDistribution": "Markkinoiden jakaminen",
+  "analysisProfitBreakdown": "Voiton komponentit",
+  "analysisFees": "Kirjatut kaupankäyntikulut",
+  "analysisHoldingsNotice":
+      "Vain nykyiset omistukset. Komponentit esitetään erikseen, eikä niitä saa lisätä kokonaistuottoon.",
+  "analysisSelectStock": "Valitse osake",
+  "analysisPreviousMonth": "Edellinen kuukausi",
+  "analysisNextMonth": "Ensi kuussa",
+  "analysisToday": "Tänään",
+  "analysisUnverified": "Lähde aikataulu; ilmoitusta ei vahvistettu",
+  "analysisReceiptDateError":
+      "Todellinen osingon vastaanottopäivä ei voi olla tulevaisuudessa.",
+  "analysisUpcoming": "Tulevat päivämäärät",
 };

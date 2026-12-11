@@ -794,4 +794,66 @@ const Map<String, String> stringsNl = {
       "Deze correctie verwijderen en de positie herberekenen uit de overige gegevens?",
   "positionPerformanceHint":
       "Het positieresultaat gebruikt de gecorrigeerde kosten. Rendementsgrafieken en het resultaat van vandaag sluiten boekhoudkundige wijzigingen door positiecorrecties uit.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analyse",
+  "analysisSubtitle": "Dividenden en aandelenbezit",
+  "analysisCalendar": "Dividend kalender",
+  "analysisAnnual": "Jaarlijkse statistieken",
+  "analysisHoldings": "Analyse van holdings",
+  "analysisReceived": "Geregistreerde dividendbetalingen",
+  "analysisAnnounced": "Niet-geregistreerde dividendmeldingen",
+  "analysisAfterTax": "Na belasting",
+  "analysisBeforeTax": "Geschat vóór belastingen",
+  "analysisDateUnknown": "Datum niet gepubliceerd",
+  "analysisAmountUnknown": "Bedrag niet bevestigd",
+  "analysisSharesUnknown": "Bevestig in aanmerking komende aandelen",
+  "analysisTaxUnknown": "Bevestig het belastingtarief",
+  "analysisExDate": "Ex-dividenddatum",
+  "analysisPaymentDate": "Betalingsdatum",
+  "analysisDeclaredDate": "Datum van aankondiging",
+  "analysisEstimatedShares": "Referentieaandelen",
+  "analysisDetails": "Dividenddetails",
+  "analysisAdjust": "Schatting aanpassen",
+  "analysisRegister": "Recorddividendbetaling",
+  "analysisRecorded": "Al opgenomen",
+  "analysisSource": "Gegevensbron",
+  "analysisRetrieved": "Opgehaald op",
+  "analysisViewSource": "Open source-pagina",
+  "analysisEstimateHelp":
+      "Alleen referentie. Ontbrekende transacties of aandelensplitsingen kunnen in aanmerking komende aandelen wijzigen. Bevestig aandelen en belastingen voordat u een dividenduitkering registreert.",
+  "analysisConfirmReceipt":
+      "Bevestig de daadwerkelijke dividendbetalingsdatum, valuta, aandelen, belasting en bedrag in het volgende formulier. Er wordt niets opgenomen totdat u opslaat.",
+  "analysisDataNotice":
+      "Dividendschema's van derden zijn geen bevestigde betalingen. Alleen gepubliceerde data worden getoond; toekomstige dividenden worden niet geprojecteerd.",
+  "analysisPartialData":
+      "* Gedeeltelijk totaal: ontbrekende bedragen, aandelen of wisselkoersen zijn uitgesloten.",
+  "analysisSourceHelp":
+      "Sommige bronnen zijn niet beschikbaar of worden niet ondersteund. Een ontbrekend schema betekent niet dat er geen dividend is.",
+  "analysisUnavailable": "Tijdelijk niet beschikbaar",
+  "analysisUnsupported": "Niet ondersteund",
+  "analysisCached": "Gegevens in cache opgeslagen, vernieuwen mislukt",
+  "analysisRetry": "Opnieuw proberen",
+  "analysisNoEvents": "Geen evenementen op deze datum",
+  "analysisNoStocksHint":
+      "Voeg een aandeel toe op het tabblad Aandelen om de analyse ervan te bekijken.",
+  "analysisAnnualReceived": "Jaarlijkse dividenden na belastingen",
+  "analysisMonthly": "Maandelijkse dividendinkomsten",
+  "analysisContribution": "Dividendbijdrage",
+  "analysisCurrentRates":
+      "Voor vreemde valuta wordt gebruik gemaakt van beschikbare actuele koersen, en niet van historische koersen op ontvangstdatum.",
+  "analysisConcentration": "Concentratie van holdings",
+  "analysisMarketDistribution": "Marktallocatie",
+  "analysisProfitBreakdown": "Winstcomponenten",
+  "analysisFees": "Geregistreerde handelskosten",
+  "analysisHoldingsNotice":
+      "Alleen huidige bezittingen. Componenten worden apart weergegeven en mogen niet als totaalrendement worden opgeteld.",
+  "analysisSelectStock": "Selecteer een aandeel",
+  "analysisPreviousMonth": "Vorige maand",
+  "analysisNextMonth": "Volgende maand",
+  "analysisToday": "Vandaag",
+  "analysisUnverified": "Bronschema; aankondiging niet geverifieerd",
+  "analysisReceiptDateError":
+      "De feitelijke ontvangstdatum van het dividend kan niet in de toekomst liggen.",
+  "analysisUpcoming": "Komende datums",
 };

@@ -784,4 +784,66 @@ const Map<String, String> stringsUk = {
       "Видалення коригування перерахує позицію за рештою записів. Видалити?",
   "positionPerformanceHint":
       "Прибуток і збиток позиції обчислюються за скоригованою вартістю. Графіки дохідності та результат за сьогодні не враховують облікові зміни від коригувань позиції.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Аналіз",
+  "analysisSubtitle": "Дивіденди та пакет акцій",
+  "analysisCalendar": "Дивідендний календар",
+  "analysisAnnual": "Річна статистика",
+  "analysisHoldings": "Аналіз холдингів",
+  "analysisReceived": "Зареєстровані виплати дивідендів",
+  "analysisAnnounced": "Невраховані оголошення дивідендів",
+  "analysisAfterTax": "Після податку",
+  "analysisBeforeTax": "Оцінено до оподаткування",
+  "analysisDateUnknown": "Дата не опублікована",
+  "analysisAmountUnknown": "Сума не підтверджена",
+  "analysisSharesUnknown": "Підтвердьте придатні акції",
+  "analysisTaxUnknown": "Підтвердити ставку податку",
+  "analysisExDate": "Екс-дивідендна дата",
+  "analysisPaymentDate": "Дата оплати",
+  "analysisDeclaredDate": "Дата оголошення",
+  "analysisEstimatedShares": "Довідкові акції",
+  "analysisDetails": "Деталі дивідендів",
+  "analysisAdjust": "Відкоригуйте оцінку",
+  "analysisRegister": "Зареєструйте виплату дивідендів",
+  "analysisRecorded": "Вже записані",
+  "analysisSource": "Джерело даних",
+  "analysisRetrieved": "Отримано в",
+  "analysisViewSource": "Сторінка з відкритим кодом",
+  "analysisEstimateHelp":
+      "Тільки довідка. Відсутні угоди або поділ акцій можуть змінити придатні акції. Підтвердьте акції та податок перед реєстрацією виплати дивідендів.",
+  "analysisConfirmReceipt":
+      "Підтвердьте фактичну дату виплати дивідендів, валюту, акції, податок і суму в наступній формі. Нічого не записується, доки ви не збережете.",
+  "analysisDataNotice":
+      "Графіки дивідендів третіх сторін не є підтвердженими виплатами. Відображаються лише опубліковані дати; майбутні дивіденди не прогнозуються.",
+  "analysisPartialData":
+      "* Частково загальний: відсутні суми, частки чи курси обміну не враховано.",
+  "analysisSourceHelp":
+      "Деякі джерела недоступні або не підтримуються. Відсутній графік не означає відсутність дивідендів.",
+  "analysisUnavailable": "Тимчасово недоступний",
+  "analysisUnsupported": "Не підтримується",
+  "analysisCached": "Кешовані дані, не вдалося оновити",
+  "analysisRetry": "Повторіть спробу",
+  "analysisNoEvents": "Немає подій на цю дату",
+  "analysisNoStocksHint":
+      "Додайте акцію на вкладці «Акції», щоб переглянути її аналіз.",
+  "analysisAnnualReceived": "Річні дивіденди після оподаткування",
+  "analysisMonthly": "Щомісячний дивідендний дохід",
+  "analysisContribution": "Дивідендний внесок",
+  "analysisCurrentRates":
+      "В іноземних валютах використовуються доступні поточні курси, а не історичні курси на дату отримання.",
+  "analysisConcentration": "Концентрація холдингів",
+  "analysisMarketDistribution": "Розподіл ринку",
+  "analysisProfitBreakdown": "Складові прибутку",
+  "analysisFees": "Записані комісії за торгівлю",
+  "analysisHoldingsNotice":
+      "Лише поточні запаси. Компоненти відображаються окремо, і їх не можна додавати як загальний прибуток.",
+  "analysisSelectStock": "Виберіть акцію",
+  "analysisPreviousMonth": "Попередній місяць",
+  "analysisNextMonth": "Наступного місяця",
+  "analysisToday": "Сьогодні",
+  "analysisUnverified": "Вихідний графік; оголошення не перевірено",
+  "analysisReceiptDateError":
+      "Фактична дата отримання дивідендів не може бути в майбутньому.",
+  "analysisUpcoming": "Майбутні події",
 };

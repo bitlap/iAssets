@@ -808,4 +808,66 @@ const Map<String, String> stringsDe = {
       "Diese Korrektur löschen und die Position aus den übrigen Einträgen neu berechnen?",
   "positionPerformanceHint":
       "Der Positionsgewinn/-verlust verwendet die korrigierten Kosten. Renditekurven und der heutige Gewinn/Verlust schließen buchhalterische Änderungen durch Positionskorrekturen aus.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analyse",
+  "analysisSubtitle": "Dividenden und Aktienbestände",
+  "analysisCalendar": "Dividendenkalender",
+  "analysisAnnual": "Jährliche Statistiken",
+  "analysisHoldings": "Bestandsanalyse",
+  "analysisReceived": "Erfasste Dividendenzahlungen",
+  "analysisAnnounced": "Nicht erfasste Dividendenankündigungen",
+  "analysisAfterTax": "Nach Steuern",
+  "analysisBeforeTax": "Geschätzter Betrag vor Steuern",
+  "analysisDateUnknown": "Datum nicht veröffentlicht",
+  "analysisAmountUnknown": "Betrag nicht bestätigt",
+  "analysisSharesUnknown": "Bestätigen Sie berechtigte Aktien",
+  "analysisTaxUnknown": "Steuersatz bestätigen",
+  "analysisExDate": "Ex-Dividendendatum",
+  "analysisPaymentDate": "Zahlungsdatum",
+  "analysisDeclaredDate": "Ankündigungsdatum",
+  "analysisEstimatedShares": "Referenzaktien",
+  "analysisDetails": "Einzelheiten zur Dividende",
+  "analysisAdjust": "Schätzung anpassen",
+  "analysisRegister": "Rekorddividendenzahlung",
+  "analysisRecorded": "Bereits aufgezeichnet",
+  "analysisSource": "Datenquelle",
+  "analysisRetrieved": "Abgerufen am",
+  "analysisViewSource": "Open-Source-Seite",
+  "analysisEstimateHelp":
+      "Nur als Referenz. Fehlende Trades oder Aktiensplits können zu einer Änderung der berechtigten Aktien führen. Bestätigen Sie Aktien und Steuern, bevor Sie eine Dividendenzahlung verbuchen.",
+  "analysisConfirmReceipt":
+      "Bestätigen Sie im nächsten Formular das tatsächliche Dividendenzahlungsdatum, die Währung, die Aktien, die Steuer und den Betrag. Bis zum Speichern wird nichts aufgezeichnet.",
+  "analysisDataNotice":
+      "Bei den Dividendenplänen Dritter handelt es sich nicht um bestätigte Zahlungen. Es werden nur veröffentlichte Daten angezeigt; Zukünftige Dividenden sind nicht vorgesehen.",
+  "analysisPartialData":
+      "* Teilsumme: Fehlende Beträge, Anteile oder Wechselkurse sind ausgeschlossen.",
+  "analysisSourceHelp":
+      "Einige Quellen sind nicht verfügbar oder werden nicht unterstützt. Ein fehlender Zeitplan bedeutet nicht, dass es keine Dividende gibt.",
+  "analysisUnavailable": "Vorübergehend nicht verfügbar",
+  "analysisUnsupported": "Nicht unterstützt",
+  "analysisCached": "Zwischengespeicherte Daten, Aktualisierung fehlgeschlagen",
+  "analysisRetry": "Versuchen Sie es noch einmal",
+  "analysisNoEvents": "An diesem Datum gibt es keine Veranstaltungen",
+  "analysisNoStocksHint":
+      "Fügen Sie auf der Registerkarte „Aktien“ eine Aktie hinzu, um deren Analyse anzuzeigen.",
+  "analysisAnnualReceived": "Jährliche Dividende nach Steuern",
+  "analysisMonthly": "Monatliche Dividendenerträge",
+  "analysisContribution": "Dividendeneinlage",
+  "analysisCurrentRates":
+      "Für Fremdwährungen werden die verfügbaren aktuellen Kurse verwendet, nicht die historischen Kurse am Eingangsdatum.",
+  "analysisConcentration": "Konzentration der Bestände",
+  "analysisMarketDistribution": "Marktaufteilung",
+  "analysisProfitBreakdown": "Gewinnkomponenten",
+  "analysisFees": "Erfasste Handelsgebühren",
+  "analysisHoldingsNotice":
+      "Nur aktuelle Bestände. Die Komponenten werden separat ausgewiesen und dürfen nicht als Gesamtrendite addiert werden.",
+  "analysisSelectStock": "Wählen Sie eine Aktie aus",
+  "analysisPreviousMonth": "Vorheriger Monat",
+  "analysisNextMonth": "Nächsten Monat",
+  "analysisToday": "Heute",
+  "analysisUnverified": "Quellenplan; Ankündigung nicht verifiziert",
+  "analysisReceiptDateError":
+      "Das tatsächliche Dividendeneingangsdatum darf nicht in der Zukunft liegen.",
+  "analysisUpcoming": "Anstehende Termine",
 };

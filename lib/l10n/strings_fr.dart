@@ -803,4 +803,66 @@ const Map<String, String> stringsFr = {
       "Supprimer cette correction recalcule la position à partir des autres enregistrements. Supprimer ?",
   "positionPerformanceHint":
       "Le résultat de la position utilise le coût corrigé. Les graphiques de rendement et le résultat du jour excluent les écarts comptables dus aux corrections de position.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analyse",
+  "analysisSubtitle": "Dividendes et titres en actions",
+  "analysisCalendar": "Calendrier des dividendes",
+  "analysisAnnual": "Statistiques annuelles",
+  "analysisHoldings": "Analyse des avoirs",
+  "analysisReceived": "Paiements de dividendes enregistrés",
+  "analysisAnnounced": "Dividendes annoncés non saisis",
+  "analysisAfterTax": "Après impôt",
+  "analysisBeforeTax": "Estimé avant taxes",
+  "analysisDateUnknown": "Date non publiée",
+  "analysisAmountUnknown": "Montant non confirmé",
+  "analysisSharesUnknown": "Confirmer les actions éligibles",
+  "analysisTaxUnknown": "Confirmer le taux de taxe",
+  "analysisExDate": "Date détachement du dividende",
+  "analysisPaymentDate": "Date de paiement",
+  "analysisDeclaredDate": "Date de l'annonce",
+  "analysisEstimatedShares": "Actions de référence",
+  "analysisDetails": "Détails du dividende",
+  "analysisAdjust": "Ajuster l'estimation",
+  "analysisRegister": "Paiement de dividende record",
+  "analysisRecorded": "Déjà enregistré",
+  "analysisSource": "Source de données",
+  "analysisRetrieved": "Récupéré à",
+  "analysisViewSource": "Page open source",
+  "analysisEstimateHelp":
+      "Référence seulement. Les transactions manquantes ou les fractionnements d'actions peuvent modifier les actions éligibles. Confirmez les actions et les impôts avant d’enregistrer un paiement de dividende.",
+  "analysisConfirmReceipt":
+      "Confirmez la date réelle de paiement du dividende, la devise, les actions, la taxe et le montant dans le formulaire suivant. Rien n'est enregistré jusqu'à ce que vous sauvegardiez.",
+  "analysisDataNotice":
+      "Les calendriers de dividendes de tiers ne constituent pas des paiements confirmés. Seules les dates publiées sont affichées ; les dividendes futurs ne sont pas projetés.",
+  "analysisPartialData":
+      "*Total partiel : les montants manquants, les actions ou les taux de change sont exclus.",
+  "analysisSourceHelp":
+      "Certaines sources ne sont pas disponibles ou ne sont pas prises en charge. Un calendrier manquant ne veut pas dire pas de dividende.",
+  "analysisUnavailable": "Temporairement indisponible",
+  "analysisUnsupported": "Non pris en charge",
+  "analysisCached": "Données mises en cache, échec de l'actualisation",
+  "analysisRetry": "Réessayer",
+  "analysisNoEvents": "Aucun événement à cette date",
+  "analysisNoStocksHint":
+      "Ajoutez un titre dans l'onglet Actions pour visualiser son analyse.",
+  "analysisAnnualReceived": "Dividendes annuels après impôts",
+  "analysisMonthly": "Revenu mensuel de dividendes",
+  "analysisContribution": "Contribution au dividende",
+  "analysisCurrentRates":
+      "Les devises étrangères utilisent les taux actuels disponibles, et non les taux historiques à la date de réception.",
+  "analysisConcentration": "Concentration des avoirs",
+  "analysisMarketDistribution": "Répartition du marché",
+  "analysisProfitBreakdown": "Composantes du bénéfice",
+  "analysisFees": "Frais de négociation enregistrés",
+  "analysisHoldingsNotice":
+      "Fonds actuels uniquement. Les composants sont présentés séparément et ne doivent pas être ajoutés comme rendement total.",
+  "analysisSelectStock": "Sélectionnez une action",
+  "analysisPreviousMonth": "Mois précédent",
+  "analysisNextMonth": "Le mois prochain",
+  "analysisToday": "Aujourd'hui",
+  "analysisUnverified": "Calendrier des sources ; annonce non vérifiée",
+  "analysisReceiptDateError":
+      "La date réelle de réception du dividende ne peut pas être postérieure.",
+  "analysisUpcoming": "Calendrier à venir",
 };

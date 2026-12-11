@@ -800,4 +800,66 @@ const Map<String, String> stringsFil = {
       "Muling kakalkulahin ang posisyon mula sa natitirang tala kapag binura ito. Burahin?",
   "positionPerformanceHint":
       "Ginagamit sa kita/lugi ng posisyon ang iwinastong halaga. Hindi kasama sa mga tsart ng return at kita/lugi ngayon ang pagbabagong pang-accounting mula sa pagwawasto.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Pagsusuri",
+  "analysisSubtitle": "Mga dividend at stock holdings",
+  "analysisCalendar": "Kalendaryo ng dividend",
+  "analysisAnnual": "Taunang istatistika",
+  "analysisHoldings": "Pagsusuri ng mga hawak",
+  "analysisReceived": "Naitala ang mga pagbabayad ng dibidendo",
+  "analysisAnnounced": "Mga anunsyo ng dibidendong hindi naitala",
+  "analysisAfterTax": "Pagkatapos ng buwis",
+  "analysisBeforeTax": "Tinatantya bago ang buwis",
+  "analysisDateUnknown": "Hindi nai-publish ang petsa",
+  "analysisAmountUnknown": "Hindi nakumpirma ang halaga",
+  "analysisSharesUnknown": "Kumpirmahin ang mga karapat-dapat na pagbabahagi",
+  "analysisTaxUnknown": "Kumpirmahin ang rate ng buwis",
+  "analysisExDate": "Petsa ng ex-dividend",
+  "analysisPaymentDate": "Petsa ng pagbabayad",
+  "analysisDeclaredDate": "Petsa ng anunsyo",
+  "analysisEstimatedShares": "Mga pagbabahagi ng sanggunian",
+  "analysisDetails": "Mga detalye ng dividend",
+  "analysisAdjust": "Ayusin ang pagtatantya",
+  "analysisRegister": "Itala ang pagbabayad ng dibidendo",
+  "analysisRecorded": "Na-record na",
+  "analysisSource": "Pinagmulan ng data",
+  "analysisRetrieved": "Nakuha sa",
+  "analysisViewSource": "Open source na pahina",
+  "analysisEstimateHelp":
+      "Sanggunian lamang. Maaaring baguhin ng mga nawawalang trade o stock split ang mga kwalipikadong share. Kumpirmahin ang mga pagbabahagi at buwis bago magtala ng pagbabayad ng dibidendo.",
+  "analysisConfirmReceipt":
+      "Kumpirmahin ang aktwal na petsa ng pagbabayad ng dibidendo, pera, mga bahagi, buwis at halaga sa susunod na form. Walang naitala hangga't hindi mo nai-save.",
+  "analysisDataNotice":
+      "Ang mga iskedyul ng dibidendo ng third-party ay hindi kumpirmadong mga pagbabayad. Ang mga nai-publish na petsa lamang ang ipinapakita; hindi inaasahang mga dibidendo sa hinaharap.",
+  "analysisPartialData":
+      "* Bahagyang kabuuan: ang mga nawawalang halaga, pagbabahagi o halaga ng palitan ay hindi kasama.",
+  "analysisSourceHelp":
+      "Ang ilang mga mapagkukunan ay hindi magagamit o hindi suportado. Ang isang nawawalang iskedyul ay hindi nangangahulugang walang dibidendo.",
+  "analysisUnavailable": "Pansamantalang hindi magagamit",
+  "analysisUnsupported": "Hindi suportado",
+  "analysisCached": "Naka-cache na data, nabigo ang pag-refresh",
+  "analysisRetry": "Subukan muli",
+  "analysisNoEvents": "Walang mga kaganapan sa petsang ito",
+  "analysisNoStocksHint":
+      "Magdagdag ng stock sa tab na Mga Stock upang tingnan ang pagsusuri nito.",
+  "analysisAnnualReceived": "Taunang mga dibidendo pagkatapos ng buwis",
+  "analysisMonthly": "Buwanang kita ng dibidendo",
+  "analysisContribution": "kontribusyon ng dividend",
+  "analysisCurrentRates":
+      "Ang mga dayuhang pera ay gumagamit ng magagamit na kasalukuyang mga rate, hindi ang mga makasaysayang rate ng petsa ng resibo.",
+  "analysisConcentration": "konsentrasyon ng hawak",
+  "analysisMarketDistribution": "Paglalaan sa merkado",
+  "analysisProfitBreakdown": "Mga bahagi ng kita",
+  "analysisFees": "Naitala ang mga bayarin sa pangangalakal",
+  "analysisHoldingsNotice":
+      "Mga kasalukuyang hawak lamang. Ang mga bahagi ay ipinapakita nang hiwalay at hindi dapat idagdag bilang kabuuang pagbabalik.",
+  "analysisSelectStock": "Pumili ng stock",
+  "analysisPreviousMonth": "Nakaraang buwan",
+  "analysisNextMonth": "Sa susunod na buwan",
+  "analysisToday": "Ngayong araw",
+  "analysisUnverified": "Iskedyul ng pinagmulan; hindi na-verify ang anunsyo",
+  "analysisReceiptDateError":
+      "Ang aktwal na petsa ng pagtanggap ng dibidendo ay hindi maaaring sa hinaharap.",
+  "analysisUpcoming": "Mga paparating na iskedyul",
 };

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui' show Locale, PlatformDispatcher;
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
+import '../models/dividend_announcement.dart';
 
 /// 设置服务 - 文件 JSON 存储，与股票/资产同样的持久化方式
 class SettingsService {
@@ -299,6 +300,43 @@ class SettingsService {
   /// 获取完整设置 Map
   static Future<Map<String, dynamic>> getAll() async {
     return await _load();
+  }
+
+  /// 随设置导出及同步，公告缓存不混入用户的实际股息记录。
+  static Future<Map<String, DividendEstimateOverride>>
+  getDividendEstimates() async {
+    final raw = (await _load())['dividend_estimates'];
+    final result = <String, DividendEstimateOverride>{};
+    if (raw is Map) {
+      for (final entry in raw.entries) {
+        try {
+          result[entry.key as String] = DividendEstimateOverride.fromJson(
+            Map<String, dynamic>.from(entry.value as Map),
+          );
+        } catch (_) {
+          /* 导入的无效估算不能参与金额计算。 */
+        }
+      }
+    }
+    return result;
+  }
+
+  static Future<void> setDividendEstimate(
+    String id,
+    DividendEstimateOverride value,
+  ) async {
+    if (!value.isValid) {
+      throw const FormatException('Invalid dividend estimate');
+    }
+    final settings = await _load();
+    final before = settings['dividend_estimates'];
+    settings['dividend_estimates'] = {...?before as Map?, id: value.toJson()};
+    try {
+      await _save(requireSuccess: true);
+    } catch (_) {
+      settings['dividend_estimates'] = before;
+      rethrow;
+    }
   }
 
   /// 用 Map 批量更新设置

@@ -50,6 +50,8 @@ class SectionTitle extends StatelessWidget {
 /// 三页标题共用相同位置和字号，切换页面时仅交叉淡入文字。
 class AnimatedHomeHeader extends StatelessWidget {
   final double page;
+  final String? analysisTitle;
+  final String? analysisSubtitle;
   final String stockTitle;
   final String stockSubtitle;
   final String cryptoTitle;
@@ -64,6 +66,8 @@ class AnimatedHomeHeader extends StatelessWidget {
   const AnimatedHomeHeader({
     super.key,
     required this.page,
+    this.analysisTitle,
+    this.analysisSubtitle,
     required this.stockTitle,
     required this.stockSubtitle,
     required this.cryptoTitle,
@@ -78,7 +82,7 @@ class AnimatedHomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final progress = page.clamp(0.0, 2.0);
+    final progress = page.clamp(analysisTitle == null ? 0.0 : -1.0, 2.0);
     Widget title(String text, String subtitle, double opacity) =>
         ExcludeSemantics(
           excluding: opacity < .5,
@@ -96,10 +100,16 @@ class AnimatedHomeHeader extends StatelessWidget {
             child: Stack(
               alignment: AlignmentDirectional.topStart,
               children: [
+                if (analysisTitle != null)
+                  title(
+                    analysisTitle!,
+                    analysisSubtitle ?? '',
+                    (1 - (progress + 1).abs()).clamp(0.0, 1.0),
+                  ),
                 title(
                   stockTitle,
                   stockSubtitle,
-                  (1 - progress).clamp(0.0, 1.0),
+                  (1 - progress.abs()).clamp(0.0, 1.0),
                 ),
                 title(
                   cryptoTitle,

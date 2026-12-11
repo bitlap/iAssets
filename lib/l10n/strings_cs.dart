@@ -784,4 +784,66 @@ const Map<String, String> stringsCs = {
       "Smazání opravy přepočítá pozici ze zbývajících záznamů. Smazat?",
   "positionPerformanceHint":
       "Výsledek pozice používá opravené náklady. Grafy výnosů a dnešní výsledek nezahrnují účetní změny způsobené opravami pozice.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analýza",
+  "analysisSubtitle": "Dividendy a držení akcií",
+  "analysisCalendar": "Dividendový kalendář",
+  "analysisAnnual": "Roční statistiky",
+  "analysisHoldings": "Analýza holdingů",
+  "analysisReceived": "Evidované výplaty dividend",
+  "analysisAnnounced": "Nezaznamenaná oznámení dividend",
+  "analysisAfterTax": "Po zdanění",
+  "analysisBeforeTax": "Odhad před zdaněním",
+  "analysisDateUnknown": "Datum nezveřejněno",
+  "analysisAmountUnknown": "Částka není potvrzena",
+  "analysisSharesUnknown": "Potvrďte způsobilé akcie",
+  "analysisTaxUnknown": "Potvrďte daňovou sazbu",
+  "analysisExDate": "Datum ex-dividendy",
+  "analysisPaymentDate": "Datum platby",
+  "analysisDeclaredDate": "Datum vyhlášení",
+  "analysisEstimatedShares": "Referenční akcie",
+  "analysisDetails": "Podrobnosti o dividendách",
+  "analysisAdjust": "Upravit odhad",
+  "analysisRegister": "Zaznamenejte výplatu dividendy",
+  "analysisRecorded": "Již zaznamenáno",
+  "analysisSource": "Zdroj dat",
+  "analysisRetrieved": "Načteno v",
+  "analysisViewSource": "Otevřít zdrojovou stránku",
+  "analysisEstimateHelp":
+      "Pouze reference. Chybějící obchody nebo rozdělení akcií mohou změnit způsobilé akcie. Před zaúčtováním výplaty dividendy potvrďte akcie a daň.",
+  "analysisConfirmReceipt":
+      "V dalším formuláři potvrďte skutečné datum výplaty dividendy, měnu, akcie, daň a částku. Dokud neuložíte, nic se nezaznamená.",
+  "analysisDataNotice":
+      "Rozvrhy dividend třetích stran nejsou potvrzenými platbami. Jsou zobrazena pouze publikovaná data; budoucí dividendy se nepředpokládají.",
+  "analysisPartialData":
+      "* Částečný součet: chybějící částky, podíly nebo směnné kurzy jsou vyloučeny.",
+  "analysisSourceHelp":
+      "Některé zdroje jsou nedostupné nebo nepodporované. Chybějící harmonogram neznamená žádnou dividendu.",
+  "analysisUnavailable": "Dočasně nedostupné",
+  "analysisUnsupported": "Není podporováno",
+  "analysisCached": "Data uložená v mezipaměti, obnovení se nezdařilo",
+  "analysisRetry": "Zkuste to znovu",
+  "analysisNoEvents": "K tomuto datu nejsou žádné akce",
+  "analysisNoStocksHint":
+      "Přidejte zásobu na kartě Zásoby a zobrazte její analýzu.",
+  "analysisAnnualReceived": "Roční dividendy po zdanění",
+  "analysisMonthly": "Měsíční dividendový příjem",
+  "analysisContribution": "Příspěvek na dividendu",
+  "analysisCurrentRates":
+      "Cizí měny používají dostupné aktuální kurzy, nikoli historické kurzy k datu přijetí.",
+  "analysisConcentration": "Koncentrace hospodářství",
+  "analysisMarketDistribution": "Alokace trhu",
+  "analysisProfitBreakdown": "Komponenty zisku",
+  "analysisFees": "Zaznamenané poplatky za obchodování",
+  "analysisHoldingsNotice":
+      "Pouze aktuální držby. Komponenty jsou zobrazeny samostatně a nelze je přičítat jako celkový výnos.",
+  "analysisSelectStock": "Vyberte akcii",
+  "analysisPreviousMonth": "Předchozí měsíc",
+  "analysisNextMonth": "Příští měsíc",
+  "analysisToday": "dnes",
+  "analysisUnverified": "Zdrojový plán; oznámení není ověřeno",
+  "analysisReceiptDateError":
+      "Skutečné datum přijetí dividendy nemůže být v budoucnosti.",
+  "analysisUpcoming": "Nadcházející termíny",
 };

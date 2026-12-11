@@ -115,12 +115,12 @@ void main() {
         }
       }
 
-      await select(2);
-      await staysSelected(2);
+      await select(3);
+      await staysSelected(3);
       await select(0);
       await staysSelected(0);
       // 动画中途开始拖动后，按钮应回到手势最终停留的页面。
-      await select(2);
+      await select(3);
       await tester.pump(const Duration(milliseconds: 80));
       final gesture = await tester.startGesture(
         tester.getCenter(find.byType(PageView)),
@@ -141,10 +141,10 @@ void main() {
       // 重复点击正在切入的目标不应让选中项回跳。
       await select(0);
       await staysSelected(0);
-      await select(2);
+      await select(3);
       await tester.pump(const Duration(milliseconds: 40));
-      await select(2);
-      await staysSelected(2);
+      await select(3);
+      await staysSelected(3);
       for (var i = 0; i < 15; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 10)),
@@ -161,7 +161,7 @@ void main() {
 
       await select(0);
       await staysSelected(0);
-      await select(2);
+      await select(3);
       await tester.pump(const Duration(milliseconds: 80));
       await select(0);
       await tester.pump(const Duration(milliseconds: 40));
@@ -176,7 +176,7 @@ void main() {
       expect(bar().selectedIndex, 1);
       expect(tester.takeException(), isNull);
       // 页面在动画中销毁时，旧的异步回调不能再次更新状态。
-      await select(2);
+      await select(3);
       await tester.pump(const Duration(milliseconds: 80));
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 5));

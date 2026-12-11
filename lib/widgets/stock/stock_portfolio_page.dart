@@ -31,6 +31,7 @@ import 'stock_header_card.dart';
 import '../dividend/global_dividend_page.dart';
 import '../common/backup_dialog.dart';
 import '../settings_page.dart';
+import 'trade_entry_sheet.dart';
 import '../../services/pro_service.dart';
 import '../pro/pro_page.dart';
 
@@ -63,6 +64,51 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   final Map<String, List<OperationRecord>> _operationRecords = {};
   // 每只股票的派息记录
   final Map<String, List<DividendRecord>> _dividendRecords = {};
+  Map<String, List<DividendRecord>> get dividendRecords =>
+      Map.unmodifiable(_dividendRecords);
+  Map<String, List<OperationRecord>> get operationRecords =>
+      Map.unmodifiable(_operationRecords);
+
+  /// 分析页登记到账仍走现有派息表单、权益检查及串行保存。
+  void showAnalysisDividend(StockModel stock, DividendRecord? initial) {
+    if (!_canUseStock(stock)) return;
+    showAppBottomSheet<void>(
+      context: context,
+      builder: (ctx) => TradeEntrySheet(
+        stock: stock,
+        mode: TradeEntryMode.dividend,
+        initialDividend: initial,
+        canSelectCurrency: true,
+        onDividend: (record) async {
+          if (!_canUseStock(stock)) return;
+          if (record.announcementId != null &&
+              (_dividendRecords[stock.symbol] ?? []).any(
+                (r) => r.announcementId == record.announcementId,
+              )) {
+            return;
+          }
+          try {
+            await _refreshInFlight;
+            await _saveAll();
+            if (!mounted || !_canUseStock(stock)) return;
+            final updated = [...?_dividendRecords[stock.symbol], record];
+            await IcloudStorage.saveDividendRecords({
+              ..._dividendRecords,
+              stock.symbol: updated,
+            });
+            if (!mounted) return;
+            setState(() => _dividendRecords[stock.symbol] = updated);
+            widget.onHeaderChanged?.call();
+            if (ctx.mounted) Navigator.pop(ctx);
+          } catch (_) {
+            if (ctx.mounted) {
+              CenterToast.error(ctx, AssetConfig.assetSaveFailed);
+            }
+          }
+        },
+      ),
+    );
+  }
 
   // 行情服务实例和定时刷新
   final StockQuoteService _quoteService = StockQuoteService();

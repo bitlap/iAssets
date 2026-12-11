@@ -788,4 +788,65 @@ const Map<String, String> stringsNb = {
       "Sletting av korrigeringen beregner posisjonen på nytt fra de øvrige postene. Slette?",
   "positionPerformanceHint":
       "Posisjonsresultatet bruker den korrigerte kostnaden. Avkastningsgrafer og dagens resultat utelater regnskapsendringer fra posisjonskorrigeringer.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analyse",
+  "analysisSubtitle": "Utbytte og aksjebeholdning",
+  "analysisCalendar": "Utbyttekalender",
+  "analysisAnnual": "Årlig statistikk",
+  "analysisHoldings": "Beholdningsanalyse",
+  "analysisReceived": "Bokførte utbyttebetalinger",
+  "analysisAnnounced": "Ikke registrerte utbyttemeldinger",
+  "analysisAfterTax": "Etter skatt",
+  "analysisBeforeTax": "Estimert før skatt",
+  "analysisDateUnknown": "Dato ikke publisert",
+  "analysisAmountUnknown": "Beløp ikke bekreftet",
+  "analysisSharesUnknown": "Bekreft kvalifiserte aksjer",
+  "analysisTaxUnknown": "Bekreft skattesats",
+  "analysisExDate": "Eks-utbyttedato",
+  "analysisPaymentDate": "Betalingsdato",
+  "analysisDeclaredDate": "Kunngjøringsdato",
+  "analysisEstimatedShares": "Referanseaksjer",
+  "analysisDetails": "Utbyttedetaljer",
+  "analysisAdjust": "Juster estimat",
+  "analysisRegister": "Rekordutbetaling av utbytte",
+  "analysisRecorded": "Allerede tatt opp",
+  "analysisSource": "Datakilde",
+  "analysisRetrieved": "Hentet kl",
+  "analysisViewSource": "Åpen kildekode-side",
+  "analysisEstimateHelp":
+      "Kun referanse. Manglende handler eller aksjesplitter kan endre kvalifiserte aksjer. Bekreft aksjer og skatt før du registrerer en utbyttebetaling.",
+  "analysisConfirmReceipt":
+      "Bekreft faktisk utbyttebetalingsdato, valuta, aksjer, skatt og beløp i neste skjema. Ingenting blir registrert før du lagrer.",
+  "analysisDataNotice":
+      "Tredjeparts utbytteplaner er ikke bekreftede betalinger. Kun publiserte datoer vises; fremtidig utbytte er ikke anslått.",
+  "analysisPartialData":
+      "* Delvis sum: manglende beløp, aksjer eller valutakurser er ekskludert.",
+  "analysisSourceHelp":
+      "Noen kilder er utilgjengelige eller støttes ikke. En manglende tidsplan betyr ikke at det ikke er utbytte.",
+  "analysisUnavailable": "Midlertidig utilgjengelig",
+  "analysisUnsupported": "Støttes ikke",
+  "analysisCached": "Bufret data, oppdatering mislyktes",
+  "analysisRetry": "Prøv på nytt",
+  "analysisNoEvents": "Ingen arrangementer på denne datoen",
+  "analysisNoStocksHint": "Legg til en aksje i Aksjer-fanen for å se analysen.",
+  "analysisAnnualReceived": "Årlig utbytte etter skatt",
+  "analysisMonthly": "Månedlig utbytteinntekt",
+  "analysisContribution": "Utbyttebidrag",
+  "analysisCurrentRates":
+      "Utenlandsk valuta bruker tilgjengelige gjeldende kurser, ikke historiske kurser på mottaksdato.",
+  "analysisConcentration": "Holder konsentrasjon",
+  "analysisMarketDistribution": "Markedsfordeling",
+  "analysisProfitBreakdown": "Fortjenestekomponenter",
+  "analysisFees": "Registrerte handelsgebyrer",
+  "analysisHoldingsNotice":
+      "Kun nåværende beholdning. Komponenter vises separat og skal ikke legges til som totalavkastning.",
+  "analysisSelectStock": "Velg en aksje",
+  "analysisPreviousMonth": "Forrige måned",
+  "analysisNextMonth": "Neste måned",
+  "analysisToday": "I dag",
+  "analysisUnverified": "Kildeplan; kunngjøringen ikke bekreftet",
+  "analysisReceiptDateError":
+      "Den faktiske datoen for mottak av utbytte kan ikke være i fremtiden.",
+  "analysisUpcoming": "Kommende datoer",
 };

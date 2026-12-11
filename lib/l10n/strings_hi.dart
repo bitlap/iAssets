@@ -783,4 +783,66 @@ const Map<String, String> stringsHi = {
       "यह सुधार हटाने पर शेष रिकॉर्ड से पोज़िशन की पुनर्गणना होगी। हटाएं?",
   "positionPerformanceHint":
       "पोज़िशन का लाभ-हानि सुधारी गई लागत से गणना होता है। रिटर्न चार्ट और आज के लाभ-हानि में पोज़िशन सुधार के लेखांकन अंतर शामिल नहीं होते।",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "विश्लेषण",
+  "analysisSubtitle": "लाभांश और स्टॉक होल्डिंग्स",
+  "analysisCalendar": "लाभांश कैलेंडर",
+  "analysisAnnual": "वार्षिक आँकड़े",
+  "analysisHoldings": "होल्डिंग्स विश्लेषण",
+  "analysisReceived": "लाभांश भुगतान रिकॉर्ड किया गया",
+  "analysisAnnounced": "अदर्ज लाभांश घोषणाएँ",
+  "analysisAfterTax": "कर के बाद",
+  "analysisBeforeTax": "टैक्स से पहले अनुमानित",
+  "analysisDateUnknown": "तारीख प्रकाशित नहीं हुई",
+  "analysisAmountUnknown": "राशि की पुष्टि नहीं हुई है",
+  "analysisSharesUnknown": "पात्र शेयरों की पुष्टि करें",
+  "analysisTaxUnknown": "कर दर की पुष्टि करें",
+  "analysisExDate": "पूर्व-लाभांश तिथि",
+  "analysisPaymentDate": "भुगतान तिथि",
+  "analysisDeclaredDate": "घोषणा तिथि",
+  "analysisEstimatedShares": "संदर्भ शेयर",
+  "analysisDetails": "लाभांश विवरण",
+  "analysisAdjust": "अनुमान समायोजित करें",
+  "analysisRegister": "लाभांश भुगतान रिकॉर्ड करें",
+  "analysisRecorded": "पहले ही रिकॉर्ड किया जा चुका है",
+  "analysisSource": "डेटा स्रोत",
+  "analysisRetrieved": "पर पुनर्प्राप्त किया गया",
+  "analysisViewSource": "ओपन सोर्स पेज",
+  "analysisEstimateHelp":
+      "केवल संदर्भ. छूटे हुए व्यापार या स्टॉक विभाजन से पात्र शेयर बदल सकते हैं। लाभांश भुगतान रिकॉर्ड करने से पहले शेयर और कर की पुष्टि करें।",
+  "analysisConfirmReceipt":
+      "अगले फॉर्म में वास्तविक लाभांश भुगतान तिथि, मुद्रा, शेयर, कर और राशि की पुष्टि करें। जब तक आप सेव नहीं करते तब तक कुछ भी रिकॉर्ड नहीं किया जाता.",
+  "analysisDataNotice":
+      "तृतीय-पक्ष लाभांश कार्यक्रम पुष्ट भुगतान नहीं हैं। केवल प्रकाशित तिथियाँ दिखाई गई हैं; भविष्य के लाभांश का अनुमान नहीं लगाया गया है।",
+  "analysisPartialData":
+      "* आंशिक कुल: गायब राशि, शेयर या विनिमय दर को बाहर रखा गया है।",
+  "analysisSourceHelp":
+      "कुछ स्रोत अनुपलब्ध या असमर्थित हैं। अनुपलब्ध शेड्यूल का मतलब कोई लाभांश नहीं है।",
+  "analysisUnavailable": "अस्थायी रूप से अनुपलब्ध",
+  "analysisUnsupported": "समर्थित नहीं",
+  "analysisCached": "कैश्ड डेटा, रीफ़्रेश विफल",
+  "analysisRetry": "पुनः प्रयास करें",
+  "analysisNoEvents": "इस तिथि पर कोई कार्यक्रम नहीं",
+  "analysisNoStocksHint":
+      "किसी स्टॉक का विश्लेषण देखने के लिए उसे स्टॉक टैब में जोड़ें।",
+  "analysisAnnualReceived": "वार्षिक कर-पश्चात लाभांश",
+  "analysisMonthly": "मासिक लाभांश आय",
+  "analysisContribution": "लाभांश योगदान",
+  "analysisCurrentRates":
+      "विदेशी मुद्राएँ उपलब्ध वर्तमान दरों का उपयोग करती हैं, ऐतिहासिक प्राप्ति-तिथि दरों का नहीं।",
+  "analysisConcentration": "होल्डिंग्स एकाग्रता",
+  "analysisMarketDistribution": "बाज़ार आवंटन",
+  "analysisProfitBreakdown": "लाभ घटक",
+  "analysisFees": "रिकार्ड की गई ट्रेडिंग फीस",
+  "analysisHoldingsNotice":
+      "केवल वर्तमान जोत. घटकों को अलग से दिखाया गया है और उन्हें कुल रिटर्न के रूप में नहीं जोड़ा जाना चाहिए।",
+  "analysisSelectStock": "एक स्टॉक चुनें",
+  "analysisPreviousMonth": "पिछला महीना",
+  "analysisNextMonth": "अगले महीने",
+  "analysisToday": "आज",
+  "analysisUnverified": "स्रोत अनुसूची; घोषणा सत्यापित नहीं है",
+  "analysisReceiptDateError":
+      "वास्तविक लाभांश प्राप्ति तिथि भविष्य में नहीं हो सकती।",
+  "analysisUpcoming": "आगामी कार्यक्रम",
 };

@@ -17,8 +17,8 @@ class FloatingBottomBar extends StatelessWidget {
     required this.labels,
     required this.onSelected,
     required this.onAdd,
-  }) : assert(labels.length == 4),
-       assert(selectedIndex >= 0 && selectedIndex < 3);
+  }) : assert(labels.length == 4 || labels.length == 5),
+       assert(selectedIndex >= 0 && selectedIndex < labels.length - 1);
 
   static double addButtonDiameter(BuildContext context) =>
       (44 + (MediaQuery.textScalerOf(context).scale(10) * 1.2).ceilToDouble())
@@ -45,7 +45,8 @@ class FloatingBottomBar extends StatelessWidget {
     final duration = Duration(
       milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 240,
     );
-    const icons = [
+    final icons = [
+      if (labels.length == 5) Icons.insights_rounded,
       Icons.show_chart_rounded,
       Icons.currency_bitcoin_rounded,
       Icons.account_balance_wallet_rounded,
@@ -79,7 +80,10 @@ class FloatingBottomBar extends StatelessWidget {
                 width: AppBorders.width,
               ),
             ),
-            child: child,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: addDiameter),
+              child: child,
+            ),
           ),
         ),
       ),
@@ -105,11 +109,11 @@ class FloatingBottomBar extends StatelessWidget {
                             duration: duration,
                             curve: Curves.easeOutCubic,
                             alignment: AlignmentDirectional(
-                              -1 + selectedIndex.toDouble(),
+                              -1 + selectedIndex * 2 / (labels.length - 2),
                               0,
                             ),
                             child: FractionallySizedBox(
-                              widthFactor: 1 / 3,
+                              widthFactor: 1 / (labels.length - 1),
                               heightFactor: 1,
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
@@ -127,7 +131,7 @@ class FloatingBottomBar extends StatelessWidget {
                           ),
                         ),
                         Row(
-                          children: List.generate(3, (index) {
+                          children: List.generate(labels.length - 1, (index) {
                             final selected = index == selectedIndex;
                             final color = selected ? accent : foreground;
                             return Expanded(
@@ -154,15 +158,19 @@ class FloatingBottomBar extends StatelessWidget {
                                             color: color,
                                           ),
                                           const SizedBox(height: 2),
-                                          Text(
-                                            labels[index],
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                              fontSize: 10,
-                                              height: 1.2,
-                                              letterSpacing: 0,
-                                              fontWeight: FontWeight.w600,
-                                              color: color,
+                                          FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            child: Text(
+                                              labels[index],
+                                              maxLines: 1,
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                fontSize: 10,
+                                                height: 1.2,
+                                                letterSpacing: 0,
+                                                fontWeight: FontWeight.w600,
+                                                color: color,
+                                              ),
                                             ),
                                           ),
                                         ],
@@ -186,7 +194,7 @@ class FloatingBottomBar extends StatelessWidget {
                   child: Material(
                     color: Colors.transparent,
                     child: IconButton(
-                      tooltip: labels[3],
+                      tooltip: labels.last,
                       onPressed: onAdd,
                       icon: Icon(
                         Icons.add_rounded,

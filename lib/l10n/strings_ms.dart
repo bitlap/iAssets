@@ -788,4 +788,66 @@ const Map<String, String> stringsMs = {
       "Memadam pembetulan ini mengira semula posisi daripada rekod selebihnya. Padam?",
   "positionPerformanceHint":
       "Untung/rugi posisi menggunakan kos yang dibetulkan. Carta pulangan dan untung/rugi hari ini tidak termasuk perubahan perakaunan daripada pembetulan posisi.",
+
+  // 股息日历与股票分析。
+  "analysisTitle": "Analisis",
+  "analysisSubtitle": "Dividen dan pegangan saham",
+  "analysisCalendar": "Kalendar dividen",
+  "analysisAnnual": "Perangkaan tahunan",
+  "analysisHoldings": "Analisis pegangan",
+  "analysisReceived": "Pembayaran dividen direkodkan",
+  "analysisAnnounced": "Pengumuman dividen belum direkod",
+  "analysisAfterTax": "Selepas cukai",
+  "analysisBeforeTax": "Dianggarkan sebelum cukai",
+  "analysisDateUnknown": "Tarikh tidak diterbitkan",
+  "analysisAmountUnknown": "Jumlah tidak disahkan",
+  "analysisSharesUnknown": "Sahkan saham yang layak",
+  "analysisTaxUnknown": "Sahkan kadar cukai",
+  "analysisExDate": "Tarikh ex-dividen",
+  "analysisPaymentDate": "Tarikh pembayaran",
+  "analysisDeclaredDate": "Tarikh pengumuman",
+  "analysisEstimatedShares": "Saham rujukan",
+  "analysisDetails": "Butiran dividen",
+  "analysisAdjust": "Laraskan anggaran",
+  "analysisRegister": "Rekod pembayaran dividen",
+  "analysisRecorded": "Sudah dirakam",
+  "analysisSource": "Sumber data",
+  "analysisRetrieved": "Diperoleh pada",
+  "analysisViewSource": "Halaman sumber terbuka",
+  "analysisEstimateHelp":
+      "Rujukan sahaja. Perdagangan yang hilang atau pecahan saham boleh mengubah saham yang layak. Sahkan saham dan cukai sebelum merekod pembayaran dividen.",
+  "analysisConfirmReceipt":
+      "Sahkan tarikh pembayaran dividen sebenar, mata wang, saham, cukai dan amaun dalam borang seterusnya. Tiada apa-apa direkodkan sehingga anda menyimpan.",
+  "analysisDataNotice":
+      "Jadual dividen pihak ketiga bukanlah pembayaran yang disahkan. Hanya tarikh yang diterbitkan ditunjukkan; dividen masa depan tidak diunjurkan.",
+  "analysisPartialData":
+      "* Jumlah separa: jumlah yang hilang, saham atau kadar pertukaran dikecualikan.",
+  "analysisSourceHelp":
+      "Sesetengah sumber tidak tersedia atau tidak disokong. Jadual yang hilang tidak bermakna tiada dividen.",
+  "analysisUnavailable": "Tidak tersedia buat sementara waktu",
+  "analysisUnsupported": "Tidak disokong",
+  "analysisCached": "Data dicache, muat semula gagal",
+  "analysisRetry": "Cuba semula",
+  "analysisNoEvents": "Tiada acara pada tarikh ini",
+  "analysisNoStocksHint":
+      "Tambahkan stok dalam tab Saham untuk melihat analisisnya.",
+  "analysisAnnualReceived": "Dividen selepas cukai tahunan",
+  "analysisMonthly": "Pendapatan dividen bulanan",
+  "analysisContribution": "Sumbangan dividen",
+  "analysisCurrentRates":
+      "Mata wang asing menggunakan kadar semasa yang tersedia, bukan kadar tarikh penerimaan sejarah.",
+  "analysisConcentration": "Kepekatan pegangan",
+  "analysisMarketDistribution": "Peruntukan pasaran",
+  "analysisProfitBreakdown": "Komponen keuntungan",
+  "analysisFees": "Yuran dagangan yang direkodkan",
+  "analysisHoldingsNotice":
+      "Pegangan semasa sahaja. Komponen ditunjukkan secara berasingan dan tidak boleh ditambah sebagai jumlah pulangan.",
+  "analysisSelectStock": "Pilih saham",
+  "analysisPreviousMonth": "Bulan sebelumnya",
+  "analysisNextMonth": "Bulan depan",
+  "analysisToday": "Hari ini",
+  "analysisUnverified": "Jadual sumber; pengumuman tidak disahkan",
+  "analysisReceiptDateError":
+      "Tarikh penerimaan dividen sebenar tidak boleh pada masa hadapan.",
+  "analysisUpcoming": "Jadual akan datang",
 };
