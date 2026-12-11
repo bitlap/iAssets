@@ -1,6 +1,6 @@
-iAssets — Malinaw ang mga asset, madaling itala
+iAssets: Subaybay ng asset
 
-Tingnan ang mga stock, crypto at iba pang asset sa iisang app, na may malinaw na kabuuan, alokasyon at kita.
+Subaybayan ang stock, crypto, cash at deposito sa iAssets. Itala ang mga transaksyon at dibidendo, tingnan ang iskedyul ng bayad, kabuuang halaga, alokasyon at resulta ng iyong mga asset.
 
 Mga Pangunahing Tampok
 • Subaybayan ang mga stock sa iba’t ibang merkado, itala ang transaksyon at dibidendo, at ayusin ang holdings. Saklaw ng P&L ang hawak pang stock at bahagyang pagbenta nito, hindi ang dibidendo; itala nang hiwalay ang cash mula sa pagbenta.

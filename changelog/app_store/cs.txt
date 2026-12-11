@@ -1,6 +1,6 @@
-iAssets — Jasný přehled, snadné záznamy
+iAssets: Přehled majetku
 
-Sledujte akcie, kryptoměny a další aktiva v jedné aplikaci s přehledným souhrnem hodnoty, rozložení a výnosů.
+Sledujte akcie, krypto, hotovost a vklady v iAssets. Zaznamenávejte obchody a dividendy, kontrolujte termíny výplat a celkovou hodnotu, rozložení i výsledky svých aktiv.
 
 Hlavní funkce
 • Sledujte akcie více trhů, zapisujte obchody a dividendy a upravujte pozice. Výsledek pozic zahrnuje stále držené akcie a jejich částečné prodeje, bez dividend; hotovost z prodejů zapisujte zvlášť.

@@ -1,6 +1,6 @@
-iAssets — Tài sản rõ ràng, ghi chép dễ dàng
+iAssets: Theo dõi tài sản
 
-Xem cổ phiếu, tiền mã hóa và các tài sản khác trong một ứng dụng, với tổng giá trị, phân bổ và lợi nhuận rõ ràng.
+Theo dõi cổ phiếu, tiền mã hóa, tiền mặt và tiền gửi trong iAssets. Ghi lại giao dịch và cổ tức, xem lịch trả cổ tức, tổng tài sản, phân bổ và lãi lỗ.
 
 Tính năng chính
 • Theo dõi cổ phiếu nhiều thị trường, ghi giao dịch, cổ tức và điều chỉnh vị thế. Lãi/lỗ vị thế chỉ gồm cổ phiếu còn nắm giữ và phần bán một phần của chúng, không gồm cổ tức; ghi tiền bán riêng.

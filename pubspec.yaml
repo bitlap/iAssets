@@ -1,5 +1,5 @@
 name: assets
-description: "看清资产，轻松记录"
+description: "资产管理与投资组合：股票持仓、股息日历与多币种汇总"
 # 禁止通过 flutter pub publish 意外将此私有项目发布到 pub.dev。
 publish_to: 'none' # 如需发布到 pub.dev，可删除本行
 

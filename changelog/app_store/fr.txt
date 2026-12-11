@@ -1,6 +1,6 @@
-iAssets — Vos actifs en un coup d’œil, un suivi simplifié
+iAssets : Portefeuille
 
-Retrouvez vos actions, cryptomonnaies et autres actifs dans une seule app, avec une vue claire du total, de la répartition et des rendements.
+Suivez vos actions, cryptos, liquidités et dépôts dans iAssets. Enregistrez vos opérations et dividendes, consultez les échéances et visualisez vos actifs, leur répartition et leurs résultats.
 
 Fonctionnalités principales
 • Suivez les actions de plusieurs marchés, les opérations et dividendes, et ajustez vos positions. Le résultat des positions couvre les actions encore détenues, ventes partielles comprises, hors dividendes ; enregistrez séparément les liquidités issues des ventes.

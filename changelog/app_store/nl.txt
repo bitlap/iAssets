@@ -1,6 +1,6 @@
-iAssets — Helder inzicht, eenvoudig bijhouden
+iAssets: Vermogensoverzicht
 
-Bekijk aandelen, crypto en andere bezittingen in één app, met een helder overzicht van totalen, verdeling en rendement.
+Volg aandelen, crypto, contant geld en deposito’s in iAssets. Leg transacties en dividenden vast en bekijk betaaldata, de totale waarde, verdeling en resultaten van uw bezittingen.
 
 Belangrijkste functies
 • Volg aandelen op meerdere markten, registreer transacties en dividenden en corrigeer posities. Positieresultaten omvatten nog aangehouden aandelen en hun gedeeltelijke verkopen, zonder dividenden; registreer verkoopopbrengsten apart als contant geld.

@@ -24,7 +24,7 @@
 
 ## 产品描述
 
-全部语言的产品描述统一放在 `app_store/<App 语言代码>.txt`，例如 [简体中文](app_store/zh.txt)、[繁體中文](app_store/zh_Hant.txt)、[英文](app_store/en.txt)。完整文件与平台语言映射见 [多语言维护说明](../docs/localization.md)。
+全部语言的产品描述统一放在 `app_store/<App 语言代码>.txt`，例如 [简体中文](app_store/zh.txt)、[繁體中文](app_store/zh_Hant.txt)、[英文](app_store/en.txt)。名称、副标题、推广文本统一维护在 [metadata.json](app_store/metadata.json)，关键词维护在 [keywords.json](app_store/keywords.json)。完整文件与平台语言映射见 [多语言维护说明](../docs/localization.md)。
 
 这些文件是本地文案来源，不等于后台已经保存或正式上线。使用前核对对应版本、语言、功能限制、Pro 规则和条款链接；元数据发布后逐语言回读。重要功能变更须同时更新这里的全部语言产品描述及关键词，不能只写版本日志或 TestFlight 测试重点。当前描述已包含分析四标签、时间筛选、持仓校正及资产操作记录，并明确公告估算与实际到账分离、数据可能延迟或缺失；持仓盈亏仅覆盖仍有持仓的股票，包含其部分减仓盈亏，卖出现金另行记录。
 
@@ -35,7 +35,7 @@
 ## 维护与检查
 
 - 按 [Changelog 写作规则](../RELEASE_CHECKLIST.md#changelog-写作规则) 简述用户能感知的变化，保持各语言主题及顺序一致。
-- `python3 scripts/check_release_notes.py` 核对当前版本的三语、条目数量及全部 App 语言的产品描述源文件。
+- `python3 scripts/check_release_notes.py` 核对当前版本的三语、条目数量、全部 App 语言的产品描述及商店字段长度、语言映射与标题一致性。
 - `python3 scripts/test_release_notes.py` 验证缺失语言、英文回退及缺失产品文案等情况会被拒绝。
 - `python3 scripts/github_release_notes.py --version 3.0.0` 提取 GitHub 使用的中简、中繁和英文；`python3 scripts/test_github_release_notes.py` 验证筛选及缺失语言检查。
 - 自动化不代替母语校对、真机测试或后台发布验证；实现、测试日志和提交记录写入发布检查记录。

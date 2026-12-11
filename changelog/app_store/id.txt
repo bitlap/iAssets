@@ -1,6 +1,6 @@
-iAssets — Aset terlihat jelas, pencatatan lebih mudah
+iAssets: Pantau aset
 
-Lihat saham, kripto, dan aset lainnya dalam satu aplikasi, dengan ringkasan total, alokasi, dan imbal hasil yang jelas.
+Pantau saham, kripto, uang tunai dan deposito di iAssets. Catat transaksi dan dividen, periksa jadwal pembayaran, serta lihat total, alokasi dan hasil aset Anda.
 
 Fitur Utama
 • Pantau saham lintas pasar, catat transaksi dan dividen, serta sesuaikan kepemilikan. Laba/rugi kepemilikan mencakup saham yang masih dimiliki beserta penjualan parsialnya, tanpa dividen; catat kas hasil penjualan secara terpisah.

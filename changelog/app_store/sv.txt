@@ -1,6 +1,6 @@
-iAssets — Tydlig överblick, enkel registrering
+iAssets: Dina tillgångar
 
-Se aktier, krypto och andra tillgångar i en app, med en tydlig bild av totalvärde, fördelning och avkastning.
+Följ aktier, krypto, kontanter och insättningar i iAssets. Registrera affärer och utdelningar, se betalningsdatum samt tillgångarnas totalvärde, fördelning och resultat.
 
 Huvudfunktioner
 • Följ aktier på flera marknader, registrera affärer och utdelningar samt justera innehav. Innehavens resultat omfattar aktier som fortfarande ägs och deras delförsäljningar, utan utdelningar; registrera försäljningslikvid separat som kontanter.

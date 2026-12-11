@@ -6,7 +6,11 @@
 
 界面文案核对全部语言的键、参数、按钮语义和术语。历史 AI 复核范围见 [仓库审查](implementation-checks/repository-visual-localization-review.md) 和 [语言质量复核](implementation-checks/2.3.0-language-review.md)；AI 复核不等于母语者人工验收，未取得验收记录的语言保持未验证。
 
-产品描述的本地源文件也覆盖全部语言。[搜索关键词源文件](../changelog/app_store/keywords.json) 按 App 代码保存；发布时沿用既有平台关键词并补齐新语言的必填项，逐条核对 100 字符上限及后台回读。全部产品描述统一放在 `changelog/app_store/<App 语言代码>.txt`；各语言描述以中英文为基准，对应 4 项主要功能、4 项隐私与体验说明，并保持相同的 EULA、隐私政策及反馈链接。逐条检查含义，不以相同条数代替语义核对；本地修改不自动代表后台已更新。TestFlight 的 What to Test 应在更新说明之外补充本构建的测试重点和已知限制。
+产品描述的本地源文件也覆盖全部语言。[搜索关键词源文件](../changelog/app_store/keywords.json) 按 App 代码保存；发布时核对本地来源与后台差异，关键词同时校验100字符与100个 UTF-8 字节，并按 locale 保存和回读。全部产品描述统一放在 `changelog/app_store/<App 语言代码>.txt`；各语言描述以中英文为基准，对应 4 项主要功能、4 项隐私与体验说明，并保持相同的 EULA、隐私政策及反馈链接。逐条检查含义，不以相同条数代替语义核对；本地修改不自动代表后台已更新。TestFlight 的 What to Test 应在更新说明之外补充本构建的测试重点和已知限制。
+
+## App Store 优化来源
+
+App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)，名称、副标题和推广文本源为 [metadata.json](../changelog/app_store/metadata.json)。本地覆盖33种 App 语言，32个商店 locale 分别映射，`en-US` 与 `en-GB` 使用同一英文来源；fil/fa 保留本地译文，不创建不存在的独立 locale。全部关键词同时校验100字符与100个 UTF-8 字节。发布检查同时核对名称与产品描述首行一致、字段长度和注册表覆盖；本地通过不代表后台已保存或母语审校完成。
 
 ## 金融术语依据
 

@@ -1,6 +1,6 @@
-iAssets — Klart overblik, nem registrering
+iAssets: Dine aktiver
 
-Se aktier, krypto og andre aktiver i én app med et klart overblik over samlet værdi, fordeling og afkast.
+Følg aktier, krypto, kontanter og indlån i iAssets. Registrer handler og udbytte, se betalingsdatoer samt aktivernes samlede værdi, fordeling og afkast.
 
 Vigtigste funktioner
 • Følg aktier på flere markeder, registrér handler og udbytter, og justér beholdninger. Beholdningernes resultat omfatter stadig ejede aktier og deres delsalg, uden udbytter; registrér salgsprovenu separat som kontanter.

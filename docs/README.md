@@ -5,6 +5,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [多语言维护](localization.md) | 33 种语言、[股票名称适配](implementation-checks/stock-name-localization.md)、更新日志、产品描述源文件及平台映射；[2.3.0 文案核对](implementation-checks/product-copy-2.3.0-review.md)。 |
+| [App Store 优化](app-store-optimization.md) | 33语言名称、副标题、推广文本、关键词及三语36张展示图的维护与验证；区分本地准备与线上效果。 |
 | [发布前检查清单](../RELEASE_CHECKLIST.md) | 各发布阶段的检查与问题处理规则。 |
 | [发布测试索引](release-testing.md) | 每项功能的测试入口、场景、设备与语言矩阵。 |
 | [发布记录索引](release-checks/index.md) | 最新内测、待审及 GitHub tag/Release 的时点与历史记录。 |
@@ -29,7 +30,7 @@
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-仓库只保留六个展示场景的简体、英文、繁体手机和 iPad 白色主题截图，根目录 README.md（英文）和 README.zh-CN.md（简体中文）各展示六张对应语言的手机图，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
+仓库只保留六个展示场景的简体、英文、繁体手机和 iPad 白色主题展示图（真实界面配价值标题），根目录 README.md（英文）和 README.zh-CN.md（简体中文）各展示六张对应语言的手机图，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
 
 
 历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[首页汇总布局](implementation-checks/portfolio-summary-compact.md)。

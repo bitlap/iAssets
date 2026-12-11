@@ -1,6 +1,6 @@
-iAssets — Aset jelas, catatan mudah
+iAssets: Jejak aset
 
-Lihat saham, kripto dan aset lain dalam satu aplikasi, dengan gambaran jelas tentang jumlah, agihan dan pulangan.
+Jejak saham, kripto, tunai dan deposit dalam iAssets. Rekod urus niaga dan dividen, semak jadual pembayaran serta lihat jumlah, agihan dan pulangan aset anda.
 
 Ciri Utama
 • Jejaki saham pelbagai pasaran, rekod transaksi dan dividen, serta laraskan pegangan. Untung/rugi pegangan meliputi saham yang masih dipegang dan jualan separanya, tanpa dividen; rekod tunai hasil jualan secara berasingan.

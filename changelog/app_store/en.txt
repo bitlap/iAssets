@@ -1,6 +1,6 @@
-iAssets — Clear Overview, Easy Tracking
+iAssets: Portfolio Tracker
 
-See your stocks, crypto and other assets in one app, with a clear view of totals, allocation and returns.
+Track stocks, crypto, cash and deposits in iAssets. Record trades and dividends, check dividend schedules, and see your asset totals, holdings allocation and returns.
 
 Key Features
 • Track stocks across markets, record trades and dividends, and adjust holdings. Holdings P&L covers stocks still held, including their partial sales, and excludes dividends; record sale proceeds separately as cash.

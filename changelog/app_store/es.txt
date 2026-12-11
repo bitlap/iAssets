@@ -1,6 +1,6 @@
-iAssets — Tus activos claros, tu registro sencillo
+iAssets: Tu cartera
 
-Consulta acciones, criptomonedas y otros activos en una sola app, con una visión clara del total, la distribución y los rendimientos.
+Sigue acciones, cripto, efectivo y depósitos en iAssets. Registra operaciones y dividendos, consulta sus fechas y revisa el total, la distribución y los resultados de tus activos.
 
 Funciones principales
 • Sigue acciones de varios mercados, registra operaciones y dividendos y ajusta posiciones. El resultado de posiciones incluye acciones aún mantenidas y sus ventas parciales, sin dividendos; registra el efectivo de las ventas por separado.

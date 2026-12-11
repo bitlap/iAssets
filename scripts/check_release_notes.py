@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate current release notes and product copy against the app registry."""
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -20,6 +21,60 @@ def languages():
 
 def product_path(code):
     return ROOT / 'changelog' / 'app_store' / f'{code}.txt'
+
+
+def validate_store_metadata():
+    """核对本地来源的语言映射和字段，不将本地通过视为平台保存成功。"""
+    base = ROOT / 'changelog' / 'app_store'
+    metadata = json.loads((base / 'metadata.json').read_text())
+    keywords = json.loads((base / 'keywords.json').read_text())
+    expected = {code for code, _ in languages()}
+    # Apple 没有 fil/fa 专属 locale；nb 的平台代码为 no。
+    overrides = {'zh': 'zh-Hans', 'zh_Hant': 'zh-Hant', 'en': 'en-US',
+                 'fr': 'fr-FR', 'de': 'de-DE', 'es': 'es-ES',
+                 'pt_BR': 'pt-BR', 'pt_PT': 'pt-PT', 'ar': 'ar-SA',
+                 'bn': 'bn-BD', 'nl': 'nl-NL', 'nb': 'no'}
+    expected_locales = {overrides.get(code, code): code for code in expected
+                       if code not in ('fil', 'fa')}
+    expected_locales['en-GB'] = 'en'
+    localized = metadata.get('localizations', {})
+    unsupported = metadata.get('unsupported_localizations', {})
+    if set(localized) != set(expected_locales) or set(unsupported) != {'fil', 'fa'}:
+        raise ValueError('App Store metadata: locale coverage differs from registry')
+    if set(keywords) != expected:
+        raise ValueError('App Store keywords: language coverage differs from registry')
+    if (metadata.get('keywords_source') != 'keywords.json'
+            or metadata.get('description_source') != '<app_language>.txt'):
+        raise ValueError('App Store metadata: unexpected copy source')
+    for locale, code in expected_locales.items():
+        if localized[locale].get('app_language') != code:
+            raise ValueError(f'{locale}: incorrect app language mapping')
+    for code, row in unsupported.items():
+        if (row.get('app_language') != code or row.get('platform_locale') is not None
+                or row.get('fallback') != 'en-US'):
+            raise ValueError(f'{code}: invalid unsupported locale fallback')
+    for locale in ('en-US', 'en-GB'):
+        if any(re.search(r'[\u4e00-\u9fff]', localized[locale].get(field, ''))
+               for field in ('name', 'subtitle', 'promotional_text')):
+            raise ValueError(f'{locale}: Chinese copy in English metadata')
+    for locale, row in [*localized.items(), *unsupported.items()]:
+        code = row['app_language']
+        for field, limit in [('name', 30), ('subtitle', 30), ('promotional_text', 170)]:
+            text = row.get(field)
+            if not isinstance(text, str) or not text.strip() or len(text) > limit:
+                raise ValueError(f'{locale}: invalid/oversized {field}')
+        if not row['name'].startswith('iAssets'):
+            raise ValueError(f'{locale}: missing brand name')
+        if product_path(code).read_text().split('\n', 1)[0] != row['name']:
+            raise ValueError(f'{locale}: description heading differs from name')
+        terms = keywords[code].split(',')
+        if (not all(term.strip() == term and term for term in terms)
+                or len(set(term.casefold() for term in terms)) != len(terms)
+                or len(keywords[code]) > 100 or len(keywords[code].encode('utf-8')) > 100):
+            raise ValueError(f'{locale}: invalid/oversized keywords')
+    for field in ('name', 'subtitle', 'promotional_text'):
+        if localized['en-US'][field] != localized['en-GB'][field]:
+            raise ValueError('English locales differ from shared source')
 
 
 def validate(version):
@@ -84,7 +139,8 @@ def validate(version):
             raise ValueError(f'{product.relative_to(ROOT)}: missing repository link')
         if re.search(r'\{\w+\}|ZXQ|\bTODO\b|\bTBD\b', copy):
             raise ValueError(f'{product.relative_to(ROOT)}: unresolved placeholder')
-    print(f'{version}: {len(notes_languages)} changelog languages, {counts[0]} entries each; {len(expected)} product-copy languages validated.')
+    validate_store_metadata()
+    print(f'{version}: {len(notes_languages)} changelog languages, {counts[0]} entries each; {len(expected)} product-copy languages and App Store metadata validated.')
     print('Structural validation only; translation quality and platform publishing need separate verification.')
 
 
@@ -104,7 +160,7 @@ def main():
         validate(version)
         if version != 'unreleased' and (ROOT / 'changelog/UNRELEASED.md').exists():
             validate('unreleased')
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, KeyError, TypeError) as error:
         parser.exit(1, f'Release documentation check failed: {error}\n')
 
 

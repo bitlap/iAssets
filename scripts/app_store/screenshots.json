@@ -1,0 +1,38 @@
+{
+  "order": ["stocks", "assets", "analysis-calendar", "analysis-annual", "analysis-holdings", "crypto"],
+  "languages": {
+    "zh": {
+      "label": "资产总览与股息记录",
+      "scenes": {
+        "stocks": {"title": ["股票持仓", "一眼看清"], "caption": "记录买卖与股息，掌握持仓变化"},
+        "assets": {"title": ["现金存款", "分类记录"], "caption": "多币种汇总，自定义资产分类"},
+        "analysis-calendar": {"title": ["股息日程", "按月查看"], "caption": "日程来自公开数据，实际到账需手动记录"},
+        "analysis-annual": {"title": ["年度股息", "查看实际到账"], "caption": "汇总已记录的税后股息"},
+        "analysis-holdings": {"title": ["持仓分布", "一目了然"], "caption": "查看市场分布与持仓集中度"},
+        "crypto": {"title": ["数字币资产", "只读查看"], "caption": "需 Pro · 不提供交易或转账"}
+      }
+    },
+    "zh-hant": {
+      "label": "資產總覽與股息記錄",
+      "scenes": {
+        "stocks": {"title": ["股票持倉", "一眼看清"], "caption": "記錄買賣與股息，掌握持倉變化"},
+        "assets": {"title": ["現金存款", "分類記錄"], "caption": "多幣種彙總，自訂資產分類"},
+        "analysis-calendar": {"title": ["股息日程", "按月查看"], "caption": "日程來自公開資料，實際到帳需手動記錄"},
+        "analysis-annual": {"title": ["年度股息", "查看實際到帳"], "caption": "彙總已記錄的稅後股息"},
+        "analysis-holdings": {"title": ["持倉分布", "一目瞭然"], "caption": "查看市場分布與持倉集中度"},
+        "crypto": {"title": ["數字幣資產", "唯讀查看"], "caption": "需 Pro · 不提供交易或轉帳"}
+      }
+    },
+    "en": {
+      "label": "Your portfolio and dividends",
+      "scenes": {
+        "stocks": {"title": ["See your", "stock holdings"], "caption": "Record trades, dividends and position changes"},
+        "assets": {"title": ["Organize cash", "and deposits"], "caption": "Custom categories. Multi-currency totals."},
+        "analysis-calendar": {"title": ["Your dividends,", "on the calendar"], "caption": "Public schedules; record actual payouts manually."},
+        "analysis-annual": {"title": ["Review recorded", "dividends"], "caption": "See your annual after-tax dividend receipts"},
+        "analysis-holdings": {"title": ["Understand", "your allocation"], "caption": "See market exposure and holdings concentration"},
+        "crypto": {"title": ["View crypto.", "Read-only."], "caption": "Requires Pro · No trading or transfers"}
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 <h1 align="center">iAssets</h1>
 <p align="center"><a href="README.md">English</a> · 简体中文</p>
-<p align="center">看清资产，轻松记录。股票、数字币、存款与理财，一个 App 查看。</p>
+<p align="center">股票持仓、股息日历与多币种汇总。集中查看股票、数字币、现金和存款。</p>
 <p align="center">
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">App Store 下载</a> ·
   <a href="changelog/3.0.0.md">更新日志</a> ·
@@ -32,15 +32,15 @@ iAssets 是开源 iOS 个人资产记录工具，支持 33 种界面语言、黑
 
 ## 界面预览
 
-以下为当前六个页面的白色主题原生模拟器截图，使用演示数据；已更新最新文案、金额格式与底部导航。仓库同时保留简体、英文、繁体的手机和 iPad 版本，来源与尺寸见[截图清单](docs/images/manifest.json)。
+展示图使用真实模拟器界面和演示数据，配有功能标题；包含简体、英文、繁体的手机和 iPad 版本。原始采集与排版来源见[图片清单](docs/images/manifest.json)。
 
-| 股息日历 | 年度统计 | 持仓分析 |
+| 股票持仓 | 现金与存款 | 股息日历 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="股息日历">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="年度到账统计">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="持仓分析：集中度、市场分布与收益构成">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="股票持仓">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="现金与存款">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="股息日历">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) |
 
-| 股票 | 数字币 | 资产 |
+| 年度股息 | 持仓分布 | 数字币只读查看 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="股票持仓">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="数字币总览">](docs/images/iphone-17-pro/zh-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="资产分类、数量和资产卡片">](docs/images/iphone-17-pro/zh-light-assets.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="年度股息">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="持仓分布">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="数字币只读查看">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
 
 ## 本地运行
 

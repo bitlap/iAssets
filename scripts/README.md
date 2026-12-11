@@ -51,7 +51,7 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 ## App Store 与 TestFlight 文案
 
-App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
+App Store 产品描述和 TestFlight Beta 产品描述使用 `changelog/app_store/<App 语言代码>.txt`。名称、副标题与推广文本使用同目录 `metadata.json`，其中32个商店 locale 与 fil/fa 本地译文分开维护；使用前运行发布文案检查。重要功能变更同时维护全部语言的产品描述与 `keywords.json`，不得仅更新版本日志或测试重点；每次发布比较本地来源与后台现状，按授权更新并回读共享产品描述。版本更新说明只维护 `changelog/<版本>.md` 的中简、中繁、英文三段；App Store/TestFlight 发布时按平台需要另行翻译其他语言，译文及回读结果保存在本次发布证据目录，不要求写回版本日志。
 
 TestFlight 的 What to Test 保留两条测试重点与必要限制，可按构建选择省略重复的版本日志。生成方式、历史构建保护和翻译规则见 [测试说明维护](../changelog/testflight/README.md)。
 
@@ -92,4 +92,22 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 真机/沙盒验证建议覆盖：首次购买、取消、待批准购买、恢复、跨设备恢复、订阅到期、续订、退款撤销、宽限期、订阅转买断，以及网络断开/恢复；生产环境老用户凭据单独记录验证状态。未完成的项目如实标记，不要求用户先提供人工验收证明才能继续已授权送审。Flutter 单元测试中的模拟权益不代表真实付款链路已验证。
 
-README 截图使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>`，仅允许专用 UI／README 模拟器。脚本调用真实 App 入口和页面，以演示接口代替行情和交易所请求，不使用真实凭证。每台设备只采集股息日历、年度统计、持仓分析、股票、数字币、资产六个页面，简体、英文、繁体全部使用白色主题，共 18 张。手机和 iPad 顺序采集后，以原始分辨率无损 WebP 更新 `docs/images/`，只保留这六个场景的 36 张图片，默认英文 README 展示六张英文手机版，README.zh-CN.md 展示对应六张简体手机版；旧的股息、自定义股票等场景不再保留。原始 PNG 和评审截图留在本地忽略目录，采集清单记录源码 SHA、未提交文件、时间、设备、尺寸与校验值，仓库 `manifest.json` 记录全部保留图片的来源。其他 Markdown 文档不嵌入图片；此脚本不构建发布包或上传。
+## 展示图维护
+
+原始界面仍使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>` 采集，只允许专用 UI／README 模拟器；每台设备采集三语六场景共18张，使用演示数据，不使用真实凭证。原始采集顺序不代表展示顺序。
+
+展示图统一按股票、资产、股息日历、年度股息、持仓分布、数字币排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库仍只保留36张 WebP，两份 README 各引用六张对应语言的手机图；其他 Markdown 不嵌图。
+
+本轮复现使用原始图提交 `028929eeb36b8f9098dffe25174abf16df952e8f`。从干净原图开始，避免对已排版展示图重复加标题；Node 依赖装在忽略目录，Python 无损编码需要 Pillow。以下命令只更新本地素材，不上传：
+
+```bash
+mkdir -p output/aso-source
+# 导出既有真实截图及其原始清单，不能改用已排版图片。
+git archive 028929eeb36b8f9098dffe25174abf16df952e8f docs/images | tar -x -C output/aso-source
+cp output/aso-source/docs/images/manifest.json output/aso-source/manifest.json
+npm install --prefix output/aso-renderer playwright --no-audit --no-fund
+node scripts/render_app_store_screenshots.mjs output/aso-source output/aso-rendered output/aso-renderer
+python3 scripts/install_app_store_images.py --source output/aso-source --rendered output/aso-rendered
+```
+
+渲染默认调用本机 Google Chrome，可用 `CHROME_PATH` 指定可执行文件。PNG、原始图和目视评审图留在 `output/`；`docs/images/manifest.json` 保存完整原始采集与本轮排版的两层来源、源码 SHA、时间、尺寸和校验值。无损检查只比较排版 PNG 与交付 WebP，不把缩放排版说成原始截图像素未变。发布到苹果使用渲染 PNG，按 [ASO 维护说明](../docs/app-store-optimization.md) 核对语言与顺序。

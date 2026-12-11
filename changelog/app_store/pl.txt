@@ -1,6 +1,6 @@
-iAssets — Majątek pod kontrolą, proste zapisy
+iAssets: Twój portfel
 
-Zobacz akcje, kryptowaluty i inne aktywa w jednej aplikacji, z przejrzystym podsumowaniem wartości, podziału i stóp zwrotu.
+Śledź akcje, krypto, gotówkę i depozyty w iAssets. Zapisuj transakcje i dywidendy, sprawdzaj terminy wypłat oraz łączną wartość, alokację i wyniki swoich aktywów.
 
 Główne funkcje
 • Śledź akcje z wielu rynków, zapisuj transakcje i dywidendy oraz koryguj pozycje. Wynik pozycji obejmuje nadal posiadane akcje i ich częściową sprzedaż, bez dywidend; gotówkę ze sprzedaży zapisuj osobno.

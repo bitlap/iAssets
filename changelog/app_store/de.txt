@@ -1,6 +1,6 @@
-iAssets — Vermögen im Blick, einfach erfasst
+iAssets: Vermögensübersicht
 
-Sehen Sie Aktien, Kryptowährungen und andere Vermögenswerte in einer App, mit einem klaren Überblick über Gesamtwert, Verteilung und Renditen.
+Aktien, Krypto, Bargeld und Einlagen in iAssets im Blick behalten. Erfassen Sie Käufe, Verkäufe und Dividenden und sehen Sie Termine, Gesamtwerte, Verteilung und Ergebnisse.
 
 Hauptfunktionen
 • Verfolgen Sie Aktien verschiedener Märkte, Transaktionen und Dividenden und korrigieren Sie Positionen. Positionsgewinne und -verluste umfassen noch gehaltene Aktien samt Teilverkäufen, ohne Dividenden; Verkaufserlöse als Bargeld separat erfassen.

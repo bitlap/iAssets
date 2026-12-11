@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>iAssets product screenshot</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body { background: #f1f0ed; color: #191919; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", sans-serif; }
+  .page { position: relative; width: 100vw; height: 100vh; padding: 4.2vw 6.4vw; background: radial-gradient(ellipse at 88% 44%, #fff 0%, #f5f4f1 52%, #eae9e5 100%); }
+  .brand { display: flex; align-items: center; justify-content: space-between; font-size: 3.7vw; font-weight: 650; letter-spacing: -.08vw; }
+  .brand-name { display: flex; align-items: center; gap: 1.4vw; }
+  .brand img { width: 5.2vw; height: 5.2vw; border-radius: 1.15vw; }
+  .number { color: #777670; font-size: 2.35vw; font-weight: 500; letter-spacing: .2vw; }
+  h1 { margin: 3.5vw 0 1.6vw; font-size: 7.7vw; line-height: 1.1; letter-spacing: -.35vw; font-weight: 720; }
+  h1 span { display: block; white-space: nowrap; }
+  .caption { margin: 0; font-size: 2.65vw; line-height: 1.5; color: #686761; white-space: nowrap; }
+  .screen { position: absolute; top: 18.4%; bottom: 3.3%; left: 50%; transform: translateX(-50%); }
+  .screen img { display: block; height: 100%; width: auto; border-radius: 4.4vw; box-shadow: 0 2.4vw 6vw #25252518, 0 0 0 .15vw #00000012; }
+  .ipad { padding-top: 3.2vw; }
+  .ipad .brand { font-size: 2.8vw; }
+  .ipad .brand img { width: 4vw; height: 4vw; border-radius: .9vw; }
+  .ipad .number { font-size: 1.9vw; }
+  .ipad h1 { font-size: 5.4vw; margin-top: 2.1vw; margin-bottom: 1vw; line-height: 1.05; }
+  .ipad h1 span { display: inline; }
+  .ipad h1 span + span::before { content: " "; }
+  .ipad .caption { font-size: 1.9vw; }
+  .ipad .screen { top: 18.4%; bottom: 3.3%; }
+  .ipad .screen img { border-radius: 2.4vw; }
+</style>
+<main class="page">
+  <header class="brand"><div class="brand-name"><img id="icon" alt=""><span>iAssets</span></div><span class="number"></span></header>
+  <h1></h1><p class="caption"></p>
+  <div class="screen"><img id="screen" alt=""></div>
+</main>
+</html>

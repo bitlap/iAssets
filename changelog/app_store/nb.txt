@@ -1,6 +1,6 @@
-iAssets — Klar oversikt, enkel registrering
+iAssets: Dine eiendeler
 
-Se aksjer, krypto og andre eiendeler i én app, med tydelig oversikt over totalverdi, fordeling og avkastning.
+Følg aksjer, krypto, kontanter og innskudd i iAssets. Registrer handler og utbytte, se betalingsdatoer og eiendelenes samlede verdi, fordeling og avkastning.
 
 Hovedfunksjoner
 • Følg aksjer på flere markeder, registrer handler og utbytte, og juster beholdninger. Beholdningenes resultat omfatter fortsatt eide aksjer og deres delsalg, uten utbytte; registrer salgsproveny separat som kontanter.

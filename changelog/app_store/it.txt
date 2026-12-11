@@ -1,6 +1,6 @@
-iAssets — Il patrimonio a colpo d’occhio, registrazioni semplici
+iAssets: Il tuo portafoglio
 
-Visualizza azioni, criptovalute e altri beni in un’unica app, con una panoramica chiara di totale, distribuzione e rendimenti.
+Segui azioni, cripto, contanti e depositi in iAssets. Registra operazioni e dividendi, consulta le date e visualizza il totale, la distribuzione e i risultati dei tuoi asset.
 
 Funzioni principali
 • Segui azioni di più mercati, registra operazioni e dividendi e rettifica le posizioni. Il risultato delle posizioni comprende le azioni ancora detenute e le relative vendite parziali, esclusi i dividendi; registra separatamente il contante delle vendite.

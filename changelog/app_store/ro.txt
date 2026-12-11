@@ -1,6 +1,6 @@
-iAssets — Active clare, evidență simplă
+iAssets: Evidența activelor
 
-Vezi acțiunile, criptomonedele și alte active într-o singură aplicație, cu o imagine clară a totalului, distribuției și randamentelor.
+Urmărește acțiuni, cripto, numerar și depozite în iAssets. Înregistrează tranzacțiile și dividendele, consultă datele plăților și vezi valoarea totală, alocarea și rezultatele activelor.
 
 Funcții principale
 • Urmăriți acțiuni din mai multe piețe, înregistrați tranzacții și dividende și ajustați poziții. Rezultatul pozițiilor include acțiunile încă deținute și vânzările lor parțiale, fără dividende; înregistrați separat numerarul din vânzări.

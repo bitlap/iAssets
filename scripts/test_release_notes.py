@@ -2,6 +2,7 @@
 """Regression checks for language omissions in release documentation."""
 import contextlib
 import io
+import json
 import shutil
 import tempfile
 import unittest
@@ -110,6 +111,51 @@ class ReleaseNotesTests(unittest.TestCase):
         self.notes.write_text(source)
         with self.assertRaisesRegex(ValueError, 'Entry counts differ'):
             checker.validate('2.2.0')
+
+    def change_metadata(self, change):
+        path = self.root / 'changelog/app_store/metadata.json'
+        data = json.loads(path.read_text())
+        change(data)
+        path.write_text(json.dumps(data, ensure_ascii=False))
+
+    def test_missing_store_locale_is_rejected(self):
+        self.change_metadata(lambda data: data['localizations'].pop('en-GB'))
+        with self.assertRaisesRegex(ValueError, 'locale coverage'):
+            checker.validate_store_metadata()
+
+    def test_wrong_store_language_mapping_is_rejected(self):
+        self.change_metadata(lambda data: data['localizations']['en-US'].update(app_language='zh'))
+        with self.assertRaisesRegex(ValueError, 'language mapping'):
+            checker.validate_store_metadata()
+
+    def test_unsupported_store_locale_cannot_claim_translation(self):
+        self.change_metadata(lambda data: data['unsupported_localizations']['fil'].update(platform_locale='fil'))
+        with self.assertRaisesRegex(ValueError, 'unsupported locale fallback'):
+            checker.validate_store_metadata()
+
+    def test_oversized_store_subtitle_is_rejected(self):
+        self.change_metadata(lambda data: data['localizations']['ja'].update(subtitle='株' * 31))
+        with self.assertRaisesRegex(ValueError, 'oversized subtitle'):
+            checker.validate_store_metadata()
+
+    def test_multibyte_keyword_limit_is_checked_as_bytes(self):
+        path = self.root / 'changelog/app_store/keywords.json'
+        data = json.loads(path.read_text())
+        data['zh'] = '股' * 34
+        path.write_text(json.dumps(data, ensure_ascii=False))
+        with self.assertRaisesRegex(ValueError, 'oversized keywords'):
+            checker.validate_store_metadata()
+
+    def test_description_title_must_follow_metadata(self):
+        path = checker.product_path('en')
+        path.write_text(path.read_text().replace('iAssets: Portfolio Tracker', 'iAssets: Old title', 1))
+        with self.assertRaisesRegex(ValueError, 'description heading'):
+            checker.validate_store_metadata()
+
+    def test_english_storefront_rejects_chinese_subtitle(self):
+        self.change_metadata(lambda data: data['localizations']['en-US'].update(subtitle='股票基金资产一站管理'))
+        with self.assertRaisesRegex(ValueError, 'Chinese copy in English'):
+            checker.validate_store_metadata()
 
 
 if __name__ == '__main__':

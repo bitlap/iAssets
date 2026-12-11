@@ -4,7 +4,7 @@
 
 <h1 align="center">iAssets</h1>
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
-<p align="center">A clearer view of your assets. Track stocks, crypto, deposits and investments in one app.</p>
+<p align="center">Track stocks, dividends and crypto. See your portfolio and other assets in one app.</p>
 <p align="center">
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
   <a href="changelog/3.0.0.md#english">Changelog</a> ·
@@ -32,15 +32,15 @@ Quotes and valuations are for record-keeping reference. Holdings P&L covers stoc
 
 ## Screenshots
 
-Native simulator screenshots use the light theme and demo data. The repository contains English, Simplified Chinese and Traditional Chinese screenshots for iPhone and iPad. See the [capture manifest](docs/images/manifest.json) for source details and dimensions.
+Product images combine real simulator screenshots, demo data and feature headings. English, Simplified Chinese and Traditional Chinese versions cover iPhone and iPad. See the [image manifest](docs/images/manifest.json) for capture and rendering provenance.
 
-| Dividend calendar | Annual statistics | Holdings analysis |
+| Stock holdings | Cash and deposits | Dividend calendar |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/en-light-analysis-calendar.webp" width="220" alt="Dividend calendar">](docs/images/iphone-17-pro/en-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Annual dividend receipts">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-holdings.webp" width="220" alt="Holdings concentration, market allocation and return breakdown">](docs/images/iphone-17-pro/en-light-analysis-holdings.webp) |
+| [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Stock holdings">](docs/images/iphone-17-pro/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="Cash and deposits">](docs/images/iphone-17-pro/en-light-assets.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-calendar.webp" width="220" alt="Dividend calendar">](docs/images/iphone-17-pro/en-light-analysis-calendar.webp) |
 
-| Stocks | Crypto | Assets |
+| Annual dividends | Holdings allocation | Read-only crypto |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Stock holdings">](docs/images/iphone-17-pro/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Crypto overview">](docs/images/iphone-17-pro/en-light-crypto.webp) | [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="Asset categories and balances">](docs/images/iphone-17-pro/en-light-assets.webp) |
+| [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Annual dividends">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-holdings.webp" width="220" alt="Holdings allocation">](docs/images/iphone-17-pro/en-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Read-only crypto">](docs/images/iphone-17-pro/en-light-crypto.webp) |
 
 ## Run locally
 
