@@ -193,7 +193,7 @@ class ExchangeRateService extends ChangeNotifier {
     }
   }
 
-  /// 可用汇率：实时汇率或文件缓存；USD 自身及便士单位换算是精确关系。
+  /// 可用汇率：成功请求的数据或文件缓存；USD 自身及便士单位换算是精确关系。
   Map<String, double> get effectiveRates {
     if (_cachedRates == null) {
       final fileRates = _loadFromFileSync();
@@ -244,7 +244,7 @@ class ExchangeRateService extends ChangeNotifier {
     return true;
   }
 
-  /// 获取实时汇率，返回各币种对 USD 的汇率
+  /// 获取数据源汇率（不保证实时），返回各币种对 USD 的汇率
   /// 1 USD = X 目标货币
   Future<Map<String, double>?> fetchRates() {
     return _pendingFetch ??= _fetchRates().whenComplete(
