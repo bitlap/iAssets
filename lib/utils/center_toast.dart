@@ -1,12 +1,17 @@
 import '../widgets/common/app_borders.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import '../widgets/common/app_colors.dart';
 import '../widgets/common/app_ui.dart';
+import 'dart:async';
+import '../l10n/l10n.dart';
 
 /// 屏幕中间弹出的轻提示
 class CenterToast {
+  /// 显式保存完成后调用；调用方须先等待持久化成功。
+  static void saved(BuildContext context) =>
+      success(context, L10n.t('toastSaved'));
+
   /// 显示成功提示（绿色）
   static void success(BuildContext context, String message) {
     HapticFeedback.lightImpact();
@@ -29,7 +34,8 @@ class CenterToast {
     IconData icon,
     Color color,
   ) {
-    final overlay = Overlay.of(context);
+    // 使用根浮层，让关闭表单或详情路由后仍能看到结果。
+    final overlay = Overlay.of(context, rootOverlay: true);
     late final OverlayEntry entry;
     entry = OverlayEntry(
       builder: (context) => _CenterToastWidget(
@@ -65,6 +71,7 @@ class _CenterToastWidgetState extends State<_CenterToastWidget>
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
+  Timer? _dismissTimer;
 
   @override
   void initState() {
@@ -86,10 +93,10 @@ class _CenterToastWidgetState extends State<_CenterToastWidget>
     _controller.forward();
 
     // 1.8秒后自动消失
-    Future.delayed(const Duration(milliseconds: 1800), () {
+    _dismissTimer = Timer(const Duration(milliseconds: 1800), () {
       if (mounted) {
         _controller.reverse().then((_) {
-          widget.onDismiss();
+          if (mounted) widget.onDismiss();
         });
       }
     });
@@ -106,6 +113,7 @@ class _CenterToastWidgetState extends State<_CenterToastWidget>
 
   @override
   void dispose() {
+    _dismissTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }

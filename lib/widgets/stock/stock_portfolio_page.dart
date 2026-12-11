@@ -98,6 +98,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             if (!mounted) return;
             setState(() => _dividendRecords[stock.symbol] = updated);
             widget.onHeaderChanged?.call();
+            CenterToast.saved(context);
             if (ctx.mounted) Navigator.pop(ctx);
           } catch (_) {
             if (ctx.mounted) {
@@ -580,15 +581,22 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           });
           _markDirty();
         },
-        onEditDividendRecord: (symbol, index, updated) {
-          if (!_canUseStock(stock)) return;
-          setState(() {
-            final list = _dividendRecords[symbol];
-            if (list != null && index < list.length) {
-              list[index] = updated;
-            }
+        onEditDividendRecord: (symbol, index, updated) async {
+          if (!_canUseStock(stock)) throw StateError('Position unavailable');
+          await _refreshInFlight;
+          await _saveAll();
+          final list = List<DividendRecord>.of(_dividendRecords[symbol] ?? []);
+          if (index < 0 || index >= list.length) {
+            throw StateError('Dividend unavailable');
+          }
+          list[index] = updated;
+          await IcloudStorage.saveDividendRecords({
+            ..._dividendRecords,
+            symbol: list,
           });
-          _markDirty();
+          if (!mounted) return;
+          setState(() => _dividendRecords[symbol] = list);
+          widget.onHeaderChanged?.call();
         },
       ),
     );

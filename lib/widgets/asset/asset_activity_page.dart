@@ -17,6 +17,7 @@ import '../../utils/currency_util.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
+import '../../utils/center_toast.dart';
 
 class AssetActivityPage extends StatefulWidget {
   final String? assetId;
@@ -572,7 +573,10 @@ class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
     try {
       await IcloudStorage.annotateAssetActivity(widget.record.id, _note.text);
       await widget.onSaved();
-      if (mounted) Navigator.pop(context);
+      if (mounted) {
+        CenterToast.saved(context);
+        Navigator.pop(context);
+      }
     } catch (_) {
       if (mounted) {
         setState(() {

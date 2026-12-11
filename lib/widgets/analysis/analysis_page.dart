@@ -30,6 +30,7 @@ import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
 import '../stock/stock_entry_header.dart';
 import '../stock/stock_logo.dart';
+import '../../utils/center_toast.dart';
 
 /// 派息日历、实际到账统计和持仓分析；公告从不写入资产或实际股息记录。
 class AnalysisPage extends StatefulWidget {
@@ -1388,7 +1389,10 @@ class AnalysisPageState extends State<AnalysisPage>
         onSave: (value) async {
           await SettingsService.setDividendEstimate(row.id, value);
           if (mounted) setState(() => _overrides[row.id] = value);
-          if (ctx.mounted) Navigator.pop(ctx);
+          if (ctx.mounted) {
+            CenterToast.saved(ctx);
+            Navigator.pop(ctx);
+          }
         },
       ),
     );

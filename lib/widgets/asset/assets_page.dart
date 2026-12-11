@@ -705,6 +705,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       _sectionOrder.add(category.id);
     });
     await _saveSectionOrder();
+    if (mounted) CenterToast.saved(context);
     return true;
   }
 
@@ -725,6 +726,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     setState(() => _categories[index] = category.renamed(trimmed));
     try {
       await _saveSectionOrder();
+      if (mounted) CenterToast.saved(context);
       return true;
     } catch (_) {
       // 分类文件可能已保存、日志暂时失败；界面按实际持久化结果恢复。

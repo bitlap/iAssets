@@ -11,6 +11,7 @@ import '../common/dialog_utils.dart';
 import '../common/form_sheet.dart';
 import 'crypto_text.dart';
 import 'crypto_style.dart';
+import '../../utils/center_toast.dart';
 
 Future<void> showAddExchangeSheet(BuildContext context, CryptoStore store) =>
     showModalBottomSheet<void>(
@@ -114,7 +115,10 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
     });
     try {
       await widget.store.add(tested);
-      if (mounted) Navigator.of(context).pop();
+      if (mounted) {
+        CenterToast.saved(context);
+        Navigator.of(context).pop();
+      }
     } catch (error) {
       if (mounted) {
         setState(() {
