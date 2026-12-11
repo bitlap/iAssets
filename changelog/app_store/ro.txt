@@ -3,12 +3,12 @@ iAssets — Active clare, evidență simplă
 Vezi acțiunile, criptomonedele și alte active într-o singură aplicație, cu o imagine clară a totalului, distribuției și randamentelor.
 
 Funcții principale
-• Urmărește acțiuni pe mai multe piețe, înregistrează tranzacții și dividende, corectează deținerile după numărul final de acțiuni și costul total și vezi valoarea și randamentele. În chineza simplificată se păstrează numele sursei; celelalte limbi preferă numele englezesc, dacă este disponibil.
+• Urmăriți acțiuni din mai multe piețe, înregistrați tranzacții și dividende și ajustați poziții. Rezultatul pozițiilor include acțiunile încă deținute și vânzările lor parțiale, fără dividende; înregistrați separat numerarul din vânzări.
 • Vezi activele Binance spot, futures și ale traderului principal prin acces API doar pentru citire
-• Organizează numerarul, depozitele, investițiile și categoriile proprii în mai multe monede; consultă istoricul activității, compară datele înainte și după modificări și adaugă note. Categoriile de active integrate urmează limba aplicației și nu pot fi redenumite; categoriile din șabloane și cele personalizate pot fi redenumite.
+• Gestionați numerar, depozite, produse de investiții și categorii proprii, cu totaluri în mai multe valute, istoric, comparații ale schimbărilor și note.
 • Consultă rapid activele cu widgeturi pe ecranul principal și pe ecranul blocat
 
-Analiză afișează deținerile curente, distribuția pe piețe, statisticile anuale ale dividendelor după impozitare, calendarul și istoricul dividendelor, cu filtre de perioadă pentru evenimente viitoare. Datele publice și estimările sunt separate de încasările reale, pe care le poți înregistra manual după verificare. Cotațiile, cursurile valutare și anunțurile pot întârzia sau lipsi; nu sunt garantate date în timp real ori acoperire completă. Anunțurile nu măresc automat activele. Profit/pierdere din dețineri: Include doar acțiunile încă deținute, cu profiturile și pierderile din vânzările lor parțiale. Pozițiile închise integral și dividendele sunt excluse. Acesta nu este întregul randament istoric al contului. Înregistrați separat ca activ numerarul păstrat după vânzare.
+Analiză oferă distribuția pozițiilor, dividende anuale nete, calendar și istoric al dividendelor cu filtre de date. Datele publice pot întârzia sau lipsi; înregistrați manual încasările reale.
 
 Confidențialitate și utilizare
 • Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere

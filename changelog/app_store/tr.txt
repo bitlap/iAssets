@@ -3,12 +3,12 @@ iAssets — Varlıklar net, kayıtlar kolay
 Hisse, kripto ve diğer varlıklarınızı tek uygulamada görün; toplam değer, dağılım ve getirileri kolayca takip edin.
 
 Temel Özellikler
-• Birden fazla piyasada hisseleri takip edin, işlemleri ve temettüleri kaydedin, pozisyonları nihai hisse adedi ve toplam maliyete göre düzeltin, değer ve getirileri görün. Basitleştirilmiş Çince özgün adları korur; diğer diller varsa İngilizce adları tercih eder.
+• Farklı piyasalardaki hisseleri, işlemleri ve temettüleri kaydedip pozisyonları düzeltin. Pozisyon kâr/zararı hâlâ tutulan hisseleri ve kısmi satışlarını kapsar, temettüleri içermez; satış nakdini ayrı kaydedin.
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin
-• Nakit, mevduat, yatırım ve özel kategorileri farklı para birimlerinde yönetin; varlık işlem geçmişini inceleyin, değişiklik öncesi ve sonrasını karşılaştırıp not ekleyin. Yerleşik varlık kategorileri uygulama dilini izler ve yeniden adlandırılamaz; şablondan eklenen ve özel kategoriler yeniden adlandırılabilir.
+• Nakit, mevduat, yatırım ürünleri ve özel kategorileri; çoklu para birimi toplamları, etkinlik geçmişi, değişim karşılaştırmaları ve notlarla yönetin.
 • Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin
 
-Analiz bölümünde mevcut pozisyonları, piyasa dağılımını, yıllık vergi sonrası temettü istatistiklerini, temettü takvimini ve geçmişini görün; yaklaşan takvimi döneme göre filtreleyin. Kamuya açık tarihler ve tahminler, kontrol sonrası elle kaydedilebilen gerçek tahsilatlardan ayrı gösterilir. Fiyatlar, döviz kurları ve duyurular gecikebilir veya eksik olabilir; gerçek zamanlı ya da tam kapsam garanti edilmez. Duyurular varlıkları otomatik olarak artırmaz. Pozisyon Kâr/Zararı: Yalnızca hâlâ tutulan hisseleri ve bunların kısmi satış kâr ve zararlarını kapsar. Tamamen kapatılmış pozisyonlar ve temettüler hariçtir. Bu, hesabın tüm geçmiş getirisi değildir. Satıştan sonra tutulan nakdi ayrı bir varlık olarak kaydedin.
+Analiz; portföy dağılımı, yıllık vergi sonrası temettüler, temettü takvimi ve geçmişini tarih filtreleriyle sunar. Kamuya açık veriler gecikebilir veya eksik olabilir; gerçek tahsilatları elle kaydedin.
 
 Gizlilik ve Kullanım
 • Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin

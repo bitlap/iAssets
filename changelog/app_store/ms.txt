@@ -3,12 +3,12 @@ iAssets — Aset jelas, catatan mudah
 Lihat saham, kripto dan aset lain dalam satu aplikasi, dengan gambaran jelas tentang jumlah, agihan dan pulangan.
 
 Ciri Utama
-• Jejaki saham di pelbagai pasaran, rekod urus niaga dan dividen, laraskan pegangan berdasarkan bilangan saham akhir dan jumlah kos, serta lihat nilai dan pulangan. Nama sumber dikekalkan dalam bahasa Cina Ringkas; bahasa lain mengutamakan nama Inggeris jika tersedia.
+• Jejaki saham pelbagai pasaran, rekod transaksi dan dividen, serta laraskan pegangan. Untung/rugi pegangan meliputi saham yang masih dipegang dan jualan separanya, tanpa dividen; rekod tunai hasil jualan secara berasingan.
 • Lihat aset spot, niaga hadapan dan pedagang utama Binance melalui akses API baca sahaja
-• Urus tunai, deposit, pelaburan dan kategori tersuai dalam pelbagai mata wang; semak sejarah aktiviti aset, bandingkan sebelum dan selepas perubahan serta tambah nota. Nama kategori aset terbina dalam mengikut bahasa aplikasi dan tidak boleh dinamakan semula; kategori daripada templat dan kategori tersuai boleh dinamakan semula.
+• Urus tunai, deposit, produk pelaburan dan kategori tersuai, dengan jumlah pelbagai mata wang, sejarah aktiviti, perbandingan perubahan dan nota.
 • Semak gambaran keseluruhan aset dengan widget Skrin Utama dan Skrin Kunci
 
-Analisis memaparkan pegangan semasa, agihan pasaran, statistik dividen tahunan selepas cukai, kalendar dan sejarah dividen, serta penapis tempoh untuk jadual akan datang. Jadual dan anggaran sumber awam dipaparkan berasingan daripada penerimaan sebenar yang boleh direkod secara manual selepas disemak. Harga, kadar pertukaran dan pengumuman mungkin lewat atau tiada; data masa nyata dan liputan lengkap tidak dijamin. Pengumuman tidak menambah aset secara automatik. Untung/Rugi Pegangan: Hanya merangkumi saham yang masih dipegang, termasuk untung dan rugi daripada jualan sebahagian. Posisi ditutup sepenuhnya dan dividen tidak termasuk. Ini bukan keseluruhan pulangan sejarah akaun. Catat tunai yang disimpan selepas jualan secara berasingan sebagai aset.
+Analisis memaparkan agihan pegangan, dividen tahunan selepas cukai, kalendar dan sejarah dividen dengan penapis tarikh. Data awam mungkin lewat atau tiada; rekod penerimaan sebenar secara manual.
 
 Privasi dan Pengalaman
 • Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan amaun dengan satu ketikan
