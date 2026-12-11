@@ -158,7 +158,7 @@ const Map<String, String> stringsMs = {
   "assetTotalAssetsHelp":
       "Aset saham ialah nilai pasaran saham yang dipegang pada masa ini. Hasil jualan bersih terdahulu tidak ditambah pada aset semasa. Catat tunai yang masih dipegang secara berasingan di halaman Aset.",
   "assetOverallAssetsHelp":
-      "Jumlah aset merangkumi saham semasa, kripto dan aset lain yang dicatat, ditukar kepada mata wang pilihan. Hasil jualan bersih terdahulu tidak ditambah secara berasingan. Catat tunai yang masih dipegang di halaman Aset.",
+      "Jumlah aset = nilai pasaran saham dipegang + nilai kripto + baki aset lain, dalam mata wang pilihan. Dividen dan hasil jualan tidak ditambah secara berasingan. Jika direkodkan sebagai tunai, nilainya termasuk dalam baki aset.",
   "assetTotalDividendsHelp":
       "Dividen selepas cukai kumulatif / nilai pasaran saham semasa; menunjukkan 0% apabila tiada pegangan. Ini bukan hasil dividen tahunan.",
   "assetTotalSellAmount": "Hasil jualan bersih",

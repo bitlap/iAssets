@@ -157,7 +157,7 @@ const Map<String, String> stringsDa = {
   "assetTotalAssetsHelp":
       "Aktieaktiver er markedsværdien af de aktier, du ejer nu. Nettoprovenu fra tidligere salg lægges ikke til de nuværende aktiver. Registrer resterende kontanter separat på siden Aktiver.",
   "assetOverallAssetsHelp":
-      "Samlede aktiver omfatter aktuelle aktier, krypto og andre registrerede aktiver, omregnet til den valgte valuta. Nettoprovenu fra tidligere salg lægges ikke til separat. Registrer resterende kontanter på siden Aktiver.",
+      "Samlede aktiver = markedsværdi af aktiebeholdninger + kryptoværdi + øvrige aktivsaldi, omregnet til den valgte valuta. Udbytter og salgsprovenu tilføjes ikke separat. Hvis de registreres som kontanter, indgår de i aktivsaldi.",
   "assetTotalDividendsHelp":
       "Akkumuleret udbytte efter skat / aktuel børsværdi; viser 0 %, når der ikke er beholdninger. Dette er ikke et årligt opgjort udbytte.",
   "assetTotalSellAmount": "Nettosalgsprovenu",

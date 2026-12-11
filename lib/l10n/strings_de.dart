@@ -161,7 +161,7 @@ const Map<String, String> stringsDe = {
   "assetTotalAssetsHelp":
       "Das Aktienvermögen entspricht dem Marktwert der aktuell gehaltenen Aktien. Nettoerlöse aus früheren Verkäufen werden nicht zum aktuellen Vermögen addiert. Erfassen Sie noch vorhandenes Bargeld separat auf der Seite Vermögen.",
   "assetOverallAssetsHelp":
-      "Das Gesamtvermögen umfasst aktuelle Aktienbestände, Kryptowährungen und andere erfasste Vermögenswerte, umgerechnet in die ausgewählte Währung. Nettoerlöse aus früheren Verkäufen werden nicht separat addiert. Erfassen Sie noch vorhandenes Bargeld auf der Seite Vermögen.",
+      "Gesamtvermögen = Marktwert der gehaltenen Aktien + Kryptowert + sonstige Vermögensbestände, umgerechnet in die gewählte Währung. Dividenden und Verkaufserlöse werden nicht separat addiert. Als Bargeld erfasst sind sie in den Vermögensbeständen enthalten.",
   "assetTotalDividendsHelp":
       "Kumulierte Dividenden nach Steuern / aktueller Börsenwert; zeigt 0 %, wenn keine Bestände vorhanden sind. Dabei handelt es sich nicht um eine annualisierte Dividendenrendite.",
   "assetTotalSellAmount": "Nettoverkaufserlös",

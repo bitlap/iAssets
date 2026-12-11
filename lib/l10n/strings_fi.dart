@@ -160,7 +160,7 @@ const Map<String, String> stringsFi = {
   "assetTotalAssetsHelp":
       "Osakevarat ovat tällä hetkellä omistettujen osakkeiden markkina-arvo. Aiempien myyntien nettotuottoja ei lisätä nykyisiin varoihin. Kirjaa jäljellä oleva käteinen erikseen Varat-sivulle.",
   "assetOverallAssetsHelp":
-      "Kokonaisvarat sisältävät nykyiset osakkeet, kryptovarat ja muut kirjatut varat valitussa valuutassa. Aiempien myyntien nettotuottoja ei lisätä erikseen. Kirjaa jäljellä oleva käteinen Varat-sivulle.",
+      "Varat yhteensä = osakeomistusten markkina-arvo + kryptovarojen arvo + muiden varojen saldot valittuun valuuttaan muunnettuina. Osinkoja ja myyntituottoja ei lisätä erikseen. Käteiseksi kirjattuina ne sisältyvät varojen saldoihin.",
   "assetTotalDividendsHelp":
       "Kumulatiivinen osingot verojen jälkeen / nykyinen osakemarkkina-arvo; näyttää 0 %, kun omistuksia ei ole. Tämä ei ole vuositasoinen osinkotuotto.",
   "assetTotalSellAmount": "Nettomyyntitulot",

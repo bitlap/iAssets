@@ -160,7 +160,7 @@ const Map<String, String> stringsTr = {
   "assetTotalAssetsHelp":
       "Hisse varlıkları, şu anda tutulan hisselerin piyasa değeridir. Geçmiş satışların net hasılatı mevcut varlıklara eklenmez. Hâlâ elinizde bulunan nakdi Varlıklar sayfasında ayrıca kaydedin.",
   "assetOverallAssetsHelp":
-      "Toplam varlıklar; mevcut hisseler, kripto ve kayıtlı diğer varlıkların seçili para birimine çevrilmiş toplamıdır. Geçmiş satışların net hasılatı ayrıca eklenmez. Elinizdeki nakdi Varlıklar sayfasında kaydedin.",
+      "Toplam varlıklar = tutulan hisselerin piyasa değeri + kripto değeri + diğer varlık bakiyeleri, seçili para biriminde. Temettüler ve satış gelirleri ayrıca eklenmez. Nakit olarak kaydedilmişlerse varlık bakiyelerine dahildir.",
   "assetTotalDividendsHelp":
       "Kümülatif vergi sonrası temettüler / mevcut borsa değeri; hiç varlık olmadığında %0'ı gösterir. Bu yıllık temettü getirisi değil.",
   "assetTotalSellAmount": "Net satış hasılatı",

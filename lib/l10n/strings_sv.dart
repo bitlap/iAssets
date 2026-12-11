@@ -157,7 +157,7 @@ const Map<String, String> stringsSv = {
   "assetTotalAssetsHelp":
       "Aktietillgångarna är marknadsvärdet av de aktier som innehas nu. Nettolikvid från tidigare försäljningar läggs inte till nuvarande tillgångar. Registrera kvarvarande kontanter separat på sidan Tillgångar.",
   "assetOverallAssetsHelp":
-      "Totala tillgångar omfattar nuvarande aktier, krypto och andra registrerade tillgångar, omräknade till vald valuta. Nettolikvid från tidigare försäljningar läggs inte till separat. Registrera kvarvarande kontanter på sidan Tillgångar.",
+      "Totala tillgångar = aktieinnehavens marknadsvärde + kryptovärde + övriga tillgångssaldon, omräknade till vald valuta. Utdelningar och försäljningsintäkter läggs inte till separat. Registrerade som kontanter ingår de i tillgångssaldona.",
   "assetTotalDividendsHelp":
       "Kumulativ utdelning efter skatt / aktuellt börsvärde; visar 0 % när det inte finns några innehav. Detta är inte en årlig utdelningsavkastning.",
   "assetTotalSellAmount": "Nettoförsäljningslikvid",

@@ -159,7 +159,7 @@ const Map<String, String> stringsRo = {
   "assetTotalAssetsHelp":
       "Activele în acțiuni reprezintă valoarea de piață a acțiunilor deținute în prezent. Încasările nete din vânzările anterioare nu se adaugă activelor curente. Înregistrează separat numerarul rămas pe pagina Active.",
   "assetOverallAssetsHelp":
-      "Totalul activelor include acțiunile curente, criptomonedele și celelalte active înregistrate, convertite în moneda selectată. Încasările nete din vânzările anterioare nu se adaugă separat. Înregistrează numerarul rămas pe pagina Active.",
+      "Active totale = valoarea de piață a acțiunilor deținute + valoarea cripto + soldurile celorlalte active, în moneda selectată. Dividendele și încasările din vânzări nu se adaugă separat. Înregistrate ca numerar, sunt incluse în solduri.",
   "assetTotalDividendsHelp":
       "Dividende cumulate după impozitare / valoarea curentă de bursă; arată 0% atunci când nu există participații. Acesta nu este un randament anualizat de dividende.",
   "assetTotalSellAmount": "Încasări nete din vânzări",

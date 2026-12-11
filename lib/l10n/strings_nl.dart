@@ -160,7 +160,7 @@ const Map<String, String> stringsNl = {
   "assetTotalAssetsHelp":
       "Het aandelenvermogen is de marktwaarde van de momenteel gehouden aandelen. Netto-opbrengsten uit eerdere verkopen worden niet bij het huidige vermogen opgeteld. Registreer nog aangehouden contanten apart op de pagina Vermogen.",
   "assetOverallAssetsHelp":
-      "Het totale vermogen omvat huidige aandelen, crypto en andere geregistreerde bezittingen, omgerekend naar de gekozen valuta. Netto-opbrengsten uit eerdere verkopen worden niet apart opgeteld. Registreer nog aangehouden contanten op de pagina Vermogen.",
+      "Totaal vermogen = marktwaarde van aangehouden aandelen + cryptowaarde + overige vermogenssaldi, omgerekend naar de gekozen valuta. Dividenden en verkoopopbrengsten worden niet apart opgeteld. Als contanten geregistreerd, zijn ze opgenomen in de saldi.",
   "assetTotalDividendsHelp":
       "Cumulatieve dividenden na belastingen / huidige beurswaarde; toont 0% als er geen holdings zijn. Dit is geen dividendrendement op jaarbasis.",
   "assetTotalSellAmount": "Nettoverkoopopbrengst",

@@ -156,7 +156,7 @@ const Map<String, String> stringsCs = {
   "assetTotalAssetsHelp":
       "Akciová aktiva odpovídají tržní hodnotě aktuálně držených akcií. Čisté příjmy z minulých prodejů se k současným aktivům nepřičítají. Zbývající hotovost evidujte samostatně na stránce Aktiva.",
   "assetOverallAssetsHelp":
-      "Celková aktiva zahrnují aktuální akcie, kryptoměny a další evidovaná aktiva přepočtená do vybrané měny. Čisté příjmy z minulých prodejů se nepřičítají samostatně. Zbývající hotovost evidujte na stránce Aktiva.",
+      "Celková aktiva = tržní hodnota držených akcií + hodnota kryptoměn + zůstatky ostatních aktiv, přepočtené do vybrané měny. Dividendy a výnosy z prodeje se nepřičítají zvlášť. Pokud jsou evidovány jako hotovost, jsou zahrnuty v zůstatcích aktiv.",
   "assetTotalDividendsHelp":
       "Kumulativní dividendy po zdanění / aktuální hodnota akciového trhu; ukazuje 0 %, když nejsou žádné podíly. Nejedná se o roční dividendový výnos.",
   "assetTotalSellAmount": "Čisté příjmy z prodeje",

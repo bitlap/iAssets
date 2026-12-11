@@ -157,7 +157,7 @@ const Map<String, String> stringsNb = {
   "assetTotalAssetsHelp":
       "Aksjeverdien er markedsverdien av aksjene du eier nå. Netto proveny fra tidligere salg legges ikke til dagens eiendeler. Registrer gjenværende kontanter separat på siden Eiendeler.",
   "assetOverallAssetsHelp":
-      "Samlede eiendeler omfatter nåværende aksjer, krypto og andre registrerte eiendeler, omregnet til valgt valuta. Netto proveny fra tidligere salg legges ikke til separat. Registrer gjenværende kontanter på siden Eiendeler.",
+      "Samlede eiendeler = markedsverdi av aksjebeholdninger + kryptoverdi + øvrige eiendelssaldoer, omregnet til valgt valuta. Utbytte og salgsproveny legges ikke til separat. Registrert som kontanter inngår de i eiendelssaldoene.",
   "assetTotalDividendsHelp":
       "Akkumulert utbytte etter skatt / nåværende børsverdi; viser 0 % når det ikke er beholdning. Dette er ikke et årlig utbytteavkastning.",
   "assetTotalSellAmount": "Netto salgsproveny",

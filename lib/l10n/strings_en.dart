@@ -159,7 +159,7 @@ const Map<String, String> stringsEn = {
   'assetTotalAssetsHelp':
       'Stock assets equal the market value of holdings. Net sale proceeds are not included in stock assets. If you still hold the cash, record it on the Assets page.',
   'assetOverallAssetsHelp':
-      'Total assets equal the market value of stock holdings, crypto value, and manually tracked assets, all converted to the selected currency. Net sale proceeds are not added separately; record any cash you still hold on the Assets page.',
+      'Total assets = stock holdings market value + crypto value + other asset balances, converted to the selected currency. Dividends and sale proceeds are not added separately. If recorded as cash, they are included in asset balances.',
   'assetTotalDividendsHelp':
       'Cumulative after-tax dividends / current stock market value; shows 0% when there are no holdings. This is not an annualized dividend yield.',
   'assetTotalSellAmount': 'Net Sale Proceeds',

@@ -162,7 +162,7 @@ const Map<String, String> stringsFr = {
   "assetTotalAssetsHelp":
       "Les actifs en actions correspondent à la valeur de marché des titres actuellement détenus. Le produit net des ventes passées n’est pas ajouté aux actifs actuels. Enregistrez séparément les liquidités encore détenues sur la page Actifs.",
   "assetOverallAssetsHelp":
-      "Le total des actifs comprend les actions actuellement détenues, les cryptomonnaies et les autres actifs enregistrés, convertis dans la devise choisie. Le produit net des ventes passées n’est pas ajouté séparément. Enregistrez les liquidités encore détenues sur la page Actifs.",
+      "Total des actifs = valeur de marché des actions détenues + valeur des cryptos + soldes des autres actifs, convertis dans la devise choisie. Dividendes et produits des ventes ne sont pas ajoutés séparément. Enregistrés en espèces, ils sont inclus dans les soldes.",
   "assetTotalDividendsHelp":
       "Dividendes cumulatifs après impôts / valeur boursière actuelle ; affiche 0 % lorsqu’il n’y a aucun avoir. Il ne s’agit pas d’un rendement de dividende annualisé.",
   "assetTotalSellAmount": "Produit net des ventes",

@@ -161,7 +161,7 @@ const Map<String, String> stringsEs = {
   "assetTotalAssetsHelp":
       "Los activos en acciones equivalen al valor de mercado de las acciones que mantienes actualmente. Los ingresos netos de ventas pasadas no se suman a los activos actuales. Registra por separado el efectivo que conserves en la página Activos.",
   "assetOverallAssetsHelp":
-      "El total de activos incluye las acciones actuales, las criptomonedas y los demás activos registrados, convertidos a la moneda seleccionada. Los ingresos netos de ventas pasadas no se suman por separado. Registra el efectivo que conserves en la página Activos.",
+      "Activos totales = valor de mercado de las acciones mantenidas + valor de las criptomonedas + saldos de otros activos, convertidos a la moneda seleccionada. Los dividendos y los ingresos por ventas no se suman por separado. Si se registran como efectivo, se incluyen en los saldos.",
   "assetTotalDividendsHelp":
       "Dividendos acumulados después de impuestos / valor actual del mercado de valores; muestra 0% cuando no hay participaciones. Este no es un rendimiento por dividendo anualizado.",
   "assetTotalSellAmount": "Ingresos netos por ventas",

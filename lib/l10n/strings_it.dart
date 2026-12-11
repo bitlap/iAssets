@@ -160,7 +160,7 @@ const Map<String, String> stringsIt = {
   "assetTotalAssetsHelp":
       "Il patrimonio azionario corrisponde al valore di mercato delle azioni attualmente detenute. I ricavi netti delle vendite passate non vengono aggiunti al patrimonio attuale. Registra separatamente la liquidità ancora detenuta nella pagina Patrimonio.",
   "assetOverallAssetsHelp":
-      "Il patrimonio totale comprende le azioni attuali, le criptovalute e gli altri beni registrati, convertiti nella valuta selezionata. I ricavi netti delle vendite passate non vengono aggiunti separatamente. Registra la liquidità ancora detenuta nella pagina Patrimonio.",
+      "Patrimonio totale = valore di mercato delle azioni detenute + valore delle criptovalute + saldi degli altri beni, convertiti nella valuta scelta. Dividendi e ricavi delle vendite non si aggiungono separatamente. Se registrati come liquidità, sono inclusi nei saldi.",
   "assetTotalDividendsHelp":
       "Dividendi cumulativi al netto delle imposte/valore corrente del mercato azionario; mostra 0% quando non ci sono partecipazioni. Questo non è un rendimento da dividendi annualizzato.",
   "assetTotalSellAmount": "Ricavi netti delle vendite",

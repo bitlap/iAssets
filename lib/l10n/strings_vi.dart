@@ -158,7 +158,7 @@ const Map<String, String> stringsVi = {
   "assetTotalAssetsHelp":
       "Tài sản cổ phiếu bằng giá trị thị trường của cổ phiếu đang nắm giữ. Tiền thu ròng từ các giao dịch bán trước đây không được cộng vào tài sản hiện tại. Ghi riêng tiền mặt còn giữ ở trang Tài sản.",
   "assetOverallAssetsHelp":
-      "Tổng tài sản gồm cổ phiếu đang nắm giữ, tiền mã hóa và các tài sản khác đã ghi nhận, quy đổi sang đồng tiền đã chọn. Tiền thu ròng từ các giao dịch bán trước đây không được cộng riêng. Ghi tiền mặt còn giữ ở trang Tài sản.",
+      "Tổng tài sản = giá trị thị trường cổ phiếu đang nắm giữ + giá trị tiền mã hóa + số dư tài sản khác, quy đổi sang đồng tiền đã chọn. Cổ tức và tiền bán không được cộng riêng. Nếu đã ghi nhận là tiền mặt, chúng được tính trong số dư tài sản.",
   "assetTotalDividendsHelp":
       "Cổ tức tích lũy sau thuế/giá trị thị trường chứng khoán hiện tại; hiển thị 0% khi không có cổ phần. Đây không phải là tỷ suất cổ tức hàng năm.",
   "assetTotalSellAmount": "Tiền thu ròng từ bán",

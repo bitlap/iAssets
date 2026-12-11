@@ -161,7 +161,7 @@ const Map<String, String> stringsPtPt = {
   "assetTotalAssetsHelp":
       "Os ativos em ações equivalem ao valor de mercado das ações detidas atualmente. A receita líquida de vendas anteriores não é somada aos ativos atuais. Registe separadamente o dinheiro que ainda detém na página Ativos.",
   "assetOverallAssetsHelp":
-      "O total de ativos inclui as ações atuais, as criptomoedas e os restantes ativos registados, convertidos para a moeda selecionada. A receita líquida de vendas anteriores não é somada separadamente. Registe o dinheiro que ainda detém na página Ativos.",
+      "Ativos totais = valor de mercado das ações detidas + valor das criptomoedas + saldos dos restantes ativos, na moeda selecionada. Dividendos e valores de vendas não são somados separadamente. Registados como dinheiro, são incluídos nos saldos.",
   "assetTotalDividendsHelp":
       "Dividendos acumulados após impostos/valor atual do mercado bolsista; mostra 0% quando não há participações. Este não é um rendimento de dividendos anualizado.",
   "assetTotalSellAmount": "Receita líquida de vendas",

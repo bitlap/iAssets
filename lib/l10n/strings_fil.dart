@@ -161,7 +161,7 @@ const Map<String, String> stringsFil = {
   "assetTotalAssetsHelp":
       "Ang mga asset na stock ay ang halaga sa merkado ng mga stock na kasalukuyang hawak. Hindi idinadagdag sa kasalukuyang asset ang netong nalikom sa mga nakaraang pagbebenta. Itala nang hiwalay ang natitirang cash sa pahina ng Mga Asset.",
   "assetOverallAssetsHelp":
-      "Kasama sa kabuuang asset ang kasalukuyang stock, crypto at iba pang naitalang asset, na kino-convert sa napiling pera. Hindi hiwalay na idinadagdag ang netong nalikom sa mga nakaraang pagbebenta. Itala ang natitirang cash sa pahina ng Mga Asset.",
+      "Kabuuang asset = halaga sa merkado ng mga hawak na stock + halaga ng crypto + balanse ng ibang asset, sa napiling currency. Hindi hiwalay na idinaragdag ang mga dibidendo at nalikom sa pagbenta. Kapag naitala bilang cash, kasama ang mga ito sa balanse ng asset.",
   "assetTotalDividendsHelp":
       "Pinagsama-samang mga dibidendo pagkatapos ng buwis / kasalukuyang halaga ng stock market; nagpapakita ng 0% kapag walang hawak. Ito ay hindi isang annualized dividend yield.",
   "assetTotalSellAmount": "Netong nalikom sa pagbebenta",

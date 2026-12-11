@@ -159,7 +159,7 @@ const Map<String, String> stringsPl = {
   "assetTotalAssetsHelp":
       "Aktywa w akcjach to wartość rynkowa aktualnie posiadanych akcji. Wpływy netto z wcześniejszych sprzedaży nie są dodawane do bieżących aktywów. Pozostałą gotówkę zapisz osobno na stronie Aktywa.",
   "assetOverallAssetsHelp":
-      "Łączne aktywa obejmują obecne akcje, kryptowaluty i inne zapisane aktywa, przeliczone na wybraną walutę. Wpływy netto z wcześniejszych sprzedaży nie są dodawane osobno. Pozostałą gotówkę zapisz na stronie Aktywa.",
+      "Łączne aktywa = wartość rynkowa posiadanych akcji + wartość kryptowalut + salda innych aktywów, w wybranej walucie. Dywidendy i wpływy ze sprzedaży nie są dodawane osobno. Zapisane jako gotówka są uwzględnione w saldach aktywów.",
   "assetTotalDividendsHelp":
       "Skumulowane dywidendy po opodatkowaniu / bieżąca wartość giełdowa; pokazuje 0%, gdy nie ma żadnych udziałów. Nie jest to roczna stopa dywidendy.",
   "assetTotalSellAmount": "Wpływy netto ze sprzedaży",
