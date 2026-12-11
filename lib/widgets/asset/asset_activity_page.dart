@@ -260,6 +260,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                             'delete',
                           ])
                             appChoiceChip(
+                              showCheckmark: false,
                               materialTapTargetSize:
                                   MaterialTapTargetSize.shrinkWrap,
                               padding: const EdgeInsets.symmetric(
