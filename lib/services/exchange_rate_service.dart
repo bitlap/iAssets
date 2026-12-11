@@ -225,9 +225,10 @@ class ExchangeRateService extends ChangeNotifier {
         : ExchangeRateFreshness.cached;
   }
 
+  /// 成功获取当前汇率的请求时间；供应商数据日期另用于 freshness 判断。
   DateTime? get lastUpdatedAt {
     effectiveRates;
-    return _sourceUpdatedAt;
+    return _lastFetchTime;
   }
 
   /// 是否已有有效缓存
@@ -315,6 +316,7 @@ class ExchangeRateService extends ChangeNotifier {
     debugPrint(
       '[${DateTime.now().toString().substring(11, 19)}][汇率] ===> 开始请求汇率...',
     );
+    final requestedAt = DateTime.now();
     Client? client;
     try {
       client = Client();
@@ -338,7 +340,7 @@ class ExchangeRateService extends ChangeNotifier {
         }
         _onRequestSuccess();
         _cachedRates = rates;
-        _lastFetchTime = DateTime.now();
+        _lastFetchTime = requestedAt;
         final sourceAt = data['time_last_update_unix'];
         _sourceUpdatedAt = sourceAt is num
             ? DateTime.fromMillisecondsSinceEpoch(sourceAt.toInt() * 1000)

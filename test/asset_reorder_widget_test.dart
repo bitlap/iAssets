@@ -65,6 +65,11 @@ void main() {
         of: find.byKey(ValueKey('section_$id')),
         matching: find.byType(AppTapSurface),
       );
+      expect(
+        tester.state<AssetsPageState>(find.byType(AssetsPage)).headerSubtitle,
+        endsWith('-'),
+        reason: '只读取本地资产，不应更新外部估值请求时间',
+      );
       final heading = tester.getRect(
         find.byKey(const ValueKey('asset-list-heading')),
       );

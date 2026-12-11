@@ -23,6 +23,7 @@ import '../../utils/asset_reorder_util.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
 import '../../services/asset_data_manager.dart';
+import '../../services/exchange_rate_service.dart';
 import '../common/empty_state_widget.dart';
 import '../common/currency_selector.dart';
 import '../common/confirm_delete_dialog.dart';
@@ -43,6 +44,7 @@ class AssetsPage extends StatefulWidget {
   final double cryptoTotalValue;
   final bool cryptoIncomplete;
   final DateTime? cryptoUpdatedAt;
+  final DateTime? stockUpdatedAt;
   final Future<void> Function()? onRefreshCrypto;
   final String currency;
   final ValueChanged<String>? onCurrencyChanged;
@@ -54,6 +56,7 @@ class AssetsPage extends StatefulWidget {
     this.cryptoTotalValue = 0,
     this.cryptoIncomplete = false,
     this.cryptoUpdatedAt,
+    this.stockUpdatedAt,
     this.onRefreshCrypto,
     required this.currency,
     this.onCurrencyChanged,
@@ -71,7 +74,16 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   bool _assetDialogOpen = false;
   Timer? _autoRenewTimer;
   Future<void>? _refreshInFlight;
-  DateTime? _lastRefreshTime;
+  // 本地资产没有行情接口；只展示估值所用外部数据的请求时间。
+  DateTime? get _lastRefreshTime {
+    final times = [
+      widget.stockUpdatedAt,
+      widget.cryptoUpdatedAt,
+      ExchangeRateService().lastUpdatedAt,
+    ].whereType<DateTime>().toList()..sort();
+    return times.isEmpty ? null : times.first;
+  }
+
   final Set<String> _expandedCategories = {};
   List<AssetCategory> _categories = AssetCategory.builtIns;
   List<String> _sectionOrder = AssetType.values
@@ -184,7 +196,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         _categories = categories;
         if (!preserveExpansion) _expandedCategories.clear();
         _sectionOrder = order;
-        _lastRefreshTime = DateTime.now();
         _rebuildFlatItems();
       });
       widget.onHeaderChanged?.call();

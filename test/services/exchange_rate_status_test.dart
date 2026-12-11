@@ -42,7 +42,7 @@ void main() {
     expect(service.freshness, ExchangeRateFreshness.stale);
     expect(
       service.lastUpdatedAt?.millisecondsSinceEpoch,
-      yesterday.millisecondsSinceEpoch,
+      savedRecently.millisecondsSinceEpoch,
     );
     expect(CurrencyUtil.convertCurrency(10, 'USD', 'CNY'), 70);
     expect(CurrencyUtil.tryConvertCurrency(10, 'EUR', 'USD'), isNull);
@@ -57,6 +57,10 @@ void main() {
     );
     expect(fetchAttempts, 1);
     expect(service.freshness, ExchangeRateFreshness.stale);
+    expect(
+      service.lastUpdatedAt?.millisecondsSinceEpoch,
+      savedRecently.millisecondsSinceEpoch,
+    );
     expect(CurrencyUtil.convertCurrency(10, 'USD', 'CNY'), 70);
 
     await http.runWithClient(
@@ -74,6 +78,18 @@ void main() {
       ),
     );
     expect(service.freshness, ExchangeRateFreshness.live);
+    final requestedAt = service.lastUpdatedAt;
+    expect(requestedAt, isNotNull);
+    var cacheRequests = 0;
+    await http.runWithClient(
+      () => service.fetchRates(),
+      () => MockClient((_) async {
+        cacheRequests++;
+        return http.Response('', 500);
+      }),
+    );
+    expect(cacheRequests, 0);
+    expect(service.lastUpdatedAt, requestedAt);
     expect(CurrencyUtil.convertCurrency(10, 'USD', 'CNY'), closeTo(72, 1e-9));
     expect(CurrencyUtil.tryConvertCurrency(10, 'EUR', 'USD'), isNull);
     expect(CurrencyUtil.convertCurrency(100, 'GBp', 'GBP'), 1);

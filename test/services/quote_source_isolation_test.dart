@@ -60,13 +60,17 @@ void main() {
             final service = StockQuoteService();
             expect(await service.getStockQuotesBatch([s]), isEmpty);
             expect(service.getCachedQuote(s.secid), isNull);
+            expect(service.requestedAt(s.secid), isNull);
             recovered = true;
             final result = await service.getStockQuotesBatch([s]);
             expect(result[s.secid]!.currentPrice, .86);
             expect(tencentCalls, 2);
             expect(emCalls, 2);
             expect(service.getCachedQuote(s.secid)!.currentPrice, .86);
+            final requestedAt = service.requestedAt(s.secid);
+            expect(requestedAt, isNotNull);
             await service.getStockQuotesBatch([s]);
+            expect(service.requestedAt(s.secid), requestedAt);
             expect(tencentCalls, 2);
             expect(emCalls, 2);
           },

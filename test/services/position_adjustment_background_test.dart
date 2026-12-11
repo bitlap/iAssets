@@ -23,6 +23,9 @@ class QuoteStub implements StockQuoteService {
     ),
   };
   @override
+  DateTime? requestedAt(String secid) => null;
+
+  @override
   StockQuote? getCachedQuote(String secid) => null;
 }
 

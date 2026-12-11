@@ -19,7 +19,7 @@ class ExchangeRateNotice extends StatelessWidget {
       builder: (context, _) {
         final freshness = service.freshness;
         final status = switch (freshness) {
-          ExchangeRateFreshness.live => L10n.t('exchangeRateLive'),
+          ExchangeRateFreshness.live => L10n.t('widgetUpdated'),
           ExchangeRateFreshness.cached => L10n.t('exchangeRateCached'),
           ExchangeRateFreshness.stale => L10n.t('exchangeRateStale'),
           ExchangeRateFreshness.missing => L10n.t('exchangeRateMissing'),
@@ -27,9 +27,7 @@ class ExchangeRateNotice extends StatelessWidget {
         final date = service.lastUpdatedAt;
         final dateText = date == null
             ? L10n.t('exchangeRateDateUnknown')
-            : '${date.year.toString().padLeft(4, '0')}-'
-                  '${date.month.toString().padLeft(2, '0')}-'
-                  '${date.day.toString().padLeft(2, '0')}';
+            : formatRefreshTime(date);
         final warning =
             freshness == ExchangeRateFreshness.missing ||
             freshness == ExchangeRateFreshness.stale;

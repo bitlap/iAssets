@@ -136,7 +136,17 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Future<void> _saveInFlight = Future.value();
 
   final ScrollController _scrollController = ScrollController();
-  DateTime? _lastRefreshTime;
+  // 汇总采用现有行情中最早的请求时间，避免部分刷新掩盖旧行情。
+  DateTime? get _lastRefreshTime {
+    final times =
+        stocks
+            .where((stock) => !stock.isCustom)
+            .map((stock) => _quoteService.requestedAt(stock.secid))
+            .whereType<DateTime>()
+            .toList()
+          ..sort();
+    return times.isEmpty ? null : times.first;
+  }
 
   @override
   bool get wantKeepAlive => true;
@@ -202,7 +212,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             ),
           )
           .toList();
-      _lastRefreshTime = DateTime.now();
     });
     widget.onHeaderChanged?.call();
     await _loadTodayBaseline();
@@ -320,7 +329,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       );
       await _loadTodayBaseline();
       if (mounted) {
-        setState(() => _lastRefreshTime = DateTime.now());
         widget.onHeaderChanged?.call();
         _scrollController.animateTo(
           0,
@@ -354,7 +362,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
     await _loadTodayBaseline();
     if (mounted) {
-      setState(() => _lastRefreshTime = DateTime.now());
       widget.onHeaderChanged?.call();
       _scrollController.animateTo(
         0,

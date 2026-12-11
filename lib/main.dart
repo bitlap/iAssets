@@ -300,9 +300,17 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         : formatRefreshTime(_crypto.oldestUpdate!),
   );
 
-  String get _assetSubtitle =>
-      _assetKey.currentState?.headerSubtitle ??
-      AssetConfig.assetSubtitleRefresh.replaceAll('{time}', '-');
+  String get _assetSubtitle {
+    final times = [
+      _stockKey.currentState?.lastRefreshedAt,
+      if (ProService.instance.isPro) _crypto.oldestUpdate,
+      ExchangeRateService().lastUpdatedAt,
+    ].whereType<DateTime>().toList()..sort();
+    return AssetConfig.assetSubtitleRefresh.replaceAll(
+      '{time}',
+      times.isEmpty ? '-' : formatRefreshTime(times.first),
+    );
+  }
 
   void _changeCurrency(String currency) {
     final stock = _stockKey.currentState;
@@ -483,6 +491,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             AssetsPage(
                               key: _assetKey,
                               stockTotalValue: _stockTotalValue,
+                              stockUpdatedAt:
+                                  _stockKey.currentState?.lastRefreshedAt,
                               cryptoTotalValue: CurrencyUtil.convertCurrency(
                                 ProService.instance.isPro
                                     ? _crypto.totalUsd.toDouble()
