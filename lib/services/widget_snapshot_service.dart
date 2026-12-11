@@ -65,7 +65,7 @@ class WidgetSnapshotService {
     final privacy = PrivacyService.instance;
     final hidden = privacy.hideAmounts.value || privacy.biometricLock.value;
     String? display(double value) => value.isFinite
-        ? '${CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatCompact(value)}'
+        ? CurrencyUtil.formatMoney(value, currency, compact: true)
         : null;
 
     final payload = <String, Object?>{

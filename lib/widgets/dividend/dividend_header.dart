@@ -18,7 +18,6 @@ class DividendHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sym = CurrencyUtil.getSymbol(currency);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -28,8 +27,11 @@ class DividendHeader extends StatelessWidget {
               Expanded(
                 child: StatMetricCard(
                   label: StockConfig.dividendTotalAfterTax,
-                  value:
-                      '$sym${CurrencyUtil.formatCompact(overview.totalAfterTaxDividends)}',
+                  value: CurrencyUtil.formatMoney(
+                    overview.totalAfterTaxDividends,
+                    currency,
+                    compact: true,
+                  ),
                   valueColor: AppColors.warning,
                 ),
               ),
@@ -37,8 +39,11 @@ class DividendHeader extends StatelessWidget {
               Expanded(
                 child: StatMetricCard(
                   label: StockConfig.dividendTrailing12m,
-                  value:
-                      '$sym${CurrencyUtil.formatCompact(overview.trailingAfterTaxDividends)}',
+                  value: CurrencyUtil.formatMoney(
+                    overview.trailingAfterTaxDividends,
+                    currency,
+                    compact: true,
+                  ),
                   valueColor: AppColors.accent,
                 ),
               ),

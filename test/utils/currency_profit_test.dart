@@ -34,6 +34,52 @@ void main() {
       closeTo(.12345678, 1e-12),
     );
   });
+  test('money signs precede symbols without changing bare numbers', () {
+    for (final currency in ['USD', 'HKD', 'CNY', 'EUR', 'GBP', 'JPY']) {
+      final symbol = CurrencyUtil.getSymbol(currency);
+      expect(CurrencyUtil.formatMoney(-339.36, currency), '-${symbol}339.36');
+      expect(
+        CurrencyUtil.formatMoney(339.36, currency, showPositiveSign: true),
+        '+${symbol}339.36',
+      );
+      expect(CurrencyUtil.formatMoney(339.36, currency), '${symbol}339.36');
+      expect(
+        CurrencyUtil.formatMoney(0, currency, showPositiveSign: true),
+        '${symbol}0.00',
+      );
+      expect(CurrencyUtil.formatMoney(double.nan, currency), '—');
+    }
+    expect(CurrencyUtil.formatMoney(-1500000, 'USD', compact: true), r'-$1.5M');
+    expect(CurrencyUtil.formatMoney(-1.23456, 'USD', digits: 4), r'-$1.2346');
+    expect(CurrencyUtil.formatMoney(-0.0, 'USD'), r'-$0.00');
+    expect(
+      CurrencyUtil.moneyFromNumericText('-0.00000001', 'USD'),
+      r'-$0.00000001',
+    );
+    expect(
+      CurrencyUtil.moneyFromNumericText('+1856.41924497', 'HKD'),
+      r'+HK$1856.41924497',
+    );
+    expect(CurrencyUtil.moneyFromNumericText('-1e-18', 'EUR'), '-€1e-18');
+    expect(CurrencyUtil.formatDecimal(-339.36), '-339.36');
+    expect(ProfitUtil.amount(-339.36), '-339.36');
+    expect(ProfitUtil.percent(-3.39), '-3.39%');
+  });
+  test('money keeps localized digits and compact units in all languages', () {
+    for (final lang in L10n.languages.keys) {
+      L10n.applyLanguage(lang);
+      expect(
+        CurrencyUtil.formatMoney(-339.36, 'USD'),
+        '-\$${CurrencyUtil.formatDecimal(339.36)}',
+        reason: lang,
+      );
+      expect(
+        CurrencyUtil.formatMoney(-1500000, 'USD', compact: true),
+        '-\$${CurrencyUtil.formatCompact(1500000)}',
+        reason: lang,
+      );
+    }
+  });
   test('currency symbols and unknown currency labels', () {
     expect(
       [

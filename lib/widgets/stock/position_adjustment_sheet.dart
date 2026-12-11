@@ -260,13 +260,15 @@ class PositionAdjustmentPreview extends StatelessWidget {
     while (before != after && format(before) == format(after) && digits < 16) {
       digits += 2;
     }
-    final prefix = currency == null ? '' : CurrencyUtil.getSymbol(currency);
+    String exact(double? value) => currency == null
+        ? '$value'
+        : CurrencyUtil.moneyFromNumericText('$value', currency);
     final roundedSame = before != after && format(before) == format(after);
     return ChangePreviewRow(
       id: id,
       label: label,
-      before: roundedSame ? '$prefix$before' : format(before),
-      after: roundedSame ? '$prefix$after' : format(after),
+      before: roundedSame ? exact(before) : format(before),
+      after: roundedSame ? exact(after) : format(after),
       summary: summary,
     );
   }

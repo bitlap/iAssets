@@ -55,7 +55,7 @@ class AssetHeader extends StatelessWidget {
         ),
         onHelp: () => _showRatioHelpDialog(context),
         amount: totalAssets.isFinite
-            ? '${CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatCompact(totalAssets)}'
+            ? CurrencyUtil.formatMoney(totalAssets, currency, compact: true)
             : L10n.t('exchangeRateCannotValue'),
         fitAmount: totalAssets.isFinite,
         incomplete: !totalAssets.isFinite || cryptoIncomplete,

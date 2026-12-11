@@ -887,7 +887,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         .length;
     final total = _totalByCategory(widget.currency)[categoryId] ?? 0;
     final label = AssetConfig.labelForCategory(category);
-    final sym = CurrencyUtil.getSymbol(widget.currency);
     return ReorderableDelayedDragStartListener(
       key: ValueKey('section_$categoryId'),
       index: index,
@@ -940,7 +939,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 child: Align(
                   alignment: AlignmentDirectional.centerEnd,
                   child: SensitiveText(
-                    '$sym${CurrencyUtil.formatCompact(total)}',
+                    CurrencyUtil.formatMoney(
+                      total,
+                      widget.currency,
+                      compact: true,
+                    ),
                     style: TextStyles.listTileTitle.copyWith(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
@@ -1107,8 +1110,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           ? asset.name
           : '${asset.type.name}:${asset.currency}',
       currency: asset.currency,
-      amount:
-          '${CurrencyUtil.getSymbol(asset.currency)}${CurrencyUtil.formatCompact(value)}',
+      amount: CurrencyUtil.formatMoney(value, asset.currency, compact: true),
       detail: detail,
       detailColor: detailColor,
       detailMaxLines: asset is TimeDeposit ? 3 : 2,

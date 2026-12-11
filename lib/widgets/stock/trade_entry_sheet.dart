@@ -213,7 +213,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     // 缺少汇率时显示原报价币种，不能只替换货币符号。
     final currency = rate == null ? _referenceCurrency : _currency;
     final price = rate == null ? _referencePrice : _referencePrice * rate;
-    return '${L10n.t('entryReferencePrice')}: ${CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatRate(price)}';
+    return '${L10n.t('entryReferencePrice')}: ${CurrencyUtil.formatMoney(price, currency, digits: 4)}';
   }
 
   Future<void> _useReference() async {
@@ -328,8 +328,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     foregroundColor: AppColors.accent,
   );
 
-  String _money(double value) =>
-      '${CurrencyUtil.getSymbol(_currency)}${CurrencyUtil.formatDecimal(value)}';
+  String _money(double value) => CurrencyUtil.formatMoney(value, _currency);
   Widget _row(String label, String value) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 3),
     child: Row(
@@ -606,7 +605,13 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                         ),
                                         SensitiveText(
                                           valid
-                                              ? '${_dividend || _sell ? '−' : '+'} ${_money(fee)}'
+                                              ? CurrencyUtil.formatMoney(
+                                                  _dividend || _sell
+                                                      ? -fee
+                                                      : fee,
+                                                  _currency,
+                                                  showPositiveSign: true,
+                                                )
                                               : '—',
                                           style: TextStyles.body13,
                                           textAlign: TextAlign.end,

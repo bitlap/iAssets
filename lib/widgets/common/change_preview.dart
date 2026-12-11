@@ -97,4 +97,6 @@ class ChangePreview extends StatelessWidget {
 String changePreviewNumber(double? value, {String? currency, int digits = 4}) =>
     value == null || !value.isFinite
     ? '—'
-    : '${currency == null ? '' : CurrencyUtil.getSymbol(currency)}${CurrencyUtil.formatDecimal(value, digits: digits)}';
+    : currency == null
+    ? CurrencyUtil.formatDecimal(value, digits: digits)
+    : CurrencyUtil.formatMoney(value, currency, digits: digits);

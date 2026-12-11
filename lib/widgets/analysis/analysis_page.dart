@@ -168,7 +168,7 @@ class AnalysisPageState extends State<AnalysisPage>
       ? L10n.t('analysisDateUnknown')
       : DateFormat.yMd(L10n.intlLocale).format(date);
   String _money(double value, [String? currency]) =>
-      '${CurrencyUtil.getSymbol(currency ?? widget.currency)}${CurrencyUtil.formatDecimal(value)}';
+      CurrencyUtil.formatMoney(value, currency ?? widget.currency);
   String _number(double value) => CurrencyUtil.formatDecimal(value, digits: 4);
   double? _shares(StockModel stock, DividendAnnouncement row) =>
       dividendReferenceShares(
@@ -199,8 +199,14 @@ class AnalysisPageState extends State<AnalysisPage>
     return (total, missing);
   }
 
-  String _total((double, bool) total) =>
-      total.$2 ? '${_money(total.$1)} *' : _money(total.$1);
+  String _total((double, bool) total, {bool signed = false}) {
+    final money = CurrencyUtil.formatMoney(
+      total.$1,
+      widget.currency,
+      showPositiveSign: signed,
+    );
+    return total.$2 ? '$money *' : money;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1185,7 +1191,7 @@ class AnalysisPageState extends State<AnalysisPage>
           children: [
             _line(
               L10n.t('assetFloatProfitLabel'),
-              _total(profit),
+              _total(profit, signed: true),
               sensitive: true,
               color: profit.$1 >= 0 ? AppColors.rise : AppColors.fall,
             ),

@@ -81,7 +81,7 @@ class _DividendRecordItem extends StatelessWidget {
                     ),
                     const Spacer(),
                     SensitiveText(
-                      '${StockConfig.recordsDivLabel}: ${CurrencyUtil.getSymbol(record.currency)}${CurrencyUtil.formatCompact(record.afterTaxAmount)} ${record.currency}',
+                      '${StockConfig.recordsDivLabel}: ${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, compact: true)} ${record.currency}',
                       style: TextStyles.whiteBold12.copyWith(
                         color: AppColors.warning,
                       ),

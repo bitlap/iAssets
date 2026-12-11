@@ -119,7 +119,6 @@ class DividendStockSection extends StatelessWidget {
   }
 
   Widget _buildDetailRow() {
-    final sym = CurrencyUtil.getSymbol(item.currency);
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
       child: Row(
@@ -127,19 +126,31 @@ class DividendStockSection extends StatelessWidget {
           Expanded(
             child: _buildDetailCell(
               StockConfig.dividendTotalAfterTax,
-              '$sym${CurrencyUtil.formatCompact(item.totalAfterTaxDividends)}',
+              CurrencyUtil.formatMoney(
+                item.totalAfterTaxDividends,
+                item.currency,
+                compact: true,
+              ),
             ),
           ),
           Expanded(
             child: _buildDetailCell(
               StockConfig.dividendCurrentCost,
-              '$sym${CurrencyUtil.formatCompact(item.currentCost)}',
+              CurrencyUtil.formatMoney(
+                item.currentCost,
+                item.currency,
+                compact: true,
+              ),
             ),
           ),
           Expanded(
             child: _buildDetailCell(
               StockConfig.dividendCurrentValue,
-              '$sym${CurrencyUtil.formatCompact(item.currentMarketValue)}',
+              CurrencyUtil.formatMoney(
+                item.currentMarketValue,
+                item.currency,
+                compact: true,
+              ),
             ),
           ),
         ],

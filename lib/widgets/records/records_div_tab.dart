@@ -198,7 +198,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
             alignment: AlignmentDirectional.centerEnd,
             child: SensitiveText(
               textAlign: TextAlign.end,
-              '${CurrencyUtil.getSymbol(record.currency)}${CurrencyUtil.formatRate(record.afterTaxAmount)} ${record.currency}',
+              '${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, digits: 4)} ${record.currency}',
               style: TextStyles.body13.copyWith(
                 fontWeight: FontWeight.bold,
                 color: AppColors.amber,

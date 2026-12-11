@@ -44,6 +44,55 @@ void main() {
   tearDownAll(() async {
     await directory.delete(recursive: true);
   });
+  for (final brightness in Brightness.values) {
+    testWidgets('holdings profit uses sign before symbol in $brightness', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(400, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      L10n.applyLanguage('en');
+      AppColors.applyBrightness(brightness);
+      PrivacyService.instance.hideAmounts.value = false;
+      final service = FixtureDividendService(
+        DividendAnnouncement(
+          symbol: 'AAPL',
+          source: 'test',
+          sourceUrl: 'https://example.com',
+          fetchedAt: DateTime.now(),
+        ),
+      );
+      addTearDown(service.dispose);
+      for (final profit in [-339.36, 339.36]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: Scaffold(
+              body: AnalysisPage(
+                stocks: [stock(symbol: 'AAPL', profit: profit)],
+                operations: const {},
+                dividends: const {},
+                currency: 'USD',
+                active: true,
+                onCurrencyChanged: (_) {},
+                onRegister: (_, _) {},
+                service: service,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(profit < 0 ? r'-$339.36' : r'+$339.36'),
+          findsOneWidget,
+        );
+        expect(find.text(r'$-339.36'), findsNothing);
+        expect(tester.takeException(), isNull);
+      }
+    });
+  }
+
   testWidgets('后续日程按时间范围筛选且不再截断三条', (tester) async {
     tester.view.physicalSize = const Size(400, 4000);
     tester.view.devicePixelRatio = 1;

@@ -26,6 +26,35 @@ class CurrencyUtil {
     }
   }
 
+  /// 带货币符号的金额统一按「正负号、货币符号、绝对值」排列。
+  /// 数字本身仍沿用当前语言的小数及缩写规则，不影响无货币符号的格式化。
+  static String formatMoney(
+    double value,
+    String currency, {
+    int digits = 2,
+    bool compact = false,
+    bool showPositiveSign = false,
+    String symbolSeparator = '',
+  }) {
+    if (!value.isFinite) return '—';
+    final sign = value.isNegative
+        ? '-'
+        : showPositiveSign && value > 0
+        ? '+'
+        : '';
+    final number = compact
+        ? formatCompact(value.abs())
+        : formatDecimal(value.abs(), digits: digits);
+    return '$sign${getSymbol(currency)}$symbolSeparator$number';
+  }
+
+  /// 为 Decimal 或精度回退产生的 ASCII 数字添加货币符号，不转为 double。
+  static String moneyFromNumericText(String number, String currency) {
+    final signed = number.startsWith('-') || number.startsWith('+');
+    final sign = signed ? number[0] : '';
+    return '$sign${getSymbol(currency)}${signed ? number.substring(1) : number}';
+  }
+
   /// 格式化价格显示（统一4位小数）
   static String formatRate(double? rate) {
     return rate == null || !rate.isFinite

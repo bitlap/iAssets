@@ -70,7 +70,11 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
         currencyButton: _buildCurrencyButton(),
         onHelp: _showTotalAssetsHelpDialog,
         amount: widget.totalAssets.isFinite
-            ? '${CurrencyUtil.getSymbol(widget.selectedCurrency)}${CurrencyUtil.formatCompact(widget.totalAssets)}'
+            ? CurrencyUtil.formatMoney(
+                widget.totalAssets,
+                widget.selectedCurrency,
+                compact: true,
+              )
             : L10n.t('exchangeRateCannotValue'),
         fitAmount: widget.totalAssets.isFinite,
         incomplete: !widget.totalAssets.isFinite,
