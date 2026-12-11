@@ -37,6 +37,69 @@ StockModel stock({
 
 void main() {
   final now = DateTime(2026, 12, 11);
+  for (final stockStatus in [200, 404]) {
+    test('普通股接口为空或失败仍查询 ETF，保留 ETF 来源链接：$stockStatus', () async {
+      final uris = <Uri>[];
+      final service = DividendAnnouncementService(
+        client: MockClient((request) async {
+          uris.add(request.url);
+          if (request.url.queryParameters['assetclass'] == 'stocks') {
+            return http.Response('{"data":null}', stockStatus);
+          }
+          // 合成路由测试，金额和日期不是 VUG 实际公告。
+          return http.Response(jsonEncode(fixture('nasdaq-aapl')), 200);
+        }),
+        clock: () => now,
+      );
+      addTearDown(service.dispose);
+      final security = stock(symbol: 'VUG', market: MarketUtil.exchangeAMEX);
+      final result = await service.fetch(security);
+      expect(result.status, DividendSourceStatus.available);
+      expect(uris.map((uri) => uri.queryParameters['assetclass']), [
+        'stocks',
+        'etf',
+      ]);
+      expect(
+        result.announcements.first.sourceUrl,
+        'https://www.nasdaq.com/market-activity/etf/vug/dividend-history',
+      );
+      await service.fetch(security);
+      expect(uris.length, 2);
+    });
+  }
+  test('ETF 和普通股都缺失时继续备用源，不伪造 VUG 公告', () async {
+    final service = DividendAnnouncementService(
+      client: MockClient((request) async {
+        if (request.url.host == 'api.nasdaq.com') {
+          return http.Response('{"data":{"dividends":{"rows":null}}}', 200);
+        }
+        return http.Response(
+          '<script data-sveltekit-fetched data-url="quoteSummary">'
+          '${jsonEncode({
+            'body': jsonEncode({
+              'quoteSummary': {
+                'result': [
+                  {
+                    'price': {'symbol': 'VUG'},
+                    'calendarEvents': null,
+                  },
+                ],
+              },
+            }),
+          })}'
+          '</script>',
+          200,
+        );
+      }),
+      clock: () => now,
+    );
+    addTearDown(service.dispose);
+    final result = await service.fetch(
+      stock(symbol: 'VUG', market: MarketUtil.exchangeAMEX),
+    );
+    expect(result.announcements, isEmpty);
+    expect(result.status, DividendSourceStatus.failed);
+  });
   test('派息日调整仍属同一期，冲突的现金组成不冒充完整金额', () async {
     final json = fixture('nasdaq-aapl');
     final first = Map<String, dynamic>.from(

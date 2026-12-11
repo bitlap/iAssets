@@ -79,11 +79,14 @@ class DividendAnnouncementService {
       }
       if (MarketUtil.isUSMarket(stock.marketType) &&
           stock.marketType != MarketUtil.exchangeOTCBB) {
-        try {
-          final rows = await _nasdaq(stock);
-          if (rows.isNotEmpty) return _result(rows);
-        } catch (_) {
-          /* Nasdaq 不覆盖的证券使用带身份校验的备用源。 */
+        // 交易所不能区分普通股与 ETF；分别查询，避免漏查 ETF 资产类型。
+        for (final assetClass in ['stocks', 'etf']) {
+          try {
+            final rows = await _nasdaq(stock, assetClass: assetClass);
+            if (rows.isNotEmpty) return _result(rows);
+          } catch (_) {
+            /* 单一资产类型失败不阻断其他类型和带身份校验的备用源。 */
+          }
         }
       }
       final symbols = yahooSymbols(stock);
@@ -187,11 +190,14 @@ class DividendAnnouncementService {
     }
   }
 
-  Future<List<DividendAnnouncement>> _nasdaq(StockModel stock) async {
+  Future<List<DividendAnnouncement>> _nasdaq(
+    StockModel stock, {
+    required String assetClass,
+  }) async {
     final response = await _client
         .get(
           Uri.https('api.nasdaq.com', '/api/quote/${stock.symbol}/dividends', {
-            'assetclass': 'stocks',
+            'assetclass': assetClass,
           }),
           headers: const {
             'User-Agent': 'Mozilla/5.0',
@@ -207,6 +213,7 @@ class DividendAnnouncementService {
       jsonDecode(response.body) as Map<String, dynamic>,
       symbol: stock.symbol,
       fetchedAt: _clock(),
+      assetClass: assetClass,
     );
   }
 
@@ -214,6 +221,7 @@ class DividendAnnouncementService {
     Map<String, dynamic> json, {
     required String symbol,
     required DateTime fetchedAt,
+    String assetClass = 'stocks',
   }) {
     final rows = json['data']?['dividends']?['rows'] as List? ?? [];
     return [
@@ -224,7 +232,7 @@ class DividendAnnouncementService {
             symbol: symbol,
             source: 'Nasdaq',
             sourceUrl:
-                'https://www.nasdaq.com/market-activity/stocks/${symbol.toLowerCase()}/dividend-history',
+                'https://www.nasdaq.com/market-activity/$assetClass/${symbol.toLowerCase()}/dividend-history',
             fetchedAt: fetchedAt,
             exDate: _date(row['exOrEffDate'], us: true),
             paymentDate: _date(row['paymentDate'], us: true),
