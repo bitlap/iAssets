@@ -12,8 +12,12 @@
   <a href="https://github.com/bitlap/iAssets/issues">反馈</a>
 </p>
 <p align="center">
-  <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml/badge.svg" alt="Flutter CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-blue.svg" alt="BSD 3-Clause"></a>
+  <a href="https://apps.apple.com/us/app/iassets/id6790114856"><img src="https://img.shields.io/badge/App%20Store-%E4%B8%8B%E8%BD%BD-0D96F6.svg?logo=apple&amp;logoColor=white" alt="App Store 下载"></a>
+  <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="GitHub 最新正式版本"></a>
+  <a href="#本地运行"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="最低支持 iOS 16"></a>
+  <a href="#主要功能"><img src="https://img.shields.io/badge/%E7%95%8C%E9%9D%A2%E8%AF%AD%E8%A8%80-33-2EA44F.svg" alt="支持 33 种界面语言"></a>
+  <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=%E6%9E%84%E5%BB%BA%E6%A3%80%E6%9F%A5" alt="主分支 CI 状态"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-BSD--3--Clause-blue.svg" alt="BSD 3-Clause 许可证"></a>
 </p>
 
 iAssets 是开源 iOS 个人资产记录工具，支持 33 种界面语言、黑白主题和 iPad。App 仅在中国大陆以外地区上架。
