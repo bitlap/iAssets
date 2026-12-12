@@ -1,60 +1,60 @@
 <p align="center">
-  <img src="ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_1024.png" width="80" alt="iAssets icon">
+  <img src="ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_1024.png" width="80" alt="iAssets 图标">
 </p>
 
 <h1 align="center">iAssets</h1>
-<p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
-<p align="center">Track stocks, dividends and crypto. See your portfolio and other assets in one app.</p>
+<p align="center">简体中文 · <a href="README.en.md">English</a></p>
+<p align="center">股票持仓、股息日历与多币种汇总。集中查看股票、数字币、现金和存款。</p>
 <p align="center">
-  <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
-  <a href="changelog/3.0.0.md#english">Changelog</a> ·
-  <a href="docs/README.md">Documentation (Chinese)</a> ·
-  <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
+  <a href="https://apps.apple.com/us/app/iassets/id6790114856">App Store 下载</a> ·
+  <a href="changelog/3.0.0.md">更新日志</a> ·
+  <a href="docs/README.md">使用与开发文档</a> ·
+  <a href="https://github.com/bitlap/iAssets/issues">反馈</a>
 </p>
 <p align="center">
   <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml/badge.svg" alt="Flutter CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-blue.svg" alt="BSD 3-Clause"></a>
 </p>
 
-iAssets is an open-source personal asset tracker for iOS, with 33 interface languages, light and dark themes, and iPad support. The app is available outside mainland China.
+iAssets 是开源 iOS 个人资产记录工具，支持 33 种界面语言、黑白主题和 iPad。App 仅在中国大陆以外地区上架。
 
-## Features
+## 主要功能
 
-- **Stocks and funds**: Search, trade and dividend records, position adjustments, dividend summaries and return charts.
-- **Analysis**: Holdings and market allocation, annual dividend receipts, a dividend calendar and dividend history. Filter upcoming schedules by date range; public announcements and actual receipts are kept separate. See [data sources and calculations](docs/dividend-analysis.md).
-- **Crypto**: Connect to Binance with read-only access to view spot, futures and lead-trading assets. No trading or transfers.
-- **Other assets**: Cash, deposits, investment products and custom categories, with sorting, deposit renewals and activity history.
-- **Data and privacy**: Local storage, optional iCloud sync, backup and restore, app lock, hidden amounts and iOS widgets.
+- **股票与基金**：搜索、买卖和派息记录，持仓校正、股息汇总与收益曲线。
+- **分析**：持仓与市场分布、年度到账统计、股息日历和股息记录，支持后续日程时间筛选；公开派息日程和实际到账分开展示，详见[数据来源与口径](docs/dividend-analysis.md)。
+- **数字币**：只读连接币安，查看现货、合约与带单资产，不提供交易或转账。
+- **手动资产**：现金、存款、理财及自定义分类，支持排序、定期转存和操作记录。
+- **数据与隐私**：本地存储、可选 iCloud 同步、备份恢复、应用锁、隐藏金额及 iOS 组件。
 
-The free plan supports up to 3 stocks, 3 asset categories and 3 assets per category. Pro unlocks unlimited entries, crypto, import/export and custom stocks. See [Pro details](docs/pro.md) for subscriptions, lifetime purchases and legacy-user eligibility. Crypto credentials stay in the device Keychain and are excluded from sync and exports.
+免费版支持最多 3 只股票、3 个资产分类及每类 3 条资产。Pro 解锁不限数量、数字币、导入导出和自定义股票；订阅、买断及老用户规则见 [Pro 说明](docs/pro.md)。数字币凭证仅保存在本机 Keychain，不参与云同步或导出。
 
-Quotes and valuations are for record-keeping reference. Holdings P&L covers stocks you still hold, including their partial sales; it is not a complete account return history. Record cash from sales separately. See the [documentation index](docs/README.md) for calculations, compatibility and limitations.
+行情与估值仅供记录参考。持仓盈亏仅统计仍有持仓的股票，包含其部分减仓盈亏，并非账户完整历史收益；卖出所得现金需另记资产。计算口径、兼容性及功能限制见[文档索引](docs/README.md)。
 
-## Screenshots
+## 界面预览
 
-Product images combine real simulator screenshots, demo data and feature headings. English, Simplified Chinese and Traditional Chinese versions cover iPhone and iPad. See the [image manifest](docs/images/manifest.json) for capture and rendering provenance.
+展示图使用真实模拟器界面和演示数据，配有功能标题；包含简体、英文、繁体的手机和 iPad 版本。原始采集与排版来源见[图片清单](docs/images/manifest.json)。
 
-| Stock holdings | Cash and deposits | Dividend calendar |
+| 股票持仓 | 现金与存款 | 股息日历 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Stock holdings">](docs/images/iphone-17-pro/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="Cash and deposits">](docs/images/iphone-17-pro/en-light-assets.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-calendar.webp" width="220" alt="Dividend calendar">](docs/images/iphone-17-pro/en-light-analysis-calendar.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="股票持仓">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="现金与存款">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="股息日历">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) |
 
-| Annual dividends | Holdings allocation | Read-only crypto |
+| 年度股息 | 持仓分布 | 数字币只读查看 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Annual dividends">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-holdings.webp" width="220" alt="Holdings allocation">](docs/images/iphone-17-pro/en-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Read-only crypto">](docs/images/iphone-17-pro/en-light-crypto.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="年度股息">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="持仓分布">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="数字币只读查看">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
 
-## Run locally
+## 本地运行
 
-Requires macOS, Xcode and a compatible Flutter SDK (CI baseline: 3.44.4). Minimum deployment target: iOS 16.
+需要 macOS、Xcode 和兼容的 Flutter SDK（CI 基线为 3.44.4），最低支持 iOS 16。
 
 ```bash
 git clone https://github.com/bitlap/iAssets.git
 cd iAssets
 flutter pub get
 cp ios/Config.example.xcconfig ios/Config.xcconfig
-# Set your DEVELOPMENT_TEAM in the configuration.
+# 在配置中填写自己的 DEVELOPMENT_TEAM
 flutter run
 ```
 
-See the [iOS release guide](scripts/README.md) and [release checklist](RELEASE_CHECKLIST.md) for signing, builds and validation. UI contributions should support narrow screens, large text, RTL layouts and both themes. Project documentation and code comments are maintained in Chinese.
+签名、发布及检查命令见 [iOS 发布指南](scripts/README.md) 和[发布清单](RELEASE_CHECKLIST.md)。界面贡献请兼顾窄屏、大字体、RTL 和黑白主题；文档与注释使用中文。
 
-Licensed under the [BSD 3-Clause License](LICENSE). Issues and pull requests are welcome.
+项目采用 [BSD 3-Clause License](LICENSE)。欢迎提交 Issue 或 Pull Request。
