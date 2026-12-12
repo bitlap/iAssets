@@ -111,3 +111,5 @@ python3 scripts/install_app_store_images.py --source output/aso-source --rendere
 ```
 
 渲染默认调用本机 Google Chrome，可用 `CHROME_PATH` 指定可执行文件。PNG、原始图和目视评审图留在 `output/`；`docs/images/manifest.json` 保存完整原始采集与本轮排版的两层来源、源码 SHA、时间、尺寸和校验值。无损检查只比较排版 PNG 与交付 WebP，不把缩放排版说成原始截图像素未变。发布到苹果使用渲染 PNG，按 [ASO 维护说明](../docs/app-store-optimization.md) 核对语言与顺序。
+
+App Store截图设备组必须与平台必需规格一致，不能只核对像素：当前手机使用 `APP_IPHONE_61`，13英寸iPad使用 `APP_IPAD_PRO_3GEN_129`，不能误用旧 `APP_IPAD_PRO_129`。上传后分别回读设备组类型、六张顺序和COMPLETE，再执行送审校验；平台规格变化时以Apple当时要求为准。

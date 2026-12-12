@@ -1,4 +1,4 @@
-iAssets: Varlık takibi
+iAssets: Varlık ve temettü
 
 Hisse, kripto, nakit ve mevduatlarınızı iAssets ile takip edin. İşlem ve temettüleri kaydedin; ödeme takvimini, toplam varlıkları, dağılımı ve getirileri görün.
 

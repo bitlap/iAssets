@@ -1,4 +1,4 @@
-iAssets: Pantau aset
+iAssets: Aset dan dividen
 
 Pantau saham, kripto, uang tunai dan deposito di iAssets. Catat transaksi dan dividen, periksa jadwal pembayaran, serta lihat total, alokasi dan hasil aset Anda.
 
