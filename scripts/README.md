@@ -36,7 +36,9 @@ BUILD_NUMBER=2 ./scripts/release_ios.sh
 
 本地原生 XCTest 与 Release 归档配置顺序执行，不并发运行。依赖解析会重建临时插件包；若原生测试提示插件最低系统为 iOS 13，先执行 `flutter build ios --simulator --debug --config-only --no-codesign --no-pub` 恢复配置，再运行 XCTest，中间不再执行 `flutter pub get`。应用最低 iOS 版本维持 16，不手工提交生成的插件配置。
 
-CI 的格式、静态分析、发布文案、语言声明及 Flutter 测试在 Ubuntu 运行，保留 `master`／`develop` 推送及 PR 检查；推送任意 tag 时也运行。只有 tag 推送会启动 macOS 原生作业，执行 Swift 组件语言解析和 iOS XCTest；普通分支与 PR 跳过该作业。该调整不替代发布前的本地原生检查，也不会自动创建或推送 tag。
+CI 保留 `master`／`develop` 推送及 PR 检查。Ubuntu 先执行发布文案、语言声明、发布脚本语法与 CI 范围规则检查；仅变更 README、Markdown 文档、文档图片/清单及 changelog 文案时，不安装 Flutter，也不运行格式、分析和 Flutter 测试。代码、依赖、工作流、脚本或未知路径改动仍执行完整 Flutter 检查；空变更列表、接口截断、强制推送及任意 tag 推送也执行完整检查。PR 按完整变更列表判定，并核对重命名前路径，避免最后一次提交只有文档时漏掉此前代码改动。规则见 `scripts/ci_scope.cjs`，通过 `node --test scripts/test_ci_scope.cjs` 验证。
+
+连续提交自动取消同一 PR/分支过时的 CI；tag 校验不取消。只有 tag 推送启动 macOS 原生作业，执行 Swift 组件语言解析和 iOS XCTest；普通分支与 PR 跳过该作业。Flutter SDK 与 Pub 依赖继续使用现有缓存；代码检查和测试保持并行。Release Drafter 耗时较少，保留现有触发规则。该调整不替代发布前的本地检查，也不会自动创建或推送 tag。
 
 `--internal-testflight` 使用 Xcode 的内部测试专用标记。此类构建不能转为外部测试或正式上架；正式版必须以最终固定的 `PRO_LEGACY_CUTOFF` 重新构建并上传。内测时可通过环境变量临时覆盖该值，不要把测试分界时间写入正式发布配置。
 
