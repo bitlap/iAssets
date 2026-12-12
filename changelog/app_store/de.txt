@@ -4,16 +4,14 @@ Aktien, Krypto, Bargeld und Einlagen in iAssets im Blick behalten. Erfassen Sie 
 
 Hauptfunktionen
 • Verfolgen Sie Aktien verschiedener Märkte, Transaktionen und Dividenden und korrigieren Sie Positionen. Positionsgewinne und -verluste umfassen noch gehaltene Aktien samt Teilverkäufen, ohne Dividenden; Verkaufserlöse als Bargeld separat erfassen.
+• Analyse zeigt Positionsverteilung, jährliche Nettodividenden, Dividendenkalender und Verlauf mit Datumsfiltern. Öffentliche Daten können verspätet oder unvollständig sein; tatsächliche Zahlungen manuell erfassen.
 • Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten
 • Verwalten Sie Bargeld, Einlagen, Anlageprodukte und eigene Kategorien mit Mehrwährungssummen, Aktivitätsverlauf, Änderungsvergleichen und Notizen.
-• Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm
-
-Analyse zeigt Positionsverteilung, jährliche Nettodividenden, Dividendenkalender und Verlauf mit Datumsfiltern. Öffentliche Daten können verspätet oder unvollständig sein; tatsächliche Zahlungen manuell erfassen.
 
 Datenschutz und Bedienung
 • Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus
 • Synchronisieren Sie Aktien, manuell erfasste Werte und Einstellungen über iCloud; Krypto-Zugangsdaten bleiben auf Ihrem Gerät
-• Wählen Sie aus 33 Sprachen, darunter vereinfachtes und traditionelles Chinesisch sowie Englisch, mit hellem und dunklem Design
+• Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm
 • Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei
 
 Nutzungsbedingungen (Apple-Standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

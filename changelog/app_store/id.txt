@@ -4,16 +4,14 @@ Pantau saham, kripto, uang tunai dan deposito di iAssets. Catat transaksi dan di
 
 Fitur Utama
 • Pantau saham lintas pasar, catat transaksi dan dividen, serta sesuaikan kepemilikan. Laba/rugi kepemilikan mencakup saham yang masih dimiliki beserta penjualan parsialnya, tanpa dividen; catat kas hasil penjualan secara terpisah.
+• Analisis menampilkan alokasi kepemilikan, dividen tahunan setelah pajak, kalender dan riwayat dividen dengan filter tanggal. Data publik dapat terlambat atau tidak tersedia; catat penerimaan aktual secara manual.
 • Lihat aset spot, futures, dan lead trader Binance melalui akses API hanya baca
 • Kelola kas, deposito, produk investasi dan kategori sendiri, dengan total berbagai mata uang, riwayat aktivitas, perbandingan perubahan dan catatan.
-• Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci
-
-Analisis menampilkan alokasi kepemilikan, dividen tahunan setelah pajak, kalender dan riwayat dividen dengan filter tanggal. Data publik dapat terlambat atau tidak tersedia; catat penerimaan aktual secara manual.
 
 Privasi dan Pengalaman
 • Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan
 • Sinkronkan saham, aset yang dimasukkan manual, dan pengaturan melalui iCloud; kredensial kripto hanya tersimpan di perangkat
-• Pilih dari 33 bahasa, termasuk Tionghoa Sederhana, Tionghoa Tradisional, dan Inggris, dengan tema terang dan gelap
+• Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci
 • Gunakan fitur dasar secara gratis atau buka Pro dengan langganan atau pembelian seumur hidup
 
 Ketentuan Penggunaan (EULA Standar Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

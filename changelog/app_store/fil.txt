@@ -4,16 +4,14 @@ Subaybayan ang stock, crypto, cash at deposito sa iAssets. Itala ang mga transak
 
 Mga Pangunahing Tampok
 • Subaybayan ang mga stock sa iba’t ibang merkado, itala ang transaksyon at dibidendo, at ayusin ang holdings. Saklaw ng P&L ang hawak pang stock at bahagyang pagbenta nito, hindi ang dibidendo; itala nang hiwalay ang cash mula sa pagbenta.
+• Makikita sa Analysis ang alokasyon ng holdings, taunang dibidendo matapos ang buwis, kalendaryo at history ng dibidendo, na may date filter. Maaaring maantala o mawala ang pampublikong data; manu-manong itala ang aktuwal na natanggap.
 • Tingnan ang mga asset sa Binance spot, futures at lead trader sa pamamagitan ng read-only na access sa API
 • Pamahalaan ang cash, deposito, investment product at sariling kategorya, na may kabuuang halaga sa iba’t ibang currency, history, paghahambing ng pagbabago at tala.
-• Tingnan agad ang buod ng mga asset gamit ang mga widget sa Home Screen at Lock Screen
-
-Makikita sa Analysis ang alokasyon ng holdings, taunang dibidendo matapos ang buwis, kalendaryo at history ng dibidendo, na may date filter. Maaaring maantala o mawala ang pampublikong data; manu-manong itala ang aktuwal na natanggap.
 
 Pagkapribado at Karanasan
 • I-lock ang app gamit ang Face ID / Touch ID at itago ang mga halaga sa isang tap
 • I-sync ang mga stock, mano-manong inilagay na asset at setting sa iCloud; sa device lamang nakaimbak ang mga kredensyal ng crypto
-• Pumili sa 33 wika, kabilang ang Simplified Chinese, Traditional Chinese at English, na may light at dark na tema
+• Tingnan agad ang buod ng mga asset gamit ang mga widget sa Home Screen at Lock Screen
 • Gamitin nang libre ang mga pangunahing tampok o i-unlock ang Pro sa subscription o minsanang pagbili para sa panghabambuhay na paggamit
 
 Mga Tuntunin ng Paggamit (Apple Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

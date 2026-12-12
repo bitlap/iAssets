@@ -4,16 +4,14 @@ Följ aktier, krypto, kontanter och insättningar i iAssets. Registrera affärer
 
 Huvudfunktioner
 • Följ aktier på flera marknader, registrera affärer och utdelningar samt justera innehav. Innehavens resultat omfattar aktier som fortfarande ägs och deras delförsäljningar, utan utdelningar; registrera försäljningslikvid separat som kontanter.
+• Analys visar innehavsfördelning, årliga nettoutdelningar, utdelningskalender och historik med datumfilter. Offentliga data kan vara försenade eller saknas; registrera faktiska betalningar manuellt.
 • Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet
 • Hantera kontanter, insättningar, investeringsprodukter och egna kategorier med flervalutasummor, aktivitetshistorik, ändringsjämförelser och anteckningar.
-• Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen
-
-Analys visar innehavsfördelning, årliga nettoutdelningar, utdelningskalender och historik med datumfilter. Offentliga data kan vara försenade eller saknas; registrera faktiska betalningar manuellt.
 
 Integritet och användning
 • Lås appen med Face ID / Touch ID och dölj belopp med ett tryck
 • Synkronisera aktier, manuellt inlagda tillgångar och inställningar med iCloud; kryptouppgifter för åtkomst stannar på enheten
-• Välj bland 33 språk, inklusive förenklad kinesiska, traditionell kinesiska och engelska, med ljust och mörkt tema
+• Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen
 • Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst
 
 Användarvillkor (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
