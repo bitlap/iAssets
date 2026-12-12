@@ -12,7 +12,6 @@
   <a href="https://github.com/bitlap/iAssets/issues">反馈</a>
 </p>
 <p align="center">
-  <a href="https://apps.apple.com/us/app/iassets/id6790114856"><img src="https://img.shields.io/badge/App%20Store-%E4%B8%8B%E8%BD%BD-0D96F6.svg?logo=apple&amp;logoColor=white" alt="App Store 下载"></a>
   <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="GitHub 最新正式版本"></a>
   <a href="#本地运行"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="最低支持 iOS 16"></a>
   <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=%E6%9E%84%E5%BB%BA%E6%A3%80%E6%9F%A5" alt="主分支 CI 状态"></a>
