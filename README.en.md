@@ -12,8 +12,12 @@
   <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
 </p>
 <p align="center">
-  <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml/badge.svg" alt="Flutter CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-blue.svg" alt="BSD 3-Clause"></a>
+  <a href="https://apps.apple.com/us/app/iassets/id6790114856"><img src="https://img.shields.io/badge/App%20Store-Download-0D96F6.svg?logo=apple&amp;logoColor=white" alt="Download on the App Store"></a>
+  <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=Release" alt="Latest GitHub release"></a>
+  <a href="#run-locally"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="Requires iOS 16 or later"></a>
+  <a href="#features"><img src="https://img.shields.io/badge/Languages-33-2EA44F.svg" alt="33 interface languages"></a>
+  <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=CI" alt="Default branch CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-blue.svg" alt="BSD 3-Clause license"></a>
 </p>
 
 iAssets is an open-source personal asset tracker for iOS, with 33 interface languages, light and dark themes, and iPad support. The app is available outside mainland China.
