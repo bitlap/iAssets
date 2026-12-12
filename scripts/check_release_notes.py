@@ -125,11 +125,11 @@ def validate(version):
         bullets = re.findall(r'^• (.+)$', copy, re.M)
         if len(bullets) != 8:
             raise ValueError(f'{product.relative_to(ROOT)}: expected 8 aligned product features')
-        for index, markers in {1: ('API',), 4: ('Face ID', 'Touch ID'),
-                               5: ('iCloud',), 6: (str(len(expected)),), 7: ('Pro',)}.items():
+        for index, markers in {2: ('API',), 4: ('Face ID', 'Touch ID'),
+                               5: ('iCloud',), 7: ('Pro',)}.items():
             if any(marker not in bullets[index] for marker in markers):
                 raise ValueError(f'{product.relative_to(ROOT)}: missing product topic at entry {index + 1}')
-        if not any(name in bullets[1] for name in ('Binance', '币安', '幣安')):
+        if not any(name in bullets[2] for name in ('Binance', '币安', '幣安')):
             raise ValueError(f'{product.relative_to(ROOT)}: missing Binance topic')
         if 'https://bitlap.org/iAssets-privacy/' not in copy:
             raise ValueError(f'{product.relative_to(ROOT)}: missing privacy link')

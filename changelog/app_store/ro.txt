@@ -4,16 +4,14 @@ Urmărește acțiuni, cripto, numerar și depozite în iAssets. Înregistrează 
 
 Funcții principale
 • Urmăriți acțiuni din mai multe piețe, înregistrați tranzacții și dividende și ajustați poziții. Rezultatul pozițiilor include acțiunile încă deținute și vânzările lor parțiale, fără dividende; înregistrați separat numerarul din vânzări.
+• Analiză oferă distribuția pozițiilor, dividende anuale nete, calendar și istoric al dividendelor cu filtre de date. Datele publice pot întârzia sau lipsi; înregistrați manual încasările reale.
 • Vezi activele Binance spot, futures și ale traderului principal prin acces API doar pentru citire
 • Gestionați numerar, depozite, produse de investiții și categorii proprii, cu totaluri în mai multe valute, istoric, comparații ale schimbărilor și note.
-• Consultă rapid activele cu widgeturi pe ecranul principal și pe ecranul blocat
-
-Analiză oferă distribuția pozițiilor, dividende anuale nete, calendar și istoric al dividendelor cu filtre de date. Datele publice pot întârzia sau lipsi; înregistrați manual încasările reale.
 
 Confidențialitate și utilizare
 • Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere
 • Sincronizează acțiunile, activele introduse manual și configurările prin iCloud; datele de autentificare cripto rămân doar pe dispozitiv
-• Alege dintre 33 de limbi, inclusiv chineza simplificată, chineza tradițională și engleza, cu teme deschise și întunecate
+• Consultă rapid activele cu widgeturi pe ecranul principal și pe ecranul blocat
 • Folosește gratuit funcțiile de bază sau deblochează Pro prin abonament ori achiziție unică pe viață
 
 Condiții de utilizare (EULA standard Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

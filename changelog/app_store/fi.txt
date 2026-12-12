@@ -4,16 +4,14 @@ Seuraa osakkeita, kryptoa, käteistä ja talletuksia iAssetsissa. Kirjaa kaupat 
 
 Tärkeimmät ominaisuudet
 • Seuraa eri markkinoiden osakkeita, kirjaa kaupat ja osingot sekä korjaa omistuksia. Omistusten tulos kattaa yhä omistetut osakkeet ja niiden osittaiset myynnit, ei osinkoja; kirjaa myyntitulot erikseen käteisenä.
+• Analyysi näyttää omistusjakauman, vuotuiset netto-osingot, osinkokalenterin ja historian päivämääräsuodattimilla. Julkiset tiedot voivat viivästyä tai puuttua; kirjaa toteutuneet maksut käsin.
 • Tarkastele Binancen spot-, futuuri- ja johtavan kaupankävijän varoja vain luku -oikeuksin toimivan API-yhteyden kautta
 • Hallitse käteistä, talletuksia, sijoitustuotteita ja omia luokkia monivaluuttasummilla, tapahtumahistorialla, muutosvertailuilla ja muistiinpanoilla.
-• Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä
-
-Analyysi näyttää omistusjakauman, vuotuiset netto-osingot, osinkokalenterin ja historian päivämääräsuodattimilla. Julkiset tiedot voivat viivästyä tai puuttua; kirjaa toteutuneet maksut käsin.
 
 Tietosuoja ja käyttö
 • Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella
 • Synkronoi osakkeet, käsin syötetyt varat ja asetukset iCloudissa; kryptopalvelujen tunnistetiedot säilyvät vain laitteessa
-• Valitse 33 kielestä, kuten yksinkertaistettu kiina, perinteinen kiina ja englanti, sekä vaalea tai tumma teema
+• Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä
 • Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön
 
 Käyttöehdot (Applen vakio-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -4,16 +4,14 @@ Suivez vos actions, cryptos, liquidités et dépôts dans iAssets. Enregistrez v
 
 Fonctionnalités principales
 • Suivez les actions de plusieurs marchés, les opérations et dividendes, et ajustez vos positions. Le résultat des positions couvre les actions encore détenues, ventes partielles comprises, hors dividendes ; enregistrez séparément les liquidités issues des ventes.
+• Analyse présente la répartition des positions, les dividendes annuels après impôt, un calendrier et un historique, avec filtres de dates. Les données publiques peuvent être retardées ou manquantes ; enregistrez manuellement les versements réels.
 • Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule
 • Gérez espèces, dépôts, placements et catégories personnalisées, avec totaux multidevises, historique, comparaison des changements et notes.
-• Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé
-
-Analyse présente la répartition des positions, les dividendes annuels après impôt, un calendrier et un historique, avec filtres de dates. Les données publiques peuvent être retardées ou manquantes ; enregistrez manuellement les versements réels.
 
 Confidentialité et utilisation
 • Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste
 • Synchronisez actions, actifs saisis manuellement et réglages avec iCloud ; les identifiants crypto restent sur votre appareil
-• Choisissez parmi 33 langues, dont le chinois simplifié, le chinois traditionnel et l’anglais, avec des thèmes clair et sombre
+• Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé
 • Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie
 
 Conditions d’utilisation (CLUF standard Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -4,16 +4,14 @@ Hisse, kripto, nakit ve mevduatlarınızı iAssets ile takip edin. İşlem ve te
 
 Temel Özellikler
 • Farklı piyasalardaki hisseleri, işlemleri ve temettüleri kaydedip pozisyonları düzeltin. Pozisyon kâr/zararı hâlâ tutulan hisseleri ve kısmi satışlarını kapsar, temettüleri içermez; satış nakdini ayrı kaydedin.
+• Analiz; portföy dağılımı, yıllık vergi sonrası temettüler, temettü takvimi ve geçmişini tarih filtreleriyle sunar. Kamuya açık veriler gecikebilir veya eksik olabilir; gerçek tahsilatları elle kaydedin.
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin
 • Nakit, mevduat, yatırım ürünleri ve özel kategorileri; çoklu para birimi toplamları, etkinlik geçmişi, değişim karşılaştırmaları ve notlarla yönetin.
-• Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin
-
-Analiz; portföy dağılımı, yıllık vergi sonrası temettüler, temettü takvimi ve geçmişini tarih filtreleriyle sunar. Kamuya açık veriler gecikebilir veya eksik olabilir; gerçek tahsilatları elle kaydedin.
 
 Gizlilik ve Kullanım
 • Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin
 • Hisseleri, elle girilen varlıkları ve ayarları iCloud ile eşzamanlayın; kripto kimlik bilgileri yalnızca cihazınızda kalır
-• Basitleştirilmiş Çince, Geleneksel Çince ve İngilizce dahil 33 dil ile açık ve koyu temalar arasından seçim yapın
+• Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin
 • Temel özellikleri ücretsiz kullanın veya abonelik ya da tek seferlik ömür boyu satın alımla Pro’yu açın
 
 Kullanım Koşulları (Apple Standart EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

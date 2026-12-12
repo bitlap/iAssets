@@ -4,16 +4,14 @@ Følg aksjer, krypto, kontanter og innskudd i iAssets. Registrer handler og utby
 
 Hovedfunksjoner
 • Følg aksjer på flere markeder, registrer handler og utbytte, og juster beholdninger. Beholdningenes resultat omfatter fortsatt eide aksjer og deres delsalg, uten utbytte; registrer salgsproveny separat som kontanter.
+• Analyse viser beholdningsfordeling, årlige nettoutbytter, utbyttekalender og historikk med datofiltre. Offentlige data kan være forsinket eller mangle; registrer faktiske utbetalinger manuelt.
 • Se Binance-eiendeler for spot, futures og lead trader gjennom API-tilgang med bare leserettigheter
 • Administrer kontanter, innskudd, investeringsprodukter og egne kategorier med flervalutasummer, aktivitetshistorikk, sammenligning av endringer og notater.
-• Se oversikten over eiendeler med widgeter på Hjem-skjermen og låseskjermen
-
-Analyse viser beholdningsfordeling, årlige nettoutbytter, utbyttekalender og historikk med datofiltre. Offentlige data kan være forsinket eller mangle; registrer faktiske utbetalinger manuelt.
 
 Personvern og bruk
 • Lås appen med Face ID / Touch ID og skjul beløp med ett trykk
 • Synkroniser aksjer, manuelt registrerte eiendeler og innstillinger med iCloud; påloggingsinformasjon for krypto blir på enheten
-• Velg blant 33 språk, inkludert forenklet kinesisk, tradisjonell kinesisk og engelsk, med lyst og mørkt tema
+• Se oversikten over eiendeler med widgeter på Hjem-skjermen og låseskjermen
 • Bruk grunnfunksjonene gratis, eller lås opp Pro med et abonnement eller et engangskjøp for livstidstilgang
 
 Bruksvilkår (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

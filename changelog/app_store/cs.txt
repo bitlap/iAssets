@@ -4,16 +4,14 @@ Sledujte akcie, krypto, hotovost a vklady v iAssets. Zaznamenávejte obchody a d
 
 Hlavní funkce
 • Sledujte akcie více trhů, zapisujte obchody a dividendy a upravujte pozice. Výsledek pozic zahrnuje stále držené akcie a jejich částečné prodeje, bez dividend; hotovost z prodejů zapisujte zvlášť.
+• Analýza nabízí rozložení pozic, roční čisté dividendy, dividendový kalendář a historii s filtry dat. Veřejná data mohou být opožděná nebo chybět; skutečné příjmy zapisujte ručně.
 • Prohlížejte spotová, futures a lead trader aktiva Binance přes API pouze pro čtení
 • Spravujte hotovost, vklady, investiční produkty a vlastní kategorie se součty více měn, historií aktivit, porovnáním změn a poznámkami.
-• Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce
-
-Analýza nabízí rozložení pozic, roční čisté dividendy, dividendový kalendář a historii s filtry dat. Veřejná data mohou být opožděná nebo chybět; skutečné příjmy zapisujte ručně.
 
 Soukromí a používání
 • Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím
 • Synchronizujte akcie, ručně zadaná aktiva a nastavení přes iCloud; přihlašovací údaje ke kryptoslužbám zůstávají jen v zařízení
-• Vyberte si z 33 jazyků, včetně zjednodušené a tradiční čínštiny a angličtiny, se světlým a tmavým motivem
+• Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce
 • Používejte základní funkce zdarma nebo odemkněte Pro předplatným či jednorázovým nákupem na doživotí
 
 Podmínky použití (standardní EULA Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -4,16 +4,14 @@ iAssets: Twój portfel
 
 Główne funkcje
 • Śledź akcje z wielu rynków, zapisuj transakcje i dywidendy oraz koryguj pozycje. Wynik pozycji obejmuje nadal posiadane akcje i ich częściową sprzedaż, bez dywidend; gotówkę ze sprzedaży zapisuj osobno.
+• Analiza pokazuje strukturę pozycji, roczne dywidendy netto, kalendarz i historię dywidend z filtrami dat. Dane publiczne mogą być opóźnione lub niepełne; rzeczywiste wpływy zapisuj ręcznie.
 • Przeglądaj aktywa spot, futures i głównego tradera Binance przez API tylko do odczytu
 • Zarządzaj gotówką, depozytami, produktami inwestycyjnymi i własnymi kategoriami: sumy wielu walut, historia działań, porównanie zmian i notatki.
-• Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady
-
-Analiza pokazuje strukturę pozycji, roczne dywidendy netto, kalendarz i historię dywidend z filtrami dat. Dane publiczne mogą być opóźnione lub niepełne; rzeczywiste wpływy zapisuj ręcznie.
 
 Prywatność i wygoda
 • Chroń aplikację za pomocą Face ID / Touch ID i ukrywaj kwoty jednym stuknięciem
 • Synchronizuj akcje, ręcznie dodane aktywa i ustawienia przez iCloud; dane uwierzytelniające do kryptowalut pozostają na urządzeniu
-• Wybieraj spośród 33 języków, w tym chińskiego uproszczonego, chińskiego tradycyjnego i angielskiego, oraz jasnego i ciemnego motywu
+• Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady
 • Korzystaj z podstawowych funkcji za darmo lub odblokuj Pro subskrypcją albo jednorazowym zakupem na stałe
 
 Warunki użytkowania (standardowa umowa EULA Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
