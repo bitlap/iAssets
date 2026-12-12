@@ -7,10 +7,77 @@ on:
   pull_request:
     branches: [ master, develop ]
 
+permissions:
+  contents: read
+  pull-requests: read
+
+# 新提交取代同一 PR/分支的旧检查；tag 校验不取消。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
+  scope:
+    name: Documentation & CI Scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      flutter: ${{ steps.scope.outputs.flutter }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine affected checks
+        id: scope
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { needsFlutter } = require('./scripts/ci_scope.cjs');
+            let files = [];
+            let incomplete = false;
+            const force = context.ref.startsWith('refs/tags/') || context.payload.forced === true;
+            if (!force && context.eventName === 'pull_request') {
+              files = await github.paginate(github.rest.pulls.listFiles, {
+                ...context.repo, pull_number: context.issue.number, per_page: 100,
+              });
+              // GitHub caps this endpoint at 3000 files.
+              incomplete = files.length >= 3000;
+            } else if (!force && !/^0+$/.test(context.payload.before || '0')) {
+              const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                ...context.repo,
+                basehead: `${context.payload.before}...${context.sha}`,
+                per_page: 100,
+              });
+              files = data.files || [];
+              // Compare responses include at most 300 changed files.
+              incomplete = files.length >= 300;
+            }
+            const flutter = needsFlutter(files, { force, incomplete });
+            core.setOutput('flutter', String(flutter));
+            core.notice(flutter ? 'Run full Flutter checks' : 'Documentation/assets only: run lightweight checks');
+
+      - name: Verify release documentation
+        run: |
+          python3 scripts/check_release_notes.py
+          python3 scripts/test_release_notes.py
+          python3 scripts/test_github_release_notes.py
+          python3 scripts/test_testflight_release_notes.py
+
+      - name: Verify CI scope rules
+        run: node --test scripts/test_ci_scope.cjs
+
+      - name: Verify native widget language declarations
+        run: python3 scripts/test_native_l10n.py
+
+      - name: Check iOS release script syntax
+        run: bash -n scripts/release_ios.sh
+
   analyze-and-format:
     name: Code Analysis & Format Check
+    needs: scope
+    if: needs.scope.outputs.flutter == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     
     steps:
       - name: Checkout repository
@@ -29,22 +96,13 @@ jobs:
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
 
-      - name: Verify release documentation
-        run: |
-          python3 scripts/check_release_notes.py
-          python3 scripts/test_release_notes.py
-          python3 scripts/test_github_release_notes.py
-          python3 scripts/test_testflight_release_notes.py
-
-      # Ubuntu 运行语言声明检查，Swift 语言解析测试留给 tag 的 macOS 作业。
-      - name: Verify native widget language declarations
-        run: python3 scripts/test_native_l10n.py
-      
       - name: Analyze project source
         run: flutter analyze --no-pub
       
   test:
     name: Flutter Tests
+    needs: scope
+    if: needs.scope.outputs.flutter == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -64,9 +122,6 @@ jobs:
 
       - name: Run tests
         run: flutter test --no-pub
-
-      - name: Check iOS release script syntax
-        run: bash -n scripts/release_ios.sh
 
   ios-pro-tests:
     name: iOS Pro Entitlement Tests
