@@ -34,6 +34,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
   bool _busy = false;
   Object? _error;
   List<SyncConflict> _conflicts = [];
+  final Set<String> _expandedKinds = {};
   List<String> _recoverable = [];
   final Map<String, String> _stockCurrencies = {};
   StockSnapshot? _stockState;
@@ -581,6 +582,60 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     ],
   ]);
 
+  Widget _conflictGroup(String kind) {
+    final records = _conflicts.where((c) => _kind(c) == kind).toList();
+    final expanded = _expandedKinds.contains(kind);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          expanded: expanded,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              key: ValueKey('sync-conflict-group-$kind'),
+              borderRadius: BorderRadius.circular(AppLayout.cardRadius),
+              onTap: () => setState(() {
+                if (!_expandedKinds.remove(kind)) {
+                  _expandedKinds.add(kind);
+                }
+              }),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    children: [
+                      Icon(_kindIcon(kind), size: 20, color: AppColors.accent),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '${_kindLabel(kind)}(${records.length})',
+                          style: TextStyles.sectionTitle,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        expanded ? Icons.expand_less : Icons.expand_more,
+                        size: 20,
+                        color: AppColors.textSecondary,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (expanded)
+          for (final conflict in records) ...[
+            const SizedBox(height: AppLayout.sectionGap),
+            _conflictCard(conflict),
+          ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final enabled = SettingsService.cachedSyncEnabled;
@@ -708,13 +763,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                 ])
                   if (kinds.contains(kind)) ...[
                     const SizedBox(height: AppLayout.sectionGap),
-                    _section(_kindIcon(kind), _kindLabel(kind)),
-                    for (final conflict in _conflicts.where(
-                      (c) => _kind(c) == kind,
-                    )) ...[
-                      const SizedBox(height: AppLayout.sectionGap),
-                      _conflictCard(conflict),
-                    ],
+                    _conflictGroup(kind),
                   ],
               ],
             ),

@@ -25,6 +25,14 @@ Future<void> settleStorage(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 1));
 }
 
+Future<void> toggleGroup(WidgetTester tester, String kind) async {
+  final header = find.byKey(ValueKey('sync-conflict-group-$kind'));
+  await tester.ensureVisible(header);
+  await tester.pump(const Duration(milliseconds: 300));
+  await tester.tap(header);
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
 void main() {
   late Directory directory;
   setUpAll(() async => directory = await initializeTestStorage());
@@ -139,8 +147,17 @@ void main() {
       );
       await settleStorage(tester);
       expect(find.text(L10n.t('syncVersions')), findsOneWidget);
+      expect(find.text('2 USD'), findsNothing);
+      expect(find.text(L10n.t('syncRestoreAction')), findsNothing);
+      await toggleGroup(tester, 'dividend');
       expect(find.text('2 USD'), findsOneWidget);
-      expect(find.text(L10n.t('dividendOverviewTitle')), findsOneWidget);
+      await toggleGroup(tester, 'dividend');
+      expect(find.text('2 USD'), findsNothing);
+      await toggleGroup(tester, 'dividend');
+      expect(
+        find.text('${L10n.t('dividendOverviewTitle')}(1)'),
+        findsOneWidget,
+      );
       expect(find.text(L10n.t('syncHoldingDetails')), findsNothing);
       expect(find.text(L10n.t('syncRestoreAction')), findsNWidgets(2));
       expect(find.text(L10n.t('btnSave')), findsNothing);
@@ -237,6 +254,8 @@ void main() {
         ),
       );
       await settleStorage(tester);
+      expect(find.text(L10n.t('syncStockRecoveryNotice')), findsNothing);
+      await toggleGroup(tester, 'stock');
       expect(find.text(L10n.t('syncStockRecoveryNotice')), findsNWidgets(2));
       expect(find.text('999'), findsNothing);
       expect(find.text('888'), findsNothing);
@@ -303,6 +322,12 @@ void main() {
           ),
         );
         await settleStorage(tester);
+        expect(find.text('cash'), findsNothing, reason: language);
+        expect(find.text(L10n.t('themeDark')), findsNothing, reason: language);
+        await toggleGroup(tester, 'asset');
+        expect(find.text('cash'), findsOneWidget, reason: language);
+        expect(find.text(L10n.t('themeDark')), findsNothing, reason: language);
+        await toggleGroup(tester, 'field');
         expect(
           find.text(L10n.t('themeDark')),
           findsOneWidget,
