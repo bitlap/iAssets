@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:flutter/services.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/pro_service.dart';
 import 'package:assets/widgets/pro/pro_page.dart';
@@ -46,6 +48,51 @@ void main() {
   Future<void> open(WidgetTester tester) async {
     await tester.pumpWidget(MaterialApp(home: ProPage(service: service)));
     await tester.pumpAndSettle();
+  }
+
+  for (final succeeds in [false, true]) {
+    testWidgets('恢复购买结束才提示结果，失败不提示成功且2秒关闭：$succeeds', (tester) async {
+      final pending = Completer<void>();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ProService.channel, (call) async {
+            if (call.method == 'restore') {
+              await pending.future;
+              status['kind'] = 'lifetime';
+            }
+            return call.method == 'status' ? status : null;
+          });
+      await open(tester);
+      await tester.tap(find.text(L10n.t('proRestoreShort')).first);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(service.busy, isTrue);
+      expect(find.text(L10n.t('proPurchaseSuccess')), findsNothing);
+      expect(find.text(L10n.t('proVerificationError')), findsNothing);
+      if (succeeds) {
+        pending.complete();
+      } else {
+        pending.completeError(PlatformException(code: 'storekit'));
+      }
+      await tester.pumpAndSettle();
+      expect(service.busy, isFalse);
+      expect(service.isPro, succeeds);
+      expect(
+        find.text(
+          L10n.t(succeeds ? 'proPurchaseSuccess' : 'proVerificationError'),
+        ),
+        findsOneWidget,
+      );
+      if (!succeeds) {
+        expect(find.text(L10n.t('proPurchaseSuccess')), findsNothing);
+      }
+      await tester.pump(const Duration(seconds: 2));
+      expect(
+        find.text(
+          L10n.t(succeeds ? 'proPurchaseSuccess' : 'proVerificationError'),
+        ),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+    });
   }
 
   testWidgets('default yearly CTA purchases the displayed yearly product', (

@@ -287,7 +287,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                 hasScrollBody: false,
                 child: Center(
                   child: TextButton(
-                    onPressed: _load,
+                    onPressed: () => _load(notify: true),
                     child: Text(L10n.t('activityRetry')),
                   ),
                 ),

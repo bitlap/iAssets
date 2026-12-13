@@ -120,9 +120,13 @@ class _RecordsDialogState extends State<RecordsDialog> {
             stock: widget.stock,
             dividendRecords: _dividends,
             operationRecords: widget.operationRecords,
-            onDeleteRecord: (symbol, index) {
-              setState(() => _dividends = List.of(_dividends)..removeAt(index));
-              widget.onDeleteDividendRecord?.call(symbol, index);
+            onDeleteRecord: (symbol, index) async {
+              await widget.onDeleteDividendRecord?.call(symbol, index);
+              if (mounted) {
+                setState(
+                  () => _dividends = List.of(_dividends)..removeAt(index),
+                );
+              }
             },
             onEditRecord: (symbol, index, updated) async {
               await widget.onEditDividendRecord?.call(symbol, index, updated);

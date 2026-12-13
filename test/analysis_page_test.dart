@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/dividend_announcement.dart';
@@ -44,6 +45,76 @@ void main() {
   tearDownAll(() async {
     await directory.delete(recursive: true);
   });
+  for (final outcome in ['false', 'exception', 'invalid', 'success']) {
+    testWidgets('打开公告来源反馈失败且不误报成功：$outcome', (tester) async {
+      tester.view.physicalSize = const Size(400, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      L10n.applyLanguage('zh');
+      AppColors.applyBrightness(Brightness.light);
+      const channel = MethodChannel('plugins.flutter.io/url_launcher');
+      var launches = 0;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            launches++;
+            if (outcome == 'exception') {
+              throw PlatformException(code: 'launch_failed');
+            }
+            return outcome == 'success';
+          });
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, null),
+      );
+      final now = DateTime.now();
+      final service = FixtureDividendService(
+        DividendAnnouncement(
+          symbol: 'AAPL',
+          source: 'test',
+          sourceUrl: outcome == 'invalid' ? 'invalid' : 'https://example.com',
+          fetchedAt: now,
+          paymentDate: now,
+          amount: 1,
+          currency: 'USD',
+        ),
+      );
+      addTearDown(service.dispose);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: Scaffold(
+            body: AnalysisPage(
+              stocks: [stock(symbol: 'AAPL')],
+              operations: const {},
+              dividends: const {},
+              currency: 'USD',
+              active: true,
+              service: service,
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(L10n.t('analysisDetails')));
+      await tester.tap(find.text(L10n.t('analysisDetails')));
+      await tester.pumpAndSettle();
+      final source = find.text(L10n.t('analysisViewSource'));
+      await tester.ensureVisible(source);
+      await tester.tap(source);
+      await tester.pumpAndSettle();
+      expect(launches, outcome == 'invalid' ? 0 : 1);
+      expect(
+        find.text(L10n.t('proLinkError')),
+        outcome == 'success' ? findsNothing : findsOneWidget,
+      );
+      expect(find.text(L10n.t('operationCompleted')), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 2));
+    });
+  }
   for (final brightness in Brightness.values) {
     testWidgets('holdings profit uses sign before symbol in $brightness', (
       tester,
