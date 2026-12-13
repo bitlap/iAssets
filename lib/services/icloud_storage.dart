@@ -386,10 +386,13 @@ class IcloudStorage {
     final result =
         <({String scope, String id, List<Map<String, dynamic>> versions})>[];
     for (final (scope, rows) in [
-      ('stocks', await (await _stocks()).conflicts()),
-      ('assets', await (await _assetStorage()).conflicts()),
-      ('settings', await (await _settingsStorage()).conflicts()),
-      ('profits', await (await _profits()).conflicts()),
+      ('stocks', await (await _stocks()).conflicts(unresolvedOnly: true)),
+      ('assets', await (await _assetStorage()).conflicts(unresolvedOnly: true)),
+      (
+        'settings',
+        await (await _settingsStorage()).conflicts(unresolvedOnly: true),
+      ),
+      ('profits', await (await _profits()).conflicts(unresolvedOnly: true)),
     ]) {
       for (final entry in rows.entries) {
         result.add((scope: scope, id: entry.key, versions: entry.value));

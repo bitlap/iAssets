@@ -214,8 +214,9 @@ class ReliableAssetStore {
   Future<Map<String, dynamic>> recoveryArchive() => _store.recoveryArchive();
   Future<void> importRecoveryArchive(Map<String, dynamic> archive) =>
       _store.importRecoveryArchive(archive);
-  Future<Map<String, List<Map<String, dynamic>>>> conflicts() =>
-      _store.conflicts();
+  Future<Map<String, List<Map<String, dynamic>>>> conflicts({
+    bool unresolvedOnly = false,
+  }) => _store.conflicts(unresolvedOnly: unresolvedOnly);
   Future<AssetSnapshot> resolve(String id, String fingerprint) async {
     final state = await _store.resolve(id, fingerprint);
     return AssetSnapshot.fromEntities(

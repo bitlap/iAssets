@@ -103,6 +103,15 @@ class BackupService {
         return false;
       }
 
+      // 图片字段与股票正文先校验，坏图片备份不能覆盖现有回滚备份。
+      final importedStocks = data['stocks'] == null
+          ? null
+          : stocksFromJson(
+              (data['stocks'] as List)
+                  .map((r) => (r as Map).cast<String, dynamic>())
+                  .toList(),
+            );
+
       // 校正快照必须先完整解析，不能先覆盖股票再发现记录损坏。
       final importedOperations = data['operationRecords'] == null
           ? null
@@ -148,13 +157,7 @@ class BackupService {
         final current = data['stocks'] == null
             ? await IcloudStorage.loadStocks()
             : null;
-        final stocks = data['stocks'] == null
-            ? current!.$1
-            : stocksFromJson(
-                (data['stocks'] as List)
-                    .map((r) => (r as Map).cast<String, dynamic>())
-                    .toList(),
-              );
+        final stocks = importedStocks ?? current!.$1;
         await IcloudStorage.saveStocks(
           stocks,
           importedOperations,

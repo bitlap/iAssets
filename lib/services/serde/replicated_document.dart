@@ -171,6 +171,27 @@ class ReplicatedDocument {
     return sorted.last;
   }
 
+  /// 待解决列表只显示当前并发版本，以及回退后被压过的本机待提交值。
+  /// 旧的已解决归档仍保留，但不会混进下一次冲突的选择列表。
+  List<RecordVersion> resolutionVersions(String id) {
+    final active = records[id] ?? const <RecordVersion>[];
+    final current = winner(id);
+    final local = (pending[id] ?? const <RecordVersion>[]).where(
+      (value) =>
+          current != null &&
+          current.dominates(value) &&
+          (current.deleted != value.deleted ||
+              storageFingerprint(current.value) !=
+                  storageFingerprint(value.value)),
+    );
+    if (active.length <= 1 && local.isEmpty) return [];
+    return {
+      for (final value in [...active, ...local]) value.fingerprint: value,
+    }.values.toList();
+  }
+
+  bool needsResolution(String id) => resolutionVersions(id).isNotEmpty;
+
   Map<String, Object?> get visible => {
     for (final id in records.keys)
       if (!winner(id)!.deleted) id: winner(id)!.value,

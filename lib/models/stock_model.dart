@@ -20,6 +20,8 @@ class StockModel {
   final double profitLossPercent;
   final double profitLossAmount; // 股票自身币种盈亏
   final bool isPositive;
+  final bool customLogoSpecified; // 区分旧数据未迁移与明确未设置图片
+  final String? customLogo; // 自定义图片：有尺寸上限的 PNG Base64，随股票资料同步/备份
   final String? logoUrl; // 图标地址
   final String marketType; // 接口原始市场名称，展示时本地化，筛选时精确匹配
   final double changePercent; // 日涨跌幅（%）
@@ -40,6 +42,8 @@ class StockModel {
     required this.profitLossAmount,
     required this.isPositive,
     this.logoUrl,
+    this.customLogo,
+    this.customLogoSpecified = false,
     String marketType = MarketUtil.searchMarketUS,
     this.changePercent = 0.0,
     this._currency,
@@ -62,6 +66,8 @@ class StockModel {
     double? profitLossAmount,
     bool? isPositive,
     String? logoUrl,
+    String? customLogo,
+    bool? customLogoSpecified,
     String? marketType,
     double? changePercent,
     String? currency,
@@ -79,6 +85,10 @@ class StockModel {
       profitLossAmount: profitLossAmount ?? this.profitLossAmount,
       isPositive: isPositive ?? this.isPositive,
       logoUrl: logoUrl ?? this.logoUrl,
+      customLogo: customLogo ?? this.customLogo,
+      customLogoSpecified:
+          customLogoSpecified ??
+          (customLogo != null || this.customLogoSpecified),
       marketType: marketType ?? this.marketType,
       changePercent: changePercent ?? this.changePercent,
       currency: currency ?? this.currency,

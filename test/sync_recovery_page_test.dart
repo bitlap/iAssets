@@ -55,6 +55,8 @@ void main() {
           });
           final file = AtomicDocument(directory.path, 'profit_sync_state.json');
           final base = ReplicatedDocument.fromJson((await file.read())!);
+          // 两台设备从已交付的共同基线分叉，不能把基线再当作未提交修改。
+          base.pending.clear();
           final id = base.visible.keys.single;
           Map<String, Object?> variant(double amount) => {
             id: {
@@ -103,8 +105,31 @@ void main() {
         await tester.runAsync(() async {
           final data = await IcloudStorage.exportProfitHistory();
           expect((data['daily'] as List).single['totalProfit'], anyOf(20, 30));
+          expect(await IcloudStorage.syncConflicts(), isEmpty);
+          expect(
+            (await IcloudStorage.exportRecoveryArchive())['profits'],
+            isNotEmpty,
+          );
         });
+        expect(
+          find.byKey(const ValueKey('sync-conflict-group-profit')),
+          findsNothing,
+        );
+        expect(find.text(L10n.t('syncVersions')), findsNothing);
         expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+        await settleStorage(tester);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: const SyncRecoveryPage(),
+          ),
+        );
+        await settleStorage(tester);
+        expect(
+          find.byKey(const ValueKey('sync-conflict-group-profit')),
+          findsNothing,
+        );
         await tester.pumpWidget(const SizedBox());
         await settleStorage(tester);
       },
@@ -193,6 +218,8 @@ void main() {
         );
         final file = AtomicDocument(directory.path, 'stock_state.json');
         final base = ReplicatedDocument.fromJson((await file.read())!);
+        // 两台设备从已交付的共同基线分叉，不能把基线再当作未提交修改。
+        base.pending.clear();
         final id = base.visible.keys.singleWhere(
           (k) => k.startsWith('dividend/'),
         );
@@ -276,7 +303,16 @@ void main() {
       await settleStorage(tester);
       await tester.runAsync(() async {
         expect((await IcloudStorage.loadStocks()).$3['TEST']!.single.amount, 2);
+        expect(await IcloudStorage.syncConflicts(), isEmpty);
+        expect(
+          (await IcloudStorage.exportRecoveryArchive())['stocks'],
+          isNotEmpty,
+        );
       });
+      expect(
+        find.byKey(const ValueKey('sync-conflict-group-dividend')),
+        findsNothing,
+      );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await settleStorage(tester);
@@ -302,6 +338,8 @@ void main() {
         );
         final file = AtomicDocument(directory.path, 'stock_state.json');
         final base = ReplicatedDocument.fromJson((await file.read())!);
+        // 两台设备从已交付的共同基线分叉，不能把基线再当作未提交修改。
+        base.pending.clear();
         base.conflicts.clear();
         final id = 'stock/TEST';
         Map<String, Object?> changed(double shares) {

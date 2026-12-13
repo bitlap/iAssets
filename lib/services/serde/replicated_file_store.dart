@@ -428,14 +428,21 @@ class ReplicatedFileStore {
         await _commit(old.merge(incoming));
       });
 
-  Future<Map<String, List<Map<String, dynamic>>>> conflicts() =>
-      _file.locked(() async {
-        final document = await _local();
-        return {
-          for (final e in document.conflicts.entries)
-            e.key: e.value.values.map((v) => v.toJson()).toList(),
-        };
-      });
+  Future<Map<String, List<Map<String, dynamic>>>> conflicts({
+    bool unresolvedOnly = false,
+  }) => _file.locked(() async {
+    final document = await _local();
+    return {
+      for (final e in document.conflicts.entries)
+        if (!unresolvedOnly || document.needsResolution(e.key))
+          e.key:
+              (unresolvedOnly
+                      ? document.resolutionVersions(e.key)
+                      : e.value.values)
+                  .map((v) => v.toJson())
+                  .toList(),
+    };
+  });
 
   Future<ReplicatedState> resolve(String id, String fingerprint) =>
       _file.locked(() async {

@@ -1,3 +1,4 @@
+import 'stock/stock_logo.dart';
 import '../config/app_config.dart';
 import '../models/asset_category.dart';
 import '../services/serde/stock_snapshot.dart';
@@ -326,6 +327,41 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     final rows = <Widget>[
       if (stockDetails)
         Text(L10n.t('syncStockRecoveryNotice'), style: TextStyles.bodySmall),
+      if (stockDetails && value['isCustom'] == true)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppLayout.listItemGap),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 2,
+                child: Text(
+                  L10n.t('customStockImage'),
+                  style: TextStyles.bodySmall,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                flex: 3,
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: SizedBox(
+                      width: 48,
+                      height: 48,
+                      child: StockLogo(
+                        stock: stocksFromJson([
+                          value.cast<String, dynamic>(),
+                        ]).single.copyWith(customLogoSpecified: true),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
     ];
     for (final e in fields.entries) {
       final item = value[e.key];

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import '../../utils/custom_stock_image.dart';
 import 'dart:convert';
 import 'dart:io';
 import '../../models/stock_model.dart';
@@ -79,7 +81,49 @@ class ReliableStockStore {
   }
 
   Future<StockSnapshot> read() async {
-    final state = await _store.read();
+    var state = await _store.read();
+    final snapshot = StockSnapshot.fromEntities(state.visible);
+    final images = <String, String>{};
+    for (final stock in snapshot.stocks) {
+      if (!stock.isCustom ||
+          stock.customLogo != null ||
+          stock.customLogoSpecified) {
+        continue;
+      }
+      final file = File(
+        '$directory/logos/${Uri.encodeComponent(stock.symbol.toUpperCase())}.png',
+      );
+      if (!await file.exists()) continue;
+      try {
+        if (await file.length() > CustomStockImage.maxSourceBytes) {
+          throw const FormatException('Invalid custom stock image size');
+        }
+        images['stock/${Uri.encodeComponent(stock.symbol)}'] =
+            await CustomStockImage.encode(await file.readAsBytes());
+      } catch (error) {
+        // 单张旧图片不可用不应阻断金额读取；原文件保留，不用占位图覆盖。
+        debugPrint(
+          '[Stock image] Local migration unavailable: ${error.runtimeType}',
+        );
+      }
+    }
+    if (images.isNotEmpty) {
+      state = await _store.update(
+        (entities) => {
+          ...entities,
+          for (final e in images.entries)
+            e.key: {
+              ...(entities[e.key] as Map).cast<String, Object?>(),
+              'data': {
+                ...((entities[e.key] as Map)['data'] as Map)
+                    .cast<String, Object?>(),
+                'customLogo': e.value,
+              },
+            },
+        },
+        baseRevision: state.revision,
+      );
+    }
     return StockSnapshot.fromEntities(
       state.visible,
     ).withRevision(state.revision).recalculated;
@@ -94,7 +138,26 @@ class ReliableStockStore {
     final state = await _store.update((entities) {
       final old = StockSnapshot.fromEntities(entities);
       return StockSnapshot(
-        stocks ?? old.stocks,
+        stocks?.map((stock) {
+              // 旧格式备份没有图片字段时，不清除本机已保存的同一自定义股票图片。
+              if (!stock.isCustom ||
+                  stock.customLogo != null ||
+                  stock.customLogoSpecified) {
+                return stock;
+              }
+              final existing = old.stocks
+                  .where((s) => s.isCustom && s.symbol == stock.symbol)
+                  .firstOrNull;
+              return existing == null
+                  ? stock
+                  : stock.copyWith(
+                      customLogo: existing.customLogo,
+                      customLogoSpecified:
+                          existing.customLogoSpecified ||
+                          existing.customLogo != null,
+                    );
+            }).toList() ??
+            old.stocks,
         operations ?? old.operations,
         dividends ?? old.dividends,
         ordering: entities,
@@ -110,8 +173,9 @@ class ReliableStockStore {
   Future<Map<String, dynamic>> recoveryArchive() => _store.recoveryArchive();
   Future<void> importRecoveryArchive(Map<String, dynamic> archive) =>
       _store.importRecoveryArchive(archive);
-  Future<Map<String, List<Map<String, dynamic>>>> conflicts() =>
-      _store.conflicts();
+  Future<Map<String, List<Map<String, dynamic>>>> conflicts({
+    bool unresolvedOnly = false,
+  }) => _store.conflicts(unresolvedOnly: unresolvedOnly);
   Future<StockSnapshot> resolve(String id, String fingerprint) async {
     final state = await _store.resolve(id, fingerprint);
     return StockSnapshot.fromEntities(

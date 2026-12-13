@@ -1,3 +1,4 @@
+import 'package:assets/utils/custom_stock_image.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/stock_data_manager.dart';
 import 'package:assets/utils/stock_calculator.dart';
@@ -67,6 +68,50 @@ void main() {
     expect(exported['version'], 2);
     expect(DateTime.tryParse(exported['exportedAt'] as String), isNotNull);
   }
+
+  test(
+    'backup includes migrated custom stock images, restores without cache and rejects malformed images',
+    () async {
+      final png = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGP8z8Dwn4GBgYGJAQoAHxcCAk+Uzr4AAAAASUVORK5CYII=',
+      );
+      final encoded = await CustomStockImage.encode(png);
+      await IcloudStorage.saveStocks(
+        [stock(symbol: 'CUSTOM', custom: true)],
+        {},
+        {},
+      );
+      await Directory('${dir.path}/logos').create();
+      await File('${dir.path}/logos/CUSTOM.png').writeAsBytes(png);
+      final exported = await BackupService.exportAll();
+      expect((exported['stocks'] as List).single['customLogo'], encoded);
+      await Directory('${dir.path}/logos').delete(recursive: true);
+      await IcloudStorage.saveStocks([], {}, {});
+      expect(
+        await BackupService.importAll(exported, throwOnError: true),
+        isTrue,
+      );
+      expect((await IcloudStorage.loadStocks()).$1.single.customLogo, encoded);
+      expect(await Directory('${dir.path}/logos').exists(), isFalse);
+      // 文件携带实际图片内容，不引用原设备路径；普通股 logo 缓存不进入备份。
+      expect(jsonEncode(exported), isNot(contains(dir.path)));
+      final backup = File('${dir.path}/backup.bak');
+      final before = await backup.readAsString();
+      final corrupt = <String, dynamic>{
+        ...exported,
+        'stocks': [
+          {
+            ...((exported['stocks'] as List).single as Map)
+                .cast<String, dynamic>(),
+            'customLogo': 'bad!',
+          },
+        ],
+      };
+      expect(await BackupService.importAll(corrupt), isFalse);
+      expect(await backup.readAsString(), before);
+      expect((await IcloudStorage.loadStocks()).$1.single.customLogo, encoded);
+    },
+  );
 
   test(
     'profit history backup restores all types; old backups leave history intact',

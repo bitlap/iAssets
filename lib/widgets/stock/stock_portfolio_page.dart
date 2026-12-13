@@ -1,3 +1,4 @@
+import '../../utils/custom_stock_image.dart';
 import '../../services/serde/stock_snapshot.dart';
 import '../../l10n/l10n.dart';
 import 'position_adjustment_sheet.dart';
@@ -16,7 +17,6 @@ import '../common/app_colors.dart';
 import '../../utils/center_toast.dart';
 import '../../utils/market_util.dart';
 import '../../utils/currency_util.dart';
-import '../../utils/logo_cacher.dart';
 import '../../services/stock_quote_service.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../services/settings_service.dart';
@@ -889,14 +889,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       );
       return;
     }
-    if (draft.imageBytes != null) {
-      try {
-        await LogoCacher.cacheLocalImageBytes(id, draft.imageBytes!);
-      } catch (_) {
-        // 图片仍在表单草稿中，保存失败时保留以供重试，不悄悄丢弃图片。
-        rethrow;
-      }
-    }
+    // 图片与股票在同一文档提交，失败时草稿仍可重试。
+    final customLogo = draft.imageBytes == null
+        ? null
+        : await CustomStockImage.encode(draft.imageBytes!);
     if (!mounted || !ProService.instance.isPro || !_canAddStock()) return;
 
     final stock = StockModel(
@@ -912,6 +908,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       currency: draft.currency,
       secid: 'CUSTOM.$id',
       isCustom: true,
+      customLogo: customLogo,
+      customLogoSpecified: true,
     );
     final record = OperationRecord(
       date: DateTime.now(),

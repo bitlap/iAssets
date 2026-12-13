@@ -1,3 +1,4 @@
+import '../../utils/custom_stock_image.dart';
 import 'replicated_document.dart' show storageFingerprint;
 import 'package:assets/config/app_config.dart';
 
@@ -18,6 +19,8 @@ List<Map<String, dynamic>> stocksToJson(List<StockModel> stocks) {
           'profitLossAmount': s.profitLossAmount,
           'isPositive': s.isPositive,
           'logoUrl': s.logoUrl,
+          if (s.isCustom && (s.customLogo != null || s.customLogoSpecified))
+            'customLogo': s.customLogo,
           'marketType': s.marketType,
           'changePercent': s.changePercent,
           'currency': s.currency,
@@ -44,6 +47,8 @@ List<StockModel> stocksFromJson(List<Map<String, dynamic>> json) {
           profitLossAmount: (j['profitLossAmount'] as num).toDouble(),
           isPositive: j['isPositive'] as bool,
           logoUrl: j['logoUrl'] as String?,
+          customLogo: _customLogoFromJson(j),
+          customLogoSpecified: j.containsKey('customLogo'),
           marketType: j['marketType'] as String,
           changePercent: (j['changePercent'] as num).toDouble(),
           currency: j['currency'] as String?,
@@ -52,6 +57,16 @@ List<StockModel> stocksFromJson(List<Map<String, dynamic>> json) {
         ),
       )
       .toList();
+}
+
+String? _customLogoFromJson(Map<String, dynamic> json) {
+  final value = json['customLogo'];
+  if (value == null) return null;
+  if (json['isCustom'] != true || value is! String) {
+    throw const FormatException('Invalid custom stock image');
+  }
+  CustomStockImage.decode(value);
+  return value;
 }
 
 List<Map<String, dynamic>> recordsToJson(
