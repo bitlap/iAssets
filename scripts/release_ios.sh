@@ -23,6 +23,8 @@ Optional environment variables:
   RELEASE_OUTPUT_DIR Output directory; defaults to output/ios-releases/<timestamp>
   IOS_APP_PROFILE_NAME    App Store profile name for org.bitlap.assets
   IOS_WIDGET_PROFILE_NAME App Store profile name for the widget extension
+  IOS_MANUAL_SIGNING      true for CI distribution archive; default false
+  IOS_MANAGE_BUILD_NUMBER Allow Xcode to renumber on upload; default true
 
 Xcode manages the uploaded build number to avoid conflicts. --dry-run validates
 configuration and prints the commands without building or uploading.
@@ -45,7 +47,7 @@ done
 project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 load_config() {
   local name index
-  local names=(ASC_KEY_PATH ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID BUILD_NAME BUILD_NUMBER RELEASE_OUTPUT_DIR PRO_LEGACY_CUTOFF PRO_PRIVACY_URL IOS_APP_PROFILE_NAME IOS_WIDGET_PROFILE_NAME)
+  local names=(ASC_KEY_PATH ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID BUILD_NAME BUILD_NUMBER RELEASE_OUTPUT_DIR PRO_LEGACY_CUTOFF PRO_PRIVACY_URL IOS_APP_PROFILE_NAME IOS_WIDGET_PROFILE_NAME IOS_MANUAL_SIGNING IOS_MANAGE_BUILD_NUMBER)
   local saved_names=() saved_values=()
   for name in "${names[@]}"; do
     if [[ ${!name+x} ]]; then
@@ -129,7 +131,7 @@ root, team, internal_only = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3] 
 for destination in ('export', 'upload'):
     options = {'method': 'app-store-connect', 'destination': destination,
                'signingStyle': 'automatic', 'teamID': team,
-               'uploadSymbols': True, 'manageAppVersionAndBuildNumber': True}
+               'uploadSymbols': True, 'manageAppVersionAndBuildNumber': os.environ.get('IOS_MANAGE_BUILD_NUMBER', 'true') == 'true'}
     if os.environ.get('IOS_APP_PROFILE_NAME'):
         options.update(signingStyle='manual', signingCertificate='Apple Distribution',
                        provisioningProfiles={
@@ -140,6 +142,15 @@ for destination in ('export', 'upload'):
         options['testFlightInternalTestingOnly'] = True
     (root / f'{destination}.plist').write_bytes(plistlib.dumps(options))
 PY
+
+archive_signing_args=("DEVELOPMENT_TEAM=$signing_team")
+if [[ "${IOS_MANUAL_SIGNING:-false}" == true ]]; then
+  [[ -n "${IOS_APP_PROFILE_NAME:-}" && -n "${IOS_WIDGET_PROFILE_NAME:-}" ]] || fail 'Manual signing requires both profiles.'
+  archive_signing_args+=(CODE_SIGN_STYLE=Manual 'CODE_SIGN_IDENTITY=Apple Distribution'
+    "IASSETS_APP_PROFILE=$IOS_APP_PROFILE_NAME" "IASSETS_WIDGET_PROFILE=$IOS_WIDGET_PROFILE_NAME")
+fi
+[[ "${IOS_MANAGE_BUILD_NUMBER:-true}" == true || "${IOS_MANAGE_BUILD_NUMBER:-true}" == false ]] || fail 'IOS_MANAGE_BUILD_NUMBER must be true or false.'
+[[ "${IOS_MANUAL_SIGNING:-false}" == true || "${IOS_MANUAL_SIGNING:-false}" == false ]] || fail 'IOS_MANUAL_SIGNING must be true or false.'
 
 auth_args=(
   -allowProvisioningUpdates
@@ -174,10 +185,13 @@ run_step configure flutter build ios --release --config-only \
 run_step archive xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner \
   -configuration Release -destination 'generic/platform=iOS' \
   -archivePath "$archive_path" "${auth_args[@]}" \
-  "DEVELOPMENT_TEAM=$signing_team" archive
+  "${archive_signing_args[@]}" archive
 run_step export xcodebuild -exportArchive -archivePath "$archive_path" \
   -exportOptionsPlist "$output_dir/export.plist" -exportPath "$output_dir/ipa" \
   "${auth_args[@]}"
+if [[ "${IOS_MANUAL_SIGNING:-false}" == true ]]; then
+  run_step verify python3 scripts/ios_testflight_ci.py verify "$output_dir" "$build_name" "$build_number" "$signing_team"
+fi
 run_step upload xcodebuild -exportArchive -archivePath "$archive_path" \
   -exportOptionsPlist "$output_dir/upload.plist" -exportPath "$output_dir/upload" \
   "${auth_args[@]}"

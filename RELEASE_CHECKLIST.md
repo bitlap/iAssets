@@ -80,7 +80,7 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 
 ## 4. TestFlight
 
-- [ ] 上传前确定源码 SHA、版本、构建号、配置、目标组及分发类型；内部测试专用构建不能转为外测或正式上架。
+- [ ] 上传前确定源码 SHA、版本、构建号、配置、目标组及分发类型；内部测试专用构建不能转为外测或正式上架。使用 [TestFlight CI](scripts/README.md#testflight-构建上传-ci) 时核对 tag/源码一致、Environment 凭据、实际 App/Widget 版本和归档证据；下载 7 天保留期内的构建产物，不把作业成功当作可测试。
 - [ ] 上传后等待 Apple 处理，回读构建 ID、实际版本/构建号、处理及合规状态，并确认目标组可以获取更新。
 - [ ] 按项目语言与平台支持范围，以对应版本 changelog、`changelog/testflight/<版本>/` 中的测试重点和已知限制及实际构建号生成 What to Test，保存并逐语言回读；核对 Beta 产品描述及反馈/营销/隐私信息，避免空白、旧文案或影响旧构建的共享描述。
 - [ ] 外测另行确认 Beta 审核及外部组可用；从 TestFlight 安装的验证结果独立记录，未安装不标记通过。
