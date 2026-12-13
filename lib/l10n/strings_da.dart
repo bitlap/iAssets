@@ -858,4 +858,16 @@ const Map<String, String> stringsDa = {
   'daysRemainingFew': '{days} dage tilbage',
   'dividendRecordCountTwo': 'udbytteposter',
   'dividendRecordCountFew': 'udbytteposter',
+  "operationNetwork": "Netværksforbindelsen mislykkedes. Prøv igen.",
+  "operationTimeout": "Anmodningen fik timeout. Prøv igen.",
+  "operationInvalidData": "Filen eller inputdata er ugyldige.",
+  "operationPermission": "Adgangs- eller skrivetilladelse mangler.",
+  "operationStorageFull": "Enhedens lager er fuldt.",
+  "operationFileMissing": "Filen mangler eller er utilgængelig.",
+  "operationStorageError":
+      "Lokale data kunne ikke læses eller skrives. Prøv igen.",
+  "operationUnknownError": "Årsagen kunne ikke fastslås. Prøv igen.",
+  "operationCompleted": "Fuldført",
+  "operationCloudPending":
+      "Gemt på enheden; iCloud-synkronisering er ikke fuldført.",
 };

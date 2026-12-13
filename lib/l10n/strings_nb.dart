@@ -861,4 +861,16 @@ const Map<String, String> stringsNb = {
   'daysRemainingFew': '{days} dager igjen',
   'dividendRecordCountTwo': 'utbytteoppføringer',
   'dividendRecordCountFew': 'utbytteoppføringer',
+  "operationNetwork": "Nettverkstilkoblingen mislyktes. Prøv igjen.",
+  "operationTimeout": "Forespørselen fikk tidsavbrudd. Prøv igjen.",
+  "operationInvalidData": "Filen eller inndataene er ugyldige.",
+  "operationPermission": "Tilgangs- eller skrivetillatelse mangler.",
+  "operationStorageFull": "Enhetens lagring er full.",
+  "operationFileMissing": "Filen mangler eller er utilgjengelig.",
+  "operationStorageError":
+      "Lokale data kunne ikke leses eller skrives. Prøv igjen.",
+  "operationUnknownError": "Årsaken kunne ikke fastslås. Prøv igjen.",
+  "operationCompleted": "Fullført",
+  "operationCloudPending":
+      "Lagret på enheten; iCloud-synkronisering er ikke fullført.",
 };

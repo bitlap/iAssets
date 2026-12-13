@@ -857,4 +857,15 @@ const Map<String, String> stringsHi = {
   'daysRemainingFew': '{days} दिन बचे हैं',
   'dividendRecordCountTwo': 'लाभांश रिकॉर्ड',
   'dividendRecordCountFew': 'लाभांश रिकॉर्ड',
+  "operationNetwork": "नेटवर्क कनेक्शन विफल हुआ। फिर कोशिश करें।",
+  "operationTimeout": "अनुरोध का समय समाप्त हुआ। फिर कोशिश करें।",
+  "operationInvalidData": "फ़ाइल या इनपुट डेटा अमान्य है।",
+  "operationPermission": "पहुँच या लिखने की अनुमति नहीं है।",
+  "operationStorageFull": "डिवाइस का स्टोरेज भर गया है।",
+  "operationFileMissing": "फ़ाइल मौजूद नहीं है या उपलब्ध नहीं है।",
+  "operationStorageError":
+      "स्थानीय डेटा पढ़ा या लिखा नहीं जा सका। फिर कोशिश करें।",
+  "operationUnknownError": "कारण पता नहीं चल सका। फिर कोशिश करें।",
+  "operationCompleted": "पूरा हुआ",
+  "operationCloudPending": "डिवाइस पर सहेजा गया; iCloud सिंक अधूरा है।",
 };

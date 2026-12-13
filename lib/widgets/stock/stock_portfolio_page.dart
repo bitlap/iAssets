@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import 'position_adjustment_sheet.dart';
 import '../../utils/stock_calculator.dart';
 import '../../services/icloud_storage.dart';
@@ -37,7 +38,7 @@ import '../pro/pro_page.dart';
 /// 股票持仓主页 - 仅负责状态管理和页面组装
 class StockPortfolioPage extends StatefulWidget {
   final String selectedCurrency;
-  final ValueChanged<String>? onCurrencyChanged;
+  final FutureOr<void> Function(String)? onCurrencyChanged;
   final VoidCallback? onHeaderChanged;
 
   const StockPortfolioPage({
@@ -100,9 +101,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             widget.onHeaderChanged?.call();
             CenterToast.saved(context);
             if (ctx.mounted) Navigator.pop(ctx);
-          } catch (_) {
+          } catch (error) {
             if (ctx.mounted) {
-              CenterToast.error(ctx, AssetConfig.assetSaveFailed);
+              CenterToast.failure(
+                ctx,
+                error,
+                message: AssetConfig.assetSaveFailed,
+              );
             }
           }
         },
@@ -228,7 +233,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   void _markDirty() {
     _dataDirty = true;
     widget.onHeaderChanged?.call();
-    unawaited(_saveAll());
+    unawaited(
+      _saveAll().catchError((Object error) {
+        _dataDirty = true;
+        if (mounted) CenterToast.failure(context, error);
+      }),
+    );
   }
 
   /// 真正写入本地（同步到 iCloud 由内部按配置处理）
@@ -241,6 +251,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     _saving = true;
     final completer = Completer<void>();
     _saveInFlight = completer.future;
+    unawaited(_saveInFlight.catchError((Object _) {}));
     try {
       // 循环处理：保存期间的任何新编辑会重新置脏，确保不丢失
       while (_dataDirty) {
@@ -253,6 +264,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       }
       completer.complete();
     } catch (e) {
+      _dataDirty = true;
       completer.completeError(e);
       rethrow;
     } finally {
@@ -294,6 +306,26 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   /// 统一刷新：同步云端→推送本地脏数据→拉取汇率→加载股票→拉取行情
+  Future<void> _manualRefresh() async {
+    try {
+      await _refreshAll();
+      if (!mounted) return;
+      final incomplete = stocks.where((s) => !s.isCustom).any((s) {
+        final time = _quoteService.requestedAt(s.secid);
+        return time == null ||
+            DateTime.now().difference(time) >
+                Duration(minutes: AppConfig.quoteCacheTTLMin);
+      });
+      if (incomplete) {
+        CenterToast.warning(context, L10n.t('analysisUnavailable'));
+      } else {
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      }
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
+    }
+  }
+
   Future<void> _refreshAll() {
     if (!_isForeground || !mounted || _positionSaving) return Future.value();
     if (_refreshInFlight != null) return _refreshInFlight!;
@@ -410,7 +442,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       );
   double get totalAfterTaxDividends => _assetSummary.totalAfterTaxDividends;
   String get headerSubtitle => _buildSubtitle();
-  Future<void> refreshData() => _refreshAll();
+  Future<void> refreshData() => _manualRefresh();
   void showBackupDialog() => _showBackupDialog();
   void showSettingsPage() => _showSettingsPage();
   double get totalSellAmount => _assetSummary.totalSellAmount;
@@ -483,67 +515,93 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     return false;
   }
 
-  void _onEditStock(
-    StockModel updatedStock,
-    OperationRecord? record,
-    bool isClosed,
-  ) {
-    if (!_canUseStock(updatedStock)) return;
-    setState(() {
-      if (isClosed) {
-        // 平仓后移除该股票及其关联记录，不再将历史卖出额计入资产。
-        _removeStockData(updatedStock.symbol);
-      } else {
-        // 加仓或减仓：更新股票
-        final index = stocks.indexWhere((s) => s.symbol == updatedStock.symbol);
-        if (index != -1) stocks[index] = updatedStock;
-      }
-      // 添加操作记录
-      if (record != null && !isClosed) {
-        _operationRecords.putIfAbsent(updatedStock.symbol, () => []);
-        _operationRecords[updatedStock.symbol]!.insert(0, record);
-        final i = stocks.indexWhere((s) => s.symbol == updatedStock.symbol);
-        if (i != -1) {
-          stocks[i] = StockDataManager.recalculateStock(
-            stocks[i],
-            _operationRecords[updatedStock.symbol],
-          );
+  /// 先保存候选状态，再发布到界面；失败由调用表单显示，不能提前报成功。
+  Future<void> _commitStockState(
+    List<StockModel> nextStocks,
+    Map<String, List<OperationRecord>> nextOperations,
+    Map<String, List<DividendRecord>> nextDividends,
+  ) async {
+    if (_positionSaving) throw StateError('Position save in progress');
+    _positionSaving = true;
+    try {
+      await _refreshInFlight;
+      await _saveAll();
+      await IcloudStorage.saveStocks(nextStocks, nextOperations, nextDividends);
+      if (!mounted) return;
+      setState(() {
+        stocks = nextStocks;
+        if (!nextStocks.any((stock) => stock.symbol == _expandedStockSymbol)) {
+          _expandedStockSymbol = null;
         }
-      }
-    });
-    _markDirty();
-    Navigator.pop(context);
-    if (record != null) {
-      String action;
-      if (isClosed) {
-        action = StockConfig.opClosePosition;
-      } else if (_operationRecords[updatedStock.symbol]?.length == 1) {
-        action = StockConfig.opOpenPosition;
-      } else {
-        action = record.type == StockConfig.opBuyType
-            ? StockConfig.opAddPosition
-            : StockConfig.opReducePosition;
-      }
-      CenterToast.success(
-        context,
-        '$action${StockConfig.resultAddSuccess.replaceAll(StockConfig.opAddPosition, '')}',
-      );
+        _operationRecords
+          ..clear()
+          ..addAll(nextOperations);
+        _dividendRecords
+          ..clear()
+          ..addAll(nextDividends);
+      });
+      widget.onHeaderChanged?.call();
+    } finally {
+      _positionSaving = false;
     }
   }
 
-  void _onDeleteStock(StockModel stock) {
-    setState(() {
-      _removeStockData(stock.symbol);
-    });
-    _markDirty();
-    CenterToast.success(context, StockConfig.resultDeleteSuccess);
+  Future<void> _onEditStock(
+    StockModel updatedStock,
+    OperationRecord? record,
+    bool isClosed,
+  ) async {
+    if (!_canUseStock(updatedStock)) return;
+    final nextStocks = List<StockModel>.of(stocks);
+    final nextOperations = Map<String, List<OperationRecord>>.of(
+      _operationRecords,
+    );
+    final nextDividends = Map<String, List<DividendRecord>>.of(
+      _dividendRecords,
+    );
+    if (isClosed) {
+      nextStocks.removeWhere((s) => s.symbol == updatedStock.symbol);
+      nextOperations.remove(updatedStock.symbol);
+      nextDividends.remove(updatedStock.symbol);
+    } else {
+      final index = nextStocks.indexWhere(
+        (s) => s.symbol == updatedStock.symbol,
+      );
+      if (index < 0) throw StateError('Position unavailable');
+      final records = [?record, ...?nextOperations[updatedStock.symbol]];
+      nextOperations[updatedStock.symbol] = records;
+      nextStocks[index] = StockDataManager.recalculateStock(
+        updatedStock,
+        records,
+      );
+    }
+    await _commitStockState(nextStocks, nextOperations, nextDividends);
+    if (!mounted) return;
+    Navigator.pop(context);
+    CenterToast.saved(
+      context,
+      message: L10n.t(switch (record?.action) {
+        TradeAction.close => 'resultCloseSuccess',
+        TradeAction.reduce => 'resultReduceSuccess',
+        TradeAction.open => 'resultOpenSuccess',
+        _ => 'resultAddSuccess',
+      }),
+    );
   }
 
-  void _removeStockData(String symbol) {
-    stocks.removeWhere((stock) => stock.symbol == symbol);
-    _operationRecords.remove(symbol);
-    _dividendRecords.remove(symbol);
-    if (_expandedStockSymbol == symbol) _expandedStockSymbol = null;
+  Future<void> _onDeleteStock(StockModel stock) async {
+    try {
+      await _commitStockState(
+        stocks.where((s) => s.symbol != stock.symbol).toList(),
+        Map.of(_operationRecords)..remove(stock.symbol),
+        Map.of(_dividendRecords)..remove(stock.symbol),
+      );
+      if (mounted) {
+        CenterToast.saved(context, message: StockConfig.resultDeleteSuccess);
+      }
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
+    }
   }
 
   void _showRecordsDialog(StockModel stock) {
@@ -571,15 +629,21 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         kind: kind,
         operationRecords: records,
         dividendRecords: divRecords,
-        onDeleteDividendRecord: (symbol, index) {
-          if (!_canUseStock(stock)) return;
-          setState(() {
-            final list = _dividendRecords[symbol];
-            if (list != null && index < list.length) {
-              list.removeAt(index);
-            }
-          });
-          _markDirty();
+        onDeleteDividendRecord: (symbol, index) async {
+          if (!_canUseStock(stock)) throw StateError('Position unavailable');
+          final records = List<DividendRecord>.of(
+            _dividendRecords[symbol] ?? [],
+          );
+          if (index < 0 || index >= records.length) {
+            throw StateError('Dividend unavailable');
+          }
+          records.removeAt(index);
+          final next = {..._dividendRecords, symbol: records};
+          await IcloudStorage.saveDividendRecords(next);
+          if (mounted) {
+            setState(() => _dividendRecords[symbol] = records);
+            widget.onHeaderChanged?.call();
+          }
         },
         onEditDividendRecord: (symbol, index, updated) async {
           if (!_canUseStock(stock)) throw StateError('Position unavailable');
@@ -762,13 +826,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     if (!await ensurePro(context, reason: ProReason.customStock) || !mounted) {
       return;
     }
-    final draft = await showCustomStockSheet(
+    await showCustomStockSheet(
       context,
       initialCurrency: selectedCurrency,
       existingSymbols: stocks.map((stock) => stock.symbol).toSet(),
+      onSave: _addCustomStock,
     );
-    if (!mounted || draft == null) return;
-    await _addCustomStock(draft);
   }
 
   Future<void> _addCustomStock(CustomStockDraft draft) async {
@@ -792,9 +855,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       try {
         await LogoCacher.cacheLocalImageBytes(id, draft.imageBytes!);
       } catch (_) {
-        if (mounted) {
-          CenterToast.warning(context, StockConfig.customStockImageFailed);
-        }
+        // 图片仍在表单草稿中，保存失败时保留以供重试，不悄悄丢弃图片。
+        rethrow;
       }
     }
     if (!mounted || !ProService.instance.isPro || !_canAddStock()) return;
@@ -822,12 +884,17 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       shares: draft.shares,
     );
 
-    setState(() {
-      stocks.add(stock);
-      _operationRecords[id] = [record];
-    });
-    _markDirty();
-    CenterToast.success(context, StockConfig.resultAddStockSuccess);
+    await _commitStockState(
+      [...stocks, stock],
+      {
+        ..._operationRecords,
+        id: [record],
+      },
+      Map.of(_dividendRecords),
+    );
+    if (mounted) {
+      CenterToast.saved(context, message: StockConfig.resultAddStockSuccess);
+    }
   }
 
   void showSearchStockDialog() {
@@ -843,49 +910,81 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       builder: (_) => SearchStockDialog(
         existingSymbols: existingSymbols,
         canAddStock: _canAddStock,
-        onStockAdded: (newStock, buyRecord) {
-          setState(() {
-            stocks.add(newStock);
-            _operationRecords[newStock.symbol] = [buyRecord];
-            final i = stocks.length - 1;
-            stocks[i] = StockDataManager.recalculateStock(
-              stocks[i],
-              _operationRecords[newStock.symbol],
+        onStockAdded: (newStock, buyRecord) async {
+          final recalculated = StockDataManager.recalculateStock(newStock, [
+            buyRecord,
+          ]);
+          await _commitStockState(
+            [...stocks, recalculated],
+            {
+              ..._operationRecords,
+              newStock.symbol: [buyRecord],
+            },
+            Map.of(_dividendRecords),
+          );
+          if (mounted) {
+            CenterToast.saved(
+              context,
+              message: StockConfig.resultAddStockSuccess,
             );
-          });
-          _markDirty();
-          CenterToast.success(context, StockConfig.resultAddStockSuccess);
+          }
         },
       ),
     );
   }
 
   // 设置页面本地货币变更回调
-  void _onCurrencyChanged(String newCurrency) {
-    _collapseExpandedStock();
-    if (selectedCurrency != newCurrency) {
+  Future<void> _onCurrencyChanged(
+    String newCurrency, {
+    bool notify = true,
+  }) async {
+    if (selectedCurrency == newCurrency) return;
+    try {
+      await SettingsService.setDefaultCurrency(newCurrency);
+      await widget.onCurrencyChanged?.call(newCurrency);
+      if (!mounted) return;
+      _collapseExpandedStock();
       setState(() => selectedCurrency = newCurrency);
-      SettingsService.setDefaultCurrency(newCurrency);
-      widget.onCurrencyChanged?.call(newCurrency);
       _markDirty();
+      if (notify) CenterToast.saved(context);
+    } catch (error) {
+      if (!notify) rethrow;
+      if (mounted) CenterToast.failure(context, error);
     }
   }
 
   /// 设置页面排序变更回调
-  void _onSortChanged(String column) {
-    setState(() {
-      _sortColumn = column;
-    });
-    SettingsService.setSortColumn(column);
-    SettingsService.setSortAscending(false);
-    _markDirty();
+  Future<void> _onSortChanged(String column, {bool notify = true}) async {
+    try {
+      await SettingsService.setSortColumn(column);
+      await SettingsService.setSortAscending(false);
+      if (!mounted) return;
+      setState(() {
+        _sortColumn = column;
+        _sortAscending = false;
+      });
+      _markDirty();
+      if (notify) CenterToast.saved(context);
+    } catch (error) {
+      if (!notify) rethrow;
+      if (mounted) CenterToast.failure(context, error);
+    }
   }
 
-  /// 设置页面排序方向变更回调
-  void _onSortDirectionChanged(bool ascending) {
-    setState(() => _sortAscending = ascending);
-    SettingsService.setSortAscending(ascending);
-    _markDirty();
+  Future<void> _onSortDirectionChanged(
+    bool ascending, {
+    bool notify = true,
+  }) async {
+    try {
+      await SettingsService.setSortAscending(ascending);
+      if (!mounted) return;
+      setState(() => _sortAscending = ascending);
+      _markDirty();
+      if (notify) CenterToast.saved(context);
+    } catch (error) {
+      if (!notify) rethrow;
+      if (mounted) CenterToast.failure(context, error);
+    }
   }
 
   /// 同步开关被切换
@@ -922,9 +1021,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       MaterialPageRoute(
         builder: (_) => SettingsPage(
           currentCurrency: selectedCurrency,
-          onCurrencyChanged: _onCurrencyChanged,
-          onSortChanged: _onSortChanged,
-          onSortDirectionChanged: _onSortDirectionChanged,
+          onCurrencyChanged: (currency) =>
+              _onCurrencyChanged(currency, notify: false),
+          onSortChanged: (column) => _onSortChanged(column, notify: false),
+          onSortDirectionChanged: (ascending) =>
+              _onSortDirectionChanged(ascending, notify: false),
           onSyncToggled: _onSyncToggled,
           onSettingsChanged: () => StockDataManager.saveSettings(),
         ),
@@ -961,7 +1062,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   /// 股票标签页内容
   Widget _buildStockTab() => RefreshIndicator(
-    onRefresh: _refreshAll,
+    onRefresh: _manualRefresh,
     color: AppColors.accent,
     backgroundColor: AppColors.surface,
     child: GestureDetector(

@@ -874,4 +874,16 @@ const Map<String, String> stringsFil = {
   'daysRemainingFew': '{days} araw ang natitira',
   'dividendRecordCountTwo': 'tala ng dibidendo',
   'dividendRecordCountFew': 'tala ng dibidendo',
+  "operationNetwork": "Nabigo ang koneksyon sa network. Subukan muli.",
+  "operationTimeout": "Nag-time out ang kahilingan. Subukan muli.",
+  "operationInvalidData": "Hindi wasto ang file o input.",
+  "operationPermission": "Walang pahintulot sa pag-access o pagsulat.",
+  "operationStorageFull": "Puno ang storage ng device.",
+  "operationFileMissing": "Wala o hindi ma-access ang file.",
+  "operationStorageError":
+      "Hindi mabasa o maisulat ang lokal na data. Subukan muli.",
+  "operationUnknownError": "Hindi matukoy ang dahilan. Subukan muli.",
+  "operationCompleted": "Nakumpleto",
+  "operationCloudPending":
+      "Na-save sa device; hindi pa kumpleto ang iCloud sync.",
 };

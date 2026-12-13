@@ -1,3 +1,4 @@
+import '../../utils/center_toast.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
@@ -39,6 +40,8 @@ class _AppSheetFormState extends State<AppSheetForm> {
     FocusScope.of(context).unfocus();
     try {
       await widget.onConfirm();
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
     } finally {
       if (mounted) setState(() => _saving = false);
     }

@@ -862,4 +862,16 @@ const Map<String, String> stringsPl = {
   'daysRemainingFew': 'Pozostały {days} dni',
   'dividendRecordCountTwo': 'zapisy dywidendy',
   'dividendRecordCountFew': 'zapisy dywidendy',
+  "operationNetwork": "Błąd połączenia sieciowego. Spróbuj ponownie.",
+  "operationTimeout": "Przekroczono czas żądania. Spróbuj ponownie.",
+  "operationInvalidData": "Plik lub dane wejściowe są nieprawidłowe.",
+  "operationPermission": "Brak uprawnień dostępu lub zapisu.",
+  "operationStorageFull": "Pamięć urządzenia jest pełna.",
+  "operationFileMissing": "Plik nie istnieje lub jest niedostępny.",
+  "operationStorageError":
+      "Nie można odczytać lub zapisać danych. Spróbuj ponownie.",
+  "operationUnknownError": "Nie ustalono przyczyny. Spróbuj ponownie.",
+  "operationCompleted": "Zakończono",
+  "operationCloudPending":
+      "Zapisano na urządzeniu; synchronizacja iCloud jest niepełna.",
 };

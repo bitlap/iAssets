@@ -858,4 +858,16 @@ const Map<String, String> stringsCs = {
   'daysRemainingFew': 'Zbývají {days} dny',
   'dividendRecordCountTwo': 'dividendové záznamy',
   'dividendRecordCountFew': 'dividendové záznamy',
+  "operationNetwork": "Připojení k síti selhalo. Zkuste to znovu.",
+  "operationTimeout": "Čas požadavku vypršel. Zkuste to znovu.",
+  "operationInvalidData": "Soubor nebo vstupní data jsou neplatná.",
+  "operationPermission": "Chybí oprávnění k přístupu nebo zápisu.",
+  "operationStorageFull": "Úložiště zařízení je plné.",
+  "operationFileMissing": "Soubor chybí nebo je nepřístupný.",
+  "operationStorageError":
+      "Místní data nelze číst nebo zapisovat. Zkuste to znovu.",
+  "operationUnknownError": "Příčinu nelze určit. Zkuste to znovu.",
+  "operationCompleted": "Dokončeno",
+  "operationCloudPending":
+      "Uloženo v zařízení; synchronizace iCloud není dokončena.",
 };

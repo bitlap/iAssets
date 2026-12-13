@@ -58,7 +58,8 @@ class RecordsDialog extends StatefulWidget {
   final StockRecordKind kind;
   final List<OperationRecord> operationRecords;
   final List<DividendRecord> dividendRecords;
-  final void Function(String symbol, int index)? onDeleteDividendRecord;
+  final FutureOr<void> Function(String symbol, int index)?
+  onDeleteDividendRecord;
   final FutureOr<void> Function(
     String symbol,
     int index,

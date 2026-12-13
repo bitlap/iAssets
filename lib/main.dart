@@ -1,3 +1,4 @@
+import 'utils/center_toast.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -312,15 +313,24 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     );
   }
 
-  void _changeCurrency(String currency) {
-    final stock = _stockKey.currentState;
-    if (stock != null) stock.setState(() => stock.selectedCurrency = currency);
-    setState(() {
-      _selectedCurrency = currency;
-      _syncStockTotalValue();
-    });
-    SettingsService.setDefaultCurrency(currency);
-    _scheduleWidgetSnapshot();
+  Future<void> _changeCurrency(String currency, {bool notify = true}) async {
+    try {
+      await SettingsService.setDefaultCurrency(currency);
+      if (!mounted) return;
+      final stock = _stockKey.currentState;
+      if (stock != null) {
+        stock.setState(() => stock.selectedCurrency = currency);
+      }
+      setState(() {
+        _selectedCurrency = currency;
+        _syncStockTotalValue();
+      });
+      _scheduleWidgetSnapshot();
+      if (notify) CenterToast.saved(context);
+    } catch (error) {
+      if (!notify) rethrow;
+      if (mounted) CenterToast.failure(context, error);
+    }
   }
 
   void _onAddTap() {
@@ -428,12 +438,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           await service.setHideAmounts(
                             !service.hideAmounts.value,
                           );
-                        } catch (_) {
+                          if (context.mounted) CenterToast.saved(context);
+                        } catch (error) {
                           if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(L10n.t('privacySaveFailed')),
-                              ),
+                            CenterToast.failure(
+                              context,
+                              error,
+                              message: L10n.t('privacySaveFailed'),
                             );
                           }
                         }
@@ -481,7 +492,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               key: _stockKey,
                               selectedCurrency: _selectedCurrency,
                               onHeaderChanged: _refreshHeader,
-                              onCurrencyChanged: _changeCurrency,
+                              onCurrencyChanged: (currency) =>
+                                  _changeCurrency(currency, notify: false),
                             ),
                             CryptoPage(
                               key: _cryptoKey,

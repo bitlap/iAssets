@@ -134,6 +134,20 @@ class AnalysisPageState extends State<AnalysisPage>
           }
         }
       }
+      if (force && mounted && generation == _request) {
+        final failed = _results.values.any(
+          (r) =>
+              r.status == DividendSourceStatus.failed ||
+              r.status == DividendSourceStatus.cached,
+        );
+        if (failed) {
+          CenterToast.warning(context, L10n.t('analysisUnavailable'));
+        } else {
+          CenterToast.success(context, L10n.t('operationCompleted'));
+        }
+      }
+    } catch (error) {
+      if (force && mounted) CenterToast.failure(context, error);
     } finally {
       if (mounted && generation == _request) {
         setState(() => _loading = false);
@@ -1498,7 +1512,8 @@ class _EstimateSheetState extends State<_EstimateSheet> {
           await widget.onSave(
             DividendEstimateOverride(shares: q!, taxRate: t! / 100),
           );
-        } catch (_) {
+        } catch (error) {
+          if (context.mounted) CenterToast.failure(context, error);
           if (mounted) setState(() => _saveError = L10n.t('assetSaveFailed'));
         }
       },

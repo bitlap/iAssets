@@ -874,4 +874,16 @@ const Map<String, String> stringsEs = {
   'daysRemainingFew': 'Quedan {days} días',
   'dividendRecordCountTwo': 'registros de dividendos',
   'dividendRecordCountFew': 'registros de dividendos',
+  "operationNetwork": "Falló la conexión de red. Reintenta.",
+  "operationTimeout": "La solicitud agotó el tiempo. Reintenta.",
+  "operationInvalidData": "El archivo o los datos no son válidos.",
+  "operationPermission": "Falta permiso de acceso o escritura.",
+  "operationStorageFull": "El almacenamiento del dispositivo está lleno.",
+  "operationFileMissing": "El archivo no existe o es inaccesible.",
+  "operationStorageError":
+      "No se pudieron leer o escribir datos locales. Reintenta.",
+  "operationUnknownError": "No se pudo determinar la causa. Reintenta.",
+  "operationCompleted": "Completado",
+  "operationCloudPending":
+      "Guardado en el dispositivo; la sincronización de iCloud está incompleta.",
 };

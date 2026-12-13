@@ -311,7 +311,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text(L10n.t('btnSave')));
     await settleStorage(tester);
-    expect(find.text(L10n.t('assetSaveFailed')), findsOneWidget);
+    expect(find.textContaining(L10n.t('assetSaveFailed')), findsOneWidget);
     expect(find.text(r'$1030.00'), findsWidgets);
     blocker.deleteSync();
     File(backup).renameSync(file.path);

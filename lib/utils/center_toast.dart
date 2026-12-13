@@ -1,176 +1,226 @@
-import '../widgets/common/app_borders.dart';
+import '../services/icloud_storage.dart';
+import 'dart:async';
+import 'dart:io';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../widgets/common/app_colors.dart';
-import '../widgets/common/app_ui.dart';
-import 'dart:async';
 import '../l10n/l10n.dart';
+import '../widgets/common/app_borders.dart';
 
-/// 屏幕中间弹出的轻提示
+/// 全 App 共用的底部操作结果提示；保留旧名称以兼容现有调用。
+/// 根浮层保证表单关闭后仍可见，新提示替换旧提示，不积压过时结果。
 class CenterToast {
-  /// 显式保存完成后调用；调用方须先等待持久化成功。
-  static void saved(BuildContext context) =>
-      success(context, L10n.t('toastSaved'));
+  static const duration = Duration(seconds: 2);
+  static VoidCallback? _dismissActive;
+  static OverlayState? _activeOverlay;
 
-  /// 显示成功提示（绿色）
+  static void saved(BuildContext context, {String? message}) {
+    final cloudError = IcloudStorage.pendingCloudError;
+    if (cloudError != null) {
+      warning(
+        context,
+        '${L10n.t('operationCloudPending')}\n${reason(cloudError)}',
+      );
+    } else {
+      success(context, message ?? L10n.t('toastSaved'));
+    }
+  }
+
   static void success(BuildContext context, String message) {
     HapticFeedback.lightImpact();
-    _show(context, message, Icons.check_circle_outline, AppColors.success);
+    _show(context, message, _Kind.success);
   }
 
-  /// 显示错误提示（红色）
-  static void error(BuildContext context, String message) {
-    _show(context, message, Icons.error_outline, AppColors.danger);
+  static void error(BuildContext context, String message) =>
+      _show(context, message, _Kind.error);
+  static void warning(BuildContext context, String message) =>
+      _show(context, message, _Kind.warning);
+  static void info(BuildContext context, String message) =>
+      _show(context, message, _Kind.info);
+
+  /// 只显示安全、可本地化的原因，不把路径、凭证或原始异常直接交给用户。
+  static String reason(Object error) {
+    if (error is TimeoutException) return L10n.t('operationTimeout');
+    if (error is SocketException) return L10n.t('operationNetwork');
+    if (error is FormatException ||
+        error is ArgumentError ||
+        error is TypeError) {
+      return L10n.t('operationInvalidData');
+    }
+    if (error is FileSystemException) {
+      return L10n.t(switch (error.osError?.errorCode) {
+        1 || 13 || 30 => 'operationPermission',
+        28 => 'operationStorageFull',
+        2 => 'operationFileMissing',
+        _ => 'operationStorageError',
+      });
+    }
+    if (error is PlatformException) {
+      return L10n.t(switch (error.code) {
+        'network_error' || 'network' => 'operationNetwork',
+        'permission_denied' || 'permissionDenied' => 'operationPermission',
+        _ => 'operationUnknownError',
+      });
+    }
+    return L10n.t('operationUnknownError');
   }
 
-  /// 显示警告提示（橙色）
-  static void warning(BuildContext context, String message) {
-    _show(context, message, Icons.warning_amber_rounded, AppColors.warning);
-  }
+  static void failure(BuildContext context, Object cause, {String? message}) =>
+      error(
+        context,
+        message == null ? reason(cause) : '$message\n${reason(cause)}',
+      );
 
-  static void _show(
-    BuildContext context,
-    String message,
-    IconData icon,
-    Color color,
-  ) {
-    // 使用根浮层，让关闭表单或详情路由后仍能看到结果。
-    final overlay = Overlay.of(context, rootOverlay: true);
+  static void _show(BuildContext context, String message, _Kind kind) {
+    if (!context.mounted) return;
+    final overlay = Overlay.maybeOf(context, rootOverlay: true);
+    if (overlay == null) return;
+    if (_activeOverlay?.mounted == true) _dismissActive?.call();
     late final OverlayEntry entry;
+    var removed = false;
+    void dismiss() {
+      if (removed) return;
+      removed = true;
+      if (overlay.mounted) entry.remove();
+      entry.dispose();
+      if (identical(_dismissActive, dismiss)) _dismissActive = null;
+    }
+
     entry = OverlayEntry(
-      builder: (context) => _CenterToastWidget(
-        message: message,
-        icon: icon,
-        color: color,
-        onDismiss: () => entry.remove(),
-      ),
+      builder: (_) =>
+          _OperationToast(message: message, kind: kind, onDismiss: dismiss),
     );
+    _dismissActive = dismiss;
+    _activeOverlay = overlay;
     overlay.insert(entry);
   }
 }
 
-class _CenterToastWidget extends StatefulWidget {
-  final String message;
-  final IconData icon;
-  final Color color;
-  final VoidCallback onDismiss;
+enum _Kind { success, error, warning, info }
 
-  const _CenterToastWidget({
+class _OperationToast extends StatefulWidget {
+  const _OperationToast({
     required this.message,
-    required this.icon,
-    required this.color,
+    required this.kind,
     required this.onDismiss,
   });
-
+  final String message;
+  final _Kind kind;
+  final VoidCallback onDismiss;
   @override
-  State<_CenterToastWidget> createState() => _CenterToastWidgetState();
+  State<_OperationToast> createState() => _OperationToastState();
 }
 
-class _CenterToastWidgetState extends State<_CenterToastWidget>
+class _OperationToastState extends State<_OperationToast>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _fadeAnimation;
-  late Animation<Offset> _slideAnimation;
-  Timer? _dismissTimer;
-
+  late final AnimationController _animation;
+  late final Timer _dismissTimer, _exitTimer;
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      duration: const Duration(milliseconds: 300),
-      reverseDuration: const Duration(milliseconds: 300),
+    _animation = AnimationController(
       vsync: this,
+      duration: const Duration(milliseconds: 200),
+      reverseDuration: const Duration(milliseconds: 180),
+    )..forward();
+    _exitTimer = Timer(
+      CenterToast.duration - const Duration(milliseconds: 180),
+      () {
+        if (mounted && !MediaQuery.disableAnimationsOf(context)) {
+          _animation.reverse();
+        }
+      },
     );
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, -0.3),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-
-    _controller.forward();
-
-    // 1.8秒后自动消失
-    _dismissTimer = Timer(const Duration(milliseconds: 1800), () {
-      if (mounted) {
-        _controller.reverse().then((_) {
-          if (mounted) widget.onDismiss();
-        });
-      }
-    });
+    _dismissTimer = Timer(CenterToast.duration, widget.onDismiss);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduced = MediaQuery.disableAnimationsOf(context);
-    _controller.duration = Duration(milliseconds: reduced ? 0 : 220);
-    _controller.reverseDuration = Duration(milliseconds: reduced ? 0 : 180);
-    if (reduced) _controller.value = 1;
+    if (MediaQuery.disableAnimationsOf(context)) _animation.value = 1;
   }
 
   @override
   void dispose() {
-    _dismissTimer?.cancel();
-    _controller.dispose();
+    _dismissTimer.cancel();
+    _exitTimer.cancel();
+    _animation.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Positioned.fill(
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final media = MediaQuery.of(context);
+    final color = switch (widget.kind) {
+      _Kind.success => dark ? const Color(0xFF81D99B) : const Color(0xFF1B7138),
+      _Kind.error => dark ? const Color(0xFFFFA49E) : const Color(0xFFB3261E),
+      _Kind.warning => dark ? const Color(0xFFFFD477) : const Color(0xFF855300),
+      _Kind.info => dark ? const Color(0xFF99C2FF) : const Color(0xFF0057B8),
+    };
+    final icon = switch (widget.kind) {
+      _Kind.success => Icons.check_circle_outline,
+      _Kind.error => Icons.error_outline,
+      _Kind.warning => Icons.warning_amber_rounded,
+      _Kind.info => Icons.info_outline,
+    };
+    return Positioned(
+      left: media.padding.left + 16,
+      right: media.padding.right + 16,
+      bottom: math.max(media.viewInsets.bottom, media.viewPadding.bottom) + 12,
       child: IgnorePointer(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            return FadeTransition(
-              opacity: _fadeAnimation,
-              child: SlideTransition(
-                position: MediaQuery.disableAnimationsOf(context)
-                    ? const AlwaysStoppedAnimation(Offset.zero)
-                    : _slideAnimation,
-                child: Center(
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 40),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 14,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.toastBg,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: AppColors.toastBorder,
-                        width: AppBorders.width,
-                      ),
-                      boxShadow: AppColors.toastShadow,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(widget.icon, color: widget.color, size: 20),
-                        const SizedBox(width: 10),
-                        Flexible(
-                          child: Text(
-                            widget.message,
-                            style: TextStyles.subtitle.copyWith(
-                              color: AppColors.textPrimary,
-                              fontWeight: FontWeight.w500,
-                              decoration: TextDecoration.none,
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+        child: FadeTransition(
+          opacity: _animation,
+          child: SlideTransition(
+            position:
+                Tween<Offset>(
+                  begin: const Offset(0, .25),
+                  end: Offset.zero,
+                ).animate(
+                  CurvedAnimation(parent: _animation, curve: Curves.easeOut),
+                ),
+            child: Semantics(
+              liveRegion: true,
+              child: Material(
+                key: const ValueKey('operation-feedback'),
+                color: dark ? const Color(0xFF25262B) : const Color(0xFFF8FAFC),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(
+                    color: dark
+                        ? const Color(0xFF41424A)
+                        : const Color(0xFFDDE1E8),
+                    width: AppBorders.width,
+                  ),
+                ),
+                elevation: 3,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(icon, color: color, size: 22),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          widget.message,
+                          style: TextStyle(
+                            fontSize: 14,
+                            height: 1.35,
+                            color: dark
+                                ? const Color(0xFFF5F5F7)
+                                : const Color(0xFF181B20),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            );
-          },
+            ),
+          ),
         ),
       ),
     );

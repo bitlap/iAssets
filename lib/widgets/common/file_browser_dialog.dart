@@ -1,3 +1,4 @@
+import '../../utils/center_toast.dart';
 import 'empty_state_widget.dart';
 import 'app_option_tile.dart';
 import '../../l10n/l10n.dart';
@@ -92,6 +93,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
       dir = await getApplicationDocumentsDirectory();
     } catch (e) {
       debugPrint('[FileBrowser] get documents dir failed: $e');
+      if (mounted) CenterToast.failure(context, e);
       if (mounted) setState(() => _initialFailed = true);
       return [];
     }
@@ -121,6 +123,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
       return entities;
     } catch (e) {
       debugPrint('[FileBrowser] list directory failed: $e');
+      if (mounted) CenterToast.failure(context, e);
       rethrow;
     }
   }

@@ -484,7 +484,7 @@ void main() {
       }
 
       await delete();
-      expect(find.text(L10n.t('assetSaveFailed')), findsOneWidget);
+      expect(find.textContaining(L10n.t('assetSaveFailed')), findsOneWidget);
       expect(find.byKey(const ValueKey('asset_deposit')), findsOneWidget);
       expect(tester.takeException(), isNull);
       blocker.deleteSync();
@@ -529,7 +529,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text(AssetConfig.categorySave).last);
       await settleStorage(tester);
-      expect(find.text(L10n.t('assetSaveFailed')), findsOneWidget);
+      expect(find.textContaining(L10n.t('assetSaveFailed')), findsOneWidget);
       expect(
         tester.widget<AssetCardFrame>(find.byType(AssetCardFrame)).detail,
         isNot(contains(L10n.t('depositAutoRenew'))),

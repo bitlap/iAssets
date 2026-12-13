@@ -856,4 +856,16 @@ const Map<String, String> stringsFa = {
   'daysRemainingFew': '{days} روز باقی مانده است',
   'dividendRecordCountTwo': 'سوابق سود سهام',
   'dividendRecordCountFew': 'سوابق سود سهام',
+  "operationNetwork": "اتصال شبکه ناموفق بود. دوباره تلاش کنید.",
+  "operationTimeout": "زمان درخواست به پایان رسید. دوباره تلاش کنید.",
+  "operationInvalidData": "فایل یا داده ورودی نامعتبر است.",
+  "operationPermission": "مجوز دسترسی یا نوشتن وجود ندارد.",
+  "operationStorageFull": "فضای ذخیره دستگاه پر است.",
+  "operationFileMissing": "فایل وجود ندارد یا قابل دسترسی نیست.",
+  "operationStorageError":
+      "خواندن یا نوشتن داده محلی ممکن نشد. دوباره تلاش کنید.",
+  "operationUnknownError": "علت مشخص نشد. دوباره تلاش کنید.",
+  "operationCompleted": "انجام شد",
+  "operationCloudPending":
+      "روی دستگاه ذخیره شد؛ همگام‌سازی iCloud کامل نشده است.",
 };

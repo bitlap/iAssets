@@ -875,4 +875,16 @@ const Map<String, String> stringsEl = {
   'daysRemainingFew': 'Απομένουν {days} ημέρες',
   'dividendRecordCountTwo': 'εγγραφές μερισμάτων',
   'dividendRecordCountFew': 'εγγραφές μερισμάτων',
+  "operationNetwork": "Η σύνδεση δικτύου απέτυχε. Δοκιμάστε ξανά.",
+  "operationTimeout": "Το αίτημα έληξε. Δοκιμάστε ξανά.",
+  "operationInvalidData": "Το αρχείο ή τα δεδομένα δεν είναι έγκυρα.",
+  "operationPermission": "Δεν υπάρχει άδεια πρόσβασης ή εγγραφής.",
+  "operationStorageFull": "Ο χώρος της συσκευής είναι πλήρης.",
+  "operationFileMissing": "Το αρχείο λείπει ή δεν είναι προσβάσιμο.",
+  "operationStorageError":
+      "Δεν ήταν δυνατή η ανάγνωση ή εγγραφή δεδομένων. Δοκιμάστε ξανά.",
+  "operationUnknownError": "Η αιτία δεν προσδιορίστηκε. Δοκιμάστε ξανά.",
+  "operationCompleted": "Ολοκληρώθηκε",
+  "operationCloudPending":
+      "Αποθηκεύτηκε στη συσκευή· ο συγχρονισμός iCloud δεν ολοκληρώθηκε.",
 };

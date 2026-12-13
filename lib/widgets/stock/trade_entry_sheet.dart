@@ -1,3 +1,4 @@
+import '../../utils/center_toast.dart';
 import '../../utils/date_time_util.dart';
 import '../common/form_change_tracker.dart';
 import 'dart:async';
@@ -237,9 +238,15 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
           secid: widget.stock.secid,
         );
         final quotes = await StockQuoteService().getStockQuotesBatch([request]);
-        if (!canApply()) return;
+        if (!canApply() || !mounted) return;
         final quote = quotes[widget.stock.secid];
-        if (quote == null) return;
+        if (quote == null) {
+          CenterToast.warning(
+            context,
+            '${L10n.t('entryReferencePrice')}\n${L10n.t('analysisUnavailable')}',
+          );
+          return;
+        }
         price = quote.currentPrice;
         sourceCurrency = quote.currency;
       }
@@ -250,7 +257,14 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
             currency,
           ) ??
           await ExchangeRateService().conversionRate(sourceCurrency, currency);
-      if (!canApply() || rate == null) return;
+      if (!canApply() || !mounted) return;
+      if (rate == null) {
+        CenterToast.warning(
+          context,
+          '${L10n.t('entryReferencePrice')}\n${L10n.t('exchangeRateMissing')}',
+        );
+        return;
+      }
       final converted = price * rate;
       if (!converted.isFinite || converted <= 0) return;
       // 按钮与输入框使用同一份行情、币种和精度，避免刷新后显示旧参考价。
@@ -258,7 +272,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       _referenceCurrency = currency;
       _price.text = CurrencyUtil.formatInput(converted);
       setState(() {});
-    } catch (_) {
+      CenterToast.success(context, L10n.t('operationCompleted'));
+    } catch (error) {
+      if (mounted && canApply()) CenterToast.failure(context, error);
       // 刷新或汇率换算不可用时，保留用户输入的价格及币种。
     }
   }
@@ -310,6 +326,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       } else {
         await widget.onTrade?.call(_p!, _q!, _f!, _currency);
       }
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
     } finally {
       if (mounted) {
         setState(() {

@@ -1,3 +1,4 @@
+import '../../utils/center_toast.dart';
 import '../common/app_borders.dart';
 import '../common/app_button_style.dart';
 import '../common/app_action_button.dart';
@@ -150,9 +151,17 @@ class _ProPageState extends State<ProPage> {
     );
   }
 
-  void _message(String key) => ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(L10n.t(key))));
+  void _message(String key) {
+    if (key == 'proPurchaseSuccess') {
+      CenterToast.success(context, L10n.t(key));
+    } else if (key == 'proPending' ||
+        key == 'proNoPurchases' ||
+        key == 'proNoPurchasesTesting') {
+      CenterToast.info(context, L10n.t(key));
+    } else {
+      CenterToast.error(context, L10n.t(key));
+    }
+  }
 
   Future<void> _purchase() async {
     final id = _selectedId;
@@ -200,7 +209,7 @@ class _ProPageState extends State<ProPage> {
     _message(switch (result) {
       'success' || 'owned' => 'proPurchaseSuccess',
       'pending' => 'proPending',
-      _ => 'proPurchaseError',
+      _ => service.error ?? 'proPurchaseError',
     });
   }
 

@@ -22,7 +22,7 @@ class DividendRecordsTab extends StatefulWidget {
   final StockModel stock;
   final List<OperationRecord> operationRecords;
   final List<DividendRecord> dividendRecords;
-  final void Function(String symbol, int index)? onDeleteRecord;
+  final FutureOr<void> Function(String symbol, int index)? onDeleteRecord;
   final FutureOr<void> Function(
     String symbol,
     int index,
@@ -113,18 +113,30 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
                 padding: const EdgeInsetsDirectional.only(end: 16),
                 child: Icon(Icons.delete, color: AppColors.redAccent, size: 20),
               ),
-              confirmDismiss: (_) => ConfirmDeleteDialog.show(
-                context,
-                title: AppConfig.btnConfirm,
-                content: StockConfig.recordsDeleteDivConfirm,
-              ),
-              onDismissed: (_) {
-                final originalIndex = widget.dividendRecords.indexOf(record);
-                setState(() => allRecords.removeAt(index));
-                widget.onDeleteRecord?.call(
-                  widget.stock.symbol,
-                  originalIndex < 0 ? index : originalIndex,
+              confirmDismiss: (_) async {
+                final confirmed = await ConfirmDeleteDialog.show(
+                  context,
+                  title: AppConfig.btnConfirm,
+                  content: StockConfig.recordsDeleteDivConfirm,
                 );
+                if (!confirmed || !mounted) return false;
+                try {
+                  final originalIndex = widget.dividendRecords.indexOf(record);
+                  await widget.onDeleteRecord?.call(
+                    widget.stock.symbol,
+                    originalIndex < 0 ? index : originalIndex,
+                  );
+                  if (context.mounted) {
+                    CenterToast.success(context, L10n.t('resultDeleteSuccess'));
+                  }
+                  return context.mounted;
+                } catch (error) {
+                  if (context.mounted) CenterToast.failure(context, error);
+                  return false;
+                }
+              },
+              onDismissed: (_) {
+                setState(() => allRecords.remove(record));
               },
               child: InkWell(
                 onTap: () => _showEditDividendDialog(context, index, record),
@@ -264,8 +276,14 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
               CenterToast.saved(ctx);
               Navigator.pop(ctx);
             }
-          } catch (_) {
-            if (ctx.mounted) CenterToast.error(ctx, L10n.t('assetSaveFailed'));
+          } catch (error) {
+            if (ctx.mounted) {
+              CenterToast.failure(
+                ctx,
+                error,
+                message: L10n.t('assetSaveFailed'),
+              );
+            }
           }
         },
       ),

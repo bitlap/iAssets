@@ -106,6 +106,7 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
         Navigator.pop(context);
       }
     } catch (e) {
+      if (mounted) CenterToast.failure(context, e);
       if (mounted) {
         setState(
           () => _saveError = e is PositionChangedException

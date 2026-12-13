@@ -98,9 +98,15 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
     );
     try {
       final result = await widget.store.test(candidate);
-      if (mounted) setState(() => _tested = result);
+      if (mounted) {
+        setState(() => _tested = result);
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      }
     } catch (error) {
-      if (mounted) setState(() => _error = cryptoError(error));
+      if (mounted) {
+        setState(() => _error = cryptoError(error));
+        CenterToast.error(context, cryptoError(error));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -125,6 +131,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
           _error = cryptoError(error);
           _tested = null;
         });
+        CenterToast.error(context, cryptoError(error));
       }
     } finally {
       if (mounted) {

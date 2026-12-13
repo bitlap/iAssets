@@ -861,4 +861,16 @@ const Map<String, String> stringsTr = {
   'daysRemainingFew': '{days} gün kaldı',
   'dividendRecordCountTwo': 'temettü kayıtları',
   'dividendRecordCountFew': 'temettü kayıtları',
+  "operationNetwork": "Ağ bağlantısı başarısız. Yeniden deneyin.",
+  "operationTimeout": "İstek zaman aşımına uğradı. Yeniden deneyin.",
+  "operationInvalidData": "Dosya veya giriş verileri geçersiz.",
+  "operationPermission": "Erişim veya yazma izni yok.",
+  "operationStorageFull": "Cihaz depolaması dolu.",
+  "operationFileMissing": "Dosya yok veya erişilemiyor.",
+  "operationStorageError":
+      "Yerel veriler okunamadı veya yazılamadı. Yeniden deneyin.",
+  "operationUnknownError": "Neden belirlenemedi. Yeniden deneyin.",
+  "operationCompleted": "Tamamlandı",
+  "operationCloudPending":
+      "Cihaza kaydedildi; iCloud eşzamanlaması tamamlanmadı.",
 };

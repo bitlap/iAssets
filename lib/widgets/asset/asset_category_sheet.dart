@@ -101,27 +101,35 @@ class _CategorySheetState extends State<_CategorySheet> {
   }
 
   Future<void> _createTemplate() async {
-    final category = await _showTemplateDialog(context, categories);
-    if (category == null || !mounted) return;
-    if (!await widget.onCreate(category)) {
-      if (mounted) {
-        CenterToast.error(context, AssetConfig.categoryAlreadyExists);
+    try {
+      final category = await _showTemplateDialog(context, categories);
+      if (category == null || !mounted) return;
+      if (!await widget.onCreate(category)) {
+        if (mounted) {
+          CenterToast.error(context, AssetConfig.categoryAlreadyExists);
+        }
+        return;
       }
-      return;
+      if (mounted) Navigator.of(context).pop(category);
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
     }
-    if (mounted) Navigator.of(context).pop(category);
   }
 
   Future<void> _createCustom() async {
-    final category = await _showCustomDialog(context);
-    if (category == null || !mounted) return;
-    if (!await widget.onCreate(category)) {
-      if (mounted) {
-        CenterToast.error(context, AssetConfig.categoryAlreadyExists);
+    try {
+      final category = await _showCustomDialog(context);
+      if (category == null || !mounted) return;
+      if (!await widget.onCreate(category)) {
+        if (mounted) {
+          CenterToast.error(context, AssetConfig.categoryAlreadyExists);
+        }
+        return;
       }
-      return;
+      if (mounted) Navigator.of(context).pop(category);
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
     }
-    if (mounted) Navigator.of(context).pop(category);
   }
 
   Future<void> _rename(AssetCategory category) async {
@@ -135,8 +143,14 @@ class _CategorySheetState extends State<_CategorySheet> {
         }
         return;
       }
-    } catch (_) {
-      if (mounted) CenterToast.error(context, AssetConfig.assetSaveFailed);
+    } catch (error) {
+      if (mounted) {
+        CenterToast.failure(
+          context,
+          error,
+          message: AssetConfig.assetSaveFailed,
+        );
+      }
       return;
     }
     setState(() {
@@ -146,13 +160,17 @@ class _CategorySheetState extends State<_CategorySheet> {
   }
 
   Future<void> _delete(AssetCategory category) async {
-    if (!await widget.onDelete(category)) {
-      if (mounted) {
-        CenterToast.error(context, AssetConfig.categoryDeleteBlocked);
+    try {
+      if (!await widget.onDelete(category)) {
+        if (mounted) {
+          CenterToast.error(context, AssetConfig.categoryDeleteBlocked);
+        }
+        return;
       }
-      return;
+      setState(() => categories.removeWhere((item) => item.id == category.id));
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
     }
-    setState(() => categories.removeWhere((item) => item.id == category.id));
   }
 
   @override

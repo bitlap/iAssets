@@ -858,4 +858,16 @@ const Map<String, String> stringsUk = {
   'daysRemainingFew': 'Залишилося {days} дні',
   'dividendRecordCountTwo': 'записи про дивіденди',
   'dividendRecordCountFew': 'записи про дивіденди',
+  "operationNetwork": "Помилка з’єднання з мережею. Спробуйте ще раз.",
+  "operationTimeout": "Час запиту вичерпано. Спробуйте ще раз.",
+  "operationInvalidData": "Неправильний файл або вхідні дані.",
+  "operationPermission": "Немає дозволу на доступ або запис.",
+  "operationStorageFull": "Пам’ять пристрою заповнена.",
+  "operationFileMissing": "Файл відсутній або недоступний.",
+  "operationStorageError":
+      "Не вдалося прочитати чи записати дані. Спробуйте ще раз.",
+  "operationUnknownError": "Причину визначити не вдалося. Спробуйте ще раз.",
+  "operationCompleted": "Готово",
+  "operationCloudPending":
+      "Збережено на пристрої; синхронізацію iCloud не завершено.",
 };

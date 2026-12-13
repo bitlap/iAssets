@@ -852,4 +852,15 @@ const Map<String, String> stringsBn = {
   'daysRemainingFew': '{days} দিন বাকি',
   'dividendRecordCountTwo': 'লভ্যাংশ রেকর্ড',
   'dividendRecordCountFew': 'লভ্যাংশ রেকর্ড',
+  "operationNetwork": "নেটওয়ার্ক সংযোগ ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",
+  "operationTimeout": "অনুরোধের সময় শেষ হয়েছে। আবার চেষ্টা করুন।",
+  "operationInvalidData": "ফাইল বা ইনপুট ডেটা সঠিক নয়।",
+  "operationPermission": "অ্যাক্সেস বা লেখার অনুমতি নেই।",
+  "operationStorageFull": "ডিভাইসের স্টোরেজ পূর্ণ।",
+  "operationFileMissing": "ফাইল নেই বা অ্যাক্সেস করা যাচ্ছে না।",
+  "operationStorageError":
+      "স্থানীয় ডেটা পড়া বা লেখা যায়নি। আবার চেষ্টা করুন।",
+  "operationUnknownError": "কারণ নির্ধারণ করা যায়নি। আবার চেষ্টা করুন।",
+  "operationCompleted": "সম্পন্ন হয়েছে",
+  "operationCloudPending": "ডিভাইসে সংরক্ষিত; iCloud সিঙ্ক অসম্পূর্ণ।",
 };

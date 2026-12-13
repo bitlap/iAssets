@@ -860,4 +860,16 @@ const Map<String, String> stringsMs = {
   'daysRemainingFew': '{days} hari lagi',
   'dividendRecordCountTwo': 'rekod dividen',
   'dividendRecordCountFew': 'rekod dividen',
+  "operationNetwork": "Sambungan rangkaian gagal. Cuba lagi.",
+  "operationTimeout": "Permintaan tamat masa. Cuba lagi.",
+  "operationInvalidData": "Fail atau data input tidak sah.",
+  "operationPermission": "Tiada kebenaran akses atau tulis.",
+  "operationStorageFull": "Storan peranti penuh.",
+  "operationFileMissing": "Fail tiada atau tidak dapat diakses.",
+  "operationStorageError":
+      "Tidak dapat membaca atau menulis data setempat. Cuba lagi.",
+  "operationUnknownError": "Punca tidak dapat dikenal pasti. Cuba lagi.",
+  "operationCompleted": "Selesai",
+  "operationCloudPending":
+      "Disimpan pada peranti; penyegerakan iCloud belum selesai.",
 };
