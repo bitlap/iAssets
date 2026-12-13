@@ -1,5 +1,10 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "syncLastSuccess": "上次成功同步",
+  "syncLastAttempt": "上次同步嘗試",
+  "syncTimeHint": "僅記錄本機手動重新同步請求的時間，不代表其他裝置已收到資料。",
+  "syncTimeUnavailable": "同步時間暫時無法取得",
+
   "syncRetryAction": "重新同步",
   "syncRetryDescription": "重新連接 iCloud，上傳本機修改並讀取雲端更新。",
   "syncBackupDescription": "本機資料無法讀取時，可復原此類資料上一次完整儲存。之後的修改可能遺失，損壞原件會保留。",

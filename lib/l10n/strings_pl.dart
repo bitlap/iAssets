@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "syncLastSuccess": "Ostatnia udana synchronizacja",
+  "syncLastAttempt": "Ostatnia próba",
+  "syncTimeHint":
+      "Czasy dotyczą ręcznych żądań na tym urządzeniu, a nie odbioru danych na innych.",
+  "syncTimeUnavailable": "Czasy synchronizacji są niedostępne",
+
   "syncRetryAction": "Synchronizuj ponownie",
   "syncRetryDescription":
       "Połącz ponownie z iCloud, aby wysłać lokalne zmiany i odczytać aktualizacje z chmury.",

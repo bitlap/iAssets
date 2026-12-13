@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "syncLastSuccess": "Son başarılı eşitleme",
+  "syncLastAttempt": "Son eşitleme denemesi",
+  "syncTimeHint":
+      "Saatler bu aygıttaki elle yapılan isteklere aittir; diğer aygıtların verileri aldığını göstermez.",
+  "syncTimeUnavailable": "Eşitleme saatleri kullanılamıyor",
+
   "syncRetryAction": "Yeniden eşitle",
   "syncRetryDescription":
       "Yerel değişiklikleri yüklemek ve bulut güncellemelerini okumak için iCloud’a yeniden bağlanın.",

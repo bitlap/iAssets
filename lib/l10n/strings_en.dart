@@ -1,5 +1,11 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "syncLastSuccess": "Last successful sync",
+  "syncLastAttempt": "Last sync attempt",
+  "syncTimeHint":
+      "Times refer to manual resync requests on this device, not receipt of data on other devices.",
+  "syncTimeUnavailable": "Sync times are unavailable",
+
   "syncRetryAction": "Sync again",
   "syncRetryDescription":
       "Reconnect to iCloud, upload local changes and read cloud updates.",

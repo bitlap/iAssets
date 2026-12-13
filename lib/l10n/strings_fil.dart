@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
+  "syncLastSuccess": "Huling matagumpay na pag-sync",
+  "syncLastAttempt": "Huling pagtatangka",
+  "syncTimeHint":
+      "Ang oras ay para sa manu-manong kahilingan sa device na ito, hindi sa pagtanggap ng datos sa ibang device.",
+  "syncTimeUnavailable": "Hindi available ang oras ng pag-sync",
+
   "syncRetryAction": "I-sync muli",
   "syncRetryDescription":
       "Kumonekta muli sa iCloud upang i-upload ang lokal na pagbabago at basahin ang mga update sa cloud.",

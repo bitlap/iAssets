@@ -74,13 +74,21 @@ void main() {
           '{damaged',
         );
         await tester.ensureVisible(find.text(L10n.t('syncRecoverPrevious')));
+        await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(find.text(L10n.t('syncRecoverPrevious')));
         await tester.pump();
+        expect(find.byType(Dialog), findsOneWidget);
+        await tester.pump();
         await tester.pump(const Duration(seconds: 1));
-        await tester.ensureVisible(
-          find.text(L10n.t('syncRecoverPrevious')).last,
-        );
-        await tester.tap(find.text(L10n.t('syncRecoverPrevious')).last);
+        final confirm = find
+            .descendant(
+              of: find.byType(Dialog),
+              matching: find.text(L10n.t('syncRecoverPrevious')),
+            )
+            .last;
+        await tester.ensureVisible(confirm);
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.tap(confirm);
         await settleStorage(tester);
         await tester.runAsync(() async {
           expect((await IcloudStorage.loadStocks()).$1.single.currentPrice, 10);

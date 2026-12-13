@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "syncLastSuccess": "Penyegerakan terakhir berjaya",
+  "syncLastAttempt": "Percubaan terakhir",
+  "syncTimeHint":
+      "Masa merujuk kepada permintaan manual pada peranti ini, bukan penerimaan data pada peranti lain.",
+  "syncTimeUnavailable": "Masa penyegerakan tidak tersedia",
+
   "syncRetryAction": "Segerakkan semula",
   "syncRetryDescription":
       "Sambung semula ke iCloud untuk memuat naik perubahan setempat dan membaca kemas kini awan.",

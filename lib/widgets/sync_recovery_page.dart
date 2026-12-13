@@ -1,6 +1,7 @@
 import '../config/asset_config.dart';
 import '../models/asset_category.dart';
 import '../services/serde/stock_snapshot.dart';
+import '../services/serde/sync_request_history.dart';
 import '../services/serde/converters.dart';
 import 'package:intl/intl.dart';
 import '../services/settings_service.dart';
@@ -33,6 +34,8 @@ class SyncRecoveryPage extends StatefulWidget {
 class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
   bool _loading = true;
   bool _busy = false;
+  SyncRequestHistory _history = const SyncRequestHistory();
+  bool _historyUnavailable = false;
   Object? _error;
   List<SyncConflict> _conflicts = [];
   final Set<String> _expandedKinds = {};
@@ -48,6 +51,12 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
   }
 
   Future<void> _load() async {
+    try {
+      _history = await IcloudStorage.syncRequestHistory();
+      _historyUnavailable = false;
+    } catch (_) {
+      _historyUnavailable = true;
+    }
     try {
       final recovery = await IcloudStorage.recoverableScopes();
       // 损坏文档先提供恢复入口，禁止以空集合代替。
@@ -648,6 +657,28 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     );
   }
 
+  Widget _syncTime(String label, DateTime? value) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 2),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: Text(L10n.t(label), style: TextStyles.bodySmall)),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            _historyUnavailable
+                ? '—'
+                : value == null
+                ? L10n.t('cryptoNoTime')
+                : AppDateTime.timestamp(value, seconds: true),
+            textAlign: TextAlign.end,
+            style: TextStyles.bodySmall.copyWith(color: AppColors.textPrimary),
+          ),
+        ),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final enabled = SettingsService.cachedSyncEnabled;
@@ -680,6 +711,18 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                     style: TextStyles.bodyRegular,
                   ),
                   if (enabled) ...[
+                    const SizedBox(height: AppLayout.sectionGap),
+                    _syncTime('syncLastSuccess', _history.completedAt),
+                    _syncTime('syncLastAttempt', _history.attemptedAt),
+                    const SizedBox(height: AppLayout.listItemGap),
+                    Text(
+                      L10n.t(
+                        _historyUnavailable
+                            ? 'syncTimeUnavailable'
+                            : 'syncTimeHint',
+                      ),
+                      style: TextStyles.bodySmall,
+                    ),
                     const SizedBox(height: AppLayout.sectionGap),
                     Text(
                       L10n.t('syncRetryDescription'),

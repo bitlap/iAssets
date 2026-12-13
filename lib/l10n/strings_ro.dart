@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "syncLastSuccess": "Ultima sincronizare reușită",
+  "syncLastAttempt": "Ultima încercare",
+  "syncTimeHint":
+      "Orele indică cereri manuale pe acest dispozitiv, nu primirea datelor pe celelalte.",
+  "syncTimeUnavailable": "Orele sincronizării nu sunt disponibile",
+
   "syncRetryAction": "Sincronizează din nou",
   "syncRetryDescription":
       "Reconectează iCloud pentru a încărca modificările locale și a citi actualizările din cloud.",

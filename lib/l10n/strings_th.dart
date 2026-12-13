@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
+  "syncLastSuccess": "ซิงค์สำเร็จล่าสุด",
+  "syncLastAttempt": "พยายามซิงค์ล่าสุด",
+  "syncTimeHint":
+      "เวลาแสดงคำขอซิงค์ด้วยตนเองบนอุปกรณ์นี้ ไม่ใช่การรับข้อมูลบนอุปกรณ์อื่น",
+  "syncTimeUnavailable": "ไม่สามารถแสดงเวลาซิงค์ได้",
+
   "syncRetryAction": "ซิงค์อีกครั้ง",
   "syncRetryDescription":
       "เชื่อมต่อ iCloud อีกครั้งเพื่ออัปโหลดการเปลี่ยนแปลงในเครื่องและอ่านข้อมูลอัปเดตบนคลาวด์",

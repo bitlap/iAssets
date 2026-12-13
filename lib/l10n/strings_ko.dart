@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "syncLastSuccess": "마지막 동기화 성공",
+  "syncLastAttempt": "마지막 동기화 시도",
+  "syncTimeHint": "이 기기에서 수동으로 다시 동기화를 요청한 시간이며 다른 기기의 데이터 수신을 의미하지 않습니다.",
+  "syncTimeUnavailable": "동기화 시간을 확인할 수 없습니다",
+
   "syncRetryAction": "다시 동기화",
   "syncRetryDescription": "iCloud에 다시 연결하여 기기의 변경 사항을 올리고 클라우드 업데이트를 읽습니다.",
   "syncBackupDescription":

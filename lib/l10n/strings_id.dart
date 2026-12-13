@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
+  "syncLastSuccess": "Sinkronisasi terakhir berhasil",
+  "syncLastAttempt": "Percobaan terakhir",
+  "syncTimeHint":
+      "Waktu menunjukkan permintaan manual di perangkat ini, bukan penerimaan data di perangkat lain.",
+  "syncTimeUnavailable": "Waktu sinkronisasi tidak tersedia",
+
   "syncRetryAction": "Sinkronkan lagi",
   "syncRetryDescription":
       "Hubungkan kembali ke iCloud untuk mengunggah perubahan lokal dan membaca pembaruan cloud.",

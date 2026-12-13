@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "syncLastSuccess": "Lần đồng bộ thành công gần nhất",
+  "syncLastAttempt": "Lần thử đồng bộ gần nhất",
+  "syncTimeHint":
+      "Thời gian là của yêu cầu đồng bộ thủ công trên thiết bị này, không phải thời điểm thiết bị khác nhận dữ liệu.",
+  "syncTimeUnavailable": "Không có thông tin thời gian đồng bộ",
+
   "syncRetryAction": "Đồng bộ lại",
   "syncRetryDescription":
       "Kết nối lại iCloud để tải lên thay đổi cục bộ và đọc cập nhật đám mây.",

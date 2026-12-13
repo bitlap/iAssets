@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
+  "syncLastSuccess": "पिछला सफल सिंक",
+  "syncLastAttempt": "पिछला सिंक प्रयास",
+  "syncTimeHint":
+      "समय इस डिवाइस पर मैन्युअल सिंक अनुरोधों का है, अन्य डिवाइस पर डेटा मिलने का नहीं।",
+  "syncTimeUnavailable": "सिंक का समय उपलब्ध नहीं है",
+
   "syncRetryAction": "फिर सिंक करें",
   "syncRetryDescription":
       "स्थानीय बदलाव अपलोड करने और क्लाउड अपडेट पढ़ने के लिए iCloud से फिर जुड़ें।",

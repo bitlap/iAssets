@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "syncLastSuccess": "সর্বশেষ সফল সিঙ্ক",
+  "syncLastAttempt": "সর্বশেষ সিঙ্কের চেষ্টা",
+  "syncTimeHint":
+      "সময় এই ডিভাইসের ম্যানুয়াল সিঙ্ক অনুরোধের, অন্য ডিভাইসে ডেটা পাওয়ার নয়।",
+  "syncTimeUnavailable": "সিঙ্কের সময় পাওয়া যাচ্ছে না",
+
   "syncRetryAction": "আবার সিঙ্ক করুন",
   "syncRetryDescription":
       "স্থানীয় পরিবর্তন আপলোড এবং ক্লাউড আপডেট পড়তে iCloud-এ আবার সংযোগ করুন।",

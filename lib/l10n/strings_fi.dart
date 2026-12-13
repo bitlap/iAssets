@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "syncLastSuccess": "Viimeisin onnistunut synkronointi",
+  "syncLastAttempt": "Viimeisin yritys",
+  "syncTimeHint":
+      "Ajat koskevat tämän laitteen manuaalisia pyyntöjä, eivät tietojen vastaanottoa muilla laitteilla.",
+  "syncTimeUnavailable": "Synkronointiajat eivät ole saatavilla",
+
   "syncRetryAction": "Synkronoi uudelleen",
   "syncRetryDescription":
       "Yhdistä iCloudiin uudelleen, lähetä paikalliset muutokset ja lue pilvipäivitykset.",

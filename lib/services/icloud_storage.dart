@@ -16,6 +16,7 @@ import 'serde/reliable_stock_store.dart';
 import 'serde/replicated_document.dart';
 import 'serde/atomic_document.dart';
 import 'serde/stock_snapshot.dart';
+import 'serde/sync_request_history.dart';
 import 'serde/reliable_asset_store.dart';
 import 'serde/storage_file_lock.dart';
 import 'serde/reliable_settings_store.dart';
@@ -33,6 +34,7 @@ class IcloudStorage {
       : null;
 
   static bool get hasPendingStorageWork =>
+      _retrying != null ||
       _initializing != null ||
       _assetBusy ||
       SettingsService.hasPendingWrites ||
@@ -245,7 +247,53 @@ class IcloudStorage {
     await (await _stocks()).resolve(id, fingerprint);
   }
 
-  static Future<void> retrySync() async {
+  static Future<void>? _retrying;
+  static Object? _syncHistoryError;
+
+  static Future<SyncRequestHistoryStore> _syncHistoryStore() async {
+    final root = await getApplicationSupportDirectory();
+    return SyncRequestHistoryStore('${root.path}/iAssetsSync');
+  }
+
+  static Future<SyncRequestHistory> syncRequestHistory() async {
+    if (_syncHistoryError != null) throw _syncHistoryError!;
+    return (await _syncHistoryStore()).read();
+  }
+
+  static Future<void> _recordSyncRequest(
+    DateTime attemptedAt, {
+    bool completed = false,
+  }) async {
+    try {
+      await (await _syncHistoryStore()).record(
+        completed ? DateTime.now().toUtc() : attemptedAt,
+        completed: completed,
+        attemptedAt: attemptedAt,
+      );
+      _syncHistoryError = null;
+    } catch (error) {
+      // 时间元数据不可写不改变已完成的数据同步结果。
+      _syncHistoryError = error;
+      debugPrint(
+        '[iCloud] Sync request history unavailable: ${error.runtimeType}',
+      );
+    }
+  }
+
+  static Future<void> retrySync() {
+    if (_retrying != null) return _retrying!;
+    late final Future<void> task;
+    task = _retrySync().whenComplete(() {
+      if (identical(_retrying, task)) _retrying = null;
+    });
+    _retrying = task;
+    return task;
+  }
+
+  static Future<void> _retrySync() async {
+    if (!await SettingsService.getSyncSettings()) return;
+    final attemptedAt = DateTime.now().toUtc();
+    await _recordSyncRequest(attemptedAt);
     _stockStore?.resetDeviceIdentity();
     _assetStore?.resetDeviceIdentity();
     _settingsStore?.resetDeviceIdentity();
@@ -256,6 +304,13 @@ class IcloudStorage {
     await _withAssetLock(() async => (await _assetStorage()).read());
     dataRevision.value++;
     if (pendingCloudError != null) throw pendingCloudError!;
+    if (!SettingsService.cachedSyncEnabled) return;
+    if (_cloudPath == null || _cloudPending) {
+      throw PlatformException(
+        code: _cloudPending ? 'cloud_pending' : 'cloud_unavailable',
+      );
+    }
+    await _recordSyncRequest(attemptedAt, completed: true);
   }
 
   static Future<Map<String, dynamic>> exportRecoveryArchive() async => {

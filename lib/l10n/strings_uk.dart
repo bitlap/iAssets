@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsUk = {
+  "syncLastSuccess": "Остання успішна синхронізація",
+  "syncLastAttempt": "Остання спроба",
+  "syncTimeHint":
+      "Час стосується ручних запитів на цьому пристрої, а не отримання даних іншими.",
+  "syncTimeUnavailable": "Час синхронізації недоступний",
+
   "syncRetryAction": "Синхронізувати знову",
   "syncRetryDescription":
       "Підключіться до iCloud знову, надішліть локальні зміни й отримайте оновлення з хмари.",

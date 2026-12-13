@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFa = {
+  "syncLastSuccess": "آخرین همگام‌سازی موفق",
+  "syncLastAttempt": "آخرین تلاش",
+  "syncTimeHint":
+      "زمان‌ها مربوط به درخواست‌های دستی این دستگاه است، نه دریافت داده در دستگاه‌های دیگر.",
+  "syncTimeUnavailable": "زمان همگام‌سازی در دسترس نیست",
+
   "syncRetryAction": "همگام‌سازی دوباره",
   "syncRetryDescription":
       "برای بارگذاری تغییرات محلی و خواندن به‌روزرسانی‌های ابری، دوباره به iCloud وصل شوید.",

@@ -1,6 +1,12 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "syncLastSuccess": "סנכרון מוצלח אחרון",
+  "syncLastAttempt": "ניסיון סנכרון אחרון",
+  "syncTimeHint":
+      "הזמנים מתייחסים לבקשות ידניות במכשיר זה, ולא לקבלת הנתונים במכשירים אחרים.",
+  "syncTimeUnavailable": "זמני הסנכרון אינם זמינים",
+
   "syncRetryAction": "סנכרון מחדש",
   "syncRetryDescription":
       "יש להתחבר מחדש ל-iCloud כדי להעלות שינויים מקומיים ולקרוא עדכונים מהענן.",
