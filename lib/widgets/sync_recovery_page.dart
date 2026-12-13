@@ -609,8 +609,20 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                       Icon(_kindIcon(kind), size: 20, color: AppColors.accent),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(
-                          '${_kindLabel(kind)}(${records.length})',
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(text: _kindLabel(kind)),
+                              TextSpan(
+                                text: '(${records.length})',
+                                style: TextStyles.body13.copyWith(
+                                  fontSize: 14,
+                                  color: AppColors.textSecondary,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                              ),
+                            ],
+                          ),
                           style: TextStyles.sectionTitle,
                         ),
                       ),
