@@ -846,4 +846,17 @@ const Map<String, String> stringsTh = {
   'daysRemainingFew': 'เหลืออีก {days} วัน',
   'dividendRecordCountTwo': 'บันทึกการจ่ายเงินปันผล',
   'dividendRecordCountFew': 'บันทึกการจ่ายเงินปันผล',
+  "operationNetwork": "เชื่อมต่อเครือข่ายไม่สำเร็จ โปรดลองอีกครั้ง",
+  "operationTimeout": "คำขอหมดเวลา โปรดลองอีกครั้ง",
+  "operationInvalidData": "ไฟล์หรือข้อมูลที่ป้อนไม่ถูกต้อง",
+  "operationPermission": "ไม่สามารถเข้าถึงไฟล์หรือตำแหน่งจัดเก็บนี้ได้",
+  "operationStorageFull": "พื้นที่จัดเก็บอุปกรณ์เต็ม",
+  "operationFileMissing": "ไม่พบไฟล์หรือเข้าถึงไม่ได้",
+  "operationStorageError": "อ่านหรือเขียนข้อมูลในเครื่องไม่ได้ โปรดลองอีกครั้ง",
+  "operationUnknownError": "ระบุสาเหตุไม่ได้ โปรดลองอีกครั้ง",
+  "operationCompleted": "ดำเนินการเสร็จแล้ว",
+  "operationCloudPending": "บันทึกบนอุปกรณ์แล้ว แต่การซิงค์ iCloud ยังไม่เสร็จ",
+  "operationReadOnly": "ตำแหน่งจัดเก็บเป็นแบบอ่านอย่างเดียว",
+  "operationCloudReason":
+      "บันทึกในอุปกรณ์แล้ว แต่ยังไม่ได้ซิงค์ iCloud: {reason}",
 };

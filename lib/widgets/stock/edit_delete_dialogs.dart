@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../l10n/l10n.dart';
 import '../common/app_option_tile.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,7 @@ import 'trade_entry_sheet.dart';
 /// 加仓与减仓入口共用同一套交易表单及校验规则。
 class EditStockDialog extends StatelessWidget {
   final StockModel stock;
-  final void Function(StockModel, OperationRecord?, bool) onSave;
+  final FutureOr<void> Function(StockModel, OperationRecord?, bool) onSave;
   final List<OperationRecord> operationRecords;
   final bool isAdd;
   const EditStockDialog({
@@ -27,7 +28,7 @@ class EditStockDialog extends StatelessWidget {
     mode: isAdd
         ? (operationRecords.isEmpty ? TradeEntryMode.open : TradeEntryMode.add)
         : TradeEntryMode.reduce,
-    onTrade: (price, shares, fee, currency) {
+    onTrade: (price, shares, fee, currency) async {
       final closed = !isAdd && (shares - stock.shares).abs() < 1e-9;
       final action = closed
           ? TradeAction.close
@@ -47,7 +48,7 @@ class EditStockDialog extends StatelessWidget {
         ...operationRecords,
         record,
       ]);
-      onSave(updated, record, closed);
+      await onSave(updated, record, closed);
     },
   );
 }

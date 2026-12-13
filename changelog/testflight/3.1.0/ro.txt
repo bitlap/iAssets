@@ -1,0 +1,6 @@
+• Verificați notificările de succes și eroare: apar jos timp de 2 secunde și le înlocuiesc pe cele anterioare. Testați temele deschisă/întunecată, textul mare și tastatura.
+• Verificați păstrarea datelor după o salvare eșuată pentru reîncercare, raportarea succesului ștergerii doar după finalizare și notificările la reîncercarea istoricului activelor și la eșecul deschiderii linkurilor anunțurilor.
+
+Numele în limba engleză și anunțurile privind dividendele folosesc surse publice și pot lipsi, întârziate sau incorecte; acoperirea în timp real sau completă nu este garantată. VUG și alte ETF-uri pot lipsi în continuare anunțuri, care nu cresc automat activele. Formatul de rezervă 2 acceptă formatul 1; aplicațiile mai vechi nu pot importa copii de rezervă noi. Alte traduceri le lipsește recenzia umană în limba maternă. Actualizările pentru dispozitive reale, sincronizarea iCloud între dispozitive și achizițiile rămân neverificate. TestFlight folosește un sandbox și nu poate verifica eligibilitatea utilizatorului vechi de producție.
+
+https://github.com/bitlap/iAssets/issues

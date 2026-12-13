@@ -854,4 +854,19 @@ const Map<String, String> stringsVi = {
   'daysRemainingFew': '{days} ngày còn lại',
   'dividendRecordCountTwo': 'hồ sơ cổ tức',
   'dividendRecordCountFew': 'hồ sơ cổ tức',
+  "operationNetwork": "Kết nối mạng thất bại. Hãy thử lại.",
+  "operationTimeout": "Yêu cầu đã hết thời gian. Hãy thử lại.",
+  "operationInvalidData": "Tệp hoặc dữ liệu nhập không hợp lệ.",
+  "operationPermission": "Không thể truy cập tệp hoặc vị trí lưu trữ này.",
+  "operationStorageFull": "Bộ nhớ thiết bị đã đầy.",
+  "operationFileMissing": "Tệp không tồn tại hoặc không thể truy cập.",
+  "operationStorageError":
+      "Không thể đọc hoặc ghi dữ liệu cục bộ. Hãy thử lại.",
+  "operationUnknownError": "Không xác định được nguyên nhân. Hãy thử lại.",
+  "operationCompleted": "Đã hoàn tất",
+  "operationCloudPending":
+      "Đã lưu trên thiết bị; đồng bộ iCloud chưa hoàn tất.",
+  "operationReadOnly": "Vị trí lưu trữ chỉ cho phép đọc.",
+  "operationCloudReason":
+      "Đã lưu trên thiết bị này; iCloud chưa đồng bộ: {reason}",
 };

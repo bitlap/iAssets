@@ -881,4 +881,20 @@ const Map<String, String> stringsDe = {
   'daysRemainingFew': 'Noch {days} Tage',
   'dividendRecordCountTwo': 'Dividendenbuchungen',
   'dividendRecordCountFew': 'Dividendenbuchungen',
+  "operationNetwork": "Netzwerkverbindung fehlgeschlagen. Erneut versuchen.",
+  "operationTimeout": "Zeitüberschreitung. Erneut versuchen.",
+  "operationInvalidData": "Datei oder Eingabedaten sind ungültig.",
+  "operationPermission":
+      "Kein Zugriff auf diese Datei oder diesen Speicherort.",
+  "operationStorageFull": "Der Gerätespeicher ist voll.",
+  "operationFileMissing": "Die Datei fehlt oder ist nicht zugänglich.",
+  "operationStorageError":
+      "Lokale Daten konnten nicht gelesen oder geschrieben werden. Erneut versuchen.",
+  "operationUnknownError": "Die Ursache ist unbekannt. Erneut versuchen.",
+  "operationCompleted": "Abgeschlossen",
+  "operationCloudPending":
+      "Auf dem Gerät gespeichert; iCloud-Synchronisierung unvollständig.",
+  "operationReadOnly": "Der Speicherort ist schreibgeschützt.",
+  "operationCloudReason":
+      "Auf diesem Gerät gespeichert; iCloud noch nicht synchronisiert: {reason}",
 };

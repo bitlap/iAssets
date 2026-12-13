@@ -18,6 +18,48 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage('zh'));
+  for (final brightness in Brightness.values) {
+    testWidgets('操作记录手动重试提示实际结果，首次加载保持安静：$brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      AppColors.applyBrightness(brightness);
+      final state = File('${storage.path}/asset_state.json');
+      late String valid;
+      await tester.runAsync(() async {
+        await IcloudStorage.saveAssets([], restoredActivity: []);
+        valid = await state.readAsString();
+        await state.writeAsString('{invalid');
+      });
+      addTearDown(() => state.writeAsString(valid));
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: const AssetActivityPage(),
+        ),
+      );
+      await settleStorage(tester);
+      expect(find.text(L10n.t('activityRetry')), findsOneWidget);
+      expect(find.text(L10n.t('operationInvalidData')), findsNothing);
+      await tester.runAsync(() async {
+        await tester.tap(find.text(L10n.t('activityRetry')));
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('operationInvalidData')), findsOneWidget);
+      expect(find.text(L10n.t('operationCompleted')), findsNothing);
+      await tester.runAsync(() async {
+        await state.writeAsString(valid);
+        await tester.tap(find.text(L10n.t('activityRetry')));
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('operationCompleted')), findsOneWidget);
+      expect(find.text(L10n.t('operationInvalidData')), findsNothing);
+      expect(find.text(L10n.t('activityRetry')), findsNothing);
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text(L10n.t('operationCompleted')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
   testWidgets('记录筛选、卡片和详情逐行使用统一间距并适配大字体', (tester) async {
     L10n.applyLanguage('zh');
     tester.view.devicePixelRatio = 1;

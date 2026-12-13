@@ -13,6 +13,7 @@ import '../common/dialog_utils.dart';
 import '../common/form_sheet.dart';
 import 'stock_entry_header.dart';
 import '../../utils/center_toast.dart';
+import '../common/operation_feedback_anchor.dart';
 
 /// 校正最终持仓，不创建虚构买卖。保存失败保留输入，成功后由弹窗关闭。
 class PositionAdjustmentSheet extends StatefulWidget {
@@ -107,10 +108,18 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
       }
     } catch (e) {
       if (mounted) {
+        CenterToast.error(
+          context,
+          e is PositionChangedException
+              ? L10n.t('positionAdjustmentStale')
+              : CenterToast.failureText(e),
+        );
+      }
+      if (mounted) {
         setState(
           () => _saveError = e is PositionChangedException
               ? L10n.t('positionAdjustmentStale')
-              : L10n.t('fileBrowserSaveFail'),
+              : CenterToast.failureText(e),
         );
       }
     } finally {
@@ -204,30 +213,32 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
               ),
             ),
             const AppDivider(height: 1),
-            Padding(
-              padding: const EdgeInsets.all(AppFormSpacing.inset),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (_saveError != null || (_edited && !_valid)) ...[
-                    Text(
-                      _saveError ?? L10n.t('positionInvalidInput'),
-                      style: TextStyles.body13.copyWith(
-                        color: AppColors.danger,
+            OperationFeedbackAnchor(
+              child: Padding(
+                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_saveError != null || (_edited && !_valid)) ...[
+                      Text(
+                        _saveError ?? L10n.t('positionInvalidInput'),
+                        style: TextStyles.body13.copyWith(
+                          color: AppColors.danger,
+                        ),
                       ),
+                      const SizedBox(height: AppFormSpacing.label),
+                    ],
+                    confirmButton(
+                      key: const ValueKey('position-save'),
+                      onTap: _changed && !_saving ? _save : null,
+                      loading: _saving,
+                      autoLoading: false,
+                      text: AppConfig.btnSave,
+                      bgColor: AppColors.primaryButton,
                     ),
-                    const SizedBox(height: AppFormSpacing.label),
                   ],
-                  confirmButton(
-                    key: const ValueKey('position-save'),
-                    onTap: _changed && !_saving ? _save : null,
-                    loading: _saving,
-                    autoLoading: false,
-                    text: AppConfig.btnSave,
-                    bgColor: AppColors.primaryButton,
-                  ),
-                ],
+                ),
               ),
             ),
           ],

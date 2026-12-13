@@ -1,3 +1,5 @@
+import '../../utils/center_toast.dart';
+import '../common/operation_feedback_anchor.dart';
 import '../../utils/date_time_util.dart';
 import '../common/form_change_tracker.dart';
 import 'dart:async';
@@ -73,6 +75,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     if (_dividend) ...[DateUtils.dateOnly(_date), _tax, _actualReceived],
   ];
   bool get _canSave => _changes.hasChanges(_draft) && _error == null;
+  String? _saveError;
   late DateTime _date;
   double _tax = .1;
   String _feeType = SettingsService.feeTypeFixed;
@@ -237,9 +240,15 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
           secid: widget.stock.secid,
         );
         final quotes = await StockQuoteService().getStockQuotesBatch([request]);
-        if (!canApply()) return;
+        if (!canApply() || !mounted) return;
         final quote = quotes[widget.stock.secid];
-        if (quote == null) return;
+        if (quote == null) {
+          CenterToast.warning(
+            context,
+            '${L10n.t('entryReferencePrice')}\n${L10n.t('analysisUnavailable')}',
+          );
+          return;
+        }
         price = quote.currentPrice;
         sourceCurrency = quote.currency;
       }
@@ -250,7 +259,14 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
             currency,
           ) ??
           await ExchangeRateService().conversionRate(sourceCurrency, currency);
-      if (!canApply() || rate == null) return;
+      if (!canApply() || !mounted) return;
+      if (rate == null) {
+        CenterToast.warning(
+          context,
+          '${L10n.t('entryReferencePrice')}\n${L10n.t('exchangeRateMissing')}',
+        );
+        return;
+      }
       final converted = price * rate;
       if (!converted.isFinite || converted <= 0) return;
       // 按钮与输入框使用同一份行情、币种和精度，避免刷新后显示旧参考价。
@@ -258,7 +274,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       _referenceCurrency = currency;
       _price.text = CurrencyUtil.formatInput(converted);
       setState(() {});
-    } catch (_) {
+      CenterToast.success(context, L10n.t('operationCompleted'));
+    } catch (error) {
+      if (mounted && canApply()) CenterToast.failure(context, error);
       // 刷新或汇率换算不可用时，保留用户输入的价格及币种。
     }
   }
@@ -269,6 +287,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     if (_error != null) return;
     setState(() {
       _saving = true;
+      _saveError = null;
       _confirming = _closed;
     });
     try {
@@ -310,6 +329,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       } else {
         await widget.onTrade?.call(_p!, _q!, _f!, _currency);
       }
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
     } finally {
       if (mounted) {
         setState(() {
@@ -696,20 +717,40 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
               ),
             ),
             const AppDivider(height: 1),
-            Padding(
-              padding: const EdgeInsets.all(AppFormSpacing.inset),
-              child: SizedBox(
-                width: double.infinity,
-                child: Semantics(
-                  key: const ValueKey('trade-submit'),
-                  button: true,
-                  child: confirmButton(
-                    onTap: _saving || !_canSave ? null : _submit,
-                    loading: _saving && !_confirming,
-                    autoLoading: false,
-                    bgColor: AppColors.primaryButton,
-                    text: AppConfig.btnSave,
-                  ),
+            OperationFeedbackAnchor(
+              onFailure: (text) {
+                if (_saving && mounted) setState(() => _saveError = text);
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_saveError != null) ...[
+                      Text(
+                        _saveError!,
+                        style: TextStyles.body13.copyWith(
+                          color: AppColors.danger,
+                        ),
+                      ),
+                      const SizedBox(height: AppFormSpacing.label),
+                    ],
+                    SizedBox(
+                      width: double.infinity,
+                      child: Semantics(
+                        key: const ValueKey('trade-submit'),
+                        button: true,
+                        child: confirmButton(
+                          onTap: _saving || !_canSave ? null : _submit,
+                          loading: _saving && !_confirming,
+                          autoLoading: false,
+                          bgColor: AppColors.primaryButton,
+                          text: AppConfig.btnSave,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

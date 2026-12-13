@@ -1,0 +1,6 @@
+• Ověřte oznámení o úspěchu a chybě: zobrazují se dole na 2 sekundy a nová nahrazují předchozí. Vyzkoušejte světlý/tmavý motiv, velký text a klávesnici.
+• Ověřte zachování vstupu po chybě uložení pro opakování, úspěch smazání až po dokončení a oznámení při opakování načtení aktivity aktiv a neúspěšném otevření odkazů oznámení.
+
+Anglické názvy a oznámení o dividendách využívají veřejné zdroje a mohou chybět, být opožděné nebo nesprávné; není zaručeno úplné pokrytí v reálném čase. VUG a další ETF mohou stále postrádat oznámení, která automaticky nenavyšují aktiva. Záložní formát 2 přijímá formát 1; starší aplikace nemohou importovat nové zálohy. Jiné překlady postrádají kontrolu v lidském rodném jazyce. Aktualizace skutečných zařízení, synchronizace iCloud mezi zařízeními a nákupy zůstávají neověřené. TestFlight používá sandbox a nemůže ověřit způsobilost produkčního staršího uživatele.
+
+https://github.com/bitlap/iAssets/issues

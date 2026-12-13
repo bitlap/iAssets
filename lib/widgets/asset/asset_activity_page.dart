@@ -39,7 +39,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load({bool notify = false}) async {
     try {
       // 筛选也包含尚无操作记录的现有资产，查看记录不触发自动转存。
       final assets = await IcloudStorage.loadAssets(renewDeposits: false);
@@ -58,8 +58,12 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           _failed = false;
         });
       }
-    } catch (_) {
+      if (notify && mounted) {
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      }
+    } catch (error) {
       if (mounted) {
+        if (notify) CenterToast.failure(context, error);
         setState(() {
           _loading = false;
           _failed = true;
@@ -161,7 +165,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         title: Text(L10n.t('activityTitle'), style: TextStyles.appBarTitle),
       ),
       body: RefreshIndicator(
-        onRefresh: _load,
+        onRefresh: () => _load(notify: true),
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
@@ -283,7 +287,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                 hasScrollBody: false,
                 child: Center(
                   child: TextButton(
-                    onPressed: _load,
+                    onPressed: () => _load(notify: true),
                     child: Text(L10n.t('activityRetry')),
                   ),
                 ),
@@ -557,11 +561,12 @@ class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
         CenterToast.saved(context);
         Navigator.pop(context);
       }
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
+        CenterToast.failure(context, error);
         setState(() {
           _saving = false;
-          _error = L10n.t('assetSaveFailed');
+          _error = CenterToast.failureText(error);
         });
       }
     }

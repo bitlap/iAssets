@@ -862,4 +862,20 @@ const Map<String, String> stringsSv = {
   'daysRemainingFew': '{days} dagar kvar',
   'dividendRecordCountTwo': 'utdelningsposter',
   'dividendRecordCountFew': 'utdelningsposter',
+  "operationNetwork": "Nätverksanslutningen misslyckades. Försök igen.",
+  "operationTimeout": "Begäran tog för lång tid. Försök igen.",
+  "operationInvalidData": "Filen eller indata är ogiltig.",
+  "operationPermission":
+      "Det går inte att komma åt filen eller lagringsplatsen.",
+  "operationStorageFull": "Enhetens lagring är full.",
+  "operationFileMissing": "Filen saknas eller är inte tillgänglig.",
+  "operationStorageError":
+      "Lokala data kunde inte läsas eller skrivas. Försök igen.",
+  "operationUnknownError": "Orsaken kunde inte fastställas. Försök igen.",
+  "operationCompleted": "Klart",
+  "operationCloudPending":
+      "Sparat på enheten; iCloud-synkroniseringen är ofullständig.",
+  "operationReadOnly": "Lagringsplatsen är skrivskyddad.",
+  "operationCloudReason":
+      "Sparat på enheten; iCloud har inte synkroniserats: {reason}",
 };

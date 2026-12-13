@@ -92,9 +92,11 @@ class _BackupDialogState extends State<BackupDialog> {
 
     if (!parentCtx.mounted) return;
     bool ok;
+    Object? exportError;
     try {
-      ok = await BackupService.exportToFile(targetPath);
-    } catch (_) {
+      ok = await BackupService.exportToFile(targetPath, throwOnError: true);
+    } catch (error) {
+      exportError = error;
       ok = false;
     }
     if (!parentCtx.mounted) return;
@@ -103,7 +105,12 @@ class _BackupDialogState extends State<BackupDialog> {
       CenterToast.success(parentCtx, StockConfig.backupExportSuccess);
     } else {
       // ignore: use_build_context_synchronously
-      CenterToast.error(parentCtx, StockConfig.backupExportFail);
+      if (!parentCtx.mounted) return;
+      CenterToast.failure(
+        parentCtx,
+        exportError ?? StateError('export'),
+        message: StockConfig.backupExportFail,
+      );
     }
   }
 
@@ -125,7 +132,7 @@ class _BackupDialogState extends State<BackupDialog> {
       jsonText = await File(selectedPath).readAsString();
     } catch (e) {
       // ignore: use_build_context_synchronously
-      CenterToast.error(parentCtx, StockConfig.backupImportFail);
+      CenterToast.failure(parentCtx, e, message: StockConfig.backupImportFail);
       return;
     }
 
@@ -134,29 +141,39 @@ class _BackupDialogState extends State<BackupDialog> {
       data = jsonDecode(jsonText) as Map<String, dynamic>;
     } catch (e) {
       // ignore: use_build_context_synchronously
-      CenterToast.error(parentCtx, StockConfig.backupImportFail);
+      CenterToast.failure(parentCtx, e, message: StockConfig.backupImportFail);
       return;
     }
 
     if (!BackupService.validateImportData(data)) {
       // ignore: use_build_context_synchronously
-      CenterToast.error(parentCtx, StockConfig.backupImportFail);
+      if (!parentCtx.mounted) return;
+      CenterToast.failure(
+        parentCtx,
+        const FormatException(),
+        message: StockConfig.backupImportFail,
+      );
       return;
     }
 
     try {
-      final ok = await BackupService.importAll(data);
+      final ok = await BackupService.importAll(data, throwOnError: true);
       if (ok) {
         // ignore: use_build_context_synchronously
         CenterToast.success(parentCtx, StockConfig.backupImportSuccess);
         widget.onDataChanged?.call();
       } else {
         // ignore: use_build_context_synchronously
-        CenterToast.error(parentCtx, StockConfig.backupImportFail);
+        if (!parentCtx.mounted) return;
+        CenterToast.failure(
+          parentCtx,
+          const FormatException(),
+          message: StockConfig.backupImportFail,
+        );
       }
     } catch (e) {
       // ignore: use_build_context_synchronously
-      CenterToast.error(parentCtx, StockConfig.backupImportFail);
+      CenterToast.failure(parentCtx, e, message: StockConfig.backupImportFail);
     }
   }
 
@@ -177,7 +194,7 @@ class _BackupDialogState extends State<BackupDialog> {
     if (mounted) Navigator.pop(context);
 
     try {
-      final ok = await BackupService.rollbackFromBackup();
+      final ok = await BackupService.rollbackFromBackup(throwOnError: true);
       if (ok) {
         // ignore: use_build_context_synchronously
         CenterToast.success(parentCtx, StockConfig.backupRollbackSuccess);
@@ -188,7 +205,12 @@ class _BackupDialogState extends State<BackupDialog> {
       }
     } catch (e) {
       // ignore: use_build_context_synchronously
-      CenterToast.error(parentCtx, StockConfig.backupRollbackFail);
+      if (!parentCtx.mounted) return;
+      CenterToast.failure(
+        parentCtx,
+        e,
+        message: StockConfig.backupRollbackFail,
+      );
     }
   }
 }

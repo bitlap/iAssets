@@ -869,4 +869,20 @@ const Map<String, String> stringsRo = {
   'daysRemainingFew': '{days} zile rămase',
   'dividendRecordCountTwo': 'înregistrări de dividende',
   'dividendRecordCountFew': 'înregistrări de dividende',
+  "operationNetwork": "Conexiunea la rețea a eșuat. Reîncercați.",
+  "operationTimeout": "Cererea a expirat. Reîncercați.",
+  "operationInvalidData": "Fișierul sau datele introduse sunt invalide.",
+  "operationPermission":
+      "Nu se poate accesa acest fișier sau locația de stocare.",
+  "operationStorageFull": "Stocarea dispozitivului este plină.",
+  "operationFileMissing": "Fișierul lipsește sau nu este accesibil.",
+  "operationStorageError":
+      "Datele locale nu pot fi citite sau scrise. Reîncercați.",
+  "operationUnknownError": "Cauza nu a putut fi stabilită. Reîncercați.",
+  "operationCompleted": "Finalizat",
+  "operationCloudPending":
+      "Salvat pe dispozitiv; sincronizarea iCloud este incompletă.",
+  "operationReadOnly": "Locația de stocare este doar pentru citire.",
+  "operationCloudReason":
+      "Salvat pe acest dispozitiv; iCloud nu s-a sincronizat: {reason}",
 };

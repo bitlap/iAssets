@@ -1,0 +1,6 @@
+• Sprawdź komunikaty sukcesu i błędu: są wyświetlane na dole przez 2 sekundy, a nowe zastępują poprzednie. Przetestuj jasny/ciemny motyw, duży tekst i klawiaturę.
+• Sprawdź, czy błąd zapisu zachowuje dane do ponowienia, usunięcie zgłasza sukces dopiero po zakończeniu, a ponowne próby w historii aktywów i błędy otwierania linków do ogłoszeń wyświetlają komunikat.
+
+Nazwy angielskie i ogłoszenia o dywidendzie pochodzą ze źródeł publicznych i mogą ich brakować, być opóźnione lub nieprawidłowe; Nie gwarantuje się zasięgu w czasie rzeczywistym ani pełnego zasięgu. VUG i innym ETF-om może w dalszym ciągu brakować ogłoszeń, które nie zwiększają automatycznie aktywów. Format kopii zapasowej 2 akceptuje format 1; starsze aplikacje nie mogą importować nowych kopii zapasowych. W innych tłumaczeniach brakuje sprawdzenia w języku ojczystym człowieka. Aktualizacje na rzeczywistych urządzeniach, synchronizacja między urządzeniami iCloud i zakupy pozostają niezweryfikowane. TestFlight korzysta z piaskownicy i nie może zweryfikować uprawnień starszych użytkowników produkcyjnych.
+
+https://github.com/bitlap/iAssets/issues

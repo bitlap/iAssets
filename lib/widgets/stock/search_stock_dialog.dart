@@ -23,7 +23,8 @@ import 'stock_style.dart';
 /// 股票搜索弹窗 - 支持按名称/代码搜索多个市场
 class SearchStockDialog extends StatefulWidget {
   /// 选中股票后的回调，返回新构建的 StockModel 和建仓操作记录
-  final void Function(StockModel stock, OperationRecord buyRecord) onStockAdded;
+  final FutureOr<void> Function(StockModel stock, OperationRecord buyRecord)
+  onStockAdded;
 
   /// 当前已持有的股票代码列表，用于去重
   final Set<String> existingSymbols;
@@ -214,13 +215,56 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
     // 弹出输入价格和股数的弹窗
     if (!mounted) return;
-    final result = await showModalBottomSheet<Map<String, dynamic>>(
+    await showModalBottomSheet<void>(
       context: context,
       sheetAnimationStyle: appSheetAnimationStyle(context),
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _AddStockConfirmDialog(
+      builder: (sheetContext) => _AddStockConfirmDialog(
+        onSave: (result) async {
+          final price = result['price'] as double;
+          final shares = result['shares'] as double;
+          final fee = result['fee'] as double? ?? 0.0;
+          final totalValue = price * shares;
+
+          final stockModel = StockModel(
+            symbol: stock.code,
+            companyName: stock.originalName,
+            englishName: stock.englishName,
+            currentPrice: defaultPrice > 0
+                ? defaultPrice
+                : price, // 优先使用真实价格，回退到用户输入
+            shares: shares,
+            totalValue: defaultPrice > 0
+                ? defaultPrice * shares
+                : totalValue, // 使用真实价格计算总金额
+            profitLossPercent: 0.0, // 刚建仓，盈亏为0
+            profitLossAmount: 0.0,
+            isPositive: true,
+            logoUrl: StockQuoteService.getLogoUrl(stock.code, stock.market),
+            marketType: stock.market,
+            changePercent: quote?.changePercent ?? 0.0,
+            currency: result['currency'] as String,
+            secid: stock.secid,
+          );
+
+          // 创建建仓操作记录
+          final buyRecord = OperationRecord(
+            date: DateTime.now(),
+            type: StockConfig.opBuyType,
+            description: '${StockConfig.opOpenPosition} ${stock.code}',
+            action: TradeAction.open,
+            amount: price,
+            shares: shares,
+            fee: fee,
+          );
+
+          if (widget.canAddStock?.call() == false) return;
+          await widget.onStockAdded(stockModel, buyRecord);
+          if (sheetContext.mounted) Navigator.pop(sheetContext);
+          if (mounted) Navigator.pop(context);
+        },
         stockCode: stock.code,
         stockName: stock.name,
         market: stock.market,
@@ -230,48 +274,6 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
         canSelectCurrency: quote == null && MarketUtil.isUKMarket(stock.market),
       ),
     );
-
-    if (result == null) return; // 用户取消
-
-    final price = result['price'] as double;
-    final shares = result['shares'] as double;
-    final fee = result['fee'] as double? ?? 0.0;
-    final totalValue = price * shares;
-
-    final stockModel = StockModel(
-      symbol: stock.code,
-      companyName: stock.originalName,
-      englishName: stock.englishName,
-      currentPrice: defaultPrice > 0 ? defaultPrice : price, // 优先使用真实价格，回退到用户输入
-      shares: shares,
-      totalValue: defaultPrice > 0
-          ? defaultPrice * shares
-          : totalValue, // 使用真实价格计算总金额
-      profitLossPercent: 0.0, // 刚建仓，盈亏为0
-      profitLossAmount: 0.0,
-      isPositive: true,
-      logoUrl: StockQuoteService.getLogoUrl(stock.code, stock.market),
-      marketType: stock.market,
-      changePercent: quote?.changePercent ?? 0.0,
-      currency: result['currency'] as String,
-      secid: stock.secid,
-    );
-
-    // 创建建仓操作记录
-    final buyRecord = OperationRecord(
-      date: DateTime.now(),
-      type: StockConfig.opBuyType,
-      description: '${StockConfig.opOpenPosition} ${stock.code}',
-      action: TradeAction.open,
-      amount: price,
-      shares: shares,
-      fee: fee,
-    );
-
-    if (widget.canAddStock?.call() == false) return;
-    widget.onStockAdded(stockModel, buyRecord);
-    if (!mounted) return;
-    Navigator.of(context).pop();
   }
 
   @override
@@ -750,10 +752,12 @@ class FlexibleChild extends StatelessWidget {
 
 /// 开仓与后续加减仓共用同一套交易表单。
 class _AddStockConfirmDialog extends StatelessWidget {
+  final Future<void> Function(Map<String, dynamic>) onSave;
   final String stockCode, stockName, market, currency;
   final double defaultPrice;
   final bool canSelectCurrency;
   const _AddStockConfirmDialog({
+    required this.onSave,
     required this.stockCode,
     required this.stockName,
     required this.market,
@@ -778,7 +782,7 @@ class _AddStockConfirmDialog extends StatelessWidget {
     ),
     mode: TradeEntryMode.open,
     canSelectCurrency: canSelectCurrency,
-    onTrade: (price, shares, fee, currency) => Navigator.pop(context, {
+    onTrade: (price, shares, fee, currency) => onSave({
       'price': price,
       'shares': shares,
       'fee': fee,

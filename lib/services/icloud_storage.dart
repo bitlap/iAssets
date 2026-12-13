@@ -18,6 +18,13 @@ import 'settings_service.dart';
 class IcloudStorage {
   static const _channel = MethodChannel('org.bitlap.assets/icloud');
 
+  // 记录真实文件同步失败；本地提交仍然成功，UI 不得误报为云端已同步。
+  static final Map<String, Object> _cloudWriteErrors = {};
+  static Object? get pendingCloudError =>
+      SettingsService.cachedSyncEnabled && _cloudWriteErrors.isNotEmpty
+      ? _cloudWriteErrors.values.first
+      : null;
+
   static String? _cloudPath;
   static String? _localPath;
 
@@ -51,15 +58,26 @@ class IcloudStorage {
     Map<String, List<DividendRecord>>? dividendRecords,
   ) async {
     await ensureInit();
-    await writeJson(_localPath!, stocksFile, stocksToJson(stocks));
+    await writeJson(
+      _localPath!,
+      stocksFile,
+      stocksToJson(stocks),
+      requireSuccess: true,
+    );
     if (records != null) {
-      await writeJson(_localPath!, recordsFile, recordsToJson(records));
+      await writeJson(
+        _localPath!,
+        recordsFile,
+        recordsToJson(records),
+        requireSuccess: true,
+      );
     }
     if (dividendRecords != null) {
       await writeJson(
         _localPath!,
         dividendRecordsFile,
         dividendRecordsToJson(dividendRecords),
+        requireSuccess: true,
       );
     }
     await _syncToCloud(stocksFile);
@@ -185,7 +203,9 @@ class IcloudStorage {
     final cloud = File('$_cloudPath/$name');
     try {
       await cloud.writeAsString(await local.readAsString());
+      _cloudWriteErrors.remove(name);
     } catch (e) {
+      _cloudWriteErrors[name] = e;
       debugPrint(
         '[${DateTime.now().toString().substring(11, 19)}][iCloud] ===> 同步到 iCloud 失败: $name - $e',
       );

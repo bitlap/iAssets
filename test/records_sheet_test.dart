@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:assets/widgets/common/sensitive_text.dart';
 import 'package:assets/widgets/stock/stock_entry_header.dart';
 import 'package:assets/widgets/stock/stock_logo.dart';
@@ -38,6 +39,61 @@ void main() {
   late Directory storage;
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
+
+  for (final succeeds in [false, true]) {
+    testWidgets('删除派息等待持久化完成，失败保留记录且不误报成功：$succeeds', (tester) async {
+      L10n.applyLanguage('zh');
+      final pending = Completer<void>();
+      var calls = 0;
+      await tester.pumpWidget(
+        recordHost(
+          Brightness.light,
+          RecordsDialog(
+            stock: stock(),
+            kind: StockRecordKind.dividends,
+            dividendRecords: [dividend()],
+            onDeleteDividendRecord: (_, _) {
+              calls++;
+              return pending.future;
+            },
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Dismissible), const Offset(-600, 0));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppConfig.btnDelete));
+      await tester.pumpAndSettle();
+      expect(calls, 1);
+      expect(find.byType(Dismissible), findsOneWidget);
+      expect(find.text(L10n.t('resultDeleteSuccess')), findsNothing);
+      if (succeeds) {
+        pending.complete();
+      } else {
+        pending.completeError(
+          const FileSystemException('fixture', '', OSError('full', 28)),
+        );
+      }
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          L10n.t(succeeds ? 'resultDeleteSuccess' : 'operationStorageFull'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.byType(Dismissible),
+        succeeds ? findsNothing : findsOneWidget,
+      );
+      if (!succeeds) {
+        expect(find.text(L10n.t('resultDeleteSuccess')), findsNothing);
+      }
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 
   for (final brightness in Brightness.values) {
     testWidgets('独立记录列表在全部语言、小屏大字体下等高且可滚动：$brightness', (tester) async {

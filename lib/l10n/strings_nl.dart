@@ -867,4 +867,19 @@ const Map<String, String> stringsNl = {
   'daysRemainingFew': 'Nog {days} dagen',
   'dividendRecordCountTwo': 'dividendrecords',
   'dividendRecordCountFew': 'dividendrecords',
+  "operationNetwork": "Netwerkverbinding mislukt. Probeer opnieuw.",
+  "operationTimeout": "Het verzoek is verlopen. Probeer opnieuw.",
+  "operationInvalidData": "Het bestand of de invoer is ongeldig.",
+  "operationPermission": "Geen toegang tot dit bestand of deze opslaglocatie.",
+  "operationStorageFull": "De apparaatopslag is vol.",
+  "operationFileMissing": "Het bestand ontbreekt of is niet toegankelijk.",
+  "operationStorageError":
+      "Lokale gegevens konden niet worden gelezen of geschreven. Probeer opnieuw.",
+  "operationUnknownError": "De oorzaak is onbekend. Probeer opnieuw.",
+  "operationCompleted": "Voltooid",
+  "operationCloudPending":
+      "Op dit apparaat opgeslagen; iCloud-synchronisatie is onvolledig.",
+  "operationReadOnly": "De opslaglocatie is alleen-lezen.",
+  "operationCloudReason":
+      "Op dit apparaat opgeslagen; iCloud is niet gesynchroniseerd: {reason}",
 };

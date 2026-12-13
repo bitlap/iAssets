@@ -4,6 +4,7 @@
 
 ## 版本记录
 
+- [3.1.0](3.1.0.md)（尚未发布）：统一底部操作提示、保存失败重试及删除结果反馈。
 - [3.0.0](3.0.0.md)：分析与股息日历、持仓校正、资产操作记录及统一的界面与数据保护。
 - [2.2.0](2.2.0.md)：定期本息及自动转存、同模板修改分类、33 种语言和卡片布局改进。
 - [2.1.0](2.1.0.md)：应用锁、隐藏金额和资产组件。
@@ -36,5 +37,5 @@
 - 按 [Changelog 写作规则](../RELEASE_CHECKLIST.md#changelog-写作规则) 简述用户能感知的变化，保持各语言主题及顺序一致。
 - `python3 scripts/check_release_notes.py` 核对当前版本的三语、条目数量、全部 App 语言的产品描述及商店字段长度、语言映射与标题一致性。
 - `python3 scripts/test_release_notes.py` 验证缺失语言、英文回退及缺失产品文案等情况会被拒绝。
-- `python3 scripts/github_release_notes.py --version 3.0.0` 提取 GitHub 使用的中简、中繁和英文；`python3 scripts/test_github_release_notes.py` 验证筛选及缺失语言检查。
+- `python3 scripts/github_release_notes.py --version 3.1.0` 提取 GitHub 使用的中简、中繁和英文；`python3 scripts/test_github_release_notes.py` 验证筛选及缺失语言检查。
 - 自动化不代替母语校对、真机测试或后台发布验证；实现、测试日志和提交记录写入发布检查记录。

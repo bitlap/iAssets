@@ -58,7 +58,8 @@ class RecordsDialog extends StatefulWidget {
   final StockRecordKind kind;
   final List<OperationRecord> operationRecords;
   final List<DividendRecord> dividendRecords;
-  final void Function(String symbol, int index)? onDeleteDividendRecord;
+  final FutureOr<void> Function(String symbol, int index)?
+  onDeleteDividendRecord;
   final FutureOr<void> Function(
     String symbol,
     int index,
@@ -119,9 +120,13 @@ class _RecordsDialogState extends State<RecordsDialog> {
             stock: widget.stock,
             dividendRecords: _dividends,
             operationRecords: widget.operationRecords,
-            onDeleteRecord: (symbol, index) {
-              setState(() => _dividends = List.of(_dividends)..removeAt(index));
-              widget.onDeleteDividendRecord?.call(symbol, index);
+            onDeleteRecord: (symbol, index) async {
+              await widget.onDeleteDividendRecord?.call(symbol, index);
+              if (mounted) {
+                setState(
+                  () => _dividends = List.of(_dividends)..removeAt(index),
+                );
+              }
             },
             onEditRecord: (symbol, index, updated) async {
               await widget.onEditDividendRecord?.call(symbol, index, updated);

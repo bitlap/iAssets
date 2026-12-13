@@ -861,4 +861,20 @@ const Map<String, String> stringsId = {
   'daysRemainingFew': '{days} hari tersisa',
   'dividendRecordCountTwo': 'catatan dividen',
   'dividendRecordCountFew': 'catatan dividen',
+  "operationNetwork": "Koneksi jaringan gagal. Coba lagi.",
+  "operationTimeout": "Permintaan kehabisan waktu. Coba lagi.",
+  "operationInvalidData": "File atau data masukan tidak valid.",
+  "operationPermission":
+      "Tidak dapat mengakses file atau lokasi penyimpanan ini.",
+  "operationStorageFull": "Penyimpanan perangkat penuh.",
+  "operationFileMissing": "File tidak ada atau tidak dapat diakses.",
+  "operationStorageError":
+      "Tidak dapat membaca atau menulis data lokal. Coba lagi.",
+  "operationUnknownError": "Penyebab tidak dapat ditentukan. Coba lagi.",
+  "operationCompleted": "Selesai",
+  "operationCloudPending":
+      "Disimpan di perangkat; sinkronisasi iCloud belum selesai.",
+  "operationReadOnly": "Lokasi penyimpanan hanya dapat dibaca.",
+  "operationCloudReason":
+      "Disimpan di perangkat ini; iCloud belum disinkronkan: {reason}",
 };

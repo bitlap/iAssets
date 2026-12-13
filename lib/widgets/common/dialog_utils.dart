@@ -1,4 +1,5 @@
 import 'app_borders.dart';
+import 'operation_feedback_anchor.dart';
 import 'dart:async';
 import 'app_button_style.dart';
 import 'app_action_button.dart';
@@ -93,14 +94,16 @@ Widget confirmButton({
   Gradient? gradient,
   bool loading = false,
   bool autoLoading = true,
-}) => AppActionButton(
-  buttonKey: key,
-  onTap: onTap,
-  text: text,
-  background: bgColor,
-  gradient: gradient,
-  loading: loading,
-  autoLoading: autoLoading,
+}) => OperationFeedbackAnchor(
+  child: AppActionButton(
+    buttonKey: key,
+    onTap: onTap,
+    text: text,
+    background: bgColor,
+    gradient: gradient,
+    loading: loading,
+    autoLoading: autoLoading,
+  ),
 );
 
 Widget actionButtonRow({

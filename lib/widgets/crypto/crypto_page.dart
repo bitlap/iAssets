@@ -1,3 +1,4 @@
+import '../../utils/center_toast.dart';
 import '../common/app_borders.dart';
 import '../common/app_tap_surface.dart';
 import '../common/portfolio_section_heading.dart';
@@ -174,7 +175,7 @@ class CryptoPageState extends State<CryptoPage>
             content.isNotEmpty &&
             content.last.key == const ValueKey('crypto-empty-results');
         return RefreshIndicator(
-          onRefresh: widget.onRefresh ?? widget.store.refresh,
+          onRefresh: _manualRefresh,
           color: AppColors.accent,
           backgroundColor: AppColors.surface,
           child: CustomScrollView(
@@ -732,6 +733,23 @@ class CryptoPageState extends State<CryptoPage>
     ),
     child: child,
   );
+  Future<void> _manualRefresh() async {
+    try {
+      await (widget.onRefresh ?? widget.store.refresh)();
+      if (!mounted) return;
+      if (widget.store.errors.isNotEmpty) {
+        CenterToast.error(
+          context,
+          cryptoError(widget.store.errors.values.first),
+        );
+      } else {
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      }
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
+    }
+  }
+
   Future<void> _remove(ExchangeConnection c) async {
     final confirmed = await ConfirmDeleteDialog.show(
       context,
@@ -743,12 +761,11 @@ class CryptoPageState extends State<CryptoPage>
     if (confirmed != true) return;
     try {
       await widget.store.remove(c.id);
+      if (mounted) CenterToast.success(context, L10n.t('resultDeleteSuccess'));
       if (mounted && _connection == c.id) setState(() => _connection = null);
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(cryptoError(error))));
+        CenterToast.error(context, cryptoError(error));
       }
     }
   }

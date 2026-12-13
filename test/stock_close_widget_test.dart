@@ -84,6 +84,12 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
     await tester.tap(find.text(AppConfig.btnSave).last);
+    for (var i = 0; i < 100 && key.currentState!.stocks.isNotEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump(const Duration(milliseconds: 20));
+    }
     await tester.pumpAndSettle();
 
     expect(key.currentState!.stocks, isEmpty);

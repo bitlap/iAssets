@@ -886,4 +886,17 @@ const Map<String, String> stringsEn = {
   'daysRemainingFew': '{days} days left',
   'dividendRecordCountTwo': 'dividend records',
   'dividendRecordCountFew': 'dividend records',
+  "operationNetwork": "Network connection failed. Please retry.",
+  "operationTimeout": "The request timed out. Please retry.",
+  "operationInvalidData": "The file or input data is invalid.",
+  "operationPermission": "Cannot access this file or storage location.",
+  "operationStorageFull": "Device storage is full.",
+  "operationFileMissing": "The file is missing or inaccessible.",
+  "operationStorageError": "Could not read or write local data. Please retry.",
+  "operationUnknownError": "The cause could not be determined. Please retry.",
+  "operationCompleted": "Completed",
+  "operationCloudPending": "Saved on this device; iCloud sync is incomplete.",
+  "operationReadOnly": "The storage location is read-only.",
+  "operationCloudReason":
+      "Saved on this device; iCloud has not synced: {reason}",
 };

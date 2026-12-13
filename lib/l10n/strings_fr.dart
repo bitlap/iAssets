@@ -876,4 +876,20 @@ const Map<String, String> stringsFr = {
   'daysRemainingFew': '{days} jours restants',
   'dividendRecordCountTwo': 'versements de dividendes',
   'dividendRecordCountFew': 'versements de dividendes',
+  "operationNetwork": "Connexion réseau impossible. Réessayez.",
+  "operationTimeout": "La demande a expiré. Réessayez.",
+  "operationInvalidData": "Le fichier ou les données sont invalides.",
+  "operationPermission":
+      "Impossible d’accéder à ce fichier ou à cet emplacement de stockage.",
+  "operationStorageFull": "Le stockage de l’appareil est plein.",
+  "operationFileMissing": "Le fichier est introuvable ou inaccessible.",
+  "operationStorageError":
+      "Impossible de lire ou écrire les données locales. Réessayez.",
+  "operationUnknownError": "La cause est indéterminée. Réessayez.",
+  "operationCompleted": "Terminé",
+  "operationCloudPending":
+      "Enregistré sur cet appareil ; la synchronisation iCloud est incomplète.",
+  "operationReadOnly": "L’emplacement de stockage est en lecture seule.",
+  "operationCloudReason":
+      "Enregistré sur cet appareil ; iCloud non synchronisé : {reason}",
 };

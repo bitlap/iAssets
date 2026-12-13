@@ -175,17 +175,21 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     }
   }
 
+  Object? _lastLoadError;
+
   Future<void> _load({
     bool showOverlay = true,
     bool preserveExpansion = false,
   }) async {
     if (showOverlay) setState(() => _isLoading = true);
     var renewalFailed = false;
+    Object? renewalError;
     try {
       late (List<AssetBase>, List<AssetCategory>, List<String>) state;
       try {
         state = await AssetDataManager.loadCategoryState();
-      } catch (_) {
+      } catch (error) {
+        renewalError = error;
         renewalFailed = true;
         state = await AssetDataManager.loadCategoryState(renewDeposits: false);
       }
@@ -200,31 +204,46 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       });
       widget.onHeaderChanged?.call();
       if (!renewalFailed) _scheduleAutoRenewals();
-    } catch (_) {
+    } catch (error) {
+      renewalError = error;
       renewalFailed = true;
     } finally {
       if (mounted && showOverlay) setState(() => _isLoading = false);
     }
+    _lastLoadError = renewalFailed
+        ? (renewalError ?? StateError('renewal'))
+        : null;
     if (mounted && renewalFailed) {
       _autoRenewTimer?.cancel();
-      CenterToast.error(context, AssetConfig.assetSaveFailed);
+      CenterToast.failure(
+        context,
+        renewalError ?? StateError('renewal'),
+        message: AssetConfig.assetSaveFailed,
+      );
     }
   }
 
-  Future<void> _refreshAssets() {
+  Future<void> _refreshAssets() async {
     if (_refreshInFlight != null) return _refreshInFlight!;
     final future = Future.wait([
       _load(showOverlay: false),
       if (widget.onRefreshCrypto != null) widget.onRefreshCrypto!(),
     ]);
     _refreshInFlight = future;
-    return future.whenComplete(() {
+    try {
+      await future;
+      if (mounted && _lastLoadError == null) {
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      }
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
+    } finally {
       _refreshInFlight = null;
-    });
+    }
   }
 
   Future<void> _save() async {
-    await AssetDataManager.saveAssets(_assets);
+    await AssetDataManager.saveAssets(_assets, requireSuccess: true);
     final saved = await IcloudStorage.loadAssets();
     if (mounted) {
       setState(() {
@@ -272,8 +291,14 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       _scheduleAutoRenewals();
       widget.onHeaderChanged?.call();
       return true;
-    } catch (_) {
-      if (mounted) CenterToast.error(context, AssetConfig.assetSaveFailed);
+    } catch (error) {
+      if (mounted) {
+        CenterToast.failure(
+          context,
+          error,
+          message: AssetConfig.assetSaveFailed,
+        );
+      }
       return false;
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -400,9 +425,15 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       });
       _scheduleAutoRenewals();
       widget.onHeaderChanged?.call();
-      CenterToast.success(context, AssetConfig.toastSaved);
-    } catch (_) {
-      if (mounted) CenterToast.error(context, AssetConfig.assetSaveFailed);
+      CenterToast.saved(context, message: AssetConfig.toastSaved);
+    } catch (error) {
+      if (mounted) {
+        CenterToast.failure(
+          context,
+          error,
+          message: AssetConfig.assetSaveFailed,
+        );
+      }
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -504,7 +535,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       _rebuildFlatItems();
       await _saveSectionOrder();
       await _save();
-    } catch (_) {
+      if (mounted) CenterToast.saved(context);
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
       _rebuildFlatItems();
     }
   }
@@ -585,7 +618,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         onSave: (updated) => _updateAsset(deposit.id, updated),
       );
       if (mounted && result != null) {
-        CenterToast.success(context, AssetConfig.toastSaved);
+        CenterToast.saved(context, message: AssetConfig.toastSaved);
       }
     } finally {
       _rolloverOpen = false;
@@ -662,7 +695,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     try {
       final result = await dialog;
       if (result != null && mounted) {
-        CenterToast.success(context, AssetConfig.toastSaved);
+        CenterToast.saved(context, message: AssetConfig.toastSaved);
       }
     } finally {
       _assetDialogOpen = false;
@@ -753,6 +786,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       _expandedCategories.remove(category.id);
     });
     await _saveSectionOrder();
+    if (mounted) CenterToast.success(context, L10n.t('resultDeleteSuccess'));
     return true;
   }
 

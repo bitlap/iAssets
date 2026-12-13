@@ -1,3 +1,4 @@
+import '../common/operation_feedback_anchor.dart';
 import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
 import '../common/app_choice_chip.dart';
@@ -98,9 +99,15 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
     );
     try {
       final result = await widget.store.test(candidate);
-      if (mounted) setState(() => _tested = result);
+      if (mounted) {
+        setState(() => _tested = result);
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      }
     } catch (error) {
-      if (mounted) setState(() => _error = cryptoError(error));
+      if (mounted) {
+        setState(() => _error = cryptoError(error));
+        CenterToast.error(context, cryptoError(error));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -125,6 +132,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
           _error = cryptoError(error);
           _tested = null;
         });
+        CenterToast.error(context, cryptoError(error));
       }
     } finally {
       if (mounted) {
@@ -331,44 +339,46 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
               ),
             ),
             const AppDivider(height: 1),
-            Padding(
-              padding: const EdgeInsets.all(AppFormSpacing.inset),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final vertical =
-                      (constraints.maxWidth < 340 ||
-                          MediaQuery.textScalerOf(context).scale(1) > 1.3) &&
-                      appSheetConstraints(context).maxHeight > 400;
-                  final test = cancelButton(
-                    key: const ValueKey('crypto-test'),
-                    onTap: _busy || !_acknowledged ? null : _test,
-                    text: L10n.t('cryptoTest'),
-                  );
-                  final save = confirmButton(
-                    key: const ValueKey('crypto-save'),
-                    loading: _saving,
-                    onTap: _busy || _tested == null ? null : _save,
-                    text: L10n.t('btnSave'),
-                    bgColor: AppColors.primaryButton,
-                  );
-                  return vertical
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            test,
-                            const SizedBox(height: AppFormSpacing.field),
-                            save,
-                          ],
-                        )
-                      : Row(
-                          children: [
-                            Expanded(child: test),
-                            const SizedBox(width: 12),
-                            Expanded(child: save),
-                          ],
-                        );
-                },
+            OperationFeedbackAnchor(
+              child: Padding(
+                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final vertical =
+                        (constraints.maxWidth < 340 ||
+                            MediaQuery.textScalerOf(context).scale(1) > 1.3) &&
+                        appSheetConstraints(context).maxHeight > 400;
+                    final test = cancelButton(
+                      key: const ValueKey('crypto-test'),
+                      onTap: _busy || !_acknowledged ? null : _test,
+                      text: L10n.t('cryptoTest'),
+                    );
+                    final save = confirmButton(
+                      key: const ValueKey('crypto-save'),
+                      loading: _saving,
+                      onTap: _busy || _tested == null ? null : _save,
+                      text: L10n.t('btnSave'),
+                      bgColor: AppColors.primaryButton,
+                    );
+                    return vertical
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              test,
+                              const SizedBox(height: AppFormSpacing.field),
+                              save,
+                            ],
+                          )
+                        : Row(
+                            children: [
+                              Expanded(child: test),
+                              const SizedBox(width: 12),
+                              Expanded(child: save),
+                            ],
+                          );
+                  },
+                ),
               ),
             ),
           ],

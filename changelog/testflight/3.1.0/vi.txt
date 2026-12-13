@@ -1,0 +1,6 @@
+• Kiểm tra thông báo thành công và thất bại: hiển thị phía dưới trong 2 giây và thông báo mới thay thông báo cũ. Thử giao diện sáng/tối, chữ lớn và bàn phím.
+• Kiểm tra dữ liệu nhập được giữ lại khi lưu thất bại để thử lại, không báo xóa thành công trước khi hoàn tất, và có thông báo khi thử lại lịch sử tài sản hoặc mở liên kết thông báo thất bại.
+
+Tên tiếng Anh và thông báo chia cổ tức sử dụng các nguồn công khai và có thể bị thiếu, chậm trễ hoặc không chính xác; phạm vi bảo hiểm theo thời gian thực hoặc toàn bộ không được đảm bảo. VUG và các quỹ ETF khác có thể vẫn thiếu thông báo không tự động tăng tài sản. Định dạng sao lưu 2 chấp nhận định dạng 1; ứng dụng cũ hơn không thể nhập bản sao lưu mới. Các bản dịch khác thiếu sự đánh giá bằng ngôn ngữ mẹ đẻ của con người. Nâng cấp thiết bị thực, đồng bộ hóa iCloud trên nhiều thiết bị và giao dịch mua vẫn chưa được xác minh. TestFlight sử dụng hộp cát và không thể xác minh tính đủ điều kiện của người dùng cũ trong sản xuất.
+
+https://github.com/bitlap/iAssets/issues

@@ -134,6 +134,20 @@ class AnalysisPageState extends State<AnalysisPage>
           }
         }
       }
+      if (force && mounted && generation == _request) {
+        final failed = _results.values.any(
+          (r) =>
+              r.status == DividendSourceStatus.failed ||
+              r.status == DividendSourceStatus.cached,
+        );
+        if (failed) {
+          CenterToast.warning(context, L10n.t('analysisUnavailable'));
+        } else {
+          CenterToast.success(context, L10n.t('operationCompleted'));
+        }
+      }
+    } catch (error) {
+      if (force && mounted) CenterToast.failure(context, error);
     } finally {
       if (mounted && generation == _request) {
         setState(() => _loading = false);
@@ -1215,6 +1229,23 @@ class AnalysisPageState extends State<AnalysisPage>
     ];
   }
 
+  Future<void> _openSource(BuildContext context, String url) async {
+    try {
+      final uri = Uri.tryParse(url);
+      if (uri != null &&
+          uri.scheme == 'https' &&
+          uri.host.isNotEmpty &&
+          await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+        return;
+      }
+      if (context.mounted) CenterToast.error(context, L10n.t('proLinkError'));
+    } catch (error) {
+      if (context.mounted) {
+        CenterToast.failure(context, error, message: L10n.t('proLinkError'));
+      }
+    }
+  }
+
   Future<void> _showDetail(StockModel stock, DividendAnnouncement row) async {
     await showAppBottomSheet<void>(
       context: context,
@@ -1313,15 +1344,7 @@ class AnalysisPageState extends State<AnalysisPage>
                   _gap(),
                   InkWell(
                     borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-                    onTap: () async {
-                      final uri = Uri.tryParse(row.sourceUrl);
-                      if (uri != null && uri.scheme == 'https') {
-                        await launchUrl(
-                          uri,
-                          mode: LaunchMode.externalApplication,
-                        );
-                      }
-                    },
+                    onTap: () => _openSource(ctx, row.sourceUrl),
                     child: _panel(
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1498,7 +1521,8 @@ class _EstimateSheetState extends State<_EstimateSheet> {
           await widget.onSave(
             DividendEstimateOverride(shares: q!, taxRate: t! / 100),
           );
-        } catch (_) {
+        } catch (error) {
+          if (context.mounted) CenterToast.failure(context, error);
           if (mounted) setState(() => _saveError = L10n.t('assetSaveFailed'));
         }
       },

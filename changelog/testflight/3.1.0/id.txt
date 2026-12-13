@@ -1,0 +1,6 @@
+• Periksa notifikasi berhasil dan gagal: tampil di bawah selama 2 detik dan menggantikan notifikasi sebelumnya. Uji tema terang/gelap, teks besar dan papan ketik.
+• Periksa bahwa kegagalan menyimpan mempertahankan input untuk dicoba lagi, penghapusan tidak melaporkan keberhasilan sebelum selesai, serta percobaan ulang riwayat aset dan kegagalan membuka tautan pengumuman menampilkan notifikasi.
+
+Nama dalam bahasa Inggris dan pengumuman dividen menggunakan sumber publik dan mungkin hilang, tertunda, atau salah; cakupan real-time atau lengkap tidak dijamin. VUG dan ETF lainnya mungkin masih kekurangan pengumuman, yang tidak secara otomatis meningkatkan aset. Format cadangan 2 menerima format 1; aplikasi lama tidak dapat mengimpor cadangan baru. Terjemahan lain tidak memiliki tinjauan bahasa asli manusia. Peningkatan perangkat nyata, sinkronisasi iCloud lintas perangkat, dan pembelian masih belum terverifikasi. TestFlight menggunakan kotak pasir dan tidak dapat memverifikasi kelayakan pengguna lama produksi.
+
+https://github.com/bitlap/iAssets/issues

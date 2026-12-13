@@ -1,6 +1,8 @@
+import '../../utils/center_toast.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'operation_feedback_anchor.dart';
 import 'app_borders.dart';
 import 'app_ui.dart';
 import 'dialog_utils.dart';
@@ -32,13 +34,19 @@ class AppSheetForm extends StatefulWidget {
 
 class _AppSheetFormState extends State<AppSheetForm> {
   bool _saving = false;
+  String? _submitError;
 
   Future<void> _submit() async {
     if (_saving || !widget.confirmEnabled) return;
-    setState(() => _saving = true);
+    setState(() {
+      _saving = true;
+      _submitError = null;
+    });
     FocusScope.of(context).unfocus();
     try {
       await widget.onConfirm();
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -70,31 +78,39 @@ class _AppSheetFormState extends State<AppSheetForm> {
               ),
             ),
             const AppDivider(height: 1),
-            Padding(
-              padding: const EdgeInsets.all(AppFormSpacing.inset),
-              child: SizedBox(
-                width: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (widget.errorText != null) ...[
-                      Text(
-                        widget.errorText!,
-                        style: TextStyles.body13.copyWith(
-                          color: AppColors.danger,
+            OperationFeedbackAnchor(
+              key: const ValueKey('form-feedback-actions'),
+              onFailure: (text) {
+                if (_saving && mounted) setState(() => _submitError = text);
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (widget.errorText != null || _submitError != null) ...[
+                        Text(
+                          _submitError ?? widget.errorText!,
+                          style: TextStyles.body13.copyWith(
+                            color: AppColors.danger,
+                          ),
                         ),
+                        const SizedBox(height: AppFormSpacing.label),
+                      ],
+                      confirmButton(
+                        onTap: _saving || !widget.confirmEnabled
+                            ? null
+                            : _submit,
+                        loading: _saving,
+                        autoLoading: false,
+                        text: widget.confirmText,
+                        bgColor: AppColors.primaryButton,
                       ),
-                      const SizedBox(height: AppFormSpacing.label),
                     ],
-                    confirmButton(
-                      onTap: _saving || !widget.confirmEnabled ? null : _submit,
-                      loading: _saving,
-                      autoLoading: false,
-                      text: widget.confirmText,
-                      bgColor: AppColors.primaryButton,
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

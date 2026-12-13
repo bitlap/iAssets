@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'common/app_borders.dart';
 import 'common/app_tap_surface.dart';
 import 'common/app_choice_chip.dart';
@@ -26,11 +27,11 @@ import 'common/dialog_utils.dart';
 /// 全屏设置页面
 class SettingsPage extends StatefulWidget {
   final String currentCurrency;
-  final ValueChanged<String> onCurrencyChanged;
-  final ValueChanged<String> onSortChanged;
-  final ValueChanged<bool> onSortDirectionChanged;
-  final VoidCallback? onSyncToggled;
-  final VoidCallback? onSettingsChanged;
+  final FutureOr<void> Function(String) onCurrencyChanged;
+  final FutureOr<void> Function(String) onSortChanged;
+  final FutureOr<void> Function(bool) onSortDirectionChanged;
+  final FutureOr<void> Function()? onSyncToggled;
+  final FutureOr<void> Function()? onSettingsChanged;
 
   const SettingsPage({
     super.key,
@@ -47,6 +48,9 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
+  bool _loadingSettings = true;
+  Timer? _feeDebounce;
+  double? _lastSavedFee;
   late String _selectedCurrency;
   bool _isCurrencyExpanded = false;
   bool _isSortExpanded = false;
@@ -73,26 +77,47 @@ class _SettingsPageState extends State<SettingsPage> {
 
   @override
   void dispose() {
-    _saveFeeValue();
+    _feeDebounce?.cancel();
+    _saveFeeValue(notify: false);
     _feeValueController.removeListener(_onFeeValueChanged);
     _feeValueController.dispose();
     super.dispose();
   }
 
-  Future<void> _onFeeValueChanged() async {
-    await _saveFeeValue();
+  void _onFeeValueChanged() {
+    if (_loadingSettings) return;
+    _feeDebounce?.cancel();
+    _feeDebounce = Timer(const Duration(milliseconds: 600), _saveFeeValue);
   }
 
-  Future<void> _saveFeeValue() async {
-    final text = _feeValueController.text;
-    if (text.isEmpty) return;
-    final value = CurrencyUtil.parseInput(text);
-    if (value == null) return;
-    await SettingsService.setDefaultFeeValue(value);
-    widget.onSettingsChanged?.call();
+  Future<void> _runSetting(Future<void> Function() action) async {
+    try {
+      await action();
+      await widget.onSettingsChanged?.call();
+      if (mounted) CenterToast.saved(context);
+    } catch (error) {
+      if (mounted) {
+        CenterToast.failure(context, error);
+        _loadSettings();
+      }
+    }
+  }
+
+  Future<void> _saveFeeValue({bool notify = true}) async {
+    final value = CurrencyUtil.parseInput(_feeValueController.text);
+    if (value == null || value == _lastSavedFee) return;
+    try {
+      await SettingsService.setDefaultFeeValue(value);
+      _lastSavedFee = value;
+      await widget.onSettingsChanged?.call();
+      if (mounted && notify) CenterToast.saved(context);
+    } catch (error) {
+      if (mounted && notify) CenterToast.failure(context, error);
+    }
   }
 
   void _loadSettings() async {
+    _loadingSettings = true;
     final sortColumn = await SettingsService.getSortColumn();
     final sortAscending = await SettingsService.getSortAscending();
     final syncSettings = await SettingsService.getSyncSettings();
@@ -103,6 +128,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final redUpGreenDown = await SettingsService.getRedUpGreenDown();
     if (mounted) {
       setState(() {
+        _lastSavedFee = feeValue;
         _selectedSortColumn = sortColumn;
         _isSortAscending = sortAscending;
         _syncSettings = syncSettings;
@@ -113,52 +139,50 @@ class _SettingsPageState extends State<SettingsPage> {
         _selectedLanguage = language;
         _selectedTheme = theme;
         _redUpGreenDown = redUpGreenDown;
+        _loadingSettings = false;
       });
     }
   }
 
-  void _onSortChanged(String column) {
-    setState(() => _selectedSortColumn = column);
-    widget.onSortChanged(column);
-    widget.onSortDirectionChanged(_isSortAscending);
-    widget.onSettingsChanged?.call();
-  }
+  Future<void> _onSortChanged(String column) => _runSetting(() async {
+    await widget.onSortChanged(column);
+    if (mounted) setState(() => _selectedSortColumn = column);
+  });
 
-  void _toggleSortDirection() {
-    final newAscending = !_isSortAscending;
-    setState(() => _isSortAscending = newAscending);
-    widget.onSortDirectionChanged(newAscending);
-    widget.onSettingsChanged?.call();
-  }
+  Future<void> _toggleSortDirection() => _runSetting(() async {
+    final ascending = !_isSortAscending;
+    await widget.onSortDirectionChanged(ascending);
+    if (mounted) setState(() => _isSortAscending = ascending);
+  });
 
-  void _onCurrencySelected(String currency) {
-    setState(() => _selectedCurrency = currency);
-    widget.onCurrencyChanged(currency);
-    widget.onSettingsChanged?.call();
-  }
+  Future<void> _onCurrencySelected(String currency) => _runSetting(() async {
+    await widget.onCurrencyChanged(currency);
+    if (mounted) setState(() => _selectedCurrency = currency);
+  });
 
-  void _onLanguageSelected(String language) {
+  Future<void> _onLanguageSelected(String language) async {
     if (language == _selectedLanguage) return;
-    setState(() => _selectedLanguage = language);
-    SettingsService.setPreferredLanguage(language);
-    L10n.applyLanguage(language);
-    widget.onSettingsChanged?.call();
+    await _runSetting(() async {
+      await SettingsService.setPreferredLanguage(language);
+      L10n.applyLanguage(language);
+      if (mounted) setState(() => _selectedLanguage = language);
+    });
   }
 
   Future<void> _onThemeSelected(String theme) async {
     if (theme == _selectedTheme) return;
-    setState(() => _selectedTheme = theme);
-    AppTheme.apply(theme);
-    await SettingsService.setThemeMode(theme);
-    widget.onSettingsChanged?.call();
+    await _runSetting(() async {
+      await SettingsService.setThemeMode(theme);
+      AppTheme.apply(theme);
+      if (mounted) setState(() => _selectedTheme = theme);
+    });
   }
 
-  Future<void> _onMarketColorChanged(bool value) async {
-    setState(() => _redUpGreenDown = value);
-    AppColors.applyMarketColorPreference(value);
+  Future<void> _onMarketColorChanged(bool value) => _runSetting(() async {
     await SettingsService.setRedUpGreenDown(value);
-    widget.onSettingsChanged?.call();
-  }
+    AppColors.applyMarketColorPreference(value);
+    if (mounted) setState(() => _redUpGreenDown = value);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -300,27 +324,31 @@ class _SettingsPageState extends State<SettingsPage> {
                   if (value) {
                     final result = await PrivacyService.instance
                         .enableBiometricLock(L10n.t('privacyAuthReason'));
+                    if (result == BiometricSetupResult.enabled &&
+                        context.mounted) {
+                      CenterToast.saved(context);
+                    }
                     if (result != BiometricSetupResult.enabled &&
                         context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            L10n.t(
-                              result == BiometricSetupResult.unavailable
-                                  ? 'privacyUnavailable'
-                                  : 'privacyAuthCanceled',
-                            ),
-                          ),
+                      CenterToast.warning(
+                        context,
+                        L10n.t(
+                          result == BiometricSetupResult.unavailable
+                              ? 'privacyUnavailable'
+                              : 'privacyAuthCanceled',
                         ),
                       );
                     }
                   } else {
                     await PrivacyService.instance.disableBiometricLock();
+                    if (context.mounted) CenterToast.saved(context);
                   }
-                } catch (_) {
+                } catch (error) {
                   if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(L10n.t('privacyAuthFailed'))),
+                    CenterToast.failure(
+                      context,
+                      error,
+                      message: L10n.t('privacyAuthFailed'),
                     );
                   }
                 }
@@ -347,10 +375,13 @@ class _SettingsPageState extends State<SettingsPage> {
               onChanged: (value) async {
                 try {
                   await PrivacyService.instance.setHideAmounts(value);
-                } catch (_) {
+                  if (context.mounted) CenterToast.saved(context);
+                } catch (error) {
                   if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(L10n.t('privacySaveFailed'))),
+                    CenterToast.failure(
+                      context,
+                      error,
+                      message: L10n.t('privacySaveFailed'),
                     );
                   }
                 }
@@ -717,9 +748,10 @@ class _SettingsPageState extends State<SettingsPage> {
       selected: isSelected,
       showCheckmark: false,
       onSelected: (_) async {
-        setState(() => _selectedFeeType = type);
-        await SettingsService.setDefaultFeeType(type);
-        widget.onSettingsChanged?.call();
+        await _runSetting(() async {
+          await SettingsService.setDefaultFeeType(type);
+          if (mounted) setState(() => _selectedFeeType = type);
+        });
       },
     );
   }
@@ -873,12 +905,10 @@ class _SettingsPageState extends State<SettingsPage> {
             AppColors.accent,
             SettingsConfig.syncSettingsLabel,
             _syncSettings,
-            (v) => setState(() {
-              _syncSettings = v;
-              SettingsService.setSyncSettings(v);
-              if (v) {
-                widget.onSyncToggled?.call();
-              }
+            (v) => _runSetting(() async {
+              await SettingsService.setSyncSettings(v);
+              if (mounted) setState(() => _syncSettings = v);
+              if (v) await widget.onSyncToggled?.call();
             }),
             onHelp: _showSyncHelp,
           ),
@@ -1190,24 +1220,44 @@ class _SettingsPageState extends State<SettingsPage> {
         return;
       }
     } catch (_) {}
-    _copyToClipboard(AppConfig.repositoryUrl, 'GitHub ');
+    _copyToClipboard(
+      AppConfig.repositoryUrl,
+      'GitHub ',
+      warning: L10n.t('proLinkError'),
+    );
   }
 
   Future<void> _launchEmail(String email) async {
     final uri = Uri(scheme: 'mailto', path: email);
     try {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
+      if (await canLaunchUrl(uri) && await launchUrl(uri)) {
         return;
       }
     } catch (_) {}
-    _copyToClipboard(email, AppConfig.toastEmailCopied);
+    _copyToClipboard(
+      email,
+      AppConfig.toastEmailCopied,
+      warning: L10n.t('proLinkError'),
+    );
   }
 
-  void _copyToClipboard(String text, String label) {
-    Clipboard.setData(ClipboardData(text: text));
-    if (mounted) {
-      CenterToast.success(context, '$label${AppConfig.toastClipboardSuffix}');
+  Future<void> _copyToClipboard(
+    String text,
+    String label, {
+    String? warning,
+  }) async {
+    try {
+      await Clipboard.setData(ClipboardData(text: text));
+      if (mounted) {
+        final message = '$label${AppConfig.toastClipboardSuffix}';
+        if (warning == null) {
+          CenterToast.success(context, message);
+        } else {
+          CenterToast.warning(context, '$warning\n$message');
+        }
+      }
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
     }
   }
 

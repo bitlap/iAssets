@@ -36,6 +36,9 @@ class SettingsService {
   static const String themeLight = 'light';
   static const String themeDark = 'dark';
 
+  static bool get cachedSyncEnabled =>
+      _cache?[keySyncSettings] as bool? ?? true;
+
   static Map<String, dynamic>? _cache;
   static String? _path;
 
@@ -67,7 +70,7 @@ class SettingsService {
     return _cache!;
   }
 
-  static Future<void> _save({bool requireSuccess = false}) async {
+  static Future<void> _save({bool requireSuccess = true}) async {
     if (_cache == null) return;
     final path = await _getPath();
     final file = File('$path/settings.json');
@@ -75,6 +78,7 @@ class SettingsService {
       await file.writeAsString(jsonEncode(_cache));
     } catch (e) {
       debugPrint('[SettingsService] ===> 写入设置失败: $e');
+      _cache = null;
       if (requireSuccess) rethrow;
     }
   }

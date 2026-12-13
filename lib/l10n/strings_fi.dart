@@ -860,4 +860,19 @@ const Map<String, String> stringsFi = {
   'daysRemainingFew': '{days} päivää jäljellä',
   'dividendRecordCountTwo': 'osinkokirjausta',
   'dividendRecordCountFew': 'osinkokirjausta',
+  "operationNetwork": "Verkkoyhteys epäonnistui. Yritä uudelleen.",
+  "operationTimeout": "Pyyntö aikakatkaistiin. Yritä uudelleen.",
+  "operationInvalidData": "Tiedosto tai syötetyt tiedot ovat virheellisiä.",
+  "operationPermission": "Tiedostoon tai tallennussijaintiin ei ole pääsyä.",
+  "operationStorageFull": "Laitteen tallennustila on täynnä.",
+  "operationFileMissing": "Tiedosto puuttuu tai sitä ei voi käyttää.",
+  "operationStorageError":
+      "Paikallisia tietoja ei voitu lukea tai kirjoittaa. Yritä uudelleen.",
+  "operationUnknownError": "Syytä ei voitu selvittää. Yritä uudelleen.",
+  "operationCompleted": "Valmis",
+  "operationCloudPending":
+      "Tallennettu laitteelle; iCloud-synkronointi on kesken.",
+  "operationReadOnly": "Tallennussijainti on vain luku -tilassa.",
+  "operationCloudReason":
+      "Tallennettu laitteelle; iCloudia ei ole synkronoitu: {reason}",
 };

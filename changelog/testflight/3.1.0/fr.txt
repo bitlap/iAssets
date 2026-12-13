@@ -1,0 +1,6 @@
+• Vérifiez les notifications de réussite et d’échec : elles apparaissent en bas pendant 2 secondes et remplacent les précédentes. Testez les thèmes clair/sombre, le texte agrandi et le clavier.
+• Vérifiez que les échecs d’enregistrement conservent la saisie pour réessayer, que la suppression ne signale sa réussite qu’une fois terminée et que les nouvelles tentatives de l’historique des actifs et les liens d’annonces en échec affichent un message.
+
+Les noms anglais et les annonces de dividendes utilisent des sources publiques et peuvent être manquants, retardés ou incorrects ; une couverture en temps réel ou complète n’est pas garantie. VUG et d'autres ETF peuvent encore manquer d'annonces, qui n'augmentent pas automatiquement les actifs. Le format de sauvegarde 2 accepte le format 1 ; les anciennes applications ne peuvent pas importer de nouvelles sauvegardes. D’autres traductions manquent de révision humaine dans la langue maternelle. Les mises à niveau d'appareils réels, la synchronisation iCloud entre appareils et les achats restent non vérifiés. TestFlight utilise un bac à sable et ne peut pas vérifier l'éligibilité des anciens utilisateurs de production.
+
+https://github.com/bitlap/iAssets/issues

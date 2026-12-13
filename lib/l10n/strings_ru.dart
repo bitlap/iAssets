@@ -866,4 +866,19 @@ const Map<String, String> stringsRu = {
   'daysRemainingFew': 'Осталось {days} дня',
   'dividendRecordCountTwo': 'записи о дивидендах',
   'dividendRecordCountFew': 'записи о дивидендах',
+  "operationNetwork": "Ошибка подключения к сети. Повторите попытку.",
+  "operationTimeout": "Время запроса истекло. Повторите попытку.",
+  "operationInvalidData": "Неверный формат файла или данных.",
+  "operationPermission": "Нет доступа к этому файлу или месту хранения.",
+  "operationStorageFull": "Память устройства заполнена.",
+  "operationFileMissing": "Файл отсутствует или недоступен.",
+  "operationStorageError":
+      "Не удалось прочитать или записать данные. Повторите попытку.",
+  "operationUnknownError": "Причину определить не удалось. Повторите попытку.",
+  "operationCompleted": "Готово",
+  "operationCloudPending":
+      "Сохранено на устройстве; синхронизация iCloud не завершена.",
+  "operationReadOnly": "Хранилище доступно только для чтения.",
+  "operationCloudReason":
+      "Сохранено на устройстве; iCloud не синхронизирован: {reason}",
 };

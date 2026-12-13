@@ -841,4 +841,18 @@ const Map<String, String> stringsAr = {
   'daysRemainingFew': 'متبقي {days} أيام',
   'dividendRecordCountTwo': 'سجلات الأرباح',
   'dividendRecordCountFew': 'سجلات الأرباح',
+  "operationNetwork": "فشل الاتصال بالشبكة. أعد المحاولة.",
+  "operationTimeout": "انتهت مهلة الطلب. أعد المحاولة.",
+  "operationInvalidData": "الملف أو البيانات المدخلة غير صالحة.",
+  "operationPermission": "يتعذر الوصول إلى هذا الملف أو موقع التخزين.",
+  "operationStorageFull": "مساحة تخزين الجهاز ممتلئة.",
+  "operationFileMissing": "الملف غير موجود أو يتعذر الوصول إليه.",
+  "operationStorageError":
+      "تعذرت قراءة البيانات المحلية أو كتابتها. أعد المحاولة.",
+  "operationUnknownError": "تعذر تحديد السبب. أعد المحاولة.",
+  "operationCompleted": "اكتملت العملية",
+  "operationCloudPending": "تم الحفظ على الجهاز؛ مزامنة iCloud غير مكتملة.",
+  "operationReadOnly": "موقع التخزين للقراءة فقط.",
+  "operationCloudReason":
+      "تم الحفظ على هذا الجهاز؛ لم تتم المزامنة مع iCloud: {reason}",
 };

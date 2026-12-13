@@ -12,6 +12,7 @@ import '../../config/app_config.dart';
 import '../common/currency_selector.dart';
 import '../common/dialog_utils.dart';
 import '../../utils/center_toast.dart';
+import '../common/operation_feedback_anchor.dart';
 import '../common/app_number_field.dart';
 import '../common/app_ui.dart';
 import '../common/form_sheet.dart';
@@ -65,6 +66,7 @@ Future<AddStockMethod?> showAddStockMethodSheet(BuildContext context) {
 Future<CustomStockDraft?> showCustomStockSheet(
   BuildContext context, {
   required String initialCurrency,
+  Future<void> Function(CustomStockDraft)? onSave,
   required Set<String> existingSymbols,
 }) {
   return showModalBottomSheet<CustomStockDraft>(
@@ -75,6 +77,7 @@ Future<CustomStockDraft?> showCustomStockSheet(
     backgroundColor: Colors.transparent,
     builder: (_) => _CustomStockSheet(
       initialCurrency: initialCurrency,
+      onSave: onSave,
       existingSymbols: existingSymbols,
     ),
   );
@@ -115,10 +118,12 @@ class _MethodTile extends StatelessWidget {
 
 class _CustomStockSheet extends StatefulWidget {
   final String initialCurrency;
+  final Future<void> Function(CustomStockDraft)? onSave;
   final Set<String> existingSymbols;
 
   const _CustomStockSheet({
     required this.initialCurrency,
+    this.onSave,
     required this.existingSymbols,
   });
 
@@ -127,6 +132,7 @@ class _CustomStockSheet extends StatefulWidget {
 }
 
 class _CustomStockSheetState extends State<_CustomStockSheet> {
+  bool _saving = false;
   final _nameController = TextEditingController();
   final _codeController = TextEditingController();
   final _sharesController = TextEditingController();
@@ -135,6 +141,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
   late String _currency;
   Uint8List? _imageBytes;
   bool _pickingImage = false;
+  String? _saveError;
 
   @override
   void initState() {
@@ -155,7 +162,8 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     final code = _codeController.text.trim().toUpperCase();
     final shares = CurrencyUtil.parseInput(_sharesController.text);
     final price = CurrencyUtil.parseInput(_priceController.text);
-    return _nameController.text.trim().isNotEmpty &&
+    return !_saving &&
+        _nameController.text.trim().isNotEmpty &&
         code.isNotEmpty &&
         !widget.existingSymbols.any(
           (symbol) => symbol.trim().toUpperCase() == code,
@@ -224,7 +232,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     }
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (!_canSave) return;
     final name = _nameController.text.trim();
     final code = _codeController.text.trim().toUpperCase();
@@ -256,24 +264,33 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
       CenterToast.warning(context, StockConfig.customStockInvalidPrice);
       return;
     }
-    Navigator.pop(
-      context,
-      CustomStockDraft(
-        companyName: name,
-        stockCode: code,
-        shares: shares,
-        currentPrice: price,
-        currency: _currency,
-        imageBytes: _imageBytes,
-      ),
+    final draft = CustomStockDraft(
+      companyName: name,
+      stockCode: code,
+      shares: shares,
+      currentPrice: price,
+      currency: _currency,
+      imageBytes: _imageBytes,
     );
+    setState(() {
+      _saving = true;
+      _saveError = null;
+    });
+    try {
+      await widget.onSave?.call(draft);
+      if (mounted) Navigator.pop(context, draft);
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return AppFormSheet(
       title: StockConfig.addCustomStock,
-      onClose: () => Navigator.pop(context),
+      onClose: _saving ? null : () => Navigator.pop(context),
       closeButtonOnRight: true,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -300,14 +317,34 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
             ),
           ),
           const AppDivider(height: 1),
-          Padding(
-            padding: const EdgeInsets.all(AppFormSpacing.inset),
-            child: SizedBox(
-              width: double.infinity,
-              child: confirmButton(
-                onTap: _canSave ? _submit : null,
-                text: AppConfig.btnSave,
-                bgColor: AppColors.primaryButton,
+          OperationFeedbackAnchor(
+            onFailure: (text) {
+              if (_saving && mounted) setState(() => _saveError = text);
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(AppFormSpacing.inset),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_saveError != null) ...[
+                    Text(
+                      _saveError!,
+                      style: TextStyles.body13.copyWith(
+                        color: AppColors.danger,
+                      ),
+                    ),
+                    const SizedBox(height: AppFormSpacing.label),
+                  ],
+                  SizedBox(
+                    width: double.infinity,
+                    child: confirmButton(
+                      onTap: _canSave ? _submit : null,
+                      text: AppConfig.btnSave,
+                      bgColor: AppColors.primaryButton,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

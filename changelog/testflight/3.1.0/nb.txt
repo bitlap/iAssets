@@ -1,0 +1,6 @@
+• Kontroller meldinger om suksess og feil: de vises nederst i 2 sekunder og erstatter tidligere meldinger. Test lyst/mørkt tema, stor tekst og tastatur.
+• Kontroller at mislykket lagring beholder inndata for nytt forsøk, at sletting ikke meldes vellykket før den er ferdig, og at nye forsøk i eiendelshistorikken og feil ved åpning av kunngjøringslenker gir beskjed.
+
+Engelske navn og utbyttekunngjøringer bruker offentlige kilder og kan være manglende, forsinket eller feil; sanntid eller fullstendig dekning er ikke garantert. VUG og andre ETFer kan fortsatt mangle kunngjøringer, som ikke automatisk øker aktiva. Sikkerhetskopieringsformat 2 godtar format 1; eldre apper kan ikke importere nye sikkerhetskopier. Andre oversettelser mangler menneskelig gjennomgang på morsmål. Oppgraderinger av ekte enheter, iCloud-synkronisering på tvers av enheter og kjøp forblir ubekreftede. TestFlight bruker en sandkasse og kan ikke bekrefte kvalifisering for eldre brukere.
+
+https://github.com/bitlap/iAssets/issues

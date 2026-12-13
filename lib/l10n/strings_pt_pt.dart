@@ -871,4 +871,21 @@ const Map<String, String> stringsPtPt = {
   'daysRemainingFew': 'Faltam {days} dias',
   'dividendRecordCountTwo': 'registos de dividendos',
   'dividendRecordCountFew': 'registos de dividendos',
+  "operationNetwork": "Falha na ligação à rede. Tente novamente.",
+  "operationTimeout": "O pedido excedeu o tempo limite. Tente novamente.",
+  "operationInvalidData": "O ficheiro ou os dados são inválidos.",
+  "operationPermission":
+      "Não foi possível aceder a este ficheiro ou localização de armazenamento.",
+  "operationStorageFull": "O armazenamento do dispositivo está cheio.",
+  "operationFileMissing": "O ficheiro não existe ou está inacessível.",
+  "operationStorageError":
+      "Não foi possível ler ou escrever dados locais. Tente novamente.",
+  "operationUnknownError":
+      "Não foi possível identificar a causa. Tente novamente.",
+  "operationCompleted": "Concluído",
+  "operationCloudPending":
+      "Guardado no dispositivo; a sincronização do iCloud está incompleta.",
+  "operationReadOnly": "A localização de armazenamento é só de leitura.",
+  "operationCloudReason":
+      "Guardado neste dispositivo; o iCloud não foi sincronizado: {reason}",
 };

@@ -1,0 +1,6 @@
+• Suriin ang mga abiso ng tagumpay at pagkabigo: nasa ibaba nang 2 segundo at pinapalitan ng bago ang nauna. Subukan ang maliwanag/madilim na tema, malaking teksto at keyboard.
+• Suriin na nananatili ang input kapag nabigong mag-save para makasubok muli, walang abiso ng matagumpay na pagtanggal bago matapos, at may abiso sa muling pagsubok ng kasaysayan ng asset at bigong pagbukas ng mga link ng anunsyo.
+
+Gumagamit ang mga pangalan sa Ingles at mga anunsyo ng dibidendo sa mga pampublikong mapagkukunan at maaaring nawawala, naantala o hindi tama; hindi ginagarantiyahan ang real-time o kumpletong coverage. Maaaring kulang pa rin sa mga anunsyo ang VUG at iba pang mga ETF, na hindi awtomatikong nagpapataas ng mga asset. Ang backup na format 2 ay tumatanggap ng format 1; hindi makakapag-import ng mga bagong backup ang mga lumang app. Ang ibang mga pagsasalin ay kulang sa pagsusuri sa katutubong wika ng tao. Ang mga real-device na upgrade, cross-device na iCloud sync at mga pagbili ay nananatiling hindi na-verify. Gumagamit ang TestFlight ng sandbox at hindi ma-verify ang pagiging kwalipikado ng user sa legacy ng produksyon.
+
+https://github.com/bitlap/iAssets/issues

@@ -41,12 +41,20 @@ class BackupService {
   }
 
   /// 将数据导出为 JSON 并写入指定路径
-  static Future<bool> exportToFile(String path) async {
+  static Future<bool> exportToFile(
+    String path, {
+    bool throwOnError = false,
+  }) async {
     ProService.instance.requirePro();
     Directory? temporary;
     try {
       final destination = await BackupExportPolicy.destination(path);
-      if (destination == null) return false;
+      if (destination == null) {
+        if (throwOnError) {
+          throw const FormatException('Protected export destination');
+        }
+        return false;
+      }
       final data = await exportAll();
       final jsonStr = const JsonEncoder.withIndent('  ').convert(data);
       // 在目标目录内原子替换，避免直接截断现有文件或写穿硬链接别名。
@@ -62,6 +70,7 @@ class BackupService {
       return true;
     } catch (e) {
       debugPrint('[Backup] ===> 导出失败: $e');
+      if (throwOnError) rethrow;
       return false;
     } finally {
       if (temporary != null) {
@@ -75,12 +84,18 @@ class BackupService {
   }
 
   /// 从 JSON 数据导入所有内容（先备份当前数据）
-  static Future<bool> importAll(Map<String, dynamic> data) async {
+  static Future<bool> importAll(
+    Map<String, dynamic> data, {
+    bool throwOnError = false,
+  }) async {
     ProService.instance.requirePro();
     try {
       final version = data['version'] as int?;
       if (version == null || version > _backupVersion) {
         debugPrint('[Backup] ===> 不支持的备份版本: $version');
+        if (throwOnError) {
+          throw const FormatException('Unsupported backup version');
+        }
         return false;
       }
 
@@ -167,6 +182,7 @@ class BackupService {
       return true;
     } catch (e) {
       debugPrint('[Backup] ===> 导入失败: $e');
+      if (throwOnError) rethrow;
       return false;
     }
   }
@@ -182,6 +198,7 @@ class BackupService {
       await file.writeAsString(jsonStr);
     } catch (e) {
       debugPrint('[Backup] ===> 备份当前数据失败: $e');
+      rethrow;
     }
   }
 
@@ -209,7 +226,7 @@ class BackupService {
   }
 
   /// 从 .bak 文件回滚到上次导入前的数据
-  static Future<bool> rollbackFromBackup() async {
+  static Future<bool> rollbackFromBackup({bool throwOnError = false}) async {
     ProService.instance.requirePro();
     try {
       final dir = await getApplicationDocumentsDirectory();
@@ -218,9 +235,10 @@ class BackupService {
       final jsonStr = await file.readAsString();
       final data = jsonDecode(jsonStr) as Map<String, dynamic>;
       if (!validateImportData(data)) return false;
-      return await importAll(data);
+      return await importAll(data, throwOnError: throwOnError);
     } catch (e) {
       debugPrint('[Backup] ===> 回滚失败: $e');
+      if (throwOnError) rethrow;
       return false;
     }
   }
