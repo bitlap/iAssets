@@ -133,10 +133,10 @@ jobs:
     name: iOS Pro Entitlement Tests
     # 普通分支和 PR 不占用 macOS；仅推送 tag 时运行完整原生校验。
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 30
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
 
     steps:
       - name: Checkout repository

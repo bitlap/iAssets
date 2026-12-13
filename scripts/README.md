@@ -47,13 +47,13 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 ## iOS SDK 与 Xcode
 
-CI 的原生测试及 TestFlight 归档使用 `xcode-27` GitHub 托管镜像，通过 `DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer` 固定 Xcode 27.2 / iOS 27.2 SDK（2026-12-13 核对的最新正式版）。镜像默认仍可能选中27.1，不能只更改 runner 名称。签名和构建前执行 `bash scripts/check_ios_toolchain.sh`，同时核对 Xcode、真机 SDK 及模拟器 SDK；版本不符立即失败。规则回归：`python3 scripts/test_ios_toolchain.py`。
+本地及 CI 统一使用 **Xcode 26.6 / iOS 26.5 SDK**。26.6 是 Xcode 版本，自带真机和模拟器 SDK 为26.5。CI 的原生测试及 TestFlight 归档使用 `macos-26` GitHub 托管镜像，通过 `DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer` 固定工具链，不依赖镜像默认版本。签名和构建前执行 `bash scripts/check_ios_toolchain.sh`，同时核对 Xcode、真机 SDK 及模拟器 SDK；版本不符立即失败。规则回归：`python3 scripts/test_ios_toolchain.py`。
 
-工程 `SDKROOT=iphoneos` 自动使用所选 Xcode 的 SDK，无需写死SDK版本；主 App 和 Widget 最低支持仍为 iOS 16。SDK 升级不等于提高最低系统版本。
+工程 `SDKROOT=iphoneos` 自动使用所选 Xcode 的 SDK，无需写死SDK版本；主 App 和 Widget 最低支持仍为 iOS 16。SDK 版本与最低支持系统是不同配置。
 
-2026-12-13 本机已更新至 macOS 26.7.3，CPU 为 Intel Core i7-9750H；当前可用工具链仍为 Xcode 26.6 / iOS 26.5 SDK。Xcode 27 除要求 macOS 26.6及以上，还仅支持 Apple silicon；系统更新不能解除 Intel 硬件限制。此前仅说明系统版本限制不完整，现予纠正。此机保留旧工具链；27.2 的原生测试和构建需在 Apple silicon Mac 或上述 ARM CI 镜像执行。CI 新 SDK 的真实构建与归档尚待执行，配置变更及旧 SDK 构建均不代表新 SDK 兼容性验证通过。
+2026-12-13 本机已更新至 macOS 26.7.3，CPU 为 Intel Core i7-9750H，实际安装工具链为 Xcode 26.6 / iOS 26.5 SDK。Xcode 27 仅支持 Apple silicon，系统更新不能解除 Intel 硬件限制；按用户要求保留26.6，不升级27.x。本地版本守卫已实际通过；CI 的真实原生编译和分发归档须按具体运行结果记录，不以配置或模拟测试代替。
 
-依据：[Apple Xcode 27硬件要求](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes)、[Apple Xcode版本和SDK要求](https://developer.apple.com/xcode/system-requirements/)、[GitHub Xcode 27镜像公告](https://github.com/actions/runner-images/issues/15397)、[镜像预装版本](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)。使用稳定27.2，不采用27.3 RC/beta。
+依据：[Apple Xcode版本和SDK要求](https://developer.apple.com/xcode/system-requirements/)、[Apple Xcode 27硬件要求](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes)、[GitHub macOS 26预装版本](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)。
 
 ## TestFlight 构建上传 CI
 
