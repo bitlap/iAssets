@@ -1,6 +1,7 @@
+import 'dart:ui';
+
 import 'app_borders.dart';
 import 'app_button_style.dart';
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
@@ -43,6 +44,8 @@ class FloatingBottomBar extends StatefulWidget {
 class _FloatingBottomBarState extends State<FloatingBottomBar> {
   int? _pressedIndex;
   final _tabsKey = GlobalKey();
+  final _barBoundsKey = GlobalKey();
+  final _selectionKey = GlobalKey();
   double? _dragPosition;
   bool _dragInside = true;
   List<String> get labels => widget.labels;
@@ -79,10 +82,10 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    final dark = Theme.brightnessOf(context) == Brightness.dark;
     final highContrast = MediaQuery.highContrastOf(context);
-    final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF007AFF);
-    final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19191B);
+    final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF008AFF);
+    final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19181E);
     // 标签字号放大时，添加按钮同步增高，避免与导航胶囊比例失衡。
     final addDiameter = FloatingBottomBar.addButtonDiameter(context);
     final duration = Duration(
@@ -95,12 +98,24 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
       Icons.account_balance_wallet_rounded,
     ];
 
+    final darkSelection = highContrast
+        ? const Color(0xFF3B3B40)
+        : Colors.white.withValues(alpha: .18);
+    final selectionGradient = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: dark
+          ? [darkSelection, darkSelection]
+          : const [Color(0xFFE8E7ED), Color(0xFFF0E2E2)],
+    );
+
+    // 浅色采用参考图配色；深色恢复原有玻璃底板与选中填色。
     Widget glass(Widget child) => DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(100),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: dark ? .16 : .04),
+            color: Colors.black.withValues(alpha: dark ? .16 : .07),
             blurRadius: 16,
             offset: const Offset(0, 3),
           ),
@@ -109,23 +124,27 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(100),
         child: BackdropFilter(
-          enabled: !highContrast,
+          enabled: dark && !highContrast,
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color:
-                  (dark && highContrast
-                          ? const Color(0xFF232326)
-                          : Colors.white)
-                      .withValues(
-                        // 降低底板染色，透出内容；高对比度仍使用不透明底色。
-                        alpha: highContrast ? 1 : (dark ? .10 : .40),
-                      ),
+              color: dark
+                  ? (highContrast
+                        ? const Color(0xFF232326)
+                        : Colors.white.withValues(alpha: .10))
+                  : null,
+              gradient: dark
+                  ? null
+                  : const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xFFFAF9FF), Color(0xFFFFF5F4)],
+                    ),
               borderRadius: BorderRadius.circular(100),
               border: Border.all(
                 color: highContrast
                     ? AppBorders.colorFor(Theme.brightnessOf(context))
-                    : Colors.white.withValues(alpha: dark ? .16 : .72),
+                    : Colors.white.withValues(alpha: dark ? .16 : .9),
                 width: AppBorders.width,
               ),
             ),
@@ -153,7 +172,7 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Expanded(
-                // 只裁切玻璃底板，按压浮层可越过胶囊边缘。
+                // 只限制横栏底板；选中胶囊和内容仍可自由放大。
                 child: Listener(
                   onPointerCancel: (_) => _finishDrag(cancelled: true),
                   child: GestureDetector(
@@ -167,19 +186,52 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
                       clipBehavior: Clip.none,
                       children: [
                         Positioned.fill(
-                          child: AnimatedScale(
-                            key: const ValueKey('bottom-bar-glass-scale'),
-                            scale:
-                                _pressedIndex != null &&
-                                    !MediaQuery.disableAnimationsOf(context)
-                                ? FloatingBottomBar.pressedBarScale
-                                : 1,
-                            duration: AppButtonStyle.duration(
-                              context,
-                              _pressedIndex != null ? 90 : 180,
+                          child: ClipRect(
+                            key: const ValueKey('bottom-bar-paint-bounds'),
+                            clipper: _NavigationPaintClipper(
+                              Directionality.of(context),
                             ),
-                            curve: Curves.easeOutCubic,
-                            child: glass(const SizedBox.shrink()),
+                            child: SizedBox.expand(
+                              key: _barBoundsKey,
+                              child: LayoutBuilder(
+                                builder: (context, constraints) => ClipPath(
+                                  clipper: _PressedBarClipper(
+                                    position:
+                                        _dragPosition ??
+                                        (_pressedIndex ?? selectedIndex)
+                                            .toDouble(),
+                                    count: labels.length - 1,
+                                    direction: Directionality.of(context),
+                                    pressed: _pressedIndex != null,
+                                    scale:
+                                        MediaQuery.disableAnimationsOf(context)
+                                        ? 1
+                                        : FloatingBottomBar.pressedItemScale,
+                                  ),
+                                  child: AnimatedScale(
+                                    key: const ValueKey(
+                                      'bottom-bar-glass-scale',
+                                    ),
+                                    scale:
+                                        _pressedIndex != null &&
+                                            !MediaQuery.disableAnimationsOf(
+                                              context,
+                                            )
+                                        ? (1 + 16 / constraints.maxWidth).clamp(
+                                            1.0,
+                                            FloatingBottomBar.pressedBarScale,
+                                          )
+                                        : 1,
+                                    duration: AppButtonStyle.duration(
+                                      context,
+                                      _pressedIndex != null ? 90 : 180,
+                                    ),
+                                    curve: Curves.easeOutCubic,
+                                    child: glass(const SizedBox.shrink()),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                         ConstrainedBox(
@@ -232,26 +284,9 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
                                           key: const ValueKey(
                                             'bottom-tab-background',
                                           ),
+                                          position:
+                                              DecorationPosition.foreground,
                                           decoration: BoxDecoration(
-                                            color:
-                                                (highContrast
-                                                        ? (dark
-                                                              ? const Color(
-                                                                  0xFF3B3B40,
-                                                                )
-                                                              : const Color(
-                                                                  0xFFEDEDEE,
-                                                                ))
-                                                        : (dark
-                                                              ? Colors.white
-                                                              : const Color(
-                                                                  0xFFF5F5F7,
-                                                                )))
-                                                    .withValues(
-                                                      alpha: highContrast
-                                                          ? 1
-                                                          : (dark ? .18 : .36),
-                                                    ),
                                             border: Border.all(
                                               color: highContrast
                                                   ? AppBorders.colorFor(
@@ -260,30 +295,22 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
                                                       ),
                                                     )
                                                   : Colors.white.withValues(
-                                                      alpha: dark ? .22 : .8,
+                                                      alpha: dark ? .22 : .9,
                                                     ),
                                               width: AppBorders.width,
                                             ),
                                             borderRadius: BorderRadius.circular(
                                               100,
                                             ),
-                                            boxShadow: _pressedIndex == null
-                                                ? null
-                                                : [
-                                                    BoxShadow(
-                                                      color: Colors.black
-                                                          .withValues(
-                                                            alpha: dark
-                                                                ? .10
-                                                                : .035,
-                                                          ),
-                                                      blurRadius: 6,
-                                                      offset: const Offset(
-                                                        0,
-                                                        1,
-                                                      ),
-                                                    ),
-                                                  ],
+                                          ),
+                                          child: CustomPaint(
+                                            key: _selectionKey,
+                                            painter: _SelectionFillPainter(
+                                              barBoundsKey: _barBoundsKey,
+                                              selectionKey: _selectionKey,
+                                              gradient: selectionGradient,
+                                              pressed: _pressedIndex != null,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -482,4 +509,144 @@ class _NavigationTabState extends State<_NavigationTab> {
       ),
     ),
   );
+}
+
+/// 未按住时绘制原横栏范围内的选中填色；按住时整个胶囊无填色。
+/// 使用两个渲染对象的实时变换，让缩放、滑选和RTL都采用同一裁切轮廓。
+class _SelectionFillPainter extends CustomPainter {
+  final GlobalKey barBoundsKey;
+  final GlobalKey selectionKey;
+  final Gradient gradient;
+  final bool pressed;
+
+  _SelectionFillPainter({
+    required this.barBoundsKey,
+    required this.selectionKey,
+    required this.gradient,
+    required this.pressed,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // 按住时整个胶囊无填色，只留下前景轮廓和图标文字。
+    if (pressed) return;
+    final glass = barBoundsKey.currentContext?.findRenderObject();
+    final selection = selectionKey.currentContext?.findRenderObject();
+    if (glass is! RenderBox ||
+        selection is! RenderBox ||
+        !glass.hasSize ||
+        !selection.hasSize) {
+      return;
+    }
+    final barRect = MatrixUtils.transformRect(
+      glass.getTransformTo(selection),
+      Offset.zero & glass.size,
+    );
+    final barPath = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(barRect, Radius.circular(barRect.height / 2)),
+      );
+    final selectionPath = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Offset.zero & size,
+          Radius.circular(size.height / 2),
+        ),
+      );
+    final fill = Path.combine(PathOperation.intersect, barPath, selectionPath);
+    canvas.drawPath(
+      fill,
+      Paint()..shader = gradient.createShader(Offset.zero & size),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SelectionFillPainter oldDelegate) =>
+      oldDelegate.pressed != pressed ||
+      oldDelegate.gradient != gradient ||
+      oldDelegate.barBoundsKey != barBoundsKey ||
+      oldDelegate.selectionKey != selectionKey;
+}
+
+/// 保留上下及外侧的放大空间，朝添加按钮的一侧最多使用原有8点间隔。
+class _NavigationPaintClipper extends CustomClipper<Rect> {
+  final TextDirection direction;
+
+  const _NavigationPaintClipper(this.direction);
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(
+    direction == TextDirection.ltr ? -size.width : -8,
+    -size.height * 2,
+    direction == TextDirection.ltr ? size.width + 8 : size.width * 2,
+    size.height * 3,
+  );
+
+  @override
+  bool shouldReclip(_NavigationPaintClipper oldClipper) =>
+      oldClipper.direction != direction;
+}
+
+/// 按住胶囊覆盖的区域只显示原横栏，不能被放大的底板补上颜色。
+class _PressedBarClipper extends CustomClipper<Path> {
+  final double position;
+  final int count;
+  final TextDirection direction;
+  final bool pressed;
+  final double scale;
+
+  const _PressedBarClipper({
+    required this.position,
+    required this.count,
+    required this.direction,
+    required this.pressed,
+    required this.scale,
+  });
+
+  @override
+  Path getClip(Size size) {
+    final all = Path()
+      ..addRect(
+        Rect.fromLTRB(
+          -size.width,
+          -size.height * 2,
+          size.width * 2,
+          size.height * 3,
+        ),
+      );
+    if (!pressed) return all;
+    final slot = (size.width - 8) / count;
+    final index = direction == TextDirection.rtl
+        ? count - 1 - position
+        : position;
+    final pill = Rect.fromCenter(
+      center: Offset(4 + slot * (index + .5), size.height / 2),
+      width: slot * scale,
+      height: (size.height - 8) * scale,
+    );
+    final selection = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(pill, Radius.circular(pill.height / 2)),
+      );
+    final original = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Offset.zero & size,
+          Radius.circular(size.height / 2),
+        ),
+      );
+    return Path.combine(
+      PathOperation.difference,
+      all,
+      Path.combine(PathOperation.difference, selection, original),
+    );
+  }
+
+  @override
+  bool shouldReclip(_PressedBarClipper old) =>
+      old.position != position ||
+      old.count != count ||
+      old.direction != direction ||
+      old.pressed != pressed ||
+      old.scale != scale;
 }
