@@ -1,3 +1,4 @@
+import 'sync_recovery_page.dart';
 import 'dart:async';
 import 'common/app_borders.dart';
 import 'common/app_tap_surface.dart';
@@ -911,6 +912,22 @@ class _SettingsPageState extends State<SettingsPage> {
               if (v) await widget.onSyncToggled?.call();
             }),
             onHelp: _showSyncHelp,
+          ),
+          Material(
+            color: Colors.transparent,
+            child: ListTile(
+              leading: Icon(Icons.sync, color: AppColors.accent),
+              title: Text(
+                L10n.t('syncRecovery'),
+                style: TextStyles.listTileTitle,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SyncRecoveryPage(),
+                ),
+              ),
+            ),
           ),
         ],
       ),

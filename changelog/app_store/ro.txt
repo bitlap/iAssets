@@ -10,7 +10,7 @@ Funcții principale
 
 Confidențialitate și utilizare
 • Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere
-• Sincronizează acțiunile, activele introduse manual și configurările prin iCloud; datele de autentificare cripto rămân doar pe dispozitiv
+• Sincronizează acțiunile, activele introduse manual și configurările prin iCloud; datele de autentificare cripto rămân doar pe dispozitiv Verifică starea sincronizării, reîncearcă sau restabilește datele păstrate din Setări.
 • Consultă rapid activele cu widgeturi pe ecranul principal și pe ecranul blocat
 • Folosește gratuit funcțiile de bază sau deblochează Pro prin abonament ori achiziție unică pe viață
 

@@ -1,5 +1,18 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "syncStockRecoveryNotice":
+      "Stock details and related records are restored separately. Totals are recalculated from the restored data.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Sync and recovery",
+  "syncVersions": "Saved conflict versions",
+  "syncRecoverPrevious": "Restore previous complete save",
+  "syncRecoveryNotice":
+      "Conflicting changes are retained below. Select a version to restore.",
+  "syncCloudUnavailable": "iCloud is unavailable. Local data is kept.",
+  "syncCloudPending": "Waiting for iCloud to download data.",
+  "syncLocalReady":
+      "Local data is readable. Check each other device to confirm receipt.",
+
   // 应用通用文案
   'appName': 'Stocks',
   'btnSaving': 'Saving…',

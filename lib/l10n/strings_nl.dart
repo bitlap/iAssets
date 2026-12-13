@@ -1,6 +1,20 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "syncStockRecoveryNotice":
+      "Aandelendetails en bijbehorende gegevens worden afzonderlijk hersteld. Totalen worden opnieuw berekend uit de herstelde gegevens.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synchronisatie en herstel",
+  "syncVersions": "Bewaarde conflicterende versies",
+  "syncRecoverPrevious": "Vorige volledige opslag herstellen",
+  "syncRecoveryNotice":
+      "Conflicterende wijzigingen blijven bewaard. Kies de versie om te herstellen.",
+  "syncCloudUnavailable":
+      "iCloud is niet beschikbaar. Lokale gegevens blijven bewaard.",
+  "syncCloudPending": "Wachten op het downloaden van iCloud-gegevens.",
+  "syncLocalReady":
+      "Lokale gegevens zijn leesbaar. Controleer de ontvangst op elk ander apparaat.",
+
   "appName": "iAssets",
   'btnSaving': 'Opslaan…',
   'btnProcessing': 'Verwerken…',

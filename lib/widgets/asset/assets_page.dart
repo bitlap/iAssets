@@ -1,3 +1,4 @@
+import '../../services/serde/reliable_asset_store.dart';
 import '../common/app_borders.dart';
 import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
@@ -70,6 +71,7 @@ class AssetsPage extends StatefulWidget {
 class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   List<AssetBase> _assets = [];
   bool _isLoading = false;
+  AssetSnapshot? _storageBase;
   bool _rolloverOpen = false;
   bool _assetDialogOpen = false;
   Timer? _autoRenewTimer;
@@ -127,11 +129,17 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    IcloudStorage.dataRevision.addListener(_reloadAfterRecovery);
     _load();
+  }
+
+  void _reloadAfterRecovery() {
+    _load(preserveExpansion: true);
   }
 
   @override
   void dispose() {
+    IcloudStorage.dataRevision.removeListener(_reloadAfterRecovery);
     _autoRenewTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -177,7 +185,26 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
 
   Object? _lastLoadError;
 
+  Future<void>? _loadInFlight;
   Future<void> _load({
+    bool showOverlay = true,
+    bool preserveExpansion = false,
+  }) {
+    final active = _loadInFlight;
+    if (active != null) return active;
+    late final Future<void> future;
+    future =
+        _performLoad(
+          showOverlay: showOverlay,
+          preserveExpansion: preserveExpansion,
+        ).whenComplete(() {
+          if (identical(_loadInFlight, future)) _loadInFlight = null;
+        });
+    _loadInFlight = future;
+    return future;
+  }
+
+  Future<void> _performLoad({
     bool showOverlay = true,
     bool preserveExpansion = false,
   }) async {
@@ -196,6 +223,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       if (!mounted) return;
       final (assets, categories, order) = state;
       setState(() {
+        _storageBase = IcloudStorage.assetSnapshotFor(assets);
         _assets = assets;
         _categories = categories;
         if (!preserveExpansion) _expandedCategories.clear();
@@ -243,10 +271,15 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   }
 
   Future<void> _save() async {
-    await AssetDataManager.saveAssets(_assets, requireSuccess: true);
+    await AssetDataManager.saveAssets(
+      _assets,
+      requireSuccess: true,
+      base: _storageBase,
+    );
     final saved = await IcloudStorage.loadAssets();
     if (mounted) {
       setState(() {
+        _storageBase = IcloudStorage.assetSnapshotFor(saved);
         _assets = saved;
         _rebuildFlatItems();
       });
@@ -704,6 +737,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   }
 
   Future<void> showAddAssetPicker() async {
+    await _loadInFlight;
+    if (!mounted) return;
+    if (_lastLoadError != null) {
+      CenterToast.failure(context, _lastLoadError!);
+      return;
+    }
     if (_isLoading) return;
     final category = await showAssetCategorySheet(
       context,

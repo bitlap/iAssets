@@ -1,6 +1,20 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
+  "syncStockRecoveryNotice":
+      "Hiwalay na ibinabalik ang detalye ng stock at mga kaugnay na tala. Kinakalkulang muli ang mga kabuuan mula sa naibalik na data.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Pag-sync at pagbawi",
+  "syncVersions": "Naka-save na magkasalungat na bersyon",
+  "syncRecoverPrevious": "Ibalik ang nakaraang kumpletong save",
+  "syncRecoveryNotice":
+      "Nakatago ang magkasalungat na pagbabago. Piliin ang bersyong ibabalik.",
+  "syncCloudUnavailable":
+      "Hindi magagamit ang iCloud. Nananatili ang lokal na data.",
+  "syncCloudPending": "Naghihintay ng pag-download ng data mula sa iCloud.",
+  "syncLocalReady":
+      "Nababasa ang lokal na data. Suriin ang pagtanggap sa bawat ibang device.",
+
   "appName": "iAssets",
   'btnSaving': 'Sine-save…',
   'btnProcessing': 'Pinoproseso…',

@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "syncStockRecoveryNotice":
+      "Údaje o akciích a související záznamy se obnovují samostatně. Součty se přepočítají z obnovených dat.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synchronizace a obnova",
+  "syncVersions": "Uložené konfliktní verze",
+  "syncRecoverPrevious": "Obnovit předchozí úplné uložení",
+  "syncRecoveryNotice":
+      "Konfliktní změny zůstávají zachovány. Vyberte verzi k obnovení.",
+  "syncCloudUnavailable": "iCloud není dostupný. Místní data jsou zachována.",
+  "syncCloudPending": "Čeká se na stažení dat z iCloudu.",
+  "syncLocalReady":
+      "Místní data jsou čitelná. Ověřte přijetí na každém dalším zařízení.",
+
   "appName": "iAssets",
   'btnSaving': 'Ukládání…',
   'btnProcessing': 'Zpracování…',

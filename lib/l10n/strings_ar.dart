@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
+  "syncStockRecoveryNotice":
+      "تُستعاد تفاصيل الأسهم والسجلات المرتبطة بشكل منفصل. تُعاد حسابات الإجماليات من البيانات المستعادة.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "المزامنة والاستعادة",
+  "syncVersions": "إصدارات التعارض المحفوظة",
+  "syncRecoverPrevious": "استعادة آخر حفظ كامل",
+  "syncRecoveryNotice":
+      "تم الاحتفاظ بالتغييرات المتعارضة. اختر الإصدار المراد استعادته.",
+  "syncCloudUnavailable": "iCloud غير متاح. تم الاحتفاظ بالبيانات المحلية.",
+  "syncCloudPending": "بانتظار تنزيل البيانات من iCloud.",
+  "syncLocalReady":
+      "يمكن قراءة البيانات المحلية. تحقق من الاستلام على كل جهاز آخر.",
+
   "appName": "iAssets",
   'btnSaving': 'جارٍ الحفظ…',
   'btnProcessing': 'جارٍ المعالجة…',

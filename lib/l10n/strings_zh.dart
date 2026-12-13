@@ -1,5 +1,15 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "syncStockRecoveryNotice": "股票资料及相关记录分别恢复，汇总按恢复后的数据重新计算。",
+  // 同步状态与显式恢复。
+  "syncRecovery": "同步与恢复",
+  "syncVersions": "保留的冲突版本",
+  "syncRecoverPrevious": "恢复上一份完整保存",
+  "syncRecoveryNotice": "以下保留了冲突的修改，可选择需要恢复的版本。",
+  "syncCloudUnavailable": "iCloud 暂不可用，本机数据已保留。",
+  "syncCloudPending": "正在等待 iCloud 下载数据。",
+  "syncLocalReady": "本机数据可读，其他设备是否收到同步请在对应设备检查。",
+
   // 应用通用文案
   'appName': '股票',
   'btnSaving': '保存中…',

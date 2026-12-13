@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "syncStockRecoveryNotice":
+      "Hisse bilgileri ve ilgili kayıtlar ayrı ayrı geri yüklenir. Toplamlar geri yüklenen verilerden yeniden hesaplanır.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Eşitleme ve kurtarma",
+  "syncVersions": "Saklanan çakışan sürümler",
+  "syncRecoverPrevious": "Önceki tam kaydı geri yükle",
+  "syncRecoveryNotice":
+      "Çakışan değişiklikler saklanır. Geri yüklenecek sürümü seçin.",
+  "syncCloudUnavailable": "iCloud kullanılamıyor. Yerel veriler korunuyor.",
+  "syncCloudPending": "iCloud verilerinin indirilmesi bekleniyor.",
+  "syncLocalReady":
+      "Yerel veriler okunabilir. Diğer her cihazda alındığını kontrol edin.",
+
   "appName": "iAssets",
   'btnSaving': 'Kaydediliyor…',
   'btnProcessing': 'İşleniyor…',

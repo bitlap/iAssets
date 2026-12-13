@@ -1,6 +1,13 @@
 import 'dart:io';
 
 import 'serde/file_io.dart';
+import 'serde/reliable_stock_store.dart';
+import 'serde/reliable_asset_store.dart';
+import 'serde/reliable_settings_store.dart';
+
+class ProtectedBackupDestination extends FormatException {
+  const ProtectedBackupDestination() : super('Protected export destination');
+}
 
 /// 导出备份不能覆盖应用维护的数据、缓存和回滚文件。
 class BackupExportPolicy {
@@ -8,13 +15,18 @@ class BackupExportPolicy {
 
   static const reservedFileNames = {
     stocksFile,
+    stockStateFile,
+    syncDeviceFile,
+    'sync_installation.id',
     recordsFile,
     dividendRecordsFile,
     profitHistoryFile,
     dailyProfitFile,
     intradayProfitFile,
     settingsFile,
+    settingsSyncStateFile,
     assetStateFile,
+    assetSyncStateFile,
     assetsFile,
     exchangeRatesFile,
     todayBaselineFile,
@@ -51,6 +63,16 @@ class BackupExportPolicy {
         return null;
       }
       final parent = await file.parent.resolveSymbolicLinks();
+      const replicaDirectories = {
+        '$stockStateFile.replicas',
+        '$assetSyncStateFile.replicas',
+        '$settingsSyncStateFile.replicas',
+      };
+      if (parent
+          .split(Platform.pathSeparator)
+          .any((part) => replicaDirectories.contains(part.toLowerCase()))) {
+        return null;
+      }
       final destination = File('$parent${Platform.pathSeparator}$name');
       final type = await FileSystemEntity.type(
         destination.path,

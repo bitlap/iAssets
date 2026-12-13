@@ -1,3 +1,4 @@
+import 'serde/reliable_asset_store.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_category.dart';
 import '../../models/asset_flat_item.dart';
@@ -118,7 +119,12 @@ class AssetDataManager {
   static Future<void> saveAssets(
     List<AssetBase> assets, {
     bool requireSuccess = false,
-  }) => IcloudStorage.saveAssets(assets, requireSuccess: requireSuccess);
+    AssetSnapshot? base,
+  }) => IcloudStorage.saveAssets(
+    assets,
+    requireSuccess: requireSuccess,
+    base: base,
+  );
 
   static Future<void> saveSectionOrder(List<AssetType> order) =>
       SettingsService.setAssetSectionOrder(order.map((t) => t.name).toList());

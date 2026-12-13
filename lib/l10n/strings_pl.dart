@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "syncStockRecoveryNotice":
+      "Dane akcji i powiązane wpisy są przywracane oddzielnie. Sumy są ponownie obliczane z przywróconych danych.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synchronizacja i odzyskiwanie",
+  "syncVersions": "Zachowane wersje konfliktowe",
+  "syncRecoverPrevious": "Przywróć poprzedni pełny zapis",
+  "syncRecoveryNotice":
+      "Zmiany będące w konflikcie są zachowane. Wybierz wersję do przywrócenia.",
+  "syncCloudUnavailable": "iCloud jest niedostępny. Dane lokalne są zachowane.",
+  "syncCloudPending": "Oczekiwanie na pobranie danych z iCloud.",
+  "syncLocalReady":
+      "Dane lokalne są czytelne. Sprawdź odbiór na każdym innym urządzeniu.",
+
   "appName": "iAssets",
   'btnSaving': 'Zapisywanie…',
   'btnProcessing': 'Przetwarzanie…',

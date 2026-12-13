@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDa = {
+  "syncStockRecoveryNotice":
+      "Aktieoplysninger og tilhørende poster gendannes separat. Summerne genberegnes ud fra de gendannede data.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synkronisering og gendannelse",
+  "syncVersions": "Gemte konfliktversioner",
+  "syncRecoverPrevious": "Gendan den forrige komplette lagring",
+  "syncRecoveryNotice":
+      "Modstridende ændringer bevares. Vælg den version, der skal gendannes.",
+  "syncCloudUnavailable": "iCloud er ikke tilgængelig. Lokale data bevares.",
+  "syncCloudPending": "Venter på download af data fra iCloud.",
+  "syncLocalReady":
+      "Lokale data kan læses. Kontrollér modtagelsen på hver anden enhed.",
+
   "appName": "iAssets",
   'btnSaving': 'Gemmer…',
   'btnProcessing': 'Behandler…',

@@ -1,6 +1,20 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFr = {
+  "syncStockRecoveryNotice":
+      "Les informations sur les titres et les enregistrements associés sont restaurés séparément. Les totaux sont recalculés à partir des données restaurées.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synchronisation et récupération",
+  "syncVersions": "Versions en conflit conservées",
+  "syncRecoverPrevious": "Restaurer la dernière sauvegarde complète",
+  "syncRecoveryNotice":
+      "Les modifications en conflit sont conservées. Choisissez la version à restaurer.",
+  "syncCloudUnavailable":
+      "iCloud est indisponible. Les données locales sont conservées.",
+  "syncCloudPending": "En attente du téléchargement des données iCloud.",
+  "syncLocalReady":
+      "Les données locales sont lisibles. Vérifiez leur réception sur chaque autre appareil.",
+
   "appName": "iAssets",
   'btnSaving': 'Enregistrement…',
   'btnProcessing': 'Traitement…',

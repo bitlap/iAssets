@@ -1,6 +1,20 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "syncStockRecoveryNotice":
+      "Osaketiedot ja niihin liittyvät merkinnät palautetaan erikseen. Summat lasketaan uudelleen palautetuista tiedoista.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synkronointi ja palautus",
+  "syncVersions": "Tallennetut ristiriitaiset versiot",
+  "syncRecoverPrevious": "Palauta edellinen täydellinen tallennus",
+  "syncRecoveryNotice":
+      "Ristiriitaiset muutokset säilytetään. Valitse palautettava versio.",
+  "syncCloudUnavailable":
+      "iCloud ei ole käytettävissä. Paikalliset tiedot säilytetään.",
+  "syncCloudPending": "Odotetaan tietojen lataamista iCloudista.",
+  "syncLocalReady":
+      "Paikalliset tiedot ovat luettavissa. Tarkista vastaanotto jokaiselta muulta laitteelta.",
+
   "appName": "iAssets",
   'btnSaving': 'Tallennetaan…',
   'btnProcessing': 'Käsitellään…',

@@ -9,6 +9,7 @@ import 'settings_service.dart';
 import 'pro_service.dart';
 import 'backup_export_policy.dart';
 import '../services/serde/converters.dart';
+import 'serde/replicated_document.dart';
 
 /// 将股票、操作/股息记录、手动资产及设置合并为 JSON 备份。
 /// 不包含交易所凭据/余额、Pro 凭据或本机隐私偏好。
@@ -33,6 +34,7 @@ class BackupService {
       'operationRecords': recordsToJson(operationRecords),
       'dividendRecords': dividendRecordsToJson(dividendRecords),
       'settings': settings,
+      'syncRecovery': await IcloudStorage.exportRecoveryArchive(),
       'assets': assetsToJson(assets),
       'assetActivity': (await IcloudStorage.loadAssetActivity())
           .map((r) => r.toJson())
@@ -51,7 +53,7 @@ class BackupService {
       final destination = await BackupExportPolicy.destination(path);
       if (destination == null) {
         if (throwOnError) {
-          throw const FormatException('Protected export destination');
+          throw const ProtectedBackupDestination();
         }
         return false;
       }
@@ -117,42 +119,39 @@ class BackupService {
                   .toList(),
             );
 
+      if (data['syncRecovery'] != null) {
+        final archive = (data['syncRecovery'] as Map).cast<String, dynamic>();
+        for (final scope in archive.values) {
+          ReplicatedDocument.fromJson({
+            'schema': 1,
+            'records': <String, dynamic>{},
+            'conflicts': scope,
+          });
+        }
+      }
+
       // 备份当前数据到 .bak
       await _backupCurrent();
       ProService.instance.requirePro();
 
-      // 导入股票
-      if (data['stocks'] != null) {
-        final stocks = (data['stocks'] as List)
-            .map((e) => e as Map<String, dynamic>)
-            .toList();
-        final stocksJson = stocksFromJson(stocks);
-        await IcloudStorage.saveStocks(
-          stocksJson,
-          null, // 不在此处写操作记录
-          null, // 不在此处写派息记录
-        );
-      }
-
-      // 导入操作记录
-      if (data['operationRecords'] != null) {
-        final ops = importedOperations!;
-        // 同时导入股票时使用备份原始快照，避免旧校正混入新备份。
-        final stocks = data['stocks'] != null
-            ? stocksFromJson(
+      if (data['stocks'] != null ||
+          data['operationRecords'] != null ||
+          data['dividendRecords'] != null) {
+        final current = data['stocks'] == null
+            ? await IcloudStorage.loadStocks()
+            : null;
+        final stocks = data['stocks'] == null
+            ? current!.$1
+            : stocksFromJson(
                 (data['stocks'] as List)
                     .map((r) => (r as Map).cast<String, dynamic>())
                     .toList(),
-              )
-            : (await IcloudStorage.loadStocks()).$1;
-        await IcloudStorage.saveStocks(stocks, ops, null);
-      }
-
-      // 导入派息记录
-      if (data['dividendRecords'] != null) {
-        final divs = importedDividends!;
-        final (stocks, ops, _) = await IcloudStorage.loadStocks();
-        await IcloudStorage.saveStocks(stocks, ops, divs);
+              );
+        await IcloudStorage.saveStocks(
+          stocks,
+          importedOperations,
+          importedDividends,
+        );
       }
 
       // 导入设置
@@ -179,6 +178,11 @@ class BackupService {
         );
       }
 
+      if (data['syncRecovery'] is Map) {
+        await IcloudStorage.importRecoveryArchive(
+          (data['syncRecovery'] as Map).cast<String, dynamic>(),
+        );
+      }
       return true;
     } catch (e) {
       debugPrint('[Backup] ===> 导入失败: $e');
@@ -195,7 +199,9 @@ class BackupService {
       final dir = await getApplicationDocumentsDirectory();
       final file = File('${dir.path}/backup.bak');
       ProService.instance.requirePro();
-      await file.writeAsString(jsonStr);
+      final pending = File('${file.path}.tmp');
+      await pending.writeAsString(jsonStr, flush: true);
+      await pending.rename(file.path);
     } catch (e) {
       debugPrint('[Backup] ===> 备份当前数据失败: $e');
       rethrow;

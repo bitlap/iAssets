@@ -1,6 +1,20 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "syncStockRecoveryNotice":
+      "Detaliile acțiunilor și înregistrările asociate sunt restabilite separat. Totalurile sunt recalculate din datele restabilite.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Sincronizare și recuperare",
+  "syncVersions": "Versiuni în conflict păstrate",
+  "syncRecoverPrevious": "Restabilește ultima salvare completă",
+  "syncRecoveryNotice":
+      "Modificările în conflict sunt păstrate. Alege versiunea de restabilit.",
+  "syncCloudUnavailable":
+      "iCloud nu este disponibil. Datele locale sunt păstrate.",
+  "syncCloudPending": "Se așteaptă descărcarea datelor din iCloud.",
+  "syncLocalReady":
+      "Datele locale pot fi citite. Verifică primirea pe fiecare alt dispozitiv.",
+
   "appName": "iAssets",
   'btnSaving': 'Se salvează…',
   'btnProcessing': 'Se procesează…',

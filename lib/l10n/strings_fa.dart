@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFa = {
+  "syncStockRecoveryNotice":
+      "جزئیات سهام و سوابق مرتبط جداگانه بازیابی می‌شوند. مجموع‌ها از داده‌های بازیابی‌شده دوباره محاسبه می‌شوند.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "همگام‌سازی و بازیابی",
+  "syncVersions": "نسخه‌های متعارض ذخیره‌شده",
+  "syncRecoverPrevious": "بازیابی آخرین ذخیرهٔ کامل",
+  "syncRecoveryNotice":
+      "تغییرات متعارض نگه داشته شده‌اند. نسخهٔ موردنظر برای بازیابی را انتخاب کنید.",
+  "syncCloudUnavailable": "iCloud در دسترس نیست. داده‌های محلی حفظ شده‌اند.",
+  "syncCloudPending": "در انتظار بارگیری داده‌ها از iCloud.",
+  "syncLocalReady":
+      "داده‌های محلی قابل خواندن هستند. دریافت را در هر دستگاه دیگر بررسی کنید.",
+
   "appName": "iAssets",
   'btnSaving': 'در حال ذخیره…',
   'btnProcessing': 'در حال پردازش…',

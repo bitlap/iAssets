@@ -10,7 +10,7 @@ Huvudfunktioner
 
 Integritet och användning
 • Lås appen med Face ID / Touch ID och dölj belopp med ett tryck
-• Synkronisera aktier, manuellt inlagda tillgångar och inställningar med iCloud; kryptouppgifter för åtkomst stannar på enheten
+• Synkronisera aktier, manuellt inlagda tillgångar och inställningar med iCloud; kryptouppgifter för åtkomst stannar på enheten Kontrollera synkstatus, försök igen eller återställ sparade data i Inställningar.
 • Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen
 • Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst
 

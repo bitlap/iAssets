@@ -1,3 +1,5 @@
+import 'package:assets/services/settings_service.dart';
+import 'package:assets/services/icloud_storage.dart';
 import 'dart:io';
 
 import 'package:assets/main.dart';
@@ -12,8 +14,24 @@ import 'support/core_fixtures.dart';
 
 void main() {
   late Directory storage;
-  setUpAll(() async => storage = await initializeTestStorage());
+  setUpAll(() async {
+    storage = await initializeTestStorage();
+    // 设置写入队列在真实事件循环初始化，不能跨用例保留已销毁 FakeAsync 的 Future。
+    await SettingsService.reload();
+  });
   tearDownAll(() => storage.deleteSync(recursive: true));
+
+  Future<void> drainStorage(WidgetTester tester) async {
+    var idle = 0;
+    for (var attempt = 0; attempt < 1000 && idle < 5; attempt++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump(const Duration(milliseconds: 10));
+      idle = IcloudStorage.hasPendingStorageWork ? 0 : idle + 1;
+    }
+    expect(IcloudStorage.hasPendingStorageWork, isFalse);
+  }
 
   for (final (theme, width, height, inset, scale) in [
     ('light', 390.0, 844.0, 34.0, 1.0),
@@ -42,7 +60,7 @@ void main() {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 10)),
         );
-        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 10));
       }
       final bar = find.byType(FloatingBottomBar);
       final capsule = tester.getRect(
@@ -61,6 +79,7 @@ void main() {
       // 先销毁真实首页，再推进时间，清理首页初始化的延迟刷新。
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 5));
+      await drainStorage(tester);
     });
   }
 
@@ -94,7 +113,7 @@ void main() {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 10)),
         );
-        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 10));
       }
       FloatingBottomBar bar() => tester.widget(find.byType(FloatingBottomBar));
       Future<void> select(int index) async {
@@ -105,7 +124,7 @@ void main() {
             matching: find.text(label),
           ),
         );
-        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 10));
       }
 
       Future<void> staysSelected(int index) async {
@@ -149,12 +168,24 @@ void main() {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 10)),
         );
-        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 10));
       }
       await tester.tap(find.byTooltip(AppConfig.btnAdd));
       await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
+      // 文件锁重试同时需要真实 IO 与测试时钟推进；等待可见结果而非固定帧数。
+      for (
+        var attempt = 0;
+        attempt < 1000 &&
+            find.text(AssetConfig.titleAddAsset).evaluate().isEmpty;
+        attempt++
+      ) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump(const Duration(milliseconds: 10));
+      }
       expect(find.text(AssetConfig.titleAddAsset), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.byIcon(Icons.close));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
@@ -180,6 +211,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 80));
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 5));
+      await drainStorage(tester);
     });
   }
 }

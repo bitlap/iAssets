@@ -21,20 +21,26 @@ Future<List<Map<String, dynamic>>> readJson(
   String name,
 ) async {
   final file = File(localFilePath(localPath, name));
-  if (!await file.exists()) {
+  final kind = await FileSystemEntity.type(file.path, followLinks: false);
+  if (kind == FileSystemEntityType.notFound) {
     debugPrint(
       '[${DateTime.now().toString().substring(11, 19)}][本地] ===> 文件不存在: $name',
     );
     return [];
   }
+  if (kind != FileSystemEntityType.file) {
+    throw FileSystemException('Invalid storage source', file.path);
+  }
   try {
     final list = jsonDecode(await file.readAsString()) as List;
-    return list.cast<Map<String, dynamic>>();
+    return list.map((e) => (e as Map).cast<String, dynamic>()).toList();
   } catch (e) {
     debugPrint(
       '[${DateTime.now().toString().substring(11, 19)}][本地] ===> 读取文件失败: $name - $e',
     );
-    return [];
+    if (e is FormatException) rethrow;
+    if (e is FileSystemException) rethrow;
+    throw const FormatException('Invalid stored JSON structure');
   }
 }
 

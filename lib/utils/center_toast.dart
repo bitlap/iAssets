@@ -1,3 +1,5 @@
+import '../services/backup_export_policy.dart' show ProtectedBackupDestination;
+import '../services/serde/replicated_document.dart' show SyncConflictException;
 import '../services/icloud_storage.dart';
 import 'dart:async';
 import 'dart:io';
@@ -42,6 +44,12 @@ class CenterToast {
 
   /// 只显示安全、可本地化的原因，不把路径、凭证或原始异常直接交给用户。
   static String reason(Object error) {
+    if (error is ProtectedBackupDestination) {
+      return L10n.t('backupInvalidFileName');
+    }
+    if (error is SyncConflictException) {
+      return '${L10n.t('syncRecovery')}: ${L10n.t('syncVersions')}';
+    }
     if (error is TimeoutException) return L10n.t('operationTimeout');
     if (error is SocketException) return L10n.t('operationNetwork');
     if (error is FormatException) {
@@ -58,6 +66,8 @@ class CenterToast {
     }
     if (error is PlatformException) {
       return L10n.t(switch (error.code) {
+        'cloud_unavailable' || 'cloud_identity' => 'syncCloudUnavailable',
+        'cloud_pending' => 'syncCloudPending',
         'network_error' || 'network' => 'operationNetwork',
         'permission_denied' || 'permissionDenied' => 'operationPermission',
         _ => 'operationUnknownError',

@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "syncStockRecoveryNotice": "銘柄情報と関連記録は個別に復元されます。合計は復元後のデータから再計算されます。",
+  // 同步状态与显式恢复。
+  "syncRecovery": "同期と復元",
+  "syncVersions": "保存された競合バージョン",
+  "syncRecoverPrevious": "前回の完全な保存を復元",
+  "syncRecoveryNotice": "競合した変更を保持しています。復元するバージョンを選択してください。",
+  "syncCloudUnavailable": "iCloud を利用できません。端末のデータは保持されています。",
+  "syncCloudPending": "iCloud のデータダウンロードを待っています。",
+  "syncLocalReady": "端末のデータを読み取れます。他の端末で受信を確認してください。",
+
   "appName": "iAssets",
   'btnSaving': '保存中…',
   'btnProcessing': '処理中…',

@@ -10,7 +10,7 @@ Tärkeimmät ominaisuudet
 
 Tietosuoja ja käyttö
 • Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella
-• Synkronoi osakkeet, käsin syötetyt varat ja asetukset iCloudissa; kryptopalvelujen tunnistetiedot säilyvät vain laitteessa
+• Synkronoi osakkeet, käsin syötetyt varat ja asetukset iCloudissa; kryptopalvelujen tunnistetiedot säilyvät vain laitteessa Tarkista synkronoinnin tila, yritä uudelleen tai palauta säilytetyt tiedot Asetuksissa.
 • Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä
 • Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön
 

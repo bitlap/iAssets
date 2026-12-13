@@ -1,3 +1,4 @@
+import '../services/serde/replicated_document.dart' show newStorageId;
 import 'trade_action.dart';
 export 'trade_action.dart';
 import 'package:assets/utils/currency_util.dart';
@@ -89,6 +90,7 @@ class StockModel {
 
 /// 操作记录模型
 class OperationRecord {
+  final String id;
   final DateTime date; // 创建时间
   final DateTime operationTime; // 操作时间（含时分秒，编辑时更新）
   final String type;
@@ -101,6 +103,7 @@ class OperationRecord {
   bool get isAdjustment => adjustment != null;
 
   OperationRecord({
+    String? id,
     required this.date,
     DateTime? operationTime,
     required this.type,
@@ -110,7 +113,8 @@ class OperationRecord {
     required this.shares,
     this.fee = 0.0,
     this.adjustment,
-  }) : operationTime = operationTime ?? DateTime.now();
+  }) : id = id ?? newStorageId(),
+       operationTime = operationTime ?? DateTime.now();
 
   /// 复制并修改
   OperationRecord copyWith({
@@ -125,6 +129,7 @@ class OperationRecord {
     PositionAdjustment? adjustment,
   }) {
     return OperationRecord(
+      id: id,
       date: date ?? this.date,
       operationTime: operationTime ?? DateTime.now(),
       type: type ?? this.type,
@@ -191,6 +196,7 @@ class PositionAdjustment {
 
 /// 股息记录模型
 class DividendRecord {
+  final String id;
   final String? announcementId; // 关联公告，避免同一期重复登记；旧记录可为空。
   final double? receivedAmount; // 券商实际税后到账额，为空时按股数与税率计算。
   final DateTime date; // 派息日期（仅日期）
@@ -201,6 +207,7 @@ class DividendRecord {
   final String currency;
 
   DividendRecord({
+    String? id,
     this.announcementId,
     this.receivedAmount,
     required this.date,
@@ -209,7 +216,8 @@ class DividendRecord {
     required this.shares,
     this.taxRate = 0.1,
     required this.currency,
-  }) : operationTime = operationTime ?? DateTime.now() {
+  }) : id = id ?? newStorageId(),
+       operationTime = operationTime ?? DateTime.now() {
     if (receivedAmount != null &&
         (!receivedAmount!.isFinite || receivedAmount! < 0)) {
       throw const FormatException('Invalid received dividend amount');
@@ -234,6 +242,7 @@ class DividendRecord {
     String? currency,
   }) {
     return DividendRecord(
+      id: id,
       announcementId: announcementId,
       receivedAmount: clearReceivedAmount
           ? null

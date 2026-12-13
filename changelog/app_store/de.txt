@@ -10,7 +10,7 @@ Hauptfunktionen
 
 Datenschutz und Bedienung
 • Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus
-• Synchronisieren Sie Aktien, manuell erfasste Werte und Einstellungen über iCloud; Krypto-Zugangsdaten bleiben auf Ihrem Gerät
+• Synchronisieren Sie Aktien, manuell erfasste Werte und Einstellungen über iCloud; Krypto-Zugangsdaten bleiben auf Ihrem Gerät Prüfen Sie den Synchronisierungsstatus, versuchen Sie es erneut oder stellen Sie gespeicherte Daten in den Einstellungen wieder her.
 • Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm
 • Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei
 

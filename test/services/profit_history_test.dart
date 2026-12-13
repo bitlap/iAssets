@@ -129,13 +129,17 @@ void main() {
     expect(await IcloudStorage.loadTodayBaseline(), isNull);
   });
   test(
-    'missing, malformed or wrong-root JSON files degrade to empty lists',
+    'missing JSON is empty; malformed or wrong-root JSON throws without changing source',
     () async {
       expect(await readJson(dir.path, 'missing.json'), isEmpty);
       final file = File('${dir.path}/bad.json');
       for (final content in ['{invalid', '{"unexpected":true}']) {
         file.writeAsStringSync(content);
-        expect(await readJson(dir.path, 'bad.json'), isEmpty);
+        await expectLater(
+          readJson(dir.path, 'bad.json'),
+          throwsFormatException,
+        );
+        expect(file.readAsStringSync(), content);
       }
       await writeJson(dir.path, 'valid.json', [
         {'value': 1.25, 'text': '中文'},

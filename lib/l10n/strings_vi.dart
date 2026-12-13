@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "syncStockRecoveryNotice":
+      "Thông tin cổ phiếu và các bản ghi liên quan được khôi phục riêng. Tổng được tính lại từ dữ liệu đã khôi phục.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Đồng bộ và khôi phục",
+  "syncVersions": "Các phiên bản xung đột đã lưu",
+  "syncRecoverPrevious": "Khôi phục lần lưu đầy đủ trước",
+  "syncRecoveryNotice":
+      "Các thay đổi xung đột được giữ lại. Chọn phiên bản để khôi phục.",
+  "syncCloudUnavailable": "iCloud không khả dụng. Dữ liệu cục bộ được giữ lại.",
+  "syncCloudPending": "Đang chờ tải dữ liệu từ iCloud.",
+  "syncLocalReady":
+      "Có thể đọc dữ liệu cục bộ. Hãy kiểm tra việc nhận trên từng thiết bị khác.",
+
   "appName": "iAssets",
   'btnSaving': 'Đang lưu…',
   'btnProcessing': 'Đang xử lý…',

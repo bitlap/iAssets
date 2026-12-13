@@ -1,3 +1,4 @@
+import '../../services/serde/stock_snapshot.dart';
 import '../../l10n/l10n.dart';
 import 'position_adjustment_sheet.dart';
 import '../../utils/stock_calculator.dart';
@@ -57,6 +58,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   // 状态
   List<StockModel> stocks = [];
   bool _stocksLoaded = false;
+  StockSnapshot? _storageBase;
   bool _positionSaving = false;
   String selectedCurrency = AppConfig.defaultCurrency;
   String? _expandedStockSymbol;
@@ -92,12 +94,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             await _saveAll();
             if (!mounted || !_canUseStock(stock)) return;
             final updated = [...?_dividendRecords[stock.symbol], record];
-            await IcloudStorage.saveDividendRecords({
+            final committed = await IcloudStorage.saveDividendRecords({
               ..._dividendRecords,
               stock.symbol: updated,
-            });
+            }, base: _storageBase);
             if (!mounted) return;
-            setState(() => _dividendRecords[stock.symbol] = updated);
+            _publishCommitted(committed);
             widget.onHeaderChanged?.call();
             CenterToast.saved(context);
             if (ctx.mounted) Navigator.pop(ctx);
@@ -160,11 +162,16 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    StockDataManager.loadSettings().then((_) {
-      _loadSavedCurrency();
-      _loadSortSettings();
-    });
-    _syncStockData();
+    IcloudStorage.dataRevision.addListener(_reloadAfterRecovery);
+    StockDataManager.loadSettings()
+        .then((_) {
+          _loadSavedCurrency();
+          _loadSortSettings();
+        })
+        .catchError((Object error) {
+          if (mounted) CenterToast.failure(context, error);
+        });
+    _reloadAfterRecovery();
     _startRefresh();
   }
 
@@ -197,9 +204,33 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   /// 从本地加载股票和记录，并尝试从 iCloud 拉取最新
-  Future<void> _syncStockData() async {
-    final data = await StockDataManager.loadStocks();
+  void _reloadAfterRecovery() {
+    _syncStockData().catchError((Object error) {
+      if (mounted) CenterToast.failure(context, error);
+    });
+  }
+
+  void _publishCommitted(StockSnapshot saved) {
     if (!mounted) return;
+    setState(() {
+      _storageBase = saved;
+      stocks = saved.stocks;
+      _stocksLoaded = true;
+      _operationRecords
+        ..clear()
+        ..addAll(saved.operations);
+      _dividendRecords
+        ..clear()
+        ..addAll(saved.dividends);
+    });
+    widget.onHeaderChanged?.call();
+  }
+
+  Future<void> _syncStockData() async {
+    final snapshot = await IcloudStorage.loadStockSnapshot();
+    final data = (snapshot.stocks, snapshot.operations, snapshot.dividends);
+    if (!mounted) return;
+    _storageBase = snapshot;
     setState(() {
       stocks = data.$1;
       _stocksLoaded = true;
@@ -256,11 +287,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       // 循环处理：保存期间的任何新编辑会重新置脏，确保不丢失
       while (_dataDirty) {
         _dataDirty = false;
-        await StockDataManager.saveAll(
+        final committed = await IcloudStorage.commitStocks(
           stocks,
           _operationRecords,
           _dividendRecords,
+          base: _storageBase,
         );
+        _publishCommitted(committed);
       }
       completer.complete();
     } catch (e) {
@@ -274,6 +307,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   @override
   void dispose() {
+    IcloudStorage.dataRevision.removeListener(_reloadAfterRecovery);
     WidgetsBinding.instance.removeObserver(this);
     _priceRefreshTimer?.cancel();
     super.dispose();
@@ -522,23 +556,32 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     Map<String, List<DividendRecord>> nextDividends,
   ) async {
     if (_positionSaving) throw StateError('Position save in progress');
+    final base = _storageBase;
     _positionSaving = true;
     try {
       await _refreshInFlight;
       await _saveAll();
-      await IcloudStorage.saveStocks(nextStocks, nextOperations, nextDividends);
+      final committed = await IcloudStorage.commitStocks(
+        nextStocks,
+        nextOperations,
+        nextDividends,
+        base: base,
+      );
       if (!mounted) return;
       setState(() {
-        stocks = nextStocks;
-        if (!nextStocks.any((stock) => stock.symbol == _expandedStockSymbol)) {
+        _storageBase = committed;
+        stocks = committed.stocks;
+        if (!committed.stocks.any(
+          (stock) => stock.symbol == _expandedStockSymbol,
+        )) {
           _expandedStockSymbol = null;
         }
         _operationRecords
           ..clear()
-          ..addAll(nextOperations);
+          ..addAll(committed.operations);
         _dividendRecords
           ..clear()
-          ..addAll(nextDividends);
+          ..addAll(committed.dividends);
       });
       widget.onHeaderChanged?.call();
     } finally {
@@ -639,9 +682,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           }
           records.removeAt(index);
           final next = {..._dividendRecords, symbol: records};
-          await IcloudStorage.saveDividendRecords(next);
+          final committed = await IcloudStorage.saveDividendRecords(
+            next,
+            base: _storageBase,
+          );
           if (mounted) {
-            setState(() => _dividendRecords[symbol] = records);
+            _publishCommitted(committed);
             widget.onHeaderChanged?.call();
           }
         },
@@ -654,12 +700,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             throw StateError('Dividend unavailable');
           }
           list[index] = updated;
-          await IcloudStorage.saveDividendRecords({
+          final committed = await IcloudStorage.saveDividendRecords({
             ..._dividendRecords,
             symbol: list,
-          });
+          }, base: _storageBase);
           if (!mounted) return;
-          setState(() => _dividendRecords[symbol] = list);
+          _publishCommitted(committed);
           widget.onHeaderChanged?.call();
         },
       ),
@@ -744,20 +790,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         adjustment: correction,
       );
       final updatedRecords = [record, ...records];
-      final updated = StockDataManager.recalculateStock(
-        current,
-        updatedRecords,
-      );
-      await IcloudStorage.saveOperationRecords({
+      final committed = await IcloudStorage.saveOperationRecords({
         ..._operationRecords,
         current.symbol: updatedRecords,
-      });
+      }, base: _storageBase);
       if (!mounted) return;
-      setState(() {
-        stocks[index] = updated;
-        _operationRecords[current.symbol] = updatedRecords;
-      });
-      _markDirty();
+      _publishCommitted(committed);
     } finally {
       _positionSaving = false;
     }

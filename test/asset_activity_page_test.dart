@@ -22,7 +22,7 @@ void main() {
     testWidgets('操作记录手动重试提示实际结果，首次加载保持安静：$brightness', (tester) async {
       L10n.applyLanguage('zh');
       AppColors.applyBrightness(brightness);
-      final state = File('${storage.path}/asset_state.json');
+      final state = File('${storage.path}/asset_sync_state.json');
       late String valid;
       await tester.runAsync(() async {
         await IcloudStorage.saveAssets([], restoredActivity: []);

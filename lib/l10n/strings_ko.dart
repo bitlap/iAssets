@@ -1,6 +1,16 @@
-// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
-// 其余文案仍需母语使用者审校。
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
+// 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "syncStockRecoveryNotice": "종목 정보와 관련 기록은 각각 복구됩니다. 합계는 복구된 데이터로 다시 계산됩니다.",
+  // 同步状态与显式恢复.
+  "syncRecovery": "동기화 및 복구",
+  "syncVersions": "보관된 충돌 버전",
+  "syncRecoverPrevious": "이전의 완전한 저장 복구",
+  "syncRecoveryNotice": "충돌한 변경 사항이 보관됩니다. 복구할 버전을 선택하세요.",
+  "syncCloudUnavailable": "iCloud를 사용할 수 없습니다. 기기 데이터는 보관됩니다.",
+  "syncCloudPending": "iCloud 데이터 다운로드를 기다리는 중입니다.",
+  "syncLocalReady": "기기 데이터를 읽을 수 있습니다. 다른 기기에서 수신 여부를 확인하세요.",
+
   "appName": "iAssets",
   'btnSaving': '저장 중…',
   'btnProcessing': '처리 중…',
@@ -724,7 +734,7 @@ const Map<String, String> stringsKo = {
   "positionPerformanceHint":
       "보유 손익은 조정된 비용으로 계산합니다. 수익 차트와 오늘 손익에는 보유 조정으로 인한 장부상 차액이 포함되지 않습니다.",
 
-  // 股息日历与股票分析。
+  // 股息日历与股票分析.
   "analysisTitle": "분석",
   "analysisSubtitle": "배당금 및 주식보유",
   "analysisCalendar": "배당캘린더",

@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "syncStockRecoveryNotice":
+      "Butiran saham dan rekod berkaitan dipulihkan secara berasingan. Jumlah dikira semula daripada data yang dipulihkan.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Penyegerakan dan pemulihan",
+  "syncVersions": "Versi konflik tersimpan",
+  "syncRecoverPrevious": "Pulihkan simpanan lengkap sebelumnya",
+  "syncRecoveryNotice":
+      "Perubahan yang bercanggah disimpan. Pilih versi untuk dipulihkan.",
+  "syncCloudUnavailable": "iCloud tidak tersedia. Data setempat dikekalkan.",
+  "syncCloudPending": "Menunggu muat turun data daripada iCloud.",
+  "syncLocalReady":
+      "Data setempat boleh dibaca. Semak penerimaan pada setiap peranti lain.",
+
   "appName": "iAssets",
   'btnSaving': 'Menyimpan…',
   'btnProcessing': 'Memproses…',

@@ -10,7 +10,7 @@ Fonctionnalités principales
 
 Confidentialité et utilisation
 • Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste
-• Synchronisez actions, actifs saisis manuellement et réglages avec iCloud ; les identifiants crypto restent sur votre appareil
+• Synchronisez actions, actifs saisis manuellement et réglages avec iCloud ; les identifiants crypto restent sur votre appareil Consultez l’état de synchronisation, réessayez ou restaurez les données conservées dans les réglages.
 • Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé
 • Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie
 

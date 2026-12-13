@@ -14,6 +14,7 @@
 | [数字币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
 | [资产分类](asset-categories.md) | 分类、模板、估值方式、排序与迁移。 |
 | [记录菜单](implementation-checks/record-choice-menu.md) | 操作与派息独立底部列表、移除 Tab、共用「操作」选项样式。 |
+| [同步、保存与恢复](sync-storage.md) | 原子保存、记录合并、删除传播、冲突选择与旧版边界。 |
 | [统一操作结果提示](implementation-checks/2026-12-13-operation-feedback.md) | 底部 2 秒提示、主题与失败原因、入口覆盖及同步边界。 |
 | [表单保存与记录权限](form-save-and-record-permissions.md) | 未修改时禁用保存、校正与交易记录只读、派息可编辑删除。 |
 | [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围。 |

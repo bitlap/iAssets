@@ -10,7 +10,7 @@ Vigtigste funktioner
 
 Anonymitet og brug
 • Lås appen med Face ID / Touch ID, og skjul beløb med ét tryk
-• Synkroniser aktier, manuelt indtastede aktiver og indstillinger via iCloud; loginoplysninger til krypto bliver på enheden
+• Synkroniser aktier, manuelt indtastede aktiver og indstillinger via iCloud; loginoplysninger til krypto bliver på enheden Se synkroniseringsstatus, prøv igen, eller gendan gemte data i Indstillinger.
 • Se aktivoversigten med widgets på hjemmeskærmen og låseskærmen
 • Brug basisfunktionerne gratis, eller lås op for Pro med et abonnement eller et engangskøb med livstidsadgang
 

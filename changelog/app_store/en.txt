@@ -10,7 +10,7 @@ Key Features
 
 Privacy and Experience
 • Protect the app with Face ID / Touch ID and hide amounts with one tap
-• Sync stocks, manual assets and settings with iCloud; crypto credentials stay on your device
+• Sync stocks, manual assets and settings with iCloud; crypto credentials stay on your device Check sync status, retry or restore retained data in Settings.
 • Check your asset overview with Home Screen and Lock Screen widgets
 • Use core features for free, or unlock Pro with a subscription or lifetime purchase
 

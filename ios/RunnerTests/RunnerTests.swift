@@ -6,6 +6,70 @@ import StoreKit
 
 class RunnerTests: XCTestCase {
 
+  func testCloudReplicaReplacementAndControlledPaths() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let device = UUID().uuidString
+    try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "{\"revision\":1}")
+    try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "{\"revision\":2}")
+    let target = root.appendingPathComponent("stock_state.json.replicas/" + device + ".json")
+    XCTAssertEqual(try String(contentsOf: target, encoding: .utf8), "{\"revision\":2}")
+    XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "../settings.json", device: device, content: "{}"))
+    XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: "../outside", content: "{}"))
+    XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "[]"))
+    XCTAssertEqual(try String(contentsOf: target, encoding: .utf8), "{\"revision\":2}")
+  }
+
+  func testCloudPreparationDoesNotRequireDownloadingLocalFiles() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    try Data("[]".utf8).write(to: root.appendingPathComponent("stocks.json"))
+    let result = try StorageCloudBridge.prepare(root)
+    XCTAssertEqual(result["protocol"] as? Int, 1)
+    XCTAssertEqual(result["pending"] as? Bool, false)
+  }
+
+  func testSyncIdentityIsStableAndDoesNotMigrateOrSynchronize() throws {
+    var saved: Data?
+    let read: (CFDictionary, UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus = { _, result in
+      guard let saved else { return errSecItemNotFound }
+      result?.pointee = saved as CFData
+      return errSecSuccess
+    }
+    let add: (CFDictionary, UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus = { attributes, _ in
+      let attributes = attributes as NSDictionary
+      XCTAssertEqual(attributes[kSecAttrAccessible] as? String, kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String)
+      XCTAssertEqual(attributes[kSecAttrSynchronizable] as? Bool, false)
+      saved = attributes[kSecValueData] as? Data
+      return errSecSuccess
+    }
+    let first = try StorageCloudBridge.deviceIdentity(read: read, add: add)
+    let components = first.split(separator: "_")
+    XCTAssertEqual(components.count, 2)
+    XCTAssertTrue(components.allSatisfy { UUID(uuidString: String($0)) != nil })
+    XCTAssertEqual(try StorageCloudBridge.deviceIdentity(read: read, add: add), first)
+  }
+
+  func testUnavailableKeychainDoesNotInventPersistentIdentity() {
+    XCTAssertThrowsError(try StorageCloudBridge.deviceIdentity(read: { _, _ in errSecMissingEntitlement }, add: { _, _ in
+      XCTFail("A failed read must not replace an existing identity")
+      return errSecSuccess
+    }))
+  }
+
+  func testSyncInstallationMarkerIsExcludedFromBackupAndRotatesAfterRemoval() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let first = try StorageCloudBridge.installationIdentity(at: root)
+    XCTAssertEqual(try StorageCloudBridge.installationIdentity(at: root), first)
+    let file = root.appendingPathComponent("sync_installation.id")
+    XCTAssertEqual(try file.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup, true)
+    try FileManager.default.removeItem(at: file)
+    XCTAssertNotEqual(try StorageCloudBridge.installationIdentity(at: root), first)
+  }
+
   private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
   func testLegacyCutoffIsStrictAndProductionOnly() {

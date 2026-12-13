@@ -27,7 +27,11 @@ void main() {
   });
   Map<String, dynamic> bundle(String symbol, double balance) => {
     'version': 1,
-    'stocks': stocksToJson([stock(symbol: symbol)]),
+    'stocks': stocksToJson([
+      StockCalculator.recalculateFromRecords(stock(symbol: symbol), [
+        trade(fee: 1.25),
+      ]),
+    ]),
     'operationRecords': recordsToJson({
       symbol: [trade(fee: 1.25)],
     }),
@@ -63,6 +67,29 @@ void main() {
     expect(exported['version'], 2);
     expect(DateTime.tryParse(exported['exportedAt'] as String), isNotNull);
   }
+
+  test(
+    'export refuses anonymous replica files and nested paths inside system replica directories',
+    () async {
+      for (final name in [
+        'stock_state.json.replicas',
+        'asset_sync_state.json.replicas',
+        'settings_sync_state.json.replicas',
+      ]) {
+        final folder = await Directory(
+          '${dir.path}/$name/nested',
+        ).create(recursive: true);
+        final target = File('${folder.path}/anonymous-device.json');
+        await target.writeAsString('original');
+        expect(await BackupService.exportToFile(target.path), isFalse);
+        await expectLater(
+          BackupService.exportToFile(target.path, throwOnError: true),
+          throwsA(isA<ProtectedBackupDestination>()),
+        );
+        expect(await target.readAsString(), 'original');
+      }
+    },
+  );
 
   test('格式2保留实际到账，格式1可导入，非法到账在覆盖前拒绝', () async {
     final before = bundle('BEFORE', 1000);

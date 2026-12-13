@@ -10,7 +10,7 @@ Hovedfunksjoner
 
 Personvern og bruk
 • Lås appen med Face ID / Touch ID og skjul beløp med ett trykk
-• Synkroniser aksjer, manuelt registrerte eiendeler og innstillinger med iCloud; påloggingsinformasjon for krypto blir på enheten
+• Synkroniser aksjer, manuelt registrerte eiendeler og innstillinger med iCloud; påloggingsinformasjon for krypto blir på enheten Se synkroniseringsstatus, prøv igjen eller gjenopprett lagrede data i Innstillinger.
 • Se oversikten over eiendeler med widgeter på Hjem-skjermen og låseskjermen
 • Bruk grunnfunksjonene gratis, eller lås opp Pro med et abonnement eller et engangskjøp for livstidstilgang
 

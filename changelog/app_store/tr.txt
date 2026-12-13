@@ -10,7 +10,7 @@ Temel Özellikler
 
 Gizlilik ve Kullanım
 • Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin
-• Hisseleri, elle girilen varlıkları ve ayarları iCloud ile eşzamanlayın; kripto kimlik bilgileri yalnızca cihazınızda kalır
+• Hisseleri, elle girilen varlıkları ve ayarları iCloud ile eşzamanlayın; kripto kimlik bilgileri yalnızca cihazınızda kalır Ayarlar’dan eşitleme durumunu kontrol edin, yeniden deneyin veya saklanan verileri geri yükleyin.
 • Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin
 • Temel özellikleri ücretsiz kullanın veya abonelik ya da tek seferlik ömür boyu satın alımla Pro’yu açın
 
