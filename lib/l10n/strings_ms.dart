@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "syncRetryAction": "Segerakkan semula",
+  "syncRetryDescription":
+      "Sambung semula ke iCloud untuk memuat naik perubahan setempat dan membaca kemas kini awan.",
+  "syncBackupDescription":
+      "Jika data setempat tidak dapat dibaca, pulihkan simpanan lengkap terakhir bagi kumpulan ini. Perubahan selepas itu mungkin hilang; fail asal yang rosak disimpan.",
+  "syncRestoreAction": "Pulihkan versi ini",
+  "syncRestoreDescription":
+      "Pulihkan rekod ini sahaja kepada versi dipilih. Rekod lain tidak berubah dan versi tersimpan dikekalkan.",
+  "syncRestoreDone": "Dipulihkan",
+  "syncRetryDone":
+      "Permintaan penyegerakan selesai. Sahkan penerimaan pada peranti lain.",
+  "syncHoldingDetails": "Butiran saham",
+  "syncTrades": "Aktiviti saham",
+  "syncCategories": "Kategori aset",
+  "syncRecordType": "Jenis aktiviti",
+
   "syncStockRecoveryNotice":
       "Butiran saham dan rekod berkaitan dipulihkan secara berasingan. Jumlah dikira semula daripada data yang dipulihkan.",
   // 同步状态与显式恢复。
   "syncRecovery": "Penyegerakan dan pemulihan",
   "syncVersions": "Versi konflik tersimpan",
-  "syncRecoverPrevious": "Pulihkan simpanan lengkap sebelumnya",
+  "syncRecoverPrevious": "Pulihkan sandaran setempat",
   "syncRecoveryNotice":
       "Perubahan yang bercanggah disimpan. Pilih versi untuk dipulihkan.",
   "syncCloudUnavailable": "iCloud tidak tersedia. Data setempat dikekalkan.",

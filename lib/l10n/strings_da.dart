@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDa = {
+  "syncRetryAction": "Synkroniser igen",
+  "syncRetryDescription":
+      "Opret forbindelse til iCloud igen for at overføre lokale ændringer og hente opdateringer fra skyen.",
+  "syncBackupDescription":
+      "Hvis lokale data ikke kan læses, gendan den seneste komplette lagring for denne gruppe. Senere ændringer kan gå tabt; den beskadigede original bevares.",
+  "syncRestoreAction": "Gendan denne version",
+  "syncRestoreDescription":
+      "Gendan kun denne post til den valgte version. Andre poster ændres ikke, og bevarede versioner beholdes.",
+  "syncRestoreDone": "Gendannet",
+  "syncRetryDone":
+      "Synkroniseringsanmodning fuldført. Bekræft modtagelsen på dine andre enheder.",
+  "syncHoldingDetails": "Aktieoplysninger",
+  "syncTrades": "Aktieaktivitet",
+  "syncCategories": "Aktivkategorier",
+  "syncRecordType": "Aktivitetstype",
+
   "syncStockRecoveryNotice":
       "Aktieoplysninger og tilhørende poster gendannes separat. Summerne genberegnes ud fra de gendannede data.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synkronisering og gendannelse",
   "syncVersions": "Gemte konfliktversioner",
-  "syncRecoverPrevious": "Gendan den forrige komplette lagring",
+  "syncRecoverPrevious": "Gendan lokal sikkerhedskopi",
   "syncRecoveryNotice":
       "Modstridende ændringer bevares. Vælg den version, der skal gendannes.",
   "syncCloudUnavailable": "iCloud er ikke tilgængelig. Lokale data bevares.",

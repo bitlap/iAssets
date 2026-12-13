@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "syncRetryAction": "Synchronizovat znovu",
+  "syncRetryDescription":
+      "Znovu připojte iCloud, odešlete místní změny a načtěte aktualizace z cloudu.",
+  "syncBackupDescription":
+      "Pokud místní data nelze přečíst, obnovte poslední úplné uložení této skupiny. Pozdější změny mohou být ztraceny; poškozený originál zůstane zachován.",
+  "syncRestoreAction": "Obnovit tuto verzi",
+  "syncRestoreDescription":
+      "Obnovte pouze tento záznam na zvolenou verzi. Ostatní záznamy se nezmění a uchované verze zůstanou.",
+  "syncRestoreDone": "Obnoveno",
+  "syncRetryDone":
+      "Požadavek synchronizace dokončen. Ověřte přijetí na ostatních zařízeních.",
+  "syncHoldingDetails": "Údaje o akciích",
+  "syncTrades": "Aktivita akcií",
+  "syncCategories": "Kategorie aktiv",
+  "syncRecordType": "Typ aktivity",
+
   "syncStockRecoveryNotice":
       "Údaje o akciích a související záznamy se obnovují samostatně. Součty se přepočítají z obnovených dat.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synchronizace a obnova",
   "syncVersions": "Uložené konfliktní verze",
-  "syncRecoverPrevious": "Obnovit předchozí úplné uložení",
+  "syncRecoverPrevious": "Obnovit místní zálohu",
   "syncRecoveryNotice":
       "Konfliktní změny zůstávají zachovány. Vyberte verzi k obnovení.",
   "syncCloudUnavailable": "iCloud není dostupný. Místní data jsou zachována.",

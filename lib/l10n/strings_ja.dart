@@ -1,11 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "syncRetryAction": "再同期",
+  "syncRetryDescription": "iCloud に再接続し、端末の変更をアップロードしてクラウドの更新を読み込みます。",
+  "syncBackupDescription":
+      "端末のデータを読み込めない場合、この種類の前回の完全な保存データを復元できます。それ以降の変更は失われる場合があります。破損した元データは保持します。",
+  "syncRestoreAction": "このバージョンを復元",
+  "syncRestoreDescription": "この記録のみを選択したバージョンに復元します。他の記録は変更せず、保持中のバージョンも残します。",
+  "syncRestoreDone": "復元しました",
+  "syncRetryDone": "同期の要求が完了しました。他の端末で受信を確認してください。",
+  "syncHoldingDetails": "株式情報",
+  "syncTrades": "株式の操作記録",
+  "syncCategories": "資産カテゴリ",
+  "syncRecordType": "操作の種類",
+
   "syncStockRecoveryNotice": "銘柄情報と関連記録は個別に復元されます。合計は復元後のデータから再計算されます。",
   // 同步状态与显式恢复。
   "syncRecovery": "同期と復元",
   "syncVersions": "保存された競合バージョン",
-  "syncRecoverPrevious": "前回の完全な保存を復元",
+  "syncRecoverPrevious": "端末のバックアップを復元",
   "syncRecoveryNotice": "競合した変更を保持しています。復元するバージョンを選択してください。",
   "syncCloudUnavailable": "iCloud を利用できません。端末のデータは保持されています。",
   "syncCloudPending": "iCloud のデータダウンロードを待っています。",

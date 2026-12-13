@@ -69,7 +69,10 @@ void main() {
         await tester.tap(find.text(L10n.t('syncRecoverPrevious')));
         await tester.pump();
         await tester.pump(const Duration(seconds: 1));
-        await tester.tap(find.text(L10n.t('btnSave')));
+        await tester.ensureVisible(
+          find.text(L10n.t('syncRecoverPrevious')).last,
+        );
+        await tester.tap(find.text(L10n.t('syncRecoverPrevious')).last);
         await settleStorage(tester);
         await tester.runAsync(() async {
           expect((await IcloudStorage.loadStocks()).$1.single.currentPrice, 10);
@@ -137,14 +140,46 @@ void main() {
       await settleStorage(tester);
       expect(find.text(L10n.t('syncVersions')), findsOneWidget);
       expect(find.text('2 USD'), findsOneWidget);
+      expect(find.text(L10n.t('dividendOverviewTitle')), findsOneWidget);
+      expect(find.text(L10n.t('syncHoldingDetails')), findsNothing);
+      expect(find.text(L10n.t('syncRestoreAction')), findsNWidgets(2));
+      expect(find.text(L10n.t('btnSave')), findsNothing);
+      final amount = tester.getRect(find.text('2 USD'));
+      final symbol = tester.getRect(find.text('TEST').last);
+      expect(amount.right, closeTo(symbol.right, .01));
+      expect(find.text('10%'), findsNWidgets(2));
       expect(find.text('3 USD'), findsOneWidget);
-      final save = find.text(L10n.t('btnSave')).first;
+      final save = find
+          .descendant(
+            of: find
+                .ancestor(
+                  of: find.text('2 USD'),
+                  matching: find.byType(Container),
+                )
+                .first,
+            matching: find.byType(TextButton),
+          )
+          .first;
       await tester.ensureVisible(save);
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(save);
       await tester.pump();
+      expect(find.byType(Dialog), findsOneWidget);
+      await tester.pump();
       await tester.pump(const Duration(seconds: 1));
-      await tester.tap(find.text(L10n.t('btnSave')).last);
+      final confirm = find
+          .descendant(
+            of: find.byType(Dialog),
+            matching: find.text(L10n.t('syncRestoreAction')),
+          )
+          .last;
+      await tester.ensureVisible(confirm);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(confirm);
       await settleStorage(tester);
+      await tester.runAsync(() async {
+        expect((await IcloudStorage.loadStocks()).$3['TEST']!.single.amount, 2);
+      });
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await settleStorage(tester);

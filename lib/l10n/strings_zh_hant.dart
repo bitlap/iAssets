@@ -1,10 +1,22 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "syncRetryAction": "重新同步",
+  "syncRetryDescription": "重新連接 iCloud，上傳本機修改並讀取雲端更新。",
+  "syncBackupDescription": "本機資料無法讀取時，可復原此類資料上一次完整儲存。之後的修改可能遺失，損壞原件會保留。",
+  "syncRestoreAction": "復原此版本",
+  "syncRestoreDescription": "僅將這筆記錄復原為所選版本，其他記錄不變，保留的版本不會刪除。",
+  "syncRestoreDone": "已復原",
+  "syncRetryDone": "同步請求已完成，請在其他裝置確認接收。",
+  "syncHoldingDetails": "股票資料",
+  "syncTrades": "股票操作記錄",
+  "syncCategories": "資產分類",
+  "syncRecordType": "操作類型",
+
   "syncStockRecoveryNotice": "股票資料及相關記錄分別復原，彙總按復原後的資料重新計算。",
   // 同步状态与显式恢复。
   "syncRecovery": "同步與復原",
   "syncVersions": "保留的衝突版本",
-  "syncRecoverPrevious": "復原上一份完整儲存",
+  "syncRecoverPrevious": "復原本機備份",
   "syncRecoveryNotice": "以下保留了衝突的修改，可選擇需要復原的版本。",
   "syncCloudUnavailable": "iCloud 暫時無法使用，本機資料已保留。",
   "syncCloudPending": "正在等待 iCloud 下載資料。",

@@ -31,6 +31,7 @@ class SyncRecoveryPage extends StatefulWidget {
 
 class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
   bool _loading = true;
+  bool _busy = false;
   Object? _error;
   List<SyncConflict> _conflicts = [];
   List<String> _recoverable = [];
@@ -89,23 +90,36 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     }
   }
 
-  Future<void> _run(Future<void> Function() operation) async {
+  Future<void> _run(
+    Future<void> Function() operation, {
+    bool restore = false,
+  }) async {
+    if (_busy) return;
+    setState(() => _busy = true);
     try {
       await operation();
-      if (mounted) CenterToast.saved(context);
+      if (mounted) {
+        CenterToast.saved(
+          context,
+          message: restore
+              ? L10n.t('syncRestoreDone')
+              : L10n.t('syncRetryDone'),
+        );
+      }
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
     }
     await _load();
+    if (mounted) setState(() => _busy = false);
   }
 
   String _scope(String scope) => L10n.t(switch (scope) {
-    'stocks' => 'syncItemStocks',
+    'stocks' => 'tabStock',
     'assets' => 'tabAsset',
     _ => 'syncItemSettings',
   });
 
-  Future<bool> _confirm(String title, Widget preview) async =>
+  Future<bool> _confirm(String title, Widget preview, {String? action}) async =>
       await showDialog<bool>(
         context: context,
         builder: (context) => dialogFrame(
@@ -121,7 +135,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
               actionButtonRow(
                 onCancel: () => Navigator.pop(context, false),
                 onConfirm: () => Navigator.pop(context, true),
-                confirmText: L10n.t('btnSave'),
+                confirmText: action ?? L10n.t('syncRestoreAction'),
               ),
             ],
           ),
@@ -204,7 +218,11 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     return _scope(conflict.scope);
   }
 
-  Widget _preview(Map<String, dynamic> version, {String? settingKey}) {
+  Widget _preview(
+    Map<String, dynamic> version, {
+    String? settingKey,
+    String? kind,
+  }) {
     if (version['deleted'] == true) {
       return Text(L10n.t('btnDelete'), style: TextStyles.bodyRegular);
     }
@@ -223,7 +241,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final item in value)
-            _preview({'value': item}, settingKey: settingKey),
+            _preview({'value': item}, settingKey: settingKey, kind: kind),
         ],
       );
     }
@@ -249,19 +267,23 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         'companyName': projected.companyName,
       };
     }
-    const fields = {
+    final fields = {
       'companyName': 'fieldName',
       'name': 'fieldName',
       'symbol': 'customStockCode',
-      'shares': 'recordsDivShares',
+      'shares': kind == 'dividend'
+          ? 'dividendEditSharesLabel'
+          : 'recordsDivShares',
       'balance': 'fieldBalance',
       'principal': 'fieldPrincipal',
       'annualRate': 'fieldAnnualRate',
-      'amount': 'recordsDivAmountPerShare',
+      'amount': kind == 'operation'
+          ? 'editPriceHint'
+          : 'recordsDivAmountPerShare',
       'currentPrice': 'customStockPrice',
       'nav': 'fieldNav',
       'fee': 'editFeeLabel',
-      'date': 'recordsDateLabel',
+      'date': kind == 'dividend' ? 'dividendDateLabel' : 'recordsDateLabel',
       'startDate': 'fieldStartDate',
       'customName': 'fieldName',
       'labelKey': 'fieldName',
@@ -278,6 +300,10 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       'createdAt': 'recordsDateLabel',
       'updatedAt': 'recordsOperationTime',
       'operationTime': 'recordsOperationTime',
+      'time': 'recordsOperationTime',
+      'action': 'syncRecordType',
+      'type': kind == 'operation' ? 'syncRecordType' : 'assetCategoryName',
+      '_categoryName': 'assetCategoryName',
     };
     final rows = <Widget>[
       if (stockDetails)
@@ -286,6 +312,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     for (final e in fields.entries) {
       final item = value[e.key];
       if (item == null) continue;
+      if (e.key == 'type' && value['action'] != null) continue;
       if (e.key == 'labelKey' &&
           value['customName'] is String &&
           (value['customName'] as String).isNotEmpty) {
@@ -298,29 +325,84 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
             'createdAt',
             'updatedAt',
             'operationTime',
+            'time',
           }.contains(e.key)
           ? DateTime.tryParse('$item')
           : null;
+      String display;
+      if (date != null) {
+        display = const {'date', 'startDate'}.contains(e.key)
+            ? AppDateTime.date(date)
+            : AppDateTime.timestamp(date, seconds: true);
+      } else if (e.key == 'taxRate' && item is num) {
+        display = '${_display(item * 100)}%';
+      } else if (e.key == 'type') {
+        const types = {
+          'cash',
+          'timeDeposit',
+          'wealthProduct',
+          'current',
+          'providentFund',
+        };
+        display = types.contains('$item')
+            ? L10n.t('$item')
+            : item == '买入'
+            ? L10n.t('opBuy')
+            : item == '卖出'
+            ? L10n.t('opSell')
+            : _display(item);
+      } else if (e.key == 'action') {
+        const actions = {
+          'open': 'opOpenPosition',
+          'add': 'opAddPosition',
+          'reduce': 'opReducePosition',
+          'close': 'opClosePosition',
+          'adjust': 'opAdjustPosition',
+          'create': 'activityCreate',
+          'edit': 'activityEdit',
+          'renew': 'activityRenew',
+          'move': 'activityMove',
+          'delete': 'activityDelete',
+        };
+        display = actions.containsKey('$item')
+            ? L10n.t(actions['$item']!)
+            : _display(item);
+      } else {
+        display =
+            '${e.key == 'labelKey' ? L10n.t('$item') : _display(item)}${item is num && const {'balance', 'principal', 'amount', 'currentPrice', 'nav', 'fee', 'receivedAmount', 'cost', 'beforeCost'}.contains(e.key) && value['currency'] != null ? ' ${value['currency']}' : ''}';
+      }
       rows.add(
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Wrap(
-            spacing: 8,
+          padding: const EdgeInsets.symmetric(vertical: AppLayout.listItemGap),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(L10n.t(e.value), style: TextStyles.bodySmall),
-              SensitiveText(
-                date == null
-                    ? '${e.key == 'labelKey' ? L10n.t('$item') : _display(item)}${item is num && const {'balance', 'principal', 'amount', 'currentPrice', 'nav', 'fee'}.contains(e.key) && value['currency'] != null ? ' ${value['currency']}' : ''}'
-                    : const {'date', 'startDate'}.contains(e.key)
-                    ? AppDateTime.date(date)
-                    : AppDateTime.timestamp(date, seconds: true),
-                style: TextStyles.bodyRegular,
+              Expanded(
+                flex: 2,
+                child: Text(
+                  e.key == 'beforeCost'
+                      ? '${L10n.t('activityBefore')} · ${L10n.t('recordsOpTotalCost')}'
+                      : e.key == 'beforeShares'
+                      ? '${L10n.t('activityBefore')} · ${L10n.t('recordsDivShares')}'
+                      : L10n.t(e.value),
+                  style: TextStyles.bodySmall,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                flex: 3,
+                child: SensitiveText(
+                  display,
+                  textAlign: TextAlign.end,
+                  style: TextStyles.bodyRegular,
+                ),
               ),
             ],
           ),
         ),
       );
     }
+
     for (final nested in {
       'before': 'activityBefore',
       'after': 'activityAfter',
@@ -328,7 +410,14 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     }.entries) {
       if (value[nested.key] is Map) {
         rows.add(Text(L10n.t(nested.value), style: TextStyles.subtitle));
-        rows.add(_preview({'value': value[nested.key]}));
+        rows.add(
+          _preview({
+            'value': {
+              ...(value[nested.key] as Map),
+              if (value['currency'] != null) 'currency': value['currency'],
+            },
+          }, kind: kind),
+        );
       }
     }
     // 设置冲突显示保留值，不展示路径、设备标识或版本向量。
@@ -355,80 +444,124 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     ),
   );
 
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(L10n.t('syncRecovery'), style: TextStyles.appBarTitle),
-    ),
-    body: _loading
-        ? const Center(child: CircularProgressIndicator())
-        : ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              _card([
-                Text(
-                  !SettingsService.cachedSyncEnabled
-                      ? L10n.t('syncPrivacyNote')
-                      : _error == null
-                      ? L10n.t('syncLocalReady')
-                      : CenterToast.reason(_error!),
-                  style: TextStyles.bodyRegular,
-                ),
-                const SizedBox(height: AppLayout.sectionGap),
-                AppActionButton(
-                  onTap: () => _run(IcloudStorage.retrySync),
-                  text: L10n.t('analysisRetry'),
-                ),
-              ]),
-              for (final scope in _recoverable) ...[
-                const SizedBox(height: AppLayout.sectionGap),
-                _card([
-                  Text(_scope(scope), style: TextStyles.sectionTitle),
-                  const SizedBox(height: AppLayout.sectionGap),
-                  AppActionButton(
-                    text: L10n.t('syncRecoverPrevious'),
-                    onTap: () async {
-                      if (await _confirm(
-                        L10n.t('syncRecoverPrevious'),
-                        Text(_scope(scope), style: TextStyles.bodyRegular),
-                      )) {
-                        await _run(() => IcloudStorage.recoverScope(scope));
-                      }
-                    },
-                  ),
-                ]),
-              ],
-              if (_conflicts.isNotEmpty) ...[
-                const SizedBox(height: AppLayout.sectionGap),
-                Text(L10n.t('syncVersions'), style: TextStyles.sectionTitle),
-                const SizedBox(height: AppLayout.sectionGap),
-                Text(L10n.t('syncRecoveryNotice'), style: TextStyles.bodySmall),
-              ],
-              for (final conflict in _conflicts) ...[
-                const SizedBox(height: AppLayout.sectionGap),
-                _card([
-                  Text(
-                    _conflictTitle(conflict),
-                    style: TextStyles.sectionTitle,
-                  ),
-                  for (var i = 0; i < conflict.versions.length; i++) ...[
-                    const SizedBox(height: AppLayout.sectionGap),
-                    Text(
-                      '${L10n.t('versionLabel')} ${i + 1}',
-                      style: TextStyles.subtitle,
-                    ),
-                    _preview(
-                      conflict.versions[i],
-                      settingKey: _settingKey(conflict),
-                    ),
-                    const SizedBox(height: AppLayout.listItemGap),
-                    AppActionButton(
-                      text: L10n.t('btnSave'),
-                      onTap: () async {
+  String _kind(SyncConflict conflict) =>
+      const {
+        'field/asset_categories',
+        'field/asset_section_order',
+      }.contains(conflict.id)
+      ? 'category'
+      : conflict.id.split('/').first;
+
+  String _kindLabel(String kind) => L10n.t(switch (kind) {
+    'stock' => 'syncHoldingDetails',
+    'operation' => 'syncTrades',
+    'dividend' => 'dividendOverviewTitle',
+    'asset' => 'tabAsset',
+    'activity' => 'activityTitle',
+    'category' => 'syncCategories',
+    _ => 'syncItemSettings',
+  });
+
+  IconData _kindIcon(String kind) => switch (kind) {
+    'stock' => Icons.show_chart,
+    'operation' => Icons.swap_horiz,
+    'dividend' => Icons.payments_outlined,
+    'asset' => Icons.account_balance_wallet_outlined,
+    'activity' => Icons.history,
+    'category' => Icons.category_outlined,
+    _ => Icons.settings_outlined,
+  };
+
+  String _recordName(SyncConflict conflict) {
+    if (conflict.scope == 'settings') return _conflictTitle(conflict);
+    for (final version in conflict.versions) {
+      final raw = version['value'];
+      if (raw is Map) {
+        final data = raw['data'] is Map ? raw['data'] as Map : raw;
+        if (data['name'] is String) return data['name'] as String;
+        if (raw['symbol'] is String) return raw['symbol'] as String;
+        if (data['symbol'] is String) return data['symbol'] as String;
+        for (final key in ['after', 'before']) {
+          if (data[key] is Map && (data[key] as Map)['name'] is String) {
+            return (data[key] as Map)['name'] as String;
+          }
+        }
+      }
+    }
+    return _kindLabel(_kind(conflict));
+  }
+
+  String _scopeDetails(String scope) => switch (scope) {
+    'stocks' =>
+      '${L10n.t('syncHoldingDetails')} · ${L10n.t('syncTrades')} · ${L10n.t('dividendOverviewTitle')}',
+    'assets' => '${L10n.t('tabAsset')} · ${L10n.t('activityTitle')}',
+    _ => _scope(scope),
+  };
+
+  Widget _section(IconData icon, String title) => Row(
+    children: [
+      Icon(icon, size: 20, color: AppColors.accent),
+      const SizedBox(width: 8),
+      Expanded(child: Text(title, style: TextStyles.sectionTitle)),
+    ],
+  );
+
+  Widget _conflictCard(SyncConflict conflict) => _card([
+    Text(_recordName(conflict), style: TextStyles.bodyMedium),
+    for (var i = 0; i < conflict.versions.length; i++) ...[
+      const SizedBox(height: AppLayout.sectionGap),
+      Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceMuted,
+          borderRadius: BorderRadius.circular(AppLayout.cardRadius),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '${L10n.t('versionLabel')} ${i + 1}',
+              style: TextStyles.subtitle,
+            ),
+            const SizedBox(height: AppLayout.listItemGap),
+            _preview(
+              conflict.versions[i],
+              settingKey: _settingKey(conflict),
+              kind: _kind(conflict),
+            ),
+            const SizedBox(height: AppLayout.sectionGap),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton.icon(
+                icon: const Icon(Icons.restore, size: 18),
+                label: Text(L10n.t('syncRestoreAction')),
+                onPressed: _busy
+                    ? null
+                    : () async {
                         final version = conflict.versions[i];
                         if (await _confirm(
-                          L10n.t('syncVersions'),
-                          _preview(version, settingKey: _settingKey(conflict)),
+                          L10n.t('syncRestoreAction'),
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                '${_kindLabel(_kind(conflict))} · ${_recordName(conflict)}',
+                                style: TextStyles.subtitle,
+                              ),
+                              const SizedBox(height: AppLayout.sectionGap),
+                              Text(
+                                L10n.t('syncRestoreDescription'),
+                                style: TextStyles.bodySmall,
+                              ),
+                              const SizedBox(height: AppLayout.sectionGap),
+                              _preview(
+                                version,
+                                settingKey: _settingKey(conflict),
+                                kind: _kind(conflict),
+                              ),
+                            ],
+                          ),
                         )) {
                           await _run(
                             () => IcloudStorage.resolveSyncConflict(
@@ -436,14 +569,155 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                               conflict.id,
                               version,
                             ),
+                            restore: true,
                           );
                         }
                       },
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
+  ]);
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = SettingsService.cachedSyncEnabled;
+    final kinds = _conflicts.map(_kind).toSet();
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(L10n.t('syncRecovery'), style: TextStyles.appBarTitle),
+      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                _card([
+                  _section(
+                    _error != null
+                        ? Icons.cloud_off_outlined
+                        : enabled
+                        ? Icons.cloud_done_outlined
+                        : Icons.cloud_off_outlined,
+                    L10n.t('sectionSync'),
+                  ),
+                  const SizedBox(height: AppLayout.sectionGap),
+                  Text(
+                    !enabled
+                        ? L10n.t('syncPrivacyNote')
+                        : _error == null
+                        ? L10n.t('syncLocalReady')
+                        : CenterToast.reason(_error!),
+                    style: TextStyles.bodyRegular,
+                  ),
+                  if (enabled) ...[
+                    const SizedBox(height: AppLayout.sectionGap),
+                    Text(
+                      L10n.t('syncRetryDescription'),
+                      style: TextStyles.bodySmall,
+                    ),
+                    const SizedBox(height: AppLayout.listItemGap),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton.icon(
+                        icon: _busy
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.sync, size: 18),
+                        label: Text(L10n.t('syncRetryAction')),
+                        onPressed: _busy
+                            ? null
+                            : () => _run(IcloudStorage.retrySync),
+                      ),
                     ),
                   ],
                 ]),
+                for (final scope in _recoverable) ...[
+                  const SizedBox(height: AppLayout.sectionGap),
+                  _card([
+                    _section(Icons.restore_page_outlined, _scope(scope)),
+                    const SizedBox(height: AppLayout.sectionGap),
+                    Text(_scopeDetails(scope), style: TextStyles.bodyRegular),
+                    const SizedBox(height: AppLayout.sectionGap),
+                    Text(
+                      L10n.t('syncBackupDescription'),
+                      style: TextStyles.bodySmall,
+                    ),
+                    const SizedBox(height: AppLayout.sectionGap),
+                    AppActionButton(
+                      text: L10n.t('syncRecoverPrevious'),
+                      autoLoading: false,
+                      onTap: _busy
+                          ? null
+                          : () async {
+                              if (await _confirm(
+                                L10n.t('syncRecoverPrevious'),
+                                Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Text(
+                                      _scopeDetails(scope),
+                                      style: TextStyles.bodyMedium,
+                                    ),
+                                    const SizedBox(
+                                      height: AppLayout.sectionGap,
+                                    ),
+                                    Text(
+                                      L10n.t('syncBackupDescription'),
+                                      style: TextStyles.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                                action: L10n.t('syncRecoverPrevious'),
+                              )) {
+                                await _run(
+                                  () => IcloudStorage.recoverScope(scope),
+                                  restore: true,
+                                );
+                              }
+                            },
+                    ),
+                  ]),
+                ],
+                if (_conflicts.isNotEmpty) ...[
+                  const SizedBox(height: AppLayout.sectionGap),
+                  Text(L10n.t('syncVersions'), style: TextStyles.sectionTitle),
+                  const SizedBox(height: AppLayout.listItemGap),
+                  Text(
+                    L10n.t('syncRecoveryNotice'),
+                    style: TextStyles.bodySmall,
+                  ),
+                ],
+                for (final kind in [
+                  'stock',
+                  'operation',
+                  'dividend',
+                  'asset',
+                  'activity',
+                  'category',
+                  'field',
+                ])
+                  if (kinds.contains(kind)) ...[
+                    const SizedBox(height: AppLayout.sectionGap),
+                    _section(_kindIcon(kind), _kindLabel(kind)),
+                    for (final conflict in _conflicts.where(
+                      (c) => _kind(c) == kind,
+                    )) ...[
+                      const SizedBox(height: AppLayout.sectionGap),
+                      _conflictCard(conflict),
+                    ],
+                  ],
               ],
-            ],
-          ),
-  );
+            ),
+    );
+  }
 }

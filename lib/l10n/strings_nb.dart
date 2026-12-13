@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNb = {
+  "syncRetryAction": "Synkroniser på nytt",
+  "syncRetryDescription":
+      "Koble til iCloud på nytt for å laste opp lokale endringer og lese oppdateringer fra skyen.",
+  "syncBackupDescription":
+      "Hvis lokale data ikke kan leses, gjenopprett den siste fullstendige lagringen for denne gruppen. Senere endringer kan gå tapt; den skadede originalen beholdes.",
+  "syncRestoreAction": "Gjenopprett denne versjonen",
+  "syncRestoreDescription":
+      "Gjenopprett bare denne posten til valgt versjon. Andre poster endres ikke, og beholdte versjoner bevares.",
+  "syncRestoreDone": "Gjenopprettet",
+  "syncRetryDone":
+      "Synkroniseringsforespørselen er fullført. Bekreft mottak på andre enheter.",
+  "syncHoldingDetails": "Aksjedetaljer",
+  "syncTrades": "Aksjeaktivitet",
+  "syncCategories": "Eiendelskategorier",
+  "syncRecordType": "Aktivitetstype",
+
   "syncStockRecoveryNotice":
       "Aksjeopplysninger og tilhørende poster gjenopprettes separat. Summene beregnes på nytt fra gjenopprettede data.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synkronisering og gjenoppretting",
   "syncVersions": "Lagrede konfliktversjoner",
-  "syncRecoverPrevious": "Gjenopprett forrige fullstendige lagring",
+  "syncRecoverPrevious": "Gjenopprett lokal sikkerhetskopi",
   "syncRecoveryNotice":
       "Motstridende endringer beholdes. Velg versjonen som skal gjenopprettes.",
   "syncCloudUnavailable": "iCloud er utilgjengelig. Lokale data beholdes.",

@@ -913,20 +913,12 @@ class _SettingsPageState extends State<SettingsPage> {
             }),
             onHelp: _showSyncHelp,
           ),
-          Material(
-            color: Colors.transparent,
-            child: ListTile(
-              leading: Icon(Icons.sync, color: AppColors.accent),
-              title: Text(
-                L10n.t('syncRecovery'),
-                style: TextStyles.listTileTitle,
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const SyncRecoveryPage(),
-                ),
-              ),
+          _buildGroupItem(
+            icon: Icons.sync,
+            iconColor: AppColors.accent,
+            label: L10n.t('syncRecovery'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SyncRecoveryPage()),
             ),
           ),
         ],

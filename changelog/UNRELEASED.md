@@ -2,18 +2,18 @@
 
 ## 简体中文
 
-- 改进 iCloud 记录合并与删除同步，保留冲突版本，并在设置中提供重试与恢复入口。
+- 改进 iCloud 记录合并与删除同步，保留冲突版本，并在设置中提供重新同步与按数据类型恢复版本的入口。
 - 股票、交易和派息一起保存；读取损坏或保存失败时保留原数据，避免显示错误的空资产。
 - 备份保留冲突恢复历史，继续支持旧格式导入；本机保存与云端同步结果分别提示。
 
 ## 繁體中文
 
-- 改善 iCloud 記錄合併與刪除同步，保留衝突版本，並在設定中提供重試與復原入口。
+- 改善 iCloud 記錄合併與刪除同步，保留衝突版本，並在設定中提供重新同步與按資料類型復原版本的入口。
 - 股票、交易與派息一併儲存；讀取損壞或儲存失敗時保留原資料，避免顯示錯誤的空資產。
 - 備份保留衝突復原歷史，繼續支援舊格式匯入；本機儲存與雲端同步結果分別提示。
 
 ## English
 
-- Improve iCloud record merging and deletion sync, retain conflicting versions, and add retry and recovery in Settings.
+- Improve iCloud record merging and deletion sync, retain conflicting versions, and add resync and recovery by data type in Settings.
 - Save stocks, trades and dividends together. Preserve existing data when reading damaged files or when a save fails, instead of displaying incorrect empty assets.
 - Include conflict recovery history in backups and continue to import older formats. Report local saves and cloud sync results separately.

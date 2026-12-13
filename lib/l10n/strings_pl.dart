@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "syncRetryAction": "Synchronizuj ponownie",
+  "syncRetryDescription":
+      "Połącz ponownie z iCloud, aby wysłać lokalne zmiany i odczytać aktualizacje z chmury.",
+  "syncBackupDescription":
+      "Jeśli danych lokalnych nie można odczytać, przywróć ostatni pełny zapis tej grupy. Późniejsze zmiany mogą zostać utracone; uszkodzony oryginał zostanie zachowany.",
+  "syncRestoreAction": "Przywróć tę wersję",
+  "syncRestoreDescription":
+      "Przywróć tylko ten rekord do wybranej wersji. Inne rekordy nie zmienią się, a zachowane wersje pozostaną dostępne.",
+  "syncRestoreDone": "Przywrócono",
+  "syncRetryDone":
+      "Żądanie synchronizacji zakończone. Potwierdź odbiór na innych urządzeniach.",
+  "syncHoldingDetails": "Dane akcji",
+  "syncTrades": "Operacje na akcjach",
+  "syncCategories": "Kategorie aktywów",
+  "syncRecordType": "Typ operacji",
+
   "syncStockRecoveryNotice":
       "Dane akcji i powiązane wpisy są przywracane oddzielnie. Sumy są ponownie obliczane z przywróconych danych.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synchronizacja i odzyskiwanie",
   "syncVersions": "Zachowane wersje konfliktowe",
-  "syncRecoverPrevious": "Przywróć poprzedni pełny zapis",
+  "syncRecoverPrevious": "Przywróć kopię lokalną",
   "syncRecoveryNotice":
       "Zmiany będące w konflikcie są zachowane. Wybierz wersję do przywrócenia.",
   "syncCloudUnavailable": "iCloud jest niedostępny. Dane lokalne są zachowane.",

@@ -1,11 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "syncRetryAction": "다시 동기화",
+  "syncRetryDescription": "iCloud에 다시 연결하여 기기의 변경 사항을 올리고 클라우드 업데이트를 읽습니다.",
+  "syncBackupDescription":
+      "기기 데이터를 읽을 수 없으면 이 데이터 유형의 마지막 완전한 저장본을 복원할 수 있습니다. 이후 변경 사항은 손실될 수 있으며 손상된 원본은 보관됩니다.",
+  "syncRestoreAction": "이 버전 복원",
+  "syncRestoreDescription":
+      "이 기록만 선택한 버전으로 복원합니다. 다른 기록은 변경되지 않으며 보관된 버전도 유지됩니다.",
+  "syncRestoreDone": "복원됨",
+  "syncRetryDone": "동기화 요청이 완료되었습니다. 다른 기기에서 수신을 확인하세요.",
+  "syncHoldingDetails": "주식 정보",
+  "syncTrades": "주식 활동 기록",
+  "syncCategories": "자산 분류",
+  "syncRecordType": "활동 유형",
+
   "syncStockRecoveryNotice": "종목 정보와 관련 기록은 각각 복구됩니다. 합계는 복구된 데이터로 다시 계산됩니다.",
   // 同步状态与显式恢复.
   "syncRecovery": "동기화 및 복구",
   "syncVersions": "보관된 충돌 버전",
-  "syncRecoverPrevious": "이전의 완전한 저장 복구",
+  "syncRecoverPrevious": "기기 백업 복원",
   "syncRecoveryNotice": "충돌한 변경 사항이 보관됩니다. 복구할 버전을 선택하세요.",
   "syncCloudUnavailable": "iCloud를 사용할 수 없습니다. 기기 데이터는 보관됩니다.",
   "syncCloudPending": "iCloud 데이터 다운로드를 기다리는 중입니다.",

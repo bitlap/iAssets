@@ -1,11 +1,27 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "syncRetryAction": "Sync again",
+  "syncRetryDescription":
+      "Reconnect to iCloud, upload local changes and read cloud updates.",
+  "syncBackupDescription":
+      "If local data cannot be read, restore the last complete save for this data group. Later changes may be lost; the damaged original is kept.",
+  "syncRestoreAction": "Restore this version",
+  "syncRestoreDescription":
+      "Restore only this record to the selected version. Other records stay unchanged and retained versions are kept.",
+  "syncRestoreDone": "Restored",
+  "syncRetryDone":
+      "Sync request completed. Confirm receipt on your other devices.",
+  "syncHoldingDetails": "Stock details",
+  "syncTrades": "Stock activity",
+  "syncCategories": "Asset categories",
+  "syncRecordType": "Activity type",
+
   "syncStockRecoveryNotice":
       "Stock details and related records are restored separately. Totals are recalculated from the restored data.",
   // 同步状态与显式恢复。
   "syncRecovery": "Sync and recovery",
   "syncVersions": "Saved conflict versions",
-  "syncRecoverPrevious": "Restore previous complete save",
+  "syncRecoverPrevious": "Restore local backup",
   "syncRecoveryNotice":
       "Conflicting changes are retained below. Select a version to restore.",
   "syncCloudUnavailable": "iCloud is unavailable. Local data is kept.",

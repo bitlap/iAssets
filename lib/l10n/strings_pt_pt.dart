@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtPt = {
+  "syncRetryAction": "Sincronizar novamente",
+  "syncRetryDescription":
+      "Volte a ligar ao iCloud para enviar alterações locais e ler atualizações da nuvem.",
+  "syncBackupDescription":
+      "Se os dados locais não puderem ser lidos, restaure a última gravação completa deste grupo. As alterações posteriores podem perder-se; o original danificado é mantido.",
+  "syncRestoreAction": "Restaurar esta versão",
+  "syncRestoreDescription":
+      "Restaure apenas este registo para a versão escolhida. Os restantes registos não mudam e as versões guardadas são mantidas.",
+  "syncRestoreDone": "Restaurado",
+  "syncRetryDone":
+      "Pedido de sincronização concluído. Confirme a receção nos outros dispositivos.",
+  "syncHoldingDetails": "Dados das ações",
+  "syncTrades": "Atividade de ações",
+  "syncCategories": "Categorias de ativos",
+  "syncRecordType": "Tipo de atividade",
+
   "syncStockRecoveryNotice":
       "Os dados das ações e os registos relacionados são restaurados separadamente. Os totais são recalculados com os dados restaurados.",
   // 同步状态与显式恢复。
   "syncRecovery": "Sincronização e recuperação",
   "syncVersions": "Versões em conflito guardadas",
-  "syncRecoverPrevious": "Restaurar a última gravação completa",
+  "syncRecoverPrevious": "Restaurar cópia local",
   "syncRecoveryNotice":
       "As alterações em conflito são mantidas. Selecione a versão a restaurar.",
   "syncCloudUnavailable":

@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "syncRetryAction": "Synkronoi uudelleen",
+  "syncRetryDescription":
+      "Yhdistä iCloudiin uudelleen, lähetä paikalliset muutokset ja lue pilvipäivitykset.",
+  "syncBackupDescription":
+      "Jos paikallisia tietoja ei voi lukea, palauta tämän ryhmän viimeisin täydellinen tallennus. Myöhemmät muutokset voivat kadota; vioittunut alkuperäinen säilytetään.",
+  "syncRestoreAction": "Palauta tämä versio",
+  "syncRestoreDescription":
+      "Palauta vain tämä tietue valittuun versioon. Muut tietueet eivät muutu ja säilytetyt versiot jäävät talteen.",
+  "syncRestoreDone": "Palautettu",
+  "syncRetryDone":
+      "Synkronointipyyntö valmis. Tarkista vastaanotto muilta laitteilta.",
+  "syncHoldingDetails": "Osakkeen tiedot",
+  "syncTrades": "Osaketapahtumat",
+  "syncCategories": "Varallisuusluokat",
+  "syncRecordType": "Tapahtumatyyppi",
+
   "syncStockRecoveryNotice":
       "Osaketiedot ja niihin liittyvät merkinnät palautetaan erikseen. Summat lasketaan uudelleen palautetuista tiedoista.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synkronointi ja palautus",
   "syncVersions": "Tallennetut ristiriitaiset versiot",
-  "syncRecoverPrevious": "Palauta edellinen täydellinen tallennus",
+  "syncRecoverPrevious": "Palauta paikallinen varmuuskopio",
   "syncRecoveryNotice":
       "Ristiriitaiset muutokset säilytetään. Valitse palautettava versio.",
   "syncCloudUnavailable":

@@ -1,12 +1,27 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "syncRetryAction": "סנכרון מחדש",
+  "syncRetryDescription":
+      "יש להתחבר מחדש ל-iCloud כדי להעלות שינויים מקומיים ולקרוא עדכונים מהענן.",
+  "syncBackupDescription":
+      "אם הנתונים המקומיים אינם ניתנים לקריאה, ניתן לשחזר את השמירה המלאה האחרונה של קבוצה זו. שינויים מאוחרים יותר עלולים לאבד; המקור הפגום יישמר.",
+  "syncRestoreAction": "שחזור גרסה זו",
+  "syncRestoreDescription":
+      "רק רשומה זו תשוחזר לגרסה שנבחרה. רשומות אחרות לא ישתנו והגרסאות השמורות יישארו.",
+  "syncRestoreDone": "שוחזר",
+  "syncRetryDone": "בקשת הסנכרון הושלמה. יש לוודא קבלה במכשירים האחרים.",
+  "syncHoldingDetails": "פרטי מניות",
+  "syncTrades": "פעילות מניות",
+  "syncCategories": "קטגוריות נכסים",
+  "syncRecordType": "סוג פעילות",
+
   "syncStockRecoveryNotice":
       "פרטי המניות והרשומות הקשורות משוחזרים בנפרד. הסכומים מחושבים מחדש מהנתונים ששוחזרו.",
   // 同步状态与显式恢复。
   "syncRecovery": "סנכרון ושחזור",
   "syncVersions": "גרסאות סותרות שנשמרו",
-  "syncRecoverPrevious": "שחזור השמירה המלאה הקודמת",
+  "syncRecoverPrevious": "שחזור גיבוי מקומי",
   "syncRecoveryNotice": "השינויים הסותרים נשמרו. יש לבחור גרסה לשחזור.",
   "syncCloudUnavailable": "iCloud אינו זמין. הנתונים המקומיים נשמרו.",
   "syncCloudPending": "ממתינים להורדת נתונים מ-iCloud.",

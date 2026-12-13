@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
+  "syncRetryAction": "Synkronisera igen",
+  "syncRetryDescription":
+      "Anslut till iCloud igen för att ladda upp lokala ändringar och läsa molnuppdateringar.",
+  "syncBackupDescription":
+      "Om lokala data inte kan läsas, återställ den senaste fullständiga sparningen för denna grupp. Senare ändringar kan gå förlorade; det skadade originalet sparas.",
+  "syncRestoreAction": "Återställ denna version",
+  "syncRestoreDescription":
+      "Återställ endast denna post till vald version. Andra poster ändras inte och sparade versioner behålls.",
+  "syncRestoreDone": "Återställt",
+  "syncRetryDone":
+      "Synkroniseringsbegäran slutförd. Bekräfta mottagandet på andra enheter.",
+  "syncHoldingDetails": "Aktieuppgifter",
+  "syncTrades": "Aktieaktivitet",
+  "syncCategories": "Tillgångskategorier",
+  "syncRecordType": "Aktivitetstyp",
+
   "syncStockRecoveryNotice":
       "Aktieuppgifter och tillhörande poster återställs separat. Summorna räknas om från återställda data.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synkronisering och återställning",
   "syncVersions": "Sparade konfliktversioner",
-  "syncRecoverPrevious": "Återställ föregående fullständiga sparning",
+  "syncRecoverPrevious": "Återställ lokal säkerhetskopia",
   "syncRecoveryNotice":
       "Motstridiga ändringar sparas. Välj den version som ska återställas.",
   "syncCloudUnavailable":

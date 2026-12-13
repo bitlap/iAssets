@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "syncRetryAction": "Opnieuw synchroniseren",
+  "syncRetryDescription":
+      "Verbind opnieuw met iCloud om lokale wijzigingen te uploaden en cloudupdates te lezen.",
+  "syncBackupDescription":
+      "Als lokale gegevens niet leesbaar zijn, herstel dan de laatste volledige opslag van deze groep. Latere wijzigingen kunnen verloren gaan; het beschadigde origineel blijft bewaard.",
+  "syncRestoreAction": "Deze versie herstellen",
+  "syncRestoreDescription":
+      "Herstel alleen dit record naar de gekozen versie. Andere records blijven ongewijzigd en bewaarde versies blijven beschikbaar.",
+  "syncRestoreDone": "Hersteld",
+  "syncRetryDone":
+      "Synchronisatieverzoek voltooid. Controleer de ontvangst op andere apparaten.",
+  "syncHoldingDetails": "Aandeelgegevens",
+  "syncTrades": "Aandelenactiviteit",
+  "syncCategories": "Vermogenscategorieën",
+  "syncRecordType": "Activiteitstype",
+
   "syncStockRecoveryNotice":
       "Aandelendetails en bijbehorende gegevens worden afzonderlijk hersteld. Totalen worden opnieuw berekend uit de herstelde gegevens.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synchronisatie en herstel",
   "syncVersions": "Bewaarde conflicterende versies",
-  "syncRecoverPrevious": "Vorige volledige opslag herstellen",
+  "syncRecoverPrevious": "Lokale back-up herstellen",
   "syncRecoveryNotice":
       "Conflicterende wijzigingen blijven bewaard. Kies de versie om te herstellen.",
   "syncCloudUnavailable":

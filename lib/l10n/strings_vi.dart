@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "syncRetryAction": "Đồng bộ lại",
+  "syncRetryDescription":
+      "Kết nối lại iCloud để tải lên thay đổi cục bộ và đọc cập nhật đám mây.",
+  "syncBackupDescription":
+      "Nếu không đọc được dữ liệu cục bộ, hãy khôi phục bản lưu đầy đủ gần nhất của nhóm này. Thay đổi sau đó có thể mất; bản gốc bị hỏng được giữ lại.",
+  "syncRestoreAction": "Khôi phục phiên bản này",
+  "syncRestoreDescription":
+      "Chỉ khôi phục bản ghi này về phiên bản đã chọn. Các bản ghi khác không đổi và các phiên bản được giữ lại vẫn còn.",
+  "syncRestoreDone": "Đã khôi phục",
+  "syncRetryDone":
+      "Yêu cầu đồng bộ đã hoàn tất. Hãy kiểm tra việc nhận dữ liệu trên thiết bị khác.",
+  "syncHoldingDetails": "Thông tin cổ phiếu",
+  "syncTrades": "Hoạt động cổ phiếu",
+  "syncCategories": "Danh mục tài sản",
+  "syncRecordType": "Loại hoạt động",
+
   "syncStockRecoveryNotice":
       "Thông tin cổ phiếu và các bản ghi liên quan được khôi phục riêng. Tổng được tính lại từ dữ liệu đã khôi phục.",
   // 同步状态与显式恢复。
   "syncRecovery": "Đồng bộ và khôi phục",
   "syncVersions": "Các phiên bản xung đột đã lưu",
-  "syncRecoverPrevious": "Khôi phục lần lưu đầy đủ trước",
+  "syncRecoverPrevious": "Khôi phục bản sao cục bộ",
   "syncRecoveryNotice":
       "Các thay đổi xung đột được giữ lại. Chọn phiên bản để khôi phục.",
   "syncCloudUnavailable": "iCloud không khả dụng. Dữ liệu cục bộ được giữ lại.",

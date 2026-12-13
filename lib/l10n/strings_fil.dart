@@ -1,12 +1,28 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
+  "syncRetryAction": "I-sync muli",
+  "syncRetryDescription":
+      "Kumonekta muli sa iCloud upang i-upload ang lokal na pagbabago at basahin ang mga update sa cloud.",
+  "syncBackupDescription":
+      "Kung hindi mabasa ang lokal na datos, ibalik ang huling kumpletong save ng pangkat na ito. Maaaring mawala ang mga sumunod na pagbabago; itatago ang sirang orihinal.",
+  "syncRestoreAction": "Ibalik ang bersyong ito",
+  "syncRestoreDescription":
+      "Ibalik lang ang rekord na ito sa napiling bersyon. Hindi mababago ang ibang rekord at mananatili ang mga itinagong bersyon.",
+  "syncRestoreDone": "Naibalik",
+  "syncRetryDone":
+      "Tapos na ang kahilingan sa pag-sync. Tiyaking natanggap sa iba mong device.",
+  "syncHoldingDetails": "Detalye ng stock",
+  "syncTrades": "Aktibidad ng stock",
+  "syncCategories": "Mga kategorya ng asset",
+  "syncRecordType": "Uri ng aktibidad",
+
   "syncStockRecoveryNotice":
       "Hiwalay na ibinabalik ang detalye ng stock at mga kaugnay na tala. Kinakalkulang muli ang mga kabuuan mula sa naibalik na data.",
   // 同步状态与显式恢复。
   "syncRecovery": "Pag-sync at pagbawi",
   "syncVersions": "Naka-save na magkasalungat na bersyon",
-  "syncRecoverPrevious": "Ibalik ang nakaraang kumpletong save",
+  "syncRecoverPrevious": "Ibalik ang lokal na backup",
   "syncRecoveryNotice":
       "Nakatago ang magkasalungat na pagbabago. Piliin ang bersyong ibabalik.",
   "syncCloudUnavailable":
