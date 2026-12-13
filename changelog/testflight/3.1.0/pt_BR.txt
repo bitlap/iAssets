@@ -1,0 +1,6 @@
+• Verifique os avisos de sucesso e falha: aparecem na parte inferior por 2 segundos e substituem os anteriores. Teste temas claro/escuro, texto grande e teclado.
+• Verifique se falhas ao salvar mantêm os dados para tentar novamente, se a exclusão só informa sucesso após concluir e se novas tentativas no histórico de ativos e falhas em links de anúncios mostram um aviso.
+
+Os nomes e anúncios de dividendos em inglês utilizam fontes públicas e podem estar ausentes, atrasados ​​ou incorretos; cobertura em tempo real ou completa não é garantida. VUG e outros ETFs ainda podem carecer de anúncios, o que não aumenta automaticamente os ativos. O formato de backup 2 aceita o formato 1; aplicativos mais antigos não podem importar novos backups. Outras traduções carecem de revisão na língua nativa humana. Atualizações de dispositivos reais, sincronização e compras do iCloud entre dispositivos permanecem não verificadas. TestFlight usa um sandbox e não pode verificar a elegibilidade do usuário legado de produção.
+
+https://github.com/bitlap/iAssets/issues

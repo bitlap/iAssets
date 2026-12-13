@@ -1,0 +1,6 @@
+• Controlla le notifiche di successo ed errore: appaiono in basso per 2 secondi e sostituiscono le precedenti. Prova temi chiaro/scuro, testo grande e tastiera.
+• Verifica che gli errori di salvataggio conservino i dati per riprovare, che l’eliminazione segnali il successo solo al termine e che i nuovi tentativi nella cronologia delle attività e i collegamenti agli annunci non aperti mostrino un avviso.
+
+I nomi inglesi e gli annunci dei dividendi utilizzano fonti pubbliche e potrebbero essere mancanti, ritardati o errati; la copertura in tempo reale o completa non è garantita. VUG e altri ETF potrebbero ancora non avere annunci, che non aumentano automaticamente le attività. Il formato di backup 2 accetta il formato 1; le app meno recenti non possono importare nuovi backup. Altre traduzioni mancano di revisione umana nella lingua madre. Gli aggiornamenti dei dispositivi reali, la sincronizzazione iCloud tra dispositivi e gli acquisti rimangono non verificati. TestFlight utilizza un sandbox e non può verificare l'idoneità degli utenti legacy di produzione.
+
+https://github.com/bitlap/iAssets/issues

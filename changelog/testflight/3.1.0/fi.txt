@@ -1,0 +1,6 @@
+• Tarkista onnistumis- ja virheilmoitukset: alareunan ilmoitus näkyy 2 sekuntia ja uusi korvaa aiemman. Testaa vaalea/tumma teema, suuri teksti ja näppäimistö.
+• Tarkista, että tallennusvirhe säilyttää syötteen uutta yritystä varten, poisto ilmoitetaan onnistuneeksi vasta valmistuttuaan ja omaisuushistorian uudelleenyrityksistä sekä ilmoituslinkkien avaamisvirheistä näytetään palaute.
+
+Englanninkieliset nimet ja osinkoilmoitukset käyttävät julkisia lähteitä ja voivat puuttua, viivästyä tai virheellisiä; reaaliaikaista tai täydellistä kattavuutta ei taata. VUG:ltä ja muilta ETF:iltä saattaa silti puuttua ilmoituksia, jotka eivät automaattisesti lisää omaisuutta. Varmuuskopiomuoto 2 hyväksyy muodon 1; Vanhemmat sovellukset eivät voi tuoda uusia varmuuskopioita. Muilta käännöksiltä puuttuu ihmisen äidinkielinen tarkistus. Oikean laitteen päivitykset, laitteiden välinen iCloud-synkronointi ja ostokset jäävät vahvistamatta. TestFlight käyttää hiekkalaatikkoa, eikä se voi vahvistaa tuotantokäytön vanhojen käyttäjien kelpoisuutta.
+
+https://github.com/bitlap/iAssets/issues

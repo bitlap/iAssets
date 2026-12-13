@@ -1,0 +1,6 @@
+• Kontrollér beskeder om succes og fejl: de vises nederst i 2 sekunder og erstatter tidligere beskeder. Test lyst/mørkt tema, stor tekst og tastaturet.
+• Kontrollér, at mislykket lagring bevarer input til et nyt forsøg, at sletning først meldes gennemført efter afslutning, og at nye forsøg i aktivhistorikken og mislykkede links til meddelelser giver besked.
+
+Engelske navne og udbyttemeddelelser bruger offentlige kilder og kan være manglende, forsinkede eller forkerte; realtid eller fuldstændig dækning er ikke garanteret. VUG og andre ETF'er kan stadig mangle meddelelser, som ikke automatisk øger formuen. Backup format 2 accepterer format 1; ældre apps kan ikke importere nye sikkerhedskopier. Andre oversættelser mangler menneskelig gennemgang på modersmål. Opgraderinger af rigtige enheder, iCloud-synkronisering på tværs af enheder og køb forbliver ubekræftede. TestFlight bruger en sandbox og kan ikke bekræfte, at den er berettiget til ældre produktionsbrugere.
+
+https://github.com/bitlap/iAssets/issues

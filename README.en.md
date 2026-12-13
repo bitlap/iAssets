@@ -7,7 +7,7 @@
 <p align="center">Track holdings. Record dividends. Bring your assets together.</p>
 <p align="center">
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
-  <a href="changelog/3.0.0.md#english">Changelog</a> ·
+  <a href="changelog/3.1.0.md#english">Changelog</a> ·
   <a href="docs/README.md">Documentation (Chinese)</a> ·
   <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
 </p>
