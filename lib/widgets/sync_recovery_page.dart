@@ -13,6 +13,7 @@ import 'common/app_action_button.dart';
 import 'common/app_borders.dart';
 import 'common/app_colors.dart';
 import 'common/app_ui.dart';
+import 'common/app_tap_surface.dart';
 import 'common/dialog_utils.dart';
 import 'common/sensitive_text.dart';
 
@@ -590,52 +591,51 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       children: [
         Semantics(
           expanded: expanded,
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              key: ValueKey('sync-conflict-group-$kind'),
-              borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-              onTap: () => setState(() {
-                if (!_expandedKinds.remove(kind)) {
-                  _expandedKinds.add(kind);
-                }
-              }),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Row(
-                    children: [
-                      Icon(_kindIcon(kind), size: 20, color: AppColors.accent),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(text: _kindLabel(kind)),
-                              TextSpan(
-                                text: '(${records.length})',
-                                style: TextStyles.body13.copyWith(
-                                  fontSize: 14,
-                                  color: AppColors.textSecondary,
-                                  fontWeight: FontWeight.normal,
-                                ),
-                              ),
-                            ],
+          child: AppTapSurface(
+            key: ValueKey('sync-conflict-group-$kind'),
+            scaleOnPress: false,
+            // 与资产分类一致：按内容确定行高，分类外部统一保留 sectionGap。
+            minimumSize: const Size(44, 0),
+            onTap: () => setState(() {
+              if (!_expandedKinds.remove(kind)) {
+                _expandedKinds.add(kind);
+              }
+            }),
+            child: Row(
+              children: [
+                Icon(_kindIcon(kind), size: 18, color: AppColors.accent),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: _kindLabel(kind)),
+                        TextSpan(
+                          text: '(${records.length})',
+                          style: TextStyles.body13.copyWith(
+                            fontSize: 14,
+                            color: AppColors.textSecondary,
+                            fontWeight: FontWeight.normal,
                           ),
-                          style: TextStyles.sectionTitle,
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(
-                        expanded ? Icons.expand_less : Icons.expand_more,
-                        size: 20,
-                        color: AppColors.textSecondary,
-                      ),
-                    ],
+                      ],
+                    ),
+                    style: TextStyles.listTileTitle.copyWith(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    softWrap: true,
                   ),
                 ),
-              ),
+                const SizedBox(width: 6),
+                Icon(
+                  expanded
+                      ? Icons.keyboard_arrow_up
+                      : Icons.keyboard_arrow_down,
+                  size: 18,
+                  color: AppColors.textTertiary,
+                ),
+              ],
             ),
           ),
         ),
