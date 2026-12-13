@@ -45,6 +45,16 @@ CI 保留 `master`／`develop` 推送及 PR 检查。Ubuntu 先执行发布文�
 包含桌面和锁屏组件的版本需要主 App 与 Widget 扩展分别使用含 App Groups 权限的 App Store 描述文件。在 `release_ios.env` 中配置 `IOS_APP_PROFILE_NAME` 和 `IOS_WIDGET_PROFILE_NAME` 两个名称；脚本在导出和上传时会显式选用它们。
 TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但沙盒中的 App 首次获取日期不能证明旧版付费下载，旧用户永久 Pro 必须在正式版通过生产环境 AppTransaction 验证。
 
+## iOS SDK 与 Xcode
+
+本地及 CI 统一使用 **Xcode 26.6 / iOS 26.5 SDK**。26.6 是 Xcode 版本，自带真机和模拟器 SDK 为26.5。CI 的原生测试及 TestFlight 归档使用 `macos-26` GitHub 托管镜像，通过 `DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer` 固定工具链，不依赖镜像默认版本。签名和构建前执行 `bash scripts/check_ios_toolchain.sh`，同时核对 Xcode、真机 SDK 及模拟器 SDK；版本不符立即失败。规则回归：`python3 scripts/test_ios_toolchain.py`。
+
+工程 `SDKROOT=iphoneos` 自动使用所选 Xcode 的 SDK，无需写死SDK版本；主 App 和 Widget 最低支持仍为 iOS 16。SDK 版本与最低支持系统是不同配置。
+
+2026-12-13 本机已更新至 macOS 26.7.3，CPU 为 Intel Core i7-9750H，实际安装工具链为 Xcode 26.6 / iOS 26.5 SDK。Xcode 27 仅支持 Apple silicon，系统更新不能解除 Intel 硬件限制；按用户要求保留26.6，不升级27.x。本地版本守卫已实际通过；CI 的真实原生编译和分发归档须按具体运行结果记录，不以配置或模拟测试代替。
+
+依据：[Apple Xcode版本和SDK要求](https://developer.apple.com/xcode/system-requirements/)、[Apple Xcode 27硬件要求](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes)、[GitHub macOS 26预装版本](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)。
+
 ## TestFlight 构建上传 CI
 
 `.github/workflows/ios-testflight.yml` 参考 Motion 的 iOS 分发流程，复用本仓库的 `release_ios.sh`：
