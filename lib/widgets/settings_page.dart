@@ -57,7 +57,7 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _isSortExpanded = false;
   String _selectedSortColumn = 'holdings';
   bool _isSortAscending = false;
-  bool _syncSettings = true;
+  bool _syncSettings = SettingsService.cachedSyncEnabled;
   bool _isFeeExpanded = false;
   String _selectedFeeType = SettingsService.feeTypePercentage;
   late TextEditingController _feeValueController;
@@ -913,14 +913,17 @@ class _SettingsPageState extends State<SettingsPage> {
             }),
             onHelp: _showSyncHelp,
           ),
-          _buildGroupItem(
-            icon: Icons.sync,
-            iconColor: AppColors.accent,
-            label: L10n.t('syncRecovery'),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SyncRecoveryPage()),
+          if (!_loadingSettings && _syncSettings)
+            _buildGroupItem(
+              icon: Icons.sync,
+              iconColor: AppColors.accent,
+              label: L10n.t('syncRecovery'),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SyncRecoveryPage(),
+                ),
+              ),
             ),
-          ),
         ],
       ),
     );
