@@ -877,7 +877,8 @@ const Map<String, String> stringsFil = {
   "operationNetwork": "Nabigo ang koneksyon sa network. Subukan muli.",
   "operationTimeout": "Nag-time out ang kahilingan. Subukan muli.",
   "operationInvalidData": "Hindi wasto ang file o input.",
-  "operationPermission": "Walang pahintulot sa pag-access o pagsulat.",
+  "operationPermission":
+      "Hindi ma-access ang file o lokasyon ng imbakan na ito.",
   "operationStorageFull": "Puno ang storage ng device.",
   "operationFileMissing": "Wala o hindi ma-access ang file.",
   "operationStorageError":
@@ -886,4 +887,7 @@ const Map<String, String> stringsFil = {
   "operationCompleted": "Nakumpleto",
   "operationCloudPending":
       "Na-save sa device; hindi pa kumpleto ang iCloud sync.",
+  "operationReadOnly": "Read-only ang lokasyon ng imbakan.",
+  "operationCloudReason":
+      "Na-save sa device na ito; hindi pa naka-sync sa iCloud: {reason}",
 };

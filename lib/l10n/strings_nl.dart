@@ -870,7 +870,7 @@ const Map<String, String> stringsNl = {
   "operationNetwork": "Netwerkverbinding mislukt. Probeer opnieuw.",
   "operationTimeout": "Het verzoek is verlopen. Probeer opnieuw.",
   "operationInvalidData": "Het bestand of de invoer is ongeldig.",
-  "operationPermission": "Toegangs- of schrijfrechten ontbreken.",
+  "operationPermission": "Geen toegang tot dit bestand of deze opslaglocatie.",
   "operationStorageFull": "De apparaatopslag is vol.",
   "operationFileMissing": "Het bestand ontbreekt of is niet toegankelijk.",
   "operationStorageError":
@@ -879,4 +879,7 @@ const Map<String, String> stringsNl = {
   "operationCompleted": "Voltooid",
   "operationCloudPending":
       "Op dit apparaat opgeslagen; iCloud-synchronisatie is onvolledig.",
+  "operationReadOnly": "De opslaglocatie is alleen-lezen.",
+  "operationCloudReason":
+      "Op dit apparaat opgeslagen; iCloud is niet gesynchroniseerd: {reason}",
 };

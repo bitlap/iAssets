@@ -1,3 +1,4 @@
+import '../common/operation_feedback_anchor.dart';
 import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
 import '../common/app_choice_chip.dart';
@@ -338,44 +339,46 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
               ),
             ),
             const AppDivider(height: 1),
-            Padding(
-              padding: const EdgeInsets.all(AppFormSpacing.inset),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final vertical =
-                      (constraints.maxWidth < 340 ||
-                          MediaQuery.textScalerOf(context).scale(1) > 1.3) &&
-                      appSheetConstraints(context).maxHeight > 400;
-                  final test = cancelButton(
-                    key: const ValueKey('crypto-test'),
-                    onTap: _busy || !_acknowledged ? null : _test,
-                    text: L10n.t('cryptoTest'),
-                  );
-                  final save = confirmButton(
-                    key: const ValueKey('crypto-save'),
-                    loading: _saving,
-                    onTap: _busy || _tested == null ? null : _save,
-                    text: L10n.t('btnSave'),
-                    bgColor: AppColors.primaryButton,
-                  );
-                  return vertical
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            test,
-                            const SizedBox(height: AppFormSpacing.field),
-                            save,
-                          ],
-                        )
-                      : Row(
-                          children: [
-                            Expanded(child: test),
-                            const SizedBox(width: 12),
-                            Expanded(child: save),
-                          ],
-                        );
-                },
+            OperationFeedbackAnchor(
+              child: Padding(
+                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final vertical =
+                        (constraints.maxWidth < 340 ||
+                            MediaQuery.textScalerOf(context).scale(1) > 1.3) &&
+                        appSheetConstraints(context).maxHeight > 400;
+                    final test = cancelButton(
+                      key: const ValueKey('crypto-test'),
+                      onTap: _busy || !_acknowledged ? null : _test,
+                      text: L10n.t('cryptoTest'),
+                    );
+                    final save = confirmButton(
+                      key: const ValueKey('crypto-save'),
+                      loading: _saving,
+                      onTap: _busy || _tested == null ? null : _save,
+                      text: L10n.t('btnSave'),
+                      bgColor: AppColors.primaryButton,
+                    );
+                    return vertical
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              test,
+                              const SizedBox(height: AppFormSpacing.field),
+                              save,
+                            ],
+                          )
+                        : Row(
+                            children: [
+                              Expanded(child: test),
+                              const SizedBox(width: 12),
+                              Expanded(child: save),
+                            ],
+                          );
+                  },
+                ),
               ),
             ),
           ],

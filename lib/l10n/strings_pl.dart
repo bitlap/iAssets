@@ -865,7 +865,8 @@ const Map<String, String> stringsPl = {
   "operationNetwork": "Błąd połączenia sieciowego. Spróbuj ponownie.",
   "operationTimeout": "Przekroczono czas żądania. Spróbuj ponownie.",
   "operationInvalidData": "Plik lub dane wejściowe są nieprawidłowe.",
-  "operationPermission": "Brak uprawnień dostępu lub zapisu.",
+  "operationPermission":
+      "Nie można uzyskać dostępu do tego pliku lub lokalizacji zapisu.",
   "operationStorageFull": "Pamięć urządzenia jest pełna.",
   "operationFileMissing": "Plik nie istnieje lub jest niedostępny.",
   "operationStorageError":
@@ -874,4 +875,7 @@ const Map<String, String> stringsPl = {
   "operationCompleted": "Zakończono",
   "operationCloudPending":
       "Zapisano na urządzeniu; synchronizacja iCloud jest niepełna.",
+  "operationReadOnly": "Lokalizacja zapisu jest tylko do odczytu.",
+  "operationCloudReason":
+      "Zapisano na urządzeniu; iCloud nie został zsynchronizowany: {reason}",
 };

@@ -566,7 +566,7 @@ class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
         CenterToast.failure(context, error);
         setState(() {
           _saving = false;
-          _error = L10n.t('assetSaveFailed');
+          _error = CenterToast.failureText(error);
         });
       }
     }

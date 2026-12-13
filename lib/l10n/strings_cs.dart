@@ -861,7 +861,7 @@ const Map<String, String> stringsCs = {
   "operationNetwork": "Připojení k síti selhalo. Zkuste to znovu.",
   "operationTimeout": "Čas požadavku vypršel. Zkuste to znovu.",
   "operationInvalidData": "Soubor nebo vstupní data jsou neplatná.",
-  "operationPermission": "Chybí oprávnění k přístupu nebo zápisu.",
+  "operationPermission": "K tomuto souboru nebo úložišti nelze přistupovat.",
   "operationStorageFull": "Úložiště zařízení je plné.",
   "operationFileMissing": "Soubor chybí nebo je nepřístupný.",
   "operationStorageError":
@@ -870,4 +870,7 @@ const Map<String, String> stringsCs = {
   "operationCompleted": "Dokončeno",
   "operationCloudPending":
       "Uloženo v zařízení; synchronizace iCloud není dokončena.",
+  "operationReadOnly": "Úložiště je jen pro čtení.",
+  "operationCloudReason":
+      "Uloženo v zařízení; iCloud není synchronizován: {reason}",
 };

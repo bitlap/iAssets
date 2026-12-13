@@ -226,9 +226,11 @@ void main() {
     await tester.pump();
     expect(calls, 1);
     expect(enabled(tester), isFalse);
-    pending.completeError(StateError('disk full'));
+    pending.completeError(
+      const FileSystemException('disk full', '', OSError('disk full', 28)),
+    );
     await tester.pumpAndSettle();
-    expect(find.text(L10n.t('fileBrowserSaveFail')), findsOneWidget);
+    expect(find.text(L10n.t('operationStorageFull')), findsWidgets);
     expect(
       tester.widget<TextField>(field('position-cost')).controller!.text,
       '2340',

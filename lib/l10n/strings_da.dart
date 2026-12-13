@@ -861,7 +861,7 @@ const Map<String, String> stringsDa = {
   "operationNetwork": "Netværksforbindelsen mislykkedes. Prøv igen.",
   "operationTimeout": "Anmodningen fik timeout. Prøv igen.",
   "operationInvalidData": "Filen eller inputdata er ugyldige.",
-  "operationPermission": "Adgangs- eller skrivetilladelse mangler.",
+  "operationPermission": "Kan ikke få adgang til filen eller lagringsstedet.",
   "operationStorageFull": "Enhedens lager er fuldt.",
   "operationFileMissing": "Filen mangler eller er utilgængelig.",
   "operationStorageError":
@@ -870,4 +870,7 @@ const Map<String, String> stringsDa = {
   "operationCompleted": "Fuldført",
   "operationCloudPending":
       "Gemt på enheden; iCloud-synkronisering er ikke fuldført.",
+  "operationReadOnly": "Lagringsstedet er skrivebeskyttet.",
+  "operationCloudReason":
+      "Gemt på enheden; iCloud er ikke synkroniseret: {reason}",
 };

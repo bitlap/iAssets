@@ -293,7 +293,7 @@ void main() {
     file.renameSync(backup);
     final blocker = Directory(file.path)..createSync();
     await reorder(tester, 1, 3);
-    expect(find.textContaining(L10n.t('assetSaveFailed')), findsOneWidget);
+    expect(find.text(L10n.t('operationStorageError')), findsOneWidget);
     final frame = tester.widget<AssetCardFrame>(
       find.descendant(
         of: find.byKey(const ValueKey('asset_a')),

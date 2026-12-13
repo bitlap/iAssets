@@ -81,13 +81,13 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('position-save')));
     for (
       var i = 0;
-      i < 100 && find.text(L10n.t('fileBrowserSaveFail')).evaluate().isEmpty;
+      i < 100 && find.text(L10n.t('operationStorageError')).evaluate().isEmpty;
       i++
     ) {
       await tick();
     }
     await tester.pumpAndSettle();
-    expect(find.text(L10n.t('fileBrowserSaveFail')), findsOneWidget);
+    expect(find.text(L10n.t('operationStorageError')), findsWidgets);
     expect(key.currentState!.stocks.single.shares, 10);
     expect(tester.widget<TextField>(fields.at(1)).controller!.text, '2340');
     expect(

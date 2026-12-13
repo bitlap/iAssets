@@ -861,7 +861,7 @@ const Map<String, String> stringsUk = {
   "operationNetwork": "Помилка з’єднання з мережею. Спробуйте ще раз.",
   "operationTimeout": "Час запиту вичерпано. Спробуйте ще раз.",
   "operationInvalidData": "Неправильний файл або вхідні дані.",
-  "operationPermission": "Немає дозволу на доступ або запис.",
+  "operationPermission": "Немає доступу до цього файлу або місця зберігання.",
   "operationStorageFull": "Пам’ять пристрою заповнена.",
   "operationFileMissing": "Файл відсутній або недоступний.",
   "operationStorageError":
@@ -870,4 +870,7 @@ const Map<String, String> stringsUk = {
   "operationCompleted": "Готово",
   "operationCloudPending":
       "Збережено на пристрої; синхронізацію iCloud не завершено.",
+  "operationReadOnly": "Сховище доступне лише для читання.",
+  "operationCloudReason":
+      "Збережено на пристрої; iCloud не синхронізовано: {reason}",
 };

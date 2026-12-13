@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/operation_feedback_anchor.dart';
+import 'package:assets/widgets/common/form_sheet.dart';
 import 'dart:async';
 import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
@@ -108,6 +110,157 @@ void main() {
     },
   );
 
+  for (final size in [const Size(320, 700), const Size(1024, 768)]) {
+    testWidgets('feedback clears navigation and form actions at $size', (
+      tester,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      late BuildContext host;
+      final input = TextEditingController(text: 'Draft');
+      addTearDown(input.dispose);
+      var attempts = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              host = context;
+              return Scaffold(
+                body: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    TextButton(
+                      onPressed: () => showModalBottomSheet<void>(
+                        context: context,
+                        isScrollControlled: true,
+                        builder: (sheet) => AppSheetForm(
+                          title: 'Edit asset',
+                          confirmText: 'Save',
+                          fields: [TextField(controller: input)],
+                          onConfirm: () async {
+                            attempts++;
+                            if (attempts == 1) {
+                              // Failure is reported by the parent page, as asset persistence does.
+                              CenterToast.failure(
+                                host,
+                                const FileSystemException(
+                                  'fixture',
+                                  '',
+                                  OSError('fixture', 28),
+                                ),
+                              );
+                              return;
+                            }
+                            CenterToast.success(sheet, 'Saved');
+                            Navigator.pop(sheet);
+                          },
+                        ),
+                      ),
+                      child: const Text('Open'),
+                    ),
+                    const Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: OperationFeedbackAnchor(
+                        child: SizedBox(
+                          key: ValueKey('navigation'),
+                          height: 84,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      );
+      CenterToast.success(host, 'Saved');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 240));
+      final toast = find.byKey(const ValueKey('operation-feedback'));
+      expect(
+        tester.getRect(toast).bottom,
+        lessThanOrEqualTo(
+          tester.getRect(find.byKey(const ValueKey('navigation'))).top - 10,
+        ),
+      );
+      await tester.pump(const Duration(seconds: 2));
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 240));
+      await tester.pump();
+      final reason = L10n.t('operationStorageFull');
+      expect(
+        find.text(reason),
+        findsNWidgets(2),
+      ); // short feedback and retained form error
+      expect(
+        tester.getRect(toast).bottom,
+        lessThanOrEqualTo(
+          tester
+                  .getRect(find.byKey(const ValueKey('form-feedback-actions')))
+                  .top -
+              10,
+        ),
+      );
+      await tester.pump(const Duration(seconds: 2));
+      expect(toast, findsNothing);
+      expect(find.text(reason), findsOneWidget);
+      expect(input.text, 'Draft');
+      await tester.tap(find.text('Save'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump();
+      expect(find.byType(AppSheetForm), findsNothing);
+      expect(attempts, 2);
+      expect(
+        tester.getRect(toast).bottom,
+        lessThanOrEqualTo(
+          tester.getRect(find.byKey(const ValueKey('navigation'))).top - 10,
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 2));
+    });
+  }
+
+  test('one localized failure message without repeated generic errors', () {
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      expect(
+        CenterToast.failureText(
+          const FormatException('raw'),
+          message: L10n.t('backupImportFail'),
+        ),
+        L10n.t('backupImportFail'),
+      );
+      expect(
+        CenterToast.failureText(
+          const SocketException('raw'),
+          message: L10n.t('assetSaveFailed'),
+        ),
+        L10n.t('operationNetwork'),
+      );
+      expect(
+        CenterToast.reason(
+          const FileSystemException('raw', '', OSError('raw', 30)),
+        ),
+        L10n.t('operationReadOnly'),
+      );
+      expect(
+        CenterToast.reason(ArgumentError('programming error')),
+        L10n.t('operationUnknownError'),
+      );
+      expect(L10n.t('operationCloudReason'), contains('{reason}'));
+      expect(L10n.t('operationReadOnly'), isNot('operationReadOnly'));
+    }
+  });
   test(
     'failure reasons are localized and never expose raw exception details',
     () {

@@ -877,7 +877,8 @@ const Map<String, String> stringsEs = {
   "operationNetwork": "Falló la conexión de red. Reintenta.",
   "operationTimeout": "La solicitud agotó el tiempo. Reintenta.",
   "operationInvalidData": "El archivo o los datos no son válidos.",
-  "operationPermission": "Falta permiso de acceso o escritura.",
+  "operationPermission":
+      "No se puede acceder a este archivo o ubicación de almacenamiento.",
   "operationStorageFull": "El almacenamiento del dispositivo está lleno.",
   "operationFileMissing": "El archivo no existe o es inaccesible.",
   "operationStorageError":
@@ -886,4 +887,7 @@ const Map<String, String> stringsEs = {
   "operationCompleted": "Completado",
   "operationCloudPending":
       "Guardado en el dispositivo; la sincronización de iCloud está incompleta.",
+  "operationReadOnly": "La ubicación de almacenamiento es de solo lectura.",
+  "operationCloudReason":
+      "Guardado en este dispositivo; iCloud no se ha sincronizado: {reason}",
 };

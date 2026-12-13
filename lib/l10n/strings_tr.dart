@@ -864,7 +864,7 @@ const Map<String, String> stringsTr = {
   "operationNetwork": "Ağ bağlantısı başarısız. Yeniden deneyin.",
   "operationTimeout": "İstek zaman aşımına uğradı. Yeniden deneyin.",
   "operationInvalidData": "Dosya veya giriş verileri geçersiz.",
-  "operationPermission": "Erişim veya yazma izni yok.",
+  "operationPermission": "Bu dosyaya veya depolama konumuna erişilemiyor.",
   "operationStorageFull": "Cihaz depolaması dolu.",
   "operationFileMissing": "Dosya yok veya erişilemiyor.",
   "operationStorageError":
@@ -873,4 +873,7 @@ const Map<String, String> stringsTr = {
   "operationCompleted": "Tamamlandı",
   "operationCloudPending":
       "Cihaza kaydedildi; iCloud eşzamanlaması tamamlanmadı.",
+  "operationReadOnly": "Depolama konumu salt okunurdur.",
+  "operationCloudReason":
+      "Bu aygıta kaydedildi; iCloud eşzamanlanmadı: {reason}",
 };

@@ -871,7 +871,8 @@ const Map<String, String> stringsPtBr = {
   "operationNetwork": "Falha na conexão de rede. Tente novamente.",
   "operationTimeout": "A solicitação expirou. Tente novamente.",
   "operationInvalidData": "O arquivo ou os dados são inválidos.",
-  "operationPermission": "Sem permissão de acesso ou gravação.",
+  "operationPermission":
+      "Não foi possível acessar este arquivo ou local de armazenamento.",
   "operationStorageFull": "O armazenamento do dispositivo está cheio.",
   "operationFileMissing": "O arquivo não existe ou está inacessível.",
   "operationStorageError":
@@ -881,4 +882,7 @@ const Map<String, String> stringsPtBr = {
   "operationCompleted": "Concluído",
   "operationCloudPending":
       "Salvo no dispositivo; a sincronização do iCloud está incompleta.",
+  "operationReadOnly": "O local de armazenamento é somente leitura.",
+  "operationCloudReason":
+      "Salvo neste dispositivo; o iCloud não foi sincronizado: {reason}",
 };

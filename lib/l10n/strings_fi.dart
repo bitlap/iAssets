@@ -863,7 +863,7 @@ const Map<String, String> stringsFi = {
   "operationNetwork": "Verkkoyhteys epäonnistui. Yritä uudelleen.",
   "operationTimeout": "Pyyntö aikakatkaistiin. Yritä uudelleen.",
   "operationInvalidData": "Tiedosto tai syötetyt tiedot ovat virheellisiä.",
-  "operationPermission": "Käyttö- tai kirjoitusoikeus puuttuu.",
+  "operationPermission": "Tiedostoon tai tallennussijaintiin ei ole pääsyä.",
   "operationStorageFull": "Laitteen tallennustila on täynnä.",
   "operationFileMissing": "Tiedosto puuttuu tai sitä ei voi käyttää.",
   "operationStorageError":
@@ -872,4 +872,7 @@ const Map<String, String> stringsFi = {
   "operationCompleted": "Valmis",
   "operationCloudPending":
       "Tallennettu laitteelle; iCloud-synkronointi on kesken.",
+  "operationReadOnly": "Tallennussijainti on vain luku -tilassa.",
+  "operationCloudReason":
+      "Tallennettu laitteelle; iCloudia ei ole synkronoitu: {reason}",
 };

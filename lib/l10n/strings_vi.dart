@@ -857,7 +857,7 @@ const Map<String, String> stringsVi = {
   "operationNetwork": "Kết nối mạng thất bại. Hãy thử lại.",
   "operationTimeout": "Yêu cầu đã hết thời gian. Hãy thử lại.",
   "operationInvalidData": "Tệp hoặc dữ liệu nhập không hợp lệ.",
-  "operationPermission": "Không có quyền truy cập hoặc ghi.",
+  "operationPermission": "Không thể truy cập tệp hoặc vị trí lưu trữ này.",
   "operationStorageFull": "Bộ nhớ thiết bị đã đầy.",
   "operationFileMissing": "Tệp không tồn tại hoặc không thể truy cập.",
   "operationStorageError":
@@ -866,4 +866,7 @@ const Map<String, String> stringsVi = {
   "operationCompleted": "Đã hoàn tất",
   "operationCloudPending":
       "Đã lưu trên thiết bị; đồng bộ iCloud chưa hoàn tất.",
+  "operationReadOnly": "Vị trí lưu trữ chỉ cho phép đọc.",
+  "operationCloudReason":
+      "Đã lưu trên thiết bị này; iCloud chưa đồng bộ: {reason}",
 };

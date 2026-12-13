@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/common/app_colors.dart';
@@ -55,11 +56,13 @@ void main() {
       await tester.tap(save);
       await tester.pump();
       expect(find.text(L10n.t('toastSaved')), findsNothing);
-      attempts.single.completeError(StateError('disk full'));
+      attempts.single.completeError(
+        const FileSystemException('disk full', '', OSError('disk full', 28)),
+      );
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('toastSaved')), findsNothing);
       expect(find.byType(PositionAdjustmentSheet), findsOneWidget);
-      expect(find.text(L10n.t('fileBrowserSaveFail')), findsOneWidget);
+      expect(find.text(L10n.t('operationStorageFull')), findsWidgets);
       await tester.tap(save);
       await tester.pump();
       expect(attempts, hasLength(2));

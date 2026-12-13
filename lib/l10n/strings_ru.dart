@@ -869,7 +869,7 @@ const Map<String, String> stringsRu = {
   "operationNetwork": "Ошибка подключения к сети. Повторите попытку.",
   "operationTimeout": "Время запроса истекло. Повторите попытку.",
   "operationInvalidData": "Неверный формат файла или данных.",
-  "operationPermission": "Нет разрешения на доступ или запись.",
+  "operationPermission": "Нет доступа к этому файлу или месту хранения.",
   "operationStorageFull": "Память устройства заполнена.",
   "operationFileMissing": "Файл отсутствует или недоступен.",
   "operationStorageError":
@@ -878,4 +878,7 @@ const Map<String, String> stringsRu = {
   "operationCompleted": "Готово",
   "operationCloudPending":
       "Сохранено на устройстве; синхронизация iCloud не завершена.",
+  "operationReadOnly": "Хранилище доступно только для чтения.",
+  "operationCloudReason":
+      "Сохранено на устройстве; iCloud не синхронизирован: {reason}",
 };

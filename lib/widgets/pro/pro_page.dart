@@ -1,4 +1,5 @@
 import '../../utils/center_toast.dart';
+import '../common/operation_feedback_anchor.dart';
 import '../common/app_borders.dart';
 import '../common/app_button_style.dart';
 import '../common/app_action_button.dart';
@@ -243,7 +244,7 @@ class _ProPageState extends State<ProPage> {
           const SizedBox(width: 8),
         ],
       ),
-      bottomNavigationBar: _bottomBar(),
+      bottomNavigationBar: OperationFeedbackAnchor(child: _bottomBar()),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [

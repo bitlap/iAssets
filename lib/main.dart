@@ -1,4 +1,5 @@
 import 'utils/center_toast.dart';
+import 'widgets/common/operation_feedback_anchor.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -532,7 +533,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           left: 0,
                           right: 0,
                           bottom: 0,
-                          child: _buildBottomTabBar(),
+                          child: OperationFeedbackAnchor(
+                            child: _buildBottomTabBar(),
+                          ),
                         ),
                       ],
                     ),

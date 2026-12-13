@@ -865,7 +865,8 @@ const Map<String, String> stringsSv = {
   "operationNetwork": "Nätverksanslutningen misslyckades. Försök igen.",
   "operationTimeout": "Begäran tog för lång tid. Försök igen.",
   "operationInvalidData": "Filen eller indata är ogiltig.",
-  "operationPermission": "Åtkomst- eller skrivbehörighet saknas.",
+  "operationPermission":
+      "Det går inte att komma åt filen eller lagringsplatsen.",
   "operationStorageFull": "Enhetens lagring är full.",
   "operationFileMissing": "Filen saknas eller är inte tillgänglig.",
   "operationStorageError":
@@ -874,4 +875,7 @@ const Map<String, String> stringsSv = {
   "operationCompleted": "Klart",
   "operationCloudPending":
       "Sparat på enheten; iCloud-synkroniseringen är ofullständig.",
+  "operationReadOnly": "Lagringsplatsen är skrivskyddad.",
+  "operationCloudReason":
+      "Sparat på enheten; iCloud har inte synkroniserats: {reason}",
 };

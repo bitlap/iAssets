@@ -863,7 +863,7 @@ const Map<String, String> stringsMs = {
   "operationNetwork": "Sambungan rangkaian gagal. Cuba lagi.",
   "operationTimeout": "Permintaan tamat masa. Cuba lagi.",
   "operationInvalidData": "Fail atau data input tidak sah.",
-  "operationPermission": "Tiada kebenaran akses atau tulis.",
+  "operationPermission": "Tidak dapat mengakses fail atau lokasi storan ini.",
   "operationStorageFull": "Storan peranti penuh.",
   "operationFileMissing": "Fail tiada atau tidak dapat diakses.",
   "operationStorageError":
@@ -872,4 +872,7 @@ const Map<String, String> stringsMs = {
   "operationCompleted": "Selesai",
   "operationCloudPending":
       "Disimpan pada peranti; penyegerakan iCloud belum selesai.",
+  "operationReadOnly": "Lokasi storan adalah baca sahaja.",
+  "operationCloudReason":
+      "Disimpan pada peranti ini; iCloud belum disegerakkan: {reason}",
 };

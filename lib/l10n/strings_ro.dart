@@ -872,7 +872,8 @@ const Map<String, String> stringsRo = {
   "operationNetwork": "Conexiunea la rețea a eșuat. Reîncercați.",
   "operationTimeout": "Cererea a expirat. Reîncercați.",
   "operationInvalidData": "Fișierul sau datele introduse sunt invalide.",
-  "operationPermission": "Lipsește permisiunea de acces sau scriere.",
+  "operationPermission":
+      "Nu se poate accesa acest fișier sau locația de stocare.",
   "operationStorageFull": "Stocarea dispozitivului este plină.",
   "operationFileMissing": "Fișierul lipsește sau nu este accesibil.",
   "operationStorageError":
@@ -881,4 +882,7 @@ const Map<String, String> stringsRo = {
   "operationCompleted": "Finalizat",
   "operationCloudPending":
       "Salvat pe dispozitiv; sincronizarea iCloud este incompletă.",
+  "operationReadOnly": "Locația de stocare este doar pentru citire.",
+  "operationCloudReason":
+      "Salvat pe acest dispozitiv; iCloud nu s-a sincronizat: {reason}",
 };

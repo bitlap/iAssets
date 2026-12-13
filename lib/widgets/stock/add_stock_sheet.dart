@@ -12,6 +12,7 @@ import '../../config/app_config.dart';
 import '../common/currency_selector.dart';
 import '../common/dialog_utils.dart';
 import '../../utils/center_toast.dart';
+import '../common/operation_feedback_anchor.dart';
 import '../common/app_number_field.dart';
 import '../common/app_ui.dart';
 import '../common/form_sheet.dart';
@@ -140,6 +141,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
   late String _currency;
   Uint8List? _imageBytes;
   bool _pickingImage = false;
+  String? _saveError;
 
   @override
   void initState() {
@@ -270,7 +272,10 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
       currency: _currency,
       imageBytes: _imageBytes,
     );
-    setState(() => _saving = true);
+    setState(() {
+      _saving = true;
+      _saveError = null;
+    });
     try {
       await widget.onSave?.call(draft);
       if (mounted) Navigator.pop(context, draft);
@@ -312,14 +317,34 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
             ),
           ),
           const AppDivider(height: 1),
-          Padding(
-            padding: const EdgeInsets.all(AppFormSpacing.inset),
-            child: SizedBox(
-              width: double.infinity,
-              child: confirmButton(
-                onTap: _canSave ? _submit : null,
-                text: AppConfig.btnSave,
-                bgColor: AppColors.primaryButton,
+          OperationFeedbackAnchor(
+            onFailure: (text) {
+              if (_saving && mounted) setState(() => _saveError = text);
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(AppFormSpacing.inset),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_saveError != null) ...[
+                    Text(
+                      _saveError!,
+                      style: TextStyles.body13.copyWith(
+                        color: AppColors.danger,
+                      ),
+                    ),
+                    const SizedBox(height: AppFormSpacing.label),
+                  ],
+                  SizedBox(
+                    width: double.infinity,
+                    child: confirmButton(
+                      onTap: _canSave ? _submit : null,
+                      text: AppConfig.btnSave,
+                      bgColor: AppColors.primaryButton,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

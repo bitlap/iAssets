@@ -1,4 +1,5 @@
 import '../../utils/center_toast.dart';
+import '../common/operation_feedback_anchor.dart';
 import '../../utils/date_time_util.dart';
 import '../common/form_change_tracker.dart';
 import 'dart:async';
@@ -74,6 +75,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     if (_dividend) ...[DateUtils.dateOnly(_date), _tax, _actualReceived],
   ];
   bool get _canSave => _changes.hasChanges(_draft) && _error == null;
+  String? _saveError;
   late DateTime _date;
   double _tax = .1;
   String _feeType = SettingsService.feeTypeFixed;
@@ -285,6 +287,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     if (_error != null) return;
     setState(() {
       _saving = true;
+      _saveError = null;
       _confirming = _closed;
     });
     try {
@@ -714,20 +717,40 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
               ),
             ),
             const AppDivider(height: 1),
-            Padding(
-              padding: const EdgeInsets.all(AppFormSpacing.inset),
-              child: SizedBox(
-                width: double.infinity,
-                child: Semantics(
-                  key: const ValueKey('trade-submit'),
-                  button: true,
-                  child: confirmButton(
-                    onTap: _saving || !_canSave ? null : _submit,
-                    loading: _saving && !_confirming,
-                    autoLoading: false,
-                    bgColor: AppColors.primaryButton,
-                    text: AppConfig.btnSave,
-                  ),
+            OperationFeedbackAnchor(
+              onFailure: (text) {
+                if (_saving && mounted) setState(() => _saveError = text);
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_saveError != null) ...[
+                      Text(
+                        _saveError!,
+                        style: TextStyles.body13.copyWith(
+                          color: AppColors.danger,
+                        ),
+                      ),
+                      const SizedBox(height: AppFormSpacing.label),
+                    ],
+                    SizedBox(
+                      width: double.infinity,
+                      child: Semantics(
+                        key: const ValueKey('trade-submit'),
+                        button: true,
+                        child: confirmButton(
+                          onTap: _saving || !_canSave ? null : _submit,
+                          loading: _saving && !_confirming,
+                          autoLoading: false,
+                          bgColor: AppColors.primaryButton,
+                          text: AppConfig.btnSave,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

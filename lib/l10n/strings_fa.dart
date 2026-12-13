@@ -859,7 +859,7 @@ const Map<String, String> stringsFa = {
   "operationNetwork": "اتصال شبکه ناموفق بود. دوباره تلاش کنید.",
   "operationTimeout": "زمان درخواست به پایان رسید. دوباره تلاش کنید.",
   "operationInvalidData": "فایل یا داده ورودی نامعتبر است.",
-  "operationPermission": "مجوز دسترسی یا نوشتن وجود ندارد.",
+  "operationPermission": "دسترسی به این فایل یا محل ذخیره‌سازی ممکن نیست.",
   "operationStorageFull": "فضای ذخیره دستگاه پر است.",
   "operationFileMissing": "فایل وجود ندارد یا قابل دسترسی نیست.",
   "operationStorageError":
@@ -868,4 +868,7 @@ const Map<String, String> stringsFa = {
   "operationCompleted": "انجام شد",
   "operationCloudPending":
       "روی دستگاه ذخیره شد؛ همگام‌سازی iCloud کامل نشده است.",
+  "operationReadOnly": "محل ذخیره‌سازی فقط خواندنی است.",
+  "operationCloudReason":
+      "در این دستگاه ذخیره شد؛ iCloud همگام نشده است: {reason}",
 };

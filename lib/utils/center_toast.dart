@@ -1,11 +1,11 @@
 import '../services/icloud_storage.dart';
 import 'dart:async';
 import 'dart:io';
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common/app_borders.dart';
+import '../widgets/common/operation_feedback_anchor.dart';
 
 /// 全 App 共用的底部操作结果提示；保留旧名称以兼容现有调用。
 /// 根浮层保证表单关闭后仍可见，新提示替换旧提示，不积压过时结果。
@@ -19,7 +19,9 @@ class CenterToast {
     if (cloudError != null) {
       warning(
         context,
-        '${L10n.t('operationCloudPending')}\n${reason(cloudError)}',
+        L10n.t(
+          'operationCloudReason',
+        ).replaceAll('{reason}', reason(cloudError)),
       );
     } else {
       success(context, message ?? L10n.t('toastSaved'));
@@ -42,14 +44,13 @@ class CenterToast {
   static String reason(Object error) {
     if (error is TimeoutException) return L10n.t('operationTimeout');
     if (error is SocketException) return L10n.t('operationNetwork');
-    if (error is FormatException ||
-        error is ArgumentError ||
-        error is TypeError) {
+    if (error is FormatException) {
       return L10n.t('operationInvalidData');
     }
     if (error is FileSystemException) {
       return L10n.t(switch (error.osError?.errorCode) {
-        1 || 13 || 30 => 'operationPermission',
+        1 || 13 => 'operationPermission',
+        30 => 'operationReadOnly',
         28 => 'operationStorageFull',
         2 => 'operationFileMissing',
         _ => 'operationStorageError',
@@ -65,14 +66,23 @@ class CenterToast {
     return L10n.t('operationUnknownError');
   }
 
+  /// 已有具体原因时不再叠加通用失败句；未知错误才使用调用方的安全说明。
+  static String failureText(Object cause, {String? message}) {
+    if (cause is FormatException && message == L10n.t('backupImportFail')) {
+      return message!;
+    }
+    final detail = reason(cause);
+    return detail == L10n.t('operationUnknownError') && message != null
+        ? message
+        : detail;
+  }
+
   static void failure(BuildContext context, Object cause, {String? message}) =>
-      error(
-        context,
-        message == null ? reason(cause) : '$message\n${reason(cause)}',
-      );
+      error(context, failureText(cause, message: message));
 
   static void _show(BuildContext context, String message, _Kind kind) {
     if (!context.mounted) return;
+    if (kind == _Kind.error) OperationFeedbackAnchor.reportFailure(message);
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
     if (overlay == null) return;
     if (_activeOverlay?.mounted == true) _dismissActive?.call();
@@ -164,58 +174,63 @@ class _OperationToastState extends State<_OperationToast>
       _Kind.warning => Icons.warning_amber_rounded,
       _Kind.info => Icons.info_outline,
     };
-    return Positioned(
-      left: media.padding.left + 16,
-      right: media.padding.right + 16,
-      bottom: math.max(media.viewInsets.bottom, media.viewPadding.bottom) + 12,
-      child: IgnorePointer(
-        child: FadeTransition(
-          opacity: _animation,
-          child: SlideTransition(
-            position:
-                Tween<Offset>(
-                  begin: const Offset(0, .25),
-                  end: Offset.zero,
-                ).animate(
-                  CurvedAnimation(parent: _animation, curve: Curves.easeOut),
-                ),
-            child: Semantics(
-              liveRegion: true,
-              child: Material(
-                key: const ValueKey('operation-feedback'),
-                color: dark ? const Color(0xFF25262B) : const Color(0xFFF8FAFC),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  side: BorderSide(
-                    color: dark
-                        ? const Color(0xFF41424A)
-                        : const Color(0xFFDDE1E8),
-                    width: AppBorders.width,
+    return ListenableBuilder(
+      listenable: OperationFeedbackAnchor.changes,
+      builder: (context, _) => Positioned(
+        left: media.padding.left + 16,
+        right: media.padding.right + 16,
+        bottom: OperationFeedbackAnchor.bottomInset(context),
+        child: IgnorePointer(
+          child: FadeTransition(
+            opacity: _animation,
+            child: SlideTransition(
+              position:
+                  Tween<Offset>(
+                    begin: const Offset(0, -.08),
+                    end: Offset.zero,
+                  ).animate(
+                    CurvedAnimation(parent: _animation, curve: Curves.easeOut),
                   ),
-                ),
-                elevation: 3,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 14,
+              child: Semantics(
+                liveRegion: true,
+                child: Material(
+                  key: const ValueKey('operation-feedback'),
+                  color: dark
+                      ? const Color(0xFF25262B)
+                      : const Color(0xFFF8FAFC),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    side: BorderSide(
+                      color: dark
+                          ? const Color(0xFF34353B)
+                          : const Color(0xFFE3E6EB),
+                      width: AppBorders.width,
+                    ),
                   ),
-                  child: Row(
-                    children: [
-                      Icon(icon, color: color, size: 22),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          widget.message,
-                          style: TextStyle(
-                            fontSize: 14,
-                            height: 1.35,
-                            color: dark
-                                ? const Color(0xFFF5F5F7)
-                                : const Color(0xFF181B20),
+                  elevation: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(icon, color: color, size: 22),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            widget.message,
+                            style: TextStyle(
+                              fontSize: 14,
+                              height: 1.35,
+                              color: dark
+                                  ? const Color(0xFFF5F5F7)
+                                  : const Color(0xFF181B20),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -884,7 +884,8 @@ const Map<String, String> stringsDe = {
   "operationNetwork": "Netzwerkverbindung fehlgeschlagen. Erneut versuchen.",
   "operationTimeout": "Zeitüberschreitung. Erneut versuchen.",
   "operationInvalidData": "Datei oder Eingabedaten sind ungültig.",
-  "operationPermission": "Zugriffs- oder Schreibberechtigung fehlt.",
+  "operationPermission":
+      "Kein Zugriff auf diese Datei oder diesen Speicherort.",
   "operationStorageFull": "Der Gerätespeicher ist voll.",
   "operationFileMissing": "Die Datei fehlt oder ist nicht zugänglich.",
   "operationStorageError":
@@ -893,4 +894,7 @@ const Map<String, String> stringsDe = {
   "operationCompleted": "Abgeschlossen",
   "operationCloudPending":
       "Auf dem Gerät gespeichert; iCloud-Synchronisierung unvollständig.",
+  "operationReadOnly": "Der Speicherort ist schreibgeschützt.",
+  "operationCloudReason":
+      "Auf diesem Gerät gespeichert; iCloud noch nicht synchronisiert: {reason}",
 };
