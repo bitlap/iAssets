@@ -45,6 +45,16 @@ CI 保留 `master`／`develop` 推送及 PR 检查。Ubuntu 先执行发布文�
 包含桌面和锁屏组件的版本需要主 App 与 Widget 扩展分别使用含 App Groups 权限的 App Store 描述文件。在 `release_ios.env` 中配置 `IOS_APP_PROFILE_NAME` 和 `IOS_WIDGET_PROFILE_NAME` 两个名称；脚本在导出和上传时会显式选用它们。
 TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但沙盒中的 App 首次获取日期不能证明旧版付费下载，旧用户永久 Pro 必须在正式版通过生产环境 AppTransaction 验证。
 
+## iOS SDK 与 Xcode
+
+CI 的原生测试及 TestFlight 归档使用 `xcode-27` GitHub 托管镜像，通过 `DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer` 固定 Xcode 27.2 / iOS 27.2 SDK（2026-12-13 核对的最新正式版）。镜像默认仍可能选中27.1，不能只更改 runner 名称。签名和构建前执行 `bash scripts/check_ios_toolchain.sh`，同时核对 Xcode、真机 SDK 及模拟器 SDK；版本不符立即失败。规则回归：`python3 scripts/test_ios_toolchain.py`。
+
+工程 `SDKROOT=iphoneos` 自动使用所选 Xcode 的 SDK，无需写死SDK版本；主 App 和 Widget 最低支持仍为 iOS 16。SDK 升级不等于提高最低系统版本。
+
+本机当前 macOS 26.5.2、Xcode 26.6 / iOS 26.5 SDK。Xcode 27.2 要求 macOS 26.6及以上，本机需先完成系统更新再安装新版 Xcode，并重新运行原生测试和构建；本次未更新操作系统，未把旧 SDK 构建当作新 SDK 验证。CI 新 SDK 的真实构建与归档尚待执行，配置变更本身不代表已通过兼容性验证。
+
+依据：[Apple Xcode版本和SDK要求](https://developer.apple.com/xcode/system-requirements/)、[GitHub Xcode 27镜像公告](https://github.com/actions/runner-images/issues/15397)、[镜像预装版本](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)。使用稳定27.2，不采用27.3 RC/beta。
+
 ## TestFlight 构建上传 CI
 
 `.github/workflows/ios-testflight.yml` 参考 Motion 的 iOS 分发流程，复用本仓库的 `release_ios.sh`：
