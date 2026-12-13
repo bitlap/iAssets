@@ -826,6 +826,8 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                     L10n.t('syncRecoveryNotice'),
                     style: TextStyles.bodySmall,
                   ),
+                  // 小字号说明补足段落留白；分类之间仍统一使用 sectionGap。
+                  const SizedBox(height: AppLayout.listItemGap),
                 ],
                 for (final kind in [
                   'stock',
