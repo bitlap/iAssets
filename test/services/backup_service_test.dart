@@ -69,12 +69,54 @@ void main() {
   }
 
   test(
+    'profit history backup restores all types; old backups leave history intact',
+    () async {
+      final profit = {
+        'daily': [
+          {'time': '2026-12-12T14:00:00.000Z', 'totalProfit': -10.0},
+        ],
+        'intraday': [
+          {'time': '2026-12-13T14:00:00.000Z', 'totalProfit': 20.0},
+        ],
+        'baselines': [
+          {'day': '2026-12-13', 'baseline': 5.0, 'currency': 'USD'},
+        ],
+      };
+      await IcloudStorage.importProfitHistory(profit);
+      final backup = await BackupService.exportAll();
+      expect(backup['profitHistory'], profit);
+      expect((backup['syncRecovery'] as Map).containsKey('profits'), isTrue);
+      await IcloudStorage.importProfitHistory({
+        'daily': [],
+        'intraday': [],
+        'baselines': [],
+      });
+      expect(await BackupService.importAll(backup, throwOnError: true), isTrue);
+      expect(await IcloudStorage.exportProfitHistory(), profit);
+      expect(await BackupService.importAll(bundle('OLD', 20)), isTrue);
+      expect(await IcloudStorage.exportProfitHistory(), profit);
+      final rollback = File('${dir.path}/backup.bak');
+      final previous = await rollback.readAsString();
+      expect(
+        await BackupService.importAll({
+          'version': 2,
+          'profitHistory': {'daily': 'bad', 'intraday': [], 'baselines': []},
+        }),
+        isFalse,
+      );
+      expect(await rollback.readAsString(), previous);
+      expect(await IcloudStorage.exportProfitHistory(), profit);
+    },
+  );
+
+  test(
     'export refuses anonymous replica files and nested paths inside system replica directories',
     () async {
       for (final name in [
         'stock_state.json.replicas',
         'asset_sync_state.json.replicas',
         'settings_sync_state.json.replicas',
+        'profit_sync_state.json.replicas',
       ]) {
         final folder = await Directory(
           '${dir.path}/$name/nested',

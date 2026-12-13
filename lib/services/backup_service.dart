@@ -10,8 +10,9 @@ import 'pro_service.dart';
 import 'backup_export_policy.dart';
 import '../services/serde/converters.dart';
 import 'serde/replicated_document.dart';
+import 'serde/reliable_profit_store.dart';
 
-/// 将股票、操作/股息记录、手动资产及设置合并为 JSON 备份。
+/// 将股票、操作/股息记录、盈亏历史、手动资产及设置合并为 JSON 备份。
 /// 不包含交易所凭据/余额、Pro 凭据或本机隐私偏好。
 class BackupService {
   BackupService._();
@@ -34,6 +35,7 @@ class BackupService {
       'operationRecords': recordsToJson(operationRecords),
       'dividendRecords': dividendRecordsToJson(dividendRecords),
       'settings': settings,
+      'profitHistory': await IcloudStorage.exportProfitHistory(),
       'syncRecovery': await IcloudStorage.exportRecoveryArchive(),
       'assets': assetsToJson(assets),
       'assetActivity': (await IcloudStorage.loadAssetActivity())
@@ -119,6 +121,12 @@ class BackupService {
                   .toList(),
             );
 
+      if (data['profitHistory'] != null) {
+        ReliableProfitStore.parseBackup(
+          (data['profitHistory'] as Map).cast<String, dynamic>(),
+        );
+      }
+
       if (data['syncRecovery'] != null) {
         final archive = (data['syncRecovery'] as Map).cast<String, dynamic>();
         for (final scope in archive.values) {
@@ -178,6 +186,12 @@ class BackupService {
         );
       }
 
+      if (data['profitHistory'] is Map) {
+        await IcloudStorage.importProfitHistory(
+          (data['profitHistory'] as Map).cast<String, dynamic>(),
+        );
+      }
+
       if (data['syncRecovery'] is Map) {
         await IcloudStorage.importRecoveryArchive(
           (data['syncRecovery'] as Map).cast<String, dynamic>(),
@@ -216,7 +230,8 @@ class BackupService {
         data['operationRecords'] != null ||
         data['dividendRecords'] != null ||
         data['settings'] != null ||
-        data['assets'] != null;
+        data['assets'] != null ||
+        data['profitHistory'] != null;
   }
 
   /// 检查是否有可用于回滚的备份

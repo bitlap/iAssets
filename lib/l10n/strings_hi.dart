@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
+  "syncProfitHistory": "लाभ/हानि इतिहास",
+  "syncDailyProfits": "दैनिक लाभ/हानि इतिहास",
+  "syncIntradayProfits": "दिन के भीतर लाभ/हानि इतिहास",
+  "syncProfitBaseline": "आज के लाभ/हानि का आधार",
+
   "syncLastSuccess": "पिछला सफल सिंक",
   "syncLastAttempt": "पिछला सिंक प्रयास",
   "syncTimeHint":

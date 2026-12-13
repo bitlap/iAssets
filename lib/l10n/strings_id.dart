@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
+  "syncProfitHistory": "Riwayat laba/rugi",
+  "syncDailyProfits": "Riwayat laba/rugi harian",
+  "syncIntradayProfits": "Riwayat laba/rugi intrahari",
+  "syncProfitBaseline": "Dasar laba/rugi hari ini",
+
   "syncLastSuccess": "Sinkronisasi terakhir berhasil",
   "syncLastAttempt": "Percobaan terakhir",
   "syncTimeHint":

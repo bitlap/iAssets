@@ -106,11 +106,14 @@ void main() {
         ),
         ProfitSnapshot(time: yesterday, totalProfit: 20),
       ]);
-      await IcloudStorage.saveTodayBaseline('old-day', 5);
+      await IcloudStorage.saveTodayBaseline(
+        TradingDayUtil.tradingDayKey(yesterday),
+        5,
+      );
       await IcloudStorage.recordProfitIfNeeded(30, 'USD');
       final daily = await IcloudStorage.loadDailyProfitHistory();
       expect(daily.length, 1);
-      expect(daily.single.time, yesterday);
+      expect(daily.single.time.isAtSameMomentAs(yesterday), isTrue);
       expect(daily.single.totalProfit, 20);
       final intraday = await IcloudStorage.loadIntradayProfitHistory();
       expect(intraday.length, 1);
@@ -121,13 +124,20 @@ void main() {
       ));
     },
   );
-  test('missing and corrupt baseline returns null', () async {
-    expect(await IcloudStorage.loadTodayBaseline(), isNull);
-    File('${dir.path}/today_baseline.json').writeAsStringSync('{bad json');
-    expect(await IcloudStorage.loadTodayBaseline(), isNull);
-    File('${dir.path}/today_baseline.json').writeAsStringSync('{"day":123}');
-    expect(await IcloudStorage.loadTodayBaseline(), isNull);
-  });
+  test(
+    'missing baseline is null; damaged legacy baseline is not silently discarded',
+    () async {
+      final legacy = File('${dir.path}/today_baseline.json');
+      await legacy.writeAsString('{bad json');
+      await expectLater(
+        IcloudStorage.loadTodayBaseline(),
+        throwsFormatException,
+      );
+      expect(await legacy.readAsString(), '{bad json');
+      await legacy.delete();
+      expect(await IcloudStorage.loadTodayBaseline(), isNull);
+    },
+  );
   test(
     'missing JSON is empty; malformed or wrong-root JSON throws without changing source',
     () async {

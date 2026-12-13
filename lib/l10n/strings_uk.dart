@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsUk = {
+  "syncProfitHistory": "Історія прибутку/збитку",
+  "syncDailyProfits": "Денна історія прибутку/збитку",
+  "syncIntradayProfits": "Внутрішньоденна історія прибутку/збитку",
+  "syncProfitBaseline": "База прибутку/збитку за сьогодні",
+
   "syncLastSuccess": "Остання успішна синхронізація",
   "syncLastAttempt": "Остання спроба",
   "syncTimeHint":

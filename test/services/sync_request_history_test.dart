@@ -3,6 +3,8 @@ import 'package:assets/services/backup_export_policy.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/serde/sync_request_history.dart';
+import 'package:assets/services/serde/reliable_profit_store.dart';
+import 'package:assets/models/stock_model.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../support/core_fixtures.dart';
@@ -88,9 +90,29 @@ void main() {
       await IcloudStorage.saveStocks([stock()], {}, {});
       await IcloudStorage.saveAssets([]);
       expect((await IcloudStorage.syncRequestHistory()).completedAt, isNull);
+      final peerDir = await Directory('${dir.path}/profit-peer').create();
+      final peer = ReliableProfitStore(
+        peerDir.path,
+        cloudDirectory: cloud.path,
+      );
+      await peer.saveHistory('daily', [
+        ProfitSnapshot(time: DateTime.utc(2026, 12, 12), totalProfit: 12),
+      ]);
+      await peer.saveHistory('intraday', [
+        ProfitSnapshot(time: DateTime.utc(2026, 12, 13), totalProfit: 15),
+      ]);
+      await peer.saveBaseline('2026-12-13', 10);
       final one = IcloudStorage.retrySync(), two = IcloudStorage.retrySync();
       expect(identical(one, two), isTrue);
       await one;
+      final synced = await IcloudStorage.exportProfitHistory();
+      expect((synced['daily'] as List).single['totalProfit'], 12);
+      expect((synced['intraday'] as List).single['totalProfit'], 15);
+      expect((synced['baselines'] as List).single['baseline'], 10);
+      expect(
+        await Directory('${cloud.path}/$profitSyncStateFile.replicas').exists(),
+        isTrue,
+      );
       final success = await IcloudStorage.syncRequestHistory();
       expect(success.attemptedAt, isNotNull);
       expect(success.completedAt, isNotNull);

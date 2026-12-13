@@ -386,7 +386,8 @@ final class ProStore {
 
 /// Documents 同步仅处理受控文件；耗时下载和文件协调均不占用主线程。
 enum StorageCloudBridge {
-  static let names = ["stock_state.json", "asset_sync_state.json", "settings_sync_state.json"]
+  static let names = ["stock_state.json", "asset_sync_state.json", "settings_sync_state.json", "profit_sync_state.json"]
+  static let legacyNames = ["stocks.json", "records.json", "dividend_records.json", "assets.json", "asset_state.json", "settings.json", "profit_history_daily.json", "profit_history_intraday.json", "today_baseline.json"]
   static let queue = DispatchQueue(label: "org.bitlap.assets.cloud-files", qos: .utility)
 
   static func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
@@ -490,13 +491,12 @@ enum StorageCloudBridge {
     let fm = FileManager.default
     var pending = false
     let folders = [root] + names.map { root.appendingPathComponent($0 + ".replicas", isDirectory: true) }
-    let legacy = ["stocks.json", "records.json", "dividend_records.json", "assets.json", "asset_state.json", "settings.json"]
     for folder in folders where fm.fileExists(atPath: folder.path) {
       for entry in try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.isUbiquitousItemKey, .ubiquitousItemDownloadingStatusKey]) {
         let leaf = entry.lastPathComponent
         let placeholder = leaf.hasPrefix(".") && leaf.hasSuffix(".icloud")
         let logicalName = placeholder ? String(leaf.dropFirst().dropLast(7)) : leaf
-        guard logicalName.hasSuffix(".json"), folder != root || legacy.contains(logicalName) else { continue }
+        guard logicalName.hasSuffix(".json"), folder != root || legacyNames.contains(logicalName) else { continue }
         let url = folder.appendingPathComponent(logicalName)
         if placeholder { try fm.startDownloadingUbiquitousItem(at: url); pending = true; continue }
         let values = try url.resourceValues(forKeys: [.isUbiquitousItemKey, .ubiquitousItemDownloadingStatusKey])

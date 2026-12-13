@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 股票 | `stock_state.json` | 股票、交易、派息的带版本实体 |
 | 手动资产 | `asset_sync_state.json` | 资产、操作历史、分类名称基线 |
+| 盈亏 | `profit_sync_state.json` | 每日、日内曲线点与各交易日基线 |
 | 设置 | `settings_sync_state.json` | 独立配置项，本机同步开关不参与合并 |
 
 文档包含 schema、payload 及 SHA-256 校验。临时文件刷新后原子 rename 为唯一提交点；提交前失败保持旧权威文档。上一完整版本保留为 `.previous`，损坏读取直接报错；显式恢复先保留 `.damaged.<随机标识>`。兼容镜像可能在崩溃时滞后，但不再是提交依据，后续读取按权威数据重建。提交后的清理或镜像异常不把已完成的提交伪报为失败。
@@ -105,3 +106,30 @@
 - [Apple 文件下载](https://developer.apple.com/documentation/foundation/filemanager/startdownloadingubiquitousitem(at:)) 与 [NSFileCoordinator](https://developer.apple.com/documentation/foundation/nsfilecoordinator) 用于 Documents 文件协作；文件写入成功不等于远端设备接收。
 - [Apple 备份排除提示](https://developer.apple.com/documentation/foundation/optimizing-your-app-s-data-for-icloud-backup) 只提供系统提示，不保证文件绝不出现在恢复结果中；因此另以持久待同步记录和版本恢复保护尚未提交的内容。
 - [AfterFirstUnlockThisDeviceOnly](https://developer.apple.com/documentation/security/ksecattraccessibleafterfirstunlockthisdeviceonly) 不随备份迁移至新设备，避免复制同步 actor。
+
+
+## 补齐盈亏记录与数据范围核对
+
+核对发现原实现仍使用整文件修改时间同步每日/日内曲线及今日盈亏基线，“重新同步”、冲突恢复和 JSON 备份均未包含它们。本次新增 `profit_sync_state.json`，沿用原子提交、独立设备副本、删除标记和保留版本机制。
+
+- 每日与日内曲线按 UTC 时刻标识；同一时刻不同金额拒绝在一次导入中悄悄覆盖，多设备并发值保留版本。跨时区的相同时刻不会生成两个身份。
+- 基线按交易日保存，当前读取最新交易日，长期离线设备的旧日基线不会覆盖新日。存储币种固定 USD，与现有收益快照口径一致；外币读取只作显示换算。
+- 列表携带读取时的版本，日内、每日或基线的其他读取不改变该版本；清理旧点不会删除页面未见的远端新增点。
+- 逐个迁移每日、日内及基线旧文件，某种文件在本机缺失时单独查看云端来源。损坏文件报错并保留原件；iOS 下载准备及协调写入白名单包含这三种旧文件和新聚合。
+- 恢复页增加默认折叠的“盈亏记录”，区分每日、日内与今日基线，预览按语言显示时间并明确 USD。重新同步只有包含盈亏在内的全部聚合完成才记录成功时间。
+- 备份格式仍为 2，新增可选 `profitHistory` 及 `syncRecovery.profits`；含每日、日内和各交易日基线。旧格式/旧备份缺少该字段时保留已有盈亏记录；坏字段在写入前校验，不覆盖现有回滚备份。新权威文件及副本目录一并禁止作为导出目标。
+- 核对股票资料、买卖/校正、股息、资产、活动、分类、设置、股息估算均已有存储路径。第三方行情、汇率、公告、数字币余额与小组件为可重建缓存；数字币凭证、Pro、设备身份与隐私偏好不参与同步。手动同步时间只存在本机。
+- **另发现的未覆盖项**：自定义股票上传图片只在本机 `logos/`，尚未进入记录同步/JSON 备份。已明确记录，不能把它当作普通可重新下载的股票 logo。停用的 `profit_history.json` 币种不明确，不擅自按 USD 导入，原文件保留。
+
+新增 `reliable_profit_store_test.dart` 覆盖旧数据迁移、跨设备合并、新设备引导、时区身份、旧页面删除、版本恢复、损坏恢复、旧镜像防覆盖与非法货币；另扩展备份、手动重试、恢复页面及原生桥测试。旧图表颜色夹具为同一时刻提供两个不同金额，改为相邻时刻后保留原颜色/切换断言，并在销毁时排空真实存储。
+
+原生首次运行因本机截图遗留的 `FLUTTER_TARGET=integration_test/sync_review_capture_test.dart` 指向已删除文件而失败；显式使用 `FLUTTER_TARGET=lib/main.dart` 重跑后 13 项通过。没有将此误记为业务代码失败或跳过原生验证。真机双设备、账号切换与服务端实际传输仍待验收；本轮未发布。
+
+
+本轮专项与最终相关回归：`profit-scope-related-final.log`，87 项通过（覆盖存储、盈亏、备份、手动时间、恢复界面、33 语言及深浅主题/小屏大字/平板）；新增存储和原有图表颜色独立复测 `profit-scope-final-focused.log`，13 项通过，有重叠不累加。`profit-scope-native-final.log` / `.xcresult` 为 iOS 原生 13 项通过；`profit-scope-analyze-delivery.log` 无问题，`profit-scope-format-final.log` 289 文件无变化，`profit-scope-metadata.log` 未发布三语言各 3 条、33 产品语言与商店元数据结构通过。结构检查不代表所有新增译文已通过母语审校。
+
+
+最终复查额外发现首次迁移的部分下载场景：本机已有每日文件不能证明云端日内文件和基线已到达。现要求首次创建盈亏权威文档前等待下载准备完成，已有权威文档仍可离线读取和保存。`profit_migration_pending_test.dart` 复现部分本机文件、下载中不建空文档/不上传、下载就绪后重新同步迁入三类数据；与手动同步时间回归合跑 `profit-scope-pending-final.log`，5 项通过。
+
+
+最终全量复查 `profit-scope-full-final.log`：849 项通过，4 分 33 秒，退出 0。首次下载保护新增用例另在上述 5 项专项中通过。最终格式检查 `profit-scope-format-last.log`：290 文件无变化；静态分析 `profit-scope-analyze-last.log` 无问题。前一轮全量过程中的旧图表重复时刻夹具及校验测试已修正并复查；本记录以上述最终日志为准，不将失败轮次计为通过。

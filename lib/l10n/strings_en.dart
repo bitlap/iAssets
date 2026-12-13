@@ -1,5 +1,10 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "syncProfitHistory": "Profit/loss history",
+  "syncDailyProfits": "Daily profit/loss history",
+  "syncIntradayProfits": "Intraday profit/loss history",
+  "syncProfitBaseline": "Today's profit/loss baseline",
+
   "syncLastSuccess": "Last successful sync",
   "syncLastAttempt": "Last sync attempt",
   "syncTimeHint":

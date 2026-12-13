@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
+  "syncProfitHistory": "ประวัติกำไร/ขาดทุน",
+  "syncDailyProfits": "ประวัติกำไร/ขาดทุนรายวัน",
+  "syncIntradayProfits": "ประวัติกำไร/ขาดทุนระหว่างวัน",
+  "syncProfitBaseline": "ฐานกำไร/ขาดทุนวันนี้",
+
   "syncLastSuccess": "ซิงค์สำเร็จล่าสุด",
   "syncLastAttempt": "พยายามซิงค์ล่าสุด",
   "syncTimeHint":

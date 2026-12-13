@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFr = {
+  "syncProfitHistory": "Historique des gains/pertes",
+  "syncDailyProfits": "Historique quotidien des gains/pertes",
+  "syncIntradayProfits": "Historique intrajournalier des gains/pertes",
+  "syncProfitBaseline": "Base des gains/pertes d’aujourd’hui",
+
   "syncLastSuccess": "Dernière synchronisation réussie",
   "syncLastAttempt": "Dernière tentative",
   "syncTimeHint":

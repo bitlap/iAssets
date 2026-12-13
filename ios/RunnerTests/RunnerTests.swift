@@ -15,6 +15,8 @@ class RunnerTests: XCTestCase {
     try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "{\"revision\":2}")
     let target = root.appendingPathComponent("stock_state.json.replicas/" + device + ".json")
     XCTAssertEqual(try String(contentsOf: target, encoding: .utf8), "{\"revision\":2}")
+    try StorageCloudBridge.writeReplica(root: root, name: "profit_sync_state.json", device: device, content: "{\"revision\":1}")
+    XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("profit_sync_state.json.replicas/" + device + ".json").path))
     XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "../settings.json", device: device, content: "{}"))
     XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: "../outside", content: "{}"))
     XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "[]"))
@@ -26,6 +28,7 @@ class RunnerTests: XCTestCase {
     try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: root) }
     try Data("[]".utf8).write(to: root.appendingPathComponent("stocks.json"))
+    XCTAssertTrue(["profit_history_daily.json", "profit_history_intraday.json", "today_baseline.json"].allSatisfy { StorageCloudBridge.legacyNames.contains($0) })
     let result = try StorageCloudBridge.prepare(root)
     XCTAssertEqual(result["protocol"] as? Int, 1)
     XCTAssertEqual(result["pending"] as? Bool, false)

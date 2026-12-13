@@ -3,6 +3,7 @@ import 'dart:io';
 import 'serde/file_io.dart';
 import 'serde/sync_request_history.dart';
 import 'serde/reliable_stock_store.dart';
+import 'serde/reliable_profit_store.dart';
 import 'serde/reliable_asset_store.dart';
 import 'serde/reliable_settings_store.dart';
 
@@ -17,6 +18,7 @@ class BackupExportPolicy {
   static const reservedFileNames = {
     stocksFile,
     stockStateFile,
+    profitSyncStateFile,
     syncDeviceFile,
     syncRequestHistoryFile,
     'sync_installation.id',
@@ -67,6 +69,7 @@ class BackupExportPolicy {
       final parent = await file.parent.resolveSymbolicLinks();
       const replicaDirectories = {
         '$stockStateFile.replicas',
+        '$profitSyncStateFile.replicas',
         '$assetSyncStateFile.replicas',
         '$settingsSyncStateFile.replicas',
       };

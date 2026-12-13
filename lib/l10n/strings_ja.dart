@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "syncProfitHistory": "損益履歴",
+  "syncDailyProfits": "日次損益履歴",
+  "syncIntradayProfits": "日中損益履歴",
+  "syncProfitBaseline": "本日の損益基準",
+
   "syncLastSuccess": "前回の同期成功",
   "syncLastAttempt": "前回の同期試行",
   "syncTimeHint": "この端末で手動の再同期を要求した時刻です。他の端末での受信を示すものではありません。",

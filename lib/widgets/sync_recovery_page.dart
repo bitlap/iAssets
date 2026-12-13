@@ -1,4 +1,4 @@
-import '../config/asset_config.dart';
+import '../config/app_config.dart';
 import '../models/asset_category.dart';
 import '../services/serde/stock_snapshot.dart';
 import '../services/serde/sync_request_history.dart';
@@ -127,6 +127,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
   String _scope(String scope) => L10n.t(switch (scope) {
     'stocks' => 'tabStock',
     'assets' => 'tabAsset',
+    'profits' => 'syncProfitHistory',
     _ => 'syncItemSettings',
   });
 
@@ -262,6 +263,9 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         style: TextStyles.bodyRegular,
       );
     }
+    if (kind == 'profit') {
+      value = {'currency': AppConfig.defaultCurrency, ...value};
+    }
     final stockDetails =
         value['companyName'] is String && value['symbol'] is String;
     if (stockDetails && _stockState != null) {
@@ -279,6 +283,9 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       };
     }
     final fields = {
+      'totalProfit': 'assetTotalProfit',
+      'baseline': 'syncProfitBaseline',
+      'day': 'recordsDateLabel',
       'companyName': 'fieldName',
       'name': 'fieldName',
       'symbol': 'customStockCode',
@@ -332,6 +339,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       final date =
           const {
             'date',
+            'day',
             'startDate',
             'createdAt',
             'updatedAt',
@@ -342,7 +350,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
           : null;
       String display;
       if (date != null) {
-        display = const {'date', 'startDate'}.contains(e.key)
+        display = const {'date', 'day', 'startDate'}.contains(e.key)
             ? AppDateTime.date(date)
             : AppDateTime.timestamp(date, seconds: true);
       } else if (e.key == 'taxRate' && item is num) {
@@ -380,7 +388,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
             : _display(item);
       } else {
         display =
-            '${e.key == 'labelKey' ? L10n.t('$item') : _display(item)}${item is num && const {'balance', 'principal', 'amount', 'currentPrice', 'nav', 'fee', 'receivedAmount', 'cost', 'beforeCost'}.contains(e.key) && value['currency'] != null ? ' ${value['currency']}' : ''}';
+            '${e.key == 'labelKey' ? L10n.t('$item') : _display(item)}${item is num && const {'balance', 'principal', 'amount', 'currentPrice', 'nav', 'fee', 'receivedAmount', 'cost', 'beforeCost', 'totalProfit', 'baseline'}.contains(e.key) && value['currency'] != null ? ' ${value['currency']}' : ''}';
       }
       rows.add(
         Padding(
@@ -455,15 +463,17 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     ),
   );
 
-  String _kind(SyncConflict conflict) =>
-      const {
-        'field/asset_categories',
-        'field/asset_section_order',
-      }.contains(conflict.id)
+  String _kind(SyncConflict conflict) => conflict.scope == 'profits'
+      ? 'profit'
+      : const {
+          'field/asset_categories',
+          'field/asset_section_order',
+        }.contains(conflict.id)
       ? 'category'
       : conflict.id.split('/').first;
 
   String _kindLabel(String kind) => L10n.t(switch (kind) {
+    'profit' => 'syncProfitHistory',
     'stock' => 'syncHoldingDetails',
     'operation' => 'syncTrades',
     'dividend' => 'dividendOverviewTitle',
@@ -474,6 +484,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
   });
 
   IconData _kindIcon(String kind) => switch (kind) {
+    'profit' => Icons.timeline,
     'stock' => Icons.show_chart,
     'operation' => Icons.swap_horiz,
     'dividend' => Icons.payments_outlined,
@@ -485,6 +496,13 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
 
   String _recordName(SyncConflict conflict) {
     if (conflict.scope == 'settings') return _conflictTitle(conflict);
+    if (conflict.scope == 'profits') {
+      return L10n.t(switch (conflict.id.split('/').first) {
+        'daily' => 'syncDailyProfits',
+        'intraday' => 'syncIntradayProfits',
+        _ => 'syncProfitBaseline',
+      });
+    }
     for (final version in conflict.versions) {
       final raw = version['value'];
       if (raw is Map) {
@@ -506,6 +524,8 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     'stocks' =>
       '${L10n.t('syncHoldingDetails')} · ${L10n.t('syncTrades')} · ${L10n.t('dividendOverviewTitle')}',
     'assets' => '${L10n.t('tabAsset')} · ${L10n.t('activityTitle')}',
+    'profits' =>
+      '${L10n.t('syncDailyProfits')} · ${L10n.t('syncIntradayProfits')} · ${L10n.t('syncProfitBaseline')}',
     _ => _scope(scope),
   };
 
@@ -811,6 +831,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                   'stock',
                   'operation',
                   'dividend',
+                  'profit',
                   'asset',
                   'activity',
                   'category',

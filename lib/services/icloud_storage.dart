@@ -1,7 +1,6 @@
 import '../utils/stock_calculator.dart';
 import '../models/asset_activity.dart';
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -20,6 +19,7 @@ import 'serde/sync_request_history.dart';
 import 'serde/reliable_asset_store.dart';
 import 'serde/storage_file_lock.dart';
 import 'serde/reliable_settings_store.dart';
+import 'serde/reliable_profit_store.dart';
 import 'settings_service.dart';
 
 /// 本地持久化 + 配置 iCloud 同步服务
@@ -142,6 +142,38 @@ class IcloudStorage {
       throw PlatformException(code: 'cloud_pending');
     }
   }
+
+  static ReliableProfitStore? _profitStore;
+  static Future<ReliableProfitStore> _profits() async {
+    await ensureInit();
+    // 首次迁移必须等下载准备完成；即使本机已有每日文件，云端仍可能有
+    // 尚未落地的日内文件或基线，不能提前把它们迁移为空集合。
+    if (_cloudPending &&
+        !await File('$_localPath/$profitSyncStateFile').exists()) {
+      throw PlatformException(code: 'cloud_pending');
+    }
+    final store = _profitStore ??= ReliableProfitStore(
+      _localPath!,
+      deviceIdentity: Platform.isIOS ? _deviceIdentity : null,
+      writeReplica: Platform.isIOS ? _publishReplica : null,
+      onCloudError: (error) {
+        if (error == null) {
+          _cloudWriteErrors.remove(profitSyncStateFile);
+        } else {
+          _cloudWriteErrors[profitSyncStateFile] = error;
+        }
+      },
+    );
+    store.cloudDirectory = SettingsService.cachedSyncEnabled
+        ? _cloudPath
+        : null;
+    return store;
+  }
+
+  static Future<Map<String, dynamic>> exportProfitHistory() async =>
+      (await _profits()).exportData();
+  static Future<void> importProfitHistory(Map<String, dynamic> data) async =>
+      (await _profits()).importData(data);
 
   static ReliableStockStore? _stockStore;
 
@@ -297,10 +329,12 @@ class IcloudStorage {
     _stockStore?.resetDeviceIdentity();
     _assetStore?.resetDeviceIdentity();
     _settingsStore?.resetDeviceIdentity();
+    _profitStore?.resetDeviceIdentity();
     _lastCloudCheck = null;
     await ensureInit();
     await (await _settingsStorage()).read();
     await (await _stocks()).read();
+    await (await _profits()).synchronize();
     await _withAssetLock(() async => (await _assetStorage()).read());
     dataRevision.value++;
     if (pendingCloudError != null) throw pendingCloudError!;
@@ -317,11 +351,17 @@ class IcloudStorage {
     'stocks': await (await _stocks()).recoveryArchive(),
     'assets': await (await _assetStorage()).recoveryArchive(),
     'settings': await (await _settingsStorage()).recoveryArchive(),
+    'profits': await (await _profits()).recoveryArchive(),
   };
 
   static Future<void> importRecoveryArchive(
     Map<String, dynamic> archive,
   ) async {
+    if (archive['profits'] is Map) {
+      await (await _profits()).importRecoveryArchive(
+        (archive['profits'] as Map).cast<String, dynamic>(),
+      );
+    }
     if (archive['stocks'] is Map) {
       await (await _stocks()).importRecoveryArchive(
         (archive['stocks'] as Map).cast<String, dynamic>(),
@@ -349,6 +389,7 @@ class IcloudStorage {
       ('stocks', await (await _stocks()).conflicts()),
       ('assets', await (await _assetStorage()).conflicts()),
       ('settings', await (await _settingsStorage()).conflicts()),
+      ('profits', await (await _profits()).conflicts()),
     ]) {
       for (final entry in rows.entries) {
         result.add((scope: scope, id: entry.key, versions: entry.value));
@@ -364,6 +405,8 @@ class IcloudStorage {
   ) async {
     final fingerprint = storageFingerprint(version);
     switch (scope) {
+      case 'profits':
+        await (await _profits()).resolve(id, fingerprint);
       case 'stocks':
         await (await _stocks()).resolve(id, fingerprint);
       case 'assets':
@@ -381,6 +424,7 @@ class IcloudStorage {
   }
 
   static Future<List<String>> recoverableScopes() async => [
+    if (await (await _profits()).canRecover()) 'profits',
     if (await (await _stocks()).canRecover()) 'stocks',
     if (await (await _assetStorage()).canRecover()) 'assets',
     if (await (await _settingsStorage()).canRecover()) 'settings',
@@ -388,6 +432,8 @@ class IcloudStorage {
 
   static Future<void> recoverScope(String scope) async {
     switch (scope) {
+      case 'profits':
+        await (await _profits()).recover();
       case 'stocks':
         await (await _stocks()).recover();
       case 'assets':
@@ -482,64 +528,14 @@ class IcloudStorage {
     }
   }
 
-  /// 判断云内容是否为可用 JSON（非空且可解析，且非空集合/对象）
-  /// 防止 iCloud 占位文件 / 残损文件 / 空文件覆盖本地有效数据
-  static bool _isUsableCloudJson(String content) {
-    if (content.trim().isEmpty) return false;
-    try {
-      final decoded = jsonDecode(content);
-      if (decoded is List) return decoded.isNotEmpty;
-      if (decoded is Map) return decoded.isNotEmpty;
-      return false;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  /// 从 iCloud 拉取更新到本地（若 iCloud 文件更新且内容有效）
-  static Future<void> _syncFromCloud(String name) async {
-    if (_cloudPath == null) return;
-    final enabled = await SettingsService.getSyncSettings();
-    if (!enabled) return;
-    final cloud = File('$_cloudPath/$name');
-    if (!await cloud.exists()) return;
-    try {
-      final cloudTime = await cloud.lastModified();
-      final local = File(localFilePath(_localPath!, name));
-      final localTime = await local.exists()
-          ? await local.lastModified()
-          : DateTime(0);
-      if (cloudTime.isAfter(localTime)) {
-        final cloudContent = await cloud.readAsString();
-        if (!_isUsableCloudJson(cloudContent)) {
-          debugPrint(
-            '[${DateTime.now().toString().substring(11, 19)}][iCloud] ===> 云端内容为空或损坏，跳过覆盖（保护本地数据）: $name',
-          );
-          return;
-        }
-        await local.writeAsString(cloudContent);
-        await local.setLastModified(cloudTime);
-        debugPrint(
-          '[${DateTime.now().toString().substring(11, 19)}][iCloud] ===> 从 iCloud 同步到本地: $name',
-        );
-      }
-    } catch (e) {
-      debugPrint(
-        '[${DateTime.now().toString().substring(11, 19)}][iCloud] ===> 从 iCloud 拉取失败: $name - $e',
-      );
-    }
-  }
-
   // 收益快照 - 天粒度（历史）
   static Future<List<ProfitSnapshot>> loadDailyProfitHistory({
     String targetCurrency = AppConfig.defaultCurrency,
   }) async {
-    await ensureInit();
-    await _syncFromCloud(dailyProfitFile);
-    final data = await readJson(_localPath!, dailyProfitFile);
-    final snapshots = data.map((e) => ProfitSnapshot.fromJson(e)).toList();
+    final store = await _profits();
+    final snapshots = await store.readHistory('daily');
     if (targetCurrency != AppConfig.defaultCurrency) {
-      return snapshots
+      final converted = snapshots
           .map(
             (s) => ProfitSnapshot(
               time: s.time,
@@ -551,6 +547,8 @@ class IcloudStorage {
             ),
           )
           .toList();
+      store.inheritRevision(converted, snapshots);
+      return converted;
     }
     return snapshots;
   }
@@ -558,22 +556,17 @@ class IcloudStorage {
   static Future<void> saveDailyProfitHistory(
     List<ProfitSnapshot> snapshots,
   ) async {
-    await ensureInit();
-    final data = snapshots.map((e) => e.toJson()).toList();
-    await writeJson(_localPath!, dailyProfitFile, data);
-    await _syncToCloud(dailyProfitFile);
+    await (await _profits()).saveHistory('daily', snapshots);
   }
 
   // 收益快照 - 10分钟粒度（仅当天）
   static Future<List<ProfitSnapshot>> loadIntradayProfitHistory({
     String targetCurrency = AppConfig.defaultCurrency,
   }) async {
-    await ensureInit();
-    await _syncFromCloud(intradayProfitFile);
-    final data = await readJson(_localPath!, intradayProfitFile);
-    final snapshots = data.map((e) => ProfitSnapshot.fromJson(e)).toList();
+    final store = await _profits();
+    final snapshots = await store.readHistory('intraday');
     if (targetCurrency != AppConfig.defaultCurrency) {
-      return snapshots
+      final converted = snapshots
           .map(
             (s) => ProfitSnapshot(
               time: s.time,
@@ -585,6 +578,8 @@ class IcloudStorage {
             ),
           )
           .toList();
+      store.inheritRevision(converted, snapshots);
+      return converted;
     }
     return snapshots;
   }
@@ -592,10 +587,7 @@ class IcloudStorage {
   static Future<void> saveIntradayProfitHistory(
     List<ProfitSnapshot> snapshots,
   ) async {
-    await ensureInit();
-    final data = snapshots.map((e) => e.toJson()).toList();
-    await writeJson(_localPath!, intradayProfitFile, data);
-    await _syncToCloud(intradayProfitFile);
+    await (await _profits()).saveHistory('intraday', snapshots);
   }
 
   // 在当前 isolate 内串行处理资产读取、自动转存及保存。
@@ -827,44 +819,16 @@ class IcloudStorage {
     return committed;
   }
 
-  /// 强制同步收益快照到 iCloud
-  static Future<void> syncProfitToCloud() async {
-    await ensureInit();
-    await _syncToCloud(dailyProfitFile);
-    await _syncToCloud(intradayProfitFile);
-  }
+  /// 上传本机盈亏修改并合并远端曲线与基线。
+  static Future<void> syncProfitToCloud() async =>
+      (await _profits()).synchronize();
 
-  /// 读取今日盈亏基线（剔除校正账面差额后的持仓盈亏，存于 defaultCurrency）
-  static Future<(String, double)?> loadTodayBaseline() async {
-    await ensureInit();
-    await _syncFromCloud(todayBaselineFile);
-    final file = File(localFilePath(_localPath!, todayBaselineFile));
-    if (!await file.exists()) return null;
-    try {
-      final json =
-          jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-      return (json['day'] as String, (json['baseline'] as num).toDouble());
-    } catch (e) {
-      debugPrint(
-        '[${DateTime.now().toString().substring(11, 19)}][基线] ===> 读取失败: $e',
-      );
-      return null;
-    }
-  }
+  /// 今日盈亏基线（默认币种）；保留每个交易日，旧设备不会覆盖新交易日。
+  static Future<(String, double)?> loadTodayBaseline() async =>
+      (await _profits()).readBaseline();
 
-  /// 保存今日盈亏基线
-  static Future<void> saveTodayBaseline(String day, double baseline) async {
-    await ensureInit();
-    final file = File(localFilePath(_localPath!, todayBaselineFile));
-    try {
-      await file.writeAsString(jsonEncode({'day': day, 'baseline': baseline}));
-      await _syncToCloud(todayBaselineFile);
-    } catch (e) {
-      debugPrint(
-        '[${DateTime.now().toString().substring(11, 19)}][基线] ===> 保存失败: $e',
-      );
-    }
-  }
+  static Future<void> saveTodayBaseline(String day, double baseline) async =>
+      (await _profits()).saveBaseline(day, baseline);
 
   static Future<void> recordProfitIfNeeded(
     double totalProfit,

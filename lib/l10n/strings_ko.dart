@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "syncProfitHistory": "손익 기록",
+  "syncDailyProfits": "일별 손익 기록",
+  "syncIntradayProfits": "일중 손익 기록",
+  "syncProfitBaseline": "오늘 손익 기준값",
+
   "syncLastSuccess": "마지막 동기화 성공",
   "syncLastAttempt": "마지막 동기화 시도",
   "syncTimeHint": "이 기기에서 수동으로 다시 동기화를 요청한 시간이며 다른 기기의 데이터 수신을 의미하지 않습니다.",

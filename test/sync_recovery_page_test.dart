@@ -39,6 +39,78 @@ void main() {
   tearDownAll(() => directory.delete(recursive: true));
   for (final brightness in Brightness.values) {
     testWidgets(
+      'profit histories are collapsed, currency labeled and restorable: $brightness',
+      (tester) async {
+        L10n.applyLanguage('zh');
+        await tester.runAsync(() async {
+          for (final file in directory.listSync()) {
+            await file.delete(recursive: true);
+          }
+          await IcloudStorage.importProfitHistory({
+            'daily': [
+              {'time': '2026-12-12T14:00:00.000Z', 'totalProfit': 10},
+            ],
+            'intraday': [],
+            'baselines': [],
+          });
+          final file = AtomicDocument(directory.path, 'profit_sync_state.json');
+          final base = ReplicatedDocument.fromJson((await file.read())!);
+          final id = base.visible.keys.single;
+          Map<String, Object?> variant(double amount) => {
+            id: {
+              ...(base.visible[id] as Map).cast<String, Object?>(),
+              'totalProfit': amount,
+            },
+          };
+          await file.locked(
+            () => file.write(
+              base
+                  .apply('deviceA', base.visible, variant(20))
+                  .merge(base.apply('deviceB', base.visible, variant(30)))
+                  .toJson(),
+            ),
+          );
+        });
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(brightness),
+            home: const SyncRecoveryPage(),
+          ),
+        );
+        await settleStorage(tester);
+        expect(find.text('${L10n.t('syncProfitHistory')}(1)'), findsOneWidget);
+        expect(find.text('20 USD'), findsNothing);
+        await toggleGroup(tester, 'profit');
+        expect(find.text(L10n.t('syncDailyProfits')), findsOneWidget);
+        expect(find.text('20 USD'), findsOneWidget);
+        expect(find.text('30 USD'), findsOneWidget);
+        expect(find.text(L10n.t('syncRestoreAction')), findsNWidgets(2));
+        final restore = find.text(L10n.t('syncRestoreAction')).first;
+        await tester.ensureVisible(restore);
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.tap(restore);
+        await tester.pumpAndSettle();
+        final confirm = find
+            .descendant(
+              of: find.byType(Dialog),
+              matching: find.text(L10n.t('syncRestoreAction')),
+            )
+            .last;
+        await tester.ensureVisible(confirm);
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.tap(confirm);
+        await settleStorage(tester);
+        await tester.runAsync(() async {
+          final data = await IcloudStorage.exportProfitHistory();
+          expect((data['daily'] as List).single['totalProfit'], anyOf(20, 30));
+        });
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+        await settleStorage(tester);
+      },
+    );
+
+    testWidgets(
       'explicit corrupt-data recovery preserves damaged original at large text: $brightness',
       (tester) async {
         L10n.applyLanguage('zh');

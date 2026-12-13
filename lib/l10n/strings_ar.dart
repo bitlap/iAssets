@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
+  "syncProfitHistory": "سجل الربح والخسارة",
+  "syncDailyProfits": "سجل الربح والخسارة اليومي",
+  "syncIntradayProfits": "سجل الربح والخسارة خلال اليوم",
+  "syncProfitBaseline": "خط أساس الربح والخسارة اليوم",
+
   "syncLastSuccess": "آخر مزامنة ناجحة",
   "syncLastAttempt": "آخر محاولة مزامنة",
   "syncTimeHint":

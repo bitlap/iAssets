@@ -1,5 +1,10 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "syncProfitHistory": "盈亏记录",
+  "syncDailyProfits": "每日盈亏记录",
+  "syncIntradayProfits": "日内盈亏记录",
+  "syncProfitBaseline": "今日盈亏基线",
+
   "syncLastSuccess": "上次成功同步",
   "syncLastAttempt": "上次同步尝试",
   "syncTimeHint": "仅记录本机手动重新同步请求的时间，不代表其他设备已收到数据。",

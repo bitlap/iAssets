@@ -1,5 +1,10 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "syncProfitHistory": "盈虧紀錄",
+  "syncDailyProfits": "每日盈虧紀錄",
+  "syncIntradayProfits": "日內盈虧紀錄",
+  "syncProfitBaseline": "今日盈虧基準",
+
   "syncLastSuccess": "上次成功同步",
   "syncLastAttempt": "上次同步嘗試",
   "syncTimeHint": "僅記錄本機手動重新同步請求的時間，不代表其他裝置已收到資料。",

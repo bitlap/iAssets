@@ -1,6 +1,11 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "syncProfitHistory": "Voitto-/tappiohistoria",
+  "syncDailyProfits": "Päivittäinen voitto-/tappiohistoria",
+  "syncIntradayProfits": "Päivänsisäinen voitto-/tappiohistoria",
+  "syncProfitBaseline": "Tämän päivän voiton/tappion vertailutaso",
+
   "syncLastSuccess": "Viimeisin onnistunut synkronointi",
   "syncLastAttempt": "Viimeisin yritys",
   "syncTimeHint":

@@ -956,6 +956,19 @@ class _SettingsPageState extends State<SettingsPage> {
             label: SettingsConfig.syncItemRecords,
             desc: SettingsConfig.syncHelpRecordsDesc,
           ),
+          const SizedBox(height: 12),
+          HintRow(
+            color: AppColors.accent,
+            label: L10n.t('syncProfitHistory'),
+            desc:
+                '${L10n.t('syncDailyProfits')} · ${L10n.t('syncIntradayProfits')} · ${L10n.t('syncProfitBaseline')}',
+          ),
+          const SizedBox(height: 12),
+          HintRow(
+            color: AppColors.accent,
+            label: L10n.t('tabAsset'),
+            desc: '${L10n.t('activityTitle')} · ${L10n.t('syncCategories')}',
+          ),
           const SizedBox(height: 16),
           Text(
             SettingsConfig.syncPrivacyNote,
