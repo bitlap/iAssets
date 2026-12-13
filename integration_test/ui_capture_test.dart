@@ -213,11 +213,8 @@ void main() {
           await capture('$theme-bottom-idle');
           final gesture = await press(tester.getCenter(tab(1)));
           await capture('$theme-bottom-pressed');
-          final target = Offset.lerp(
-            tester.getCenter(tab(1)),
-            tester.getCenter(tab(3)),
-            .75,
-          )!;
+          // 最右端按住状态用于核对横栏背景不能侵入添加按钮默认区域（选中胶囊不受此限）。
+          final target = tester.getCenter(tab(3));
           await gesture.moveTo(target);
           await capture('$theme-bottom-sliding');
           await gesture.up();
