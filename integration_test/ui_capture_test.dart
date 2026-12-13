@@ -24,6 +24,7 @@ import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:flutter/material.dart';
+import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
@@ -163,11 +164,75 @@ void main() {
       await tester.pump();
       debugPrint("CAPTURE: $name");
       // 为原生截图工具保留稳定页面，截图后再继续导航。
-      await Future<void>.delayed(const Duration(seconds: 1));
+      if (const bool.fromEnvironment('IASSETS_BOTTOM_BAR_CAPTURE')) {
+        final ack = File('${directory.path}/bottom-bar-ack-$name');
+        final deadline = DateTime.now().add(const Duration(seconds: 45));
+        while (!await ack.exists() && DateTime.now().isBefore(deadline)) {
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+        }
+        expect(await ack.exists(), isTrue, reason: '截图确认超时：$name');
+        await ack.delete();
+      } else {
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
       if (!const bool.fromEnvironment('IASSETS_NATIVE_CAPTURE')) {
         await binding.takeScreenshot(name);
       }
       expect(tester.takeException(), isNull);
+    }
+
+    if (const bool.fromEnvironment('IASSETS_BOTTOM_BAR_CAPTURE')) {
+      final previous = binding.shouldPropagateDevicePointerEvents;
+      binding.shouldPropagateDevicePointerEvents = true;
+      var pointer = 100;
+      Future<TestGesture> press(Offset location) async {
+        // 使用真实设备事件通道，避免测试十字光标遮挡按压截图。
+        final gesture = TestGesture(
+          pointer: pointer++,
+          dispatcher: (event) async => binding.handlePointerEventForSource(
+            event,
+            source: TestBindingEventSource.device,
+          ),
+        );
+        await gesture.down(location);
+        return gesture;
+      }
+
+      try {
+        for (final theme in ['light', 'dark']) {
+          AppTheme.apply(theme);
+          await SettingsService.setThemeMode(theme);
+          final bar = find.byType(FloatingBottomBar);
+          final labels = tester.widget<FloatingBottomBar>(bar).labels;
+          Finder tab(int i) => find.descendant(
+            of: bar,
+            matching: find.widgetWithText(InkWell, labels[i]),
+          );
+          await tester.tap(tab(1));
+          await tester.pumpAndSettle();
+          await capture('$theme-bottom-idle');
+          final gesture = await press(tester.getCenter(tab(1)));
+          await capture('$theme-bottom-pressed');
+          final target = Offset.lerp(
+            tester.getCenter(tab(1)),
+            tester.getCenter(tab(3)),
+            .75,
+          )!;
+          await gesture.moveTo(target);
+          await capture('$theme-bottom-sliding');
+          await gesture.up();
+          await capture('$theme-bottom-released');
+          final add = await press(
+            tester.getCenter(find.byTooltip(labels.last)),
+          );
+          await capture('$theme-bottom-add-pressed');
+          await add.cancel();
+          await tester.pumpAndSettle();
+        }
+      } finally {
+        binding.shouldPropagateDevicePointerEvents = previous;
+      }
+      return;
     }
 
     for (final theme in ['light', 'dark']) {

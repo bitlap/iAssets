@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", required=True, help="专用模拟器的 UUID")
     parser.add_argument("--records-only", action="store_true", help="仅采集只读股票详情与可编辑派息页面")
+    parser.add_argument("--bottom-bar", action="store_true", help="采集底栏按住、滑选及松手状态")
     parser.add_argument(
         "--output", default="output/simulator-review", help="截图输出目录"
     )
@@ -53,6 +54,8 @@ def main():
     ]
     if args.records_only:
         command.append("--dart-define=IASSETS_RECORDS_ONLY=true")
+    if args.bottom_bar:
+        command.append("--dart-define=IASSETS_BOTTOM_BAR_CAPTURE=true")
     # 页面稳定后通过标准输出发出信号；使用模拟器原生截图保留完整屏幕。
     with subprocess.Popen(
         command,
@@ -78,6 +81,11 @@ def main():
                     ],
                     check=True,
                 )
+                if args.bottom_bar:
+                    container = Path(subprocess.check_output(
+                        ["xcrun", "simctl", "get_app_container", args.device,
+                         "org.bitlap.assets", "data"], text=True).strip())
+                    (container / "Documents" / f"bottom-bar-ack-{capture.group(1)}").touch()
         return process.wait()
 
 
