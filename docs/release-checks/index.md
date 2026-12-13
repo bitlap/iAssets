@@ -6,6 +6,7 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
+| TestFlight当前 | 3.1.0（56）内部群可用，32 个平台 locale 测试说明及 Beta 描述已回读；未正式发布 | [本轮内测](3.1.0-56-testflight.md) |
 | GitHub源码 | v3.0.0 tag 固定源码246fde8；公开 Release 正文已精简为中英繁六项 | [文案修订](3.0.0-55-copy-refresh.md) |
 | App Store | 3.0.0（55）已审核通过，后台READY_FOR_SALE / READY_FOR_DISTRIBUTION；实际下载安装未验证 | [ASO上传与重新送审](3.0.0-55-aso.md)、[后续状态回读](3.0.0-55-age-rating.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
