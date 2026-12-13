@@ -16,7 +16,7 @@
 
 | 功能 | 检查场景 | 测试入口示例 |
 | --- | --- | --- |
-| 自定义股票文件选图 | 文件入口与相册分离、图片类型筛选、取消后重选 | `test/custom_stock_file_picker_test.dart`；另做系统文件权限与跨设备文件来源实测 |
+| 自定义股票图片 | 文件入口与相册分离、加载中禁用保存、草稿保留、图片尺寸与坏字段、旧缓存迁移、明确无图片、无缓存设备读取、备份往返、各版本预览及主题/大字 | `test/custom_stock_file_picker_test.dart`、`test/services/custom_stock_image_test.dart`、`test/custom_stock_image_widget_test.dart`、`test/sync_image_conflict_preview_test.dart`、`test/services/backup_service_test.dart`；另做系统权限、HEIC 来源与真实 iCloud 传输验收 |
 | 股票搜索与行情 | 各市场搜索、中英名称身份核对与失败回退、搜索补取竞态、双语保存及语言切换、旧持仓刷新补齐/跳过/失败保存、报价币种/单位、延迟/缺失、数据源隔离、失败重试 | `test/global_stock_widgets_test.dart`、`test/services/stock_name_service_test.dart`、`test/services/global_stock_search_test.dart`、`test/services/lse_currency_quote_test.dart`、`test/services/quote_source_isolation_test.dart` |
 | 股息日历与股票分析 | 公开源身份、日期、币种及每十股单位；缺字段、失败缓存、重复登记、实际税后到账额及格式 1/2 备份；四标签顺序及股息记录状态保留；7/30/180天与全部日程的自然日边界、历史公告和无日期；年度与持仓统计、隐私、大字体和卡片边框距离 | `test/dividend_announcement_test.dart`、`test/analysis_page_test.dart`、`test/trade_entry_sheet_test.dart`、`test/services/backup_service_test.dart`；公开源限流、真机升级与 iCloud 跨设备另验收 |
 | 持仓校正 | 绝对股数与成本、后续买卖、删除重算、独立快照、零／负净投入、精度、磁盘失败重试、今日收益排除差额、备份恢复及 33 语言大字体 | `test/position_adjustment_test.dart`、`test/position_adjustment_sheet_test.dart`、`test/position_adjustment_flow_test.dart`、`test/services/position_adjustment_background_test.dart`、`test/services/backup_service_test.dart`；真机升级和多设备同步另验收 |
@@ -27,7 +27,9 @@
 | 定期本息转存 | 33 语言预填、实际银行金额/新利率、到期限制、取消、免费超额记录更新、保存失败重试、单笔落盘与金额汇总 | `test/time_deposit_rollover_test.dart`；另做真机到期转存验收 |
 | 数字币 | 普通/带单账户、只读权限、现货/合约、估值不完整、断网和缓存保留 | `test/crypto/exchange_client_test.dart`、`test/crypto/crypto_store_test.dart`、`test/crypto/crypto_widgets_test.dart` |
 | 汇率与数字输入 | 成功请求时间持久化，缓存/失败不前移更新时间、源日期过期判断；币种换算、旧单位兼容、本地小数/数字、非法输入和回填后保存 | `test/utils/currency_profit_test.dart`、`test/currency_popup_layout_test.dart`（首页与表单的汇率副标题、回调和滚动）、`test/native_currency_widgets_test.dart`、`test/localized_number_input_test.dart`、`test/localized_financial_forms_test.dart` |
-| 存储、同步与备份 | 旧数据读取、往返序列化、导入导出、冲突、损坏备份、恢复失败 | `test/services/serde_test.dart`、`test/services/backup_service_test.dart`；另做 iCloud 多设备实测 |
+| 存储、同步与备份 | 原子提交、版本合并/删除、旧数据迁移、持久待同步任务、回退保护、坏副本、上一版本恢复、导入导出及保留内部文件 | `test/services/serde_test.dart`、`test/services/atomic_document_test.dart`、`test/services/atomic_process_crash_test.dart`、`test/services/replicated_document_test.dart`、`test/services/reliable_storage_sync_test.dart`、`test/services/backup_service_test.dart`；另做真实 iCloud 多设备验收 |
+| 盈亏历史同步 | 每日/日内与交易日基线、时区身份、未见远端新增保护、损坏与旧镜像、首次下载中不迁空 | `test/services/reliable_profit_store_test.dart`、`test/services/profit_history_test.dart`、`test/services/profit_migration_pending_test.dart` |
+| 同步状态与冲突处理 | 开关隐藏入口、手动时间持久化与本地化、成功/失败/下载中、恢复失败保留、成功移除、旧副本不复现、新并发再显示及历史归档 | `test/services/sync_request_history_test.dart`、`test/settings_sync_visibility_test.dart`、`test/sync_request_time_layout_test.dart`、`test/services/resolved_conflict_test.dart`、`test/sync_recovery_page_test.dart` |
 | Pro 与购买 | 免费额度、老用户、订阅/买断、取消/待批准、恢复、到期/退款、跨设备 | `test/services/pro_service_test.dart`、`test/services/pro_purchase_test.dart`、`test/pro_limits_widget_test.dart`、`ios/RunnerTests/`；另做 StoreKit/沙盒及生产凭据验证 |
 | 隐私与应用锁 | 隐藏金额、Face ID/Touch ID、后台预览、共享快照脱敏和恢复 | `test/privacy_widget_test.dart`、`test/widget_snapshot_service_test.dart`、`ios/RunnerTests/RunnerTests.swift`；另做真机验证 |
 | 桌面与锁屏组件 | 四种尺寸、语言、日期/金额、空数据、过期/不完整、隐藏金额、点击跳转 | `test/widget_snapshot_service_test.dart`、`scripts/test_native_l10n.py`；另做 WidgetKit 实测 |

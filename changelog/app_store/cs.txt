@@ -10,7 +10,7 @@ Hlavní funkce
 
 Soukromí a používání
 • Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím
-• Synchronizujte akcie, ručně zadaná aktiva a nastavení přes iCloud; přihlašovací údaje ke kryptoslužbám zůstávají jen v zařízení V Nastavení zkontrolujte stav synchronizace, opakujte pokus nebo obnovte zachovaná data.
+• Synchronizujte akcie (včetně vlastních obrázků), historii zisků a ztrát, ručně zadaná aktiva a nastavení přes iCloud. V Nastavení opakujte synchronizaci nebo vyřešte konflikty; přihlašovací údaje ke kryptoslužbám zůstávají jen v zařízení.
 • Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce
 • Používejte základní funkce zdarma nebo odemkněte Pro předplatným či jednorázovým nákupem na doživotí
 

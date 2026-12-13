@@ -10,7 +10,7 @@ Główne funkcje
 
 Prywatność i wygoda
 • Chroń aplikację za pomocą Face ID / Touch ID i ukrywaj kwoty jednym stuknięciem
-• Synchronizuj akcje, ręcznie dodane aktywa i ustawienia przez iCloud; dane uwierzytelniające do kryptowalut pozostają na urządzeniu Sprawdzaj stan synchronizacji, ponawiaj próbę lub przywracaj zachowane dane w ustawieniach.
+• Synchronizuj akcje (z własnymi obrazami), historię zysków i strat, ręcznie dodane aktywa i ustawienia przez iCloud. Ponów synchronizację lub rozwiąż konflikty w ustawieniach; dane uwierzytelniające do kryptowalut pozostają na urządzeniu.
 • Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady
 • Korzystaj z podstawowych funkcji za darmo lub odblokuj Pro subskrypcją albo jednorazowym zakupem na stałe
 

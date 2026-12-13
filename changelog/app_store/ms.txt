@@ -10,7 +10,7 @@ Ciri Utama
 
 Privasi dan Pengalaman
 • Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan amaun dengan satu ketikan
-• Segerakkan saham, aset yang dimasukkan secara manual dan tetapan melalui iCloud; bukti kelayakan kripto kekal pada peranti sahaja Semak status penyegerakan, cuba semula atau pulihkan data yang disimpan melalui Tetapan.
+• Segerakkan saham (termasuk imej tersuai), sejarah untung/rugi, aset manual dan tetapan melalui iCloud. Cuba penyegerakan semula atau selesaikan konflik dalam Tetapan; bukti kelayakan kripto kekal pada peranti sahaja.
 • Semak gambaran keseluruhan aset dengan widget Skrin Utama dan Skrin Kunci
 • Gunakan ciri asas secara percuma atau buka Pro melalui langganan atau pembelian sekali seumur hidup
 

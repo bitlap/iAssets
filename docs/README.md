@@ -14,7 +14,7 @@
 | [数字币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
 | [资产分类](asset-categories.md) | 分类、模板、估值方式、排序与迁移。 |
 | [记录菜单](implementation-checks/record-choice-menu.md) | 操作与派息独立底部列表、移除 Tab、共用「操作」选项样式。 |
-| [同步、保存与恢复](sync-storage.md) | 原子保存、记录合并、删除传播、冲突选择与旧版边界。 |
+| [同步、保存与恢复](sync-storage.md) | 原子保存、盈亏与自定义图片、同步时间、冲突处理、备份兼容与真机验证边界。 |
 | [统一操作结果提示](implementation-checks/2026-12-13-operation-feedback.md) | 底部 2 秒提示、主题与失败原因、入口覆盖及同步边界。 |
 | [表单保存与记录权限](form-save-and-record-permissions.md) | 未修改时禁用保存、校正与交易记录只读、派息可编辑删除。 |
 | [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围。 |
@@ -33,7 +33,7 @@
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-仓库只保留六个展示场景的简体、英文、繁体手机和 iPad 白色主题展示图（真实界面配价值标题），根目录 README.md（默认简体中文）和 README.en.md（英文）各展示六张对应语言的手机图，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
+仓库只保留六个展示场景的简体、英文、繁体手机和 iPad 白色主题展示图（真实界面配价值标题），根目录 README.md（默认简体中文）和 README.en.md（英文）各展示六张对应语言的手机图，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。图片清单的顶层校验值对应当前交付 WebP，`originalCapture` 是采集时的历史元数据，不表示仓库另存了一份原始图片。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
 
 
 历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[首页汇总布局](implementation-checks/portfolio-summary-compact.md)。

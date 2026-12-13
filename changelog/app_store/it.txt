@@ -10,7 +10,7 @@ Funzioni principali
 
 Privacy ed esperienza
 • Proteggi l’app con Face ID / Touch ID e nascondi gli importi con un tocco
-• Sincronizza azioni, beni inseriti manualmente e impostazioni tramite iCloud; le credenziali crypto rimangono sul dispositivo Controlla lo stato di sincronizzazione, riprova o ripristina i dati conservati nelle impostazioni.
+• Sincronizza azioni (incluse le immagini personalizzate), storico profitti/perdite, beni manuali e impostazioni tramite iCloud. Riprova la sincronizzazione o risolvi i conflitti nelle impostazioni; le credenziali crypto rimangono sul dispositivo.
 • Consulta il patrimonio con i widget della schermata Home e della schermata di blocco
 • Usa gratis le funzioni di base o sblocca Pro con un abbonamento o un acquisto a vita
 

@@ -10,7 +10,7 @@ Fitur Utama
 
 Privasi dan Pengalaman
 • Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan
-• Sinkronkan saham, aset yang dimasukkan manual, dan pengaturan melalui iCloud; kredensial kripto hanya tersimpan di perangkat Periksa status sinkronisasi, coba lagi, atau pulihkan data yang disimpan melalui Pengaturan.
+• Sinkronkan saham (termasuk gambar kustom), riwayat laba/rugi, aset manual, dan pengaturan melalui iCloud. Coba sinkronisasi lagi atau selesaikan konflik di Pengaturan; kredensial kripto hanya tersimpan di perangkat.
 • Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci
 • Gunakan fitur dasar secara gratis atau buka Pro dengan langganan atau pembelian seumur hidup
 
