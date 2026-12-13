@@ -51,9 +51,9 @@ CI 的原生测试及 TestFlight 归档使用 `xcode-27` GitHub 托管镜像，�
 
 工程 `SDKROOT=iphoneos` 自动使用所选 Xcode 的 SDK，无需写死SDK版本；主 App 和 Widget 最低支持仍为 iOS 16。SDK 升级不等于提高最低系统版本。
 
-本机当前 macOS 26.5.2、Xcode 26.6 / iOS 26.5 SDK。Xcode 27.2 要求 macOS 26.6及以上，本机需先完成系统更新再安装新版 Xcode，并重新运行原生测试和构建；本次未更新操作系统，未把旧 SDK 构建当作新 SDK 验证。CI 新 SDK 的真实构建与归档尚待执行，配置变更本身不代表已通过兼容性验证。
+2026-12-13 本机已更新至 macOS 26.7.3，CPU 为 Intel Core i7-9750H；当前可用工具链仍为 Xcode 26.6 / iOS 26.5 SDK。Xcode 27 除要求 macOS 26.6及以上，还仅支持 Apple silicon；系统更新不能解除 Intel 硬件限制。此前仅说明系统版本限制不完整，现予纠正。此机保留旧工具链；27.2 的原生测试和构建需在 Apple silicon Mac 或上述 ARM CI 镜像执行。CI 新 SDK 的真实构建与归档尚待执行，配置变更及旧 SDK 构建均不代表新 SDK 兼容性验证通过。
 
-依据：[Apple Xcode版本和SDK要求](https://developer.apple.com/xcode/system-requirements/)、[GitHub Xcode 27镜像公告](https://github.com/actions/runner-images/issues/15397)、[镜像预装版本](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)。使用稳定27.2，不采用27.3 RC/beta。
+依据：[Apple Xcode 27硬件要求](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes)、[Apple Xcode版本和SDK要求](https://developer.apple.com/xcode/system-requirements/)、[GitHub Xcode 27镜像公告](https://github.com/actions/runner-images/issues/15397)、[镜像预装版本](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)。使用稳定27.2，不采用27.3 RC/beta。
 
 ## TestFlight 构建上传 CI
 
