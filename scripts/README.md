@@ -45,6 +45,38 @@ CI 保留 `master`／`develop` 推送及 PR 检查。Ubuntu 先执行发布文�
 包含桌面和锁屏组件的版本需要主 App 与 Widget 扩展分别使用含 App Groups 权限的 App Store 描述文件。在 `release_ios.env` 中配置 `IOS_APP_PROFILE_NAME` 和 `IOS_WIDGET_PROFILE_NAME` 两个名称；脚本在导出和上传时会显式选用它们。
 TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但沙盒中的 App 首次获取日期不能证明旧版付费下载，旧用户永久 Pro 必须在正式版通过生产环境 AppTransaction 验证。
 
+## TestFlight 构建上传 CI
+
+`.github/workflows/ios-testflight.yml` 参考 Motion 的 iOS 分发流程，复用本仓库的 `release_ios.sh`：
+
+- 推送 `v<pubspec.yaml 版本>` tag 时运行，例如 `v3.0.1`；tag 与源码版本不符立即失败。tag 上传为普通 App Store Connect 构建，可后续用于外测或正式版，但不自动提交审核或上架。
+- Actions → **iOS TestFlight** → **Run workflow** 可选择分支/tag 手动执行。`internal_only` 默认开启，生成内部测试专用构建；明确需要后续外测或正式送审时才关闭。首次手动运行前工作流需已进入默认分支。
+- 先在 Ubuntu 完成源码、版本、发布文案和 Flutter 检查，再在 macOS 创建临时钥匙串、安装双描述文件、归档、导出、核验并上传。同一 App 的上传串行执行，不取消进行中的任务；现有 tag 原生测试仍异步运行。
+- 使用 `1000.x.y` 起始的独立构建号，把 `github.run_number` 编码到三段数字；App 与 Widget 使用相同值，禁止 Xcode 自动改号。同一次任务重跑保持原号，Apple 已接受上传后重跑可能因重复构建被拒绝；需要新构建时重新手动启动任务，不改营销版本或移动 tag。今后本地上传须选用高于后台最新构建的号码，不能继续沿用 `55`。
+- Pro 老用户分界固定为 `2026-11-09T16:00:00Z`，CI 不开放测试分界输入。
+
+在仓库的 `ios-release` Environment 配置以下 Secrets（仓库级同名 Secrets 也可使用）：
+
+| Secret | 内容 |
+| --- | --- |
+| `IOS_DISTRIBUTION_CERTIFICATE_BASE64` | 含私钥的 Apple Distribution `.p12` 的 Base64 |
+| `IOS_CERTIFICATE_PASSWORD` | 该 `.p12` 的导出密码 |
+| `IOS_APP_PROFILE_BASE64` | `org.bitlap.assets` 的 App Store 描述文件 Base64 |
+| `IOS_WIDGET_PROFILE_BASE64` | `org.bitlap.assets.AssetsWidget` 的 App Store 描述文件 Base64 |
+| `ASC_KEY_ID` / `ASC_ISSUER_ID` | 有上传权限的团队 API Key 标识与 Issuer UUID |
+| `ASC_PRIVATE_KEY` | `.p8` 原始 PEM 正文，保留换行 |
+
+两份描述文件必须同团队、未过期、允许同一分发证书且包含 `group.org.bitlap.assets`。主 App 还需生产 iCloud / CloudDocuments / CloudKit、推送和键值存储权限。脚本校验分发类型与证书匹配，拒绝开发、Ad Hoc、企业或通配描述文件。临时凭据放在 runner 临时目录，结束时恢复钥匙串列表并清理；不读取开发者机器的发布密钥，也不把密钥写入产物。
+
+归档、IPA、dSYM、阶段日志、`evidence.json`（完整 SHA、实际版本/构建、上传状态）与 `SHA256SUMS` 打包为 Actions artifact，保留 7 天；正式留档须及时下载并保存到发布证据目录。上传命令成功仅表示传输被接受，**不代表 TestFlight 已可用**：Apple 处理、合规、测试组、各语言 What to Test 仍按 [发布清单](../RELEASE_CHECKLIST.md#4-testflight) 回读并记录。此流程不自动改商店描述、创建 GitHub Release 或推送 tag。
+
+相关依据：[GitHub Environment 与 Secrets](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)、[Apple 构建号格式](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleversion)。本地无凭据检查：
+
+```bash
+python3 scripts/test_ios_testflight_ci.py
+bash -n scripts/release_ios.sh
+```
+
 ## GitHub Release 草稿
 
 `master` 更新后，Release Drafter 工作流按 `pubspec.yaml` 的版本创建或更新草稿，再用 `scripts/github_release_notes.py` 从 `changelog/<版本>.md` 提取简体中文、繁体中文和英文作为正文，包含直接提交的改动。版本 changelog 仅保留简体中文、繁体中文和英文；App Store 产品描述继续覆盖全部项目语言。运行 `python3 scripts/check_release_notes.py` 核对语言、条目数量及产品描述文件；缺少任一三语日志、产品描述语言或草稿版本不匹配时工作流失败，不将空说明视为成功。语言与平台文案映射见 [多语言维护说明](../docs/localization.md)。

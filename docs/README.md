@@ -28,6 +28,7 @@
 | [数字币与资产逐行复查](implementation-checks/crypto-asset-row-spacing.md) | 信息行行高、操作记录筛选和卡片间距。 |
 | [首页留白复查](implementation-checks/portfolio-spacing-audit.md) | 首页汇总、列表与底部避让检查；后续间距规则见仓库审查。 |
 | [更新日志](../changelog/README.md) | 当前及历史版本说明，产品描述源文件。 |
+| [TestFlight CI 检查](implementation-checks/2026-12-13-testflight-ci.md) | 工作流入口、签名校验与未验证范围 |
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 

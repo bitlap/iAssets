@@ -1,0 +1,134 @@
+name: iOS TestFlight
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      internal_only:
+        description: 内部测试专用（不能转外测或正式上架）
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# 同一 App 的上传串行执行，不取消正在上传的任务。
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate release source
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.4'
+          channel: stable
+          cache: true
+      - name: Verify version, release scripts and documentation
+        run: |
+          python3 scripts/ios_testflight_ci.py metadata
+          python3 scripts/test_ios_testflight_ci.py
+          python3 scripts/check_release_notes.py
+          python3 scripts/test_release_notes.py
+          python3 scripts/test_native_l10n.py
+          bash -n scripts/release_ios.sh
+          git diff --check
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub
+
+  upload:
+    name: Archive and upload TestFlight
+    needs: validate
+    runs-on: macos-latest
+    timeout-minutes: 60
+    environment: ios-release
+    env:
+      RELEASE_OUTPUT_DIR: ${{ github.workspace }}/output/testflight
+      INTERNAL_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.internal_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.4'
+          channel: stable
+          cache: true
+      - name: Record toolchain and release identity
+        run: |
+          python3 scripts/ios_testflight_ci.py metadata
+          flutter --version
+          xcodebuild -version
+          git rev-parse HEAD
+      - name: Configure temporary distribution signing and API key
+        env:
+          IOS_DISTRIBUTION_CERTIFICATE_BASE64: ${{ secrets.IOS_DISTRIBUTION_CERTIFICATE_BASE64 }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_APP_PROFILE_BASE64: ${{ secrets.IOS_APP_PROFILE_BASE64 }}
+          IOS_WIDGET_PROFILE_BASE64: ${{ secrets.IOS_WIDGET_PROFILE_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: python3 scripts/ios_testflight_ci.py setup
+      - name: Build, verify and upload
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$INTERNAL_ONLY" == true ]]; then args+=(--internal-testflight); fi
+          ./scripts/release_ios.sh "${args[@]}"
+          python3 - <<'PY'
+          import json, os, pathlib
+          path = pathlib.Path(os.environ['RELEASE_OUTPUT_DIR']) / 'evidence.json'
+          evidence = json.loads(path.read_text())
+          evidence['upload_status'] = 'accepted_by_upload_command'
+          evidence['internal_only'] = os.environ['INTERNAL_ONLY'] == 'true'
+          path.write_text(json.dumps(evidence, indent=2) + '\n')
+          PY
+      - name: Preserve archive, IPA, symbols and logs
+        if: always()
+        shell: bash
+        run: |
+          if [[ -d "$RELEASE_OUTPUT_DIR" ]]; then
+            # 归档含 dSYM；签名私钥/临时钥匙串均不在此目录。
+            tar -czf "$RUNNER_TEMP/iassets-testflight-evidence.tar.gz" -C "$RELEASE_OUTPUT_DIR" .
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-testflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/iassets-testflight-evidence.tar.gz
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Clean temporary credentials and profiles
+        if: always()
+        run: python3 scripts/ios_testflight_ci.py cleanup
+      - name: Summarize actual upload status
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          path = pathlib.Path(os.environ['RELEASE_OUTPUT_DIR']) / 'evidence.json'
+          data = json.loads(path.read_text()) if path.exists() else {}
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as report:
+              report.write(f"## TestFlight 上传\n\n- 源码：`{os.environ['GITHUB_SHA']}`\n")
+              report.write(f"- 版本 / 构建：{data.get('version', '未验证')} / {data.get('build', '未验证')}\n")
+              report.write(f"- 上传命令：{data.get('upload_status', '未完成')}\n")
+              report.write(f"- 作业状态：{os.environ['JOB_STATUS']}\n")
+              report.write('- Apple 处理、合规、测试组可用性和 What to Test：未验证，须按发布清单回读。\n')
+              report.write('- 未自动提交 Beta 审核、App Store 审核或正式发布。\n')
+          PY
