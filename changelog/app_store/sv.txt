@@ -12,7 +12,7 @@ Integritet och användning
 • Lås appen med Face ID / Touch ID och dölj belopp med ett tryck
 • Synkronisera aktier (inklusive egna bilder), vinst-/förlusthistorik, manuella tillgångar och inställningar med iCloud. Försök synkronisera igen eller lös konflikter i Inställningar; kryptouppgifter för åtkomst stannar på enheten.
 • Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen
-• Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst
+• Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst Guiden innehåller en demoportfölj som du kan lämna när som helst; övningar ändrar inte dina riktiga tillgångar.
 
 Användarvillkor (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Integritetspolicy: https://bitlap.org/iAssets-privacy/

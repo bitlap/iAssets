@@ -12,7 +12,7 @@ Pagkapribado at Karanasan
 • I-lock ang app gamit ang Face ID / Touch ID at itago ang mga halaga sa isang tap
 • I-sync ang mga stock (kasama ang sariling larawan), kasaysayan ng kita/lugi, manu-manong asset at setting sa iCloud. Subukang muli ang pag-sync o lutasin ang mga salungatan sa Mga Setting; sa device lamang nakaimbak ang mga kredensyal ng crypto.
 • Tingnan agad ang buod ng mga asset gamit ang mga widget sa Home Screen at Lock Screen
-• Gamitin nang libre ang mga pangunahing tampok o i-unlock ang Pro sa subscription o minsanang pagbili para sa panghabambuhay na paggamit
+• Gamitin nang libre ang mga pangunahing tampok o i-unlock ang Pro sa subscription o minsanang pagbili para sa panghabambuhay na paggamit May demo portfolio ang gabay na maaaring isara anumang oras; hindi binabago ng pagsasanay ang tunay mong mga asset.
 
 Mga Tuntunin ng Paggamit (Apple Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Patakaran sa Pagkapribado: https://bitlap.org/iAssets-privacy/

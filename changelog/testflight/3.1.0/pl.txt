@@ -1,5 +1,5 @@
-• Zamknij pozycję, dodaj spóźnioną dywidendę i kup ponownie. Filtruj według rynku i stanu pozycji. Sprawdź, czy roczna suma nie zawiera duplikatów.
-• Przesuwaj zdarzenia korporacyjne i dywidendy. Sprawdź liczbę akcji i łączny koszt po podziale lub scaleniu. Utwórz kopię przed testem przywracania formatu 3 i synchronizacji.
+• Otwórz przewodnik przy pierwszej instalacji lub w ustawieniach. Przećwicz operacje na akcjach, dywidendach i aktywach, potem wyjdź i wyczyść demo. Sprawdź, czy prawdziwe zapisy pozostały bez zmian.
+• Filtry pozostają dostępne w pustych listach zamkniętych pozycji i działań. Zmień filtry, dodaj spóźnione dywidendy i sprawdź istniejące zapisy oraz kwoty.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

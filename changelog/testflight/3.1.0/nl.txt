@@ -1,5 +1,5 @@
-• Sluit een positie, boek een laat dividend en koop opnieuw. Filter op markt en positiestatus en controleer het jaartotaal op dubbeltellingen.
-• Veeg door bedrijfsacties en dividenden. Controleer aantal en totale kosten na aandelensplitsingen en samenvoegingen. Maak een back-up voordat je herstel van formaat 3 en synchronisatie test.
+• Open de handleiding bij de eerste installatie of via Instellingen. Oefen met aandelen, dividenden en bezittingen, sluit en wis daarna de demo. Controleer dat uw echte gegevens ongewijzigd zijn.
+• Filters blijven beschikbaar bij lege lijsten met gesloten posities en activiteiten. Wijzig filters, voeg laat ontvangen dividenden toe en controleer bestaande gegevens en bedragen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

@@ -1,5 +1,5 @@
-• Position schließen, Dividende nachtragen und erneut kaufen. Nach Markt und Positionsstatus filtern und die Jahressumme auf doppelte Einträge prüfen.
-• Durch Kapitalmaßnahmen und Dividenden wischen. Stückzahl und Gesamtkosten nach Splits und Zusammenlegungen prüfen. Vor Tests der Wiederherstellung von Format 3 und der Synchronisierung eine Sicherung erstellen.
+• Öffnen Sie die Anleitung bei der ersten Installation oder in den Einstellungen. Üben Sie Aktien-, Dividenden- und Vermögensaktionen, beenden und löschen Sie dann die Demo. Prüfen Sie, dass echte Einträge unverändert bleiben.
+• Filter bleiben auch bei leeren geschlossenen Positionen und Aktivitätslisten sichtbar. Wechseln Sie Filter, ergänzen Sie verspätete Dividenden und prüfen Sie vorhandene Einträge und Beträge.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

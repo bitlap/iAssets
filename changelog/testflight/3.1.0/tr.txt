@@ -1,5 +1,5 @@
-• Pozisyonu kapatın, geç gelen temettüyü ekleyip yeniden alın. Piyasa ve pozisyon durumuna göre filtreleyip yıllık toplamda tekrar olmadığını kontrol edin.
-• Kurumsal işlemleri ve temettüleri kaydırın. Bölünme ve ters bölünme sonrası hisse adedini ve toplam maliyeti kontrol edin. Yedek aldıktan sonra biçim 3 geri yüklemesini ve eşzamanlamayı deneyin.
+• İlk kurulumda veya Ayarlar üzerinden kullanım kılavuzunu açın. Hisse, temettü ve varlık işlemlerini deneyin, ardından demodan çıkıp temizleyin. Gerçek kayıtların değişmediğini kontrol edin.
+• Kapanan pozisyonlar ve işlem geçmişi boşken filtreler görünür kalır. Filtreleri değiştirin, geç gelen temettüleri ekleyin ve mevcut kayıtlarla tutarları kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

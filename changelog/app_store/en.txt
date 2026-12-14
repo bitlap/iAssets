@@ -12,7 +12,7 @@ Privacy and Experience
 • Protect the app with Face ID / Touch ID and hide amounts with one tap
 • Sync stocks (including custom images), P&L history, manual assets and settings with iCloud. Retry sync or resolve conflicts in Settings; crypto credentials stay on your device.
 • Check your asset overview with Home Screen and Lock Screen widgets
-• Use core features for free, or unlock Pro with a subscription or lifetime purchase
+• Use core features for free, or unlock Pro with a subscription or lifetime purchase The usage guide includes a demo portfolio you can leave at any time; practice does not change your real assets.
 
 Terms of Use (Apple Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://bitlap.org/iAssets-privacy/

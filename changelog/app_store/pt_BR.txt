@@ -12,7 +12,7 @@ Privacidade e experiência
 • Proteja o app com Face ID / Touch ID e oculte os valores com um toque
 • Sincronize ações (incluindo imagens personalizadas), histórico de lucros/perdas, ativos manuais e ajustes pelo iCloud. Tente sincronizar novamente ou resolva conflitos nos Ajustes; as credenciais de cripto ficam apenas no dispositivo.
 • Confira seus ativos com widgets na Tela de Início e na Tela Bloqueada
-• Use os recursos básicos de graça ou desbloqueie o Pro com uma assinatura ou compra vitalícia
+• Use os recursos básicos de graça ou desbloqueie o Pro com uma assinatura ou compra vitalícia O guia inclui uma carteira de demonstração que pode ser encerrada a qualquer momento, sem alterar seus ativos reais.
 
 Termos de Uso (EULA padrão da Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Política de Privacidade: https://bitlap.org/iAssets-privacy/

@@ -1,5 +1,5 @@
-• Sulje positio, lisää myöhässä tullut osinko ja osta uudelleen. Suodata markkinan ja position tilan mukaan ja tarkista vuosisumma kaksoiskirjauksien varalta.
-• Selaa yhtiötapahtumia ja osinkoja pyyhkäisemällä. Tarkista osakemäärä ja kokonaiskulut jakamisen ja yhdistämisen jälkeen. Varmuuskopioi ennen muodon 3 palautuksen ja synkronoinnin testausta.
+• Avaa opas ensimmäisellä asennuksella tai asetuksista. Harjoittele osake-, osinko- ja varatoimintoja, poistu sitten demosta ja tyhjennä se. Tarkista, etteivät oikeat tietosi muuttuneet.
+• Suodattimet ovat käytettävissä myös tyhjissä suljettujen positioiden ja toimintojen luetteloissa. Vaihda suodattimia, lisää myöhään saadut osingot ja tarkista nykyiset tiedot ja summat.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

@@ -16,6 +16,7 @@
 
 | 功能 | 检查场景 | 测试入口示例 |
 | --- | --- | --- |
+| 首次使用与演示组合 | 新安装与升级区分、设置入口、跳过与关闭、股票/派息/资产练习、退出清除、真实记录与 Pro 权益隔离；深浅主题、33 语言窄屏及平板大字体 | `test/first_use_demo_test.dart`、`integration_test/guide_capture_test.dart`；另做 TestFlight 首装/升级与实际设备验证 |
 | 平仓记录与股息筛选 | 全部卖出、同一证券重新开仓、补记股息、并发归档、删除与旧数据保护、格式 3 往返及损坏备份保护。核对年度统计与股息记录的状态范围、市场筛选、窄屏和大字体 | `test/closed_position_test.dart`、`test/closed_position_page_test.dart`、`test/stock_close_widget_test.dart`、`test/global_stock_widgets_test.dart`、`test/ui_consistency_test.dart` |
 | 公司行动与派息入口 | 公司行动来源冲突、市场身份、生效日与同日股息、稳定 ID 去重、完整备份导入、后台收益保护、弹窗打开后历史变化、横滑页保持/移除、派息过滤、共用详情及33语言黑白主题 | `test/corporate_action_test.dart`、`test/corporate_action_backup_test.dart`、`test/corporate_action_flow_test.dart`、`test/corporate_action_ui_test.dart`、`integration_test/corporate_action_capture_test.dart`、`test/company_action_carousel_test.dart`、`integration_test/company_action_carousel_capture_test.dart` |
 | 自定义股票图片 | 文件入口与相册分离、加载中禁用保存、草稿保留、图片尺寸与坏字段、旧缓存迁移、明确无图片、无缓存设备读取、备份往返、各版本预览及主题/大字 | `test/custom_stock_file_picker_test.dart`、`test/services/custom_stock_image_test.dart`、`test/custom_stock_image_widget_test.dart`、`test/sync_image_conflict_preview_test.dart`、`test/services/backup_service_test.dart`；另做系统权限、HEIC 来源与真实 iCloud 传输验收 |

@@ -1,5 +1,5 @@
-• Lukk en posisjon, legg til forsinket utbytte og kjøp igjen. Filtrer etter marked og posisjonsstatus og kontroller årssummen for dobbeltføring.
-• Sveip mellom selskapshendelser og utbytte. Kontroller antall aksjer og totalkostnad etter splitt og spleis. Ta sikkerhetskopi før du tester gjenoppretting av format 3 og synkronisering.
+• Åpne veiledningen ved første installasjon eller fra Innstillinger. Øv på handlinger med aksjer, utbytte og eiendeler, og avslutt og tøm deretter demoen. Kontroller at de virkelige postene er uendret.
+• Filtre er fortsatt tilgjengelige i tomme lister over lukkede posisjoner og aktiviteter. Bytt filtre, legg til forsinket utbytte, og kontroller eksisterende poster og beløp.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

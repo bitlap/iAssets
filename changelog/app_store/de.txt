@@ -12,7 +12,7 @@ Datenschutz und Bedienung
 • Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus
 • Synchronisieren Sie Aktien (einschließlich eigener Bilder), den Gewinn-/Verlustverlauf, manuell erfasste Werte und Einstellungen über iCloud. Wiederholen Sie die Synchronisierung oder lösen Sie Konflikte in den Einstellungen; Krypto-Zugangsdaten bleiben auf Ihrem Gerät.
 • Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm
-• Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei
+• Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei Die Anleitung bietet ein jederzeit beendbares Demoportfolio; Übungen verändern Ihre echten Vermögenswerte nicht.
 
 Nutzungsbedingungen (Apple-Standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Datenschutzerklärung: https://bitlap.org/iAssets-privacy/

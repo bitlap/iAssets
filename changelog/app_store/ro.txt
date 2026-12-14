@@ -12,7 +12,7 @@ Confidențialitate și utilizare
 • Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere
 • Sincronizează acțiunile (inclusiv imaginile personalizate), istoricul profitului/pierderii, activele manuale și configurările prin iCloud. Reîncearcă sincronizarea sau rezolvă conflictele din Setări; datele de autentificare cripto rămân doar pe dispozitiv.
 • Consultă rapid activele cu widgeturi pe ecranul principal și pe ecranul blocat
-• Folosește gratuit funcțiile de bază sau deblochează Pro prin abonament ori achiziție unică pe viață
+• Folosește gratuit funcțiile de bază sau deblochează Pro prin abonament ori achiziție unică pe viață Ghidul include un portofoliu demonstrativ pe care îl poți închide oricând; exercițiile nu modifică activele reale.
 
 Condiții de utilizare (EULA standard Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Politica de confidențialitate: https://bitlap.org/iAssets-privacy/

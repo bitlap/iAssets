@@ -12,7 +12,7 @@ Privasi dan Pengalaman
 • Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan
 • Sinkronkan saham (termasuk gambar kustom), riwayat laba/rugi, aset manual, dan pengaturan melalui iCloud. Coba sinkronisasi lagi atau selesaikan konflik di Pengaturan; kredensial kripto hanya tersimpan di perangkat.
 • Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci
-• Gunakan fitur dasar secara gratis atau buka Pro dengan langganan atau pembelian seumur hidup
+• Gunakan fitur dasar secara gratis atau buka Pro dengan langganan atau pembelian seumur hidup Panduan menyediakan portofolio demo yang dapat ditutup kapan saja; latihan tidak mengubah aset asli Anda.
 
 Ketentuan Penggunaan (EULA Standar Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Kebijakan Privasi: https://bitlap.org/iAssets-privacy/

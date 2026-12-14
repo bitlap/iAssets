@@ -1,5 +1,5 @@
-• Uzavřete pozici, doplňte opožděnou dividendu a nakupte znovu. Filtrujte podle trhu a stavu pozice a ověřte, že se roční částky nesčítají dvakrát.
-• Přejetím zobrazte korporátní události a dividendy. Po rozdělení či sloučení zkontrolujte počet akcií a celkovou cenu. Před testem obnovy formátu 3 a synchronizace vytvořte zálohu.
+• Otevřete průvodce při první instalaci nebo v nastavení. Vyzkoušejte akcie, dividendy a práci s aktivy, poté demo opusťte a vymažte. Ověřte, že skutečné záznamy zůstaly beze změny.
+• Filtry zůstávají dostupné i v prázdných seznamech uzavřených pozic a aktivit. Změňte filtry, doplňte opožděné dividendy a zkontrolujte stávající záznamy a částky.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

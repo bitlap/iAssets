@@ -12,7 +12,7 @@ Tietosuoja ja käyttö
 • Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella
 • Synkronoi osakkeet (myös omat kuvat), voitto-/tappiohistoria, käsin syötetyt varat ja asetukset iCloudissa. Yritä synkronointia uudelleen tai ratkaise ristiriidat Asetuksissa; kryptopalvelujen tunnistetiedot säilyvät vain laitteessa.
 • Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä
-• Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön
+• Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön Oppaassa on demosalkku, josta voit poistua milloin tahansa; harjoittelu ei muuta oikeita varojasi.
 
 Käyttöehdot (Applen vakio-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Tietosuojakäytäntö: https://bitlap.org/iAssets-privacy/
