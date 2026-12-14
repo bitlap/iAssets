@@ -8,6 +8,7 @@ import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/crypto/crypto_models.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/serde/closed_position.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
@@ -138,7 +139,7 @@ void main() {
           for (final s in stocks)
             s.symbol: [
               OperationRecord(
-                date: DateTime(2026, 8, 10),
+                date: DateTime(now.year - 1, 12, 10),
                 type: StockConfig.opBuyType,
                 description: '',
                 action: TradeAction.open,
@@ -147,19 +148,55 @@ void main() {
               ),
             ],
         };
+        // 持仓与已平仓示例分开，年度统计展示实际到账筛选及逐月分布。
         final dividends = {
-          for (final s in stocks)
-            s.symbol: [
-              DividendRecord(
-                date: DateTime(now.year, now.month - 1, 15),
-                amount: s.symbol == 'MSFT' ? .83 : .25,
-                shares: 20,
-                taxRate: .1,
-                currency: 'USD',
-              ),
+          for (final (index, stock) in stocks.indexed)
+            stock.symbol: [
+              for (var month = index + 1; month <= now.month; month += 3)
+                if (DateTime(now.year, month, 5).isBefore(now))
+                  DividendRecord(
+                    date: DateTime(now.year, month, 5),
+                    amount: [.25, .83, .12][index],
+                    shares: stock.shares,
+                    taxRate: .1,
+                    currency: stock.currency,
+                  ),
             ],
         };
-        await IcloudStorage.saveStocks(stocks, operations, dividends);
+        final apple = stocks.first;
+        final previous = ClosedPosition(
+          stock: apple.copyWith(
+            shares: 0,
+            totalValue: 0,
+            profitLossAmount: 0,
+            profitLossPercent: 0,
+          ),
+          operations: [
+            for (final sell in [true, false])
+              OperationRecord(
+                date: DateTime(now.year - 1, sell ? 11 : 2, 12),
+                type: sell ? StockConfig.opSellType : StockConfig.opBuyType,
+                description: '',
+                action: sell ? TradeAction.close : TradeAction.open,
+                amount: sell ? 200 : 185,
+                shares: 10,
+              ),
+          ],
+          dividends: [
+            DividendRecord(
+              date: DateTime(now.year - 1, 11, 20),
+              amount: .25,
+              shares: 10,
+              currency: apple.currency,
+            ),
+          ],
+        );
+        await IcloudStorage.commitStocks(
+          stocks,
+          operations,
+          dividends,
+          closed: [previous],
+        );
         await IcloudStorage.saveAssets([
           CashAccount(
             id: 'readme-cash',
@@ -267,6 +304,7 @@ void main() {
           await tester.pump();
         }
         expect(stockState.stocks, hasLength(stocks.length));
+        expect(stockState.closedPositions.single.id, previous.id);
         await stockState.refreshData();
         await tester.pumpAndSettle();
         expect(stockState.lastRefreshedAt, isNotNull);
