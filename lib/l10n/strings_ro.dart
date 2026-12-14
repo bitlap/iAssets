@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "closedPositions": "Poziții închise",
+  "closedDetails": "Detalii închidere",
+  "closedNet": "Încasări nete",
+  "cycleProfit": "Profit sau pierdere",
+  "openedDate": "Deschidere",
+  "closedDate": "Închidere",
+  "closedShares": "Acțiuni vândute la închidere",
+  "reopenPosition": "Redeschide poziția",
+  "heldScope": "Deschise",
+  "closedScope": "Închise",
+  "closedEmpty": "Nicio poziție închisă",
+  "closedLegacy":
+      "Înregistrările șterse în versiunile vechi nu pot fi recuperate automat.",
+  "confirmClose": "Închizi poziția?",
+  "closeArchiveHint":
+      "Poziția va fi scoasă din portofoliu. Tranzacțiile și dividendele rămân în Poziții închise.",
+  "resultCloseSuccess": "Poziție închisă și arhivată",
+  "closedDelete":
+      "Ștergi definitiv tranzacțiile și dividendele acestei poziții? Acțiunea este ireversibilă. Alte poziții și copii de siguranță nu sunt afectate.",
   "corporateSourceConflict":
       "Sursele acțiunii corporative nu coincid. Verifică-le înainte de aplicarea raportului.",
   "corporateLater": "Mai târziu",
@@ -289,8 +308,6 @@ const Map<String, String> stringsRo = {
   "opSell": "Vinde actiuni",
   "opAddPosition": "Mărește poziția",
   "opReducePosition": "Redu poziția",
-  "closeRemovesData":
-      "Închiderea va șterge acest stoc și înregistrările sale de tranzacționare și dividende. Acest lucru nu poate fi anulat. Alte poziții închise salvate anterior nu sunt afectate.",
   "opClosePosition": "Închide poziția",
   "opOpenPosition": "Deschide poziția",
   "opDeleteStock": "Șterge acțiunea",
@@ -372,7 +389,6 @@ const Map<String, String> stringsRo = {
   "recordsEditTitle": "Editați {desc}",
   "recordsEditPrice": "Preț",
   "recordsEditShares": "Numărul de acțiuni",
-  "resultCloseSuccess": "Poziție închisă",
   "resultOpenSuccess": "Poziția deschisă",
   "resultAddSuccess": "Poziție adăugată",
   "resultReduceSuccess": "Poziția redusă",

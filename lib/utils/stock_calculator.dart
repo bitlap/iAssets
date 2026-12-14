@@ -382,8 +382,9 @@ class StockCalculator {
     List<StockModel> stocks,
     Map<String, List<OperationRecord>> operationRecords,
     Map<String, List<DividendRecord>> dividendRecords,
-    String targetCurrency,
-  ) {
+    String targetCurrency, {
+    Iterable<(StockModel, List<DividendRecord>)> archived = const [],
+  }) {
     final items = <GlobalDividendStockItem>[];
     double totalAfterTax = 0;
     double trailingAfterTax = 0;
@@ -419,15 +420,31 @@ class StockCalculator {
         targetCurrency,
       );
     }
+    // 历史到账计入总额与近十二个月，不能用新持仓的成本作历史股息率分母。
+    final holdingTrailing = trailingAfterTax;
+    for (final (stock, rows) in archived) {
+      final item = calculateDividendItem(stock, const [], rows);
+      items.add(item);
+      totalAfterTax += CurrencyUtil.convertCurrency(
+        item.totalAfterTaxDividends,
+        item.currency,
+        targetCurrency,
+      );
+      trailingAfterTax += CurrencyUtil.convertCurrency(
+        item.trailingAfterTaxDividends,
+        item.currency,
+        targetCurrency,
+      );
+    }
     return GlobalDividendOverview(
       items: items,
       totalAfterTaxDividends: totalAfterTax,
       trailingAfterTaxDividends: trailingAfterTax,
       totalCurrentCost: totalCost,
       totalCurrentMarketValue: totalMarketValue,
-      costDividendYield: totalCost > 0 ? trailingAfterTax / totalCost * 100 : 0,
+      costDividendYield: totalCost > 0 ? holdingTrailing / totalCost * 100 : 0,
       marketDividendYield: totalMarketValue > 0
-          ? trailingAfterTax / totalMarketValue * 100
+          ? holdingTrailing / totalMarketValue * 100
           : 0,
     );
   }

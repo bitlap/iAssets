@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFr = {
+  "closedPositions": "Positions clôturées",
+  "closedDetails": "Détail de la clôture",
+  "closedNet": "Produit net",
+  "cycleProfit": "Gain ou perte",
+  "openedDate": "Ouverture",
+  "closedDate": "Clôture",
+  "closedShares": "Actions vendues à la clôture",
+  "reopenPosition": "Rouvrir la position",
+  "heldScope": "Ouvertes",
+  "closedScope": "Clôturées",
+  "closedEmpty": "Aucune position clôturée",
+  "closedLegacy":
+      "Les données supprimées par les anciennes versions ne peuvent pas être restaurées automatiquement.",
+  "confirmClose": "Clôturer la position ?",
+  "closeArchiveHint":
+      "La position quittera le portefeuille. Les transactions et dividendes resteront dans les positions clôturées.",
+  "resultCloseSuccess": "Position clôturée et archivée",
+  "closedDelete":
+      "Supprimer définitivement les transactions et dividendes de cette position ? Action irréversible. Les autres positions et sauvegardes sont conservées.",
   "corporateSourceConflict":
       "Les sources de cette opération divergent. Vérifiez-les avant d’appliquer un ratio.",
   "corporateLater": "Plus tard",
@@ -293,8 +312,6 @@ const Map<String, String> stringsFr = {
   "opSell": "Vendre des actions",
   "opAddPosition": "Renforcer la position",
   "opReducePosition": "Réduire la position",
-  "closeRemovesData":
-      "La clôture supprimera ce titre ainsi que ses enregistrements de transactions et de dividendes. Cela ne peut pas être annulé. Les autres positions fermées précédemment enregistrées ne sont pas affectées.",
   "opClosePosition": "Clôturer la position",
   "opOpenPosition": "Ouvrir une position",
   "opDeleteStock": "Supprimer l’action",
@@ -377,7 +394,6 @@ const Map<String, String> stringsFr = {
   "recordsEditTitle": "Modifier {desc}",
   "recordsEditPrice": "Prix",
   "recordsEditShares": "Nombre d'actions",
-  "resultCloseSuccess": "Poste fermé",
   "resultOpenSuccess": "Poste ouvert",
   "resultAddSuccess": "Poste ajouté",
   "resultReduceSuccess": "Poste réduit",

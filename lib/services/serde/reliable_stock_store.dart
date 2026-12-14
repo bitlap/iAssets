@@ -1,3 +1,4 @@
+import 'closed_position.dart';
 import 'stock_ledger.dart';
 import 'replicated_document.dart';
 import 'package:flutter/foundation.dart';
@@ -153,6 +154,7 @@ class ReliableStockStore {
     List<StockModel>? stocks,
     Map<String, List<OperationRecord>>? operations,
     Map<String, List<DividendRecord>>? dividends, {
+    List<ClosedPosition>? closed,
     StockSnapshot? base,
   }) async {
     final state = await _store.update((entities) {
@@ -180,6 +182,7 @@ class ReliableStockStore {
             old.stocks,
         operations ?? old.operations,
         dividends ?? old.dividends,
+        closed: closed ?? old.closed,
         ordering: entities,
       ).entities;
     }, baseRevision: base?.revision);

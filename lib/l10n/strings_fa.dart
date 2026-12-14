@@ -1,6 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFa = {
+  "closedPositions": "موقعیت‌های بسته",
+  "closedDetails": "جزئیات بستن",
+  "closedNet": "خالص فروش",
+  "cycleProfit": "سود و زیان موقعیت",
+  "openedDate": "تاریخ باز کردن",
+  "closedDate": "زمان بستن",
+  "closedShares": "سهام فروخته‌شده در پایان",
+  "reopenPosition": "باز کردن دوباره",
+  "heldScope": "باز",
+  "closedScope": "بسته",
+  "closedEmpty": "موقعیت بسته‌ای وجود ندارد",
+  "closedLegacy": "سوابق حذف‌شده در نسخه‌های قبلی خودکار بازیابی نمی‌شوند.",
+  "confirmClose": "موقعیت بسته شود؟",
+  "closeArchiveHint":
+      "از سبد حذف می‌شود. معاملات و سود سهام در موقعیت‌های بسته باقی می‌مانند.",
+  "resultCloseSuccess": "موقعیت بسته و ذخیره شد",
+  "closedDelete":
+      "معاملات و سود سهام این موقعیت برای همیشه حذف شوند؟ این کار برگشت‌پذیر نیست. سایر موقعیت‌ها و نسخه‌های پشتیبان تغییری نمی‌کنند.",
   "corporateSourceConflict":
       "منابع اقدام شرکتی یکسان نیستند. پیش از اعمال نسبت، منابع را بررسی کنید.",
   "corporateLater": "بعداً",
@@ -286,8 +304,6 @@ const Map<String, String> stringsFa = {
   "opSell": "فروش سهام",
   "opAddPosition": "افزایش موقعیت",
   "opReducePosition": "کاهش موقعیت",
-  "closeRemovesData":
-      "بسته شدن این سهام و سوابق تجاری و سود سهام آن را حذف می کند. این قابل واگرد نیست. سایر موقعیت‌های بسته که قبلاً ذخیره شده بودند تحت تأثیر قرار نمی‌گیرند.",
   "opClosePosition": "بستن موقعیت",
   "opOpenPosition": "باز کردن موقعیت",
   "opDeleteStock": "حذف سهم",
@@ -369,7 +385,6 @@ const Map<String, String> stringsFa = {
   "recordsEditTitle": "{desc} را ویرایش کنید",
   "recordsEditPrice": "قیمت",
   "recordsEditShares": "تعداد سهام",
-  "resultCloseSuccess": "موقعیت بسته شد",
   "resultOpenSuccess": "موقعیت باز شد",
   "resultAddSuccess": "موقعیت اضافه شد",
   "resultReduceSuccess": "موقعیت کاهش یافته است",

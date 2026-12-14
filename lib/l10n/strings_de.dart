@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDe = {
+  "closedPositions": "Geschlossene Positionen",
+  "closedDetails": "Positionsdetails",
+  "closedNet": "Nettoerlös",
+  "cycleProfit": "Gewinn/Verlust",
+  "openedDate": "Eröffnet",
+  "closedDate": "Geschlossen",
+  "closedShares": "Zuletzt verkaufte Aktien",
+  "reopenPosition": "Erneut eröffnen",
+  "heldScope": "Offen",
+  "closedScope": "Geschlossen",
+  "closedEmpty": "Keine geschlossenen Positionen",
+  "closedLegacy":
+      "In älteren Versionen gelöschte Daten lassen sich nicht automatisch wiederherstellen.",
+  "confirmClose": "Position schließen?",
+  "closeArchiveHint":
+      "Der Bestand wird entfernt. Transaktionen und Dividenden bleiben unter geschlossenen Positionen erhalten.",
+  "resultCloseSuccess": "Position geschlossen und archiviert",
+  "closedDelete":
+      "Alle Transaktionen und Dividenden dieser Position endgültig löschen? Dies ist unwiderruflich. Andere Positionen und Sicherungen bleiben erhalten.",
   "corporateSourceConflict":
       "Die Quellen zur Kapitalmaßnahme widersprechen sich. Prüfen Sie diese, bevor Sie ein Verhältnis anwenden.",
   "corporateLater": "Später",
@@ -292,8 +311,6 @@ const Map<String, String> stringsDe = {
   "opSell": "Aktien verkaufen",
   "opAddPosition": "Position aufstocken",
   "opReducePosition": "Position reduzieren",
-  "closeRemovesData":
-      "Durch den Abschluss werden diese Aktie und ihre Handels- und Dividendenaufzeichnungen gelöscht. Dies kann nicht rückgängig gemacht werden. Andere zuvor gespeicherte geschlossene Positionen bleiben davon unberührt.",
   "opClosePosition": "Position schließen",
   "opOpenPosition": "Position eröffnen",
   "opDeleteStock": "Aktie löschen",
@@ -379,7 +396,6 @@ const Map<String, String> stringsDe = {
   "recordsEditTitle": "Bearbeiten Sie {desc}",
   "recordsEditPrice": "Preis",
   "recordsEditShares": "Anzahl der Aktien",
-  "resultCloseSuccess": "Position geschlossen",
   "resultOpenSuccess": "Position eröffnet",
   "resultAddSuccess": "Position hinzugefügt",
   "resultReduceSuccess": "Position reduziert",

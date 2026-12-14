@@ -84,6 +84,41 @@ class StockLedger {
     Map<String, Object?> desired,
   ) {
     final current = StockSnapshot.fromEntities(latest.visible).recalculated;
+    if (!StorageTransaction.importing) {
+      final previous = base.visible;
+      final local = latest.visible;
+      for (final key in {
+        ...previous.keys,
+        ...desired.keys,
+      }.where((k) => k.startsWith('closed/'))) {
+        if (storageFingerprint(previous[key]) ==
+            storageFingerprint(desired[key])) {
+          continue;
+        }
+        if (latest.needsResolution(key) ||
+            storageFingerprint(previous[key]) !=
+                storageFingerprint(local[key])) {
+          throw const SyncConflictException();
+        }
+        if (previous.containsKey(key)) continue;
+        // 归档依据打开交易表单时的账本。期间如有交易或股息写入，先重新加载。
+        final stock = ((desired[key] as Map)['data'] as Map)['stock'] as Map;
+        final symbol = Uri.encodeComponent(stock['symbol'] as String);
+        bool belongs(String id) =>
+            id.startsWith('operation/$symbol/') ||
+            id.startsWith('dividend/$symbol/');
+        for (final id in {
+          ...base.records.keys,
+          ...latest.records.keys,
+        }.where(belongs)) {
+          if (latest.needsResolution(id) ||
+              storageFingerprint(previous[id]) !=
+                  storageFingerprint(local[id])) {
+            throw const StockTradeConflictException();
+          }
+        }
+      }
+    }
     for (final entry in desired.entries) {
       // A confirmed full backup replaces complete history, rather than applying
       // one new action to the pre-import position. Final entity validation remains active.

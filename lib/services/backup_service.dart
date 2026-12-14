@@ -9,6 +9,7 @@ import 'settings_service.dart';
 import 'pro_service.dart';
 import 'backup_export_policy.dart';
 import '../services/serde/converters.dart';
+import 'serde/closed_position.dart';
 import 'serde/replicated_document.dart';
 import 'serde/reliable_profit_store.dart';
 
@@ -17,23 +18,23 @@ import 'serde/reliable_profit_store.dart';
 class BackupService {
   BackupService._();
 
-  static const int _backupVersion = 2;
+  static const int _backupVersion = 3;
 
   /// 导出支持备份的数据为统一 JSON Map，须先通过 Pro 权益检查。
   static Future<Map<String, dynamic>> exportAll() async {
     ProService.instance.requirePro();
-    final (stocks, operationRecords, dividendRecords) =
-        await IcloudStorage.loadStocks();
+    final snapshot = await IcloudStorage.loadStockSnapshot();
     final settings = await SettingsService.getAll();
     final assets = await IcloudStorage.loadAssets();
 
     return {
-      'version': _backupVersion,
+      'version': snapshot.closed.isEmpty ? 2 : _backupVersion,
+      'closedPositions': snapshot.closed.map((p) => p.toJson()).toList(),
       'exportedAt': DateTime.now().toIso8601String(),
       'appVersion': AppConfig.appVersion,
-      'stocks': stocksToJson(stocks),
-      'operationRecords': recordsToJson(operationRecords),
-      'dividendRecords': dividendRecordsToJson(dividendRecords),
+      'stocks': stocksToJson(snapshot.stocks),
+      'operationRecords': recordsToJson(snapshot.operations),
+      'dividendRecords': dividendRecordsToJson(snapshot.dividends),
       'settings': settings,
       'profitHistory': await IcloudStorage.exportProfitHistory(),
       'syncRecovery': await IcloudStorage.exportRecoveryArchive(),
@@ -104,6 +105,17 @@ class BackupService {
       }
 
       // 图片字段与股票正文先校验，坏图片备份不能覆盖现有回滚备份。
+      final closed = (data['closedPositions'] as List?)
+          ?.map(
+            (item) =>
+                ClosedPosition.fromJson((item as Map).cast<String, dynamic>()),
+          )
+          .toList();
+      if ((version == 3 && closed == null) ||
+          (closed != null &&
+              closed.map((p) => p.id).toSet().length != closed.length)) {
+        throw const FormatException('Invalid closed positions');
+      }
       final importedStocks = data['stocks'] == null
           ? null
           : stocksFromJson(
@@ -176,17 +188,19 @@ class BackupService {
         await _backupCurrent();
         ProService.instance.requirePro();
 
-        if (data['stocks'] != null ||
+        if (closed != null ||
+            data['stocks'] != null ||
             data['operationRecords'] != null ||
             data['dividendRecords'] != null) {
           final current = data['stocks'] == null
               ? await IcloudStorage.loadStocks()
               : null;
           final stocks = importedStocks ?? current!.$1;
-          await IcloudStorage.saveStocks(
+          await IcloudStorage.commitStocks(
             stocks,
             importedOperations,
             importedDividends,
+            closed: closed,
           );
         }
 
@@ -247,7 +261,8 @@ class BackupService {
   static bool validateImportData(Map<String, dynamic> data) {
     if (data['version'] == null) return false;
     // 至少包含一项有效数据
-    return data['stocks'] != null ||
+    return data['closedPositions'] != null ||
+        data['stocks'] != null ||
         data['operationRecords'] != null ||
         data['dividendRecords'] != null ||
         data['settings'] != null ||

@@ -29,6 +29,8 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实现盈亏；旧版保留的已平仓股票统计也不等于账户完整已实现收益。因此英文说明中的 `Holding P&L`、`Closed-position P&L` 保留本App范围限定，不机械替换为Yahoo的指标名或计算公式。
 
+平仓记录使用 Closed positions，状态筛选为 Open / Closed。参照 [IBKR 对持仓状态和盈亏的区分](https://www.ibkrguides.com/releasenotes/archive/statements-and-reports-archive.htm)，结合本 App 的交易范围，Net proceeds 仅指最后一笔卖出净额，Position P&L 指本次持仓盈亏，股息另列。详见[汇总范围与全部平仓](financial-terms.md#汇总范围与全部平仓)。
+
 ## 平台语言映射
 
 本版已补做 [33 种语言文案质量复核](implementation-checks/2.3.0-language-review.md)，统一「本次派息股数」语义，修正股数误译、手续费术语及更新说明表达。该记录区分 AI 复核与母语者人工审校，后者尚无验收记录。

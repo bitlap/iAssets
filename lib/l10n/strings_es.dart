@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEs = {
+  "closedPositions": "Posiciones cerradas",
+  "closedDetails": "Detalle del cierre",
+  "closedNet": "Importe neto",
+  "cycleProfit": "Resultado de la posición",
+  "openedDate": "Apertura",
+  "closedDate": "Cierre",
+  "closedShares": "Acciones vendidas al cierre",
+  "reopenPosition": "Reabrir posición",
+  "heldScope": "Abiertas",
+  "closedScope": "Cerradas",
+  "closedEmpty": "Sin posiciones cerradas",
+  "closedLegacy":
+      "Los datos eliminados en versiones anteriores no se pueden recuperar automáticamente.",
+  "confirmClose": "¿Cerrar posición?",
+  "closeArchiveHint":
+      "Se retirará de la cartera. Las operaciones y los dividendos se conservarán en Posiciones cerradas.",
+  "resultCloseSuccess": "Posición cerrada y archivada",
+  "closedDelete":
+      "¿Eliminar para siempre las operaciones y dividendos de esta posición? No se puede deshacer. No afecta a otras posiciones ni a las copias existentes.",
   "corporateSourceConflict":
       "Las fuentes de la operación no coinciden. Compruébalas antes de aplicar una proporción.",
   "corporateLater": "Más tarde",
@@ -292,8 +311,6 @@ const Map<String, String> stringsEs = {
   "opSell": "Vender acciones",
   "opAddPosition": "Ampliar posición",
   "opReducePosition": "Reducir posición",
-  "closeRemovesData":
-      "El cierre eliminará esta acción y sus registros comerciales y de dividendos. Esto no se puede deshacer. Otras posiciones cerradas previamente guardadas no se ven afectadas.",
   "opClosePosition": "Cerrar posición",
   "opOpenPosition": "Abrir posición",
   "opDeleteStock": "Eliminar acción",
@@ -376,7 +393,6 @@ const Map<String, String> stringsEs = {
   "recordsEditTitle": "Editar {desc}",
   "recordsEditPrice": "Precio",
   "recordsEditShares": "Número de acciones",
-  "resultCloseSuccess": "Posición cerrada",
   "resultOpenSuccess": "Posición abierta",
   "resultAddSuccess": "Posición agregada",
   "resultReduceSuccess": "Posición reducida",

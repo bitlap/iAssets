@@ -1,5 +1,21 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "closedPositions": "平倉記錄",
+  "closedDetails": "平倉詳情",
+  "closedNet": "平倉淨額",
+  "cycleProfit": "本次持倉損益",
+  "openedDate": "開倉日期",
+  "closedDate": "平倉時間",
+  "closedShares": "最後賣出股數",
+  "reopenPosition": "重新開倉",
+  "heldScope": "持倉中",
+  "closedScope": "已平倉",
+  "closedEmpty": "暫無平倉記錄",
+  "closedLegacy": "舊版已刪除的記錄無法自動復原。",
+  "confirmClose": "確認平倉",
+  "closeArchiveHint": "平倉後會從持倉清單移除，買賣和派息記錄保留在「平倉記錄」中。",
+  "resultCloseSuccess": "平倉成功，記錄已封存",
+  "closedDelete": "永久刪除本次持倉的所有交易和派息記錄？此操作無法復原，不影響其他持倉或現有備份。",
   "corporateSourceConflict": "公司行動資料不一致，請核對來源；暫不能按此比例調整。",
   "corporateLater": "稍後處理",
   "corporateActions": "公司行動",
@@ -274,7 +290,6 @@ const Map<String, String> stringsZhHant = {
   'opSell': '賣出',
   'opAddPosition': '加倉',
   'opReducePosition': '減倉',
-  'closeRemovesData': '平倉將刪除這檔股票的買賣及派息記錄，且無法復原。升級前已儲存的其他平倉記錄不受影響。',
   'opClosePosition': '平倉',
   'opOpenPosition': '開倉',
   'opDeleteStock': '刪除股票',
@@ -363,7 +378,6 @@ const Map<String, String> stringsZhHant = {
   'recordsEditShares': '股票數量',
 
   // 操作结果
-  'resultCloseSuccess': '平倉成功',
   'resultOpenSuccess': '開倉成功',
   'resultAddSuccess': '加倉成功',
   'resultReduceSuccess': '減倉成功',

@@ -13,7 +13,13 @@ import 'stock_logo.dart';
 class StockEntryHeader extends StatelessWidget {
   final StockModel stock;
   final String? currency;
-  const StockEntryHeader({super.key, required this.stock, this.currency});
+  final bool showShares;
+  const StockEntryHeader({
+    super.key,
+    required this.stock,
+    this.currency,
+    this.showShares = true,
+  });
   @override
   Widget build(BuildContext context) => Row(
     children: [
@@ -55,25 +61,26 @@ class StockEntryHeader extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(width: 8),
-      Expanded(
-        child: Column(
-          key: const ValueKey('entry-current-position'),
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(
-              L10n.t('entryCurrentShares'),
-              textAlign: TextAlign.end,
-              style: TextStyles.caption,
-            ),
-            SensitiveText(
-              CurrencyUtil.formatDecimal(stock.shares, digits: 4),
-              textAlign: TextAlign.end,
-              style: TextStyles.body13,
-            ),
-          ],
+      if (showShares) const SizedBox(width: 8),
+      if (showShares)
+        Expanded(
+          child: Column(
+            key: const ValueKey('entry-current-position'),
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                L10n.t('entryCurrentShares'),
+                textAlign: TextAlign.end,
+                style: TextStyles.caption,
+              ),
+              SensitiveText(
+                CurrencyUtil.formatDecimal(stock.shares, digits: 4),
+                textAlign: TextAlign.end,
+                style: TextStyles.body13,
+              ),
+            ],
+          ),
         ),
-      ),
     ],
   );
 }

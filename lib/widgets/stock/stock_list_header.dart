@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,7 @@ class StockListHeader extends StatelessWidget {
   final ValueChanged<String> onColumnTap;
   final String? filterMarket;
   final ValueChanged<String?> onMarketChanged;
+  final VoidCallback? onHistory;
   final int stockCount;
 
   const StockListHeader({
@@ -24,6 +26,7 @@ class StockListHeader extends StatelessWidget {
     required this.onColumnTap,
     required this.filterMarket,
     required this.onMarketChanged,
+    this.onHistory,
     this.stockCount = 0,
   });
 
@@ -37,6 +40,46 @@ class StockListHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           PortfolioSectionHeading(
+            action: onHistory == null
+                ? null
+                : LayoutBuilder(
+                    builder: (context, size) {
+                      final label = L10n.t('closedPositions');
+                      final style = TextStyles.sectionTitle.copyWith(
+                        color: AppColors.accent,
+                      );
+                      final text = TextPainter(
+                        text: TextSpan(text: label, style: style),
+                        textScaler: MediaQuery.textScalerOf(context),
+                        textDirection: Directionality.of(context),
+                      )..layout();
+                      final compact = text.width + 26 > size.maxWidth;
+                      text.dispose();
+                      return Tooltip(
+                        message: label,
+                        child: TextButton(
+                          key: const ValueKey('closed-positions'),
+                          style: TextButton.styleFrom(
+                            alignment: AlignmentDirectional.centerEnd,
+                            foregroundColor: AppColors.accent,
+                            padding: EdgeInsets.zero,
+                            minimumSize: const Size(44, 0),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          onPressed: onHistory,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: 6,
+                            children: [
+                              const Icon(Icons.history, size: 18),
+                              if (!compact)
+                                Flexible(child: Text(label, style: style)),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
             title: Text(
               StockConfig.stockMarketTitle,
               style: TextStyles.sectionTitle,

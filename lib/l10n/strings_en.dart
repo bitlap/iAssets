@@ -1,5 +1,24 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "closedPositions": "Closed positions",
+  "closedDetails": "Closed position",
+  "closedNet": "Net proceeds",
+  "cycleProfit": "Position P&L",
+  "openedDate": "Opened",
+  "closedDate": "Closed",
+  "closedShares": "Shares sold at close",
+  "reopenPosition": "Reopen position",
+  "heldScope": "Open",
+  "closedScope": "Closed",
+  "closedEmpty": "No closed positions",
+  "closedLegacy":
+      "Records deleted by earlier versions cannot be restored automatically.",
+  "confirmClose": "Close position?",
+  "closeArchiveHint":
+      "This stock will leave your holdings. Trades and dividends will remain in Closed positions.",
+  "resultCloseSuccess": "Position closed and archived",
+  "closedDelete":
+      "Permanently delete all trades and dividends for this position? This cannot be undone. Other positions and existing backups are unaffected.",
   "corporateSourceConflict":
       "Corporate action sources disagree. Verify the sources before applying a ratio.",
   "corporateLater": "Later",
@@ -297,8 +316,6 @@ const Map<String, String> stringsEn = {
   'opSell': 'Sell',
   'opAddPosition': 'Add',
   'opReducePosition': 'Reduce',
-  'closeRemovesData':
-      'Closing will delete this stock and its trade and dividend records. This cannot be undone. Other previously saved closed positions are unaffected.',
   'opClosePosition': 'Close',
   'opOpenPosition': 'Open',
   'opDeleteStock': 'Delete Stock',
@@ -390,7 +407,6 @@ const Map<String, String> stringsEn = {
   'recordsEditShares': 'Shares',
 
   // 操作结果
-  'resultCloseSuccess': 'Position closed',
   'resultOpenSuccess': 'Position opened',
   'resultAddSuccess': 'Position added',
   'resultReduceSuccess': 'Position reduced',

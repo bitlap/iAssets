@@ -16,6 +16,7 @@ import 'serde/serde.dart';
 import 'serde/reliable_stock_store.dart';
 import 'serde/replicated_document.dart';
 import 'serde/atomic_document.dart';
+import 'serde/closed_position.dart';
 import 'serde/stock_snapshot.dart';
 import 'serde/sync_request_history.dart';
 import 'serde/reliable_asset_store.dart';
@@ -361,11 +362,13 @@ class IcloudStorage {
     Map<String, List<OperationRecord>>? records,
     Map<String, List<DividendRecord>>? dividendRecords, {
     StockSnapshot? base,
+    List<ClosedPosition>? closed,
   }) async {
     final saved = await (await _stocks()).save(
       stocks,
       records,
       dividendRecords,
+      closed: closed,
       base: base,
     );
     // 旧版本可读取这些镜像，但新版同步以带删除标记的设备副本为准。

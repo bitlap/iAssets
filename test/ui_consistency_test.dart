@@ -369,6 +369,7 @@ void main() {
                     ),
                     DividendFilterRow(
                       filterMarket: null,
+                      onScopeChanged: (_) {},
                       sortKey: 'name',
                       sortAscending: true,
                       onFilterChanged: (_) {},

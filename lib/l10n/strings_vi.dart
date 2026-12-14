@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "closedPositions": "Vị thế đã đóng",
+  "closedDetails": "Chi tiết đóng vị thế",
+  "closedNet": "Tiền bán ròng",
+  "cycleProfit": "Lãi lỗ vị thế",
+  "openedDate": "Ngày mở",
+  "closedDate": "Thời điểm đóng",
+  "closedShares": "Số cổ phiếu bán lần cuối",
+  "reopenPosition": "Mở lại vị thế",
+  "heldScope": "Đang mở",
+  "closedScope": "Đã đóng",
+  "closedEmpty": "Chưa có vị thế đã đóng",
+  "closedLegacy":
+      "Không thể tự động khôi phục dữ liệu đã xóa ở các phiên bản cũ.",
+  "confirmClose": "Đóng vị thế?",
+  "closeArchiveHint":
+      "Vị thế sẽ rời danh mục. Giao dịch và cổ tức được lưu trong Vị thế đã đóng.",
+  "resultCloseSuccess": "Đã đóng và lưu vị thế",
+  "closedDelete":
+      "Xóa vĩnh viễn giao dịch và cổ tức của vị thế này? Không thể hoàn tác. Các vị thế khác và bản sao lưu hiện có không bị ảnh hưởng.",
   "corporateSourceConflict":
       "Các nguồn sự kiện doanh nghiệp không thống nhất. Kiểm tra nguồn trước khi áp dụng tỷ lệ.",
   "corporateLater": "Để sau",
@@ -286,8 +305,6 @@ const Map<String, String> stringsVi = {
   "opSell": "Bán cổ phiếu",
   "opAddPosition": "Tăng vị thế",
   "opReducePosition": "Giảm vị thế",
-  "closeRemovesData":
-      "Việc đóng cửa sẽ xóa cổ phiếu này cũng như hồ sơ giao dịch và cổ tức của nó. Điều này không thể hoàn tác được. Các vị thế đóng đã lưu trước đó không bị ảnh hưởng.",
   "opClosePosition": "Đóng vị thế",
   "opOpenPosition": "Mở vị thế",
   "opDeleteStock": "Xóa cổ phiếu",
@@ -368,7 +385,6 @@ const Map<String, String> stringsVi = {
   "recordsEditTitle": "Chỉnh sửa {desc}",
   "recordsEditPrice": "Giá",
   "recordsEditShares": "Số lượng cổ phần",
-  "resultCloseSuccess": "Vị thế đã đóng",
   "resultOpenSuccess": "Vị trí đã mở",
   "resultAddSuccess": "Đã thêm vị trí",
   "resultReduceSuccess": "Vị trí giảm",

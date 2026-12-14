@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "closedPositions": "Zamknięte pozycje",
+  "closedDetails": "Szczegóły zamknięcia",
+  "closedNet": "Wpływy netto",
+  "cycleProfit": "Wynik pozycji",
+  "openedDate": "Otwarcie",
+  "closedDate": "Zamknięcie",
+  "closedShares": "Akcje sprzedane przy zamknięciu",
+  "reopenPosition": "Otwórz ponownie",
+  "heldScope": "Otwarte",
+  "closedScope": "Zamknięte",
+  "closedEmpty": "Brak zamkniętych pozycji",
+  "closedLegacy":
+      "Nie można automatycznie odzyskać danych usuniętych w starszych wersjach.",
+  "confirmClose": "Zamknąć pozycję?",
+  "closeArchiveHint":
+      "Pozycja zniknie z portfela. Transakcje i dywidendy pozostaną w zamkniętych pozycjach.",
+  "resultCloseSuccess": "Pozycja zamknięta i zapisana",
+  "closedDelete":
+      "Trwale usunąć transakcje i dywidendy tej pozycji? Tej czynności nie można cofnąć. Inne pozycje i kopie zapasowe pozostaną bez zmian.",
   "corporateSourceConflict":
       "Źródła zdarzenia korporacyjnego są sprzeczne. Sprawdź je przed zastosowaniem proporcji.",
   "corporateLater": "Później",
@@ -288,8 +307,6 @@ const Map<String, String> stringsPl = {
   "opSell": "Sprzedaj akcje",
   "opAddPosition": "Zwiększ pozycję",
   "opReducePosition": "Zmniejsz pozycję",
-  "closeRemovesData":
-      "Zamknięcie spowoduje usunięcie tych akcji oraz zapisów dotyczących transakcji i dywidend. Tego nie można cofnąć. Nie ma to wpływu na inne zapisane wcześniej zamknięte pozycje.",
   "opClosePosition": "Zamknij pozycję",
   "opOpenPosition": "Otwórz pozycję",
   "opDeleteStock": "Usuń akcję",
@@ -371,7 +388,6 @@ const Map<String, String> stringsPl = {
   "recordsEditTitle": "Edytuj {desc}",
   "recordsEditPrice": "Cena",
   "recordsEditShares": "Liczba akcji",
-  "resultCloseSuccess": "Pozycja zamknięta",
   "resultOpenSuccess": "Stanowisko otwarte",
   "resultAddSuccess": "Stanowisko dodane",
   "resultReduceSuccess": "Pozycja obniżona",

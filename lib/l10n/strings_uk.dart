@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsUk = {
+  "closedPositions": "Закриті позиції",
+  "closedDetails": "Деталі закриття",
+  "closedNet": "Чиста виручка",
+  "cycleProfit": "Результат позиції",
+  "openedDate": "Відкриття",
+  "closedDate": "Закриття",
+  "closedShares": "Акцій продано при закритті",
+  "reopenPosition": "Відкрити знову",
+  "heldScope": "Відкриті",
+  "closedScope": "Закриті",
+  "closedEmpty": "Немає закритих позицій",
+  "closedLegacy":
+      "Записи, видалені в попередніх версіях, автоматично не відновлюються.",
+  "confirmClose": "Закрити позицію?",
+  "closeArchiveHint":
+      "Позиція зникне з портфеля. Угоди й дивіденди залишаться в розділі «Закриті позиції».",
+  "resultCloseSuccess": "Позицію закрито й збережено",
+  "closedDelete":
+      "Назавжди видалити угоди й дивіденди цієї позиції? Дію не можна скасувати. Інші позиції та резервні копії не зміняться.",
   "corporateSourceConflict":
       "Джерела корпоративної дії розходяться. Перевірте їх перед застосуванням коефіцієнта.",
   "corporateLater": "Пізніше",
@@ -288,8 +307,6 @@ const Map<String, String> stringsUk = {
   "opSell": "Продати акції",
   "opAddPosition": "Збільшити позицію",
   "opReducePosition": "Скоротити позицію",
-  "closeRemovesData":
-      "Закриття призведе до видалення цієї акції та її торгових і дивідендних записів. Це неможливо скасувати. Інші раніше збережені закриті позиції не впливають.",
   "opClosePosition": "Закрити позицію",
   "opOpenPosition": "Відкрити позицію",
   "opDeleteStock": "Видалити акцію",
@@ -371,7 +388,6 @@ const Map<String, String> stringsUk = {
   "recordsEditTitle": "Редагувати {desc}",
   "recordsEditPrice": "Ціна",
   "recordsEditShares": "Кількість акцій",
-  "resultCloseSuccess": "Позиція закрита",
   "resultOpenSuccess": "Позиція відкрита",
   "resultAddSuccess": "Посада додана",
   "resultReduceSuccess": "Посада знижена",

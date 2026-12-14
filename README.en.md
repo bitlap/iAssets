@@ -22,10 +22,10 @@ iAssets is an open-source personal asset tracker for iPhone and iPad. Bring stoc
 
 ## Features
 
-- **Track stock holdings**: Search stocks and funds across markets, record trades, adjust share counts and costs, swipe through [stock splits, reverse splits and dividends](docs/corporate-actions.md), and view market values, holdings P&L and return charts.
-- **Plan for dividends and record payments**: Filter the dividend calendar by date, review annual and monthly after-tax receipts, and explore holdings and market allocation. Public announcements stay separate from payments you record.
-- **View Binance assets with read-only access**: Connect an API to view spot, futures and lead trader assets. Credentials stay in the device Keychain, excluded from sync and exports. The app does not execute trades or transfers.
-- **Manage cash and deposits**: Record cash, demand and time deposits, investment products and custom assets. View multi-currency totals, sort categories, renew deposits, and review activity with change comparisons and notes.
+- **Track stock holdings** — Record trades across markets, adjust shares and costs, and review P&L charts and [corporate actions](docs/corporate-actions.md). Closed positions keep their trade, dividend and P&L history. Buying again starts a new position.
+- **Check dividend payments** — Browse announcements by date and record actual payments separately. Review monthly or annual after-tax dividends and filter by open or closed positions.
+- **View Binance balances** — Connect a read-only API to view spot, futures and lead trader assets. Credentials stay in the device Keychain, excluded from sync and exports. The app does not execute trades or transfers.
+- **Manage cash and deposits** — Record cash, demand and time deposits, investment products and custom assets. View multi-currency totals, sort categories, renew deposits and annotate changes.
 
 Data is stored locally, with optional iCloud sync for stocks (including custom images), profit/loss history, manual assets and settings. See [sync retry and data recovery](docs/sync-storage.md). Backup and restore, Face ID / Touch ID, hidden amounts, Home Screen and Lock Screen widgets, and light and dark themes are also available.
 
@@ -35,15 +35,15 @@ Quotes, exchange rates and company action announcements may be delayed or missin
 
 ## Screenshots
 
-Product images combine real simulator screenshots, demo data and feature headings. English, Simplified Chinese and Traditional Chinese versions cover iPhone and iPad. See the [image manifest](docs/images/manifest.json) for capture and rendering provenance.
+Captured on an iPhone simulator in light mode with sample data. Select an image to enlarge it or browse the [iPad screenshots](docs/images/ipad-air-13).
 
-| Stock holdings | Cash and deposits | Dividend calendar |
+| Review closed positions | Total assets in one currency | Plan for dividends |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Stock holdings">](docs/images/iphone-17-pro/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="Cash and deposits">](docs/images/iphone-17-pro/en-light-assets.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-calendar.webp" width="220" alt="Dividend calendar">](docs/images/iphone-17-pro/en-light-analysis-calendar.webp) |
+| [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Review closed positions">](docs/images/iphone-17-pro/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="Total assets in one currency">](docs/images/iphone-17-pro/en-light-assets.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-calendar.webp" width="220" alt="Plan for dividends">](docs/images/iphone-17-pro/en-light-analysis-calendar.webp) |
 
-| Annual dividends | Holdings allocation | Read-only crypto |
+| Check after-tax payouts | See your largest holdings | Read-only Binance balances |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Annual dividends">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-holdings.webp" width="220" alt="Holdings allocation">](docs/images/iphone-17-pro/en-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Read-only crypto">](docs/images/iphone-17-pro/en-light-crypto.webp) |
+| [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Check after-tax payouts">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-holdings.webp" width="220" alt="See your largest holdings">](docs/images/iphone-17-pro/en-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Read-only Binance balances">](docs/images/iphone-17-pro/en-light-crypto.webp) |
 
 ## Run locally
 

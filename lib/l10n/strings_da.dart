@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDa = {
+  "closedPositions": "Lukkede positioner",
+  "closedDetails": "Lukningsdetaljer",
+  "closedNet": "Nettoprovenu",
+  "cycleProfit": "Positionens resultat",
+  "openedDate": "Åbnet",
+  "closedDate": "Lukket",
+  "closedShares": "Aktier solgt ved lukning",
+  "reopenPosition": "Åbn igen",
+  "heldScope": "Åbne",
+  "closedScope": "Lukkede",
+  "closedEmpty": "Ingen lukkede positioner",
+  "closedLegacy":
+      "Data slettet i tidligere versioner kan ikke gendannes automatisk.",
+  "confirmClose": "Luk positionen?",
+  "closeArchiveHint":
+      "Positionen fjernes fra beholdningen. Handler og udbytter gemmes under Lukkede positioner.",
+  "resultCloseSuccess": "Position lukket og gemt",
+  "closedDelete":
+      "Slet alle handler og udbytter for denne position permanent? Handlingen kan ikke fortrydes. Andre positioner og sikkerhedskopier påvirkes ikke.",
   "corporateSourceConflict":
       "Kilderne til selskabshændelsen er uenige. Kontrollér dem, før et forhold anvendes.",
   "corporateLater": "Senere",
@@ -286,8 +305,6 @@ const Map<String, String> stringsDa = {
   "opSell": "Sælg aktier",
   "opAddPosition": "Øg position",
   "opReducePosition": "Reducer position",
-  "closeRemovesData":
-      "Lukning vil slette denne aktie og dens handels- og udbytteregistreringer. Dette kan ikke fortrydes. Andre tidligere gemte lukkede positioner er upåvirkede.",
   "opClosePosition": "Luk position",
   "opOpenPosition": "Åbn position",
   "opDeleteStock": "Slet aktie",
@@ -369,7 +386,6 @@ const Map<String, String> stringsDa = {
   "recordsEditTitle": "Rediger {desc}",
   "recordsEditPrice": "Pris",
   "recordsEditShares": "Antal aktier",
-  "resultCloseSuccess": "Stilling lukket",
   "resultOpenSuccess": "Stilling åbnet",
   "resultAddSuccess": "Stilling tilføjet",
   "resultReduceSuccess": "Stilling reduceret",

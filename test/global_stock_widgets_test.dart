@@ -6,6 +6,7 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/utils/market_util.dart';
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/dividend/dividend_filter_row.dart';
 import 'package:assets/widgets/stock/search_stock_dialog.dart';
@@ -314,23 +315,32 @@ void main() {
           await tester.tap(option);
           expect(selected, market);
         }
-        final row = find.byType(DividendFilterRow);
-        for (final market in ['JPX', 'KRX', 'LSE', 'OTCBB']) {
-          final pill = find.descendant(
-            of: row,
-            matching: find.text(MarketUtil.marketLabel(market)),
+        final menu = find.byType(AppFilterDropdown<String>);
+        expect(find.byType(AppFilterDropdown<PositionScope>), findsNothing);
+        expect(
+          tester.getSize(menu).width,
+          tester.getSize(find.byType(DividendFilterRow)).width - 32,
+        );
+        final items = tester.widget<AppFilterDropdown<String>>(menu).items;
+        expect(items.map((item) => item.value), [
+          null,
+          ...MarketUtil.holdingMarkets,
+        ]);
+        for (final item in items) {
+          final text = item.child as Text;
+          expect(text.style?.color, isNull);
+          expect(
+            text.data,
+            item.value == null
+                ? StockConfig.dividendAllMarkets
+                : MarketUtil.marketLabel(item.value!),
           );
-          await tester.scrollUntilVisible(
-            pill,
-            120,
-            scrollable: find
-                .descendant(of: row, matching: find.byType(Scrollable))
-                .first,
-          );
-          await tester.pumpAndSettle();
-          await tester.tap(pill);
-          expect(selected, market);
         }
+        await tester.tap(menu);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(MarketUtil.marketLabel('NYSE')).last);
+        await tester.pumpAndSettle();
+        expect(selected, 'NYSE');
         expect(tester.takeException(), isNull);
       },
     );

@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "closedPositions": "Kapanan pozisyonlar",
+  "closedDetails": "Kapanış ayrıntıları",
+  "closedNet": "Net satış tutarı",
+  "cycleProfit": "Kâr veya zarar",
+  "openedDate": "Açılış",
+  "closedDate": "Kapanış",
+  "closedShares": "Kapanışta satılan paylar",
+  "reopenPosition": "Yeniden aç",
+  "heldScope": "Açık",
+  "closedScope": "Kapalı",
+  "closedEmpty": "Kapanan pozisyon yok",
+  "closedLegacy":
+      "Eski sürümlerde silinen kayıtlar otomatik olarak kurtarılamaz.",
+  "confirmClose": "Pozisyon kapatılsın mı?",
+  "closeArchiveHint":
+      "Portföyden çıkarılır. İşlemler ve temettüler kapanan pozisyonlarda saklanır.",
+  "resultCloseSuccess": "Pozisyon kapatıldı ve arşivlendi",
+  "closedDelete":
+      "Bu pozisyonun işlemleri ve temettüleri kalıcı olarak silinsin mi? Bu işlem geri alınamaz. Diğer pozisyonlar ve mevcut yedekler etkilenmez.",
   "corporateSourceConflict":
       "Kurumsal işlem kaynakları uyuşmuyor. Oranı uygulamadan önce kaynakları kontrol edin.",
   "corporateLater": "Daha sonra",
@@ -288,8 +307,6 @@ const Map<String, String> stringsTr = {
   "opSell": "Hisse satmak",
   "opAddPosition": "Pozisyonu artır",
   "opReducePosition": "Pozisyonu azalt",
-  "closeRemovesData":
-      "Kapanış, bu hisse senedini ve ticaret ve temettü kayıtlarını silecektir. Bu geri alınamaz. Daha önce kaydedilen diğer kapalı pozisyonlar etkilenmez.",
   "opClosePosition": "Pozisyonu kapat",
   "opOpenPosition": "Pozisyon aç",
   "opDeleteStock": "Hisseyi sil",
@@ -371,7 +388,6 @@ const Map<String, String> stringsTr = {
   "recordsEditTitle": "{desc}'yi düzenleyin",
   "recordsEditPrice": "Fiyat",
   "recordsEditShares": "Hisse sayısı",
-  "resultCloseSuccess": "Pozisyon kapalı",
   "resultOpenSuccess": "Pozisyon açıldı",
   "resultAddSuccess": "Pozisyon eklendi",
   "resultReduceSuccess": "Konum azaltıldı",

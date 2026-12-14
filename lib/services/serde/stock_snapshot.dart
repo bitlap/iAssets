@@ -1,3 +1,4 @@
+import 'closed_position.dart';
 import 'replicated_document.dart';
 import '../../models/stock_model.dart';
 import '../../utils/stock_calculator.dart';
@@ -7,12 +8,14 @@ class StockSnapshot {
   final List<StockModel> stocks;
   final Map<String, List<OperationRecord>> operations;
   final Map<String, List<DividendRecord>> dividends;
+  final List<ClosedPosition> closed;
   final ReplicatedDocument? revision;
   final Map<String, Object?>? ordering;
   const StockSnapshot(
     this.stocks,
     this.operations,
     this.dividends, {
+    this.closed = const [],
     this.revision,
     this.ordering,
   });
@@ -20,6 +23,7 @@ class StockSnapshot {
     stocks,
     operations,
     dividends,
+    closed: closed,
     revision: value,
     ordering: ordering,
   );
@@ -52,12 +56,20 @@ class StockSnapshot {
     }).toList(),
     operations,
     dividends,
+    closed: closed,
     revision: revision,
     ordering: ordering,
   );
 
   Map<String, Object?> get entities {
     final result = <String, Object?>{};
+    for (final position in closed) {
+      final key = 'closed/${position.id}';
+      if (result.containsKey(key)) {
+        throw const FormatException('Duplicate closed position');
+      }
+      result[key] = {'data': position.toJson(), 'order': 0};
+    }
     final stocksJson = stocksToJson(stocks);
     for (var i = 0; i < stocksJson.length; i++) {
       final data = stocksJson[i];
@@ -97,6 +109,7 @@ class StockSnapshot {
   }
 
   factory StockSnapshot.fromEntities(Map<String, Object?> entities) {
+    final closed = <ClosedPosition>[];
     final stocks = <Map<String, dynamic>>[];
     final operations = <String, List<Map<String, dynamic>>>{};
     final dividends = <String, List<Map<String, dynamic>>>{};
@@ -140,7 +153,13 @@ class StockSnapshot {
         throw const FormatException('Invalid stock entity');
       }
       final data = (value['data'] as Map).cast<String, dynamic>();
-      if (e.key.startsWith('stock/')) {
+      if (e.key.startsWith('closed/')) {
+        final position = ClosedPosition.fromJson(data);
+        if (e.key != 'closed/${position.id}') {
+          throw const FormatException('Closed position identity mismatch');
+        }
+        closed.add(position);
+      } else if (e.key.startsWith('stock/')) {
         if (e.key != 'stock/${Uri.encodeComponent(data['symbol'] as String)}') {
           throw const FormatException('Stock identity mismatch');
         }
@@ -171,6 +190,7 @@ class StockSnapshot {
         for (final e in dividends.entries)
           {'symbol': e.key, 'records': e.value},
       ]),
+      closed: closed..sort((a, b) => b.sale.date.compareTo(a.sale.date)),
       ordering: entities,
     );
     // 严格编码也拒绝 NaN/Infinity，避免在下一次保存时才发现损坏。

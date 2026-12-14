@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "closedPositions": "Gesloten posities",
+  "closedDetails": "Sluitingsdetails",
+  "closedNet": "Netto-opbrengst",
+  "cycleProfit": "Positieresultaat",
+  "openedDate": "Geopend",
+  "closedDate": "Gesloten",
+  "closedShares": "Aandelen verkocht bij sluiting",
+  "reopenPosition": "Positie heropenen",
+  "heldScope": "Open",
+  "closedScope": "Gesloten",
+  "closedEmpty": "Geen gesloten posities",
+  "closedLegacy":
+      "In eerdere versies verwijderde gegevens kunnen niet automatisch worden hersteld.",
+  "confirmClose": "Positie sluiten?",
+  "closeArchiveHint":
+      "De positie verdwijnt uit de portefeuille. Transacties en dividenden blijven bewaard onder Gesloten posities.",
+  "resultCloseSuccess": "Positie gesloten en opgeslagen",
+  "closedDelete":
+      "Alle transacties en dividenden van deze positie definitief verwijderen? Dit kan niet ongedaan worden gemaakt. Andere posities en back-ups blijven behouden.",
   "corporateSourceConflict":
       "De bronnen van de bedrijfsactie verschillen. Controleer ze voordat u een verhouding toepast.",
   "corporateLater": "Later",
@@ -291,8 +310,6 @@ const Map<String, String> stringsNl = {
   "opSell": "Verkoop aandelen",
   "opAddPosition": "Positie uitbreiden",
   "opReducePosition": "Positie verkleinen",
-  "closeRemovesData":
-      "Bij sluiting worden dit aandeel en de handels- en dividendgegevens ervan verwijderd. Dit kan niet ongedaan worden gemaakt. Andere eerder opgeslagen gesloten posities blijven onaangetast.",
   "opClosePosition": "Positie sluiten",
   "opOpenPosition": "Positie openen",
   "opDeleteStock": "Aandeel verwijderen",
@@ -374,7 +391,6 @@ const Map<String, String> stringsNl = {
   "recordsEditTitle": "Bewerk {desc}",
   "recordsEditPrice": "Prijs",
   "recordsEditShares": "Aantal aandelen",
-  "resultCloseSuccess": "Positie gesloten",
   "resultOpenSuccess": "Positie geopend",
   "resultAddSuccess": "Positie toegevoegd",
   "resultReduceSuccess": "Positie verminderd",

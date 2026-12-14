@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEl = {
+  "closedPositions": "Κλειστές θέσεις",
+  "closedDetails": "Στοιχεία κλεισίματος",
+  "closedNet": "Καθαρά έσοδα",
+  "cycleProfit": "Κέρδος ή ζημία",
+  "openedDate": "Άνοιγμα",
+  "closedDate": "Κλείσιμο",
+  "closedShares": "Μετοχές που πωλήθηκαν στο κλείσιμο",
+  "reopenPosition": "Άνοιγμα ξανά",
+  "heldScope": "Ανοιχτές",
+  "closedScope": "Κλειστές",
+  "closedEmpty": "Δεν υπάρχουν κλειστές θέσεις",
+  "closedLegacy":
+      "Οι εγγραφές που διαγράφηκαν σε παλιότερες εκδόσεις δεν ανακτώνται αυτόματα.",
+  "confirmClose": "Κλείσιμο θέσης;",
+  "closeArchiveHint":
+      "Η θέση θα αφαιρεθεί από το χαρτοφυλάκιο. Οι συναλλαγές και τα μερίσματα παραμένουν στις κλειστές θέσεις.",
+  "resultCloseSuccess": "Η θέση έκλεισε και αποθηκεύτηκε",
+  "closedDelete":
+      "Οριστική διαγραφή συναλλαγών και μερισμάτων αυτής της θέσης; Δεν αναιρείται. Άλλες θέσεις και αντίγραφα ασφαλείας δεν επηρεάζονται.",
   "corporateSourceConflict":
       "Οι πηγές της εταιρικής πράξης διαφωνούν. Ελέγξτε τις πριν εφαρμόσετε αναλογία.",
   "corporateLater": "Αργότερα",
@@ -290,8 +309,6 @@ const Map<String, String> stringsEl = {
   "opSell": "Πώληση μετοχών",
   "opAddPosition": "Αύξηση θέσης",
   "opReducePosition": "Μείωση θέσης",
-  "closeRemovesData":
-      "Το κλείσιμο θα διαγράψει αυτήν τη μετοχή και τα αρχεία συναλλαγών και μερισμάτων της. Αυτό δεν μπορεί να αναιρεθεί. Άλλες προηγουμένως αποθηκευμένες κλειστές θέσεις δεν επηρεάζονται.",
   "opClosePosition": "Κλείσιμο θέσης",
   "opOpenPosition": "Άνοιγμα θέσης",
   "opDeleteStock": "Διαγραφή μετοχής",
@@ -374,7 +391,6 @@ const Map<String, String> stringsEl = {
   "recordsEditTitle": "Επεξεργασία {desc}",
   "recordsEditPrice": "Τιμή",
   "recordsEditShares": "Αριθμός μετοχών",
-  "resultCloseSuccess": "Η θέση έκλεισε",
   "resultOpenSuccess": "Η θέση άνοιξε",
   "resultAddSuccess": "Η θέση προστέθηκε",
   "resultReduceSuccess": "Μειώθηκε η θέση",
