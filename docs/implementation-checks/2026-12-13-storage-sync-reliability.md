@@ -218,4 +218,18 @@
 | 文案和文档 | 未发布中英繁各 6 条、33 产品语言和平台元数据结构通过；发布说明脚本 21+4+7 项通过 | `phase3-metadata-delivery.log`、`phase3-release-doc-tests.log`、`phase3-github-notes-tests.log`、`phase3-testflight-notes-tests.log` |
 | 链接、README 与图片 | 106 份 Markdown、339 处本地引用有效；36 图尺寸/文件/像素校验一致，中英 README 各 6 场景顺序一致 | `phase3-links-images-delivery.log` |
 
-专项与全量有重叠，不累加为独立用例数；结构检查不代表母语审校。真机双设备、Apple 账号实际切换及系统图片来源仍未验收，不能用容器模拟或注入令牌替代。本轮源码版本保持 3.1.0+56，仅更新草稿 PR，不合并、不上传、不发布，也不修改 App Store 后台。
+专项与全量有重叠，不累加为独立用例数；结构检查不代表母语审校。真机双设备、Apple 账号实际切换及系统图片来源仍未验收，不能用容器模拟或注入令牌替代。本轮源码版本保持 3.1.0+56，仅更新草稿 PR，不合入主分支、不上传、不发布，也不修改 App Store 后台。
+
+## 同步最新主分支后的复查
+
+推送功能提交 `3b229a045000e9b2b841bd29ecdde479e8331c3f` 后发现 PR 与主分支冲突。将 `e9536506edeba68018c280336feca1badc0e994e` 合入功能分支，保留主分支最新底栏修复及已有 TestFlight 发布记录；唯一内容冲突在更新日志索引，同时保留未发布入口与 3.1.0 内测状态。未将功能分支合入主分支。
+
+| 合并后检查 | 结果 | 本地证据（`output/storage-sync/`） |
+| --- | --- | --- |
+| Flutter 全量 | 890 项通过，3 分 42 秒，退出 0；包含主分支增加的底栏测试 | `phase3-master-all.log` |
+| iOS 模拟器 Debug 构建 | 通过，41.2 秒 | `phase3-master-ios.log` |
+| 静态分析及差异空白 | 无问题 | `phase3-master-analyze.log` |
+| 文案结构 | 中英繁未发布各 6 条及 33 产品语言结构通过 | `phase3-master-metadata.log` |
+| 文档/图片 | 108 份 Markdown、342 处本地引用有效；36 图及 README 六场景顺序校验一致 | `phase3-master-docs.log` |
+
+主分支没有修改本轮原生同步桥，原生 15 项结果继续使用 `phase3-native-final.log`，不冒记为再次执行。源码仍为 3.1.0+56，保持草稿及 #110 开放，真机验收边界不变；未上传或发布，App Store 后台未修改。

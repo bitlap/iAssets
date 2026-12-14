@@ -1,11 +1,14 @@
+import 'dart:ui';
+
 import 'app_borders.dart';
 import 'app_button_style.dart';
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
 /// 悬浮胶囊栏包含页面标签，并提供独立的圆形添加按钮。
 class FloatingBottomBar extends StatefulWidget {
+  static const pressedItemScale = 1.4;
+  static const pressedBarScale = 1.08;
   final int selectedIndex;
   final List<String> labels;
   final ValueChanged<int> onSelected;
@@ -40,15 +43,49 @@ class FloatingBottomBar extends StatefulWidget {
 
 class _FloatingBottomBarState extends State<FloatingBottomBar> {
   int? _pressedIndex;
+  final _tabsKey = GlobalKey();
+  final _barBoundsKey = GlobalKey();
+  final _selectionKey = GlobalKey();
+  double? _dragPosition;
+  bool _dragInside = true;
   List<String> get labels => widget.labels;
   int get selectedIndex => widget.selectedIndex;
 
+  void _updateDrag(Offset globalPosition) {
+    final box = _tabsKey.currentContext!.findRenderObject()! as RenderBox;
+    final local = box.globalToLocal(globalPosition);
+    final count = labels.length - 1;
+    var position = (local.dx / (box.size.width / count) - .5).clamp(
+      0.0,
+      count - 1.0,
+    );
+    if (Directionality.of(context) == TextDirection.rtl) {
+      position = count - 1 - position;
+    }
+    setState(() {
+      _dragPosition = position;
+      _pressedIndex = position.round();
+      _dragInside = local.dy >= -24 && local.dy <= box.size.height + 24;
+    });
+  }
+
+  void _finishDrag({bool cancelled = false}) {
+    final index = _pressedIndex;
+    final commit =
+        !cancelled && _dragPosition != null && _dragInside && index != null;
+    setState(() {
+      _dragPosition = null;
+      _pressedIndex = null;
+    });
+    if (commit) widget.onSelected(index);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    final dark = Theme.brightnessOf(context) == Brightness.dark;
     final highContrast = MediaQuery.highContrastOf(context);
-    final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF007AFF);
-    final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19191B);
+    final accent = dark ? const Color(0xFF5B9CF6) : const Color(0xFF008AFF);
+    final foreground = dark ? const Color(0xFFF5F5F7) : const Color(0xFF19181E);
     // 标签字号放大时，添加按钮同步增高，避免与导航胶囊比例失衡。
     final addDiameter = FloatingBottomBar.addButtonDiameter(context);
     final duration = Duration(
@@ -61,31 +98,53 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
       Icons.account_balance_wallet_rounded,
     ];
 
+    final darkSelection = highContrast
+        ? const Color(0xFF3B3B40)
+        : Colors.white.withValues(alpha: .18);
+    final selectionGradient = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: dark
+          ? [darkSelection, darkSelection]
+          : const [Color(0xFFE8E7ED), Color(0xFFF0E2E2)],
+    );
+
+    // 浅色采用参考图配色；深色恢复原有玻璃底板与选中填色。
     Widget glass(Widget child) => DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(100),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: dark ? .32 : .09),
-            blurRadius: 20,
-            offset: const Offset(0, 5),
+            color: Colors.black.withValues(alpha: dark ? .16 : .07),
+            blurRadius: 16,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(100),
         child: BackdropFilter(
-          enabled: !highContrast,
-          filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+          enabled: dark && !highContrast,
+          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: (dark ? const Color(0xFF232326) : Colors.white).withValues(
-                // 仅背景透出下方内容，文字及图标保持原有对比度。
-                alpha: highContrast ? 1 : (dark ? .72 : .68),
-              ),
+              color: dark
+                  ? (highContrast
+                        ? const Color(0xFF232326)
+                        : Colors.white.withValues(alpha: .10))
+                  : null,
+              gradient: dark
+                  ? null
+                  : const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xFFFAF9FF), Color(0xFFFFF5F4)],
+                    ),
               borderRadius: BorderRadius.circular(100),
               border: Border.all(
-                color: AppBorders.colorFor(Theme.brightnessOf(context)),
+                color: highContrast
+                    ? AppBorders.colorFor(Theme.brightnessOf(context))
+                    : Colors.white.withValues(alpha: dark ? .16 : .9),
                 width: AppBorders.width,
               ),
             ),
@@ -113,154 +172,237 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Expanded(
-                // 只裁切玻璃底板，按压浮层可越过胶囊边缘。
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Positioned.fill(child: glass(const SizedBox.shrink())),
-                    ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: addDiameter),
-                      child: Padding(
-                        padding: const EdgeInsets.all(4),
-                        child: Stack(
-                          alignment: Alignment.center,
-                          clipBehavior: Clip.none,
-                          children: [
-                            Positioned.fill(
-                              child: AnimatedAlign(
-                                duration: _pressedIndex == null
-                                    ? duration
-                                    : AppButtonStyle.duration(context, 90),
-                                curve: Curves.easeOutCubic,
-                                alignment: AlignmentDirectional(
-                                  -1 +
-                                      (_pressedIndex ?? selectedIndex) *
-                                          2 /
-                                          (labels.length - 2),
-                                  0,
-                                ),
-                                child: FractionallySizedBox(
-                                  widthFactor: 1 / (labels.length - 1),
-                                  heightFactor: 1,
+                // 只限制横栏底板；选中胶囊和内容仍可自由放大。
+                child: Listener(
+                  onPointerCancel: (_) => _finishDrag(cancelled: true),
+                  child: GestureDetector(
+                    onHorizontalDragStart: (event) =>
+                        _updateDrag(event.globalPosition),
+                    onHorizontalDragUpdate: (event) =>
+                        _updateDrag(event.globalPosition),
+                    onHorizontalDragEnd: (_) => _finishDrag(),
+                    onHorizontalDragCancel: () => _finishDrag(cancelled: true),
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned.fill(
+                          child: ClipRect(
+                            key: const ValueKey('bottom-bar-paint-bounds'),
+                            clipper: _NavigationPaintClipper(
+                              Directionality.of(context),
+                            ),
+                            child: SizedBox.expand(
+                              key: _barBoundsKey,
+                              child: LayoutBuilder(
+                                builder: (context, constraints) => ClipPath(
+                                  clipper: _PressedBarClipper(
+                                    position:
+                                        _dragPosition ??
+                                        (_pressedIndex ?? selectedIndex)
+                                            .toDouble(),
+                                    count: labels.length - 1,
+                                    direction: Directionality.of(context),
+                                    pressed: _pressedIndex != null,
+                                    scale:
+                                        MediaQuery.disableAnimationsOf(context)
+                                        ? 1
+                                        : FloatingBottomBar.pressedItemScale,
+                                  ),
                                   child: AnimatedScale(
                                     key: const ValueKey(
-                                      'bottom-tab-background-scale',
+                                      'bottom-bar-glass-scale',
                                     ),
                                     scale:
                                         _pressedIndex != null &&
                                             !MediaQuery.disableAnimationsOf(
                                               context,
                                             )
-                                        ? 1.28
+                                        ? (1 + 16 / constraints.maxWidth).clamp(
+                                            1.0,
+                                            FloatingBottomBar.pressedBarScale,
+                                          )
                                         : 1,
                                     duration: AppButtonStyle.duration(
                                       context,
                                       _pressedIndex != null ? 90 : 180,
                                     ),
                                     curve: Curves.easeOutCubic,
-                                    child: DecoratedBox(
-                                      key: const ValueKey(
-                                        'bottom-tab-background',
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color:
-                                            (dark
-                                                    ? const Color(0xFF3B3B40)
-                                                    : const Color(0xFFEDEDEE))
-                                                .withValues(
-                                                  alpha: highContrast ? 1 : .82,
-                                                ),
-                                        borderRadius: BorderRadius.circular(
-                                          100,
-                                        ),
-                                        boxShadow: _pressedIndex == null
-                                            ? null
-                                            : [
-                                                BoxShadow(
-                                                  color: Colors.black
-                                                      .withValues(
-                                                        alpha: dark ? .18 : .08,
-                                                      ),
-                                                  blurRadius: 8,
-                                                  offset: const Offset(0, 2),
-                                                ),
-                                              ],
-                                      ),
-                                    ),
+                                    child: glass(const SizedBox.shrink()),
                                   ),
                                 ),
                               ),
                             ),
-                            Row(
-                              children: List.generate(labels.length - 1, (
-                                index,
-                              ) {
-                                final selected =
-                                    index == (_pressedIndex ?? selectedIndex);
-                                final color = selected ? accent : foreground;
-                                return Expanded(
-                                  child: Semantics(
-                                    button: true,
-                                    selected: index == selectedIndex,
-                                    child: _NavigationTab(
-                                      onTap: () => widget.onSelected(index),
-                                      onPressedChanged: (pressed) => setState(
-                                        () => _pressedIndex = pressed
-                                            ? index
-                                            : null,
-                                      ),
-                                      child: ConstrainedBox(
-                                        constraints: const BoxConstraints(
-                                          minHeight: 48,
+                          ),
+                        ),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: addDiameter),
+                          child: Padding(
+                            padding: const EdgeInsets.all(4),
+                            child: Stack(
+                              key: _tabsKey,
+                              alignment: Alignment.center,
+                              clipBehavior: Clip.none,
+                              children: [
+                                Positioned.fill(
+                                  child: AnimatedAlign(
+                                    duration: _dragPosition != null
+                                        ? Duration.zero
+                                        : _pressedIndex == null
+                                        ? duration
+                                        : AppButtonStyle.duration(context, 90),
+                                    curve: Curves.easeOutCubic,
+                                    alignment: AlignmentDirectional(
+                                      -1 +
+                                          (_dragPosition ??
+                                                  (_pressedIndex ??
+                                                          selectedIndex)
+                                                      .toDouble()) *
+                                              2 /
+                                              (labels.length - 2),
+                                      0,
+                                    ),
+                                    child: FractionallySizedBox(
+                                      widthFactor: 1 / (labels.length - 1),
+                                      heightFactor: 1,
+                                      child: AnimatedScale(
+                                        key: const ValueKey(
+                                          'bottom-tab-background-scale',
                                         ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 4,
-                                            vertical: 5,
+                                        scale:
+                                            _pressedIndex != null &&
+                                                !MediaQuery.disableAnimationsOf(
+                                                  context,
+                                                )
+                                            ? FloatingBottomBar.pressedItemScale
+                                            : 1,
+                                        duration: AppButtonStyle.duration(
+                                          context,
+                                          _pressedIndex != null ? 90 : 180,
+                                        ),
+                                        curve: Curves.easeOutCubic,
+                                        child: DecoratedBox(
+                                          key: const ValueKey(
+                                            'bottom-tab-background',
                                           ),
-                                          child: Column(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Icon(
-                                                icons[index],
-                                                size: 24,
-                                                color: color,
-                                              ),
-                                              const SizedBox(height: 2),
-                                              FittedBox(
-                                                fit: BoxFit.scaleDown,
-                                                child: Text(
-                                                  labels[index],
-                                                  maxLines: 1,
-                                                  textAlign: TextAlign.center,
-                                                  style: TextStyle(
-                                                    fontSize: 10,
-                                                    height: 1.2,
-                                                    letterSpacing: 0,
-                                                    fontWeight: FontWeight.w600,
-                                                    color: color,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
+                                          position:
+                                              DecorationPosition.foreground,
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                              color: highContrast
+                                                  ? AppBorders.colorFor(
+                                                      Theme.brightnessOf(
+                                                        context,
+                                                      ),
+                                                    )
+                                                  : Colors.white.withValues(
+                                                      alpha: dark ? .22 : .9,
+                                                    ),
+                                              width: AppBorders.width,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              100,
+                                            ),
+                                          ),
+                                          child: CustomPaint(
+                                            key: _selectionKey,
+                                            painter: _SelectionFillPainter(
+                                              barBoundsKey: _barBoundsKey,
+                                              selectionKey: _selectionKey,
+                                              gradient: selectionGradient,
+                                              pressed: _pressedIndex != null,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                );
-                              }),
+                                ),
+                                Row(
+                                  children: List.generate(labels.length - 1, (
+                                    index,
+                                  ) {
+                                    final selected =
+                                        index ==
+                                        (_pressedIndex ?? selectedIndex);
+                                    final color = selected
+                                        ? accent
+                                        : foreground;
+                                    return Expanded(
+                                      child: Semantics(
+                                        button: true,
+                                        selected: index == selectedIndex,
+                                        child: _NavigationTab(
+                                          onTap: () => widget.onSelected(index),
+                                          onPressedChanged: (pressed) {
+                                            if (_dragPosition != null) return;
+                                            setState(
+                                              () => _pressedIndex = pressed
+                                                  ? index
+                                                  : null,
+                                            );
+                                          },
+                                          pressed: _dragPosition == null
+                                              ? null
+                                              : _pressedIndex == index,
+                                          child: ConstrainedBox(
+                                            constraints: const BoxConstraints(
+                                              minHeight: 48,
+                                            ),
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 4,
+                                                    vertical: 5,
+                                                  ),
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(
+                                                    icons[index],
+                                                    size: 24,
+                                                    color: color,
+                                                  ),
+                                                  const SizedBox(height: 2),
+                                                  FittedBox(
+                                                    fit: BoxFit.scaleDown,
+                                                    child: Text(
+                                                      labels[index],
+                                                      maxLines: 1,
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: TextStyle(
+                                                        fontSize: 10,
+                                                        height: 1.2,
+                                                        letterSpacing: 0,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        color: color,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  }),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
-                      ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
               Tooltip(
                 message: labels.last,
+                // 按住是缩放反馈，不用长按提示与按钮争夺手势；鼠标悬停仍可提示。
+                triggerMode: TooltipTriggerMode.manual,
                 child: Semantics(
                   button: true,
                   label: labels.last,
@@ -293,11 +435,13 @@ class _FloatingBottomBarState extends State<FloatingBottomBar> {
 class _NavigationTab extends StatefulWidget {
   final VoidCallback onTap;
   final Widget child;
+  final bool? pressed;
 
   final ValueChanged<bool>? onPressedChanged;
   const _NavigationTab({
     required this.onTap,
     required this.child,
+    this.pressed,
     this.onPressedChanged,
   });
 
@@ -307,6 +451,7 @@ class _NavigationTab extends StatefulWidget {
 
 class _NavigationTabState extends State<_NavigationTab> {
   bool _pressed = false;
+  bool _pointerDown = false;
 
   void _setPressed(bool pressed) {
     if (_pressed != pressed) {
@@ -320,9 +465,18 @@ class _NavigationTabState extends State<_NavigationTab> {
     color: Colors.transparent,
     child: Listener(
       // 触摸落下立即开始放大，不等待点击手势判定；键盘反馈沿用高亮状态。
-      onPointerDown: (_) => _setPressed(true),
-      onPointerUp: (_) => _setPressed(false),
-      onPointerCancel: (_) => _setPressed(false),
+      onPointerDown: (_) {
+        _pointerDown = true;
+        _setPressed(true);
+      },
+      onPointerUp: (_) {
+        _pointerDown = false;
+        _setPressed(false);
+      },
+      onPointerCancel: (_) {
+        _pointerDown = false;
+        _setPressed(false);
+      },
       child: InkWell(
         borderRadius: BorderRadius.circular(100),
         splashFactory: NoSplash.splashFactory,
@@ -336,16 +490,163 @@ class _NavigationTabState extends State<_NavigationTab> {
           return Colors.transparent;
         }),
         onTap: widget.onTap,
-        onHighlightChanged: _setPressed,
+        onHighlightChanged: (value) {
+          if (!_pointerDown) _setPressed(value);
+        },
         child: AnimatedScale(
-          scale: _pressed && !MediaQuery.disableAnimationsOf(context)
-              ? 1.28
+          scale:
+              (widget.pressed ?? _pressed) &&
+                  !MediaQuery.disableAnimationsOf(context)
+              ? FloatingBottomBar.pressedItemScale
               : 1,
-          duration: AppButtonStyle.duration(context, _pressed ? 90 : 180),
+          duration: AppButtonStyle.duration(
+            context,
+            (widget.pressed ?? _pressed) ? 90 : 180,
+          ),
           curve: Curves.easeOutCubic,
           child: widget.child,
         ),
       ),
     ),
   );
+}
+
+/// 未按住时绘制原横栏范围内的选中填色；按住时整个胶囊无填色。
+/// 使用两个渲染对象的实时变换，让缩放、滑选和RTL都采用同一裁切轮廓。
+class _SelectionFillPainter extends CustomPainter {
+  final GlobalKey barBoundsKey;
+  final GlobalKey selectionKey;
+  final Gradient gradient;
+  final bool pressed;
+
+  _SelectionFillPainter({
+    required this.barBoundsKey,
+    required this.selectionKey,
+    required this.gradient,
+    required this.pressed,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // 按住时整个胶囊无填色，只留下前景轮廓和图标文字。
+    if (pressed) return;
+    final glass = barBoundsKey.currentContext?.findRenderObject();
+    final selection = selectionKey.currentContext?.findRenderObject();
+    if (glass is! RenderBox ||
+        selection is! RenderBox ||
+        !glass.hasSize ||
+        !selection.hasSize) {
+      return;
+    }
+    final barRect = MatrixUtils.transformRect(
+      glass.getTransformTo(selection),
+      Offset.zero & glass.size,
+    );
+    final barPath = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(barRect, Radius.circular(barRect.height / 2)),
+      );
+    final selectionPath = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Offset.zero & size,
+          Radius.circular(size.height / 2),
+        ),
+      );
+    final fill = Path.combine(PathOperation.intersect, barPath, selectionPath);
+    canvas.drawPath(
+      fill,
+      Paint()..shader = gradient.createShader(Offset.zero & size),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SelectionFillPainter oldDelegate) =>
+      oldDelegate.pressed != pressed ||
+      oldDelegate.gradient != gradient ||
+      oldDelegate.barBoundsKey != barBoundsKey ||
+      oldDelegate.selectionKey != selectionKey;
+}
+
+/// 保留上下及外侧的放大空间，朝添加按钮的一侧最多使用原有8点间隔。
+class _NavigationPaintClipper extends CustomClipper<Rect> {
+  final TextDirection direction;
+
+  const _NavigationPaintClipper(this.direction);
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(
+    direction == TextDirection.ltr ? -size.width : -8,
+    -size.height * 2,
+    direction == TextDirection.ltr ? size.width + 8 : size.width * 2,
+    size.height * 3,
+  );
+
+  @override
+  bool shouldReclip(_NavigationPaintClipper oldClipper) =>
+      oldClipper.direction != direction;
+}
+
+/// 按住胶囊覆盖的区域只显示原横栏，不能被放大的底板补上颜色。
+class _PressedBarClipper extends CustomClipper<Path> {
+  final double position;
+  final int count;
+  final TextDirection direction;
+  final bool pressed;
+  final double scale;
+
+  const _PressedBarClipper({
+    required this.position,
+    required this.count,
+    required this.direction,
+    required this.pressed,
+    required this.scale,
+  });
+
+  @override
+  Path getClip(Size size) {
+    final all = Path()
+      ..addRect(
+        Rect.fromLTRB(
+          -size.width,
+          -size.height * 2,
+          size.width * 2,
+          size.height * 3,
+        ),
+      );
+    if (!pressed) return all;
+    final slot = (size.width - 8) / count;
+    final index = direction == TextDirection.rtl
+        ? count - 1 - position
+        : position;
+    final pill = Rect.fromCenter(
+      center: Offset(4 + slot * (index + .5), size.height / 2),
+      width: slot * scale,
+      height: (size.height - 8) * scale,
+    );
+    final selection = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(pill, Radius.circular(pill.height / 2)),
+      );
+    final original = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Offset.zero & size,
+          Radius.circular(size.height / 2),
+        ),
+      );
+    return Path.combine(
+      PathOperation.difference,
+      all,
+      Path.combine(PathOperation.difference, selection, original),
+    );
+  }
+
+  @override
+  bool shouldReclip(_PressedBarClipper old) =>
+      old.position != position ||
+      old.count != count ||
+      old.direction != direction ||
+      old.pressed != pressed ||
+      old.scale != scale;
 }
