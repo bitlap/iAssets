@@ -142,13 +142,10 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 展示图统一按股票、资产、股息日历、年度股息、持仓分布、数字币排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库仍只保留36张 WebP，两份 README 各引用六张对应语言的手机图；其他 Markdown 不嵌图。
 
-本轮复现使用原始图提交 `028929eeb36b8f9098dffe25174abf16df952e8f`。从干净原图开始，避免对已排版展示图重复加标题；Node 依赖装在忽略目录，Python 无损编码需要 Pillow。以下命令只更新本地素材，不上传：
+将手机和 iPad 的采集结果分别保存到 `output/readme-refresh/iphone-17-pro` 和 `output/readme-refresh/ipad-air-13`。两台设备使用同一干净提交，保留各自的 `captures.json`。原图校验需要 Python 3.9+ 和 Pillow。以下命令只更新本地素材，使用原始截图避免重复加标题。
 
 ```bash
-mkdir -p output/aso-source
-# 导出既有真实截图及其原始清单，不能改用已排版图片。
-git archive 028929eeb36b8f9098dffe25174abf16df952e8f docs/images | tar -x -C output/aso-source
-cp output/aso-source/docs/images/manifest.json output/aso-source/manifest.json
+python3 scripts/prepare_readme_images.py --captures output/readme-refresh --source output/aso-source
 npm install --prefix output/aso-renderer playwright --no-audit --no-fund
 node scripts/render_app_store_screenshots.mjs output/aso-source output/aso-rendered output/aso-renderer
 python3 scripts/install_app_store_images.py --source output/aso-source --rendered output/aso-rendered

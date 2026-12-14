@@ -24,24 +24,24 @@
 
 ## 已完成的展示图
 
-新版使用六个真实演示页面，前三张依次展示股票持仓、资产分类、股息日历，后面是年度股息、持仓分布、数字币。顶部加入单一价值标题和说明，完整界面等比例缩放，手机使用两行标题、iPad 使用单行标题。图片源是已有采集，不伪装为本轮重新运行 App；排版由 HTML/CSS 渲染，未用 AI 重绘界面。新顺序的转化效果仍待线上验证。
+六个场景均来自白色主题的 iPhone 和 iPad 模拟器，使用演示数据。股票页展示平仓记录入口，年度统计展示持仓状态筛选与每月税后到账。每张图保留完整界面，顶部配有价值标题和说明。手机标题分两行，iPad 标题为单行。
 
-| 顺序 | 现有场景 | 简体标题 | 繁體標題 | English heading |
+| 顺序 | 场景 | 简体标题 | 繁體標題 | English heading |
 | --- | --- | --- | --- | --- |
-| 1 | stocks | 股票持仓，一眼看清 | 股票持倉，一眼看清 | See your stock holdings |
-| 2 | assets | 现金存款，分类记录 | 現金存款，分類記錄 | Organize cash and deposits |
-| 3 | analysis-calendar | 股息日程，按月查看 | 股息日程，按月查看 | Your dividends, on the calendar |
-| 4 | analysis-annual | 年度股息，查看实际到账 | 年度股息，查看實際到帳 | Review recorded dividends |
-| 5 | analysis-holdings | 持仓分布，一目了然 | 持倉分布，一目瞭然 | Understand your allocation |
-| 6 | crypto | 数字币资产，只读查看 | 數字幣資產，唯讀查看 | View crypto. Read-only. |
+| 1 | stocks | 从开仓到平仓，每笔都有记录 | 從開倉到平倉，每筆都有記錄 | Review trades after you sell |
+| 2 | assets | 多币种资产，一眼看清总额 | 多幣種資產，一眼看清總額 | See your total in one currency |
+| 3 | analysis-calendar | 派息日程，按月查看 | 派息日程，按月查看 | Your dividends, on the calendar |
+| 4 | analysis-annual | 年度股息，按月核对到账 | 年度股息，按月核對到帳 | Check monthly dividends |
+| 5 | analysis-holdings | 持仓集中度，一目了然 | 持倉集中度，一目瞭然 | See your largest holdings |
+| 6 | crypto | 数字币资产，只读查看 | 數字幣資產，唯讀查看 | Check crypto balances |
 
-第3张增加小字说明「日程来自公开数据，实际到账需手动记录」，英文为 “Public schedules; record actual payouts manually.”，繁体为「日程來自公開資料，實際到帳需手動記錄」。第6张标注「需 Pro · 不提供交易或转账」及对应繁体和英文。不展示收益承诺、买卖入口或不存在的自动记账能力。
+第 3 张说明公开日程与手动登记到账的区别，第 6 张标注只读权限和 Pro 要求。
 
 现有截图源和设备尺寸见 [manifest.json](images/manifest.json)。其他语言仍使用英文图的情况必须如实记录，不能把有本地化描述等同于有本地化截图。深色主题截图可作为后续独立方案，本轮不为展示深色主题而改造现有白色截图。
 
 ## 图片维护与复现
 
-文案版式位于 `scripts/app_store/screenshots.json` 和 `screenshot.html`，渲染入口为 `scripts/render_app_store_screenshots.mjs`，无损安装入口为 `scripts/install_app_store_images.py`。原截图保存在 Git 提交 `028929eeb36b8f9098dffe25174abf16df952e8f` 的 `docs/images/`，本机另外保存在 `output/aso-2026-12-12/raw/`，不对已排版图片重复套版。渲染 PNG 和三语总览位于同一证据目录。清单的 `originalCapture` 记录原采集来源，`rendering` 记录本轮排版；`losslessPixelCheck` 指排版 PNG 与 WebP 一致，不表示新旧图片像素相同。
+每次从专用模拟器重新采集，再用 `scripts/prepare_readme_images.py` 校验原图。三语标题与说明维护在 `scripts/app_store/screenshots.json`，版式见 `scripts/app_store/screenshot.html`。清单的 `originalCapture` 记录原图来源，`rendering` 记录排版来源。无损校验分别比较采集 PNG 和原图 WebP、排版 PNG 和最终 WebP。
 
 复现命令及依赖见 [iOS 发布指南](../scripts/README.md#展示图维护)。新图保持手机1206×2622、iPad2048×2732；如需上传 App Store，使用渲染 PNG 或将 WebP 无损转换为 PNG，不能直接上传 WebP。
 
