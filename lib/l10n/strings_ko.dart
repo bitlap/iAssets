@@ -1,6 +1,47 @@
-// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
-// 其余文案仍需母语使用者审校。
+// 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
+// 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "imageTooLarge": "이미지는 20 MB 이하여야 합니다",
+  "imageInvalid": "이미지를 읽을 수 없습니다. 유효한 이미지 파일을 선택하세요.",
+  "syncAccountChanged": "iCloud 계정이 변경되어 동기화가 일시 중지되었습니다.",
+  "syncUseAccount": "이 계정으로 동기화",
+  "syncAccountMergeWarning": "기기 데이터를 현재 iCloud 계정과 병합합니다. 본인 계정인지 확인하세요.",
+  "syncTradeConflict": "동시 거래 기록이 충돌합니다. 동기화 및 복구에서 기록을 확인한 후 거래하세요.",
+
+  "syncProfitHistory": "손익 기록",
+  "syncDailyProfits": "일별 손익 기록",
+  "syncIntradayProfits": "일중 손익 기록",
+  "syncProfitBaseline": "오늘 손익 기준값",
+
+  "syncLastSuccess": "마지막 동기화 성공",
+  "syncLastAttempt": "마지막 동기화 시도",
+  "syncTimeHint": "이 기기에서 수동으로 다시 동기화를 요청한 시간이며 다른 기기의 데이터 수신을 의미하지 않습니다.",
+  "syncTimeUnavailable": "동기화 시간을 확인할 수 없습니다",
+
+  "syncRetryAction": "다시 동기화",
+  "syncRetryDescription": "iCloud에 다시 연결하여 기기의 변경 사항을 올리고 클라우드 업데이트를 읽습니다.",
+  "syncBackupDescription":
+      "기기 데이터를 읽을 수 없으면 이 데이터 유형의 마지막 완전한 저장본을 복원할 수 있습니다. 이후 변경 사항은 손실될 수 있으며 손상된 원본은 보관됩니다.",
+  "syncRestoreAction": "이 버전 복원",
+  "syncRestoreDescription":
+      "이 기록만 선택한 버전으로 복원합니다. 다른 기록은 변경되지 않으며 보관된 버전도 유지됩니다.",
+  "syncRestoreDone": "복원됨",
+  "syncRetryDone": "동기화 요청이 완료되었습니다. 다른 기기에서 수신을 확인하세요.",
+  "syncHoldingDetails": "주식 정보",
+  "syncTrades": "주식 활동 기록",
+  "syncCategories": "자산 분류",
+  "syncRecordType": "활동 유형",
+
+  "syncStockRecoveryNotice": "종목 정보와 관련 기록은 각각 복구됩니다. 합계는 복구된 데이터로 다시 계산됩니다.",
+  // 同步状态与显式恢复.
+  "syncRecovery": "동기화 및 복구",
+  "syncVersions": "보관된 충돌 버전",
+  "syncRecoverPrevious": "기기 백업 복원",
+  "syncRecoveryNotice": "충돌한 변경 사항이 보관됩니다. 복구할 버전을 선택하세요.",
+  "syncCloudUnavailable": "iCloud를 사용할 수 없습니다. 기기 데이터는 보관됩니다.",
+  "syncCloudPending": "iCloud 데이터 다운로드를 기다리는 중입니다.",
+  "syncLocalReady": "기기 데이터를 읽을 수 있습니다. 다른 기기에서 수신 여부를 확인하세요.",
+
   "appName": "iAssets",
   'btnSaving': '저장 중…',
   'btnProcessing': '처리 중…',
@@ -724,7 +765,7 @@ const Map<String, String> stringsKo = {
   "positionPerformanceHint":
       "보유 손익은 조정된 비용으로 계산합니다. 수익 차트와 오늘 손익에는 보유 조정으로 인한 장부상 차액이 포함되지 않습니다.",
 
-  // 股息日历与股票分析。
+  // 股息日历与股票分析.
   "analysisTitle": "분석",
   "analysisSubtitle": "배당금 및 주식보유",
   "analysisCalendar": "배당캘린더",

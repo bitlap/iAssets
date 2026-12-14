@@ -1,6 +1,58 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
+  "imageTooLarge": "Dapat 20 MB o mas maliit ang mga larawan",
+  "imageInvalid":
+      "Hindi mabasa ang larawang ito. Pumili ng wastong image file.",
+  "syncAccountChanged":
+      "Nagbago ang iyong iCloud account. Naka-pause ang pag-sync.",
+  "syncUseAccount": "I-sync sa account na ito",
+  "syncAccountMergeWarning":
+      "Isasama ang lokal na data sa kasalukuyang iCloud account. Kumpirmahing sa iyo ang account na ito.",
+  "syncTradeConflict":
+      "Magkasalungat ang mga sabay na transaksyon. Suriin ang mga tala sa Sync at Recovery bago magpatuloy.",
+
+  "syncProfitHistory": "Kasaysayan ng kita/lugi",
+  "syncDailyProfits": "Arawang kasaysayan ng kita/lugi",
+  "syncIntradayProfits": "Kasaysayan ng kita/lugi sa loob ng araw",
+  "syncProfitBaseline": "Batayan ng kita/lugi ngayong araw",
+
+  "syncLastSuccess": "Huling matagumpay na pag-sync",
+  "syncLastAttempt": "Huling pagtatangka",
+  "syncTimeHint":
+      "Ang oras ay para sa manu-manong kahilingan sa device na ito, hindi sa pagtanggap ng datos sa ibang device.",
+  "syncTimeUnavailable": "Hindi available ang oras ng pag-sync",
+
+  "syncRetryAction": "I-sync muli",
+  "syncRetryDescription":
+      "Kumonekta muli sa iCloud upang i-upload ang lokal na pagbabago at basahin ang mga update sa cloud.",
+  "syncBackupDescription":
+      "Kung hindi mabasa ang lokal na datos, ibalik ang huling kumpletong save ng pangkat na ito. Maaaring mawala ang mga sumunod na pagbabago; itatago ang sirang orihinal.",
+  "syncRestoreAction": "Ibalik ang bersyong ito",
+  "syncRestoreDescription":
+      "Ibalik lang ang rekord na ito sa napiling bersyon. Hindi mababago ang ibang rekord at mananatili ang mga itinagong bersyon.",
+  "syncRestoreDone": "Naibalik",
+  "syncRetryDone":
+      "Tapos na ang kahilingan sa pag-sync. Tiyaking natanggap sa iba mong device.",
+  "syncHoldingDetails": "Detalye ng stock",
+  "syncTrades": "Aktibidad ng stock",
+  "syncCategories": "Mga kategorya ng asset",
+  "syncRecordType": "Uri ng aktibidad",
+
+  "syncStockRecoveryNotice":
+      "Hiwalay na ibinabalik ang detalye ng stock at mga kaugnay na tala. Kinakalkulang muli ang mga kabuuan mula sa naibalik na data.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Pag-sync at pagbawi",
+  "syncVersions": "Naka-save na magkasalungat na bersyon",
+  "syncRecoverPrevious": "Ibalik ang lokal na backup",
+  "syncRecoveryNotice":
+      "Nakatago ang magkasalungat na pagbabago. Piliin ang bersyong ibabalik.",
+  "syncCloudUnavailable":
+      "Hindi magagamit ang iCloud. Nananatili ang lokal na data.",
+  "syncCloudPending": "Naghihintay ng pag-download ng data mula sa iCloud.",
+  "syncLocalReady":
+      "Nababasa ang lokal na data. Suriin ang pagtanggap sa bawat ibang device.",
+
   "appName": "iAssets",
   'btnSaving': 'Sine-save…',
   'btnProcessing': 'Pinoproseso…',

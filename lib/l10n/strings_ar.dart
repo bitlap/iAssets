@@ -1,6 +1,54 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
+  "imageTooLarge": "يجب ألا يتجاوز حجم الصور 20 ميغابايت",
+  "imageInvalid": "تعذّرت قراءة الصورة. اختر ملف صورة صالحًا.",
+  "syncAccountChanged": "تغيّر حساب iCloud. تم إيقاف المزامنة مؤقتًا.",
+  "syncUseAccount": "المزامنة مع هذا الحساب",
+  "syncAccountMergeWarning":
+      "سيتم دمج البيانات المحلية مع حساب iCloud الحالي. أكّد أن هذا الحساب يخصك.",
+  "syncTradeConflict":
+      "تعارضت صفقات متزامنة. راجع السجلات في المزامنة والاسترداد قبل المتابعة.",
+
+  "syncProfitHistory": "سجل الربح والخسارة",
+  "syncDailyProfits": "سجل الربح والخسارة اليومي",
+  "syncIntradayProfits": "سجل الربح والخسارة خلال اليوم",
+  "syncProfitBaseline": "خط أساس الربح والخسارة اليوم",
+
+  "syncLastSuccess": "آخر مزامنة ناجحة",
+  "syncLastAttempt": "آخر محاولة مزامنة",
+  "syncTimeHint":
+      "الأوقات تخص طلبات المزامنة اليدوية على هذا الجهاز، ولا تعني استلام البيانات على الأجهزة الأخرى.",
+  "syncTimeUnavailable": "أوقات المزامنة غير متاحة",
+
+  "syncRetryAction": "المزامنة مجددًا",
+  "syncRetryDescription":
+      "أعد الاتصال بـ iCloud لرفع التغييرات المحلية وقراءة تحديثات السحابة.",
+  "syncBackupDescription":
+      "إذا تعذرت قراءة البيانات المحلية، يمكنك استعادة آخر حفظ كامل لهذه المجموعة. قد تُفقد التغييرات اللاحقة، وتُحفظ النسخة الأصلية التالفة.",
+  "syncRestoreAction": "استعادة هذا الإصدار",
+  "syncRestoreDescription":
+      "استعد هذا السجل فقط إلى الإصدار المحدد. لن تتغير السجلات الأخرى وستبقى الإصدارات المحفوظة.",
+  "syncRestoreDone": "تمت الاستعادة",
+  "syncRetryDone": "اكتمل طلب المزامنة. تحقق من الاستلام على أجهزتك الأخرى.",
+  "syncHoldingDetails": "تفاصيل الأسهم",
+  "syncTrades": "سجل عمليات الأسهم",
+  "syncCategories": "فئات الأصول",
+  "syncRecordType": "نوع العملية",
+
+  "syncStockRecoveryNotice":
+      "تُستعاد تفاصيل الأسهم والسجلات المرتبطة بشكل منفصل. تُعاد حسابات الإجماليات من البيانات المستعادة.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "المزامنة والاستعادة",
+  "syncVersions": "إصدارات التعارض المحفوظة",
+  "syncRecoverPrevious": "استعادة النسخة المحلية",
+  "syncRecoveryNotice":
+      "تم الاحتفاظ بالتغييرات المتعارضة. اختر الإصدار المراد استعادته.",
+  "syncCloudUnavailable": "iCloud غير متاح. تم الاحتفاظ بالبيانات المحلية.",
+  "syncCloudPending": "بانتظار تنزيل البيانات من iCloud.",
+  "syncLocalReady":
+      "يمكن قراءة البيانات المحلية. تحقق من الاستلام على كل جهاز آخر.",
+
   "appName": "iAssets",
   'btnSaving': 'جارٍ الحفظ…',
   'btnProcessing': 'جارٍ المعالجة…',

@@ -239,7 +239,7 @@ void main() {
   );
 
   test(
-    'newer legacy-device changes reconcile once and damaged state is not overwritten',
+    'newer legacy mirror cannot replace canonical state; damage cannot be overwritten',
     () async {
       await IcloudStorage.saveAssets([CashAccount(id: 'cash', balance: 10)]);
       final legacy = File('${storage.path}/assets.json');
@@ -251,15 +251,15 @@ void main() {
       );
       expect(
         ((await IcloudStorage.loadAssets()).single as CashAccount).balance,
-        20,
+        10,
       );
-      expect(await IcloudStorage.loadAssetActivity(), hasLength(2));
+      expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
       expect(
         ((await IcloudStorage.loadAssets()).single as CashAccount).balance,
-        20,
+        10,
       );
-      expect(await IcloudStorage.loadAssetActivity(), hasLength(2));
-      final state = File('${storage.path}/asset_state.json');
+      expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
+      final state = File('${storage.path}/asset_sync_state.json');
       state.writeAsStringSync('{bad json');
       await expectLater(IcloudStorage.saveAssets([]), throwsFormatException);
       expect(state.readAsStringSync(), '{bad json');

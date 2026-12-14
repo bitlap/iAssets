@@ -1,6 +1,55 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "imageTooLarge": "Ảnh phải có dung lượng tối đa 20 MB",
+  "imageInvalid": "Không thể đọc ảnh này. Hãy chọn tệp ảnh hợp lệ.",
+  "syncAccountChanged": "Tài khoản iCloud đã thay đổi. Đồng bộ đã tạm dừng.",
+  "syncUseAccount": "Đồng bộ với tài khoản này",
+  "syncAccountMergeWarning":
+      "Dữ liệu cục bộ sẽ được hợp nhất với tài khoản iCloud hiện tại. Hãy xác nhận tài khoản này thuộc về bạn.",
+  "syncTradeConflict":
+      "Các giao dịch đồng thời xung đột. Hãy xem lại bản ghi trong Đồng bộ và khôi phục trước khi tiếp tục.",
+
+  "syncProfitHistory": "Lịch sử lãi/lỗ",
+  "syncDailyProfits": "Lịch sử lãi/lỗ hằng ngày",
+  "syncIntradayProfits": "Lịch sử lãi/lỗ trong ngày",
+  "syncProfitBaseline": "Mốc lãi/lỗ hôm nay",
+
+  "syncLastSuccess": "Lần đồng bộ thành công gần nhất",
+  "syncLastAttempt": "Lần thử đồng bộ gần nhất",
+  "syncTimeHint":
+      "Thời gian là của yêu cầu đồng bộ thủ công trên thiết bị này, không phải thời điểm thiết bị khác nhận dữ liệu.",
+  "syncTimeUnavailable": "Không có thông tin thời gian đồng bộ",
+
+  "syncRetryAction": "Đồng bộ lại",
+  "syncRetryDescription":
+      "Kết nối lại iCloud để tải lên thay đổi cục bộ và đọc cập nhật đám mây.",
+  "syncBackupDescription":
+      "Nếu không đọc được dữ liệu cục bộ, hãy khôi phục bản lưu đầy đủ gần nhất của nhóm này. Thay đổi sau đó có thể mất; bản gốc bị hỏng được giữ lại.",
+  "syncRestoreAction": "Khôi phục phiên bản này",
+  "syncRestoreDescription":
+      "Chỉ khôi phục bản ghi này về phiên bản đã chọn. Các bản ghi khác không đổi và các phiên bản được giữ lại vẫn còn.",
+  "syncRestoreDone": "Đã khôi phục",
+  "syncRetryDone":
+      "Yêu cầu đồng bộ đã hoàn tất. Hãy kiểm tra việc nhận dữ liệu trên thiết bị khác.",
+  "syncHoldingDetails": "Thông tin cổ phiếu",
+  "syncTrades": "Hoạt động cổ phiếu",
+  "syncCategories": "Danh mục tài sản",
+  "syncRecordType": "Loại hoạt động",
+
+  "syncStockRecoveryNotice":
+      "Thông tin cổ phiếu và các bản ghi liên quan được khôi phục riêng. Tổng được tính lại từ dữ liệu đã khôi phục.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Đồng bộ và khôi phục",
+  "syncVersions": "Các phiên bản xung đột đã lưu",
+  "syncRecoverPrevious": "Khôi phục bản sao cục bộ",
+  "syncRecoveryNotice":
+      "Các thay đổi xung đột được giữ lại. Chọn phiên bản để khôi phục.",
+  "syncCloudUnavailable": "iCloud không khả dụng. Dữ liệu cục bộ được giữ lại.",
+  "syncCloudPending": "Đang chờ tải dữ liệu từ iCloud.",
+  "syncLocalReady":
+      "Có thể đọc dữ liệu cục bộ. Hãy kiểm tra việc nhận trên từng thiết bị khác.",
+
   "appName": "iAssets",
   'btnSaving': 'Đang lưu…',
   'btnProcessing': 'Đang xử lý…',

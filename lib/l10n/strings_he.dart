@@ -1,6 +1,53 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "imageTooLarge": "גודל התמונות חייב להיות עד 20 MB",
+  "imageInvalid": "לא ניתן לקרוא תמונה זו. יש לבחור קובץ תמונה תקין.",
+  "syncAccountChanged": "חשבון iCloud השתנה. הסנכרון מושהה.",
+  "syncUseAccount": "סנכרון עם חשבון זה",
+  "syncAccountMergeWarning":
+      "הנתונים המקומיים ימוזגו עם חשבון iCloud הנוכחי. יש לאשר שהחשבון שייך לך.",
+  "syncTradeConflict":
+      "קיימת התנגשות בין עסקאות מקבילות. יש לבדוק את הרשומות בסנכרון ושחזור לפני ההמשך.",
+
+  "syncProfitHistory": "היסטוריית רווח והפסד",
+  "syncDailyProfits": "היסטוריית רווח והפסד יומית",
+  "syncIntradayProfits": "היסטוריית רווח והפסד תוך־יומית",
+  "syncProfitBaseline": "בסיס הרווח וההפסד להיום",
+
+  "syncLastSuccess": "סנכרון מוצלח אחרון",
+  "syncLastAttempt": "ניסיון סנכרון אחרון",
+  "syncTimeHint":
+      "הזמנים מתייחסים לבקשות ידניות במכשיר זה, ולא לקבלת הנתונים במכשירים אחרים.",
+  "syncTimeUnavailable": "זמני הסנכרון אינם זמינים",
+
+  "syncRetryAction": "סנכרון מחדש",
+  "syncRetryDescription":
+      "יש להתחבר מחדש ל-iCloud כדי להעלות שינויים מקומיים ולקרוא עדכונים מהענן.",
+  "syncBackupDescription":
+      "אם הנתונים המקומיים אינם ניתנים לקריאה, ניתן לשחזר את השמירה המלאה האחרונה של קבוצה זו. שינויים מאוחרים יותר עלולים לאבד; המקור הפגום יישמר.",
+  "syncRestoreAction": "שחזור גרסה זו",
+  "syncRestoreDescription":
+      "רק רשומה זו תשוחזר לגרסה שנבחרה. רשומות אחרות לא ישתנו והגרסאות השמורות יישארו.",
+  "syncRestoreDone": "שוחזר",
+  "syncRetryDone": "בקשת הסנכרון הושלמה. יש לוודא קבלה במכשירים האחרים.",
+  "syncHoldingDetails": "פרטי מניות",
+  "syncTrades": "פעילות מניות",
+  "syncCategories": "קטגוריות נכסים",
+  "syncRecordType": "סוג פעילות",
+
+  "syncStockRecoveryNotice":
+      "פרטי המניות והרשומות הקשורות משוחזרים בנפרד. הסכומים מחושבים מחדש מהנתונים ששוחזרו.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "סנכרון ושחזור",
+  "syncVersions": "גרסאות סותרות שנשמרו",
+  "syncRecoverPrevious": "שחזור גיבוי מקומי",
+  "syncRecoveryNotice": "השינויים הסותרים נשמרו. יש לבחור גרסה לשחזור.",
+  "syncCloudUnavailable": "iCloud אינו זמין. הנתונים המקומיים נשמרו.",
+  "syncCloudPending": "ממתינים להורדת נתונים מ-iCloud.",
+  "syncLocalReady":
+      "הנתונים המקומיים ניתנים לקריאה. יש לבדוק קבלה בכל מכשיר אחר.",
+
   "appName": "iAssets",
   'btnSaving': 'שומר…',
   'btnProcessing': 'מעבד…',

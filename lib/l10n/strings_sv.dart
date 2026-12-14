@@ -1,6 +1,57 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
+  "imageTooLarge": "Bilder får vara högst 20 MB",
+  "imageInvalid": "Bilden kan inte läsas. Välj en giltig bildfil.",
+  "syncAccountChanged":
+      "Ditt iCloud-konto har ändrats. Synkroniseringen är pausad.",
+  "syncUseAccount": "Synkronisera med detta konto",
+  "syncAccountMergeWarning":
+      "Lokala data slås ihop med det aktuella iCloud-kontot. Bekräfta att kontot tillhör dig.",
+  "syncTradeConflict":
+      "Samtidiga transaktioner står i konflikt. Granska posterna under Synkronisering och återställning innan du fortsätter.",
+
+  "syncProfitHistory": "Vinst-/förlusthistorik",
+  "syncDailyProfits": "Daglig vinst-/förlusthistorik",
+  "syncIntradayProfits": "Intradagshistorik för vinst/förlust",
+  "syncProfitBaseline": "Bas för dagens vinst/förlust",
+
+  "syncLastSuccess": "Senaste lyckade synkronisering",
+  "syncLastAttempt": "Senaste försök",
+  "syncTimeHint":
+      "Tiderna gäller manuella förfrågningar på denna enhet, inte mottagandet på andra enheter.",
+  "syncTimeUnavailable": "Synkroniseringstider är inte tillgängliga",
+
+  "syncRetryAction": "Synkronisera igen",
+  "syncRetryDescription":
+      "Anslut till iCloud igen för att ladda upp lokala ändringar och läsa molnuppdateringar.",
+  "syncBackupDescription":
+      "Om lokala data inte kan läsas, återställ den senaste fullständiga sparningen för denna grupp. Senare ändringar kan gå förlorade; det skadade originalet sparas.",
+  "syncRestoreAction": "Återställ denna version",
+  "syncRestoreDescription":
+      "Återställ endast denna post till vald version. Andra poster ändras inte och sparade versioner behålls.",
+  "syncRestoreDone": "Återställt",
+  "syncRetryDone":
+      "Synkroniseringsbegäran slutförd. Bekräfta mottagandet på andra enheter.",
+  "syncHoldingDetails": "Aktieuppgifter",
+  "syncTrades": "Aktieaktivitet",
+  "syncCategories": "Tillgångskategorier",
+  "syncRecordType": "Aktivitetstyp",
+
+  "syncStockRecoveryNotice":
+      "Aktieuppgifter och tillhörande poster återställs separat. Summorna räknas om från återställda data.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synkronisering och återställning",
+  "syncVersions": "Sparade konfliktversioner",
+  "syncRecoverPrevious": "Återställ lokal säkerhetskopia",
+  "syncRecoveryNotice":
+      "Motstridiga ändringar sparas. Välj den version som ska återställas.",
+  "syncCloudUnavailable":
+      "iCloud är inte tillgängligt. Lokala data finns kvar.",
+  "syncCloudPending": "Väntar på att data laddas ned från iCloud.",
+  "syncLocalReady":
+      "Lokala data är läsbara. Kontrollera mottagningen på varje annan enhet.",
+
   "appName": "iAssets",
   'btnSaving': 'Sparar…',
   'btnProcessing': 'Bearbetar…',

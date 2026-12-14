@@ -1,6 +1,57 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "imageTooLarge": "Imaginile trebuie să aibă cel mult 20 MB",
+  "imageInvalid": "Imaginea nu poate fi citită. Alege un fișier imagine valid.",
+  "syncAccountChanged":
+      "Contul iCloud s-a schimbat. Sincronizarea este întreruptă.",
+  "syncUseAccount": "Sincronizează cu acest cont",
+  "syncAccountMergeWarning":
+      "Datele locale vor fi îmbinate cu actualul cont iCloud. Confirmă că acest cont îți aparține.",
+  "syncTradeConflict":
+      "Tranzacțiile simultane sunt în conflict. Verifică înregistrările în Sincronizare și recuperare înainte de a continua.",
+
+  "syncProfitHistory": "Istoric profit/pierdere",
+  "syncDailyProfits": "Istoric zilnic profit/pierdere",
+  "syncIntradayProfits": "Istoric intrazilnic profit/pierdere",
+  "syncProfitBaseline": "Baza profitului/pierderii de astăzi",
+
+  "syncLastSuccess": "Ultima sincronizare reușită",
+  "syncLastAttempt": "Ultima încercare",
+  "syncTimeHint":
+      "Orele indică cereri manuale pe acest dispozitiv, nu primirea datelor pe celelalte.",
+  "syncTimeUnavailable": "Orele sincronizării nu sunt disponibile",
+
+  "syncRetryAction": "Sincronizează din nou",
+  "syncRetryDescription":
+      "Reconectează iCloud pentru a încărca modificările locale și a citi actualizările din cloud.",
+  "syncBackupDescription":
+      "Dacă datele locale nu pot fi citite, restaurează ultima salvare completă a acestui grup. Modificările ulterioare pot fi pierdute; originalul deteriorat este păstrat.",
+  "syncRestoreAction": "Restaurează această versiune",
+  "syncRestoreDescription":
+      "Restaurează doar această înregistrare la versiunea aleasă. Celelalte nu se schimbă, iar versiunile păstrate rămân disponibile.",
+  "syncRestoreDone": "Restaurat",
+  "syncRetryDone":
+      "Cererea de sincronizare s-a încheiat. Confirmă primirea pe celelalte dispozitive.",
+  "syncHoldingDetails": "Detalii acțiuni",
+  "syncTrades": "Activitatea acțiunilor",
+  "syncCategories": "Categorii de active",
+  "syncRecordType": "Tip de activitate",
+
+  "syncStockRecoveryNotice":
+      "Detaliile acțiunilor și înregistrările asociate sunt restabilite separat. Totalurile sunt recalculate din datele restabilite.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Sincronizare și recuperare",
+  "syncVersions": "Versiuni în conflict păstrate",
+  "syncRecoverPrevious": "Restaurează copia locală",
+  "syncRecoveryNotice":
+      "Modificările în conflict sunt păstrate. Alege versiunea de restabilit.",
+  "syncCloudUnavailable":
+      "iCloud nu este disponibil. Datele locale sunt păstrate.",
+  "syncCloudPending": "Se așteaptă descărcarea datelor din iCloud.",
+  "syncLocalReady":
+      "Datele locale pot fi citite. Verifică primirea pe fiecare alt dispozitiv.",
+
   "appName": "iAssets",
   'btnSaving': 'Se salvează…',
   'btnProcessing': 'Se procesează…',

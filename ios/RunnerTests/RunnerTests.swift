@@ -6,6 +6,102 @@ import StoreKit
 
 class RunnerTests: XCTestCase {
 
+  func testCloudReplicaReplacementAndControlledPaths() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let device = UUID().uuidString
+    try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "{\"revision\":1}")
+    try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "{\"revision\":2}")
+    let target = root.appendingPathComponent("stock_state.json.replicas/" + device + ".json")
+    XCTAssertEqual(try String(contentsOf: target, encoding: .utf8), "{\"revision\":2}")
+    try StorageCloudBridge.writeReplica(root: root, name: "profit_sync_state.json", device: device, content: "{\"revision\":1}")
+    XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("profit_sync_state.json.replicas/" + device + ".json").path))
+    XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "../settings.json", device: device, content: "{}"))
+    XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: "../outside", content: "{}"))
+    XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "[]"))
+    XCTAssertEqual(try String(contentsOf: target, encoding: .utf8), "{\"revision\":2}")
+  }
+
+  func testCloudIdentityComparesDecodedTokensAndPreservesOnSignOut() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let file = root.appendingPathComponent("sync_account_identity.plist")
+    let first = try StorageCloudBridge.accountIdentity(token: NSString(string: "account-a"), at: file)
+    XCTAssertNotNil(first)
+    XCTAssertEqual(try StorageCloudBridge.accountIdentity(token: NSString(string: "account-a"), at: file), first)
+    XCTAssertNil(try StorageCloudBridge.accountIdentity(token: nil, at: file))
+    XCTAssertEqual(try StorageCloudBridge.accountIdentity(token: NSString(string: "account-a"), at: file), first)
+    XCTAssertNotEqual(try StorageCloudBridge.accountIdentity(token: NSString(string: "account-b"), at: file), first)
+    XCTAssertEqual(try root.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup, true)
+  }
+
+  func testCloudAccountBoundaryGuardsReadsAndWrites() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let device = UUID().uuidString
+    try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "{}", expectedAccount: "old", identity: { "old" })
+    XCTAssertEqual(try StorageCloudBridge.readReplica(root: root, name: "stock_state.json", leaf: device + ".json", expectedAccount: "old", identity: { "old" }), "{}")
+    XCTAssertThrowsError(try StorageCloudBridge.readReplica(root: root, name: "stock_state.json", leaf: device + ".json", expectedAccount: "old", identity: { "new" }))
+    XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "{\"changed\":true}", expectedAccount: "old", identity: { "new" }))
+    XCTAssertThrowsError(try StorageCloudBridge.readReplica(root: root, name: "stock_state.json", leaf: "../outside.json", expectedAccount: "old", identity: { "old" }))
+    var checks = 0
+    XCTAssertThrowsError(try StorageCloudBridge.readReplica(root: root, name: "stock_state.json", leaf: device + ".json", expectedAccount: "old", identity: { checks += 1; return checks == 1 ? "old" : "new" }))
+    let target = root.appendingPathComponent("stock_state.json.replicas/" + device + ".json")
+    XCTAssertEqual(try String(contentsOf: target, encoding: .utf8), "{}")
+  }
+
+  func testCloudPreparationDoesNotRequireDownloadingLocalFiles() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    try Data("[]".utf8).write(to: root.appendingPathComponent("stocks.json"))
+    XCTAssertTrue(["profit_history_daily.json", "profit_history_intraday.json", "today_baseline.json"].allSatisfy { StorageCloudBridge.legacyNames.contains($0) })
+    let result = try StorageCloudBridge.prepare(root)
+    XCTAssertEqual(result["protocol"] as? Int, 1)
+    XCTAssertEqual(result["pending"] as? Bool, false)
+  }
+
+  func testSyncIdentityIsStableAndDoesNotMigrateOrSynchronize() throws {
+    var saved: Data?
+    let read: (CFDictionary, UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus = { _, result in
+      guard let saved else { return errSecItemNotFound }
+      result?.pointee = saved as CFData
+      return errSecSuccess
+    }
+    let add: (CFDictionary, UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus = { attributes, _ in
+      let attributes = attributes as NSDictionary
+      XCTAssertEqual(attributes[kSecAttrAccessible] as? String, kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String)
+      XCTAssertEqual(attributes[kSecAttrSynchronizable] as? Bool, false)
+      saved = attributes[kSecValueData] as? Data
+      return errSecSuccess
+    }
+    let first = try StorageCloudBridge.deviceIdentity(read: read, add: add)
+    let components = first.split(separator: "_")
+    XCTAssertEqual(components.count, 2)
+    XCTAssertTrue(components.allSatisfy { UUID(uuidString: String($0)) != nil })
+    XCTAssertEqual(try StorageCloudBridge.deviceIdentity(read: read, add: add), first)
+  }
+
+  func testUnavailableKeychainDoesNotInventPersistentIdentity() {
+    XCTAssertThrowsError(try StorageCloudBridge.deviceIdentity(read: { _, _ in errSecMissingEntitlement }, add: { _, _ in
+      XCTFail("A failed read must not replace an existing identity")
+      return errSecSuccess
+    }))
+  }
+
+  func testSyncInstallationMarkerIsExcludedFromBackupAndRotatesAfterRemoval() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let first = try StorageCloudBridge.installationIdentity(at: root)
+    XCTAssertEqual(try StorageCloudBridge.installationIdentity(at: root), first)
+    let file = root.appendingPathComponent("sync_installation.id")
+    XCTAssertEqual(try file.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup, true)
+    try FileManager.default.removeItem(at: file)
+    XCTAssertNotEqual(try StorageCloudBridge.installationIdentity(at: root), first)
+  }
+
   private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
   func testLegacyCutoffIsStrictAndProductionOnly() {

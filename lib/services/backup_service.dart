@@ -9,8 +9,10 @@ import 'settings_service.dart';
 import 'pro_service.dart';
 import 'backup_export_policy.dart';
 import '../services/serde/converters.dart';
+import 'serde/replicated_document.dart';
+import 'serde/reliable_profit_store.dart';
 
-/// 将股票、操作/股息记录、手动资产及设置合并为 JSON 备份。
+/// 将股票、操作/股息记录、盈亏历史、手动资产及设置合并为 JSON 备份。
 /// 不包含交易所凭据/余额、Pro 凭据或本机隐私偏好。
 class BackupService {
   BackupService._();
@@ -33,6 +35,8 @@ class BackupService {
       'operationRecords': recordsToJson(operationRecords),
       'dividendRecords': dividendRecordsToJson(dividendRecords),
       'settings': settings,
+      'profitHistory': await IcloudStorage.exportProfitHistory(),
+      'syncRecovery': await IcloudStorage.exportRecoveryArchive(),
       'assets': assetsToJson(assets),
       'assetActivity': (await IcloudStorage.loadAssetActivity())
           .map((r) => r.toJson())
@@ -51,7 +55,7 @@ class BackupService {
       final destination = await BackupExportPolicy.destination(path);
       if (destination == null) {
         if (throwOnError) {
-          throw const FormatException('Protected export destination');
+          throw const ProtectedBackupDestination();
         }
         return false;
       }
@@ -99,6 +103,15 @@ class BackupService {
         return false;
       }
 
+      // 图片字段与股票正文先校验，坏图片备份不能覆盖现有回滚备份。
+      final importedStocks = data['stocks'] == null
+          ? null
+          : stocksFromJson(
+              (data['stocks'] as List)
+                  .map((r) => (r as Map).cast<String, dynamic>())
+                  .toList(),
+            );
+
       // 校正快照必须先完整解析，不能先覆盖股票再发现记录损坏。
       final importedOperations = data['operationRecords'] == null
           ? null
@@ -117,68 +130,94 @@ class BackupService {
                   .toList(),
             );
 
-      // 备份当前数据到 .bak
-      await _backupCurrent();
-      ProService.instance.requirePro();
+      final importedAssets = data['assets'] == null
+          ? null
+          : assetsFromJson(
+              (data['assets'] as List)
+                  .map((e) => (e as Map).cast<String, dynamic>())
+                  .toList(),
+            );
+      final importedActivity = data['assetActivity'] == null
+          ? <AssetActivity>[]
+          : (data['assetActivity'] as List)
+                .map(
+                  (r) => AssetActivity.fromJson(
+                    (r as Map).cast<String, dynamic>(),
+                  ),
+                )
+                .toList();
+      if (data['settings'] != null &&
+          data['settings'] is! Map<String, dynamic>) {
+        throw const FormatException('Invalid imported settings');
+      }
+      // 拒绝 NaN、Infinity 和不能序列化的备份对象，再创建回滚备份。
+      jsonEncode(data);
 
-      // 导入股票
-      if (data['stocks'] != null) {
-        final stocks = (data['stocks'] as List)
-            .map((e) => e as Map<String, dynamic>)
-            .toList();
-        final stocksJson = stocksFromJson(stocks);
-        await IcloudStorage.saveStocks(
-          stocksJson,
-          null, // 不在此处写操作记录
-          null, // 不在此处写派息记录
+      if (data['profitHistory'] != null) {
+        ReliableProfitStore.parseBackup(
+          (data['profitHistory'] as Map).cast<String, dynamic>(),
         );
       }
 
-      // 导入操作记录
-      if (data['operationRecords'] != null) {
-        final ops = importedOperations!;
-        // 同时导入股票时使用备份原始快照，避免旧校正混入新备份。
-        final stocks = data['stocks'] != null
-            ? stocksFromJson(
-                (data['stocks'] as List)
-                    .map((r) => (r as Map).cast<String, dynamic>())
-                    .toList(),
-              )
-            : (await IcloudStorage.loadStocks()).$1;
-        await IcloudStorage.saveStocks(stocks, ops, null);
+      if (data['syncRecovery'] != null) {
+        final archive = (data['syncRecovery'] as Map).cast<String, dynamic>();
+        for (final scope in archive.values) {
+          ReplicatedDocument.fromJson({
+            'schema': 1,
+            'records': <String, dynamic>{},
+            'conflicts': scope,
+          });
+        }
       }
 
-      // 导入派息记录
-      if (data['dividendRecords'] != null) {
-        final divs = importedDividends!;
-        final (stocks, ops, _) = await IcloudStorage.loadStocks();
-        await IcloudStorage.saveStocks(stocks, ops, divs);
-      }
+      // 原子导入期间暂停云端发布，进程中断由日志恢复。
+      await IcloudStorage.importAtomically(() async {
+        // 备份当前数据到 .bak
+        await _backupCurrent();
+        ProService.instance.requirePro();
 
-      // 导入设置
-      if (data['settings'] != null) {
-        final settings = data['settings'] as Map<String, dynamic>;
-        await SettingsService.applyAll(settings);
-      }
+        if (data['stocks'] != null ||
+            data['operationRecords'] != null ||
+            data['dividendRecords'] != null) {
+          final current = data['stocks'] == null
+              ? await IcloudStorage.loadStocks()
+              : null;
+          final stocks = importedStocks ?? current!.$1;
+          await IcloudStorage.saveStocks(
+            stocks,
+            importedOperations,
+            importedDividends,
+          );
+        }
 
-      // 导入资产
-      if (data['assets'] != null) {
-        final assetsList = (data['assets'] as List)
-            .map((e) => e as Map<String, dynamic>)
-            .toList();
-        final assets = assetsFromJson(assetsList);
-        await IcloudStorage.saveAssets(
-          assets,
-          requireSuccess: true,
-          restoredActivity: (data['assetActivity'] as List? ?? [])
-              .map(
-                (r) =>
-                    AssetActivity.fromJson((r as Map).cast<String, dynamic>()),
-              )
-              .toList(),
-        );
-      }
+        // 导入设置
+        if (data['settings'] != null) {
+          final settings = data['settings'] as Map<String, dynamic>;
+          await SettingsService.applyAll(settings);
+        }
 
+        // 导入资产
+        if (data['assets'] != null) {
+          await IcloudStorage.saveAssets(
+            importedAssets!,
+            requireSuccess: true,
+            restoredActivity: importedActivity,
+          );
+        }
+
+        if (data['profitHistory'] is Map) {
+          await IcloudStorage.importProfitHistory(
+            (data['profitHistory'] as Map).cast<String, dynamic>(),
+          );
+        }
+
+        if (data['syncRecovery'] is Map) {
+          await IcloudStorage.importRecoveryArchive(
+            (data['syncRecovery'] as Map).cast<String, dynamic>(),
+          );
+        }
+      });
+      await IcloudStorage.syncAfterImport();
       return true;
     } catch (e) {
       debugPrint('[Backup] ===> 导入失败: $e');
@@ -195,7 +234,9 @@ class BackupService {
       final dir = await getApplicationDocumentsDirectory();
       final file = File('${dir.path}/backup.bak');
       ProService.instance.requirePro();
-      await file.writeAsString(jsonStr);
+      final pending = File('${file.path}.tmp');
+      await pending.writeAsString(jsonStr, flush: true);
+      await pending.rename(file.path);
     } catch (e) {
       debugPrint('[Backup] ===> 备份当前数据失败: $e');
       rethrow;
@@ -210,7 +251,8 @@ class BackupService {
         data['operationRecords'] != null ||
         data['dividendRecords'] != null ||
         data['settings'] != null ||
-        data['assets'] != null;
+        data['assets'] != null ||
+        data['profitHistory'] != null;
   }
 
   /// 检查是否有可用于回滚的备份

@@ -1,5 +1,54 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "imageTooLarge": "Images must be 20 MB or smaller",
+  "imageInvalid": "This image cannot be read. Choose a valid image file.",
+  "syncAccountChanged": "Your iCloud account changed. Sync is paused.",
+  "syncUseAccount": "Sync with this account",
+  "syncAccountMergeWarning":
+      "This will merge local data with the current iCloud account. Confirm that this account belongs to you.",
+  "syncTradeConflict":
+      "Concurrent trades conflict. Review the records in Sync & Recovery before trading again.",
+
+  "syncProfitHistory": "Profit/loss history",
+  "syncDailyProfits": "Daily profit/loss history",
+  "syncIntradayProfits": "Intraday profit/loss history",
+  "syncProfitBaseline": "Today's profit/loss baseline",
+
+  "syncLastSuccess": "Last successful sync",
+  "syncLastAttempt": "Last sync attempt",
+  "syncTimeHint":
+      "Times refer to manual resync requests on this device, not receipt of data on other devices.",
+  "syncTimeUnavailable": "Sync times are unavailable",
+
+  "syncRetryAction": "Sync again",
+  "syncRetryDescription":
+      "Reconnect to iCloud, upload local changes and read cloud updates.",
+  "syncBackupDescription":
+      "If local data cannot be read, restore the last complete save for this data group. Later changes may be lost; the damaged original is kept.",
+  "syncRestoreAction": "Restore this version",
+  "syncRestoreDescription":
+      "Restore only this record to the selected version. Other records stay unchanged and retained versions are kept.",
+  "syncRestoreDone": "Restored",
+  "syncRetryDone":
+      "Sync request completed. Confirm receipt on your other devices.",
+  "syncHoldingDetails": "Stock details",
+  "syncTrades": "Stock activity",
+  "syncCategories": "Asset categories",
+  "syncRecordType": "Activity type",
+
+  "syncStockRecoveryNotice":
+      "Stock details and related records are restored separately. Totals are recalculated from the restored data.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Sync and recovery",
+  "syncVersions": "Saved conflict versions",
+  "syncRecoverPrevious": "Restore local backup",
+  "syncRecoveryNotice":
+      "Conflicting changes are retained below. Select a version to restore.",
+  "syncCloudUnavailable": "iCloud is unavailable. Local data is kept.",
+  "syncCloudPending": "Waiting for iCloud to download data.",
+  "syncLocalReady":
+      "Local data is readable. Check each other device to confirm receipt.",
+
   // 应用通用文案
   'appName': 'Stocks',
   'btnSaving': 'Saving…',

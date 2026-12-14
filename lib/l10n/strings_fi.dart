@@ -1,6 +1,57 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "imageTooLarge": "Kuvien koko saa olla enintään 20 Mt",
+  "imageInvalid": "Kuvaa ei voi lukea. Valitse kelvollinen kuvatiedosto.",
+  "syncAccountChanged":
+      "iCloud-tilisi on vaihtunut. Synkronointi on keskeytetty.",
+  "syncUseAccount": "Synkronoi tällä tilillä",
+  "syncAccountMergeWarning":
+      "Paikalliset tiedot yhdistetään nykyiseen iCloud-tiliin. Vahvista, että tili kuuluu sinulle.",
+  "syncTradeConflict":
+      "Samanaikaiset kaupat ovat ristiriidassa. Tarkista tietueet kohdassa Synkronointi ja palautus ennen jatkamista.",
+
+  "syncProfitHistory": "Voitto-/tappiohistoria",
+  "syncDailyProfits": "Päivittäinen voitto-/tappiohistoria",
+  "syncIntradayProfits": "Päivänsisäinen voitto-/tappiohistoria",
+  "syncProfitBaseline": "Tämän päivän voiton/tappion vertailutaso",
+
+  "syncLastSuccess": "Viimeisin onnistunut synkronointi",
+  "syncLastAttempt": "Viimeisin yritys",
+  "syncTimeHint":
+      "Ajat koskevat tämän laitteen manuaalisia pyyntöjä, eivät tietojen vastaanottoa muilla laitteilla.",
+  "syncTimeUnavailable": "Synkronointiajat eivät ole saatavilla",
+
+  "syncRetryAction": "Synkronoi uudelleen",
+  "syncRetryDescription":
+      "Yhdistä iCloudiin uudelleen, lähetä paikalliset muutokset ja lue pilvipäivitykset.",
+  "syncBackupDescription":
+      "Jos paikallisia tietoja ei voi lukea, palauta tämän ryhmän viimeisin täydellinen tallennus. Myöhemmät muutokset voivat kadota; vioittunut alkuperäinen säilytetään.",
+  "syncRestoreAction": "Palauta tämä versio",
+  "syncRestoreDescription":
+      "Palauta vain tämä tietue valittuun versioon. Muut tietueet eivät muutu ja säilytetyt versiot jäävät talteen.",
+  "syncRestoreDone": "Palautettu",
+  "syncRetryDone":
+      "Synkronointipyyntö valmis. Tarkista vastaanotto muilta laitteilta.",
+  "syncHoldingDetails": "Osakkeen tiedot",
+  "syncTrades": "Osaketapahtumat",
+  "syncCategories": "Varallisuusluokat",
+  "syncRecordType": "Tapahtumatyyppi",
+
+  "syncStockRecoveryNotice":
+      "Osaketiedot ja niihin liittyvät merkinnät palautetaan erikseen. Summat lasketaan uudelleen palautetuista tiedoista.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synkronointi ja palautus",
+  "syncVersions": "Tallennetut ristiriitaiset versiot",
+  "syncRecoverPrevious": "Palauta paikallinen varmuuskopio",
+  "syncRecoveryNotice":
+      "Ristiriitaiset muutokset säilytetään. Valitse palautettava versio.",
+  "syncCloudUnavailable":
+      "iCloud ei ole käytettävissä. Paikalliset tiedot säilytetään.",
+  "syncCloudPending": "Odotetaan tietojen lataamista iCloudista.",
+  "syncLocalReady":
+      "Paikalliset tiedot ovat luettavissa. Tarkista vastaanotto jokaiselta muulta laitteelta.",
+
   "appName": "iAssets",
   'btnSaving': 'Tallennetaan…',
   'btnProcessing': 'Käsitellään…',

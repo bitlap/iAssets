@@ -1,3 +1,4 @@
+import '../services/serde/replicated_document.dart' show newStorageId;
 import 'trade_action.dart';
 export 'trade_action.dart';
 import 'package:assets/utils/currency_util.dart';
@@ -19,6 +20,8 @@ class StockModel {
   final double profitLossPercent;
   final double profitLossAmount; // 股票自身币种盈亏
   final bool isPositive;
+  final bool customLogoSpecified; // 区分旧数据未迁移与明确未设置图片
+  final String? customLogo; // 自定义图片：有尺寸上限的 PNG Base64，随股票资料同步/备份
   final String? logoUrl; // 图标地址
   final String marketType; // 接口原始市场名称，展示时本地化，筛选时精确匹配
   final double changePercent; // 日涨跌幅（%）
@@ -26,6 +29,7 @@ class StockModel {
   String get currency =>
       _currency ?? CurrencyUtil.currencyForMarket(marketType);
   final String secid; // 东方财富 secid（用于获取行情）
+  final bool hasTradeConflict;
   final bool isCustom; // 自定义股票不参与在线行情刷新
 
   StockModel({
@@ -39,11 +43,14 @@ class StockModel {
     required this.profitLossAmount,
     required this.isPositive,
     this.logoUrl,
+    this.customLogo,
+    this.customLogoSpecified = false,
     String marketType = MarketUtil.searchMarketUS,
     this.changePercent = 0.0,
     this._currency,
     required this.secid,
     this.isCustom = false,
+    this.hasTradeConflict = false,
   }) : originalCompanyName = companyName,
        marketType = isCustom
            ? marketType
@@ -61,11 +68,14 @@ class StockModel {
     double? profitLossAmount,
     bool? isPositive,
     String? logoUrl,
+    String? customLogo,
+    bool? customLogoSpecified,
     String? marketType,
     double? changePercent,
     String? currency,
     String? secid,
     bool? isCustom,
+    bool? hasTradeConflict,
   }) {
     return StockModel(
       symbol: symbol ?? this.symbol,
@@ -78,17 +88,23 @@ class StockModel {
       profitLossAmount: profitLossAmount ?? this.profitLossAmount,
       isPositive: isPositive ?? this.isPositive,
       logoUrl: logoUrl ?? this.logoUrl,
+      customLogo: customLogo ?? this.customLogo,
+      customLogoSpecified:
+          customLogoSpecified ??
+          (customLogo != null || this.customLogoSpecified),
       marketType: marketType ?? this.marketType,
       changePercent: changePercent ?? this.changePercent,
       currency: currency ?? this.currency,
       secid: secid ?? this.secid,
       isCustom: isCustom ?? this.isCustom,
+      hasTradeConflict: hasTradeConflict ?? this.hasTradeConflict,
     );
   }
 }
 
 /// 操作记录模型
 class OperationRecord {
+  final String id;
   final DateTime date; // 创建时间
   final DateTime operationTime; // 操作时间（含时分秒，编辑时更新）
   final String type;
@@ -101,6 +117,7 @@ class OperationRecord {
   bool get isAdjustment => adjustment != null;
 
   OperationRecord({
+    String? id,
     required this.date,
     DateTime? operationTime,
     required this.type,
@@ -110,7 +127,8 @@ class OperationRecord {
     required this.shares,
     this.fee = 0.0,
     this.adjustment,
-  }) : operationTime = operationTime ?? DateTime.now();
+  }) : id = id ?? newStorageId(),
+       operationTime = operationTime ?? DateTime.now();
 
   /// 复制并修改
   OperationRecord copyWith({
@@ -125,6 +143,7 @@ class OperationRecord {
     PositionAdjustment? adjustment,
   }) {
     return OperationRecord(
+      id: id,
       date: date ?? this.date,
       operationTime: operationTime ?? DateTime.now(),
       type: type ?? this.type,
@@ -191,6 +210,7 @@ class PositionAdjustment {
 
 /// 股息记录模型
 class DividendRecord {
+  final String id;
   final String? announcementId; // 关联公告，避免同一期重复登记；旧记录可为空。
   final double? receivedAmount; // 券商实际税后到账额，为空时按股数与税率计算。
   final DateTime date; // 派息日期（仅日期）
@@ -201,6 +221,7 @@ class DividendRecord {
   final String currency;
 
   DividendRecord({
+    String? id,
     this.announcementId,
     this.receivedAmount,
     required this.date,
@@ -209,7 +230,8 @@ class DividendRecord {
     required this.shares,
     this.taxRate = 0.1,
     required this.currency,
-  }) : operationTime = operationTime ?? DateTime.now() {
+  }) : id = id ?? newStorageId(),
+       operationTime = operationTime ?? DateTime.now() {
     if (receivedAmount != null &&
         (!receivedAmount!.isFinite || receivedAmount! < 0)) {
       throw const FormatException('Invalid received dividend amount');
@@ -234,6 +256,7 @@ class DividendRecord {
     String? currency,
   }) {
     return DividendRecord(
+      id: id,
       announcementId: announcementId,
       receivedAmount: clearReceivedAmount
           ? null

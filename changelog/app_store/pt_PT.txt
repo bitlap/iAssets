@@ -10,7 +10,7 @@ Funcionalidades principais
 
 Privacidade e experiência
 • Proteja a app com Face ID / Touch ID e oculte os valores com um toque
-• Sincronize ações, ativos introduzidos manualmente e definições através do iCloud; as credenciais de cripto ficam apenas no dispositivo
+• Sincronize ações (incluindo imagens personalizadas), histórico de ganhos/perdas, ativos manuais e definições através do iCloud. Volte a sincronizar ou resolva conflitos nas Definições; as credenciais de cripto ficam apenas no dispositivo.
 • Consulte os seus ativos com widgets no ecrã principal e no ecrã bloqueado
 • Use as funcionalidades básicas gratuitamente ou desbloqueie o Pro com uma assinatura ou compra vitalícia
 

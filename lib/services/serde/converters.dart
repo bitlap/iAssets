@@ -1,3 +1,5 @@
+import '../../utils/custom_stock_image.dart';
+import 'replicated_document.dart' show storageFingerprint;
 import 'package:assets/config/app_config.dart';
 
 import '../../models/stock_model.dart';
@@ -17,6 +19,8 @@ List<Map<String, dynamic>> stocksToJson(List<StockModel> stocks) {
           'profitLossAmount': s.profitLossAmount,
           'isPositive': s.isPositive,
           'logoUrl': s.logoUrl,
+          if (s.isCustom && (s.customLogo != null || s.customLogoSpecified))
+            'customLogo': s.customLogo,
           'marketType': s.marketType,
           'changePercent': s.changePercent,
           'currency': s.currency,
@@ -43,6 +47,8 @@ List<StockModel> stocksFromJson(List<Map<String, dynamic>> json) {
           profitLossAmount: (j['profitLossAmount'] as num).toDouble(),
           isPositive: j['isPositive'] as bool,
           logoUrl: j['logoUrl'] as String?,
+          customLogo: _customLogoFromJson(j),
+          customLogoSpecified: j.containsKey('customLogo'),
           marketType: j['marketType'] as String,
           changePercent: (j['changePercent'] as num).toDouble(),
           currency: j['currency'] as String?,
@@ -51,6 +57,16 @@ List<StockModel> stocksFromJson(List<Map<String, dynamic>> json) {
         ),
       )
       .toList();
+}
+
+String? _customLogoFromJson(Map<String, dynamic> json) {
+  final value = json['customLogo'];
+  if (value == null) return null;
+  if (json['isCustom'] != true || value is! String) {
+    throw const FormatException('Invalid custom stock image');
+  }
+  CustomStockImage.decode(value);
+  return value;
 }
 
 List<Map<String, dynamic>> recordsToJson(
@@ -64,6 +80,7 @@ List<Map<String, dynamic>> recordsToJson(
           'records': e.value
               .map(
                 (r) => {
+                  'id': r.id,
                   'date': r.date.toIso8601String(),
                   'operationTime': r.operationTime.toIso8601String(),
                   'type': r.type,
@@ -87,6 +104,10 @@ Map<String, List<OperationRecord>> recordsFromJson(
 ) {
   final map = <String, List<OperationRecord>>{};
   for (final entry in json) {
+    if (map.containsKey(entry['symbol'])) {
+      throw const FormatException('Duplicate record group');
+    }
+    final occurrences = <String, int>{};
     for (final record in entry['records'] as List) {
       if ((record['action'] == 'adjust' ||
               record['type'] == 'positionAdjustment') &&
@@ -97,6 +118,12 @@ Map<String, List<OperationRecord>> recordsFromJson(
     map[entry['symbol'] as String] = (entry['records'] as List)
         .map(
           (r) => OperationRecord(
+            id: _recordId(
+              'op',
+              entry['symbol'] as String,
+              r as Map,
+              occurrences,
+            ),
             date: r.containsKey('date')
                 ? DateTime.parse(r['date'] as String)
                 : DateTime.now(),
@@ -132,6 +159,7 @@ List<Map<String, dynamic>> dividendRecordsToJson(
           'records': e.value
               .map(
                 (r) => {
+                  'id': r.id,
                   'date': r.date.toIso8601String(),
                   'operationTime': r.operationTime.toIso8601String(),
                   'amount': r.amount,
@@ -155,7 +183,42 @@ List<Map<String, dynamic>> assetsToJson(List<AssetBase> assets) {
 }
 
 List<AssetBase> assetsFromJson(List<Map<String, dynamic>> json) {
-  return json.map((j) => AssetBase.fromJson(j)).toList();
+  return json.map((j) {
+    final id = j['id'];
+    final type = j['type'] ?? 'cash';
+    if (id is! String ||
+        id.isEmpty ||
+        !AssetType.values.any((v) => v.name == type)) {
+      throw const FormatException('Invalid asset identity or type');
+    }
+    final fields = switch (type) {
+      'timeDeposit' => ['principal'],
+      'wealthProduct' => ['shares', 'nav'],
+      _ => ['balance'],
+    };
+    for (final key in fields) {
+      final value = j[key];
+      if (value is! num || !value.isFinite) {
+        throw const FormatException('Invalid asset amount');
+      }
+    }
+    if (type == 'timeDeposit') {
+      if (j['annualRate'] != null &&
+          (j['annualRate'] is! num || !(j['annualRate'] as num).isFinite)) {
+        throw const FormatException('Invalid deposit rate');
+      }
+      if (j['durationMonths'] != null &&
+          (j['durationMonths'] is! int || (j['durationMonths'] as int) <= 0)) {
+        throw const FormatException('Invalid deposit duration');
+      }
+      if (j['autoRenew'] == true &&
+          (j['startDate'] is! String ||
+              DateTime.tryParse(j['startDate'] as String) == null)) {
+        throw const FormatException('Missing renewal start date');
+      }
+    }
+    return AssetBase.fromJson(j);
+  }).toList();
 }
 
 Map<String, List<DividendRecord>> dividendRecordsFromJson(
@@ -163,9 +226,19 @@ Map<String, List<DividendRecord>> dividendRecordsFromJson(
 ) {
   final map = <String, List<DividendRecord>>{};
   for (final entry in json) {
+    if (map.containsKey(entry['symbol'])) {
+      throw const FormatException('Duplicate record group');
+    }
+    final occurrences = <String, int>{};
     map[entry['symbol'] as String] = (entry['records'] as List)
         .map(
           (r) => DividendRecord(
+            id: _recordId(
+              'div',
+              entry['symbol'] as String,
+              r as Map,
+              occurrences,
+            ),
             receivedAmount: (r['receivedAmount'] as num?)?.toDouble(),
             announcementId: r['announcementId'] as String?,
             date: r.containsKey('date')
@@ -185,4 +258,27 @@ Map<String, List<DividendRecord>> dividendRecordsFromJson(
         .toList();
   }
   return map;
+}
+
+String _recordId(
+  String kind,
+  String symbol,
+  Map record,
+  Map<String, int> occurrences,
+) {
+  final id = record['id'];
+  if (id != null) {
+    if (id is! String || id.isEmpty) {
+      throw const FormatException('Invalid record identity');
+    }
+    return id;
+  }
+  // 完全相同的旧记录也分别保留；同一份旧备份在不同设备迁移得到相同 ID。
+  final hash = storageFingerprint({
+    'kind': kind,
+    'symbol': symbol,
+    'record': record,
+  });
+  final occurrence = occurrences.update(hash, (n) => n + 1, ifAbsent: () => 0);
+  return 'legacy-$hash-$occurrence';
 }

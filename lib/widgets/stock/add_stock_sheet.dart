@@ -1,3 +1,4 @@
+import '../../utils/custom_stock_image.dart';
 import '../common/app_borders.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
@@ -163,6 +164,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     final shares = CurrencyUtil.parseInput(_sharesController.text);
     final price = CurrencyUtil.parseInput(_priceController.text);
     return !_saving &&
+        !_pickingImage &&
         _nameController.text.trim().isNotEmpty &&
         code.isNotEmpty &&
         !widget.existingSymbols.any(
@@ -213,7 +215,12 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
         ],
       );
       final file = files.firstOrNull;
-      return file?.readAsBytes();
+      if (file == null) return null;
+      final length = await file.length();
+      if (length != null && length > CustomStockImage.maxSourceBytes) {
+        throw const CustomStockImageException(CustomStockImageFailure.tooLarge);
+      }
+      return file.readAsBytes();
     });
   }
 
@@ -222,10 +229,17 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     setState(() => _pickingImage = true);
     try {
       final bytes = await pick();
-      if (bytes != null && mounted) setState(() => _imageBytes = bytes);
-    } catch (_) {
+      if (bytes != null) {
+        final normalized = await CustomStockImage.normalize(bytes);
+        if (mounted) setState(() => _imageBytes = normalized);
+      }
+    } catch (error) {
       if (mounted) {
-        CenterToast.error(context, StockConfig.customStockImageFailed);
+        CenterToast.failure(
+          context,
+          error,
+          message: StockConfig.customStockImageFailed,
+        );
       }
     } finally {
       if (mounted) setState(() => _pickingImage = false);

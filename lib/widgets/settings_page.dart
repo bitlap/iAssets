@@ -1,3 +1,4 @@
+import 'sync_recovery_page.dart';
 import 'dart:async';
 import 'common/app_borders.dart';
 import 'common/app_tap_surface.dart';
@@ -56,7 +57,7 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _isSortExpanded = false;
   String _selectedSortColumn = 'holdings';
   bool _isSortAscending = false;
-  bool _syncSettings = true;
+  bool _syncSettings = SettingsService.cachedSyncEnabled;
   bool _isFeeExpanded = false;
   String _selectedFeeType = SettingsService.feeTypePercentage;
   late TextEditingController _feeValueController;
@@ -912,6 +913,17 @@ class _SettingsPageState extends State<SettingsPage> {
             }),
             onHelp: _showSyncHelp,
           ),
+          if (!_loadingSettings && _syncSettings)
+            _buildGroupItem(
+              icon: Icons.sync,
+              iconColor: AppColors.accent,
+              label: L10n.t('syncRecovery'),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SyncRecoveryPage(),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -943,6 +955,19 @@ class _SettingsPageState extends State<SettingsPage> {
             color: Colors.orangeAccent,
             label: SettingsConfig.syncItemRecords,
             desc: SettingsConfig.syncHelpRecordsDesc,
+          ),
+          const SizedBox(height: 12),
+          HintRow(
+            color: AppColors.accent,
+            label: L10n.t('syncProfitHistory'),
+            desc:
+                '${L10n.t('syncDailyProfits')} · ${L10n.t('syncIntradayProfits')} · ${L10n.t('syncProfitBaseline')}',
+          ),
+          const SizedBox(height: 12),
+          HintRow(
+            color: AppColors.accent,
+            label: L10n.t('tabAsset'),
+            desc: '${L10n.t('activityTitle')} · ${L10n.t('syncCategories')}',
           ),
           const SizedBox(height: 16),
           Text(

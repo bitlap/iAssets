@@ -1,6 +1,58 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsIt = {
+  "imageTooLarge": "Le immagini non devono superare 20 MB",
+  "imageInvalid":
+      "Impossibile leggere questa immagine. Scegli un file immagine valido.",
+  "syncAccountChanged":
+      "Il tuo account iCloud è cambiato. La sincronizzazione è in pausa.",
+  "syncUseAccount": "Sincronizza con questo account",
+  "syncAccountMergeWarning":
+      "I dati locali verranno uniti all’account iCloud attuale. Conferma che l’account ti appartiene.",
+  "syncTradeConflict":
+      "Le operazioni simultanee sono in conflitto. Controlla i record in Sincronizzazione e recupero prima di continuare.",
+
+  "syncProfitHistory": "Storico profitti/perdite",
+  "syncDailyProfits": "Storico giornaliero profitti/perdite",
+  "syncIntradayProfits": "Storico intraday profitti/perdite",
+  "syncProfitBaseline": "Base dei profitti/perdite di oggi",
+
+  "syncLastSuccess": "Ultima sincronizzazione riuscita",
+  "syncLastAttempt": "Ultimo tentativo",
+  "syncTimeHint":
+      "Gli orari indicano richieste manuali su questo dispositivo, non la ricezione dei dati sugli altri.",
+  "syncTimeUnavailable": "Orari di sincronizzazione non disponibili",
+
+  "syncRetryAction": "Sincronizza di nuovo",
+  "syncRetryDescription":
+      "Riconnetti iCloud per caricare le modifiche locali e leggere gli aggiornamenti nel cloud.",
+  "syncBackupDescription":
+      "Se i dati locali non sono leggibili, ripristina l’ultimo salvataggio completo di questo gruppo. Le modifiche successive potrebbero andare perse; l’originale danneggiato viene conservato.",
+  "syncRestoreAction": "Ripristina questa versione",
+  "syncRestoreDescription":
+      "Ripristina solo questo record alla versione scelta. Gli altri record non cambiano e le versioni conservate rimangono disponibili.",
+  "syncRestoreDone": "Ripristinato",
+  "syncRetryDone":
+      "Richiesta di sincronizzazione completata. Verifica la ricezione sugli altri dispositivi.",
+  "syncHoldingDetails": "Dettagli delle azioni",
+  "syncTrades": "Attività delle azioni",
+  "syncCategories": "Categorie di attività",
+  "syncRecordType": "Tipo di attività",
+
+  "syncStockRecoveryNotice":
+      "I dettagli delle azioni e i relativi registri vengono ripristinati separatamente. I totali vengono ricalcolati dai dati ripristinati.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Sincronizzazione e recupero",
+  "syncVersions": "Versioni in conflitto conservate",
+  "syncRecoverPrevious": "Ripristina backup locale",
+  "syncRecoveryNotice":
+      "Le modifiche in conflitto vengono conservate. Scegli la versione da ripristinare.",
+  "syncCloudUnavailable":
+      "iCloud non è disponibile. I dati locali sono conservati.",
+  "syncCloudPending": "In attesa del download dei dati da iCloud.",
+  "syncLocalReady":
+      "I dati locali sono leggibili. Verifica la ricezione su ciascun altro dispositivo.",
+
   "appName": "iAssets",
   'btnSaving': 'Salvataggio…',
   'btnProcessing': 'Elaborazione…',

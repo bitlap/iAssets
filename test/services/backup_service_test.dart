@@ -1,3 +1,4 @@
+import 'package:assets/utils/custom_stock_image.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/stock_data_manager.dart';
 import 'package:assets/utils/stock_calculator.dart';
@@ -27,7 +28,11 @@ void main() {
   });
   Map<String, dynamic> bundle(String symbol, double balance) => {
     'version': 1,
-    'stocks': stocksToJson([stock(symbol: symbol)]),
+    'stocks': stocksToJson([
+      StockCalculator.recalculateFromRecords(stock(symbol: symbol), [
+        trade(fee: 1.25),
+      ]),
+    ]),
     'operationRecords': recordsToJson({
       symbol: [trade(fee: 1.25)],
     }),
@@ -63,6 +68,115 @@ void main() {
     expect(exported['version'], 2);
     expect(DateTime.tryParse(exported['exportedAt'] as String), isNotNull);
   }
+
+  test(
+    'backup includes migrated custom stock images, restores without cache and rejects malformed images',
+    () async {
+      final png = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGP8z8Dwn4GBgYGJAQoAHxcCAk+Uzr4AAAAASUVORK5CYII=',
+      );
+      final encoded = await CustomStockImage.encode(png);
+      await IcloudStorage.saveStocks(
+        [stock(symbol: 'CUSTOM', custom: true)],
+        {},
+        {},
+      );
+      await Directory('${dir.path}/logos').create();
+      await File('${dir.path}/logos/CUSTOM.png').writeAsBytes(png);
+      final exported = await BackupService.exportAll();
+      expect((exported['stocks'] as List).single['customLogo'], encoded);
+      await Directory('${dir.path}/logos').delete(recursive: true);
+      await IcloudStorage.saveStocks([], {}, {});
+      expect(
+        await BackupService.importAll(exported, throwOnError: true),
+        isTrue,
+      );
+      expect((await IcloudStorage.loadStocks()).$1.single.customLogo, encoded);
+      expect(await Directory('${dir.path}/logos').exists(), isFalse);
+      // 文件携带实际图片内容，不引用原设备路径；普通股 logo 缓存不进入备份。
+      expect(jsonEncode(exported), isNot(contains(dir.path)));
+      final backup = File('${dir.path}/backup.bak');
+      final before = await backup.readAsString();
+      final corrupt = <String, dynamic>{
+        ...exported,
+        'stocks': [
+          {
+            ...((exported['stocks'] as List).single as Map)
+                .cast<String, dynamic>(),
+            'customLogo': 'bad!',
+          },
+        ],
+      };
+      expect(await BackupService.importAll(corrupt), isFalse);
+      expect(await backup.readAsString(), before);
+      expect((await IcloudStorage.loadStocks()).$1.single.customLogo, encoded);
+    },
+  );
+
+  test(
+    'profit history backup restores all types; old backups leave history intact',
+    () async {
+      final profit = {
+        'daily': [
+          {'time': '2026-12-12T14:00:00.000Z', 'totalProfit': -10.0},
+        ],
+        'intraday': [
+          {'time': '2026-12-13T14:00:00.000Z', 'totalProfit': 20.0},
+        ],
+        'baselines': [
+          {'day': '2026-12-13', 'baseline': 5.0, 'currency': 'USD'},
+        ],
+      };
+      await IcloudStorage.importProfitHistory(profit);
+      final backup = await BackupService.exportAll();
+      expect(backup['profitHistory'], profit);
+      expect((backup['syncRecovery'] as Map).containsKey('profits'), isTrue);
+      await IcloudStorage.importProfitHistory({
+        'daily': [],
+        'intraday': [],
+        'baselines': [],
+      });
+      expect(await BackupService.importAll(backup, throwOnError: true), isTrue);
+      expect(await IcloudStorage.exportProfitHistory(), profit);
+      expect(await BackupService.importAll(bundle('OLD', 20)), isTrue);
+      expect(await IcloudStorage.exportProfitHistory(), profit);
+      final rollback = File('${dir.path}/backup.bak');
+      final previous = await rollback.readAsString();
+      expect(
+        await BackupService.importAll({
+          'version': 2,
+          'profitHistory': {'daily': 'bad', 'intraday': [], 'baselines': []},
+        }),
+        isFalse,
+      );
+      expect(await rollback.readAsString(), previous);
+      expect(await IcloudStorage.exportProfitHistory(), profit);
+    },
+  );
+
+  test(
+    'export refuses anonymous replica files and nested paths inside system replica directories',
+    () async {
+      for (final name in [
+        'stock_state.json.replicas',
+        'asset_sync_state.json.replicas',
+        'settings_sync_state.json.replicas',
+        'profit_sync_state.json.replicas',
+      ]) {
+        final folder = await Directory(
+          '${dir.path}/$name/nested',
+        ).create(recursive: true);
+        final target = File('${folder.path}/anonymous-device.json');
+        await target.writeAsString('original');
+        expect(await BackupService.exportToFile(target.path), isFalse);
+        await expectLater(
+          BackupService.exportToFile(target.path, throwOnError: true),
+          throwsA(isA<ProtectedBackupDestination>()),
+        );
+        expect(await target.readAsString(), 'original');
+      }
+    },
+  );
 
   test('格式2保留实际到账，格式1可导入，非法到账在覆盖前拒绝', () async {
     final before = bundle('BEFORE', 1000);

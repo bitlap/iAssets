@@ -1,5 +1,7 @@
-• Check success and failure feedback: bottom notifications last 2 seconds and replace earlier ones. Cover light/dark themes, large text and the keyboard.
-• Check that failed saves retain input for retry, deletion never reports success before completion, and asset activity retries and failed announcement links show feedback.
+• Test offline edits and deletions across devices, concurrent sales, automatic deposit renewal and account changes. Check that conflicts can be restored without missing or duplicate records.
+• Test sync and backup of stocks, dividends, profit/loss and custom images, interrupted imports, failed-save retries, 2-second notifications, both themes and large text.
+
+Upgrade every syncing device to this build. Real iCloud, system image permissions and purchases still need device testing. The retired profit_history.json is not migrated; securities sharing a symbol across markets are not supported yet.
 
 English names and dividend announcements use public sources and may be missing, delayed or incorrect; real-time or complete coverage is not guaranteed. VUG and other ETFs may still lack announcements, which do not automatically increase assets. Backup format 2 accepts format 1; older apps cannot import new backups. Other translations lack human native-language review. Real-device upgrades, cross-device iCloud sync and purchases remain unverified. TestFlight uses a sandbox and cannot verify production legacy-user eligibility.
 

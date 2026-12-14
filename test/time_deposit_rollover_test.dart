@@ -44,13 +44,7 @@ TimeDeposit deposit({String id = 'deposit', DateTime? start}) => TimeDeposit(
 );
 
 Future<void> settleStorage(WidgetTester tester) async {
-  for (var i = 0; i < 100; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 10)),
-    );
-    await tester.pump();
-    if (find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
-  }
+  await drainTestStorage(tester, waitForSpinner: true);
   await tester.pumpAndSettle();
 }
 
@@ -139,6 +133,7 @@ void main() {
         expect(tester.takeException(), isNull, reason: language);
       }
       await tester.pumpWidget(const SizedBox.shrink());
+      await drainTestStorage(tester);
     },
   );
 
@@ -253,6 +248,7 @@ void main() {
         });
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
+        await drainTestStorage(tester);
         await tester.pump(const Duration(seconds: 4));
       },
     );
@@ -273,6 +269,7 @@ void main() {
     expect(find.byType(PopupMenuItem<Object>), findsOneWidget);
     expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
+    await drainTestStorage(tester);
   });
 
   testWidgets('future deposits do not offer rollover', (tester) async {
@@ -287,6 +284,7 @@ void main() {
     expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
     expect(find.text(L10n.t('depositRollover')), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
+    await drainTestStorage(tester);
   });
 
   testWidgets('failed rollover save keeps the original card and allows retry', (
@@ -332,6 +330,7 @@ void main() {
     );
     expect(storage.listSync().where((f) => f.path.endsWith('.tmp')), isEmpty);
     await tester.pumpWidget(const SizedBox.shrink());
+    await drainTestStorage(tester);
     await tester.pump(const Duration(seconds: 4));
   });
 

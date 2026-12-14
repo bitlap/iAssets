@@ -1,5 +1,44 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "imageTooLarge": "圖片不能超過 20 MB",
+  "imageInvalid": "無法讀取此圖片，請選擇有效的圖片檔案",
+  "syncAccountChanged": "iCloud 帳號已變更，同步已暫停",
+  "syncUseAccount": "使用此帳號同步",
+  "syncAccountMergeWarning": "這會將本機資料與目前的 iCloud 帳號合併。請確認該帳號屬於你。",
+  "syncTradeConflict": "並行交易造成股數衝突，請在同步與復原中選擇記錄後再操作",
+
+  "syncProfitHistory": "盈虧紀錄",
+  "syncDailyProfits": "每日盈虧紀錄",
+  "syncIntradayProfits": "日內盈虧紀錄",
+  "syncProfitBaseline": "今日盈虧基準",
+
+  "syncLastSuccess": "上次成功同步",
+  "syncLastAttempt": "上次同步嘗試",
+  "syncTimeHint": "僅記錄本機手動重新同步請求的時間，不代表其他裝置已收到資料。",
+  "syncTimeUnavailable": "同步時間暫時無法取得",
+
+  "syncRetryAction": "重新同步",
+  "syncRetryDescription": "重新連接 iCloud，上傳本機修改並讀取雲端更新。",
+  "syncBackupDescription": "本機資料無法讀取時，可復原此類資料上一次完整儲存。之後的修改可能遺失，損壞原件會保留。",
+  "syncRestoreAction": "復原此版本",
+  "syncRestoreDescription": "僅將這筆記錄復原為所選版本，其他記錄不變，保留的版本不會刪除。",
+  "syncRestoreDone": "已復原",
+  "syncRetryDone": "同步請求已完成，請在其他裝置確認接收。",
+  "syncHoldingDetails": "股票資料",
+  "syncTrades": "股票操作記錄",
+  "syncCategories": "資產分類",
+  "syncRecordType": "操作類型",
+
+  "syncStockRecoveryNotice": "股票資料及相關記錄分別復原，彙總按復原後的資料重新計算。",
+  // 同步状态与显式恢复。
+  "syncRecovery": "同步與復原",
+  "syncVersions": "保留的衝突版本",
+  "syncRecoverPrevious": "復原本機備份",
+  "syncRecoveryNotice": "以下保留了衝突的修改，可選擇需要復原的版本。",
+  "syncCloudUnavailable": "iCloud 暫時無法使用，本機資料已保留。",
+  "syncCloudPending": "正在等待 iCloud 下載資料。",
+  "syncLocalReady": "本機資料可讀，其他裝置是否收到同步請在對應裝置檢查。",
+
   // 应用通用文案
   'appName': '股票',
   'btnSaving': '儲存中…',

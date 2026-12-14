@@ -1,6 +1,56 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDa = {
+  "imageTooLarge": "Billeder må højst fylde 20 MB",
+  "imageInvalid": "Billedet kan ikke læses. Vælg en gyldig billedfil.",
+  "syncAccountChanged":
+      "Din iCloud-konto er ændret. Synkronisering er sat på pause.",
+  "syncUseAccount": "Synkroniser med denne konto",
+  "syncAccountMergeWarning":
+      "Lokale data flettes med den aktuelle iCloud-konto. Bekræft, at kontoen tilhører dig.",
+  "syncTradeConflict":
+      "Samtidige handler er i konflikt. Gennemgå posterne under Synkronisering og gendannelse, før du fortsætter.",
+
+  "syncProfitHistory": "Gevinst-/tabshistorik",
+  "syncDailyProfits": "Daglig gevinst-/tabshistorik",
+  "syncIntradayProfits": "Intradagshistorik for gevinst/tab",
+  "syncProfitBaseline": "Grundlag for dagens gevinst/tab",
+
+  "syncLastSuccess": "Seneste vellykkede synkronisering",
+  "syncLastAttempt": "Seneste forsøg",
+  "syncTimeHint":
+      "Tiderne gælder manuelle anmodninger på denne enhed, ikke modtagelse på andre enheder.",
+  "syncTimeUnavailable": "Synkroniseringstider er ikke tilgængelige",
+
+  "syncRetryAction": "Synkroniser igen",
+  "syncRetryDescription":
+      "Opret forbindelse til iCloud igen for at overføre lokale ændringer og hente opdateringer fra skyen.",
+  "syncBackupDescription":
+      "Hvis lokale data ikke kan læses, gendan den seneste komplette lagring for denne gruppe. Senere ændringer kan gå tabt; den beskadigede original bevares.",
+  "syncRestoreAction": "Gendan denne version",
+  "syncRestoreDescription":
+      "Gendan kun denne post til den valgte version. Andre poster ændres ikke, og bevarede versioner beholdes.",
+  "syncRestoreDone": "Gendannet",
+  "syncRetryDone":
+      "Synkroniseringsanmodning fuldført. Bekræft modtagelsen på dine andre enheder.",
+  "syncHoldingDetails": "Aktieoplysninger",
+  "syncTrades": "Aktieaktivitet",
+  "syncCategories": "Aktivkategorier",
+  "syncRecordType": "Aktivitetstype",
+
+  "syncStockRecoveryNotice":
+      "Aktieoplysninger og tilhørende poster gendannes separat. Summerne genberegnes ud fra de gendannede data.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synkronisering og gendannelse",
+  "syncVersions": "Gemte konfliktversioner",
+  "syncRecoverPrevious": "Gendan lokal sikkerhedskopi",
+  "syncRecoveryNotice":
+      "Modstridende ændringer bevares. Vælg den version, der skal gendannes.",
+  "syncCloudUnavailable": "iCloud er ikke tilgængelig. Lokale data bevares.",
+  "syncCloudPending": "Venter på download af data fra iCloud.",
+  "syncLocalReady":
+      "Lokale data kan læses. Kontrollér modtagelsen på hver anden enhed.",
+
   "appName": "iAssets",
   'btnSaving': 'Gemmer…',
   'btnProcessing': 'Behandler…',

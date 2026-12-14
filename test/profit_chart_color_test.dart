@@ -34,7 +34,10 @@ void main() {
               baseline,
             );
             await IcloudStorage.saveIntradayProfitHistory([
-              ProfitSnapshot(time: now, totalProfit: baseline),
+              ProfitSnapshot(
+                time: now.subtract(const Duration(seconds: 1)),
+                totalProfit: baseline,
+              ),
               ProfitSnapshot(time: now, totalProfit: baseline + dailyProfit),
             ]);
             await IcloudStorage.saveDailyProfitHistory([
@@ -105,6 +108,8 @@ void main() {
           await tester.pumpAndSettle();
           expect(await chartColor('_ProfitChartPainter'), expected);
           expect(tester.takeException(), isNull);
+          await tester.pumpWidget(const SizedBox());
+          await drainTestStorage(tester);
         },
       );
     }

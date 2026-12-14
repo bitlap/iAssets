@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:assets/services/icloud_storage.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -81,3 +83,26 @@ DividendRecord dividend({
   taxRate: tax,
   currency: currency,
 );
+
+/// 文件 I/O 与锁等待必须在当前测试区域排空，不能遗留给下一用例的 FakeAsync。
+Future<void> drainTestStorage(
+  WidgetTester tester, {
+  bool waitForSpinner = false,
+}) async {
+  var idle = 0;
+  for (var attempt = 0; attempt < 1000 && idle < 5; attempt++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump(const Duration(milliseconds: 10));
+    final pending =
+        IcloudStorage.hasPendingStorageWork ||
+        (waitForSpinner &&
+            find.byType(CircularProgressIndicator).evaluate().isNotEmpty);
+    idle = pending ? 0 : idle + 1;
+  }
+  expect(IcloudStorage.hasPendingStorageWork, isFalse);
+  if (waitForSpinner) {
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  }
+}

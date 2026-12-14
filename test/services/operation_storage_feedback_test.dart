@@ -1,4 +1,6 @@
-import 'dart:convert';
+import 'package:assets/services/serde/atomic_document.dart';
+import 'package:assets/services/serde/stock_snapshot.dart';
+import 'package:assets/services/serde/replicated_document.dart';
 import 'dart:io';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
@@ -27,20 +29,31 @@ void main() {
   test(
     'local commit survives a cloud write failure and retry clears the pending status',
     () async {
-      final blocked = Directory('${cloud.path}/stocks.json');
-      await blocked.create();
+      final blocked = File('${cloud.path}/stock_state.json.replicas');
+      await blocked.writeAsString('blocked');
       await IcloudStorage.saveStocks([stock(symbol: 'SAFE')], null, null);
       expect(IcloudStorage.pendingCloudError, isA<FileSystemException>());
-      final stored =
-          jsonDecode(await File('${local.path}/stocks.json').readAsString())
-              as List;
-      expect(stored.single['symbol'], 'SAFE');
+      expect((await IcloudStorage.loadStocks()).$1.single.symbol, 'SAFE');
       await blocked.delete();
       await IcloudStorage.saveStocks([stock(symbol: 'SAFE')], null, null);
       expect(IcloudStorage.pendingCloudError, isNull);
+      final replica = Directory(
+        '${cloud.path}/stock_state.json.replicas',
+      ).listSync().whereType<File>().single;
+      final json = AtomicDocument(
+        cloud.path,
+        'stock_state.json',
+      ).decode(await replica.readAsString());
       expect(
-        jsonDecode(await File('${cloud.path}/stocks.json').readAsString()),
-        stored,
+        StockSnapshot.fromEntities(
+          ReplicatedDocument.fromJson(json).visible,
+        ).stocks.single.symbol,
+        'SAFE',
+      );
+      expect(
+        await File('${cloud.path}/stocks.json').exists(),
+        isFalse,
+        reason: 'Only account-checked replicas are published',
       );
     },
   );
@@ -48,6 +61,10 @@ void main() {
   test(
     'a local write failure is propagated instead of reporting a successful save',
     () async {
+      final replica = Directory(
+        '${cloud.path}/stock_state.json.replicas',
+      ).listSync().whereType<File>().single;
+      final before = await replica.readAsString();
       final file = File('${local.path}/stocks.json');
       await file.delete();
       await Directory(file.path).create();
@@ -56,10 +73,7 @@ void main() {
         throwsA(isA<FileSystemException>()),
       );
       // 成功保存过的云端文件不能被失败的本地操作覆盖。
-      final stored =
-          jsonDecode(await File('${cloud.path}/stocks.json').readAsString())
-              as List;
-      expect(stored.single['symbol'], 'SAFE');
+      expect(await replica.readAsString(), before);
     },
   );
 }

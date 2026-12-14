@@ -44,9 +44,9 @@ void main() {
         home: Scaffold(body: StockPortfolioPage(key: key)),
       ),
     );
-    for (var i = 0; i < 100 && key.currentState!.stocks.isEmpty; i++) {
+    for (var i = 0; i < 1000 && key.currentState!.stocks.isEmpty; i++) {
       await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        () => Future<void>.delayed(const Duration(milliseconds: 1)),
       );
       await tester.pump();
     }
@@ -84,9 +84,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
     await tester.tap(find.text(AppConfig.btnSave).last);
-    for (var i = 0; i < 100 && key.currentState!.stocks.isNotEmpty; i++) {
+    for (var i = 0; i < 1000 && key.currentState!.stocks.isNotEmpty; i++) {
       await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        () => Future<void>.delayed(const Duration(milliseconds: 1)),
       );
       await tester.pump(const Duration(milliseconds: 20));
     }
@@ -96,5 +96,6 @@ void main() {
     expect(key.currentState!.totalAssets, 0);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 4));
+    await drainTestStorage(tester);
   });
 }

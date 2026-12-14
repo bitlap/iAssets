@@ -27,7 +27,7 @@ iAssets is an open-source personal asset tracker for iPhone and iPad. Bring stoc
 - **View Binance assets with read-only access**: Connect an API to view spot, futures and lead trader assets. Credentials stay in the device Keychain, excluded from sync and exports. The app does not execute trades or transfers.
 - **Manage cash and deposits**: Record cash, demand and time deposits, investment products and custom assets. View multi-currency totals, sort categories, renew deposits, and review activity with change comparisons and notes.
 
-Data is stored locally, with optional iCloud sync for stocks, manual assets and settings. Backup and restore, Face ID / Touch ID, hidden amounts, Home Screen and Lock Screen widgets, and light and dark themes are also available.
+Data is stored locally, with optional iCloud sync for stocks (including custom images), profit/loss history, manual assets and settings. See [sync retry and data recovery](docs/sync-storage.md). Backup and restore, Face ID / Touch ID, hidden amounts, Home Screen and Lock Screen widgets, and light and dark themes are also available.
 
 The free plan supports 3 stocks, 3 categories containing assets, and 3 assets per category. Pro unlocks unlimited entries, crypto, import/export and custom stocks. See [Pro details](docs/pro.md). The app is available outside mainland China.
 

@@ -57,13 +57,8 @@ import workmanager_apple
     let iCloudChannel = FlutterMethodChannel(
       name: "org.bitlap.assets/icloud",
       binaryMessenger: flutterEngine.binaryMessenger)
-    iCloudChannel.setMethodCallHandler { (call, result) in
-      if call.method == "getContainerUrl" {
-        let url = FileManager.default.url(forUbiquityContainerIdentifier: nil)
-        result(url?.appendingPathComponent("Documents").path)
-      } else {
-        result(FlutterMethodNotImplemented)
-      }
+    iCloudChannel.setMethodCallHandler { call, result in
+      StorageCloudBridge.handle(call, result: result)
     }
 
     let cryptoChannel = FlutterMethodChannel(
@@ -385,5 +380,206 @@ final class ProStore {
     ]
     if let expiry { value["expiresAt"] = ISO8601DateFormatter().string(from: expiry) }
     return value
+  }
+}
+
+
+/// Documents 同步仅处理受控文件；耗时下载和文件协调均不占用主线程。
+enum StorageCloudBridge {
+  static let names = ["stock_state.json", "asset_sync_state.json", "settings_sync_state.json", "profit_sync_state.json"]
+  static let legacyNames = ["stocks.json", "records.json", "dividend_records.json", "assets.json", "asset_state.json", "settings.json", "profit_history_daily.json", "profit_history_intraday.json", "today_baseline.json"]
+  static let queue = DispatchQueue(label: "org.bitlap.assets.cloud-files", qos: .utility)
+
+  static func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    guard ["getContainerUrl", "prepareSync", "getSyncDeviceIdentity", "getSyncAccountIdentity", "writeReplica", "readReplica"].contains(call.method) else {
+      result(FlutterMethodNotImplemented)
+      return
+    }
+    queue.async {
+      do {
+        let value: Any?
+        if call.method == "getSyncAccountIdentity" {
+          value = try accountIdentity()
+        } else if call.method == "getSyncDeviceIdentity" {
+          value = try deviceIdentity()
+        } else if let root = FileManager.default.url(forUbiquityContainerIdentifier: nil)?.appendingPathComponent("Documents", isDirectory: true) {
+          try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+          switch call.method {
+          case "getContainerUrl": value = root.path
+          case "prepareSync": value = try prepare(root)
+          case "writeReplica":
+            guard let args = call.arguments as? [String: String], let name = args["name"],
+              let device = args["device"], let content = args["content"]
+            else { throw NSError(domain: "StorageSync", code: 1) }
+            guard let expected = args["account"] else { throw SyncAccountError.changed }
+            try writeReplica(root: root, name: name, device: device, content: content, expectedAccount: expected)
+            value = true
+          case "readReplica":
+            guard let args = call.arguments as? [String: String], let name = args["name"],
+              let leaf = args["leaf"], let account = args["account"] else { throw SyncAccountError.changed }
+            value = try readReplica(root: root, name: name, leaf: leaf, expectedAccount: account)
+          default: value = nil
+          }
+        } else {
+          // 明确报告云端不可用，由 Dart 保留本地状态并提供重试。
+          if call.method == "getContainerUrl" { value = nil }
+          else { throw NSError(domain: "StorageSync", code: 2) }
+        }
+        DispatchQueue.main.async { result(value) }
+      } catch SyncAccountError.changed {
+        DispatchQueue.main.async { result(FlutterError(code: "cloud_account_changed", message: nil, details: nil)) }
+      } catch {
+        DispatchQueue.main.async { result(FlutterError(code: "cloud_unavailable", message: nil, details: nil)) }
+      }
+    }
+  }
+
+  enum SyncAccountError: Error { case changed }
+  static func accountIdentity() throws -> String? {
+    let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+    return try accountIdentity(token: FileManager.default.ubiquityIdentityToken,
+      at: support.appendingPathComponent("iAssetsSync/sync_account_identity.plist"))
+  }
+
+  /// Apple 的身份令牌是 opaque NSCoding 对象，按 isEqual 比较而非比较归档字节。
+  /// 原令牌仅留在本机，不经 Flutter、iCloud 或备份导出。
+  static func accountIdentity(token: (any NSCoding & NSCopying & NSObjectProtocol)?, at file: URL) throws -> String? {
+    guard let token else { return nil }
+    if FileManager.default.fileExists(atPath: file.path) {
+      let data = try Data(contentsOf: file)
+      guard let saved = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+        let archive = saved["token"] as? Data, let id = saved["id"] as? String, UUID(uuidString: id) != nil
+      else { throw NSError(domain: "StorageSync", code: 3) }
+      let decoder = try NSKeyedUnarchiver(forReadingFrom: archive)
+      decoder.requiresSecureCoding = false // ubiquityIdentityToken 仅保证 NSCoding。
+      defer { decoder.finishDecoding() }
+      guard let previous = decoder.decodeObject(forKey: NSKeyedArchiveRootObjectKey) as? NSObjectProtocol
+      else { throw NSError(domain: "StorageSync", code: 3) }
+      if token.isEqual(previous) { return id }
+    }
+    var folder = file.deletingLastPathComponent()
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    var excluded = URLResourceValues(); excluded.isExcludedFromBackup = true
+    try folder.setResourceValues(excluded)
+    let id = UUID().uuidString
+    let archive = try NSKeyedArchiver.archivedData(withRootObject: token, requiringSecureCoding: false)
+    let data = try PropertyListSerialization.data(fromPropertyList: ["id": id, "token": archive], format: .binary, options: 0)
+    try data.write(to: file, options: .atomic)
+    return id
+  }
+  static func checkAccount(_ expected: String?, identity: () throws -> String? = accountIdentity) throws {
+    if let expected, try identity() != expected { throw SyncAccountError.changed }
+  }
+  static func readReplica(root: URL, name: String, leaf: String, expectedAccount: String,
+    identity: () throws -> String? = accountIdentity) throws -> String {
+    try checkAccount(expectedAccount, identity: identity)
+    let clean = leaf.hasSuffix(".icloud") ? String(leaf.dropFirst(leaf.hasPrefix(".") ? 1 : 0).dropLast(7)) : leaf
+    let url: URL
+    if legacyNames.contains(name), leaf == name {
+      url = root.appendingPathComponent(name)
+    } else if names.contains(name), clean.range(of: "^[a-zA-Z0-9_-]{16,80}\\.json$", options: .regularExpression) != nil {
+      url = root.appendingPathComponent(name + ".replicas").appendingPathComponent(clean)
+    } else { throw NSError(domain: "StorageSync", code: 1) }
+    var coordinationError: NSError?, failure: Error?, content: String?
+    NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) { location in
+      do {
+        try checkAccount(expectedAccount, identity: identity)
+        content = try String(contentsOf: location, encoding: .utf8)
+        try checkAccount(expectedAccount, identity: identity)
+      } catch { failure = error }
+    }
+    if let error = coordinationError { throw error }
+    if let error = failure { throw error }
+    guard let content else { throw NSError(domain: "StorageSync", code: 2) }
+    return content
+  }
+
+  static func writeReplica(root: URL, name: String, device: String, content: String,
+    expectedAccount: String? = nil, identity: () throws -> String? = accountIdentity) throws {
+    try checkAccount(expectedAccount, identity: identity)
+    guard names.contains(name), device.range(of: "^[a-zA-Z0-9_-]{16,80}$", options: .regularExpression) != nil,
+      let data = content.data(using: .utf8),
+      (try JSONSerialization.jsonObject(with: data)) is [String: Any]
+    else { throw NSError(domain: "StorageSync", code: 1) }
+    let folder = root.appendingPathComponent(name + ".replicas", isDirectory: true)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    let destination = folder.appendingPathComponent(device + ".json")
+    var coordinationError: NSError?
+    var writeError: Error?
+    NSFileCoordinator().coordinate(writingItemAt: destination, options: .forReplacing, error: &coordinationError) { url in
+      do {
+        try checkAccount(expectedAccount, identity: identity)
+        try data.write(to: url, options: .atomic)
+      } catch { writeError = error }
+    }
+    if let error = coordinationError { throw error }
+    if let error = writeError { throw error }
+  }
+
+  static func deviceIdentity(
+    read: (CFDictionary, UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus = SecItemCopyMatching,
+    add: (CFDictionary, UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus = SecItemAdd,
+    installation: () throws -> String = installationIdentity
+  ) throws -> String {
+    let query: [String: Any] = [
+      kSecClass as String: kSecClassGenericPassword,
+      kSecAttrService as String: "org.bitlap.assets.sync-device",
+      kSecAttrAccount as String: "replica",
+    ]
+    var item: CFTypeRef?
+    let status = read(query.merging([
+      kSecReturnData as String: true, kSecMatchLimit as String: kSecMatchLimitOne,
+    ]) { _, new in new } as CFDictionary, &item)
+    if status == errSecSuccess, let data = item as? Data,
+      let id = String(data: data, encoding: .utf8), UUID(uuidString: id) != nil { return try id + "_" + installation() }
+    guard status == errSecItemNotFound else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(status)) }
+    let id = UUID().uuidString
+    let added = add(query.merging([
+      kSecValueData as String: Data(id.utf8),
+      kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+      kSecAttrSynchronizable as String: false,
+    ]) { _, new in new } as CFDictionary, nil)
+    guard added == errSecSuccess else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(added)) }
+    return try id + "_" + installation()
+  }
+
+  static func installationIdentity() throws -> String {
+    let root = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+      .appendingPathComponent("iAssetsSync", isDirectory: true)
+    return try installationIdentity(at: root)
+  }
+
+  static func installationIdentity(at root: URL) throws -> String {
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    var file = root.appendingPathComponent("sync_installation.id")
+    let existing = try? String(contentsOf: file, encoding: .utf8)
+    let id = existing.flatMap { UUID(uuidString: $0) }?.uuidString ?? UUID().uuidString
+    if existing != id { try Data(id.utf8).write(to: file, options: .atomic) }
+    var values = URLResourceValues()
+    values.isExcludedFromBackup = true
+    try file.setResourceValues(values)
+    return id
+  }
+
+  static func prepare(_ root: URL) throws -> [String: Any] {
+    let fm = FileManager.default
+    var pending = false
+    let folders = [root] + names.map { root.appendingPathComponent($0 + ".replicas", isDirectory: true) }
+    for folder in folders where fm.fileExists(atPath: folder.path) {
+      for entry in try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.isUbiquitousItemKey, .ubiquitousItemDownloadingStatusKey]) {
+        let leaf = entry.lastPathComponent
+        let placeholder = leaf.hasPrefix(".") && leaf.hasSuffix(".icloud")
+        let logicalName = placeholder ? String(leaf.dropFirst().dropLast(7)) : leaf
+        guard logicalName.hasSuffix(".json"), folder != root || legacyNames.contains(logicalName) else { continue }
+        let url = folder.appendingPathComponent(logicalName)
+        if placeholder { try fm.startDownloadingUbiquitousItem(at: url); pending = true; continue }
+        let values = try url.resourceValues(forKeys: [.isUbiquitousItemKey, .ubiquitousItemDownloadingStatusKey])
+        if values.isUbiquitousItem == true && values.ubiquitousItemDownloadingStatus != .current {
+          try fm.startDownloadingUbiquitousItem(at: url)
+          pending = true
+        }
+      }
+    }
+    return ["protocol": 1, "pending": pending]
   }
 }

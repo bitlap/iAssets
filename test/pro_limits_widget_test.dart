@@ -56,6 +56,7 @@ void main() {
     expect(key.currentState!.stocks.length, 3);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 4));
+    await drainTestStorage(tester);
   });
 
   testWidgets('fourth asset type is blocked before opening an editor', (
@@ -76,11 +77,11 @@ void main() {
         ),
       ),
     );
-    for (var i = 0; i < 100; i++) {
+    for (var i = 0; i < 1000; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 10)),
       );
-      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 10));
       if (find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
     }
     expect(find.byType(CircularProgressIndicator), findsNothing);
@@ -92,5 +93,6 @@ void main() {
       expect((await IcloudStorage.loadAssets()).length, 3);
     });
     await tester.pumpWidget(const SizedBox());
+    await drainTestStorage(tester);
   });
 }

@@ -1,6 +1,56 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
+  "imageTooLarge": "Ukuran gambar maksimal 20 MB",
+  "imageInvalid":
+      "Gambar ini tidak dapat dibaca. Pilih berkas gambar yang valid.",
+  "syncAccountChanged": "Akun iCloud Anda berubah. Sinkronisasi dijeda.",
+  "syncUseAccount": "Sinkronkan dengan akun ini",
+  "syncAccountMergeWarning":
+      "Data lokal akan digabungkan dengan akun iCloud saat ini. Pastikan akun ini milik Anda.",
+  "syncTradeConflict":
+      "Transaksi bersamaan bertentangan. Tinjau catatan di Sinkronisasi dan Pemulihan sebelum melanjutkan.",
+
+  "syncProfitHistory": "Riwayat laba/rugi",
+  "syncDailyProfits": "Riwayat laba/rugi harian",
+  "syncIntradayProfits": "Riwayat laba/rugi intrahari",
+  "syncProfitBaseline": "Dasar laba/rugi hari ini",
+
+  "syncLastSuccess": "Sinkronisasi terakhir berhasil",
+  "syncLastAttempt": "Percobaan terakhir",
+  "syncTimeHint":
+      "Waktu menunjukkan permintaan manual di perangkat ini, bukan penerimaan data di perangkat lain.",
+  "syncTimeUnavailable": "Waktu sinkronisasi tidak tersedia",
+
+  "syncRetryAction": "Sinkronkan lagi",
+  "syncRetryDescription":
+      "Hubungkan kembali ke iCloud untuk mengunggah perubahan lokal dan membaca pembaruan cloud.",
+  "syncBackupDescription":
+      "Jika data lokal tidak dapat dibaca, pulihkan penyimpanan lengkap terakhir untuk grup ini. Perubahan setelahnya mungkin hilang; berkas asli yang rusak tetap disimpan.",
+  "syncRestoreAction": "Pulihkan versi ini",
+  "syncRestoreDescription":
+      "Pulihkan hanya catatan ini ke versi yang dipilih. Catatan lain tidak berubah dan versi yang disimpan tetap tersedia.",
+  "syncRestoreDone": "Dipulihkan",
+  "syncRetryDone":
+      "Permintaan sinkronisasi selesai. Pastikan penerimaan di perangkat lain.",
+  "syncHoldingDetails": "Detail saham",
+  "syncTrades": "Aktivitas saham",
+  "syncCategories": "Kategori aset",
+  "syncRecordType": "Jenis aktivitas",
+
+  "syncStockRecoveryNotice":
+      "Detail saham dan catatan terkait dipulihkan secara terpisah. Total dihitung ulang dari data yang dipulihkan.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Sinkronisasi dan pemulihan",
+  "syncVersions": "Versi konflik tersimpan",
+  "syncRecoverPrevious": "Pulihkan cadangan lokal",
+  "syncRecoveryNotice":
+      "Perubahan yang bertentangan disimpan. Pilih versi untuk dipulihkan.",
+  "syncCloudUnavailable": "iCloud tidak tersedia. Data lokal tetap disimpan.",
+  "syncCloudPending": "Menunggu pengunduhan data dari iCloud.",
+  "syncLocalReady":
+      "Data lokal dapat dibaca. Periksa penerimaan pada setiap perangkat lain.",
+
   "appName": "iAssets",
   'btnSaving': 'Menyimpan…',
   'btnProcessing': 'Memproses…',

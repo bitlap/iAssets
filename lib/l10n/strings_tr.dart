@@ -1,6 +1,55 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "imageTooLarge": "Görseller en fazla 20 MB olmalıdır",
+  "imageInvalid": "Bu görsel okunamıyor. Geçerli bir görsel dosyası seçin.",
+  "syncAccountChanged": "iCloud hesabınız değişti. Eşzamanlama duraklatıldı.",
+  "syncUseAccount": "Bu hesapla eşzamanla",
+  "syncAccountMergeWarning":
+      "Yerel veriler geçerli iCloud hesabıyla birleştirilecek. Bu hesabın size ait olduğunu doğrulayın.",
+  "syncTradeConflict":
+      "Eşzamanlı işlemler çakışıyor. Devam etmeden önce Eşzamanlama ve Kurtarma bölümündeki kayıtları inceleyin.",
+
+  "syncProfitHistory": "Kâr/zarar geçmişi",
+  "syncDailyProfits": "Günlük kâr/zarar geçmişi",
+  "syncIntradayProfits": "Gün içi kâr/zarar geçmişi",
+  "syncProfitBaseline": "Bugünkü kâr/zarar baz değeri",
+
+  "syncLastSuccess": "Son başarılı eşitleme",
+  "syncLastAttempt": "Son eşitleme denemesi",
+  "syncTimeHint":
+      "Saatler bu aygıttaki elle yapılan isteklere aittir; diğer aygıtların verileri aldığını göstermez.",
+  "syncTimeUnavailable": "Eşitleme saatleri kullanılamıyor",
+
+  "syncRetryAction": "Yeniden eşitle",
+  "syncRetryDescription":
+      "Yerel değişiklikleri yüklemek ve bulut güncellemelerini okumak için iCloud’a yeniden bağlanın.",
+  "syncBackupDescription":
+      "Yerel veriler okunamıyorsa bu grubun son tam kaydını geri yükleyin. Sonraki değişiklikler kaybolabilir; hasarlı asıl dosya korunur.",
+  "syncRestoreAction": "Bu sürümü geri yükle",
+  "syncRestoreDescription":
+      "Yalnızca bu kaydı seçilen sürüme geri yükleyin. Diğer kayıtlar değişmez ve saklanan sürümler korunur.",
+  "syncRestoreDone": "Geri yüklendi",
+  "syncRetryDone":
+      "Eşitleme isteği tamamlandı. Diğer aygıtlarda alındığını doğrulayın.",
+  "syncHoldingDetails": "Hisse bilgileri",
+  "syncTrades": "Hisse işlemleri",
+  "syncCategories": "Varlık kategorileri",
+  "syncRecordType": "İşlem türü",
+
+  "syncStockRecoveryNotice":
+      "Hisse bilgileri ve ilgili kayıtlar ayrı ayrı geri yüklenir. Toplamlar geri yüklenen verilerden yeniden hesaplanır.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Eşitleme ve kurtarma",
+  "syncVersions": "Saklanan çakışan sürümler",
+  "syncRecoverPrevious": "Yerel yedeği geri yükle",
+  "syncRecoveryNotice":
+      "Çakışan değişiklikler saklanır. Geri yüklenecek sürümü seçin.",
+  "syncCloudUnavailable": "iCloud kullanılamıyor. Yerel veriler korunuyor.",
+  "syncCloudPending": "iCloud verilerinin indirilmesi bekleniyor.",
+  "syncLocalReady":
+      "Yerel veriler okunabilir. Diğer her cihazda alındığını kontrol edin.",
+
   "appName": "iAssets",
   'btnSaving': 'Kaydediliyor…',
   'btnProcessing': 'İşleniyor…',

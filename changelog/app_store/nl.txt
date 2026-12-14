@@ -10,7 +10,7 @@ Belangrijkste functies
 
 Privacy en gebruik
 • Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik
-• Synchroniseer aandelen, handmatig ingevoerde bezittingen en instellingen via iCloud; cryptogegevens voor toegang blijven op je apparaat
+• Synchroniseer aandelen (inclusief eigen afbeeldingen), winst-/verliesgeschiedenis, handmatige bezittingen en instellingen via iCloud. Probeer de synchronisatie opnieuw of los conflicten op in Instellingen; cryptotoegangsgegevens blijven op je apparaat.
 • Bekijk je vermogen met widgets op het beginscherm en toegangsscherm
 • Gebruik basisfuncties gratis of ontgrendel Pro met een abonnement of een eenmalige aankoop voor levenslang gebruik
 

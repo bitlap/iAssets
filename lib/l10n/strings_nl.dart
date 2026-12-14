@@ -1,6 +1,58 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "imageTooLarge": "Afbeeldingen mogen maximaal 20 MB zijn",
+  "imageInvalid":
+      "Deze afbeelding kan niet worden gelezen. Kies een geldig afbeeldingsbestand.",
+  "syncAccountChanged":
+      "Je iCloud-account is gewijzigd. Synchronisatie is gepauzeerd.",
+  "syncUseAccount": "Synchroniseer met dit account",
+  "syncAccountMergeWarning":
+      "Lokale gegevens worden samengevoegd met het huidige iCloud-account. Bevestig dat dit jouw account is.",
+  "syncTradeConflict":
+      "Gelijktijdige transacties conflicteren. Controleer de records bij Synchronisatie en herstel voordat je verdergaat.",
+
+  "syncProfitHistory": "Winst-/verliesgeschiedenis",
+  "syncDailyProfits": "Dagelijkse winst-/verliesgeschiedenis",
+  "syncIntradayProfits": "Intradag winst-/verliesgeschiedenis",
+  "syncProfitBaseline": "Basis voor winst/verlies van vandaag",
+
+  "syncLastSuccess": "Laatste geslaagde synchronisatie",
+  "syncLastAttempt": "Laatste poging",
+  "syncTimeHint":
+      "De tijden gelden voor handmatige verzoeken op dit apparaat, niet voor ontvangst op andere apparaten.",
+  "syncTimeUnavailable": "Synchronisatietijden niet beschikbaar",
+
+  "syncRetryAction": "Opnieuw synchroniseren",
+  "syncRetryDescription":
+      "Verbind opnieuw met iCloud om lokale wijzigingen te uploaden en cloudupdates te lezen.",
+  "syncBackupDescription":
+      "Als lokale gegevens niet leesbaar zijn, herstel dan de laatste volledige opslag van deze groep. Latere wijzigingen kunnen verloren gaan; het beschadigde origineel blijft bewaard.",
+  "syncRestoreAction": "Deze versie herstellen",
+  "syncRestoreDescription":
+      "Herstel alleen dit record naar de gekozen versie. Andere records blijven ongewijzigd en bewaarde versies blijven beschikbaar.",
+  "syncRestoreDone": "Hersteld",
+  "syncRetryDone":
+      "Synchronisatieverzoek voltooid. Controleer de ontvangst op andere apparaten.",
+  "syncHoldingDetails": "Aandeelgegevens",
+  "syncTrades": "Aandelenactiviteit",
+  "syncCategories": "Vermogenscategorieën",
+  "syncRecordType": "Activiteitstype",
+
+  "syncStockRecoveryNotice":
+      "Aandelendetails en bijbehorende gegevens worden afzonderlijk hersteld. Totalen worden opnieuw berekend uit de herstelde gegevens.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synchronisatie en herstel",
+  "syncVersions": "Bewaarde conflicterende versies",
+  "syncRecoverPrevious": "Lokale back-up herstellen",
+  "syncRecoveryNotice":
+      "Conflicterende wijzigingen blijven bewaard. Kies de versie om te herstellen.",
+  "syncCloudUnavailable":
+      "iCloud is niet beschikbaar. Lokale gegevens blijven bewaard.",
+  "syncCloudPending": "Wachten op het downloaden van iCloud-gegevens.",
+  "syncLocalReady":
+      "Lokale gegevens zijn leesbaar. Controleer de ontvangst op elk ander apparaat.",
+
   "appName": "iAssets",
   'btnSaving': 'Opslaan…',
   'btnProcessing': 'Verwerken…',

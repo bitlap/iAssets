@@ -10,7 +10,7 @@ Mga Pangunahing Tampok
 
 Pagkapribado at Karanasan
 • I-lock ang app gamit ang Face ID / Touch ID at itago ang mga halaga sa isang tap
-• I-sync ang mga stock, mano-manong inilagay na asset at setting sa iCloud; sa device lamang nakaimbak ang mga kredensyal ng crypto
+• I-sync ang mga stock (kasama ang sariling larawan), kasaysayan ng kita/lugi, manu-manong asset at setting sa iCloud. Subukang muli ang pag-sync o lutasin ang mga salungatan sa Mga Setting; sa device lamang nakaimbak ang mga kredensyal ng crypto.
 • Tingnan agad ang buod ng mga asset gamit ang mga widget sa Home Screen at Lock Screen
 • Gamitin nang libre ang mga pangunahing tampok o i-unlock ang Pro sa subscription o minsanang pagbili para sa panghabambuhay na paggamit
 

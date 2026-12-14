@@ -86,10 +86,10 @@ class CashAccount extends AssetBase {
     balance: (json['balance'] as num?)?.toDouble() ?? 0,
     createdAt: json['createdAt'] != null
         ? DateTime.parse(json['createdAt'] as String)
-        : DateTime.now(),
+        : null,
     updatedAt: json['updatedAt'] != null
         ? DateTime.parse(json['updatedAt'] as String)
-        : DateTime.now(),
+        : null,
   );
 }
 
@@ -119,10 +119,10 @@ class CurrentAccount extends AssetBase {
     balance: (json['balance'] as num?)?.toDouble() ?? 0,
     createdAt: json['createdAt'] != null
         ? DateTime.parse(json['createdAt'] as String)
-        : DateTime.now(),
+        : null,
     updatedAt: json['updatedAt'] != null
         ? DateTime.parse(json['updatedAt'] as String)
-        : DateTime.now(),
+        : null,
   );
 }
 
@@ -153,10 +153,10 @@ class ProvidentFundAccount extends AssetBase {
         balance: (json['balance'] as num?)?.toDouble() ?? 0,
         createdAt: json['createdAt'] != null
             ? DateTime.parse(json['createdAt'] as String)
-            : DateTime.now(),
+            : null,
         updatedAt: json['updatedAt'] != null
             ? DateTime.parse(json['updatedAt'] as String)
-            : DateTime.now(),
+            : null,
       );
 }
 
@@ -224,7 +224,7 @@ class TimeDeposit extends AssetBase {
       name: name,
       categoryId: categoryId,
       createdAt: createdAt,
-      updatedAt: asOf,
+      updatedAt: start,
       principal: amount,
       annualRate: annualRate,
       startDate: start,
@@ -261,10 +261,10 @@ class TimeDeposit extends AssetBase {
     autoRenew: json['autoRenew'] == true,
     createdAt: json['createdAt'] != null
         ? DateTime.parse(json['createdAt'] as String)
-        : DateTime.now(),
+        : null,
     updatedAt: json['updatedAt'] != null
         ? DateTime.parse(json['updatedAt'] as String)
-        : DateTime.now(),
+        : null,
   );
 }
 
@@ -303,9 +303,9 @@ class WealthProduct extends AssetBase {
     nav: (json['nav'] as num?)?.toDouble() ?? 0,
     createdAt: json['createdAt'] != null
         ? DateTime.parse(json['createdAt'] as String)
-        : DateTime.now(),
+        : null,
     updatedAt: json['updatedAt'] != null
         ? DateTime.parse(json['updatedAt'] as String)
-        : DateTime.now(),
+        : null,
   );
 }

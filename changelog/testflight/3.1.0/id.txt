@@ -1,5 +1,7 @@
-• Periksa notifikasi berhasil dan gagal: tampil di bawah selama 2 detik dan menggantikan notifikasi sebelumnya. Uji tema terang/gelap, teks besar dan papan ketik.
-• Periksa bahwa kegagalan menyimpan mempertahankan input untuk dicoba lagi, penghapusan tidak melaporkan keberhasilan sebelum selesai, serta percobaan ulang riwayat aset dan kegagalan membuka tautan pengumuman menampilkan notifikasi.
+• Uji perubahan dan penghapusan offline di beberapa perangkat, penjualan bersamaan, perpanjangan otomatis dan pergantian akun. Pastikan konflik dipulihkan tanpa catatan hilang atau ganda.
+• Uji sinkronisasi dan cadangan saham, dividen, laba/rugi dan gambar, impor terputus, coba simpan ulang setelah gagal, notifikasi 2 detik, kedua tema dan teks besar.
+
+Perbarui semua perangkat yang menyinkronkan ke build ini. iCloud nyata, izin gambar dan pembelian masih perlu diuji di perangkat. profit_history.json yang dihentikan tidak dimigrasikan; kode sekuritas sama di pasar berbeda belum didukung.
 
 Nama dalam bahasa Inggris dan pengumuman dividen menggunakan sumber publik dan mungkin hilang, tertunda, atau salah; cakupan real-time atau lengkap tidak dijamin. VUG dan ETF lainnya mungkin masih kekurangan pengumuman, yang tidak secara otomatis meningkatkan aset. Format cadangan 2 menerima format 1; aplikasi lama tidak dapat mengimpor cadangan baru. Terjemahan lain tidak memiliki tinjauan bahasa asli manusia. Peningkatan perangkat nyata, sinkronisasi iCloud lintas perangkat, dan pembelian masih belum terverifikasi. TestFlight menggunakan kotak pasir dan tidak dapat memverifikasi kelayakan pengguna lama produksi.
 

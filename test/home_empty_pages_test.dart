@@ -68,20 +68,15 @@ void main() {
               ),
             ),
           );
-          for (var i = 0; i < 100; i++) {
+          for (var i = 0; i < 1000; i++) {
             await tester.runAsync(
-              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+              () => Future<void>.delayed(const Duration(milliseconds: 1)),
             );
             await tester.pump();
             if (find.byType(EmptyStateWidget).evaluate().isNotEmpty) break;
           }
-          // 首页会先显示空内容，再异步读取本地文件；卸载前等待这些读取完成。
-          for (var i = 0; i < 15; i++) {
-            await tester.runAsync(
-              () => Future<void>.delayed(const Duration(milliseconds: 10)),
-            );
-            await tester.pump();
-          }
+          // 空状态可能先于文件读取出现；排空事务后再验证，避免旧测试留下锁等待。
+          await drainTestStorage(tester);
           expect(find.byType(EmptyStateWidget), findsOneWidget);
           final row = find.descendant(
             of: find.byType(EmptyStateWidget),
@@ -109,6 +104,7 @@ void main() {
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pump(const Duration(seconds: 3));
+          await drainTestStorage(tester);
           await tester.pumpAndSettle();
         }
       }

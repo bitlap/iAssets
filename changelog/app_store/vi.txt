@@ -10,7 +10,7 @@ Tính năng chính
 
 Quyền riêng tư và trải nghiệm
 • Khóa ứng dụng bằng Face ID / Touch ID và ẩn số tiền bằng một lần chạm
-• Đồng bộ cổ phiếu, tài sản nhập thủ công và cài đặt qua iCloud; thông tin xác thực tiền mã hóa chỉ lưu trên thiết bị
+• Đồng bộ cổ phiếu (gồm hình ảnh tùy chỉnh), lịch sử lãi/lỗ, tài sản nhập thủ công và cài đặt qua iCloud. Thử đồng bộ lại hoặc giải quyết xung đột trong Cài đặt; thông tin xác thực tiền mã hóa chỉ lưu trên thiết bị.
 • Xem nhanh tổng quan tài sản bằng tiện ích trên Màn hình chính và Màn hình khóa
 • Dùng miễn phí các tính năng cơ bản hoặc mở khóa Pro bằng gói đăng ký hay mua trọn đời
 

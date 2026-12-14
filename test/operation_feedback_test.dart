@@ -1,3 +1,6 @@
+import 'package:assets/utils/custom_stock_image.dart';
+import 'package:assets/services/serde/replicated_document.dart';
+import 'package:flutter/services.dart';
 import 'package:assets/widgets/common/operation_feedback_anchor.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'dart:async';
@@ -229,6 +232,41 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
     });
   }
+
+  test(
+    'image, account and trade-conflict causes stay specific in every language',
+    () {
+      for (final language in L10n.languages.keys) {
+        L10n.applyLanguage(language);
+        for (final pair in <(Object, String)>[
+          (
+            const CustomStockImageException(CustomStockImageFailure.tooLarge),
+            'imageTooLarge',
+          ),
+          (
+            const CustomStockImageException(CustomStockImageFailure.invalid),
+            'imageInvalid',
+          ),
+          (
+            PlatformException(code: 'photo_access_denied', message: 'secret'),
+            'operationPermission',
+          ),
+          (
+            PlatformException(code: 'cloud_account_changed', message: 'secret'),
+            'syncAccountChanged',
+          ),
+          (const StockTradeConflictException(), 'syncTradeConflict'),
+        ]) {
+          expect(
+            CenterToast.failureText(pair.$1, message: 'generic failure'),
+            L10n.t(pair.$2),
+          );
+          expect(L10n.t(pair.$2), isNot(pair.$2));
+          expect(L10n.t(pair.$2), isNot(contains('secret')));
+        }
+      }
+    },
+  );
 
   test('one localized failure message without repeated generic errors', () {
     for (final language in L10n.languages.keys) {

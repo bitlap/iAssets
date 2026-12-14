@@ -1,6 +1,56 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "imageTooLarge": "Obrazy nie mogą przekraczać 20 MB",
+  "imageInvalid": "Nie można odczytać obrazu. Wybierz prawidłowy plik obrazu.",
+  "syncAccountChanged":
+      "Konto iCloud się zmieniło. Synchronizacja jest wstrzymana.",
+  "syncUseAccount": "Synchronizuj z tym kontem",
+  "syncAccountMergeWarning":
+      "Dane lokalne zostaną scalone z bieżącym kontem iCloud. Potwierdź, że konto należy do Ciebie.",
+  "syncTradeConflict":
+      "Jednoczesne transakcje są sprzeczne. Sprawdź wpisy w sekcji synchronizacji i odzyskiwania przed kontynuacją.",
+
+  "syncProfitHistory": "Historia zysków i strat",
+  "syncDailyProfits": "Dzienna historia zysków i strat",
+  "syncIntradayProfits": "Śróddzienna historia zysków i strat",
+  "syncProfitBaseline": "Podstawa dzisiejszego zysku i straty",
+
+  "syncLastSuccess": "Ostatnia udana synchronizacja",
+  "syncLastAttempt": "Ostatnia próba",
+  "syncTimeHint":
+      "Czasy dotyczą ręcznych żądań na tym urządzeniu, a nie odbioru danych na innych.",
+  "syncTimeUnavailable": "Czasy synchronizacji są niedostępne",
+
+  "syncRetryAction": "Synchronizuj ponownie",
+  "syncRetryDescription":
+      "Połącz ponownie z iCloud, aby wysłać lokalne zmiany i odczytać aktualizacje z chmury.",
+  "syncBackupDescription":
+      "Jeśli danych lokalnych nie można odczytać, przywróć ostatni pełny zapis tej grupy. Późniejsze zmiany mogą zostać utracone; uszkodzony oryginał zostanie zachowany.",
+  "syncRestoreAction": "Przywróć tę wersję",
+  "syncRestoreDescription":
+      "Przywróć tylko ten rekord do wybranej wersji. Inne rekordy nie zmienią się, a zachowane wersje pozostaną dostępne.",
+  "syncRestoreDone": "Przywrócono",
+  "syncRetryDone":
+      "Żądanie synchronizacji zakończone. Potwierdź odbiór na innych urządzeniach.",
+  "syncHoldingDetails": "Dane akcji",
+  "syncTrades": "Operacje na akcjach",
+  "syncCategories": "Kategorie aktywów",
+  "syncRecordType": "Typ operacji",
+
+  "syncStockRecoveryNotice":
+      "Dane akcji i powiązane wpisy są przywracane oddzielnie. Sumy są ponownie obliczane z przywróconych danych.",
+  // 同步状态与显式恢复。
+  "syncRecovery": "Synchronizacja i odzyskiwanie",
+  "syncVersions": "Zachowane wersje konfliktowe",
+  "syncRecoverPrevious": "Przywróć kopię lokalną",
+  "syncRecoveryNotice":
+      "Zmiany będące w konflikcie są zachowane. Wybierz wersję do przywrócenia.",
+  "syncCloudUnavailable": "iCloud jest niedostępny. Dane lokalne są zachowane.",
+  "syncCloudPending": "Oczekiwanie na pobranie danych z iCloud.",
+  "syncLocalReady":
+      "Dane lokalne są czytelne. Sprawdź odbiór na każdym innym urządzeniu.",
+
   "appName": "iAssets",
   'btnSaving': 'Zapisywanie…',
   'btnProcessing': 'Przetwarzanie…',

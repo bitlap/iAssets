@@ -47,13 +47,15 @@ void main() {
             ),
           ),
         );
-        for (var i = 0; i < 100; i++) {
+        // 事务门增加异步文件步骤；等待内容而非依赖固定的少量 pump 次数。
+        for (var i = 0; i < 1000; i++) {
           await tester.runAsync(
-            () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            () => Future<void>.delayed(const Duration(milliseconds: 1)),
           );
           await tester.pump();
           if (find.byType(StockCard).evaluate().length == 2) break;
         }
+        expect(find.byType(StockCard), findsNWidgets(2));
         final summary = tester.getRect(find.byType(StockHeaderCard));
         expect(
           tester
@@ -94,6 +96,7 @@ void main() {
     }
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 3));
+    await drainTestStorage(tester);
     await tester.pumpAndSettle();
   });
 }
