@@ -12,6 +12,9 @@
     "historical": true
   },
   "60": {
+    "historical": true
+  },
+  "61": {
     "includeChangelog": false
   }
 }

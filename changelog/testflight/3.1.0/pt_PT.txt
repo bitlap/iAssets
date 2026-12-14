@@ -1,5 +1,5 @@
-• Verifique a média mensal, a repartição por mês e os juros no vencimento. Mude de ano e de moeda e confirme que os juros só são contabilizados uma vez no total.
-• Verifique a hora de atualização do câmbio nas definições de moeda local. Alterne entre ações e o calendário de dividendos e confirme que os anúncios em cache aparecem de imediato.
+• Confirme que o filtro de estado das posições aparece em «Estatísticas anuais» e «Dividendos» mesmo sem posições fechadas.
+• Sem posições fechadas, «Fechadas» não deve apresentar resultados. Atualize a página e confirme que a seleção se mantém. Escolha «Todos» para voltar a ver os dados.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

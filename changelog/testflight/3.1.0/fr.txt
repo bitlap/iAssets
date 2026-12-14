@@ -1,5 +1,5 @@
-• Vérifiez la moyenne mensuelle, la répartition par mois et les intérêts à l’échéance. Changez d’année et de devise et vérifiez que les intérêts ne sont comptés qu’une fois dans le total.
-• Vérifiez la date de mise à jour des taux dans les réglages de monnaie locale. Passez des actions au calendrier des dividendes et vérifiez que les annonces en cache s’affichent rapidement.
+• Vérifiez que le filtre d’état des positions apparaît dans « Statistiques annuelles » et « Dividendes », même sans position clôturée.
+• Sans position clôturée, « Clôturées » ne doit donner aucun résultat. Actualisez la page pour vérifier que le choix est conservé, puis sélectionnez « Tout » pour retrouver vos données.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

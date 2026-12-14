@@ -1,5 +1,5 @@
-• Sjekk månedssnittet, fordelingen per måned og renter ved forfall. Bytt år og valuta, og sjekk at rentene bare telles én gang i samlet verdi.
-• Sjekk tidspunktet for kursoppdateringen under lokal valuta i innstillingene. Bytt mellom aksjer og utbyttekalenderen og se om lagrede meldinger vises med en gang.
+• Sjekk at filteret for posisjonsstatus vises i «Årlig statistikk» og «Utbytte» selv uten lukkede posisjoner.
+• Velg «Lukkede» uten lukkede posisjoner. Da skal resultatet være tomt. Oppdater siden og sjekk at valget beholdes. Velg «Alle» for å se dataene igjen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

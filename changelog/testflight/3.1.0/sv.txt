@@ -1,5 +1,5 @@
-• Kontrollera månadsgenomsnittet, fördelningen per månad och räntan på förfallodagen. Byt år och valuta och kontrollera att räntan bara räknas en gång i tillgångarnas totalvärde.
-• Kontrollera när växelkurserna uppdaterades under lokal valuta i inställningarna. Växla mellan aktier och utdelningskalendern och kontrollera att sparade meddelanden visas direkt.
+• Kontrollera att filtret för positionsstatus visas i ”Årlig statistik” och ”Utdelningar” även utan stängda positioner.
+• Välj ”Stängda” när det inte finns några stängda positioner. Resultatet ska vara tomt. Uppdatera och kontrollera att valet finns kvar. Välj ”Alla” för att visa uppgifterna igen.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

@@ -1,5 +1,5 @@
-• Prüfen Sie Monatsdurchschnitt, monatliche Aufteilung und Fälligkeitszinsen beim Festgeld. Wechseln Sie Jahr und Währung und prüfen Sie, dass die Zinsen im Gesamtvermögen nur einmal zählen.
-• Prüfen Sie den Zeitpunkt der Kursaktualisierung unter „Lokale Währung“ in den Einstellungen. Wechseln Sie zwischen Aktien und Dividendenkalender und prüfen Sie, ob gespeicherte Meldungen sofort erscheinen.
+• Prüfe, ob der Filter für den Positionsstatus unter „Jährliche Statistiken“ und „Dividenden“ auch ohne geschlossene Positionen sichtbar ist.
+• Wähle ohne geschlossene Positionen „Geschlossen“. Die Ergebnisse sollten leer sein. Prüfe, ob die Auswahl beim Aktualisieren erhalten bleibt und „Alle“ die Daten wieder anzeigt.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

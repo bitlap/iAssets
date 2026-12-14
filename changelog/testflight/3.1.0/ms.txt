@@ -1,5 +1,5 @@
-• Semak purata bulanan, agihan mengikut bulan dan faedah pada tarikh matang. Tukar tahun dan mata wang untuk memastikan faedah tidak dikira dua kali dalam jumlah aset.
-• Semak masa kemas kini kadar pertukaran dalam tetapan mata wang tempatan. Beralih antara saham dan kalendar dividen untuk memastikan pengumuman yang disimpan dipaparkan segera.
+• Pastikan penapis status posisi kelihatan dalam “Perangkaan tahunan” dan “Dividen” walaupun tiada posisi yang telah ditutup.
+• Tanpa posisi yang ditutup, pilihan “Ditutup” sepatutnya tidak memaparkan hasil. Muat semula dan pastikan pilihan kekal, kemudian pilih “Semua” untuk melihat data semula.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

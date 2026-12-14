@@ -1,5 +1,5 @@
-• Tarkista kuukausikeskiarvo, koron jakautuminen kuukausille ja erääntymishetken korko. Vaihda vuotta ja valuuttaa ja varmista, ettei korkoa lasketa kokonaisvaroihin kahdesti.
-• Tarkista valuuttakurssien päivitysaika paikallisen valuutan asetuksista. Vaihda osakkeiden ja osinkokalenterin välillä ja tarkista, että tallennetut ilmoitukset näkyvät heti.
+• Tarkista, että position tilan suodatin näkyy kohdissa ”Vuosittaiset tilastot” ja ”Osingot” myös ilman suljettuja positioita.
+• Jos suljettuja positioita ei ole, valinnan ”Suljetut” ei pitäisi näyttää tuloksia. Tarkista, että valinta säilyy päivitettäessä ja että ”Kaikki” tuo tiedot taas näkyviin.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

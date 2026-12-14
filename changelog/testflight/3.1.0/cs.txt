@@ -1,5 +1,5 @@
-• Zkontrolujte měsíční průměr, rozdělení mezi měsíce a úrok při splatnosti. Změňte rok a měnu a ověřte, že se úrok do celkové hodnoty započítá jen jednou.
-• V nastavení místní měny ověřte čas aktualizace kurzů. Přepínejte mezi akciemi a dividendovým kalendářem a ověřte, že se uložená oznámení zobrazí hned.
+• Ověřte, že se v sekcích „Roční statistiky“ a „Dividendy“ zobrazuje filtr stavu pozic i bez uzavřených pozic.
+• Bez uzavřených pozic zvolte „Uzavřené“. Výsledek má být prázdný. Po obnovení má výběr zůstat zachován. Volbou „všechny“ znovu zobrazíte data.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 
