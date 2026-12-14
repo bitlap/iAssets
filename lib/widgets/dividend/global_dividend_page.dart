@@ -1,5 +1,4 @@
 import '../../services/serde/closed_position.dart';
-import '../../l10n/l10n.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import 'package:flutter/material.dart';
@@ -17,17 +16,7 @@ import 'dividend_filter_row.dart';
 import 'dividend_stock_section.dart';
 import 'dividend_style.dart';
 
-enum PositionScope {
-  all('marketAll'),
-  held('heldScope'),
-  closed('closedScope');
-
-  final String key;
-  const PositionScope(this.key);
-  String get label => L10n.t(key);
-  bool includes(StockModel stock) =>
-      this == all || (this == held) == (stock.shares > 0);
-}
+export 'dividend_filter_row.dart' show PositionScope;
 
 /// 全局股息记录页面 - 按股票聚合展示所有股息记录
 class GlobalDividendPage extends StatefulWidget {
@@ -197,38 +186,24 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
                   overview: _overview,
                   currency: widget.selectedCurrency,
                 ),
-                const SizedBox(height: 8),
-                if (widget.closed.isNotEmpty) ...[
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Row(
-                      spacing: AppLayout.sectionGap,
-                      children: [
-                        for (final scope in PositionScope.values)
-                          FilterPill(
-                            label: scope.label,
-                            selected: _scope == scope,
-                            onTap: () => setState(() {
-                              _scope = scope;
-                              _expandedSymbol = null;
-                              _overview = _calculateOverview();
-                            }),
-                          ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppLayout.sectionGap),
-                ],
+                const SizedBox(height: AppLayout.sectionGap),
                 DividendFilterRow(
                   filterMarket: _filterMarket,
+                  scope: _scope,
+                  onScopeChanged: widget.closed.isEmpty
+                      ? null
+                      : (scope) => setState(() {
+                          _scope = scope;
+                          _expandedSymbol = null;
+                          _overview = _calculateOverview();
+                        }),
                   showYields: _showYields,
                   sortKey: _effectiveSort,
                   sortAscending: _sortAscending,
                   onFilterChanged: (m) => setState(() => _filterMarket = m),
                   onSortChanged: _toggleSort,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppLayout.sectionGap),
               ],
             ),
           ),

@@ -16,6 +16,7 @@ import '../../utils/dividend_analysis.dart';
 import '../../utils/market_util.dart';
 import '../common/action_sheet.dart';
 import '../common/app_option_tile.dart';
+import '../dividend/dividend_filter_row.dart';
 import '../dividend/global_dividend_page.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
@@ -947,39 +948,26 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
     ]..sort((a, b) => b.$2.$1.compareTo(a.$2.$1));
     return [
-      Row(
-        spacing: AppLayout.sectionGap,
-        children: [
-          Expanded(
-            child: AppFilterDropdown<int>(
-              value: _year,
-              items: [
-                for (final year in years)
-                  DropdownMenuItem(
-                    value: year,
-                    child: Text(
-                      DateFormat.y(L10n.intlLocale).format(DateTime(year)),
-                    ),
-                  ),
-              ],
-              onChanged: (value) {
-                if (value != null) setState(() => _year = value);
-              },
-            ),
-          ),
-          if (widget.closed.isNotEmpty)
-            Expanded(
-              child: AppFilterDropdown<PositionScope>(
-                value: scope,
-                items: [
-                  for (final s in PositionScope.values)
-                    DropdownMenuItem(value: s, child: Text(s.label)),
-                ],
-                onChanged: (value) =>
-                    setState(() => _scope = value ?? PositionScope.all),
+      DividendScopeRow(
+        primary: AppFilterDropdown<int>(
+          value: _year,
+          items: [
+            for (final year in years)
+              DropdownMenuItem(
+                value: year,
+                child: Text(
+                  DateFormat.y(L10n.intlLocale).format(DateTime(year)),
+                ),
               ),
-            ),
-        ],
+          ],
+          onChanged: (value) {
+            if (value != null) setState(() => _year = value);
+          },
+        ),
+        scope: scope,
+        onScopeChanged: widget.closed.isEmpty
+            ? null
+            : (value) => setState(() => _scope = value),
       ),
       _gap(),
       _metrics(

@@ -1,6 +1,7 @@
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
+import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
@@ -160,13 +161,37 @@ void main() {
         .onChanged(PositionScope.closed);
     await tester.pumpAndSettle();
     expect(find.text(r'$9.00'), findsWidgets);
+    final annualSize = tester.getSize(menu);
     await tab('dividendOverviewTitle');
+    final market = find.byType(AppFilterDropdown<String>);
+    expect(tester.getSize(menu), annualSize);
+    expect(tester.getSize(market), annualSize);
+    expect(tester.getTopLeft(market).dy, tester.getTopLeft(menu).dy);
+    expect(
+      tester.getTopLeft(menu).dx - tester.getTopRight(market).dx,
+      AppLayout.sectionGap,
+    );
+    Future<void> choose(Finder field, String label) async {
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label).last);
+      await tester.pumpAndSettle();
+    }
+
     expect(find.text('TEST company'), findsWidgets);
-    await tab('heldScope');
+    await choose(menu, L10n.t('heldScope'));
     expect(find.text('TEST company'), findsNothing);
-    await tab('closedScope');
+    await choose(menu, L10n.t('closedScope'));
     expect(find.text(StockConfig.dividendSortYield), findsNothing);
     expect(find.text(StockConfig.dividendSortAmount), findsOneWidget);
+    expect(find.text('TEST company'), findsWidgets);
+    await choose(market, MarketUtil.marketLabel('NYSE'));
+    expect(find.text('TEST company'), findsNothing);
+    expect(
+      tester.widget<AppFilterDropdown<PositionScope>>(menu).value,
+      PositionScope.closed,
+    );
+    await choose(market, StockConfig.dividendAllMarkets);
     expect(find.text('TEST company'), findsWidgets);
     await tester.pumpWidget(const SizedBox());
     await drainTestStorage(tester);
