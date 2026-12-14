@@ -6,13 +6,13 @@ Key Features
 • Track stocks across markets, record trades and dividends, and adjust holdings. Holdings P&L covers stocks still held, including their partial sales, and excludes dividends; record sale proceeds separately as cash. Review available stock split and reverse split reminders. Confirm share adjustments while keeping total cost unchanged. Review trades and dividends after closing a position. Buying again starts a separate position.
 • Analysis offers holdings allocation, annual after-tax dividend statistics, a dividend calendar and history, with date filters for dividend schedules. Public data may be delayed or missing; record actual receipts manually.
 • View Binance spot, futures and lead trader assets through read-only API access
-• Manage cash, deposits, investment products and custom categories, with multi-currency totals, activity history, change comparisons and notes.
+• Manage cash, deposits, investment products and custom categories, with multi-currency totals, activity history, change comparisons and notes. View average monthly interest, monthly estimates and interest at maturity for term deposits.
 
 Privacy and Experience
 • Protect the app with Face ID / Touch ID and hide amounts with one tap
 • Sync stocks (including custom images), P&L history, manual assets and settings with iCloud. Retry sync or resolve conflicts in Settings; crypto credentials stay on your device.
 • Check your asset overview with Home Screen and Lock Screen widgets
-• Use core features for free, or unlock Pro with a subscription or lifetime purchase The usage guide includes a demo portfolio you can leave at any time; practice does not change your real assets.
+• Use core features for free, or unlock Pro with a subscription or lifetime purchase. The usage guide includes a demo portfolio you can leave at any time; practice does not change your real assets.
 
 Terms of Use (Apple Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://bitlap.org/iAssets-privacy/

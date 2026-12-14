@@ -6,13 +6,13 @@ Fonctionnalités principales
 • Suivez les actions de plusieurs marchés, les opérations et dividendes, et ajustez vos positions. Le résultat des positions couvre les actions encore détenues, ventes partielles comprises, hors dividendes ; enregistrez séparément les liquidités issues des ventes. Consultez les alertes disponibles de division ou regroupement d’actions. Confirmez le nouveau nombre d’actions sans modifier le coût total. Retrouvez les transactions et dividendes des positions clôturées. Un nouvel achat crée une position distincte.
 • Analyse présente la répartition des positions, les dividendes annuels après impôt, un calendrier et un historique, avec filtres de dates. Les données publiques peuvent être retardées ou manquantes ; enregistrez manuellement les versements réels.
 • Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule
-• Gérez espèces, dépôts, placements et catégories personnalisées, avec totaux multidevises, historique, comparaison des changements et notes.
+• Gérez espèces, dépôts, placements et catégories personnalisées, avec totaux multidevises, historique, comparaison des changements et notes. Consultez les intérêts mensuels moyens, les estimations par mois et les intérêts à l’échéance des dépôts à terme.
 
 Confidentialité et utilisation
 • Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste
 • Synchronisez les actions (avec leurs images personnalisées), l’historique des gains/pertes, les actifs saisis manuellement et les réglages avec iCloud. Réessayez la synchronisation ou résolvez les conflits dans les réglages ; les identifiants crypto restent sur votre appareil.
 • Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé
-• Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie Le guide propose un portefeuille de démonstration que vous pouvez quitter à tout moment, sans modifier vos actifs réels.
+• Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie. Le guide propose un portefeuille de démonstration que vous pouvez quitter à tout moment, sans modifier vos actifs réels.
 
 Conditions d’utilisation (CLUF standard Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Politique de confidentialité: https://bitlap.org/iAssets-privacy/

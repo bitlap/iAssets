@@ -6,13 +6,13 @@ Mga Pangunahing Tampok
 • Subaybayan ang mga stock sa iba’t ibang merkado, itala ang transaksyon at dibidendo, at ayusin ang holdings. Saklaw ng P&L ang hawak pang stock at bahagyang pagbenta nito, hindi ang dibidendo; itala nang hiwalay ang cash mula sa pagbenta. Tingnan ang mga available na paalala sa stock split at reverse stock split. Kumpirmahin ang pagbabago ng bilang ng shares nang hindi binabago ang kabuuang gastos. Balikan ang mga transaksiyon at dibidendo ng mga saradong posisyon. Hiwalay ang tala ng muling pagbili.
 • Makikita sa Analysis ang alokasyon ng holdings, taunang dibidendo matapos ang buwis, kalendaryo at history ng dibidendo, na may date filter. Maaaring maantala o mawala ang pampublikong data; manu-manong itala ang aktuwal na natanggap.
 • Tingnan ang mga asset sa Binance spot, futures at lead trader sa pamamagitan ng read-only na access sa API
-• Pamahalaan ang cash, deposito, investment product at sariling kategorya, na may kabuuang halaga sa iba’t ibang currency, history, paghahambing ng pagbabago at tala.
+• Pamahalaan ang cash, deposito, investment product at sariling kategorya, na may kabuuang halaga sa iba’t ibang currency, history, paghahambing ng pagbabago at tala. Tingnan ang karaniwang buwanang interes, tantiya bawat buwan at interes sa maturity ng time deposit.
 
 Pagkapribado at Karanasan
 • I-lock ang app gamit ang Face ID / Touch ID at itago ang mga halaga sa isang tap
 • I-sync ang mga stock (kasama ang sariling larawan), kasaysayan ng kita/lugi, manu-manong asset at setting sa iCloud. Subukang muli ang pag-sync o lutasin ang mga salungatan sa Mga Setting; sa device lamang nakaimbak ang mga kredensyal ng crypto.
 • Tingnan agad ang buod ng mga asset gamit ang mga widget sa Home Screen at Lock Screen
-• Gamitin nang libre ang mga pangunahing tampok o i-unlock ang Pro sa subscription o minsanang pagbili para sa panghabambuhay na paggamit May demo portfolio ang gabay na maaaring isara anumang oras; hindi binabago ng pagsasanay ang tunay mong mga asset.
+• Gamitin nang libre ang mga pangunahing tampok o i-unlock ang Pro sa subscription o minsanang pagbili para sa panghabambuhay na paggamit. May demo portfolio ang gabay na maaaring isara anumang oras; hindi binabago ng pagsasanay ang tunay mong mga asset.
 
 Mga Tuntunin ng Paggamit (Apple Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Patakaran sa Pagkapribado: https://bitlap.org/iAssets-privacy/

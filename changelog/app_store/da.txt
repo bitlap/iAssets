@@ -6,13 +6,13 @@ Vigtigste funktioner
 • Følg aktier på flere markeder, registrér handler og udbytter, og justér beholdninger. Beholdningernes resultat omfatter stadig ejede aktier og deres delsalg, uden udbytter; registrér salgsprovenu separat som kontanter. Se tilgængelige påmindelser om aktiesplit og omvendt aktiesplit. Bekræft ændret antal aktier uden at ændre den samlede omkostning. Se handler og udbytte for lukkede positioner. Genkøb registreres separat.
 • Analyse viser beholdningsfordeling, årlige nettoudbytter, udbyttekalender og historik med datofiltre. Offentlige data kan være forsinkede eller mangle; registrér faktiske betalinger manuelt.
 • Se Binance-aktiver for spot, futures og lead trader via API-adgang med kun læserettigheder
-• Administrér kontanter, indskud, investeringsprodukter og egne kategorier med summer i flere valutaer, aktivitetshistorik, sammenligning af ændringer og noter.
+• Administrér kontanter, indskud, investeringsprodukter og egne kategorier med summer i flere valutaer, aktivitetshistorik, sammenligning af ændringer og noter. Se den gennemsnitlige månedsrente, skøn pr. måned og renten ved udløb for tidsindskud.
 
 Anonymitet og brug
 • Lås appen med Face ID / Touch ID, og skjul beløb med ét tryk
 • Synkroniser aktier (inklusive egne billeder), gevinst-/tabshistorik, manuelt indtastede aktiver og indstillinger via iCloud. Prøv synkronisering igen, eller løs konflikter i Indstillinger; loginoplysninger til krypto bliver på enheden.
 • Se aktivoversigten med widgets på hjemmeskærmen og låseskærmen
-• Brug basisfunktionerne gratis, eller lås op for Pro med et abonnement eller et engangskøb med livstidsadgang Vejledningen indeholder en demoportefølje, som du kan forlade når som helst; øvelser ændrer ikke dine rigtige aktiver.
+• Brug basisfunktionerne gratis, eller lås op for Pro med et abonnement eller et engangskøb med livstidsadgang. Vejledningen indeholder en demoportefølje, som du kan forlade når som helst; øvelser ændrer ikke dine rigtige aktiver.
 
 Brugsvilkår (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Anonymitetspolitik: https://bitlap.org/iAssets-privacy/

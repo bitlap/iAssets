@@ -1,5 +1,5 @@
-• Åpne veiledningen ved første installasjon eller fra Innstillinger. Øv på handlinger med aksjer, utbytte og eiendeler, og avslutt og tøm deretter demoen. Kontroller at de virkelige postene er uendret.
-• Filtre er fortsatt tilgjengelige i tomme lister over lukkede posisjoner og aktiviteter. Bytt filtre, legg til forsinket utbytte, og kontroller eksisterende poster og beløp.
+• Sjekk månedssnittet, fordelingen per måned og renter ved forfall. Bytt år og valuta, og sjekk at rentene bare telles én gang i samlet verdi.
+• Sjekk tidspunktet for kursoppdateringen under lokal valuta i innstillingene. Bytt mellom aksjer og utbyttekalenderen og se om lagrede meldinger vises med en gang.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

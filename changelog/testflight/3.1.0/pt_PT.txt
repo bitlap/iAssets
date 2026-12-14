@@ -1,5 +1,5 @@
-• Abra o guia na primeira instalação ou nas definições. Experimente operações com ações, dividendos e ativos, depois saia e apague a demonstração. Confirme que os registos reais não foram alterados.
-• Os filtros continuam disponíveis nas listas vazias de posições fechadas e atividades. Altere os filtros, adicione dividendos recebidos mais tarde e confira os registos e montantes existentes.
+• Verifique a média mensal, a repartição por mês e os juros no vencimento. Mude de ano e de moeda e confirme que os juros só são contabilizados uma vez no total.
+• Verifique a hora de atualização do câmbio nas definições de moeda local. Alterne entre ações e o calendário de dividendos e confirme que os anúncios em cache aparecem de imediato.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 
