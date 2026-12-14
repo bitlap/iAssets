@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "corporateSourceConflict": "コーポレートアクションの情報源が一致しません。比率を適用する前に情報源を確認してください。",
   "corporateLater": "後で",
   "corporateActions": "コーポレートアクション",
   "corporateSplit": "株式分割",

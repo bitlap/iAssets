@@ -1,6 +1,8 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtBr = {
+  "corporateSourceConflict":
+      "As fontes do evento divergem. Confira as fontes antes de aplicar uma proporção.",
   "corporateLater": "Mais tarde",
   "corporateActions": "Eventos corporativos",
   "corporateSplit": "Desdobramento de ações",

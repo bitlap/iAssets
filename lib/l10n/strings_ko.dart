@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "corporateSourceConflict": "기업행사 출처의 정보가 일치하지 않습니다. 비율을 적용하기 전에 출처를 확인하세요.",
   "corporateLater": "나중에",
   "corporateActions": "기업행사",
   "corporateSplit": "주식분할",

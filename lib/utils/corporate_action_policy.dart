@@ -14,7 +14,10 @@ class CorporateActionPolicy {
         .map((r) => r.corporateAction!.event.id)
         .toSet();
     return events.where((e) {
-      if (handled.contains(e.id)) return false;
+      if (e.security != '${stock.marketType}/${stock.symbol}/${stock.secid}' ||
+          handled.contains(e.id)) {
+        return false;
+      }
       if (records.isEmpty) {
         return true; // Unknown history requires review, not automatic conversion.
       }

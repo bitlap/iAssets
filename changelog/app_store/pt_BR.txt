@@ -3,7 +3,7 @@ iAssets: Seu patrimônio
 Acompanhe ações, cripto, dinheiro e depósitos no iAssets. Registre operações e dividendos, consulte datas de pagamento e veja o total, a distribuição e os resultados dos seus ativos.
 
 Principais recursos
-• Acompanhe ações de vários mercados, registre operações e dividendos e ajuste posições. O resultado das posições inclui ações ainda mantidas e suas vendas parciais, sem dividendos; registre o dinheiro das vendas separadamente.
+• Acompanhe ações de vários mercados, registre operações e dividendos e ajuste posições. O resultado das posições inclui ações ainda mantidas e suas vendas parciais, sem dividendos; registre o dinheiro das vendas separadamente. Consulte os avisos disponíveis de desdobramento e grupamento de ações. Confirme o ajuste da quantidade sem alterar o custo total.
 • Análise oferece distribuição das posições, dividendos anuais líquidos, calendário e histórico de dividendos com filtros de datas. Dados públicos podem atrasar ou faltar; registre os recebimentos reais manualmente.
 • Consulte ativos spot, de futuros e de lead trader da Binance por meio de acesso à API somente para leitura
 • Gerencie dinheiro, depósitos, investimentos e categorias próprias, com totais em várias moedas, histórico, comparação de alterações e notas.

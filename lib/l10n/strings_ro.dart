@@ -1,6 +1,8 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "corporateSourceConflict":
+      "Sursele acțiunii corporative nu coincid. Verifică-le înainte de aplicarea raportului.",
   "corporateLater": "Mai târziu",
   "corporateActions": "Acțiuni corporative",
   "corporateSplit": "Divizare de acțiuni",

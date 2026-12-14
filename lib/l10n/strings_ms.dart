@@ -1,6 +1,8 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "corporateSourceConflict":
+      "Sumber tindakan korporat tidak sepadan. Semak sumber sebelum menggunakan nisbah.",
   "corporateLater": "Kemudian",
   "corporateActions": "Tindakan korporat",
   "corporateSplit": "Pecahan saham",

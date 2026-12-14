@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:assets/config/app_config.dart';
@@ -23,7 +24,7 @@ CorporateAction event({
   String day = '2026-06-01',
   String symbol = 'TEST',
 }) => CorporateAction(
-  security: '美股/$symbol/105.$symbol',
+  security: '${stock(symbol: symbol).marketType}/$symbol/105.$symbol',
   day: day,
   zone: 'America/New_York',
   numerator: numerator,
@@ -413,5 +414,112 @@ void main() {
       exDate: DateTime(2026, 6, 1),
     );
     expect(dividendReferenceShares(holding, rows, announcement, null), 200);
+  });
+  test(
+    'market-qualified events do not match a different market or quote identity',
+    () {
+      expect(
+        CorporateActionPolicy.pending(
+          stock().copyWith(marketType: 'NYSE'),
+          [trade()],
+          [event()],
+        ),
+        isEmpty,
+      );
+      expect(
+        CorporateActionPolicy.pending(
+          stock().copyWith(secid: '106.TEST'),
+          [trade()],
+          [event()],
+        ),
+        isEmpty,
+      );
+      final broken = event().toJson()..['security'] = 'invalid';
+      expect(() => CorporateAction.fromJson(broken), throwsFormatException);
+    },
+  );
+  test(
+    'conflicting sources invalidate the old cache and never silently reuse its ratio',
+    () async {
+      var conflict = false;
+      var requests = 0;
+      var now = DateTime.utc(2026, 12, 14);
+      final client = MockClient((request) async {
+        requests++;
+        if (request.url.host == 'api.nasdaq.com') {
+          return http.Response(
+            jsonEncode({
+              'data': {
+                'rows': [
+                  {
+                    'symbol': 'TEST',
+                    'ratio': conflict ? '3:1' : '2:1',
+                    'executionDate': '06/01/2026',
+                  },
+                ],
+              },
+            }),
+            200,
+          );
+        }
+        return http.Response(
+          jsonEncode({
+            'chart': {
+              'result': [
+                {
+                  'meta': {
+                    'symbol': 'TEST',
+                    'exchangeTimezoneName': 'America/New_York',
+                  },
+                  'events': {
+                    'splits': {
+                      '1': {
+                        'date': 1780286400,
+                        'numerator': 2,
+                        'denominator': 1,
+                      },
+                    },
+                  },
+                },
+              ],
+              'error': null,
+            },
+          }),
+          200,
+        );
+      });
+      final service = CorporateActionService(client: client, clock: () => now);
+      addTearDown(service.dispose);
+      expect((await service.fetch(stock())).conflictingIds, isEmpty);
+      now = now.add(const Duration(hours: 7));
+      conflict = true;
+      final rejected = await service.fetch(stock());
+      expect(rejected.conflictingIds, {event().id});
+      final before = requests;
+      await service.fetch(stock());
+      expect(requests, greaterThan(before));
+      now = now.add(const Duration(hours: 7));
+      conflict = false;
+      expect((await service.fetch(stock())).conflictingIds, isEmpty);
+    },
+  );
+  test('background eligibility has a bounded request budget', () async {
+    final reply = Completer<http.Response>();
+    final service = CorporateActionService(
+      client: MockClient((_) => reply.future),
+    );
+    addTearDown(service.dispose);
+    expect(
+      await service.canRecordPerformance(
+        [stock()],
+        {
+          'TEST': [trade()],
+        },
+        budget: Duration.zero,
+      ),
+      isFalse,
+    );
+    reply.complete(http.Response('unavailable', 503));
+    await Future<void>.delayed(Duration.zero);
   });
 }

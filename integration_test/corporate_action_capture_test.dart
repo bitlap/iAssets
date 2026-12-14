@@ -294,6 +294,19 @@ void main() {
         await capture('$theme-record');
         Navigator.of(tester.element(find.byType(CorporateActionSheet))).pop();
         await tester.pumpAndSettle();
+        showAppBottomSheet<void>(
+          context: context,
+          builder: (_) => CorporateActionSheet(
+            stock: stocks[1],
+            records: rows['TSLA']!,
+            event: effective,
+            sourceConflict: true,
+            onResolve: (_) async {},
+          ),
+        );
+        await capture('$theme-source-conflict');
+        Navigator.of(tester.element(find.byType(CorporateActionSheet))).pop();
+        await tester.pumpAndSettle();
         await tester.pumpWidget(const SizedBox());
       }
     },

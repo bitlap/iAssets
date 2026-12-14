@@ -1,5 +1,7 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "corporateSourceConflict":
+      "Corporate action sources disagree. Verify the sources before applying a ratio.",
   "corporateLater": "Later",
   "corporateActions": "Corporate actions",
   "corporateSplit": "Stock split",

@@ -1,3 +1,7 @@
+import 'package:assets/services/corporate_action_service.dart';
+import 'package:http/testing.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 import 'dart:io';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/models/stock_model.dart';
@@ -57,7 +61,37 @@ void main() {
       },
       {},
     );
-    await updateBackgroundProfit(quoteService: QuoteStub());
+    final actions = CorporateActionService(
+      client: MockClient(
+        (request) async => http.Response(
+          jsonEncode(
+            request.url.host == 'api.nasdaq.com'
+                ? {
+                    'data': {'rows': []},
+                  }
+                : {
+                    'chart': {
+                      'result': [
+                        {
+                          'meta': {
+                            'symbol': 'TEST',
+                            'exchangeTimezoneName': 'America/New_York',
+                          },
+                        },
+                      ],
+                      'error': null,
+                    },
+                  },
+          ),
+          200,
+        ),
+      ),
+    );
+    addTearDown(actions.dispose);
+    await updateBackgroundProfit(
+      quoteService: QuoteStub(),
+      corporateActionService: actions,
+    );
     final snapshots = await IcloudStorage.loadIntradayProfitHistory(
       targetCurrency: AppConfig.defaultCurrency,
     );

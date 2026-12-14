@@ -38,6 +38,7 @@ void main() {
                   body: Align(
                     alignment: Alignment.bottomCenter,
                     child: CorporateActionSheet(
+                      sourceConflict: true,
                       stock: stock(),
                       records: [trade()],
                       event: fixture.event(),
@@ -114,6 +115,47 @@ void main() {
       expect(applied, isFalse);
       expect(find.byType(CorporateActionSheet), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+  testWidgets(
+    'source disagreement disables conversion but permits explicit handled acknowledgement',
+    (tester) async {
+      L10n.applyLanguage('zh');
+      bool? result;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: Scaffold(
+            body: CorporateActionSheet(
+              stock: stock(),
+              records: [trade()],
+              event: fixture.event(),
+              sourceConflict: true,
+              onResolve: (applied) async {
+                result = applied;
+              },
+            ),
+          ),
+        ),
+      );
+      expect(find.text(L10n.t('corporateSourceConflict')), findsOneWidget);
+      final button = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, L10n.t('corporateApply')),
+      );
+      expect(button.onPressed, isNull);
+      expect(result, isNull);
+      await tester.ensureVisible(find.text(L10n.t('corporateHandled')));
+      await tester.tap(find.text(L10n.t('corporateHandled')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, L10n.t('corporateHandled')),
+            )
+            .onPressed,
+        isNotNull,
+      );
       await tester.pumpWidget(const SizedBox());
     },
   );

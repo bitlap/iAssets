@@ -33,7 +33,8 @@ class CorporateAction {
   bool get isValid {
     try {
       final d = DateTime.parse(day);
-      return security.isNotEmpty &&
+      return security.split('/').length == 3 &&
+          security.split('/').every((part) => part.isNotEmpty) &&
           RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day) &&
           d.toIso8601String().startsWith(day) &&
           numerator.isFinite &&
@@ -44,7 +45,8 @@ class CorporateAction {
           factor > 0 &&
           factor != 1 &&
           effectiveAt.year >= 1970 &&
-          Uri.tryParse(sourceUrl)?.scheme == 'https';
+          Uri.tryParse(sourceUrl)?.scheme == 'https' &&
+          Uri.parse(sourceUrl).host.isNotEmpty;
     } catch (_) {
       return false;
     }

@@ -3,7 +3,7 @@ iAssets: Jejak aset
 Jejak saham, kripto, tunai dan deposit dalam iAssets. Rekod urus niaga dan dividen, semak jadual pembayaran serta lihat jumlah, agihan dan pulangan aset anda.
 
 Ciri Utama
-• Jejaki saham pelbagai pasaran, rekod transaksi dan dividen, serta laraskan pegangan. Untung/rugi pegangan meliputi saham yang masih dipegang dan jualan separanya, tanpa dividen; rekod tunai hasil jualan secara berasingan.
+• Jejaki saham pelbagai pasaran, rekod transaksi dan dividen, serta laraskan pegangan. Untung/rugi pegangan meliputi saham yang masih dipegang dan jualan separanya, tanpa dividen; rekod tunai hasil jualan secara berasingan. Lihat peringatan pecahan dan penggabungan saham yang tersedia. Sahkan pelarasan bilangan saham tanpa mengubah jumlah kos.
 • Analisis memaparkan agihan pegangan, dividen tahunan selepas cukai, kalendar dan sejarah dividen dengan penapis tarikh. Data awam mungkin lewat atau tiada; rekod penerimaan sebenar secara manual.
 • Lihat aset spot, niaga hadapan dan pedagang utama Binance melalui akses API baca sahaja
 • Urus tunai, deposit, produk pelaburan dan kategori tersuai, dengan jumlah pelbagai mata wang, sejarah aktiviti, perbandingan perubahan dan nota.

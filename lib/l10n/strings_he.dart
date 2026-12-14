@@ -1,6 +1,8 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "corporateSourceConflict":
+      "מקורות אירוע החברה אינם תואמים. יש לבדוק אותם לפני החלת יחס.",
   "corporateLater": "מאוחר יותר",
   "corporateActions": "אירועי חברה",
   "corporateSplit": "פיצול מניות",

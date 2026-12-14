@@ -1,3 +1,4 @@
+import '../utils/corporate_action_policy.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:timezone/timezone.dart' as tz;
@@ -10,12 +11,14 @@ class CorporateActionResult {
   final List<CorporateAction> events;
   final bool unavailable, cached, partial;
   final DateTime? requestedAt;
+  final Set<String> conflictingIds;
   const CorporateActionResult(
     this.events, {
     this.unavailable = false,
     this.cached = false,
     this.partial = false,
     this.requestedAt,
+    this.conflictingIds = const {},
   });
 }
 
@@ -63,6 +66,10 @@ class CorporateActionService {
       return previous;
     }
     final future = _fetch(stock).then((result) {
+      if (result.conflictingIds.isNotEmpty) {
+        _cache.remove(key);
+        return result;
+      }
       if (result.unavailable && previous != null) {
         return CorporateActionResult(
           previous.events,
@@ -95,6 +102,43 @@ class CorporateActionService {
     } finally {
       _pending.remove(key);
     }
+  }
+
+  /// Background work must not persist P&L while share units are uncertain.
+  /// Source outages skip this sample rather than overwrite it with an estimate.
+  Future<bool> canRecordPerformance(
+    List<StockModel> stocks,
+    Map<String, List<OperationRecord>> records, {
+    Duration budget = const Duration(seconds: 20),
+  }) async {
+    final queue = stocks.where((s) => !s.isCustom && s.shares > 0).toList();
+    var safe = true;
+    Future<void> worker() async {
+      while (queue.isNotEmpty && safe) {
+        final stock = queue.removeLast();
+        final result = await fetch(stock);
+        if (result.unavailable ||
+            result.partial ||
+            result.conflictingIds.isNotEmpty ||
+            CorporateActionPolicy.pending(
+              stock,
+              records[stock.symbol] ?? [],
+              result.events,
+            ).any((e) => e.isDue(_clock()))) {
+          safe = false;
+        }
+      }
+    }
+
+    await Future.wait(List.generate(3, (_) => worker()))
+        .then<void>((_) {})
+        .timeout(
+          budget,
+          onTimeout: () {
+            safe = false;
+          },
+        );
+    return safe;
   }
 
   Future<CorporateActionResult> _fetch(StockModel stock) async {
@@ -144,10 +188,12 @@ class CorporateActionService {
     }
     // A source correction must not create a second action or silently pick a ratio.
     final unique = <String, CorporateAction>{};
+    final conflicts = <String>{};
     for (final event in rows) {
       final existing = unique[event.id];
       if (existing != null && (existing.factor - event.factor).abs() > 1e-10) {
-        return const CorporateActionResult([], unavailable: true);
+        conflicts.add(event.id);
+        continue;
       }
       unique[event.id] = event;
     }
@@ -156,6 +202,7 @@ class CorporateActionService {
         ..sort((a, b) => a.effectiveAt.compareTo(b.effectiveAt)),
       unavailable: !success,
       partial: partial,
+      conflictingIds: conflicts,
       requestedAt: success ? time : null,
     );
   }

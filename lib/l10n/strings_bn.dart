@@ -1,6 +1,8 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "corporateSourceConflict":
+      "কর্পোরেট কার্যক্রমের উৎসগুলো একমত নয়। অনুপাত প্রয়োগের আগে উৎস যাচাই করুন।",
   "corporateLater": "পরে",
   "corporateActions": "কর্পোরেট কার্যক্রম",
   "corporateSplit": "শেয়ার বিভাজন",

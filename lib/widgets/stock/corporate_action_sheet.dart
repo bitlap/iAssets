@@ -92,6 +92,7 @@ class CorporateActionSheet extends StatefulWidget {
   final Future<void> Function(bool applied) onResolve;
   final DateTime? now;
   final bool readOnly;
+  final bool sourceConflict;
   final bool handled;
   final DateTime? recordedAt;
   const CorporateActionSheet({
@@ -102,6 +103,7 @@ class CorporateActionSheet extends StatefulWidget {
     required this.onResolve,
     this.now,
     this.readOnly = false,
+    this.sourceConflict = false,
     this.handled = false,
     this.recordedAt,
   });
@@ -118,6 +120,7 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
     final stats = StockCalculator.calculateRecordStats(widget.records);
     final after = CorporateActionPolicy.projectedShares(widget.records, event);
     final review =
+        widget.sourceConflict ||
         CorporateActionPolicy.needsReview(
           widget.stock,
           widget.records,
@@ -195,6 +198,8 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
           L10n.t(
             widget.stock.hasTradeConflict
                 ? 'syncTradeConflict'
+                : widget.sourceConflict
+                ? 'corporateSourceConflict'
                 : 'corporateReview',
           ),
           style: TextStyles.body13.copyWith(color: AppColors.warningText),

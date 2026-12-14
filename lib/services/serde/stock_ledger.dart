@@ -1,3 +1,4 @@
+import 'storage_transaction.dart';
 import '../../utils/corporate_action_policy.dart';
 import '../../models/corporate_action.dart';
 import '../../config/stock_config.dart';
@@ -84,7 +85,13 @@ class StockLedger {
   ) {
     final current = StockSnapshot.fromEntities(latest.visible).recalculated;
     for (final entry in desired.entries) {
-      if (base.visible.containsKey(entry.key) || entry.value is! Map) continue;
+      // A confirmed full backup replaces complete history, rather than applying
+      // one new action to the pre-import position. Final entity validation remains active.
+      if (StorageTransaction.importing ||
+          base.visible.containsKey(entry.key) ||
+          entry.value is! Map) {
+        continue;
+      }
       final data = (entry.value as Map)['data'];
       if (data is! Map || data['corporateAction'] == null) continue;
       final resolution = CorporateActionResolution.fromJson(

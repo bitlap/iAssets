@@ -1,3 +1,5 @@
+import '../../services/serde/converters.dart' show recordsToJson;
+import '../../services/serde/replicated_document.dart' show storageFingerprint;
 import '../../models/corporate_action.dart';
 import '../../services/corporate_action_service.dart';
 import '../../utils/corporate_action_policy.dart';
@@ -70,6 +72,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       widget.corporateActionService ?? CorporateActionService();
   final _corporateEvents = <String, List<CorporateAction>>{};
   bool _loadingCorporate = false;
+  final _corporateConflicts = <String, Set<String>>{};
   Future<void> _loadCorporateActions({bool force = false}) async {
     if (_loadingCorporate || !mounted) return;
     _loadingCorporate = true;
@@ -80,7 +83,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           final stock = queue.removeLast();
           final result = await _corporateService.fetch(stock, force: force);
           if (mounted && !result.unavailable) {
-            setState(() => _corporateEvents[stock.symbol] = result.events);
+            setState(() {
+              _corporateEvents[stock.symbol] = result.events;
+              _corporateConflicts[stock.symbol] = result.conflictingIds;
+            });
           }
         }
       }
@@ -101,13 +107,19 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   void _showCorporateAction(StockModel stock, CorporateAction event) {
+    final openedRecords = List<OperationRecord>.of(
+      _operationRecords[stock.symbol] ?? [],
+    );
     showAppBottomSheet<void>(
       context: context,
       builder: (_) => CorporateActionSheet(
         stock: stock,
-        records: _operationRecords[stock.symbol] ?? [],
+        records: openedRecords,
+        sourceConflict:
+            _corporateConflicts[stock.symbol]?.contains(event.id) ?? false,
         event: event,
-        onResolve: (applied) => _resolveCorporateAction(stock, event, applied),
+        onResolve: (applied) =>
+            _resolveCorporateAction(stock, event, applied, openedRecords),
       ),
     );
   }
@@ -116,6 +128,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     StockModel original,
     CorporateAction event,
     bool applied,
+    List<OperationRecord> openedRecords,
   ) async {
     if (_positionSaving) throw PositionChangedException();
     _positionSaving = true;
@@ -127,6 +140,20 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       if (matches.length != 1) throw PositionChangedException();
       final stock = matches.single;
       final records = latest.operations[stock.symbol] ?? [];
+      final currentEvents = (_corporateEvents[stock.symbol] ?? []).where(
+        (e) => e.id == event.id,
+      );
+      if (currentEvents.length != 1 ||
+          currentEvents.single.factor != event.factor ||
+          currentEvents.single.effectiveAt != event.effectiveAt ||
+          (applied &&
+              (_corporateConflicts[stock.symbol]?.contains(event.id) ??
+                  false)) ||
+          storageFingerprint(recordsToJson({stock.symbol: openedRecords})) !=
+              storageFingerprint(recordsToJson({stock.symbol: records}))) {
+        _publishCommitted(latest);
+        throw PositionChangedException();
+      }
       if (records.any((r) => r.corporateAction?.event.id == event.id)) {
         throw PositionChangedException();
       }
@@ -496,10 +523,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         _dividendRecords,
       );
       if (mounted) setState(() => stocks = updated);
-      await StockDataManager.recordProfitIfNeeded(
-        performanceProfit,
-        selectedCurrency,
-      );
+      if (_canRecordCorporatePerformance) {
+        await StockDataManager.recordProfitIfNeeded(
+          performanceProfit,
+          selectedCurrency,
+        );
+      }
       await _loadTodayBaseline();
       if (mounted) {
         widget.onHeaderChanged?.call();
@@ -522,6 +551,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         ..addAll(data.$3);
     });
 
+    unawaited(_loadCorporateActions());
     final updated = await StockDataManager.fetchQuotesAndSave(
       _quoteService,
       stocks,

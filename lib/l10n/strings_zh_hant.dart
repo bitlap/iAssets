@@ -1,5 +1,6 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "corporateSourceConflict": "公司行動資料不一致，請核對來源；暫不能按此比例調整。",
   "corporateLater": "稍後處理",
   "corporateActions": "公司行動",
   "corporateSplit": "拆股",

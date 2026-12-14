@@ -1,6 +1,8 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
+  "corporateSourceConflict":
+      "แหล่งข้อมูลการดำเนินการของบริษัทไม่ตรงกัน โปรดตรวจสอบก่อนใช้อัตราส่วน",
   "corporateLater": "ภายหลัง",
   "corporateActions": "การดำเนินการของบริษัท",
   "corporateSplit": "การแตกหุ้น",

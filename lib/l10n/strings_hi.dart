@@ -1,6 +1,8 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
+  "corporateSourceConflict":
+      "कॉर्पोरेट कार्रवाई के स्रोतों में अंतर है। अनुपात लागू करने से पहले स्रोत जाँचें।",
   "corporateLater": "बाद में",
   "corporateActions": "कॉर्पोरेट कार्रवाइयाँ",
   "corporateSplit": "शेयर विभाजन",
