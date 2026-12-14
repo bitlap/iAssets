@@ -31,7 +31,7 @@ Data is stored locally, with optional iCloud sync for stocks (including custom i
 
 The free plan supports 3 stocks, 3 categories containing assets, and 3 assets per category. Pro unlocks unlimited entries, crypto, import/export and custom stocks. See [Pro details](docs/pro.md). The app is available outside mainland China.
 
-Quotes, exchange rates and dividend announcements may be delayed or missing. Announcements do not create entries automatically. Holdings P&L excludes dividends and fully closed stocks; record sale proceeds separately as cash. See [analysis and data sources](docs/dividend-analysis.md).
+Quotes, exchange rates and company action announcements may be delayed or missing. Review and confirm split adjustments; register dividend receipts manually. Announcements do not create entries automatically. Holdings P&L excludes dividends and fully closed stocks; record sale proceeds separately as cash. See [analysis and data sources](docs/dividend-analysis.md).
 
 ## Screenshots
 
