@@ -1,8 +1,6 @@
-• Kiểm tra sửa và xóa ngoại tuyến trên nhiều thiết bị, bán đồng thời, tự động tái tục và đổi tài khoản. Xác nhận khôi phục xung đột không làm mất hoặc trùng bản ghi.
-• Kiểm tra đồng bộ và sao lưu cổ phiếu, cổ tức, lãi/lỗ và ảnh, nhập bị gián đoạn, thử lưu lại sau lỗi, thông báo 2 giây, hai giao diện và chữ lớn.
+• Đóng vị thế, thêm cổ tức nhận muộn rồi mua lại. Lọc theo thị trường và trạng thái vị thế, kiểm tra tổng năm không tính trùng.
+• Vuốt xem sự kiện doanh nghiệp và cổ tức. Kiểm tra số cổ phiếu và tổng chi phí sau khi chia tách hoặc gộp. Sao lưu trước khi thử khôi phục định dạng 3 và đồng bộ.
 
-Cập nhật mọi thiết bị đồng bộ lên bản dựng này. iCloud thực, quyền ảnh và mua hàng vẫn cần kiểm tra trên thiết bị. profit_history.json đã ngừng dùng không được chuyển đổi; mã chứng khoán trùng nhau giữa các thị trường chưa được hỗ trợ.
-
-Tên tiếng Anh và thông báo chia cổ tức sử dụng các nguồn công khai và có thể bị thiếu, chậm trễ hoặc không chính xác; phạm vi bảo hiểm theo thời gian thực hoặc toàn bộ không được đảm bảo. VUG và các quỹ ETF khác có thể vẫn thiếu thông báo không tự động tăng tài sản. Định dạng sao lưu 2 chấp nhận định dạng 1; ứng dụng cũ hơn không thể nhập bản sao lưu mới. Các bản dịch khác thiếu sự đánh giá bằng ngôn ngữ mẹ đẻ của con người. Nâng cấp thiết bị thực, đồng bộ hóa iCloud trên nhiều thiết bị và giao dịch mua vẫn chưa được xác minh. TestFlight sử dụng hộp cát và không thể xác minh tính đủ điều kiện của người dùng cũ trong sản xuất.
+Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 
 https://github.com/bitlap/iAssets/issues

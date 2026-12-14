@@ -1,8 +1,6 @@
-• Subukan ang offline na pag-edit at pagtanggal sa maraming device, sabay na pagbebenta, awtomatikong renewal at pagpalit ng account. Tiyaking naibabalik ang mga salungatan nang walang nawawala o dobleng tala.
-• Subukan ang sync at backup ng stocks, dibidendo, kita/lugi at larawan, naputol na import, muling pag-save, 2-segundong abiso, dalawang tema at malaking teksto.
+• Isara ang posisyon, idagdag ang nahuling dibidendo at bumili muli. Salain ayon sa merkado at katayuan ng posisyon. Tiyaking walang dobleng bilang sa taunang kabuuan.
+• Mag-swipe sa mga aksiyong korporatibo at dibidendo. Suriin ang bilang ng shares at kabuuang gastos matapos ang split o reverse split. Mag-backup bago subukan ang pag-restore ng format 3 at pag-sync.
 
-I-update ang lahat ng nagsi-sync na device sa build na ito. Kailangan pa ng device tests para sa tunay na iCloud, pahintulot sa larawan at pagbili. Hindi inililipat ang lumang profit_history.json; hindi pa suportado ang magkaparehong security code sa magkaibang merkado.
-
-Gumagamit ang mga pangalan sa Ingles at mga anunsyo ng dibidendo sa mga pampublikong mapagkukunan at maaaring nawawala, naantala o hindi tama; hindi ginagarantiyahan ang real-time o kumpletong coverage. Maaaring kulang pa rin sa mga anunsyo ang VUG at iba pang mga ETF, na hindi awtomatikong nagpapataas ng mga asset. Ang backup na format 2 ay tumatanggap ng format 1; hindi makakapag-import ng mga bagong backup ang mga lumang app. Ang ibang mga pagsasalin ay kulang sa pagsusuri sa katutubong wika ng tao. Ang mga real-device na upgrade, cross-device na iCloud sync at mga pagbili ay nananatiling hindi na-verify. Gumagamit ang TestFlight ng sandbox at hindi ma-verify ang pagiging kwalipikado ng user sa legacy ng produksyon.
+I-update ang lahat ng device bago mag-sync. Hindi mababasa ng lumang bersiyon ang format 3 na may saradong posisyon. Maaaring huli o kulang ang anunsiyo. Suriin at manu-manong itala ang natanggap. Subukan ang update, iCloud at pag-restore ng binili sa device. Hindi masusuri sa TestFlight ang karapatan ng mga dating user sa opisyal na bersiyon.
 
 https://github.com/bitlap/iAssets/issues

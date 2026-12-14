@@ -3,7 +3,7 @@ iAssets: Subaybay ng asset
 Subaybayan ang stock, crypto, cash at deposito sa iAssets. Itala ang mga transaksyon at dibidendo, tingnan ang iskedyul ng bayad, kabuuang halaga, alokasyon at resulta ng iyong mga asset.
 
 Mga Pangunahing Tampok
-• Subaybayan ang mga stock sa iba’t ibang merkado, itala ang transaksyon at dibidendo, at ayusin ang holdings. Saklaw ng P&L ang hawak pang stock at bahagyang pagbenta nito, hindi ang dibidendo; itala nang hiwalay ang cash mula sa pagbenta. Tingnan ang mga available na paalala sa stock split at reverse stock split. Kumpirmahin ang pagbabago ng bilang ng shares nang hindi binabago ang kabuuang gastos.
+• Subaybayan ang mga stock sa iba’t ibang merkado, itala ang transaksyon at dibidendo, at ayusin ang holdings. Saklaw ng P&L ang hawak pang stock at bahagyang pagbenta nito, hindi ang dibidendo; itala nang hiwalay ang cash mula sa pagbenta. Tingnan ang mga available na paalala sa stock split at reverse stock split. Kumpirmahin ang pagbabago ng bilang ng shares nang hindi binabago ang kabuuang gastos. Balikan ang mga transaksiyon at dibidendo ng mga saradong posisyon. Hiwalay ang tala ng muling pagbili.
 • Makikita sa Analysis ang alokasyon ng holdings, taunang dibidendo matapos ang buwis, kalendaryo at history ng dibidendo, na may date filter. Maaaring maantala o mawala ang pampublikong data; manu-manong itala ang aktuwal na natanggap.
 • Tingnan ang mga asset sa Binance spot, futures at lead trader sa pamamagitan ng read-only na access sa API
 • Pamahalaan ang cash, deposito, investment product at sariling kategorya, na may kabuuang halaga sa iba’t ibang currency, history, paghahambing ng pagbabago at tala.

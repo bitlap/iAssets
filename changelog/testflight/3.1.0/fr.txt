@@ -1,8 +1,6 @@
-• Testez les modifications et suppressions hors ligne sur plusieurs appareils, les ventes simultanées, le renouvellement automatique et le changement de compte. Vérifiez la restauration des conflits sans perte ni doublon.
-• Testez la synchronisation et la sauvegarde des actions, dividendes, résultats et images, les imports interrompus, la reprise après échec, les notifications de 2 secondes, les deux thèmes et le grand texte.
+• Clôturez une position, ajoutez un dividende tardif et rachetez le titre. Filtrez par marché et statut et vérifiez que le total annuel ne contient aucun doublon.
+• Faites défiler les opérations sur titres et dividendes. Vérifiez le nombre de titres et le coût total après division ou regroupement. Sauvegardez avant de tester la restauration du format 3 et la synchronisation.
 
-Mettez tous les appareils synchronisés à jour vers cette version. iCloud réel, les autorisations des images et les achats restent à tester sur appareil. Le fichier abandonné profit_history.json ne sera pas migré ; les titres portant le même code sur plusieurs marchés ne sont pas encore pris en charge.
-
-Les noms anglais et les annonces de dividendes utilisent des sources publiques et peuvent être manquants, retardés ou incorrects ; une couverture en temps réel ou complète n’est pas garantie. VUG et d'autres ETF peuvent encore manquer d'annonces, qui n'augmentent pas automatiquement les actifs. Le format de sauvegarde 2 accepte le format 1 ; les anciennes applications ne peuvent pas importer de nouvelles sauvegardes. D’autres traductions manquent de révision humaine dans la langue maternelle. Les mises à niveau d'appareils réels, la synchronisation iCloud entre appareils et les achats restent non vérifiés. TestFlight utilise un bac à sable et ne peut pas vérifier l'éligibilité des anciens utilisateurs de production.
+Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 
 https://github.com/bitlap/iAssets/issues

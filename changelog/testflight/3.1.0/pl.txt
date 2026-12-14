@@ -1,8 +1,6 @@
-• Sprawdź edycje i usuwanie offline na wielu urządzeniach, równoczesne sprzedaże, automatyczne odnawianie oraz zmianę konta. Zweryfikuj przywracanie konfliktów bez utraty lub duplikowania wpisów.
-• Sprawdź synchronizację i kopie akcji, dywidend, zysków/strat i obrazów, przerwany import, ponawianie zapisu, komunikaty na 2 sekundy, oba motywy i duży tekst.
+• Zamknij pozycję, dodaj spóźnioną dywidendę i kup ponownie. Filtruj według rynku i stanu pozycji. Sprawdź, czy roczna suma nie zawiera duplikatów.
+• Przesuwaj zdarzenia korporacyjne i dywidendy. Sprawdź liczbę akcji i łączny koszt po podziale lub scaleniu. Utwórz kopię przed testem przywracania formatu 3 i synchronizacji.
 
-Zaktualizuj wszystkie synchronizowane urządzenia do tej kompilacji. Rzeczywisty iCloud, uprawnienia obrazów i zakupy wymagają testów na urządzeniach. Wycofany profit_history.json nie jest przenoszony; identyczne kody papierów na różnych rynkach nie są jeszcze obsługiwane.
-
-Nazwy angielskie i ogłoszenia o dywidendzie pochodzą ze źródeł publicznych i mogą ich brakować, być opóźnione lub nieprawidłowe; Nie gwarantuje się zasięgu w czasie rzeczywistym ani pełnego zasięgu. VUG i innym ETF-om może w dalszym ciągu brakować ogłoszeń, które nie zwiększają automatycznie aktywów. Format kopii zapasowej 2 akceptuje format 1; starsze aplikacje nie mogą importować nowych kopii zapasowych. W innych tłumaczeniach brakuje sprawdzenia w języku ojczystym człowieka. Aktualizacje na rzeczywistych urządzeniach, synchronizacja między urządzeniami iCloud i zakupy pozostają niezweryfikowane. TestFlight korzysta z piaskownicy i nie może zweryfikować uprawnień starszych użytkowników produkcyjnych.
+Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 
 https://github.com/bitlap/iAssets/issues
