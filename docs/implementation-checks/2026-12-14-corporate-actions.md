@@ -37,3 +37,15 @@
 证据目录：`output/corporate-review/`；最终日志为 `all-tests-complete.log`、`analysis-complete.log`、`native-capture.log`、`flow-fixed.log`、`metadata-updated.log`、`docs-images-audit.json` 和 `release-images-audit.json`。旧中断/失败日志保留，未计为通过。新增交互测试最初未正确驱动 fake async 与真实IO队列，修正测试驱动后保留原断言，单独及全量验证均通过。
 
 临时截图及图库更新于 `output/corporate-actions/`，未增加仓库发布图库中的图片。PR仅提交代码与文档，未发布应用；真实双设备iCloud、实际券商零碎股与全部市场公告覆盖仍待真机验收。
+
+## 同一区域横滑与派息入口复查
+
+拆股、合股及后续派息使用同一个可横滑区域，多个事件显示位置圆点；单事件不显示圆点，无事件隐藏，不自动轮播。按事件 ID 保留当前页，处理或登记后移除事件。高度按当前语言、字体缩放及所有事件的实际文案测量，避免滑动时卡片跳高。
+
+派息与股息日历共用 `DividendAnnouncementSheet`、估算编辑及登记入口；拆合股与派息共用 `CompanyActionForm`、面板、字段行和固定底部按钮。App 内两个入口共用公告服务、请求去重及六小时缓存。后续派息过滤已登记及已确认无资格的事件，不将公告直接计入资产；沿用既有免登录来源，没有扩展数据覆盖承诺。
+
+- 全量 Flutter **912 项通过**，4分45秒，退出0；新增四项覆盖过滤、真实卡片滑动、页保持/移除、共用详情。
+- 追加公告待核验长文案后，四项专项再次通过；33语言×黑白主题×320/1024点宽×1.8倍字体，滑动保持等高且无溢出。
+- 静态分析无问题；Dart格式、差异、三语未发布日志及33语言产品描述结构通过；本轮涉及文档的37处本地引用无缺失。复用已有本地化键，不另行改译金融术语。
+
+证据目录 `output/company-carousel/`：`full-tests.log`、`carousel-final.log`、`analysis-final.log`、`release-notes.log`、`format.log`、`docs-audit.json`。隔离 iOS 模拟器最终交互用例通过，8种状态×黑白主题，共16张1206×2622原生截图，逐张对照目检无溢出或主题颜色问题；覆盖拆股确认移除、派息详情、估算编辑、登记入口、横滑合股及未生效保护。日志 `native-capture-3.log`，图库 `gallery.html`，哈希清单 `screenshots-manifest.json`。截图均为虚构事件，行情仍可能由现有刷新链更新，不表示真实公告；早期两次截图脚本等待/重复点击失败保留日志，未计为通过。临时图片不写入发布图库；未合并或发布应用。

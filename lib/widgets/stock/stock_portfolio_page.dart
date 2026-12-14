@@ -1,3 +1,8 @@
+import '../../models/dividend_announcement.dart';
+import '../../services/dividend_announcement_service.dart';
+import '../../utils/dividend_analysis.dart';
+import '../dividend/dividend_announcement_sheet.dart';
+import 'company_action_carousel.dart';
 import '../../services/serde/converters.dart' show recordsToJson;
 import '../../services/serde/replicated_document.dart' show storageFingerprint;
 import '../../models/corporate_action.dart';
@@ -46,12 +51,14 @@ import '../pro/pro_page.dart';
 class StockPortfolioPage extends StatefulWidget {
   final String selectedCurrency;
   final CorporateActionService? corporateActionService;
+  final DividendAnnouncementService? dividendService;
   final FutureOr<void> Function(String)? onCurrencyChanged;
   final VoidCallback? onHeaderChanged;
 
   const StockPortfolioPage({
     super.key,
     this.corporateActionService,
+    this.dividendService,
     this.selectedCurrency = AppConfig.defaultCurrency,
     this.onCurrencyChanged,
     this.onHeaderChanged,
@@ -71,6 +78,87 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   late final _corporateService =
       widget.corporateActionService ?? CorporateActionService();
   final _corporateEvents = <String, List<CorporateAction>>{};
+  late final _dividendService =
+      widget.dividendService ?? DividendAnnouncementService();
+  final _dividendEvents = <String, List<DividendAnnouncement>>{};
+  bool _loadingDividend = false;
+  String _security(StockModel stock) =>
+      '${stock.marketType}/${stock.symbol}/${stock.secid}';
+  void _queryCompanyActions({bool force = false}) {
+    unawaited(_loadCorporateActions(force: force));
+    unawaited(_loadDividendActions(force: force));
+  }
+
+  Future<void> _loadDividendActions({bool force = false}) async {
+    if (_loadingDividend || !mounted) return;
+    _loadingDividend = true;
+    try {
+      final queue = stocks.where((s) => !s.isCustom && s.shares > 0).toList();
+      Future<void> worker() async {
+        while (queue.isNotEmpty && mounted) {
+          final stock = queue.removeLast();
+          final result = await _dividendService.fetch(stock, force: force);
+          if (mounted &&
+              const {
+                DividendSourceStatus.available,
+                DividendSourceStatus.empty,
+                DividendSourceStatus.cached,
+              }.contains(result.status)) {
+            setState(
+              () => _dividendEvents[_security(stock)] = result.announcements,
+            );
+          }
+        }
+      }
+
+      await Future.wait(List.generate(3, (_) => worker()));
+    } finally {
+      _loadingDividend = false;
+    }
+  }
+
+  List<CompanyActionItem> _companyActions(StockModel stock) {
+    final records = _operationRecords[stock.symbol] ?? [];
+    final splits = CorporateActionPolicy.pending(
+      stock,
+      records,
+      _corporateEvents[stock.symbol] ?? [],
+    );
+    final dividends = upcomingDividendActions(
+      stock,
+      records,
+      _dividendRecords[stock.symbol] ?? [],
+      _dividendEvents[_security(stock)] ?? [],
+    );
+    return [
+      for (final event in splits)
+        CompanyActionItem.forSplit(
+          event,
+          () => _showCorporateAction(stock, event),
+        ),
+      for (final event in dividends)
+        CompanyActionItem.forDividend(
+          event,
+          () => _showDividendAction(stock, event),
+        ),
+    ]..sort((a, b) {
+      final date = a.date.compareTo(b.date);
+      return date == 0 ? a.id.compareTo(b.id) : date;
+    });
+  }
+
+  Future<void> _showDividendAction(
+    StockModel stock,
+    DividendAnnouncement row,
+  ) => showDividendAnnouncementDetails(
+    context,
+    stock: stock,
+    row: row,
+    records: _operationRecords[stock.symbol] ?? [],
+    dividends: _dividendRecords[stock.symbol] ?? [],
+    currency: selectedCurrency,
+    onRegister: showDividendEntry,
+  );
   bool _loadingCorporate = false;
   final _corporateConflicts = <String, Set<String>>{};
   Future<void> _loadCorporateActions({bool force = false}) async {
@@ -381,7 +469,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     });
     widget.onHeaderChanged?.call();
     await _loadTodayBaseline();
-    unawaited(_loadCorporateActions());
+    _queryCompanyActions();
   }
 
   /// 加载今日盈亏基线
@@ -442,6 +530,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     WidgetsBinding.instance.removeObserver(this);
     _priceRefreshTimer?.cancel();
     _corporateService.dispose();
+    if (widget.dividendService == null) _dividendService.dispose();
     super.dispose();
   }
 
@@ -474,7 +563,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 统一刷新：同步云端→推送本地脏数据→拉取汇率→加载股票→拉取行情
   Future<void> _manualRefresh() async {
     try {
-      unawaited(_loadCorporateActions(force: true));
+      _queryCompanyActions(force: true);
       await _refreshAll();
       if (!mounted) return;
       final incomplete = stocks.where((s) => !s.isCustom).any((s) {
@@ -515,7 +604,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     // 加载期间若发生新的编辑（脏标记被重新置位），保留内存中的最新数据，
     // 避免用 iCloud/磁盘旧数据覆盖用户刚做的修改
     if (_dataDirty) {
-      unawaited(_loadCorporateActions());
+      _queryCompanyActions();
       final updated = await StockDataManager.fetchQuotesAndSave(
         _quoteService,
         stocks,
@@ -551,7 +640,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         ..addAll(data.$3);
     });
 
-    unawaited(_loadCorporateActions());
+    _queryCompanyActions();
     final updated = await StockDataManager.fetchQuotesAndSave(
       _quoteService,
       stocks,
@@ -1314,7 +1403,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       onRecordTap: () => _showRecordsDialog(stock),
                       onMoreTap: () => _showMoreOptions(stock),
                       operationRecords: _operationRecords[stock.symbol] ?? [],
-                      corporateAction: _pendingCorporate(stock),
+                      companyActions: _companyActions(stock),
                       onCorporateActionTap: () {
                         final event = _pendingCorporate(stock);
                         if (event != null) {

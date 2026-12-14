@@ -55,3 +55,31 @@ bool dividendAlreadyRecorded(
           announcement.amount != null &&
           (r.amount - announcement.amount!).abs() < 1e-8),
 );
+
+/// The stock card surfaces actionable upcoming schedules, not historic receipts.
+/// Missing share history remains visible for review; confirmed zero entitlement does not.
+List<DividendAnnouncement> upcomingDividendActions(
+  StockModel stock,
+  List<OperationRecord> records,
+  List<DividendRecord> dividends,
+  List<DividendAnnouncement> events, {
+  DateTime? now,
+}) {
+  if (stock.shares <= 0) return [];
+  final clock = now ?? DateTime.now();
+  final today = DateTime(clock.year, clock.month, clock.day);
+  final unique = <String, DividendAnnouncement>{};
+  for (final event in events) {
+    final date = event.calendarDate;
+    if (event.symbol != stock.symbol ||
+        date == null ||
+        DateTime(date.year, date.month, date.day).isBefore(today) ||
+        dividendAlreadyRecorded(event, dividends)) {
+      continue;
+    }
+    if (dividendReferenceShares(stock, records, event, null) == 0) continue;
+    unique[event.id] = event;
+  }
+  return unique.values.toList()
+    ..sort((a, b) => a.calendarDate!.compareTo(b.calendarDate!));
+}

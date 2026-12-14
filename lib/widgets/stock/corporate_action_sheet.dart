@@ -1,3 +1,7 @@
+import 'company_action_notice.dart';
+export 'company_action_notice.dart'
+    show corporateActionLabel, corporateActionRatio, CorporateActionNotice;
+import '../common/company_action_form.dart';
 import 'position_adjustment_sheet.dart' show PositionChangedException;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -11,79 +15,6 @@ import '../../utils/stock_calculator.dart';
 import '../../utils/center_toast.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
-import '../common/form_sheet.dart';
-import '../common/sensitive_text.dart';
-import 'stock_entry_header.dart';
-
-String corporateActionLabel(CorporateAction event) =>
-    L10n.t(event.isReverse ? 'corporateReverseSplit' : 'corporateSplit');
-String corporateActionRatio(CorporateAction event) {
-  String number(double value) => CurrencyUtil.formatDecimal(
-    value,
-    digits: value == value.truncateToDouble() ? 0 : 4,
-  );
-  return '\u2066${number(event.denominator)} → ${number(event.numerator)}\u2069';
-}
-
-/// Remains visible on collapsed cards, without changing the card's main tap area.
-class CorporateActionNotice extends StatelessWidget {
-  final CorporateAction event;
-  final VoidCallback onTap;
-  final DateTime? now;
-  const CorporateActionNotice({
-    super.key,
-    required this.event,
-    required this.onTap,
-    this.now,
-  });
-  @override
-  Widget build(BuildContext context) {
-    final due = event.isDue(now ?? DateTime.now());
-    final color = due ? AppColors.warningText : AppColors.accent;
-    return Padding(
-      padding: const EdgeInsets.only(top: AppLayout.listItemGap),
-      child: Material(
-        color: color.withValues(alpha: AppColors.isDark ? .10 : .07),
-        borderRadius: BorderRadius.circular(10),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(10),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            child: Row(
-              children: [
-                Icon(Icons.call_split_rounded, size: 18, color: color),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '${corporateActionLabel(event)} · ${corporateActionRatio(event)}',
-                        style: TextStyles.body13.copyWith(
-                          color: color,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '${L10n.t(due ? 'corporateDue' : 'corporateUpcoming')} · ${AppDateTime.date(event.date)}',
-                        style: TextStyles.caption,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Icon(Icons.chevron_right, size: 18, color: color),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 class CorporateActionSheet extends StatefulWidget {
   final StockModel stock;
@@ -129,47 +60,28 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
         after <= 0 ||
         !after.isFinite;
     final fields = <Widget>[
-      StockEntryHeader(stock: widget.stock),
-      const SizedBox(height: 16),
-      Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceMuted,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(corporateActionLabel(event), style: TextStyles.subtitle),
-            const SizedBox(height: 8),
-            Text(
-              corporateActionRatio(event),
-              style: TextStyles.valueSmall.copyWith(
-                color: due ? AppColors.warningText : AppColors.accent,
-              ),
+      CompanyActionPanel(
+        children: [
+          Text(corporateActionLabel(event), style: TextStyles.subtitle),
+          Text(
+            corporateActionRatio(event),
+            style: TextStyles.valueSmall.copyWith(
+              color: due ? AppColors.warningText : AppColors.accent,
             ),
-            const SizedBox(height: 12),
-            _row(
-              L10n.t('corporateEffectiveDate'),
-              AppDateTime.date(event.date),
+          ),
+          _row(L10n.t('corporateEffectiveDate'), AppDateTime.date(event.date)),
+          _row(L10n.t('analysisSource'), event.source),
+          Text(
+            L10n.t(
+              widget.readOnly
+                  ? (widget.handled ? 'corporateHandled' : 'operationCompleted')
+                  : due
+                  ? 'corporateDue'
+                  : 'corporateUpcoming',
             ),
-            const SizedBox(height: 8),
-            _row(L10n.t('analysisSource'), event.source),
-            const SizedBox(height: 8),
-            Text(
-              L10n.t(
-                widget.readOnly
-                    ? (widget.handled
-                          ? 'corporateHandled'
-                          : 'operationCompleted')
-                    : due
-                    ? 'corporateDue'
-                    : 'corporateUpcoming',
-              ),
-              style: TextStyles.caption,
-            ),
-          ],
-        ),
+            style: TextStyles.caption,
+          ),
+        ],
       ),
       const SizedBox(height: 16),
       if (!widget.readOnly && !_handled && !review) ...[
@@ -178,7 +90,7 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
           '${CurrencyUtil.formatRate(widget.stock.shares)} → ${CurrencyUtil.formatRate(after)}',
           sensitive: true,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         _row(
           L10n.t('positionTotalCost'),
           CurrencyUtil.formatMoney(stats.netCost, widget.stock.currency),
@@ -193,7 +105,7 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
         style: TextStyles.body13Grey,
       ),
       if (review && !widget.readOnly) ...[
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         Text(
           L10n.t(
             widget.stock.hasTradeConflict
@@ -256,7 +168,8 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
         ),
       );
     }
-    return AppSheetForm(
+    return CompanyActionForm(
+      stock: widget.stock,
       title: L10n.t('corporateActions'),
       fields: fields,
       confirmText: L10n.t(
@@ -291,20 +204,6 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
     );
   }
 
-  Widget _row(String label, String value, {bool sensitive = false}) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(child: Text(label, style: TextStyles.body13Grey)),
-      const SizedBox(width: 12),
-      Expanded(
-        child: sensitive
-            ? SensitiveText(
-                value,
-                textAlign: TextAlign.end,
-                style: TextStyles.body13,
-              )
-            : Text(value, textAlign: TextAlign.end, style: TextStyles.body13),
-      ),
-    ],
-  );
+  Widget _row(String label, String value, {bool sensitive = false}) =>
+      CompanyActionRow(label, value, sensitive: sensitive);
 }
