@@ -1,5 +1,7 @@
-• Başarı ve hata bildirimlerini kontrol edin: altta 2 saniye görünür ve yenileri öncekilerin yerini alır. Açık/koyu tema, büyük metin ve klavyeyi test edin.
-• Başarısız kayıtta tekrar denemek için girişlerin korunduğunu, silme tamamlanmadan başarı bildirilmediğini, varlık geçmişini yeniden deneme ve duyuru bağlantısı açma hatalarında bildirim gösterildiğini kontrol edin.
+• Birden çok cihazda çevrimdışı düzenleme ve silme, eşzamanlı satışlar, otomatik yenileme ve hesap değişimini test edin. Çakışmaların kayıp veya yinelenen kayıt olmadan geri yüklendiğini doğrulayın.
+• Hisse, temettü, kâr/zarar ve görsellerin eşzamanlanması ve yedeklenmesi, kesilen içe aktarma, başarısız kaydı yeniden deneme, 2 saniyelik bildirimler, iki tema ve büyük metni test edin.
+
+Eşzamanlanan tüm cihazları bu derlemeye güncelleyin. Gerçek iCloud, görsel izinleri ve satın almalar cihazda test edilmelidir. Kullanımdan kaldırılan profit_history.json taşınmaz; farklı piyasalarda aynı kodlu menkul kıymetler henüz desteklenmez.
 
 İngilizce isimler ve temettü duyuruları kamuya açık kaynakları kullanır ve eksik, gecikmeli veya yanlış olabilir; gerçek zamanlı veya tam kapsam garanti edilmez. VUG ve diğer ETF'lerde varlıkları otomatik olarak artırmayan duyurular hâlâ eksik olabilir. Yedekleme formatı 2, format 1'i kabul eder; eski uygulamalar yeni yedeklemeleri içe aktaramaz. Diğer çeviriler insan ana dili incelemesinden yoksundur. Gerçek cihaz yükseltmeleri, cihazlar arası iCloud senkronizasyonu ve satın alma işlemleri doğrulanmadan kalır. TestFlight bir korumalı alan kullanır ve üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
 

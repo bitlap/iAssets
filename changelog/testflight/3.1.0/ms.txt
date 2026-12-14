@@ -1,5 +1,7 @@
-• Semak pemberitahuan berjaya dan gagal: dipaparkan di bawah selama 2 saat dan menggantikan pemberitahuan terdahulu. Uji tema cerah/gelap, teks besar dan papan kekunci.
-• Semak bahawa kegagalan menyimpan mengekalkan input untuk cubaan semula, pemadaman tidak dilaporkan berjaya sebelum selesai, serta cubaan semula sejarah aset dan kegagalan membuka pautan pengumuman memaparkan pemberitahuan.
+• Uji suntingan dan pemadaman luar talian pada berbilang peranti, jualan serentak, pembaharuan automatik dan pertukaran akaun. Pastikan konflik dipulihkan tanpa rekod hilang atau berganda.
+• Uji penyegerakan dan sandaran saham, dividen, untung/rugi dan imej, import terhenti, cuba semula simpanan gagal, notis 2 saat, kedua-dua tema dan teks besar.
+
+Kemas kini semua peranti yang menyegerak kepada binaan ini. iCloud sebenar, kebenaran imej dan pembelian masih memerlukan ujian peranti. profit_history.json yang dihentikan tidak dipindahkan; kod sekuriti sama dalam pasaran berbeza belum disokong.
 
 Nama Inggeris dan pengumuman dividen menggunakan sumber awam dan mungkin hilang, tertangguh atau tidak betul; liputan masa nyata atau lengkap tidak dijamin. VUG dan ETF lain mungkin masih kekurangan pengumuman, yang tidak meningkatkan aset secara automatik. Format sandaran 2 menerima format 1; apl lama tidak boleh mengimport sandaran baharu. Terjemahan lain tidak mempunyai ulasan bahasa ibunda manusia. Peningkatan peranti sebenar, penyegerakan iCloud merentas peranti dan pembelian kekal tidak disahkan. TestFlight menggunakan kotak pasir dan tidak boleh mengesahkan kelayakan pengguna legasi pengeluaran.
 

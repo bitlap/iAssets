@@ -1,5 +1,7 @@
-• Tarkista onnistumis- ja virheilmoitukset: alareunan ilmoitus näkyy 2 sekuntia ja uusi korvaa aiemman. Testaa vaalea/tumma teema, suuri teksti ja näppäimistö.
-• Tarkista, että tallennusvirhe säilyttää syötteen uutta yritystä varten, poisto ilmoitetaan onnistuneeksi vasta valmistuttuaan ja omaisuushistorian uudelleenyrityksistä sekä ilmoituslinkkien avaamisvirheistä näytetään palaute.
+• Testaa offline-muutokset ja poistot useilla laitteilla, samanaikaiset myynnit, automaattinen uusiminen ja tilin vaihto. Varmista ristiriitojen palautus ilman puuttuvia tai päällekkäisiä tietueita.
+• Testaa osakkeiden, osinkojen, voiton/tappion ja kuvien synkronointi ja varmuuskopiointi, keskeytynyt tuonti, tallennuksen uudelleenyritys, 2 sekunnin ilmoitukset, molemmat teemat ja suuri teksti.
+
+Päivitä kaikki synkronoivat laitteet tähän koontiin. Todellinen iCloud, kuvien käyttöoikeudet ja ostot on testattava laitteilla. Poistunutta profit_history.json-tiedostoa ei siirretä; samat arvopaperikoodit eri markkinoilla eivät ole vielä tuettuja.
 
 Englanninkieliset nimet ja osinkoilmoitukset käyttävät julkisia lähteitä ja voivat puuttua, viivästyä tai virheellisiä; reaaliaikaista tai täydellistä kattavuutta ei taata. VUG:ltä ja muilta ETF:iltä saattaa silti puuttua ilmoituksia, jotka eivät automaattisesti lisää omaisuutta. Varmuuskopiomuoto 2 hyväksyy muodon 1; Vanhemmat sovellukset eivät voi tuoda uusia varmuuskopioita. Muilta käännöksiltä puuttuu ihmisen äidinkielinen tarkistus. Oikean laitteen päivitykset, laitteiden välinen iCloud-synkronointi ja ostokset jäävät vahvistamatta. TestFlight käyttää hiekkalaatikkoa, eikä se voi vahvistaa tuotantokäytön vanhojen käyttäjien kelpoisuutta.
 

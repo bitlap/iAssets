@@ -1,5 +1,7 @@
-• Verificați notificările de succes și eroare: apar jos timp de 2 secunde și le înlocuiesc pe cele anterioare. Testați temele deschisă/întunecată, textul mare și tastatura.
-• Verificați păstrarea datelor după o salvare eșuată pentru reîncercare, raportarea succesului ștergerii doar după finalizare și notificările la reîncercarea istoricului activelor și la eșecul deschiderii linkurilor anunțurilor.
+• Testați modificările și ștergerile offline pe mai multe dispozitive, vânzările simultane, reînnoirea automată și schimbarea contului. Verificați restaurarea conflictelor fără pierderi sau duplicate.
+• Testați sincronizarea și copia acțiunilor, dividendelor, profitului/pierderii și imaginilor, importurile întrerupte, reîncercarea salvării, notificările de 2 secunde, ambele teme și textul mare.
+
+Actualizați toate dispozitivele sincronizate la această versiune. iCloud real, permisiunile imaginilor și achizițiile necesită testare pe dispozitiv. Fișierul retras profit_history.json nu este migrat; titlurile cu același cod pe piețe diferite nu sunt încă acceptate.
 
 Numele în limba engleză și anunțurile privind dividendele folosesc surse publice și pot lipsi, întârziate sau incorecte; acoperirea în timp real sau completă nu este garantată. VUG și alte ETF-uri pot lipsi în continuare anunțuri, care nu cresc automat activele. Formatul de rezervă 2 acceptă formatul 1; aplicațiile mai vechi nu pot importa copii de rezervă noi. Alte traduceri le lipsește recenzia umană în limba maternă. Actualizările pentru dispozitive reale, sincronizarea iCloud între dispozitive și achizițiile rămân neverificate. TestFlight folosește un sandbox și nu poate verifica eligibilitatea utilizatorului vechi de producție.
 

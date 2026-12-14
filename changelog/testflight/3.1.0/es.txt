@@ -1,5 +1,7 @@
-• Comprueba los avisos de éxito y error: aparecen abajo durante 2 segundos y sustituyen los anteriores. Prueba los temas claro y oscuro, el texto grande y el teclado.
-• Comprueba que los errores al guardar conservan los datos para reintentar, que el borrado solo indica éxito al terminar y que los reintentos del historial de activos y los enlaces de anuncios fallidos muestran un aviso.
+• Prueba los cambios y eliminaciones sin conexión en varios dispositivos, ventas simultáneas, renovación automática y cambios de cuenta. Comprueba que los conflictos se restauran sin registros perdidos o duplicados.
+• Prueba la sincronización y copia de acciones, dividendos, ganancias/pérdidas e imágenes, importaciones interrumpidas, reintentos tras fallos, avisos de 2 segundos, ambos temas y texto grande.
+
+Actualiza todos los dispositivos sincronizados a esta compilación. iCloud real, permisos de imágenes y compras requieren pruebas en dispositivo. El archivo retirado profit_history.json no se migra; todavía no se admiten valores con el mismo código en distintos mercados.
 
 Los nombres en inglés y los anuncios de dividendos utilizan fuentes públicas y pueden faltar, estar retrasados ​​o ser incorrectos; No se garantiza una cobertura completa o en tiempo real. Es posible que VUG y otros ETF aún carezcan de anuncios, que no aumentan automáticamente los activos. El formato de copia de seguridad 2 acepta el formato 1; Las aplicaciones más antiguas no pueden importar nuevas copias de seguridad. Otras traducciones carecen de revisión humana en el idioma nativo. Las actualizaciones de dispositivos reales, la sincronización de iCloud entre dispositivos y las compras no están verificadas. TestFlight utiliza una zona de pruebas y no puede verificar la elegibilidad de los usuarios heredados de producción.
 

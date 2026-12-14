@@ -1,5 +1,7 @@
-• Controleer succes- en foutmeldingen: ze verschijnen onderaan gedurende 2 seconden en vervangen eerdere meldingen. Test lichte/donkere thema’s, grote tekst en het toetsenbord.
-• Controleer dat mislukte opslag de invoer bewaart om opnieuw te proberen, verwijderen pas na voltooiing als geslaagd wordt gemeld en nieuwe pogingen in de activageschiedenis en mislukte aankondigingslinks een melding geven.
+• Test offline wijzigingen en verwijderingen op meerdere apparaten, gelijktijdige verkopen, automatische verlenging en accountwissels. Controleer herstel van conflicten zonder ontbrekende of dubbele records.
+• Test sync en back-up van aandelen, dividenden, winst/verlies en eigen afbeeldingen, onderbroken imports, opnieuw opslaan na fouten, meldingen van 2 seconden, beide thema’s en grote tekst.
+
+Werk alle synchroniserende apparaten bij naar deze build. Echt iCloud, afbeeldingsrechten en aankopen moeten op apparaten worden getest. Het afgeschafte profit_history.json wordt niet gemigreerd; effecten met dezelfde code op verschillende markten worden nog niet ondersteund.
 
 Engelse namen en dividendaankondigingen maken gebruik van openbare bronnen en kunnen ontbreken, vertraagd of onjuist zijn; real-time of volledige dekking is niet gegarandeerd. Het kan zijn dat VUG en andere ETF's nog steeds geen aankondigingen hebben, waardoor de activa niet automatisch toenemen. Back-upformaat 2 accepteert formaat 1; oudere apps kunnen geen nieuwe back-ups importeren. Bij andere vertalingen ontbreekt de beoordeling van de menselijke moedertaal. Upgrades op echte apparaten, iCloud-synchronisatie tussen verschillende apparaten en aankopen blijven niet geverifieerd. TestFlight gebruikt een sandbox en kan de geschiktheid van oudere productiegebruikers niet verifiëren.
 

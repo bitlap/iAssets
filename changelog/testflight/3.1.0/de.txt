@@ -1,5 +1,7 @@
-• Erfolgs- und Fehlermeldungen prüfen: Hinweise erscheinen unten für 2 Sekunden und ersetzen vorherige. Helles/dunkles Design, große Schrift und Tastatur testen.
-• Prüfen, dass fehlgeschlagenes Speichern Eingaben zum Wiederholen behält, Löschungen erst nach Abschluss Erfolg melden und Wiederholungen im Anlagenverlauf sowie fehlgeschlagene Mitteilungslinks Rückmeldung geben.
+• Teste Offline-Änderungen und Löschungen auf mehreren Geräten, gleichzeitige Verkäufe, automatische Verlängerungen und Kontowechsel. Prüfe, ob Konflikte ohne fehlende oder doppelte Einträge wiederhergestellt werden.
+• Teste Synchronisierung und Sicherung von Aktien, Dividenden, Gewinn/Verlust und eigenen Bildern, unterbrochene Importe, erneutes Speichern nach Fehlern, 2-Sekunden-Hinweise, beide Designs und große Schrift.
+
+Aktualisiere alle synchronisierenden Geräte auf diesen Build. Echtes iCloud, Bildberechtigungen und Käufe müssen auf Geräten geprüft werden. Die stillgelegte profit_history.json wird nicht migriert; gleiche Wertpapiercodes in mehreren Märkten werden noch nicht unterstützt.
 
 Englische Namen und Dividendenankündigungen nutzen öffentliche Quellen und können fehlen, verspätet oder falsch sein; Eine Echtzeit- oder vollständige Abdeckung kann nicht garantiert werden. Bei VUG und anderen ETFs fehlen möglicherweise noch Ankündigungen, die nicht automatisch zu einer Vermögenserhöhung führen. Backup-Format 2 akzeptiert Format 1; Ältere Apps können keine neuen Backups importieren. Anderen Übersetzungen mangelt es an einer menschlichen muttersprachlichen Überprüfung. Echtgeräte-Upgrades, geräteübergreifende iCloud-Synchronisierung und Käufe bleiben unbestätigt. TestFlight verwendet eine Sandbox und kann die Berechtigung älterer Produktionsbenutzer nicht überprüfen.
 
