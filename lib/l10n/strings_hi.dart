@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
+  "closedPositions": "बंद पोज़िशन",
+  "closedDetails": "बंद होने का विवरण",
+  "closedNet": "शुद्ध बिक्री राशि",
+  "cycleProfit": "लाभ या हानि",
+  "openedDate": "खोलने की तारीख",
+  "closedDate": "बंद होने का समय",
+  "closedShares": "अंतिम बिक्री के शेयर",
+  "reopenPosition": "फिर से खोलें",
+  "heldScope": "खुली",
+  "closedScope": "बंद",
+  "closedEmpty": "कोई बंद पोज़िशन नहीं",
+  "closedLegacy":
+      "पुराने संस्करणों में हटाए गए रिकॉर्ड अपने आप वापस नहीं आ सकते।",
+  "confirmClose": "पोज़िशन बंद करें?",
+  "closeArchiveHint":
+      "यह होल्डिंग से हट जाएगी। लेनदेन और लाभांश बंद पोज़िशन में सुरक्षित रहेंगे।",
+  "resultCloseSuccess": "पोज़िशन बंद करके सहेजी गई",
+  "closedDelete":
+      "इस पोज़िशन के सभी लेनदेन और लाभांश हमेशा के लिए हटाएँ? इसे वापस नहीं लिया जा सकता। दूसरी पोज़िशन और मौजूदा बैकअप सुरक्षित रहेंगे।",
   "corporateSourceConflict":
       "कॉर्पोरेट कार्रवाई के स्रोतों में अंतर है। अनुपात लागू करने से पहले स्रोत जाँचें।",
   "corporateLater": "बाद में",
@@ -285,8 +304,6 @@ const Map<String, String> stringsHi = {
   "opSell": "शेयर बेचें",
   "opAddPosition": "पोज़िशन बढ़ाएँ",
   "opReducePosition": "पोज़िशन घटाएँ",
-  "closeRemovesData":
-      "बंद होने से यह स्टॉक और इसके व्यापार और लाभांश रिकॉर्ड हटा दिए जाएंगे। इसे असंपादित नहीं किया जा सकता है। पहले से सहेजे गए अन्य बंद स्थान अप्रभावित हैं।",
   "opClosePosition": "पोज़िशन बंद करें",
   "opOpenPosition": "पोज़िशन खोलें",
   "opDeleteStock": "शेयर हटाएँ",
@@ -368,7 +385,6 @@ const Map<String, String> stringsHi = {
   "recordsEditTitle": "{desc} संपादित करें",
   "recordsEditPrice": "कीमत",
   "recordsEditShares": "शेयरों की संख्या",
-  "resultCloseSuccess": "स्थिति बंद",
   "resultOpenSuccess": "पद खुला",
   "resultAddSuccess": "पद जोड़ा गया",
   "resultReduceSuccess": "पद कम हो गया",

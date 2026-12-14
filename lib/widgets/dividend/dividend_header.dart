@@ -49,28 +49,31 @@ class DividendHeader extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: StatMetricCard(
-                  label: StockConfig.dividendCostYield,
-                  value:
-                      '${CurrencyUtil.formatDecimal(overview.costDividendYield)}%',
-                  valueColor: AppColors.success,
+          if (overview.items.isEmpty ||
+              overview.items.any((item) => item.currentShares > 0)) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: StatMetricCard(
+                    label: StockConfig.dividendCostYield,
+                    value:
+                        '${CurrencyUtil.formatDecimal(overview.costDividendYield)}%',
+                    valueColor: AppColors.success,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: StatMetricCard(
-                  label: StockConfig.dividendMarketYield,
-                  value:
-                      '${CurrencyUtil.formatDecimal(overview.marketDividendYield)}%',
-                  valueColor: AppColors.danger,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: StatMetricCard(
+                    label: StockConfig.dividendMarketYield,
+                    value:
+                        '${CurrencyUtil.formatDecimal(overview.marketDividendYield)}%',
+                    valueColor: AppColors.danger,
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ],
       ),
     );

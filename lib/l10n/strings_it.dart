@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsIt = {
+  "closedPositions": "Posizioni chiuse",
+  "closedDetails": "Dettagli chiusura",
+  "closedNet": "Ricavo netto",
+  "cycleProfit": "Profitto/perdita",
+  "openedDate": "Apertura",
+  "closedDate": "Chiusura",
+  "closedShares": "Azioni vendute alla chiusura",
+  "reopenPosition": "Riapri posizione",
+  "heldScope": "Aperte",
+  "closedScope": "Chiuse",
+  "closedEmpty": "Nessuna posizione chiusa",
+  "closedLegacy":
+      "I dati eliminati dalle versioni precedenti non possono essere ripristinati automaticamente.",
+  "confirmClose": "Chiudere la posizione?",
+  "closeArchiveHint":
+      "Verrà rimossa dal portafoglio. Operazioni e dividendi resteranno in Posizioni chiuse.",
+  "resultCloseSuccess": "Posizione chiusa e archiviata",
+  "closedDelete":
+      "Eliminare definitivamente operazioni e dividendi di questa posizione? Non è possibile annullare. Altre posizioni e backup non cambieranno.",
   "corporateSourceConflict":
       "Le fonti dell’operazione non concordano. Verificale prima di applicare un rapporto.",
   "corporateLater": "Più tardi",
@@ -291,8 +310,6 @@ const Map<String, String> stringsIt = {
   "opSell": "Vendere azioni",
   "opAddPosition": "Incrementa posizione",
   "opReducePosition": "Riduci posizione",
-  "closeRemovesData":
-      "La chiusura eliminerà questo titolo e i relativi record di scambi e dividendi. Questa operazione non può essere annullata. Le altre posizioni chiuse precedentemente salvate non vengono influenzate.",
   "opClosePosition": "Chiudi posizione",
   "opOpenPosition": "Apri posizione",
   "opDeleteStock": "Elimina azione",
@@ -374,7 +391,6 @@ const Map<String, String> stringsIt = {
   "recordsEditTitle": "Modifica {desc}",
   "recordsEditPrice": "Prezzo",
   "recordsEditShares": "Numero di azioni",
-  "resultCloseSuccess": "Posizione chiusa",
   "resultOpenSuccess": "Posizione aperta",
   "resultAddSuccess": "Posizione aggiunta",
   "resultReduceSuccess": "Posizione ridotta",

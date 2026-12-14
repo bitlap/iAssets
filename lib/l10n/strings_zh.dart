@@ -1,5 +1,21 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "closedPositions": "平仓记录",
+  "closedDetails": "平仓详情",
+  "closedNet": "平仓净额",
+  "cycleProfit": "本次持仓盈亏",
+  "openedDate": "开仓日期",
+  "closedDate": "平仓时间",
+  "closedShares": "最后卖出股数",
+  "reopenPosition": "重新开仓",
+  "heldScope": "持仓中",
+  "closedScope": "已平仓",
+  "closedEmpty": "暂无平仓记录",
+  "closedLegacy": "旧版本已删除的记录无法自动恢复。",
+  "confirmClose": "确认平仓",
+  "closeArchiveHint": "平仓后将从持仓列表移除，买卖和派息记录保留在「平仓记录」中。",
+  "resultCloseSuccess": "平仓成功，记录已归档",
+  "closedDelete": "永久删除本次持仓的所有交易和派息记录？此操作无法撤销，不影响其他持仓或已有备份。",
   "corporateSourceConflict": "公司行动资料不一致，请核对来源；暂不能按此比例调整。",
   "corporateLater": "稍后处理",
   "corporateActions": "公司行动",
@@ -274,7 +290,6 @@ const Map<String, String> stringsZh = {
   'opSell': '卖出',
   'opAddPosition': '加仓',
   'opReducePosition': '减仓',
-  'closeRemovesData': '平仓将删除这只股票的买卖及派息记录，且无法撤销。升级前已保存的其他平仓记录不会受到影响。',
   'opClosePosition': '平仓',
   'opOpenPosition': '开仓',
   'opDeleteStock': '删除股票',
@@ -363,7 +378,6 @@ const Map<String, String> stringsZh = {
   'recordsEditShares': '股票数量',
 
   // 操作结果
-  'resultCloseSuccess': '平仓成功',
   'resultOpenSuccess': '开仓成功',
   'resultAddSuccess': '加仓成功',
   'resultReduceSuccess': '减仓成功',

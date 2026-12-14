@@ -1,6 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
+  "closedPositions": "المراكز المغلقة",
+  "closedDetails": "تفاصيل الإغلاق",
+  "closedNet": "صافي البيع",
+  "cycleProfit": "ربح أو خسارة المركز",
+  "openedDate": "تاريخ الفتح",
+  "closedDate": "وقت الإغلاق",
+  "closedShares": "الأسهم المبيعة عند الإغلاق",
+  "reopenPosition": "إعادة فتح المركز",
+  "heldScope": "مفتوحة",
+  "closedScope": "مغلقة",
+  "closedEmpty": "لا توجد مراكز مغلقة",
+  "closedLegacy": "لا يمكن استعادة السجلات التي حذفتها إصدارات سابقة تلقائيًا.",
+  "confirmClose": "إغلاق المركز؟",
+  "closeArchiveHint":
+      "سيُزال المركز من المحفظة وستبقى الصفقات والتوزيعات في المراكز المغلقة.",
+  "resultCloseSuccess": "أُغلق المركز وأُرشف",
+  "closedDelete":
+      "حذف صفقات هذا المركز وتوزيعاته نهائيًا؟ لا يمكن التراجع. لن تتأثر المراكز الأخرى أو النسخ الاحتياطية الحالية.",
   "corporateSourceConflict":
       "تختلف مصادر إجراء الشركة. تحقق من المصادر قبل تطبيق النسبة.",
   "corporateLater": "لاحقًا",
@@ -283,8 +301,6 @@ const Map<String, String> stringsAr = {
   "opSell": "بيع الاسهم",
   "opAddPosition": "زيادة المركز",
   "opReducePosition": "تقليص المركز",
-  "closeRemovesData":
-      "سيؤدي الإغلاق إلى حذف هذا السهم وسجلاته التجارية وأرباح الأسهم. لا يمكن التراجع عن هذا. لن تتأثر المراكز المغلقة الأخرى المحفوظة مسبقًا.",
   "opClosePosition": "إغلاق المركز",
   "opOpenPosition": "فتح مركز",
   "opDeleteStock": "حذف السهم",
@@ -365,7 +381,6 @@ const Map<String, String> stringsAr = {
   "recordsEditTitle": "تحرير {desc}",
   "recordsEditPrice": "السعر",
   "recordsEditShares": "عدد الأسهم",
-  "resultCloseSuccess": "الموقف مغلق",
   "resultOpenSuccess": "تم فتح الموقف",
   "resultAddSuccess": "تمت إضافة المنصب",
   "resultReduceSuccess": "تم تخفيض الموقف",

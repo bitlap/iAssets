@@ -77,7 +77,7 @@ class StockConfig {
   static String get opDividend => L10n.t('opDividend');
   static String get opMoreActions => L10n.t('opMoreActions');
   static String get opConfirmDelete => L10n.t('opConfirmDelete');
-  static String get closeRemovesData => L10n.t('closeRemovesData');
+  static String get closeArchiveHint => L10n.t('closeArchiveHint');
 
   // 编辑对话框 文案
   static String get editPriceHint => L10n.t('editPriceHint');

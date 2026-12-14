@@ -1,3 +1,5 @@
+import '../../services/serde/closed_position.dart';
+import 'closed_positions_page.dart';
 import '../../models/dividend_announcement.dart';
 import '../../services/dividend_announcement_service.dart';
 import '../../utils/dividend_analysis.dart';
@@ -74,6 +76,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   List<StockModel> stocks = [];
   bool _stocksLoaded = false;
   StockSnapshot? _storageBase;
+  List<ClosedPosition> get closedPositions => _storageBase?.closed ?? const [];
+  List<DividendRecord> _allReceipts(StockModel stock) => [
+    ...?_dividendRecords[stock.symbol],
+    for (final p in closedPositions)
+      if (_security(p.stock) == _security(stock)) ...p.dividends,
+  ];
   bool _positionSaving = false;
   late final _corporateService =
       widget.corporateActionService ?? CorporateActionService();
@@ -127,7 +135,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final dividends = upcomingDividendActions(
       stock,
       records,
-      _dividendRecords[stock.symbol] ?? [],
+      _allReceipts(stock),
       _dividendEvents[_security(stock)] ?? [],
     );
     return [
@@ -155,7 +163,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     stock: stock,
     row: row,
     records: _operationRecords[stock.symbol] ?? [],
-    dividends: _dividendRecords[stock.symbol] ?? [],
+    dividends: _allReceipts(stock),
     currency: selectedCurrency,
     onRegister: showDividendEntry,
   );
@@ -302,9 +310,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         onDividend: (record) async {
           if (!_canUseStock(stock)) return;
           if (record.announcementId != null &&
-              (_dividendRecords[stock.symbol] ?? []).any(
-                (r) => r.announcementId == record.announcementId,
-              )) {
+              _allReceipts(
+                stock,
+              ).any((r) => r.announcementId == record.announcementId)) {
             return;
           }
           try {
@@ -792,8 +800,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Future<void> _commitStockState(
     List<StockModel> nextStocks,
     Map<String, List<OperationRecord>> nextOperations,
-    Map<String, List<DividendRecord>> nextDividends,
-  ) async {
+    Map<String, List<DividendRecord>> nextDividends, {
+    List<ClosedPosition>? closed,
+  }) async {
     if (_positionSaving) throw StateError('Position save in progress');
     final base = _storageBase;
     _positionSaving = true;
@@ -804,6 +813,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         nextStocks,
         nextOperations,
         nextDividends,
+        closed: closed,
         base: base,
       );
       if (!mounted) return;
@@ -841,7 +851,26 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final nextDividends = Map<String, List<DividendRecord>>.of(
       _dividendRecords,
     );
+    ClosedPosition? archive;
     if (isClosed) {
+      final original = stocks.singleWhere(
+        (s) => s.symbol == updatedStock.symbol,
+      );
+      if (original.hasTradeConflict ||
+          record == null ||
+          (record.shares - original.shares).abs() > 1e-9) {
+        throw StateError('Position changed');
+      }
+      archive = ClosedPosition(
+        stock: original.copyWith(
+          shares: 0,
+          totalValue: 0,
+          profitLossAmount: 0,
+          profitLossPercent: 0,
+        ),
+        operations: [record, ...?nextOperations[original.symbol]],
+        dividends: nextDividends[original.symbol] ?? [],
+      );
       nextStocks.removeWhere((s) => s.symbol == updatedStock.symbol);
       nextOperations.remove(updatedStock.symbol);
       nextDividends.remove(updatedStock.symbol);
@@ -857,7 +886,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         records,
       );
     }
-    await _commitStockState(nextStocks, nextOperations, nextDividends);
+    await _commitStockState(
+      nextStocks,
+      nextOperations,
+      nextDividends,
+      closed: archive == null ? null : [archive, ...closedPositions],
+    );
     if (!mounted) return;
     Navigator.pop(context);
     CenterToast.saved(
@@ -869,6 +903,77 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         _ => 'resultAddSuccess',
       }),
     );
+  }
+
+  bool _hasCurrentArchive(ClosedPosition position) {
+    final current = closedPositions
+        .where((p) => p.id == position.id)
+        .firstOrNull;
+    return current != null &&
+        (identical(current, position) ||
+            storageFingerprint(current.toJson()) ==
+                storageFingerprint(position.toJson()));
+  }
+
+  void _showHistory() {
+    _collapseExpandedStock();
+    Navigator.push(
+      context,
+      MaterialPageRoute<bool>(
+        builder: (_) => ClosedPositionsPage(
+          positions: () => closedPositions,
+          canEdit: _canUseStock,
+          canOpen: (stock) => _canUseStock(stock) && _canAddStock(),
+          held: (symbol) => stocks.any((s) => s.symbol == symbol),
+          onChange: (position, rows) async {
+            if (!_hasCurrentArchive(position)) {
+              throw StateError('Position changed');
+            }
+            await _commitStockState(
+              stocks,
+              _operationRecords,
+              _dividendRecords,
+              closed: [
+                for (final p in closedPositions)
+                  if (p.id != position.id)
+                    p
+                  else if (rows != null)
+                    p.withDividends(rows),
+              ],
+            );
+            return closedPositions
+                .where((p) => p.id == position.id)
+                .firstOrNull;
+          },
+          onOpen: (position, stock, record) async {
+            if (!_hasCurrentArchive(position) ||
+                stocks.any((s) => s.symbol == stock.symbol) ||
+                (_operationRecords[stock.symbol]?.isNotEmpty ?? false) ||
+                (_dividendRecords[stock.symbol]?.isNotEmpty ?? false) ||
+                !_canUseStock(stock) ||
+                !_canAddStock()) {
+              throw StateError('Position unavailable');
+            }
+            await _commitStockState(
+              [
+                ...stocks,
+                StockDataManager.recalculateStock(stock, [record]),
+              ],
+              {
+                ..._operationRecords,
+                stock.symbol: [record],
+              },
+              _dividendRecords,
+            );
+            if (mounted) setState(() => _filterMarket = null);
+          },
+        ),
+      ),
+    ).then((opened) {
+      if (mounted && opened == true) {
+        CenterToast.saved(context, message: L10n.t('resultOpenSuccess'));
+      }
+    });
   }
 
   Future<void> _onDeleteStock(StockModel stock) async {
@@ -1368,6 +1473,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                 ),
                 const SizedBox(height: AppLayout.sectionGap),
                 StockListHeader(
+                  onHistory: _showHistory,
                   sortColumn: _sortColumn,
                   sortAscending: _sortAscending,
                   onColumnTap: _onColumnTap,

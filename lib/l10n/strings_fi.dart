@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "closedPositions": "Suljetut positiot",
+  "closedDetails": "Sulkemistiedot",
+  "closedNet": "Nettotuotto",
+  "cycleProfit": "Position tulos",
+  "openedDate": "Avattu",
+  "closedDate": "Suljettu",
+  "closedShares": "Lopuksi myydyt osakkeet",
+  "reopenPosition": "Avaa uudelleen",
+  "heldScope": "Avoimet",
+  "closedScope": "Suljetut",
+  "closedEmpty": "Ei suljettuja positioita",
+  "closedLegacy":
+      "Vanhoissa versioissa poistettuja tietoja ei voi palauttaa automaattisesti.",
+  "confirmClose": "Suljetaanko positio?",
+  "closeArchiveHint":
+      "Positio poistuu omistuksista. Kaupat ja osingot jäävät suljettuihin positioihin.",
+  "resultCloseSuccess": "Positio suljettu ja tallennettu",
+  "closedDelete":
+      "Poistetaanko tämän position kaupat ja osingot pysyvästi? Toimintoa ei voi kumota. Muut positiot ja varmuuskopiot säilyvät.",
   "corporateSourceConflict":
       "Yhtiötapahtuman lähteet ovat ristiriidassa. Tarkista ne ennen suhteen soveltamista.",
   "corporateLater": "Myöhemmin",
@@ -290,8 +309,6 @@ const Map<String, String> stringsFi = {
   "opSell": "Myy osakkeita",
   "opAddPosition": "Kasvata positiota",
   "opReducePosition": "Pienennä positiota",
-  "closeRemovesData":
-      "Sulkeminen poistaa tämän osakkeen sekä sen kauppa- ja osinkotiedot. Tätä ei voi kumota. Muut aiemmin tallennetut suljetut asennot eivät vaikuta.",
   "opClosePosition": "Sulje positio",
   "opOpenPosition": "Avaa positio",
   "opDeleteStock": "Poista osake",
@@ -373,7 +390,6 @@ const Map<String, String> stringsFi = {
   "recordsEditTitle": "Muokkaa {desc}",
   "recordsEditPrice": "Hinta",
   "recordsEditShares": "Osakkeiden lukumäärä",
-  "resultCloseSuccess": "Asema suljettu",
   "resultOpenSuccess": "Asento avattu",
   "resultAddSuccess": "Asema lisätty",
   "resultReduceSuccess": "Asentoa vähennetty",

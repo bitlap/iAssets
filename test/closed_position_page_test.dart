@@ -1,0 +1,174 @@
+import 'package:assets/config/app_config.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/services/privacy_service.dart';
+import 'package:assets/widgets/analysis/analysis_page.dart';
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/dividend/global_dividend_page.dart';
+import 'package:assets/widgets/stock/closed_positions_page.dart';
+import 'package:assets/widgets/stock/trade_entry_sheet.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'closed_position_test.dart' show cycle;
+import 'support/core_fixtures.dart';
+
+Widget host(Widget body, Brightness theme) => MaterialApp(
+  theme: AppTheme.data(theme),
+  locale: L10n.currentLocale,
+  supportedLocales: L10n.supportedLocales,
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  home: Scaffold(body: body),
+);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final directory = await initializeTestStorage();
+    addTearDown(() => directory.delete(recursive: true));
+  });
+  for (final theme in Brightness.values) {
+    testWidgets('$theme 平仓记录窄屏大字、搜索、隐私、补录、删除仅影响本次持仓', (tester) async {
+      L10n.applyLanguage(theme == Brightness.dark ? 'zh' : 'en');
+      AppColors.applyBrightness(theme);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 660);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.65;
+      final hidden = PrivacyService.instance.hideAmounts;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+        hidden.value = false;
+      });
+      final items = [cycle(), cycle()];
+      final other = items.last;
+      await tester.pumpWidget(
+        host(
+          ClosedPositionsPage(
+            positions: () => items,
+            held: (_) => false,
+            canEdit: (_) => true,
+            canOpen: (_) => true,
+            onChange: (p, rows) async {
+              if (rows == null) {
+                items.remove(p);
+                return null;
+              }
+              return items[items.indexOf(p)] = p.withDividends(rows);
+            },
+            onOpen: (_, s, r) async => fail('unexpected reopen'),
+          ),
+          theme,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'unmatched');
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('searchNotFound')), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'tEst');
+      await tester.pumpAndSettle();
+      final name = find.text('TEST company').first;
+      await tester.ensureVisible(name);
+      await tester.tap(name);
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('closedDetails')), findsOneWidget);
+      expect(find.textContaining('76.00'), findsWidgets);
+      hidden.value = true;
+      await tester.pump();
+      expect(find.textContaining('76.00'), findsNothing);
+      hidden.value = false;
+      final add = find.byKey(const ValueKey('closed-add-dividend'));
+      await tester.scrollUntilVisible(
+        add,
+        220,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(add);
+      await tester.pumpAndSettle();
+      await tester.tap(add);
+      await tester.pumpAndSettle();
+      final fields = find.descendant(
+        of: find.byType(TradeEntrySheet),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(fields.at(0), '1.00');
+      await tester.enterText(fields.at(1), '5');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('trade-submit')));
+      await tester.pumpAndSettle();
+      expect(items.first.dividends, hasLength(2));
+      expect(items.last.dividends, hasLength(1));
+      await tester.tap(find.byIcon(Icons.more_horiz));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppConfig.btnDelete));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('closedDelete')), findsOneWidget);
+      await tester.ensureVisible(find.text(AppConfig.btnDelete).last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppConfig.btnDelete).last);
+      await tester.pumpAndSettle();
+      expect(items.single, other);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 3));
+      await drainTestStorage(tester);
+    });
+  }
+  testWidgets('全部平仓后日历、年度统计和股息记录仍显示到账，持仓分析保持空白', (tester) async {
+    L10n.applyLanguage('zh');
+    final today = DateUtils.dateOnly(DateTime.now());
+    await tester.pumpWidget(
+      host(
+        AnalysisPage(
+          stocks: const [],
+          operations: const {},
+          dividends: const {},
+          currency: 'USD',
+          active: false,
+          closed: [cycle(receipt: dividend(date: today))],
+          onCurrencyChanged: (_) {},
+          onRegister: (_, r) {},
+        ),
+        Brightness.light,
+      ),
+    );
+    await tester.pumpAndSettle();
+    Future<void> tab(String key) async {
+      final target = find.widgetWithText(FilterPill, L10n.t(key));
+      await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text(r'$9.00'), findsWidgets);
+    await tab('analysisHoldings');
+    expect(find.text(L10n.t('homeEmptyTitle')), findsOneWidget);
+    await tab('analysisAnnual');
+    expect(find.text(r'$9.00'), findsWidgets);
+    final menu = find.byType(AppFilterDropdown<PositionScope>);
+    tester
+        .widget<AppFilterDropdown<PositionScope>>(menu)
+        .onChanged(PositionScope.held);
+    await tester.pumpAndSettle();
+    expect(find.text(r'$9.00'), findsNothing);
+    tester
+        .widget<AppFilterDropdown<PositionScope>>(menu)
+        .onChanged(PositionScope.closed);
+    await tester.pumpAndSettle();
+    expect(find.text(r'$9.00'), findsWidgets);
+    await tab('dividendOverviewTitle');
+    expect(find.text('TEST company'), findsWidgets);
+    await tab('heldScope');
+    expect(find.text('TEST company'), findsNothing);
+    await tab('closedScope');
+    expect(find.text(StockConfig.dividendSortYield), findsNothing);
+    expect(find.text(StockConfig.dividendSortAmount), findsOneWidget);
+    expect(find.text('TEST company'), findsWidgets);
+    await tester.pumpWidget(const SizedBox());
+    await drainTestStorage(tester);
+  });
+}

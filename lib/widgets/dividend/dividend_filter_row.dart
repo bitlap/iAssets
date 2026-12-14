@@ -9,6 +9,7 @@ class DividendFilterRow extends StatelessWidget {
   final String? filterMarket;
   final String sortKey;
   final bool sortAscending;
+  final bool showYields;
   final ValueChanged<String?> onFilterChanged;
   final ValueChanged<String> onSortChanged;
 
@@ -17,6 +18,7 @@ class DividendFilterRow extends StatelessWidget {
     required this.filterMarket,
     required this.sortKey,
     required this.sortAscending,
+    this.showYields = true,
     required this.onFilterChanged,
     required this.onSortChanged,
   });
@@ -30,19 +32,12 @@ class DividendFilterRow extends StatelessWidget {
             ? StockConfig.dividendAllMarkets
             : MarketUtil.marketLabel(market),
     ];
-    final sortOptions = [
-      StockConfig.dividendSortYield,
-      StockConfig.dividendSortCostYield,
-      StockConfig.dividendSortAmount,
-      StockConfig.dividendSortDate,
-      StockConfig.dividendSortName,
-    ];
-    final sortKeys = [
-      'marketYield',
-      'costYield',
-      'totalAmount',
-      'latestDate',
-      'name',
+    final options = [
+      if (showYields) ('marketYield', StockConfig.dividendSortYield),
+      if (showYields) ('costYield', StockConfig.dividendSortCostYield),
+      ('totalAmount', StockConfig.dividendSortAmount),
+      ('latestDate', StockConfig.dividendSortDate),
+      ('name', StockConfig.dividendSortName),
     ];
 
     return Padding(
@@ -75,8 +70,8 @@ class DividendFilterRow extends StatelessWidget {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children: List.generate(sortOptions.length, (i) {
-                final selected = sortKey == sortKeys[i];
+              children: List.generate(options.length, (i) {
+                final selected = sortKey == options[i].$1;
                 final icon = selected
                     ? (sortAscending
                           ? Icons.arrow_upward
@@ -84,12 +79,12 @@ class DividendFilterRow extends StatelessWidget {
                     : null;
                 return Padding(
                   padding: EdgeInsetsDirectional.only(
-                    end: i < sortOptions.length - 1 ? 8 : 0,
+                    end: i < options.length - 1 ? 8 : 0,
                   ),
                   child: FilterPill(
-                    label: sortOptions[i],
+                    label: options[i].$2,
                     selected: selected,
-                    onTap: () => onSortChanged(sortKeys[i]),
+                    onTap: () => onSortChanged(options[i].$1),
                     trailingIcon: icon,
                   ),
                 );

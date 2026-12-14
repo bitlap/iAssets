@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
+  "closedPositions": "Mga saradong posisyon",
+  "closedDetails": "Detalye ng pagsasara",
+  "closedNet": "Netong benta",
+  "cycleProfit": "Tubo o lugi",
+  "openedDate": "Binuksan",
+  "closedDate": "Isinara",
+  "closedShares": "Huling nabentang shares",
+  "reopenPosition": "Buksan muli",
+  "heldScope": "Bukas",
+  "closedScope": "Sarado",
+  "closedEmpty": "Walang saradong posisyon",
+  "closedLegacy":
+      "Hindi awtomatikong maibabalik ang mga tala na binura ng lumang bersyon.",
+  "confirmClose": "Isara ang posisyon?",
+  "closeArchiveHint":
+      "Aalis ito sa portfolio. Mananatili ang mga transaksyon at dibidendo sa mga saradong posisyon.",
+  "resultCloseSuccess": "Isinara at naitala ang posisyon",
+  "closedDelete":
+      "Permanenteng burahin ang mga transaksyon at dibidendo ng posisyong ito? Hindi ito mababawi. Hindi maaapektuhan ang ibang posisyon at backup.",
   "corporateSourceConflict":
       "Hindi tugma ang mga source ng corporate action. Suriin muna bago maglapat ng ratio.",
   "corporateLater": "Mamaya",
@@ -292,8 +311,6 @@ const Map<String, String> stringsFil = {
   "opSell": "Magbenta ng shares",
   "opAddPosition": "Dagdagan ang posisyon",
   "opReducePosition": "Bawasan ang posisyon",
-  "closeRemovesData":
-      "Tatanggalin ng pagsasara ang stock na ito at ang mga talaan ng kalakalan at dibidendo nito. Hindi na ito maaaring bawiin. Ang iba pang naunang na-save na mga saradong posisyon ay hindi naaapektuhan.",
   "opClosePosition": "Isara ang posisyon",
   "opOpenPosition": "Magbukas ng posisyon",
   "opDeleteStock": "Tanggalin ang stock",
@@ -378,7 +395,6 @@ const Map<String, String> stringsFil = {
   "recordsEditTitle": "I-edit ang {desc}",
   "recordsEditPrice": "Presyo",
   "recordsEditShares": "Bilang ng share",
-  "resultCloseSuccess": "Sarado ang posisyon",
   "resultOpenSuccess": "Binuksan ang posisyon",
   "resultAddSuccess": "Idinagdag ang posisyon",
   "resultReduceSuccess": "Nabawasan ang posisyon",

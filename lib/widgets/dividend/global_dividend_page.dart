@@ -1,3 +1,5 @@
+import '../../services/serde/closed_position.dart';
+import '../../l10n/l10n.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import 'package:flutter/material.dart';
@@ -15,8 +17,21 @@ import 'dividend_filter_row.dart';
 import 'dividend_stock_section.dart';
 import 'dividend_style.dart';
 
+enum PositionScope {
+  all('marketAll'),
+  held('heldScope'),
+  closed('closedScope');
+
+  final String key;
+  const PositionScope(this.key);
+  String get label => L10n.t(key);
+  bool includes(StockModel stock) =>
+      this == all || (this == held) == (stock.shares > 0);
+}
+
 /// 全局股息记录页面 - 按股票聚合展示所有股息记录
 class GlobalDividendPage extends StatefulWidget {
+  final List<ClosedPosition> closed;
   final List<StockModel> stocks;
   final Map<String, List<OperationRecord>> operationRecords;
   final Map<String, List<DividendRecord>> dividendRecords;
@@ -26,6 +41,7 @@ class GlobalDividendPage extends StatefulWidget {
 
   const GlobalDividendPage({
     super.key,
+    this.closed = const [],
     required this.stocks,
     required this.operationRecords,
     required this.dividendRecords,
@@ -42,7 +58,10 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
   String _sortKey = 'marketYield';
   bool _sortAscending = false;
   String? _filterMarket;
-  String? _expandedSymbol;
+  (String, String, String, bool)? _expandedSymbol;
+  PositionScope _scope = PositionScope.all;
+  (String, String, String, bool) _key(GlobalDividendStockItem i) =>
+      (i.marketType, i.symbol, i.currency, i.currentShares > 0);
   late GlobalDividendOverview _overview;
 
   @override
@@ -54,7 +73,9 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
   @override
   void didUpdateWidget(GlobalDividendPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.stocks != widget.stocks ||
+    if (widget.closed.isEmpty) _scope = PositionScope.all;
+    if (oldWidget.closed != widget.closed ||
+        oldWidget.stocks != widget.stocks ||
         oldWidget.dividendRecords != widget.dividendRecords ||
         oldWidget.operationRecords != widget.operationRecords ||
         oldWidget.selectedCurrency != widget.selectedCurrency) {
@@ -63,21 +84,48 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
   }
 
   GlobalDividendOverview _calculateOverview() {
+    final groups =
+        <(String, String, String), (StockModel, List<DividendRecord>)>{};
+    if (_scope != PositionScope.held) {
+      for (final p in widget.closed) {
+        if (p.dividends.isEmpty) continue;
+        final s = p.stock;
+        groups
+            .putIfAbsent((
+              s.marketType,
+              s.symbol,
+              s.currency,
+            ), () => (s, <DividendRecord>[]))
+            .$2
+            .addAll(p.dividends);
+      }
+    }
     return StockCalculator.calculateGlobalDividendOverview(
-      widget.stocks,
+      widget.stocks.where(_scope.includes).toList(),
       widget.operationRecords,
       widget.dividendRecords,
       widget.selectedCurrency,
+      archived: groups.values,
     );
   }
 
+  bool get _showYields =>
+      _scope != PositionScope.closed &&
+      (_overview.items.isEmpty ||
+          _overview.items.any((item) => item.currentShares > 0));
+  String get _effectiveSort =>
+      !_showYields && (_sortKey == 'marketYield' || _sortKey == 'costYield')
+      ? 'totalAmount'
+      : _sortKey;
+
   List<GlobalDividendStockItem> get _sortedItems {
+    final sortKey = _effectiveSort;
     final filtered = _overview.items
         .where((i) => MarketUtil.matchesFilter(_filterMarket, i.marketType))
         .toList();
     filtered.sort((a, b) {
       int cmp;
-      switch (_sortKey) {
+      switch (sortKey) {
         case 'costYield':
           cmp = a.costDividendYield.compareTo(b.costDividendYield);
           break;
@@ -113,7 +161,8 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
 
   void _toggleSort(String key) {
     setState(() {
-      if (_sortKey == key) {
+      if (_effectiveSort == key) {
+        _sortKey = key;
         _sortAscending = !_sortAscending;
       } else {
         _sortKey = key;
@@ -149,9 +198,32 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
                   currency: widget.selectedCurrency,
                 ),
                 const SizedBox(height: 8),
+                if (widget.closed.isNotEmpty) ...[
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Row(
+                      spacing: AppLayout.sectionGap,
+                      children: [
+                        for (final scope in PositionScope.values)
+                          FilterPill(
+                            label: scope.label,
+                            selected: _scope == scope,
+                            onTap: () => setState(() {
+                              _scope = scope;
+                              _expandedSymbol = null;
+                              _overview = _calculateOverview();
+                            }),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: AppLayout.sectionGap),
+                ],
                 DividendFilterRow(
                   filterMarket: _filterMarket,
-                  sortKey: _sortKey,
+                  showYields: _showYields,
+                  sortKey: _effectiveSort,
                   sortAscending: _sortAscending,
                   onFilterChanged: (m) => setState(() => _filterMarket = m),
                   onSortChanged: _toggleSort,
@@ -177,11 +249,11 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
                   .map(
                     (item) => DividendStockSection(
                       item: item,
-                      isExpanded: _expandedSymbol == item.symbol,
+                      isExpanded: _expandedSymbol == _key(item),
                       onTap: () => setState(() {
-                        _expandedSymbol = _expandedSymbol == item.symbol
+                        _expandedSymbol = _expandedSymbol == _key(item)
                             ? null
-                            : item.symbol;
+                            : _key(item);
                       }),
                     ),
                   )

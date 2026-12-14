@@ -1,6 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "closedPositions": "פוזיציות סגורות",
+  "closedDetails": "פרטי סגירה",
+  "closedNet": "תמורה נטו",
+  "cycleProfit": "רווח והפסד",
+  "openedDate": "תאריך פתיחה",
+  "closedDate": "מועד סגירה",
+  "closedShares": "מניות שנמכרו בסגירה",
+  "reopenPosition": "פתיחה מחדש",
+  "heldScope": "פתוחות",
+  "closedScope": "סגורות",
+  "closedEmpty": "אין פוזיציות סגורות",
+  "closedLegacy": "לא ניתן לשחזר אוטומטית רשומות שנמחקו בגרסאות קודמות.",
+  "confirmClose": "לסגור את הפוזיציה?",
+  "closeArchiveHint":
+      "הפוזיציה תוסר מהתיק. עסקאות ודיבידנדים יישמרו בפוזיציות הסגורות.",
+  "resultCloseSuccess": "הפוזיציה נסגרה ונשמרה",
+  "closedDelete":
+      "למחוק לצמיתות עסקאות ודיבידנדים של פוזיציה זו? אין אפשרות לבטל. פוזיציות אחרות וגיבויים קיימים לא יושפעו.",
   "corporateSourceConflict":
       "מקורות אירוע החברה אינם תואמים. יש לבדוק אותם לפני החלת יחס.",
   "corporateLater": "מאוחר יותר",
@@ -281,8 +299,6 @@ const Map<String, String> stringsHe = {
   "opSell": "למכור מניות",
   "opAddPosition": "הגדלת פוזיציה",
   "opReducePosition": "הקטנת פוזיציה",
-  "closeRemovesData":
-      "הסגירה תמחק את המניה הזו ואת רישומי המסחר והדיבידנדים שלה. לא ניתן לבטל זאת. עמדות סגורות אחרות שנשמרו בעבר אינן מושפעות.",
   "opClosePosition": "סגירת פוזיציה",
   "opOpenPosition": "פתיחת פוזיציה",
   "opDeleteStock": "מחיקת מניה",
@@ -363,7 +379,6 @@ const Map<String, String> stringsHe = {
   "recordsEditTitle": "ערוך את {desc}",
   "recordsEditPrice": "מחיר",
   "recordsEditShares": "מספר מניות",
-  "resultCloseSuccess": "עמדה סגורה",
   "resultOpenSuccess": "עמדה נפתחה",
   "resultAddSuccess": "התפקיד נוסף",
   "resultReduceSuccess": "מיקום מופחת",

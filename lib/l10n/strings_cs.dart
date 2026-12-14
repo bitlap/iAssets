@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "closedPositions": "Uzavřené pozice",
+  "closedDetails": "Detail uzavření",
+  "closedNet": "Čistý výnos z prodeje",
+  "cycleProfit": "Zisk či ztráta",
+  "openedDate": "Otevření",
+  "closedDate": "Uzavření",
+  "closedShares": "Akcie prodané při uzavření",
+  "reopenPosition": "Znovu otevřít",
+  "heldScope": "Otevřené",
+  "closedScope": "Uzavřené",
+  "closedEmpty": "Žádné uzavřené pozice",
+  "closedLegacy":
+      "Záznamy smazané ve starších verzích nelze automaticky obnovit.",
+  "confirmClose": "Uzavřít pozici?",
+  "closeArchiveHint":
+      "Pozice zmizí z portfolia. Obchody a dividendy zůstanou v uzavřených pozicích.",
+  "resultCloseSuccess": "Pozice uzavřena a uložena",
+  "closedDelete":
+      "Trvale smazat obchody a dividendy této pozice? Akci nelze vrátit. Ostatní pozice a zálohy zůstanou beze změny.",
   "corporateSourceConflict":
       "Zdroje korporátní události si odporují. Před použitím poměru je ověřte.",
   "corporateLater": "Později",
@@ -285,8 +304,6 @@ const Map<String, String> stringsCs = {
   "opSell": "Prodej akcií",
   "opAddPosition": "Navýšit pozici",
   "opReducePosition": "Snížit pozici",
-  "closeRemovesData":
-      "Uzavřením dojde k vymazání této akcie a jejích obchodních a dividendových záznamů. Toto nelze vrátit zpět. Ostatní dříve uložené uzavřené pozice nejsou ovlivněny.",
   "opClosePosition": "Uzavřít pozici",
   "opOpenPosition": "Otevřít pozici",
   "opDeleteStock": "Smazat akcii",
@@ -368,7 +385,6 @@ const Map<String, String> stringsCs = {
   "recordsEditTitle": "Upravit {desc}",
   "recordsEditPrice": "Cena",
   "recordsEditShares": "Počet akcií",
-  "resultCloseSuccess": "Pozice uzavřena",
   "resultOpenSuccess": "Pozice otevřena",
   "resultAddSuccess": "Pozice přidána",
   "resultReduceSuccess": "Pozice snížena",

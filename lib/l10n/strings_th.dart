@@ -1,6 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
+  "closedPositions": "สถานะที่ปิดแล้ว",
+  "closedDetails": "รายละเอียดการปิด",
+  "closedNet": "ยอดขายสุทธิ",
+  "cycleProfit": "กำไรขาดทุน",
+  "openedDate": "วันที่เปิด",
+  "closedDate": "เวลาปิด",
+  "closedShares": "จำนวนหุ้นที่ขายตอนปิด",
+  "reopenPosition": "เปิดสถานะอีกครั้ง",
+  "heldScope": "เปิดอยู่",
+  "closedScope": "ปิดแล้ว",
+  "closedEmpty": "ไม่มีสถานะที่ปิดแล้ว",
+  "closedLegacy": "ไม่สามารถกู้คืนรายการที่ถูกลบในเวอร์ชันเก่าโดยอัตโนมัติ",
+  "confirmClose": "ปิดสถานะหรือไม่",
+  "closeArchiveHint":
+      "สถานะจะหายจากพอร์ต รายการซื้อขายและเงินปันผลจะเก็บไว้ในสถานะที่ปิดแล้ว",
+  "resultCloseSuccess": "ปิดและบันทึกสถานะแล้ว",
+  "closedDelete":
+      "ลบรายการซื้อขายและเงินปันผลของสถานะนี้ถาวรหรือไม่ ยกเลิกไม่ได้ ไม่กระทบสถานะอื่นและข้อมูลสำรองเดิม",
   "corporateSourceConflict":
       "แหล่งข้อมูลการดำเนินการของบริษัทไม่ตรงกัน โปรดตรวจสอบก่อนใช้อัตราส่วน",
   "corporateLater": "ภายหลัง",
@@ -283,8 +301,6 @@ const Map<String, String> stringsTh = {
   "opSell": "ขายหุ้น",
   "opAddPosition": "เพิ่มสถานะ",
   "opReducePosition": "ลดสถานะ",
-  "closeRemovesData":
-      "การปิดบัญชีจะลบหุ้นนี้ รวมถึงบันทึกการค้าและการจ่ายเงินปันผล สิ่งนี้ไม่สามารถยกเลิกได้ ตำแหน่งปิดอื่นๆ ที่บันทึกไว้ก่อนหน้านี้จะไม่ได้รับผลกระทบ",
   "opClosePosition": "ปิดสถานะ",
   "opOpenPosition": "เปิดสถานะ",
   "opDeleteStock": "ลบหุ้น",
@@ -365,7 +381,6 @@ const Map<String, String> stringsTh = {
   "recordsEditTitle": "แก้ไข {desc}",
   "recordsEditPrice": "ราคา",
   "recordsEditShares": "จำนวนหุ้น",
-  "resultCloseSuccess": "ปิดตำแหน่งแล้ว",
   "resultOpenSuccess": "ตำแหน่งที่เปิดอยู่",
   "resultAddSuccess": "เพิ่มตำแหน่งแล้ว",
   "resultReduceSuccess": "ตำแหน่งลดลง",

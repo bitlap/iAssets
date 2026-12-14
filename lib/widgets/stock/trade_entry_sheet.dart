@@ -127,7 +127,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     );
     _shares = TextEditingController(
       text: _dividend
-          ? _dividendInput(record?.shares ?? widget.stock.shares)
+          ? record == null && widget.stock.shares == 0
+                ? ''
+                : _dividendInput(record?.shares ?? widget.stock.shares)
           : '',
     );
     _fee = TextEditingController();
@@ -210,6 +212,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   }
 
   String get _referenceLabel {
+    if (_referencePrice <= 0) return L10n.t("entryReferencePrice");
     final rate = ExchangeRateService().cachedConversionRate(
       _referenceCurrency,
       _currency,
@@ -295,10 +298,13 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       if (_closed) {
         final confirmed = await ConfirmDeleteDialog.show(
           context,
-          title: StockConfig.opClosePosition,
-          content: StockConfig.closeRemovesData,
+          title: L10n.t("confirmClose"),
+          content:
+              '${StockConfig.closeArchiveHint}\n${L10n.t("entryCashHint")}',
+          iconColor: AppColors.accent,
+          confirmColor: AppColors.primaryButton,
           icon: Icons.sell_outlined,
-          confirmText: AppConfig.btnSave,
+          confirmText: StockConfig.opClosePosition,
         );
         if (!mounted || !confirmed) return;
         setState(() => _confirming = false);
@@ -448,7 +454,11 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           label: _dividend
                               ? StockConfig.dividendAmountLabel
                               : StockConfig.editPriceHint,
-                          action: _dividend
+                          action:
+                              _dividend ||
+                                  (_referencePrice <= 0 &&
+                                      (widget.stock.isCustom ||
+                                          widget.stock.secid.isEmpty))
                               ? null
                               : Tooltip(
                                   message: _referenceLabel,
@@ -686,10 +696,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           top: AppFormSpacing.action,
                         ),
                         child: Text(
-                          StockConfig.closeRemovesData,
-                          style: TextStyles.caption.copyWith(
-                            color: AppColors.warning,
-                          ),
+                          StockConfig.closeArchiveHint,
+                          textAlign: TextAlign.center,
+                          style: TextStyles.caption,
                         ),
                       ),
                     if ((_submitted || widget.initialDividend != null) &&

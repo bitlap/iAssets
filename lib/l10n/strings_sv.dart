@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
+  "closedPositions": "Stängda positioner",
+  "closedDetails": "Stängningsdetaljer",
+  "closedNet": "Nettointäkt",
+  "cycleProfit": "Positionens resultat",
+  "openedDate": "Öppnad",
+  "closedDate": "Stängd",
+  "closedShares": "Aktier sålda vid stängning",
+  "reopenPosition": "Öppna igen",
+  "heldScope": "Öppna",
+  "closedScope": "Stängda",
+  "closedEmpty": "Inga stängda positioner",
+  "closedLegacy":
+      "Uppgifter som tagits bort i äldre versioner kan inte återställas automatiskt.",
+  "confirmClose": "Stäng positionen?",
+  "closeArchiveHint":
+      "Positionen tas bort från innehaven. Affärer och utdelningar sparas under Stängda positioner.",
+  "resultCloseSuccess": "Positionen stängdes och sparades",
+  "closedDelete":
+      "Ta bort alla affärer och utdelningar för denna position permanent? Åtgärden kan inte ångras. Andra positioner och säkerhetskopior påverkas inte.",
   "corporateSourceConflict":
       "Källorna för bolagshändelsen skiljer sig åt. Kontrollera dem innan en kvot tillämpas.",
   "corporateLater": "Senare",
@@ -287,8 +306,6 @@ const Map<String, String> stringsSv = {
   "opSell": "Sälj aktier",
   "opAddPosition": "Öka position",
   "opReducePosition": "Minska position",
-  "closeRemovesData":
-      "Stängning kommer att radera denna aktie och dess handels- och utdelningsregister. Detta kan inte ångras. Andra tidigare sparade stängda positioner påverkas inte.",
   "opClosePosition": "Stäng position",
   "opOpenPosition": "Öppna position",
   "opDeleteStock": "Ta bort aktie",
@@ -370,7 +387,6 @@ const Map<String, String> stringsSv = {
   "recordsEditTitle": "Redigera {desc}",
   "recordsEditPrice": "Pris",
   "recordsEditShares": "Antal aktier",
-  "resultCloseSuccess": "Position stängd",
   "resultOpenSuccess": "Position öppnad",
   "resultAddSuccess": "Position tillagd",
   "resultReduceSuccess": "Position reducerad",

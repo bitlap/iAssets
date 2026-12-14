@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtPt = {
+  "closedPositions": "Posições fechadas",
+  "closedDetails": "Detalhes do fecho",
+  "closedNet": "Valor líquido",
+  "cycleProfit": "Lucro ou prejuízo",
+  "openedDate": "Abertura",
+  "closedDate": "Fecho",
+  "closedShares": "Ações vendidas no fecho",
+  "reopenPosition": "Reabrir posição",
+  "heldScope": "Abertas",
+  "closedScope": "Fechadas",
+  "closedEmpty": "Sem posições fechadas",
+  "closedLegacy":
+      "Os registos apagados em versões anteriores não podem ser recuperados automaticamente.",
+  "confirmClose": "Fechar posição?",
+  "closeArchiveHint":
+      "A posição sairá da carteira. As operações e os dividendos ficam em Posições fechadas.",
+  "resultCloseSuccess": "Posição fechada e arquivada",
+  "closedDelete":
+      "Apagar definitivamente as operações e os dividendos desta posição? Esta ação é irreversível. As outras posições e cópias de segurança não são afetadas.",
   "corporateSourceConflict":
       "As fontes do evento divergem. Verifique-as antes de aplicar uma proporção.",
   "corporateLater": "Mais tarde",
@@ -292,8 +311,6 @@ const Map<String, String> stringsPtPt = {
   "opSell": "Vender ações",
   "opAddPosition": "Aumentar posição",
   "opReducePosition": "Reduzir posição",
-  "closeRemovesData":
-      "O fecho excluirá esta ação e os seus registos de negociações e dividendos. Isto não pode ser desfeito. Outras posições fechadas guardadas anteriormente não são afetadas.",
   "opClosePosition": "Fechar posição",
   "opOpenPosition": "Abrir posição",
   "opDeleteStock": "Eliminar ação",
@@ -375,7 +392,6 @@ const Map<String, String> stringsPtPt = {
   "recordsEditTitle": "Editar {desc}",
   "recordsEditPrice": "Preço",
   "recordsEditShares": "Número de ações",
-  "resultCloseSuccess": "Posição fechada",
   "resultOpenSuccess": "Posição aberta",
   "resultAddSuccess": "Posição adicionada",
   "resultReduceSuccess": "Posição reduzida",

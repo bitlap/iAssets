@@ -141,6 +141,7 @@ class AppSheetAction extends StatelessWidget {
   final String? subtitle;
   final VoidCallback? onTap;
   final bool destructive;
+  final Widget? accessory;
   const AppSheetAction({
     super.key,
     required this.icon,
@@ -148,11 +149,17 @@ class AppSheetAction extends StatelessWidget {
     this.subtitle,
     this.onTap,
     this.destructive = false,
+    this.accessory,
   });
 
   @override
   Widget build(BuildContext context) {
     final color = destructive ? AppColors.danger : AppColors.accent;
+    final arrow = Icon(
+      Icons.chevron_right,
+      color: AppColors.textSecondary,
+      size: 18,
+    );
     return appOptionTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
       leading: Container(
@@ -173,11 +180,9 @@ class AppSheetAction extends StatelessWidget {
       subtitle: subtitle == null
           ? null
           : Text(subtitle!, style: TextStyles.body13Grey),
-      trailing: Icon(
-        Icons.chevron_right,
-        color: AppColors.textSecondary,
-        size: 18,
-      ),
+      trailing: accessory == null
+          ? arrow
+          : Row(mainAxisSize: MainAxisSize.min, children: [accessory!, arrow]),
       onTap: onTap,
     );
   }

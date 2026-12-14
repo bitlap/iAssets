@@ -1,3 +1,5 @@
+import '../services/serde/closed_position.dart';
+import '../utils/currency_util.dart';
 import '../models/corporate_action.dart';
 import 'stock/corporate_action_sheet.dart';
 import 'stock/stock_logo.dart';
@@ -266,6 +268,32 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         style: TextStyles.bodyRegular,
       );
     }
+    if (kind == 'closed' && value['stock'] is Map) {
+      final position = ClosedPosition.fromJson(value.cast<String, dynamic>());
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppLayout.listItemGap,
+        children: [
+          Text(
+            '${position.stock.companyName} · ${AppDateTime.timestamp(position.sale.date)}',
+            style: TextStyles.body13,
+          ),
+          SensitiveText(
+            '${L10n.t("closedNet")}  ${CurrencyUtil.formatMoney(position.net, position.stock.currency)}',
+            style: TextStyles.body13,
+          ),
+          Text(
+            '${L10n.t("recordsOpTab")} (${position.operations.length}) · ${L10n.t("dividendRecords")} (${position.dividends.length})',
+            style: TextStyles.caption,
+          ),
+          for (final row in position.dividends)
+            SensitiveText(
+              '${AppDateTime.date(row.date)} · ${CurrencyUtil.formatMoney(row.afterTaxAmount, row.currency)}',
+              style: TextStyles.body13,
+            ),
+        ],
+      );
+    }
     if (kind == 'profit') {
       value = {'currency': AppConfig.defaultCurrency, ...value};
     }
@@ -531,6 +559,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
 
   String _kindLabel(String kind) => L10n.t(switch (kind) {
     'profit' => 'syncProfitHistory',
+    'closed' => 'closedPositions',
     'stock' => 'syncHoldingDetails',
     'operation' => 'syncTrades',
     'dividend' => 'dividendOverviewTitle',
@@ -542,6 +571,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
 
   IconData _kindIcon(String kind) => switch (kind) {
     'profit' => Icons.timeline,
+    'closed' => Icons.history,
     'stock' => Icons.show_chart,
     'operation' => Icons.swap_horiz,
     'dividend' => Icons.payments_outlined,
@@ -564,6 +594,9 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       final raw = version['value'];
       if (raw is Map) {
         final data = raw['data'] is Map ? raw['data'] as Map : raw;
+        if (data['stock'] is Map) {
+          return (data['stock'] as Map)['symbol'] as String;
+        }
         if (data['name'] is String) return data['name'] as String;
         if (raw['symbol'] is String) return raw['symbol'] as String;
         if (data['symbol'] is String) return data['symbol'] as String;
@@ -917,6 +950,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                 ],
                 for (final kind in [
                   'stock',
+                  'closed',
                   'operation',
                   'dividend',
                   'profit',

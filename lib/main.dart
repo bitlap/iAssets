@@ -479,6 +479,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                   setState(() => _analysisUpdatedAt = time);
                                 }
                               },
+                              closed:
+                                  _stockKey.currentState?.closedPositions ??
+                                  const [],
                               stocks: _stockKey.currentState?.stocks ?? [],
                               operations:
                                   _stockKey.currentState?.operationRecords ??

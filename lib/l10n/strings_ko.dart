@@ -1,6 +1,23 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "closedPositions": "청산 내역",
+  "closedDetails": "청산 상세",
+  "closedNet": "순매도 금액",
+  "cycleProfit": "보유 기간 손익",
+  "openedDate": "매수일",
+  "closedDate": "청산 일시",
+  "closedShares": "최종 매도 수량",
+  "reopenPosition": "다시 매수",
+  "heldScope": "보유 중",
+  "closedScope": "청산 완료",
+  "closedEmpty": "청산 내역 없음",
+  "closedLegacy": "이전 버전에서 삭제된 내역은 자동으로 복원할 수 없습니다.",
+  "confirmClose": "전량 매도할까요?",
+  "closeArchiveHint": "보유 목록에서 사라지며 거래 및 배당 내역은 청산 내역에 보관됩니다.",
+  "resultCloseSuccess": "청산 내역에 저장했습니다",
+  "closedDelete":
+      "이번 보유 기간의 거래와 배당을 영구 삭제할까요? 취소할 수 없습니다. 다른 보유분과 기존 백업에는 영향이 없습니다.",
   "corporateSourceConflict": "기업행사 출처의 정보가 일치하지 않습니다. 비율을 적용하기 전에 출처를 확인하세요.",
   "corporateLater": "나중에",
   "corporateActions": "기업행사",
@@ -266,8 +283,6 @@ const Map<String, String> stringsKo = {
   "opSell": "매도",
   "opAddPosition": "추가 매수",
   "opReducePosition": "일부 매도",
-  "closeRemovesData":
-      "거래를 종료하면 이 주식과 거래 및 배당 기록이 삭제됩니다. 이 작업은 취소할 수 없습니다. 이전에 저장된 다른 마감 포지션은 영향을 받지 않습니다.",
   "opClosePosition": "전량 매도",
   "opOpenPosition": "신규 매수",
   "opDeleteStock": "종목 삭제",
@@ -348,7 +363,6 @@ const Map<String, String> stringsKo = {
   "recordsEditTitle": "{desc} 편집",
   "recordsEditPrice": "가격",
   "recordsEditShares": "주식 수",
-  "resultCloseSuccess": "포지션 폐쇄",
   "resultOpenSuccess": "포지션 오픈",
   "resultAddSuccess": "위치가 추가되었습니다",
   "resultReduceSuccess": "위치 감소",

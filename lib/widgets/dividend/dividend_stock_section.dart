@@ -44,7 +44,7 @@ class DividendStockSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(),
-              _buildYieldTiles(),
+              if (item.currentShares > 0) _buildYieldTiles(),
               _buildDetailRow(),
               const SizedBox(height: 8),
               const DashedDivider(),
@@ -78,7 +78,7 @@ class DividendStockSection extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${item.symbol} · ${item.recordCount} ${L10n.counted('dividendRecordCount', item.recordCount)}',
+                  '${item.symbol} · ${item.currentShares > 0 ? "" : "${L10n.t('closedScope')} · "}${item.recordCount} ${L10n.counted('dividendRecordCount', item.recordCount)}',
                   style: TextStyles.bodySmall,
                 ),
               ],
@@ -134,26 +134,28 @@ class DividendStockSection extends StatelessWidget {
               ),
             ),
           ),
-          Expanded(
-            child: _buildDetailCell(
-              StockConfig.dividendCurrentCost,
-              CurrencyUtil.formatMoney(
-                item.currentCost,
-                item.currency,
-                compact: true,
+          if (item.currentShares > 0)
+            Expanded(
+              child: _buildDetailCell(
+                StockConfig.dividendCurrentCost,
+                CurrencyUtil.formatMoney(
+                  item.currentCost,
+                  item.currency,
+                  compact: true,
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: _buildDetailCell(
-              StockConfig.dividendCurrentValue,
-              CurrencyUtil.formatMoney(
-                item.currentMarketValue,
-                item.currency,
-                compact: true,
+          if (item.currentShares > 0)
+            Expanded(
+              child: _buildDetailCell(
+                StockConfig.dividendCurrentValue,
+                CurrencyUtil.formatMoney(
+                  item.currentMarketValue,
+                  item.currency,
+                  compact: true,
+                ),
               ),
             ),
-          ),
         ],
       ),
     );

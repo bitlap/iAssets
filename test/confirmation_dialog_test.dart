@@ -47,7 +47,8 @@ void main() {
                       confirmed = await ConfirmDeleteDialog.show(
                         context,
                         title: StockConfig.opClosePosition,
-                        content: StockConfig.closeRemovesData,
+                        content: StockConfig.closeArchiveHint,
+                        confirmColor: AppColors.primaryButton,
                         confirmText: AppConfig.btnSave,
                       ),
                   child: const Text('Open'),
@@ -68,7 +69,7 @@ void main() {
         expect(button.style!.foregroundColor!.resolve({}), AppColors.onAccent);
         final contrast =
             (AppColors.onAccent.computeLuminance() + .05) /
-            (AppColors.destructiveButton.computeLuminance() + .05);
+            (AppColors.primaryButton.computeLuminance() + .05);
         expect(contrast, greaterThanOrEqualTo(4.5));
         await tester.tap(action);
         await tester.pumpAndSettle();

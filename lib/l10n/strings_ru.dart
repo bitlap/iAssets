@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRu = {
+  "closedPositions": "Закрытые позиции",
+  "closedDetails": "Детали закрытия",
+  "closedNet": "Чистая выручка",
+  "cycleProfit": "Результат позиции",
+  "openedDate": "Открытие",
+  "closedDate": "Закрытие",
+  "closedShares": "Акций продано при закрытии",
+  "reopenPosition": "Открыть заново",
+  "heldScope": "Открытые",
+  "closedScope": "Закрытые",
+  "closedEmpty": "Нет закрытых позиций",
+  "closedLegacy":
+      "Удалённые в прежних версиях записи автоматически не восстанавливаются.",
+  "confirmClose": "Закрыть позицию?",
+  "closeArchiveHint":
+      "Позиция исчезнет из портфеля. Сделки и дивиденды сохранятся в разделе «Закрытые позиции».",
+  "resultCloseSuccess": "Позиция закрыта и сохранена",
+  "closedDelete":
+      "Навсегда удалить сделки и дивиденды этой позиции? Действие необратимо. Другие позиции и резервные копии не изменятся.",
   "corporateSourceConflict":
       "Источники корпоративного действия расходятся. Проверьте их перед применением коэффициента.",
   "corporateLater": "Позже",
@@ -291,8 +310,6 @@ const Map<String, String> stringsRu = {
   "opSell": "Продать акции",
   "opAddPosition": "Увеличить позицию",
   "opReducePosition": "Сократить позицию",
-  "closeRemovesData":
-      "Закрытие приведет к удалению этой акции, а также ее торговых записей и записей о дивидендах. Это невозможно отменить. Другие ранее сохраненные закрытые позиции не затрагиваются.",
   "opClosePosition": "Закрыть позицию",
   "opOpenPosition": "Открыть позицию",
   "opDeleteStock": "Удалить акцию",
@@ -374,7 +391,6 @@ const Map<String, String> stringsRu = {
   "recordsEditTitle": "Редактировать {desc}",
   "recordsEditPrice": "Цена",
   "recordsEditShares": "Количество акций",
-  "resultCloseSuccess": "Позиция закрыта",
   "resultOpenSuccess": "Позиция открыта",
   "resultAddSuccess": "Позиция добавлена",
   "resultReduceSuccess": "Позиция уменьшена",

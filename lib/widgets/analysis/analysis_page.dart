@@ -1,3 +1,4 @@
+import '../../services/serde/closed_position.dart';
 import '../dividend/dividend_announcement_sheet.dart';
 import 'dart:async';
 import 'dart:math' as math;
@@ -30,6 +31,7 @@ import '../../utils/center_toast.dart';
 
 /// 派息日历、实际到账统计和持仓分析；公告从不写入资产或实际股息记录。
 class AnalysisPage extends StatefulWidget {
+  final List<ClosedPosition> closed;
   final List<StockModel> stocks;
   final Map<String, List<OperationRecord>> operations;
   final Map<String, List<DividendRecord>> dividends;
@@ -42,6 +44,7 @@ class AnalysisPage extends StatefulWidget {
   final Future<void> Function()? onRefreshRecords;
   const AnalysisPage({
     super.key,
+    this.closed = const [],
     required this.stocks,
     required this.operations,
     required this.dividends,
@@ -67,6 +70,7 @@ class AnalysisPageState extends State<AnalysisPage>
   bool _loading = false;
   DateTime _selected = DateUtils.dateOnly(DateTime.now());
   late DateTime _month = DateTime(_selected.year, _selected.month);
+  PositionScope _scope = PositionScope.all;
   int _year = DateTime.now().year;
   int? _upcomingDays = 30;
   final _monthTooltips = List.generate(12, (_) => GlobalKey<TooltipState>());
@@ -92,6 +96,7 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   void didUpdateWidget(AnalysisPage oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.closed.isEmpty) _scope = PositionScope.all;
     if (widget.active && !oldWidget.active) unawaited(_loadOverrides());
     if (widget.active &&
         (!oldWidget.active || _requestedStocks != _signature) &&
@@ -169,6 +174,12 @@ class AnalysisPageState extends State<AnalysisPage>
         (stock, row),
   ];
   List<(StockModel, DividendRecord)> get _records => [
+    ..._activeRecords,
+    for (final position in widget.closed)
+      for (final row in position.dividends)
+        if (!row.date.isAfter(DateTime.now())) (position.stock, row),
+  ];
+  List<(StockModel, DividendRecord)> get _activeRecords => [
     for (final stock in widget.stocks)
       for (final row in widget.dividends[stock.symbol] ?? <DividendRecord>[])
         if (!row.date.isAfter(DateTime.now())) (stock, row),
@@ -188,8 +199,27 @@ class AnalysisPageState extends State<AnalysisPage>
         row,
         _overrides[row.id],
       );
-  bool _recorded(DividendAnnouncement row) =>
-      dividendAlreadyRecorded(row, widget.dividends[row.symbol] ?? []);
+  List<DividendRecord> _receipts(StockModel stock) => [
+    ...?widget.dividends[stock.symbol],
+    for (final p in widget.closed)
+      if (p.stock.symbol == stock.symbol &&
+          p.stock.marketType == stock.marketType &&
+          p.stock.secid == stock.secid)
+        ...p.dividends,
+  ];
+  // 每次构建只匹配一次公告与到账，避免每个日历格重扫全部平仓记录。
+  List<(StockModel, DividendAnnouncement)> get _unrecorded {
+    final receipts = <StockModel, List<DividendRecord>>{};
+    return [
+      for (final (stock, event) in _announcements)
+        if (!dividendAlreadyRecorded(
+          event,
+          receipts.putIfAbsent(stock, () => _receipts(stock)),
+        ))
+          (stock, event),
+    ];
+  }
+
   double? _gross(StockModel stock, DividendAnnouncement row) {
     final shares = _shares(stock, row);
     return shares == null || !row.hasCashAmount ? null : row.amount! * shares;
@@ -274,7 +304,8 @@ class AnalysisPageState extends State<AnalysisPage>
                 child: CustomScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
-                    if (widget.stocks.isEmpty)
+                    if (widget.stocks.isEmpty &&
+                        (_tab == 1 || widget.closed.isEmpty))
                       SliverEmptyState(
                         bottomInset: FloatingBottomBar.contentInset(context),
                         child: EmptyStateWidget(
@@ -303,6 +334,7 @@ class AnalysisPageState extends State<AnalysisPage>
                 ),
               ),
               GlobalDividendPage(
+                closed: widget.closed,
                 embedded: true,
                 stocks: widget.stocks,
                 operationRecords: widget.operations,
@@ -422,13 +454,20 @@ class AnalysisPageState extends State<AnalysisPage>
     final actual = _records
         .where((e) => _sameMonth(e.$2.date, _month))
         .toList();
-    final pending = _announcements
+    final events = _unrecorded;
+    final paidDays = actual.map((row) => row.$2.date.day).toSet();
+    final eventDays = <int>{
+      for (final (_, event) in events)
+        if (event.calendarDate != null &&
+            _sameMonth(event.calendarDate!, _month))
+          event.calendarDate!.day,
+    };
+    final pending = events
         .where(
           (e) =>
               e.$2.announcementConfirmed &&
               e.$2.paymentDate != null &&
-              _sameMonth(e.$2.paymentDate!, _month) &&
-              !_recorded(e.$2),
+              _sameMonth(e.$2.paymentDate!, _month),
         )
         .toList();
     final received = _sum(
@@ -440,20 +479,18 @@ class AnalysisPageState extends State<AnalysisPage>
     final selectedRecords = actual
         .where((e) => _sameDay(e.$2.date, _selected))
         .toList();
-    final selectedEvents = _announcements
+    final selectedEvents = events
         .where(
           (e) =>
-              !_recorded(e.$2) &&
               e.$2.calendarDate != null &&
               _sameDay(e.$2.calendarDate!, _selected),
         )
         .toList();
     final today = DateUtils.dateOnly(DateTime.now());
     final upcoming =
-        _announcements
+        events
             .where(
               (e) =>
-                  !_recorded(e.$2) &&
                   isUpcomingDividendDate(
                     e.$2.calendarDate,
                     today,
@@ -549,7 +586,11 @@ class AnalysisPageState extends State<AnalysisPage>
                 children: [
                   for (var day = 0; day < 7; day++)
                     Expanded(
-                      child: _day(week * 7 + day - (_month.weekday - 1) + 1),
+                      child: _day(
+                        week * 7 + day - (_month.weekday - 1) + 1,
+                        paidDays,
+                        eventDays,
+                      ),
                     ),
                 ],
               ),
@@ -651,20 +692,15 @@ class AnalysisPageState extends State<AnalysisPage>
       Flexible(child: Text(label, style: TextStyles.caption)),
     ],
   );
-  Widget _day(int number) {
+  Widget _day(int number, Set<int> paidDays, Set<int> eventDays) {
     if (number < 1 ||
         number > DateUtils.getDaysInMonth(_month.year, _month.month)) {
       return const SizedBox(height: 44);
     }
     final date = DateTime(_month.year, _month.month, number),
         selected = _selected.day == number;
-    final actual = _records.any((e) => _sameDay(e.$2.date, date));
-    final announced = _announcements.any(
-      (e) =>
-          !_recorded(e.$2) &&
-          e.$2.calendarDate != null &&
-          _sameDay(e.$2.calendarDate!, date),
-    );
+    final actual = paidDays.contains(number);
+    final announced = eventDays.contains(number);
     return Semantics(
       selected: selected,
       label: DateFormat.yMMMMEEEEd(L10n.intlLocale).format(date),
@@ -862,20 +898,24 @@ class AnalysisPageState extends State<AnalysisPage>
   );
 
   List<Widget> _annual() {
-    final records = _records.where((e) => e.$2.date.year == _year).toList();
+    final scope = widget.closed.isEmpty ? PositionScope.all : _scope;
+    final records = _records
+        .where((e) => e.$2.date.year == _year && scope.includes(e.$1))
+        .toList();
     final total = _sum(
       records.map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
     );
-    final pending = _announcements.where(
+    final pending = _unrecorded.where(
       (e) =>
           e.$2.announcementConfirmed &&
-          e.$2.paymentDate?.year == _year &&
-          !_recorded(e.$2),
+          scope != PositionScope.closed &&
+          e.$2.paymentDate?.year == _year,
     );
     final forecast = _sum(
       pending.map((e) => (_gross(e.$1, e.$2), e.$2.currency)),
     );
     final years = {
+      _year,
       DateTime.now().year,
       ..._records.map((e) => e.$2.date.year),
       ..._announcements
@@ -891,30 +931,55 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
     ];
     final maxValue = monthly.fold<double>(1, (v, e) => math.max(v, e.$1));
+    (String, String, String) identity(StockModel s) =>
+        (s.marketType, s.symbol, s.secid);
     final contributors = [
-      for (final stock in widget.stocks)
+      for (final stock in {
+        for (final e in records) identity(e.$1): e.$1,
+      }.values)
         (
           stock,
           _sum(
             records
-                .where((e) => e.$1.symbol == stock.symbol)
+                .where((e) => identity(e.$1) == identity(stock))
                 .map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
           ),
         ),
     ]..sort((a, b) => b.$2.$1.compareTo(a.$2.$1));
     return [
-      AppFilterDropdown<int>(
-        value: _year,
-        items: [
-          for (final year in years)
-            DropdownMenuItem(
-              value: year,
-              child: Text(DateFormat.y(L10n.intlLocale).format(DateTime(year))),
+      Row(
+        spacing: AppLayout.sectionGap,
+        children: [
+          Expanded(
+            child: AppFilterDropdown<int>(
+              value: _year,
+              items: [
+                for (final year in years)
+                  DropdownMenuItem(
+                    value: year,
+                    child: Text(
+                      DateFormat.y(L10n.intlLocale).format(DateTime(year)),
+                    ),
+                  ),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _year = value);
+              },
+            ),
+          ),
+          if (widget.closed.isNotEmpty)
+            Expanded(
+              child: AppFilterDropdown<PositionScope>(
+                value: scope,
+                items: [
+                  for (final s in PositionScope.values)
+                    DropdownMenuItem(value: s, child: Text(s.label)),
+                ],
+                onChanged: (value) =>
+                    setState(() => _scope = value ?? PositionScope.all),
+              ),
             ),
         ],
-        onChanged: (value) {
-          if (value != null) setState(() => _year = value);
-        },
       ),
       _gap(),
       _metrics(
@@ -1126,7 +1191,7 @@ class AnalysisPageState extends State<AnalysisPage>
     }
     final profit = _sum(stocks.map((s) => (s.profitLossAmount, s.currency)));
     final dividends = _sum(
-      _records.map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
+      _activeRecords.map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
     );
     final fees = _sum([
       for (final s in stocks)
@@ -1231,7 +1296,7 @@ class AnalysisPageState extends State<AnalysisPage>
         stock: stock,
         row: row,
         records: widget.operations[stock.symbol] ?? [],
-        dividends: widget.dividends[stock.symbol] ?? [],
+        dividends: _receipts(stock),
         currency: widget.currency,
         initialEstimate: _overrides[row.id],
         onRegister: widget.onRegister,

@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "closedPositions": "Posisi ditutup",
+  "closedDetails": "Butiran penutupan",
+  "closedNet": "Hasil jualan bersih",
+  "cycleProfit": "Untung rugi posisi",
+  "openedDate": "Dibuka",
+  "closedDate": "Ditutup",
+  "closedShares": "Saham dijual semasa penutupan",
+  "reopenPosition": "Buka semula",
+  "heldScope": "Terbuka",
+  "closedScope": "Ditutup",
+  "closedEmpty": "Tiada posisi ditutup",
+  "closedLegacy":
+      "Rekod yang dipadam oleh versi lama tidak boleh dipulihkan secara automatik.",
+  "confirmClose": "Tutup posisi?",
+  "closeArchiveHint":
+      "Posisi akan dikeluarkan daripada portfolio. Urus niaga dan dividen disimpan dalam Posisi ditutup.",
+  "resultCloseSuccess": "Posisi ditutup dan disimpan",
+  "closedDelete":
+      "Padam urus niaga dan dividen posisi ini secara kekal? Tindakan ini tidak boleh dibuat asal. Posisi lain dan sandaran sedia ada tidak terjejas.",
   "corporateSourceConflict":
       "Sumber tindakan korporat tidak sepadan. Semak sumber sebelum menggunakan nisbah.",
   "corporateLater": "Kemudian",
@@ -286,8 +305,6 @@ const Map<String, String> stringsMs = {
   "opSell": "Jual saham",
   "opAddPosition": "Tambah posisi",
   "opReducePosition": "Kurangkan posisi",
-  "closeRemovesData":
-      "Penutupan akan memadamkan saham ini dan rekod perdagangan dan dividennya. Ini tidak boleh dibuat asal. Kedudukan tertutup lain yang disimpan sebelum ini tidak terjejas.",
   "opClosePosition": "Tutup posisi",
   "opOpenPosition": "Buka posisi",
   "opDeleteStock": "Padam saham",
@@ -370,7 +387,6 @@ const Map<String, String> stringsMs = {
   "recordsEditTitle": "Edit {desc}",
   "recordsEditPrice": "harga",
   "recordsEditShares": "Bilangan saham",
-  "resultCloseSuccess": "Kedudukan ditutup",
   "resultOpenSuccess": "Jawatan dibuka",
   "resultAddSuccess": "Kedudukan ditambah",
   "resultReduceSuccess": "Kedudukan dikurangkan",

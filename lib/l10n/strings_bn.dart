@@ -1,6 +1,25 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "closedPositions": "বন্ধ পজিশন",
+  "closedDetails": "বন্ধের বিবরণ",
+  "closedNet": "নিট বিক্রয়মূল্য",
+  "cycleProfit": "পজিশনের লাভ-ক্ষতি",
+  "openedDate": "খোলার তারিখ",
+  "closedDate": "বন্ধের সময়",
+  "closedShares": "শেষ বিক্রির শেয়ার",
+  "reopenPosition": "আবার খুলুন",
+  "heldScope": "খোলা",
+  "closedScope": "বন্ধ",
+  "closedEmpty": "কোনো বন্ধ পজিশন নেই",
+  "closedLegacy":
+      "পুরোনো সংস্করণে মুছে যাওয়া রেকর্ড স্বয়ংক্রিয়ভাবে ফেরানো যায় না।",
+  "confirmClose": "পজিশন বন্ধ করবেন?",
+  "closeArchiveHint":
+      "হোল্ডিং থেকে সরানো হবে। লেনদেন ও লভ্যাংশ বন্ধ পজিশনে থাকবে।",
+  "resultCloseSuccess": "পজিশন বন্ধ করে সংরক্ষণ করা হয়েছে",
+  "closedDelete":
+      "এই পজিশনের সব লেনদেন ও লভ্যাংশ স্থায়ীভাবে মুছবেন? এটি ফেরানো যাবে না। অন্য পজিশন ও আগের ব্যাকআপ অপরিবর্তিত থাকবে।",
   "corporateSourceConflict":
       "কর্পোরেট কার্যক্রমের উৎসগুলো একমত নয়। অনুপাত প্রয়োগের আগে উৎস যাচাই করুন।",
   "corporateLater": "পরে",
@@ -287,8 +306,6 @@ const Map<String, String> stringsBn = {
   "opSell": "শেয়ার বিক্রি করুন",
   "opAddPosition": "পজিশন বাড়ান",
   "opReducePosition": "পজিশন কমান",
-  "closeRemovesData":
-      "ক্লোজিং এই স্টক এবং এর ট্রেড এবং ডিভিডেন্ড রেকর্ড মুছে ফেলবে। এটি পূর্বাবস্থায় ফেরানো যাবে না। অন্যান্য পূর্বে সংরক্ষিত বন্ধ অবস্থান প্রভাবিত হয় না.",
   "opClosePosition": "পজিশন বন্ধ করুন",
   "opOpenPosition": "পজিশন খুলুন",
   "opDeleteStock": "শেয়ার মুছুন",
@@ -369,7 +386,6 @@ const Map<String, String> stringsBn = {
   "recordsEditTitle": "{desc} সম্পাদনা করুন",
   "recordsEditPrice": "দাম",
   "recordsEditShares": "শেয়ারের সংখ্যা",
-  "resultCloseSuccess": "অবস্থান বন্ধ",
   "resultOpenSuccess": "পজিশন খোলা হয়েছে",
   "resultAddSuccess": "অবস্থান যোগ করা হয়েছে",
   "resultReduceSuccess": "পজিশন কমেছে",
