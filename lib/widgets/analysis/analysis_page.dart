@@ -67,6 +67,8 @@ class AnalysisPageState extends State<AnalysisPage>
   late final DividendAnnouncementService _service =
       widget.service ?? DividendAnnouncementService();
   final Map<String, DividendAnnouncementResult> _results = {};
+  late final StreamSubscription<(String, DividendAnnouncementResult)> _updates;
+  static final _key = DividendAnnouncementService.securityKey;
   Map<String, DividendEstimateOverride> _overrides = {};
   int _tab = 0, _request = 0;
   bool _loading = false;
@@ -86,6 +88,14 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   void initState() {
     super.initState();
+    _updates = _service.updates.listen((update) {
+      // 股票页可能先拿到仍在本页队列末尾的公告。
+      if (mounted &&
+          (widget.active || _loading) &&
+          widget.stocks.any((s) => _key(s) == update.$1)) {
+        _accept(update.$1, update.$2);
+      }
+    });
     unawaited(_loadOverrides());
     if (widget.active) unawaited(refresh());
   }
@@ -110,43 +120,66 @@ class AnalysisPageState extends State<AnalysisPage>
     }
   }
 
+  void _reportTime(DateTime? time) {
+    if (!mounted ||
+        time == null ||
+        (_lastDataRequest != null && !time.isAfter(_lastDataRequest!))) {
+      return;
+    }
+    _lastDataRequest = time;
+    widget.onDataUpdated?.call(time);
+  }
+
+  void _accept(String key, DividendAnnouncementResult result) {
+    if (identical(_results[key], result)) return;
+    setState(() => _results[key] = result);
+    _reportTime(result.requestedAt);
+  }
+
   Future<void> refresh({bool force = false}) async {
     if (_loading) return;
     final generation = ++_request;
     final stocks = widget.stocks.toList();
     _requestedStocks = _signature;
-    setState(() => _loading = true);
-    try {
-      // 每批最多三个证券请求，避免持仓较多时同时打满公开接口。
-      for (var i = 0; i < stocks.length; i += 3) {
-        final batch = stocks.skip(i).take(3);
-        final values = await Future.wait(
-          batch.map(
-            (s) async => (s.symbol, await _service.fetch(s, force: force)),
-          ),
-        );
-        if (!mounted || generation != _request) return;
-        setState(() {
-          for (final value in values) {
-            _results[value.$1] = value.$2;
-          }
-        });
-        for (final value in values) {
-          final requestedAt = value.$2.requestedAt;
-          if (requestedAt != null &&
-              (_lastDataRequest == null ||
-                  requestedAt.isAfter(_lastDataRequest!))) {
-            _lastDataRequest = requestedAt;
-            widget.onDataUpdated?.call(requestedAt);
-          }
+    final queue = <StockModel>[];
+    DateTime? latest;
+    // 先扫完所有持仓的有效缓存，首帧就能显示，不占用网络请求名额。
+    for (final stock in stocks) {
+      final hit = _service.cached(stock);
+      if (hit != null) {
+        _results[_key(stock)] = hit;
+        final time = hit.requestedAt;
+        if (time != null && (latest == null || time.isAfter(latest))) {
+          latest = time;
         }
       }
+      if (force || hit == null) queue.add(stock);
+    }
+    // initState / didUpdateWidget 期间不能同步更新父级标题。
+    if (latest != null) scheduleMicrotask(() => _reportTime(latest));
+    setState(() => _loading = queue.isNotEmpty);
+    if (queue.isEmpty && !force) return;
+    try {
+      var next = 0;
+      Future<void> worker() async {
+        while (mounted && generation == _request && next < queue.length) {
+          final stock = queue[next++];
+          final result = await _service.fetch(stock, force: force);
+          if (!mounted || generation != _request) return;
+          _accept(_key(stock), result);
+        }
+      }
+
+      // 保持最多三只并行，每只完成就更新，不等待同批的其他股票。
+      await Future.wait(
+        List.generate(math.min(3, queue.length), (_) => worker()),
+      );
       if (force && mounted && generation == _request) {
-        final failed = _results.values.any(
-          (r) =>
-              r.status == DividendSourceStatus.failed ||
-              r.status == DividendSourceStatus.cached,
-        );
+        final failed = stocks.any((stock) {
+          final status = _results[_key(stock)]?.status;
+          return status == DividendSourceStatus.failed ||
+              status == DividendSourceStatus.cached;
+        });
         if (failed) {
           CenterToast.warning(context, L10n.t('analysisUnavailable'));
         } else {
@@ -168,6 +201,7 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   void dispose() {
     ++_request;
+    _updates.cancel();
     if (widget.service == null) _service.dispose();
     super.dispose();
   }
@@ -175,7 +209,7 @@ class AnalysisPageState extends State<AnalysisPage>
   List<(StockModel, DividendAnnouncement)> get _announcements => [
     for (final stock in widget.stocks)
       for (final row
-          in _results[stock.symbol]?.announcements ?? <DividendAnnouncement>[])
+          in _results[_key(stock)]?.announcements ?? <DividendAnnouncement>[])
         (stock, row),
   ];
   List<(StockModel, DividendRecord)> get _records => [
@@ -510,7 +544,7 @@ class AnalysisPageState extends State<AnalysisPage>
         DividendSourceStatus.failed,
         DividendSourceStatus.unsupported,
         DividendSourceStatus.cached,
-      }.contains(_results[s.symbol]?.status),
+      }.contains(_results[_key(s)]?.status),
     );
     return [
       _metrics(
@@ -868,10 +902,10 @@ class AnalysisPageState extends State<AnalysisPage>
               DividendSourceStatus.failed,
               DividendSourceStatus.unsupported,
               DividendSourceStatus.cached,
-            }.contains(_results[stock.symbol]?.status))
+            }.contains(_results[_key(stock)]?.status))
               _line(
                 stock.symbol,
-                L10n.t(switch (_results[stock.symbol]!.status) {
+                L10n.t(switch (_results[_key(stock)]!.status) {
                   DividendSourceStatus.unsupported => 'analysisUnsupported',
                   DividendSourceStatus.cached => 'analysisCached',
                   _ => 'analysisUnavailable',

@@ -126,9 +126,21 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   late final _dividendService =
       widget.dividendService ?? DividendAnnouncementService();
   final _dividendEvents = <String, List<DividendAnnouncement>>{};
+  late final StreamSubscription<(String, DividendAnnouncementResult)>
+  _dividendUpdates;
   bool _loadingDividend = false;
-  String _security(StockModel stock) =>
-      '${stock.marketType}/${stock.symbol}/${stock.secid}';
+  static final _security = DividendAnnouncementService.securityKey;
+
+  void _acceptDividend(String key, DividendAnnouncementResult result) {
+    if (!mounted ||
+        identical(_dividendEvents[key], result.announcements) ||
+        result.status == DividendSourceStatus.failed ||
+        result.status == DividendSourceStatus.unsupported) {
+      return;
+    }
+    setState(() => _dividendEvents[key] = result.announcements);
+  }
+
   void _queryCompanyActions({bool force = false}) {
     unawaited(_loadCorporateActions(force: force));
     unawaited(_loadDividendActions(force: force));
@@ -143,16 +155,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         while (queue.isNotEmpty && mounted) {
           final stock = queue.removeLast();
           final result = await _dividendService.fetch(stock, force: force);
-          if (mounted &&
-              const {
-                DividendSourceStatus.available,
-                DividendSourceStatus.empty,
-                DividendSourceStatus.cached,
-              }.contains(result.status)) {
-            setState(
-              () => _dividendEvents[_security(stock)] = result.announcements,
-            );
-          }
+          _acceptDividend(_security(stock), result);
         }
       }
 
@@ -424,6 +427,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   @override
   void initState() {
     super.initState();
+    _dividendUpdates = _dividendService.updates.listen((update) {
+      if (stocks.any((stock) => _security(stock) == update.$1)) {
+        _acceptDividend(update.$1, update.$2);
+      }
+    });
     if (_demo != null) {
       selectedCurrency = widget.selectedCurrency;
       _reloadAfterRecovery();
@@ -581,6 +589,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     IcloudStorage.dataRevision.removeListener(_reloadAfterRecovery);
     WidgetsBinding.instance.removeObserver(this);
     _priceRefreshTimer?.cancel();
+    _dividendUpdates.cancel();
     _corporateService.dispose();
     if (widget.dividendService == null) _dividendService.dispose();
     super.dispose();
