@@ -1,10 +1,9 @@
+import '../dividend/dividend_announcement_sheet.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart';
-import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/dividend_announcement.dart';
 import '../../models/stock_model.dart';
@@ -20,15 +19,12 @@ import '../dividend/global_dividend_page.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
-import '../common/app_number_field.dart';
 import '../common/app_ui.dart';
 import '../common/currency_selector.dart';
 import '../common/empty_state_widget.dart';
 import '../common/floating_bottom_bar.dart';
-import '../common/form_sheet.dart';
 import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
-import '../stock/stock_entry_header.dart';
 import '../stock/stock_logo.dart';
 import '../../utils/center_toast.dart';
 
@@ -96,6 +92,7 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   void didUpdateWidget(AnalysisPage oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.active && !oldWidget.active) unawaited(_loadOverrides());
     if (widget.active &&
         (!oldWidget.active || _requestedStocks != _signature) &&
         !_loading) {
@@ -184,7 +181,6 @@ class AnalysisPageState extends State<AnalysisPage>
       : DateFormat.yMd(L10n.intlLocale).format(date);
   String _money(double value, [String? currency]) =>
       CurrencyUtil.formatMoney(value, currency ?? widget.currency);
-  String _number(double value) => CurrencyUtil.formatDecimal(value, digits: 4);
   double? _shares(StockModel stock, DividendAnnouncement row) =>
       dividendReferenceShares(
         stock,
@@ -1229,198 +1225,20 @@ class AnalysisPageState extends State<AnalysisPage>
     ];
   }
 
-  Future<void> _openSource(BuildContext context, String url) async {
-    try {
-      final uri = Uri.tryParse(url);
-      if (uri != null &&
-          uri.scheme == 'https' &&
-          uri.host.isNotEmpty &&
-          await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-        return;
-      }
-      if (context.mounted) CenterToast.error(context, L10n.t('proLinkError'));
-    } catch (error) {
-      if (context.mounted) {
-        CenterToast.failure(context, error, message: L10n.t('proLinkError'));
-      }
-    }
-  }
-
-  Future<void> _showDetail(StockModel stock, DividendAnnouncement row) async {
-    await showAppBottomSheet<void>(
-      context: context,
-      builder: (ctx) {
-        final shares = _shares(stock, row),
-            gross = _gross(stock, row),
-            override = _overrides[row.id];
-        return AppFormSheet(
-          title: L10n.t('analysisDetails'),
-          onClose: () => Navigator.pop(ctx),
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(AppFormSpacing.inset),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  StockEntryHeader(stock: stock, currency: row.currency ?? '—'),
-                  _gap(),
-                  _panel(
-                    Column(
-                      spacing: AppLayout.listItemGap,
-                      children: [
-                        if (!row.announcementConfirmed)
-                          Text(
-                            L10n.t('analysisUnverified'),
-                            style: TextStyles.caption.copyWith(
-                              color: AppColors.warning,
-                            ),
-                          ),
-                        _line(L10n.t('analysisExDate'), _date(row.exDate)),
-                        _line(
-                          L10n.t('analysisPaymentDate'),
-                          _date(row.paymentDate),
-                        ),
-                        _line(
-                          L10n.t('analysisDeclaredDate'),
-                          _date(row.declaredDate),
-                        ),
-                        _line(
-                          L10n.t('dividendAmountLabel'),
-                          row.hasCashAmount
-                              ? '${_number(row.amount!)} ${row.currency}'
-                              : L10n.t('analysisAmountUnknown'),
-                          sensitive: true,
-                        ),
-                        _line(
-                          L10n.t('analysisEstimatedShares'),
-                          shares == null
-                              ? L10n.t('analysisSharesUnknown')
-                              : _number(shares),
-                          sensitive: true,
-                        ),
-                        _line(
-                          L10n.t('dividendTaxRateLabel'),
-                          override == null
-                              ? L10n.t('analysisTaxUnknown')
-                              : '${CurrencyUtil.formatDecimal(override.taxRate * 100)}%',
-                        ),
-                        _line(
-                          L10n.t('analysisBeforeTax'),
-                          gross == null ? '—' : _money(gross, row.currency),
-                          sensitive: true,
-                          color: AppColors.accent,
-                        ),
-                        if (gross != null && override != null)
-                          _line(
-                            L10n.t('analysisAfterTax'),
-                            _money(
-                              gross * (1 - override.taxRate),
-                              row.currency,
-                            ),
-                            sensitive: true,
-                            color: AppColors.accent,
-                          ),
-                      ],
-                    ),
-                    fill: true,
-                  ),
-                  _gap(),
-                  Text(
-                    L10n.t('analysisEstimateHelp'),
-                    style: TextStyles.caption,
-                  ),
-                  _gap(),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton(
-                      onPressed: () async {
-                        Navigator.pop(ctx);
-                        await _adjust(stock, row);
-                      },
-                      child: Text(L10n.t('analysisAdjust')),
-                    ),
-                  ),
-                  _gap(),
-                  InkWell(
-                    borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-                    onTap: () => _openSource(ctx, row.sourceUrl),
-                    child: _panel(
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: AppLayout.listItemGap,
-                        children: [
-                          _line(L10n.t('analysisSource'), row.source),
-                          _line(
-                            L10n.t('analysisRetrieved'),
-                            formatRefreshTime(row.fetchedAt),
-                          ),
-                          if (row.description != null)
-                            Text(row.description!, style: TextStyles.caption),
-                          _panelAction(L10n.t('analysisViewSource')),
-                        ],
-                      ),
-                    ),
-                  ),
-                  _gap(),
-                  FilledButton(
-                    onPressed: _recorded(row)
-                        ? null
-                        : () {
-                            Navigator.pop(ctx);
-                            widget.onRegister(
-                              stock,
-                              DividendRecord(
-                                date: row.paymentDate ?? DateTime.now(),
-                                amount: row.amount ?? 0,
-                                shares: shares ?? stock.shares,
-                                taxRate: override?.taxRate ?? 0,
-                                currency: row.currency ?? stock.currency,
-                                announcementId: row.id,
-                              ),
-                            );
-                          },
-                    child: Text(
-                      L10n.t(
-                        _recorded(row)
-                            ? 'analysisRecorded'
-                            : 'analysisRegister',
-                      ),
-                    ),
-                  ),
-                  _gap(),
-                  Text(
-                    L10n.t('analysisConfirmReceipt'),
-                    style: TextStyles.caption,
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Future<void> _adjust(StockModel stock, DividendAnnouncement row) async {
-    final current = _overrides[row.id];
-    await showAppBottomSheet<void>(
-      context: context,
-      builder: (ctx) => _EstimateSheet(
-        initial: current,
-        onSave: (value) async {
-          await SettingsService.setDividendEstimate(row.id, value);
+  Future<void> _showDetail(StockModel stock, DividendAnnouncement row) =>
+      showDividendAnnouncementDetails(
+        context,
+        stock: stock,
+        row: row,
+        records: widget.operations[stock.symbol] ?? [],
+        dividends: widget.dividends[stock.symbol] ?? [],
+        currency: widget.currency,
+        initialEstimate: _overrides[row.id],
+        onRegister: widget.onRegister,
+        onEstimateChanged: (value) {
           if (mounted) setState(() => _overrides[row.id] = value);
-          if (ctx.mounted) {
-            CenterToast.saved(ctx);
-            Navigator.pop(ctx);
-          }
         },
-      ),
-    );
-    if (mounted) await _showDetail(stock, row);
-  }
+      );
 
   void showAddDividendPicker() {
     showAppBottomSheet<void>(
@@ -1446,86 +1264,6 @@ class AnalysisPageState extends State<AnalysisPage>
           ],
         ),
       ),
-    );
-  }
-}
-
-class _EstimateSheet extends StatefulWidget {
-  final DividendEstimateOverride? initial;
-  final Future<void> Function(DividendEstimateOverride) onSave;
-  const _EstimateSheet({required this.initial, required this.onSave});
-  @override
-  State<_EstimateSheet> createState() => _EstimateSheetState();
-}
-
-class _EstimateSheetState extends State<_EstimateSheet> {
-  String? _saveError;
-  late final shares = TextEditingController(
-    text: widget.initial == null
-        ? ''
-        : CurrencyUtil.formatInput(widget.initial!.shares),
-  );
-  late final tax = TextEditingController(
-    text: widget.initial == null
-        ? ''
-        : CurrencyUtil.formatInput(widget.initial!.taxRate * 100),
-  );
-  @override
-  void initState() {
-    super.initState();
-    shares.addListener(_changed);
-    tax.addListener(_changed);
-  }
-
-  void _changed() => setState(() {});
-  @override
-  void dispose() {
-    shares.dispose();
-    tax.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final q = CurrencyUtil.parseInput(shares.text),
-        t = CurrencyUtil.parseInput(tax.text);
-    final valid =
-        q != null &&
-        q >= 0 &&
-        t != null &&
-        t >= 0 &&
-        t <= 100 &&
-        (q != widget.initial?.shares || t / 100 != widget.initial?.taxRate);
-    return AppSheetForm(
-      title: L10n.t('analysisAdjust'),
-      confirmText: AppConfig.btnSave,
-      confirmEnabled: valid,
-      errorText: _saveError,
-      fields: [
-        AppNumberField(
-          controller: shares,
-          hintText: L10n.t('analysisEstimatedShares'),
-          label: L10n.t('analysisEstimatedShares'),
-        ),
-        const SizedBox(height: AppFormSpacing.field),
-        AppNumberField(
-          controller: tax,
-          hintText: '0–100',
-          label: '${L10n.t('dividendTaxRateLabel')} (%)',
-        ),
-        const SizedBox(height: 8),
-        Text(L10n.t('analysisEstimateHelp'), style: TextStyles.caption),
-      ],
-      onConfirm: () async {
-        try {
-          await widget.onSave(
-            DividendEstimateOverride(shares: q!, taxRate: t! / 100),
-          );
-        } catch (error) {
-          if (context.mounted) CenterToast.failure(context, error);
-          if (mounted) setState(() => _saveError = L10n.t('assetSaveFailed'));
-        }
-      },
     );
   }
 }

@@ -161,6 +161,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   final GlobalKey<CryptoPageState> _cryptoKey = GlobalKey();
   final GlobalKey<AnalysisPageState> _analysisKey = GlobalKey();
   final CryptoStore _crypto = CryptoStore.instance;
+  late final _dividendService =
+      widget.dividendService ?? DividendAnnouncementService();
   Timer? _cryptoTimer;
   Timer? _widgetSnapshotTimer;
   int _widgetSnapshotGeneration = 0;
@@ -381,6 +383,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    if (widget.dividendService == null) _dividendService.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _cryptoTimer?.cancel();
     _widgetSnapshotTimer?.cancel();
@@ -467,7 +470,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           children: [
                             AnalysisPage(
                               key: _analysisKey,
-                              service: widget.dividendService,
+                              service: _dividendService,
                               onRefreshRecords: () =>
                                   _stockKey.currentState?.refreshData() ??
                                   Future<void>.value(),
@@ -491,6 +494,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             ),
                             StockPortfolioPage(
                               key: _stockKey,
+                              dividendService: _dividendService,
                               selectedCurrency: _selectedCurrency,
                               onHeaderChanged: _refreshHeader,
                               onCurrencyChanged: (currency) =>

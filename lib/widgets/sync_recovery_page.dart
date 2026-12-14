@@ -1,3 +1,5 @@
+import '../models/corporate_action.dart';
+import 'stock/corporate_action_sheet.dart';
 import 'stock/stock_logo.dart';
 import '../config/app_config.dart';
 import '../models/asset_category.dart';
@@ -399,7 +401,9 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
           'current',
           'providentFund',
         };
-        display = types.contains('$item')
+        display = item == 'corporateAction'
+            ? L10n.t('corporateActions')
+            : types.contains('$item')
             ? L10n.t('$item')
             : item == '买入'
             ? L10n.t('opBuy')
@@ -474,6 +478,23 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
           }, kind: kind),
         );
       }
+    }
+    if (value['corporateAction'] is Map) {
+      final resolution = CorporateActionResolution.fromJson(
+        (value['corporateAction'] as Map).cast<String, dynamic>(),
+      );
+      rows.add(
+        Text(
+          '${corporateActionLabel(resolution.event)} · ${corporateActionRatio(resolution.event)}',
+          style: TextStyles.subtitle,
+        ),
+      );
+      rows.add(
+        Text(
+          '${AppDateTime.date(resolution.event.date)} · ${L10n.t(resolution.applied ? 'corporateApply' : 'corporateHandled')}',
+          style: TextStyles.bodyRegular,
+        ),
+      );
     }
     // 设置冲突显示保留值，不展示路径、设备标识或版本向量。
     if (rows.isEmpty) {

@@ -1,3 +1,5 @@
+import 'company_action_carousel.dart';
+import '../../models/corporate_action.dart';
 import '../../l10n/l10n.dart';
 import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +25,9 @@ class StockCard extends StatelessWidget {
   final VoidCallback onRecordTap;
   final VoidCallback onMoreTap;
   final List<OperationRecord> operationRecords;
+  final List<CompanyActionItem> companyActions;
+  final CorporateAction? corporateAction;
+  final VoidCallback? onCorporateActionTap;
 
   const StockCard({
     super.key,
@@ -32,6 +37,9 @@ class StockCard extends StatelessWidget {
     required this.onRecordTap,
     required this.onMoreTap,
     this.operationRecords = const [],
+    this.companyActions = const [],
+    this.corporateAction,
+    this.onCorporateActionTap,
   });
 
   @override
@@ -141,6 +149,20 @@ class StockCard extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+          CompanyActionCarousel(
+            key: ValueKey(
+              'company-actions/${stock.marketType}/${stock.symbol}/${stock.secid}',
+            ),
+            items: companyActions.isNotEmpty
+                ? companyActions
+                : [
+                    if (corporateAction != null && onCorporateActionTap != null)
+                      CompanyActionItem.forSplit(
+                        corporateAction!,
+                        onCorporateActionTap!,
+                      ),
+                  ],
           ),
           if (isExpanded) ...[
             const SizedBox(height: AppLayout.listItemGap),

@@ -319,6 +319,9 @@ class StockConfig {
     TradeAction? action,
     String? type,
   }) {
+    if (type == 'corporateAction') {
+      return '${L10n.t('corporateActions')} $symbol';
+    }
     final effective = action ?? _matchLegacyAction(description)?.action;
     final label = effective != null
         ? L10n.t(actionKey(effective))

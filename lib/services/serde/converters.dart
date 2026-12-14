@@ -1,3 +1,4 @@
+import '../../models/corporate_action.dart';
 import '../../utils/custom_stock_image.dart';
 import 'replicated_document.dart' show storageFingerprint;
 import 'package:assets/config/app_config.dart';
@@ -91,6 +92,8 @@ List<Map<String, dynamic>> recordsToJson(
                   'fee': r.fee,
                   if (r.adjustment != null)
                     'adjustment': r.adjustment!.toJson(),
+                  if (r.corporateAction != null)
+                    'corporateAction': r.corporateAction!.toJson(),
                 },
               )
               .toList(),
@@ -109,6 +112,27 @@ Map<String, List<OperationRecord>> recordsFromJson(
     }
     final occurrences = <String, int>{};
     for (final record in entry['records'] as List) {
+      if (record['corporateAction'] != null) {
+        final action = CorporateActionResolution.fromJson(
+          (record['corporateAction'] as Map).cast<String, dynamic>(),
+        );
+        if (record['type'] != 'corporateAction' ||
+            record['id'] != action.event.id ||
+            action.event.security.split('/')[1] != entry['symbol'] ||
+            DateTime.parse(record['date'] as String).toUtc() !=
+                action.event.effectiveAt ||
+            record['adjustment'] != null ||
+            record['action'] != null ||
+            record['amount'] != 0 ||
+            record['shares'] != 0 ||
+            (record['fee'] ?? 0) != 0) {
+          throw const FormatException('Corporate action identity mismatch');
+        }
+      }
+      if (record['type'] == 'corporateAction' &&
+          record['corporateAction'] == null) {
+        throw const FormatException('Missing corporate action');
+      }
       if ((record['action'] == 'adjust' ||
               record['type'] == 'positionAdjustment') &&
           record['adjustment'] == null) {
@@ -136,6 +160,11 @@ Map<String, List<OperationRecord>> recordsFromJson(
             amount: (r['amount'] as num).toDouble(),
             shares: (r['shares'] as num).toDouble(),
             fee: (r['fee'] as num?)?.toDouble() ?? 0.0,
+            corporateAction: r['corporateAction'] == null
+                ? null
+                : CorporateActionResolution.fromJson(
+                    (r['corporateAction'] as Map).cast<String, dynamic>(),
+                  ),
             adjustment: r['adjustment'] == null
                 ? null
                 : PositionAdjustment.fromJson(

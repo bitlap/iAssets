@@ -1,5 +1,19 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "corporateSourceConflict": "公司行动资料不一致，请核对来源；暂不能按此比例调整。",
+  "corporateLater": "稍后处理",
+  "corporateActions": "公司行动",
+  "corporateSplit": "拆股",
+  "corporateReverseSplit": "合股",
+  "corporateUpcoming": "待生效",
+  "corporateDue": "已生效 · 待核对",
+  "corporateApply": "确认调整",
+  "corporateHandled": "已自行处理",
+  "corporateHint": "仅换算股数，总成本不变。请核对比例、生效日期及券商零碎股处理；公开数据可能延迟或缺失。",
+  "corporateReview": "持仓已校正或历史不完整，请先核对，避免重复调整。",
+  "corporateHandledHint": "仅标记已处理，不修改股数或成本。请确认 App 中持仓已正确，无需再次换算。",
+  "corporateEffectiveDate": "生效日期",
+
   "imageTooLarge": "图片不能超过 20 MB",
   "imageInvalid": "无法读取此图片，请选择有效的图片文件",
   "syncAccountChanged": "iCloud 账号已变更，同步已暂停",

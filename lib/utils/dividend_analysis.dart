@@ -22,15 +22,18 @@ double? dividendReferenceShares(
 ) {
   if (override != null && override.isValid) return override.shares;
   if (announcement.exDate == null || records.isEmpty) return null;
+  if (records.any((r) => r.corporateAction?.applied == false)) return null;
   final all = StockCalculator.calculateRecordStats(records);
   if ((all.currentShares - stock.shares).abs() > 1e-6) return null;
   final before = records
       .where(
-        (r) => DateTime(
-          r.date.year,
-          r.date.month,
-          r.date.day,
-        ).isBefore(announcement.exDate!),
+        (r) => r.corporateAction != null
+            ? !r.corporateAction!.event.date.isAfter(announcement.exDate!)
+            : DateTime(
+                r.date.year,
+                r.date.month,
+                r.date.day,
+              ).isBefore(announcement.exDate!),
       )
       .toList();
   // 绝对校正覆盖了缺失的交易或拆股时，无法证明除息日前股数完整。
@@ -52,3 +55,31 @@ bool dividendAlreadyRecorded(
           announcement.amount != null &&
           (r.amount - announcement.amount!).abs() < 1e-8),
 );
+
+/// The stock card surfaces actionable upcoming schedules, not historic receipts.
+/// Missing share history remains visible for review; confirmed zero entitlement does not.
+List<DividendAnnouncement> upcomingDividendActions(
+  StockModel stock,
+  List<OperationRecord> records,
+  List<DividendRecord> dividends,
+  List<DividendAnnouncement> events, {
+  DateTime? now,
+}) {
+  if (stock.shares <= 0) return [];
+  final clock = now ?? DateTime.now();
+  final today = DateTime(clock.year, clock.month, clock.day);
+  final unique = <String, DividendAnnouncement>{};
+  for (final event in events) {
+    final date = event.calendarDate;
+    if (event.symbol != stock.symbol ||
+        date == null ||
+        DateTime(date.year, date.month, date.day).isBefore(today) ||
+        dividendAlreadyRecorded(event, dividends)) {
+      continue;
+    }
+    if (dividendReferenceShares(stock, records, event, null) == 0) continue;
+    unique[event.id] = event;
+  }
+  return unique.values.toList()
+    ..sort((a, b) => a.calendarDate!.compareTo(b.calendarDate!));
+}

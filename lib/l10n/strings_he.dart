@@ -1,6 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "corporateSourceConflict":
+      "מקורות אירוע החברה אינם תואמים. יש לבדוק אותם לפני החלת יחס.",
+  "corporateLater": "מאוחר יותר",
+  "corporateActions": "אירועי חברה",
+  "corporateSplit": "פיצול מניות",
+  "corporateReverseSplit": "איחוד מניות",
+  "corporateUpcoming": "בקרוב",
+  "corporateDue": "בתוקף · נדרשת בדיקה",
+  "corporateApply": "אישור התאמה",
+  "corporateHandled": "כבר טופל",
+  "corporateHint":
+      "רק מספר המניות משתנה; העלות הכוללת נשארת זהה. יש לבדוק יחס, תאריך תחילה וטיפול הברוקר בשברי מניות. מידע ציבורי עלול להתעכב או להיות חסר.",
+  "corporateReview":
+      "הפוזיציה תוקנה או שההיסטוריה חסרה. יש לבדוק תחילה כדי למנוע התאמה כפולה.",
+  "corporateHandledHint":
+      "סימון כטופל ללא שינוי במניות או בעלות. יש לאשר שהפוזיציה באפליקציה נכונה ואינה דורשת המרה נוספת.",
+  "corporateEffectiveDate": "תאריך תחילה",
+
   "imageTooLarge": "גודל התמונות חייב להיות עד 20 MB",
   "imageInvalid": "לא ניתן לקרוא תמונה זו. יש לבחור קובץ תמונה תקין.",
   "syncAccountChanged": "חשבון iCloud השתנה. הסנכרון מושהה.",

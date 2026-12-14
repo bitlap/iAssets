@@ -3,7 +3,7 @@ iAssets: Portfolio Tracker
 Track stocks, crypto, cash and deposits in iAssets. Record trades and dividends, check dividend schedules, and see your asset totals, holdings allocation and returns.
 
 Key Features
-• Track stocks across markets, record trades and dividends, and adjust holdings. Holdings P&L covers stocks still held, including their partial sales, and excludes dividends; record sale proceeds separately as cash.
+• Track stocks across markets, record trades and dividends, and adjust holdings. Holdings P&L covers stocks still held, including their partial sales, and excludes dividends; record sale proceeds separately as cash. Review available stock split and reverse split reminders. Confirm share adjustments while keeping total cost unchanged.
 • Analysis offers holdings allocation, annual after-tax dividend statistics, a dividend calendar and history, with date filters for dividend schedules. Public data may be delayed or missing; record actual receipts manually.
 • View Binance spot, futures and lead trader assets through read-only API access
 • Manage cash, deposits, investment products and custom categories, with multi-currency totals, activity history, change comparisons and notes.

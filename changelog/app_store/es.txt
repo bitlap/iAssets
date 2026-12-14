@@ -3,7 +3,7 @@ iAssets: Tu cartera
 Sigue acciones, cripto, efectivo y depósitos en iAssets. Registra operaciones y dividendos, consulta sus fechas y revisa el total, la distribución y los resultados de tus activos.
 
 Funciones principales
-• Sigue acciones de varios mercados, registra operaciones y dividendos y ajusta posiciones. El resultado de posiciones incluye acciones aún mantenidas y sus ventas parciales, sin dividendos; registra el efectivo de las ventas por separado.
+• Sigue acciones de varios mercados, registra operaciones y dividendos y ajusta posiciones. El resultado de posiciones incluye acciones aún mantenidas y sus ventas parciales, sin dividendos; registra el efectivo de las ventas por separado. Consulta los avisos disponibles de desdoblamiento o agrupación de acciones. Confirma el ajuste del número de acciones sin cambiar el coste total.
 • Análisis ofrece distribución de posiciones, dividendos anuales netos, calendario e historial de dividendos, con filtros de fechas. Los datos públicos pueden retrasarse o faltar; registra los cobros reales manualmente.
 • Consulta activos de Binance al contado, de futuros y de trader principal mediante acceso API de solo lectura
 • Gestiona efectivo, depósitos, inversiones y categorías propias con totales multidivisa, historial, comparación de cambios y notas.

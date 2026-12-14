@@ -18,17 +18,31 @@ class StockCalculator {
     int sellCount = 0;
 
     double netCost = 0, profitAdjustment = 0;
-    // 新记录通常倒序保存；有绝对校正时按创建时间回放，编辑时间不改变顺序。
+    // 新记录通常倒序保存；校正按创建时刻、公司行动按市场生效日回放，编辑时间不改变顺序。
     var ordered = records;
-    if (records.any((r) => r.isAdjustment)) {
+    if (records.any((r) => r.isAdjustment || r.corporateAction != null)) {
       final indexed = records.indexed.toList()
         ..sort((a, b) {
           final date = a.$2.date.compareTo(b.$2.date);
-          return date == 0 ? b.$1.compareTo(a.$1) : date;
+          if (date != 0) return date;
+          if ((a.$2.corporateAction != null) !=
+              (b.$2.corporateAction != null)) {
+            return a.$2.corporateAction != null ? -1 : 1;
+          }
+          return b.$1.compareTo(a.$1);
         });
       ordered = indexed.map((e) => e.$2).toList();
     }
+    final appliedEvents = <String>{};
     for (final record in ordered) {
+      if (record.corporateAction case final resolution?) {
+        if (!appliedEvents.add(resolution.event.id)) continue;
+        if (resolution.applied) currentShares *= resolution.event.factor;
+        if (!currentShares.isFinite) {
+          throw const FormatException('Invalid split shares');
+        }
+        continue;
+      }
       if (record.adjustment case final correction?) {
         if (!correction.isValid) {
           throw const FormatException('Invalid position adjustment');

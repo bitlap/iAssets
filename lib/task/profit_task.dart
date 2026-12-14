@@ -1,3 +1,4 @@
+import '../services/corporate_action_service.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -25,11 +26,23 @@ void callbackDispatcher() {
 }
 
 /// 前后台共用行情币种换算和持仓校正口径；校正差额不得成为后台收益。
-Future<void> updateBackgroundProfit({StockQuoteService? quoteService}) async {
+Future<void> updateBackgroundProfit({
+  StockQuoteService? quoteService,
+  CorporateActionService? corporateActionService,
+}) async {
   final data = await StockDataManager.loadStocks();
   var stocks = data.$1;
   final records = data.$2;
   final dividendRecords = data.$3;
+  final actions = corporateActionService ?? CorporateActionService();
+  try {
+    if (!await actions.canRecordPerformance(stocks, records)) {
+      debugPrint('[WorkManager] 公司行动待核对或资料不可验证，保留已有收益记录');
+      return;
+    }
+  } finally {
+    if (corporateActionService == null) actions.dispose();
+  }
   await ExchangeRateService().fetchRates();
   if (stocks.isNotEmpty) {
     final quotes = await StockDataManager.fetchQuotes(

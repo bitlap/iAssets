@@ -1,3 +1,4 @@
+import '../stock/corporate_action_sheet.dart';
 import '../../utils/date_time_util.dart';
 import '../common/app_borders.dart';
 import '../stock/position_adjustment_sheet.dart';
@@ -104,7 +105,10 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      _icon(isBuy, record.isAdjustment),
+                      _icon(
+                        isBuy,
+                        record.isAdjustment || record.corporateAction != null,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -155,6 +159,28 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
   }
 
   Widget _headerRow(OperationRecord record, bool isBuy) {
+    if (record.corporateAction case final resolution?) {
+      return Row(
+        children: [
+          Expanded(
+            child: Text(
+              '${corporateActionLabel(resolution.event)} ${widget.stock.symbol}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyles.body13.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              corporateActionRatio(resolution.event),
+              textAlign: TextAlign.end,
+              style: TextStyles.body13.copyWith(color: AppColors.accent),
+            ),
+          ),
+        ],
+      );
+    }
     return Row(
       children: [
         Expanded(
@@ -198,7 +224,9 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Expanded(
-        child: record.isAdjustment
+        child: record.corporateAction != null
+            ? Text(L10n.t('corporateEffectiveDate'), style: TextStyles.caption)
+            : record.isAdjustment
             ? Text(L10n.t('positionTotalCost'), style: TextStyles.caption)
             : record.amount > 0
             ? SensitiveText(
@@ -209,26 +237,47 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
       ),
       const SizedBox(width: 12),
       Expanded(
-        child: SensitiveText(
-          CurrencyUtil.formatMoney(
-            record.adjustment?.cost ?? record.amount * record.shares,
-            widget.stock.currency,
-            digits: 4,
-          ),
-          textAlign: TextAlign.end,
-          style: TextStyles.smallBold.copyWith(
-            color: record.isAdjustment
-                ? AppColors.accent
-                : isBuy
-                ? AppColors.rise
-                : AppColors.fall,
-          ),
-        ),
+        child: record.corporateAction != null
+            ? Text(
+                AppDateTime.date(record.corporateAction!.event.date),
+                textAlign: TextAlign.end,
+                style: TextStyles.caption,
+              )
+            : SensitiveText(
+                CurrencyUtil.formatMoney(
+                  record.adjustment?.cost ?? record.amount * record.shares,
+                  widget.stock.currency,
+                  digits: 4,
+                ),
+                textAlign: TextAlign.end,
+                style: TextStyles.smallBold.copyWith(
+                  color: record.isAdjustment
+                      ? AppColors.accent
+                      : isBuy
+                      ? AppColors.rise
+                      : AppColors.fall,
+                ),
+              ),
       ),
     ],
   );
 
   void _showRecordDetails(BuildContext context, OperationRecord record) {
+    if (record.corporateAction case final resolution?) {
+      showAppBottomSheet<void>(
+        context: context,
+        builder: (_) => CorporateActionSheet(
+          stock: widget.stock,
+          records: widget.operationRecords,
+          event: resolution.event,
+          readOnly: true,
+          handled: !resolution.applied,
+          recordedAt: record.operationTime,
+          onResolve: (_) async {},
+        ),
+      );
+      return;
+    }
     if (record.adjustment case final adjustment?) {
       showAppBottomSheet<void>(
         context: context,

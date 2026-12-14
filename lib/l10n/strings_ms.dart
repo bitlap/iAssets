@@ -1,6 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "corporateSourceConflict":
+      "Sumber tindakan korporat tidak sepadan. Semak sumber sebelum menggunakan nisbah.",
+  "corporateLater": "Kemudian",
+  "corporateActions": "Tindakan korporat",
+  "corporateSplit": "Pecahan saham",
+  "corporateReverseSplit": "Penggabungan saham",
+  "corporateUpcoming": "Akan datang",
+  "corporateDue": "Berkuat kuasa · Semak",
+  "corporateApply": "Sahkan pelarasan",
+  "corporateHandled": "Sudah dikendalikan",
+  "corporateHint":
+      "Hanya bilangan saham berubah; jumlah kos kekal. Semak nisbah, tarikh kuat kuasa dan cara broker mengurus saham pecahan. Data awam mungkin lewat atau tidak lengkap.",
+  "corporateReview":
+      "Pegangan telah dibetulkan atau sejarah tidak lengkap. Semak dahulu untuk mengelakkan pelarasan berganda.",
+  "corporateHandledHint":
+      "Tandakan sudah dikendalikan tanpa mengubah saham atau kos. Sahkan pegangan dalam aplikasi betul dan tidak perlu ditukar lagi.",
+  "corporateEffectiveDate": "Tarikh kuat kuasa",
+
   "imageTooLarge": "Saiz imej mestilah 20 MB atau kurang",
   "imageInvalid": "Imej ini tidak dapat dibaca. Pilih fail imej yang sah.",
   "syncAccountChanged": "Akaun iCloud anda telah berubah. Penyegerakan dijeda.",

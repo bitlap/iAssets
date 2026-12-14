@@ -3,7 +3,7 @@ iAssets: Majetek a dividendy
 Sledujte akcie, krypto, hotovost a vklady v iAssets. Zaznamenávejte obchody a dividendy, kontrolujte termíny výplat a celkovou hodnotu, rozložení i výsledky svých aktiv.
 
 Hlavní funkce
-• Sledujte akcie více trhů, zapisujte obchody a dividendy a upravujte pozice. Výsledek pozic zahrnuje stále držené akcie a jejich částečné prodeje, bez dividend; hotovost z prodejů zapisujte zvlášť.
+• Sledujte akcie více trhů, zapisujte obchody a dividendy a upravujte pozice. Výsledek pozic zahrnuje stále držené akcie a jejich částečné prodeje, bez dividend; hotovost z prodejů zapisujte zvlášť. Zobrazte dostupná upozornění na štěpení a sloučení akcií. Potvrďte úpravu počtu akcií beze změny celkových nákladů.
 • Analýza nabízí rozložení pozic, roční čisté dividendy, dividendový kalendář a historii s filtry dat. Veřejná data mohou být opožděná nebo chybět; skutečné příjmy zapisujte ručně.
 • Prohlížejte spotová, futures a lead trader aktiva Binance přes API pouze pro čtení
 • Spravujte hotovost, vklady, investiční produkty a vlastní kategorie se součty více měn, historií aktivit, porovnáním změn a poznámkami.

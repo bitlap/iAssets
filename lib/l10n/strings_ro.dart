@@ -1,6 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "corporateSourceConflict":
+      "Sursele acțiunii corporative nu coincid. Verifică-le înainte de aplicarea raportului.",
+  "corporateLater": "Mai târziu",
+  "corporateActions": "Acțiuni corporative",
+  "corporateSplit": "Divizare de acțiuni",
+  "corporateReverseSplit": "Consolidare de acțiuni",
+  "corporateUpcoming": "Urmează",
+  "corporateDue": "În vigoare · Verifică",
+  "corporateApply": "Confirmă ajustarea",
+  "corporateHandled": "Deja gestionat",
+  "corporateHint":
+      "Se schimbă doar numărul de acțiuni; costul total rămâne același. Verifică raportul, data și tratarea fracțiunilor de către broker. Datele publice pot întârzia sau pot fi incomplete.",
+  "corporateReview":
+      "Poziția a fost corectată sau istoricul este incomplet. Verifică întâi pentru a evita ajustarea dublă.",
+  "corporateHandledHint":
+      "Marchează gestionat fără a schimba acțiunile sau costul. Confirmă că poziția din aplicație este corectă și nu mai necesită conversie.",
+  "corporateEffectiveDate": "Data intrării în vigoare",
+
   "imageTooLarge": "Imaginile trebuie să aibă cel mult 20 MB",
   "imageInvalid": "Imaginea nu poate fi citită. Alege un fișier imagine valid.",
   "syncAccountChanged":

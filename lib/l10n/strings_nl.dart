@@ -1,6 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "corporateSourceConflict":
+      "De bronnen van de bedrijfsactie verschillen. Controleer ze voordat u een verhouding toepast.",
+  "corporateLater": "Later",
+  "corporateActions": "Bedrijfsacties",
+  "corporateSplit": "Aandelensplitsing",
+  "corporateReverseSplit": "Omgekeerde aandelensplitsing",
+  "corporateUpcoming": "Binnenkort",
+  "corporateDue": "Van kracht · Controleren",
+  "corporateApply": "Aanpassing bevestigen",
+  "corporateHandled": "Al verwerkt",
+  "corporateHint":
+      "Alleen het aantal aandelen verandert; de totale kosten blijven gelijk. Controleer de verhouding, ingangsdatum en verwerking van fracties door de broker. Openbare gegevens kunnen vertraagd of onvolledig zijn.",
+  "corporateReview":
+      "De positie is gecorrigeerd of de historie is onvolledig. Controleer eerst om dubbele aanpassing te voorkomen.",
+  "corporateHandledHint":
+      "Markeer als verwerkt zonder aandelen of kosten te wijzigen. Bevestig dat de positie in de app klopt en geen nieuwe omrekening nodig heeft.",
+  "corporateEffectiveDate": "Ingangsdatum",
+
   "imageTooLarge": "Afbeeldingen mogen maximaal 20 MB zijn",
   "imageInvalid":
       "Deze afbeelding kan niet worden gelezen. Kies een geldig afbeeldingsbestand.",

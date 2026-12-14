@@ -17,6 +17,7 @@
 | [同步、保存与恢复](sync-storage.md) | 原子保存、盈亏与自定义图片、同步时间、冲突处理、备份兼容与真机验证边界。 |
 | [统一操作结果提示](implementation-checks/2026-12-13-operation-feedback.md) | 底部 2 秒提示、主题与失败原因、入口覆盖及同步边界。 |
 | [表单保存与记录权限](form-save-and-record-permissions.md) | 未修改时禁用保存、校正与交易记录只读、派息可编辑删除。 |
+| [公司行动：拆股、合股与派息](corporate-actions.md) | 横滑提醒、共用详情、确认换算、来源合并与回退、缓存及收益快照保护。 |
 | [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围。 |
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
 | [股息日历与分析](dividend-analysis.md) | 免登录数据来源、已到账与来源日程、估算校正及统计口径。 |

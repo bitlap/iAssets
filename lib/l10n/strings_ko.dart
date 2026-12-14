@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "corporateSourceConflict": "기업행사 출처의 정보가 일치하지 않습니다. 비율을 적용하기 전에 출처를 확인하세요.",
+  "corporateLater": "나중에",
+  "corporateActions": "기업행사",
+  "corporateSplit": "주식분할",
+  "corporateReverseSplit": "주식병합",
+  "corporateUpcoming": "예정",
+  "corporateDue": "발효 · 확인 필요",
+  "corporateApply": "조정 확인",
+  "corporateHandled": "처리 완료",
+  "corporateHint":
+      "주식 수만 환산하며 총원가는 유지됩니다. 비율, 효력일 및 증권사의 단주 처리를 확인하세요. 공개 데이터는 지연되거나 누락될 수 있습니다.",
+  "corporateReview": "보유 내역이 보정되었거나 이력이 불완전합니다. 중복 조정을 피하려면 먼저 확인하세요.",
+  "corporateHandledHint":
+      "주식 수나 원가를 변경하지 않고 처리 완료로 표시합니다. 앱의 보유 내역이 정확하고 추가 환산이 필요 없는지 확인하세요.",
+  "corporateEffectiveDate": "효력일",
+
   "imageTooLarge": "이미지는 20 MB 이하여야 합니다",
   "imageInvalid": "이미지를 읽을 수 없습니다. 유효한 이미지 파일을 선택하세요.",
   "syncAccountChanged": "iCloud 계정이 변경되어 동기화가 일시 중지되었습니다.",

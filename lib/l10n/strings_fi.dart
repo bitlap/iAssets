@@ -1,6 +1,24 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "corporateSourceConflict":
+      "Yhtiötapahtuman lähteet ovat ristiriidassa. Tarkista ne ennen suhteen soveltamista.",
+  "corporateLater": "Myöhemmin",
+  "corporateActions": "Yhtiötapahtumat",
+  "corporateSplit": "Osakkeen jakaminen",
+  "corporateReverseSplit": "Osakkeiden yhdistäminen",
+  "corporateUpcoming": "Tulossa",
+  "corporateDue": "Voimassa · Tarkista",
+  "corporateApply": "Vahvista oikaisu",
+  "corporateHandled": "Jo käsitelty",
+  "corporateHint":
+      "Vain osakemäärä muuttuu; kokonaiskustannus säilyy. Tarkista suhde, voimaantulopäivä ja välittäjän murto-osien käsittely. Julkiset tiedot voivat viivästyä tai olla puutteellisia.",
+  "corporateReview":
+      "Positio on korjattu tai historia on puutteellinen. Tarkista ensin, jotta oikaisua ei tehdä kahdesti.",
+  "corporateHandledHint":
+      "Merkitse käsitellyksi muuttamatta osakkeita tai kustannusta. Vahvista, että sovelluksen positio on oikein eikä tarvitse uutta muunnosta.",
+  "corporateEffectiveDate": "Voimaantulopäivä",
+
   "imageTooLarge": "Kuvien koko saa olla enintään 20 Mt",
   "imageInvalid": "Kuvaa ei voi lukea. Valitse kelvollinen kuvatiedosto.",
   "syncAccountChanged":

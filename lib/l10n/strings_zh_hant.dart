@@ -1,5 +1,19 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "corporateSourceConflict": "公司行動資料不一致，請核對來源；暫不能按此比例調整。",
+  "corporateLater": "稍後處理",
+  "corporateActions": "公司行動",
+  "corporateSplit": "拆股",
+  "corporateReverseSplit": "合股",
+  "corporateUpcoming": "待生效",
+  "corporateDue": "已生效 · 待核對",
+  "corporateApply": "確認調整",
+  "corporateHandled": "已自行處理",
+  "corporateHint": "僅換算股數，總成本不變。請核對比例、生效日期及券商零碎股處理；公開資料可能延遲或缺漏。",
+  "corporateReview": "持倉已校正或歷史不完整，請先核對，避免重複調整。",
+  "corporateHandledHint": "僅標記已處理，不修改股數或成本。請確認 App 中持倉已正確，無需再次換算。",
+  "corporateEffectiveDate": "生效日期",
+
   "imageTooLarge": "圖片不能超過 20 MB",
   "imageInvalid": "無法讀取此圖片，請選擇有效的圖片檔案",
   "syncAccountChanged": "iCloud 帳號已變更，同步已暫停",
