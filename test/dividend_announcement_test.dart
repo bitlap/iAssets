@@ -317,6 +317,8 @@ void main() {
     final initial = await service.fetch(security);
     expect(initial.status, DividendSourceStatus.available);
     expect(initial.requestedAt, now);
+    expect(service.cached(security), same(initial));
+    expect(service.cached(stock(symbol: 'AAPL')), isNull);
     clock = now.add(const Duration(hours: 1));
     expect((await service.fetch(security)).requestedAt, now);
     expect(requests, 1);
@@ -325,6 +327,8 @@ void main() {
     expect(stale.status, DividendSourceStatus.cached);
     expect(stale.announcements, isNotEmpty);
     expect(stale.requestedAt, now);
+    clock = now.add(const Duration(hours: 6));
+    expect(service.cached(security), isNull);
     fail = false;
     expect((await service.fetch(security, force: true)).requestedAt, clock);
   });

@@ -1,5 +1,7 @@
-import 'package:flutter/services.dart';
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/services.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/dividend_announcement.dart';
 import 'package:assets/models/stock_model.dart';
@@ -44,6 +46,94 @@ void main() {
   });
   tearDownAll(() async {
     await directory.delete(recursive: true);
+  });
+  testWidgets('已有派息首帧展示，未缓存公告逐只补齐，不等慢请求或重复请求', (tester) async {
+    tester.view.physicalSize = const Size(400, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    L10n.applyLanguage('zh');
+    final today = DateTime.now();
+    var clock = today.subtract(const Duration(hours: 1));
+    final originalTime = clock;
+    final slow = Completer<void>();
+    final requests = <String>[];
+    final service = DividendAnnouncementService(
+      clock: () => clock,
+      client: MockClient((request) async {
+        final symbol = request.url.pathSegments[2];
+        requests.add(symbol);
+        if (symbol.startsWith('SLOW')) await slow.future;
+        final date = '${today.month}/${today.day}/${today.year}';
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'dividends': {
+                'rows': [
+                  {
+                    'type': 'Cash',
+                    'amount': r'$0.27',
+                    'exOrEffDate': date,
+                    'paymentDate': date,
+                  },
+                ],
+              },
+            },
+          }),
+          200,
+        );
+      }),
+    );
+    addTearDown(service.dispose);
+    final stocks = [
+      for (final symbol in [
+        'SLOW1',
+        'SLOW2',
+        'FAST',
+        'CACHED',
+        'NEXT',
+        'SLOW3',
+        'SHARED',
+      ])
+        stock(symbol: symbol),
+    ];
+    await service.fetch(stocks[3]);
+    clock = today;
+    final updates = <DateTime>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            stocks: stocks,
+            operations: const {},
+            dividends: const {},
+            currency: 'USD',
+            active: true,
+            service: service,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            onDataUpdated: updates.add,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('CACHED company'), findsOneWidget);
+    expect(updates.first, originalTime);
+    await tester.pumpAndSettle();
+    expect(find.text('FAST company'), findsOneWidget);
+    expect(find.text('NEXT company'), findsOneWidget);
+    expect(find.text('SLOW1 company'), findsNothing);
+    expect(requests.where((s) => s == 'CACHED'), hasLength(1));
+    expect(updates.last, today);
+    // 三个并发名额都还在等待，模拟股票页先拿到排在最后的公告。
+    expect(requests, isNot(contains('SHARED')));
+    await service.fetch(stocks.last);
+    await tester.pumpAndSettle();
+    expect(find.text('SHARED company'), findsOneWidget);
+    slow.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('SLOW1 company'), findsOneWidget);
+    expect(requests.where((s) => s == 'SHARED'), hasLength(1));
+    expect(tester.takeException(), isNull);
   });
   for (final outcome in ['false', 'exception', 'invalid', 'success']) {
     testWidgets('打开公告来源反馈失败且不误报成功：$outcome', (tester) async {

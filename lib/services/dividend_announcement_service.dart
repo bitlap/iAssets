@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/dividend_announcement.dart';
@@ -12,21 +13,39 @@ class DividendAnnouncementService {
   final Map<String, DividendAnnouncementResult> _cache = {};
   final Map<String, DateTime> _cacheTime = {};
   final Map<String, Future<DividendAnnouncementResult>> _pending = {};
+  final _updates =
+      StreamController<(String, DividendAnnouncementResult)>.broadcast();
+  Stream<(String, DividendAnnouncementResult)> get updates => _updates.stream;
   DividendAnnouncementService({http.Client? client, DateTime Function()? clock})
     : _client = client ?? http.Client(),
       _clock = clock ?? DateTime.now;
 
-  void dispose() => _client.close();
+  void dispose() {
+    _updates.close();
+    _client.close();
+  }
+
+  static String securityKey(StockModel stock) =>
+      '${stock.marketType}/${stock.symbol}/${stock.secid}';
+
+  /// 首帧可直接使用有效结果，即使该证券正在后台强制刷新。
+  DividendAnnouncementResult? cached(StockModel stock) {
+    final key = securityKey(stock);
+    final time = _cacheTime[key];
+    if (time == null || _clock().difference(time) >= const Duration(hours: 6)) {
+      return null;
+    }
+    return _cache[key];
+  }
+
   Future<DividendAnnouncementResult> fetch(
     StockModel stock, {
     bool force = false,
   }) async {
-    final key = '${stock.marketType}/${stock.symbol}/${stock.secid}';
+    final key = securityKey(stock);
     if (_pending[key] case final pending?) return pending;
-    if (!force &&
-        _cacheTime[key] != null &&
-        _clock().difference(_cacheTime[key]!) < const Duration(hours: 6)) {
-      return _cache[key]!;
+    if (!force) {
+      if (cached(stock) case final hit?) return hit;
     }
     final requestedAt = _clock();
     final pending = _fetch(stock).then((result) {
@@ -49,6 +68,7 @@ class DividendAnnouncementService {
       if (result.status != DividendSourceStatus.failed) {
         _cache[key] = result;
         _cacheTime[key] = _clock();
+        if (!_updates.isClosed) _updates.add((key, result));
       }
       return result;
     });
