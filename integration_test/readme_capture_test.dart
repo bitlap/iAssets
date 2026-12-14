@@ -10,6 +10,7 @@ import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/serde/closed_position.dart';
 import 'package:assets/services/settings_service.dart';
+import 'package:assets/utils/center_toast.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import 'package:assets/widgets/common/app_ui.dart';
@@ -308,6 +309,11 @@ void main() {
         await stockState.refreshData();
         await tester.pumpAndSettle();
         expect(stockState.lastRefreshedAt, isNotNull);
+        // 刷新提示由计时器关闭，首帧动画结束时它仍会遮住持仓卡片。
+        await Future<void>.delayed(CenterToast.duration);
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('operationCompleted')), findsNothing);
+
         Future<void> capture(String name) async {
           FocusManager.instance.primaryFocus?.unfocus();
           for (final r in tester.allRenderObjects) {
