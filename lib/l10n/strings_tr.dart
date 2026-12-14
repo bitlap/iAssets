@@ -831,7 +831,7 @@ const Map<String, String> stringsTr = {
   "entrySaveRecord": "{action} kaydını kaydet",
   "entryCashHint": "Satış gelirini nakit varlıklarınıza ayrıca kaydedin.",
   "entryRecordOnly": "Yalnızca kayıt içindir. Aracı kuruma emir gönderilmez.",
-  "activityTitle": "Varlık geçmişi",
+  "activityTitle": "İşlem geçmişi",
   "activityAllAssets": "Tüm varlıklar",
   "activityLast30": "Son 30 gün",
   "activityAllTime": "Tüm zamanlar",

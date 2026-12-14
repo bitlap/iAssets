@@ -848,7 +848,7 @@ const Map<String, String> stringsFr = {
       "Enregistrez séparément le produit de la vente dans vos liquidités.",
   "entryRecordOnly":
       "À des fins de suivi uniquement. Aucun ordre ne sera envoyé à un courtier.",
-  "activityTitle": "Historique des actifs",
+  "activityTitle": "Historique des opérations",
   "activityAllAssets": "Tous les actifs",
   "activityLast30": "30 derniers jours",
   "activityAllTime": "Toute la période",

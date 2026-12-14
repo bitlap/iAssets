@@ -830,7 +830,7 @@ const Map<String, String> stringsUk = {
   "entrySaveRecord": "Зберегти запис: {action}",
   "entryCashHint": "Окремо запишіть виручку від продажу в грошових активах.",
   "entryRecordOnly": "Лише для обліку. Заявка брокеру не надсилається.",
-  "activityTitle": "Історія активів",
+  "activityTitle": "Історія дій",
   "activityAllAssets": "Усі активи",
   "activityLast30": "Останні 30 днів",
   "activityAllTime": "За весь час",

@@ -830,7 +830,7 @@ const Map<String, String> stringsMs = {
       "Rekodkan hasil jualan secara berasingan dalam aset tunai anda.",
   "entryRecordOnly":
       "Untuk rekod sahaja. Tiada pesanan akan dihantar kepada broker.",
-  "activityTitle": "Sejarah aset",
+  "activityTitle": "Rekod aktiviti",
   "activityAllAssets": "Semua aset",
   "activityLast30": "30 hari lalu",
   "activityAllTime": "Sepanjang masa",

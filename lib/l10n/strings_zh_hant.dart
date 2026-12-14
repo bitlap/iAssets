@@ -771,7 +771,7 @@ const Map<String, String> stringsZhHant = {
   "entrySaveRecord": "儲存{action}記錄",
   "entryCashHint": "賣出所得需另行記錄到現金資產。",
   "entryRecordOnly": "僅記錄資產，不會向券商發起交易。",
-  "activityTitle": "資產操作記錄",
+  "activityTitle": "操作紀錄",
   "activityAllAssets": "全部資產",
   "activityLast30": "最近 30 天",
   "activityAllTime": "全部時間",

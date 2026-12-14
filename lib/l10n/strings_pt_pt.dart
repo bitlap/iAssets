@@ -843,7 +843,7 @@ const Map<String, String> stringsPtPt = {
       "Registe separadamente o produto da venda nos seus ativos em numerário.",
   "entryRecordOnly":
       "Apenas para registo. Não será enviada nenhuma ordem a uma corretora.",
-  "activityTitle": "Histórico de ativos",
+  "activityTitle": "Histórico de atividades",
   "activityAllAssets": "Todos os ativos",
   "activityLast30": "Últimos 30 dias",
   "activityAllTime": "Todo o período",

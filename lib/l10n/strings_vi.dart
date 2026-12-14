@@ -824,7 +824,7 @@ const Map<String, String> stringsVi = {
   "entrySaveRecord": "Lưu bản ghi {action}",
   "entryCashHint": "Ghi riêng tiền bán vào tài sản tiền mặt của bạn.",
   "entryRecordOnly": "Chỉ để ghi chép. Không gửi lệnh đến công ty chứng khoán.",
-  "activityTitle": "Lịch sử tài sản",
+  "activityTitle": "Lịch sử hoạt động",
   "activityAllAssets": "Tất cả tài sản",
   "activityLast30": "30 ngày qua",
   "activityAllTime": "Toàn bộ thời gian",

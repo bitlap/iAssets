@@ -31,6 +31,57 @@ void main() {
     addTearDown(() => directory.delete(recursive: true));
   });
   for (final theme in Brightness.values) {
+    testWidgets('$theme 平仓历史为空仍可搜索和切换筛选', (tester) async {
+      L10n.applyLanguage('zh');
+      AppColors.applyBrightness(theme);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 660);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      await tester.pumpWidget(
+        host(
+          ClosedPositionsPage(
+            positions: () => [],
+            held: (_) => false,
+            canEdit: (_) => true,
+            canOpen: (_) => true,
+            onChange: (_, _) async => fail('unexpected change'),
+            onOpen: (_, _, _) async => fail('unexpected reopen'),
+          ),
+          theme,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('closedEmpty')), findsOneWidget);
+      final market = find.byType(AppFilterDropdown<String>);
+      expect(
+        tester
+            .widget<AppFilterDropdown<String>>(market)
+            .items
+            .map((i) => i.value),
+        [null],
+      );
+      await tester.tap(market);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(L10n.t('dividendAllMarkets')).last);
+      await tester.pumpAndSettle();
+      final time = find.byType(AppFilterDropdown<int>);
+      await tester.tap(time);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(L10n.t('activityLast30')).last);
+      await tester.pumpAndSettle();
+      expect(tester.widget<AppFilterDropdown<int>>(time).value, 30);
+      await tester.enterText(find.byType(TextField), 'test');
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('closedEmpty')), findsOneWidget);
+      expect(market, findsOneWidget);
+      expect(time, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
     testWidgets('$theme 平仓记录窄屏大字、搜索、隐私、补录、删除仅影响本次持仓', (tester) async {
       L10n.applyLanguage(theme == Brightness.dark ? 'zh' : 'en');
       AppColors.applyBrightness(theme);
@@ -69,6 +120,8 @@ void main() {
       await tester.enterText(find.byType(TextField), 'unmatched');
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('searchNotFound')), findsOneWidget);
+      expect(find.byType(AppFilterDropdown<String>), findsOneWidget);
+      expect(find.byType(AppFilterDropdown<int>), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'tEst');
       await tester.pumpAndSettle();
       final name = find.text('TEST company').first;

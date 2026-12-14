@@ -828,7 +828,7 @@ const Map<String, String> stringsDa = {
   "entryCashHint": "Registrér salgsprovenuet separat i dine kontante aktiver.",
   "entryRecordOnly":
       "Kun til registrering. Der sendes ingen ordre til en mægler.",
-  "activityTitle": "Aktivhistorik",
+  "activityTitle": "Aktivitetslog",
   "activityAllAssets": "Alle aktiver",
   "activityLast30": "Seneste 30 dage",
   "activityAllTime": "Hele perioden",

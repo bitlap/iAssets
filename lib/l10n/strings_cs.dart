@@ -829,7 +829,7 @@ const Map<String, String> stringsCs = {
       "Výnos z prodeje zaznamenejte zvlášť v hotovostních aktivech.",
   "entryRecordOnly":
       "Pouze pro evidenci. Brokerovi nebude odeslán žádný pokyn.",
-  "activityTitle": "Historie aktiv",
+  "activityTitle": "Historie aktivit",
   "activityAllAssets": "Všechna aktiva",
   "activityLast30": "Posledních 30 dní",
   "activityAllTime": "Celé období",

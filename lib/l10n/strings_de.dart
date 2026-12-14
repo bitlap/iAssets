@@ -853,7 +853,7 @@ const Map<String, String> stringsDe = {
   "entryCashHint": "Verkaufserlöse bitte separat im Barvermögen erfassen.",
   "entryRecordOnly":
       "Nur zur Dokumentation. Es wird keine Order an einen Broker gesendet.",
-  "activityTitle": "Vermögenshistorie",
+  "activityTitle": "Aktivitätsverlauf",
   "activityAllAssets": "Alle Vermögenswerte",
   "activityLast30": "Letzte 30 Tage",
   "activityAllTime": "Gesamter Zeitraum",

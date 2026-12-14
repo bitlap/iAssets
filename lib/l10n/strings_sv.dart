@@ -834,7 +834,7 @@ const Map<String, String> stringsSv = {
       "Registrera försäljningslikviden separat bland dina kontanta tillgångar.",
   "entryRecordOnly":
       "Endast för dokumentation. Ingen order skickas till en mäklare.",
-  "activityTitle": "Tillgångshistorik",
+  "activityTitle": "Aktivitetslogg",
   "activityAllAssets": "Alla tillgångar",
   "activityLast30": "Senaste 30 dagarna",
   "activityAllTime": "Hela perioden",

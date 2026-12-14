@@ -824,7 +824,7 @@ const Map<String, String> stringsBn = {
   "entryCashHint": "বিক্রির অর্থ আপনার নগদ সম্পদে আলাদাভাবে নথিভুক্ত করুন।",
   "entryRecordOnly":
       "শুধু হিসাব রাখার জন্য। ব্রোকারের কাছে কোনো অর্ডার পাঠানো হবে না।",
-  "activityTitle": "সম্পদের ইতিহাস",
+  "activityTitle": "কার্যকলাপের রেকর্ড",
   "activityAllAssets": "সব সম্পদ",
   "activityLast30": "গত ৩০ দিন",
   "activityAllTime": "সমস্ত সময়",

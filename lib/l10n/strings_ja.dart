@@ -759,7 +759,7 @@ const Map<String, String> stringsJa = {
   "entrySaveRecord": "{action}の記録を保存",
   "entryCashHint": "売却代金は現金資産に別途記録してください。",
   "entryRecordOnly": "記録専用です。証券会社への注文は行いません。",
-  "activityTitle": "資産の操作履歴",
+  "activityTitle": "操作履歴",
   "activityAllAssets": "すべての資産",
   "activityLast30": "過去30日間",
   "activityAllTime": "全期間",

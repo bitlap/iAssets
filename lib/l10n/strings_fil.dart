@@ -846,7 +846,7 @@ const Map<String, String> stringsFil = {
       "Hiwalay na itala ang pinagbentahan sa iyong mga asset na salapi.",
   "entryRecordOnly":
       "Para sa pagtatala lamang. Walang order na ipapadala sa broker.",
-  "activityTitle": "Kasaysayan ng mga asset",
+  "activityTitle": "Tala ng aktibidad",
   "activityAllAssets": "Lahat ng asset",
   "activityLast30": "Nakaraang 30 araw",
   "activityAllTime": "Lahat ng panahon",

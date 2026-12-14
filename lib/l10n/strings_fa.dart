@@ -825,7 +825,7 @@ const Map<String, String> stringsFa = {
   "entrySaveRecord": "ذخیره سابقه {action}",
   "entryCashHint": "وجه حاصل از فروش را جداگانه در دارایی‌های نقدی ثبت کنید.",
   "entryRecordOnly": "فقط برای ثبت سوابق است. سفارشی به کارگزار ارسال نمی‌شود.",
-  "activityTitle": "تاریخچه دارایی‌ها",
+  "activityTitle": "گزارش فعالیت",
   "activityAllAssets": "همه دارایی‌ها",
   "activityLast30": "۳۰ روز گذشته",
   "activityAllTime": "همه زمان‌ها",

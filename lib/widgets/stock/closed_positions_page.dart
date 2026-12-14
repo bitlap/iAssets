@@ -100,66 +100,65 @@ class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
         child: CustomScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
-            if (all.isNotEmpty)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: Column(
-                    spacing: AppLayout.sectionGap,
-                    children: [
-                      TextField(
-                        decoration: appInputDecoration(
-                          hintText: StockConfig.searchHint,
-                          prefixIcon: const Icon(Icons.search),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Column(
+                  spacing: AppLayout.sectionGap,
+                  children: [
+                    TextField(
+                      decoration: appInputDecoration(
+                        hintText: StockConfig.searchHint,
+                        prefixIcon: const Icon(Icons.search),
+                      ),
+                      onChanged: (v) =>
+                          setState(() => _query = v.trim().toLowerCase()),
+                    ),
+                    Row(
+                      spacing: AppLayout.sectionGap,
+                      children: [
+                        Expanded(
+                          child: AppFilterDropdown<String>(
+                            value: _market,
+                            items: [
+                              for (final m in <String?>[null, ...markets])
+                                DropdownMenuItem(
+                                  value: m,
+                                  child: Text(
+                                    m == null
+                                        ? L10n.t('dividendAllMarkets')
+                                        : MarketUtil.marketLabel(m),
+                                  ),
+                                ),
+                            ],
+                            onChanged: (v) => setState(() => _market = v),
+                          ),
                         ),
-                        onChanged: (v) =>
-                            setState(() => _query = v.trim().toLowerCase()),
-                      ),
-                      Row(
-                        spacing: AppLayout.sectionGap,
-                        children: [
-                          Expanded(
-                            child: AppFilterDropdown<String>(
-                              value: _market,
-                              items: [
-                                for (final m in <String?>[null, ...markets])
-                                  DropdownMenuItem(
-                                    value: m,
-                                    child: Text(
-                                      m == null
-                                          ? L10n.t('dividendAllMarkets')
-                                          : MarketUtil.marketLabel(m),
+                        Expanded(
+                          child: AppFilterDropdown<int>(
+                            value: _days,
+                            items: [
+                              for (final d in [0, 30])
+                                DropdownMenuItem(
+                                  value: d,
+                                  child: Text(
+                                    L10n.t(
+                                      d == 0
+                                          ? 'activityAllTime'
+                                          : 'activityLast30',
                                     ),
                                   ),
-                              ],
-                              onChanged: (v) => setState(() => _market = v),
-                            ),
+                                ),
+                            ],
+                            onChanged: (v) => setState(() => _days = v ?? 0),
                           ),
-                          Expanded(
-                            child: AppFilterDropdown<int>(
-                              value: _days,
-                              items: [
-                                for (final d in [0, 30])
-                                  DropdownMenuItem(
-                                    value: d,
-                                    child: Text(
-                                      L10n.t(
-                                        d == 0
-                                            ? 'activityAllTime'
-                                            : 'activityLast30',
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                              onChanged: (v) => setState(() => _days = v ?? 0),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
+            ),
             if (items.isEmpty)
               SliverEmptyState(
                 child: EmptyStateWidget(

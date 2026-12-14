@@ -833,7 +833,7 @@ const Map<String, String> stringsNb = {
   "entryCashHint":
       "Registrer salgsinntekten separat i dine kontante eiendeler.",
   "entryRecordOnly": "Kun for registrering. Ingen ordre sendes til en megler.",
-  "activityTitle": "Eiendelshistorikk",
+  "activityTitle": "Aktivitetslogg",
   "activityAllAssets": "Alle eiendeler",
   "activityLast30": "Siste 30 dager",
   "activityAllTime": "Hele perioden",

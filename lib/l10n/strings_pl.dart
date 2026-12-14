@@ -833,7 +833,7 @@ const Map<String, String> stringsPl = {
   "entryCashHint": "Wpływy ze sprzedaży zapisz osobno w aktywach gotówkowych.",
   "entryRecordOnly":
       "Tylko do ewidencji. Zlecenie nie zostanie wysłane do brokera.",
-  "activityTitle": "Historia aktywów",
+  "activityTitle": "Historia działań",
   "activityAllAssets": "Wszystkie aktywa",
   "activityLast30": "Ostatnie 30 dni",
   "activityAllTime": "Cały okres",
