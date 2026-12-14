@@ -1,5 +1,7 @@
+import 'custom_stock_image.dart';
 import '../services/backup_export_policy.dart' show ProtectedBackupDestination;
-import '../services/serde/replicated_document.dart' show SyncConflictException;
+import '../services/serde/replicated_document.dart'
+    show SyncConflictException, StockTradeConflictException;
 import '../services/icloud_storage.dart';
 import 'dart:async';
 import 'dart:io';
@@ -47,6 +49,16 @@ class CenterToast {
     if (error is ProtectedBackupDestination) {
       return L10n.t('backupInvalidFileName');
     }
+    if (error is CustomStockImageException) {
+      return L10n.t(
+        error.reason == CustomStockImageFailure.tooLarge
+            ? 'imageTooLarge'
+            : 'imageInvalid',
+      );
+    }
+    if (error is StockTradeConflictException) {
+      return L10n.t('syncTradeConflict');
+    }
     if (error is SyncConflictException) {
       return '${L10n.t('syncRecovery')}: ${L10n.t('syncVersions')}';
     }
@@ -68,8 +80,14 @@ class CenterToast {
       return L10n.t(switch (error.code) {
         'cloud_unavailable' || 'cloud_identity' => 'syncCloudUnavailable',
         'cloud_pending' => 'syncCloudPending',
+        'cloud_account_changed' => 'syncAccountChanged',
         'network_error' || 'network' => 'operationNetwork',
-        'permission_denied' || 'permissionDenied' => 'operationPermission',
+        'permission_denied' ||
+        'permissionDenied' ||
+        'photo_access_denied' ||
+        'photo_access_restricted' ||
+        'camera_access_denied' ||
+        'camera_access_restricted' => 'operationPermission',
         _ => 'operationUnknownError',
       });
     }

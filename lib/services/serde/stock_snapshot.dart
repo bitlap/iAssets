@@ -25,12 +25,18 @@ class StockSnapshot {
   );
 
   StockSnapshot get recalculated => StockSnapshot(
-    stocks.map((stock) {
+    stocks.map((original) {
+      final prefix = 'operation/${Uri.encodeComponent(original.symbol)}/';
+      final conflicted =
+          revision?.records.keys.any(
+            (id) => id.startsWith(prefix) && revision!.needsResolution(id),
+          ) ??
+          false;
+      final stock = original.copyWith(hasTradeConflict: conflicted);
       final rows = operations[stock.symbol];
       if (rows != null && rows.isNotEmpty) {
         return StockCalculator.recalculateFromRecords(stock, rows);
       }
-      final prefix = 'operation/${Uri.encodeComponent(stock.symbol)}/';
       final knownHistory =
           revision?.records.keys.any((id) => id.startsWith(prefix)) ?? false;
       // 明确删除最后一条交易与旧版从未保存交易历史不同，不能继续导出旧的非零汇总。

@@ -1,6 +1,6 @@
+import 'package:flutter/services.dart';
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/widgets/common/app_action_button.dart';
 import 'package:assets/utils/custom_stock_image.dart';
@@ -14,6 +14,7 @@ class _FilePicker extends FilePickerPlatform {
   final types = <FileType>[];
   List<String>? extensions;
   List<PlatformFile> files = [];
+  Object? failure;
 
   @override
   Future<List<PlatformFile>> pickFiles({
@@ -29,6 +30,7 @@ class _FilePicker extends FilePickerPlatform {
     LinuxOptions linuxOptions = const LinuxOptions(),
     WebOptions webOptions = const WebOptions(),
   }) async {
+    if (failure != null) throw failure!;
     types.add(type);
     extensions = allowedExtensions;
     return files;
@@ -139,6 +141,71 @@ void main() {
     expect(saved!.stockCode, 'PIC');
     expect(tester.takeException(), isNull);
   });
+
+  for (final brightness in Brightness.values) {
+    testWidgets(
+      'file selection explains size, invalid data and permission: $brightness',
+      (tester) async {
+        L10n.applyLanguage('en');
+        final original = FilePickerPlatform.instance;
+        final picker = _FilePicker();
+        FilePickerPlatform.instance = picker;
+        addTearDown(() => FilePickerPlatform.instance = original);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(brightness: brightness),
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () => showCustomStockSheet(
+                    context,
+                    initialCurrency: 'USD',
+                    existingSymbols: {},
+                  ),
+                  child: const Text('Open'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+        final file = find.byIcon(Icons.folder_open_outlined);
+        for (final entry in [
+          (
+            'imageTooLarge',
+            _PickedImage(
+              Future.value(Uint8List(0)),
+              CustomStockImage.maxSourceBytes + 1,
+            ),
+            null,
+          ),
+          ('imageInvalid', _PickedImage(Future.value(Uint8List(0)), 0), null),
+          (
+            'operationPermission',
+            null,
+            PlatformException(
+              code: 'photo_access_denied',
+              message: 'private path',
+            ),
+          ),
+        ]) {
+          picker.files = [if (entry.$2 != null) entry.$2!];
+          picker.failure = entry.$3;
+          await tester.ensureVisible(file);
+          await tester.pump(const Duration(milliseconds: 300));
+          await tester.tap(file);
+          await tester.pumpAndSettle();
+          expect(find.text(L10n.t(entry.$1)), findsOneWidget);
+          expect(find.byType(Image), findsNothing);
+          expect(find.textContaining('private path'), findsNothing);
+          await tester.pump(const Duration(seconds: 3));
+        }
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
 
   testWidgets('从文件选择使用文档筛选，取消后可以重新选择', (tester) async {
     L10n.applyLanguage('zh');

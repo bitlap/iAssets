@@ -391,14 +391,16 @@ enum StorageCloudBridge {
   static let queue = DispatchQueue(label: "org.bitlap.assets.cloud-files", qos: .utility)
 
   static func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
-    guard ["getContainerUrl", "prepareSync", "getSyncDeviceIdentity", "writeReplica"].contains(call.method) else {
+    guard ["getContainerUrl", "prepareSync", "getSyncDeviceIdentity", "getSyncAccountIdentity", "writeReplica", "readReplica"].contains(call.method) else {
       result(FlutterMethodNotImplemented)
       return
     }
     queue.async {
       do {
         let value: Any?
-        if call.method == "getSyncDeviceIdentity" {
+        if call.method == "getSyncAccountIdentity" {
+          value = try accountIdentity()
+        } else if call.method == "getSyncDeviceIdentity" {
           value = try deviceIdentity()
         } else if let root = FileManager.default.url(forUbiquityContainerIdentifier: nil)?.appendingPathComponent("Documents", isDirectory: true) {
           try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -409,8 +411,13 @@ enum StorageCloudBridge {
             guard let args = call.arguments as? [String: String], let name = args["name"],
               let device = args["device"], let content = args["content"]
             else { throw NSError(domain: "StorageSync", code: 1) }
-            try writeReplica(root: root, name: name, device: device, content: content)
+            guard let expected = args["account"] else { throw SyncAccountError.changed }
+            try writeReplica(root: root, name: name, device: device, content: content, expectedAccount: expected)
             value = true
+          case "readReplica":
+            guard let args = call.arguments as? [String: String], let name = args["name"],
+              let leaf = args["leaf"], let account = args["account"] else { throw SyncAccountError.changed }
+            value = try readReplica(root: root, name: name, leaf: leaf, expectedAccount: account)
           default: value = nil
           }
         } else {
@@ -419,13 +426,77 @@ enum StorageCloudBridge {
           else { throw NSError(domain: "StorageSync", code: 2) }
         }
         DispatchQueue.main.async { result(value) }
+      } catch SyncAccountError.changed {
+        DispatchQueue.main.async { result(FlutterError(code: "cloud_account_changed", message: nil, details: nil)) }
       } catch {
         DispatchQueue.main.async { result(FlutterError(code: "cloud_unavailable", message: nil, details: nil)) }
       }
     }
   }
 
-  static func writeReplica(root: URL, name: String, device: String, content: String) throws {
+  enum SyncAccountError: Error { case changed }
+  static func accountIdentity() throws -> String? {
+    let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+    return try accountIdentity(token: FileManager.default.ubiquityIdentityToken,
+      at: support.appendingPathComponent("iAssetsSync/sync_account_identity.plist"))
+  }
+
+  /// Apple 的身份令牌是 opaque NSCoding 对象，按 isEqual 比较而非比较归档字节。
+  /// 原令牌仅留在本机，不经 Flutter、iCloud 或备份导出。
+  static func accountIdentity(token: (any NSCoding & NSCopying & NSObjectProtocol)?, at file: URL) throws -> String? {
+    guard let token else { return nil }
+    if FileManager.default.fileExists(atPath: file.path) {
+      let data = try Data(contentsOf: file)
+      guard let saved = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+        let archive = saved["token"] as? Data, let id = saved["id"] as? String, UUID(uuidString: id) != nil
+      else { throw NSError(domain: "StorageSync", code: 3) }
+      let decoder = try NSKeyedUnarchiver(forReadingFrom: archive)
+      decoder.requiresSecureCoding = false // ubiquityIdentityToken 仅保证 NSCoding。
+      defer { decoder.finishDecoding() }
+      guard let previous = decoder.decodeObject(forKey: NSKeyedArchiveRootObjectKey) as? NSObjectProtocol
+      else { throw NSError(domain: "StorageSync", code: 3) }
+      if token.isEqual(previous) { return id }
+    }
+    var folder = file.deletingLastPathComponent()
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    var excluded = URLResourceValues(); excluded.isExcludedFromBackup = true
+    try folder.setResourceValues(excluded)
+    let id = UUID().uuidString
+    let archive = try NSKeyedArchiver.archivedData(withRootObject: token, requiringSecureCoding: false)
+    let data = try PropertyListSerialization.data(fromPropertyList: ["id": id, "token": archive], format: .binary, options: 0)
+    try data.write(to: file, options: .atomic)
+    return id
+  }
+  static func checkAccount(_ expected: String?, identity: () throws -> String? = accountIdentity) throws {
+    if let expected, try identity() != expected { throw SyncAccountError.changed }
+  }
+  static func readReplica(root: URL, name: String, leaf: String, expectedAccount: String,
+    identity: () throws -> String? = accountIdentity) throws -> String {
+    try checkAccount(expectedAccount, identity: identity)
+    let clean = leaf.hasSuffix(".icloud") ? String(leaf.dropFirst(leaf.hasPrefix(".") ? 1 : 0).dropLast(7)) : leaf
+    let url: URL
+    if legacyNames.contains(name), leaf == name {
+      url = root.appendingPathComponent(name)
+    } else if names.contains(name), clean.range(of: "^[a-zA-Z0-9_-]{16,80}\\.json$", options: .regularExpression) != nil {
+      url = root.appendingPathComponent(name + ".replicas").appendingPathComponent(clean)
+    } else { throw NSError(domain: "StorageSync", code: 1) }
+    var coordinationError: NSError?, failure: Error?, content: String?
+    NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) { location in
+      do {
+        try checkAccount(expectedAccount, identity: identity)
+        content = try String(contentsOf: location, encoding: .utf8)
+        try checkAccount(expectedAccount, identity: identity)
+      } catch { failure = error }
+    }
+    if let error = coordinationError { throw error }
+    if let error = failure { throw error }
+    guard let content else { throw NSError(domain: "StorageSync", code: 2) }
+    return content
+  }
+
+  static func writeReplica(root: URL, name: String, device: String, content: String,
+    expectedAccount: String? = nil, identity: () throws -> String? = accountIdentity) throws {
+    try checkAccount(expectedAccount, identity: identity)
     guard names.contains(name), device.range(of: "^[a-zA-Z0-9_-]{16,80}$", options: .regularExpression) != nil,
       let data = content.data(using: .utf8),
       (try JSONSerialization.jsonObject(with: data)) is [String: Any]
@@ -436,7 +507,10 @@ enum StorageCloudBridge {
     var coordinationError: NSError?
     var writeError: Error?
     NSFileCoordinator().coordinate(writingItemAt: destination, options: .forReplacing, error: &coordinationError) { url in
-      do { try data.write(to: url, options: .atomic) } catch { writeError = error }
+      do {
+        try checkAccount(expectedAccount, identity: identity)
+        try data.write(to: url, options: .atomic)
+      } catch { writeError = error }
     }
     if let error = coordinationError { throw error }
     if let error = writeError { throw error }

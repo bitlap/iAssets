@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "imageTooLarge": "Imaginile trebuie să aibă cel mult 20 MB",
+  "imageInvalid": "Imaginea nu poate fi citită. Alege un fișier imagine valid.",
+  "syncAccountChanged":
+      "Contul iCloud s-a schimbat. Sincronizarea este întreruptă.",
+  "syncUseAccount": "Sincronizează cu acest cont",
+  "syncAccountMergeWarning":
+      "Datele locale vor fi îmbinate cu actualul cont iCloud. Confirmă că acest cont îți aparține.",
+  "syncTradeConflict":
+      "Tranzacțiile simultane sunt în conflict. Verifică înregistrările în Sincronizare și recuperare înainte de a continua.",
+
   "syncProfitHistory": "Istoric profit/pierdere",
   "syncDailyProfits": "Istoric zilnic profit/pierdere",
   "syncIntradayProfits": "Istoric intrazilnic profit/pierdere",

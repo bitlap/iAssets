@@ -1,5 +1,12 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "imageTooLarge": "圖片不能超過 20 MB",
+  "imageInvalid": "無法讀取此圖片，請選擇有效的圖片檔案",
+  "syncAccountChanged": "iCloud 帳號已變更，同步已暫停",
+  "syncUseAccount": "使用此帳號同步",
+  "syncAccountMergeWarning": "這會將本機資料與目前的 iCloud 帳號合併。請確認該帳號屬於你。",
+  "syncTradeConflict": "並行交易造成股數衝突，請在同步與復原中選擇記錄後再操作",
+
   "syncProfitHistory": "盈虧紀錄",
   "syncDailyProfits": "每日盈虧紀錄",
   "syncIntradayProfits": "日內盈虧紀錄",

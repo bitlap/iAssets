@@ -1,3 +1,4 @@
+import 'storage_transaction.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'atomic_document.dart';
@@ -21,6 +22,10 @@ class ReplicatedFileStore {
     this.onCloudError,
     this.deviceIdentity,
     this.writeReplica,
+    this.readReplica,
+    this.mergeDocuments,
+    this.beforeUpdate,
+    this.conflictError,
   }) {
     _file = AtomicDocument(directory, name, validate: _validate);
   }
@@ -34,12 +39,33 @@ class ReplicatedFileStore {
   final Future<String> Function()? deviceIdentity;
   final Future<void> Function(String name, String device, String content)?
   writeReplica;
+  final Future<String> Function(String name, String leaf)? readReplica;
+  final ReplicatedDocument Function(ReplicatedDocument, ReplicatedDocument)?
+  mergeDocuments;
+  final void Function(
+    ReplicatedDocument,
+    ReplicatedDocument,
+    Map<String, Object?>,
+  )?
+  beforeUpdate;
+  final Object Function(ReplicatedDocument)? conflictError;
+  Object? _reportedCloudError;
+  void _report(Object? error) {
+    _reportedCloudError = error;
+    onCloudError?.call(error);
+  }
+
+  ReplicatedDocument _merge(ReplicatedDocument a, ReplicatedDocument b) =>
+      mergeDocuments?.call(a, b) ?? a.merge(b);
   late final AtomicDocument _file;
   ReplicatedDocument? _baseline;
   String? _device;
   void resetDeviceIdentity() {
     _device = null;
   }
+
+  Future<T> _locked<T>(Future<T> Function() action) =>
+      StorageTransaction.guard(directory, () => _file.locked(action));
 
   void _validate(Map<String, dynamic> json) {
     try {
@@ -85,6 +111,10 @@ class ReplicatedFileStore {
     });
   }
 
+  Future<String> _readCloudFile(File entry) => readReplica == null
+      ? entry.readAsString()
+      : readReplica!(name, entry.uri.pathSegments.last);
+
   ReplicatedDocument _decodeReplica(String content) {
     final document = ReplicatedDocument.fromJson(_file.decode(content));
     if (document.pending.isNotEmpty) {
@@ -108,8 +138,8 @@ class ReplicatedFileStore {
       }
       found = true;
       try {
-        final document = _decodeReplica(await entry.readAsString());
-        final candidate = merged == null ? document : merged.merge(document);
+        final document = _decodeReplica(await _readCloudFile(entry));
+        final candidate = merged == null ? document : _merge(merged, document);
         _validate(candidate.toJson());
         merged = candidate;
       } catch (error) {
@@ -234,7 +264,14 @@ class ReplicatedFileStore {
 
   Future<ReplicatedDocument> _synchronize(ReplicatedDocument local) async {
     final cloud = cloudDirectory;
-    if (cloud == null) return local;
+    if (cloud == null || StorageTransaction.importing) {
+      if (local.records.keys.any(local.needsResolution)) {
+        _report(conflictError?.call(local) ?? const SyncConflictException());
+      } else if (_reportedCloudError is SyncConflictException) {
+        _report(null);
+      }
+      return local;
+    }
     var merged = local;
     var durable = local;
     Object? error;
@@ -245,8 +282,9 @@ class ReplicatedFileStore {
       await for (final entry in replicas.list()) {
         if (entry is! File || !entry.path.endsWith('.json')) continue;
         try {
-          final candidate = merged.merge(
-            _decodeReplica(await entry.readAsString()),
+          final candidate = _merge(
+            merged,
+            _decodeReplica(await _readCloudFile(entry)),
           );
           _validate(candidate.toJson());
           merged = candidate;
@@ -303,7 +341,7 @@ class ReplicatedFileStore {
       durable = merged;
       // 未完整读取已有副本时保留它们的原件，尤其不能覆盖同一身份的坏文件。
       if (error != null) {
-        onCloudError?.call(error);
+        _report(error);
         return durable;
       }
       // 每台设备只写自己的快照，避免同时覆盖一个云文件而丢失离线操作。
@@ -341,14 +379,17 @@ class ReplicatedFileStore {
     }
     final needsReview =
         unresolved.isNotEmpty ||
-        durable.records.values.any((versions) => versions.length > 1);
-    onCloudError?.call(
-      error ?? (needsReview ? const SyncConflictException() : null),
+        durable.records.keys.any(durable.needsResolution);
+    _report(
+      error ??
+          (needsReview
+              ? (conflictError?.call(durable) ?? const SyncConflictException())
+              : null),
     );
     return durable;
   }
 
-  Future<ReplicatedState> read() => _file.locked(() async {
+  Future<ReplicatedState> read() => _locked(() async {
     final document = await _synchronize(await _local());
     _baseline = document;
     return (visible: document.visible, revision: document);
@@ -357,11 +398,12 @@ class ReplicatedFileStore {
   Future<ReplicatedState> update(
     Map<String, Object?> Function(Map<String, Object?>) change, {
     ReplicatedDocument? baseRevision,
-  }) => _file.locked(() async {
+  }) => _locked(() async {
     final latest = await _local();
     final base = baseRevision ?? _baseline ?? latest;
     final desired = change(base.visible);
     validateEntities(desired);
+    beforeUpdate?.call(latest, base, desired);
     final device = await _deviceId();
     final candidate = base.apply(
       device,
@@ -369,7 +411,7 @@ class ReplicatedFileStore {
       desired,
       counterFloor: latest.counterFor(device),
     );
-    final committed = latest.merge(candidate);
+    final committed = _merge(latest, candidate);
     // 待同步标记属于本机提交队列，不能从过时页面快照重新引入已经确认的任务。
     committed.pending
       ..clear()
@@ -389,7 +431,7 @@ class ReplicatedFileStore {
     return (visible: synchronized.visible, revision: synchronized);
   });
 
-  Future<bool> canRecover() => _file.locked(() async {
+  Future<bool> canRecover() => _locked(() async {
     try {
       await _file.read();
       return false;
@@ -403,12 +445,12 @@ class ReplicatedFileStore {
     }
   });
 
-  Future<void> recover() async {
+  Future<void> recover() => StorageTransaction.guard(directory, () async {
     await _file.restorePrevious();
     _baseline = null;
-  }
+  });
 
-  Future<Map<String, dynamic>> recoveryArchive() => _file.locked(() async {
+  Future<Map<String, dynamic>> recoveryArchive() => _locked(() async {
     final document = await _local();
     return {
       for (final e in document.conflicts.entries)
@@ -417,7 +459,7 @@ class ReplicatedFileStore {
   });
 
   Future<void> importRecoveryArchive(Map<String, dynamic> archive) =>
-      _file.locked(() async {
+      _locked(() async {
         final old = await _local();
         final incoming = ReplicatedDocument.fromJson({
           'schema': 1,
@@ -425,12 +467,12 @@ class ReplicatedFileStore {
           'conflicts': archive,
         });
         _validate(incoming.toJson());
-        await _commit(old.merge(incoming));
+        await _commit(_merge(old, incoming));
       });
 
   Future<Map<String, List<Map<String, dynamic>>>> conflicts({
     bool unresolvedOnly = false,
-  }) => _file.locked(() async {
+  }) => _locked(() async {
     final document = await _local();
     return {
       for (final e in document.conflicts.entries)
@@ -445,7 +487,7 @@ class ReplicatedFileStore {
   });
 
   Future<ReplicatedState> resolve(String id, String fingerprint) =>
-      _file.locked(() async {
+      _locked(() async {
         final document = await _local();
         final chosen = document.conflicts[id]?[fingerprint];
         if (chosen == null) {

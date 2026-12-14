@@ -2,6 +2,7 @@ import 'stock_model.dart';
 
 /// 操作记录统计结果
 class RecordStats {
+  final bool hasShareDeficit;
   final double currentShares; // 当前持股数
   final double totalBuyAmount; // 买入总金额
   final double totalSellAmount; // 累计卖出净额
@@ -15,6 +16,7 @@ class RecordStats {
 
   const RecordStats({
     this.currentShares = 0,
+    this.hasShareDeficit = false,
     this.totalBuyAmount = 0,
     this.totalSellAmount = 0,
     this.buyCount = 0,

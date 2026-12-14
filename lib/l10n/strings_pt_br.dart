@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtBr = {
+  "imageTooLarge": "As imagens devem ter até 20 MB",
+  "imageInvalid":
+      "Não é possível ler esta imagem. Escolha um arquivo de imagem válido.",
+  "syncAccountChanged":
+      "Sua conta do iCloud mudou. A sincronização está pausada.",
+  "syncUseAccount": "Sincronizar com esta conta",
+  "syncAccountMergeWarning":
+      "Os dados locais serão mesclados com a conta atual do iCloud. Confirme que a conta é sua.",
+  "syncTradeConflict":
+      "Há operações simultâneas em conflito. Revise os registros em Sincronização e recuperação antes de continuar.",
+
   "syncProfitHistory": "Histórico de lucros/perdas",
   "syncDailyProfits": "Histórico diário de lucros/perdas",
   "syncIntradayProfits": "Histórico intradiário de lucros/perdas",

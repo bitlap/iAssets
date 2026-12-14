@@ -1,5 +1,14 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "imageTooLarge": "Images must be 20 MB or smaller",
+  "imageInvalid": "This image cannot be read. Choose a valid image file.",
+  "syncAccountChanged": "Your iCloud account changed. Sync is paused.",
+  "syncUseAccount": "Sync with this account",
+  "syncAccountMergeWarning":
+      "This will merge local data with the current iCloud account. Confirm that this account belongs to you.",
+  "syncTradeConflict":
+      "Concurrent trades conflict. Review the records in Sync & Recovery before trading again.",
+
   "syncProfitHistory": "Profit/loss history",
   "syncDailyProfits": "Daily profit/loss history",
   "syncIntradayProfits": "Intraday profit/loss history",

@@ -1,3 +1,5 @@
+import 'serde/sync_account_binding.dart';
+import 'serde/storage_transaction.dart';
 import 'dart:io';
 
 import 'serde/file_io.dart';
@@ -21,6 +23,10 @@ class BackupExportPolicy {
     profitSyncStateFile,
     syncDeviceFile,
     syncRequestHistoryFile,
+    syncAccountBindingFile,
+    'sync_account_identity.plist',
+    importTransactionFile,
+    storageTransactionLock,
     'sync_installation.id',
     recordsFile,
     dividendRecordsFile,
@@ -75,7 +81,11 @@ class BackupExportPolicy {
       };
       if (parent
           .split(Platform.pathSeparator)
-          .any((part) => replicaDirectories.contains(part.toLowerCase()))) {
+          .any(
+            (part) =>
+                replicaDirectories.contains(part.toLowerCase()) ||
+                part.startsWith(StorageTransaction.stagingPrefix),
+          )) {
         return null;
       }
       final destination = File('$parent${Platform.pathSeparator}$name');

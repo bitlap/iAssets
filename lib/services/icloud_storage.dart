@@ -1,3 +1,5 @@
+import 'serde/sync_account_binding.dart';
+import 'serde/storage_transaction.dart';
 import '../utils/stock_calculator.dart';
 import '../models/asset_activity.dart';
 import 'dart:async';
@@ -34,6 +36,7 @@ class IcloudStorage {
       : null;
 
   static bool get hasPendingStorageWork =>
+      StorageTransaction.hasPendingWork ||
       _retrying != null ||
       _initializing != null ||
       _assetBusy ||
@@ -46,10 +49,47 @@ class IcloudStorage {
   static Future<void>? _initializing;
   static DateTime? _lastCloudCheck;
   static bool _cloudPending = false;
+  static String? _activeAccount, _pendingAccount;
+  static bool get accountChangePending => _pendingAccount != null;
+  static Future<SyncAccountBinding> _accountBinding() async {
+    final root = await getApplicationSupportDirectory();
+    final dir = Directory('${root.path}/iAssetsSync');
+    await dir.create(recursive: true);
+    return SyncAccountBinding(dir.path);
+  }
+
+  static Future<String> _accountIdentity(String cloud) async {
+    if (!Platform.isIOS) return storageFingerprint(cloud);
+    final identity = await _channel.invokeMethod<String>(
+      'getSyncAccountIdentity',
+    );
+    if (identity == null || identity.isEmpty) {
+      throw PlatformException(code: 'cloud_unavailable');
+    }
+    return identity;
+  }
+
+  /// 用户确认后才把本机数据与当前账号合并；确认时再次核对账号未变化。
+  static Future<void> confirmCurrentAccount() async {
+    final expected = _pendingAccount;
+    _lastCloudCheck = null;
+    await ensureInit();
+    if (expected == null || _pendingAccount != expected) {
+      throw PlatformException(code: 'cloud_account_changed');
+    }
+    await (await _accountBinding()).accept(expected);
+    _pendingAccount = null;
+    _lastCloudCheck = null;
+    await retrySync();
+  }
+
   static final dataRevision = ValueNotifier<int>(0);
 
   /// 同一轮初始化串行；云端不可用时后续主动读取可以重新查询。
-  static Future<void> ensureInit() {
+  static Future<void> ensureInit() async {
+    // 先通过事务门读取设置，再建立共享初始化 Future，避免外部初始化等待
+    // 导入锁、导入内部又等待该 Future 的循环依赖。
+    await SettingsService.getSyncSettings();
     if (_initializing != null) return _initializing!;
     if (_localPath != null &&
         _lastCloudCheck != null &&
@@ -66,19 +106,30 @@ class IcloudStorage {
   }
 
   static Future<void> _initialize() async {
+    _cloudPath = null;
+    _activeAccount = null;
+    _pendingAccount = null;
     _localPath ??= (await getApplicationDocumentsDirectory()).path;
     _lastCloudCheck = DateTime.now();
-    if (!await SettingsService.getSyncSettings()) {
+    if (!SettingsService.cachedSyncEnabled) {
       _cloudPath = null;
       _cloudPending = false;
       _lastCloudCheck = null;
       return;
     }
     try {
-      _cloudPath = await _channel.invokeMethod<String>('getContainerUrl');
-      if (_cloudPath == null || _cloudPath!.isEmpty) {
+      final candidate = await _channel.invokeMethod<String>('getContainerUrl');
+      if (candidate == null || candidate.isEmpty) {
         throw PlatformException(code: 'cloud_unavailable');
       }
+      final identity = await _accountIdentity(candidate);
+      if (!await (await _accountBinding()).checkOrBind(identity)) {
+        _pendingAccount = identity;
+        throw PlatformException(code: 'cloud_account_changed');
+      }
+      _activeAccount = identity;
+      _pendingAccount = null;
+      _cloudPath = candidate;
       await Directory(_cloudPath!).create(recursive: true);
       final status = await _channel.invokeMethod<Object?>('prepareSync');
       _cloudPending = status is Map && status['pending'] == true;
@@ -125,11 +176,40 @@ class IcloudStorage {
     if (_identityError != null || device == _temporaryIdentity) {
       throw PlatformException(code: 'cloud_identity');
     }
-    await _channel.invokeMethod('writeReplica', {
-      'name': name,
-      'device': device,
-      'content': content,
-    });
+    try {
+      await _channel.invokeMethod('writeReplica', {
+        'name': name,
+        'device': device,
+        'content': content,
+        'account': _activeAccount,
+      });
+    } on PlatformException catch (error) {
+      await _refreshChangedAccount(error);
+      rethrow;
+    }
+  }
+
+  static Future<String> _readReplica(String name, String leaf) async {
+    final account = _activeAccount;
+    if (account == null || _pendingAccount != null) {
+      throw PlatformException(code: 'cloud_account_changed');
+    }
+    try {
+      return (await _channel.invokeMethod<String>('readReplica', {
+        'name': name,
+        'leaf': leaf,
+        'account': account,
+      }))!;
+    } on PlatformException catch (error) {
+      await _refreshChangedAccount(error);
+      rethrow;
+    }
+  }
+
+  static Future<void> _refreshChangedAccount(PlatformException error) async {
+    if (error.code != 'cloud_account_changed') return;
+    _lastCloudCheck = null;
+    await ensureInit();
   }
 
   static Future<void> _guardFirstDownload(
@@ -156,6 +236,10 @@ class IcloudStorage {
       _localPath!,
       deviceIdentity: Platform.isIOS ? _deviceIdentity : null,
       writeReplica: Platform.isIOS ? _publishReplica : null,
+      readReplica: Platform.isIOS ? _readReplica : null,
+      readCloudLegacy: Platform.isIOS
+          ? (name) => _readReplica(name, name)
+          : null,
       onCloudError: (error) {
         if (error == null) {
           _cloudWriteErrors.remove(profitSyncStateFile);
@@ -168,6 +252,67 @@ class IcloudStorage {
         ? _cloudPath
         : null;
     return store;
+  }
+
+  static Future<T> importAtomically<T>(Future<T> Function() action) =>
+      SettingsService.exclusive(() async {
+        final directory = (await getApplicationDocumentsDirectory()).path;
+        const names = [
+          stockStateFile,
+          assetSyncStateFile,
+          settingsSyncStateFile,
+          profitSyncStateFile,
+          stocksFile,
+          recordsFile,
+          dividendRecordsFile,
+          assetsFile,
+          assetStateFile,
+          settingsFile,
+          dailyProfitFile,
+          intradayProfitFile,
+          todayBaselineFile,
+          'backup.bak',
+        ];
+        try {
+          final result = await StorageTransaction.importAtomically(directory, [
+            ...names,
+            for (final name in [
+              stockStateFile,
+              assetSyncStateFile,
+              settingsSyncStateFile,
+              profitSyncStateFile,
+            ])
+              '$name.previous',
+          ], action);
+          dataRevision.value++;
+          return result;
+        } catch (_) {
+          _stockStore = null;
+          _assetStore = null;
+          _settingsStore = null;
+          _profitStore = null;
+          await SettingsService.reload();
+          rethrow;
+        }
+      });
+
+  static Future<void> syncAfterImport() async {
+    if (!SettingsService.cachedSyncEnabled) return;
+    try {
+      // 正在运行的请求可能在导入前已读过股票；不能用那一轮代替导入后的同步。
+      final running = _retrying;
+      if (running != null) {
+        try {
+          await running;
+        } catch (_) {
+          /* 下一轮重新核对当前状态。 */
+        }
+      }
+      await retrySync();
+      _cloudWriteErrors.remove('import');
+    } catch (error) {
+      _cloudWriteErrors['import'] = error;
+    }
   }
 
   static Future<Map<String, dynamic>> exportProfitHistory() async =>
@@ -184,6 +329,10 @@ class IcloudStorage {
       _localPath!,
       deviceIdentity: Platform.isIOS ? _deviceIdentity : null,
       writeReplica: Platform.isIOS ? _publishReplica : null,
+      readReplica: Platform.isIOS ? _readReplica : null,
+      readCloudLegacy: Platform.isIOS
+          ? (name) => _readReplica(name, name)
+          : null,
       onCloudError: (error) {
         if (error == null) {
           _cloudWriteErrors.remove(stockStateFile);
@@ -220,9 +369,6 @@ class IcloudStorage {
       base: base,
     );
     // 旧版本可读取这些镜像，但新版同步以带删除标记的设备副本为准。
-    await _syncToCloud(stocksFile);
-    await _syncToCloud(recordsFile);
-    await _syncToCloud(dividendRecordsFile);
     return saved;
   }
 
@@ -231,9 +377,6 @@ class IcloudStorage {
     StockSnapshot? base,
   }) async {
     final saved = await (await _stocks()).save(null, records, null, base: base);
-    await _syncToCloud(stocksFile);
-    await _syncToCloud(recordsFile);
-    await _syncToCloud(dividendRecordsFile);
     return saved;
   }
 
@@ -242,9 +385,6 @@ class IcloudStorage {
     StockSnapshot? base,
   }) async {
     final saved = await (await _stocks()).save(null, null, records, base: base);
-    await _syncToCloud(stocksFile);
-    await _syncToCloud(recordsFile);
-    await _syncToCloud(dividendRecordsFile);
     return saved;
   }
 
@@ -324,6 +464,8 @@ class IcloudStorage {
 
   static Future<void> _retrySync() async {
     if (!await SettingsService.getSyncSettings()) return;
+    // 整包导入的上次同步错误不能让成功重试永远被旧提示阻挡。
+    _cloudWriteErrors.remove('import');
     final attemptedAt = DateTime.now().toUtc();
     await _recordSyncRequest(attemptedAt);
     _stockStore?.resetDeviceIdentity();
@@ -460,6 +602,10 @@ class IcloudStorage {
       syncEnabled: () => SettingsService.cachedSyncEnabled,
       deviceIdentity: Platform.isIOS ? _deviceIdentity : null,
       writeReplica: Platform.isIOS ? _publishReplica : null,
+      readReplica: Platform.isIOS ? _readReplica : null,
+      readCloudLegacy: Platform.isIOS
+          ? (name) => _readReplica(name, name)
+          : null,
       onCloudError: (error) {
         if (error == null) {
           _cloudWriteErrors.remove(settingsSyncStateFile);
@@ -482,7 +628,6 @@ class IcloudStorage {
       settings,
       previous: previous,
     );
-    await _syncToCloud(settingsFile);
     return {
       ...committed,
       SettingsService.keySyncSettings:
@@ -510,25 +655,6 @@ class IcloudStorage {
   static Future<void> saveSettings() async {
     final settings = await SettingsService.getAll();
     await pushSettingsToCloud(settings);
-  }
-
-  /// 将本地文件同步到 iCloud（若开启了同步且有 iCloud 路径）
-  static Future<void> _syncToCloud(String name) async {
-    if (_cloudPath == null) return;
-    final enabled = await SettingsService.getSyncSettings();
-    if (!enabled) return;
-    final local = File(localFilePath(_localPath!, name));
-    if (!await local.exists()) return;
-    final cloud = File('$_cloudPath/$name');
-    try {
-      await cloud.writeAsString(await local.readAsString());
-      _cloudWriteErrors.remove(name);
-    } catch (e) {
-      _cloudWriteErrors[name] = e;
-      debugPrint(
-        '[${DateTime.now().toString().substring(11, 19)}][iCloud] ===> 同步到 iCloud 失败: $name - $e',
-      );
-    }
   }
 
   // 收益快照 - 天粒度（历史）
@@ -597,7 +723,16 @@ class IcloudStorage {
   static bool _assetBusy = false;
   static final List<void Function()> _assetJobs = [];
 
-  static Future<T> _withAssetLock<T>(Future<T> Function() action) {
+  static Future<T> _withAssetLock<T>(Future<T> Function() action) async {
+    await ensureInit();
+    // 事务门必须在资产操作锁之前，避免导入等待资产、资产又等待导入。
+    return StorageTransaction.guard(
+      _localPath!,
+      () => _withAssetOperationLock(action),
+    );
+  }
+
+  static Future<T> _withAssetOperationLock<T>(Future<T> Function() action) {
     final completion = Completer<T>();
     void execute() async {
       StorageFileLock? lock;
@@ -644,6 +779,10 @@ class IcloudStorage {
       legacyCategoryNames: _categoryNames,
       deviceIdentity: Platform.isIOS ? _deviceIdentity : null,
       writeReplica: Platform.isIOS ? _publishReplica : null,
+      readReplica: Platform.isIOS ? _readReplica : null,
+      readCloudLegacy: Platform.isIOS
+          ? (name) => _readReplica(name, name)
+          : null,
       onCloudError: (error) {
         if (error == null) {
           _cloudWriteErrors.remove(assetSyncStateFile);
@@ -816,8 +955,6 @@ class IcloudStorage {
       AssetSnapshot(assets, activity, categoryNames),
       base: base,
     );
-    await _syncToCloud(assetStateFile);
-    await _syncToCloud(assetsFile);
     _assetBases[committed.assets] = committed;
     return committed;
   }

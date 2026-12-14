@@ -53,7 +53,8 @@ class StockCalculator {
       }
     }
 
-    // 防止浮点误差导致负数
+    final hasShareDeficit = currentShares < -1e-8;
+    // 展示兼容浮点误差；持久化和合并必须检查 hasShareDeficit。
     if (currentShares < 0) currentShares = 0;
     if (minBuyPrice == double.infinity) minBuyPrice = 0.0;
 
@@ -64,6 +65,7 @@ class StockCalculator {
       netCost: netCost,
       profitAdjustment: profitAdjustment,
       currentShares: currentShares,
+      hasShareDeficit: hasShareDeficit,
       totalBuyAmount: totalBuyAmount,
       totalSellAmount: totalSellAmount,
       buyCount: buyCount,

@@ -1,6 +1,15 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFa = {
+  "imageTooLarge": "حجم تصویر باید حداکثر ۲۰ مگابایت باشد",
+  "imageInvalid": "تصویر خوانده نمی‌شود. یک فایل تصویر معتبر انتخاب کنید.",
+  "syncAccountChanged": "حساب iCloud تغییر کرده است. همگام‌سازی متوقف شده است.",
+  "syncUseAccount": "همگام‌سازی با این حساب",
+  "syncAccountMergeWarning":
+      "داده‌های محلی با حساب فعلی iCloud ادغام می‌شوند. تأیید کنید که این حساب متعلق به شماست.",
+  "syncTradeConflict":
+      "معاملات هم‌زمان تداخل دارند. پیش از ادامه، سوابق را در همگام‌سازی و بازیابی بررسی کنید.",
+
   "syncProfitHistory": "تاریخچه سود و زیان",
   "syncDailyProfits": "تاریخچه روزانه سود و زیان",
   "syncIntradayProfits": "تاریخچه درون‌روزی سود و زیان",

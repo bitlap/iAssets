@@ -130,6 +130,29 @@ class BackupService {
                   .toList(),
             );
 
+      final importedAssets = data['assets'] == null
+          ? null
+          : assetsFromJson(
+              (data['assets'] as List)
+                  .map((e) => (e as Map).cast<String, dynamic>())
+                  .toList(),
+            );
+      final importedActivity = data['assetActivity'] == null
+          ? <AssetActivity>[]
+          : (data['assetActivity'] as List)
+                .map(
+                  (r) => AssetActivity.fromJson(
+                    (r as Map).cast<String, dynamic>(),
+                  ),
+                )
+                .toList();
+      if (data['settings'] != null &&
+          data['settings'] is! Map<String, dynamic>) {
+        throw const FormatException('Invalid imported settings');
+      }
+      // 拒绝 NaN、Infinity 和不能序列化的备份对象，再创建回滚备份。
+      jsonEncode(data);
+
       if (data['profitHistory'] != null) {
         ReliableProfitStore.parseBackup(
           (data['profitHistory'] as Map).cast<String, dynamic>(),
@@ -147,59 +170,54 @@ class BackupService {
         }
       }
 
-      // 备份当前数据到 .bak
-      await _backupCurrent();
-      ProService.instance.requirePro();
+      // 原子导入期间暂停云端发布，进程中断由日志恢复。
+      await IcloudStorage.importAtomically(() async {
+        // 备份当前数据到 .bak
+        await _backupCurrent();
+        ProService.instance.requirePro();
 
-      if (data['stocks'] != null ||
-          data['operationRecords'] != null ||
-          data['dividendRecords'] != null) {
-        final current = data['stocks'] == null
-            ? await IcloudStorage.loadStocks()
-            : null;
-        final stocks = importedStocks ?? current!.$1;
-        await IcloudStorage.saveStocks(
-          stocks,
-          importedOperations,
-          importedDividends,
-        );
-      }
+        if (data['stocks'] != null ||
+            data['operationRecords'] != null ||
+            data['dividendRecords'] != null) {
+          final current = data['stocks'] == null
+              ? await IcloudStorage.loadStocks()
+              : null;
+          final stocks = importedStocks ?? current!.$1;
+          await IcloudStorage.saveStocks(
+            stocks,
+            importedOperations,
+            importedDividends,
+          );
+        }
 
-      // 导入设置
-      if (data['settings'] != null) {
-        final settings = data['settings'] as Map<String, dynamic>;
-        await SettingsService.applyAll(settings);
-      }
+        // 导入设置
+        if (data['settings'] != null) {
+          final settings = data['settings'] as Map<String, dynamic>;
+          await SettingsService.applyAll(settings);
+        }
 
-      // 导入资产
-      if (data['assets'] != null) {
-        final assetsList = (data['assets'] as List)
-            .map((e) => e as Map<String, dynamic>)
-            .toList();
-        final assets = assetsFromJson(assetsList);
-        await IcloudStorage.saveAssets(
-          assets,
-          requireSuccess: true,
-          restoredActivity: (data['assetActivity'] as List? ?? [])
-              .map(
-                (r) =>
-                    AssetActivity.fromJson((r as Map).cast<String, dynamic>()),
-              )
-              .toList(),
-        );
-      }
+        // 导入资产
+        if (data['assets'] != null) {
+          await IcloudStorage.saveAssets(
+            importedAssets!,
+            requireSuccess: true,
+            restoredActivity: importedActivity,
+          );
+        }
 
-      if (data['profitHistory'] is Map) {
-        await IcloudStorage.importProfitHistory(
-          (data['profitHistory'] as Map).cast<String, dynamic>(),
-        );
-      }
+        if (data['profitHistory'] is Map) {
+          await IcloudStorage.importProfitHistory(
+            (data['profitHistory'] as Map).cast<String, dynamic>(),
+          );
+        }
 
-      if (data['syncRecovery'] is Map) {
-        await IcloudStorage.importRecoveryArchive(
-          (data['syncRecovery'] as Map).cast<String, dynamic>(),
-        );
-      }
+        if (data['syncRecovery'] is Map) {
+          await IcloudStorage.importRecoveryArchive(
+            (data['syncRecovery'] as Map).cast<String, dynamic>(),
+          );
+        }
+      });
+      await IcloudStorage.syncAfterImport();
       return true;
     } catch (e) {
       debugPrint('[Backup] ===> 导入失败: $e');

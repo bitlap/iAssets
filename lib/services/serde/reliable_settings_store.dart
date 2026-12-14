@@ -14,6 +14,8 @@ class ReliableSettingsStore {
     void Function(Object?)? onCloudError,
     Future<String> Function()? deviceIdentity,
     Future<void> Function(String, String, String)? writeReplica,
+    Future<String> Function(String, String)? readReplica,
+    Future<String> Function(String)? readCloudLegacy,
   }) {
     Map<String, Object?> encode(Map<String, dynamic> data) => {
       for (final e in data.entries)
@@ -41,6 +43,7 @@ class ReliableSettingsStore {
       onCloudError: onCloudError,
       deviceIdentity: deviceIdentity,
       writeReplica: writeReplica,
+      readReplica: readReplica,
       validateEntities: (data) {
         decode(data);
       },
@@ -56,7 +59,11 @@ class ReliableSettingsStore {
         }
         final file = File('$source/$settingsFile');
         if (!await file.exists()) return {};
-        final raw = jsonDecode(await file.readAsString());
+        final content =
+            source == _store.cloudDirectory && readCloudLegacy != null
+            ? await readCloudLegacy(settingsFile)
+            : await file.readAsString();
+        final raw = jsonDecode(content);
         if (raw is! Map) throw const FormatException('Invalid settings');
         return encode(raw.cast<String, dynamic>());
       },

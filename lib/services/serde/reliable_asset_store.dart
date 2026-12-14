@@ -106,7 +106,10 @@ class ReliableAssetStore {
     void Function(Object?)? onCloudError,
     Future<String> Function()? deviceIdentity,
     Future<void> Function(String, String, String)? writeReplica,
+    Future<String> Function(String, String)? readReplica,
+    Future<String> Function(String)? readCloudLegacy,
   }) {
+    _readCloudLegacy = readCloudLegacy;
     _store = ReplicatedFileStore(
       directory,
       assetSyncStateFile,
@@ -114,6 +117,7 @@ class ReliableAssetStore {
       onCloudError: onCloudError,
       deviceIdentity: deviceIdentity,
       writeReplica: writeReplica,
+      readReplica: readReplica,
       validateEntities: (values) {
         AssetSnapshot.fromEntities(values);
       },
@@ -129,6 +133,7 @@ class ReliableAssetStore {
   }
   final String directory;
   final Future<Map<String, String>> Function() legacyCategoryNames;
+  Future<String> Function(String)? _readCloudLegacy;
   late final ReplicatedFileStore _store;
   void resetDeviceIdentity() => _store.resetDeviceIdentity();
   set cloudDirectory(String? value) => _store.cloudDirectory = value;
@@ -155,7 +160,11 @@ class ReliableAssetStore {
     final state = File('$source/$assetStateFile');
     if (await FileSystemEntity.type(state.path, followLinks: false) !=
         FileSystemEntityType.notFound) {
-      final raw = jsonDecode(await state.readAsString());
+      final content =
+          source == _store.cloudDirectory && _readCloudLegacy != null
+          ? await _readCloudLegacy!(assetStateFile)
+          : await state.readAsString();
+      final raw = jsonDecode(content);
       if (raw is! List || raw.length != 1 || raw.single is! Map) {
         throw const FormatException('Invalid legacy asset state');
       }
@@ -181,7 +190,11 @@ class ReliableAssetStore {
             : await legacyCategoryNames(),
       ).entities;
     }
-    final assets = await readJson(source, assetsFile);
+    final assets = source == _store.cloudDirectory && _readCloudLegacy != null
+        ? (jsonDecode(await _readCloudLegacy!(assetsFile)) as List)
+              .map((e) => (e as Map).cast<String, dynamic>())
+              .toList()
+        : await readJson(source, assetsFile);
     return AssetSnapshot(
       assetsFromJson(assets),
       [],

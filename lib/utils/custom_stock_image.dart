@@ -3,6 +3,14 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+enum CustomStockImageFailure { tooLarge, invalid }
+
+class CustomStockImageException extends FormatException {
+  const CustomStockImageException(this.reason)
+    : super('Invalid custom stock image');
+  final CustomStockImageFailure reason;
+}
+
 /// 用户图片随股票资料保存；下载的公司 logo 不写进同步文档。
 class CustomStockImage {
   CustomStockImage._();
@@ -11,8 +19,11 @@ class CustomStockImage {
   static const maxSourceBytes = 20 * 1024 * 1024;
 
   static Future<Uint8List> normalize(Uint8List bytes) async {
-    if (bytes.isEmpty || bytes.length > maxSourceBytes) {
-      throw const FormatException('Invalid custom stock image size');
+    if (bytes.length > maxSourceBytes) {
+      throw const CustomStockImageException(CustomStockImageFailure.tooLarge);
+    }
+    if (bytes.isEmpty) {
+      throw const CustomStockImageException(CustomStockImageFailure.invalid);
     }
     final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
     ui.ImageDescriptor? descriptor;
@@ -44,6 +55,8 @@ class CustomStockImage {
       );
       _validatePng(result);
       return result;
+    } catch (_) {
+      throw const CustomStockImageException(CustomStockImageFailure.invalid);
     } finally {
       image?.dispose();
       codec?.dispose();

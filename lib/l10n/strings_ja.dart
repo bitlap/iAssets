@@ -1,6 +1,14 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "imageTooLarge": "画像は20 MB以下にしてください",
+  "imageInvalid": "画像を読み込めません。有効な画像ファイルを選択してください。",
+  "syncAccountChanged": "iCloudアカウントが変更されました。同期は一時停止中です。",
+  "syncUseAccount": "このアカウントで同期",
+  "syncAccountMergeWarning":
+      "端末のデータを現在のiCloudアカウントと統合します。ご自身のアカウントであることを確認してください。",
+  "syncTradeConflict": "同時に記録された取引が競合しています。「同期と復元」で記録を確認してから操作してください。",
+
   "syncProfitHistory": "損益履歴",
   "syncDailyProfits": "日次損益履歴",
   "syncIntradayProfits": "日中損益履歴",

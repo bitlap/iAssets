@@ -1,6 +1,15 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "imageTooLarge": "ছবির আকার ২০ MB বা কম হতে হবে",
+  "imageInvalid": "ছবিটি পড়া যাচ্ছে না। একটি বৈধ ছবির ফাইল বেছে নিন।",
+  "syncAccountChanged": "আপনার iCloud অ্যাকাউন্ট বদলেছে। সিঙ্ক স্থগিত আছে।",
+  "syncUseAccount": "এই অ্যাকাউন্টে সিঙ্ক করুন",
+  "syncAccountMergeWarning":
+      "স্থানীয় ডেটা বর্তমান iCloud অ্যাকাউন্টের সঙ্গে একত্রিত হবে। নিশ্চিত করুন যে অ্যাকাউন্টটি আপনার।",
+  "syncTradeConflict":
+      "একই সময়ের লেনদেনে দ্বন্দ্ব রয়েছে। এগোনোর আগে সিঙ্ক ও পুনরুদ্ধারে রেকর্ড দেখুন।",
+
   "syncProfitHistory": "লাভ/ক্ষতির ইতিহাস",
   "syncDailyProfits": "দৈনিক লাভ/ক্ষতির ইতিহাস",
   "syncIntradayProfits": "দিনের মধ্যে লাভ/ক্ষতির ইতিহাস",

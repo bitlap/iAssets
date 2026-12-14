@@ -17,6 +17,8 @@ class ReliableProfitStore {
     void Function(Object?)? onCloudError,
     Future<String> Function()? deviceIdentity,
     Future<void> Function(String, String, String)? writeReplica,
+    Future<String> Function(String, String)? readReplica,
+    Future<String> Function(String)? readCloudLegacy,
   }) {
     _store = ReplicatedFileStore(
       directory,
@@ -25,6 +27,7 @@ class ReliableProfitStore {
       onCloudError: onCloudError,
       deviceIdentity: deviceIdentity,
       writeReplica: writeReplica,
+      readReplica: readReplica,
       validateEntities: validateEntities,
       readLegacy: () async {
         final result = <String, Object?>{};
@@ -39,7 +42,12 @@ class ReliableProfitStore {
             source = File('${_store.cloudDirectory}/$file');
           }
           if (!await source.exists()) continue;
-          final raw = jsonDecode(await source.readAsString());
+          final content =
+              source.path == '${_store.cloudDirectory}/$file' &&
+                  readCloudLegacy != null
+              ? await readCloudLegacy(file)
+              : await source.readAsString();
+          final raw = jsonDecode(content);
           if (kind == 'baseline') {
             if (raw is! Map) throw const FormatException('Invalid baseline');
             final value = raw.cast<String, dynamic>();

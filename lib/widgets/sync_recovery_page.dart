@@ -766,6 +766,35 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                         : CenterToast.reason(_error!),
                     style: TextStyles.bodyRegular,
                   ),
+                  if (enabled && IcloudStorage.accountChangePending) ...[
+                    const SizedBox(height: AppLayout.sectionGap),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton.icon(
+                        icon: const Icon(
+                          Icons.account_circle_outlined,
+                          size: 18,
+                        ),
+                        label: Text(L10n.t('syncUseAccount')),
+                        onPressed: _busy
+                            ? null
+                            : () async {
+                                if (await _confirm(
+                                  L10n.t('syncUseAccount'),
+                                  Text(
+                                    L10n.t('syncAccountMergeWarning'),
+                                    style: TextStyles.bodyRegular,
+                                  ),
+                                  action: L10n.t('syncUseAccount'),
+                                )) {
+                                  await _run(
+                                    IcloudStorage.confirmCurrentAccount,
+                                  );
+                                }
+                              },
+                      ),
+                    ),
+                  ],
                   if (enabled) ...[
                     const SizedBox(height: AppLayout.sectionGap),
                     _syncTime('syncLastSuccess', _history.completedAt),

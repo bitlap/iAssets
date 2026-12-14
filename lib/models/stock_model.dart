@@ -29,6 +29,7 @@ class StockModel {
   String get currency =>
       _currency ?? CurrencyUtil.currencyForMarket(marketType);
   final String secid; // 东方财富 secid（用于获取行情）
+  final bool hasTradeConflict;
   final bool isCustom; // 自定义股票不参与在线行情刷新
 
   StockModel({
@@ -49,6 +50,7 @@ class StockModel {
     this._currency,
     required this.secid,
     this.isCustom = false,
+    this.hasTradeConflict = false,
   }) : originalCompanyName = companyName,
        marketType = isCustom
            ? marketType
@@ -73,6 +75,7 @@ class StockModel {
     String? currency,
     String? secid,
     bool? isCustom,
+    bool? hasTradeConflict,
   }) {
     return StockModel(
       symbol: symbol ?? this.symbol,
@@ -94,6 +97,7 @@ class StockModel {
       currency: currency ?? this.currency,
       secid: secid ?? this.secid,
       isCustom: isCustom ?? this.isCustom,
+      hasTradeConflict: hasTradeConflict ?? this.hasTradeConflict,
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'stock_ledger.dart';
+import 'replicated_document.dart';
 import 'package:flutter/foundation.dart';
 import '../../utils/custom_stock_image.dart';
 import 'dart:convert';
@@ -18,7 +20,10 @@ class ReliableStockStore {
     void Function(Object?)? onCloudError,
     Future<String> Function()? deviceIdentity,
     Future<void> Function(String, String, String)? writeReplica,
+    Future<String> Function(String, String)? readReplica,
+    Future<String> Function(String)? readCloudLegacy,
   }) {
+    _readCloudLegacy = readCloudLegacy;
     _store = ReplicatedFileStore(
       directory,
       stockStateFile,
@@ -26,10 +31,20 @@ class ReliableStockStore {
       onCloudError: onCloudError,
       deviceIdentity: deviceIdentity,
       writeReplica: writeReplica,
+      readReplica: readReplica,
       validateEntities: (entities) {
         StockSnapshot.fromEntities(entities);
+        StockLedger.validate(entities);
       },
       readLegacy: _legacy,
+      mergeDocuments: StockLedger.merge,
+      beforeUpdate: StockLedger.validateChange,
+      conflictError: (doc) =>
+          doc.records.keys.any(
+            (id) => id.startsWith('operation/') && doc.needsResolution(id),
+          )
+          ? const StockTradeConflictException()
+          : const SyncConflictException(),
       compatibilityFiles: (entities, revision) {
         final snapshot = StockSnapshot.fromEntities(
           entities,
@@ -43,6 +58,7 @@ class ReliableStockStore {
     );
   }
   final String directory;
+  Future<String> Function(String)? _readCloudLegacy;
   late final ReplicatedFileStore _store;
   void resetDeviceIdentity() => _store.resetDeviceIdentity();
   set cloudDirectory(String? value) => _store.cloudDirectory = value;
@@ -66,7 +82,11 @@ class ReliableStockStore {
           FileSystemEntityType.notFound) {
         return [];
       }
-      final raw = jsonDecode(await File('$source/$name').readAsString());
+      final content =
+          source == _store.cloudDirectory && _readCloudLegacy != null
+          ? await _readCloudLegacy!(name)
+          : await File('$source/$name').readAsString();
+      final raw = jsonDecode(content);
       if (raw is! List || raw.any((e) => e is! Map)) {
         throw const FormatException('Invalid legacy stock file');
       }

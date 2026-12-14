@@ -77,6 +77,10 @@ class SyncConflictException implements Exception {
   const SyncConflictException();
 }
 
+class StockTradeConflictException extends SyncConflictException {
+  const StockTradeConflictException();
+}
+
 class ReplicatedDocument {
   final Map<String, List<RecordVersion>> records;
   // 仅保存在本机；提交云端成功后清除，不能随副本传播。
@@ -184,7 +188,15 @@ class ReplicatedDocument {
               storageFingerprint(current.value) !=
                   storageFingerprint(value.value)),
     );
-    if (active.length <= 1 && local.isEmpty) return [];
+    final all = [...active, ...local];
+    final distinct = {
+      for (final v in all)
+        storageFingerprint({
+          'deleted': v.deleted,
+          if (!v.deleted) 'value': v.value,
+        }),
+    };
+    if (distinct.length <= 1) return [];
     return {
       for (final value in [...active, ...local]) value.fingerprint: value,
     }.values.toList();

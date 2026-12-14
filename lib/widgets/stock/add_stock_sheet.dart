@@ -218,7 +218,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
       if (file == null) return null;
       final length = await file.length();
       if (length != null && length > CustomStockImage.maxSourceBytes) {
-        throw const FormatException('Invalid custom stock image size');
+        throw const CustomStockImageException(CustomStockImageFailure.tooLarge);
       }
       return file.readAsBytes();
     });
@@ -233,9 +233,13 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
         final normalized = await CustomStockImage.normalize(bytes);
         if (mounted) setState(() => _imageBytes = normalized);
       }
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
-        CenterToast.error(context, StockConfig.customStockImageFailed);
+        CenterToast.failure(
+          context,
+          error,
+          message: StockConfig.customStockImageFailed,
+        );
       }
     } finally {
       if (mounted) setState(() => _pickingImage = false);

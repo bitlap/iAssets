@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "imageTooLarge": "Afbeeldingen mogen maximaal 20 MB zijn",
+  "imageInvalid":
+      "Deze afbeelding kan niet worden gelezen. Kies een geldig afbeeldingsbestand.",
+  "syncAccountChanged":
+      "Je iCloud-account is gewijzigd. Synchronisatie is gepauzeerd.",
+  "syncUseAccount": "Synchroniseer met dit account",
+  "syncAccountMergeWarning":
+      "Lokale gegevens worden samengevoegd met het huidige iCloud-account. Bevestig dat dit jouw account is.",
+  "syncTradeConflict":
+      "Gelijktijdige transacties conflicteren. Controleer de records bij Synchronisatie en herstel voordat je verdergaat.",
+
   "syncProfitHistory": "Winst-/verliesgeschiedenis",
   "syncDailyProfits": "Dagelijkse winst-/verliesgeschiedenis",
   "syncIntradayProfits": "Intradag winst-/verliesgeschiedenis",

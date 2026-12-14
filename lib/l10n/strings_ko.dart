@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "imageTooLarge": "이미지는 20 MB 이하여야 합니다",
+  "imageInvalid": "이미지를 읽을 수 없습니다. 유효한 이미지 파일을 선택하세요.",
+  "syncAccountChanged": "iCloud 계정이 변경되어 동기화가 일시 중지되었습니다.",
+  "syncUseAccount": "이 계정으로 동기화",
+  "syncAccountMergeWarning": "기기 데이터를 현재 iCloud 계정과 병합합니다. 본인 계정인지 확인하세요.",
+  "syncTradeConflict": "동시 거래 기록이 충돌합니다. 동기화 및 복구에서 기록을 확인한 후 거래하세요.",
+
   "syncProfitHistory": "손익 기록",
   "syncDailyProfits": "일별 손익 기록",
   "syncIntradayProfits": "일중 손익 기록",

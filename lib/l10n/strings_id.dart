@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
+  "imageTooLarge": "Ukuran gambar maksimal 20 MB",
+  "imageInvalid":
+      "Gambar ini tidak dapat dibaca. Pilih berkas gambar yang valid.",
+  "syncAccountChanged": "Akun iCloud Anda berubah. Sinkronisasi dijeda.",
+  "syncUseAccount": "Sinkronkan dengan akun ini",
+  "syncAccountMergeWarning":
+      "Data lokal akan digabungkan dengan akun iCloud saat ini. Pastikan akun ini milik Anda.",
+  "syncTradeConflict":
+      "Transaksi bersamaan bertentangan. Tinjau catatan di Sinkronisasi dan Pemulihan sebelum melanjutkan.",
+
   "syncProfitHistory": "Riwayat laba/rugi",
   "syncDailyProfits": "Riwayat laba/rugi harian",
   "syncIntradayProfits": "Riwayat laba/rugi intrahari",

@@ -1,6 +1,16 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "imageTooLarge": "Obrázky mohou mít nejvýše 20 MB",
+  "imageInvalid": "Obrázek nelze přečíst. Vyberte platný soubor obrázku.",
+  "syncAccountChanged":
+      "Váš účet iCloud se změnil. Synchronizace je pozastavena.",
+  "syncUseAccount": "Synchronizovat s tímto účtem",
+  "syncAccountMergeWarning":
+      "Místní data budou sloučena s aktuálním účtem iCloud. Potvrďte, že účet patří vám.",
+  "syncTradeConflict":
+      "Souběžné obchody jsou v konfliktu. Před pokračováním zkontrolujte záznamy v části synchronizace a obnovení.",
+
   "syncProfitHistory": "Historie zisků a ztrát",
   "syncDailyProfits": "Denní historie zisků a ztrát",
   "syncIntradayProfits": "Vnitrodenní historie zisků a ztrát",

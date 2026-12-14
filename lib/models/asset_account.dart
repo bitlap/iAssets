@@ -224,7 +224,7 @@ class TimeDeposit extends AssetBase {
       name: name,
       categoryId: categoryId,
       createdAt: createdAt,
-      updatedAt: asOf,
+      updatedAt: start,
       principal: amount,
       annualRate: annualRate,
       startDate: start,

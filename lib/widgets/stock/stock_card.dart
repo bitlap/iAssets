@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
 import '../common/app_tap_surface.dart';
@@ -113,6 +114,15 @@ class StockCard extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (stock.hasTradeConflict) ...[
+                    const SizedBox(height: AppLayout.listItemGap),
+                    Text(
+                      L10n.t('syncTradeConflict'),
+                      style: TextStyles.bodySmall.copyWith(
+                        color: AppColors.accent,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: AppLayout.listItemGap),
                   StockColumns(
                     name: Row(

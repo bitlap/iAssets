@@ -1,6 +1,15 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "imageTooLarge": "Ảnh phải có dung lượng tối đa 20 MB",
+  "imageInvalid": "Không thể đọc ảnh này. Hãy chọn tệp ảnh hợp lệ.",
+  "syncAccountChanged": "Tài khoản iCloud đã thay đổi. Đồng bộ đã tạm dừng.",
+  "syncUseAccount": "Đồng bộ với tài khoản này",
+  "syncAccountMergeWarning":
+      "Dữ liệu cục bộ sẽ được hợp nhất với tài khoản iCloud hiện tại. Hãy xác nhận tài khoản này thuộc về bạn.",
+  "syncTradeConflict":
+      "Các giao dịch đồng thời xung đột. Hãy xem lại bản ghi trong Đồng bộ và khôi phục trước khi tiếp tục.",
+
   "syncProfitHistory": "Lịch sử lãi/lỗ",
   "syncDailyProfits": "Lịch sử lãi/lỗ hằng ngày",
   "syncIntradayProfits": "Lịch sử lãi/lỗ trong ngày",

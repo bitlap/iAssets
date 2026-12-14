@@ -38,7 +38,7 @@ void main() {
     });
     Future<void> tick() async {
       await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        () => Future<void>.delayed(const Duration(milliseconds: 1)),
       );
       await tester.pump();
     }
@@ -49,7 +49,7 @@ void main() {
         home: Scaffold(body: StockPortfolioPage(key: key)),
       ),
     );
-    for (var i = 0; i < 100 && key.currentState!.stocks.isEmpty; i++) {
+    for (var i = 0; i < 1000 && key.currentState!.stocks.isEmpty; i++) {
       await tick();
     }
     await tester.pumpAndSettle();
@@ -81,7 +81,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('position-save')));
     for (
       var i = 0;
-      i < 100 && find.text(L10n.t('operationStorageError')).evaluate().isEmpty;
+      i < 1000 && find.text(L10n.t('operationStorageError')).evaluate().isEmpty;
       i++
     ) {
       await tick();
@@ -99,7 +99,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('position-save')));
     for (
       var i = 0;
-      i < 100 && find.byType(PositionAdjustmentSheet).evaluate().isNotEmpty;
+      i < 1000 && find.byType(PositionAdjustmentSheet).evaluate().isNotEmpty;
       i++
     ) {
       await tick();
@@ -126,5 +126,6 @@ void main() {
     });
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 4));
+    await drainTestStorage(tester);
   });
 }

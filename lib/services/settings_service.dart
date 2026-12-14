@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'serde/storage_transaction.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show Locale, PlatformDispatcher;
@@ -47,7 +49,21 @@ class SettingsService {
   static int _pendingWrites = 0, _generation = 0;
   static bool get hasPendingWrites => _pendingWrites != 0;
   static int get syncGeneration => _generation;
-  static Future<void> flushWrites() => _writes;
+  static final _exclusiveKey = Object();
+  static bool get _exclusive => Zone.current[_exclusiveKey] == true;
+  static Future<void> flushWrites() => _exclusive ? Future.value() : _writes;
+
+  /// 将整包导入排进设置写队列；事务内写入可重入，外部写入等待完整导入结束。
+  static Future<T> exclusive<T>(Future<T> Function() action) {
+    if (_exclusive) return action();
+    final before = _writes;
+    final future = () async {
+      await before;
+      return runZoned(action, zoneValues: {_exclusiveKey: true});
+    }();
+    _writes = future.then<void>((_) {}, onError: (Object _, StackTrace _) {});
+    return future;
+  }
 
   /// 已同步文档不再反写；读取期间有本机提交时丢弃过时的缓存发布。
   static bool acceptSynchronized(
@@ -94,6 +110,13 @@ class SettingsService {
   }
 
   static Future<Map<String, dynamic>> _load() async {
+    // 已加载的设置继续使用内存快照；有事务工作时才排队，导入不会暴露中间值。
+    if (_cache != null && !StorageTransaction.hasPendingWork) return _cache!;
+    final path = await _getPath();
+    return StorageTransaction.guard(path, _loadUnlocked);
+  }
+
+  static Future<Map<String, dynamic>> _loadUnlocked() async {
     if (_cache != null) return _cache!;
     final path = await _getPath();
     final file = File('$path/settings.json');
@@ -122,7 +145,7 @@ class SettingsService {
     if (_cache == null) return Future.value();
     final desired = _copy(_cache!);
     final previous = _copy(_persisted ?? {});
-    final before = _writes;
+    final before = _exclusive ? Future<void>.value() : _writes;
     _pendingWrites++;
     final future = () async {
       await before;
@@ -143,13 +166,13 @@ class SettingsService {
         _pendingWrites--;
       }
     }();
-    _writes = future.catchError((Object _) {});
+    if (!_exclusive) _writes = future.catchError((Object _) {});
     return future;
   }
 
   /// 强制重载文件（iCloud 同步后调用）
   static Future<void> reload() async {
-    await _writes;
+    await flushWrites();
     _cache = null;
     await _load();
   }

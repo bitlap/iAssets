@@ -1,6 +1,15 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "imageTooLarge": "Görseller en fazla 20 MB olmalıdır",
+  "imageInvalid": "Bu görsel okunamıyor. Geçerli bir görsel dosyası seçin.",
+  "syncAccountChanged": "iCloud hesabınız değişti. Eşzamanlama duraklatıldı.",
+  "syncUseAccount": "Bu hesapla eşzamanla",
+  "syncAccountMergeWarning":
+      "Yerel veriler geçerli iCloud hesabıyla birleştirilecek. Bu hesabın size ait olduğunu doğrulayın.",
+  "syncTradeConflict":
+      "Eşzamanlı işlemler çakışıyor. Devam etmeden önce Eşzamanlama ve Kurtarma bölümündeki kayıtları inceleyin.",
+
   "syncProfitHistory": "Kâr/zarar geçmişi",
   "syncDailyProfits": "Günlük kâr/zarar geçmişi",
   "syncIntradayProfits": "Gün içi kâr/zarar geçmişi",
