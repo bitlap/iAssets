@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "guideTitle": "Kullanım kılavuzu",
+  "guideStart": "iAssets’e hoş geldiniz",
+  "guideSkip": "Atla",
+  "guideCurrency": "Farklı para birimlerindeki varlıkları toplamak için",
+  "guideStock": "Hisse arayın veya pozisyonu elle girin",
+  "guideCash": "Bakiyeyi ve para birimini girin",
+  "guideDividend": "Ödeme tarihlerini kontrol edip alınan temettüleri kaydedin",
+  "demoTitle": "Demo portföy",
+  "guideDemo": "Örnek veriler çıkışta silinir",
+  "demoHint": "Örnekler gerçek varlıklarınızı etkilemez",
+  "demoExit": "Çık ve temizle",
+  "demoCleared": "Demo verileri silindi",
+  "demoCrypto": "Demoda yalnızca örnek hesaplar kullanılabilir",
   "closedPositions": "Kapanan pozisyonlar",
   "closedDetails": "Kapanış ayrıntıları",
   "closedNet": "Net satış tutarı",

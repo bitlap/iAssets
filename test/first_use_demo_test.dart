@@ -1,0 +1,226 @@
+import 'dart:io';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/models/asset_account.dart';
+import 'package:assets/models/stock_model.dart';
+import 'package:assets/models/dividend_announcement.dart';
+import 'package:assets/services/demo/demo_portfolio.dart';
+import 'package:assets/services/demo/demo_sources.dart';
+import 'package:assets/services/first_use.dart';
+import 'package:assets/services/pro_service.dart';
+import 'package:assets/utils/dividend_analysis.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/section_title.dart';
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:assets/widgets/common/currency_selector.dart';
+import 'package:assets/widgets/usage_guide.dart';
+import 'package:assets/widgets/stock/company_action_notice.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => L10n.applyLanguage('zh'));
+  test(
+    'First use is local, once only, and never inferred from an empty position list',
+    () async {
+      for (final existing in [true, false]) {
+        final dir = Directory.systemTemp.createTempSync('guide-test');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        final docs = Directory('${dir.path}/docs')..createSync();
+        if (existing) {
+          File('${docs.path}/settings.json').writeAsStringSync('{}');
+        }
+        expect(await FirstUse.claim(documents: docs, support: dir), !existing);
+        expect(await FirstUse.claim(documents: docs, support: dir), false);
+      }
+    },
+  );
+  test(
+    'Practice data is per route and uses normal announcements, ledger and receipt rules',
+    () async {
+      final now = DateTime.now();
+      final pro = ProService.instance.isPro;
+      final demo = DemoPortfolio(now);
+      final next = DemoPortfolio(now);
+      final service = DemoDividends(now);
+      addTearDown(service.dispose);
+      final snapshot = await demo.loadStockSnapshot();
+      final apple = snapshot.stocks.first;
+      final records = snapshot.operations['AAPL']!;
+      final announcements = (await service.fetch(apple)).announcements;
+      final row = upcomingDividendActions(
+        apple,
+        records,
+        [],
+        announcements,
+      ).single;
+      final item = CompanyActionItem.forDividend(row, () {});
+      expect(item.title, contains('每股派息金额'));
+      expect(item.subtitle, contains('派息日'));
+      final receipt = DividendRecord(
+        date: now,
+        amount: row.amount!,
+        shares: apple.shares,
+        currency: 'USD',
+        announcementId: row.id,
+      );
+      final updated = await demo.saveDividendRecords({
+        ...snapshot.dividends,
+        'AAPL': [receipt],
+      }, base: snapshot);
+      expect(
+        upcomingDividendActions(
+          apple,
+          records,
+          updated.dividends['AAPL']!,
+          announcements,
+        ),
+        isEmpty,
+      );
+      expect(updated.closed, snapshot.closed);
+      expect((await next.loadStockSnapshot()).dividends['AAPL']!.length, 4);
+      await demo.saveOperationRecords({
+        ...updated.operations,
+        'AAPL': [
+          ...records,
+          OperationRecord(
+            date: now,
+            type: records.first.type,
+            amount: 180,
+            shares: 3,
+            description: '',
+            action: TradeAction.add,
+          ),
+        ],
+      }, base: updated);
+      expect((await demo.loadStockSnapshot()).stocks.first.shares, 23);
+      expect((await next.loadStockSnapshot()).stocks.first.shares, 20);
+      demo.estimates[row.id] = const DividendEstimateOverride(
+        shares: 4,
+        taxRate: .1,
+      );
+      expect(next.estimates, isEmpty);
+      final assets = await demo.loadAssets();
+      (assets.first as CashAccount).balance = 55;
+      await demo.saveAssets(assets);
+      final activity = await demo.loadAssetActivity();
+      expect(activity.last.before?['balance'], 3200);
+      await demo.annotateAssetActivity(activity.last.id, 'practice');
+      expect((await demo.loadAssetActivity()).last.note, 'practice');
+      await demo.saveAssets([]);
+      expect(await demo.loadAssets(), isEmpty);
+      expect(await next.loadAssets(), hasLength(3));
+      expect(
+        (await next.loadAssetActivity()).every((r) => r.note.isEmpty),
+        true,
+      );
+      await demo.crypto.refresh();
+      expect(demo.crypto.storageError, isNull);
+      expect(demo.crypto.errors, isEmpty);
+      expect(demo.crypto.totalUsd.toDouble(), 2536);
+      expect(ProService.instance.isPro, pro);
+      demo.crypto.dispose();
+    },
+  );
+  testWidgets('Localized guide and demo exit stay reachable with large text', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    addTearDown(() => L10n.applyLanguage('zh'));
+    for (final (index, locale) in L10n.languages.keys.indexed) {
+      L10n.applyLanguage(locale);
+      final brightness = Brightness.values[index % 2];
+      AppColors.applyBrightness(brightness);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(locale),
+          locale: L10n.currentLocale,
+          supportedLocales: L10n.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: AppTheme.data(brightness),
+          home: Scaffold(
+            body: Builder(
+              builder: (ctx) => Column(
+                children: [
+                  AnimatedHomeHeader(
+                    page: 0,
+                    analysisTitle: L10n.t('analysisTitle'),
+                    stockTitle: L10n.t('tabStock'),
+                    stockSubtitle: '',
+                    cryptoTitle: L10n.t('cryptoTitle'),
+                    cryptoSubtitle: '',
+                    assetTitle: L10n.t('tabAsset'),
+                    assetSubtitle: '',
+                    onBackup: () {},
+                    onSettings: () {},
+                    onPrivacy: () {},
+                    onExitDemo: () => showUsageGuide(ctx, 'USD', first: true),
+                  ),
+                  const Expanded(child: SizedBox()),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(L10n.t('demoExit')));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(L10n.t('guideSkip')).hitTestable(),
+        findsOneWidget,
+        reason: locale,
+      );
+      await tester.tap(find.text(L10n.t('guideSkip')));
+      await tester.pumpAndSettle();
+    }
+  });
+  for (final size in [const Size(320, 568), const Size(1180, 820)]) {
+    testWidgets(
+      'Guide supports large text, skip and full sheet width at $size',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        GuideChoice? choice;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(Brightness.light),
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () async {
+                    choice = await showUsageGuide(context, 'USD', first: true);
+                  },
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        expect(tester.getSize(find.byType(BottomSheet)).width, size.width);
+        expect(find.byType(CurrencySelectorButton), findsOneWidget);
+        await tester.tap(find.text('跳过'));
+        await tester.pumpAndSettle();
+        expect(choice, isNull);
+        expect(find.text('跳过'), findsNothing);
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('演示组合'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('演示组合'));
+        await tester.pumpAndSettle();
+        expect(choice?.action, GuideAction.demo);
+      },
+    );
+  }
+}

@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
+  "guideTitle": "دليل الاستخدام",
+  "guideStart": "مرحبًا بك في iAssets",
+  "guideSkip": "تخطي",
+  "guideCurrency": "لجمع قيم الأصول بعملات مختلفة",
+  "guideStock": "ابحث عن سهم أو أدخل حيازتك يدويًا",
+  "guideCash": "أدخل الرصيد والعملة",
+  "guideDividend": "تحقق من مواعيد الدفع وسجّل توزيعات الأرباح عند استلامها",
+  "demoTitle": "محفظة تجريبية",
+  "guideDemo": "تُمسح البيانات التجريبية عند الخروج",
+  "demoHint": "بيانات تجريبية لا تؤثر على أصولك",
+  "demoExit": "خروج ومسح",
+  "demoCleared": "تم مسح البيانات التجريبية",
+  "demoCrypto": "تتوفر حسابات تجريبية فقط في هذا الوضع",
   "closedPositions": "المراكز المغلقة",
   "closedDetails": "تفاصيل الإغلاق",
   "closedNet": "صافي البيع",

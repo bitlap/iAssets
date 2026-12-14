@@ -22,6 +22,7 @@ class CompanyActionItem {
   final DateTime date;
   final IconData icon;
   final Color color;
+  final VoidCallback? onDismiss;
   final VoidCallback onTap;
   final CorporateAction? split;
   const CompanyActionItem({
@@ -32,6 +33,7 @@ class CompanyActionItem {
     required this.icon,
     required this.color,
     required this.onTap,
+    this.onDismiss,
     this.split,
   });
   factory CompanyActionItem.forSplit(
@@ -102,7 +104,14 @@ class CompanyActionNotice extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Icon(Icons.chevron_right, size: 18, color: item.color),
+            if (item.onDismiss != null)
+              IconButton(
+                onPressed: item.onDismiss,
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                icon: Icon(Icons.close, size: 18, color: item.color),
+              )
+            else
+              Icon(Icons.chevron_right, size: 18, color: item.color),
           ],
         ),
       ),

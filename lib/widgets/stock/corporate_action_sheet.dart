@@ -1,3 +1,4 @@
+import '../common/demo_scope.dart';
 import 'company_action_notice.dart';
 export 'company_action_notice.dart'
     show corporateActionLabel, corporateActionRatio, CorporateActionNotice;
@@ -118,25 +119,26 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
         ),
       ],
       const SizedBox(height: 8),
-      Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: TextButton.icon(
-          onPressed: () async {
-            try {
-              if (!await launchUrl(
-                Uri.parse(event.sourceUrl),
-                mode: LaunchMode.externalApplication,
-              )) {
-                throw StateError('Source unavailable');
+      if (DemoScope.read(context) == null)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: () async {
+              try {
+                if (!await launchUrl(
+                  Uri.parse(event.sourceUrl),
+                  mode: LaunchMode.externalApplication,
+                )) {
+                  throw StateError('Source unavailable');
+                }
+              } catch (error) {
+                if (context.mounted) CenterToast.failure(context, error);
               }
-            } catch (error) {
-              if (context.mounted) CenterToast.failure(context, error);
-            }
-          },
-          icon: const Icon(Icons.open_in_new, size: 16),
-          label: Text(L10n.t('analysisViewSource')),
+            },
+            icon: const Icon(Icons.open_in_new, size: 16),
+            label: Text(L10n.t('analysisViewSource')),
+          ),
         ),
-      ),
     ];
     if (!widget.readOnly) {
       fields.add(

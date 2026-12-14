@@ -1,3 +1,4 @@
+import '../common/demo_scope.dart';
 import '../../services/serde/closed_position.dart';
 import 'closed_positions_page.dart';
 import '../../models/dividend_announcement.dart';
@@ -5,6 +6,7 @@ import '../../services/dividend_announcement_service.dart';
 import '../../utils/dividend_analysis.dart';
 import '../dividend/dividend_announcement_sheet.dart';
 import 'company_action_carousel.dart';
+import 'company_action_notice.dart' show CompanyActionNotice;
 import '../../services/serde/converters.dart' show recordsToJson;
 import '../../services/serde/replicated_document.dart' show storageFingerprint;
 import '../../models/corporate_action.dart';
@@ -51,6 +53,8 @@ import '../pro/pro_page.dart';
 
 /// 股票持仓主页 - 仅负责状态管理和页面组装
 class StockPortfolioPage extends StatefulWidget {
+  final VoidCallback? onGuide;
+  final ValueChanged<bool>? onFirstTrade;
   final String selectedCurrency;
   final CorporateActionService? corporateActionService;
   final DividendAnnouncementService? dividendService;
@@ -60,6 +64,8 @@ class StockPortfolioPage extends StatefulWidget {
   const StockPortfolioPage({
     super.key,
     this.corporateActionService,
+    this.onGuide,
+    this.onFirstTrade,
     this.dividendService,
     this.selectedCurrency = AppConfig.defaultCurrency,
     this.onCurrencyChanged,
@@ -72,6 +78,37 @@ class StockPortfolioPage extends StatefulWidget {
 
 class StockPortfolioPageState extends State<StockPortfolioPage>
     with WidgetsBindingObserver, AutomaticKeepAliveClientMixin {
+  late final _demo = DemoScope.read(context);
+  late final _readStocks =
+      _demo?.loadStockSnapshot ?? IcloudStorage.loadStockSnapshot;
+  late final _commit = _demo?.commitStocks ?? IcloudStorage.commitStocks;
+  late final _saveOperations =
+      _demo?.saveOperationRecords ?? IcloudStorage.saveOperationRecords;
+  late final _saveDividends =
+      _demo?.saveDividendRecords ?? IcloudStorage.saveDividendRecords;
+  CompanyActionItem? _hint;
+  void showGuideHint({required bool closed, required VoidCallback onTap}) {
+    if (!mounted) return;
+    void dismiss() => setState(() => _hint = null);
+    setState(
+      () => _hint = CompanyActionItem(
+        id: 'guide',
+        date: DateTime.now(),
+        color: AppColors.accent,
+        icon: closed
+            ? Icons.account_balance_wallet_outlined
+            : Icons.calendar_month_outlined,
+        title: L10n.t(closed ? 'titleAddCash' : 'analysisCalendar'),
+        subtitle: L10n.t(closed ? 'entryCashHint' : 'guideDividend'),
+        onTap: () {
+          dismiss();
+          onTap();
+        },
+        onDismiss: dismiss,
+      ),
+    );
+  }
+
   // 状态
   List<StockModel> stocks = [];
   bool _stocksLoaded = false;
@@ -231,7 +268,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     try {
       await _refreshInFlight;
       await _saveAll();
-      final latest = await IcloudStorage.loadStockSnapshot();
+      final latest = await _readStocks();
       final matches = latest.stocks.where((s) => s.symbol == original.symbol);
       if (matches.length != 1) throw PositionChangedException();
       final stock = matches.single;
@@ -276,7 +313,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         applied: applied,
         now: DateTime.now(),
       );
-      final committed = await IcloudStorage.saveOperationRecords({
+      final committed = await _saveOperations({
         ...latest.operations,
         stock.symbol: [record, ...records],
       }, base: latest);
@@ -320,7 +357,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             await _saveAll();
             if (!mounted || !_canUseStock(stock)) return;
             final updated = [...?_dividendRecords[stock.symbol], record];
-            final committed = await IcloudStorage.saveDividendRecords({
+            final committed = await _saveDividends({
               ..._dividendRecords,
               stock.symbol: updated,
             }, base: _storageBase);
@@ -387,6 +424,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   @override
   void initState() {
     super.initState();
+    if (_demo != null) {
+      selectedCurrency = widget.selectedCurrency;
+      _reloadAfterRecovery();
+      return;
+    }
     WidgetsBinding.instance.addObserver(this);
     IcloudStorage.dataRevision.addListener(_reloadAfterRecovery);
     StockDataManager.loadSettings()
@@ -453,7 +495,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   Future<void> _syncStockData() async {
-    final snapshot = await IcloudStorage.loadStockSnapshot();
+    final snapshot = await _readStocks();
     final data = (snapshot.stocks, snapshot.operations, snapshot.dividends);
     if (!mounted) return;
     _storageBase = snapshot;
@@ -482,7 +524,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   /// 加载今日盈亏基线
   Future<void> _loadTodayBaseline() async {
-    final baseline = await StockDataManager.loadTodayBaseline();
+    final baseline =
+        await (_demo?.loadTodayBaseline ??
+            StockDataManager.loadTodayBaseline)();
     if (!mounted) return;
     setState(() => _todayBaseline = baseline?.$2 ?? 0);
   }
@@ -514,7 +558,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       // 循环处理：保存期间的任何新编辑会重新置脏，确保不丢失
       while (_dataDirty) {
         _dataDirty = false;
-        final committed = await IcloudStorage.commitStocks(
+        final committed = await _commit(
           stocks,
           _operationRecords,
           _dividendRecords,
@@ -571,6 +615,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 统一刷新：同步云端→推送本地脏数据→拉取汇率→加载股票→拉取行情
   Future<void> _manualRefresh() async {
     try {
+      if (_demo != null) {
+        await _syncStockData();
+        if (mounted) CenterToast.success(context, L10n.t('operationCompleted'));
+        return;
+      }
       _queryCompanyActions(force: true);
       await _refreshAll();
       if (!mounted) return;
@@ -591,7 +640,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   Future<void> _refreshAll() {
-    if (!_isForeground || !mounted || _positionSaving) return Future.value();
+    if (_demo != null || !_isForeground || !mounted || _positionSaving) {
+      return Future.value();
+    }
     if (_refreshInFlight != null) return _refreshInFlight!;
     final future = _performRefresh();
     _refreshInFlight = future;
@@ -683,7 +734,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       });
 
   Future<void> _recordProfitOnPaused() async {
-    if (_positionSaving) return;
+    if (_demo != null || _positionSaving) return;
     await StockDataManager.fetchExchangeRates(_exchangeRateService);
     stocks = await StockDataManager.fetchQuotesAndSave(
       _quoteService,
@@ -791,7 +842,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   bool _canUseStock(StockModel stock) {
-    if (!stock.isCustom || ProService.instance.isPro) return true;
+    if (_demo != null || !stock.isCustom || ProService.instance.isPro) {
+      return true;
+    }
     unawaited(showProPage(context, reason: ProReason.customStock));
     return false;
   }
@@ -809,7 +862,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     try {
       await _refreshInFlight;
       await _saveAll();
-      final committed = await IcloudStorage.commitStocks(
+      final firstOpen =
+          stocks.isEmpty && closedPositions.isEmpty && nextStocks.isNotEmpty;
+      final firstClose = closedPositions.isEmpty && closed?.isNotEmpty == true;
+      final committed = await _commit(
         nextStocks,
         nextOperations,
         nextDividends,
@@ -833,6 +889,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           ..addAll(committed.dividends);
       });
       widget.onHeaderChanged?.call();
+      if (firstOpen || firstClose) widget.onFirstTrade?.call(firstClose);
     } finally {
       _positionSaving = false;
     }
@@ -992,7 +1049,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   void _showRecordsDialog(StockModel stock) {
-    if (stock.isCustom && !ProService.instance.isPro) {
+    if (_demo == null && stock.isCustom && !ProService.instance.isPro) {
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
@@ -1026,10 +1083,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           }
           records.removeAt(index);
           final next = {..._dividendRecords, symbol: records};
-          final committed = await IcloudStorage.saveDividendRecords(
-            next,
-            base: _storageBase,
-          );
+          final committed = await _saveDividends(next, base: _storageBase);
           if (mounted) {
             _publishCommitted(committed);
             widget.onHeaderChanged?.call();
@@ -1044,7 +1098,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             throw StateError('Dividend unavailable');
           }
           list[index] = updated;
-          final committed = await IcloudStorage.saveDividendRecords({
+          final committed = await _saveDividends({
             ..._dividendRecords,
             symbol: list,
           }, base: _storageBase);
@@ -1057,7 +1111,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   void _showMoreOptions(StockModel stock) {
-    if (stock.isCustom && !ProService.instance.isPro) {
+    if (_demo == null && stock.isCustom && !ProService.instance.isPro) {
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
@@ -1134,7 +1188,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         adjustment: correction,
       );
       final updatedRecords = [record, ...records];
-      final committed = await IcloudStorage.saveOperationRecords({
+      final committed = await _saveOperations({
         ..._operationRecords,
         current.symbol: updatedRecords,
       }, base: _storageBase);
@@ -1146,7 +1200,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   void _showDividendDialog(StockModel stock) {
-    if (stock.isCustom && !ProService.instance.isPro) {
+    if (_demo == null && stock.isCustom && !ProService.instance.isPro) {
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
@@ -1154,7 +1208,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   void _showEditDialog(StockModel stock, {required bool isAdd}) {
-    if (stock.isCustom && !ProService.instance.isPro) {
+    if (_demo == null && stock.isCustom && !ProService.instance.isPro) {
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
@@ -1186,7 +1240,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   bool _canAddStock() {
     if (!_stocksLoaded) return false;
-    if (ProService.instance.access.canAddStock(stocks.length)) return true;
+    if (_demo != null ||
+        ProService.instance.access.canAddStock(stocks.length)) {
+      return true;
+    }
     unawaited(showProPage(context, reason: ProReason.stockLimit));
     return false;
   }
@@ -1205,7 +1262,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   Future<void> _showCustomStockSheet() async {
-    if (!await ensurePro(context, reason: ProReason.customStock) || !mounted) {
+    if ((_demo == null &&
+            !await ensurePro(context, reason: ProReason.customStock)) ||
+        !mounted) {
       return;
     }
     await showCustomStockSheet(
@@ -1217,7 +1276,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   Future<void> _addCustomStock(CustomStockDraft draft) async {
-    if (!await ensurePro(context, reason: ProReason.customStock) ||
+    if ((_demo == null &&
+            !await ensurePro(context, reason: ProReason.customStock)) ||
         !mounted ||
         !_canAddStock()) {
       return;
@@ -1237,7 +1297,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final customLogo = draft.imageBytes == null
         ? null
         : await CustomStockImage.encode(draft.imageBytes!);
-    if (!mounted || !ProService.instance.isPro || !_canAddStock()) return;
+    if (!mounted ||
+        (_demo == null && !ProService.instance.isPro) ||
+        !_canAddStock()) {
+      return;
+    }
 
     final stock = StockModel(
       symbol: id,
@@ -1320,7 +1384,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }) async {
     if (selectedCurrency == newCurrency) return;
     try {
-      await SettingsService.setDefaultCurrency(newCurrency);
+      if (_demo == null) await SettingsService.setDefaultCurrency(newCurrency);
       await widget.onCurrencyChanged?.call(newCurrency);
       if (!mounted) return;
       _collapseExpandedStock();
@@ -1378,6 +1442,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   /// 打开数据备份弹窗
   Future<void> _showBackupDialog() async {
+    if (_demo != null) return;
     if (!await ensurePro(context, reason: ProReason.backup) || !mounted) return;
     _collapseExpandedStock();
     showAppBottomSheet<void>(
@@ -1395,11 +1460,15 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   /// 打开全屏设置页面
   void _showSettingsPage() {
+    if (_demo != null) return;
     _collapseExpandedStock();
-    Navigator.push(
+    Navigator.push<bool>(
       context,
-      MaterialPageRoute(
-        builder: (_) => SettingsPage(
+      MaterialPageRoute<bool>(
+        builder: (settingsContext) => SettingsPage(
+          onGuide: widget.onGuide == null
+              ? null
+              : () => Navigator.pop(settingsContext, true),
           currentCurrency: selectedCurrency,
           onCurrencyChanged: (currency) =>
               _onCurrencyChanged(currency, notify: false),
@@ -1410,7 +1479,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           onSettingsChanged: () => StockDataManager.saveSettings(),
         ),
       ),
-    ).then((_) {
+    ).then((guide) {
+      if (guide == true && mounted) widget.onGuide?.call();
       // 从设置页返回后重新加载设置
       if (mounted) {
         _loadSortSettings();
@@ -1471,6 +1541,16 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   onCurrencyChanged: _onCurrencyChanged,
                   onCollapse: _collapseExpandedStock,
                 ),
+                if (_hint case final hint?)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      16,
+                      AppLayout.sectionGap,
+                      16,
+                      0,
+                    ),
+                    child: CompanyActionNotice(item: hint),
+                  ),
                 const SizedBox(height: AppLayout.sectionGap),
                 StockListHeader(
                   onHistory: _showHistory,

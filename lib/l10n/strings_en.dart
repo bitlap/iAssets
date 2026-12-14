@@ -1,5 +1,18 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "guideTitle": "Getting started",
+  "guideStart": "Welcome to iAssets",
+  "guideSkip": "Skip",
+  "guideCurrency": "Used to total assets across currencies",
+  "guideStock": "Search for a stock or enter a holding manually",
+  "guideCash": "Enter the balance and currency",
+  "guideDividend": "Check payment dates and record dividends when received",
+  "demoTitle": "Demo portfolio",
+  "guideDemo": "Explore sample data that clears on exit",
+  "demoHint": "Sample data only. Your assets are unaffected.",
+  "demoExit": "Exit and clear",
+  "demoCleared": "Demo data cleared",
+  "demoCrypto": "Only sample accounts are available in the demo",
   "closedPositions": "Closed positions",
   "closedDetails": "Closed position",
   "closedNet": "Net proceeds",

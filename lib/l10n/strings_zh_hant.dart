@@ -1,5 +1,18 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "guideTitle": "使用指南",
+  "guideStart": "開始使用 iAssets",
+  "guideSkip": "略過",
+  "guideCurrency": "用於彙總不同幣別的資產",
+  "guideStock": "搜尋股票或手動記錄持倉",
+  "guideCash": "填寫帳戶餘額和幣別",
+  "guideDividend": "查看派息日，入帳後登記股息",
+  "demoTitle": "示範組合",
+  "guideDemo": "使用範例資料，退出即清除",
+  "demoHint": "範例資料，不影響實際資產",
+  "demoExit": "退出並清除",
+  "demoCleared": "已清除範例資料",
+  "demoCrypto": "示範組合僅使用範例帳戶",
   "closedPositions": "平倉記錄",
   "closedDetails": "平倉詳情",
   "closedNet": "平倉淨額",

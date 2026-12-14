@@ -1,3 +1,4 @@
+import '../common/demo_scope.dart';
 import '../../utils/center_toast.dart';
 import '../common/app_borders.dart';
 import '../common/app_tap_surface.dart';
@@ -80,6 +81,10 @@ class CryptoPageState extends State<CryptoPage>
   @override
   bool get wantKeepAlive => true;
   Future<void> addConnection() async {
+    if (DemoScope.read(context) != null) {
+      CenterToast.info(context, L10n.t('demoCrypto'));
+      return;
+    }
     if (!await ensurePro(context, reason: ProReason.crypto) || !mounted) return;
     await showAddExchangeSheet(context, widget.store);
   }
@@ -151,7 +156,9 @@ class CryptoPageState extends State<CryptoPage>
         ExchangeRateService(),
       ]),
       builder: (context, _) {
-        if (!ProService.instance.isPro) return const ProGate();
+        if (DemoScope.read(context) == null && !ProService.instance.isPro) {
+          return const ProGate();
+        }
         final connections = widget.store.connections;
         final selected = connections
             .where((c) => _connection == null || c.id == _connection)

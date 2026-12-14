@@ -1,3 +1,4 @@
+import '../common/demo_scope.dart';
 import '../../services/serde/reliable_asset_store.dart';
 import '../common/app_borders.dart';
 import '../common/portfolio_section_heading.dart';
@@ -69,6 +70,15 @@ class AssetsPage extends StatefulWidget {
 }
 
 class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
+  late final _demo = DemoScope.read(context);
+  late final _loadCategories =
+      _demo?.loadCategoryState ?? AssetDataManager.loadCategoryState;
+  late final _saveCategories =
+      _demo?.saveCategoryState ?? AssetDataManager.saveCategoryState;
+  late final _readAssets = _demo?.loadAssets ?? IcloudStorage.loadAssets;
+  Future<void> _writeAssets(List<AssetBase> assets, {AssetSnapshot? base}) =>
+      _demo?.saveAssets(assets) ??
+      AssetDataManager.saveAssets(assets, requireSuccess: true, base: base);
   List<AssetBase> _assets = [];
   bool _isLoading = false;
   AssetSnapshot? _storageBase;
@@ -129,7 +139,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    IcloudStorage.dataRevision.addListener(_reloadAfterRecovery);
+    if (_demo == null) {
+      IcloudStorage.dataRevision.addListener(_reloadAfterRecovery);
+    }
     _load();
   }
 
@@ -214,11 +226,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     try {
       late (List<AssetBase>, List<AssetCategory>, List<String>) state;
       try {
-        state = await AssetDataManager.loadCategoryState();
+        state = await _loadCategories();
       } catch (error) {
         renewalError = error;
         renewalFailed = true;
-        state = await AssetDataManager.loadCategoryState(renewDeposits: false);
+        state = await _loadCategories(renewDeposits: false);
       }
       if (!mounted) return;
       final (assets, categories, order) = state;
@@ -271,12 +283,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   }
 
   Future<void> _save() async {
-    await AssetDataManager.saveAssets(
-      _assets,
-      requireSuccess: true,
-      base: _storageBase,
-    );
-    final saved = await IcloudStorage.loadAssets();
+    await _writeAssets(_assets, base: _storageBase);
+    final saved = await _readAssets();
     if (mounted) {
       setState(() {
         _storageBase = IcloudStorage.assetSnapshotFor(saved);
@@ -290,11 +298,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
 
   bool _canAddAsset(AssetType type, String categoryId) {
     if (_isLoading) return false;
-    if (ProService.instance.access.canAddAsset(
-      _assets,
-      type,
-      categoryId: categoryId,
-    )) {
+    if (_demo != null ||
+        ProService.instance.access.canAddAsset(
+          _assets,
+          type,
+          categoryId: categoryId,
+        )) {
       return true;
     }
     showProPage(
@@ -309,8 +318,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   Future<bool> _persistAssets(List<AssetBase> updated) async {
     setState(() => _isLoading = true);
     try {
-      await AssetDataManager.saveAssets(updated, requireSuccess: true);
-      final saved = await IcloudStorage.loadAssets(renewDeposits: false);
+      await _writeAssets(updated);
+      final saved = await _readAssets(renewDeposits: false);
       if (!mounted) return false;
       setState(() {
         _assets = saved;
@@ -417,11 +426,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     }
     if (asset.categoryKey == category.id) return;
     final remaining = _assets.where((item) => item.id != asset.id).toList();
-    if (!ProService.instance.access.canAddAsset(
-      remaining,
-      asset.type,
-      categoryId: category.id,
-    )) {
+    if (_demo == null &&
+        !ProService.instance.access.canAddAsset(
+          remaining,
+          asset.type,
+          categoryId: category.id,
+        )) {
       if (mounted) {
         showProPage(
           context,
@@ -449,8 +459,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     updated.insert(insertAt, moved);
     setState(() => _isLoading = true);
     try {
-      await AssetDataManager.saveAssets(updated, requireSuccess: true);
-      final saved = await IcloudStorage.loadAssets(renewDeposits: false);
+      await _writeAssets(updated);
+      final saved = await _readAssets(renewDeposits: false);
       if (!mounted) return;
       setState(() {
         _assets = saved;
@@ -576,7 +586,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   }
 
   Future<void> _saveSectionOrder() async {
-    await AssetDataManager.saveCategoryState(_categories, _sectionOrder);
+    await _saveCategories(_categories, _sectionOrder);
   }
 
   void _toggleSection(String categoryId) {
@@ -736,6 +746,16 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> showAddCash() async {
+    await _loadInFlight;
+    if (!mounted) return;
+    if (_lastLoadError != null) {
+      CenterToast.failure(context, _lastLoadError!);
+      return;
+    }
+    onAddAsset(AssetType.cash);
+  }
+
   Future<void> showAddAssetPicker() async {
     await _loadInFlight;
     if (!mounted) return;
@@ -802,6 +822,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       return true;
     } catch (_) {
       // 分类文件可能已保存、日志暂时失败；界面按实际持久化结果恢复。
+      if (_demo != null) rethrow;
       final saved = await SettingsService.getAssetCategories();
       final matches = saved.where((item) => item['id'] == category.id);
       final persisted = matches.isEmpty

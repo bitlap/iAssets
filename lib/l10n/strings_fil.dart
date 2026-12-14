@@ -1,6 +1,20 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
+  "guideTitle": "Gabay sa paggamit",
+  "guideStart": "Magsimula sa iAssets",
+  "guideSkip": "Laktawan",
+  "guideCurrency": "Para sa kabuuan ng mga asset sa iba’t ibang pera",
+  "guideStock": "Maghanap ng stock o ilagay ang hawak mong stock",
+  "guideCash": "Ilagay ang balanse at currency",
+  "guideDividend":
+      "Tingnan ang mga petsa ng bayad at itala ang natanggap na dibidendo",
+  "demoTitle": "Demo portfolio",
+  "guideDemo": "Mabubura ang sample na data sa paglabas",
+  "demoHint": "Hindi apektado ang iyong mga asset",
+  "demoExit": "Lumabas at burahin",
+  "demoCleared": "Nabura ang demo data",
+  "demoCrypto": "Mga sample na account lang ang magagamit sa demo",
   "closedPositions": "Mga saradong posisyon",
   "closedDetails": "Detalye ng pagsasara",
   "closedNet": "Netong benta",

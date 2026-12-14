@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDe = {
+  "guideTitle": "Kurzanleitung",
+  "guideStart": "Willkommen bei iAssets",
+  "guideSkip": "Überspringen",
+  "guideCurrency": "Für die Summe über alle Währungen",
+  "guideStock": "Aktie suchen oder Bestand manuell erfassen",
+  "guideCash": "Kontostand und Währung eingeben",
+  "guideDividend": "Zahltage prüfen und erhaltene Dividenden erfassen",
+  "demoTitle": "Demodepot",
+  "guideDemo": "Beispieldaten werden beim Beenden gelöscht",
+  "demoHint": "Beispieldaten ohne Einfluss auf dein Vermögen",
+  "demoExit": "Beenden und löschen",
+  "demoCleared": "Demodaten gelöscht",
+  "demoCrypto": "In der Demo sind nur Beispielkonten verfügbar",
   "closedPositions": "Geschlossene Positionen",
   "closedDetails": "Positionsdetails",
   "closedNet": "Nettoerlös",

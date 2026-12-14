@@ -1,3 +1,4 @@
+import '../common/demo_scope.dart';
 import '../../utils/date_time_util.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/dialog_utils.dart';
@@ -42,8 +43,12 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
   Future<void> _load({bool notify = false}) async {
     try {
       // 筛选也包含尚无操作记录的现有资产，查看记录不触发自动转存。
-      final assets = await IcloudStorage.loadAssets(renewDeposits: false);
-      final records = await IcloudStorage.loadAssetActivity();
+      final demo = DemoScope.read(context);
+      final assets = await (demo?.loadAssets ?? IcloudStorage.loadAssets)(
+        renewDeposits: false,
+      );
+      final records =
+          await (demo?.loadAssetActivity ?? IcloudStorage.loadAssetActivity)();
       records.sort((a, b) => b.time.compareTo(a.time));
       if (mounted) {
         setState(() {
@@ -555,7 +560,8 @@ class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
       _error = null;
     });
     try {
-      await IcloudStorage.annotateAssetActivity(widget.record.id, _note.text);
+      await (DemoScope.read(context)?.annotateAssetActivity ??
+          IcloudStorage.annotateAssetActivity)(widget.record.id, _note.text);
       await widget.onSaved();
       if (mounted) {
         CenterToast.saved(context);

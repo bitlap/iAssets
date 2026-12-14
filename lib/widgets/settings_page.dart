@@ -27,6 +27,7 @@ import 'common/dialog_utils.dart';
 
 /// 全屏设置页面
 class SettingsPage extends StatefulWidget {
+  final VoidCallback? onGuide;
   final String currentCurrency;
   final FutureOr<void> Function(String) onCurrencyChanged;
   final FutureOr<void> Function(String) onSortChanged;
@@ -36,6 +37,7 @@ class SettingsPage extends StatefulWidget {
 
   const SettingsPage({
     super.key,
+    this.onGuide,
     required this.currentCurrency,
     required this.onCurrencyChanged,
     required this.onSortChanged,
@@ -1054,6 +1056,15 @@ class _SettingsPageState extends State<SettingsPage> {
         clipBehavior: Clip.antiAlias,
         child: Column(
           children: [
+            if (widget.onGuide != null) ...[
+              _buildGroupItem(
+                icon: Icons.menu_book_outlined,
+                iconColor: AppColors.accent,
+                label: L10n.t('guideTitle'),
+                onTap: widget.onGuide!,
+              ),
+              _buildGroupDivider(),
+            ],
             _buildGroupItem(
               icon: Icons.rate_review_outlined,
               iconColor: AppColors.amber,

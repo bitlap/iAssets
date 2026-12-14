@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "guideTitle": "Käyttöopas",
+  "guideStart": "Tervetuloa iAssetsiin",
+  "guideSkip": "Ohita",
+  "guideCurrency": "Erivaluuttaisten varojen yhteissummaa varten",
+  "guideStock": "Hae osake tai syötä omistus käsin",
+  "guideCash": "Anna saldo ja valuutta",
+  "guideDividend": "Tarkista maksupäivät ja kirjaa saadut osingot",
+  "demoTitle": "Esimerkkisalkku",
+  "guideDemo": "Esimerkkitiedot poistetaan suljettaessa",
+  "demoHint": "Esimerkit eivät vaikuta varoihisi",
+  "demoExit": "Sulje ja tyhjennä",
+  "demoCleared": "Esimerkkitiedot poistettu",
+  "demoCrypto": "Vain esimerkkitilejä voi käyttää esittelyssä",
   "closedPositions": "Suljetut positiot",
   "closedDetails": "Sulkemistiedot",
   "closedNet": "Nettotuotto",

@@ -1,3 +1,8 @@
+import 'services/first_use.dart';
+import 'services/demo/demo_portfolio.dart';
+import 'services/demo/demo_sources.dart';
+import 'widgets/usage_guide.dart';
+import 'widgets/common/demo_scope.dart';
 import 'utils/center_toast.dart';
 import 'widgets/common/operation_feedback_anchor.dart';
 import 'dart:async';
@@ -34,6 +39,7 @@ import 'task/profit_task.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final fresh = await FirstUse.claim();
   await LogoCacher.ensureInit();
   final info = await PackageInfo.fromPlatform();
   AppConfig.appVersion = info.version;
@@ -63,12 +69,13 @@ void main() async {
   );
 
   unawaited(ProService.instance.initialize());
-  runApp(const MyApp());
+  runApp(MyApp(firstUse: fresh));
 }
 
 class MyApp extends StatefulWidget {
   final DividendAnnouncementService? dividendService;
-  const MyApp({super.key, this.dividendService});
+  final bool firstUse;
+  const MyApp({super.key, this.dividendService, this.firstUse = false});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -131,7 +138,10 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 themeMode: AppTheme.mode,
                 builder: (context, child) =>
                     PrivacyGate(child: child ?? const SizedBox.shrink()),
-                home: _AppShell(dividendService: widget.dividendService),
+                home: _AppShell(
+                  dividendService: widget.dividendService,
+                  firstUse: widget.firstUse,
+                ),
               ),
             );
           },
@@ -143,7 +153,13 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
 class _AppShell extends StatefulWidget {
   final DividendAnnouncementService? dividendService;
-  const _AppShell({this.dividendService});
+  final bool firstUse;
+  final String? demoCurrency;
+  const _AppShell({
+    this.dividendService,
+    this.firstUse = false,
+    this.demoCurrency,
+  });
 
   @override
   State<_AppShell> createState() => _AppShellState();
@@ -160,9 +176,17 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   final GlobalKey<AssetsPageState> _assetKey = GlobalKey();
   final GlobalKey<CryptoPageState> _cryptoKey = GlobalKey();
   final GlobalKey<AnalysisPageState> _analysisKey = GlobalKey();
-  final CryptoStore _crypto = CryptoStore.instance;
+  late final _demo = DemoScope.read(context);
+  late final CryptoStore _crypto = _demo?.crypto ?? CryptoStore.instance;
+  bool get _showCrypto => _demo != null || ProService.instance.isPro;
+  bool _widgetDestination = false;
+  bool _guided = false;
   late final _dividendService =
-      widget.dividendService ?? DividendAnnouncementService();
+      widget.dividendService ??
+      (_demo == null
+          ? DividendAnnouncementService()
+          : DemoDividends(_demo.now));
+  late final _demoActions = DemoActions(_demo!.now);
   Timer? _cryptoTimer;
   Timer? _widgetSnapshotTimer;
   int _widgetSnapshotGeneration = 0;
@@ -175,10 +199,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    _loadDefaultCurrency();
-    WidgetsBinding.instance.addObserver(this);
     _crypto.addListener(_refreshHeader);
     ExchangeRateService().addListener(_refreshHeader);
+    if (_demo != null) {
+      _selectedCurrency = widget.demoCurrency!;
+      unawaited(_crypto.refresh());
+      return;
+    }
+    _loadDefaultCurrency();
+    WidgetsBinding.instance.addObserver(this);
     ProService.instance.addListener(_onProChanged);
     PrivacyService.instance.hideAmounts.addListener(_scheduleWidgetSnapshot);
     PrivacyService.instance.biometricLock.addListener(_scheduleWidgetSnapshot);
@@ -188,11 +217,73 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _openAssetsFromWidget();
       }
     });
-    unawaited(_consumeWidgetDestination());
+    unawaited(_startNavigation());
     unawaited(_refreshCrypto());
     _cryptoTimer = Timer.periodic(const Duration(minutes: 5), (_) {
       if (_foreground) unawaited(_refreshCrypto());
     });
+  }
+
+  Future<void> _startNavigation() async {
+    await _consumeWidgetDestination();
+    if (!mounted) return;
+    if (!widget.firstUse ||
+        _widgetDestination ||
+        !await FirstUse.isEmptyAfterSync()) {
+      return;
+    }
+    if (!mounted ||
+        _tabTransition != 0 ||
+        _currentIndex != 1 ||
+        _widgetDestination ||
+        PrivacyService.instance.biometricLock.value ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    await _guide(first: true);
+  }
+
+  Future<void> _guide({bool first = false}) async {
+    final choice = await showUsageGuide(
+      context,
+      _selectedCurrency,
+      first: first,
+    );
+    if (!mounted || choice == null) return;
+    if (choice.action == GuideAction.demo) {
+      await Navigator.push<void>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => _DemoRoute(currency: choice.currency),
+        ),
+      );
+      if (mounted) CenterToast.success(context, L10n.t('demoCleared'));
+      return;
+    }
+    if (choice.currency != _selectedCurrency) {
+      try {
+        await _changeCurrency(choice.currency, notify: false);
+      } catch (error) {
+        if (mounted) CenterToast.failure(context, error);
+        return;
+      }
+    }
+    if (!mounted) return;
+    if (choice.action == GuideAction.cash) {
+      await _openCash();
+    } else {
+      _guided = true;
+      if (_currentIndex != 1) await _onTabChanged(1);
+      if (mounted) _stockKey.currentState?.showAddStockMenu();
+    }
+  }
+
+  Future<void> _openCash() async {
+    if (_currentIndex != 3) await _onTabChanged(3);
+    await WidgetsBinding.instance.endOfFrame;
+    if (mounted && _currentIndex == 3) {
+      await _assetKey.currentState?.showAddCash();
+    }
   }
 
   void _onProChanged() {
@@ -201,6 +292,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Future<void> _refreshCrypto() async {
+    if (_demo != null) return _crypto.refresh();
     if (!ProService.instance.isPro) return;
     await _crypto.refresh();
     await ExchangeRateService().fetchRates();
@@ -225,6 +317,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   void _scheduleWidgetSnapshot() {
+    if (_demo != null || !mounted) return;
     final generation = ++_widgetSnapshotGeneration;
     _widgetSnapshotTimer?.cancel();
     _widgetSnapshotTimer = Timer(const Duration(milliseconds: 350), () {
@@ -244,6 +337,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   void _openAssetsFromWidget() {
+    _widgetDestination = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _onTabChanged(3);
     });
@@ -307,7 +401,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   String get _assetSubtitle {
     final times = [
       _stockKey.currentState?.lastRefreshedAt,
-      if (ProService.instance.isPro) _crypto.oldestUpdate,
+      if (_showCrypto) _crypto.oldestUpdate,
       ExchangeRateService().lastUpdatedAt,
     ].whereType<DateTime>().toList()..sort();
     return AssetConfig.assetSubtitleRefresh.replaceAll(
@@ -318,7 +412,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   Future<void> _changeCurrency(String currency, {bool notify = true}) async {
     try {
-      await SettingsService.setDefaultCurrency(currency);
+      if (_demo == null) await SettingsService.setDefaultCurrency(currency);
       if (!mounted) return;
       final stock = _stockKey.currentState;
       if (stock != null) {
@@ -389,13 +483,17 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     _widgetSnapshotTimer?.cancel();
     _crypto.removeListener(_refreshHeader);
     ExchangeRateService().removeListener(_refreshHeader);
-    ProService.instance.removeListener(_onProChanged);
-    PrivacyService.instance.hideAmounts.removeListener(_scheduleWidgetSnapshot);
-    PrivacyService.instance.biometricLock.removeListener(
-      _scheduleWidgetSnapshot,
-    );
-    L10n.notifier.removeListener(_scheduleWidgetSnapshot);
-    _widgetNavigation.setMethodCallHandler(null);
+    if (_demo == null) {
+      ProService.instance.removeListener(_onProChanged);
+      PrivacyService.instance.hideAmounts.removeListener(
+        _scheduleWidgetSnapshot,
+      );
+      PrivacyService.instance.biometricLock.removeListener(
+        _scheduleWidgetSnapshot,
+      );
+      L10n.notifier.removeListener(_scheduleWidgetSnapshot);
+      _widgetNavigation.setMethodCallHandler(null);
+    }
     _pageController.dispose();
     super.dispose();
   }
@@ -424,6 +522,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                     _currentIndex.toDouble())
                               : _currentIndex.toDouble()) -
                           1,
+                      onExitDemo: _demo == null
+                          ? null
+                          : () => Navigator.of(
+                              context,
+                              rootNavigator: true,
+                            ).pop(),
                       analysisTitle: L10n.t('analysisTitle'),
                       analysisSubtitle: _analysisSubtitle,
                       stockTitle: StockConfig.homeTitle,
@@ -497,6 +601,24 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             ),
                             StockPortfolioPage(
                               key: _stockKey,
+                              corporateActionService: _demo == null
+                                  ? null
+                                  : _demoActions,
+                              onGuide: _demo != null ? null : () => _guide(),
+                              onFirstTrade: (closed) {
+                                if (!_guided) return;
+                                _stockKey.currentState?.showGuideHint(
+                                  closed: closed,
+                                  onTap: closed
+                                      ? _openCash
+                                      : () {
+                                          _analysisKey.currentState
+                                              ?.showCalendar();
+                                          _onTabChanged(0);
+                                        },
+                                );
+                                if (closed) _guided = false;
+                              },
                               dividendService: _dividendService,
                               selectedCurrency: _selectedCurrency,
                               onHeaderChanged: _refreshHeader,
@@ -515,19 +637,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               stockUpdatedAt:
                                   _stockKey.currentState?.lastRefreshedAt,
                               cryptoTotalValue: CurrencyUtil.convertCurrency(
-                                ProService.instance.isPro
-                                    ? _crypto.totalUsd.toDouble()
-                                    : 0,
+                                _showCrypto ? _crypto.totalUsd.toDouble() : 0,
                                 'USD',
                                 _selectedCurrency,
                               ),
                               cryptoIncomplete:
-                                  ProService.instance.isPro &&
-                                  _crypto.incomplete,
-                              cryptoUpdatedAt: ProService.instance.isPro
+                                  _showCrypto && _crypto.incomplete,
+                              cryptoUpdatedAt: _showCrypto
                                   ? _crypto.oldestUpdate
                                   : null,
-                              onRefreshCrypto: ProService.instance.isPro
+                              onRefreshCrypto: _showCrypto
                                   ? () => _refreshCrypto()
                                   : null,
                               currency: _selectedCurrency,
@@ -567,5 +686,38 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     ],
     onSelected: _onTabChanged,
     onAdd: _onAddTap,
+  );
+}
+
+/// A separate navigator keeps every demo form, detail page and overlay scoped
+/// to the same in-memory portfolio, even while the app is backgrounded.
+class _DemoRoute extends StatefulWidget {
+  final String currency;
+  const _DemoRoute({required this.currency});
+  @override
+  State<_DemoRoute> createState() => _DemoRouteState();
+}
+
+class _DemoRouteState extends State<_DemoRoute> {
+  final portfolio = DemoPortfolio(DateTime.now());
+  final _key = GlobalKey<NavigatorState>();
+  @override
+  void dispose() {
+    portfolio.crypto.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => DemoScope(
+    portfolio: portfolio,
+    child: NavigatorPopHandler(
+      onPopWithResult: (result) => _key.currentState?.maybePop(),
+      child: Navigator(
+        key: _key,
+        onGenerateRoute: (_) => MaterialPageRoute<void>(
+          builder: (_) => _AppShell(demoCurrency: widget.currency),
+        ),
+      ),
+    ),
   );
 }
