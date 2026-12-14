@@ -106,3 +106,21 @@ Future<void> drainTestStorage(
     expect(find.byType(CircularProgressIndicator), findsNothing);
   }
 }
+
+/// 同时推进真实 I/O 和测试时钟，按实际就绪条件等待，避免固定短延时在 CI 上误判。
+Future<void> waitForTestCondition(
+  WidgetTester tester,
+  bool Function() ready, {
+  required String description,
+  Duration timeout = const Duration(seconds: 10),
+}) async {
+  final elapsed = Stopwatch()..start();
+  const step = Duration(milliseconds: 10);
+  while (!ready()) {
+    if (elapsed.elapsed >= timeout) {
+      throw TestFailure('等待超时：$description（$timeout）');
+    }
+    await tester.runAsync(() => Future<void>.delayed(step));
+    await tester.pump(step);
+  }
+}
