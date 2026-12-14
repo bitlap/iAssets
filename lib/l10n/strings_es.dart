@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEs = {
+  "depositMonthlySummary": "Interés mensual medio de depósitos",
+  "depositIncome": "Intereses de depósitos a plazo",
+  "depositMonthlyAverage": "Media mensual",
+  "depositTermInterest": "Interés total estimado",
+  "depositAccrued": "Interés devengado estimado",
+  "depositMaturityAmount": "Importe al vencimiento",
+  "depositMonthlyEstimate": "Estimación mensual",
+  "depositAtMaturity": "Interés al vencimiento",
+  "depositIncomeNote":
+      "Solo plazos vigentes. El banco determina el interés final.",
+  "depositIncomeHelp":
+      "Media mensual = capital × tasa anual ÷ 12. El interés devengado se estima según los días transcurridos desde el inicio.\n\nEl gráfico distribuye por días el interés de cada mes de depósito entre los meses naturales. No representa pagos mensuales. La vista de vencimiento muestra todo el interés sin el capital en el mes de vencimiento.\n\nSolo se incluye el plazo vigente. Al renovar se usa el nuevo capital. El total de activos ya incluye el importe estimado al vencimiento.",
   "guideTitle": "Guía de inicio",
   "guideStart": "Te damos la bienvenida a iAssets",
   "guideSkip": "Omitir",

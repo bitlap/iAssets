@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "depositMonthlySummary": "Lãi tiền gửi bình quân tháng",
+  "depositIncome": "Lãi tiền gửi có kỳ hạn",
+  "depositMonthlyAverage": "Bình quân tháng",
+  "depositTermInterest": "Tổng lãi dự kiến",
+  "depositAccrued": "Lãi tích lũy ước tính",
+  "depositMaturityAmount": "Tổng tiền khi đáo hạn",
+  "depositMonthlyEstimate": "Ước tính theo tháng",
+  "depositAtMaturity": "Lãi khi đáo hạn",
+  "depositIncomeNote":
+      "Chỉ tính kỳ hiện tại. Tiền lãi thực tế do ngân hàng xác định.",
+  "depositIncomeHelp":
+      "Bình quân tháng = tiền gốc × lãi suất năm ÷ 12. Lãi tích lũy ước tính theo số ngày đã qua từ đầu kỳ.\n\nBiểu đồ phân bổ lãi của mỗi tháng gửi theo ngày vào các tháng dương lịch. Đây không phải khoản trả hàng tháng. Chế độ đáo hạn hiển thị toàn bộ tiền lãi không gồm gốc vào tháng đáo hạn.\n\nChỉ tính kỳ đang gửi. Khi tái tục, tiền gốc mới được dùng để tính. Tổng tài sản đã bao gồm số tiền dự kiến khi đáo hạn.",
   "guideTitle": "Hướng dẫn sử dụng",
   "guideStart": "Bắt đầu với iAssets",
   "guideSkip": "Bỏ qua",

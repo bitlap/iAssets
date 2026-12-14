@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "depositMonthlySummary": "Aylık ortalama mevduat faizi",
+  "depositIncome": "Vadeli mevduat faizi",
+  "depositMonthlyAverage": "Aylık ortalama",
+  "depositTermInterest": "Tahmini toplam faiz",
+  "depositAccrued": "Tahmini birikmiş faiz",
+  "depositMaturityAmount": "Vade sonu tutarı",
+  "depositMonthlyEstimate": "Aylık tahmin",
+  "depositAtMaturity": "Vade sonu faizi",
+  "depositIncomeNote": "Yalnızca mevcut vadeler. Kesin faizi banka belirler.",
+  "depositIncomeHelp":
+      "Aylık ortalama = anapara × yıllık oran ÷ 12. Birikmiş faiz başlangıçtan beri geçen günlere göre tahmin edilir.\n\nGrafik her mevduat ayının faizini gün bazında takvim aylarına dağıtır. Aylık ödemeleri göstermez. Vade görünümünde anapara hariç tüm faiz vadenin bittiği ayda gösterilir.\n\nYalnızca mevcut vade dahildir. Yenilemede yeni anapara kullanılır. Toplam varlıklar tahmini vade sonu tutarını zaten içerir.",
   "guideTitle": "Kullanım kılavuzu",
   "guideStart": "iAssets’e hoş geldiniz",
   "guideSkip": "Atla",

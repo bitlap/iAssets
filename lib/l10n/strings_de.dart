@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDe = {
+  "depositMonthlySummary": "Ø Festgeldzinsen pro Monat",
+  "depositIncome": "Festgeldzinsen",
+  "depositMonthlyAverage": "Ø Zinsen pro Monat",
+  "depositTermInterest": "Erwartete Zinsen gesamt",
+  "depositAccrued": "Bisherige Zinsen (geschätzt)",
+  "depositMaturityAmount": "Betrag bei Fälligkeit",
+  "depositMonthlyEstimate": "Monatsschätzung",
+  "depositAtMaturity": "Zinsen bei Fälligkeit",
+  "depositIncomeNote":
+      "Nur laufende Anlagen. Maßgeblich ist die Abrechnung der Bank.",
+  "depositIncomeHelp":
+      "Monatsdurchschnitt = Anlagebetrag × Jahreszins ÷ 12. Die aufgelaufenen Zinsen werden nach den seit Anlagebeginn verstrichenen Tagen geschätzt.\n\nDie Monatsansicht verteilt die Zinsen jedes Anlagemonats tageweise auf Kalendermonate. Das sind keine monatlichen Auszahlungen. Bei Fälligkeit erscheinen alle Zinsen ohne Kapital im Fälligkeitsmonat.\n\nNur die laufende Laufzeit zählt. Bei Verlängerung gilt der neue Anlagebetrag. Das Gesamtvermögen enthält den geschätzten Endbetrag bereits.",
   "guideTitle": "Kurzanleitung",
   "guideStart": "Willkommen bei iAssets",
   "guideSkip": "Überspringen",

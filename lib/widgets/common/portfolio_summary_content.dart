@@ -7,15 +7,17 @@ import 'app_ui.dart';
 import 'exchange_rate_notice.dart';
 import 'sensitive_text.dart';
 
-/// 三个资产首页共用字号、标题、金额和汇总间距，股票可额外插入收益图。
+/// 三个资产首页共用字号、标题、金额和汇总间距，股票可插入收益图，资产可附加定期收益入口。
 class PortfolioSummaryContent extends StatelessWidget {
   final Widget currencyButton;
   final String amount;
   final bool fitAmount;
   final Widget metrics;
   final Widget? chart;
+  final Widget? footer;
   final VoidCallback? onHelp;
   final bool incomplete;
+  final bool usesExchangeRates;
 
   const PortfolioSummaryContent({
     super.key,
@@ -24,8 +26,10 @@ class PortfolioSummaryContent extends StatelessWidget {
     required this.fitAmount,
     required this.metrics,
     this.chart,
+    this.footer,
     this.onHelp,
     this.incomplete = false,
+    required this.usesExchangeRates,
   });
 
   @override
@@ -77,7 +81,12 @@ class PortfolioSummaryContent extends StatelessWidget {
         const SizedBox(height: 8),
         metrics,
         if (chart != null) ...[const SizedBox(height: 4), chart!],
-        ExchangeRateNotice(incomplete: incomplete),
+        if (usesExchangeRates || incomplete)
+          ExchangeRateNotice(
+            incomplete: incomplete,
+            usesExchangeRates: usesExchangeRates,
+          ),
+        if (footer != null) ...[const SizedBox(height: 4), footer!],
       ],
     );
   }

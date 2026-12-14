@@ -17,6 +17,7 @@ import '../common/summary_metric.dart';
 class StockHeaderCard extends StatefulWidget {
   final String selectedCurrency;
   final double totalAssets;
+  final bool usesExchangeRates;
   final double totalMarketValue;
   final double totalCost;
   final double totalProfit;
@@ -33,6 +34,7 @@ class StockHeaderCard extends StatefulWidget {
     super.key,
     required this.selectedCurrency,
     required this.totalAssets,
+    this.usesExchangeRates = false,
     required this.totalMarketValue,
     required this.totalCost,
     required this.totalProfit,
@@ -67,6 +69,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       gradient: StockStyle.summaryGradient,
       borderColor: StockStyle.summaryBorder,
       child: PortfolioSummaryContent(
+        usesExchangeRates: widget.usesExchangeRates,
         currencyButton: _buildCurrencyButton(),
         onHelp: _showTotalAssetsHelpDialog,
         amount: widget.totalAssets.isFinite

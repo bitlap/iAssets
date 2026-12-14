@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFr = {
+  "depositMonthlySummary": "Intérêts mensuels moyens des dépôts",
+  "depositIncome": "Intérêts des dépôts à terme",
+  "depositMonthlyAverage": "Moyenne mensuelle",
+  "depositTermInterest": "Intérêts totaux estimés",
+  "depositAccrued": "Intérêts courus estimés",
+  "depositMaturityAmount": "Montant à l’échéance",
+  "depositMonthlyEstimate": "Estimation mensuelle",
+  "depositAtMaturity": "Intérêts à l’échéance",
+  "depositIncomeNote":
+      "Périodes en cours uniquement. Le décompte de la banque fait foi.",
+  "depositIncomeHelp":
+      "Moyenne mensuelle = capital × taux annuel ÷ 12. Les intérêts courus sont estimés selon les jours écoulés depuis le début du dépôt.\n\nLe graphique répartit les intérêts de chaque mois de dépôt par jour entre les mois civils. Il ne représente pas des versements mensuels. La vue à l’échéance regroupe tous les intérêts hors capital dans le mois de l’échéance.\n\nSeuls les dépôts en cours sont inclus. Au renouvellement, le nouveau capital sert de base. Le total des actifs inclut déjà le montant estimé à l’échéance.",
   "guideTitle": "Guide de démarrage",
   "guideStart": "Bienvenue sur iAssets",
   "guideSkip": "Passer",

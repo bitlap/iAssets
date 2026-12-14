@@ -1,3 +1,5 @@
+import '../../utils/deposit_income.dart';
+import 'deposit_income_sheet.dart';
 import '../common/summary_metric.dart';
 import 'package:flutter/material.dart';
 import '../../models/asset_account.dart';
@@ -17,7 +19,9 @@ import 'asset_category_sheet.dart';
 // 顶部资产汇总卡片
 
 class AssetHeader extends StatelessWidget {
+  final List<TimeDeposit> deposits;
   final double totalAssets;
+  final bool usesExchangeRates;
   final double stockTotalValue;
   final double cryptoTotalValue;
   final bool cryptoIncomplete;
@@ -30,7 +34,9 @@ class AssetHeader extends StatelessWidget {
 
   const AssetHeader({
     super.key,
+    this.deposits = const [],
     required this.totalAssets,
+    this.usesExchangeRates = false,
     required this.stockTotalValue,
     this.cryptoTotalValue = 0,
     this.cryptoIncomplete = false,
@@ -44,11 +50,20 @@ class AssetHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final income = DepositIncomeSummary(deposits, currency, DateTime.now());
     return SummaryCardFrame(
       margin: const EdgeInsets.symmetric(horizontal: 16),
+      // 月均收益行自身已有上下留白和完整的触控高度。
+      padding: EdgeInsets.fromLTRB(
+        12,
+        10,
+        12,
+        income.deposits.isEmpty ? 10 : 0,
+      ),
       gradient: AssetStyle.summaryGradient,
       borderColor: AssetStyle.summaryBorder,
       child: PortfolioSummaryContent(
+        usesExchangeRates: usesExchangeRates,
         currencyButton: CurrencySelectorButton(
           currency: currency,
           onTap: onCurrencyTap,
@@ -59,6 +74,9 @@ class AssetHeader extends StatelessWidget {
             : L10n.t('exchangeRateCannotValue'),
         fitAmount: totalAssets.isFinite,
         incomplete: !totalAssets.isFinite || cryptoIncomplete,
+        footer: income.deposits.isEmpty
+            ? null
+            : DepositIncomeRow(summary: income),
         metrics: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "depositMonthlySummary": "Gemiddelde maandrente op deposito’s",
+  "depositIncome": "Depositorente",
+  "depositMonthlyAverage": "Gemiddelde maandrente",
+  "depositTermInterest": "Geschatte totale rente",
+  "depositAccrued": "Geschatte opgebouwde rente",
+  "depositMaturityAmount": "Eindbedrag",
+  "depositMonthlyEstimate": "Maandraming",
+  "depositAtMaturity": "Rente bij afloop",
+  "depositIncomeNote":
+      "Alleen lopende termijnen. De afrekening van de bank is bepalend.",
+  "depositIncomeHelp":
+      "Gemiddelde maandrente = inleg × jaarrente ÷ 12. De opgebouwde rente is gebaseerd op de verstreken dagen sinds de start.\n\nDe grafiek verdeelt de rente per depositomaand naar rato van dagen over kalendermaanden. Dit zijn geen maandelijkse betalingen. Bij afloop staat alle rente zonder de inleg in de eindmaand.\n\nAlleen lopende termijnen tellen mee. Bij verlenging geldt de nieuwe inleg. Het totale vermogen bevat al het geschatte eindbedrag.",
   "guideTitle": "Aan de slag",
   "guideStart": "Welkom bij iAssets",
   "guideSkip": "Overslaan",

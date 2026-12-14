@@ -1,5 +1,17 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "depositMonthlySummary": "Avg. monthly deposit interest",
+  "depositIncome": "Time deposit interest",
+  "depositMonthlyAverage": "Avg. monthly interest",
+  "depositTermInterest": "Est. total interest",
+  "depositAccrued": "Est. accrued interest",
+  "depositMaturityAmount": "Amount at maturity",
+  "depositMonthlyEstimate": "Monthly estimate",
+  "depositAtMaturity": "Interest at maturity",
+  "depositIncomeNote":
+      "Current terms only. Actual interest is determined by your bank.",
+  "depositIncomeHelp":
+      "Average monthly interest is principal × annual rate ÷ 12. Accrued interest is estimated for the days elapsed since the start of the term.\n\nThe monthly chart allocates each deposit month’s interest by day across calendar months. It does not show monthly payments. The maturity view shows all interest in the month the deposit matures, excluding principal.\n\nOnly active terms are included. Renewal resets the estimate using the new principal. Total assets already include the estimated maturity amount.",
   "guideTitle": "Getting started",
   "guideStart": "Welcome to iAssets",
   "guideSkip": "Skip",

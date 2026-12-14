@@ -11,6 +11,7 @@ class AssetCardFrame extends StatelessWidget {
   final String colorSeed;
   final String currency;
   final String amount;
+  final String? amountCaption;
   final String? detail;
   final int? detailMaxLines;
   final bool fitDetailLines;
@@ -28,6 +29,7 @@ class AssetCardFrame extends StatelessWidget {
     required this.colorSeed,
     required this.currency,
     required this.amount,
+    this.amountCaption,
     this.detail,
     this.detailMaxLines = 2,
     this.fitDetailLines = false,
@@ -120,7 +122,7 @@ class AssetCardFrame extends StatelessWidget {
                                             context,
                                           ).scale(1) >
                                           1.2);
-                              final amountText = FittedBox(
+                              final amountValue = FittedBox(
                                 fit: BoxFit.scaleDown,
                                 alignment: AlignmentDirectional.centerStart,
                                 child: SensitiveText(
@@ -131,6 +133,20 @@ class AssetCardFrame extends StatelessWidget {
                                   ),
                                 ),
                               );
+                              final amountText = amountCaption == null
+                                  ? amountValue
+                                  : Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      spacing: AppLayout.listItemGap,
+                                      children: [
+                                        amountValue,
+                                        SensitiveText(
+                                          amountCaption!,
+                                          style: TextStyles.caption,
+                                        ),
+                                      ],
+                                    );
                               if (detail == null) return amountText;
                               final detailText = SensitiveText(
                                 detail!,

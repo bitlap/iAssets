@@ -631,6 +631,7 @@ void main() {
           expect(summaryText(L10n.t('cryptoUnknown')), findsNothing);
           expect(summaryText(r'$0.00'), findsOneWidget);
           expect(summaryText('0.00'), findsNWidgets(3));
+          expect(find.byType(ExchangeRateNotice), findsNothing);
 
           reader.fail = true;
           await store.refresh();

@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "depositMonthlySummary": "Průměrný měsíční úrok z vkladů",
+  "depositIncome": "Úroky z termínovaných vkladů",
+  "depositMonthlyAverage": "Měsíční průměr",
+  "depositTermInterest": "Odhad úroků celkem",
+  "depositAccrued": "Odhad naběhlých úroků",
+  "depositMaturityAmount": "Částka při splatnosti",
+  "depositMonthlyEstimate": "Měsíční odhad",
+  "depositAtMaturity": "Úrok při splatnosti",
+  "depositIncomeNote": "Pouze běžící období. Rozhoduje vyúčtování banky.",
+  "depositIncomeHelp":
+      "Měsíční průměr = jistina × roční sazba ÷ 12. Naběhlý úrok se odhaduje podle dní od začátku vkladu.\n\nÚrok za každý měsíc vkladu je rozdělen podle dní mezi kalendářní měsíce. Nejde o měsíční platby. Při splatnosti je celý úrok bez jistiny v měsíci splatnosti.\n\nZahrnuto je jen aktuální období. Po obnově platí nová jistina. Celková aktiva již zahrnují odhadovanou částku při splatnosti.",
   "guideTitle": "Průvodce",
   "guideStart": "Začínáme s iAssets",
   "guideSkip": "Přeskočit",

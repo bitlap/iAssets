@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNb = {
+  "depositMonthlySummary": "Gj.sn. innskuddsrenter per måned",
+  "depositIncome": "Renter på fastrenteinnskudd",
+  "depositMonthlyAverage": "Månedssnitt",
+  "depositTermInterest": "Anslåtte renter totalt",
+  "depositAccrued": "Anslåtte påløpte renter",
+  "depositMaturityAmount": "Beløp ved forfall",
+  "depositMonthlyEstimate": "Månedsanslag",
+  "depositAtMaturity": "Renter ved forfall",
+  "depositIncomeNote": "Kun løpende perioder. Bankens oppgjør gjelder.",
+  "depositIncomeHelp":
+      "Månedssnitt = hovedstol × årsrente ÷ 12. Påløpte renter anslås etter antall dager siden start.\n\nRentene for hver innskuddsmåned fordeles per dag på kalendermåneder. Dette er ikke månedlige utbetalinger. Ved forfall vises alle renter uten hovedstolen i forfallsmåneden.\n\nKun gjeldende periode tas med. Ved fornyelse brukes ny hovedstol. Samlede eiendeler inkluderer allerede anslått beløp ved forfall.",
   "guideTitle": "Kom i gang",
   "guideStart": "Velkommen til iAssets",
   "guideSkip": "Hopp over",

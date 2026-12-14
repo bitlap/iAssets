@@ -265,17 +265,23 @@ class ExchangeRateService extends ChangeNotifier {
     return _conversionRate(effectiveRates, from, to);
   }
 
+  static String _baseCurrency(String code) =>
+      code == 'GBp' || code == 'GBX' ? 'GBP' : code;
+
+  /// 同币种及英镑与便士之间的换算不依赖汇率表。
+  static bool requiresExchangeRate(String from, String to) =>
+      _baseCurrency(from) != _baseCurrency(to);
+
   static double? _conversionRate(
     Map<String, double>? rates,
     String from,
     String to,
   ) {
     // GBP 与 GBp/GBX 之间是单位关系，不依赖网络汇率。
-    String base(String code) => code == 'GBp' || code == 'GBX' ? 'GBP' : code;
     double units(String code) => code == 'GBp' || code == 'GBX' ? 100 : 1;
-    if (base(from) == base(to)) return units(to) / units(from);
+    if (!requiresExchangeRate(from, to)) return units(to) / units(from);
     double? unitRate(String code) {
-      final value = rates?[base(code)];
+      final value = rates?[_baseCurrency(code)];
       return value == null ? null : value * units(code);
     }
 

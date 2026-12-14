@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "depositMonthlySummary": "Talletusten keskikorkotuotto kuukaudessa",
+  "depositIncome": "Määräaikaistalletusten korot",
+  "depositMonthlyAverage": "Keskimäärin kuussa",
+  "depositTermInterest": "Arvioitu kokonaiskorko",
+  "depositAccrued": "Arvio kertymästä",
+  "depositMaturityAmount": "Erääntyvä summa",
+  "depositMonthlyEstimate": "Kuukausiarvio",
+  "depositAtMaturity": "Korko eräpäivänä",
+  "depositIncomeNote":
+      "Vain kuluvat talletusjaksot. Pankki vahvistaa lopullisen koron.",
+  "depositIncomeHelp":
+      "Kuukausikeskiarvo = pääoma × vuosikorko ÷ 12. Kertynyt korko arvioidaan alusta kuluneiden päivien mukaan.\n\nTalletuskuukauden korko jaetaan päivittäin kalenterikuukausille. Kyse ei ole kuukausittaisista maksuista. Eräpäivänäkymässä koko korko ilman pääomaa näkyy eräkuussa.\n\nVain kuluva jakso lasketaan. Uusittaessa käytetään uutta pääomaa. Arvioitu loppusumma sisältyy jo kokonaisvaroihin.",
   "guideTitle": "Käyttöopas",
   "guideStart": "Tervetuloa iAssetsiin",
   "guideSkip": "Ohita",

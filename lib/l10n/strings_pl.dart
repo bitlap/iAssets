@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "depositMonthlySummary": "Średnie odsetki miesięczne z lokat",
+  "depositIncome": "Odsetki z lokat",
+  "depositMonthlyAverage": "Średnio miesięcznie",
+  "depositTermInterest": "Szacowane odsetki łącznie",
+  "depositAccrued": "Szacowane naliczone odsetki",
+  "depositMaturityAmount": "Kwota na koniec lokaty",
+  "depositMonthlyEstimate": "Szacunek miesięczny",
+  "depositAtMaturity": "Odsetki na koniec",
+  "depositIncomeNote":
+      "Tylko bieżące okresy lokat. Ostateczne odsetki ustala bank.",
+  "depositIncomeHelp":
+      "Średnia miesięczna = kapitał × oprocentowanie roczne ÷ 12. Odsetki narosłe szacujemy według dni od początku lokaty.\n\nWykres rozdziela odsetki z każdego miesiąca lokaty na miesiące kalendarzowe według liczby dni. Nie oznacza to wypłat miesięcznych. Widok zapadalności ujmuje wszystkie odsetki bez kapitału w miesiącu zakończenia lokaty.\n\nLiczy się tylko bieżący okres. Po odnowieniu obowiązuje nowy kapitał. Suma aktywów zawiera już szacowaną kwotę końcową.",
   "guideTitle": "Pierwsze kroki",
   "guideStart": "Zacznij korzystać z iAssets",
   "guideSkip": "Pomiń",
