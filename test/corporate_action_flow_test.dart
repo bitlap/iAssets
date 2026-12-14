@@ -23,142 +23,138 @@ void main() {
     'opened action refuses unseen history even if share count and cost remain the same',
     (tester) async {
       L10n.applyLanguage('zh');
-
-      await tester.runAsync(() async {
-        await SettingsService.setSyncSettings(false);
-        await IcloudStorage.saveStocks(
-          [stock()],
-          {
-            'TEST': [trade()],
-          },
-          {},
-        );
-      });
-      final source = CorporateActionService(
-        client: MockClient(
-          (request) async => http.Response(
-            jsonEncode(
-              request.url.host == 'api.nasdaq.com'
-                  ? {
-                      'data': {
-                        'rows': [
-                          {
-                            'symbol': 'TEST',
-                            'ratio': '2:1',
-                            'executionDate': '06/01/2026',
-                          },
-                        ],
-                      },
-                    }
-                  : {
-                      'chart': {
-                        'result': [
-                          {
-                            'meta': {
+      try {
+        await tester.runAsync(() async {
+          await SettingsService.setSyncSettings(false);
+          await IcloudStorage.saveStocks(
+            [stock()],
+            {
+              'TEST': [trade()],
+            },
+            {},
+          );
+        });
+        final source = CorporateActionService(
+          client: MockClient(
+            (request) async => http.Response(
+              jsonEncode(
+                request.url.host == 'api.nasdaq.com'
+                    ? {
+                        'data': {
+                          'rows': [
+                            {
                               'symbol': 'TEST',
-                              'exchangeTimezoneName': 'America/New_York',
+                              'ratio': '2:1',
+                              'executionDate': '06/01/2026',
                             },
-                          },
-                        ],
-                        'error': null,
+                          ],
+                        },
+                      }
+                    : {
+                        'chart': {
+                          'result': [
+                            {
+                              'meta': {
+                                'symbol': 'TEST',
+                                'exchangeTimezoneName': 'America/New_York',
+                              },
+                            },
+                          ],
+                          'error': null,
+                        },
                       },
-                    },
+              ),
+              200,
             ),
-            200,
           ),
-        ),
-      );
-      final key = GlobalKey<StockPortfolioPageState>();
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.data(Brightness.light),
-          home: Scaffold(
-            body: StockPortfolioPage(key: key, corporateActionService: source),
+        );
+        final key = GlobalKey<StockPortfolioPageState>();
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(Brightness.light),
+            home: Scaffold(
+              body: StockPortfolioPage(
+                key: key,
+                corporateActionService: source,
+              ),
+            ),
           ),
-        ),
-      );
-      for (
-        var i = 0;
-        i < 400 && find.byType(CorporateActionNotice).evaluate().isEmpty;
-        i++
-      ) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 2)),
         );
-        await tester.pump();
-      }
-      expect(find.byType(CorporateActionNotice), findsOneWidget);
-      await tester.ensureVisible(find.byType(CorporateActionNotice));
-      await tester.tap(find.byType(CorporateActionNotice));
-      await tester.pumpAndSettle();
-      await drainTestStorage(tester);
-      Future<void>? externalWrite;
-      Object? writeError;
-      var writeDone = false;
-      await tester.runAsync(() async {
-        externalWrite = () async {
-          final base = await IcloudStorage.loadStockSnapshot();
-          final buy = OperationRecord(
-            date: DateTime.utc(2026, 7, 1),
-            type: StockConfig.opBuyType,
-            description: '',
-            amount: 10,
-            shares: 5,
+        await waitForTestCondition(
+          tester,
+          () => find.byType(CorporateActionNotice).evaluate().isNotEmpty,
+          description: '持仓及公司行动提示加载完成',
+        );
+        expect(find.byType(CorporateActionNotice), findsOneWidget);
+        await tester.ensureVisible(find.byType(CorporateActionNotice));
+        await tester.tap(find.byType(CorporateActionNotice));
+        await tester.pumpAndSettle();
+        await drainTestStorage(tester);
+        Future<void>? externalWrite;
+        Object? writeError;
+        var writeDone = false;
+        await tester.runAsync(() async {
+          externalWrite = () async {
+            final base = await IcloudStorage.loadStockSnapshot();
+            final buy = OperationRecord(
+              date: DateTime.utc(2026, 7, 1),
+              type: StockConfig.opBuyType,
+              description: '',
+              amount: 10,
+              shares: 5,
+            );
+            final sell = OperationRecord(
+              date: DateTime.utc(2026, 7, 2),
+              type: StockConfig.opSellType,
+              description: '',
+              amount: 10,
+              shares: 5,
+            );
+            await IcloudStorage.saveOperationRecords({
+              'TEST': [sell, buy, ...base.operations['TEST']!],
+            }, base: base);
+          }();
+          externalWrite!.then(
+            (_) => writeDone = true,
+            onError: (Object error) {
+              writeError = error;
+              writeDone = true;
+            },
           );
-          final sell = OperationRecord(
-            date: DateTime.utc(2026, 7, 2),
-            type: StockConfig.opSellType,
-            description: '',
-            amount: 10,
-            shares: 5,
+        });
+        await waitForTestCondition(
+          tester,
+          () => writeDone,
+          description: '外部交易记录写入完成',
+        );
+        expect(writeError, isNull);
+        expect(writeDone, isTrue);
+        await tester.tap(
+          find.widgetWithText(FilledButton, L10n.t('corporateApply')),
+        );
+        await waitForTestCondition(
+          tester,
+          () => find
+              .text(L10n.t('positionAdjustmentStale'))
+              .evaluate()
+              .isNotEmpty,
+          description: '过期持仓提示出现',
+        );
+        expect(find.text(L10n.t('positionAdjustmentStale')), findsWidgets);
+        expect(find.byType(CorporateActionSheet), findsOneWidget);
+        await tester.runAsync(() async {
+          final after = await IcloudStorage.loadStockSnapshot();
+          expect(after.stocks.single.shares, 10);
+          expect(
+            after.operations['TEST']!.any((r) => r.corporateAction != null),
+            isFalse,
           );
-          await IcloudStorage.saveOperationRecords({
-            'TEST': [sell, buy, ...base.operations['TEST']!],
-          }, base: base);
-        }();
-        externalWrite!.then(
-          (_) => writeDone = true,
-          onError: (Object error) {
-            writeError = error;
-            writeDone = true;
-          },
-        );
-      });
-      for (var i = 0; i < 1000 && !writeDone; i++) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 2)),
-        );
-        await tester.pump();
+        });
+      } finally {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 4));
+        await drainTestStorage(tester);
       }
-      expect(writeError, isNull);
-      expect(writeDone, isTrue);
-      await tester.tap(
-        find.widgetWithText(FilledButton, L10n.t('corporateApply')),
-      );
-      for (
-        var i = 0;
-        i < 200 &&
-            find.text(L10n.t('positionAdjustmentStale')).evaluate().isEmpty;
-        i++
-      ) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 2)),
-        );
-        await tester.pump();
-      }
-      expect(find.text(L10n.t('positionAdjustmentStale')), findsWidgets);
-      expect(find.byType(CorporateActionSheet), findsOneWidget);
-      await tester.runAsync(() async {
-        final after = await IcloudStorage.loadStockSnapshot();
-        expect(after.stocks.single.shares, 10);
-        expect(
-          after.operations['TEST']!.any((r) => r.corporateAction != null),
-          isFalse,
-        );
-      });
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 4));
-      await drainTestStorage(tester);
     },
   );
 }
