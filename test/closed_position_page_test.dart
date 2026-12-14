@@ -171,6 +171,67 @@ void main() {
       await drainTestStorage(tester);
     });
   }
+  testWidgets('没有平仓记录时，年度统计和股息记录始终可筛选持仓状态', (tester) async {
+    L10n.applyLanguage('zh');
+    final today = DateUtils.dateOnly(DateTime.now());
+    Future<void> showPortfolio({required bool held}) async {
+      await tester.pumpWidget(
+        host(
+          AnalysisPage(
+            stocks: [if (held) stock()],
+            operations: const {},
+            dividends: {
+              if (held) 'TEST': [dividend(date: today)],
+            },
+            currency: 'USD',
+            active: false,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+          ),
+          Brightness.light,
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    final menu = find.byType(AppFilterDropdown<PositionScope>);
+    for (final key in ['analysisAnnual', 'dividendOverviewTitle']) {
+      await showPortfolio(held: false);
+      final tab = find.widgetWithText(FilterPill, L10n.t(key));
+      await tester.ensureVisible(tab);
+      await tester.pumpAndSettle();
+      await tester.tap(tab);
+      await tester.pumpAndSettle();
+      expect(menu, findsOneWidget);
+      await showPortfolio(held: true);
+      final receipt = key == 'analysisAnnual'
+          ? find.text(r'$9.00')
+          : find.text('TEST company');
+      expect(receipt, findsWidgets);
+      for (final scope in [
+        PositionScope.closed,
+        PositionScope.held,
+        PositionScope.all,
+      ]) {
+        await tester.tap(menu);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(scope.label).last);
+        await tester.pumpAndSettle();
+        // 父页面刷新时也不应把选择重置成「全部」。
+        await showPortfolio(held: true);
+        expect(
+          tester.widget<AppFilterDropdown<PositionScope>>(menu).value,
+          scope,
+        );
+        expect(
+          receipt,
+          scope == PositionScope.closed ? findsNothing : findsWidgets,
+        );
+      }
+    }
+    await tester.pumpWidget(const SizedBox());
+    await drainTestStorage(tester);
+  });
   testWidgets('全部平仓后日历、年度统计和股息记录仍显示到账，持仓分析保持空白', (tester) async {
     L10n.applyLanguage('zh');
     final today = DateUtils.dateOnly(DateTime.now());
