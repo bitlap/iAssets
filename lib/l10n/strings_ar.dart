@@ -810,7 +810,7 @@ const Map<String, String> stringsAr = {
   "entrySaveRecord": "حفظ سجل {action}",
   "entryCashHint": "سجّل حصيلة البيع بشكل منفصل ضمن أصولك النقدية.",
   "entryRecordOnly": "للتسجيل فقط. لن يُرسل أي أمر إلى وسيط.",
-  "activityTitle": "سجل الأصول",
+  "activityTitle": "سجل النشاط",
   "activityAllAssets": "جميع الأصول",
   "activityLast30": "آخر 30 يومًا",
   "activityAllTime": "كل الفترات",

@@ -183,6 +183,41 @@ void main() {
     }
   });
   for (final brightness in Brightness.values) {
+    testWidgets('资产和操作历史均为空时保留筛选：$brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      AppColors.applyBrightness(brightness);
+      await tester.runAsync(
+        () => IcloudStorage.saveAssets([], restoredActivity: []),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(brightness),
+          home: const AssetActivityPage(),
+        ),
+      );
+      await settleStorage(tester);
+      expect(find.text('操作记录'), findsOneWidget);
+      final asset = find.byType(AppFilterDropdown<String>);
+      final time = find.byType(AppFilterDropdown<int>);
+      expect(
+        tester
+            .widget<AppFilterDropdown<String>>(asset)
+            .items
+            .map((i) => i.value),
+        [null],
+      );
+      await tester.tap(time);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(L10n.t('activityAllTime')).last);
+      await tester.pumpAndSettle();
+      expect(tester.widget<AppFilterDropdown<int>>(time).value, 0);
+      await tester.tap(find.widgetWithText(FilterPill, L10n.t('activityEdit')));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('activityEmpty')), findsOneWidget);
+      expect(asset, findsOneWidget);
+      expect(time, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
     testWidgets('无操作记录的现有资产可筛选：$brightness', (tester) async {
       L10n.applyLanguage('zh');
       AppColors.applyBrightness(brightness);
@@ -491,18 +526,14 @@ void main() {
         await tester.ensureVisible(find.text(L10n.t('btnSave')));
         await tester.pump();
         await tester.tap(find.text(L10n.t('btnSave')));
-        for (
-          var i = 0;
-          i < 150 && find.text('资产操作记录').evaluate().isEmpty;
-          i++
-        ) {
+        for (var i = 0; i < 150 && find.text('操作记录').evaluate().isEmpty; i++) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 10)),
           );
           await tester.pump();
         }
         await settleStorage(tester);
-        expect(find.text('资产操作记录'), findsOneWidget);
+        expect(find.text('操作记录'), findsOneWidget);
         await tester.tap(find.byType(ListTile).first);
         await tester.pumpAndSettle();
         await tester.ensureVisible(find.byType(TextField));

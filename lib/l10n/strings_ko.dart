@@ -758,7 +758,7 @@ const Map<String, String> stringsKo = {
   "entrySaveRecord": "{action} 기록 저장",
   "entryCashHint": "매도 대금은 현금 자산에 별도로 기록하세요.",
   "entryRecordOnly": "기록용입니다. 증권사에 주문을 전송하지 않습니다.",
-  "activityTitle": "자산 변경 내역",
+  "activityTitle": "활동 기록",
   "activityAllAssets": "모든 자산",
   "activityLast30": "최근 30일",
   "activityAllTime": "전체 기간",

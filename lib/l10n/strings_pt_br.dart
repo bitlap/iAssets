@@ -841,7 +841,7 @@ const Map<String, String> stringsPtBr = {
       "Registre o valor da venda separadamente nos seus ativos em dinheiro.",
   "entryRecordOnly":
       "Apenas para registro. Nenhuma ordem será enviada à corretora.",
-  "activityTitle": "Histórico de ativos",
+  "activityTitle": "Histórico de atividades",
   "activityAllAssets": "Todos os ativos",
   "activityLast30": "Últimos 30 dias",
   "activityAllTime": "Todo o período",

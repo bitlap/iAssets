@@ -832,7 +832,7 @@ const Map<String, String> stringsId = {
   "entryCashHint": "Catat hasil penjualan secara terpisah dalam aset kas Anda.",
   "entryRecordOnly":
       "Hanya untuk pencatatan. Tidak ada order yang dikirim ke broker.",
-  "activityTitle": "Riwayat aset",
+  "activityTitle": "Riwayat aktivitas",
   "activityAllAssets": "Semua aset",
   "activityLast30": "30 hari terakhir",
   "activityAllTime": "Sepanjang waktu",

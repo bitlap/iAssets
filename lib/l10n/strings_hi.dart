@@ -827,7 +827,7 @@ const Map<String, String> stringsHi = {
       "बिक्री से मिली राशि अपनी नकद संपत्तियों में अलग से दर्ज करें।",
   "entryRecordOnly":
       "केवल रिकॉर्ड रखने के लिए। ब्रोकर को कोई ऑर्डर नहीं भेजा जाएगा।",
-  "activityTitle": "संपत्ति का इतिहास",
+  "activityTitle": "गतिविधि लॉग",
   "activityAllAssets": "सभी संपत्तियाँ",
   "activityLast30": "पिछले 30 दिन",
   "activityAllTime": "पूरी अवधि",

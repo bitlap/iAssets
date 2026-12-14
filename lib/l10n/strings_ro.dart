@@ -841,7 +841,7 @@ const Map<String, String> stringsRo = {
       "Înregistrează separat încasările din vânzare în activele în numerar.",
   "entryRecordOnly":
       "Doar pentru evidență. Nu se trimite niciun ordin către un broker.",
-  "activityTitle": "Istoricul activelor",
+  "activityTitle": "Istoricul activităților",
   "activityAllAssets": "Toate activele",
   "activityLast30": "Ultimele 30 de zile",
   "activityAllTime": "Întreaga perioadă",

@@ -839,7 +839,7 @@ const Map<String, String> stringsNl = {
       "Leg de verkoopopbrengst apart vast bij uw liquide middelen.",
   "entryRecordOnly":
       "Alleen voor administratie. Er wordt geen order naar een broker gestuurd.",
-  "activityTitle": "Vermogenshistorie",
+  "activityTitle": "Activiteitenlogboek",
   "activityAllAssets": "Alle bezittingen",
   "activityLast30": "Afgelopen 30 dagen",
   "activityAllTime": "Gehele periode",

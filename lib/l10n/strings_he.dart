@@ -799,7 +799,7 @@ const Map<String, String> stringsHe = {
   "entrySaveRecord": "שמירת רשומת {action}",
   "entryCashHint": "יש לרשום את תמורת המכירה בנפרד בנכסי המזומן.",
   "entryRecordOnly": "לרישום בלבד. לא תישלח הוראה לברוקר.",
-  "activityTitle": "היסטוריית נכסים",
+  "activityTitle": "יומן פעילות",
   "activityAllAssets": "כל הנכסים",
   "activityLast30": "30 הימים האחרונים",
   "activityAllTime": "כל התקופה",

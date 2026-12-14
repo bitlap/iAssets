@@ -815,7 +815,7 @@ const Map<String, String> stringsTh = {
   "entrySaveRecord": "บันทึกรายการ{action}",
   "entryCashHint": "บันทึกเงินที่ได้จากการขายแยกในสินทรัพย์เงินสด",
   "entryRecordOnly": "สำหรับบันทึกเท่านั้น ไม่มีการส่งคำสั่งไปยังโบรกเกอร์",
-  "activityTitle": "ประวัติสินทรัพย์",
+  "activityTitle": "ประวัติการดำเนินการ",
   "activityAllAssets": "สินทรัพย์ทั้งหมด",
   "activityLast30": "30 วันที่ผ่านมา",
   "activityAllTime": "ทุกช่วงเวลา",

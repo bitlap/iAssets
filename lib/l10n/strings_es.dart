@@ -845,7 +845,7 @@ const Map<String, String> stringsEs = {
       "Registra por separado el producto de la venta en tus activos en efectivo.",
   "entryRecordOnly":
       "Solo para llevar registros. No se enviará ninguna orden a un bróker.",
-  "activityTitle": "Historial de activos",
+  "activityTitle": "Historial de operaciones",
   "activityAllAssets": "Todos los activos",
   "activityLast30": "Últimos 30 días",
   "activityAllTime": "Todo el período",

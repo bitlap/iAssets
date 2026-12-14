@@ -832,7 +832,7 @@ const Map<String, String> stringsFi = {
   "entryCashHint": "Kirjaa myyntitulot erikseen käteisvaroihin.",
   "entryRecordOnly":
       "Vain kirjaamista varten. Välittäjälle ei lähetetä toimeksiantoa.",
-  "activityTitle": "Varojen muutoshistoria",
+  "activityTitle": "Toimintaloki",
   "activityAllAssets": "Kaikki varat",
   "activityLast30": "Viimeiset 30 päivää",
   "activityAllTime": "Koko ajalta",

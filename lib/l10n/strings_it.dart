@@ -839,7 +839,7 @@ const Map<String, String> stringsIt = {
       "Registra separatamente il ricavato della vendita nelle attività liquide.",
   "entryRecordOnly":
       "Solo per la registrazione. Non verrà inviato alcun ordine a un intermediario.",
-  "activityTitle": "Cronologia delle attività",
+  "activityTitle": "Registro attività",
   "activityAllAssets": "Tutte le attività",
   "activityLast30": "Ultimi 30 giorni",
   "activityAllTime": "Tutto il periodo",

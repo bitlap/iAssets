@@ -856,7 +856,7 @@ const Map<String, String> stringsEn = {
   "entrySaveRecord": "Save {action} record",
   "entryCashHint": "Record sale proceeds separately in your cash assets.",
   "entryRecordOnly": "For record keeping only. No broker order will be placed.",
-  "activityTitle": "Asset activity",
+  "activityTitle": "Activity log",
   "activityAllAssets": "All assets",
   "activityLast30": "Last 30 days",
   "activityAllTime": "All time",
