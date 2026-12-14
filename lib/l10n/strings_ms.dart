@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "guideTitle": "Panduan penggunaan",
+  "guideStart": "Selamat datang ke iAssets",
+  "guideSkip": "Langkau",
+  "guideCurrency": "Untuk menjumlahkan aset dalam pelbagai mata wang",
+  "guideStock": "Cari saham atau masukkan pegangan secara manual",
+  "guideCash": "Masukkan baki dan mata wang",
+  "guideDividend": "Semak tarikh pembayaran dan rekod dividen yang diterima",
+  "demoTitle": "Portfolio demo",
+  "guideDemo": "Data contoh dipadam semasa keluar",
+  "demoHint": "Contoh tidak menjejaskan aset anda",
+  "demoExit": "Keluar dan padam",
+  "demoCleared": "Data demo dipadam",
+  "demoCrypto": "Hanya akaun contoh tersedia dalam demo",
   "closedPositions": "Posisi ditutup",
   "closedDetails": "Butiran penutupan",
   "closedNet": "Hasil jualan bersih",

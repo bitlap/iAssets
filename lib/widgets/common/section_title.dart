@@ -41,6 +41,7 @@ class SectionTitle extends StatelessWidget {
 
 /// 首页各页标题共用相同位置和字号，切换页面时仅交叉淡入文字。
 class AnimatedHomeHeader extends StatelessWidget {
+  final VoidCallback? onExitDemo;
   final double page;
   final String? analysisTitle;
   final String? analysisSubtitle;
@@ -56,6 +57,7 @@ class AnimatedHomeHeader extends StatelessWidget {
 
   const AnimatedHomeHeader({
     super.key,
+    this.onExitDemo,
     required this.page,
     this.analysisTitle,
     this.analysisSubtitle,
@@ -73,12 +75,25 @@ class AnimatedHomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progress = page.clamp(analysisTitle == null ? 0.0 : -1.0, 2.0);
+    final compactDemo =
+        onExitDemo != null &&
+        MediaQuery.sizeOf(context).width /
+                MediaQuery.textScalerOf(context).scale(13) <
+            24;
     Widget title(String text, String subtitle, double opacity) =>
         ExcludeSemantics(
           excluding: opacity < .5,
           child: Opacity(
             opacity: opacity,
-            child: _HeaderTitle(title: text, subtitle: subtitle),
+            child: _HeaderTitle(
+              title: text,
+              subtitle: onExitDemo == null
+                  ? subtitle
+                  : compactDemo
+                  ? null
+                  : L10n.t('demoHint'),
+              demo: onExitDemo != null,
+            ),
           ),
         );
     return Padding(
@@ -115,11 +130,35 @@ class AnimatedHomeHeader extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          _HomeActionsMenu(
-            onBackup: onBackup,
-            onSettings: onSettings,
-            onPrivacy: onPrivacy,
-          ),
+          if (compactDemo)
+            IconButton(
+              tooltip: L10n.t('demoExit'),
+              icon: Icon(Icons.close_rounded, color: AppColors.accent),
+              onPressed: onExitDemo,
+            )
+          else if (onExitDemo != null)
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * .35,
+              ),
+              child: TextButton(
+                onPressed: onExitDemo,
+                child: Text(
+                  L10n.t('demoExit'),
+                  textAlign: TextAlign.center,
+                  style: TextStyles.body13.copyWith(
+                    color: AppColors.accent,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            )
+          else
+            _HomeActionsMenu(
+              onBackup: onBackup,
+              onSettings: onSettings,
+              onPrivacy: onPrivacy,
+            ),
         ],
       ),
     );
@@ -128,24 +167,56 @@ class AnimatedHomeHeader extends StatelessWidget {
 
 class _HeaderTitle extends StatelessWidget {
   final String title;
-  final String subtitle;
+  final String? subtitle;
 
-  const _HeaderTitle({required this.title, required this.subtitle});
+  final bool demo;
+  const _HeaderTitle({
+    required this.title,
+    required this.subtitle,
+    this.demo = false,
+  });
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
     children: [
-      Text(
-        title,
-        style: TextStyles.headline.copyWith(fontSize: 22, height: 1.2),
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            title,
+            style: TextStyles.headline.copyWith(fontSize: 22, height: 1.2),
+          ),
+          if (demo)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+              decoration: BoxDecoration(
+                color: AppColors.accent.withValues(alpha: .12),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Tooltip(
+                message: L10n.t('demoHint'),
+                child: Text(
+                  L10n.t('demoTitle'),
+                  style: TextStyles.caption.copyWith(
+                    color: AppColors.accent,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
-      const SizedBox(height: AppLayout.listItemGap),
-      Text(
-        subtitle,
-        style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-      ),
+      if (subtitle != null) ...[
+        const SizedBox(height: AppLayout.listItemGap),
+        Text(
+          subtitle!,
+          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
+        ),
+      ],
     ],
   );
 }

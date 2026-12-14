@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "guideTitle": "מדריך שימוש",
+  "guideStart": "מתחילים עם iAssets",
+  "guideSkip": "דילוג",
+  "guideCurrency": "לסיכום נכסים במטבעות שונים",
+  "guideStock": "חיפוש מניה או הזנה ידנית של החזקה",
+  "guideCash": "הזנת יתרה ומטבע",
+  "guideDividend": "בדיקת תאריכי תשלום ורישום דיבידנדים שהתקבלו",
+  "demoTitle": "תיק לדוגמה",
+  "guideDemo": "נתוני הדוגמה יימחקו ביציאה",
+  "demoHint": "הדוגמאות לא משפיעות על הנכסים שלך",
+  "demoExit": "יציאה ומחיקה",
+  "demoCleared": "נתוני הדוגמה נמחקו",
+  "demoCrypto": "בהדגמה זמינים רק חשבונות לדוגמה",
   "closedPositions": "פוזיציות סגורות",
   "closedDetails": "פרטי סגירה",
   "closedNet": "תמורה נטו",

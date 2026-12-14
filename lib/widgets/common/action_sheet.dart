@@ -1,3 +1,4 @@
+import 'demo_scope.dart';
 import 'app_borders.dart';
 import 'app_option_tile.dart';
 import 'app_button_style.dart';
@@ -13,7 +14,7 @@ Future<T?> showAppBottomSheet<T>({
   required WidgetBuilder builder,
 }) => showModalBottomSheet<T>(
   context: context,
-  useRootNavigator: true,
+  useRootNavigator: DemoScope.read(context) == null,
   sheetAnimationStyle: appSheetAnimationStyle(context),
   isScrollControlled: true,
   useSafeArea: true,
@@ -140,6 +141,7 @@ class AppSheetAction extends StatelessWidget {
   final String title;
   final String? subtitle;
   final VoidCallback? onTap;
+  final Color? iconColor;
   final bool destructive;
   final Widget? accessory;
   const AppSheetAction({
@@ -148,13 +150,16 @@ class AppSheetAction extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.onTap,
+    this.iconColor,
     this.destructive = false,
     this.accessory,
   });
 
   @override
   Widget build(BuildContext context) {
-    final color = destructive ? AppColors.danger : AppColors.accent;
+    final color = destructive
+        ? AppColors.danger
+        : iconColor ?? AppColors.accent;
     final arrow = Icon(
       Icons.chevron_right,
       color: AppColors.textSecondary,

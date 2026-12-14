@@ -1,3 +1,4 @@
+import '../common/demo_scope.dart';
 import 'dart:async';
 import '../common/sensitive_text.dart';
 import 'package:flutter/material.dart';
@@ -29,21 +30,26 @@ Future<void> showDividendAnnouncementDetails(
   DividendEstimateOverride? initialEstimate,
   ValueChanged<DividendEstimateOverride>? onEstimateChanged,
 }) async {
+  final demo = DemoScope.read(context);
   var current = initialEstimate;
   while (context.mounted) {
     final estimate = ValueNotifier<DividendEstimateOverride?>(current);
     var open = true, adjust = false;
     // Open immediately; both entry points hydrate from the same saved estimates.
-    unawaited(
-      SettingsService.getDividendEstimates().then<void>(
-        (values) {
-          if (open) estimate.value = values[row.id];
-        },
-        onError: (Object error) {
-          if (open && context.mounted) CenterToast.failure(context, error);
-        },
-      ),
-    );
+    if (demo != null) {
+      estimate.value = demo.estimates[row.id];
+    } else {
+      unawaited(
+        SettingsService.getDividendEstimates().then<void>(
+          (values) {
+            if (open) estimate.value = values[row.id];
+          },
+          onError: (Object error) {
+            if (open && context.mounted) CenterToast.failure(context, error);
+          },
+        ),
+      );
+    }
     if (!context.mounted) {
       open = false;
       estimate.dispose();
@@ -83,7 +89,11 @@ Future<void> showDividendAnnouncementDetails(
       builder: (ctx) => DividendEstimateSheet(
         initial: current,
         onSave: (value) async {
-          await SettingsService.setDividendEstimate(row.id, value);
+          if (demo != null) {
+            demo.estimates[row.id] = value;
+          } else {
+            await SettingsService.setDividendEstimate(row.id, value);
+          }
           current = value;
           onEstimateChanged?.call(value);
           if (ctx.mounted) {
@@ -212,37 +222,38 @@ class DividendAnnouncementSheet extends StatelessWidget {
             ),
             if (row.description != null)
               Text(row.description!, style: TextStyles.body13Grey),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                onPressed: () async {
-                  try {
-                    final uri = Uri.tryParse(row.sourceUrl);
-                    if (uri == null ||
-                        uri.scheme != 'https' ||
-                        uri.host.isEmpty) {
-                      throw StateError('Source unavailable');
+            if (DemoScope.read(context) == null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: () async {
+                    try {
+                      final uri = Uri.tryParse(row.sourceUrl);
+                      if (uri == null ||
+                          uri.scheme != 'https' ||
+                          uri.host.isEmpty) {
+                        throw StateError('Source unavailable');
+                      }
+                      if (!await launchUrl(
+                        uri,
+                        mode: LaunchMode.externalApplication,
+                      )) {
+                        throw StateError('Source unavailable');
+                      }
+                    } catch (error) {
+                      if (context.mounted) {
+                        CenterToast.failure(
+                          context,
+                          error,
+                          message: L10n.t('proLinkError'),
+                        );
+                      }
                     }
-                    if (!await launchUrl(
-                      uri,
-                      mode: LaunchMode.externalApplication,
-                    )) {
-                      throw StateError('Source unavailable');
-                    }
-                  } catch (error) {
-                    if (context.mounted) {
-                      CenterToast.failure(
-                        context,
-                        error,
-                        message: L10n.t('proLinkError'),
-                      );
-                    }
-                  }
-                },
-                icon: const Icon(Icons.open_in_new, size: 16),
-                label: Text(L10n.t('analysisViewSource')),
+                  },
+                  icon: const Icon(Icons.open_in_new, size: 16),
+                  label: Text(L10n.t('analysisViewSource')),
+                ),
               ),
-            ),
           ],
         ),
         const SizedBox(height: AppFormSpacing.field),

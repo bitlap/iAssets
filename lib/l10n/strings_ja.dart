@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "guideTitle": "使い方",
+  "guideStart": "iAssets を始める",
+  "guideSkip": "スキップ",
+  "guideCurrency": "異なる通貨の資産を合計するために使用",
+  "guideStock": "銘柄を検索するか、保有株を手入力",
+  "guideCash": "残高と通貨を入力",
+  "guideDividend": "配当支払日を確認し、入金後に記録",
+  "demoTitle": "デモポートフォリオ",
+  "guideDemo": "終了時に消去されるサンプルデータで体験",
+  "demoHint": "サンプルデータは実際の資産に影響しません",
+  "demoExit": "終了して消去",
+  "demoCleared": "デモデータを消去しました",
+  "demoCrypto": "デモで使えるのはサンプル口座のみです",
   "closedPositions": "売却履歴",
   "closedDetails": "売却の詳細",
   "closedNet": "売却手取額",

@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "guideTitle": "Aan de slag",
+  "guideStart": "Welkom bij iAssets",
+  "guideSkip": "Overslaan",
+  "guideCurrency": "Om bezittingen in verschillende valuta op te tellen",
+  "guideStock": "Zoek een aandeel of voer een positie in",
+  "guideCash": "Voer saldo en valuta in",
+  "guideDividend": "Bekijk betaaldatums en registreer ontvangen dividend",
+  "demoTitle": "Demoportefeuille",
+  "guideDemo": "Voorbeeldgegevens worden bij afsluiten gewist",
+  "demoHint": "Voorbeelden hebben geen invloed op je vermogen",
+  "demoExit": "Sluiten en wissen",
+  "demoCleared": "Demogegevens gewist",
+  "demoCrypto": "In de demo zijn alleen voorbeeldrekeningen beschikbaar",
   "closedPositions": "Gesloten posities",
   "closedDetails": "Sluitingsdetails",
   "closedNet": "Netto-opbrengst",

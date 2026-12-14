@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
+  "guideTitle": "Kom igång",
+  "guideStart": "Välkommen till iAssets",
+  "guideSkip": "Hoppa över",
+  "guideCurrency": "För att summera tillgångar i olika valutor",
+  "guideStock": "Sök efter en aktie eller ange ett innehav",
+  "guideCash": "Ange saldo och valuta",
+  "guideDividend": "Se utbetalningsdatum och registrera mottagen utdelning",
+  "demoTitle": "Demoportfölj",
+  "guideDemo": "Exempeldata raderas när du avslutar",
+  "demoHint": "Exemplen påverkar inte dina tillgångar",
+  "demoExit": "Avsluta och rensa",
+  "demoCleared": "Demodata raderade",
+  "demoCrypto": "Endast exempelkonton är tillgängliga i demon",
   "closedPositions": "Stängda positioner",
   "closedDetails": "Stängningsdetaljer",
   "closedNet": "Nettointäkt",

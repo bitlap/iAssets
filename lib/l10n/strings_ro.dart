@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "guideTitle": "Ghid de utilizare",
+  "guideStart": "Bun venit în iAssets",
+  "guideSkip": "Omite",
+  "guideCurrency": "Pentru totalul activelor în monede diferite",
+  "guideStock": "Caută o acțiune sau introdu o deținere",
+  "guideCash": "Introdu soldul și moneda",
+  "guideDividend": "Verifică datele de plată și notează dividendele primite",
+  "demoTitle": "Portofoliu demo",
+  "guideDemo": "Datele demonstrative se șterg la ieșire",
+  "demoHint": "Exemplele nu îți afectează activele",
+  "demoExit": "Ieși și șterge",
+  "demoCleared": "Datele demo au fost șterse",
+  "demoCrypto": "În modul demo sunt disponibile doar conturi demonstrative",
   "closedPositions": "Poziții închise",
   "closedDetails": "Detalii închidere",
   "closedNet": "Încasări nete",

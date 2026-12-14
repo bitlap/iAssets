@@ -1,5 +1,18 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "guideTitle": "使用指南",
+  "guideStart": "开始使用 iAssets",
+  "guideSkip": "跳过",
+  "guideCurrency": "用于汇总不同币种的资产",
+  "guideStock": "搜索股票或手动记录持仓",
+  "guideCash": "填写账户余额和币种",
+  "guideDividend": "查看派息日，到账后登记股息",
+  "demoTitle": "演示组合",
+  "guideDemo": "使用示例数据，退出即清除",
+  "demoHint": "示例数据，不影响真实资产",
+  "demoExit": "退出并清除",
+  "demoCleared": "演示数据已清除",
+  "demoCrypto": "演示组合仅使用示例账户",
   "closedPositions": "平仓记录",
   "closedDetails": "平仓详情",
   "closedNet": "平仓净额",

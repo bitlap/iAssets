@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "guideTitle": "Průvodce",
+  "guideStart": "Začínáme s iAssets",
+  "guideSkip": "Přeskočit",
+  "guideCurrency": "Pro součet aktiv v různých měnách",
+  "guideStock": "Vyhledejte akcii nebo zadejte pozici ručně",
+  "guideCash": "Zadejte zůstatek a měnu",
+  "guideDividend": "Zkontrolujte termíny výplat a zapište přijaté dividendy",
+  "demoTitle": "Ukázkové portfolio",
+  "guideDemo": "Ukázková data se při ukončení smažou",
+  "demoHint": "Ukázky neovlivní vaše aktiva",
+  "demoExit": "Ukončit a smazat",
+  "demoCleared": "Ukázková data smazána",
+  "demoCrypto": "V ukázce jsou dostupné jen vzorové účty",
   "closedPositions": "Uzavřené pozice",
   "closedDetails": "Detail uzavření",
   "closedNet": "Čistý výnos z prodeje",

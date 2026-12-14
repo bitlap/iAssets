@@ -1,6 +1,20 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtPt = {
+  "guideTitle": "Guia de utilização",
+  "guideStart": "Começar a usar o iAssets",
+  "guideSkip": "Ignorar",
+  "guideCurrency": "Para somar ativos em várias moedas",
+  "guideStock": "Procure uma ação ou introduza uma posição",
+  "guideCash": "Introduza o saldo e a moeda",
+  "guideDividend":
+      "Consulte as datas de pagamento e registe os dividendos recebidos",
+  "demoTitle": "Carteira de teste",
+  "guideDemo": "Os dados de exemplo são apagados ao sair",
+  "demoHint": "Os exemplos não afetam os seus ativos",
+  "demoExit": "Sair e apagar",
+  "demoCleared": "Dados de teste apagados",
+  "demoCrypto": "A demonstração só permite contas de exemplo",
   "closedPositions": "Posições fechadas",
   "closedDetails": "Detalhes do fecho",
   "closedNet": "Valor líquido",

@@ -1,3 +1,4 @@
+import '../common/demo_scope.dart';
 import '../../services/serde/closed_position.dart';
 import '../dividend/dividend_announcement_sheet.dart';
 import 'dart:async';
@@ -89,8 +90,11 @@ class AnalysisPageState extends State<AnalysisPage>
     if (widget.active) unawaited(refresh());
   }
 
+  void showCalendar() => setState(() => _tab = 0);
   Future<void> _loadOverrides() async {
-    final values = await SettingsService.getDividendEstimates();
+    final values =
+        DemoScope.read(context)?.estimates ??
+        await SettingsService.getDividendEstimates();
     if (mounted) setState(() => _overrides = values);
   }
 

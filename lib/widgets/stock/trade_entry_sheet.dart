@@ -1,3 +1,4 @@
+import '../common/demo_scope.dart';
 import '../../utils/center_toast.dart';
 import '../common/operation_feedback_anchor.dart';
 import '../../utils/date_time_util.dart';
@@ -149,6 +150,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   }
 
   Future<void> _loadFee() async {
+    if (DemoScope.read(context) != null) return;
     final type = await SettingsService.getDefaultFeeType();
     final value = await SettingsService.getDefaultFeeValue();
     if (!mounted) return;
@@ -235,7 +237,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     var price = _referencePrice;
     var sourceCurrency = _referenceCurrency;
     try {
-      if (widget.stock.secid.isNotEmpty && !widget.stock.isCustom) {
+      if (DemoScope.read(context) == null &&
+          widget.stock.secid.isNotEmpty &&
+          !widget.stock.isCustom) {
         final request = StockSearchResult(
           code: widget.stock.symbol,
           name: widget.stock.companyName,

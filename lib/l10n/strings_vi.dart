@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "guideTitle": "Hướng dẫn sử dụng",
+  "guideStart": "Bắt đầu với iAssets",
+  "guideSkip": "Bỏ qua",
+  "guideCurrency": "Dùng để tính tổng tài sản bằng nhiều loại tiền",
+  "guideStock": "Tìm cổ phiếu hoặc nhập số cổ phiếu đang nắm giữ",
+  "guideCash": "Nhập số dư và loại tiền",
+  "guideDividend": "Xem ngày thanh toán và ghi lại cổ tức đã nhận",
+  "demoTitle": "Danh mục mẫu",
+  "guideDemo": "Dữ liệu mẫu sẽ bị xóa khi thoát",
+  "demoHint": "Dữ liệu mẫu không ảnh hưởng đến tài sản thật",
+  "demoExit": "Thoát và xóa",
+  "demoCleared": "Đã xóa dữ liệu mẫu",
+  "demoCrypto": "Chỉ có thể dùng tài khoản mẫu trong bản demo",
   "closedPositions": "Vị thế đã đóng",
   "closedDetails": "Chi tiết đóng vị thế",
   "closedNet": "Tiền bán ròng",

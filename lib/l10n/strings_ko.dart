@@ -1,6 +1,19 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "guideTitle": "사용 가이드",
+  "guideStart": "iAssets 시작하기",
+  "guideSkip": "건너뛰기",
+  "guideCurrency": "여러 통화의 자산을 합산할 때 사용",
+  "guideStock": "종목을 검색하거나 보유 주식 직접 입력",
+  "guideCash": "잔액과 통화 입력",
+  "guideDividend": "배당금 지급일을 확인하고 입금 후 기록",
+  "demoTitle": "데모 포트폴리오",
+  "guideDemo": "종료 시 삭제되는 예시 데이터로 체험",
+  "demoHint": "예시 데이터는 실제 자산에 영향을 주지 않습니다",
+  "demoExit": "종료 및 삭제",
+  "demoCleared": "데모 데이터를 삭제했습니다",
+  "demoCrypto": "데모에서는 예시 계좌만 사용할 수 있습니다",
   "closedPositions": "청산 내역",
   "closedDetails": "청산 상세",
   "closedNet": "순매도 금액",

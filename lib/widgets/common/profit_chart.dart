@@ -1,3 +1,4 @@
+import 'demo_scope.dart';
 import '../../utils/date_time_util.dart';
 import '../../l10n/l10n.dart';
 import 'dart:ui' as ui;
@@ -29,6 +30,7 @@ class ProfitChartWidget extends StatefulWidget {
 }
 
 class _ProfitChartWidgetState extends State<ProfitChartWidget> {
+  late final _demo = DemoScope.read(context);
   bool _isExpanded = false;
   int _selectedRange = 0;
   int? _selectedIndex;
@@ -69,10 +71,14 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   /// 今日盈亏曲线：剔除校正账面差额后的日内快照减去同口径的当日基线。
   /// 以美东 9:00 日界筛选（覆盖美股开盘）
   Future<List<ProfitSnapshot>> _loadTodaySnapshots() async {
-    final baseline = await StockDataManager.loadTodayBaseline();
-    final intraday = await StockDataManager.loadIntradayProfitHistory(
-      targetCurrency: widget.targetCurrency,
-    );
+    final baseline =
+        await (_demo?.loadTodayBaseline ??
+            StockDataManager.loadTodayBaseline)();
+    final intraday =
+        await (_demo?.loadIntradayProfitHistory ??
+            StockDataManager.loadIntradayProfitHistory)(
+          targetCurrency: widget.targetCurrency,
+        );
     final dayKey = TradingDayUtil.tradingDayKey(DateTime.now());
     final today = intraday
         .where((s) => TradingDayUtil.tradingDayKey(s.time) == dayKey)
@@ -94,9 +100,12 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   }
 
   Future<void> _loadSnapshots() async {
-    final daily = await StockDataManager.loadDailyProfitHistory(
-      targetCurrency: widget.targetCurrency,
-    );
+    final daily =
+        await (_demo?.loadDailyProfitHistory ??
+            StockDataManager.loadDailyProfitHistory)(
+          targetCurrency: widget.targetCurrency,
+        );
+    if (!mounted) return;
     final intraday = await _loadTodaySnapshots();
     if (!mounted) return;
     setState(() {
