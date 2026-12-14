@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "corporateLater": "Později",
+  "corporateActions": "Korporátní události",
+  "corporateSplit": "Štěpení akcií",
+  "corporateReverseSplit": "Sloučení akcií",
+  "corporateUpcoming": "Nadcházející",
+  "corporateDue": "Účinné · Zkontrolujte",
+  "corporateApply": "Potvrdit úpravu",
+  "corporateHandled": "Již vyřízeno",
+  "corporateHint":
+      "Mění se jen počet akcií; celkové náklady zůstávají stejné. Ověřte poměr, datum účinnosti a zpracování zlomků brokerem. Veřejná data mohou být opožděná nebo neúplná.",
+  "corporateReview":
+      "Pozice byla opravena nebo historie není úplná. Nejdříve ji zkontrolujte, aby nedošlo ke dvojí úpravě.",
+  "corporateHandledHint":
+      "Označit jako vyřízené beze změny akcií či nákladů. Potvrďte, že pozice v aplikaci je správná a další přepočet není nutný.",
+  "corporateEffectiveDate": "Datum účinnosti",
+
   "imageTooLarge": "Obrázky mohou mít nejvýše 20 MB",
   "imageInvalid": "Obrázek nelze přečíst. Vyberte platný soubor obrázku.",
   "syncAccountChanged":

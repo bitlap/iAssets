@@ -1,5 +1,21 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "corporateLater": "Later",
+  "corporateActions": "Corporate actions",
+  "corporateSplit": "Stock split",
+  "corporateReverseSplit": "Reverse stock split",
+  "corporateUpcoming": "Upcoming",
+  "corporateDue": "Effective · Review required",
+  "corporateApply": "Confirm adjustment",
+  "corporateHandled": "Already handled",
+  "corporateHint":
+      "Only share units change; total cost stays the same. Verify the ratio, effective date and broker treatment of fractional shares. Public data may be delayed or incomplete.",
+  "corporateReview":
+      "The position was corrected or its history is incomplete. Review it first to avoid applying the action twice.",
+  "corporateHandledHint":
+      "Mark as handled without changing shares or cost. Confirm that the position in this app is already correct and needs no further conversion.",
+  "corporateEffectiveDate": "Effective date",
+
   "imageTooLarge": "Images must be 20 MB or smaller",
   "imageInvalid": "This image cannot be read. Choose a valid image file.",
   "syncAccountChanged": "Your iCloud account changed. Sync is paused.",

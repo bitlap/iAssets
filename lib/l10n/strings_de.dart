@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDe = {
+  "corporateLater": "Später",
+  "corporateActions": "Kapitalmaßnahmen",
+  "corporateSplit": "Aktiensplit",
+  "corporateReverseSplit": "Aktienzusammenlegung",
+  "corporateUpcoming": "Bevorstehend",
+  "corporateDue": "Wirksam · Prüfen",
+  "corporateApply": "Anpassung bestätigen",
+  "corporateHandled": "Bereits bearbeitet",
+  "corporateHint":
+      "Nur die Stückzahl ändert sich; die Gesamtkosten bleiben gleich. Prüfen Sie Verhältnis, Wirksamkeitsdatum und Bruchstückbehandlung des Brokers. Öffentliche Daten können verspätet oder unvollständig sein.",
+  "corporateReview":
+      "Die Position wurde korrigiert oder der Verlauf ist unvollständig. Prüfen Sie diese zuerst, um eine doppelte Anpassung zu vermeiden.",
+  "corporateHandledHint":
+      "Als bearbeitet markieren, ohne Stückzahl oder Kosten zu ändern. Bestätigen Sie, dass die Position in der App bereits korrekt ist und keine Umrechnung mehr benötigt.",
+  "corporateEffectiveDate": "Wirksamkeitsdatum",
+
   "imageTooLarge": "Bilder dürfen höchstens 20 MB groß sein",
   "imageInvalid":
       "Dieses Bild kann nicht gelesen werden. Wähle eine gültige Bilddatei.",

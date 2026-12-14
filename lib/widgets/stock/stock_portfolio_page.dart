@@ -1,3 +1,7 @@
+import '../../models/corporate_action.dart';
+import '../../services/corporate_action_service.dart';
+import '../../utils/corporate_action_policy.dart';
+import 'corporate_action_sheet.dart';
 import '../../utils/custom_stock_image.dart';
 import '../../services/serde/stock_snapshot.dart';
 import '../../l10n/l10n.dart';
@@ -39,11 +43,13 @@ import '../pro/pro_page.dart';
 /// 股票持仓主页 - 仅负责状态管理和页面组装
 class StockPortfolioPage extends StatefulWidget {
   final String selectedCurrency;
+  final CorporateActionService? corporateActionService;
   final FutureOr<void> Function(String)? onCurrencyChanged;
   final VoidCallback? onHeaderChanged;
 
   const StockPortfolioPage({
     super.key,
+    this.corporateActionService,
     this.selectedCurrency = AppConfig.defaultCurrency,
     this.onCurrencyChanged,
     this.onHeaderChanged,
@@ -60,6 +66,103 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   bool _stocksLoaded = false;
   StockSnapshot? _storageBase;
   bool _positionSaving = false;
+  late final _corporateService =
+      widget.corporateActionService ?? CorporateActionService();
+  final _corporateEvents = <String, List<CorporateAction>>{};
+  bool _loadingCorporate = false;
+  Future<void> _loadCorporateActions({bool force = false}) async {
+    if (_loadingCorporate || !mounted) return;
+    _loadingCorporate = true;
+    try {
+      final queue = stocks.where((s) => !s.isCustom && s.shares > 0).toList();
+      Future<void> worker() async {
+        while (queue.isNotEmpty && mounted) {
+          final stock = queue.removeLast();
+          final result = await _corporateService.fetch(stock, force: force);
+          if (mounted && !result.unavailable) {
+            setState(() => _corporateEvents[stock.symbol] = result.events);
+          }
+        }
+      }
+
+      await Future.wait(List.generate(3, (_) => worker()));
+    } finally {
+      _loadingCorporate = false;
+    }
+  }
+
+  CorporateAction? _pendingCorporate(StockModel stock) {
+    final pending = CorporateActionPolicy.pending(
+      stock,
+      _operationRecords[stock.symbol] ?? [],
+      _corporateEvents[stock.symbol] ?? [],
+    );
+    return pending.isEmpty ? null : pending.first;
+  }
+
+  void _showCorporateAction(StockModel stock, CorporateAction event) {
+    showAppBottomSheet<void>(
+      context: context,
+      builder: (_) => CorporateActionSheet(
+        stock: stock,
+        records: _operationRecords[stock.symbol] ?? [],
+        event: event,
+        onResolve: (applied) => _resolveCorporateAction(stock, event, applied),
+      ),
+    );
+  }
+
+  Future<void> _resolveCorporateAction(
+    StockModel original,
+    CorporateAction event,
+    bool applied,
+  ) async {
+    if (_positionSaving) throw PositionChangedException();
+    _positionSaving = true;
+    try {
+      await _refreshInFlight;
+      await _saveAll();
+      final latest = await IcloudStorage.loadStockSnapshot();
+      final matches = latest.stocks.where((s) => s.symbol == original.symbol);
+      if (matches.length != 1) throw PositionChangedException();
+      final stock = matches.single;
+      final records = latest.operations[stock.symbol] ?? [];
+      if (records.any((r) => r.corporateAction?.event.id == event.id)) {
+        throw PositionChangedException();
+      }
+      if (stock.hasTradeConflict ||
+          event.security !=
+              '${stock.marketType}/${stock.symbol}/${stock.secid}' ||
+          !event.isDue(DateTime.now()) ||
+          (applied &&
+              (CorporateActionPolicy.needsReview(stock, records, event) ||
+                  !CorporateActionPolicy.pending(stock, records, [
+                    event,
+                  ]).contains(event)))) {
+        throw PositionChangedException();
+      }
+      if (stock.shares != original.shares ||
+          StockCalculator.calculateRecordStats(records).netCost !=
+              StockCalculator.calculateRecordStats(
+                _operationRecords[stock.symbol] ?? [],
+              ).netCost) {
+        throw PositionChangedException();
+      }
+      final record = CorporateActionPolicy.resolution(
+        event,
+        applied: applied,
+        now: DateTime.now(),
+      );
+      final committed = await IcloudStorage.saveOperationRecords({
+        ...latest.operations,
+        stock.symbol: [record, ...records],
+      }, base: latest);
+      if (mounted) _publishCommitted(committed);
+    } finally {
+      _positionSaving = false;
+    }
+  }
+
   String selectedCurrency = AppConfig.defaultCurrency;
   String? _expandedStockSymbol;
   // 每只股票的操作记录
@@ -251,6 +354,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     });
     widget.onHeaderChanged?.call();
     await _loadTodayBaseline();
+    unawaited(_loadCorporateActions());
   }
 
   /// 加载今日盈亏基线
@@ -310,6 +414,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     IcloudStorage.dataRevision.removeListener(_reloadAfterRecovery);
     WidgetsBinding.instance.removeObserver(this);
     _priceRefreshTimer?.cancel();
+    _corporateService.dispose();
     super.dispose();
   }
 
@@ -342,6 +447,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 统一刷新：同步云端→推送本地脏数据→拉取汇率→加载股票→拉取行情
   Future<void> _manualRefresh() async {
     try {
+      unawaited(_loadCorporateActions(force: true));
       await _refreshAll();
       if (!mounted) return;
       final incomplete = stocks.where((s) => !s.isCustom).any((s) {
@@ -382,6 +488,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     // 加载期间若发生新的编辑（脏标记被重新置位），保留内存中的最新数据，
     // 避免用 iCloud/磁盘旧数据覆盖用户刚做的修改
     if (_dataDirty) {
+      unawaited(_loadCorporateActions());
       final updated = await StockDataManager.fetchQuotesAndSave(
         _quoteService,
         stocks,
@@ -422,10 +529,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       _dividendRecords,
     );
     if (mounted) setState(() => stocks = updated);
-    await StockDataManager.recordProfitIfNeeded(
-      performanceProfit,
-      selectedCurrency,
-    );
+    if (_canRecordCorporatePerformance) {
+      await StockDataManager.recordProfitIfNeeded(
+        performanceProfit,
+        selectedCurrency,
+      );
+    }
     await _loadTodayBaseline();
     if (mounted) {
       widget.onHeaderChanged?.call();
@@ -437,6 +546,15 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
   }
 
+  // A quote may switch units before the user confirms the matching split.
+  // Keep existing performance history and baseline until units are reconciled.
+  bool get _canRecordCorporatePerformance =>
+      !_loadingCorporate &&
+      !stocks.any((stock) {
+        final event = _pendingCorporate(stock);
+        return event != null && event.isDue(DateTime.now());
+      });
+
   Future<void> _recordProfitOnPaused() async {
     if (_positionSaving) return;
     await StockDataManager.fetchExchangeRates(_exchangeRateService);
@@ -446,10 +564,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       _operationRecords,
       _dividendRecords,
     );
-    await StockDataManager.recordProfitIfNeeded(
-      performanceProfit,
-      selectedCurrency,
-    );
+    if (_canRecordCorporatePerformance) {
+      await StockDataManager.recordProfitIfNeeded(
+        performanceProfit,
+        selectedCurrency,
+      );
+    }
     await _loadTodayBaseline();
   }
 
@@ -1164,6 +1284,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       onRecordTap: () => _showRecordsDialog(stock),
                       onMoreTap: () => _showMoreOptions(stock),
                       operationRecords: _operationRecords[stock.symbol] ?? [],
+                      corporateAction: _pendingCorporate(stock),
+                      onCorporateActionTap: () {
+                        final event = _pendingCorporate(stock);
+                        if (event != null) {
+                          _showCorporateAction(stock, event);
+                        }
+                      },
                     ),
                   ],
                 ],

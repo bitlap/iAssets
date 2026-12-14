@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "corporateLater": "Để sau",
+  "corporateActions": "Sự kiện doanh nghiệp",
+  "corporateSplit": "Chia tách cổ phiếu",
+  "corporateReverseSplit": "Gộp cổ phiếu",
+  "corporateUpcoming": "Sắp có hiệu lực",
+  "corporateDue": "Đã có hiệu lực · Cần kiểm tra",
+  "corporateApply": "Xác nhận điều chỉnh",
+  "corporateHandled": "Đã xử lý",
+  "corporateHint":
+      "Chỉ đổi số cổ phiếu, tổng chi phí giữ nguyên. Kiểm tra tỷ lệ, ngày hiệu lực và cách công ty chứng khoán xử lý cổ phiếu lẻ. Dữ liệu công khai có thể chậm hoặc thiếu.",
+  "corporateReview":
+      "Vị thế đã được hiệu chỉnh hoặc lịch sử chưa đầy đủ. Kiểm tra trước để tránh điều chỉnh hai lần.",
+  "corporateHandledHint":
+      "Đánh dấu đã xử lý mà không đổi cổ phiếu hay chi phí. Xác nhận vị thế trong ứng dụng đã đúng và không cần chuyển đổi nữa.",
+  "corporateEffectiveDate": "Ngày hiệu lực",
+
   "imageTooLarge": "Ảnh phải có dung lượng tối đa 20 MB",
   "imageInvalid": "Không thể đọc ảnh này. Hãy chọn tệp ảnh hợp lệ.",
   "syncAccountChanged": "Tài khoản iCloud đã thay đổi. Đồng bộ đã tạm dừng.",

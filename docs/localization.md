@@ -126,3 +126,5 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 构建52发布补充：本地产品描述的盈亏范围说明已同步至32份平台共享Beta描述并回读；33语言测试重点按平台映射保存，fil/fa独立locale仍不支持，详见[本轮内测记录](release-checks/2.3.0-52-testflight.md)。App Store正式产品描述与关键词本轮未修改。
 
 构建53后复查：33份本地产品描述已修正新段落的句子边界，持仓盈亏范围统一为仍有持仓的股票及其部分减仓盈亏，保留另记卖出现金和非完整历史收益限制。最新本地检查见[仓库复查](implementation-checks/repository-audit-build53.md)；本地修订尚未覆盖构建53已保存的共享Beta描述，也未修改正式App Store后台。
+
+拆股／合股使用 Stock split／Reverse stock split（不是买卖或现金股息），依据 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/key-statistics/)、[SEC](https://www.sec.gov/answers/stocksplit.htm) 与 [Schwab](https://www.schwab.com/learn/story/what-are-stock-splits-and-why-do-stocks-split)。比例表示新股数／旧股数，总成本保持不变。新增提示覆盖33种App语言，IANA市场生效日期按应用语言显示，详情见[公司行动](corporate-actions.md)。译文结构及布局测试不替代母语者审校。

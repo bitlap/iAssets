@@ -1,3 +1,4 @@
+import 'corporate_action.dart';
 import '../services/serde/replicated_document.dart' show newStorageId;
 import 'trade_action.dart';
 export 'trade_action.dart';
@@ -114,6 +115,7 @@ class OperationRecord {
   final double shares;
   final double fee; // 交易手续费（可选，默认0）
   final PositionAdjustment? adjustment;
+  final CorporateActionResolution? corporateAction;
   bool get isAdjustment => adjustment != null;
 
   OperationRecord({
@@ -127,6 +129,7 @@ class OperationRecord {
     required this.shares,
     this.fee = 0.0,
     this.adjustment,
+    this.corporateAction,
   }) : id = id ?? newStorageId(),
        operationTime = operationTime ?? DateTime.now();
 
@@ -141,6 +144,7 @@ class OperationRecord {
     double? shares,
     double? fee,
     PositionAdjustment? adjustment,
+    CorporateActionResolution? corporateAction,
   }) {
     return OperationRecord(
       id: id,
@@ -153,6 +157,7 @@ class OperationRecord {
       shares: shares ?? this.shares,
       fee: fee ?? this.fee,
       adjustment: adjustment ?? this.adjustment,
+      corporateAction: corporateAction ?? this.corporateAction,
     );
   }
 }

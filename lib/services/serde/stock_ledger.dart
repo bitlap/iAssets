@@ -1,3 +1,5 @@
+import '../../utils/corporate_action_policy.dart';
+import '../../models/corporate_action.dart';
 import '../../config/stock_config.dart';
 import '../../utils/stock_calculator.dart';
 import 'stock_snapshot.dart';
@@ -40,6 +42,12 @@ class StockLedger {
         final adjustment = data['adjustment'];
         final reducing =
             data['type'] == StockConfig.opSellType ||
+            (data['corporateAction'] is Map &&
+                (data['corporateAction'] as Map)['applied'] == true &&
+                CorporateActionResolution.fromJson(
+                      (data['corporateAction'] as Map).cast<String, dynamic>(),
+                    ).event.factor <
+                    1) ||
             (adjustment is Map &&
                 (adjustment['shares'] as num) <
                     (adjustment['beforeShares'] as num));
@@ -74,6 +82,29 @@ class StockLedger {
     ReplicatedDocument base,
     Map<String, Object?> desired,
   ) {
+    final current = StockSnapshot.fromEntities(latest.visible).recalculated;
+    for (final entry in desired.entries) {
+      if (base.visible.containsKey(entry.key) || entry.value is! Map) continue;
+      final data = (entry.value as Map)['data'];
+      if (data is! Map || data['corporateAction'] == null) continue;
+      final resolution = CorporateActionResolution.fromJson(
+        (data['corporateAction'] as Map).cast<String, dynamic>(),
+      );
+      final symbol = (entry.value as Map)['symbol'];
+      final matches = current.stocks.where((s) => s.symbol == symbol);
+      if (matches.length != 1) throw const StockTradeConflictException();
+      final stock = matches.single;
+      final rows = current.operations[symbol] ?? [];
+      if (stock.hasTradeConflict ||
+          (resolution.applied &&
+              CorporateActionPolicy.needsReview(
+                stock,
+                rows,
+                resolution.event,
+              ))) {
+        throw const StockTradeConflictException();
+      }
+    }
     final symbols = {
       for (final id in latest.records.keys)
         if (id.startsWith('operation/') && latest.needsResolution(id))

@@ -1,3 +1,4 @@
+import '../stock/corporate_action_sheet.dart';
 import '../../utils/date_time_util.dart';
 import '../../l10n/l10n.dart';
 import 'dart:math' as math;
@@ -65,6 +66,16 @@ class RecordCardSizing {
     }
 
     for (final record in operations) {
+      if (record.corporateAction case final resolution?) {
+        include(
+          corporateActionRatio(resolution.event),
+          L10n.t('corporateEffectiveDate'),
+          AppDateTime.date(resolution.event.date),
+          record.operationTime,
+          TextStyles.caption,
+        );
+        continue;
+      }
       final buy = record.type == StockConfig.opBuyType;
       include(
         '${record.isAdjustment

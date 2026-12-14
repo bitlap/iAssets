@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "corporateLater": "Daha sonra",
+  "corporateActions": "Kurumsal işlemler",
+  "corporateSplit": "Hisse bölünmesi",
+  "corporateReverseSplit": "Ters hisse bölünmesi",
+  "corporateUpcoming": "Yaklaşan",
+  "corporateDue": "Yürürlükte · Kontrol edin",
+  "corporateApply": "Düzeltmeyi onayla",
+  "corporateHandled": "Zaten işlendi",
+  "corporateHint":
+      "Yalnızca hisse adedi değişir; toplam maliyet aynı kalır. Oranı, yürürlük tarihini ve aracı kurumun küsurat işlemini kontrol edin. Açık veriler gecikebilir veya eksik olabilir.",
+  "corporateReview":
+      "Pozisyon düzeltildi veya geçmişi eksik. İşlemi iki kez uygulamamak için önce kontrol edin.",
+  "corporateHandledHint":
+      "Hisse veya maliyeti değiştirmeden işlenmiş olarak işaretle. Uygulamadaki pozisyonun doğru olduğunu ve yeniden dönüşüm gerekmediğini onaylayın.",
+  "corporateEffectiveDate": "Yürürlük tarihi",
+
   "imageTooLarge": "Görseller en fazla 20 MB olmalıdır",
   "imageInvalid": "Bu görsel okunamıyor. Geçerli bir görsel dosyası seçin.",
   "syncAccountChanged": "iCloud hesabınız değişti. Eşzamanlama duraklatıldı.",

@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
+  "corporateLater": "Nanti",
+  "corporateActions": "Aksi korporasi",
+  "corporateSplit": "Pemecahan saham",
+  "corporateReverseSplit": "Penggabungan saham",
+  "corporateUpcoming": "Mendatang",
+  "corporateDue": "Berlaku · Perlu diperiksa",
+  "corporateApply": "Konfirmasi penyesuaian",
+  "corporateHandled": "Sudah ditangani",
+  "corporateHint":
+      "Hanya jumlah saham yang berubah; total biaya tetap. Periksa rasio, tanggal efektif, dan penanganan pecahan saham oleh broker. Data publik bisa terlambat atau tidak lengkap.",
+  "corporateReview":
+      "Posisi sudah dikoreksi atau riwayatnya tidak lengkap. Periksa dahulu agar penyesuaian tidak diterapkan dua kali.",
+  "corporateHandledHint":
+      "Tandai sudah ditangani tanpa mengubah saham atau biaya. Pastikan posisi di aplikasi sudah benar dan tidak perlu konversi lagi.",
+  "corporateEffectiveDate": "Tanggal efektif",
+
   "imageTooLarge": "Ukuran gambar maksimal 20 MB",
   "imageInvalid":
       "Gambar ini tidak dapat dibaca. Pilih berkas gambar yang valid.",

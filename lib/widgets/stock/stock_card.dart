@@ -1,3 +1,5 @@
+import '../../models/corporate_action.dart';
+import 'corporate_action_sheet.dart';
 import '../../l10n/l10n.dart';
 import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +25,8 @@ class StockCard extends StatelessWidget {
   final VoidCallback onRecordTap;
   final VoidCallback onMoreTap;
   final List<OperationRecord> operationRecords;
+  final CorporateAction? corporateAction;
+  final VoidCallback? onCorporateActionTap;
 
   const StockCard({
     super.key,
@@ -32,6 +36,8 @@ class StockCard extends StatelessWidget {
     required this.onRecordTap,
     required this.onMoreTap,
     this.operationRecords = const [],
+    this.corporateAction,
+    this.onCorporateActionTap,
   });
 
   @override
@@ -142,6 +148,11 @@ class StockCard extends StatelessWidget {
               ),
             ),
           ),
+          if (corporateAction != null && onCorporateActionTap != null)
+            CorporateActionNotice(
+              event: corporateAction!,
+              onTap: onCorporateActionTap!,
+            ),
           if (isExpanded) ...[
             const SizedBox(height: AppLayout.listItemGap),
             const AppDivider(),

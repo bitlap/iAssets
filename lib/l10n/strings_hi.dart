@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
+  "corporateLater": "बाद में",
+  "corporateActions": "कॉर्पोरेट कार्रवाइयाँ",
+  "corporateSplit": "शेयर विभाजन",
+  "corporateReverseSplit": "शेयर समेकन",
+  "corporateUpcoming": "आगामी",
+  "corporateDue": "प्रभावी · जाँच आवश्यक",
+  "corporateApply": "समायोजन की पुष्टि",
+  "corporateHandled": "पहले ही संभाला गया",
+  "corporateHint":
+      "केवल शेयर संख्या बदलती है; कुल लागत समान रहती है। अनुपात, प्रभावी तारीख और ब्रोकर द्वारा आंशिक शेयरों का निपटान जाँचें। सार्वजनिक डेटा में देरी या कमी हो सकती है।",
+  "corporateReview":
+      "स्थिति सुधारी गई है या इतिहास अधूरा है। दोहरा समायोजन रोकने के लिए पहले जाँचें।",
+  "corporateHandledHint":
+      "शेयर या लागत बदले बिना संभाला गया चिह्नित करें। पुष्टि करें कि ऐप में स्थिति सही है और फिर से रूपांतरण नहीं चाहिए।",
+  "corporateEffectiveDate": "प्रभावी तारीख",
+
   "imageTooLarge": "चित्र का आकार 20 MB या कम होना चाहिए",
   "imageInvalid": "यह चित्र पढ़ा नहीं जा सका। मान्य चित्र फ़ाइल चुनें।",
   "syncAccountChanged": "आपका iCloud खाता बदल गया है। सिंक रुका हुआ है।",

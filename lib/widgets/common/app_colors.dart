@@ -69,6 +69,7 @@ class AppColors {
   // 破坏性操作使用深红实心底，保证白字在黑白主题下清晰。
   static const Color destructiveButton = Color(0xFFC62828);
   static const Color onAccent = Colors.white;
+  static Color get warningText => isDark ? warning : const Color(0xFF995500);
   static const Color warning = Color(0xFFFF9F0A);
   static const Color success = Color(0xFF34C759);
   static const Color danger = Color(0xFFFF3B30);

@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
+  "corporateLater": "Senare",
+  "corporateActions": "Bolagshändelser",
+  "corporateSplit": "Aktiesplit",
+  "corporateReverseSplit": "Omvänd aktiesplit",
+  "corporateUpcoming": "Kommande",
+  "corporateDue": "Gäller · Kontrollera",
+  "corporateApply": "Bekräfta justering",
+  "corporateHandled": "Redan hanterat",
+  "corporateHint":
+      "Endast antalet aktier ändras; total kostnad är oförändrad. Kontrollera kvot, ikraftträdandedatum och mäklarens hantering av fraktioner. Offentliga data kan vara försenade eller ofullständiga.",
+  "corporateReview":
+      "Positionen har korrigerats eller historiken är ofullständig. Kontrollera först för att undvika dubbel justering.",
+  "corporateHandledHint":
+      "Markera hanterat utan att ändra aktier eller kostnad. Bekräfta att positionen i appen är korrekt och inte behöver räknas om igen.",
+  "corporateEffectiveDate": "Ikraftträdandedatum",
+
   "imageTooLarge": "Bilder får vara högst 20 MB",
   "imageInvalid": "Bilden kan inte läsas. Välj en giltig bildfil.",
   "syncAccountChanged":

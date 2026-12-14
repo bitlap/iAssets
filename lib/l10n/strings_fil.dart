@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
+  "corporateLater": "Mamaya",
+  "corporateActions": "Mga aksiyong korporatibo",
+  "corporateSplit": "Stock split",
+  "corporateReverseSplit": "Reverse stock split",
+  "corporateUpcoming": "Paparating",
+  "corporateDue": "Epektibo · Suriin",
+  "corporateApply": "Kumpirmahin ang pagsasaayos",
+  "corporateHandled": "Naasikaso na",
+  "corporateHint":
+      "Bilang lang ng shares ang nagbabago; pareho ang kabuuang gastos. Suriin ang ratio, petsa at paghawak ng broker sa fractional shares. Maaaring huli o kulang ang pampublikong datos.",
+  "corporateReview":
+      "Naitama na ang posisyon o kulang ang kasaysayan. Suriin muna upang maiwasan ang dobleng pagsasaayos.",
+  "corporateHandledHint":
+      "Markahang naasikaso nang hindi binabago ang shares o gastos. Tiyaking tama na ang posisyon sa app at hindi na kailangang i-convert.",
+  "corporateEffectiveDate": "Petsa ng bisa",
+
   "imageTooLarge": "Dapat 20 MB o mas maliit ang mga larawan",
   "imageInvalid":
       "Hindi mabasa ang larawang ito. Pumili ng wastong image file.",

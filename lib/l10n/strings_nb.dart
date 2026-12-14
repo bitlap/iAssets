@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNb = {
+  "corporateLater": "Senere",
+  "corporateActions": "Selskapshendelser",
+  "corporateSplit": "Aksjesplitt",
+  "corporateReverseSplit": "Omvendt aksjesplitt",
+  "corporateUpcoming": "Kommende",
+  "corporateDue": "Gjelder · Kontroller",
+  "corporateApply": "Bekreft justering",
+  "corporateHandled": "Allerede håndtert",
+  "corporateHint":
+      "Bare antall aksjer endres; samlet kostnad er uendret. Kontroller forhold, ikrafttredelsesdato og meglerens behandling av brøkdeler. Offentlige data kan være forsinket eller ufullstendige.",
+  "corporateReview":
+      "Posisjonen er korrigert eller historikken er ufullstendig. Kontroller først for å unngå dobbel justering.",
+  "corporateHandledHint":
+      "Marker håndtert uten å endre aksjer eller kostnad. Bekreft at posisjonen i appen er riktig og ikke trenger ny omregning.",
+  "corporateEffectiveDate": "Ikrafttredelsesdato",
+
   "imageTooLarge": "Bilder kan være opptil 20 MB",
   "imageInvalid": "Bildet kan ikke leses. Velg en gyldig bildefil.",
   "syncAccountChanged":

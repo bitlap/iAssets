@@ -22,15 +22,18 @@ double? dividendReferenceShares(
 ) {
   if (override != null && override.isValid) return override.shares;
   if (announcement.exDate == null || records.isEmpty) return null;
+  if (records.any((r) => r.corporateAction?.applied == false)) return null;
   final all = StockCalculator.calculateRecordStats(records);
   if ((all.currentShares - stock.shares).abs() > 1e-6) return null;
   final before = records
       .where(
-        (r) => DateTime(
-          r.date.year,
-          r.date.month,
-          r.date.day,
-        ).isBefore(announcement.exDate!),
+        (r) => r.corporateAction != null
+            ? !r.corporateAction!.event.date.isAfter(announcement.exDate!)
+            : DateTime(
+                r.date.year,
+                r.date.month,
+                r.date.day,
+              ).isBefore(announcement.exDate!),
       )
       .toList();
   // 绝对校正覆盖了缺失的交易或拆股时，无法证明除息日前股数完整。

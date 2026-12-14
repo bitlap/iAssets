@@ -1,6 +1,22 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "corporateLater": "Później",
+  "corporateActions": "Zdarzenia korporacyjne",
+  "corporateSplit": "Podział akcji",
+  "corporateReverseSplit": "Scalenie akcji",
+  "corporateUpcoming": "Nadchodzące",
+  "corporateDue": "Obowiązuje · Sprawdź",
+  "corporateApply": "Potwierdź korektę",
+  "corporateHandled": "Już obsłużono",
+  "corporateHint":
+      "Zmienia się tylko liczba akcji; łączny koszt pozostaje taki sam. Sprawdź proporcję, datę wejścia w życie i obsługę ułamkowych akcji przez brokera. Dane publiczne mogą być opóźnione lub niepełne.",
+  "corporateReview":
+      "Pozycję skorygowano lub historia jest niepełna. Sprawdź ją, aby uniknąć podwójnej korekty.",
+  "corporateHandledHint":
+      "Oznacz jako obsłużone bez zmiany akcji lub kosztu. Potwierdź, że pozycja w aplikacji jest poprawna i nie wymaga ponownego przeliczenia.",
+  "corporateEffectiveDate": "Data wejścia w życie",
+
   "imageTooLarge": "Obrazy nie mogą przekraczać 20 MB",
   "imageInvalid": "Nie można odczytać obrazu. Wybierz prawidłowy plik obrazu.",
   "syncAccountChanged":

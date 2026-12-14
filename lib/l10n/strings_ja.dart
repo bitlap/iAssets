@@ -1,6 +1,21 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "corporateLater": "後で",
+  "corporateActions": "コーポレートアクション",
+  "corporateSplit": "株式分割",
+  "corporateReverseSplit": "株式併合",
+  "corporateUpcoming": "実施予定",
+  "corporateDue": "実施済み・要確認",
+  "corporateApply": "調整を確定",
+  "corporateHandled": "対応済み",
+  "corporateHint":
+      "株数のみを換算し、取得総額は変わりません。比率、実施日、証券会社の端株処理をご確認ください。公開データは遅延・欠落する場合があります。",
+  "corporateReview": "保有数が修正済み、または履歴が不完全です。二重調整を避けるため、先に確認してください。",
+  "corporateHandledHint":
+      "株数やコストを変更せず対応済みにします。アプリ内の保有情報が正しく、追加換算が不要であることを確認してください。",
+  "corporateEffectiveDate": "実施日",
+
   "imageTooLarge": "画像は20 MB以下にしてください",
   "imageInvalid": "画像を読み込めません。有効な画像ファイルを選択してください。",
   "syncAccountChanged": "iCloudアカウントが変更されました。同期は一時停止中です。",
