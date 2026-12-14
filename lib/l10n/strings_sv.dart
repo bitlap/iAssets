@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
+  "depositMonthlySummary": "Genomsnittlig inlåningsränta per månad",
+  "depositIncome": "Ränta på fasträntekonton",
+  "depositMonthlyAverage": "Månadsgenomsnitt",
+  "depositTermInterest": "Beräknad total ränta",
+  "depositAccrued": "Beräknad upplupen ränta",
+  "depositMaturityAmount": "Belopp vid förfall",
+  "depositMonthlyEstimate": "Månadsprognos",
+  "depositAtMaturity": "Ränta vid förfall",
+  "depositIncomeNote": "Endast pågående löptider. Bankens avräkning gäller.",
+  "depositIncomeHelp":
+      "Månadsgenomsnitt = kapital × årsränta ÷ 12. Upplupen ränta beräknas efter antalet dagar sedan start.\n\nRäntan för varje insättningsmånad fördelas per dag mellan kalendermånader. Det är inga månadsutbetalningar. Vid förfall visas all ränta utan kapitalet i förfallomånaden.\n\nEndast aktuell löptid räknas. Vid förnyelse används det nya kapitalet. Det beräknade slutbeloppet ingår redan i de totala tillgångarna.",
   "guideTitle": "Kom igång",
   "guideStart": "Välkommen till iAssets",
   "guideSkip": "Hoppa över",

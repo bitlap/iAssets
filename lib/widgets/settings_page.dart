@@ -23,6 +23,7 @@ import '../widgets/common/app_ui.dart';
 import '../models/settings/open_source_lib.dart';
 import 'common/app_number_field.dart';
 import 'common/settings_expansion_card.dart';
+import 'common/exchange_rate_notice.dart';
 import 'common/dialog_utils.dart';
 
 /// 全屏设置页面
@@ -251,7 +252,10 @@ class _SettingsPageState extends State<SettingsPage> {
             SettingsConfig.sectionCurrency,
           ),
           const SizedBox(height: 8),
-          _buildCurrencySection(),
+          ListenableBuilder(
+            listenable: ExchangeRateService(),
+            builder: (context, _) => _buildCurrencySection(),
+          ),
           const SizedBox(height: 24),
           _buildSectionHeader(Icons.trending_up, SettingsConfig.sectionStock),
           const SizedBox(height: 8),
@@ -568,7 +572,9 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   Widget _buildCurrencySection() {
-    final effectiveRates = ExchangeRateService().effectiveRates;
+    final service = ExchangeRateService();
+    final effectiveRates = service.effectiveRates;
+    final selectedRate = effectiveRates[_selectedCurrency];
     return SettingsExpansionCard(
       initiallyExpanded: _isCurrencyExpanded,
       onExpansionChanged: (expanded) =>
@@ -591,21 +597,41 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
           const SizedBox(width: 10),
-          Text(
-            _selectedCurrency,
-            style: TextStyles.bodyMedium.copyWith(height: 1.2),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            effectiveRates[_selectedCurrency] == null
-                ? '—'
-                : CurrencyUtil.formatMoney(
-                    effectiveRates[_selectedCurrency]!,
-                    _selectedCurrency,
-                    digits: 4,
-                    symbolSeparator: ' ',
-                  ),
-            style: TextStyles.bodySmall,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      _selectedCurrency,
+                      style: TextStyles.bodyMedium.copyWith(height: 1.2),
+                    ),
+                    Text(
+                      selectedRate == null
+                          ? '—'
+                          : CurrencyUtil.formatMoney(
+                              selectedRate,
+                              _selectedCurrency,
+                              digits: 4,
+                              symbolSeparator: ' ',
+                            ),
+                      style: TextStyles.bodySmall,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                ExchangeRateUpdate(
+                  freshness: selectedRate == null
+                      ? ExchangeRateFreshness.missing
+                      : service.freshness,
+                  requestedAt: service.lastUpdatedAt,
+                ),
+              ],
+            ),
           ),
         ],
       ),

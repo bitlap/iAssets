@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
+  "depositMonthlySummary": "Karaniwang buwanang interes sa deposito",
+  "depositIncome": "Interes sa time deposit",
+  "depositMonthlyAverage": "Karaniwan bawat buwan",
+  "depositTermInterest": "Tinatayang kabuuang interes",
+  "depositAccrued": "Tinatayang naipong interes",
+  "depositMaturityAmount": "Halaga sa maturity",
+  "depositMonthlyEstimate": "Tantiya kada buwan",
+  "depositAtMaturity": "Interes sa maturity",
+  "depositIncomeNote":
+      "Kasalukuyang termino lang. Ang bangko ang magtatakda ng aktuwal na interes.",
+  "depositIncomeHelp":
+      "Buwanang average = puhunan × taunang rate ÷ 12. Tinatantiya ang naipong interes batay sa mga araw mula sa simula.\n\nHinahati ayon sa araw ang interes ng bawat buwan ng deposito sa mga buwan ng kalendaryo. Hindi ito buwanang bayad. Sa maturity, nasa huling buwan ang buong interes, hindi kasama ang puhunan.\n\nKasalukuyang termino lang ang kasama. Bagong puhunan ang gamit sa pag-renew. Kasama na sa kabuuang asset ang tinatayang halaga sa maturity.",
   "guideTitle": "Gabay sa paggamit",
   "guideStart": "Magsimula sa iAssets",
   "guideSkip": "Laktawan",

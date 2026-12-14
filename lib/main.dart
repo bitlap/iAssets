@@ -634,6 +634,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             AssetsPage(
                               key: _assetKey,
                               stockTotalValue: _stockTotalValue,
+                              stockUsesExchangeRates:
+                                  _stockKey.currentState?.usesExchangeRates ??
+                                  false,
                               stockUpdatedAt:
                                   _stockKey.currentState?.lastRefreshedAt,
                               cryptoTotalValue: CurrencyUtil.convertCurrency(

@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "depositMonthlySummary": "정기예금 월평균 이자",
+  "depositIncome": "정기예금 이자",
+  "depositMonthlyAverage": "월평균 이자",
+  "depositTermInterest": "예상 총이자",
+  "depositAccrued": "예상 누적 이자",
+  "depositMaturityAmount": "만기 원리금",
+  "depositMonthlyEstimate": "월별 예상 이자",
+  "depositAtMaturity": "만기 이자",
+  "depositIncomeNote": "현재 예치 기간의 추정치입니다. 실제 이자는 은행에서 확인하세요.",
+  "depositIncomeHelp":
+      "월평균 이자는 원금 × 연이율 ÷ 12입니다. 예상 누적 이자는 예치일부터 경과한 일수를 기준으로 계산합니다.\n\n월별 보기에서는 예치일부터 한 달씩 계산한 이자를 일수에 따라 달력의 각 월에 배분합니다. 매월 지급되는 금액은 아닙니다. 만기 보기에서는 원금을 제외한 전체 이자를 만기 월에 표시합니다.\n\n현재 예치 중인 기간만 포함하며 재예치하면 새 원금을 적용합니다. 총자산에는 예상 만기 원리금이 이미 포함되어 있습니다.",
   "guideTitle": "사용 가이드",
   "guideStart": "iAssets 시작하기",
   "guideSkip": "건너뛰기",

@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "depositMonthlySummary": "ריבית חודשית ממוצעת על פיקדונות",
+  "depositIncome": "ריבית על פיקדונות לזמן קצוב",
+  "depositMonthlyAverage": "ממוצע חודשי",
+  "depositTermInterest": "אומדן ריבית כולל",
+  "depositAccrued": "אומדן ריבית שנצברה",
+  "depositMaturityAmount": "סכום בפירעון",
+  "depositMonthlyEstimate": "אומדן חודשי",
+  "depositAtMaturity": "ריבית בפירעון",
+  "depositIncomeNote": "לתקופות פעילות בלבד. הבנק קובע את הריבית בפועל.",
+  "depositIncomeHelp":
+      "ממוצע חודשי = קרן × שיעור ריבית שנתי ÷ 12. הריבית שנצברה נאמדת לפי הימים שחלפו מתחילת התקופה.\n\nהריבית לכל חודש פיקדון מחולקת לפי ימים בין חודשי השנה. אין מדובר בתשלומים חודשיים. בתצוגת הפירעון מופיעה כל הריבית ללא הקרן בחודש הפירעון.\n\nרק התקופה הפעילה נכללת. בחידוש נעשה שימוש בקרן החדשה. סך הנכסים כבר כולל את סכום הפירעון המשוער.",
   "guideTitle": "מדריך שימוש",
   "guideStart": "מתחילים עם iAssets",
   "guideSkip": "דילוג",

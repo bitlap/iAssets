@@ -442,7 +442,7 @@ class SummaryCardFrame extends StatelessWidget {
     super.key,
     required this.child,
     this.margin,
-    this.padding = const EdgeInsets.fromLTRB(12, 10, 12, 0),
+    this.padding = const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     this.gradient,
     this.borderColor,
   });

@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "depositMonthlySummary": "Purata faedah deposit bulanan",
+  "depositIncome": "Faedah deposit tetap",
+  "depositMonthlyAverage": "Purata bulanan",
+  "depositTermInterest": "Anggaran jumlah faedah",
+  "depositAccrued": "Anggaran faedah terakru",
+  "depositMaturityAmount": "Amaun matang",
+  "depositMonthlyEstimate": "Anggaran bulanan",
+  "depositAtMaturity": "Faedah matang",
+  "depositIncomeNote":
+      "Tempoh semasa sahaja. Faedah sebenar ditentukan oleh bank.",
+  "depositIncomeHelp":
+      "Purata bulanan = prinsipal × kadar tahunan ÷ 12. Faedah terakru dianggarkan mengikut hari sejak permulaan tempoh.\n\nCarta membahagikan faedah setiap bulan deposit mengikut hari kepada bulan kalendar. Ini bukan bayaran bulanan. Paparan matang menunjukkan semua faedah tanpa prinsipal pada bulan matang.\n\nHanya tempoh semasa dikira. Pembaharuan menggunakan prinsipal baharu. Jumlah aset sudah termasuk anggaran amaun matang.",
   "guideTitle": "Panduan penggunaan",
   "guideStart": "Selamat datang ke iAssets",
   "guideSkip": "Langkau",

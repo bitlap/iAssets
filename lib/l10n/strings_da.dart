@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDa = {
+  "depositMonthlySummary": "Gns. månedlig indlånsrente i beløb",
+  "depositIncome": "Renter på tidsindskud",
+  "depositMonthlyAverage": "Gns. pr. måned",
+  "depositTermInterest": "Anslåede renter i alt",
+  "depositAccrued": "Anslåede påløbne renter",
+  "depositMaturityAmount": "Beløb ved udløb",
+  "depositMonthlyEstimate": "Månedsestimat",
+  "depositAtMaturity": "Renter ved udløb",
+  "depositIncomeNote": "Kun løbende perioder. Bankens opgørelse gælder.",
+  "depositIncomeHelp":
+      "Månedsgennemsnit = hovedstol × årlig rente ÷ 12. Påløbne renter anslås ud fra antal dage siden start.\n\nHver indskudsmåneds renter fordeles pr. dag på kalendermåneder. Det er ikke månedlige udbetalinger. Ved udløb vises alle renter uden hovedstol i udløbsmåneden.\n\nKun den aktuelle periode tæller. Efter fornyelse bruges den nye hovedstol. De samlede aktiver omfatter allerede det anslåede slutbeløb.",
   "guideTitle": "Kom godt i gang",
   "guideStart": "Velkommen til iAssets",
   "guideSkip": "Spring over",

@@ -1,5 +1,16 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "depositMonthlySummary": "定存月均收益",
+  "depositIncome": "定存收益",
+  "depositMonthlyAverage": "月均收益",
+  "depositTermInterest": "預計總利息",
+  "depositAccrued": "累計預計利息",
+  "depositMaturityAmount": "到期本息",
+  "depositMonthlyEstimate": "每月預計收益",
+  "depositAtMaturity": "到期利息",
+  "depositIncomeNote": "僅估算本期，實際利息以銀行結算為準。",
+  "depositIncomeHelp":
+      "月均收益為本金 × 年利率 ÷ 12。累計預計利息依起存日至今經過的天數估算。\n\n每月預計收益將每個存款月的利息按天分配到各曆月，並不代表每月入帳。到期利息將整期利息列入到期月份，不含本金。\n\n只統計在存的本期定存。續存後以新本金重新估算。總資產已包含預計到期本息，不會重複加計收益。",
   "guideTitle": "使用指南",
   "guideStart": "開始使用 iAssets",
   "guideSkip": "略過",

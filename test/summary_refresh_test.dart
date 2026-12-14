@@ -76,21 +76,18 @@ void main() {
             tester.getRect(find.byKey(const ValueKey('profit-preview'))).bottom,
         closeTo(4, .01),
       );
-      final notice = find.byType(ExchangeRateNotice);
-      final noticeContent = find
-          .descendant(of: notice, matching: find.byType(Column))
-          .first;
-      final footer = tester.getRect(notice);
-      expect(footer.top, closeTo(toggleRect.bottom, .01));
-      final footerContainer = tester.widget<Container>(
-        find.descendant(of: notice, matching: find.byType(Container)).first,
-      );
-      expect(footerContainer.margin, const EdgeInsets.only(top: 4));
-      final content = tester.getRect(noticeContent);
-      // 顶部 margin 不属于分隔线以内的页脚，边框与卡片各半点。
-      expect(content.top - footer.top - 4, closeTo(8.5, .01));
-      expect(footer.bottom - content.bottom, closeTo(8, .01));
-      expect(content.center.dx, closeTo(footer.center.dx, .01));
+      void expectNoFooter(Rect last) {
+        expect(find.byType(ExchangeRateNotice), findsNothing);
+        expect(find.textContaining(L10n.t('exchangeRateStatus')), findsNothing);
+        final frame = tester.getRect(find.byType(SummaryCardFrame));
+        final button = tester.getRect(find.byType(CurrencySelectorButton));
+        expect(
+          frame.bottom - last.bottom,
+          closeTo(button.top - frame.top, .01),
+        );
+      }
+
+      expectNoFooter(toggleRect);
       final stockGradient =
           tester
                   .widget<SummaryCardFrame>(find.byType(SummaryCardFrame))
@@ -101,14 +98,6 @@ void main() {
         brightness == Brightness.light ? greaterThan(.7) : lessThan(.1),
       );
       expect(find.byType(LinearProgressIndicator), findsNothing);
-      expect(
-        tester
-            .getRect(
-              find.textContaining('${L10n.t('exchangeRateStatus')}:').first,
-            )
-            .top,
-        greaterThan(tester.getRect(find.byType(ProfitChartWidget)).bottom),
-      );
       expect(tester.takeException(), isNull);
 
       Widget asset() => AssetHeader(
@@ -121,14 +110,7 @@ void main() {
 
       await tester.pumpWidget(page(asset()));
       expect(find.byType(LinearProgressIndicator), findsNothing);
-      expect(
-        tester
-            .getRect(
-              find.textContaining('${L10n.t('exchangeRateStatus')}:').first,
-            )
-            .top,
-        greaterThan(tester.getRect(find.text(StockConfig.tabStock)).bottom),
-      );
+      expectNoFooter(tester.getRect(find.byType(SummaryMetric).first));
       final assetGradient =
           tester
                   .widget<SummaryCardFrame>(find.byType(SummaryCardFrame))

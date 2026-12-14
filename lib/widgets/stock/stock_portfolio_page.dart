@@ -767,6 +767,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     _dividendRecords,
     selectedCurrency,
   );
+  bool get usesExchangeRates => stocks.any(
+    (s) =>
+        s.shares > 0 &&
+        (s.totalValue != 0 || s.profitLossAmount != 0) &&
+        ExchangeRateService.requiresExchangeRate(s.currency, selectedCurrency),
+  );
   double get totalAssets => _assetSummary.totalAssets;
   bool get isLoaded => _stocksLoaded;
   DateTime? get lastRefreshedAt => _lastRefreshTime;
@@ -1536,6 +1542,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 StockHeaderCard(
+                  usesExchangeRates: usesExchangeRates,
                   selectedCurrency: selectedCurrency,
                   totalAssets: totalAssets,
                   totalMarketValue: totalMarketValue,

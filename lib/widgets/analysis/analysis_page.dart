@@ -1,3 +1,4 @@
+import '../common/monthly_amount_chart.dart';
 import '../common/demo_scope.dart';
 import '../../services/serde/closed_position.dart';
 import '../dividend/dividend_announcement_sheet.dart';
@@ -77,7 +78,6 @@ class AnalysisPageState extends State<AnalysisPage>
   PositionScope _scope = PositionScope.all;
   int _year = DateTime.now().year;
   int? _upcomingDays = 30;
-  final _monthTooltips = List.generate(12, (_) => GlobalKey<TooltipState>());
   String _requestedStocks = '';
   DateTime? _lastDataRequest;
   String get _signature => widget.stocks
@@ -969,7 +969,6 @@ class AnalysisPageState extends State<AnalysisPage>
               .map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
         ),
     ];
-    final maxValue = monthly.fold<double>(1, (v, e) => math.max(v, e.$1));
     (String, String, String) identity(StockModel s) =>
         (s.marketType, s.symbol, s.secid);
     final contributors = [
@@ -1032,92 +1031,10 @@ class AnalysisPageState extends State<AnalysisPage>
               trailing: Text(widget.currency, style: TextStyles.caption),
             ),
             _gap(AppLayout.listItemGap),
-            // 点按整列，在柱顶附近显示月份和金额；隐藏金额时不显示浮层或高度。
-            ValueListenableBuilder<bool>(
-              valueListenable: _hiddenAmounts,
-              builder: (context, hidden, _) => Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  for (var i = 0; i < 12; i++)
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        label:
-                            '${DateFormat.MMMM(L10n.intlLocale).format(DateTime(_year, i + 1))}: ${hidden ? '••••' : _total(monthly[i])}',
-                        child: InkWell(
-                          key: ValueKey('monthly-bar-$i'),
-                          onTap: hidden
-                              ? null
-                              : () {
-                                  Tooltip.dismissAllToolTips();
-                                  _monthTooltips[i].currentState
-                                      ?.ensureTooltipVisible();
-                                },
-                          child: Column(
-                            children: [
-                              SizedBox(
-                                height: 100,
-                                child: Align(
-                                  alignment: Alignment.bottomCenter,
-                                  child: Tooltip(
-                                    key: _monthTooltips[i],
-                                    message: hidden
-                                        ? ''
-                                        : '${DateFormat.yMMMM(L10n.intlLocale).format(DateTime(_year, i + 1))}\n${_total(monthly[i])}',
-                                    triggerMode: TooltipTriggerMode.manual,
-                                    preferBelow: false,
-                                    verticalOffset:
-                                        monthly[i].$1 / maxValue * 50 + 8,
-                                    excludeFromSemantics: true,
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 8,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.surfaceOverlay,
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.fromBorderSide(
-                                        AppBorders.side(
-                                          color: AppColors.overlayBorder,
-                                        ),
-                                      ),
-                                      boxShadow: const [
-                                        BoxShadow(
-                                          color: Color(0x14000000),
-                                          blurRadius: 12,
-                                          offset: Offset(0, 3),
-                                        ),
-                                      ],
-                                    ),
-                                    textStyle: TextStyles.valueSmall,
-                                    textAlign: TextAlign.center,
-                                    child: Container(
-                                      width: 12,
-                                      height: hidden
-                                          ? 0
-                                          : monthly[i].$1 / maxValue * 100,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.accent,
-                                        borderRadius: BorderRadius.circular(3),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              _gap(AppLayout.listItemGap),
-                              Text(
-                                NumberFormat.decimalPattern(
-                                  L10n.intlLocale,
-                                ).format(i + 1),
-                                style: TextStyles.caption,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+            MonthlyAmountChart(
+              year: _year,
+              values: [for (final item in monthly) item.$1],
+              amounts: [for (final item in monthly) _total(item)],
             ),
             _gap(AppLayout.listItemGap),
             Text(L10n.t('analysisAfterTax'), style: TextStyles.caption),

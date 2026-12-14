@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtBr = {
+  "depositMonthlySummary": "Juros médios mensais dos depósitos",
+  "depositIncome": "Juros de depósitos a prazo",
+  "depositMonthlyAverage": "Média mensal",
+  "depositTermInterest": "Juros totais estimados",
+  "depositAccrued": "Juros acumulados estimados",
+  "depositMaturityAmount": "Valor no vencimento",
+  "depositMonthlyEstimate": "Estimativa mensal",
+  "depositAtMaturity": "Juros no vencimento",
+  "depositIncomeNote":
+      "Somente prazos em curso. O valor final depende do banco.",
+  "depositIncomeHelp":
+      "Média mensal = principal × taxa anual ÷ 12. Os juros acumulados são estimados pelos dias decorridos desde o início.\n\nO gráfico distribui por dia os juros de cada mês de depósito entre os meses do calendário. Não indica pagamentos mensais. No vencimento, todos os juros sem o principal são exibidos no mês do vencimento.\n\nSó entra o prazo atual. A renovação usa o novo principal. O total de ativos já inclui o valor estimado no vencimento.",
   "guideTitle": "Guia de uso",
   "guideStart": "Comece a usar o iAssets",
   "guideSkip": "Pular",

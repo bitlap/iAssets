@@ -198,6 +198,15 @@ class CryptoPageState extends State<CryptoPage>
                         gradient: CryptoStyle.summaryGradient,
                         borderColor: CryptoStyle.border(CryptoStyle.lead),
                         child: PortfolioSummaryContent(
+                          usesExchangeRates:
+                              widget.currency != 'USD' &&
+                              snapshots.any(
+                                (s) => s.wallets.any(
+                                  (w) =>
+                                      (w.equityUsd ?? Decimal.zero) !=
+                                      Decimal.zero,
+                                ),
+                              ),
                           currencyButton: CurrencySelectorButton(
                             currency: widget.currency,
                             onTap: (buttonContext) => CurrencySelector.show(

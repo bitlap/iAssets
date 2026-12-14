@@ -5,87 +5,86 @@ import '../../services/exchange_rate_service.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 
-/// 展示汇率估值的数据来源，并标记无法完整估值的总额。
-class ExchangeRateNotice extends StatelessWidget {
-  final bool incomplete;
+String _rateStatus(ExchangeRateFreshness freshness) {
+  final status = switch (freshness) {
+    ExchangeRateFreshness.live ||
+    ExchangeRateFreshness.cached => L10n.t('widgetUpdated'),
+    ExchangeRateFreshness.stale => L10n.t('exchangeRateStale'),
+    ExchangeRateFreshness.missing => L10n.t('exchangeRateMissing'),
+  };
+  final separator = L10n.currentLocale.languageCode == 'zh' ? '' : ' · ';
+  return '${L10n.t('exchangeRateStatus')}$separator$status';
+}
 
-  const ExchangeRateNotice({super.key, this.incomplete = false});
+/// 设置中整张汇率表共用一次成功请求的时间，读取缓存不会改变它。
+class ExchangeRateUpdate extends StatelessWidget {
+  final ExchangeRateFreshness freshness;
+  final DateTime? requestedAt;
+
+  const ExchangeRateUpdate({
+    super.key,
+    required this.freshness,
+    required this.requestedAt,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final service = ExchangeRateService();
-    return ListenableBuilder(
-      listenable: service,
-      builder: (context, _) {
-        final freshness = service.freshness;
-        final status = switch (freshness) {
-          ExchangeRateFreshness.live => L10n.t('widgetUpdated'),
-          ExchangeRateFreshness.cached => L10n.t('exchangeRateCached'),
-          ExchangeRateFreshness.stale => L10n.t('exchangeRateStale'),
-          ExchangeRateFreshness.missing => L10n.t('exchangeRateMissing'),
-        };
-        final date = service.lastUpdatedAt;
-        final dateText = date == null
-            ? L10n.t('exchangeRateDateUnknown')
-            : formatRefreshTime(date);
-        final warning =
-            freshness == ExchangeRateFreshness.missing ||
-            freshness == ExchangeRateFreshness.stale;
-        return Container(
-          width: double.infinity,
-          margin: const EdgeInsets.only(top: 4),
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(border: Border(top: AppDivider.side)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 4,
-                runSpacing: 2,
-                children: [
-                  Icon(
-                    warning
-                        ? Icons.warning_amber_rounded
-                        : Icons.currency_exchange,
-                    size: 13,
-                    color: warning
-                        ? AppColors.warning
-                        : AppColors.textSecondary,
-                  ),
-                  Text(
-                    '${L10n.t('exchangeRateStatus')}: $status',
-                    textAlign: TextAlign.center,
-                    style: TextStyles.caption.copyWith(
-                      color: warning
-                          ? AppColors.warning
-                          : AppColors.textSecondary,
-                    ),
-                  ),
-                  if (date != null) ...[
-                    Text(
-                      dateText,
-                      textAlign: TextAlign.center,
-                      semanticsLabel:
-                          '${L10n.t('exchangeRateDate')}: $dateText',
-                      style: TextStyles.caption,
-                    ),
-                  ],
-                ],
-              ),
-              if (incomplete) ...[
-                const SizedBox(height: 4),
-                Text(
-                  L10n.t('exchangeRateIncomplete'),
-                  textAlign: TextAlign.center,
-                  style: TextStyles.caption.copyWith(color: AppColors.warning),
-                ),
-              ],
-            ],
+    final missing = freshness == ExchangeRateFreshness.missing;
+    final stale = freshness == ExchangeRateFreshness.stale;
+    final time = requestedAt == null ? '—' : formatRefreshTime(requestedAt!);
+    final status = _rateStatus(freshness);
+    return Text(
+      missing ? status : '$status${stale ? ' · ' : ' '}$time',
+      style: TextStyles.body13.copyWith(
+        color: missing || stale ? AppColors.warningText : AppColors.grey500,
+      ),
+    );
+  }
+}
+
+/// 首页只提示影响本页折算的异常。报价不全等其他原因也须保留估值提示。
+class ExchangeRateNotice extends StatelessWidget {
+  final bool incomplete;
+  final bool usesExchangeRates;
+
+  const ExchangeRateNotice({
+    super.key,
+    required this.incomplete,
+    required this.usesExchangeRates,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final freshness = usesExchangeRates
+        ? ExchangeRateService().freshness
+        : null;
+    final messages = [
+      if (freshness == ExchangeRateFreshness.stale ||
+          freshness == ExchangeRateFreshness.missing)
+        _rateStatus(freshness!),
+      if (incomplete) L10n.t('exchangeRateIncomplete'),
+    ];
+    if (messages.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppLayout.sectionGap),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.warning_amber_rounded,
+            size: 14,
+            color: AppColors.warningText,
           ),
-        );
-      },
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              messages.join(' · '),
+              textAlign: TextAlign.center,
+              style: TextStyles.caption.copyWith(color: AppColors.warningText),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsIt = {
+  "depositMonthlySummary": "Interessi medi mensili sui depositi",
+  "depositIncome": "Interessi sui depositi vincolati",
+  "depositMonthlyAverage": "Media mensile",
+  "depositTermInterest": "Interessi totali stimati",
+  "depositAccrued": "Interessi maturati stimati",
+  "depositMaturityAmount": "Importo a scadenza",
+  "depositMonthlyEstimate": "Stima mensile",
+  "depositAtMaturity": "Interessi a scadenza",
+  "depositIncomeNote":
+      "Solo periodi in corso. Fa fede il conteggio della banca.",
+  "depositIncomeHelp":
+      "Media mensile = capitale × tasso annuo ÷ 12. Gli interessi maturati sono stimati in base ai giorni trascorsi dall’inizio del vincolo.\n\nIl grafico ripartisce per giorno gli interessi di ogni mese di deposito tra i mesi di calendario. Non indica pagamenti mensili. La vista a scadenza riporta tutti gli interessi, capitale escluso, nel mese di scadenza.\n\nSi considera solo il periodo in corso. Al rinnovo si usa il nuovo capitale. Il patrimonio totale include già l’importo stimato a scadenza.",
   "guideTitle": "Guida introduttiva",
   "guideStart": "Inizia con iAssets",
   "guideSkip": "Salta",

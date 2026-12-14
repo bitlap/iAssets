@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "depositMonthlySummary": "定期預金の月平均利息",
+  "depositIncome": "定期預金の利息",
+  "depositMonthlyAverage": "月平均利息",
+  "depositTermInterest": "予想利息合計",
+  "depositAccrued": "経過利息の見込み",
+  "depositMaturityAmount": "満期元利金",
+  "depositMonthlyEstimate": "月別の予想利息",
+  "depositAtMaturity": "満期利息",
+  "depositIncomeNote": "現在の預入期間のみを対象とした試算です。実際の利息は銀行でご確認ください。",
+  "depositIncomeHelp":
+      "月平均利息は元金 × 年利率 ÷ 12 です。経過利息は預入日からの経過日数で試算します。\n\n月別表示では預入日からの各1か月分の利息を日割りで暦月に配分します。毎月の入金額ではありません。満期表示では元金を除く全期間の利息を満期月に表示します。\n\n預入中の定期預金のみが対象です。継続後は新しい元金で計算します。総資産には満期元利金の見込み額がすでに含まれています。",
   "guideTitle": "使い方",
   "guideStart": "iAssets を始める",
   "guideSkip": "スキップ",

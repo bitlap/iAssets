@@ -1,3 +1,4 @@
+import '../../utils/deposit_income.dart';
 import '../common/demo_scope.dart';
 import '../../services/serde/reliable_asset_store.dart';
 import '../common/app_borders.dart';
@@ -43,6 +44,7 @@ enum _AssetCardAction { rollover, changeCategory }
 
 class AssetsPage extends StatefulWidget {
   final double stockTotalValue;
+  final bool stockUsesExchangeRates;
   final double cryptoTotalValue;
   final bool cryptoIncomplete;
   final DateTime? cryptoUpdatedAt;
@@ -55,6 +57,7 @@ class AssetsPage extends StatefulWidget {
   const AssetsPage({
     super.key,
     required this.stockTotalValue,
+    this.stockUsesExchangeRates = false,
     this.cryptoTotalValue = 0,
     this.cryptoIncomplete = false,
     this.cryptoUpdatedAt,
@@ -102,6 +105,18 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       .map((type) => type.name)
       .toList();
   List<AssetFlatItem> _flatItems = [];
+
+  bool get _usesExchangeRates =>
+      widget.stockUsesExchangeRates ||
+      (widget.cryptoTotalValue != 0 && widget.currency != 'USD') ||
+      _assets.any(
+        (a) =>
+            ExchangeRateService.requiresExchangeRate(
+              a.currency,
+              widget.currency,
+            ) &&
+            AssetCalculator.getAssetValue(a, a.currency) != 0,
+      );
 
   double get _totalAssets => AssetCalculator.calculateTotalAssets(
     _assets,
@@ -164,14 +179,23 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
 
   void _scheduleAutoRenewals() {
     _autoRenewTimer?.cancel();
-    final deposits = _assets.whereType<TimeDeposit>().where(
-      (td) => td.autoRenew,
-    );
-    if (deposits.isEmpty) return;
-    final end = deposits
-        .map((td) => td.endDate)
-        .reduce((a, b) => a.isBefore(b) ? a : b);
-    final delay = end.difference(DateTime.now());
+    final now = DateTime.now();
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    DateTime? next;
+    for (final td in _assets.whereType<TimeDeposit>()) {
+      // 未开启转存也需要在起存、跨日与到期时刷新收益展示。
+      final end = td.endDate;
+      if (!td.autoRenew && !end.isAfter(now)) continue;
+      final start = DateUtils.dateOnly(td.startDate);
+      final check = !end.isAfter(now)
+          ? end
+          : start.isAfter(now)
+          ? start
+          : tomorrow;
+      if (next == null || check.isBefore(next)) next = check;
+    }
+    if (next == null) return;
+    final delay = next.difference(now);
     _autoRenewTimer = Timer(
       delay.isNegative ? Duration.zero : delay,
       _checkAutoRenewals,
@@ -191,6 +215,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     )) {
       unawaited(_load(preserveExpansion: true));
     } else {
+      if (_assets.any((asset) => asset is TimeDeposit)) setState(() {});
       _scheduleAutoRenewals();
     }
   }
@@ -865,6 +890,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
             slivers: [
               SliverToBoxAdapter(
                 child: AssetHeader(
+                  usesExchangeRates: _usesExchangeRates,
+                  deposits: _assets.whereType<TimeDeposit>().toList(),
                   totalAssets: _totalAssets,
                   stockTotalValue: widget.stockTotalValue,
                   cryptoTotalValue: widget.cryptoTotalValue,
@@ -1215,6 +1242,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           : '${asset.type.name}:${asset.currency}',
       currency: asset.currency,
       amount: CurrencyUtil.formatMoney(value, asset.currency, compact: true),
+      amountCaption:
+          asset is TimeDeposit && DepositIncome.active(asset, DateTime.now())
+          ? "${L10n.t('depositMonthlyAverage')} ${CurrencyUtil.formatMoney(DepositIncome.monthly(asset), asset.currency)}"
+          : null,
       detail: detail,
       detailColor: detailColor,
       detailMaxLines: asset is TimeDeposit ? 3 : 2,

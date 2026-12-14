@@ -1,6 +1,17 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
+  "depositMonthlySummary": "Rata-rata bunga deposito per bulan",
+  "depositIncome": "Bunga deposito",
+  "depositMonthlyAverage": "Rata-rata per bulan",
+  "depositTermInterest": "Estimasi total bunga",
+  "depositAccrued": "Estimasi bunga berjalan",
+  "depositMaturityAmount": "Nilai saat jatuh tempo",
+  "depositMonthlyEstimate": "Estimasi bulanan",
+  "depositAtMaturity": "Bunga jatuh tempo",
+  "depositIncomeNote": "Hanya periode berjalan. Bunga aktual ditentukan bank.",
+  "depositIncomeHelp":
+      "Rata-rata bulanan = pokok × suku bunga tahunan ÷ 12. Bunga berjalan dihitung menurut hari yang berlalu sejak awal periode.\n\nGrafik membagi bunga tiap bulan deposito per hari ke bulan kalender. Ini bukan pembayaran bulanan. Tampilan jatuh tempo menunjukkan seluruh bunga tanpa pokok pada bulan jatuh tempo.\n\nHanya periode berjalan yang dihitung. Perpanjangan menggunakan pokok baru. Total aset sudah mencakup estimasi nilai saat jatuh tempo.",
   "guideTitle": "Panduan penggunaan",
   "guideStart": "Mulai gunakan iAssets",
   "guideSkip": "Lewati",

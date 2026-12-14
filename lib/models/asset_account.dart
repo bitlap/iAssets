@@ -189,7 +189,8 @@ class TimeDeposit extends AssetBase {
     return DateTime(month.year, month.month, start.day.clamp(1, lastDay));
   }
 
-  DateTime get endDate => _maturity(startDate, durationMonths);
+  DateTime dateAfterMonths(int months) => _maturity(startDate, months);
+  DateTime get endDate => dateAfterMonths(durationMonths);
 
   /// Capitalize each completed term once, leaving the original record untouched.
   TimeDeposit renewedThrough(DateTime asOf) {

@@ -1,6 +1,18 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "depositMonthlySummary": "Dobânda medie lunară la depozite",
+  "depositIncome": "Dobânda depozitelor la termen",
+  "depositMonthlyAverage": "Media lunară",
+  "depositTermInterest": "Dobândă totală estimată",
+  "depositAccrued": "Dobândă acumulată estimată",
+  "depositMaturityAmount": "Suma la scadență",
+  "depositMonthlyEstimate": "Estimare lunară",
+  "depositAtMaturity": "Dobândă la scadență",
+  "depositIncomeNote":
+      "Doar termenele în curs. Banca stabilește dobânda efectivă.",
+  "depositIncomeHelp":
+      "Media lunară = capital × rata anuală ÷ 12. Dobânda acumulată se estimează după zilele trecute de la început.\n\nGraficul împarte dobânda fiecărei luni de depozit pe zile între lunile calendaristice. Nu indică plăți lunare. La scadență, întreaga dobândă fără capital apare în luna scadenței.\n\nSe include doar termenul curent. La reînnoire se folosește noul capital. Totalul activelor include deja suma estimată la scadență.",
   "guideTitle": "Ghid de utilizare",
   "guideStart": "Bun venit în iAssets",
   "guideSkip": "Omite",

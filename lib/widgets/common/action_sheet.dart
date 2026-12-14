@@ -36,6 +36,7 @@ class AppActionSheet extends StatelessWidget {
   final String? subtitle;
   final Widget child;
   final Widget? footer;
+  final Widget? leading;
 
   const AppActionSheet({
     super.key,
@@ -43,6 +44,7 @@ class AppActionSheet extends StatelessWidget {
     this.subtitle,
     required this.child,
     this.footer,
+    this.leading,
   });
 
   @override
@@ -86,7 +88,7 @@ class AppActionSheet extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
                 child: Row(
                   children: [
-                    const SizedBox(width: 48),
+                    SizedBox(width: 48, child: leading),
                     Expanded(
                       child: Column(
                         children: [
