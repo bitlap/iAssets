@@ -25,7 +25,7 @@ iAssets is an open-source personal asset tracker for iPhone and iPad. Bring stoc
 - **Track stock holdings** — Record trades across markets, adjust shares and costs, and review P&L charts and [corporate actions](docs/corporate-actions.md). Closed positions keep their trade, dividend and P&L history. Buying again starts a new position.
 - **Check dividend payments** — Browse announcements by date and record actual payments separately. Review monthly or annual after-tax dividends and filter by open or closed positions.
 - **View Binance balances** — Connect a read-only API to view spot, futures and lead trader assets. Credentials stay in the device Keychain, excluded from sync and exports. The app does not execute trades or transfers.
-- **Manage cash and deposits** — Record cash, demand and time deposits, investment products and custom assets. View multi-currency totals, sort categories, renew deposits and annotate changes.
+- **Manage cash and deposits** — Record cash, demand and time deposits, investment products and custom assets. View multi-currency totals, average monthly interest and interest at maturity. Sort categories, renew deposits and annotate changes.
 
 Data is stored locally, with optional iCloud sync for stocks (including custom images), profit/loss history, manual assets and settings. See [sync retry and data recovery](docs/sync-storage.md). Backup and restore, Face ID / Touch ID, hidden amounts, Home Screen and Lock Screen widgets, and light and dark themes are also available.
 

@@ -6,13 +6,13 @@ Hovedfunksjoner
 • Følg aksjer på flere markeder, registrer handler og utbytte, og juster beholdninger. Beholdningenes resultat omfatter fortsatt eide aksjer og deres delsalg, uten utbytte; registrer salgsproveny separat som kontanter. Se tilgjengelige påminnelser om aksjesplitt og omvendt aksjesplitt. Bekreft endret antall aksjer uten å endre samlet kostnad. Se handler og utbytte for lukkede posisjoner. Nye kjøp registreres separat.
 • Analyse viser beholdningsfordeling, årlige nettoutbytter, utbyttekalender og historikk med datofiltre. Offentlige data kan være forsinket eller mangle; registrer faktiske utbetalinger manuelt.
 • Se Binance-eiendeler for spot, futures og lead trader gjennom API-tilgang med bare leserettigheter
-• Administrer kontanter, innskudd, investeringsprodukter og egne kategorier med flervalutasummer, aktivitetshistorikk, sammenligning av endringer og notater.
+• Administrer kontanter, innskudd, investeringsprodukter og egne kategorier med flervalutasummer, aktivitetshistorikk, sammenligning av endringer og notater. Se gjennomsnittlig månedsrente, anslag per måned og renter ved forfall for fastrenteinnskudd.
 
 Personvern og bruk
 • Lås appen med Face ID / Touch ID og skjul beløp med ett trykk
 • Synkroniser aksjer (inkludert egne bilder), gevinst-/tapshistorikk, manuelt registrerte eiendeler og innstillinger med iCloud. Prøv synkronisering på nytt eller løs konflikter i Innstillinger; påloggingsinformasjon for krypto blir på enheten.
 • Se oversikten over eiendeler med widgeter på Hjem-skjermen og låseskjermen
-• Bruk grunnfunksjonene gratis, eller lås opp Pro med et abonnement eller et engangskjøp for livstidstilgang Veiledningen har en demoportefølje du kan forlate når som helst; øvelser endrer ikke de virkelige eiendelene dine.
+• Bruk grunnfunksjonene gratis, eller lås opp Pro med et abonnement eller et engangskjøp for livstidstilgang. Veiledningen har en demoportefølje du kan forlate når som helst; øvelser endrer ikke de virkelige eiendelene dine.
 
 Bruksvilkår (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Personvernerklæring: https://bitlap.org/iAssets-privacy/

@@ -6,13 +6,13 @@ Hauptfunktionen
 • Verfolgen Sie Aktien verschiedener Märkte, Transaktionen und Dividenden und korrigieren Sie Positionen. Positionsgewinne und -verluste umfassen noch gehaltene Aktien samt Teilverkäufen, ohne Dividenden; Verkaufserlöse als Bargeld separat erfassen. Prüfen Sie verfügbare Hinweise zu Aktiensplits und Aktienzusammenlegungen. Bestätigen Sie die Stückzahländerung bei unveränderten Gesamtkosten. Geschlossene Positionen behalten ihre Transaktionen und Dividenden. Ein erneuter Kauf zählt separat.
 • Analyse zeigt Positionsverteilung, jährliche Nettodividenden, Dividendenkalender und Verlauf mit Datumsfiltern. Öffentliche Daten können verspätet oder unvollständig sein; tatsächliche Zahlungen manuell erfassen.
 • Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten
-• Verwalten Sie Bargeld, Einlagen, Anlageprodukte und eigene Kategorien mit Mehrwährungssummen, Aktivitätsverlauf, Änderungsvergleichen und Notizen.
+• Verwalten Sie Bargeld, Einlagen, Anlageprodukte und eigene Kategorien mit Mehrwährungssummen, Aktivitätsverlauf, Änderungsvergleichen und Notizen. Für Festgeld sehen Sie den Monatsdurchschnitt, die geschätzten Zinsen je Monat und die Zinsen bei Fälligkeit.
 
 Datenschutz und Bedienung
 • Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus
 • Synchronisieren Sie Aktien (einschließlich eigener Bilder), den Gewinn-/Verlustverlauf, manuell erfasste Werte und Einstellungen über iCloud. Wiederholen Sie die Synchronisierung oder lösen Sie Konflikte in den Einstellungen; Krypto-Zugangsdaten bleiben auf Ihrem Gerät.
 • Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm
-• Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei Die Anleitung bietet ein jederzeit beendbares Demoportfolio; Übungen verändern Ihre echten Vermögenswerte nicht.
+• Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei. Die Anleitung bietet ein jederzeit beendbares Demoportfolio; Übungen verändern Ihre echten Vermögenswerte nicht.
 
 Nutzungsbedingungen (Apple-Standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Datenschutzerklärung: https://bitlap.org/iAssets-privacy/

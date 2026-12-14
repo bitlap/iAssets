@@ -1,5 +1,5 @@
-• Buksan ang gabay sa unang pag-install o mula sa Mga Setting. Subukan ang mga gawain sa stock, dibidendo at asset, saka lumabas at burahin ang demo. Tiyaking hindi nagbago ang tunay na mga tala.
-• Nananatili ang mga filter kahit walang laman ang mga listahan ng saradong posisyon at aktibidad. Palitan ang mga filter, magdagdag ng nahuling dibidendo at suriin ang kasalukuyang mga tala at halaga.
+• Suriin ang average na interes bawat buwan, hatian kada buwan at interes sa maturity. Magpalit ng taon at currency at tiyaking isang beses lang kasama ang interes sa kabuuang asset.
+• Tingnan sa mga setting ng lokal na pera kung kailan na-update ang palitan. Magpalipat-lipat sa mga stock at kalendaryo ng dibidendo at tingnan kung lumalabas agad ang mga naka-save na anunsyo.
 
 I-update ang lahat ng device bago mag-sync. Hindi mababasa ng lumang bersiyon ang format 3 na may saradong posisyon. Maaaring huli o kulang ang anunsiyo. Suriin at manu-manong itala ang natanggap. Subukan ang update, iCloud at pag-restore ng binili sa device. Hindi masusuri sa TestFlight ang karapatan ng mga dating user sa opisyal na bersiyon.
 

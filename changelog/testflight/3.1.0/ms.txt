@@ -1,5 +1,5 @@
-• Buka panduan pada pemasangan pertama atau melalui Tetapan. Cuba tindakan saham, dividen dan aset, kemudian keluar dan padam demo. Pastikan rekod sebenar tidak berubah.
-• Penapis kekal tersedia apabila senarai posisi ditutup dan aktiviti kosong. Tukar penapis, tambah dividen lewat dan semak rekod serta jumlah sedia ada.
+• Semak purata bulanan, agihan mengikut bulan dan faedah pada tarikh matang. Tukar tahun dan mata wang untuk memastikan faedah tidak dikira dua kali dalam jumlah aset.
+• Semak masa kemas kini kadar pertukaran dalam tetapan mata wang tempatan. Beralih antara saham dan kalendar dividen untuk memastikan pengumuman yang disimpan dipaparkan segera.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

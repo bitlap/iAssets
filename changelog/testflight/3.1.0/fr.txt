@@ -1,5 +1,5 @@
-• Ouvrez le guide à la première installation ou dans les réglages. Essayez les opérations sur les actions, dividendes et actifs, puis quittez et effacez la démo. Vérifiez que vos vrais enregistrements restent inchangés.
-• Les filtres restent visibles quand les positions clôturées et le journal sont vides. Changez les filtres, ajoutez des dividendes reçus tardivement et vérifiez les enregistrements et montants existants.
+• Vérifiez la moyenne mensuelle, la répartition par mois et les intérêts à l’échéance. Changez d’année et de devise et vérifiez que les intérêts ne sont comptés qu’une fois dans le total.
+• Vérifiez la date de mise à jour des taux dans les réglages de monnaie locale. Passez des actions au calendrier des dividendes et vérifiez que les annonces en cache s’affichent rapidement.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

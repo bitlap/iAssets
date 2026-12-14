@@ -6,13 +6,13 @@ Funcionalidades principais
 • Acompanhe ações de vários mercados, registe operações e dividendos e ajuste posições. O resultado das posições inclui ações ainda detidas e as suas vendas parciais, sem dividendos; registe o dinheiro das vendas separadamente. Consulte os avisos disponíveis de desdobramento e agrupamento de ações. Confirme o ajuste da quantidade sem alterar o custo total. Consulte operações e dividendos de posições fechadas. Uma nova compra fica registada separadamente.
 • Análise apresenta distribuição das posições, dividendos anuais líquidos, calendário e histórico de dividendos com filtros de datas. Os dados públicos podem atrasar ou faltar; registe os recebimentos reais manualmente.
 • Consulte ativos spot, de futuros e de lead trader da Binance através de acesso à API apenas de leitura
-• Gira dinheiro, depósitos, investimentos e categorias próprias, com totais em várias moedas, histórico, comparação de alterações e notas.
+• Gira dinheiro, depósitos, investimentos e categorias próprias, com totais em várias moedas, histórico, comparação de alterações e notas. Consulte a média mensal dos juros, as estimativas por mês e os juros no vencimento dos depósitos a prazo.
 
 Privacidade e experiência
 • Proteja a app com Face ID / Touch ID e oculte os valores com um toque
 • Sincronize ações (incluindo imagens personalizadas), histórico de ganhos/perdas, ativos manuais e definições através do iCloud. Volte a sincronizar ou resolva conflitos nas Definições; as credenciais de cripto ficam apenas no dispositivo.
 • Consulte os seus ativos com widgets no ecrã principal e no ecrã bloqueado
-• Use as funcionalidades básicas gratuitamente ou desbloqueie o Pro com uma assinatura ou compra vitalícia O guia inclui uma carteira de demonstração que pode encerrar a qualquer momento, sem alterar os seus ativos reais.
+• Use as funcionalidades básicas gratuitamente ou desbloqueie o Pro com uma assinatura ou compra vitalícia. O guia inclui uma carteira de demonstração que pode encerrar a qualquer momento, sem alterar os seus ativos reais.
 
 Termos de Utilização (EULA padrão da Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Política de Privacidade: https://bitlap.org/iAssets-privacy/

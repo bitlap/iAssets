@@ -6,13 +6,13 @@ Temel Özellikler
 • Farklı piyasalardaki hisseleri, işlemleri ve temettüleri kaydedip pozisyonları düzeltin. Pozisyon kâr/zararı hâlâ tutulan hisseleri ve kısmi satışlarını kapsar, temettüleri içermez; satış nakdini ayrı kaydedin. Mevcut hisse bölünmesi ve ters bölünme bildirimlerini inceleyin. Toplam maliyeti değiştirmeden hisse adedi düzeltmesini onaylayın. Kapanan pozisyonların işlemlerini ve temettülerini inceleyin. Yeni alımlar ayrı kaydedilir.
 • Analiz; portföy dağılımı, yıllık vergi sonrası temettüler, temettü takvimi ve geçmişini tarih filtreleriyle sunar. Kamuya açık veriler gecikebilir veya eksik olabilir; gerçek tahsilatları elle kaydedin.
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin
-• Nakit, mevduat, yatırım ürünleri ve özel kategorileri; çoklu para birimi toplamları, etkinlik geçmişi, değişim karşılaştırmaları ve notlarla yönetin.
+• Nakit, mevduat, yatırım ürünleri ve özel kategorileri; çoklu para birimi toplamları, etkinlik geçmişi, değişim karşılaştırmaları ve notlarla yönetin. Vadeli mevduatın aylık ortalama faizini, aylık tahminleri ve vade sonu faizini görün.
 
 Gizlilik ve Kullanım
 • Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin
 • Hisseleri (özel görseller dahil), kâr/zarar geçmişini, elle girilen varlıkları ve ayarları iCloud ile eşzamanlayın. Ayarlar’dan eşzamanlamayı yeniden deneyin veya çakışmaları çözün; kripto kimlik bilgileri yalnızca cihazınızda kalır.
 • Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin
-• Temel özellikleri ücretsiz kullanın veya abonelik ya da tek seferlik ömür boyu satın alımla Pro’yu açın Kullanım kılavuzu, istediğiniz zaman çıkabileceğiniz bir demo portföy sunar; denemeler gerçek varlıklarınızı değiştirmez.
+• Temel özellikleri ücretsiz kullanın veya abonelik ya da tek seferlik ömür boyu satın alımla Pro’yu açın. Kullanım kılavuzu, istediğiniz zaman çıkabileceğiniz bir demo portföy sunar; denemeler gerçek varlıklarınızı değiştirmez.
 
 Kullanım Koşulları (Apple Standart EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Gizlilik Politikası: https://bitlap.org/iAssets-privacy/

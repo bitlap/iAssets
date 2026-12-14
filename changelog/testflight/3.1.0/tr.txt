@@ -1,5 +1,5 @@
-• İlk kurulumda veya Ayarlar üzerinden kullanım kılavuzunu açın. Hisse, temettü ve varlık işlemlerini deneyin, ardından demodan çıkıp temizleyin. Gerçek kayıtların değişmediğini kontrol edin.
-• Kapanan pozisyonlar ve işlem geçmişi boşken filtreler görünür kalır. Filtreleri değiştirin, geç gelen temettüleri ekleyin ve mevcut kayıtlarla tutarları kontrol edin.
+• Aylık ortalamayı, aylara göre dağılımı ve vade sonu faizini kontrol edin. Yıl ve para birimini değiştirip faizin toplam varlıklara iki kez eklenmediğini doğrulayın.
+• Ayarlarda yerel para birimi altında kur güncelleme zamanını kontrol edin. Hisseler ile temettü takvimi arasında geçiş yapıp kayıtlı duyuruların hemen göründüğünü doğrulayın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

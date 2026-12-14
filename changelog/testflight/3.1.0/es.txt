@@ -1,5 +1,5 @@
-• Abre la guía en la primera instalación o desde Ajustes. Practica operaciones con acciones, dividendos y activos; después sal y borra la demo. Comprueba que tus registros reales no hayan cambiado.
-• Los filtros siguen disponibles cuando las posiciones cerradas y el historial están vacíos. Cambia los filtros, añade dividendos recibidos tarde y comprueba los registros e importes existentes.
+• Revisa el promedio mensual, el reparto por meses y los intereses al vencimiento. Cambia de año y divisa y comprueba que el total no duplique los intereses.
+• Comprueba la hora de actualización del tipo de cambio en los ajustes de moneda local. Alterna entre acciones y el calendario de dividendos para comprobar que los anuncios guardados aparezcan enseguida.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

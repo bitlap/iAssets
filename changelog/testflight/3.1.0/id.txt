@@ -1,5 +1,5 @@
-• Buka panduan saat pemasangan pertama atau dari Pengaturan. Coba tindakan saham, dividen, dan aset, lalu keluar dan hapus demo. Pastikan catatan asli tidak berubah.
-• Filter tetap tersedia saat daftar posisi tertutup dan aktivitas kosong. Ubah filter, tambahkan dividen terlambat, dan periksa catatan serta jumlah yang ada.
+• Periksa rata-rata bulanan, alokasi per bulan, dan bunga saat jatuh tempo. Ganti tahun dan mata uang untuk memastikan bunga tidak dihitung dua kali dalam total aset.
+• Periksa waktu pembaruan kurs di pengaturan mata uang lokal. Beralih antara saham dan kalender dividen untuk memastikan pengumuman yang tersimpan langsung muncul.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

@@ -1,5 +1,5 @@
-• Deschide ghidul la prima instalare sau din Setări. Exersează operațiuni cu acțiuni, dividende și active, apoi ieși și șterge demonstrația. Verifică dacă înregistrările reale au rămas neschimbate.
-• Filtrele rămân disponibile în listele goale de poziții închise și activități. Schimbă filtrele, adaugă dividende primite târziu și verifică înregistrările și sumele existente.
+• Verifică media lunară, repartizarea pe luni și dobânda la scadență. Schimbă anul și moneda și verifică dacă dobânda este inclusă o singură dată în totalul activelor.
+• Verifică ora actualizării cursurilor în setările monedei locale. Comută între acțiuni și calendarul dividendelor și verifică dacă anunțurile salvate apar imediat.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 
