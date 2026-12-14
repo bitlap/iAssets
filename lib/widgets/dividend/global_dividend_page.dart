@@ -62,7 +62,6 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
   @override
   void didUpdateWidget(GlobalDividendPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.closed.isEmpty) _scope = PositionScope.all;
     if (oldWidget.closed != widget.closed ||
         oldWidget.stocks != widget.stocks ||
         oldWidget.dividendRecords != widget.dividendRecords ||
@@ -190,13 +189,11 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
                 DividendFilterRow(
                   filterMarket: _filterMarket,
                   scope: _scope,
-                  onScopeChanged: widget.closed.isEmpty
-                      ? null
-                      : (scope) => setState(() {
-                          _scope = scope;
-                          _expandedSymbol = null;
-                          _overview = _calculateOverview();
-                        }),
+                  onScopeChanged: (scope) => setState(() {
+                    _scope = scope;
+                    _expandedSymbol = null;
+                    _overview = _calculateOverview();
+                  }),
                   showYields: _showYields,
                   sortKey: _effectiveSort,
                   sortAscending: _sortAscending,

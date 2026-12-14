@@ -111,7 +111,6 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   void didUpdateWidget(AnalysisPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.closed.isEmpty) _scope = PositionScope.all;
     if (widget.active && !oldWidget.active) unawaited(_loadOverrides());
     if (widget.active &&
         (!oldWidget.active || _requestedStocks != _signature) &&
@@ -344,7 +343,7 @@ class AnalysisPageState extends State<AnalysisPage>
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
                     if (widget.stocks.isEmpty &&
-                        (_tab == 1 || widget.closed.isEmpty))
+                        (_tab == 1 || (_tab == 0 && widget.closed.isEmpty)))
                       SliverEmptyState(
                         bottomInset: FloatingBottomBar.contentInset(context),
                         child: EmptyStateWidget(
@@ -937,9 +936,8 @@ class AnalysisPageState extends State<AnalysisPage>
   );
 
   List<Widget> _annual() {
-    final scope = widget.closed.isEmpty ? PositionScope.all : _scope;
     final records = _records
-        .where((e) => e.$2.date.year == _year && scope.includes(e.$1))
+        .where((e) => e.$2.date.year == _year && _scope.includes(e.$1))
         .toList();
     final total = _sum(
       records.map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
@@ -947,7 +945,7 @@ class AnalysisPageState extends State<AnalysisPage>
     final pending = _unrecorded.where(
       (e) =>
           e.$2.announcementConfirmed &&
-          scope != PositionScope.closed &&
+          _scope != PositionScope.closed &&
           e.$2.paymentDate?.year == _year,
     );
     final forecast = _sum(
@@ -1001,10 +999,8 @@ class AnalysisPageState extends State<AnalysisPage>
             if (value != null) setState(() => _year = value);
           },
         ),
-        scope: scope,
-        onScopeChanged: widget.closed.isEmpty
-            ? null
-            : (value) => setState(() => _scope = value),
+        scope: _scope,
+        onScopeChanged: (value) => setState(() => _scope = value),
       ),
       _gap(),
       _metrics(

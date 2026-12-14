@@ -282,6 +282,7 @@ void main() {
                   ),
                   DividendFilterRow(
                     filterMarket: null,
+                    onScopeChanged: (_) {},
                     sortKey: 'name',
                     sortAscending: true,
                     onFilterChanged: (market) => selected = market,
@@ -316,11 +317,9 @@ void main() {
           expect(selected, market);
         }
         final menu = find.byType(AppFilterDropdown<String>);
-        expect(find.byType(AppFilterDropdown<PositionScope>), findsNothing);
-        expect(
-          tester.getSize(menu).width,
-          tester.getSize(find.byType(DividendFilterRow)).width - 32,
-        );
+        final scope = find.byType(AppFilterDropdown<PositionScope>);
+        expect(scope, findsOneWidget);
+        expect(tester.getSize(menu), tester.getSize(scope));
         final items = tester.widget<AppFilterDropdown<String>>(menu).items;
         expect(items.map((item) => item.value), [
           null,

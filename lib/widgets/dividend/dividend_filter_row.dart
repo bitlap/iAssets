@@ -18,11 +18,11 @@ enum PositionScope {
       this == all || (this == held) == (stock.shares > 0);
 }
 
-/// 年度统计和股息记录共用。没有平仓记录时，年份或市场筛选占满整行。
+/// 年度统计和股息记录共用。持仓状态始终与年份或市场并排显示。
 class DividendScopeRow extends StatelessWidget {
   final Widget primary;
   final PositionScope scope;
-  final ValueChanged<PositionScope>? onScopeChanged;
+  final ValueChanged<PositionScope> onScopeChanged;
 
   const DividendScopeRow({
     super.key,
@@ -36,17 +36,16 @@ class DividendScopeRow extends StatelessWidget {
     spacing: AppLayout.sectionGap,
     children: [
       Expanded(child: primary),
-      if (onScopeChanged case final change?)
-        Expanded(
-          child: AppFilterDropdown<PositionScope>(
-            value: scope,
-            items: [
-              for (final item in PositionScope.values)
-                DropdownMenuItem(value: item, child: Text(item.label)),
-            ],
-            onChanged: (value) => change(value ?? PositionScope.all),
-          ),
+      Expanded(
+        child: AppFilterDropdown<PositionScope>(
+          value: scope,
+          items: [
+            for (final item in PositionScope.values)
+              DropdownMenuItem(value: item, child: Text(item.label)),
+          ],
+          onChanged: (value) => onScopeChanged(value ?? PositionScope.all),
         ),
+      ),
     ],
   );
 }
@@ -55,7 +54,7 @@ class DividendScopeRow extends StatelessWidget {
 class DividendFilterRow extends StatelessWidget {
   final String? filterMarket;
   final PositionScope scope;
-  final ValueChanged<PositionScope>? onScopeChanged;
+  final ValueChanged<PositionScope> onScopeChanged;
   final String sortKey;
   final bool sortAscending;
   final bool showYields;
@@ -66,7 +65,7 @@ class DividendFilterRow extends StatelessWidget {
     super.key,
     required this.filterMarket,
     this.scope = PositionScope.all,
-    this.onScopeChanged,
+    required this.onScopeChanged,
     required this.sortKey,
     required this.sortAscending,
     this.showYields = true,
