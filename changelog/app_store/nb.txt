@@ -12,7 +12,7 @@ Personvern og bruk
 • Lås appen med Face ID / Touch ID og skjul beløp med ett trykk
 • Synkroniser aksjer (inkludert egne bilder), gevinst-/tapshistorikk, manuelt registrerte eiendeler og innstillinger med iCloud. Prøv synkronisering på nytt eller løs konflikter i Innstillinger; påloggingsinformasjon for krypto blir på enheten.
 • Se oversikten over eiendeler med widgeter på Hjem-skjermen og låseskjermen
-• Bruk grunnfunksjonene gratis, eller lås opp Pro med et abonnement eller et engangskjøp for livstidstilgang
+• Bruk grunnfunksjonene gratis, eller lås opp Pro med et abonnement eller et engangskjøp for livstidstilgang Veiledningen har en demoportefølje du kan forlate når som helst; øvelser endrer ikke de virkelige eiendelene dine.
 
 Bruksvilkår (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Personvernerklæring: https://bitlap.org/iAssets-privacy/

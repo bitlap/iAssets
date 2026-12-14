@@ -1,5 +1,5 @@
-• Clôturez une position, ajoutez un dividende tardif et rachetez le titre. Filtrez par marché et statut et vérifiez que le total annuel ne contient aucun doublon.
-• Faites défiler les opérations sur titres et dividendes. Vérifiez le nombre de titres et le coût total après division ou regroupement. Sauvegardez avant de tester la restauration du format 3 et la synchronisation.
+• Ouvrez le guide à la première installation ou dans les réglages. Essayez les opérations sur les actions, dividendes et actifs, puis quittez et effacez la démo. Vérifiez que vos vrais enregistrements restent inchangés.
+• Les filtres restent visibles quand les positions clôturées et le journal sont vides. Changez les filtres, ajoutez des dividendes reçus tardivement et vérifiez les enregistrements et montants existants.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

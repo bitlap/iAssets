@@ -1,5 +1,5 @@
-• Isara ang posisyon, idagdag ang nahuling dibidendo at bumili muli. Salain ayon sa merkado at katayuan ng posisyon. Tiyaking walang dobleng bilang sa taunang kabuuan.
-• Mag-swipe sa mga aksiyong korporatibo at dibidendo. Suriin ang bilang ng shares at kabuuang gastos matapos ang split o reverse split. Mag-backup bago subukan ang pag-restore ng format 3 at pag-sync.
+• Buksan ang gabay sa unang pag-install o mula sa Mga Setting. Subukan ang mga gawain sa stock, dibidendo at asset, saka lumabas at burahin ang demo. Tiyaking hindi nagbago ang tunay na mga tala.
+• Nananatili ang mga filter kahit walang laman ang mga listahan ng saradong posisyon at aktibidad. Palitan ang mga filter, magdagdag ng nahuling dibidendo at suriin ang kasalukuyang mga tala at halaga.
 
 I-update ang lahat ng device bago mag-sync. Hindi mababasa ng lumang bersiyon ang format 3 na may saradong posisyon. Maaaring huli o kulang ang anunsiyo. Suriin at manu-manong itala ang natanggap. Subukan ang update, iCloud at pag-restore ng binili sa device. Hindi masusuri sa TestFlight ang karapatan ng mga dating user sa opisyal na bersiyon.
 

@@ -12,7 +12,7 @@ Privacidad y experiencia
 • Protege la app con Face ID / Touch ID y oculta los importes con un toque
 • Sincroniza acciones (incluidas imágenes personalizadas), historial de ganancias/pérdidas, activos manuales y ajustes con iCloud. Reintenta la sincronización o resuelve conflictos en Ajustes; las credenciales cripto permanecen en tu dispositivo.
 • Consulta tus activos con widgets para la pantalla de inicio y la pantalla de bloqueo
-• Usa las funciones básicas gratis o desbloquea Pro con una suscripción o una compra de por vida
+• Usa las funciones básicas gratis o desbloquea Pro con una suscripción o una compra de por vida La guía incluye una cartera de demostración que puedes cerrar en cualquier momento; practicar no modifica tus activos reales.
 
 Condiciones de uso (EULA estándar de Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Política de privacidad: https://bitlap.org/iAssets-privacy/

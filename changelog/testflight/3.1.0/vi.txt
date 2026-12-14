@@ -1,5 +1,5 @@
-• Đóng vị thế, thêm cổ tức nhận muộn rồi mua lại. Lọc theo thị trường và trạng thái vị thế, kiểm tra tổng năm không tính trùng.
-• Vuốt xem sự kiện doanh nghiệp và cổ tức. Kiểm tra số cổ phiếu và tổng chi phí sau khi chia tách hoặc gộp. Sao lưu trước khi thử khôi phục định dạng 3 và đồng bộ.
+• Mở hướng dẫn khi cài đặt lần đầu hoặc từ Cài đặt. Thực hành thao tác cổ phiếu, cổ tức và tài sản, rồi thoát và xóa demo. Kiểm tra dữ liệu thật không thay đổi.
+• Bộ lọc vẫn hiển thị khi danh sách vị thế đã đóng và hoạt động trống. Đổi bộ lọc, thêm cổ tức nhận muộn và kiểm tra bản ghi cùng số tiền hiện có.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

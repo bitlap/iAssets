@@ -1,5 +1,5 @@
-• Feche uma posição, adicione um dividendo em atraso e volte a comprar. Filtre por mercado e estado da posição. Verifique se há duplicados no total anual.
-• Deslize pelos eventos societários e dividendos. Verifique a quantidade de ações e o custo total após desdobramentos e agrupamentos. Faça uma cópia antes de testar o restauro do formato 3 e a sincronização.
+• Abra o guia na primeira instalação ou nas definições. Experimente operações com ações, dividendos e ativos, depois saia e apague a demonstração. Confirme que os registos reais não foram alterados.
+• Os filtros continuam disponíveis nas listas vazias de posições fechadas e atividades. Altere os filtros, adicione dividendos recebidos mais tarde e confira os registos e montantes existentes.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

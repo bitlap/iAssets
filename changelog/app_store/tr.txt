@@ -12,7 +12,7 @@ Gizlilik ve Kullanım
 • Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin
 • Hisseleri (özel görseller dahil), kâr/zarar geçmişini, elle girilen varlıkları ve ayarları iCloud ile eşzamanlayın. Ayarlar’dan eşzamanlamayı yeniden deneyin veya çakışmaları çözün; kripto kimlik bilgileri yalnızca cihazınızda kalır.
 • Ana Ekran ve Kilitli Ekran araç takımlarıyla varlık özetinizi hızla kontrol edin
-• Temel özellikleri ücretsiz kullanın veya abonelik ya da tek seferlik ömür boyu satın alımla Pro’yu açın
+• Temel özellikleri ücretsiz kullanın veya abonelik ya da tek seferlik ömür boyu satın alımla Pro’yu açın Kullanım kılavuzu, istediğiniz zaman çıkabileceğiniz bir demo portföy sunar; denemeler gerçek varlıklarınızı değiştirmez.
 
 Kullanım Koşulları (Apple Standart EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Gizlilik Politikası: https://bitlap.org/iAssets-privacy/

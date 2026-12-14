@@ -1,5 +1,5 @@
-• Close a position, add a late dividend and buy again. Filter dividends by market and position status. Check annual totals for duplicates.
-• Swipe through corporate actions and dividends. Check shares and total cost after splits and reverse splits. Back up first, then test format 3 restore and sync across devices.
+• Open the usage guide on first installation or from Settings. Practice stock, dividend and asset actions, then exit and clear the demo. Check that your real records are unchanged.
+• Filters remain available in empty closed-position and activity lists. Change filters, add late dividends and check existing records and amounts.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

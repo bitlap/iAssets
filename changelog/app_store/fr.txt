@@ -12,7 +12,7 @@ Confidentialité et utilisation
 • Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste
 • Synchronisez les actions (avec leurs images personnalisées), l’historique des gains/pertes, les actifs saisis manuellement et les réglages avec iCloud. Réessayez la synchronisation ou résolvez les conflits dans les réglages ; les identifiants crypto restent sur votre appareil.
 • Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé
-• Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie
+• Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie Le guide propose un portefeuille de démonstration que vous pouvez quitter à tout moment, sans modifier vos actifs réels.
 
 Conditions d’utilisation (CLUF standard Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Politique de confidentialité: https://bitlap.org/iAssets-privacy/

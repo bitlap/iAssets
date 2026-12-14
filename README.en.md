@@ -33,6 +33,8 @@ The free plan supports 3 stocks, 3 categories containing assets, and 3 assets pe
 
 Quotes, exchange rates and company action announcements may be delayed or missing. Review and confirm split adjustments; register dividend receipts manually. Announcements do not create entries automatically. Holdings P&L excludes dividends and fully closed stocks; record sale proceeds separately as cash. See [analysis and data sources](docs/dividend-analysis.md).
 
+Use the [usage guide](docs/first-use.md) to try a demo portfolio and practice stock, dividend and asset actions. Exit and clear the demo without changing real records, and reopen the guide from Settings.
+
 ## Screenshots
 
 Captured on an iPhone simulator in light mode with sample data. Select an image to enlarge it or browse the [iPad screenshots](docs/images/ipad-air-13).
