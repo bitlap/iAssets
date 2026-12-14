@@ -1,8 +1,6 @@
-• Prueba los cambios y eliminaciones sin conexión en varios dispositivos, ventas simultáneas, renovación automática y cambios de cuenta. Comprueba que los conflictos se restauran sin registros perdidos o duplicados.
-• Prueba la sincronización y copia de acciones, dividendos, ganancias/pérdidas e imágenes, importaciones interrumpidas, reintentos tras fallos, avisos de 2 segundos, ambos temas y texto grande.
+• Cierra una posición, añade un dividendo tardío y vuelve a comprar. Filtra por mercado y estado de la posición y comprueba que el total anual no tenga duplicados.
+• Desliza para ver operaciones corporativas y dividendos. Comprueba las acciones y el coste total tras desdoblamientos y agrupaciones. Haz una copia antes de probar la restauración del formato 3 y la sincronización.
 
-Actualiza todos los dispositivos sincronizados a esta compilación. iCloud real, permisos de imágenes y compras requieren pruebas en dispositivo. El archivo retirado profit_history.json no se migra; todavía no se admiten valores con el mismo código en distintos mercados.
-
-Los nombres en inglés y los anuncios de dividendos utilizan fuentes públicas y pueden faltar, estar retrasados ​​o ser incorrectos; No se garantiza una cobertura completa o en tiempo real. Es posible que VUG y otros ETF aún carezcan de anuncios, que no aumentan automáticamente los activos. El formato de copia de seguridad 2 acepta el formato 1; Las aplicaciones más antiguas no pueden importar nuevas copias de seguridad. Otras traducciones carecen de revisión humana en el idioma nativo. Las actualizaciones de dispositivos reales, la sincronización de iCloud entre dispositivos y las compras no están verificadas. TestFlight utiliza una zona de pruebas y no puede verificar la elegibilidad de los usuarios heredados de producción.
+Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 
 https://github.com/bitlap/iAssets/issues

@@ -1,8 +1,6 @@
-• Prova modifiche ed eliminazioni offline su più dispositivi, vendite simultanee, rinnovo automatico e cambio account. Verifica il ripristino dei conflitti senza record mancanti o duplicati.
-• Prova sincronizzazione e backup di azioni, dividendi, profitti/perdite e immagini, importazioni interrotte, nuovi tentativi dopo errori, notifiche di 2 secondi, entrambi i temi e testo grande.
+• Chiudi una posizione, aggiungi un dividendo tardivo e riacquista. Filtra per mercato e stato della posizione e controlla che il totale annuo non includa duplicati.
+• Scorri operazioni societarie e dividendi. Verifica quantità e costo totale dopo frazionamenti e raggruppamenti. Fai un backup prima di provare il ripristino del formato 3 e la sincronizzazione.
 
-Aggiorna tutti i dispositivi sincronizzati a questa build. iCloud reale, permessi delle immagini e acquisti richiedono test su dispositivo. Il file dismesso profit_history.json non viene migrato; titoli con lo stesso codice in mercati diversi non sono ancora supportati.
-
-I nomi inglesi e gli annunci dei dividendi utilizzano fonti pubbliche e potrebbero essere mancanti, ritardati o errati; la copertura in tempo reale o completa non è garantita. VUG e altri ETF potrebbero ancora non avere annunci, che non aumentano automaticamente le attività. Il formato di backup 2 accetta il formato 1; le app meno recenti non possono importare nuovi backup. Altre traduzioni mancano di revisione umana nella lingua madre. Gli aggiornamenti dei dispositivi reali, la sincronizzazione iCloud tra dispositivi e gli acquisti rimangono non verificati. TestFlight utilizza un sandbox e non può verificare l'idoneità degli utenti legacy di produzione.
+Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 
 https://github.com/bitlap/iAssets/issues

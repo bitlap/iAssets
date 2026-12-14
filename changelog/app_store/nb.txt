@@ -3,7 +3,7 @@ iAssets: Dine eiendeler
 Følg aksjer, krypto, kontanter og innskudd i iAssets. Registrer handler og utbytte, se betalingsdatoer og eiendelenes samlede verdi, fordeling og avkastning.
 
 Hovedfunksjoner
-• Følg aksjer på flere markeder, registrer handler og utbytte, og juster beholdninger. Beholdningenes resultat omfatter fortsatt eide aksjer og deres delsalg, uten utbytte; registrer salgsproveny separat som kontanter. Se tilgjengelige påminnelser om aksjesplitt og omvendt aksjesplitt. Bekreft endret antall aksjer uten å endre samlet kostnad.
+• Følg aksjer på flere markeder, registrer handler og utbytte, og juster beholdninger. Beholdningenes resultat omfatter fortsatt eide aksjer og deres delsalg, uten utbytte; registrer salgsproveny separat som kontanter. Se tilgjengelige påminnelser om aksjesplitt og omvendt aksjesplitt. Bekreft endret antall aksjer uten å endre samlet kostnad. Se handler og utbytte for lukkede posisjoner. Nye kjøp registreres separat.
 • Analyse viser beholdningsfordeling, årlige nettoutbytter, utbyttekalender og historikk med datofiltre. Offentlige data kan være forsinket eller mangle; registrer faktiske utbetalinger manuelt.
 • Se Binance-eiendeler for spot, futures og lead trader gjennom API-tilgang med bare leserettigheter
 • Administrer kontanter, innskudd, investeringsprodukter og egne kategorier med flervalutasummer, aktivitetshistorikk, sammenligning av endringer og notater.

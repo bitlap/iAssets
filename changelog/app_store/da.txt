@@ -3,7 +3,7 @@ iAssets: Dine aktiver
 Følg aktier, krypto, kontanter og indlån i iAssets. Registrer handler og udbytte, se betalingsdatoer samt aktivernes samlede værdi, fordeling og afkast.
 
 Vigtigste funktioner
-• Følg aktier på flere markeder, registrér handler og udbytter, og justér beholdninger. Beholdningernes resultat omfatter stadig ejede aktier og deres delsalg, uden udbytter; registrér salgsprovenu separat som kontanter. Se tilgængelige påmindelser om aktiesplit og omvendt aktiesplit. Bekræft ændret antal aktier uden at ændre den samlede omkostning.
+• Følg aktier på flere markeder, registrér handler og udbytter, og justér beholdninger. Beholdningernes resultat omfatter stadig ejede aktier og deres delsalg, uden udbytter; registrér salgsprovenu separat som kontanter. Se tilgængelige påmindelser om aktiesplit og omvendt aktiesplit. Bekræft ændret antal aktier uden at ændre den samlede omkostning. Se handler og udbytte for lukkede positioner. Genkøb registreres separat.
 • Analyse viser beholdningsfordeling, årlige nettoudbytter, udbyttekalender og historik med datofiltre. Offentlige data kan være forsinkede eller mangle; registrér faktiske betalinger manuelt.
 • Se Binance-aktiver for spot, futures og lead trader via API-adgang med kun læserettigheder
 • Administrér kontanter, indskud, investeringsprodukter og egne kategorier med summer i flere valutaer, aktivitetshistorik, sammenligning af ændringer og noter.

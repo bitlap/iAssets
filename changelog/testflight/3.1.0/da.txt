@@ -1,8 +1,6 @@
-• Test offlineændringer og sletninger på flere enheder, samtidige salg, automatisk fornyelse og kontoskift. Kontroller gendannelse af konflikter uden tab eller dubletter.
-• Test synkronisering og sikkerhedskopi af aktier, udbytte, gevinst/tab og billeder, afbrudt import, nye forsøg efter gemmefejl, 2-sekundersbeskeder, begge temaer og stor tekst.
+• Luk en position, tilføj forsinket udbytte, og køb igen. Filtrér efter marked og positionsstatus, og tjek årets samlede beløb for dobbeltregistreringer.
+• Stryg mellem selskabshændelser og udbytte. Kontrollér antal aktier og samlet pris efter aktiesplit og omvendt split. Sikkerhedskopiér før test af gendannelse af format 3 og synkronisering.
 
-Opdater alle synkroniserende enheder til denne version. Virkelig iCloud, billedtilladelser og køb skal testes på enheder. Den udfasede profit_history.json overføres ikke; værdipapirer med samme kode på forskellige markeder understøttes endnu ikke.
-
-Engelske navne og udbyttemeddelelser bruger offentlige kilder og kan være manglende, forsinkede eller forkerte; realtid eller fuldstændig dækning er ikke garanteret. VUG og andre ETF'er kan stadig mangle meddelelser, som ikke automatisk øger formuen. Backup format 2 accepterer format 1; ældre apps kan ikke importere nye sikkerhedskopier. Andre oversættelser mangler menneskelig gennemgang på modersmål. Opgraderinger af rigtige enheder, iCloud-synkronisering på tværs af enheder og køb forbliver ubekræftede. TestFlight bruger en sandbox og kan ikke bekræfte, at den er berettiget til ældre produktionsbrugere.
+Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 
 https://github.com/bitlap/iAssets/issues

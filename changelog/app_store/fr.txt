@@ -3,7 +3,7 @@ iAssets : Portefeuille
 Suivez vos actions, cryptos, liquidités et dépôts dans iAssets. Enregistrez vos opérations et dividendes, consultez les échéances et visualisez vos actifs, leur répartition et leurs résultats.
 
 Fonctionnalités principales
-• Suivez les actions de plusieurs marchés, les opérations et dividendes, et ajustez vos positions. Le résultat des positions couvre les actions encore détenues, ventes partielles comprises, hors dividendes ; enregistrez séparément les liquidités issues des ventes. Consultez les alertes disponibles de division ou regroupement d’actions. Confirmez le nouveau nombre d’actions sans modifier le coût total.
+• Suivez les actions de plusieurs marchés, les opérations et dividendes, et ajustez vos positions. Le résultat des positions couvre les actions encore détenues, ventes partielles comprises, hors dividendes ; enregistrez séparément les liquidités issues des ventes. Consultez les alertes disponibles de division ou regroupement d’actions. Confirmez le nouveau nombre d’actions sans modifier le coût total. Retrouvez les transactions et dividendes des positions clôturées. Un nouvel achat crée une position distincte.
 • Analyse présente la répartition des positions, les dividendes annuels après impôt, un calendrier et un historique, avec filtres de dates. Les données publiques peuvent être retardées ou manquantes ; enregistrez manuellement les versements réels.
 • Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule
 • Gérez espèces, dépôts, placements et catégories personnalisées, avec totaux multidevises, historique, comparaison des changements et notes.

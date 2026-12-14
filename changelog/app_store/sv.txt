@@ -3,7 +3,7 @@ iAssets: Dina tillgångar
 Följ aktier, krypto, kontanter och insättningar i iAssets. Registrera affärer och utdelningar, se betalningsdatum samt tillgångarnas totalvärde, fördelning och resultat.
 
 Huvudfunktioner
-• Följ aktier på flera marknader, registrera affärer och utdelningar samt justera innehav. Innehavens resultat omfattar aktier som fortfarande ägs och deras delförsäljningar, utan utdelningar; registrera försäljningslikvid separat som kontanter. Visa tillgängliga påminnelser om aktiesplit och omvänd aktiesplit. Bekräfta ändrat antal aktier utan att ändra total kostnad.
+• Följ aktier på flera marknader, registrera affärer och utdelningar samt justera innehav. Innehavens resultat omfattar aktier som fortfarande ägs och deras delförsäljningar, utan utdelningar; registrera försäljningslikvid separat som kontanter. Visa tillgängliga påminnelser om aktiesplit och omvänd aktiesplit. Bekräfta ändrat antal aktier utan att ändra total kostnad. Se affärer och utdelningar för stängda positioner. Nya köp registreras separat.
 • Analys visar innehavsfördelning, årliga nettoutdelningar, utdelningskalender och historik med datumfilter. Offentliga data kan vara försenade eller saknas; registrera faktiska betalningar manuellt.
 • Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet
 • Hantera kontanter, insättningar, investeringsprodukter och egna kategorier med flervalutasummor, aktivitetshistorik, ändringsjämförelser och anteckningar.

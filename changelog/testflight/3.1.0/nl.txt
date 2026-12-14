@@ -1,8 +1,6 @@
-• Test offline wijzigingen en verwijderingen op meerdere apparaten, gelijktijdige verkopen, automatische verlenging en accountwissels. Controleer herstel van conflicten zonder ontbrekende of dubbele records.
-• Test sync en back-up van aandelen, dividenden, winst/verlies en eigen afbeeldingen, onderbroken imports, opnieuw opslaan na fouten, meldingen van 2 seconden, beide thema’s en grote tekst.
+• Sluit een positie, boek een laat dividend en koop opnieuw. Filter op markt en positiestatus en controleer het jaartotaal op dubbeltellingen.
+• Veeg door bedrijfsacties en dividenden. Controleer aantal en totale kosten na aandelensplitsingen en samenvoegingen. Maak een back-up voordat je herstel van formaat 3 en synchronisatie test.
 
-Werk alle synchroniserende apparaten bij naar deze build. Echt iCloud, afbeeldingsrechten en aankopen moeten op apparaten worden getest. Het afgeschafte profit_history.json wordt niet gemigreerd; effecten met dezelfde code op verschillende markten worden nog niet ondersteund.
-
-Engelse namen en dividendaankondigingen maken gebruik van openbare bronnen en kunnen ontbreken, vertraagd of onjuist zijn; real-time of volledige dekking is niet gegarandeerd. Het kan zijn dat VUG en andere ETF's nog steeds geen aankondigingen hebben, waardoor de activa niet automatisch toenemen. Back-upformaat 2 accepteert formaat 1; oudere apps kunnen geen nieuwe back-ups importeren. Bij andere vertalingen ontbreekt de beoordeling van de menselijke moedertaal. Upgrades op echte apparaten, iCloud-synchronisatie tussen verschillende apparaten en aankopen blijven niet geverifieerd. TestFlight gebruikt een sandbox en kan de geschiktheid van oudere productiegebruikers niet verifiëren.
+Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 
 https://github.com/bitlap/iAssets/issues

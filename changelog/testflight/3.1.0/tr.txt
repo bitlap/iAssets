@@ -1,8 +1,6 @@
-• Birden çok cihazda çevrimdışı düzenleme ve silme, eşzamanlı satışlar, otomatik yenileme ve hesap değişimini test edin. Çakışmaların kayıp veya yinelenen kayıt olmadan geri yüklendiğini doğrulayın.
-• Hisse, temettü, kâr/zarar ve görsellerin eşzamanlanması ve yedeklenmesi, kesilen içe aktarma, başarısız kaydı yeniden deneme, 2 saniyelik bildirimler, iki tema ve büyük metni test edin.
+• Pozisyonu kapatın, geç gelen temettüyü ekleyip yeniden alın. Piyasa ve pozisyon durumuna göre filtreleyip yıllık toplamda tekrar olmadığını kontrol edin.
+• Kurumsal işlemleri ve temettüleri kaydırın. Bölünme ve ters bölünme sonrası hisse adedini ve toplam maliyeti kontrol edin. Yedek aldıktan sonra biçim 3 geri yüklemesini ve eşzamanlamayı deneyin.
 
-Eşzamanlanan tüm cihazları bu derlemeye güncelleyin. Gerçek iCloud, görsel izinleri ve satın almalar cihazda test edilmelidir. Kullanımdan kaldırılan profit_history.json taşınmaz; farklı piyasalarda aynı kodlu menkul kıymetler henüz desteklenmez.
-
-İngilizce isimler ve temettü duyuruları kamuya açık kaynakları kullanır ve eksik, gecikmeli veya yanlış olabilir; gerçek zamanlı veya tam kapsam garanti edilmez. VUG ve diğer ETF'lerde varlıkları otomatik olarak artırmayan duyurular hâlâ eksik olabilir. Yedekleme formatı 2, format 1'i kabul eder; eski uygulamalar yeni yedeklemeleri içe aktaramaz. Diğer çeviriler insan ana dili incelemesinden yoksundur. Gerçek cihaz yükseltmeleri, cihazlar arası iCloud senkronizasyonu ve satın alma işlemleri doğrulanmadan kalır. TestFlight bir korumalı alan kullanır ve üretimdeki eski kullanıcı uygunluğunu doğrulayamaz.
+Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 
 https://github.com/bitlap/iAssets/issues

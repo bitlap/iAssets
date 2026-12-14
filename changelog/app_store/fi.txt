@@ -3,7 +3,7 @@ iAssets: Varojen seuranta
 Seuraa osakkeita, kryptoa, käteistä ja talletuksia iAssetsissa. Kirjaa kaupat ja osingot, tarkista maksupäivät ja katso varojen kokonaisarvo, jakauma ja tuotto.
 
 Tärkeimmät ominaisuudet
-• Seuraa eri markkinoiden osakkeita, kirjaa kaupat ja osingot sekä korjaa omistuksia. Omistusten tulos kattaa yhä omistetut osakkeet ja niiden osittaiset myynnit, ei osinkoja; kirjaa myyntitulot erikseen käteisenä. Tarkastele saatavilla olevia osakkeiden jakamis- ja yhdistämisilmoituksia. Vahvista osakemäärän muutos muuttamatta kokonaiskustannusta.
+• Seuraa eri markkinoiden osakkeita, kirjaa kaupat ja osingot sekä korjaa omistuksia. Omistusten tulos kattaa yhä omistetut osakkeet ja niiden osittaiset myynnit, ei osinkoja; kirjaa myyntitulot erikseen käteisenä. Tarkastele saatavilla olevia osakkeiden jakamis- ja yhdistämisilmoituksia. Vahvista osakemäärän muutos muuttamatta kokonaiskustannusta. Tarkista suljettujen positioiden kaupat ja osingot. Uusi osto kirjataan erikseen.
 • Analyysi näyttää omistusjakauman, vuotuiset netto-osingot, osinkokalenterin ja historian päivämääräsuodattimilla. Julkiset tiedot voivat viivästyä tai puuttua; kirjaa toteutuneet maksut käsin.
 • Tarkastele Binancen spot-, futuuri- ja johtavan kaupankävijän varoja vain luku -oikeuksin toimivan API-yhteyden kautta
 • Hallitse käteistä, talletuksia, sijoitustuotteita ja omia luokkia monivaluuttasummilla, tapahtumahistorialla, muutosvertailuilla ja muistiinpanoilla.

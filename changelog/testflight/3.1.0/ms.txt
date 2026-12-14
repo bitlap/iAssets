@@ -1,8 +1,6 @@
-• Uji suntingan dan pemadaman luar talian pada berbilang peranti, jualan serentak, pembaharuan automatik dan pertukaran akaun. Pastikan konflik dipulihkan tanpa rekod hilang atau berganda.
-• Uji penyegerakan dan sandaran saham, dividen, untung/rugi dan imej, import terhenti, cuba semula simpanan gagal, notis 2 saat, kedua-dua tema dan teks besar.
+• Tutup posisi, tambah dividen yang lewat dan beli semula. Tapis mengikut pasaran dan status posisi. Semak jumlah tahunan untuk mengelakkan kiraan berganda.
+• Leret untuk melihat tindakan korporat dan dividen. Semak bilangan saham dan jumlah kos selepas pecahan dan penggabungan saham. Sandarkan data sebelum menguji pemulihan format 3 dan penyegerakan.
 
-Kemas kini semua peranti yang menyegerak kepada binaan ini. iCloud sebenar, kebenaran imej dan pembelian masih memerlukan ujian peranti. profit_history.json yang dihentikan tidak dipindahkan; kod sekuriti sama dalam pasaran berbeza belum disokong.
-
-Nama Inggeris dan pengumuman dividen menggunakan sumber awam dan mungkin hilang, tertangguh atau tidak betul; liputan masa nyata atau lengkap tidak dijamin. VUG dan ETF lain mungkin masih kekurangan pengumuman, yang tidak meningkatkan aset secara automatik. Format sandaran 2 menerima format 1; apl lama tidak boleh mengimport sandaran baharu. Terjemahan lain tidak mempunyai ulasan bahasa ibunda manusia. Peningkatan peranti sebenar, penyegerakan iCloud merentas peranti dan pembelian kekal tidak disahkan. TestFlight menggunakan kotak pasir dan tidak boleh mengesahkan kelayakan pengguna legasi pengeluaran.
+Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 
 https://github.com/bitlap/iAssets/issues
