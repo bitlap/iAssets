@@ -7,14 +7,14 @@
     "zh-Hans": {
       "app_language": "zh",
       "name": "iAssets - 资产管理与投资组合",
-      "subtitle": "股票持仓、股息日历与多币种汇总",
-      "promotional_text": "股票、数字币、现金和存款，集中查看资产分布。用股息日历查看派息日程，手动记录实际到账；通过 iCloud 同步股票与手动资产。数字币功能需 Pro。"
+      "subtitle": "股票持仓、收入日历与多币种汇总",
+      "promotional_text": "股票、数字币、现金和存款，集中查看资产分布。用收入日历查看派息日程，手动记录实际到账；通过 iCloud 同步股票与手动资产。数字币功能需 Pro。"
     },
     "zh-Hant": {
       "app_language": "zh_Hant",
       "name": "iAssets - 資產管理與投資組合",
-      "subtitle": "股票持倉、股息日曆與多幣種彙總",
-      "promotional_text": "股票、數字幣、現金和存款，集中查看資產分布。用股息日曆查看派息日程，手動記錄實際到帳；透過 iCloud 同步股票與手動資產。數字幣功能需 Pro。"
+      "subtitle": "股票持倉、收入日曆與多幣種彙總",
+      "promotional_text": "股票、數字幣、現金和存款，集中查看資產分布。用收入日曆查看派息日程，手動記錄實際到帳；透過 iCloud 同步股票與手動資產。數字幣功能需 Pro。"
     },
     "en-US": {
       "app_language": "en",
@@ -31,13 +31,13 @@
     "ja": {
       "app_language": "ja",
       "name": "iAssets - 資産管理",
-      "subtitle": "株式・配当カレンダー・暗号資産",
+      "subtitle": "株式・収入カレンダー・暗号資産",
       "promotional_text": "資産の配分と配当予定を確認し、実際の入金を記録。株式と手動登録した資産はiCloudで同期できます。暗号資産機能にはProが必要です。"
     },
     "ko": {
       "app_language": "ko",
       "name": "iAssets - 자산 관리",
-      "subtitle": "주식, 배당 캘린더와 암호화폐",
+      "subtitle": "주식, 수입 달력과 암호화폐",
       "promotional_text": "자산 비중과 배당 일정을 확인하고 실제 입금을 기록하세요. 주식과 수동 자산은 iCloud로 동기화됩니다. 암호화폐 기능은 Pro가 필요합니다."
     },
     "fr-FR": {

@@ -1,5 +1,5 @@
-• Skift marked og positionsstatus øverst i »Udbytte«. Kontrollér, at totalerne og listen opdateres samtidig.
-• Vælg en positionsstatus uden registreret udbytte i »Årlig statistik«. Kontrollér, at beskeden om manglende data er centreret. Prøv igen med større tekst.
+• Skift mellem udbytte og renter i indkomstkalenderen. Registrér eller ret renterne, og tjek, at den samlede værdi er uændret.
+• Tillad notifikationer, og tjek, at påmindelsen som standard er sat til kl. 9 tre dage før udløb. Se aktiver efter valuta, og simulér en ændring i valutakursen.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

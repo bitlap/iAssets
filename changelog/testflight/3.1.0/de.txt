@@ -1,5 +1,5 @@
-• Ändere oben unter „Dividenden“ den Markt und den Positionsstatus. Prüfe, ob sich die Summen und die Liste gleichzeitig aktualisieren.
-• Wähle unter „Jährliche Statistiken“ einen Positionsstatus ohne erfasste Dividenden. Prüfe, ob der Hinweis auf fehlende Daten mittig erscheint. Wiederhole den Test mit größerer Schrift.
+• Wechseln Sie im Einnahmenkalender zwischen Dividenden und Zinsen. Erfassen oder korrigieren Sie Zinsen und prüfen Sie, ob das Gesamtvermögen unverändert bleibt.
+• Erlauben Sie Mitteilungen und prüfen Sie die Voreinstellung für die Erinnerung drei Tage vor Fälligkeit um 9 Uhr. Prüfen Sie die Beträge nach Währung und simulieren Sie eine Kursänderung.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

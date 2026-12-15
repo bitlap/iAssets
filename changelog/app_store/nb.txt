@@ -4,9 +4,9 @@ Følg aksjer, krypto, kontanter og innskudd i iAssets. Registrer handler og utby
 
 Hovedfunksjoner
 • Følg aksjer på flere markeder, registrer handler og utbytte, og juster beholdninger. Beholdningenes resultat omfatter fortsatt eide aksjer og deres delsalg, uten utbytte; registrer salgsproveny separat som kontanter. Se tilgjengelige påminnelser om aksjesplitt og omvendt aksjesplitt. Bekreft endret antall aksjer uten å endre samlet kostnad. Se handler og utbytte for lukkede posisjoner. Nye kjøp registreres separat.
-• Analyse viser beholdningsfordeling, årlige nettoutbytter, utbyttekalender og historikk med datofiltre. Offentlige data kan være forsinket eller mangle; registrer faktiske utbetalinger manuelt.
+• Analyse viser beholdningsfordeling, årlige nettoutbytter, inntektskalender og utbyttehistorikk med datofiltre. Offentlige data kan være forsinket eller mangle; registrer faktiske utbetalinger manuelt.
 • Se Binance-eiendeler for spot, futures og lead trader gjennom API-tilgang med bare leserettigheter
-• Administrer kontanter, innskudd, investeringsprodukter og egne kategorier med flervalutasummer, aktivitetshistorikk, sammenligning av endringer og notater. Se gjennomsnittlig månedsrente, anslag per måned og renter ved forfall for fastrenteinnskudd.
+• Administrer kontanter, innskudd, investeringsprodukter og egne kategorier med flervalutasummer, aktivitetshistorikk, sammenligning av endringer og notater. Se gjennomsnittlig månedsrente, anslag per måned og renter ved forfall for fastrenteinnskudd. Se utbytte og innskuddsrenter samlet. Angi påminnelser om forfall, se eiendeler etter valuta og simuler hvordan kursendringer påvirker totalen.
 
 Personvern og bruk
 • Lås appen med Face ID / Touch ID og skjul beløp med ett trykk

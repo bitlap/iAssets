@@ -849,7 +849,7 @@ const Map<String, String> stringsKo = {
   "positionPerformanceHint":
       "보유 손익은 조정된 비용으로 계산합니다. 수익 차트와 오늘 손익에는 보유 조정으로 인한 장부상 차액이 포함되지 않습니다.",
 
-  // 股息日历与股票分析.
+  // 收入日历与股票分析。
   "analysisTitle": "분석",
   "analysisSubtitle": "배당금 및 주식보유",
   "analysisCalendar": "수입 달력",

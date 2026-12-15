@@ -4,9 +4,9 @@ Pantau saham, kripto, uang tunai dan deposito di iAssets. Catat transaksi dan di
 
 Fitur Utama
 • Pantau saham lintas pasar, catat transaksi dan dividen, serta sesuaikan kepemilikan. Laba/rugi kepemilikan mencakup saham yang masih dimiliki beserta penjualan parsialnya, tanpa dividen; catat kas hasil penjualan secara terpisah. Lihat pengingat pemecahan dan penggabungan saham yang tersedia. Konfirmasikan penyesuaian jumlah saham tanpa mengubah total biaya. Tinjau transaksi dan dividen posisi yang ditutup. Pembelian kembali dicatat terpisah.
-• Analisis menampilkan alokasi kepemilikan, dividen tahunan setelah pajak, kalender dan riwayat dividen dengan filter tanggal. Data publik dapat terlambat atau tidak tersedia; catat penerimaan aktual secara manual.
+• Analisis menampilkan alokasi kepemilikan, dividen tahunan setelah pajak, kalender pendapatan dan riwayat dividen dengan filter tanggal. Data publik dapat terlambat atau tidak tersedia; catat penerimaan aktual secara manual.
 • Lihat aset spot, futures, dan lead trader Binance melalui akses API hanya baca
-• Kelola kas, deposito, produk investasi dan kategori sendiri, dengan total berbagai mata uang, riwayat aktivitas, perbandingan perubahan dan catatan. Lihat rata-rata bunga bulanan, perkiraan tiap bulan, dan bunga saat jatuh tempo untuk deposito berjangka.
+• Kelola kas, deposito, produk investasi dan kategori sendiri, dengan total berbagai mata uang, riwayat aktivitas, perbandingan perubahan dan catatan. Lihat rata-rata bunga bulanan, perkiraan tiap bulan, dan bunga saat jatuh tempo untuk deposito berjangka. Lihat dividen dan bunga deposito sekaligus. Atur pengingat jatuh tempo, tinjau aset menurut mata uang, dan simulasikan dampak perubahan kurs pada total aset.
 
 Privasi dan Pengalaman
 • Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan

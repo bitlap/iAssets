@@ -4,9 +4,9 @@ Acompanhe ações, cripto, dinheiro e depósitos no iAssets. Registre operaçõe
 
 Principais recursos
 • Acompanhe ações de vários mercados, registre operações e dividendos e ajuste posições. O resultado das posições inclui ações ainda mantidas e suas vendas parciais, sem dividendos; registre o dinheiro das vendas separadamente. Consulte os avisos disponíveis de desdobramento e grupamento de ações. Confirme o ajuste da quantidade sem alterar o custo total. Consulte operações e dividendos de posições encerradas. Uma nova compra é registrada separadamente.
-• Análise oferece distribuição das posições, dividendos anuais líquidos, calendário e histórico de dividendos com filtros de datas. Dados públicos podem atrasar ou faltar; registre os recebimentos reais manualmente.
+• Análise oferece distribuição das posições, dividendos anuais líquidos, calendário de renda e histórico de dividendos com filtros de datas. Dados públicos podem atrasar ou faltar; registre os recebimentos reais manualmente.
 • Consulte ativos spot, de futuros e de lead trader da Binance por meio de acesso à API somente para leitura
-• Gerencie dinheiro, depósitos, investimentos e categorias próprias, com totais em várias moedas, histórico, comparação de alterações e notas. Veja a média mensal dos juros, as estimativas por mês e os juros no vencimento dos depósitos a prazo.
+• Gerencie dinheiro, depósitos, investimentos e categorias próprias, com totais em várias moedas, histórico, comparação de alterações e notas. Veja a média mensal dos juros, as estimativas por mês e os juros no vencimento dos depósitos a prazo. Veja dividendos e juros de depósitos juntos. Ative lembretes de vencimento, confira os ativos por moeda e simule o impacto do câmbio no total.
 
 Privacidade e experiência
 • Proteja o app com Face ID / Touch ID e oculte os valores com um toque

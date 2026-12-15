@@ -1,5 +1,5 @@
-• Change the market and position status at the top of Dividends. Check that the totals and the list update together.
-• In Annual statistics, select a position status with no recorded dividends. Check that the message under Dividend contribution is centered. Try again with larger text.
+• Switch between dividends and deposit interest in the income calendar. Record or correct interest and check that total assets stay the same.
+• Allow notifications and check the default reminder is set for 9 am three days before maturity. View assets by currency and try an exchange rate scenario.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

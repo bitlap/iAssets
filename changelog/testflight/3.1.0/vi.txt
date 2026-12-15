@@ -1,5 +1,5 @@
-• Đổi thị trường và trạng thái vị thế ở đầu mục “Cổ tức”. Kiểm tra xem tổng số tiền và danh sách có cập nhật cùng lúc không.
-• Trong “Thống kê hàng năm”, chọn một trạng thái vị thế không có bản ghi cổ tức. Kiểm tra xem thông báo không có dữ liệu có nằm giữa vùng hiển thị không. Thử lại với cỡ chữ lớn hơn.
+• Chuyển giữa cổ tức và lãi tiền gửi trong lịch thu nhập. Ghi hoặc sửa tiền lãi và kiểm tra tổng tài sản không đổi.
+• Cho phép thông báo và kiểm tra lời nhắc mặc định lúc 9 giờ sáng trước ngày đáo hạn 3 ngày. Xem tài sản theo tiền tệ và thử thay đổi tỷ giá.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

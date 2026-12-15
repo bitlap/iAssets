@@ -1,5 +1,5 @@
-• En haut de « Dividendes », changez le marché et l’état des positions. Vérifiez que les totaux et la liste se mettent à jour en même temps.
-• Dans « Statistiques annuelles », choisissez un état de position sans dividendes enregistrés. Vérifiez que le message d’absence de données est centré. Réessayez avec une taille de texte plus grande.
+• Dans le calendrier des revenus, alternez entre dividendes et intérêts. Enregistrez ou corrigez les intérêts et vérifiez que le total des actifs reste inchangé.
+• Autorisez les notifications et vérifiez le rappel par défaut à 9 h trois jours avant l’échéance. Consultez les actifs par devise et simulez une variation de change.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

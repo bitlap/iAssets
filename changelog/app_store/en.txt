@@ -4,9 +4,9 @@ Track stocks, crypto, cash and deposits in iAssets. Record trades and dividends,
 
 Key Features
 • Track stocks across markets, record trades and dividends, and adjust holdings. Holdings P&L covers stocks still held, including their partial sales, and excludes dividends; record sale proceeds separately as cash. Review available stock split and reverse split reminders. Confirm share adjustments while keeping total cost unchanged. Review trades and dividends after closing a position. Buying again starts a separate position.
-• Analysis offers holdings allocation, annual after-tax dividend statistics, a dividend calendar and history, with date filters for dividend schedules. Public data may be delayed or missing; record actual receipts manually.
+• See dividends and deposit interest in the income calendar. Filter dividend dates, review dividend history, and check annual after-tax dividends and holdings allocation. Public data may be delayed or missing. Record actual payments manually.
 • View Binance spot, futures and lead trader assets through read-only API access
-• Manage cash, deposits, investment products and custom categories, with multi-currency totals, activity history, change comparisons and notes. View average monthly interest, monthly estimates and interest at maturity for term deposits.
+• Manage cash, deposits, investment products and custom categories. Compare changes in your activity history and add notes. Check average monthly interest, monthly estimates and interest at maturity. Set maturity reminders, view assets by currency and estimate how exchange rate changes affect your total.
 
 Privacy and Experience
 • Protect the app with Face ID / Touch ID and hide amounts with one tap

@@ -1,5 +1,5 @@
-• Zmień rynek i stan pozycji u góry sekcji „Dywidendy”. Sprawdź, czy sumy i lista aktualizują się jednocześnie.
-• W sekcji „Statystyki roczne” wybierz stan pozycji bez zarejestrowanych dywidend. Sprawdź, czy komunikat o braku danych jest wyśrodkowany. Powtórz test z większą czcionką.
+• W kalendarzu dochodów przełączaj się między dywidendami a odsetkami. Dodaj lub popraw odsetki i sprawdź, czy wartość aktywów się nie zmieniła.
+• Zezwól na powiadomienia i sprawdź domyślne przypomnienie o 9 rano trzy dni przed końcem lokaty. Wyświetl aktywa według walut i zasymuluj zmianę kursu.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

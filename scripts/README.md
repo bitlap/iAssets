@@ -140,7 +140,7 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 原始界面仍使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>` 采集，只允许专用 UI／README 模拟器；每台设备采集三语六场景共18张，使用演示数据，不使用真实凭证。原始采集顺序不代表展示顺序。
 
-展示图统一按股票、资产、股息日历、年度股息、持仓分布、数字币排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库仍只保留36张 WebP，两份 README 各引用六张对应语言的手机图；其他 Markdown 不嵌图。
+展示图统一按股票、资产、收入日历、年度股息、持仓分布、数字币排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库仍只保留36张 WebP，两份 README 各引用六张对应语言的手机图；其他 Markdown 不嵌图。
 
 将手机和 iPad 的采集结果分别保存到 `output/readme-refresh/iphone-17-pro` 和 `output/readme-refresh/ipad-air-13`。两台设备使用同一干净提交，保留各自的 `captures.json`。原图校验需要 Python 3.9+ 和 Pillow。以下命令只更新本地素材，使用原始截图避免重复加标题。
 
