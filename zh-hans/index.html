@@ -1,5 +1,40 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8">
+<script>// Only the English root doubles as the automatic entry point.
+(() => {
+  const key = 'iAssets.site.language';
+  const folders = new Map([['en', ''], ['zh-Hans', 'zh-hans/'], ['zh-Hant', 'zh-hant/']]);
+
+  function browserLanguage() {
+    const tag = navigator.languages?.[0] || navigator.language || 'en';
+    const [language, scriptOrRegion] = tag.toLowerCase().split(/[-_]/);
+    if (language !== 'zh') return 'en';
+    return ['hant', 'tw', 'hk', 'mo'].includes(scriptOrRegion) ? 'zh-Hant' : 'zh-Hans';
+  }
+
+  // Direct links never change the visitor's preference.
+  document.addEventListener('click', event => {
+    const language = event.target.closest('nav a[hreflang]')?.hreflang;
+    if (!folders.has(language) || event.defaultPrevented) return;
+    try {
+      localStorage.setItem(key, language);
+    } catch {
+      // The links still work when storage is disabled.
+    }
+  });
+
+  if (document.documentElement.lang !== 'en' ||
+      new URLSearchParams(location.search).get('lang') === 'en') return;
+
+  let saved;
+  try {
+    saved = localStorage.getItem(key);
+  } catch {
+    // Use the browser preference for this visit.
+  }
+  const folder = folders.get(folders.has(saved) ? saved : browserLanguage());
+  if (folder) location.replace(folder + location.search + location.hash);
+})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6790114856">
 <title>iAssets — 股票、股息与多币种资产管理</title><meta name="description" content="股票、现金和存款，换算成同一种货币。用收入日历查看股息和利息，到账后随手记下。">
@@ -10,7 +45,7 @@
 <link rel="icon" href="../media/icon.png"><link rel="stylesheet" href="../style.css">
 </head><body>
 <header><strong><img src="../media/icon.png" alt="" width="40" height="40">iAssets</strong>
-<nav aria-label="语言"><a lang="en" hreflang="en" href="../" aria-current="false">EN</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh-hans/" aria-current="page">简</a><a lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/" aria-current="false">繁</a></nav></header>
+<nav aria-label="语言"><a lang="en" hreflang="en" href="../?lang=en" aria-current="false">EN</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh-hans/" aria-current="page">简</a><a lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/" aria-current="false">繁</a></nav></header>
 <main>
   <section class="hero">
     <div class="copy"><div class="platform">适用于 iPhone 和 iPad</div>
