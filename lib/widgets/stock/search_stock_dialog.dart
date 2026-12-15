@@ -485,6 +485,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
               const SizedBox(height: 12),
               Text(
                 _errorMessage,
+                textAlign: TextAlign.center,
                 style: TextStyles.subtitleRegular.copyWith(
                   color: AppColors.textSecondary,
                 ),
@@ -510,12 +511,17 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
               const SizedBox(height: 12),
               Text(
                 StockConfig.searchInitHint,
+                textAlign: TextAlign.center,
                 style: TextStyles.subtitleRegular.copyWith(
                   color: AppColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 6),
-              Text(StockConfig.searchInitExample, style: TextStyles.bodySmall),
+              Text(
+                StockConfig.searchInitExample,
+                textAlign: TextAlign.center,
+                style: TextStyles.bodySmall,
+              ),
             ],
           ),
         ),

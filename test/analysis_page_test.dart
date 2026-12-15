@@ -14,6 +14,7 @@ import 'package:assets/widgets/common/app_option_tile.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -47,6 +48,98 @@ void main() {
   tearDownAll(() async {
     await directory.delete(recursive: true);
   });
+  for (final brightness in Brightness.values) {
+    testWidgets('年度贡献和日历后续日程在标题与页尾之间居中，窄屏可滚动 $brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      for (final size in const [
+        Size(390, 740),
+        Size(1024, 1366),
+        Size(320, 568),
+      ]) {
+        tester.view.physicalSize = size;
+        tester.platformDispatcher.textScaleFactorTestValue = size.width == 320
+            ? 2
+            : 1;
+        await tester.pumpWidget(
+          MaterialApp(
+            key: UniqueKey(),
+            theme: AppTheme.data(brightness),
+            home: Scaffold(
+              body: AnalysisPage(
+                stocks: [stock()],
+                operations: const {},
+                dividends: const {},
+                currency: 'USD',
+                active: false,
+                onCurrencyChanged: (_) {},
+                onRegister: (_, _) {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        void checkCenter(Finder top, String title, String footer) {
+          final row = find.descendant(
+            of: find.widgetWithText(EmptyStateWidget, L10n.t(title)),
+            matching: find.byType(Row),
+          );
+          final bottom = tester.getTopLeft(find.text(L10n.t(footer))).dy;
+          final center = tester.getCenter(row);
+          expect(center.dx, closeTo(size.width / 2, .1));
+          expect(
+            center.dy,
+            closeTo((tester.getBottomLeft(top).dy + bottom) / 2, .1),
+          );
+          final inset = FloatingBottomBar.contentInset(tester.element(row));
+          expect(
+            tester.getBottomLeft(find.text(L10n.t(footer))).dy,
+            closeTo(size.height - inset, .1),
+          );
+        }
+
+        if (size.height > 1200) {
+          final range = find.byWidgetPredicate(
+            (w) => w is Text && (w.data?.contains(' – ') ?? false),
+          );
+          checkCenter(range, 'profitNoData', 'analysisDataNotice');
+          expect(find.text(L10n.t('analysisNoEvents')), findsOneWidget);
+        }
+        final tab = find.widgetWithText(FilterPill, L10n.t('analysisAnnual'));
+        await tester.ensureVisible(tab);
+        await tester.pumpAndSettle();
+        await tester.tap(tab);
+        await tester.pumpAndSettle();
+        if (size.width == 320) {
+          final scroll = tester.state<ScrollableState>(
+            find
+                .descendant(
+                  of: find.byType(CustomScrollView),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          );
+          scroll.position.jumpTo(scroll.position.maxScrollExtent);
+          await tester.pumpAndSettle();
+          expect(
+            find.text(L10n.t('recordsEmptyDiv')).hitTestable(),
+            findsOneWidget,
+          );
+        }
+        checkCenter(
+          find.text(L10n.t('analysisContribution')),
+          'recordsEmptyDiv',
+          'analysisCurrentRates',
+        );
+        expect(tester.takeException(), isNull);
+      }
+      await tester.pumpWidget(const SizedBox());
+      await drainTestStorage(tester);
+    });
+  }
   testWidgets('已有派息首帧展示，未缓存公告逐只补齐，不等慢请求或重复请求', (tester) async {
     tester.view.physicalSize = const Size(400, 2400);
     tester.view.devicePixelRatio = 1;
