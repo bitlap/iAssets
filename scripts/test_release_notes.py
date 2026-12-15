@@ -148,7 +148,8 @@ class ReleaseNotesTests(unittest.TestCase):
 
     def test_description_title_must_follow_metadata(self):
         path = checker.product_path('en')
-        path.write_text(path.read_text().replace('iAssets: Portfolio Tracker', 'iAssets: Old title', 1))
+        _, separator, body = path.read_text().partition('\n')
+        path.write_text('iAssets: Old title' + separator + body)
         with self.assertRaisesRegex(ValueError, 'description heading'):
             checker.validate_store_metadata()
 

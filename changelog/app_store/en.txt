@@ -1,4 +1,4 @@
-iAssets: Portfolio Tracker
+iAssets: Stocks & Dividends
 
 When is your next dividend or interest payment due? Check your income calendar and record what you receive. See stocks, cash and deposits in one currency, then explore how exchange rate changes affect your total.
 

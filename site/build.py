@@ -1,160 +1,112 @@
-"""Build a static site with crawlable URLs, no framework or remote runtime."""
+"""Generate one localized product page per language using the release artwork."""
 import argparse
 import csv
-import html
+import hashlib
 import json
 import shutil
+from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'output/site'
-LANGS = {'en': ('', 'EN'), 'zh-Hans': ('zh-hans/', '简'), 'zh-Hant': ('zh-hant/', '繁')}
-SCENES = {'income-calendar': 'analysis-calendar', 'portfolio': 'stocks', 'assets': 'assets'}
-PREFIX = {'en': 'en', 'zh-Hans': 'zh', 'zh-Hant': 'zh-hant'}
-# Fields match calculator.js in order. min, max and step are optional.
-TOOLS = {
-    'dividend': ('net', [('shares', 100), ('dps', 0.5), ('tax', 10, 0, 100)]),
-    'yield': ('ratio', [('annual', 2), ('price', 80, 0.000001)]),
-    'deposit': ('interest', [('principal', 10000), ('rate', 3, 0, 100), ('months', 6, 1, 1200, 1)]),
-    'cost': ('average', [('first', 100, 0.000001), ('p1', 20), ('second', 50, 0.000001),
-                         ('p2', 26), ('fees', 3)]),
-    'currency': ('total', [('base', 1000), ('balanceA', 50), ('fxA', 7, 0.00000001),
-                           ('balanceB', 100), ('fxB', 0.9, 0.00000001)]),
-    'passive-income': ('monthly', [('dividends', 1200), ('interests', 600)]),
-}
-ICONS = {
-    'dividend': 'M4 6h16v12H4z M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0',
-    'yield': 'M5 19 19 5 M4 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M14 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
-    'deposit': 'M3 9h18L12 3z M6 12v6m6-6v6m6-6v6M3 21h18',
-    'cost': 'M3 19h18M5 15l5-5 4 3 6-8M15 5h5v5',
-    'currency': 'M3 8h17l-4-4m5 12H4l4 4',
-    'passive-income': 'M3 5h18v16H3z M7 3v4m10-4v4M3 10h18M7 15h2m4 0h4',
-}
+LANGS = {'en': ('', 'EN', 'en'), 'zh-Hans': ('zh-hans/', '简', 'zh'),
+         'zh-Hant': ('zh-hant/', '繁', 'zh-hant')}
 APP_ID = '6790114856'
 STORE = f'https://apps.apple.com/app/id{APP_ID}'
-escape = html.escape
+ICONS = {
+    'analysis-calendar': 'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15',
+    'stocks': 'M2 17L9 10L13 14L22 5 M16 5H22V11',
+    'analysis-holdings': 'M10 3A9 9 0 1 0 21 14H10Z M14 2V10H22A9 9 0 0 0 14 2Z',
+    'analysis-annual': 'M4 20V13 M12 20V4 M20 20V9',
+    'currency': 'M3 8H21L16 3 M21 16H3L8 21',
+    'reminders': 'M4 17H20L18 13V9A6 6 0 0 0 6 9V13Z M10 21H14 M12 1V3',
+    'crypto': 'M4 6L18 2V6 M4 6H21V21H4Z M21 11H15V16H21 M17 13.5H18',
+}
 
 
-def route(lang, key):
-    return LANGS[lang][0] + ('' if key == 'home' else key + '/')
+def render(base, code, text):
+    folder, _, prefix = LANGS[code]
+    root = '../' if folder else './'
+    alternate = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{base}{path}">'
+                        for lang, (path, _, _) in LANGS.items())
+    switches = ''.join(f'<a lang="{lang}" hreflang="{lang}" href="{root}{path}" '
+                       f'aria-current="{"page" if code == lang else "false"}">{name}</a>'
+                       for lang, (path, name, _) in LANGS.items())
 
+    def screen(scene, eager=False):
+        loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+        return f'''<div class="device"><img {loading} width="1206" height="2622"
+          alt="{text[scene]}" src="{root}media/{prefix}-light-{scene}.webp"></div>'''
 
-def calc(key, t):
-    result, fields = TOOLS[key]
-
-    def field(name, value, minimum=0, maximum=1e12, step='any'):
-        lower = f'{minimum:.8f}'.rstrip('0').rstrip('.')
-        return f'''<label>{t[name]}
-          <input type="number" inputmode="{'numeric' if step == 1 else 'decimal'}" required
-            aria-describedby="{name}-range" min="{minimum:.8f}" max="{maximum:g}" step="{step}" value="{value}">
-          <small id="{name}-range" hidden>{t['range']} {lower} – {maximum:,.0f}</small></label>'''
-
-    return f'''<section class="panel" data-calculator="{key}">
-      <noscript>{t['javascript']}</noscript>
-      <div class="fields">{''.join(field(*f) for f in fields)}</div>
-      <p role="status" hidden>{t['invalid']}</p>
-      <div class="answer"><div>{t[result]}<output aria-live="polite" aria-label="{t[result]}">—</output></div>
-      <button type="button">{t['reset']}</button></div>
-      <small>{t['local']}</small></section>'''
-
-
-def render(base, lang, key, t):
-    folder = route(lang, key)
-    url = base + folder
-    root = '../' * folder.count('/') or './'
-    home = root + LANGS[lang][0]
-    title = t[key] if key == 'home' else t[key] + ' · iAssets'
-    lead = t['intro' if key == 'home' else key + '.info']
-    alt, switches = '', ''
-    for code, (_, name) in LANGS.items():
-        path = route(code, key)
-        alt += f'<link rel="alternate" hreflang="{code}" href="{base}{path}">'
-        current = 'aria-current="page"' if lang == code else ''
-        switches += f'<a lang="{code}" hreflang="{code}" href="{root}{path}" {current}>{name}</a>'
-    alt += f'<link rel="alternate" hreflang="x-default" href="{base}{route("en", key)}">'
-    store = f'<a class="cta" href="{STORE}">{t["download"]} <span aria-hidden="true">↗</span></a>'
-    screen = SCENES.get(key, 'assets')
-    picture = f'media/{PREFIX[lang]}-light-{screen}.webp'
-    if key in TOOLS:
-        main = f'''<div class="workspace"><div class="description">
-            <a class="tag" href="{home}#tools">← {t['tools']}</a>
-            <h1>{t[key]}</h1><p class="lead">{lead}</p></div>
-            {calc(key, t)}<div class="method"><h2>{t['how']}</h2><p>{t[key + '.detail']}</p>
-            <p>{t['example']} · {t[key + '.example']}</p><small>{t['unit']}</small>
-            </div></div>
-            <aside><b>{t['intro']}</b>{store}</aside>
-            <script src="{root}calculator.js" defer></script>'''
-    else:
-        heading = t['headline'].replace('\\n', '<br>') if key == 'home' else t[key]
-        detail = '' if key == 'home' else '<p>' + t[key + '.detail'] + '</p>'
-        main = f'''<section class="hero">
-          <div class="story"><span class="tag">{t['platform']}</span>
-          <h1>{heading}</h1><p class="lead">{lead}</p>{detail}
-          <div class="actions">{store}<a href="#tools">{t['direct']} ↓</a></div>
-          <small>{t['notice']}</small></div>
-          <div class="art"><div class="phone"><img fetchpriority="high" alt="{t[key]}" src="{root}{picture}"></div></div>
-          </section>'''
-    schema = {
-        '@context': 'https://schema.org',
-        '@type': 'WebApplication' if key in TOOLS else 'WebSite' if key == 'home' else 'WebPage',
-        'name': html.unescape(title), 'description': html.unescape(lead),
-        'inLanguage': lang, 'url': html.unescape(url),
-    }
-    if key in TOOLS:
-        schema.update(applicationCategory='FinanceApplication', operatingSystem='Any')
-    structured = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
-    cards = ''
-    for slug in TOOLS:
-        if slug == key:
-            continue
-        cards += f'''<a class="card" href="{home}{slug}/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[slug]}"/></svg>
-          <h3>{t[slug]}</h3><p>{t[slug+'.info']}</p></a>'''
-    features = ''.join(f'''<a href="{home}{slug}/"><h3>{t[slug]} ↗</h3>
-        <p>{t[slug+'.info']}</p></a>''' for slug in SCENES if slug != key)
+    features = ''
+    for i, (scene, icon) in enumerate(ICONS.items()):
+        features += f'''<details name="features" {'open' if i == 0 else ''}>
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{text[scene]}</summary>
+          <p>{text[scene+'.info']}</p><div class="example">{screen(scene)}</div>
+        </details>'''
+    download = f'''<a class="download" href="{STORE}">{text['download']}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
     return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8">
-<meta name="apple-itunes-app" content="app-id={APP_ID}">
+<html lang="{code}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script type="application/ld+json">{structured}</script>
-<title>{title}</title><meta name="description" content="{lead}">
-<link rel="canonical" href="{url}">{alt}
-<meta property="og:title" content="{title}"><meta property="og:description" content="{lead}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{base}{picture}">
+<meta name="apple-itunes-app" content="app-id={APP_ID}">
+<title>{text['title']}</title><meta name="description" content="{text['intro']}">
+<link rel="canonical" href="{base}{folder}">{alternate}
+<link rel="alternate" hreflang="x-default" href="{base}">
+<meta property="og:title" content="{text['title']}"><meta property="og:description" content="{text['intro']}">
+<meta property="og:image" content="{base}media/{prefix}-light-assets.webp">
 <link rel="icon" href="{root}media/icon.png"><link rel="stylesheet" href="{root}style.css">
-</head><body><header>
-<a class="logo" href="{home}"><img src="{root}media/icon.png" alt="" width="36" height="36">iAssets</a>
-<a class="jump" href="#tools">{t['tools']}</a><a class="jump" href="#explore">{t['explore']}</a>
-<nav aria-label="{t['languages']}">{switches}</nav></header>
-<main>{main}<section id="tools"><h2>{t['tools']}</h2><div class="grid">{cards}</div></section>
-<section id="explore"><h2>{t['explore']}</h2><div class="grid">{features}</div></section></main>
-<footer><strong>iAssets</strong><a href="https://bitlap.org/iAssets-privacy/">{t['privacy']}</a>
-<a href="https://github.com/bitlap/iAssets">{t['source']}</a></footer></body></html>'''
+</head><body>
+<header><strong><img src="{root}media/icon.png" alt="" width="40" height="40">iAssets</strong>
+<nav aria-label="{text['languages']}">{switches}</nav></header>
+<main>
+  <section class="hero">
+    <div class="copy"><div class="platform">{text['platform']}</div>
+      <h1>{text['headline']}<br><span>{text['accent']}</span></h1>
+      <p>{text['intro']}</p>{download}<small>{text['plans']}</small>
+    </div>
+    <div class="art">{screen('analysis-calendar', True)}{screen('assets', True)}</div>
+  </section>
+  <section class="tour"><h2>{text['tour']}</h2>
+    <div class="showcase">{features}</div>
+  </section>
+  <section class="closing">{download}<small>{text['availability']}</small></section>
+</main>
+<footer><strong>iAssets</strong><a href="https://bitlap.org/iAssets-privacy/">{text['privacy']}</a></footer>
+</body></html>'''
 
 
 def build(base):
-    with (HERE / 'copy.tsv').open() as f:
+    with (HERE / 'copy.tsv').open(encoding='utf-8') as f:
         rows = list(csv.DictReader(f, delimiter='\t'))
     if len({r['key'] for r in rows}) != len(rows) or any(not r[k] for r in rows for k in LANGS):
         raise ValueError('Duplicate or incomplete translations')
+    # Retire only the old generated calculator routes and assets.
+    for _, (folder, _, _) in LANGS.items():
+        for old in ('dividend','yield','deposit','cost','currency','passive-income','income-calendar','assets','portfolio'):
+            (OUT / folder / old / 'index.html').unlink(missing_ok=True)
+    (OUT / 'calculator.js').unlink(missing_ok=True)
     media = OUT / 'media'
     media.mkdir(parents=True, exist_ok=True)
-    for asset in ['style.css', 'calculator.js']:
-        shutil.copyfile(HERE / asset, OUT / asset)
+    shutil.copyfile(HERE / 'style.css', OUT / 'style.css')
     shutil.copyfile(ROOT / 'ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_60@2x.png', media / 'icon.png')
+    manifest = json.loads((ROOT / 'docs/images/manifest.json').read_text())
+    hashes = {r['path']: r['webpSha256'] for r in manifest['files']}
     urls = []
-    for lang in LANGS:
-        for scene in SCENES.values():
-            filename = f'{PREFIX[lang]}-light-{scene}.webp'
-            shutil.copyfile(ROOT / 'docs/images/iphone-17-pro' / filename, media / filename)
-        for key in ['home', *SCENES, *TOOLS]:
-            path = route(lang, key)
-            page = OUT / path / 'index.html'
-            page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text(render(base, lang, key, {r['key']: escape(r[lang]) for r in rows}))
-            urls.append(f'<url><loc>{base}{path}</loc></url>')
+    for lang, (folder, _, prefix) in LANGS.items():
+        for scene in ('assets', *ICONS):
+            filename = f'{prefix}-light-{scene}.webp'
+            path = 'docs/images/iphone-17-pro/' + filename
+            data = (ROOT / path).read_bytes()
+            if hashlib.sha256(data).hexdigest() != hashes[path]:
+                raise ValueError(path)
+            (media / filename).write_bytes(data)
+        page = OUT / folder / 'index.html'
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(render(base, lang, {r['key']: escape(r[lang]) for r in rows}))
+        urls.append(f'<url><loc>{base}{folder}</loc></url>')
     (OUT / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + '\n'.join(urls) + '\n</urlset>')
     (OUT / '.nojekyll').touch()

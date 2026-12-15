@@ -1,8 +1,8 @@
 {
-  "zh": "美股,港股,基金,分红,派息,多币种,利息,现金,盈亏,理财,数字币,记账",
-  "zh_Hant": "存股,配息,股利,美股,港股,多幣別,利息,基金,現金,損益,數字幣,記帳",
+  "zh": "美股,港股,基金,分红,派息,汇率,利息,现金,盈亏,理财,数字币,记账,定期",
+  "zh_Hant": "存股,配息,股利,美股,港股,匯率,利息,基金,現金,損益,數字幣,記帳,存款",
   "en": "holdings,investment,crypto,interest,allocation,currency,payout,wealth,income,calendar,cash,maturity",
-  "ja": "投資,ポートフォリオ,為替,分析,利息,暗号資産,カレンダー,損益,現金",
+  "ja": "ポートフォリオ,為替,分析,利息,暗号資産,カレンダー,損益,米国株,現金",
   "ko": "투자,포트폴리오,환율,재무,분석,청산 내역,데모,이자,만기 알림",
   "fr": "actifs,patrimoine,investissement,finances,devises,analyse,historique,démo,intérêts,échéance",
   "de": "Portfolio,Investitionen,Finanzen,Währungen,Analyse,Verlauf,Demo,Zinsen,Fälligkeit",
