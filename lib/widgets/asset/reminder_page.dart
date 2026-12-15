@@ -8,7 +8,7 @@ import '../../utils/currency_util.dart';
 import '../common/action_sheet.dart';
 import '../common/app_colors.dart';
 import '../common/app_menu_selection.dart';
-import '../common/app_option_tile.dart';
+import '../common/detail_panel.dart';
 import '../common/app_ui.dart';
 import '../common/dialog_utils.dart';
 import 'asset_style.dart';
@@ -21,107 +21,42 @@ String _lead(int days) => days == 0
 String _time(BuildContext context, int minutes) =>
     TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(context);
 const _gap = SizedBox(height: AppLayout.sectionGap);
-Widget _card(List<Widget> children) => Container(
-  decoration: BoxDecoration(
-    color: AppColors.surface,
-    borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-    border: Border.fromBorderSide(AppDivider.side),
-  ),
-  padding: const EdgeInsets.symmetric(horizontal: 12),
-  child: AppOptionList(children: children),
-);
 Widget _toggle(bool value, ValueChanged<bool>? change) => Switch.adaptive(
   value: value,
   activeTrackColor: AppColors.primaryButton,
   onChanged: change,
 );
-Widget _item(
-  IconData icon,
-  String title, {
-  String? value,
-  String? subtitle,
-  Color? color,
-  Widget? control,
-  VoidCallback? tap,
-  Key? key,
-}) {
-  final c = color ?? AppColors.accent;
-  return InkWell(
-    key: key,
-    onTap: tap,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Row(
-        children: [
-          Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              color: c.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon, size: 18, color: c),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: TextStyles.bodyMedium),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 4),
-                  Text(subtitle, style: TextStyles.bodySmall),
-                ],
-              ],
+Widget _choice(String label, bool selected, VoidCallback select, {Key? key}) =>
+    InkWell(
+      key: key,
+      onTap: select,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
+          child: AppMenuSelection(
+            selected: selected,
+            child: Text(
+              label,
+              style: TextStyles.bodyMedium.copyWith(
+                color: selected ? AppColors.accent : null,
+              ),
             ),
           ),
-          if (control != null)
-            control
-          else ...[
-            if (value != null)
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 6),
-                  child: Text(
-                    value,
-                    style: TextStyles.body13Grey,
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-              ),
-            if (tap != null)
-              Icon(
-                Icons.chevron_right,
-                color: AppColors.textSecondary,
-                size: 18,
-              ),
-          ],
-        ],
+        ),
       ),
-    ),
-  );
-}
+    );
 
 Future<int?> _chooseLead(BuildContext context, int selected) =>
     showAppBottomSheet<int>(
       context: context,
       builder: (ctx) => AppActionSheet(
+        detail: true,
         title: L10n.t('reminderLead'),
-        child: AppOptionList(
-          children: [
-            for (final d in [0, 1, 3, 7, 14, 30])
-              InkWell(
-                onTap: () => Navigator.pop(ctx, d),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: AppMenuSelection(
-                    selected: d == selected,
-                    child: Text(_lead(d), style: TextStyles.bodyMedium),
-                  ),
-                ),
-              ),
-          ],
-        ),
+        child: DetailPanel.options([
+          for (final d in [0, 1, 3, 7, 14, 30])
+            _choice(_lead(d), d == selected, () => Navigator.pop(ctx, d)),
+        ]),
       ),
     );
 List<Widget> _rules(
@@ -129,7 +64,7 @@ List<Widget> _rules(
   ReminderRule rule,
   ValueChanged<ReminderRule> change,
 ) => [
-  _item(
+  detailOption(
     Icons.event_outlined,
     L10n.t('reminderLead'),
     value: _lead(rule.days),
@@ -140,7 +75,7 @@ List<Widget> _rules(
       }
     },
   ),
-  _item(
+  detailOption(
     Icons.today_outlined,
     L10n.t('reminderDay'),
     color: Colors.teal,
@@ -174,6 +109,7 @@ Future<void> showDepositReminder(
           final changed =
               selected != original || (selected == 1 && rule != initial);
           return AppActionSheet(
+            detail: true,
             title: L10n.t('reminderTitle'),
             subtitle: '${_name(deposit)} · ${_day(deposit.endDate)}',
             footer: confirmButton(
@@ -201,33 +137,21 @@ Future<void> showDepositReminder(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
+              spacing: AppLayout.sectionGap,
               children: [
-                AppOptionList(
-                  children: [
-                    for (final (i, label) in labels.indexed)
-                      InkWell(
-                        key: ValueKey('reminder-option-$i'),
-                        onTap: () => update(() => selected = i),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          child: AppMenuSelection(
-                            selected: selected == i,
-                            child: Text(
-                              L10n.t(label),
-                              style: TextStyles.bodyMedium.copyWith(
-                                color: selected == i ? AppColors.accent : null,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                if (selected == 1) ...[
-                  _gap,
-                  _card(_rules(ctx, rule, (r) => update(() => rule = r))),
-                ],
-                _gap,
+                DetailPanel.options([
+                  for (final (i, label) in labels.indexed)
+                    _choice(
+                      L10n.t(label),
+                      selected == i,
+                      () => update(() => selected = i),
+                      key: ValueKey('reminder-option-$i'),
+                    ),
+                ]),
+                if (selected == 1)
+                  DetailPanel.options(
+                    _rules(ctx, rule, (r) => update(() => rule = r)),
+                  ),
                 if (!enabled)
                   TextButton(
                     onPressed: () => Navigator.pop(ctx, false),
@@ -245,7 +169,7 @@ Future<void> showDepositReminder(
                         preview.overrides[deposit.id] = rule;
                       }
                       final times = preview.alerts([deposit], DateTime.now());
-                      return Text(
+                      return DetailNote(
                         times.isEmpty
                             ? L10n.t('reminderEmpty')
                             : times
@@ -254,7 +178,6 @@ Future<void> showDepositReminder(
                                         '${_day(a.time)} ${_time(context, preview.minutes)}',
                                   )
                                   .join(' · '),
-                        style: TextStyles.bodySmall,
                       );
                     },
                   ),
@@ -401,8 +324,8 @@ class _ReminderPageState extends State<ReminderPage>
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 36),
                   children: [
-                    _card([
-                      _item(
+                    DetailPanel.options([
+                      detailOption(
                         Icons.notifications_none,
                         L10n.t('reminderTitle'),
                         control: _toggle(
@@ -433,13 +356,13 @@ class _ReminderPageState extends State<ReminderPage>
                       ),
                     if (active) ...[
                       _heading(Icons.schedule, L10n.t('reminderTime')),
-                      _card([
+                      DetailPanel.options([
                         ..._rules(
                           context,
                           s.rule,
                           (r) => _save((v) => v.rule = r),
                         ),
-                        _item(
+                        detailOption(
                           Icons.schedule,
                           L10n.t('reminderTime'),
                           value: _time(context, s.minutes),
@@ -459,7 +382,7 @@ class _ReminderPageState extends State<ReminderPage>
                             }
                           },
                         ),
-                        _item(
+                        detailOption(
                           Icons.autorenew,
                           L10n.t('reminderRenew'),
                           color: AssetStyle.deposit,
@@ -483,9 +406,9 @@ class _ReminderPageState extends State<ReminderPage>
                           ),
                         )
                       else
-                        _card([
+                        DetailPanel.options([
                           for (final a in first.values)
-                            _item(
+                            detailOption(
                               Icons.savings_outlined,
                               _name(a.deposit),
                               color: AssetStyle.deposit,
@@ -507,7 +430,7 @@ class _ReminderPageState extends State<ReminderPage>
                           borderRadius: BorderRadius.circular(14),
                         ),
                         padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: _item(
+                        child: detailOption(
                           Icons.notifications_outlined,
                           'iAssets',
                           subtitle: DepositReminders.message(

@@ -9,6 +9,8 @@ import '../../utils/currency_util.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/dialog_utils.dart';
+import '../common/action_sheet.dart';
+import '../common/detail_panel.dart';
 import '../common/sensitive_text.dart';
 import 'asset_style.dart';
 
@@ -50,73 +52,6 @@ class _DistributionState extends State<CurrencyDistribution> {
       CurrencyUtil.formatMoney(v, currency ?? widget.base);
   String ratio(CurrencyExposure g) =>
       '${CurrencyUtil.formatDecimal(100 * g.converted / widget.total, digits: 1)}%';
-  static const gap = SizedBox(height: 12);
-  Widget _title(Widget child) => Row(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      Icon(Icons.pie_chart, color: AppColors.accent, size: 20),
-      const SizedBox(width: 8),
-      Flexible(child: child),
-    ],
-  );
-  Widget _amount(
-    String name,
-    String amount, {
-    VoidCallback? tap,
-    bool accent = false,
-  }) => InkWell(
-    onTap: tap,
-    child: ConstrainedBox(
-      constraints: BoxConstraints(minHeight: tap == null ? 34 : 44),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final label = Text(name, style: TextStyles.body13Grey);
-          final value = SensitiveText(
-            amount,
-            textAlign: TextAlign.end,
-            style: TextStyles.body13Bold.copyWith(
-              color: accent ? AppColors.accent : null,
-            ),
-          );
-          final arrow = Icon(
-            Icons.chevron_right,
-            size: 16,
-            color: AppColors.textSecondary,
-          );
-          if (MediaQuery.textScalerOf(context).scale(13) > 18 ||
-              box.maxWidth < 225) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(child: label),
-                      if (tap != null) arrow,
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  value,
-                ],
-              ),
-            );
-          }
-          return Row(
-            children: [
-              Expanded(child: label),
-              const SizedBox(width: 6),
-              ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: box.maxWidth * .55),
-                child: value,
-              ),
-              if (tap != null) arrow,
-            ],
-          );
-        },
-      ),
-    ),
-  );
   Widget _row(int index, CurrencyExposure group) {
     final code = group.code;
     final colors = [
@@ -201,62 +136,61 @@ class _DistributionState extends State<CurrencyDistribution> {
     final code = group.code!;
     final impact = group.sensitivity(widget.base);
     return [
-      Row(
+      DetailPanel(
         children: [
-          IconButton(
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: () => setState(() => selected = null),
-            icon: Icon(Icons.chevron_left, color: AppColors.accent),
-          ),
-          Expanded(
-            child: Text(
-              code,
-              textAlign: TextAlign.center,
-              style: TextStyles.subtitle,
+          DetailAmount(code, money(group.original, code)),
+          if (code != widget.base || (complete && widget.total > 0))
+            const AppDivider(height: 1),
+          if (code != widget.base)
+            DetailRow(widget.base, money(group.converted), sensitive: true),
+          if (complete && widget.total > 0)
+            DetailRow(
+              "${L10n.t('assetTotalAssets')} (%)",
+              ratio(group),
+              sensitive: true,
             ),
-          ),
-          const SizedBox(width: 48),
         ],
       ),
-      gap,
-      SensitiveText(money(group.original, code), style: TextStyles.headline),
-      if (code != widget.base) _amount(widget.base, money(group.converted)),
-      if (complete && widget.total > 0)
-        _amount("${L10n.t('assetTotalAssets')} (%)", ratio(group)),
-      const AppDivider(),
-      for (final s in group.stocks)
-        _amount(
-          '${s.companyName} · ${s.symbol}',
-          money(s.totalValue, code),
-          tap: () {
-            Navigator.pop(context);
-            widget.onViewTab?.call(1);
-          },
-        ),
-      for (final a in group.assets)
-        _amount(
-          [widget.category(a), if (a.name.isNotEmpty) a.name].join(' · '),
-          money(AssetCalculator.getAssetValue(a, code), code),
-          tap: () {
-            Navigator.pop(context);
-            widget.onViewAsset?.call(a);
-          },
-        ),
-      if (complete && impact != null) ...[
-        const AppDivider(),
-        Text(L10n.t('fxScenario'), style: TextStyles.body13Bold),
-        const SizedBox(height: 6),
-        for (final sign in [1, -1])
-          _amount(
-            '$code / ${widget.base}  ${sign > 0 ? '+' : '-'}1%',
-            CurrencyUtil.formatMoney(
-              impact * sign,
-              widget.base,
-              showPositiveSign: true,
-            ),
-            accent: true,
+      DetailPanel.options([
+        for (final s in group.stocks)
+          DetailRow(
+            '${s.companyName} · ${s.symbol}',
+            money(s.totalValue, code),
+            sensitive: true,
+            onTap: () {
+              Navigator.pop(context);
+              widget.onViewTab?.call(1);
+            },
           ),
-        Text(L10n.t('fxNote'), style: TextStyles.caption),
+        for (final a in group.assets)
+          DetailRow(
+            [widget.category(a), if (a.name.isNotEmpty) a.name].join(' · '),
+            money(AssetCalculator.getAssetValue(a, code), code),
+            sensitive: true,
+            onTap: () {
+              Navigator.pop(context);
+              widget.onViewAsset?.call(a);
+            },
+          ),
+      ]),
+      if (complete && impact != null) ...[
+        DetailPanel(
+          children: [
+            Text(L10n.t('fxScenario'), style: TextStyles.subtitle),
+            for (final sign in [1, -1])
+              DetailRow(
+                '$code / ${widget.base}  ${sign > 0 ? '+' : '-'}1%',
+                CurrencyUtil.formatMoney(
+                  impact * sign,
+                  widget.base,
+                  showPositiveSign: true,
+                ),
+                sensitive: true,
+                color: AppColors.accent,
+              ),
+          ],
+        ),
+        DetailNote(L10n.t('fxNote')),
       ],
     ];
   }
@@ -264,63 +198,75 @@ class _DistributionState extends State<CurrencyDistribution> {
   @override
   Widget build(BuildContext context) {
     final group = selected;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (group == null) ...[
-          _title(
-            Text(
-              StockConfig.assetPositionRatioLabel,
-              style: TextStyles.subtitle,
-              textAlign: TextAlign.center,
+    return AppActionSheet(
+      key: ValueKey(group?.code),
+      detail: true,
+      title: StockConfig.assetPositionRatioLabel,
+      leading: group == null
+          ? null
+          : IconButton(
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              onPressed: () => setState(() => selected = null),
+              icon: Icon(Icons.chevron_left, color: AppColors.accent),
             ),
-          ),
-          gap,
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            alignment: WrapAlignment.center,
-            children: [
-              for (final curr in [false, true])
-                FilterPill(
-                  label: L10n.t(curr ? 'fxCurrency' : 'fxType'),
-                  selected: byCurrency == curr,
-                  onTap: () => setState(() => byCurrency = curr),
-                ),
-            ],
-          ),
-          gap,
-          if (!byCurrency)
-            widget.types
-          else ...[
-            _amount(
-              widget.base,
-              complete
-                  ? money(widget.total)
-                  : L10n.t('exchangeRateCannotValue'),
+      footer: confirmButton(
+        onTap: () => Navigator.pop(context),
+        text: AppConfig.btnClose,
+        bgColor: AppColors.primaryButton,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppLayout.sectionGap,
+        children: [
+          if (group == null) ...[
+            Wrap(
+              spacing: AppLayout.sectionGap,
+              runSpacing: AppLayout.listItemGap,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final curr in [false, true])
+                  FilterPill(
+                    label: L10n.t(curr ? 'fxCurrency' : 'fxType'),
+                    selected: byCurrency == curr,
+                    onTap: () => setState(() => byCurrency = curr),
+                  ),
+              ],
             ),
-            const AppDivider(),
-            for (final (i, g) in widget.groups.indexed) _row(i, g),
-            if (widget.groups.isEmpty)
-              Center(
-                child: Text(
-                  L10n.t('profitNoData'),
-                  style: TextStyles.bodySmall,
-                ),
+            if (!byCurrency)
+              widget.types
+            else ...[
+              DetailPanel(
+                children: [
+                  DetailRow(
+                    widget.base,
+                    complete
+                        ? money(widget.total)
+                        : L10n.t('exchangeRateCannotValue'),
+                    sensitive: true,
+                  ),
+                  const AppDivider(height: 1),
+                  if (widget.groups.isEmpty)
+                    Center(
+                      child: Text(
+                        L10n.t('profitNoData'),
+                        style: TextStyles.bodySmall,
+                      ),
+                    )
+                  else
+                    Column(
+                      children: [
+                        for (final (i, g) in widget.groups.indexed) _row(i, g),
+                      ],
+                    ),
+                ],
               ),
-            gap,
-            Text(L10n.t('fxExposure'), style: TextStyles.bodySmall),
-          ],
-        ] else
-          ..._detail(group),
-        gap,
-        confirmButton(
-          onTap: () => Navigator.pop(context),
-          text: AppConfig.btnClose,
-          bgColor: AppColors.primaryButton,
-        ),
-      ],
+              DetailNote(L10n.t('fxExposure')),
+            ],
+          ] else
+            ..._detail(group),
+        ],
+      ),
     );
   }
 }

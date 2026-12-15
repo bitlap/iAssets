@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
 import '../../utils/currency_util.dart';
-import 'app_colors.dart';
+import 'detail_panel.dart';
 import 'app_ui.dart';
 import 'sensitive_text.dart';
 
@@ -34,52 +34,41 @@ class ChangePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final changedRows = rows.where((row) => row.before != row.after).toList();
     if (changedRows.isEmpty) return const SizedBox.shrink();
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              const Expanded(child: SizedBox()),
-              Expanded(
-                child: Text(
-                  L10n.t('activityBefore'),
-                  textAlign: TextAlign.end,
-                  style: TextStyles.caption,
-                ),
+    return DetailPanel(
+      children: [
+        Row(
+          children: [
+            const Expanded(child: SizedBox()),
+            Expanded(
+              child: Text(
+                L10n.t('activityBefore'),
+                textAlign: TextAlign.end,
+                style: TextStyles.caption,
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  L10n.t('activityAfter'),
-                  textAlign: TextAlign.end,
-                  style: TextStyles.caption,
-                ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                L10n.t('activityAfter'),
+                textAlign: TextAlign.end,
+                style: TextStyles.caption,
               ),
-            ],
-          ),
-          for (final row in changedRows) ...[
-            if (row.summary)
-              const AppDivider(height: 24)
-            else
-              const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: Text(row.label, style: TextStyles.body13Grey)),
-                Expanded(child: _value(row, false)),
-                const SizedBox(width: 12),
-                Expanded(child: _value(row, true)),
-              ],
             ),
           ],
+        ),
+        for (final row in changedRows) ...[
+          if (row.summary) const AppDivider(height: 1),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: Text(row.label, style: TextStyles.body13Grey)),
+              Expanded(child: _value(row, false)),
+              const SizedBox(width: 12),
+              Expanded(child: _value(row, true)),
+            ],
+          ),
         ],
-      ),
+      ],
     );
   }
 

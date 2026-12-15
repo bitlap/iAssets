@@ -13,32 +13,10 @@ import '../common/app_ui.dart';
 import '../common/demo_scope.dart';
 import '../common/dialog_utils.dart';
 import '../common/form_sheet.dart';
-import '../common/sensitive_text.dart';
+import '../common/detail_panel.dart';
 import 'reminder_page.dart';
 
 String _date(DateTime d) => DateFormat.yMd(L10n.intlLocale).format(d);
-Widget _line(String label, String value, {bool sensitive = false}) => Padding(
-  padding: const EdgeInsets.symmetric(vertical: 7),
-  child: Row(
-    children: [
-      Expanded(child: Text(label, style: TextStyles.body13Grey)),
-      const SizedBox(width: 8),
-      Expanded(
-        child: sensitive
-            ? SensitiveText(
-                value,
-                style: TextStyles.bodyMedium,
-                textAlign: TextAlign.end,
-              )
-            : Text(
-                value,
-                style: TextStyles.bodyMedium,
-                textAlign: TextAlign.end,
-              ),
-      ),
-    ],
-  ),
-);
 
 enum _Action { register, asset, reminder }
 
@@ -54,6 +32,7 @@ Future<bool> showTerm(
   final action = await showAppBottomSheet<_Action>(
     context: context,
     builder: (ctx) => AppActionSheet(
+      detail: true,
       title: L10n.t('depositIncome'),
       subtitle:
           '${deposit.name.isEmpty ? AssetConfig.timeDeposit : deposit.name} · ${deposit.currency}',
@@ -68,75 +47,62 @@ Future<bool> showTerm(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
+        spacing: AppLayout.sectionGap,
         children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-              border: Border.fromBorderSide(AppDivider.side),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  L10n.t(term.paid ? 'incomeActual' : 'depositTermInterest'),
-                  style: TextStyles.body13Grey,
-                ),
-                const SizedBox(height: 6),
-                SensitiveText(
-                  money(term.amount),
-                  style: TextStyles.headline.copyWith(
-                    color: term.paid ? AppColors.warning : AppColors.accent,
-                  ),
-                ),
-                const AppDivider(),
-                if (term.paid) ...[
-                  _line(L10n.t('incomeDate'), _date(term.date)),
-                  _line(
-                    L10n.t('incomeDestination'),
-                    L10n.t(term.capitalized ? 'activityRenew' : 'cash'),
-                  ),
-                ],
-                _line(
-                  AssetConfig.fieldPrincipal,
-                  money(deposit.principal),
-                  sensitive: true,
-                ),
-                _line(
-                  AssetConfig.fieldAnnualRate,
-                  CurrencyUtil.formatDecimal(deposit.annualRate, digits: 4),
-                  sensitive: true,
-                ),
-                _line(
-                  AssetConfig.fieldDuration,
-                  AssetConfig.monthDuration(deposit.durationMonths),
-                ),
-                _line(AssetConfig.fieldStartDate, _date(deposit.startDate)),
-                _line(L10n.t('incomeMaturity'), _date(deposit.endDate)),
-                _line(
-                  L10n.t('depositMaturityAmount'),
-                  money(deposit.principal + term.amount),
-                  sensitive: true,
+          DetailPanel(
+            children: [
+              DetailAmount(
+                L10n.t(term.paid ? 'incomeActual' : 'depositTermInterest'),
+                money(term.amount),
+                color: term.paid ? AppColors.warning : AppColors.accent,
+              ),
+              const AppDivider(height: 1),
+              if (term.paid) ...[
+                DetailRow(L10n.t('incomeDate'), _date(term.date)),
+                DetailRow(
+                  L10n.t('incomeDestination'),
+                  L10n.t(term.capitalized ? 'activityRenew' : 'cash'),
                 ),
               ],
-            ),
+              DetailRow(
+                AssetConfig.fieldPrincipal,
+                money(deposit.principal),
+                sensitive: true,
+              ),
+              DetailRow(
+                AssetConfig.fieldAnnualRate,
+                CurrencyUtil.formatDecimal(deposit.annualRate, digits: 4),
+                sensitive: true,
+              ),
+              DetailRow(
+                AssetConfig.fieldDuration,
+                AssetConfig.monthDuration(deposit.durationMonths),
+              ),
+              DetailRow(AssetConfig.fieldStartDate, _date(deposit.startDate)),
+              DetailRow(L10n.t('incomeMaturity'), _date(deposit.endDate)),
+              DetailRow(
+                L10n.t('depositMaturityAmount'),
+                money(deposit.principal + term.amount),
+                sensitive: true,
+              ),
+            ],
           ),
-          if (term.current && demo == null)
-            AppSheetAction(
-              icon: Icons.notifications_outlined,
-              title: L10n.t('reminderTitle'),
-              onTap: () => Navigator.pop(ctx, _Action.reminder),
-            ),
-          if (term.current && onDeposit != null) ...[
-            if (demo == null) const AppDivider(height: 1),
-            AppSheetAction(
-              icon: Icons.savings_outlined,
-              title: L10n.t('incomeAsset'),
-              onTap: () => Navigator.pop(ctx, _Action.asset),
-            ),
-          ],
-          const SizedBox(height: 8),
-          Text(L10n.t('incomeNote'), style: TextStyles.bodySmall),
+          if (term.current && (demo == null || onDeposit != null))
+            DetailPanel.options([
+              if (demo == null)
+                detailOption(
+                  Icons.notifications_outlined,
+                  L10n.t('reminderTitle'),
+                  tap: () => Navigator.pop(ctx, _Action.reminder),
+                ),
+              if (onDeposit != null)
+                detailOption(
+                  Icons.savings_outlined,
+                  L10n.t('incomeAsset'),
+                  tap: () => Navigator.pop(ctx, _Action.asset),
+                ),
+            ]),
+          DetailNote(L10n.t('incomeNote')),
         ],
       ),
     ),
@@ -244,7 +210,7 @@ class _ReceiptFormState extends State<_ReceiptForm> {
           ],
         ),
         const SizedBox(height: AppFormSpacing.field),
-        Text(L10n.t('incomeNote'), style: TextStyles.bodySmall),
+        DetailNote(L10n.t('incomeNote')),
       ],
     );
   }

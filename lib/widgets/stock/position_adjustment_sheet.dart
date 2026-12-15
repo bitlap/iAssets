@@ -143,7 +143,7 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
               child: AbsorbPointer(
                 absorbing: _saving,
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(AppFormSpacing.inset),
+                  padding: AppFormSpacing.bodyPadding,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: AppFormSpacing.field,
@@ -215,7 +215,7 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
             const AppDivider(height: 1),
             OperationFeedbackAnchor(
               child: Padding(
-                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                padding: AppFormSpacing.footerPadding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,

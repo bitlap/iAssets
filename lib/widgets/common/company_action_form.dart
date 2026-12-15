@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
-import 'app_colors.dart';
 import 'app_ui.dart';
 import 'form_sheet.dart';
-import 'sensitive_text.dart';
+import 'detail_panel.dart';
 import '../stock/stock_entry_header.dart';
 
 /// Split, reverse split and dividend details share one header, form and footer.
@@ -29,7 +28,7 @@ class CompanyActionForm extends StatelessWidget {
     title: title,
     fields: [
       StockEntryHeader(stock: stock, currency: currency),
-      const SizedBox(height: AppFormSpacing.field),
+      const SizedBox(height: AppLayout.sectionGap),
       ...fields,
     ],
     confirmText: confirmText,
@@ -38,56 +37,5 @@ class CompanyActionForm extends StatelessWidget {
   );
 }
 
-class CompanyActionPanel extends StatelessWidget {
-  final List<Widget> children;
-  const CompanyActionPanel({super.key, required this.children});
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(AppFormSpacing.field),
-    decoration: BoxDecoration(
-      color: AppColors.surfaceMuted,
-      borderRadius: BorderRadius.circular(12),
-    ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 8,
-      children: children,
-    ),
-  );
-}
-
-class CompanyActionRow extends StatelessWidget {
-  final String label, value;
-  final bool sensitive;
-  final Color? color;
-  const CompanyActionRow(
-    this.label,
-    this.value, {
-    super.key,
-    this.sensitive = false,
-    this.color,
-  });
-  @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(child: Text(label, style: TextStyles.body13Grey)),
-      const SizedBox(width: 12),
-      Expanded(
-        child: sensitive
-            ? SensitiveText(
-                value,
-                textAlign: TextAlign.end,
-                style: TextStyles.body13.copyWith(color: color),
-              )
-            : Text(
-                value,
-                textAlign: TextAlign.end,
-                style: TextStyles.body13.copyWith(color: color),
-              ),
-      ),
-    ],
-  );
-}
+typedef CompanyActionPanel = DetailPanel;
+typedef CompanyActionRow = DetailRow;

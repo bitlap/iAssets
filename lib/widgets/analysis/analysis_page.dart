@@ -3,6 +3,7 @@ import '../../services/deposit_reminders.dart';
 import '../asset/term_sheet.dart';
 import '../asset/asset_style.dart';
 import '../common/app_menu_selection.dart';
+import '../common/detail_panel.dart';
 import '../common/monthly_amount_chart.dart';
 import '../common/demo_scope.dart';
 import '../../services/serde/closed_position.dart';
@@ -176,20 +177,17 @@ class AnalysisPageState extends State<AnalysisPage>
       final chosen = await showAppBottomSheet<DepositTerm>(
         context: context,
         builder: (ctx) => AppActionSheet(
+          detail: true,
           title: L10n.t('reminderTitle'),
-          child: AppOptionList(
-            children: [
-              for (final t in matching)
-                AppSheetAction(
-                  icon: Icons.savings_outlined,
-                  title: t.deposit.name.isEmpty
-                      ? L10n.t('timeDeposit')
-                      : t.deposit.name,
-                  subtitle: _date(t.deposit.endDate),
-                  onTap: () => Navigator.pop(ctx, t),
-                ),
-            ],
-          ),
+          child: DetailPanel.options([
+            for (final t in matching)
+              detailOption(
+                Icons.savings_outlined,
+                t.deposit.name.isEmpty ? L10n.t('timeDeposit') : t.deposit.name,
+                subtitle: _date(t.deposit.endDate),
+                tap: () => Navigator.pop(ctx, t),
+              ),
+          ]),
         ),
       );
       if (chosen != null && mounted) await _openTerm(chosen);

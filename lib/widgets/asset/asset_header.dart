@@ -12,7 +12,8 @@ import '../../config/app_config.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/currency_selector.dart';
-import '../common/dialog_utils.dart';
+import '../common/action_sheet.dart';
+import '../common/detail_panel.dart';
 import '../common/portfolio_summary_content.dart';
 import '../common/sensitive_text.dart';
 import '../../l10n/l10n.dart';
@@ -196,54 +197,36 @@ class AssetHeader extends StatelessWidget {
     final labels = {
       for (final c in categories) c.id: AssetConfig.labelForCategory(c),
     };
-    showDialog(
+    showAppBottomSheet<void>(
       context: context,
-      builder: (ctx) => dialogFrame(
-        context: ctx,
-        child: CurrencyDistribution(
-          groups: groups,
-          total: totalAssets,
-          base: currency,
-          incomplete: cryptoIncomplete,
-          onViewTab: onViewTab,
-          onViewAsset: onViewAsset,
-          category: (a) =>
-              labels[a.categoryKey] ?? AssetConfig.labelForType(a.type),
-          types: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                StockConfig.assetOverallAssetsHelp,
-                style: TextStyles.body13.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 12),
-              const AppDivider(),
-              const SizedBox(height: 8),
-              for (final (icon, color, label, value) in entries)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: Row(
-                    children: [
-                      Icon(icon, size: 18, color: color),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(label, style: TextStyles.body13)),
-                      Flexible(
-                        child: SensitiveText(
-                          _formatRatio(value),
-                          style: TextStyles.body13.copyWith(
-                            color: AppColors.textPrimary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
+      builder: (_) => CurrencyDistribution(
+        groups: groups,
+        total: totalAssets,
+        base: currency,
+        incomplete: cryptoIncomplete,
+        onViewTab: onViewTab,
+        onViewAsset: onViewAsset,
+        category: (a) =>
+            labels[a.categoryKey] ?? AssetConfig.labelForType(a.type),
+        types: DetailPanel(
+          children: [
+            DetailNote(StockConfig.assetOverallAssetsHelp),
+            const AppDivider(height: 1),
+            for (final (icon, color, label, value) in entries)
+              Row(
+                children: [
+                  Icon(icon, size: 18, color: color),
+                  const SizedBox(width: AppLayout.sectionGap),
+                  Expanded(
+                    child: DetailRow(
+                      label,
+                      _formatRatio(value),
+                      sensitive: true,
+                    ),
                   ),
-                ),
-            ],
-          ),
+                ],
+              ),
+          ],
         ),
       ),
     );

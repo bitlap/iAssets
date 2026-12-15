@@ -311,7 +311,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
         children: [
           Flexible(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppFormSpacing.inset),
+              padding: AppFormSpacing.bodyPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -336,7 +336,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
               if (_saving && mounted) setState(() => _saveError = text);
             },
             child: Padding(
-              padding: const EdgeInsets.all(AppFormSpacing.inset),
+              padding: AppFormSpacing.footerPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,

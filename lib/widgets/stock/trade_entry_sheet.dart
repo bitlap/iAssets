@@ -24,7 +24,7 @@ import '../common/app_ui.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/dialog_utils.dart';
 import '../common/form_sheet.dart';
-import '../common/sensitive_text.dart';
+import '../common/detail_panel.dart';
 
 enum TradeEntryMode { open, add, reduce, dividend }
 
@@ -361,23 +361,6 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   );
 
   String _money(double value) => CurrencyUtil.formatMoney(value, _currency);
-  Widget _row(String label, String value) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 3),
-    child: Row(
-      children: [
-        Expanded(child: Text(label, style: TextStyles.caption)),
-        const SizedBox(width: 12),
-        Flexible(
-          child: SensitiveText(
-            value,
-            textAlign: TextAlign.end,
-            style: TextStyles.body13,
-          ),
-        ),
-      ],
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final valid = _error == null;
@@ -407,7 +390,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
           children: [
             Flexible(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                padding: AppFormSpacing.bodyPadding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -590,109 +573,50 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                     if (_dividend && widget.dividend != null)
                       _dividendComparison(valid, gross, fee, total)
                     else
-                      Container(
+                      DetailPanel(
                         key: const ValueKey('trade-summary'),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceElevated,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            ...[
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          L10n.t(
-                                            _dividend
-                                                ? 'entryGrossDividend'
-                                                : 'entryTradeAmount',
-                                          ),
-                                          style: TextStyles.caption,
-                                        ),
-                                        SensitiveText(
-                                          valid ? _money(gross) : '—',
-                                          style: TextStyles.body13,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        Text(
-                                          _dividend
-                                              ? L10n.t('entryTax')
-                                              : StockConfig.editFeeLabel,
-                                          style: TextStyles.caption,
-                                          textAlign: TextAlign.end,
-                                        ),
-                                        SensitiveText(
-                                          valid
-                                              ? CurrencyUtil.formatMoney(
-                                                  _dividend || _sell
-                                                      ? -fee
-                                                      : fee,
-                                                  _currency,
-                                                  showPositiveSign: true,
-                                                )
-                                              : '—',
-                                          style: TextStyles.body13,
-                                          textAlign: TextAlign.end,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const AppDivider(height: 16),
-                            ],
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    '${L10n.t(_dividend
-                                        ? 'assetAfterTaxDividendsLabel'
-                                        : _sell
-                                        ? 'entrySellNet'
-                                        : 'entryBuyTotal')} · $_currency',
-                                    style: TextStyles.caption,
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Flexible(
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: SensitiveText(
-                                      valid ? _money(total) : '—',
-                                      key: const ValueKey('trade-net'),
-                                      style: TextStyles.sectionTitle.copyWith(
-                                        fontSize: 26,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
+                        children: [
+                          DetailAmount(
+                            "${L10n.t(_dividend
+                                ? 'assetAfterTaxDividendsLabel'
+                                : _sell
+                                ? 'entrySellNet'
+                                : 'entryBuyTotal')} · $_currency",
+                            valid ? _money(total) : '—',
+                            key: const ValueKey('trade-net'),
+                          ),
+                          const AppDivider(height: 1),
+                          DetailRow(
+                            L10n.t(
+                              _dividend
+                                  ? 'entryGrossDividend'
+                                  : 'entryTradeAmount',
                             ),
-                            if (!_dividend)
-                              _row(
-                                L10n.t('entrySharesAfter'),
-                                valid
-                                    ? '${CurrencyUtil.formatDecimal(widget.stock.shares, digits: 4)} → ${CurrencyUtil.formatDecimal(after, digits: 4)}'
-                                    : '—',
-                              ),
-                          ],
-                        ),
+                            valid ? _money(gross) : '—',
+                            sensitive: true,
+                          ),
+                          DetailRow(
+                            _dividend
+                                ? L10n.t('entryTax')
+                                : StockConfig.editFeeLabel,
+                            valid
+                                ? CurrencyUtil.formatMoney(
+                                    _dividend || _sell ? -fee : fee,
+                                    _currency,
+                                    showPositiveSign: true,
+                                  )
+                                : '—',
+                            sensitive: true,
+                          ),
+                          if (!_dividend)
+                            DetailRow(
+                              L10n.t('entrySharesAfter'),
+                              valid
+                                  ? '${CurrencyUtil.formatDecimal(widget.stock.shares, digits: 4)} → ${CurrencyUtil.formatDecimal(after, digits: 4)}'
+                                  : '—',
+                              sensitive: true,
+                            ),
+                        ],
                       ),
                     if (_closed)
                       Padding(
@@ -735,7 +659,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                 if (_saving && mounted) setState(() => _saveError = text);
               },
               child: Padding(
-                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                padding: AppFormSpacing.footerPadding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,

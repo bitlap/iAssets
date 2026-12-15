@@ -3,6 +3,7 @@ import 'company_action_notice.dart';
 export 'company_action_notice.dart'
     show corporateActionLabel, corporateActionRatio, CorporateActionNotice;
 import '../common/company_action_form.dart';
+import '../common/detail_panel.dart';
 import 'position_adjustment_sheet.dart' show PositionChangedException;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -63,13 +64,13 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
     final fields = <Widget>[
       CompanyActionPanel(
         children: [
-          Text(corporateActionLabel(event), style: TextStyles.subtitle),
-          Text(
+          DetailAmount(
+            corporateActionLabel(event),
             corporateActionRatio(event),
-            style: TextStyles.valueSmall.copyWith(
-              color: due ? AppColors.warningText : AppColors.accent,
-            ),
+            color: due ? AppColors.warningText : AppColors.accent,
+            sensitive: false,
           ),
+          const AppDivider(height: 1),
           _row(L10n.t('corporateEffectiveDate'), AppDateTime.date(event.date)),
           _row(L10n.t('analysisSource'), event.source),
           Text(
@@ -84,29 +85,31 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
           ),
         ],
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: AppLayout.sectionGap),
       if (!widget.readOnly && !_handled && !review) ...[
-        _row(
-          L10n.t('recordsDivShares'),
-          '${CurrencyUtil.formatRate(widget.stock.shares)} → ${CurrencyUtil.formatRate(after)}',
-          sensitive: true,
+        DetailPanel(
+          children: [
+            _row(
+              L10n.t('recordsDivShares'),
+              '${CurrencyUtil.formatRate(widget.stock.shares)} → ${CurrencyUtil.formatRate(after)}',
+              sensitive: true,
+            ),
+            _row(
+              L10n.t('positionTotalCost'),
+              CurrencyUtil.formatMoney(stats.netCost, widget.stock.currency),
+              sensitive: true,
+            ),
+          ],
         ),
-        const SizedBox(height: 16),
-        _row(
-          L10n.t('positionTotalCost'),
-          CurrencyUtil.formatMoney(stats.netCost, widget.stock.currency),
-          sensitive: true,
-        ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppLayout.sectionGap),
       ],
-      Text(
+      DetailNote(
         L10n.t(
           _handled || widget.handled ? 'corporateHandledHint' : 'corporateHint',
         ),
-        style: TextStyles.body13Grey,
       ),
       if (review && !widget.readOnly) ...[
-        const SizedBox(height: 16),
+        const SizedBox(height: AppLayout.sectionGap),
         Text(
           L10n.t(
             widget.stock.hasTradeConflict
@@ -121,7 +124,7 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
       const SizedBox(height: 8),
       if (DemoScope.read(context) == null)
         Align(
-          alignment: AlignmentDirectional.centerStart,
+          alignment: AlignmentDirectional.centerEnd,
           child: TextButton.icon(
             onPressed: () async {
               try {
