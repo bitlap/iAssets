@@ -394,6 +394,10 @@ class IcloudStorage {
   static Future<StockSnapshot> loadStockSnapshot() async =>
       (await _stocks()).read();
 
+  static Future<StockSnapshot> fillStockEnglishNames(
+    Map<String, String> names,
+  ) async => (await _stocks()).fillEnglishNames(names);
+
   static Future<
     (
       List<StockModel>,

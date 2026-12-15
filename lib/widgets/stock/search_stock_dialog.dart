@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../models/stock_model.dart';
+import '../../l10n/l10n.dart';
 import '../../models/stock_search_models.dart';
 import '../../services/stock_search_service.dart';
 import '../../services/stock_name_service.dart';
@@ -13,6 +14,7 @@ import '../../utils/center_toast.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/logo_cacher.dart';
 import '../../utils/stock_logo_urls.dart';
+import '../../utils/stock_name.dart';
 import '../../utils/market_util.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
@@ -29,12 +31,14 @@ class SearchStockDialog extends StatefulWidget {
   /// 当前已持有的股票代码列表，用于去重
   final Set<String> existingSymbols;
   final bool Function()? canAddStock;
+  final StockNameService? nameService;
 
   const SearchStockDialog({
     super.key,
     required this.onStockAdded,
     this.existingSymbols = const {},
     this.canAddStock,
+    this.nameService,
   });
 
   @override
@@ -46,6 +50,14 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
   final _searchService = StockSearchService();
   final _quoteService = StockQuoteService();
   final _focusNode = FocusNode();
+  StockNameService get _names =>
+      widget.nameService ?? StockNameService.instance;
+  final _viewport = GlobalKey();
+  final _rowKeys = <String, GlobalKey>{};
+  final _attempted = <String>{};
+  int? _resultsGeneration;
+  int? _resolvingGeneration;
+  bool _scanScheduled = false;
 
   List<StockSearchResult> _results = [];
   List<StockSearchResult> _allResults = []; // 全部搜索结果（过滤前）
@@ -66,6 +78,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
   @override
   void initState() {
     super.initState();
+    L10n.notifier.addListener(_onLanguageChanged);
     // 弹窗打开后自动聚焦搜索框
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _focusNode.requestFocus();
@@ -74,6 +87,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
   @override
   void dispose() {
+    L10n.notifier.removeListener(_onLanguageChanged);
     _controller.dispose();
     _debounceTimer?.cancel();
     // 行情服务为单例，其他弹窗仍需使用，因此此处不释放服务。
@@ -142,6 +156,9 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       }
 
       setState(() {
+        _resultsGeneration = generation;
+        _attempted.clear();
+        _rowKeys.clear();
         _allResults = results;
         _results = _applyMarketFilter(results);
         _isLoading = false;
@@ -157,7 +174,6 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       });
       // 从服务缓存中恢复已有行情
       _restoreCachedQuotes();
-      unawaited(_resolveNames(results, generation));
     } catch (e) {
       if (!mounted || generation != _searchGeneration) return;
       setState(() {
@@ -168,25 +184,59 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
     }
   }
 
-  /// 先展示原始结果，再每批补齐三个名称；旧搜索不可覆盖新结果。
-  Future<void> _resolveNames(
-    List<StockSearchResult> results,
-    int generation,
-  ) async {
-    for (var offset = 0; offset < results.length; offset += 3) {
-      if (!mounted || generation != _searchGeneration) return;
-      final named = await Future.wait(
-        results.skip(offset).take(3).map(StockNameService.instance.resolve),
-      );
-      if (!mounted || generation != _searchGeneration) return;
-      final byId = {for (final stock in named) stock.secid: stock};
-      setState(() {
-        _allResults = [
-          for (final stock in _allResults) byId[stock.secid] ?? stock,
-        ];
-        _results = _applyMarketFilter(_allResults);
-      });
+  void _onLanguageChanged() {
+    setState(() {
+      if (!usesEnglishStockNames) _attempted.clear();
+    });
+  }
+
+  // 内层列表按内容撑开，构建了行并不意味着它在外层视口中可见。
+  void _scheduleVisibleNames() {
+    if (!usesEnglishStockNames ||
+        _resultsGeneration != _searchGeneration ||
+        _resolvingGeneration == _searchGeneration ||
+        _scanScheduled) {
+      return;
     }
+    _scanScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scanScheduled = false;
+      if (mounted) unawaited(_resolveVisibleNames());
+    });
+  }
+
+  Future<void> _resolveVisibleNames() async {
+    final generation = _searchGeneration;
+    if (_resultsGeneration != generation || !usesEnglishStockNames) {
+      return;
+    }
+    final viewport = _viewport.currentContext?.findRenderObject() as RenderBox?;
+    if (viewport == null || !viewport.hasSize) return;
+    final visible = _results
+        .where((stock) {
+          if (_attempted.contains(stock.secid)) return false;
+          final row =
+              _rowKeys[stock.secid]?.currentContext?.findRenderObject()
+                  as RenderBox?;
+          if (row == null || !row.hasSize) return false;
+          final top = row.localToGlobal(Offset.zero, ancestor: viewport).dy;
+          return top < viewport.size.height && top + row.size.height > 0;
+        })
+        .take(StockNameService.maxConcurrent)
+        .toList();
+    if (visible.isEmpty) return;
+    _resolvingGeneration = generation;
+    _attempted.addAll(visible.map((stock) => stock.secid));
+    final named = await Future.wait(visible.map(_names.resolve));
+    if (!mounted || generation != _searchGeneration) return;
+    _resolvingGeneration = null;
+    final byId = {for (final stock in named) stock.secid: stock};
+    setState(() {
+      _allResults = [
+        for (final stock in _allResults) byId[stock.secid] ?? stock,
+      ];
+      _results = _applyMarketFilter(_allResults);
+    });
   }
 
   /// 添加股票到持仓列表
@@ -199,6 +249,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       return;
     }
 
+    final name = usesEnglishStockNames ? _names.resolve(stock) : null;
     // 先尝试从缓存获取行情，没有则实时获取
     StockQuote? quote = _quoteCache[stock.secid];
     if (quote == null) {
@@ -209,8 +260,12 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       quote = quotes[stock.secid];
     }
 
-    stock = await StockNameService.instance.resolve(stock);
-    if (!mounted) return;
+    if (name != null && usesEnglishStockNames) {
+      stock = await name.timeout(
+        StockNameService.maxWaitAfterQuotes,
+        onTimeout: () => stock,
+      );
+    }
     final defaultPrice = quote?.currentPrice ?? 0.0;
 
     // 弹出输入价格和股数的弹窗
@@ -278,18 +333,29 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
   @override
   Widget build(BuildContext context) {
+    _scheduleVisibleNames();
     return AppFormSheet(
       title: StockConfig.searchTitle,
       closeButtonOnRight: true,
       onClose: () => Navigator.pop(context),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildSearchBar(),
-            const AppDivider(height: 1),
-            _buildResultsList(),
-          ],
+      child: NotificationListener<Notification>(
+        onNotification: (event) {
+          if (event is ScrollNotification ||
+              event is ScrollMetricsNotification) {
+            _scheduleVisibleNames();
+          }
+          return false;
+        },
+        child: SingleChildScrollView(
+          key: _viewport,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _buildSearchBar(),
+              const AppDivider(height: 1),
+              _buildResultsList(),
+            ],
+          ),
         ),
       ),
     );
@@ -571,6 +637,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
           );
 
     return InkWell(
+      key: _rowKeys.putIfAbsent(stock.secid, () => GlobalKey()),
       onTap: isExisting ? null : () => _addStock(stock),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

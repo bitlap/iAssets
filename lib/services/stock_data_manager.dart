@@ -99,11 +99,15 @@ class StockDataManager {
   }) async {
     if (stocks.isEmpty) return stocks;
     // 名称与行情并行查询；英文名不作为行情更新时间，也不改写成本或记录。
-    final namesFuture = (nameService ?? StockNameService.instance)
+    final names = nameService ?? StockNameService.instance;
+    final namesFuture = names
         .fillMissing(stocks)
         .catchError((Object _, StackTrace _) => stocks);
     final quotes = await fetchQuotes(quoteService, stocks);
-    final named = await namesFuture;
+    final named = await namesFuture.timeout(
+      StockNameService.maxWaitAfterQuotes,
+      onTimeout: () => names.applyCachedNames(stocks),
+    );
     if (quotes.isEmpty && identical(named, stocks)) return stocks;
     if (stocks.any(
       (stock) =>

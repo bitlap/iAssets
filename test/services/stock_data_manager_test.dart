@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:async';
+import 'dart:convert';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/stock_name_service.dart';
 import 'package:assets/services/serde/converters.dart';
@@ -10,6 +11,8 @@ import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/stock_data_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import '../support/core_fixtures.dart';
 
 class StubQuoteService implements StockQuoteService {
@@ -46,7 +49,39 @@ void main() {
 
   tearDown(() => L10n.applyLanguage('zh'));
 
+  test('简体中文刷新行情不补名，保留已有英文名', () async {
+    L10n.applyLanguage(L10n.langZh);
+    var requests = 0;
+    final original = stock(symbol: 'OLD');
+    final result = await StockDataManager.fetchQuotesAndSave(
+      StubQuoteService({
+        original.secid: StockQuote(
+          code: original.symbol,
+          name: 'quote',
+          currentPrice: 16,
+          changePercent: 1,
+          market: original.marketType,
+        ),
+      }),
+      [original, stock(symbol: 'KNOWN').copyWith(englishName: 'Existing name')],
+      {
+        'OLD': [trade()],
+      },
+      {},
+      nameService: StubNameService((value) async {
+        requests++;
+        return value;
+      }),
+    );
+    expect(requests, 0);
+    expect(result.first.currentPrice, 16);
+    final saved = (await IcloudStorage.loadStocks()).$1;
+    expect(saved.first.englishName, isNull);
+    expect(saved.last.englishName, 'Existing name');
+  });
+
   test('旧持仓首次刷新补齐并持久化，已有英文和自定义股票不重复请求', () async {
+    L10n.applyLanguage(L10n.langEn);
     final original = stock(symbol: 'OLD').copyWith(companyName: '旧中文名');
     final existing = stock(
       symbol: 'KNOWN',
@@ -93,6 +128,7 @@ void main() {
     expect(saved.$1.first.companyName, '旧中文名');
     expect(saved.$2['OLD']!.length, 1);
     expect(saved.$3['OLD']!.length, 1);
+    L10n.applyLanguage(L10n.langZhHant);
     await StockDataManager.fetchQuotesAndSave(
       StubQuoteService({}),
       saved.$1,
@@ -103,7 +139,77 @@ void main() {
     expect(requests, 1);
   });
 
+  test('慢名称不拖住行情，已返回的名称随行情保存，迟到的名称留给下次刷新', () async {
+    L10n.applyLanguage(L10n.langEn);
+    final stocks = [stock(symbol: 'FAST'), stock(symbol: 'SLOW')];
+    final names = StockNameService();
+    final pending = Completer<void>();
+    var requests = 0;
+    final quotes = StubQuoteService({
+      stocks.last.secid: StockQuote(
+        code: 'SLOW',
+        name: 'quote name',
+        currentPrice: 15,
+        changePercent: 2,
+        market: 'NASDAQ',
+      ),
+    });
+    await http.runWithClient(
+      () async {
+        final result = await StockDataManager.fetchQuotesAndSave(
+          quotes,
+          stocks,
+          {
+            'SLOW': [trade()],
+          },
+          {},
+          nameService: names,
+        ).timeout(const Duration(seconds: 2));
+        expect(result.first.englishName, 'Company FAST');
+        expect(result.last.englishName, isNull);
+        expect(result.last.currentPrice, 15);
+        pending.complete();
+        await names.fillMissing(result);
+        final saved = (await IcloudStorage.loadStocks()).$1;
+        expect(saved.first.englishName, 'Company FAST');
+        expect(saved.last.englishName, isNull);
+        expect(saved.last.currentPrice, 15);
+        final refreshed = await StockDataManager.fetchQuotesAndSave(
+          StubQuoteService({}),
+          saved,
+          {
+            'SLOW': [trade()],
+          },
+          {},
+          nameService: names,
+        );
+        expect(refreshed.last.englishName, 'Company SLOW');
+        expect(refreshed.last.currentPrice, 15);
+        expect(requests, 2);
+      },
+      () => MockClient((request) async {
+        final code = request.url.queryParameters['q']!;
+        requests++;
+        if (code == 'SLOW') await pending.future;
+        return http.Response(
+          jsonEncode({
+            'quotes': [
+              {
+                'symbol': code,
+                'exchange': 'NMS',
+                'quoteType': 'EQUITY',
+                'longname': 'Company $code',
+              },
+            ],
+          }),
+          200,
+        );
+      }),
+    );
+  });
+
   test('名称请求与行情并行，失败不能阻止行情计算及保存', () async {
+    L10n.applyLanguage(L10n.langEn);
     final original = stock();
     final pending = Completer<StockSearchResult>();
     final names = StubNameService((_) => pending.future);
