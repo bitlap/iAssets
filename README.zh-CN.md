@@ -1,5 +1,65 @@
-# iAssets
+<p align="center">
+  <img src="ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_1024.png" width="80" alt="iAssets 图标">
+</p>
 
-简体中文说明已设为仓库默认首页，请查看 [README](README.md)。
+<h1 align="center">iAssets</h1>
+<p align="center">简体中文 · <a href="README.md">English</a></p>
+<p align="center">看持仓，记股息，汇总每一类资产。</p>
+<p align="center">
+  <a href="https://apps.apple.com/us/app/iassets/id6790114856">App Store 下载</a> ·
+  <a href="changelog/3.1.0.md">更新日志</a> ·
+  <a href="docs/README.md">使用与开发文档</a> ·
+  <a href="https://github.com/bitlap/iAssets/issues">反馈</a>
+</p>
+<p align="center">
+  <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="GitHub 最新正式版本"></a>
+  <a href="#本地运行"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="最低支持 iOS 16"></a>
+  <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=%E6%9E%84%E5%BB%BA%E6%A3%80%E6%9F%A5" alt="主分支 CI 状态"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-BSD--3--Clause-blue.svg" alt="BSD 3-Clause 许可证"></a>
+</p>
 
-[English](README.en.md)
+iAssets 是面向 iPhone 和 iPad 的开源个人资产管理 App。把股票与基金、币安资产、现金和存款放在一起查看，按选定货币汇总，了解资产分布。
+
+## 主要功能
+
+- **追踪股票持仓**　搜索多市场股票和基金，记录买卖，校正股数与成本，查看盈亏曲线和[公司行动](docs/corporate-actions.md)。平仓后仍可回看交易、股息和盈亏，重新开仓单独记账。
+- **核对股息到账**　按日期查看派息公告，手动登记实际到账。按月或按年汇总税后股息，也可按「持仓中」和「已平仓」筛选。
+- **只读查看币安资产**　查看现货、合约和带单资产。API 凭证仅存本机 Keychain，不参与同步与导出。App 不执行交易或转账。
+- **管理现金与存款**　记录现金、活期、定期、理财和自定义资产。查看多币种汇总、[定期月均收益与到期利息](docs/asset-categories.md#定期收益)，支持分类排序、定期转存和操作记录。
+
+数据保存在本地，可选用 iCloud 同步股票（含自定义图片）、盈亏记录、手动资产和设置；支持[同步重试与数据恢复](docs/sync-storage.md)。另支持备份恢复、Face ID / Touch ID、隐藏金额、桌面与锁屏组件，以及深浅主题。
+
+免费版可记录 3 只股票、3 个有资产的分类及每类 3 条资产。Pro 解锁不限数量、数字币、导入导出和自定义股票。详见 [Pro 说明](docs/pro.md)。App 仅在中国大陆以外地区上架。
+
+行情、汇率和公司行动公告可能延迟或缺失。拆合股须核对确认，派息须手动登记，公告不会自动记账。持仓盈亏不含股息与已平仓股票，卖出现金需另记。计算口径与数据来源见[分析说明](docs/dividend-analysis.md)。
+
+首次使用可通过[使用指南](docs/first-use.md)体验演示组合，练习股票、派息与资产操作，退出并清除后保留真实记录。以后可从系统设置重新打开。
+
+## 界面预览
+
+以下为 iPhone 模拟器截图，使用白色主题和演示数据。点击图片查看大图，或浏览 [iPad 展示图](docs/images/ipad-air-13)。
+
+| 回看已平仓交易 | 汇总多币种资产 | 查看每月派息日程 |
+| --- | --- | --- |
+| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="回看已平仓交易">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="汇总多币种资产">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="查看每月派息日程">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) |
+
+| 核对税后股息 | 看清持仓集中度 | 只读查看币安资产 |
+| --- | --- | --- |
+| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="核对税后股息">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="看清持仓集中度">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
+
+## 本地运行
+
+需要 macOS、Xcode 和兼容的 Flutter SDK（CI 基线为 3.44.4），最低支持 iOS 16。
+
+```bash
+git clone https://github.com/bitlap/iAssets.git
+cd iAssets
+flutter pub get
+cp ios/Config.example.xcconfig ios/Config.xcconfig
+# 在配置中填写自己的 DEVELOPMENT_TEAM
+flutter run
+```
+
+签名、发布及检查命令见 [iOS 发布指南](scripts/README.md) 和[发布清单](RELEASE_CHECKLIST.md)。界面贡献请兼顾窄屏、大字体、RTL 和黑白主题。文档与注释使用中文。
+
+项目采用 [BSD 3-Clause License](LICENSE)。欢迎提交 Issue 或 Pull Request。

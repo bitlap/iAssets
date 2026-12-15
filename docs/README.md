@@ -35,7 +35,8 @@
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-仓库只保留六个展示场景的简体、英文、繁体手机和 iPad 白色主题展示图（真实界面配价值标题），根目录 README.md（默认简体中文）和 README.en.md（英文）各展示六张对应语言的手机图，其他 Markdown 文档不嵌入图片；临时评审截图保存于忽略版本控制的 `output/` 目录。图片清单的顶层校验值对应当前交付 WebP，`originalCapture` 是采集时的历史元数据，不表示仓库另存了一份原始图片。README 截图仅说明对应时点和语言的界面，不代表全部 33 种语言或本轮真机流程已完成验收。
+[默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)各展示六张对应语言的 iPhone 图片。其他 Markdown 文档不嵌入截图。
 
+[展示图清单](images/manifest.json)覆盖简体中文、繁体中文和英文，每种语言包含 iPhone 与 iPad 各六张浅色主题展示图。图片由模拟器演示数据截图和价值标题组成。清单中每项的校验值对应最终 WebP，`originalCapture` 记录原始截图来源。原图和临时评审图只存放在忽略版本控制的 `output/` 下。模拟器截图无法替代其他语言和真机的验收。
 
 历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[首页汇总布局](implementation-checks/portfolio-summary-compact.md)。

@@ -10,7 +10,7 @@
 | GitHub源码 | v3.0.0 tag 固定源码246fde8；公开 Release 正文已精简为中英繁六项 | [文案修订](3.0.0-55-copy-refresh.md) |
 | App Store | 3.0.0（55）已审核通过，后台READY_FOR_SALE / READY_FOR_DISTRIBUTION；实际下载安装未验证 | [ASO上传与重新送审](3.0.0-55-aso.md)、[后续状态回读](3.0.0-55-age-rating.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
-| 文档与图片 | 默认中文 README，另有英文版。仓库有 [36 张新版展示图](../images/manifest.json)。商店图片仍为上次发布版本 | [ASO映射与证据](3.0.0-55-aso.md) |
+| 文档与图片 | [英文首页](../../README.md)为默认入口，另有[简体中文版](../../README.zh-CN.md)。仓库已更新 [36 张展示图](../images/manifest.json)。商店图片仍为上次发布版本 | [ASO映射与证据](3.0.0-55-aso.md) |
 | 年龄分级 | 16+来源为无限制网页访问误报；拟纠正为13+，上架状态锁定问卷，PATCH409未生效 | [分级核对与限制](3.0.0-55-age-rating.md) |
 | 待验证 | 实际下载、真机、隐私标签UI独立回读、云同步、购买及母语者审校 | [检查边界](3.0.0-55-app-store.md) |
 
