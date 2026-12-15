@@ -60,16 +60,16 @@
 
 ## 自然流量与原生评分
 
-- [官网](../site/README.md)以收入日历、股票持仓和多币种资产为入口。发布后再将已验证的网址加到营销链接和仓库。每个来源使用在 [App Store Connect 生成的活动链接](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)，不自行编造提供商标识。网站没有接入统计 SDK。
+- [官网](https://bitlap.org/iAssets/)提供英文、简体中文和繁体中文单页，展示产品功能与 App Store 下载入口。[部署与验证](../site/README.md)使用独立的 `gh-pages` 分支。GitHub 仓库主页已指向官网。需要区分推广来源时，使用 [App Store Connect 生成的活动链接](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)。
 - 如需[自定产品页](https://developer.apple.com/app-store/custom-product-pages/)，股息主题优先展示收入日历、年度统计、股票，组合主题优先展示股票、持仓分布、资产，资产主题优先展示资产、币种分布、到期提醒。应单独渲染顺序编号并核对对应语言。这里没有创建或发布自定产品页。
 - [系统评分](https://developer.apple.com/app-store/ratings-and-reviews/)按设备从接入后首次解锁界面开始计时，至少满 7 天且启动 8 次。股票交易、派息或手动资产表单保存成功后，股票页至少有 3 只持仓，资产页按手动资产和持仓合计至少 3 项。等待 3 秒后检查页面、键盘和同步冲突。新操作、切换标签、切到后台会取消。演示组合不参与。
 - 同一版本最多请求一次，跨版本至少相隔 180 天。只在应用支持目录保存启动次数、首次时间、请求版本与时间。系统决定是否展示，无法据此推断评分或满意度。测试时区分资格判断、StoreKit 调用和真实展示。
 
-## 2026-12-15 本地验证
+## 2026-12-15 送审与官网验证
 
 iPhone 与 iPad 三语共 48 张原图通过大小及来源校验，排版图通过边界检查和无损 WebP 回读。三语官网各一页，覆盖 320、390、1280 三种宽度，检查七个功能预览及下载入口。送审前完整 Flutter 测试通过 979 项，原生 XCTest 通过 15 项。静态分析和 iOS 模拟器构建通过。开发版使用演示数据和模拟的启动记录触发了原生评分框，没有提交评分。[Apple 的测试说明](https://developer.apple.com/documentation/storekit/appstore/requestreview%28in%3A%29-1q8qs)说明 TestFlight 中调用无效。
 
-已核对送审版本的文案和图片。网站只做了本地构建，未配置商店营销网址或推广活动。上线后的搜索与下载表现尚待观察。
+[官网部署](https://github.com/bitlap/iAssets/actions/runs/49515041154)在 3.1.0（64）送审后完成。30 个线上文件与构建结果一致，三语页面和功能切换复测通过。该次送审未设置营销网址。下次更新商店文案时核对三语页面地址及后台保存结果。自然搜索与下载表现仍待观察。
 
 ## 历史检查证据与未验证项
 

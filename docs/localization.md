@@ -33,7 +33,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 ## 平台语言映射
 
-本版已补做 [33 种语言文案质量复核](implementation-checks/2.3.0-language-review.md)，统一「本次派息股数」语义，修正股数误译、手续费术语及更新说明表达。该记录区分 AI 复核与母语者人工审校，后者尚无验收记录。
+2.3.0 期间完成了 [33 种语言文案质量复核](implementation-checks/2.3.0-language-review.md)，统一「本次派息股数」语义，修正股数误译、手续费术语及更新说明表达。该记录区分 AI 复核与母语者人工审校，后者尚无验收记录。
 
 下表是准备文案时的 App Store locale 参考，不代表后台已建立该语言，也不保证 TestFlight 接受相同代码。发布时分别确认 App Store 与 TestFlight 的可用语言、保存结果及回退，并按构建记录实际状态。
 
@@ -43,7 +43,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 | --- | --- | --- | --- |
 | `zh` | 简体中文 | `zh-Hans` | [文案](../changelog/app_store/zh.txt) |
 | `zh_Hant` | 繁體中文 | `zh-Hant` | [文案](../changelog/app_store/zh_Hant.txt) |
-| `en` | English | `en-US` | [文案](../changelog/app_store/en.txt) |
+| `en` | English | `en-US`、`en-GB` | [文案](../changelog/app_store/en.txt) |
 | `ja` | 日本語 | `ja` | [文案](../changelog/app_store/ja.txt) |
 | `ko` | 한국어 | `ko` | [文案](../changelog/app_store/ko.txt) |
 | `fr` | Français | `fr-FR` | [文案](../changelog/app_store/fr.txt) |
@@ -125,12 +125,16 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 
 2026-12-11 已按33语言注册表核对这组文案，修正本金、利率提示、分类名称、期限及部分示例。相关表单、转存、操作记录共用这些键；用户填写的资产名与自定义分类名属于用户数据，不随语言切换自动改写。此为AI语义复核，不代表真人母语审校完成；不改变存款估值、到期转存或已保存记录。
 
-## 最近全目录复查
+## 发布文案核对记录
+
+3.1.0 的[构建 63 内测说明](release-checks/3.1.0-63-testflight.md)和[构建 64 送审文案](release-checks/3.1.0-64-app-store.md)分别回读了 32 个地区。简体中文、繁体中文和英文使用对应语言的展示图，其余 28 个地区使用英文图。商店文案按上表映射，这些回读不代表已完成母语审校。
+
+### 历史复查
 
 2026-12-11 已复查33语言、每份744个键，修正金融多义词、带单/跟单、旧入口说明与数量词形，统一部分遗漏的数字/日期显示并同步原生权限。完整范围、证据及未完成的真人验收见[全语言复查记录](implementation-checks/2026-12-11-i18n-audit.md)。数量文案通过 `L10n.counted` 按CLDR规则选择，不把所有语言简化成“等于1/其他”。
 
 构建52发布补充：本地产品描述的盈亏范围说明已同步至32份平台共享Beta描述并回读；33语言测试重点按平台映射保存，fil/fa独立locale仍不支持，详见[本轮内测记录](release-checks/2.3.0-52-testflight.md)。App Store正式产品描述与关键词本轮未修改。
 
-构建53后复查：33份本地产品描述已修正新段落的句子边界，持仓盈亏范围统一为仍有持仓的股票及其部分减仓盈亏，保留另记卖出现金和非完整历史收益限制。最新本地检查见[仓库复查](implementation-checks/repository-audit-build53.md)；本地修订尚未覆盖构建53已保存的共享Beta描述，也未修改正式App Store后台。
+[构建 53 后的复查](implementation-checks/repository-audit-build53.md)修正了 33 份本地产品描述的句子边界，明确持仓盈亏包含仍持有股票的部分减仓盈亏，卖出现金另记。当时的复查限于本地文案。
 
 拆股／合股使用 Stock split／Reverse stock split（不是买卖或现金股息），依据 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/key-statistics/)、[SEC](https://www.sec.gov/answers/stocksplit.htm) 与 [Schwab](https://www.schwab.com/learn/story/what-are-stock-splits-and-why-do-stocks-split)。比例表示新股数／旧股数，总成本保持不变。新增提示覆盖33种App语言，IANA市场生效日期按应用语言显示，详情见[公司行动](corporate-actions.md)。译文结构及布局测试不替代母语者审校。
