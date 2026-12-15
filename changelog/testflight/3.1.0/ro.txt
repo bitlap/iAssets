@@ -1,5 +1,5 @@
-• Schimbați piața și starea pozițiilor în partea de sus a secțiunii „Dividende”. Verificați dacă totalurile și lista se actualizează simultan.
-• În „Statistici anuale”, alegeți o stare a pozițiilor fără dividende înregistrate. Verificați dacă mesajul privind lipsa datelor este centrat. Încercați din nou cu text mai mare.
+• Comută între dividende și dobânzi în calendarul de venituri. Înregistrează sau corectează dobânda și verifică dacă totalul activelor rămâne neschimbat.
+• Permite notificările și verifică mementoul implicit de la ora 9 dimineața, cu trei zile înainte de scadență. Vezi activele după monedă și simulează o modificare a cursului.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

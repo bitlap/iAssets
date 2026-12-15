@@ -1,5 +1,5 @@
-• Cambia el mercado y el estado de las posiciones en la parte superior de «Dividendos». Comprueba que los totales y la lista se actualicen a la vez.
-• En «Estadísticas anuales», elige un estado de posición sin dividendos registrados. Comprueba que el mensaje de que no hay datos esté centrado. Repite la prueba con texto más grande.
+• Alterna entre dividendos e intereses en el calendario de ingresos. Registra o corrige los intereses y comprueba que el total de activos no cambie.
+• Permite las notificaciones y comprueba que el aviso predeterminado sea a las 9:00 tres días antes del vencimiento. Consulta los activos por moneda y simula una variación del tipo de cambio.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

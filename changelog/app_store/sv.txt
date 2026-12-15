@@ -4,9 +4,9 @@ Följ aktier, krypto, kontanter och insättningar i iAssets. Registrera affärer
 
 Huvudfunktioner
 • Följ aktier på flera marknader, registrera affärer och utdelningar samt justera innehav. Innehavens resultat omfattar aktier som fortfarande ägs och deras delförsäljningar, utan utdelningar; registrera försäljningslikvid separat som kontanter. Visa tillgängliga påminnelser om aktiesplit och omvänd aktiesplit. Bekräfta ändrat antal aktier utan att ändra total kostnad. Se affärer och utdelningar för stängda positioner. Nya köp registreras separat.
-• Analys visar innehavsfördelning, årliga nettoutdelningar, utdelningskalender och historik med datumfilter. Offentliga data kan vara försenade eller saknas; registrera faktiska betalningar manuellt.
+• Analys visar innehavsfördelning, årliga nettoutdelningar, inkomstkalender och utdelningshistorik med datumfilter. Offentliga data kan vara försenade eller saknas; registrera faktiska betalningar manuellt.
 • Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet
-• Hantera kontanter, insättningar, investeringsprodukter och egna kategorier med flervalutasummor, aktivitetshistorik, ändringsjämförelser och anteckningar. Se genomsnittlig månadsränta, beräknad ränta per månad och ränta på förfallodagen för bundna insättningar.
+• Hantera kontanter, insättningar, investeringsprodukter och egna kategorier med flervalutasummor, aktivitetshistorik, ändringsjämförelser och anteckningar. Se genomsnittlig månadsränta, beräknad ränta per månad och ränta på förfallodagen för bundna insättningar. Se utdelningar och ränta på insättningar tillsammans. Ställ in påminnelser om förfall, se tillgångar per valuta och simulera hur ändrade växelkurser påverkar totalen.
 
 Integritet och användning
 • Lås appen med Face ID / Touch ID och dölj belopp med ett tryck

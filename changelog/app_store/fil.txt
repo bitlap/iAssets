@@ -4,9 +4,9 @@ Subaybayan ang stock, crypto, cash at deposito sa iAssets. Itala ang mga transak
 
 Mga Pangunahing Tampok
 • Subaybayan ang mga stock sa iba’t ibang merkado, itala ang transaksyon at dibidendo, at ayusin ang holdings. Saklaw ng P&L ang hawak pang stock at bahagyang pagbenta nito, hindi ang dibidendo; itala nang hiwalay ang cash mula sa pagbenta. Tingnan ang mga available na paalala sa stock split at reverse stock split. Kumpirmahin ang pagbabago ng bilang ng shares nang hindi binabago ang kabuuang gastos. Balikan ang mga transaksiyon at dibidendo ng mga saradong posisyon. Hiwalay ang tala ng muling pagbili.
-• Makikita sa Analysis ang alokasyon ng holdings, taunang dibidendo matapos ang buwis, kalendaryo at history ng dibidendo, na may date filter. Maaaring maantala o mawala ang pampublikong data; manu-manong itala ang aktuwal na natanggap.
+• Makikita sa Analysis ang alokasyon ng holdings, taunang dibidendo matapos ang buwis, kalendaryo ng kita at history ng dibidendo, na may date filter. Maaaring maantala o mawala ang pampublikong data; manu-manong itala ang aktuwal na natanggap.
 • Tingnan ang mga asset sa Binance spot, futures at lead trader sa pamamagitan ng read-only na access sa API
-• Pamahalaan ang cash, deposito, investment product at sariling kategorya, na may kabuuang halaga sa iba’t ibang currency, history, paghahambing ng pagbabago at tala. Tingnan ang karaniwang buwanang interes, tantiya bawat buwan at interes sa maturity ng time deposit.
+• Pamahalaan ang cash, deposito, investment product at sariling kategorya, na may kabuuang halaga sa iba’t ibang currency, history, paghahambing ng pagbabago at tala. Tingnan ang karaniwang buwanang interes, tantiya bawat buwan at interes sa maturity ng time deposit. Tingnan ang mga dibidendo at interes sa deposito sa iisang lugar. Magtakda ng mga paalala sa maturity, tingnan ang mga asset ayon sa currency at subukan ang epekto ng pagbabago ng palitan.
 
 Pagkapribado at Karanasan
 • I-lock ang app gamit ang Face ID / Touch ID at itago ang mga halaga sa isang tap

@@ -1,5 +1,5 @@
-• Cambia il mercato e lo stato delle posizioni nella parte superiore di “Dividendi”. Verifica che i totali e l’elenco si aggiornino insieme.
-• In “Statistiche annuali”, scegli uno stato delle posizioni senza dividendi registrati. Verifica che il messaggio di assenza di dati sia centrato. Riprova con il testo ingrandito.
+• Passa dai dividendi agli interessi nel calendario delle entrate. Registra o correggi gli interessi e verifica che il totale delle attività non cambi.
+• Consenti le notifiche e verifica il promemoria predefinito alle 9 di tre giorni prima della scadenza. Controlla le attività per valuta e simula una variazione del cambio.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

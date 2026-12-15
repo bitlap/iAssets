@@ -1,5 +1,5 @@
-• Wijzig bovenaan bij ‘Dividenden’ de markt en de positiestatus. Controleer of de totalen en de lijst tegelijk worden bijgewerkt.
-• Kies bij ‘Jaarlijkse statistieken’ een positiestatus zonder geregistreerd dividend. Controleer of de melding dat er geen gegevens zijn in het midden staat. Probeer het opnieuw met grotere tekst.
+• Wissel in de inkomstenkalender tussen dividend en rente. Registreer of corrigeer rente en controleer of het totaal gelijk blijft.
+• Sta meldingen toe en controleer of de herinnering standaard drie dagen voor de vervaldatum om 9.00 uur staat. Bekijk bezittingen per valuta en simuleer een wisselkoerswijziging.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

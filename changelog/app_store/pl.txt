@@ -4,9 +4,9 @@ iAssets: Twój portfel
 
 Główne funkcje
 • Śledź akcje z wielu rynków, zapisuj transakcje i dywidendy oraz koryguj pozycje. Wynik pozycji obejmuje nadal posiadane akcje i ich częściową sprzedaż, bez dywidend; gotówkę ze sprzedaży zapisuj osobno. Przeglądaj dostępne powiadomienia o podziale i scaleniu akcji. Potwierdzaj zmianę liczby akcji bez zmiany łącznego kosztu. Sprawdzaj transakcje i dywidendy zamkniętych pozycji. Ponowny zakup jest zapisywany osobno.
-• Analiza pokazuje strukturę pozycji, roczne dywidendy netto, kalendarz i historię dywidend z filtrami dat. Dane publiczne mogą być opóźnione lub niepełne; rzeczywiste wpływy zapisuj ręcznie.
+• Analiza pokazuje strukturę pozycji, roczne dywidendy netto, kalendarz dochodów i historię dywidend z filtrami dat. Dane publiczne mogą być opóźnione lub niepełne; rzeczywiste wpływy zapisuj ręcznie.
 • Przeglądaj aktywa spot, futures i głównego tradera Binance przez API tylko do odczytu
-• Zarządzaj gotówką, depozytami, produktami inwestycyjnymi i własnymi kategoriami: sumy wielu walut, historia działań, porównanie zmian i notatki. Sprawdź średnie miesięczne odsetki z lokat, prognozy na każdy miesiąc i odsetki w dniu zapadalności.
+• Zarządzaj gotówką, depozytami, produktami inwestycyjnymi i własnymi kategoriami: sumy wielu walut, historia działań, porównanie zmian i notatki. Sprawdź średnie miesięczne odsetki z lokat, prognozy na każdy miesiąc i odsetki w dniu zapadalności. Zobacz razem dywidendy i odsetki od lokat. Ustaw przypomnienia o końcu lokaty, sprawdź aktywa według walut i oszacuj wpływ zmian kursu na sumę.
 
 Prywatność i wygoda
 • Chroń aplikację za pomocą Face ID / Touch ID i ukrywaj kwoty jednym stuknięciem

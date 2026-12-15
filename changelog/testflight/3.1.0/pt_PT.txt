@@ -1,5 +1,5 @@
-• Altere o mercado e o estado das posições no topo de «Dividendos». Verifique se os totais e a lista são atualizados em simultâneo.
-• Em «Estatísticas anuais», escolha um estado de posição sem dividendos registados. Verifique se a mensagem de ausência de dados está centrada. Repita o teste com texto maior.
+• Alterne entre dividendos e juros no calendário de rendimentos. Registe ou corrija os juros e confirme que o total dos ativos não muda.
+• Permita as notificações e confirme que o lembrete predefinido é às 9h, três dias antes do vencimento. Consulte os ativos por moeda e simule uma variação cambial.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

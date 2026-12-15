@@ -1,5 +1,5 @@
-• Altere o mercado e o status das posições no topo de “Dividendos”. Confira se os totais e a lista são atualizados ao mesmo tempo.
-• Em “Estatísticas anuais”, escolha um status de posição sem dividendos registrados. Confira se a mensagem de ausência de dados está centralizada. Repita o teste com o texto maior.
+• Alterne entre dividendos e juros no calendário de renda. Registre ou corrija os juros e confira se o total de ativos permanece igual.
+• Permita notificações e confira o lembrete padrão às 9h, três dias antes do vencimento. Veja os ativos por moeda e simule uma variação cambial.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

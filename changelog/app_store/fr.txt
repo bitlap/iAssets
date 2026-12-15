@@ -4,9 +4,9 @@ Suivez vos actions, cryptos, liquidités et dépôts dans iAssets. Enregistrez v
 
 Fonctionnalités principales
 • Suivez les actions de plusieurs marchés, les opérations et dividendes, et ajustez vos positions. Le résultat des positions couvre les actions encore détenues, ventes partielles comprises, hors dividendes ; enregistrez séparément les liquidités issues des ventes. Consultez les alertes disponibles de division ou regroupement d’actions. Confirmez le nouveau nombre d’actions sans modifier le coût total. Retrouvez les transactions et dividendes des positions clôturées. Un nouvel achat crée une position distincte.
-• Analyse présente la répartition des positions, les dividendes annuels après impôt, un calendrier et un historique, avec filtres de dates. Les données publiques peuvent être retardées ou manquantes ; enregistrez manuellement les versements réels.
+• Analyse présente la répartition des positions, les dividendes annuels après impôt, un calendrier des revenus et un historique des dividendes, avec filtres de dates. Les données publiques peuvent être retardées ou manquantes ; enregistrez manuellement les versements réels.
 • Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule
-• Gérez espèces, dépôts, placements et catégories personnalisées, avec totaux multidevises, historique, comparaison des changements et notes. Consultez les intérêts mensuels moyens, les estimations par mois et les intérêts à l’échéance des dépôts à terme.
+• Gérez espèces, dépôts, placements et catégories personnalisées, avec totaux multidevises, historique, comparaison des changements et notes. Consultez les intérêts mensuels moyens, les estimations par mois et les intérêts à l’échéance des dépôts à terme. Retrouvez dividendes et intérêts des dépôts au même endroit. Activez les rappels d’échéance, consultez les avoirs par devise et simulez les variations de change.
 
 Confidentialité et utilisation
 • Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste

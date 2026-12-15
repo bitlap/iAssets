@@ -22,9 +22,10 @@ iAssets is an open-source personal asset tracker for iPhone and iPad. Bring stoc
 ## Features
 
 - **Track stock holdings** — Record trades across markets, adjust shares and costs, and review P&L charts and [corporate actions](docs/corporate-actions.md). Closed positions keep their trade, dividend and P&L history. Buying again starts a new position.
-- **Check dividend payments** — Browse announcements by date and record actual payments separately. Review monthly or annual after-tax dividends and filter by open or closed positions.
+- **Plan income** — See stock dividends and time deposit interest in the [income calendar](docs/dividend-analysis.md). Record actual payments separately and review after-tax dividends by year or position status.
 - **View Binance balances** — Connect a read-only API to view spot, futures and lead trader assets. Credentials stay in the device Keychain, excluded from sync and exports. The app does not execute trades or transfers.
-- **Manage cash and deposits** — Record cash, demand and time deposits, investment products and custom assets. View totals in one currency and see [estimated interest on time deposits](docs/asset-categories.md#定期收益), both per month and at maturity. Sort categories, renew deposits and annotate changes.
+- **Manage cash and deposits** — Track cash, deposits, investment products and custom categories. Review [monthly and maturity interest](docs/asset-categories.md#定期收益) and set [maturity reminders](docs/asset-categories.md#到期提醒). With notifications enabled, the default is 9 am three days before maturity.
+- **Explore currency exposure** — See [assets by currency](docs/asset-categories.md#币种分布) and estimate how an exchange rate change would affect the total. This estimate does not count as investment income.
 
 Data is stored locally, with optional iCloud sync for stocks (including custom images), profit/loss history, manual assets and settings. See [sync retry and data recovery](docs/sync-storage.md). Backup and restore, Face ID / Touch ID, hidden amounts, Home Screen and Lock Screen widgets, and light and dark themes are also available.
 

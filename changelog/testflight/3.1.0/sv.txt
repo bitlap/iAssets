@@ -1,5 +1,5 @@
-• Byt marknad och positionsstatus högst upp i ”Utdelningar”. Kontrollera att summorna och listan uppdateras samtidigt.
-• Välj en positionsstatus utan registrerade utdelningar i ”Årlig statistik”. Kontrollera att meddelandet om att data saknas är centrerat. Försök igen med större text.
+• Växla mellan utdelningar och ränta i inkomstkalendern. Registrera eller korrigera räntan och kontrollera att det totala värdet är oförändrat.
+• Tillåt notiser och kontrollera att påminnelsen är förinställd på kl. 9 tre dagar före förfall. Visa tillgångar per valuta och simulera en ändrad växelkurs.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

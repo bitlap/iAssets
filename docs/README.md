@@ -21,7 +21,7 @@
 | [公司行动：拆股、合股与派息](corporate-actions.md) | 横滑提醒、共用详情、确认换算、来源合并与回退、缓存及收益快照保护。 |
 | [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围。 |
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
-| [股息日历与分析](dividend-analysis.md) | 免登录数据来源、已到账与来源日程、估算校正及统计口径。 |
+| [收入日历与分析](dividend-analysis.md) | 股息与定期利息、实际到账登记、公开公告来源及统计口径。 |
 | [交易表单与资产操作记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产操作快照及深浅主题。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
@@ -36,6 +36,8 @@
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
 [默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)各展示六张对应语言的 iPhone 图片。其他 Markdown 文档不嵌入截图。
+
+现有展示图中的「股息日历」在当前代码中已扩展为[收入日历](dividend-analysis.md)，还可查看定期利息。
 
 [展示图清单](images/manifest.json)覆盖简体中文、繁体中文和英文，每种语言包含 iPhone 与 iPad 各六张浅色主题展示图。图片由模拟器演示数据截图和价值标题组成。清单中每项的校验值对应最终 WebP，`originalCapture` 记录原始截图来源。原图和临时评审图只存放在忽略版本控制的 `output/` 下。模拟器截图无法替代其他语言和真机的验收。
 
