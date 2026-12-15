@@ -167,15 +167,10 @@ class StockCard extends StatelessWidget {
           if (isExpanded) ...[
             const SizedBox(height: AppLayout.listItemGap),
             const AppDivider(),
-            ..._buildExpandedDetails(),
-            const AppDivider(),
-            const SizedBox(height: AppLayout.listItemGap),
-            Row(
-              children: [
-                Expanded(child: _buildRecordButton()),
-                const SizedBox(width: 8),
-                Expanded(child: _buildMoreButton()),
-              ],
+            StockDetails(
+              operationRecords: operationRecords,
+              onRecordTap: onRecordTap,
+              onMoreTap: onMoreTap,
             ),
           ],
         ],
@@ -254,7 +249,7 @@ class StockCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SensitiveText(
-                  CurrencyUtil.formatRate(stock.currentPrice),
+                  CurrencyUtil.formatPrice(stock.currentPrice),
                   style: TextStyles.smallBold.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -302,6 +297,34 @@ class StockCard extends StatelessWidget {
       ],
     );
   }
+}
+
+class StockDetails extends StatelessWidget {
+  final List<OperationRecord> operationRecords;
+  final VoidCallback onRecordTap;
+  final VoidCallback onMoreTap;
+  const StockDetails({
+    super.key,
+    required this.operationRecords,
+    required this.onRecordTap,
+    required this.onMoreTap,
+  });
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      ..._buildExpandedDetails(),
+      const AppDivider(),
+      const SizedBox(height: AppLayout.listItemGap),
+      Row(
+        children: [
+          Expanded(child: _buildRecordButton()),
+          const SizedBox(width: 8),
+          Expanded(child: _buildMoreButton()),
+        ],
+      ),
+    ],
+  );
 
   Widget _buildRecordButton() {
     return AppTapSurface(
@@ -388,7 +411,7 @@ class StockCard extends StatelessWidget {
             Expanded(
               child: _buildDetailMetric(
                 label: StockConfig.stockDetailAvgPrice,
-                value: CurrencyUtil.formatRate(stats.avgBuyPrice),
+                value: CurrencyUtil.formatPrice(stats.avgBuyPrice),
                 prominent: true,
               ),
             ),
@@ -411,14 +434,14 @@ class StockCard extends StatelessWidget {
             Expanded(
               child: _buildDetailMetric(
                 label: StockConfig.stockDetailMinPrice,
-                value: CurrencyUtil.formatRate(stats.minBuyPrice),
+                value: CurrencyUtil.formatPrice(stats.minBuyPrice),
               ),
             ),
             const SizedBox(width: 16),
             Expanded(
               child: _buildDetailMetric(
                 label: StockConfig.stockDetailMaxPrice,
-                value: CurrencyUtil.formatRate(stats.maxBuyPrice),
+                value: CurrencyUtil.formatPrice(stats.maxBuyPrice),
               ),
             ),
           ],

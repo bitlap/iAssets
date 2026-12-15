@@ -2,6 +2,7 @@ import 'reminder_page.dart';
 import '../../models/stock_model.dart';
 import '../../utils/deposit_income.dart';
 import '../common/demo_scope.dart';
+import '../common/portfolio_panes.dart';
 import '../../services/serde/reliable_asset_store.dart';
 import '../common/app_borders.dart';
 import '../common/portfolio_section_heading.dart';
@@ -906,122 +907,125 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        RefreshIndicator(
-          onRefresh: _refreshAssets,
-          color: AppColors.accent,
-          backgroundColor: AppColors.surface,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverToBoxAdapter(
-                child: AssetHeader(
-                  usesExchangeRates: _usesExchangeRates,
-                  assets: _assets,
-                  stocks: widget.stocks,
-                  onViewTab: widget.onViewTab,
-                  onViewAsset: (a) {
-                    if (mounted && _assets.contains(a)) _assetInfo(a).$3();
-                  },
-                  deposits: _assets.whereType<TimeDeposit>().toList(),
-                  totalAssets: _totalAssets,
-                  stockTotalValue: widget.stockTotalValue,
-                  cryptoTotalValue: widget.cryptoTotalValue,
-                  cryptoIncomplete: widget.cryptoIncomplete,
-                  cryptoUpdatedAt: widget.cryptoUpdatedAt,
-                  currency: widget.currency,
-                  totalsByType: _totalByType(widget.currency),
-                  categories: _categories,
-                  totalsByCategory: _totalByCategory(widget.currency),
-                  onCurrencyTap: _showCurrencyMenu,
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    16,
-                    AppLayout.sectionGap,
-                    16,
-                    0,
-                  ),
-                  child: PortfolioSectionHeading(
-                    key: const ValueKey('asset-list-heading'),
-                    title: Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: L10n.t('assetListTitle')),
-                          TextSpan(
-                            text: '(${_assets.length})',
-                            style: TextStyles.body13.copyWith(
-                              fontSize: 14,
-                              color: AppColors.textSecondary,
-                              fontWeight: FontWeight.normal,
-                            ),
-                          ),
-                        ],
-                      ),
-                      style: TextStyles.sectionTitle.copyWith(fontSize: 18),
-                    ),
-                    action: TextButton.icon(
-                      key: const ValueKey('asset-activity'),
-                      style: TextButton.styleFrom(
-                        alignment: AlignmentDirectional.centerEnd,
-                        padding: EdgeInsets.zero,
-                        minimumSize: Size.zero,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const AssetActivityPage(),
-                        ),
-                      ),
-                      icon: const Icon(Icons.history, size: 18),
-                      label: Text(
-                        L10n.t('activityTitle'),
-                        textAlign: TextAlign.end,
-                        style: TextStyles.sectionTitle.copyWith(
-                          fontSize: 18,
-                          color: AppColors.accent,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              if (_flatItems.isEmpty)
-                SliverEmptyState(
-                  bottomInset: FloatingBottomBar.contentInset(context),
-                  child: EmptyStateWidget(
-                    icon: Icons.account_balance_wallet_outlined,
-                    title: AssetConfig.emptyTitle,
-                    subtitle: AssetConfig.emptySubtitle,
-                  ),
-                )
-              else
-                SliverReorderableList(
-                  itemCount: _flatItems.length,
-                  onReorderItem: _onFlatReorder,
-                  itemBuilder: (context, index) {
-                    final item = _flatItems[index];
-                    return switch (item) {
-                      SectionHeader(:final categoryId, :final expanded) =>
-                        _buildSectionHeader(categoryId, expanded, index),
-                      AssetCardItem(:final asset) => _buildAssetCardItem(
-                        asset,
-                        index,
-                      ),
-                    };
-                  },
-                ),
-              if (_flatItems.isNotEmpty)
+        LayoutBuilder(
+          builder: (context, box) {
+            final wide = PortfolioPanes.fits(context, box);
+            return PortfolioPanes(
+              onRefresh: _refreshAssets,
+              history: wide ? AssetActivityPage(inlineAssets: _assets) : null,
+              slivers: [
                 SliverToBoxAdapter(
-                  child: SizedBox(
-                    key: const ValueKey('portfolio-content-inset'),
-                    height: FloatingBottomBar.contentInset(context),
+                  child: AssetHeader(
+                    usesExchangeRates: _usesExchangeRates,
+                    assets: _assets,
+                    stocks: widget.stocks,
+                    onViewTab: widget.onViewTab,
+                    onViewAsset: (a) {
+                      if (mounted && _assets.contains(a)) _assetInfo(a).$3();
+                    },
+                    deposits: _assets.whereType<TimeDeposit>().toList(),
+                    totalAssets: _totalAssets,
+                    stockTotalValue: widget.stockTotalValue,
+                    cryptoTotalValue: widget.cryptoTotalValue,
+                    cryptoIncomplete: widget.cryptoIncomplete,
+                    cryptoUpdatedAt: widget.cryptoUpdatedAt,
+                    currency: widget.currency,
+                    totalsByType: _totalByType(widget.currency),
+                    categories: _categories,
+                    totalsByCategory: _totalByCategory(widget.currency),
+                    onCurrencyTap: _showCurrencyMenu,
                   ),
                 ),
-            ],
-          ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      16,
+                      AppLayout.sectionGap,
+                      16,
+                      0,
+                    ),
+                    child: PortfolioSectionHeading(
+                      key: const ValueKey('asset-list-heading'),
+                      title: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(text: L10n.t('assetListTitle')),
+                            TextSpan(
+                              text: '(${_assets.length})',
+                              style: TextStyles.body13.copyWith(
+                                fontSize: 14,
+                                color: AppColors.textSecondary,
+                                fontWeight: FontWeight.normal,
+                              ),
+                            ),
+                          ],
+                        ),
+                        style: TextStyles.sectionTitle.copyWith(fontSize: 18),
+                      ),
+                      action: wide
+                          ? null
+                          : TextButton.icon(
+                              key: const ValueKey('asset-activity'),
+                              style: TextButton.styleFrom(
+                                alignment: AlignmentDirectional.centerEnd,
+                                padding: EdgeInsets.zero,
+                                minimumSize: Size.zero,
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder: (_) => const AssetActivityPage(),
+                                ),
+                              ),
+                              icon: const Icon(Icons.history, size: 18),
+                              label: Text(
+                                L10n.t('activityTitle'),
+                                textAlign: TextAlign.end,
+                                style: TextStyles.sectionTitle.copyWith(
+                                  fontSize: 18,
+                                  color: AppColors.accent,
+                                ),
+                              ),
+                            ),
+                    ),
+                  ),
+                ),
+                if (_flatItems.isEmpty)
+                  SliverEmptyState(
+                    bottomInset: FloatingBottomBar.contentInset(context),
+                    child: EmptyStateWidget(
+                      icon: Icons.account_balance_wallet_outlined,
+                      title: AssetConfig.emptyTitle,
+                      subtitle: AssetConfig.emptySubtitle,
+                    ),
+                  )
+                else
+                  SliverReorderableList(
+                    itemCount: _flatItems.length,
+                    onReorderItem: _onFlatReorder,
+                    itemBuilder: (context, index) {
+                      final item = _flatItems[index];
+                      return switch (item) {
+                        SectionHeader(:final categoryId, :final expanded) =>
+                          _buildSectionHeader(categoryId, expanded, index),
+                        AssetCardItem(:final asset) => _buildAssetCardItem(
+                          asset,
+                          index,
+                        ),
+                      };
+                    },
+                  ),
+                if (_flatItems.isNotEmpty)
+                  SliverToBoxAdapter(
+                    child: SizedBox(
+                      key: const ValueKey('portfolio-content-inset'),
+                      height: FloatingBottomBar.contentInset(context),
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
         if (_isLoading)
           Container(
@@ -1055,7 +1059,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         ),
         child: AppTapSurface(
           scaleOnPress: false,
-          minimumSize: const Size(44, 0),
+          minimumSize: const Size.square(44),
           onTap: () => _toggleSection(categoryId),
           child: LayoutBuilder(
             builder: (context, constraints) => Row(
@@ -1228,11 +1232,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           ? AssetConfig.remainingDays(daysLeft)
           : AssetConfig.expired;
       detail =
-          '$term\n${AssetConfig.fieldAnnualRate.replaceAll(' (%)', '')} ${CurrencyUtil.formatCompact(asset.annualRate)}%\n${AssetConfig.depositMaturityDate.replaceAll('{date}', DateFormat.yMd(L10n.intlLocale).format(asset.endDate))}${asset.autoRenew ? ' · ${AssetConfig.depositAutoRenew}' : ''}';
+          '$term\n${AssetConfig.fieldAnnualRate.replaceAll(' (%)', '')} ${CurrencyUtil.formatCompact(asset.annualRate, grouped: false)}%\n${AssetConfig.depositMaturityDate.replaceAll('{date}', DateFormat.yMd(L10n.intlLocale).format(asset.endDate))}${asset.autoRenew ? ' · ${AssetConfig.depositAutoRenew}' : ''}';
       if (daysLeft <= 0) detailColor = AssetStyle.deposit;
     } else if (asset is WealthProduct) {
       detail =
-          '${AssetConfig.fieldNav} ${CurrencyUtil.formatRate(asset.nav)}\n${AssetConfig.fieldShares} ${CurrencyUtil.formatCompact(asset.shares)}';
+          '${AssetConfig.fieldNav} ${CurrencyUtil.formatPrice(asset.nav)}\n${AssetConfig.fieldShares} ${CurrencyUtil.formatCompact(asset.shares, grouped: false)}';
     }
     final category = _categories.firstWhere(
       (category) => category.id == asset.categoryKey,

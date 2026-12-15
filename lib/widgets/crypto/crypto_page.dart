@@ -1,4 +1,5 @@
 import '../common/demo_scope.dart';
+import '../common/portfolio_panes.dart';
 import '../../utils/center_toast.dart';
 import '../common/app_borders.dart';
 import '../common/app_tap_surface.dart';
@@ -120,9 +121,12 @@ class CryptoPageState extends State<CryptoPage>
     return total;
   }
 
-  String _decimal(Decimal? value) => value == null
+  String _decimal(Decimal? value, {bool grouped = true}) => value == null
       ? '--'
-      : CurrencyUtil.localizeNumericText(value.truncate(scale: 8).toString());
+      : CurrencyUtil.localizeNumericText(
+          value.truncate(scale: 8).toString(),
+          grouped: grouped,
+        );
 
   String _money(Decimal? usd) {
     if (usd == null) return L10n.t('cryptoUnknown');
@@ -135,7 +139,7 @@ class CryptoPageState extends State<CryptoPage>
     if (rawRate == null) return L10n.t('exchangeRateCannotValue');
     final rate = Decimal.parse(rawRate.toString());
     return CurrencyUtil.moneyFromNumericText(
-      _decimal(usd * rate),
+      (usd * rate).truncate(scale: 8).toString(),
       widget.currency,
     );
   }
@@ -154,34 +158,38 @@ class CryptoPageState extends State<CryptoPage>
         if (DemoScope.read(context) == null && !ProService.instance.isPro) {
           return const ProGate();
         }
-        final connections = widget.store.connections;
-        final selected = connections
-            .where((c) => _connection == null || c.id == _connection)
-            .toList();
-        final snapshots = connections
-            .map((c) => widget.store.snapshot(c.id))
-            .whereType<CryptoSnapshot>()
-            .toList();
-        final total = snapshots.fold<Decimal>(
-          Decimal.zero,
-          (v, s) => v + s.totalUsd,
-        );
-        final content = <Widget>[
-          for (final c in selected) ...[
-            const SizedBox(height: AppLayout.sectionGap),
-            _connectionStatus(c),
-            ..._connectionDetails(c, last: c == selected.last),
-          ],
-        ];
-        final trailingEmpty =
-            content.isNotEmpty && content.last is _CryptoEmptyResults;
-        return RefreshIndicator(
-          onRefresh: _manualRefresh,
-          color: AppColors.accent,
-          backgroundColor: AppColors.surface,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
+        return LayoutBuilder(
+          builder: (context, box) {
+            final connections = widget.store.connections;
+            final wide =
+                connections.isNotEmpty && PortfolioPanes.fits(context, box);
+            final active = connections.any((c) => c.id == _connection)
+                ? _connection
+                : null;
+            final selected = connections
+                .where((c) => active == null || c.id == active)
+                .toList();
+            final snapshots = connections
+                .map((c) => widget.store.snapshot(c.id))
+                .whereType<CryptoSnapshot>()
+                .toList();
+            final total = snapshots.fold<Decimal>(
+              Decimal.zero,
+              (v, s) => v + s.totalUsd,
+            );
+            final content = <Widget>[
+              for (final c in selected) ...[
+                const SizedBox(height: AppLayout.sectionGap),
+                _connectionStatus(
+                  c,
+                  showTotal: active != null && connections.length > 1,
+                ),
+                ..._connectionDetails(c, last: c == selected.last),
+              ],
+            ];
+            final trailingEmpty =
+                content.isNotEmpty && content.last is _CryptoEmptyResults;
+            final overview = <Widget>[
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 sliver: SliverToBoxAdapter(
@@ -192,6 +200,8 @@ class CryptoPageState extends State<CryptoPage>
                         gradient: CryptoStyle.summaryGradient,
                         borderColor: CryptoStyle.border(CryptoStyle.lead),
                         child: PortfolioSummaryContent(
+                          titleLabel:
+                              "${L10n.t('cryptoAll')} · ${L10n.t('assetTotalAssets')}",
                           usesExchangeRates:
                               widget.currency != 'USD' &&
                               snapshots.any(
@@ -275,6 +285,26 @@ class CryptoPageState extends State<CryptoPage>
                   ),
                 ),
               ),
+              if (wide) ...[
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  sliver: SliverList.list(
+                    children: [
+                      if (connections.length > 1)
+                        _accountOption(null, L10n.t('cryptoAll'), active),
+                      for (final c in connections)
+                        _accountOption(
+                          c,
+                          '${cryptoExchangeName(c.exchange)} · ${c.name}',
+                          active,
+                        ),
+                    ],
+                  ),
+                ),
+                PortfolioPanes.bottomInset(context),
+              ],
+            ];
+            final details = <Widget>[
               if (connections.isEmpty)
                 SliverEmptyState(
                   bottomInset: FloatingBottomBar.contentInset(context),
@@ -289,10 +319,10 @@ class CryptoPageState extends State<CryptoPage>
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverList.list(
                     children: [
-                      const SizedBox(height: AppLayout.sectionGap),
-                      if (connections.length > 1)
+                      if (!wide) const SizedBox(height: AppLayout.sectionGap),
+                      if (!wide && connections.length > 1)
                         AppFilterDropdown<String>(
-                          value: _connection,
+                          value: active,
                           items: [
                             DropdownMenuItem(
                               value: null,
@@ -316,7 +346,7 @@ class CryptoPageState extends State<CryptoPage>
                           ],
                           onChanged: (v) => setState(() => _connection = v),
                         ),
-                      if (connections.length > 1)
+                      if (!wide && connections.length > 1)
                         const SizedBox(height: AppLayout.sectionGap),
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
@@ -411,10 +441,50 @@ class CryptoPageState extends State<CryptoPage>
                     ),
                   ),
               ],
-            ],
-          ),
+            ];
+            return PortfolioPanes(
+              onRefresh: _manualRefresh,
+              slivers: wide ? overview : [...overview, ...details],
+              details: wide ? details : null,
+              detailKey: ValueKey(active),
+            );
+          },
         );
       },
+    );
+  }
+
+  Widget _accountOption(
+    ExchangeConnection? connection,
+    String label,
+    String? active,
+  ) {
+    final selected =
+        connection?.id == active || widget.store.connections.length == 1;
+    return ListTile(
+      key: ValueKey('account-option-${connection?.id}'),
+      selected: selected,
+      selectedColor: AppColors.accent,
+      selectedTileColor: AppColors.accent.withValues(alpha: .08),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      title: Text(label, style: TextStyles.subtitle),
+      subtitle: connection == null ? null : _accountTotal(connection),
+      trailing: selected ? Icon(Icons.check, color: AppColors.accent) : null,
+      onTap: () => setState(() => _connection = connection?.id),
+    );
+  }
+
+  Widget _accountTotal(ExchangeConnection c) {
+    final snapshot = widget.store.snapshot(c.id);
+    final known =
+        widget.store.storageError == null &&
+        !widget.store.errors.containsKey(c.id) &&
+        snapshot != null &&
+        snapshot.complete;
+    return SensitiveText(
+      _summaryMoney(known ? snapshot.totalUsd : null),
+      style: TextStyles.body13,
+      fitWidth: true,
     );
   }
 
@@ -439,7 +509,7 @@ class CryptoPageState extends State<CryptoPage>
     ];
   }
 
-  Widget _connectionStatus(ExchangeConnection c) {
+  Widget _connectionStatus(ExchangeConnection c, {required bool showTotal}) {
     final error = widget.store.errors[c.id];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -467,22 +537,33 @@ class CryptoPageState extends State<CryptoPage>
               ),
             ),
             const SizedBox(width: 8),
-            Expanded(child: Text(c.name, style: TextStyles.subtitle)),
-            IconButton(
-              tooltip: L10n.t('cryptoRemove'),
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints.tightFor(width: 34, height: 34),
-              style: IconButton.styleFrom(
-                fixedSize: const Size.square(34),
-                minimumSize: Size.zero,
-                padding: EdgeInsets.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(c.name, style: TextStyles.subtitle),
+                  if (showTotal) _accountTotal(c),
+                ],
               ),
-              onPressed: () => _remove(c),
-              icon: Icon(
-                Icons.link_off,
-                color: AppColors.textSecondary,
-                size: 20,
+            ),
+            PopupMenuButton<String>(
+              key: ValueKey('account-menu-${c.id}'),
+              tooltip: L10n.t('opMoreActions'),
+              color: AppColors.surfaceMenu,
+              padding: EdgeInsets.zero,
+              onSelected: (_) => _remove(c),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: 'remove',
+                  child: Text(
+                    L10n.t('cryptoRemove'),
+                    style: TextStyles.body13.copyWith(color: AppColors.danger),
+                  ),
+                ),
+              ],
+              child: SizedBox.square(
+                dimension: 44,
+                child: Icon(Icons.more_horiz, color: AppColors.textSecondary),
               ),
             ),
           ],
@@ -609,7 +690,7 @@ class CryptoPageState extends State<CryptoPage>
               ),
               _row(
                 L10n.t('cryptoQuantity'),
-                '${_decimal(p.quantity)} ${p.unit == 'contracts' ? L10n.t('cryptoUnitContracts') : p.unit}',
+                '${_decimal(p.quantity, grouped: p.unit != 'contracts')} ${p.unit == 'contracts' ? L10n.t('cryptoUnitContracts') : p.unit}',
               ),
               _row(
                 L10n.t('cryptoMarkPrice'),
@@ -689,20 +770,30 @@ class CryptoPageState extends State<CryptoPage>
         }
 
         final labelText = Text(label, style: labelStyle);
+        final valueWidth = textWidth(value, valueStyle);
+        // 超长金额单独占一行时，让单位从下一行开始，避免末尾空格溢出。
+        final separator = value.lastIndexOf(' ');
+        final display =
+            separator > 0 &&
+                valueWidth > constraints.maxWidth &&
+                textWidth(value.substring(0, separator), valueStyle) >
+                    constraints.maxWidth
+            ? value.replaceRange(separator, separator + 1, '\n')
+            : value;
         final Widget valueText = sensitive
             ? SensitiveText(
-                value,
+                display,
                 textAlign: TextAlign.end,
                 style: valueStyle,
                 softWrap: true,
               )
             : Text(
-                value,
+                display,
                 textAlign: TextAlign.end,
                 style: valueStyle,
                 softWrap: true,
               );
-        if (textWidth(label, labelStyle) + 8 + textWidth(value, valueStyle) >
+        if (textWidth(label, labelStyle) + 8 + valueWidth >
             constraints.maxWidth) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

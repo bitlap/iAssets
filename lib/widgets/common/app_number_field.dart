@@ -1,5 +1,3 @@
-import 'package:intl/intl.dart';
-import '../../l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app_colors.dart';
@@ -19,7 +17,6 @@ class LocalizedDecimalInputFormatter extends TextInputFormatter {
     if (newValue.composing.isValid && !newValue.composing.isCollapsed) {
       return newValue;
     }
-    final symbols = NumberFormat.decimalPattern(L10n.intlLocale).symbols;
     final digits = String.fromCharCodes(
       newValue.text.runes.map((rune) {
         for (final zero in [0x0660, 0x06f0, 0x0966, 0x09e6, 0x0e50, 0xff10]) {
@@ -28,18 +25,16 @@ class LocalizedDecimalInputFormatter extends TextInputFormatter {
         return rune == 0x066b ? 0x2e : rune;
       }),
     );
-    // 不移除千位分隔符，避免粘贴金额时误改数量级。
-    if (digits.contains(',') && symbols.DECIMAL_SEP != ',') return oldValue;
-    final normalized = digits.replaceAll(',', '.');
-    final inserted = newValue.text.length - oldValue.text.length;
-    final replacesSelection = !oldValue.selection.isCollapsed;
-    if (symbols.GROUP_SEP == '.' &&
-        (oldValue.text.isEmpty || inserted > 1 || replacesSelection) &&
-        RegExp(
-          r'^\d{1,3}(?:\.\d{3})+$',
-        ).hasMatch(digits.replaceFirst(RegExp(r'^-'), ''))) {
-      return oldValue;
+    // 部分数字键盘只有逗号键。只转换单键输入，避免把粘贴的 1,234 误读为 1.234。
+    if (digits.contains(',')) {
+      final selection = oldValue.selection;
+      final start = selection.isValid ? selection.start : oldValue.text.length;
+      final end = selection.isValid ? selection.end : start;
+      if (newValue.text != oldValue.text.replaceRange(start, end, ',')) {
+        return oldValue;
+      }
     }
+    final normalized = digits.replaceAll(',', '.');
     return RegExp(
           allowNegative ? r'^-?\d*\.?\d*$' : r'^\d*\.?\d*$',
         ).hasMatch(normalized)

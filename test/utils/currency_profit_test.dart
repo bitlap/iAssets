@@ -58,46 +58,45 @@ void main() {
     );
     expect(
       CurrencyUtil.moneyFromNumericText('+1856.41924497', 'HKD'),
-      r'+HK$1856.41924497',
+      r'+HK$1,856.41924497',
     );
     expect(CurrencyUtil.moneyFromNumericText('-1e-18', 'EUR'), '-€1e-18');
     expect(CurrencyUtil.formatDecimal(-339.36), '-339.36');
     expect(ProfitUtil.amount(-339.36), '-339.36');
     expect(ProfitUtil.percent(-3.39), '-3.39%');
   });
-  test('money keeps localized digits and compact units in all languages', () {
+  test('money uses fixed digits and only two sets of compact units', () {
     for (final lang in L10n.languages.keys) {
       L10n.applyLanguage(lang);
       expect(
         CurrencyUtil.formatMoney(-339.36, 'USD'),
-        '-\$${CurrencyUtil.formatDecimal(339.36)}',
+        r'-$339.36',
         reason: lang,
       );
       expect(
         CurrencyUtil.formatMoney(-1500000, 'USD', compact: true),
-        '-\$${CurrencyUtil.formatCompact(1500000)}',
+        lang == L10n.langZh ? r'-$150万' : r'-$1.5M',
         reason: lang,
       );
     }
   });
   test(
-    'exact decimal display localizes separators without losing precision',
+    'exact decimal display keeps standard separators without losing precision',
     () {
       L10n.applyLanguage('fr');
       expect(
         CurrencyUtil.localizeNumericText('1856.41924497'),
-        '1856,41924497',
+        '1856.41924497',
       );
       expect(
         CurrencyUtil.moneyFromNumericText('-0.00000001', 'USD'),
-        r'-$0,00000001',
+        r'-$0.00000001',
       );
       expect(
         CurrencyUtil.localizeNumericText('9999999999999999.12345678'),
-        '9999999999999999,12345678',
+        '9999999999999999.12345678',
       );
       L10n.applyLanguage('ar');
-      // intl 的通用 ar 区域默认使用拉丁数字，与现有金额格式保持一致。
       expect(CurrencyUtil.localizeNumericText('12.34'), '12.34');
       expect(CurrencyUtil.formatInput(12.34), '12.3400');
       expect(CurrencyUtil.localizeNumericText('--'), '--');
@@ -113,7 +112,7 @@ void main() {
     );
   });
   for (final entry in <double, String>{
-    99999: '99999.00',
+    99999: '99,999.00',
     100000: '100K',
     150000: '150K',
     1000000: '1M',
@@ -128,7 +127,7 @@ void main() {
   }
   test('simplified Chinese switches to 万 and 亿 at configured thresholds', () {
     L10n.applyLanguage(L10n.langZh);
-    expect(CurrencyUtil.formatCompact(999999), '999999.00');
+    expect(CurrencyUtil.formatCompact(999999), '999,999.00');
     expect(CurrencyUtil.formatCompact(1000000), '100万');
     expect(CurrencyUtil.formatCompact(1500000), '150万');
     expect(CurrencyUtil.formatCompact(100000000), '1亿');

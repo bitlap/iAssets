@@ -222,6 +222,7 @@ const Map<String, String> stringsHe = {
   "sortAscending": "עולה",
   "sortDescending": "יורד",
   "feedbackLabel": "משוב",
+  "rateAppLabel": "דירוג האפליקציה",
   "openSourceLabel": "רישיונות קוד פתוח",
   "versionLabel": "גרסה",
   "feedbackTitle": "משוב",

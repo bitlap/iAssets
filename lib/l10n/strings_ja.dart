@@ -210,6 +210,7 @@ const Map<String, String> stringsJa = {
   "sortAscending": "昇順",
   "sortDescending": "降順",
   "feedbackLabel": "フィードバック",
+  "rateAppLabel": "アプリを評価する",
   "openSourceLabel": "オープンソースライセンス",
   "versionLabel": "バージョン",
   "feedbackTitle": "フィードバック",

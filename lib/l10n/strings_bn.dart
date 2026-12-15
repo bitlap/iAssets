@@ -229,6 +229,7 @@ const Map<String, String> stringsBn = {
   "sortAscending": "আরোহী",
   "sortDescending": "অবরোহী",
   "feedbackLabel": "প্রতিক্রিয়া",
+  "rateAppLabel": "অ্যাপটিকে রেট দিন",
   "openSourceLabel": "ওপেন সোর্স লাইসেন্স",
   "versionLabel": "সংস্করণ",
   "feedbackTitle": "প্রতিক্রিয়া",

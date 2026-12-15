@@ -532,7 +532,7 @@ void main() {
           await drainTestStorage(tester);
           await tester.pumpAndSettle();
           if (w is AssetHeader) {
-            await tester.tap(find.byIcon(Icons.help_outline));
+            await tester.tap(find.text(L10n.t('assetPositionRatioLabel')));
             await tester.pumpAndSettle();
             await tester.ensureVisible(find.text(L10n.t('fxCurrency')));
             await tester.pumpAndSettle();

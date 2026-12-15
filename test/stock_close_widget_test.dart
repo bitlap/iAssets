@@ -1,3 +1,4 @@
+import 'package:assets/widgets/stock/closed_positions_page.dart';
 import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
@@ -8,6 +9,8 @@ import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
+import 'package:assets/widgets/stock/stock_list_header.dart';
+import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,114 +29,151 @@ void main() {
     await SettingsService.reload();
   });
 
-  testWidgets('closing a position removes it from holdings and totals', (
-    tester,
-  ) async {
-    await tester.runAsync(() async {
-      await IcloudStorage.saveStocks(
-        [stock()],
-        {
-          'TEST': [trade()],
-        },
-        {
-          'TEST': [dividend()],
-        },
-      );
-    });
+  for (final wide in [false, true]) {
+    testWidgets('平仓后移出持仓、保留平仓记录并可重新开仓，双栏 $wide', (tester) async {
+      if (wide) {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(1024, 1500);
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+      }
+      await tester.runAsync(() async {
+        await IcloudStorage.commitStocks(
+          [stock()],
+          {
+            'TEST': [trade()],
+          },
+          {
+            'TEST': [dividend()],
+          },
+          base: await IcloudStorage.loadStockSnapshot(),
+          closed: [],
+        );
+      });
 
-    final key = GlobalKey<StockPortfolioPageState>();
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(body: StockPortfolioPage(key: key)),
-      ),
-    );
-    for (var i = 0; i < 1000 && key.currentState!.stocks.isEmpty; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 1)),
+      final key = GlobalKey<StockPortfolioPageState>();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: StockPortfolioPage(key: key)),
+        ),
+      );
+      for (var i = 0; i < 1000 && key.currentState!.stocks.isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 1)),
+        );
+        await tester.pump();
+      }
+      expect(key.currentState!.stocks, hasLength(1));
+      expect(key.currentState!.closedPositions, isEmpty);
+      await tester.pump();
+      final header = find.byType(StockListHeader);
+      final market = key.currentState!.stocks.single.marketType;
+      await tester.tap(
+        find.descendant(
+          of: header,
+          matching: find.text(MarketUtil.marketLabel(market)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.widget<StockListHeader>(header).filterMarket, market);
+      expect(find.byType(StockCard), findsOneWidget);
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(StockCard),
+          matching: find.text('TEST'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      // Sliver 滚动完成并稳定布局后再点击，避免点到视口外的旧坐标。
+      await tester.ensureVisible(find.byIcon(Icons.more_horiz));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.more_horiz));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(StockConfig.opReducePosition));
+      await tester.pumpAndSettle();
+      final dialog = find.byType(EditStockDialog);
+      expect(dialog, findsOneWidget);
+      await tester.enterText(
+        find.descendant(of: dialog, matching: find.byType(TextField)).at(1),
+        '10',
       );
       await tester.pump();
-    }
-    expect(key.currentState!.stocks, hasLength(1));
-    await tester.pump();
-    expect(find.byType(StockCard), findsOneWidget);
-
-    await tester.tap(
-      find.descendant(of: find.byType(StockCard), matching: find.text('TEST')),
-    );
-    await tester.pumpAndSettle();
-    // Sliver 滚动完成并稳定布局后再点击，避免点到视口外的旧坐标。
-    await tester.ensureVisible(find.byIcon(Icons.more_horiz));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.more_horiz));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(StockConfig.opReducePosition));
-    await tester.pumpAndSettle();
-    final dialog = find.byType(EditStockDialog);
-    expect(dialog, findsOneWidget);
-    await tester.enterText(
-      find.descendant(of: dialog, matching: find.byType(TextField)).at(1),
-      '10',
-    );
-    await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('trade-submit')));
-    await tester.pumpAndSettle();
-    expect(find.textContaining(StockConfig.closeArchiveHint), findsNWidgets(2));
-    await tester.tap(find.text(AppConfig.btnCancel).last);
-    await tester.pumpAndSettle();
-    expect(key.currentState!.stocks, hasLength(1));
-
-    await tester.pump();
-
-    await tester.tap(find.byKey(const ValueKey('trade-submit')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(StockConfig.opClosePosition).last);
-    for (var i = 0; i < 1000 && key.currentState!.stocks.isNotEmpty; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 1)),
+      await tester.tap(find.byKey(const ValueKey('trade-submit')));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining(StockConfig.closeArchiveHint),
+        findsNWidgets(2),
       );
-      await tester.pump(const Duration(milliseconds: 20));
-    }
-    await tester.pumpAndSettle();
+      await tester.tap(find.text(AppConfig.btnCancel).last);
+      await tester.pumpAndSettle();
+      expect(key.currentState!.stocks, hasLength(1));
 
-    expect(key.currentState!.stocks, isEmpty);
-    expect(key.currentState!.totalAssets, 0);
-    final archived = key.currentState!.closedPositions.single;
-    expect(archived.operations, hasLength(2));
-    expect(archived.sale.action, TradeAction.close);
-    expect(archived.dividends, hasLength(1));
-    await tester.tap(find.byKey(const ValueKey('closed-positions')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('TEST company'));
-    await tester.pumpAndSettle();
-    expect(find.text(L10n.t('closedDetails')), findsOneWidget);
-    await tester.tap(find.text(L10n.t('reopenPosition')));
-    await tester.pumpAndSettle();
-    final inputs = find.descendant(
-      of: find.byType(TradeEntrySheet),
-      matching: find.byType(TextField),
-    );
-    expect(tester.widget<TextField>(inputs.first).controller!.text, isEmpty);
-    await tester.enterText(inputs.first, '25');
-    await tester.enterText(inputs.at(1), '3');
-    await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('trade-submit')));
-    for (var i = 0; i < 1000 && key.currentState!.stocks.isEmpty; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 2)),
+      await tester.pump();
+
+      await tester.tap(find.byKey(const ValueKey('trade-submit')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(StockConfig.opClosePosition).last);
+      for (var i = 0; i < 1000 && key.currentState!.stocks.isNotEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 1)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      await tester.pumpAndSettle();
+
+      expect(key.currentState!.stocks, isEmpty);
+      expect(tester.widget<StockListHeader>(header).filterMarket, isNull);
+      expect(tester.widget<StockListHeader>(header).heldMarkets, isEmpty);
+      expect(key.currentState!.totalAssets, 0);
+      final archived = key.currentState!.closedPositions.single;
+      expect(archived.operations, hasLength(2));
+      expect(archived.sale.action, TradeAction.close);
+      expect(archived.dividends, hasLength(1));
+      final entry = find.byKey(const ValueKey('closed-positions'));
+      if (wide) {
+        expect(entry, findsNothing);
+      } else {
+        await tester.tap(entry);
+        await tester.pumpAndSettle();
+      }
+      expect(find.byType(ClosedPositionsPage), findsOneWidget);
+      await tester.tap(find.text('TEST company'));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('closedDetails')), findsOneWidget);
+      await tester.tap(find.text(L10n.t('reopenPosition')));
+      await tester.pumpAndSettle();
+      final inputs = find.descendant(
+        of: find.byType(TradeEntrySheet),
+        matching: find.byType(TextField),
       );
-      await tester.pump(const Duration(milliseconds: 20));
-    }
-    await tester.pumpAndSettle();
-    expect(find.byType(StockCard), findsOneWidget);
-    expect(key.currentState!.stocks.single.shares, 3);
-    expect(
-      key.currentState!.operationRecords['TEST']!.single.action,
-      TradeAction.open,
-    );
-    expect(key.currentState!.dividendRecords, isEmpty);
-    expect(key.currentState!.closedPositions.single.id, archived.id);
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 4));
-    await drainTestStorage(tester);
-  });
+      expect(tester.widget<TextField>(inputs.first).controller!.text, isEmpty);
+      await tester.enterText(inputs.first, '25');
+      await tester.enterText(inputs.at(1), '3');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('trade-submit')));
+      for (var i = 0; i < 1000 && key.currentState!.stocks.isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 2)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      await tester.pumpAndSettle();
+      expect(find.byType(StockCard), findsOneWidget);
+      expect(
+        find.byType(ClosedPositionsPage),
+        wide ? findsOneWidget : findsNothing,
+      );
+      expect(key.currentState!.stocks.single.shares, 3);
+      expect(
+        key.currentState!.operationRecords['TEST']!.single.action,
+        TradeAction.open,
+      );
+      expect(key.currentState!.dividendRecords, isEmpty);
+      expect(key.currentState!.closedPositions.single.id, archived.id);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 4));
+      await drainTestStorage(tester);
+    });
+  }
 }

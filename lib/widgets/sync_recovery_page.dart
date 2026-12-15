@@ -169,7 +169,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       return L10n.t(value ? 'activityEnabled' : 'activityDisabled');
     }
     if (value is num) {
-      final format = NumberFormat.decimalPattern(L10n.intlLocale)
+      final format = NumberFormat.decimalPattern(CurrencyUtil.numberLocale)
         ..maximumFractionDigits = 16;
       return format.format(value);
     }

@@ -30,7 +30,7 @@ enum TradeEntryMode { open, add, reduce, dividend }
 
 // 沿用四位展示；公告及实际到账有更多小数时保留，不在预填或编辑时截断。
 String _dividendInput(double value) =>
-    NumberFormat('0.0000############', 'en_US').format(value);
+    NumberFormat('0.0000############', CurrencyUtil.numberLocale).format(value);
 
 /// 开仓、加仓、减仓和派息共用的记录表单。
 /// 行情仅供参考，后台刷新不得覆盖用户输入。

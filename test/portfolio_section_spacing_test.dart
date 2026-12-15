@@ -1,3 +1,4 @@
+import 'package:assets/widgets/stock/closed_positions_page.dart';
 import 'package:assets/config/stock_config.dart';
 import 'dart:io';
 
@@ -91,6 +92,41 @@ void main() {
         expect(tester.widget<StockCard>(cards.first).isExpanded, isFalse);
         expect(surface(0).top - header.bottom, closeTo(8, .01));
         expect(surface(1).top - surface(0).bottom, closeTo(4, .01));
+        final details = find.byType(StockDetails);
+        final history = find.byType(ClosedPositionsPage);
+        final entry = find.byKey(const ValueKey('closed-positions'));
+        expect(details, findsNothing);
+        expect(
+          tester.widgetList<StockCard>(cards).every((c) => !c.isExpanded),
+          isTrue,
+        );
+        if (width == 1024 && scale == 1) {
+          expect(entry, findsNothing);
+          final right = tester.getRect(history);
+          expect(right.left, greaterThan(surface(0).right));
+          final search = find.descendant(
+            of: history,
+            matching: find.byType(TextField),
+          );
+          await tester.enterText(search, 'AAA');
+          await tester.pumpAndSettle();
+          await tester.tap(cards.last);
+          await tester.pumpAndSettle();
+          expect(tester.getRect(details).right, lessThan(right.left));
+          expect(tester.getRect(history), right);
+          expect(tester.widget<StockCard>(cards.last).isExpanded, isTrue);
+          expect(
+            find.descendant(of: history, matching: find.text('AAA')),
+            findsOneWidget,
+          );
+          await tester.tap(cards.last);
+          await tester.pumpAndSettle();
+          expect(details, findsNothing);
+          expect(tester.getRect(history), right);
+        } else {
+          expect(history, findsNothing);
+          expect(entry, findsOneWidget);
+        }
         expect(tester.takeException(), isNull);
       }
     }

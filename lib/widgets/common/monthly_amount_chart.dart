@@ -13,12 +13,16 @@ class MonthlyAmountChart extends StatefulWidget {
   final List<double> values;
   final List<String> amounts;
   final Color? color;
+  final int? selectedMonth;
+  final ValueChanged<int>? onSelected;
   const MonthlyAmountChart({
     super.key,
     required this.year,
     required this.values,
     required this.amounts,
     this.color,
+    this.selectedMonth,
+    this.onSelected,
   }) : assert(values.length == 12 && amounts.length == 12);
 
   @override
@@ -45,6 +49,7 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
             Expanded(
               child: Semantics(
                 button: true,
+                selected: !hidden && widget.selectedMonth == i,
                 label:
                     '${DateFormat.MMMM(L10n.intlLocale).format(DateTime(widget.year, i + 1))}: ${hidden ? '••••' : widget.amounts[i]}',
                 child: InkWell(
@@ -52,6 +57,7 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
                   onTap: hidden
                       ? null
                       : () {
+                          widget.onSelected?.call(i);
                           Tooltip.dismissAllToolTips();
                           _monthTooltips[i].currentState
                               ?.ensureTooltipVisible();
@@ -109,7 +115,13 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
                           NumberFormat.decimalPattern(
                             L10n.intlLocale,
                           ).format(i + 1),
-                          style: TextStyles.caption,
+                          style: !hidden && widget.selectedMonth == i
+                              ? TextStyles.caption.copyWith(
+                                  color: widget.color ?? AppColors.accent,
+                                  decoration: TextDecoration.underline,
+                                  fontWeight: FontWeight.bold,
+                                )
+                              : TextStyles.caption,
                         ),
                       ),
                     ],

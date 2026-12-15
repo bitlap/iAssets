@@ -82,6 +82,12 @@ class _CompanyActionCarouselState extends State<CompanyActionCarousel> {
   @override
   Widget build(BuildContext context) {
     if (widget.items.isEmpty) return const SizedBox.shrink();
+    if (widget.items.length == 1 && widget.items.single.compactDividend) {
+      return Padding(
+        padding: const EdgeInsets.only(top: AppLayout.listItemGap),
+        child: CompanyActionNotice(item: widget.items.single, compact: true),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(top: AppLayout.listItemGap),
       child: LayoutBuilder(

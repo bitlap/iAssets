@@ -17,12 +17,14 @@ import '../../utils/asset_calculator.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
+import '../common/portfolio_panes.dart';
 import '../common/sensitive_text.dart';
 import '../../utils/center_toast.dart';
 
 class AssetActivityPage extends StatefulWidget {
   final String? assetId;
-  const AssetActivityPage({super.key, this.assetId});
+  final List<AssetBase>? inlineAssets;
+  const AssetActivityPage({super.key, this.assetId, this.inlineAssets});
   @override
   State<AssetActivityPage> createState() => _AssetActivityPageState();
 }
@@ -41,35 +43,52 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     _load();
   }
 
-  Future<void> _load({bool notify = false}) async {
+  @override
+  void didUpdateWidget(AssetActivityPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(widget.inlineAssets, oldWidget.inlineAssets)) {
+      _load(useSnapshot: true);
+    }
+  }
+
+  int _generation = 0;
+
+  Future<void> _load({bool notify = false, bool useSnapshot = false}) async {
+    final generation = ++_generation;
     try {
       // 筛选也包含尚无操作记录的现有资产，查看记录不触发自动转存。
       final demo = DemoScope.read(context);
-      final assets = await (demo?.loadAssets ?? IcloudStorage.loadAssets)(
-        renewDeposits: false,
-      );
+      final assets =
+          widget.inlineAssets ??
+          await (demo?.loadAssets ?? IcloudStorage.loadAssets)(
+            renewDeposits: false,
+          );
+      // 左栏保存或刷新后，直接使用该次读取的记录副本，避免再次访问存储。
+      final snapshot = widget.inlineAssets == null || !useSnapshot
+          ? null
+          : IcloudStorage.assetSnapshotFor(assets);
       final records =
+          snapshot?.activity.toList() ??
           await (demo?.loadAssetActivity ?? IcloudStorage.loadAssetActivity)();
+      if (!mounted || generation != _generation) return;
       records.removeWhere((row) => row.action == DepositTerm.action);
       records.sort((a, b) => b.time.compareTo(a.time));
-      if (mounted) {
-        setState(() {
-          _records = records;
-          _currentAssets = assets;
-          if (_asset != null &&
-              !assets.any((a) => a.id == _asset) &&
-              !records.any((r) => r.assetId == _asset)) {
-            _asset = null;
-          }
-          _loading = false;
-          _failed = false;
-        });
-      }
-      if (notify && mounted) {
+      setState(() {
+        _records = records;
+        _currentAssets = assets;
+        if (_asset != null &&
+            !assets.any((a) => a.id == _asset) &&
+            !records.any((r) => r.assetId == _asset)) {
+          _asset = null;
+        }
+        _loading = false;
+        _failed = false;
+      });
+      if (notify) {
         CenterToast.success(context, L10n.t('operationCompleted'));
       }
     } catch (error) {
-      if (mounted) {
+      if (mounted && generation == _generation) {
         if (notify) CenterToast.failure(context, error);
         setState(() {
           _loading = false;
@@ -89,7 +108,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
   String _amount(Map<String, dynamic>? data) {
     if (data == null) return '—';
     final asset = AssetBase.fromJson(data);
-    return '${CurrencyUtil.formatDecimal(AssetCalculator.getAssetValue(asset, asset.currency))} ${asset.currency}';
+    return '${CurrencyUtil.formatDecimal(AssetCalculator.getAssetValue(asset, asset.currency), grouped: true)} ${asset.currency}';
   }
 
   String _category(Map<String, dynamic> data) {
@@ -167,13 +186,14 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
               (selectedName == null || assets[r.assetId] == selectedName),
         )
         .toList();
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(L10n.t('activityTitle'), style: TextStyles.appBarTitle),
-      ),
-      body: RefreshIndicator(
+    final embedded = widget.inlineAssets != null;
+    return PortfolioHistory(
+      title: L10n.t('activityTitle'),
+      embedded: embedded,
+      child: RefreshIndicator(
         onRefresh: () => _load(notify: true),
         child: CustomScrollView(
+          primary: embedded ? false : null,
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverToBoxAdapter(
@@ -225,21 +245,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                           field(
                             AppFilterDropdown<int>(
                               value: _days,
-                              items: [
-                                for (final days in [30, 0])
-                                  DropdownMenuItem(
-                                    value: days,
-                                    child: Text(
-                                      L10n.t(
-                                        days == 30
-                                            ? 'activityLast30'
-                                            : 'activityAllTime',
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                              ],
+                              items: PortfolioHistory.timeRangeItems,
                               onChanged: (value) =>
                                   setState(() => _days = value ?? 30),
                             ),
@@ -501,11 +507,17 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           : key == 'principal' || key == 'nav'
           ? ' $currency'
           : '';
-      return '${CurrencyUtil.formatDecimal(value.toDouble(), digits: key == 'shares' || key == 'nav'
-          ? 4
-          : key == 'durationMonths'
-          ? 0
-          : 2)}$unit';
+      final digits = switch (key) {
+        'shares' || 'nav' => 4,
+        'durationMonths' => 0,
+        _ => 2,
+      };
+      final number = CurrencyUtil.formatDecimal(
+        value.toDouble(),
+        digits: digits,
+        grouped: key == 'principal' || key == 'nav' || key == 'balance',
+      );
+      return '$number$unit';
     }
     return value.toString();
   }

@@ -138,7 +138,7 @@ void main() {
   );
 
   testWidgets(
-    'rollover can use actual bank proceeds and a new local-format rate',
+    'French rollover ignores comma pastes and saves dot decimals for proceeds and rate',
     (tester) async {
       L10n.applyLanguage('fr');
       TimeDeposit? saved;
@@ -160,8 +160,15 @@ void main() {
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).at(1), '1299,32');
-      await tester.enterText(find.byType(TextField).at(2), '3,65');
+      final amount = find.byType(TextField).at(1);
+      final rate = find.byType(TextField).at(2);
+      final originalRate = tester.widget<TextField>(rate).controller!.text;
+      await tester.enterText(amount, '1,299');
+      await tester.enterText(rate, '3,65');
+      expect(tester.widget<TextField>(amount).controller!.text, '1030.0000');
+      expect(tester.widget<TextField>(rate).controller!.text, originalRate);
+      await tester.enterText(amount, '1299.32');
+      await tester.enterText(rate, '3.65');
       await tester.ensureVisible(find.text(L10n.t('btnSave')));
       await tester.pump();
       await tester.tap(find.text(L10n.t('btnSave')));
@@ -311,7 +318,7 @@ void main() {
     await tester.tap(find.text(L10n.t('btnSave')));
     await settleStorage(tester);
     expect(find.text(L10n.t('operationStorageError')), findsWidgets);
-    expect(find.text(r'$1030.00'), findsWidgets);
+    expect(find.text(r'$1,030.00'), findsWidgets);
     blocker.deleteSync();
     File(backup).renameSync(file.path);
     await tester.runAsync(() async {

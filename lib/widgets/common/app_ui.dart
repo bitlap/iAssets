@@ -314,6 +314,7 @@ class FilterPill extends StatelessWidget {
   final IconData? trailingIcon;
   final Color? color;
   final Color? selectionColor;
+  final bool compact;
   final Color? borderColor;
 
   const FilterPill({
@@ -324,6 +325,7 @@ class FilterPill extends StatelessWidget {
     this.trailingIcon,
     this.color,
     this.selectionColor,
+    this.compact = false,
     this.borderColor,
   });
 
@@ -340,7 +342,10 @@ class FilterPill extends StatelessWidget {
       child: AnimatedContainer(
         duration: AppButtonStyle.duration(context),
         constraints: const BoxConstraints(minHeight: 44),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? 6 : 12,
+          vertical: 6,
+        ),
         decoration: BoxDecoration(
           color: selected && solidSelection
               ? AppColors.primaryButton
@@ -360,6 +365,7 @@ class FilterPill extends StatelessWidget {
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Flexible(
               child: Text(

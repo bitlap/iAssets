@@ -211,6 +211,7 @@ const Map<String, String> stringsKo = {
   "sortAscending": "오름차순",
   "sortDescending": "내림차순",
   "feedbackLabel": "피드백",
+  "rateAppLabel": "앱 평가하기",
   "openSourceLabel": "오픈 소스 라이선스",
   "versionLabel": "버전",
   "feedbackTitle": "피드백",

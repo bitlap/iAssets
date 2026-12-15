@@ -5,12 +5,61 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/common/app_ui.dart';
-import 'package:assets/widgets/stock/stock_style.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
+import 'package:assets/widgets/stock/stock_style.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:assets/models/stock_model.dart';
 
 void main() {
+  testWidgets('只显示全部和已持仓市场，无额外下拉菜单，保留市场颜色', (tester) async {
+    L10n.applyLanguage('zh');
+    String? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (_, setState) => StockListHeader(
+              sortColumn: 'name',
+              sortAscending: true,
+              onColumnTap: (_) {},
+              filterMarket: selected,
+              onMarketChanged: (v) => setState(() => selected = v),
+              heldMarkets: const {MarketUtil.exchangeNASDAQ},
+            ),
+          ),
+        ),
+      ),
+    );
+    final outside = find.text(MarketUtil.marketLabel(MarketUtil.exchangeNYSE));
+    expect(
+      find.text(MarketUtil.marketLabel(MarketUtil.exchangeNASDAQ)),
+      findsOneWidget,
+    );
+    expect(outside, findsNothing);
+    expect(find.byType(FilterPill), findsNWidgets(2));
+    expect(find.byType(PopupMenuButton<String>), findsNothing);
+    expect(find.text(L10n.t('filterMarketTitle')), findsNothing);
+    final market = find.text(MarketUtil.marketLabel(MarketUtil.exchangeNASDAQ));
+    expect(
+      tester.widget<Text>(market).style!.color,
+      StockStyle.marketColor(MarketUtil.exchangeNASDAQ),
+    );
+    await tester.tap(market);
+    await tester.pumpAndSettle();
+    expect(selected, MarketUtil.exchangeNASDAQ);
+    expect(
+      tester
+          .widget<FilterPill>(
+            find.ancestor(of: market, matching: find.byType(FilterPill)),
+          )
+          .selected,
+      isTrue,
+    );
+    await tester.tap(find.text(MarketUtil.marketLabel(MarketUtil.searchAll)));
+    await tester.pumpAndSettle();
+    expect(selected, isNull);
+    expect(outside, findsNothing);
+  });
   for (final language in [L10n.langZh, L10n.langEn, L10n.langZhHant]) {
     testWidgets(
       'horizontal market pills select and reset on a narrow screen in $language',
@@ -33,6 +82,7 @@ void main() {
                   filterMarket: market,
                   onMarketChanged: (value) => setState(() => market = value),
                   stockCount: 5,
+                  heldMarkets: MarketUtil.holdingMarkets.toSet(),
                 ),
               ),
             ),

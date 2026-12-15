@@ -228,6 +228,7 @@ const Map<String, String> stringsHi = {
   "sortAscending": "आरोही",
   "sortDescending": "उतरता हुआ",
   "feedbackLabel": "प्रतिक्रिया",
+  "rateAppLabel": "ऐप को रेट करें",
   "openSourceLabel": "ओपन सोर्स लाइसेंस",
   "versionLabel": "संस्करण",
   "feedbackTitle": "प्रतिक्रिया",

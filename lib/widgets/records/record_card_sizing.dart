@@ -86,7 +86,7 @@ class RecordCardSizing {
         record.isAdjustment
             ? L10n.t('positionTotalCost')
             : record.amount > 0
-            ? '${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}'
+            ? '${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}'
             : '-',
         CurrencyUtil.formatMoney(
           record.adjustment?.cost ?? record.amount * record.shares,
@@ -102,7 +102,7 @@ class RecordCardSizing {
         '${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, digits: 4)} ${record.currency}',
         record.receivedAmount != null
             ? L10n.t('dividendReceivedAmount')
-            : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
+            : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
         AppDateTime.date(record.date),
         record.operationTime,
         TextStyles.caption,

@@ -224,6 +224,7 @@ const Map<String, String> stringsTh = {
   "sortAscending": "จากน้อยไปมาก",
   "sortDescending": "จากมากไปน้อย",
   "feedbackLabel": "ข้อเสนอแนะ",
+  "rateAppLabel": "ให้คะแนนแอป",
   "openSourceLabel": "ใบอนุญาตโอเพ่นซอร์ส",
   "versionLabel": "เวอร์ชัน",
   "feedbackTitle": "ข้อเสนอแนะ",

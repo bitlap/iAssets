@@ -50,6 +50,121 @@ void main() {
   tearDownAll(() async {
     await directory.delete(recursive: true);
   });
+  for (final (language, width) in [('zh', 390.0), ('en', 1024.0)]) {
+    testWidgets('全部持仓按换算后的市值降序，缺失汇率排最后，隐藏金额也隐藏占比 $language', (tester) async {
+      L10n.applyLanguage(language);
+      tester.view.physicalSize = Size(width, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(() => L10n.applyLanguage('zh'));
+      final hide = PrivacyService.instance.hideAmounts;
+      final old = hide.value;
+      hide.value = false;
+      addTearDown(() => hide.value = old);
+      for (final missing in [false, true]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AnalysisPage(
+                key: ValueKey(missing),
+                active: false,
+                stocks: [
+                  if (missing)
+                    stock(symbol: 'UNKNOWN', currency: 'ZZZ', value: 999999),
+                  stock(symbol: 'SMALL', currency: 'CNY', value: 7000),
+                  stock(symbol: 'CLOSED', shares: 0, value: 0),
+                  stock(symbol: 'SECOND', currency: 'HKD', value: 24000),
+                  stock(symbol: 'THIRD', currency: 'EUR', value: 1000),
+                  stock(symbol: 'FIRST', currency: 'USD', value: 4000),
+                ],
+                currency: 'USD',
+                operations: const {},
+                dividends: const {},
+                onRegister: (_, _) {},
+                onCurrencyChanged: (_) {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final tab = find.widgetWithText(FilterPill, L10n.t('analysisHoldings'));
+        await tester.ensureVisible(tab);
+        await tester.tap(tab);
+        await tester.pumpAndSettle();
+        var y = 0.0;
+        for (final name in [
+          'FIRST',
+          'SECOND',
+          'THIRD',
+          'SMALL',
+          if (missing) 'UNKNOWN',
+        ]) {
+          final row = find.text('$name company');
+          expect(row, findsOneWidget);
+          expect(tester.getTopLeft(row).dy, greaterThan(y));
+          y = tester.getTopLeft(row).dy;
+        }
+        expect(find.text('CLOSED company'), findsNothing);
+        expect(find.text(r'$4,000.00'), findsOneWidget);
+        expect(find.text(r'$1,000.00'), findsOneWidget);
+        expect(find.text('40.00%'), missing ? findsNothing : findsOneWidget);
+        hide.value = true;
+        await tester.pumpAndSettle();
+        expect(find.text(r'$4,000.00'), findsNothing);
+        expect(find.text('40.00%'), findsNothing);
+        expect(find.byType(LinearProgressIndicator), findsNothing);
+        hide.value = false;
+        await drainTestStorage(tester);
+        expect(tester.takeException(), isNull);
+      }
+    });
+  }
+  testWidgets('手机分析页完整展示四个入口，收起月份后保留日期', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            active: false,
+            stocks: [stock()],
+            currencyInHeader: true,
+            currency: 'USD',
+            operations: const {},
+            dividends: const {},
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final key in [
+      'analysisCalendar',
+      'analysisHoldings',
+      'analysisAnnual',
+      'dividendOverviewTitle',
+    ]) {
+      final tab = find.widgetWithText(FilterPill, L10n.t(key));
+      expect(tester.getRect(tab).left, greaterThanOrEqualTo(16));
+      expect(tester.getRect(tab).right, lessThanOrEqualTo(374));
+    }
+    final toggle = find.byKey(const ValueKey('calendar-week-toggle'));
+    final label = find.text(L10n.t('analysisNoEvents'));
+    final top = tester.getTopLeft(label).dy;
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(label).dy, lessThan(top - 100));
+    expect(find.text(DateTime.now().day.toString()), findsOneWidget);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(label).dy, closeTo(top, .01));
+    await drainTestStorage(tester);
+  });
   testWidgets('收入日历切换来源时保留已知利息并标注缺少金额的公告', (tester) async {
     L10n.applyLanguage('en');
     final now = DateTime.now();
@@ -160,7 +275,15 @@ void main() {
           );
           final bottom = tester.getTopLeft(find.text(L10n.t(footer))).dy;
           final center = tester.getCenter(row);
-          expect(center.dx, closeTo(size.width / 2, .1));
+          final pane = find
+              .ancestor(of: row, matching: find.byType(CustomScrollView))
+              .first;
+          if (size.width == 1024) {
+            expect(tester.getRect(pane).left, greaterThan(size.width / 2));
+          } else {
+            expect(tester.getRect(pane).width, size.width);
+          }
+          expect(center.dx, closeTo(tester.getCenter(pane).dx, .1));
           expect(
             center.dy,
             closeTo((tester.getBottomLeft(top).dy + bottom) / 2, .1),
@@ -174,7 +297,7 @@ void main() {
 
         if (size.height > 1200) {
           final range = find.byWidgetPredicate(
-            (w) => w is Text && (w.data?.contains(' – ') ?? false),
+            (w) => w is Text && (w.data?.startsWith('≥ ') ?? false),
           );
           checkCenter(range, 'profitNoData', 'analysisDataNotice');
           expect(find.text(L10n.t('analysisNoEvents')), findsOneWidget);
@@ -428,7 +551,7 @@ void main() {
     });
   }
 
-  testWidgets('后续日程按时间范围筛选且不再截断三条', (tester) async {
+  testWidgets('后续日程的全部选项排在首位且默认选中，切换范围后按日期筛选', (tester) async {
     tester.view.physicalSize = const Size(400, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -478,7 +601,23 @@ void main() {
       of: find.byKey(const ValueKey('upcoming-announcements')),
       matching: find.byType(InkWell),
     );
-    expect(cards(), findsNWidgets(7));
+    final rangeButtons = find.byWidgetPredicate(
+      (widget) =>
+          widget is FilterPill &&
+          widget.key is ValueKey<String> &&
+          (widget.key as ValueKey<String>).value.startsWith('upcoming-range-'),
+    );
+    expect(
+      tester.widgetList<FilterPill>(rangeButtons).map((button) => button.label),
+      [
+        'marketAll',
+        'profitRange7d',
+        'profitRange30d',
+        'profitRange180d',
+      ].map((key) => L10n.t(key)),
+    );
+    expect(tester.widget<FilterPill>(rangeButtons.first).selected, isTrue);
+    expect(cards(), findsNWidgets(10));
     for (final (range, count) in [
       ('7', 5),
       ('180', 9),

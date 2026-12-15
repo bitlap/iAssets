@@ -6,6 +6,9 @@ import '../services/exchange_rate_service.dart';
 
 /// 货币格式化与转换工具（数据源来自 ExchangeRateService）
 class CurrencyUtil {
+  /// 金融数字的分隔符和数字字形固定，日期等仍按界面语言显示。
+  static const numberLocale = 'en_US';
+
   /// 获取货币符号
   static String getSymbol(String currency) {
     switch (currency) {
@@ -27,12 +30,12 @@ class CurrencyUtil {
   }
 
   /// 带货币符号的金额统一按「正负号、货币符号、绝对值」排列。
-  /// 数字本身仍沿用当前语言的小数及缩写规则，不影响无货币符号的格式化。
   static String formatMoney(
     double value,
     String currency, {
     int digits = 2,
     bool compact = false,
+    bool grouped = true,
     bool showPositiveSign = false,
     String symbolSeparator = '',
   }) {
@@ -43,36 +46,46 @@ class CurrencyUtil {
         ? '+'
         : '';
     final number = compact
-        ? formatCompact(value.abs())
-        : formatDecimal(value.abs(), digits: digits);
+        ? formatCompact(value.abs(), grouped: grouped)
+        : formatDecimal(value.abs(), digits: digits, grouped: grouped);
     return '$sign${getSymbol(currency)}$symbolSeparator$number';
   }
 
   /// 为 Decimal 或精度回退产生的 ASCII 数字添加货币符号，不转为 double。
-  static String moneyFromNumericText(String number, String currency) {
+  static String moneyFromNumericText(
+    String number,
+    String currency, {
+    bool grouped = true,
+  }) {
     final signed = number.startsWith('-') || number.startsWith('+');
     final sign = signed ? number[0] : '';
     final magnitude = signed ? number.substring(1) : number;
-    return '$sign${getSymbol(currency)}${localizeNumericText(magnitude)}';
+    return '$sign${getSymbol(currency)}${localizeNumericText(magnitude, grouped: grouped)}';
   }
 
-  /// 精确数字文本仅替换显示分隔符和数字字形，避免 Decimal 转 double 丢失精度。
-  static String localizeNumericText(String number) {
-    if (!RegExp(r'^[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$').hasMatch(number)) {
+  /// 直接为精确数字文本的整数部分分组，保留小数精度和科学计数法。
+  static String localizeNumericText(String number, {bool grouped = false}) {
+    if (!grouped || !RegExp(r'^[+-]?\d+(?:\.\d+)?$').hasMatch(number)) {
       return number;
     }
-    final symbols = NumberFormat.decimalPattern(L10n.intlLocale).symbols;
-    final zero = symbols.ZERO_DIGIT.runes.single;
-    return number.split('').map((character) {
-      if (character == '.') return symbols.DECIMAL_SEP;
-      final code = character.codeUnitAt(0);
-      return code >= 48 && code <= 57
-          ? String.fromCharCode(zero + code - 48)
-          : character;
-    }).join();
+    final point = number.indexOf('.');
+    final end = point < 0 ? number.length : point;
+    final start = number.startsWith('-') || number.startsWith('+') ? 1 : 0;
+    if (end - start <= 3) return number;
+    final result = StringBuffer();
+    for (var i = 0; i < end; i++) {
+      if (i > start && (end - i) % 3 == 0) result.write(',');
+      result.write(number[i]);
+    }
+    result.write(number.substring(end));
+    return result.toString();
   }
 
-  /// 格式化价格显示（统一4位小数）
+  /// 单价和净值保留四位小数，整数部分每三位分组。
+  static String formatPrice(double? value) =>
+      value == null ? '—' : formatDecimal(value, digits: 4, grouped: true);
+
+  /// 股数、数量和汇率保留原有位数，不作金额分组。
   static String formatRate(double? rate) {
     return rate == null || !rate.isFinite
         ? '—'
@@ -88,32 +101,29 @@ class CurrencyUtil {
     return value != null && value.isFinite ? value : null;
   }
 
-  /// Locale-aware display only; persisted values and numeric inputs stay numeric.
-  static String formatDecimal(double value, {int digits = 2}) {
+  /// 各语言统一使用半角数字、逗号分组和小数点。
+  static String formatDecimal(
+    double value, {
+    int digits = 2,
+    bool grouped = false,
+  }) {
     if (!value.isFinite) return '—';
-    final pattern = digits == 0 ? '0' : '0.${'0' * digits}';
-    return NumberFormat(pattern, L10n.intlLocale).format(value);
+    final integer = grouped ? '#,##0' : '0';
+    final pattern = digits == 0 ? integer : '$integer.${'0' * digits}';
+    return NumberFormat(pattern, numberLocale).format(value);
   }
 
-  /// Keep existing Chinese/English thresholds; use local compact notation elsewhere.
+  /// 简体中文摘要使用万、亿，其他语言使用 K、M、B。
   static String formatCompact(
     double value, {
     String Function(double)? formatBase,
+    bool grouped = true,
   }) {
     if (!value.isFinite) return '—';
-    if (formatBase == null &&
-        !const {
-          L10n.langZh,
-          L10n.langZhHant,
-          L10n.langEn,
-        }.contains(L10n.currentLang)) {
-      if (value.abs() < 100000) return formatDecimal(value);
-      final formatter = NumberFormat.compact(locale: L10n.intlLocale)
-        ..maximumFractionDigits = 2;
-      return formatter.format(value);
-    }
-    final fmt = formatBase ?? (v) => formatDecimal(v);
-    final fmtAbbr = formatBase ?? _fmtAbbr;
+    final fmt = formatBase ?? (v) => formatDecimal(v, grouped: grouped);
+    final fmtAbbr =
+        formatBase ??
+        (double v) => localizeNumericText(_fmtAbbr(v), grouped: grouped);
     if (L10n.currentLang == L10n.langZh) {
       if (value.abs() >= 100000000) {
         return '${fmtAbbr(value / 100000000)}${AppConfig.suffixYi}';

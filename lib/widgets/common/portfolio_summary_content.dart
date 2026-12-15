@@ -9,6 +9,8 @@ import 'sensitive_text.dart';
 
 /// 三个资产首页共用字号、标题、金额和汇总间距，股票可插入收益图，资产可附加定期收益入口。
 class PortfolioSummaryContent extends StatelessWidget {
+  final String? titleLabel;
+  final String? actionLabel;
   final Widget currencyButton;
   final String amount;
   final bool fitAmount;
@@ -21,6 +23,8 @@ class PortfolioSummaryContent extends StatelessWidget {
 
   const PortfolioSummaryContent({
     super.key,
+    this.titleLabel,
+    this.actionLabel,
     required this.currencyButton,
     required this.amount,
     required this.fitAmount,
@@ -34,43 +38,70 @@ class PortfolioSummaryContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = Row(
+    final label = titleLabel ?? StockConfig.assetTotalAssets;
+    final title = Wrap(
+      runAlignment: WrapAlignment.center,
+      spacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Flexible(
-          child: Text(
-            StockConfig.assetTotalAssets,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyles.body13,
-          ),
-        ),
-        if (onHelp != null) ...[
-          const SizedBox(width: 4),
-          Icon(Icons.help_outline, size: 13, color: AppColors.warning),
-        ],
+        Text(label, style: TextStyles.body13.copyWith(height: 1.1)),
+        if (onHelp != null)
+          if (actionLabel != null)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    actionLabel!,
+                    style: TextStyles.body13Bold.copyWith(
+                      height: 1.1,
+                      color: AppColors.accent,
+                    ),
+                  ),
+                ),
+                Icon(Icons.chevron_right, size: 16, color: AppColors.accent),
+              ],
+            )
+          else
+            Icon(Icons.help_outline, size: 14, color: AppColors.warning),
       ],
     );
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: onHelp == null
-                  ? title
-                  : Tooltip(
-                      message: StockConfig.assetTotalAssets,
-                      child: AppTapSurface(
-                        scaleOnPress: false,
-                        onTap: onHelp,
-                        child: title,
-                      ),
+        LayoutBuilder(
+          builder: (context, box) {
+            final heading = onHelp == null
+                ? title
+                : Tooltip(
+                    message: actionLabel ?? label,
+                    child: AppTapSurface(
+                      scaleOnPress: false,
+                      onTap: onHelp,
+                      child: title,
                     ),
-            ),
-            const SizedBox(width: 8),
-            currencyButton,
-          ],
+                  );
+            if (box.maxWidth < MediaQuery.textScalerOf(context).scale(130)) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: currencyButton,
+                  ),
+                  heading,
+                ],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: heading),
+                const SizedBox(width: 8),
+                currencyButton,
+              ],
+            );
+          },
         ),
         const SizedBox(height: 4),
         SensitiveText(

@@ -633,7 +633,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
         ? ''
         : CurrencyUtil.formatCompact(
             quote.currentPrice,
-            formatBase: CurrencyUtil.formatRate,
+            formatBase: CurrencyUtil.formatPrice,
           );
 
     return InkWell(

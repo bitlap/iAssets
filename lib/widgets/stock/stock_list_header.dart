@@ -18,6 +18,7 @@ class StockListHeader extends StatelessWidget {
   final ValueChanged<String?> onMarketChanged;
   final VoidCallback? onHistory;
   final int stockCount;
+  final Set<String> heldMarkets;
 
   const StockListHeader({
     super.key,
@@ -28,11 +29,16 @@ class StockListHeader extends StatelessWidget {
     required this.onMarketChanged,
     this.onHistory,
     this.stockCount = 0,
+    this.heldMarkets = const {},
   });
 
   @override
   Widget build(BuildContext context) {
-    final markets = <String?>[null, ...MarketUtil.holdingMarkets];
+    final markets = <String?>{
+      null,
+      ...MarketUtil.holdingMarkets.where(heldMarkets.contains),
+      ...heldMarkets,
+    };
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -89,22 +95,18 @@ class StockListHeader extends StatelessWidget {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
+              spacing: AppLayout.sectionGap,
               children: [
-                for (var i = 0; i < markets.length; i++)
-                  Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      end: i < markets.length - 1 ? 8 : 0,
+                for (final market in markets)
+                  FilterPill(
+                    label: MarketUtil.marketLabel(
+                      market ?? MarketUtil.searchAll,
                     ),
-                    child: FilterPill(
-                      label: MarketUtil.marketLabel(
-                        markets[i] ?? MarketUtil.searchAll,
-                      ),
-                      selected: filterMarket == markets[i],
-                      color: markets[i] == null
-                          ? null
-                          : StockStyle.marketColor(markets[i]),
-                      onTap: () => onMarketChanged(markets[i]),
-                    ),
+                    selected: filterMarket == market,
+                    color: market == null
+                        ? null
+                        : StockStyle.marketColor(market),
+                    onTap: () => onMarketChanged(market),
                   ),
               ],
             ),

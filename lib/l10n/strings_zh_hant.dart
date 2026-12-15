@@ -208,6 +208,7 @@ const Map<String, String> stringsZhHant = {
   'sortAscending': '升序',
   'sortDescending': '降序',
   'feedbackLabel': '意見回饋',
+  'rateAppLabel': '給我們評分',
   'openSourceLabel': '開放原始碼說明',
   'versionLabel': '版本',
   'feedbackTitle': '意見回饋',

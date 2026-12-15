@@ -168,7 +168,7 @@ void main() {
     final cards = tester.widgetList<AssetCardFrame>(
       find.byType(AssetCardFrame),
     );
-    expect(cards.map((c) => c.amount), everyElement(r'$101800.00'));
+    expect(cards.map((c) => c.amount), everyElement(r'$101,800.00'));
     expect(cards.map((c) => c.amountCaption).whereType<String>(), [
       r'月均收益 $150.00',
     ]);
@@ -238,7 +238,10 @@ void main() {
       tester.view.physicalSize = const Size(320, 568);
       await tester.pumpWidget(host(SingleChildScrollView(child: header([d]))));
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(DepositIncomeRow));
+      // 长译文和辅助字号下，先滚动到可见区域，再验证入口与详情。
+      await tester.ensureVisible(find.byType(DepositIncomeRow));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(DepositIncomeRow).hitTestable());
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: lang);
       expect(tester.getSize(find.byType(DepositIncomeSheet)).width, 320);

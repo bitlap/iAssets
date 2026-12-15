@@ -214,6 +214,9 @@ void main() {
             .map((i) => i.value),
         [null],
       );
+      final range = tester.widget<AppFilterDropdown<int>>(time);
+      expect(range.items.map((item) => item.value), [0, 30]);
+      expect(range.value, 30);
       await tester.tap(time);
       await tester.pumpAndSettle();
       await tester.tap(find.text(L10n.t('activityAllTime')).last);

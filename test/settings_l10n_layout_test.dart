@@ -7,6 +7,7 @@ import 'package:assets/config/app_config.dart';
 import 'package:assets/widgets/common/app_number_field.dart';
 import 'package:assets/widgets/settings_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -68,6 +69,64 @@ void main() {
     });
   }
 
+  for (final outcome in ['success', 'false', 'exception']) {
+    testWidgets('设置评分直接打开 App Store 评价页：$outcome', (tester) async {
+      const launcher = MethodChannel('plugins.flutter.io/url_launcher');
+      const review = MethodChannel('org.bitlap.assets/review');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      final calls = <MethodCall>[];
+      var automaticRequests = 0;
+      messenger.setMockMethodCallHandler(launcher, (call) async {
+        calls.add(call);
+        if (outcome == 'exception') {
+          throw PlatformException(code: 'unavailable');
+        }
+        return outcome == 'success';
+      });
+      messenger.setMockMethodCallHandler(review, (call) async {
+        automaticRequests++;
+        return null;
+      });
+      addTearDown(() {
+        messenger.setMockMethodCallHandler(launcher, null);
+        messenger.setMockMethodCallHandler(review, null);
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SettingsPage(
+            currentCurrency: 'USD',
+            onCurrencyChanged: (_) {},
+            onSortChanged: (_) {},
+            onSortDirectionChanged: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final entry = find.text(SettingsConfig.rateAppLabel);
+      await tester.scrollUntilVisible(
+        entry,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(entry);
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(calls.single.method, 'launch');
+      expect(
+        calls.single.arguments['url'],
+        'https://apps.apple.com/app/id6790114856?action=write-review',
+      );
+      expect(calls.single.arguments['useSafariVC'], isFalse);
+      expect(
+        find.text(L10n.t('proLinkError')),
+        outcome == 'success' ? findsNothing : findsOneWidget,
+      );
+      await tester.pump(const Duration(seconds: 4));
+      expect(automaticRequests, 0);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('settings remain readable at 320px in all 33 languages', (
     tester,
   ) async {
@@ -102,6 +161,11 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: language);
       }
+      expect(
+        find.text(L10n.t('rateAppLabel')),
+        findsOneWidget,
+        reason: language,
+      );
       for (final key in ['sectionFee', 'sortLabel', 'feedbackLabel']) {
         tester
             .state<ScrollableState>(find.byType(Scrollable).first)

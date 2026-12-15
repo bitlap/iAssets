@@ -30,6 +30,7 @@ List<PopupMenuEntry<String>> _currencyItems(String selectedCurrency) => [
                       currency,
                       digits: 4,
                       symbolSeparator: ' ',
+                      grouped: false,
                     ),
               style: TextStyles.caption,
             ),

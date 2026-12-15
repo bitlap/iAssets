@@ -12,6 +12,7 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/widgets/stock/company_action_notice.dart';
+import 'package:assets/widgets/stock/stock_list_header.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:assets/widgets/settings_page.dart';
 import 'package:flutter/material.dart';
@@ -89,16 +90,34 @@ void main() {
         expect(find.text('••••'), findsWidgets);
         PrivacyService.instance.hideAmounts.value = false;
         await wait();
-        await tap(find.byType(CompanyActionNotice));
+        final state = tester.state<StockPortfolioPageState>(
+          find.byType(StockPortfolioPage).last,
+        );
+        int receipts() =>
+            state.dividendRecords.values.expand((rows) => rows).length;
+        final before = receipts();
+        // 随机仓位会改变按市值排序后的位置，先缩小范围，确保当天的公告已构建。
+        await tap(
+          find.descendant(
+            of: find.byType(StockListHeader),
+            matching: find.text(L10n.t('marketNASDAQ')),
+          ),
+        );
+        final due = find.byWidgetPredicate(
+          (w) =>
+              w is CompanyActionNotice &&
+              w.item.id.startsWith('dividend/') &&
+              DateUtils.isSameDay(w.item.date, DateTime.now()),
+        );
+        await tester.ensureVisible(due.first);
+        await wait();
+        await tap(due);
         await capture('$theme-detail');
         await tap(find.text('登记到账'));
         await capture('$theme-register');
         await tap(find.text('保存'));
         await wait(2000);
-        final state = tester.state<StockPortfolioPageState>(
-          find.byType(StockPortfolioPage).last,
-        );
-        expect(state.dividendRecords['AAPL']!.length, 5);
+        expect(receipts(), before + 1);
         await tab('分析');
         await capture('$theme-calendar');
         await tab('数字币');
@@ -140,8 +159,8 @@ void main() {
           .widget<DemoScope>(find.byType(DemoScope))
           .portfolio;
       expect(
-        (await portfolio.loadStockSnapshot()).dividends['AAPL']!,
-        hasLength(4),
+        (await portfolio.loadStockSnapshot()).dividends.values,
+        everyElement(hasLength(5)),
       );
       await tab('资产');
       expect(find.text('Personal'), findsNothing);

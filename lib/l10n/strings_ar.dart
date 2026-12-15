@@ -225,6 +225,7 @@ const Map<String, String> stringsAr = {
   "sortAscending": "تصاعدي",
   "sortDescending": "تنازلي",
   "feedbackLabel": "ردود الفعل",
+  "rateAppLabel": "قيّم التطبيق",
   "openSourceLabel": "تراخيص مفتوحة المصدر",
   "versionLabel": "الإصدار",
   "feedbackTitle": "ردود الفعل",

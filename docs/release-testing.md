@@ -16,15 +16,15 @@
 
 | 功能 | 检查场景 | 测试入口示例 |
 | --- | --- | --- |
-| iOS 系统评分 | 首次使用满 7 天、启动 8 次和记录数门槛，演示组合排除，同版本限次和跨版本 180 天冷却。检查保存后切页、继续操作及同步冲突时取消请求 | `test/app_review_test.dart`、[评分触发条件](app-store-optimization.md#自然流量与原生评分)。开发版单独验证系统面板，不以 TestFlight 判断展示效果。 |
+| iOS 系统评分 | 首次使用满 5 天、启动 6 次、至少 3 项，排除演示组合。同版本限次，跨版本至少间隔 120 天。检查保存后切页、继续操作及同步冲突时取消请求。设置中的手动评价入口独立验证目标链接和失败提示 | `test/app_review_test.dart`、`test/settings_l10n_layout_test.dart`、[评分触发条件](app-store-optimization.md#自然流量与原生评分)。开发版单独验证系统面板，不以 TestFlight 判断展示效果。 |
 | 发布工具与 CI | 官网、文档、混合变更和 tag 的检查范围，手动上传、构建号、各语言说明、签名权限及符号匹配 | [轻量检查](../scripts/check_release_tools.sh)、[触发范围](../scripts/README.md#ci-触发范围)。不上传真实包 |
 | 产品官网 | 三语导航、真实截图、下载地址、七项功能展开和小屏溢出。部署后复核 HTTPS、页面路径和图片 | [构建与浏览器检查](../site/README.md)、`site/check.mjs` |
-| 首次使用与演示组合 | 新安装与升级区分、设置入口、跳过与关闭、股票/派息/资产练习、退出清除、真实记录与 Pro 权益隔离；深浅主题、33 语言窄屏及平板大字体 | `test/first_use_demo_test.dart`、`integration_test/guide_capture_test.dart`；另做 TestFlight 首装/升级与实际设备验证 |
+| 首次使用与演示组合 | 新安装与升级区分、设置入口、跳过与关闭、股票/派息/资产练习、退出清除、真实记录与 Pro 权益隔离；深浅主题、33 语言窄屏及平板大字体 | `test/first_use_demo_test.dart`、`test/demo_data_test.dart`、`integration_test/guide_capture_test.dart`；另做 TestFlight 首装/升级与实际设备验证 |
 | 平仓记录与股息筛选 | 全部卖出、同一证券重新开仓、补记股息、并发归档、删除与旧数据保护、格式 3 往返、缺失与空归档的区别及损坏备份保护。核对年度统计与股息记录的状态范围、市场筛选、窄屏和大字体 | `test/closed_position_test.dart`、`test/closed_position_page_test.dart`、`test/stock_close_widget_test.dart`、`test/global_stock_widgets_test.dart`、`test/ui_consistency_test.dart` |
 | 公司行动与派息入口 | 公司行动来源冲突、市场身份、生效日与同日股息、稳定 ID 去重、完整备份导入、后台收益保护、弹窗打开后历史变化、横滑页保持/移除、派息过滤、共用详情及33语言黑白主题 | `test/corporate_action_test.dart`、`test/corporate_action_backup_test.dart`、`test/corporate_action_flow_test.dart`、`test/corporate_action_ui_test.dart`、`integration_test/corporate_action_capture_test.dart`、`test/company_action_carousel_test.dart`、`integration_test/company_action_carousel_capture_test.dart` |
 | 自定义股票图片 | 文件入口与相册分离、加载中禁用保存、草稿保留、图片尺寸与坏字段、旧缓存迁移、明确无图片、无缓存设备读取、备份往返、各版本预览及主题/大字 | `test/custom_stock_file_picker_test.dart`、`test/services/custom_stock_image_test.dart`、`test/custom_stock_image_widget_test.dart`、`test/sync_image_conflict_preview_test.dart`、`test/services/backup_service_test.dart`；另做系统权限、HEIC 来源与真实 iCloud 传输验收 |
 | 股票搜索与行情 | 各市场搜索、中英名称身份核对与失败回退、搜索补取竞态、双语保存及语言切换、旧持仓刷新补齐/跳过/失败保存、报价币种/单位、延迟/缺失、数据源隔离、失败重试 | `test/global_stock_widgets_test.dart`、`test/services/stock_name_service_test.dart`、`test/services/global_stock_search_test.dart`、`test/services/lse_currency_quote_test.dart`、`test/services/quote_source_isolation_test.dart` |
-| 收入日历与股票分析 | 公开源身份、日期、币种及每十股单位；缺字段、失败缓存、重复登记、实际税后到账额及格式 1/2 备份；四标签顺序及股息记录状态保留；7/30/180天与全部日程的自然日边界、历史公告和无日期；年度与持仓统计、隐私、大字体和卡片边框距离 | `test/dividend_announcement_test.dart`、`test/analysis_page_test.dart`、`test/trade_entry_sheet_test.dart`、`test/services/backup_service_test.dart`；公开源限流、真机升级与 iCloud 跨设备另验收 |
+| 收入日历与股票分析 | 公开源身份、日期、币种及每十股单位；缺字段、失败缓存、重复登记、实际税后到账额及格式 1/2 备份；四标签顺序及股息记录状态保留；后续日程默认「全部」、7/30/180 天的自然日边界、历史公告和无日期；年度统计、全部持仓按换算市值降序、缺失汇率排末尾、隐私模式隐藏金额及占比、大字体和卡片边框距离 | `test/dividend_announcement_test.dart`、`test/analysis_page_test.dart`、`test/trade_entry_sheet_test.dart`、`test/services/backup_service_test.dart`；公开源限流、真机升级与 iCloud 跨设备另验收 |
 | 持仓校正 | 绝对股数与成本、后续买卖、删除重算、独立快照、零／负净投入、精度、磁盘失败重试、今日收益排除差额、备份恢复及 33 语言大字体 | `test/position_adjustment_test.dart`、`test/position_adjustment_sheet_test.dart`、`test/position_adjustment_flow_test.dart`、`test/services/position_adjustment_background_test.dart`、`test/services/backup_service_test.dart`；真机升级和多设备同步另验收 |
 | 交易与收益 | 买卖、部分卖出、平仓、费用、股息税率、历史记录和收益曲线 | `test/utils/stock_calculator_test.dart`、`test/services/stock_data_manager_test.dart`、`test/stock_close_widget_test.dart`、`test/trade_entry_sheet_test.dart`（参考价精度与币种换算、异步输入保护、独立派息股数、超量卖出、平仓取消、手续费及 33 语言窄屏/大字）、`test/profit_chart_test.dart` |
 | 资产分类与记录 | 内置/地区/自定义分类、增删改、排序、移动和金额汇总 | `test/asset_categories_test.dart`、`test/asset_category_sheet_test.dart`（估值菜单按内容定宽、320 宽大字体、长翻译与 iPad）、`test/utils/asset_calculator_test.dart`、`test/utils/asset_reorder_test.dart`、`test/asset_reorder_widget_test.dart`、`test/asset_move_test.dart`（同模板拖动/修改分类、选择取消、iPad 列表宽度、样式切换、错误提示与空菜单） |
@@ -35,7 +35,7 @@
 | 定期自动转存 | 默认关闭与序列化、到期/闰月、跨多期补算、并发读取幂等、金额溢出/保存失败恢复、删除失败后重试、开关持久化、33 语言窄屏/大字体布局、到期日期标记 | `test/time_deposit_auto_renew_test.dart`；另做真机跨日、重启、iCloud 多设备和银行金额核对 |
 | 定期本息转存 | 33 语言预填、实际银行金额/新利率、到期限制、取消、免费超额记录更新、保存失败重试、单笔落盘与金额汇总 | `test/time_deposit_rollover_test.dart`；另做真机到期转存验收 |
 | 数字币 | 普通/带单账户、只读权限、现货/合约、估值不完整、断网和缓存保留 | `test/crypto/exchange_client_test.dart`、`test/crypto/crypto_store_test.dart`、`test/crypto/crypto_widgets_test.dart` |
-| 汇率与数字输入 | 成功请求时间持久化，缓存/失败不前移更新时间、源日期过期判断；币种换算、旧单位兼容、本地小数/数字、非法输入和回填后保存 | `test/utils/currency_profit_test.dart`、`test/currency_popup_layout_test.dart`（首页与表单的汇率副标题、回调和滚动）、`test/native_currency_widgets_test.dart`、`test/localized_number_input_test.dart`、`test/localized_financial_forms_test.dart` |
+| 汇率与数字输入 | 成功请求时间持久化，缓存/失败不前移更新时间、源日期过期判断；币种换算、旧单位兼容、各语言统一小数点与千位分组、非法输入和回填后保存 | `test/utils/currency_profit_test.dart`、`test/portfolio_amount_test.dart`、`test/currency_popup_layout_test.dart`（首页与表单的汇率副标题、回调和滚动）、`test/native_currency_widgets_test.dart`、`test/localized_number_input_test.dart`、`test/localized_financial_forms_test.dart` |
 | 存储、同步与备份 | 原子提交、版本合并/删除、旧数据迁移、持久待同步任务、回退保护、坏副本、上一版本恢复、导入导出及保留内部文件。按[备份规则](sync-storage.md)验证格式 1、2、3，区分缺少归档和空数组 | `test/services/serde_test.dart`、`test/services/atomic_document_test.dart`、`test/services/atomic_process_crash_test.dart`、`test/services/replicated_document_test.dart`、`test/services/reliable_storage_sync_test.dart`、`test/services/backup_service_test.dart`；另做真实 iCloud 多设备验收 |
 | 并发交易与转存 | 两台离线设备卖出引起股数不足、原记录保留、选择后的复合校验和不复现；同一期自动转存只有一条活动 | `test/services/sync_business_safety_test.dart`；真实两设备另验 |
 | 账号切换 | 切换后不上传、不读入、保留本机；明确确认才合并，深浅主题/小屏大字 | `test/services/sync_account_boundary_test.dart`、`test/sync_account_recovery_ui_test.dart`、`ios/RunnerTests/RunnerTests.swift`；原生注入令牌与容器模拟不替代实际 Apple 账号切换 |
@@ -62,7 +62,7 @@
 | 设备 | iPhone 窄屏、iPad 横竖屏与分屏；覆盖最低支持 iOS 和当前目标系统。 |
 | 布局 | 深浅主题、键盘弹出、大字体、VoiceOver、长文案；弹窗打开后旋转和调整窗口。 |
 | 语言 | 按注册表检查 33 种 App 语言和原生资源，版本日志核对简中、繁中和英文。按[平台映射](localization.md#平台语言映射)检查商店文案并记录缺失与回退。验证手动切换、跟随系统、重启、繁简中文、葡萄牙语地区及 RTL。 |
-| 数字 | 本地数字、小数分隔符、金额回填/保存、费用/税率、币种单位、非法值及有歧义的分组粘贴。 |
+| 数字 | 各语言金额统一显示为 `1,234,567.89`，回填和粘贴用 `1234567.89`。检查小数键输入、费用与税率、币种单位、保存结果，以及粘贴带逗号的金额时是否保留原值。 |
 | 组件 | 小号/中号桌面、行内/矩形锁屏；空数据、过期、不完整、隐藏金额、语言切换和点击跳转。 |
 | 真实链路 | TestFlight 安装、iCloud 多设备、行情/交易所只读连接、StoreKit 沙盒及生产老用户凭据分别记录。 |
 

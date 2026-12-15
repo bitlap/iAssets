@@ -43,6 +43,7 @@ class SettingsConfig {
 
   // 其他设置 文案
   static String get feedbackLabel => L10n.t('feedbackLabel');
+  static String get rateAppLabel => L10n.t('rateAppLabel');
   static String get openSourceLabel => L10n.t('openSourceLabel');
   static String get versionLabel => L10n.t('versionLabel');
 

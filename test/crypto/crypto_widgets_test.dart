@@ -116,20 +116,37 @@ void main() {
         );
         await tester.pumpAndSettle();
         final title = tester.getRect(find.text(L10n.t('cryptoConnections')));
+        if (width == 1024 && scale == 1) {
+          final first = find.byKey(const ValueKey('account-option-one'));
+          expect(tester.getRect(first).right, lessThanOrEqualTo(width / 2));
+          expect(find.byTooltip(L10n.t('opMoreActions')), findsNWidgets(2));
+          await tester.tap(first);
+          await tester.pumpAndSettle();
+          expect(find.byTooltip(L10n.t('opMoreActions')), findsOneWidget);
+          expect(
+            tester.getRect(find.byTooltip(L10n.t('opMoreActions'))).left,
+            greaterThan(width / 2),
+          );
+          expect(find.text(r'$132.00'), findsOneWidget);
+          await tester.tap(find.byKey(const ValueKey('account-option-null')));
+          await tester.pumpAndSettle();
+          expect(find.byTooltip(L10n.t('opMoreActions')), findsNWidgets(2));
+          continue;
+        }
         final dropdown = tester.getRect(find.byType(AppFilterDropdown<String>));
         final pills = tester.getRect(
           find.widgetWithText(FilterPill, L10n.t('cryptoOverview')),
         );
         expect(dropdown.top - title.bottom, closeTo(8, .01));
         expect(pills.top - dropdown.bottom, closeTo(8, .01));
-        final remove = find.byTooltip(L10n.t('cryptoRemove')).first;
+        final remove = find.byTooltip(L10n.t('opMoreActions')).first;
         final account = find
             .ancestor(of: remove, matching: find.byType(Row))
             .first;
         final nameHeight = tester.getRect(find.text('Account').first).height;
         expect(
           tester.getRect(account).height,
-          closeTo(nameHeight > 34 ? nameHeight : 34, .01),
+          closeTo(nameHeight > 44 ? nameHeight : 44, .01),
         );
         expect(tester.getRect(account).top - pills.bottom, closeTo(8, .01));
         final card = find
@@ -200,7 +217,7 @@ void main() {
         final spotAccount = tester.getRect(
           find
               .ancestor(
-                of: find.byTooltip(L10n.t('cryptoRemove')).first,
+                of: find.byTooltip(L10n.t('opMoreActions')).first,
                 matching: find.byType(Row),
               )
               .first,
@@ -272,7 +289,7 @@ void main() {
       matching: find.byType(Row),
     );
     expect(rows, findsNWidgets(2));
-    final headers = find.byTooltip(L10n.t('cryptoRemove'));
+    final headers = find.byTooltip(L10n.t('opMoreActions'));
     final first = tester.getRect(headers.first);
     final last = tester.getRect(headers.last);
     final bottom =
@@ -422,7 +439,7 @@ void main() {
         );
         final title = find
             .ancestor(
-              of: find.byTooltip(L10n.t('cryptoRemove')),
+              of: find.byTooltip(L10n.t('opMoreActions')),
               matching: find.byType(Row),
             )
             .first;
@@ -442,7 +459,7 @@ void main() {
       await showCurrency('USD');
       expectAccountContentSpacing();
       expect(find.text(L10n.t('cryptoUnknown')), findsOneWidget);
-      expect(find.text(r'$123456.12345678'), findsOneWidget);
+      expect(find.text(r'$123,456.12345678'), findsOneWidget);
       await tester.tap(find.text(L10n.t('cryptoSpot')));
       await tester.pumpAndSettle();
       expectAccountContentSpacing();
@@ -462,9 +479,9 @@ void main() {
       await tester.tap(find.text(L10n.t('cryptoContracts')));
       await tester.pumpAndSettle();
       expectAccountContentSpacing();
-      expect(find.text('¥835797.95580246'), findsOneWidget);
+      expect(find.text('¥835,797.95580246'), findsOneWidget);
       expect(find.text('0.12345678 BTC'), findsOneWidget);
-      expect(find.text('123456.12345678 USDT'), findsOneWidget);
+      expect(find.text('123,456.12345678 USDT'), findsOneWidget);
       expect(find.text('-0.12345678 USDT'), findsOneWidget);
       expect(find.text('20×'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -482,6 +499,7 @@ void main() {
         AppColors.applyBrightness(brightness);
         const asset = 'VERYLONGTOKENIDENTIFIER';
         const number = '12345678901234567890.12345678';
+        const grouped = '12,345,678,901,234,567,890.12345678';
         final time = DateTime.utc(2026, 10, 17);
         final store = CryptoStore(
           reader: fixtures.FakeReader(
@@ -579,13 +597,13 @@ void main() {
           expect(paragraph.didExceedMaxLines, isFalse);
         }
 
-        await showText('\$$number');
-        expectWrapped('\$$number');
+        await showText(r'$12,345,678,901,234,567,890.12345678');
+        expectWrapped(r'$12,345,678,901,234,567,890.12345678');
         await showTab('cryptoSpot');
-        await showText('$number $asset');
-        expectWrapped('$number $asset');
+        await showText('$grouped\n$asset');
+        expectWrapped('$grouped\n$asset');
         expect(
-          tester.getTopLeft(find.text('$number $asset')).dy,
+          tester.getTopLeft(find.text('$grouped\n$asset')).dy,
           greaterThan(
             tester.getTopLeft(find.text(L10n.t('cryptoQuantity'))).dy,
           ),
@@ -593,8 +611,8 @@ void main() {
         await showText('1.23 $asset');
         await showText('0 $asset');
         await showTab('cryptoContracts');
-        await showText('$number $asset');
-        expectWrapped('$number $asset');
+        await showText('$grouped\n$asset');
+        expectWrapped('$grouped\n$asset');
         await showText('123.45 USDT');
         await showText('-0.12 USDT');
         await showText('20×');
@@ -748,7 +766,12 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          expect(find.text(StockConfig.assetTotalAssets), findsOneWidget);
+          expect(
+            find.text(
+              "${L10n.t('cryptoAll')} · ${StockConfig.assetTotalAssets}",
+            ),
+            findsOneWidget,
+          );
           expect(find.byIcon(Icons.visibility_outlined), findsNothing);
           expect(find.byIcon(Icons.visibility_off_outlined), findsNothing);
           expect(find.text('Account'), findsOneWidget);
@@ -797,7 +820,7 @@ void main() {
           expect(find.text(L10n.t('cryptoNotes')), findsNothing);
           expect(find.text(L10n.t('cryptoRefreshHint')), findsNothing);
 
-          expect(find.text(r'$1050.00'), findsAtLeastNWidgets(1));
+          expect(find.text(r'$1,050.00'), findsAtLeastNWidgets(1));
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(
             MaterialApp(
@@ -834,23 +857,15 @@ void main() {
           expect(find.text(L10n.t('cryptoIncomplete')), findsNothing);
           final header = tester.getRect(find.byType(AssetHeader));
           final title = tester.getRect(find.text(StockConfig.assetTotalAssets));
-          final help = tester.getRect(find.byIcon(Icons.help_outline));
+          final action = find.text(StockConfig.assetPositionRatioLabel);
           final currency = tester.getRect(find.byType(CurrencySelectorButton));
-          expect(find.text(StockConfig.assetPositionRatioLabel), findsNothing);
-          expect(
-            tester.widget<Icon>(find.byIcon(Icons.help_outline)).color,
-            AppColors.warning,
-          );
-          expect(help.left, greaterThanOrEqualTo(title.right));
-          expect(help.left - title.right, lessThan(12));
-          expect(currency.left, greaterThan(help.right));
+          expect(action, findsOneWidget);
+          expect(tester.getRect(action).overlaps(title), isFalse);
+          expect(currency.left, greaterThan(tester.getRect(action).right));
           expect(header.right - currency.right, lessThan(45));
-          await tester.tap(find.byIcon(Icons.help_outline));
+          await tester.tap(action);
           await tester.pumpAndSettle();
-          expect(
-            find.text(StockConfig.assetPositionRatioLabel),
-            findsOneWidget,
-          );
+          expect(find.text(StockConfig.assetOverallAssetsHelp), findsOneWidget);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());
           store.dispose();
@@ -904,7 +919,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text(r'$1250.00'), findsOneWidget);
+        expect(find.text(r'$1,250.00'), findsOneWidget);
         final filterField = find.byType(AppFilterDropdown<String>);
         final fieldRect = tester.getRect(filterField);
         await tester.tap(filterField);
@@ -934,8 +949,8 @@ void main() {
         await tester.tap(option);
         await tester.pumpAndSettle();
         expect(find.text('Binance-$longName'), findsWidgets);
-        expect(find.text(r'$1250.00'), findsOneWidget);
-        expect(find.text(r'$1050.00'), findsNothing);
+        expect(find.text(r'$1,250.00'), findsOneWidget);
+        expect(find.text(r'$1,050.00'), findsNothing);
         expect(find.text(r'$200'), findsOneWidget);
         expect(find.text('Account'), findsNothing);
         expect(tester.takeException(), isNull);
@@ -986,8 +1001,11 @@ void main() {
         expect(tester.takeException(), isNull, reason: 'currency changed');
         expect(currency, 'CNY');
         expect(find.byType(CurrencySelectorButton), findsOneWidget);
-        await tester.ensureVisible(find.byTooltip(L10n.t('cryptoRemove')));
-        await tester.tap(find.byTooltip(L10n.t('cryptoRemove')));
+        await tester.ensureVisible(find.byTooltip(L10n.t('opMoreActions')));
+        await tester.tap(find.byTooltip(L10n.t('opMoreActions')));
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('cryptoRemoveConfirm')), findsNothing);
+        await tester.tap(find.text(L10n.t('cryptoRemove')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: 'remove dialog');
         expect(find.text(L10n.t('cryptoRemoveConfirm')), findsOneWidget);

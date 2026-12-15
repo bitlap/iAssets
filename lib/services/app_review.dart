@@ -63,11 +63,11 @@ class AppReview {
 
   bool eligible(DateTime now, String version) =>
       _file != null &&
-      _launches >= 8 &&
-      now.difference(_first!) >= const Duration(days: 7) &&
+      _launches >= 6 &&
+      now.difference(_first!) >= const Duration(days: 5) &&
       version.isNotEmpty &&
       version != _version &&
-      (_last == null || now.difference(_last!) >= const Duration(days: 180));
+      (_last == null || now.difference(_last!) >= const Duration(days: 120));
 
   void cancel() {
     _generation++;

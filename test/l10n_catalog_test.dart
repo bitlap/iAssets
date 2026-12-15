@@ -245,13 +245,18 @@ void main() {
     },
   );
 
-  test('localized amount and date formatting works for every new locale', () {
+  test('financial decimals stay fixed while dates follow each language', () {
     for (final language in L10n.languages.keys) {
       L10n.applyLanguage(language);
-      expect(CurrencyUtil.formatCompact(1500000), isNotEmpty, reason: language);
       expect(
         CurrencyUtil.formatDecimal(-1234.56),
-        isNotEmpty,
+        '-1234.56',
+        reason: language,
+      );
+      expect(CurrencyUtil.formatRate(1.2345), '1.2345', reason: language);
+      expect(
+        '0.03'.allMatches(L10n.t('feeValueHint')),
+        hasLength(2),
         reason: language,
       );
       expect(
@@ -261,20 +266,16 @@ void main() {
         ).add_jm().format(DateTime(2026, 11, 8, 9, 7)),
       );
     }
-    L10n.applyLanguage('de');
-    expect(CurrencyUtil.formatDecimal(1234.56), '1234,56');
-    expect(CurrencyUtil.formatRate(1.2345), '1,2345');
     L10n.applyLanguage('fr');
     expect(formatRefreshTime(DateTime(2026, 11, 8, 9, 7)), '08/11/2026 09:07');
   });
 
   test(
-    'decimal keyboards accept commas and Arabic/Persian digits without changing stored format',
+    'decimal keyboards accept Arabic/Persian digits without changing stored format',
     () {
       L10n.applyLanguage('de');
       const formatter = LocalizedDecimalInputFormatter();
       for (final text in [
-        '12,34',
         '١٢٫٣٤',
         '۱۲٫۳۴',
         '१२.३४',
