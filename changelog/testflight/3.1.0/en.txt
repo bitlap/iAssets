@@ -1,5 +1,5 @@
-• Check average monthly interest, monthly allocations and interest at maturity. Switch years and currencies and verify that total assets count interest only once.
-• Check the exchange rate timestamp under Local Currency in Settings. Switch between Stocks and the dividend calendar to check that cached announcements appear promptly.
+• Check that the position status filter is visible in Annual statistics and Dividends even if you have never closed a position.
+• With no closed positions, select “Closed” and check for an empty result. Refresh to verify the selection stays in place, then select “All” to see your data again.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

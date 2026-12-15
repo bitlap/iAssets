@@ -1,5 +1,5 @@
-• Verifica la media mensile, la ripartizione per mese e gli interessi a scadenza. Cambia anno e valuta e controlla che il totale non conteggi due volte gli interessi.
-• Controlla l’ora di aggiornamento dei cambi nelle impostazioni della valuta locale. Passa dalle azioni al calendario dei dividendi e verifica che gli avvisi in cache appaiano subito.
+• Verifica che il filtro per stato della posizione sia visibile in “Statistiche annuali” e “Dividendi” anche senza posizioni chiuse.
+• Senza posizioni chiuse, “Chiuse” non deve mostrare risultati. Aggiorna la pagina e verifica che la selezione resti invariata. Scegli “Tutto” per rivedere i dati.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

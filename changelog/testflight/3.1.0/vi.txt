@@ -1,5 +1,5 @@
-• Kiểm tra lãi bình quân tháng, phân bổ theo tháng và lãi khi đáo hạn. Đổi năm và loại tiền để kiểm tra tổng tài sản không tính lãi hai lần.
-• Kiểm tra giờ cập nhật tỷ giá trong phần nội tệ của cài đặt. Chuyển giữa cổ phiếu và lịch cổ tức để xem thông báo đã lưu có hiện ngay không.
+• Kiểm tra xem bộ lọc trạng thái vị thế có hiển thị trong “Thống kê hàng năm” và “Cổ tức” ngay cả khi chưa đóng vị thế nào hay không.
+• Khi chưa đóng vị thế nào, chọn “Đã đóng” sẽ không có kết quả. Hãy làm mới để kiểm tra lựa chọn vẫn được giữ, rồi chọn “Tất cả” để xem lại dữ liệu.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

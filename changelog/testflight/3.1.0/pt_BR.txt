@@ -1,5 +1,5 @@
-• Confira a média mensal, a distribuição por mês e os juros no vencimento. Mude o ano e a moeda e confira se os juros entram apenas uma vez no total.
-• Confira a hora de atualização do câmbio nas configurações de moeda local. Alterne entre ações e o calendário de dividendos para verificar se os avisos em cache aparecem logo.
+• Verifique se o filtro de status das posições aparece em “Estatísticas anuais” e “Dividendos” mesmo sem posições encerradas.
+• Sem posições encerradas, “Encerradas” não deve mostrar resultados. Atualize a tela e confira se a seleção foi mantida. Escolha “Todos” para ver os dados novamente.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

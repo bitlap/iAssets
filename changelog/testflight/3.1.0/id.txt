@@ -1,5 +1,5 @@
-• Periksa rata-rata bulanan, alokasi per bulan, dan bunga saat jatuh tempo. Ganti tahun dan mata uang untuk memastikan bunga tidak dihitung dua kali dalam total aset.
-• Periksa waktu pembaruan kurs di pengaturan mata uang lokal. Beralih antara saham dan kalender dividen untuk memastikan pengumuman yang tersimpan langsung muncul.
+• Pastikan filter status posisi terlihat di “Statistik tahunan” dan “Dividen” meski belum ada posisi yang ditutup.
+• Jika tidak ada posisi yang ditutup, pilih “Ditutup”. Hasilnya harus kosong. Segarkan halaman dan pastikan pilihan tetap sama, lalu pilih “Semua” untuk melihat data kembali.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

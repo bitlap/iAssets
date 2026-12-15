@@ -1,5 +1,5 @@
-• Controleer het maandgemiddelde, de verdeling per maand en de rente op de einddatum. Wissel van jaar en valuta en controleer of de rente maar één keer meetelt in het totaal.
-• Controleer de bijwerktijd van de wisselkoersen bij de lokale valuta in Instellingen. Wissel tussen aandelen en de dividendkalender en controleer of opgeslagen berichten direct verschijnen.
+• Controleer of het filter voor de positiestatus zichtbaar is in ‘Jaarlijkse statistieken’ en ‘Dividenden’, ook zonder gesloten posities.
+• Zonder gesloten posities hoort ‘Gesloten’ geen resultaten te geven. Vernieuw de pagina en controleer of de keuze behouden blijft. Kies ‘Allemaal’ om de gegevens weer te zien.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

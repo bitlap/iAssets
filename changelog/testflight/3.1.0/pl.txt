@@ -1,5 +1,5 @@
-• Sprawdź średnią miesięczną, podział na miesiące i odsetki na koniec lokaty. Zmień rok i walutę i upewnij się, że suma aktywów nie uwzględnia odsetek dwukrotnie.
-• Sprawdź czas aktualizacji kursów w ustawieniach waluty lokalnej. Przełączaj się między akcjami a kalendarzem dywidend i sprawdź, czy zapisane ogłoszenia pojawiają się od razu.
+• Sprawdź, czy filtr stanu pozycji jest widoczny w sekcjach „Statystyki roczne” i „Dywidendy”, nawet gdy nie ma zamkniętych pozycji.
+• Bez zamkniętych pozycji opcja „Zamknięte” nie powinna zwracać wyników. Odśwież widok i sprawdź, czy wybór został zachowany. Wybierz „Wszystko”, aby ponownie zobaczyć dane.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

@@ -1,5 +1,5 @@
-• Aylık ortalamayı, aylara göre dağılımı ve vade sonu faizini kontrol edin. Yıl ve para birimini değiştirip faizin toplam varlıklara iki kez eklenmediğini doğrulayın.
-• Ayarlarda yerel para birimi altında kur güncelleme zamanını kontrol edin. Hisseler ile temettü takvimi arasında geçiş yapıp kayıtlı duyuruların hemen göründüğünü doğrulayın.
+• Kapatılmış pozisyon olmasa bile “Yıllık istatistikler” ve “Temettüler” bölümlerinde pozisyon durumu filtresinin göründüğünü kontrol edin.
+• Kapatılmış pozisyon yoksa “Kapalı” sonuç göstermemelidir. Sayfayı yenileyip seçimin korunduğunu doğrulayın. Verileri tekrar görmek için “Hepsi” seçeneğini seçin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

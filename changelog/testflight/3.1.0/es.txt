@@ -1,5 +1,5 @@
-• Revisa el promedio mensual, el reparto por meses y los intereses al vencimiento. Cambia de año y divisa y comprueba que el total no duplique los intereses.
-• Comprueba la hora de actualización del tipo de cambio en los ajustes de moneda local. Alterna entre acciones y el calendario de dividendos para comprobar que los anuncios guardados aparezcan enseguida.
+• Comprueba que el filtro de estado de las posiciones aparezca en «Estadísticas anuales» y «Dividendos» aunque no hayas cerrado ninguna posición.
+• Sin posiciones cerradas, «Cerradas» debe devolver un resultado vacío. Actualiza la vista para comprobar que se conserva la selección y elige «Todos» para volver a ver los datos.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

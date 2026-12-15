@@ -1,5 +1,5 @@
-• Tjek månedsgennemsnittet, fordelingen pr. måned og renten ved udløb. Skift år og valuta, og kontrollér, at renten kun tæller én gang i den samlede værdi.
-• Tjek, hvornår kurserne blev opdateret under lokal valuta i indstillingerne. Skift mellem aktier og udbyttekalenderen, og tjek, at gemte meddelelser vises med det samme.
+• Kontrollér, at filteret for positionsstatus vises i både »Årlig statistik« og »Udbytte«, også uden lukkede positioner.
+• Vælg »Lukkede« uden lukkede positioner. Der bør ikke være nogen resultater. Opdater siden, kontrollér at valget bevares, og vælg »Alle« for at se data igen.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 
