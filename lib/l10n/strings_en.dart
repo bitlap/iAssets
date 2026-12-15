@@ -232,6 +232,7 @@ const Map<String, String> stringsEn = {
   'sortAscending': 'Ascending',
   'sortDescending': 'Descending',
   'feedbackLabel': 'Feedback',
+  'rateAppLabel': 'Rate us',
   'openSourceLabel': 'Open Source Licenses',
   'versionLabel': 'Version',
   'feedbackTitle': 'Feedback',

@@ -229,6 +229,7 @@ const Map<String, String> stringsFa = {
   "sortAscending": "صعودی",
   "sortDescending": "نزولی",
   "feedbackLabel": "بازخورد",
+  "rateAppLabel": "به برنامه امتیاز دهید",
   "openSourceLabel": "مجوزهای منبع باز",
   "versionLabel": "نسخه",
   "feedbackTitle": "بازخورد",

@@ -230,7 +230,7 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
             ? Text(L10n.t('positionTotalCost'), style: TextStyles.caption)
             : record.amount > 0
             ? SensitiveText(
-                '${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}',
+                '${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}',
                 style: TextStyles.caption,
               )
             : Text('-', style: TextStyles.caption),

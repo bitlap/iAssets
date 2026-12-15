@@ -19,6 +19,7 @@ String corporateActionRatio(CorporateAction event) {
 
 class CompanyActionItem {
   final String id, title, subtitle;
+  final bool compactDividend;
   final DateTime date;
   final IconData icon;
   final Color color;
@@ -33,6 +34,7 @@ class CompanyActionItem {
     required this.icon,
     required this.color,
     required this.onTap,
+    this.compactDividend = false,
     this.onDismiss,
     this.split,
   });
@@ -58,6 +60,7 @@ class CompanyActionItem {
     VoidCallback onTap,
   ) => CompanyActionItem(
     id: 'dividend/${event.id}',
+    compactDividend: event.announcementConfirmed && event.hasCashAmount,
     title: event.hasCashAmount
         ? '${L10n.t('dividendAmountLabel')} · ${CurrencyUtil.formatMoney(event.amount!, event.currency!, digits: 4)} ${event.currency}'
         : L10n.t('opDividend'),
@@ -72,7 +75,12 @@ class CompanyActionItem {
 
 class CompanyActionNotice extends StatelessWidget {
   final CompanyActionItem item;
-  const CompanyActionNotice({super.key, required this.item});
+  final bool compact;
+  const CompanyActionNotice({
+    super.key,
+    required this.item,
+    this.compact = false,
+  });
   @override
   Widget build(BuildContext context) => Material(
     color: item.color.withValues(alpha: AppColors.isDark ? .10 : .07),
@@ -80,41 +88,73 @@ class CompanyActionNotice extends StatelessWidget {
     child: InkWell(
       borderRadius: BorderRadius.circular(10),
       onTap: item.onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        child: Row(
-          children: [
-            Icon(item.icon, size: 18, color: item.color),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+      child: compact
+          ? ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 2,
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            item.title,
+                            style: TextStyles.caption.copyWith(
+                              color: item.color,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(item.subtitle, style: TextStyles.caption),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.chevron_right, size: 16, color: item.color),
+                  ],
+                ),
+              ),
+            )
+          : Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              child: Row(
                 children: [
-                  Text(
-                    item.title,
-                    style: TextStyles.body13.copyWith(
-                      color: item.color,
-                      fontWeight: FontWeight.w600,
+                  Icon(item.icon, size: 18, color: item.color),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          item.title,
+                          style: TextStyles.body13.copyWith(
+                            color: item.color,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(item.subtitle, style: TextStyles.caption),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(item.subtitle, style: TextStyles.caption),
+                  const SizedBox(width: 8),
+                  if (item.onDismiss != null)
+                    IconButton(
+                      onPressed: item.onDismiss,
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).closeButtonTooltip,
+                      icon: Icon(Icons.close, size: 18, color: item.color),
+                    )
+                  else
+                    Icon(Icons.chevron_right, size: 18, color: item.color),
                 ],
               ),
             ),
-            const SizedBox(width: 8),
-            if (item.onDismiss != null)
-              IconButton(
-                onPressed: item.onDismiss,
-                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                icon: Icon(Icons.close, size: 18, color: item.color),
-              )
-            else
-              Icon(Icons.chevron_right, size: 18, color: item.color),
-          ],
-        ),
-      ),
     ),
   );
 }

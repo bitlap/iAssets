@@ -1,17 +1,19 @@
 import 'dart:math' as math;
-import '../../utils/currency_util.dart';
-import '../../utils/trading_day_util.dart';
-import '../../config/app_config.dart';
-import '../../l10n/l10n.dart';
+
 import '../../models/asset_account.dart';
 import '../../models/asset_activity.dart';
-import '../../models/deposit_term.dart';
 import '../../models/asset_category.dart';
+import '../../models/deposit_term.dart';
 import '../../models/dividend_announcement.dart';
 import '../../models/stock_model.dart';
+import '../../utils/currency_util.dart';
+import '../../utils/stock_calculator.dart';
+import '../../utils/trading_day_util.dart';
 import '../serde/closed_position.dart';
 import '../serde/stock_snapshot.dart';
+import 'demo_assets.dart';
 import 'demo_sources.dart';
+import 'demo_stocks.dart';
 
 /// Owned by one route. No static session switch: callbacks from a popped route
 /// can only reach this object, never the user's files or sync services.
@@ -19,115 +21,67 @@ class DemoPortfolio {
   final DateTime now;
   final estimates = <String, DividendEstimateOverride>{};
   late StockSnapshot _stocks;
-  late final crypto = DemoExchange.create(now);
-  final List<AssetActivity> _activity = [];
-  List<AssetBase> _assets = [];
-  List<AssetCategory> _categories = AssetCategory.builtIns;
+  final int seed;
+  // 各部分使用独立随机序列，增减某类样例不会改变其他页的金额。
+  late final market = DemoStocks(now, math.Random(seed));
+  late final crypto = DemoExchange.create(now, seed ^ 0x43aa);
+
+  late final List<AssetActivity> _activity;
+  late List<AssetBase> _assets;
+  late List<AssetCategory> _categories;
   late List<String> _order = _categories.map((c) => c.id).toList();
 
-  DemoPortfolio(this.now) {
-    StockModel stock(
-      String code,
-      String name,
-      String english,
-      double price,
-      double change,
-    ) => StockModel(
-      symbol: code,
-      companyName: name,
-      englishName: english,
-      currentPrice: price,
-      shares: 0,
-      totalValue: 0,
-      profitLossPercent: 0,
-      profitLossAmount: 0,
-      isPositive: true,
-      marketType: 'NASDAQ',
-      secid: '105.$code',
-      changePercent: change,
-    );
-    OperationRecord trade(int days, double price, {bool sell = false}) =>
-        OperationRecord(
-          date: now.subtract(Duration(days: days)),
-          type: sell ? StockConfig.opSellType : StockConfig.opBuyType,
-          action: sell ? TradeAction.close : TradeAction.open,
-          description: '',
-          amount: price,
-          shares: 20,
-        );
-    DividendRecord receipt(int days, double amount) => DividendRecord(
-      date: now.subtract(Duration(days: days)),
-      amount: amount,
-      shares: 20,
-      taxRate: .1,
-      currency: 'USD',
-    );
-    _stocks = StockSnapshot(
-      [
-        stock('AAPL', '苹果', 'Apple', 225, 1.2),
-        stock('NVDA', '英伟达', 'NVIDIA', 138, -.8),
-      ],
-      {
-        'AAPL': [trade(430, 190)],
-        'NVDA': [trade(260, 148)],
-      },
-      {
-        'AAPL': [
-          for (final d in [89, 180, 271, 361]) receipt(d, .25),
-        ],
-        'NVDA': [receipt(35, .01), receipt(125, .01)],
-      },
-      closed: [
-        ClosedPosition(
-          stock: stock('MSFT', '微软', 'Microsoft', 410, 0),
-          operations: [trade(24, 410, sell: true), trade(160, 380)],
-          dividends: [receipt(55, .83)],
-        ),
-      ],
-    ).recalculated;
-    _replaceAssets([
-      CashAccount(
-        id: 'cash',
-        name: L10n.t('cash'),
-        balance: 3200,
-        createdAt: now,
-      ),
-      TimeDeposit(
-        id: 'deposit',
-        name: L10n.t('timeDeposit'),
-        principal: 12500,
-        annualRate: 3.2,
-        startDate: DateTime(now.year, now.month - 2, 1),
-        durationMonths: 12,
-        createdAt: now,
-      ),
-      WealthProduct(
-        id: 'fund',
-        name: L10n.t('wealthProduct'),
-        shares: 1500,
-        nav: 1.12,
-        createdAt: now,
-      ),
-    ]);
+  DemoPortfolio(this.now, {int? seed})
+    : seed = seed ?? math.Random.secure().nextInt(1 << 31) {
+    _stocks = market.snapshot;
+    final data = DemoAssets(now, math.Random(this.seed ^ 0x26bc));
+    _categories = data.categories;
+    _assets = data.assets;
+    _activity = data.activity;
   }
 
-  static const _baseline = 470.0;
+  // 以会话初始账本为曲线终点，后续练习交易不回写历史。
+  double get _openingProfit {
+    final initial = market.snapshot;
+    return StockCalculator.calculateAssetSummary(
+          initial.stocks,
+          initial.operations,
+          initial.dividends,
+        ).totalProfit -
+        StockCalculator.performanceAdjustment(
+          initial.stocks,
+          initial.operations,
+          'USD',
+        );
+  }
+
+  double get _change => (seed.isEven ? -1.0 : 1.0) * (40 + seed % 230);
+
+  // 首次进入时汇率可能还在加载，按当前汇率重算初始组合，避免缓存无效金额。
+  double get todayBaseline => _openingProfit - _change;
 
   Future<(String, double)?> loadTodayBaseline() async =>
-      (TradingDayUtil.tradingDayKey(now), _baseline);
+      (TradingDayUtil.tradingDayKey(now), todayBaseline);
 
   Future<List<ProfitSnapshot>> loadIntradayProfitHistory({
     String targetCurrency = 'USD',
   }) async {
-    const values = [470, 474, 483, 481, 491, 495, 487, 498, 500];
+    var step = const Duration(minutes: 10);
+    while (TradingDayUtil.tradingDayKey(now.subtract(step * 18)) !=
+            TradingDayUtil.tradingDayKey(now) &&
+        step.inMicroseconds > 1) {
+      step = step ~/ 2;
+    }
+    final random = math.Random(seed);
+    final start = todayBaseline;
     return [
-      for (final (index, value) in values.indexed)
+      for (var i = 0; i <= 18; i++)
         ProfitSnapshot(
-          time: now.subtract(
-            Duration(minutes: (values.length - index - 1) * 10),
-          ),
+          time: now.subtract(step * (18 - i)),
           totalProfit: CurrencyUtil.convertCurrency(
-            value.toDouble(),
+            start +
+                _change * i / 18 +
+                (i == 0 || i == 18 ? 0 : random.nextDouble() * 70 - 35),
             'USD',
             targetCurrency,
           ),
@@ -137,17 +91,20 @@ class DemoPortfolio {
 
   Future<List<ProfitSnapshot>> loadDailyProfitHistory({
     String targetCurrency = 'USD',
-  }) async => [
-    for (var i = 360; i > 0; i--)
-      ProfitSnapshot(
-        time: now.subtract(Duration(days: i)),
-        totalProfit: CurrencyUtil.convertCurrency(
-          _baseline * (1 - i / 365) + math.sin(i / 10) * 32,
-          'USD',
-          targetCurrency,
+  }) async {
+    final start = todayBaseline;
+    return [
+      for (var i = 360; i > 0; i--)
+        ProfitSnapshot(
+          time: now.subtract(Duration(days: i)),
+          totalProfit: CurrencyUtil.convertCurrency(
+            start * (1 - i / 365) + math.sin(i / 10) * 32,
+            'USD',
+            targetCurrency,
+          ),
         ),
-      ),
-  ];
+    ];
+  }
 
   Future<StockSnapshot> loadStockSnapshot() async => _stocks;
 

@@ -231,6 +231,7 @@ const Map<String, String> stringsMs = {
   "sortAscending": "Menaik",
   "sortDescending": "Menurun",
   "feedbackLabel": "Maklum balas",
+  "rateAppLabel": "Nilai aplikasi",
   "openSourceLabel": "Lesen Sumber Terbuka",
   "versionLabel": "Versi",
   "feedbackTitle": "Maklum balas",

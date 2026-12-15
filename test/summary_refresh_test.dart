@@ -233,7 +233,7 @@ void main() {
         expect(find.text(StockConfig.assetTotalAssetsHelp), findsOneWidget);
         expect(find.text(StockConfig.assetTotalSellAmount), findsNothing);
         expect(find.text(StockConfig.assetTotalDividends), findsNothing);
-        expect(find.text(StockConfig.assetTotalCost), findsNothing);
+        expect(find.text(StockConfig.assetTotalCost), findsNWidgets(2));
         expect(tester.takeException(), isNull);
 
         Navigator.of(
@@ -269,7 +269,7 @@ void main() {
             ),
           ),
         );
-        await tester.tap(find.byIcon(Icons.help_outline).first);
+        await tester.tap(find.text(StockConfig.assetPositionRatioLabel));
         await tester.pumpAndSettle();
         expect(find.text(StockConfig.assetOverallAssetsHelp), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -310,6 +310,10 @@ void main() {
         );
         final stockAmount = tester.getRect(find.text(r'$100.00'));
         final currency = tester.getRect(find.byType(CurrencySelectorButton));
+        expect(
+          tester.getCenter(find.text(StockConfig.assetTotalCost)).dy,
+          closeTo(currency.center.dy, 1),
+        );
         expect(stockAmount.top - currency.bottom, inInclusiveRange(4, 5));
         expect(
           tester.getRect(find.text('-12.34%')).left,
@@ -396,7 +400,7 @@ void main() {
             ),
           ),
         );
-        expect(find.text(StockConfig.assetTotalAssets), findsOneWidget);
+        expect(find.text(StockConfig.assetTotalCost), findsOneWidget);
         expect(find.text(StockConfig.assetTotalProfit), findsOneWidget);
         expect(find.text(StockConfig.assetTodayProfit), findsOneWidget);
         expect(tester.takeException(), isNull);

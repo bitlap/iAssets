@@ -161,8 +161,8 @@ void main() {
         await store.refresh();
         await publishPortfolio();
 
-        expect(captured!['crypto'], r'$1050.00');
-        expect(captured!['total'], r'$1180.00');
+        expect(captured!['crypto'], r'$1,050.00');
+        expect(captured!['total'], r'$1,180.00');
         expect(captured!['updatedAtMillis'], updatedAt);
         expect(captured!['incomplete'], true);
       },
@@ -222,15 +222,15 @@ void main() {
         expect(liveStore.totalUsd, amount('0'));
         expect(liveStore.incomplete, true);
         await publishPortfolio(source: liveStore);
-        expect(captured!['crypto'], r'$1000.00');
-        expect(captured!['total'], r'$1130.00');
+        expect(captured!['crypto'], r'$1,000.00');
+        expect(captured!['total'], r'$1,130.00');
         expect(captured!['updatedAtMillis'], updatedAt);
         expect(captured!['incomplete'], true);
 
         await publishPortfolio(source: liveStore, currency: 'CNY');
         expect(captured!['currency'], 'CNY');
-        expect(captured!['crypto'], '¥7000.00');
-        expect(captured!['total'], '¥7130.00');
+        expect(captured!['crypto'], '¥7,000.00');
+        expect(captured!['total'], '¥7,130.00');
 
         failQuotes = false;
         clock = clock.add(const Duration(minutes: 5));
@@ -275,8 +275,8 @@ void main() {
         await store.refresh();
         expect(store.totalUsd, amount('50'));
         await publishPortfolio();
-        expect(captured!['crypto'], r'$1050.00');
-        expect(captured!['total'], r'$1180.00');
+        expect(captured!['crypto'], r'$1,050.00');
+        expect(captured!['total'], r'$1,180.00');
         expect(captured!['updatedAtMillis'], updatedAt);
       },
     );
@@ -294,8 +294,8 @@ void main() {
         reader.snapshot = fixtures.sample(clock, equity: '1100');
         await store.refresh();
         await publishPortfolio();
-        expect(captured!['crypto'], r'$1350.00');
-        expect(captured!['total'], r'$1480.00');
+        expect(captured!['crypto'], r'$1,350.00');
+        expect(captured!['total'], r'$1,480.00');
         expect(captured!['updatedAtMillis'], updatedAt);
         expect(captured!['incomplete'], true);
       },

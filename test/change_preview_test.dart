@@ -114,11 +114,11 @@ void main() {
       await tester.pump();
       expect(
         value(tester, 'asset-after-total'),
-        wealth ? r'$60.00' : r'$2120.00',
+        wealth ? r'$60.00' : r'$2,120.00',
       );
       expect(
         value(tester, 'asset-before-total'),
-        wealth ? r'$20.00' : r'$1030.00',
+        wealth ? r'$20.00' : r'$1,030.00',
       );
       expect(td.principal, 1000);
       expect(wp.shares, 10);

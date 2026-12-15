@@ -71,6 +71,9 @@ void main() {
       await tester.tap(find.text(L10n.t('dividendAllMarkets')).last);
       await tester.pumpAndSettle();
       final time = find.byType(AppFilterDropdown<int>);
+      final range = tester.widget<AppFilterDropdown<int>>(time);
+      expect(range.items.map((item) => item.value), [0, 30]);
+      expect(range.value, 0);
       await tester.tap(time);
       await tester.pumpAndSettle();
       await tester.tap(find.text(L10n.t('activityLast30')).last);

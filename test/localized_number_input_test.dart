@@ -34,22 +34,55 @@ void main() {
   );
 
   test(
-    'decimal commas follow the selected language; grouped pastes never change scale',
+    'every language accepts plain decimals and rejects grouped or comma pastes',
     () {
-      L10n.applyLanguage('en');
-      for (final text in ['1,234', '1,234.56', '12,34']) {
-        expect(paste(text), TextEditingValue.empty, reason: text);
+      for (final language in L10n.languages.keys) {
+        L10n.applyLanguage(language);
+        for (final text in [
+          '1,234',
+          '1,234.56',
+          '12,34',
+          '1.234,56',
+          '1.234.567',
+          '1\u202f234,56',
+        ]) {
+          expect(
+            paste(text),
+            TextEditingValue.empty,
+            reason: '$language $text',
+          );
+        }
+        expect(paste('1234.56').text, '1234.56');
+        expect(paste('1.234').text, '1.234');
       }
-      expect(paste('1234.56').text, '1234.56');
-      L10n.applyLanguage('de');
-      expect(paste('12,34').text, '12.34');
-      expect(paste('1,234').text, '1.234');
-      for (final text in ['1.234', '1.234,56', '1.234.567']) {
-        expect(paste(text), TextEditingValue.empty, reason: text);
-      }
-      L10n.applyLanguage('fr');
-      expect(paste('1\u202f234,56'), TextEditingValue.empty);
-      expect(paste('1234,56').text, '1234.56');
+    },
+  );
+
+  test(
+    'a single decimal keyboard comma becomes a dot, including over a selection',
+    () {
+      const old = TextEditingValue(
+        text: '1234',
+        selection: TextSelection.collapsed(offset: 2),
+      );
+      const typed = TextEditingValue(
+        text: '12,34',
+        selection: TextSelection.collapsed(offset: 3),
+      );
+      final result = formatter.formatEditUpdate(old, typed);
+      expect(result.text, '12.34');
+      expect(result.selection.baseOffset, 3);
+      const selected = TextEditingValue(
+        text: '12345',
+        selection: TextSelection(baseOffset: 0, extentOffset: 5),
+      );
+      expect(formatter.formatEditUpdate(selected, typed), selected);
+      expect(
+        formatter
+            .formatEditUpdate(selected, const TextEditingValue(text: ','))
+            .text,
+        '.',
+      );
     },
   );
 

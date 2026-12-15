@@ -30,6 +30,7 @@ import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/app_ui.dart';
+import '../common/portfolio_panes.dart';
 import '../common/currency_selector.dart';
 import '../common/empty_state_widget.dart';
 import '../common/floating_bottom_bar.dart';
@@ -48,6 +49,7 @@ class AnalysisPage extends StatefulWidget {
   final Map<String, List<DividendRecord>> dividends;
   final String currency;
   final bool active;
+  final bool currencyInHeader;
   final ValueChanged<String> onCurrencyChanged;
   final void Function(StockModel, DividendRecord?) onRegister;
   final DividendAnnouncementService? service;
@@ -63,6 +65,7 @@ class AnalysisPage extends StatefulWidget {
     required this.dividends,
     required this.currency,
     required this.active,
+    this.currencyInHeader = false,
     required this.onCurrencyChanged,
     required this.onRegister,
     this.service,
@@ -87,11 +90,13 @@ class AnalysisPageState extends State<AnalysisPage>
   Map<String, DividendEstimateOverride> _overrides = {};
   int _tab = 0, _request = 0;
   bool _loading = false;
+  bool _weekOnly = false;
   DateTime _selected = DateUtils.dateOnly(DateTime.now());
   late DateTime _month = DateTime(_selected.year, _selected.month);
   PositionScope _scope = PositionScope.all;
   int _year = DateTime.now().year;
-  int? _upcomingDays = 30;
+  int? _selectedMonth;
+  int? _upcomingDays;
   String _requestedStocks = '';
   DateTime? _lastDataRequest;
   String get _signature => widget.stocks
@@ -387,39 +392,71 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final labels = [
+      'analysisCalendar',
+      'analysisHoldings',
+      'analysisAnnual',
+      'dividendOverviewTitle',
+    ].map(L10n.t).toList();
     final tabs = Row(
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final entry in [
-                  'analysisCalendar',
-                  'analysisHoldings',
-                  'analysisAnnual',
-                  'dividendOverviewTitle',
-                ].indexed) ...[
-                  if (entry.$1 > 0) const SizedBox(width: 8),
-                  FilterPill(
-                    label: L10n.t(entry.$2),
-                    selected: _tab == entry.$1,
-                    onTap: () => setState(() => _tab = entry.$1),
-                  ),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final width = (box.maxWidth - 3 * 6) / 4;
+              final fits = labels.every((label) {
+                final p = TextPainter(
+                  text: TextSpan(text: label, style: TextStyles.filterLabel),
+                  textDirection: Directionality.of(context),
+                  textScaler: MediaQuery.textScalerOf(context),
+                )..layout();
+                final ok = p.width + 16 <= width;
+                p.dispose();
+                return ok;
+              });
+              Widget tab(int index) => Builder(
+                builder: (ctx) => FilterPill(
+                  label: labels[index],
+                  selected: _tab == index,
+                  compact: fits,
+                  onTap: () {
+                    setState(() => _tab = index);
+                    if (!fits) {
+                      Scrollable.of(ctx).position.ensureVisible(
+                        ctx.findRenderObject()!,
+                        alignment: .5,
+                      );
+                    }
+                  },
+                ),
+              );
+              final row = Row(
+                spacing: 6,
+                children: [
+                  for (var i = 0; i < labels.length; i++)
+                    if (fits) Expanded(child: tab(i)) else tab(i),
                 ],
-              ],
+              );
+              return fits
+                  ? row
+                  : SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: row,
+                    );
+            },
+          ),
+        ),
+        if (!widget.currencyInHeader) ...[
+          const SizedBox(width: 8),
+          CurrencySelectorButton(
+            currency: widget.currency,
+            onTap: (ctx) => CurrencySelector.show(
+              context: ctx,
+              selectedCurrency: widget.currency,
+              onCurrencyChanged: widget.onCurrencyChanged,
             ),
           ),
-        ),
-        const SizedBox(width: 8),
-        CurrencySelectorButton(
-          currency: widget.currency,
-          onTap: (ctx) => CurrencySelector.show(
-            context: ctx,
-            selectedCurrency: widget.currency,
-            onCurrencyChanged: widget.onCurrencyChanged,
-          ),
-        ),
+        ],
       ],
     );
     return Column(
@@ -432,43 +469,41 @@ class AnalysisPageState extends State<AnalysisPage>
           child: IndexedStack(
             index: _tab == 3 ? 1 : 0,
             children: [
-              RefreshIndicator(
-                onRefresh: () async {
-                  await Future.wait([reloadTerms(), refresh(force: true)]);
-                },
-                color: AppColors.accent,
-                backgroundColor: AppColors.surface,
-                child: CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    if (widget.stocks.isEmpty &&
-                        (_tab == 1 ||
-                            (_tab == 0 &&
-                                widget.closed.isEmpty &&
-                                _terms.isEmpty &&
-                                !_termError)))
-                      SliverEmptyState(
-                        bottomInset: FloatingBottomBar.contentInset(context),
-                        child: EmptyStateWidget(
-                          icon: Icons.insights_outlined,
-                          title: L10n.t(
-                            _tab == 0 && widget.loadTerms != null
-                                ? 'profitNoData'
-                                : 'homeEmptyTitle',
+              LayoutBuilder(
+                builder: (context, box) {
+                  final wide = PortfolioPanes.fits(context, box);
+                  if (widget.stocks.isEmpty &&
+                      (_tab == 1 ||
+                          (_tab == 0 &&
+                              widget.closed.isEmpty &&
+                              _terms.isEmpty &&
+                              !_termError))) {
+                    return PortfolioPanes(
+                      onRefresh: _refreshAll,
+                      slivers: [
+                        SliverEmptyState(
+                          bottomInset: FloatingBottomBar.contentInset(context),
+                          child: EmptyStateWidget(
+                            icon: Icons.insights_outlined,
+                            title: L10n.t(
+                              _tab == 0 && widget.loadTerms != null
+                                  ? 'profitNoData'
+                                  : 'homeEmptyTitle',
+                            ),
+                            subtitle: _tab == 0 && widget.loadTerms != null
+                                ? null
+                                : L10n.t('analysisNoStocksHint'),
                           ),
-                          subtitle: _tab == 0 && widget.loadTerms != null
-                              ? null
-                              : L10n.t('analysisNoStocksHint'),
                         ),
-                      )
-                    else if (_tab == 0)
-                      ..._calendar()
-                    else if (_tab == 2)
-                      ..._annual()
-                    else
-                      ..._sectionSlivers(_holdings()),
-                  ],
-                ),
+                      ],
+                    );
+                  }
+                  return switch (_tab) {
+                    0 => _calendar(wide),
+                    2 => _annual(wide),
+                    _ => _holdings(wide),
+                  };
+                },
               ),
               GlobalDividendPage(
                 closed: widget.closed,
@@ -485,6 +520,32 @@ class AnalysisPageState extends State<AnalysisPage>
       ],
     );
   }
+
+  Future<void> _refreshAll() async {
+    await Future.wait([reloadTerms(), refresh(force: true)]);
+  }
+
+  Widget _sections(
+    bool wide,
+    List<Widget> overview,
+    List<Widget> detail, {
+    Widget? empty,
+    List<Widget> footer = const [],
+  }) => PortfolioPanes(
+    key: ValueKey(_tab),
+    onRefresh: _refreshAll,
+    slivers: wide
+        ? _sectionSlivers(overview)
+        : _sectionSlivers(
+            [...overview, _gap(), ...detail],
+            empty: empty,
+            footer: footer,
+          ),
+    details: wide
+        ? _sectionSlivers(detail, empty: empty, footer: footer)
+        : null,
+    detailKey: _tab == 0 ? ValueKey(_selected) : null,
+  );
 
   // 只有末尾空区占满剩余高度，夹在两段内容间的提示保持紧凑。
   List<Widget> _sectionSlivers(
@@ -623,7 +684,7 @@ class AnalysisPageState extends State<AnalysisPage>
           ),
   );
 
-  List<Widget> _calendar() {
+  Widget _calendar(bool wide) {
     final dividends = _source != _Source.interest;
     final combined = _terms.isNotEmpty && _source != _Source.dividend;
     final terms = _terms
@@ -704,7 +765,7 @@ class AnalysisPageState extends State<AnalysisPage>
         DividendSourceStatus.cached,
       }.contains(_results[_key(s)]?.status),
     );
-    final content = <Widget>[
+    final overview = <Widget>[
       if (_termError)
         TextButton(
           onPressed: reloadTerms,
@@ -768,18 +829,20 @@ class AnalysisPageState extends State<AnalysisPage>
                       7);
               week++
             )
-              Row(
-                children: [
-                  for (var day = 0; day < 7; day++)
-                    Expanded(
-                      child: _day(
-                        week * 7 + day - (_month.weekday - 1) + 1,
-                        paidDays,
-                        eventDays,
+              if (!_weekOnly ||
+                  week == (_selected.day + _month.weekday - 2) ~/ 7)
+                Row(
+                  children: [
+                    for (var day = 0; day < 7; day++)
+                      Expanded(
+                        child: _day(
+                          week * 7 + day - (_month.weekday - 1) + 1,
+                          paidDays,
+                          eventDays,
+                        ),
                       ),
-                    ),
-                ],
-              ),
+                  ],
+                ),
             _gap(4),
             Wrap(
               spacing: AppLayout.sectionGap,
@@ -799,7 +862,8 @@ class AnalysisPageState extends State<AnalysisPage>
           ],
         ),
       ),
-      _gap(),
+    ];
+    final content = <Widget>[
       _heading(DateFormat.yMMMMEEEEd(L10n.intlLocale).format(_selected)),
       _gap(),
       if (selectedTerms.isNotEmpty ||
@@ -824,21 +888,20 @@ class AnalysisPageState extends State<AnalysisPage>
       SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
+          spacing: AppLayout.sectionGap,
           children: [
-            for (final (index, entry) in <(int?, String)>[
+            for (final entry in const <(int?, String)>[
+              (null, 'marketAll'),
               (7, 'profitRange7d'),
               (30, 'profitRange30d'),
               (180, 'profitRange180d'),
-              (null, 'marketAll'),
-            ].indexed) ...[
-              if (index > 0) const SizedBox(width: AppLayout.sectionGap),
+            ])
               FilterPill(
                 key: ValueKey('upcoming-range-${entry.$1 ?? 'all'}'),
                 label: L10n.t(entry.$2),
                 selected: _upcomingDays == entry.$1,
                 onTap: () => setState(() => _upcomingDays = entry.$1),
               ),
-            ],
           ],
         ),
       ),
@@ -857,7 +920,9 @@ class AnalysisPageState extends State<AnalysisPage>
           child: _cardList([for (final entry in upcoming) entry.$2]),
         ),
     ];
-    return _sectionSlivers(
+    return _sections(
+      wide,
+      overview,
       content,
       empty: upcoming.isEmpty
           ? EmptyStateWidget(
@@ -995,7 +1060,7 @@ class AnalysisPageState extends State<AnalysisPage>
       builder: (context, box) {
         final split =
             MediaQuery.textScalerOf(context).scale(14) > 16 ||
-            box.maxWidth < 310 ||
+            box.maxWidth < 330 ||
             month.length +
                     options[_source]!.length +
                     L10n.t('analysisToday').length >
@@ -1010,10 +1075,29 @@ class AnalysisPageState extends State<AnalysisPage>
                   icon: const Icon(Icons.chevron_left),
                 ),
                 Expanded(
-                  child: Text(
-                    month,
-                    textAlign: TextAlign.center,
-                    style: TextStyles.subtitle,
+                  child: TextButton(
+                    key: const ValueKey('calendar-week-toggle'),
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(44, 44),
+                    ),
+                    onPressed: () => setState(() => _weekOnly = !_weekOnly),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            month,
+                            textAlign: TextAlign.center,
+                            style: TextStyles.subtitle,
+                          ),
+                        ),
+                        Icon(
+                          _weekOnly ? Icons.expand_more : Icons.expand_less,
+                          size: 16,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 IconButton(
@@ -1023,7 +1107,10 @@ class AnalysisPageState extends State<AnalysisPage>
                 ),
                 if (!split) ...[
                   today,
-                  if (_terms.isNotEmpty) Flexible(child: picker),
+                  if (_terms.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    Flexible(child: picker),
+                  ],
                 ],
               ],
             ),
@@ -1031,6 +1118,7 @@ class AnalysisPageState extends State<AnalysisPage>
               Wrap(
                 alignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
                 children: [today, if (_terms.isNotEmpty) picker],
               ),
           ],
@@ -1302,7 +1390,7 @@ class AnalysisPageState extends State<AnalysisPage>
     ],
   );
 
-  List<Widget> _annual() {
+  Widget _annual(bool wide) {
     final records = _records
         .where((e) => e.$2.date.year == _year && _scope.includes(e.$1))
         .toList();
@@ -1350,7 +1438,7 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
     ]..sort((a, b) => b.$2.amount.compareTo(a.$2.amount));
     final hasContributions = contributors.any((e) => e.$2.amount > 0);
-    final content = <Widget>[
+    final overview = <Widget>[
       DividendScopeRow(
         primary: AppFilterDropdown<int>(
           value: _year,
@@ -1392,10 +1480,20 @@ class AnalysisPageState extends State<AnalysisPage>
           children: [
             _heading(
               L10n.t('analysisMonthly'),
-              trailing: Text(widget.currency, style: TextStyles.caption),
+              trailing: _selectedMonth == null
+                  ? Text(widget.currency, style: TextStyles.caption)
+                  : Flexible(
+                      child: SensitiveText(
+                        "${DateFormat.MMM(L10n.intlLocale).format(DateTime(_year, _selectedMonth! + 1))} · ${_total(monthly[_selectedMonth!])} ${widget.currency}",
+                        style: TextStyles.body13Bold,
+                        textAlign: TextAlign.end,
+                      ),
+                    ),
             ),
             _gap(AppLayout.listItemGap),
             MonthlyAmountChart(
+              selectedMonth: _selectedMonth,
+              onSelected: (i) => setState(() => _selectedMonth = i),
               year: _year,
               values: [for (final item in monthly) item.amount],
               amounts: [for (final item in monthly) _total(item)],
@@ -1405,7 +1503,8 @@ class AnalysisPageState extends State<AnalysisPage>
           ],
         ),
       ),
-      _gap(),
+    ];
+    final content = <Widget>[
       _heading(L10n.t('analysisContribution')),
       _gap(),
       if (hasContributions)
@@ -1425,7 +1524,9 @@ class AnalysisPageState extends State<AnalysisPage>
           ),
         ),
     ];
-    return _sectionSlivers(
+    return _sections(
+      wide,
+      overview,
       content,
       empty: hasContributions
           ? null
@@ -1446,9 +1547,42 @@ class AnalysisPageState extends State<AnalysisPage>
 
   ValueListenable<bool> get _hiddenAmounts =>
       PrivacyService.instance.hideAmounts;
-  Widget _contribution(String label, String value, double ratio) => Column(
+  Widget _contribution(
+    String label,
+    String value,
+    double ratio, {
+    String? weight,
+  }) => Column(
     children: [
-      _line(label, value, sensitive: true),
+      if (weight == null)
+        _line(label, value, sensitive: true)
+      else
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AppLayout.sectionGap,
+          children: [
+            Expanded(child: Text(label, style: TextStyles.body13Grey)),
+            Expanded(
+              flex: 2,
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 12,
+                children: [
+                  SensitiveText(
+                    value,
+                    style: TextStyles.body13,
+                    textAlign: TextAlign.end,
+                  ),
+                  SensitiveText(
+                    weight,
+                    style: TextStyles.body13Grey,
+                    textAlign: TextAlign.end,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       _gap(4),
       ValueListenableBuilder<bool>(
         valueListenable: _hiddenAmounts,
@@ -1467,56 +1601,61 @@ class AnalysisPageState extends State<AnalysisPage>
     ],
   );
 
-  List<Widget> _holdings() {
-    final stocks = widget.stocks.where((stock) => stock.shares > 0).toList()
-      ..sort(
-        (a, b) =>
-            (CurrencyUtil.tryConvertCurrency(
-                      b.totalValue,
-                      b.currency,
-                      widget.currency,
-                    ) ??
-                    0)
-                .compareTo(
-                  CurrencyUtil.tryConvertCurrency(
-                        a.totalValue,
-                        a.currency,
-                        widget.currency,
-                      ) ??
-                      0,
+  Widget _holdings(bool wide) {
+    // 排序、金额和占比复用同一次估值。无法换算的持仓列在末尾，不能当成零市值。
+    final stocks =
+        [
+          for (final stock in widget.stocks)
+            if (stock.shares > 0)
+              (
+                stock,
+                CurrencyUtil.tryConvertCurrency(
+                  stock.totalValue,
+                  stock.currency,
+                  widget.currency,
                 ),
-      );
-    final total = _sum(stocks.map((s) => (s.totalValue, s.currency)));
+              ),
+        ]..sort((a, b) {
+          final byValue = (b.$2 ?? double.negativeInfinity).compareTo(
+            a.$2 ?? double.negativeInfinity,
+          );
+          return byValue != 0 ? byValue : a.$1.symbol.compareTo(b.$1.symbol);
+        });
     final market = <String, double>{};
-    for (final stock in stocks) {
-      final value = CurrencyUtil.tryConvertCurrency(
-        stock.totalValue,
-        stock.currency,
-        widget.currency,
-      );
-      if (value != null) {
-        market.update(
-          stock.marketType,
-          (v) => v + value,
-          ifAbsent: () => value,
-        );
+    var amount = 0.0, missing = 0;
+    for (final (stock, value) in stocks) {
+      if (value == null) {
+        missing++;
+        continue;
       }
+      amount += value;
+      market.update(stock.marketType, (v) => v + value, ifAbsent: () => value);
     }
-    final profit = _sum(stocks.map((s) => (s.profitLossAmount, s.currency)));
+    final total = (
+      amount: amount,
+      missing: missing,
+      counted: stocks.length - missing,
+    );
+    final complete = missing == 0 && amount > 0;
+    String weight(double value) =>
+        complete ? '${CurrencyUtil.formatDecimal(value / amount * 100)}%' : '—';
+    final profit = _sum(
+      stocks.map((e) => (e.$1.profitLossAmount, e.$1.currency)),
+    );
     final dividends = _sum(
       _activeRecords.map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
     );
     final fees = _sum([
-      for (final s in stocks)
+      for (final (s, _) in stocks)
         for (final r in widget.operations[s.symbol] ?? <OperationRecord>[])
           if (!r.isAdjustment) (r.fee, s.currency),
     ]);
-    return [
+    final overview = [
       _panel(
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _heading(L10n.t('analysisHoldings')),
+            _heading(L10n.t('assetTotalCost')),
             _gap(4),
             SensitiveText(_total(total), style: TextStyles.amountLarge),
             _gap(4),
@@ -1534,28 +1673,22 @@ class AnalysisPageState extends State<AnalysisPage>
         Column(
           spacing: AppLayout.listItemGap,
           children: [
-            for (final s in stocks.take(3))
+            for (final (stock, value) in stocks)
               _contribution(
-                s.companyName,
-                total.amount > 0 && total.missing == 0
-                    ? '${CurrencyUtil.formatDecimal((CurrencyUtil.tryConvertCurrency(s.totalValue, s.currency, widget.currency) ?? 0) / total.amount * 100)}%'
-                    : '—',
-                total.amount > 0 && total.missing == 0
-                    ? (CurrencyUtil.tryConvertCurrency(
-                                s.totalValue,
-                                s.currency,
-                                widget.currency,
-                              ) ??
-                              0) /
-                          total.amount
-                    : 0,
+                stock.companyName,
+                value == null ? '—' : _money(value),
+                complete && value != null ? value / amount : 0,
+                weight: value == null ? '—' : weight(value),
               ),
           ],
         ),
       ),
-      _gap(),
-      _heading(L10n.t('analysisMarketDistribution')),
-      _gap(),
+    ];
+    return _sections(wide, overview, [
+      if (market.length != 1) ...[
+        _heading(L10n.t('analysisMarketDistribution')),
+        _gap(),
+      ],
       _panel(
         Column(
           spacing: AppLayout.listItemGap,
@@ -1563,9 +1696,7 @@ class AnalysisPageState extends State<AnalysisPage>
             for (final entry in market.entries)
               _line(
                 MarketUtil.marketLabel(entry.key),
-                total.amount > 0 && total.missing == 0
-                    ? '${CurrencyUtil.formatDecimal(entry.value / total.amount * 100)}%'
-                    : '—',
+                weight(entry.value),
                 sensitive: true,
               ),
           ],
@@ -1603,7 +1734,7 @@ class AnalysisPageState extends State<AnalysisPage>
         _gap(),
         Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
       ],
-    ];
+    ]);
   }
 
   Future<void> _showDetail(StockModel stock, DividendAnnouncement row) =>

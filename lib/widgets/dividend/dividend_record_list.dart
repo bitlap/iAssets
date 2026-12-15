@@ -90,7 +90,7 @@ class _DividendRecordItem extends StatelessWidget {
                 SensitiveText(
                   record.receivedAmount != null
                       ? L10n.t('dividendReceivedAmount')
-                      : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
+                      : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
                   style: TextStyles.caption,
                 ),
               ],

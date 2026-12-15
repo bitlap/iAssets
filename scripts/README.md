@@ -142,9 +142,13 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 ## 展示图维护
 
-单独重拍简体中文时，给两台设备的 `capture_readme.py`、原图校验 `prepare_readme_images.py` 和安装 `install_app_store_images.py` 都加上 `--language zh`。渲染命令保持不变。此模式使用中文示例账户名，只替换两台设备的 12 张简体图。也可指定 `en` 或 `zh-hant`。清单中单独更新的语言以 `renderingByLanguage` 的排版记录为准，其余沿用 `rendering`。
+单独重拍简体中文时，给两台设备的 `capture_readme.py`、原图校验 `prepare_readme_images.py` 和安装 `install_app_store_images.py` 都加上 `--language zh`。渲染命令保持不变。此模式使用中文示例账户名，只替换两台设备的 16 张简体图。也可指定 `en` 或 `zh-hant`。清单中单独更新的语言以 `renderingByLanguage` 的排版记录为准，其余沿用 `rendering`。
 
 原始界面仍使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>` 采集，只允许专用 UI／README 模拟器；每台设备采集三语八场景共24张，使用演示数据，不使用真实凭证。原始采集顺序不代表展示顺序。
+
+首次使用演示、主页展示图和深浅色表单截图共用 `DemoPortfolio`。默认每次运行生成新的组合。主页截图同一批次的各语言使用同一个随机种子。要对照两台设备，在第二台设备的采集命令加 `--seed <第一台 captures.json 的 demoSeed>`。交易和日程日期相对采集当天生成，跨天复用种子会平移日期。
+
+只复查股票时使用 `--stock-pages`，保持所有股票卡片收起。复查更多页面时使用 `--review`，额外截取币种余额、合约仓位和股息记录。窄屏再单独截平仓和资产操作记录，宽屏在主页右侧展示。两种复查模式互斥，请单独指定输出目录，正式排版仍用标准八场景。
 
 展示图统一按资产、收入日历、股票、年度股息、币种分布、到期提醒、持仓分布、数字币排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库保留48张 WebP，两份 README 各引用六张对应语言的手机图；其他 Markdown 不嵌图。
 

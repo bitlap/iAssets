@@ -43,6 +43,7 @@ class SectionTitle extends StatelessWidget {
 class AnimatedHomeHeader extends StatelessWidget {
   final VoidCallback? onExitDemo;
   final double page;
+  final Widget? analysisAction;
   final String? analysisTitle;
   final String? analysisSubtitle;
   final String stockTitle;
@@ -60,6 +61,7 @@ class AnimatedHomeHeader extends StatelessWidget {
     this.onExitDemo,
     required this.page,
     this.analysisTitle,
+    this.analysisAction,
     this.analysisSubtitle,
     required this.stockTitle,
     required this.stockSubtitle,
@@ -130,6 +132,23 @@ class AnimatedHomeHeader extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
+          if (progress < 0 && analysisAction != null)
+            IgnorePointer(
+              ignoring: progress > -.5,
+              child: Opacity(
+                opacity: -progress,
+                child: ClipRect(
+                  child: Align(
+                    widthFactor: -progress,
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 8),
+                      child: analysisAction,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           if (compactDemo)
             IconButton(
               tooltip: L10n.t('demoExit'),

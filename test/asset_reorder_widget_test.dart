@@ -1,3 +1,4 @@
+import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'dart:io';
@@ -87,16 +88,15 @@ void main() {
       expect(cash.right, heading.right);
       expect(cash.top - heading.bottom, closeTo(8, .01));
       expect(current.top - cash.bottom, closeTo(8, .01));
-      expect(cash.height, greaterThanOrEqualTo(18));
+      expect(cash.height, greaterThanOrEqualTo(44));
       if (scale == 1 && sample.$1 == 1024) {
         Rect categoryText(String id) => tester.getRect(
           find.descendant(of: surface(id), matching: find.byType(Text)).first,
         );
         final firstText = categoryText('cash');
         final secondText = categoryText('current');
-        // 检查实际文字边缘，不能用带额外内边距的行容器代替可见内容。
-        expect(firstText.top - headingText.bottom, closeTo(8, .01));
-        expect(secondText.top - firstText.bottom, closeTo(8, .01));
+        expect(firstText.center.dy, closeTo(cash.center.dy, .01));
+        expect(secondText.center.dy, closeTo(current.center.dy, .01));
       }
       await tester.tap(surface('cash'));
       await tester.pumpAndSettle();
@@ -109,6 +109,25 @@ void main() {
         of: find.byKey(const ValueKey('asset_cash')),
         matching: find.byType(AssetCardFrame),
       );
+      final activity = find.byType(AssetActivityPage);
+      final entry = find.byKey(const ValueKey('asset-activity'));
+      if (scale == 1 && sample.$1 == 1024) {
+        expect(entry, findsNothing);
+        final right = tester.getRect(activity);
+        expect(right.left, greaterThan(cash.right));
+        expect(tester.getRect(card).right, lessThan(right.left));
+        expect(
+          find.descendant(of: activity, matching: find.byType(ListTile)),
+          findsNWidgets(3),
+        );
+        await tester.tap(surface('current'));
+        await tester.pumpAndSettle();
+        expect(tester.getRect(activity), right);
+        expect(find.byKey(const ValueKey('asset_cash')), findsOneWidget);
+      } else {
+        expect(activity, findsNothing);
+        expect(entry, findsOneWidget);
+      }
       expect(
         tester.getRect(card).top - tester.getRect(surface('cash')).bottom,
         closeTo(4, .01),

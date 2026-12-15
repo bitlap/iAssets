@@ -28,7 +28,9 @@ class SensitiveText extends StatelessWidget {
     builder: (context, hidden, _) {
       final text = Text(
         hidden ? '••••' : value,
-        style: style,
+        style: style?.copyWith(
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
         maxLines: fitWidth ? 1 : maxLines,
         overflow: overflow,
         textAlign: textAlign,
@@ -38,7 +40,9 @@ class SensitiveText extends StatelessWidget {
       return fitWidth
           ? FittedBox(
               fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
+              alignment: textAlign == TextAlign.end
+                  ? AlignmentDirectional.centerEnd
+                  : AlignmentDirectional.centerStart,
               child: text,
             )
           : text;

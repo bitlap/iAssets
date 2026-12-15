@@ -14,9 +14,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:assets/main.dart' as app;
 import 'package:assets/config/app_config.dart';
-import 'package:assets/models/stock_model.dart';
+import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
-import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/demo/demo_portfolio.dart';
+import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
@@ -43,84 +44,36 @@ void main() {
     await SettingsService.setDefaultFeeValue(1);
     await File(
       '${directory.path}/exchange_rates.json',
-    ).writeAsString(jsonEncode({'USD': 1, 'CNY': 7, 'HKD': 8}));
-    final stock = StockModel(
-      symbol: 'AAPL',
-      companyName: 'Apple',
-      currentPrice: 225,
-      shares: 100,
-      totalValue: 22500,
-      profitLossPercent: 12.5,
-      profitLossAmount: 2500,
-      isPositive: true,
-      marketType: 'NASDAQ',
-      currency: 'USD',
-      secid: '105.AAPL',
+    ).writeAsString(jsonEncode({'USD': 1, 'CNY': 7, 'HKD': 8, 'EUR': .93}));
+    L10n.applyLanguage(L10n.langZh);
+    final demo = DemoPortfolio(DateTime.now());
+    addTearDown(demo.crypto.dispose);
+    final snapshot = await demo.loadStockSnapshot();
+    final stock = snapshot.stocks.first;
+    final trades = snapshot.operations[stock.symbol]!;
+    final closed = snapshot.closed.first;
+    final assets = await demo.loadAssets();
+    final cash = assets.whereType<CashAccount>().firstWhere(
+      (a) => a.currency == 'CNY',
     );
-    final trades = [
-      OperationRecord(
-        date: DateTime(2026, 10, 20),
-        type: StockConfig.opBuyType,
-        description: 'Open AAPL',
-        action: TradeAction.open,
-        amount: 200,
-        shares: 100,
-      ),
-    ];
-    trades.add(
-      OperationRecord(
-        date: DateTime(2026, 11, 20),
-        type: StockConfig.opSellType,
-        description: 'Close AAPL',
-        action: TradeAction.close,
-        amount: 230,
-        shares: 20,
-        fee: 1.5,
-      ),
+    final renewed = assets.whereType<TimeDeposit>().firstWhere(
+      (a) => a.autoRenew && a.currency == 'CNY',
     );
-    await IcloudStorage.saveStocks([stock], {'AAPL': trades}, {});
-    await IcloudStorage.saveAssets([], restoredActivity: []);
-    final cash = CashAccount(
-      id: 'reserve',
-      name: '日常备用金',
-      currency: 'CNY',
-      balance: 20000,
+    final wealth = assets.whereType<WealthProduct>().firstWhere(
+      (a) => a.currency == 'CNY',
     );
-    final deposit = TimeDeposit(
-      id: 'deposit',
-      name: '招商银行 · 定期',
-      currency: 'CNY',
-      principal: 50000,
-      annualRate: 2.5,
-      startDate: DateTime(2025, 12, 9),
-      durationMonths: 12,
+    await tester.pumpWidget(
+      DemoScope(portfolio: demo, child: const app.MyApp()),
     );
-    await IcloudStorage.saveAssets([cash, deposit]);
-    cash.balance = 18500;
-    await IcloudStorage.saveAssets([cash, deposit]);
-    final renewed = TimeDeposit(
-      id: 'deposit',
-      name: deposit.name,
-      currency: 'CNY',
-      principal: 51250,
-      annualRate: 1.8,
-      startDate: DateTime(2026, 12, 9),
-      durationMonths: 12,
-    );
-    await IcloudStorage.saveAssets([
-      cash,
-      renewed,
-      CashAccount(id: 'travel', name: '旅行备用金', currency: 'CNY', balance: 8500),
-    ]);
-    app.main();
-    for (var i = 0; i < 100 && find.byType(app.MyApp).evaluate().isEmpty; i++) {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-      await tester.pump();
-    }
     await tester.pumpAndSettle(
       const Duration(milliseconds: 100),
       EnginePhase.sendSemanticsUpdate,
       const Duration(seconds: 30),
+    );
+    // iPad 右栏还有搜索框，表单输入和只读断言仅检查最上层弹窗。
+    Finder fields() => find.descendant(
+      of: find.byType(BottomSheet).last,
+      matching: find.byType(TextField),
     );
     Future<void> type(Finder finder, String text) async {
       tester.widget<TextField>(finder).controller!.text = text;
@@ -274,29 +227,29 @@ void main() {
 
       await sheet(
         RecordsDialog(
-          stock: stock,
-          operationRecords: trades,
-          dividendRecords: [
-            DividendRecord(
-              date: DateTime(2026, 12, 1),
-              amount: .25,
-              shares: 100,
-              taxRate: .1,
-              currency: 'USD',
-            ),
-          ],
+          stock: closed.stock,
+          operationRecords: closed.operations,
+          dividendRecords: closed.dividends,
         ),
       );
       await capture('$theme-stock-records');
-      await tester.tap(find.text('${StockConfig.opOpenPosition} AAPL'));
+      final open = find.text(
+        '${StockConfig.opOpenPosition} ${closed.stock.symbol}',
+      );
+      await tester.ensureVisible(open);
+      await tester.tap(open);
       await tester.pumpAndSettle();
-      expect(find.byType(TextField), findsNothing);
+      expect(fields(), findsNothing);
       await capture('$theme-stock-record-detail');
       await tester.tap(find.byIcon(Icons.close).last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('${StockConfig.opClosePosition} AAPL'));
+      final close = find.text(
+        '${StockConfig.opClosePosition} ${closed.stock.symbol}',
+      );
+      await tester.ensureVisible(close);
+      await tester.tap(close);
       await tester.pumpAndSettle();
-      expect(find.byType(TextField), findsNothing);
+      expect(fields(), findsNothing);
       await capture('$theme-stock-close-detail');
       await tester.tap(find.byIcon(Icons.close).last);
       await tester.pumpAndSettle();
@@ -307,15 +260,7 @@ void main() {
           stock: stock,
           kind: StockRecordKind.dividends,
           operationRecords: trades,
-          dividendRecords: [
-            DividendRecord(
-              date: DateTime(2026, 12, 1),
-              amount: .25,
-              shares: 100,
-              taxRate: .1,
-              currency: 'USD',
-            ),
-          ],
+          dividendRecords: snapshot.dividends[stock.symbol]!,
         ),
       );
       await capture('$theme-stock-dividends');
@@ -325,11 +270,11 @@ void main() {
               of: find.byType(DividendRecordsTab),
               matching: find.byType(InkWell),
             )
-            .first,
+            .at(1),
       );
       await tester.pumpAndSettle();
-      await type(find.byType(TextField).at(0), '0.30');
-      await type(find.byType(TextField).at(1), '80');
+      await type(fields().at(0), '0.30');
+      await type(fields().at(1), '80');
       await capture('$theme-dividend-edit');
       final taxField = find.byType(DropdownButtonFormField<double>);
       await tester.ensureVisible(taxField);
@@ -361,7 +306,7 @@ void main() {
       showCustomStockSheet(
         context,
         initialCurrency: 'USD',
-        existingSymbols: {'AAPL'},
+        existingSymbols: snapshot.operations.keys.toSet(),
       );
       await tester.pumpAndSettle();
       await capture('$theme-add-stock');
@@ -386,7 +331,7 @@ void main() {
           mode: TradeEntryMode.open,
         ),
       );
-      await type(find.byType(TextField).at(1), '10');
+      await type(fields().at(1), '10');
       await capture('$theme-open');
       Navigator.of(tester.element(find.byType(TradeEntrySheet))).pop();
       await tester.pumpAndSettle(
@@ -402,7 +347,7 @@ void main() {
           onSave: (_, _, _) {},
         ),
       );
-      await type(find.byType(TextField).at(1), '10');
+      await type(fields().at(1), '10');
       await capture('$theme-add');
       Navigator.of(tester.element(find.byType(EditStockDialog))).pop();
       await tester.pumpAndSettle(
@@ -418,7 +363,7 @@ void main() {
           onSave: (_, _, _) {},
         ),
       );
-      await type(find.byType(TextField).at(1), '20');
+      await type(fields().at(1), '20');
       await capture('$theme-reduce');
       await tester.ensureVisible(find.byKey(const ValueKey('trade-sell-all')));
       await tester.tap(find.byKey(const ValueKey('trade-sell-all')));
@@ -443,8 +388,8 @@ void main() {
         const Duration(seconds: 30),
       );
       await sheet(DividendDialog(stock: stock, onConfirm: (_) {}));
-      await type(find.byType(TextField).at(0), '0.25');
-      await type(find.byType(TextField).at(1), '80');
+      await type(fields().at(0), '0.25');
+      await type(fields().at(1), '80');
       await capture('$theme-dividend');
       Navigator.of(tester.element(find.byType(DividendDialog))).pop();
       await tester.pumpAndSettle(
@@ -456,10 +401,10 @@ void main() {
         context,
         cash: cash,
         defaultCurrency: 'CNY',
-        assetCount: 2,
+        assetCount: assets.length,
       );
       await tester.pumpAndSettle();
-      await type(find.byType(TextField).at(1), '20000');
+      await type(fields().at(1), '20000');
       await capture('$theme-cash-form');
       Navigator.of(tester.element(find.byType(AppFormSheet).last)).pop();
       await tester.pumpAndSettle();
@@ -467,44 +412,38 @@ void main() {
         context,
         td: renewed,
         defaultCurrency: 'CNY',
-        assetCount: 2,
+        assetCount: assets.length,
       );
       await tester.pumpAndSettle();
-      await type(find.byType(TextField).at(1), '53000');
-      await type(find.byType(TextField).at(2), '2');
+      await type(fields().at(1), '53000');
+      await type(fields().at(2), '2');
       await capture('$theme-deposit-form');
       await capture('$theme-deposit-comparison', comparison: true);
       Navigator.of(tester.element(find.byType(AppFormSheet).last)).pop();
       await tester.pumpAndSettle();
       showWealthProductDialog(
         context,
-        wp: WealthProduct(
-          id: 'preview-wealth',
-          name: '稳健理财',
-          currency: 'CNY',
-          shares: 10000,
-          nav: 1.05,
-        ),
+        wp: wealth,
         defaultCurrency: 'CNY',
-        assetCount: 2,
+        assetCount: assets.length,
       );
       await tester.pumpAndSettle();
-      await type(find.byType(TextField).at(1), '12000');
-      await type(find.byType(TextField).at(2), '1.08');
+      await type(fields().at(1), '12000');
+      await type(fields().at(2), '1.08');
       await capture('$theme-wealth-form', comparison: true);
       Navigator.of(tester.element(find.byType(AppFormSheet).last)).pop();
       await tester.pumpAndSettle();
       final pageView = tester.widget<PageView>(find.byType(PageView).first);
-      pageView.controller!.jumpToPage(2);
+      pageView.controller!.jumpToPage(3);
       await tester.pumpAndSettle();
-      if (find.byKey(const ValueKey('asset_reserve')).evaluate().isEmpty) {
+      if (find.byKey(ValueKey('asset_${cash.id}')).evaluate().isEmpty) {
         await tester.tap(find.byKey(const ValueKey('section_cash')));
         await tester.pumpAndSettle();
       }
       await capture('$theme-assets-page');
       await tester.tap(
         find.descendant(
-          of: find.byKey(const ValueKey('asset_reserve')),
+          of: find.byKey(ValueKey('asset_${cash.id}')),
           matching: find.byType(PopupMenuButton<Object>),
         ),
       );
@@ -520,7 +459,7 @@ void main() {
       await capture('$theme-asset-picker');
       Navigator.of(tester.element(find.byType(BottomSheet).last)).pop();
       await tester.pumpAndSettle();
-      pageView.controller!.jumpToPage(0);
+      pageView.controller!.jumpToPage(1);
       await tester.pumpAndSettle();
       Navigator.of(context).push(
         MaterialPageRoute<void>(builder: (_) => const AssetActivityPage()),

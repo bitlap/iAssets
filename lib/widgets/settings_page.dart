@@ -628,6 +628,7 @@ class _SettingsPageState extends State<SettingsPage> {
                               _selectedCurrency,
                               digits: 4,
                               symbolSeparator: ' ',
+                              grouped: false,
                             ),
                       style: TextStyles.bodySmall,
                     ),
@@ -662,6 +663,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   currency,
                   digits: 4,
                   symbolSeparator: ' ',
+                  grouped: false,
                 ),
           isSelected: isSelected,
           onTap: () => _onCurrencySelected(currency),
@@ -1109,6 +1111,13 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             _buildGroupDivider(),
             _buildGroupItem(
+              icon: Icons.star_outline_rounded,
+              iconColor: AppColors.purple,
+              label: SettingsConfig.rateAppLabel,
+              onTap: _openAppStoreReview,
+            ),
+            _buildGroupDivider(),
+            _buildGroupItem(
               icon: Icons.code,
               iconColor: AppColors.lightBlue,
               label: SettingsConfig.openSourceLabel,
@@ -1283,15 +1292,26 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  Future<void> _openGitHubRepository() async {
+  Future<bool> _openExternalLink(String url) async {
     try {
-      if (await launchUrl(
-        Uri.parse(AppConfig.repositoryUrl),
+      return await launchUrl(
+        Uri.parse(url),
         mode: LaunchMode.externalApplication,
-      )) {
-        return;
-      }
-    } catch (_) {}
+      );
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // 手动评价直接打开商店，不占用 StoreKit 自动评分请求次数。
+  Future<void> _openAppStoreReview() async {
+    if (!await _openExternalLink(AppConfig.reviewUrl) && mounted) {
+      CenterToast.error(context, L10n.t('proLinkError'));
+    }
+  }
+
+  Future<void> _openGitHubRepository() async {
+    if (await _openExternalLink(AppConfig.repositoryUrl)) return;
     _copyToClipboard(
       AppConfig.repositoryUrl,
       'GitHub ',

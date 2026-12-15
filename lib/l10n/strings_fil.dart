@@ -238,6 +238,7 @@ const Map<String, String> stringsFil = {
   "sortAscending": "Paakyat",
   "sortDescending": "Pababa",
   "feedbackLabel": "Feedback",
+  "rateAppLabel": "I-rate ang app",
   "openSourceLabel": "Mga Lisensya sa Open Source",
   "versionLabel": "Bersyon",
   "feedbackTitle": "Feedback",

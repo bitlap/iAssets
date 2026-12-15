@@ -469,6 +469,7 @@ void main() {
               body: Column(
                 children: [
                   StockListHeader(
+                    heldMarkets: MarketUtil.holdingMarkets.toSet(),
                     sortColumn: 'name',
                     sortAscending: true,
                     onColumnTap: (_) {},

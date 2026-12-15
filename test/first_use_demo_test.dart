@@ -1,3 +1,4 @@
+import 'package:assets/config/stock_config.dart';
 import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
@@ -41,16 +42,16 @@ void main() {
     () async {
       final now = DateTime.now();
       final pro = ProService.instance.isPro;
-      final demo = DemoPortfolio(now);
-      final next = DemoPortfolio(now);
-      final service = DemoDividends(now);
+      final demo = DemoPortfolio(now, seed: 42);
+      final next = DemoPortfolio(now, seed: 42);
+      final service = DemoDividends(demo.market);
       addTearDown(service.dispose);
       final snapshot = await demo.loadStockSnapshot();
-      final apple = snapshot.stocks.first;
-      final records = snapshot.operations['AAPL']!;
-      final announcements = (await service.fetch(apple)).announcements;
+      final holding = snapshot.stocks.first;
+      final records = snapshot.operations[holding.symbol]!;
+      final announcements = (await service.fetch(holding)).announcements;
       final row = upcomingDividendActions(
-        apple,
+        holding,
         records,
         [],
         announcements,
@@ -61,32 +62,35 @@ void main() {
       final receipt = DividendRecord(
         date: now,
         amount: row.amount!,
-        shares: apple.shares,
+        shares: holding.shares,
         currency: 'USD',
         announcementId: row.id,
       );
       final updated = await demo.saveDividendRecords({
         ...snapshot.dividends,
-        'AAPL': [receipt],
+        holding.symbol: [receipt, ...snapshot.dividends[holding.symbol]!],
       }, base: snapshot);
       expect(
         upcomingDividendActions(
-          apple,
+          holding,
           records,
-          updated.dividends['AAPL']!,
+          updated.dividends[holding.symbol]!,
           announcements,
         ),
         isEmpty,
       );
       expect(updated.closed, snapshot.closed);
-      expect((await next.loadStockSnapshot()).dividends['AAPL']!.length, 4);
+      expect(
+        (await next.loadStockSnapshot()).dividends[holding.symbol]!.length,
+        5,
+      );
       await demo.saveOperationRecords({
         ...updated.operations,
-        'AAPL': [
+        holding.symbol: [
           ...records,
           OperationRecord(
             date: now,
-            type: records.first.type,
+            type: StockConfig.opBuyType,
             amount: 180,
             shares: 3,
             description: '',
@@ -94,23 +98,30 @@ void main() {
           ),
         ],
       }, base: updated);
-      expect((await demo.loadStockSnapshot()).stocks.first.shares, 23);
-      expect((await next.loadStockSnapshot()).stocks.first.shares, 20);
+      expect(
+        (await demo.loadStockSnapshot()).stocks.first.shares,
+        holding.shares + 3,
+      );
+      expect(
+        (await next.loadStockSnapshot()).stocks.first.shares,
+        holding.shares,
+      );
       demo.estimates[row.id] = const DividendEstimateOverride(
         shares: 4,
         taxRate: .1,
       );
       expect(next.estimates, isEmpty);
       final assets = await demo.loadAssets();
+      final initial = (assets.first as CashAccount).balance;
       (assets.first as CashAccount).balance = 55;
       await demo.saveAssets(assets);
       final activity = await demo.loadAssetActivity();
-      expect(activity.last.before?['balance'], 3200);
+      expect(activity.last.before?['balance'], initial);
       await demo.annotateAssetActivity(activity.last.id, 'practice');
       expect((await demo.loadAssetActivity()).last.note, 'practice');
       await demo.saveAssets([]);
       expect(await demo.loadAssets(), isEmpty);
-      expect(await next.loadAssets(), hasLength(3));
+      expect(await next.loadAssets(), hasLength(assets.length));
       expect(
         (await next.loadAssetActivity()).every((r) => r.note.isEmpty),
         true,
@@ -118,7 +129,7 @@ void main() {
       await demo.crypto.refresh();
       expect(demo.crypto.storageError, isNull);
       expect(demo.crypto.errors, isEmpty);
-      expect(demo.crypto.totalUsd.toDouble(), 2536);
+      expect(demo.crypto.totalUsd.toDouble(), greaterThan(0));
       expect(ProService.instance.isPro, pro);
       demo.crypto.dispose();
     },

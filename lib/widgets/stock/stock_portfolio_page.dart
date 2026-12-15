@@ -1,4 +1,5 @@
 import '../common/demo_scope.dart';
+import '../common/portfolio_panes.dart';
 import '../../services/serde/closed_position.dart';
 import 'closed_positions_page.dart';
 import '../../models/dividend_announcement.dart';
@@ -113,7 +114,19 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   // 状态
-  List<StockModel> stocks = [];
+  List<StockModel> _stocks = [];
+  Set<String> _heldMarkets = const {};
+  List<StockModel> get stocks => _stocks;
+  set stocks(List<StockModel> value) {
+    _stocks = value;
+    _heldMarkets = {
+      for (final stock in value)
+        if (stock.shares > 0) stock.marketType,
+    };
+    // 平仓、删除或同步后，已消失的市场不能继续过滤其他持仓。
+    if (!_heldMarkets.contains(_filterMarket)) _filterMarket = null;
+  }
+
   bool _stocksLoaded = false;
   StockSnapshot? _storageBase;
   List<ClosedPosition> get closedPositions => _storageBase?.closed ?? const [];
@@ -417,6 +430,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   final ScrollController _scrollController = ScrollController();
   // 汇总采用现有行情中最早的请求时间，避免部分刷新掩盖旧行情。
   DateTime? get _lastRefreshTime {
+    if (_demo != null) return _demo.now;
     final times =
         stocks
             .where((stock) => !stock.isCustom)
@@ -576,9 +590,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   /// 加载今日盈亏基线
   Future<void> _loadTodayBaseline() async {
-    final baseline =
-        await (_demo?.loadTodayBaseline ??
-            StockDataManager.loadTodayBaseline)();
+    // 演示组合根据当前可用的汇率同步计算基线。
+    if (_demo != null) return;
+    final baseline = await StockDataManager.loadTodayBaseline();
     if (!mounted) return;
     setState(() => _todayBaseline = baseline?.$2 ?? 0);
   }
@@ -844,7 +858,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 今日盈亏 = 剔除校正账面差额后的持仓盈亏 − 同口径基线（换算到当前币种）
   double get todayProfit {
     final baseline = CurrencyUtil.convertCurrency(
-      _todayBaseline,
+      _demo?.todayBaseline ?? _todayBaseline,
       AppConfig.defaultCurrency,
       selectedCurrency,
     );
@@ -1033,67 +1047,69 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                 storageFingerprint(position.toJson()));
   }
 
-  void _showHistory() {
+  void _showHistory() async {
     _collapseExpandedStock();
-    Navigator.push(
+    final opened = await Navigator.push<bool>(
       context,
-      MaterialPageRoute<bool>(
-        builder: (_) => ClosedPositionsPage(
-          positions: () => closedPositions,
-          canEdit: _canUseStock,
-          canOpen: (stock) => _canUseStock(stock) && _canAddStock(),
-          held: (symbol) => stocks.any((s) => s.symbol == symbol),
-          onChange: (position, rows) async {
-            if (!_hasCurrentArchive(position)) {
-              throw StateError('Position changed');
-            }
-            await _commitStockState(
-              stocks,
-              _operationRecords,
-              _dividendRecords,
-              closed: [
-                for (final p in closedPositions)
-                  if (p.id != position.id)
-                    p
-                  else if (rows != null)
-                    p.withDividends(rows),
-              ],
-            );
-            return closedPositions
-                .where((p) => p.id == position.id)
-                .firstOrNull;
-          },
-          onOpen: (position, stock, record) async {
-            if (!_hasCurrentArchive(position) ||
-                stocks.any((s) => s.symbol == stock.symbol) ||
-                (_operationRecords[stock.symbol]?.isNotEmpty ?? false) ||
-                (_dividendRecords[stock.symbol]?.isNotEmpty ?? false) ||
-                !_canUseStock(stock) ||
-                !_canAddStock()) {
-              throw StateError('Position unavailable');
-            }
-            await _commitStockState(
-              [
-                ...stocks,
-                StockDataManager.recalculateStock(stock, [record]),
-              ],
-              {
-                ..._operationRecords,
-                stock.symbol: [record],
-              },
-              _dividendRecords,
-            );
-            if (mounted) setState(() => _filterMarket = null);
-          },
-        ),
-      ),
-    ).then((opened) {
-      if (mounted && opened == true) {
-        CenterToast.saved(context, message: L10n.t('resultOpenSuccess'));
-        AppReview.instance.afterSave(context, entries: stocks.length);
-      }
-    });
+      MaterialPageRoute(builder: (_) => _historyPage()),
+    );
+    if (opened == true) _didReopen();
   }
+
+  void _didReopen() {
+    if (!mounted) return;
+    CenterToast.saved(context, message: L10n.t('resultOpenSuccess'));
+    AppReview.instance.afterSave(context, entries: stocks.length);
+  }
+
+  ClosedPositionsPage _historyPage({bool embedded = false}) =>
+      ClosedPositionsPage(
+        onInlineReopen: embedded ? _didReopen : null,
+        positions: () => closedPositions,
+        canEdit: _canUseStock,
+        canOpen: (stock) => _canUseStock(stock) && _canAddStock(),
+        held: (symbol) => stocks.any((s) => s.symbol == symbol),
+        onChange: (position, rows) async {
+          if (!_hasCurrentArchive(position)) {
+            throw StateError('Position changed');
+          }
+          await _commitStockState(
+            stocks,
+            _operationRecords,
+            _dividendRecords,
+            closed: [
+              for (final p in closedPositions)
+                if (p.id != position.id)
+                  p
+                else if (rows != null)
+                  p.withDividends(rows),
+            ],
+          );
+          return closedPositions.where((p) => p.id == position.id).firstOrNull;
+        },
+        onOpen: (position, stock, record) async {
+          if (!_hasCurrentArchive(position) ||
+              stocks.any((s) => s.symbol == stock.symbol) ||
+              (_operationRecords[stock.symbol]?.isNotEmpty ?? false) ||
+              (_dividendRecords[stock.symbol]?.isNotEmpty ?? false) ||
+              !_canUseStock(stock) ||
+              !_canAddStock()) {
+            throw StateError('Position unavailable');
+          }
+          await _commitStockState(
+            [
+              ...stocks,
+              StockDataManager.recalculateStock(stock, [record]),
+            ],
+            {
+              ..._operationRecords,
+              stock.symbol: [record],
+            },
+            _dividendRecords,
+          );
+          if (mounted) setState(() => _filterMarket = null);
+        },
+      );
 
   Future<void> _onDeleteStock(StockModel stock) async {
     try {
@@ -1569,22 +1585,21 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     super.build(context);
     return LayoutBuilder(
       builder: (context, constraints) {
-        return _buildStockTab();
+        return _buildStockTab(PortfolioPanes.fits(context, constraints));
       },
     );
   }
 
   /// 股票标签页内容
-  Widget _buildStockTab() => RefreshIndicator(
-    onRefresh: _manualRefresh,
-    color: AppColors.accent,
-    backgroundColor: AppColors.surface,
-    child: GestureDetector(
+  Widget _buildStockTab(bool wide) {
+    final sorted = _sortedStocks;
+    return GestureDetector(
       behavior: HitTestBehavior.deferToChild,
       onTap: _collapseExpandedStock,
-      child: CustomScrollView(
+      child: PortfolioPanes(
+        onRefresh: _manualRefresh,
         controller: _scrollController,
-        physics: const AlwaysScrollableScrollPhysics(),
+        history: wide ? _historyPage(embedded: true) : null,
         slivers: [
           SliverToBoxAdapter(
             child: Column(
@@ -1618,20 +1633,23 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   ),
                 const SizedBox(height: AppLayout.sectionGap),
                 StockListHeader(
-                  onHistory: _showHistory,
+                  onHistory: wide ? null : _showHistory,
                   sortColumn: _sortColumn,
                   sortAscending: _sortAscending,
                   onColumnTap: _onColumnTap,
                   filterMarket: _filterMarket,
-                  onMarketChanged: (market) =>
-                      setState(() => _filterMarket = market),
-                  stockCount: _sortedStocks.length,
+                  onMarketChanged: (market) => setState(() {
+                    _filterMarket = market;
+                    _expandedStockSymbol = null;
+                  }),
+                  heldMarkets: _heldMarkets,
+                  stockCount: sorted.length,
                 ),
                 const SizedBox(height: AppLayout.sectionGap),
               ],
             ),
           ),
-          if (_sortedStocks.isEmpty)
+          if (sorted.isEmpty)
             SliverEmptyState(
               bottomInset: FloatingBottomBar.contentInset(context),
               child: EmptyStateWidget(
@@ -1644,7 +1662,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             SliverToBoxAdapter(
               child: Column(
                 children: [
-                  for (final (index, stock) in _sortedStocks.indexed) ...[
+                  for (final (index, stock) in sorted.indexed) ...[
                     if (index > 0)
                       const SizedBox(height: AppLayout.listItemGap),
                     StockCard(
@@ -1675,6 +1693,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           ],
         ],
       ),
-    ),
-  );
+    );
+  }
 }

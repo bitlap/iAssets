@@ -80,7 +80,8 @@ class AssetHeader extends StatelessWidget {
           currency: currency,
           onTap: onCurrencyTap,
         ),
-        onHelp: () => _showRatioHelpDialog(context),
+        actionLabel: StockConfig.assetPositionRatioLabel,
+        onHelp: () => _showDistribution(context),
         amount: totalAssets.isFinite
             ? CurrencyUtil.formatMoney(totalAssets, currency, compact: true)
             : L10n.t('exchangeRateCannotValue'),
@@ -122,7 +123,7 @@ class AssetHeader extends StatelessWidget {
     );
   }
 
-  void _showRatioHelpDialog(BuildContext context) {
+  void _showDistribution(BuildContext context) {
     final entries = <(IconData, Color, String, double)>[
       (
         Icons.currency_bitcoin,

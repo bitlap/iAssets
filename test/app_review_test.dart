@@ -37,7 +37,7 @@ void main() {
   Future<AppReview> established() async {
     final past = DateTime.now().subtract(const Duration(days: 10));
     file.writeAsStringSync(
-      jsonEncode({'first': past.toIso8601String(), 'launches': 7}),
+      jsonEncode({'first': past.toIso8601String(), 'launches': 5}),
     );
     final review = AppReview();
     await review.start(file: file);
@@ -61,13 +61,17 @@ void main() {
     expect(review.attempts, 1);
   });
 
-  test('requires eight distinct launches and a full week', () async {
-    for (var i = 1; i <= 8; i++) {
+  test('requires six distinct launches and five full days', () async {
+    final threshold = now.add(const Duration(days: 5));
+    for (var i = 1; i <= 6; i++) {
       final gate = AppReview();
       await gate.start(file: file, now: now);
       await gate.start(file: file, now: now);
-      expect(gate.eligible(now.add(const Duration(days: 6)), '3.1.0'), isFalse);
-      expect(gate.eligible(now.add(const Duration(days: 7)), '3.1.0'), i == 8);
+      expect(
+        gate.eligible(threshold.subtract(const Duration(seconds: 1)), '3.1.0'),
+        isFalse,
+      );
+      expect(gate.eligible(threshold, '3.1.0'), i == 6);
     }
   });
 
@@ -85,22 +89,14 @@ void main() {
       await called.future.timeout(const Duration(seconds: 8));
       final next = AppReview();
       await next.start(file: file);
-      final time = DateTime.now();
+      final last = DateTime.parse(jsonDecode(file.readAsStringSync())['last']);
+      final threshold = last.add(const Duration(days: 120));
       expect(
-        next.eligible(time.add(const Duration(days: 179)), 'future'),
+        next.eligible(threshold.subtract(const Duration(seconds: 1)), 'future'),
         isFalse,
       );
-      expect(
-        next.eligible(
-          time.add(const Duration(days: 181)),
-          AppConfig.appVersion,
-        ),
-        isFalse,
-      );
-      expect(
-        next.eligible(time.add(const Duration(days: 181)), 'future'),
-        isTrue,
-      );
+      expect(next.eligible(threshold, AppConfig.appVersion), isFalse);
+      expect(next.eligible(threshold, 'future'), isTrue);
     },
   );
 

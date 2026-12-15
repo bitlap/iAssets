@@ -14,6 +14,7 @@ import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/app_ui.dart';
+import '../common/portfolio_panes.dart';
 import '../common/app_option_tile.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/dialog_utils.dart';
@@ -35,7 +36,10 @@ class ClosedPositionsPage extends StatefulWidget {
   final Future<void> Function(ClosedPosition, StockModel, OperationRecord)
   onOpen;
 
+  final VoidCallback? onInlineReopen;
+
   const ClosedPositionsPage({
+    this.onInlineReopen,
     super.key,
     required this.positions,
     required this.canOpen,
@@ -63,7 +67,12 @@ class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
     );
     if (!mounted) return;
     if (opened == true) {
-      Navigator.pop(context, true);
+      final onInlineReopen = widget.onInlineReopen;
+      if (onInlineReopen != null) {
+        onInlineReopen();
+      } else {
+        Navigator.pop(context, true);
+      }
       return;
     }
     setState(() {
@@ -80,10 +89,11 @@ class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
   Widget build(BuildContext context) {
     final all = widget.positions();
     final markets = all.map((p) => p.stock.marketType).toSet();
+    final market = markets.contains(_market) ? _market : null;
     final cutoff = DateTime.now().subtract(Duration(days: _days));
     final items = all.where((p) {
       final s = p.stock;
-      return (_market == null || s.marketType == _market) &&
+      return (market == null || s.marketType == market) &&
           (_days == 0 || !p.sale.date.isBefore(cutoff)) &&
           [
             s.symbol,
@@ -92,128 +102,112 @@ class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
             ?s.englishName,
           ].any((v) => v.toLowerCase().contains(_query));
     }).toList();
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(L10n.t('closedPositions'), style: TextStyles.appBarTitle),
-      ),
-      body: SafeArea(
-        child: CustomScrollView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Column(
-                  spacing: AppLayout.sectionGap,
-                  children: [
-                    TextField(
-                      decoration: appInputDecoration(
-                        hintText: StockConfig.searchHint,
-                        prefixIcon: const Icon(Icons.search),
+    final embedded = widget.onInlineReopen != null;
+    return PortfolioHistory(
+      title: L10n.t('closedPositions'),
+      embedded: embedded,
+      child: CustomScrollView(
+        primary: embedded ? false : null,
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Column(
+                spacing: AppLayout.sectionGap,
+                children: [
+                  TextField(
+                    decoration: appInputDecoration(
+                      hintText: StockConfig.searchHint,
+                      prefixIcon: const Icon(Icons.search),
+                    ),
+                    onChanged: (v) =>
+                        setState(() => _query = v.trim().toLowerCase()),
+                  ),
+                  Row(
+                    spacing: AppLayout.sectionGap,
+                    children: [
+                      Expanded(
+                        child: AppFilterDropdown<String>(
+                          value: market,
+                          items: [
+                            for (final m in <String?>[null, ...markets])
+                              DropdownMenuItem(
+                                value: m,
+                                child: Text(
+                                  m == null
+                                      ? L10n.t('dividendAllMarkets')
+                                      : MarketUtil.marketLabel(m),
+                                ),
+                              ),
+                          ],
+                          onChanged: (v) => setState(() => _market = v),
+                        ),
                       ),
-                      onChanged: (v) =>
-                          setState(() => _query = v.trim().toLowerCase()),
-                    ),
-                    Row(
-                      spacing: AppLayout.sectionGap,
-                      children: [
-                        Expanded(
-                          child: AppFilterDropdown<String>(
-                            value: _market,
-                            items: [
-                              for (final m in <String?>[null, ...markets])
-                                DropdownMenuItem(
-                                  value: m,
-                                  child: Text(
-                                    m == null
-                                        ? L10n.t('dividendAllMarkets')
-                                        : MarketUtil.marketLabel(m),
-                                  ),
-                                ),
-                            ],
-                            onChanged: (v) => setState(() => _market = v),
-                          ),
+                      Expanded(
+                        child: AppFilterDropdown<int>(
+                          value: _days,
+                          items: PortfolioHistory.timeRangeItems,
+                          onChanged: (v) => setState(() => _days = v ?? 0),
                         ),
-                        Expanded(
-                          child: AppFilterDropdown<int>(
-                            value: _days,
-                            items: [
-                              for (final d in [0, 30])
-                                DropdownMenuItem(
-                                  value: d,
-                                  child: Text(
-                                    L10n.t(
-                                      d == 0
-                                          ? 'activityAllTime'
-                                          : 'activityLast30',
-                                    ),
-                                  ),
-                                ),
-                            ],
-                            onChanged: (v) => setState(() => _days = v ?? 0),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-            if (items.isEmpty)
-              SliverEmptyState(
-                child: EmptyStateWidget(
-                  icon: Icons.history,
-                  title: L10n.t(all.isEmpty ? 'closedEmpty' : 'searchNotFound'),
-                  subtitle: all.isEmpty ? L10n.t('closedLegacy') : null,
-                ),
-              )
-            else ...[
-              SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                sliver: SliverList.builder(
-                  itemCount: items.length,
-                  itemBuilder: (context, i) {
-                    final p = items[i];
-                    final date = p.sale.date.toLocal();
-                    final first =
-                        i == 0 ||
-                        !DateUtils.isSameMonth(
-                          date,
-                          items[i - 1].sale.date.toLocal(),
-                        );
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (first)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: AppLayout.sectionGap,
-                            ),
-                            child: Text(
-                              DateFormat.yMMMM(L10n.intlLocale).format(date),
-                              style: TextStyles.subtitle,
-                            ),
-                          )
-                        else
-                          const SizedBox(height: AppLayout.listItemGap),
-                        _HistoryCard(position: p, onTap: () => _show(p)),
-                      ],
-                    );
-                  },
-                ),
+          ),
+          if (items.isEmpty)
+            SliverEmptyState(
+              child: EmptyStateWidget(
+                icon: Icons.history,
+                title: L10n.t(all.isEmpty ? 'closedEmpty' : 'searchNotFound'),
+                subtitle: all.isEmpty ? L10n.t('closedLegacy') : null,
               ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                  child: Text(
-                    L10n.t('closedLegacy'),
-                    style: TextStyles.caption,
-                  ),
-                ),
+            )
+          else ...[
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverList.builder(
+                itemCount: items.length,
+                itemBuilder: (context, i) {
+                  final p = items[i];
+                  final date = p.sale.date.toLocal();
+                  final first =
+                      i == 0 ||
+                      !DateUtils.isSameMonth(
+                        date,
+                        items[i - 1].sale.date.toLocal(),
+                      );
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (first)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppLayout.sectionGap,
+                          ),
+                          child: Text(
+                            DateFormat.yMMMM(L10n.intlLocale).format(date),
+                            style: TextStyles.subtitle,
+                          ),
+                        )
+                      else
+                        const SizedBox(height: AppLayout.listItemGap),
+                      _HistoryCard(position: p, onTap: () => _show(p)),
+                    ],
+                  );
+                },
               ),
-            ],
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: Text(L10n.t('closedLegacy'), style: TextStyles.caption),
+              ),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
@@ -566,7 +560,7 @@ class _DetailState extends State<_Detail> {
                           : totals.entries
                                 .map(
                                   (e) =>
-                                      '${CurrencyUtil.formatDecimal(e.value)} ${e.key}',
+                                      '${CurrencyUtil.formatDecimal(e.value, grouped: true)} ${e.key}',
                                 )
                                 .join('\n'),
                     ),

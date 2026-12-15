@@ -200,7 +200,11 @@ Future<void> showDepositReminder(
 }
 
 class ReminderPage extends StatefulWidget {
-  const ReminderPage({super.key});
+  const ReminderPage({
+    super.key,
+    this.loadDeposits = DepositReminders.pendingDeposits,
+  });
+  final Future<List<TimeDeposit>> Function() loadDeposits;
   @override
   State<ReminderPage> createState() => _ReminderPageState();
 }
@@ -235,7 +239,7 @@ class _ReminderPageState extends State<ReminderPage>
     try {
       final value = await service.read();
       final allowed = await service.allowed();
-      final assets = await DepositReminders.pendingDeposits();
+      final assets = await widget.loadDeposits();
       if (mounted && token == generation) {
         setState(() {
           settings = value;

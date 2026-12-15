@@ -7,6 +7,7 @@ import 'package:assets/models/asset_category.dart';
 import 'package:assets/services/asset_data_manager.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
+import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/widgets/asset/asset_category_sheet.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
@@ -213,6 +214,15 @@ void main() {
           expect(moved.id, 'a');
           expect((moved as CurrentAccount).balance, 123.45);
         });
+        if (width == 1194) {
+          expect(
+            find.descendant(
+              of: find.byType(AssetActivityPage),
+              matching: find.byIcon(Icons.drive_file_move_outline),
+            ),
+            findsOneWidget,
+          );
+        }
         await tester.tap(find.byKey(const ValueKey('section_current')));
         await tester.pumpAndSettle();
         final frame = tester.widget<AssetCardFrame>(

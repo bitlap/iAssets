@@ -36,6 +36,7 @@ import 'utils/logo_cacher.dart';
 import 'widgets/stock/stock_portfolio_page.dart';
 import 'widgets/asset/assets_page.dart';
 import 'widgets/common/section_title.dart';
+import 'widgets/common/currency_selector.dart';
 import 'widgets/common/app_ui.dart';
 import 'widgets/common/privacy_gate.dart';
 import 'task/profit_task.dart';
@@ -141,6 +142,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 themeMode: AppTheme.mode,
                 builder: (context, child) => PrivacyGate(
                   onFirstReady: () {
+                    if (DemoScope.read(context) != null) return;
                     unawaited(AppReview.instance.start());
                     unawaited(DepositReminders.instance.start());
                   },
@@ -196,8 +198,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       widget.dividendService ??
       (_demo == null
           ? DividendAnnouncementService()
-          : DemoDividends(_demo.now));
-  late final _demoActions = DemoActions(_demo!.now);
+          : DemoDividends(_demo.market));
+  late final _demoActions = DemoActions(_demo!.market);
   Timer? _cryptoTimer;
   Timer? _widgetSnapshotTimer;
   int _widgetSnapshotGeneration = 0;
@@ -213,7 +215,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     _crypto.addListener(_refreshHeader);
     ExchangeRateService().addListener(_refreshHeader);
     if (_demo != null) {
-      _selectedCurrency = widget.demoCurrency!;
+      _selectedCurrency = widget.demoCurrency ?? AppConfig.defaultCurrency;
+      unawaited(ExchangeRateService().fetchRates());
       unawaited(_crypto.refresh());
       return;
     }
@@ -558,13 +561,21 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                     _currentIndex.toDouble())
                               : _currentIndex.toDouble()) -
                           1,
-                      onExitDemo: _demo == null
+                      onExitDemo: widget.demoCurrency == null
                           ? null
                           : () => Navigator.of(
                               context,
                               rootNavigator: true,
                             ).pop(),
                       analysisTitle: L10n.t('analysisTitle'),
+                      analysisAction: CurrencySelectorButton(
+                        currency: _selectedCurrency,
+                        onTap: (ctx) => CurrencySelector.show(
+                          context: ctx,
+                          selectedCurrency: _selectedCurrency,
+                          onCurrencyChanged: _changeCurrency,
+                        ),
+                      ),
                       analysisSubtitle: _analysisSubtitle,
                       stockTitle: StockConfig.homeTitle,
                       stockSubtitle: _stockSubtitle,
@@ -610,6 +621,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           children: [
                             AnalysisPage(
                               key: _analysisKey,
+                              currencyInHeader: true,
                               loadTerms:
                                   _demo?.loadDepositTerms ??
                                   IcloudStorage.loadDepositTerms,
