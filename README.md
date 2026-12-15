@@ -8,7 +8,6 @@
 <p align="center">
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
   <a href="changelog/3.1.0.md#english">Changelog</a> ·
-  <a href="docs/README.md">Documentation (Chinese)</a> ·
   <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
 </p>
 <p align="center">
