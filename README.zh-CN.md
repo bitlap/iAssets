@@ -41,11 +41,11 @@ iAssets 是面向 iPhone 和 iPad 的开源个人资产管理 App。把股票与
 
 | 回看已平仓交易 | 汇总多币种资产 | 查看每月派息日程 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="回看已平仓交易">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="汇总多币种资产">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="查看每月派息日程">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="微软和苹果的持仓、盈亏及平仓记录入口">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="多币种资产总额及日常现金、备用金余额">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="股息日历和苹果的预计派息金额">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) |
 
 | 核对税后股息 | 看清持仓集中度 | 只读查看币安资产 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="核对税后股息">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="看清持仓集中度">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="各月税后到账金额和每只股票的股息贡献">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="微软、苹果和英伟达的持仓占比">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安演示账户和备用账户的资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
 
 ## 本地运行
 
