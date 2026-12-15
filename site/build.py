@@ -16,6 +16,7 @@ LANGS = {'en': ('', 'EN', 'en'), 'zh-Hans': ('zh-hans/', '简', 'zh'),
 APP_ID = '6790114856'
 STORE = f'https://apps.apple.com/app/id{APP_ID}'
 REPO = 'https://github.com/bitlap/iAssets'
+LANGUAGE_SCRIPT = (HERE / 'language.js').read_text(encoding='utf-8').strip()
 ICONS = {
     'analysis-calendar': 'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15',
     'stocks': 'M2 17L9 10L13 14L22 5 M16 5H22V11',
@@ -32,7 +33,8 @@ def render(base, code, text):
     root = '../' if folder else './'
     alternate = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{base}{path}">'
                         for lang, (path, _, _) in LANGS.items())
-    switches = ''.join(f'<a lang="{lang}" hreflang="{lang}" href="{root}{path}" '
+    # Explicit English must also work in a Chinese browser without local storage.
+    switches = ''.join(f'<a lang="{lang}" hreflang="{lang}" href="{root}{path or "?lang=en"}" '
                        f'aria-current="{"page" if code == lang else "false"}">{name}</a>'
                        for lang, (path, name, _) in LANGS.items())
 
@@ -51,6 +53,7 @@ def render(base, code, text):
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
     return f'''<!doctype html>
 <html lang="{code}"><head><meta charset="utf-8">
+<script>{LANGUAGE_SCRIPT}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id={APP_ID}">
 <title>{text['title']}</title><meta name="description" content="{text['intro']}">
