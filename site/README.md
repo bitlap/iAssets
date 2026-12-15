@@ -1,6 +1,12 @@
 # iAssets 产品官网
 
-[English](https://bitlap.org/iAssets/) · [简体中文](https://bitlap.org/iAssets/zh-hans/) · [繁體中文](https://bitlap.org/iAssets/zh-hant/)
+[自动选择](https://bitlap.org/iAssets/) · [English](https://bitlap.org/iAssets/?lang=en) · [简体中文](https://bitlap.org/iAssets/zh-hans/) · [繁體中文](https://bitlap.org/iAssets/zh-hant/)
+
+## 语言选择
+
+首页优先使用访客上次手动选择的语言。没有保存的偏好时，按浏览器首选语言显示。中文优先按 `Hans` 或 `Hant` 区分，未指定时台湾、香港、澳门使用繁体，其余中文使用简体。其他语言显示英文。
+
+右上角的语言切换会把选择保存在当前浏览器的 `localStorage` 中。直接打开上方三种语言的链接会显示指定语言，不会改写偏好。浏览器禁用存储时仍可切换，禁用 JavaScript 时首页显示英文，语言链接照常可用。
 
 ## 本地预览
 
@@ -18,7 +24,7 @@ npm install --prefix output/site-check --ignore-scripts --no-audit --no-fund pla
 bash site/check.sh
 ```
 
-每种语言一页，默认英文，另有 `zh-hans/` 和 `zh-hant/`。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板和商店图中的真实手机界面。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
+三种语言分别构建为静态页面。构建时将 `language.js` 内嵌到页面头部。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板和商店图中的真实手机界面。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
 
 [官网 CI](../.github/workflows/website.yml) 使用同一命令，自动构建、启动本地服务器并在检查结束后关闭。仅改 `site/` 或官网工作流时，推送和 PR 跳过 Flutter、iOS 及发布草稿任务。修改共享截图、图片清单或 App 图标也会检查官网，应用改动仍执行对应的应用检查。此工作流只读，不发布网站。
 
