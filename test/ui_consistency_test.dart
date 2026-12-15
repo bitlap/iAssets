@@ -370,9 +370,11 @@ void main() {
                     DividendFilterRow(
                       filterMarket: null,
                       onScopeChanged: (_) {},
+                      onFilterChanged: (_) {},
+                    ),
+                    DividendSortRow(
                       sortKey: 'name',
                       sortAscending: true,
-                      onFilterChanged: (_) {},
                       onSortChanged: (_) {},
                     ),
                   ],

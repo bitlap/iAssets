@@ -7,6 +7,7 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/dividend/dividend_header.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/stock/closed_positions_page.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
@@ -171,6 +172,50 @@ void main() {
       await drainTestStorage(tester);
     });
   }
+  testWidgets('市场筛选同步更新股息列表、到账金额和持仓股息率', (tester) async {
+    final today = DateUtils.dateOnly(DateTime.now());
+    await tester.pumpWidget(
+      host(
+        GlobalDividendPage(
+          stocks: [
+            stock(symbol: 'AAA'),
+            stock(symbol: 'BBB').copyWith(marketType: 'NYSE'),
+          ],
+          closed: [cycle(receipt: dividend(date: today))],
+          operationRecords: {
+            'AAA': [trade()],
+            'BBB': [trade()],
+          },
+          dividendRecords: {
+            'AAA': [dividend(date: today)],
+            'BBB': [dividend(date: today, amount: 2)],
+          },
+          selectedCurrency: 'USD',
+        ),
+        Brightness.light,
+      ),
+    );
+    final header = find.byType(DividendHeader);
+    expect(
+      tester.widget<DividendHeader>(header).overview.totalAfterTaxDividends,
+      36,
+    );
+    tester
+        .widget<AppFilterDropdown<String>>(
+          find.byType(AppFilterDropdown<String>),
+        )
+        .onChanged('NYSE');
+    await tester.pumpAndSettle();
+    final overview = tester.widget<DividendHeader>(header).overview;
+    expect(overview.items.single.symbol, 'BBB');
+    expect(overview.totalAfterTaxDividends, 18);
+    expect(overview.trailingAfterTaxDividends, 18);
+    expect(overview.costDividendYield, 18);
+    expect(overview.marketDividendYield, 15);
+    expect(find.text('BBB company'), findsOneWidget);
+    expect(find.text('AAA company'), findsNothing);
+  });
+
   testWidgets('没有平仓记录时，年度统计和股息记录始终可筛选持仓状态', (tester) async {
     L10n.applyLanguage('zh');
     final today = DateUtils.dateOnly(DateTime.now());
@@ -276,9 +321,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(r'$9.00'), findsWidgets);
     final annualSize = tester.getSize(menu);
+    final annualTop = tester.getTopLeft(menu).dy;
     await tab('dividendOverviewTitle');
     final market = find.byType(AppFilterDropdown<String>);
     expect(tester.getSize(menu), annualSize);
+    expect(tester.getTopLeft(menu).dy, annualTop);
     expect(tester.getSize(market), annualSize);
     expect(tester.getTopLeft(market).dy, tester.getTopLeft(menu).dy);
     expect(
@@ -288,6 +335,11 @@ void main() {
     Future<void> choose(Finder field, String label) async {
       await tester.tap(field);
       await tester.pumpAndSettle();
+      // 顶部下拉菜单会滚到已选市场，切回全部时先滚到首项。
+      if (label == StockConfig.dividendAllMarkets) {
+        await tester.drag(find.byType(ListView).last, const Offset(0, 250));
+        await tester.pumpAndSettle();
+      }
       await tester.tap(find.text(label).last);
       await tester.pumpAndSettle();
     }
@@ -300,12 +352,14 @@ void main() {
     expect(find.text(StockConfig.dividendSortAmount), findsOneWidget);
     expect(find.text('TEST company'), findsWidgets);
     await choose(market, MarketUtil.marketLabel('NYSE'));
+    expect(find.text(r'$9.00'), findsNothing);
     expect(find.text('TEST company'), findsNothing);
     expect(
       tester.widget<AppFilterDropdown<PositionScope>>(menu).value,
       PositionScope.closed,
     );
     await choose(market, StockConfig.dividendAllMarkets);
+    expect(find.text(r'$9.00'), findsWidgets);
     expect(find.text('TEST company'), findsWidgets);
     await tester.pumpWidget(const SizedBox());
     await drainTestStorage(tester);

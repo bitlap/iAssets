@@ -50,26 +50,55 @@ class DividendScopeRow extends StatelessWidget {
   );
 }
 
-/// 股息记录的市场、持仓状态和排序。
+/// 市场和持仓状态同时限定汇总与列表。
 class DividendFilterRow extends StatelessWidget {
   final String? filterMarket;
   final PositionScope scope;
   final ValueChanged<PositionScope> onScopeChanged;
-  final String sortKey;
-  final bool sortAscending;
-  final bool showYields;
   final ValueChanged<String?> onFilterChanged;
-  final ValueChanged<String> onSortChanged;
 
   const DividendFilterRow({
     super.key,
     required this.filterMarket,
     this.scope = PositionScope.all,
     required this.onScopeChanged,
+    required this.onFilterChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: DividendScopeRow(
+      primary: AppFilterDropdown<String>(
+        value: filterMarket,
+        items: [
+          DropdownMenuItem(child: Text(StockConfig.dividendAllMarkets)),
+          for (final market in MarketUtil.holdingMarkets)
+            DropdownMenuItem(
+              value: market,
+              child: Text(MarketUtil.marketLabel(market)),
+            ),
+        ],
+        onChanged: onFilterChanged,
+      ),
+      scope: scope,
+      onScopeChanged: onScopeChanged,
+    ),
+  );
+}
+
+/// 排序仅影响下方的股票列表。
+class DividendSortRow extends StatelessWidget {
+  final String sortKey;
+  final bool sortAscending;
+  final bool showYields;
+  final ValueChanged<String> onSortChanged;
+
+  const DividendSortRow({
+    super.key,
     required this.sortKey,
     required this.sortAscending,
     this.showYields = true,
-    required this.onFilterChanged,
     required this.onSortChanged,
   });
 
@@ -85,51 +114,27 @@ class DividendFilterRow extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          DividendScopeRow(
-            primary: AppFilterDropdown<String>(
-              value: filterMarket,
-              items: [
-                DropdownMenuItem(child: Text(StockConfig.dividendAllMarkets)),
-                for (final market in MarketUtil.holdingMarkets)
-                  DropdownMenuItem(
-                    value: market,
-                    child: Text(MarketUtil.marketLabel(market)),
-                  ),
-              ],
-              onChanged: onFilterChanged,
-            ),
-            scope: scope,
-            onScopeChanged: onScopeChanged,
-          ),
-          const SizedBox(height: AppLayout.sectionGap),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: List.generate(options.length, (i) {
-                final selected = sortKey == options[i].$1;
-                final icon = selected
-                    ? (sortAscending
-                          ? Icons.arrow_upward
-                          : Icons.arrow_downward)
-                    : null;
-                return Padding(
-                  padding: EdgeInsetsDirectional.only(
-                    end: i < options.length - 1 ? 8 : 0,
-                  ),
-                  child: FilterPill(
-                    label: options[i].$2,
-                    selected: selected,
-                    onTap: () => onSortChanged(options[i].$1),
-                    trailingIcon: icon,
-                  ),
-                );
-              }),
-            ),
-          ),
-        ],
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: List.generate(options.length, (i) {
+            final selected = sortKey == options[i].$1;
+            final icon = selected
+                ? (sortAscending ? Icons.arrow_upward : Icons.arrow_downward)
+                : null;
+            return Padding(
+              padding: EdgeInsetsDirectional.only(
+                end: i < options.length - 1 ? 8 : 0,
+              ),
+              child: FilterPill(
+                label: options[i].$2,
+                selected: selected,
+                onTap: () => onSortChanged(options[i].$1),
+                trailingIcon: icon,
+              ),
+            );
+          }),
+        ),
       ),
     );
   }
