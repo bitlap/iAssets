@@ -4,13 +4,16 @@ import 'dart:io';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
+import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
+import 'package:assets/services/stock_name_service.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/dividend/dividend_filter_row.dart';
 import 'package:assets/widgets/stock/search_stock_dialog.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
+import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:assets/widgets/stock/stock_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +31,187 @@ void main() {
   });
   tearDownAll(() => storage.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage(L10n.langZh));
+
+  testWidgets('从简体切到繁体自动补齐并保存旧持仓英文名，切回不丢失', (tester) async {
+    L10n.applyLanguage(L10n.langZh);
+    await tester.runAsync(
+      () => IcloudStorage.saveStocks(
+        [
+          stock(symbol: 'AAPL').copyWith(companyName: '苹果'),
+          stock(symbol: 'KNOWN').copyWith(englishName: 'Existing name'),
+          stock(symbol: 'CUSTOM', custom: true),
+        ],
+        {
+          'AAPL': [trade()],
+        },
+        {},
+      ),
+    );
+    final key = GlobalKey<StockPortfolioPageState>();
+    final requests = <String>[];
+    Future<void> waitFor(bool Function() done) async {
+      for (var i = 0; i < 1000 && !done(); i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 1)),
+        );
+        await tester.pump();
+      }
+      expect(done(), isTrue);
+    }
+
+    await http.runWithClient(
+      () async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(body: StockPortfolioPage(key: key)),
+          ),
+        );
+        await waitFor(() => key.currentState!.isLoaded);
+        expect(requests, isEmpty);
+        expect(key.currentState!.stocks.first.companyName, '苹果');
+        L10n.applyLanguage(L10n.langZhHant);
+        // 等待持仓更新及存盘完成，再从真实文件读取。
+        await waitFor(() => key.currentState!.stocks.first.englishName != null);
+        expect(key.currentState!.stocks.first.companyName, 'Apple Inc.');
+        await tester.pump();
+        var loaded = false;
+        final read = IcloudStorage.loadStockSnapshot().whenComplete(
+          () => loaded = true,
+        );
+        await waitFor(() => loaded);
+        final saved = await read;
+        expect(saved.stocks.first.englishName, 'Apple Inc.');
+        expect(saved.stocks.first.originalCompanyName, '苹果');
+        expect(saved.stocks.first.currentPrice, 12);
+        expect(saved.stocks[1].englishName, 'Existing name');
+        expect(saved.stocks.last.shares, 10);
+        expect(saved.stocks.last.englishName, isNull);
+        expect(saved.operations['AAPL']!.single.shares, 10);
+        L10n.applyLanguage(L10n.langZh);
+        await tester.pump();
+        expect(key.currentState!.stocks.first.companyName, '苹果');
+        L10n.applyLanguage(L10n.langEn);
+        await tester.pump();
+        expect(key.currentState!.stocks.first.companyName, 'Apple Inc.');
+        expect(requests, ['AAPL']);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(Duration(seconds: AppConfig.refreshInitialDelaySec));
+      },
+      () => MockClient((request) async {
+        if (request.url.path != '/v1/finance/search') {
+          return http.Response('', 404);
+        }
+        requests.add(request.url.queryParameters['q']!);
+        return http.Response(
+          jsonEncode({
+            'quotes': [
+              {
+                'symbol': 'AAPL',
+                'exchange': 'NMS',
+                'quoteType': 'EQUITY',
+                'longname': 'Apple Inc.',
+              },
+            ],
+          }),
+          200,
+        );
+      }),
+    );
+  });
+
+  testWidgets('英文搜索只查询可见行，滚动后补齐新显示的名称', (tester) async {
+    L10n.applyLanguage(L10n.langEn);
+    final requests = <String>[];
+    await http.runWithClient(
+      () async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: SearchStockDialog(
+                nameService: StockNameService(clock: tester.binding.clock.now),
+                onStockAdded: (_, _) {},
+              ),
+            ),
+          ),
+        );
+        await tester.enterText(find.byType(TextField), 'visible-only');
+        await tester.pump(
+          Duration(milliseconds: AppConfig.searchDebounceMs + 1),
+        );
+        Future<void> settleNames() async {
+          await tester.pumpAndSettle();
+          for (var i = 0; i < 7; i++) {
+            await tester.pump(const Duration(seconds: 1));
+            await tester.pumpAndSettle();
+          }
+        }
+
+        await settleNames();
+        expect(requests, contains('VIS0'));
+        expect(requests, isNot(contains('VIS19')));
+        expect(find.text('Company VIS0'), findsOneWidget);
+        final scroll = find
+            .ancestor(
+              of: find.byType(TextField),
+              matching: find.byType(SingleChildScrollView),
+            )
+            .first;
+        await tester.drag(scroll, const Offset(0, -2500));
+        await settleNames();
+        expect(requests, contains('VIS19'));
+        expect(find.text('Company VIS19'), findsOneWidget);
+        expect(requests.toSet(), hasLength(requests.length));
+      },
+      () => MockClient((request) async {
+        if (request.url.host == 'searchapi.eastmoney.com') {
+          return http.Response(
+            jsonEncode({
+              'QuotationCodeTable': {
+                'Data': [
+                  for (var i = 0; i < 20; i++)
+                    {
+                      'Code': 'VIS$i',
+                      'Name': '公司$i',
+                      'SecurityTypeName': '美股',
+                      'JYS': 'NASDAQ',
+                      'QuoteID': '105.VIS$i',
+                    },
+                ],
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }
+        if (request.url.path == '/v1/finance/search') {
+          final code = request.url.queryParameters['q']!;
+          requests.add(code);
+          return http.Response(
+            jsonEncode({
+              'quotes': [
+                {
+                  'symbol': code,
+                  'exchange': 'NMS',
+                  'quoteType': 'EQUITY',
+                  'longname': 'Company $code',
+                },
+              ],
+            }),
+            200,
+          );
+        }
+        if (request.url.host == 'qt.gtimg.cn') {
+          return http.Response(
+            [
+              for (var i = 0; i < 20; i++) 'v_test$i="1~company~VIS$i~10~0";',
+            ].join(),
+            200,
+          );
+        }
+        return http.Response('', 404);
+      }),
+    );
+  });
 
   for (final language in [L10n.langZh, L10n.langZhHant, L10n.langEn]) {
     for (final entry in {
@@ -52,6 +236,8 @@ void main() {
         addTearDown(tester.view.resetDevicePixelRatio);
         L10n.applyLanguage(language);
         final (code, exchange, currency) = entry.value;
+        final names = StockNameService(clock: tester.binding.clock.now);
+        var nameRequests = 0;
         StockModel? added;
         OperationRecord? trade;
         final otherMarket = entry.key == 'NASDAQ' ? 'NYSE' : 'NASDAQ';
@@ -66,6 +252,7 @@ void main() {
                         context: context,
                         isScrollControlled: true,
                         builder: (_) => SearchStockDialog(
+                          nameService: names,
                           onStockAdded: (stock, record) {
                             added = stock;
                             trade = record;
@@ -94,7 +281,9 @@ void main() {
             );
             await tester.pumpAndSettle();
             expect(find.text(code), findsOneWidget);
+            if (language == L10n.langZh) expect(nameRequests, 0);
             if (entry.key == 'NASDAQ') {
+              expect(nameRequests, language == L10n.langZh ? 0 : 1);
               expect(
                 find.text(language == 'zh' ? '苹果' : 'Apple Inc.'),
                 findsOneWidget,
@@ -144,9 +333,14 @@ void main() {
             await tester.tap(find.byKey(const ValueKey('trade-submit')));
             await tester.pumpAndSettle();
             expect(added, isNotNull);
+            if (language == L10n.langZh) expect(nameRequests, 0);
             if (entry.key == 'NASDAQ') {
+              expect(nameRequests, language == L10n.langZh ? 0 : 1);
               expect(added!.originalCompanyName, '苹果');
-              expect(added!.englishName, 'Apple Inc.');
+              expect(
+                added!.englishName,
+                language == L10n.langZh ? null : 'Apple Inc.',
+              );
               expect(
                 added!.companyName,
                 language == 'zh' ? '苹果' : 'Apple Inc.',
@@ -163,6 +357,7 @@ void main() {
           () => MockClient((request) async {
             if (request.url.host == 'query1.finance.yahoo.com' &&
                 request.url.path == '/v1/finance/search') {
+              nameRequests++;
               return http.Response(
                 jsonEncode({
                   'quotes': [

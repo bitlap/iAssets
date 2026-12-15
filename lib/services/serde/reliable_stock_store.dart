@@ -150,6 +150,33 @@ class ReliableStockStore {
     ).withRevision(state.revision).recalculated;
   }
 
+  /// 名称查询可能耗时，只修改当前仍存在且缺少英文名的证券。
+  Future<StockSnapshot> fillEnglishNames(Map<String, String> names) async {
+    final state = await _store.update((entities) {
+      final updated = Map.of(entities);
+      for (final entry in entities.entries) {
+        if (!entry.key.startsWith('stock/')) continue;
+        final entity = (entry.value as Map).cast<String, Object?>();
+        final data = (entity['data'] as Map).cast<String, Object?>();
+        final name = names[data['secid']];
+        if (name == null ||
+            name.trim().isEmpty ||
+            data['isCustom'] == true ||
+            (data['englishName'] as String?)?.trim().isNotEmpty == true) {
+          continue;
+        }
+        updated[entry.key] = {
+          ...entity,
+          'data': {...data, 'englishName': name},
+        };
+      }
+      return updated;
+    });
+    return StockSnapshot.fromEntities(
+      state.visible,
+    ).withRevision(state.revision).recalculated;
+  }
+
   Future<StockSnapshot> save(
     List<StockModel>? stocks,
     Map<String, List<OperationRecord>>? operations,

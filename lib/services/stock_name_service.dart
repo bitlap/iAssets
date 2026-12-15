@@ -1,17 +1,91 @@
+import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
+import 'dart:io' show HttpDate, HttpException;
 
 import 'package:http/http.dart' as http;
 
 import '../models/stock_search_models.dart';
 import '../models/stock_model.dart';
+import '../utils/stock_name.dart';
 
 /// 英文名称用于搜索和旧持仓补齐，失败不影响主搜索、报价或证券身份。
 class StockNameService {
   static final instance = StockNameService();
+  static const maxConcurrent = 2;
+  static const maxWaitAfterQuotes = Duration(milliseconds: 500);
+  final DateTime Function() _now;
+  StockNameService({DateTime Function()? clock}) : _now = clock ?? DateTime.now;
+
   final _cache = <String, (DateTime, String?)>{};
   final _pending = <String, Future<String?>>{};
+  final _waiting = Queue<Completer<bool>>();
+  final _starts = Queue<DateTime>();
+  int _active = 0;
+  Timer? _wakeUp;
+  DateTime? _blockedUntil;
+
+  // 按实际 HTTP 请求计数，韩股切换交易所也要重新排队。
+  Future<bool> _acquire() {
+    final ticket = Completer<bool>();
+    _waiting.add(ticket);
+    _dispatch();
+    return ticket.future;
+  }
+
+  void _dispatch() {
+    final now = _now();
+    if (!usesEnglishStockNames || _blockedUntil?.isAfter(now) == true) {
+      _wakeUp?.cancel();
+      _wakeUp = null;
+      while (_waiting.isNotEmpty) {
+        _waiting.removeFirst().complete(false);
+      }
+      return;
+    }
+    const window = Duration(seconds: 1);
+    while (_starts.isNotEmpty && now.difference(_starts.first) >= window) {
+      _starts.removeFirst();
+    }
+    while (_active < maxConcurrent && _waiting.isNotEmpty) {
+      if (_starts.length >= 3) {
+        _wakeUp ??= Timer(_starts.first.add(window).difference(now), () {
+          _wakeUp = null;
+          _dispatch();
+        });
+        return;
+      }
+      _active++;
+      _starts.add(now);
+      _waiting.removeFirst().complete(true);
+    }
+  }
+
+  void _coolDown(String? retryAfter) {
+    final now = _now();
+    final value = retryAfter?.trim() ?? '';
+    DateTime? until;
+    // 限制异常超长的秒数，避免转换为微秒时溢出。
+    final seconds = value.length <= 10 ? int.tryParse(value, radix: 10) : null;
+    if (seconds != null && seconds >= 0) {
+      until = now.add(Duration(seconds: seconds));
+    } else if (value.isNotEmpty) {
+      try {
+        until = HttpDate.parse(value);
+      } on HttpException {
+        // 无效的 Retry-After 使用默认冷却时间。
+      }
+    }
+    if (until == null || until.isBefore(now)) {
+      until = now.add(const Duration(minutes: 15));
+    }
+    if (_blockedUntil == null || until.isAfter(_blockedUntil!)) {
+      _blockedUntil = until;
+    }
+  }
 
   Future<StockSearchResult> resolve(StockSearchResult stock) async {
+    if (!usesEnglishStockNames) return stock;
     final english = stock.englishName?.trim().isNotEmpty == true
         ? stock.englishName
         : await _english(stock);
@@ -25,20 +99,26 @@ class StockNameService {
   }
 
   /// 刷新时补齐旧持仓名称，跳过已有名称和自定义股票，只复制名称字段。
-  Future<List<StockModel>> fillMissing(List<StockModel> stocks) async {
+  Future<List<StockModel>> fillMissing(List<StockModel> stocks) async =>
+      _applyNames(stocks, await lookupMissingNames(stocks));
+
+  Future<Map<String, String>> lookupMissingNames(
+    List<StockModel> stocks,
+  ) async {
+    if (!usesEnglishStockNames) return const {};
     final missing = stocks
         .where(
           (stock) =>
               !stock.isCustom && stock.englishName?.trim().isNotEmpty != true,
         )
         .toList();
-    if (missing.isEmpty) return stocks;
     final names = <String, String>{};
-    for (var offset = 0; offset < missing.length; offset += 3) {
+    for (var offset = 0; offset < missing.length; offset += maxConcurrent) {
+      if (!usesEnglishStockNames) break;
       final results = await Future.wait(
         missing
             .skip(offset)
-            .take(3)
+            .take(maxConcurrent)
             .map(
               (stock) => resolve(
                 StockSearchResult(
@@ -57,6 +137,26 @@ class StockNameService {
         }
       }
     }
+    return names;
+  }
+
+  // 行情先返回时只合并已就绪的名称，慢请求完成后仅更新缓存。
+  List<StockModel> applyCachedNames(List<StockModel> stocks) {
+    final names = <String, String>{};
+    for (final stock in stocks) {
+      if (stock.isCustom || stock.englishName?.trim().isNotEmpty == true) {
+        continue;
+      }
+      final name = _cached(stock.secid)?.$2;
+      if (name != null) names[stock.secid] = name;
+    }
+    return _applyNames(stocks, names);
+  }
+
+  List<StockModel> _applyNames(
+    List<StockModel> stocks,
+    Map<String, String> names,
+  ) {
     if (names.isEmpty) return stocks;
     return [
       for (final stock in stocks)
@@ -107,18 +207,24 @@ class StockNameService {
     };
   }
 
-  Future<String?> _english(StockSearchResult stock) {
-    final cached = _cache[stock.secid];
+  (DateTime, String?)? _cached(String secid) {
+    final cached = _cache[secid];
     final ttl = Duration(minutes: cached?.$2 == null ? 15 : 1440);
-    if (cached != null && DateTime.now().difference(cached.$1) < ttl) {
-      return Future.value(cached.$2);
-    }
+    return cached != null && _now().difference(cached.$1) < ttl ? cached : null;
+  }
+
+  Future<String?> _english(StockSearchResult stock) {
+    final cached = _cached(stock.secid);
+    if (cached != null) return Future.value(cached.$2);
     return _pending.putIfAbsent(stock.secid, () async {
       try {
         final name = await _fetch(stock);
         if (_cache.length >= 512) _cache.remove(_cache.keys.first);
-        _cache[stock.secid] = (DateTime.now(), name);
+        _cache[stock.secid] = (_now(), name);
         return name;
+      } on _LookupSkipped {
+        // 切回简体中文或冷却期间跳过的证券不写入空结果缓存。
+        return null;
       } finally {
         _pending.remove(stock.secid);
       }
@@ -126,7 +232,6 @@ class StockNameService {
   }
 
   Future<String?> _fetch(StockSearchResult stock) async {
-    final client = http.Client();
     try {
       for (final (symbol, exchanges) in _identities(stock)) {
         final uri = Uri.https(
@@ -140,9 +245,25 @@ class StockNameService {
             'region': 'US',
           },
         );
-        final response = await client
-            .get(uri)
-            .timeout(const Duration(seconds: 3));
+        if (!await _acquire()) throw const _LookupSkipped();
+        final http.Response response;
+        http.Client? client;
+        try {
+          if (!usesEnglishStockNames) throw const _LookupSkipped();
+          client = http.Client();
+          response = await client.get(uri).timeout(const Duration(seconds: 3));
+          if (response.statusCode == 429) {
+            final retryAfter = response.headers.entries
+                .where((entry) => entry.key.toLowerCase() == 'retry-after')
+                .firstOrNull;
+            _coolDown(retryAfter?.value);
+            throw const _LookupSkipped();
+          }
+        } finally {
+          client?.close();
+          _active--;
+          _dispatch();
+        }
         if (response.statusCode != 200) continue;
         final data = jsonDecode(response.body);
         final quotes = data is Map ? data['quotes'] : null;
@@ -167,11 +288,15 @@ class StockNameService {
           }
         }
       }
+    } on _LookupSkipped {
+      rethrow;
     } catch (_) {
-      // 无英文名、断网、限流或响应改版均保留原名，不进入行情熔断器。
-    } finally {
-      client.close();
+      // 无英文名、断网或响应改版均保留原名，不进入行情熔断器。
     }
     return null;
   }
+}
+
+class _LookupSkipped implements Exception {
+  const _LookupSkipped();
 }

@@ -36,6 +36,8 @@ import '../../services/stock_quote_service.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../services/settings_service.dart';
 import '../../services/stock_data_manager.dart';
+import '../../services/stock_name_service.dart';
+import '../../utils/stock_name.dart';
 import '../common/empty_state_widget.dart';
 import '../common/app_ui.dart';
 import 'stock_card.dart';
@@ -389,6 +391,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Timer? _priceRefreshTimer;
   bool _isForeground = true;
   Future<void>? _refreshInFlight;
+  bool _usingEnglishNames = usesEnglishStockNames;
+  bool _backfillAfterLoad = false;
 
   /// 今日盈亏基线（剔除校正账面差额后的持仓盈亏，存于 defaultCurrency）
   double _todayBaseline = 0;
@@ -438,6 +442,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return;
     }
     WidgetsBinding.instance.addObserver(this);
+    L10n.notifier.addListener(_onLanguageChanged);
     IcloudStorage.dataRevision.addListener(_reloadAfterRecovery);
     StockDataManager.loadSettings()
         .then((_) {
@@ -486,6 +491,39 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     });
   }
 
+  void _onLanguageChanged() {
+    if (_usingEnglishNames == usesEnglishStockNames) return;
+    _usingEnglishNames = usesEnglishStockNames;
+    _backfillAfterLoad = _usingEnglishNames && !_stocksLoaded;
+    if (_usingEnglishNames && _stocksLoaded) unawaited(_backfillNames());
+  }
+
+  Future<void> _backfillNames() async {
+    try {
+      final names = await StockNameService.instance.lookupMissingNames(stocks);
+      if (names.isEmpty) return;
+      await _refreshInFlight;
+      if (_saving) await _saveInFlight;
+      if (!mounted || !usesEnglishStockNames || _positionSaving || _dataDirty) {
+        return;
+      }
+      final current = stocks;
+      // 按证券身份补名，不能把查询前的价格、交易或已清仓的股票写回。
+      final saved = await IcloudStorage.fillStockEnglishNames(names);
+      if (!mounted ||
+          !identical(stocks, current) ||
+          _positionSaving ||
+          _saving ||
+          _dataDirty) {
+        return;
+      }
+      _publishCommitted(saved);
+    } catch (error) {
+      // 名称为可选数据，后续行情刷新可重试。
+      debugPrint('[股票名称] 补取未完成: ${error.runtimeType}');
+    }
+  }
+
   void _publishCommitted(StockSnapshot saved) {
     if (!mounted) return;
     setState(() {
@@ -526,6 +564,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           .toList();
     });
     widget.onHeaderChanged?.call();
+    if (_backfillAfterLoad) {
+      _backfillAfterLoad = false;
+      unawaited(_backfillNames());
+    }
     await _loadTodayBaseline();
     _queryCompanyActions();
   }
@@ -586,6 +628,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   @override
   void dispose() {
+    L10n.notifier.removeListener(_onLanguageChanged);
     IcloudStorage.dataRevision.removeListener(_reloadAfterRecovery);
     WidgetsBinding.instance.removeObserver(this);
     _priceRefreshTimer?.cancel();

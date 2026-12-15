@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show HttpDate;
 
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_search_models.dart';
@@ -11,6 +13,7 @@ import 'package:http/testing.dart';
 import '../support/core_fixtures.dart';
 
 void main() {
+  setUp(() => L10n.applyLanguage(L10n.langEn));
   tearDown(() => L10n.applyLanguage('zh'));
   StockSearchResult apple() => StockSearchResult(
     code: 'AAPL',
@@ -34,6 +37,169 @@ void main() {
     'quoteType': type,
     'longname': name,
   };
+
+  StockSearchResult korean(String code) => StockSearchResult(
+    code: code,
+    name: '原名',
+    market: 'KRX',
+    secid: '177.$code',
+  );
+
+  test('简体中文不请求也不缓存空结果，切换繁体后可立即查询', () async {
+    final service = StockNameService();
+    var requests = 0;
+    await http.runWithClient(
+      () async {
+        L10n.applyLanguage(L10n.langZh);
+        final original = apple();
+        expect(await service.resolve(original), same(original));
+        expect(requests, 0);
+        L10n.applyLanguage(L10n.langZhHant);
+        final named = await service.resolve(original);
+        expect(named.name, 'Apple Inc.');
+        L10n.applyLanguage(L10n.langZh);
+        expect((await service.resolve(named)).englishName, 'Apple Inc.');
+        expect(named.name, '苹果');
+        expect(requests, 1);
+      },
+      () => MockClient((_) async {
+        requests++;
+        return response([row()]);
+      }),
+    );
+  });
+
+  testWidgets('切回简体中文停止排队、备用交易所和下一批查询', (tester) async {
+    final service = StockNameService(clock: tester.binding.clock.now);
+    final requests = <String>[];
+    final gate = Completer<void>();
+    await http.runWithClient(
+      () async {
+        final lookup = service.resolve(korean('005930'));
+        final backfill = service.fillMissing([
+          stock(symbol: 'ONE'),
+          stock(symbol: 'TWO'),
+          stock(symbol: 'THREE'),
+        ]);
+        await tester.pump();
+        expect(requests, ['005930.KS', 'ONE']);
+        L10n.applyLanguage(L10n.langZh);
+        gate.complete();
+        await tester.pump();
+        await lookup;
+        await backfill;
+        expect(requests, ['005930.KS', 'ONE']);
+        L10n.applyLanguage(L10n.langEn);
+        final retried = service.resolve(korean('005930'));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        await retried;
+        expect(requests, ['005930.KS', 'ONE', '005930.KS', '005930.KQ']);
+      },
+      () => MockClient((request) async {
+        requests.add(request.url.queryParameters['q']!);
+        await gate.future;
+        return response([]);
+      }),
+    );
+  });
+
+  testWidgets('搜索和持仓共用两路并发，韩股备用交易所也计入滚动一秒三次', (tester) async {
+    final service = StockNameService(clock: tester.binding.clock.now);
+    final requests = <String>[];
+    final gates = <Completer<http.Response>>[];
+    await http.runWithClient(
+      () async {
+        final lookup = service.resolve(korean('005930'));
+        final backfill = service.fillMissing([
+          stock(symbol: 'ONE'),
+          stock(symbol: 'TWO'),
+        ]);
+        await tester.pump();
+        expect(requests, ['005930.KS', 'ONE']);
+        await tester.pump(const Duration(milliseconds: 200));
+        gates.first.complete(response([]));
+        await tester.pump();
+        expect(requests, ['005930.KS', 'ONE', 'TWO']);
+        gates[1].complete(response([]));
+        gates[2].complete(response([]));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 799));
+        expect(requests, hasLength(3));
+        await tester.pump(const Duration(milliseconds: 1));
+        expect(requests.last, '005930.KQ');
+        gates.last.complete(
+          response([
+            row(symbol: '005930.KQ', exchange: 'KOE', name: 'Verified name'),
+          ]),
+        );
+        await tester.pump();
+        expect((await lookup).englishName, 'Verified name');
+        await backfill;
+      },
+      () => MockClient((request) {
+        requests.add(request.url.queryParameters['q']!);
+        gates.add(Completer<http.Response>());
+        return gates.last.future;
+      }),
+    );
+  });
+
+  test('429 停止备用查询并清空排队请求，已成功的缓存仍可读', () async {
+    final service = StockNameService();
+    final requests = <String>[];
+    await http.runWithClient(
+      () async {
+        final results = await Future.wait([
+          service.resolve(apple()),
+          service.resolve(korean('005930')),
+          service.resolve(korean('000660')),
+        ]);
+        expect(results.last.englishName, isNull);
+        expect((await service.resolve(apple())).englishName, 'Apple Inc.');
+        expect(requests, ['AAPL', '005930.KS']);
+      },
+      () => MockClient((request) async {
+        final code = request.url.queryParameters['q']!;
+        requests.add(code);
+        if (code != 'AAPL') return http.Response('', 429);
+        await Future<void>.delayed(Duration.zero);
+        return response([row()]);
+      }),
+    );
+  });
+
+  test('429 优先使用 Retry-After 秒数或日期，缺失或无效时冷却十五分钟', () async {
+    final start = DateTime.utc(2026, 12, 15);
+    const short = Duration(seconds: 5);
+    const fallback = Duration(minutes: 15);
+    for (final (header, delay) in [
+      ('5', short),
+      (HttpDate.format(start.add(short)), short),
+      (null, fallback),
+      ('invalid', fallback),
+    ]) {
+      var now = start;
+      final service = StockNameService(clock: () => now);
+      var requests = 0;
+      await http.runWithClient(
+        () async {
+          expect((await service.resolve(apple())).englishName, isNull);
+          now = start.add(delay).subtract(const Duration(milliseconds: 1));
+          expect((await service.resolve(korean('005930'))).englishName, isNull);
+          expect(requests, 1);
+          now = start.add(delay);
+          expect((await service.resolve(apple())).englishName, 'Apple Inc.');
+          expect(requests, 2);
+        },
+        () => MockClient((_) async {
+          requests++;
+          if (requests > 1) return response([row()]);
+          return http.Response('', 429, headers: {'Retry-After': ?header});
+        }),
+      );
+    }
+  });
 
   test('核对同一证券，拒绝模糊结果、错误市场及类型；合并并发并缓存', () async {
     var requests = 0;

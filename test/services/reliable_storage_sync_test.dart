@@ -20,6 +20,41 @@ void main() {
   });
   tearDown(() => root.delete(recursive: true));
 
+  test('切换语言补名只写缺失名称，保留最新价格和记录，不恢复已删除持仓', () async {
+    final store = ReliableStockStore(aDir.path, cloudDirectory: cloud.path);
+    final original = stock(symbol: 'AAPL');
+    await store.save([original, stock(symbol: 'GONE')], {}, {});
+    final names = {
+      '105.AAPL': 'Apple Inc.',
+      '105.GONE': 'Removed',
+      '105.KNOWN': 'Replacement',
+      '105.LOCAL': 'Custom',
+    };
+    final latest = await store.save(
+      [
+        original.copyWith(currentPrice: 23),
+        stock(symbol: 'KNOWN').copyWith(englishName: 'Saved'),
+        stock(symbol: 'LOCAL', custom: true),
+      ],
+      {
+        'AAPL': [trade(shares: 5)],
+      },
+      {
+        'AAPL': [dividend()],
+      },
+    );
+    final expected = latest.revision!.visible;
+    final apple = expected['stock/AAPL'] as Map;
+    expected['stock/AAPL'] = {
+      ...apple,
+      'data': {...apple['data'] as Map, 'englishName': 'Apple Inc.'},
+    };
+    final saved = await store.fillEnglishNames(names);
+    expect(saved.revision!.visible, expected);
+    final other = ReliableStockStore(bDir.path, cloudDirectory: cloud.path);
+    expect((await other.read()).revision!.visible, expected);
+  });
+
   test(
     'offline outbox survives restart and counter rollback keeps the local edit recoverable',
     () async {
