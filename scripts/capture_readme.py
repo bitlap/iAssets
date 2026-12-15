@@ -14,6 +14,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', required=True)
     parser.add_argument('--output', required=True)
+    languages = ('zh', 'en', 'zh-hant')
+    parser.add_argument('--language', choices=languages, help='只采集指定语言，默认采集三语')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     inventory = json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', 'devices', 'available', '-j'], text=True))
@@ -26,7 +28,10 @@ def main():
     subprocess.run(['xcrun', 'simctl', 'status_bar', args.device, 'override', '--time', '9:41', '--dataNetwork', 'wifi', '--wifiMode', 'active', '--wifiBars', '3', '--batteryState', 'charged', '--batteryLevel', '100'], check=True)
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    command = ['flutter', 'drive', '--no-pub', '--dart-define=IASSETS_README_CAPTURE=true', '--dart-define=IASSETS_README_REVISION=6', '--driver=test_driver/ui_capture_driver.dart', '--target=integration_test/readme_capture_test.dart', '-d', args.device]
+    command = ['flutter', 'drive', '--no-pub', '--dart-define=IASSETS_README_CAPTURE=true', '--dart-define=IASSETS_README_REVISION=7', '--driver=test_driver/ui_capture_driver.dart', '--target=integration_test/readme_capture_test.dart', '-d', args.device]
+    if args.language:
+        command.append('--dart-define=IASSETS_README_LANGUAGE=' + args.language)
+        languages = (args.language,)
     source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
     dirty_files = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=root, text=True).splitlines()
     started_at = datetime.now(timezone.utc).isoformat()
@@ -48,9 +53,9 @@ def main():
         code = process.wait()
     if code:
         raise SystemExit(code)
-    expected = 18
+    expected = len(languages) * 6
     expected_names = {f'{language}-light-{scene}'
-                      for language in ('zh', 'en', 'zh-hant')
+                      for language in languages
                       for scene in ('analysis-calendar', 'analysis-annual', 'analysis-holdings', 'stocks', 'crypto', 'assets')}
     if set(names) != expected_names:
         raise RuntimeError('采集场景、语言或主题不符合展示清单')

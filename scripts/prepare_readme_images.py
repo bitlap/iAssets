@@ -21,12 +21,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--captures', required=True, type=Path)
     parser.add_argument('--source', required=True, type=Path)
+    parser.add_argument('--language', choices=LANGUAGES, help='只校验指定语言的两台设备')
     args = parser.parse_args()
     if not args.source.resolve().is_relative_to((ROOT / 'output').resolve()):
         parser.error('原图只能输出到 output/ 下，不能覆盖已排版的展示图')
     scenes = json.loads((ROOT / 'scripts/app_store/screenshots.json').read_text())['order']
     expected = {f'{lang}-light-{scene}': (language, scene)
-                for lang, language in LANGUAGES.items() for scene in scenes}
+                for lang, language in LANGUAGES.items() if not args.language or lang == args.language
+                for scene in scenes}
     fixture_sha = sha((ROOT / FIXTURE).read_bytes())
     entries = []
     revision = None

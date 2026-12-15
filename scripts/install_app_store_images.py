@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 
 from PIL import Image
+from prepare_readme_images import DEVICES, LANGUAGES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,16 +21,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', required=True, type=Path, help='带 manifest.json 的原始截图根目录')
     parser.add_argument('--rendered', required=True, type=Path, help='HTML 渲染 PNG 根目录')
+    parser.add_argument('--language', choices=LANGUAGES, help='只替换指定语言，保留其他图片及来源')
     args = parser.parse_args()
     original = json.loads((args.source / 'manifest.json').read_text())
-    if len(original['files']) != 36:
-        parser.error('需要三语、两设备、六场景，共36张原图')
     timestamp = datetime.now(timezone.utc).isoformat()
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     dirty = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=all'], cwd=ROOT, text=True).splitlines()
     layout = ROOT / 'scripts/app_store/screenshot.html'
     copy = ROOT / 'scripts/app_store/screenshots.json'
     order = json.loads(copy.read_text())['order']
+    manifest_path = ROOT / 'docs/images/manifest.json'
+    expected = {f'docs/images/{device}/{lang}-light-{scene}.webp': LANGUAGES[lang]
+                for device in DEVICES for lang in LANGUAGES for scene in order}
+    selected = LANGUAGES.get(args.language)
+    targets = {p for p, lang in expected.items() if not selected or lang == selected}
+    if (len(original['files']) != len(targets)
+            or {row['path'] for row in original['files']} != targets
+            or any(row['language'] != expected[row['path']] for row in original['files'])):
+        parser.error('原图清单与指定的语言、设备或场景不一致')
+    if selected:
+        previous = json.loads(manifest_path.read_text())
+        if (previous['order'] != order or previous['captureTarget'] != original['captureTarget']
+                or len(previous['files']) != len(expected)
+                or {row['path'] for row in previous['files']} != expected.keys()):
+            parser.error('展示清单已变化，请重新生成全部语言')
+        for row in previous['files']:
+            if row['path'] not in targets and sha(ROOT / row['path']) != row['webpSha256']:
+                parser.error(f"保留图片与清单不符：{row['path']}")
     rows = []
     for source in original['files']:
         relative = Path(source['path'])
@@ -73,7 +91,12 @@ def main():
         },
         'files': rows,
     }
-    (ROOT / 'docs/images/manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    if selected:
+        replacements = {row['path']: row for row in rows}
+        previous['files'] = [replacements.get(row['path'], row) for row in previous['files']]
+        previous.setdefault('renderingByLanguage', {})[selected] = manifest['rendering']
+        manifest = previous
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     print(f'已更新 {len(rows)} 张 WebP；无损编码、尺寸和来源哈希检查通过。')
 
 
