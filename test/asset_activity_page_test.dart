@@ -39,19 +39,27 @@ void main() {
       await settleStorage(tester);
       expect(find.text(L10n.t('activityRetry')), findsOneWidget);
       expect(find.text(L10n.t('operationInvalidData')), findsNothing);
-      await tester.runAsync(() async {
-        await tester.tap(find.text(L10n.t('activityRetry')));
-        await Future<void>.delayed(const Duration(milliseconds: 100));
-      });
-      await tester.pumpAndSettle();
+      // Disk I/O runs in real time. Pump without advancing the two-second
+      // toast timer while waiting for the actual result of each retry.
+      Future<void> retryAndWaitFor(String message) async {
+        await tester.runAsync(
+          () => tester.tap(find.text(L10n.t('activityRetry'))),
+        );
+        for (var i = 0; i < 250; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump();
+          if (find.text(L10n.t(message)).evaluate().isNotEmpty) break;
+        }
+        await tester.pumpAndSettle();
+      }
+
+      await retryAndWaitFor('operationInvalidData');
       expect(find.text(L10n.t('operationInvalidData')), findsOneWidget);
       expect(find.text(L10n.t('operationCompleted')), findsNothing);
-      await tester.runAsync(() async {
-        await state.writeAsString(valid);
-        await tester.tap(find.text(L10n.t('activityRetry')));
-        await Future<void>.delayed(const Duration(milliseconds: 100));
-      });
-      await tester.pumpAndSettle();
+      await tester.runAsync(() => state.writeAsString(valid));
+      await retryAndWaitFor('operationCompleted');
       expect(find.text(L10n.t('operationCompleted')), findsOneWidget);
       expect(find.text(L10n.t('operationInvalidData')), findsNothing);
       expect(find.text(L10n.t('activityRetry')), findsNothing);

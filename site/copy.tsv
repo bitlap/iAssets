@@ -1,0 +1,27 @@
+key	en	zh-Hans	zh-Hant
+title	iAssets — Stock portfolio, dividends and deposits	iAssets — 股票、股息与多币种资产管理	iAssets — 股票、股息與多幣別資產管理
+headline	All your assets.	资产一目了然，	資產一目瞭然，
+accent	One clear view.	收入心中有数。	收入心中有數。
+intro	Bring stocks, cash and deposits together in one currency. See when dividends and interest are due, and record what arrives.	股票、现金和存款，换算成同一种货币。用收入日历查看股息和利息，到账后随手记下。	股票、現金和存款，換算成同一種貨幣。用收入日曆查看股息和利息，入帳後隨手記下。
+languages	Language	语言	語言
+platform	For iPhone and iPad	适用于 iPhone 和 iPad	適用於 iPhone 和 iPad
+download	Download on the App Store	在 App Store 下载	在 App Store 下載
+plans	Free to download · In-app purchases	免费下载 · 提供 App 内购买	免費下載 · 提供 App 內購買
+availability	Available outside mainland China. Features vary by version.	在中国大陆以外的地区提供，功能以商店版本为准。	在中國大陸以外的地區提供，功能以商店版本為準。
+privacy	Privacy	隐私政策	隱私權政策
+tour	Explore iAssets	看看 iAssets 能做什么	看看 iAssets 能做什麼
+assets	Asset overview	资产总览	資產總覽
+analysis-calendar	Income calendar	收入日历	收入日曆
+analysis-calendar.info	Check dividend dates and deposit interest by month. Compare estimates with the amounts you record.	按月查看预计派息和定期利息，逐笔核对实际到账金额。	按月查看預計配息和定存利息，逐筆核對實際入帳金額。
+stocks	Stock portfolio	股票持仓	股票持倉
+stocks.info	Track trades across markets. Your trades and dividends stay available after you sell.	记录不同市场的买卖，平仓后依然能查到交易和股息。	記錄不同市場的買賣，平倉後依然能查到交易和股息。
+analysis-holdings	Holdings analysis	持仓分析	持倉分析
+analysis-holdings.info	See which stocks and markets account for the largest share of your portfolio.	一眼看清各只股票和各个市场的持仓占比。	一眼看清各檔股票和各個市場的持倉占比。
+analysis-annual	Annual dividends	年度股息	年度股息
+analysis-annual.info	Compare monthly dividends after tax and see how much each stock contributed.	对比各月税后股息，查看每只股票贡献了多少。	比較各月稅後股息，查看每檔股票貢獻了多少。
+currency	Currency mix	币种分布	幣別分布
+currency.info	Check your balance in each currency and see how exchange rate changes could affect the total.	按币种查看资产占比，了解汇率变化对总额的影响。	依幣別查看資產占比，瞭解匯率變化對總額的影響。
+reminders	Deposit reminders	存款到期提醒	存款到期提醒
+reminders.info	Choose when to get a reminder before each term deposit matures. Notifications keep amounts private.	为每笔定期存款设置提前提醒，锁屏通知不显示金额。	為每筆定存設定提前提醒，鎖定畫面通知不顯示金額。
+crypto	Crypto balances · Pro	数字币资产 · Pro	數字幣資產 · Pro
+crypto.info	View Binance spot and futures balances in read-only mode. Your API credentials stay on your device.	通过币安只读连接查看现货与合约资产，凭据仅保存在本机。	透過幣安唯讀連線查看現貨與合約資產，憑證僅儲存在本機。

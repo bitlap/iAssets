@@ -79,7 +79,7 @@ def main():
         })
     rows.sort(key=lambda r: (r['device'], r['language'], r['order']))
     manifest = {
-        'description': '36张真实界面展示图：三语、手机与iPad、六场景；新增价值标题，完整界面等比例排版。',
+        'description': f'{len(expected)}张真实界面展示图，三语、手机与iPad、{len(order)}个场景。',
         'captureTarget': original['captureTarget'],
         'order': order,
         'rendering': {

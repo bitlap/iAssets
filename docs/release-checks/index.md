@@ -8,11 +8,12 @@
 | --- | --- | --- |
 | TestFlight当前 | 3.1.0（63）内部群可用，已核对 32 个地区的测试说明和 Beta 描述 | [本轮内测](3.1.0-63-testflight.md) · [构建 62](3.1.0-62-testflight.md) · [构建 61](3.1.0-61-testflight.md) · [构建 60](3.1.0-60-testflight.md) · [构建 59](3.1.0-59-testflight.md) · [构建 58](3.1.0-58-testflight.md) · [构建 57](3.1.0-57-testflight.md) |
 | GitHub源码 | v3.0.0 tag 固定源码246fde8；公开 Release 正文已精简为中英繁六项 | [文案修订](3.0.0-55-copy-refresh.md) |
-| App Store | 3.0.0（55）已审核通过，后台READY_FOR_SALE / READY_FOR_DISTRIBUTION；实际下载安装未验证 | [ASO上传与重新送审](3.0.0-55-aso.md)、[后续状态回读](3.0.0-55-age-rating.md) |
+| App Store 送审 | 3.1.0（64）WAITING_FOR_REVIEW，审核通过后手动发布 | [送审核对](3.1.0-64-app-store.md) |
+| 上次正式版 | 3.0.0（55）已审核通过，后台READY_FOR_SALE / READY_FOR_DISTRIBUTION；实际下载安装未验证 | [ASO上传与重新送审](3.0.0-55-aso.md)、[后续状态回读](3.0.0-55-age-rating.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
-| 文档与图片 | [英文首页](../../README.md)为默认入口，另有[简体中文版](../../README.zh-CN.md)。仓库已更新 [36 张展示图](../images/manifest.json)。商店图片仍为上次发布版本 | [ASO映射与证据](3.0.0-55-aso.md) |
-| 年龄分级 | 16+来源为无限制网页访问误报；拟纠正为13+，上架状态锁定问卷，PATCH409未生效 | [分级核对与限制](3.0.0-55-age-rating.md) |
-| 待验证 | 实际下载、真机、隐私标签UI独立回读、云同步、购买及母语者审校 | [检查边界](3.0.0-55-app-store.md) |
+| 文档与图片 | [英文首页](../../README.md)和[简体中文版](../../README.zh-CN.md)各六图。三语两种设备共 [48 张展示图](../images/manifest.json)，32 个地区共 512 张已核对。 | [商店优化](../app-store-optimization.md) |
+| 年龄分级 | 3.1.0 问卷更正，已回读 13+ 覆盖。各设备与地区的最终分级以商店为准 | [本次核对](3.1.0-64-app-store.md) · [前次记录](3.0.0-55-age-rating.md) |
+| 待验证 | 真机安装和升级、多设备同步、真实行情、购买恢复、母语审校、上架后展示 | [检查边界](3.1.0-64-app-store.md) |
 
 历史记录使用当时条目编号，不对应当前整理后的版本日志；须从对应原始提交生成旧说明。构建 46 仅被 Xcode 预留，未上传文件。当前展示截图范围与语言、设备组合以 [README](../../README.md) 和[图片清单](../images/manifest.json) 为准；发布记录中的数量按当时状态保留。
 

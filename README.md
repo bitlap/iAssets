@@ -39,9 +39,9 @@ Try the [demo portfolio](docs/first-use.md) to practice recording trades, divide
 
 Captured on an iPhone simulator in light mode with sample data. Select an image to enlarge it or browse the [iPad screenshots](docs/images/ipad-air-13).
 
-| Review closed positions | Total assets in one currency | Plan for dividends |
+| All assets in one currency | Plan dividends and interest | Track trades and returns |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Review closed positions">](docs/images/iphone-17-pro/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="Total assets in one currency">](docs/images/iphone-17-pro/en-light-assets.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-calendar.webp" width="220" alt="Plan for dividends">](docs/images/iphone-17-pro/en-light-analysis-calendar.webp) |
+| [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="All assets in one currency">](docs/images/iphone-17-pro/en-light-assets.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-calendar.webp" width="220" alt="Plan dividends and interest">](docs/images/iphone-17-pro/en-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Track trades and returns">](docs/images/iphone-17-pro/en-light-stocks.webp) |
 
 | Check after-tax payouts | See your largest holdings | Read-only Binance balances |
 | --- | --- | --- |

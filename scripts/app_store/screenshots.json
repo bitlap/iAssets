@@ -1,37 +1,196 @@
 {
-  "order": ["stocks", "assets", "analysis-calendar", "analysis-annual", "analysis-holdings", "crypto"],
+  "order": [
+    "assets",
+    "analysis-calendar",
+    "stocks",
+    "analysis-annual",
+    "currency",
+    "reminders",
+    "analysis-holdings",
+    "crypto"
+  ],
   "languages": {
     "zh": {
       "label": "资产总览与股息记录",
       "scenes": {
-        "stocks": {"title": ["从开仓到平仓", "每笔都有记录"], "caption": "平仓后仍可查买卖和股息，重新开仓单独记账"},
-        "assets": {"title": ["多币种资产", "一眼看清总额"], "caption": "现金、存款和理财分类管理，按选定货币汇总"},
-        "analysis-calendar": {"title": ["派息日程", "按月查看"], "caption": "日程来自公开数据，实际到账需手动记录"},
-        "analysis-annual": {"title": ["年度股息", "按月核对到账"], "caption": "按持仓状态筛选，查看税后实收金额"},
-        "analysis-holdings": {"title": ["持仓集中度", "一目了然"], "caption": "查看每只股票和各个市场的持仓占比"},
-        "crypto": {"title": ["数字币资产", "只读查看"], "caption": "需 Pro · 不提供交易或转账"}
+        "assets": {
+          "title": [
+            "所有资产",
+            "一目了然"
+          ],
+          "caption": "股票、现金和存款，换算成同一种货币"
+        },
+        "analysis-calendar": {
+          "title": [
+            "股息和利息",
+            "何时到账"
+          ],
+          "caption": "区分预计收入与实收款项，到账后手动登记"
+        },
+        "stocks": {
+          "title": [
+            "每笔买卖",
+            "盈亏清晰"
+          ],
+          "caption": "平仓后仍可查看交易和股息记录"
+        },
+        "analysis-annual": {
+          "title": [
+            "年度股息",
+            "按月核对"
+          ],
+          "caption": "查看每月税后实收股息"
+        },
+        "currency": {
+          "title": [
+            "汇率变化",
+            "影响多少"
+          ],
+          "caption": "按币种查看占比，估算汇率变动的影响"
+        },
+        "reminders": {
+          "title": [
+            "定期存款",
+            "到期前提醒"
+          ],
+          "caption": "可为每笔存款单独设置提醒"
+        },
+        "analysis-holdings": {
+          "title": [
+            "持仓集中度",
+            "一目了然"
+          ],
+          "caption": "查看每只股票和各个市场的持仓占比"
+        },
+        "crypto": {
+          "title": [
+            "数字币资产",
+            "只读查看"
+          ],
+          "caption": "需 Pro · 不提供交易或转账"
+        }
       }
     },
     "zh-hant": {
       "label": "資產總覽與股息記錄",
       "scenes": {
-        "stocks": {"title": ["從開倉到平倉", "每筆都有記錄"], "caption": "平倉後仍可查買賣和股息，重新開倉單獨記帳"},
-        "assets": {"title": ["多幣種資產", "一眼看清總額"], "caption": "現金、存款和理財分類管理，依所選幣種彙總"},
-        "analysis-calendar": {"title": ["派息日程", "按月查看"], "caption": "日程來自公開資料，實際到帳需手動記錄"},
-        "analysis-annual": {"title": ["年度股息", "按月核對到帳"], "caption": "依持倉狀態篩選，查看稅後實收金額"},
-        "analysis-holdings": {"title": ["持倉集中度", "一目瞭然"], "caption": "查看每檔股票和各市場的持倉占比"},
-        "crypto": {"title": ["數字幣資產", "唯讀查看"], "caption": "需 Pro · 不提供交易或轉帳"}
+        "assets": {
+          "title": [
+            "所有資產",
+            "一目瞭然"
+          ],
+          "caption": "股票、現金和存款，換算成同一種貨幣"
+        },
+        "analysis-calendar": {
+          "title": [
+            "股息和利息",
+            "何時入帳"
+          ],
+          "caption": "區分預計收入與實收款項，入帳後手動登記"
+        },
+        "stocks": {
+          "title": [
+            "每筆買賣",
+            "損益清楚"
+          ],
+          "caption": "平倉後仍可查看交易和股息記錄"
+        },
+        "analysis-annual": {
+          "title": [
+            "年度股息",
+            "按月核對"
+          ],
+          "caption": "查看每月稅後實收股息"
+        },
+        "currency": {
+          "title": [
+            "匯率變化",
+            "影響多少"
+          ],
+          "caption": "依幣別查看占比，估算匯率變動的影響"
+        },
+        "reminders": {
+          "title": [
+            "定期存款",
+            "到期前提醒"
+          ],
+          "caption": "可為每筆存款個別設定提醒"
+        },
+        "analysis-holdings": {
+          "title": [
+            "持倉集中度",
+            "一目瞭然"
+          ],
+          "caption": "查看每檔股票和各市場的持倉占比"
+        },
+        "crypto": {
+          "title": [
+            "數字幣資產",
+            "唯讀查看"
+          ],
+          "caption": "需 Pro · 不提供交易或轉帳"
+        }
       }
     },
     "en": {
       "label": "Your portfolio and dividends",
       "scenes": {
-        "stocks": {"title": ["Review trades", "after you sell"], "caption": "Keep your trade and dividend history."},
-        "assets": {"title": ["See your total", "in one currency"], "caption": "Group cash, deposits and investments by category."},
-        "analysis-calendar": {"title": ["Your dividends,", "on the calendar"], "caption": "Public schedules. Record actual payouts manually."},
-        "analysis-annual": {"title": ["Check monthly", "dividends"], "caption": "Filter net dividends by open or closed position."},
-        "analysis-holdings": {"title": ["See your largest", "holdings"], "caption": "See how much you hold by stock and market."},
-        "crypto": {"title": ["Check crypto", "balances"], "caption": "Read-only · Requires Pro · No trading or transfers"}
+        "assets": {
+          "title": [
+            "All your assets",
+            "in one place"
+          ],
+          "caption": "See stocks, cash and deposits in one currency."
+        },
+        "analysis-calendar": {
+          "title": [
+            "Dividends and",
+            "interest, by date"
+          ],
+          "caption": "Track dividends and interest. Log actual receipts."
+        },
+        "stocks": {
+          "title": [
+            "Track trades",
+            "and returns"
+          ],
+          "caption": "Keep your trade history even after you sell."
+        },
+        "analysis-annual": {
+          "title": [
+            "Your dividends",
+            "by month"
+          ],
+          "caption": "Check how much you received after tax."
+        },
+        "currency": {
+          "title": [
+            "See your",
+            "currency mix"
+          ],
+          "caption": "Estimate the impact of exchange rate changes."
+        },
+        "reminders": {
+          "title": [
+            "Get a reminder",
+            "before maturity"
+          ],
+          "caption": "Set an alert for each term deposit."
+        },
+        "analysis-holdings": {
+          "title": [
+            "See your largest",
+            "holdings"
+          ],
+          "caption": "See how much you hold by stock and market."
+        },
+        "crypto": {
+          "title": [
+            "Check crypto",
+            "balances"
+          ],
+          "caption": "Read-only · Requires Pro · No trading or transfers"
+        }
       }
     }
   }

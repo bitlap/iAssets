@@ -82,6 +82,21 @@ import workmanager_apple
     GeneratedPluginRegistrant.register(with: flutterEngine)
 
     UNUserNotificationCenter.current().delegate = self
+    let reviewChannel = FlutterMethodChannel(
+      name: "org.bitlap.assets/review", binaryMessenger: flutterEngine.binaryMessenger)
+    reviewChannel.setMethodCallHandler { call, result in
+      guard call.method == "request" else { return result(FlutterMethodNotImplemented) }
+      Task { @MainActor in
+        defer { result(nil) }
+        guard UIApplication.shared.applicationState == .active,
+              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+                .first(where: { $0.activationState == .foregroundActive && $0.keyWindow != nil }),
+              let root = scene.keyWindow?.rootViewController,
+              root.presentedViewController == nil else { return }
+        AppStore.requestReview(in: scene)
+      }
+    }
+
     let reminderChannel = FlutterMethodChannel(
       name: "org.bitlap.assets/deposit-reminders", binaryMessenger: flutterEngine.binaryMessenger)
     reminderChannel.setMethodCallHandler { call, result in

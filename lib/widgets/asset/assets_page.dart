@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../l10n/l10n.dart';
 import '../../services/icloud_storage.dart';
+import '../../services/app_review.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_category.dart';
 import '../../models/asset_flat_item.dart';
@@ -784,6 +785,10 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       final result = await dialog;
       if (result != null && mounted) {
         CenterToast.saved(context, message: AssetConfig.toastSaved);
+        AppReview.instance.afterSave(
+          context,
+          entries: _assets.length + widget.stocks.length,
+        );
       }
     } finally {
       _assetDialogOpen = false;

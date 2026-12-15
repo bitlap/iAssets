@@ -8,6 +8,8 @@ import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/crypto/crypto_models.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/deposit_reminders.dart';
+import 'package:assets/widgets/asset/reminder_page.dart';
 import 'package:assets/services/serde/closed_position.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/utils/center_toast.dart';
@@ -34,13 +36,20 @@ import 'package:assets/utils/logo_cacher.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
-  testWidgets('采集六个白色展示页面：简体、英文与繁体', (tester) async {
+  testWidgets('采集八个白色展示页面：简体、英文与繁体', (tester) async {
     if (!const bool.fromEnvironment('IASSETS_README_CAPTURE')) {
       fail('请使用专用 README 截图脚本');
     }
     const captureLanguage = String.fromEnvironment('IASSETS_README_LANGUAGE');
-    const simplified = captureLanguage == L10n.langZh;
     binding.testTextInput.register();
+    // Never request real notification permissions or schedule demo deposits.
+    var reminders = (ReminderSettings()..enabled = true).encode();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(DepositReminders.channel, (call) async {
+          if (call.method == 'read') return reminders;
+          if (call.method == 'write') reminders = call.arguments;
+          return true;
+        });
     final directory = await getApplicationDocumentsDirectory();
     final now = DateTime.now();
     const prices = {
@@ -101,7 +110,7 @@ void main() {
         const connection = ExchangeConnection(
           id: 'readme-demo',
           exchange: CryptoExchange.binance,
-          name: simplified ? '演示账户' : 'Demo',
+          name: 'Binance 01',
           apiKey: 'demo-no-real-key',
           secret: 'demo-no-real-secret',
           accountId: 'demo',
@@ -109,7 +118,7 @@ void main() {
         const secondConnection = ExchangeConnection(
           id: 'readme-second',
           exchange: CryptoExchange.binance,
-          name: simplified ? '备用账户' : 'Reserve',
+          name: 'Binance 02',
           apiKey: 'demo-second-key',
           secret: 'demo-no-real-secret',
           accountId: 'demo-second',
@@ -202,35 +211,56 @@ void main() {
           dividends,
           closed: [previous],
         );
-        await IcloudStorage.saveAssets([
-          CashAccount(
-            id: 'readme-cash',
-            name: simplified ? '日常现金' : 'Daily cash',
-            currency: 'USD',
-            balance: 8500,
-          ),
-          CashAccount(
-            id: 'readme-reserve',
-            name: simplified ? '备用金' : 'Reserve',
-            currency: 'USD',
-            balance: 12000,
-          ),
-          TimeDeposit(
-            id: 'readme-deposit',
-            name: simplified ? '定期存款' : 'Fixed deposit',
-            currency: 'USD',
-            principal: 25000,
-            annualRate: 3.5,
-            startDate: DateTime(now.year, now.month - 2, 1),
-            durationMonths: 12,
-          ),
-          CurrentAccount(
-            id: 'readme-bank',
-            name: simplified ? '银行账户' : 'Bank account',
-            currency: 'CNY',
-            balance: 50000,
-          ),
-        ], restoredActivity: []);
+        Future<void> seedAssets(String language) async {
+          String name(String zh, String hant, String en) =>
+              language == L10n.langZh
+              ? zh
+              : language == L10n.langZhHant
+              ? hant
+              : en;
+          await IcloudStorage.saveAssets([
+            CashAccount(
+              id: 'readme-cash',
+              name: name('日常现金', '日常現金', 'Daily cash'),
+              currency: 'USD',
+              balance: 8500,
+            ),
+            CashAccount(
+              id: 'readme-reserve',
+              name: name('备用金', '備用金', 'Reserve'),
+              currency: 'USD',
+              balance: 12000,
+            ),
+            TimeDeposit(
+              id: 'readme-deposit',
+              name: name('定期存款', '定期存款', 'Fixed deposit'),
+              currency: 'USD',
+              principal: 25000,
+              annualRate: 3.5,
+              startDate: DateTime(now.year, now.month - 2, 1),
+              durationMonths: 12,
+            ),
+            TimeDeposit(
+              id: 'readme-deposit-eur',
+              name: name('旅行储蓄', '旅行儲蓄', 'Travel fund'),
+              currency: 'EUR',
+              principal: 6000,
+              annualRate: 2.1,
+              startDate: DateTime(now.year, now.month - 5, 12),
+              durationMonths: 6,
+            ),
+            CurrentAccount(
+              id: 'readme-bank',
+              name: name('银行账户', '銀行帳戶', 'Bank account'),
+              currency: 'CNY',
+              balance: 50000,
+            ),
+          ], restoredActivity: []);
+        }
+
+        await seedAssets(
+          captureLanguage.isEmpty ? L10n.langZh : captureLanguage,
+        );
         await IcloudStorage.saveIntradayProfitHistory([
           for (var i = 0; i < 18; i++)
             ProfitSnapshot(
@@ -351,6 +381,8 @@ void main() {
           (L10n.langZhHant, 'zh-hant'),
         ]) {
           if (captureLanguage.isNotEmpty && captureLanguage != prefix) continue;
+          await seedAssets(language);
+          IcloudStorage.dataRevision.value++;
           L10n.applyLanguage(language);
           await SettingsService.setPreferredLanguage(language);
           await tester.pumpAndSettle();
@@ -378,6 +410,22 @@ void main() {
             await tester.pumpAndSettle();
           }
           await capture('$prefix-light-assets');
+          await tester.tap(find.byIcon(Icons.help_outline).hitTestable().first);
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(L10n.t('fxCurrency')));
+          await tester.pumpAndSettle();
+          await capture('$prefix-light-currency');
+          Navigator.of(tester.element(find.text(L10n.t('fxCurrency')))).pop();
+          await tester.pumpAndSettle();
+          final navigator = Navigator.of(tester.element(cash));
+          navigator.push(
+            MaterialPageRoute<void>(builder: (_) => const ReminderPage()),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text(L10n.t('reminderLead')), findsWidgets);
+          await capture('$prefix-light-reminders');
+          navigator.pop();
+          await tester.pumpAndSettle();
           tester
               .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
               .onSelected(0);

@@ -1,38 +1,38 @@
 {
   "status": "local_ready",
-  "scope": "33种 App 语言的产品文案来源；32个商店locale明确映射，fil/fa保留本地译文。后台同步状态以docs/release-checks/3.0.0-55-aso.md的逐次回读记录为准。",
+  "scope": "33种 App 语言的产品文案来源；32个商店locale明确映射，fil/fa保留本地译文。后台同步状态以docs/release-checks/中对应版本的回读记录为准。",
   "keywords_source": "keywords.json",
   "description_source": "<app_language>.txt",
   "localizations": {
     "zh-Hans": {
       "app_language": "zh",
-      "name": "iAssets - 资产管理与投资组合",
-      "subtitle": "股票持仓、收入日历与多币种汇总",
-      "promotional_text": "股票、数字币、现金和存款，集中查看资产分布。用收入日历查看派息日程，手动记录实际到账；通过 iCloud 同步股票与手动资产。数字币功能需 Pro。"
+      "name": "iAssets - 股票与多币种资产管理",
+      "subtitle": "股息日历、投资组合与存款提醒",
+      "promotional_text": "把股票、现金和定期存款换算成同一种货币。用收入日历核对股息与利息，提前设置到期提醒。数字币只读查看需 Pro。"
     },
     "zh-Hant": {
       "app_language": "zh_Hant",
-      "name": "iAssets - 資產管理與投資組合",
-      "subtitle": "股票持倉、收入日曆與多幣種彙總",
-      "promotional_text": "股票、數字幣、現金和存款，集中查看資產分布。用收入日曆查看派息日程，手動記錄實際到帳；透過 iCloud 同步股票與手動資產。數字幣功能需 Pro。"
+      "name": "iAssets - 股票與多幣別資產管理",
+      "subtitle": "股息日曆、投資組合與定存提醒",
+      "promotional_text": "將股票、現金和定期存款換算成同一種貨幣。用收入日曆核對股息與利息，提前設定到期提醒。數字幣唯讀功能需 Pro。"
     },
     "en-US": {
       "app_language": "en",
-      "name": "iAssets: Portfolio Tracker",
-      "subtitle": "Stocks, Dividends & Crypto",
-      "promotional_text": "See your asset allocation, track dividend schedules and record payouts. Sync stocks and manual assets with iCloud. Crypto tracking requires Pro."
+      "name": "iAssets: Stocks & Dividends",
+      "subtitle": "Portfolio Tracker & Deposits",
+      "promotional_text": "Track stocks and cash in one currency. See when dividends and interest are due and set deposit reminders. Read-only crypto tracking requires Pro."
     },
     "en-GB": {
       "app_language": "en",
-      "name": "iAssets: Portfolio Tracker",
-      "subtitle": "Stocks, Dividends & Crypto",
-      "promotional_text": "See your asset allocation, track dividend schedules and record payouts. Sync stocks and manual assets with iCloud. Crypto tracking requires Pro."
+      "name": "iAssets: Stocks & Dividends",
+      "subtitle": "Portfolio Tracker & Deposits",
+      "promotional_text": "Track stocks and cash in one currency. See when dividends and interest are due and set deposit reminders. Read-only crypto tracking requires Pro."
     },
     "ja": {
       "app_language": "ja",
-      "name": "iAssets - 資産管理",
-      "subtitle": "株式・収入カレンダー・暗号資産",
-      "promotional_text": "資産の配分と配当予定を確認し、実際の入金を記録。株式と手動登録した資産はiCloudで同期できます。暗号資産機能にはProが必要です。"
+      "name": "iAssets - 資産管理と投資記録",
+      "subtitle": "株式・配当金・定期預金の満期通知",
+      "promotional_text": "収入カレンダーで配当と利息の予定を確認し、定期預金の満期前に通知を受け取れます。暗号資産の閲覧にはProが必要です。"
     },
     "ko": {
       "app_language": "ko",
