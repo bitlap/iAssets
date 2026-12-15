@@ -22,7 +22,7 @@ bash site/check.sh
 
 [官网 CI](../.github/workflows/website.yml) 使用同一命令，自动构建、启动本地服务器并在检查结束后关闭。仅改 `site/` 或官网工作流时，推送和 PR 跳过 Flutter、iOS 及发布草稿任务。修改共享截图、图片清单或 App 图标也会检查官网，应用改动仍执行对应的应用检查。此工作流只读，不发布网站。
 
-检查脚本逐一切换三语页面的七项功能，验证语言链接、canonical、hreflang、站点地图、隐私与下载地址、图片加载与横向溢出。预览在 `output/site-preview/`。商店图排版调整后须重新核对截图裁切。
+检查脚本逐一切换三语页面的七项功能，验证语言链接、canonical、hreflang、站点地图、隐私与下载地址、首屏[查看源代码](https://github.com/bitlap/iAssets)入口、图片加载与横向溢出。预览在 `output/site-preview/`。商店图排版调整后须重新核对截图裁切。
 
 ## 部署与核对
 

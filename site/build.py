@@ -15,6 +15,7 @@ LANGS = {'en': ('', 'EN', 'en'), 'zh-Hans': ('zh-hans/', '简', 'zh'),
          'zh-Hant': ('zh-hant/', '繁', 'zh-hant')}
 APP_ID = '6790114856'
 STORE = f'https://apps.apple.com/app/id{APP_ID}'
+REPO = 'https://github.com/bitlap/iAssets'
 ICONS = {
     'analysis-calendar': 'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15',
     'stocks': 'M2 17L9 10L13 14L22 5 M16 5H22V11',
@@ -65,7 +66,11 @@ def render(base, code, text):
   <section class="hero">
     <div class="copy"><div class="platform">{text['platform']}</div>
       <h1>{text['headline']}<br><span>{text['accent']}</span></h1>
-      <p>{text['intro']}</p>{download}<small>{text['plans']}</small>
+      <p>{text['intro']}</p>
+      <div class="actions">{download}
+        <a class="source" href="{REPO}">{text['source']} <span aria-hidden="true">↗</span></a>
+      </div>
+      <small>{text['plans']}</small>
     </div>
     <div class="art">{screen('analysis-calendar', True)}{screen('assets', True)}</div>
   </section>
