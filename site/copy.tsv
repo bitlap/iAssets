@@ -1,0 +1,80 @@
+key	en	zh-Hans	zh-Hant
+home	iAssets — Portfolio tracker & income calendar	iAssets — 多币种资产管理与收入日历	iAssets — 多幣別資產管理與收入日曆
+headline	Your portfolio.\nYour next payout.	看清总资产，\n记好每笔收入。	看清總資產，\n記好每筆收入。
+intro	Track stocks, cash and term deposits in one currency. See when dividends and interest are due, then log what actually arrived.	把股票、现金和定期存款换算成同一种货币。用收入日历查看股息与利息，到账后再登记实收金额。	把股票、現金和定期存款換算成同一種貨幣。用收入日曆查看股息與利息，入帳後再登記實收金額。
+platform	Open source for iPhone and iPad	开源应用 · 支持 iPhone 和 iPad	開源應用程式 · 支援 iPhone 和 iPad
+download	View on the App Store	在 App Store 查看	在 App Store 查看
+notice	Preview of the next release · Features vary by version and region.	新版功能预览，实际可用功能以所在地区和安装版本为准。	新版功能預覽，實際可用功能以所在地區和安裝版本為準。
+tools	Free calculators	免费计算器	免費計算機
+direct	Use a calculator	立即试算	立即試算
+local	Examples only. Your inputs stay in this tab. Nothing is saved or uploaded.	初始值为示例。输入仅在当前页面计算，不保存、不上传。	初始值為範例。輸入僅在目前頁面計算，不儲存、不上傳。
+privacy	Privacy	隐私政策	隱私權政策
+source	Source code	源代码	原始碼
+explore	Explore iAssets	了解 iAssets	瞭解 iAssets
+languages	Language	语言	語言
+reset	Reset example	恢复示例	還原範例
+how	How it works	计算说明	計算說明
+example	Example	示例	範例
+invalid	Check the highlighted inputs and their limits.	请检查标记的输入框及取值范围。	請檢查標示的輸入框及數值範圍。
+range	Allowed range	取值范围	數值範圍
+unit	Enter amounts in the same currency unless converting. Estimates only. Check actual payments with your bank or broker.	除换算外，金额请使用同一币种。结果仅供估算，实收以银行或券商记录为准。	除換算外，金額請使用同一幣別。結果僅供估算，實收以銀行或券商記錄為準。
+income-calendar	Dividend & interest calendar	股息与利息日历	股息與利息日曆
+income-calendar.info	Compare expected dividends and deposit interest with recorded payments. Public announcements can arrive late or be missing. Record actual receipts manually.	按月核对预计派息、到期利息与实收金额。公开公告可能延迟或缺失，实际到账需手动登记。	按月核對預計配息、到期利息與實收金額。公開公告可能延遲或缺漏，實際入帳需手動登記。
+income-calendar.detail	Filter the calendar by income type. Check annual after-tax dividends separately and set local alerts for upcoming term deposit maturities.	按收入类型筛选日程，单独查看年度税后股息。定期存款可设置本机到期提醒。	依收入類別篩選日程，個別查看年度稅後股息。定期存款可設定本機到期提醒。
+portfolio	Stock portfolio tracker	股票持仓与盈亏	股票持倉與損益
+portfolio.info	Record purchases and sales across markets. Review trades and dividends even after closing a position.	记录不同市场的股票买卖，平仓后仍可回看历史交易和股息。	記錄不同市場的股票買賣，平倉後仍可回顧歷史交易和股息。
+portfolio.detail	Holdings P&L includes partial sales of stocks you still hold. It excludes dividends and fully closed positions. Record any cash you keep separately.	持仓盈亏包含仍持有股票的部分减仓盈亏，不含股息和已全部平仓的股票。卖出后保留的现金需另记。	持倉損益包含仍持有股票的部分減倉損益，不含股息和已全部平倉的股票。賣出後保留的現金需另記。
+assets	Multi-currency asset tracker	多币种资产管理	多幣別資產管理
+assets.info	Bring stocks, cash and deposits together. View your total in one currency and see how much you hold in each.	股票、现金与存款集中查看。按所选货币汇总，了解各币种占比。	股票、現金與存款集中查看。依所選貨幣彙總，瞭解各幣別占比。
+assets.detail	Estimate the effect of an exchange rate change on your total. Crypto balances appear as a separate group. Read-only Binance access requires Pro.	试算汇率变化对总资产的影响。数字币单独分组，币安只读查看需 Pro。	試算匯率變化對總資產的影響。數字幣單獨分組，幣安唯讀檢視需 Pro。
+dividend	Dividend calculator	股息到账计算器	股息入帳計算機
+dividend.info	Estimate a single payment after withholding.	估算单次派息扣税后的到账金额。	估算單次配息扣稅後的入帳金額。
+dividend.detail	Eligible shares × dividend per share × (1 − withholding rate). Excludes other fees and taxes.	享有派息的股数 × 每股股息 ×（1 − 预扣税率）。未计其他费用和税款。	享有配息的股數 × 每股股息 ×（1 − 預扣稅率）。未計其他費用和稅款。
+dividend.example	100 × 0.50 × (1 − 10%) = 45.00	100 × 0.50 ×（1 − 10%）= 45.00	100 × 0.50 ×（1 − 10%）= 45.00
+yield	Dividend yield calculator	股息率计算器	股息率計算機
+yield.info	Compare annual dividends with the share price.	用每股全年股息和股价计算股息率。	用每股全年股息和股價計算股息率。
+yield.detail	Annual dividend per share ÷ share price × 100%. Historical dividends do not guarantee future payouts.	每股全年股息 ÷ 股价 × 100%。历史股息不代表未来派息。	每股全年股息 ÷ 股價 × 100%。歷史股息不代表未來配息。
+yield.example	2 ÷ 80 = 2.50%	2 ÷ 80 = 2.50%	2 ÷ 80 = 2.50%
+deposit	Term deposit calculator	定期存款利息计算器	定期存款利息計算機
+deposit.info	Estimate simple interest at maturity.	估算定期存款到期时的单利收益。	估算定期存款到期時的單利收益。
+deposit.detail	Principal × annual rate × months ÷ 12. Excludes compounding, early withdrawals, tax and bank-specific day counts.	本金 × 年利率 × 月数 ÷ 12。未计复利、提前支取、税款及银行实际计息天数差异。	本金 × 年利率 × 月數 ÷ 12。未計複利、提前支取、稅款及銀行實際計息天數差異。
+deposit.example	10,000 × 3% × 6 ÷ 12 = 150.00	10,000 × 3% × 6 ÷ 12 = 150.00	10,000 × 3% × 6 ÷ 12 = 150.00
+cost	Average stock cost calculator	股票持仓均价计算器	股票持倉均價計算機
+cost.info	Check your average price after a second purchase.	试算加仓后的每股平均成本。	試算加倉後的每股平均成本。
+cost.detail	Total cost of both purchases including fees ÷ total shares. For two purchases only. No sales, splits or tax adjustments.	两笔买入金额加手续费，再除以总股数。仅适用于两笔买入，不含卖出、拆合股和税务调整。	兩筆買入金額加手續費，再除以總股數。僅適用於兩筆買入，不含賣出、拆併股和稅務調整。
+cost.example	(100 × 20 + 50 × 26 + 3) ÷ 150 = 22.02	(100 × 20 + 50 × 26 + 3) ÷ 150 = 22.02	(100 × 20 + 50 × 26 + 3) ÷ 150 = 22.02
+currency	Multi-currency calculator	多币种资产换算器	多幣別資產換算器
+currency.info	Add foreign balances to your base currency.	按手动输入的汇率合并多币种资产。	依手動輸入的匯率合併多幣別資產。
+currency.detail	Base balance + A × rate A + B × rate B. Enter base units per foreign unit. Use your own rates. Set an unused balance to zero.	本币余额 + A × 汇率 A + B × 汇率 B。每单位外币可兑换多少本币，请手动填写。未使用的余额填零。	本幣餘額 + A × 匯率 A + B × 匯率 B。每單位外幣可兌換多少本幣，請手動填寫。未使用的餘額填零。
+currency.example	1,000 + 50 × 7 + 100 × 0.9 = 1,440	1,000 + 50 × 7 + 100 × 0.9 = 1,440	1,000 + 50 × 7 + 100 × 0.9 = 1,440
+passive-income	Passive income calculator	被动收入计算器	被動收入計算機
+passive-income.info	Average annual dividends and interest by month.	把全年股息和利息折算成月均收入。	將全年股息和利息換算成月均收入。
+passive-income.detail	(Annual dividends + annual interest) ÷ 12. Use the same tax basis for both. Actual monthly amounts will vary.	（全年股息 + 全年利息）÷ 12。两项请统一用税前或税后金额。实际每月到账会不同。	（全年股息 + 全年利息）÷ 12。兩項請統一用稅前或稅後金額。實際每月入帳會不同。
+passive-income.example	(1,200 + 600) ÷ 12 = 150.00	(1,200 + 600) ÷ 12 = 150.00	(1,200 + 600) ÷ 12 = 150.00
+shares	Eligible shares	派息股数	配息股數
+dps	Dividend per share	每股股息	每股股息
+tax	Withholding (%)	预扣税率 (%)	預扣稅率 (%)
+net	Net dividend	税后股息	稅後股息
+annual	Annual dividend per share	每股全年股息	每股全年股息
+price	Price per share	每股价格	每股價格
+ratio	Dividend yield	股息率	股息率
+principal	Principal	本金	本金
+rate	Annual rate (%)	年利率 (%)	年利率 (%)
+months	Whole months	期限（整月）	期限（整月）
+interest	Interest at maturity	到期利息	到期利息
+first	First purchase · shares	首次买入股数	首次買入股數
+p1	First purchase · price	首次买入单价	首次買入單價
+second	Second purchase · shares	加仓股数	加倉股數
+p2	Second purchase · price	加仓单价	加倉單價
+fees	Total fees	手续费合计	手續費合計
+average	Average cost per share	每股平均成本	每股平均成本
+base	Base balance	本币余额	本幣餘額
+balanceA	Balance in A	外币 A 余额	外幣 A 餘額
+balanceB	Balance in B	外币 B 余额	外幣 B 餘額
+fxA	Base units per 1 A	1 A 可兑换的本币	1 A 可兌換的本幣
+fxB	Base units per 1 B	1 B 可兑换的本币	1 B 可兌換的本幣
+total	Total in base currency	本币总额	本幣總額
+dividends	Annual dividends	全年股息	全年股息
+interests	Annual interest	全年利息	全年利息
+monthly	Monthly average	月均收入	月均收入
+javascript	Enable JavaScript to calculate, or use the formula below.	开启 JavaScript 即可自动计算，也可参考下方公式。	開啟 JavaScript 即可自動計算，也可參考下方公式。
