@@ -38,6 +38,8 @@ void main() {
     if (!const bool.fromEnvironment('IASSETS_README_CAPTURE')) {
       fail('请使用专用 README 截图脚本');
     }
+    const captureLanguage = String.fromEnvironment('IASSETS_README_LANGUAGE');
+    const simplified = captureLanguage == L10n.langZh;
     binding.testTextInput.register();
     final directory = await getApplicationDocumentsDirectory();
     final now = DateTime.now();
@@ -49,7 +51,8 @@ void main() {
       'ADBE': 485.0,
       'AMD': 145.0,
     };
-    const names = {
+    const originalNames = {'AAPL': '苹果', 'MSFT': '微软', 'NVDA': '英伟达'};
+    const englishNames = {
       'AAPL': 'Apple',
       'MSFT': 'Microsoft',
       'NVDA': 'NVIDIA',
@@ -98,7 +101,7 @@ void main() {
         const connection = ExchangeConnection(
           id: 'readme-demo',
           exchange: CryptoExchange.binance,
-          name: 'Demo',
+          name: simplified ? '演示账户' : 'Demo',
           apiKey: 'demo-no-real-key',
           secret: 'demo-no-real-secret',
           accountId: 'demo',
@@ -106,7 +109,7 @@ void main() {
         const secondConnection = ExchangeConnection(
           id: 'readme-second',
           exchange: CryptoExchange.binance,
-          name: 'Reserve',
+          name: simplified ? '备用账户' : 'Reserve',
           apiKey: 'demo-second-key',
           secret: 'demo-no-real-secret',
           accountId: 'demo-second',
@@ -122,10 +125,11 @@ void main() {
                   : null,
             );
         final stocks = [
-          for (final symbol in ['AAPL', 'MSFT', 'NVDA'])
+          for (final symbol in originalNames.keys)
             StockModel(
               symbol: symbol,
-              companyName: names[symbol]!,
+              companyName: originalNames[symbol]!,
+              englishName: englishNames[symbol]!,
               currentPrice: prices[symbol]!,
               shares: 20,
               totalValue: prices[symbol]! * 20,
@@ -201,19 +205,19 @@ void main() {
         await IcloudStorage.saveAssets([
           CashAccount(
             id: 'readme-cash',
-            name: 'Daily cash',
+            name: simplified ? '日常现金' : 'Daily cash',
             currency: 'USD',
             balance: 8500,
           ),
           CashAccount(
             id: 'readme-reserve',
-            name: 'Reserve',
+            name: simplified ? '备用金' : 'Reserve',
             currency: 'USD',
             balance: 12000,
           ),
           TimeDeposit(
             id: 'readme-deposit',
-            name: 'Fixed deposit',
+            name: simplified ? '定期存款' : 'Fixed deposit',
             currency: 'USD',
             principal: 25000,
             annualRate: 3.5,
@@ -222,7 +226,7 @@ void main() {
           ),
           CurrentAccount(
             id: 'readme-bank',
-            name: 'Bank account',
+            name: simplified ? '银行账户' : 'Bank account',
             currency: 'CNY',
             balance: 50000,
           ),
@@ -346,10 +350,18 @@ void main() {
           (L10n.langEn, 'en'),
           (L10n.langZhHant, 'zh-hant'),
         ]) {
+          if (captureLanguage.isNotEmpty && captureLanguage != prefix) continue;
           L10n.applyLanguage(language);
           await SettingsService.setPreferredLanguage(language);
           await tester.pumpAndSettle();
           await navigation(0);
+          final expectedNames = language == L10n.langZh
+              ? originalNames
+              : englishNames;
+          for (final stock in stockState.stocks) {
+            expect(stock.companyName, expectedNames[stock.symbol]);
+          }
+          expect(find.text(expectedNames['MSFT']!), findsWidgets);
           await capture('$prefix-light-stocks');
           await navigation(1);
           await capture('$prefix-light-crypto');
@@ -445,7 +457,7 @@ void main() {
                 for (final symbol in ['AMZN', 'ADBE', 'AMD'])
                   {
                     'Code': symbol,
-                    'Name': names[symbol],
+                    'Name': englishNames[symbol],
                     'SecurityTypeName': '美股',
                     'JYS': 'NASDAQ',
                     'QuoteID': '105.$symbol',
@@ -460,7 +472,7 @@ void main() {
             orElse: () => 'AAPL',
           );
           final fields = List<String>.filled(50, '0');
-          fields[1] = names[symbol]!;
+          fields[1] = englishNames[symbol]!;
           fields[2] = symbol;
           fields[3] = '${prices[symbol]}';
           fields[32] = '1.25';

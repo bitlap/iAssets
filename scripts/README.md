@@ -138,6 +138,8 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 ## 展示图维护
 
+单独重拍简体中文时，给两台设备的 `capture_readme.py`、原图校验 `prepare_readme_images.py` 和安装 `install_app_store_images.py` 都加上 `--language zh`。渲染命令保持不变。此模式使用中文示例账户名，只替换两台设备的 12 张简体图。也可指定 `en` 或 `zh-hant`。清单中单独更新的语言以 `renderingByLanguage` 的排版记录为准，其余沿用 `rendering`。
+
 原始界面仍使用 `python3 scripts/capture_readme.py --device <专用模拟器 UUID> --output output/readme-refresh/<设备>` 采集，只允许专用 UI／README 模拟器；每台设备采集三语六场景共18张，使用演示数据，不使用真实凭证。原始采集顺序不代表展示顺序。
 
 展示图统一按股票、资产、收入日历、年度股息、持仓分布、数字币排序。`scripts/app_store/screenshots.json` 维护三语标题与说明，`screenshot.html` 负责手机/iPad版式。使用完整真实界面等比例排版，不重绘行情或功能。仓库仍只保留36张 WebP，两份 README 各引用六张对应语言的手机图；其他 Markdown 不嵌图。
