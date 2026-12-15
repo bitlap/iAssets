@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://bitlap.org/iAssets/">Website</a> ·
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
-  <a href="changelog/3.1.0.md#english">Changelog</a> ·
+  <a href="changelog/3.2.0.md#english">3.2.0 beta notes</a> ·
   <a href="docs/README.md">Docs (中文)</a> ·
   <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
 </p>

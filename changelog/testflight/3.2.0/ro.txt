@@ -1,0 +1,6 @@
+• Introduceți 1234567.89 și verificați dacă suma apare ca 1,234,567.89 în toate limbile.
+• Analiza exploatațiilor — Verificați dacă toate pozițiile sunt afișate în ordinea descrescătoare a valorii.
+
+Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
+
+https://github.com/bitlap/iAssets/issues

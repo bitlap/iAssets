@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://bitlap.org/iAssets/zh-hans/">官网</a> ·
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">App Store 下载</a> ·
-  <a href="changelog/3.1.0.md">更新日志</a> ·
+  <a href="changelog/3.2.0.md">3.2.0 内测更新日志</a> ·
   <a href="docs/README.md">使用与开发文档</a> ·
   <a href="https://github.com/bitlap/iAssets/issues">反馈</a>
 </p>

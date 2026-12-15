@@ -1,0 +1,6 @@
+• Saisissez 1234567.89 et vérifiez que le montant affiché reste 1,234,567.89 quelle que soit la langue.
+• Analyse des avoirs — Vérifiez que toutes les positions apparaissent par ordre décroissant de valeur.
+
+Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
+
+https://github.com/bitlap/iAssets/issues
