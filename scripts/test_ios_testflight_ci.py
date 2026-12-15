@@ -132,15 +132,25 @@ class TestSigningAndEvidence(unittest.TestCase):
             for bundle, identifier in [(app, ci.APP), (widget, ci.WIDGET)]:
                 (bundle / 'Info.plist').write_bytes(plistlib.dumps({
                     'CFBundleIdentifier': identifier, 'CFBundleShortVersionString': '3.0.0',
-                    'CFBundleVersion': '1000.0.1'}))
+                    'CFBundleVersion': '1000.0.1', 'MinimumOSVersion': '16.0',
+                    'CFBundleExecutable': bundle.stem,
+                    'CFBundleLocalizations': [p.stem for p in (ROOT / 'ios/Runner').glob('*.lproj')
+                                              if p.stem != 'Base']}))
             (root / 'ipa').mkdir()
             with zipfile.ZipFile(root / 'ipa/Runner.ipa', 'w') as archive:
                 for path in app.rglob('Info.plist'):
                     archive.write(path, Path('Payload/Runner.app') / path.relative_to(app))
             def fake_run(*args):
                 if args[0] == 'git': return b'0123456789abcdef'
+                identifier = ci.WIDGET if 'AssetsWidget' in args[-1] else ci.APP
                 if '--entitlements' in args:
-                    return plistlib.dumps(profile(ci.WIDGET if 'AssetsWidget' in args[-1] else ci.APP)['Entitlements'])
+                    return plistlib.dumps(profile(identifier)['Entitlements'])
+                if args[0] == 'security':
+                    return plistlib.dumps(profile(identifier))
+                if args[0] == 'dwarfdump':
+                    return b'UUID: 1234-5678'
+                if args[2].startswith('--extract-certificates='):
+                    Path(args[2].split('=', 1)[1] + '0').write_bytes(b'dummy-public-cert')
                 return b''
             with patch.object(ci, 'run', side_effect=fake_run):
                 ci.verify(root, '3.0.0', '1000.0.1', 'TEAM123456')
@@ -148,8 +158,34 @@ class TestSigningAndEvidence(unittest.TestCase):
                 self.assertEqual(report['upload_status'], 'not_started')
                 self.assertEqual(report['apple_processing'], 'not_verified')
                 self.assertEqual(report['ipa_sha256'], hashlib.sha256((root / 'ipa/Runner.ipa').read_bytes()).hexdigest())
+                self.assertEqual(report['symbols'][ci.WIDGET], ['1234-5678'])
                 with self.assertRaises(ValueError):
                     ci.verify(root, '3.0.0', '1000.0.2', 'TEAM123456')
+                with patch.object(ci, 'binary_uuids', side_effect=[['A'], ['B']]):
+                    with self.assertRaisesRegex(ValueError, 'dSYM'):
+                        ci.verify(root, '3.0.0', '1000.0.1', 'TEAM123456')
+                with patch.object(ci.sys, 'argv', ['ci', 'accepted', str(root), 'true']):
+                    ci.main()
+                accepted = json.loads((root / 'evidence.json').read_text())
+                self.assertEqual(accepted['upload_status'], 'accepted_by_upload_command')
+                self.assertTrue(accepted['internal_only'])
+                self.assertEqual(accepted['apple_processing'], 'not_verified')
+
+    def test_profile_grants_do_not_allow_wildcards_in_the_signature(self):
+        data = profile()
+        grants = data['Entitlements']
+        grants['com.apple.developer.icloud-services'] = '*'
+        grants['com.apple.developer.icloud-container-environment'] = ['Development', 'Production']
+        grants['com.apple.developer.ubiquity-kvstore-identifier'] = 'PREFIX1234.*'
+        ci.validate_profile(data, ci.APP)
+        for key, value in list(grants.items()) + [('get-task-allow', True), ('aps-environment', 'development')]:
+            signed = profile()['Entitlements']
+            if signed.get(key) == value:
+                continue
+            signed[key] = value
+            with self.subTest(key=key), patch.object(ci, 'run', return_value=plistlib.dumps(data)):
+                with self.assertRaises(ValueError):
+                    ci.verify_distribution(Path('Runner.app'), ci.APP, 'TEAM123456', signed)
 
 
 class TestReleaseDryRun(unittest.TestCase):
@@ -186,8 +222,14 @@ class TestReleaseDryRun(unittest.TestCase):
                                        env=env, text=True, capture_output=True)
             self.assertEqual(automatic.returncode, 0, automatic.stderr)
             self.assertNotIn('CODE_SIGN_STYLE=Manual', automatic.stdout)
-            self.assertNotIn('== verify ==', automatic.stdout)
+            self.assertLess(automatic.stdout.index('== verify =='), automatic.stdout.index('== upload =='))
             self.assertTrue(plistlib.loads((temp / 'automatic/upload.plist').read_bytes())['manageAppVersionAndBuildNumber'])
+            for name, value in [('PRO_LEGACY_CUTOFF', '2025-01-01T00:00:00Z'), ('BUILD_NUMBER', '0')]:
+                bad = subprocess.run(['bash', 'scripts/release_ios.sh', '--dry-run'], cwd=ROOT,
+                                     env=dict(env, RELEASE_OUTPUT_DIR=str(temp / name), **{name: value}),
+                                     text=True, capture_output=True)
+                self.assertNotEqual(bad.returncode, 0)
+                self.assertIn(name, bad.stderr)
             env['RELEASE_OUTPUT_DIR'] = str(temp / 'invalid')
             env['IOS_MANAGE_BUILD_NUMBER'] = 'typo'
             bad = subprocess.run(['bash', 'scripts/release_ios.sh', '--dry-run'], cwd=ROOT,

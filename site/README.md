@@ -11,16 +11,18 @@ python3 site/build.py --base https://bitlap.org/iAssets/
 python3 -m http.server 8765 --bind 127.0.0.1 --directory output/site
 ```
 
-浏览器打开 http://127.0.0.1:8765/zh-hans/ 。另开终端运行页面检查。默认使用 macOS 的 Chrome，也可通过环境变量 `CHROME_PATH` 指向其他本机 Chromium。
+浏览器打开 http://127.0.0.1:8765/zh-hans/ 。停止预览服务器后运行自动检查。默认使用 macOS 的 Chrome，也可通过环境变量 `CHROME_PATH` 指向其他本机 Chromium。
 
 ```bash
-npm install --prefix output/site-check playwright --no-audit --no-fund
-node site/check.mjs output/site-check
+npm install --prefix output/site-check --ignore-scripts --no-audit --no-fund playwright@1.66.0
+bash site/check.sh
 ```
 
 每种语言一页，默认英文，另有 `zh-hans/` 和 `zh-hant/`。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板和商店图中的真实手机界面。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
 
-检查脚本逐一切换三语页面的七项功能，验证语言链接、下载地址、图片加载与横向溢出。预览在 `output/site-preview/`。商店图排版调整后须重新核对截图裁切。
+[官网 CI](../.github/workflows/website.yml) 使用同一命令，自动构建、启动本地服务器并在检查结束后关闭。仅改 `site/` 或官网工作流时，推送和 PR 跳过 Flutter、iOS 及发布草稿任务。修改共享截图、图片清单或 App 图标也会检查官网，应用改动仍执行对应的应用检查。此工作流只读，不发布网站。
+
+检查脚本逐一切换三语页面的七项功能，验证语言链接、canonical、hreflang、站点地图、隐私与下载地址、图片加载与横向溢出。预览在 `output/site-preview/`。商店图排版调整后须重新核对截图裁切。
 
 ## 部署与核对
 

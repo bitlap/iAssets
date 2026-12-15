@@ -9,7 +9,7 @@ python3 scripts/testflight_release_notes.py --version <版本> --build <构建�
 python3 scripts/test_testflight_release_notes.py
 ```
 
-`builds.json` 可用 `includeChangelog: false` 仅输出版本、构建号及测试说明；需要更新条目时可指定 `entryStart` / `entryEnd`，未配置则使用完整日志。其他语言的更新条目需以 `--translations-dir` 提供对应译文，缺失时不回退英文。生成器检查两条测试重点、反馈链接及 4000 字符上限。
+`builds.json` 可用 `includeChangelog: false` 仅输出版本、构建号及测试说明；需要更新条目时可指定 `entryStart` / `entryEnd`，未配置的整数构建沿用完整日志，CI 等含点号的构建默认只输出测试重点和限制。例如 `1000.0.1` 直接使用实际编号，无需逐个登记。其他语言的更新条目需以 `--translations-dir` 提供对应译文，缺失时不回退英文。生成器检查两条测试重点、反馈链接及 4000 字符上限。
 
 日志整理后，旧范围标为 `historical`，当前源码拒绝重建历史说明；须在对应发布记录的原始源码提交中生成。不得用新文案覆盖旧构建。实际上传时逐构建、逐平台 locale 保存并回读；平台不支持的语言保留本地译文，记录拒绝结果和回退限制。
 

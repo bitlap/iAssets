@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import ios_testflight_ci as ci
 import testflight_release_notes as renderer
 
 
@@ -23,6 +24,17 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
                 self.assertNotRegex(result, r'(?m)^- ')
                 self.assertIn('TestFlight', result)
                 self.assertLessEqual(len(result.strip()), 4000)
+
+    def test_ci_builds_use_their_actual_number_and_localized_focus(self):
+        source = (renderer.ROOT / 'pubspec.yaml').read_text()
+        for number in ['1', '89999999']:
+            version, build = ci.metadata(source, 'refs/heads/master', number)
+            for code, _ in renderer.languages():
+                with self.subTest(language=code, build=build):
+                    result = renderer.render(version, build, code)
+                    self.assertTrue(result.startswith(f'{version} ({build})\n'))
+                    self.assertEqual(len(re.findall(r'^• .+', result, re.M)), 2)
+                    self.assertNotRegex(result, r'(?m)^- ')
 
     def test_release_time_translation_is_required_and_used(self):
         with self.assertRaisesRegex(ValueError, 'Missing localized'):
@@ -65,8 +77,9 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
     def test_invalid_language_and_build_are_rejected(self):
         with self.assertRaisesRegex(ValueError, 'registry'):
             renderer.render('2.2.0', '22', '../en')
-        with self.assertRaisesRegex(ValueError, 'build number'):
-            renderer.render('2.2.0', '0', 'en')
+        for build in ('0', '1.', '1.2.3.4', '10000.0.1', '1.100.0', '1.0.00', '1..3', '1.2.-1'):
+            with self.subTest(build=build), self.assertRaisesRegex(ValueError, 'build number'):
+                renderer.render('2.2.0', build, 'en')
 
     def test_missing_test_focus_is_rejected(self):
         original = renderer.ROOT

@@ -24,9 +24,9 @@ Optional environment variables:
   IOS_APP_PROFILE_NAME    App Store profile name for org.bitlap.assets
   IOS_WIDGET_PROFILE_NAME App Store profile name for the widget extension
   IOS_MANUAL_SIGNING      true for CI distribution archive; default false
-  IOS_MANAGE_BUILD_NUMBER Allow Xcode to renumber on upload; default true
+  IOS_MANAGE_BUILD_NUMBER Allow Xcode to renumber on upload; default false
 
-Xcode manages the uploaded build number to avoid conflicts. --dry-run validates
+Choose a build number not yet uploaded. --dry-run validates
 configuration and prints the commands without building or uploading.
 --internal-testflight marks the uploaded build as internal-TestFlight-only;
 Apple will not allow it to be distributed externally or on the App Store.
@@ -75,14 +75,18 @@ done
 for name in ASC_KEY_PATH ASC_KEY_ID ASC_ISSUER_ID PRO_LEGACY_CUTOFF PRO_PRIVACY_URL; do
   [[ -n "${!name:-}" ]] || fail "Set $name before running this script."
 done
-python3 - <<'PY'
-import datetime, os, urllib.parse
+cd "$project_dir"
+python3 - "$internal_testflight" <<'PY'
+import datetime, os, sys, urllib.parse
+from scripts.ios_testflight_ci import CUTOFF
 cutoff = os.environ['PRO_LEGACY_CUTOFF']
 try:
     datetime.datetime.fromisoformat(cutoff.replace('Z', '+00:00'))
     assert cutoff.endswith('Z') and 'T' in cutoff
 except (ValueError, AssertionError):
     raise SystemExit('PRO_LEGACY_CUTOFF must be a UTC ISO 8601 timestamp ending Z.')
+if sys.argv[1] != 'true' and cutoff != CUTOFF:
+    raise SystemExit('Non-internal builds require the frozen production PRO_LEGACY_CUTOFF.')
 url = urllib.parse.urlparse(os.environ['PRO_PRIVACY_URL'])
 if url.scheme != 'https' or not url.hostname:
     raise SystemExit('PRO_PRIVACY_URL must be a public HTTPS URL.')
@@ -92,7 +96,6 @@ PY
 [[ "$ASC_KEY_ID" =~ ^[A-Za-z0-9]+$ ]] || fail 'ASC_KEY_ID must contain only letters and digits.'
 [[ "$ASC_ISSUER_ID" =~ ^[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$ ]] || fail 'ASC_ISSUER_ID must be a UUID.'
 
-cd "$project_dir"
 # 仅读取元数据，避免将文件内容作为命令行脚本执行。
 metadata="$(python3 - <<'PY'
 import os, pathlib, re
@@ -113,7 +116,12 @@ read -r pubspec_version pubspec_build signing_team <<< "$metadata"
 build_name="${BUILD_NAME:-$pubspec_version}"
 build_number="${BUILD_NUMBER:-$pubspec_build}"
 [[ "$build_name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail 'BUILD_NAME must have the form 2.0.0.'
-[[ "$build_number" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || fail 'BUILD_NUMBER must have one to three numeric components.'
+python3 - "$build_number" <<'PY'
+import re, sys
+from scripts.ios_testflight_ci import BUILD_PATTERN
+if not re.fullmatch(BUILD_PATTERN, sys.argv[1]):
+    raise SystemExit('Invalid BUILD_NUMBER. Use a positive number with up to 4.2.2 digits.')
+PY
 [[ "$signing_team" =~ ^[A-Za-z0-9]{10}$ && "$signing_team" != YOUR_TEAM_ID ]] || fail 'Set APPLE_TEAM_ID or DEVELOPMENT_TEAM in ios/Config.xcconfig.'
 if [[ -n "${IOS_APP_PROFILE_NAME:-}" || -n "${IOS_WIDGET_PROFILE_NAME:-}" ]]; then
   [[ -n "${IOS_APP_PROFILE_NAME:-}" && -n "${IOS_WIDGET_PROFILE_NAME:-}" ]] || fail 'Set both IOS_APP_PROFILE_NAME and IOS_WIDGET_PROFILE_NAME.'
@@ -131,7 +139,7 @@ root, team, internal_only = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3] 
 for destination in ('export', 'upload'):
     options = {'method': 'app-store-connect', 'destination': destination,
                'signingStyle': 'automatic', 'teamID': team,
-               'uploadSymbols': True, 'manageAppVersionAndBuildNumber': os.environ.get('IOS_MANAGE_BUILD_NUMBER', 'true') == 'true'}
+               'uploadSymbols': True, 'manageAppVersionAndBuildNumber': destination == 'upload' and os.environ.get('IOS_MANAGE_BUILD_NUMBER') == 'true'}
     if os.environ.get('IOS_APP_PROFILE_NAME'):
         options.update(signingStyle='manual', signingCertificate='Apple Distribution',
                        provisioningProfiles={
@@ -149,7 +157,7 @@ if [[ "${IOS_MANUAL_SIGNING:-false}" == true ]]; then
   archive_signing_args+=(CODE_SIGN_STYLE=Manual 'CODE_SIGN_IDENTITY=Apple Distribution'
     "IASSETS_APP_PROFILE=$IOS_APP_PROFILE_NAME" "IASSETS_WIDGET_PROFILE=$IOS_WIDGET_PROFILE_NAME")
 fi
-[[ "${IOS_MANAGE_BUILD_NUMBER:-true}" == true || "${IOS_MANAGE_BUILD_NUMBER:-true}" == false ]] || fail 'IOS_MANAGE_BUILD_NUMBER must be true or false.'
+[[ "${IOS_MANAGE_BUILD_NUMBER:-false}" == true || "${IOS_MANAGE_BUILD_NUMBER:-false}" == false ]] || fail 'IOS_MANAGE_BUILD_NUMBER must be true or false.'
 [[ "${IOS_MANUAL_SIGNING:-false}" == true || "${IOS_MANUAL_SIGNING:-false}" == false ]] || fail 'IOS_MANUAL_SIGNING must be true or false.'
 
 auth_args=(
@@ -189,9 +197,8 @@ run_step archive xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner \
 run_step export xcodebuild -exportArchive -archivePath "$archive_path" \
   -exportOptionsPlist "$output_dir/export.plist" -exportPath "$output_dir/ipa" \
   "${auth_args[@]}"
-if [[ "${IOS_MANUAL_SIGNING:-false}" == true ]]; then
-  run_step verify python3 scripts/ios_testflight_ci.py verify "$output_dir" "$build_name" "$build_number" "$signing_team"
-fi
+run_step locks git diff --exit-code HEAD -- pubspec.lock ios/Podfile.lock
+run_step verify python3 scripts/ios_testflight_ci.py verify "$output_dir" "$build_name" "$build_number" "$signing_team"
 run_step upload xcodebuild -exportArchive -archivePath "$archive_path" \
   -exportOptionsPlist "$output_dir/upload.plist" -exportPath "$output_dir/upload" \
   "${auth_args[@]}"
@@ -199,5 +206,6 @@ run_step upload xcodebuild -exportArchive -archivePath "$archive_path" \
 if "$dry_run"; then
   printf '\nDry run completed. No build or upload was performed.\n'
 else
+  python3 scripts/ios_testflight_ci.py accepted "$output_dir" "$internal_testflight"
   printf '\nUpload accepted by App Store Connect. Apple still needs to process the build.\nIPA: %s/ipa\nArchive and logs: %s\n' "$output_dir" "$output_dir"
 fi

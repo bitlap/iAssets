@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub macOS runner 的临时签名、版本校验与发布证据；不自行触发上传。"""
+"""本地及 CI 共用的发布校验与证据。只有 GitHub runner 使用临时签名配置。"""
 import base64
 import datetime as dt
 import hashlib
@@ -20,6 +20,7 @@ WIDGET = f'{APP}.AssetsWidget'
 GROUP = 'group.org.bitlap.assets'
 CONTAINER = 'iCloud.org.bitlap.assets'
 CUTOFF = '2026-11-09T16:00:00Z'
+BUILD_PATTERN = r'[1-9][0-9]{0,3}(?:\.(?:0|[1-9][0-9]?)){0,2}'
 
 
 def run(*args):
@@ -63,12 +64,17 @@ def validate_profile(profile, bundle, now=None):
             GROUP not in ent.get('com.apple.security.application-groups', [])):
         raise ValueError(f'{bundle} 需要有效、匹配且包含 App Groups 的 App Store 描述文件。')
     if bundle == APP:
+        # Apple 可向描述文件授予多种环境或通配权限。最终签名另行逐项精确检查。
+        services = ent.get('com.apple.developer.icloud-services', [])
+        environments = ent.get('com.apple.developer.icloud-container-environment')
         if (CONTAINER not in ent.get('com.apple.developer.ubiquity-container-identifiers', []) or
                 CONTAINER not in ent.get('com.apple.developer.icloud-container-identifiers', []) or
-                not {'CloudDocuments', 'CloudKit'} <= set(ent.get('com.apple.developer.icloud-services', [])) or
-                ent.get('com.apple.developer.icloud-container-environment') != 'Production' or
+                not (services == '*' or {'CloudDocuments', 'CloudKit'} <= set(services)) or
+                not (environments == 'Production' or
+                     isinstance(environments, list) and 'Production' in environments) or
                 ent.get('aps-environment') != 'production' or
-                ent.get('com.apple.developer.ubiquity-kvstore-identifier') != f'{prefix}.{APP}'):
+                ent.get('com.apple.developer.ubiquity-kvstore-identifier') not in
+                (f'{prefix}.{APP}', f'{prefix}.*')):
             raise ValueError('主 App 描述文件缺少生产 iCloud、推送或键值存储权限。')
     certificates = {hashlib.sha1(cert).hexdigest().upper()
                     for cert in profile.get('DeveloperCertificates', [])}
@@ -189,13 +195,41 @@ def cleanup():
         raise ValueError('临时文件已清理，但钥匙串恢复或删除失败，请检查 runner。')
 
 
+def verify_distribution(bundle, identifier, team, ent):
+    profile = plistlib.loads(run('security', 'cms', '-D', '-i', str(bundle / 'embedded.mobileprovision')))
+    profile_team, _, certificates = validate_profile(profile, identifier)
+    prefix = profile['ApplicationIdentifierPrefix'][0]
+    if (profile_team != team or ent.get('application-identifier') != f'{prefix}.{identifier}'
+            or ent.get('get-task-allow')):
+        raise ValueError('IPA 签名与分发描述文件不一致或允许调试。')
+    if identifier == APP and (
+            ent.get('com.apple.developer.icloud-container-environment') != 'Production' or
+            ent.get('aps-environment') != 'production' or
+            ent.get('com.apple.developer.ubiquity-kvstore-identifier') != f'{prefix}.{APP}' or
+            ent.get('com.apple.developer.icloud-container-identifiers') != [CONTAINER] or
+            ent.get('com.apple.developer.ubiquity-container-identifiers') != [CONTAINER] or
+            not {'CloudDocuments', 'CloudKit'} <= set(ent.get('com.apple.developer.icloud-services', []))):
+        raise ValueError('IPA 缺少精确的生产 iCloud、推送或键值存储权限。')
+    with tempfile.TemporaryDirectory() as temp:
+        cert = str(Path(temp) / 'cert')
+        run('codesign', '-d', '--extract-certificates=' + cert, str(bundle))
+        if hashlib.sha1(Path(cert + '0').read_bytes()).hexdigest().upper() not in certificates:
+            raise ValueError('IPA 签名证书不在分发描述文件中。')
+
+
+def binary_uuids(path):
+    output = run('dwarfdump', '--uuid', str(path)).decode()
+    return sorted(re.findall(r'UUID: ([A-Fa-f0-9-]+)', output))
+
+
 def verify(output, version, build, team):
     output = Path(output)
     ipas = list((output / 'ipa').glob('*.ipa'))
     if len(ipas) != 1:
         raise ValueError('必须导出且仅导出一份 IPA。')
     archive = output / 'Runner.xcarchive/Products/Applications/Runner.app'
-    evidence = {'source_sha': run('git', 'rev-parse', 'HEAD').decode().strip(),
+    locales = {path.stem for path in Path('ios/Runner').glob('*.lproj') if path.stem != 'Base'}
+    evidence = {'source_sha': run('git', 'rev-parse', 'HEAD').decode().strip(), 'symbols': {},
                 'version': version, 'build': build, 'run_id': os.environ.get('GITHUB_RUN_ID'),
                 'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
                 'checked_at': dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -212,12 +246,24 @@ def verify(output, version, build, team):
                 info = plistlib.loads((bundle / 'Info.plist').read_bytes())
                 if (info.get('CFBundleIdentifier'), info.get('CFBundleShortVersionString'), info.get('CFBundleVersion')) != (expected_id, version, build):
                     raise ValueError('App/Widget 实际版本、构建号或 Bundle ID 不一致。')
+                languages = set(info.get('CFBundleLocalizations', []))
+                languages.update(p.stem for p in bundle.glob('*.lproj') if p.stem != 'Base')
+                if not locales or languages != locales or info.get('MinimumOSVersion') != '16.0':
+                    raise ValueError('App/Widget 语言或最低系统版本不一致。')
                 run('codesign', '--verify', '--deep', '--strict', str(bundle))
                 ent = plistlib.loads(run('codesign', '-d', '--entitlements', ':-', str(bundle)))
                 if ent.get('com.apple.developer.team-identifier') != team or GROUP not in ent.get('com.apple.security.application-groups', []):
                     raise ValueError('产物签名团队或 App Groups 不匹配。')
-                if expected_id == APP and (CONTAINER not in ent.get('com.apple.developer.ubiquity-container-identifiers', []) or ent.get('com.apple.developer.icloud-container-environment') != 'Production'):
-                    raise ValueError('主 App 产物缺少生产 iCloud 权限。')
+                uuids = binary_uuids(bundle / info['CFBundleExecutable'])
+                if app == archive:
+                    dsym = output / 'Runner.xcarchive/dSYMs' / (bundle.name + '.dSYM')
+                    if not uuids or uuids != binary_uuids(dsym):
+                        raise ValueError('归档与 dSYM UUID 不匹配。')
+                    evidence['symbols'][expected_id] = uuids
+                else:
+                    if uuids != evidence['symbols'][expected_id]:
+                        raise ValueError('IPA 与归档二进制 UUID 不匹配。')
+                    verify_distribution(bundle, expected_id, team, ent)
     evidence['ipa_sha256'] = hashlib.sha256(ipas[0].read_bytes()).hexdigest()
     (output / 'evidence.json').write_text(json.dumps(evidence, indent=2) + '\n')
     (output / 'SHA256SUMS').write_text(f"{evidence['ipa_sha256']}  ipa/{ipas[0].name}\n")
@@ -237,6 +283,12 @@ def main():
         cleanup()
     elif action == 'verify':
         verify(*sys.argv[2:])
+    elif action == 'accepted':
+        path = Path(sys.argv[2]) / 'evidence.json'
+        evidence = json.loads(path.read_text())
+        evidence['upload_status'] = 'accepted_by_upload_command'
+        evidence['internal_only'] = sys.argv[3] == 'true'
+        path.write_text(json.dumps(evidence, indent=2) + '\n')
     else:
         raise ValueError('未知操作。')
 

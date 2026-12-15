@@ -1,13 +1,13 @@
 # iOS Release 编译与上传
 
-发布顺序为本地检查通过、本地提交、执行已授权发布，最后检查文档和注释、创建或更新中文 PR；CI 异步核对，不作为上传前置条件。每次发布前先执行 [发布前检查清单](../RELEASE_CHECKLIST.md)，记录检查证据、问题和修复结果；上传、送审和正式发布分别核验。
+按[发布清单](../RELEASE_CHECKLIST.md)选择阶段和记录证据。本指南提供工具和命令，仅在需要新构建且获准上传时使用上传命令。
 
 使用 App Store Connect **团队 API Key**，从 App Store Connect 获取 Key ID、Issuer ID 和 `.p8` 私钥；账号/API Key 需要具有该 App 的上传权限。私钥保存在仓库外，本机需安装 Flutter、完整 Xcode、CocoaPods，并准备签名证书或启用 Xcode 自动签名。
 
 以下命令均在项目根目录执行。
 
 ```bash
-cp scripts/release_ios.env.example scripts/release_ios.env
+cp -n scripts/release_ios.env.example scripts/release_ios.env
 # 编辑 scripts/release_ios.env，填写密钥、老用户分界时间和隐私政策 URL
 
 # 检查配置、查看命令，不编译或上传
@@ -26,9 +26,9 @@ cp scripts/release_ios.env.example scripts/release_ios.env
 BUILD_NUMBER=2 ./scripts/release_ios.sh
 ```
 
-版本默认读取 `pubspec.yaml`，构建号读取 `+` 后缀（缺省为 `1`），可通过 `BUILD_NAME`、`BUILD_NUMBER` 覆盖。团队默认读取 `ios/Config.xcconfig`，也可指定 `APPLE_TEAM_ID`。Xcode 在上传时管理构建号以避免重复，因此上传后的构建号可能与本地导出的 IPA 不同。
+版本默认读取 `pubspec.yaml`，构建号读取 `+` 后缀（缺省为 `1`），可通过 `BUILD_NAME`、`BUILD_NUMBER` 覆盖。团队默认读取 `ios/Config.xcconfig`，也可指定 `APPLE_TEAM_ID`。本地和 CI 默认固定构建号。先对照后台和正在运行的任务选取未占用且递增的编号。第一段为 1 至 4 位正整数，其余最多两段，各为 0 至 99，不补零。仅本地明确需要 Xcode 上传时改号才设置 `IOS_MANAGE_BUILD_NUMBER=true`，此时本地导出编号可能与 Apple 不同，按后台实际值登记。
 
-归档、IPA、导出配置及各阶段日志默认保存在 `output/ios-releases/` 的独立目录；可用 `RELEASE_OUTPUT_DIR` 指定一个尚不存在的目录。任何阶段失败立即停止，上传成功后仍需等待 Apple 处理，不会自动提交审核或发布。
+本地自动签名和 CI 手动签名都在上传前检查锁文件、归档、dSYM 和 IPA。自动签名的中间归档可以使用开发权限，导出的 IPA 必须具有生产签名、有效描述文件和精确的 iCloud 与推送权限。脚本将本地校验信息和上传命令结果写入 `evidence.json`，另存 `SHA256SUMS`。归档、IPA、导出配置及各阶段日志默认保存在 `output/ios-releases/` 的独立目录；可用 `RELEASE_OUTPUT_DIR` 指定一个尚不存在的目录。任何阶段失败立即停止，上传成功后仍需等待 Apple 处理，不会自动提交审核或发布。
 
 清理构建缓存时保留发布归档、IPA、dSYM 和验证日志。新发布默认与 `build/` 分开保存，避免 `flutter clean` 同时删除发布证据。历史版本仍可能位于 `build/ios/releases/`，清理前必须迁移并核对其归档、IPA、dSYM 和日志；也可用 `RELEASE_OUTPUT_DIR` 指定独立保存位置。编译缓存可重新生成，已上传包对应的签名归档与符号文件应单独保留。
 
@@ -36,14 +36,23 @@ BUILD_NUMBER=2 ./scripts/release_ios.sh
 
 本地原生 XCTest 与 Release 归档配置顺序执行，不并发运行。依赖解析会重建临时插件包；若原生测试提示插件最低系统为 iOS 13，先执行 `flutter build ios --simulator --debug --config-only --no-codesign --no-pub` 恢复配置，再运行 XCTest，中间不再执行 `flutter pub get`。应用最低 iOS 版本维持 16，不手工提交生成的插件配置。
 
-CI 保留 `master`／`develop` 推送及 PR 检查。Ubuntu 先执行发布文案、语言声明、发布脚本语法与 CI 范围规则检查；仅变更 README、Markdown 文档、文档图片/清单及 changelog 文案时，不安装 Flutter，也不运行格式、分析和 Flutter 测试。代码、依赖、工作流、脚本或未知路径改动仍执行完整 Flutter 检查；空变更列表、接口截断、强制推送及任意 tag 推送也执行完整检查。PR 按完整变更列表判定，并核对重命名前路径，避免最后一次提交只有文档时漏掉此前代码改动。规则见 `scripts/ci_scope.cjs`，通过 `node --test scripts/test_ci_scope.cjs` 验证。
-
-连续提交自动取消同一 PR/分支过时的 CI；tag 校验不取消。只有 tag 推送启动 macOS 原生作业，执行 Swift 组件语言解析和 iOS XCTest；普通分支与 PR 跳过该作业。Flutter SDK 与 Pub 依赖继续使用现有缓存；代码检查和测试保持并行。Release Drafter 耗时较少，保留现有触发规则。该调整不替代发布前的本地检查，也不会自动创建或推送 tag。
-
-`--internal-testflight` 使用 Xcode 的内部测试专用标记。此类构建不能转为外部测试或正式上架；正式版必须以最终固定的 `PRO_LEGACY_CUTOFF` 重新构建并上传。内测时可通过环境变量临时覆盖该值，不要把测试分界时间写入正式发布配置。
+`--internal-testflight` 使用 Xcode 的内部测试专用标记。此类构建不能转为外部测试或正式上架；只有内部专用构建可以临时覆盖 `PRO_LEGACY_CUTOFF`。普通分发包必须使用生产分界时间，符合清单条件时可直接复用。
 
 包含桌面和锁屏组件的版本需要主 App 与 Widget 扩展分别使用含 App Groups 权限的 App Store 描述文件。在 `release_ios.env` 中配置 `IOS_APP_PROFILE_NAME` 和 `IOS_WIDGET_PROFILE_NAME` 两个名称；脚本在导出和上传时会显式选用它们。
 TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但沙盒中的 App 首次获取日期不能证明旧版付费下载，旧用户永久 Pro 必须在正式版通过生产环境 AppTransaction 验证。
+
+## CI 触发范围
+
+`master`、`develop` 推送及目标为这两个分支的 PR 按以下范围检查。普通分支和 PR 不运行 macOS 原生测试。相同分支或 PR 的旧检查可被新提交取代。
+
+| 变更 | 自动任务 |
+| --- | --- |
+| 仅 `site/**` 或官网工作流 | [官网检查](../.github/workflows/website.yml)，不运行 Flutter CI 或 Release Drafter，不部署 |
+| 已知文档、截图、商店文案 | 轻量检查。涉及官网引用的 iPhone 图或清单时另查官网 |
+| 应用、依赖、脚本或未知路径 | 轻量检查、Flutter 格式、分析与测试。混合官网变更或修改共用 App 图标时另查官网 |
+| 任意 tag 推送 | 完整 Flutter 检查和 macOS 原生测试，含预发布标签。不会上传 TestFlight |
+
+进入 Flutter CI 后，[范围规则](ci_scope.cjs)核对 PR 整体差异及重命名前的路径，空列表、截断和强制推送按完整检查处理。轻量检查命令为 `bash scripts/check_release_tools.sh`，覆盖发布文案、脚本、工具链规则、CI 范围和原生语言声明。Swift 语言解析仅在 macOS 验证。Release Drafter 仅随非纯官网的 `master` 推送或手动触发。
 
 ## iOS SDK 与 Xcode
 
@@ -51,7 +60,7 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 工程 `SDKROOT=iphoneos` 自动使用所选 Xcode 的 SDK，无需写死SDK版本；主 App 和 Widget 最低支持仍为 iOS 16。SDK 版本与最低支持系统是不同配置。
 
-2026-12-13 本机已更新至 macOS 26.7.3，CPU 为 Intel Core i7-9750H，实际安装工具链为 Xcode 26.6 / iOS 26.5 SDK。Xcode 27 仅支持 Apple silicon，系统更新不能解除 Intel 硬件限制；按用户要求保留26.6，不升级27.x。本地版本守卫已实际通过；CI 的真实原生编译和分发归档须按具体运行结果记录，不以配置或模拟测试代替。
+发布前核对 Apple 最新 SDK 要求和上传警告。当前 Intel 本机无法升级 Xcode 27，需要升级时提前安排兼容的 Apple silicon 构建环境，同步更新工作流和版本检查。
 
 依据：[Apple Xcode版本和SDK要求](https://developer.apple.com/xcode/system-requirements/)、[Apple Xcode 27硬件要求](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes)、[GitHub macOS 26预装版本](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)。
 
@@ -59,10 +68,10 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 `.github/workflows/ios-testflight.yml` 参考 Motion 的 iOS 分发流程，复用本仓库的 `release_ios.sh`：
 
-- 推送 `v<pubspec.yaml 版本>` tag 时运行，例如 `v3.0.1`；tag 与源码版本不符立即失败。tag 上传为普通 App Store Connect 构建，可后续用于外测或正式版，但不自动提交审核或上架。
+- 仅手动启动。选择 tag 时必须为与源码匹配的 `v<pubspec.yaml 版本>`。预发布标签只做校验，需要上传测试包时选择对应分支并核对完整 SHA。
 - Actions → **iOS TestFlight** → **Run workflow** 可选择分支/tag 手动执行。`internal_only` 默认开启，生成内部测试专用构建；明确需要后续外测或正式送审时才关闭。首次手动运行前工作流需已进入默认分支。
 - 先在 Ubuntu 完成源码、版本、发布文案和 Flutter 检查，再在 macOS 创建临时钥匙串、安装双描述文件、归档、导出、核验并上传。同一 App 的上传串行执行，不取消进行中的任务；现有 tag 原生测试仍异步运行。
-- 使用 `1000.x.y` 起始的独立构建号，把 `github.run_number` 编码到三段数字；App 与 Widget 使用相同值，禁止 Xcode 自动改号。同一次任务重跑保持原号，Apple 已接受上传后重跑可能因重复构建被拒绝；需要新构建时重新手动启动任务，不改营销版本或移动 tag。今后本地上传须选用高于后台最新构建的号码，不能继续沿用 `55`。
+- 使用 `1000.x.y` 起始的独立构建号，把 `github.run_number` 编码到三段数字；App 与 Widget 使用相同值，禁止 Xcode 自动改号。同一次任务重跑保持原号，Apple 已接受上传后重跑可能因重复构建被拒绝；需要新构建时重新手动启动任务，不改营销版本或移动 tag。测试说明生成器支持该三段编号。
 - Pro 老用户分界固定为 `2026-11-09T16:00:00Z`，CI 不开放测试分界输入。
 
 在仓库的 `ios-release` Environment 配置以下 Secrets（仓库级同名 Secrets 也可使用）：
@@ -80,16 +89,11 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 归档、IPA、dSYM、阶段日志、`evidence.json`（完整 SHA、实际版本/构建、上传状态）与 `SHA256SUMS` 打包为 Actions artifact，保留 7 天；正式留档须及时下载并保存到发布证据目录。上传命令成功仅表示传输被接受，**不代表 TestFlight 已可用**：Apple 处理、合规、测试组、各语言 What to Test 仍按 [发布清单](../RELEASE_CHECKLIST.md#4-testflight) 回读并记录。此流程不自动改商店描述、创建 GitHub Release 或推送 tag。
 
-相关依据：[GitHub Environment 与 Secrets](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)、[Apple 构建号格式](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleversion)。本地无凭据检查：
-
-```bash
-python3 scripts/test_ios_testflight_ci.py
-bash -n scripts/release_ios.sh
-```
+相关依据：[GitHub Environment 与 Secrets](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)、[Apple 构建号格式](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleversion)。本地无凭据检查见 [CI 触发范围](#ci-触发范围)。
 
 ## GitHub Release 草稿
 
-`master` 更新后，Release Drafter 工作流按 `pubspec.yaml` 的版本创建或更新草稿，再用 `scripts/github_release_notes.py` 从 `changelog/<版本>.md` 提取简体中文、繁体中文和英文作为正文，包含直接提交的改动。版本 changelog 仅保留简体中文、繁体中文和英文；App Store 产品描述继续覆盖全部项目语言。运行 `python3 scripts/check_release_notes.py` 核对语言、条目数量及产品描述文件；缺少任一三语日志、产品描述语言或草稿版本不匹配时工作流失败，不将空说明视为成功。语言与平台文案映射见 [多语言维护说明](../docs/localization.md)。
+触发后，Release Drafter 工作流按 `pubspec.yaml` 的版本创建或更新草稿，再用 `scripts/github_release_notes.py` 从 `changelog/<版本>.md` 提取简体中文、繁体中文和英文作为正文，包含直接提交的改动。版本 changelog 仅保留简体中文、繁体中文和英文；App Store 产品描述继续覆盖全部项目语言。运行 `python3 scripts/check_release_notes.py` 核对语言、条目数量及产品描述文件；缺少任一三语日志、产品描述语言或草稿版本不匹配时工作流失败，不将空说明视为成功。语言与平台文案映射见 [多语言维护说明](../docs/localization.md)。
 
 该流程只维护草稿，不自动发布、创建正式 tag 或改变 Latest。已公开的同版本会在草稿动作前跳过；仅清理旧工作流遗留、正文完全一致且无附件的同版本机器人重复草稿。正式发布前仍需按检查清单核对正文、源码版本及实际 App Store/TestFlight 状态。
 

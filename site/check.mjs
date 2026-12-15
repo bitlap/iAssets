@@ -20,10 +20,21 @@ try {
     errors.push(route.request().url());
     return route.abort();
   });
-  const paths = ['', 'zh-hans/', 'zh-hant/'];
-  for (const lang of paths) {
+  const base = 'https://bitlap.org/iAssets/';
+  const locales = {en: '', 'zh-Hans': 'zh-hans/', 'zh-Hant': 'zh-hant/'};
+  const paths = Object.values(locales);
+  const sitemap = await page.request.get(origin + 'sitemap.xml');
+  assert.equal(sitemap.status(), 200);
+  assert.deepEqual(Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]),
+    paths.map(p => base + p));
+  for (const [code, lang] of Object.entries(locales)) {
     await page.goto(origin + lang);
-    assert.equal(await page.locator('link[hreflang]').count(), 4);
+    assert.equal(await page.locator('html').getAttribute('lang'), code);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), base + lang);
+    for (const [locale, folder] of Object.entries({...locales, 'x-default': ''})) {
+      assert.equal(await page.locator(`link[hreflang="${locale}"]`).getAttribute('href'), base + folder);
+    }
+    assert.equal(await page.locator('footer a').getAttribute('href'), 'https://bitlap.org/iAssets-privacy/');
     assert.equal(await page.locator('meta[name="apple-itunes-app"]').getAttribute('content'), 'app-id=6790114856');
     assert.deepEqual(await page.locator('nav a').evaluateAll(nodes => nodes.map(a => a.href)), paths.map(p => origin+p));
     assert.deepEqual(await page.locator('.download').evaluateAll(nodes => nodes.map(a => a.href)), Array(2).fill('https://apps.apple.com/app/id6790114856'));
