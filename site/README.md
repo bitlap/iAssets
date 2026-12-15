@@ -1,6 +1,10 @@
 # iAssets 产品官网
 
-用 Python 3.9+ 在仓库根目录运行。构建只写入已忽略的 `output/site/`，没有部署步骤。
+[English](https://bitlap.org/iAssets/) · [简体中文](https://bitlap.org/iAssets/zh-hans/) · [繁體中文](https://bitlap.org/iAssets/zh-hant/)
+
+## 本地预览
+
+在仓库根目录用 Python 3.9+ 构建。以下命令只生成本地文件并启动预览。
 
 ```bash
 python3 site/build.py --base https://bitlap.org/iAssets/
@@ -18,4 +22,12 @@ node site/check.mjs output/site-check
 
 检查脚本逐一切换三语页面的七项功能，验证语言链接、下载地址、图片加载与横向溢出。预览在 `output/site-preview/`。商店图排版调整后须重新核对截图裁切。
 
-默认域名为候选值。托管前用最终 HTTPS 地址重新构建，检查 canonical、hreflang、sitemap.xml 和下载链接。仅托管 `output/site/` 的内容。确认网页可访问后再配置 App Store 营销网址。详见[商店优化](../docs/app-store-optimization.md)。
+## 部署与核对
+
+GitHub Pages 从 `gh-pages` 分支根目录提供网站，使用组织域名并强制 HTTPS。合并到 `master` 不会自动更新网站。
+
+1. 从目标提交在干净的工作目录构建，运行上述检查。记录源码提交和目标网址。
+2. 发布时仅将 `output/site/` 的内容同步到独立的 `gh-pages` 工作目录，保留 `.nojekyll`。确认差异只包含网站文件后提交并推送。不要将仓库根目录或整个 `output/` 发布到网上。
+3. 在 [Pages 部署记录](https://github.com/bitlap/iAssets/actions?query=branch%3Agh-pages)中确认该提交部署成功。逐页检查语言切换、功能面板、截图、下载入口和隐私链接，核对 canonical、hreflang 和[站点地图](https://bitlap.org/iAssets/sitemap.xml)。
+
+[首次部署](https://github.com/bitlap/iAssets/actions/runs/49515041154)使用 [PR #141](https://github.com/bitlap/iAssets/pull/141) 的源码。官网地址已写入仓库主页，App Store 营销网址单独维护，见[商店优化](../docs/app-store-optimization.md)。

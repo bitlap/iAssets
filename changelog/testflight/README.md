@@ -1,6 +1,6 @@
 # TestFlight 测试说明
 
-[3.1.0（63）](../../docs/release-checks/3.1.0-63-testflight.md) 已在内部测试群可用，32 个地区的测试说明及 Beta 描述已回读。实际安装仍待验证。
+[3.1.0（63）](../../docs/release-checks/3.1.0-63-testflight.md) 已在内部测试群可用，32 个地区的测试说明及 Beta 描述已回读。实际安装仍待验证。[构建 64](../../docs/release-checks/3.1.0-64-app-store.md) 用于 App Store 送审。`builds.json` 中的 64 仅配置说明生成方式，不代表向内测群分发。
 
 `<版本>/<App 语言代码>.txt` 保存两条测试重点、必要限制及反馈链接，覆盖语言注册表全部语言。What to Test 面向本次测试，不重复完整版本日志；产品描述另见 `changelog/app_store/`。
 

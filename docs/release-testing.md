@@ -16,8 +16,10 @@
 
 | 功能 | 检查场景 | 测试入口示例 |
 | --- | --- | --- |
+| iOS 系统评分 | 首次使用满 7 天、启动 8 次和记录数门槛，演示组合排除，同版本限次和跨版本 180 天冷却。检查保存后切页、继续操作及同步冲突时取消请求 | `test/app_review_test.dart`、[评分触发条件](app-store-optimization.md#自然流量与原生评分)。开发版单独验证系统面板，不以 TestFlight 判断展示效果。 |
+| 产品官网 | 三语导航、真实截图、下载地址、七项功能展开和小屏溢出。部署后复核 HTTPS、页面路径和图片 | [构建与浏览器检查](../site/README.md)、`site/check.mjs` |
 | 首次使用与演示组合 | 新安装与升级区分、设置入口、跳过与关闭、股票/派息/资产练习、退出清除、真实记录与 Pro 权益隔离；深浅主题、33 语言窄屏及平板大字体 | `test/first_use_demo_test.dart`、`integration_test/guide_capture_test.dart`；另做 TestFlight 首装/升级与实际设备验证 |
-| 平仓记录与股息筛选 | 全部卖出、同一证券重新开仓、补记股息、并发归档、删除与旧数据保护、格式 3 往返及损坏备份保护。核对年度统计与股息记录的状态范围、市场筛选、窄屏和大字体 | `test/closed_position_test.dart`、`test/closed_position_page_test.dart`、`test/stock_close_widget_test.dart`、`test/global_stock_widgets_test.dart`、`test/ui_consistency_test.dart` |
+| 平仓记录与股息筛选 | 全部卖出、同一证券重新开仓、补记股息、并发归档、删除与旧数据保护、格式 3 往返、缺失与空归档的区别及损坏备份保护。核对年度统计与股息记录的状态范围、市场筛选、窄屏和大字体 | `test/closed_position_test.dart`、`test/closed_position_page_test.dart`、`test/stock_close_widget_test.dart`、`test/global_stock_widgets_test.dart`、`test/ui_consistency_test.dart` |
 | 公司行动与派息入口 | 公司行动来源冲突、市场身份、生效日与同日股息、稳定 ID 去重、完整备份导入、后台收益保护、弹窗打开后历史变化、横滑页保持/移除、派息过滤、共用详情及33语言黑白主题 | `test/corporate_action_test.dart`、`test/corporate_action_backup_test.dart`、`test/corporate_action_flow_test.dart`、`test/corporate_action_ui_test.dart`、`integration_test/corporate_action_capture_test.dart`、`test/company_action_carousel_test.dart`、`integration_test/company_action_carousel_capture_test.dart` |
 | 自定义股票图片 | 文件入口与相册分离、加载中禁用保存、草稿保留、图片尺寸与坏字段、旧缓存迁移、明确无图片、无缓存设备读取、备份往返、各版本预览及主题/大字 | `test/custom_stock_file_picker_test.dart`、`test/services/custom_stock_image_test.dart`、`test/custom_stock_image_widget_test.dart`、`test/sync_image_conflict_preview_test.dart`、`test/services/backup_service_test.dart`；另做系统权限、HEIC 来源与真实 iCloud 传输验收 |
 | 股票搜索与行情 | 各市场搜索、中英名称身份核对与失败回退、搜索补取竞态、双语保存及语言切换、旧持仓刷新补齐/跳过/失败保存、报价币种/单位、延迟/缺失、数据源隔离、失败重试 | `test/global_stock_widgets_test.dart`、`test/services/stock_name_service_test.dart`、`test/services/global_stock_search_test.dart`、`test/services/lse_currency_quote_test.dart`、`test/services/quote_source_isolation_test.dart` |
@@ -56,7 +58,7 @@
 | --- | --- |
 | 设备 | iPhone 窄屏、iPad 横竖屏与分屏；覆盖最低支持 iOS 和当前目标系统。 |
 | 布局 | 深浅主题、键盘弹出、大字体、VoiceOver、长文案；弹窗打开后旋转和调整窗口。 |
-| 语言 | 以 `lib/l10n/l10n.dart` 为准逐语言检查 App、原生资源、changelog 及平台文案；记录平台语言映射、缺失翻译及回退，并验证手动/系统语言、重启持久化、繁简中文、葡萄牙语地区、RTL。 |
+| 语言 | 按注册表检查 33 种 App 语言和原生资源，版本日志核对简中、繁中和英文。按[平台映射](localization.md#平台语言映射)检查商店文案并记录缺失与回退。验证手动切换、跟随系统、重启、繁简中文、葡萄牙语地区及 RTL。 |
 | 数字 | 本地数字、小数分隔符、金额回填/保存、费用/税率、币种单位、非法值及有歧义的分组粘贴。 |
 | 组件 | 小号/中号桌面、行内/矩形锁屏；空数据、过期、不完整、隐藏金额、语言切换和点击跳转。 |
 | 真实链路 | TestFlight 安装、iCloud 多设备、行情/交易所只读连接、StoreKit 沙盒及生产老用户凭据分别记录。 |
