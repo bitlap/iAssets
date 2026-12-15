@@ -283,9 +283,11 @@ void main() {
                   DividendFilterRow(
                     filterMarket: null,
                     onScopeChanged: (_) {},
+                    onFilterChanged: (market) => selected = market,
+                  ),
+                  DividendSortRow(
                     sortKey: 'name',
                     sortAscending: true,
-                    onFilterChanged: (market) => selected = market,
                     onSortChanged: (_) {},
                   ),
                 ],

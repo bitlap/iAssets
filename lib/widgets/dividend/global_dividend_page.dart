@@ -72,11 +72,14 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
   }
 
   GlobalDividendOverview _calculateOverview() {
+    bool matchesMarket(StockModel stock) =>
+        MarketUtil.matchesFilter(_filterMarket, stock.marketType);
+
     final groups =
         <(String, String, String), (StockModel, List<DividendRecord>)>{};
     if (_scope != PositionScope.held) {
       for (final p in widget.closed) {
-        if (p.dividends.isEmpty) continue;
+        if (p.dividends.isEmpty || !matchesMarket(p.stock)) continue;
         final s = p.stock;
         groups
             .putIfAbsent((
@@ -89,7 +92,7 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
       }
     }
     return StockCalculator.calculateGlobalDividendOverview(
-      widget.stocks.where(_scope.includes).toList(),
+      widget.stocks.where(_scope.includes).where(matchesMarket).toList(),
       widget.operationRecords,
       widget.dividendRecords,
       widget.selectedCurrency,
@@ -108,10 +111,8 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
 
   List<GlobalDividendStockItem> get _sortedItems {
     final sortKey = _effectiveSort;
-    final filtered = _overview.items
-        .where((i) => MarketUtil.matchesFilter(_filterMarket, i.marketType))
-        .toList();
-    filtered.sort((a, b) {
+    final items = _overview.items.toList();
+    items.sort((a, b) {
       int cmp;
       switch (sortKey) {
         case 'costYield':
@@ -144,7 +145,16 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
       }
       return _sortAscending ? cmp : -cmp;
     });
-    return filtered;
+    return items;
+  }
+
+  void _applyFilters(String? market, PositionScope scope) {
+    setState(() {
+      _filterMarket = market;
+      _scope = scope;
+      _expandedSymbol = null;
+      _overview = _calculateOverview();
+    });
   }
 
   void _toggleSort(String key) {
@@ -181,23 +191,23 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: widget.embedded ? 0 : 4),
+                DividendFilterRow(
+                  filterMarket: _filterMarket,
+                  scope: _scope,
+                  onScopeChanged: (scope) =>
+                      _applyFilters(_filterMarket, scope),
+                  onFilterChanged: (market) => _applyFilters(market, _scope),
+                ),
+                const SizedBox(height: AppLayout.sectionGap),
                 DividendHeader(
                   overview: _overview,
                   currency: widget.selectedCurrency,
                 ),
                 const SizedBox(height: AppLayout.sectionGap),
-                DividendFilterRow(
-                  filterMarket: _filterMarket,
-                  scope: _scope,
-                  onScopeChanged: (scope) => setState(() {
-                    _scope = scope;
-                    _expandedSymbol = null;
-                    _overview = _calculateOverview();
-                  }),
+                DividendSortRow(
                   showYields: _showYields,
                   sortKey: _effectiveSort,
                   sortAscending: _sortAscending,
-                  onFilterChanged: (m) => setState(() => _filterMarket = m),
                   onSortChanged: _toggleSort,
                 ),
                 const SizedBox(height: AppLayout.sectionGap),

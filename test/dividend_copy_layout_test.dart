@@ -90,7 +90,7 @@ void main() {
           expect(find.text('Yield on Cost'), findsNWidgets(3));
           expect(find.text('Trailing Dividend Yield'), findsNWidgets(3));
         }
-        // 在实际页面测量筛选栏到首卡片，避免卡片与页面留白叠加。
+        // 筛选框在汇总上方，排序栏紧邻列表，各区块间距一致。
         await tester.pumpWidget(
           MaterialApp(
             theme: ThemeData(brightness: brightness),
@@ -123,11 +123,12 @@ void main() {
               )
               .first,
         );
-        expect(
-          actualCard(0).top -
-              tester.getBottomLeft(find.byType(DividendFilterRow)).dy,
-          closeTo(8, .01),
-        );
+        final filters = tester.getRect(find.byType(DividendFilterRow));
+        final header = tester.getRect(find.byType(DividendHeader));
+        final sort = tester.getRect(find.byType(DividendSortRow));
+        expect(header.top - filters.bottom, closeTo(8, .01));
+        expect(sort.top - header.bottom, closeTo(8, .01));
+        expect(actualCard(0).top - sort.bottom, closeTo(8, .01));
         expect(tester.takeException(), isNull);
       });
     }

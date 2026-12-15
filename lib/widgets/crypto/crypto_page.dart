@@ -65,18 +65,13 @@ class CryptoPageState extends State<CryptoPage>
     });
   }
 
-  Widget _emptyResults(String title) => Column(
-    key: const ValueKey('crypto-empty-results'),
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      EmptyStateWidget(icon: Icons.search_off, title: title),
-      if (_search.isNotEmpty || _hideSmall)
-        TextButton(
-          onPressed: _clearFilters,
-          child: Text(L10n.t('activityAll')),
-        ),
-    ],
+  Widget _emptyResults(String title) => _CryptoEmptyResults(
+    title: title,
+    onClear: _search.isNotEmpty || (_tab == 1 && _hideSmall)
+        ? _clearFilters
+        : null,
   );
+
   bool _hideSmall = false;
   @override
   bool get wantKeepAlive => true;
@@ -175,12 +170,11 @@ class CryptoPageState extends State<CryptoPage>
           for (final c in selected) ...[
             const SizedBox(height: AppLayout.sectionGap),
             _connectionStatus(c),
-            ..._connectionDetails(c),
+            ..._connectionDetails(c, last: c == selected.last),
           ],
         ];
         final trailingEmpty =
-            content.isNotEmpty &&
-            content.last.key == const ValueKey('crypto-empty-results');
+            content.isNotEmpty && content.last is _CryptoEmptyResults;
         return RefreshIndicator(
           onRefresh: _manualRefresh,
           color: AppColors.accent,
@@ -424,7 +418,10 @@ class CryptoPageState extends State<CryptoPage>
     );
   }
 
-  List<Widget> _connectionDetails(ExchangeConnection connection) {
+  List<Widget> _connectionDetails(
+    ExchangeConnection connection, {
+    required bool last,
+  }) {
     final details = switch (_tab) {
       1 => _balances(connection),
       2 => _positions(connection),
@@ -433,9 +430,10 @@ class CryptoPageState extends State<CryptoPage>
     // 账户标题到内容与主要组件一致，后续卡片使用紧凑间距。
     return [
       for (final (index, detail) in details.indexed) ...[
-        SizedBox(
-          height: index == 0 ? AppLayout.sectionGap : AppLayout.listItemGap,
-        ),
+        if (!last || detail is! _CryptoEmptyResults)
+          SizedBox(
+            height: index == 0 ? AppLayout.sectionGap : AppLayout.listItemGap,
+          ),
         detail,
       ],
     ];
@@ -585,15 +583,7 @@ class CryptoPageState extends State<CryptoPage>
     if (c.exchange == CryptoExchange.binance &&
         c.role == CryptoAccountRole.lead &&
         c.leadMarket == CryptoLeadMarket.spot) {
-      return [
-        Padding(
-          padding: EdgeInsets.zero,
-          child: Text(
-            L10n.t('cryptoSpotLeadNoContracts'),
-            style: TextStyles.bodySmall,
-          ),
-        ),
-      ];
+      return [_CryptoEmptyResults(title: L10n.t('cryptoSpotLeadNoContracts'))];
     }
     final snapshot = widget.store.snapshot(c.id);
     if (snapshot == null) return [];
@@ -785,4 +775,22 @@ class CryptoPageState extends State<CryptoPage>
       }
     }
   }
+}
+
+/// 单个账户内紧凑显示，列表末尾由 SliverEmptyState 占满剩余区域。
+class _CryptoEmptyResults extends StatelessWidget {
+  final String title;
+  final VoidCallback? onClear;
+
+  const _CryptoEmptyResults({required this.title, this.onClear});
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      EmptyStateWidget(icon: Icons.search_off, title: title),
+      if (onClear != null)
+        TextButton(onPressed: onClear, child: Text(L10n.t('activityAll'))),
+    ],
+  );
 }

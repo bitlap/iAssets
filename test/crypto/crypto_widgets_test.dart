@@ -1,5 +1,7 @@
 import 'package:assets/widgets/common/portfolio_section_heading.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
+import 'package:assets/widgets/common/empty_state_widget.dart';
+import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import '../support/pro_fixtures.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -215,6 +217,77 @@ void main() {
       }
     }
     await tester.pumpWidget(const SizedBox.shrink());
+  });
+  testWidgets('多账户空提示分别在账户之间和最后一个账户的剩余区域居中', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(430, 1200);
+    addTearDown(tester.view.reset);
+    final time = DateTime.now();
+    final reader = fixtures.FakeReader(fixtures.sample(time));
+    final store = CryptoStore(
+      reader: reader,
+      persistence: fixtures.MemoryPersistence(),
+      clock: () => time,
+    );
+    addTearDown(store.dispose);
+    for (final id in ['first', 'second']) {
+      reader.snapshot = fixtures.sample(time, uid: id);
+      await store.add(
+        await store.test(
+          ExchangeConnection(
+            id: id,
+            exchange: CryptoExchange.binance,
+            name: id,
+            apiKey: id,
+            secret: 'fixture',
+            role: CryptoAccountRole.lead,
+            leadMarket: CryptoLeadMarket.spot,
+          ),
+        ),
+      );
+    }
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: Scaffold(
+          body: CryptoPage(
+            store: store,
+            currency: 'USD',
+            onCurrencyChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final tab = find.widgetWithText(FilterPill, L10n.t('cryptoContracts'));
+    await tester.ensureVisible(tab);
+    await tester.pumpAndSettle();
+    await tester.tap(tab);
+    await tester.pumpAndSettle();
+    final rows = find.descendant(
+      of: find.widgetWithText(
+        EmptyStateWidget,
+        L10n.t('cryptoSpotLeadNoContracts'),
+      ),
+      matching: find.byType(Row),
+    );
+    expect(rows, findsNWidgets(2));
+    final headers = find.byTooltip(L10n.t('cryptoRemove'));
+    final first = tester.getRect(headers.first);
+    final last = tester.getRect(headers.last);
+    final bottom =
+        1200 - FloatingBottomBar.contentInset(tester.element(rows.last));
+    expect(tester.getCenter(rows.first).dx, closeTo(215, .1));
+    expect(tester.getCenter(rows.last).dx, closeTo(215, .1));
+    expect(
+      tester.getCenter(rows.first).dy,
+      closeTo((first.bottom + last.top) / 2, .1),
+    );
+    expect(
+      tester.getCenter(rows.last).dy,
+      closeTo((last.bottom + bottom) / 2, .1),
+    );
+    expect(tester.takeException(), isNull);
   });
   testWidgets('pull refresh delegates to the host refresh', (tester) async {
     final store = CryptoStore(

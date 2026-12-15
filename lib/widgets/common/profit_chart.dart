@@ -204,9 +204,13 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         .toList();
     if (data.length < 2) {
       return Container(
-        height: 44,
+        constraints: const BoxConstraints(minHeight: 44),
         alignment: Alignment.center,
-        child: Text(StockConfig.profitNoData, style: TextStyles.caption),
+        child: Text(
+          StockConfig.profitNoData,
+          textAlign: TextAlign.center,
+          style: TextStyles.caption,
+        ),
       );
     }
     return ClipRRect(
@@ -270,9 +274,13 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         .toList();
     if (data.isEmpty) {
       return Container(
-        height: 200,
+        constraints: const BoxConstraints(minHeight: 200),
         alignment: Alignment.center,
-        child: Text(StockConfig.profitNoData, style: TextStyles.bodySmall),
+        child: Text(
+          StockConfig.profitNoData,
+          textAlign: TextAlign.center,
+          style: TextStyles.bodySmall,
+        ),
       );
     }
 

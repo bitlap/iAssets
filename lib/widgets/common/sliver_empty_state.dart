@@ -5,10 +5,14 @@ class SliverEmptyState extends StatelessWidget {
   final Widget child;
   final double bottomInset;
 
+  /// 说明和重试操作保留在页尾，不参与空提示的居中计算。
+  final Widget? footer;
+
   const SliverEmptyState({
     super.key,
     required this.child,
     this.bottomInset = 0,
+    this.footer,
   });
 
   @override
@@ -16,7 +20,15 @@ class SliverEmptyState extends StatelessWidget {
     hasScrollBody: false,
     child: Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
-      child: Center(child: child),
+      child: footer == null
+          ? Center(child: child)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: Center(child: child)),
+                ?footer,
+              ],
+            ),
     ),
   );
 }

@@ -352,22 +352,12 @@ class AnalysisPageState extends State<AnalysisPage>
                           subtitle: L10n.t('analysisNoStocksHint'),
                         ),
                       )
+                    else if (_tab == 0)
+                      ..._calendar()
+                    else if (_tab == 2)
+                      ..._annual()
                     else
-                      SliverPadding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        sliver: SliverList.list(
-                          children: [
-                            ...(_tab == 0
-                                ? _calendar()
-                                : _tab == 2
-                                ? _annual()
-                                : _holdings()),
-                            SizedBox(
-                              height: FloatingBottomBar.contentInset(context),
-                            ),
-                          ],
-                        ),
-                      ),
+                      ..._sectionSlivers(_holdings()),
                   ],
                 ),
               ),
@@ -385,6 +375,40 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
       ],
     );
+  }
+
+  // 只有末尾空区占满剩余高度，夹在两段内容间的提示保持紧凑。
+  List<Widget> _sectionSlivers(
+    List<Widget> content, {
+    Widget? empty,
+    List<Widget> footer = const [],
+  }) {
+    const padding = EdgeInsets.symmetric(horizontal: 16);
+    final inset = FloatingBottomBar.contentInset(context);
+    return [
+      SliverPadding(
+        padding: padding,
+        sliver: SliverList.list(
+          children: [
+            ...content,
+            if (empty == null) ...[...footer, SizedBox(height: inset)],
+          ],
+        ),
+      ),
+      if (empty != null)
+        SliverPadding(
+          padding: padding,
+          sliver: SliverEmptyState(
+            bottomInset: inset,
+            footer: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: footer,
+            ),
+            child: empty,
+          ),
+        ),
+    ];
   }
 
   Widget _gap([double height = AppLayout.sectionGap]) =>
@@ -545,7 +569,7 @@ class AnalysisPageState extends State<AnalysisPage>
         DividendSourceStatus.cached,
       }.contains(_results[_key(s)]?.status),
     );
-    return [
+    final content = <Widget>[
       _metrics(
         _metric(
           L10n.t('analysisReceived'),
@@ -698,20 +722,26 @@ class AnalysisPageState extends State<AnalysisPage>
           child: _cardList([
             for (final (stock, row) in upcoming) _announcementCard(stock, row),
           ]),
-        )
-      else
-        EmptyStateWidget(
-          icon: Icons.event_available_outlined,
-          title: L10n.t('profitNoData'),
         ),
-      if (received.$2 || forecast.$2) ...[
-        _gap(),
-        Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
-      ],
-      if (hasProblems) ...[_gap(), _sourceStatus()],
-      _gap(),
-      Text(L10n.t('analysisDataNotice'), style: TextStyles.caption),
     ];
+    return _sectionSlivers(
+      content,
+      empty: upcoming.isEmpty
+          ? EmptyStateWidget(
+              icon: Icons.event_available_outlined,
+              title: L10n.t('profitNoData'),
+            )
+          : null,
+      footer: [
+        if (received.$2 || forecast.$2) ...[
+          _gap(),
+          Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
+        ],
+        if (hasProblems) ...[_gap(), _sourceStatus()],
+        _gap(),
+        Text(L10n.t('analysisDataNotice'), style: TextStyles.caption),
+      ],
+    );
   }
 
   void _changeMonth(int change) => setState(() {
@@ -982,7 +1012,8 @@ class AnalysisPageState extends State<AnalysisPage>
           ),
         ),
     ]..sort((a, b) => b.$2.$1.compareTo(a.$2.$1));
-    return [
+    final hasContributions = contributors.any((e) => e.$2.$1 > 0);
+    final content = <Widget>[
       DividendScopeRow(
         primary: AppFilterDropdown<int>(
           value: _year,
@@ -1040,12 +1071,7 @@ class AnalysisPageState extends State<AnalysisPage>
       _gap(),
       _heading(L10n.t('analysisContribution')),
       _gap(),
-      if (contributors.every((e) => e.$2.$1 == 0))
-        EmptyStateWidget(
-          icon: Icons.payments_outlined,
-          title: L10n.t('recordsEmptyDiv'),
-        )
-      else
+      if (hasContributions)
         _panel(
           Column(
             spacing: AppLayout.listItemGap,
@@ -1061,13 +1087,24 @@ class AnalysisPageState extends State<AnalysisPage>
             ],
           ),
         ),
-      _gap(),
-      Text(L10n.t('analysisCurrentRates'), style: TextStyles.caption),
-      if (total.$2 || forecast.$2) ...[
-        _gap(),
-        Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
-      ],
     ];
+    return _sectionSlivers(
+      content,
+      empty: hasContributions
+          ? null
+          : EmptyStateWidget(
+              icon: Icons.payments_outlined,
+              title: L10n.t('recordsEmptyDiv'),
+            ),
+      footer: [
+        _gap(),
+        Text(L10n.t('analysisCurrentRates'), style: TextStyles.caption),
+        if (total.$2 || forecast.$2) ...[
+          _gap(),
+          Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
+        ],
+      ],
+    );
   }
 
   ValueListenable<bool> get _hiddenAmounts =>
