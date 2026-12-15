@@ -31,6 +31,9 @@ h1:lang(zh) {line-height:1.23;letter-spacing:-.03em}
 h1 span {color:var(--accent)}
 p,small,footer {color:var(--quiet)}
 .hero p {max-width:25em;font-size:1.12rem;margin:0 0 1.7em}
+.actions {display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.source {display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:14px;font-weight:600}
+.source:hover {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .download {width:fit-content;gap:15px;border-radius:18px;background:var(--ink);color:var(--paper);padding:15px 24px;font-weight:600}
 .download:hover {background:var(--accent)}
 svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -69,7 +72,8 @@ footer {border-top:1px solid var(--line);font-size:.9rem}
   .hero {display:block;text-align:center;padding:38px 0}
   h1 {font-size:clamp(32px,9vw,54px)}
   .hero p {font-size:1rem;margin:0 auto 24px}
-  .download {margin:auto;font-size:.94rem;padding:14px 18px}
+  .actions {justify-content:center;column-gap:20px}
+  .download {font-size:.94rem;padding:14px 18px}
   .art {max-width:420px;margin:40px auto 10px}
   .device {box-shadow:0 0 0 3px #131c21,0 0 0 4px #80898b,0 15px 26px #0b3a4630}
   .art::after {box-shadow:0 0 0 22px var(--soft)}

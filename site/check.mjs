@@ -22,6 +22,7 @@ try {
   });
   const base = 'https://bitlap.org/iAssets/';
   const locales = {en: '', 'zh-Hans': 'zh-hans/', 'zh-Hant': 'zh-hant/'};
+  const sourceLabels = {en: 'View source', 'zh-Hans': '查看源代码', 'zh-Hant': '查看原始碼'};
   const paths = Object.values(locales);
   const sitemap = await page.request.get(origin + 'sitemap.xml');
   assert.equal(sitemap.status(), 200);
@@ -38,12 +39,17 @@ try {
     assert.equal(await page.locator('meta[name="apple-itunes-app"]').getAttribute('content'), 'app-id=6790114856');
     assert.deepEqual(await page.locator('nav a').evaluateAll(nodes => nodes.map(a => a.href)), paths.map(p => origin+p));
     assert.deepEqual(await page.locator('.download').evaluateAll(nodes => nodes.map(a => a.href)), Array(2).fill('https://apps.apple.com/app/id6790114856'));
+    const source = page.locator('.hero .actions').getByRole('link', {name:sourceLabels[code], exact:true});
+    assert.equal(await source.getAttribute('href'), 'https://github.com/bitlap/iAssets');
     assert.equal(await page.locator('script,input,form').count(), 0);
     const sections = page.locator('summary');
     assert.equal(await sections.count(), 7);
     for (const [width, height, colorScheme] of [[320,700,'light'],[390,844,'dark'],[1280,920,'light']]) {
       await page.setViewportSize({width, height});
       await page.emulateMedia({colorScheme});
+      assert.ok(await source.isVisible());
+      const link = await source.boundingBox();
+      assert.ok(link.x >= 0 && link.x + link.width <= width && link.height >= 44);
       for (const index of [1,2,3,4,5,6,0]) {
         await sections.nth(index).click();
         assert.equal(await page.locator('details[open]').count(), 1);
