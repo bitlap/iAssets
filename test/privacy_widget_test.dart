@@ -44,6 +44,37 @@ void main() {
     expect(find.text('+\$987.65'), findsNothing);
   });
 
+  testWidgets('other prompts wait for the first unlocked foreground frame', (
+    tester,
+  ) async {
+    PrivacyService.instance.biometricLock.value = true;
+    final authentication = Completer<bool>();
+    var ready = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PrivacyGate(
+          authenticate: (_) => authentication.future,
+          onFirstReady: () => ready++,
+          child: const Text('balance'),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(ready, 0);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    authentication.complete(true);
+    await tester.pump();
+    expect(ready, 0);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(ready, 1);
+    PrivacyService.instance.biometricLock.value = false;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(ready, 1);
+  });
+
   testWidgets('inactive app keeps preview visible without biometric lock', (
     tester,
   ) async {

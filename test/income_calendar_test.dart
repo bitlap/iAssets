@@ -153,8 +153,14 @@ void main() {
           c = term(id: 'third');
       final list = [a, b, c];
       final now = DateTime(2022, 7, 27);
-      expect(s.alerts(list, now), isEmpty);
-      s.enabled = true;
+      expect(s.enabled, isTrue);
+      expect(s.rule, (days: 3, sameDay: false));
+      expect(s.alerts(list, now).map((a) => a.time), [
+        DateTime(2022, 7, 28, 9),
+        DateTime(2022, 7, 28, 9),
+      ]);
+      expect(s.alerts(list, DateTime(2022, 7, 29)), isEmpty);
+      s.rule = (days: 3, sameDay: true);
       final alerts = s.alerts(list, now);
       expect(alerts.length, 4);
       expect(alerts.first.time, DateTime(2022, 7, 28, 9));
@@ -186,6 +192,81 @@ void main() {
       expect(copy.alerts(list, now), isEmpty);
     },
   );
+  for (final grant in [true, false]) {
+    test(
+      'first open requests once, preserves settings and schedules only with permission ($grant)',
+      () async {
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        final now = DateTime.now();
+        final deposit = term()..startDate = DateTime(now.year, now.month, 1);
+        await IcloudStorage.saveAssets(
+          [deposit],
+          restoredActivity: [],
+          requireSuccess: true,
+        );
+        String? raw;
+        var authorized = false;
+        var requests = 0;
+        List pending = [];
+        messenger.setMockMethodCallHandler(DepositReminders.channel, (
+          call,
+        ) async {
+          switch (call.method) {
+            case 'read':
+              return raw;
+            case 'write':
+              raw = call.arguments;
+              return null;
+            case 'authorized':
+              return authorized;
+            case 'request':
+              requests++;
+              return authorized = grant;
+            case 'schedule':
+              pending = call.arguments;
+              return null;
+            default:
+              throw UnimplementedError();
+          }
+        });
+        addTearDown(
+          () => messenger.setMockMethodCallHandler(
+            DepositReminders.channel,
+            null,
+          ),
+        );
+        final service = DepositReminders();
+        await Future.wait([service.start(), service.start()]);
+        await DepositReminders().start();
+        expect(requests, 1);
+        expect(raw, ReminderSettings().encode());
+        expect(pending.length, grant ? 1 : 0);
+        authorized = true;
+        await service.start();
+        final due = deposit.endDate;
+        expect(
+          DateTime.parse(pending.single['time']),
+          DateTime(due.year, due.month, due.day - 3, 9),
+        );
+        final custom = ReminderSettings()
+          ..minutes = 600
+          ..rule = (days: 7, sameDay: true)
+          ..overrides[deposit.id] = (days: 1, sameDay: true);
+        await service.save(custom);
+        await service.start();
+        expect(raw, custom.encode());
+        expect(pending, hasLength(2));
+        custom.enabled = false;
+        await service.save(custom);
+        authorized = false;
+        await service.start();
+        expect(requests, 1);
+        expect(raw, custom.encode());
+        expect(pending, isEmpty);
+      },
+    );
+  }
   test(
     'a successful save replaces the schedule and a failed save restores it',
     () async {
@@ -225,11 +306,12 @@ void main() {
             messenger.setMockMethodCallHandler(DepositReminders.channel, null),
       );
       final service = DepositReminders();
-      final s = ReminderSettings()..enabled = true;
+      final s = ReminderSettings()..rule = (days: 3, sameDay: true);
+      final disabled = ReminderSettings()..enabled = false;
       await service.save(s);
       expect(pending, hasLength(2));
       fail = true;
-      await expectLater(service.save(ReminderSettings()), throwsA(anything));
+      await expectLater(service.save(disabled), throwsA(anything));
       expect(pending, hasLength(2));
       expect((await service.read()).enabled, true);
       fail = false;
@@ -239,7 +321,7 @@ void main() {
       authorized = true;
       await service.save(s);
       expect(pending, hasLength(2));
-      await service.save(ReminderSettings());
+      await service.save(disabled);
       expect(pending, isEmpty);
       expect((await service.read()).enabled, false);
     },
@@ -365,6 +447,51 @@ void main() {
     },
   );
   testWidgets(
+    'permission denied shows inactive switch and returns from system settings',
+    (tester) async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      var granted = false;
+      var opened = 0;
+      messenger.setMockMethodCallHandler(DepositReminders.channel, (
+        call,
+      ) async {
+        switch (call.method) {
+          case 'read':
+            return ReminderSettings().encode();
+          case 'authorized':
+            return granted;
+          case 'settings':
+            opened++;
+            return true;
+          default:
+            throw UnimplementedError();
+        }
+      });
+      addTearDown(
+        () =>
+            messenger.setMockMethodCallHandler(DepositReminders.channel, null),
+      );
+      await tester.pumpWidget(host(const ReminderPage()));
+      await drainTestStorage(tester);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
+      expect(find.text(L10n.t('reminderAllow')), findsOneWidget);
+      await tester.tap(find.byType(Switch).first);
+      await tester.pumpAndSettle();
+      expect(opened, 1);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      granted = true;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await drainTestStorage(tester);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Switch>(find.byType(Switch).first).value, isTrue);
+      expect(find.text(L10n.t('reminderAllow')), findsNothing);
+      expect(find.text('3'), findsOneWidget);
+      expect(tester.widget<Switch>(find.byType(Switch).at(1)).value, isFalse);
+    },
+  );
+  testWidgets(
     'small screens, large type, both themes, all locales',
     (tester) async {
       tester.view.devicePixelRatio = 1;
@@ -374,9 +501,8 @@ void main() {
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
         DepositReminders.channel,
-        (call) async => call.method == 'read'
-            ? (ReminderSettings()..enabled = true).encode()
-            : true,
+        (call) async =>
+            call.method == 'read' ? ReminderSettings().encode() : true,
       );
       addTearDown(
         () =>

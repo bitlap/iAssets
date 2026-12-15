@@ -283,6 +283,14 @@ class _ReminderPageState extends State<ReminderPage>
     }
   }
 
+  Future<void> _openNotificationSettings() async {
+    try {
+      await DepositReminders.channel.invokeMethod<bool>('settings');
+    } catch (error) {
+      if (mounted) CenterToast.failure(context, error);
+    }
+  }
+
   bool denied = false;
   Widget _heading(IconData icon, String title) => Padding(
     padding: const EdgeInsets.only(top: 24, bottom: 8),
@@ -329,8 +337,10 @@ class _ReminderPageState extends State<ReminderPage>
                         Icons.notifications_none,
                         L10n.t('reminderTitle'),
                         control: _toggle(
-                          s.enabled,
-                          (v) => _save((s) => s.enabled = v),
+                          active,
+                          (v) => s.enabled && !authorized
+                              ? _openNotificationSettings()
+                              : _save((s) => s.enabled = v),
                         ),
                       ),
                     ]),
@@ -341,17 +351,7 @@ class _ReminderPageState extends State<ReminderPage>
                     ),
                     if (!authorized && (denied || s.enabled))
                       TextButton(
-                        onPressed: () async {
-                          try {
-                            await DepositReminders.channel.invokeMethod<bool>(
-                              'settings',
-                            );
-                          } catch (error) {
-                            if (context.mounted) {
-                              CenterToast.failure(context, error);
-                            }
-                          }
-                        },
+                        onPressed: _openNotificationSettings,
                         child: Text(L10n.t('reminderAllow')),
                       ),
                     if (active) ...[

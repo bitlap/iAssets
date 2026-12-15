@@ -14,9 +14,9 @@ typedef MaturityAlert = ({TimeDeposit deposit, DateTime time});
 
 /// A missing override inherits global settings. Null explicitly silences one account.
 class ReminderSettings {
-  bool enabled = false, includeRenewals = false;
+  bool enabled = true, includeRenewals = false;
   int minutes = 540;
-  ReminderRule rule = (days: 3, sameDay: true);
+  ReminderRule rule = (days: 3, sameDay: false);
   final overrides = <String, ReminderRule?>{};
   ReminderSettings();
   static ReminderRule _rule(List data) =>
@@ -140,6 +140,27 @@ class DepositReminders {
     _tail = job.then<void>((_) {}, onError: (Object _, StackTrace st) {});
     return job;
   }
+
+  // A local preference marks setup even if the user declined the system prompt.
+  // FirstUse belongs to the guide and may be skipped for existing portfolios.
+  Future<void> start() => _queue(() async {
+    try {
+      final raw = await channel.invokeMethod<String>('read');
+      final settings = raw == null
+          ? ReminderSettings()
+          : ReminderSettings.decode(raw);
+      if (raw == null) {
+        final granted = await allowed() || await allowed(request: true);
+        await channel.invokeMethod<void>('write', settings.encode());
+        if (!granted) return;
+      }
+      if (settings.enabled) await _apply(settings);
+    } on MissingPluginException {
+      return;
+    } catch (e) {
+      debugPrint('Starting deposit reminders failed: ${e.runtimeType}');
+    }
+  });
 
   Future<ReminderSettings> read() async {
     final raw = await channel.invokeMethod<String>('read');

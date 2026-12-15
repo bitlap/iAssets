@@ -138,8 +138,10 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 theme: AppTheme.data(Brightness.light),
                 darkTheme: AppTheme.data(Brightness.dark),
                 themeMode: AppTheme.mode,
-                builder: (context, child) =>
-                    PrivacyGate(child: child ?? const SizedBox.shrink()),
+                builder: (context, child) => PrivacyGate(
+                  onFirstReady: DepositReminders.instance.start,
+                  child: child ?? const SizedBox.shrink(),
+                ),
                 home: _AppShell(
                   dividendService: widget.dividendService,
                   firstUse: widget.firstUse,
@@ -220,7 +222,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     IcloudStorage.dataRevision.addListener(_incomeChanged);
     IcloudStorage.assetRevision.addListener(_incomeChanged);
     L10n.notifier.addListener(DepositReminders.instance.refresh);
-    DepositReminders.instance.refresh();
     unawaited(_startNavigation());
     unawaited(_refreshCrypto());
     _cryptoTimer = Timer.periodic(const Duration(minutes: 5), (_) {

@@ -9,7 +9,13 @@ import 'app_ui.dart';
 
 /// 本地身份验证完成前，遮盖所有页面和弹窗。
 class PrivacyGate extends StatefulWidget {
-  const PrivacyGate({super.key, required this.child, this.authenticate});
+  final VoidCallback? onFirstReady;
+  const PrivacyGate({
+    super.key,
+    required this.child,
+    this.authenticate,
+    this.onFirstReady,
+  });
   final Widget child;
   final Future<bool> Function(String reason)? authenticate;
 
@@ -19,6 +25,7 @@ class PrivacyGate extends StatefulWidget {
 
 class _PrivacyGateState extends State<PrivacyGate> with WidgetsBindingObserver {
   bool _active = true;
+  bool _readySent = false;
   late bool _locked;
   bool _authenticating = false;
   bool _resumeNeedsPrompt = false;
@@ -129,6 +136,21 @@ class _PrivacyGateState extends State<PrivacyGate> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    // Wait for the first unlocked foreground frame before other system prompts.
+    if (!_readySent && _active && !_locked && widget.onFirstReady != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted ||
+            _readySent ||
+            !_active ||
+            _locked ||
+            WidgetsBinding.instance.lifecycleState !=
+                AppLifecycleState.resumed) {
+          return;
+        }
+        _readySent = true;
+        widget.onFirstReady?.call();
+      });
+    }
     return Stack(
       children: [
         ExcludeSemantics(
