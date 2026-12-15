@@ -1,5 +1,5 @@
-• Prüfe, ob der Filter für den Positionsstatus unter „Jährliche Statistiken“ und „Dividenden“ auch ohne geschlossene Positionen sichtbar ist.
-• Wähle ohne geschlossene Positionen „Geschlossen“. Die Ergebnisse sollten leer sein. Prüfe, ob die Auswahl beim Aktualisieren erhalten bleibt und „Alle“ die Daten wieder anzeigt.
+• Ändere oben unter „Dividenden“ den Markt und den Positionsstatus. Prüfe, ob sich die Summen und die Liste gleichzeitig aktualisieren.
+• Wähle unter „Jährliche Statistiken“ einen Positionsstatus ohne erfasste Dividenden. Prüfe, ob der Hinweis auf fehlende Daten mittig erscheint. Wiederhole den Test mit größerer Schrift.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

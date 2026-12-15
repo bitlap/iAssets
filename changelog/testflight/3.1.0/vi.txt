@@ -1,5 +1,5 @@
-• Kiểm tra xem bộ lọc trạng thái vị thế có hiển thị trong “Thống kê hàng năm” và “Cổ tức” ngay cả khi chưa đóng vị thế nào hay không.
-• Khi chưa đóng vị thế nào, chọn “Đã đóng” sẽ không có kết quả. Hãy làm mới để kiểm tra lựa chọn vẫn được giữ, rồi chọn “Tất cả” để xem lại dữ liệu.
+• Đổi thị trường và trạng thái vị thế ở đầu mục “Cổ tức”. Kiểm tra xem tổng số tiền và danh sách có cập nhật cùng lúc không.
+• Trong “Thống kê hàng năm”, chọn một trạng thái vị thế không có bản ghi cổ tức. Kiểm tra xem thông báo không có dữ liệu có nằm giữa vùng hiển thị không. Thử lại với cỡ chữ lớn hơn.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

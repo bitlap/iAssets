@@ -1,5 +1,5 @@
-• Verifique se o filtro de status das posições aparece em “Estatísticas anuais” e “Dividendos” mesmo sem posições encerradas.
-• Sem posições encerradas, “Encerradas” não deve mostrar resultados. Atualize a tela e confira se a seleção foi mantida. Escolha “Todos” para ver os dados novamente.
+• Altere o mercado e o status das posições no topo de “Dividendos”. Confira se os totais e a lista são atualizados ao mesmo tempo.
+• Em “Estatísticas anuais”, escolha um status de posição sem dividendos registrados. Confira se a mensagem de ausência de dados está centralizada. Repita o teste com o texto maior.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

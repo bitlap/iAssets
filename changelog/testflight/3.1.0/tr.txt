@@ -1,5 +1,5 @@
-• Kapatılmış pozisyon olmasa bile “Yıllık istatistikler” ve “Temettüler” bölümlerinde pozisyon durumu filtresinin göründüğünü kontrol edin.
-• Kapatılmış pozisyon yoksa “Kapalı” sonuç göstermemelidir. Sayfayı yenileyip seçimin korunduğunu doğrulayın. Verileri tekrar görmek için “Hepsi” seçeneğini seçin.
+• “Temettüler” bölümünün üst kısmında piyasayı ve pozisyon durumunu değiştirin. Toplamların ve listenin aynı anda güncellendiğini kontrol edin.
+• “Yıllık istatistikler” bölümünde temettü kaydı olmayan bir pozisyon durumu seçin. Veri olmadığını belirten mesajın ortalandığını kontrol edin. Daha büyük yazı tipiyle tekrar deneyin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

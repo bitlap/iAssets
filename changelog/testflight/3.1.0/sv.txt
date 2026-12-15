@@ -1,5 +1,5 @@
-• Kontrollera att filtret för positionsstatus visas i ”Årlig statistik” och ”Utdelningar” även utan stängda positioner.
-• Välj ”Stängda” när det inte finns några stängda positioner. Resultatet ska vara tomt. Uppdatera och kontrollera att valet finns kvar. Välj ”Alla” för att visa uppgifterna igen.
+• Byt marknad och positionsstatus högst upp i ”Utdelningar”. Kontrollera att summorna och listan uppdateras samtidigt.
+• Välj en positionsstatus utan registrerade utdelningar i ”Årlig statistik”. Kontrollera att meddelandet om att data saknas är centrerat. Försök igen med större text.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

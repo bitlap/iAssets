@@ -1,5 +1,5 @@
-• Verifica che il filtro per stato della posizione sia visibile in “Statistiche annuali” e “Dividendi” anche senza posizioni chiuse.
-• Senza posizioni chiuse, “Chiuse” non deve mostrare risultati. Aggiorna la pagina e verifica che la selezione resti invariata. Scegli “Tutto” per rivedere i dati.
+• Cambia il mercato e lo stato delle posizioni nella parte superiore di “Dividendi”. Verifica che i totali e l’elenco si aggiornino insieme.
+• In “Statistiche annuali”, scegli uno stato delle posizioni senza dividendi registrati. Verifica che il messaggio di assenza di dati sia centrato. Riprova con il testo ingrandito.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 
