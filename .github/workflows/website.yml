@@ -1,0 +1,43 @@
+name: Website checks
+
+on:
+  push:
+    branches: [ master, develop ]
+    paths:
+      - 'site/**'
+      - '.github/workflows/website.yml'
+      - 'docs/images/manifest.json'
+      - 'docs/images/iphone-17-pro/**'
+      - 'ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_60@2x.png'
+  pull_request:
+    branches: [ master, develop ]
+    paths:
+      - 'site/**'
+      - '.github/workflows/website.yml'
+      - 'docs/images/manifest.json'
+      - 'docs/images/iphone-17-pro/**'
+      - 'ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_60@2x.png'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check website and shared screenshots
+        run: |
+          npm install --prefix "$RUNNER_TEMP/site-check" --ignore-scripts --no-audit --no-fund playwright@1.66.0
+          export CHROME_PATH="$(command -v google-chrome)"
+          bash site/check.sh "$RUNNER_TEMP/site-check"

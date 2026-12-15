@@ -3,9 +3,11 @@ name: Flutter CI
 on:
   push:
     branches: [ master, develop ]
+    paths-ignore: [ 'site/**', '.github/workflows/website.yml' ]
     tags: [ '**' ]
   pull_request:
     branches: [ master, develop ]
+    paths-ignore: [ 'site/**', '.github/workflows/website.yml' ]
 
 permissions:
   contents: read
@@ -56,27 +58,8 @@ jobs:
             core.setOutput('flutter', String(flutter));
             core.notice(flutter ? 'Run full Flutter checks' : 'Documentation/assets only: run lightweight checks');
 
-      - name: Verify release documentation
-        run: |
-          python3 scripts/check_release_notes.py
-          python3 scripts/test_release_notes.py
-          python3 scripts/test_github_release_notes.py
-          python3 scripts/test_testflight_release_notes.py
-
-      - name: Verify TestFlight CI configuration
-        run: python3 scripts/test_ios_testflight_ci.py
-
-      - name: Verify CI scope rules
-        run: node --test scripts/test_ci_scope.cjs
-
-      - name: Verify native widget language declarations
-        run: python3 scripts/test_native_l10n.py
-
-      - name: Check iOS release script syntax
-        run: |
-          bash -n scripts/release_ios.sh
-          bash -n scripts/check_ios_toolchain.sh
-          python3 scripts/test_ios_toolchain.py
+      - name: Check release tools, documentation, CI scope and native languages
+        run: bash scripts/check_release_tools.sh
 
   analyze-and-format:
     name: Code Analysis & Format Check
@@ -100,7 +83,7 @@ jobs:
         run: flutter pub get
       
       - name: Verify formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: dart format --output=none --set-exit-if-changed lib test integration_test test_driver
 
       - name: Analyze project source
         run: flutter analyze --no-pub

@@ -29,3 +29,36 @@ test('tags, missing files and truncated comparisons run the full suite', () => {
   assert.equal(needsFlutter(files('README.md'), { incomplete: true }), true);
   assert.equal(needsFlutter([]), true);
 });
+
+test('website, shared images and release docs do not require Flutter', () => {
+  const site = ['site/build.py', 'site/check.sh', 'site/check.mjs', 'site/copy.tsv', 'site/style.css'];
+  assert.equal(needsFlutter(files(...site)), false);
+  assert.equal(needsFlutter(files(...site, 'docs/images/manifest.json', 'site/README.md',
+    'scripts/README.md', 'RELEASE_CHECKLIST.md', '.github/workflows/website.yml')), false);
+  for (const path of ['lib/main.dart', 'ios/Runner/Info.plist', 'scripts/release_ios.sh', 'site-other/file']) {
+    assert.equal(needsFlutter(files(...site, path)), true);
+  }
+  assert.equal(needsFlutter([{ filename: 'site/new.js', previous_filename: 'lib/main.dart' }]), true);
+  assert.equal(needsFlutter(files(...site), { force: true }), true);
+  assert.equal(needsFlutter(files(...site), { incomplete: true }), true);
+});
+
+// Check the workflow triggers too. A skipped workflow never reaches needsFlutter().
+test('website-only pushes and PRs bypass app jobs and release drafts', () => {
+  const { readFileSync } = require('node:fs');
+  const { join } = require('node:path');
+  const triggers = name => readFileSync(join(__dirname, '../.github/workflows', name + '.yml'), 'utf8')
+    .split(/^on:\s*$/m)[1].split(/^permissions:/m)[0];
+  const event = (name, key) => triggers(name).split('\n  ' + key + ':')[1].split(/\n  \w/)[0];
+  for (const key of ['push', 'pull_request']) {
+    assert.match(event('flutter-ci', key), /paths-ignore:.*'site\/\*\*'/);
+    const site = event('website', key);
+    for (const path of ['site/**', 'docs/images/manifest.json', 'docs/images/iphone-17-pro/**',
+      'ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_60@2x.png']) {
+      assert.ok(site.includes("'" + path + "'"), path);
+    }
+  }
+  assert.match(event('release-drafter', 'push'), /paths-ignore:.*'site\/\*\*'/);
+  assert.match(event('flutter-ci', 'push'), /tags:.*'\*\*'/);
+  assert.deepEqual(triggers('ios-testflight').match(/^  \w+:/gm), ['  workflow_dispatch:']);
+});

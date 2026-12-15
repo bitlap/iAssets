@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from check_release_notes import languages
+from ios_testflight_ci import BUILD_PATTERN
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -13,8 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 def render(version, build, language, translations_dir=None):
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
         raise ValueError('Expected a numeric release version')
-    if not re.fullmatch(r'[1-9]\d*', str(build)):
-        raise ValueError('Expected a positive integer build number')
+    if not re.fullmatch(BUILD_PATTERN, str(build)):
+        raise ValueError('Invalid build number')
     registry = dict(languages())
     if language not in registry:
         raise ValueError('Language is not in the app registry')
@@ -22,7 +23,9 @@ def render(version, build, language, translations_dir=None):
     scope = json.loads(profiles.read_text()).get(str(build)) if profiles.exists() else None
     if scope is not None and scope.get('historical'):
         raise ValueError('Historical build: use its original release source commit')
-    include_changelog = scope.get('includeChangelog', True) if scope is not None else True
+    # CI 的三段构建号随 run_number 生成，无需逐个写入 builds.json。
+    # 保留已配置的构建范围及历史整数构建的默认行为。
+    include_changelog = scope.get('includeChangelog', True) if scope is not None else '.' not in str(build)
     if type(include_changelog) is not bool:
         raise ValueError('includeChangelog must be a boolean')
     # 简洁模式复用全语言测试重点，不重复完整更新日志；旧范围须从原提交重建。

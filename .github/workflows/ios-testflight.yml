@@ -1,8 +1,6 @@
 name: iOS TestFlight
 
 on:
-  push:
-    tags: [ 'v*' ]
   workflow_dispatch:
     inputs:
       internal_only:
@@ -35,15 +33,10 @@ jobs:
       - name: Verify version, release scripts and documentation
         run: |
           python3 scripts/ios_testflight_ci.py metadata
-          python3 scripts/test_ios_testflight_ci.py
-          python3 scripts/test_ios_toolchain.py
-          python3 scripts/check_release_notes.py
-          python3 scripts/test_release_notes.py
-          python3 scripts/test_native_l10n.py
-          bash -n scripts/release_ios.sh
-          git diff --check
+          bash scripts/check_release_tools.sh
       - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed .
+      - run: git diff --exit-code -- pubspec.lock
+      - run: dart format --output=none --set-exit-if-changed lib test integration_test test_driver
       - run: flutter analyze --no-pub
       - run: flutter test --no-pub
 
@@ -56,7 +49,7 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
       RELEASE_OUTPUT_DIR: ${{ github.workspace }}/output/testflight
-      INTERNAL_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.internal_only }}
+      INTERNAL_ONLY: ${{ inputs.internal_only }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,14 +86,6 @@ jobs:
           args=()
           if [[ "$INTERNAL_ONLY" == true ]]; then args+=(--internal-testflight); fi
           ./scripts/release_ios.sh "${args[@]}"
-          python3 - <<'PY'
-          import json, os, pathlib
-          path = pathlib.Path(os.environ['RELEASE_OUTPUT_DIR']) / 'evidence.json'
-          evidence = json.loads(path.read_text())
-          evidence['upload_status'] = 'accepted_by_upload_command'
-          evidence['internal_only'] = os.environ['INTERNAL_ONLY'] == 'true'
-          path.write_text(json.dumps(evidence, indent=2) + '\n')
-          PY
       - name: Preserve archive, IPA, symbols and logs
         if: always()
         shell: bash

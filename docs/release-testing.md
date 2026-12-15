@@ -17,6 +17,7 @@
 | 功能 | 检查场景 | 测试入口示例 |
 | --- | --- | --- |
 | iOS 系统评分 | 首次使用满 7 天、启动 8 次和记录数门槛，演示组合排除，同版本限次和跨版本 180 天冷却。检查保存后切页、继续操作及同步冲突时取消请求 | `test/app_review_test.dart`、[评分触发条件](app-store-optimization.md#自然流量与原生评分)。开发版单独验证系统面板，不以 TestFlight 判断展示效果。 |
+| 发布工具与 CI | 官网、文档、混合变更和 tag 的检查范围，手动上传、构建号、各语言说明、签名权限及符号匹配 | [轻量检查](../scripts/check_release_tools.sh)、[触发范围](../scripts/README.md#ci-触发范围)。不上传真实包 |
 | 产品官网 | 三语导航、真实截图、下载地址、七项功能展开和小屏溢出。部署后复核 HTTPS、页面路径和图片 | [构建与浏览器检查](../site/README.md)、`site/check.mjs` |
 | 首次使用与演示组合 | 新安装与升级区分、设置入口、跳过与关闭、股票/派息/资产练习、退出清除、真实记录与 Pro 权益隔离；深浅主题、33 语言窄屏及平板大字体 | `test/first_use_demo_test.dart`、`integration_test/guide_capture_test.dart`；另做 TestFlight 首装/升级与实际设备验证 |
 | 平仓记录与股息筛选 | 全部卖出、同一证券重新开仓、补记股息、并发归档、删除与旧数据保护、格式 3 往返、缺失与空归档的区别及损坏备份保护。核对年度统计与股息记录的状态范围、市场筛选、窄屏和大字体 | `test/closed_position_test.dart`、`test/closed_position_page_test.dart`、`test/stock_close_widget_test.dart`、`test/global_stock_widgets_test.dart`、`test/ui_consistency_test.dart` |
@@ -35,7 +36,7 @@
 | 定期本息转存 | 33 语言预填、实际银行金额/新利率、到期限制、取消、免费超额记录更新、保存失败重试、单笔落盘与金额汇总 | `test/time_deposit_rollover_test.dart`；另做真机到期转存验收 |
 | 数字币 | 普通/带单账户、只读权限、现货/合约、估值不完整、断网和缓存保留 | `test/crypto/exchange_client_test.dart`、`test/crypto/crypto_store_test.dart`、`test/crypto/crypto_widgets_test.dart` |
 | 汇率与数字输入 | 成功请求时间持久化，缓存/失败不前移更新时间、源日期过期判断；币种换算、旧单位兼容、本地小数/数字、非法输入和回填后保存 | `test/utils/currency_profit_test.dart`、`test/currency_popup_layout_test.dart`（首页与表单的汇率副标题、回调和滚动）、`test/native_currency_widgets_test.dart`、`test/localized_number_input_test.dart`、`test/localized_financial_forms_test.dart` |
-| 存储、同步与备份 | 原子提交、版本合并/删除、旧数据迁移、持久待同步任务、回退保护、坏副本、上一版本恢复、导入导出及保留内部文件 | `test/services/serde_test.dart`、`test/services/atomic_document_test.dart`、`test/services/atomic_process_crash_test.dart`、`test/services/replicated_document_test.dart`、`test/services/reliable_storage_sync_test.dart`、`test/services/backup_service_test.dart`；另做真实 iCloud 多设备验收 |
+| 存储、同步与备份 | 原子提交、版本合并/删除、旧数据迁移、持久待同步任务、回退保护、坏副本、上一版本恢复、导入导出及保留内部文件。按[备份规则](sync-storage.md)验证格式 1、2、3，区分缺少归档和空数组 | `test/services/serde_test.dart`、`test/services/atomic_document_test.dart`、`test/services/atomic_process_crash_test.dart`、`test/services/replicated_document_test.dart`、`test/services/reliable_storage_sync_test.dart`、`test/services/backup_service_test.dart`；另做真实 iCloud 多设备验收 |
 | 并发交易与转存 | 两台离线设备卖出引起股数不足、原记录保留、选择后的复合校验和不复现；同一期自动转存只有一条活动 | `test/services/sync_business_safety_test.dart`；真实两设备另验 |
 | 账号切换 | 切换后不上传、不读入、保留本机；明确确认才合并，深浅主题/小屏大字 | `test/services/sync_account_boundary_test.dart`、`test/sync_account_recovery_ui_test.dart`、`ios/RunnerTests/RunnerTests.swift`；原生注入令牌与容器模拟不替代实际 Apple 账号切换 |
 | 整包导入事务 | 后段失败回滚所有数据组及原备份、SIGKILL 后读取前恢复、与设置和资产保存并发无死锁 | `test/services/storage_transaction_test.dart`、`test/services/backup_import_transaction_test.dart`、`test/support/import_crash_worker.dart` |
@@ -51,6 +52,8 @@
 | 设置与外部入口 | 设置持久化、主题/排序、反馈、GitHub 链接和帮助内容 | `test/services/settings_service_test.dart`、`test/services/settings_locale_test.dart`、`test/help_dialog_style_test.dart`、`test/option_components_test.dart`（选项行高度、主次按钮尺寸、选中图标颜色及大字体换行）；另做链接和操作实测 |
 
 本地事务与同步新增测试见 `test/services/atomic_document_test.dart`、`atomic_process_crash_test.dart`、`replicated_document_test.dart`、`reliable_storage_sync_test.dart` 及 `test/sync_recovery_page_test.dart`。覆盖实际 SIGKILL、跨 isolate 顺序、删除标记、损坏校验、旧版本页面保存及显式恢复；真实双设备仍须另验。协议和迁移边界见[同步、保存与恢复](sync-storage.md)。
+
+涉及共享功能时，交叉检查首装与升级、空数据与大数据、免费额度边界与 Pro、弱网与离线。模拟外部接口超时、返回缺失和损坏文件，确认已有金额及缓存不被清零，失败可重试。检查演示数据隔离、评分与通知授权不打断保存，日志和后台预览无敏感内容。
 
 ## 设备与语言矩阵
 
