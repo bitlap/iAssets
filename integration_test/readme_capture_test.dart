@@ -8,6 +8,8 @@ import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/crypto/crypto_models.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/deposit_reminders.dart';
+import 'package:assets/widgets/asset/reminder_page.dart';
 import 'package:assets/services/serde/closed_position.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/utils/center_toast.dart';
@@ -34,13 +36,21 @@ import 'package:assets/utils/logo_cacher.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
-  testWidgets('采集六个白色展示页面：简体、英文与繁体', (tester) async {
+  testWidgets('采集八个白色展示页面：简体、英文与繁体', (tester) async {
     if (!const bool.fromEnvironment('IASSETS_README_CAPTURE')) {
       fail('请使用专用 README 截图脚本');
     }
     const captureLanguage = String.fromEnvironment('IASSETS_README_LANGUAGE');
     const simplified = captureLanguage == L10n.langZh;
     binding.testTextInput.register();
+    // Never request real notification permissions or schedule demo deposits.
+    var reminders = (ReminderSettings()..enabled = true).encode();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(DepositReminders.channel, (call) async {
+          if (call.method == 'read') return reminders;
+          if (call.method == 'write') reminders = call.arguments;
+          return true;
+        });
     final directory = await getApplicationDocumentsDirectory();
     final now = DateTime.now();
     const prices = {
@@ -224,6 +234,15 @@ void main() {
             startDate: DateTime(now.year, now.month - 2, 1),
             durationMonths: 12,
           ),
+          TimeDeposit(
+            id: 'readme-deposit-eur',
+            name: simplified ? '旅行储蓄' : 'Travel fund',
+            currency: 'EUR',
+            principal: 6000,
+            annualRate: 2.1,
+            startDate: DateTime(now.year, now.month - 5, 12),
+            durationMonths: 6,
+          ),
           CurrentAccount(
             id: 'readme-bank',
             name: simplified ? '银行账户' : 'Bank account',
@@ -378,6 +397,22 @@ void main() {
             await tester.pumpAndSettle();
           }
           await capture('$prefix-light-assets');
+          await tester.tap(find.byIcon(Icons.help_outline).hitTestable().first);
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(L10n.t('fxCurrency')));
+          await tester.pumpAndSettle();
+          await capture('$prefix-light-currency');
+          Navigator.of(tester.element(find.text(L10n.t('fxCurrency')))).pop();
+          await tester.pumpAndSettle();
+          final navigator = Navigator.of(tester.element(cash));
+          navigator.push(
+            MaterialPageRoute<void>(builder: (_) => const ReminderPage()),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text(L10n.t('reminderLead')), findsWidgets);
+          await capture('$prefix-light-reminders');
+          navigator.pop();
+          await tester.pumpAndSettle();
           tester
               .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
               .onSelected(0);

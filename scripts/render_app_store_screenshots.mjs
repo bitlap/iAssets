@@ -37,7 +37,7 @@ try {
       }));
       if (entry.device.includes('ipad') && language !== 'en') document.querySelector('h1 span').textContent += '，';
       document.querySelector('.caption').textContent = text.caption;
-      document.querySelector('.number').textContent = `${String(order.indexOf(entry.scene) + 1).padStart(2, '0')} / 06`;
+      document.querySelector('.number').textContent = `${String(order.indexOf(entry.scene) + 1).padStart(2, '0')} / ${String(order.length).padStart(2, '0')}`;
     }, { text, icon, source, entry, language, order: copy.order });
     await page.evaluate(async () => {
       await document.fonts.ready;

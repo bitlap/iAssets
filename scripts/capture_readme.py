@@ -28,7 +28,7 @@ def main():
     subprocess.run(['xcrun', 'simctl', 'status_bar', args.device, 'override', '--time', '9:41', '--dataNetwork', 'wifi', '--wifiMode', 'active', '--wifiBars', '3', '--batteryState', 'charged', '--batteryLevel', '100'], check=True)
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    command = ['flutter', 'drive', '--no-pub', '--dart-define=IASSETS_README_CAPTURE=true', '--dart-define=IASSETS_README_REVISION=7', '--driver=test_driver/ui_capture_driver.dart', '--target=integration_test/readme_capture_test.dart', '-d', args.device]
+    command = ['flutter', 'drive', '--no-pub', '--dart-define=IASSETS_README_CAPTURE=true', '--dart-define=IASSETS_README_REVISION=8', '--driver=test_driver/ui_capture_driver.dart', '--target=integration_test/readme_capture_test.dart', '-d', args.device]
     if args.language:
         command.append('--dart-define=IASSETS_README_LANGUAGE=' + args.language)
         languages = (args.language,)
@@ -53,10 +53,11 @@ def main():
         code = process.wait()
     if code:
         raise SystemExit(code)
-    expected = len(languages) * 6
+    scenes = json.loads((root / 'scripts/app_store/screenshots.json').read_text())['order']
+    expected = len(languages) * len(scenes)
     expected_names = {f'{language}-light-{scene}'
                       for language in languages
-                      for scene in ('analysis-calendar', 'analysis-annual', 'analysis-holdings', 'stocks', 'crypto', 'assets')}
+                      for scene in scenes}
     if set(names) != expected_names:
         raise RuntimeError('采集场景、语言或主题不符合展示清单')
     if len(names) != expected:
