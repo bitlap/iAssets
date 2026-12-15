@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
+  "incomeEmpty": "Inga inkomster planerade den här dagen",
+  "incomeReview": "Att granska",
+  "incomeAll": "Alla inkomster",
+  "incomePending": "Beräknat, ej registrerat",
+  "incomeReceived": "Registrerat denna månad",
+  "incomeActual": "Faktisk ränta",
+  "incomeRegister": "Registrera ränta",
+  "incomeDate": "Räntedatum",
+  "incomeDestination": "Räntan betalas till",
+  "incomeMaturity": "Förfallodag",
+  "incomeAsset": "Visa tillgång",
+  "incomeNote":
+      "Endast ränta utan kapitalbelopp. Registrering ökar inte de totala tillgångarna.",
+  "reminderTitle": "Påminnelser om förfall",
+  "reminderLead": "Dagar i förväg",
+  "reminderDay": "På förfallodagen",
+  "reminderTime": "Påminnelsetid",
+  "reminderRenew": "Inkludera automatiska förnyelser",
+  "reminderUpcoming": "Kommande påminnelser",
+  "reminderEmpty": "Inga planerade påminnelser",
+  "reminderPreview": "Förhandsvisning på låsskärmen",
+  "reminderFollow": "Använd allmänna inställningar",
+  "reminderOff": "Tysta denna insättning",
+  "reminderPrivacy": "Endast på denna enhet, utan banknamn och belopp.",
+  "reminderAllow": "Tillåt notiser i systeminställningarna",
+  "reminderBody": "Kontrollera insättningar som förfaller {date}.",
+  "fxType": "Efter typ",
+  "fxCurrency": "Efter valuta",
+  "fxExposure":
+      "Efter noteringsvaluta. Kryptotillgångar visas separat från USD-saldon.",
+  "fxScenario": "Valutakursscenario",
+  "fxNote":
+      "Visar endast effekten på det omräknade totalbeloppet. Räknas inte som avkastning.",
   "depositMonthlySummary": "Genomsnittlig inlåningsränta per månad",
   "depositIncome": "Ränta på fasträntekonton",
   "depositMonthlyAverage": "Månadsgenomsnitt",
@@ -899,10 +932,10 @@ const Map<String, String> stringsSv = {
   "positionPerformanceHint":
       "Positionens resultat använder den korrigerade kostnaden. Avkastningsgrafer och dagens resultat utesluter bokföringsändringar från positionskorrigeringar.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analys",
   "analysisSubtitle": "Utdelningar och aktieinnehav",
-  "analysisCalendar": "Utdelningskalender",
+  "analysisCalendar": "Inkomstkalender",
   "analysisAnnual": "Årlig statistik",
   "analysisHoldings": "Innehavsanalys",
   "analysisReceived": "Bokförda utdelningar",

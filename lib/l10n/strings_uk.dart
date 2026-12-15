@@ -1,6 +1,38 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsUk = {
+  "incomeEmpty": "На цей день надходжень не заплановано",
+  "incomeReview": "Потребують перевірки",
+  "incomeAll": "Усі доходи",
+  "incomePending": "Прогноз без запису",
+  "incomeReceived": "Записано за місяць",
+  "incomeActual": "Фактичні відсотки",
+  "incomeRegister": "Записати відсотки",
+  "incomeDate": "Дата виплати",
+  "incomeDestination": "Куди зараховано відсотки",
+  "incomeMaturity": "Дата погашення",
+  "incomeAsset": "Відкрити актив",
+  "incomeNote":
+      "Лише відсотки без основної суми. Запис не збільшує загальну суму активів.",
+  "reminderTitle": "Нагадування про вклади",
+  "reminderLead": "За скільки днів",
+  "reminderDay": "У день погашення",
+  "reminderTime": "Час нагадування",
+  "reminderRenew": "Включати автопродовження",
+  "reminderUpcoming": "Найближчі нагадування",
+  "reminderEmpty": "Немає нагадувань",
+  "reminderPreview": "На замкненому екрані",
+  "reminderFollow": "Загальні налаштування",
+  "reminderOff": "Не нагадувати про цей вклад",
+  "reminderPrivacy": "Лише на цьому пристрої, без назв банків і сум.",
+  "reminderAllow": "Дозволити сповіщення в системних налаштуваннях",
+  "reminderBody": "Перевірте вклади з датою погашення {date}.",
+  "fxType": "За типом",
+  "fxCurrency": "За валютою",
+  "fxExposure": "За валютою номіналу. Криптовалюти окремо від коштів у USD.",
+  "fxScenario": "Зміна курсу",
+  "fxNote":
+      "Показано лише вплив на перераховану суму. Не враховується в дохідності.",
   "depositMonthlySummary": "Середні відсотки за вкладами на місяць",
   "depositIncome": "Відсотки за вкладами",
   "depositMonthlyAverage": "У середньому за місяць",
@@ -896,10 +928,10 @@ const Map<String, String> stringsUk = {
   "positionPerformanceHint":
       "Прибуток і збиток позиції обчислюються за скоригованою вартістю. Графіки дохідності та результат за сьогодні не враховують облікові зміни від коригувань позиції.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Аналіз",
   "analysisSubtitle": "Дивіденди та пакет акцій",
-  "analysisCalendar": "Дивідендний календар",
+  "analysisCalendar": "Календар доходів",
   "analysisAnnual": "Річна статистика",
   "analysisHoldings": "Аналіз холдингів",
   "analysisReceived": "Зареєстровані виплати дивідендів",

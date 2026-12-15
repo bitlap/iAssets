@@ -1,3 +1,4 @@
+import UserNotifications
 import BackgroundTasks
 import Flutter
 import UIKit
@@ -17,6 +18,32 @@ import workmanager_apple
     pendingWidgetDestination = "assets"
     widgetNavigationChannel?.invokeMethod("openDestination", arguments: "assets")
     return true
+  }
+
+  override func userNotificationCenter(
+    _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+    withCompletionHandler completionHandler: @escaping () -> Void
+  ) {
+    let request = response.notification.request
+    if request.identifier.hasPrefix(MaturityNotifications.prefix),
+       let dates = request.content.userInfo["dates"] as? String {
+      pendingWidgetDestination = "income:" + dates
+      widgetNavigationChannel?.invokeMethod("openDestination", arguments: pendingWidgetDestination)
+      completionHandler()
+    } else {
+      super.userNotificationCenter(center, didReceive: response, withCompletionHandler: completionHandler)
+    }
+  }
+
+  override func userNotificationCenter(
+    _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+  ) {
+    if notification.request.identifier.hasPrefix(MaturityNotifications.prefix) {
+      completionHandler([.banner, .sound])
+    } else {
+      super.userNotificationCenter(center, willPresent: notification, withCompletionHandler: completionHandler)
+    }
   }
 
   override func application(
@@ -53,6 +80,13 @@ import workmanager_apple
     flutterEngine = FlutterEngine(name: "assets engine")
     flutterEngine.run()
     GeneratedPluginRegistrant.register(with: flutterEngine)
+
+    UNUserNotificationCenter.current().delegate = self
+    let reminderChannel = FlutterMethodChannel(
+      name: "org.bitlap.assets/deposit-reminders", binaryMessenger: flutterEngine.binaryMessenger)
+    reminderChannel.setMethodCallHandler { call, result in
+      Task { @MainActor in await MaturityNotifications.handle(call, result) }
+    }
 
     let iCloudChannel = FlutterMethodChannel(
       name: "org.bitlap.assets/icloud",
@@ -581,5 +615,62 @@ enum StorageCloudBridge {
       }
     }
     return ["protocol": 1, "pending": pending]
+  }
+}
+
+/// Local reminders carry maturity dates and opaque keys, never balances or account names.
+private enum MaturityNotifications {
+  static let prefix = "iAssets.maturity."
+  private static let key = "deposit.reminders.v1"
+
+  @MainActor static func handle(_ call: FlutterMethodCall, _ result: @escaping FlutterResult) async {
+    let center = UNUserNotificationCenter.current()
+    do {
+      switch call.method {
+      case "read":
+        result(UserDefaults.standard.string(forKey: key))
+      case "write":
+        guard let value = call.arguments as? String else { throw CocoaError(.coderInvalidValue) }
+        UserDefaults.standard.set(value, forKey: key)
+        result(nil)
+      case "authorized":
+        let status = await center.notificationSettings().authorizationStatus
+        result(status == .authorized || status == .provisional || status == .ephemeral)
+      case "request":
+        result(try await center.requestAuthorization(options: [.alert, .sound]))
+      case "settings":
+        result(await UIApplication.shared.open(URL(string: UIApplication.openNotificationSettingsURLString)!))
+      case "schedule":
+        guard let rows = call.arguments as? [[String: String]] else { throw CocoaError(.coderInvalidValue) }
+        let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
+        var requests = [UNNotificationRequest]()
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS"
+        for row in rows {
+          guard let time = row["time"], let date = formatter.date(from: time),
+            let body = row["body"], let dates = row["dates"] else { throw CocoaError(.coderInvalidValue) }
+          if date <= Date() { continue }
+          let content = UNMutableNotificationContent()
+          content.title = "iAssets"
+          content.body = body
+          content.sound = .default
+          content.userInfo = ["dates": dates]
+          var components = formatter.calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+          components.calendar = Calendar(identifier: .gregorian)
+          let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+          let id = prefix + time
+          requests.append(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        }
+        let keep = Set(requests.map(\.identifier))
+        center.removePendingNotificationRequests(withIdentifiers: old.filter { !keep.contains($0) })
+        for request in requests { try await center.add(request) }
+        result(nil)
+      default: result(FlutterMethodNotImplemented)
+      }
+    } catch {
+      result(FlutterError(code: "maturity", message: error.localizedDescription, details: nil))
+    }
   }
 }

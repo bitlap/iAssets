@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDe = {
+  "incomeEmpty": "Für diesen Tag sind keine Einnahmen geplant",
+  "incomeReview": "Zu prüfen",
+  "incomeAll": "Alle Einnahmen",
+  "incomePending": "Geschätzt, nicht erfasst",
+  "incomeReceived": "Diesen Monat erfasst",
+  "incomeActual": "Tatsächliche Zinsen",
+  "incomeRegister": "Zinsen erfassen",
+  "incomeDate": "Zinsdatum",
+  "incomeDestination": "Zinsverwendung",
+  "incomeMaturity": "Fälligkeit",
+  "incomeAsset": "Anlage anzeigen",
+  "incomeNote":
+      "Nur Zinsen ohne Kapital. Die Erfassung erhöht das Gesamtvermögen nicht.",
+  "reminderTitle": "Fälligkeitserinnerungen",
+  "reminderLead": "Tage im Voraus",
+  "reminderDay": "Am Fälligkeitstag",
+  "reminderTime": "Uhrzeit",
+  "reminderRenew": "Automatische Verlängerungen einbeziehen",
+  "reminderUpcoming": "Nächste Erinnerungen",
+  "reminderEmpty": "Keine anstehenden Erinnerungen",
+  "reminderPreview": "Sperrbildschirmvorschau",
+  "reminderFollow": "Globale Einstellungen",
+  "reminderOff": "Für diese Anlage ausschalten",
+  "reminderPrivacy": "Nur auf diesem Gerät, ohne Banknamen und Beträge.",
+  "reminderAllow": "Mitteilungen in den Systemeinstellungen erlauben",
+  "reminderBody": "Bitte die am {date} fälligen Einlagen prüfen.",
+  "fxType": "Nach Art",
+  "fxCurrency": "Nach Währung",
+  "fxExposure":
+      "Nach Nennwährung gruppiert. Kryptowerte sind vom USD-Bestand getrennt.",
+  "fxScenario": "Wechselkursszenario",
+  "fxNote":
+      "Nur die Auswirkung auf den umgerechneten Gesamtwert wird gezeigt. Sie zählt nicht zur Rendite.",
   "depositMonthlySummary": "Ø Festgeldzinsen pro Monat",
   "depositIncome": "Festgeldzinsen",
   "depositMonthlyAverage": "Ø Zinsen pro Monat",
@@ -920,10 +953,10 @@ const Map<String, String> stringsDe = {
   "positionPerformanceHint":
       "Der Positionsgewinn/-verlust verwendet die korrigierten Kosten. Renditekurven und der heutige Gewinn/Verlust schließen buchhalterische Änderungen durch Positionskorrekturen aus.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Dividenden und Aktienbestände",
-  "analysisCalendar": "Dividendenkalender",
+  "analysisCalendar": "Einnahmenkalender",
   "analysisAnnual": "Jährliche Statistiken",
   "analysisHoldings": "Bestandsanalyse",
   "analysisReceived": "Erfasste Dividendenzahlungen",

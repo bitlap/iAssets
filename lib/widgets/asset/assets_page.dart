@@ -1,3 +1,5 @@
+import 'reminder_page.dart';
+import '../../models/stock_model.dart';
 import '../../utils/deposit_income.dart';
 import '../common/demo_scope.dart';
 import '../../services/serde/reliable_asset_store.dart';
@@ -40,9 +42,11 @@ import 'asset_category_sheet.dart';
 import '../../services/pro_service.dart';
 import '../pro/pro_page.dart';
 
-enum _AssetCardAction { rollover, changeCategory }
+enum _AssetCardAction { rollover, reminder, changeCategory }
 
 class AssetsPage extends StatefulWidget {
+  final List<StockModel> stocks;
+  final ValueChanged<int>? onViewTab;
   final double stockTotalValue;
   final bool stockUsesExchangeRates;
   final double cryptoTotalValue;
@@ -57,6 +61,8 @@ class AssetsPage extends StatefulWidget {
   const AssetsPage({
     super.key,
     required this.stockTotalValue,
+    this.stocks = const [],
+    this.onViewTab,
     this.stockUsesExchangeRates = false,
     this.cryptoTotalValue = 0,
     this.cryptoIncomplete = false,
@@ -663,6 +669,20 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     ),
   );
 
+  Future<void> openDeposit(String id) async {
+    await _load(preserveExpansion: true);
+    if (!mounted) return;
+    final d = _assets
+        .whereType<TimeDeposit>()
+        .where((a) => a.id == id)
+        .firstOrNull;
+    if (d != null) {
+      _onEditTD(d);
+    } else {
+      CenterToast.error(context, L10n.t('analysisUnavailable'));
+    }
+  }
+
   void _onEditTD(TimeDeposit td) => _openDialog<TimeDeposit>(
     showTimeDepositDialog(
       context,
@@ -891,6 +911,12 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
               SliverToBoxAdapter(
                 child: AssetHeader(
                   usesExchangeRates: _usesExchangeRates,
+                  assets: _assets,
+                  stocks: widget.stocks,
+                  onViewTab: widget.onViewTab,
+                  onViewAsset: (a) {
+                    if (mounted && _assets.contains(a)) _assetInfo(a).$3();
+                  },
                   deposits: _assets.whereType<TimeDeposit>().toList(),
                   totalAssets: _totalAssets,
                   stockTotalValue: widget.stockTotalValue,
@@ -1146,49 +1172,47 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     );
   }
 
+  (String, double, VoidCallback) _assetInfo(AssetBase asset) => switch (asset) {
+    CashAccount cash => (
+      cash.name.isNotEmpty
+          ? cash.name
+          : AssetConfig.defaultNameCash.replaceAll('{currency}', cash.currency),
+      cash.balance,
+      () => _onEditCash(cash),
+    ),
+    TimeDeposit td => (
+      td.name.isNotEmpty ? td.name : AssetConfig.defaultNameTD,
+      td.totalValue,
+      () => _onEditTD(td),
+    ),
+    WealthProduct wp => (
+      wp.name.isNotEmpty ? wp.name : AssetConfig.defaultNameWP,
+      wp.totalValue,
+      () => _onEditWP(wp),
+    ),
+    CurrentAccount account => (
+      account.name.isNotEmpty
+          ? account.name
+          : AssetConfig.defaultNameCurrent.replaceAll(
+              '{currency}',
+              account.currency,
+            ),
+      account.balance,
+      () => _onEditCurrent(account),
+    ),
+    ProvidentFundAccount account => (
+      account.name.isNotEmpty
+          ? account.name
+          : AssetConfig.defaultNameProvidentFund.replaceAll(
+              '{currency}',
+              account.currency,
+            ),
+      account.balance,
+      () => _onEditProvidentFund(account),
+    ),
+  };
   Widget _buildAssetCard(AssetBase asset, int index) {
-    final (name, value, onTap) = switch (asset) {
-      CashAccount cash => (
-        cash.name.isNotEmpty
-            ? cash.name
-            : AssetConfig.defaultNameCash.replaceAll(
-                '{currency}',
-                cash.currency,
-              ),
-        cash.balance,
-        () => _onEditCash(cash),
-      ),
-      TimeDeposit td => (
-        td.name.isNotEmpty ? td.name : AssetConfig.defaultNameTD,
-        td.totalValue,
-        () => _onEditTD(td),
-      ),
-      WealthProduct wp => (
-        wp.name.isNotEmpty ? wp.name : AssetConfig.defaultNameWP,
-        wp.totalValue,
-        () => _onEditWP(wp),
-      ),
-      CurrentAccount account => (
-        account.name.isNotEmpty
-            ? account.name
-            : AssetConfig.defaultNameCurrent.replaceAll(
-                '{currency}',
-                account.currency,
-              ),
-        account.balance,
-        () => _onEditCurrent(account),
-      ),
-      ProvidentFundAccount account => (
-        account.name.isNotEmpty
-            ? account.name
-            : AssetConfig.defaultNameProvidentFund.replaceAll(
-                '{currency}',
-                account.currency,
-              ),
-        account.balance,
-        () => _onEditProvidentFund(account),
-      ),
-    };
+    final (name, value, onTap) = _assetInfo(asset);
     String? detail;
     Color? detailColor;
     if (asset is TimeDeposit) {
@@ -1217,6 +1241,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context,
     ).style.merge(TextStyles.bodyRegular);
     final canChangeCategory = _moveDestinations(asset).isNotEmpty;
+    final canRemind = asset is TimeDeposit && _demo == null;
     final canRollover =
         asset is TimeDeposit &&
         !DateUtils.dateOnly(
@@ -1253,7 +1278,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       createdAt: asset.createdAt,
       updatedAt: asset.updatedAt,
       onTap: onTap,
-      trailing: !canRollover && !canChangeCategory
+      trailing: !canRemind && !canRollover && !canChangeCategory
           ? null
           : SizedBox(
               height: 20,
@@ -1270,12 +1295,16 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 menuPadding: const EdgeInsets.symmetric(vertical: 4),
                 constraints: appTextMenuConstraints(context, [
                   if (canRollover) AssetConfig.depositRollover,
+                  if (canRemind) L10n.t('reminderTitle'),
                   if (canChangeCategory) AssetConfig.categoryMove,
                 ], menuTextStyle),
                 onSelected: (action) {
                   if (action == _AssetCardAction.rollover &&
                       asset is TimeDeposit) {
                     _onRolloverTD(asset);
+                  } else if (action == _AssetCardAction.reminder &&
+                      asset is TimeDeposit) {
+                    showDepositReminder(context, asset);
                   } else if (action == _AssetCardAction.changeCategory) {
                     _onChangeCategory(asset);
                   }
@@ -1291,6 +1320,19 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                       ),
                       child: Text(
                         AssetConfig.depositRollover,
+                        style: menuTextStyle,
+                      ),
+                    ),
+                  if (canRemind)
+                    PopupMenuItem<Object>(
+                      value: _AssetCardAction.reminder,
+                      height: 48,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      child: Text(
+                        L10n.t('reminderTitle'),
                         style: menuTextStyle,
                       ),
                     ),

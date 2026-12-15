@@ -1,6 +1,37 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "incomeEmpty": "এই দিনের জন্য কোনো আয় নির্ধারিত নেই",
+  "incomeReview": "যাচাই বাকি",
+  "incomeAll": "সব আয়",
+  "incomePending": "আনুমানিক, লেখা হয়নি",
+  "incomeReceived": "এ মাসে নথিভুক্ত",
+  "incomeActual": "প্রকৃত সুদ",
+  "incomeRegister": "সুদ নথিভুক্ত করুন",
+  "incomeDate": "প্রদানের তারিখ",
+  "incomeDestination": "সুদের গন্তব্য",
+  "incomeMaturity": "মেয়াদপূর্তির তারিখ",
+  "incomeAsset": "সম্পদ দেখুন",
+  "incomeNote": "শুধু সুদ, আসল বাদে। নথিভুক্ত করলে মোট সম্পদ বাড়ে না।",
+  "reminderTitle": "মেয়াদপূর্তির স্মারক",
+  "reminderLead": "কত দিন আগে",
+  "reminderDay": "মেয়াদপূর্তির দিন",
+  "reminderTime": "স্মারকের সময়",
+  "reminderRenew": "স্বয়ংক্রিয় নবায়ন অন্তর্ভুক্ত করুন",
+  "reminderUpcoming": "আসন্ন স্মারক",
+  "reminderEmpty": "কোনো আসন্ন স্মারক নেই",
+  "reminderPreview": "লক স্ক্রিনের পূর্বরূপ",
+  "reminderFollow": "সাধারণ সেটিংস ব্যবহার করুন",
+  "reminderOff": "এই আমানতের স্মারক বন্ধ রাখুন",
+  "reminderPrivacy": "শুধু এই ডিভাইসে, ব্যাংকের নাম ও অঙ্ক ছাড়া।",
+  "reminderAllow": "সিস্টেম সেটিংসে বিজ্ঞপ্তির অনুমতি দিন",
+  "reminderBody": "{date} তারিখে মেয়াদপূর্তি হওয়া আমানত দেখুন।",
+  "fxType": "ধরন অনুযায়ী",
+  "fxCurrency": "মুদ্রা অনুযায়ী",
+  "fxExposure":
+      "মূল্য নির্ধারণের মুদ্রা অনুযায়ী। ক্রিপ্টো USD ব্যালেন্স থেকে আলাদা।",
+  "fxScenario": "বিনিময় হারের প্রভাব",
+  "fxNote": "শুধু রূপান্তরিত মোটের পরিবর্তন দেখায়। রিটার্নে গণনা করা হয় না।",
   "depositMonthlySummary": "আমানতের গড় মাসিক সুদ",
   "depositIncome": "মেয়াদি আমানতের সুদ",
   "depositMonthlyAverage": "গড় মাসিক সুদ",
@@ -888,10 +919,10 @@ const Map<String, String> stringsBn = {
   "positionPerformanceHint":
       "পজিশনের লাভ-ক্ষতি সংশোধিত খরচ দিয়ে হিসাব করা হয়। রিটার্ন চার্ট ও আজকের লাভ-ক্ষতিতে পজিশন সংশোধনের হিসাবগত পরিবর্তন ধরা হয় না।",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "বিশ্লেষণ",
   "analysisSubtitle": "লভ্যাংশ এবং স্টক হোল্ডিং",
-  "analysisCalendar": "লভ্যাংশ ক্যালেন্ডার",
+  "analysisCalendar": "আয়ের ক্যালেন্ডার",
   "analysisAnnual": "বার্ষিক পরিসংখ্যান",
   "analysisHoldings": "হোল্ডিংস বিশ্লেষণ",
   "analysisReceived": "রেকর্ডকৃত লভ্যাংশ প্রদান",

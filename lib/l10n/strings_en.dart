@@ -1,5 +1,39 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "incomeEmpty": "No income scheduled for this day",
+  "incomeReview": "To review",
+  "incomeAll": "All income",
+  "incomePending": "Estimated, unrecorded",
+  "incomeReceived": "Recorded this month",
+  "incomeActual": "Actual interest",
+  "incomeRegister": "Record interest",
+  "incomeDate": "Interest date",
+  "incomeDestination": "Interest paid to",
+  "incomeMaturity": "Maturity date",
+  "incomeAsset": "View asset",
+  "incomeNote":
+      "Interest only, excluding principal. Recording it does not increase total assets.",
+  "reminderTitle": "Maturity reminders",
+  "reminderLead": "Days in advance",
+  "reminderDay": "On maturity day",
+  "reminderTime": "Reminder time",
+  "reminderRenew": "Include automatic renewals",
+  "reminderUpcoming": "Upcoming reminders",
+  "reminderEmpty": "No upcoming reminders",
+  "reminderPreview": "Lock screen preview",
+  "reminderFollow": "Use global settings",
+  "reminderOff": "Mute this deposit",
+  "reminderPrivacy":
+      "Notifications stay on this device and omit bank names and amounts.",
+  "reminderAllow": "Allow notifications in system settings",
+  "reminderBody": "Check your deposits maturing on {date}.",
+  "fxType": "By type",
+  "fxCurrency": "By currency",
+  "fxExposure":
+      "Grouped by currency of denomination. Crypto is separate from USD holdings.",
+  "fxScenario": "FX scenario",
+  "fxNote":
+      "Only the converted total changes in this scenario. It does not count as a return.",
   "depositMonthlySummary": "Avg. monthly deposit interest",
   "depositIncome": "Time deposit interest",
   "depositMonthlyAverage": "Avg. monthly interest",
@@ -923,10 +957,10 @@ const Map<String, String> stringsEn = {
   "positionPerformanceHint":
       "Position P&L uses the corrected cost. Return charts and today’s P&L exclude accounting changes from position adjustments.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analysis",
   "analysisSubtitle": "Dividends and stock holdings",
-  "analysisCalendar": "Dividend calendar",
+  "analysisCalendar": "Income calendar",
   "analysisAnnual": "Annual statistics",
   "analysisHoldings": "Holdings analysis",
   "analysisReceived": "Recorded dividend payments",

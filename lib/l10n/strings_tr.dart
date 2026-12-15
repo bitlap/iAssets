@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
+  "incomeEmpty": "Bu gün için planlanan gelir yok",
+  "incomeReview": "Kontrol edilecek",
+  "incomeAll": "Tüm gelirler",
+  "incomePending": "Kaydedilmemiş tahmin",
+  "incomeReceived": "Bu ay kaydedilen",
+  "incomeActual": "Gerçek faiz",
+  "incomeRegister": "Faizi kaydet",
+  "incomeDate": "Faiz ödeme tarihi",
+  "incomeDestination": "Faiz aktarımı",
+  "incomeMaturity": "Vade tarihi",
+  "incomeAsset": "Varlığı görüntüle",
+  "incomeNote":
+      "Anapara hariç yalnızca faiz gösterilir. Kayıt toplam varlıkları artırmaz.",
+  "reminderTitle": "Vade hatırlatıcıları",
+  "reminderLead": "Kaç gün önce",
+  "reminderDay": "Vade gününde",
+  "reminderTime": "Hatırlatma saati",
+  "reminderRenew": "Otomatik yenilemeleri dahil et",
+  "reminderUpcoming": "Yaklaşan hatırlatmalar",
+  "reminderEmpty": "Yaklaşan hatırlatma yok",
+  "reminderPreview": "Kilit ekranı önizlemesi",
+  "reminderFollow": "Genel ayarları kullan",
+  "reminderOff": "Bu mevduatı sessize al",
+  "reminderPrivacy": "Yalnızca bu cihazda, banka adı ve tutar olmadan.",
+  "reminderAllow": "Sistem ayarlarından bildirimlere izin verin",
+  "reminderBody": "Vadesi {date} tarihinde dolan mevduatları kontrol edin.",
+  "fxType": "Türe göre",
+  "fxCurrency": "Para birimine göre",
+  "fxExposure":
+      "Fiyatlandırma para birimine göre gruplanır. Kripto varlıklar USD bakiyesinden ayrıdır.",
+  "fxScenario": "Kur senaryosu",
+  "fxNote":
+      "Yalnızca çevrilmiş toplama etkisi gösterilir. Getiriye dahil edilmez.",
   "depositMonthlySummary": "Aylık ortalama mevduat faizi",
   "depositIncome": "Vadeli mevduat faizi",
   "depositMonthlyAverage": "Aylık ortalama",
@@ -897,10 +930,10 @@ const Map<String, String> stringsTr = {
   "positionPerformanceHint":
       "Pozisyon kâr/zararı düzeltilmiş maliyeti kullanır. Getiri grafikleri ve bugünkü kâr/zarar, pozisyon düzeltmelerinin muhasebe farklarını içermez.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analiz",
   "analysisSubtitle": "Temettüler ve stoklar",
-  "analysisCalendar": "Temettü takvimi",
+  "analysisCalendar": "Gelir takvimi",
   "analysisAnnual": "Yıllık istatistikler",
   "analysisHoldings": "Varlık analizi",
   "analysisReceived": "Kaydedilen temettü ödemeleri",

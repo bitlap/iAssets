@@ -1,3 +1,4 @@
+import '../models/deposit_term.dart';
 import '../models/asset_activity.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -158,6 +159,10 @@ class BackupService {
                   ),
                 )
                 .toList();
+      // Reject malformed settlement snapshots before replacing any account.
+      if (importedActivity.any((row) => row.action == DepositTerm.action)) {
+        DepositTerm.collect(importedAssets ?? [], importedActivity);
+      }
       if (data['settings'] != null &&
           data['settings'] is! Map<String, dynamic>) {
         throw const FormatException('Invalid imported settings');

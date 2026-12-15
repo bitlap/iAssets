@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/dividend_announcement.dart';
+import 'package:assets/models/asset_account.dart';
+import 'package:assets/models/deposit_term.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/dividend_announcement_service.dart';
 import 'package:assets/services/privacy_service.dart';
@@ -47,6 +49,75 @@ void main() {
   });
   tearDownAll(() async {
     await directory.delete(recursive: true);
+  });
+  testWidgets('收入日历切换来源时保留已知利息并标注缺少金额的公告', (tester) async {
+    L10n.applyLanguage('en');
+    final now = DateTime.now();
+    final service = FixtureDividendService(
+      DividendAnnouncement(
+        symbol: 'AAPL',
+        source: 'Nasdaq',
+        sourceUrl: '',
+        fetchedAt: now,
+        declaredDate: now,
+        paymentDate: now,
+        currency: 'USD',
+      ),
+    );
+    addTearDown(service.dispose);
+    final d = TimeDeposit(
+      id: 'd',
+      name: 'Sample bank',
+      durationMonths: 48,
+      principal: 1000,
+      annualRate: 3,
+      currency: 'USD',
+      startDate: DateTime(now.year - 4, now.month, now.day),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            stocks: [stock(symbol: 'AAPL')],
+            operations: const {},
+            dividends: const {},
+            currency: 'USD',
+            active: true,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            service: service,
+            loadTerms: () async => [DepositTerm(d)],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await drainTestStorage(tester);
+    final review = find.text('${L10n.t('incomeReview')} (1)');
+    expect(review, findsOneWidget);
+    expect(find.text(r'$120.00 *'), findsOneWidget);
+    Future<void> filter(String key) async {
+      await tester.tap(find.byKey(const ValueKey('income-filter')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(L10n.t(key)).last);
+      await tester.pumpAndSettle();
+    }
+
+    await filter('depositIncome');
+    expect(review, findsNothing);
+    expect(find.text(r'$120.00'), findsWidgets);
+    await filter('recordsDivLabel');
+    expect(review, findsOneWidget);
+    expect(find.text(r'$120.00'), findsNothing);
+    final card = find
+        .ancestor(
+          of: find.text(L10n.t('analysisAnnounced')).first,
+          matching: find.byType(Container),
+        )
+        .first;
+    expect(find.descendant(of: card, matching: find.text('—')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await drainTestStorage(tester);
   });
   for (final brightness in Brightness.values) {
     testWidgets('年度贡献和日历后续日程在标题与页尾之间居中，窄屏可滚动 $brightness', (tester) async {

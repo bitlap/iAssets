@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRu = {
+  "incomeEmpty": "На этот день поступлений не ожидается",
+  "incomeReview": "Требуют проверки",
+  "incomeAll": "Все доходы",
+  "incomePending": "Прогноз без записи",
+  "incomeReceived": "Записано за месяц",
+  "incomeActual": "Фактические проценты",
+  "incomeRegister": "Записать проценты",
+  "incomeDate": "Дата выплаты",
+  "incomeDestination": "Куда зачислены проценты",
+  "incomeMaturity": "Дата погашения",
+  "incomeAsset": "Открыть актив",
+  "incomeNote":
+      "Только проценты, без основной суммы. Запись не увеличивает сумму активов.",
+  "reminderTitle": "Напоминания о вкладах",
+  "reminderLead": "За сколько дней",
+  "reminderDay": "В день погашения",
+  "reminderTime": "Время напоминания",
+  "reminderRenew": "Включить автопродление",
+  "reminderUpcoming": "Ближайшие напоминания",
+  "reminderEmpty": "Нет напоминаний",
+  "reminderPreview": "Вид на экране блокировки",
+  "reminderFollow": "Общие настройки",
+  "reminderOff": "Не напоминать об этом вкладе",
+  "reminderPrivacy": "Только на этом устройстве, без названий банков и сумм.",
+  "reminderAllow": "Разрешить уведомления в настройках системы",
+  "reminderBody": "Проверьте вклады со сроком погашения {date}.",
+  "fxType": "По типу",
+  "fxCurrency": "По валюте",
+  "fxExposure":
+      "По валюте номинала. Криптовалюты учитываются отдельно от сумм в USD.",
+  "fxScenario": "Сценарий изменения курса",
+  "fxNote":
+      "Показано влияние на пересчитанную сумму. Оно не входит в доходность.",
   "depositMonthlySummary": "Средние проценты по вкладам за месяц",
   "depositIncome": "Проценты по вкладам",
   "depositMonthlyAverage": "В среднем за месяц",
@@ -903,10 +936,10 @@ const Map<String, String> stringsRu = {
   "positionPerformanceHint":
       "Прибыль и убыток позиции рассчитываются по скорректированной стоимости. Графики доходности и результат за сегодня не включают учётные изменения от корректировок позиции.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Анализ",
   "analysisSubtitle": "Дивиденды и пакеты акций",
-  "analysisCalendar": "Дивидендный календарь",
+  "analysisCalendar": "Календарь доходов",
   "analysisAnnual": "Годовая статистика",
   "analysisHoldings": "Анализ холдингов",
   "analysisReceived": "Зарегистрированные выплаты дивидендов",

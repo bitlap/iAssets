@@ -5,6 +5,7 @@ import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_activity.dart';
+import '../../models/deposit_term.dart';
 import '../../models/asset_category.dart';
 import '../../models/dividend_announcement.dart';
 import '../../models/stock_model.dart';
@@ -224,6 +225,19 @@ class DemoPortfolio {
     _categories = List.of(categories);
     _order = List.of(order);
     _replaceAssets(_assets, previous: previous);
+  }
+
+  Future<List<DepositTerm>> loadDepositTerms() async =>
+      DepositTerm.collect(await loadAssets(), _activity);
+  Future<void> recordInterest(
+    DepositTerm term,
+    double amount,
+    DateTime date,
+    bool capitalized,
+  ) async {
+    final row = term.record(amount, date, capitalized, DateTime.now());
+    _activity.removeWhere((item) => item.id == row.id);
+    _activity.add(row);
   }
 
   Future<List<AssetActivity>> loadAssetActivity() async => List.of(_activity);

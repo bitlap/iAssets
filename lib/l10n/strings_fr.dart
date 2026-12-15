@@ -1,6 +1,40 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFr = {
+  "incomeEmpty": "Aucun revenu prévu ce jour-là",
+  "incomeReview": "À vérifier",
+  "incomeAll": "Tous les revenus",
+  "incomePending": "Estimations non saisies",
+  "incomeReceived": "Saisi ce mois-ci",
+  "incomeActual": "Intérêts réels",
+  "incomeRegister": "Saisir les intérêts",
+  "incomeDate": "Date de versement",
+  "incomeDestination": "Destination des intérêts",
+  "incomeMaturity": "Échéance",
+  "incomeAsset": "Voir l’actif",
+  "incomeNote":
+      "Intérêts hors capital. La saisie n’augmente pas le total des actifs.",
+  "reminderTitle": "Rappels d’échéance",
+  "reminderLead": "Jours à l’avance",
+  "reminderDay": "Le jour de l’échéance",
+  "reminderTime": "Heure du rappel",
+  "reminderRenew": "Inclure les renouvellements automatiques",
+  "reminderUpcoming": "Prochains rappels",
+  "reminderEmpty": "Aucun rappel prévu",
+  "reminderPreview": "Aperçu sur écran verrouillé",
+  "reminderFollow": "Réglages généraux",
+  "reminderOff": "Ignorer ce dépôt",
+  "reminderPrivacy":
+      "Sur cet appareil uniquement, sans nom de banque ni montant.",
+  "reminderAllow": "Autoriser les notifications dans les réglages système",
+  "reminderBody": "Vérifiez les dépôts à échéance le {date}.",
+  "fxType": "Par type",
+  "fxCurrency": "Par devise",
+  "fxExposure":
+      "Classement par devise de libellé. Les cryptos sont séparées des avoirs en USD.",
+  "fxScenario": "Simulation de change",
+  "fxNote":
+      "Seul l’effet sur le total converti est affiché. Il n’entre pas dans le rendement.",
   "depositMonthlySummary": "Intérêts mensuels moyens des dépôts",
   "depositIncome": "Intérêts des dépôts à terme",
   "depositMonthlyAverage": "Moyenne mensuelle",
@@ -916,10 +950,10 @@ const Map<String, String> stringsFr = {
   "positionPerformanceHint":
       "Le résultat de la position utilise le coût corrigé. Les graphiques de rendement et le résultat du jour excluent les écarts comptables dus aux corrections de position.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Dividendes et titres en actions",
-  "analysisCalendar": "Calendrier des dividendes",
+  "analysisCalendar": "Calendrier des revenus",
   "analysisAnnual": "Statistiques annuelles",
   "analysisHoldings": "Analyse des avoirs",
   "analysisReceived": "Paiements de dividendes enregistrés",

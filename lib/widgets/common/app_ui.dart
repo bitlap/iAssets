@@ -361,16 +361,21 @@ class FilterPill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              label,
-              style: TextStyles.filterLabel.copyWith(
-                color:
-                    (selected && solidSelection ? AppColors.onAccent : color) ??
-                    (selected && selectionColor != null
-                        ? selectionColor
-                        : selected
-                        ? AppColors.textPrimary
-                        : AppColors.textSecondary),
+            Flexible(
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: TextStyles.filterLabel.copyWith(
+                  color:
+                      (selected && solidSelection
+                          ? AppColors.onAccent
+                          : color) ??
+                      (selected && selectionColor != null
+                          ? selectionColor
+                          : selected
+                          ? AppColors.textPrimary
+                          : AppColors.textSecondary),
+                ),
               ),
             ),
             if (trailingIcon != null) ...[

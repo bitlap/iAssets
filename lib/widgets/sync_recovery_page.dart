@@ -325,6 +325,9 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
           : 'recordsDivShares',
       'balance': 'fieldBalance',
       'principal': 'fieldPrincipal',
+      'interest': 'incomeActual',
+      'paidOn': 'incomeDate',
+      'capitalized': 'activityRenew',
       'annualRate': 'fieldAnnualRate',
       'amount': kind == 'operation'
           ? 'editPriceHint'
@@ -407,6 +410,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
             'date',
             'day',
             'startDate',
+            'paidOn',
             'createdAt',
             'updatedAt',
             'operationTime',
@@ -416,7 +420,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
           : null;
       String display;
       if (date != null) {
-        display = const {'date', 'day', 'startDate'}.contains(e.key)
+        display = const {'date', 'day', 'startDate', 'paidOn'}.contains(e.key)
             ? AppDateTime.date(date)
             : AppDateTime.timestamp(date, seconds: true);
       } else if (e.key == 'taxRate' && item is num) {
@@ -448,6 +452,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
           'create': 'activityCreate',
           'edit': 'activityEdit',
           'renew': 'activityRenew',
+          'interest': 'depositIncome',
           'move': 'activityMove',
           'delete': 'activityDelete',
         };
@@ -456,7 +461,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
             : _display(item);
       } else {
         display =
-            '${e.key == 'labelKey' ? L10n.t('$item') : _display(item)}${item is num && const {'balance', 'principal', 'amount', 'currentPrice', 'nav', 'fee', 'receivedAmount', 'cost', 'beforeCost', 'totalProfit', 'baseline'}.contains(e.key) && value['currency'] != null ? ' ${value['currency']}' : ''}';
+            '${e.key == 'labelKey' ? L10n.t('$item') : _display(item)}${item is num && const {'balance', 'principal', 'interest', 'amount', 'currentPrice', 'nav', 'fee', 'receivedAmount', 'cost', 'beforeCost', 'totalProfit', 'baseline'}.contains(e.key) && value['currency'] != null ? ' ${value['currency']}' : ''}';
       }
       rows.add(
         Padding(

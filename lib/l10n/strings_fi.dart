@@ -1,6 +1,38 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
+  "incomeEmpty": "Tälle päivälle ei ole odotettavissa tuloja",
+  "incomeReview": "Tarkistettavat",
+  "incomeAll": "Kaikki tulot",
+  "incomePending": "Kirjaamaton arvio",
+  "incomeReceived": "Kirjattu tässä kuussa",
+  "incomeActual": "Toteutunut korko",
+  "incomeRegister": "Kirjaa korko",
+  "incomeDate": "Koron maksupäivä",
+  "incomeDestination": "Koron kohde",
+  "incomeMaturity": "Eräpäivä",
+  "incomeAsset": "Näytä omaisuuserä",
+  "incomeNote": "Vain korko ilman pääomaa. Kirjaus ei kasvata kokonaisvaroja.",
+  "reminderTitle": "Eräpäivämuistutukset",
+  "reminderLead": "Päiviä etukäteen",
+  "reminderDay": "Eräpäivänä",
+  "reminderTime": "Muistutusaika",
+  "reminderRenew": "Sisällytä automaattiset uusinnat",
+  "reminderUpcoming": "Tulevat muistutukset",
+  "reminderEmpty": "Ei tulevia muistutuksia",
+  "reminderPreview": "Lukitusnäytön esikatselu",
+  "reminderFollow": "Käytä yleisiä asetuksia",
+  "reminderOff": "Mykistä tämä talletus",
+  "reminderPrivacy": "Vain tällä laitteella, ei pankkien nimiä tai summia.",
+  "reminderAllow": "Salli ilmoitukset järjestelmäasetuksissa",
+  "reminderBody": "Tarkista {date} erääntyvät talletukset.",
+  "fxType": "Tyypeittäin",
+  "fxCurrency": "Valuutoittain",
+  "fxExposure":
+      "Nimellisvaluutan mukaan. Kryptovarat näkyvät erillään USD-saldoista.",
+  "fxScenario": "Valuuttakurssin vaikutus",
+  "fxNote":
+      "Näyttää vain vaikutuksen muunnettuun kokonaissummaan. Ei lasketa tuotoksi.",
   "depositMonthlySummary": "Talletusten keskikorkotuotto kuukaudessa",
   "depositIncome": "Määräaikaistalletusten korot",
   "depositMonthlyAverage": "Keskimäärin kuussa",
@@ -898,10 +930,10 @@ const Map<String, String> stringsFi = {
   "positionPerformanceHint":
       "Position tulos käyttää korjattua kustannusta. Tuottokaaviot ja päivän tulos eivät sisällä positiokorjausten kirjanpidollisia muutoksia.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analyysi",
   "analysisSubtitle": "Osingot ja osakeomistukset",
-  "analysisCalendar": "Osinkokalenteri",
+  "analysisCalendar": "Tulokalenteri",
   "analysisAnnual": "Vuosittaiset tilastot",
   "analysisHoldings": "Osakkeiden analyysi",
   "analysisReceived": "Kirjatut osingonmaksut",

@@ -1,6 +1,38 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
+  "incomeEmpty": "Geen inkomsten gepland op deze dag",
+  "incomeReview": "Te controleren",
+  "incomeAll": "Alle inkomsten",
+  "incomePending": "Nog niet geboekt, geschat",
+  "incomeReceived": "Deze maand geboekt",
+  "incomeActual": "Werkelijke rente",
+  "incomeRegister": "Rente boeken",
+  "incomeDate": "Rentedatum",
+  "incomeDestination": "Rentebestemming",
+  "incomeMaturity": "Vervaldatum",
+  "incomeAsset": "Bezit bekijken",
+  "incomeNote":
+      "Alleen rente, zonder hoofdsom. Boeken verhoogt het totale vermogen niet.",
+  "reminderTitle": "Vervalherinneringen",
+  "reminderLead": "Dagen vooraf",
+  "reminderDay": "Op de vervaldag",
+  "reminderTime": "Tijdstip",
+  "reminderRenew": "Automatische verlengingen meenemen",
+  "reminderUpcoming": "Komende herinneringen",
+  "reminderEmpty": "Geen herinneringen gepland",
+  "reminderPreview": "Voorbeeld op toegangsscherm",
+  "reminderFollow": "Algemene instellingen",
+  "reminderOff": "Dit deposito dempen",
+  "reminderPrivacy": "Alleen op dit apparaat, zonder banknamen of bedragen.",
+  "reminderAllow": "Sta meldingen toe in de systeeminstellingen",
+  "reminderBody": "Controleer de deposito’s die op {date} vervallen.",
+  "fxType": "Per type",
+  "fxCurrency": "Per valuta",
+  "fxExposure": "Per noteringsvaluta. Crypto staat los van het USD-saldo.",
+  "fxScenario": "Wisselkoersscenario",
+  "fxNote":
+      "Alleen het effect op het omgerekende totaal wordt getoond. Dit telt niet mee als rendement.",
   "depositMonthlySummary": "Gemiddelde maandrente op deposito’s",
   "depositIncome": "Depositorente",
   "depositMonthlyAverage": "Gemiddelde maandrente",
@@ -906,10 +938,10 @@ const Map<String, String> stringsNl = {
   "positionPerformanceHint":
       "Het positieresultaat gebruikt de gecorrigeerde kosten. Rendementsgrafieken en het resultaat van vandaag sluiten boekhoudkundige wijzigingen door positiecorrecties uit.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Dividenden en aandelenbezit",
-  "analysisCalendar": "Dividend kalender",
+  "analysisCalendar": "Inkomstenkalender",
   "analysisAnnual": "Jaarlijkse statistieken",
   "analysisHoldings": "Analyse van holdings",
   "analysisReceived": "Geregistreerde dividendbetalingen",

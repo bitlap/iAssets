@@ -205,7 +205,8 @@ void main() {
               find.byWidgetPredicate((w) => w is PopupMenuItem<Object>),
             )
             .toList();
-        expect(actions, hasLength(2));
+        expect(actions, hasLength(3));
+        expect(find.text(L10n.t('reminderTitle')), findsOneWidget);
         expect(actions.every((action) => action.enabled), isTrue);
         expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
         expect(find.byType(TextField), findsNothing);
