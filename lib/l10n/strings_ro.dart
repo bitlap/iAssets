@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "incomeEmpty": "Niciun venit programat în această zi",
+  "incomeReview": "De verificat",
+  "incomeAll": "Toate veniturile",
+  "incomePending": "Estimări neînregistrate",
+  "incomeReceived": "Înregistrat luna aceasta",
+  "incomeActual": "Dobândă efectivă",
+  "incomeRegister": "Înregistrează dobânda",
+  "incomeDate": "Data plății",
+  "incomeDestination": "Destinația dobânzii",
+  "incomeMaturity": "Scadență",
+  "incomeAsset": "Vezi activul",
+  "incomeNote":
+      "Doar dobânda, fără principal. Înregistrarea nu crește totalul activelor.",
+  "reminderTitle": "Mementouri scadență",
+  "reminderLead": "Zile în avans",
+  "reminderDay": "În ziua scadenței",
+  "reminderTime": "Ora notificării",
+  "reminderRenew": "Include reînnoirile automate",
+  "reminderUpcoming": "Mementouri viitoare",
+  "reminderEmpty": "Niciun memento programat",
+  "reminderPreview": "Previzualizare ecran blocat",
+  "reminderFollow": "Setări generale",
+  "reminderOff": "Fără alerte pentru acest depozit",
+  "reminderPrivacy": "Doar pe acest dispozitiv, fără nume de bănci sau sume.",
+  "reminderAllow": "Permite notificările în setările sistemului",
+  "reminderBody": "Verifică depozitele scadente pe {date}.",
+  "fxType": "După tip",
+  "fxCurrency": "După monedă",
+  "fxExposure":
+      "După moneda de denominare. Criptoactivele sunt separate de soldurile în USD.",
+  "fxScenario": "Simulare curs valutar",
+  "fxNote":
+      "Arată doar efectul asupra totalului convertit. Nu este inclus în randament.",
   "depositMonthlySummary": "Dobânda medie lunară la depozite",
   "depositIncome": "Dobânda depozitelor la termen",
   "depositMonthlyAverage": "Media lunară",
@@ -907,10 +940,10 @@ const Map<String, String> stringsRo = {
   "positionPerformanceHint":
       "Rezultatul poziției folosește costul corectat. Graficele de randament și rezultatul de azi exclud modificările contabile din corecțiile de poziție.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analiza",
   "analysisSubtitle": "Dividende și acțiuni",
-  "analysisCalendar": "Calendarul dividendelor",
+  "analysisCalendar": "Calendar venituri",
   "analysisAnnual": "Statistici anuale",
   "analysisHoldings": "Analiza exploatațiilor",
   "analysisReceived": "Plăți de dividende înregistrate",

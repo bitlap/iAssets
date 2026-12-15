@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
+  "incomeEmpty": "Tidak ada pendapatan terjadwal pada hari ini",
+  "incomeReview": "Perlu diperiksa",
+  "incomeAll": "Semua pendapatan",
+  "incomePending": "Estimasi belum dicatat",
+  "incomeReceived": "Tercatat bulan ini",
+  "incomeActual": "Bunga aktual",
+  "incomeRegister": "Catat bunga",
+  "incomeDate": "Tanggal pembayaran",
+  "incomeDestination": "Tujuan bunga",
+  "incomeMaturity": "Jatuh tempo",
+  "incomeAsset": "Lihat aset",
+  "incomeNote":
+      "Hanya bunga, tanpa pokok. Pencatatan tidak menambah total aset.",
+  "reminderTitle": "Pengingat jatuh tempo",
+  "reminderLead": "Hari sebelumnya",
+  "reminderDay": "Pada hari jatuh tempo",
+  "reminderTime": "Waktu pengingat",
+  "reminderRenew": "Sertakan perpanjangan otomatis",
+  "reminderUpcoming": "Pengingat mendatang",
+  "reminderEmpty": "Tidak ada pengingat",
+  "reminderPreview": "Pratinjau layar kunci",
+  "reminderFollow": "Gunakan pengaturan umum",
+  "reminderOff": "Bisukan deposito ini",
+  "reminderPrivacy": "Hanya di perangkat ini, tanpa nama bank atau nominal.",
+  "reminderAllow": "Izinkan notifikasi di pengaturan sistem",
+  "reminderBody": "Periksa deposito yang jatuh tempo pada {date}.",
+  "fxType": "Menurut jenis",
+  "fxCurrency": "Menurut mata uang",
+  "fxExposure":
+      "Berdasarkan mata uang denominasi. Kripto terpisah dari saldo USD.",
+  "fxScenario": "Simulasi kurs",
+  "fxNote":
+      "Hanya menampilkan dampak pada total konversi. Tidak dihitung sebagai imbal hasil.",
   "depositMonthlySummary": "Rata-rata bunga deposito per bulan",
   "depositIncome": "Bunga deposito",
   "depositMonthlyAverage": "Rata-rata per bulan",
@@ -897,10 +930,10 @@ const Map<String, String> stringsId = {
   "positionPerformanceHint":
       "Laba/rugi posisi memakai biaya yang dikoreksi. Grafik imbal hasil dan laba/rugi hari ini tidak mencakup perubahan pembukuan dari koreksi posisi.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analisis",
   "analysisSubtitle": "Dividen dan kepemilikan saham",
-  "analysisCalendar": "Kalender dividen",
+  "analysisCalendar": "Kalender pendapatan",
   "analysisAnnual": "Statistik tahunan",
   "analysisHoldings": "Analisis kepemilikan",
   "analysisReceived": "Pembayaran dividen yang dicatat",

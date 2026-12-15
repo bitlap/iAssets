@@ -1,3 +1,6 @@
+import '../../models/stock_model.dart';
+import '../../utils/currency_exposure.dart';
+import 'currency_distribution.dart';
 import '../../utils/deposit_income.dart';
 import 'deposit_income_sheet.dart';
 import '../common/summary_metric.dart';
@@ -9,7 +12,8 @@ import '../../config/app_config.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/currency_selector.dart';
-import '../common/dialog_utils.dart';
+import '../common/action_sheet.dart';
+import '../common/detail_panel.dart';
 import '../common/portfolio_summary_content.dart';
 import '../common/sensitive_text.dart';
 import '../../l10n/l10n.dart';
@@ -20,6 +24,10 @@ import 'asset_category_sheet.dart';
 
 class AssetHeader extends StatelessWidget {
   final List<TimeDeposit> deposits;
+  final List<StockModel> stocks;
+  final List<AssetBase> assets;
+  final ValueChanged<int>? onViewTab;
+  final ValueChanged<AssetBase>? onViewAsset;
   final double totalAssets;
   final bool usesExchangeRates;
   final double stockTotalValue;
@@ -35,6 +43,10 @@ class AssetHeader extends StatelessWidget {
   const AssetHeader({
     super.key,
     this.deposits = const [],
+    this.assets = const [],
+    this.stocks = const [],
+    this.onViewTab,
+    this.onViewAsset,
     required this.totalAssets,
     this.usesExchangeRates = false,
     required this.stockTotalValue,
@@ -176,60 +188,44 @@ class AssetHeader extends StatelessWidget {
     }
     entries.sort((a, b) => b.$4.compareTo(a.$4));
 
-    showDialog(
+    final groups = CurrencyExposure.group(
+      assets,
+      stocks,
+      currency,
+      cryptoTotalValue,
+    );
+    final labels = {
+      for (final c in categories) c.id: AssetConfig.labelForCategory(c),
+    };
+    showAppBottomSheet<void>(
       context: context,
-      builder: (ctx) => dialogFrame(
-        context: ctx,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+      builder: (_) => CurrencyDistribution(
+        groups: groups,
+        total: totalAssets,
+        base: currency,
+        incomplete: cryptoIncomplete,
+        onViewTab: onViewTab,
+        onViewAsset: onViewAsset,
+        category: (a) =>
+            labels[a.categoryKey] ?? AssetConfig.labelForType(a.type),
+        types: DetailPanel(
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.pie_chart, color: AppColors.accent, size: 20),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    StockConfig.assetPositionRatioLabel,
-                    textAlign: TextAlign.center,
-                    style: TextStyles.subtitle,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              StockConfig.assetOverallAssetsHelp,
-              style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-            ),
-            const SizedBox(height: 12),
-            const AppDivider(),
-            const SizedBox(height: 8),
+            DetailNote(StockConfig.assetOverallAssetsHelp),
+            const AppDivider(height: 1),
             for (final (icon, color, label, value) in entries)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  children: [
-                    Icon(icon, size: 18, color: color),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text(label, style: TextStyles.body13)),
-                    SensitiveText(
+              Row(
+                children: [
+                  Icon(icon, size: 18, color: color),
+                  const SizedBox(width: AppLayout.sectionGap),
+                  Expanded(
+                    child: DetailRow(
+                      label,
                       _formatRatio(value),
-                      style: TextStyles.body13.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      sensitive: true,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            const SizedBox(height: 12),
-            confirmButton(
-              onTap: () => Navigator.of(ctx).pop(),
-              text: AppConfig.btnClose,
-              bgColor: AppColors.primaryButton,
-            ),
           ],
         ),
       ),

@@ -1,7 +1,5 @@
 import 'demo_scope.dart';
-import 'app_borders.dart';
 import 'app_option_tile.dart';
-import 'app_button_style.dart';
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
@@ -37,6 +35,7 @@ class AppActionSheet extends StatelessWidget {
   final Widget child;
   final Widget? footer;
   final Widget? leading;
+  final bool detail;
 
   const AppActionSheet({
     super.key,
@@ -45,79 +44,22 @@ class AppActionSheet extends StatelessWidget {
     required this.child,
     this.footer,
     this.leading,
+    this.detail = false,
   });
 
   @override
-  Widget build(BuildContext context) => AnimatedPadding(
-    duration: AppButtonStyle.duration(context, 240),
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: ConstrainedBox(
-      constraints: appSheetConstraints(
-        context,
-      ).copyWith(minWidth: MediaQuery.sizeOf(context).width),
-      child: Material(
-        color: AppColors.surfaceOverlay,
-        shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          side: BorderSide(
-            color: AppColors.isDark
-                ? AppColors.overlayBorder
-                : Colors.transparent,
-            width: AppBorders.width,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: SafeArea(
-          top: false,
-          child: Column(
+  Widget build(BuildContext context) => AppFormSheet(
+    title: title,
+    subtitle: subtitle,
+    action: leading,
+    showHeaderDivider: detail,
+    onClose: () => Navigator.pop(context),
+    child: detail
+        ? AppSheetBody(footer: footer, child: child)
+        : Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 10),
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppColors.separator,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-                child: Row(
-                  children: [
-                    SizedBox(width: 48, child: leading),
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            title,
-                            textAlign: TextAlign.center,
-                            style: TextStyles.sectionTitle,
-                          ),
-                          if (subtitle != null) ...[
-                            const SizedBox(height: AppFormSpacing.label),
-                            Text(
-                              subtitle!,
-                              textAlign: TextAlign.center,
-                              style: TextStyles.body13Grey,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: MaterialLocalizations.of(
-                        context,
-                      ).closeButtonTooltip,
-                      onPressed: () => Navigator.pop(context),
-                      icon: Icon(Icons.close, color: AppColors.textSecondary),
-                    ),
-                  ],
-                ),
-              ),
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
@@ -131,9 +73,6 @@ class AppActionSheet extends StatelessWidget {
                 ),
             ],
           ),
-        ),
-      ),
-    ),
   );
 }
 

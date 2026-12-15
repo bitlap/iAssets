@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtBr = {
+  "incomeEmpty": "Nenhuma receita prevista para este dia",
+  "incomeReview": "A conferir",
+  "incomeAll": "Toda a renda",
+  "incomePending": "Estimativa não registrada",
+  "incomeReceived": "Registrado no mês",
+  "incomeActual": "Juros efetivos",
+  "incomeRegister": "Registrar juros",
+  "incomeDate": "Data do crédito",
+  "incomeDestination": "Destino dos juros",
+  "incomeMaturity": "Vencimento",
+  "incomeAsset": "Ver ativo",
+  "incomeNote":
+      "Somente juros, sem o principal. O registro não aumenta o total de ativos.",
+  "reminderTitle": "Lembretes de vencimento",
+  "reminderLead": "Dias de antecedência",
+  "reminderDay": "No vencimento",
+  "reminderTime": "Hora do lembrete",
+  "reminderRenew": "Incluir renovações automáticas",
+  "reminderUpcoming": "Próximos lembretes",
+  "reminderEmpty": "Sem lembretes previstos",
+  "reminderPreview": "Prévia na tela bloqueada",
+  "reminderFollow": "Usar ajustes gerais",
+  "reminderOff": "Silenciar este depósito",
+  "reminderPrivacy": "Só neste dispositivo, sem nome do banco ou valores.",
+  "reminderAllow": "Permitir notificações nos ajustes do sistema",
+  "reminderBody": "Confira os depósitos que vencem em {date}.",
+  "fxType": "Por tipo",
+  "fxCurrency": "Por moeda",
+  "fxExposure":
+      "Por moeda de denominação. Criptoativos ficam separados dos saldos em USD.",
+  "fxScenario": "Simulação cambial",
+  "fxNote":
+      "Mostra apenas o efeito no total convertido. Não entra no rendimento.",
   "depositMonthlySummary": "Juros médios mensais dos depósitos",
   "depositIncome": "Juros de depósitos a prazo",
   "depositMonthlyAverage": "Média mensal",
@@ -908,10 +941,10 @@ const Map<String, String> stringsPtBr = {
   "positionPerformanceHint":
       "O resultado da posição usa o custo ajustado. Os gráficos de retorno e o resultado de hoje excluem diferenças contábeis dos ajustes de posição.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Análise",
   "analysisSubtitle": "Dividendos e participações acionárias",
-  "analysisCalendar": "Calendário de dividendos",
+  "analysisCalendar": "Calendário de renda",
   "analysisAnnual": "Estatísticas anuais",
   "analysisHoldings": "Análise de participações",
   "analysisReceived": "Pagamentos de dividendos registrados",

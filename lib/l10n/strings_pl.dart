@@ -1,6 +1,38 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "incomeEmpty": "Na ten dzień nie zaplanowano wpływów",
+  "incomeReview": "Do sprawdzenia",
+  "incomeAll": "Wszystkie dochody",
+  "incomePending": "Szacowane, niezapisane",
+  "incomeReceived": "Zapisano w tym miesiącu",
+  "incomeActual": "Faktyczne odsetki",
+  "incomeRegister": "Zapisz odsetki",
+  "incomeDate": "Data wypłaty",
+  "incomeDestination": "Przeznaczenie odsetek",
+  "incomeMaturity": "Termin zapadalności",
+  "incomeAsset": "Pokaż aktywo",
+  "incomeNote": "Tylko odsetki, bez kapitału. Zapis nie zwiększa sumy aktywów.",
+  "reminderTitle": "Przypomnienia o lokatach",
+  "reminderLead": "Dni wcześniej",
+  "reminderDay": "W dniu zapadalności",
+  "reminderTime": "Godzina przypomnienia",
+  "reminderRenew": "Uwzględnij automatyczne odnowienia",
+  "reminderUpcoming": "Nadchodzące przypomnienia",
+  "reminderEmpty": "Brak przypomnień",
+  "reminderPreview": "Podgląd na ekranie blokady",
+  "reminderFollow": "Ustawienia ogólne",
+  "reminderOff": "Wycisz tę lokatę",
+  "reminderPrivacy": "Tylko na tym urządzeniu, bez nazw banków i kwot.",
+  "reminderAllow": "Zezwól na powiadomienia w ustawieniach systemu",
+  "reminderBody": "Sprawdź lokaty z terminem zapadalności {date}.",
+  "fxType": "Według typu",
+  "fxCurrency": "Według waluty",
+  "fxExposure":
+      "Według waluty denominacji. Kryptowaluty oddzielono od sald w USD.",
+  "fxScenario": "Symulacja kursu",
+  "fxNote":
+      "Pokazuje tylko wpływ na przeliczoną sumę. Nie wlicza się do stopy zwrotu.",
   "depositMonthlySummary": "Średnie odsetki miesięczne z lokat",
   "depositIncome": "Odsetki z lokat",
   "depositMonthlyAverage": "Średnio miesięcznie",
@@ -899,10 +931,10 @@ const Map<String, String> stringsPl = {
   "positionPerformanceHint":
       "Wynik pozycji jest obliczany według skorygowanego kosztu. Wykresy zwrotu i dzisiejszy wynik nie obejmują zmian księgowych wynikających z korekt pozycji.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analiza",
   "analysisSubtitle": "Dywidendy i udziały w akcjach",
-  "analysisCalendar": "Kalendarz dywidend",
+  "analysisCalendar": "Kalendarz dochodów",
   "analysisAnnual": "Statystyki roczne",
   "analysisHoldings": "Analiza holdingów",
   "analysisReceived": "Zarejestrowane wypłaty dywidendy",

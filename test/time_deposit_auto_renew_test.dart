@@ -318,7 +318,7 @@ void main() {
   }
 
   testWidgets(
-    'unmatured deposit hides empty menu and edits auto-renew through the form',
+    'unmatured deposit offers reminders and edits auto-renew through the form',
     (tester) async {
       await tester.runAsync(
         () => IcloudStorage.saveAssets([sample(autoRenew: false)]),
@@ -329,7 +329,12 @@ void main() {
       await settleStorage(tester);
       await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
       await tester.pumpAndSettle();
-      expect(find.byType(PopupMenuButton<Object>), findsNothing);
+      await tester.tap(find.byType(PopupMenuButton<Object>));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('reminderTitle')), findsOneWidget);
+      expect(find.text(L10n.t('depositRollover')), findsNothing);
+      await tester.tapAt(const Offset(4, 4));
+      await tester.pumpAndSettle();
       for (final enabled in [true, false]) {
         await tester.tap(find.byType(AssetCardFrame));
         await tester.pumpAndSettle();

@@ -1,6 +1,38 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNb = {
+  "incomeEmpty": "Ingen inntekter planlagt denne dagen",
+  "incomeReview": "Må kontrolleres",
+  "incomeAll": "Alle inntekter",
+  "incomePending": "Anslått, ikke registrert",
+  "incomeReceived": "Registrert denne måneden",
+  "incomeActual": "Faktisk rente",
+  "incomeRegister": "Registrer renter",
+  "incomeDate": "Rentedato",
+  "incomeDestination": "Renter utbetales til",
+  "incomeMaturity": "Forfallsdato",
+  "incomeAsset": "Vis eiendel",
+  "incomeNote":
+      "Bare renter uten hovedstol. Registrering øker ikke samlet formue.",
+  "reminderTitle": "Forfallspåminnelser",
+  "reminderLead": "Dager i forkant",
+  "reminderDay": "På forfallsdagen",
+  "reminderTime": "Tidspunkt",
+  "reminderRenew": "Ta med automatiske fornyelser",
+  "reminderUpcoming": "Kommende påminnelser",
+  "reminderEmpty": "Ingen planlagte påminnelser",
+  "reminderPreview": "Forhåndsvisning på låseskjerm",
+  "reminderFollow": "Bruk generelle innstillinger",
+  "reminderOff": "Demp dette innskuddet",
+  "reminderPrivacy": "Bare på denne enheten, uten banknavn og beløp.",
+  "reminderAllow": "Tillat varslinger i systeminnstillingene",
+  "reminderBody": "Sjekk innskudd som forfaller {date}.",
+  "fxType": "Etter type",
+  "fxCurrency": "Etter valuta",
+  "fxExposure": "Etter noteringsvaluta. Krypto vises separat fra USD-saldoer.",
+  "fxScenario": "Valutakursscenario",
+  "fxNote":
+      "Viser bare effekten på omregnet totalbeløp. Regnes ikke som avkastning.",
   "depositMonthlySummary": "Gj.sn. innskuddsrenter per måned",
   "depositIncome": "Renter på fastrenteinnskudd",
   "depositMonthlyAverage": "Månedssnitt",
@@ -898,10 +930,10 @@ const Map<String, String> stringsNb = {
   "positionPerformanceHint":
       "Posisjonsresultatet bruker den korrigerte kostnaden. Avkastningsgrafer og dagens resultat utelater regnskapsendringer fra posisjonskorrigeringer.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Utbytte og aksjebeholdning",
-  "analysisCalendar": "Utbyttekalender",
+  "analysisCalendar": "Inntektskalender",
   "analysisAnnual": "Årlig statistikk",
   "analysisHoldings": "Beholdningsanalyse",
   "analysisReceived": "Bokførte utbyttebetalinger",

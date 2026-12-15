@@ -1,6 +1,37 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsAr = {
+  "incomeEmpty": "لا يوجد دخل متوقع في هذا اليوم",
+  "incomeReview": "بانتظار المراجعة",
+  "incomeAll": "كل الدخل",
+  "incomePending": "تقديرات غير مسجلة",
+  "incomeReceived": "المسجل هذا الشهر",
+  "incomeActual": "الفائدة الفعلية",
+  "incomeRegister": "تسجيل الفائدة",
+  "incomeDate": "تاريخ الدفع",
+  "incomeDestination": "وجهة الفائدة",
+  "incomeMaturity": "تاريخ الاستحقاق",
+  "incomeAsset": "عرض الأصل",
+  "incomeNote": "الفائدة فقط دون أصل المبلغ. التسجيل لا يزيد إجمالي الأصول.",
+  "reminderTitle": "تذكيرات الاستحقاق",
+  "reminderLead": "عدد الأيام قبل الاستحقاق",
+  "reminderDay": "يوم الاستحقاق",
+  "reminderTime": "وقت التذكير",
+  "reminderRenew": "تضمين التجديد التلقائي",
+  "reminderUpcoming": "التذكيرات القادمة",
+  "reminderEmpty": "لا توجد تذكيرات قادمة",
+  "reminderPreview": "معاينة شاشة القفل",
+  "reminderFollow": "استخدام الإعدادات العامة",
+  "reminderOff": "كتم هذه الوديعة",
+  "reminderPrivacy": "على هذا الجهاز فقط دون أسماء البنوك أو المبالغ.",
+  "reminderAllow": "اسمح بالإشعارات في إعدادات النظام",
+  "reminderBody": "راجع الودائع المستحقة في {date}.",
+  "fxType": "حسب النوع",
+  "fxCurrency": "حسب العملة",
+  "fxExposure":
+      "التجميع حسب عملة التسعير. العملات الرقمية منفصلة عن أرصدة الدولار الأمريكي.",
+  "fxScenario": "محاكاة تغير سعر الصرف",
+  "fxNote": "يظهر الأثر على الإجمالي المحوّل فقط ولا يُحتسب ضمن العائد.",
   "depositMonthlySummary": "متوسط فائدة الودائع الشهري",
   "depositIncome": "فوائد الودائع لأجل",
   "depositMonthlyAverage": "المتوسط الشهري",
@@ -875,10 +906,10 @@ const Map<String, String> stringsAr = {
   "positionPerformanceHint":
       "يُحسب ربح وخسارة المركز باستخدام التكلفة المصححة. تستبعد رسوم العائد وربح وخسارة اليوم التغيرات المحاسبية الناتجة عن تصحيح المركز.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "التحليل",
   "analysisSubtitle": "توزيعات الأرباح وحيازات الأسهم",
-  "analysisCalendar": "تقويم الأرباح",
+  "analysisCalendar": "تقويم الدخل",
   "analysisAnnual": "الإحصائيات السنوية",
   "analysisHoldings": "تحليل المقتنيات",
   "analysisReceived": "مدفوعات الأرباح المسجلة",

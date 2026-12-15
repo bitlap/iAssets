@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFa = {
+  "incomeEmpty": "برای این روز درآمدی پیش‌بینی نشده است",
+  "incomeReview": "نیازمند بررسی",
+  "incomeAll": "همه درآمدها",
+  "incomePending": "برآورد ثبت‌نشده",
+  "incomeReceived": "ثبت‌شده این ماه",
+  "incomeActual": "سود واقعی",
+  "incomeRegister": "ثبت سود",
+  "incomeDate": "تاریخ پرداخت",
+  "incomeDestination": "مقصد سود",
+  "incomeMaturity": "تاریخ سررسید",
+  "incomeAsset": "مشاهده دارایی",
+  "incomeNote":
+      "فقط سود، بدون اصل سپرده. ثبت سود مجموع دارایی‌ها را افزایش نمی‌دهد.",
+  "reminderTitle": "یادآوری سررسید",
+  "reminderLead": "تعداد روز قبل",
+  "reminderDay": "روز سررسید",
+  "reminderTime": "زمان یادآوری",
+  "reminderRenew": "شامل تمدید خودکار",
+  "reminderUpcoming": "یادآوری‌های آینده",
+  "reminderEmpty": "یادآوری در پیش نیست",
+  "reminderPreview": "پیش‌نمایش صفحه قفل",
+  "reminderFollow": "تنظیمات کلی",
+  "reminderOff": "بی‌صدا کردن این سپرده",
+  "reminderPrivacy": "فقط در این دستگاه، بدون نام بانک یا مبلغ.",
+  "reminderAllow": "اعلان‌ها را در تنظیمات سیستم فعال کنید",
+  "reminderBody": "سپرده‌های با سررسید {date} را بررسی کنید.",
+  "fxType": "بر اساس نوع",
+  "fxCurrency": "بر اساس ارز",
+  "fxExposure":
+      "بر اساس ارز قیمت‌گذاری. رمزارزها جدا از موجودی دلار آمریکا هستند.",
+  "fxScenario": "شبیه‌سازی نرخ ارز",
+  "fxNote":
+      "فقط اثر بر مجموع تبدیل‌شده نمایش داده می‌شود و در بازده محاسبه نمی‌شود.",
   "depositMonthlySummary": "میانگین سود ماهانه سپرده‌ها",
   "depositIncome": "سود سپرده مدت‌دار",
   "depositMonthlyAverage": "میانگین ماهانه",
@@ -890,10 +923,10 @@ const Map<String, String> stringsFa = {
   "positionPerformanceHint":
       "سود و زیان موقعیت بر اساس هزینه اصلاح‌شده محاسبه می‌شود. نمودار بازده و سود و زیان امروز، تغییرات حسابداری ناشی از اصلاح موقعیت را شامل نمی‌شوند.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "تجزیه و تحلیل",
   "analysisSubtitle": "سود سهام و دارایی سهام",
-  "analysisCalendar": "تقویم سود سهام",
+  "analysisCalendar": "تقویم درآمد",
   "analysisAnnual": "آمار سالانه",
   "analysisHoldings": "تجزیه و تحلیل هلدینگ",
   "analysisReceived": "پرداخت سود سهام ثبت شده",

@@ -1,6 +1,6 @@
 import '../common/demo_scope.dart';
 import 'dart:async';
-import '../common/sensitive_text.dart';
+import '../common/detail_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../l10n/l10n.dart';
@@ -15,7 +15,6 @@ import '../common/action_sheet.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/company_action_form.dart';
-import '../common/form_sheet.dart';
 import 'dividend_estimate_sheet.dart';
 
 /// Both the calendar and stock carousel open this exact detail flow.
@@ -156,13 +155,13 @@ class DividendAnnouncementSheet extends StatelessWidget {
       fields: [
         CompanyActionPanel(
           children: [
-            Text(L10n.t('dividendAmountLabel'), style: TextStyles.subtitle),
-            SensitiveText(
+            DetailAmount(
+              L10n.t('dividendAmountLabel'),
               row.hasCashAmount
                   ? '${CurrencyUtil.formatMoney(row.amount!, row.currency!, digits: 4)} ${row.currency}'
                   : L10n.t('analysisAmountUnknown'),
-              style: TextStyles.valueSmall.copyWith(color: AppColors.accent),
             ),
+            const AppDivider(height: 1),
             if (!row.announcementConfirmed)
               Text(
                 L10n.t('analysisUnverified'),
@@ -203,8 +202,8 @@ class DividendAnnouncementSheet extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: AppFormSpacing.field),
-        Text(L10n.t('analysisEstimateHelp'), style: TextStyles.body13Grey),
+        const SizedBox(height: AppLayout.sectionGap),
+        DetailNote(L10n.t('analysisEstimateHelp')),
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton(
@@ -212,7 +211,7 @@ class DividendAnnouncementSheet extends StatelessWidget {
             child: Text(L10n.t('analysisAdjust')),
           ),
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppLayout.sectionGap),
         CompanyActionPanel(
           children: [
             CompanyActionRow(L10n.t('analysisSource'), row.source),
@@ -220,11 +219,10 @@ class DividendAnnouncementSheet extends StatelessWidget {
               L10n.t('analysisRetrieved'),
               AppDateTime.timestamp(row.fetchedAt),
             ),
-            if (row.description != null)
-              Text(row.description!, style: TextStyles.body13Grey),
+            if (row.description != null) DetailNote(row.description!),
             if (DemoScope.read(context) == null)
               Align(
-                alignment: AlignmentDirectional.centerStart,
+                alignment: AlignmentDirectional.centerEnd,
                 child: TextButton.icon(
                   onPressed: () async {
                     try {
@@ -256,12 +254,8 @@ class DividendAnnouncementSheet extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: AppFormSpacing.field),
-        Text(
-          L10n.t('analysisConfirmReceipt'),
-          style: TextStyles.body13Grey,
-          textAlign: TextAlign.center,
-        ),
+        const SizedBox(height: AppLayout.sectionGap),
+        DetailNote(L10n.t('analysisConfirmReceipt')),
       ],
     );
   }

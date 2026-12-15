@@ -7,6 +7,7 @@ import '../../utils/center_toast.dart';
 import '../common/form_sheet.dart';
 import '../common/app_number_field.dart';
 import '../common/app_ui.dart';
+import '../common/detail_panel.dart';
 
 class DividendEstimateSheet extends StatefulWidget {
   final DividendEstimateOverride? initial;
@@ -75,8 +76,8 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
           hintText: '0–100',
           label: '${L10n.t('dividendTaxRateLabel')} (%)',
         ),
-        const SizedBox(height: 8),
-        Text(L10n.t('analysisEstimateHelp'), style: TextStyles.caption),
+        const SizedBox(height: AppLayout.sectionGap),
+        DetailNote(L10n.t('analysisEstimateHelp')),
       ],
       onConfirm: () async {
         try {

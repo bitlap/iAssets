@@ -1,3 +1,4 @@
+import 'asset/reminder_page.dart';
 import 'sync_recovery_page.dart';
 import 'dart:async';
 import 'common/app_borders.dart';
@@ -292,6 +293,15 @@ class _SettingsPageState extends State<SettingsPage> {
             _buildLanguageSection(),
             _buildGroupDivider(),
             _buildMarketColorTile(),
+            _buildGroupDivider(),
+            _buildGroupItem(
+              icon: Icons.notifications_none_rounded,
+              iconColor: AppColors.accent,
+              label: L10n.t('reminderTitle'),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const ReminderPage())),
+            ),
           ],
         ),
       ),

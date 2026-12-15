@@ -1,3 +1,5 @@
+import 'services/icloud_storage.dart';
+import 'services/deposit_reminders.dart';
 import 'services/first_use.dart';
 import 'services/demo/demo_portfolio.dart';
 import 'services/demo/demo_sources.dart';
@@ -136,8 +138,10 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 theme: AppTheme.data(Brightness.light),
                 darkTheme: AppTheme.data(Brightness.dark),
                 themeMode: AppTheme.mode,
-                builder: (context, child) =>
-                    PrivacyGate(child: child ?? const SizedBox.shrink()),
+                builder: (context, child) => PrivacyGate(
+                  onFirstReady: DepositReminders.instance.start,
+                  child: child ?? const SizedBox.shrink(),
+                ),
                 home: _AppShell(
                   dividendService: widget.dividendService,
                   firstUse: widget.firstUse,
@@ -213,15 +217,21 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     PrivacyService.instance.biometricLock.addListener(_scheduleWidgetSnapshot);
     L10n.notifier.addListener(_scheduleWidgetSnapshot);
     _widgetNavigation.setMethodCallHandler((call) async {
-      if (call.method == 'openDestination' && call.arguments == 'assets') {
-        _openAssetsFromWidget();
-      }
+      if (call.method == 'openDestination') await _consumeWidgetDestination();
     });
+    IcloudStorage.dataRevision.addListener(_incomeChanged);
+    IcloudStorage.assetRevision.addListener(_incomeChanged);
+    L10n.notifier.addListener(DepositReminders.instance.refresh);
     unawaited(_startNavigation());
     unawaited(_refreshCrypto());
     _cryptoTimer = Timer.periodic(const Duration(minutes: 5), (_) {
       if (_foreground) unawaited(_refreshCrypto());
     });
+  }
+
+  void _incomeChanged() {
+    DepositReminders.instance.refresh();
+    if (mounted && _currentIndex == 0) _analysisKey.currentState?.reloadTerms();
   }
 
   Future<void> _startNavigation() async {
@@ -303,6 +313,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _foreground = state == AppLifecycleState.resumed;
     if (_foreground) {
+      _incomeChanged();
       unawaited(ProService.instance.refresh());
       unawaited(_refreshCrypto());
     }
@@ -331,6 +342,18 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         'consumePendingDestination',
       );
       if (destination == 'assets') _openAssetsFromWidget();
+      if (destination != null && destination.startsWith('income:')) {
+        _widgetDestination = true;
+        final targets = destination.substring(7).split(',').toSet();
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          if (!mounted || targets.isEmpty) return;
+          // Leave an existing form on the navigator so a draft survives.
+          await _onTabChanged(0);
+          await WidgetsBinding.instance.endOfFrame;
+          if (mounted) await _analysisKey.currentState?.openMaturities(targets);
+        });
+        WidgetsBinding.instance.scheduleFrame();
+      }
     } on MissingPluginException {
       // 非 iOS 平台不处理原生小组件的页面跳转。
     }
@@ -492,6 +515,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _scheduleWidgetSnapshot,
       );
       L10n.notifier.removeListener(_scheduleWidgetSnapshot);
+      IcloudStorage.dataRevision.removeListener(_incomeChanged);
+      IcloudStorage.assetRevision.removeListener(_incomeChanged);
+      L10n.notifier.removeListener(DepositReminders.instance.refresh);
+      DepositReminders.instance.stop();
       _widgetNavigation.setMethodCallHandler(null);
     }
     _pageController.dispose();
@@ -574,6 +601,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           children: [
                             AnalysisPage(
                               key: _analysisKey,
+                              loadTerms:
+                                  _demo?.loadDepositTerms ??
+                                  IcloudStorage.loadDepositTerms,
+                              onDeposit: (id) async {
+                                await _onTabChanged(3);
+                                await WidgetsBinding.instance.endOfFrame;
+                                if (mounted) {
+                                  await _assetKey.currentState?.openDeposit(id);
+                                }
+                              },
                               service: _dividendService,
                               onRefreshRecords: () =>
                                   _stockKey.currentState?.refreshData() ??
@@ -633,6 +670,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                             ),
                             AssetsPage(
                               key: _assetKey,
+                              stocks:
+                                  _stockKey.currentState?.stocks ?? const [],
+                              onViewTab: _onTabChanged,
                               stockTotalValue: _stockTotalValue,
                               stockUsesExchangeRates:
                                   _stockKey.currentState?.usesExchangeRates ??

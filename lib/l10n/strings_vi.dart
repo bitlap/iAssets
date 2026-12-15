@@ -1,6 +1,38 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "incomeEmpty": "Không có khoản thu dự kiến vào ngày này",
+  "incomeReview": "Cần kiểm tra",
+  "incomeAll": "Mọi thu nhập",
+  "incomePending": "Dự kiến chưa ghi",
+  "incomeReceived": "Đã ghi tháng này",
+  "incomeActual": "Lãi thực nhận",
+  "incomeRegister": "Ghi nhận lãi",
+  "incomeDate": "Ngày trả lãi",
+  "incomeDestination": "Nơi nhận lãi",
+  "incomeMaturity": "Ngày đáo hạn",
+  "incomeAsset": "Xem tài sản",
+  "incomeNote":
+      "Chỉ tính lãi, không gồm gốc. Ghi nhận không làm tăng tổng tài sản.",
+  "reminderTitle": "Nhắc đáo hạn",
+  "reminderLead": "Số ngày báo trước",
+  "reminderDay": "Vào ngày đáo hạn",
+  "reminderTime": "Giờ nhắc",
+  "reminderRenew": "Gồm tự động tái tục",
+  "reminderUpcoming": "Lời nhắc sắp tới",
+  "reminderEmpty": "Không có lời nhắc sắp tới",
+  "reminderPreview": "Xem trước màn hình khóa",
+  "reminderFollow": "Dùng cài đặt chung",
+  "reminderOff": "Tắt nhắc khoản này",
+  "reminderPrivacy": "Chỉ trên thiết bị này, ẩn tên ngân hàng và số tiền.",
+  "reminderAllow": "Cho phép thông báo trong cài đặt hệ thống",
+  "reminderBody": "Kiểm tra các khoản tiền gửi đáo hạn ngày {date}.",
+  "fxType": "Theo loại",
+  "fxCurrency": "Theo tiền tệ",
+  "fxExposure": "Theo đồng tiền định giá. Tiền mã hóa tách khỏi số dư USD.",
+  "fxScenario": "Mô phỏng tỷ giá",
+  "fxNote":
+      "Chỉ hiển thị ảnh hưởng lên tổng sau quy đổi. Không tính vào lợi nhuận.",
   "depositMonthlySummary": "Lãi tiền gửi bình quân tháng",
   "depositIncome": "Lãi tiền gửi có kỳ hạn",
   "depositMonthlyAverage": "Bình quân tháng",
@@ -890,10 +922,10 @@ const Map<String, String> stringsVi = {
   "positionPerformanceHint":
       "Lãi/lỗ vị thế được tính theo chi phí đã điều chỉnh. Biểu đồ lợi nhuận và lãi/lỗ hôm nay không tính chênh lệch kế toán do điều chỉnh vị thế.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Phân tích",
   "analysisSubtitle": "Cổ tức và nắm giữ cổ phiếu",
-  "analysisCalendar": "Lịch cổ tức",
+  "analysisCalendar": "Lịch thu nhập",
   "analysisAnnual": "Thống kê hàng năm",
   "analysisHoldings": "Phân tích nắm giữ",
   "analysisReceived": "Các khoản thanh toán cổ tức được ghi nhận",

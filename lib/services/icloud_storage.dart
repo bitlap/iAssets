@@ -2,6 +2,7 @@ import 'serde/sync_account_binding.dart';
 import 'serde/storage_transaction.dart';
 import '../utils/stock_calculator.dart';
 import '../models/asset_activity.dart';
+import '../models/deposit_term.dart';
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -84,6 +85,7 @@ class IcloudStorage {
     await retrySync();
   }
 
+  static final assetRevision = ValueNotifier<int>(0);
   static final dataRevision = ValueNotifier<int>(0);
 
   /// 同一轮初始化串行；云端不可用时后续主动读取可以重新查询。
@@ -850,9 +852,13 @@ class IcloudStorage {
           'updatedAt': now.toIso8601String(),
         });
         deposit.createdAt = original.createdAt;
-        assets[index] = enabled ? deposit.renewedThrough(now) : deposit;
+        assets[index] = deposit;
         final updated = enabled ? _renewDeposits(assets, now) : assets;
-        return (await _writeAssets(updated, requireSuccess: true)).assets;
+        return (await _writeAssets(
+          updated,
+          beforeRenewal: assets,
+          requireSuccess: true,
+        )).assets;
       });
 
   /// [requireSuccess] requires an atomic local save; cloud sync remains best effort.
@@ -866,6 +872,7 @@ class IcloudStorage {
     await _writeAssets(
       updated,
       base: base,
+      beforeRenewal: assets,
       restoredActivity: restoredActivity,
       requireSuccess:
           requireSuccess ||
@@ -919,6 +926,44 @@ class IcloudStorage {
     }
   }
 
+  static Future<List<DepositTerm>> loadDepositTerms() async {
+    final assets = await loadAssets();
+    return DepositTerm.collect(assets, assetSnapshotFor(assets)!.activity);
+  }
+
+  // Use the activity journal's independent per-ID conflict and backup support.
+  // Recording a receipt must never change any asset balance.
+  static Future<void> recordInterest(
+    DepositTerm term,
+    double amount,
+    DateTime date,
+    bool capitalized,
+  ) => _withAssetLock(() async {
+    final store = await _assetStorage();
+    final snapshot = await store.read();
+    final current = DepositTerm.collect(
+      snapshot.assets,
+      snapshot.activity,
+    ).where((t) => t.id == term.id).firstOrNull;
+    if (current == null ||
+        storageFingerprint(current.deposit.toJson()) !=
+            storageFingerprint(term.deposit.toJson()) ||
+        storageFingerprint(current.receipt?.toJson()) !=
+            storageFingerprint(term.receipt?.toJson())) {
+      throw StateError('Deposit period changed');
+    }
+    final receipt = current.record(amount, date, capitalized, DateTime.now());
+    await store.save(
+      AssetSnapshot(snapshot.assets, [
+        for (final row in snapshot.activity)
+          if (row.id != receipt.id) row,
+        receipt,
+      ], snapshot.categoryNames),
+      base: snapshot,
+    );
+    assetRevision.value++;
+  });
+
   static Future<void> annotateAssetActivity(
     String id,
     String note,
@@ -934,6 +979,7 @@ class IcloudStorage {
 
   static Future<AssetSnapshot> _writeAssets(
     List<AssetBase> assets, {
+    List<AssetBase>? beforeRenewal,
     required bool requireSuccess,
     AssetSnapshot? base,
     List<AssetActivity>? restoredActivity,
@@ -951,18 +997,39 @@ class IcloudStorage {
           ...await _readActivity(),
           ...AssetActivity.changes(
             previous,
-            assets,
+            beforeRenewal ?? assets,
             beforeCategoryNames: previousNames,
             afterCategoryNames: categoryNames,
           ),
         ];
+    // An imported or newly entered overdue deposit may renew immediately.
+    // Preserve that interval as well as the new balance in the same commit.
+    final journal = [...activity];
+    if (beforeRenewal != null) {
+      final changed = [
+        for (var i = 0; i < assets.length; i++)
+          if (!identical(beforeRenewal[i], assets[i])) i,
+      ];
+      if (changed.isNotEmpty) {
+        final ids = activity.map((a) => a.id).toSet();
+        for (final row in AssetActivity.changes(
+          [for (final i in changed) beforeRenewal[i]],
+          [for (final i in changed) assets[i]],
+          beforeCategoryNames: categoryNames,
+          afterCategoryNames: categoryNames,
+        )) {
+          if (ids.add(row.id)) journal.add(row);
+        }
+      }
+    }
     // 余额与操作记录一起原子保存，也覆盖清空全部资产的情况。
     // 提交成功后，旧格式文件仅作为兼容镜像写入。
     final committed = await (await _assetStorage()).save(
-      AssetSnapshot(assets, activity, categoryNames),
+      AssetSnapshot(assets, journal, categoryNames),
       base: base,
     );
     _assetBases[committed.assets] = committed;
+    assetRevision.value++;
     return committed;
   }
 

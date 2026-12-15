@@ -1,0 +1,555 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/models/asset_account.dart';
+import 'package:assets/models/asset_activity.dart';
+import 'package:assets/models/deposit_term.dart';
+import 'package:assets/services/backup_service.dart';
+import 'package:assets/services/deposit_reminders.dart';
+import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/settings_service.dart';
+import 'package:assets/utils/currency_exposure.dart';
+import 'package:assets/widgets/analysis/analysis_page.dart';
+import 'package:assets/widgets/asset/asset_header.dart';
+import 'package:assets/widgets/asset/reminder_page.dart';
+import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/form_sheet.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'support/core_fixtures.dart';
+import 'support/pro_fixtures.dart';
+
+TimeDeposit term({bool auto = false, String id = 'term'}) => TimeDeposit(
+  id: id,
+  name: 'A bank',
+  currency: 'USD',
+  principal: 10000,
+  annualRate: 3,
+  startDate: DateTime(2022, 1, 31),
+  durationMonths: 6,
+  autoRenew: auto,
+);
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory storage;
+  setUpAll(() async {
+    await initializeDateFormatting();
+    storage = await initializeTestStorage();
+    await SettingsService.reload();
+    await setTestPro();
+    L10n.applyLanguage('en');
+  });
+  tearDownAll(() async {
+    await storage.delete(recursive: true);
+  });
+  test(
+    'maturity includes interest only and reconstructs every elapsed term once',
+    () {
+      final d = term(auto: true);
+      final next = d.renewedThrough(DateTime(2023, 8));
+      final change = AssetActivity.changes([d], [next]);
+      final list = DepositTerm.collect([next], [...change, ...change]);
+      expect(list.length, 4);
+      expect(list.where((t) => t.current).length, 1);
+      expect(list.first.amount, 150);
+      expect(list[1].amount, closeTo(152.25, .001));
+      expect(list[2].capitalized, true);
+      expect(list.last.date, next.endDate);
+      expect(
+        () => list.last.record(10, next.endDate, false, next.startDate),
+        throwsArgumentError,
+      );
+      expect(
+        () => list.first.record(double.nan, d.endDate, false, next.startDate),
+        throwsArgumentError,
+      );
+      expect(
+        () => list.first.record(2, DateTime(2024), false, next.startDate),
+        throwsArgumentError,
+      );
+    },
+  );
+  test(
+    'a newly imported overdue deposit keeps every intervening term',
+    () async {
+      final now = DateTime.now();
+      final d = term(auto: true)
+        ..startDate = DateTime(now.year - 1, now.month, 1);
+      await IcloudStorage.saveAssets(
+        [d],
+        restoredActivity: [],
+        requireSuccess: true,
+      );
+      final terms = await IcloudStorage.loadDepositTerms();
+      expect(terms.length, 3);
+      expect(terms.first.date, d.endDate);
+      expect(terms.where((t) => t.renewed).length, 2);
+      expect(terms.last.current, true);
+    },
+  );
+  test(
+    'income correction is unique and survives rollover, deletion and backup, without changing balances',
+    () async {
+      final d = term();
+      await IcloudStorage.saveAssets(
+        [d],
+        restoredActivity: [],
+        requireSuccess: true,
+      );
+      final pending = (await IcloudStorage.loadDepositTerms()).single;
+      final paid = d.endDate.add(const Duration(days: 1));
+      await IcloudStorage.recordInterest(pending, 142.1234, paid, false);
+      final actual = (await IcloudStorage.loadDepositTerms()).single;
+      expect(actual.date, paid);
+      expect(actual.amount, 142.1234);
+      await expectLater(
+        IcloudStorage.recordInterest(pending, 444, paid, false),
+        throwsStateError,
+      );
+      await IcloudStorage.recordInterest(actual, 151, paid, true);
+      expect((await IcloudStorage.loadAssets()).single.toJson(), d.toJson());
+      await IcloudStorage.saveAssets([
+        TimeDeposit.fromJson({
+          ...d.toJson(),
+          'startDate': d.endDate.toIso8601String(),
+          'principal': 10151.0,
+        }),
+      ]);
+      final renewed = await IcloudStorage.loadDepositTerms();
+      expect(renewed.length, 2);
+      expect(renewed.first.paid, true);
+      expect(renewed.first.current, false);
+      expect(renewed.first.amount, 151);
+      final backup = await BackupService.exportAll();
+      await IcloudStorage.saveAssets([]);
+      expect((await IcloudStorage.loadDepositTerms()).single.amount, 151);
+      await IcloudStorage.saveAssets([], restoredActivity: []);
+      expect(await IcloudStorage.loadDepositTerms(), isEmpty);
+      expect(
+        await BackupService.importAll(
+          jsonDecode(jsonEncode(backup)),
+          throwOnError: true,
+        ),
+        true,
+      );
+      expect((await IcloudStorage.loadDepositTerms()).first.amount, 151);
+      final malformed = jsonDecode(jsonEncode(backup)) as Map<String, dynamic>;
+      (malformed['assetActivity'] as List).firstWhere(
+        (x) => x['action'] == 'interest',
+      )['after']['interest'] = -1;
+      expect(await BackupService.importAll(malformed), false);
+      expect((await IcloudStorage.loadDepositTerms()).first.amount, 151);
+    },
+  );
+  test(
+    'reminders respect privacy, device defaults, same-day grouping, local rules and cancellations',
+    () {
+      final s = ReminderSettings();
+      final a = term(),
+          b = term(id: 'second', auto: true),
+          c = term(id: 'third');
+      final list = [a, b, c];
+      final now = DateTime(2022, 7, 27);
+      expect(s.enabled, isTrue);
+      expect(s.rule, (days: 3, sameDay: false));
+      expect(s.alerts(list, now).map((a) => a.time), [
+        DateTime(2022, 7, 28, 9),
+        DateTime(2022, 7, 28, 9),
+      ]);
+      expect(s.alerts(list, DateTime(2022, 7, 29)), isEmpty);
+      s.rule = (days: 3, sameDay: true);
+      final alerts = s.alerts(list, now);
+      expect(alerts.length, 4);
+      expect(alerts.first.time, DateTime(2022, 7, 28, 9));
+      expect(alerts.last.time, DateTime(2022, 7, 31, 9));
+      final requests = DepositReminders.requests(alerts);
+      expect(requests.length, 2);
+      expect(requests.first['body'], contains('(2)'));
+      expect(
+        (requests.first['dates'] as String).split(','),
+        unorderedEquals([
+          DepositReminders.target(a),
+          DepositReminders.target(c),
+        ]),
+      );
+      expect(
+        requests.first['dates'],
+        isNot(contains(DepositReminders.target(b))),
+      );
+      expect(jsonEncode(requests), isNot(contains(a.name)));
+      expect(jsonEncode(requests), isNot(contains('10000')));
+      s.overrides[b.id] = (days: 1, sameDay: false);
+      s.overrides[a.id] = null;
+      final copy = s.copy();
+      expect(copy.alerts(list, now).map((a) => a.time.day), [28, 30, 31]);
+      expect(copy.alerts(list, DateTime(2022, 7, 31, 9)), isEmpty);
+      expect(copy.alerts([], now), isEmpty);
+      expect(copy.alerts([b], now).single.time.day, 30);
+      copy.enabled = false;
+      expect(copy.alerts(list, now), isEmpty);
+    },
+  );
+  for (final grant in [true, false]) {
+    test(
+      'first open requests once, preserves settings and schedules only with permission ($grant)',
+      () async {
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        final now = DateTime.now();
+        final deposit = term()..startDate = DateTime(now.year, now.month, 1);
+        await IcloudStorage.saveAssets(
+          [deposit],
+          restoredActivity: [],
+          requireSuccess: true,
+        );
+        String? raw;
+        var authorized = false;
+        var requests = 0;
+        List pending = [];
+        messenger.setMockMethodCallHandler(DepositReminders.channel, (
+          call,
+        ) async {
+          switch (call.method) {
+            case 'read':
+              return raw;
+            case 'write':
+              raw = call.arguments;
+              return null;
+            case 'authorized':
+              return authorized;
+            case 'request':
+              requests++;
+              return authorized = grant;
+            case 'schedule':
+              pending = call.arguments;
+              return null;
+            default:
+              throw UnimplementedError();
+          }
+        });
+        addTearDown(
+          () => messenger.setMockMethodCallHandler(
+            DepositReminders.channel,
+            null,
+          ),
+        );
+        final service = DepositReminders();
+        await Future.wait([service.start(), service.start()]);
+        await DepositReminders().start();
+        expect(requests, 1);
+        expect(raw, ReminderSettings().encode());
+        expect(pending.length, grant ? 1 : 0);
+        authorized = true;
+        await service.start();
+        final due = deposit.endDate;
+        expect(
+          DateTime.parse(pending.single['time']),
+          DateTime(due.year, due.month, due.day - 3, 9),
+        );
+        final custom = ReminderSettings()
+          ..minutes = 600
+          ..rule = (days: 7, sameDay: true)
+          ..overrides[deposit.id] = (days: 1, sameDay: true);
+        await service.save(custom);
+        await service.start();
+        expect(raw, custom.encode());
+        expect(pending, hasLength(2));
+        custom.enabled = false;
+        await service.save(custom);
+        authorized = false;
+        await service.start();
+        expect(requests, 1);
+        expect(raw, custom.encode());
+        expect(pending, isEmpty);
+      },
+    );
+  }
+  test(
+    'a successful save replaces the schedule and a failed save restores it',
+    () async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final now = DateTime.now();
+      final deposit = term()..startDate = DateTime(now.year, now.month, 1);
+      await IcloudStorage.saveAssets(
+        [deposit],
+        restoredActivity: [],
+        requireSuccess: true,
+      );
+      String? raw;
+      bool authorized = true, fail = false;
+      List pending = [];
+      messenger.setMockMethodCallHandler(DepositReminders.channel, (
+        call,
+      ) async {
+        switch (call.method) {
+          case 'read':
+            return raw;
+          case 'authorized':
+            return authorized;
+          case 'schedule':
+            pending = call.arguments;
+            return null;
+          case 'write':
+            if (fail) throw StateError('write failed');
+            raw = call.arguments;
+            return null;
+          default:
+            throw UnimplementedError();
+        }
+      });
+      addTearDown(
+        () =>
+            messenger.setMockMethodCallHandler(DepositReminders.channel, null),
+      );
+      final service = DepositReminders();
+      final s = ReminderSettings()..rule = (days: 3, sameDay: true);
+      final disabled = ReminderSettings()..enabled = false;
+      await service.save(s);
+      expect(pending, hasLength(2));
+      fail = true;
+      await expectLater(service.save(disabled), throwsA(anything));
+      expect(pending, hasLength(2));
+      expect((await service.read()).enabled, true);
+      fail = false;
+      authorized = false;
+      await service.save(s);
+      expect(pending, isEmpty);
+      authorized = true;
+      await service.save(s);
+      expect(pending, hasLength(2));
+      await service.save(disabled);
+      expect(pending, isEmpty);
+      expect((await service.read()).enabled, false);
+    },
+  );
+  test(
+    'exposure uses original denominations and excludes closed shares and crypto from USD',
+    () {
+      final groups = CurrencyExposure.group(
+        [CashAccount(id: 'c', currency: 'CNY', balance: 700), term()],
+        [
+          stock(value: 100),
+          stock(shares: 0, value: 100),
+          stock(currency: 'CNY', value: 700),
+        ],
+        'USD',
+        90,
+      );
+      expect(groups.length, 3);
+      expect(groups.first.original, 10250);
+      expect(groups.first.sensitivity('USD'), isNull);
+      expect(groups[1].original, 1400);
+      expect(groups[1].converted, 200);
+      expect(groups[1].sensitivity('USD'), 2);
+      expect(groups.last.code, isNull);
+      expect(groups.last.sensitivity('USD'), isNull);
+      final missing = CurrencyExposure.group(
+        [CashAccount(id: 'e', currency: 'XYZ', balance: 10)],
+        [],
+        'USD',
+        0,
+      ).single;
+      expect(missing.original, 10);
+      expect(missing.converted.isNaN, true);
+      expect(missing.sensitivity('USD'), isNull);
+    },
+  );
+  Widget host(Widget child, {double scale = 1}) => MaterialApp(
+    key: UniqueKey(),
+    theme: AppTheme.data(AppColors.isDark ? Brightness.dark : Brightness.light),
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    supportedLocales: L10n.languages.values.map((v) => v.locale),
+    locale: L10n.languages[L10n.currentLang]?.locale,
+    builder: (context, w) => MediaQuery(
+      data: MediaQuery.of(
+        context,
+      ).copyWith(textScaler: TextScaler.linear(scale)),
+      child: w!,
+    ),
+    home: Scaffold(body: child),
+  );
+  Widget page(List<DepositTerm> terms) => AnalysisPage(
+    stocks: const [],
+    operations: const {},
+    dividends: const {},
+    currency: 'USD',
+    active: true,
+    loadTerms: () async => terms,
+    onCurrencyChanged: (_) {},
+    onRegister: (_, _) {},
+  );
+  final now = DateTime.now();
+  final today = term()
+    ..durationMonths = 48
+    ..startDate = DateTime(now.year - 4, now.month, now.day);
+  testWidgets(
+    'a deposit-only account can register, review and edit, unchanged save is disabled',
+    (tester) async {
+      tester.view.physicalSize = const Size(420, 1100);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.runAsync(
+        () async => IcloudStorage.saveAssets([today], restoredActivity: []),
+      );
+      await tester.pumpWidget(
+        host(
+          AnalysisPage(
+            stocks: const [],
+            operations: const {},
+            dividends: const {},
+            currency: 'USD',
+            active: true,
+            loadTerms: IcloudStorage.loadDepositTerms,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+          ),
+        ),
+      );
+      await drainTestStorage(tester);
+      await tester.pumpAndSettle();
+      Future<void> open() async {
+        await tester.tap(find.text(today.name));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('term-register')));
+        await tester.pumpAndSettle();
+      }
+
+      await open();
+      await tester.enterText(find.byType(TextField), '123.25');
+      await tester.pump();
+      await tester.tap(find.text(L10n.t('btnSave')).last);
+      await drainTestStorage(tester);
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      expect(find.text(r'$123.25'), findsWidgets);
+      await open();
+      expect(
+        tester.widget<AppSheetForm>(find.byType(AppSheetForm)).confirmEnabled,
+        false,
+      );
+      await tester.enterText(find.byType(TextField), '130.75');
+      await tester.pump();
+      expect(
+        tester.widget<AppSheetForm>(find.byType(AppSheetForm)).confirmEnabled,
+        true,
+      );
+      await tester.tap(find.text(L10n.t('btnSave')).last);
+      await drainTestStorage(tester);
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      expect(find.text(r'$130.75'), findsWidgets);
+      expect(find.text(r'$123.25'), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+  testWidgets(
+    'permission denied shows inactive switch and returns from system settings',
+    (tester) async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      var granted = false;
+      var opened = 0;
+      messenger.setMockMethodCallHandler(DepositReminders.channel, (
+        call,
+      ) async {
+        switch (call.method) {
+          case 'read':
+            return ReminderSettings().encode();
+          case 'authorized':
+            return granted;
+          case 'settings':
+            opened++;
+            return true;
+          default:
+            throw UnimplementedError();
+        }
+      });
+      addTearDown(
+        () =>
+            messenger.setMockMethodCallHandler(DepositReminders.channel, null),
+      );
+      await tester.pumpWidget(host(const ReminderPage()));
+      await drainTestStorage(tester);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
+      expect(find.text(L10n.t('reminderAllow')), findsOneWidget);
+      await tester.tap(find.byType(Switch).first);
+      await tester.pumpAndSettle();
+      expect(opened, 1);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      granted = true;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await drainTestStorage(tester);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Switch>(find.byType(Switch).first).value, isTrue);
+      expect(find.text(L10n.t('reminderAllow')), findsNothing);
+      expect(find.text('3'), findsOneWidget);
+      expect(tester.widget<Switch>(find.byType(Switch).at(1)).value, isFalse);
+    },
+  );
+  testWidgets(
+    'small screens, large type, both themes, all locales',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 620);
+      addTearDown(tester.view.reset);
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(
+        DepositReminders.channel,
+        (call) async =>
+            call.method == 'read' ? ReminderSettings().encode() : true,
+      );
+      addTearDown(
+        () =>
+            messenger.setMockMethodCallHandler(DepositReminders.channel, null),
+      );
+      for (final (i, lang) in L10n.languages.keys.indexed) {
+        L10n.applyLanguage(lang);
+        AppColors.applyBrightness(
+          i.isEven ? Brightness.light : Brightness.dark,
+        );
+        for (final w in [
+          page([DepositTerm(today)]),
+          const ReminderPage(),
+          AssetHeader(
+            totalAssets: today.totalValue + 100,
+            stockTotalValue: 0,
+            currency: 'USD',
+            onCurrencyTap: (_) {},
+            totalsByType: const {},
+            assets: [
+              today,
+              CashAccount(id: 'c', currency: 'CNY', balance: 700),
+            ],
+          ),
+        ]) {
+          await tester.pumpWidget(host(w, scale: 1.65));
+          await drainTestStorage(tester);
+          await tester.pumpAndSettle();
+          if (w is AssetHeader) {
+            await tester.tap(find.byIcon(Icons.help_outline));
+            await tester.pumpAndSettle();
+            await tester.ensureVisible(find.text(L10n.t('fxCurrency')));
+            await tester.pumpAndSettle();
+            await tester.tap(find.text(L10n.t('fxCurrency')));
+            await tester.pumpAndSettle();
+            final cny = find.byKey(const ValueKey('currency-group-CNY'));
+            await tester.ensureVisible(cny);
+            await tester.pumpAndSettle();
+            await tester.tap(cny);
+            await tester.pumpAndSettle();
+            expect(find.text(L10n.t('fxScenario')), findsOneWidget);
+          }
+          expect(tester.takeException(), isNull, reason: lang);
+        }
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+    timeout: const Timeout(Duration(minutes: 4)),
+  );
+}

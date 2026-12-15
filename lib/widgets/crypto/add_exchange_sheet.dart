@@ -160,7 +160,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
           children: [
             Flexible(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                padding: AppFormSpacing.bodyPadding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -341,7 +341,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
             const AppDivider(height: 1),
             OperationFeedbackAnchor(
               child: Padding(
-                padding: const EdgeInsets.all(AppFormSpacing.inset),
+                padding: AppFormSpacing.footerPadding,
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final vertical =

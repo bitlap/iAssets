@@ -62,62 +62,74 @@ class _AppSheetFormState extends State<AppSheetForm> {
         title: widget.title,
         closeButtonOnRight: widget.closeButtonOnRight,
         onClose: _saving ? null : () => Navigator.pop(context),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: AbsorbPointer(
-                absorbing: _saving,
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(AppFormSpacing.inset),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: widget.fields,
-                  ),
-                ),
-              ),
-            ),
-            const AppDivider(height: 1),
-            OperationFeedbackAnchor(
-              key: const ValueKey('form-feedback-actions'),
-              onFailure: (text) {
-                if (_saving && mounted) setState(() => _submitError = text);
-              },
-              child: Padding(
-                padding: const EdgeInsets.all(AppFormSpacing.inset),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (widget.errorText != null || _submitError != null) ...[
-                        Text(
-                          _submitError ?? widget.errorText!,
-                          style: TextStyles.body13.copyWith(
-                            color: AppColors.danger,
-                          ),
-                        ),
-                        const SizedBox(height: AppFormSpacing.label),
-                      ],
-                      confirmButton(
-                        onTap: _saving || !widget.confirmEnabled
-                            ? null
-                            : _submit,
-                        loading: _saving,
-                        autoLoading: false,
-                        text: widget.confirmText,
-                        bgColor: AppColors.primaryButton,
+        child: AppSheetBody(
+          footer: OperationFeedbackAnchor(
+            key: const ValueKey('form-feedback-actions'),
+            onFailure: (text) {
+              if (_saving && mounted) setState(() => _submitError = text);
+            },
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (widget.errorText != null || _submitError != null) ...[
+                    Text(
+                      _submitError ?? widget.errorText!,
+                      style: TextStyles.body13.copyWith(
+                        color: AppColors.danger,
                       ),
-                    ],
+                    ),
+                    const SizedBox(height: AppFormSpacing.label),
+                  ],
+                  confirmButton(
+                    onTap: _saving || !widget.confirmEnabled ? null : _submit,
+                    loading: _saving,
+                    autoLoading: false,
+                    text: widget.confirmText,
+                    bgColor: AppColors.primaryButton,
                   ),
-                ),
+                ],
               ),
             ),
-          ],
+          ),
+          child: AbsorbPointer(
+            absorbing: _saving,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: widget.fields,
+            ),
+          ),
         ),
       ),
     ),
+  );
+}
+
+/// 详情和编辑表单共用滚动区域与固定底栏，避免两侧重复添加留白。
+class AppSheetBody extends StatelessWidget {
+  final Widget child;
+  final Widget? footer;
+  const AppSheetBody({super.key, required this.child, this.footer});
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Flexible(
+        child: SingleChildScrollView(
+          padding: AppFormSpacing.bodyPadding,
+          child: child,
+        ),
+      ),
+      if (footer != null) ...[
+        const AppDivider(height: 1),
+        Padding(padding: AppFormSpacing.footerPadding, child: footer),
+      ],
+    ],
   );
 }
 
@@ -129,6 +141,11 @@ class AppFormSpacing {
   static const double section = 20;
   static const double inset = 20;
   static const double action = 12;
+  static const bodyPadding = EdgeInsets.symmetric(
+    horizontal: inset,
+    vertical: action,
+  );
+  static const footerPadding = EdgeInsets.fromLTRB(inset, action, inset, inset);
 }
 
 class AppFormFieldGroup extends StatelessWidget {
@@ -234,7 +251,7 @@ class AppFormSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 8, 8),
+                padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
                 child: Column(
                   children: [
                     Container(
@@ -249,7 +266,7 @@ class AppFormSheet extends StatelessWidget {
                     Row(
                       children: [
                         if (closeButtonOnRight)
-                          action ?? const SizedBox(width: 48)
+                          SizedBox(width: 48, child: action)
                         else
                           _closeButton(context),
                         Expanded(
@@ -275,7 +292,7 @@ class AppFormSheet extends StatelessWidget {
                         if (closeButtonOnRight)
                           _closeButton(context)
                         else
-                          action ?? const SizedBox(width: 48),
+                          SizedBox(width: 48, child: action),
                       ],
                     ),
                   ],
@@ -290,10 +307,13 @@ class AppFormSheet extends StatelessWidget {
     ),
   );
 
-  Widget _closeButton(BuildContext context) => IconButton(
-    onPressed: onClose,
-    tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-    icon: Icon(Icons.close, color: AppColors.textSecondary),
+  Widget _closeButton(BuildContext context) => SizedBox(
+    width: 48,
+    child: IconButton(
+      onPressed: onClose,
+      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+      icon: Icon(Icons.close, color: AppColors.textSecondary),
+    ),
   );
 }
 

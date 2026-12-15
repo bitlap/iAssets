@@ -1,6 +1,38 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
+  "incomeEmpty": "Na tento den nejsou plánovány žádné příjmy",
+  "incomeReview": "Ke kontrole",
+  "incomeAll": "Všechny příjmy",
+  "incomePending": "Nezapsaný odhad",
+  "incomeReceived": "Zapsáno tento měsíc",
+  "incomeActual": "Skutečný úrok",
+  "incomeRegister": "Zapsat úrok",
+  "incomeDate": "Datum připsání",
+  "incomeDestination": "Kam připsat úrok",
+  "incomeMaturity": "Datum splatnosti",
+  "incomeAsset": "Zobrazit aktivum",
+  "incomeNote": "Pouze úrok bez jistiny. Zápis nezvyšuje součet aktiv.",
+  "reminderTitle": "Připomínky splatnosti",
+  "reminderLead": "Dní předem",
+  "reminderDay": "V den splatnosti",
+  "reminderTime": "Čas připomínky",
+  "reminderRenew": "Zahrnout automatické obnovení",
+  "reminderUpcoming": "Nadcházející připomínky",
+  "reminderEmpty": "Žádné připomínky",
+  "reminderPreview": "Náhled na zamčené obrazovce",
+  "reminderFollow": "Obecná nastavení",
+  "reminderOff": "Ztlumit tento vklad",
+  "reminderPrivacy": "Jen na tomto zařízení, bez názvů bank a částek.",
+  "reminderAllow": "Povolte oznámení v nastavení systému",
+  "reminderBody": "Zkontrolujte vklady splatné {date}.",
+  "fxType": "Podle typu",
+  "fxCurrency": "Podle měny",
+  "fxExposure":
+      "Podle měny denominace. Kryptoměny jsou oddělené od zůstatků v USD.",
+  "fxScenario": "Simulace kurzu",
+  "fxNote":
+      "Zobrazuje jen vliv na přepočtený součet. Nezapočítává se do výnosu.",
   "depositMonthlySummary": "Průměrný měsíční úrok z vkladů",
   "depositIncome": "Úroky z termínovaných vkladů",
   "depositMonthlyAverage": "Měsíční průměr",
@@ -894,10 +926,10 @@ const Map<String, String> stringsCs = {
   "positionPerformanceHint":
       "Výsledek pozice používá opravené náklady. Grafy výnosů a dnešní výsledek nezahrnují účetní změny způsobené opravami pozice.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analýza",
   "analysisSubtitle": "Dividendy a držení akcií",
-  "analysisCalendar": "Dividendový kalendář",
+  "analysisCalendar": "Kalendář příjmů",
   "analysisAnnual": "Roční statistiky",
   "analysisHoldings": "Analýza holdingů",
   "analysisReceived": "Evidované výplaty dividend",

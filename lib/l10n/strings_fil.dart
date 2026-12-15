@@ -1,6 +1,40 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFil = {
+  "incomeEmpty": "Walang nakaiskedyul na kita sa araw na ito",
+  "incomeReview": "Kailangang suriin",
+  "incomeAll": "Lahat ng kita",
+  "incomePending": "Tantiyang di naitala",
+  "incomeReceived": "Naitala ngayong buwan",
+  "incomeActual": "Aktuwal na interes",
+  "incomeRegister": "Itala ang interes",
+  "incomeDate": "Petsa ng bayad",
+  "incomeDestination": "Paglalagyan ng interes",
+  "incomeMaturity": "Petsa ng maturity",
+  "incomeAsset": "Tingnan ang asset",
+  "incomeNote":
+      "Interes lang, walang prinsipal. Hindi tataas ang kabuuang asset sa pagtatala.",
+  "reminderTitle": "Mga paalala sa maturity",
+  "reminderLead": "Ilang araw bago",
+  "reminderDay": "Sa araw ng maturity",
+  "reminderTime": "Oras ng paalala",
+  "reminderRenew": "Isama ang awtomatikong pag-renew",
+  "reminderUpcoming": "Mga susunod na paalala",
+  "reminderEmpty": "Walang nakatakdang paalala",
+  "reminderPreview": "Preview sa lock screen",
+  "reminderFollow": "Gamitin ang pangkalahatang setting",
+  "reminderOff": "I-mute ang depositong ito",
+  "reminderPrivacy":
+      "Sa device na ito lang, walang pangalan ng bangko o halaga.",
+  "reminderAllow": "Payagan ang mga abiso sa mga setting ng system",
+  "reminderBody": "Suriin ang mga depositong magmamature sa {date}.",
+  "fxType": "Ayon sa uri",
+  "fxCurrency": "Ayon sa currency",
+  "fxExposure":
+      "Ayon sa currency ng presyo. Hiwalay ang crypto sa balanse sa USD.",
+  "fxScenario": "Simulasyon ng palitan",
+  "fxNote":
+      "Epekto lang sa kabuuang na-convert ang ipinapakita. Hindi ito kasama sa kita.",
   "depositMonthlySummary": "Karaniwang buwanang interes sa deposito",
   "depositIncome": "Interes sa time deposit",
   "depositMonthlyAverage": "Karaniwan bawat buwan",
@@ -913,10 +947,10 @@ const Map<String, String> stringsFil = {
   "positionPerformanceHint":
       "Ginagamit sa kita/lugi ng posisyon ang iwinastong halaga. Hindi kasama sa mga tsart ng return at kita/lugi ngayon ang pagbabagong pang-accounting mula sa pagwawasto.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Pagsusuri",
   "analysisSubtitle": "Mga dividend at stock holdings",
-  "analysisCalendar": "Kalendaryo ng dividend",
+  "analysisCalendar": "Kalendaryo ng kita",
   "analysisAnnual": "Taunang istatistika",
   "analysisHoldings": "Pagsusuri ng mga hawak",
   "analysisReceived": "Naitala ang mga pagbabayad ng dibidendo",

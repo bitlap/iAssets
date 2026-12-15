@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsIt = {
+  "incomeEmpty": "Nessuna entrata prevista per questo giorno",
+  "incomeReview": "Da verificare",
+  "incomeAll": "Tutte le entrate",
+  "incomePending": "Stime non registrate",
+  "incomeReceived": "Registrato questo mese",
+  "incomeActual": "Interessi effettivi",
+  "incomeRegister": "Registra interessi",
+  "incomeDate": "Data di accredito",
+  "incomeDestination": "Destinazione interessi",
+  "incomeMaturity": "Scadenza",
+  "incomeAsset": "Vedi attività",
+  "incomeNote":
+      "Solo interessi, capitale escluso. La registrazione non aumenta il patrimonio totale.",
+  "reminderTitle": "Promemoria scadenze",
+  "reminderLead": "Giorni di anticipo",
+  "reminderDay": "Alla scadenza",
+  "reminderTime": "Ora del promemoria",
+  "reminderRenew": "Includi rinnovi automatici",
+  "reminderUpcoming": "Prossimi promemoria",
+  "reminderEmpty": "Nessun promemoria previsto",
+  "reminderPreview": "Anteprima schermata di blocco",
+  "reminderFollow": "Usa impostazioni generali",
+  "reminderOff": "Silenzia questo deposito",
+  "reminderPrivacy": "Solo su questo dispositivo, senza banche né importi.",
+  "reminderAllow": "Consenti le notifiche nelle impostazioni di sistema",
+  "reminderBody": "Controlla i depositi in scadenza il {date}.",
+  "fxType": "Per tipo",
+  "fxCurrency": "Per valuta",
+  "fxExposure":
+      "Per valuta di denominazione. Le criptovalute sono separate dai saldi in USD.",
+  "fxScenario": "Simulazione valutaria",
+  "fxNote":
+      "Mostra solo l’effetto sul totale convertito. Non incide sul rendimento.",
   "depositMonthlySummary": "Interessi medi mensili sui depositi",
   "depositIncome": "Interessi sui depositi vincolati",
   "depositMonthlyAverage": "Media mensile",
@@ -906,10 +939,10 @@ const Map<String, String> stringsIt = {
   "positionPerformanceHint":
       "Il risultato della posizione usa il costo corretto. I grafici di rendimento e il risultato odierno escludono le variazioni contabili dovute alle correzioni di posizione.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analisi",
   "analysisSubtitle": "Dividendi e partecipazioni azionarie",
-  "analysisCalendar": "Calendario dei dividendi",
+  "analysisCalendar": "Calendario entrate",
   "analysisAnnual": "Statistiche annuali",
   "analysisHoldings": "Analisi delle partecipazioni",
   "analysisReceived": "Pagamenti di dividendi registrati",

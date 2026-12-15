@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../config/asset_config.dart';
+import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/asset_account.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/deposit_income.dart';
 import '../common/action_sheet.dart';
+import '../common/detail_panel.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/app_tap_surface.dart';
@@ -75,30 +76,20 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
   String _money(double value) =>
       CurrencyUtil.formatMoney(value, summary.currency);
 
-  void _help() => InfoDialog.show(
-    context,
-    title: Text(
-      L10n.t('depositIncome'),
-      textAlign: TextAlign.center,
-      style: TextStyles.sectionTitle,
-    ),
-    content: Text(
-      L10n.t('depositIncomeHelp'),
-      style: TextStyles.body13Grey.copyWith(height: 1.5),
-    ),
-  );
-
-  Widget _panel(List<Widget> children) => Container(
-    padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(
-      color: AppColors.surface,
-      border: Border.fromBorderSide(AppDivider.side),
-      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppLayout.sectionGap,
-      children: children,
+  void _help() => showAppBottomSheet<void>(
+    context: context,
+    builder: (ctx) => AppActionSheet(
+      detail: true,
+      title: L10n.t('depositIncome'),
+      footer: confirmButton(
+        onTap: () => Navigator.pop(ctx),
+        text: AppConfig.btnClose,
+        bgColor: AppColors.primaryButton,
+      ),
+      child: Text(
+        L10n.t('depositIncomeHelp'),
+        style: TextStyles.body13Grey.copyWith(height: 1.5),
+      ),
     ),
   );
 
@@ -176,6 +167,7 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
   Widget build(BuildContext context) {
     final values = summary.byMonth(_year, atMaturity: _atMaturity);
     return AppActionSheet(
+      detail: true,
       title: L10n.t('depositIncome'),
       leading: IconButton(
         key: const ValueKey('deposit-income-help'),
@@ -187,41 +179,28 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppLayout.sectionGap,
         children: [
-          _panel([
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    L10n.t('depositMonthlyAverage'),
-                    style: TextStyles.body13Grey,
-                  ),
-                ),
-                Text(summary.currency, style: TextStyles.caption),
-              ],
-            ),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: SensitiveText(
+          DetailPanel(
+            children: [
+              DetailAmount(
+                '${L10n.t('depositMonthlyAverage')} · ${summary.currency}',
                 _money(summary.monthly),
-                fitWidth: true,
-                style: TextStyles.headline.copyWith(fontSize: 28),
               ),
-            ),
-            const AppDivider(height: 1),
-            _pair(
-              _metric(AssetConfig.fieldPrincipal, summary.principal),
-              _metric(L10n.t('depositTermInterest'), summary.interest),
-            ),
-            _pair(
-              _metric(L10n.t('depositAccrued'), summary.accrued),
-              _metric(L10n.t('depositMaturityAmount'), summary.maturity),
-            ),
-            if (!summary.maturity.isFinite)
-              Text(
-                L10n.t('exchangeRateIncomplete'),
-                style: TextStyles.caption.copyWith(color: AppColors.warning),
+              const AppDivider(height: 1),
+              _pair(
+                _metric(AssetConfig.fieldPrincipal, summary.principal),
+                _metric(L10n.t('depositTermInterest'), summary.interest),
               ),
-          ]),
+              _pair(
+                _metric(L10n.t('depositAccrued'), summary.accrued),
+                _metric(L10n.t('depositMaturityAmount'), summary.maturity),
+              ),
+              if (!summary.maturity.isFinite)
+                Text(
+                  L10n.t('exchangeRateIncomplete'),
+                  style: TextStyles.caption.copyWith(color: AppColors.warning),
+                ),
+            ],
+          ),
           _pair(
             AppFilterDropdown<int>(
               value: _year,
@@ -255,26 +234,30 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
               },
             ),
           ),
-          _panel([
-            MonthlyAmountChart(
-              key: ValueKey((_year, _atMaturity)),
-              year: _year,
-              values: values,
-              amounts: values.map(_money).toList(),
-              color: AssetStyle.deposit,
-            ),
-          ]),
-          Text(L10n.t('depositIncomeNote'), style: TextStyles.caption),
+          DetailPanel(
+            children: [
+              MonthlyAmountChart(
+                key: ValueKey((_year, _atMaturity)),
+                year: _year,
+                values: values,
+                amounts: values.map(_money).toList(),
+                color: AssetStyle.deposit,
+              ),
+            ],
+          ),
+          DetailNote(L10n.t('depositIncomeNote')),
           Text(
             '${AssetConfig.timeDeposit} (${summary.deposits.length})',
             style: TextStyles.sectionTitle,
           ),
-          _panel([
-            for (final (index, deposit) in summary.deposits.indexed) ...[
-              if (index > 0) const AppDivider(height: 1),
-              _deposit(deposit),
+          DetailPanel(
+            children: [
+              for (final (index, deposit) in summary.deposits.indexed) ...[
+                if (index > 0) const AppDivider(height: 1),
+                _deposit(deposit),
+              ],
             ],
-          ]),
+          ),
         ],
       ),
     );

@@ -1,6 +1,39 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
+  "incomeEmpty": "Tiada pendapatan dijadualkan pada hari ini",
+  "incomeReview": "Perlu disemak",
+  "incomeAll": "Semua pendapatan",
+  "incomePending": "Anggaran belum direkod",
+  "incomeReceived": "Direkod bulan ini",
+  "incomeActual": "Faedah sebenar",
+  "incomeRegister": "Rekod faedah",
+  "incomeDate": "Tarikh bayaran",
+  "incomeDestination": "Destinasi faedah",
+  "incomeMaturity": "Tarikh matang",
+  "incomeAsset": "Lihat aset",
+  "incomeNote":
+      "Faedah sahaja tanpa prinsipal. Rekod tidak menambah jumlah aset.",
+  "reminderTitle": "Peringatan matang",
+  "reminderLead": "Hari lebih awal",
+  "reminderDay": "Pada tarikh matang",
+  "reminderTime": "Masa peringatan",
+  "reminderRenew": "Sertakan pembaharuan automatik",
+  "reminderUpcoming": "Peringatan akan datang",
+  "reminderEmpty": "Tiada peringatan akan datang",
+  "reminderPreview": "Pratonton skrin kunci",
+  "reminderFollow": "Guna tetapan umum",
+  "reminderOff": "Senyapkan deposit ini",
+  "reminderPrivacy": "Pada peranti ini sahaja tanpa nama bank atau amaun.",
+  "reminderAllow": "Benarkan pemberitahuan dalam tetapan sistem",
+  "reminderBody": "Semak deposit yang matang pada {date}.",
+  "fxType": "Mengikut jenis",
+  "fxCurrency": "Mengikut mata wang",
+  "fxExposure":
+      "Mengikut mata wang denominasi. Kripto diasingkan daripada baki USD.",
+  "fxScenario": "Simulasi kadar tukaran",
+  "fxNote":
+      "Hanya kesan pada jumlah selepas tukaran ditunjukkan. Tidak dikira sebagai pulangan.",
   "depositMonthlySummary": "Purata faedah deposit bulanan",
   "depositIncome": "Faedah deposit tetap",
   "depositMonthlyAverage": "Purata bulanan",
@@ -896,10 +929,10 @@ const Map<String, String> stringsMs = {
   "positionPerformanceHint":
       "Untung/rugi posisi menggunakan kos yang dibetulkan. Carta pulangan dan untung/rugi hari ini tidak termasuk perubahan perakaunan daripada pembetulan posisi.",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "Analisis",
   "analysisSubtitle": "Dividen dan pegangan saham",
-  "analysisCalendar": "Kalendar dividen",
+  "analysisCalendar": "Kalendar pendapatan",
   "analysisAnnual": "Perangkaan tahunan",
   "analysisHoldings": "Analisis pegangan",
   "analysisReceived": "Pembayaran dividen direkodkan",

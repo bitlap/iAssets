@@ -1,6 +1,38 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
+  "incomeEmpty": "इस दिन कोई आय निर्धारित नहीं है",
+  "incomeReview": "जाँच बाकी है",
+  "incomeAll": "सभी आय",
+  "incomePending": "अनुमानित, दर्ज नहीं",
+  "incomeReceived": "इस महीने दर्ज",
+  "incomeActual": "वास्तविक ब्याज",
+  "incomeRegister": "ब्याज दर्ज करें",
+  "incomeDate": "भुगतान की तारीख",
+  "incomeDestination": "ब्याज का गंतव्य",
+  "incomeMaturity": "परिपक्वता तिथि",
+  "incomeAsset": "संपत्ति देखें",
+  "incomeNote": "केवल ब्याज, मूलधन नहीं। दर्ज करने से कुल संपत्ति नहीं बढ़ती।",
+  "reminderTitle": "परिपक्वता रिमाइंडर",
+  "reminderLead": "कितने दिन पहले",
+  "reminderDay": "परिपक्वता के दिन",
+  "reminderTime": "रिमाइंडर का समय",
+  "reminderRenew": "स्वचालित नवीनीकरण शामिल करें",
+  "reminderUpcoming": "आने वाले रिमाइंडर",
+  "reminderEmpty": "कोई आगामी रिमाइंडर नहीं",
+  "reminderPreview": "लॉक स्क्रीन पूर्वावलोकन",
+  "reminderFollow": "सामान्य सेटिंग अपनाएँ",
+  "reminderOff": "इस जमा के रिमाइंडर बंद करें",
+  "reminderPrivacy": "केवल इस डिवाइस पर, बैंक के नाम और राशि के बिना।",
+  "reminderAllow": "सिस्टम सेटिंग में सूचनाओं की अनुमति दें",
+  "reminderBody": "{date} को परिपक्व होने वाली जमाएँ देखें।",
+  "fxType": "प्रकार के अनुसार",
+  "fxCurrency": "मुद्रा के अनुसार",
+  "fxExposure":
+      "मूल मुद्रा के अनुसार समूह। क्रिप्टो को USD शेष से अलग दिखाया गया है।",
+  "fxScenario": "विनिमय दर का अनुमान",
+  "fxNote":
+      "केवल परिवर्तित कुल पर प्रभाव दिखता है। इसे रिटर्न में नहीं गिना जाता।",
   "depositMonthlySummary": "जमा पर औसत मासिक ब्याज",
   "depositIncome": "सावधि जमा का ब्याज",
   "depositMonthlyAverage": "औसत मासिक ब्याज",
@@ -892,10 +924,10 @@ const Map<String, String> stringsHi = {
   "positionPerformanceHint":
       "पोज़िशन का लाभ-हानि सुधारी गई लागत से गणना होता है। रिटर्न चार्ट और आज के लाभ-हानि में पोज़िशन सुधार के लेखांकन अंतर शामिल नहीं होते।",
 
-  // 股息日历与股票分析。
+  // 收入日历与股票分析。
   "analysisTitle": "विश्लेषण",
   "analysisSubtitle": "लाभांश और स्टॉक होल्डिंग्स",
-  "analysisCalendar": "लाभांश कैलेंडर",
+  "analysisCalendar": "आय कैलेंडर",
   "analysisAnnual": "वार्षिक आँकड़े",
   "analysisHoldings": "होल्डिंग्स विश्लेषण",
   "analysisReceived": "लाभांश भुगतान रिकॉर्ड किया गया",

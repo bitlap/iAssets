@@ -1,3 +1,4 @@
+import '../../models/deposit_term.dart';
 import '../common/demo_scope.dart';
 import '../../utils/date_time_util.dart';
 import '../common/app_filter_dropdown.dart';
@@ -49,6 +50,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
       );
       final records =
           await (demo?.loadAssetActivity ?? IcloudStorage.loadAssetActivity)();
+      records.removeWhere((row) => row.action == DepositTerm.action);
       records.sort((a, b) => b.time.compareTo(a.time));
       if (mounted) {
         setState(() {
