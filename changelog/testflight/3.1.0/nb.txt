@@ -1,5 +1,5 @@
-• Sjekk at filteret for posisjonsstatus vises i «Årlig statistikk» og «Utbytte» selv uten lukkede posisjoner.
-• Velg «Lukkede» uten lukkede posisjoner. Da skal resultatet være tomt. Oppdater siden og sjekk at valget beholdes. Velg «Alle» for å se dataene igjen.
+• Bytt marked og posisjonsstatus øverst i «Utbytte». Sjekk at summene og listen oppdateres samtidig.
+• Velg en posisjonsstatus uten registrert utbytte i «Årlig statistikk». Sjekk at meldingen om manglende data er midtstilt. Prøv igjen med større tekst.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

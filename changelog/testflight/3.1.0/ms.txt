@@ -1,5 +1,5 @@
-• Pastikan penapis status posisi kelihatan dalam “Perangkaan tahunan” dan “Dividen” walaupun tiada posisi yang telah ditutup.
-• Tanpa posisi yang ditutup, pilihan “Ditutup” sepatutnya tidak memaparkan hasil. Muat semula dan pastikan pilihan kekal, kemudian pilih “Semua” untuk melihat data semula.
+• Tukar pasaran dan status posisi di bahagian atas “Dividen”. Semak sama ada jumlah dan senarai dikemas kini serentak.
+• Dalam “Perangkaan tahunan”, pilih status posisi tanpa rekod dividen. Pastikan mesej tiada data dipaparkan di tengah. Cuba lagi dengan teks yang lebih besar.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

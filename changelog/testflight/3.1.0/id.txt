@@ -1,5 +1,5 @@
-• Pastikan filter status posisi terlihat di “Statistik tahunan” dan “Dividen” meski belum ada posisi yang ditutup.
-• Jika tidak ada posisi yang ditutup, pilih “Ditutup”. Hasilnya harus kosong. Segarkan halaman dan pastikan pilihan tetap sama, lalu pilih “Semua” untuk melihat data kembali.
+• Ubah pasar dan status posisi di bagian atas “Dividen”. Periksa apakah total dan daftar diperbarui bersamaan.
+• Di “Statistik tahunan”, pilih status posisi tanpa catatan dividen. Pastikan pesan bahwa tidak ada data muncul di tengah. Coba lagi dengan teks yang lebih besar.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

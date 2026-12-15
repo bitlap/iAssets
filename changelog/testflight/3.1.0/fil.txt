@@ -1,5 +1,5 @@
-• Tiyaking nakikita ang filter ng status ng posisyon sa “Taunang istatistika” at “Dibidendo” kahit wala pang isinarang posisyon.
-• Kung walang isinarang posisyon, dapat walang resulta sa “Sarado”. Mag-refresh at tiyaking nananatili ang pinili. Piliin ang “Lahat” para makitang muli ang data.
+• Palitan ang merkado at status ng posisyon sa itaas ng “Dibidendo”. Tingnan kung sabay na nagbabago ang mga kabuuang halaga at ang listahan.
+• Sa “Taunang istatistika”, pumili ng status ng posisyon na walang naitalang dibidendo. Tingnan kung nasa gitna ang mensahe na walang data. Subukan ulit gamit ang mas malaking teksto.
 
 I-update ang lahat ng device bago mag-sync. Hindi mababasa ng lumang bersiyon ang format 3 na may saradong posisyon. Maaaring huli o kulang ang anunsiyo. Suriin at manu-manong itala ang natanggap. Subukan ang update, iCloud at pag-restore ng binili sa device. Hindi masusuri sa TestFlight ang karapatan ng mga dating user sa opisyal na bersiyon.
 

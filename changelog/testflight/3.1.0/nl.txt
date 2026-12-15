@@ -1,5 +1,5 @@
-• Controleer of het filter voor de positiestatus zichtbaar is in ‘Jaarlijkse statistieken’ en ‘Dividenden’, ook zonder gesloten posities.
-• Zonder gesloten posities hoort ‘Gesloten’ geen resultaten te geven. Vernieuw de pagina en controleer of de keuze behouden blijft. Kies ‘Allemaal’ om de gegevens weer te zien.
+• Wijzig bovenaan bij ‘Dividenden’ de markt en de positiestatus. Controleer of de totalen en de lijst tegelijk worden bijgewerkt.
+• Kies bij ‘Jaarlijkse statistieken’ een positiestatus zonder geregistreerd dividend. Controleer of de melding dat er geen gegevens zijn in het midden staat. Probeer het opnieuw met grotere tekst.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 
