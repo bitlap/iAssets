@@ -6,7 +6,7 @@
 | --- | --- |
 | [首次使用与演示组合](first-use.md) | 首笔持仓、派息登记、现金记录和示例数据的隔离与清除。 |
 | [多语言维护](localization.md) | 33 种语言、[股票名称适配](implementation-checks/stock-name-localization.md)、更新日志、产品描述源文件及平台映射；[2.3.0 文案核对](implementation-checks/product-copy-2.3.0-review.md)。 |
-| [App Store 优化](app-store-optimization.md) | 33语言名称、副标题、推广文本、关键词及三语36张展示图的维护与验证；区分本地准备与线上效果。 |
+| [App Store 优化](app-store-optimization.md) | 33语言名称、副标题、推广文本、关键词及三语48张展示图的维护与验证；区分本地准备与线上效果。 |
 | [发布前检查清单](../RELEASE_CHECKLIST.md) | 各发布阶段的检查与问题处理规则。 |
 | [发布测试索引](release-testing.md) | 每项功能的测试入口、场景、设备与语言矩阵。 |
 | [发布记录索引](release-checks/index.md) | 最新内测、待审及 GitHub tag/Release 的时点与历史记录。 |
@@ -37,8 +37,8 @@
 
 [默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)各展示六张对应语言的 iPhone 图片。其他 Markdown 文档不嵌入截图。
 
-现有展示图中的「股息日历」在当前代码中已扩展为[收入日历](dividend-analysis.md)，还可查看定期利息。
+商店候选图比 README 多展示币种分布与到期提醒。三语官网和六种试算工具的本地构建见[网站维护说明](../site/README.md)。
 
-[展示图清单](images/manifest.json)覆盖简体中文、繁体中文和英文，每种语言包含 iPhone 与 iPad 各六张浅色主题展示图。图片由模拟器演示数据截图和价值标题组成。清单中每项的校验值对应最终 WebP，`originalCapture` 记录原始截图来源。原图和临时评审图只存放在忽略版本控制的 `output/` 下。模拟器截图无法替代其他语言和真机的验收。
+[展示图清单](images/manifest.json)覆盖简体中文、繁体中文和英文，每种语言包含 iPhone 与 iPad 各八张浅色主题展示图。图片由模拟器演示数据截图和价值标题组成。清单中每项的校验值对应最终 WebP，`originalCapture` 记录原始截图来源。原图和临时评审图只存放在忽略版本控制的 `output/` 下。模拟器截图无法替代其他语言和真机的验收。
 
 历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[首页汇总布局](implementation-checks/portfolio-summary-compact.md)。
