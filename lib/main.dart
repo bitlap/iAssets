@@ -1,6 +1,7 @@
 import 'services/icloud_storage.dart';
 import 'services/deposit_reminders.dart';
 import 'services/first_use.dart';
+import 'services/app_review.dart';
 import 'services/demo/demo_portfolio.dart';
 import 'services/demo/demo_sources.dart';
 import 'widgets/usage_guide.dart';
@@ -139,8 +140,14 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 darkTheme: AppTheme.data(Brightness.dark),
                 themeMode: AppTheme.mode,
                 builder: (context, child) => PrivacyGate(
-                  onFirstReady: DepositReminders.instance.start,
-                  child: child ?? const SizedBox.shrink(),
+                  onFirstReady: () {
+                    unawaited(AppReview.instance.start());
+                    unawaited(DepositReminders.instance.start());
+                  },
+                  child: Listener(
+                    onPointerDown: (_) => AppReview.instance.cancel(),
+                    child: child ?? const SizedBox.shrink(),
+                  ),
                 ),
                 home: _AppShell(
                   dividendService: widget.dividendService,
@@ -311,6 +318,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    AppReview.instance.cancel();
     _foreground = state == AppLifecycleState.resumed;
     if (_foreground) {
       _incomeChanged();
@@ -471,6 +479,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Future<void> _onTabChanged(int index) async {
+    AppReview.instance.cancel();
     final transition = ++_tabTransition;
     _syncStockTotalValue();
     setState(() {

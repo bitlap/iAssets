@@ -14,6 +14,8 @@ import '../widgets/common/operation_feedback_anchor.dart';
 /// 全 App 共用的底部操作结果提示；保留旧名称以兼容现有调用。
 /// 根浮层保证表单关闭后仍可见，新提示替换旧提示，不积压过时结果。
 class CenterToast {
+  static int _revision = 0;
+  static int get revision => _revision;
   static const duration = Duration(seconds: 2);
   static VoidCallback? _dismissActive;
   static OverlayState? _activeOverlay;
@@ -110,6 +112,7 @@ class CenterToast {
 
   static void _show(BuildContext context, String message, _Kind kind) {
     if (!context.mounted) return;
+    _revision++;
     if (kind == _Kind.error) OperationFeedbackAnchor.reportFailure(message);
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
     if (overlay == null) return;

@@ -19,6 +19,7 @@ import '../../l10n/l10n.dart';
 import 'position_adjustment_sheet.dart';
 import '../../utils/stock_calculator.dart';
 import '../../services/icloud_storage.dart';
+import '../../services/app_review.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import '../common/action_sheet.dart';
@@ -371,6 +372,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             widget.onHeaderChanged?.call();
             CenterToast.saved(context);
             if (ctx.mounted) Navigator.pop(ctx);
+            AppReview.instance.afterSave(context, entries: stocks.length);
           } catch (error) {
             if (ctx.mounted) {
               CenterToast.failure(
@@ -1018,6 +1020,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         _ => 'resultAddSuccess',
       }),
     );
+    AppReview.instance.afterSave(context, entries: stocks.length);
   }
 
   bool _hasCurrentArchive(ClosedPosition position) {
@@ -1087,6 +1090,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     ).then((opened) {
       if (mounted && opened == true) {
         CenterToast.saved(context, message: L10n.t('resultOpenSuccess'));
+        AppReview.instance.afterSave(context, entries: stocks.length);
       }
     });
   }
@@ -1396,6 +1400,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
     if (mounted) {
       CenterToast.saved(context, message: StockConfig.resultAddStockSuccess);
+      AppReview.instance.afterSave(context, entries: stocks.length);
     }
   }
 
@@ -1429,6 +1434,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               context,
               message: StockConfig.resultAddStockSuccess,
             );
+            AppReview.instance.afterSave(context, entries: stocks.length);
           }
         },
       ),
