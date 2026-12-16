@@ -19,6 +19,8 @@ const _catalog = [
     "WeChat Pay",
     "WECHATPAY.jpg",
     "微信 微信钱包 微信零錢 零钱 零钱通 微信支付中国 微信大陆 weixin wechat wx wxpay weixinpay wechatpaycn weixinzhifu 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
+    localizedNames: {"ja": "ウィーチャットペイ"},
   ),
   Institution._(
     "ALIPAY",
@@ -28,6 +30,8 @@ const _catalog = [
     "Alipay",
     "ALIPAY.jpg",
     "支付宝大陆 支付宝中国 支付寶 支付宝余额 余额宝 alipaycn zhifubao zfb 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
+    localizedNames: {"ja": "アリペイ"},
   ),
   Institution._(
     "ALIPAYHK",
@@ -37,6 +41,7 @@ const _catalog = [
     "AlipayHK",
     "ALIPAYHK.jpg",
     "支付寶香港 香港支付宝 支付宝HK 支付寶HK 香港支付寶 支付宝香港版 zhifubaohk zfbhk alipayhongkong 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
     shortZh: "AlipayHK",
     shortHant: "AlipayHK",
   ),
@@ -48,6 +53,7 @@ const _catalog = [
     "WeChat Pay HK",
     "WECHATPAY.jpg",
     "微信香港 微信支付HK 微信HK 香港微信 香港微信支付 微信香港钱包 微信钱包 微信支付香港版 wechathk wechatpayhongkong weixinhk wxpayhk wxhk 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
     shortZh: "WeChat Pay HK",
     shortHant: "WeChat Pay HK",
   ),
@@ -59,6 +65,7 @@ const _catalog = [
     "Bank of China",
     "BOC.svg",
     "中行 中國銀行 zhonghang zhongguo",
+    localizedNames: {"ja": "中国銀行"},
   ),
   Institution._(
     "ICBC",
@@ -68,6 +75,7 @@ const _catalog = [
     "Industrial and Commercial Bank of China",
     "ICBC.svg",
     "工行 工商 工商銀行 gongshang gonghang",
+    localizedNames: {"ja": "中国工商銀行"},
   ),
   Institution._(
     "CCB",
@@ -77,6 +85,7 @@ const _catalog = [
     "China Construction Bank",
     "CCB.svg",
     "建行 建設銀行 建设 jianshe jianhang",
+    localizedNames: {"ja": "中国建設銀行"},
   ),
   Institution._(
     "ABC",
@@ -86,6 +95,7 @@ const _catalog = [
     "Agricultural Bank of China",
     "ABC.svg",
     "农行 农业 農業銀行 nongye nonghang",
+    localizedNames: {"ja": "中国農業銀行"},
   ),
   Institution._(
     "BCM",
@@ -95,6 +105,7 @@ const _catalog = [
     "Bank of Communications",
     "BCM.svg",
     "交行 交通銀行 jiaotong jiaohang BOCOM",
+    localizedNames: {"ja": "交通銀行"},
   ),
   Institution._(
     "HSBCHK",
@@ -250,6 +261,7 @@ const _catalog = [
     "MPay",
     "MPAY.jpg",
     "澳門錢包 澳門通 澳门通 macaupass macauwallet macao 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
   ),
   Institution._(
     "ICBCMO",
@@ -318,6 +330,7 @@ const _catalog = [
     "Bank of America",
     "BOFA.jpg",
     "美银 美國銀行 美洲银行 boa bac meiguoyinhang",
+    localizedNames: {"ja": "バンク・オブ・アメリカ"},
   ),
   Institution._(
     "CITI",
@@ -327,6 +340,7 @@ const _catalog = [
     "Citibank",
     "CITI.jpg",
     "花旗 花旗銀行 huaqi",
+    localizedNames: {"ja": "シティバンク"},
   ),
   Institution._(
     "WFC",
@@ -336,6 +350,7 @@ const _catalog = [
     "Wells Fargo",
     "WFC.jpg",
     "富国 富國 富国銀行 fuguo",
+    localizedNames: {"ja": "ウェルズ・ファーゴ銀行"},
   ),
   Institution._(
     "PAYPAL",
@@ -345,6 +360,8 @@ const _catalog = [
     "PayPal Wallet",
     "PAYPAL.jpg",
     "贝宝 貝寶 beibao 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
+    localizedNames: {"ja": "ペイパル"},
   ),
   Institution._(
     "VENMO",
@@ -354,6 +371,7 @@ const _catalog = [
     "Venmo Wallet",
     "VENMO.jpg",
     "venmo 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
   ),
   Institution._(
     "CASHAPP",
@@ -363,6 +381,7 @@ const _catalog = [
     "Cash App Wallet",
     "CASHAPP.jpg",
     "cashapp squarecash 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
   ),
   Institution._(
     "EWB",
@@ -432,6 +451,7 @@ const _catalog = [
     "Barclays",
     "BARC.jpg",
     "巴克莱 巴克萊 巴克萊銀行 barclays",
+    localizedNames: {"ja": "バークレイズ銀行"},
   ),
   Institution._(
     "MUFG",
@@ -441,6 +461,7 @@ const _catalog = [
     "MUFG Bank",
     "MUFG.jpg",
     "三菱UFJ銀行 三菱东京日联 三菱 三菱日聯 mitsubishi UFJ",
+    localizedNames: {"ja": "三菱UFJ銀行"},
   ),
   Institution._(
     "SMBC",
@@ -450,6 +471,7 @@ const _catalog = [
     "Sumitomo Mitsui Banking Corporation",
     "SMBC.jpg",
     "三井住友銀行 三井住友 住友 三井",
+    localizedNames: {"ja": "三井住友銀行"},
   ),
   Institution._(
     "MIZUHO",
@@ -459,6 +481,7 @@ const _catalog = [
     "Mizuho Bank",
     "MIZUHO.jpg",
     "瑞穗 瑞穂 みずほ銀行 みずほ 瑞穗銀行",
+    localizedNames: {"ja": "みずほ銀行"},
   ),
   Institution._(
     "DB",
@@ -468,6 +491,7 @@ const _catalog = [
     "Deutsche Bank",
     "DB.jpg",
     "德银 德意志 德國 德国 germany 德意志銀行",
+    localizedNames: {"ja": "ドイツ銀行"},
   ),
   Institution._(
     "BNP",
@@ -477,6 +501,7 @@ const _catalog = [
     "BNP Paribas",
     "BNP.jpg",
     "法巴 法国 法國 france 巴黎银行",
+    localizedNames: {"ja": "ビー・エヌ・ピー・パリバ銀行"},
   ),
   Institution._(
     "UBS",
@@ -712,6 +737,7 @@ const _catalog = [
     "Capital One",
     "CAP1.jpg",
     "第一资本 第一資本 capitalone",
+    localizedNames: {"ja": "キャピタル・ワン"},
   ),
   Institution._("PNC", "US", "PNC 银行", "PNC 銀行", "PNC Bank", "PNC.jpg", "匹兹堡"),
   Institution._(
@@ -741,7 +767,7 @@ const _catalog = [
     "嘉信銀行",
     "Charles Schwab Bank",
     "SCHWAB.jpg",
-    "嘉信理财 嘉信 嘉信銀行 schwab",
+    "嘉信 嘉信銀行 schwab",
   ),
   Institution._(
     "BMOUS",
@@ -858,6 +884,7 @@ const _catalog = [
     "Japan Post Bank",
     "JPPOST.jpg",
     "邮储 邮政 ゆうちょ銀行 ゆうちょ 日本郵政 yucho",
+    localizedNames: {"ja": "ゆうちょ銀行"},
   ),
   Institution._(
     "RESONA",
@@ -867,6 +894,7 @@ const _catalog = [
     "Resona Bank",
     "RESONA.jpg",
     "理索纳 りそな銀行 りそな",
+    localizedNames: {"ja": "りそな銀行"},
   ),
   Institution._(
     "RAKUTEN",
@@ -877,6 +905,7 @@ const _catalog = [
     "RAKUTEN.jpg",
     "楽天銀行 樂天銀行 乐天",
     digital: true,
+    localizedNames: {"ja": "楽天銀行"},
   ),
   Institution._(
     "SBI",
@@ -886,6 +915,7 @@ const _catalog = [
     "SBI Shinsei Bank",
     "SBI.jpg",
     "新生银行 新生銀行 shinsei",
+    localizedNames: {"ja": "SBI新生銀行"},
   ),
   Institution._(
     "SEVEN",
@@ -895,6 +925,7 @@ const _catalog = [
     "Seven Bank",
     "SEVEN.jpg",
     "セブン銀行 7bank 7-eleven",
+    localizedNames: {"ja": "セブン銀行"},
   ),
   Institution._(
     "SONY",
@@ -905,6 +936,7 @@ const _catalog = [
     "SONY.jpg",
     "ソニー銀行 索尼",
     digital: true,
+    localizedNames: {"ja": "ソニー銀行"},
   ),
   Institution._(
     "PAYPAY",
@@ -915,6 +947,7 @@ const _catalog = [
     "PAYPAY.jpg",
     "PayPay銀行",
     digital: true,
+    localizedNames: {"ja": "PayPay銀行"},
   ),
   Institution._(
     "COBA",
@@ -924,6 +957,7 @@ const _catalog = [
     "Commerzbank",
     "COBA.jpg",
     "德商 德国 德國 germany",
+    localizedNames: {"ja": "コメルツ銀行"},
   ),
   Institution._(
     "SG",
@@ -933,6 +967,7 @@ const _catalog = [
     "Société Générale",
     "SG.jpg",
     "兴业 法兴 法国 法國 france societe generale socgen",
+    localizedNames: {"ja": "ソシエテ・ジェネラル銀行"},
   ),
   Institution._(
     "CA",
@@ -942,6 +977,7 @@ const _catalog = [
     "Crédit Agricole",
     "CA.jpg",
     "农业信贷 法国 法國 france credit agricole",
+    localizedNames: {"ja": "クレディ・アグリコル銀行"},
   ),
   Institution._(
     "SAN",
@@ -960,6 +996,7 @@ const _catalog = [
     "BBVA",
     "BBVA.jpg",
     "西班牙 毕尔巴鄂 spain",
+    localizedNames: {"ja": "ビルバオ・ビスカヤ・アルヘンタリア銀行"},
   ),
   Institution._(
     "ING",
@@ -1005,6 +1042,7 @@ const _catalog = [
     "Intesa Sanpaolo",
     "ISP.jpg",
     "意大利 圣保罗 italy",
+    localizedNames: {"ja": "インテーザ・サンパオロ"},
   ),
   Institution._(
     "NORDEA",
@@ -1042,6 +1080,7 @@ const _catalog = [
     "DBS Bank",
     "DBS.jpg",
     "星展 星展銀行 xingzhan",
+    localizedNames: {"ja": "DBS銀行"},
   ),
   Institution._(
     "OCBC",
@@ -1051,6 +1090,7 @@ const _catalog = [
     "OCBC Bank",
     "OCBC.jpg",
     "华侨 華僑銀行 huaqiao",
+    localizedNames: {"ja": "オーバーシー・チャイニーズ銀行"},
   ),
   Institution._(
     "UOB",
@@ -1060,6 +1100,7 @@ const _catalog = [
     "United Overseas Bank",
     "UOB.jpg",
     "大华 大華銀行 dahua",
+    localizedNames: {"ja": "ユナイテッド・オーバーシーズ銀行"},
   ),
   Institution._(
     "RBC",
@@ -1069,6 +1110,7 @@ const _catalog = [
     "Royal Bank of Canada",
     "RBC.jpg",
     "皇家银行",
+    localizedNames: {"ja": "カナダロイヤル銀行"},
   ),
   Institution._(
     "TD",
@@ -1114,6 +1156,7 @@ const _catalog = [
     "Commonwealth Bank",
     "CBA.jpg",
     "澳大利亚 联邦银行 commbank",
+    localizedNames: {"ja": "オーストラリア・コモンウェルス銀行"},
   ),
   Institution._(
     "WBC",
@@ -1133,7 +1176,16 @@ const _catalog = [
     "NAB.jpg",
     "澳洲国民 国民银行",
   ),
-  Institution._("ANZ", "AU", "澳新银行", "澳新銀行", "ANZ Bank", "ANZ.jpg", "澳大利亚 澳新"),
+  Institution._(
+    "ANZ",
+    "AU",
+    "澳新银行",
+    "澳新銀行",
+    "ANZ Bank",
+    "ANZ.jpg",
+    "澳大利亚 澳新",
+    localizedNames: {"ja": "オーストラリア・ニュージーランド銀行"},
+  ),
   Institution._(
     "NJCB",
     "CN",
@@ -1527,6 +1579,7 @@ const _catalog = [
     "State Street Bank and Trust",
     "STATEST.jpg",
     "道富 道富銀行 statestreet",
+    localizedNames: {"ja": "ステート・ストリート銀行"},
   ),
   Institution._(
     "FITB",
@@ -1719,6 +1772,8 @@ const _catalog = [
     "UnionPay",
     "UNIONPAY.jpg",
     "銀聯 银联 中国银联 雲閃付 yunshanfu ysf 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
+    localizedNames: {"ja": "銀聯"},
   ),
   Institution._(
     "OCTOPUS",
@@ -1728,6 +1783,7 @@ const _catalog = [
     "Octopus",
     "OCTOPUS.jpg",
     "八達通 八达通钱包 八達通銀包 badatong octopuswallet 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
   ),
   Institution._(
     "TAPGO",
@@ -1737,6 +1793,7 @@ const _catalog = [
     "Tap & Go",
     "TAPGO.jpg",
     "拍住賞 tapandgo tapgo hkt 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
   ),
   Institution._(
     "BOCPAY",
@@ -1746,6 +1803,7 @@ const _catalog = [
     "BoC Pay+",
     "BOCPAY.jpg",
     "中銀香港 中银支付 bocpay bocpayplus 钱包 錢包 电子钱包 wallet ewallet",
+    isWallet: true,
     shortZh: "BoC Pay+",
     shortHant: "BoC Pay+",
   ),

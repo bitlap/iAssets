@@ -1,5 +1,5 @@
-• Søk etter bank eller lommebok med navn eller forkortelse for hver type eiendel. Utvid kategorien og sjekk ikon og navn.
-• Endre eller fjern merkingen. Sjekk historikken og at navn og beløp er uendret.
+• Filtrer banker, lommebøker og meglere etter region. Søk på lokalt navn eller forkortelse og sjekk ikonet og etiketten ved siden av navnet på eiendelen.
+• Bytt språk. Sjekk at titler og regioner endres, og at undertitlene fortsatt er på engelsk. Tøm søket og sjekk sorteringen etter engelsk navn.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

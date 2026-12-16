@@ -48,6 +48,44 @@ class AssetCardFrame extends StatelessWidget {
 
   String _f(DateTime d) => formatRefreshTime(d);
 
+  Widget _title(Institution? bank) {
+    final title = Text(
+      name,
+      maxLines: bank == null ? 2 : 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyles.subtitle.copyWith(height: 20 / 14),
+    );
+    if (bank == null) return title;
+
+    // 名称只占所需宽度，空白留在银行名和操作菜单之间。
+    return LayoutBuilder(
+      builder: (context, constraints) => Row(
+        children: [
+          Flexible(child: title),
+          SizedBox(
+            height: 14,
+            child: VerticalDivider(
+              width: 17,
+              thickness: 1,
+              color: AppColors.textSecondary.withValues(alpha: .32),
+            ),
+          ),
+          InstitutionIcon(bank, size: 21),
+          const SizedBox(width: 6),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: constraints.maxWidth * .46),
+            child: Text(
+              bank.displayName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyles.body13,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final bank = institution;
@@ -93,53 +131,22 @@ class AssetCardFrame extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          LayoutBuilder(
-                            builder: (context, constraints) => Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    name,
-                                    maxLines: bank == null ? 2 : 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    // 与右侧 20 点操作图标共用行高，消除标题上下隐形留白。
-                                    style: TextStyles.subtitle.copyWith(
-                                      height: 20 / 14,
-                                    ),
+                          Row(
+                            children: [
+                              Expanded(child: _title(bank)),
+                              if (bank == null) ...[
+                                const SizedBox(width: 8),
+                                Text(
+                                  currency,
+                                  style: TextStyles.label.copyWith(
+                                    color: AppColors.textSecondary,
+                                    height: 20 / 10,
                                   ),
                                 ),
+                              ] else if (trailing != null)
                                 const SizedBox(width: 8),
-                                if (bank != null)
-                                  ConstrainedBox(
-                                    constraints: BoxConstraints(
-                                      maxWidth: constraints.maxWidth * .48,
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        InstitutionIcon(bank, size: 21),
-                                        const SizedBox(width: 6),
-                                        Flexible(
-                                          child: Text(
-                                            bank.displayName,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyles.body13,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  )
-                                else
-                                  Text(
-                                    currency,
-                                    style: TextStyles.label.copyWith(
-                                      color: AppColors.textSecondary,
-                                      height: 20 / 10,
-                                    ),
-                                  ),
-                                ?trailing,
-                              ],
-                            ),
+                              ?trailing,
+                            ],
                           ),
                           const SizedBox(height: AppLayout.listItemGap),
                           LayoutBuilder(

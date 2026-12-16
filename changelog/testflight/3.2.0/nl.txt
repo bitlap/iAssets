@@ -1,5 +1,5 @@
-• Zoek per type bezitting een bank of wallet op naam of afkorting. Klap de categorie uit en controleer het pictogram en de naam.
-• Wijzig of verwijder het label. Controleer de geschiedenis en kijk of naam en bedrag gelijk blijven.
+• Filter banken, wallets en brokers op regio. Zoek op lokale naam of afkorting en controleer het pictogram en het label naast de naam van het activum.
+• Wijzig de taal. Controleer of de titels en regio’s veranderen en de ondertitels Engels blijven. Wis de zoekopdracht en controleer de sortering op Engelse naam.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

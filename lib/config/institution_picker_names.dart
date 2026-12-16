@@ -1,0 +1,67 @@
+part 'institution_titles/zh.dart';
+part 'institution_titles/zh_hant.dart';
+part 'institution_titles/en.dart';
+part 'institution_titles/ja.dart';
+part 'institution_titles/ko.dart';
+part 'institution_titles/fr.dart';
+part 'institution_titles/de.dart';
+part 'institution_titles/es.dart';
+part 'institution_titles/pt_br.dart';
+part 'institution_titles/it.dart';
+part 'institution_titles/ru.dart';
+part 'institution_titles/ar.dart';
+part 'institution_titles/hi.dart';
+part 'institution_titles/id.dart';
+part 'institution_titles/vi.dart';
+part 'institution_titles/th.dart';
+part 'institution_titles/tr.dart';
+part 'institution_titles/nl.dart';
+part 'institution_titles/pl.dart';
+part 'institution_titles/pt_pt.dart';
+part 'institution_titles/uk.dart';
+part 'institution_titles/ms.dart';
+part 'institution_titles/bn.dart';
+part 'institution_titles/he.dart';
+part 'institution_titles/sv.dart';
+part 'institution_titles/da.dart';
+part 'institution_titles/nb.dart';
+part 'institution_titles/fi.dart';
+part 'institution_titles/cs.dart';
+part 'institution_titles/ro.dart';
+part 'institution_titles/el.dart';
+
+/// Complete selector titles by app language and stable institution ID.
+/// Display translations and sources are described in docs/localization.md.
+const institutionPickerNames = <String, Map<String, String>>{
+  'zh': _titlesZh,
+  'zh_Hant': _titlesZhHant,
+  'en': _titlesEn,
+  'ja': _titlesJa,
+  'ko': _titlesKo,
+  'fr': _titlesFr,
+  'de': _titlesDe,
+  'es': _titlesEs,
+  'pt_BR': _titlesPtBr,
+  'it': _titlesIt,
+  'ru': _titlesRu,
+  'ar': _titlesAr,
+  'hi': _titlesHi,
+  'id': _titlesId,
+  'vi': _titlesVi,
+  'th': _titlesTh,
+  'tr': _titlesTr,
+  'nl': _titlesNl,
+  'pl': _titlesPl,
+  'pt_PT': _titlesPtPt,
+  'uk': _titlesUk,
+  'ms': _titlesMs,
+  'bn': _titlesBn,
+  'he': _titlesHe,
+  'sv': _titlesSv,
+  'da': _titlesDa,
+  'nb': _titlesNb,
+  'fi': _titlesFi,
+  'cs': _titlesCs,
+  'ro': _titlesRo,
+  'el': _titlesEl,
+};

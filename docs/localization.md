@@ -87,9 +87,27 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 新增持仓保存原始 `companyName` 与可选 `englishName`，搜索、确认、卡片、记录和分析按当前语言显示。备份及 iCloud 沿用现有序列化格式。需要英文名的语言在添加持仓和刷新行情时并行查询缺失的英文名，跳过已有英文名和自定义股票。行情返回后最多再等500毫秒，已取得的名称随股票保存，迟到的结果只更新内存缓存，后续刷新时再补齐。读取本地数据不触发查询。名称请求不改变行情更新时间、价格、股数、成本或交易记录。自定义股票始终显示用户填写的名称。
 
-## 银行与钱包
+## 银行、钱包或证券
 
-选择器和资产表单按语言注册表翻译。简体及繁体中文优先显示相应中文名称，其他语言优先显示英文品牌名，选择列表同时提供另一种名称。简称、别名和市场用于本地搜索，标识与资产名称分开保存。品牌拼写和图标来源见[图标清单](institution-icons.tsv)，市场名称参考 Unicode CLDR 地区名及短名。此项仅用于展示，未变更股票、数字币和交易术语。
+[主标题目录](../lib/config/institution_picker_names.dart)按语言注册表列出 31 种语言。每份[语言文件](../lib/config/institution_titles)按稳定 ID 为 231 家机构各提供一个完整标题。选择器直接读取标题，不在运行时拼接品牌和类型。标题可跨语言搜索，地区使用 `assetRegion*`，参考 Unicode CLDR 地区名及短名。类型词 `institutionBankType`、`institutionWalletType`、`institutionBrokerType` 用于按类别搜索。
+
+每行副标题始终显示[机构清单](institution-icons.tsv)中的英文名称，包括英文界面。默认排序和匹配度相同的结果按英文名称升序，不区分大小写，重名时再比较 ID。资产卡片、最近使用、编辑预览及操作记录沿用原有名称，备份和同步仍只保存标识符。
+
+主标题是应用内展示名。来源和取舍如下。
+
+- 按[银行及钱包目录](../lib/config/institution_catalog.dart)和[证券目录](../lib/config/brokerage_catalog.dart)的 ID、市场、中英文名与别名核对实体。英文主标题可使用品牌简称，例如 IBKR。简繁中文区分建行亚洲和澳门。地区分支使用当地语言标注地区。
+- [多语言名称依据](institution-names.tsv)记录引用的 Wikidata 实体、版本和语言。没有查到正式本地名时，采用展示译名、音译或保留品牌商标并使用本地语言标明市场。例子包括日语「AJベル」和法语「AJ Bell (Royaume-Uni)」。这些写法未经机构逐一确认，不应作为法定名称使用。
+- 当地用词参考 Wikidata 各语言的[银行](https://www.wikidata.org/wiki/Q22687)、[数字钱包](https://www.wikidata.org/wiki/Q1147226)、[证券经纪人](https://www.wikidata.org/wiki/Q4182927)和[证券经纪公司](https://www.wikidata.org/wiki/Q2073644)词条。香港支付品牌参照[香港金管局储值支付工具持牌人名册](https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-svf-licensees/)，葡萄牙语「Banco da China」参照[中国银行巴西分行资料](https://pic.bankofchina.com/bocappd/brazil/202604/P020260421357210536746.pdf)。
+- 增加机构或界面语言时同时补全各语言标题，执行 `flutter test test/institution_test.dart` 核对 ID、名称、搜索、英文副标题和排序。
+
+资产表单、选择器和操作记录的 `institution`、`institutionOptional`、`institutionChoose` 统一使用「银行、钱包或证券」及其繁体写法。「证券」在此指证券公司，英文使用 “securities firm”。三类机构共用地区筛选。`institutionBrokers` 保留为各语言的本地搜索词。机构名称和搜索别名参考[盈透证券](https://www.interactivebrokers.com.hk/cn/general/about/ibkr-fact-sheet.php)、[盈立证券](https://www.usmart.hk/zh-cn/helpframe/142/detail/10830)、[富途证券](https://www.futuhk.com/about-us)和 [Moomoo Singapore](https://www.moomoo.com/sg)。地区标注用于区分机构或品牌，不代表其可交易市场。
+
+选择器使用[日语标题](../lib/config/institution_titles/ja.dart)。机构目录中已有的 `localizedNames["ja"]` 另供卡片显示与搜索使用。仅使用机构品牌名，省略法人组织形式，不改变账户所属市场。核对依据如下。
+
+- 银行使用[全国銀行協会会员名录](https://www.zenginkyo.or.jp/abstract/outline/organization/member-01/)中的日文名称，如「みずほ銀行」「三菱UFJ銀行」「ゆうちょ銀行」。中国银行的日文字形参照[中国银行东京分行](https://www.bankofchina.com/jp/jp/aboutus/ab6/201303/t20130322_2203704.html)。Capital One 的日语品牌部分参照 [Yahoo!ファイナンス](https://finance.yahoo.co.jp/quote/COF)。
+- 日本券商按[日本証券業協会会员名录](https://www.jsda.or.jp/kyoukaiin/kyoukaiin/website/kaiin.html)保留「野村證券」与「楽天証券」等用字差异。盈透使用品牌部分，参照[盈透日文说明](https://www.interactivebrokers.co.jp/jp/index.php?f=54642)区分美国集团与日本法人。
+- 支付品牌参照[三井住友カード](https://www.smbc-card.com/nyukai/magazine/tabisapo/knowhow/e-money_taiwan.jsp)的「ウィーチャットペイ」和「アリペイ」、[PayPal 日本](https://www.paypal.com/jp/webapps/mpp/account-selection?country.x=JP)的「ペイパル」及[银联国际日本站](https://www.unionpayintl.com/jp/)的「銀聯」。香港版保留独立品牌和标识符。
+- 美国品牌的日语写法参考 Yahoo!ファイナンス的[アライ](https://finance.yahoo.co.jp/quote/ALLY/profile)、[チャールズ・シュワブ](https://finance.yahoo.co.jp/quote/SCHW/history)与[ロビンフッド](https://finance.yahoo.co.jp/quote/HOOD)。
 
 ## 数字输入与显示
 

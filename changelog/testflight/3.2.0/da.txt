@@ -1,5 +1,5 @@
-• Søg efter en bank eller wallet via navn eller forkortelse for hver aktivtype. Fold kategorien ud og tjek ikon og navn.
-• Skift eller fjern mærkatet. Tjek historikken, og bekræft, at aktivets navn og beløb er uændret.
+• Filtrér banker, wallets og mæglere efter region. Søg på lokalt navn eller forkortelse, og tjek ikonet og etiketten ved aktivets navn.
+• Skift sprog. Tjek, at titler og regioner ændres, og at undertitlerne stadig er på engelsk. Ryd søgningen, og tjek sorteringen efter engelsk navn.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

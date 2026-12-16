@@ -68,20 +68,20 @@ class InstitutionField extends StatelessWidget {
           : AppTapSurface(
               onTap: () => onChanged(null),
               minimumSize: const Size(44, 32),
-              child: Text(
-                L10n.t('institutionRemove'),
-                style: TextStyles.body13.copyWith(color: AppColors.accent),
+              child: Align(
+                alignment: AlignmentDirectional.bottomEnd,
+                widthFactor: 1,
+                heightFactor: 1,
+                child: Text(
+                  L10n.t('institutionRemove'),
+                  style: TextStyles.body13.copyWith(color: AppColors.accent),
+                ),
               ),
             ),
       child: AppTapSurface(
         onTap: () => _pick(context),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.controlBorder),
-          ),
+        child: InputDecorator(
+          decoration: appInputDecoration(),
           child: Row(
             children: [
               if (item == null)
@@ -96,11 +96,9 @@ class InstitutionField extends StatelessWidget {
               Expanded(
                 child: Text(
                   item?.displayName ?? L10n.t('institutionChoose'),
-                  style: TextStyles.bodyRegular.copyWith(
-                    color: item == null
-                        ? AppColors.textSecondary
-                        : AppColors.textPrimary,
-                  ),
+                  style: item == null
+                      ? TextStyles.hintText
+                      : TextStyles.inputText,
                 ),
               ),
               if (item != null) _Region(item),
@@ -124,6 +122,7 @@ class _Region extends StatelessWidget {
       child: Text(
         Institution.region(item.market),
         style: TextStyles.caption,
+        textAlign: TextAlign.end,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
@@ -212,6 +211,11 @@ class _PickerState extends State<_Picker> {
 
   Widget _header() {
     final query = _input.text.trim().isNotEmpty;
+    final title = query
+        ? L10n.t('institutionResults')
+        : _market == null
+        ? L10n.t('institutionAll')
+        : Institution.region(_market!);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -238,14 +242,7 @@ class _PickerState extends State<_Picker> {
           const SizedBox(height: 16),
         ],
         if (_results.isNotEmpty)
-          Text(
-            '${query
-                ? L10n.t("institutionResults")
-                : _market == null
-                ? L10n.t("institutionAll")
-                : Institution.region(_market!)} (${_results.length})',
-            style: TextStyles.body13Grey,
-          )
+          Text('$title (${_results.length})', style: TextStyles.body13Grey)
         else ...[
           const SizedBox(height: 20),
           Icon(Icons.search_off, size: 38, color: AppColors.iconMuted),
@@ -296,6 +293,7 @@ class _PickerState extends State<_Picker> {
   }
 
   Widget _row(Institution item) {
+    const checkSize = 21.0;
     final selected = widget.selected == item.id;
     return Semantics(
       selected: selected,
@@ -324,14 +322,22 @@ class _PickerState extends State<_Picker> {
                             : AppColors.textPrimary,
                       ),
                     ),
-                    if (item.secondary != item.primary)
-                      _match(item.secondary, TextStyles.caption),
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: _match(item.secondary, TextStyles.caption),
+                    ),
                   ],
                 ),
               ),
               if (_market == null) _Region(item),
               if (selected)
-                Icon(Icons.check_rounded, color: AppColors.accent, size: 21),
+                Icon(
+                  Icons.check_rounded,
+                  color: AppColors.accent,
+                  size: checkSize,
+                )
+              else if (_market == null)
+                const SizedBox(width: checkSize),
             ],
           ),
         ),

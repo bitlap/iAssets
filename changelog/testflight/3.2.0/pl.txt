@@ -1,5 +1,5 @@
-• Dla każdego typu aktywów wyszukaj bank lub portfel według nazwy lub skrótu. Rozwiń kategorię i sprawdź ikonę oraz nazwę.
-• Zmień lub usuń oznaczenie. Sprawdź historię i upewnij się, że nazwa oraz kwota się nie zmieniły.
+• Filtruj banki, portfele i brokerów według regionu. Wyszukaj nazwę lokalną lub skrót i sprawdź ikonę oraz etykietę obok nazwy aktywa.
+• Zmień język. Sprawdź, czy tytuły i regiony się zmieniają, a podtytuły pozostają po angielsku. Wyczyść wyszukiwanie i sprawdź kolejność według angielskich nazw.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 
