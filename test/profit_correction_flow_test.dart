@@ -84,13 +84,29 @@ void main() {
     await tap(find.text('7天'));
     expect(menu, findsNothing);
     await tap(find.text('今天'));
-    expect(find.text(L10n.t('profitSelectPointHint')), findsNothing);
+    final hint = find.text(L10n.t('profitSelectPointHint'));
+    expect(hint, findsNothing);
     await tap(menu);
-    expect(find.text(L10n.t('profitSelectPointHint')), findsOneWidget);
-    expect(find.text('删除选中数据'), findsNothing);
+    expect(hint, findsNothing);
+    expect(find.text('删除选中数据'), findsOneWidget);
     expect(find.text('重置今日曲线'), findsOneWidget);
-    await tester.tapAt(const Offset(1, 1));
-    await tester.pumpAndSettle();
+    await tap(find.text('删除选中数据'));
+    expect(hint, findsOneWidget);
+    expect(find.text(AppConfig.btnDelete), findsNothing);
+    expect(pointCount(), 3);
+    expect(tester.getSize(chart).height, height);
+    await tester.pump(const Duration(seconds: 1));
+    expect(hint, findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1400));
+    expect(hint, findsNothing);
+    await tap(menu);
+    await tap(find.text('删除选中数据'));
+    await tap(find.text('7天'));
+    await tap(find.text('今天'));
+    expect(hint, findsNothing);
+    await tap(menu);
+    await tap(find.text('删除选中数据'));
+    expect(hint, findsOneWidget);
     await tap(
       find.descendant(
         of: find.byType(ProfitChartWidget),
@@ -99,6 +115,7 @@ void main() {
         ),
       ),
     );
+    expect(hint, findsNothing);
     expect(tester.getSize(chart).height, height);
     expect(find.text('删除选中数据'), findsNothing);
     await tap(menu);

@@ -39,11 +39,14 @@ void main() {
         MaterialApp(
           key: ValueKey(lang),
           // Scale the Navigator overlay as well as the chart underneath it.
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(1.5)),
-            child: child!,
+          builder: (context, child) => Directionality(
+            textDirection: L10n.isRtl ? TextDirection.rtl : TextDirection.ltr,
+            child: MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(1.5)),
+              child: child!,
+            ),
           ),
           home: Scaffold(
             body: Padding(
@@ -52,8 +55,8 @@ void main() {
                 todaySeries: series,
                 totalProfit: 4,
                 targetCurrency: 'USD',
-                onResetToday: () {},
-                onRemovePoint: (_) {},
+                onResetToday: () => fail('Unexpected reset: $lang'),
+                onRemovePoint: (_) => fail('Unexpected removal: $lang'),
               ),
             ),
           ),
@@ -65,13 +68,28 @@ void main() {
       await tester.tap(menu);
       await tester.pumpAndSettle();
       final rows = find.byType(PopupMenuItem<VoidCallback>);
-      final hintWidth = tester.getSize(rows.first).width;
-      expect(find.text(L10n.t('profitSelectPointHint')), findsOneWidget);
+      final idleSize = tester.getSize(rows.first);
+      final hint = find.text(L10n.t('profitSelectPointHint'));
+      final delete = find.text(L10n.t('profitRemovePoint'));
+      expect(hint, findsNothing);
+      expect(
+        tester.widget<Text>(delete).style!.color,
+        AppColors.menuActionMuted,
+      );
       expect(find.text(L10n.t('profitResetToday')), findsOneWidget);
-      await tester.tapAt(const Offset(1, 1));
+      await tester.tap(delete);
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('profit-expanded-chart')));
+      expect(rows, findsNothing);
+      expect(hint, findsOneWidget);
+      expect(tester.getSize(chart).height, height, reason: lang);
+      final plot = tester.getRect(
+        find.byKey(const ValueKey('profit-expanded-chart')),
+      );
+      expect(plot.contains(tester.getCenter(hint)), isTrue, reason: lang);
+      // The hint must allow a gesture to reach the chart beneath it.
+      await tester.dragFrom(tester.getCenter(hint), const Offset(36, 0));
       await tester.pumpAndSettle();
+      expect(hint, findsNothing, reason: lang);
       expect(tester.getSize(chart).height, height, reason: lang);
       await tester.tap(menu);
       await tester.pumpAndSettle();
@@ -80,10 +98,10 @@ void main() {
         findsOneWidget,
         reason: lang,
       );
-      final delete = find.text(L10n.t('profitRemovePoint'));
+      expect(tester.widget<Text>(delete).style!.color, AppColors.danger);
       final reset = find.text(L10n.t('profitResetToday'));
       final bounds = tester.getRect(rows.first);
-      expect(bounds.width, hintWidth, reason: lang);
+      expect(bounds.size, idleSize, reason: lang);
       expect(bounds.width, lessThanOrEqualTo(320 - 32), reason: lang);
       for (final label in [delete, reset]) {
         expect(
