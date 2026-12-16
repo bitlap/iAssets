@@ -1,0 +1,6 @@
+• Skriv inn 1234567.89 og sjekk at beløpet vises som 1,234,567.89 på alle språk.
+• Beholdningsanalyse — Sjekk at alle posisjoner vises fra høyeste til laveste verdi.
+
+Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
+
+https://github.com/bitlap/iAssets/issues

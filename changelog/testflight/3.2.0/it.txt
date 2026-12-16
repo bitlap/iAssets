@@ -1,0 +1,6 @@
+• Inserisci 1234567.89 e verifica che in tutte le lingue l’importo appaia come 1,234,567.89.
+• Analisi delle partecipazioni — Verifica che tutte le posizioni siano elencate in ordine decrescente di valore.
+
+Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
+
+https://github.com/bitlap/iAssets/issues

@@ -1,0 +1,6 @@
+• Voer 1234567.89 in en controleer of het bedrag in elke taal als 1,234,567.89 verschijnt.
+• Analyse van holdings — Controleer of alle posities van de hoogste naar de laagste waarde zijn gesorteerd.
+
+Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
+
+https://github.com/bitlap/iAssets/issues

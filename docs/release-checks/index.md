@@ -6,8 +6,9 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
-| TestFlight当前 | 3.1.0（63）内部群可用，已核对 32 个地区的测试说明和 Beta 描述 | [本轮内测](3.1.0-63-testflight.md) · [构建 62](3.1.0-62-testflight.md) · [构建 61](3.1.0-61-testflight.md) · [构建 60](3.1.0-60-testflight.md) · [构建 59](3.1.0-59-testflight.md) · [构建 58](3.1.0-58-testflight.md) · [构建 57](3.1.0-57-testflight.md) |
-| GitHub 源码 | [PR #141](https://github.com/bitlap/iAssets/pull/141) 已合并至 master。v3.1.0 为草稿，公开 Release 仍为 v3.0.0 | [公开版本](https://github.com/bitlap/iAssets/releases/latest) · [3.0.0 文案修订](3.0.0-55-copy-refresh.md) |
+| TestFlight 当前 | 3.2.0（65）内部群可用，已核对 32 个地区的测试说明，真机安装待验 | [本轮内测](3.2.0-65-testflight.md) |
+| TestFlight 3.1.0 | 3.1.0（63）内部群可用，已核对 32 个地区的测试说明和 Beta 描述 | [构建 63](3.1.0-63-testflight.md) · [构建 62](3.1.0-62-testflight.md) · [构建 61](3.1.0-61-testflight.md) · [构建 60](3.1.0-60-testflight.md) · [构建 59](3.1.0-59-testflight.md) · [构建 58](3.1.0-58-testflight.md) · [构建 57](3.1.0-57-testflight.md) |
+| GitHub 源码 | [PR #146](https://github.com/bitlap/iAssets/pull/146) 已合并至 master。公开 Release 仍为 v3.0.0 | [公开版本](https://github.com/bitlap/iAssets/releases/latest) · [3.0.0 文案修订](3.0.0-55-copy-refresh.md) |
 | App Store 送审 | 3.1.0（64）WAITING_FOR_REVIEW，审核通过后手动发布 | [送审核对](3.1.0-64-app-store.md) |
 | 上次正式版 | 3.0.0（55）已审核通过，后台READY_FOR_SALE / READY_FOR_DISTRIBUTION；实际下载安装未验证 | [ASO上传与重新送审](3.0.0-55-aso.md)、[后续状态回读](3.0.0-55-age-rating.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |

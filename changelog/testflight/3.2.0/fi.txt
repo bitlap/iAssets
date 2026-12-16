@@ -1,0 +1,6 @@
+• Syötä 1234567.89 ja tarkista, että summa näkyy muodossa 1,234,567.89 kaikilla kielillä.
+• Osakkeiden analyysi — Tarkista, että kaikki omistukset näkyvät arvojärjestyksessä suurimmasta pienimpään.
+
+Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
+
+https://github.com/bitlap/iAssets/issues

@@ -15,6 +15,7 @@ import '../../models/crypto/crypto_models.dart';
 import '../../services/crypto/crypto_store.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../utils/currency_util.dart';
+import '../common/app_menu_layout.dart';
 import '../common/app_ui.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/currency_selector.dart';
@@ -511,6 +512,10 @@ class CryptoPageState extends State<CryptoPage>
 
   Widget _connectionStatus(ExchangeConnection c, {required bool showTotal}) {
     final error = widget.store.errors[c.id];
+    final removeLabel = L10n.t('cryptoRemove');
+    final menuTextStyle = DefaultTextStyle.of(
+      context,
+    ).style.merge(TextStyles.bodyRegular).copyWith(color: AppColors.danger);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -551,13 +556,25 @@ class CryptoPageState extends State<CryptoPage>
               tooltip: L10n.t('opMoreActions'),
               color: AppColors.surfaceMenu,
               padding: EdgeInsets.zero,
+              menuPadding: const EdgeInsets.symmetric(vertical: 4),
+              constraints: appTextMenuConstraints(context, [
+                removeLabel,
+              ], menuTextStyle),
               onSelected: (_) => _remove(c),
               itemBuilder: (_) => [
                 PopupMenuItem(
                   value: 'remove',
-                  child: Text(
-                    L10n.t('cryptoRemove'),
-                    style: TextStyles.body13.copyWith(color: AppColors.danger),
+                  height: 48,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  child: Center(
+                    child: Text(
+                      removeLabel,
+                      textAlign: TextAlign.center,
+                      style: menuTextStyle,
+                    ),
                   ),
                 ),
               ],

@@ -1,0 +1,6 @@
+• Zadejte 1234567.89 a ověřte zobrazení 1,234,567.89 ve všech jazycích.
+• Analýza holdingů — Zkontrolujte, že vidíte všechny pozice seřazené sestupně podle hodnoty.
+
+Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
+
+https://github.com/bitlap/iAssets/issues
