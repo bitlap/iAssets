@@ -413,9 +413,9 @@ const Map<String, String> stringsZh = {
   "profitResetToday": "重置今日曲线",
   "profitResetTodayHint":
       "清除今日所有点，以当前值为起点，今日盈亏从零开始。保留往日曲线和交易记录。此操作会同步到其他已开启同步的设备。",
-  "profitSelectPointHint": "点按或拖动曲线，选中要删除的点",
-  "profitRemovePoint": "删除选中点",
-  "profitRemovePointHint": "只移除该时刻的记录，保留今日起点和其他点。此操作会随数据同步。",
+  "profitSelectPointHint": "点按或拖动曲线，选中要删除的数据",
+  "profitRemovePoint": "删除选中数据",
+  "profitRemovePointHint": "只删除该时刻的数据，保留今日起点和其他记录。此操作会随数据同步。",
   'profitNoData': '暂无数据',
   'stockMarketTitle': '股票市场',
   'filterMarketTitle': '筛选市场',

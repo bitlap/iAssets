@@ -87,7 +87,7 @@ void main() {
     expect(find.text(L10n.t('profitSelectPointHint')), findsNothing);
     await tap(menu);
     expect(find.text(L10n.t('profitSelectPointHint')), findsOneWidget);
-    expect(find.text('删除选中点'), findsNothing);
+    expect(find.text('删除选中数据'), findsNothing);
     expect(find.text('重置今日曲线'), findsOneWidget);
     await tester.tapAt(const Offset(1, 1));
     await tester.pumpAndSettle();
@@ -100,15 +100,16 @@ void main() {
       ),
     );
     expect(tester.getSize(chart).height, height);
-    expect(find.text('删除选中点'), findsNothing);
+    expect(find.text('删除选中数据'), findsNothing);
     await tap(menu);
-    await tap(find.text('删除选中点'));
+    await tap(find.text('删除选中数据'));
+    expect(find.text('删除选中数据'), findsOneWidget);
     await tap(find.text(AppConfig.btnCancel));
     expect(pointCount(), 3);
     expect(tester.getSize(chart).height, height);
-    expect(find.text('删除选中点'), findsNothing);
+    expect(find.text('删除选中数据'), findsNothing);
     await tap(menu);
-    await tap(find.text('删除选中点'));
+    await tap(find.text('删除选中数据'));
     await tap(find.text(AppConfig.btnDelete));
     await waitUntil(() => pointCount() == 2);
     expect(key.currentState!.todayProfit, 4);
