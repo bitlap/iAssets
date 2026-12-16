@@ -67,7 +67,7 @@ load_config() {
   done
 }
 load_config
-export PRO_PRIVACY_URL="${PRO_PRIVACY_URL:-https://bitlap.org/iAssets-privacy/}"
+export PRO_PRIVACY_URL="${PRO_PRIVACY_URL:-https://bitlap.org/iAssets/privacy/}"
 [[ "$(uname -s)" == Darwin ]] || fail 'An iOS release requires macOS and Xcode.'
 for tool in flutter xcodebuild python3; do
   command -v "$tool" >/dev/null 2>&1 || fail "Required command is unavailable: $tool"

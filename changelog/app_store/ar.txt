@@ -15,7 +15,7 @@ iAssets: متابعة الأصول
 • استخدم الميزات الأساسية مجانًا، أو افتح Pro باشتراك أو شراء لمرة واحدة مدى الحياة. يتضمن دليل الاستخدام محفظة تجريبية يمكنك مغادرتها في أي وقت، ولا يغيّر التدريب أصولك الحقيقية.
 
 شروط الاستخدام (اتفاقية ترخيص Apple القياسية): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-سياسة الخصوصية: https://bitlap.org/iAssets-privacy/
+سياسة الخصوصية: https://bitlap.org/iAssets/privacy/
 
 هذا برنامج مفتوح المصدر. يمكنك إرسال الاقتراحات أو الإبلاغ عن المشكلات على GitHub.
 https://github.com/bitlap/iAssets

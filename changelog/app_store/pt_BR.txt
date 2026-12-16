@@ -15,7 +15,7 @@ Privacidade e experiência
 • Use os recursos básicos de graça ou desbloqueie o Pro com uma assinatura ou compra vitalícia. O guia inclui uma carteira de demonstração que pode ser encerrada a qualquer momento, sem alterar seus ativos reais.
 
 Termos de Uso (EULA padrão da Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Política de Privacidade: https://bitlap.org/iAssets-privacy/
+Política de Privacidade: https://bitlap.org/iAssets/privacy/
 
 Este software é de código aberto. Envie sugestões ou relate problemas no GitHub.
 https://github.com/bitlap/iAssets

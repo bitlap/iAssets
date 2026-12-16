@@ -15,7 +15,7 @@ Privacy ed esperienza
 • Usa gratis le funzioni di base o sblocca Pro con un abbonamento o un acquisto a vita. La guida include un portafoglio demo da cui puoi uscire in qualsiasi momento; le prove non modificano i tuoi beni reali.
 
 Condizioni d’uso (EULA standard Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Informativa sulla privacy: https://bitlap.org/iAssets-privacy/
+Informativa sulla privacy: https://bitlap.org/iAssets/privacy/
 
 Questo software è open source. Invia suggerimenti o segnala problemi su GitHub.
 https://github.com/bitlap/iAssets

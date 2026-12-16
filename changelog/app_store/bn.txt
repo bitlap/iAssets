@@ -15,7 +15,7 @@ iAssets-এ শেয়ার, ক্রিপ্টো, নগদ ও আম�
 • মৌলিক সুবিধা বিনামূল্যে ব্যবহার করুন অথবা সাবস্ক্রিপশন বা এককালীন আজীবন কেনার মাধ্যমে Pro চালু করুন। ব্যবহার নির্দেশিকায় একটি ডেমো পোর্টফোলিও আছে, যেটি যেকোনো সময় বন্ধ করা যায়; অনুশীলন বাস্তব সম্পদ পরিবর্তন করে না।
 
 ব্যবহারের শর্তাবলি (Apple-এর মানক EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-গোপনীয়তা নীতি: https://bitlap.org/iAssets-privacy/
+গোপনীয়তা নীতি: https://bitlap.org/iAssets/privacy/
 
 এটি ওপেন-সোর্স সফটওয়্যার। GitHub-এ পরামর্শ দিন বা সমস্যার প্রতিবেদন করুন।
 https://github.com/bitlap/iAssets

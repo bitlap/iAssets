@@ -127,7 +127,7 @@ def validate(version):
                 raise ValueError(f'{product.relative_to(ROOT)}: missing product topic at entry {index + 1}')
         if not any(name in bullets[2] for name in ('Binance', '币安', '幣安')):
             raise ValueError(f'{product.relative_to(ROOT)}: missing Binance topic')
-        if 'https://bitlap.org/iAssets-privacy/' not in copy:
+        if 'https://bitlap.org/iAssets/privacy/' not in copy:
             raise ValueError(f'{product.relative_to(ROOT)}: missing privacy link')
         if 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' not in copy:
             raise ValueError(f'{product.relative_to(ROOT)}: missing EULA link')

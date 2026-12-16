@@ -15,7 +15,7 @@ Anonymitet og brug
 • Brug basisfunktionerne gratis, eller lås op for Pro med et abonnement eller et engangskøb med livstidsadgang. Vejledningen indeholder en demoportefølje, som du kan forlade når som helst; øvelser ændrer ikke dine rigtige aktiver.
 
 Brugsvilkår (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Anonymitetspolitik: https://bitlap.org/iAssets-privacy/
+Anonymitetspolitik: https://bitlap.org/iAssets/privacy/
 
 Softwaren har åben kildekode. Send forslag, eller rapporter problemer på GitHub.
 https://github.com/bitlap/iAssets

@@ -15,7 +15,7 @@ iAssets में शेयर, क्रिप्टो, नकद और ज�
 • बुनियादी सुविधाएँ मुफ़्त इस्तेमाल करें या सदस्यता अथवा एकमुश्त आजीवन खरीद से Pro खोलें। उपयोग गाइड में एक डेमो पोर्टफोलियो है जिसे कभी भी छोड़ा जा सकता है; अभ्यास से वास्तविक संपत्तियाँ नहीं बदलतीं।
 
 उपयोग की शर्तें (Apple मानक EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-गोपनीयता नीति: https://bitlap.org/iAssets-privacy/
+गोपनीयता नीति: https://bitlap.org/iAssets/privacy/
 
 यह ओपन-सोर्स सॉफ़्टवेयर है। GitHub पर सुझाव दें या समस्याएँ रिपोर्ट करें।
 https://github.com/bitlap/iAssets

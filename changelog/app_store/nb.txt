@@ -15,7 +15,7 @@ Personvern og bruk
 • Bruk grunnfunksjonene gratis, eller lås opp Pro med et abonnement eller et engangskjøp for livstidstilgang. Veiledningen har en demoportefølje du kan forlate når som helst; øvelser endrer ikke de virkelige eiendelene dine.
 
 Bruksvilkår (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Personvernerklæring: https://bitlap.org/iAssets-privacy/
+Personvernerklæring: https://bitlap.org/iAssets/privacy/
 
 Denne programvaren har åpen kildekode. Send forslag eller rapporter problemer på GitHub.
 https://github.com/bitlap/iAssets

@@ -15,7 +15,7 @@ iAssets - 資産管理と投資記録
 • 基本機能は無料。Proはサブスクリプションまたは買い切りで利用可能。使い方ガイドにはいつでも終了できるデモポートフォリオがあり、練習で実際の資産は変わりません。
 
 利用規約（Apple標準EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-プライバシーポリシー: https://bitlap.org/iAssets-privacy/
+プライバシーポリシー: https://bitlap.org/iAssets/privacy/
 
 オープンソースのソフトウェアです。ご提案や不具合の報告はGitHubで受け付けています。
 https://github.com/bitlap/iAssets

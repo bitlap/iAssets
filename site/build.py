@@ -1,8 +1,9 @@
-"""Generate one localized product page per language using the release artwork."""
+"""Build localized product and privacy pages with one shared site layout."""
 import argparse
 import csv
 import hashlib
 import json
+import re
 import shutil
 from html import escape
 from pathlib import Path
@@ -18,6 +19,7 @@ STORE = f'https://apps.apple.com/app/id{APP_ID}'
 REPO = 'https://github.com/bitlap/iAssets'
 LANGUAGE_SCRIPT = (HERE / 'language.js').read_text(encoding='utf-8').strip()
 ICONS = {
+    'assets': 'M2 9L12 3L22 9H2Z M5 12V18 M12 12V18 M19 12V18 M2 21H22',
     'analysis-calendar': 'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15',
     'stocks': 'M2 17L9 10L13 14L22 5 M16 5H22V11',
     'analysis-holdings': 'M10 3A9 9 0 1 0 21 14H10Z M14 2V10H22A9 9 0 0 0 14 2Z',
@@ -28,20 +30,70 @@ ICONS = {
 }
 
 
-def render(base, code, text):
+def render(base, code, text, *, privacy=False):
     folder, _, prefix = LANGS[code]
-    root = '../' if folder else './'
-    alternate = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{base}{path}">'
+    section = 'privacy/' if privacy else ''
+    section_root = '../' if folder else './'
+    root = section_root + ('../' if privacy else '')
+    home = root + (folder or '?lang=en')
+    canonical = base + section
+    alternate = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{canonical}{path}">'
                         for lang, (path, _, _) in LANGS.items())
-    # Explicit English must also work in a Chinese browser without local storage.
-    switches = ''.join(f'<a lang="{lang}" hreflang="{lang}" href="{root}{path or "?lang=en"}" '
+    switches = ''.join(f'<a lang="{lang}" hreflang="{lang}" href="{section_root}{path or "?lang=en"}" '
                        f'aria-current="{"page" if code == lang else "false"}">{name}</a>'
                        for lang, (path, name, _) in LANGS.items())
+    if privacy:
+        body = policy(prefix, text)
+        title = 'iAssets ' + text['privacy']
+        description = text['privacy.info']
+        image = 'icon.png'
+        footer = f'<a href="#top">{text["backTop"]} ↑</a>'
+    else:
+        body = product(root, prefix, text)
+        title, description = text['title'], text['intro']
+        image = f'{prefix}-light-assets.webp'
+        footer = f'<a href="{root}privacy/{folder or "?lang=en"}">{text["privacy"]}</a>'
+    return f'''<!doctype html>
+<html lang="{code}"><head><meta charset="utf-8">
+<script>{LANGUAGE_SCRIPT}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id={APP_ID}">
+<title>{title}</title><meta name="description" content="{description}">
+<link rel="canonical" href="{canonical}{folder}">{alternate}
+<link rel="alternate" hreflang="x-default" href="{canonical}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{description}">
+<meta property="og:image" content="{base}media/{image}">
+<link rel="icon" href="{root}media/icon.png"><link rel="stylesheet" href="{root}style.css">
+</head><body>
+<header id="top"><a class="brand" href="{home}"><strong><img src="{root}media/icon.png" alt="" width="40" height="40">iAssets</strong></a>
+<nav aria-label="{text['languages']}">{switches}</nav></header>
+<main>{body}</main>
+<footer><a href="{home}"><strong>iAssets</strong></a>{footer}</footer>
+</body></html>'''
 
+
+def policy(prefix, text):
+    article = (HERE / 'privacy' / f'{prefix}.html').read_text(encoding='utf-8')
+    # Generate the index directly from the translated headings.
+    headings = re.findall(r'<h2 id="([a-z-]+)">([^<]+)</h2>', article)
+    if not headings or len({key for key, _ in headings}) != article.count('<h2'):
+        raise ValueError(f'Missing or duplicate privacy heading ID in {prefix}')
+    links = ''.join(f'<li><a href="#{key}">{label}</a></li>' for key, label in headings)
+    return f'''<div class="policy">
+      <aside><strong>{text['contents']}</strong><ol>{links}</ol></aside>
+      <article>{article}</article>
+    </div>'''
+
+
+def product(root, prefix, text):
     def screen(scene, eager=False):
         loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
-        return f'''<div class="device"><img {loading} width="1206" height="2622"
-          alt="{text[scene]}" src="{root}media/{prefix}-light-{scene}.webp"></div>'''
+        src = f'{root}media/{prefix}-light-{scene}.webp'
+        image = f'<img {loading} width="1206" height="2622" alt="{text[scene]}" src="{src}">'
+        if eager:
+            return f'<div class="device">{image}</div>'
+        label = f"{text['enlarge']} · {text[scene]}"
+        return f'<a class="device" href="{src}" aria-label="{label}" title="{label}">{image}</a>'
 
     features = ''
     for i, (scene, icon) in enumerate(ICONS.items()):
@@ -51,22 +103,7 @@ def render(base, code, text):
         </details>'''
     download = f'''<a class="download" href="{STORE}">{text['download']}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
-    return f'''<!doctype html>
-<html lang="{code}"><head><meta charset="utf-8">
-<script>{LANGUAGE_SCRIPT}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-itunes-app" content="app-id={APP_ID}">
-<title>{text['title']}</title><meta name="description" content="{text['intro']}">
-<link rel="canonical" href="{base}{folder}">{alternate}
-<link rel="alternate" hreflang="x-default" href="{base}">
-<meta property="og:title" content="{text['title']}"><meta property="og:description" content="{text['intro']}">
-<meta property="og:image" content="{base}media/{prefix}-light-assets.webp">
-<link rel="icon" href="{root}media/icon.png"><link rel="stylesheet" href="{root}style.css">
-</head><body>
-<header><strong><img src="{root}media/icon.png" alt="" width="40" height="40">iAssets</strong>
-<nav aria-label="{text['languages']}">{switches}</nav></header>
-<main>
-  <section class="hero">
+    return f'''<section class="hero">
     <div class="copy"><div class="platform">{text['platform']}</div>
       <h1>{text['headline']}<br><span>{text['accent']}</span></h1>
       <p>{text['intro']}</p>
@@ -80,10 +117,7 @@ def render(base, code, text):
   <section class="tour"><h2>{text['tour']}</h2>
     <div class="showcase">{features}</div>
   </section>
-  <section class="closing">{download}<small>{text['availability']}</small></section>
-</main>
-<footer><strong>iAssets</strong><a href="https://bitlap.org/iAssets-privacy/">{text['privacy']}</a></footer>
-</body></html>'''
+  <section class="closing">{download}<small>{text['availability']}</small></section>'''
 
 
 def build(base):
@@ -104,17 +138,19 @@ def build(base):
     hashes = {r['path']: r['webpSha256'] for r in manifest['files']}
     urls = []
     for lang, (folder, _, prefix) in LANGS.items():
-        for scene in ('assets', *ICONS):
+        for scene in ICONS:
             filename = f'{prefix}-light-{scene}.webp'
             path = 'docs/images/iphone-17-pro/' + filename
             data = (ROOT / path).read_bytes()
             if hashlib.sha256(data).hexdigest() != hashes[path]:
                 raise ValueError(path)
             (media / filename).write_bytes(data)
-        page = OUT / folder / 'index.html'
-        page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(render(base, lang, {r['key']: escape(r[lang]) for r in rows}))
-        urls.append(f'<url><loc>{base}{folder}</loc></url>')
+        text = {r['key']: escape(r[lang]) for r in rows}
+        for section in ('', 'privacy/'):
+            page = OUT / section / folder / 'index.html'
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(render(base, lang, text, privacy=bool(section)), encoding='utf-8')
+            urls.append(f'<url><loc>{base}{section}{folder}</loc></url>')
     (OUT / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + '\n'.join(urls) + '\n</urlset>')
     (OUT / '.nojekyll').touch()

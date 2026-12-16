@@ -15,7 +15,7 @@ iAssets - 股票与多币种资产管理
 • 免费使用基础功能，Pro 提供订阅或一次性买断。使用指南提供可随时退出的演示组合，练习不改变真实资产。
 
 使用条款（Apple 标准最终用户许可协议）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-隐私政策: https://bitlap.org/iAssets-privacy/
+隐私政策: https://bitlap.org/iAssets/privacy/
 
 这是开源软件，欢迎在 GitHub 提交建议或报告问题。
 https://github.com/bitlap/iAssets

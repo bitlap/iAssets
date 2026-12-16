@@ -15,7 +15,7 @@ iAssets에서 주식, 암호화폐, 현금과 예금을 한곳에서 확인하�
 • 기본 기능은 무료이며 Pro는 구독 또는 평생 이용권 구매로 사용할 수 있습니다. 사용 가이드에서 언제든 종료할 수 있는 데모 포트폴리오를 제공하며, 연습은 실제 자산을 변경하지 않습니다.
 
 이용 약관(Apple 표준 EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-개인정보 처리방침: https://bitlap.org/iAssets-privacy/
+개인정보 처리방침: https://bitlap.org/iAssets/privacy/
 
 오픈 소스 소프트웨어입니다. GitHub에서 제안하거나 문제를 신고해 주세요.
 https://github.com/bitlap/iAssets

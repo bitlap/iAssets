@@ -130,9 +130,11 @@ python3 scripts/test_testflight_release_notes.py
 
 2.0.0 正式版于北京时间 2026 年 11 月 5 日提前发布，App 同时改为免费。老用户永久 Pro 的固定分界时间仍为北京时间 11 月 10 日 00:00，正式构建使用 `PRO_LEGACY_CUTOFF="2026-11-09T16:00:00Z"`，以后版本不得调整。Apple 验证通过的 AppTransaction 中，生产环境 `originalPurchaseDate` 早于该时间的账户自动获得永久 Pro，无需购买；换机或重装后使用同一个 Apple 账户恢复验证。沙盒获取日期是模拟数据，不用于赠送老用户权益。不要用本地资产文件、设置或导入备份判断老用户身份。由于提前发布，分界前免费获取 App 的用户也获得永久 Pro；App Store 改价展示尚未同步时按旧价购买的用户同样获得永久 Pro。
 
-`PRO_PRIVACY_URL` 默认使用现有的 `https://bitlap.org/iAssets-privacy/`，可覆盖为其他已发布的 HTTPS 隐私政策，购买页同时提供 Apple 标准 EULA、恢复购买与管理订阅。分界时间缺失或隐私政策链接无效时购买按钮不可用，发布脚本会停止。
+`PRO_PRIVACY_URL` 默认使用 `https://bitlap.org/iAssets/privacy/`，可覆盖为其他已发布的 HTTPS 隐私政策，购买页同时提供 Apple 标准 EULA、恢复购买与管理订阅。分界时间缺失或隐私政策链接无效时购买按钮不可用，发布脚本会停止。
 
 自动续期订阅的 App Store 产品页也必须显示使用条款链接。提交审核前，核对 `changelog/app_store/<App 语言代码>.txt` 中对应平台支持语言的每份产品描述均包含 Apple 标准 EULA 链接：`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`。应用内购买页的链接不能替代商店描述中的链接。
+
+首次使用新地址前，先按[官网隐私政策迁移说明](../site/README.md#隐私政策)核对线上正文与链接。
 
 本机调试可通过 `flutter run --dart-define=PRO_LEGACY_CUTOFF=<UTC时间> --dart-define=PRO_PRIVACY_URL=<HTTPS地址>` 传入同样配置。请勿把示例时间当成正式分界时间。
 

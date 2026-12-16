@@ -15,7 +15,7 @@ Datenschutz und Bedienung
 • Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei. Die Anleitung bietet ein jederzeit beendbares Demoportfolio; Übungen verändern Ihre echten Vermögenswerte nicht.
 
 Nutzungsbedingungen (Apple-Standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Datenschutzerklärung: https://bitlap.org/iAssets-privacy/
+Datenschutzerklärung: https://bitlap.org/iAssets/privacy/
 
 Diese Software ist Open Source. Vorschläge und Fehlerberichte sind auf GitHub willkommen.
 https://github.com/bitlap/iAssets

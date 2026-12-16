@@ -8,6 +8,14 @@
 
 右上角的语言切换会把选择保存在当前浏览器的 `localStorage` 中。直接打开上方三种语言的链接会显示指定语言，不会改写偏好。浏览器禁用存储时仍可切换，禁用 JavaScript 时首页显示英文，语言链接照常可用。
 
+## 隐私政策
+
+[英文](privacy/en.html)、[简体中文](privacy/zh.html)和[繁体中文](privacy/zh-hant.html)正文直接维护在本目录。每个文件保留标题、更新日期、正文与联系方式。章节标题使用三语一致的 `<h2 id="...">`，桌面版目录根据标题生成。正文无需 JavaScript 即可阅读。
+
+官网和隐私政策共用页头、语言偏好、字体及明暗主题。隐私政策的默认入口为 `https://bitlap.org/iAssets/privacy/`，指定语言使用 `privacy/?lang=en`、`privacy/zh-hans/` 和 `privacy/zh-hant/`。从官网页脚进入后切换语言会留在隐私政策页，点左上角图标返回同语言的首页。
+
+首次迁移须先部署官网，核对三语政策链接和正文后再发布引用新地址的 App、切换 App Store Connect 隐私网址和商店文案。已发布版本仍使用旧地址，应保留旧入口或设置兼容跳转，避免旧版用户无法查看政策。
+
 ## 本地预览
 
 在仓库根目录用 Python 3.9+ 构建。以下命令只生成本地文件并启动预览。
@@ -24,11 +32,11 @@ npm install --prefix output/site-check --ignore-scripts --no-audit --no-fund pla
 bash site/check.sh
 ```
 
-三种语言分别构建为静态页面。构建时将 `language.js` 内嵌到页面头部。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板和商店图中的真实手机界面。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
+三种语言分别构建产品首页和隐私政策，共六个静态页面。构建时将 `language.js` 内嵌到页面头部。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板和商店图中的真实手机界面。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
 
 [官网 CI](../.github/workflows/website.yml) 使用同一命令，自动构建、启动本地服务器并在检查结束后关闭。仅改 `site/` 或官网工作流时，推送和 PR 跳过 Flutter、iOS 及发布草稿任务。修改共享截图、图片清单或 App 图标也会检查官网，应用改动仍执行对应的应用检查。此工作流只读，不发布网站。
 
-检查脚本逐一切换三语页面的七项功能，验证语言链接、canonical、hreflang、站点地图、隐私与下载地址、首屏[查看源代码](https://github.com/bitlap/iAssets)入口、图片加载与横向溢出。预览在 `output/site-preview/`。商店图排版调整后须重新核对截图裁切。
+检查脚本逐一切换三语产品页的八项功能，验证语言链接、canonical、hreflang、站点地图、隐私与下载地址、首屏[查看源代码](https://github.com/bitlap/iAssets)入口、图片加载、大图链接与横向溢出。另核对隐私政策的目录锚点、语言切换、联系方式和返回首页链接。预览在 `output/site-preview/`。商店图排版调整后须重新核对截图裁切，尤其是「资产总览」中银行、钱包和证券公司的图标与名称。
 
 ## 部署与核对
 

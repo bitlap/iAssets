@@ -15,7 +15,7 @@ Tietosuoja ja käyttö
 • Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön. Oppaassa on demosalkku, josta voit poistua milloin tahansa; harjoittelu ei muuta oikeita varojasi.
 
 Käyttöehdot (Applen vakio-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Tietosuojakäytäntö: https://bitlap.org/iAssets-privacy/
+Tietosuojakäytäntö: https://bitlap.org/iAssets/privacy/
 
 Ohjelmisto on avointa lähdekoodia. Lähetä ehdotuksia tai ilmoita ongelmista GitHubissa.
 https://github.com/bitlap/iAssets

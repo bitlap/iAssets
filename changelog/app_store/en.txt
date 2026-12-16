@@ -15,7 +15,7 @@ Privacy and Experience
 • Use core features for free, or unlock Pro with a subscription or lifetime purchase. The usage guide includes a demo portfolio you can leave at any time; practice does not change your real assets.
 
 Terms of Use (Apple Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: https://bitlap.org/iAssets-privacy/
+Privacy Policy: https://bitlap.org/iAssets/privacy/
 
 This is open-source software. Share suggestions or report issues on GitHub.
 https://github.com/bitlap/iAssets

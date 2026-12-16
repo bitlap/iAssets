@@ -57,14 +57,14 @@ App Store 的改价与版本展示可能延迟，无法保证所有地区同时�
 
 StoreKit 在设备端验证交易签名，过滤已撤销、已升级或已过期交易，按验证后的账单宽限期状态处理订阅。启动、恢复前台、交易更新、购买恢复和订阅到期时刷新权益。已有经过验证且仍有效的会话权益在临时查询错误时继续按原截止时间生效，不依靠可修改的本地布尔值永久解锁。
 
-`PRO_PRIVACY_URL` 默认是 `https://bitlap.org/iAssets-privacy/`，可通过同名构建参数覆盖为已发布的 HTTPS 地址。分界时间未配置或隐私地址无效时不能购买；发布脚本也会检查配置。
+`PRO_PRIVACY_URL` 默认是 `https://bitlap.org/iAssets/privacy/`，可通过同名构建参数覆盖为已发布的 HTTPS 地址。分界时间未配置或隐私地址无效时不能购买；发布脚本也会检查配置。
 
 本地调试时传入实际配置：
 
 ```bash
 flutter run \
   --dart-define=PRO_LEGACY_CUTOFF="<固定UTC分界时间>" \
-  --dart-define=PRO_PRIVACY_URL=https://bitlap.org/iAssets-privacy/
+  --dart-define=PRO_PRIVACY_URL=https://bitlap.org/iAssets/privacy/
 ```
 
 运行时需将 `<固定UTC分界时间>` 替换为以 `Z` 结尾的实际时间字符串。
