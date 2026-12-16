@@ -1,3 +1,4 @@
+import '../../config/institution.dart';
 import '../../models/deposit_term.dart';
 import '../common/demo_scope.dart';
 import '../../utils/date_time_util.dart';
@@ -128,6 +129,14 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         rows.add(
           Text(
             '${L10n.t('fieldName')}: ${before['name']?.toString().isNotEmpty == true ? before['name'] : '—'} → ${after['name']?.toString().isNotEmpty == true ? after['name'] : '—'}',
+            style: TextStyles.body13,
+          ),
+        );
+      }
+      if (before['institutionId'] != after['institutionId']) {
+        rows.add(
+          Text(
+            "${L10n.t('institution')}: ${Institution.label(before['institutionId'] as String?)} → ${Institution.label(after['institutionId'] as String?)}",
             style: TextStyles.body13,
           ),
         );
@@ -451,6 +460,14 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                               L10n.t('fieldName'),
                               (entry.$2!['name'] as String?) ?? '',
                             ),
+                            if (record.before?['institutionId'] != null ||
+                                record.after?['institutionId'] != null)
+                              _detailRow(
+                                L10n.t('institution'),
+                                Institution.label(
+                                  entry.$2!['institutionId'] as String?,
+                                ),
+                              ),
                             _detailRow(
                               L10n.t('assetCategoryName'),
                               _category(entry.$2!),

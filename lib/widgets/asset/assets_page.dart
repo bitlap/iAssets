@@ -1,3 +1,4 @@
+import '../../config/institution.dart';
 import 'reminder_page.dart';
 import '../../models/stock_model.dart';
 import '../../utils/deposit_income.dart';
@@ -648,6 +649,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      recent: Institution.recent(_assets),
       onSave: (r) => _addDialogAsset(r, categoryId),
     ),
   );
@@ -658,6 +660,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       cash: cash,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      recent: Institution.recent(_assets),
       onSave: (r) => _updateAsset(cash.id, r),
     ),
   );
@@ -667,6 +670,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      recent: Institution.recent(_assets),
       onSave: (r) => _addDialogAsset(r, categoryId),
     ),
   );
@@ -691,6 +695,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       td: td,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      recent: Institution.recent(_assets),
       onSave: (r) => _updateAsset(td.id, r),
     ),
   );
@@ -705,6 +710,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         rollover: true,
         defaultCurrency: deposit.currency,
         assetCount: _assets.length,
+        recent: Institution.recent(_assets),
         onSave: (updated) => _updateAsset(deposit.id, updated),
       );
       if (mounted && result != null) {
@@ -721,6 +727,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      recent: Institution.recent(_assets),
       onSave: (r) => _addDialogAsset(r, categoryId),
     ),
   );
@@ -731,6 +738,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       wp: wp,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      recent: Institution.recent(_assets),
       onSave: (r) => _updateAsset(wp.id, r),
     ),
   );
@@ -740,6 +748,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       context,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      recent: Institution.recent(_assets),
       onSave: (r) => _addDialogAsset(r, categoryId),
     ),
   );
@@ -750,6 +759,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       account: account,
       defaultCurrency: widget.currency,
       assetCount: _assets.length,
+      recent: Institution.recent(_assets),
       onSave: (r) => _updateAsset(account.id, r),
     ),
   );
@@ -760,6 +770,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           context,
           defaultCurrency: widget.currency,
           assetCount: _assets.length,
+          recent: Institution.recent(_assets),
           onSave: (r) => _addDialogAsset(r, categoryId),
         ),
       );
@@ -771,6 +782,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           account: account,
           defaultCurrency: widget.currency,
           assetCount: _assets.length,
+          recent: Institution.recent(_assets),
           onSave: (r) => _updateAsset(account.id, r),
         ),
       );
@@ -1257,6 +1269,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           asset.endDate,
         ).isAfter(DateUtils.dateOnly(DateTime.now()));
     return AssetCardFrame(
+      institution: Institution.find(asset.institutionId),
       leading: ReorderableDragStartListener(
         index: index,
         child: SizedBox(

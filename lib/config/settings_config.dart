@@ -86,6 +86,7 @@ class SettingsConfig {
   static String get licenseDescPathProvider =>
       L10n.t('licenseDescPathProvider');
   static String get licenseDescPackageInfo => L10n.t('licenseDescPackageInfo');
+  static String get licenseDescSvg => L10n.t('licenseDescSvg');
   static String get licenseDescWorkmanager => L10n.t('licenseDescWorkmanager');
   static String get dataSourceDescEastMoney =>
       L10n.t('dataSourceDescEastMoney');

@@ -1,3 +1,5 @@
+import '../../config/institution.dart';
+import 'institution_picker.dart';
 import '../../utils/date_time_util.dart';
 import '../common/app_borders.dart';
 import '../common/form_change_tracker.dart';
@@ -93,6 +95,7 @@ class _BalanceDialog extends StatefulWidget {
   final String hintName;
   final String defaultCurrency;
   final int assetCount;
+  final List<Institution> recent;
   final Future<bool> Function(AssetBase)? onSave;
   final AssetBase? asset;
 
@@ -103,6 +106,7 @@ class _BalanceDialog extends StatefulWidget {
     required this.hintName,
     required this.defaultCurrency,
     required this.assetCount,
+    required this.recent,
     this.onSave,
     this.asset,
   });
@@ -113,6 +117,7 @@ class _BalanceDialog extends StatefulWidget {
 
 class _BalanceDialogState extends State<_BalanceDialog> {
   final _draftId = DateTime.now().microsecondsSinceEpoch.toString();
+  String? institutionId;
   late TextEditingController nameCtrl;
   late TextEditingController balanceCtrl;
   late String currency;
@@ -122,6 +127,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
   late final FormChangeTracker _changes;
   List<Object?> get _draft => [
     nameCtrl.text.trim(),
+    institutionId,
     CurrencyUtil.parseInput(balanceCtrl.text),
     currency,
   ];
@@ -134,6 +140,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
   void initState() {
     super.initState();
     final a = widget.asset;
+    institutionId = a?.institutionId;
     nameCtrl = TextEditingController(text: a?.name ?? '');
     balanceCtrl = TextEditingController(
       text: a != null
@@ -165,6 +172,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
           sortOrder: widget.asset?.sortOrder ?? widget.assetCount,
           currency: currency,
           name: nameCtrl.text.trim(),
+          institutionId: institutionId,
           balance: balance,
           createdAt: widget.asset?.createdAt ?? DateTime.now(),
           updatedAt: DateTime.now(),
@@ -175,6 +183,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
           sortOrder: widget.asset?.sortOrder ?? widget.assetCount,
           currency: currency,
           name: nameCtrl.text.trim(),
+          institutionId: institutionId,
           balance: balance,
           createdAt: widget.asset?.createdAt ?? DateTime.now(),
           updatedAt: DateTime.now(),
@@ -185,6 +194,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
           sortOrder: widget.asset?.sortOrder ?? widget.assetCount,
           currency: currency,
           name: nameCtrl.text.trim(),
+          institutionId: institutionId,
           balance: balance,
           createdAt: widget.asset?.createdAt ?? DateTime.now(),
           updatedAt: DateTime.now(),
@@ -215,6 +225,12 @@ class _BalanceDialogState extends State<_BalanceDialog> {
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, widget.hintName),
         const SizedBox(height: AppFormSpacing.field),
+        InstitutionField(
+          value: institutionId,
+          recent: widget.recent,
+          onChanged: (value) => setState(() => institutionId = value),
+        ),
+        const SizedBox(height: AppFormSpacing.field),
         Text(AssetConfig.fieldBalance, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         Row(
@@ -236,7 +252,12 @@ class _BalanceDialogState extends State<_BalanceDialog> {
           ChangePreview(
             namespace: 'asset',
             rows: [
-              ..._assetIdentityPreview(widget.asset!, nameCtrl.text, currency),
+              ..._assetIdentityPreview(
+                widget.asset!,
+                nameCtrl.text,
+                currency,
+                institutionId,
+              ),
               ChangePreviewRow(
                 id: 'balance',
                 label: AssetConfig.fieldBalance,
@@ -264,6 +285,7 @@ Future<CashAccount?> showCashAssetDialog(
   CashAccount? cash,
   required String defaultCurrency,
   required int assetCount,
+  List<Institution> recent = const [],
   Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<CashAccount>(
@@ -275,6 +297,7 @@ Future<CashAccount?> showCashAssetDialog(
       hintName: AssetConfig.hintCashName,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      recent: recent,
       onSave: onSave,
       asset: cash,
     ),
@@ -286,6 +309,7 @@ Future<CurrentAccount?> showCurrentAssetDialog(
   CurrentAccount? account,
   required String defaultCurrency,
   required int assetCount,
+  List<Institution> recent = const [],
   Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<CurrentAccount>(
@@ -297,6 +321,7 @@ Future<CurrentAccount?> showCurrentAssetDialog(
       hintName: AssetConfig.hintCurrentName,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      recent: recent,
       onSave: onSave,
       asset: account,
     ),
@@ -308,6 +333,7 @@ Future<ProvidentFundAccount?> showProvidentFundAssetDialog(
   ProvidentFundAccount? account,
   required String defaultCurrency,
   required int assetCount,
+  List<Institution> recent = const [],
   Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<ProvidentFundAccount>(
@@ -319,6 +345,7 @@ Future<ProvidentFundAccount?> showProvidentFundAssetDialog(
       hintName: AssetConfig.hintProvidentFundName,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      recent: recent,
       onSave: onSave,
       asset: account,
     ),
@@ -332,6 +359,7 @@ class _TimeDepositDialog extends StatefulWidget {
   final bool rollover;
   final String defaultCurrency;
   final int assetCount;
+  final List<Institution> recent;
   final Future<bool> Function(AssetBase)? onSave;
 
   const _TimeDepositDialog({
@@ -339,6 +367,7 @@ class _TimeDepositDialog extends StatefulWidget {
     this.rollover = false,
     required this.defaultCurrency,
     required this.assetCount,
+    required this.recent,
     this.onSave,
   });
 
@@ -348,6 +377,7 @@ class _TimeDepositDialog extends StatefulWidget {
 
 class _TimeDepositDialogState extends State<_TimeDepositDialog> {
   final _draftId = DateTime.now().microsecondsSinceEpoch.toString();
+  String? institutionId;
   late TextEditingController nameCtrl;
   late TextEditingController principalCtrl;
   late TextEditingController rateCtrl;
@@ -359,6 +389,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
   late final FormChangeTracker _changes;
   List<Object?> get _draft => [
     nameCtrl.text.trim(),
+    institutionId,
     CurrencyUtil.parseInput(principalCtrl.text),
     CurrencyUtil.parseInput(rateCtrl.text),
     DateUtils.dateOnly(startDate),
@@ -377,6 +408,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
   void initState() {
     super.initState();
     final td = widget.td;
+    institutionId = td?.institutionId;
     nameCtrl = TextEditingController(text: td?.name ?? '');
     principalCtrl = TextEditingController(
       text: td != null
@@ -436,6 +468,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           categoryId: widget.td?.categoryId,
           currency: currency,
           name: nameCtrl.text.trim(),
+          institutionId: institutionId,
           principal: principal,
           annualRate: rate,
           startDate: startDate,
@@ -455,6 +488,12 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
         _label(AssetConfig.fieldName),
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, AssetConfig.hintTDName),
+        const SizedBox(height: AppFormSpacing.field),
+        InstitutionField(
+          value: institutionId,
+          recent: widget.recent,
+          onChanged: (value) => setState(() => institutionId = value),
+        ),
         const SizedBox(height: AppFormSpacing.field),
         LayoutBuilder(
           builder: (context, constraints) {
@@ -598,7 +637,12 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           ChangePreview(
             namespace: 'asset',
             rows: [
-              ..._assetIdentityPreview(widget.td!, nameCtrl.text, currency),
+              ..._assetIdentityPreview(
+                widget.td!,
+                nameCtrl.text,
+                currency,
+                institutionId,
+              ),
               ChangePreviewRow(
                 id: 'rate',
                 label: AssetConfig.fieldAnnualRate,
@@ -685,6 +729,7 @@ Future<TimeDeposit?> showTimeDepositDialog(
   bool rollover = false,
   required String defaultCurrency,
   required int assetCount,
+  List<Institution> recent = const [],
   Future<bool> Function(AssetBase)? onSave,
 }) {
   assert(!rollover || td != null);
@@ -695,6 +740,7 @@ Future<TimeDeposit?> showTimeDepositDialog(
       rollover: rollover,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      recent: recent,
       onSave: onSave,
     ),
   );
@@ -706,12 +752,14 @@ class _WealthProductDialog extends StatefulWidget {
   final WealthProduct? wp;
   final String defaultCurrency;
   final int assetCount;
+  final List<Institution> recent;
   final Future<bool> Function(AssetBase)? onSave;
 
   const _WealthProductDialog({
     this.wp,
     required this.defaultCurrency,
     required this.assetCount,
+    required this.recent,
     this.onSave,
   });
 
@@ -721,6 +769,7 @@ class _WealthProductDialog extends StatefulWidget {
 
 class _WealthProductDialogState extends State<_WealthProductDialog> {
   final _draftId = DateTime.now().microsecondsSinceEpoch.toString();
+  String? institutionId;
   late TextEditingController nameCtrl;
   late TextEditingController sharesCtrl;
   late TextEditingController navCtrl;
@@ -729,6 +778,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
   late final FormChangeTracker _changes;
   List<Object?> get _draft => [
     nameCtrl.text.trim(),
+    institutionId,
     CurrencyUtil.parseInput(sharesCtrl.text),
     CurrencyUtil.parseInput(navCtrl.text),
     currency,
@@ -747,6 +797,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
   void initState() {
     super.initState();
     final wp = widget.wp;
+    institutionId = wp?.institutionId;
     nameCtrl = TextEditingController(text: wp?.name ?? '');
     sharesCtrl = TextEditingController(
       text: wp != null ? CurrencyUtil.formatInput(wp.shares) : '',
@@ -794,6 +845,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
           sortOrder: widget.wp?.sortOrder ?? widget.assetCount,
           currency: currency,
           name: nameCtrl.text.trim(),
+          institutionId: institutionId,
           shares: shares,
           nav: nav,
           createdAt: widget.wp?.createdAt ?? DateTime.now(),
@@ -806,6 +858,12 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
         _label(AssetConfig.fieldName),
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, AssetConfig.hintWPName),
+        const SizedBox(height: AppFormSpacing.field),
+        InstitutionField(
+          value: institutionId,
+          recent: widget.recent,
+          onChanged: (value) => setState(() => institutionId = value),
+        ),
         const SizedBox(height: AppFormSpacing.field),
         Text(AssetConfig.fieldShares, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
@@ -832,7 +890,12 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
           ChangePreview(
             namespace: 'asset',
             rows: [
-              ..._assetIdentityPreview(widget.wp!, nameCtrl.text, currency),
+              ..._assetIdentityPreview(
+                widget.wp!,
+                nameCtrl.text,
+                currency,
+                institutionId,
+              ),
               ChangePreviewRow(
                 id: 'shares',
                 label: AssetConfig.fieldShares,
@@ -881,6 +944,7 @@ Future<WealthProduct?> showWealthProductDialog(
   WealthProduct? wp,
   required String defaultCurrency,
   required int assetCount,
+  List<Institution> recent = const [],
   Future<bool> Function(AssetBase)? onSave,
 }) {
   return showAppBottomSheet<WealthProduct>(
@@ -889,6 +953,7 @@ Future<WealthProduct?> showWealthProductDialog(
       wp: wp,
       defaultCurrency: defaultCurrency,
       assetCount: assetCount,
+      recent: recent,
       onSave: onSave,
     ),
   );
@@ -1034,7 +1099,16 @@ List<ChangePreviewRow> _assetIdentityPreview(
   AssetBase original,
   String name,
   String currency,
+  String? institutionId,
 ) => [
+  if (original.institutionId != institutionId)
+    ChangePreviewRow(
+      id: 'institutionId',
+      label: L10n.t('institution'),
+      before: Institution.label(original.institutionId),
+      after: Institution.label(institutionId),
+      sensitive: false,
+    ),
   ChangePreviewRow(
     id: 'name',
     label: AssetConfig.fieldName,

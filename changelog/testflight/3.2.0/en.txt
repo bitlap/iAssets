@@ -1,5 +1,5 @@
-• Enter or paste 1234567.89. Switch languages and check that the amount still appears as 1,234,567.89.
-• Holdings analysis — Check that all positions are listed from highest to lowest value after currency conversion.
+• Search for a bank or wallet by name or abbreviation for each asset type. Expand the category to check its icon and name.
+• Change or remove the label. Check the activity log and confirm that the asset name and amount stay the same.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

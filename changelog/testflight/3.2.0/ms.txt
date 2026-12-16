@@ -1,5 +1,5 @@
-• Masukkan 1234567.89 dan pastikan amaun dipaparkan sebagai 1,234,567.89 dalam semua bahasa.
-• Analisis pegangan — Pastikan semua pegangan dipaparkan mengikut nilai daripada tertinggi kepada terendah.
+• Bagi setiap jenis aset, cari bank atau dompet mengikut nama atau singkatan. Kembangkan kategori dan semak ikon serta nama.
+• Tukar atau buang label. Semak sejarah dan pastikan nama aset serta amaun tidak berubah.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

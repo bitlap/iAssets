@@ -1,5 +1,5 @@
-• Voer 1234567.89 in en controleer of het bedrag in elke taal als 1,234,567.89 verschijnt.
-• Analyse van holdings — Controleer of alle posities van de hoogste naar de laagste waarde zijn gesorteerd.
+• Zoek per type bezitting een bank of wallet op naam of afkorting. Klap de categorie uit en controleer het pictogram en de naam.
+• Wijzig of verwijder het label. Controleer de geschiedenis en kijk of naam en bedrag gelijk blijven.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

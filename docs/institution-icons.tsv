@@ -1,0 +1,184 @@
+id	market	name	asset	sha256	source
+CMB	CN	China Merchants Bank	CMB.svg	32ec99bfecc5549c0f48ecf295fdbec7e3b4ecf7f1702ffdbc6c44c583a7d6e1	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+WECHATPAY	CN	WeChat Pay	WECHATPAY.jpg	c8fe0c452d185b7103d42e04a2fbebc26db7e4efde4e28d85ac0f28ea54aa370	https://apps.apple.com/app/id414478124
+ALIPAY	CN	Alipay	ALIPAY.jpg	293c17d0d56c01e4b25e2e1eaeaf39f4f8edd79e576efae54f6edd45fc21be30	https://apps.apple.com/app/id333206289
+ALIPAYHK	HK	AlipayHK	ALIPAYHK.jpg	335042c3bc895f8c8322417caa2cef1f26b910c79cfed468108c3402f3195c55	https://apps.apple.com/app/id1210638245
+WECHATPAYHK	HK	WeChat Pay HK	WECHATPAY.jpg	c8fe0c452d185b7103d42e04a2fbebc26db7e4efde4e28d85ac0f28ea54aa370	https://apps.apple.com/app/id414478124
+BOC	CN	Bank of China	BOC.svg	b3d9343c2af29c200a9a3c293774b70745e71aacd58e7b3bfe63fa1446b71b72	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+ICBC	CN	Industrial and Commercial Bank of China	ICBC.svg	92dffb6633502eb99e9b2e9508e59b773a82c316ea5e17fbc8e87df14d72c7a9	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+CCB	CN	China Construction Bank	CCB.svg	39f5bf32d38b09379d1ab5357b7422dd8e7657c06113054c847c54591be22e6a	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+ABC	CN	Agricultural Bank of China	ABC.svg	de719e33f3200610a2466e83f30b4e019bb97be8f3f70c9174663564885faa00	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+BCM	CN	Bank of Communications	BCM.svg	756c6ea8ad3a1a16681230a9d74fefcf3d9ae51ed8877968a72c2f148b7394d1	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+HSBCHK	HK	HSBC Hong Kong	HSBCHK.jpg	81dfbabe5fd551d54d8a902eb02a7e76ad53a80d537bce605460d62a8ef3a117	https://apps.apple.com/app/id1164066737
+BOCHK	HK	Bank of China (Hong Kong)	BOC.svg	b3d9343c2af29c200a9a3c293774b70745e71aacd58e7b3bfe63fa1446b71b72	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+HSB	HK	Hang Seng Bank	HSB.jpg	ebdc9af0a76b897963e93069addf16bb989341f9fac1e7daeddeea15220cd097	https://apps.apple.com/app/id1039256353
+SCHK	HK	Standard Chartered Hong Kong	SCHK.jpg	f74740024392d446abfc54441eba9fc3310c42f51fbbaf1cdcc0716acd89d7c8	https://apps.apple.com/app/id445795688
+ZA	HK	ZA Bank	ZA.jpg	19a715adbfc55d98a0481aa60fed144d031238082946a6ae9dbfb8b7d4860c13	https://apps.apple.com/app/id1477150600
+MOX	HK	Mox Bank	MOX.jpg	0079e0fff71eaef60c872d630007f3139b420a57bcf7837c191d034d2fc396e4	https://apps.apple.com/app/id1505743481
+ANTHK	HK	Ant Bank (Hong Kong)	ANTHK.jpg	c31dd5bf45da62d9b3d0157f9cc2b6f2032cfcd07c9ab2527a98e1400ce5c372	https://apps.apple.com/app/id1494094567
+WELAB	HK	WeLab Bank	WELAB.jpg	16ce54ec4f5b89cc52e20007755a65821d4b1f1ea7e0796b305ba4ffa976c094	https://apps.apple.com/app/id1493956050
+ELE	HK	EleBank	ELE.jpg	da082e5bf1010a82ddad1cd003b0190681537433981f270389ec8238e2d8dee3	https://apps.apple.com/app/id6767813124
+LIVI	HK	livi bank	LIVI.jpg	511414fbc0a1c03b807878e9df384f0077021d57a6912b15b7c734ccb834f980	https://apps.apple.com/app/id1481532757
+FUSION	HK	Fusion Bank	FUSION.jpg	3a27d410fc7a1c1c865fd1666f41537f79899dfd0301bc3d6b2d677e6fce0e7d	https://apps.apple.com/app/id1484615237
+PINGANHK	HK	Ping An Digital Bank (International)	PINGANHK.jpg	45c239b7478f43daf0a4989c6355f4527fde2542f946f2ec5461361366167ff4	https://apps.apple.com/app/id1505282324
+BOCMO	MO	Bank of China (Macau)	BOC.svg	b3d9343c2af29c200a9a3c293774b70745e71aacd58e7b3bfe63fa1446b71b72	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+BNU	MO	Banco Nacional Ultramarino	BNU.jpg	7148011d687a35d9ab7de3f3b5a6ae2f617f058d3501504762cd76275cc40a80	https://apps.apple.com/app/id1421041116
+MPAY	MO	MPay	MPAY.jpg	ea2d0dfebc404536e6434a8b4f8f2041c9d9a0b1c3cc07a7b84dbda308b01397	https://apps.apple.com/app/id1092594338
+ICBCMO	MO	ICBC (Macau)	ICBC.svg	92dffb6633502eb99e9b2e9508e59b773a82c316ea5e17fbc8e87df14d72c7a9	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+TFB	MO	Tai Fung Bank	TFB.jpg	23b6400cf1f7758e81de0fe0a8464e147e72d0aadcab529dafc7ed167dbee92f	https://apps.apple.com/app/id500132293
+LUSO	MO	Luso International Banking	LUSO.jpg	b4639dc88d4209afcb3b43417887f8ae0243c867f93b9fd265429f334f69605a	https://apps.apple.com/app/id1014923812
+BCMMO	MO	Banco Comercial de Macau	BCMMO.jpg	e50272f8ca59178f96b4803c0defe153be0f237de0078bb11d0a3120af399721	https://apps.apple.com/app/id1479642841
+ANTMO	MO	Ant Bank (Macao)	ANTMO.jpg	b148ebe03c76615d4bc90ce108292f94024987195262944da22ad412804e9521	https://apps.apple.com/app/id1454335260
+CHASE	US	Chase Bank	CHASE.jpg	9b1fb9fa7671b15667a99063d9cb6d206ea64acd60a4a6c39e59f8d6d7bccf5e	https://apps.apple.com/app/id298867247
+BOFA	US	Bank of America	BOFA.jpg	38d928a135777c704e4b42289235cbfc21a6bc0c368656c57f2ee479157798f9	https://apps.apple.com/app/id284847138
+CITI	US	Citibank	CITI.jpg	a0e24851e108bf5055a6871f355a750a34a11370ea556f2307083109c91d172d	https://apps.apple.com/app/id301724680
+WFC	US	Wells Fargo	WFC.jpg	b7a4ab137c5b1c31c734134f377a0f192b067c2873abe712cf662a119ccb243f	https://apps.apple.com/app/id311548709
+PAYPAL	US	PayPal Wallet	PAYPAL.jpg	f7d0f6c53f8aba37deefcd31a01a0a1cf8a24486c4d3eb30d64ca04567f9ac06	https://apps.apple.com/app/id283646709
+VENMO	US	Venmo Wallet	VENMO.jpg	a08d62f9ea06062e0d9dc8c7302576effea57f9c1744101bbfc9c51247406702	https://apps.apple.com/app/id351727428
+CASHAPP	US	Cash App Wallet	CASHAPP.jpg	279f4962c4e0c1286e939da4bc63555762547112d9f13478ea6116753170ae82	https://apps.apple.com/app/id711923939
+EWB	US	East West Bank	EWB.jpg	bd21e35532fd2097f07160322471b659882180ecd841051a5df142cef3f1f3e5	https://apps.apple.com/app/id1517733259
+SOFI	US	SoFi Bank	SOFI.jpg	7e52b3b5d771943aae4b5d99a08cad107a395f5cd89849d09623cc25eaa74d77	https://apps.apple.com/app/id1191985736
+ALLY	US	Ally Bank	ALLY.jpg	5472d08a5e8a63d5a52c7b4fb3b1d7696038fe3996a236fa0ccc6a11461e05b1	https://apps.apple.com/app/id514374715
+VARO	US	Varo Bank	VARO.jpg	d2b868ec1b8a6d260bd8e27b5b9004fc64eea2f9a975ca27d260a4a1b8089159	https://apps.apple.com/app/id1517676784
+AXOS	US	Axos Bank	AXOS.jpg	7ca214238248597ed20336b283d0cfd4111fbb6919b2ace9d33abbe999e55926	https://apps.apple.com/app/id1396586421
+HSBCUK	UK	HSBC UK	HSBCUK.jpg	379363fc835042358938d790367ab5abcc04885c6fea4235fc90ebd860fb5cd8	https://apps.apple.com/app/id1220329065
+BARC	UK	Barclays	BARC.jpg	422e567242a8b1dc7adf397c9d8d7f847ee07ea2fa48a3308d4f45b3ddbef273	https://apps.apple.com/app/id536248734
+MUFG	JP	MUFG Bank	MUFG.jpg	84f490192668fda0f0f24ea5f0ceb06d70e1b171a370020a60284d1079bab1d1	https://apps.apple.com/app/id494502212
+SMBC	JP	Sumitomo Mitsui Banking Corporation	SMBC.jpg	f689ff201e3c774a511dca588bcf51512eb7f9d639a2676ca9c96a425b344543	https://apps.apple.com/app/id594457652
+MIZUHO	JP	Mizuho Bank	MIZUHO.jpg	d7273ca3bff1afb0f14f1d8da55194c9a04c7549a602abc6965298eb649db9c4	https://apps.apple.com/app/id839890478
+DB	EU	Deutsche Bank	DB.jpg	b23c6b7a000b8fe6d42ccc34509c34cb2e3065e1b67b4d855b7a464a87a82a54	https://apps.apple.com/app/id1040475847
+BNP	EU	BNP Paribas	BNP.jpg	18c7949e1dd79646382197a70fd51ab0350229ce9022a4fbf38512669b1129da	https://apps.apple.com/app/id377884617
+UBS	EU	UBS	UBS.jpg	c2ded26fec2577f6a252dfca727b9d3ebf8cd2d35c5ee6f27ec280d6499e60b2	https://apps.apple.com/app/id441068021
+CITIC	CN	China CITIC Bank	CITIC.svg	37eace672747e30aa0e10549bda2afd469deae8da49b307bc8d2d747f85ebdb3	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+SPDB	CN	Shanghai Pudong Development Bank	SPDB.svg	f2f791a0f25f8c8c5f39ceaa49d2ff9d5af4a3d192f653a10c9363dd2a99e442	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+CIB	CN	Industrial Bank	CIB.svg	45422d8ad96fce24119fa7488f38fea4111cb86f2d6f658f94b7f4f71f470142	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+CEB	CN	China Everbright Bank	CEB.svg	c5c258e161749459df8630ddf4819e65368bf07bf88c89de28cefb135444316a	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+CMBC	CN	China Minsheng Bank	CMBC.svg	cca798a29a95f82f83dff4732c8a24e79ff2e3beac355deea77b6e50ecb8927e	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+BOB	CN	Bank of Beijing	BOB.svg	5852eeaf8dba144552ed2e17eaf9fb1d6bc9c6eb2d0c683baa0859690b9ac193	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+BOS	CN	Bank of Shanghai	BOS.svg	8c104028046faba9ec4d7bebe786384a5db9df70570b55ccc64d310cda9a9018	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+HXB	CN	Hua Xia Bank	HXB.svg	1a94dbe6f74589e69a5e8b328f307d336f398f1daf5358539c44942c00fbec94	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+PSBC	CN	Postal Savings Bank of China	PSBC.jpg	f1073ba818d79fba7ecfbdc6148a1b1d3031c9f1eedc6a4306a3dd8ede5e1278	https://apps.apple.com/app/id493489515
+PAB	CN	Ping An Bank	PAB.jpg	e7b3d5cd7cdecfecf784ffba60da6af110a6717977eae8c5f9c7ea9770cae34f	https://apps.apple.com/app/id1085016815
+CGB	CN	China Guangfa Bank	CGB.jpg	3b62e5946dd34c2589f750094d50099fd53efcda9e92470367d204f2c1743623	https://apps.apple.com/app/id415872960
+NB	CN	Bank of Ningbo	NB.jpg	22182aa4fa272d255b411858ecc2da615ed7ee3e5393592f1bc02859aad30255	https://apps.apple.com/app/id531012674
+CZB	CN	China Zheshang Bank	CZB.jpg	92867b318b59a6b99b62f01b0c8f54b477f24195769fd116a4ac5843299e1875	https://apps.apple.com/app/id487994173
+BJS	CN	Bank of Jiangsu	BJS.jpg	d278bc3158e4bd3272a4316f02aeb30e0731fe14421248be4d1b95248b5d4618	https://apps.apple.com/app/id518566498
+BEA	HK	The Bank of East Asia	BEA.jpg	294c506baa9518fdff5930af409404303913e2a79c502ac79383e190acc225e8	https://apps.apple.com/app/id381215704
+DBSHK	HK	DBS Bank Hong Kong	DBSHK.jpg	f45b8f7fc613f45177fda8f7b0f4c53e85688bd291cbdc6d4bebc8415bd16f34	https://apps.apple.com/app/id1341250080
+CITIHK	HK	Citibank Hong Kong	CITIHK.jpg	3cc9205bdf06987617ba2f41b184412feff9cfd8d0457e731eb97fa6f6657d38	https://apps.apple.com/app/id373717372
+ICBCASIA	HK	ICBC (Asia)	ICBC.svg	92dffb6633502eb99e9b2e9508e59b773a82c316ea5e17fbc8e87df14d72c7a9	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+CCBASIA	HK	China Construction Bank (Asia)	CCBASIA.jpg	b639a2b32f1bce61316d82e8c9e5f9d8aceb0086da09eb6e26903987a3b56c0b	https://apps.apple.com/app/id1434519981
+CMBWLB	HK	CMB Wing Lung Bank	CMBWLB.jpg	1ecb5717a5df66b359d8ec5285fe5a99e264483b0f37b08fec72d27066375510	https://apps.apple.com/app/id526663971
+DAHSING	HK	Dah Sing Bank	DAHSING.jpg	fe081cb0aea2d62db9a4bf89c226899e15d344d05742b0f03e47a6229f608567	https://apps.apple.com/app/id552873970
+CNCBI	HK	inMotion · China CITIC Bank International	CNCBI.jpg	2a5628366f54dcf7e92d3fe963124a5f2be3d00611180c76762affafd4d0f1dc	https://apps.apple.com/app/id1294956074
+USB	US	U.S. Bank	USB.jpg	4e7404f28249db66b19df0f66687a37604eb76f1f3b7cdce2d7a26f1870793c7	https://apps.apple.com/app/id458734623
+CAP1	US	Capital One	CAP1.jpg	1c40c32eab36a02cd4b75909451250cf958964f2e6ff5b82df02d0d69979c4a5	https://apps.apple.com/app/id407558537
+PNC	US	PNC Bank	PNC.jpg	71060e0daee7c29e83fa6d6538f3fe62cdc14cd4d8a24dff4786b49990a10a5a	https://apps.apple.com/app/id303113127
+TRUIST	US	Truist Bank	TRUIST.jpg	2693118a357db263cc4bc6d286b8d51c929d5049c1d1479cf52a74fda41410cd	https://apps.apple.com/app/id1555389200
+TDUS	US	TD Bank US	TDUS.jpg	c83aae98e810568ca51457951f201e5a467bbfff50d19a861d400c5485e30d00	https://apps.apple.com/app/id382107453
+SCHWAB	US	Charles Schwab Bank	SCHWAB.jpg	c9d50f35688fe6aa887463166be72832ece165afe33f5c6a6f895bef54ed6325	https://apps.apple.com/app/id407358186
+BMOUS	US	BMO Bank USA	BMOUS.jpg	33a6daf1dfa06a6ddbbcc51324f9adec8bb5ea80454f1ea9ca99b439da0598b0	https://apps.apple.com/app/id538891526
+GS	US	Goldman Sachs Bank USA	GS.jpg	5694aa3edef5b48035861167de91ad973ae9b116c16af4545122e0603d85d490	https://apps.apple.com/app/id1489511701
+MS	US	Morgan Stanley Bank	MS.jpg	fa79d14f7120b58e892a64a6d78e1d3b8b2d5e3aa251a7648f2c39028479a324	https://apps.apple.com/app/id811512122
+LLOYDS	UK	Lloyds Bank	LLOYDS.jpg	15764f1f448a3bf65e77fe7a803a1e928a38a10a10e96a30eb5ae0c0a83cfe75	https://apps.apple.com/app/id469964520
+NW	UK	NatWest	NW.jpg	6d86bf46dbd58c4c3bc36877cd000bda038f0c59b2e21d9b81b5014527ed7c7b	https://apps.apple.com/app/id334855322
+SANUK	UK	Santander UK	SANUK.jpg	e6e786ea9e523634531d9173c0769f6a0b7ac0b5922fdb2419f8d094677d9672	https://apps.apple.com/app/id482973524
+SCUK	UK	Standard Chartered UK	SCUK.jpg	b0b5ba8cd65eedd70d9902ac514bec1f5436522b4de5afaa01f0c5565ab686f5	https://apps.apple.com/app/id984490446
+RBS	UK	Royal Bank of Scotland	RBS.jpg	8d81283b877209ca5914ed9ae682d6b27d2c2154700fb3afad85b4a4d70bb5c3	https://apps.apple.com/app/id334852412
+MONZO	UK	Monzo Bank	MONZO.jpg	c1ff0bbe71a73f8202a46f7a653246e5033b473ab70dbc3e8b5474c0dfe7f18e	https://apps.apple.com/app/id1052238659
+STARLING	UK	Starling Bank	STARLING.jpg	cae6fe2aa2f0e2b834ff945f53cd2406828aaa78508f375811b36ef498f50a0e	https://apps.apple.com/app/id956806430
+HALIFAX	UK	Halifax	HALIFAX.jpg	14f2bf2baaeb535b72207bfac3a95418c561a14323070950c1cefef04a5ff82d	https://apps.apple.com/app/id486355738
+JPPOST	JP	Japan Post Bank	JPPOST.jpg	69694d8aefdc451eaa286859ff8bad75a9d4e6e1e7b5038c8231a7d3c04102fb	https://apps.apple.com/app/id1496925861
+RESONA	JP	Resona Bank	RESONA.jpg	5fd2cc52e973d1e67d1f3063e4a7c8b1b3c3a48b14c5d1710486b4d3adfb9ba4	https://apps.apple.com/app/id1325914757
+RAKUTEN	JP	Rakuten Bank	RAKUTEN.jpg	2978735d68ff91a40bdc94497cb601974eada7ba18fb6c6274c30c3a8b439c05	https://apps.apple.com/app/id391048295
+SBI	JP	SBI Shinsei Bank	SBI.jpg	f45dbdaf03486d71e93fef51e1aafe55cfb34527ff322dcf2c8485b4a38246e1	https://apps.apple.com/app/id1488713673
+SEVEN	JP	Seven Bank	SEVEN.jpg	eb2158727161d913f2282f2350b89aea93229fc98343dda3b558c3843a7d5bd6	https://apps.apple.com/app/id1499947550
+SONY	JP	Sony Bank	SONY.jpg	5536be52c73b35d81c3d1c312782c3f651351b93b22b958d9f48257e16689e6a	https://apps.apple.com/app/id1407096934
+PAYPAY	JP	PayPay Bank	PAYPAY.jpg	c49325b3d750a2d407416d317a1e1397cf5aab0872b8fc9f21c4f0ea8bdeb5a7	https://apps.apple.com/app/id935061691
+COBA	EU	Commerzbank	COBA.jpg	439bcdb4d69fbe52938f1305f1d96ee1fb0c18b7b6f56f976e1fae6f39e35913	https://apps.apple.com/app/id366609901
+SG	EU	Société Générale	SG.jpg	669ac6adf0525dca51ed2308c42497fb3a3910ade0bc39592e80b03767a2104d	https://apps.apple.com/app/id376991016
+CA	EU	Crédit Agricole	CA.jpg	1700e2233ed65d59a7cb84ab84751e318cc33e5f362d66c84873091ebd723347	https://apps.apple.com/app/id376202925
+SAN	EU	Banco Santander	SAN.jpg	492a3771168166ee5b004f5c12cd49ce94f2a2ebf6ca9beb01f36a15eff7398d	https://apps.apple.com/app/id408043474
+BBVA	EU	BBVA	BBVA.jpg	dfa6d8c898131c885ecf2f574b3ebf87687a121be425ac42d99540ef865e37e0	https://apps.apple.com/app/id325813155
+ING	EU	ING Bank	ING.jpg	8d3cd151813f905f8008583a4851a73ac9bfb16042206d6c1896fe28f082ef20	https://apps.apple.com/app/id474495017
+ABN	EU	ABN AMRO	ABN.jpg	895371d57f8fd5d59afeeef46e7b4c0ef11a607647a34ce8526fb18e3ba10028	https://apps.apple.com/app/id439728011
+RABO	EU	Rabobank	RABO.jpg	3f7b3522a1dc170c8d9d21fa53169fc98d570216b4d5e2eb699f0db109e921d6	https://apps.apple.com/app/id346790636
+UNI	EU	UniCredit	UNI.jpg	1dc649b146547ecfa72785bf7e06c8c7b24525ce9969fcd3f0bd79066ba17f04	https://apps.apple.com/app/id396670008
+ISP	EU	Intesa Sanpaolo	ISP.jpg	f9d4d8673d14e8dd82b88039bec82116f77f879c944173cdf6a1a4dae77541bc	https://apps.apple.com/app/id597360475
+NORDEA	EU	Nordea	NORDEA.jpg	97416ebb35e1ee9b0d34922b5568ab13504d2afafcaa97fb52a4f3ed98855ff4	https://apps.apple.com/app/id882415097
+N26	EU	N26 Bank	N26.jpg	4624c03896121ae34ace51d80975ed4eb4520b5e204e6833764f7fac228c5eff	https://apps.apple.com/app/id956857223
+DANSKE	EU	Danske Bank	DANSKE.jpg	2bd08f49e3f6bb224f77877182deba531e707f20a0bdae0090051b47c9e6911b	https://apps.apple.com/app/id1133885137
+DBS	SG	DBS Bank	DBS.jpg	9fca5310a03fe7f49a8fd78afd3024abee178ded1002d20f9d483b235be894ca	https://apps.apple.com/app/id1068403826
+OCBC	SG	OCBC Bank	OCBC.jpg	3097eb272166851dcf2c4c8f146b7b1fa1918e9028d81f627ba989bbd6e8db2b	https://apps.apple.com/app/id292506828
+UOB	SG	United Overseas Bank	UOB.jpg	c2029df807c03d3e550618c368808c935a8d166b7b96517cd8c608b1da5b5622	https://apps.apple.com/app/id1049286296
+RBC	CA	Royal Bank of Canada	RBC.jpg	04245263e5bf4820ecbe90a77cf53325f668f121ad6d3887da85ec6b3a0224bd	https://apps.apple.com/app/id407597290
+TD	CA	TD Canada Trust	TD.jpg	4b4b8d2a17271e85b8b873f8be8881c5628ecbeb723c20edecff9e9500ae9a76	https://apps.apple.com/app/id358790776
+BMO	CA	Bank of Montreal	BMO.jpg	40c01332e22c57afefe6b343051e5513d3afe4cf3b6b50d20550bfdddd2648f0	https://apps.apple.com/app/id429080319
+CIBC	CA	Canadian Imperial Bank of Commerce	CIBC.jpg	c340a1843ea93ecbaeee2bd8b8f986e2d0121c5ac11466e1b5f555fda36aa955	https://apps.apple.com/app/id351448953
+BNS	CA	Scotiabank	BNS.jpg	35e7f535182913347e0e1ad1d7b3d560b5c82209724c6f54984060c0eb204ed9	https://apps.apple.com/app/id341151570
+CBA	AU	Commonwealth Bank	CBA.jpg	b880cdf208160f5855f1ea1c33810ddccb64c782eff4cabc9902bc86f2c6f0e0	https://apps.apple.com/app/id310251202
+WBC	AU	Westpac	WBC.jpg	dead3d63dcc443fdbb8af7d2b7118333b936ab86d2e0a71ef58da004d2775aeb	https://apps.apple.com/app/id299111811
+NAB	AU	National Australia Bank	NAB.jpg	b85957fa840f202094b896bf6432aef4bf88b3445dda999664bbe248e64f5e1a	https://apps.apple.com/app/id373434223
+ANZ	AU	ANZ Bank	ANZ.jpg	752fa7eab74cf3fd92fbff6883f6a67fd75ea13401733daee2e5e852658f94ae	https://apps.apple.com/app/id870929663
+NJCB	CN	Bank of Nanjing	NJCB.jpg	a5b2f195ea8b4ff3e834659473529ea75e44f88faee6c142836b98e1d32bd79f	https://apps.apple.com/app/id435060143
+OCBCHK	HK	OCBC Hong Kong	OCBCHK.jpg	fbe306c726c54c66f57e6cc19f937715e7a6eb370bc2098272a956f72ad707cd	https://apps.apple.com/app/id473909232
+HSBCUS	US	HSBC Bank USA	HSBCUS.jpg	72baabd459c46df1ea7c1355ab13f60f1de469993d3c47cc6f21c5a0a3cfc7d3	https://apps.apple.com/app/id1344750175
+HSBCCN	CN	HSBC China	HSBCCN.jpg	1cb3b05a83badf04f9aaf745313b573899c4ab269ed043dc51bd21356fd953de	https://apps.apple.com/app/id1217785007
+SCCN	CN	Standard Chartered China	SCCN.jpg	06a423d7e32b0edfbc174b56bcb63e4385571079b3e38df9e6851141113cfab8	https://apps.apple.com/app/id487144078
+BOCOMHK	HK	Bank of Communications (Hong Kong)	BCM.svg	756c6ea8ad3a1a16681230a9d74fefcf3d9ae51ed8877968a72c2f148b7394d1	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+CHIYU	HK	Chiyu Banking Corporation	CHIYU.jpg	431edb877d2f2ab7ea595f8c80eb2038a1a6e6d1d39d097cb5c47dd538e3636e	https://apps.apple.com/app/id6744593607
+CHBHK	HK	Chong Hing Bank	CHBHK.jpg	22d4137f2050c1fbe4a01581627b531744666759bccf0e135d9e72cfb73775c2	https://apps.apple.com/app/id1373152885
+FUBON	HK	Fubon Bank Hong Kong	FUBON.jpg	6c006d520b510e3bb968952a18decfe7982900e89028c7ef1cd0ed3d47a3a2e8	https://apps.apple.com/app/id6444844009
+NCB	HK	Nanyang Commercial Bank	NCB.jpg	83363d7e481d9c6d38dfc5e2166d89875706a256da572f611b2ada81554115da	https://apps.apple.com/app/id6477260224
+PBHK	HK	Public Bank Hong Kong	PBHK.jpg	6bbe14718bd124043b3b0e7cdfc3845ae76dbac1174c4437f263a2839baac651	https://apps.apple.com/app/id1483423071
+SHACOM	HK	Shanghai Commercial Bank	SHACOM.jpg	13d144bd23d128f856a8d05860c910bf0e2543d9445cd89664a551abe767e049	https://apps.apple.com/app/id430305244
+UOBHK	HK	United Overseas Bank Hong Kong	UOBHK.jpg	933f9444488b1639986c7973d702b91936f74780bc0e7d3a3b920fae6a5935ab	https://apps.apple.com/app/id1556397917
+BBLHK	HK	Bangkok Bank Hong Kong	BBLHK.jpg	31f2092731a37a53dccbfa57a7c248393012f536e6c437e52a72b2b36610d495	https://apps.apple.com/app/id660238716
+BDOHK	HK	BDO Unibank Hong Kong	BDOHK.jpg	45d45c5b7ee0307b6b55bd5a3c624932aae7a7a2b38f0aa82a030e01820577aa	https://apps.apple.com/app/id1551584630
+OCBCMO	MO	OCBC Bank Macau	OCBCMO.jpg	b5a76940170c6b24ba4e3e101d3b3c110e500812fa6acd63d4b850aafe4eed40	https://apps.apple.com/app/id441041268
+MCB	MO	The Macau Chinese Bank	MCB.jpg	f25df480cc8071419f2727bc38397802ef898f9983bae55ed956d5c27c2b9cfd	https://apps.apple.com/app/id1544046851
+WLBMO	MO	Banco Well Link	WLBMO.jpg	b9aeb7d99a6018b1d619de4dd726a0dfeacd22a8899d58ed4cbaff237f85dca5	https://apps.apple.com/app/id1395796104
+DELTA	MO	Delta Asia Bank	DELTA.jpg	c9da188b63444b65f4ce24a1bad6e0d26b135c82502be69a3e9c5a69de022bc1	https://apps.apple.com/app/id1627451559
+CCBMO	MO	China Construction Bank Macau	CCBASIA.jpg	b639a2b32f1bce61316d82e8c9e5f9d8aceb0086da09eb6e26903987a3b56c0b	https://apps.apple.com/app/id1434519981
+CMBWLMO	MO	CMB Wing Lung Bank Macau	CMBWLB.jpg	1ecb5717a5df66b359d8ec5285fe5a99e264483b0f37b08fec72d27066375510	https://apps.apple.com/app/id526663971
+BEAMO	MO	Bank of East Asia Macau	BEAMO.jpg	2311d4e44e1a46a8b6c6402198dd872e84e7c194da8d52be1812df6a0435169f	https://apps.apple.com/app/id548516296
+CGBMO	MO	China Guangfa Bank Macau	CGB.jpg	3b62e5946dd34c2589f750094d50099fd53efcda9e92470367d204f2c1743623	https://apps.apple.com/app/id415872960
+HSBCMO	MO	HSBC Macau	HSBCMO.jpg	90aa54fcdd6a7e1f45da9c46176eeb70c899a2759585cba894f7ca2b50e64fe5	https://apps.apple.com/app/id1505915848
+HSBMO	MO	Hang Seng Bank Macau	HSB.jpg	ebdc9af0a76b897963e93069addf16bb989341f9fac1e7daeddeea15220cd097	https://apps.apple.com/app/id1039256353
+SCMO	MO	Standard Chartered Macau	SCMO.jpg	df0119247688a6166ea9a0ca576fb60117543f292aa602aab39699de6e640adc	https://apps.apple.com/app/id1169270682
+BOCOMMO	MO	Bank of Communications Macau	BCM.svg	756c6ea8ad3a1a16681230a9d74fefcf3d9ae51ed8877968a72c2f148b7394d1	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+DBSMO	MO	DBS Bank Macau	DBSMO.jpg	7c5384591dfb388e8425981a8f711a81320c9a6a153526f83f22935cdd4d597d	https://apps.apple.com/app/id445770685
+CHBMO	MO	Chong Hing Bank Macau	CHBHK.jpg	22d4137f2050c1fbe4a01581627b531744666759bccf0e135d9e72cfb73775c2	https://apps.apple.com/app/id1373152885
+CITICMO	MO	China CITIC Bank International Macau	CITIC.svg	37eace672747e30aa0e10549bda2afd469deae8da49b307bc8d2d747f85ebdb3	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+ABCMO	MO	Agricultural Bank of China Macau	ABC.svg	de719e33f3200610a2466e83f30b4e019bb97be8f3f70c9174663564885faa00	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+CEBMO	MO	China Everbright Bank Macau	CEB.svg	c5c258e161749459df8630ddf4819e65368bf07bf88c89de28cefb135444316a	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+LC	US	Happen Bank	LC.jpg	47a8ca6023afac79557546efb418aaff33db25cf0a6b51cc976922c201494536	https://apps.apple.com/app/id532638447
+SYNC	US	Synchrony Bank	SYNC.jpg	215ccf34eebab6b295cda73af7953a1060a6e9d9e83c4f5e37a96421cf55a5b9	https://apps.apple.com/app/id1280992496
+EVER	US	EverBank	EVER.jpg	0bc5b826df4bd60bf74b7b926ab785c39fce54512b10c2470ac478b570d3a5ff	https://apps.apple.com/app/id6463273426
+QUONTIC	US	Quontic Bank	QUONTIC.jpg	30ff0dff69c22b906a5134a798fc0e704766d38c12753f9dcdc14d729a12ed02	https://apps.apple.com/app/id1049057742
+AMEX	US	American Express National Bank	AMEX.jpg	f4ccf57e73119010124350a0193505908544dac52ca4bfb7ee9e7dbc7dbeacc6	https://apps.apple.com/app/id362348516
+BNY	US	The Bank of New York Mellon	BNY.jpg	464037ba69811bb28820ee9bf8272717e85167e70579df081ec22c4efb0e4aee	https://apps.apple.com/app/id484814357
+STATEST	US	State Street Bank and Trust	STATEST.jpg	259d2c13c829967c6d529423cac2db52243761955325bbfd3109c57514c1e3ab	https://apps.apple.com/app/id463525845
+FITB	US	Fifth Third Bank	FITB.jpg	fffd06557763282b2dd72797aea2478ce0ec4cf3b95bef72daffb049d1ac75a0	https://apps.apple.com/app/id468738585
+HUNT	US	Huntington National Bank	HUNT.jpg	1dfdc2242cd6d7e4c48c5c3f24dc324eeaf64acb3a29d3f641c2cf44584187b0	https://apps.apple.com/app/id441599004
+FIRSTCIT	US	First Citizens Bank	FIRSTCIT.jpg	11dd728f1dd5b51cd2a3c38e59f526e397fe337ad848f0595c081ac628709586	https://apps.apple.com/app/id553624402
+CITIZENS	US	Citizens Bank	CITIZENS.jpg	35db61ae4cde258cd0354b60a8fe26157f8f5739a742963b6f4b535c385d65c6	https://apps.apple.com/app/id388082488
+MTB	US	M&T Bank	MTB.jpg	4e52ea61556537142f320d5f91563ee5ba69d35a9b86f075052a1bc07fffe61c	https://apps.apple.com/app/id397761931
+KEY	US	KeyBank	KEY.jpg	b00fbc7b201aded00968a77b6cb6016346d829367dd83267b91bc412bbece780	https://apps.apple.com/app/id510717503
+RF	US	Regions Bank	RF.jpg	f87ef26eeb67148c88a1d23d045ce6e4652102a02a6c23040dbba6521a733c8f	https://apps.apple.com/app/id417970539
+WEBSTER	US	Webster Bank	WEBSTER.jpg	e916657443b5ed496703cc65fe222d37d49860f1a3991d0b3fd0c0fa778d7192	https://apps.apple.com/app/id940975308
+FHN	US	First Horizon Bank	FHN.jpg	9610cfdc25164287168267989378e5dffc2611a1b0cbbc4bdb51e522acac539e	https://apps.apple.com/app/id382177814
+CATHAY	US	Cathay Bank	CATHAY.jpg	911751d40064b0cfc7f825b4d3ae4a44c88f33f34238c3767800ffa4768fea0a	https://apps.apple.com/app/id671009413
+HANMI	US	Hanmi Bank	HANMI.jpg	e058748955b5109727a8dd73682aa945da2fabca8ed55dc19962ef4f8dce064d	https://apps.apple.com/app/id556491436
+BOCUSA	US	Bank of China USA	BOC.svg	b3d9343c2af29c200a9a3c293774b70745e71aacd58e7b3bfe63fa1446b71b72	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+ICBCUSA	US	ICBC USA	ICBC.svg	92dffb6633502eb99e9b2e9508e59b773a82c316ea5e17fbc8e87df14d72c7a9	https://github.com/cellier/bank-icon-cn/tree/f345fe3b420e7ab2d069967cb2d1f53d3d51b7d1/svg
+CTBC	US	CTBC Bank USA	CTBC.jpg	35674863650ada7d136bdf65e8d7a27cc5aa1309ceb2f2363cf12b9504f23584	https://apps.apple.com/app/id548297993
+SANTUS	US	Santander Bank US	SANTUS.png	02422cee5af550f3d9b26c0ab030f9674c31c915cced3be819a60159f2e9dae4	https://www.santanderbank.com/
+WEBANK	CN	WeBank	WEBANK.jpg	43eadc0cf6224fada6dbd4e8846dbb189209a7a00ce514c6e38dd98b813640ef	https://apps.apple.com/app/id994103968
+MYBANK	CN	MYbank	MYBANK.jpg	0c40047c3876148d79cac067656e45c578bc0666ea9d5e787f0cfac4554d7e63	https://apps.apple.com/app/id1012867463
+XW	CN	Sichuan XW Bank	XW.jpg	a0d975adbdaea53ec3aa17f73b3876dbbde6aac3ba4c165ebb4cff8cc7224c40	https://apps.apple.com/app/id1215560679
+YILLION	CN	Jilin Yillion Bank	YILLION.jpg	07e761918cf431c06e34d5d92f7f672a0005dcaf7ccfe272ec2ee7c46e7b822c	https://apps.apple.com/app/id1274472071
+UNIONPAY	CN	UnionPay	UNIONPAY.jpg	dce044e7c5f8f28039b41ca5b25dd9ea24696c05ac783cdf16e20705cd9dabe8	https://apps.apple.com/app/id600273928
+OCTOPUS	HK	Octopus	OCTOPUS.jpg	2c717346f383ceebb20e4f3c11b70dce6b5ff43c6377b64d8bf1cea911f911d8	https://apps.apple.com/app/id1114430602
+TAPGO	HK	Tap & Go	TAPGO.jpg	cbbc4a40900adecae4028fef2267f6d37a1ca73177998cc885ce3b9ef28da6c8	https://apps.apple.com/app/id1053808015
+BOCPAY	HK	BoC Pay+	BOCPAY.jpg	453e78e7a00b7f2663b266c5fbdf99c338bf499445bdb5f56b695bfa4c987a99	https://apps.apple.com/app/id1403690384

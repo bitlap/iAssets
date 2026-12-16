@@ -1,0 +1,402 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../config/institution.dart';
+import '../../l10n/l10n.dart';
+import '../common/action_sheet.dart';
+import '../common/app_colors.dart';
+import '../common/app_tap_surface.dart';
+import '../common/app_ui.dart';
+import '../common/form_sheet.dart';
+
+class InstitutionIcon extends StatelessWidget {
+  const InstitutionIcon(this.item, {super.key, this.size = 34});
+  final Institution item;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(size * .23),
+    child: ColoredBox(
+      color: Colors.white,
+      child: SizedBox.square(
+        dimension: size,
+        child: item.file.endsWith('.svg')
+            ? Padding(
+                padding: EdgeInsets.all(size * .07),
+                child: SvgPicture.asset(item.path, excludeFromSemantics: true),
+              )
+            : Image.asset(
+                item.path,
+                cacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
+                    .ceil(),
+                excludeFromSemantics: true,
+              ),
+      ),
+    ),
+  );
+}
+
+class InstitutionField extends StatelessWidget {
+  const InstitutionField({
+    super.key,
+    required this.value,
+    required this.recent,
+    required this.onChanged,
+  });
+  final String? value;
+  final List<Institution> recent;
+  final ValueChanged<String?> onChanged;
+
+  Future<void> _pick(BuildContext context) async {
+    FocusScope.of(context).unfocus();
+    final result = await showAppBottomSheet<String>(
+      context: context,
+      builder: (_) => _Picker(selected: value, recent: recent),
+    );
+    if (context.mounted && result != null && result != value) onChanged(result);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final item = Institution.find(value);
+    return AppFormFieldGroup(
+      label: L10n.t('institutionOptional'),
+      helper: L10n.t('institutionHelp'),
+      action: value == null
+          ? null
+          : AppTapSurface(
+              onTap: () => onChanged(null),
+              minimumSize: const Size(44, 32),
+              child: Text(
+                L10n.t('institutionRemove'),
+                style: TextStyles.body13.copyWith(color: AppColors.accent),
+              ),
+            ),
+      child: AppTapSurface(
+        onTap: () => _pick(context),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.controlBorder),
+          ),
+          child: Row(
+            children: [
+              if (item == null)
+                Icon(
+                  Icons.account_balance_outlined,
+                  color: AppColors.iconMuted,
+                  size: 22,
+                )
+              else
+                InstitutionIcon(item, size: 24),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  item?.displayName ?? L10n.t('institutionChoose'),
+                  style: TextStyles.bodyRegular.copyWith(
+                    color: item == null
+                        ? AppColors.textSecondary
+                        : AppColors.textPrimary,
+                  ),
+                ),
+              ),
+              if (item != null) _Region(item),
+              Icon(Icons.chevron_right, color: AppColors.iconMuted, size: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Region extends StatelessWidget {
+  const _Region(this.item);
+  final Institution item;
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 95),
+    child: Padding(
+      padding: const EdgeInsetsDirectional.only(start: 8),
+      child: Text(
+        Institution.region(item.market),
+        style: TextStyles.caption,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
+    ),
+  );
+}
+
+class _Picker extends StatefulWidget {
+  const _Picker({required this.selected, required this.recent});
+  final String? selected;
+  final List<Institution> recent;
+  @override
+  State<_Picker> createState() => _PickerState();
+}
+
+class _PickerState extends State<_Picker> {
+  final _input = TextEditingController();
+  final _scroll = ScrollController();
+  String? _market;
+  List<Institution> _results = Institution.all;
+
+  @override
+  void dispose() {
+    _input.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _filter(String? market) {
+    setState(() {
+      _market = market;
+      _results = Institution.search(_input.text, market: market);
+    });
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  Widget _chip(String? market) {
+    final active = _market == market;
+    return Semantics(
+      selected: active,
+      child: AppTapSurface(
+        minimumSize: const Size(36, 36),
+        onTap: () => _filter(market),
+        child: Container(
+          decoration: BoxDecoration(
+            color: active ? AppColors.accent : AppColors.surfaceMuted,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+          child: Text(
+            market == null ? L10n.t('marketAll') : Institution.region(market),
+            style: TextStyles.body13.copyWith(
+              color: active ? Colors.white : AppColors.textPrimary,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _recent(Institution item) => Expanded(
+    child: Semantics(
+      selected: widget.selected == item.id,
+      child: AppTapSurface(
+        onTap: () => Navigator.pop(context, item.id),
+        child: Column(
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                InstitutionIcon(item),
+                if (widget.selected == item.id)
+                  PositionedDirectional(
+                    bottom: -3,
+                    end: -4,
+                    child: CircleAvatar(
+                      radius: 8,
+                      backgroundColor: AppColors.accent,
+                      child: const Icon(
+                        Icons.check,
+                        size: 12,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              item.displayName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyles.caption,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _header() {
+    final markets = [null, ...Institution.markets];
+    final query = _input.text.trim().isNotEmpty;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final row in [markets.take(5), markets.skip(5)])
+          Wrap(spacing: 6, runSpacing: 4, children: row.map(_chip).toList()),
+        const SizedBox(height: 12),
+        if (!query && _market == null && widget.recent.isNotEmpty) ...[
+          Text(L10n.t('institutionRecent'), style: TextStyles.body13Grey),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              ...widget.recent.map(_recent),
+              if (widget.recent.length < 4)
+                Spacer(flex: 4 - widget.recent.length),
+            ],
+          ),
+          const SizedBox(height: 16),
+        ],
+        if (_results.isNotEmpty)
+          Text(
+            '${query
+                ? L10n.t("institutionResults")
+                : _market == null
+                ? L10n.t("institutionAll")
+                : Institution.region(_market!)} (${_results.length})',
+            style: TextStyles.body13Grey,
+          )
+        else ...[
+          const SizedBox(height: 20),
+          Icon(Icons.search_off, size: 38, color: AppColors.iconMuted),
+          const SizedBox(height: 8),
+          Text(
+            L10n.t('institutionEmpty'),
+            style: TextStyles.bodyRegular,
+            textAlign: TextAlign.center,
+          ),
+          if (_market != null)
+            TextButton(
+              onPressed: () => _filter(null),
+              child: Text(L10n.t('institutionSearchAll')),
+            ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(L10n.t('institutionBack')),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _match(String name, TextStyle style) {
+    final query = _input.text.trim();
+    if (query.isEmpty) return Text(name, style: style);
+    final match = RegExp(
+      RegExp.escape(query),
+      caseSensitive: false,
+    ).firstMatch(name);
+    if (match == null) return Text(name, style: style);
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: name.substring(0, match.start)),
+          TextSpan(
+            text: match[0],
+            style: TextStyle(
+              color: AppColors.accent,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          TextSpan(text: name.substring(match.end)),
+        ],
+      ),
+      style: style,
+    );
+  }
+
+  Widget _row(Institution item) {
+    final selected = widget.selected == item.id;
+    return Semantics(
+      selected: selected,
+      child: AppTapSurface(
+        onTap: () => Navigator.pop(context, item.id),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 11),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: AppColors.separator, width: .5),
+            ),
+          ),
+          child: Row(
+            children: [
+              InstitutionIcon(item),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _match(
+                      item.primary,
+                      TextStyles.subtitle.copyWith(
+                        color: selected
+                            ? AppColors.accent
+                            : AppColors.textPrimary,
+                      ),
+                    ),
+                    if (item.secondary != item.primary)
+                      _match(item.secondary, TextStyles.caption),
+                  ],
+                ),
+              ),
+              if (_market == null) _Region(item),
+              if (selected)
+                Icon(Icons.check_rounded, color: AppColors.accent, size: 21),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => AppFormSheet(
+    title: L10n.t('institutionChoose'),
+    closeButtonOnRight: false,
+    showHeaderDivider: false,
+    child: Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: TextField(
+            controller: _input,
+            onChanged: (_) => _filter(_market),
+            autocorrect: false,
+            textInputAction: TextInputAction.search,
+            style: TextStyles.bodyRegular,
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: AppColors.surfaceMuted,
+              hintText: L10n.t('institutionSearch'),
+              hintStyle: TextStyles.body13Grey,
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _input.text.isEmpty
+                  ? null
+                  : IconButton(
+                      onPressed: () {
+                        _input.clear();
+                        _filter(_market);
+                      },
+                      icon: const Icon(Icons.cancel_outlined),
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).clearButtonTooltip,
+                    ),
+              border: OutlineInputBorder(
+                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            controller: _scroll,
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+            itemCount: _results.length + 1,
+            itemBuilder: (_, i) => i == 0 ? _header() : _row(_results[i - 1]),
+          ),
+        ),
+      ],
+    ),
+  );
+}

@@ -58,6 +58,12 @@ List<OpenSourceLib> get openSourceLibs => [
     SettingsConfig.licenseDescPackageInfo,
   ),
   OpenSourceLib(
+    'flutter_svg',
+    'Dan Field',
+    'MIT',
+    SettingsConfig.licenseDescSvg,
+  ),
+  OpenSourceLib(
     'workmanager',
     'Flutter Team',
     'MIT',
