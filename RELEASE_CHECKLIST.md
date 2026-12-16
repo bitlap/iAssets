@@ -80,7 +80,8 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 
 - [ ] 先查远端 tag、草稿、公开 Release 和 Latest。正式 tag 为 `v<版本>`，历史版本对准原始 SHA。预发布使用独立标识及 Pre-release。不得自动移动、覆盖或重复创建，获准修正时记录前后完整 SHA。
 - [ ] 用 `python3 scripts/github_release_notes.py --version <版本>` 核对草稿和正式正文，包含直接提交的变化，拒绝空白或 `No changes`。有二进制附件时查来源、签名和校验值，仅源码时说明范围。
-- [ ] 分别回读 tag 指向、标题、正文、源码和比较链接、可见性与 Latest。推送 tag 只触发校验，TestFlight 上传另行手动启动。GitHub 状态与 Apple 状态分别报告。
+- [ ] 推送前核对目标提交中的 `.github/workflows/`。当前版本仅手动上传 TestFlight，历史版本可能在推送 tag 时自动上传。仅发布源码时，先确认不会触发未授权上传。
+- [ ] 分别回读 tag 指向、标题、正文、源码和比较链接、可见性与 Latest。GitHub 状态与 Apple 状态分别报告。
 
 ## 7. 收尾
 

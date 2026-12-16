@@ -50,7 +50,9 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 | 仅 `site/**` 或官网工作流 | [官网检查](../.github/workflows/website.yml)，不运行 Flutter CI 或 Release Drafter，不部署 |
 | 已知文档、截图、商店文案 | 轻量检查。涉及官网引用的 iPhone 图或清单时另查官网 |
 | 应用、依赖、脚本或未知路径 | 轻量检查、Flutter 格式、分析与测试。混合官网变更或修改共用 App 图标时另查官网 |
-| 任意 tag 推送 | 完整 Flutter 检查和 macOS 原生测试，含预发布标签。不会上传 TestFlight |
+| 当前工作流下的 tag 推送 | 完整 Flutter 检查和 macOS 原生测试，含预发布标签。不会上传 TestFlight |
+
+补发历史版本时，先运行 `git show <目标SHA>:.github/workflows/ios-testflight.yml` 核对触发条件。例如 [3.1.0 的工作流](https://github.com/bitlap/iAssets/blob/v3.1.0/.github/workflows/ios-testflight.yml)会在推送 `v*` 标签后自动启动校验，校验通过后上传。
 
 进入 Flutter CI 后，[范围规则](ci_scope.cjs)核对 PR 整体差异及重命名前的路径，空列表、截断和强制推送按完整检查处理。轻量检查命令为 `bash scripts/check_release_tools.sh`，覆盖发布文案、脚本、工具链规则、CI 范围和原生语言声明。Swift 语言解析仅在 macOS 验证。Release Drafter 仅随非纯官网的 `master` 推送或手动触发。
 
