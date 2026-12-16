@@ -40,8 +40,8 @@ void main() {
     }
   });
 
-  test('all 33 catalogs have every key and preserve dynamic arguments', () {
-    expect(L10n.languages.length, 33);
+  test('all catalogs have every key and preserve dynamic arguments', () {
+    expect(L10n.languages.length, 31);
     expect(L10n.translations.keys, unorderedEquals(L10n.languages.keys));
     final english = L10n.translations[L10n.langEn]!;
     final arguments = RegExp(r'\{\w+\}');
@@ -135,7 +135,6 @@ void main() {
       'fr': ['prospects'],
       'ro': ['clienți potențiali'],
       'ar': ['الرصاص'],
-      'fa': ['سرب', 'سرنخ'],
       'tr': ['potansiyel müşteri'],
       'ru': ['потенциальных клиентов'],
       'uk': ['потенційних клієнтів'],
@@ -234,16 +233,23 @@ void main() {
       }
       expect(L10n.resolveSystemLang(const Locale('pt')), 'pt_BR');
       expect(L10n.resolveSystemLang(const Locale('pt', 'PT')), 'pt_PT');
-      for (final entry in {
-        'no': 'nb',
-        'tl': 'fil',
-        'iw': 'he',
-        'in': 'id',
-      }.entries) {
+      for (final entry in {'no': 'nb', 'iw': 'he', 'in': 'id'}.entries) {
         expect(L10n.resolveSystemLang(Locale(entry.key)), entry.value);
       }
     },
   );
+
+  test('retired preferences and device locales fall back to English', () {
+    expect(L10n.normalizePreference(null), L10n.langSystem);
+    for (final code in ['fa', 'fil', 'tl']) {
+      expect(L10n.languages, isNot(contains(code)));
+      expect(L10n.normalizePreference(code), L10n.langEn);
+      expect(L10n.resolveSystemLang(Locale(code)), L10n.langEn);
+      L10n.applyLanguage(code);
+      expect(L10n.currentLang, L10n.langEn);
+      expect(L10n.isRtl, isFalse);
+    }
+  });
 
   test('financial decimals stay fixed while dates follow each language', () {
     for (final language in L10n.languages.keys) {

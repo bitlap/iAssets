@@ -33,9 +33,7 @@ Widget host(
         viewInsets: EdgeInsets.only(bottom: keyboard),
       ),
       child: Directionality(
-        textDirection: {'ar', 'he', 'fa'}.contains(L10n.currentLang)
-            ? TextDirection.rtl
-            : TextDirection.ltr,
+        textDirection: L10n.isRtl ? TextDirection.rtl : TextDirection.ltr,
         child: Scaffold(
           body: Align(alignment: Alignment.bottomCenter, child: child),
         ),
@@ -237,7 +235,7 @@ void main() {
     );
     expect(enabled(tester), isTrue);
   });
-  testWidgets('33语言黑白主题、窄屏大字体和横屏表单可滚动，按钮始终可见', (tester) async {
+  testWidgets('所有语言黑白主题、窄屏大字体和横屏表单可滚动，按钮始终可见', (tester) async {
     addTearDown(() {
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();

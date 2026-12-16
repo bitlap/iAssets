@@ -184,7 +184,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     if (settingKey == 'preferred_language') {
       return text == 'system'
           ? L10n.t('languageAuto')
-          : (L10n.languages[text]?.name ?? text);
+          : L10n.languages[L10n.normalizePreference(text)]!.name;
     }
     if (settingKey == 'default_fee_type') {
       return L10n.t(

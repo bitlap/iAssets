@@ -39,7 +39,7 @@ void main() {
     SettingsService.feeTypePercentage,
   ]) {
     testWidgets(
-      'default price and $feeType fees save correctly in all 33 languages',
+      'default price and $feeType fees save correctly in all languages',
       (tester) async {
         for (final language in L10n.languages.keys) {
           L10n.applyLanguage(language);

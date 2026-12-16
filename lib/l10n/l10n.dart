@@ -24,9 +24,7 @@ import 'strings_pl.dart';
 import 'strings_pt_pt.dart';
 import 'strings_uk.dart';
 import 'strings_ms.dart';
-import 'strings_fil.dart';
 import 'strings_bn.dart';
-import 'strings_fa.dart';
 import 'strings_he.dart';
 import 'strings_sv.dart';
 import 'strings_da.dart';
@@ -76,9 +74,7 @@ class L10n {
     'pt_PT': (name: 'Português (Portugal)', locale: Locale('pt', 'PT')),
     'uk': (name: 'Українська', locale: Locale('uk')),
     'ms': (name: 'Bahasa Melayu', locale: Locale('ms')),
-    'fil': (name: 'Filipino', locale: Locale('fil')),
     'bn': (name: 'বাংলা', locale: Locale('bn')),
-    'fa': (name: 'فارسی', locale: Locale('fa')),
     'he': (name: 'עברית', locale: Locale('he')),
     'sv': (name: 'Svenska', locale: Locale('sv')),
     'da': (name: 'Dansk', locale: Locale('da')),
@@ -112,9 +108,7 @@ class L10n {
     'pt_PT': stringsPtPt,
     'uk': stringsUk,
     'ms': stringsMs,
-    'fil': stringsFil,
     'bn': stringsBn,
-    'fa': stringsFa,
     'he': stringsHe,
     'sv': stringsSv,
     'da': stringsDa,
@@ -137,7 +131,7 @@ class L10n {
     const Locale('zh', 'HK'),
   ];
 
-  static bool get isRtl => const {'ar', 'fa', 'he'}.contains(currentLang);
+  static bool get isRtl => const {'ar', 'he'}.contains(currentLang);
   static String get intlLocale {
     // 本地符号同步装载，独立组件首次格式化时也能使用默认语言。
     unawaited(_dateFormatting);
@@ -147,14 +141,18 @@ class L10n {
   // Local intl symbols initialize synchronously; cache the completed future.
   static final Future<void> _dateFormatting = initializeDateFormatting();
 
+  /// 旧版设置或备份可能引用当前版本不再提供的语言。
+  static String normalizePreference(String? preferred) {
+    if (preferred == null || preferred == langSystem) return langSystem;
+    return languages.containsKey(preferred) ? preferred : langEn;
+  }
+
   static void applyLanguage(String preferred) {
     unawaited(_dateFormatting);
     followSystem = preferred == langSystem;
     final lang = followSystem
         ? resolveSystemLang(deviceLocale)
-        : languages.containsKey(preferred)
-        ? preferred
-        : langEn;
+        : normalizePreference(preferred);
     currentLang = lang;
     currentLocale = localeOf(lang);
     Intl.defaultLocale = intlLocale;
@@ -189,7 +187,6 @@ class L10n {
 
   static String resolveSystemLang(Locale locale) {
     final code = switch (locale.languageCode) {
-      'tl' => 'fil',
       'no' => 'nb',
       'iw' => 'he',
       'in' => 'id',

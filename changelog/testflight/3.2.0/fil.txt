@@ -1,6 +1,0 @@
-• Para sa bawat uri ng asset, maghanap ng bangko o wallet gamit ang pangalan o daglat. Palawakin ang kategorya at tingnan ang icon at pangalan.
-• Palitan o alisin ang label. Suriin ang kasaysayan at tiyaking hindi nagbago ang pangalan at halaga ng asset.
-
-I-update ang lahat ng device bago mag-sync. Hindi mababasa ng lumang bersiyon ang format 3 na may saradong posisyon. Maaaring huli o kulang ang anunsiyo. Suriin at manu-manong itala ang natanggap. Subukan ang update, iCloud at pag-restore ng binili sa device. Hindi masusuri sa TestFlight ang karapatan ng mga dating user sa opisyal na bersiyon.
-
-https://github.com/bitlap/iAssets/issues

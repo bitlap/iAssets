@@ -9,7 +9,7 @@ void main() {
   setUpAll(() => initializeDateFormatting());
   tearDown(() => L10n.applyLanguage('zh'));
 
-  test('33语言更新时间遵循日期顺序、时制与本地时区，详情保留秒', () {
+  test('所有语言更新时间遵循日期顺序、时制与本地时区，详情保留秒', () {
     final instant = DateTime.utc(2026, 12, 11, 0, 7, 59);
     for (final language in L10n.languages.keys) {
       L10n.applyLanguage(language);

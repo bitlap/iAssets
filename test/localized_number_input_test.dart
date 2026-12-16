@@ -89,7 +89,7 @@ void main() {
   test('normalizing Unicode digits retains cursor position', () {
     for (final entry in {
       'ar': '١٢٫٣٤',
-      'fa': '۱۲٫۳۴',
+      'en': '۱۲٫۳۴',
       'hi': '१२.३४',
       'bn': '১২.৩৪',
       'th': '๑๒.๓๔',

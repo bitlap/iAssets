@@ -146,7 +146,7 @@ void main() {
     },
   );
   testWidgets(
-    '33 languages and themes: all slides keep one height at small large-text and tablet widths',
+    'All languages and themes: all slides keep one height at small large-text and tablet widths',
     (tester) async {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);

@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:ui' show Locale, PlatformDispatcher;
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
+import '../l10n/l10n.dart';
 import '../models/dividend_announcement.dart';
 import 'icloud_storage.dart';
 import 'serde/replicated_document.dart' show storageFingerprint;
@@ -329,7 +330,7 @@ class SettingsService {
   /// 读取首选语言，默认 'system'（跟随系统）
   static Future<String> getPreferredLanguage() async {
     final settings = await _load();
-    return settings[keyPreferredLanguage] as String? ?? languageSystem;
+    return L10n.normalizePreference(settings[keyPreferredLanguage] as String?);
   }
 
   /// 保存首选语言

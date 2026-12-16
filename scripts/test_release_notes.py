@@ -129,8 +129,13 @@ class ReleaseNotesTests(unittest.TestCase):
             checker.validate_store_metadata()
 
     def test_unsupported_store_locale_cannot_claim_translation(self):
-        self.change_metadata(lambda data: data['unsupported_localizations']['fil'].update(platform_locale='fil'))
-        with self.assertRaisesRegex(ValueError, 'unsupported locale fallback'):
+        self.change_metadata(lambda data: data['localizations'].update(fil={'app_language': 'fil'}))
+        with self.assertRaisesRegex(ValueError, 'locale coverage'):
+            checker.validate_store_metadata()
+
+    def test_extra_store_description_is_rejected(self):
+        (self.root / 'changelog/app_store/fa.txt').write_text('stale')
+        with self.assertRaisesRegex(ValueError, 'descriptions: language coverage'):
             checker.validate_store_metadata()
 
     def test_oversized_store_subtitle_is_rejected(self):

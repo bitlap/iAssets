@@ -4,6 +4,7 @@
 Run after changing strings_*.dart. No network or translation service is used.
 """
 import ast
+from check_release_notes import languages
 import json
 import re
 from pathlib import Path
@@ -31,7 +32,8 @@ def main():
         code = path.stem.removeprefix('strings_')
         code = {'zh_hant': 'zh_Hant', 'pt_br': 'pt_BR', 'pt_pt': 'pt_PT'}.get(code, code)
         catalogs[code] = catalog(path)
-    assert len(catalogs) == 33, 'Expected all 33 language catalogs'
+    if set(catalogs) != {code for code, _ in languages()}:
+        raise ValueError('Dart catalogs differ from the app language registry')
     english = catalogs['en']
     widget_keys = [key for key in english if key.startswith('widget')]
     for code, table in catalogs.items():
@@ -62,7 +64,7 @@ def main():
   static func language(_ snapshot: AssetWidgetSnapshot?, locale: Locale = .current) -> String {
     if let language = snapshot?.language, words["total"]?[language] != nil { return language }
     var code = locale.language.languageCode?.identifier ?? "en"
-    code = ["tl": "fil", "no": "nb", "iw": "he", "in": "id"][code] ?? code
+    code = ["no": "nb", "iw": "he", "in": "id"][code] ?? code
     if code == "zh" {
       if locale.language.script?.identifier == "Hant" { return "zh_Hant" }
       if locale.language.script?.identifier == "Hans" { return "zh" }
