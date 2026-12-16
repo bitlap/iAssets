@@ -1,5 +1,5 @@
-• Filtrera banker, plånböcker och mäklare efter region. Sök på lokalt namn eller förkortning och kontrollera ikonen och etiketten vid tillgångens namn.
-• Byt språk. Kontrollera att rubriker och regioner ändras och att underrubrikerna förblir på engelska. Rensa sökningen och kontrollera sorteringen efter engelskt namn.
+• Använd testdata, öppna dagens diagram under Aktier och välj en punkt. Prova att ta bort punkten och återställa diagrammet via menyn ”…” längst ned till höger.
+• Importera en säkerhetskopia med testdata. Kontrollera att historiken per dag finns kvar och att dagens diagram börjar vid den första lyckade uppdateringen.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

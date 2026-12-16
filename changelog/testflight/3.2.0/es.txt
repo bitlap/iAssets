@@ -1,5 +1,5 @@
-• Filtra bancos, monederos y brókeres por región. Busca por nombre local o abreviatura y comprueba el icono y la etiqueta junto al nombre del activo.
-• Cambia de idioma. Los títulos y las regiones deben cambiar y los subtítulos seguir en inglés. Borra la búsqueda y comprueba el orden por nombre en inglés.
+• Con datos de prueba, amplía el gráfico de hoy en Acciones y selecciona un punto. Prueba a eliminarlo y a restablecer el gráfico desde el menú «…» de abajo a la derecha.
+• Importa una copia de seguridad de prueba. Comprueba que se conserva el historial diario y que el gráfico de hoy comienza con la primera actualización correcta.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

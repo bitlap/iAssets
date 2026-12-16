@@ -1,5 +1,5 @@
-• Suodata pankit, lompakot ja välittäjät alueen mukaan. Hae paikallisella nimellä tai lyhenteellä ja tarkista kuvake ja tunniste omaisuuserän nimen vierestä.
-• Vaihda kieltä. Tarkista, että otsikot ja alueet vaihtuvat ja alaotsikot pysyvät englanniksi. Tyhjennä haku ja tarkista järjestys englanninkielisen nimen mukaan.
+• Käytä testitietoja. Laajenna Osakkeet-osiossa tämän päivän kaavio ja valitse piste. Kokeile pisteen poistamista ja kaavion nollaamista oikean alakulman …-valikosta.
+• Tuo testivarmuuskopio. Tarkista, että päivähistoria säilyy ja tämän päivän kaavio alkaa ensimmäisestä onnistuneesta päivityksestä.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

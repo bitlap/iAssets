@@ -1,5 +1,5 @@
-• Filtrez les banques, portefeuilles et courtiers par région. Recherchez un nom local ou une abréviation et vérifiez l’icône et le libellé à côté du nom de l’actif.
-• Changez de langue. Les titres et les régions doivent changer et les sous-titres rester en anglais. Effacez la recherche et vérifiez le tri par nom anglais.
+• Avec des données de test, agrandissez le graphique du jour dans Actions et sélectionnez un point. Dans le menu « … » en bas à droite, essayez de supprimer ce point et de réinitialiser le graphique.
+• Importez une sauvegarde de test. Vérifiez que l’historique quotidien est conservé et que le graphique du jour commence à la première actualisation réussie.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

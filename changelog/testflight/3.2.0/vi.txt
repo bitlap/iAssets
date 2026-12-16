@@ -1,5 +1,5 @@
-• Lọc ngân hàng, ví và công ty chứng khoán theo khu vực. Tìm bằng tên địa phương hoặc tên viết tắt và kiểm tra biểu tượng cùng nhãn cạnh tên tài sản.
-• Đổi ngôn ngữ. Kiểm tra xem tiêu đề và khu vực có thay đổi còn phụ đề vẫn bằng tiếng Anh không. Xóa tìm kiếm và kiểm tra thứ tự theo tên tiếng Anh.
+• Dùng dữ liệu thử nghiệm, mở rộng biểu đồ hôm nay trong mục Cổ phiếu và chọn một điểm. Thử xóa điểm đó và đặt lại biểu đồ từ menu “…” ở góc dưới bên phải.
+• Nhập bản sao lưu thử nghiệm. Kiểm tra xem lịch sử hằng ngày có được giữ lại và biểu đồ hôm nay có bắt đầu từ lần làm mới thành công đầu tiên không.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

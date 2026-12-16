@@ -1,5 +1,5 @@
-• Filter banks, wallets and securities firms by region. Search by local name or abbreviation and check the icon and label beside the asset name.
-• Switch languages. Check that titles and regions change while subtitles stay in English. Clear the search to check the English sort order.
+• With test data, expand the Today chart in Stocks and select a point. Try deleting it and resetting the chart from the “…” menu at the bottom right.
+• Import a test backup. Check that daily history is preserved and today’s chart starts at the first successful refresh.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

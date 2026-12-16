@@ -1,5 +1,5 @@
-• Filter bank, dompet, dan broker menurut wilayah. Cari nama lokal atau singkatan dan periksa ikon serta label di samping nama aset.
-• Ganti bahasa. Pastikan judul dan wilayah berubah, sedangkan subjudul tetap dalam bahasa Inggris. Hapus pencarian dan periksa urutan nama dalam bahasa Inggris.
+• Gunakan data uji, perbesar grafik hari ini di bagian Saham, lalu pilih satu titik. Coba hapus titik itu dan atur ulang grafik dari menu “…” di kanan bawah.
+• Impor cadangan uji. Pastikan riwayat harian tetap ada dan grafik hari ini dimulai saat data pertama kali berhasil diperbarui.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

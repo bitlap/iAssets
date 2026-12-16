@@ -1,5 +1,5 @@
-• Filtre bancos, carteiras e corretoras por região. Pesquise pelo nome local ou pela sigla e confira o ícone e a identificação ao lado do nome do ativo.
-• Mude o idioma. Os títulos e as regiões devem mudar e os subtítulos continuar em inglês. Limpe a busca e confira a ordem pelos nomes em inglês.
+• Com dados de teste, expanda o gráfico de hoje em Ações e selecione um ponto. No menu “…” no canto inferior direito, teste a exclusão do ponto e a redefinição do gráfico.
+• Importe um backup de teste. Confira se o histórico diário é mantido e se o gráfico de hoje começa na primeira atualização bem-sucedida.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 
