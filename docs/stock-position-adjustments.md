@@ -33,7 +33,7 @@
 ## 验证入口
 
 - `test/position_adjustment_test.dart`：成本与数量回放、后续买卖、重复校正、删除、收益差额、精度、序列化及原子写入失败。
-- `test/position_adjustment_sheet_test.dart`：表单原值、微小变更、非法输入、零／负成本、重复提交、失败重试、只读快照、禁止左滑删除、记录卡片和 33 种语言布局。
+- `test/position_adjustment_sheet_test.dart`：表单原值、微小变更、非法输入、零／负成本、重复提交、失败重试、只读快照、禁止左滑删除、记录卡片和 31 种语言布局。
 - `test/position_adjustment_flow_test.dart`：真实操作入口、真实磁盘写入失败、重试后持仓、重载、历史股息及今日收益。
 - `test/services/backup_service_test.dart`：完整备份导入导出保留校正快照，损坏快照在覆盖前拒绝导入。
 - `test/services/position_adjustment_background_test.dart`：后台收益任务剔除校正差额并复用行情币种换算。

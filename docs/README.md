@@ -5,8 +5,8 @@
 | 文档 | 内容 |
 | --- | --- |
 | [首次使用与演示组合](first-use.md) | 首笔持仓、派息登记、现金记录和示例数据的隔离与清除。 |
-| [多语言维护](localization.md) | 33 种语言、[股票名称适配](implementation-checks/stock-name-localization.md)、更新日志、产品描述源文件及平台映射；[2.3.0 文案核对](implementation-checks/product-copy-2.3.0-review.md)。 |
-| [App Store 优化](app-store-optimization.md) | 33语言名称、副标题、推广文本、关键词及三语48张展示图的维护与验证；区分本地准备与线上效果。 |
+| [多语言维护](localization.md) | 31 种语言、[股票名称适配](implementation-checks/stock-name-localization.md)、更新日志、产品描述源文件及平台映射；[2.3.0 文案核对](implementation-checks/product-copy-2.3.0-review.md)。 |
+| [App Store 优化](app-store-optimization.md) | 31语言名称、副标题、推广文本、关键词及三语48张展示图的维护与验证；区分本地准备与线上效果。 |
 | [发布前检查清单](../RELEASE_CHECKLIST.md) | 各发布阶段的检查与问题处理规则。 |
 | [发布测试索引](release-testing.md) | 每项功能的测试入口、场景、设备与语言矩阵。 |
 | [发布记录索引](release-checks/index.md) | 最新内测、待审及 GitHub tag/Release 的时点与历史记录。 |

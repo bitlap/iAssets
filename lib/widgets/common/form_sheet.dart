@@ -218,7 +218,7 @@ class AppFormSheet extends StatelessWidget {
     required this.title,
     this.subtitle,
     required this.child,
-    this.onClose,
+    required this.onClose,
     this.action,
     this.backgroundColor,
     this.closeButtonOnRight = true,

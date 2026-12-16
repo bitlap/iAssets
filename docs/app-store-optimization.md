@@ -8,7 +8,7 @@
 
 2026-12-12 按用户确认将方案落实到仓库：33种 App 语言的名称、副标题、推广文本和描述首屏已统一维护；三语手机与 iPad 共36张展示图已替换 `docs/images/` 原路径，两份 README 使用对应语言和新顺序。随后经用户明确授权，已撤回旧审核，保存32个locale的文案和384张展示图并重新送审，后台回读见[本轮发布记录](release-checks/3.0.0-55-aso.md)。后续[状态回读](release-checks/3.0.0-55-age-rating.md)确认 3.0.0 已通过审核并可供分发。
 
-标题、副标题和推广文本维护在 [metadata.json](../changelog/app_store/metadata.json)，关键词继续使用 [keywords.json](../changelog/app_store/keywords.json)，描述继续使用各语言 `.txt`，避免关键词出现两份来源。`metadata.json` 是本地维护格式，发布时按字段映射为 Apple 的 `name`、`subtitle`、`promotionalText`，不能直接将整个文件发送给 API。31种平台支持的 App 语言加 `en-GB` 共32个 locale，`fil`/`fa` 的译文独立保存在 `unsupported_localizations`，不冒充平台支持；其中 `fallback` 仅指定本地英文文案来源，不代表 Apple 的实际回退结果。
+标题、副标题和推广文本维护在 [metadata.json](../changelog/app_store/metadata.json)，关键词继续使用 [keywords.json](../changelog/app_store/keywords.json)，描述继续使用各语言 `.txt`，避免关键词出现两份来源。`metadata.json` 是本地维护格式，发布时按字段映射为 Apple 的 `name`、`subtitle`、`promotionalText`，不能直接将整个文件发送给 API。31 种 App 语言对应 32 个商店地区，英文文案供 en-US 和 en-GB 共用。仅维护可映射到 App Store Connect 的语言。
 
 ## 已发现的问题与调整
 
@@ -54,7 +54,7 @@
 
 1. 按 [RELEASE_CHECKLIST.md](../RELEASE_CHECKLIST.md) 和 [iOS 发布指南](../scripts/README.md) 执行相应阶段。本地检查通过后先提交；保存后台前重新读取版本、App 信息及可编辑状态，不能用本轮历史文件判定仍在待审。不要为元数据优化自行撤审。
 2. 名称、副标题、关键词和描述随下一次允许编辑的版本处理；推广文本独立可编辑，但实际更新仍需记录目标版本、locale 与回读证据。本轮未更改主语言、分类、定价、可用地区或 TestFlight 共享描述。
-3. 标题及副标题各不超过30字符，推广文本不超过170字符，描述不超过4000字符。Apple 产品页指南称关键词上限100字符，Connect 字段参考称100字节；本轮33种语言关键词均满足100字符与100个 UTF-8 字节。其余语言在既有词汇中移除已在名称/副标题出现的词，并按完整词条缩减到同一字节上限，保留语言正文，不添加竞品词；选词未经过搜索量验证。
+3. 标题及副标题各不超过30字符，推广文本不超过170字符，描述不超过4000字符。Apple 产品页指南称关键词上限100字符，Connect 字段参考称100字节；当前 31 种语言的关键词均满足100字符与100个 UTF-8 字节。其余语言在既有词汇中移除已在名称/副标题出现的词，并按完整词条缩减到同一字节上限，保留语言正文，不添加竞品词；选词未经过搜索量验证。
 4. 发布前保存按地区、来源、设备拆分的曝光、产品页访问、首次下载与转化率基线；采用 App Analytics 原始口径，比较相同星期结构的连续时段，至少观察完整两周。投放、节假日、版本更新和样本不足均记录，不将短期波动归因于文案。
 5. 文案更新与截图实验分开进行。截图方案使用 Apple Product Page Optimization，以当前截图为对照、候选图为一个处理组，预设转化率为主指标。使用平台置信度和样本状态判断；样本不足则延长或标记无结论，不预设必然提升。该工具测试图标、截图和预览，不用于声称完成名称或关键词 A/B 测试。
 

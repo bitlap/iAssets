@@ -11,7 +11,7 @@
 | iOS 原生判定 | `ios/RunnerTests/RunnerTests.swift` | 老用户严格分界、生产/沙盒与 Bundle ID、商品 ID/类型匹配、撤销/升级、订阅与宽限期截止时间、永久权益优先级 |
 | Xcode 本地 StoreKit | `ios/RunnerTests/ProStoreKitTests.swift`、`ios/RunnerTests/Pro.storekit` | 通过原生 `ProStore` 加载真实 StoreKit 测试商品，验证购买、恢复、重复购买、退款、续订、到期与 Ask to Buy |
 
-购买页现有三语布局测试不代表全部 33 种语言已完成视觉验收；完整语言范围及待测项按 [多语言维护说明](localization.md) 和 [发布测试索引](release-testing.md) 核对。
+购买页现有三语布局测试不代表全部 31 种语言已完成视觉验收；完整语言范围及待测项按 [多语言维护说明](localization.md) 和 [发布测试索引](release-testing.md) 核对。
 
 StoreKit 适配器先检查 `VerificationResult.verified`，再将事实交给 `ProEntitlementPolicy`。原生测试直接覆盖生产代码使用的判定规则，不构造或伪造 Apple 签名交易。Flutter 测试模拟平台通道，验证购买结果字符串本身不能解锁权益，必须在后续权益快照中确认。
 

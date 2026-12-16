@@ -227,7 +227,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
-  testWidgets('33 种语言小屏大字和 iPad 横屏不溢出', (tester) async {
+  testWidgets('所有语言小屏大字和 iPad 横屏不溢出', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.platformDispatcher.textScaleFactorTestValue = 1.8;
     addTearDown(tester.view.reset);

@@ -86,7 +86,7 @@ void main() {
     );
   });
 
-  test('默认分类忽略旧别名并随33语言切换，模板和自定义名称保留', () {
+  test('默认分类忽略旧别名并随所有语言切换，模板和自定义名称保留', () {
     addTearDown(() => L10n.applyLanguage('zh'));
     final template = AssetCategory.globalTemplates.first.renamed('My property');
     final custom = AssetCategory.custom('My savings', AssetType.timeDeposit);

@@ -1,5 +1,5 @@
-• 1234567.89 girin ve tutarın tüm dillerde 1,234,567.89 olarak göründüğünü doğrulayın.
-• Varlık analizi — Tüm pozisyonların değeri en yüksek olandan en düşük olana doğru sıralandığını kontrol edin.
+• Her varlık türünde ada veya kısaltmaya göre banka veya cüzdan arayın. Kategoriyi açıp simgeyi ve adı kontrol edin.
+• Etiketi değiştirin veya kaldırın. Geçmişi kontrol edin ve varlık adının ve tutarın değişmediğini doğrulayın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

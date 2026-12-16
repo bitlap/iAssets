@@ -1,3 +1,5 @@
+import '../../config/institution.dart';
+import 'institution_picker.dart';
 import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
 import '../../config/asset_config.dart';
@@ -7,6 +9,7 @@ import '../common/sensitive_text.dart';
 import 'asset_style.dart';
 
 class AssetCardFrame extends StatelessWidget {
+  final Institution? institution;
   final String name;
   final String colorSeed;
   final String currency;
@@ -25,6 +28,7 @@ class AssetCardFrame extends StatelessWidget {
 
   const AssetCardFrame({
     super.key,
+    this.institution,
     required this.name,
     required this.colorSeed,
     required this.currency,
@@ -46,6 +50,7 @@ class AssetCardFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bank = institution;
     final color = categoryColor ?? AssetStyle.nameColor(colorSeed);
     return Container(
       clipBehavior: Clip.antiAlias,
@@ -88,29 +93,53 @@ class AssetCardFrame extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  name,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  // 与右侧 20 点操作图标共用行高，消除标题上下隐形留白。
-                                  style: TextStyles.subtitle.copyWith(
-                                    height: 20 / 14,
+                          LayoutBuilder(
+                            builder: (context, constraints) => Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    name,
+                                    maxLines: bank == null ? 2 : 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    // 与右侧 20 点操作图标共用行高，消除标题上下隐形留白。
+                                    style: TextStyles.subtitle.copyWith(
+                                      height: 20 / 14,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                currency,
-                                style: TextStyles.label.copyWith(
-                                  color: AppColors.textSecondary,
-                                  height: 20 / 10,
-                                ),
-                              ),
-                              ?trailing,
-                            ],
+                                const SizedBox(width: 8),
+                                if (bank != null)
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxWidth: constraints.maxWidth * .48,
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        InstitutionIcon(bank, size: 21),
+                                        const SizedBox(width: 6),
+                                        Flexible(
+                                          child: Text(
+                                            bank.displayName,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyles.body13,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                else
+                                  Text(
+                                    currency,
+                                    style: TextStyles.label.copyWith(
+                                      color: AppColors.textSecondary,
+                                      height: 20 / 10,
+                                    ),
+                                  ),
+                                ?trailing,
+                              ],
+                            ),
                           ),
                           const SizedBox(height: AppLayout.listItemGap),
                           LayoutBuilder(
@@ -125,12 +154,24 @@ class AssetCardFrame extends StatelessWidget {
                               final amountValue = FittedBox(
                                 fit: BoxFit.scaleDown,
                                 alignment: AlignmentDirectional.centerStart,
-                                child: SensitiveText(
-                                  amount,
-                                  style: TextStyles.sectionTitle.copyWith(
-                                    fontSize: 25,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    SensitiveText(
+                                      amount,
+                                      style: TextStyles.sectionTitle.copyWith(
+                                        fontSize: 25,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    if (bank != null) ...[
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        currency,
+                                        style: TextStyles.body13Grey,
+                                      ),
+                                    ],
+                                  ],
                                 ),
                               );
                               final amountText = amountCaption == null

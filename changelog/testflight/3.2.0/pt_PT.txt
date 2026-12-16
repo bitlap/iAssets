@@ -1,5 +1,5 @@
-• Introduza 1234567.89 e confirme que o montante aparece como 1,234,567.89 em todos os idiomas.
-• Análise de participações — Confirme que todas as posições aparecem por ordem decrescente de valor.
+• Para cada tipo de ativo, procure um banco ou carteira por nome ou sigla. Expanda a categoria e confirme o ícone e o nome.
+• Altere ou remova a identificação. Consulte o histórico e confirme que o nome e o montante do ativo se mantêm.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

@@ -1,6 +1,6 @@
 {
   "status": "local_ready",
-  "scope": "33种 App 语言的产品文案来源；32个商店locale明确映射，fil/fa保留本地译文。后台同步状态以docs/release-checks/中对应版本的回读记录为准。",
+  "scope": "31 种 App 语言映射到 32 个商店地区，英美共用英文文案。后台同步状态见 docs/release-checks/ 中对应版本的回读记录。",
   "keywords_source": "keywords.json",
   "description_source": "<app_language>.txt",
   "localizations": {
@@ -195,26 +195,6 @@
       "name": "iAssets: Χαρτοφυλάκιο",
       "subtitle": "Μετοχές, μερίσματα και κρύπτο",
       "promotional_text": "Δείτε την κατανομή των περιουσιακών στοιχείων και τις ημερομηνίες μερισμάτων. Καταγράψτε τις πληρωμές που λάβατε. Οι λειτουργίες κρύπτο απαιτούν Pro."
-    }
-  },
-  "unsupported_localizations": {
-    "fil": {
-      "platform_locale": null,
-      "fallback": "en-US",
-      "reason": "Apple 未列专属商店语言；保留本地译文，不能作为独立 locale 上传。",
-      "app_language": "fil",
-      "name": "iAssets: Subaybay ng asset",
-      "subtitle": "Stock, dibidendo at crypto",
-      "promotional_text": "Tingnan ang alokasyon ng asset at iskedyul ng dibidendo. Itala ang natanggap na bayad. Kailangan ng Pro para sa crypto."
-    },
-    "fa": {
-      "platform_locale": null,
-      "fallback": "en-US",
-      "reason": "Apple 未列专属商店语言；保留本地译文，不能作为独立 locale 上传。",
-      "app_language": "fa",
-      "name": "iAssets: پیگیری دارایی",
-      "subtitle": "سهام، سود نقدی و رمزارز",
-      "promotional_text": "تخصیص دارایی و زمان پرداخت سود نقدی را ببینید و دریافتی واقعی را ثبت کنید. امکانات رمزارز به Pro نیاز دارند."
     }
   }
 }

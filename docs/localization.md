@@ -2,7 +2,7 @@
 
 ## 语言来源与覆盖
 
-以 [`L10n.languages`](../lib/l10n/l10n.dart) 为语言注册表，目前为 33 种。App 字符串、iOS 权限说明、小组件及产品描述按该表逐一核对。版本 changelog 自 2.3.0 起只维护简体中文、繁体中文和英文；发布平台需要其他语言时另行翻译并保存本轮证据，不要求写回版本日志。
+以 [`L10n.languages`](../lib/l10n/l10n.dart) 为语言注册表，目前为 31 种。App 字符串、iOS 权限说明、小组件及产品描述按该表逐一核对。版本 changelog 自 2.3.0 起只维护简体中文、繁体中文和英文；发布平台需要其他语言时另行翻译并保存本轮证据，不要求写回版本日志。
 
 界面文案核对全部语言的键、参数、按钮语义和术语。历史 AI 复核范围见 [仓库审查](implementation-checks/repository-visual-localization-review.md) 和 [语言质量复核](implementation-checks/2.3.0-language-review.md)；AI 复核不等于母语者人工验收，未取得验收记录的语言保持未验证。
 
@@ -10,7 +10,7 @@
 
 ## App Store 优化来源
 
-App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)，名称、副标题和推广文本源为 [metadata.json](../changelog/app_store/metadata.json)。本地覆盖33种 App 语言，32个商店 locale 分别映射，`en-US` 与 `en-GB` 使用同一英文来源；fil/fa 保留本地译文，不创建不存在的独立 locale。全部关键词同时校验100字符与100个 UTF-8 字节。发布检查同时核对名称与产品描述首行一致、字段长度和注册表覆盖；本地通过不代表后台已保存或母语审校完成。
+App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)，名称、副标题和推广文本源为 [metadata.json](../changelog/app_store/metadata.json)。31 种 App 语言映射到 32 个商店地区，`en-US` 与 `en-GB` 使用同一英文来源。全部关键词同时校验100字符与100个 UTF-8 字节。发布检查同时核对名称与产品描述首行一致、字段长度和注册表覆盖；本地通过不代表后台已保存或母语审校完成。
 
 ## 金融术语依据
 
@@ -37,7 +37,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 下表是准备文案时的 App Store locale 参考，不代表后台已建立该语言，也不保证 TestFlight 接受相同代码。发布时分别确认 App Store 与 TestFlight 的可用语言、保存结果及回退，并按构建记录实际状态。
 
-Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations)列有 Bangla，未列 Filipino 和 Persian 的专属语言。不能因界面支持这些语言就宣称商店同样支持；也不能把英文回退记为完成翻译。元数据最终展示受已配置语言、主语言、用户设备和商店地区影响，见 [Apple 本地化说明](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information)。平台支持范围会变化，发布时重新核对。
+Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations)列有 Bangla，未列 Filipino 和 Persian 的专属语言。构建 66 后移除菲律宾语和波斯语的界面、原生资源、产品文案与测试说明。旧设置、备份或系统语言指定这些语言时，App 回退到英文。小组件遇到旧快照中的未知语言时先按系统语言选择，系统语言不受支持时回退到英文。元数据最终展示受已配置语言、主语言、用户设备和商店地区影响，见 [Apple 本地化说明](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information)。平台支持范围会变化，发布时重新核对。
 
 | App 代码 | 语言名称 | App Store 参考 locale | 本地产品描述 |
 | --- | --- | --- | --- |
@@ -63,9 +63,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 | `pt_PT` | Português (Portugal) | `pt-PT` | [文案](../changelog/app_store/pt_PT.txt) |
 | `uk` | Українська | `uk` | [文案](../changelog/app_store/uk.txt) |
 | `ms` | Bahasa Melayu | `ms` | [文案](../changelog/app_store/ms.txt) |
-| `fil` | Filipino | 未列专属语言；按平台回退 | [文案](../changelog/app_store/fil.txt) |
 | `bn` | বাংলা | `bn-BD` | [文案](../changelog/app_store/bn.txt) |
-| `fa` | فارسی | 未列专属语言；按平台回退 | [文案](../changelog/app_store/fa.txt) |
 | `he` | עברית | `he` | [文案](../changelog/app_store/he.txt) |
 | `sv` | Svenska | `sv` | [文案](../changelog/app_store/sv.txt) |
 | `da` | Dansk | `da` | [文案](../changelog/app_store/da.txt) |
@@ -79,7 +77,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 ## 股票名称
 
-股票名称属于数据内容，不放进33份界面翻译表，也不机器翻译。搜索先显示东方财富原名。简体中文始终显示原名，搜索、添加持仓和刷新行情均不发起英文名请求。其他界面语言（包括繁体）优先显示已核对的英文名，缺失时保留原名。搜索列表只为当前筛选结果中可见的行补取英文名，滚动后继续查询新显示的行。旧搜索不能覆盖新结果。
+股票名称属于数据内容，不放进界面翻译表，也不机器翻译。搜索先显示东方财富原名。简体中文始终显示原名，搜索、添加持仓和刷新行情均不发起英文名请求。其他界面语言（包括繁体）优先显示已核对的英文名，缺失时保留原名。搜索列表只为当前筛选结果中可见的行补取英文名，滚动后继续查询新显示的行。旧搜索不能覆盖新结果。
 
 从简体中文切换到其他语言时，持仓页在后台补齐并保存缺失的英文名。跟随系统时按实际界面语言处理。切回简体中文后保留已有英文名，停止发起排队中的查询、后续批次及备用交易所请求。已发出的请求可能仍会完成。
 
@@ -88,6 +86,10 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 搜索、添加和旧持仓刷新共用英文名请求队列。同一证券的并发查询合并，最多同时请求2次，任意连续1秒最多发起3次，韩股备用交易所查询也计数。内存缓存最多512项，成功保存24小时，空结果及普通失败保存15分钟。收到 HTTP 429 后，按 `Retry-After` 指定的秒数或日期暂停英文名请求，缺失或无效时暂停15分钟。排队和冷却期间跳过的请求立即回退到原名，不另加失败缓存。已缓存的英文名仍可使用，主搜索和行情请求不受该冷却限制。
 
 新增持仓保存原始 `companyName` 与可选 `englishName`，搜索、确认、卡片、记录和分析按当前语言显示。备份及 iCloud 沿用现有序列化格式。需要英文名的语言在添加持仓和刷新行情时并行查询缺失的英文名，跳过已有英文名和自定义股票。行情返回后最多再等500毫秒，已取得的名称随股票保存，迟到的结果只更新内存缓存，后续刷新时再补齐。读取本地数据不触发查询。名称请求不改变行情更新时间、价格、股数、成本或交易记录。自定义股票始终显示用户填写的名称。
+
+## 银行与钱包
+
+选择器和资产表单按语言注册表翻译。简体及繁体中文优先显示相应中文名称，其他语言优先显示英文品牌名，选择列表同时提供另一种名称。简称、别名和市场用于本地搜索，标识与资产名称分开保存。品牌拼写和图标来源见[图标清单](institution-icons.tsv)，市场名称参考 Unicode CLDR 地区名及短名。此项仅用于展示，未变更股票、数字币和交易术语。
 
 ## 数字输入与显示
 
@@ -101,7 +103,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 派息日期、除息日、存入日期和到期日属于业务日期，只按原年月日进行本地化展示，不将UTC零点转换到本地时区而提前或延后一天。日历、年度和月份标题保留相应语言的长日期格式；原生小组件使用语言对应的紧凑月日及含秒时间，并转换为本地时区。存储、API、备份时间及备份文件名继续使用稳定格式，不随界面语言重写。
 
-修改需覆盖33语言、时区跨日、大小屏与大字体；回归入口为 `test/date_time_display_test.dart`、`test/l10n_catalog_test.dart`、`test/asset_card_layout_test.dart`、记录／分析／汇率相关测试及原生 `testWidgetUpdateTimeUsesLocalizedDateAndSeconds`。自动化检查不代替所有语言的真机和辅助功能验收。
+修改需覆盖所有 App 语言、时区跨日、大小屏与大字体；回归入口为 `test/date_time_display_test.dart`、`test/l10n_catalog_test.dart`、`test/asset_card_layout_test.dart`、记录／分析／汇率相关测试及原生 `testWidgetUpdateTimeUsesLocalizedDateAndSeconds`。自动化检查不代替所有语言的真机和辅助功能验收。
 
 ## 更新与验证
 
@@ -139,4 +141,4 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 
 [构建 53 后的复查](implementation-checks/repository-audit-build53.md)修正了 33 份本地产品描述的句子边界，明确持仓盈亏包含仍持有股票的部分减仓盈亏，卖出现金另记。当时的复查限于本地文案。
 
-拆股／合股使用 Stock split／Reverse stock split（不是买卖或现金股息），依据 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/key-statistics/)、[SEC](https://www.sec.gov/answers/stocksplit.htm) 与 [Schwab](https://www.schwab.com/learn/story/what-are-stock-splits-and-why-do-stocks-split)。比例表示新股数／旧股数，总成本保持不变。新增提示覆盖33种App语言，IANA市场生效日期按应用语言显示，详情见[公司行动](corporate-actions.md)。译文结构及布局测试不替代母语者审校。
+拆股／合股使用 Stock split／Reverse stock split（不是买卖或现金股息），依据 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/key-statistics/)、[SEC](https://www.sec.gov/answers/stocksplit.htm) 与 [Schwab](https://www.schwab.com/learn/story/what-are-stock-splits-and-why-do-stocks-split)。比例表示新股数／旧股数，总成本保持不变。新增提示覆盖全部 App 语言，IANA市场生效日期按应用语言显示，详情见[公司行动](corporate-actions.md)。译文结构及布局测试不替代母语者审校。

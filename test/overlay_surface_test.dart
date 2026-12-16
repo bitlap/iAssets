@@ -20,6 +20,7 @@ void main() {
                   ? const AppActionSheet(title: '面板', child: Text('内容'))
                   : AppFormSheet(
                       title: '面板',
+                      onClose: () {},
                       child: TextField(decoration: appInputDecoration()),
                     ),
             ),

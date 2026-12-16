@@ -11,6 +11,9 @@ sealed class AssetBase {
 
   /// 用于展示分组；旧记录未保存此字段时，沿用原资产类型。
   String? categoryId;
+
+  /// 可选展示标识。保留新版本未知的 ID，避免旧设备编辑时丢失。
+  final String? institutionId;
   DateTime? createdAt;
   DateTime? updatedAt;
 
@@ -21,6 +24,7 @@ sealed class AssetBase {
     this.currency = AppConfig.defaultCurrency,
     this.name = '',
     this.categoryId,
+    this.institutionId,
     this.createdAt,
     this.updatedAt,
   });
@@ -33,6 +37,7 @@ sealed class AssetBase {
     'sortOrder': sortOrder,
     'currency': currency,
     'name': name,
+    if (institutionId != null) 'institutionId': institutionId,
     if (categoryId != null) 'categoryId': categoryId,
     'createdAt': createdAt?.toIso8601String(),
     'updatedAt': updatedAt?.toIso8601String(),
@@ -69,6 +74,7 @@ class CashAccount extends AssetBase {
     super.currency = AppConfig.defaultCurrency,
     super.name = '',
     super.categoryId,
+    super.institutionId,
     super.createdAt,
     super.updatedAt,
     this.balance = 0,
@@ -83,6 +89,7 @@ class CashAccount extends AssetBase {
     currency: json['currency'] as String? ?? AppConfig.defaultCurrency,
     name: json['name'] as String? ?? '',
     categoryId: json['categoryId'] as String?,
+    institutionId: json['institutionId'] as String?,
     balance: (json['balance'] as num?)?.toDouble() ?? 0,
     createdAt: json['createdAt'] != null
         ? DateTime.parse(json['createdAt'] as String)
@@ -102,6 +109,7 @@ class CurrentAccount extends AssetBase {
     super.currency = AppConfig.defaultCurrency,
     super.name = '',
     super.categoryId,
+    super.institutionId,
     super.createdAt,
     super.updatedAt,
     this.balance = 0,
@@ -116,6 +124,7 @@ class CurrentAccount extends AssetBase {
     currency: json['currency'] as String? ?? AppConfig.defaultCurrency,
     name: json['name'] as String? ?? '',
     categoryId: json['categoryId'] as String?,
+    institutionId: json['institutionId'] as String?,
     balance: (json['balance'] as num?)?.toDouble() ?? 0,
     createdAt: json['createdAt'] != null
         ? DateTime.parse(json['createdAt'] as String)
@@ -135,6 +144,7 @@ class ProvidentFundAccount extends AssetBase {
     super.currency = AppConfig.defaultCurrency,
     super.name = '',
     super.categoryId,
+    super.institutionId,
     super.createdAt,
     super.updatedAt,
     this.balance = 0,
@@ -150,6 +160,7 @@ class ProvidentFundAccount extends AssetBase {
         currency: json['currency'] as String? ?? AppConfig.defaultCurrency,
         name: json['name'] as String? ?? '',
         categoryId: json['categoryId'] as String?,
+        institutionId: json['institutionId'] as String?,
         balance: (json['balance'] as num?)?.toDouble() ?? 0,
         createdAt: json['createdAt'] != null
             ? DateTime.parse(json['createdAt'] as String)
@@ -173,6 +184,7 @@ class TimeDeposit extends AssetBase {
     super.currency = AppConfig.defaultCurrency,
     super.name = '',
     super.categoryId,
+    super.institutionId,
     super.createdAt,
     super.updatedAt,
     this.principal = 0,
@@ -224,6 +236,7 @@ class TimeDeposit extends AssetBase {
       currency: currency,
       name: name,
       categoryId: categoryId,
+      institutionId: institutionId,
       createdAt: createdAt,
       updatedAt: start,
       principal: amount,
@@ -253,6 +266,7 @@ class TimeDeposit extends AssetBase {
     currency: json['currency'] as String? ?? AppConfig.defaultCurrency,
     name: json['name'] as String? ?? '',
     categoryId: json['categoryId'] as String?,
+    institutionId: json['institutionId'] as String?,
     principal: (json['principal'] as num?)?.toDouble() ?? 0,
     annualRate: (json['annualRate'] as num?)?.toDouble() ?? 0,
     startDate: json['startDate'] != null
@@ -279,6 +293,7 @@ class WealthProduct extends AssetBase {
     super.currency = AppConfig.defaultCurrency,
     super.name = '',
     super.categoryId,
+    super.institutionId,
     super.createdAt,
     super.updatedAt,
     this.shares = 0,
@@ -300,6 +315,7 @@ class WealthProduct extends AssetBase {
     currency: json['currency'] as String? ?? AppConfig.defaultCurrency,
     name: json['name'] as String? ?? '',
     categoryId: json['categoryId'] as String?,
+    institutionId: json['institutionId'] as String?,
     shares: (json['shares'] as num?)?.toDouble() ?? 0,
     nav: (json['nav'] as num?)?.toDouble() ?? 0,
     createdAt: json['createdAt'] != null

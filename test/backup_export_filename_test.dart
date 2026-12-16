@@ -70,7 +70,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
-  testWidgets('33语言保护提示在窄屏大字体下自然换行且禁用保存', (tester) async {
+  testWidgets('所有语言保护提示在窄屏大字体下自然换行且禁用保存', (tester) async {
     tester.view.physicalSize = const Size(320, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);

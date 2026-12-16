@@ -83,6 +83,7 @@ class DemoAssets {
       final cash = CashAccount(
         id: 'cash-$i',
         name: name('cash', i, currency),
+        institutionId: const [null, 'WECHATPAY', 'ALIPAYHK', 'N26'][i % 4],
         currency: currency,
         balance: balance(),
       );
@@ -94,6 +95,7 @@ class DemoAssets {
       final current = CurrentAccount(
         id: 'current-$i',
         name: name('current', i, currency),
+        institutionId: const ['CHASE', 'CMB', 'ZA', 'DB'][i % 4],
         currency: currency,
         balance: balance(),
       );
@@ -115,6 +117,7 @@ class DemoAssets {
         WealthProduct(
           id: 'wealth-$i',
           name: name('wealthProduct', i, currency),
+          institutionId: const ['CITI', 'ICBC', 'WELAB', 'DB'][i % 4],
           currency: currency,
           shares: balance(),
           nav: (8400 + random.nextInt(5100)) / 10000,
@@ -125,6 +128,7 @@ class DemoAssets {
         ProvidentFundAccount(
           id: 'fund-$i',
           name: name('providentFund', i, currency),
+          institutionId: const ['BOFA', 'CCB', 'HSBCHK', 'BNP'][i % 4],
           currency: currency,
           balance: balance(),
         ),
@@ -162,6 +166,7 @@ class DemoAssets {
       final term = TimeDeposit(
         id: 'term-$i',
         name: name('timeDeposit', i, currency),
+        institutionId: const ['BOCUSA', 'CCB', 'CNCBI', 'BNP'][i % 4],
         currency: currency,
         principal: balance(),
         annualRate: (180 + random.nextInt(240)) / 100,

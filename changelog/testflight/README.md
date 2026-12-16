@@ -1,5 +1,7 @@
 # TestFlight 测试说明
 
+[3.2.0（66）](../../docs/release-checks/3.2.0-66-testflight.md) 已在内部测试群可用。请在各类资产中搜索、更换或移除银行与钱包标识，核对操作记录、资产名称和金额。32 个地区的测试说明已回读，真机安装仍待验证。
+
 [3.2.0（65）](../../docs/release-checks/3.2.0-65-testflight.md) 已在内部测试群可用。重点检查金额显示与输入、全部持仓的排序和占比。32 个地区的测试说明已回读，真机安装仍待验证。
 
 [3.1.0（63）](../../docs/release-checks/3.1.0-63-testflight.md) 已在内部测试群可用，32 个地区的测试说明及 Beta 描述已回读。实际安装仍待验证。[构建 64](../../docs/release-checks/3.1.0-64-app-store.md) 用于 App Store 送审。`builds.json` 中的 64 仅配置说明生成方式，不代表向内测群分发。

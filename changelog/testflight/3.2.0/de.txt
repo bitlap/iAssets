@@ -1,5 +1,5 @@
-• Geben Sie 1234567.89 ein. Prüfen Sie, ob in jeder Sprache 1,234,567.89 angezeigt wird.
-• Bestandsanalyse — Prüfen Sie, ob alle Positionen nach Wert absteigend sortiert sind.
+• Für jeden Anlagetyp eine Bank oder Wallet per Name oder Kürzel suchen. Kategorie aufklappen und Symbol und Namen prüfen.
+• Kennzeichnung ändern oder entfernen. Verlauf prüfen und sicherstellen, dass Name und Betrag des Vermögenswerts gleich bleiben.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

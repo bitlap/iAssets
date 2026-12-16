@@ -22,7 +22,9 @@ class NativeWidgetLocalizationTests(unittest.TestCase):
             }.get(code, code))
         with (ROOT / 'ios/AssetsWidget/Info.plist').open('rb') as file:
             languages = plistlib.load(file)['CFBundleLocalizations']
-        self.assertEqual(len(languages), 33)
+        self.assertEqual(len(languages), len(expected))
+        permissions = {p.parent.stem for p in (ROOT / 'ios/Runner').glob('*.lproj/InfoPlist.strings')}
+        self.assertEqual(permissions, expected | {'Base'})
         self.assertEqual(set(languages), expected)
 
     @unittest.skipUnless(sys.platform == 'darwin', 'Swift Foundation requires macOS')
@@ -44,7 +46,7 @@ for language in WidgetWords.words["total"]!.keys {
   assert(!snapshot(language).formattedUpdateTime(language: language).isEmpty)
 }
 for (locale, language) in ["zh_HK": "zh_Hant", "zh_MO": "zh_Hant", "zh_Hans_TW": "zh",
-                          "pt_AO": "pt_BR", "pt_PT": "pt_PT", "tl_PH": "fil", "no_NO": "nb",
+                          "pt_AO": "pt_BR", "pt_PT": "pt_PT", "tl_PH": "en", "fil_PH": "en", "fa_IR": "en", "no_NO": "nb",
                           "iw_IL": "he", "in_ID": "id", "zz_ZZ": "en"] {
   assert(WidgetWords.language(nil, locale: Locale(identifier: locale)) == language, locale)
 }

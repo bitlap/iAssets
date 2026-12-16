@@ -1,5 +1,5 @@
-• Introduce 1234567.89 y comprueba que se muestre como 1,234,567.89 en todos los idiomas.
-• Análisis de tenencias — Comprueba que aparezcan todas las posiciones ordenadas de mayor a menor valor.
+• En cada tipo de activo, busca un banco o monedero por nombre o siglas. Despliega la categoría y revisa el icono y el nombre.
+• Cambia o quita la etiqueta. Revisa el historial y comprueba que el nombre y el importe del activo no cambien.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

@@ -127,7 +127,7 @@ void main() {
     });
   }
 
-  testWidgets('settings remain readable at 320px in all 33 languages', (
+  testWidgets('settings remain readable at 320px in all languages', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(320, 900);

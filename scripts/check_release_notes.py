@@ -29,18 +29,18 @@ def validate_store_metadata():
     metadata = json.loads((base / 'metadata.json').read_text())
     keywords = json.loads((base / 'keywords.json').read_text())
     expected = {code for code, _ in languages()}
-    # Apple 没有 fil/fa 专属 locale；nb 的平台代码为 no。
+    # 每种 App 语言须映射到商店，英美共用同一英文来源。
     overrides = {'zh': 'zh-Hans', 'zh_Hant': 'zh-Hant', 'en': 'en-US',
                  'fr': 'fr-FR', 'de': 'de-DE', 'es': 'es-ES',
                  'pt_BR': 'pt-BR', 'pt_PT': 'pt-PT', 'ar': 'ar-SA',
                  'bn': 'bn-BD', 'nl': 'nl-NL', 'nb': 'no'}
-    expected_locales = {overrides.get(code, code): code for code in expected
-                       if code not in ('fil', 'fa')}
+    expected_locales = {overrides.get(code, code): code for code in expected}
     expected_locales['en-GB'] = 'en'
     localized = metadata.get('localizations', {})
-    unsupported = metadata.get('unsupported_localizations', {})
-    if set(localized) != set(expected_locales) or set(unsupported) != {'fil', 'fa'}:
+    if set(localized) != set(expected_locales) or 'unsupported_localizations' in metadata:
         raise ValueError('App Store metadata: locale coverage differs from registry')
+    if {p.stem for p in base.glob('*.txt')} != expected:
+        raise ValueError('App Store descriptions: language coverage differs from registry')
     if set(keywords) != expected:
         raise ValueError('App Store keywords: language coverage differs from registry')
     if (metadata.get('keywords_source') != 'keywords.json'
@@ -49,15 +49,11 @@ def validate_store_metadata():
     for locale, code in expected_locales.items():
         if localized[locale].get('app_language') != code:
             raise ValueError(f'{locale}: incorrect app language mapping')
-    for code, row in unsupported.items():
-        if (row.get('app_language') != code or row.get('platform_locale') is not None
-                or row.get('fallback') != 'en-US'):
-            raise ValueError(f'{code}: invalid unsupported locale fallback')
     for locale in ('en-US', 'en-GB'):
         if any(re.search(r'[\u4e00-\u9fff]', localized[locale].get(field, ''))
                for field in ('name', 'subtitle', 'promotional_text')):
             raise ValueError(f'{locale}: Chinese copy in English metadata')
-    for locale, row in [*localized.items(), *unsupported.items()]:
+    for locale, row in localized.items():
         code = row['app_language']
         for field, limit in [('name', 30), ('subtitle', 30), ('promotional_text', 170)]:
             text = row.get(field)

@@ -6,7 +6,8 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
-| TestFlight 当前 | 3.2.0（65）内部群可用，已核对 32 个地区的测试说明，真机安装待验 | [本轮内测](3.2.0-65-testflight.md) |
+| TestFlight 当前 | 3.2.0（66）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 66](3.2.0-66-testflight.md) |
+| TestFlight 上次 | 3.2.0（65）内部群可用，已核对 32 个地区的测试说明，真机安装待验 | [构建 65](3.2.0-65-testflight.md) |
 | TestFlight 3.1.0 | 3.1.0（63）内部群可用，已核对 32 个地区的测试说明和 Beta 描述 | [构建 63](3.1.0-63-testflight.md) · [构建 62](3.1.0-62-testflight.md) · [构建 61](3.1.0-61-testflight.md) · [构建 60](3.1.0-60-testflight.md) · [构建 59](3.1.0-59-testflight.md) · [构建 58](3.1.0-58-testflight.md) · [构建 57](3.1.0-57-testflight.md) |
 | GitHub 源码 | [v3.1.0](https://github.com/bitlap/iAssets/releases/tag/v3.1.0) 已公开并设为 Latest，保留 v3.2.0 草稿 | [源码发布核对](3.1.0-64-github.md) · [3.0.0 文案修订](3.0.0-55-copy-refresh.md) |
 | App Store 在售 | 3.1.0（64）已上架，美区公开版本已核对 | [上架回读](3.1.0-64-github.md) · [送审核对](3.1.0-64-app-store.md) |
