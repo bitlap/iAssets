@@ -428,6 +428,14 @@ const Map<String, String> stringsPtPt = {
   "recordsEmptyDiv": "Ainda não há dividendos",
   "recordsEmptyDivHint":
       "Abra um cartão de ação e escolha {action} para adicionar um dividendo",
+  "profitResetToday": "Repor o gráfico de hoje",
+  "profitResetTodayHint":
+      "Apaga os pontos de hoje e reinicia o resultado do dia a zero a partir do valor atual. Os dias anteriores e as operações são mantidos. A alteração será sincronizada.",
+  "profitSelectPointHint":
+      "Toque ou arraste no gráfico para selecionar um ponto a eliminar",
+  "profitRemovePoint": "Eliminar ponto selecionado",
+  "profitRemovePointHint":
+      "Só este ponto será removido. O valor inicial de hoje e os restantes pontos serão mantidos. A alteração será sincronizada.",
   "profitNoData": "Sem dados",
   "stockMarketTitle": "Mercado de ações",
   "filterMarketTitle": "Filtrar Mercado",
@@ -605,7 +613,7 @@ const Map<String, String> stringsPtPt = {
   "backupExportDesc":
       "Exporte todas as posições, registos e definições como um ficheiro JSON",
   "backupImportDesc":
-      "Restaurar dados a partir de um ficheiro JSON (substitui os dados atuais)",
+      "O restauro a partir de JSON substitui os dados atuais. Importar posições reinicia o gráfico de hoje.",
   "backupExportSuccess": "Exportação bem-sucedida",
   "backupImportSuccess": "Importação bem-sucedida",
   "backupImportConfirm":

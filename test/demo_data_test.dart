@@ -1,3 +1,4 @@
+import 'package:assets/config/institution.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/crypto/crypto_models.dart';
 import 'package:assets/models/deposit_term.dart';
@@ -163,6 +164,21 @@ void main() {
         );
         expect(assets.map((a) => a.id).toSet(), hasLength(assets.length));
         expect(order, categories.map((c) => c.id));
+        final ids = assets.map((a) => a.institutionId).whereType<String>();
+        expect(
+          ids,
+          containsAll(['IBKR', 'FUTU', 'USMART', 'WECHATPAY', 'ALIPAYHK']),
+        );
+        for (final id in ids) {
+          expect(Institution.find(id), isNotNull, reason: id);
+        }
+        expect(
+          assets
+              .where((a) => a.categoryKey == 'cash')
+              .take(3)
+              .map((a) => a.institutionId),
+          ['CHASE', 'WECHATPAY', 'FUTU'],
+        );
         for (final category in categories) {
           expect(
             assets.where((a) => a.categoryKey == category.id).length,

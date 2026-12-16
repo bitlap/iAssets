@@ -419,6 +419,14 @@ const Map<String, String> stringsBn = {
   "recordsEmptyOpHint": "আপনার প্রথম ক্রয় বা বিক্রয় বাণিজ্য যোগ করুন",
   "recordsEmptyDiv": "এখনও কোন লভ্যাংশ",
   "recordsEmptyDivHint": "শেয়ার কার্ড খুলে লভ্যাংশ যোগ করতে {action} বেছে নিন",
+  "profitResetToday": "আজকের চার্ট রিসেট করুন",
+  "profitResetTodayHint":
+      "আজকের সব বিন্দু মুছে বর্তমান মানের ভিত্তিতে আজকের লাভ বা ক্ষতি শূন্য থেকে শুরু করুন। আগের দিনের চার্ট ও লেনদেন থাকবে। পরিবর্তনটি সিঙ্ক হবে।",
+  "profitSelectPointHint":
+      "মুছতে চান এমন একটি বিন্দু বেছে নিতে চার্টে ট্যাপ করুন বা আঙুল টেনে নিন",
+  "profitRemovePoint": "নির্বাচিত বিন্দু মুছুন",
+  "profitRemovePointHint":
+      "শুধু এই বিন্দুটি মুছবে। আজকের শুরুর মান ও বাকি বিন্দুগুলো থাকবে। পরিবর্তনটি সিঙ্ক হবে।",
   "profitNoData": "কোন তথ্য নেই",
   "stockMarketTitle": "স্টক মার্কেট",
   "filterMarketTitle": "ফিল্টার মার্কেট",
@@ -593,7 +601,7 @@ const Map<String, String> stringsBn = {
   "backupExportDesc":
       "একটি JSON ফাইল হিসাবে সমস্ত অবস্থান, রেকর্ড এবং সেটিংস রপ্তানি করুন৷",
   "backupImportDesc":
-      "একটি JSON ফাইল থেকে ডেটা পুনরুদ্ধার করুন (বর্তমান ডেটা ওভাররাইট করে)",
+      "JSON থেকে পুনরুদ্ধার করলে বর্তমান ডেটা বদলে যাবে। হোল্ডিং আমদানি করলে আজকের চার্ট নতুন করে শুরু হবে।",
   "backupExportSuccess": "রপ্তানি সফল",
   "backupImportSuccess": "আমদানি সফল",
   "backupImportConfirm":

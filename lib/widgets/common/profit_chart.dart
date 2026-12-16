@@ -1,3 +1,5 @@
+import '../../services/icloud_storage.dart';
+import '../../services/serde/reliable_profit_store.dart';
 import 'demo_scope.dart';
 import '../../utils/date_time_util.dart';
 import '../../l10n/l10n.dart';
@@ -16,11 +18,17 @@ import 'app_ui.dart';
 class ProfitChartWidget extends StatefulWidget {
   static const double footerSpacing = 6;
 
+  final TodayProfitSeries? todaySeries;
+  final VoidCallback? onResetToday;
+  final ValueChanged<ProfitSnapshot>? onRemovePoint;
   final double totalProfit;
   final String targetCurrency;
 
   const ProfitChartWidget({
     super.key,
+    this.todaySeries,
+    this.onResetToday,
+    this.onRemovePoint,
     required this.totalProfit,
     required this.targetCurrency,
   });
@@ -46,76 +54,66 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     _RangeOption(StockConfig.profitRange360d, 4),
   ];
 
+  int _generation = 0;
+
   @override
   void initState() {
     super.initState();
-    _loadIntradayOnly();
+    _loadSnapshots();
   }
 
   @override
   void didUpdateWidget(covariant ProfitChartWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.totalProfit != oldWidget.totalProfit ||
+    if (widget.todaySeries != oldWidget.todaySeries ||
+        widget.totalProfit != oldWidget.totalProfit ||
         widget.targetCurrency != oldWidget.targetCurrency) {
-      _loadIntradayOnly();
+      _selectedIndex = null;
+      _loadSnapshots();
     }
-    if (_isExpanded) _loadSnapshots();
-  }
-
-  Future<void> _loadIntradayOnly() async {
-    final intraday = await _loadTodaySnapshots();
-    if (!mounted) return;
-    setState(() => _intradaySnapshots = intraday);
-  }
-
-  /// 今日盈亏曲线：剔除校正账面差额后的日内快照减去同口径的当日基线。
-  /// 以美东 9:00 日界筛选（覆盖美股开盘）
-  Future<List<ProfitSnapshot>> _loadTodaySnapshots() async {
-    final baseline =
-        await (_demo?.loadTodayBaseline ??
-            StockDataManager.loadTodayBaseline)();
-    final intraday =
-        await (_demo?.loadIntradayProfitHistory ??
-            StockDataManager.loadIntradayProfitHistory)(
-          targetCurrency: widget.targetCurrency,
-        );
-    final dayKey = TradingDayUtil.tradingDayKey(DateTime.now());
-    final today = intraday
-        .where((s) => TradingDayUtil.tradingDayKey(s.time) == dayKey)
-        .toList();
-    if (baseline == null) return today;
-    final baselineInTarget = CurrencyUtil.convertCurrency(
-      baseline.$2,
-      AppConfig.defaultCurrency,
-      widget.targetCurrency,
-    );
-    return today
-        .map(
-          (s) => ProfitSnapshot(
-            time: s.time,
-            totalProfit: s.totalProfit - baselineInTarget,
-          ),
-        )
-        .toList();
   }
 
   Future<void> _loadSnapshots() async {
-    final daily =
-        await (_demo?.loadDailyProfitHistory ??
-            StockDataManager.loadDailyProfitHistory)(
-          targetCurrency: widget.targetCurrency,
-        );
-    if (!mounted) return;
-    final intraday = await _loadTodaySnapshots();
-    if (!mounted) return;
+    final generation = ++_generation;
+    final currency = widget.targetCurrency;
+    final demo = _demo;
+    final series =
+        widget.todaySeries ??
+        (demo == null
+            ? await IcloudStorage.loadTodayProfit()
+            : (
+                day: TradingDayUtil.tradingDayKey(demo.now),
+                baseline: demo.todayBaseline,
+                points: await demo.loadIntradayProfitHistory(),
+              ));
+    if (!mounted || generation != _generation) return;
+    final base = series.baseline;
+    final day = TradingDayUtil.tradingDayKey(demo?.now ?? DateTime.now());
+    final intraday = <ProfitSnapshot>[
+      if (base != null && series.day == day)
+        for (final point in series.points)
+          ProfitSnapshot(
+            time: point.time,
+            totalProfit: CurrencyUtil.convertCurrency(
+              point.totalProfit - base,
+              AppConfig.defaultCurrency,
+              currency,
+            ),
+          ),
+    ];
     setState(() {
-      _dailySnapshots = daily;
       _intradaySnapshots = intraday;
       _applyRange();
     });
-    debugPrint(
-      '[${DateTime.now().toString().substring(11, 19)}][图表] ===> 加载: 天级=${daily.length}, 10分钟=${intraday.length}, 展示=${_snapshots.length}, 货币=${widget.targetCurrency}',
-    );
+    if (!_isExpanded) return;
+    final daily =
+        await (demo?.loadDailyProfitHistory ??
+            StockDataManager.loadDailyProfitHistory)(targetCurrency: currency);
+    if (!mounted || generation != _generation) return;
+    setState(() {
+      _dailySnapshots = daily;
+      _applyRange();
+    });
   }
 
   void _applyRange() {
@@ -123,7 +121,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     final todayDate = DateTime(now.year, now.month, now.day);
 
     if (_selectedRange == 0) {
-      // 今日：日内快照已在 _loadTodaySnapshots 中按美东 9:00 日界过滤
+      // 今日快照按美东 9:00 日界过滤，与卡片使用相同基线。
       _snapshots = _intradaySnapshots;
     } else {
       final cutoff = todayDate.subtract(
@@ -164,38 +162,147 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
           ),
         ],
         const SizedBox(height: 4),
-        Semantics(
-          expanded: _isExpanded,
-          label:
-              '${_isExpanded ? StockConfig.profitCollapse : StockConfig.profitExpand} ${StockConfig.profitChartTitle}',
+        _buildFooter(),
+      ],
+    );
+  }
+
+  Widget _buildFooter() {
+    final toggle = Semantics(
+      expanded: _isExpanded,
+      label:
+          '${_isExpanded ? StockConfig.profitCollapse : StockConfig.profitExpand} ${StockConfig.profitChartTitle}',
+      child: SizedBox(
+        width: double.infinity,
+        child: TextButton(
+          onPressed: _toggleExpanded,
+          style: TextButton.styleFrom(
+            minimumSize: const Size(44, 28),
+            fixedSize: const Size.fromHeight(28),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            padding: EdgeInsets.zero,
+            splashFactory: NoSplash.splashFactory,
+            enableFeedback: false,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
           child: SizedBox(
-            width: double.infinity,
-            child: TextButton(
-              onPressed: _toggleExpanded,
-              style: TextButton.styleFrom(
-                minimumSize: const Size(44, 28),
-                fixedSize: const Size.fromHeight(28),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                padding: EdgeInsets.zero,
-                splashFactory: NoSplash.splashFactory,
-                enableFeedback: false,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              child: SizedBox(
-                height: 28,
-                child: Icon(
-                  _isExpanded ? Icons.expand_less : Icons.expand_more,
-                  size: 18,
-                  color: AppColors.textSecondary,
-                ),
+            height: 28,
+            child: Icon(
+              _isExpanded ? Icons.expand_less : Icons.expand_more,
+              size: 18,
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ),
+      ),
+    );
+    if (!_isExpanded ||
+        _selectedRange != 0 ||
+        (widget.onResetToday == null &&
+            (_snapshots.isEmpty || widget.onRemovePoint == null))) {
+      return toggle;
+    }
+    // Share the existing 28-point footer and keep the chevron centered.
+    return Row(
+      children: [
+        const SizedBox(width: 48),
+        Expanded(child: toggle),
+        SizedBox(
+          width: 48,
+          height: 28,
+          child: PopupMenuButton<VoidCallback>(
+            key: const ValueKey('profit-corrections'),
+            tooltip:
+                '${StockConfig.profitChartTitle} · ${L10n.t('opMoreActions')}',
+            position: PopupMenuPosition.under,
+            color: AppColors.surfaceMenu,
+            surfaceTintColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            constraints: BoxConstraints(
+              maxWidth: (MediaQuery.sizeOf(context).width - 32).clamp(0, 280),
+            ),
+            onSelected: (action) => action(),
+            itemBuilder: (_) => _correctionItems(),
+            child: Center(
+              child: Icon(
+                Icons.more_horiz,
+                size: 22,
+                color: AppColors.textSecondary,
               ),
             ),
           ),
         ),
       ],
     );
+  }
+
+  List<PopupMenuEntry<VoidCallback>> _correctionItems() {
+    // Capture the selected USD sample when the menu opens. A refresh can
+    // change the selected index while the menu is still visible.
+    final point = _selectedPoint;
+    final remove = widget.onRemovePoint;
+    final reset = widget.onResetToday;
+    final series = widget.todaySeries;
+    bool stillCurrent() =>
+        mounted &&
+        widget.todaySeries?.day == series?.day &&
+        widget.todaySeries?.baseline == series?.baseline;
+    PopupMenuItem<VoidCallback> item(
+      IconData icon,
+      String label,
+      Color color,
+      VoidCallback? action,
+    ) => PopupMenuItem<VoidCallback>(
+      enabled: action != null,
+      value: action,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          children: [
+            Icon(icon, size: 19, color: color),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyles.body13.copyWith(color: color),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    return [
+      if (remove != null && _snapshots.isNotEmpty)
+        if (point != null)
+          item(
+            Icons.delete_outline,
+            L10n.t('profitRemovePoint'),
+            AppColors.danger,
+            () {
+              if (stillCurrent()) remove(point);
+            },
+          )
+        else
+          item(
+            Icons.touch_app_outlined,
+            L10n.t('profitSelectPointHint'),
+            AppColors.textSecondary,
+            null,
+          ),
+      if (reset != null)
+        item(
+          Icons.restart_alt,
+          L10n.t('profitResetToday'),
+          AppColors.textPrimary,
+          () {
+            if (stillCurrent()) reset();
+          },
+        ),
+    ];
   }
 
   Widget _buildMiniChart() {
@@ -266,6 +373,19 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         );
       }).toList(),
     );
+  }
+
+  ProfitSnapshot? get _selectedPoint {
+    final index = _selectedIndex;
+    final original = widget.todaySeries?.points;
+    if (index == null ||
+        original == null ||
+        index >= original.length ||
+        original.length != _snapshots.length ||
+        _snapshots.any((s) => !s.totalProfit.isFinite)) {
+      return null;
+    }
+    return original[index];
   }
 
   Widget _buildChart() {

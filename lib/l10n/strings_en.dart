@@ -442,6 +442,14 @@ const Map<String, String> stringsEn = {
   'recordsEmptyDiv': 'No dividends yet',
   'recordsEmptyDivHint':
       'Open a stock card and choose {action} to add a dividend',
+  "profitResetToday": "Reset today’s chart",
+  "profitResetTodayHint":
+      "Clear today’s points and start today’s P&L at zero using the current value. Past days and trades stay intact. This change applies to synced devices.",
+  "profitSelectPointHint":
+      "Tap or drag on the chart to select a point to delete",
+  "profitRemovePoint": "Delete selected point",
+  "profitRemovePointHint":
+      "Remove only this sample. Today’s starting value and all other points stay intact. This change syncs across devices.",
   'profitNoData': 'No data',
   'stockMarketTitle': 'Stock market',
   'filterMarketTitle': 'Filter Market',
@@ -627,7 +635,8 @@ const Map<String, String> stringsEn = {
   'backupImport': 'Import Data',
   'backupExportDesc':
       'Export all positions, records and settings as a JSON file',
-  'backupImportDesc': 'Restore data from a JSON file (overwrites current data)',
+  'backupImportDesc':
+      "Restore from JSON and overwrite current data. Importing holdings restarts today’s chart.",
   'backupExportSuccess': 'Export successful',
   'backupImportSuccess': 'Import successful',
   'backupImportConfirm': 'Import will overwrite all current data. Continue?',

@@ -12,7 +12,6 @@ import '../config/app_config.dart';
 import '../models/stock_model.dart';
 import '../models/asset_account.dart';
 import '../utils/currency_util.dart';
-import '../utils/trading_day_util.dart';
 import 'serde/serde.dart';
 import 'serde/reliable_stock_store.dart';
 import 'serde/replicated_document.dart';
@@ -354,9 +353,14 @@ class IcloudStorage {
   static Future<void> saveStocks(
     List<StockModel> stocks,
     Map<String, List<OperationRecord>>? records,
-    Map<String, List<DividendRecord>>? dividendRecords,
-  ) async {
-    await commitStocks(stocks, records, dividendRecords);
+    Map<String, List<DividendRecord>>? dividendRecords, {
+    bool Function()? isCurrent,
+  }) async {
+    await ensureInit();
+    await StorageTransaction.guard(_localPath!, () async {
+      if (isCurrent?.call() == false) return;
+      await commitStocks(stocks, records, dividendRecords);
+    });
   }
 
   static Future<StockSnapshot> commitStocks(
@@ -1044,67 +1048,49 @@ class IcloudStorage {
   static Future<void> saveTodayBaseline(String day, double baseline) async =>
       (await _profits()).saveBaseline(day, baseline);
 
+  static Future<TodayProfitSeries> loadTodayProfit() async =>
+      (await _profits()).today();
+
+  static Future<TodayProfitSeries> resetTodayProfit(
+    String day,
+    double profitInUsd, {
+    required double expectedBaseline,
+  }) async => (await _profits()).record(
+    profitInUsd,
+    reset: (day: day, baseline: expectedBaseline),
+  );
+
+  static Future<TodayProfitSeries> removeTodayPoint(
+    ProfitSnapshot point,
+    double baseline,
+  ) async => (await _profits()).removePoint(point, baseline);
+
   static Future<void> recordProfitIfNeeded(
     double totalProfit,
-    String sourceCurrency,
-  ) async {
+    String sourceCurrency, {
+    bool Function()? isCurrent,
+    StockSnapshot? backgroundSource,
+    DateTime? startedAt,
+  }) async {
     if (!totalProfit.isFinite) return;
-    final now = DateTime.now();
-    final dayKey = TradingDayUtil.tradingDayKey(now);
-
-    // 转换为 defaultCurrency 存储
-    final profitInDefaultCurrency = CurrencyUtil.convertCurrency(
+    final amount = CurrencyUtil.convertCurrency(
       totalProfit,
       sourceCurrency,
       AppConfig.defaultCurrency,
     );
-    if (!profitInDefaultCurrency.isFinite) return;
-
-    var daily = await loadDailyProfitHistory(
-      targetCurrency: AppConfig.defaultCurrency,
-    );
-    var intraday = await loadIntradayProfitHistory(
-      targetCurrency: AppConfig.defaultCurrency,
-    );
-    // 检查是否跨交易日（美东 9:00 日界）：将上一条转存为天级
-    if (intraday.isNotEmpty) {
-      final last = intraday.last;
-      if (TradingDayUtil.tradingDayKey(last.time) != dayKey) {
-        debugPrint(
-          '[${now.toString().substring(11, 19)}][快照] ===> 跨交易日: 最后一条 ${last.time.toString().substring(0, 19)} → 转存为天级',
-        );
-        daily.add(
-          ProfitSnapshot(time: last.time, totalProfit: last.totalProfit),
-        );
-        daily.sort((a, b) => a.time.compareTo(b.time));
-        daily.removeWhere((s) => now.difference(s.time).inDays > 365);
-        await saveDailyProfitHistory(daily);
-        intraday.clear();
+    if (!amount.isFinite) return;
+    await ensureInit();
+    await StorageTransaction.guard(_localPath!, () async {
+      if (isCurrent?.call() == false) return;
+      if (backgroundSource != null) {
+        // Imports and edits may have replaced the portfolio during a network call.
+        final live = await loadStockSnapshot();
+        if (storageFingerprint(live.revision?.visible) !=
+            storageFingerprint(backgroundSource.revision?.visible)) {
+          return;
+        }
       }
-    }
-
-    // 今日盈亏基线：以美东时间9:00为日界，跨日时更新基线
-    final baseline = await loadTodayBaseline();
-    if (baseline == null || baseline.$1 != dayKey) {
-      debugPrint(
-        '[${now.toString().substring(11, 19)}][基线] ===> 跨日更新: $dayKey, 基线 = $profitInDefaultCurrency',
-      );
-      await saveTodayBaseline(dayKey, profitInDefaultCurrency);
-    }
-
-    // 去重：相同值且10分钟内不重复记录
-    if (intraday.isNotEmpty) {
-      final last = intraday.last;
-      if (last.totalProfit == profitInDefaultCurrency &&
-          now.difference(last.time).inMinutes < 10) {
-        return;
-      }
-    }
-
-    intraday.add(
-      ProfitSnapshot(time: now, totalProfit: profitInDefaultCurrency),
-    );
-    await saveIntradayProfitHistory(intraday);
-    await syncProfitToCloud();
+      await (await _profits()).record(amount, startedAt: startedAt);
+    });
   }
 }

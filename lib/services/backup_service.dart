@@ -22,11 +22,19 @@ class BackupService {
   static const int _backupVersion = 3;
 
   /// 导出支持备份的数据为统一 JSON Map，须先通过 Pro 权益检查。
-  static Future<Map<String, dynamic>> exportAll() async {
+  static Future<Map<String, dynamic>> exportAll() => _snapshot(rollback: false);
+
+  // Only the private rollback file is an exact image of the live session.
+  static Future<Map<String, dynamic>> _snapshot({
+    required bool rollback,
+  }) async {
     ProService.instance.requirePro();
     final snapshot = await IcloudStorage.loadStockSnapshot();
     final settings = await SettingsService.getAll();
     final assets = await IcloudStorage.loadAssets();
+    final profits = await IcloudStorage.exportProfitHistory();
+    final recovery = await IcloudStorage.exportRecoveryArchive();
+    if (!rollback) _dailyOnly(recovery);
 
     return {
       'version': snapshot.closed.isEmpty ? 2 : _backupVersion,
@@ -37,13 +45,27 @@ class BackupService {
       'operationRecords': recordsToJson(snapshot.operations),
       'dividendRecords': dividendRecordsToJson(snapshot.dividends),
       'settings': settings,
-      'profitHistory': await IcloudStorage.exportProfitHistory(),
-      'syncRecovery': await IcloudStorage.exportRecoveryArchive(),
+      'profitHistory': rollback ? profits : _portableHistory(profits),
+      'syncRecovery': recovery,
       'assets': assetsToJson(assets),
       'assetActivity': (await IcloudStorage.loadAssetActivity())
           .map((r) => r.toJson())
           .toList(),
     };
+  }
+
+  // Empty arrays keep the JSON readable by older format 2/3 clients.
+  static Map<String, dynamic> _portableHistory(Map<String, dynamic> profits) =>
+      {'daily': profits['daily'], 'intraday': const [], 'baselines': const []};
+
+  static void _dailyOnly(Map<String, dynamic> archive) {
+    final profits = archive['profits'];
+    if (profits is Map) {
+      archive['profits'] = {
+        for (final e in profits.cast<String, dynamic>().entries)
+          if (e.key.startsWith('daily/')) e.key: e.value,
+      };
+    }
   }
 
   /// 将数据导出为 JSON 并写入指定路径
@@ -93,6 +115,12 @@ class BackupService {
   static Future<bool> importAll(
     Map<String, dynamic> data, {
     bool throwOnError = false,
+  }) => _restore(data, throwOnError: throwOnError, rollback: false);
+
+  static Future<bool> _restore(
+    Map<String, dynamic> data, {
+    required bool throwOnError,
+    required bool rollback,
   }) async {
     ProService.instance.requirePro();
     try {
@@ -170,14 +198,13 @@ class BackupService {
       // 拒绝 NaN、Infinity 和不能序列化的备份对象，再创建回滚备份。
       jsonEncode(data);
 
-      if (data['profitHistory'] != null) {
-        ReliableProfitStore.parseBackup(
-          (data['profitHistory'] as Map).cast<String, dynamic>(),
-        );
-      }
+      final history = (data['profitHistory'] as Map?)?.cast<String, dynamic>();
+      if (history != null) ReliableProfitStore.parseBackup(history);
 
-      if (data['syncRecovery'] != null) {
-        final archive = (data['syncRecovery'] as Map).cast<String, dynamic>();
+      final archive = data['syncRecovery'] == null
+          ? null
+          : Map<String, dynamic>.from(data['syncRecovery'] as Map);
+      if (archive != null) {
         for (final scope in archive.values) {
           ReplicatedDocument.fromJson({
             'schema': 1,
@@ -224,16 +251,20 @@ class BackupService {
           );
         }
 
-        if (data['profitHistory'] is Map) {
+        if (history != null) {
           await IcloudStorage.importProfitHistory(
-            (data['profitHistory'] as Map).cast<String, dynamic>(),
+            rollback ? history : _portableHistory(history),
+          );
+        } else if (importedStocks != null || importedOperations != null) {
+          // A legacy stock import cannot inherit this device's previous session.
+          await IcloudStorage.importProfitHistory(
+            _portableHistory(await IcloudStorage.exportProfitHistory()),
           );
         }
 
-        if (data['syncRecovery'] is Map) {
-          await IcloudStorage.importRecoveryArchive(
-            (data['syncRecovery'] as Map).cast<String, dynamic>(),
-          );
+        if (archive != null) {
+          if (!rollback) _dailyOnly(archive);
+          await IcloudStorage.importRecoveryArchive(archive);
         }
       });
       await IcloudStorage.syncAfterImport();
@@ -248,7 +279,7 @@ class BackupService {
   /// 备份当前数据到 .bak 文件（用于导入失败时回滚）
   static Future<void> _backupCurrent() async {
     try {
-      final data = await exportAll();
+      final data = await _snapshot(rollback: true);
       final jsonStr = jsonEncode(data);
       final dir = await getApplicationDocumentsDirectory();
       final file = File('${dir.path}/backup.bak');
@@ -297,7 +328,7 @@ class BackupService {
       final jsonStr = await file.readAsString();
       final data = jsonDecode(jsonStr) as Map<String, dynamic>;
       if (!validateImportData(data)) return false;
-      return await importAll(data, throwOnError: throwOnError);
+      return await _restore(data, throwOnError: throwOnError, rollback: true);
     } catch (e) {
       debugPrint('[Backup] ===> 回滚失败: $e');
       if (throwOnError) rethrow;

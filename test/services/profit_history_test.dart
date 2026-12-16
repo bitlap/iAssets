@@ -74,7 +74,92 @@ void main() {
     expect(await IcloudStorage.loadIntradayProfitHistory(), isEmpty);
     expect(await IcloudStorage.loadTodayBaseline(), isNull);
   });
+  test('隔日或缺失基线不显示累计值，也不把缺少基线的点拼到新曲线上', () async {
+    final now = DateTime.now();
+    final old = TradingDayUtil.tradingDayKey(
+      now.subtract(const Duration(days: 2)),
+    );
+    await IcloudStorage.saveTodayBaseline(old, 100);
+    await IcloudStorage.saveIntradayProfitHistory([
+      ProfitSnapshot(time: now, totalProfit: 104),
+    ]);
+    final missing = await IcloudStorage.loadTodayProfit();
+    expect(missing.baseline, isNull);
+    expect(missing.points, isEmpty);
+    await IcloudStorage.recordProfitIfNeeded(20, 'USD');
+    final first = await IcloudStorage.loadTodayProfit();
+    expect(first.baseline, 20);
+    expect(first.points.single.totalProfit, 20);
+  });
+
+  test('删除跳变点保留基线和相邻点，重置只影响当天且同步刷新不复活旧点', () async {
+    final old = ProfitSnapshot(
+      time: DateTime.now().subtract(const Duration(days: 2)),
+      totalProfit: 15,
+    );
+    await IcloudStorage.saveDailyProfitHistory([old]);
+    for (final value in [100.0, 500.0, 103.0]) {
+      await IcloudStorage.recordProfitIfNeeded(value, 'USD');
+    }
+    final before = await IcloudStorage.loadTodayProfit();
+    final bad = before.points[1];
+    await expectLater(
+      IcloudStorage.removeTodayPoint(bad, 90),
+      throwsStateError,
+    );
+    final edited = await IcloudStorage.removeTodayPoint(bad, 100);
+    expect(edited.baseline, 100);
+    expect(edited.points.map((p) => p.totalProfit), [100, 103]);
+    await expectLater(
+      IcloudStorage.removeTodayPoint(bad, 100),
+      throwsStateError,
+    );
+    await expectLater(
+      IcloudStorage.resetTodayProfit('2000-01-01', 103, expectedBaseline: 100),
+      throwsStateError,
+    );
+    final startedAt = DateTime.now();
+    final reset = await IcloudStorage.resetTodayProfit(
+      edited.day,
+      103,
+      expectedBaseline: 100,
+    );
+    await IcloudStorage.recordProfitIfNeeded(999, 'USD', startedAt: startedAt);
+    await expectLater(
+      IcloudStorage.resetTodayProfit(edited.day, 999, expectedBaseline: 100),
+      throwsStateError,
+    );
+    expect(reset.baseline, 103);
+    expect(reset.points.single.totalProfit, 103);
+    await IcloudStorage.recordProfitIfNeeded(105, 'USD');
+    final after = await IcloudStorage.loadTodayProfit();
+    expect(after.points.map((p) => p.totalProfit - after.baseline!), [0, 2]);
+    expect(
+      (await IcloudStorage.loadDailyProfitHistory()).single.totalProfit,
+      15,
+    );
+  });
+
+  test('同时采样时仅第一笔设定基线，失效刷新不再写入', () async {
+    await Future.wait([
+      for (final n in [100.0, 101.0, 102.0])
+        IcloudStorage.recordProfitIfNeeded(n, 'USD'),
+    ]);
+    await IcloudStorage.recordProfitIfNeeded(
+      900,
+      'USD',
+      isCurrent: () => false,
+    );
+    final today = await IcloudStorage.loadTodayProfit();
+    expect(today.points.map((p) => p.totalProfit), [100, 101, 102]);
+    expect(today.baseline, 100);
+  });
+
   test('same value after ten minutes creates a new snapshot', () async {
+    await IcloudStorage.saveTodayBaseline(
+      TradingDayUtil.tradingDayKey(DateTime.now()),
+      100,
+    );
     await IcloudStorage.saveIntradayProfitHistory([
       ProfitSnapshot(
         time: DateTime.now().subtract(const Duration(minutes: 11)),

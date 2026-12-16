@@ -411,6 +411,14 @@ const Map<String, String> stringsHe = {
   "recordsEmptyOpHint": "הוסף את עסקת הקנייה או המכירה הראשונה שלך",
   "recordsEmptyDiv": "עדיין אין דיבידנדים",
   "recordsEmptyDivHint": "יש לפתוח כרטיס מניה ולבחור {action} להוספת דיבידנד",
+  "profitResetToday": "איפוס הגרף של היום",
+  "profitResetTodayHint":
+      "כל הנקודות של היום יימחקו והרווח וההפסד היומיים יתחילו מאפס על בסיס הערך הנוכחי. ימים קודמים ועסקאות יישמרו. השינוי יסונכרן.",
+  "profitSelectPointHint":
+      "יש להקיש על התרשים או לגרור עליו כדי לבחור נקודה למחיקה",
+  "profitRemovePoint": "מחיקת הנקודה שנבחרה",
+  "profitRemovePointHint":
+      "רק נקודה זו תימחק. ערך הפתיחה של היום ושאר הנקודות יישמרו. השינוי יסונכרן.",
   "profitNoData": "אין נתונים",
   "stockMarketTitle": "שוק המניות",
   "filterMarketTitle": "שוק סינון",
@@ -583,7 +591,8 @@ const Map<String, String> stringsHe = {
   "backupExport": "ייצוא נתונים",
   "backupImport": "ייבוא נתונים",
   "backupExportDesc": "ייצא את כל העמדות, הרשומות וההגדרות כקובץ JSON",
-  "backupImportDesc": "שחזור נתונים מקובץ JSON (מחליף נתונים נוכחיים)",
+  "backupImportDesc":
+      "שחזור מקובץ JSON יחליף את הנתונים הקיימים. ייבוא החזקות יאפס את הגרף של היום.",
   "backupExportSuccess": "הייצוא הצליח",
   "backupImportSuccess": "הייבוא הצליח",
   "backupImportConfirm": "ייבוא יחליף את כל הנתונים הנוכחיים. לְהַמשִׁיך?",

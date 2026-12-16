@@ -46,9 +46,10 @@ class DemoAssets {
       const examples = {
         'cash': [
           ('日常现金', '日常現金', 'Daily cash'),
-          ('应急储备', '應急儲備', 'Emergency fund'),
-          ('旅行钱包', '旅行錢包', 'Travel wallet'),
+          ('日常消费', '日常消費', 'Spending'),
+          ('交易备用金', '交易備用金', 'Trading cash'),
           ('家庭备用金', '家庭備用金', 'Family savings'),
+          ('旅行钱包', '旅行錢包', 'Travel wallet'),
         ],
         'timeDeposit': [
           ('教育储备', '教育儲備', 'Education fund'),
@@ -83,7 +84,7 @@ class DemoAssets {
       final cash = CashAccount(
         id: 'cash-$i',
         name: name('cash', i, currency),
-        institutionId: const [null, 'WECHATPAY', 'ALIPAYHK', 'N26'][i % 4],
+        institutionId: const ['CHASE', 'WECHATPAY', 'FUTU', 'N26'][i],
         currency: currency,
         balance: balance(),
       );
@@ -102,7 +103,7 @@ class DemoAssets {
       // 保留转分类之前的现金快照和相同资产标识。
       final original = CashAccount(
         id: current.id,
-        name: name('cash', i + 4, currency),
+        name: name('cash', i + 5, currency),
         currency: currency,
         balance: current.balance,
         createdAt: ago(26 - i),
@@ -117,7 +118,7 @@ class DemoAssets {
         WealthProduct(
           id: 'wealth-$i',
           name: name('wealthProduct', i, currency),
-          institutionId: const ['CITI', 'ICBC', 'WELAB', 'DB'][i % 4],
+          institutionId: const ['IBKR', 'ICBC', 'USMART', 'DB'][i],
           currency: currency,
           shares: balance(),
           nav: (8400 + random.nextInt(5100)) / 10000,
@@ -135,6 +136,16 @@ class DemoAssets {
         ago(16 + i),
       );
     }
+    add(
+      CashAccount(
+        id: 'cash-4',
+        name: name('cash', 4, 'HKD'),
+        institutionId: 'ALIPAYHK',
+        currency: 'HKD',
+        balance: balance(),
+      ),
+      ago(18),
+    );
     for (final category in AssetCategory.globalTemplates) {
       for (var i = 0; i < 2; i++) {
         final currency = currencies[i];
@@ -189,7 +200,7 @@ class DemoAssets {
     for (var i = 0; i < 2; i++) {
       final retired = CashAccount(
         id: 'archived-$i',
-        name: name('cash', i + 8, 'USD'),
+        name: name('cash', i + 9, 'USD'),
         currency: 'USD',
         balance: balance(),
         createdAt: ago(52 + i),

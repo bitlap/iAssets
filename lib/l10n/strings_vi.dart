@@ -420,6 +420,13 @@ const Map<String, String> stringsVi = {
   "recordsEmptyOpHint": "Thêm giao dịch mua hoặc bán đầu tiên của bạn",
   "recordsEmptyDiv": "Chưa có cổ tức",
   "recordsEmptyDivHint": "Mở thẻ cổ phiếu và chọn {action} để thêm cổ tức",
+  "profitResetToday": "Đặt lại biểu đồ hôm nay",
+  "profitResetTodayHint":
+      "Xóa các điểm hôm nay và tính lại lãi/lỗ hôm nay từ 0 theo giá trị hiện tại. Giữ nguyên dữ liệu các ngày trước và giao dịch. Thay đổi sẽ được đồng bộ.",
+  "profitSelectPointHint": "Chạm hoặc kéo trên biểu đồ để chọn điểm cần xóa",
+  "profitRemovePoint": "Xóa điểm đã chọn",
+  "profitRemovePointHint":
+      "Chỉ xóa điểm này. Giữ nguyên giá trị đầu ngày và các điểm khác. Thay đổi sẽ được đồng bộ.",
   "profitNoData": "Không có dữ liệu",
   "stockMarketTitle": "Thị trường chứng khoán",
   "filterMarketTitle": "Lọc thị trường",
@@ -595,7 +602,8 @@ const Map<String, String> stringsVi = {
   "backupImport": "Nhập dữ liệu",
   "backupExportDesc":
       "Xuất tất cả các vị trí, bản ghi và cài đặt dưới dạng tệp JSON",
-  "backupImportDesc": "Khôi phục dữ liệu từ tệp JSON (ghi đè dữ liệu hiện tại)",
+  "backupImportDesc":
+      "Khôi phục từ JSON sẽ ghi đè dữ liệu hiện tại. Nhập danh mục nắm giữ sẽ đặt lại biểu đồ hôm nay.",
   "backupExportSuccess": "Xuất thành công",
   "backupImportSuccess": "Nhập thành công",
   "backupImportConfirm":

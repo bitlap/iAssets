@@ -419,6 +419,14 @@ const Map<String, String> stringsHi = {
   "recordsEmptyDiv": "अभी तक कोई लाभांश नहीं",
   "recordsEmptyDivHint":
       "शेयर कार्ड खोलें और लाभांश जोड़ने के लिए {action} चुनें",
+  "profitResetToday": "आज का चार्ट रीसेट करें",
+  "profitResetTodayHint":
+      "आज के सभी बिंदु हटाकर मौजूदा मान के आधार पर आज का लाभ या हानि शून्य से शुरू करें। पिछले दिनों के चार्ट और सौदे बने रहेंगे। बदलाव सिंक होगा।",
+  "profitSelectPointHint":
+      "हटाने के लिए कोई बिंदु चुनने हेतु चार्ट पर टैप करें या उंगली खींचें",
+  "profitRemovePoint": "चुना हुआ बिंदु हटाएँ",
+  "profitRemovePointHint":
+      "सिर्फ़ यह बिंदु हटेगा। आज का शुरुआती मान और बाकी बिंदु बने रहेंगे। बदलाव सिंक होगा।",
   "profitNoData": "कोई डेटा नहीं",
   "stockMarketTitle": "शेयर बाज़ार",
   "filterMarketTitle": "फ़िल्टर बाज़ार",
@@ -594,7 +602,7 @@ const Map<String, String> stringsHi = {
   "backupExportDesc":
       "सभी स्थितियों, रिकॉर्ड और सेटिंग्स को JSON फ़ाइल के रूप में निर्यात करें",
   "backupImportDesc":
-      "JSON फ़ाइल से डेटा पुनर्स्थापित करें (वर्तमान डेटा को अधिलेखित करता है)",
+      "JSON से बहाल करने पर मौजूदा डेटा बदल जाएगा। होल्डिंग आयात करने पर आज का चार्ट फिर से शुरू होगा।",
   "backupExportSuccess": "निर्यात सफल",
   "backupImportSuccess": "आयात सफल",
   "backupImportConfirm": "आयात सभी मौजूदा डेटा को अधिलेखित कर देगा. जारी रखना?",

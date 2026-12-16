@@ -1,3 +1,5 @@
+import '../../models/stock_model.dart';
+import '../../services/serde/reliable_profit_store.dart';
 import 'package:flutter/material.dart';
 import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
@@ -23,6 +25,9 @@ class StockHeaderCard extends StatefulWidget {
   final double totalProfit;
   final double totalRealizedPL;
   final double totalProfitPercent;
+  final TodayProfitSeries? todaySeries;
+  final VoidCallback? onResetToday;
+  final ValueChanged<ProfitSnapshot>? onRemovePoint;
   final double todayProfit;
   final double todayProfitPercent;
   final double totalAfterTaxDividends;
@@ -40,6 +45,9 @@ class StockHeaderCard extends StatefulWidget {
     required this.totalProfit,
     required this.totalRealizedPL,
     required this.totalProfitPercent,
+    this.todaySeries,
+    this.onResetToday,
+    this.onRemovePoint,
     required this.todayProfit,
     required this.todayProfitPercent,
     required this.totalAfterTaxDividends,
@@ -100,6 +108,9 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
                   child: Center(child: Icon(Icons.shield_outlined)),
                 )
               : ProfitChartWidget(
+                  todaySeries: widget.todaySeries,
+                  onResetToday: widget.onResetToday,
+                  onRemovePoint: widget.onRemovePoint,
                   totalProfit: widget.totalProfit,
                   targetCurrency: widget.selectedCurrency,
                 ),

@@ -414,6 +414,14 @@ const Map<String, String> stringsAr = {
   "recordsEmptyOpHint": "أضف أول عملية شراء أو بيع لك",
   "recordsEmptyDiv": "لا يوجد أرباح حتى الآن",
   "recordsEmptyDivHint": "افتح بطاقة السهم واختر {action} لإضافة توزيع نقدي",
+  "profitResetToday": "إعادة ضبط مخطط اليوم",
+  "profitResetTodayHint":
+      "سيتم مسح نقاط اليوم وبدء حساب أرباح اليوم وخسائره من الصفر استنادًا إلى القيمة الحالية. ستبقى الأيام السابقة والصفقات محفوظة. ستتم مزامنة التغيير.",
+  "profitSelectPointHint":
+      "اضغط على الرسم البياني أو اسحب عليه لتحديد النقطة التي تريد حذفها",
+  "profitRemovePoint": "حذف النقطة المحددة",
+  "profitRemovePointHint":
+      "ستُحذف هذه النقطة وحدها وستبقى قيمة بداية اليوم وباقي النقاط. ستتم مزامنة التغيير.",
   "profitNoData": "لا توجد بيانات",
   "stockMarketTitle": "سوق الأوراق المالية",
   "filterMarketTitle": "سوق التصفية",
@@ -587,7 +595,7 @@ const Map<String, String> stringsAr = {
   "backupImport": "استيراد البيانات",
   "backupExportDesc": "تصدير جميع المناصب والسجلات والإعدادات كملف JSON",
   "backupImportDesc":
-      "استعادة البيانات من ملف JSON (الكتابة فوق البيانات الحالية)",
+      "تستبدل الاستعادة من JSON البيانات الحالية. تؤدي استعادة المراكز إلى إعادة ضبط مخطط اليوم.",
   "backupExportSuccess": "تم التصدير بنجاح",
   "backupImportSuccess": "تم الاستيراد بنجاح",
   "backupImportConfirm":

@@ -426,6 +426,14 @@ const Map<String, String> stringsNl = {
   "recordsEmptyDiv": "Nog geen dividenden",
   "recordsEmptyDivHint":
       "Open een aandelenkaart en kies {action} om een dividend toe te voegen",
+  "profitResetToday": "Grafiek van vandaag resetten",
+  "profitResetTodayHint":
+      "Wis alle punten van vandaag en begin de dagwinst of het dagverlies vanaf nul met de huidige waarde als uitgangspunt. Eerdere dagen en transacties blijven behouden. De wijziging wordt gesynchroniseerd.",
+  "profitSelectPointHint":
+      "Tik of sleep op de grafiek om een punt te selecteren dat je wilt verwijderen",
+  "profitRemovePoint": "Geselecteerd punt verwijderen",
+  "profitRemovePointHint":
+      "Alleen dit punt wordt verwijderd. De beginwaarde van vandaag en andere punten blijven behouden. De wijziging wordt gesynchroniseerd.",
   "profitNoData": "Geen gegevens",
   "stockMarketTitle": "Aandelenmarkt",
   "filterMarketTitle": "Filtermarkt",
@@ -603,7 +611,7 @@ const Map<String, String> stringsNl = {
   "backupExportDesc":
       "Exporteer alle posities, records en instellingen als JSON-bestand",
   "backupImportDesc":
-      "Gegevens herstellen uit een JSON-bestand (overschrijft huidige gegevens)",
+      "Herstellen uit JSON overschrijft de huidige gegevens. Posities importeren reset de grafiek van vandaag.",
   "backupExportSuccess": "Exporteren succesvol",
   "backupImportSuccess": "Importeren succesvol",
   "backupImportConfirm":

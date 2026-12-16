@@ -413,6 +413,13 @@ const Map<String, String> stringsTh = {
   "recordsEmptyOpHint": "เพิ่มการซื้อขายครั้งแรกหรือการขายของคุณ",
   "recordsEmptyDiv": "ยังไม่มีเงินปันผล",
   "recordsEmptyDivHint": "เปิดบัตรหุ้นแล้วเลือก {action} เพื่อเพิ่มเงินปันผล",
+  "profitResetToday": "รีเซ็ตกราฟวันนี้",
+  "profitResetTodayHint":
+      "ลบจุดทั้งหมดของวันนี้แล้วเริ่มคำนวณกำไรขาดทุนวันนี้จากศูนย์โดยใช้ค่าปัจจุบันเป็นฐาน ข้อมูลวันก่อนและธุรกรรมจะยังอยู่ การเปลี่ยนแปลงนี้จะซิงค์กับอุปกรณ์อื่น",
+  "profitSelectPointHint": "แตะหรือลากบนกราฟเพื่อเลือกจุดที่ต้องการลบ",
+  "profitRemovePoint": "ลบจุดที่เลือก",
+  "profitRemovePointHint":
+      "ลบเฉพาะจุดนี้ ค่าเริ่มต้นวันนี้และจุดอื่นจะยังอยู่ การเปลี่ยนแปลงนี้จะซิงค์กับอุปกรณ์อื่น",
   "profitNoData": "ไม่มีข้อมูล",
   "stockMarketTitle": "ตลาดหุ้น",
   "filterMarketTitle": "ตลาดกรอง",
@@ -585,7 +592,8 @@ const Map<String, String> stringsTh = {
   "backupExport": "ส่งออกข้อมูล",
   "backupImport": "นำเข้าข้อมูล",
   "backupExportDesc": "ส่งออกตำแหน่ง บันทึก และการตั้งค่าทั้งหมดเป็นไฟล์ JSON",
-  "backupImportDesc": "กู้คืนข้อมูลจากไฟล์ JSON (เขียนทับข้อมูลปัจจุบัน)",
+  "backupImportDesc":
+      "การกู้คืนจาก JSON จะเขียนทับข้อมูลปัจจุบัน การนำเข้ารายการที่ถือครองจะรีเซ็ตกราฟวันนี้",
   "backupExportSuccess": "ส่งออกสำเร็จ",
   "backupImportSuccess": "นำเข้าสำเร็จ",
   "backupImportConfirm":

@@ -428,6 +428,14 @@ const Map<String, String> stringsIt = {
   "recordsEmptyDiv": "Nessun dividendo ancora",
   "recordsEmptyDivHint":
       "Apri una scheda del titolo e scegli {action} per aggiungere un dividendo",
+  "profitResetToday": "Reimposta il grafico di oggi",
+  "profitResetTodayHint":
+      "Cancella i punti di oggi e azzera il risultato giornaliero usando il valore attuale come riferimento. I giorni precedenti e le operazioni restano invariati. La modifica verrà sincronizzata.",
+  "profitSelectPointHint":
+      "Tocca o trascina sul grafico per selezionare un punto da eliminare",
+  "profitRemovePoint": "Elimina il punto selezionato",
+  "profitRemovePointHint":
+      "Verrà rimosso solo questo punto. Il valore iniziale di oggi e gli altri punti resteranno invariati. La modifica verrà sincronizzata.",
   "profitNoData": "Nessun dato",
   "stockMarketTitle": "Mercato azionario",
   "filterMarketTitle": "Filtra mercato",
@@ -604,7 +612,7 @@ const Map<String, String> stringsIt = {
   "backupExportDesc":
       "Esporta tutte le posizioni, i record e le impostazioni come file JSON",
   "backupImportDesc":
-      "Ripristina i dati da un file JSON (sovrascrive i dati correnti)",
+      "Il ripristino da JSON sovrascrive i dati attuali. Importare posizioni riavvia il grafico di oggi.",
   "backupExportSuccess": "Esportazione riuscita",
   "backupImportSuccess": "Importazione riuscita",
   "backupImportConfirm":

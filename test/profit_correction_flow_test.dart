@@ -1,0 +1,141 @@
+import 'dart:io';
+
+import 'package:assets/config/app_config.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/settings_service.dart';
+import 'package:assets/widgets/common/profit_chart.dart';
+import 'package:assets/widgets/stock/stock_header_card.dart';
+import 'package:assets/widgets/stock/stock_portfolio_page.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support/core_fixtures.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory directory;
+  setUpAll(() async => directory = await initializeTestStorage());
+  tearDownAll(() => directory.deleteSync(recursive: true));
+
+  testWidgets('今日曲线菜单不增加卡片高度，取消、删除与重置保留持仓', (tester) async {
+    L10n.applyLanguage('zh');
+    await tester.runAsync(() async {
+      await SettingsService.setSyncSettings(false);
+      await IcloudStorage.saveStocks(
+        [stock(custom: true)],
+        {
+          'TEST': [trade()],
+        },
+        {},
+      );
+      for (final amount in [16.0, 500.0, 20.0]) {
+        await IcloudStorage.recordProfitIfNeeded(amount, 'USD');
+      }
+    });
+    final key = GlobalKey<StockPortfolioPageState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: StockPortfolioPage(key: key)),
+      ),
+    );
+    int? pointCount() => tester
+        .widget<StockHeaderCard>(find.byType(StockHeaderCard))
+        .todaySeries
+        ?.points
+        .length;
+    Future<void> waitUntil(bool Function() ready) async {
+      for (var i = 0; i < 1000 && !ready(); i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 2)),
+        );
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+      expect(ready(), isTrue);
+    }
+
+    Future<void> tap(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    await waitUntil(() => key.currentState!.stocks.isNotEmpty);
+    expect(pointCount(), 3);
+    expect(key.currentState!.todayProfit, 4);
+    final menu = find.byKey(const ValueKey('profit-corrections'));
+    final chart = find.byType(ProfitChartWidget);
+    expect(menu, findsNothing);
+    await tap(
+      find.descendant(
+        of: find.byType(ProfitChartWidget),
+        matching: find.byIcon(Icons.expand_more),
+      ),
+    );
+    final height = tester.getSize(chart).height;
+    final arrow = find.descendant(
+      of: chart,
+      matching: find.byIcon(Icons.expand_less),
+    );
+    expect(tester.getCenter(arrow).dx, tester.getCenter(chart).dx);
+    expect(tester.getCenter(arrow).dy, tester.getCenter(menu).dy);
+    await tap(find.text('7天'));
+    expect(menu, findsNothing);
+    await tap(find.text('今天'));
+    expect(find.text(L10n.t('profitSelectPointHint')), findsNothing);
+    await tap(menu);
+    expect(find.text(L10n.t('profitSelectPointHint')), findsOneWidget);
+    expect(find.text('删除选中点'), findsNothing);
+    expect(find.text('重置今日曲线'), findsOneWidget);
+    await tester.tapAt(const Offset(1, 1));
+    await tester.pumpAndSettle();
+    await tap(
+      find.descendant(
+        of: find.byType(ProfitChartWidget),
+        matching: find.byWidgetPredicate(
+          (w) => w is GestureDetector && w.onHorizontalDragUpdate != null,
+        ),
+      ),
+    );
+    expect(tester.getSize(chart).height, height);
+    expect(find.text('删除选中点'), findsNothing);
+    await tap(menu);
+    await tap(find.text('删除选中点'));
+    await tap(find.text(AppConfig.btnCancel));
+    expect(pointCount(), 3);
+    expect(tester.getSize(chart).height, height);
+    expect(find.text('删除选中点'), findsNothing);
+    await tap(menu);
+    await tap(find.text('删除选中点'));
+    await tap(find.text(AppConfig.btnDelete));
+    await waitUntil(() => pointCount() == 2);
+    expect(key.currentState!.todayProfit, 4);
+    expect(
+      tester
+          .widget<StockHeaderCard>(find.byType(StockHeaderCard))
+          .todaySeries!
+          .points
+          .map((p) => p.totalProfit),
+      [16, 20],
+    );
+    expect(tester.getSize(chart).height, height);
+    await tap(menu);
+    await tap(find.text('重置今日曲线'));
+    await tap(find.text('重置今日曲线').last);
+    await waitUntil(() => pointCount() == 1);
+    expect(key.currentState!.todayProfit, 0);
+    expect(key.currentState!.performanceProfit, 20);
+    expect(
+      tester
+          .widget<StockHeaderCard>(find.byType(StockHeaderCard))
+          .todaySeries!
+          .baseline,
+      20,
+    );
+    expect(key.currentState!.stocks.single.shares, 10);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  });
+}

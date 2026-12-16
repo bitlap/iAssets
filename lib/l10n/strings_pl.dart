@@ -423,6 +423,14 @@ const Map<String, String> stringsPl = {
   "recordsEmptyDiv": "Nie ma jeszcze dywidend",
   "recordsEmptyDivHint":
       "Otwórz kartę akcji i wybierz {action}, aby dodać dywidendę",
+  "profitResetToday": "Wyzeruj dzisiejszy wykres",
+  "profitResetTodayHint":
+      "Usuń dzisiejsze punkty i zacznij liczyć wynik dnia od zera na podstawie bieżącej wartości. Poprzednie dni i transakcje zostaną zachowane. Zmiana zostanie zsynchronizowana.",
+  "profitSelectPointHint":
+      "Stuknij wykres lub przeciągnij po nim palcem, aby wybrać punkt do usunięcia",
+  "profitRemovePoint": "Usuń wybrany punkt",
+  "profitRemovePointHint":
+      "Zostanie usunięty tylko ten punkt. Wartość początkowa dnia i pozostałe punkty zostaną zachowane. Zmiana zostanie zsynchronizowana.",
   "profitNoData": "Brak danych",
   "stockMarketTitle": "Giełda",
   "filterMarketTitle": "Rynek filtrów",
@@ -597,7 +605,8 @@ const Map<String, String> stringsPl = {
   "backupImport": "Importuj dane",
   "backupExportDesc":
       "Eksportuj wszystkie pozycje, zapisy i ustawienia jako plik JSON",
-  "backupImportDesc": "Przywróć dane z pliku JSON (nadpisuje aktualne dane)",
+  "backupImportDesc":
+      "Przywrócenie z JSON nadpisze bieżące dane. Import pozycji wyzeruje dzisiejszy wykres.",
   "backupExportSuccess": "Eksport udany",
   "backupImportSuccess": "Import pomyślny",
   "backupImportConfirm":

@@ -425,6 +425,14 @@ const Map<String, String> stringsFi = {
   "recordsEmptyDiv": "Ei vielä osinkoja",
   "recordsEmptyDivHint":
       "Avaa osakekortti ja lisää osinko valitsemalla {action}",
+  "profitResetToday": "Nollaa tämän päivän kaavio",
+  "profitResetTodayHint":
+      "Poista päivän pisteet ja aloita päivän tuloksen laskenta nollasta nykyisen arvon perusteella. Aiemmat päivät ja kaupat säilyvät. Muutos synkronoidaan.",
+  "profitSelectPointHint":
+      "Valitse poistettava piste napauttamalla tai vetämällä kaaviota",
+  "profitRemovePoint": "Poista valittu piste",
+  "profitRemovePointHint":
+      "Vain tämä piste poistetaan. Päivän alkuarvo ja muut pisteet säilyvät. Muutos synkronoidaan.",
   "profitNoData": "Ei dataa",
   "stockMarketTitle": "Osakemarkkinat",
   "filterMarketTitle": "Suodatinmarkkinat",
@@ -600,7 +608,7 @@ const Map<String, String> stringsFi = {
   "backupExportDesc":
       "Vie kaikki sijainnit, tietueet ja asetukset JSON-tiedostona",
   "backupImportDesc":
-      "Palauta tiedot JSON-tiedostosta (korvaa nykyiset tiedot)",
+      "Palautus JSON-tiedostosta korvaa nykyiset tiedot. Omistusten tuonti nollaa tämän päivän kaavion.",
   "backupExportSuccess": "Vienti onnistui",
   "backupImportSuccess": "Tuonti onnistui",
   "backupImportConfirm": "Tuonti korvaa kaikki nykyiset tiedot. Jatkaa?",
