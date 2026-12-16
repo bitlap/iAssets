@@ -1297,8 +1297,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       detailColor: detailColor,
       detailMaxLines: asset is TimeDeposit ? 3 : 2,
       fitDetailLines: asset is TimeDeposit,
-      createdAt: asset.createdAt,
-      updatedAt: asset.updatedAt,
       onTap: onTap,
       trailing: !canRemind && !canRollover && !canChangeCategory
           ? null

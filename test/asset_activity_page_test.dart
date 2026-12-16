@@ -3,6 +3,7 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_activity.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
@@ -75,6 +76,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final asset = CashAccount(id: 'spacing', name: '新名称', balance: 200);
+    final latestEdit = DateTime.now();
     await tester.runAsync(
       () => IcloudStorage.saveAssets(
         [asset],
@@ -84,7 +86,7 @@ void main() {
               id: 'spacing-$i',
               assetId: asset.id,
               action: 'edit',
-              time: DateTime.now().subtract(Duration(seconds: i)),
+              time: latestEdit.subtract(Duration(seconds: i)),
               before: {
                 ...asset.toJson(),
                 'name': '旧名称',
@@ -110,6 +112,13 @@ void main() {
           );
           await settleStorage(tester);
           final cards = find.byType(ListTile);
+          expect(
+            find.descendant(
+              of: cards.first,
+              matching: find.textContaining(AppDateTime.timestamp(latestEdit)),
+            ),
+            findsOneWidget,
+          );
           final first = tester.getRect(cards.first);
           final second = tester.getRect(cards.last);
           final chips = find.descendant(
@@ -154,6 +163,12 @@ void main() {
           );
           await tester.tap(cards.first);
           await tester.pumpAndSettle();
+          expect(
+            find.textContaining(
+              AppDateTime.timestamp(latestEdit, seconds: true),
+            ),
+            findsOneWidget,
+          );
           final before = find.text(L10n.t('activityBefore'));
           final after = find.text(L10n.t('activityAfter'));
           final panels = find.byWidgetPredicate(

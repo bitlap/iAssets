@@ -1,5 +1,5 @@
-• Użyj danych testowych. Rozwiń dzisiejszy wykres w sekcji Akcje i wybierz punkt. W menu „…” w prawym dolnym rogu wypróbuj usunięcie punktu i zresetowanie wykresu.
-• Zaimportuj testową kopię zapasową. Sprawdź, czy zachowano historię dzienną i czy dzisiejszy wykres zaczyna się od pierwszego udanego odświeżenia.
+• Korzystając z danych testowych, rozwiń dzisiejszy wykres w sekcji Akcje. Bez wybierania punktu stuknij szarą opcję usuwania w menu „…”. Sprawdź, czy pojawiła się tylko wskazówka, a dane pozostały bez zmian.
+• Sprawdź kwotę w prawym górnym rogu karty akcji. Karty aktywów nie pokazują już czasu utworzenia ani aktualizacji. Sprawdź godziny w dzienniku aktywności.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

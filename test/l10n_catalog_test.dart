@@ -381,8 +381,6 @@ void main() {
                     currency: 'USD',
                     amount: CurrencyUtil.formatCompact(1234567),
                     detail: L10n.t('daysRemaining').replaceAll('{days}', '186'),
-                    createdAt: DateTime(2026, 11, 8),
-                    updatedAt: DateTime(2026, 11, 8),
                     onTap: () {},
                   ),
                 ],

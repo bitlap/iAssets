@@ -1,5 +1,5 @@
-• S testovacími daty rozbalte dnešní graf v sekci Akcie a vyberte bod. V nabídce „…“ vpravo dole zkuste bod odstranit a graf resetovat.
-• Importujte testovací zálohu. Ověřte, že denní historie zůstala zachována a dnešní graf začíná první úspěšnou aktualizací.
+• S testovacími daty rozbalte dnešní graf v sekci Akcie. Bez výběru bodu klepněte v nabídce „…“ na šedou volbu odstranění. Má se zobrazit pouze nápověda a data se nemají změnit.
+• Zkontrolujte částku vpravo nahoře na kartě akcie. Karty aktiv už nezobrazují čas vytvoření ani aktualizace. Časy ověřte v historii aktivit.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

@@ -32,7 +32,6 @@ void main() {
                       currency: 'USD',
                       amount: '200.00',
                       detail: '账户余额',
-                      createdAt: DateTime(2026, 12, 10),
                       onTap: () {},
                       trailing: const SizedBox.square(
                         dimension: 20,
@@ -48,11 +47,11 @@ void main() {
           final currency = tester.getRect(find.text('USD'));
           final amount = tester.getRect(find.text('200.00'));
           final detail = tester.getRect(find.text('账户余额'));
+          final card = tester.getRect(find.byType(AssetCardFrame));
+          expect(find.byType(AppDivider), findsNothing);
+          expect(card.bottom - detail.bottom - .5, closeTo(8, .01));
           expect(title.height, closeTo(currency.height, .01));
-          expect(
-            title.top - tester.getRect(find.byType(AssetCardFrame)).top - .5,
-            closeTo(8, .01),
-          );
+          expect(title.top - card.top - .5, closeTo(8, .01));
           expect(amount.top - title.bottom, closeTo(4, .01));
           if (width == 320 || scale > 1.2) {
             expect(detail.top - amount.bottom, closeTo(4, .01));
@@ -88,7 +87,6 @@ void main() {
           L10n.applyLanguage(language);
           AppColors.applyBrightness(brightness);
           var edits = 0;
-          final date = DateTime(2026, 10, 23, 15, 40);
           await tester.pumpWidget(
             MaterialApp(
               theme: AppTheme.data(brightness),
@@ -111,8 +109,6 @@ void main() {
                           '{days}',
                           '186',
                         ),
-                        createdAt: date,
-                        updatedAt: date,
                         onTap: () => edits++,
                         leading: const SizedBox(
                           width: 28,
@@ -127,22 +123,9 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
+          expect(find.byType(AppDivider), findsNothing);
           expect(
-            find.text(
-              AssetConfig.createdLabel.replaceAll(
-                '{date}',
-                formatRefreshTime(date),
-              ),
-            ),
-            findsOneWidget,
-          );
-          expect(
-            find.text(
-              AssetConfig.updatedLabel.replaceAll(
-                '{date}',
-                formatRefreshTime(date),
-              ),
-            ),
+            find.text(AssetConfig.daysRemaining.replaceAll('{days}', '186')),
             findsOneWidget,
           );
           final amount = tester.getRect(find.text('CHF 123,456,789.00'));
