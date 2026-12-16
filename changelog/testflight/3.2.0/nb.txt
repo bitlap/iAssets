@@ -1,5 +1,5 @@
-• Filtrer banker, lommebøker og meglere etter region. Søk på lokalt navn eller forkortelse og sjekk ikonet og etiketten ved siden av navnet på eiendelen.
-• Bytt språk. Sjekk at titler og regioner endres, og at undertitlene fortsatt er på engelsk. Tøm søket og sjekk sorteringen etter engelsk navn.
+• Bruk testdata, utvid dagens graf under Aksjer og velg et punkt. Prøv å slette punktet og tilbakestille grafen fra menyen «…» nederst til høyre.
+• Importer en sikkerhetskopi med testdata. Sjekk at dagsloggen beholdes, og at dagens graf starter ved første vellykkede oppdatering.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

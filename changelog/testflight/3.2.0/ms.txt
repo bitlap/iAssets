@@ -1,5 +1,5 @@
-• Tapis bank, dompet dan broker mengikut rantau. Cari nama tempatan atau singkatan dan semak ikon serta label di sebelah nama aset.
-• Tukar bahasa. Pastikan tajuk dan rantau berubah manakala subtajuk kekal dalam bahasa Inggeris. Kosongkan carian dan semak susunan mengikut nama bahasa Inggeris.
+• Gunakan data ujian, besarkan carta hari ini dalam bahagian Saham dan pilih satu titik. Cuba padamkan titik itu dan tetapkan semula carta melalui menu “…” di kanan bawah.
+• Import sandaran ujian. Pastikan sejarah harian dikekalkan dan carta hari ini bermula apabila data berjaya dikemas kini buat kali pertama.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

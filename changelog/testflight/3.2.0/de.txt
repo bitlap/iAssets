@@ -1,5 +1,5 @@
-• Banken, Wallets und Broker nach Region filtern und nach lokalem Namen oder Kürzel suchen. Symbol und Bezeichnung neben dem Vermögenswert prüfen.
-• Sprache wechseln und prüfen, ob sich Titel und Regionen ändern und Untertitel auf Englisch bleiben. Suche leeren und die Sortierung nach englischem Namen prüfen.
+• Klappe mit Testdaten unter „Aktien“ den heutigen Chart auf und wähle einen Punkt aus. Teste im Menü „…“ unten rechts das Löschen des Punkts und das Zurücksetzen des Charts.
+• Importiere eine Testsicherung. Prüfe, ob der Tagesverlauf früherer Tage erhalten bleibt und der heutige Chart mit der ersten erfolgreichen Aktualisierung beginnt.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 
