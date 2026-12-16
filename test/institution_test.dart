@@ -13,6 +13,8 @@ import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/asset/institution_picker.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -205,15 +207,38 @@ void main() {
 
     await tap('open');
     await tap(L10n.t('institutionChoose'));
+    final filters = find.byType(FilterPill);
+    expect(filters, findsNWidgets(Institution.markets.length + 1));
+    expect(tester.widget<FilterPill>(filters.first).label, L10n.t('marketAll'));
+    expect(tester.widget<FilterPill>(filters.first).selected, isTrue);
     await tap('美国');
+    final pills = tester.widgetList<FilterPill>(filters);
+    expect(pills.singleWhere((pill) => pill.selected).label, '美国');
+    for (final pill in pills) {
+      expect(pill.color, isNull);
+      expect(pill.selectionColor, isNull);
+    }
     await tester.enterText(find.byType(TextField).last, 'inMotion');
     await tester.pumpAndSettle();
     await tap(L10n.t('institutionSearchAll'));
     await tap('中信银行（国际）');
     expect(find.text('中信银行国际'), findsWidgets);
     await tap('中信银行国际');
-    Navigator.of(tester.element(find.byType(TextField).last)).pop();
+    await tester.enterText(find.byType(TextField).last, 'WeChat');
     await tester.pumpAndSettle();
+    final picker = find.byType(AppFormSheet).last;
+    final close = find.descendant(
+      of: picker,
+      matching: find.byIcon(Icons.close),
+    );
+    expect(
+      tester.getCenter(close).dx,
+      greaterThan(tester.getCenter(picker).dx),
+    );
+    await tester.tap(close);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppFormSheet), findsOneWidget);
+    expect(find.text('中信银行国际'), findsWidgets);
     await tap(AssetConfig.categorySave);
     expect(asset.institutionId, 'CNCBI');
     await tap('open');
@@ -313,6 +338,10 @@ void main() {
         await tester.enterText(find.byType(TextField), 'inMotion');
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: lang);
+        await tester.tap(find.byIcon(Icons.close));
+        await tester.pumpAndSettle();
+        expect(find.byType(AppFormSheet), findsNothing, reason: lang);
+        expect(find.byType(InstitutionField), findsOneWidget, reason: lang);
         tester.view.resetViewInsets();
         await tester.pumpAndSettle();
       }

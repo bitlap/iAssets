@@ -160,29 +160,15 @@ class _PickerState extends State<_Picker> {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  Widget _chip(String? market) {
-    final active = _market == market;
-    return Semantics(
-      selected: active,
-      child: AppTapSurface(
-        minimumSize: const Size(36, 36),
-        onTap: () => _filter(market),
-        child: Container(
-          decoration: BoxDecoration(
-            color: active ? AppColors.accent : AppColors.surfaceMuted,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-          child: Text(
-            market == null ? L10n.t('marketAll') : Institution.region(market),
-            style: TextStyles.body13.copyWith(
-              color: active ? Colors.white : AppColors.textPrimary,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget _chip(String? market) => Semantics(
+    selected: _market == market,
+    child: FilterPill(
+      label: market == null ? L10n.t('marketAll') : Institution.region(market),
+      selected: _market == market,
+      borderColor: AppDivider.colorFor(Theme.brightnessOf(context)),
+      onTap: () => _filter(market),
+    ),
+  );
 
   Widget _recent(Institution item) => Expanded(
     child: Semantics(
@@ -225,13 +211,19 @@ class _PickerState extends State<_Picker> {
   );
 
   Widget _header() {
-    final markets = [null, ...Institution.markets];
     final query = _input.text.trim().isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final row in [markets.take(5), markets.skip(5)])
-          Wrap(spacing: 6, runSpacing: 4, children: row.map(_chip).toList()),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _chip(null),
+            for (final market in Institution.markets) _chip(market),
+          ],
+        ),
         const SizedBox(height: 12),
         if (!query && _market == null && widget.recent.isNotEmpty) ...[
           Text(L10n.t('institutionRecent'), style: TextStyles.body13Grey),
@@ -350,7 +342,7 @@ class _PickerState extends State<_Picker> {
   @override
   Widget build(BuildContext context) => AppFormSheet(
     title: L10n.t('institutionChoose'),
-    closeButtonOnRight: false,
+    onClose: () => Navigator.pop(context),
     showHeaderDivider: false,
     child: Column(
       children: [
