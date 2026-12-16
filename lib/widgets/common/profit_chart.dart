@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'app_colors.dart';
+import 'app_menu_layout.dart';
 import '../../config/app_config.dart';
 import '../../services/stock_data_manager.dart';
 import '../../models/stock_model.dart';
@@ -204,6 +205,15 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             (_snapshots.isEmpty || widget.onRemovePoint == null))) {
       return toggle;
     }
+    final style = DefaultTextStyle.of(
+      context,
+    ).style.merge(TextStyles.bodyRegular);
+    // Size to the actions even before selection. The longer hint wraps inside.
+    final labels = [
+      if (widget.onRemovePoint != null && _snapshots.isNotEmpty)
+        L10n.t('profitRemovePoint'),
+      if (widget.onResetToday != null) L10n.t('profitResetToday'),
+    ];
     // Share the existing 28-point footer and keep the chevron centered.
     return Row(
       children: [
@@ -218,15 +228,11 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
                 '${StockConfig.profitChartTitle} · ${L10n.t('opMoreActions')}',
             position: PopupMenuPosition.under,
             color: AppColors.surfaceMenu,
-            surfaceTintColor: Colors.transparent,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            constraints: BoxConstraints(
-              maxWidth: (MediaQuery.sizeOf(context).width - 32).clamp(0, 280),
-            ),
+            padding: EdgeInsets.zero,
+            menuPadding: const EdgeInsets.symmetric(vertical: 4),
+            constraints: appTextMenuConstraints(context, labels, style),
             onSelected: (action) => action(),
-            itemBuilder: (_) => _correctionItems(),
+            itemBuilder: (_) => _correctionItems(style),
             child: Center(
               child: Icon(
                 Icons.more_horiz,
@@ -240,7 +246,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     );
   }
 
-  List<PopupMenuEntry<VoidCallback>> _correctionItems() {
+  List<PopupMenuEntry<VoidCallback>> _correctionItems(TextStyle style) {
     // Capture the selected USD sample when the menu opens. A refresh can
     // change the selected index while the menu is still visible.
     final point = _selectedPoint;
@@ -252,56 +258,38 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         widget.todaySeries?.day == series?.day &&
         widget.todaySeries?.baseline == series?.baseline;
     PopupMenuItem<VoidCallback> item(
-      IconData icon,
       String label,
-      Color color,
+      TextStyle textStyle,
       VoidCallback? action,
     ) => PopupMenuItem<VoidCallback>(
       enabled: action != null,
       value: action,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Row(
-          children: [
-            Icon(icon, size: 19, color: color),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                label,
-                style: TextStyles.body13.copyWith(color: color),
-              ),
-            ),
-          ],
-        ),
+      height: 48,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      child: Center(
+        child: Text(label, textAlign: TextAlign.center, style: textStyle),
       ),
     );
     return [
       if (remove != null && _snapshots.isNotEmpty)
         if (point != null)
           item(
-            Icons.delete_outline,
             L10n.t('profitRemovePoint'),
-            AppColors.danger,
+            style.copyWith(color: AppColors.danger),
             () {
               if (stillCurrent()) remove(point);
             },
           )
         else
           item(
-            Icons.touch_app_outlined,
             L10n.t('profitSelectPointHint'),
-            AppColors.textSecondary,
+            TextStyles.body13.copyWith(color: AppColors.textSecondary),
             null,
           ),
       if (reset != null)
-        item(
-          Icons.restart_alt,
-          L10n.t('profitResetToday'),
-          AppColors.textPrimary,
-          () {
-            if (stillCurrent()) reset();
-          },
-        ),
+        item(L10n.t('profitResetToday'), style, () {
+          if (stillCurrent()) reset();
+        }),
     ];
   }
 
