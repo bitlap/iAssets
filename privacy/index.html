@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>// The product and privacy roots each auto-select a language within their own directory.
+(() => {
+  const key = 'iAssets.site.language';
+  const folders = new Map([['en', ''], ['zh-Hans', 'zh-hans/'], ['zh-Hant', 'zh-hant/']]);
+
+  function browserLanguage() {
+    const tag = navigator.languages?.[0] || navigator.language || 'en';
+    const [language, scriptOrRegion] = tag.toLowerCase().split(/[-_]/);
+    if (language !== 'zh') return 'en';
+    return ['hant', 'tw', 'hk', 'mo'].includes(scriptOrRegion) ? 'zh-Hant' : 'zh-Hans';
+  }
+
+  // Direct links never change the visitor's preference.
+  document.addEventListener('click', event => {
+    const language = event.target.closest('nav a[hreflang]')?.hreflang;
+    if (!folders.has(language) || event.defaultPrevented) return;
+    try {
+      localStorage.setItem(key, language);
+    } catch {
+      // The links still work when storage is disabled.
+    }
+  });
+
+  if (document.documentElement.lang !== 'en' ||
+      new URLSearchParams(location.search).get('lang') === 'en') return;
+
+  let saved;
+  try {
+    saved = localStorage.getItem(key);
+  } catch {
+    // Use the browser preference for this visit.
+  }
+  const folder = folders.get(folders.has(saved) ? saved : browserLanguage());
+  if (folder) location.replace(folder + location.search + location.hash);
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6790114856">
+<title>iAssets Privacy</title><meta name="description" content="How iAssets handles your data, how to delete it and how to contact the developer.">
+<link rel="canonical" href="https://bitlap.org/iAssets/privacy/"><link rel="alternate" hreflang="en" href="https://bitlap.org/iAssets/privacy/"><link rel="alternate" hreflang="zh-Hans" href="https://bitlap.org/iAssets/privacy/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://bitlap.org/iAssets/privacy/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://bitlap.org/iAssets/privacy/">
+<meta property="og:title" content="iAssets Privacy"><meta property="og:description" content="How iAssets handles your data, how to delete it and how to contact the developer.">
+<meta property="og:image" content="https://bitlap.org/iAssets/media/icon.png">
+<link rel="icon" href="./../media/icon.png"><link rel="stylesheet" href="./../style.css">
+</head><body>
+<header id="top"><a class="brand" href="./../?lang=en"><strong><img src="./../media/icon.png" alt="" width="40" height="40">iAssets</strong></a>
+<nav aria-label="Language"><a lang="en" hreflang="en" href="./?lang=en" aria-current="page">EN</a><a lang="zh-Hans" hreflang="zh-Hans" href="./zh-hans/" aria-current="false">简</a><a lang="zh-Hant" hreflang="zh-Hant" href="./zh-hant/" aria-current="false">繁</a></nav></header>
+<main><div class="policy">
+      <aside><strong>On this page</strong><ol><li><a href="#storage">Local storage and iCloud</a></li><li><a href="#purchases">Pro purchases, subscriptions and payments</a></li><li><a href="#lifetime-pro">Lifetime Pro for existing users</a></li><li><a href="#market-data">Market data, exchange rates and third-party requests</a></li><li><a href="#crypto">Cryptocurrency accounts and API credentials</a></li><li><a href="#files">Photos, files, import and export</a></li><li><a href="#retention">Retention, deletion and your choices</a></li><li><a href="#analytics">Advertising, analytics and this policy website</a></li><li><a href="#children">Children</a></li><li><a href="#updates">Policy updates and terms of use</a></li></ol></aside>
+      <article><h1>iAssets Privacy Policy</h1>
+<p class="update-date">Last updated: October 30, 2026</p>
+<p>iAssets is a personal asset management app for stocks, deposits, wealth products and supported cryptocurrency account viewing. This policy explains data handling for the free app and Pro in-app purchases.</p>
+
+<h2 id="storage">Local storage and iCloud</h2>
+<p>Your manually recorded holdings, operations, dividends, asset accounts, profit history and settings are stored on your device. Supported data also syncs to your own iCloud account when the system service is available. We do not operate developer servers to hold these asset ledgers. Apple provides iCloud storage and transmission; you can manage access and cloud files in system settings.</p>
+
+<h2 id="purchases">Pro purchases, subscriptions and payments</h2>
+<p>iAssets Pro offers monthly and annual auto-renewable subscriptions and a one-time lifetime purchase. Prices, currencies, billing periods and available plans are shown in the purchase screen and App Store confirmation. Apple processes payments through App Store In-App Purchase. The app does not read your Apple Account password, card number or full payment details.</p>
+<p>The app uses Apple's StoreKit to verify Apple-signed purchase results on your device. It reads the product identifiers, entitlement expiry, refund or revocation status and billing grace-period status needed to unlock Pro, restore purchases and handle renewal or expiry. We do not separately upload these on-device entitlement verification details to developer servers or use them for advertising, tracking or profiling. The developer may receive sales and financial reports provided by Apple through App Store Connect.</p>
+<p>Monthly and annual subscriptions renew automatically unless canceled at least 24 hours before the current period ends. You can review, manage or cancel them in <a href="https://apps.apple.com/account/subscriptions">App Store subscription settings</a>. Lifetime access does not renew, but purchasing it does not automatically cancel an existing subscription. Canceling renewal normally preserves access for the paid period; expiry, refunds or revocation may affect subsequent Pro access. Apple handles refund requests under its applicable rules through <a href="https://reportaproblem.apple.com/">Report a Problem</a>.</p>
+
+<h2 id="lifetime-pro">Lifetime Pro for existing users</h2>
+<p>To identify users who acquired the app before its first monetized release, the app verifies Apple's AppTransaction on the device and compares the original acquisition date against a fixed release cutoff. Eligible existing users receive lifetime Pro without another payment. Eligibility is not based on local asset contents or imported files. This process does not disclose your Apple Account password or create a separate app account. If verification is temporarily unavailable, connect to the internet and use Restore Purchases; new purchases are temporarily disabled to avoid charging an eligible existing user.</p>
+
+<h2 id="market-data">Market data, exchange rates and third-party requests</h2>
+<p>The app requests stock search results and quotes directly from sources such as Eastmoney, Tencent and Yahoo Finance, exchange rates from ExchangeRate-API, and stock logos from sources such as Financial Modeling Prep and Stocktwits. Cryptocurrency valuation may also use exchange prices and Coinbase public exchange rates. Requests may contain search terms, stock symbols or currency codes; these public market-data requests do not include your manually recorded quantities, costs or complete asset ledger.</p>
+<p>Providers receive network information necessary to serve requests, such as IP addresses, request times and parameters, and may log it under their own policies. Our not operating data servers does not mean third-party services process no data. Apple's payment, purchase-history and iCloud services are subject to the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</p>
+
+<h2 id="crypto">Cryptocurrency accounts and API credentials</h2>
+<p>If you choose to add a supported exchange connection (currently Binance), its API Key, API Secret and connection details are stored in the local iOS Keychain, not in the app's iCloud sync files or JSON exports. Your device sends queries directly to the exchange. Requests include the API Key, request parameters and required signatures; the API Secret generates signatures locally and is not sent in plain text. The exchange handles authentication and query information under its own rules.</p>
+<p>The app only retrieves and displays balances, positions and valuations. It does not place orders, withdraw or transfer funds. Query results are displayed in session memory, not written to local asset snapshot files. Connection details and credentials remain until you remove the connection in the app. Prefer read-only keys and disable withdrawal and transfer permissions. You can also revoke a key at the exchange at any time.</p>
+
+<h2 id="files">Photos, files, import and export</h2>
+<p>You may choose a photo or file through a system picker for a custom stock. Selected images are displayed and cached locally; the app does not upload your photo library or obtain unrelated photo contents through this selection. You can manage relevant permissions in system settings. Declining photo access does not affect unrelated features.</p>
+<p>Pro import and export read or write selected files only when you initiate the action. Exports may contain your asset ledger and settings, but not exchange API credentials or entitlement information that grants Pro. A pre-import rollback backup is kept locally. Keep exported files secure. If you choose a third-party cloud drive or share a file, subsequent handling depends on the destination and recipient you select.</p>
+
+<h2 id="retention">Retention, deletion and your choices</h2>
+<p>You can delete stock or asset records and remove exchange connections in the app, and manage iCloud data and exported backups in system settings or Files. Uninstalling normally removes the local app container, but may leave iCloud files, exported copies or system Keychain items. Remove exchange connections before uninstalling and revoke exchange keys as needed. The app has no separate registered user account.</p>
+<p>Subscription expiry does not automatically delete or truncate existing asset records, but it limits Pro-only features and additions above the free allowance. Apple retains its purchase history and transaction records under its policies and applicable obligations. Uninstalling the app or deleting local assets does not delete Apple's records or cancel an auto-renewable subscription. We do not hold developer-server asset ledgers to delete on your behalf. Contact us below if you need assistance.</p>
+
+<h2 id="analytics">Advertising, analytics and this policy website</h2>
+<p>The app has no advertising SDKs or behavioral analytics SDKs. We do not sell your assets or purchase-verification information to data brokers or use it for cross-app advertising tracking. If you email feedback, the developer receives the email address, message and attachments you provide, solely to address your feedback and for necessary follow-up support. You may request deletion of feedback emails using the address below, subject to any required legal retention. Do not send API keys, payment credentials or unnecessary sensitive information.</p>
+<p>GitHub Pages hosts this policy website and may process network information about visits under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. The page stores only its language preference in browser local storage until you clear site data. It contains no advertising or analytics trackers.</p>
+
+<h2 id="children">Children</h2>
+<p>The app is not directed at children under 13, and we do not knowingly collect children's personal information.</p>
+<h2 id="updates">Policy updates and terms of use</h2>
+<p>We may update this policy as features or data handling change. Significant changes will be announced in the app or App Store listing. The app uses <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's standard End User License Agreement (EULA)</a>. This policy does not replace the purchase confirmation or applicable Apple service terms.</p>
+<div class="contact">
+    <p>For privacy, data-deletion or purchase-access questions, contact the developer:</p>
+    <p>Email: <a href="mailto:dreamylost@outlook.com">dreamylost@outlook.com</a></p>
+</div>
+</article>
+    </div></main>
+<footer><a href="./../?lang=en"><strong>iAssets</strong></a><a href="#top">Back to top ↑</a></footer>
+</body></html>

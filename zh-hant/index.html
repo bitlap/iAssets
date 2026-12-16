@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<script>// Only the English root doubles as the automatic entry point.
+<script>// The product and privacy roots each auto-select a language within their own directory.
 (() => {
   const key = 'iAssets.site.language';
   const folders = new Map([['en', ''], ['zh-Hans', 'zh-hans/'], ['zh-Hant', 'zh-hant/']]);
@@ -44,10 +44,9 @@
 <meta property="og:image" content="https://bitlap.org/iAssets/media/zh-hant-light-assets.webp">
 <link rel="icon" href="../media/icon.png"><link rel="stylesheet" href="../style.css">
 </head><body>
-<header><strong><img src="../media/icon.png" alt="" width="40" height="40">iAssets</strong>
+<header id="top"><a class="brand" href="../zh-hant/"><strong><img src="../media/icon.png" alt="" width="40" height="40">iAssets</strong></a>
 <nav aria-label="語言"><a lang="en" hreflang="en" href="../?lang=en" aria-current="false">EN</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh-hans/" aria-current="false">简</a><a lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/" aria-current="page">繁</a></nav></header>
-<main>
-  <section class="hero">
+<main><section class="hero">
     <div class="copy"><div class="platform">適用於 iPhone 和 iPad</div>
       <h1>資產一目瞭然，<br><span>收入心中有數。</span></h1>
       <p>股票、現金和存款，換算成同一種貨幣。用收入日曆查看股息和利息，入帳後隨手記下。</p>
@@ -57,43 +56,36 @@
       </div>
       <small>免費下載 · 提供 App 內購買</small>
     </div>
-    <div class="art"><div class="device"><img fetchpriority="high" width="1206" height="2622"
-          alt="收入日曆" src="../media/zh-hant-light-analysis-calendar.webp"></div><div class="device"><img fetchpriority="high" width="1206" height="2622"
-          alt="資產總覽" src="../media/zh-hant-light-assets.webp"></div></div>
+    <div class="art"><div class="device"><img fetchpriority="high" width="1206" height="2622" alt="收入日曆" src="../media/zh-hant-light-analysis-calendar.webp"></div><div class="device"><img fetchpriority="high" width="1206" height="2622" alt="資產總覽" src="../media/zh-hant-light-assets.webp"></div></div>
   </section>
   <section class="tour"><h2>看看 iAssets 能做什麼</h2>
     <div class="showcase"><details name="features" open>
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9L12 3L22 9H2Z M5 12V18 M12 12V18 M19 12V18 M2 21H22"/></svg>資產總覽</summary>
+          <p>為資產選擇銀行、錢包或證券公司後，機構圖示和名稱會顯示在原有資產名稱右側。</p><div class="example"><a class="device" href="../media/zh-hant-light-assets.webp" aria-label="查看大圖 · 資產總覽" title="查看大圖 · 資產總覽"><img loading="lazy" width="1206" height="2622" alt="資產總覽" src="../media/zh-hant-light-assets.webp"></a></div>
+        </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15"/></svg>收入日曆</summary>
-          <p>按月查看預計配息和定存利息，逐筆核對實際入帳金額。</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="收入日曆" src="../media/zh-hant-light-analysis-calendar.webp"></div></div>
+          <p>按月查看預計配息和定存利息，逐筆核對實際入帳金額。</p><div class="example"><a class="device" href="../media/zh-hant-light-analysis-calendar.webp" aria-label="查看大圖 · 收入日曆" title="查看大圖 · 收入日曆"><img loading="lazy" width="1206" height="2622" alt="收入日曆" src="../media/zh-hant-light-analysis-calendar.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17L9 10L13 14L22 5 M16 5H22V11"/></svg>股票持倉</summary>
-          <p>記錄不同市場的買賣，平倉後依然能查到交易和股息。</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="股票持倉" src="../media/zh-hant-light-stocks.webp"></div></div>
+          <p>記錄不同市場的買賣，平倉後依然能查到交易和股息。</p><div class="example"><a class="device" href="../media/zh-hant-light-stocks.webp" aria-label="查看大圖 · 股票持倉" title="查看大圖 · 股票持倉"><img loading="lazy" width="1206" height="2622" alt="股票持倉" src="../media/zh-hant-light-stocks.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3A9 9 0 1 0 21 14H10Z M14 2V10H22A9 9 0 0 0 14 2Z"/></svg>持倉分析</summary>
-          <p>一眼看清各檔股票和各個市場的持倉占比。</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="持倉分析" src="../media/zh-hant-light-analysis-holdings.webp"></div></div>
+          <p>一眼看清各檔股票和各個市場的持倉占比。</p><div class="example"><a class="device" href="../media/zh-hant-light-analysis-holdings.webp" aria-label="查看大圖 · 持倉分析" title="查看大圖 · 持倉分析"><img loading="lazy" width="1206" height="2622" alt="持倉分析" src="../media/zh-hant-light-analysis-holdings.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13 M12 20V4 M20 20V9"/></svg>年度股息</summary>
-          <p>比較各月稅後股息，查看每檔股票貢獻了多少。</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="年度股息" src="../media/zh-hant-light-analysis-annual.webp"></div></div>
+          <p>比較各月稅後股息，查看每檔股票貢獻了多少。</p><div class="example"><a class="device" href="../media/zh-hant-light-analysis-annual.webp" aria-label="查看大圖 · 年度股息" title="查看大圖 · 年度股息"><img loading="lazy" width="1206" height="2622" alt="年度股息" src="../media/zh-hant-light-analysis-annual.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21L16 3 M21 16H3L8 21"/></svg>幣別分布</summary>
-          <p>依幣別查看資產占比，瞭解匯率變化對總額的影響。</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="幣別分布" src="../media/zh-hant-light-currency.webp"></div></div>
+          <p>依幣別查看資產占比，瞭解匯率變化對總額的影響。</p><div class="example"><a class="device" href="../media/zh-hant-light-currency.webp" aria-label="查看大圖 · 幣別分布" title="查看大圖 · 幣別分布"><img loading="lazy" width="1206" height="2622" alt="幣別分布" src="../media/zh-hant-light-currency.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17H20L18 13V9A6 6 0 0 0 6 9V13Z M10 21H14 M12 1V3"/></svg>存款到期提醒</summary>
-          <p>為每筆定存設定提前提醒，鎖定畫面通知不顯示金額。</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="存款到期提醒" src="../media/zh-hant-light-reminders.webp"></div></div>
+          <p>為每筆定存設定提前提醒，鎖定畫面通知不顯示金額。</p><div class="example"><a class="device" href="../media/zh-hant-light-reminders.webp" aria-label="查看大圖 · 存款到期提醒" title="查看大圖 · 存款到期提醒"><img loading="lazy" width="1206" height="2622" alt="存款到期提醒" src="../media/zh-hant-light-reminders.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6L18 2V6 M4 6H21V21H4Z M21 11H15V16H21 M17 13.5H18"/></svg>數字幣資產 · Pro</summary>
-          <p>透過幣安唯讀連線查看現貨與合約資產，憑證僅儲存在本機。</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="數字幣資產 · Pro" src="../media/zh-hant-light-crypto.webp"></div></div>
+          <p>透過幣安唯讀連線查看現貨與合約資產，憑證僅儲存在本機。</p><div class="example"><a class="device" href="../media/zh-hant-light-crypto.webp" aria-label="查看大圖 · 數字幣資產 · Pro" title="查看大圖 · 數字幣資產 · Pro"><img loading="lazy" width="1206" height="2622" alt="數字幣資產 · Pro" src="../media/zh-hant-light-crypto.webp"></a></div>
         </details></div>
   </section>
   <section class="closing"><a class="download" href="https://apps.apple.com/app/id6790114856">在 App Store 下載
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a><small>在中國大陸以外的地區提供，功能以商店版本為準。</small></section>
-</main>
-<footer><strong>iAssets</strong><a href="https://bitlap.org/iAssets-privacy/">隱私權政策</a></footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a><small>在中國大陸以外的地區提供，功能以商店版本為準。</small></section></main>
+<footer><a href="../zh-hant/"><strong>iAssets</strong></a><a href="../privacy/zh-hant/">隱私權政策</a></footer>
 </body></html>

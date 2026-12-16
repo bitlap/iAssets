@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<script>// The product and privacy roots each auto-select a language within their own directory.
+(() => {
+  const key = 'iAssets.site.language';
+  const folders = new Map([['en', ''], ['zh-Hans', 'zh-hans/'], ['zh-Hant', 'zh-hant/']]);
+
+  function browserLanguage() {
+    const tag = navigator.languages?.[0] || navigator.language || 'en';
+    const [language, scriptOrRegion] = tag.toLowerCase().split(/[-_]/);
+    if (language !== 'zh') return 'en';
+    return ['hant', 'tw', 'hk', 'mo'].includes(scriptOrRegion) ? 'zh-Hant' : 'zh-Hans';
+  }
+
+  // Direct links never change the visitor's preference.
+  document.addEventListener('click', event => {
+    const language = event.target.closest('nav a[hreflang]')?.hreflang;
+    if (!folders.has(language) || event.defaultPrevented) return;
+    try {
+      localStorage.setItem(key, language);
+    } catch {
+      // The links still work when storage is disabled.
+    }
+  });
+
+  if (document.documentElement.lang !== 'en' ||
+      new URLSearchParams(location.search).get('lang') === 'en') return;
+
+  let saved;
+  try {
+    saved = localStorage.getItem(key);
+  } catch {
+    // Use the browser preference for this visit.
+  }
+  const folder = folders.get(folders.has(saved) ? saved : browserLanguage());
+  if (folder) location.replace(folder + location.search + location.hash);
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6790114856">
+<title>iAssets 隱私權政策</title><meta name="description" content="瞭解 iAssets 如何處理資料、如何刪除資料及如何聯絡開發者。">
+<link rel="canonical" href="https://bitlap.org/iAssets/privacy/zh-hant/"><link rel="alternate" hreflang="en" href="https://bitlap.org/iAssets/privacy/"><link rel="alternate" hreflang="zh-Hans" href="https://bitlap.org/iAssets/privacy/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://bitlap.org/iAssets/privacy/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://bitlap.org/iAssets/privacy/">
+<meta property="og:title" content="iAssets 隱私權政策"><meta property="og:description" content="瞭解 iAssets 如何處理資料、如何刪除資料及如何聯絡開發者。">
+<meta property="og:image" content="https://bitlap.org/iAssets/media/icon.png">
+<link rel="icon" href="../../media/icon.png"><link rel="stylesheet" href="../../style.css">
+</head><body>
+<header id="top"><a class="brand" href="../../zh-hant/"><strong><img src="../../media/icon.png" alt="" width="40" height="40">iAssets</strong></a>
+<nav aria-label="語言"><a lang="en" hreflang="en" href="../?lang=en" aria-current="false">EN</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh-hans/" aria-current="false">简</a><a lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/" aria-current="page">繁</a></nav></header>
+<main><div class="policy">
+      <aside><strong>本頁目錄</strong><ol><li><a href="#storage">資料儲存與 iCloud</a></li><li><a href="#purchases">Pro App 內購買、訂閱與付款</a></li><li><a href="#lifetime-pro">老用戶永久 Pro 權益</a></li><li><a href="#market-data">行情、匯率與第三方請求</a></li><li><a href="#crypto">數位幣帳戶與 API 憑證</a></li><li><a href="#files">照片、檔案與匯入匯出</a></li><li><a href="#retention">資料保留、刪除與您的選擇</a></li><li><a href="#analytics">廣告、分析與隱私權政策頁面</a></li><li><a href="#children">未成年人</a></li><li><a href="#updates">政策更新與使用條款</a></li></ol></aside>
+      <article><h1>iAssets 隱私權政策</h1>
+<p class="update-date">更新日期：2026年10月30日</p>
+<p>iAssets 是一款個人資產管理工具，支援股票、存款、理財及受支援的數位幣帳戶查詢。本政策說明免費版及 Pro App 內購買功能涉及的資料處理方式。</p>
+
+<h2 id="storage">資料儲存與 iCloud</h2>
+<p>您手動記錄的股票持倉、操作記錄、股息、資產帳戶、收益歷史及設定保存在裝置本機；系統 iCloud 服務可用時，支援的資料會同步至您自己的 iCloud 帳戶。我們不營運用於保存這些資產帳本的開發者伺服器。iCloud 的儲存與傳輸由 Apple 提供，您可在系統設定中管理相關權限和雲端檔案。</p>
+
+<h2 id="purchases">Pro App 內購買、訂閱與付款</h2>
+<p>iAssets Pro 提供月付、年付自動續訂及一次性永久買斷。價格、幣別、週期與實際可購買的方案以購買頁面和 App Store 確認頁為準。付款由 Apple 的 App Store App 內購買系統處理；App 不讀取您的 Apple 帳戶密碼、銀行卡號或完整付款資料。</p>
+<p>App 使用 Apple 的 StoreKit，在裝置端驗證 Apple 簽署的購買結果，並讀取判斷 Pro 權益所需的商品識別碼、有效期、退款或撤銷狀態及帳單寬限期狀態，以解鎖功能、恢復購買並處理續訂或到期。我們不會將這些裝置端權益驗證資訊另行上傳至開發者伺服器，也不會用於廣告、追蹤或使用者分析。開發者可能透過 App Store Connect 取得 Apple 提供的銷售及財務報告。</p>
+<p>月付和年付將自動續訂，除非您在目前週期結束前至少 24 小時取消。您可在 <a href="https://apps.apple.com/account/subscriptions">App Store 訂閱管理</a>中查看、管理或取消。買斷不自動續費，但購買買斷不會自動取消已有訂閱。取消續訂通常不影響已付費週期內的權益；到期、退款或撤銷可能影響後續 Pro 使用。退款由 Apple 依適用規則處理，可透過 <a href="https://reportaproblem.apple.com/">Apple 問題回報頁面</a>申請。</p>
+
+<h2 id="lifetime-pro">老用戶永久 Pro 權益</h2>
+<p>為識別首個收費版本上線前已取得本應用程式的老用戶，App 會在裝置端驗證 Apple 提供的 AppTransaction，並將首次取得日期與固定的發布分界時間比較。符合條件的老用戶無須再次付費，即可獲得永久 Pro；此判斷不以本機資產內容或匯入檔案為依據。我們不會透過此流程取得您的 Apple 帳戶密碼或建立額外使用者帳戶。暫時無法完成驗證時，請連線後使用「恢復購買」，App 會暫時停用購買以避免誤收費。</p>
+
+<h2 id="market-data">行情、匯率與第三方請求</h2>
+<p>App 視需要直接向東方財富、騰訊及 Yahoo Finance 等資料來源查詢股票搜尋結果和行情，向 ExchangeRate-API 查詢匯率，並從 Financial Modeling Prep、Stocktwits 等來源取得股票圖示。數位幣估值還可能使用交易所行情及 Coinbase 公開匯率。請求可能包含搜尋詞、股票代碼或幣別，但不會向這些公開行情服務傳送手動記錄的持倉數量、成本或完整資產帳本。</p>
+<p>服務提供者會接收處理請求所需的網路資訊，例如 IP 位址、請求時間和請求參數，並可能依各自政策記錄這些資訊。請勿將「開發者不營運資料伺服器」理解為所有第三方服務都不會處理資料。Apple 的付款、購買記錄和 iCloud 服務適用 <a href="https://www.apple.com/legal/privacy/">Apple 隱私權政策</a>。</p>
+
+<h2 id="crypto">數位幣帳戶與 API 憑證</h2>
+<p>當您主動新增受支援的交易所連線（目前為幣安）時，API Key、API Secret 及相關連線資訊保存在本機 iOS 鑰匙圈中，不寫入應用程式的 iCloud 同步檔案或 JSON 匯出備份。查詢由裝置直接傳送至交易所；請求會包含 API Key、請求參數及必要簽章，API Secret 用於本機產生簽章，不以原文傳送。交易所依其規則處理這些驗證及查詢資訊。</p>
+<p>App 僅查詢和展示帳戶餘額、倉位及估值，不提供下單、提領或轉帳操作。查詢結果僅在目前工作階段的記憶體中展示，不寫入本機資產快照檔案；連線資訊及 API 憑證會持續保留，直到您在 App 內移除連線。建議使用唯讀金鑰，並關閉提領及轉帳權限。您也可隨時在交易所撤銷金鑰。</p>
+
+<h2 id="files">照片、檔案與匯入匯出</h2>
+<p>自訂股票可由您主動透過系統選擇器選取照片或檔案。所選圖片用於本機展示與快取，App 不會因此上傳您的照片圖庫，也不會取得與該選擇無關的照片內容。您可在系統設定中管理相關權限；不授予照片存取權限不會影響無關功能。</p>
+<p>Pro 匯入匯出僅在您主動操作時讀寫所選檔案。匯出檔案可能包含資產帳本和設定，不包含交易所 API 憑證或用於授予 Pro 的權益資訊。匯入前的回復備份存放在本機。請妥善保管匯出檔案；如果選擇第三方雲端硬碟或將檔案分享給他人，後續處理取決於您選擇的目的地及接收方。</p>
+
+<h2 id="retention">資料保留、刪除與您的選擇</h2>
+<p>您可以在 App 內刪除股票或資產記錄、移除交易所連線，並在系統設定或「檔案」App 中管理 iCloud 資料和匯出備份。移除 App 通常會刪除本機應用程式容器，但不一定清除 iCloud 檔案、已匯出的副本或系統鑰匙圈項目；建議移除 App 前移除交易所連線，並視需要在交易所撤銷金鑰。App 不設獨立註冊帳戶。</p>
+<p>訂閱到期不會自動刪除或截斷已有資產記錄，但會限制 Pro 專屬功能和超出免費額度的新增操作。Apple 管理的購買記錄及依法須保留的交易資料由 Apple 依其規則保存，移除 App 或刪除本機資產不會刪除這些記錄，也不會取消自動續訂。我們沒有可代您刪除的開發者伺服器資產帳本；如需協助，請透過下方電子郵件聯絡。</p>
+
+<h2 id="analytics">廣告、分析與隱私權政策頁面</h2>
+<p>App 不包含廣告 SDK 或用於行為追蹤的分析 SDK，不將您的資產或購買驗證資訊出售給資料仲介商，也不用於跨應用程式廣告追蹤。若您主動傳送意見電子郵件，開發者會收到您提供的電子郵件地址、正文和附件，僅用於處理意見，並在處理請求及必要的後續支援期間保留。您可透過下方電子郵件要求刪除意見郵件，依法須保留的資料除外。請勿傳送 API 金鑰、付款憑證或不必要的敏感資訊。</p>
+<p>本政策網頁由 GitHub Pages 託管，網頁存取的網路資訊可能由 GitHub 依 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隱私權聲明</a>處理。網頁僅在瀏覽器本機儲存中保存語言偏好，直到您清除網站資料；頁面不設置廣告或分析追蹤程式。</p>
+
+<h2 id="children">未成年人</h2>
+<p>本 App 不面向 13 歲以下兒童，不會故意蒐集兒童的個人資訊。</p>
+<h2 id="updates">政策更新與使用條款</h2>
+<p>我們可能隨功能或資料處理方式變化更新本政策；重大變更會透過 App 內或 App Store 頁面告知。本應用程式使用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 標準最終使用者授權協議（EULA）</a>；本政策不取代購買確認頁及適用的 Apple 服務條款。</p>
+<div class="contact">
+    <p>如對隱私、資料刪除或購買權益有疑問，請聯絡開發者：</p>
+    <p>電子郵件：<a href="mailto:dreamylost@outlook.com">dreamylost@outlook.com</a></p>
+</div>
+</article>
+    </div></main>
+<footer><a href="../../zh-hant/"><strong>iAssets</strong></a><a href="#top">回到頂端 ↑</a></footer>
+</body></html>

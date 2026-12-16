@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<script>// Only the English root doubles as the automatic entry point.
+<script>// The product and privacy roots each auto-select a language within their own directory.
 (() => {
   const key = 'iAssets.site.language';
   const folders = new Map([['en', ''], ['zh-Hans', 'zh-hans/'], ['zh-Hant', 'zh-hant/']]);
@@ -44,10 +44,9 @@
 <meta property="og:image" content="https://bitlap.org/iAssets/media/en-light-assets.webp">
 <link rel="icon" href="./media/icon.png"><link rel="stylesheet" href="./style.css">
 </head><body>
-<header><strong><img src="./media/icon.png" alt="" width="40" height="40">iAssets</strong>
+<header id="top"><a class="brand" href="./?lang=en"><strong><img src="./media/icon.png" alt="" width="40" height="40">iAssets</strong></a>
 <nav aria-label="Language"><a lang="en" hreflang="en" href="./?lang=en" aria-current="page">EN</a><a lang="zh-Hans" hreflang="zh-Hans" href="./zh-hans/" aria-current="false">简</a><a lang="zh-Hant" hreflang="zh-Hant" href="./zh-hant/" aria-current="false">繁</a></nav></header>
-<main>
-  <section class="hero">
+<main><section class="hero">
     <div class="copy"><div class="platform">For iPhone and iPad</div>
       <h1>All your assets.<br><span>One clear view.</span></h1>
       <p>Bring stocks, cash and deposits together in one currency. See when dividends and interest are due, and record what arrives.</p>
@@ -57,43 +56,36 @@
       </div>
       <small>Free to download · In-app purchases</small>
     </div>
-    <div class="art"><div class="device"><img fetchpriority="high" width="1206" height="2622"
-          alt="Income calendar" src="./media/en-light-analysis-calendar.webp"></div><div class="device"><img fetchpriority="high" width="1206" height="2622"
-          alt="Asset overview" src="./media/en-light-assets.webp"></div></div>
+    <div class="art"><div class="device"><img fetchpriority="high" width="1206" height="2622" alt="Income calendar" src="./media/en-light-analysis-calendar.webp"></div><div class="device"><img fetchpriority="high" width="1206" height="2622" alt="Asset overview" src="./media/en-light-assets.webp"></div></div>
   </section>
   <section class="tour"><h2>Explore iAssets</h2>
     <div class="showcase"><details name="features" open>
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9L12 3L22 9H2Z M5 12V18 M12 12V18 M19 12V18 M2 21H22"/></svg>Asset overview</summary>
+          <p>Keep your own asset names. Add a bank, wallet or securities firm to show its name and logo beside each asset.</p><div class="example"><a class="device" href="./media/en-light-assets.webp" aria-label="View full screenshot · Asset overview" title="View full screenshot · Asset overview"><img loading="lazy" width="1206" height="2622" alt="Asset overview" src="./media/en-light-assets.webp"></a></div>
+        </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15"/></svg>Income calendar</summary>
-          <p>Check dividend dates and deposit interest by month. Compare estimates with the amounts you record.</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="Income calendar" src="./media/en-light-analysis-calendar.webp"></div></div>
+          <p>Check dividend dates and deposit interest by month. Compare estimates with the amounts you record.</p><div class="example"><a class="device" href="./media/en-light-analysis-calendar.webp" aria-label="View full screenshot · Income calendar" title="View full screenshot · Income calendar"><img loading="lazy" width="1206" height="2622" alt="Income calendar" src="./media/en-light-analysis-calendar.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17L9 10L13 14L22 5 M16 5H22V11"/></svg>Stock portfolio</summary>
-          <p>Track trades across markets. Your trades and dividends stay available after you sell.</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="Stock portfolio" src="./media/en-light-stocks.webp"></div></div>
+          <p>Track trades across markets. Your trades and dividends stay available after you sell.</p><div class="example"><a class="device" href="./media/en-light-stocks.webp" aria-label="View full screenshot · Stock portfolio" title="View full screenshot · Stock portfolio"><img loading="lazy" width="1206" height="2622" alt="Stock portfolio" src="./media/en-light-stocks.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3A9 9 0 1 0 21 14H10Z M14 2V10H22A9 9 0 0 0 14 2Z"/></svg>Holdings analysis</summary>
-          <p>See which stocks and markets account for the largest share of your portfolio.</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="Holdings analysis" src="./media/en-light-analysis-holdings.webp"></div></div>
+          <p>See which stocks and markets account for the largest share of your portfolio.</p><div class="example"><a class="device" href="./media/en-light-analysis-holdings.webp" aria-label="View full screenshot · Holdings analysis" title="View full screenshot · Holdings analysis"><img loading="lazy" width="1206" height="2622" alt="Holdings analysis" src="./media/en-light-analysis-holdings.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13 M12 20V4 M20 20V9"/></svg>Annual dividends</summary>
-          <p>Compare monthly dividends after tax and see how much each stock contributed.</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="Annual dividends" src="./media/en-light-analysis-annual.webp"></div></div>
+          <p>Compare monthly dividends after tax and see how much each stock contributed.</p><div class="example"><a class="device" href="./media/en-light-analysis-annual.webp" aria-label="View full screenshot · Annual dividends" title="View full screenshot · Annual dividends"><img loading="lazy" width="1206" height="2622" alt="Annual dividends" src="./media/en-light-analysis-annual.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21L16 3 M21 16H3L8 21"/></svg>Currency mix</summary>
-          <p>Check your balance in each currency and see how exchange rate changes could affect the total.</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="Currency mix" src="./media/en-light-currency.webp"></div></div>
+          <p>Check your balance in each currency and see how exchange rate changes could affect the total.</p><div class="example"><a class="device" href="./media/en-light-currency.webp" aria-label="View full screenshot · Currency mix" title="View full screenshot · Currency mix"><img loading="lazy" width="1206" height="2622" alt="Currency mix" src="./media/en-light-currency.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17H20L18 13V9A6 6 0 0 0 6 9V13Z M10 21H14 M12 1V3"/></svg>Deposit reminders</summary>
-          <p>Choose when to get a reminder before each term deposit matures. Notifications keep amounts private.</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="Deposit reminders" src="./media/en-light-reminders.webp"></div></div>
+          <p>Choose when to get a reminder before each term deposit matures. Notifications keep amounts private.</p><div class="example"><a class="device" href="./media/en-light-reminders.webp" aria-label="View full screenshot · Deposit reminders" title="View full screenshot · Deposit reminders"><img loading="lazy" width="1206" height="2622" alt="Deposit reminders" src="./media/en-light-reminders.webp"></a></div>
         </details><details name="features" >
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6L18 2V6 M4 6H21V21H4Z M21 11H15V16H21 M17 13.5H18"/></svg>Crypto balances · Pro</summary>
-          <p>View Binance spot and futures balances in read-only mode. Your API credentials stay on your device.</p><div class="example"><div class="device"><img loading="lazy" width="1206" height="2622"
-          alt="Crypto balances · Pro" src="./media/en-light-crypto.webp"></div></div>
+          <p>View Binance spot and futures balances in read-only mode. Your API credentials stay on your device.</p><div class="example"><a class="device" href="./media/en-light-crypto.webp" aria-label="View full screenshot · Crypto balances · Pro" title="View full screenshot · Crypto balances · Pro"><img loading="lazy" width="1206" height="2622" alt="Crypto balances · Pro" src="./media/en-light-crypto.webp"></a></div>
         </details></div>
   </section>
   <section class="closing"><a class="download" href="https://apps.apple.com/app/id6790114856">Download on the App Store
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a><small>Available outside mainland China. Features vary by version.</small></section>
-</main>
-<footer><strong>iAssets</strong><a href="https://bitlap.org/iAssets-privacy/">Privacy</a></footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a><small>Available outside mainland China. Features vary by version.</small></section></main>
+<footer><a href="./?lang=en"><strong>iAssets</strong></a><a href="./privacy/?lang=en">Privacy</a></footer>
 </body></html>

@@ -61,6 +61,7 @@ details[open] summary::after {content:"−"}
 details p {margin:-4px 0 20px 42px}
 .example {position:absolute;inset:0 0 0 52%;display:grid;place-items:center}
 .example .device {width:min(72%,260px)}
+.example a.device {cursor:zoom-in}
 .showcase:not(:has(details[open]))::before {background:var(--soft) url(media/icon.png) center / 100px no-repeat}
 .closing {text-align:center;padding:70px 0}
 .closing a {margin:auto}
@@ -91,4 +92,52 @@ footer {border-top:1px solid var(--line);font-size:.9rem}
   .showcase:has(details[open] ~ details[open]) {padding:0 8%}
   .showcase:has(details[open] ~ details[open])::before {display:none}
   .showcase:has(details[open] ~ details[open]) .example {position:static;padding:20px 0 32px}
+}
+
+/* Privacy pages reuse the product header, palette and type scale. */
+.policy {
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);
+  gap:7%;
+  padding:clamp(36px,5vw,70px) 0;
+}
+.policy aside {
+  position:sticky;
+  top:32px;
+  align-self:start;
+  max-height:calc(100vh - 64px);
+  overflow:auto;
+  color:var(--quiet);
+  font-size:.88rem;
+}
+.policy aside strong {display:block;color:var(--accent);margin-bottom:16px}
+.policy ol {list-style:decimal-leading-zero;margin:0;padding-left:2em}
+.policy li {padding:7px 0 7px 4px;line-height:1.45}
+.policy li::marker {font-size:.78rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.policy a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.policy article {overflow-wrap:anywhere;line-height:1.8}
+.policy h1 {margin:0;font-size:clamp(32px,4.1vw,52px)}
+.policy .update-date {margin:14px 0 28px;color:var(--accent);font-size:.88rem;font-weight:600}
+.policy h2 {
+  margin:1.65em 0 .6em;
+  padding-top:1.25em;
+  border-top:1px solid var(--line);
+  scroll-margin-top:16px;
+  color:var(--ink);
+  text-align:start;
+  font-size:clamp(21px,2vw,26px);
+  line-height:1.35;
+  letter-spacing:-.025em;
+}
+.policy h2:target {color:var(--accent)}
+.policy article a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.policy p {margin:.75em 0}
+.policy .contact {margin-top:2.5em;background:var(--soft);border-radius:22px;padding:22px 26px}
+.policy .contact p {margin:0;color:var(--ink)}
+.policy .contact p+p {margin-top:.35em}
+@media (max-width:760px) {
+  .policy {display:block;font-size:1rem}
+  .policy aside {display:none}
+  .policy .contact {padding:18px}
 }
