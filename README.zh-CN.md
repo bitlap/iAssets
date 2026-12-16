@@ -45,7 +45,7 @@ iAssets 是面向 iPhone 和 iPad 的开源个人资产管理 App。把股票与
 
 | 汇总多币种资产 | 查看股息和利息日程 | 记录股票买卖与盈亏 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="汇总多币种资产">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="查看股息和利息日程">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="记录股票买卖与盈亏">](docs/images/iphone-17-pro/zh-light-stocks.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="多币种资产汇总及每笔资产的银行、钱包或证券标识">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="查看股息和利息日程">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="记录股票买卖与盈亏">](docs/images/iphone-17-pro/zh-light-stocks.webp) |
 
 | 核对税后股息 | 看清持仓集中度 | 只读查看币安资产 |
 | --- | --- | --- |
