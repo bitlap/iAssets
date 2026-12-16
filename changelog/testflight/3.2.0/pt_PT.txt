@@ -1,5 +1,5 @@
-• Com dados de teste, expanda o gráfico de hoje em Ações e selecione um ponto. No menu «…» no canto inferior direito, experimente eliminar o ponto e repor o gráfico.
-• Importe uma cópia de segurança de teste. Confirme que o histórico diário é mantido e que o gráfico de hoje começa na primeira atualização bem-sucedida.
+• Com dados de teste, expanda o gráfico de hoje em Ações. Sem selecionar nenhum ponto, toque na opção de eliminar a cinzento no menu «…». Confirme que apenas aparece uma sugestão e os dados não mudam.
+• Confirme o montante no canto superior direito do cartão de cada ação. Os cartões de ativos já não mostram as horas de criação e atualização. Consulte o registo de atividade.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

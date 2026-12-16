@@ -1,5 +1,5 @@
-• Dùng dữ liệu thử nghiệm, mở rộng biểu đồ hôm nay trong mục Cổ phiếu và chọn một điểm. Thử xóa điểm đó và đặt lại biểu đồ từ menu “…” ở góc dưới bên phải.
-• Nhập bản sao lưu thử nghiệm. Kiểm tra xem lịch sử hằng ngày có được giữ lại và biểu đồ hôm nay có bắt đầu từ lần làm mới thành công đầu tiên không.
+• Dùng dữ liệu thử nghiệm và mở rộng biểu đồ hôm nay trong mục Cổ phiếu. Khi chưa chọn điểm nào, chạm vào tùy chọn xóa màu xám trong menu “…”. Kiểm tra xem chỉ có gợi ý xuất hiện và dữ liệu không thay đổi.
+• Kiểm tra số tiền ở góc trên bên phải thẻ cổ phiếu. Thẻ tài sản hiện ẩn thời gian tạo và cập nhật. Hãy kiểm tra thời gian trong nhật ký hoạt động.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

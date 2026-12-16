@@ -1,5 +1,5 @@
-• Con dati di prova, espandi il grafico di oggi in Azioni e seleziona un punto. Dal menu «…» in basso a destra prova a eliminare il punto e a reimpostare il grafico.
-• Importa un backup di prova. Verifica che la cronologia giornaliera resti invariata e che il grafico di oggi inizi con il primo aggiornamento riuscito.
+• Con dati di prova, espandi il grafico di oggi in Azioni. Senza selezionare un punto, tocca l’opzione di eliminazione grigia nel menu «…». Verifica che appaia solo un suggerimento e che i dati restino invariati.
+• Verifica l’importo in alto a destra nella scheda di ogni azione. Le schede delle attività non mostrano più gli orari di creazione e aggiornamento. Controllali nel registro delle attività.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

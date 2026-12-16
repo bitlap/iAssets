@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
+import 'package:assets/services/privacy_service.dart';
+import 'package:assets/utils/currency_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
@@ -19,6 +21,8 @@ void main() {
     isPositive: false,
     secid: '105.GOOG',
   );
+  String marketValue() =>
+      CurrencyUtil.formatMoney(stock.totalValue, stock.currency, compact: true);
   final records = [
     for (final price in [348.0, 355.0, 342.0])
       OperationRecord(
@@ -74,6 +78,8 @@ void main() {
               ),
             ),
           );
+          expect(find.text(StockConfig.stockTotalValue), findsNothing);
+          expect(find.text(marketValue()), findsOneWidget);
           expect(find.text('696.99'), findsOneWidget);
           expect(find.text(StockConfig.stockDetailTotalCost), findsOneWidget);
           expect(tester.widget<Text>(find.text('696.99')).style!.fontSize, 16);
@@ -176,6 +182,48 @@ void main() {
     }
   }
 
+  testWidgets('股票卡片仅显示市值金额，朗读保留含义并遵守金额隐藏设置', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final hidden = PrivacyService.instance.hideAmounts;
+    final initial = hidden.value;
+    addTearDown(() => hidden.value = initial);
+    L10n.applyLanguage(L10n.langZh);
+    final label = RegExp(RegExp.escape(StockConfig.stockTotalValue));
+    final value = RegExp(RegExp.escape(marketValue()));
+    for (final width in [320.0, 393.0, 1024.0]) {
+      tester.view.physicalSize = Size(width, 768);
+      hidden.value = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StockCard(
+              stock: stock,
+              isExpanded: false,
+              onExpandTap: () {},
+              onRecordTap: () {},
+              onMoreTap: () {},
+            ),
+          ),
+        ),
+      );
+      expect(find.text(StockConfig.stockTotalValue), findsNothing);
+      expect(find.text(stock.currency), findsOneWidget);
+      expect(find.bySemanticsLabel(label), findsOneWidget);
+      expect(find.bySemanticsLabel(value), findsOneWidget);
+      final amount = tester.getRect(find.text(marketValue()));
+      final arrow = tester.getRect(find.byIcon(Icons.keyboard_arrow_down));
+      expect(amount.right, closeTo(arrow.left, 1));
+      hidden.value = true;
+      await tester.pump();
+      expect(find.text(marketValue()), findsNothing);
+      expect(find.bySemanticsLabel(value), findsNothing);
+      expect(find.bySemanticsLabel(label), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('collapsed card keeps trading actions behind a compact header', (
     tester,
   ) async {
@@ -204,7 +252,8 @@ void main() {
       ),
     );
     expect(tester.getSize(find.byType(StockCard)).height, lessThan(100));
-    expect(find.text(StockConfig.stockTotalValue), findsOneWidget);
+    expect(find.text(StockConfig.stockTotalValue), findsNothing);
+    expect(find.text(marketValue()), findsOneWidget);
     expect(find.text(StockConfig.stockRecord), findsNothing);
     await tester.tap(find.text('GOOG'));
     await tester.pumpAndSettle();

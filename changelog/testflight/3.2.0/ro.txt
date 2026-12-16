@@ -1,5 +1,5 @@
-• Folosiți date de test, extindeți graficul de azi din secțiunea Acțiuni și selectați un punct. Încercați să ștergeți punctul și să resetați graficul din meniul „…” din dreapta jos.
-• Importați o copie de rezervă de test. Verificați dacă se păstrează istoricul zilnic și dacă graficul de azi începe la prima actualizare reușită.
+• Cu date de test, extindeți graficul de azi din secțiunea Acțiuni. Fără a selecta un punct, atingeți opțiunea gri de ștergere din meniul „…”. Verificați că apare doar o indicație și că datele rămân neschimbate.
+• Verificați suma din dreapta sus pe cardul fiecărei acțiuni. Cardurile activelor nu mai afișează orele de creare și actualizare. Verificați orele în jurnalul de activitate.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

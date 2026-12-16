@@ -1,5 +1,5 @@
-• Gebruik testgegevens, vergroot de grafiek van vandaag onder Aandelen en selecteer een punt. Probeer via het menu ‘…’ rechtsonder het punt te verwijderen en de grafiek opnieuw in te stellen.
-• Importeer een testback-up. Controleer of de dagelijkse geschiedenis behouden blijft en de grafiek van vandaag begint bij de eerste geslaagde vernieuwing.
+• Vergroot met testgegevens de grafiek van vandaag onder Aandelen. Tik zonder een punt te selecteren op de grijze verwijderoptie in ‘…’. Controleer of alleen een tip verschijnt en de gegevens gelijk blijven.
+• Controleer het bedrag rechtsboven op de aandelenkaart. De kaarten voor bezittingen tonen geen aanmaak- of wijzigingstijden meer. Controleer de tijden in het activiteitenlogboek.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

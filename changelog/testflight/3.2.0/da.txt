@@ -1,5 +1,5 @@
-• Brug testdata, udvid dagens graf under Aktier, og vælg et punkt. Prøv at slette punktet og nulstille grafen via menuen »…« nederst til højre.
-• Importér en sikkerhedskopi med testdata. Kontrollér, at den daglige historik bevares, og at dagens graf starter ved første vellykkede opdatering.
+• Udvid dagens graf under Aktier med testdata. Tryk på den grå slettefunktion i »…« uden at vælge et punkt. Kontrollér, at der kun vises et tip, og at data er uændrede.
+• Kontrollér beløbet øverst til højre på aktiekortet. Aktivkort viser ikke længere tidspunkter for oprettelse og opdatering. Se dem i aktivitetsloggen.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

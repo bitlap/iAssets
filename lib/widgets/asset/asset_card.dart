@@ -2,7 +2,6 @@ import '../../config/institution.dart';
 import 'institution_picker.dart';
 import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
-import '../../config/asset_config.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
@@ -20,8 +19,6 @@ class AssetCardFrame extends StatelessWidget {
   final bool fitDetailLines;
   final Color? detailColor;
   final Color? categoryColor;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
   final VoidCallback onTap;
   final Widget? leading;
   final Widget? trailing;
@@ -39,14 +36,10 @@ class AssetCardFrame extends StatelessWidget {
     this.fitDetailLines = false,
     this.detailColor,
     this.categoryColor,
-    this.createdAt,
-    this.updatedAt,
     required this.onTap,
     this.leading,
     this.trailing,
   });
-
-  String _f(DateTime d) => formatRefreshTime(d);
 
   Widget _title(Institution? bank) {
     final title = Text(
@@ -242,44 +235,6 @@ class AssetCardFrame extends StatelessWidget {
                               );
                             },
                           ),
-                          if (createdAt != null || updatedAt != null) ...[
-                            const SizedBox(height: AppLayout.listItemGap),
-                            const AppDivider(height: 1),
-                            const SizedBox(height: AppLayout.listItemGap),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (createdAt != null)
-                                  Expanded(
-                                    child: Text(
-                                      AssetConfig.createdLabel.replaceAll(
-                                        '{date}',
-                                        _f(createdAt!),
-                                      ),
-                                      style: TextStyles.caption.copyWith(
-                                        color: AppColors.textSecondary,
-                                      ),
-                                      textAlign: TextAlign.start,
-                                    ),
-                                  ),
-                                if (createdAt != null && updatedAt != null)
-                                  const SizedBox(width: 12),
-                                if (updatedAt != null)
-                                  Expanded(
-                                    child: Text(
-                                      AssetConfig.updatedLabel.replaceAll(
-                                        '{date}',
-                                        _f(updatedAt!),
-                                      ),
-                                      style: TextStyles.caption.copyWith(
-                                        color: AppColors.textSecondary,
-                                      ),
-                                      textAlign: TextAlign.end,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ],
                         ],
                       ),
                     ),

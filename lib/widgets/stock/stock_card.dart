@@ -77,47 +77,30 @@ class StockCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: LayoutBuilder(
-                          builder: (context, constraints) => Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              if (constraints.maxWidth >= 190) ...[
-                                Flexible(
-                                  child: Text(
-                                    StockConfig.stockTotalValue,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyles.caption,
-                                  ),
-                                ),
-                                const SizedBox(width: 4),
-                              ],
-                              Flexible(
-                                child: SensitiveText(
-                                  CurrencyUtil.formatMoney(
-                                    stock.totalValue,
-                                    stock.currency,
-                                    compact: true,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyles.valueSmall.copyWith(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                              AnimatedRotation(
-                                turns: isExpanded ? 0.5 : 0,
-                                duration: AppButtonStyle.duration(context, 200),
-                                child: Icon(
-                                  Icons.keyboard_arrow_down,
-                                  size: 20,
-                                  color: AppColors.textSecondary,
-                                ),
-                              ),
-                            ],
+                        child: Semantics(
+                          label: StockConfig.stockTotalValue,
+                          child: SensitiveText(
+                            CurrencyUtil.formatMoney(
+                              stock.totalValue,
+                              stock.currency,
+                              compact: true,
+                            ),
+                            textAlign: TextAlign.end,
+                            fitWidth: true,
+                            style: TextStyles.valueSmall.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
+                        ),
+                      ),
+                      AnimatedRotation(
+                        turns: isExpanded ? 0.5 : 0,
+                        duration: AppButtonStyle.duration(context, 200),
+                        child: Icon(
+                          Icons.keyboard_arrow_down,
+                          size: 20,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ],

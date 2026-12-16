@@ -1,5 +1,5 @@
-• With test data, expand the Today chart in Stocks and select a point. Try deleting it and resetting the chart from the “…” menu at the bottom right.
-• Import a test backup. Check that daily history is preserved and today’s chart starts at the first successful refresh.
+• With test data, expand the Today chart in Stocks. Without selecting a point, tap the gray delete option in “…” and check that only a hint appears. No data should change.
+• Check the amount at the top right of each stock card. Asset cards now hide creation and update times. Check the times in the activity log.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

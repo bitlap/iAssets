@@ -1,5 +1,5 @@
-• Använd testdata, öppna dagens diagram under Aktier och välj en punkt. Prova att ta bort punkten och återställa diagrammet via menyn ”…” längst ned till höger.
-• Importera en säkerhetskopia med testdata. Kontrollera att historiken per dag finns kvar och att dagens diagram börjar vid den första lyckade uppdateringen.
+• Använd testdata och öppna dagens diagram under Aktier. Tryck på det grå alternativet för borttagning i ”…” utan att välja en punkt. Kontrollera att bara ett tips visas och att uppgifterna är oförändrade.
+• Kontrollera beloppet uppe till höger på aktiekortet. Tillgångskorten visar inte längre tider för skapande och uppdatering. Kontrollera tiderna i aktivitetsloggen.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 
