@@ -423,6 +423,14 @@ const Map<String, String> stringsMs = {
   "recordsEmptyDiv": "Belum ada dividen",
   "recordsEmptyDivHint":
       "Buka kad saham dan pilih {action} untuk menambah dividen",
+  "profitResetToday": "Tetapkan semula carta hari ini",
+  "profitResetTodayHint":
+      "Padam semua titik hari ini dan mulakan untung rugi hari ini daripada sifar berdasarkan nilai semasa. Hari sebelumnya dan urus niaga dikekalkan. Perubahan akan disegerakkan.",
+  "profitSelectPointHint":
+      "Ketik atau seret pada carta untuk memilih titik yang ingin dipadamkan",
+  "profitRemovePoint": "Padam titik yang dipilih",
+  "profitRemovePointHint":
+      "Hanya titik ini akan dipadamkan. Nilai awal hari ini dan titik lain dikekalkan. Perubahan akan disegerakkan.",
   "profitNoData": "Tiada data",
   "stockMarketTitle": "Pasaran Saham",
   "filterMarketTitle": "Pasaran Penapis",
@@ -559,15 +567,19 @@ const Map<String, String> stringsMs = {
   "assetRegionglobal": "Umum",
   "assetRegionUS": "Amerika Syarikat",
   "assetRegionHK": "Hong Kong",
-  "institution": "Bank atau dompet",
-  "institutionOptional": "Bank atau dompet (pilihan)",
-  "institutionChoose": "Pilih bank atau dompet",
+  "institution": "Bank, dompet atau broker",
+  "institutionOptional": "Bank, dompet atau broker (pilihan)",
+  "institutionChoose": "Pilih penyedia",
   "institutionRemove": "Buang label",
   "institutionHelp":
       "Hanya dipaparkan apabila kategori dikembangkan. Nama aset tidak berubah.",
-  "institutionSearch": "Nama Cina atau Inggeris atau singkatan",
+  "institutionSearch": "Cari nama atau singkatan",
   "institutionRecent": "Baru digunakan",
-  "institutionAll": "Semua bank dan dompet",
+  "institutionAll": "Semua penyedia",
+  "institutionBankType": "Bank",
+  "institutionWalletType": "Dompet",
+  "institutionBrokerType": "Broker",
+  "institutionBrokers": "Broker",
   "institutionResults": "Hasil carian",
   "institutionEmpty": "Tiada padanan. Cuba nama atau singkatan lain.",
   "institutionSearchAll": "Cari di semua pasaran",
@@ -594,7 +606,8 @@ const Map<String, String> stringsMs = {
   "backupImport": "Import Data",
   "backupExportDesc":
       "Eksport semua kedudukan, rekod dan tetapan sebagai fail JSON",
-  "backupImportDesc": "Pulihkan data daripada fail JSON (menimpa data semasa)",
+  "backupImportDesc":
+      "Pemulihan daripada JSON menulis ganti data semasa. Import pegangan menetapkan semula carta hari ini.",
   "backupExportSuccess": "Eksport berjaya",
   "backupImportSuccess": "Import berjaya",
   "backupImportConfirm":

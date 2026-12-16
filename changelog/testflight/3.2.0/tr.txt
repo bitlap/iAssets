@@ -1,5 +1,5 @@
-• Her varlık türünde ada veya kısaltmaya göre banka veya cüzdan arayın. Kategoriyi açıp simgeyi ve adı kontrol edin.
-• Etiketi değiştirin veya kaldırın. Geçmişi kontrol edin ve varlık adının ve tutarın değişmediğini doğrulayın.
+• Bankaları, cüzdanları ve aracı kurumları bölgeye göre filtreleyin. Yerel ad veya kısaltmayla arayın. Varlık adının yanındaki simgeyi ve etiketi kontrol edin.
+• Dili değiştirin. Başlıklar ve bölgeler değişmeli, alt başlıklar İngilizce kalmalıdır. Aramayı temizleyip İngilizce ada göre sıralamayı kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

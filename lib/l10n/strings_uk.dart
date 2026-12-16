@@ -423,6 +423,14 @@ const Map<String, String> stringsUk = {
   "recordsEmptyDiv": "Дивідендів ще немає",
   "recordsEmptyDivHint":
       "Відкрийте картку акції та виберіть {action}, щоб додати дивіденд",
+  "profitResetToday": "Скинути графік за сьогодні",
+  "profitResetTodayHint":
+      "Видалити сьогоднішні точки й обнулити результат дня, узявши поточне значення за початкове. Попередні дні й угоди збережуться. Зміна синхронізується.",
+  "profitSelectPointHint":
+      "Торкніться графіка або проведіть по ньому, щоб вибрати точку для видалення",
+  "profitRemovePoint": "Видалити вибрану точку",
+  "profitRemovePointHint":
+      "Буде видалено лише цю точку. Початкове значення дня й решта точок збережуться. Зміна синхронізується.",
   "profitNoData": "Немає даних",
   "stockMarketTitle": "Фондовий ринок",
   "filterMarketTitle": "Ринок фільтрів",
@@ -559,15 +567,19 @@ const Map<String, String> stringsUk = {
   "assetRegionglobal": "Загальний",
   "assetRegionUS": "США",
   "assetRegionHK": "Гонконг",
-  "institution": "Банк або гаманець",
-  "institutionOptional": "Банк або гаманець (необов’язково)",
-  "institutionChoose": "Виберіть банк або гаманець",
+  "institution": "Банк, гаманець або брокер",
+  "institutionOptional": "Банк, гаманець або брокер (необов’язково)",
+  "institutionChoose": "Вибрати установу",
   "institutionRemove": "Прибрати позначку",
   "institutionHelp":
       "Видно лише в розгорнутій категорії. Назва активу не зміниться.",
-  "institutionSearch": "Китайська або англійська назва чи скорочення",
+  "institutionSearch": "Пошук за назвою чи скороченням",
   "institutionRecent": "Нещодавно використані",
-  "institutionAll": "Усі банки й гаманці",
+  "institutionAll": "Усі установи",
+  "institutionBankType": "Банк",
+  "institutionWalletType": "Гаманець",
+  "institutionBrokerType": "Брокер",
+  "institutionBrokers": "Брокери",
   "institutionResults": "Результати пошуку",
   "institutionEmpty": "Збігів немає. Спробуйте іншу назву чи скорочення.",
   "institutionSearchAll": "Шукати на всіх ринках",
@@ -594,7 +606,8 @@ const Map<String, String> stringsUk = {
   "backupImport": "Імпорт даних",
   "backupExportDesc":
       "Експортуйте всі позиції, записи та налаштування у файл JSON",
-  "backupImportDesc": "Відновити дані з файлу JSON (перезаписує поточні дані)",
+  "backupImportDesc":
+      "Відновлення з JSON замінить поточні дані. Імпорт позицій скине графік за сьогодні.",
   "backupExportSuccess": "Експорт успішно",
   "backupImportSuccess": "Імпорт успішний",
   "backupImportConfirm": "Імпорт перезапише всі поточні дані. Продовжити?",

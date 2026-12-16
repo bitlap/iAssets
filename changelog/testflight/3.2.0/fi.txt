@@ -1,5 +1,5 @@
-• Hae kullekin omaisuuslajille pankki tai lompakko nimellä tai lyhenteellä. Avaa luokka ja tarkista kuvake ja nimi.
-• Vaihda tunniste tai poista se. Tarkista historia ja varmista, että kohteen nimi ja summa eivät muutu.
+• Suodata pankit, lompakot ja välittäjät alueen mukaan. Hae paikallisella nimellä tai lyhenteellä ja tarkista kuvake ja tunniste omaisuuserän nimen vierestä.
+• Vaihda kieltä. Tarkista, että otsikot ja alueet vaihtuvat ja alaotsikot pysyvät englanniksi. Tyhjennä haku ja tarkista järjestys englanninkielisen nimen mukaan.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

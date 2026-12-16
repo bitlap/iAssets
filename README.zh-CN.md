@@ -26,7 +26,7 @@ iAssets 是面向 iPhone 和 iPad 的开源个人资产管理 App。把股票与
 - **追踪股票持仓**　搜索多市场股票和基金，记录买卖，校正股数与成本，查看盈亏曲线和[公司行动](docs/corporate-actions.md)。平仓后仍可回看交易、股息和盈亏，重新开仓单独记账。
 - **查看收入日历**　在[收入日历](docs/dividend-analysis.md)按来源查看股息和定期利息，核对后登记实际到账。税后股息可按年度和持仓状态查看。
 - **只读查看币安资产**　查看现货、合约和带单资产。API 凭证仅存本机 Keychain，不参与同步与导出。App 不执行交易或转账。
-- **管理现金与存款**　记录现金、存款、理财和自定义资产，可选填[银行或钱包标识](docs/asset-categories.md#银行或钱包)。查看[定期月均收益与到期利息](docs/asset-categories.md#定期收益)。允许通知后，[到期提醒](docs/asset-categories.md#到期提醒)默认在到期前 3 天上午 9 点发送，自动转存的存款默认不提醒。
+- **管理现金与存款**　记录现金、存款、理财和自定义资产，可选填[银行、钱包或证券标识](docs/asset-categories.md#银行钱包或证券)。查看[定期月均收益与到期利息](docs/asset-categories.md#定期收益)。允许通知后，[到期提醒](docs/asset-categories.md#到期提醒)默认在到期前 3 天上午 9 点发送，自动转存的存款默认不提醒。
 - **查看币种分布**　按[币种](docs/asset-categories.md#币种分布)查看资产明细，试算汇率变动对总额的影响。试算结果不计入收益。
 
 数据保存在本地，可选用 iCloud 同步股票（含自定义图片）、盈亏记录、手动资产和设置。支持Face ID / Touch ID、隐藏金额、桌面与锁屏组件，以及深浅主题。
@@ -45,7 +45,7 @@ iAssets 是面向 iPhone 和 iPad 的开源个人资产管理 App。把股票与
 
 | 汇总多币种资产 | 查看股息和利息日程 | 记录股票买卖与盈亏 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="汇总多币种资产">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="查看股息和利息日程">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="记录股票买卖与盈亏">](docs/images/iphone-17-pro/zh-light-stocks.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="多币种资产汇总及每笔资产的银行、钱包或证券标识">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="查看股息和利息日程">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="记录股票买卖与盈亏">](docs/images/iphone-17-pro/zh-light-stocks.webp) |
 
 | 核对税后股息 | 看清持仓集中度 | 只读查看币安资产 |
 | --- | --- | --- |

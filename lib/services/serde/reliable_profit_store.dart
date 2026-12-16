@@ -3,11 +3,20 @@ import 'dart:io';
 
 import '../../config/app_config.dart';
 import '../../models/stock_model.dart';
+import '../../utils/trading_day_util.dart';
+import 'storage_transaction.dart';
 import 'file_io.dart';
 import 'replicated_document.dart';
 import 'replicated_file_store.dart';
 
 const profitSyncStateFile = 'profit_sync_state.json';
+
+/// A single read of the same trading day's baseline and absolute USD samples.
+typedef TodayProfitSeries = ({
+  String day,
+  double? baseline,
+  List<ProfitSnapshot> points,
+});
 
 /// 曲线点按 UTC 时刻标识，基线按交易日标识；不以文件修改时间覆盖整段历史。
 class ReliableProfitStore {
@@ -108,13 +117,16 @@ class ReliableProfitStore {
     return result;
   }
 
+  static String _pointId(String kind, DateTime time) =>
+      '$kind/${time.toUtc().toIso8601String()}';
+
   static Map<String, Object?> _encodeHistory(
     String kind,
     List<ProfitSnapshot> rows,
   ) {
     final result = <String, Object?>{};
     for (final row in rows) {
-      final id = '$kind/${row.time.toUtc().toIso8601String()}';
+      final id = _pointId(kind, row.time);
       final value = {
         'time': row.time.toUtc().toIso8601String(),
         'totalProfit': row.totalProfit,
@@ -150,7 +162,7 @@ class ReliableProfitStore {
           throw const FormatException('Invalid profit kind');
         }
         final row = _parseHistory([value]).single;
-        if (e.key != '$kind/${row.time.toUtc().toIso8601String()}') {
+        if (e.key != _pointId(kind, row.time)) {
           throw const FormatException('Invalid profit identity');
         }
       }
@@ -204,6 +216,124 @@ class ReliableProfitStore {
     );
     _revisions[rows] = saved.revision;
   }
+
+  static TodayProfitSeries _series(Map<String, Object?> data, String day) {
+    final base = data['baseline/$day'] as Map?;
+    return (
+      day: day,
+      baseline: (base?['baseline'] as num?)?.toDouble(),
+      points: base == null
+          ? <ProfitSnapshot>[]
+          : _history(data, 'intraday')
+                .where((s) => TradingDayUtil.tradingDayKey(s.time) == day)
+                .toList(),
+    );
+  }
+
+  Future<TodayProfitSeries> today() async {
+    final state = await _store.read();
+    return _series(state.visible, TradingDayUtil.tradingDayKey(DateTime.now()));
+  }
+
+  // Keep rollover, the initial baseline and the first sample in one commit.
+  // The transaction gate also serializes foreground and background isolates.
+  Future<TodayProfitSeries> record(
+    double amount, {
+    DateTime? startedAt,
+    ({String day, double baseline})? reset,
+  }) => StorageTransaction.guard(_store.directory, () async {
+    if (!amount.isFinite) throw const FormatException('Invalid profit');
+    final state = await _store.read();
+    final now = DateTime.now();
+    final day = TradingDayUtil.tradingDayKey(now);
+    final data = state.visible;
+    final series = _series(data, day);
+    if (reset != null &&
+        (day != reset.day || reset.baseline != series.baseline)) {
+      throw StateError('Trading day or baseline changed');
+    }
+    // A slower request must not append an older quote after a reset or refresh.
+    final last = series.points.lastOrNull;
+    if (startedAt != null &&
+        (TradingDayUtil.tradingDayKey(startedAt) != day ||
+            (last != null && last.time.isAfter(startedAt)))) {
+      return series;
+    }
+    final previous = <String, ProfitSnapshot>{};
+    final remove = <String>{};
+    for (final point in _history(data, 'intraday')) {
+      final key = TradingDayUtil.tradingDayKey(point.time);
+      if (key.compareTo(day) < 0) {
+        previous[key] = point;
+      } else if (key != day || (series.baseline != null && reset == null)) {
+        continue;
+      }
+      remove.add(_pointId('intraday', point.time));
+    }
+    final skip =
+        reset == null &&
+        last != null &&
+        (!now.isAfter(last.time) ||
+            (last.totalProfit == amount &&
+                now.difference(last.time) < const Duration(minutes: 10)));
+    if (skip && previous.isEmpty) return series;
+    final saved = await _store.update((current) {
+      final next = Map.of(current)
+        ..removeWhere((key, _) => remove.contains(key));
+      if (previous.isNotEmpty) {
+        next.addAll(_encodeHistory('daily', previous.values.toList()));
+        next.removeWhere(
+          (key, row) =>
+              key.startsWith('daily/') &&
+              now
+                      .difference(
+                        DateTime.parse((row as Map)['time'] as String),
+                      )
+                      .inDays >
+                  365,
+        );
+      }
+      if (series.baseline == null || reset != null) {
+        next['baseline/$day'] = {
+          'day': day,
+          'baseline': amount,
+          'currency': AppConfig.defaultCurrency,
+        };
+      }
+      if (!skip) {
+        next.addAll(
+          _encodeHistory('intraday', [
+            ProfitSnapshot(time: now, totalProfit: amount),
+          ]),
+        );
+      }
+      return next;
+    }, baseRevision: state.revision);
+    return _series(saved.visible, day);
+  });
+
+  /// A point's identity is its original UTC time, never its chart index.
+  Future<TodayProfitSeries> removePoint(
+    ProfitSnapshot point,
+    double expectedBaseline,
+  ) => StorageTransaction.guard(_store.directory, () async {
+    final state = await _store.read();
+    final day = TradingDayUtil.tradingDayKey(DateTime.now());
+    final series = _series(state.visible, day);
+    if (series.baseline != expectedBaseline ||
+        !series.points.any(
+          (s) =>
+              s.time.isAtSameMomentAs(point.time) &&
+              s.totalProfit == point.totalProfit,
+        )) {
+      throw StateError('The selected sample changed');
+    }
+    final saved = await _store.update(
+      (data) => Map.of(data)..remove(_pointId('intraday', point.time)),
+      baseRevision: state.revision,
+    );
+    return _series(saved.visible, day);
+  });
 
   Future<(String, double)?> readBaseline() async {
     final rows = _baselines((await _store.read()).visible);

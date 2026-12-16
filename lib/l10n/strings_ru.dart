@@ -427,6 +427,14 @@ const Map<String, String> stringsRu = {
   "recordsEmptyDiv": "Дивидендов пока нет",
   "recordsEmptyDivHint":
       "Откройте карточку акции и выберите {action}, чтобы добавить дивиденд",
+  "profitResetToday": "Сбросить график за сегодня",
+  "profitResetTodayHint":
+      "Удалить сегодняшние точки и обнулить результат дня, приняв текущее значение за начальное. Данные прошлых дней и сделки сохранятся. Изменение синхронизируется.",
+  "profitSelectPointHint":
+      "Коснитесь графика или проведите по нему, чтобы выбрать точку для удаления",
+  "profitRemovePoint": "Удалить выбранную точку",
+  "profitRemovePointHint":
+      "Будет удалена только эта точка. Начальное значение дня и остальные точки сохранятся. Изменение синхронизируется.",
   "profitNoData": "Нет данных",
   "stockMarketTitle": "Фондовый рынок",
   "filterMarketTitle": "Фильтровать рынок",
@@ -563,15 +571,19 @@ const Map<String, String> stringsRu = {
   "assetRegionglobal": "Общий",
   "assetRegionUS": "Соединенные Штаты",
   "assetRegionHK": "Гонконг",
-  "institution": "Банк или кошелёк",
-  "institutionOptional": "Банк или кошелёк (необязательно)",
-  "institutionChoose": "Выберите банк или кошелёк",
+  "institution": "Банк, кошелёк или брокер",
+  "institutionOptional": "Банк, кошелёк или брокер (необязательно)",
+  "institutionChoose": "Выбрать организацию",
   "institutionRemove": "Убрать метку",
   "institutionHelp":
       "Видно только в раскрытой категории. Название актива не изменится.",
-  "institutionSearch": "Название на китайском или английском либо сокращение",
+  "institutionSearch": "Поиск по названию или сокращению",
   "institutionRecent": "Недавние",
-  "institutionAll": "Все банки и кошельки",
+  "institutionAll": "Все организации",
+  "institutionBankType": "Банк",
+  "institutionWalletType": "Кошелёк",
+  "institutionBrokerType": "Брокер",
+  "institutionBrokers": "Брокеры",
   "institutionResults": "Результаты поиска",
   "institutionEmpty":
       "Совпадений нет. Попробуйте другое название или сокращение.",
@@ -600,7 +612,7 @@ const Map<String, String> stringsRu = {
   "backupExportDesc":
       "Экспортируйте все позиции, записи и настройки в файл JSON.",
   "backupImportDesc":
-      "Восстановить данные из файла JSON (перезаписывает текущие данные)",
+      "Восстановление из JSON заменит текущие данные. Импорт позиций сбросит график за сегодня.",
   "backupExportSuccess": "Экспорт выполнен успешно",
   "backupImportSuccess": "Импорт выполнен успешно.",
   "backupImportConfirm": "Импорт перезапишет все текущие данные. Продолжать?",

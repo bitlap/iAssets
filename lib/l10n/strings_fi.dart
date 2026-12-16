@@ -425,6 +425,14 @@ const Map<String, String> stringsFi = {
   "recordsEmptyDiv": "Ei vielä osinkoja",
   "recordsEmptyDivHint":
       "Avaa osakekortti ja lisää osinko valitsemalla {action}",
+  "profitResetToday": "Nollaa tämän päivän kaavio",
+  "profitResetTodayHint":
+      "Poista päivän pisteet ja aloita päivän tuloksen laskenta nollasta nykyisen arvon perusteella. Aiemmat päivät ja kaupat säilyvät. Muutos synkronoidaan.",
+  "profitSelectPointHint":
+      "Valitse poistettava piste napauttamalla tai vetämällä kaaviota",
+  "profitRemovePoint": "Poista valittu piste",
+  "profitRemovePointHint":
+      "Vain tämä piste poistetaan. Päivän alkuarvo ja muut pisteet säilyvät. Muutos synkronoidaan.",
   "profitNoData": "Ei dataa",
   "stockMarketTitle": "Osakemarkkinat",
   "filterMarketTitle": "Suodatinmarkkinat",
@@ -561,14 +569,18 @@ const Map<String, String> stringsFi = {
   "assetRegionglobal": "Kenraali",
   "assetRegionUS": "Yhdysvallat",
   "assetRegionHK": "Hong Kong",
-  "institution": "Pankki tai lompakko",
-  "institutionOptional": "Pankki tai lompakko (valinnainen)",
-  "institutionChoose": "Valitse pankki tai lompakko",
+  "institution": "Pankki, lompakko tai välittäjä",
+  "institutionOptional": "Pankki, lompakko tai välittäjä (valinnainen)",
+  "institutionChoose": "Valitse palveluntarjoaja",
   "institutionRemove": "Poista tunniste",
   "institutionHelp": "Näkyy vain avatussa luokassa. Kohteen nimi ei muutu.",
-  "institutionSearch": "Kiinan- tai englanninkielinen nimi tai lyhenne",
+  "institutionSearch": "Hae nimellä tai lyhenteellä",
   "institutionRecent": "Viimeksi käytetyt",
-  "institutionAll": "Kaikki pankit ja lompakot",
+  "institutionAll": "Kaikki palveluntarjoajat",
+  "institutionBankType": "Pankki",
+  "institutionWalletType": "Lompakko",
+  "institutionBrokerType": "Välittäjä",
+  "institutionBrokers": "Välittäjät",
   "institutionResults": "Hakutulokset",
   "institutionEmpty": "Ei osumia. Kokeile toista nimeä tai lyhennettä.",
   "institutionSearchAll": "Hae kaikilta markkinoilta",
@@ -596,7 +608,7 @@ const Map<String, String> stringsFi = {
   "backupExportDesc":
       "Vie kaikki sijainnit, tietueet ja asetukset JSON-tiedostona",
   "backupImportDesc":
-      "Palauta tiedot JSON-tiedostosta (korvaa nykyiset tiedot)",
+      "Palautus JSON-tiedostosta korvaa nykyiset tiedot. Omistusten tuonti nollaa tämän päivän kaavion.",
   "backupExportSuccess": "Vienti onnistui",
   "backupImportSuccess": "Tuonti onnistui",
   "backupImportConfirm": "Tuonti korvaa kaikki nykyiset tiedot. Jatkaa?",

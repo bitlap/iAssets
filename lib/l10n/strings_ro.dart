@@ -425,6 +425,14 @@ const Map<String, String> stringsRo = {
   "recordsEmptyDiv": "Încă nu există dividende",
   "recordsEmptyDivHint":
       "Deschideți cardul acțiunii și alegeți {action} pentru a adăuga un dividend",
+  "profitResetToday": "Resetează graficul de azi",
+  "profitResetTodayHint":
+      "Șterge punctele de azi și calculează din nou rezultatul zilei de la zero, pornind de la valoarea curentă. Zilele anterioare și tranzacțiile se păstrează. Modificarea se sincronizează.",
+  "profitSelectPointHint":
+      "Atinge sau glisează pe grafic pentru a selecta un punct de șters",
+  "profitRemovePoint": "Șterge punctul selectat",
+  "profitRemovePointHint":
+      "Se va șterge doar acest punct. Valoarea inițială a zilei și celelalte puncte se păstrează. Modificarea se sincronizează.",
   "profitNoData": "Fără date",
   "stockMarketTitle": "Bursa de Valori",
   "filterMarketTitle": "Piața de filtre",
@@ -563,15 +571,19 @@ const Map<String, String> stringsRo = {
   "assetRegionglobal": "general",
   "assetRegionUS": "Statele Unite ale Americii",
   "assetRegionHK": "Hong Kong",
-  "institution": "Bancă sau portofel",
-  "institutionOptional": "Bancă sau portofel (opțional)",
-  "institutionChoose": "Alege banca sau portofelul",
+  "institution": "Bancă, portofel sau broker",
+  "institutionOptional": "Bancă, portofel sau broker (opțional)",
+  "institutionChoose": "Alege instituția",
   "institutionRemove": "Elimină eticheta",
   "institutionHelp":
       "Se afișează doar la extinderea categoriei. Numele activului rămâne neschimbat.",
-  "institutionSearch": "Nume în chineză sau engleză ori abreviere",
+  "institutionSearch": "Caută după nume sau abreviere",
   "institutionRecent": "Utilizate recent",
-  "institutionAll": "Toate băncile și portofelele",
+  "institutionAll": "Toate instituțiile",
+  "institutionBankType": "Bancă",
+  "institutionWalletType": "Portofel",
+  "institutionBrokerType": "Broker",
+  "institutionBrokers": "Brokeri",
   "institutionResults": "Rezultate",
   "institutionEmpty": "Niciun rezultat. Încearcă alt nume sau altă abreviere.",
   "institutionSearchAll": "Caută pe toate piețele",
@@ -599,7 +611,7 @@ const Map<String, String> stringsRo = {
   "backupExportDesc":
       "Exportați toate pozițiile, înregistrările și setările ca fișier JSON",
   "backupImportDesc":
-      "Restaurați datele dintr-un fișier JSON (suprascrie datele curente)",
+      "Restaurarea din JSON suprascrie datele curente. Importarea pozițiilor resetează graficul de azi.",
   "backupExportSuccess": "Export cu succes",
   "backupImportSuccess": "Import cu succes",
   "backupImportConfirm":

@@ -419,6 +419,14 @@ const Map<String, String> stringsCs = {
   "recordsEmptyDiv": "Zatím žádné dividendy",
   "recordsEmptyDivHint":
       "Otevřete kartu akcie a výběrem {action} přidejte dividendu",
+  "profitResetToday": "Vynulovat dnešní graf",
+  "profitResetTodayHint":
+      "Smažte dnešní body a začněte počítat dnešní výsledek od nuly podle aktuální hodnoty. Předchozí dny a obchody zůstanou zachovány. Změna se synchronizuje.",
+  "profitSelectPointHint":
+      "Klepnutím nebo tažením v grafu vyberte bod, který chcete smazat",
+  "profitRemovePoint": "Smazat vybraný bod",
+  "profitRemovePointHint":
+      "Smaže se pouze tento bod. Počáteční hodnota dne a ostatní body zůstanou zachovány. Změna se synchronizuje.",
   "profitNoData": "Žádná data",
   "stockMarketTitle": "akciový trh",
   "filterMarketTitle": "Trh filtrů",
@@ -555,15 +563,19 @@ const Map<String, String> stringsCs = {
   "assetRegionglobal": "Generál",
   "assetRegionUS": "Spojené státy americké",
   "assetRegionHK": "Hong Kong",
-  "institution": "Banka nebo peněženka",
-  "institutionOptional": "Banka nebo peněženka (volitelné)",
-  "institutionChoose": "Vyberte banku nebo peněženku",
+  "institution": "Banka, peněženka nebo broker",
+  "institutionOptional": "Banka, peněženka nebo broker (volitelné)",
+  "institutionChoose": "Vybrat instituci",
   "institutionRemove": "Odebrat označení",
   "institutionHelp":
       "Zobrazí se jen po rozbalení kategorie. Název aktiva se nezmění.",
-  "institutionSearch": "Čínský či anglický název nebo zkratka",
+  "institutionSearch": "Hledat podle názvu nebo zkratky",
   "institutionRecent": "Naposledy použité",
-  "institutionAll": "Všechny banky a peněženky",
+  "institutionAll": "Všechny instituce",
+  "institutionBankType": "Banka",
+  "institutionWalletType": "Peněženka",
+  "institutionBrokerType": "Broker",
+  "institutionBrokers": "Brokeři",
   "institutionResults": "Výsledky hledání",
   "institutionEmpty": "Žádná shoda. Zkuste jiný název nebo zkratku.",
   "institutionSearchAll": "Hledat na všech trzích",
@@ -590,7 +602,8 @@ const Map<String, String> stringsCs = {
   "backupImport": "Importovat data",
   "backupExportDesc":
       "Exportujte všechny pozice, záznamy a nastavení jako soubor JSON",
-  "backupImportDesc": "Obnovení dat ze souboru JSON (přepíše aktuální data)",
+  "backupImportDesc":
+      "Obnovení z JSON přepíše aktuální data. Import pozic vynuluje dnešní graf.",
   "backupExportSuccess": "Export byl úspěšný",
   "backupImportSuccess": "Import byl úspěšný",
   "backupImportConfirm": "Import přepíše všechna aktuální data. Pokračovat?",

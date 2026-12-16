@@ -430,6 +430,14 @@ const Map<String, String> stringsEs = {
   "recordsEmptyDiv": "Aún no hay dividendos",
   "recordsEmptyDivHint":
       "Abre una tarjeta de acciones y elige {action} para añadir un dividendo",
+  "profitResetToday": "Reiniciar el gráfico de hoy",
+  "profitResetTodayHint":
+      "Se borrarán los puntos de hoy y las ganancias y pérdidas del día partirán de cero tomando el valor actual como referencia. Se conservarán los días anteriores y las operaciones. El cambio se sincronizará.",
+  "profitSelectPointHint":
+      "Toca o desliza el dedo sobre el gráfico para elegir el punto que quieres eliminar",
+  "profitRemovePoint": "Eliminar el punto seleccionado",
+  "profitRemovePointHint":
+      "Solo se eliminará este punto. Se conservarán el valor inicial de hoy y los demás puntos. El cambio se sincronizará.",
   "profitNoData": "Sin datos",
   "stockMarketTitle": "Mercado de Valores",
   "filterMarketTitle": "Mercado de filtros",
@@ -566,15 +574,19 @@ const Map<String, String> stringsEs = {
   "assetRegionglobal": "generales",
   "assetRegionUS": "Estados Unidos",
   "assetRegionHK": "hong kong",
-  "institution": "Banco o monedero",
-  "institutionOptional": "Banco o monedero (opcional)",
-  "institutionChoose": "Elegir banco o monedero",
+  "institution": "Banco, monedero o bróker",
+  "institutionOptional": "Banco, monedero o bróker (opcional)",
+  "institutionChoose": "Elegir entidad",
   "institutionRemove": "Quitar etiqueta",
   "institutionHelp":
       "Solo se muestra al desplegar la categoría. El nombre del activo no cambia.",
-  "institutionSearch": "Nombre en chino o inglés, o siglas",
+  "institutionSearch": "Buscar por nombre o sigla",
   "institutionRecent": "Usados recientemente",
-  "institutionAll": "Todos los bancos y monederos",
+  "institutionAll": "Todas las entidades",
+  "institutionBankType": "Banco",
+  "institutionWalletType": "Monedero",
+  "institutionBrokerType": "Bróker",
+  "institutionBrokers": "Brókeres",
   "institutionResults": "Resultados",
   "institutionEmpty": "No hay coincidencias. Prueba con otro nombre o siglas.",
   "institutionSearchAll": "Buscar en todos los mercados",
@@ -602,7 +614,7 @@ const Map<String, String> stringsEs = {
   "backupExportDesc":
       "Exporte todas las posiciones, registros y configuraciones como un archivo JSON",
   "backupImportDesc":
-      "Restaurar datos de un archivo JSON (sobrescribe los datos actuales)",
+      "Restaurar desde JSON sobrescribe los datos actuales. Importar posiciones reinicia el gráfico de hoy.",
   "backupExportSuccess": "Exportación exitosa",
   "backupImportSuccess": "Importación exitosa",
   "backupImportConfirm":

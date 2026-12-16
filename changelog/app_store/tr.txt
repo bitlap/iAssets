@@ -15,7 +15,7 @@ Gizlilik ve Kullanım
 • Temel özellikleri ücretsiz kullanın veya abonelik ya da tek seferlik ömür boyu satın alımla Pro’yu açın. Kullanım kılavuzu, istediğiniz zaman çıkabileceğiniz bir demo portföy sunar; denemeler gerçek varlıklarınızı değiştirmez.
 
 Kullanım Koşulları (Apple Standart EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Gizlilik Politikası: https://bitlap.org/iAssets-privacy/
+Gizlilik Politikası: https://bitlap.org/iAssets/privacy/
 
 Bu yazılım açık kaynaklıdır. GitHub üzerinden öneri gönderin veya sorun bildirin.
 https://github.com/bitlap/iAssets

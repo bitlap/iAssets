@@ -1,4 +1,4 @@
-// Only the English root doubles as the automatic entry point.
+// The product and privacy roots each auto-select a language within their own directory.
 (() => {
   const key = 'iAssets.site.language';
   const folders = new Map([['en', ''], ['zh-Hans', 'zh-hans/'], ['zh-Hant', 'zh-hant/']]);

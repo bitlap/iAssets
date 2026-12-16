@@ -420,6 +420,14 @@ const Map<String, String> stringsNb = {
   "recordsEmptyDiv": "Ingen utbytte ennå",
   "recordsEmptyDivHint":
       "Åpne et aksjekort og velg {action} for å legge til utbytte",
+  "profitResetToday": "Nullstill dagens graf",
+  "profitResetTodayHint":
+      "Slett dagens punkter og start dagens resultat fra null med den nåværende verdien som utgangspunkt. Tidligere dager og handler beholdes. Endringen synkroniseres.",
+  "profitSelectPointHint":
+      "Trykk eller dra på diagrammet for å velge et punkt du vil slette",
+  "profitRemovePoint": "Slett valgt punkt",
+  "profitRemovePointHint":
+      "Bare dette punktet slettes. Dagens startverdi og øvrige punkter beholdes. Endringen synkroniseres.",
   "profitNoData": "Ingen data",
   "stockMarketTitle": "Aksjemarkedet",
   "filterMarketTitle": "Filtrer markedet",
@@ -557,15 +565,19 @@ const Map<String, String> stringsNb = {
   "assetRegionglobal": "Generelt",
   "assetRegionUS": "USA",
   "assetRegionHK": "Hong Kong",
-  "institution": "Bank eller lommebok",
-  "institutionOptional": "Bank eller lommebok (valgfritt)",
-  "institutionChoose": "Velg bank eller lommebok",
+  "institution": "Bank, lommebok eller megler",
+  "institutionOptional": "Bank, lommebok eller megler (valgfritt)",
+  "institutionChoose": "Velg tilbyder",
   "institutionRemove": "Fjern merking",
   "institutionHelp":
       "Vises bare når kategorien er utvidet. Navnet på eiendelen endres ikke.",
-  "institutionSearch": "Kinesisk eller engelsk navn eller forkortelse",
+  "institutionSearch": "Søk etter navn eller forkortelse",
   "institutionRecent": "Nylig brukt",
-  "institutionAll": "Alle banker og lommebøker",
+  "institutionAll": "Alle tilbydere",
+  "institutionBankType": "Bank",
+  "institutionWalletType": "Lommebok",
+  "institutionBrokerType": "Megler",
+  "institutionBrokers": "Meglere",
   "institutionResults": "Søkeresultater",
   "institutionEmpty": "Ingen treff. Prøv et annet navn eller en forkortelse.",
   "institutionSearchAll": "Søk i alle markeder",
@@ -593,7 +605,7 @@ const Map<String, String> stringsNb = {
   "backupExportDesc":
       "Eksporter alle posisjoner, poster og innstillinger som en JSON-fil",
   "backupImportDesc":
-      "Gjenopprett data fra en JSON-fil (overskriver gjeldende data)",
+      "Gjenoppretting fra JSON overskriver gjeldende data. Import av beholdninger nullstiller dagens graf.",
   "backupExportSuccess": "Eksporten var vellykket",
   "backupImportSuccess": "Importen var vellykket",
   "backupImportConfirm":

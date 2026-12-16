@@ -420,6 +420,14 @@ const Map<String, String> stringsDa = {
   "recordsEmptyDiv": "Intet udbytte endnu",
   "recordsEmptyDivHint":
       "Åbn et aktiekort, og vælg {action} for at tilføje udbytte",
+  "profitResetToday": "Nulstil dagens graf",
+  "profitResetTodayHint":
+      "Slet dagens punkter, og start dagens resultat fra nul med den aktuelle værdi som udgangspunkt. Tidligere dage og handler bevares. Ændringen synkroniseres.",
+  "profitSelectPointHint":
+      "Tryk eller træk på diagrammet for at vælge et punkt, der skal slettes",
+  "profitRemovePoint": "Slet det valgte punkt",
+  "profitRemovePointHint":
+      "Kun dette punkt slettes. Dagens startværdi og øvrige punkter bevares. Ændringen synkroniseres.",
   "profitNoData": "Ingen data",
   "stockMarketTitle": "Aktiemarkedet",
   "filterMarketTitle": "Filtermarked",
@@ -557,15 +565,19 @@ const Map<String, String> stringsDa = {
   "assetRegionglobal": "Generelt",
   "assetRegionUS": "USA",
   "assetRegionHK": "Hong Kong",
-  "institution": "Bank eller wallet",
-  "institutionOptional": "Bank eller wallet (valgfrit)",
-  "institutionChoose": "Vælg bank eller wallet",
+  "institution": "Bank, wallet eller mægler",
+  "institutionOptional": "Bank, wallet eller mægler (valgfrit)",
+  "institutionChoose": "Vælg udbyder",
   "institutionRemove": "Fjern mærkat",
   "institutionHelp":
       "Vises kun, når kategorien er foldet ud. Aktivets navn ændres ikke.",
-  "institutionSearch": "Kinesisk eller engelsk navn eller forkortelse",
+  "institutionSearch": "Søg på navn eller forkortelse",
   "institutionRecent": "Senest brugt",
-  "institutionAll": "Alle banker og wallets",
+  "institutionAll": "Alle udbydere",
+  "institutionBankType": "Bank",
+  "institutionWalletType": "Wallet",
+  "institutionBrokerType": "Mægler",
+  "institutionBrokers": "Mæglere",
   "institutionResults": "Søgeresultater",
   "institutionEmpty":
       "Ingen resultater. Prøv et andet navn eller en forkortelse.",
@@ -593,7 +605,8 @@ const Map<String, String> stringsDa = {
   "backupImport": "Importer data",
   "backupExportDesc":
       "Eksporter alle positioner, poster og indstillinger som en JSON-fil",
-  "backupImportDesc": "Gendan data fra en JSON-fil (overskriver aktuelle data)",
+  "backupImportDesc":
+      "Gendannelse fra JSON overskriver aktuelle data. Import af beholdninger nulstiller dagens graf.",
   "backupExportSuccess": "Eksporten lykkedes",
   "backupImportSuccess": "Importen lykkedes",
   "backupImportConfirm": "Import vil overskrive alle aktuelle data. Fortsætte?",

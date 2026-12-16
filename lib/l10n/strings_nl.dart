@@ -426,6 +426,14 @@ const Map<String, String> stringsNl = {
   "recordsEmptyDiv": "Nog geen dividenden",
   "recordsEmptyDivHint":
       "Open een aandelenkaart en kies {action} om een dividend toe te voegen",
+  "profitResetToday": "Grafiek van vandaag resetten",
+  "profitResetTodayHint":
+      "Wis alle punten van vandaag en begin de dagwinst of het dagverlies vanaf nul met de huidige waarde als uitgangspunt. Eerdere dagen en transacties blijven behouden. De wijziging wordt gesynchroniseerd.",
+  "profitSelectPointHint":
+      "Tik of sleep op de grafiek om een punt te selecteren dat je wilt verwijderen",
+  "profitRemovePoint": "Geselecteerd punt verwijderen",
+  "profitRemovePointHint":
+      "Alleen dit punt wordt verwijderd. De beginwaarde van vandaag en andere punten blijven behouden. De wijziging wordt gesynchroniseerd.",
   "profitNoData": "Geen gegevens",
   "stockMarketTitle": "Aandelenmarkt",
   "filterMarketTitle": "Filtermarkt",
@@ -563,15 +571,19 @@ const Map<String, String> stringsNl = {
   "assetRegionglobal": "Algemeen",
   "assetRegionUS": "Verenigde Staten",
   "assetRegionHK": "Hongkong",
-  "institution": "Bank of wallet",
-  "institutionOptional": "Bank of wallet (optioneel)",
-  "institutionChoose": "Kies een bank of wallet",
+  "institution": "Bank, wallet of broker",
+  "institutionOptional": "Bank, wallet of broker (optioneel)",
+  "institutionChoose": "Aanbieder kiezen",
   "institutionRemove": "Label verwijderen",
   "institutionHelp":
       "Alleen zichtbaar in een uitgeklapte categorie. De naam van de bezitting blijft gelijk.",
-  "institutionSearch": "Chinese of Engelse naam of afkorting",
+  "institutionSearch": "Zoek op naam of afkorting",
   "institutionRecent": "Recent gebruikt",
-  "institutionAll": "Alle banken en wallets",
+  "institutionAll": "Alle aanbieders",
+  "institutionBankType": "Bank",
+  "institutionWalletType": "Wallet",
+  "institutionBrokerType": "Broker",
+  "institutionBrokers": "Brokers",
   "institutionResults": "Zoekresultaten",
   "institutionEmpty": "Geen resultaat. Probeer een andere naam of afkorting.",
   "institutionSearchAll": "Alle markten doorzoeken",
@@ -599,7 +611,7 @@ const Map<String, String> stringsNl = {
   "backupExportDesc":
       "Exporteer alle posities, records en instellingen als JSON-bestand",
   "backupImportDesc":
-      "Gegevens herstellen uit een JSON-bestand (overschrijft huidige gegevens)",
+      "Herstellen uit JSON overschrijft de huidige gegevens. Posities importeren reset de grafiek van vandaag.",
   "backupExportSuccess": "Exporteren succesvol",
   "backupImportSuccess": "Importeren succesvol",
   "backupImportConfirm":

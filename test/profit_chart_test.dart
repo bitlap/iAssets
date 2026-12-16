@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/models/stock_model.dart';
+import 'package:assets/utils/trading_day_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
@@ -15,6 +17,97 @@ void main() {
           const MethodChannel('plugins.flutter.io/path_provider'),
           (call) async => '/tmp/iassets-tests',
         );
+  });
+
+  testWidgets('今日曲线菜单在各语言窄屏大字体下不挤占图表或增加高度', (tester) async {
+    tester.view.physicalSize = const Size(320, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(() => L10n.applyLanguage('zh'));
+    final now = DateTime.now();
+    final series = (
+      day: TradingDayUtil.tradingDayKey(now),
+      baseline: 3.0,
+      points: [ProfitSnapshot(time: now, totalProfit: 4)],
+    );
+    final chart = find.byType(ProfitChartWidget);
+    final menu = find.byKey(const ValueKey('profit-corrections'));
+    for (final lang in L10n.languages.keys) {
+      L10n.applyLanguage(lang);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(lang),
+          // Scale the Navigator overlay as well as the chart underneath it.
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(1.5)),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(28),
+              child: ProfitChartWidget(
+                todaySeries: series,
+                totalProfit: 4,
+                targetCurrency: 'USD',
+                onResetToday: () {},
+                onRemovePoint: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byIcon(Icons.expand_more));
+      await tester.pumpAndSettle();
+      final height = tester.getSize(chart).height;
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      final rows = find.byType(PopupMenuItem<VoidCallback>);
+      final hintWidth = tester.getSize(rows.first).width;
+      expect(find.text(L10n.t('profitSelectPointHint')), findsOneWidget);
+      expect(find.text(L10n.t('profitResetToday')), findsOneWidget);
+      await tester.tapAt(const Offset(1, 1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('profit-expanded-chart')));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(chart).height, height, reason: lang);
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      expect(
+        find.text(L10n.t('profitRemovePoint')),
+        findsOneWidget,
+        reason: lang,
+      );
+      final delete = find.text(L10n.t('profitRemovePoint'));
+      final reset = find.text(L10n.t('profitResetToday'));
+      final bounds = tester.getRect(rows.first);
+      expect(bounds.width, hintWidth, reason: lang);
+      expect(bounds.width, lessThanOrEqualTo(320 - 32), reason: lang);
+      for (final label in [delete, reset]) {
+        expect(
+          tester.widget<Text>(label).textAlign,
+          TextAlign.center,
+          reason: lang,
+        );
+        expect(
+          tester.getCenter(label).dx,
+          closeTo(bounds.center.dx, .5),
+          reason: lang,
+        );
+      }
+      if (lang == L10n.langZh) {
+        expect(
+          bounds.width,
+          closeTo(tester.getSize(reset).width + 24, 1),
+          reason: lang,
+        );
+      }
+      expect(tester.takeException(), isNull, reason: lang);
+      await tester.tapAt(const Offset(1, 1));
+      await tester.pumpAndSettle();
+    }
   });
 
   for (final brightness in Brightness.values) {

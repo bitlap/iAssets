@@ -102,7 +102,7 @@ class ReleaseNotesTests(unittest.TestCase):
 
     def test_missing_privacy_link_is_rejected(self):
         path = checker.product_path('ja')
-        path.write_text(path.read_text().replace('https://bitlap.org/iAssets-privacy/', ''))
+        path.write_text(path.read_text().replace('https://bitlap.org/iAssets/privacy/', ''))
         with self.assertRaisesRegex(ValueError, 'missing privacy link'):
             checker.validate('2.2.0')
 

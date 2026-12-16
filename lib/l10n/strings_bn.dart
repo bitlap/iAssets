@@ -419,6 +419,14 @@ const Map<String, String> stringsBn = {
   "recordsEmptyOpHint": "আপনার প্রথম ক্রয় বা বিক্রয় বাণিজ্য যোগ করুন",
   "recordsEmptyDiv": "এখনও কোন লভ্যাংশ",
   "recordsEmptyDivHint": "শেয়ার কার্ড খুলে লভ্যাংশ যোগ করতে {action} বেছে নিন",
+  "profitResetToday": "আজকের চার্ট রিসেট করুন",
+  "profitResetTodayHint":
+      "আজকের সব বিন্দু মুছে বর্তমান মানের ভিত্তিতে আজকের লাভ বা ক্ষতি শূন্য থেকে শুরু করুন। আগের দিনের চার্ট ও লেনদেন থাকবে। পরিবর্তনটি সিঙ্ক হবে।",
+  "profitSelectPointHint":
+      "মুছতে চান এমন একটি বিন্দু বেছে নিতে চার্টে ট্যাপ করুন বা আঙুল টেনে নিন",
+  "profitRemovePoint": "নির্বাচিত বিন্দু মুছুন",
+  "profitRemovePointHint":
+      "শুধু এই বিন্দুটি মুছবে। আজকের শুরুর মান ও বাকি বিন্দুগুলো থাকবে। পরিবর্তনটি সিঙ্ক হবে।",
   "profitNoData": "কোন তথ্য নেই",
   "stockMarketTitle": "স্টক মার্কেট",
   "filterMarketTitle": "ফিল্টার মার্কেট",
@@ -554,14 +562,18 @@ const Map<String, String> stringsBn = {
   "assetRegionglobal": "সাধারণ",
   "assetRegionUS": "মার্কিন যুক্তরাষ্ট্র",
   "assetRegionHK": "হংকং",
-  "institution": "ব্যাংক বা ওয়ালেট",
-  "institutionOptional": "ব্যাংক বা ওয়ালেট (ঐচ্ছিক)",
-  "institutionChoose": "ব্যাংক বা ওয়ালেট বেছে নিন",
+  "institution": "ব্যাংক, ওয়ালেট বা ব্রোকার",
+  "institutionOptional": "ব্যাংক, ওয়ালেট বা ব্রোকার (ঐচ্ছিক)",
+  "institutionChoose": "প্রতিষ্ঠান বেছে নিন",
   "institutionRemove": "লেবেল সরান",
   "institutionHelp": "শুধু বিভাগ খুললে দেখা যায়। সম্পদের নাম বদলায় না।",
-  "institutionSearch": "চীনা বা ইংরেজি নাম বা সংক্ষিপ্ত নাম",
+  "institutionSearch": "নাম বা সংক্ষিপ্ত নাম দিয়ে খুঁজুন",
   "institutionRecent": "সম্প্রতি ব্যবহৃত",
-  "institutionAll": "সব ব্যাংক ও ওয়ালেট",
+  "institutionAll": "সব প্রতিষ্ঠান",
+  "institutionBankType": "ব্যাংক",
+  "institutionWalletType": "ওয়ালেট",
+  "institutionBrokerType": "ব্রোকার",
+  "institutionBrokers": "ব্রোকার",
   "institutionResults": "অনুসন্ধানের ফলাফল",
   "institutionEmpty": "কিছু মেলেনি। অন্য নাম বা সংক্ষিপ্ত নাম চেষ্টা করুন।",
   "institutionSearchAll": "সব বাজারে খুঁজুন",
@@ -589,7 +601,7 @@ const Map<String, String> stringsBn = {
   "backupExportDesc":
       "একটি JSON ফাইল হিসাবে সমস্ত অবস্থান, রেকর্ড এবং সেটিংস রপ্তানি করুন৷",
   "backupImportDesc":
-      "একটি JSON ফাইল থেকে ডেটা পুনরুদ্ধার করুন (বর্তমান ডেটা ওভাররাইট করে)",
+      "JSON থেকে পুনরুদ্ধার করলে বর্তমান ডেটা বদলে যাবে। হোল্ডিং আমদানি করলে আজকের চার্ট নতুন করে শুরু হবে।",
   "backupExportSuccess": "রপ্তানি সফল",
   "backupImportSuccess": "আমদানি সফল",
   "backupImportConfirm":

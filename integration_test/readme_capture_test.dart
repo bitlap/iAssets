@@ -9,6 +9,7 @@ import 'package:assets/services/exchange_rate_service.dart';
 import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/services/deposit_reminders.dart';
 import 'package:assets/widgets/asset/reminder_page.dart';
+import 'package:assets/widgets/asset/institution_picker.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
@@ -231,6 +232,14 @@ void main() {
               await tester.tap(cash);
               await tester.pumpAndSettle();
             }
+            // Keep bank, wallet and brokerage examples in the visible cash rows.
+            final visible = tester.widgetList<InstitutionIcon>(
+              find.byType(InstitutionIcon).hitTestable(),
+            );
+            expect(
+              visible.map((icon) => icon.item.id),
+              containsAll(['CHASE', 'WECHATPAY', 'FUTU']),
+            );
             await capture('$prefix-light-assets');
             if (review && !inlineHistory) {
               final history = find.byKey(const ValueKey('asset-activity'));

@@ -1,5 +1,5 @@
-• Per ogni tipo di attività cerca una banca o un portafoglio per nome o sigla. Espandi la categoria e controlla icona e nome.
-• Cambia o togli l’etichetta. Controlla la cronologia e verifica che il nome e l’importo dell’attività non cambino.
+• Filtra banche, portafogli e intermediari per area. Cerca per nome locale o sigla e verifica l’icona e il nome accanto all’attività.
+• Cambia lingua. I titoli e le aree devono cambiare e i sottotitoli restare in inglese. Cancella la ricerca e verifica l’ordine per nome inglese.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

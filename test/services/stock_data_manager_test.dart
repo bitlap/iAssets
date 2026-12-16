@@ -49,6 +49,40 @@ void main() {
 
   tearDown(() => L10n.applyLanguage('zh'));
 
+  test('持仓缺价、无效价格、交易冲突或缺汇率时跳过曲线采样', () {
+    final a = stock(symbol: 'A');
+    final b = stock(symbol: 'B');
+    StockQuote quote(double value, {String currency = 'USD'}) => StockQuote(
+      code: 'A',
+      name: 'A',
+      market: 'US',
+      currency: currency,
+      currentPrice: value,
+      changePercent: 0,
+    );
+    final quotes = {a.secid: quote(10)};
+    expect(StockDataManager.canSample([a, b], quotes), isFalse);
+    expect(
+      StockDataManager.canSample([a], {a.secid: quote(double.nan)}),
+      isFalse,
+    );
+    expect(StockDataManager.canSample([a], {a.secid: quote(0)}), isFalse);
+    expect(
+      StockDataManager.canSample([a], {a.secid: quote(1, currency: 'ZZZ')}),
+      isFalse,
+    );
+    expect(
+      StockDataManager.canSample([a.copyWith(hasTradeConflict: true)], quotes),
+      isFalse,
+    );
+    expect(
+      StockDataManager.canSample([a, stock(custom: true)], quotes),
+      isTrue,
+    );
+    expect(StockDataManager.canSample([a, stock(shares: 0)], quotes), isTrue);
+    expect(StockDataManager.canSample([], {}), isFalse);
+  });
+
   test('简体中文刷新行情不补名，保留已有英文名', () async {
     L10n.applyLanguage(L10n.langZh);
     var requests = 0;

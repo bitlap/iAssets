@@ -1,5 +1,5 @@
-• Para cada tipo de ativo, procure um banco ou carteira por nome ou sigla. Expanda a categoria e confirme o ícone e o nome.
-• Altere ou remova a identificação. Consulte o histórico e confirme que o nome e o montante do ativo se mantêm.
+• Filtre bancos, carteiras e corretoras por região. Pesquise pelo nome local ou pela sigla e verifique o ícone e a identificação junto ao nome do ativo.
+• Altere o idioma. Os títulos e as regiões devem mudar e os subtítulos manter-se em inglês. Limpe a pesquisa e verifique a ordenação pelos nomes em inglês.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

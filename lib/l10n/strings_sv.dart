@@ -422,6 +422,14 @@ const Map<String, String> stringsSv = {
   "recordsEmptyDiv": "Ingen utdelning ännu",
   "recordsEmptyDivHint":
       "Öppna ett aktiekort och välj {action} för att lägga till utdelning",
+  "profitResetToday": "Återställ dagens diagram",
+  "profitResetTodayHint":
+      "Ta bort dagens punkter och börja räkna dagens resultat från noll med det aktuella värdet som utgångspunkt. Tidigare dagar och affärer sparas. Ändringen synkroniseras.",
+  "profitSelectPointHint":
+      "Tryck eller dra på diagrammet för att välja en punkt att ta bort",
+  "profitRemovePoint": "Ta bort markerad punkt",
+  "profitRemovePointHint":
+      "Bara denna punkt tas bort. Dagens startvärde och övriga punkter sparas. Ändringen synkroniseras.",
   "profitNoData": "Inga data",
   "stockMarketTitle": "Börsen",
   "filterMarketTitle": "Filtermarknad",
@@ -560,15 +568,19 @@ const Map<String, String> stringsSv = {
   "assetRegionglobal": "Allmänt",
   "assetRegionUS": "USA",
   "assetRegionHK": "Hong Kong",
-  "institution": "Bank eller plånbok",
-  "institutionOptional": "Bank eller plånbok (valfritt)",
-  "institutionChoose": "Välj bank eller plånbok",
+  "institution": "Bank, plånbok eller mäklare",
+  "institutionOptional": "Bank, plånbok eller mäklare (valfritt)",
+  "institutionChoose": "Välj leverantör",
   "institutionRemove": "Ta bort etikett",
   "institutionHelp":
       "Visas bara när kategorin är utfälld. Tillgångens namn ändras inte.",
-  "institutionSearch": "Kinesiskt eller engelskt namn eller förkortning",
+  "institutionSearch": "Sök på namn eller förkortning",
   "institutionRecent": "Nyligen använda",
-  "institutionAll": "Alla banker och plånböcker",
+  "institutionAll": "Alla leverantörer",
+  "institutionBankType": "Bank",
+  "institutionWalletType": "Plånbok",
+  "institutionBrokerType": "Mäklare",
+  "institutionBrokers": "Mäklare",
   "institutionResults": "Sökresultat",
   "institutionEmpty":
       "Inga träffar. Prova ett annat namn eller en förkortning.",
@@ -597,7 +609,7 @@ const Map<String, String> stringsSv = {
   "backupExportDesc":
       "Exportera alla positioner, poster och inställningar som en JSON-fil",
   "backupImportDesc":
-      "Återställ data från en JSON-fil (skriver över aktuell data)",
+      "Återställning från JSON skriver över aktuella data. Import av innehav återställer dagens diagram.",
   "backupExportSuccess": "Exporten lyckades",
   "backupImportSuccess": "Importen lyckades",
   "backupImportConfirm":

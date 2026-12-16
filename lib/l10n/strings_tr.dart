@@ -423,6 +423,14 @@ const Map<String, String> stringsTr = {
   "recordsEmptyDiv": "Henüz temettü yok",
   "recordsEmptyDivHint":
       "Hisse kartını açın ve temettü eklemek için {action} seçin",
+  "profitResetToday": "Bugünkü grafiği sıfırla",
+  "profitResetTodayHint":
+      "Bugünkü noktaları silip güncel değeri temel alarak bugünkü kâr ve zararı sıfırdan başlatır. Önceki günler ve işlemler korunur. Değişiklik eşzamanlanır.",
+  "profitSelectPointHint":
+      "Silinecek noktayı seçmek için grafiğe dokunun veya parmağınızı kaydırın",
+  "profitRemovePoint": "Seçili noktayı sil",
+  "profitRemovePointHint":
+      "Yalnızca bu nokta silinir. Bugünün başlangıç değeri ve diğer noktalar korunur. Değişiklik eşzamanlanır.",
   "profitNoData": "Veri yok",
   "stockMarketTitle": "Hisse Senedi Piyasası",
   "filterMarketTitle": "Filtre Pazarı",
@@ -558,15 +566,19 @@ const Map<String, String> stringsTr = {
   "assetRegionglobal": "Genel",
   "assetRegionUS": "Amerika Birleşik Devletleri",
   "assetRegionHK": "Hong Kong",
-  "institution": "Banka veya cüzdan",
-  "institutionOptional": "Banka veya cüzdan (isteğe bağlı)",
-  "institutionChoose": "Banka veya cüzdan seçin",
+  "institution": "Banka, cüzdan veya aracı kurum",
+  "institutionOptional": "Banka, cüzdan veya aracı kurum (isteğe bağlı)",
+  "institutionChoose": "Kurum seçin",
   "institutionRemove": "Etiketi kaldır",
   "institutionHelp":
       "Yalnızca kategori açıldığında görünür. Varlığın adı değişmez.",
-  "institutionSearch": "Çince veya İngilizce ad ya da kısaltma",
+  "institutionSearch": "Ad veya kısaltma ara",
   "institutionRecent": "Son kullanılanlar",
-  "institutionAll": "Tüm bankalar ve cüzdanlar",
+  "institutionAll": "Tüm kurumlar",
+  "institutionBankType": "Banka",
+  "institutionWalletType": "Cüzdan",
+  "institutionBrokerType": "Aracı kurum",
+  "institutionBrokers": "Aracı kurumlar",
   "institutionResults": "Arama sonuçları",
   "institutionEmpty": "Eşleşme yok. Başka bir ad veya kısaltma deneyin.",
   "institutionSearchAll": "Tüm piyasalarda ara",
@@ -594,7 +606,7 @@ const Map<String, String> stringsTr = {
   "backupExportDesc":
       "Tüm pozisyonları, kayıtları ve ayarları JSON dosyası olarak dışa aktarın",
   "backupImportDesc":
-      "JSON dosyasından verileri geri yükleyin (geçerli verilerin üzerine yazar)",
+      "JSON dosyasından geri yükleme mevcut verilerin üzerine yazar. Pozisyonları içe aktarmak bugünkü grafiği sıfırlar.",
   "backupExportSuccess": "Dışa aktarma başarılı",
   "backupImportSuccess": "İçe aktarma başarılı",
   "backupImportConfirm":

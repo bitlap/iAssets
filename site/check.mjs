@@ -34,7 +34,12 @@ async function checkLanguages(errors) {
     };
     const suffix = '?utm_source=test#features';
     await visit(suffix, expected, folders[expected] + suffix);
+    await visit('privacy/' + suffix, expected, 'privacy/' + folders[expected] + suffix);
     if (locale === 'zh-TW') {
+      await page.locator('nav a[lang="zh-Hans"]').click();
+      await visit('privacy/', 'zh-Hans', 'privacy/zh-hans/');
+      await visit('privacy/?lang=en', 'en');
+      await visit('zh-hant/', 'zh-Hant');
       await select('zh-Hans');
       await visit('', 'zh-Hans', 'zh-hans/');
       await visit('zh-hant/', 'zh-Hant');
@@ -52,6 +57,9 @@ async function checkLanguages(errors) {
       await visit('', 'zh-Hans', 'zh-hans/');
       await select('en');
       await select('zh-Hant');
+      await visit('privacy/', 'zh-Hans', 'privacy/zh-hans/');
+      await page.locator('nav a[lang="en"]').click();
+      assert.equal(page.url(), origin + 'privacy/?lang=en');
     }
     await page.close();
   }
@@ -60,6 +68,11 @@ async function checkLanguages(errors) {
   assert.equal(await plain.locator('html').getAttribute('lang'), 'en');
   await plain.locator('nav a[lang="zh-Hans"]').click();
   assert.equal(plain.url(), origin + 'zh-hans/');
+  await plain.locator('footer a').last().click();
+  assert.equal(plain.url(), origin + 'privacy/zh-hans/');
+  await plain.locator('nav a[lang="zh-Hant"]').click();
+  assert.equal(plain.url(), origin + 'privacy/zh-hant/');
+  assert.equal(await plain.locator('article h2').count(), 10);
   await plain.close();
   console.log('Language routing, manual preference, direct links and fallbacks passed');
 }
@@ -82,7 +95,8 @@ try {
   const sitemap = await page.request.get(origin + 'sitemap.xml');
   assert.equal(sitemap.status(), 200);
   assert.deepEqual(Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]),
-    paths.map(p => base + p));
+    paths.flatMap(p => [base + p, base + 'privacy/' + p]));
+  const layouts = [[320,700,'light'],[390,844,'dark'],[1280,920,'light']];
   for (const [code, lang] of Object.entries(locales)) {
     await page.goto(origin + lang);
     assert.equal(await page.locator('html').getAttribute('lang'), code);
@@ -90,7 +104,8 @@ try {
     for (const [locale, folder] of Object.entries({...locales, 'x-default': ''})) {
       assert.equal(await page.locator(`link[hreflang="${locale}"]`).getAttribute('href'), base + folder);
     }
-    assert.equal(await page.locator('footer a').getAttribute('href'), 'https://bitlap.org/iAssets-privacy/');
+    const privacy = origin + 'privacy/' + (lang || '?lang=en');
+    assert.equal(await page.locator('footer a').last().evaluate(a => a.href), privacy);
     assert.equal(await page.locator('meta[name="apple-itunes-app"]').getAttribute('content'), 'app-id=6790114856');
     assert.deepEqual(await page.locator('nav a').evaluateAll(nodes => nodes.map(a => a.href)), paths.map(p => origin+(p || '?lang=en')));
     assert.deepEqual(await page.locator('.download').evaluateAll(nodes => nodes.map(a => a.href)), Array(2).fill('https://apps.apple.com/app/id6790114856'));
@@ -99,17 +114,27 @@ try {
     assert.equal(await page.locator('script[src],input,form').count(), 0);
     assert.equal(await page.locator('script').count(), 1);
     const sections = page.locator('summary');
-    assert.equal(await sections.count(), 7);
-    for (const [width, height, colorScheme] of [[320,700,'light'],[390,844,'dark'],[1280,920,'light']]) {
+    const scenes = ['assets','analysis-calendar','stocks','analysis-holdings','analysis-annual','currency','reminders','crypto'];
+    const prefix = {en:'en','zh-Hans':'zh','zh-Hant':'zh-hant'}[code];
+    assert.equal(await sections.count(), scenes.length);
+    assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-assets.webp');
+    for (const [width, height, colorScheme] of layouts) {
       await page.setViewportSize({width, height});
       await page.emulateMedia({colorScheme});
       assert.ok(await source.isVisible());
       const link = await source.boundingBox();
       assert.ok(link.x >= 0 && link.x + link.width <= width && link.height >= 44);
-      for (const index of [1,2,3,4,5,6,0]) {
+      for (let step = 1; step <= scenes.length; step++) {
+        const index = step % scenes.length;
         await sections.nth(index).click();
         assert.equal(await page.locator('details[open]').count(), 1);
-        await page.locator('details[open] img').evaluate(img => img.decode());
+        const preview = page.locator('details[open] a.device');
+        const expected = origin + 'media/' + prefix + '-light-' + scenes[index] + '.webp';
+        assert.equal(await preview.evaluate(a => a.href), expected);
+        assert.equal(await preview.locator('img').evaluate(async img => {
+          await img.decode();
+          return img.currentSrc;
+        }), expected);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), lang+width);
       }
       await page.evaluate(() => Promise.all([...document.querySelectorAll('.art img')].map(image => image.decode())));
@@ -117,9 +142,37 @@ try {
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       await page.screenshot({path:dir+'/'+(lang.slice(0,-1)||'en')+'-'+width+'.png', fullPage:true});
     }
+    await page.locator('footer a').last().click();
+    assert.equal(page.url(), privacy);
+    assert.equal(await page.locator('html').getAttribute('lang'), code);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), base + 'privacy/' + lang);
+    assert.deepEqual(await page.locator('nav a').evaluateAll(nodes => nodes.map(a => a.href)),
+      paths.map(p => origin + 'privacy/' + (p || '?lang=en')));
+    for (const [locale, folder] of Object.entries({...locales, 'x-default': ''})) {
+      assert.equal(await page.locator(`link[hreflang="${locale}"]`).getAttribute('href'), base + 'privacy/' + folder);
+    }
+    assert.equal(await page.locator('article h1').count(), 1);
+    const ids = await page.locator('article h2').evaluateAll(nodes => nodes.map(n => '#' + n.id));
+    assert.equal(ids.length, 10);
+    assert.deepEqual(await page.locator('aside a').evaluateAll(nodes => nodes.map(n => n.hash)), ids);
+    assert.equal(await page.locator('.contact a').getAttribute('href'), 'mailto:dreamylost@outlook.com');
+    assert.equal(await page.locator('article a[href^="https://"]').count(), 5);
+    for (const [width, height, colorScheme] of layouts) {
+      await page.setViewportSize({width, height});
+      await page.emulateMedia({colorScheme});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.ok(await page.locator('article').isVisible());
+      await page.screenshot({path:dir+'/privacy-'+(lang.slice(0,-1)||'en')+'-'+width+'.png'});
+    }
+    await page.locator('aside a[href="#retention"]').click();
+    assert.equal(new URL(page.url()).hash, '#retention');
+    await page.locator('footer a').last().click();
+    assert.equal(new URL(page.url()).hash, '#top');
+    await page.locator('header a.brand').click();
+    assert.equal(page.url(), origin + (lang || '?lang=en'));
   }
   assert.deepEqual(errors, []);
-  console.log('3 pages, 9 layouts, 63 feature selections passed');
+  console.log('6 pages, 18 layouts, privacy navigation, 72 feature selections and full-size links passed');
 } finally {
   await browser.close();
 }

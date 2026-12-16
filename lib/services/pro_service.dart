@@ -46,7 +46,7 @@ class ProService extends ChangeNotifier {
   static const legacyCutoff = String.fromEnvironment('PRO_LEGACY_CUTOFF');
   static const privacyUrl = String.fromEnvironment(
     'PRO_PRIVACY_URL',
-    defaultValue: 'https://bitlap.org/iAssets-privacy/',
+    defaultValue: 'https://bitlap.org/iAssets/privacy/',
   );
 
   ProService({

@@ -15,7 +15,7 @@ iAssets: מעקב נכסים
 • השתמשו בתכונות הבסיס בחינם או פתחו את Pro במינוי או ברכישה חד-פעמית לכל החיים. המדריך כולל תיק הדגמה שאפשר לצאת ממנו בכל עת; התרגול אינו משנה את הנכסים האמיתיים שלך.
 
 תנאי שימוש (EULA הסטנדרטי של Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-מדיניות פרטיות: https://bitlap.org/iAssets-privacy/
+מדיניות פרטיות: https://bitlap.org/iAssets/privacy/
 
 זוהי תוכנה בקוד פתוח. אפשר לשלוח הצעות או לדווח על בעיות ב-GitHub.
 https://github.com/bitlap/iAssets

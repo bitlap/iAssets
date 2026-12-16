@@ -1,5 +1,5 @@
-• En cada tipo de activo, busca un banco o monedero por nombre o siglas. Despliega la categoría y revisa el icono y el nombre.
-• Cambia o quita la etiqueta. Revisa el historial y comprueba que el nombre y el importe del activo no cambien.
+• Filtra bancos, monederos y brókeres por región. Busca por nombre local o abreviatura y comprueba el icono y la etiqueta junto al nombre del activo.
+• Cambia de idioma. Los títulos y las regiones deben cambiar y los subtítulos seguir en inglés. Borra la búsqueda y comprueba el orden por nombre en inglés.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

@@ -1,4 +1,5 @@
 import 'package:assets/utils/custom_stock_image.dart';
+import 'package:assets/utils/trading_day_util.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/stock_data_manager.dart';
 import 'package:assets/utils/stock_calculator.dart';
@@ -113,8 +114,44 @@ void main() {
     },
   );
 
+  test('旧股票备份导入后首笔有效行情重新起算，回滚完整还原日内记录', () async {
+    await IcloudStorage.recordProfitIfNeeded(100, 'USD');
+    await IcloudStorage.recordProfitIfNeeded(104, 'USD');
+    final original = await IcloudStorage.exportProfitHistory();
+    expect(
+      await BackupService.importAll(bundle('NEW', 100), throwOnError: true),
+      isTrue,
+    );
+    expect((await IcloudStorage.loadTodayProfit()).points, isEmpty);
+    expect(await IcloudStorage.loadTodayBaseline(), isNull);
+    await IcloudStorage.recordProfitIfNeeded(double.nan, 'USD');
+    expect(await IcloudStorage.loadTodayBaseline(), isNull);
+    await IcloudStorage.recordProfitIfNeeded(20, 'USD');
+    final today = await IcloudStorage.loadTodayProfit();
+    expect(today.day, TradingDayUtil.tradingDayKey(DateTime.now()));
+    expect(today.baseline, 20);
+    expect(today.points.single.totalProfit, 20);
+    expect(await BackupService.rollbackFromBackup(throwOnError: true), isTrue);
+    expect(await IcloudStorage.exportProfitHistory(), original);
+  });
+
+  test('单独导入设置或资产不清除日内曲线', () async {
+    await IcloudStorage.recordProfitIfNeeded(100, 'USD');
+    final original = await IcloudStorage.exportProfitHistory();
+    for (final field in ['settings', 'assets']) {
+      expect(
+        await BackupService.importAll({
+          'version': 1,
+          field: bundle('NEW', 5)[field],
+        }, throwOnError: true),
+        isTrue,
+      );
+      expect(await IcloudStorage.exportProfitHistory(), original);
+    }
+  });
+
   test(
-    'profit history backup restores all types; old backups leave history intact',
+    'external backup restores daily history only, even for legacy intraday data',
     () async {
       final profit = {
         'daily': [
@@ -129,7 +166,8 @@ void main() {
       };
       await IcloudStorage.importProfitHistory(profit);
       final backup = await BackupService.exportAll();
-      expect(backup['profitHistory'], profit);
+      final portable = {...profit, 'intraday': [], 'baselines': []};
+      expect(backup['profitHistory'], portable);
       expect((backup['syncRecovery'] as Map).containsKey('profits'), isTrue);
       await IcloudStorage.importProfitHistory({
         'daily': [],
@@ -137,9 +175,19 @@ void main() {
         'baselines': [],
       });
       expect(await BackupService.importAll(backup, throwOnError: true), isTrue);
-      expect(await IcloudStorage.exportProfitHistory(), profit);
+      expect(await IcloudStorage.exportProfitHistory(), portable);
+      await IcloudStorage.recordProfitIfNeeded(100, 'USD');
+      expect(
+        await BackupService.importAll({
+          ...backup,
+          'profitHistory': profit,
+        }, throwOnError: true),
+        isTrue,
+      );
+      expect(await IcloudStorage.exportProfitHistory(), portable);
+      await IcloudStorage.recordProfitIfNeeded(100, 'USD');
       expect(await BackupService.importAll(bundle('OLD', 20)), isTrue);
-      expect(await IcloudStorage.exportProfitHistory(), profit);
+      expect(await IcloudStorage.exportProfitHistory(), portable);
       final rollback = File('${dir.path}/backup.bak');
       final previous = await rollback.readAsString();
       expect(
@@ -150,7 +198,7 @@ void main() {
         isFalse,
       );
       expect(await rollback.readAsString(), previous);
-      expect(await IcloudStorage.exportProfitHistory(), profit);
+      expect(await IcloudStorage.exportProfitHistory(), portable);
     },
   );
 

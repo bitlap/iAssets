@@ -15,7 +15,7 @@ iAssets: ติดตามสินทรัพย์
 • ใช้คุณสมบัติพื้นฐานฟรี หรือปลดล็อค Pro ด้วยการสมัครสมาชิกหรือซื้อครั้งเดียวตลอดชีพ คู่มือมีพอร์ตสาธิตที่ออกได้ทุกเมื่อ การฝึกใช้งานไม่เปลี่ยนแปลงสินทรัพย์จริงของคุณ
 
 ข้อกำหนดการใช้งาน (EULA มาตรฐานของ Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-นโยบายความเป็นส่วนตัว: https://bitlap.org/iAssets-privacy/
+นโยบายความเป็นส่วนตัว: https://bitlap.org/iAssets/privacy/
 
 ซอฟต์แวร์นี้เป็นโอเพนซอร์ส ส่งข้อเสนอแนะหรือรายงานปัญหาได้ที่ GitHub
 https://github.com/bitlap/iAssets

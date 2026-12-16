@@ -7,6 +7,7 @@ import 'package:workmanager/workmanager.dart';
 import '../config/app_config.dart';
 import '../services/settings_service.dart';
 import '../services/stock_data_manager.dart';
+import '../services/icloud_storage.dart';
 import '../services/stock_quote_service.dart';
 import '../services/exchange_rate_service.dart';
 import '../utils/stock_calculator.dart';
@@ -30,10 +31,14 @@ Future<void> updateBackgroundProfit({
   StockQuoteService? quoteService,
   CorporateActionService? corporateActionService,
 }) async {
-  final data = await StockDataManager.loadStocks();
-  var stocks = data.$1;
-  final records = data.$2;
-  final dividendRecords = data.$3;
+  final startedAt = DateTime.now();
+  final data = await IcloudStorage.loadStockSnapshot();
+  final records = data.operations;
+  final dividendRecords = data.dividends;
+  var stocks = data.stocks
+      .map((s) => StockDataManager.recalculateStock(s, records[s.symbol]))
+      .toList();
+  if (!stocks.any((s) => s.shares > 0)) return;
   final actions = corporateActionService ?? CorporateActionService();
   try {
     if (!await actions.canRecordPerformance(stocks, records)) {
@@ -49,6 +54,7 @@ Future<void> updateBackgroundProfit({
       quoteService ?? StockQuoteService(),
       stocks,
     );
+    if (!StockDataManager.canSample(stocks, quotes)) return;
     stocks = StockDataManager.applyQuotes(stocks, quotes, records);
   }
   final currency = await _readCurrency();
@@ -58,10 +64,12 @@ Future<void> updateBackgroundProfit({
     dividendRecords,
     currency,
   );
-  await StockDataManager.recordProfitIfNeeded(
+  await IcloudStorage.recordProfitIfNeeded(
     summary.totalProfit -
         StockCalculator.performanceAdjustment(stocks, records, currency),
     currency,
+    backgroundSource: data,
+    startedAt: startedAt,
   );
   debugPrint(
     '[${DateTime.now().toString().substring(11, 19)}][WorkManager] ===> 后台任务执行成功 totalProfit: ${summary.totalProfit} ($currency)',

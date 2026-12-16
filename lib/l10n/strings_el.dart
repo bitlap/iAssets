@@ -428,6 +428,14 @@ const Map<String, String> stringsEl = {
   "recordsEmptyDiv": "Δεν υπάρχουν ακόμη μερίσματα",
   "recordsEmptyDivHint":
       "Ανοίξτε την κάρτα μετοχής και επιλέξτε {action} για προσθήκη μερίσματος",
+  "profitResetToday": "Επαναφορά σημερινού γραφήματος",
+  "profitResetTodayHint":
+      "Διαγράφονται τα σημερινά σημεία και το αποτέλεσμα της ημέρας ξεκινά από το μηδέν με βάση την τρέχουσα τιμή. Οι προηγούμενες ημέρες και οι συναλλαγές διατηρούνται. Η αλλαγή συγχρονίζεται.",
+  "profitSelectPointHint":
+      "Πατήστε ή σύρετε στο γράφημα για να επιλέξετε σημείο προς διαγραφή",
+  "profitRemovePoint": "Διαγραφή επιλεγμένου σημείου",
+  "profitRemovePointHint":
+      "Διαγράφεται μόνο αυτό το σημείο. Η αρχική τιμή της ημέρας και τα υπόλοιπα σημεία διατηρούνται. Η αλλαγή συγχρονίζεται.",
   "profitNoData": "Δεν υπάρχουν δεδομένα",
   "stockMarketTitle": "Χρηματιστήριο",
   "filterMarketTitle": "Αγορά φίλτρων",
@@ -566,15 +574,19 @@ const Map<String, String> stringsEl = {
   "assetRegionglobal": "Στρατηγός",
   "assetRegionUS": "Ηνωμένες Πολιτείες",
   "assetRegionHK": "Χονγκ Κονγκ",
-  "institution": "Τράπεζα ή πορτοφόλι",
-  "institutionOptional": "Τράπεζα ή πορτοφόλι (προαιρετικό)",
-  "institutionChoose": "Επιλογή τράπεζας ή πορτοφολιού",
+  "institution": "Τράπεζα, πορτοφόλι ή χρηματιστής",
+  "institutionOptional": "Τράπεζα, πορτοφόλι ή χρηματιστής (προαιρετικό)",
+  "institutionChoose": "Επιλογή παρόχου",
   "institutionRemove": "Αφαίρεση ετικέτας",
   "institutionHelp":
       "Εμφανίζεται όταν ανοίγετε την κατηγορία. Το όνομα του στοιχείου δεν αλλάζει.",
-  "institutionSearch": "Κινεζικό ή αγγλικό όνομα ή συντομογραφία",
+  "institutionSearch": "Αναζήτηση με όνομα ή συντομογραφία",
   "institutionRecent": "Πρόσφατα",
-  "institutionAll": "Όλες οι τράπεζες και τα πορτοφόλια",
+  "institutionAll": "Όλοι οι πάροχοι",
+  "institutionBankType": "Τράπεζα",
+  "institutionWalletType": "Πορτοφόλι",
+  "institutionBrokerType": "Χρηματιστηριακή εταιρεία",
+  "institutionBrokers": "Χρηματιστηριακές εταιρείες",
   "institutionResults": "Αποτελέσματα",
   "institutionEmpty":
       "Δεν βρέθηκε αποτέλεσμα. Δοκιμάστε άλλο όνομα ή συντομογραφία.",
@@ -603,7 +615,7 @@ const Map<String, String> stringsEl = {
   "backupExportDesc":
       "Εξάγετε όλες τις θέσεις, τις εγγραφές και τις ρυθμίσεις ως αρχείο JSON",
   "backupImportDesc":
-      "Επαναφορά δεδομένων από αρχείο JSON (αντικαθιστά τα τρέχοντα δεδομένα)",
+      "Η επαναφορά από JSON αντικαθιστά τα τρέχοντα δεδομένα. Η εισαγωγή θέσεων επαναφέρει το σημερινό γράφημα.",
   "backupExportSuccess": "Επιτυχής εξαγωγή",
   "backupImportSuccess": "Επιτυχής εισαγωγή",
   "backupImportConfirm":

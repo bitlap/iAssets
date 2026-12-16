@@ -275,7 +275,7 @@ def main():
     if action == 'metadata':
         version, build = metadata(Path('pubspec.yaml').read_text(), os.environ['GITHUB_REF'], os.environ['GITHUB_RUN_NUMBER'])
         write_env({'BUILD_NAME': version, 'BUILD_NUMBER': build, 'PRO_LEGACY_CUTOFF': CUTOFF,
-                   'PRO_PRIVACY_URL': 'https://bitlap.org/iAssets-privacy/'})
+                   'PRO_PRIVACY_URL': 'https://bitlap.org/iAssets/privacy/'})
         print(f'构建版本：{version} ({build})')
     elif action == 'setup':
         setup()

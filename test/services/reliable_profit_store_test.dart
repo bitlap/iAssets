@@ -23,6 +23,21 @@ void main() {
   });
   tearDown(() => root.delete(recursive: true));
 
+  test('删除与重置通过设备副本同步，旧基线无法覆盖新起点', () async {
+    one.cloudDirectory = two.cloudDirectory = cloud.path;
+    await one.record(20);
+    await one.record(999);
+    final original = await one.record(25);
+    await two.removePoint(original.points[1], 20);
+    expect((await one.today()).points.map((p) => p.totalProfit), [20, 25]);
+    final reset = (day: original.day, baseline: 20.0);
+    await two.record(25, reset: reset);
+    await expectLater(one.record(40, reset: reset), throwsStateError);
+    final synced = await one.today();
+    expect(synced.baseline, 25);
+    expect(synced.points.single.totalProfit, 25);
+  });
+
   test(
     'migrates each legacy source independently and rejects malformed originals',
     () async {

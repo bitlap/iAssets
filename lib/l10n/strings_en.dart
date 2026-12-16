@@ -442,6 +442,14 @@ const Map<String, String> stringsEn = {
   'recordsEmptyDiv': 'No dividends yet',
   'recordsEmptyDivHint':
       'Open a stock card and choose {action} to add a dividend',
+  "profitResetToday": "Reset today’s chart",
+  "profitResetTodayHint":
+      "Clear today’s points and start today’s P&L at zero using the current value. Past days and trades stay intact. This change applies to synced devices.",
+  "profitSelectPointHint":
+      "Tap or drag on the chart to select a point to delete",
+  "profitRemovePoint": "Delete selected point",
+  "profitRemovePointHint":
+      "Remove only this sample. Today’s starting value and all other points stay intact. This change syncs across devices.",
   'profitNoData': 'No data',
   'stockMarketTitle': 'Stock market',
   'filterMarketTitle': 'Filter Market',
@@ -586,15 +594,19 @@ const Map<String, String> stringsEn = {
   'assetRegionglobal': 'General',
   'assetRegionUS': 'United States',
   'assetRegionHK': 'Hong Kong',
-  "institution": "Bank or wallet",
-  "institutionOptional": "Bank or wallet (optional)",
-  "institutionChoose": "Choose a bank or wallet",
+  "institution": "Bank, wallet or securities firm",
+  "institutionOptional": "Bank, wallet or securities firm (optional)",
+  "institutionChoose": "Choose an institution",
   "institutionRemove": "Remove label",
   "institutionHelp":
       "Shown when the category is expanded. Your asset name stays the same.",
-  "institutionSearch": "Search by Chinese or English name or abbreviation",
+  "institutionSearch": "Search by name or abbreviation",
   "institutionRecent": "Recently used",
-  "institutionAll": "All banks and wallets",
+  "institutionAll": "All institutions",
+  "institutionBankType": "Bank",
+  "institutionWalletType": "Wallet",
+  "institutionBrokerType": "Securities firm",
+  "institutionBrokers": "Brokerages",
   "institutionResults": "Search results",
   "institutionEmpty": "No match found. Try another name or abbreviation.",
   "institutionSearchAll": "Search all markets",
@@ -623,7 +635,8 @@ const Map<String, String> stringsEn = {
   'backupImport': 'Import Data',
   'backupExportDesc':
       'Export all positions, records and settings as a JSON file',
-  'backupImportDesc': 'Restore data from a JSON file (overwrites current data)',
+  'backupImportDesc':
+      "Restore from JSON and overwrite current data. Importing holdings restarts today’s chart.",
   'backupExportSuccess': 'Export successful',
   'backupImportSuccess': 'Import successful',
   'backupImportConfirm': 'Import will overwrite all current data. Continue?',

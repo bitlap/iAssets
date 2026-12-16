@@ -36,7 +36,9 @@ class StockDataManager {
     for (final stock in result) {
       final secid = stock.secid;
       final quote = quotes[secid];
-      if (quote != null) {
+      if (quote != null &&
+          quote.currentPrice.isFinite &&
+          quote.currentPrice > 0) {
         // 新持仓使用原报价币种；旧持仓保留已记录的成本和派息币种。
         final rate = ExchangeRateService().cachedConversionRate(
           quote.currency,
@@ -89,6 +91,30 @@ class StockDataManager {
     return await quoteService.getStockQuotesBatch(searchResults);
   }
 
+  // Keep partial quotes for the list, but never mix them into a new chart point.
+  static bool canSample(
+    List<StockModel> stocks,
+    Map<String, StockQuote?> quotes,
+  ) {
+    if (!stocks.any((s) => s.shares > 0)) return false;
+    for (final stock in stocks) {
+      if (stock.hasTradeConflict) return false;
+      if (stock.shares <= 0 || stock.isCustom) continue;
+      final quote = quotes[stock.secid];
+      if (quote == null ||
+          !quote.currentPrice.isFinite ||
+          quote.currentPrice <= 0 ||
+          ExchangeRateService().cachedConversionRate(
+                quote.currency,
+                stock.currency,
+              ) ==
+              null) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /// 拉取行情 → 应用 → 存盘，返回更新后的股票列表
   static Future<List<StockModel>> fetchQuotesAndSave(
     StockQuoteService quoteService,
@@ -96,6 +122,8 @@ class StockDataManager {
     Map<String, List<OperationRecord>> operationRecords,
     Map<String, List<DividendRecord>> dividendRecords, {
     StockNameService? nameService,
+    void Function(bool)? onSampleReady,
+    bool Function()? isCurrent,
   }) async {
     if (stocks.isEmpty) return stocks;
     // 名称与行情并行查询；英文名不作为行情更新时间，也不改写成本或记录。
@@ -108,7 +136,7 @@ class StockDataManager {
       StockNameService.maxWaitAfterQuotes,
       onTimeout: () => names.applyCachedNames(stocks),
     );
-    if (quotes.isEmpty && identical(named, stocks)) return stocks;
+
     if (stocks.any(
       (stock) =>
           quotes[stock.secid] != null &&
@@ -116,10 +144,18 @@ class StockDataManager {
     )) {
       await ExchangeRateService().fetchRates();
     }
+    if (isCurrent?.call() == false) return stocks;
+    onSampleReady?.call(canSample(stocks, quotes));
+    if (quotes.isEmpty && identical(named, stocks)) return stocks;
     final updated = quotes.isEmpty
         ? named
         : applyQuotes(named, quotes, operationRecords);
-    await IcloudStorage.saveStocks(updated, operationRecords, dividendRecords);
+    await IcloudStorage.saveStocks(
+      updated,
+      operationRecords,
+      dividendRecords,
+      isCurrent: isCurrent,
+    );
     return updated;
   }
 

@@ -423,6 +423,14 @@ const Map<String, String> stringsId = {
   "recordsEmptyDiv": "Belum ada dividen",
   "recordsEmptyDivHint":
       "Buka kartu saham dan pilih {action} untuk menambah dividen",
+  "profitResetToday": "Atur ulang grafik hari ini",
+  "profitResetTodayHint":
+      "Hapus titik hari ini dan mulai laba rugi hari ini dari nol berdasarkan nilai saat ini. Data hari sebelumnya dan transaksi tetap ada. Perubahan akan disinkronkan.",
+  "profitSelectPointHint":
+      "Ketuk atau seret pada grafik untuk memilih titik yang ingin dihapus",
+  "profitRemovePoint": "Hapus titik terpilih",
+  "profitRemovePointHint":
+      "Hanya titik ini yang dihapus. Nilai awal hari ini dan titik lainnya tetap ada. Perubahan akan disinkronkan.",
   "profitNoData": "Tidak ada data",
   "stockMarketTitle": "Pasar Saham",
   "filterMarketTitle": "Filter Pasar",
@@ -560,15 +568,19 @@ const Map<String, String> stringsId = {
   "assetRegionglobal": "Umum",
   "assetRegionUS": "Amerika Serikat",
   "assetRegionHK": "Hongkong",
-  "institution": "Bank atau dompet",
-  "institutionOptional": "Bank atau dompet (opsional)",
-  "institutionChoose": "Pilih bank atau dompet",
+  "institution": "Bank, dompet, atau broker",
+  "institutionOptional": "Bank, dompet, atau broker (opsional)",
+  "institutionChoose": "Pilih penyedia",
   "institutionRemove": "Hapus label",
   "institutionHelp":
       "Hanya terlihat saat kategori dibuka. Nama aset tidak berubah.",
-  "institutionSearch": "Nama dalam bahasa Mandarin atau Inggris atau singkatan",
+  "institutionSearch": "Cari nama atau singkatan",
   "institutionRecent": "Baru digunakan",
-  "institutionAll": "Semua bank dan dompet",
+  "institutionAll": "Semua penyedia",
+  "institutionBankType": "Bank",
+  "institutionWalletType": "Dompet",
+  "institutionBrokerType": "Broker",
+  "institutionBrokers": "Broker",
   "institutionResults": "Hasil pencarian",
   "institutionEmpty": "Tidak ditemukan. Coba nama atau singkatan lain.",
   "institutionSearchAll": "Cari di semua pasar",
@@ -595,7 +607,8 @@ const Map<String, String> stringsId = {
   "backupImport": "Impor Data",
   "backupExportDesc":
       "Ekspor semua posisi, catatan, dan pengaturan sebagai file JSON",
-  "backupImportDesc": "Memulihkan data dari file JSON (menimpa data saat ini)",
+  "backupImportDesc":
+      "Pemulihan dari JSON menimpa data saat ini. Impor posisi memulai ulang grafik hari ini.",
   "backupExportSuccess": "Ekspor berhasil",
   "backupImportSuccess": "Impor berhasil",
   "backupImportConfirm": "Impor akan menimpa semua data saat ini. Melanjutkan?",

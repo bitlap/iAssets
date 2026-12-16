@@ -1,5 +1,5 @@
-• Bagi setiap jenis aset, cari bank atau dompet mengikut nama atau singkatan. Kembangkan kategori dan semak ikon serta nama.
-• Tukar atau buang label. Semak sejarah dan pastikan nama aset serta amaun tidak berubah.
+• Tapis bank, dompet dan broker mengikut rantau. Cari nama tempatan atau singkatan dan semak ikon serta label di sebelah nama aset.
+• Tukar bahasa. Pastikan tajuk dan rantau berubah manakala subtajuk kekal dalam bahasa Inggeris. Kosongkan carian dan semak susunan mengikut nama bahasa Inggeris.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

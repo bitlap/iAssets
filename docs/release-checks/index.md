@@ -6,15 +6,16 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
-| TestFlight 当前 | 3.2.0（66）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 66](3.2.0-66-testflight.md) |
-| TestFlight 上次 | 3.2.0（65）内部群可用，已核对 32 个地区的测试说明，真机安装待验 | [构建 65](3.2.0-65-testflight.md) |
+| TestFlight 当前 | 3.2.0（67）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 67](3.2.0-67-testflight.md) |
+| TestFlight 上次 | 3.2.0（66）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 66](3.2.0-66-testflight.md) |
+| TestFlight 历史 | 3.2.0（65）内部群可用，已核对 32 个地区的测试说明，真机安装待验 | [构建 65](3.2.0-65-testflight.md) |
 | TestFlight 3.1.0 | 3.1.0（63）内部群可用，已核对 32 个地区的测试说明和 Beta 描述 | [构建 63](3.1.0-63-testflight.md) · [构建 62](3.1.0-62-testflight.md) · [构建 61](3.1.0-61-testflight.md) · [构建 60](3.1.0-60-testflight.md) · [构建 59](3.1.0-59-testflight.md) · [构建 58](3.1.0-58-testflight.md) · [构建 57](3.1.0-57-testflight.md) |
 | GitHub 源码 | [v3.1.0](https://github.com/bitlap/iAssets/releases/tag/v3.1.0) 已公开并设为 Latest，保留 v3.2.0 草稿 | [源码发布核对](3.1.0-64-github.md) · [3.0.0 文案修订](3.0.0-55-copy-refresh.md) |
 | App Store 在售 | 3.1.0（64）已上架，美区公开版本已核对 | [上架回读](3.1.0-64-github.md) · [送审核对](3.1.0-64-app-store.md) |
 | 上次正式版 | 3.0.0（55）已审核通过，后台READY_FOR_SALE / READY_FOR_DISTRIBUTION；实际下载安装未验证 | [ASO上传与重新送审](3.0.0-55-aso.md)、[后续状态回读](3.0.0-55-age-rating.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
 | 文档与图片 | [英文首页](../../README.md)和[简体中文版](../../README.zh-CN.md)各六图。三语两种设备共 [48 张展示图](../images/manifest.json)，32 个地区共 512 张已核对。 | [商店优化](../app-store-optimization.md) |
-| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已通过 GitHub Pages 部署，启用 HTTPS | [部署记录](https://github.com/bitlap/iAssets/actions/runs/49527226723) · [网站维护](../../site/README.md) |
+| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已部署隐私政策和新截图，旧隐私入口保持可用 | [迁移验证](website-20261216.md) · [部署记录](https://github.com/bitlap/iAssets/actions/runs/49745435151) · [网站维护](../../site/README.md) |
 | 年龄分级 | 3.1.0 问卷更正，已回读 13+ 覆盖。各设备与地区的最终分级以商店为准 | [本次核对](3.1.0-64-app-store.md) · [前次记录](3.0.0-55-age-rating.md) |
 | 待验证 | 真机安装和升级、多设备同步、真实行情、购买恢复、母语审校、上架后展示 | [检查边界](3.1.0-64-app-store.md) |
 
