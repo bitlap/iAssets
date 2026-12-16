@@ -38,6 +38,11 @@ class AppColors {
   static const darkMenu = Color(0xFF252833);
   static Color get surfaceOverlay => isDark ? darkPanel : surface;
   static Color get surfaceMenu => isDark ? darkMenu : surface;
+  static Color get menuActionMuted =>
+      isDark ? const Color(0xFF9B9EA8) : const Color(0xFF858991);
+  static Color get hintSurface =>
+      isDark ? const Color(0xFFF4F5F7) : const Color(0xFF292D36);
+  static Color get hintForeground => isDark ? darkMenu : Colors.white;
   static Color get overlayBorder => isDark ? darkPanelBorder : border;
   static Color get controlBorder => border;
 

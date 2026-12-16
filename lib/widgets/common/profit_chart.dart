@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../services/icloud_storage.dart';
 import '../../services/serde/reliable_profit_store.dart';
 import 'demo_scope.dart';
@@ -43,6 +44,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   bool _isExpanded = false;
   int _selectedRange = 0;
   int? _selectedIndex;
+  Timer? _selectionHintTimer;
   List<ProfitSnapshot> _snapshots = [];
   List<ProfitSnapshot> _dailySnapshots = [];
   List<ProfitSnapshot> _intradaySnapshots = [];
@@ -64,12 +66,40 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   }
 
   @override
+  void dispose() {
+    _selectionHintTimer?.cancel();
+    super.dispose();
+  }
+
+  void _clearSelectionHint() {
+    _selectionHintTimer?.cancel();
+    _selectionHintTimer = null;
+  }
+
+  void _showSelectionHint() {
+    if (!mounted ||
+        !_isExpanded ||
+        _selectedRange != 0 ||
+        _selectedIndex != null ||
+        _snapshots.isEmpty) {
+      return;
+    }
+    setState(() {
+      _selectionHintTimer?.cancel();
+      _selectionHintTimer = Timer(const Duration(milliseconds: 2400), () {
+        setState(_clearSelectionHint);
+      });
+    });
+  }
+
+  @override
   void didUpdateWidget(covariant ProfitChartWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.todaySeries != oldWidget.todaySeries ||
         widget.totalProfit != oldWidget.totalProfit ||
         widget.targetCurrency != oldWidget.targetCurrency) {
       _selectedIndex = null;
+      _clearSelectionHint();
       _loadSnapshots();
     }
   }
@@ -139,6 +169,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     setState(() {
       _isExpanded = !_isExpanded;
       _selectedIndex = null;
+      _clearSelectionHint();
     });
     if (_isExpanded) _loadSnapshots();
   }
@@ -157,14 +188,62 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         if (_isExpanded) ...[
           _buildRangeSelector(),
           const SizedBox(height: 8),
-          KeyedSubtree(
+          Stack(
             key: const ValueKey('profit-expanded-chart'),
-            child: _buildChart(),
+            children: [
+              _buildChart(),
+              if (_selectionHintTimer != null)
+                Positioned.fill(
+                  left: 8,
+                  right: 8,
+                  top: 8,
+                  bottom: 11,
+                  child: IgnorePointer(
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: _buildSelectionHint(),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ],
         const SizedBox(height: 4),
         _buildFooter(),
       ],
+    );
+  }
+
+  Widget _buildSelectionHint() {
+    final color = AppColors.hintForeground;
+    return Semantics(
+      liveRegion: true,
+      child: Material(
+        color: AppColors.hintSurface,
+        borderRadius: BorderRadius.circular(18),
+        elevation: 3,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.touch_app_outlined, size: 17, color: color),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  L10n.t('profitSelectPointHint'),
+                  textAlign: TextAlign.center,
+                  style: TextStyles.body13.copyWith(
+                    height: 1.25,
+                    fontWeight: FontWeight.w500,
+                    color: color,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -208,7 +287,6 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     final style = DefaultTextStyle.of(
       context,
     ).style.merge(TextStyles.bodyRegular);
-    // Size to the actions even before selection. The longer hint wraps inside.
     final labels = [
       if (widget.onRemovePoint != null && _snapshots.isNotEmpty)
         L10n.t('profitRemovePoint'),
@@ -231,6 +309,9 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             padding: EdgeInsets.zero,
             menuPadding: const EdgeInsets.symmetric(vertical: 4),
             constraints: appTextMenuConstraints(context, labels, style),
+            onOpened: () {
+              if (_selectionHintTimer != null) setState(_clearSelectionHint);
+            },
             onSelected: (action) => action(),
             itemBuilder: (_) => _correctionItems(style),
             child: Center(
@@ -260,32 +341,36 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     PopupMenuItem<VoidCallback> item(
       String label,
       TextStyle textStyle,
-      VoidCallback? action,
-    ) => PopupMenuItem<VoidCallback>(
-      enabled: action != null,
+      VoidCallback action, {
+      String? hint,
+    }) => PopupMenuItem<VoidCallback>(
       value: action,
       height: 48,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      child: Center(
-        child: Text(label, textAlign: TextAlign.center, style: textStyle),
+      child: Semantics(
+        hint: hint,
+        child: Center(
+          child: Text(label, textAlign: TextAlign.center, style: textStyle),
+        ),
       ),
     );
     return [
       if (remove != null && _snapshots.isNotEmpty)
-        if (point != null)
-          item(
-            L10n.t('profitRemovePoint'),
-            style.copyWith(color: AppColors.danger),
-            () {
-              if (stillCurrent()) remove(point);
-            },
-          )
-        else
-          item(
-            L10n.t('profitSelectPointHint'),
-            TextStyles.body13.copyWith(color: AppColors.textSecondary),
-            null,
+        item(
+          L10n.t('profitRemovePoint'),
+          style.copyWith(
+            color: point == null ? AppColors.menuActionMuted : AppColors.danger,
           ),
+          () {
+            if (!stillCurrent()) return;
+            if (point == null) {
+              _showSelectionHint();
+            } else {
+              remove(point);
+            }
+          },
+          hint: point == null ? L10n.t('profitSelectPointHint') : null,
+        ),
       if (reset != null)
         item(L10n.t('profitResetToday'), style, () {
           if (stillCurrent()) reset();
@@ -336,6 +421,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             onTap: () => setState(() {
               _selectedRange = option.index;
               _selectedIndex = null;
+              _clearSelectionHint();
               _applyRange();
             }),
             child: Container(
@@ -449,7 +535,10 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
       0,
       count - 1,
     );
-    setState(() => _selectedIndex = index);
+    setState(() {
+      _clearSelectionHint();
+      _selectedIndex = index;
+    });
   }
 }
 
