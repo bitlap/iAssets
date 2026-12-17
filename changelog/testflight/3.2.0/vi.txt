@@ -1,5 +1,5 @@
-• Dùng dữ liệu thử để kiểm tra cổ tức và lãi tiền gửi có kỳ hạn chưa ghi nhận. Ghi một khoản đã nhận rồi kiểm tra danh sách và thu nhập trung bình tháng.
-• Chạm vào tiêu đề trang để xem thời gian cập nhật gần nhất. Thử đổi tiền tệ và mở menu phía trên.
+• Trong thống kê hàng năm, chọn cổ tức hoặc lãi tiền gửi có kỳ hạn rồi mở “So sánh cùng kỳ”. Khi chưa ghi nhận khoản thu nào, hãy kiểm tra xem biểu tượng và “Không có dữ liệu” có nằm giữa không.
+• Dùng các khoản thu mẫu để kiểm tra số tiền từng năm. Kiểm tra ghi chú bên dưới ở chế độ sáng và tối.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

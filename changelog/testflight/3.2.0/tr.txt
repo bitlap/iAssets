@@ -1,5 +1,5 @@
-• Test verileriyle kaydedilmemiş temettüleri ve vadeli mevduat faizlerini inceleyin. Bir ödeme kaydedip listeyi ve aylık ortalama geliri kontrol edin.
-• Son güncelleme saatini görmek için sayfa başlığına dokunun. Para birimini değiştirip üst menüyü açın.
+• Yıllık istatistiklerde temettü veya vadeli mevduat faizini seçip “Yılları karşılaştır”ı açın. Kayıtlı ödeme yoksa simgenin ve “Veri yok” metninin ortalandığını kontrol edin.
+• Test ödemeleriyle her yılın tutarlarını kontrol edin. Alttaki notu açık ve koyu modda inceleyin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

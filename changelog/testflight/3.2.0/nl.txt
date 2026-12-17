@@ -1,5 +1,5 @@
-• Controleer met testgegevens nog niet geboekte dividenden en rente op termijndeposito’s. Boek een ontvangst en controleer de lijst en het gemiddelde maandinkomen.
-• Tik op de paginatitel om de laatste update te zien. Wissel van valuta en open het menu bovenaan.
+• Kies in de jaarstatistieken dividend of depositorente en open ‘Jaren vergelijken’. Controleer of het pictogram en ‘Geen gegevens’ gecentreerd zijn als er geen betalingen zijn geboekt.
+• Controleer de bedragen per jaar met testbetalingen. Bekijk de opmerking onderaan in de lichte en donkere modus.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

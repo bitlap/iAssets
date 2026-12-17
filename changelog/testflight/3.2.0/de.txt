@@ -1,5 +1,5 @@
-• Prüfe mit Testdaten noch nicht erfasste Dividenden und Festgeldzinsen. Erfasse eine Zahlung und prüfe die Liste und die monatlichen Durchschnittseinnahmen.
-• Tippe auf den Seitentitel, um die letzte Aktualisierung zu sehen. Wechsle die Währung und öffne das obere Menü.
+• Wähle in der Jahresstatistik Dividenden oder Festgeldzinsen und öffne „Jahresvergleich“. Prüfe, ob das Symbol und „Keine Daten“ ohne erfasste Zahlungen mittig stehen.
+• Prüfe die Jahresbeträge mit Testzahlungen. Schau dir den Hinweis unten im hellen und dunklen Modus an.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

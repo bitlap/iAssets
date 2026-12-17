@@ -1,5 +1,5 @@
-• Gunakan data uji untuk meninjau dividen dan bunga deposito berjangka yang belum dicatat. Catat satu pembayaran, lalu periksa daftar dan rata-rata pendapatan bulanan.
-• Ketuk judul halaman untuk melihat waktu pembaruan terakhir. Ganti mata uang dan buka menu atas.
+• Di statistik tahunan, pilih dividen atau bunga deposito lalu buka “Bandingkan tahun”. Jika belum ada pembayaran yang dicatat, pastikan ikon dan “Tidak ada data” berada di tengah.
+• Gunakan data pembayaran uji untuk memeriksa jumlah tiap tahun. Periksa catatan di bawah dalam mode terang dan gelap.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

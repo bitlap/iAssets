@@ -1,5 +1,5 @@
-• Brug testdata til at kontrollere uregistrerede udbytter og renter på tidsindskud. Registrer en indbetaling, og kontrollér listen og den gennemsnitlige månedsindkomst.
-• Tryk på sidens titel for at se seneste opdatering. Skift valuta, og åbn menuen øverst.
+• Vælg udbytte eller renter på tidsindskud i Årlig statistik, og åbn „Sammenlign år“. Uden registrerede betalinger skal ikonet og „Ingen data“ stå i midten.
+• Brug testbetalinger til at kontrollere beløbene for hvert år. Tjek noten nederst i lys og mørk tilstand.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

@@ -1,5 +1,5 @@
-• Na testovacích datech zkontrolujte nezapsané dividendy a úroky z termínovaných vkladů. Zapište přijatou platbu a zkontrolujte seznam a průměrný měsíční příjem.
-• Klepnutím na název stránky zobrazte čas poslední aktualizace. Změňte měnu a otevřete horní nabídku.
+• V ročních statistikách vyberte dividendy nebo úroky z termínovaných vkladů a otevřete „Porovnat roky“. Bez záznamů o platbách ověřte, že ikona a text „Žádná data“ jsou uprostřed.
+• Na zkušebních platbách ověřte částky za jednotlivé roky. Zkontrolujte poznámku dole ve světlém i tmavém režimu.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

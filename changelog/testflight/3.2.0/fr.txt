@@ -1,5 +1,5 @@
-• Avec des données de test, vérifiez les dividendes et intérêts des dépôts à terme non enregistrés. Saisissez un versement puis vérifiez la liste et le revenu mensuel moyen.
-• Touchez le titre pour afficher la dernière mise à jour. Changez de devise et ouvrez le menu du haut.
+• Dans les statistiques annuelles, choisissez les dividendes ou les intérêts des dépôts à terme et ouvrez « Comparer les années ». Sans versement enregistré, vérifiez que l’icône et « Aucune donnée » sont centrées.
+• Vérifiez les montants par année avec des versements fictifs. Examinez la note en bas en mode clair et sombre.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 
