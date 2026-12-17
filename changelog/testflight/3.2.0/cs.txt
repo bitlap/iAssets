@@ -1,5 +1,5 @@
-• S testovacími daty rozbalte dnešní graf v sekci Akcie. Bez výběru bodu klepněte v nabídce „…“ na šedou volbu odstranění. Má se zobrazit pouze nápověda a data se nemají změnit.
-• Zkontrolujte částku vpravo nahoře na kartě akcie. Karty aktiv už nezobrazují čas vytvoření ani aktualizace. Časy ověřte v historii aktivit.
+• Na testovacích datech zkontrolujte nezapsané dividendy a úroky z termínovaných vkladů. Zapište přijatou platbu a zkontrolujte seznam a průměrný měsíční příjem.
+• Klepnutím na název stránky zobrazte čas poslední aktualizace. Změňte měnu a otevřete horní nabídku.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

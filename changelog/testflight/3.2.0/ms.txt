@@ -1,5 +1,5 @@
-• Gunakan data ujian dan besarkan carta hari ini dalam bahagian Saham. Tanpa memilih titik, ketik pilihan padam berwarna kelabu dalam menu “…”. Pastikan hanya petua muncul dan data tidak berubah.
-• Semak amaun di bahagian atas sebelah kanan kad saham. Kad aset kini menyembunyikan masa penciptaan dan kemas kini. Semak masa dalam log aktiviti.
+• Gunakan data ujian untuk menyemak dividen dan faedah deposit tetap yang belum direkodkan. Rekodkan bayaran yang diterima dan semak senarai serta purata pendapatan bulanan.
+• Ketik tajuk halaman untuk melihat masa kemas kini terakhir. Tukar mata wang dan buka menu di atas.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

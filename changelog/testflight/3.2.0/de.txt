@@ -1,5 +1,5 @@
-• Öffne mit Testdaten unter „Aktien“ den heutigen Chart. Tippe ohne Punktauswahl im Menü „…“ auf die graue Löschoption. Prüfe, ob nur ein Hinweis erscheint und die Daten unverändert bleiben.
-• Prüfe den Betrag oben rechts auf der Aktienkarte. Auf den Karten der Vermögenswerte sind die Zeiten für Erstellung und Änderung ausgeblendet. Prüfe sie im Aktivitätsprotokoll.
+• Prüfe mit Testdaten noch nicht erfasste Dividenden und Festgeldzinsen. Erfasse eine Zahlung und prüfe die Liste und die monatlichen Durchschnittseinnahmen.
+• Tippe auf den Seitentitel, um die letzte Aktualisierung zu sehen. Wechsle die Währung und öffne das obere Menü.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

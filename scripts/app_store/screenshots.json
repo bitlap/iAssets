@@ -36,10 +36,10 @@
         },
         "analysis-annual": {
           "title": [
-            "年度股息",
+            "年度收入",
             "按月核对"
           ],
-          "caption": "查看每月税后实收股息"
+          "caption": "对比历年同期的股息和定期利息"
         },
         "currency": {
           "title": [
@@ -97,10 +97,10 @@
         },
         "analysis-annual": {
           "title": [
-            "年度股息",
+            "年度收入",
             "按月核對"
           ],
-          "caption": "查看每月稅後實收股息"
+          "caption": "比較歷年同期的股息和定存利息"
         },
         "currency": {
           "title": [
@@ -158,10 +158,10 @@
         },
         "analysis-annual": {
           "title": [
-            "Your dividends",
+            "Your income",
             "by month"
           ],
-          "caption": "Check how much you received after tax."
+          "caption": "Compare dividends and interest year over year."
         },
         "currency": {
           "title": [

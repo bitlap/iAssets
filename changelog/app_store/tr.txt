@@ -4,7 +4,7 @@ Hisse, kripto, nakit ve mevduatlarınızı iAssets ile takip edin. İşlem ve te
 
 Temel Özellikler
 • Farklı piyasalardaki hisseleri, işlemleri ve temettüleri kaydedip pozisyonları düzeltin. Pozisyon kâr/zararı hâlâ tutulan hisseleri ve kısmi satışlarını kapsar, temettüleri içermez; satış nakdini ayrı kaydedin. Mevcut hisse bölünmesi ve ters bölünme bildirimlerini inceleyin. Toplam maliyeti değiştirmeden hisse adedi düzeltmesini onaylayın. Kapanan pozisyonların işlemlerini ve temettülerini inceleyin. Yeni alımlar ayrı kaydedilir.
-• Analiz; portföy dağılımı, yıllık vergi sonrası temettüler, gelir takvimi ve temettü geçmişini tarih filtreleriyle sunar. Kamuya açık veriler gecikebilir veya eksik olabilir; gerçek tahsilatları elle kaydedin.
+• Analiz; portföy dağılımı, yıllık vergi sonrası temettüler, gelir takvimi ve temettü geçmişini tarih filtreleriyle sunar. Kamuya açık veriler gecikebilir veya eksik olabilir; gerçek tahsilatları elle kaydedin. Kaydedilmemiş temettüleri ve vadeli mevduat faizlerini inceleyin, aylık ortalama geliri görün ve farklı yılların aynı dönemini karşılaştırın.
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin
 • Nakit, mevduat, yatırım ürünleri ve özel kategorileri; çoklu para birimi toplamları, etkinlik geçmişi, değişim karşılaştırmaları ve notlarla yönetin. Vadeli mevduatın aylık ortalama faizini, aylık tahminleri ve vade sonu faizini görün. Temettüleri ve mevduat faizlerini birlikte görün. Vade hatırlatıcıları ayarlayın, varlıkları para birimine göre inceleyin ve kur değişiminin toplam değere etkisini hesaplayın.
 

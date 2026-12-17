@@ -1,5 +1,5 @@
-• Con dati di prova, espandi il grafico di oggi in Azioni. Senza selezionare un punto, tocca l’opzione di eliminazione grigia nel menu «…». Verifica che appaia solo un suggerimento e che i dati restino invariati.
-• Verifica l’importo in alto a destra nella scheda di ogni azione. Le schede delle attività non mostrano più gli orari di creazione e aggiornamento. Controllali nel registro delle attività.
+• Usa dati di prova per controllare dividendi e interessi sui depositi a termine non registrati. Registra un incasso e controlla l’elenco e le entrate medie mensili.
+• Tocca il titolo per vedere l’ultimo aggiornamento. Cambia valuta e apri il menu in alto.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

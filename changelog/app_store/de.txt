@@ -4,7 +4,7 @@ Aktien, Krypto, Bargeld und Einlagen in iAssets im Blick behalten. Erfassen Sie 
 
 Hauptfunktionen
 • Verfolgen Sie Aktien verschiedener Märkte, Transaktionen und Dividenden und korrigieren Sie Positionen. Positionsgewinne und -verluste umfassen noch gehaltene Aktien samt Teilverkäufen, ohne Dividenden; Verkaufserlöse als Bargeld separat erfassen. Prüfen Sie verfügbare Hinweise zu Aktiensplits und Aktienzusammenlegungen. Bestätigen Sie die Stückzahländerung bei unveränderten Gesamtkosten. Geschlossene Positionen behalten ihre Transaktionen und Dividenden. Ein erneuter Kauf zählt separat.
-• Analyse zeigt Positionsverteilung, jährliche Nettodividenden, Einnahmenkalender und Dividendenverlauf mit Datumsfiltern. Öffentliche Daten können verspätet oder unvollständig sein; tatsächliche Zahlungen manuell erfassen.
+• Analyse zeigt Positionsverteilung, jährliche Nettodividenden, Einnahmenkalender und Dividendenverlauf mit Datumsfiltern. Öffentliche Daten können verspätet oder unvollständig sein; tatsächliche Zahlungen manuell erfassen. Prüfe noch nicht erfasste Dividenden und Festgeldzinsen, sieh dir die durchschnittlichen monatlichen Einnahmen an und vergleiche denselben Zeitraum über mehrere Jahre.
 • Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten
 • Verwalten Sie Bargeld, Einlagen, Anlageprodukte und eigene Kategorien mit Mehrwährungssummen, Aktivitätsverlauf, Änderungsvergleichen und Notizen. Für Festgeld sehen Sie den Monatsdurchschnitt, die geschätzten Zinsen je Monat und die Zinsen bei Fälligkeit. Sehen Sie Dividenden und Einlagenzinsen auf einen Blick. Richten Sie Fälligkeitserinnerungen ein, prüfen Sie Ihr Vermögen nach Währung und simulieren Sie Wechselkursänderungen.
 

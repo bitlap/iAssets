@@ -1,5 +1,5 @@
-• Com dados de teste, expanda o gráfico de hoje em Ações. Sem selecionar nenhum ponto, toque na opção de eliminar a cinzento no menu «…». Confirme que apenas aparece uma sugestão e os dados não mudam.
-• Confirme o montante no canto superior direito do cartão de cada ação. Os cartões de ativos já não mostram as horas de criação e atualização. Consulte o registo de atividade.
+• Com dados de teste, confira os dividendos e juros de depósitos a prazo por registar. Registe um recebimento e verifique a lista e o rendimento médio mensal.
+• Toque no título para ver a última atualização. Mude de moeda e abra o menu superior.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

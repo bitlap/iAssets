@@ -1,5 +1,5 @@
-• Vergroot met testgegevens de grafiek van vandaag onder Aandelen. Tik zonder een punt te selecteren op de grijze verwijderoptie in ‘…’. Controleer of alleen een tip verschijnt en de gegevens gelijk blijven.
-• Controleer het bedrag rechtsboven op de aandelenkaart. De kaarten voor bezittingen tonen geen aanmaak- of wijzigingstijden meer. Controleer de tijden in het activiteitenlogboek.
+• Controleer met testgegevens nog niet geboekte dividenden en rente op termijndeposito’s. Boek een ontvangst en controleer de lijst en het gemiddelde maandinkomen.
+• Tik op de paginatitel om de laatste update te zien. Wissel van valuta en open het menu bovenaan.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 
