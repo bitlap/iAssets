@@ -4,7 +4,7 @@
 
 ## 版本记录
 
-- [3.2.0](3.2.0.md) 内测版统一金额格式，展示全部持仓，更新宽屏记录栏和演示组合。
+- [3.2.0](3.2.0.md) 内测版支持为资产添加机构标识、查看全部持仓和修正今日盈亏曲线，统一金额显示格式。
 - [3.1.0](3.1.0.md) 新增收入日历、存款到期提醒和币种分布，支持平仓记录、公司行动、演示组合和同步恢复。[查看正式发布记录](../docs/release-checks/3.1.0-64-github.md)。
 - [3.0.0](3.0.0.md)：分析与股息日历、持仓校正、资产操作记录及统一的界面与数据保护。
 - [2.2.0](2.2.0.md)：定期本息及自动转存、同模板修改分类、33 种语言和卡片布局改进。
@@ -35,7 +35,7 @@
 
 ## 维护与检查
 
-- 按 [Changelog 写作规则](../RELEASE_CHECKLIST.md#changelog-写作规则) 简述用户能感知的变化，保持各语言主题及顺序一致。
+- 版本日志、GitHub Release 和 App Store Connect「此版本的新内容」按同一套[写作规则](../RELEASE_CHECKLIST.md#changelog-写作规则)精简。只保留重要功能、主要修复和必要提醒，各语言主题与顺序一致。
 - `python3 scripts/check_release_notes.py` 核对当前版本的三语、条目数量、全部 App 语言的产品描述及商店字段长度、语言映射与标题一致性。
 - `python3 scripts/test_release_notes.py` 验证缺失语言、英文回退及缺失产品文案等情况会被拒绝。
 - `python3 scripts/github_release_notes.py --version 3.1.0` 提取 GitHub 使用的中简、中繁和英文；`python3 scripts/test_github_release_notes.py` 验证筛选及缺失语言检查。
