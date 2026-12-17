@@ -463,9 +463,11 @@ const Map<String, String> stringsRo = {
   "recordsDeleteOpConfirm": "Ștergeți această înregistrare a operațiunii?",
   "recordsDeleteDivConfirm": "Ștergeți această înregistrare a dividendelor?",
   "recordsDeleteHint":
-      "Înregistrările tranzacțiilor și ajustărilor de poziție pot fi doar vizualizate, nu editate sau șterse. Corectați erorile printr-o nouă ajustare de poziție.",
+      "Înregistrările privind deschiderea, mărirea, reducerea, închiderea sau corectarea unei poziții nu pot fi editate sau șterse.",
   "recordsDivDeleteHint":
-      "Glisați spre stânga pentru a șterge. Înregistrările șterse nu pot fi recuperate, iar datele activelor vor fi recalculate",
+      "Atinge pentru a edita sau glisează spre stânga pentru a șterge. {impact}",
+  "recordsDivDeleteImpact":
+      "O înregistrare de dividende ștearsă nu poate fi recuperată. Veniturile din dividende vor fi recalculate în „{analysis}”.",
   "recordsFormulaLabel": "Formula",
   "recordsOpLabel": "Valoare",
   "recordsDivLabel": "Dividende",

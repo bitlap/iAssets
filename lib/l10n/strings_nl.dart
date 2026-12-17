@@ -465,9 +465,11 @@ const Map<String, String> stringsNl = {
   "recordsDeleteOpConfirm": "Dit bewerkingsrecord verwijderen?",
   "recordsDeleteDivConfirm": "Dit dividendrecord verwijderen?",
   "recordsDeleteHint":
-      "Transacties en positiecorrecties zijn alleen-lezen en kunnen niet worden bewerkt of verwijderd. Corrigeer fouten met een nieuwe positiecorrectie.",
+      "Gegevens over het openen, uitbreiden, verkleinen, sluiten en corrigeren van een positie kunnen niet worden bewerkt of verwijderd.",
   "recordsDivDeleteHint":
-      "Veeg naar links om te verwijderen. Verwijderde records kunnen niet worden hersteld en de activagegevens worden opnieuw berekend",
+      "Tik om te bewerken of veeg naar links om te verwijderen. {impact}",
+  "recordsDivDeleteImpact":
+      "Een verwijderd dividend kan niet worden hersteld. De dividendinkomsten in ‘{analysis}’ worden opnieuw berekend.",
   "recordsFormulaLabel": "Formule",
   "recordsOpLabel": "Waarde",
   "recordsDivLabel": "Dividend",

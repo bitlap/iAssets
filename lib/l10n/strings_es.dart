@@ -470,9 +470,11 @@ const Map<String, String> stringsEs = {
   "recordsDeleteOpConfirm": "¿Eliminar este registro de operación?",
   "recordsDeleteDivConfirm": "¿Eliminar este registro de dividendos?",
   "recordsDeleteHint":
-      "Los registros de operaciones y ajustes de posición son de solo lectura y no se pueden editar ni eliminar. Corrija los errores con un nuevo ajuste de posición.",
+      "No puedes editar ni eliminar los registros de apertura, ampliación, reducción, cierre o corrección de una posición.",
   "recordsDivDeleteHint":
-      "Desliza hacia la izquierda para eliminar. Los registros eliminados no se pueden recuperar y los datos de los activos se volverán a calcular",
+      "Toca para editar o desliza hacia la izquierda para eliminar. {impact}",
+  "recordsDivDeleteImpact":
+      "Al eliminar un registro de dividendos, se recalculan los ingresos por dividendos en «{analysis}». Esta acción no se puede deshacer.",
   "recordsFormulaLabel": "Fórmula",
   "recordsOpLabel": "Valor",
   "recordsDivLabel": "dividendo",

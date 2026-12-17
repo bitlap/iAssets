@@ -429,9 +429,9 @@ const Map<String, String> stringsJa = {
   "recordsOpTotalCost": "総コスト",
   "recordsDeleteOpConfirm": "この操作記録を削除しますか?",
   "recordsDeleteDivConfirm": "この配当記録を削除しますか?",
-  "recordsDeleteHint":
-      "売買・保有残高の修正記録は閲覧専用で、編集・削除できません。保有残高に誤りがある場合は、再度修正してください。",
-  "recordsDivDeleteHint": "左にスワイプして削除します。削除されたレコードは復元できず、資産データが再計算されます。",
+  "recordsDeleteHint": "新規買付、買い増し、一部売却、全売却、保有情報の修正の記録は閲覧専用で、編集や削除はできません。",
+  "recordsDivDeleteHint": "タップで編集、左にスワイプで削除できます。{impact}",
+  "recordsDivDeleteImpact": "削除した配当記録は復元できません。「{analysis}」の配当収入が再計算されます。",
   "recordsFormulaLabel": "計算式",
   "recordsOpLabel": "値",
   "recordsDivLabel": "配当金",

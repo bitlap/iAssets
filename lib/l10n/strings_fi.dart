@@ -464,9 +464,11 @@ const Map<String, String> stringsFi = {
   "recordsDeleteOpConfirm": "Poistetaanko tämä toimintatietue?",
   "recordsDeleteDivConfirm": "Poistetaanko tämä osinkotietue?",
   "recordsDeleteHint":
-      "Kauppa- ja position korjaustietueita voi vain tarkastella, ei muokata tai poistaa. Korjaa virheet uudella position korjauksella.",
+      "Position avaamista, kasvattamista, pienentämistä, sulkemista tai korjaamista koskevia merkintöjä ei voi muokata eikä poistaa.",
   "recordsDivDeleteHint":
-      "Pyyhkäise vasemmalle poistaaksesi. Poistettuja tietueita ei voi palauttaa, ja omaisuustiedot lasketaan uudelleen",
+      "Muokkaa napauttamalla tai poista pyyhkäisemällä vasemmalle. {impact}",
+  "recordsDivDeleteImpact":
+      "Poistettua osinkomerkintää ei voi palauttaa. Osinkotulot lasketaan uudelleen kohdassa ”{analysis}”.",
   "recordsFormulaLabel": "kaava",
   "recordsOpLabel": "Arvo",
   "recordsDivLabel": "Osinko",

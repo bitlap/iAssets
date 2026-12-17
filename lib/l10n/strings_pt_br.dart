@@ -468,9 +468,11 @@ const Map<String, String> stringsPtBr = {
   "recordsDeleteOpConfirm": "Excluir este registro de operação?",
   "recordsDeleteDivConfirm": "Excluir este registro de dividendos?",
   "recordsDeleteHint":
-      "Os registros de operações e ajustes de posição são somente para leitura e não podem ser editados ou excluídos. Corrija erros com um novo ajuste de posição.",
+      "Não é possível editar nem excluir registros de abertura, aumento, redução, encerramento ou ajuste de uma posição.",
   "recordsDivDeleteHint":
-      "Deslize para a esquerda para excluir. Os registros excluídos não podem ser recuperados e os dados dos ativos serão recalculados",
+      "Toque para editar ou deslize para a esquerda para excluir. {impact}",
+  "recordsDivDeleteImpact":
+      "A exclusão de um registro de dividendos é definitiva. A renda de dividendos será recalculada em “{analysis}”.",
   "recordsFormulaLabel": "Fórmula",
   "recordsOpLabel": "Valor",
   "recordsDivLabel": "Dividendo",

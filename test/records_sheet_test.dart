@@ -10,6 +10,7 @@ import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/common/action_sheet.dart';
 import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/records/records_dialog.dart';
 import 'package:flutter/material.dart';
@@ -54,6 +55,15 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
+  test('交易说明涵盖开仓、加仓和减仓，派息说明与分析页标题一致', () {
+    L10n.applyLanguage('zh');
+    for (final action in ['开仓', '加仓', '减仓', '平仓', '校正', '不能编辑或删除']) {
+      expect(StockConfig.recordsDeleteHint, contains(action));
+    }
+    expect(StockConfig.recordsDivDeleteHint, contains('删除派息记录后无法恢复'));
+    expect(StockConfig.recordsDivDeleteHint, contains('「分析」页将重新计算股息收入'));
+  });
+
   for (final succeeds in [false, true]) {
     testWidgets('删除派息等待持久化完成，失败保留记录且不误报成功：$succeeds', (tester) async {
       L10n.applyLanguage('zh');
@@ -77,6 +87,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.drag(find.byType(Dismissible), const Offset(-600, 0));
       await tester.pumpAndSettle();
+      expect(find.text(StockConfig.recordsDivDeleteImpact), findsOneWidget);
+      expect(StockConfig.recordsDivDeleteImpact, contains('「分析」页'));
       await tester.tap(find.text(AppConfig.btnDelete));
       await tester.pumpAndSettle();
       expect(calls, 1);
@@ -153,12 +165,46 @@ void main() {
             tester.getSize(cards.first).height,
             closeTo(commonHeight, .01),
           );
-          final scroll = tester.state<ScrollableState>(
-            find.byType(Scrollable).last,
+          expect(find.byIcon(Icons.help_outline), findsNothing);
+          final note = kind == StockRecordKind.operations
+              ? StockConfig.recordsDeleteHint
+              : StockConfig.recordsDivDeleteHint;
+          expect(note, isNot(contains('{')), reason: language);
+          if (kind == StockRecordKind.dividends) {
+            expect(note, contains(L10n.t('analysisTitle')), reason: language);
+          }
+          final scrollable = find.byType(Scrollable).last;
+          final scroll = tester.state<ScrollableState>(scrollable);
+          // 大字号下，说明可能占满一屏。先滚到第二张卡片再单独检查说明末尾。
+          scroll.position.jumpTo(commonHeight);
+          await tester.pumpAndSettle();
+          final last = find.byWidgetPredicate(
+            (w) =>
+                w is Dismissible &&
+                w.key is ValueKey<String> &&
+                (w.key! as ValueKey<String>).value.contains('_1_'),
           );
+          expect(
+            tester.getSize(last).height,
+            closeTo(commonHeight, .01),
+            reason: '$language/$kind',
+          );
+          await tester.scrollUntilVisible(
+            find.text(note),
+            100,
+            scrollable: scrollable,
+          );
+          await tester.pumpAndSettle();
           scroll.position.jumpTo(scroll.position.maxScrollExtent);
           await tester.pumpAndSettle();
-          expect(tester.getSize(cards.last).height, closeTo(commonHeight, .01));
+          final bottom = tester.getRect(find.text(note)).bottom;
+          final viewport = tester.getRect(find.byType(ListView));
+          expect(
+            bottom,
+            closeTo(viewport.bottom - 16, .1),
+            reason: '$language/$kind',
+          );
+          expect(bottom, greaterThan(viewport.top), reason: '$language/$kind');
           expect(tester.takeException(), isNull, reason: '$language/$kind');
           await tester.tap(find.byIcon(Icons.close));
           await tester.pumpAndSettle();
@@ -210,7 +256,17 @@ void main() {
           final second = visibleCard(1);
           final list = tester.getRect(find.byType(ListView));
           expect(first.top - list.top, closeTo(8, .01));
-          expect(list.bottom - second.bottom, closeTo(8, .01));
+          final note = find.text(
+            kind == StockRecordKind.operations
+                ? StockConfig.recordsDeleteHint
+                : StockConfig.recordsDivDeleteHint,
+          );
+          expect(tester.widget<Text>(note).style, TextStyles.caption);
+          final noteRect = tester.getRect(note);
+          expect(noteRect.top - second.bottom, closeTo(8, .01));
+          expect(noteRect.left - list.left, closeTo(16, .01));
+          expect(list.right - noteRect.right, closeTo(16, .01));
+          expect(list.bottom - noteRect.bottom, closeTo(16, .01));
           expect(second.top - first.bottom, closeTo(4, .01));
           commonHeight ??= first.height;
           expect(first.height, closeTo(commonHeight, .01));
@@ -278,6 +334,15 @@ void main() {
             findsOneWidget,
           );
           expect(find.byType(TabBar), findsNothing);
+          expect(find.byIcon(Icons.help_outline), findsNothing);
+          expect(
+            find.text(
+              kind == StockRecordKind.operations
+                  ? StockConfig.recordsDeleteHint
+                  : StockConfig.recordsDivDeleteImpact,
+            ),
+            findsOneWidget,
+          );
           expect(tester.takeException(), isNull, reason: '$language/$kind');
           await tester.tap(find.byIcon(Icons.close));
           await tester.pumpAndSettle();

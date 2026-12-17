@@ -468,9 +468,11 @@ const Map<String, String> stringsIt = {
   "recordsDeleteOpConfirm": "Eliminare questo record dell'operazione?",
   "recordsDeleteDivConfirm": "Eliminare questo record di dividendi?",
   "recordsDeleteHint":
-      "I registri delle operazioni e delle rettifiche di posizione sono di sola lettura e non possono essere modificati o eliminati. Correggi gli errori con una nuova rettifica.",
+      "I record di apertura, incremento, riduzione, chiusura e correzione di una posizione non si possono modificare o eliminare.",
   "recordsDivDeleteHint":
-      "Scorri verso sinistra per eliminare. I record eliminati non potranno essere recuperati e i dati delle risorse verranno ricalcolati",
+      "Tocca per modificare o scorri verso sinistra per eliminare. {impact}",
+  "recordsDivDeleteImpact":
+      "L’eliminazione di un dividendo è definitiva. I proventi da dividendi vengono ricalcolati in «{analysis}».",
   "recordsFormulaLabel": "Formula",
   "recordsOpLabel": "Valore",
   "recordsDivLabel": "Dividendo",

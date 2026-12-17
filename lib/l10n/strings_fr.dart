@@ -471,9 +471,11 @@ const Map<String, String> stringsFr = {
   "recordsDeleteOpConfirm": "Supprimer cet enregistrement d'opération ?",
   "recordsDeleteDivConfirm": "Supprimer cet enregistrement de dividendes ?",
   "recordsDeleteHint":
-      "Les opérations et ajustements de position sont en lecture seule et ne peuvent être ni modifiés ni supprimés. Corrigez les erreurs avec un nouvel ajustement de position.",
+      "Les opérations d’ouverture, de renforcement, de réduction, de clôture et de correction d’une position ne peuvent être ni modifiées ni supprimées.",
   "recordsDivDeleteHint":
-      "Balayez vers la gauche pour supprimer. Les enregistrements supprimés ne peuvent pas être récupérés et les données des actifs seront recalculées",
+      "Touchez une ligne pour la modifier ou balayez vers la gauche pour la supprimer. {impact}",
+  "recordsDivDeleteImpact":
+      "La suppression d’un dividende est définitive. Les revenus de dividendes sont recalculés dans « {analysis} ».",
   "recordsFormulaLabel": "Formule",
   "recordsOpLabel": "Valeur",
   "recordsDivLabel": "Dividende",

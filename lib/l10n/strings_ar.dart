@@ -454,9 +454,10 @@ const Map<String, String> stringsAr = {
   "recordsDeleteOpConfirm": "هل تريد حذف سجل العملية هذا؟",
   "recordsDeleteDivConfirm": "هل تريد حذف سجل الأرباح هذا؟",
   "recordsDeleteHint":
-      "سجلات التداول وتصحيح المراكز للعرض فقط ولا يمكن تعديلها أو حذفها. لتصحيح المركز، أجرِ تصحيحًا جديدًا.",
-  "recordsDivDeleteHint":
-      "اسحب لليسار للحذف. لا يمكن استرداد السجلات المحذوفة وسيتم إعادة حساب بيانات الأصول",
+      "لا يمكن تعديل سجلات فتح المركز أو زيادته أو تقليصه أو إغلاقه أو تصحيحه، ولا يمكن حذفها.",
+  "recordsDivDeleteHint": "اضغط للتعديل أو اسحب إلى اليمين للحذف. {impact}",
+  "recordsDivDeleteImpact":
+      "لا يمكن استعادة سجل توزيعات الأرباح بعد حذفه. سيُعاد حساب دخل توزيعات الأرباح في «{analysis}».",
   "recordsFormulaLabel": "صيغة",
   "recordsOpLabel": "القيمة",
   "recordsDivLabel": "توزيعات الأرباح",

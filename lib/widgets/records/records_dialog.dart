@@ -5,9 +5,6 @@ import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
-import '../common/app_colors.dart';
-import '../common/app_ui.dart';
-import '../common/dialog_utils.dart';
 import 'records_op_tab.dart';
 import 'records_div_tab.dart';
 import 'dart:async';
@@ -104,11 +101,6 @@ class _RecordsDialogState extends State<RecordsDialog> {
     title: widget.kind.title,
     subtitle:
         '${widget.stock.companyName} · ${widget.stock.symbol} · ${widget.stock.currency}',
-    action: IconButton(
-      tooltip: widget.kind.title,
-      icon: Icon(Icons.help_outline, color: AppColors.accent, size: 20),
-      onPressed: _showHint,
-    ),
     onClose: () => Navigator.pop(context),
     child: _operations
         ? OperationRecordsTab(
@@ -137,21 +129,5 @@ class _RecordsDialogState extends State<RecordsDialog> {
               }
             },
           ),
-  );
-
-  void _showHint() => showHelpDialog(
-    context,
-    title: widget.kind.title,
-    icon: Icons.info_outline,
-    iconColor: AppColors.accent,
-    content: Text(
-      _operations
-          ? StockConfig.recordsDeleteHint
-          : StockConfig.recordsDivDeleteHint,
-      style: TextStyles.body13.copyWith(
-        color: AppColors.textSecondary,
-        height: 1.4,
-      ),
-    ),
   );
 }

@@ -433,9 +433,10 @@ const Map<String, String> stringsKo = {
   "recordsDeleteOpConfirm": "이 작업 기록을 삭제하시겠습니까?",
   "recordsDeleteDivConfirm": "이 배당 기록을 삭제하시겠습니까?",
   "recordsDeleteHint":
-      "거래 및 보유 내역 보정 기록은 조회만 가능하며 편집하거나 삭제할 수 없습니다. 오류가 있으면 보유 내역을 다시 보정하세요.",
-  "recordsDivDeleteHint":
-      "삭제하려면 왼쪽으로 스와이프하세요. 삭제된 기록은 복구할 수 없으며 자산 데이터가 다시 계산됩니다.",
+      "신규 매수, 추가 매수, 일부 매도, 전량 매도 및 보유 내역 조정 기록은 조회만 가능하며 수정하거나 삭제할 수 없습니다.",
+  "recordsDivDeleteHint": "탭하여 수정하거나 왼쪽으로 밀어 삭제하세요. {impact}",
+  "recordsDivDeleteImpact":
+      "삭제한 배당 기록은 복구할 수 없습니다. ‘{analysis}’ 화면의 배당 소득이 다시 계산됩니다.",
   "recordsFormulaLabel": "공식",
   "recordsOpLabel": "가치",
   "recordsDivLabel": "배당금",

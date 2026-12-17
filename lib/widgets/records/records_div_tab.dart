@@ -13,6 +13,7 @@ import '../common/app_colors.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
 import 'record_empty_state.dart';
+import 'record_list.dart';
 import '../common/confirm_delete_dialog.dart';
 import 'dart:async';
 import '../../utils/center_toast.dart';
@@ -66,6 +67,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
   Widget build(BuildContext context) {
     if (allRecords.isEmpty) {
       return RecordEmptyState(
+        note: StockConfig.recordsDivDeleteImpact,
         icon: Icons.attach_money,
         title: StockConfig.recordsEmptyDiv,
         subtitle: widget.stock.shares == 0
@@ -83,16 +85,8 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
           widget.operationRecords,
           allRecords,
         );
-        return ListView.builder(
-          shrinkWrap: true,
-          primary: false,
-          // 最后一项自带 4 点外边距，合计底部留白与顶部相同。
-          padding: const EdgeInsets.fromLTRB(
-            12,
-            AppLayout.sectionGap,
-            12,
-            AppLayout.sectionGap - AppLayout.listItemGap,
-          ),
+        return RecordList(
+          note: StockConfig.recordsDivDeleteHint,
           itemCount: allRecords.length,
           itemBuilder: (context, index) {
             final record = allRecords[index];
@@ -120,6 +114,11 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
                   context,
                   title: AppConfig.btnConfirm,
                   content: StockConfig.recordsDeleteDivConfirm,
+                  details: Text(
+                    StockConfig.recordsDivDeleteImpact,
+                    textAlign: TextAlign.center,
+                    style: TextStyles.body13Grey,
+                  ),
                 );
                 if (!confirmed || !mounted) return false;
                 try {
