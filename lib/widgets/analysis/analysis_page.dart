@@ -1130,6 +1130,7 @@ class AnalysisPageState extends State<AnalysisPage>
     };
     final picker = PopupMenuButton<IncomeSource>(
       key: const ValueKey('income-filter'),
+      constraints: const BoxConstraints(minWidth: 112, maxWidth: 400),
       color: AppColors.surfaceMenu,
       onSelected: (s) => setState(() => _source = s),
       itemBuilder: (_) => [
@@ -1538,6 +1539,7 @@ class AnalysisPageState extends State<AnalysisPage>
       ),
       AppFilterDropdown<IncomeSource>(
         key: const ValueKey('annual-source'),
+        wrapSelectedLabel: true,
         value: _annualSource,
         items: [
           for (final item in IncomeSource.values)

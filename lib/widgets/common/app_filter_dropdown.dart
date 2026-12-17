@@ -10,6 +10,7 @@ class AppFilterDropdown<T> extends StatefulWidget {
   final List<DropdownMenuItem<T>> items;
   final ValueChanged<T?> onChanged;
   final TextStyle? style;
+  final bool wrapSelectedLabel;
 
   const AppFilterDropdown({
     super.key,
@@ -17,6 +18,7 @@ class AppFilterDropdown<T> extends StatefulWidget {
     required this.items,
     required this.onChanged,
     this.style,
+    this.wrapSelectedLabel = false,
   });
 
   @override
@@ -58,23 +60,30 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
           dropdownColor: AppColors.surfaceMenu,
           style: textStyle,
           isExpanded: true,
-          isDense: true,
+          isDense: !widget.wrapSelectedLabel,
           itemHeight: null,
           borderRadius: BorderRadius.circular(12),
           menuMaxHeight: MediaQuery.sizeOf(context).height * .45,
           iconEnabledColor: AppColors.textSecondary,
           selectedItemBuilder: (_) => [
             for (var i = 0; i < widget.items.length; i++)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: labels[i].isNotEmpty
-                    ? Text(
-                        labels[i],
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      )
-                    : widget.items[i].child,
-              ),
+              // DropdownButton 用 IndexedStack 布局，未选中的长选项不应撑高按钮。
+              if (widget.wrapSelectedLabel &&
+                  widget.items[i].value != selectedValue)
+                const SizedBox.shrink()
+              else
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: labels[i].isNotEmpty
+                      ? Text(
+                          labels[i],
+                          maxLines: widget.wrapSelectedLabel ? null : 1,
+                          overflow: widget.wrapSelectedLabel
+                              ? TextOverflow.clip
+                              : TextOverflow.ellipsis,
+                        )
+                      : widget.items[i].child,
+                ),
           ],
           items: [
             for (var i = 0; i < widget.items.length; i++)

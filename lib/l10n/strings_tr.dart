@@ -23,7 +23,7 @@ const Map<String, String> stringsTr = {
   "incomeMonthRecorded": "{month} ayında kaydedilen",
   "incomeReview": "Kontrol edilecek",
   "incomeAll": "Tüm gelirler",
-  "incomeDividends": "Temettü",
+  "incomeDividends": "Temettü geliri",
   "incomePending": "Kaydedilmemiş tahmin",
   "incomeReceived": "Bu ay kaydedilen",
   "incomeActual": "Gerçek faiz",

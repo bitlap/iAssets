@@ -23,7 +23,7 @@ const Map<String, String> stringsPl = {
   "incomeMonthRecorded": "Zapisano ({month})",
   "incomeReview": "Do sprawdzenia",
   "incomeAll": "Wszystkie dochody",
-  "incomeDividends": "Dywidenda",
+  "incomeDividends": "Dochody z dywidend",
   "incomePending": "Szacowane, niezapisane",
   "incomeReceived": "Zapisano w tym miesiącu",
   "incomeActual": "Faktyczne odsetki",

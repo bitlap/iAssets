@@ -23,7 +23,7 @@ const Map<String, String> stringsNl = {
   "incomeMonthRecorded": "Geregistreerd in {month}",
   "incomeReview": "Te controleren",
   "incomeAll": "Alle inkomsten",
-  "incomeDividends": "Dividend",
+  "incomeDividends": "Dividendinkomsten",
   "incomePending": "Nog niet geboekt, geschat",
   "incomeReceived": "Deze maand geboekt",
   "incomeActual": "Werkelijke rente",

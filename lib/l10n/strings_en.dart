@@ -23,7 +23,7 @@ const Map<String, String> stringsEn = {
   "incomeMonthRecorded": "Recorded in {month}",
   "incomeReview": "To review",
   "incomeAll": "All income",
-  "incomeDividends": "Dividend",
+  "incomeDividends": "Dividend income",
   "incomePending": "Estimated, unrecorded",
   "incomeReceived": "Recorded this month",
   "incomeActual": "Actual interest",

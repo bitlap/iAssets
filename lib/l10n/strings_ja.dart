@@ -22,7 +22,7 @@ const Map<String, String> stringsJa = {
   "incomeMonthRecorded": "{month}の記録",
   "incomeReview": "要確認",
   "incomeAll": "すべての収入",
-  "incomeDividends": "配当金",
+  "incomeDividends": "配当収入",
   "incomePending": "今月の未登録見込額",
   "incomeReceived": "今月の登録済み額",
   "incomeActual": "実際の利息",

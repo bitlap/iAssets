@@ -23,7 +23,7 @@ const Map<String, String> stringsRo = {
   "incomeMonthRecorded": "Înregistrate în {month}",
   "incomeReview": "De verificat",
   "incomeAll": "Toate veniturile",
-  "incomeDividends": "Dividende",
+  "incomeDividends": "Venituri din dividende",
   "incomePending": "Estimări neînregistrate",
   "incomeReceived": "Înregistrat luna aceasta",
   "incomeActual": "Dobândă efectivă",

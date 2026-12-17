@@ -33,7 +33,45 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 年度统计的 `analysisMonthly` 对应[月度图表](../lib/widgets/analysis/analysis_page.dart)和[年度收入汇总](../lib/utils/annual_income.dart)，供全部收入、股息和定期利息三种筛选共用。2026-12-17 逐项对照 31 种语言的 `incomeMonthlyAverage`、`incomeNetDividends` 和 `incomeTermInterest`，保留简繁中文“月度到账／月度到帳”，其余 29 种语言去掉仅限股息的含义，英文为 Monthly income。此处是 App 内收入范围的修正，不调整证券术语或金额计算。
 
-收入日历和年度统计的来源筛选用 `incomeDividends`。简繁中文均显示「股息收益」，分别与「定期收益」和「定存收益」并列。[工银红利混合投资目标](https://fundf10.eastmoney.com/jbgk_481006.html)将股息收益与资本增值分列，[摩根资产管理繁体产品资料](https://am.jpmorgan.com/hk/zh/asset-management/adv/products/jpm-emerging-markets-dividend-a-mth-hkd-lu0862451670)也区分「股息收益」和「股息收益率」。此处筛选收入来源，不表示收益率。待核对弹窗和记录行保留 `recordsDivLabel` 的「股息」，其余语言沿用原有股息译文。
+### 收入来源筛选
+
+收入日历和年度统计共用 `incomeDividends`。日历涵盖已登记和预计的股息，年度统计汇总已登记的税后股息。筛选名表达股息带来的收入，不限定税前税后，也不表示股息率或股价涨跌。定期一项沿用 `depositIncome`，与 `incomeTermInterest` 对照，范围为利息，不含本金。待核对弹窗和记录行仍使用简短的 `recordsDivLabel`。
+
+下表记录各语言中表示股息收入的用语依据。结合原有 `incomeAll`、`incomeNetDividends` 和定期利息文案，按当地用法选择短语或复合词。资料中的税务和会计规则不用于应用计算。
+
+| 语言代码 | 筛选名称 | 目标语言来源 |
+| --- | --- | --- |
+| `ar` | دخل توزيعات الأرباح | [沙特交易所披露的基金财报](https://www.saudiexchange.sa/Resources/fsPdf/16410_324_2026-03-30_17-50-00_ar.pdf#page=31) |
+| `bn` | লভ্যাংশ আয় | [孟加拉国央行](https://www.bb.org.bd/aboutus/regulationguideline/act/bank_comp_act1991_2013.pdf#page=129) |
+| `cs` | Příjmy z dividend | [捷克税务局](https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/dotazy-a-odpovedi/dan-z-prijmu-fyzickych-osob/aktualne-k-dani-z-prijmu-fyzickych-osob-2025) |
+| `da` | Udbytteindtægter | [丹麦税务局](https://info.skat.dk/data.aspx?oid=1977348) |
+| `de` | Dividendenerträge | [德国储蓄银行](https://www.sparkasse.de/pk/ratgeber/finanzplanung/investieren/in-wertpapiere-investieren/aktienstrategien.html) |
+| `el` | Έσοδα από μερίσματα | [Alpha Bank](https://www.alpha.gr/-/media/AlphaGr/Files/Group/Apotelesmata/2025-FY/Alpha-Group-31122025GR.pdf#page=315) |
+| `en` | Dividend income | [Charles Schwab](https://www.schwab.com/learn/story/strategic-role-dividend-paying-stocks) |
+| `es` | Ingresos por dividendos | [BBVA](https://accionistaseinversores.bbva.com/glosario/) |
+| `fi` | Osinkotulot | [芬兰税务局](https://www.vero.fi/contentassets/b64a4e9b20df4f4ebe2f348f51347e23/6163v20_ws.pdf#page=2) |
+| `fr` | Revenus de dividendes | [宏利投资管理](https://www.manulifeim.com/content/dam/mim-ca/viewpoints/pdf-fr/Solutions-Final_Transcript-Understanding_Investment_Income_Fr_AODA.pdf#page=2) |
+| `he` | הכנסה מדיבידנד | [以色列税务局](https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf#page=40) |
+| `hi` | लाभांश आय | [印度所得税局](https://www.incometax.gov.in/iec/foportal/sites/default/files/2022-04/Refer%20Notification%202.pdf#page=11) |
+| `id` | Pendapatan dividen | [印尼证券交易所披露的公司财报](https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202611/20261105152615-64918-0/KREN%200926.pdf#page=136) |
+| `it` | Reddito da dividendi | [摩根资产管理](https://am.jpmorgan.com/it/it/asset-management/adv/products/jpm-eur-ultra-short-income-active-ucits-etf-eur-dist-ie00bl0bmx65) |
+| `ja` | 配当収入 | [乐天证券](https://www.rakuten-sec.co.jp/web/fund/think/recommend/answer03.html)、[Yahoo! 财经日本](https://finance.yahoo.co.jp/feature/promotion/shinkin_central_bank) |
+| `ko` | 배당소득 | [韩国国税厅](https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000018972) |
+| `ms` | Pendapatan dividen | [马来西亚内陆税收局](https://www.hasil.gov.my/media/cfmmufs5/notapenerangan_be2025_1.pdf#page=5) |
+| `nb` | Utbytteinntekter | [挪威税务局](https://www.skatteetaten.no/rettskilder/type/uttalelser/domskommentarer/hoyesteretts-dom-av-6.-mars-2014-aban-international-norway-as--skattedirektoratets-domskommentar/) |
+| `nl` | Dividendinkomsten | [DEGIRO](https://www.degiro.nl/helpdesk/belasting/bronbelasting/welk-wettelijk-bronbelastingtarief-van-toepassing-op-de-dividendinkomsten) |
+| `pl` | Dochody z dywidend | [ING 银行](https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/nauka-inwestowania/inwestor-zaawansowany/dywidendy) |
+| `pt_BR` | Renda de dividendos | [InfoMoney](https://www.infomoney.com.br/onde-investir/analistas-recomendam-7-acoes-para-ganhar-renda-de-dividendos/) |
+| `pt_PT` | Rendimentos de dividendos | [欧盟法规葡萄牙语版](https://eur-lex.europa.eu/legal-content/PT/TXT/PDF/?uri=CELEX%3A02013R0575-20250101#page=453) |
+| `ro` | Venituri din dividende | [罗马尼亚税务局](https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_154_2024.pdf#page=2) |
+| `ru` | Доход от дивидендов | [T 银行](https://www.tbank.ru/invest/shelves/supersquare/1693be85-37d4-4885-af20-feceb18a746e/) |
+| `sv` | Utdelningsinkomster | [瑞典税务局](https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/339245.html) |
+| `th` | รายได้จากเงินปันผล | [汇商银行](https://www.scb.co.th/th/personal-banking/stories/grow-your-wealth/filing-tips-dividends-and-tax-credits.html) |
+| `tr` | Temettü geliri | [Garanti BBVA](https://www.garantibbva.com.tr/content/dam/public-website/pdf/yatirim/vergilendirme/mk-vergilendirme-2026.pdf#page=36) |
+| `uk` | Дохід від дивідендів | [乌克兰央行](https://bank.gov.ua/admin_uploads/article/OperRisk_FinClub_29.08.pdf?v=6#page=8) |
+| `vi` | Thu nhập từ cổ tức | [TPBank](https://tpb.vn/wps/wcm/connect/3b271427-af6d-4927-85f5-b1f138cf2692/BCTN%2B2024%2BVIEW%2B17-4-2025%2BWEB.pdf?CACHEID=ROOTWORKSPACE-3b271427-af6d-4927-85f5-b1f138cf2692-pqw4yMx&CONVERT_TO=url&MOD=AJPERES#page=39) |
+| `zh` | 股息收益 | [工银红利混合投资目标](https://fundf10.eastmoney.com/jbgk_481006.html) |
+| `zh_Hant` | 股息收益 | [摩根资产管理](https://am.jpmorgan.com/hk/zh/asset-management/adv/products/jpm-emerging-markets-dividend-a-mth-hkd-lu0862451670) |
 
 ## 平台语言映射
 

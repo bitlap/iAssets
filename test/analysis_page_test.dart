@@ -23,6 +23,7 @@ import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
@@ -54,6 +55,87 @@ void main() {
   tearDownAll(() async {
     await directory.delete(recursive: true);
   });
+  for (final language in L10n.languages.keys) {
+    testWidgets('收入来源在窄屏大字下完整显示 $language', (tester) async {
+      L10n.applyLanguage(language);
+      addTearDown(() => L10n.applyLanguage('zh'));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 900);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final term = DepositTerm(
+        TimeDeposit(
+          id: 'term',
+          name: 'Bank',
+          durationMonths: 12,
+          principal: 1000,
+          annualRate: 3,
+          currency: 'USD',
+          startDate: DateTime.now(),
+        ),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          locale: L10n.currentLocale,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: AnalysisPage(
+              stocks: const [],
+              dividends: const {},
+              operations: const {},
+              currency: 'USD',
+              active: true,
+              currencyInHeader: true,
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) {},
+              loadTerms: () async => [term],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await drainTestStorage(tester);
+      Future<void> select(String key, String label) async {
+        final field = find.byKey(ValueKey(key));
+        await tester.ensureVisible(field);
+        await tester.pumpAndSettle();
+        await tester.tap(field);
+        await tester.pumpAndSettle();
+        final option = find.text(label).last;
+        await Scrollable.ensureVisible(tester.element(option), alignment: .5);
+        await tester.pumpAndSettle();
+        expect(
+          tester.renderObject<RenderParagraph>(option).didExceedMaxLines,
+          isFalse,
+        );
+        await tester.tap(option);
+        await tester.pumpAndSettle();
+        final selected = find.descendant(of: field, matching: find.text(label));
+        final text = tester.renderObject<RenderParagraph>(selected);
+        expect(text.didExceedMaxLines, isFalse, reason: '$key $label');
+        final bounds = tester.getRect(field).inflate(.01);
+        final content = tester.getRect(selected);
+        expect(bounds.contains(content.topLeft), isTrue);
+        expect(bounds.contains(content.bottomRight), isTrue);
+        expect(tester.takeException(), isNull);
+      }
+
+      final dividends = L10n.t('incomeDividends');
+      await select('income-filter', dividends);
+      final tab = find.widgetWithText(FilterPill, L10n.t('analysisAnnual'));
+      await Scrollable.ensureVisible(tester.element(tab), alignment: .5);
+      await tester.pumpAndSettle();
+      await tester.tap(tab);
+      await tester.pumpAndSettle();
+      await select('annual-source', dividends);
+      await select('annual-source', L10n.t('depositIncome'));
+      await tester.pumpWidget(const SizedBox.shrink());
+      await drainTestStorage(tester);
+    });
+  }
   testWidgets('待核对跨月排除已登记、未确认、仅除息、今天及未来，切换来源自适应高度', (tester) async {
     L10n.applyLanguage('zh');
     final originalLocale = L10n.deviceLocale;

@@ -23,7 +23,7 @@ const Map<String, String> stringsSv = {
   "incomeMonthRecorded": "Registrerat i {month}",
   "incomeReview": "Att granska",
   "incomeAll": "Alla inkomster",
-  "incomeDividends": "Utdelning",
+  "incomeDividends": "Utdelningsinkomster",
   "incomePending": "Beräknat, ej registrerat",
   "incomeReceived": "Registrerat denna månad",
   "incomeActual": "Faktisk ränta",

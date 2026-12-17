@@ -23,7 +23,7 @@ const Map<String, String> stringsCs = {
   "incomeMonthRecorded": "Zaznamenáno za {month}",
   "incomeReview": "Ke kontrole",
   "incomeAll": "Všechny příjmy",
-  "incomeDividends": "Dividendu",
+  "incomeDividends": "Příjmy z dividend",
   "incomePending": "Nezapsaný odhad",
   "incomeReceived": "Zapsáno tento měsíc",
   "incomeActual": "Skutečný úrok",

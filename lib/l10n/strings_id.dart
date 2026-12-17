@@ -23,7 +23,7 @@ const Map<String, String> stringsId = {
   "incomeMonthRecorded": "Dicatat pada {month}",
   "incomeReview": "Perlu diperiksa",
   "incomeAll": "Semua pendapatan",
-  "incomeDividends": "Dividen",
+  "incomeDividends": "Pendapatan dividen",
   "incomePending": "Estimasi belum dicatat",
   "incomeReceived": "Tercatat bulan ini",
   "incomeActual": "Bunga aktual",

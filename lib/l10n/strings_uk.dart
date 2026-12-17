@@ -23,7 +23,7 @@ const Map<String, String> stringsUk = {
   "incomeMonthRecorded": "Записано за {month}",
   "incomeReview": "Потребують перевірки",
   "incomeAll": "Усі доходи",
-  "incomeDividends": "Дивіденд",
+  "incomeDividends": "Дохід від дивідендів",
   "incomePending": "Прогноз без запису",
   "incomeReceived": "Записано за місяць",
   "incomeActual": "Фактичні відсотки",

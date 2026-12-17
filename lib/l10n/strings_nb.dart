@@ -23,7 +23,7 @@ const Map<String, String> stringsNb = {
   "incomeMonthRecorded": "Registrert i {month}",
   "incomeReview": "Må kontrolleres",
   "incomeAll": "Alle inntekter",
-  "incomeDividends": "Utbytte",
+  "incomeDividends": "Utbytteinntekter",
   "incomePending": "Anslått, ikke registrert",
   "incomeReceived": "Registrert denne måneden",
   "incomeActual": "Faktisk rente",

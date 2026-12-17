@@ -23,7 +23,7 @@ const Map<String, String> stringsPtBr = {
   "incomeMonthRecorded": "Registrados em {month}",
   "incomeReview": "A conferir",
   "incomeAll": "Toda a renda",
-  "incomeDividends": "Dividendo",
+  "incomeDividends": "Renda de dividendos",
   "incomePending": "Estimativa não registrada",
   "incomeReceived": "Registrado no mês",
   "incomeActual": "Juros efetivos",

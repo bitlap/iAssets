@@ -23,7 +23,7 @@ const Map<String, String> stringsEl = {
   "incomeMonthRecorded": "Καταχωρίσεις ({month})",
   "incomeReview": "Προς έλεγχο",
   "incomeAll": "Όλα τα έσοδα",
-  "incomeDividends": "Μέρισμα",
+  "incomeDividends": "Έσοδα από μερίσματα",
   "incomePending": "Εκτιμήσεις χωρίς εγγραφή",
   "incomeReceived": "Καταγραφές μήνα",
   "incomeActual": "Πραγματικοί τόκοι",
