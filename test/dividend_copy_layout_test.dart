@@ -1,14 +1,78 @@
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/dividend/dividend_filter_row.dart';
 import 'support/core_fixtures.dart';
 import 'package:assets/models/calculator_models.dart';
 import 'package:assets/widgets/dividend/dividend_header.dart';
+import 'package:assets/widgets/dividend/dividend_record_list.dart';
 import 'package:assets/widgets/dividend/dividend_stock_section.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('展开的派息金额靠尾端对齐，并与日期及说明整体垂直居中', (tester) async {
+    tester.view.physicalSize = const Size(320, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(() => L10n.applyLanguage(L10n.langZh));
+    final received = dividend().copyWith(receivedAmount: 2.37);
+    final calculated = dividend(
+      date: DateTime(2026, 9, 30),
+      currency: 'HKD',
+      amount: 987,
+      shares: 10,
+      tax: 0,
+    );
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: L10n.currentLocale,
+          supportedLocales: L10n.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: Scaffold(
+            body: MediaQuery(
+              data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
+              child: DividendRecordList(
+                currency: 'USD',
+                records: [received, calculated],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final usd = tester.getRect(find.text(r'$2.37 USD'));
+      final hkd = tester.getRect(find.text(r'HK$9,870.00 HKD'));
+      for (final (record, detail, amount) in [
+        (received, find.text(L10n.t('dividendReceivedAmount')), usd),
+        (calculated, find.textContaining('987.0000'), hkd),
+      ]) {
+        final top = tester
+            .getTopLeft(find.text(AppDateTime.date(record.date)))
+            .dy;
+        final bottom = tester.getBottomLeft(detail).dy;
+        expect(
+          amount.center.dy,
+          closeTo((top + bottom) / 2, .1),
+          reason: language,
+        );
+      }
+      final rtl =
+          Directionality.of(tester.element(find.byType(DividendRecordList))) ==
+          TextDirection.rtl;
+      expect(
+        rtl ? usd.left : usd.right,
+        closeTo(rtl ? hkd.left : hkd.right, .1),
+        reason: language,
+      );
+      expect(tester.takeException(), isNull, reason: language);
+    }
+  });
+
   for (final language in [L10n.langZh, L10n.langZhHant, L10n.langEn]) {
     for (final brightness in Brightness.values) {
       testWidgets('dividend copy fits narrow $language / $brightness', (

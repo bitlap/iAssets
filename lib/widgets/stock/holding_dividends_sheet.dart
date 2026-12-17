@@ -80,13 +80,18 @@ Future<void> showHoldingDividendsSheet(
                       ),
                       child: StockDetailRow(
                         stock: row.stock,
-                        trailing: SensitiveText(
-                          money(row.amount),
-                          fitWidth: true,
-                          textAlign: TextAlign.end,
-                          style: TextStyles.subtitle.copyWith(
-                            color: AppColors.warningText,
-                          ),
+                        trailing: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          spacing: AppLayout.listItemGap,
+                          children: [
+                            for (final entry in row.byCurrency.entries)
+                              _DividendAmount(
+                                currency: entry.key,
+                                displayCurrency: currency,
+                                amounts: entry.value,
+                              ),
+                          ],
                         ),
                       ),
                     );
@@ -110,4 +115,50 @@ Future<void> showHoldingDividendsSheet(
       ),
     ),
   );
+}
+
+class _DividendAmount extends StatelessWidget {
+  const _DividendAmount({
+    required this.currency,
+    required this.displayCurrency,
+    required this.amounts,
+  });
+
+  final String currency;
+  final String displayCurrency;
+  final DividendAmounts amounts;
+
+  @override
+  Widget build(BuildContext context) {
+    final converted = CurrencyUtil.formatMoney(
+      amounts.converted,
+      displayCurrency,
+    );
+    // 外层按界面方向对齐，金额内部的符号与数字始终从左向右排列。
+    Widget line(String value, TextStyle style) => Directionality(
+      textDirection: TextDirection.ltr,
+      child: SensitiveText(
+        value,
+        fitWidth: true,
+        textAlign: TextAlign.end,
+        style: style,
+      ),
+    );
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        line(
+          CurrencyUtil.formatMoney(amounts.original, currency),
+          TextStyles.subtitle.copyWith(color: AppColors.warningText),
+        ),
+        if (currency != displayCurrency)
+          line(
+            amounts.converted.isFinite ? '≈ $converted' : '—',
+            TextStyles.caption,
+          ),
+      ],
+    );
+  }
 }

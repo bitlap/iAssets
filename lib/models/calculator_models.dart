@@ -29,9 +29,22 @@ class RecordStats {
   });
 }
 
-/// 仅含当前持仓周期已到账的税后股息，明细与合计均使用组合展示币种。
+/// 同一只股票可能以多种币种派息。每组保留原币金额和同一时点的折算值。
+typedef DividendAmounts = ({double original, double converted});
+
+class HoldingDividendItem {
+  final StockModel stock;
+  final Map<String, DividendAmounts> byCurrency;
+
+  const HoldingDividendItem({required this.stock, required this.byCurrency});
+
+  double get amount =>
+      byCurrency.values.fold(0.0, (sum, item) => sum + item.converted);
+}
+
+/// 仅含本轮持仓已到账的税后股息，排序和合计使用组合展示币种。
 class HoldingDividends {
-  final List<({StockModel stock, double amount})> items;
+  final List<HoldingDividendItem> items;
   final bool usesExchangeRates;
 
   const HoldingDividends({

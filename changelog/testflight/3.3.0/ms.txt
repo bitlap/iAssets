@@ -1,5 +1,5 @@
-• Baca nota di bawah sejarah dagangan saham. Pastikan rekod pembukaan, penambahan dan pengurangan posisi hanya boleh dilihat.
-• Leret rekod dividen ujian ke kiri. Semak bahawa nota di bawah dan pengesahan pemadaman menyatakan pendapatan dividen dalam Analisis akan dikira semula. Batalkan dahulu, kemudian padamkan rekod ujian dan semak jumlahnya.
+• Pada halaman saham, tukar antara USD dan CNY. Ketik “Dividen” dan semak amaun asal serta amaun selepas penukaran. Jika mata wang sama, hanya satu baris patut dipaparkan.
+• Kembangkan sejarah dividen dan pastikan setiap amaun sejajar dengan bahagian tengah dua baris teks di sebelahnya. Kembangkan carta pulangan dan tukar tempoh untuk menyemak sama ada ruang di atas dan di bawah butang sama.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

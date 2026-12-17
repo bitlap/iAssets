@@ -1,5 +1,5 @@
-• Les merknaden nederst i aksjens handelshistorikk. Sjekk at registreringer av åpning, økning og reduksjon av en posisjon bare kan leses.
-• Sveip til venstre på en utbyttepost du har laget for testen. Sjekk at både merknaden og bekreftelsen sier at utbytteinntektene beregnes på nytt i Analyse. Avbryt først, slett så testposten og sjekk summen.
+• Bytt mellom USD og CNY på aksjesiden. Trykk på «Utbytte» og sammenlign det opprinnelige beløpet med det omregnede beløpet. Når valutaene er like, skal bare én linje vises.
+• Utvid utbyttehistorikken og sjekk at hvert beløp er sentrert i høyden ved siden av de to tekstlinjene. Utvid avkastningsgrafen og bytt periode. Sammenlign avstanden over og under knappene.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

@@ -1,5 +1,5 @@
-• Dans l’historique des opérations d’une action, lisez la note en bas de liste. Vérifiez que les opérations d’ouverture, de renforcement et de réduction sont en lecture seule.
-• Balayez un dividende de test vers la gauche. La note et la confirmation de suppression doivent annoncer le recalcul des dividendes dans « Analyse ». Annulez, puis supprimez la ligne de test et vérifiez le total.
+• Passez de l’USD au CNY dans les actions. Touchez « Dividendes » et vérifiez les montants d’origine et convertis. Si les devises sont identiques, une seule ligne doit apparaître.
+• Dépliez l’historique des dividendes et vérifiez que chaque montant est centré verticalement à côté des deux lignes de texte. Dépliez le graphique de performance et changez de période pour vérifier les marges au-dessus et au-dessous des boutons.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

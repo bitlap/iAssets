@@ -5,6 +5,7 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
 import 'package:assets/widgets/stock/stock_header_card.dart';
+import 'package:assets/widgets/stock/stock_detail_row.dart';
 import 'package:assets/widgets/stock/holding_dividends_sheet.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/config/stock_config.dart';
@@ -50,8 +51,14 @@ void main() {
               totalSellAmount: 0,
               holdingDividends: HoldingDividends(
                 items: [
-                  (stock: stock(symbol: 'SMALL'), amount: 23.0),
-                  (stock: stock(symbol: 'LARGE'), amount: 100.0),
+                  HoldingDividendItem(
+                    stock: stock(symbol: 'SMALL'),
+                    byCurrency: const {'CNY': (original: 161, converted: 23)},
+                  ),
+                  HoldingDividendItem(
+                    stock: stock(symbol: 'LARGE'),
+                    byCurrency: const {'USD': (original: 100, converted: 100)},
+                  ),
                 ],
               ),
               onCurrencyChanged: (_) {},
@@ -81,7 +88,20 @@ void main() {
     expect(find.text(StockConfig.assetTotalDividendsHelp), findsOneWidget);
     expect(find.text(r'$123.00'), findsOneWidget);
     expect(find.text(r'$100.00'), findsOneWidget);
-    expect(find.text(r'$23.00'), findsOneWidget);
+    expect(find.text('¥161.00'), findsOneWidget);
+    expect(find.text(r'≈ $23.00'), findsOneWidget);
+    expect(find.text(r'≈ $100.00'), findsNothing);
+    final original = tester.getRect(find.text('¥161.00'));
+    final converted = tester.getRect(find.text(r'≈ $23.00'));
+    final single = tester.getRect(find.text(r'$100.00'));
+    expect(original.bottom, lessThanOrEqualTo(converted.top));
+    expect(original.right, closeTo(converted.right, .1));
+    expect(single.right, closeTo(original.right, .1));
+    final row = find.ancestor(
+      of: find.text('LARGE company'),
+      matching: find.byType(StockDetailRow),
+    );
+    expect(single.center.dy, closeTo(tester.getCenter(row).dy, .1));
     expect(
       tester.getTopLeft(find.text('LARGE company')).dy,
       lessThan(tester.getTopLeft(find.text('SMALL company')).dy),
@@ -97,7 +117,8 @@ void main() {
       '1.23%',
       r'$123.00',
       r'$100.00',
-      r'$23.00',
+      '¥161.00',
+      r'≈ $23.00',
     ]) {
       expect(find.text(value), findsNothing);
     }
@@ -105,6 +126,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AppFormSheet), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('一只股票多币种派息只列一次，缺少汇率仍能查看原币', (tester) async {
+    final dividends = HoldingDividends(
+      items: [
+        HoldingDividendItem(
+          stock: stock(custom: true),
+          byCurrency: const {
+            'USD': (original: 12, converted: 12),
+            'HKD': (original: 80, converted: 10),
+            'EUR': (original: 35, converted: double.nan),
+          },
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: SizedBox.shrink())),
+    );
+    showHoldingDividendsSheet(
+      tester.element(find.byType(Scaffold)),
+      dividends: dividends,
+      currency: 'USD',
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(StockDetailRow), findsOneWidget);
+    expect(find.text(r'$12.00'), findsOneWidget);
+    expect(find.text(r'HK$80.00'), findsOneWidget);
+    expect(find.text(r'≈ $10.00'), findsOneWidget);
+    expect(find.text('€35.00'), findsOneWidget);
+    expect(find.textContaining('≈'), findsOneWidget);
+    expect(find.text('—'), findsNWidgets(2));
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('持仓股息底部弹窗按内容定高，长列表保留关闭按钮，横屏大字可滚到底部说明', (tester) async {
@@ -129,9 +183,14 @@ void main() {
                   dividends: HoldingDividends(
                     items: [
                       for (var i = 0; i < count; i++)
-                        (
+                        HoldingDividendItem(
                           stock: stock(symbol: 'T$i', custom: true),
-                          amount: (i + 1).toDouble(),
+                          byCurrency: {
+                            'CNY': (
+                              original: (i + 1) * 7.0,
+                              converted: i + 1.0,
+                            ),
+                          },
                         ),
                     ],
                   ),
@@ -234,18 +293,43 @@ void main() {
             tester.getRect(find.byKey(const ValueKey('profit-preview'))).bottom,
         closeTo(4, .01),
       );
-      void expectNoFooter(Rect last) {
+      void expectSummarySpacing(String label, Rect last) {
         expect(find.byType(ExchangeRateNotice), findsNothing);
         expect(find.textContaining(L10n.t('exchangeRateStatus')), findsNothing);
         final frame = tester.getRect(find.byType(SummaryCardFrame));
         final button = tester.getRect(find.byType(CurrencySelectorButton));
+        expect(button.height, greaterThanOrEqualTo(44));
+        expect(button.top - frame.top, closeTo(4.5, .01));
         expect(
-          frame.bottom - last.bottom,
-          closeTo(button.top - frame.top, .01),
+          tester.getCenter(find.text(label)).dy,
+          closeTo(button.center.dy, 1),
         );
+        expect(frame.bottom - last.bottom, closeTo(10.5, .01));
       }
 
-      expectNoFooter(toggleRect);
+      expectSummarySpacing(StockConfig.assetTotalCost, toggleRect);
+      final metricsBottom = tester.getRect(metrics.first).bottom;
+      expect(
+        tester.getRect(find.byKey(const ValueKey('profit-preview'))).top -
+            metricsBottom,
+        closeTo(4, .01),
+      );
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      final ranges = tester.getRect(
+        find.descendant(
+          of: find.byType(ProfitChartWidget),
+          matching: find.byType(Wrap),
+        ),
+      );
+      final plot = tester.getRect(
+        find.byKey(const ValueKey('profit-expanded-chart')),
+      );
+      expect(ranges.top - metricsBottom, closeTo(8, .01));
+      expect(plot.top - ranges.bottom, closeTo(8, .01));
+      await tester.tap(find.byIcon(Icons.expand_less));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(toggle), toggleRect);
       final stockGradient =
           tester
                   .widget<SummaryCardFrame>(find.byType(SummaryCardFrame))
@@ -268,7 +352,10 @@ void main() {
 
       await tester.pumpWidget(page(asset()));
       expect(find.byType(LinearProgressIndicator), findsNothing);
-      expectNoFooter(tester.getRect(find.byType(SummaryMetric).first));
+      expectSummarySpacing(
+        StockConfig.assetTotalAssets,
+        tester.getRect(find.byType(SummaryMetric).first),
+      );
       final assetGradient =
           tester
                   .widget<SummaryCardFrame>(find.byType(SummaryCardFrame))

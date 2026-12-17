@@ -358,7 +358,14 @@ void main() {
                     todayProfit: 10,
                     todayProfitPercent: 10,
                     holdingDividends: HoldingDividends(
-                      items: [(stock: stock(), amount: 123456.78)],
+                      items: [
+                        HoldingDividendItem(
+                          stock: stock(),
+                          byCurrency: const {
+                            'CNY': (original: 864197.46, converted: 123456.78),
+                          },
+                        ),
+                      ],
                     ),
                     totalSellAmount: 0,
                     onCurrencyChanged: (_) {},
@@ -425,6 +432,16 @@ void main() {
       await tester.tap(metrics.last);
       await tester.pumpAndSettle();
       expect(find.text(StockConfig.assetTotalDividendsHelp), findsOneWidget);
+      final original = tester.getRect(find.text('¥864,197.46'));
+      final converted = tester.getRect(find.text(r'≈ $123,456.78'));
+      final rtl =
+          Directionality.of(tester.element(find.byType(AppFormSheet))) ==
+          TextDirection.rtl;
+      expect(
+        rtl ? original.left : original.right,
+        closeTo(rtl ? converted.left : converted.right, .1),
+        reason: language,
+      );
       expect(find.byType(AppFormSheet), findsOneWidget);
       expect(find.byType(Dialog), findsNothing);
       await tester.tap(

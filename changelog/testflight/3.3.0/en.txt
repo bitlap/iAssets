@@ -1,5 +1,5 @@
-• Scroll to the bottom of a stock’s trade records. Check the note and verify that you can view but cannot edit or delete trades that open, increase or reduce a position.
-• Swipe left on a test dividend. Check that the footer and the confirmation both mention recalculating dividend income in Analysis. Cancel first, then delete the test entry and check the total.
+• Switch between USD and CNY on the Stocks page. Tap Dividends and compare the original and converted amounts. Matching currencies should show just one line.
+• Expand the dividend records and check that each amount is vertically centered beside the two lines of text. Expand the performance chart and switch periods to check the spacing above and below the buttons.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

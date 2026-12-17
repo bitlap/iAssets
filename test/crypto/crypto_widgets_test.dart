@@ -766,11 +766,17 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
+          final summaryTitle = find.text(
+            "${L10n.t('cryptoAll')} · ${StockConfig.assetTotalAssets}",
+          );
+          expect(summaryTitle, findsOneWidget);
+          final frame = tester.getRect(find.byType(SummaryCardFrame));
+          final button = tester.getRect(find.byType(CurrencySelectorButton));
+          expect(button.height, greaterThanOrEqualTo(44));
+          expect(button.top - frame.top, closeTo(4.5, .01));
           expect(
-            find.text(
-              "${L10n.t('cryptoAll')} · ${StockConfig.assetTotalAssets}",
-            ),
-            findsOneWidget,
+            tester.getCenter(summaryTitle).dy,
+            closeTo(button.center.dy, 1),
           );
           expect(find.byIcon(Icons.visibility_outlined), findsNothing);
           expect(find.byIcon(Icons.visibility_off_outlined), findsNothing);
