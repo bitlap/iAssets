@@ -36,16 +36,21 @@ bash site/check.sh
 
 三种语言分别构建产品首页和隐私政策，共六个静态页面。构建时将 `language.js` 内嵌到页面头部。功能文案在 `copy.tsv` 中维护，页面使用原生折叠面板和商店图中的真实手机界面。首尾下载入口和 [Safari 智能横幅](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) 指向同一 App。横幅展示取决于系统和商店可用性。
 
-[官网 CI](../.github/workflows/website.yml) 使用同一命令，自动构建、启动本地服务器并在检查结束后关闭。仅改 `site/` 或官网工作流时，推送和 PR 跳过 Flutter、iOS 及发布草稿任务。修改共享截图、图片清单或 App 图标也会检查官网，应用改动仍执行对应的应用检查。此工作流只读，不发布网站。
+[官网工作流](../.github/workflows/website.yml) 使用相同命令检查 PR 和推送。触发范围包括 `site/`、官网工作流、iPhone 展示图及其共享清单、官网使用的 App 图标。仅改 App 代码时跳过官网流程。仅改官网或官网工作流时跳过 Flutter、iOS 和发布草稿任务。
+
+[文档检查](check_docs.py) 核对版本库内 Markdown 引用的本地文件和图片，以及三语、两种设备的全部展示图摘要。文档与截图随功能提交维护。仅改普通文档时走轻量检查，不会把仓库文档目录发布到官网。
 
 检查脚本逐一切换三语产品页的八项功能，验证语言链接、canonical、hreflang、站点地图、隐私与下载地址、首屏[查看源代码](https://github.com/bitlap/iAssets)入口、图片加载、大图链接与横向溢出。另核对隐私政策的目录锚点、语言切换、联系方式和返回首页链接。预览在 `output/site-preview/`。商店图排版调整后须重新核对截图裁切，尤其是「资产总览」中银行、钱包和证券公司的图标与名称。
 
 ## 部署与核对
 
-GitHub Pages 从 `gh-pages` 分支根目录提供网站，使用组织域名并强制 HTTPS。合并到 `master` 不会自动更新网站。
+GitHub Pages 使用 [GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) 发布。仓库 Settings → Pages 的来源设为 GitHub Actions，`github-pages` 环境仅允许 `master` 分支。保留原 `gh-pages` 分支作迁移前的快照。旧隐私入口仍由独立仓库提供。
 
-1. 从目标提交在干净的工作目录构建，运行上述检查。记录源码提交和目标网址。
-2. 发布时仅将 `output/site/` 的内容同步到独立的 `gh-pages` 工作目录，保留 `.nojekyll`。确认差异只包含网站文件后提交并推送。不要将仓库根目录或整个 `output/` 发布到网上。
-3. 在 [Pages 部署记录](https://github.com/bitlap/iAssets/actions?query=branch%3Agh-pages)中确认该提交部署成功。逐页检查语言切换、功能面板、截图、下载入口和隐私链接，核对 canonical、hreflang 和[站点地图](https://bitlap.org/iAssets/sitemap.xml)。
+1. PR 和 `develop` 只检查。与官网相关的变更推送到 `master` 后先构建并检查，本地页面、截图和资源的统一 SHA-256 与线上 `site.sha256` 一致时跳过部署。摘要不含时间和提交号。
+2. 内容变化时仅打包 `output/site/`。独立的部署任务使用 Pages 和 OIDC 权限，不需要个人令牌。主分支工作流串行运行。重新运行旧任务时，如官网源码已被更新，旧任务会停止。
+3. 在[工作流记录](https://github.com/bitlap/iAssets/actions/workflows/website.yml)查看 `deploy` 和 `verify`。自动回读三语官网、隐私政策、样式、站点地图、图标及截图，并检查旧隐私入口和 `index.html`。部署跳过时也会回读。内容不一致或链接失效时检查失败，先核对 Pages 与缓存状态。
+4. 需要重试时，在 Actions 手动选择最新 `master` 运行。回退时通过 PR 还原官网源文件和截图清单。不要推送整个仓库或整个 `output/`。
+
+可从目标提交执行 `python3 site/build.py` 后用 `python3 site/check_live.py --compare` 查看是否需部署，用 `python3 site/check_live.py` 核对实际线上内容。两条命令都不会上传文件。
 
 [首次部署](https://github.com/bitlap/iAssets/actions/runs/49515041154)使用 [PR #141](https://github.com/bitlap/iAssets/pull/141) 的源码。官网地址已写入仓库主页，App Store 营销网址单独维护，见[商店优化](../docs/app-store-optimization.md)。
