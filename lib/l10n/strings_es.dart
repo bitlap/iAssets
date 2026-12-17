@@ -239,13 +239,8 @@ const Map<String, String> stringsEs = {
   "sectionOther": "Otro",
   "syncSettingsLabel": "Sincronización iCloud",
   "syncItemSettings": "Configuración",
-  "syncItemStocks": "Participaciones de inversión",
-  "syncItemRecords": "Registros",
-  "syncHelpSettingsDesc":
-      "Tema, idioma, moneda local, clasificación, tarifas y otras configuraciones",
-  "syncHelpStocksDesc":
-      "Precios de compra, recuentos de acciones y otros datos de posición.",
-  "syncHelpRecordsDesc": "Registros de apertura, suma, dividendos y otros.",
+  "syncScope":
+      "Las credenciales de las plataformas de intercambio, los ajustes de privacidad y los avisos de vencimiento solo se guardan en este dispositivo.",
   "syncPrivacyNote":
       "Sin sincronización, los datos de activos quedan en este dispositivo. Los servidores del desarrollador no los almacenan.",
   "sortLabel": "Orden predeterminado",
@@ -280,11 +275,8 @@ const Map<String, String> stringsEs = {
   "feeValueHint": "p.ej. 0.03 significa 0.03%",
   "feeAmountLabel": "Cantidad",
   "feeAmountHint": "Tarifa fija por operación",
-  "feeHelpTitle": "Explicación de la tarifa",
-  "feeHelpDesc":
-      "Tarifa predeterminada que se completa automáticamente al agregar o reducir una posición; se puede editar manualmente",
+  "feeSummary": "Porcentaje o importe fijo por operación",
   "feeHelpRate": "Importe de la operación × Tasa de comisión",
-  "feeHelpFixed": "Tarifa fija por operación",
   "licenseDescFlutter": "Marco de interfaz de usuario multiplataforma",
   "licenseDescDart": "Lenguaje de programación/tiempo de ejecución",
   "licenseDescCupertino": "Conjunto de iconos estilo iOS",
@@ -312,7 +304,7 @@ const Map<String, String> stringsEs = {
       "El resultado de hoy es el resultado de las posiciones mantenidas, sin las diferencias contables acumuladas de ajustes, menos la referencia del día bursátil a las 9:00 de la hora del Este. La referencia usa el mismo cálculo y sigue el horario de verano de EE. UU.",
   "assetTotalCost": "Valor de mercado",
   "assetTotalProfit": "Ganancias/pérdidas de las posiciones",
-  "assetTotalDividends": "Dividendos totales",
+  "assetTotalDividends": "Dividendos",
   "assetExchangeRate": "Tipo de cambio",
   "exchangeRateStatus": "tipos de cambio",
   "exchangeRateLive": "en vivo",
@@ -334,7 +326,7 @@ const Map<String, String> stringsEs = {
   "assetOverallAssetsHelp":
       "Activos totales = valor de mercado de las acciones mantenidas + valor de las criptomonedas + saldos de otros activos, convertidos a la moneda seleccionada. Los dividendos y los ingresos por ventas no se suman por separado. Si se registran como efectivo, se incluyen en los saldos.",
   "assetTotalDividendsHelp":
-      "Dividendos acumulados después de impuestos / valor actual del mercado de valores; muestra 0% cuando no hay participaciones. Este no es un rendimiento por dividendo anualizado.",
+      "Dividendos netos recibidos por las posiciones abiertas. Tras vender toda la posición, el cálculo se reinicia al volver a comprar. El porcentaje es el total dividido por el valor de mercado actual de todas las posiciones, sin anualizar.",
   "assetTotalSellAmount": "Ingresos netos por ventas",
   "assetCostDetailLabel": "Coste de las posiciones",
   "assetFloatProfitLabel": "Ganancias/pérdidas de las posiciones",
@@ -409,7 +401,11 @@ const Map<String, String> stringsEs = {
   "editReduceSharesHint": "Introduzca acciones para reducir",
   "editInvalidInput": "Ingrese un número válido de acciones y precio",
   "editOverflow": "No se pueden reducir más acciones de las que se tienen",
-  "deleteConfirmContent": "¿Eliminar {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Se eliminarán para siempre esta posición y todos sus registros de operaciones y dividendos. No se puede deshacer.",
+  "stockDeleteImpact": "Estos datos dejarán de incluirse en {reports}.",
+  "stockDeleteKeepHistory":
+      "Si ya vendiste todas las acciones, usa «{path}» para conservar el historial.",
   "dividendTitle": "Dividendo",
   "dividendDateLabel": "Fecha del dividendo",
   "dividendAmountLabel": "Dividendo por acción",

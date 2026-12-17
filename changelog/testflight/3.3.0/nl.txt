@@ -1,0 +1,6 @@
+• Open ‘Dividend’ in de portefeuille. Controleer het ontvangen nettodividend per aandeel en het totaal. Wissel van valuta en controleer opnieuw.
+• Veeg door de vier analysetabbladen. Controleer of de aandelen pas verschijnen als u op het laatste tabblad nogmaals veegt.
+
+Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
+
+https://github.com/bitlap/iAssets/issues

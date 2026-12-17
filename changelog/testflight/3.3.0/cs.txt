@@ -1,0 +1,6 @@
+• V portfoliu otevřete „Dividendy“. Zkontrolujte přijaté čisté dividendy podle titulů a celkovou částku. Změňte měnu a zkontrolujte údaje znovu.
+• Přejeďte prstem přes čtyři karty analýzy. Ověřte, že se akcie zobrazí až po dalším přejetí na poslední kartě.
+
+Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
+
+https://github.com/bitlap/iAssets/issues

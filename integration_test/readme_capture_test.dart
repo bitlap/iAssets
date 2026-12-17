@@ -1,3 +1,4 @@
+import 'package:assets/widgets/analysis/analysis_tabs.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -290,8 +291,8 @@ void main() {
               ('analysisHoldings', 'analysis-holdings'),
               if (review) ('dividendOverviewTitle', 'analysis-dividends'),
             ]) {
-              final filter = find.widgetWithText(FilterPill, L10n.t(label));
-              // 平分标签时外层 PageView 是最近的横向滚动区，不能让它跟着标签翻页。
+              final filter = find.widgetWithText(AnalysisTab, L10n.t(label));
+              // 长译文只滚动标签栏，避免外层页面跟着翻页。
               if (filter.hitTestable().evaluate().isEmpty) {
                 final strip = find
                     .ancestor(
@@ -313,7 +314,7 @@ void main() {
               await tester.tap(filter);
               await tester.pumpAndSettle();
               expect(
-                tester.widget<FilterPill>(filter).selected,
+                tester.widget<AnalysisTab>(filter).selected,
                 isTrue,
                 reason: scene,
               );

@@ -16,13 +16,13 @@ import '../common/app_filter_dropdown.dart';
 import '../common/app_ui.dart';
 import '../common/portfolio_panes.dart';
 import '../common/app_option_tile.dart';
-import '../common/confirm_delete_dialog.dart';
 import '../common/dialog_utils.dart';
 import '../common/empty_state_widget.dart';
 import '../common/form_sheet.dart';
 import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
 import '../records/records_dialog.dart';
+import 'edit_delete_dialogs.dart';
 import 'stock_entry_header.dart';
 import 'stock_logo.dart';
 import 'trade_entry_sheet.dart';
@@ -420,10 +420,11 @@ class _DetailState extends State<_Detail> {
       ),
     );
     if (!mounted || remove != true) return;
-    final yes = await ConfirmDeleteDialog.show(
+    final yes = await confirmStockDeletion(
       context,
-      title: AppConfig.btnDelete,
-      content: L10n.t('closedDelete'),
+      stock: _position.stock,
+      closedAt: _position.sale.date,
+      hasDividends: _position.dividends.isNotEmpty,
     );
     if (!mounted || !yes) return;
     setState(() => _deleting = true);

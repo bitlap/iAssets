@@ -239,14 +239,8 @@ const Map<String, String> stringsFr = {
   "sectionOther": "Autre",
   "syncSettingsLabel": "Synchronisation iCloud",
   "syncItemSettings": "Paramètres",
-  "syncItemStocks": "Avoirs d'investissement",
-  "syncItemRecords": "Enregistrements",
-  "syncHelpSettingsDesc":
-      "Thème, langue, devise locale, tri, frais et autres paramètres",
-  "syncHelpStocksDesc":
-      "Prix d'achat, nombre d'actions et autres données de position",
-  "syncHelpRecordsDesc":
-      "Ouverture, ajout, dividende et autres enregistrements",
+  "syncScope":
+      "Les identifiants des plateformes d’échange, les réglages de confidentialité et les rappels d’échéance restent sur cet appareil.",
   "syncPrivacyNote":
       "Sans synchronisation, les données d’actifs restent sur cet appareil. Les serveurs du développeur ne les stockent pas.",
   "sortLabel": "Tri par défaut",
@@ -281,11 +275,8 @@ const Map<String, String> stringsFr = {
   "feeValueHint": "par ex. 0.03 signifie 0.03 %",
   "feeAmountLabel": "Montant",
   "feeAmountHint": "Frais fixes par transaction",
-  "feeHelpTitle": "Explication des frais",
-  "feeHelpDesc":
-      "Frais par défaut renseignés automatiquement lors de l'ajout ou de la réduction d'une position ; peut être modifié manuellement",
+  "feeSummary": "Pourcentage ou frais fixes par transaction",
   "feeHelpRate": "Montant de la transaction × Taux de commission",
-  "feeHelpFixed": "Frais fixes par transaction",
   "licenseDescFlutter": "Cadre d'interface utilisateur multiplateforme",
   "licenseDescDart": "Langage de programmation/environnement d'exécution",
   "licenseDescCupertino": "Jeu d'icônes de style iOS",
@@ -313,7 +304,7 @@ const Map<String, String> stringsFr = {
       "Le résultat du jour correspond au résultat des positions détenues, hors écarts comptables cumulés des ajustements, moins la référence de la journée à 9 h, heure de l’Est. Cette référence utilise le même calcul et suit l’heure d’été américaine.",
   "assetTotalCost": "Valeur marchande",
   "assetTotalProfit": "Pertes et profits des positions",
-  "assetTotalDividends": "Dividendes totaux",
+  "assetTotalDividends": "Dividendes",
   "assetExchangeRate": "Taux de change",
   "exchangeRateStatus": "Taux de change",
   "exchangeRateLive": "En direct",
@@ -335,7 +326,7 @@ const Map<String, String> stringsFr = {
   "assetOverallAssetsHelp":
       "Total des actifs = valeur de marché des actions détenues + valeur des cryptos + soldes des autres actifs, convertis dans la devise choisie. Dividendes et produits des ventes ne sont pas ajoutés séparément. Enregistrés en espèces, ils sont inclus dans les soldes.",
   "assetTotalDividendsHelp":
-      "Dividendes cumulatifs après impôts / valeur boursière actuelle ; affiche 0 % lorsqu’il n’y a aucun avoir. Il ne s’agit pas d’un rendement de dividende annualisé.",
+      "Dividendes après impôts reçus sur les positions en cours. Après une vente totale, le cumul repart au rachat. Le pourcentage correspond au cumul divisé par la valeur de marché actuelle de toutes les positions, sans annualisation.",
   "assetTotalSellAmount": "Produit net des ventes",
   "assetCostDetailLabel": "Coût des positions",
   "assetFloatProfitLabel": "Pertes et profits des positions",
@@ -410,7 +401,12 @@ const Map<String, String> stringsFr = {
   "editReduceSharesHint": "Saisir les parts à réduire",
   "editInvalidInput": "Entrez un nombre d'actions et un prix valides",
   "editOverflow": "Impossible de réduire plus d’actions que celles détenues",
-  "deleteConfirmContent": "Supprimer {symbol} ({name}) ?",
+  "deleteConfirmContent":
+      "Cette position et tout son historique de transactions et de dividendes seront supprimés définitivement. Cette action est irréversible.",
+  "stockDeleteImpact":
+      "Ces données ne seront plus prises en compte dans les rubriques {reports}.",
+  "stockDeleteKeepHistory":
+      "Si vous avez vendu toutes vos actions, choisissez « {path} » pour conserver l’historique.",
   "dividendTitle": "Dividende",
   "dividendDateLabel": "Date de dividende",
   "dividendAmountLabel": "Dividende par action",

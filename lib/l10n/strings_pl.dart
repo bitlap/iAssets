@@ -232,13 +232,8 @@ const Map<String, String> stringsPl = {
   "sectionOther": "Inne",
   "syncSettingsLabel": "Synchronizacja iCloud",
   "syncItemSettings": "Ustawienia",
-  "syncItemStocks": "Holdingi inwestycyjne",
-  "syncItemRecords": "Rekordy",
-  "syncHelpSettingsDesc":
-      "Motyw, język, waluta lokalna, sortowanie, opłaty i inne ustawienia",
-  "syncHelpStocksDesc":
-      "Ceny zakupu, liczba akcji i inne dane dotyczące pozycji",
-  "syncHelpRecordsDesc": "Otwieranie, dodawanie, dywidenda i inne zapisy",
+  "syncScope":
+      "Dane dostępowe do giełd, ustawienia prywatności i przypomnienia o zapadalności są zapisywane tylko na tym urządzeniu.",
   "syncPrivacyNote":
       "Bez synchronizacji dane aktywów pozostają na tym urządzeniu. Serwery dewelopera ich nie przechowują.",
   "sortLabel": "Sortowanie domyślne",
@@ -273,11 +268,8 @@ const Map<String, String> stringsPl = {
   "feeValueHint": "np. 0.03 oznacza 0.03%",
   "feeAmountLabel": "Kwota",
   "feeAmountHint": "Stała opłata za transakcję",
-  "feeHelpTitle": "Wyjaśnienie opłat",
-  "feeHelpDesc":
-      "Domyślna opłata naliczana automatycznie przy dodawaniu lub zmniejszaniu pozycji; można edytować ręcznie",
+  "feeSummary": "Procent lub stała kwota za transakcję",
   "feeHelpRate": "Kwota transakcji × Stawka prowizji",
-  "feeHelpFixed": "Stała opłata za transakcję",
   "licenseDescFlutter": "Wieloplatformowy framework interfejsu użytkownika",
   "licenseDescDart": "Język programowania / środowisko wykonawcze",
   "licenseDescCupertino": "Zestaw ikon w stylu iOS",
@@ -305,7 +297,7 @@ const Map<String, String> stringsPl = {
       "Dzisiejszy wynik to wynik posiadanych akcji bez skumulowanych różnic księgowych z korekt pozycji, pomniejszony o bazę dnia handlowego z godziny 9:00 czasu wschodniego USA. Baza jest liczona tak samo i uwzględnia amerykański czas letni.",
   "assetTotalCost": "Wartość rynkowa",
   "assetTotalProfit": "Zysk/strata posiadanych pozycji",
-  "assetTotalDividends": "Razem dywidendy",
+  "assetTotalDividends": "Dywidendy",
   "assetExchangeRate": "Kurs wymiany",
   "exchangeRateStatus": "Kursy walut",
   "exchangeRateLive": "Na żywo",
@@ -327,7 +319,7 @@ const Map<String, String> stringsPl = {
   "assetOverallAssetsHelp":
       "Łączne aktywa = wartość rynkowa posiadanych akcji + wartość kryptowalut + salda innych aktywów, w wybranej walucie. Dywidendy i wpływy ze sprzedaży nie są dodawane osobno. Zapisane jako gotówka są uwzględnione w saldach aktywów.",
   "assetTotalDividendsHelp":
-      "Skumulowane dywidendy po opodatkowaniu / bieżąca wartość giełdowa; pokazuje 0%, gdy nie ma żadnych udziałów. Nie jest to roczna stopa dywidendy.",
+      "Dywidendy po opodatkowaniu otrzymane z otwartych pozycji. Po sprzedaży całej pozycji i ponownym zakupie suma jest liczona od nowa. Procent to suma podzielona przez bieżącą wartość rynkową wszystkich pozycji, bez przeliczania na rok.",
   "assetTotalSellAmount": "Wpływy netto ze sprzedaży",
   "assetCostDetailLabel": "Koszt posiadanych pozycji",
   "assetFloatProfitLabel": "Zysk/strata posiadanych pozycji",
@@ -402,7 +394,12 @@ const Map<String, String> stringsPl = {
   "editReduceSharesHint": "Wprowadź udziały, które chcesz zmniejszyć",
   "editInvalidInput": "Wprowadź prawidłową liczbę akcji i cenę",
   "editOverflow": "Nie można zmniejszyć większej liczby udziałów niż posiadane",
-  "deleteConfirmContent": "Usunąć {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Ta pozycja i wszystkie jej zapisy transakcji i dywidend zostaną trwale usunięte. Tej czynności nie można cofnąć.",
+  "stockDeleteImpact":
+      "Te dane nie będą już uwzględniane w zestawieniach {reports}.",
+  "stockDeleteKeepHistory":
+      "Po sprzedaży wszystkich akcji wybierz „{path}”, aby zachować historię.",
   "dividendTitle": "Dywidenda",
   "dividendDateLabel": "Data dywidendy",
   "dividendAmountLabel": "Dywidenda na akcję",

@@ -1,4 +1,5 @@
 import '../../models/stock_model.dart';
+import '../../models/calculator_models.dart';
 import '../../services/serde/reliable_profit_store.dart';
 import 'package:flutter/material.dart';
 import '../../config/app_config.dart';
@@ -13,6 +14,7 @@ import '../common/app_ui.dart';
 import '../common/portfolio_summary_content.dart';
 import '../common/sensitive_text.dart';
 import '../../services/privacy_service.dart';
+import 'holding_dividends_sheet.dart';
 import 'stock_style.dart';
 import '../common/summary_metric.dart';
 
@@ -30,7 +32,7 @@ class StockHeaderCard extends StatefulWidget {
   final ValueChanged<ProfitSnapshot>? onRemovePoint;
   final double todayProfit;
   final double todayProfitPercent;
-  final double totalAfterTaxDividends;
+  final HoldingDividends holdingDividends;
   final double totalSellAmount;
   final ValueChanged<String> onCurrencyChanged;
   final VoidCallback? onCollapse;
@@ -50,7 +52,7 @@ class StockHeaderCard extends StatefulWidget {
     this.onRemovePoint,
     required this.todayProfit,
     required this.todayProfitPercent,
-    required this.totalAfterTaxDividends,
+    this.holdingDividends = const HoldingDividends(),
     required this.totalSellAmount,
     required this.onCurrencyChanged,
     this.onCollapse,
@@ -78,7 +80,9 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       borderColor: StockStyle.summaryBorder,
       child: PortfolioSummaryContent(
         titleLabel: StockConfig.assetTotalCost,
-        usesExchangeRates: widget.usesExchangeRates,
+        usesExchangeRates:
+            widget.usesExchangeRates ||
+            widget.holdingDividends.usesExchangeRates,
         currencyButton: _buildCurrencyButton(),
         onHelp: _showTotalAssetsHelpDialog,
         amount: widget.totalAssets.isFinite
@@ -89,17 +93,10 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
               )
             : L10n.t('exchangeRateCannotValue'),
         fitAmount: widget.totalAssets.isFinite,
-        incomplete: !widget.totalAssets.isFinite,
-        metrics: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: _buildProfitSummaryCard()),
-              const SizedBox(width: 8),
-              Expanded(child: _buildTodayProfitSummaryCard()),
-            ],
-          ),
-        ),
+        incomplete:
+            !widget.totalAssets.isFinite ||
+            !widget.holdingDividends.total.isFinite,
+        metrics: _metrics(),
         chart: ValueListenableBuilder<bool>(
           valueListenable: PrivacyService.instance.hideAmounts,
           builder: (context, hidden, _) => hidden
@@ -124,23 +121,105 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
     onTap: _toggleDropdown,
   );
 
-  Widget _buildTodayProfitSummaryCard() {
-    final color = ProfitUtil.colorOf(widget.todayProfit);
-    return SummaryMetric(
-      icon: Icons.today,
-      iconColor: color,
-      label: StockConfig.assetTodayProfit,
-      helpText: StockConfig.assetTodayProfitHelp,
-      onHelp: _showTodayProfitHelpDialog,
-      value: SensitiveText(
-        ProfitUtil.amount(widget.todayProfit),
-        style: TextStyles.valueMedium.copyWith(color: color),
+  Widget _metrics() => LayoutBuilder(
+    builder: (context, constraints) {
+      // 每列扣除图标和帮助入口。长译文仅在两行放不下时尝试较短的持仓盈亏名称。
+      final labelWidth = (constraints.maxWidth - 16) / 3 - 31;
+      bool fits(String text) {
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: TextStyles.caption),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 2,
+        )..layout(maxWidth: labelWidth.clamp(1.0, double.infinity));
+        final result = !painter.didExceedMaxLines;
+        painter.dispose();
+        return result;
+      }
+
+      final fullLabel = StockConfig.assetTotalProfit;
+      final shortLabel = L10n.t('cycleProfit');
+      final profitLabel = !fits(fullLabel) && fits(shortLabel)
+          ? shortLabel
+          : fullLabel;
+      final dividends = widget.holdingDividends;
+      final percentage = dividends.percentOf(widget.totalMarketValue);
+      return IntrinsicHeight(
+        child: Row(
+          spacing: 8,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _metric(
+              label: profitLabel,
+              icon: Icons.trending_up,
+              color: ProfitUtil.colorOf(widget.totalProfit),
+              amount: ProfitUtil.amount(widget.totalProfit),
+              percent: ProfitUtil.percent(widget.totalProfitPercent),
+              help: StockConfig.assetTotalProfitHelp,
+              onTap: _showProfitHelpDialog,
+            ),
+            _metric(
+              label: StockConfig.assetTodayProfit,
+              icon: Icons.today,
+              color: ProfitUtil.colorOf(widget.todayProfit),
+              amount: ProfitUtil.amount(widget.todayProfit),
+              percent: ProfitUtil.percent(widget.todayProfitPercent),
+              help: StockConfig.assetTodayProfitHelp,
+              onTap: _showTodayProfitHelpDialog,
+            ),
+            _metric(
+              label: StockConfig.assetTotalDividends,
+              icon: Icons.payments_outlined,
+              color: AppColors.warningText,
+              amount: CurrencyUtil.formatCompact(dividends.total),
+              percent: percentage.isFinite
+                  ? '${CurrencyUtil.formatDecimal(percentage)}%'
+                  : '—',
+              onTap: () => showHoldingDividendsSheet(
+                context,
+                dividends: dividends,
+                currency: widget.selectedCurrency,
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+
+  Widget _metric({
+    required String label,
+    required IconData icon,
+    required Color color,
+    required String amount,
+    required String percent,
+    String? help,
+    required VoidCallback onTap,
+  }) {
+    // 缩小过长的金额时保留原行高，三列的金额与占比各自对齐。
+    Widget line(String text, TextStyle style) => SizedBox(
+      height:
+          MediaQuery.textScalerOf(context).scale(style.fontSize!) *
+          style.height!,
+      child: SensitiveText(
+        text,
+        fitWidth: true,
+        style: style.copyWith(color: color),
       ),
-      secondary: SensitiveText(
-        ProfitUtil.percent(widget.todayProfitPercent),
-        style: TextStyles.caption.copyWith(
-          color: color,
-          fontWeight: FontWeight.w600,
+    );
+    return Expanded(
+      child: SummaryMetric(
+        alignValues: true,
+        icon: icon,
+        iconColor: color,
+        label: label,
+        helpText: help,
+        onHelp: help == null ? null : onTap,
+        onDetails: help == null ? onTap : null,
+        value: line(amount, TextStyles.valueMedium),
+        secondary: line(
+          percent,
+          TextStyles.caption.copyWith(fontWeight: FontWeight.w600),
         ),
       ),
     );
@@ -174,18 +253,6 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
     );
   }
 
-  Widget _buildProfitSummaryCard() {
-    return SummaryMetric(
-      icon: Icons.trending_up,
-      iconColor: ProfitUtil.colorOf(widget.totalProfit),
-      label: StockConfig.assetTotalProfit,
-      helpText: StockConfig.assetTotalProfitHelp,
-      onHelp: _showProfitHelpDialog,
-      value: _buildProfitText(),
-      secondary: _buildProfitPercent(),
-    );
-  }
-
   void _showProfitHelpDialog() {
     _helpDialogFrame(
       title: StockConfig.assetTotalProfit,
@@ -205,25 +272,6 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
     );
   }
 
-  Widget _buildProfitText() {
-    return SensitiveText(
-      ProfitUtil.amount(widget.totalProfit),
-      style: TextStyles.valueMedium.copyWith(
-        color: ProfitUtil.colorOf(widget.totalProfit),
-      ),
-    );
-  }
-
-  Widget _buildProfitPercent() {
-    return SensitiveText(
-      ProfitUtil.percent(widget.totalProfitPercent),
-      style: TextStyles.caption.copyWith(
-        fontWeight: FontWeight.w600,
-        color: ProfitUtil.colorOf(widget.totalProfit),
-      ),
-    );
-  }
-
   Widget _helpLine(String label, String value, [Color? valueColor]) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -238,6 +286,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
         Flexible(
           child: SensitiveText(
             value,
+            fitWidth: true,
             textAlign: TextAlign.end,
             style: TextStyles.valueMedium.copyWith(
               color: valueColor ?? AppColors.textPrimary,

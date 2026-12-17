@@ -47,6 +47,16 @@ void main() {
 
       await mount(0);
       expect(find.text(L10n.t('syncRecovery')), findsNothing);
+      final scope = find.text(L10n.t('syncScope'));
+      final privacy = find.textContaining(L10n.t('syncPrivacyNote'));
+      expect(privacy, findsNothing);
+      final hintSize = tester.getSize(scope);
+      await tester.ensureVisible(scope);
+      await tester.pumpAndSettle();
+      await tester.tap(scope);
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsNothing);
+      expect(await tester.runAsync(SettingsService.getSyncSettings), isFalse);
       final group = find
           .ancestor(
             of: find.text(L10n.t('syncSettingsLabel')),
@@ -61,6 +71,9 @@ void main() {
         await drainTestStorage(tester);
         await tester.pumpAndSettle();
         expect(await tester.runAsync(SettingsService.getSyncSettings), enabled);
+        expect(scope, findsOneWidget);
+        expect(tester.getSize(scope), hintSize);
+        expect(privacy, findsNothing);
         expect(
           find.text(L10n.t('syncRecovery')),
           enabled ? findsOneWidget : findsNothing,
@@ -68,6 +81,7 @@ void main() {
         expect(tester.takeException(), isNull);
       }
       await mount(1);
+      expect(tester.getSize(scope), hintSize);
       expect(find.text(L10n.t('syncRecovery')), findsNothing);
       await tester.pumpWidget(const SizedBox());
       await drainTestStorage(tester);

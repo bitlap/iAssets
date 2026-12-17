@@ -22,6 +22,7 @@ class ConfirmDeleteDialog extends StatelessWidget {
     BuildContext context, {
     required String title,
     required String content,
+    Widget? details,
     IconData icon = Icons.delete_outline,
     Color iconColor = AppColors.danger,
     String? confirmText,
@@ -31,6 +32,7 @@ class ConfirmDeleteDialog extends StatelessWidget {
     builder: (ctx) => _ConfirmationDialog(
       title: title,
       content: content,
+      details: details,
       icon: icon,
       iconColor: iconColor,
       confirmText: confirmText ?? AppConfig.btnDelete,
@@ -58,6 +60,7 @@ class ConfirmDeleteDialog extends StatelessWidget {
 
 class _ConfirmationDialog extends StatelessWidget {
   final String title, content, confirmText;
+  final Widget? details;
   final IconData icon;
   final Color iconColor, confirmColor;
   final VoidCallback onCancel, onConfirm;
@@ -65,6 +68,7 @@ class _ConfirmationDialog extends StatelessWidget {
   const _ConfirmationDialog({
     required this.title,
     required this.content,
+    this.details,
     required this.confirmText,
     required this.icon,
     required this.iconColor,
@@ -100,6 +104,7 @@ class _ConfirmationDialog extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyles.subtitle.copyWith(height: 1.4),
         ),
+        if (details != null) ...[const SizedBox(height: 12), details!],
         const SizedBox(height: 20),
         actionButtonRow(
           onCancel: onCancel,

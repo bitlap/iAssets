@@ -1,3 +1,4 @@
+import 'package:assets/widgets/analysis/analysis_tabs.dart';
 import 'dart:async';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
@@ -125,7 +126,7 @@ void main() {
 
       final dividends = L10n.t('incomeDividends');
       await select('income-filter', dividends);
-      final tab = find.widgetWithText(FilterPill, L10n.t('analysisAnnual'));
+      final tab = find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual'));
       await Scrollable.ensureVisible(tester.element(tab), alignment: .5);
       await tester.pumpAndSettle();
       await tester.tap(tab);
@@ -345,7 +346,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     await drainTestStorage(tester);
-    await tester.tap(find.widgetWithText(FilterPill, L10n.t('analysisAnnual')));
+    await tester.tap(
+      find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
+    );
     await tester.pumpAndSettle();
     tester
         .widget<AppFilterDropdown<int>>(find.byType(AppFilterDropdown<int>))
@@ -427,7 +430,10 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final tab = find.widgetWithText(FilterPill, L10n.t('analysisHoldings'));
+        final tab = find.widgetWithText(
+          AnalysisTab,
+          L10n.t('analysisHoldings'),
+        );
         await tester.ensureVisible(tab);
         await tester.tap(tab);
         await tester.pumpAndSettle();
@@ -488,7 +494,7 @@ void main() {
       'analysisAnnual',
       'dividendOverviewTitle',
     ]) {
-      final tab = find.widgetWithText(FilterPill, L10n.t(key));
+      final tab = find.widgetWithText(AnalysisTab, L10n.t(key));
       expect(tester.getRect(tab).left, greaterThanOrEqualTo(16));
       expect(tester.getRect(tab).right, lessThanOrEqualTo(374));
     }
@@ -641,7 +647,7 @@ void main() {
           checkCenter(range, 'profitNoData', 'analysisDataNotice');
           expect(find.text(L10n.t('analysisNoEvents')), findsOneWidget);
         }
-        final tab = find.widgetWithText(FilterPill, L10n.t('analysisAnnual'));
+        final tab = find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual'));
         await tester.ensureVisible(tab);
         await tester.pumpAndSettle();
         await tester.tap(tab);
@@ -679,7 +685,10 @@ void main() {
         if (size.width == 320) {
           await tester.scrollUntilVisible(history, 200, scrollable: scrollable);
         } else {
-          await tester.ensureVisible(history);
+          // 平板右栏已可见，不能让外层横向分页也对齐到右栏起点。
+          if (history.hitTestable().evaluate().isEmpty) {
+            await tester.ensureVisible(history);
+          }
         }
         await tester.pumpAndSettle();
         await tester.tap(history);
@@ -915,10 +924,10 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.ensureVisible(
-          find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
+          find.widgetWithText(AnalysisTab, L10n.t('analysisHoldings')),
         );
         await tester.tap(
-          find.widgetWithText(FilterPill, L10n.t('analysisHoldings')),
+          find.widgetWithText(AnalysisTab, L10n.t('analysisHoldings')),
         );
         await tester.pumpAndSettle();
         expect(
@@ -974,7 +983,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.tap(
-      find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+      find.widgetWithText(AnalysisTab, L10n.t('analysisCalendar')),
     );
     await tester.pumpAndSettle();
     Finder cards() => find.descendant(
@@ -1086,17 +1095,17 @@ void main() {
         expect(updatedAt, now);
         expect(
           tester
-              .widget<FilterPill>(
-                find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+              .widget<AnalysisTab>(
+                find.widgetWithText(AnalysisTab, L10n.t('analysisCalendar')),
               )
               .selected,
           isTrue,
         );
         await tester.ensureVisible(
-          find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+          find.widgetWithText(AnalysisTab, L10n.t('analysisCalendar')),
         );
         await tester.tap(
-          find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+          find.widgetWithText(AnalysisTab, L10n.t('analysisCalendar')),
         );
         await tester.pumpAndSettle();
         expect(find.text(L10n.t('analysisReceived')), findsWidgets);
@@ -1107,15 +1116,15 @@ void main() {
           'analysisCalendar',
         ]) {
           await tester.ensureVisible(
-            find.widgetWithText(FilterPill, L10n.t(label)),
+            find.widgetWithText(AnalysisTab, L10n.t(label)),
           );
           await tester.pumpAndSettle();
-          await tester.tap(find.widgetWithText(FilterPill, L10n.t(label)));
+          await tester.tap(find.widgetWithText(AnalysisTab, L10n.t(label)));
           await tester.pumpAndSettle();
           expect(
             tester
-                .widget<FilterPill>(
-                  find.widgetWithText(FilterPill, L10n.t(label)),
+                .widget<AnalysisTab>(
+                  find.widgetWithText(AnalysisTab, L10n.t(label)),
                 )
                 .selected,
             isTrue,
@@ -1209,10 +1218,10 @@ void main() {
       );
       await tester.pumpAndSettle();
       await tester.ensureVisible(
-        find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+        find.widgetWithText(AnalysisTab, L10n.t('analysisCalendar')),
       );
       await tester.tap(
-        find.widgetWithText(FilterPill, L10n.t('analysisCalendar')),
+        find.widgetWithText(AnalysisTab, L10n.t('analysisCalendar')),
       );
       await tester.pumpAndSettle();
       final bodies = <Rect>[];
@@ -1375,7 +1384,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await tester.tap(
-        find.widgetWithText(FilterPill, L10n.t('analysisAnnual')),
+        find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
       );
       await tester.pumpAndSettle();
       expect(find.text(english ? 'Monthly income' : '月度到账'), findsOneWidget);
@@ -1450,7 +1459,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilterPill, L10n.t('analysisAnnual')));
+    await tester.tap(
+      find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
+    );
     await tester.pumpAndSettle();
     expect(find.textContaining(r'$10'), findsNothing);
     expect(find.bySemanticsLabel(RegExp(r'\$10')), findsNothing);

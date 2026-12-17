@@ -1,5 +1,6 @@
 import 'package:assets/widgets/stock/closed_positions_page.dart';
 import 'package:assets/config/stock_config.dart';
+import 'package:assets/widgets/common/portfolio_section_heading.dart';
 import 'dart:io';
 
 import 'package:assets/services/icloud_storage.dart';
@@ -85,8 +86,11 @@ void main() {
         final columns = tester.getRect(
           find.text(StockConfig.homeHoldingHeader),
         );
-        expect(title.top - summary.bottom, closeTo(8, .01));
-        expect(filters.top - title.bottom, closeTo(8, .01));
+        // 大字号下记录入口可以换行，组间距从整行边缘量起。
+        final heading = tester.getRect(find.byType(PortfolioSectionHeading));
+        expect(heading.top - summary.bottom, closeTo(8, .01));
+        expect(filters.top - heading.bottom, closeTo(8, .01));
+        expect(title.center.dy, closeTo(heading.center.dy, .01));
         expect(columns.top - filters.bottom, closeTo(8, .01));
         expect(surface(0).top - columns.bottom, closeTo(8, .01));
         expect(tester.widget<StockCard>(cards.first).isExpanded, isFalse);
@@ -95,6 +99,19 @@ void main() {
         final details = find.byType(StockDetails);
         final history = find.byType(ClosedPositionsPage);
         final entry = find.byKey(const ValueKey('closed-positions'));
+        final action = entry.evaluate().isEmpty ? null : tester.getRect(entry);
+        if (action != null) {
+          expect(action.center.dy, closeTo(heading.center.dy, .01));
+        }
+        expect(
+          heading.height,
+          closeTo(
+            action != null && action.height > title.height
+                ? action.height
+                : title.height,
+            .01,
+          ),
+        );
         expect(details, findsNothing);
         expect(
           tester.widgetList<StockCard>(cards).every((c) => !c.isExpanded),

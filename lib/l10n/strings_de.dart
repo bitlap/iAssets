@@ -237,13 +237,8 @@ const Map<String, String> stringsDe = {
   "sectionOther": "Andere",
   "syncSettingsLabel": "iCloud-Synchronisierung",
   "syncItemSettings": "Einstellungen",
-  "syncItemStocks": "Beteiligungen",
-  "syncItemRecords": "Aufzeichnungen",
-  "syncHelpSettingsDesc":
-      "Thema, Sprache, Landeswährung, Sortierung, Gebühren und andere Einstellungen",
-  "syncHelpStocksDesc": "Kaufpreise, Aktienzahlen und andere Positionsdaten",
-  "syncHelpRecordsDesc":
-      "Eröffnungs-, Additions-, Dividenden- und andere Aufzeichnungen",
+  "syncScope":
+      "Börsenzugangsdaten, Datenschutzeinstellungen und Fälligkeitserinnerungen bleiben auf diesem Gerät.",
   "syncPrivacyNote":
       "Ohne Synchronisierung bleiben Vermögensdaten auf diesem Gerät. Die Server des Entwicklers speichern sie nicht.",
   "sortLabel": "Standardsortierung",
@@ -278,11 +273,8 @@ const Map<String, String> stringsDe = {
   "feeValueHint": "z.B. 0.03 bedeutet 0.03 %",
   "feeAmountLabel": "Betrag",
   "feeAmountHint": "Feste Gebühr pro Trade",
-  "feeHelpTitle": "Gebührenerklärung",
-  "feeHelpDesc":
-      "Standardgebühr wird beim Hinzufügen oder Reduzieren einer Position automatisch ausgefüllt; können manuell bearbeitet werden",
+  "feeSummary": "Prozentsatz oder Festbetrag je Trade",
   "feeHelpRate": "Handelsbetrag × Gebührensatz",
-  "feeHelpFixed": "Feste Gebühr pro Trade",
   "licenseDescFlutter": "Plattformübergreifendes UI-Framework",
   "licenseDescDart": "Programmiersprache / Laufzeit",
   "licenseDescCupertino": "Icon-Set im iOS-Stil",
@@ -310,7 +302,7 @@ const Map<String, String> stringsDe = {
       "Das heutige Ergebnis entspricht dem Ergebnis gehaltener Aktien ohne kumulierte Buchdifferenzen aus Bestandskorrekturen, abzüglich des Tagesbasiswerts um 9 Uhr Eastern Time. Der Basiswert nutzt dieselbe Berechnung und folgt der US-Sommerzeit.",
   "assetTotalCost": "Marktwert",
   "assetTotalProfit": "Gewinn/Verlust der gehaltenen Positionen",
-  "assetTotalDividends": "Gesamtdividenden",
+  "assetTotalDividends": "Dividenden",
   "assetExchangeRate": "Wechselkurs",
   "exchangeRateStatus": "Wechselkurse",
   "exchangeRateLive": "Lebe",
@@ -332,7 +324,7 @@ const Map<String, String> stringsDe = {
   "assetOverallAssetsHelp":
       "Gesamtvermögen = Marktwert der gehaltenen Aktien + Kryptowert + sonstige Vermögensbestände, umgerechnet in die gewählte Währung. Dividenden und Verkaufserlöse werden nicht separat addiert. Als Bargeld erfasst sind sie in den Vermögensbeständen enthalten.",
   "assetTotalDividendsHelp":
-      "Kumulierte Dividenden nach Steuern / aktueller Börsenwert; zeigt 0 %, wenn keine Bestände vorhanden sind. Dabei handelt es sich nicht um eine annualisierte Dividendenrendite.",
+      "Erhaltene Dividenden nach Steuern für offene Positionen. Nach einem vollständigen Verkauf beginnt die Summe beim Neukauf von vorn. Der Prozentsatz entspricht der Summe geteilt durch den aktuellen Marktwert aller Positionen, ohne Hochrechnung auf ein Jahr.",
   "assetTotalSellAmount": "Nettoverkaufserlös",
   "assetCostDetailLabel": "Kosten der gehaltenen Positionen",
   "assetFloatProfitLabel": "Gewinn/Verlust der gehaltenen Positionen",
@@ -409,7 +401,11 @@ const Map<String, String> stringsDe = {
       "Geben Sie eine gültige Aktienanzahl und einen gültigen Preis ein",
   "editOverflow":
       "Es können nicht mehr Anteile reduziert werden, als gehalten werden",
-  "deleteConfirmContent": "{symbol} ({name}) löschen?",
+  "deleteConfirmContent":
+      "Diese Position und alle zugehörigen Transaktionen und Dividenden werden unwiderruflich gelöscht.",
+  "stockDeleteImpact": "Diese Daten entfallen in {reports}.",
+  "stockDeleteKeepHistory":
+      "Wenn Sie alle Aktien verkauft haben, bleiben die Einträge über „{path}“ erhalten.",
   "dividendTitle": "Dividende",
   "dividendDateLabel": "Dividendendatum",
   "dividendAmountLabel": "Dividende pro Aktie",

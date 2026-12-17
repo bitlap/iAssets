@@ -8,8 +8,7 @@
 <p align="center">
   <a href="https://bitlap.org/iAssets/">Website</a> ·
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
-  <a href="changelog/3.2.0.md#english">3.2.0 beta notes</a> ·
-  <a href="docs/README.md">Docs (中文)</a> ·
+  <a href="changelog/3.3.0.md#english">3.3.0 beta notes</a> ·
   <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
 </p>
 <p align="center">
@@ -41,7 +40,7 @@ Try the [demo portfolio](docs/first-use.md) to practice recording trades, divide
 
 ## Screenshots
 
-Captured on an iPhone simulator in light mode with sample data. Select an image to enlarge it or browse the [iPad screenshots](docs/images/ipad-air-13).
+These screenshots show the 3.3.0 beta on an iPhone simulator in light mode with sample data. Swipe between the four analysis tabs or tap Dividends on the Stocks page to see after-tax payments by open position. Select an image to enlarge it or browse the [iPad screenshots](docs/images/ipad-air-13).
 
 | All assets in one currency | Plan dividends and interest | Track trades and returns |
 | --- | --- | --- |

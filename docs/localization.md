@@ -73,6 +73,24 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 | `zh` | 股息收益 | [工银红利混合投资目标](https://fundf10.eastmoney.com/jbgk_481006.html) |
 | `zh_Hant` | 股息收益 | [摩根资产管理](https://am.jpmorgan.com/hk/zh/asset-management/adv/products/jpm-emerging-markets-dividend-a-mth-hkd-lu0862451670) |
 
+### 股票页持仓股息
+
+`assetTotalDividends` 和 `assetTotalDividendsHelp` 使用上表的各语言股息术语，逐项对照 `incomeNetDividends`、`assetTotalProfit` 与原有股息占比说明。三列汇总采用短标题，例如「持仓股息」「持倉股息」和 Dividends。详情说明范围为当前持仓周期内已到账的税后股息，并解释清仓后重新累计以及占当前市值的比例。这里采用[应用的计算口径](financial-terms.md)，与近 12 个月股息率分开。
+
+### 股票交易记录
+
+股票卡片的「记录」菜单使用「交易记录／交易記錄」，与英文 `recordsOpTab` 的 Trade records 对应。该列表包含[买卖与持仓校正](form-save-and-record-permissions.md)，派息另列。空状态、平仓详情和同步恢复沿用同一名称。资产页继续使用独立的 `activityTitle`「操作记录」。
+
+### 股票删除提示
+
+删除范围以[持仓与平仓记录](dividend-analysis.md)为准。31 种语言的 `deleteConfirmContent` 沿用各自 `closedDelete` 和 `closeArchiveHint` 中的交易、派息与持仓术语。`stockDeleteImpact` 引用分析页的本地化标签，`stockDeleteKeepHistory` 引用菜单的 `opReducePosition` 和交易表单的 `entrySellAll`，便于用户找到保留记录的操作。平仓记录使用与详情页一致的本地时间格式。
+
+### 设置页说明
+
+交易手续费和 iCloud 同步的说明在 31 种语言中都放在设置标题下。`feeSummary` 简述按成交金额比例或每笔固定金额计算的两种方式，沿用[原有费率术语](implementation-checks/2026-12-11-i18n-audit.md)和[交易表单的预填逻辑](../lib/widgets/stock/trade_entry_sheet.dart)。
+
+`syncScope` 只说明交易所凭证、隐私设置和到期提醒偏好仅保存在本机，开关切换前后文案相同。到期日及存款记录仍属于[同步范围](sync-storage.md)。长文案可以换行，开关独立操作。
+
 ## 平台语言映射
 
 2.3.0 期间完成了 [33 种语言文案质量复核](implementation-checks/2.3.0-language-review.md)，统一「本次派息股数」语义，修正股数误译、手续费术语及更新说明表达。该记录区分 AI 复核与母语者人工审校，后者尚无验收记录。

@@ -1,0 +1,6 @@
+• Tap Dividends on the Stocks page. Check each stock’s after-tax payments and the total, then switch currencies and check again.
+• Swipe through the four analysis tabs. Check that Stocks opens only when you swipe forward again from the last tab.
+
+Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
+
+https://github.com/bitlap/iAssets/issues

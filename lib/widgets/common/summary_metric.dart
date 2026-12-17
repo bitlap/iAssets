@@ -12,6 +12,10 @@ class SummaryMetric extends StatelessWidget {
   final Widget? secondary;
   final String? helpText;
   final VoidCallback? onHelp;
+  final VoidCallback? onDetails;
+
+  /// 等高行内的长标题可换行，金额和百分比保持底部对齐。
+  final bool alignValues;
 
   const SummaryMetric({
     super.key,
@@ -22,12 +26,15 @@ class SummaryMetric extends StatelessWidget {
     this.secondary,
     this.helpText,
     this.onHelp,
-  });
+    this.onDetails,
+    this.alignValues = false,
+  }) : assert(onDetails == null || onHelp == null);
 
   @override
   Widget build(BuildContext context) {
+    final action = onDetails ?? onHelp;
     final content = ConstrainedBox(
-      constraints: BoxConstraints(minHeight: onHelp == null ? 0 : 44),
+      constraints: BoxConstraints(minHeight: action == null ? 0 : 44),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,27 +46,37 @@ class SummaryMetric extends StatelessWidget {
               Flexible(
                 child: Text(
                   label,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: alignValues ? null : 2,
+                  overflow: alignValues
+                      ? TextOverflow.clip
+                      : TextOverflow.ellipsis,
                   style: TextStyles.caption,
                 ),
               ),
-              if (onHelp != null) ...[
+              if (action != null) ...[
                 const SizedBox(width: 4),
-                Icon(Icons.help_outline, size: 13, color: iconColor),
+                Icon(
+                  onDetails == null ? Icons.help_outline : Icons.chevron_right,
+                  size: 13,
+                  color: iconColor,
+                ),
               ],
             ],
           ),
+          if (alignValues) const Spacer(),
           const SizedBox(height: 4),
           value,
           if (secondary != null) ...[const SizedBox(height: 1), secondary!],
         ],
       ),
     );
-    if (onHelp == null) return content;
-    return Tooltip(
-      message: helpText ?? label,
-      child: AppTapSurface(scaleOnPress: false, onTap: onHelp, child: content),
+    if (action == null) return content;
+    final button = AppTapSurface(
+      scaleOnPress: false,
+      onTap: action,
+      child: content,
     );
+    if (onDetails != null) return button;
+    return Tooltip(message: helpText ?? label, child: button);
   }
 }

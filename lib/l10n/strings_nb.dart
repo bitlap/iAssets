@@ -232,12 +232,8 @@ const Map<String, String> stringsNb = {
   "sectionOther": "Annet",
   "syncSettingsLabel": "iCloud synkronisering",
   "syncItemSettings": "Innstillinger",
-  "syncItemStocks": "Investeringsbeholdning",
-  "syncItemRecords": "Rekorder",
-  "syncHelpSettingsDesc":
-      "Tema, språk, lokal valuta, sortering, gebyrer og andre innstillinger",
-  "syncHelpStocksDesc": "Kjøpspriser, antall aksjer og andre posisjonsdata",
-  "syncHelpRecordsDesc": "Åpne, legge til, utbytte og andre poster",
+  "syncScope":
+      "Påloggingsopplysninger for børser, personverninnstillinger og forfallspåminnelser lagres bare på denne enheten.",
   "syncPrivacyNote":
       "Uten synkronisering lagres aktivadata bare på denne enheten. Utviklerens servere lagrer dem ikke.",
   "sortLabel": "Standard sortering",
@@ -271,11 +267,8 @@ const Map<String, String> stringsNb = {
   "feeValueHint": "f.eks. 0.03 betyr 0.03 %",
   "feeAmountLabel": "Beløp",
   "feeAmountHint": "Fast avgift per handel",
-  "feeHelpTitle": "Gebyrforklaring",
-  "feeHelpDesc":
-      "Standardavgift automatisk utfylt når du legger til eller reduserer en stilling; kan redigeres manuelt",
+  "feeSummary": "Prosentsats eller fast gebyr per handel",
   "feeHelpRate": "Handelsbeløp × Gebyrsats",
-  "feeHelpFixed": "Fast avgift per handel",
   "licenseDescFlutter": "Grensesnitt på tvers av plattformer",
   "licenseDescDart": "Programmeringsspråk / kjøretid",
   "licenseDescCupertino": "Ikonsett i iOS-stil",
@@ -303,7 +296,7 @@ const Map<String, String> stringsNb = {
       "Dagens resultat er resultatet for aksjer som fortsatt eies, uten akkumulerte bokføringsforskjeller fra beholdningskorrigeringer, minus handelsdagens basis kl. 9 Eastern Time. Basis bruker samme beregning og følger amerikansk sommertid.",
   "assetTotalCost": "Markedsverdi",
   "assetTotalProfit": "Gevinst/tap på beholdninger",
-  "assetTotalDividends": "Totalt utbytte",
+  "assetTotalDividends": "Utbytte",
   "assetExchangeRate": "Valutakurs",
   "exchangeRateStatus": "FX-kurser",
   "exchangeRateLive": "Live",
@@ -325,7 +318,7 @@ const Map<String, String> stringsNb = {
   "assetOverallAssetsHelp":
       "Samlede eiendeler = markedsverdi av aksjebeholdninger + kryptoverdi + øvrige eiendelssaldoer, omregnet til valgt valuta. Utbytte og salgsproveny legges ikke til separat. Registrert som kontanter inngår de i eiendelssaldoene.",
   "assetTotalDividendsHelp":
-      "Akkumulert utbytte etter skatt / nåværende børsverdi; viser 0 % når det ikke er beholdning. Dette er ikke et årlig utbytteavkastning.",
+      "Mottatt utbytte etter skatt for nåværende beholdninger. Etter et fullstendig salg starter beregningen på nytt ved gjenkjøp. Prosenten er summen delt på dagens markedsverdi av alle beholdninger, uten omregning til årsbasis.",
   "assetTotalSellAmount": "Netto salgsproveny",
   "assetCostDetailLabel": "Kostpris for beholdninger",
   "assetFloatProfitLabel": "Gevinst/tap på beholdninger",
@@ -400,7 +393,11 @@ const Map<String, String> stringsNb = {
   "editReduceSharesHint": "Angi andeler for å redusere",
   "editInvalidInput": "Angi et gyldig antall aksjer og pris",
   "editOverflow": "Kan ikke redusere flere aksjer enn de har",
-  "deleteConfirmContent": "Vil du slette {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Denne posisjonen og alle tilhørende handler og utbytter slettes permanent. Dette kan ikke angres.",
+  "stockDeleteImpact": "Disse dataene tas ikke lenger med i {reports}.",
+  "stockDeleteKeepHistory":
+      "Hvis du har solgt alle aksjene, velger du «{path}» for å beholde historikken.",
   "dividendTitle": "Utbytte",
   "dividendDateLabel": "Utbyttedato",
   "dividendAmountLabel": "Utbytte per aksje",

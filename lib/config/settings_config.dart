@@ -23,13 +23,7 @@ class SettingsConfig {
 
   // 股票设置 文案
   static String get syncSettingsLabel => L10n.t('syncSettingsLabel');
-  static String get syncItemSettings => L10n.t('syncItemSettings');
-  static String get syncItemStocks => L10n.t('syncItemStocks');
-  static String get syncItemRecords => L10n.t('syncItemRecords');
-  static String get syncHelpSettingsDesc => L10n.t('syncHelpSettingsDesc');
-  static String get syncHelpStocksDesc => L10n.t('syncHelpStocksDesc');
-  static String get syncHelpRecordsDesc => L10n.t('syncHelpRecordsDesc');
-  static String get syncPrivacyNote => L10n.t('syncPrivacyNote');
+  static String get syncScope => L10n.t('syncScope');
   static String get sortLabel => L10n.t('sortLabel');
   static String get sortByProfit => L10n.t('sortByProfit');
   static String get sortByHoldings => L10n.t('sortByHoldings');
@@ -68,10 +62,7 @@ class SettingsConfig {
   static String get feeValueHint => L10n.t('feeValueHint');
   static String get feeAmountLabel => L10n.t('feeAmountLabel');
   static String get feeAmountHint => L10n.t('feeAmountHint');
-  static String get feeHelpTitle => L10n.t('feeHelpTitle');
-  static String get feeHelpDesc => L10n.t('feeHelpDesc');
-  static String get feeHelpRate => L10n.t('feeHelpRate');
-  static String get feeHelpFixed => L10n.t('feeHelpFixed');
+  static String get feeSummary => L10n.t('feeSummary');
 
   // 公式
 

@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://bitlap.org/iAssets/zh-hans/">官网</a> ·
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">App Store 下载</a> ·
-  <a href="changelog/3.2.0.md">3.2.0 内测更新日志</a> ·
+  <a href="changelog/3.3.0.md">3.3.0 内测更新日志</a> ·
   <a href="docs/README.md">使用与开发文档</a> ·
   <a href="https://github.com/bitlap/iAssets/issues">反馈</a>
 </p>
@@ -41,7 +41,7 @@ iAssets 是面向 iPhone 和 iPad 的开源个人资产管理 App。把股票与
 
 ## 界面预览
 
-以下为 iPhone 模拟器截图，使用白色主题和演示数据。点击图片查看大图，或浏览 [iPad 展示图](docs/images/ipad-air-13)。
+以下为 3.3.0 内测版 iPhone 模拟器截图，使用浅色主题和演示数据。可在分析页滑动切换四个标签，在股票页点按「持仓股息」查看各持仓的税后到账金额。点击图片查看大图，或浏览 [iPad 展示图](docs/images/ipad-air-13)。
 
 | 汇总多币种资产 | 查看股息和利息日程 | 记录股票买卖与盈亏 |
 | --- | --- | --- |

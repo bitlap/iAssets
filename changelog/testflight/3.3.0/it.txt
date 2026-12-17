@@ -1,0 +1,6 @@
+• Apri “Dividendi” nel portafoglio. Controlla i dividendi netti ricevuti per titolo e il totale. Cambia valuta e ricontrolla.
+• Scorri tra le quattro schede di analisi. Verifica che le azioni compaiano solo scorrendo ancora una volta dall’ultima scheda.
+
+Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
+
+https://github.com/bitlap/iAssets/issues

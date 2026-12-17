@@ -234,14 +234,8 @@ const Map<String, String> stringsRo = {
   "sectionOther": "Altele",
   "syncSettingsLabel": "Sincronizare iCloud",
   "syncItemSettings": "Setări",
-  "syncItemStocks": "Participații de investiții",
-  "syncItemRecords": "Înregistrări",
-  "syncHelpSettingsDesc":
-      "Tema, limba, moneda locală, sortarea, taxele și alte setări",
-  "syncHelpStocksDesc":
-      "Prețurile de cumpărare, numărul de acțiuni și alte date despre poziție",
-  "syncHelpRecordsDesc":
-      "Deschiderea, adăugarea, dividendele și alte înregistrări",
+  "syncScope":
+      "Datele de acces la burse, setările de confidențialitate și mementourile de scadență rămân doar pe acest dispozitiv.",
   "syncPrivacyNote":
       "Fără sincronizare, datele activelor rămân pe acest dispozitiv. Serverele dezvoltatorului nu le stochează.",
   "sortLabel": "Sortare implicită",
@@ -276,11 +270,8 @@ const Map<String, String> stringsRo = {
   "feeValueHint": "de ex. 0.03 înseamnă 0.03%",
   "feeAmountLabel": "Suma",
   "feeAmountHint": "Comision fixă pe tranzacție",
-  "feeHelpTitle": "Explicația taxei",
-  "feeHelpDesc":
-      "Taxa implicită completată automat la adăugarea sau reducerea unei poziții; poate fi editat manual",
+  "feeSummary": "Procent sau sumă fixă pe tranzacție",
   "feeHelpRate": "Valoarea tranzacției × Rata comisionului",
-  "feeHelpFixed": "Comision fixă pe tranzacție",
   "licenseDescFlutter": "Cadrul UI multiplatform",
   "licenseDescDart": "Limbajul de programare / runtime",
   "licenseDescCupertino": "Set de pictograme în stil iOS",
@@ -308,7 +299,7 @@ const Map<String, String> stringsRo = {
       "Rezultatul de azi este rezultatul acțiunilor deținute, fără diferențele contabile cumulate din corecțiile pozițiilor, minus baza zilei de tranzacționare de la ora 9:00, ora de est a SUA. Baza folosește același calcul și respectă ora de vară din SUA.",
   "assetTotalCost": "Valoarea de piata",
   "assetTotalProfit": "Profit/pierdere din dețineri",
-  "assetTotalDividends": "Total Dividende",
+  "assetTotalDividends": "Dividende",
   "assetExchangeRate": "Curs valutar",
   "exchangeRateStatus": "Ratele valutare",
   "exchangeRateLive": "În direct",
@@ -329,7 +320,7 @@ const Map<String, String> stringsRo = {
   "assetOverallAssetsHelp":
       "Active totale = valoarea de piață a acțiunilor deținute + valoarea cripto + soldurile celorlalte active, în moneda selectată. Dividendele și încasările din vânzări nu se adaugă separat. Înregistrate ca numerar, sunt incluse în solduri.",
   "assetTotalDividendsHelp":
-      "Dividende cumulate după impozitare / valoarea curentă de bursă; arată 0% atunci când nu există participații. Acesta nu este un randament anualizat de dividende.",
+      "Dividendele primite după impozitare pentru pozițiile deschise. După vânzarea integrală, calculul reîncepe la răscumpărare. Procentul este suma împărțită la valoarea de piață actuală a tuturor pozițiilor, fără anualizare.",
   "assetTotalSellAmount": "Încasări nete din vânzări",
   "assetCostDetailLabel": "Costul deținerilor",
   "assetFloatProfitLabel": "Profit/pierdere din dețineri",
@@ -404,7 +395,11 @@ const Map<String, String> stringsRo = {
   "editReduceSharesHint": "Introduceți acțiuni pentru a reduce",
   "editInvalidInput": "Introduceți un număr valid de acțiuni și preț",
   "editOverflow": "Nu se pot reduce mai multe acțiuni decât cele deținute",
-  "deleteConfirmContent": "Ștergeți {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Această poziție și toate înregistrările tranzacțiilor și dividendelor sale vor fi șterse definitiv. Acțiunea este ireversibilă.",
+  "stockDeleteImpact": "Aceste date nu vor mai fi incluse în {reports}.",
+  "stockDeleteKeepHistory":
+      "Dacă ai vândut toate acțiunile, alege „{path}” pentru a păstra istoricul.",
   "dividendTitle": "Dividende",
   "dividendDateLabel": "Data dividendului",
   "dividendAmountLabel": "Dividende pe acțiune",

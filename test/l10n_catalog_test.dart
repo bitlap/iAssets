@@ -2,8 +2,11 @@ import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/config/asset_config.dart';
 import 'package:assets/config/stock_config.dart';
+import 'package:assets/models/calculator_models.dart';
 import 'package:assets/utils/currency_util.dart';
 import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/summary_metric.dart';
+import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -354,7 +357,9 @@ void main() {
                     totalProfitPercent: 25,
                     todayProfit: 10,
                     todayProfitPercent: 10,
-                    totalAfterTaxDividends: 0,
+                    holdingDividends: HoldingDividends(
+                      items: [(stock: stock(), amount: 123456.78)],
+                    ),
                     totalSellAmount: 0,
                     onCurrencyChanged: (_) {},
                   ),
@@ -384,6 +389,48 @@ void main() {
               ),
             ),
           ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final metrics = find.descendant(
+        of: find.byType(StockHeaderCard),
+        matching: find.byType(SummaryMetric),
+      );
+      expect(metrics, findsNWidgets(3), reason: language);
+      final columns = tester.widgetList<SummaryMetric>(metrics).toList();
+      expect(columns.last.label, StockConfig.assetTotalDividends);
+      final width = tester.getSize(metrics.first).width;
+      final amountTop = tester
+          .getTopLeft(find.byWidget(columns.first.value))
+          .dy;
+      final percentTop = tester
+          .getTopLeft(find.byWidget(columns.first.secondary!))
+          .dy;
+      for (final metric in columns) {
+        expect(
+          tester.getSize(find.byWidget(metric)).width,
+          closeTo(width, .01),
+        );
+        expect(
+          tester.getTopLeft(find.byWidget(metric.value)).dy,
+          closeTo(amountTop, .01),
+          reason: language,
+        );
+        expect(
+          tester.getTopLeft(find.byWidget(metric.secondary!)).dy,
+          closeTo(percentTop, .01),
+          reason: language,
+        );
+      }
+      await tester.tap(metrics.last);
+      await tester.pumpAndSettle();
+      expect(find.text(StockConfig.assetTotalDividendsHelp), findsOneWidget);
+      expect(find.byType(AppFormSheet), findsOneWidget);
+      expect(find.byType(Dialog), findsNothing);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AppFormSheet),
+          matching: find.byIcon(Icons.close),
         ),
       );
       await tester.pumpAndSettle();

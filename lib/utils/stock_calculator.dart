@@ -1,6 +1,7 @@
 import '../config/app_config.dart';
 import '../models/stock_model.dart';
 import '../models/calculator_models.dart';
+import '../services/exchange_rate_service.dart';
 import 'currency_util.dart';
 
 /// 持仓计算工具类 - 所有与操作记录相关的计算逻辑
@@ -108,14 +109,40 @@ class StockCalculator {
     double totalBuyAmount = 0.0;
     double totalSellAmount = 0.0;
     double totalCost = 0.0;
+    final now = DateTime.now();
+    var totalAfterTaxDividends = 0.0;
+    final holdingItems = <({StockModel stock, double amount})>[];
+    var dividendUsesRates = false;
 
     for (final stock in stocks) {
+      // 全部卖出时原周期的派息随持仓归档。这里仅读取当前记录，不合并同代码的归档。
+      var received = 0.0;
+      var hasPayment = false;
+      for (final record
+          in dividendRecords?[stock.symbol] ?? const <DividendRecord>[]) {
+        if (record.date.isAfter(now)) continue;
+        hasPayment = true;
+        final amount = record.afterTaxAmount;
+        received += CurrencyUtil.convertCurrency(
+          amount,
+          record.currency,
+          targetCurrency,
+        );
+        if (stock.shares > 0 && amount != 0) {
+          dividendUsesRates |= ExchangeRateService.requiresExchangeRate(
+            record.currency,
+            targetCurrency,
+          );
+        }
+      }
+      totalAfterTaxDividends += received;
       final mv = CurrencyUtil.convertCurrency(
         stock.totalValue,
         stock.currency,
         targetCurrency,
       );
       if (stock.shares > 0) {
+        if (hasPayment) holdingItems.add((stock: stock, amount: received));
         totalMarketValue += mv;
         final pl = CurrencyUtil.convertCurrency(
           stock.profitLossAmount,
@@ -159,24 +186,6 @@ class StockCalculator {
     // 股票当前资产只包含仍持有的股票。累计卖出是历史流水，所得现金由资产页单独记录。
     final totalAssets = totalMarketValue;
 
-    // 总股息
-    final totalAfterTaxDividends = stocks.fold(0.0, (sum, stock) {
-      final divs = dividendRecords?[stock.symbol] ?? [];
-      return sum +
-          divs
-              .where((r) => !r.date.isAfter(DateTime.now()))
-              .fold(
-                0.0,
-                (s, r) =>
-                    s +
-                    CurrencyUtil.convertCurrency(
-                      r.afterTaxAmount,
-                      r.currency,
-                      targetCurrency,
-                    ),
-              );
-    });
-
     // 持仓盈亏率以仍有持仓股票的有效投入基数为分母；校正修正成本，不增加真实买入流水。
     final double totalProfitPercent;
     if (totalBuyAmount > 0) {
@@ -194,6 +203,10 @@ class StockCalculator {
       totalProfitPercent: totalProfitPercent,
       totalSellAmount: totalSellAmount,
       totalAfterTaxDividends: totalAfterTaxDividends,
+      holdingDividends: HoldingDividends(
+        items: List.unmodifiable(holdingItems),
+        usesExchangeRates: dividendUsesRates,
+      ),
     );
   }
 

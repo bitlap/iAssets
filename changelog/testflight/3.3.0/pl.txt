@@ -1,0 +1,6 @@
+• Otwórz „Dywidendy” w portfelu. Sprawdź otrzymane dywidendy netto dla każdej spółki i łączną kwotę. Zmień walutę i sprawdź ponownie.
+• Przesuń palcem przez cztery karty analizy. Sprawdź, czy akcje pojawiają się dopiero po kolejnym przesunięciu na ostatniej karcie.
+
+Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
+
+https://github.com/bitlap/iAssets/issues

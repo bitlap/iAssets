@@ -235,12 +235,8 @@ const Map<String, String> stringsEn = {
   'sectionOther': 'Other',
   'syncSettingsLabel': 'iCloud Sync',
   'syncItemSettings': 'Settings',
-  'syncItemStocks': 'Positions',
-  'syncItemRecords': 'Records',
-  'syncHelpSettingsDesc':
-      'Theme, language, local currency, sorting, fees and other settings',
-  'syncHelpStocksDesc': 'Purchase prices, share counts and other position data',
-  'syncHelpRecordsDesc': 'Opening, adding, dividend and other records',
+  "syncScope":
+      "Exchange credentials, privacy settings and maturity reminders stay on this device.",
   'syncPrivacyNote':
       'With sync off, asset data stays on this device. Developer servers do not store your asset data.',
   'sortLabel': 'Default Sort',
@@ -274,11 +270,8 @@ const Map<String, String> stringsEn = {
   'feeValueHint': 'e.g. 0.03 means 0.03%',
   'feeAmountLabel': 'Amount',
   'feeAmountHint': 'Fixed fee per trade',
-  'feeHelpTitle': 'Fee Explanation',
-  'feeHelpDesc':
-      'Default fee auto-filled when adding or reducing a position; can be edited manually',
+  "feeSummary": "Percentage or flat fee per trade",
   'feeHelpRate': 'Trade amount × Fee rate',
-  'feeHelpFixed': 'Fixed fee per trade',
   'licenseDescFlutter': 'Cross-platform UI framework',
   'licenseDescDart': 'Programming language / runtime',
   'licenseDescCupertino': 'iOS-style icon set',
@@ -308,7 +301,7 @@ const Map<String, String> stringsEn = {
       "Today’s P&L is holding P&L excluding cumulative position-adjustment differences, minus the trading-day baseline at 9:00 AM Eastern Time. The baseline uses the same calculation and follows U.S. daylight saving time.",
   'assetTotalCost': 'Market Value',
   'assetTotalProfit': 'Holding P&L',
-  'assetTotalDividends': 'Total Dividends',
+  'assetTotalDividends': "Dividends",
   'assetExchangeRate': 'Exchange rate',
   'exchangeRateStatus': 'FX rates',
   'exchangeRateLive': 'Live',
@@ -329,7 +322,7 @@ const Map<String, String> stringsEn = {
   'assetOverallAssetsHelp':
       'Total assets = stock holdings market value + crypto value + other asset balances, converted to the selected currency. Dividends and sale proceeds are not added separately. If recorded as cash, they are included in asset balances.',
   'assetTotalDividendsHelp':
-      'Cumulative after-tax dividends / current stock market value; shows 0% when there are no holdings. This is not an annualized dividend yield.',
+      "After-tax dividends received on current holdings. Selling all shares and buying again starts a new total. The percentage is this total divided by the current market value of all holdings. It is not annualized.",
   'assetTotalSellAmount': 'Net Sale Proceeds',
   'assetCostDetailLabel': 'Holding Cost',
   'assetFloatProfitLabel': 'Holding P&L',
@@ -416,7 +409,11 @@ const Map<String, String> stringsEn = {
   'editReduceSharesHint': 'Enter shares to reduce',
   'editInvalidInput': 'Enter a valid number of shares and price',
   'editOverflow': 'Cannot reduce more shares than held',
-  'deleteConfirmContent': 'Delete {symbol} ({name})?',
+  "deleteConfirmContent":
+      "This position and all its trade and dividend records will be permanently deleted. This can’t be undone.",
+  "stockDeleteImpact": "This data will no longer appear in {reports}.",
+  "stockDeleteKeepHistory":
+      "If you sold all your shares, use “{path}” to keep your records.",
 
   // 股息弹窗
   'dividendTitle': 'Dividend',

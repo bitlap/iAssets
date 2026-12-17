@@ -232,12 +232,8 @@ const Map<String, String> stringsCs = {
   "sectionOther": "Jiné",
   "syncSettingsLabel": "Synchronizace iCloud",
   "syncItemSettings": "Nastavení",
-  "syncItemStocks": "Investiční podíly",
-  "syncItemRecords": "Záznamy",
-  "syncHelpSettingsDesc":
-      "Téma, jazyk, místní měna, řazení, poplatky a další nastavení",
-  "syncHelpStocksDesc": "Nákupní ceny, počty akcií a další údaje o pozici",
-  "syncHelpRecordsDesc": "Otevření, přidání, dividenda a další záznamy",
+  "syncScope":
+      "Přístupové údaje k burzám, nastavení soukromí a připomínky splatnosti zůstávají jen na tomto zařízení.",
   "syncPrivacyNote":
       "Bez synchronizace zůstávají údaje o aktivech jen v tomto zařízení. Servery vývojáře je neukládají.",
   "sortLabel": "Výchozí řazení",
@@ -271,11 +267,8 @@ const Map<String, String> stringsCs = {
   "feeValueHint": "např. 0.03 znamená 0.03 %",
   "feeAmountLabel": "Částka",
   "feeAmountHint": "Pevný poplatek za obchod",
-  "feeHelpTitle": "Vysvětlení poplatku",
-  "feeHelpDesc":
-      "Výchozí poplatek se automaticky plní při přidávání nebo snižování pozice; lze upravit ručně",
+  "feeSummary": "Procentní nebo pevný poplatek za obchod",
   "feeHelpRate": "Částka obchodu × Sazba poplatku",
-  "feeHelpFixed": "Pevný poplatek za obchod",
   "licenseDescFlutter": "Rámec uživatelského rozhraní pro více platforem",
   "licenseDescDart": "Programovací jazyk / runtime",
   "licenseDescCupertino": "Sada ikon ve stylu iOS",
@@ -303,7 +296,7 @@ const Map<String, String> stringsCs = {
       "Dnešní výsledek je výsledek držených akcií bez kumulovaných účetních rozdílů z oprav pozic, snížený o základ obchodního dne v 9:00 východního času USA. Základ používá stejný výpočet a zohledňuje americký letní čas.",
   "assetTotalCost": "Tržní hodnota",
   "assetTotalProfit": "Zisk a ztráta držených pozic",
-  "assetTotalDividends": "Celkové dividendy",
+  "assetTotalDividends": "Dividendy",
   "assetExchangeRate": "Směnný kurz",
   "exchangeRateStatus": "FX kurzy",
   "exchangeRateLive": "Živě",
@@ -324,7 +317,7 @@ const Map<String, String> stringsCs = {
   "assetOverallAssetsHelp":
       "Celková aktiva = tržní hodnota držených akcií + hodnota kryptoměn + zůstatky ostatních aktiv, přepočtené do vybrané měny. Dividendy a výnosy z prodeje se nepřičítají zvlášť. Pokud jsou evidovány jako hotovost, jsou zahrnuty v zůstatcích aktiv.",
   "assetTotalDividendsHelp":
-      "Kumulativní dividendy po zdanění / aktuální hodnota akciového trhu; ukazuje 0 %, když nejsou žádné podíly. Nejedná se o roční dividendový výnos.",
+      "Přijaté dividendy po zdanění z otevřených pozic. Po úplném prodeji a opětovném nákupu se částka sčítá od začátku. Procento je součet dělený aktuální tržní hodnotou všech pozic bez přepočtu na rok.",
   "assetTotalSellAmount": "Čisté příjmy z prodeje",
   "assetCostDetailLabel": "Náklady na držbu",
   "assetFloatProfitLabel": "Zisk a ztráta držených pozic",
@@ -399,7 +392,11 @@ const Map<String, String> stringsCs = {
   "editReduceSharesHint": "Zadejte akcie ke snížení",
   "editInvalidInput": "Zadejte platný počet akcií a cenu",
   "editOverflow": "Nelze snížit více akcií, než kolik drží",
-  "deleteConfirmContent": "Smazat {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Tato pozice a všechny její obchody a dividendy budou trvale smazány. Akci nelze vrátit.",
+  "stockDeleteImpact": "V přehledech {reports} se tyto údaje už nezapočítají.",
+  "stockDeleteKeepHistory":
+      "Pokud jste prodali všechny akcie, zvolte „{path}“ a záznamy zůstanou zachovány.",
   "dividendTitle": "Dividenda",
   "dividendDateLabel": "Datum dividendy",
   "dividendAmountLabel": "Dividenda na akcii",

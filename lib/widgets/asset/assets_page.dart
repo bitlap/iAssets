@@ -976,27 +976,14 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                       ),
                       action: wide
                           ? null
-                          : TextButton.icon(
+                          : PortfolioHistoryButton(
                               key: const ValueKey('asset-activity'),
-                              style: TextButton.styleFrom(
-                                alignment: AlignmentDirectional.centerEnd,
-                                padding: EdgeInsets.zero,
-                                minimumSize: Size.zero,
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              ),
+                              label: L10n.t('activityTitle'),
+                              fontSize: 18,
                               onPressed: () => Navigator.push(
                                 context,
                                 MaterialPageRoute<void>(
                                   builder: (_) => const AssetActivityPage(),
-                                ),
-                              ),
-                              icon: const Icon(Icons.history, size: 18),
-                              label: Text(
-                                L10n.t('activityTitle'),
-                                textAlign: TextAlign.end,
-                                style: TextStyles.sectionTitle.copyWith(
-                                  fontSize: 18,
-                                  color: AppColors.accent,
                                 ),
                               ),
                             ),

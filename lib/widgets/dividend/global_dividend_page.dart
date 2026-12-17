@@ -43,7 +43,11 @@ class GlobalDividendPage extends StatefulWidget {
   State<GlobalDividendPage> createState() => _GlobalDividendPageState();
 }
 
-class _GlobalDividendPageState extends State<GlobalDividendPage> {
+class _GlobalDividendPageState extends State<GlobalDividendPage>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => widget.embedded;
+
   String _sortKey = 'marketYield';
   bool _sortAscending = false;
   String? _filterMarket;
@@ -178,6 +182,7 @@ class _GlobalDividendPageState extends State<GlobalDividendPage> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final items = _sortedItems;
     final body = RefreshIndicator(
       onRefresh: _handleRefresh,

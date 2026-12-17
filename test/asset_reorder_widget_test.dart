@@ -127,6 +127,19 @@ void main() {
       } else {
         expect(activity, findsNothing);
         expect(entry, findsOneWidget);
+        final label = L10n.t('activityTitle');
+        final icon = find.descendant(
+          of: entry,
+          matching: find.byIcon(Icons.history),
+        );
+        expect(icon, findsOneWidget);
+        if (sample.$1 == 320 && scale == 1) {
+          expect(tester.widget<Text>(find.text(label)).maxLines, 1);
+        } else if (sample.$1 == 320 && scale == 3) {
+          expect(find.text(label), findsNothing);
+          expect(tester.widget<Icon>(icon).semanticLabel, label);
+          expect(find.byTooltip(label), findsOneWidget);
+        }
       }
       expect(
         tester.getRect(card).top - tester.getRect(surface('cash')).bottom,
@@ -136,6 +149,14 @@ void main() {
         tester.getRect(surface('current')).top - tester.getRect(card).bottom,
         closeTo(8, .01),
       );
+      if (sample.$1 == 320 && scale == 3) {
+        await tester.ensureVisible(entry);
+        await tester.pumpAndSettle();
+        await tester.tap(entry);
+        await drainTestStorage(tester);
+        await tester.pumpAndSettle();
+        expect(activity, findsOneWidget);
+      }
       expect(tester.takeException(), isNull);
     }
     await tester.pumpWidget(const SizedBox.shrink());

@@ -233,13 +233,8 @@ const Map<String, String> stringsId = {
   "sectionOther": "Lainnya",
   "syncSettingsLabel": "Sinkronisasi iCloud",
   "syncItemSettings": "Pengaturan",
-  "syncItemStocks": "Kepemilikan investasi",
-  "syncItemRecords": "Catatan",
-  "syncHelpSettingsDesc":
-      "Tema, bahasa, mata uang lokal, penyortiran, biaya, dan pengaturan lainnya",
-  "syncHelpStocksDesc": "Harga pembelian, jumlah saham dan data posisi lainnya",
-  "syncHelpRecordsDesc":
-      "Pembukaan, penambahan, pembagian dan pencatatan lainnya",
+  "syncScope":
+      "Kredensial bursa, pengaturan privasi, dan pengingat jatuh tempo hanya disimpan di perangkat ini.",
   "syncPrivacyNote":
       "Tanpa sinkronisasi, data aset hanya disimpan di perangkat ini. Server pengembang tidak menyimpannya.",
   "sortLabel": "Penyortiran Bawaan",
@@ -273,11 +268,8 @@ const Map<String, String> stringsId = {
   "feeValueHint": "misalnya 0.03 berarti 0.03%",
   "feeAmountLabel": "Jumlah",
   "feeAmountHint": "Biaya tetap per perdagangan",
-  "feeHelpTitle": "Penjelasan Biaya",
-  "feeHelpDesc":
-      "Biaya default terisi secara otomatis saat menambah atau mengurangi posisi; dapat diedit secara manual",
+  "feeSummary": "Persentase atau biaya tetap per transaksi",
   "feeHelpRate": "Nilai transaksi × Persentase biaya",
-  "feeHelpFixed": "Biaya tetap per perdagangan",
   "licenseDescFlutter": "Kerangka UI lintas platform",
   "licenseDescDart": "Bahasa pemrograman/waktu proses",
   "licenseDescCupertino": "Kumpulan ikon bergaya iOS",
@@ -305,7 +297,7 @@ const Map<String, String> stringsId = {
       "Laba/rugi hari ini adalah laba/rugi saham yang masih dimiliki tanpa selisih pembukuan kumulatif dari penyesuaian posisi, dikurangi acuan hari perdagangan pukul 09.00 Waktu Timur AS. Acuan menggunakan perhitungan yang sama dan mengikuti waktu musim panas AS.",
   "assetTotalCost": "Nilai Pasar",
   "assetTotalProfit": "Laba/Rugi Kepemilikan",
-  "assetTotalDividends": "Jumlah Dividen",
+  "assetTotalDividends": "Dividen",
   "assetExchangeRate": "Kurs",
   "exchangeRateStatus": "Tarif Valas",
   "exchangeRateLive": "Hidup",
@@ -327,7 +319,7 @@ const Map<String, String> stringsId = {
   "assetOverallAssetsHelp":
       "Total aset = nilai pasar saham yang dimiliki + nilai kripto + saldo aset lainnya, dalam mata uang pilihan. Dividen dan hasil penjualan tidak ditambahkan secara terpisah. Jika dicatat sebagai kas, nilainya termasuk dalam saldo aset.",
   "assetTotalDividendsHelp":
-      "Dividen kumulatif setelah pajak/nilai pasar saham saat ini; menunjukkan 0% ketika tidak ada kepemilikan. Ini bukan hasil dividen tahunan.",
+      "Dividen setelah pajak yang diterima dari posisi terbuka. Perhitungan dimulai ulang saat membeli kembali setelah menjual seluruh posisi. Persentase dihitung dari total dibagi nilai pasar semua posisi saat ini, tanpa disetahunkan.",
   "assetTotalSellAmount": "Hasil penjualan bersih",
   "assetCostDetailLabel": "Biaya Kepemilikan",
   "assetFloatProfitLabel": "Laba/Rugi Kepemilikan",
@@ -403,7 +395,11 @@ const Map<String, String> stringsId = {
   "editInvalidInput": "Masukkan jumlah saham dan harga yang valid",
   "editOverflow":
       "Tidak dapat mengurangi lebih banyak saham daripada yang dimiliki",
-  "deleteConfirmContent": "Hapus {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Posisi ini beserta seluruh riwayat transaksi dan dividennya akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+  "stockDeleteImpact": "Data ini tidak akan disertakan lagi dalam {reports}.",
+  "stockDeleteKeepHistory":
+      "Jika Anda sudah menjual semua saham, pilih “{path}” untuk menyimpan riwayat.",
   "dividendTitle": "Dividen",
   "dividendDateLabel": "Tanggal Dividen",
   "dividendAmountLabel": "Dividen Per Saham",

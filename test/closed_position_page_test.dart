@@ -1,3 +1,4 @@
+import 'package:assets/widgets/analysis/analysis_tabs.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
@@ -253,7 +254,7 @@ void main() {
     final menu = find.byType(AppFilterDropdown<PositionScope>);
     for (final key in ['analysisAnnual', 'dividendOverviewTitle']) {
       await showPortfolio(held: false);
-      final tab = find.widgetWithText(FilterPill, L10n.t(key));
+      final tab = find.widgetWithText(AnalysisTab, L10n.t(key));
       await tester.ensureVisible(tab);
       await tester.pumpAndSettle();
       await tester.tap(tab);
@@ -309,7 +310,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     Future<void> tab(String key) async {
-      final target = find.widgetWithText(FilterPill, L10n.t(key));
+      final target = find.widgetWithText(AnalysisTab, L10n.t(key));
       await tester.ensureVisible(target);
       await tester.pumpAndSettle();
       await tester.tap(target);

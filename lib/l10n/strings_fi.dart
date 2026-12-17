@@ -233,13 +233,8 @@ const Map<String, String> stringsFi = {
   "sectionOther": "muu",
   "syncSettingsLabel": "iCloud synkronointi",
   "syncItemSettings": "Asetukset",
-  "syncItemStocks": "Sijoitusosuudet",
-  "syncItemRecords": "Records",
-  "syncHelpSettingsDesc":
-      "Teema, kieli, paikallinen valuutta, lajittelu, maksut ja muut asetukset",
-  "syncHelpStocksDesc": "Ostohinnat, osakemäärät ja muut sijaintitiedot",
-  "syncHelpRecordsDesc":
-      "Tietueiden avaaminen, lisääminen, osinko ja muut tiedot",
+  "syncScope":
+      "Pörssien tunnukset, tietosuoja-asetukset ja erääntymismuistutukset tallennetaan vain tälle laitteelle.",
   "syncPrivacyNote":
       "Ilman synkronointia varallisuustiedot säilyvät vain tässä laitteessa. Kehittäjän palvelimet eivät tallenna niitä.",
   "sortLabel": "Oletuslajittelu",
@@ -274,11 +269,8 @@ const Map<String, String> stringsFi = {
   "feeValueHint": "esim. 0.03 tarkoittaa 0.03 %",
   "feeAmountLabel": "Summa",
   "feeAmountHint": "Kiinteä maksu per kauppa",
-  "feeHelpTitle": "Maksun selitys",
-  "feeHelpDesc":
-      "Oletusmaksu täytetään automaattisesti, kun lisätään tai vähennetään paikkaa; voidaan muokata manuaalisesti",
+  "feeSummary": "Prosenttiosuus tai kiinteä maksu kaupasta",
   "feeHelpRate": "Kaupan arvo × Palkkioprosentti",
-  "feeHelpFixed": "Kiinteä maksu per kauppa",
   "licenseDescFlutter": "Monialustainen käyttöliittymäkehys",
   "licenseDescDart": "Ohjelmointikieli/ajoaika",
   "licenseDescCupertino": "iOS-tyylinen kuvakesarja",
@@ -306,7 +298,7 @@ const Map<String, String> stringsFi = {
       "Päivän tulos on omistettujen osakkeiden tulos ilman omistusten korjauksista kertyneitä kirjanpidollisia eroja, vähennettynä kaupankäyntipäivän vertailuarvolla kello 9 Yhdysvaltain itäistä aikaa. Vertailuarvo lasketaan samalla tavalla ja noudattaa Yhdysvaltain kesäaikaa.",
   "assetTotalCost": "Markkina-arvo",
   "assetTotalProfit": "Omistusten voitto/tappio",
-  "assetTotalDividends": "Osingot yhteensä",
+  "assetTotalDividends": "Osingot",
   "assetExchangeRate": "Valuuttakurssi",
   "exchangeRateStatus": "Valuuttakurssit",
   "exchangeRateLive": "Livenä",
@@ -329,7 +321,7 @@ const Map<String, String> stringsFi = {
   "assetOverallAssetsHelp":
       "Varat yhteensä = osakeomistusten markkina-arvo + kryptovarojen arvo + muiden varojen saldot valittuun valuuttaan muunnettuina. Osinkoja ja myyntituottoja ei lisätä erikseen. Käteiseksi kirjattuina ne sisältyvät varojen saldoihin.",
   "assetTotalDividendsHelp":
-      "Kumulatiivinen osingot verojen jälkeen / nykyinen osakemarkkina-arvo; näyttää 0 %, kun omistuksia ei ole. Tämä ei ole vuositasoinen osinkotuotto.",
+      "Nykyisistä omistuksista saadut osingot verojen jälkeen. Jos myyt kaikki osakkeet ja ostat niitä uudelleen, laskenta alkaa alusta. Prosenttiosuus on summa jaettuna kaikkien omistusten nykyisellä markkina-arvolla ilman vuositasolle muuntamista.",
   "assetTotalSellAmount": "Nettomyyntitulot",
   "assetCostDetailLabel": "Omistusten hankintameno",
   "assetFloatProfitLabel": "Omistusten voitto/tappio",
@@ -404,7 +396,11 @@ const Map<String, String> stringsFi = {
   "editReduceSharesHint": "Syötä osakkeita vähentääksesi",
   "editInvalidInput": "Syötä kelvollinen osakkeiden määrä ja hinta",
   "editOverflow": "Osakkeita ei voi alentaa enempää kuin omistaa",
-  "deleteConfirmContent": "Poistetaanko {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Tämä positio sekä kaikki sen kaupat ja osinkotiedot poistetaan pysyvästi. Toimintoa ei voi kumota.",
+  "stockDeleteImpact": "Tietoja ei enää lasketa mukaan näkymiin {reports}.",
+  "stockDeleteKeepHistory":
+      "Jos olet myynyt kaikki osakkeet, säilytä historia valitsemalla ”{path}”.",
   "dividendTitle": "Osinko",
   "dividendDateLabel": "Osingon päivämäärä",
   "dividendAmountLabel": "Osinko per osake",

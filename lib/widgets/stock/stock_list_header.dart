@@ -48,43 +48,11 @@ class StockListHeader extends StatelessWidget {
           PortfolioSectionHeading(
             action: onHistory == null
                 ? null
-                : LayoutBuilder(
-                    builder: (context, size) {
-                      final label = L10n.t('closedPositions');
-                      final style = TextStyles.sectionTitle.copyWith(
-                        color: AppColors.accent,
-                      );
-                      final text = TextPainter(
-                        text: TextSpan(text: label, style: style),
-                        textScaler: MediaQuery.textScalerOf(context),
-                        textDirection: Directionality.of(context),
-                      )..layout();
-                      final compact = text.width + 26 > size.maxWidth;
-                      text.dispose();
-                      return Tooltip(
-                        message: label,
-                        child: TextButton(
-                          key: const ValueKey('closed-positions'),
-                          style: TextButton.styleFrom(
-                            alignment: AlignmentDirectional.centerEnd,
-                            foregroundColor: AppColors.accent,
-                            padding: EdgeInsets.zero,
-                            minimumSize: const Size(44, 0),
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          ),
-                          onPressed: onHistory,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            spacing: 6,
-                            children: [
-                              const Icon(Icons.history, size: 18),
-                              if (!compact)
-                                Flexible(child: Text(label, style: style)),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
+                : PortfolioHistoryButton(
+                    key: const ValueKey('closed-positions'),
+                    label: L10n.t('closedPositions'),
+                    fontSize: 16,
+                    onPressed: onHistory!,
                   ),
             title: Text(
               StockConfig.stockMarketTitle,
