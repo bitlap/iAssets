@@ -6,10 +6,12 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
-| App Store 送审 | 3.2.0（72）已提交，状态 `WAITING_FOR_REVIEW`，审核通过后自动上架 | [送审核对](3.2.0-72-app-store.md) |
+| App Store 草稿 | 3.3.0 已核对 32 个地区的文案及 512 张截图，未绑定构建或送审 | [草稿核对](3.3.0-77-testflight.md) |
+| App Store 在售 | 3.2.0（72）已上架，GitHub [v3.2.0](https://github.com/bitlap/iAssets/releases/tag/v3.2.0) 为最新正式版 | [送审核对](3.2.0-72-app-store.md) · [上架记录 PR](https://github.com/bitlap/iAssets/pull/162) |
 | App Store 历史草稿 | 3.2.0 送审前曾精简 32 份更新说明，最终文案见送审记录 | [更新说明核对](3.2.0-无构建-whats-new.md) |
-| TestFlight 当前 | 3.3.0（76）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 76](3.3.0-76-testflight.md) |
-| TestFlight 上次 | 3.3.0（75）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 75](3.3.0-75-testflight.md) |
+| TestFlight 当前 | 3.3.0（77）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 77](3.3.0-77-testflight.md) |
+| TestFlight 上次 | 3.3.0（76）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 76](3.3.0-76-testflight.md) |
+| TestFlight 历史 | 3.3.0（75）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 75](3.3.0-75-testflight.md) |
 | TestFlight 历史 | 3.3.0（74）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 74](3.3.0-74-testflight.md) |
 | TestFlight 历史 | 3.2.0（71）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 71](3.2.0-71-testflight.md) |
 | TestFlight 历史 | 3.2.0（70）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 70](3.2.0-70-testflight.md) |
@@ -19,9 +21,9 @@
 | TestFlight 历史 | 3.2.0（66）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 66](3.2.0-66-testflight.md) |
 | TestFlight 历史 | 3.2.0（65）内部群可用，已核对 32 个地区的测试说明，真机安装待验 | [构建 65](3.2.0-65-testflight.md) |
 | TestFlight 3.1.0 | 3.1.0（63）内部群可用，已核对 32 个地区的测试说明和 Beta 描述 | [构建 63](3.1.0-63-testflight.md) · [构建 62](3.1.0-62-testflight.md) · [构建 61](3.1.0-61-testflight.md) · [构建 60](3.1.0-60-testflight.md) · [构建 59](3.1.0-59-testflight.md) · [构建 58](3.1.0-58-testflight.md) · [构建 57](3.1.0-57-testflight.md) |
-| GitHub 源码 | [v3.1.0](https://github.com/bitlap/iAssets/releases/tag/v3.1.0) 已公开并设为 Latest，保留 v3.2.0 草稿 | [源码发布核对](3.1.0-64-github.md) · [3.0.0 文案修订](3.0.0-55-copy-refresh.md) |
-| App Store 在售 | 3.1.0（64）已上架，美区公开版本已核对 | [上架回读](3.1.0-64-github.md) · [送审核对](3.1.0-64-app-store.md) |
-| 上次正式版 | 3.0.0（55）已审核通过，后台READY_FOR_SALE / READY_FOR_DISTRIBUTION；实际下载安装未验证 | [ASO上传与重新送审](3.0.0-55-aso.md)、[后续状态回读](3.0.0-55-age-rating.md) |
+| GitHub 历史 | [v3.1.0](https://github.com/bitlap/iAssets/releases/tag/v3.1.0) 已公开 | [源码发布核对](3.1.0-64-github.md) · [3.0.0 文案修订](3.0.0-55-copy-refresh.md) |
+| App Store 历史 | 3.1.0（64）已上架，美区公开版本已核对 | [上架回读](3.1.0-64-github.md) · [送审核对](3.1.0-64-app-store.md) |
+| 历史正式版 | 3.0.0（55）已审核通过，后台READY_FOR_SALE / READY_FOR_DISTRIBUTION；实际下载安装未验证 | [ASO上传与重新送审](3.0.0-55-aso.md)、[后续状态回读](3.0.0-55-age-rating.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
 | 文档与图片 | [英文首页](../../README.md)和[简体中文版](../../README.zh-CN.md)各六图。三语两种设备共 [48 张展示图](../images/manifest.json)，32 个地区共 512 张已核对。 | [商店优化](../app-store-optimization.md) |
 | 产品官网 | [三语官网](https://bitlap.org/iAssets/)已切换至 master 自动部署。已核对 24 张截图和新旧隐私入口 | [首次自动部署](website-20261217.md) · [历次运行](https://github.com/bitlap/iAssets/actions/workflows/website.yml) · [网站维护](../../site/README.md) |
