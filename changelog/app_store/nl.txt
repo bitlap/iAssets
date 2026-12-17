@@ -4,7 +4,7 @@ Volg aandelen, crypto, contant geld en deposito’s in iAssets. Leg transacties 
 
 Belangrijkste functies
 • Volg aandelen op meerdere markten, registreer transacties en dividenden en corrigeer posities. Positieresultaten omvatten nog aangehouden aandelen en hun gedeeltelijke verkopen, zonder dividenden; registreer verkoopopbrengsten apart als contant geld. Bekijk beschikbare meldingen over aandelensplitsingen en omgekeerde splitsingen. Bevestig een aangepast aantal aandelen zonder de totale kosten te veranderen. Bekijk transacties en dividenden van gesloten posities. Een nieuwe aankoop wordt apart geboekt.
-• Analyse toont positieverdeling, jaarlijkse nettodividenden, een inkomstenkalender en dividendhistorie met datumfilters. Openbare gegevens kunnen vertraagd zijn of ontbreken; registreer werkelijke ontvangsten handmatig.
+• Analyse toont positieverdeling, jaarlijkse nettodividenden, een inkomstenkalender en dividendhistorie met datumfilters. Openbare gegevens kunnen vertraagd zijn of ontbreken; registreer werkelijke ontvangsten handmatig. Controleer nog niet geboekte dividenden en rente op termijndeposito’s, bekijk het gemiddelde maandinkomen en vergelijk dezelfde periode in verschillende jaren.
 • Bekijk Binance-spot-, futures- en lead-traderbezittingen via API-toegang met alleen leesrechten
 • Beheer contanten, deposito’s, beleggingsproducten en eigen categorieën met totalen in meerdere valuta, activiteitshistorie, wijzigingsvergelijkingen en notities. Bekijk de gemiddelde maandrente, de maandelijkse ramingen en de rente op de einddatum van termijndeposito’s. Bekijk dividend en depositorente samen. Stel herinneringen voor de vervaldatum in, bekijk bezittingen per valuta en simuleer koerswijzigingen.
 

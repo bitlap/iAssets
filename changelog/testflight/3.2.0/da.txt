@@ -1,5 +1,5 @@
-• Udvid dagens graf under Aktier med testdata. Tryk på den grå slettefunktion i »…« uden at vælge et punkt. Kontrollér, at der kun vises et tip, og at data er uændrede.
-• Kontrollér beløbet øverst til højre på aktiekortet. Aktivkort viser ikke længere tidspunkter for oprettelse og opdatering. Se dem i aktivitetsloggen.
+• Brug testdata til at kontrollere uregistrerede udbytter og renter på tidsindskud. Registrer en indbetaling, og kontrollér listen og den gennemsnitlige månedsindkomst.
+• Tryk på sidens titel for at se seneste opdatering. Skift valuta, og åbn menuen øverst.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

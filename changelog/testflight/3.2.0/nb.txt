@@ -1,5 +1,5 @@
-• Utvid dagens graf under Aksjer med testdata. Trykk på det grå slettevalget i «…» uten å velge et punkt. Kontroller at det bare vises et tips, og at dataene er uendret.
-• Sjekk beløpet øverst til høyre på aksjekortet. Kortene for eiendeler viser ikke lenger tidspunkt for opprettelse og oppdatering. Sjekk tidspunktene i aktivitetsloggen.
+• Bruk testdata til å sjekke uregistrert utbytte og renter på fastrenteinnskudd. Registrer en innbetaling og sjekk listen og gjennomsnittlig månedsinntekt.
+• Trykk på sidetittelen for å se siste oppdatering. Bytt valuta og åpne menyen øverst.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

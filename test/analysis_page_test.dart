@@ -1207,9 +1207,10 @@ void main() {
     expect(tester.takeException(), isNull);
   });
   testWidgets('月度到账点按在柱形附近显示金额，不使用底部提示', (tester) async {
-    L10n.applyLanguage('zh');
     final now = DateTime.now();
     for (final brightness in [Brightness.light, Brightness.dark]) {
+      final english = brightness == Brightness.dark;
+      L10n.applyLanguage(english ? 'en' : 'zh');
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.data(brightness),
@@ -1241,6 +1242,7 @@ void main() {
         find.widgetWithText(FilterPill, L10n.t('analysisAnnual')),
       );
       await tester.pumpAndSettle();
+      expect(find.text(english ? 'Monthly income' : '月度到账'), findsOneWidget);
       final bar = find.byKey(const ValueKey('monthly-bar-0'));
       await tester.tap(bar);
       await tester.pumpAndSettle();

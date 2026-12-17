@@ -1,5 +1,5 @@
-• Korzystając z danych testowych, rozwiń dzisiejszy wykres w sekcji Akcje. Bez wybierania punktu stuknij szarą opcję usuwania w menu „…”. Sprawdź, czy pojawiła się tylko wskazówka, a dane pozostały bez zmian.
-• Sprawdź kwotę w prawym górnym rogu karty akcji. Karty aktywów nie pokazują już czasu utworzenia ani aktualizacji. Sprawdź godziny w dzienniku aktywności.
+• Na danych testowych sprawdź niezapisane dywidendy i odsetki z lokat terminowych. Dodaj wpływ i sprawdź listę oraz średni miesięczny dochód.
+• Stuknij tytuł strony, aby zobaczyć czas ostatniej aktualizacji. Zmień walutę i otwórz górne menu.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

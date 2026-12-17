@@ -1,5 +1,5 @@
-• Con datos de prueba, amplía el gráfico de hoy en Acciones. Sin seleccionar ningún punto, toca la opción gris de eliminar en «…». Comprueba que solo aparece una indicación y que los datos no cambian.
-• Comprueba el importe en la esquina superior derecha de la tarjeta de cada acción. Las tarjetas de activos ya no muestran las horas de creación y actualización. Consúltalas en el registro de actividad.
+• Con datos de prueba, revisa los dividendos e intereses de depósitos a plazo sin registrar. Registra un cobro y comprueba la lista y el ingreso mensual medio.
+• Toca el título para ver la última actualización. Cambia de moneda y abre el menú superior.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

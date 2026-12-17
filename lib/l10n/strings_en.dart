@@ -1054,7 +1054,7 @@ const Map<String, String> stringsEn = {
   "analysisRetry": "Retry",
   "analysisNoEvents": "No events on this date",
   "analysisNoStocksHint": "Add a stock in the Stocks tab to view its analysis.",
-  "analysisMonthly": "Monthly dividend income",
+  "analysisMonthly": "Monthly income",
   "analysisContribution": "Dividend contribution",
   "analysisCurrentRates":
       "Foreign currencies use available current rates, not historical receipt-date rates.",

@@ -1040,7 +1040,7 @@ const Map<String, String> stringsPtPt = {
   "analysisNoEvents": "Nenhum evento nesta data",
   "analysisNoStocksHint":
       "Adicione uma ação no separador Ações para visualizar a sua análise.",
-  "analysisMonthly": "Rendimento mensal de dividendos",
+  "analysisMonthly": "Rendimento mensal",
   "analysisContribution": "Contribuição de dividendos",
   "analysisCurrentRates":
       "As moedas estrangeiras utilizam taxas atuais disponíveis, e não taxas históricas de data de recebimento.",

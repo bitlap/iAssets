@@ -31,6 +31,8 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 平仓记录使用 Closed positions，状态筛选为 Open / Closed。参照 [IBKR 对持仓状态和盈亏的区分](https://www.ibkrguides.com/releasenotes/archive/statements-and-reports-archive.htm)，结合本 App 的交易范围，Net proceeds 仅指最后一笔卖出净额，Position P&L 指本次持仓盈亏，股息另列。详见[汇总范围与全部平仓](financial-terms.md#汇总范围与全部平仓)。
 
+年度统计的 `analysisMonthly` 对应[月度图表](../lib/widgets/analysis/analysis_page.dart)和[年度收入汇总](../lib/utils/annual_income.dart)，供全部收入、股息和定期利息三种筛选共用。2026-12-17 逐项对照 31 种语言的 `incomeMonthlyAverage`、`incomeNetDividends` 和 `incomeTermInterest`，保留简繁中文“月度到账／月度到帳”，其余 29 种语言去掉仅限股息的含义，英文为 Monthly income。此处是 App 内收入范围的修正，不调整证券术语或金额计算。
+
 ## 平台语言映射
 
 2.3.0 期间完成了 [33 种语言文案质量复核](implementation-checks/2.3.0-language-review.md)，统一「本次派息股数」语义，修正股数误译、手续费术语及更新说明表达。该记录区分 AI 复核与母语者人工审校，后者尚无验收记录。
@@ -156,6 +158,8 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 年度收入沿用各语言的 `dividendTotalAfterTax`、`depositIncome` 和 `incomeActual` 口径，对应 `DividendRecord.afterTaxAmount` 与已登记的 `DepositTerm.amount`。月均收入是已到账收入的月平均值，区别于按本金和利率估算的 `depositMonthlyAverage`。年度总额标签 `analysisAnnualReceived` 同时适用于两种收入，税后限定只用于股息分项。
 
 ## 发布文案核对记录
+
+3.2.0 构建 70 的测试说明和产品描述沿用各语言收入日历、定期利息及股息用语。待核对列表对应已过期但未登记的收入，月均收入取已登记的到账金额，历年对比按同期计算。关键词补充收入相关搜索词，英文已含 income。未改动交易方向或交易所术语。本地产品描述与关键词供下次商店更新使用，内测只写入该构建的测试说明。
 
 3.1.0 的[构建 63 内测说明](release-checks/3.1.0-63-testflight.md)和[构建 64 送审文案](release-checks/3.1.0-64-app-store.md)分别回读了 32 个地区。简体中文、繁体中文和英文使用对应语言的展示图，其余 28 个地区使用英文图。商店文案按上表映射，这些回读不代表已完成母语审校。
 

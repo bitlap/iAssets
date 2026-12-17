@@ -1,5 +1,5 @@
-• With test data, expand the Today chart in Stocks. Without selecting a point, tap the gray delete option in “…” and check that only a hint appears. No data should change.
-• Check the amount at the top right of each stock card. Asset cards now hide creation and update times. Check the times in the activity log.
+• Use test data to review unrecorded dividends and interest on time deposits. Record a payment and check the review list and average monthly income.
+• Tap a page title to see the last update. Try switching currencies and opening the top menu.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

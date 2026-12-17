@@ -941,7 +941,7 @@ const Map<String, String> stringsKo = {
   "analysisRetry": "재시도",
   "analysisNoEvents": "이 날짜에는 이벤트가 없습니다.",
   "analysisNoStocksHint": "분석을 보려면 주식 탭에 주식을 추가하세요.",
-  "analysisMonthly": "월배당수입",
+  "analysisMonthly": "월별 수입",
   "analysisContribution": "배당금 기여",
   "analysisCurrentRates": "외화는 과거 수령일 환율이 아닌 사용 가능한 현재 환율을 사용합니다.",
   "analysisConcentration": "보유 집중도",

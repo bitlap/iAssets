@@ -27,14 +27,14 @@
 
 ## 已完成的展示图
 
-八个场景均来自白色主题的 iPhone 和 iPad 模拟器，使用演示数据。股票页展示平仓记录入口，年度统计展示持仓状态筛选与每月税后到账。每张图保留完整界面，顶部配有价值标题和说明。手机标题分两行，iPad 标题为单行。
+八个场景均来自白色主题的 iPhone 和 iPad 模拟器，使用演示数据。股票页展示平仓记录入口，年度统计展示月均收入和历年同期到账金额。每张图保留完整界面，顶部配有价值标题和说明。手机标题分两行，iPad 标题为单行。
 
 | 顺序 | 场景 | 简体标题 | 繁體標題 | English heading |
 | --- | --- | --- | --- | --- |
 | 1 | assets | 所有资产，一目了然 | 所有資產，一目瞭然 | All your assets in one place |
 | 2 | analysis-calendar | 股息和利息，何时到账 | 股息和利息，何時入帳 | Dividends and interest, by date |
 | 3 | stocks | 每笔买卖，盈亏清晰 | 每筆買賣，損益清楚 | Track trades and returns |
-| 4 | analysis-annual | 年度股息，按月核对 | 年度股息，按月核對 | Your dividends by month |
+| 4 | analysis-annual | 年度收入，按月核对 | 年度收入，按月核對 | Your income by month |
 | 5 | currency | 汇率变化，影响多少 | 匯率變化，影響多少 | See your currency mix |
 | 6 | reminders | 定期存款，到期前提醒 | 定期存款，到期前提醒 | Get a reminder before maturity |
 | 7 | analysis-holdings | 持仓集中度，一目了然 | 持倉集中度，一目瞭然 | See your largest holdings |

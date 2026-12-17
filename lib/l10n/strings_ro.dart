@@ -1036,7 +1036,7 @@ const Map<String, String> stringsRo = {
   "analysisNoEvents": "Nu există evenimente la această dată",
   "analysisNoStocksHint":
       "Adăugați o acțiune în fila Acțiuni pentru a vedea analiza acesteia.",
-  "analysisMonthly": "Venituri lunare din dividende",
+  "analysisMonthly": "Venituri lunare",
   "analysisContribution": "Contribuția la dividende",
   "analysisCurrentRates":
       "Monedele străine folosesc ratele curente disponibile, nu ratele istorice la data încasării.",

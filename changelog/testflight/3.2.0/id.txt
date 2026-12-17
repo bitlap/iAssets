@@ -1,5 +1,5 @@
-• Dengan data uji, perbesar grafik hari ini di bagian Saham. Tanpa memilih titik, ketuk opsi hapus berwarna abu-abu di menu “…”. Pastikan hanya petunjuk yang muncul dan data tidak berubah.
-• Periksa jumlah di kanan atas kartu saham. Kartu aset kini menyembunyikan waktu pembuatan dan pembaruan. Periksa waktunya di log aktivitas.
+• Gunakan data uji untuk meninjau dividen dan bunga deposito berjangka yang belum dicatat. Catat satu pembayaran, lalu periksa daftar dan rata-rata pendapatan bulanan.
+• Ketuk judul halaman untuk melihat waktu pembaruan terakhir. Ganti mata uang dan buka menu atas.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

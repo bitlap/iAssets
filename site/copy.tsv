@@ -23,8 +23,8 @@ stocks	Stock portfolio	股票持仓	股票持倉
 stocks.info	Track trades across markets. Your trades and dividends stay available after you sell.	记录不同市场的买卖，平仓后依然能查到交易和股息。	記錄不同市場的買賣，平倉後依然能查到交易和股息。
 analysis-holdings	Holdings analysis	持仓分析	持倉分析
 analysis-holdings.info	See which stocks and markets account for the largest share of your portfolio.	一眼看清各只股票和各个市场的持仓占比。	一眼看清各檔股票和各個市場的持倉占比。
-analysis-annual	Annual dividends	年度股息	年度股息
-analysis-annual.info	Compare monthly dividends after tax and see how much each stock contributed.	对比各月税后股息，查看每只股票贡献了多少。	比較各月稅後股息，查看每檔股票貢獻了多少。
+analysis-annual	Annual income	年度收入	年度收入
+analysis-annual.info	Review monthly income from dividends and time deposits. Compare the same period across years.	查看每月到账的股息和定期利息，比较历年同期收入。	查看每月入帳的股息和定存利息，比較歷年同期收入。
 currency	Currency mix	币种分布	幣別分布
 currency.info	Check your balance in each currency and see how exchange rate changes could affect the total.	按币种查看资产占比，了解汇率变化对总额的影响。	依幣別查看資產占比，瞭解匯率變化對總額的影響。
 reminders	Deposit reminders	存款到期提醒	存款到期提醒

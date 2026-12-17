@@ -1000,7 +1000,7 @@ const Map<String, String> stringsAr = {
   "analysisRetry": "أعد المحاولة",
   "analysisNoEvents": "لا توجد أحداث في هذا التاريخ",
   "analysisNoStocksHint": "أضف سهمًا في علامة تبويب الأسهم لعرض تحليله.",
-  "analysisMonthly": "دخل الأرباح الشهرية",
+  "analysisMonthly": "الدخل الشهري",
   "analysisContribution": "مساهمة الأرباح",
   "analysisCurrentRates":
       "تستخدم العملات الأجنبية الأسعار الحالية المتاحة، وليس أسعار تاريخ الاستلام التاريخية.",

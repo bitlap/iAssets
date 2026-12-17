@@ -1018,7 +1018,7 @@ const Map<String, String> stringsVi = {
   "analysisNoEvents": "Không có sự kiện nào vào ngày này",
   "analysisNoStocksHint":
       "Thêm một cổ phiếu vào tab Cổ phiếu để xem phân tích của cổ phiếu đó.",
-  "analysisMonthly": "Thu nhập cổ tức hàng tháng",
+  "analysisMonthly": "Thu nhập hàng tháng",
   "analysisContribution": "Đóng góp cổ tức",
   "analysisCurrentRates":
       "Ngoại tệ sử dụng tỷ giá hiện hành, không phải tỷ giá ngày nhận trước đây.",

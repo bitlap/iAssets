@@ -988,7 +988,7 @@ const Map<String, String> stringsHe = {
   "analysisRetry": "נסה שוב",
   "analysisNoEvents": "אין אירועים בתאריך זה",
   "analysisNoStocksHint": "הוסף מניה בכרטיסייה מניות כדי להציג את הניתוח שלה.",
-  "analysisMonthly": "הכנסה מדיבידנד חודשית",
+  "analysisMonthly": "הכנסה חודשית",
   "analysisContribution": "תרומת דיבידנד",
   "analysisCurrentRates":
       "מטבעות חוץ משתמשים בשערים נוכחיים זמינים, לא בשערי תאריך קבלה היסטוריים.",

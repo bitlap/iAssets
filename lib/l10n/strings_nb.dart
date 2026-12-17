@@ -1026,7 +1026,7 @@ const Map<String, String> stringsNb = {
   "analysisRetry": "Prøv på nytt",
   "analysisNoEvents": "Ingen arrangementer på denne datoen",
   "analysisNoStocksHint": "Legg til en aksje i Aksjer-fanen for å se analysen.",
-  "analysisMonthly": "Månedlig utbytteinntekt",
+  "analysisMonthly": "Månedlig inntekt",
   "analysisContribution": "Utbyttebidrag",
   "analysisCurrentRates":
       "Utenlandsk valuta bruker tilgjengelige gjeldende kurser, ikke historiske kurser på mottaksdato.",

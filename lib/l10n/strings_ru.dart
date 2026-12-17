@@ -1033,7 +1033,7 @@ const Map<String, String> stringsRu = {
   "analysisNoEvents": "На эту дату нет событий",
   "analysisNoStocksHint":
       "Добавьте акцию на вкладку «Акции», чтобы просмотреть ее анализ.",
-  "analysisMonthly": "Ежемесячный дивидендный доход",
+  "analysisMonthly": "Ежемесячный доход",
   "analysisContribution": "Дивидендный взнос",
   "analysisCurrentRates":
       "В иностранных валютах используются доступные текущие курсы, а не исторические курсы на дату поступления.",

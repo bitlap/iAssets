@@ -1,5 +1,5 @@
-• Test verileriyle Hisseler bölümünde bugünün grafiğini genişletin. Nokta seçmeden “…” menüsündeki gri silme seçeneğine dokunun. Yalnızca ipucu göründüğünü ve verilerin değişmediğini kontrol edin.
-• Hisse kartının sağ üst köşesindeki tutarı kontrol edin. Varlık kartlarında oluşturma ve güncelleme saatleri artık gizli. Saatleri etkinlik günlüğünden kontrol edin.
+• Test verileriyle kaydedilmemiş temettüleri ve vadeli mevduat faizlerini inceleyin. Bir ödeme kaydedip listeyi ve aylık ortalama geliri kontrol edin.
+• Son güncelleme saatini görmek için sayfa başlığına dokunun. Para birimini değiştirip üst menüyü açın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

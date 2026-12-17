@@ -1,5 +1,5 @@
-• Avec des données de test, agrandissez le graphique du jour dans Actions. Sans sélectionner de point, touchez l’option de suppression grise dans « … ». Vérifiez que seule une aide apparaît et que les données restent intactes.
-• Vérifiez le montant en haut à droite de chaque fiche d’action. Les fiches d’actifs masquent désormais les heures de création et de mise à jour. Vérifiez-les dans le journal d’activité.
+• Avec des données de test, vérifiez les dividendes et intérêts des dépôts à terme non enregistrés. Saisissez un versement puis vérifiez la liste et le revenu mensuel moyen.
+• Touchez le titre pour afficher la dernière mise à jour. Changez de devise et ouvrez le menu du haut.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

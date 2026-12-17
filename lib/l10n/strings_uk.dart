@@ -1025,7 +1025,7 @@ const Map<String, String> stringsUk = {
   "analysisNoEvents": "Немає подій на цю дату",
   "analysisNoStocksHint":
       "Додайте акцію на вкладці «Акції», щоб переглянути її аналіз.",
-  "analysisMonthly": "Щомісячний дивідендний дохід",
+  "analysisMonthly": "Щомісячний дохід",
   "analysisContribution": "Дивідендний внесок",
   "analysisCurrentRates":
       "В іноземних валютах використовуються доступні поточні курси, а не історичні курси на дату отримання.",

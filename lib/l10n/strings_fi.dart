@@ -1025,7 +1025,7 @@ const Map<String, String> stringsFi = {
   "analysisNoEvents": "Ei tapahtumia tälle päivälle",
   "analysisNoStocksHint":
       "Lisää osake Osakkeet-välilehteen nähdäksesi sen analyysin.",
-  "analysisMonthly": "Kuukausittainen osinkotulo",
+  "analysisMonthly": "Kuukausitulot",
   "analysisContribution": "Osingonmaksu",
   "analysisCurrentRates":
       "Ulkomaan valuutat käyttävät saatavilla olevia nykyisiä kursseja, eivät historiallisia vastaanottopäiväkursseja.",

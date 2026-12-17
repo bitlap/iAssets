@@ -1034,7 +1034,7 @@ const Map<String, String> stringsNl = {
   "analysisNoEvents": "Geen evenementen op deze datum",
   "analysisNoStocksHint":
       "Voeg een aandeel toe op het tabblad Aandelen om de analyse ervan te bekijken.",
-  "analysisMonthly": "Maandelijkse dividendinkomsten",
+  "analysisMonthly": "Maandelijkse inkomsten",
   "analysisContribution": "Dividendbijdrage",
   "analysisCurrentRates":
       "Voor vreemde valuta wordt gebruik gemaakt van beschikbare actuele koersen, en niet van historische koersen op ontvangstdatum.",
