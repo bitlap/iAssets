@@ -14,6 +14,7 @@ import '../common/app_colors.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
 import 'record_empty_state.dart';
+import 'record_list.dart';
 import '../common/action_sheet.dart';
 
 /// 只读的股票交易记录列表
@@ -54,6 +55,7 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
   Widget build(BuildContext context) {
     if (allRecords.isEmpty) {
       return RecordEmptyState(
+        note: StockConfig.recordsDeleteHint,
         icon: Icons.list_alt,
         title: StockConfig.recordsEmptyOp,
         subtitle: StockConfig.recordsEmptyOpHint,
@@ -69,16 +71,8 @@ class _OperationRecordsTabState extends State<OperationRecordsTab> {
           allRecords,
           widget.dividendRecords,
         );
-        return ListView.builder(
-          shrinkWrap: true,
-          primary: false,
-          // 最后一项自带 4 点外边距，合计底部留白与顶部相同。
-          padding: const EdgeInsets.fromLTRB(
-            12,
-            AppLayout.sectionGap,
-            12,
-            AppLayout.sectionGap - AppLayout.listItemGap,
-          ),
+        return RecordList(
+          note: StockConfig.recordsDeleteHint,
           itemCount: allRecords.length,
           itemBuilder: (context, index) {
             final record = allRecords[index];

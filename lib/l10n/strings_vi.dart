@@ -459,9 +459,10 @@ const Map<String, String> stringsVi = {
   "recordsDeleteOpConfirm": "Xóa bản ghi hoạt động này?",
   "recordsDeleteDivConfirm": "Xóa bản ghi cổ tức này?",
   "recordsDeleteHint":
-      "Bản ghi giao dịch và điều chỉnh vị thế chỉ để xem, không thể sửa hoặc xóa. Hãy điều chỉnh vị thế lần nữa để sửa sai.",
-  "recordsDivDeleteHint":
-      "Vuốt sang trái để xóa. Không thể khôi phục các bản ghi đã xóa và dữ liệu tài sản sẽ được tính toán lại",
+      "Không thể sửa hoặc xóa các bản ghi mở, tăng, giảm, đóng hoặc điều chỉnh vị thế.",
+  "recordsDivDeleteHint": "Chạm để sửa hoặc vuốt sang trái để xóa. {impact}",
+  "recordsDivDeleteImpact":
+      "Không thể khôi phục bản ghi cổ tức đã xóa. Thu nhập từ cổ tức trên trang {analysis} sẽ được tính lại.",
   "recordsFormulaLabel": "Công thức",
   "recordsOpLabel": "Giá trị",
   "recordsDivLabel": "Cổ tức",

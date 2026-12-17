@@ -463,9 +463,11 @@ const Map<String, String> stringsMs = {
   "recordsDeleteOpConfirm": "Padamkan rekod operasi ini?",
   "recordsDeleteDivConfirm": "Padamkan rekod dividen ini?",
   "recordsDeleteHint":
-      "Rekod dagangan dan pelarasan pegangan hanya boleh dilihat, bukan diedit atau dipadam. Betulkan kesilapan dengan pelarasan pegangan baharu.",
+      "Rekod pembukaan, penambahan, pengurangan, penutupan dan pembetulan posisi tidak boleh diedit atau dipadam.",
   "recordsDivDeleteHint":
-      "Leret ke kiri untuk memadam. Rekod yang dipadam tidak boleh dipulihkan dan data aset akan dikira semula",
+      "Ketik untuk mengedit atau leret ke kiri untuk memadam. {impact}",
+  "recordsDivDeleteImpact":
+      "Rekod dividen yang dipadam tidak boleh dipulihkan. Pendapatan dividen pada halaman {analysis} akan dikira semula.",
   "recordsFormulaLabel": "Formula",
   "recordsOpLabel": "Nilai",
   "recordsDivLabel": "Dividen",

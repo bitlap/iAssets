@@ -463,9 +463,11 @@ const Map<String, String> stringsPl = {
   "recordsDeleteOpConfirm": "Usunąć ten rekord operacji?",
   "recordsDeleteDivConfirm": "Usunąć ten rekord dywidendy?",
   "recordsDeleteHint":
-      "Zapisy transakcji i korekt pozycji są tylko do odczytu i nie można ich edytować ani usuwać. Błędy popraw przez nową korektę pozycji.",
+      "Nie można edytować ani usuwać zapisów o otwarciu, zwiększeniu, zmniejszeniu, zamknięciu lub korekcie pozycji.",
   "recordsDivDeleteHint":
-      "Przesuń w lewo, aby usunąć. Usuniętych rekordów nie można odzyskać, a dane zasobów zostaną przeliczone",
+      "Stuknij, aby edytować, lub przesuń w lewo, aby usunąć. {impact}",
+  "recordsDivDeleteImpact":
+      "Usuniętego wpisu o dywidendzie nie można przywrócić. Dochód z dywidend w sekcji „{analysis}” zostanie przeliczony.",
   "recordsFormulaLabel": "Formuła",
   "recordsOpLabel": "Wartość",
   "recordsDivLabel": "Dywidenda",

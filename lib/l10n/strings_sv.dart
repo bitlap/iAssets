@@ -463,9 +463,11 @@ const Map<String, String> stringsSv = {
   "recordsDeleteOpConfirm": "Ta bort denna operationspost?",
   "recordsDeleteDivConfirm": "Ta bort denna utdelningspost?",
   "recordsDeleteHint":
-      "Handels- och positionsjusteringar kan bara visas, inte redigeras eller raderas. Rätta fel med en ny positionsjustering.",
+      "Poster för att öppna, öka, minska, stänga eller korrigera en position kan inte ändras eller raderas.",
   "recordsDivDeleteHint":
-      "Svep åt vänster för att radera. Raderade poster kan inte återställas och tillgångsdata kommer att beräknas om",
+      "Tryck för att ändra eller svep åt vänster för att radera. {impact}",
+  "recordsDivDeleteImpact":
+      "En raderad utdelningspost kan inte återställas. Utdelningsinkomsten räknas om under ”{analysis}”.",
   "recordsFormulaLabel": "Formel",
   "recordsOpLabel": "Värde",
   "recordsDivLabel": "Utdelning",
@@ -507,7 +509,7 @@ const Map<String, String> stringsSv = {
   "dividendSortAmount": "Efter total utdelning efter skatt",
   "dividendSortDate": "Genom senaste utbetalning",
   "dividendSortName": "Efter namn",
-  "dividendRecords": "Utdelningsrekord",
+  "dividendRecords": "Utdelningsposter",
   "dividendAllMarkets": "Alla marknader",
   "cash": "Kontanter",
   "timeDeposit": "Fasträntekonto",

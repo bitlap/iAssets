@@ -187,7 +187,12 @@ class StockConfig {
   static String get recordsDeleteDivConfirm =>
       L10n.t('recordsDeleteDivConfirm');
   static String get recordsDeleteHint => L10n.t('recordsDeleteHint');
-  static String get recordsDivDeleteHint => L10n.t('recordsDivDeleteHint');
+  static String get recordsDivDeleteImpact => L10n.t(
+    'recordsDivDeleteImpact',
+  ).replaceAll('{analysis}', L10n.t('analysisTitle'));
+  static String get recordsDivDeleteHint => L10n.t(
+    'recordsDivDeleteHint',
+  ).replaceAll('{impact}', recordsDivDeleteImpact);
   static String get recordsFormulaLabel => L10n.t('recordsFormulaLabel');
   static String get recordsOpLabel => L10n.t('recordsOpLabel');
   static String get recordsDivLabel => L10n.t('recordsDivLabel');

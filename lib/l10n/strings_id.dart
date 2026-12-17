@@ -463,9 +463,11 @@ const Map<String, String> stringsId = {
   "recordsDeleteOpConfirm": "Hapus catatan operasi ini?",
   "recordsDeleteDivConfirm": "Hapus catatan dividen ini?",
   "recordsDeleteHint":
-      "Catatan transaksi dan penyesuaian posisi hanya dapat dilihat, tidak dapat diedit atau dihapus. Perbaiki kesalahan dengan penyesuaian posisi baru.",
+      "Catatan pembukaan, penambahan, pengurangan, penutupan, dan koreksi posisi tidak dapat diedit atau dihapus.",
   "recordsDivDeleteHint":
-      "Geser ke kiri untuk menghapus. Catatan yang dihapus tidak dapat dipulihkan dan data aset akan dihitung ulang",
+      "Ketuk untuk mengedit atau geser ke kiri untuk menghapus. {impact}",
+  "recordsDivDeleteImpact":
+      "Catatan dividen yang dihapus tidak dapat dipulihkan. Pendapatan dividen di halaman {analysis} akan dihitung ulang.",
   "recordsFormulaLabel": "Rumus",
   "recordsOpLabel": "Nilai",
   "recordsDivLabel": "Dividen",

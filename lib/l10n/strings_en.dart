@@ -483,9 +483,10 @@ const Map<String, String> stringsEn = {
   'recordsDeleteOpConfirm': 'Delete this operation record?',
   'recordsDeleteDivConfirm': 'Delete this dividend record?',
   "recordsDeleteHint":
-      "Trade and position adjustment records are read-only and cannot be edited or deleted. Adjust the position again to correct it.",
-  'recordsDivDeleteHint':
-      'Swipe left to delete. Deleted records cannot be recovered and asset data will be recalculated',
+      "Records of opening, adding to, reducing, closing or adjusting a position can’t be edited or deleted.",
+  "recordsDivDeleteHint": "Tap to edit or swipe left to delete. {impact}",
+  "recordsDivDeleteImpact":
+      "Deleting a dividend record can’t be undone. Dividend income in {analysis} will be recalculated.",
   'recordsFormulaLabel': 'Formula',
   'recordsOpLabel': 'Value',
   'recordsDivLabel': 'Dividend',

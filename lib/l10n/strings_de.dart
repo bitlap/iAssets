@@ -471,9 +471,11 @@ const Map<String, String> stringsDe = {
   "recordsDeleteOpConfirm": "Diesen Vorgangsdatensatz löschen?",
   "recordsDeleteDivConfirm": "Diesen Dividendendatensatz löschen?",
   "recordsDeleteHint":
-      "Handels- und Positionskorrekturen können nur angezeigt, nicht bearbeitet oder gelöscht werden. Korrigieren Sie Fehler mit einer neuen Positionskorrektur.",
+      "Einträge zur Eröffnung, Aufstockung, Reduzierung, Schließung oder Korrektur einer Position können weder bearbeitet noch gelöscht werden.",
   "recordsDivDeleteHint":
-      "Zum Löschen nach links wischen. Gelöschte Datensätze können nicht wiederhergestellt werden und die Asset-Daten werden neu berechnet",
+      "Zum Bearbeiten tippen, zum Löschen nach links wischen. {impact}",
+  "recordsDivDeleteImpact":
+      "Gelöschte Dividendeneinträge lassen sich nicht wiederherstellen. Die Dividendenerträge unter „{analysis}“ werden neu berechnet.",
   "recordsFormulaLabel": "Formel",
   "recordsOpLabel": "Wert",
   "recordsDivLabel": "Dividende",

@@ -452,9 +452,10 @@ const Map<String, String> stringsHe = {
   "recordsDeleteOpConfirm": "למחוק את רשומת הפעולה הזו?",
   "recordsDeleteDivConfirm": "למחוק את רשומת הדיבידנד הזו?",
   "recordsDeleteHint":
-      "רישומי מסחר והתאמות פוזיציה הם לקריאה בלבד ואי אפשר לערוך או למחוק אותם. לתיקון טעות יש לבצע התאמת פוזיציה חדשה.",
-  "recordsDivDeleteHint":
-      "החלק שמאלה כדי למחוק. לא ניתן לשחזר רשומות שנמחקו ונתוני הנכסים יחושבו מחדש",
+      "לא ניתן לערוך או למחוק רשומות של פתיחת פוזיציה, הגדלתה, הקטנתה, סגירתה או תיקונה.",
+  "recordsDivDeleteHint": "יש להקיש לעריכה או להחליק ימינה למחיקה. {impact}",
+  "recordsDivDeleteImpact":
+      "לא ניתן לשחזר רשומת דיבידנד שנמחקה. ההכנסה מדיבידנדים תחושב מחדש במסך ״{analysis}״.",
   "recordsFormulaLabel": "נוסחה",
   "recordsOpLabel": "ערך",
   "recordsDivLabel": "דיבידנד",

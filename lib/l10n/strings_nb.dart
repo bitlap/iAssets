@@ -461,9 +461,11 @@ const Map<String, String> stringsNb = {
   "recordsDeleteOpConfirm": "Vil du slette denne operasjonsposten?",
   "recordsDeleteDivConfirm": "Vil du slette denne utbytteposten?",
   "recordsDeleteHint":
-      "Handels- og posisjonsjusteringer kan bare vises, ikke redigeres eller slettes. Rett feil med en ny posisjonsjustering.",
+      "Registreringer av åpning, økning, reduksjon, lukking og korrigering av en posisjon kan ikke redigeres eller slettes.",
   "recordsDivDeleteHint":
-      "Sveip til venstre for å slette. Slettede poster kan ikke gjenopprettes og aktivadata vil bli beregnet på nytt",
+      "Trykk for å redigere eller sveip til venstre for å slette. {impact}",
+  "recordsDivDeleteImpact":
+      "En slettet utbyttepost kan ikke gjenopprettes. Utbytteinntektene under «{analysis}» beregnes på nytt.",
   "recordsFormulaLabel": "Formel",
   "recordsOpLabel": "Verdi",
   "recordsDivLabel": "Utbytte",
