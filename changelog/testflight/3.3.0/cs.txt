@@ -1,5 +1,5 @@
-• V portfoliu otevřete „Dividendy“. Zkontrolujte přijaté čisté dividendy podle titulů a celkovou částku. Změňte měnu a zkontrolujte údaje znovu.
-• Přejeďte prstem přes čtyři karty analýzy. Ověřte, že se akcie zobrazí až po dalším přejetí na poslední kartě.
+• Přečtěte si poznámku na konci historie obchodů s akcií. Ověřte, že záznamy o otevření, navýšení a snížení pozice jsou jen pro čtení.
+• V části Dividendové záznamy přejeďte po testovacím záznamu doleva. Poznámka i potvrzení smazání mají upozornit na přepočet příjmů z dividend v části Analýza. Nejprve smazání zrušte, pak smažte testovací záznam a ověřte součet.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

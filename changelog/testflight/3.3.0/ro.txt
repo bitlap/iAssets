@@ -1,5 +1,5 @@
-• Deschideți „Dividende” în portofoliu. Verificați dividendele nete încasate pentru fiecare titlu și totalul. Schimbați moneda și verificați din nou.
-• Glisați prin cele patru file de analiză. Verificați dacă acțiunile apar doar când glisați încă o dată din ultima filă.
+• Citiți nota de la sfârșitul istoricului tranzacțiilor unei acțiuni. Verificați dacă înregistrările de deschidere, mărire și reducere a poziției pot fi doar consultate.
+• Glisați spre stânga pe o înregistrare de test pentru dividende. Verificați dacă nota și confirmarea ștergerii menționează recalcularea veniturilor din dividende în „Analiza”. Anulați, apoi ștergeți înregistrarea de test și verificați totalul.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

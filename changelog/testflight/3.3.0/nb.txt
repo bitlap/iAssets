@@ -1,5 +1,5 @@
-• Åpne «Utbytte» i porteføljen. Kontroller mottatt utbytte etter skatt for hver aksje og totalt. Bytt valuta og kontroller på nytt.
-• Sveip gjennom de fire analysefanene. Sjekk at aksjene først vises når du sveiper én gang til fra den siste fanen.
+• Les merknaden nederst i aksjens handelshistorikk. Sjekk at registreringer av åpning, økning og reduksjon av en posisjon bare kan leses.
+• Sveip til venstre på en utbyttepost du har laget for testen. Sjekk at både merknaden og bekreftelsen sier at utbytteinntektene beregnes på nytt i Analyse. Avbryt først, slett så testposten og sjekk summen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

@@ -1,5 +1,5 @@
-• Åbn “Udbytte” i porteføljen. Kontrollér modtaget udbytte efter skat for hver aktie og i alt. Skift valuta, og kontrollér igen.
-• Stryg gennem de fire analysefaner. Tjek, at aktierne først vises, når du stryger én gang til fra den sidste fane.
+• Læs teksten nederst i aktiens handelshistorik. Tjek, at registreringer af åbning, forøgelse og reduktion af en position kun kan læses.
+• Stryg til venstre på en udbyttepost til test. Tjek, at både teksten nederst og bekræftelsen nævner, at udbytteindtægterne genberegnes i Analyse. Annuller først, slet derefter testposten, og tjek summen.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

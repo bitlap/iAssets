@@ -1,5 +1,5 @@
-• Öppna ”Utdelningar” i portföljen. Kontrollera mottagna utdelningar efter skatt per aktie och totalt. Byt valuta och kontrollera igen.
-• Svep genom de fyra analysflikarna. Kontrollera att aktierna visas först när du sveper en gång till från den sista fliken.
+• Läs texten längst ned i aktiens handelshistorik. Kontrollera att poster för att öppna, öka och minska en position endast kan läsas.
+• Svep åt vänster på en testpost under Utdelningsposter. Kontrollera att både texten längst ned och bekräftelsen nämner att utdelningsinkomsten räknas om i Analys. Avbryt först, radera sedan testposten och kontrollera summan.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

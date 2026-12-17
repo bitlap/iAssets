@@ -1,5 +1,5 @@
-• Otwórz „Dywidendy” w portfelu. Sprawdź otrzymane dywidendy netto dla każdej spółki i łączną kwotę. Zmień walutę i sprawdź ponownie.
-• Przesuń palcem przez cztery karty analizy. Sprawdź, czy akcje pojawiają się dopiero po kolejnym przesunięciu na ostatniej karcie.
+• Przeczytaj uwagę pod historią transakcji dla akcji. Sprawdź, czy wpisy o otwarciu, zwiększeniu i zmniejszeniu pozycji są tylko do odczytu.
+• Przesuń testowy wpis o dywidendzie w lewo. Sprawdź, czy uwaga i potwierdzenie usunięcia informują o przeliczeniu dochodu z dywidend w sekcji „Analiza”. Najpierw anuluj, potem usuń wpis testowy i sprawdź sumę.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 
