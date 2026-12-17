@@ -14,7 +14,7 @@
 
 官网和隐私政策共用页头、语言偏好、字体及明暗主题。隐私政策的默认入口为 `https://bitlap.org/iAssets/privacy/`，指定语言使用 `privacy/?lang=en`、`privacy/zh-hans/` 和 `privacy/zh-hant/`。从官网页脚进入后切换语言会留在隐私政策页，点左上角图标返回同语言的首页。
 
-[官网隐私政策](https://bitlap.org/iAssets/privacy/)已上线，详见[迁移记录](../docs/release-checks/website-20261216.md)。已发布的 App 仍使用[旧入口](https://bitlap.org/iAssets-privacy/)，由独立仓库 `bitlap/iAssets-privacy` 的 GitHub Pages 提供。保留该仓库及其 Pages 配置。仅在本仓库新增同名目录无法接管旧网址。
+[官网隐私政策](https://bitlap.org/iAssets/privacy/)已上线，详见[迁移记录](../docs/release-checks/website-20261216.md)。3.2.0 起使用官网隐私页。3.1.0 及更早版本仍使用[旧入口](https://bitlap.org/iAssets-privacy/)，由独立仓库 `bitlap/iAssets-privacy` 的 GitHub Pages 提供。保留该仓库及其 Pages 配置。仅在本仓库新增同名目录无法接管旧网址。
 
 修改政策时同步核对新旧入口的三语正文和联系方式。旧页独立部署，官网更新不会自动同步到旧页。后续发布前检查旧入口及其 [index.html](https://bitlap.org/iAssets-privacy/index.html) 均可访问。App Store Connect 隐私网址和商店文案单独维护。
 

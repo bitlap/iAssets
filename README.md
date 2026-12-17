@@ -40,7 +40,7 @@ Try the [demo portfolio](docs/first-use.md) to practice recording trades, divide
 
 ## Screenshots
 
-Captured on an iPhone simulator in light mode with sample data. Select an image to enlarge it or browse the [iPad screenshots](docs/images/ipad-air-13).
+These screenshots show the 3.3.0 beta on an iPhone simulator in light mode with sample data. Swipe between the four analysis tabs or tap Dividends on the Stocks page to see after-tax payments by open position. Select an image to enlarge it or browse the [iPad screenshots](docs/images/ipad-air-13).
 
 | All assets in one currency | Plan dividends and interest | Track trades and returns |
 | --- | --- | --- |
