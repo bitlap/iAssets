@@ -87,7 +87,7 @@ Future<bool> confirmStockDeletion(
     title: held ? StockConfig.opDeleteStock : AppConfig.btnDelete,
     content: closedAt == null
         ? identity
-        : '$identity\n${L10n.t('closedDate')} · ${AppDateTime.timestamp(closedAt)}',
+        : '$identity\n${L10n.t('closedDate')} · ${AppDateTime.timestamp(closedAt, seconds: true)}',
     details: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,

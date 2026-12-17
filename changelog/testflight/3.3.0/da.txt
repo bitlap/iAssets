@@ -1,5 +1,5 @@
-• Tryk på … øverst og nederst på listerne over aktiver og krypto. Menuen skal åbne under eller over knappen uden at dække den.
-• Fold udbyttehistorikken ud, og tjek, at valutaen kun vises én gang pr. beløb. Skift valuta, og tjek den gennemsnitlige månedsindtægt og forventede rente på indskud, der endnu ikke er udløbet.
+• Sammenlign beløb og tidspunkter for handler og udbytter. Skjul beløbene, og tjek, at gebyrer og beregninger også skjules.
+• Skift sprog i appen, og åbn Lukkede positioner. Tjek datoformatet, og se efter, om tiden vises med sekunder.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

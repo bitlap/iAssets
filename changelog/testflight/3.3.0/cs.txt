@@ -1,5 +1,5 @@
-• Klepněte na … nahoře a dole v seznamech aktiv a kryptoměn. Nabídka se má otevřít pod nebo nad tlačítkem a nezakrývat ho.
-• Rozbalte historii dividend a ověřte, že se měna u každé částky zobrazuje jen jednou. Změňte měnu a zkontrolujte průměrný měsíční příjem a očekávaný úrok z dosud nesplatných vkladů.
+• Porovnejte částky a časy u obchodů a dividend. Skryjte částky a ověřte, že zmizí i poplatky a výpočty.
+• Změňte jazyk aplikace a otevřete uzavřené pozice. Zkontrolujte formát data a zobrazení sekund v čase.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

@@ -643,6 +643,13 @@ class AnalysisPageState extends State<AnalysisPage>
   );
 
   Widget _calendar(bool wide) {
+    final calendar = MaterialLocalizations.of(context);
+    final offset = DateUtils.firstDayOffset(
+      _month.year,
+      _month.month,
+      calendar,
+    );
+    final days = DateUtils.getDaysInMonth(_month.year, _month.month);
     final dividends = _source != IncomeSource.interest;
     final combined = _terms.isNotEmpty && _source != IncomeSource.dividend;
     final terms = _terms
@@ -819,9 +826,9 @@ class AnalysisPageState extends State<AnalysisPage>
                   Expanded(
                     child: Center(
                       child: Text(
-                        MaterialLocalizations.of(
-                          context,
-                        ).narrowWeekdays[(i + 1) % 7],
+                        calendar.narrowWeekdays[(i +
+                                calendar.firstDayOfWeekIndex) %
+                            7],
                         style: TextStyles.caption,
                       ),
                     ),
@@ -829,24 +836,14 @@ class AnalysisPageState extends State<AnalysisPage>
               ],
             ),
             _gap(4),
-            for (
-              var week = 0;
-              week <
-                  ((_month.weekday -
-                          1 +
-                          DateUtils.getDaysInMonth(_month.year, _month.month) +
-                          6) ~/
-                      7);
-              week++
-            )
-              if (!_weekOnly ||
-                  week == (_selected.day + _month.weekday - 2) ~/ 7)
+            for (var week = 0; week < (offset + days + 6) ~/ 7; week++)
+              if (!_weekOnly || week == (_selected.day - 1 + offset) ~/ 7)
                 Row(
                   children: [
                     for (var day = 0; day < 7; day++)
                       Expanded(
                         child: _day(
-                          week * 7 + day - (_month.weekday - 1) + 1,
+                          week * 7 + day - offset + 1,
                           paidDays,
                           eventDays,
                         ),
@@ -984,7 +981,7 @@ class AnalysisPageState extends State<AnalysisPage>
       ),
       title: deposit.name.isEmpty ? L10n.t('timeDeposit') : deposit.name,
       date: review
-          ? "${L10n.t('incomeMaturity')} ${AppDateTime.regionalDate(term.date)}"
+          ? "${L10n.t('incomeMaturity')} ${AppDateTime.date(term.date)}"
           : '${_date(term.date)} · ${deposit.currency}',
       amount: _money(term.amount, deposit.currency),
       caption: L10n.t(
@@ -1004,7 +1001,7 @@ class AnalysisPageState extends State<AnalysisPage>
       icon: StockDetailRow.icon(stock),
       title: stock.companyName,
       date:
-          "${L10n.t('analysisPaymentDate')} ${AppDateTime.regionalDate(row.paymentDate!)}",
+          "${L10n.t('analysisPaymentDate')} ${AppDateTime.date(row.paymentDate!)}",
       amount: gross == null ? '—' : _money(gross, row.currency),
       caption: L10n.t('analysisBeforeTax'),
       paid: false,

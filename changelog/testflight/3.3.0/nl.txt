@@ -1,5 +1,5 @@
-• Tik boven en onder in de lijsten met bezittingen en crypto op ‘…’. Het menu moet boven of onder de knop openen zonder deze te bedekken.
-• Klap de dividendgeschiedenis uit en controleer of de valuta maar één keer per bedrag verschijnt. Wissel van valuta en controleer het gemiddelde maandinkomen en de verwachte rente op lopende deposito’s.
+• Vergelijk de bedragen en tijden van transacties en dividenden. Verberg de bedragen en controleer of de kosten en berekeningen ook verdwijnen.
+• Wijzig de taal van de app en open Gesloten posities. Controleer de datumnotatie en kijk of de tijd ook seconden toont.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

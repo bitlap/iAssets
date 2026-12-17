@@ -1,5 +1,5 @@
-• Trykk på «…» øverst og nederst i listene over eiendeler og krypto. Menyen skal åpnes over eller under knappen uten å dekke den.
-• Utvid utbyttehistorikken og sjekk at valutaen bare vises én gang per beløp. Bytt valuta og kontroller gjennomsnittlig månedsinntekt og forventet rente på innskudd som ikke har forfalt.
+• Sammenlign beløp og klokkeslett for handler og utbytte. Skjul beløpene og sjekk at gebyrer og beregninger også skjules.
+• Bytt språk i appen og åpne Lukkede posisjoner. Kontroller datoformatet og at klokkeslettet viser sekunder.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

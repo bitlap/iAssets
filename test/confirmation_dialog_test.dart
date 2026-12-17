@@ -17,7 +17,7 @@ void main() {
     L10n.applyLanguage('zh');
     await tester.pumpWidget(const MaterialApp(home: Scaffold()));
     final context = tester.element(find.byType(Scaffold));
-    final sale = DateTime(2026, 12, 3, 15, 30);
+    final sale = DateTime(2026, 12, 3, 15, 30, 47);
     final custom = confirmStockDeletion(
       context,
       stock: stock(custom: true),
@@ -41,7 +41,7 @@ void main() {
         expect(find.textContaining('TEST company · TEST'), findsOneWidget);
         expect(find.textContaining('无法撤销'), findsOneWidget);
         expect(
-          find.textContaining(AppDateTime.timestamp(sale)),
+          find.textContaining(AppDateTime.timestamp(sale, seconds: true)),
           closed ? findsOneWidget : findsNothing,
         );
         expect(

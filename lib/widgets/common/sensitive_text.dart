@@ -22,15 +22,16 @@ class SensitiveText extends StatelessWidget {
   final bool? softWrap;
   final bool fitWidth;
 
+  static TextStyle numberStyle(TextStyle style) =>
+      style.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
     valueListenable: PrivacyService.instance.hideAmounts,
     builder: (context, hidden, _) {
       final text = Text(
         hidden ? '••••' : value,
-        style: style?.copyWith(
-          fontFeatures: const [FontFeature.tabularFigures()],
-        ),
+        style: style == null ? null : numberStyle(style!),
         maxLines: fitWidth ? 1 : maxLines,
         overflow: overflow,
         textAlign: textAlign,

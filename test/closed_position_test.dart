@@ -17,7 +17,7 @@ ClosedPosition cycle({OperationRecord? buy, DividendRecord? receipt}) =>
       stock: stock(shares: 0, profit: 0),
       operations: [
         OperationRecord(
-          date: DateTime(2026, 3, 3),
+          date: DateTime(2026, 3, 3, 14, 5, 37).toUtc(),
           type: StockConfig.opSellType,
           action: TradeAction.close,
           description: 'close',

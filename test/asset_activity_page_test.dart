@@ -316,7 +316,7 @@ void main() {
       await settleStorage(tester);
       expect(find.textContaining('旧账户 → 新账户'), findsOneWidget);
       expect(find.textContaining('原分类 → 新分类'), findsOneWidget);
-      expect(find.textContaining('200.00 USD → 200.00 USD'), findsNothing);
+      expect(find.textContaining(r'$200.00 → $200.00'), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -362,7 +362,7 @@ void main() {
       expect(filter.items.map((item) => item.value), [null, 'same-1']);
       expect(filter.value, 'same-1');
       expect(find.byType(ListTile), findsNWidgets(2));
-      expect(find.text('100.00 CNY → 200.00 CNY'), findsOneWidget);
+      expect(find.text('¥100.00 → ¥200.00'), findsOneWidget);
       final row = find.byKey(const ValueKey('asset-activity-actions'));
       final chips = find.descendant(of: row, matching: find.byType(FilterPill));
       final y = tester.getTopLeft(chips.first).dy;
@@ -372,19 +372,24 @@ void main() {
       await tester.drag(row, const Offset(-900, 0));
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('activityDelete')).hitTestable(), findsOneWidget);
-      await tester.tap(find.text('100.00 CNY → 200.00 CNY'));
+      await tester.tap(find.text('¥100.00 → ¥200.00'));
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('feeAmountLabel')), findsNWidgets(2));
-      expect(find.text('100.00 CNY'), findsOneWidget);
-      expect(find.text('200.00 CNY'), findsOneWidget);
+      expect(find.text('¥100.00'), findsOneWidget);
+      expect(find.text('¥200.00'), findsOneWidget);
       expect(find.text('100.00'), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
-  testWidgets('定存本金和理财净值显示快照币种', (tester) async {
+  testWidgets('操作详情的本金与净值使用快照币种前缀，利率和份额保留原格式', (tester) async {
     L10n.applyLanguage('zh');
     for (final asset in <AssetBase>[
-      TimeDeposit(id: 'deposit-unit', principal: 250, currency: 'HKD'),
+      TimeDeposit(
+        id: 'deposit-unit',
+        principal: 1250,
+        annualRate: 2.5,
+        currency: 'HKD',
+      ),
       WealthProduct(id: 'wealth-unit', shares: 10, nav: 2.5, currency: 'EUR'),
     ]) {
       await tester.runAsync(
@@ -405,10 +410,14 @@ void main() {
       await settleStorage(tester);
       await tester.tap(find.byType(ListTile).first);
       await tester.pumpAndSettle();
-      expect(
-        find.text(asset is TimeDeposit ? '250.00 HKD' : '2.5000 EUR'),
-        findsWidgets,
-      );
+      if (asset is TimeDeposit) {
+        expect(find.text(r'HK$1,250.00'), findsWidgets);
+        expect(find.text('2.50%'), findsOneWidget);
+      } else {
+        expect(find.text('€25.00'), findsOneWidget);
+        expect(find.text('€2.5000'), findsOneWidget);
+        expect(find.text('10.0000'), findsOneWidget);
+      }
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
@@ -492,7 +501,7 @@ void main() {
     await tester.runAsync(() async {
       await IcloudStorage.saveAssets([], restoredActivity: []);
       await IcloudStorage.saveAssets([
-        CashAccount(id: 'cash', name: '日常备用金', balance: 200),
+        CashAccount(id: 'cash', name: '日常备用金', balance: 1200, currency: 'USD'),
       ]);
     });
     for (final language in L10n.languages.keys) {
@@ -500,8 +509,10 @@ void main() {
       await tester.pumpWidget(host(const AssetActivityPage()));
       await settleStorage(tester);
       expect(tester.takeException(), isNull, reason: language);
+      expect(find.text(r'— → $1,200.00'), findsOneWidget, reason: language);
       await tester.tap(find.byType(ListTile).first);
       await tester.pumpAndSettle();
+      expect(find.text(r'$1,200.00'), findsOneWidget, reason: language);
       await tester.ensureVisible(find.byType(TextField));
       expect(tester.takeException(), isNull, reason: '$language/详情');
       await tester.pumpWidget(const SizedBox.shrink());

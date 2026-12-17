@@ -1,6 +1,6 @@
 import '../../utils/date_time_util.dart';
 import 'package:flutter/material.dart';
-import '../../l10n/l10n.dart';
+import 'dividend_record_text.dart';
 import '../../models/stock_model.dart';
 import '../common/app_colors.dart';
 import '../../config/app_config.dart';
@@ -74,9 +74,7 @@ class _DividendRecordItem extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       SensitiveText(
-                        record.receivedAmount != null
-                            ? L10n.t('dividendReceivedAmount')
-                            : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
+                        dividendRecordDetail(record),
                         style: TextStyles.caption,
                       ),
                     ],

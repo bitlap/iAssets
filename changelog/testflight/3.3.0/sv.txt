@@ -1,5 +1,5 @@
-• Tryck på ”…” högst upp och längst ned i listorna över tillgångar och kryptovalutor. Menyn ska öppnas ovanför eller nedanför knappen utan att täcka den.
-• Fäll ut utdelningshistoriken och kontrollera att valutan bara visas en gång per belopp. Byt valuta och kontrollera den genomsnittliga månadsinkomsten och förväntad ränta på insättningar som inte förfallit.
+• Jämför belopp och tider för affärer och utdelningar. Dölj beloppen och kontrollera att även avgifter och beräkningar döljs.
+• Byt språk i appen och öppna Stängda positioner. Kontrollera datumformatet och att klockslaget visar sekunder.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

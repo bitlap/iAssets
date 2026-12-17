@@ -1,16 +1,13 @@
-import '../../utils/date_time_util.dart';
 import '../common/app_borders.dart';
 import '../../l10n/l10n.dart';
 import '../common/action_sheet.dart';
-import '../stock/stock_logo.dart';
+import 'record_card.dart';
 import 'record_card_sizing.dart';
 import '../stock/trade_entry_sheet.dart';
 import 'package:flutter/material.dart';
-import '../common/sensitive_text.dart';
 import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
-import '../../utils/currency_util.dart';
 import '../common/app_ui.dart';
 import 'record_empty_state.dart';
 import 'record_list.dart';
@@ -141,41 +138,10 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
               },
               child: InkWell(
                 onTap: () => _showEditDividendDialog(context, index, record),
-                child: Container(
+                child: StockRecordCard(
+                  stock: widget.stock,
+                  content: RecordCardContent.dividend(widget.stock, record),
                   height: cardHeight,
-                  margin: const EdgeInsets.only(bottom: AppLayout.listItemGap),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: AppColors.border,
-                      width: AppBorders.width,
-                    ),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      _icon(),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _headerRow(record),
-                            const SizedBox(height: 4),
-                            _detailRow(record),
-                            const SizedBox(height: 2),
-                            Text(
-                              AppDateTime.timestamp(record.operationTime),
-                              style: TextStyles.caption,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
               ),
             );
@@ -184,74 +150,6 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
       },
     );
   }
-
-  Widget _icon() {
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: Colors.amber.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: StockLogo(stock: widget.stock),
-      ),
-    );
-  }
-
-  Widget _headerRow(DividendRecord record) {
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            '${StockConfig.recordsDivTab} ${widget.stock.symbol}',
-            style: TextStyles.body13.copyWith(fontWeight: FontWeight.w600),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        Flexible(
-          child: Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: SensitiveText(
-              textAlign: TextAlign.end,
-              CurrencyUtil.formatMoney(
-                record.afterTaxAmount,
-                record.currency,
-                digits: 4,
-              ),
-              style: TextStyles.body13.copyWith(
-                fontWeight: FontWeight.bold,
-                color: AppColors.amber,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _detailRow(DividendRecord record) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(
-        child: SensitiveText(
-          record.receivedAmount != null
-              ? L10n.t('dividendReceivedAmount')
-              : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
-          style: TextStyles.caption,
-        ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: Text(
-          AppDateTime.date(record.date),
-          textAlign: TextAlign.end,
-          style: TextStyles.caption,
-        ),
-      ),
-    ],
-  );
 
   void _showEditDividendDialog(
     BuildContext context,

@@ -207,8 +207,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(TextField), findsNothing);
       expect(find.text(AppConfig.btnSave), findsNothing);
-      await tester.tap(find.byIcon(Icons.close).last);
-      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsNothing);
       DividendRecord? savedDividend;
       final originalDividend = dividend(amount: 1.23, shares: 2, tax: .15);
       await tester.pumpWidget(

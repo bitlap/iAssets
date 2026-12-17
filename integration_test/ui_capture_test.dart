@@ -234,26 +234,17 @@ void main() {
         ),
       );
       await capture('$theme-stock-records');
-      final open = find.text(
-        '${StockConfig.opOpenPosition} ${closed.stock.symbol}',
-      );
-      await tester.ensureVisible(open);
-      await tester.tap(open);
-      await tester.pumpAndSettle();
-      expect(fields(), findsNothing);
-      await capture('$theme-stock-record-detail');
-      await tester.tap(find.byIcon(Icons.close).last);
-      await tester.pumpAndSettle();
-      final close = find.text(
-        '${StockConfig.opClosePosition} ${closed.stock.symbol}',
-      );
-      await tester.ensureVisible(close);
-      await tester.tap(close);
-      await tester.pumpAndSettle();
-      expect(fields(), findsNothing);
-      await capture('$theme-stock-close-detail');
-      await tester.tap(find.byIcon(Icons.close).last);
-      await tester.pumpAndSettle();
+      for (final action in [
+        StockConfig.opOpenPosition,
+        StockConfig.opClosePosition,
+      ]) {
+        final card = find.text('$action ${closed.stock.symbol}');
+        await tester.ensureVisible(card);
+        await tester.tap(card);
+        await tester.pumpAndSettle();
+        expect(find.byType(BottomSheet), findsOneWidget);
+        expect(fields(), findsNothing);
+      }
       await tester.tap(find.byIcon(Icons.close).last);
       await tester.pumpAndSettle();
       await sheet(

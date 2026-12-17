@@ -1,5 +1,5 @@
-• Tippe oben und unten in den Listen für Vermögen und Kryptowährungen auf „…“. Das Menü sollte sich unter oder über der Taste öffnen, ohne sie zu verdecken.
-• Klappe den Dividendenverlauf auf. Prüfe, ob die Währung pro Betrag nur einmal erscheint. Wechsle die Währung und prüfe die monatlichen Durchschnittserträge und die erwarteten Zinsen noch laufender Festgelder.
+• Vergleiche Beträge und Uhrzeiten bei Trades und Dividenden. Blende die Beträge aus und prüfe, ob auch Gebühren und Berechnungen verschwinden.
+• Ändere die App-Sprache und öffne „Geschlossene Positionen“. Prüfe das Datumsformat und ob die Uhrzeit Sekunden enthält.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

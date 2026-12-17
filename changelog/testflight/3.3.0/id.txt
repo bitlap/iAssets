@@ -1,5 +1,5 @@
-• Ketuk … di bagian atas dan bawah daftar aset dan kripto. Pastikan menu terbuka di atas atau di bawah tombol tanpa menutupinya.
-• Buka riwayat dividen dan pastikan mata uang hanya muncul sekali per nominal. Ganti mata uang dan periksa pendapatan bulanan rata-rata serta estimasi bunga deposito yang belum jatuh tempo.
+• Bandingkan jumlah dan waktu pada catatan transaksi dan dividen. Sembunyikan jumlah dan pastikan biaya serta rumus juga tersembunyi.
+• Ubah bahasa aplikasi dan buka posisi yang ditutup. Periksa format tanggal dan pastikan waktu mencakup detik.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

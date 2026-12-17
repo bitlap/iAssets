@@ -1,5 +1,5 @@
-• Touchez « … » en haut et en bas des listes d’actifs et de cryptomonnaies. Le menu doit s’ouvrir au-dessus ou au-dessous du bouton sans le masquer.
-• Dépliez l’historique des dividendes et vérifiez que la devise n’apparaît qu’une fois par montant. Changez de devise et vérifiez le revenu mensuel moyen et les intérêts prévus des dépôts non échus.
+• Comparez les montants et les heures des opérations et des dividendes. Masquez les montants et vérifiez que les frais et les calculs disparaissent aussi.
+• Changez la langue de l’app et ouvrez les positions clôturées. Vérifiez le format de la date et la présence des secondes dans l’heure.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

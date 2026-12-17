@@ -91,36 +91,20 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final opCards = find.descendant(
-      of: find.byType(OperationRecordsTab),
-      matching: find.byType(Dismissible),
-    );
+    final opCards = find.byType(OperationRecordCard);
     final height = tester.getSize(opCards.first).height;
     expect(tester.getSize(opCards.last).height, height);
     await tester.tap(find.text('校正持仓 TEST'));
     await tester.pumpAndSettle();
-    expect(find.byType(PositionAdjustmentPreview), findsOneWidget);
+    expect(find.byType(PositionAdjustmentPreview), findsNothing);
+    expect(find.byType(BottomSheet), findsNothing);
     expect(find.byType(TextField), findsNothing);
-    final time = find.byKey(const ValueKey('record-detail-time'));
-    final hint = find.byKey(const ValueKey('record-detail-hint'));
-    expect(
-      tester.getRect(time).top,
-      closeTo(tester.getRect(hint).bottom + 6, .01),
-    );
-    expect(
-      find.byKey(const ValueKey('position-before-shares')),
-      findsOneWidget,
-    );
-    await tester.tap(find.byIcon(Icons.close).last);
-    await tester.pumpAndSettle();
+    expect(find.text(r'$2,340.0000'), findsOneWidget);
     await tester.drag(opCards.first, const Offset(-600, 0));
     await tester.pumpAndSettle();
     // 左滑不会删除或切换到派息列表。
     expect(find.byType(DividendRecordsTab), findsNothing);
-    expect(
-      tester.widget<Dismissible>(opCards.first).direction,
-      DismissDirection.none,
-    );
+    expect(find.byType(Dismissible), findsNothing);
     expect(opCards, findsNWidgets(2));
     expect(find.text(AppConfig.btnDelete), findsNothing);
     final remainingHeight = tester.getSize(opCards.first).height;

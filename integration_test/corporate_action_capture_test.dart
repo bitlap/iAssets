@@ -14,6 +14,7 @@ import 'package:assets/widgets/common/action_sheet.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
+import 'package:assets/widgets/records/records_dialog.dart';
 import 'package:assets/widgets/stock/corporate_action_sheet.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:flutter/material.dart';
@@ -284,17 +285,13 @@ void main() {
         );
         showAppBottomSheet<void>(
           context: context,
-          builder: (_) => CorporateActionSheet(
+          builder: (_) => RecordsDialog(
             stock: stocks[1],
-            records: [record, ...rows['TSLA']!],
-            event: effective,
-            readOnly: true,
-            recordedAt: record.operationTime,
-            onResolve: (_) async {},
+            operationRecords: [record, ...rows['TSLA']!],
           ),
         );
         await capture('$theme-record');
-        Navigator.of(tester.element(find.byType(CorporateActionSheet))).pop();
+        Navigator.of(tester.element(find.byType(RecordsDialog))).pop();
         await tester.pumpAndSettle();
         showAppBottomSheet<void>(
           context: context,

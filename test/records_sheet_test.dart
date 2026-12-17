@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:assets/widgets/common/sensitive_text.dart';
-import 'package:assets/widgets/stock/stock_entry_header.dart';
+import 'package:assets/services/privacy_service.dart';
+import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/stock/stock_logo.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/widgets/records/records_op_tab.dart';
@@ -35,6 +35,10 @@ Widget recordHost(Brightness brightness, Widget records) => MaterialApp(
     ),
   ),
 );
+
+Finder recordCards(StockRecordKind kind) => kind == StockRecordKind.operations
+    ? find.byType(OperationRecordCard)
+    : find.byType(Dismissible);
 
 void main() {
   test('股票交易记录与资产操作记录使用不同名称', () {
@@ -160,7 +164,7 @@ void main() {
                 kind: kind,
                 operationRecords: [
                   trade(),
-                  trade(price: 1234567.89, shares: 12345.6789),
+                  trade(price: 1234567.89, shares: 12345.6789, fee: 1234.56),
                 ],
                 dividendRecords: [
                   dividend(),
@@ -172,7 +176,7 @@ void main() {
           await tester.tap(find.text('Open'));
           await tester.pumpAndSettle();
           expect(find.byType(TabBar), findsNothing);
-          final cards = find.byType(Dismissible);
+          final cards = recordCards(kind);
           commonHeight ??= tester.getSize(cards.first).height;
           expect(
             tester.getSize(cards.first).height,
@@ -192,12 +196,7 @@ void main() {
           // 大字号下，说明可能占满一屏。先滚到第二张卡片再单独检查说明末尾。
           scroll.position.jumpTo(commonHeight);
           await tester.pumpAndSettle();
-          final last = find.byWidgetPredicate(
-            (w) =>
-                w is Dismissible &&
-                w.key is ValueKey<String> &&
-                (w.key! as ValueKey<String>).value.contains('_1_'),
-          );
+          final last = cards.last;
           expect(
             tester.getSize(last).height,
             closeTo(commonHeight, .01),
@@ -223,6 +222,94 @@ void main() {
           await tester.tap(find.byIcon(Icons.close));
           await tester.pumpAndSettle();
         }
+      }
+    });
+
+    testWidgets('交易和派息的金额、摘要和时间使用同一行序：$brightness', (tester) async {
+      L10n.applyLanguage('zh');
+      AppColors.applyBrightness(brightness);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(520, 840);
+      addTearDown(tester.view.reset);
+      final tradeRow = trade(fee: 1.23);
+      final payout = dividend();
+      final hidden = PrivacyService.instance.hideAmounts;
+      final previous = hidden.value;
+      addTearDown(() => hidden.value = previous);
+      hidden.value = false;
+      TextStyle? amountStyle;
+      for (final kind in StockRecordKind.values) {
+        final isTrade = kind == StockRecordKind.operations;
+        await tester.pumpWidget(
+          recordHost(
+            brightness,
+            RecordsDialog(
+              stock: stock(),
+              kind: kind,
+              operationRecords: [tradeRow],
+              dividendRecords: [payout],
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+        final title = find.text(isTrade ? '买入 TEST' : '派息 TEST');
+        final amount = find.text(isTrade ? r'$100.0000' : r'$9.0000');
+        final detail = find.textContaining(' × ');
+        final trailing = find.text(isTrade ? '+10.0000股' : '2026/1/2');
+        final time = find.text(
+          AppDateTime.timestamp(
+            isTrade ? tradeRow.operationTime : payout.operationTime,
+          ),
+        );
+        final style = tester.widget<Text>(amount).style!;
+        amountStyle ??= style;
+        expect(style.fontSize, 13);
+        expect(style.fontWeight, FontWeight.bold);
+        expect(style.fontSize, amountStyle.fontSize);
+        expect(
+          tester.getCenter(amount).dy,
+          closeTo(tester.getCenter(title).dy, .01),
+        );
+        expect(
+          tester.getTopLeft(detail).dy,
+          closeTo(tester.getTopLeft(trailing).dy, .01),
+        );
+        expect(
+          tester.getTopRight(trailing).dx,
+          closeTo(tester.getTopRight(amount).dx, .01),
+        );
+        expect(
+          tester.getTopLeft(detail).dy,
+          greaterThan(tester.getBottomLeft(amount).dy),
+        );
+        expect(
+          tester.getTopLeft(time).dy,
+          greaterThan(tester.getBottomLeft(trailing).dy),
+        );
+        if (isTrade) {
+          final fee = find.textContaining(r'$1.2300');
+          expect(
+            tester.getTopLeft(fee).dy,
+            closeTo(tester.getTopLeft(time).dy, .01),
+          );
+          expect(
+            tester.getTopRight(fee).dx,
+            closeTo(tester.getTopRight(amount).dx, .01),
+          );
+        } else {
+          expect(find.textContaining(L10n.t('sectionFee')), findsNothing);
+        }
+        hidden.value = true;
+        await tester.pumpAndSettle();
+        expect(amount, findsNothing);
+        expect(detail, findsNothing);
+        expect(trailing, isTrade ? findsNothing : findsOneWidget);
+        expect(time, findsOneWidget);
+        expect(find.textContaining(r'$1.2300'), findsNothing);
+        hidden.value = false;
+        await tester.tap(find.byIcon(Icons.close));
+        await tester.pumpAndSettle();
       }
     });
 
@@ -253,7 +340,7 @@ void main() {
           );
           await tester.tap(find.text('Open'));
           await tester.pumpAndSettle();
-          final cards = find.byType(Dismissible);
+          final cards = recordCards(kind);
           Rect visibleCard(int index) => tester.getRect(
             find.descendant(
               of: cards.at(index),
@@ -439,7 +526,7 @@ void main() {
     TradeAction.reduce,
     TradeAction.close,
   ]) {
-    testWidgets('${action.name} 仅可查看，禁止编辑和左滑删除，详情高度自适应', (tester) async {
+    testWidgets('${action.name} 交易卡片不打开弹窗或左滑删除，手续费随金额隐藏', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.physicalSize = const Size(390, 1100);
       tester.view.devicePixelRatio = 1;
@@ -464,62 +551,31 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byType(InkWell).first);
+      final card = find.byType(OperationRecordCard);
+      expect(find.byType(StockLogo), findsOneWidget);
+      expect(find.byType(Dismissible), findsNothing);
+      expect(
+        find.descendant(of: card, matching: find.byType(InkWell)),
+        findsNothing,
+      );
+      await tester.tap(card);
       await tester.pumpAndSettle();
-      expect(find.byType(StockEntryHeader), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byType(StockEntryHeader),
-          matching: find.byType(StockLogo),
-        ),
-        findsOneWidget,
-      );
-      expect(find.text(L10n.t('entryCurrentShares')), findsOneWidget);
-      final priceRow = find
-          .ancestor(
-            of: find.text(StockConfig.recordsEditPrice),
-            matching: find.byType(Row),
-          )
-          .first;
-      final priceValue = find.descendant(
-        of: priceRow,
-        matching: find.byType(SensitiveText),
-      );
-      expect(
-        tester.getRect(priceValue).right,
-        closeTo(tester.getRect(priceRow).right, .01),
-      );
-
-      final height = tester.getSize(find.byType(BottomSheet)).height;
-      expect(height, lessThan(400));
-      final time = find.byKey(const ValueKey('record-detail-time'));
-      final hint = find.byKey(const ValueKey('record-detail-hint'));
-      expect(
-        tester.getRect(time).top,
-        closeTo(tester.getRect(hint).bottom + 6, .01),
-      );
-      expect(
-        tester.getRect(find.byType(BottomSheet)).bottom -
-            tester.getRect(time).bottom,
-        closeTo(12, .01),
-      );
-      tester.view.physicalSize = const Size(390, 1500);
-      await tester.pumpAndSettle();
-      expect(
-        tester.getSize(find.byType(BottomSheet)).height,
-        closeTo(height, .01),
-      );
+      expect(find.byType(BottomSheet), findsNothing);
       expect(find.byType(TextField), findsNothing);
       expect(find.text(AppConfig.btnSave), findsNothing);
-      expect(find.text(AppConfig.btnDelete), findsNothing);
-      await tester.tap(find.byIcon(Icons.close).last);
-      await tester.pumpAndSettle();
-      final card = find.byType(Dismissible).first;
-      expect(tester.widget<Dismissible>(card).direction, DismissDirection.none);
       await tester.drag(card, const Offset(-600, 0));
       await tester.pumpAndSettle();
-      expect(find.byType(Dismissible), findsOneWidget);
+      expect(card, findsOneWidget);
       expect(find.text(AppConfig.btnDelete), findsNothing);
+      final hidden = PrivacyService.instance.hideAmounts;
+      final previous = hidden.value;
+      addTearDown(() => hidden.value = previous);
+      expect(find.textContaining(r'$1.2300'), findsOneWidget);
+      hidden.value = true;
+      await tester.pumpAndSettle();
+      expect(find.textContaining('1.2300'), findsNothing);
+      expect(find.textContaining(r'$100.0000'), findsNothing);
+      expect(find.textContaining('10.0000股'), findsNothing);
       expect(original.amount, 10);
       expect(original.shares, 10);
       expect(tester.takeException(), isNull);

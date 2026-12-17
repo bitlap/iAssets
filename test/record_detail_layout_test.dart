@@ -2,11 +2,13 @@ import 'dart:io';
 
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
+import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/records/records_op_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'corporate_action_test.dart' as fixture;
 import 'records_sheet_test.dart' show recordHost;
 import 'support/core_fixtures.dart';
 
@@ -15,7 +17,7 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
   for (final brightness in Brightness.values) {
-    testWidgets('只读详情小屏大字体可滚动，平板全宽，时间始终最后：$brightness', (tester) async {
+    testWidgets('交易、校正与拆合股卡片保留时间，点击不叠加详情弹窗：$brightness', (tester) async {
       final previous = AppColors.isDark ? Brightness.dark : Brightness.light;
       AppColors.applyBrightness(brightness);
       tester.view.devicePixelRatio = 1;
@@ -33,6 +35,9 @@ void main() {
           L10n.applyLanguage(language);
           for (final record in [
             trade(),
+            trade(fee: 1245.6789),
+            fixture.apply(fixture.event()),
+            fixture.apply(fixture.event(), applied: false),
             OperationRecord(
               date: DateTime(2026, 12, 10),
               type: 'positionAdjustment',
@@ -57,32 +62,36 @@ void main() {
             );
             await tester.tap(find.text('Open'));
             await tester.pumpAndSettle();
-            await tester.tap(find.byType(InkWell).last);
+            final card = find.byType(OperationRecordCard);
+            await tester.tap(card);
             await tester.pumpAndSettle();
+            expect(find.byType(BottomSheet), findsOneWidget);
+            expect(tester.getSize(find.byType(BottomSheet)).width, size.width);
             expect(
-              tester.getSize(find.byType(BottomSheet).last).width,
-              size.width,
+              find.text(AppDateTime.timestamp(record.operationTime)),
+              findsOneWidget,
             );
-            final scroll = tester.state<ScrollableState>(
-              find.byType(Scrollable).last,
+            expect(
+              find.textContaining(L10n.t('sectionFee')),
+              record.fee == 0 ? findsNothing : findsOneWidget,
             );
-            scroll.position.jumpTo(scroll.position.maxScrollExtent);
-            await tester.pumpAndSettle();
-            final time = tester.getRect(
-              find.byKey(const ValueKey('record-detail-time')),
-            );
-            final hint = tester.getRect(
-              find.byKey(const ValueKey('record-detail-hint')),
-            );
-            expect(time.top, closeTo(hint.bottom + 6, .01));
-            expect(time.bottom, lessThanOrEqualTo(size.height - 12));
+            if (record.corporateAction case final action?) {
+              expect(
+                find.text(
+                  L10n.t(
+                    action.applied ? 'operationCompleted' : 'corporateHandled',
+                  ),
+                ),
+                findsOneWidget,
+              );
+            }
             expect(find.byType(TextField), findsNothing);
             expect(
               tester.takeException(),
               isNull,
               reason: '$size/$language/${record.type}',
             );
-            await tester.tap(find.byIcon(Icons.close).last);
+            Navigator.pop(tester.element(card));
             await tester.pumpAndSettle();
           }
         }

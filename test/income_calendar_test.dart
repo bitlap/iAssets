@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'support/core_fixtures.dart';
 import 'support/pro_fixtures.dart';
 
@@ -516,6 +517,103 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
+  testWidgets('收入日历的星期标题、月首和折叠周一起跟随应用语言', (tester) async {
+    final previous = L10n.currentLang;
+    addTearDown(() => L10n.applyLanguage(previous));
+    for (final (language, start) in [('zh', 1), ('en', 0), ('de', 1)]) {
+      L10n.applyLanguage(language);
+      await tester.pumpWidget(host(page([DepositTerm(term())])));
+      await drainTestStorage(tester);
+      await tester.pumpAndSettle();
+      final state = tester.state<AnalysisPageState>(find.byType(AnalysisPage));
+      // 2026 年 2 月从周日开始，覆盖月初需要补空白格的情况。
+      await state.openMaturities({'2026-02-01@missing'});
+      await tester.pumpAndSettle();
+      final calendar = MaterialLocalizations.of(
+        tester.element(find.byType(AnalysisPage)),
+      );
+      Finder day(int number) {
+        final date = DateFormat.yMMMMEEEEd(
+          L10n.intlLocale,
+        ).format(DateTime(2026, 2, number));
+        return find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.label == date,
+        );
+      }
+
+      final first = day(1);
+      // 英语和德语的周六、周日都可能缩写为 S。
+      final labels = find.text(calendar.narrowWeekdays[0]);
+      final sunday = start == 0 ? labels.first : labels.last;
+      expect(
+        tester.getCenter(first).dx,
+        closeTo(tester.getCenter(sunday).dx, 1),
+        reason: language,
+      );
+      final monday = find.text(calendar.narrowWeekdays[1]).first;
+      expect(
+        tester.getCenter(monday).dx < tester.getCenter(sunday).dx,
+        start == 1,
+      );
+      await tester.tap(find.byKey(const ValueKey('calendar-week-toggle')));
+      await tester.pumpAndSettle();
+      expect(first, findsOneWidget);
+      expect(
+        day(2),
+        start == 0 ? findsOneWidget : findsNothing,
+        reason: language,
+      );
+      expect(day(8), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('到期提醒与时间选择器按应用语言显示，不受设备时制影响', (tester) async {
+    final previous = L10n.currentLang;
+    addTearDown(() => L10n.applyLanguage(previous));
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final settings = ReminderSettings()..minutes = 15 * 60 + 7;
+    messenger.setMockMethodCallHandler(
+      DepositReminders.channel,
+      (call) async => call.method == 'read' ? settings.encode() : true,
+    );
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(DepositReminders.channel, null),
+    );
+    addTearDown(tester.platformDispatcher.clearAlwaysUse24HourTestValue);
+    for (final (language, use24, expected) in [
+      ('en', false, '3:07\u202fPM'),
+      ('zh', true, '15:07'),
+      ('zh_Hant', false, '下午3:07'),
+      ('de', true, '15:07'),
+    ]) {
+      L10n.applyLanguage(language);
+      tester.platformDispatcher.alwaysUse24HourFormatTestValue = !use24;
+      await tester.pumpWidget(host(ReminderPage(loadDeposits: () async => [])));
+      await tester.pumpAndSettle();
+      final field = find.text(expected).first;
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      final picker = tester.element(find.byType(TimePickerDialog));
+      expect(
+        MediaQuery.alwaysUse24HourFormatOf(picker),
+        use24,
+        reason: language,
+      );
+      expect(
+        find.text(MaterialLocalizations.of(picker).postMeridiemAbbreviation),
+        use24 ? findsNothing : findsWidgets,
+        reason: language,
+      );
+      Navigator.of(picker).pop();
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
   testWidgets(
     'permission denied shows inactive switch and returns from system settings',
     (tester) async {

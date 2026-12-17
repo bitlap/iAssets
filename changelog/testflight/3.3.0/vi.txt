@@ -1,5 +1,5 @@
-• Chạm vào “…” ở đầu và cuối danh sách tài sản và tiền mã hóa. Kiểm tra xem menu có mở phía trên hoặc dưới nút mà không che nút không.
-• Mở rộng lịch sử cổ tức và kiểm tra để mỗi số tiền chỉ hiển thị đơn vị tiền tệ một lần. Đổi tiền tệ rồi kiểm tra thu nhập trung bình tháng và tiền lãi dự kiến của các khoản tiền gửi chưa đáo hạn.
+• So sánh số tiền và thời gian trong lịch sử giao dịch và cổ tức. Ẩn số tiền và kiểm tra xem phí và công thức tính có được ẩn theo không.
+• Đổi ngôn ngữ ứng dụng rồi mở các vị thế đã đóng. Kiểm tra định dạng ngày và xác nhận thời gian hiển thị cả giây.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

@@ -1,5 +1,5 @@
-• Tap … near the top and bottom of the asset and crypto lists. Check that menus open below or above the button without covering it.
-• Expand dividend records and check that each amount shows its currency once. Switch currencies and check average monthly income and projected interest on unexpired deposits.
+• Compare amounts and times in trade and dividend records. Hide amounts and check that fees and formulas disappear too.
+• Change the app language and open Closed positions. Check the date format and make sure the time includes seconds.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 
