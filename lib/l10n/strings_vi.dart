@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
   "incomeEmpty": "Không có khoản thu dự kiến vào ngày này",
+  "incomeReviewTitle": "Thu nhập cần kiểm tra",
+  "incomeReviewHint":
+      "Đã qua ngày trả hoặc ngày đáo hạn nhưng chưa ghi nhận tiền về.",
+  "incomeEntryCount": "{n} khoản",
+  "incomeExpectedInterest": "Lãi dự kiến",
+  "incomeThisYear": "Đã nhận năm nay",
+  "analysisAnnualReceived": "Đã nhận trong năm",
+  "incomeYoY": "So với cùng kỳ",
+  "incomeMonthlyAverage": "Thu nhập bình quân tháng",
+  "incomeIncludesCurrent": "gồm tháng này",
+  "incomeHistory": "Số tiền nhận cùng kỳ qua các năm",
+  "incomeThrough": "Đến {date}",
+  "incomeDetails": "Chi tiết khoản nhận",
+  "incomeMonthDetails": "Khoản nhận trong {month}",
+  "incomeSamePeriod": "So sánh cùng kỳ",
+  "incomeInterestOnly": "Chỉ tính lãi thực nhận, không bao gồm tiền gốc.",
+  "incomeNetDividends": "Cổ tức sau thuế",
+  "incomeTermInterest": "Lãi tiền gửi có kỳ hạn",
+  "incomeMonthRecorded": "Đã ghi nhận trong {month}",
   "incomeReview": "Cần kiểm tra",
   "incomeAll": "Mọi thu nhập",
   "incomePending": "Dự kiến chưa ghi",
@@ -33,6 +52,7 @@ const Map<String, String> stringsVi = {
   "fxScenario": "Mô phỏng tỷ giá",
   "fxNote":
       "Chỉ hiển thị ảnh hưởng lên tổng sau quy đổi. Không tính vào lợi nhuận.",
+  "depositUnmaturedInterest": "Lãi dự kiến của tiền gửi chưa đáo hạn",
   "depositMonthlySummary": "Lãi tiền gửi bình quân tháng",
   "depositIncome": "Lãi tiền gửi có kỳ hạn",
   "depositMonthlyAverage": "Bình quân tháng",
@@ -42,7 +62,7 @@ const Map<String, String> stringsVi = {
   "depositMonthlyEstimate": "Ước tính theo tháng",
   "depositAtMaturity": "Lãi khi đáo hạn",
   "depositIncomeNote":
-      "Chỉ tính kỳ hiện tại. Tiền lãi thực tế do ngân hàng xác định.",
+      "Tổng tài sản đã bao gồm lãi dự kiến cho cả kỳ hạn của các khoản tiền gửi chưa đáo hạn. Số tiền lãi thực tế do ngân hàng xác định.",
   "depositIncomeHelp":
       "Bình quân tháng = tiền gốc × lãi suất năm ÷ 12. Lãi tích lũy ước tính theo số ngày đã qua từ đầu kỳ.\n\nBiểu đồ phân bổ lãi của mỗi tháng gửi theo ngày vào các tháng dương lịch. Đây không phải khoản trả hàng tháng. Chế độ đáo hạn hiển thị toàn bộ tiền lãi không gồm gốc vào tháng đáo hạn.\n\nChỉ tính kỳ đang gửi. Khi tái tục, tiền gốc mới được dùng để tính. Tổng tài sản đã bao gồm số tiền dự kiến khi đáo hạn.",
   "guideTitle": "Hướng dẫn sử dụng",
@@ -998,7 +1018,6 @@ const Map<String, String> stringsVi = {
   "analysisNoEvents": "Không có sự kiện nào vào ngày này",
   "analysisNoStocksHint":
       "Thêm một cổ phiếu vào tab Cổ phiếu để xem phân tích của cổ phiếu đó.",
-  "analysisAnnualReceived": "Cổ tức sau thuế hàng năm",
   "analysisMonthly": "Thu nhập cổ tức hàng tháng",
   "analysisContribution": "Đóng góp cổ tức",
   "analysisCurrentRates":

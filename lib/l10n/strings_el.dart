@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEl = {
   "incomeEmpty": "Δεν προβλέπονται έσοδα για αυτή την ημέρα",
+  "incomeReviewTitle": "Έσοδα προς έλεγχο",
+  "incomeReviewHint":
+      "Η ημερομηνία πληρωμής ή λήξης πέρασε χωρίς καταχώριση είσπραξης.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Εκτιμώμενοι τόκοι",
+  "incomeThisYear": "Εισπράξεις φέτος",
+  "analysisAnnualReceived": "Εισπράξεις έτους",
+  "incomeYoY": "Ετήσια μεταβολή",
+  "incomeMonthlyAverage": "Μέσο μηνιαίο εισόδημα",
+  "incomeIncludesCurrent": "με τον τρέχοντα μήνα",
+  "incomeHistory": "Εισπράξεις ίδιας περιόδου ανά έτος",
+  "incomeThrough": "Έως {date}",
+  "incomeDetails": "Ανάλυση εισπράξεων",
+  "incomeMonthDetails": "Εισπράξεις ({month})",
+  "incomeSamePeriod": "Σύγκριση ετών",
+  "incomeInterestOnly": "Μόνο οι εισπραχθέντες τόκοι, χωρίς το κεφάλαιο.",
+  "incomeNetDividends": "Μερίσματα μετά φόρων",
+  "incomeTermInterest": "Τόκοι προθεσμιακών καταθέσεων",
+  "incomeMonthRecorded": "Καταχωρίσεις ({month})",
   "incomeReview": "Προς έλεγχο",
   "incomeAll": "Όλα τα έσοδα",
   "incomePending": "Εκτιμήσεις χωρίς εγγραφή",
@@ -34,6 +53,7 @@ const Map<String, String> stringsEl = {
   "fxScenario": "Σενάριο ισοτιμίας",
   "fxNote":
       "Εμφανίζεται μόνο η επίδραση στο σύνολο μετά τη μετατροπή. Δεν μετρά στην απόδοση.",
+  "depositUnmaturedInterest": "Εκτιμώμενοι τόκοι ενεργών καταθέσεων",
   "depositMonthlySummary": "Μέσος μηνιαίος τόκος καταθέσεων",
   "depositIncome": "Τόκοι προθεσμιακών καταθέσεων",
   "depositMonthlyAverage": "Μηνιαίος μέσος όρος",
@@ -43,7 +63,7 @@ const Map<String, String> stringsEl = {
   "depositMonthlyEstimate": "Μηνιαία εκτίμηση",
   "depositAtMaturity": "Τόκοι στη λήξη",
   "depositIncomeNote":
-      "Μόνο για τρέχουσες περιόδους. Ισχύει η εκκαθάριση της τράπεζας.",
+      "Στο σύνολο του ενεργητικού περιλαμβάνονται οι εκτιμώμενοι τόκοι για όλη τη διάρκεια των προθεσμιακών καταθέσεων που δεν έχουν λήξει. Το τελικό ποσό καθορίζεται από την τράπεζα.",
   "depositIncomeHelp":
       "Μηνιαίος μέσος όρος = κεφάλαιο × ετήσιο επιτόκιο ÷ 12. Οι δεδουλευμένοι τόκοι εκτιμώνται με βάση τις ημέρες από την έναρξη.\n\nΟι τόκοι κάθε μήνα κατάθεσης κατανέμονται ανά ημέρα στους ημερολογιακούς μήνες. Δεν είναι μηνιαίες πληρωμές. Στη λήξη εμφανίζονται όλοι οι τόκοι χωρίς το κεφάλαιο στον μήνα λήξης.\n\nΜετρά μόνο η τρέχουσα περίοδος. Με την ανανέωση ισχύει το νέο κεφάλαιο. Το σύνολο περιλαμβάνει ήδη το εκτιμώμενο ποσό λήξης.",
   "guideTitle": "Οδηγός χρήσης",
@@ -1025,7 +1045,6 @@ const Map<String, String> stringsEl = {
   "analysisNoEvents": "Δεν υπάρχουν εκδηλώσεις για αυτήν την ημερομηνία",
   "analysisNoStocksHint":
       "Προσθέστε μια μετοχή στην καρτέλα Μετοχές για να δείτε την ανάλυσή της.",
-  "analysisAnnualReceived": "Ετήσια μερίσματα μετά από φόρους",
   "analysisMonthly": "Μηνιαίο εισόδημα από μερίσματα",
   "analysisContribution": "Μερισματική εισφορά",
   "analysisCurrentRates":

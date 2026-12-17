@@ -416,32 +416,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (mounted) setState(() {});
   }
 
-  String get _stockSubtitle =>
-      _stockKey.currentState?.headerSubtitle ??
-      StockConfig.homeSubtitleRefresh.replaceAll('{time}', '-');
-
-  String get _analysisSubtitle => StockConfig.homeSubtitleRefresh.replaceAll(
-    '{time}',
-    _analysisUpdatedAt == null ? '-' : formatRefreshTime(_analysisUpdatedAt!),
-  );
-
-  String get _cryptoSubtitle => StockConfig.homeSubtitleRefresh.replaceAll(
-    '{time}',
-    _crypto.oldestUpdate == null
-        ? '-'
-        : formatRefreshTime(_crypto.oldestUpdate!),
-  );
-
-  String get _assetSubtitle {
+  DateTime? get _assetUpdatedAt {
     final times = [
       _stockKey.currentState?.lastRefreshedAt,
       if (_showCrypto) _crypto.oldestUpdate,
       ExchangeRateService().lastUpdatedAt,
     ].whereType<DateTime>().toList()..sort();
-    return AssetConfig.assetSubtitleRefresh.replaceAll(
-      '{time}',
-      times.isEmpty ? '-' : formatRefreshTime(times.first),
-    );
+    return times.firstOrNull;
   }
 
   Future<void> _changeCurrency(String currency, {bool notify = true}) async {
@@ -576,13 +557,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           onCurrencyChanged: _changeCurrency,
                         ),
                       ),
-                      analysisSubtitle: _analysisSubtitle,
+                      analysisUpdatedAt: _analysisUpdatedAt,
                       stockTitle: StockConfig.homeTitle,
-                      stockSubtitle: _stockSubtitle,
+                      stockUpdatedAt: _stockKey.currentState?.lastRefreshedAt,
                       cryptoTitle: L10n.t('cryptoTitle'),
-                      cryptoSubtitle: _cryptoSubtitle,
+                      cryptoUpdatedAt: _crypto.oldestUpdate,
                       assetTitle: StockConfig.tabAsset,
-                      assetSubtitle: _assetSubtitle,
+                      assetUpdatedAt: _assetUpdatedAt,
                       onBackup: () =>
                           _stockKey.currentState?.showBackupDialog(),
                       onSettings: () =>
@@ -606,7 +587,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                       },
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppLayout.listItemGap),
                   Expanded(
                     child: Stack(
                       children: [

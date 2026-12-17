@@ -21,6 +21,21 @@ class DepositIncomeRow extends StatelessWidget {
   final DepositIncomeSummary summary;
   const DepositIncomeRow({super.key, required this.summary});
 
+  Widget _metric(String label, double amount) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    spacing: AppLayout.listItemGap,
+    children: [
+      Text(label, style: TextStyles.caption),
+      SensitiveText(
+        CurrencyUtil.formatMoney(amount, summary.currency),
+        fitWidth: true,
+        style: TextStyles.valueMedium,
+      ),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(border: Border(top: AppDivider.side)),
@@ -33,23 +48,35 @@ class DepositIncomeRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
         child: Row(
           children: [
-            Icon(Icons.savings_outlined, size: 16, color: AssetStyle.deposit),
-            const SizedBox(width: 6),
             Expanded(
-              child: Text(
-                L10n.t('depositMonthlySummary'),
-                style: TextStyles.body13,
-              ),
-            ),
-            const SizedBox(width: 8),
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.sizeOf(context).width * .38,
-              ),
-              child: SensitiveText(
-                CurrencyUtil.formatMoney(summary.monthly, summary.currency),
-                fitWidth: true,
-                style: TextStyles.subtitle,
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final metrics = [
+                    _metric(L10n.t('depositMonthlySummary'), summary.monthly),
+                    _metric(
+                      L10n.t('depositUnmaturedInterest'),
+                      summary.interest,
+                    ),
+                  ];
+                  if (box.maxWidth <
+                      MediaQuery.textScalerOf(context).scale(11) * 21) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: AppLayout.sectionGap,
+                      children: metrics,
+                    );
+                  }
+                  // 长译文换行时两个金额仍在同一行。
+                  return IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: AppLayout.sectionGap,
+                      children: [
+                        for (final metric in metrics) Expanded(child: metric),
+                      ],
+                    ),
+                  );
+                },
               ),
             ),
             const SizedBox(width: 4),
@@ -245,7 +272,6 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
               ),
             ],
           ),
-          DetailNote(L10n.t('depositIncomeNote')),
           Text(
             '${AssetConfig.timeDeposit} (${summary.deposits.length})',
             style: TextStyles.sectionTitle,
@@ -258,6 +284,7 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
               ],
             ],
           ),
+          DetailNote(L10n.t('depositIncomeNote')),
         ],
       ),
     );

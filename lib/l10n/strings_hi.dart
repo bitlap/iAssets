@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHi = {
   "incomeEmpty": "इस दिन कोई आय निर्धारित नहीं है",
+  "incomeReviewTitle": "जाँच के लिए आय",
+  "incomeReviewHint":
+      "भुगतान या परिपक्वता की तारीख बीत गई है और प्राप्ति दर्ज नहीं हुई है।",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "अनुमानित ब्याज",
+  "incomeThisYear": "इस वर्ष प्राप्त",
+  "analysisAnnualReceived": "वर्ष में प्राप्त",
+  "incomeYoY": "सालाना बदलाव",
+  "incomeMonthlyAverage": "औसत मासिक आय",
+  "incomeIncludesCurrent": "चालू माह सहित",
+  "incomeHistory": "हर वर्ष की समान अवधि में प्राप्त राशि",
+  "incomeThrough": "{date} तक",
+  "incomeDetails": "प्राप्ति विवरण",
+  "incomeMonthDetails": "{month} में प्राप्त राशि",
+  "incomeSamePeriod": "वर्षों की तुलना",
+  "incomeInterestOnly": "केवल प्राप्त ब्याज शामिल है, मूलधन नहीं।",
+  "incomeNetDividends": "कर-पश्चात लाभांश",
+  "incomeTermInterest": "सावधि जमा का ब्याज",
+  "incomeMonthRecorded": "{month} में दर्ज",
   "incomeReview": "जाँच बाकी है",
   "incomeAll": "सभी आय",
   "incomePending": "अनुमानित, दर्ज नहीं",
@@ -33,6 +52,7 @@ const Map<String, String> stringsHi = {
   "fxScenario": "विनिमय दर का अनुमान",
   "fxNote":
       "केवल परिवर्तित कुल पर प्रभाव दिखता है। इसे रिटर्न में नहीं गिना जाता।",
+  "depositUnmaturedInterest": "चालू जमाओं का अनुमानित ब्याज",
   "depositMonthlySummary": "जमा पर औसत मासिक ब्याज",
   "depositIncome": "सावधि जमा का ब्याज",
   "depositMonthlyAverage": "औसत मासिक ब्याज",
@@ -41,7 +61,8 @@ const Map<String, String> stringsHi = {
   "depositMaturityAmount": "परिपक्वता राशि",
   "depositMonthlyEstimate": "मासिक अनुमान",
   "depositAtMaturity": "परिपक्वता पर ब्याज",
-  "depositIncomeNote": "केवल मौजूदा अवधि। वास्तविक ब्याज बैंक तय करता है।",
+  "depositIncomeNote":
+      "कुल संपत्ति में अभी तक परिपक्व न हुई सावधि जमाओं की पूरी अवधि का अनुमानित ब्याज शामिल है। वास्तविक ब्याज बैंक तय करता है।",
   "depositIncomeHelp":
       "मासिक औसत = मूलधन × वार्षिक दर ÷ 12। अर्जित ब्याज का अनुमान शुरुआत से बीते दिनों के आधार पर है।\n\nजमा के हर महीने का ब्याज दिनों के हिसाब से कैलेंडर महीनों में बाँटा जाता है। यह मासिक भुगतान नहीं है। परिपक्वता वाले महीने में मूलधन के बिना पूरा ब्याज दिखता है।\n\nकेवल मौजूदा अवधि शामिल है। नवीनीकरण पर नया मूलधन लिया जाता है। कुल संपत्ति में अनुमानित परिपक्वता राशि पहले से शामिल है।",
   "guideTitle": "उपयोग गाइड",
@@ -1000,7 +1021,6 @@ const Map<String, String> stringsHi = {
   "analysisNoEvents": "इस तिथि पर कोई कार्यक्रम नहीं",
   "analysisNoStocksHint":
       "किसी स्टॉक का विश्लेषण देखने के लिए उसे स्टॉक टैब में जोड़ें।",
-  "analysisAnnualReceived": "वार्षिक कर-पश्चात लाभांश",
   "analysisMonthly": "मासिक लाभांश आय",
   "analysisContribution": "लाभांश योगदान",
   "analysisCurrentRates":

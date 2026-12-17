@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTr = {
   "incomeEmpty": "Bu gün için planlanan gelir yok",
+  "incomeReviewTitle": "Kontrol edilecek gelirler",
+  "incomeReviewHint":
+      "Ödeme veya vade tarihi geçti ancak tahsilat kaydedilmedi.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Tahmini faiz",
+  "incomeThisYear": "Bu yıl alınan",
+  "analysisAnnualReceived": "Yıl içinde alınan",
+  "incomeYoY": "Yıllık değişim",
+  "incomeMonthlyAverage": "Aylık ortalama gelir",
+  "incomeIncludesCurrent": "bu ay dahil",
+  "incomeHistory": "Yıllara göre aynı dönem tahsilatları",
+  "incomeThrough": "{date} itibarıyla",
+  "incomeDetails": "Tahsilat ayrıntıları",
+  "incomeMonthDetails": "{month} tahsilatları",
+  "incomeSamePeriod": "Yılları karşılaştır",
+  "incomeInterestOnly": "Yalnızca alınan faiz dahildir, anapara hariçtir.",
+  "incomeNetDividends": "Vergi sonrası temettüler",
+  "incomeTermInterest": "Vadeli mevduat faizi",
+  "incomeMonthRecorded": "{month} ayında kaydedilen",
   "incomeReview": "Kontrol edilecek",
   "incomeAll": "Tüm gelirler",
   "incomePending": "Kaydedilmemiş tahmin",
@@ -34,6 +53,7 @@ const Map<String, String> stringsTr = {
   "fxScenario": "Kur senaryosu",
   "fxNote":
       "Yalnızca çevrilmiş toplama etkisi gösterilir. Getiriye dahil edilmez.",
+  "depositUnmaturedInterest": "Vadesi gelmemiş mevduatın tahmini faizi",
   "depositMonthlySummary": "Aylık ortalama mevduat faizi",
   "depositIncome": "Vadeli mevduat faizi",
   "depositMonthlyAverage": "Aylık ortalama",
@@ -42,7 +62,8 @@ const Map<String, String> stringsTr = {
   "depositMaturityAmount": "Vade sonu tutarı",
   "depositMonthlyEstimate": "Aylık tahmin",
   "depositAtMaturity": "Vade sonu faizi",
-  "depositIncomeNote": "Yalnızca mevcut vadeler. Kesin faizi banka belirler.",
+  "depositIncomeNote":
+      "Toplam varlıklara, vadesi henüz dolmamış mevduatın tüm vadesi için tahmini faiz dahildir. Ödenecek gerçek faizi banka belirler.",
   "depositIncomeHelp":
       "Aylık ortalama = anapara × yıllık oran ÷ 12. Birikmiş faiz başlangıçtan beri geçen günlere göre tahmin edilir.\n\nGrafik her mevduat ayının faizini gün bazında takvim aylarına dağıtır. Aylık ödemeleri göstermez. Vade görünümünde anapara hariç tüm faiz vadenin bittiği ayda gösterilir.\n\nYalnızca mevcut vade dahildir. Yenilemede yeni anapara kullanılır. Toplam varlıklar tahmini vade sonu tutarını zaten içerir.",
   "guideTitle": "Kullanım kılavuzu",
@@ -1006,7 +1027,6 @@ const Map<String, String> stringsTr = {
   "analysisNoEvents": "Bu tarihte etkinlik yok",
   "analysisNoStocksHint":
       "Analizini görüntülemek için Hisse Senetleri sekmesine bir hisse senedi ekleyin.",
-  "analysisAnnualReceived": "Yıllık vergi sonrası temettüler",
   "analysisMonthly": "Aylık temettü geliri",
   "analysisContribution": "Temettü katkısı",
   "analysisCurrentRates":

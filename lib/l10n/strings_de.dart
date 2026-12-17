@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDe = {
   "incomeEmpty": "Für diesen Tag sind keine Einnahmen geplant",
+  "incomeReviewTitle": "Einnahmen prüfen",
+  "incomeReviewHint":
+      "Zahlungs- oder Fälligkeitstag verstrichen, Eingang noch nicht erfasst.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Erwartete Zinsen",
+  "incomeThisYear": "Dieses Jahr erhalten",
+  "analysisAnnualReceived": "Im Jahr erhalten",
+  "incomeYoY": "Zum Vorjahr",
+  "incomeMonthlyAverage": "Monatlicher Durchschnitt",
+  "incomeIncludesCurrent": "inkl. aktuellem Monat",
+  "incomeHistory": "Eingänge im Jahresvergleich",
+  "incomeThrough": "Bis {date}",
+  "incomeDetails": "Eingänge",
+  "incomeMonthDetails": "Eingänge im {month}",
+  "incomeSamePeriod": "Jahresvergleich",
+  "incomeInterestOnly": "Nur erhaltene Zinsen, ohne Anlagebetrag.",
+  "incomeNetDividends": "Dividenden nach Steuern",
+  "incomeTermInterest": "Festgeldzinsen",
+  "incomeMonthRecorded": "Im {month} erfasst",
   "incomeReview": "Zu prüfen",
   "incomeAll": "Alle Einnahmen",
   "incomePending": "Geschätzt, nicht erfasst",
@@ -34,6 +53,7 @@ const Map<String, String> stringsDe = {
   "fxScenario": "Wechselkursszenario",
   "fxNote":
       "Nur die Auswirkung auf den umgerechneten Gesamtwert wird gezeigt. Sie zählt nicht zur Rendite.",
+  "depositUnmaturedInterest": "Erwartete Zinsen auf laufendes Festgeld",
   "depositMonthlySummary": "Ø Festgeldzinsen pro Monat",
   "depositIncome": "Festgeldzinsen",
   "depositMonthlyAverage": "Ø Zinsen pro Monat",
@@ -43,7 +63,7 @@ const Map<String, String> stringsDe = {
   "depositMonthlyEstimate": "Monatsschätzung",
   "depositAtMaturity": "Zinsen bei Fälligkeit",
   "depositIncomeNote":
-      "Nur laufende Anlagen. Maßgeblich ist die Abrechnung der Bank.",
+      "Das Gesamtvermögen enthält die erwarteten Zinsen für die gesamte Laufzeit laufender Festgelder. Maßgeblich ist die Abrechnung der Bank.",
   "depositIncomeHelp":
       "Monatsdurchschnitt = Anlagebetrag × Jahreszins ÷ 12. Die aufgelaufenen Zinsen werden nach den seit Anlagebeginn verstrichenen Tagen geschätzt.\n\nDie Monatsansicht verteilt die Zinsen jedes Anlagemonats tageweise auf Kalendermonate. Das sind keine monatlichen Auszahlungen. Bei Fälligkeit erscheinen alle Zinsen ohne Kapital im Fälligkeitsmonat.\n\nNur die laufende Laufzeit zählt. Bei Verlängerung gilt der neue Anlagebetrag. Das Gesamtvermögen enthält den geschätzten Endbetrag bereits.",
   "guideTitle": "Kurzanleitung",
@@ -1030,7 +1050,6 @@ const Map<String, String> stringsDe = {
   "analysisNoEvents": "An diesem Datum gibt es keine Veranstaltungen",
   "analysisNoStocksHint":
       "Fügen Sie auf der Registerkarte „Aktien“ eine Aktie hinzu, um deren Analyse anzuzeigen.",
-  "analysisAnnualReceived": "Jährliche Dividende nach Steuern",
   "analysisMonthly": "Monatliche Dividendenerträge",
   "analysisContribution": "Dividendeneinlage",
   "analysisCurrentRates":

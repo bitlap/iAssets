@@ -13,6 +13,10 @@ class MonthlyAmountChart extends StatefulWidget {
   final List<double> values;
   final List<String> amounts;
   final Color? color;
+
+  /// 已包含在 values 中的上层金额。
+  final List<double>? upperValues;
+  final Color? upperColor;
   final int? selectedMonth;
   final ValueChanged<int>? onSelected;
   const MonthlyAmountChart({
@@ -21,9 +25,15 @@ class MonthlyAmountChart extends StatefulWidget {
     required this.values,
     required this.amounts,
     this.color,
+    this.upperValues,
+    this.upperColor,
     this.selectedMonth,
     this.onSelected,
-  }) : assert(values.length == 12 && amounts.length == 12);
+  }) : assert(values.length == 12 && amounts.length == 12),
+       assert(
+         upperValues == null ||
+             (upperValues.length == 12 && upperColor != null),
+       );
 
   @override
   State<MonthlyAmountChart> createState() => _MonthlyAmountChartState();
@@ -40,6 +50,34 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
     double ratio(int i) => maxValue > 0 && widget.values[i].isFinite
         ? widget.values[i] / maxValue
         : 0;
+    Widget bar(int i) {
+      final height = ratio(i).clamp(0.0, 1.0) * 100;
+      final upper = widget.upperValues?[i] ?? 0;
+      return Opacity(
+        opacity: widget.selectedMonth == null || widget.selectedMonth == i
+            ? 1
+            : .45,
+        child: Container(
+          width: 16,
+          height: height,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: widget.color ?? AppColors.accent,
+            borderRadius: BorderRadius.circular(3),
+          ),
+          child: upper <= 0 || height == 0
+              ? null
+              : Align(
+                  alignment: Alignment.topCenter,
+                  child: Container(
+                    color: widget.upperColor,
+                    height: height * (upper / widget.values[i]).clamp(0, 1),
+                  ),
+                ),
+        ),
+      );
+    }
+
     return ValueListenableBuilder<bool>(
       valueListenable: PrivacyService.instance.hideAmounts,
       builder: (context, hidden, _) => Row(
@@ -59,6 +97,10 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
                       : () {
                           widget.onSelected?.call(i);
                           Tooltip.dismissAllToolTips();
+                          if (widget.onSelected != null &&
+                              widget.selectedMonth == i) {
+                            return;
+                          }
                           _monthTooltips[i].currentState
                               ?.ensureTooltipVisible();
                         },
@@ -68,44 +110,40 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
                         height: 100,
                         child: Align(
                           alignment: Alignment.bottomCenter,
-                          child: Tooltip(
-                            key: _monthTooltips[i],
-                            message: hidden
-                                ? ''
-                                : '${DateFormat.yMMMM(L10n.intlLocale).format(DateTime(widget.year, i + 1))}\n${widget.amounts[i]}',
-                            triggerMode: TooltipTriggerMode.manual,
-                            preferBelow: false,
-                            verticalOffset: ratio(i) * 50 + 8,
-                            excludeFromSemantics: true,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceOverlay,
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.fromBorderSide(
-                                AppBorders.side(color: AppColors.overlayBorder),
-                              ),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Color(0x14000000),
-                                  blurRadius: 12,
-                                  offset: Offset(0, 3),
+                          child: hidden
+                              ? const SizedBox.shrink()
+                              : Tooltip(
+                                  key: _monthTooltips[i],
+                                  message:
+                                      '${DateFormat.yMMMM(L10n.intlLocale).format(DateTime(widget.year, i + 1))}\n${widget.amounts[i]}',
+                                  triggerMode: TooltipTriggerMode.manual,
+                                  preferBelow: false,
+                                  verticalOffset: ratio(i) * 50 + 8,
+                                  excludeFromSemantics: true,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 8,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.surfaceOverlay,
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.fromBorderSide(
+                                      AppBorders.side(
+                                        color: AppColors.overlayBorder,
+                                      ),
+                                    ),
+                                    boxShadow: const [
+                                      BoxShadow(
+                                        color: Color(0x14000000),
+                                        blurRadius: 12,
+                                        offset: Offset(0, 3),
+                                      ),
+                                    ],
+                                  ),
+                                  textStyle: TextStyles.valueSmall,
+                                  textAlign: TextAlign.center,
+                                  child: bar(i),
                                 ),
-                              ],
-                            ),
-                            textStyle: TextStyles.valueSmall,
-                            textAlign: TextAlign.center,
-                            child: Container(
-                              width: 12,
-                              height: hidden ? 0 : ratio(i) * 100,
-                              decoration: BoxDecoration(
-                                color: widget.color ?? AppColors.accent,
-                                borderRadius: BorderRadius.circular(3),
-                              ),
-                            ),
-                          ),
                         ),
                       ),
                       const SizedBox(height: AppLayout.listItemGap),

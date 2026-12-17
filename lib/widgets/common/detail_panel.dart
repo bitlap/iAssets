@@ -13,9 +13,16 @@ class DetailPanel extends StatelessWidget {
   final bool options;
   const DetailPanel({super.key, required this.children}) : options = false;
 
-  DetailPanel.options(List<Widget> items, {super.key})
+  DetailPanel.options(List<Widget> items, {Key? key})
+    : this.list(
+        key: key,
+        child: AppOptionList(children: items),
+      );
+
+  /// 直接给滚动列表传递可用高度，避免外层 Column 解除高度约束。
+  DetailPanel.list({super.key, required Widget child})
     : options = true,
-      children = [AppOptionList(children: items)];
+      children = [child];
 
   @override
   Widget build(BuildContext context) => Container(
@@ -29,12 +36,14 @@ class DetailPanel extends StatelessWidget {
       border: Border.fromBorderSide(AppDivider.side),
       borderRadius: BorderRadius.circular(AppLayout.cardRadius),
     ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: options ? 0 : AppLayout.sectionGap,
-      children: children,
-    ),
+    child: options
+        ? children.single
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppLayout.sectionGap,
+            children: children,
+          ),
   );
 }
 

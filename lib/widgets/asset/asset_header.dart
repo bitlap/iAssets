@@ -65,7 +65,7 @@ class AssetHeader extends StatelessWidget {
     final income = DepositIncomeSummary(deposits, currency, DateTime.now());
     return SummaryCardFrame(
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      // 月均收益行自身已有上下留白和完整的触控高度。
+      // 定期收益行自身已有上下留白和完整的触控高度。
       padding: EdgeInsets.fromLTRB(
         12,
         10,

@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNl = {
   "incomeEmpty": "Geen inkomsten gepland op deze dag",
+  "incomeReviewTitle": "Inkomsten controleren",
+  "incomeReviewHint":
+      "De betaal- of vervaldatum is verstreken zonder geregistreerde ontvangst.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Geschatte rente",
+  "incomeThisYear": "Dit jaar ontvangen",
+  "analysisAnnualReceived": "Ontvangen in het jaar",
+  "incomeYoY": "T.o.v. vorig jaar",
+  "incomeMonthlyAverage": "Gemiddeld maandinkomen",
+  "incomeIncludesCurrent": "incl. deze maand",
+  "incomeHistory": "Ontvangsten in dezelfde periode per jaar",
+  "incomeThrough": "T/m {date}",
+  "incomeDetails": "Ontvangsten",
+  "incomeMonthDetails": "Ontvangsten in {month}",
+  "incomeSamePeriod": "Jaren vergelijken",
+  "incomeInterestOnly": "Alleen ontvangen rente, exclusief de hoofdsom.",
+  "incomeNetDividends": "Dividend na belasting",
+  "incomeTermInterest": "Depositorente",
+  "incomeMonthRecorded": "Geregistreerd in {month}",
   "incomeReview": "Te controleren",
   "incomeAll": "Alle inkomsten",
   "incomePending": "Nog niet geboekt, geschat",
@@ -33,6 +52,7 @@ const Map<String, String> stringsNl = {
   "fxScenario": "Wisselkoersscenario",
   "fxNote":
       "Alleen het effect op het omgerekende totaal wordt getoond. Dit telt niet mee als rendement.",
+  "depositUnmaturedInterest": "Geschatte rente op lopende deposito’s",
   "depositMonthlySummary": "Gemiddelde maandrente op deposito’s",
   "depositIncome": "Depositorente",
   "depositMonthlyAverage": "Gemiddelde maandrente",
@@ -42,7 +62,7 @@ const Map<String, String> stringsNl = {
   "depositMonthlyEstimate": "Maandraming",
   "depositAtMaturity": "Rente bij afloop",
   "depositIncomeNote":
-      "Alleen lopende termijnen. De afrekening van de bank is bepalend.",
+      "Het totale vermogen omvat de geschatte rente over de volledige looptijd van nog niet vervallen deposito’s. De bank bepaalt de werkelijke rente.",
   "depositIncomeHelp":
       "Gemiddelde maandrente = inleg × jaarrente ÷ 12. De opgebouwde rente is gebaseerd op de verstreken dagen sinds de start.\n\nDe grafiek verdeelt de rente per depositomaand naar rato van dagen over kalendermaanden. Dit zijn geen maandelijkse betalingen. Bij afloop staat alle rente zonder de inleg in de eindmaand.\n\nAlleen lopende termijnen tellen mee. Bij verlenging geldt de nieuwe inleg. Het totale vermogen bevat al het geschatte eindbedrag.",
   "guideTitle": "Aan de slag",
@@ -1014,7 +1034,6 @@ const Map<String, String> stringsNl = {
   "analysisNoEvents": "Geen evenementen op deze datum",
   "analysisNoStocksHint":
       "Voeg een aandeel toe op het tabblad Aandelen om de analyse ervan te bekijken.",
-  "analysisAnnualReceived": "Jaarlijkse dividenden na belastingen",
   "analysisMonthly": "Maandelijkse dividendinkomsten",
   "analysisContribution": "Dividendbijdrage",
   "analysisCurrentRates":

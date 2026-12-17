@@ -923,7 +923,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         selectedCurrency,
       );
   double get totalAfterTaxDividends => _assetSummary.totalAfterTaxDividends;
-  String get headerSubtitle => _buildSubtitle();
   Future<void> refreshData() => _manualRefresh();
   void showBackupDialog() => _showBackupDialog();
   void showSettingsPage() => _showSettingsPage();
@@ -1647,16 +1646,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   // 页面组装（仅股票内容，不含外壳和底部标签栏）
-
-  String _buildSubtitle() {
-    if (_lastRefreshTime == null) {
-      return AssetConfig.assetSubtitleRefresh.replaceAll('{time}', '-');
-    }
-    return StockConfig.homeSubtitleRefresh.replaceAll(
-      '{time}',
-      formatRefreshTime(_lastRefreshTime!),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {

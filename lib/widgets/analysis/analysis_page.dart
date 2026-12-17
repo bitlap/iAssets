@@ -1,45 +1,48 @@
-import '../../models/deposit_term.dart';
-import '../../services/deposit_reminders.dart';
-import '../asset/term_sheet.dart';
-import '../asset/asset_style.dart';
-import '../common/app_menu_selection.dart';
-import '../common/detail_panel.dart';
-import '../common/monthly_amount_chart.dart';
-import '../common/demo_scope.dart';
-import '../../services/serde/closed_position.dart';
-import '../dividend/dividend_announcement_sheet.dart';
 import 'dart:async';
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import '../../l10n/l10n.dart';
+import '../../models/deposit_term.dart';
 import '../../models/dividend_announcement.dart';
 import '../../models/stock_model.dart';
+import '../../services/deposit_reminders.dart';
 import '../../services/dividend_announcement_service.dart';
-import '../../services/settings_service.dart';
 import '../../services/privacy_service.dart';
+import '../../services/serde/closed_position.dart';
+import '../../services/settings_service.dart';
+import '../../utils/annual_income.dart';
+import '../../utils/center_toast.dart';
 import '../../utils/currency_util.dart';
+import '../../utils/date_time_util.dart';
 import '../../utils/dividend_analysis.dart';
 import '../../utils/market_util.dart';
+import '../asset/asset_style.dart';
+import '../asset/term_sheet.dart';
 import '../common/action_sheet.dart';
-import '../common/app_option_tile.dart';
-import '../dividend/dividend_filter_row.dart';
-import '../dividend/global_dividend_page.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
+import '../common/app_menu_selection.dart';
+import '../common/app_option_tile.dart';
 import '../common/app_ui.dart';
-import '../common/portfolio_panes.dart';
 import '../common/currency_selector.dart';
+import '../common/demo_scope.dart';
+import '../common/detail_panel.dart';
 import '../common/empty_state_widget.dart';
 import '../common/floating_bottom_bar.dart';
+import '../common/form_sheet.dart';
+import '../common/monthly_amount_chart.dart';
+import '../common/portfolio_panes.dart';
 import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
+import '../dividend/dividend_announcement_sheet.dart';
+import '../dividend/global_dividend_page.dart';
 import '../stock/stock_logo.dart';
-import '../../utils/center_toast.dart';
-
-typedef _ConvertedTotal = ({double amount, int missing, int counted});
+import 'income_review_sheet.dart';
 
 /// 收入日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
 class AnalysisPage extends StatefulWidget {
@@ -78,8 +81,6 @@ class AnalysisPage extends StatefulWidget {
   State<AnalysisPage> createState() => AnalysisPageState();
 }
 
-enum _Source { all, dividend, interest }
-
 class AnalysisPageState extends State<AnalysisPage>
     with AutomaticKeepAliveClientMixin {
   late final DividendAnnouncementService _service =
@@ -96,6 +97,7 @@ class AnalysisPageState extends State<AnalysisPage>
   PositionScope _scope = PositionScope.all;
   int _year = DateTime.now().year;
   int? _selectedMonth;
+  IncomeSource _annualSource = IncomeSource.all;
   int? _upcomingDays;
   String _requestedStocks = '';
   DateTime? _lastDataRequest;
@@ -125,10 +127,10 @@ class AnalysisPageState extends State<AnalysisPage>
   List<DepositTerm> _terms = [];
   bool _termError = false;
   int _termGeneration = 0;
-  _Source _source = _Source.all;
+  IncomeSource _source = IncomeSource.all;
   void showCalendar() => setState(() {
     _tab = 0;
-    _source = _Source.all;
+    _source = IncomeSource.all;
   });
   Future<void> reloadTerms() async {
     if (widget.loadTerms == null) return;
@@ -139,7 +141,7 @@ class AnalysisPageState extends State<AnalysisPage>
       setState(() {
         _terms = terms;
         _termError = false;
-        if (terms.isEmpty) _source = _Source.all;
+        if (terms.isEmpty) _source = IncomeSource.all;
       });
     } catch (_) {
       if (mounted && token == _termGeneration) {
@@ -170,7 +172,7 @@ class AnalysisPageState extends State<AnalysisPage>
         .toList();
     setState(() {
       _tab = 0;
-      _source = _terms.isEmpty ? _Source.all : _Source.interest;
+      _source = _terms.isEmpty ? IncomeSource.all : IncomeSource.interest;
       _selected =
           matching.firstOrNull?.date ??
           DateTime.tryParse(targets.first.split('@').first) ??
@@ -209,6 +211,7 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   void didUpdateWidget(AnalysisPage oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.currency != widget.currency) _selectedMonth = null;
     if (widget.active && !oldWidget.active) {
       unawaited(_loadOverrides());
       unawaited(reloadTerms());
@@ -364,29 +367,27 @@ class AnalysisPageState extends State<AnalysisPage>
     return shares == null || !row.hasCashAmount ? null : row.amount! * shares;
   }
 
-  _ConvertedTotal _sum(Iterable<(double?, String?)> values) {
-    var total = 0.0, missing = 0, counted = 0;
-    for (final (amount, currency) in values) {
-      final converted = amount == null || currency == null
-          ? null
-          : CurrencyUtil.tryConvertCurrency(amount, currency, widget.currency);
-      if (converted == null) {
-        missing++;
-      } else {
-        counted++;
-        total += converted;
-      }
-    }
-    return (amount: total, missing: missing, counted: counted);
-  }
+  ConvertedTotal _sum(Iterable<(double?, String?)> values) =>
+      convertedTotal(values, widget.currency);
 
-  String _total(_ConvertedTotal total, {bool signed = false}) {
+  String _total(ConvertedTotal total, {bool signed = false}) {
     final money = CurrencyUtil.formatMoney(
       total.amount,
       widget.currency,
       showPositiveSign: signed,
     );
     return total.missing > 0 ? '$money *' : money;
+  }
+
+  double _textWidth(BuildContext context, String label, TextStyle style) {
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
   }
 
   @override
@@ -404,16 +405,11 @@ class AnalysisPageState extends State<AnalysisPage>
           child: LayoutBuilder(
             builder: (context, box) {
               final width = (box.maxWidth - 3 * 6) / 4;
-              final fits = labels.every((label) {
-                final p = TextPainter(
-                  text: TextSpan(text: label, style: TextStyles.filterLabel),
-                  textDirection: Directionality.of(context),
-                  textScaler: MediaQuery.textScalerOf(context),
-                )..layout();
-                final ok = p.width + 16 <= width;
-                p.dispose();
-                return ok;
-              });
+              final fits = labels.every(
+                (label) =>
+                    _textWidth(context, label, TextStyles.filterLabel) + 16 <=
+                    width,
+              );
               Widget tab(int index) => Builder(
                 builder: (ctx) => FilterPill(
                   label: labels[index],
@@ -647,24 +643,42 @@ class AnalysisPageState extends State<AnalysisPage>
       ),
     ],
   );
-  Widget _metric(String label, String value, String hint, Color color) =>
-      _panel(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(label, style: TextStyles.caption),
-            _gap(AppLayout.listItemGap),
-            SensitiveText(
-              value,
-              style: TextStyles.headline.copyWith(color: color),
-            ),
-            if (hint.isNotEmpty) ...[
-              _gap(4),
-              Text(hint, style: TextStyles.caption),
-            ],
-          ],
+  Widget _metric(
+    String label,
+    String value,
+    String hint,
+    Color color, {
+    String? change,
+  }) => _panel(
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: TextStyles.caption),
+        _gap(AppLayout.listItemGap),
+        SensitiveText(
+          value,
+          style: TextStyles.headline.copyWith(color: color),
+          fitWidth: true,
         ),
-      );
+        if (hint.isNotEmpty) ...[
+          _gap(4),
+          if (change == null)
+            Text(hint, style: TextStyles.caption)
+          else
+            Wrap(
+              spacing: 4,
+              children: [
+                Text(hint, style: TextStyles.caption),
+                SensitiveText(
+                  change,
+                  style: TextStyles.caption.copyWith(color: AppColors.accent),
+                ),
+              ],
+            ),
+        ],
+      ],
+    ),
+  );
   Widget _metrics(Widget first, Widget second) => LayoutBuilder(
     builder: (context, c) =>
         c.maxWidth < 340 || MediaQuery.textScalerOf(context).scale(14) > 20
@@ -685,8 +699,8 @@ class AnalysisPageState extends State<AnalysisPage>
   );
 
   Widget _calendar(bool wide) {
-    final dividends = _source != _Source.interest;
-    final combined = _terms.isNotEmpty && _source != _Source.dividend;
+    final dividends = _source != IncomeSource.interest;
+    final combined = _terms.isNotEmpty && _source != IncomeSource.dividend;
     final terms = _terms
         .where(
           (t) =>
@@ -701,8 +715,9 @@ class AnalysisPageState extends State<AnalysisPage>
     final actual = _records
         .where((e) => dividends && _sameMonth(e.$2.date, _month))
         .toList();
+    final outstanding = _unrecorded;
     final events = dividends
-        ? _unrecorded
+        ? outstanding
         : <(StockModel, DividendAnnouncement)>[];
     final paidDays = actual.map((row) => row.$2.date.day).toSet();
     final eventDays = <int>{
@@ -745,6 +760,27 @@ class AnalysisPageState extends State<AnalysisPage>
         )
         .toList();
     final today = DateUtils.dateOnly(DateTime.now());
+    final review = <IncomeReviewItem>[
+      for (final (stock, event) in outstanding)
+        if (event.announcementConfirmed &&
+            event.paymentDate != null &&
+            DateUtils.dateOnly(event.paymentDate!).isBefore(today) &&
+            _shares(stock, event) != 0)
+          (
+            date: event.paymentDate!,
+            source: IncomeSource.dividend,
+            row: (_) => _reviewDividend(stock, event),
+            open: () => _showDetail(stock, event),
+          ),
+      for (final term in _terms)
+        if (!term.paid && DateUtils.dateOnly(term.date).isBefore(today))
+          (
+            date: term.date,
+            source: IncomeSource.interest,
+            row: (_) => _termRow(term, review: true),
+            open: () => _openTerm(term),
+          ),
+    ]..sort((a, b) => a.date.compareTo(b.date));
     bool upcomingDate(DateTime? d) =>
         d != null &&
         !_sameDay(d, _selected) &&
@@ -774,9 +810,7 @@ class AnalysisPageState extends State<AnalysisPage>
       _metrics(
         _metric(
           L10n.t(combined ? 'incomeReceived' : 'analysisReceived'),
-          received.missing > 0 && received.counted == 0
-              ? '—'
-              : _total(received),
+          _incomeTotal(received),
           received.missing > 0
               ? check(received.missing)
               : combined
@@ -786,9 +820,7 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
         _metric(
           L10n.t(combined ? 'incomePending' : 'analysisAnnounced'),
-          forecast.missing > 0 && forecast.counted == 0
-              ? '—'
-              : _total(forecast),
+          _incomeTotal(forecast),
           forecast.missing > 0
               ? check(forecast.missing)
               : combined
@@ -797,6 +829,40 @@ class AnalysisPageState extends State<AnalysisPage>
           AppColors.accent,
         ),
       ),
+      if (review.isNotEmpty) ...[
+        _gap(),
+        InkWell(
+          key: const ValueKey('income-review'),
+          onTap: () => showIncomeReview(context, review),
+          child: _panel(
+            Row(
+              children: [
+                const Icon(
+                  Icons.update_rounded,
+                  size: 21,
+                  color: AppColors.warning,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    L10n.t('incomeReviewTitle'),
+                    style: TextStyles.subtitle,
+                  ),
+                ),
+                Text(
+                  _count(review.length),
+                  style: TextStyles.subtitle.copyWith(color: AppColors.accent),
+                ),
+                Icon(
+                  Icons.chevron_right,
+                  size: 18,
+                  color: AppColors.textSecondary,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
       _gap(),
       _panel(
         Column(
@@ -944,79 +1010,125 @@ class AnalysisPageState extends State<AnalysisPage>
     );
   }
 
-  Widget _termCard(DepositTerm term) {
+  String _count(int n) => L10n.t('incomeEntryCount').replaceAll(
+    '{n}',
+    CurrencyUtil.formatDecimal(n.toDouble(), digits: 0, grouped: true),
+  );
+
+  Widget _termCard(DepositTerm term) => InkWell(
+    key: ValueKey('income-${term.id}'),
+    onTap: () => _openTerm(term),
+    child: _panel(_termRow(term)),
+  );
+
+  Widget _termRow(DepositTerm term, {bool review = false}) {
     final deposit = term.deposit;
-    return InkWell(
-      key: ValueKey('income-${term.id}'),
-      onTap: () => _openTerm(term),
-      child: _panel(
-        Row(
-          children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                color: AssetStyle.deposit.withValues(alpha: .12),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(
-                Icons.savings_outlined,
-                size: 20,
-                color: AssetStyle.deposit,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    deposit.name.isEmpty ? L10n.t('timeDeposit') : deposit.name,
-                    style: TextStyles.subtitle,
-                  ),
-                  _gap(4),
-                  Text(
-                    '${_date(term.date)} · ${deposit.currency}',
-                    style: TextStyles.caption,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  SensitiveText(
-                    _money(term.amount, deposit.currency),
-                    textAlign: TextAlign.end,
-                    style: TextStyles.subtitle.copyWith(
-                      color: term.paid ? AppColors.warning : AppColors.accent,
-                    ),
-                  ),
-                  _gap(4),
-                  Text(
-                    L10n.t(term.paid ? 'incomeActual' : 'depositAtMaturity'),
-                    style: TextStyles.caption,
-                    textAlign: TextAlign.end,
-                  ),
-                ],
-              ),
-            ),
-            Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary),
-          ],
+    return _incomeRow(
+      icon: Container(
+        width: 34,
+        height: 34,
+        decoration: BoxDecoration(
+          color: AssetStyle.deposit.withValues(alpha: .12),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(
+          Icons.savings_outlined,
+          size: 20,
+          color: AssetStyle.deposit,
         ),
       ),
+      title: deposit.name.isEmpty ? L10n.t('timeDeposit') : deposit.name,
+      date: review
+          ? "${L10n.t('incomeMaturity')} ${AppDateTime.regionalDate(term.date)}"
+          : '${_date(term.date)} · ${deposit.currency}',
+      amount: _money(term.amount, deposit.currency),
+      caption: L10n.t(
+        term.paid
+            ? 'incomeActual'
+            : review
+            ? 'incomeExpectedInterest'
+            : 'depositAtMaturity',
+      ),
+      paid: term.paid,
     );
   }
 
+  Widget _reviewDividend(StockModel stock, DividendAnnouncement row) {
+    final gross = _gross(stock, row);
+    return _incomeRow(
+      icon: _stockIcon(stock),
+      title: stock.companyName,
+      date:
+          "${L10n.t('analysisPaymentDate')} ${AppDateTime.regionalDate(row.paymentDate!)}",
+      amount: gross == null ? '—' : _money(gross, row.currency),
+      caption: L10n.t('analysisBeforeTax'),
+      paid: false,
+    );
+  }
+
+  Widget _incomeRow({
+    required Widget icon,
+    required String title,
+    required String date,
+    required String amount,
+    required String caption,
+    required bool paid,
+  }) => Row(
+    children: [
+      icon,
+      const SizedBox(width: 8),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 6,
+              children: [
+                Expanded(child: Text(title, style: TextStyles.subtitle)),
+                Flexible(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: SensitiveText(
+                      amount,
+                      fitWidth: true,
+                      textAlign: TextAlign.end,
+                      style: TextStyles.subtitle.copyWith(
+                        color: paid ? AppColors.warning : AppColors.accent,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            _gap(4),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 6,
+              children: [
+                Expanded(flex: 3, child: Text(date, style: TextStyles.caption)),
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    caption,
+                    style: TextStyles.caption,
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary),
+    ],
+  );
+
   Widget _monthBar() {
     final options = {
-      _Source.all: L10n.t('incomeAll'),
-      _Source.dividend: L10n.t('recordsDivLabel'),
-      _Source.interest: L10n.t('depositIncome'),
+      for (final source in IncomeSource.values) source: source.label,
     };
-    final picker = PopupMenuButton<_Source>(
+    final picker = PopupMenuButton<IncomeSource>(
       key: const ValueKey('income-filter'),
       color: AppColors.surfaceMenu,
       onSelected: (s) => setState(() => _source = s),
@@ -1058,13 +1170,29 @@ class AnalysisPageState extends State<AnalysisPage>
     final month = DateFormat.yMMMM(L10n.intlLocale).format(_month);
     return LayoutBuilder(
       builder: (context, box) {
-        final split =
-            MediaQuery.textScalerOf(context).scale(14) > 16 ||
-            box.maxWidth < 330 ||
-            month.length +
-                    options[_source]!.length +
-                    L10n.t('analysisToday').length >
-                20;
+        // 两个 48pt 的月份按钮和 16pt 展开图标。来源按实际宽度排版，
+        // 避免与月份等分剩余空间，导致双位数月份换行。
+        final needed =
+            112 +
+            _textWidth(context, month, TextStyles.subtitle) +
+            math.max(
+              64,
+              _textWidth(
+                    context,
+                    L10n.t('analysisToday'),
+                    TextStyles.subtitle,
+                  ) +
+                  24,
+            ) +
+            (_terms.isEmpty
+                ? 0
+                : 28 +
+                      _textWidth(
+                        context,
+                        options[_source]!,
+                        TextStyles.body13Bold,
+                      ));
+        final split = needed > box.maxWidth;
         return Column(
           children: [
             Row(
@@ -1107,10 +1235,7 @@ class AnalysisPageState extends State<AnalysisPage>
                 ),
                 if (!split) ...[
                   today,
-                  if (_terms.isNotEmpty) ...[
-                    const SizedBox(width: 8),
-                    Flexible(child: picker),
-                  ],
+                  if (_terms.isNotEmpty) ...[const SizedBox(width: 8), picker],
                 ],
               ],
             ),
@@ -1194,21 +1319,21 @@ class AnalysisPageState extends State<AnalysisPage>
     );
   }
 
-  Widget _dot(Color color) => Container(
-    width: 4,
-    height: 4,
+  Widget _dot(Color color, {double size = 4}) => Container(
+    width: size,
+    height: size,
     decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+  );
+  Widget _stockIcon(StockModel stock) => SizedBox.square(
+    dimension: 34,
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(9),
+      child: StockLogo(stock: stock),
+    ),
   );
   Widget _stockTitle(StockModel stock, Widget trailing) => Row(
     children: [
-      SizedBox(
-        width: 34,
-        height: 34,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(9),
-          child: StockLogo(stock: stock),
-        ),
-      ),
+      _stockIcon(stock),
       const SizedBox(width: AppLayout.sectionGap),
       Expanded(
         child: Column(
@@ -1252,7 +1377,7 @@ class AnalysisPageState extends State<AnalysisPage>
   Widget _announcementCard(StockModel stock, DividendAnnouncement row) {
     final gross = _gross(stock, row);
     if (_terms.isNotEmpty &&
-        _source == _Source.all &&
+        _source == IncomeSource.all &&
         row.paymentDate != null &&
         _sameDay(row.paymentDate!, _selected) &&
         row.announcementConfirmed) {
@@ -1390,158 +1515,446 @@ class AnalysisPageState extends State<AnalysisPage>
     ],
   );
 
-  Widget _annual(bool wide) {
-    final records = _records
-        .where((e) => e.$2.date.year == _year && _scope.includes(e.$1))
-        .toList();
-    final total = _sum(
-      records.map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
-    );
-    final pending = _unrecorded.where(
-      (e) =>
-          e.$2.announcementConfirmed &&
-          _scope != PositionScope.closed &&
-          e.$2.paymentDate?.year == _year,
-    );
-    final forecast = _sum(
-      pending.map((e) => (_gross(e.$1, e.$2), e.$2.currency)),
-    );
-    final years = {
-      _year,
-      DateTime.now().year,
-      ..._records.map((e) => e.$2.date.year),
-      ..._announcements
-          .where((e) => e.$2.calendarDate != null)
-          .map((e) => e.$2.calendarDate!.year),
-    }.toList()..sort((a, b) => b.compareTo(a));
-    final monthly = [
-      for (var month = 1; month <= 12; month++)
-        _sum(
-          records
-              .where((e) => e.$2.date.month == month)
-              .map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
-        ),
-    ];
-    (String, String, String) identity(StockModel s) =>
-        (s.marketType, s.symbol, s.secid);
-    final contributors = [
-      for (final stock in {
-        for (final e in records) identity(e.$1): e.$1,
-      }.values)
-        (
-          stock,
-          _sum(
-            records
-                .where((e) => identity(e.$1) == identity(stock))
-                .map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
-          ),
-        ),
-    ]..sort((a, b) => b.$2.amount.compareTo(a.$2.amount));
-    final hasContributions = contributors.any((e) => e.$2.amount > 0);
-    final overview = <Widget>[
-      DividendScopeRow(
-        primary: AppFilterDropdown<int>(
-          value: _year,
+  String _yearLabel(int year) =>
+      DateFormat.y(L10n.intlLocale).format(DateTime(year));
+  String _monthLabel(int month) =>
+      DateFormat.MMM(L10n.intlLocale).format(DateTime(_year, month));
+
+  Widget _annualFilters(List<int> years) {
+    void update(VoidCallback change) => setState(() {
+      change();
+      _selectedMonth = null;
+    });
+    final fields = [
+      AppFilterDropdown<int>(
+        value: _year,
+        items: [
+          for (final year in years)
+            DropdownMenuItem(value: year, child: Text(_yearLabel(year))),
+        ],
+        onChanged: (value) {
+          if (value != null) update(() => _year = value);
+        },
+      ),
+      AppFilterDropdown<IncomeSource>(
+        key: const ValueKey('annual-source'),
+        value: _annualSource,
+        items: [
+          for (final item in IncomeSource.values)
+            DropdownMenuItem(value: item, child: Text(item.label)),
+        ],
+        onChanged: (value) {
+          if (value != null) update(() => _annualSource = value);
+        },
+      ),
+      if (_annualSource == IncomeSource.dividend)
+        AppFilterDropdown<PositionScope>(
+          value: _scope,
           items: [
-            for (final year in years)
-              DropdownMenuItem(
-                value: year,
-                child: Text(
-                  DateFormat.y(L10n.intlLocale).format(DateTime(year)),
-                ),
-              ),
+            for (final item in PositionScope.values)
+              DropdownMenuItem(value: item, child: Text(item.label)),
           ],
           onChanged: (value) {
-            if (value != null) setState(() => _year = value);
+            if (value != null) update(() => _scope = value);
           },
         ),
-        scope: _scope,
-        onScopeChanged: (value) => setState(() => _scope = value),
-      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, box) {
+        const gap = AppLayout.sectionGap;
+        final width =
+            (box.maxWidth - gap * (fields.length - 1)) / fields.length;
+        final labels = [
+          _yearLabel(_year),
+          _annualSource.label,
+          if (fields.length == 3) _scope.label,
+        ];
+        final fits = labels.every(
+          (label) =>
+              _textWidth(context, label, TextStyles.body13) + 54 <= width,
+        );
+        if (!fits) return Column(spacing: gap, children: fields);
+        return Row(
+          spacing: gap,
+          children: [for (final field in fields) Expanded(child: field)],
+        );
+      },
+    );
+  }
+
+  String _incomeTotal(ConvertedTotal total) =>
+      total.missing > 0 && total.counted == 0 ? '—' : _total(total);
+
+  Widget _annual(bool wide) {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final all = _annualSource == IncomeSource.all;
+    final dividend = _annualSource == IncomeSource.dividend;
+    final interest = _annualSource == IncomeSource.interest;
+    final records = _records;
+    final paid = _terms
+        .where((t) => t.paid && !DateUtils.dateOnly(t.date).isAfter(today))
+        .toList();
+    final years = {
+      _year,
+      today.year,
+      ...records.map((e) => e.$2.date.year),
+      ...paid.map((t) => t.date.year),
+      for (final (_, event) in _announcements)
+        if (event.paymentDate != null && event.paymentDate!.year <= today.year)
+          event.paymentDate!.year,
+    }.toList()..sort((a, b) => b.compareTo(a));
+    final stats = AnnualIncome(
+      year: _year,
+      today: today,
+      currency: widget.currency,
+    );
+    final month = _selectedMonth;
+    bool detailDate(DateTime d) =>
+        d.year == _year && (month == null || d.month == month + 1);
+    final groups =
+        <
+          (String, String, String),
+          ({String name, List<DividendRecord> records})
+        >{};
+    if (!interest) {
+      for (final (stock, record) in records) {
+        if (dividend && !_scope.includes(stock)) continue;
+        stats.add(
+          record.date,
+          record.afterTaxAmount,
+          record.currency,
+          isInterest: false,
+        );
+        if (dividend && detailDate(record.date)) {
+          final key = (stock.marketType, stock.symbol, stock.secid);
+          final group = groups.putIfAbsent(
+            key,
+            () => (name: stock.companyName, records: []),
+          );
+          group.records.add(record);
+        }
+      }
+    }
+    if (!dividend) {
+      for (final term in paid) {
+        stats.add(
+          term.date,
+          term.amount,
+          term.deposit.currency,
+          isInterest: true,
+        );
+      }
+    }
+    final contributions = [
+      for (final group in groups.values)
+        (
+          group.name,
+          _sum(group.records.map((r) => (r.afterTaxAmount, r.currency))),
+        ),
+    ]..sort((a, b) => b.$2.amount.compareTo(a.$2.amount));
+    final receipts = paid.where((t) => interest && detailDate(t.date)).toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+    final forecast = _sum([
+      if (dividend && _scope != PositionScope.closed)
+        for (final (stock, event) in _unrecorded)
+          if (event.announcementConfirmed && event.paymentDate?.year == _year)
+            (_gross(stock, event), event.currency),
+    ]);
+    final error = !dividend && _termError;
+    final change = error ? null : stats.changePercent;
+    final rate = change == null
+        ? '—'
+        : "${change > 0 ? '+' : ''}${CurrencyUtil.formatDecimal(change)}%";
+    final range = stats.months == 1
+        ? _monthLabel(1)
+        : (L10n.currentLang.startsWith('zh') || L10n.currentLang == 'ja')
+        ? '1–${_monthLabel(stats.months)}'
+        : '${_monthLabel(1)}–${_monthLabel(stats.months)}';
+    final overview = <Widget>[
+      _annualFilters(years),
       _gap(),
+      if (error)
+        TextButton(
+          onPressed: reloadTerms,
+          child: Text(L10n.t('activityRetry')),
+        ),
       _metrics(
         _metric(
-          L10n.t('analysisAnnualReceived'),
-          _total(total),
-          L10n.t('analysisAfterTax'),
+          L10n.t(stats.current ? 'incomeThisYear' : 'analysisAnnualReceived'),
+          _incomeTotal(stats.total),
+          L10n.t('incomeYoY'),
           AppColors.warning,
+          change: rate,
         ),
         _metric(
-          L10n.t('analysisAnnounced'),
-          _total(forecast),
-          L10n.t('analysisBeforeTax'),
-          AppColors.accent,
+          L10n.t('incomeMonthlyAverage'),
+          _incomeTotal(stats.average),
+          stats.current ? "$range · ${L10n.t('incomeIncludesCurrent')}" : range,
+          AppColors.textPrimary,
         ),
       ),
       _gap(),
-      _panel(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _heading(
-              L10n.t('analysisMonthly'),
-              trailing: _selectedMonth == null
-                  ? Text(widget.currency, style: TextStyles.caption)
-                  : Flexible(
-                      child: SensitiveText(
-                        "${DateFormat.MMM(L10n.intlLocale).format(DateTime(_year, _selectedMonth! + 1))} · ${_total(monthly[_selectedMonth!])} ${widget.currency}",
-                        style: TextStyles.body13Bold,
-                        textAlign: TextAlign.end,
-                      ),
-                    ),
-            ),
-            _gap(AppLayout.listItemGap),
-            MonthlyAmountChart(
-              selectedMonth: _selectedMonth,
-              onSelected: (i) => setState(() => _selectedMonth = i),
-              year: _year,
-              values: [for (final item in monthly) item.amount],
-              amounts: [for (final item in monthly) _total(item)],
-            ),
-            _gap(AppLayout.listItemGap),
-            Text(L10n.t('analysisAfterTax'), style: TextStyles.caption),
-          ],
-        ),
-      ),
+      _annualChart(stats, forecast, receipts.length),
     ];
+    final historyTitle = L10n.t('incomeHistory');
+    final through = stats.current
+        ? L10n.t(
+            'incomeThrough',
+          ).replaceAll('{date}', DateFormat.MMMd(L10n.intlLocale).format(today))
+        : null;
+    final selectedTotal = month == null ? stats.total : stats.monthly[month];
+    final hasData = all
+        ? stats.history.isNotEmpty
+        : dividend
+        ? contributions.isNotEmpty
+        : receipts.isNotEmpty;
     final content = <Widget>[
-      _heading(L10n.t('analysisContribution')),
-      _gap(),
-      if (hasContributions)
+      if (all)
+        _heading(
+          historyTitle,
+          trailing: through == null
+              ? null
+              : Flexible(
+                  child: Text(
+                    through,
+                    textAlign: TextAlign.end,
+                    style: TextStyles.caption,
+                  ),
+                ),
+        )
+      else
+        _heading(
+          dividend
+              ? L10n.t('analysisContribution')
+              : month == null
+              ? L10n.t('incomeDetails')
+              : L10n.t(
+                  'incomeMonthDetails',
+                ).replaceAll('{month}', _monthLabel(month + 1)),
+          trailing: Flexible(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: InkWell(
+                key: const ValueKey('annual-history'),
+                onTap: () => _showHistory(stats, through, error),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          L10n.t('incomeSamePeriod'),
+                          style: TextStyles.body13Bold.copyWith(
+                            color: AppColors.accent,
+                          ),
+                          textAlign: TextAlign.end,
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right,
+                        size: 18,
+                        color: AppColors.accent,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      if (all) _gap(),
+      if (hasData && all) _panel(_historyRows(stats)),
+      if (hasData && dividend)
         _panel(
           Column(
-            spacing: AppLayout.listItemGap,
+            spacing: 8,
             children: [
-              for (final (stock, value) in contributors.where(
-                (e) => e.$2.amount > 0,
-              ))
+              for (final (name, total) in contributions)
                 _contribution(
-                  stock.companyName,
-                  _total(value),
-                  total.amount > 0 ? value.amount / total.amount : 0,
+                  name,
+                  _incomeTotal(total),
+                  selectedTotal.amount > 0
+                      ? total.amount / selectedTotal.amount
+                      : 0,
                 ),
             ],
           ),
         ),
+      if (interest)
+        for (final term in receipts) ...[_termCard(term), _gap(4)],
     ];
     return _sections(
       wide,
       overview,
       content,
-      empty: hasContributions
+      empty: hasData
           ? null
           : EmptyStateWidget(
               icon: Icons.payments_outlined,
-              title: L10n.t('recordsEmptyDiv'),
+              title: L10n.t(dividend ? 'recordsEmptyDiv' : 'profitNoData'),
             ),
       footer: [
+        if (interest)
+          Text(L10n.t('incomeInterestOnly'), style: TextStyles.caption),
         _gap(),
         Text(L10n.t('analysisCurrentRates'), style: TextStyles.caption),
-        if (total.missing > 0 || forecast.missing > 0) ...[
+        if (error ||
+            stats.history.values.any((e) => e.missing > 0) ||
+            forecast.missing > 0) ...[
           _gap(),
           Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
         ],
       ],
+    );
+  }
+
+  Future<void> _showHistory(AnnualIncome stats, String? through, bool error) =>
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) => AppFormSheet(
+          title: L10n.t('incomeHistory'),
+          subtitle: through,
+          onClose: () => Navigator.pop(context),
+          child: AppSheetBody(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
+                if (stats.history.isEmpty)
+                  Text(L10n.t('profitNoData'), style: TextStyles.caption)
+                else
+                  _historyRows(stats),
+                Text(L10n.t('analysisCurrentRates'), style: TextStyles.caption),
+                if (error || stats.history.values.any((e) => e.missing > 0))
+                  Text(
+                    L10n.t('analysisPartialData'),
+                    style: TextStyles.caption,
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+  Widget _historyRows(AnnualIncome stats) {
+    final years = stats.history.keys.toList()..sort((a, b) => b.compareTo(a));
+    final max = stats.history.values.fold(
+      0.0,
+      (value, item) => math.max(value, item.amount),
+    );
+    return Column(
+      spacing: 8,
+      children: [
+        for (final year in years) ...[
+          if (year != years.first) const AppDivider(height: 1),
+          _contribution(
+            _yearLabel(year),
+            _incomeTotal(stats.history[year]!),
+            max > 0 ? stats.history[year]!.amount / max : 0,
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _annualChart(AnnualIncome stats, ConvertedTotal forecast, int count) {
+    final all = _annualSource == IncomeSource.all;
+    final interest = _annualSource == IncomeSource.interest;
+    final month = _selectedMonth;
+    final label = month == null ? '' : _monthLabel(month + 1);
+    const teal = Color(0xFF00B897);
+    final color = interest ? teal : AppColors.accent;
+    Widget summary(
+      String title,
+      String amount, {
+      Color? dot,
+      Color? textColor,
+    }) => Column(
+      children: [
+        const AppDivider(height: 1),
+        _gap(6),
+        Row(
+          children: [
+            if (dot != null) ...[_dot(dot, size: 7), const SizedBox(width: 6)],
+            Expanded(child: Text(title, style: TextStyles.body13)),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: SensitiveText(
+                  amount,
+                  fitWidth: true,
+                  textAlign: TextAlign.end,
+                  style: TextStyles.body13.copyWith(color: textColor),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+    return _panel(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 8,
+        children: [
+          _heading(
+            L10n.t('analysisMonthly'),
+            trailing: month == null
+                ? Text(widget.currency, style: TextStyles.caption)
+                : Flexible(
+                    child: SensitiveText(
+                      '$label  ${_incomeTotal(stats.monthly[month])}',
+                      style: TextStyles.body13Bold.copyWith(color: color),
+                      textAlign: TextAlign.end,
+                      fitWidth: true,
+                    ),
+                  ),
+          ),
+          MonthlyAmountChart(
+            year: _year,
+            selectedMonth: month,
+            onSelected: (i) =>
+                setState(() => _selectedMonth = month == i ? null : i),
+            values: [for (final item in stats.monthly) item.amount],
+            amounts: [for (final item in stats.monthly) _incomeTotal(item)],
+            color: color,
+            upperValues: all
+                ? [for (final item in stats.interestByMonth) item.amount]
+                : null,
+            upperColor: teal,
+          ),
+          if (!interest)
+            summary(
+              L10n.t('incomeNetDividends'),
+              _incomeTotal(stats.dividends),
+              dot: all ? AppColors.accent : null,
+            ),
+          if (all || interest)
+            summary(
+              L10n.t('incomeTermInterest'),
+              _incomeTotal(stats.interest),
+              dot: all ? teal : null,
+            )
+          else
+            summary(
+              "${L10n.t('analysisAnnounced')} · ${L10n.t('analysisBeforeTax')}",
+              _incomeTotal(forecast),
+              textColor: AppColors.accent,
+            ),
+          if (interest)
+            summary(
+              month == null
+                  ? L10n.t('analysisRecorded')
+                  : L10n.t('incomeMonthRecorded').replaceAll('{month}', label),
+              _count(count),
+            ),
+        ],
+      ),
     );
   }
 

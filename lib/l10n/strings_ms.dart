@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsMs = {
   "incomeEmpty": "Tiada pendapatan dijadualkan pada hari ini",
+  "incomeReviewTitle": "Pendapatan untuk disemak",
+  "incomeReviewHint":
+      "Tarikh bayaran atau tarikh matang telah berlalu dan penerimaan belum direkodkan.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Anggaran faedah",
+  "incomeThisYear": "Diterima tahun ini",
+  "analysisAnnualReceived": "Diterima dalam tahun",
+  "incomeYoY": "Perubahan tahunan",
+  "incomeMonthlyAverage": "Purata pendapatan bulanan",
+  "incomeIncludesCurrent": "termasuk bulan ini",
+  "incomeHistory": "Penerimaan tempoh yang sama mengikut tahun",
+  "incomeThrough": "Sehingga {date}",
+  "incomeDetails": "Butiran penerimaan",
+  "incomeMonthDetails": "Penerimaan {month}",
+  "incomeSamePeriod": "Bandingkan tahun",
+  "incomeInterestOnly": "Hanya faedah yang diterima, tidak termasuk prinsipal.",
+  "incomeNetDividends": "Dividen selepas cukai",
+  "incomeTermInterest": "Faedah deposit tetap",
+  "incomeMonthRecorded": "Direkod pada {month}",
   "incomeReview": "Perlu disemak",
   "incomeAll": "Semua pendapatan",
   "incomePending": "Anggaran belum direkod",
@@ -34,6 +53,7 @@ const Map<String, String> stringsMs = {
   "fxScenario": "Simulasi kadar tukaran",
   "fxNote":
       "Hanya kesan pada jumlah selepas tukaran ditunjukkan. Tidak dikira sebagai pulangan.",
+  "depositUnmaturedInterest": "Anggaran faedah deposit aktif",
   "depositMonthlySummary": "Purata faedah deposit bulanan",
   "depositIncome": "Faedah deposit tetap",
   "depositMonthlyAverage": "Purata bulanan",
@@ -43,7 +63,7 @@ const Map<String, String> stringsMs = {
   "depositMonthlyEstimate": "Anggaran bulanan",
   "depositAtMaturity": "Faedah matang",
   "depositIncomeNote":
-      "Tempoh semasa sahaja. Faedah sebenar ditentukan oleh bank.",
+      "Jumlah aset termasuk anggaran faedah untuk keseluruhan tempoh deposit tetap yang belum matang. Bank menentukan faedah sebenar yang dibayar.",
   "depositIncomeHelp":
       "Purata bulanan = prinsipal × kadar tahunan ÷ 12. Faedah terakru dianggarkan mengikut hari sejak permulaan tempoh.\n\nCarta membahagikan faedah setiap bulan deposit mengikut hari kepada bulan kalendar. Ini bukan bayaran bulanan. Paparan matang menunjukkan semua faedah tanpa prinsipal pada bulan matang.\n\nHanya tempoh semasa dikira. Pembaharuan menggunakan prinsipal baharu. Jumlah aset sudah termasuk anggaran amaun matang.",
   "guideTitle": "Panduan penggunaan",
@@ -1006,7 +1026,6 @@ const Map<String, String> stringsMs = {
   "analysisNoEvents": "Tiada acara pada tarikh ini",
   "analysisNoStocksHint":
       "Tambahkan saham dalam tab Saham untuk melihat analisisnya.",
-  "analysisAnnualReceived": "Dividen selepas cukai tahunan",
   "analysisMonthly": "Pendapatan dividen bulanan",
   "analysisContribution": "Sumbangan dividen",
   "analysisCurrentRates":

@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsDa = {
   "incomeEmpty": "Ingen indtægter planlagt denne dag",
+  "incomeReviewTitle": "Indtægter til kontrol",
+  "incomeReviewHint":
+      "Betalings- eller udløbsdatoen er passeret uden registreret indbetaling.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Anslåede renter",
+  "incomeThisYear": "Modtaget i år",
+  "analysisAnnualReceived": "Modtaget i året",
+  "incomeYoY": "Årlig ændring",
+  "incomeMonthlyAverage": "Månedligt gennemsnit",
+  "incomeIncludesCurrent": "inkl. denne måned",
+  "incomeHistory": "Indbetalinger i samme periode pr. år",
+  "incomeThrough": "Til og med {date}",
+  "incomeDetails": "Indbetalinger",
+  "incomeMonthDetails": "Indbetalinger i {month}",
+  "incomeSamePeriod": "Sammenlign år",
+  "incomeInterestOnly": "Kun modtagne renter, ekskl. hovedstolen.",
+  "incomeNetDividends": "Udbytte efter skat",
+  "incomeTermInterest": "Renter på tidsindskud",
+  "incomeMonthRecorded": "Registreret i {month}",
   "incomeReview": "Skal kontrolleres",
   "incomeAll": "Alle indtægter",
   "incomePending": "Anslået, ikke registreret",
@@ -33,6 +52,7 @@ const Map<String, String> stringsDa = {
   "fxScenario": "Valutakursscenarie",
   "fxNote":
       "Viser kun effekten på det omregnede beløb. Tæller ikke som afkast.",
+  "depositUnmaturedInterest": "Anslåede renter på aktive indskud",
   "depositMonthlySummary": "Gns. månedlig indlånsrente i beløb",
   "depositIncome": "Renter på tidsindskud",
   "depositMonthlyAverage": "Gns. pr. måned",
@@ -41,7 +61,8 @@ const Map<String, String> stringsDa = {
   "depositMaturityAmount": "Beløb ved udløb",
   "depositMonthlyEstimate": "Månedsestimat",
   "depositAtMaturity": "Renter ved udløb",
-  "depositIncomeNote": "Kun løbende perioder. Bankens opgørelse gælder.",
+  "depositIncomeNote":
+      "De samlede aktiver omfatter de anslåede renter for hele løbetiden på tidsindskud, der endnu ikke er udløbet. Banken fastsætter de faktiske renter.",
   "depositIncomeHelp":
       "Månedsgennemsnit = hovedstol × årlig rente ÷ 12. Påløbne renter anslås ud fra antal dage siden start.\n\nHver indskudsmåneds renter fordeles pr. dag på kalendermåneder. Det er ikke månedlige udbetalinger. Ved udløb vises alle renter uden hovedstol i udløbsmåneden.\n\nKun den aktuelle periode tæller. Efter fornyelse bruges den nye hovedstol. De samlede aktiver omfatter allerede det anslåede slutbeløb.",
   "guideTitle": "Kom godt i gang",
@@ -1004,7 +1025,6 @@ const Map<String, String> stringsDa = {
   "analysisNoEvents": "Ingen begivenheder på denne dato",
   "analysisNoStocksHint":
       "Tilføj en aktie på fanen Aktier for at se dens analyse.",
-  "analysisAnnualReceived": "Årligt udbytte efter skat",
   "analysisMonthly": "Månedlig udbytteindkomst",
   "analysisContribution": "Udbyttebidrag",
   "analysisCurrentRates":

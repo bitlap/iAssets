@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
   "incomeEmpty": "এই দিনের জন্য কোনো আয় নির্ধারিত নেই",
+  "incomeReviewTitle": "যাচাইযোগ্য আয়",
+  "incomeReviewHint":
+      "লভ্যাংশ প্রদানের বা মেয়াদপূর্তির তারিখ পেরিয়েছে, প্রাপ্তি নথিভুক্ত হয়নি।",
+  "incomeEntryCount": "{n}টি",
+  "incomeExpectedInterest": "আনুমানিক সুদ",
+  "incomeThisYear": "এ বছর প্রাপ্ত",
+  "analysisAnnualReceived": "বছরে প্রাপ্ত",
+  "incomeYoY": "বার্ষিক পরিবর্তন",
+  "incomeMonthlyAverage": "মাসিক গড় আয়",
+  "incomeIncludesCurrent": "চলতি মাসসহ",
+  "incomeHistory": "প্রতি বছরের একই সময়ে প্রাপ্তি",
+  "incomeThrough": "{date} পর্যন্ত",
+  "incomeDetails": "প্রাপ্তির বিবরণ",
+  "incomeMonthDetails": "{month} মাসের প্রাপ্তি",
+  "incomeSamePeriod": "বছরভিত্তিক তুলনা",
+  "incomeInterestOnly": "শুধু প্রাপ্ত সুদ অন্তর্ভুক্ত, মূলধন নয়।",
+  "incomeNetDividends": "কর-পরবর্তী লভ্যাংশ",
+  "incomeTermInterest": "মেয়াদি আমানতের সুদ",
+  "incomeMonthRecorded": "{month} মাসে নথিভুক্ত",
   "incomeReview": "যাচাই বাকি",
   "incomeAll": "সব আয়",
   "incomePending": "আনুমানিক, লেখা হয়নি",
@@ -32,6 +51,7 @@ const Map<String, String> stringsBn = {
       "মূল্য নির্ধারণের মুদ্রা অনুযায়ী। ক্রিপ্টো USD ব্যালেন্স থেকে আলাদা।",
   "fxScenario": "বিনিময় হারের প্রভাব",
   "fxNote": "শুধু রূপান্তরিত মোটের পরিবর্তন দেখায়। রিটার্নে গণনা করা হয় না।",
+  "depositUnmaturedInterest": "চলতি আমানতের আনুমানিক সুদ",
   "depositMonthlySummary": "আমানতের গড় মাসিক সুদ",
   "depositIncome": "মেয়াদি আমানতের সুদ",
   "depositMonthlyAverage": "গড় মাসিক সুদ",
@@ -40,7 +60,8 @@ const Map<String, String> stringsBn = {
   "depositMaturityAmount": "মেয়াদ শেষে মোট",
   "depositMonthlyEstimate": "মাসিক অনুমান",
   "depositAtMaturity": "মেয়াদ শেষে সুদ",
-  "depositIncomeNote": "শুধু চলতি মেয়াদ। প্রকৃত সুদ ব্যাংক নির্ধারণ করে।",
+  "depositIncomeNote":
+      "মোট সম্পদে চলতি মেয়াদি আমানতের পুরো মেয়াদের আনুমানিক সুদ অন্তর্ভুক্ত। প্রকৃত সুদ ব্যাংকের হিসাব অনুযায়ী নির্ধারিত হয়।",
   "depositIncomeHelp":
       "মাসিক গড় = মূলধন × বার্ষিক হার ÷ ১২। শুরুর পর কেটে যাওয়া দিনের ভিত্তিতে জমা সুদ অনুমান করা হয়।\n\nআমানতের প্রতি মাসের সুদ দিন অনুযায়ী ক্যালেন্ডার মাসে ভাগ করা হয়। এটি মাসিক পরিশোধ নয়। মেয়াদপূর্তির দৃশ্যে শেষ মাসে মূলধন ছাড়া পুরো সুদ দেখানো হয়।\n\nশুধু চলতি মেয়াদ গণ্য হয়। নবায়নের পর নতুন মূলধন ব্যবহৃত হয়। মোট সম্পদে মেয়াদ শেষের আনুমানিক অঙ্ক আগেই অন্তর্ভুক্ত।",
   "guideTitle": "ব্যবহার নির্দেশিকা",
@@ -993,7 +1014,6 @@ const Map<String, String> stringsBn = {
   "analysisRetry": "আবার চেষ্টা করুন",
   "analysisNoEvents": "এই তারিখে কোন ঘটনা নেই",
   "analysisNoStocksHint": "এর বিশ্লেষণ দেখতে স্টক ট্যাবে একটি স্টক যোগ করুন।",
-  "analysisAnnualReceived": "ট্যাক্স-পরবর্তী বার্ষিক লভ্যাংশ",
   "analysisMonthly": "মাসিক লভ্যাংশ আয়",
   "analysisContribution": "লভ্যাংশ অবদান",
   "analysisCurrentRates":

@@ -1,6 +1,26 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
   "incomeEmpty": "No income scheduled for this day",
+  "incomeReviewTitle": "Income to review",
+  "incomeReviewHint":
+      "The payment or maturity date has passed. No receipt has been recorded.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Estimated interest",
+  "incomeThisYear": "Received this year",
+  "analysisAnnualReceived": "Received in year",
+  "incomeYoY": "YoY",
+  "incomeMonthlyAverage": "Monthly average income",
+  "incomeIncludesCurrent": "incl. this month",
+  "incomeHistory": "Same period by year",
+  "incomeThrough": "Through {date}",
+  "incomeDetails": "Receipts",
+  "incomeMonthDetails": "Receipts in {month}",
+  "incomeSamePeriod": "Compare years",
+  "incomeInterestOnly":
+      "Only interest received is included. Principal is excluded.",
+  "incomeNetDividends": "After-tax dividends",
+  "incomeTermInterest": "Time deposit interest",
+  "incomeMonthRecorded": "Recorded in {month}",
   "incomeReview": "To review",
   "incomeAll": "All income",
   "incomePending": "Estimated, unrecorded",
@@ -34,6 +54,7 @@ const Map<String, String> stringsEn = {
   "fxScenario": "FX scenario",
   "fxNote":
       "Only the converted total changes in this scenario. It does not count as a return.",
+  "depositUnmaturedInterest": "Est. interest on active deposits",
   "depositMonthlySummary": "Avg. monthly deposit interest",
   "depositIncome": "Time deposit interest",
   "depositMonthlyAverage": "Avg. monthly interest",
@@ -43,7 +64,7 @@ const Map<String, String> stringsEn = {
   "depositMonthlyEstimate": "Monthly estimate",
   "depositAtMaturity": "Interest at maturity",
   "depositIncomeNote":
-      "Current terms only. Actual interest is determined by your bank.",
+      "Total assets include estimated interest for the full term of active time deposits. Your bank determines the actual interest paid.",
   "depositIncomeHelp":
       "Average monthly interest is principal × annual rate ÷ 12. Accrued interest is estimated for the days elapsed since the start of the term.\n\nThe monthly chart allocates each deposit month’s interest by day across calendar months. It does not show monthly payments. The maturity view shows all interest in the month the deposit matures, excluding principal.\n\nOnly active terms are included. Renewal resets the estimate using the new principal. Total assets already include the estimated maturity amount.",
   "guideTitle": "Getting started",
@@ -1033,7 +1054,6 @@ const Map<String, String> stringsEn = {
   "analysisRetry": "Retry",
   "analysisNoEvents": "No events on this date",
   "analysisNoStocksHint": "Add a stock in the Stocks tab to view its analysis.",
-  "analysisAnnualReceived": "Annual after-tax dividends",
   "analysisMonthly": "Monthly dividend income",
   "analysisContribution": "Dividend contribution",
   "analysisCurrentRates":

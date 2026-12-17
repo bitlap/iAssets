@@ -221,7 +221,11 @@ class DemoStocks {
     final key = DividendAnnouncementService.securityKey(stock);
     final offset = [0, 0, 2, 4, 6, 9, 14, 22, 38, 62][index];
     announcements[key] = [
-      for (final days in [offset, if (index % 3 == 1) offset + 90])
+      for (final days in [
+        offset,
+        if (index % 3 == 1) offset + 90,
+        if (index == 4 || index == 6) -index,
+      ])
         DividendAnnouncement(
           symbol: stock.symbol,
           fetchedAt: now,
