@@ -510,7 +510,7 @@ const Map<String, String> stringsFi = {
   "dividendSortAmount": "Osinkojen kokonaismäärällä verojen jälkeen",
   "dividendSortDate": "Viimeisimmän maksun mukaan",
   "dividendSortName": "Nimen mukaan",
-  "dividendRecords": "Osinko Records",
+  "dividendRecords": "Osinkokirjaukset",
   "dividendAllMarkets": "Kaikki markkinat",
   "cash": "käteistä",
   "timeDeposit": "Määräaikainen talletus",

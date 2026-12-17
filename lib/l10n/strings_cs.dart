@@ -506,7 +506,7 @@ const Map<String, String> stringsCs = {
   "dividendSortAmount": "Podle celkových dividend po zdanění",
   "dividendSortDate": "Podle poslední výplaty",
   "dividendSortName": "Podle jména",
-  "dividendRecords": "Dividendové rekordy",
+  "dividendRecords": "Dividendové záznamy",
   "dividendAllMarkets": "Všechny trhy",
   "cash": "Hotovost",
   "timeDeposit": "Termínovaný vklad",

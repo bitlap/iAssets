@@ -509,7 +509,7 @@ const Map<String, String> stringsSv = {
   "dividendSortAmount": "Efter total utdelning efter skatt",
   "dividendSortDate": "Genom senaste utbetalning",
   "dividendSortName": "Efter namn",
-  "dividendRecords": "Utdelningsrekord",
+  "dividendRecords": "Utdelningsposter",
   "dividendAllMarkets": "Alla marknader",
   "cash": "Kontanter",
   "timeDeposit": "Fasträntekonto",

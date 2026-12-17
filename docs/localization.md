@@ -83,6 +83,8 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 2026-12-17 核对了 [IBKR 交易报表](https://www.ibkrguides.com/reportingreference/reportguide/trades.htm)中开仓与平仓交易的区别，以及 [IBKR 股息报表](https://www.ibkrguides.com/reportingreference/reportguide/dividends.htm)按派付日列示股息的方式。31 种语言的交易说明沿用[交易动作](../lib/config/stock_config.dart)中开仓、加仓、减仓、平仓和持仓校正的含义。派息删除提示复用 `analysisTitle` 指向[分析页](../lib/widgets/analysis/analysis_page.dart)，列表与确认框共用 `recordsDivDeleteImpact`。滑动方向跟随 `DismissDirection.endToStart`，阿拉伯语和希伯来语向右，其余语言向左。
 
+2026-12-17 复核了股票记录菜单、派息列表和同步恢复页共用的 `dividendRecords`。根据 [Yahoo Finance 投资组合说明](https://help.yahoo.com/kb/finance-for-web/overview-enhanced-portfolio-yahoo-finance-sln36784.html)和应用中逐笔登记的含义，标题沿用各语言 `dividendRecordCount` 的名词，采用适合独立标题的复数形式。芬兰语用 `Osinkokirjaukset`（[Nordnet 芬兰的股息及账户流水](https://www.nordnet.fi/palvelut/verotus-ja-raportit)），捷克语用 `Dividendové záznamy`（[XTB 捷克的派息历史](https://www.xtb.com/cz/help-center/obchodni-platformy-6/historie-pozic-a-hotovostnich-operaci-web-i-mobilni-aplikace)），瑞典语用 `Utdelningsposter`（[Nordnet 瑞典的股息说明](https://www.nordnet.se/blogg/sa-tar-du-del-av-borsens-guldregn-2)和[交易明细](https://www.nordnet.se/faq/allman-kontohantering/kontoinstaellningar/har-ser-du-dina-transaktioner)）。
+
 ### 股票删除提示
 
 删除范围以[持仓与平仓记录](dividend-analysis.md)为准。31 种语言的 `deleteConfirmContent` 沿用各自 `closedDelete` 和 `closeArchiveHint` 中的交易、派息与持仓术语。`stockDeleteImpact` 引用分析页的本地化标签，`stockDeleteKeepHistory` 引用菜单的 `opReducePosition` 和交易表单的 `entrySellAll`，便于用户找到保留记录的操作。平仓记录使用与详情页一致的本地时间格式。

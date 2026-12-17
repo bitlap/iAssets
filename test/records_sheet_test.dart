@@ -55,6 +55,19 @@ void main() {
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));
 
+  test('芬兰语、捷克语和瑞典语的派息标题表示逐笔记录', () {
+    addTearDown(() => L10n.applyLanguage('zh'));
+    const titles = {
+      'fi': 'Osinkokirjaukset',
+      'cs': 'Dividendové záznamy',
+      'sv': 'Utdelningsposter',
+    };
+    for (final entry in titles.entries) {
+      L10n.applyLanguage(entry.key);
+      expect(StockRecordKind.dividends.title, entry.value, reason: entry.key);
+    }
+  });
+
   test('交易说明涵盖开仓、加仓和减仓，派息说明与分析页标题一致', () {
     L10n.applyLanguage('zh');
     for (final action in ['开仓', '加仓', '减仓', '平仓', '校正', '不能编辑或删除']) {
