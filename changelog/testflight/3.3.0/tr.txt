@@ -1,5 +1,5 @@
-• Hisse ekranında USD ile CNY arasında geçiş yapın. “Temettüler”e dokunup ilk tutarı ve dönüştürülen tutarı kontrol edin. Para birimleri aynıysa tek satır görünmelidir.
-• Temettü geçmişini genişletip her tutarın yanındaki iki metin satırına göre dikey olarak ortalandığını kontrol edin. Getiri grafiğini genişletin ve dönemi değiştirerek düğmelerin üstündeki ve altındaki boşlukları karşılaştırın.
+• Varlık ve kripto listelerinin üst ve alt kısmında “…” düğmesine dokunun. Menü düğmeyi kapatmadan altında veya üstünde açılmalı.
+• Temettü geçmişini genişletip her tutarda para biriminin yalnızca bir kez göründüğünü kontrol edin. Para birimini değiştirip vadesi dolmamış mevduatların aylık ortalama gelirini ve beklenen faizini kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

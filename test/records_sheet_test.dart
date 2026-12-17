@@ -184,6 +184,7 @@ void main() {
               : StockConfig.recordsDivDeleteHint;
           expect(note, isNot(contains('{')), reason: language);
           if (kind == StockRecordKind.dividends) {
+            expect(find.text(r'$9.0000'), findsOneWidget, reason: language);
             expect(note, contains(L10n.t('analysisTitle')), reason: language);
           }
           final scrollable = find.byType(Scrollable).last;

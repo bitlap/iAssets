@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_popup_menu.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -136,7 +137,7 @@ void main() {
       CurrentAccount(id: 'b'),
     ]);
     final card = find.byKey(const ValueKey('asset_a'));
-    expect(find.byType(PopupMenuButton<Object>), findsWidgets);
+    expect(find.byType(AppPopupMenuButton<Object>), findsWidgets);
     await reorder(tester, 1, 3);
     final frame = tester.widget<AssetCardFrame>(
       find.descendant(of: card, matching: find.byType(AssetCardFrame)),
@@ -173,7 +174,7 @@ void main() {
           await tester.tap(
             find.descendant(
               of: card,
-              matching: find.byType(PopupMenuButton<Object>),
+              matching: find.byType(AppPopupMenuButton<Object>),
             ),
           );
           await tester.pumpAndSettle();
@@ -343,12 +344,12 @@ void main() {
       WealthProduct(id: 'w'),
       TimeDeposit(id: 'future', startDate: DateTime.now()),
     ]);
-    expect(find.byType(PopupMenuButton<Object>), findsOneWidget);
+    expect(find.byType(AppPopupMenuButton<Object>), findsOneWidget);
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox.shrink());
     await load(tester, [TimeDeposit(id: 'matured', startDate: DateTime(2020))]);
-    expect(find.byType(PopupMenuButton<Object>), findsOneWidget);
+    expect(find.byType(AppPopupMenuButton<Object>), findsOneWidget);
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox.shrink());

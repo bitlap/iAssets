@@ -158,7 +158,11 @@ class DividendAnnouncementSheet extends StatelessWidget {
             DetailAmount(
               L10n.t('dividendAmountLabel'),
               row.hasCashAmount
-                  ? '${CurrencyUtil.formatMoney(row.amount!, row.currency!, digits: 4)} ${row.currency}'
+                  ? CurrencyUtil.formatMoney(
+                      row.amount!,
+                      row.currency!,
+                      digits: 4,
+                    )
                   : L10n.t('analysisAmountUnknown'),
             ),
             const AppDivider(height: 1),

@@ -36,17 +36,14 @@ void main() {
           home: Scaffold(
             body: MediaQuery(
               data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
-              child: DividendRecordList(
-                currency: 'USD',
-                records: [received, calculated],
-              ),
+              child: DividendRecordList(records: [received, calculated]),
             ),
           ),
         ),
       );
       await tester.pumpAndSettle();
-      final usd = tester.getRect(find.text(r'$2.37 USD'));
-      final hkd = tester.getRect(find.text(r'HK$9,870.00 HKD'));
+      final usd = tester.getRect(find.text(r'$2.37'));
+      final hkd = tester.getRect(find.text(r'HK$9,870.00'));
       for (final (record, detail, amount) in [
         (received, find.text(L10n.t('dividendReceivedAmount')), usd),
         (calculated, find.textContaining('987.0000'), hkd),

@@ -1,5 +1,5 @@
-• Alterne entre USD e CNY no ecrã de ações. Toque em «Dividendos» e confira os montantes originais e convertidos. Se as moedas coincidirem, só deve aparecer uma linha.
-• Expanda o histórico de dividendos e confirme que cada montante fica centrado na vertical junto às duas linhas de texto. Expanda o gráfico de desempenho e altere o período para verificar se o espaço acima e abaixo dos botões é igual.
+• Toque em «…» no início e no fim das listas de ativos e criptomoedas. O menu deve abrir acima ou abaixo do botão sem o tapar.
+• Expanda o histórico de dividendos e confirme que a moeda aparece apenas uma vez por montante. Mude de moeda e verifique o rendimento médio mensal e os juros previstos dos depósitos ainda não vencidos.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

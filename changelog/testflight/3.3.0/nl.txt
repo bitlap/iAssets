@@ -1,5 +1,5 @@
-• Wissel op de aandelenpagina tussen USD en CNY. Tik op ‘Dividend’ en vergelijk het oorspronkelijke bedrag met het omgerekende bedrag. Bij dezelfde valuta hoort er maar één regel te staan.
-• Klap de dividendgeschiedenis uit en controleer of elk bedrag verticaal gecentreerd staat naast de twee tekstregels. Klap de rendementsgrafiek uit en wissel van periode. Vergelijk de ruimte boven en onder de knoppen.
+• Tik boven en onder in de lijsten met bezittingen en crypto op ‘…’. Het menu moet boven of onder de knop openen zonder deze te bedekken.
+• Klap de dividendgeschiedenis uit en controleer of de valuta maar één keer per bedrag verschijnt. Wissel van valuta en controleer het gemiddelde maandinkomen en de verwachte rente op lopende deposito’s.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

@@ -1,5 +1,5 @@
-• Passa da USD a CNY nella schermata delle azioni. Tocca «Dividendi» e verifica gli importi originali e convertiti. Se le valute coincidono, deve apparire una sola riga.
-• Espandi lo storico dei dividendi e verifica che ogni importo sia centrato verticalmente accanto alle due righe di testo. Espandi il grafico del rendimento e cambia periodo per controllare che lo spazio sopra e sotto i pulsanti sia uguale.
+• Tocca «…» in alto e in basso negli elenchi di attività e criptovalute. Il menu deve aprirsi sopra o sotto il pulsante senza coprirlo.
+• Espandi lo storico dei dividendi e verifica che la valuta compaia una sola volta per importo. Cambia valuta e controlla il reddito medio mensile e gli interessi previsti sui depositi non ancora scaduti.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

@@ -1,5 +1,5 @@
-• Na stronie akcji przełączaj walutę między USD a CNY. Stuknij „Dywidendy” i sprawdź kwoty przed przeliczeniem i po nim. Przy tej samej walucie powinien być widoczny tylko jeden wiersz.
-• Rozwiń historię dywidend i sprawdź, czy każda kwota jest wyśrodkowana w pionie obok dwóch wierszy tekstu. Rozwiń wykres stopy zwrotu i zmień okres. Porównaj odstępy nad przyciskami i pod nimi.
+• Stuknij „…” na górze i na dole list aktywów i kryptowalut. Menu powinno otworzyć się nad przyciskiem lub pod nim, nie zasłaniając go.
+• Rozwiń historię dywidend i sprawdź, czy przy każdej kwocie waluta pojawia się tylko raz. Zmień walutę i sprawdź średni miesięczny dochód oraz przewidywane odsetki od niezakończonych lokat.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

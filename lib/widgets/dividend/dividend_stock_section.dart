@@ -50,11 +50,7 @@ class DividendStockSection extends StatelessWidget {
               const DashedDivider(),
               const SizedBox(height: 8),
               _buildFooter(),
-              if (isExpanded)
-                DividendRecordList(
-                  records: item.records,
-                  currency: item.currency,
-                ),
+              if (isExpanded) DividendRecordList(records: item.records),
             ],
           ),
         ),

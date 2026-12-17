@@ -1,3 +1,4 @@
+import 'app_popup_menu.dart';
 import 'app_borders.dart';
 import 'app_tap_surface.dart';
 import 'package:flutter/material.dart';
@@ -17,23 +18,8 @@ Widget buildPercentSelector(
       return AppTapSurface(
         onTap: () async {
           final RenderBox button = btnCtx.findRenderObject() as RenderBox;
-          final overlay =
-              Overlay.of(context).context.findRenderObject() as RenderBox;
-          final result = await showMenu<double>(
-            context: context,
-            position: RelativeRect.fromRect(
-              button.localToGlobal(Offset.zero, ancestor: overlay) &
-                  button.size,
-              Offset.zero & overlay.size,
-            ),
-            color: AppColors.surfaceMenu,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(
-                color: AppColors.overlayBorder,
-                width: AppBorders.width,
-              ),
-            ),
+          final result = await showAppMenu<double>(
+            context: btnCtx,
             constraints: appFieldMenuConstraints(context, button.size.width),
             items: values.map((v) {
               final isSel = v == selected;

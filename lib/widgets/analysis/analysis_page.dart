@@ -1,3 +1,4 @@
+import '../common/app_popup_menu.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -1072,10 +1073,9 @@ class AnalysisPageState extends State<AnalysisPage>
     final options = {
       for (final source in IncomeSource.values) source: source.label,
     };
-    final picker = PopupMenuButton<IncomeSource>(
+    final picker = AppPopupMenuButton<IncomeSource>(
       key: const ValueKey('income-filter'),
       constraints: const BoxConstraints(minWidth: 112, maxWidth: 400),
-      color: AppColors.surfaceMenu,
       onSelected: (s) => setState(() => _source = s),
       itemBuilder: (_) => [
         for (final e in options.entries)

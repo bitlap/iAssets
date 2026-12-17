@@ -1,3 +1,4 @@
+import '../common/app_popup_menu.dart';
 import '../../config/institution.dart';
 import 'reminder_page.dart';
 import '../../models/stock_model.dart';
@@ -1277,16 +1278,13 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           ? null
           : SizedBox(
               height: 20,
-              child: PopupMenuButton<Object>(
+              child: AppPopupMenuButton<Object>(
                 tooltip: AssetConfig.assetActions,
-                color: AppColors.surfaceMenu,
                 icon: Icon(
                   Icons.more_horiz,
                   size: 18,
                   color: AppColors.textSecondary,
                 ),
-                iconSize: 18,
-                padding: EdgeInsets.zero,
                 menuPadding: const EdgeInsets.symmetric(vertical: 4),
                 constraints: appTextMenuConstraints(context, [
                   if (canRollover) AssetConfig.depositRollover,

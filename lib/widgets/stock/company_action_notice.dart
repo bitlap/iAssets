@@ -62,7 +62,7 @@ class CompanyActionItem {
     id: 'dividend/${event.id}',
     compactDividend: event.announcementConfirmed && event.hasCashAmount,
     title: event.hasCashAmount
-        ? '${L10n.t('dividendAmountLabel')} · ${CurrencyUtil.formatMoney(event.amount!, event.currency!, digits: 4)} ${event.currency}'
+        ? '${L10n.t('dividendAmountLabel')} · ${CurrencyUtil.formatMoney(event.amount!, event.currency!, digits: 4)}'
         : L10n.t('opDividend'),
     subtitle:
         '${L10n.t(event.paymentDate != null ? 'analysisPaymentDate' : 'analysisExDate')} · ${AppDateTime.date(event.calendarDate!)}${event.announcementConfirmed ? '' : ' · ${L10n.t('analysisUnverified')}'}',

@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_popup_menu.dart';
 import 'package:assets/services/crypto/crypto_store.dart';
 import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
 import 'package:assets/widgets/settings_page.dart';
@@ -444,7 +445,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byKey(ValueKey('asset_${cash.id}')),
-          matching: find.byType(PopupMenuButton<Object>),
+          matching: find.byType(AppPopupMenuButton<Object>),
         ),
       );
       await tester.pumpAndSettle();

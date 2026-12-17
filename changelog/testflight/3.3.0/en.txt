@@ -1,5 +1,5 @@
-• Switch between USD and CNY on the Stocks page. Tap Dividends and compare the original and converted amounts. Matching currencies should show just one line.
-• Expand the dividend records and check that each amount is vertically centered beside the two lines of text. Expand the performance chart and switch periods to check the spacing above and below the buttons.
+• Tap … near the top and bottom of the asset and crypto lists. Check that menus open below or above the button without covering it.
+• Expand dividend records and check that each amount shows its currency once. Switch currencies and check average monthly income and projected interest on unexpired deposits.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

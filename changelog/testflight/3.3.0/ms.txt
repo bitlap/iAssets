@@ -1,5 +1,5 @@
-• Pada halaman saham, tukar antara USD dan CNY. Ketik “Dividen” dan semak amaun asal serta amaun selepas penukaran. Jika mata wang sama, hanya satu baris patut dipaparkan.
-• Kembangkan sejarah dividen dan pastikan setiap amaun sejajar dengan bahagian tengah dua baris teks di sebelahnya. Kembangkan carta pulangan dan tukar tempoh untuk menyemak sama ada ruang di atas dan di bawah butang sama.
+• Ketik … di bahagian atas dan bawah senarai aset dan kripto. Pastikan menu dibuka di atas atau di bawah butang tanpa menutupinya.
+• Kembangkan sejarah dividen dan pastikan mata wang dipaparkan sekali sahaja bagi setiap amaun. Tukar mata wang dan semak purata pendapatan bulanan serta anggaran faedah deposit yang belum matang.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

@@ -1,3 +1,4 @@
+import '../common/app_popup_menu.dart';
 import '../../config/institution.dart';
 import 'institution_picker.dart';
 import '../../utils/date_time_util.dart';
@@ -1021,23 +1022,8 @@ Widget _durationSelector(int selected, ValueChanged<int> onChanged) {
       return AppTapSurface(
         onTap: () async {
           final RenderBox button = btnCtx.findRenderObject() as RenderBox;
-          final overlay =
-              Overlay.of(btnCtx).context.findRenderObject() as RenderBox;
-          final result = await showMenu<int>(
+          final result = await showAppMenu<int>(
             context: btnCtx,
-            position: RelativeRect.fromRect(
-              button.localToGlobal(Offset.zero, ancestor: overlay) &
-                  button.size,
-              Offset.zero & overlay.size,
-            ),
-            color: AppColors.surfaceMenu,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(
-                color: AppColors.overlayBorder,
-                width: AppBorders.width,
-              ),
-            ),
             constraints: appFieldMenuConstraints(btnCtx, button.size.width),
             items: options.map((m) {
               final isSel = m == selected;

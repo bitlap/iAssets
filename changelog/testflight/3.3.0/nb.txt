@@ -1,5 +1,5 @@
-• Bytt mellom USD og CNY på aksjesiden. Trykk på «Utbytte» og sammenlign det opprinnelige beløpet med det omregnede beløpet. Når valutaene er like, skal bare én linje vises.
-• Utvid utbyttehistorikken og sjekk at hvert beløp er sentrert i høyden ved siden av de to tekstlinjene. Utvid avkastningsgrafen og bytt periode. Sammenlign avstanden over og under knappene.
+• Trykk på «…» øverst og nederst i listene over eiendeler og krypto. Menyen skal åpnes over eller under knappen uten å dekke den.
+• Utvid utbyttehistorikken og sjekk at valutaen bare vises én gang per beløp. Bytt valuta og kontroller gjennomsnittlig månedsinntekt og forventet rente på innskudd som ikke har forfalt.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

@@ -99,7 +99,11 @@ class RecordCardSizing {
     }
     for (final record in dividends) {
       include(
-        '${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, digits: 4)} ${record.currency}',
+        CurrencyUtil.formatMoney(
+          record.afterTaxAmount,
+          record.currency,
+          digits: 4,
+        ),
         record.receivedAmount != null
             ? L10n.t('dividendReceivedAmount')
             : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
