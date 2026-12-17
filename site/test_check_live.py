@@ -1,5 +1,7 @@
 """Offline checks for deployment decisions and live verification."""
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from unittest.mock import patch
 from urllib.error import HTTPError
 
@@ -33,11 +35,12 @@ class PagesTest(unittest.TestCase):
                      live.BASE + 'privacy/?lang=en': b'privacy', live.LEGACY: b'iAssets',
                      live.LEGACY + 'index.html': b'iAssets'})
         get.side_effect = urls.__getitem__
-        live.verify(files, b'stamp')
+        with redirect_stdout(StringIO()):
+            live.verify(files, b'stamp')
         self.assertEqual({call.args[0] for call in get.call_args_list}, set(urls))
         urls[live.BASE + 'media/example.webp'] = b'old'
         urls[live.LEGACY] = b'Not Found'
-        with self.assertRaises(SystemExit) as error:
+        with redirect_stdout(StringIO()), self.assertRaises(SystemExit) as error:
             live.verify(files, b'stamp')
         self.assertIn('media/example.webp', str(error.exception))
         self.assertIn(live.LEGACY, str(error.exception))

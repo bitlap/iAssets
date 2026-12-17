@@ -19,7 +19,7 @@
 | 上次正式版 | 3.0.0（55）已审核通过，后台READY_FOR_SALE / READY_FOR_DISTRIBUTION；实际下载安装未验证 | [ASO上传与重新送审](3.0.0-55-aso.md)、[后续状态回读](3.0.0-55-age-rating.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
 | 文档与图片 | [英文首页](../../README.md)和[简体中文版](../../README.zh-CN.md)各六图。三语两种设备共 [48 张展示图](../images/manifest.json)，32 个地区共 512 张已核对。 | [商店优化](../app-store-optimization.md) |
-| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已部署隐私政策和新截图，旧隐私入口保持可用 | [迁移验证](website-20261216.md) · [部署记录](https://github.com/bitlap/iAssets/actions/runs/49745435151) · [网站维护](../../site/README.md) |
+| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已切换至 master 自动部署。已核对 24 张截图和新旧隐私入口 | [首次自动部署](website-20261217.md) · [历次运行](https://github.com/bitlap/iAssets/actions/workflows/website.yml) · [网站维护](../../site/README.md) |
 | 年龄分级 | 3.1.0 问卷更正，已回读 13+ 覆盖。各设备与地区的最终分级以商店为准 | [本次核对](3.1.0-64-app-store.md) · [前次记录](3.0.0-55-age-rating.md) |
 | 待验证 | 真机安装和升级、多设备同步、真实行情、购买恢复、母语审校、上架后展示 | [检查边界](3.1.0-64-app-store.md) |
 
