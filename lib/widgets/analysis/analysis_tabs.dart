@@ -35,6 +35,7 @@ class _AnalysisPagerState extends State<AnalysisPager> {
     'dividendOverviewTitle',
   ];
   final _strip = ScrollController(keepScrollOffset: false);
+  (double, double, double)? _lastReveal;
   Drag? _drag;
   DragStartDetails? _start;
   PageController get _pages => widget.controller;
@@ -52,9 +53,19 @@ class _AnalysisPagerState extends State<AnalysisPager> {
           ? details.delta.dx < 0
           : details.delta.dx > 0;
       final outer = Scrollable.maybeOf(context, axis: Axis.horizontal);
-      final target = forward && inner.extentAfter == 0 && outer != null
-          ? outer.position
-          : inner;
+      final canLeave = forward && inner.extentAfter == 0 && outer != null;
+      ScrollPosition target = canLeave ? outer.position : inner;
+      if (_strip.hasClients && _strip.position.maxScrollExtent > .5) {
+        final strip = _strip.position;
+        final box = strip.context.notificationContext?.findRenderObject();
+        final inStrip =
+            box is RenderBox &&
+            box.size.contains(box.globalToLocal(start.globalPosition));
+        // 先滚动超宽标签栏。只有末项已选中且起手时已到边缘，才向外翻页。
+        if (inStrip && !(canLeave && strip.extentAfter <= .5)) {
+          target = strip;
+        }
+      }
       _drag = target.drag(start, () => _drag = null);
     }
     _drag?.update(details);
@@ -146,25 +157,16 @@ class _AnalysisPagerState extends State<AnalysisPager> {
         );
     final available = box.maxWidth - inset * 2;
     var width = available / labels.length;
-    // 普通宽度四等分。长译文允许两行，辅助字号下保留可滑动的完整标签。
+    // 优先单行等宽排列。超出可用宽度后整条横向滚动，单个标签也放不下才换行。
     final painter = TextPainter(
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
       locale: Localizations.maybeLocaleOf(context),
     );
-    final naturalWidths = <double>[];
     for (final label in labels) {
       painter.text = TextSpan(text: label, style: style);
       painter.layout();
-      naturalWidths.add(painter.width);
-      // iOS 的断词规则可能允许在复合词内部折行。直接量完整单词，避免孤字。
-      var requiredWidth = painter.width / 2;
-      for (final word in label.split(RegExp(r'\s+'))) {
-        painter.text = TextSpan(text: word, style: style);
-        painter.layout();
-        requiredWidth = math.max(requiredWidth, painter.width);
-      }
-      width = math.max(width, requiredWidth.ceilToDouble() + 14);
+      width = math.max(width, painter.width.ceilToDouble() + 20);
     }
     width = math.min(width, available);
     var height = 38.0;
@@ -174,26 +176,18 @@ class _AnalysisPagerState extends State<AnalysisPager> {
       height = math.max(height, painter.height.ceilToDouble() + 8);
     }
     painter.dispose();
-    final accent = AppColors.isDark
-        ? AppColors.accent
-        : AppColors.primaryButton;
-    Widget tabLabel(int i, double page) {
-      final fitsLine = naturalWidths[i] <= width - 12;
-      final label = Text(
-        labels[i],
-        textAlign: TextAlign.center,
-        softWrap: !fitsLine,
-        style: style.copyWith(
-          color: Color.lerp(
-            accent,
-            AppColors.textSecondary,
-            (page - i).abs().clamp(0, 1),
-          ),
+    final overflow = width * labels.length > available;
+    Widget tabLabel(int i, double page) => Text(
+      labels[i],
+      textAlign: TextAlign.center,
+      style: style.copyWith(
+        color: Color.lerp(
+          AppColors.onAccent,
+          AppColors.textSecondary,
+          (page - i).abs().clamp(0, 1),
         ),
-      );
-      // 系统字体回退时实际渲染宽度可能略有差异。只对原本可放下的单行做微调。
-      return fitsLine ? FittedBox(fit: BoxFit.scaleDown, child: label) : label;
-    }
+      ),
+    );
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -203,19 +197,28 @@ class _AnalysisPagerState extends State<AnalysisPager> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
         child: SingleChildScrollView(
+          key: const ValueKey('analysis-strip'),
           controller: _strip,
           scrollDirection: Axis.horizontal,
-          physics: const NeverScrollableScrollPhysics(),
+          // 横向手势在 _update 中统一分配给标签栏、内容或主页面。
+          physics: const NeverScrollableScrollPhysics(
+            parent: ClampingScrollPhysics(),
+          ),
           child: AnimatedBuilder(
             animation: _pages,
             builder: (context, _) {
               final page = _pages.hasClients && _pages.position.hasPixels
                   ? (_pages.page ?? 0.0).clamp(0.0, labels.length - 1.0)
                   : 0.0;
-              if (width * labels.length > available) {
+              // 数据刷新不应把用户刚滑到的标签重新拉回去。
+              final reveal = (page, width, available);
+              if (overflow && _lastReveal != reveal) {
+                _lastReveal = reveal;
                 final offset = (page + .5) * width - available / 2;
                 WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (!mounted || !_strip.hasClients) return;
+                  if (!mounted || !_strip.hasClients || _lastReveal != reveal) {
+                    return;
+                  }
                   final target = offset.clamp(
                     0.0,
                     _strip.position.maxScrollExtent,
@@ -225,6 +228,7 @@ class _AnalysisPagerState extends State<AnalysisPager> {
                   }
                 });
               }
+              if (!overflow) _lastReveal = null;
               return SizedBox(
                 width: width * labels.length + inset * 2,
                 height: height + inset * 2,
@@ -248,9 +252,7 @@ class _AnalysisPagerState extends State<AnalysisPager> {
                       child: DecoratedBox(
                         key: const ValueKey('analysis-selection'),
                         decoration: BoxDecoration(
-                          color: AppColors.isDark
-                              ? AppColors.surfaceElevated
-                              : AppColors.surface,
+                          color: AppColors.primaryButton,
                           borderRadius: BorderRadius.circular(13),
                           boxShadow: const [
                             BoxShadow(
