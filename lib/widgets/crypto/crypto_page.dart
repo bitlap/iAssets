@@ -18,7 +18,6 @@ import '../../utils/currency_util.dart';
 import '../common/app_menu_layout.dart';
 import '../common/app_ui.dart';
 import '../common/app_filter_dropdown.dart';
-import '../common/currency_selector.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/empty_state_widget.dart';
 import '../common/form_sheet.dart';
@@ -33,13 +32,11 @@ import '../pro/pro_page.dart';
 class CryptoPage extends StatefulWidget {
   final CryptoStore store;
   final String currency;
-  final ValueChanged<String> onCurrencyChanged;
   final Future<void> Function()? onRefresh;
   const CryptoPage({
     super.key,
     required this.store,
     required this.currency,
-    required this.onCurrencyChanged,
     this.onRefresh,
   });
   @override
@@ -212,14 +209,6 @@ class CryptoPageState extends State<CryptoPage>
                                       Decimal.zero,
                                 ),
                               ),
-                          currencyButton: CurrencySelectorButton(
-                            currency: widget.currency,
-                            onTap: (buttonContext) => CurrencySelector.show(
-                              context: buttonContext,
-                              selectedCurrency: widget.currency,
-                              onCurrencyChanged: widget.onCurrencyChanged,
-                            ),
-                          ),
                           amount: _summaryMoney(
                             snapshots.isEmpty || widget.store.incomplete
                                 ? null

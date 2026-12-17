@@ -33,7 +33,6 @@ import '../common/app_colors.dart';
 import '../../services/asset_data_manager.dart';
 import '../../services/exchange_rate_service.dart';
 import '../common/empty_state_widget.dart';
-import '../common/currency_selector.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/app_ui.dart';
 import 'asset_card.dart';
@@ -58,7 +57,6 @@ class AssetsPage extends StatefulWidget {
   final DateTime? stockUpdatedAt;
   final Future<void> Function()? onRefreshCrypto;
   final String currency;
-  final ValueChanged<String>? onCurrencyChanged;
   final VoidCallback? onHeaderChanged;
 
   const AssetsPage({
@@ -73,7 +71,6 @@ class AssetsPage extends StatefulWidget {
     this.stockUpdatedAt,
     this.onRefreshCrypto,
     required this.currency,
-    this.onCurrencyChanged,
     this.onHeaderChanged,
   });
 
@@ -634,14 +631,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     _rebuildFlatItems();
   }
 
-  void _showCurrencyMenu(BuildContext buttonContext) {
-    CurrencySelector.show(
-      context: buttonContext,
-      selectedCurrency: widget.currency,
-      onCurrencyChanged: (c) => widget.onCurrencyChanged?.call(c),
-    );
-  }
-
   // 弹窗
 
   void _onAddCash(String categoryId) => _openDialog<CashAccount>(
@@ -945,7 +934,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     totalsByType: _totalByType(widget.currency),
                     categories: _categories,
                     totalsByCategory: _totalByCategory(widget.currency),
-                    onCurrencyTap: _showCurrencyMenu,
                   ),
                 ),
                 SliverToBoxAdapter(

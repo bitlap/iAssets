@@ -159,6 +159,10 @@ void main() {
               builder: (ctx) => Column(
                 children: [
                   AnimatedHomeHeader(
+                    currencyAction: CurrencySelectorButton(
+                      currency: 'USD',
+                      onTap: (_) {},
+                    ),
                     page: 0,
                     analysisTitle: L10n.t('analysisTitle'),
                     stockTitle: L10n.t('tabStock'),

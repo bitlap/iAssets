@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/common/section_title.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -180,6 +181,10 @@ void main() {
                 child: Column(
                   children: [
                     AnimatedHomeHeader(
+                      currencyAction: CurrencySelectorButton(
+                        currency: 'USD',
+                        onTap: (_) {},
+                      ),
                       page: 0,
                       stockTitle: '股票',
                       cryptoTitle: '数字币',

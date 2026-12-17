@@ -62,11 +62,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: CryptoPage(
-            store: store,
-            currency: 'USD',
-            onCurrencyChanged: (_) {},
-          ),
+          body: CryptoPage(store: store, currency: 'USD'),
         ),
       ),
     );

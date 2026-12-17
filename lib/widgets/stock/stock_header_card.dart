@@ -9,7 +9,6 @@ import '../../utils/currency_util.dart';
 import '../../utils/profit_util.dart';
 import '../common/profit_chart.dart';
 import '../common/dialog_utils.dart';
-import '../common/currency_selector.dart';
 import '../common/app_ui.dart';
 import '../common/portfolio_summary_content.dart';
 import '../common/sensitive_text.dart';
@@ -34,8 +33,6 @@ class StockHeaderCard extends StatefulWidget {
   final double todayProfitPercent;
   final HoldingDividends holdingDividends;
   final double totalSellAmount;
-  final ValueChanged<String> onCurrencyChanged;
-  final VoidCallback? onCollapse;
 
   const StockHeaderCard({
     super.key,
@@ -54,8 +51,6 @@ class StockHeaderCard extends StatefulWidget {
     required this.todayProfitPercent,
     this.holdingDividends = const HoldingDividends(),
     required this.totalSellAmount,
-    required this.onCurrencyChanged,
-    this.onCollapse,
   });
 
   @override
@@ -63,15 +58,6 @@ class StockHeaderCard extends StatefulWidget {
 }
 
 class _StockHeaderCardState extends State<StockHeaderCard> {
-  void _toggleDropdown(BuildContext buttonContext) {
-    CurrencySelector.show(
-      context: buttonContext,
-      selectedCurrency: widget.selectedCurrency,
-      onCurrencyChanged: widget.onCurrencyChanged,
-      onOpen: widget.onCollapse,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return SummaryCardFrame(
@@ -83,7 +69,6 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
         usesExchangeRates:
             widget.usesExchangeRates ||
             widget.holdingDividends.usesExchangeRates,
-        currencyButton: _buildCurrencyButton(),
         onHelp: _showTotalAssetsHelpDialog,
         amount: widget.totalAssets.isFinite
             ? CurrencyUtil.formatMoney(
@@ -115,11 +100,6 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
       ),
     );
   }
-
-  Widget _buildCurrencyButton() => CurrencySelectorButton(
-    currency: widget.selectedCurrency,
-    onTap: _toggleDropdown,
-  );
 
   Widget _metrics() => LayoutBuilder(
     builder: (context, constraints) {

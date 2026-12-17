@@ -797,7 +797,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   Future<void> _performRefresh() async {
-    _collapseExpandedStock();
+    collapseExpandedStock();
 
     await StockDataManager.loadSettings();
     if (_dataDirty) await _saveAll();
@@ -965,7 +965,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   );
 
   void _onColumnTap(String column) {
-    _collapseExpandedStock();
+    collapseExpandedStock();
     setState(() {
       if (_sortColumn == column) {
         _sortAscending = !_sortAscending;
@@ -986,7 +986,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   /// 收缩已展开的股票卡片（仅收缩，不切换）
-  void _collapseExpandedStock() {
+  void collapseExpandedStock() {
     if (_expandedStockSymbol != null) {
       setState(() => _expandedStockSymbol = null);
     }
@@ -1125,7 +1125,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   void _showHistory() async {
-    _collapseExpandedStock();
+    collapseExpandedStock();
     final opened = await Navigator.push<bool>(
       context,
       MaterialPageRoute(builder: (_) => _historyPage()),
@@ -1404,7 +1404,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   Future<void> showAddStockMenu() async {
     if (!_canAddStock()) return;
-    _collapseExpandedStock();
+    collapseExpandedStock();
     final method = await showAddStockMethodSheet(context);
     if (!mounted || method == null) return;
     switch (method) {
@@ -1498,7 +1498,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   void showSearchStockDialog() {
     if (!_canAddStock()) return;
-    _collapseExpandedStock();
+    collapseExpandedStock();
     final existingSymbols = stocks.map((s) => s.symbol).toSet();
     showModalBottomSheet(
       context: context,
@@ -1543,7 +1543,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       if (_demo == null) await SettingsService.setDefaultCurrency(newCurrency);
       await widget.onCurrencyChanged?.call(newCurrency);
       if (!mounted) return;
-      _collapseExpandedStock();
+      collapseExpandedStock();
       setState(() => selectedCurrency = newCurrency);
       _markDirty();
       if (notify) CenterToast.saved(context);
@@ -1600,7 +1600,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Future<void> _showBackupDialog() async {
     if (_demo != null) return;
     if (!await ensurePro(context, reason: ProReason.backup) || !mounted) return;
-    _collapseExpandedStock();
+    collapseExpandedStock();
     showAppBottomSheet<void>(
       context: context,
       builder: (dialogContext) => BackupDialog(
@@ -1617,7 +1617,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 打开全屏设置页面
   void _showSettingsPage() {
     if (_demo != null) return;
-    _collapseExpandedStock();
+    collapseExpandedStock();
     Navigator.push<bool>(
       context,
       MaterialPageRoute<bool>(
@@ -1662,7 +1662,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final summary = _assetSummary;
     return GestureDetector(
       behavior: HitTestBehavior.deferToChild,
-      onTap: _collapseExpandedStock,
+      onTap: collapseExpandedStock,
       child: PortfolioPanes(
         onRefresh: _manualRefresh,
         controller: _scrollController,
@@ -1702,8 +1702,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   todayProfitPercent: todayProfitPercent,
                   holdingDividends: summary.holdingDividends,
                   totalSellAmount: summary.totalSellAmount,
-                  onCurrencyChanged: _onCurrencyChanged,
-                  onCollapse: _collapseExpandedStock,
                 ),
                 if (_hint case final hint?)
                   Padding(
