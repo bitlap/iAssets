@@ -1005,7 +1005,7 @@ const Map<String, String> stringsTh = {
   "analysisRetry": "ลองอีกครั้ง",
   "analysisNoEvents": "ไม่มีกิจกรรมในวันที่นี้",
   "analysisNoStocksHint": "เพิ่มหุ้นในแท็บหุ้นเพื่อดูการวิเคราะห์",
-  "analysisMonthly": "รายได้เงินปันผลรายเดือน",
+  "analysisMonthly": "รายรับรายเดือน",
   "analysisContribution": "การจ่ายเงินปันผล",
   "analysisCurrentRates":
       "สกุลเงินต่างประเทศใช้อัตราปัจจุบันที่มีอยู่ ไม่ใช่อัตราวันที่รับในอดีต",

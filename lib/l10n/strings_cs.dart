@@ -1024,7 +1024,7 @@ const Map<String, String> stringsCs = {
   "analysisNoEvents": "K tomuto datu nejsou žádné akce",
   "analysisNoStocksHint":
       "Přidejte akcii na kartě Akcie a zobrazte její analýzu.",
-  "analysisMonthly": "Měsíční dividendový příjem",
+  "analysisMonthly": "Měsíční příjem",
   "analysisContribution": "Příspěvek na dividendu",
   "analysisCurrentRates":
       "Cizí měny používají dostupné aktuální kurzy, nikoli historické kurzy k datu přijetí.",

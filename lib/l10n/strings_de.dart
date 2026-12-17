@@ -1050,7 +1050,7 @@ const Map<String, String> stringsDe = {
   "analysisNoEvents": "An diesem Datum gibt es keine Veranstaltungen",
   "analysisNoStocksHint":
       "Fügen Sie auf der Registerkarte „Aktien“ eine Aktie hinzu, um deren Analyse anzuzeigen.",
-  "analysisMonthly": "Monatliche Dividendenerträge",
+  "analysisMonthly": "Monatliche Einnahmen",
   "analysisContribution": "Dividendeneinlage",
   "analysisCurrentRates":
       "Für Fremdwährungen werden die verfügbaren aktuellen Kurse verwendet, nicht die historischen Kurse am Eingangsdatum.",

@@ -1021,7 +1021,7 @@ const Map<String, String> stringsHi = {
   "analysisNoEvents": "इस तिथि पर कोई कार्यक्रम नहीं",
   "analysisNoStocksHint":
       "किसी स्टॉक का विश्लेषण देखने के लिए उसे स्टॉक टैब में जोड़ें।",
-  "analysisMonthly": "मासिक लाभांश आय",
+  "analysisMonthly": "मासिक आय",
   "analysisContribution": "लाभांश योगदान",
   "analysisCurrentRates":
       "विदेशी मुद्राएँ उपलब्ध वर्तमान दरों का उपयोग करती हैं, ऐतिहासिक प्राप्ति-तिथि दरों का नहीं।",

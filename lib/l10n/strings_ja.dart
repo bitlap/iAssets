@@ -938,7 +938,7 @@ const Map<String, String> stringsJa = {
   "analysisRetry": "再試行",
   "analysisNoEvents": "この日付にはイベントはありません",
   "analysisNoStocksHint": "[株式] タブに株式を追加して、その分析を表示します。",
-  "analysisMonthly": "毎月の配当金収入",
+  "analysisMonthly": "月別収入",
   "analysisContribution": "配当貢献額",
   "analysisCurrentRates": "外国通貨では、過去の受取日レートではなく、利用可能な現在のレートが使用されます。",
   "analysisConcentration": "保有集中",

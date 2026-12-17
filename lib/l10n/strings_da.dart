@@ -1025,7 +1025,7 @@ const Map<String, String> stringsDa = {
   "analysisNoEvents": "Ingen begivenheder på denne dato",
   "analysisNoStocksHint":
       "Tilføj en aktie på fanen Aktier for at se dens analyse.",
-  "analysisMonthly": "Månedlig udbytteindkomst",
+  "analysisMonthly": "Månedlig indkomst",
   "analysisContribution": "Udbyttebidrag",
   "analysisCurrentRates":
       "Fremmede valutaer bruger tilgængelige aktuelle kurser, ikke historiske modtagelsesdatokurser.",

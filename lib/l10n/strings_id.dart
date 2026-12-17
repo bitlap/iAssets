@@ -1028,7 +1028,7 @@ const Map<String, String> stringsId = {
   "analysisNoEvents": "Tidak ada acara pada tanggal ini",
   "analysisNoStocksHint":
       "Tambahkan saham di tab Saham untuk melihat analisisnya.",
-  "analysisMonthly": "Pendapatan dividen bulanan",
+  "analysisMonthly": "Pendapatan bulanan",
   "analysisContribution": "Kontribusi dividen",
   "analysisCurrentRates":
       "Mata uang asing menggunakan kurs terkini yang tersedia, bukan kurs tanggal penerimaan historis.",

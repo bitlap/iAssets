@@ -1028,7 +1028,7 @@ const Map<String, String> stringsPl = {
   "analysisNoEvents": "Brak wydarzeń w tym dniu",
   "analysisNoStocksHint":
       "Dodaj akcje na karcie Akcje, aby wyświetlić ich analizę.",
-  "analysisMonthly": "Miesięczny dochód z dywidendy",
+  "analysisMonthly": "Miesięczny dochód",
   "analysisContribution": "Wkład w dywidendę",
   "analysisCurrentRates":
       "Waluty obce korzystają z dostępnych kursów bieżących, a nie historycznych kursów z dnia otrzymania.",

@@ -1027,7 +1027,7 @@ const Map<String, String> stringsTr = {
   "analysisNoEvents": "Bu tarihte etkinlik yok",
   "analysisNoStocksHint":
       "Analizini görüntülemek için Hisse Senetleri sekmesine bir hisse senedi ekleyin.",
-  "analysisMonthly": "Aylık temettü geliri",
+  "analysisMonthly": "Aylık gelir",
   "analysisContribution": "Temettü katkısı",
   "analysisCurrentRates":
       "Yabancı para birimleri, geçmişteki tahsilat tarihi kurlarını değil, mevcut cari kurları kullanır.",

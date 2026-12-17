@@ -1036,7 +1036,7 @@ const Map<String, String> stringsIt = {
   "analysisNoEvents": "Nessun evento in questa data",
   "analysisNoStocksHint":
       "Aggiungi un titolo nella scheda Azioni per visualizzarne l'analisi.",
-  "analysisMonthly": "Reddito mensile da dividendi",
+  "analysisMonthly": "Entrate mensili",
   "analysisContribution": "Contributo ai dividendi",
   "analysisCurrentRates":
       "Le valute estere utilizzano i tassi correnti disponibili, non i tassi storici relativi alla data di ricevimento.",

@@ -1014,7 +1014,7 @@ const Map<String, String> stringsBn = {
   "analysisRetry": "আবার চেষ্টা করুন",
   "analysisNoEvents": "এই তারিখে কোন ঘটনা নেই",
   "analysisNoStocksHint": "এর বিশ্লেষণ দেখতে স্টক ট্যাবে একটি স্টক যোগ করুন।",
-  "analysisMonthly": "মাসিক লভ্যাংশ আয়",
+  "analysisMonthly": "মাসিক আয়",
   "analysisContribution": "লভ্যাংশ অবদান",
   "analysisCurrentRates":
       "বিদেশী মুদ্রাগুলি উপলব্ধ বর্তমান হার ব্যবহার করে, ঐতিহাসিক প্রাপ্তি-তারিখের হার নয়।",

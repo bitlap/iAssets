@@ -1030,7 +1030,7 @@ const Map<String, String> stringsSv = {
   "analysisNoEvents": "Inga händelser det här datumet",
   "analysisNoStocksHint":
       "Lägg till en aktie på fliken Aktier för att se dess analys.",
-  "analysisMonthly": "Månatlig utdelningsinkomst",
+  "analysisMonthly": "Månadsinkomst",
   "analysisContribution": "Utdelningsbidrag",
   "analysisCurrentRates":
       "Utländska valutor använder tillgängliga aktuella kurser, inte historiska mottagningsdatum.",
