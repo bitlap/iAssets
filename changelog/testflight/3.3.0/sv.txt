@@ -1,5 +1,5 @@
-• Växla mellan USD och CNY på aktiesidan. Tryck på ”Utdelningar” och jämför det ursprungliga beloppet med det omräknade. Om valutorna är samma ska bara en rad visas.
-• Fäll ut utdelningshistoriken och kontrollera att varje belopp är centrerat i höjdled bredvid de två textraderna. Fäll ut avkastningsdiagrammet och byt period. Jämför avståndet ovanför och nedanför knapparna.
+• Jämför belopp och tider för affärer och utdelningar. Dölj beloppen och kontrollera att även avgifter och beräkningar döljs.
+• Byt språk i appen och öppna Stängda positioner. Kontrollera datumformatet och att klockslaget visar sekunder.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

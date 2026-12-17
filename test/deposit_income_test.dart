@@ -166,11 +166,11 @@ void main() {
     );
     final row = find.byType(DepositIncomeRow);
     expect(
-      find.descendant(of: row, matching: find.text(r'$150.00')),
+      find.descendant(of: row, matching: find.text('150.00')),
       findsOneWidget,
     );
     expect(
-      find.descendant(of: row, matching: find.text(r'$1,800.00')),
+      find.descendant(of: row, matching: find.text('1,800.00')),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
@@ -213,12 +213,22 @@ void main() {
         lessThan(tester.getTopLeft(interest).dx),
       );
       expect(
-        tester.getTopLeft(find.text(r'$150.00')).dy,
-        tester.getTopLeft(find.text(r'$3,600.00')).dy,
+        tester.getTopLeft(find.text('150.00')).dy,
+        tester.getTopLeft(find.text('3,600.00')).dy,
       );
       await tester.tap(brightness == Brightness.light ? interest : average);
       await tester.pumpAndSettle();
-      expect(find.byType(DepositIncomeSheet), findsOneWidget);
+      final sheet = find.byType(DepositIncomeSheet);
+      expect(sheet, findsOneWidget);
+      expect(
+        find.descendant(of: sheet, matching: find.text(r'$150.00')),
+        findsWidgets,
+      );
+      expect(
+        find.descendant(of: sheet, matching: find.text(r'$3,600.00')),
+        findsWidgets,
+      );
+      expect(find.text(r'$100,000.00 · 1.80%'), findsOneWidget);
       final note = find.text(L10n.t('depositIncomeNote'));
       expect(note, findsOneWidget);
       expect(
@@ -266,7 +276,7 @@ void main() {
     addTearDown(tester.view.reset);
     final large = example(DateTime.now())..principal = 100000000000;
     await tester.pumpWidget(host(header([large])));
-    final big = find.text(r'$1,800,000,000.00');
+    final big = find.text('1,800,000,000.00');
     expect(big, findsOneWidget);
     final row = find.byType(DepositIncomeRow);
     expect(

@@ -571,7 +571,7 @@ void main() {
                   name: '备用金',
                   colorSeed: 'x',
                   currency: 'CNY',
-                  amount: '100.00',
+                  amount: '¥100.00',
                   onTap: () {},
                   trailing: const Icon(Icons.more_horiz, size: 20),
                 ),
@@ -592,6 +592,8 @@ void main() {
             );
             continue;
           }
+          expect(find.text('¥100.00'), findsOneWidget);
+          expect(find.text('CNY'), findsNothing);
           final title = tester.getRect(find.text('备用金'));
           final line = tester.getRect(divider);
           final logo = tester.getRect(icon);
@@ -631,7 +633,7 @@ void main() {
                     name: 'Travel savings and emergency fund',
                     colorSeed: 'x',
                     currency: 'USD',
-                    amount: '123,456.00',
+                    amount: r'$123,456.00',
                     onTap: () {},
                     trailing: const Icon(Icons.more_horiz),
                   ),
@@ -649,7 +651,8 @@ void main() {
             1,
           ),
         );
-        expect(find.text('USD'), findsOneWidget);
+        expect(find.text(r'$123,456.00'), findsOneWidget);
+        expect(find.text('USD'), findsNothing);
         expect(find.byType(InstitutionIcon), findsOneWidget);
       }
     }

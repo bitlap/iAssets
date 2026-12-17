@@ -1,5 +1,5 @@
-• Vaihda osakesivulla valuuttaa Yhdysvaltain dollarin ja Kiinan juanin välillä. Napauta kohtaa ”Osingot” ja vertaa alkuperäistä summaa muunnettuun summaan. Jos valuutta on sama, vain yhden rivin pitäisi näkyä.
-• Laajenna osinkohistoria ja tarkista, että kukin summa on pystysuunnassa kahden viereisen tekstirivin keskellä. Laajenna tuottokaavio ja vaihda ajanjaksoa. Vertaa painikkeiden ylä- ja alapuolelle jäävää tilaa.
+• Vertaa kauppojen ja osinkojen summia ja kellonaikoja. Piilota summat ja tarkista, että myös kulut ja laskukaavat piiloutuvat.
+• Vaihda sovelluksen kieltä ja avaa Suljetut positiot. Tarkista päivämäärän muoto ja että kellonajassa näkyvät sekunnit.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

@@ -137,11 +137,23 @@ void main() {
       expect(find.byType(AppFilterDropdown<int>), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'tEst');
       await tester.pumpAndSettle();
-      final name = find.text('TEST company').first;
-      await tester.ensureVisible(name);
-      await tester.tap(name);
+      final timestamp = theme == Brightness.dark
+          ? '2026/3/3 14:05:37'
+          : '3/3/2026 2:05:37\u202fPM';
+      final closedAt = find.text(timestamp);
+      expect(closedAt, findsWidgets);
+      final arrow = find.byIcon(Icons.chevron_right).first;
+      await tester.ensureVisible(arrow);
+      expect(
+        tester.getCenter(arrow).dx,
+        greaterThan(tester.getTopRight(closedAt.first).dx),
+      );
+      await tester.tap(
+        theme == Brightness.dark ? arrow : find.text('TEST company').first,
+      );
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('closedDetails')), findsOneWidget);
+      expect(closedAt, findsOneWidget);
       expect(find.textContaining('76.00'), findsWidgets);
       hidden.value = true;
       await tester.pump();
@@ -170,6 +182,7 @@ void main() {
       expect(items.last.dividends, hasLength(1));
       await tester.tap(find.byIcon(Icons.more_horiz));
       await tester.pumpAndSettle();
+      expect(find.text('TEST · $timestamp'), findsOneWidget);
       await tester.tap(find.text(AppConfig.btnDelete));
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('closedDelete')), findsOneWidget);

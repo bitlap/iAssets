@@ -135,6 +135,8 @@ class L10n {
   static String get intlLocale {
     // 本地符号同步装载，独立组件首次格式化时也能使用默认语言。
     unawaited(_dateFormatting);
+    // intl 的繁中日期符号注册在 zh_TW，zh_Hant_TW 会回退到 zh。
+    if (currentLang == langZhHant) return 'zh_TW';
     return currentLocale.toString();
   }
 

@@ -1,5 +1,5 @@
-• Skift mellem USD og CNY på aktiesiden. Tryk på ”Udbytte”, og sammenlign det oprindelige beløb med det omregnede beløb. Hvis valutaerne er ens, skal der kun vises én linje.
-• Fold udbyttehistorikken ud, og tjek, at hvert beløb er centreret lodret ud for de to tekstlinjer. Fold afkastgrafen ud, og skift periode. Sammenlign afstanden over og under knapperne.
+• Sammenlign beløb og tidspunkter for handler og udbytter. Skjul beløbene, og tjek, at gebyrer og beregninger også skjules.
+• Skift sprog i appen, og åbn Lukkede positioner. Tjek datoformatet, og se efter, om tiden vises med sekunder.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

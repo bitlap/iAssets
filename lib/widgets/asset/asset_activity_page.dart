@@ -109,7 +109,10 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
   String _amount(Map<String, dynamic>? data) {
     if (data == null) return '—';
     final asset = AssetBase.fromJson(data);
-    return '${CurrencyUtil.formatDecimal(AssetCalculator.getAssetValue(asset, asset.currency), grouped: true)} ${asset.currency}';
+    return CurrencyUtil.formatMoney(
+      AssetCalculator.getAssetValue(asset, asset.currency),
+      asset.currency,
+    );
   }
 
   String _category(Map<String, dynamic> data) {
@@ -519,22 +522,15 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
       ).format(DateTime.parse(value as String));
     }
     if (value is num) {
-      final unit = key == 'annualRate'
-          ? '%'
-          : key == 'principal' || key == 'nav'
-          ? ' $currency'
-          : '';
-      final digits = switch (key) {
-        'shares' || 'nav' => 4,
-        'durationMonths' => 0,
-        _ => 2,
+      final number = value.toDouble();
+      return switch (key) {
+        'principal' => CurrencyUtil.formatMoney(number, currency),
+        'nav' => CurrencyUtil.formatMoney(number, currency, digits: 4),
+        'annualRate' => '${CurrencyUtil.formatDecimal(number)}%',
+        'shares' => CurrencyUtil.formatDecimal(number, digits: 4),
+        'durationMonths' => CurrencyUtil.formatDecimal(number, digits: 0),
+        _ => CurrencyUtil.formatDecimal(number),
       };
-      final number = CurrencyUtil.formatDecimal(
-        value.toDouble(),
-        digits: digits,
-        grouped: key == 'principal' || key == 'nav' || key == 'balance',
-      );
-      return '$number$unit';
     }
     return value.toString();
   }

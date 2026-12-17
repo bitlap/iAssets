@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import '../../utils/date_time_util.dart';
 import '../../l10n/l10n.dart';
 import '../../models/asset_account.dart';
 import '../../services/deposit_reminders.dart';
@@ -13,13 +13,10 @@ import '../common/app_ui.dart';
 import '../common/dialog_utils.dart';
 import 'asset_style.dart';
 
-String _day(DateTime d) => DateFormat.yMd(L10n.intlLocale).format(d);
 String _name(TimeDeposit d) => d.name.isEmpty ? L10n.t('timeDeposit') : d.name;
 String _lead(int days) => days == 0
     ? L10n.t('activityDisabled')
     : CurrencyUtil.formatDecimal(days.toDouble(), digits: 0);
-String _time(BuildContext context, int minutes) =>
-    TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(context);
 const _gap = SizedBox(height: AppLayout.sectionGap);
 Widget _toggle(bool value, ValueChanged<bool>? change) => Switch.adaptive(
   value: value,
@@ -111,7 +108,8 @@ Future<void> showDepositReminder(
           return AppActionSheet(
             detail: true,
             title: L10n.t('reminderTitle'),
-            subtitle: '${_name(deposit)} · ${_day(deposit.endDate)}',
+            subtitle:
+                '${_name(deposit)} · ${AppDateTime.date(deposit.endDate)}',
             footer: confirmButton(
               text: L10n.t('btnSave'),
               bgColor: AppColors.primaryButton,
@@ -175,7 +173,7 @@ Future<void> showDepositReminder(
                             : times
                                   .map(
                                     (a) =>
-                                        '${_day(a.time)} ${_time(context, preview.minutes)}',
+                                        '${AppDateTime.date(a.time)} ${AppDateTime.timeOfDay(preview.minutes)}',
                                   )
                                   .join(' · '),
                       );
@@ -369,11 +367,18 @@ class _ReminderPageState extends State<ReminderPage>
                         detailOption(
                           Icons.schedule,
                           L10n.t('reminderTime'),
-                          value: _time(context, s.minutes),
+                          value: AppDateTime.timeOfDay(s.minutes),
                           color: Colors.deepPurpleAccent,
                           tap: () async {
                             final time = await showTimePicker(
                               context: context,
+                              builder: (context, child) => MediaQuery(
+                                data: MediaQuery.of(context).copyWith(
+                                  alwaysUse24HourFormat:
+                                      AppDateTime.uses24HourFormat,
+                                ),
+                                child: child!,
+                              ),
                               initialTime: TimeOfDay(
                                 hour: s.minutes ~/ 60,
                                 minute: s.minutes % 60,
@@ -416,11 +421,13 @@ class _ReminderPageState extends State<ReminderPage>
                               Icons.savings_outlined,
                               _name(a.deposit),
                               color: AssetStyle.deposit,
-                              subtitle: L10n.t(
-                                'depositMaturityDate',
-                              ).replaceAll('{date}', _day(a.deposit.endDate)),
+                              subtitle: L10n.t('depositMaturityDate')
+                                  .replaceAll(
+                                    '{date}',
+                                    AppDateTime.date(a.deposit.endDate),
+                                  ),
                               value:
-                                  '${_day(a.time)} ${_time(context, s.minutes)}',
+                                  '${AppDateTime.date(a.time)} ${AppDateTime.timeOfDay(s.minutes)}',
                               tap: () async {
                                 await showDepositReminder(context, a.deposit);
                                 if (mounted) _load();
@@ -447,7 +454,7 @@ class _ReminderPageState extends State<ReminderPage>
                                       .map((a) => a.deposit.endDate),
                           ),
                           control: Text(
-                            _time(context, s.minutes),
+                            AppDateTime.timeOfDay(s.minutes),
                             style: TextStyles.caption,
                           ),
                         ),

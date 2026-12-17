@@ -219,7 +219,12 @@ void main() {
         L10n.applyLanguage(entry.key);
         expect(L10n.currentLang, entry.key);
         expect(L10n.currentLocale, entry.value.locale);
-        expect(Intl.defaultLocale, entry.value.locale.toString());
+        expect(
+          Intl.defaultLocale,
+          entry.key == L10n.langZhHant
+              ? 'zh_TW'
+              : entry.value.locale.toString(),
+        );
         L10n.deviceLocale = entry.value.locale;
         L10n.applyLanguage(L10n.langSystem);
         expect(L10n.currentLang, entry.key);

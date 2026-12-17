@@ -29,7 +29,7 @@ class DepositIncomeRow extends StatelessWidget {
     children: [
       Text(label, style: TextStyles.caption),
       SensitiveText(
-        CurrencyUtil.formatMoney(amount, summary.currency),
+        CurrencyUtil.formatDecimal(amount, grouped: true),
         fitWidth: true,
         style: TextStyles.valueMedium,
       ),
@@ -162,7 +162,7 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
             style: TextStyles.subtitle,
           ),
           SensitiveText(
-            '${CurrencyUtil.formatMoney(d.principal, d.currency)} ${d.currency} · ${CurrencyUtil.formatCompact(d.annualRate)}%',
+            '${CurrencyUtil.formatMoney(d.principal, d.currency)} · ${CurrencyUtil.formatCompact(d.annualRate)}%',
             style: TextStyles.caption,
           ),
           Text(

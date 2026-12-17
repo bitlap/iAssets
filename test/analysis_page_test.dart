@@ -219,9 +219,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('income-review')));
     await tester.pumpAndSettle();
     final sheet = find.byType(AppFormSheet);
-    String britishDate(DateTime d) =>
-        "${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}";
-    expect(find.text('到期日 ${britishDate(terms.first.date)}'), findsOneWidget);
+    String chineseDate(DateTime d) => '${d.year}/${d.month}/${d.day}';
+    expect(find.text('到期日 ${chineseDate(terms.first.date)}'), findsOneWidget);
     final tall = tester.getSize(sheet).height;
     expect(tall, closeTo(800 * .85, 1));
     final pill = find.widgetWithText(FilterPill, '股息');
@@ -251,7 +250,7 @@ void main() {
     await tester.tap(pill);
     await tester.pumpAndSettle();
     expect(tester.getSize(sheet).height, lessThan(tall / 2));
-    expect(find.text('派息日 ${britishDate(day(-45))}'), findsOneWidget);
+    expect(find.text('派息日 ${chineseDate(day(-45))}'), findsOneWidget);
     checkNote();
     expect(
       find.descendant(of: sheet, matching: find.text('TEST company')),

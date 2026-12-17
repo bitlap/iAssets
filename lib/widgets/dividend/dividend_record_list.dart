@@ -1,6 +1,6 @@
 import '../../utils/date_time_util.dart';
 import 'package:flutter/material.dart';
-import '../../l10n/l10n.dart';
+import 'dividend_record_text.dart';
 import '../../models/stock_model.dart';
 import '../common/app_colors.dart';
 import '../../config/app_config.dart';
@@ -12,13 +12,8 @@ import '../common/empty_state_widget.dart';
 /// 展开的股息记录列表
 class DividendRecordList extends StatelessWidget {
   final List<DividendRecord> records;
-  final String currency;
 
-  const DividendRecordList({
-    super.key,
-    required this.records,
-    required this.currency,
-  });
+  const DividendRecordList({super.key, required this.records});
 
   @override
   Widget build(BuildContext context) {
@@ -35,9 +30,7 @@ class DividendRecordList extends StatelessWidget {
       children: [
         const AppDivider(height: 0.5),
         const SizedBox(height: 4),
-        ...sorted.map(
-          (r) => _DividendRecordItem(record: r, currency: currency),
-        ),
+        ...sorted.map((r) => _DividendRecordItem(record: r)),
       ],
     );
   }
@@ -46,9 +39,8 @@ class DividendRecordList extends StatelessWidget {
 /// 单条股息记录
 class _DividendRecordItem extends StatelessWidget {
   final DividendRecord record;
-  final String currency;
 
-  const _DividendRecordItem({required this.record, required this.currency});
+  const _DividendRecordItem({required this.record});
 
   @override
   Widget build(BuildContext context) {
@@ -82,9 +74,7 @@ class _DividendRecordItem extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       SensitiveText(
-                        record.receivedAmount != null
-                            ? L10n.t('dividendReceivedAmount')
-                            : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
+                        dividendRecordDetail(record),
                         style: TextStyles.caption,
                       ),
                     ],
@@ -97,7 +87,11 @@ class _DividendRecordItem extends StatelessWidget {
           Expanded(
             flex: 2,
             child: SensitiveText(
-              '${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, compact: true)} ${record.currency}',
+              CurrencyUtil.formatMoney(
+                record.afterTaxAmount,
+                record.currency,
+                compact: true,
+              ),
               textAlign: TextAlign.end,
               fitWidth: true,
               style: TextStyles.whiteBold12.copyWith(color: AppColors.warning),

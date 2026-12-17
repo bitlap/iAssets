@@ -242,31 +242,40 @@ class _HistoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = position;
     final s = p.stock;
-    final identity = Row(
+    final identity = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppLayout.listItemGap,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(10),
-          child: SizedBox.square(dimension: 36, child: StockLogo(stock: s)),
+        Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: SizedBox.square(dimension: 36, child: StockLogo(stock: s)),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppLayout.listItemGap,
+                children: [
+                  Text(
+                    s.companyName,
+                    style: TextStyles.subtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    '${s.symbol} · ${s.currency}',
+                    style: TextStyles.caption,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppLayout.listItemGap,
-            children: [
-              Text(
-                s.companyName,
-                style: TextStyles.subtitle,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Text('${s.symbol} · ${s.currency}', style: TextStyles.caption),
-              Text(
-                AppDateTime.date(p.sale.date.toLocal()),
-                style: TextStyles.caption,
-              ),
-            ],
-          ),
+        Text(
+          AppDateTime.timestamp(p.sale.date, seconds: true),
+          style: TextStyles.caption,
         ),
       ],
     );
@@ -301,21 +310,33 @@ class _HistoryCard extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: LayoutBuilder(
-            builder: (context, c) =>
-                c.maxWidth < MediaQuery.textScalerOf(context).scale(300)
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 8,
-                    children: [identity, amounts],
-                  )
-                : Row(
-                    spacing: 8,
-                    children: [
-                      Expanded(child: identity),
-                      Expanded(child: amounts),
-                    ],
-                  ),
+          child: Row(
+            spacing: 4,
+            children: [
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, c) =>
+                      c.maxWidth < MediaQuery.textScalerOf(context).scale(290)
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: 8,
+                          children: [identity, amounts],
+                        )
+                      : Row(
+                          spacing: 8,
+                          children: [
+                            Expanded(flex: 5, child: identity),
+                            Expanded(flex: 7, child: amounts),
+                          ],
+                        ),
+                ),
+              ),
+              Icon(
+                Icons.chevron_right,
+                size: 18,
+                color: AppColors.textSecondary,
+              ),
+            ],
           ),
         ),
       ),
@@ -410,7 +431,7 @@ class _DetailState extends State<_Detail> {
       builder: (ctx) => AppActionSheet(
         title: L10n.t('closedDetails'),
         subtitle:
-            '${_position.stock.symbol} · ${AppDateTime.date(_position.sale.date.toLocal())}',
+            '${_position.stock.symbol} · ${AppDateTime.timestamp(_position.sale.date, seconds: true)}',
         child: AppSheetAction(
           icon: Icons.delete_outline,
           title: AppConfig.btnDelete,
@@ -519,7 +540,7 @@ class _DetailState extends State<_Detail> {
                   _line(
                     'closedDate',
                     Text(
-                      AppDateTime.timestamp(p.sale.date),
+                      AppDateTime.timestamp(p.sale.date, seconds: true),
                       style: TextStyles.body13,
                       textAlign: TextAlign.end,
                     ),

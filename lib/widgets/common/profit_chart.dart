@@ -1,3 +1,4 @@
+import 'app_popup_menu.dart';
 import 'dart:async';
 import '../../services/icloud_storage.dart';
 import '../../services/serde/reliable_profit_store.dart';
@@ -306,13 +307,10 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         SizedBox(
           width: 48,
           height: 28,
-          child: PopupMenuButton<VoidCallback>(
+          child: AppPopupMenuButton<VoidCallback>(
             key: const ValueKey('profit-corrections'),
             tooltip:
                 '${StockConfig.profitChartTitle} · ${L10n.t('opMoreActions')}',
-            position: PopupMenuPosition.under,
-            color: AppColors.surfaceMenu,
-            padding: EdgeInsets.zero,
             menuPadding: const EdgeInsets.symmetric(vertical: 4),
             constraints: appTextMenuConstraints(context, labels, style),
             onOpened: () {

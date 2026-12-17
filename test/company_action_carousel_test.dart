@@ -105,6 +105,7 @@ void main() {
         announcement(),
         () => tapped = 'dividend',
       );
+      expect(b.title, endsWith(r'$0.2500'));
       Future<void> show(List<CompanyActionItem> items) => tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.data(Brightness.light),
@@ -240,6 +241,9 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        if (sheet is DividendAnnouncementSheet) {
+          expect(find.text(r'$0.2500'), findsOneWidget);
+        }
         expect(find.byType(CompanyActionForm), findsOneWidget);
         expect(find.byType(CompanyActionPanel), findsWidgets);
         expect(find.byType(CompanyActionRow), findsWidgets);

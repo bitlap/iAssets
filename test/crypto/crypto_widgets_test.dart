@@ -985,12 +985,18 @@ void main() {
         expect(tester.takeException(), isNull, reason: 'currency changed');
         expect(currency, 'CNY');
         expect(find.byType(CurrencySelectorButton), findsOneWidget);
-        await tester.ensureVisible(find.byTooltip(L10n.t('opMoreActions')));
-        await tester.tap(find.byTooltip(L10n.t('opMoreActions')));
+        final trigger = find.byTooltip(L10n.t('opMoreActions'));
+        await tester.ensureVisible(trigger);
+        final anchor = tester.getRect(trigger);
+        await tester.tap(trigger);
         await tester.pumpAndSettle();
         expect(find.text(L10n.t('cryptoRemoveConfirm')), findsNothing);
         final remove = find.text(L10n.t('cryptoRemove'));
         final item = tester.getRect(find.byType(PopupMenuItem<String>));
+        expect(
+          item.bottom <= anchor.top - 4 || item.top >= anchor.bottom + 4,
+          isTrue,
+        );
         final label = tester.getRect(remove);
         expect(label.left - item.left, closeTo(12, 1));
         expect(item.right - label.right, closeTo(12, 1));

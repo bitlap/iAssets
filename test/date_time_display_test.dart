@@ -48,60 +48,61 @@ void main() {
     expect(formatRefreshTime(local), '2026/12/11 15:07');
   });
 
-  test('首页时间区分本地当天和跨日，尊重设备地区及 24 小时设置', () {
-    final initial = L10n.deviceLocale;
-    addTearDown(() => L10n.deviceLocale = initial);
-    L10n.applyLanguage('zh');
-    L10n.deviceLocale = const Locale('en', 'US');
-    final time = DateTime(2026, 12, 17, 15, 7).toUtc();
-    final today = DateTime(2026, 12, 17, 19);
-    final nextDay = DateTime(2026, 12, 18);
-    expect(
-      AppDateTime.headerTime(time, use24Hour: false, now: today),
-      DateFormat.jm('en_US').format(time.toLocal()),
-    );
-    expect(AppDateTime.headerTime(time, use24Hour: true, now: today), '15:07');
-    expect(
-      AppDateTime.headerTime(time, use24Hour: true, now: nextDay),
-      '12/17/2026 15:07',
-    );
-    L10n.deviceLocale = const Locale('zh', 'GB');
-    expect(
-      AppDateTime.headerTime(time, use24Hour: false, now: nextDay),
-      '17/12/2026 15:07',
-    );
-  });
-
-  test('待核对按设备地区显示业务日期，界面语言和时区不改变年月日', () {
+  test('首页、记录和提醒按应用语言显示，同一天省略日期，跨日保留日期', () {
     final previous = L10n.deviceLocale;
     addTearDown(() => L10n.deviceLocale = previous);
+    final local = DateTime(2026, 12, 17, 15, 7);
+    final instant = local.toUtc();
+    final nextDay = DateTime(2026, 12, 18);
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      final clock = DateFormat.jm(L10n.intlLocale).format(local);
+      final full = DateFormat.yMd(L10n.intlLocale).add_jm().format(local);
+      for (final device in [
+        const Locale('en', 'GB'),
+        const Locale('zh', 'CN'),
+      ]) {
+        L10n.deviceLocale = device;
+        expect(
+          AppDateTime.headerTime(instant, now: local),
+          clock,
+          reason: language,
+        );
+        expect(
+          AppDateTime.headerTime(instant, now: nextDay),
+          full,
+          reason: language,
+        );
+        expect(AppDateTime.timeOfDay(15 * 60 + 7), clock, reason: language);
+        expect(
+          AppDateTime.uses24HourFormat,
+          !DateFormat.jm(L10n.intlLocale).pattern!.contains('a'),
+          reason: language,
+        );
+      }
+    }
+  });
+
+  test('设备地区不覆盖简中、繁中和英文的日期顺序与时制', () {
+    final previous = L10n.deviceLocale;
+    addTearDown(() => L10n.deviceLocale = previous);
+    L10n.deviceLocale = const Locale('en', 'GB');
+    final instant = DateTime(2026, 12, 17, 15, 7);
+    final nextDay = DateTime(2026, 12, 18);
     L10n.applyLanguage('zh');
-    final date = DateTime.utc(2026, 12, 17, 23, 59);
-    for (final (device, expected) in [
-      (const Locale('zh', 'CN'), '2026/12/17'),
-      (const Locale('en', 'US'), '12/17/2026'),
-      (const Locale('en', 'GB'), '17/12/2026'),
-      (const Locale('zh', 'GB'), '17/12/2026'),
-      (const Locale('de', 'DE'), '17.12.2026'),
-      (const Locale('zh', 'DE'), '17.12.2026'),
-      (const Locale('en', 'JP'), '2026/12/17'),
-      (
-        const Locale.fromSubtags(
-          languageCode: 'zh',
-          scriptCode: 'Hant',
-          countryCode: 'HK',
-        ),
-        DateFormat.yMd('zh_HK').format(date),
-      ),
-      (const Locale('zz', 'ZZ'), '2026/12/17'),
-    ]) {
-      L10n.deviceLocale = device;
+    expect(AppDateTime.headerTime(instant, now: nextDay), '2026/12/17 15:07');
+    L10n.applyLanguage('zh_Hant');
+    expect(AppDateTime.headerTime(instant, now: nextDay), '2026/12/17 下午3:07');
+    for (final language in ['en', L10n.langSystem]) {
+      L10n.applyLanguage(language);
       expect(
-        AppDateTime.regionalDate(date),
-        expected,
-        reason: device.toString(),
+        AppDateTime.headerTime(instant, now: nextDay),
+        '12/17/2026 3:07\u202fPM',
       );
-      expect(AppDateTime.date(date), '2026/12/17');
+      expect(
+        AppDateTime.date(DateTime.utc(2026, 12, 17, 23, 59)),
+        '12/17/2026',
+      );
     }
   });
 

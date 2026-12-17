@@ -6,12 +6,33 @@ import 'support/core_fixtures.dart';
 import 'package:assets/models/calculator_models.dart';
 import 'package:assets/widgets/dividend/dividend_header.dart';
 import 'package:assets/widgets/dividend/dividend_record_list.dart';
+import 'package:assets/widgets/records/record_card_sizing.dart';
 import 'package:assets/widgets/dividend/dividend_stock_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('股票和分析的自定义派息税率显示一致，保留准确的税后比例', (tester) async {
+    for (final (rate, factor) in [
+      (0.0, '1.0'),
+      (.07, '0.93'),
+      (.33, '0.67'),
+      (.12345, '0.87655'),
+      (1.0, '0.0'),
+    ]) {
+      final row = dividend(tax: rate);
+      final expected = '10.0000 × 1.0000 × $factor';
+      expect(RecordCardContent.dividend(stock(), row).detail, expected);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: DividendRecordList(records: [row])),
+        ),
+      );
+      expect(find.text(expected), findsOneWidget);
+    }
+  });
+
   testWidgets('展开的派息金额靠尾端对齐，并与日期及说明整体垂直居中', (tester) async {
     tester.view.physicalSize = const Size(320, 600);
     tester.view.devicePixelRatio = 1;
@@ -36,17 +57,14 @@ void main() {
           home: Scaffold(
             body: MediaQuery(
               data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
-              child: DividendRecordList(
-                currency: 'USD',
-                records: [received, calculated],
-              ),
+              child: DividendRecordList(records: [received, calculated]),
             ),
           ),
         ),
       );
       await tester.pumpAndSettle();
-      final usd = tester.getRect(find.text(r'$2.37 USD'));
-      final hkd = tester.getRect(find.text(r'HK$9,870.00 HKD'));
+      final usd = tester.getRect(find.text(r'$2.37'));
+      final hkd = tester.getRect(find.text(r'HK$9,870.00'));
       for (final (record, detail, amount) in [
         (received, find.text(L10n.t('dividendReceivedAmount')), usd),
         (calculated, find.textContaining('987.0000'), hkd),

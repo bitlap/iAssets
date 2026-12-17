@@ -1,3 +1,4 @@
+import 'app_popup_menu.dart';
 import 'app_borders.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
@@ -46,12 +47,7 @@ BoxConstraints _currencyMenuConstraints(BuildContext context) => BoxConstraints(
   maxHeight: MediaQuery.sizeOf(context).height * .45,
 );
 
-ShapeBorder _currencyMenuShape() => RoundedRectangleBorder(
-  borderRadius: BorderRadius.circular(12),
-  side: BorderSide(color: AppColors.overlayBorder, width: AppBorders.width),
-);
-
-/// 从货币按钮下方展开，返回和点击遮罩均只关闭菜单。
+/// 优先从货币按钮下方展开，返回和点击遮罩均只关闭菜单。
 class CurrencySelector {
   static Future<void> show({
     required BuildContext context,
@@ -59,21 +55,9 @@ class CurrencySelector {
     required ValueChanged<String> onCurrencyChanged,
     VoidCallback? onOpen,
   }) async {
-    final overlay =
-        Navigator.of(context).overlay!.context.findRenderObject()! as RenderBox;
-    final button = context.findRenderObject()! as RenderBox;
-    final rect =
-        button.localToGlobal(Offset.zero, ancestor: overlay) & button.size;
     onOpen?.call();
-    final currency = await showMenu<String>(
+    final currency = await showAppMenu<String>(
       context: context,
-      position: RelativeRect.fromRect(
-        Rect.fromLTWH(rect.left, rect.bottom + 4, rect.width, 0),
-        Offset.zero & overlay.size,
-      ),
-      color: AppColors.surfaceMenu,
-      surfaceTintColor: Colors.transparent,
-      shape: _currencyMenuShape(),
       constraints: _currencyMenuConstraints(context),
       items: _currencyItems(selectedCurrency),
     );
@@ -141,12 +125,8 @@ class CompactCurrencySelector extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => PopupMenuButton<String>(
+  Widget build(BuildContext context) => AppPopupMenuButton<String>(
     tooltip: StockConfig.assetSelectCurrency,
-    position: PopupMenuPosition.under,
-    color: AppColors.surfaceMenu,
-    surfaceTintColor: Colors.transparent,
-    shape: _currencyMenuShape(),
     constraints: _currencyMenuConstraints(context),
     onSelected: onChanged,
     itemBuilder: (_) => _currencyItems(currency),

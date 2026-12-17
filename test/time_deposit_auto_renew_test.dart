@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_popup_menu.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -329,7 +330,7 @@ void main() {
       await settleStorage(tester);
       await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(PopupMenuButton<Object>));
+      await tester.tap(find.byType(AppPopupMenuButton<Object>));
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('reminderTitle')), findsOneWidget);
       expect(find.text(L10n.t('depositRollover')), findsNothing);

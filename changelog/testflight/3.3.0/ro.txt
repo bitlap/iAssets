@@ -1,5 +1,5 @@
-• Comutați între USD și CNY pe pagina de acțiuni. Atingeți „Dividende” și comparați suma inițială cu cea convertită. Dacă monedele coincid, trebuie să apară un singur rând.
-• Extindeți istoricul dividendelor și verificați dacă fiecare sumă este centrată vertical lângă cele două rânduri de text. Extindeți graficul de randament și schimbați perioada. Comparați spațiile de deasupra și de dedesubtul butoanelor.
+• Comparați sumele și orele din istoricul tranzacțiilor și al dividendelor. Ascundeți sumele și verificați dacă dispar și comisioanele și calculele.
+• Schimbați limba aplicației și deschideți pozițiile închise. Verificați formatul datei și dacă ora include secundele.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

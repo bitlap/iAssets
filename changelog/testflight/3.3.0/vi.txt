@@ -1,5 +1,5 @@
-• Trên trang cổ phiếu, chuyển đổi giữa USD và CNY. Chạm vào “Cổ tức” và kiểm tra số tiền gốc cùng số tiền quy đổi. Nếu trùng loại tiền, chỉ một dòng sẽ hiển thị.
-• Mở rộng lịch sử cổ tức và kiểm tra xem mỗi số tiền có được căn giữa theo chiều dọc so với hai dòng chữ bên cạnh không. Mở rộng biểu đồ lợi nhuận và đổi khoảng thời gian để kiểm tra khoảng cách trên và dưới các nút.
+• So sánh số tiền và thời gian trong lịch sử giao dịch và cổ tức. Ẩn số tiền và kiểm tra xem phí và công thức tính có được ẩn theo không.
+• Đổi ngôn ngữ ứng dụng rồi mở các vị thế đã đóng. Kiểm tra định dạng ngày và xác nhận thời gian hiển thị cả giây.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

@@ -65,7 +65,7 @@ void main() {
     expect(top.dy, 52);
     await tester.tap(find.text('股票'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('最近更新 09/12/2026 21:30'), findsOneWidget);
+    expect(find.textContaining('最近更新 2026/12/9 21:30'), findsOneWidget);
     expect(tester.getTopLeft(summary), top);
     await tester.tap(find.byIcon(Icons.schedule_rounded));
     await tester.pumpAndSettle();

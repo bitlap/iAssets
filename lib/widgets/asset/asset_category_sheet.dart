@@ -1,3 +1,4 @@
+import '../common/app_popup_menu.dart';
 import '../common/app_borders.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/app_menu_layout.dart';
@@ -240,16 +241,13 @@ class _CategorySheetState extends State<_CategorySheet> {
       ),
       trailing: category.isBuiltIn
           ? null
-          : PopupMenuButton<String>(
+          : AppPopupMenuButton<String>(
               tooltip: AssetConfig.categoryManage,
-              color: AppColors.surfaceMenu,
               icon: Icon(
                 Icons.more_horiz,
                 size: 18,
                 color: AppColors.textSecondary,
               ),
-              iconSize: 18,
-              padding: EdgeInsets.zero,
               menuPadding: const EdgeInsets.symmetric(vertical: 4),
               constraints: appTextMenuConstraints(context, [
                 AssetConfig.categoryRename,
@@ -375,19 +373,10 @@ Widget _templateRegionMenu({
   required String value,
   required ValueChanged<String> onSelected,
 }) => LayoutBuilder(
-  builder: (context, constraints) => PopupMenuButton<String>(
+  builder: (context, constraints) => AppPopupMenuButton<String>(
     key: const ValueKey('asset-template-region-selector'),
     tooltip: AssetConfig.categoryRegion,
-    initialValue: value,
-    position: PopupMenuPosition.under,
-    offset: const Offset(0, 4),
     constraints: appFieldMenuConstraints(context, constraints.maxWidth),
-    color: AppColors.surfaceMenu,
-    surfaceTintColor: Colors.transparent,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(12),
-      side: BorderSide(color: AppColors.overlayBorder, width: AppBorders.width),
-    ),
     onSelected: onSelected,
     itemBuilder: (context) => [
       for (final region in ['global', 'US', 'HK', 'CN'])

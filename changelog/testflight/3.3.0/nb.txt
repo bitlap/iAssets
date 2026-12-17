@@ -1,5 +1,5 @@
-• Bytt mellom USD og CNY på aksjesiden. Trykk på «Utbytte» og sammenlign det opprinnelige beløpet med det omregnede beløpet. Når valutaene er like, skal bare én linje vises.
-• Utvid utbyttehistorikken og sjekk at hvert beløp er sentrert i høyden ved siden av de to tekstlinjene. Utvid avkastningsgrafen og bytt periode. Sammenlign avstanden over og under knappene.
+• Sammenlign beløp og klokkeslett for handler og utbytte. Skjul beløpene og sjekk at gebyrer og beregninger også skjules.
+• Bytt språk i appen og åpne Lukkede posisjoner. Kontroller datoformatet og at klokkeslettet viser sekunder.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

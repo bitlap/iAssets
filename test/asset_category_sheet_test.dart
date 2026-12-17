@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_popup_menu.dart';
 import 'package:assets/config/asset_config.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -57,10 +58,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Time Deposit'), findsOneWidget);
       expect(find.text('定期存款'), findsNothing);
-      expect(find.byType(PopupMenuButton<String>), findsNWidgets(2));
+      expect(find.byType(AppPopupMenuButton<String>), findsNWidgets(2));
       for (final label in ['Property', 'My category']) {
         final index = label == 'Property' ? 0 : 1;
-        final menu = find.byType(PopupMenuButton<String>).at(index);
+        final menu = find.byType(AppPopupMenuButton<String>).at(index);
         await tester.ensureVisible(menu);
         await tester.tap(menu);
         await tester.pumpAndSettle();

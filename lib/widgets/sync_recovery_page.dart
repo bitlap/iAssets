@@ -275,7 +275,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         spacing: AppLayout.listItemGap,
         children: [
           Text(
-            '${position.stock.companyName} · ${AppDateTime.timestamp(position.sale.date)}',
+            '${position.stock.companyName} · ${AppDateTime.timestamp(position.sale.date, seconds: true)}',
             style: TextStyles.body13,
           ),
           SensitiveText(

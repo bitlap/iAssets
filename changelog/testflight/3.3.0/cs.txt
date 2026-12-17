@@ -1,5 +1,5 @@
-• Na stránce akcií přepínejte mezi USD a CNY. Klepněte na „Dividendy“ a porovnejte původní a přepočtenou částku. Pokud jsou měny stejné, měl by se zobrazit jen jeden řádek.
-• Rozbalte historii dividend a zkontrolujte, že je každá částka svisle vystředěná vedle dvou řádků textu. Rozbalte graf výnosnosti a změňte období. Porovnejte mezery nad tlačítky a pod nimi.
+• Porovnejte částky a časy u obchodů a dividend. Skryjte částky a ověřte, že zmizí i poplatky a výpočty.
+• Změňte jazyk aplikace a otevřete uzavřené pozice. Zkontrolujte formát data a zobrazení sekund v čase.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

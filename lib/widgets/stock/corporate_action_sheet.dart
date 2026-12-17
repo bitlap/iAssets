@@ -24,10 +24,7 @@ class CorporateActionSheet extends StatefulWidget {
   final CorporateAction event;
   final Future<void> Function(bool applied) onResolve;
   final DateTime? now;
-  final bool readOnly;
   final bool sourceConflict;
-  final bool handled;
-  final DateTime? recordedAt;
   const CorporateActionSheet({
     super.key,
     required this.stock,
@@ -35,10 +32,7 @@ class CorporateActionSheet extends StatefulWidget {
     required this.event,
     required this.onResolve,
     this.now,
-    this.readOnly = false,
     this.sourceConflict = false,
-    this.handled = false,
-    this.recordedAt,
   });
   @override
   State<CorporateActionSheet> createState() => _CorporateActionSheetState();
@@ -74,19 +68,13 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
           _row(L10n.t('corporateEffectiveDate'), AppDateTime.date(event.date)),
           _row(L10n.t('analysisSource'), event.source),
           Text(
-            L10n.t(
-              widget.readOnly
-                  ? (widget.handled ? 'corporateHandled' : 'operationCompleted')
-                  : due
-                  ? 'corporateDue'
-                  : 'corporateUpcoming',
-            ),
+            L10n.t(due ? 'corporateDue' : 'corporateUpcoming'),
             style: TextStyles.caption,
           ),
         ],
       ),
       const SizedBox(height: AppLayout.sectionGap),
-      if (!widget.readOnly && !_handled && !review) ...[
+      if (!_handled && !review) ...[
         DetailPanel(
           children: [
             _row(
@@ -103,12 +91,8 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
         ),
         const SizedBox(height: AppLayout.sectionGap),
       ],
-      DetailNote(
-        L10n.t(
-          _handled || widget.handled ? 'corporateHandledHint' : 'corporateHint',
-        ),
-      ),
-      if (review && !widget.readOnly) ...[
+      DetailNote(L10n.t(_handled ? 'corporateHandledHint' : 'corporateHint')),
+      if (review) ...[
         const SizedBox(height: AppLayout.sectionGap),
         Text(
           L10n.t(
@@ -142,56 +126,32 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
             label: Text(L10n.t('analysisViewSource')),
           ),
         ),
-    ];
-    if (!widget.readOnly) {
-      fields.add(
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 12,
-          children: [
-            if (due && !widget.stock.hasTradeConflict)
-              TextButton(
-                onPressed: () => setState(() => _handled = !_handled),
-                child: Text(
-                  L10n.t(_handled ? 'corporateApply' : 'corporateHandled'),
-                ),
-              ),
+      Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 12,
+        children: [
+          if (due && !widget.stock.hasTradeConflict)
             TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(L10n.t('corporateLater')),
+              onPressed: () => setState(() => _handled = !_handled),
+              child: Text(
+                L10n.t(_handled ? 'corporateApply' : 'corporateHandled'),
+              ),
             ),
-          ],
-        ),
-      );
-    }
-    if (widget.recordedAt != null) {
-      fields.add(
-        Text(
-          AppDateTime.timestamp(widget.recordedAt!),
-          textAlign: TextAlign.center,
-          style: TextStyles.caption,
-        ),
-      );
-    }
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(L10n.t('corporateLater')),
+          ),
+        ],
+      ),
+    ];
     return CompanyActionForm(
       stock: widget.stock,
       title: L10n.t('corporateActions'),
       fields: fields,
-      confirmText: L10n.t(
-        widget.readOnly
-            ? 'btnClose'
-            : _handled
-            ? 'corporateHandled'
-            : 'corporateApply',
-      ),
+      confirmText: L10n.t(_handled ? 'corporateHandled' : 'corporateApply'),
       confirmEnabled:
-          widget.readOnly ||
-          (due && !widget.stock.hasTradeConflict && (_handled || !review)),
+          due && !widget.stock.hasTradeConflict && (_handled || !review),
       onConfirm: () async {
-        if (widget.readOnly) {
-          Navigator.pop(context);
-          return;
-        }
         try {
           await widget.onResolve(!_handled);
         } catch (error) {

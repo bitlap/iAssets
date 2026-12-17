@@ -154,24 +154,12 @@ class AssetCardFrame extends StatelessWidget {
                               final amountValue = FittedBox(
                                 fit: BoxFit.scaleDown,
                                 alignment: AlignmentDirectional.centerStart,
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    SensitiveText(
-                                      amount,
-                                      style: TextStyles.sectionTitle.copyWith(
-                                        fontSize: 25,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    if (bank != null) ...[
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        currency,
-                                        style: TextStyles.body13Grey,
-                                      ),
-                                    ],
-                                  ],
+                                child: SensitiveText(
+                                  amount,
+                                  style: TextStyles.sectionTitle.copyWith(
+                                    fontSize: 25,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               );
                               final amountText = amountCaption == null

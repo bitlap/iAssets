@@ -1,5 +1,5 @@
-• Alterna entre USD y CNY en la página de acciones. Toca «Dividendos» y compara el importe original con el convertido. Si las monedas coinciden, solo debe aparecer una línea.
-• Despliega el historial de dividendos y comprueba que cada importe esté centrado verticalmente junto a las dos líneas de texto. Amplía el gráfico de rendimiento y cambia de periodo para comprobar que haya el mismo espacio encima y debajo de los botones.
+• Compara los importes y las horas de las operaciones y los dividendos. Oculta los importes y comprueba que también se oculten las comisiones y los cálculos.
+• Cambia el idioma de la app y abre Posiciones cerradas. Revisa el formato de la fecha y comprueba que la hora incluya los segundos.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

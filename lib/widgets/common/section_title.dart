@@ -194,15 +194,9 @@ class _UpdateTitleState extends State<_UpdateTitle> {
   @override
   Widget build(BuildContext context) {
     final time = widget.updatedAt;
-    final label = L10n.t('homeSubtitleRefresh').replaceAll(
-      '{time}',
-      time == null
-          ? '-'
-          : AppDateTime.headerTime(
-              time,
-              use24Hour: MediaQuery.alwaysUse24HourFormatOf(context),
-            ),
-    );
+    final label = L10n.t(
+      'homeSubtitleRefresh',
+    ).replaceAll('{time}', time == null ? '-' : AppDateTime.headerTime(time));
     final titleStyle = TextStyles.headline.copyWith(fontSize: 22, height: 1.2);
     final detailStyle = TextStyles.body13.copyWith(
       color: AppColors.textSecondary,

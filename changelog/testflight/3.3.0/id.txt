@@ -1,5 +1,5 @@
-• Di halaman saham, pilih USD dan CNY secara bergantian. Ketuk “Dividen” dan periksa jumlah asli serta hasil konversinya. Jika mata uangnya sama, hanya satu baris yang seharusnya muncul.
-• Buka riwayat dividen dan pastikan setiap nominal sejajar dengan titik tengah dua baris teks di sebelahnya. Perluas grafik imbal hasil dan ubah periode untuk memeriksa apakah jarak di atas dan di bawah tombol sama.
+• Bandingkan jumlah dan waktu pada catatan transaksi dan dividen. Sembunyikan jumlah dan pastikan biaya serta rumus juga tersembunyi.
+• Ubah bahasa aplikasi dan buka posisi yang ditutup. Periksa format tanggal dan pastikan waktu mencakup detik.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

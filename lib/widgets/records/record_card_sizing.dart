@@ -1,15 +1,132 @@
-import '../stock/corporate_action_sheet.dart';
-import '../../utils/date_time_util.dart';
-import '../../l10n/l10n.dart';
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
 import '../../config/app_config.dart';
+import '../../l10n/l10n.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_util.dart';
+import '../../utils/date_time_util.dart';
+import '../common/app_borders.dart';
+import '../common/app_colors.dart';
 import '../common/app_ui.dart';
+import '../common/sensitive_text.dart';
+import '../dividend/dividend_record_text.dart';
+import '../stock/company_action_notice.dart';
+
+/// 卡片测量和渲染共用同一组格式化后的字段。
+class RecordCardContent {
+  final String title, summary, detail, trailing, timestamp;
+  final String? footer;
+  final Color accent;
+  final bool isCorporateAction, isDividend, isAdjustment;
+
+  const RecordCardContent._({
+    required this.title,
+    required this.summary,
+    required this.detail,
+    required this.trailing,
+    required this.timestamp,
+    required this.accent,
+    this.footer,
+    this.isCorporateAction = false,
+    this.isDividend = false,
+    this.isAdjustment = false,
+  });
+
+  factory RecordCardContent.operation(
+    StockModel stock,
+    OperationRecord record,
+  ) {
+    final timestamp = AppDateTime.timestamp(record.operationTime);
+    if (record.corporateAction case final action?) {
+      return RecordCardContent._(
+        title: '${corporateActionLabel(action.event)} ${stock.symbol}',
+        summary: corporateActionRatio(action.event),
+        detail: L10n.t('corporateEffectiveDate'),
+        trailing: AppDateTime.date(action.event.date),
+        timestamp: timestamp,
+        footer: L10n.t(
+          action.applied ? 'operationCompleted' : 'corporateHandled',
+        ),
+        accent: AppColors.accent,
+        isCorporateAction: true,
+      );
+    }
+    final buy = record.type == StockConfig.opBuyType;
+    final adjustment = record.adjustment;
+    String money(double amount) =>
+        CurrencyUtil.formatMoney(amount, stock.currency, digits: 4);
+    final shares =
+        '${CurrencyUtil.formatRate(adjustment?.shares ?? record.shares)}${StockConfig.stockSharesSuffix}';
+    return RecordCardContent._(
+      title: StockConfig.recordTitle(
+        record.description,
+        stock.symbol,
+        action: record.action,
+        type: record.type,
+      ),
+      // 校正没有成交额，保留最终股数及明确标注的持仓总成本。
+      summary: adjustment == null
+          ? money(record.amount * record.shares)
+          : shares,
+      detail: adjustment != null
+          ? L10n.t('positionTotalCost')
+          : record.amount > 0
+          ? '${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}'
+          : '-',
+      trailing: adjustment == null
+          ? "${buy ? '+' : '-'}$shares"
+          : money(adjustment.cost),
+      timestamp: timestamp,
+      footer: adjustment == null && record.fee != 0
+          ? "${L10n.t('sectionFee')} ${money(record.fee)}"
+          : null,
+      accent: adjustment != null
+          ? AppColors.accent
+          : buy
+          ? AppColors.rise
+          : AppColors.fall,
+      isAdjustment: adjustment != null,
+    );
+  }
+
+  factory RecordCardContent.dividend(StockModel stock, DividendRecord record) =>
+      RecordCardContent._(
+        title: '${StockConfig.recordsDivTab} ${stock.symbol}',
+        summary: CurrencyUtil.formatMoney(
+          record.afterTaxAmount,
+          record.currency,
+          digits: 4,
+        ),
+        detail: dividendRecordDetail(record),
+        trailing: AppDateTime.date(record.date),
+        timestamp: AppDateTime.timestamp(record.operationTime),
+        accent: AppColors.amber,
+        isDividend: true,
+      );
+
+  bool get sensitiveSummary => !isCorporateAction;
+  bool get sensitiveDetail => !isCorporateAction && !isAdjustment;
+  bool get sensitiveTrailing => !isCorporateAction && !isDividend;
+  bool get sensitiveFooter => !isCorporateAction;
+
+  TextStyle get titleStyle =>
+      TextStyles.body13.copyWith(fontWeight: FontWeight.w600);
+  TextStyle get summaryStyle =>
+      TextStyles.body13.copyWith(color: accent, fontWeight: FontWeight.bold);
+  TextStyle get trailingStyle => isDividend || isCorporateAction
+      ? TextStyles.caption
+      : TextStyles.smallBold.copyWith(color: accent);
+}
 
 /// 两类记录共用内容高度；依当前宽度和系统字体计算，保留金额换行。
 class RecordCardSizing {
+  static const padding = 12.0;
+  static const logoSize = 36.0;
+  static const logoGap = 10.0;
+  static const columnGap = 12.0;
+
   static double height(
     BuildContext context,
     double listWidth,
@@ -17,14 +134,27 @@ class RecordCardSizing {
     List<OperationRecord> operations,
     List<DividendRecord> dividends,
   ) {
-    // 列表左右各 12、卡片内边距各 12、图标 36 与间距 10。
-    final bodyWidth = math.max(1.0, listWidth - 94);
-    double measure(String text, TextStyle style, double width) {
+    final bodyWidth = math.max(
+      1.0,
+      listWidth - 24 - 2 * (padding + AppBorders.width) - logoSize - logoGap,
+    );
+    final half = (bodyWidth - columnGap) / 2;
+    double measure(
+      String text,
+      TextStyle style,
+      double width, {
+      bool sensitive = false,
+      int? maxLines,
+    }) {
       final painter = TextPainter(
         text: TextSpan(
           text: text,
-          style: DefaultTextStyle.of(context).style.merge(style),
+          style: DefaultTextStyle.of(
+            context,
+          ).style.merge(sensitive ? SensitiveText.numberStyle(style) : style),
         ),
+        maxLines: maxLines,
+        ellipsis: maxLines == 1 ? '…' : null,
         textDirection: Directionality.of(context),
         textScaler: MediaQuery.textScalerOf(context),
         locale: Localizations.maybeLocaleOf(context),
@@ -35,80 +165,55 @@ class RecordCardSizing {
     }
 
     double result = 84;
-    void include(
-      String summary,
-      String detail,
-      String trailing,
-      DateTime time,
-      TextStyle trailingStyle,
-    ) {
+    void include(RecordCardContent card) {
       final header = math.max(
-        measure('Ag', TextStyles.body13, bodyWidth),
+        measure(card.title, card.titleStyle, bodyWidth / 2, maxLines: 1),
         measure(
-          summary,
-          TextStyles.body13.copyWith(fontWeight: FontWeight.bold),
+          card.summary,
+          card.summaryStyle,
           bodyWidth / 2,
+          sensitive: card.sensitiveSummary,
         ),
       );
       final detailHeight = math.max(
-        measure(detail, TextStyles.caption, (bodyWidth - 12) / 2),
-        measure(trailing, trailingStyle, (bodyWidth - 12) / 2),
+        measure(
+          card.detail,
+          TextStyles.caption,
+          half,
+          sensitive: card.sensitiveDetail,
+        ),
+        measure(
+          card.trailing,
+          card.trailingStyle,
+          half,
+          sensitive: card.sensitiveTrailing,
+        ),
       );
-      final timestamp = measure(
-        AppDateTime.timestamp(time),
-        TextStyles.caption,
-        bodyWidth,
-      );
+      final footer = card.footer;
+      final footerHeight = footer == null
+          ? measure(card.timestamp, TextStyles.caption, bodyWidth)
+          : math.max(
+              measure(card.timestamp, TextStyles.caption, half),
+              measure(
+                footer,
+                TextStyles.caption,
+                half,
+                sensitive: card.sensitiveFooter,
+              ),
+            );
       result = math.max(
         result,
-        24 + math.max(36, header + 4 + detailHeight + 2 + timestamp),
+        2 * (padding + AppBorders.width) +
+            math.max(logoSize, header + 4 + detailHeight + 2 + footerHeight),
       );
     }
 
     for (final record in operations) {
-      if (record.corporateAction case final resolution?) {
-        include(
-          corporateActionRatio(resolution.event),
-          L10n.t('corporateEffectiveDate'),
-          AppDateTime.date(resolution.event.date),
-          record.operationTime,
-          TextStyles.caption,
-        );
-        continue;
-      }
-      final buy = record.type == StockConfig.opBuyType;
-      include(
-        '${record.isAdjustment
-            ? ''
-            : buy
-            ? '+'
-            : '-'}${CurrencyUtil.formatRate(record.adjustment?.shares ?? record.shares)}${StockConfig.stockSharesSuffix}',
-        record.isAdjustment
-            ? L10n.t('positionTotalCost')
-            : record.amount > 0
-            ? '${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}'
-            : '-',
-        CurrencyUtil.formatMoney(
-          record.adjustment?.cost ?? record.amount * record.shares,
-          stock.currency,
-          digits: 4,
-        ),
-        record.operationTime,
-        TextStyles.smallBold,
-      );
+      include(RecordCardContent.operation(stock, record));
     }
     for (final record in dividends) {
-      include(
-        '${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, digits: 4)} ${record.currency}',
-        record.receivedAmount != null
-            ? L10n.t('dividendReceivedAmount')
-            : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
-        AppDateTime.date(record.date),
-        record.operationTime,
-        TextStyles.caption,
-      );
+      include(RecordCardContent.dividend(stock, record));
     }
-    // 外层高度包含统一列表间距；调整间距时保持卡片内容高度不变。
     return result.ceilToDouble() + AppLayout.listItemGap;
   }
 }

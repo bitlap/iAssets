@@ -1,3 +1,4 @@
+import '../common/app_popup_menu.dart';
 import '../common/demo_scope.dart';
 import '../common/portfolio_panes.dart';
 import '../../utils/center_toast.dart';
@@ -540,11 +541,9 @@ class CryptoPageState extends State<CryptoPage>
                 ],
               ),
             ),
-            PopupMenuButton<String>(
+            AppPopupMenuButton<String>(
               key: ValueKey('account-menu-${c.id}'),
               tooltip: L10n.t('opMoreActions'),
-              color: AppColors.surfaceMenu,
-              padding: EdgeInsets.zero,
               menuPadding: const EdgeInsets.symmetric(vertical: 4),
               constraints: appTextMenuConstraints(context, [
                 removeLabel,

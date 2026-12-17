@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/app_popup_menu.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -54,10 +55,21 @@ Future<void> openCardMenu(WidgetTester tester, String assetId) async {
   await tester.pumpAndSettle();
   final card = find.byKey(ValueKey('asset_$assetId'));
   await tester.ensureVisible(card);
-  await tester.tap(
-    find.descendant(of: card, matching: find.byType(PopupMenuButton<Object>)),
+  final trigger = find.descendant(
+    of: card,
+    matching: find.byType(AppPopupMenuButton<Object>),
   );
+  final anchor = tester.getRect(trigger);
+  await tester.tap(trigger);
   await tester.pumpAndSettle();
+  final items = find.byType(PopupMenuItem<Object>);
+  final bounds = tester
+      .getRect(items.first)
+      .expandToInclude(tester.getRect(items.last));
+  expect(
+    bounds.bottom <= anchor.top - 4 || bounds.top >= anchor.bottom + 4,
+    isTrue,
+  );
 }
 
 void main() {
