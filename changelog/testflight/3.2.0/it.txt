@@ -1,5 +1,5 @@
-• Usa dati di prova per controllare dividendi e interessi sui depositi a termine non registrati. Registra un incasso e controlla l’elenco e le entrate medie mensili.
-• Tocca il titolo per vedere l’ultimo aggiornamento. Cambia valuta e apri il menu in alto.
+• Nelle statistiche annuali scegli i dividendi o gli interessi sui depositi vincolati e apri «Confronta anni». Senza incassi registrati, verifica che l’icona e «Nessun dato» siano centrati.
+• Verifica gli importi per anno con incassi di prova. Controlla la nota in basso in modalità chiara e scura.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

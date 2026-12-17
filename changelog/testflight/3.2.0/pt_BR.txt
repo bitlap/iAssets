@@ -1,5 +1,5 @@
-• Com dados de teste, confira os dividendos e juros de depósitos a prazo ainda não registrados. Registre um recebimento e verifique a lista e a renda média mensal.
-• Toque no título para ver a última atualização. Troque a moeda e abra o menu superior.
+• Em Estatísticas anuais, selecione dividendos ou juros de depósitos a prazo e abra “Comparar anos”. Sem recebimentos registrados, confira se o ícone e “Sem dados” estão centralizados.
+• Use recebimentos de teste para conferir os valores de cada ano. Verifique a nota na parte inferior nos modos claro e escuro.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

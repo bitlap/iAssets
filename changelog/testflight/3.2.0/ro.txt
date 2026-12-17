@@ -1,5 +1,5 @@
-• Folosește date de test pentru a verifica dividendele și dobânzile la depozitele la termen neînregistrate. Înregistrează o încasare și verifică lista și venitul mediu lunar.
-• Atinge titlul paginii pentru a vedea ora ultimei actualizări. Schimbă moneda și deschide meniul de sus.
+• În statisticile anuale, alege dividende sau dobânda depozitelor la termen și deschide „Compară anii”. Fără încasări înregistrate, verifică dacă pictograma și „Fără date” sunt centrate.
+• Verifică sumele pentru fiecare an folosind încasări de test. Verifică nota de jos în modul luminos și în cel întunecat.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

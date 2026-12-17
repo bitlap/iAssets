@@ -1,5 +1,5 @@
-• Use test data to review unrecorded dividends and interest on time deposits. Record a payment and check the review list and average monthly income.
-• Tap a page title to see the last update. Try switching currencies and opening the top menu.
+• In Annual statistics, select Dividend or Time deposit interest and open Compare years. With no payments recorded, check that the icon and “No data” are centered.
+• Use test payments to check the amounts for each year. Check the note below in light and dark modes.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

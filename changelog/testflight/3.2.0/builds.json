@@ -15,6 +15,12 @@
     "historical": true
   },
   "70": {
+    "historical": true
+  },
+  "71": {
+    "includeChangelog": false
+  },
+  "72": {
     "includeChangelog": false
   }
 }

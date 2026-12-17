@@ -1,5 +1,5 @@
-• Gunakan data ujian untuk menyemak dividen dan faedah deposit tetap yang belum direkodkan. Rekodkan bayaran yang diterima dan semak senarai serta purata pendapatan bulanan.
-• Ketik tajuk halaman untuk melihat masa kemas kini terakhir. Tukar mata wang dan buka menu di atas.
+• Dalam statistik tahunan, pilih dividen atau faedah deposit tetap dan buka “Bandingkan tahun”. Jika tiada bayaran direkodkan, pastikan ikon dan “Tiada data” berada di tengah.
+• Gunakan bayaran ujian untuk menyemak jumlah setiap tahun. Semak nota di bawah dalam mod cerah dan gelap.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 
