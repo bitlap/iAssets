@@ -11,7 +11,6 @@ import '../../utils/currency_util.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
-import '../common/currency_selector.dart';
 import '../common/action_sheet.dart';
 import '../common/detail_panel.dart';
 import '../common/portfolio_summary_content.dart';
@@ -35,7 +34,6 @@ class AssetHeader extends StatelessWidget {
   final bool cryptoIncomplete;
   final DateTime? cryptoUpdatedAt;
   final String currency;
-  final ValueChanged<BuildContext> onCurrencyTap;
   final Map<AssetType, double> totalsByType;
   final List<AssetCategory> categories;
   final Map<String, double> totalsByCategory;
@@ -54,7 +52,6 @@ class AssetHeader extends StatelessWidget {
     this.cryptoIncomplete = false,
     this.cryptoUpdatedAt,
     required this.currency,
-    required this.onCurrencyTap,
     required this.totalsByType,
     this.categories = const [],
     this.totalsByCategory = const {},
@@ -71,10 +68,6 @@ class AssetHeader extends StatelessWidget {
       borderColor: AssetStyle.summaryBorder,
       child: PortfolioSummaryContent(
         usesExchangeRates: usesExchangeRates,
-        currencyButton: CurrencySelectorButton(
-          currency: currency,
-          onTap: onCurrencyTap,
-        ),
         actionLabel: StockConfig.assetPositionRatioLabel,
         onHelp: () => _showDistribution(context),
         amount: totalAssets.isFinite

@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/currency_selector.dart';
 import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/config/asset_config.dart';
@@ -339,6 +340,10 @@ void main() {
               child: Column(
                 children: [
                   AnimatedHomeHeader(
+                    currencyAction: CurrencySelectorButton(
+                      currency: 'USD',
+                      onTap: (_) {},
+                    ),
                     page: 0,
                     stockTitle: L10n.t('homeTitle'),
                     cryptoTitle: L10n.t('cryptoTitle'),
@@ -368,13 +373,11 @@ void main() {
                       ],
                     ),
                     totalSellAmount: 0,
-                    onCurrencyChanged: (_) {},
                   ),
                   AssetHeader(
                     totalAssets: 100,
                     stockTotalValue: 50,
                     currency: 'USD',
-                    onCurrencyTap: (_) {},
                     totalsByType: const {},
                   ),
                   StockCard(

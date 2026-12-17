@@ -590,7 +590,6 @@ void main() {
             totalAssets: today.totalValue + 100,
             stockTotalValue: 0,
             currency: 'USD',
-            onCurrencyTap: (_) {},
             totalsByType: const {},
             assets: [
               today,

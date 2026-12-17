@@ -11,7 +11,6 @@ import 'sensitive_text.dart';
 class PortfolioSummaryContent extends StatelessWidget {
   final String? titleLabel;
   final String? actionLabel;
-  final Widget currencyButton;
   final String amount;
   final bool fitAmount;
   final Widget metrics;
@@ -25,7 +24,6 @@ class PortfolioSummaryContent extends StatelessWidget {
     super.key,
     this.titleLabel,
     this.actionLabel,
-    required this.currencyButton,
     required this.amount,
     required this.fitAmount,
     required this.metrics,
@@ -66,42 +64,14 @@ class PortfolioSummaryContent extends StatelessWidget {
             Icon(Icons.help_outline, size: 14, color: AppColors.warning),
       ],
     );
-    return Column(
+    // 标题与金额共用点击区域，避免给短标题单独撑出一行按钮高度。
+    final summary = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        LayoutBuilder(
-          builder: (context, box) {
-            final heading = onHelp == null
-                ? title
-                : Tooltip(
-                    message: actionLabel ?? label,
-                    child: AppTapSurface(
-                      scaleOnPress: false,
-                      onTap: onHelp,
-                      child: title,
-                    ),
-                  );
-            if (box.maxWidth < MediaQuery.textScalerOf(context).scale(130)) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: currencyButton,
-                  ),
-                  heading,
-                ],
-              );
-            }
-            return Row(
-              children: [
-                Expanded(child: heading),
-                const SizedBox(width: 8),
-                currencyButton,
-              ],
-            );
-          },
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 16),
+          child: title,
         ),
         const SizedBox(height: 4),
         SensitiveText(
@@ -109,6 +79,23 @@ class PortfolioSummaryContent extends StatelessWidget {
           style: TextStyles.amountLarge,
           fitWidth: fitAmount,
         ),
+      ],
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (onHelp == null)
+          summary
+        else
+          Tooltip(
+            message: actionLabel ?? label,
+            child: AppTapSurface(
+              scaleOnPress: false,
+              onTap: onHelp,
+              child: summary,
+            ),
+          ),
         const SizedBox(height: 8),
         metrics,
         if (chart != null) ...[

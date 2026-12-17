@@ -549,11 +549,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               rootNavigator: true,
                             ).pop(),
                       analysisTitle: L10n.t('analysisTitle'),
-                      analysisAction: CurrencySelectorButton(
+                      currencyAction: CurrencySelectorButton(
                         currency: _selectedCurrency,
                         onTap: (ctx) => CurrencySelector.show(
                           context: ctx,
                           selectedCurrency: _selectedCurrency,
+                          onOpen: _currentIndex == 1
+                              ? _stockKey.currentState?.collapseExpandedStock
+                              : null,
                           onCurrencyChanged: _changeCurrency,
                         ),
                       ),
@@ -669,7 +672,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               key: _cryptoKey,
                               store: _crypto,
                               currency: _selectedCurrency,
-                              onCurrencyChanged: _changeCurrency,
                             ),
                             AssetsPage(
                               key: _assetKey,
@@ -697,7 +699,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                   : null,
                               currency: _selectedCurrency,
                               onHeaderChanged: _refreshHeader,
-                              onCurrencyChanged: _changeCurrency,
                             ),
                           ],
                         ),

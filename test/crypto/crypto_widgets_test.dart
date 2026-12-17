@@ -105,11 +105,7 @@ void main() {
             home: MediaQuery(
               data: MediaQueryData(textScaler: TextScaler.linear(scale)),
               child: Scaffold(
-                body: CryptoPage(
-                  store: store,
-                  currency: 'USD',
-                  onCurrencyChanged: (_) {},
-                ),
+                body: CryptoPage(store: store, currency: 'USD'),
               ),
             ),
           ),
@@ -267,11 +263,7 @@ void main() {
       MaterialApp(
         theme: AppTheme.data(Brightness.light),
         home: Scaffold(
-          body: CryptoPage(
-            store: store,
-            currency: 'USD',
-            onCurrencyChanged: (_) {},
-          ),
+          body: CryptoPage(store: store, currency: 'USD'),
         ),
       ),
     );
@@ -319,7 +311,6 @@ void main() {
           body: CryptoPage(
             store: store,
             currency: 'USD',
-            onCurrencyChanged: (_) {},
             onRefresh: () async {
               refreshes++;
             },
@@ -411,11 +402,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.data(Brightness.light),
             home: Scaffold(
-              body: CryptoPage(
-                store: store,
-                currency: currency,
-                onCurrencyChanged: (_) {},
-              ),
+              body: CryptoPage(store: store, currency: currency),
             ),
           ),
         );
@@ -549,11 +536,7 @@ void main() {
             home: MediaQuery(
               data: const MediaQueryData(textScaler: TextScaler.linear(2)),
               child: Scaffold(
-                body: CryptoPage(
-                  store: store,
-                  currency: 'USD',
-                  onCurrencyChanged: (_) {},
-                ),
+                body: CryptoPage(store: store, currency: 'USD'),
               ),
             ),
           ),
@@ -669,11 +652,7 @@ void main() {
             MaterialApp(
               theme: AppTheme.data(brightness),
               home: Scaffold(
-                body: CryptoPage(
-                  store: store,
-                  currency: 'USD',
-                  onCurrencyChanged: (_) {},
-                ),
+                body: CryptoPage(store: store, currency: 'USD'),
               ),
             ),
           );
@@ -757,11 +736,7 @@ void main() {
             MaterialApp(
               theme: AppTheme.data(brightness),
               home: Scaffold(
-                body: CryptoPage(
-                  store: store,
-                  currency: 'USD',
-                  onCurrencyChanged: (_) {},
-                ),
+                body: CryptoPage(store: store, currency: 'USD'),
               ),
             ),
           );
@@ -771,12 +746,10 @@ void main() {
           );
           expect(summaryTitle, findsOneWidget);
           final frame = tester.getRect(find.byType(SummaryCardFrame));
-          final button = tester.getRect(find.byType(CurrencySelectorButton));
-          expect(button.height, greaterThanOrEqualTo(44));
-          expect(button.top - frame.top, closeTo(4.5, .01));
+          expect(find.byType(CurrencySelectorButton), findsNothing);
           expect(
-            tester.getCenter(summaryTitle).dy,
-            closeTo(button.center.dy, 1),
+            tester.getRect(summaryTitle).top - frame.top,
+            inInclusiveRange(10.5, 12.5),
           );
           expect(find.byIcon(Icons.visibility_outlined), findsNothing);
           expect(find.byIcon(Icons.visibility_off_outlined), findsNothing);
@@ -840,7 +813,6 @@ void main() {
                     cryptoIncomplete: true,
                     cryptoUpdatedAt: time,
                     currency: 'USD',
-                    onCurrencyTap: (_) {},
                     totalsByType: const {},
                   ),
                 ),
@@ -864,11 +836,11 @@ void main() {
           final header = tester.getRect(find.byType(AssetHeader));
           final title = tester.getRect(find.text(StockConfig.assetTotalAssets));
           final action = find.text(StockConfig.assetPositionRatioLabel);
-          final currency = tester.getRect(find.byType(CurrencySelectorButton));
+          expect(find.byType(CurrencySelectorButton), findsNothing);
+          expect(title.top - header.top, inInclusiveRange(10.5, 12.5));
           expect(action, findsOneWidget);
           expect(tester.getRect(action).overlaps(title), isFalse);
-          expect(currency.left, greaterThan(tester.getRect(action).right));
-          expect(header.right - currency.right, lessThan(45));
+          expect(header.right, greaterThan(tester.getRect(action).right));
           await tester.tap(action);
           await tester.pumpAndSettle();
           expect(find.text(StockConfig.assetOverallAssetsHelp), findsOneWidget);
@@ -916,11 +888,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.data(brightness),
             home: Scaffold(
-              body: CryptoPage(
-                store: store,
-                currency: 'USD',
-                onCurrencyChanged: (_) {},
-              ),
+              body: CryptoPage(store: store, currency: 'USD'),
             ),
           ),
         );
@@ -987,11 +955,21 @@ void main() {
             theme: AppTheme.data(brightness),
             home: StatefulBuilder(
               builder: (context, setState) => Scaffold(
-                body: CryptoPage(
-                  store: store,
-                  currency: currency,
-                  onCurrencyChanged: (value) =>
-                      setState(() => currency = value),
+                body: Column(
+                  children: [
+                    CurrencySelectorButton(
+                      currency: currency,
+                      onTap: (button) => CurrencySelector.show(
+                        context: button,
+                        selectedCurrency: currency,
+                        onCurrencyChanged: (value) =>
+                            setState(() => currency = value),
+                      ),
+                    ),
+                    Expanded(
+                      child: CryptoPage(store: store, currency: currency),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -1222,11 +1200,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.data(brightness),
             home: Scaffold(
-              body: CryptoPage(
-                store: store,
-                currency: 'USD',
-                onCurrencyChanged: (_) {},
-              ),
+              body: CryptoPage(store: store, currency: 'USD'),
             ),
           ),
         );

@@ -139,7 +139,6 @@ void main() {
     stockTotalValue: 0,
     currency: 'USD',
     totalsByType: const {},
-    onCurrencyTap: (_) {},
   );
   testWidgets('资产页与单笔定期金额仍为到期本息，月均收益独立展示且可隐藏', (tester) async {
     L10n.applyLanguage('zh');

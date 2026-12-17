@@ -58,11 +58,7 @@ void main() {
                     selectedCurrency: 'USD',
                   ),
                   '资产' => const AssetsPage(stockTotalValue: 0, currency: 'USD'),
-                  '数字币' => CryptoPage(
-                    store: store,
-                    currency: 'USD',
-                    onCurrencyChanged: (_) {},
-                  ),
+                  '数字币' => CryptoPage(store: store, currency: 'USD'),
                   _ => const AssetActivityPage(),
                 },
               ),

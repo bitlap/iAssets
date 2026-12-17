@@ -11,7 +11,7 @@ AnimatedHomeHeader header({double page = 0, ValueChanged<String>? selected}) =>
     AnimatedHomeHeader(
       page: page,
       analysisTitle: L10n.t('analysisTitle'),
-      analysisAction: CurrencySelectorButton(
+      currencyAction: CurrencySelectorButton(
         currency: 'USD',
         onTap: (_) => selected?.call('currency'),
       ),
@@ -132,6 +132,7 @@ void main() {
           tester.platformDispatcher.textScaleFactorTestValue = scale;
           Rect? titlePosition;
           Offset? menuPosition;
+          Rect? currencyPosition;
           for (var page = -1; page < 3; page++) {
             await tester.pumpWidget(
               MaterialApp(
@@ -147,6 +148,14 @@ void main() {
             expect(title.topLeft, titlePosition.topLeft);
             expect(title.height, closeTo(titlePosition.height, .01));
             final menu = find.byKey(const ValueKey('home-actions-menu'));
+            final currency = tester.getRect(
+              find.byType(CurrencySelectorButton),
+            );
+            currencyPosition ??= currency;
+            expect(currency, currencyPosition);
+            expect(currency.height, greaterThanOrEqualTo(44));
+            expect(currency.right, closeTo(tester.getRect(menu).left - 1, .01));
+            expect(currency.center.dy, closeTo(tester.getCenter(menu).dy, .01));
             menuPosition ??= tester.getTopLeft(menu);
             expect(tester.getTopLeft(menu), menuPosition);
             expect(find.byType(IconButton), findsOneWidget);

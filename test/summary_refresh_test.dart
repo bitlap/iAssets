@@ -61,7 +61,6 @@ void main() {
                   ),
                 ],
               ),
-              onCurrencyChanged: (_) {},
             ),
           ),
         ),
@@ -262,7 +261,6 @@ void main() {
         todayProfit: 1,
         todayProfitPercent: 1,
         totalSellAmount: 0,
-        onCurrencyChanged: (_) {},
       );
 
       await tester.pumpWidget(page(stock()));
@@ -297,12 +295,12 @@ void main() {
         expect(find.byType(ExchangeRateNotice), findsNothing);
         expect(find.textContaining(L10n.t('exchangeRateStatus')), findsNothing);
         final frame = tester.getRect(find.byType(SummaryCardFrame));
-        final button = tester.getRect(find.byType(CurrencySelectorButton));
-        expect(button.height, greaterThanOrEqualTo(44));
-        expect(button.top - frame.top, closeTo(4.5, .01));
+        expect(find.byType(CurrencySelectorButton), findsNothing);
+        final title = tester.getRect(find.text(label));
+        expect(title.top - frame.top, inInclusiveRange(10.5, 12.5));
         expect(
-          tester.getCenter(find.text(label)).dy,
-          closeTo(button.center.dy, 1),
+          tester.getRect(find.text(r'$100.00')).top - frame.top,
+          closeTo(30.5, .01),
         );
         expect(frame.bottom - last.bottom, closeTo(10.5, .01));
       }
@@ -346,7 +344,6 @@ void main() {
         totalAssets: 100,
         stockTotalValue: 50,
         currency: 'USD',
-        onCurrencyTap: (_) {},
         totalsByType: const {},
       );
 
@@ -393,7 +390,6 @@ void main() {
               todayProfit: todayProfit,
               todayProfitPercent: todayProfit,
               totalSellAmount: 0,
-              onCurrencyChanged: (_) {},
             ),
           ),
         ),
@@ -467,7 +463,6 @@ void main() {
               todayProfit: 0,
               todayProfitPercent: 0,
               totalSellAmount: 60,
-              onCurrencyChanged: (_) {},
             ),
           ),
         );
@@ -513,7 +508,6 @@ void main() {
               totalAssets: 150,
               stockTotalValue: 90,
               currency: 'USD',
-              onCurrencyTap: (_) {},
               totalsByType: const {},
             ),
           ),
@@ -552,17 +546,12 @@ void main() {
               todayProfit: -123456.78,
               todayProfitPercent: -12.34,
               totalSellAmount: 0,
-              onCurrencyChanged: (_) {},
             ),
           ),
         );
         final stockAmount = tester.getRect(find.text(r'$100.00'));
-        final currency = tester.getRect(find.byType(CurrencySelectorButton));
-        expect(
-          tester.getCenter(find.text(StockConfig.assetTotalCost)).dy,
-          closeTo(currency.center.dy, 1),
-        );
-        expect(stockAmount.top - currency.bottom, inInclusiveRange(4, 5));
+        final heading = tester.getRect(find.text(StockConfig.assetTotalCost));
+        expect(stockAmount.top - heading.bottom, inInclusiveRange(4, 6));
         expect(
           tester.getRect(find.text('-12.34%')).left,
           closeTo(tester.getRect(find.byIcon(Icons.today)).left, .01),
@@ -586,15 +575,23 @@ void main() {
               totalAssets: 100,
               stockTotalValue: 100,
               currency: 'USD',
-              onCurrencyTap: (_) {},
               totalsByType: const {},
             ),
           ),
         );
-        expect(
-          tester.getRect(find.text(r'$100.00')).top,
-          closeTo(stockAmount.top, .01),
+        final assetAmount = tester.getRect(find.text(r'$100.00'));
+        final assetTitle = tester.getRect(
+          find.text(StockConfig.assetTotalAssets),
         );
+        final action = tester.getRect(
+          find.text(StockConfig.assetPositionRatioLabel),
+        );
+        // 窄屏译文可能换行，只有标题多出的行高可以下推金额。
+        expect(
+          assetAmount.top - stockAmount.top,
+          closeTo(action.top - assetTitle.top, 1),
+        );
+        expect(assetAmount.top - action.bottom, inInclusiveRange(4, 6));
         expect(tester.takeException(), isNull);
       },
     );
@@ -640,7 +637,6 @@ void main() {
                     todayProfit: -12,
                     todayProfitPercent: -1.2,
                     totalSellAmount: 300,
-                    onCurrencyChanged: (_) {},
                   ),
                 ),
               ),

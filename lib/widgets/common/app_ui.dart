@@ -460,8 +460,7 @@ class SummaryCardFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     margin: margin,
-    // 币种按钮已有 44 点触控高度，顶部只为换行标题保留少量间距。
-    padding: EdgeInsets.fromLTRB(12, 4, 12, bottomPadding),
+    padding: EdgeInsets.fromLTRB(12, 10, 12, bottomPadding),
     decoration: BoxDecoration(
       color: AppColors.surface,
       gradient: gradient,

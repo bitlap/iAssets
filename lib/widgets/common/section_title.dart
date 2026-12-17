@@ -44,7 +44,7 @@ class SectionTitle extends StatelessWidget {
 class AnimatedHomeHeader extends StatelessWidget {
   final VoidCallback? onExitDemo;
   final double page;
-  final Widget? analysisAction;
+  final Widget currencyAction;
   final String? analysisTitle;
   final DateTime? analysisUpdatedAt;
   final String stockTitle;
@@ -62,7 +62,7 @@ class AnimatedHomeHeader extends StatelessWidget {
     this.onExitDemo,
     required this.page,
     this.analysisTitle,
-    this.analysisAction,
+    required this.currencyAction,
     this.analysisUpdatedAt,
     required this.stockTitle,
     this.stockUpdatedAt,
@@ -128,35 +128,20 @@ class AnimatedHomeHeader extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          if (progress < 0 && analysisAction != null)
-            IgnorePointer(
-              ignoring: progress > -.5,
-              child: Opacity(
-                opacity: -progress,
-                child: ClipRect(
-                  child: Align(
-                    widthFactor: -progress,
-                    heightFactor: 1,
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        analysisAction!,
-                        if (demo)
-                          const SizedBox(width: 8)
-                        else
-                          Container(
-                            width: 1,
-                            height: 14,
-                            color: AppColors.headerAction.withValues(
-                              alpha: .18,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+          // 三字母币种在窄屏大字号下按可用宽度缩放，保留标题和菜单的空间。
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.sizeOf(context).width * .24,
+            ),
+            child: currencyAction,
+          ),
+          if (demo)
+            const SizedBox(width: 8)
+          else
+            Container(
+              width: 1,
+              height: 14,
+              color: AppColors.headerAction.withValues(alpha: .18),
             ),
           if (compactDemo)
             IconButton(
