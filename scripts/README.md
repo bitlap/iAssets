@@ -97,7 +97,15 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 触发后，Release Drafter 工作流按 `pubspec.yaml` 的版本创建或更新草稿，再用 `scripts/github_release_notes.py` 从 `changelog/<版本>.md` 提取简体中文、繁体中文和英文作为正文，包含直接提交的改动。版本 changelog 仅保留简体中文、繁体中文和英文；App Store 产品描述继续覆盖全部项目语言。运行 `python3 scripts/check_release_notes.py` 核对语言、条目数量及产品描述文件；缺少任一三语日志、产品描述语言或草稿版本不匹配时工作流失败，不将空说明视为成功。语言与平台文案映射见 [多语言维护说明](../docs/localization.md)。
 
-该流程只维护草稿，不自动发布、创建正式 tag 或改变 Latest。已公开的同版本会在草稿动作前跳过；仅清理旧工作流遗留、正文完全一致且无附件的同版本机器人重复草稿。正式发布前仍需按检查清单核对正文、源码版本及实际 App Store/TestFlight 状态。
+Release Drafter 仅维护草稿。已公开的同版本会在草稿动作前跳过，仅清理旧工作流遗留、正文完全一致且无附件的同版本机器人重复草稿。
+
+## App Store 上架后同步 GitHub Release
+
+从 3.2.0 起，每次正式上架后同步发布对应的 GitHub 源码 Release。送审时记录版本、构建号、构建 ID 和归档完整 SHA，并确认跟进任务有效。当前由本机 Codex 定时任务每小时检查一次。设备离线或任务暂停时，恢复后按[发布清单第 5、6 节](../RELEASE_CHECKLIST.md#5-app-store-正式发布)补查。
+
+1. 对照 App Store Connect 的在售版本、关联构建与[美区公开商店](https://itunes.apple.com/lookup?id=6790114856&country=us)。自动上架与手动上架遵循相同条件。仅上传、送审或审核通过时保留草稿。
+2. 从相应构建的归档记录确认源码，核对该提交的 `pubspec.yaml`、三语版本日志和 tag 触发的工作流。即使 `master` 已推进，附注标签 `v<版本>` 仍指向归档提交。
+3. 核对并复用同版本草稿，发布正式源码 Release，保留其他版本草稿。回读标签指向、正文、公开状态和 Latest，单独记录上架与源码发布结果。已有正确的公开版本时跳过，出现冲突时保留现场并报告。
 
 ## App Store 与 TestFlight 文案
 
