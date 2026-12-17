@@ -1788,12 +1788,7 @@ class AnalysisPageState extends State<AnalysisPage>
       wide,
       overview,
       content,
-      empty: hasData
-          ? null
-          : EmptyStateWidget(
-              icon: Icons.payments_outlined,
-              title: L10n.t(dividend ? 'recordsEmptyDiv' : 'profitNoData'),
-            ),
+      empty: hasData ? null : _annualEmpty(dividend: dividend),
       footer: [
         if (interest)
           Text(L10n.t('incomeInterestOnly'), style: TextStyles.caption),
@@ -1808,6 +1803,11 @@ class AnalysisPageState extends State<AnalysisPage>
       ],
     );
   }
+
+  Widget _annualEmpty({bool dividend = false}) => EmptyStateWidget(
+    icon: Icons.payments_outlined,
+    title: L10n.t(dividend ? 'recordsEmptyDiv' : 'profitNoData'),
+  );
 
   Future<void> _showHistory(AnnualIncome stats, String? through, bool error) =>
       showModalBottomSheet<void>(
@@ -1824,10 +1824,7 @@ class AnalysisPageState extends State<AnalysisPage>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 8,
               children: [
-                if (stats.history.isEmpty)
-                  Text(L10n.t('profitNoData'), style: TextStyles.caption)
-                else
-                  _historyRows(stats),
+                _historyRows(stats),
                 Text(L10n.t('analysisCurrentRates'), style: TextStyles.caption),
                 if (error || stats.history.values.any((e) => e.missing > 0))
                   Text(
@@ -1841,6 +1838,7 @@ class AnalysisPageState extends State<AnalysisPage>
       );
 
   Widget _historyRows(AnnualIncome stats) {
+    if (stats.history.isEmpty) return _annualEmpty();
     final years = stats.history.keys.toList()..sort((a, b) => b.compareTo(a));
     final max = stats.history.values.fold(
       0.0,

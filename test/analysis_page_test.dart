@@ -291,6 +291,13 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('annual-history')));
     await tester.pumpAndSettle();
     expect(find.text('历年同期到账'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AppFormSheet),
+        matching: find.byType(EmptyStateWidget),
+      ),
+      findsNothing,
+    );
     await tester.pumpWidget(const SizedBox());
     await drainTestStorage(tester);
   });
@@ -479,7 +486,7 @@ void main() {
     await drainTestStorage(tester);
   });
   for (final brightness in Brightness.values) {
-    testWidgets('历年同期和日历后续日程在标题与页尾之间居中，窄屏可滚动 $brightness', (tester) async {
+    testWidgets('历年同期、同期弹窗和后续日程空状态居中，窄屏可滚动 $brightness', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -551,15 +558,14 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(tab);
         await tester.pumpAndSettle();
+        final scrollable = find
+            .descendant(
+              of: find.byType(CustomScrollView),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        final scroll = tester.state<ScrollableState>(scrollable);
         if (size.width == 320) {
-          final scroll = tester.state<ScrollableState>(
-            find
-                .descendant(
-                  of: find.byType(CustomScrollView),
-                  matching: find.byType(Scrollable),
-                )
-                .first,
-          );
           scroll.position.jumpTo(scroll.position.maxScrollExtent);
           await tester.pumpAndSettle();
           expect(
@@ -571,6 +577,48 @@ void main() {
           find.text(L10n.t('incomeHistory')),
           'profitNoData',
           'analysisCurrentRates',
+        );
+        if (size.width == 320) {
+          scroll.position.jumpTo(0);
+          await tester.pumpAndSettle();
+        }
+        await tester.tap(find.byKey(const ValueKey('annual-source')));
+        await tester.pumpAndSettle();
+        final source = size.width == 1024 ? 'depositIncome' : 'recordsDivLabel';
+        await tester.tap(find.text(L10n.t(source)).last);
+        await tester.pumpAndSettle();
+        final history = find.byKey(const ValueKey('annual-history'));
+        if (size.width == 320) {
+          await tester.scrollUntilVisible(history, 200, scrollable: scrollable);
+        } else {
+          await tester.ensureVisible(history);
+        }
+        await tester.pumpAndSettle();
+        await tester.tap(history);
+        await tester.pumpAndSettle();
+        final sheet = find.byType(AppFormSheet);
+        Finder inSheet(Finder match) =>
+            find.descendant(of: sheet, matching: match);
+        final empty = inSheet(
+          find.widgetWithText(EmptyStateWidget, L10n.t('profitNoData')),
+        );
+        expect(
+          tester.widget<EmptyStateWidget>(empty).icon,
+          Icons.payments_outlined,
+        );
+        final row = find.descendant(of: empty, matching: find.byType(Row));
+        expect(
+          tester.getCenter(row).dx,
+          closeTo(tester.getCenter(sheet).dx, .1),
+        );
+        final note = inSheet(find.text(L10n.t('analysisCurrentRates')));
+        expect(
+          tester.getRect(note).top,
+          greaterThan(tester.getRect(row).bottom),
+        );
+        expect(
+          tester.getSize(sheet).height,
+          lessThan(size.height * AppFormSheet.heightFactor),
         );
         expect(tester.takeException(), isNull);
       }
