@@ -1,5 +1,5 @@
-• Lees de toelichting onder de transactiegeschiedenis van een aandeel. Controleer of je het openen, uitbreiden en verkleinen van een positie alleen kunt bekijken.
-• Veeg een testdividend naar links. Controleer of de toelichting en de bevestiging melden dat de dividendinkomsten in ‘Analyse’ opnieuw worden berekend. Annuleer eerst, verwijder daarna de testregel en controleer het totaal.
+• Wissel op de aandelenpagina tussen USD en CNY. Tik op ‘Dividend’ en vergelijk het oorspronkelijke bedrag met het omgerekende bedrag. Bij dezelfde valuta hoort er maar één regel te staan.
+• Klap de dividendgeschiedenis uit en controleer of elk bedrag verticaal gecentreerd staat naast de twee tekstregels. Klap de rendementsgrafiek uit en wissel van periode. Vergelijk de ruimte boven en onder de knoppen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

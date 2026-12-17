@@ -1,5 +1,5 @@
-• Leia o aviso no fim do histórico de operações de uma ação. Confira se os registros de abertura, aumento e redução da posição são somente para leitura.
-• Deslize um dividendo de teste para a esquerda. Confira se o aviso e a confirmação de exclusão mencionam o recálculo dos dividendos em “Análise”. Cancele, depois exclua o registro de teste e confira o total.
+• Alterne entre USD e CNY na tela de ações. Toque em “Dividendos” e confira os valores originais e convertidos. Se as moedas forem iguais, deve aparecer uma única linha.
+• Expanda o histórico de dividendos e confira se cada valor está centralizado verticalmente ao lado das duas linhas de texto. Expanda o gráfico de desempenho e mude o período para verificar se o espaço acima e abaixo dos botões é igual.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

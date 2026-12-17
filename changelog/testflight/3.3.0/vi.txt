@@ -1,5 +1,5 @@
-• Đọc ghi chú ở cuối lịch sử giao dịch của một cổ phiếu. Kiểm tra xem các bản ghi mở, tăng và giảm vị thế có ở chế độ chỉ đọc không.
-• Vuốt bản ghi cổ tức thử nghiệm sang trái. Kiểm tra xem ghi chú và hộp xác nhận xóa có nêu rõ thu nhập từ cổ tức trong Phân tích sẽ được tính lại không. Hủy trước, sau đó xóa bản ghi thử nghiệm và kiểm tra tổng.
+• Trên trang cổ phiếu, chuyển đổi giữa USD và CNY. Chạm vào “Cổ tức” và kiểm tra số tiền gốc cùng số tiền quy đổi. Nếu trùng loại tiền, chỉ một dòng sẽ hiển thị.
+• Mở rộng lịch sử cổ tức và kiểm tra xem mỗi số tiền có được căn giữa theo chiều dọc so với hai dòng chữ bên cạnh không. Mở rộng biểu đồ lợi nhuận và đổi khoảng thời gian để kiểm tra khoảng cách trên và dưới các nút.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

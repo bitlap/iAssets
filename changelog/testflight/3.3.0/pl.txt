@@ -1,5 +1,5 @@
-• Przeczytaj uwagę pod historią transakcji dla akcji. Sprawdź, czy wpisy o otwarciu, zwiększeniu i zmniejszeniu pozycji są tylko do odczytu.
-• Przesuń testowy wpis o dywidendzie w lewo. Sprawdź, czy uwaga i potwierdzenie usunięcia informują o przeliczeniu dochodu z dywidend w sekcji „Analiza”. Najpierw anuluj, potem usuń wpis testowy i sprawdź sumę.
+• Na stronie akcji przełączaj walutę między USD a CNY. Stuknij „Dywidendy” i sprawdź kwoty przed przeliczeniem i po nim. Przy tej samej walucie powinien być widoczny tylko jeden wiersz.
+• Rozwiń historię dywidend i sprawdź, czy każda kwota jest wyśrodkowana w pionie obok dwóch wierszy tekstu. Rozwiń wykres stopy zwrotu i zmień okres. Porównaj odstępy nad przyciskami i pod nimi.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

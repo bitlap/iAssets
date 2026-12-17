@@ -65,6 +65,21 @@ void main() {
       await tester.tap(find.byIcon(Icons.expand_more));
       await tester.pumpAndSettle();
       final height = tester.getSize(chart).height;
+      final ranges = find.descendant(of: chart, matching: find.byType(Wrap));
+      List<Rect> boundsOfButtons() => [
+        for (final child in tester.widget<Wrap>(ranges).children)
+          tester.getRect(find.byWidget(child)),
+      ];
+      final before = boundsOfButtons();
+      expect(before, hasLength(5));
+      for (final button in before) {
+        expect(button.height, closeTo(before.first.height, .01), reason: lang);
+      }
+      await tester.tap(find.text(StockConfig.profitRange360d));
+      await tester.pumpAndSettle();
+      expect(boundsOfButtons(), before, reason: lang);
+      await tester.tap(find.text(StockConfig.profitRangeToday));
+      await tester.pumpAndSettle();
       await tester.tap(menu);
       await tester.pumpAndSettle();
       final rows = find.byType(PopupMenuItem<VoidCallback>);

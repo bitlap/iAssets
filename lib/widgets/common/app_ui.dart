@@ -446,21 +446,22 @@ class StatMetricCard extends StatelessWidget {
 class SummaryCardFrame extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry? margin;
-  final EdgeInsetsGeometry padding;
+  final double bottomPadding;
   final Gradient? gradient;
   final Color? borderColor;
   const SummaryCardFrame({
     super.key,
     required this.child,
     this.margin,
-    this.padding = const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    this.bottomPadding = 10,
     this.gradient,
     this.borderColor,
   });
   @override
   Widget build(BuildContext context) => Container(
     margin: margin,
-    padding: padding,
+    // 币种按钮已有 44 点触控高度，顶部只为换行标题保留少量间距。
+    padding: EdgeInsets.fromLTRB(12, 4, 12, bottomPadding),
     decoration: BoxDecoration(
       color: AppColors.surface,
       gradient: gradient,

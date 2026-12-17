@@ -55,45 +55,52 @@ class _DividendRecordItem extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
-            width: 8,
-            height: 8,
-            margin: const EdgeInsets.only(top: 6),
-            decoration: BoxDecoration(
-              color: AppColors.warning,
-              shape: BoxShape.circle,
-            ),
-          ),
-          const SizedBox(width: 10),
           Expanded(
-            child: Column(
+            flex: 3,
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      AppDateTime.date(record.date),
-                      style: TextStyles.valueSmall,
-                    ),
-                    const Spacer(),
-                    SensitiveText(
-                      '${StockConfig.recordsDivLabel}: ${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, compact: true)} ${record.currency}',
-                      style: TextStyles.whiteBold12.copyWith(
-                        color: AppColors.warning,
-                      ),
-                    ),
-                  ],
+                Container(
+                  width: 8,
+                  height: 8,
+                  margin: const EdgeInsets.only(top: 6),
+                  decoration: BoxDecoration(
+                    color: AppColors.warning,
+                    shape: BoxShape.circle,
+                  ),
                 ),
-                const SizedBox(height: 2),
-                SensitiveText(
-                  record.receivedAmount != null
-                      ? L10n.t('dividendReceivedAmount')
-                      : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
-                  style: TextStyles.caption,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppDateTime.date(record.date),
+                        style: TextStyles.valueSmall,
+                      ),
+                      const SizedBox(height: 2),
+                      SensitiveText(
+                        record.receivedAmount != null
+                            ? L10n.t('dividendReceivedAmount')
+                            : '${CurrencyUtil.formatRate(record.shares)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${1 - record.taxRate}',
+                        style: TextStyles.caption,
+                      ),
+                    ],
+                  ),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(width: AppLayout.sectionGap),
+          Expanded(
+            flex: 2,
+            child: SensitiveText(
+              '${CurrencyUtil.formatMoney(record.afterTaxAmount, record.currency, compact: true)} ${record.currency}',
+              textAlign: TextAlign.end,
+              fitWidth: true,
+              style: TextStyles.whiteBold12.copyWith(color: AppColors.warning),
             ),
           ),
         ],

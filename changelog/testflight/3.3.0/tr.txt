@@ -1,5 +1,5 @@
-• Bir hissenin işlem geçmişinin sonundaki notu okuyun. Pozisyon açma, artırma ve azaltma kayıtlarının salt okunur olduğunu doğrulayın.
-• Bir deneme temettü kaydını sola kaydırın. Alttaki notta ve silme onayında Analiz sayfasındaki temettü gelirinin yeniden hesaplanacağının belirtildiğini kontrol edin. Önce iptal edin, sonra deneme kaydını silip toplamı kontrol edin.
+• Hisse ekranında USD ile CNY arasında geçiş yapın. “Temettüler”e dokunup ilk tutarı ve dönüştürülen tutarı kontrol edin. Para birimleri aynıysa tek satır görünmelidir.
+• Temettü geçmişini genişletip her tutarın yanındaki iki metin satırına göre dikey olarak ortalandığını kontrol edin. Getiri grafiğini genişletin ve dönemi değiştirerek düğmelerin üstündeki ve altındaki boşlukları karşılaştırın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

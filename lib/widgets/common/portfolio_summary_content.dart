@@ -111,7 +111,10 @@ class PortfolioSummaryContent extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         metrics,
-        if (chart != null) ...[const SizedBox(height: 4), chart!],
+        if (chart != null) ...[
+          const SizedBox(height: AppLayout.listItemGap),
+          chart!,
+        ],
         if (usesExchangeRates || incomplete)
           ExchangeRateNotice(
             incomplete: incomplete,

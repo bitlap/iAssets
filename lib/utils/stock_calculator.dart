@@ -111,24 +111,30 @@ class StockCalculator {
     double totalCost = 0.0;
     final now = DateTime.now();
     var totalAfterTaxDividends = 0.0;
-    final holdingItems = <({StockModel stock, double amount})>[];
+    final holdingItems = <HoldingDividendItem>[];
     var dividendUsesRates = false;
 
     for (final stock in stocks) {
       // 全部卖出时原周期的派息随持仓归档。这里仅读取当前记录，不合并同代码的归档。
       var received = 0.0;
-      var hasPayment = false;
+      final payments = <String, DividendAmounts>{};
       for (final record
           in dividendRecords?[stock.symbol] ?? const <DividendRecord>[]) {
         if (record.date.isAfter(now)) continue;
-        hasPayment = true;
         final amount = record.afterTaxAmount;
-        received += CurrencyUtil.convertCurrency(
+        final converted = CurrencyUtil.convertCurrency(
           amount,
           record.currency,
           targetCurrency,
         );
-        if (stock.shares > 0 && amount != 0) {
+        received += converted;
+        if (stock.shares <= 0) continue;
+        final previous = payments[record.currency];
+        payments[record.currency] = (
+          original: (previous?.original ?? 0) + amount,
+          converted: (previous?.converted ?? 0) + converted,
+        );
+        if (amount != 0) {
           dividendUsesRates |= ExchangeRateService.requiresExchangeRate(
             record.currency,
             targetCurrency,
@@ -142,7 +148,14 @@ class StockCalculator {
         targetCurrency,
       );
       if (stock.shares > 0) {
-        if (hasPayment) holdingItems.add((stock: stock, amount: received));
+        if (payments.isNotEmpty) {
+          holdingItems.add(
+            HoldingDividendItem(
+              stock: stock,
+              byCurrency: Map.unmodifiable(payments),
+            ),
+          );
+        }
         totalMarketValue += mv;
         final pl = CurrencyUtil.convertCurrency(
           stock.profitLossAmount,

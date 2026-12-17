@@ -186,8 +186,14 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             child: _buildMiniChart(),
           ),
         if (_isExpanded) ...[
-          _buildRangeSelector(),
-          const SizedBox(height: 8),
+          // 汇总区已留出 listItemGap，展开时补齐按钮组上下的等距留白。
+          Padding(
+            padding: const EdgeInsets.only(
+              top: AppLayout.sectionGap - AppLayout.listItemGap,
+              bottom: AppLayout.sectionGap,
+            ),
+            child: _buildRangeSelector(),
+          ),
           Stack(
             key: const ValueKey('profit-expanded-chart'),
             children: [
@@ -412,33 +418,34 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
 
   Widget _buildRangeSelector() {
     return Wrap(
+      spacing: 6,
       runSpacing: 6,
       children: _rangeOptions.map((option) {
         final isSelected = option.index == _selectedRange;
-        return Padding(
-          padding: const EdgeInsetsDirectional.only(end: 6),
-          child: GestureDetector(
-            onTap: () => setState(() {
-              _selectedRange = option.index;
-              _selectedIndex = null;
-              _clearSelectionHint();
-              _applyRange();
-            }),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColors.warning.withValues(alpha: 0.3)
-                    : AppColors.textPrimary.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(8),
-                border: isSelected
-                    ? Border.all(color: AppColors.warning, width: 1.5)
-                    : null,
-              ),
+        return GestureDetector(
+          onTap: () => setState(() {
+            _selectedRange = option.index;
+            _selectedIndex = null;
+            _clearSelectionHint();
+            _applyRange();
+          }),
+          // 描边仅绘制，不改变按钮尺寸或换行位置。
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: isSelected
+                  ? AppColors.warning.withValues(alpha: 0.3)
+                  : AppColors.textPrimary.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(8),
+              border: isSelected
+                  ? Border.all(color: AppColors.warning, width: 1.5)
+                  : null,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               child: Text(
                 option.label,
                 style: TextStyles.label.copyWith(
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                  fontWeight: FontWeight.w500,
                   color: AppColors.textPrimary,
                 ),
               ),

@@ -212,6 +212,10 @@ void main() {
       );
       final income = result.holdingDividends;
       expect(income.items.single.amount, 14);
+      expect(income.items.single.byCurrency, {
+        'HKD': (original: 40.0, converted: 5.0),
+        'USD': (original: 9.0, converted: 9.0),
+      });
       expect(income.total, 14);
       expect(income.usesExchangeRates, isTrue);
       expect(
@@ -220,6 +224,27 @@ void main() {
       );
       expect(result.totalAssets, 240);
       expect(result.totalProfit, 40);
+    });
+
+    test('持仓股息按派息原币归并，切换币种只影响折算值', () {
+      final rows = [
+        dividend(currency: 'CNY', amount: 7),
+        dividend(currency: 'CNY', amount: 14),
+      ];
+      for (final target in ['CNY', 'USD']) {
+        final income = StockCalculator.calculateAssetSummary(
+          [stock()],
+          {},
+          {'TEST': rows},
+          target,
+        ).holdingDividends;
+        final value = target == 'CNY' ? 189.0 : 27.0;
+        expect(income.items.single.byCurrency, {
+          'CNY': (original: 189.0, converted: value),
+        });
+        expect(income.total, value);
+        expect(income.usesExchangeRates, target != 'CNY');
+      }
     });
 
     test('缺少汇率时不展示部分股息合计，无持仓时比例为零', () {
@@ -235,6 +260,8 @@ void main() {
       expect(income.total, isNaN);
       expect(income.percentOf(240), isNaN);
       expect(income.items.first.amount, 9);
+      expect(income.items.last.byCurrency['XXX']!.original, 9);
+      expect(income.items.last.byCurrency['XXX']!.converted, isNaN);
       final empty = StockCalculator.calculateAssetSummary(
         [],
         {},
