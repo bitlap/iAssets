@@ -238,13 +238,8 @@ const Map<String, String> stringsPtPt = {
   "sectionOther": "Outro",
   "syncSettingsLabel": "Sincronização iCloud",
   "syncItemSettings": "Configurações",
-  "syncItemStocks": "Participações de investimento",
-  "syncItemRecords": "Registros",
-  "syncHelpSettingsDesc":
-      "Tema, idioma, moeda local, classificação, taxas e outras definições",
-  "syncHelpStocksDesc":
-      "Preços de compra, contagens de ações e outros dados de posição",
-  "syncHelpRecordsDesc": "Registos de abertura, adição, dividendos e outros",
+  "syncScope":
+      "As credenciais das plataformas de câmbio, as definições de privacidade e os lembretes de vencimento ficam apenas neste dispositivo.",
   "syncPrivacyNote":
       "Sem sincronização, os dados de ativos ficam neste dispositivo. Os servidores do programador não os armazenam.",
   "sortLabel": "Classificação padrão",
@@ -279,11 +274,8 @@ const Map<String, String> stringsPtPt = {
   "feeValueHint": "por exemplo 0.03 significa 0.03%",
   "feeAmountLabel": "Quantidade",
   "feeAmountHint": "Taxa fixa por negociação",
-  "feeHelpTitle": "Explicação da taxa",
-  "feeHelpDesc":
-      "Taxa padrão preenchida automaticamente ao adicionar ou reduzir uma posição; pode ser editado manualmente",
+  "feeSummary": "Percentagem ou valor fixo por operação",
   "feeHelpRate": "Valor da operação × Taxa de comissão",
-  "feeHelpFixed": "Taxa fixa por negociação",
   "licenseDescFlutter": "Estrutura de UI multiplataforma",
   "licenseDescDart": "Linguagem de programação/tempo de execução",
   "licenseDescCupertino": "Conjunto de ícones ao estilo iOS",
@@ -311,7 +303,7 @@ const Map<String, String> stringsPtPt = {
       "O resultado de hoje é o resultado das posições detidas, excluindo diferenças contabilísticas acumuladas dos ajustes, menos a referência do dia de negociação às 9h na hora de Leste dos EUA. A referência usa o mesmo cálculo e segue a hora de verão dos EUA.",
   "assetTotalCost": "Valor de mercado",
   "assetTotalProfit": "Ganhos/perdas das posições",
-  "assetTotalDividends": "Dividendos totais",
+  "assetTotalDividends": "Dividendos",
   "assetExchangeRate": "Taxa de câmbio",
   "exchangeRateStatus": "Taxas de câmbio",
   "exchangeRateLive": "Ao vivo",
@@ -333,7 +325,7 @@ const Map<String, String> stringsPtPt = {
   "assetOverallAssetsHelp":
       "Ativos totais = valor de mercado das ações detidas + valor das criptomoedas + saldos dos restantes ativos, na moeda selecionada. Dividendos e valores de vendas não são somados separadamente. Registados como dinheiro, são incluídos nos saldos.",
   "assetTotalDividendsHelp":
-      "Dividendos acumulados após impostos/valor atual do mercado bolsista; mostra 0% quando não há participações. Este não é um rendimento de dividendos anualizado.",
+      "Dividendos recebidos após impostos nas posições atuais. Após a venda integral, a soma recomeça na recompra. A percentagem é o total dividido pelo valor de mercado atual de todas as posições, sem anualização.",
   "assetTotalSellAmount": "Receita líquida de vendas",
   "assetCostDetailLabel": "Custo das posições",
   "assetFloatProfitLabel": "Ganhos/perdas das posições",
@@ -408,7 +400,11 @@ const Map<String, String> stringsPtPt = {
   "editReduceSharesHint": "Insira ações para reduzir",
   "editInvalidInput": "Introduza um número válido de ações e preço",
   "editOverflow": "Não é possível reduzir mais ações do que as detidas",
-  "deleteConfirmContent": "Apagar {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Esta posição e todos os respetivos registos de operações e dividendos serão apagados definitivamente. A ação é irreversível.",
+  "stockDeleteImpact": "Estes dados deixarão de ser incluídos em {reports}.",
+  "stockDeleteKeepHistory":
+      "Se já vendeu todas as ações, escolha «{path}» para manter o histórico.",
   "dividendTitle": "Dividendo",
   "dividendDateLabel": "Data do Dividendo",
   "dividendAmountLabel": "Dividendo por ação",

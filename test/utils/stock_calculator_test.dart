@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:assets/config/app_config.dart';
 import 'package:assets/models/asset_account.dart';
+import 'package:assets/models/stock_model.dart';
 import 'package:assets/utils/asset_calculator.dart';
 import 'package:assets/utils/stock_calculator.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -183,8 +184,65 @@ void main() {
         expect(result.totalProfit, 20);
         expect(result.totalProfitPercent, 20);
         expect(result.totalAfterTaxDividends, 18);
+        expect(result.holdingDividends.items.single.stock.symbol, 'OPEN');
+        expect(result.holdingDividends.total, 9);
+        expect(result.holdingDividends.percentOf(result.totalMarketValue), 7.5);
       },
     );
+
+    test('持仓股息按派息币种换算，优先用实收额，排除未来派息和清仓记录', () {
+      final result = StockCalculator.calculateAssetSummary(
+        [stock(), stock(symbol: 'B'), stock(symbol: 'C', shares: 0)],
+        {},
+        {
+          'TEST': [
+            DividendRecord(
+              date: DateTime(2025),
+              amount: 1,
+              shares: 200,
+              receivedAmount: 40,
+              currency: 'HKD',
+            ),
+            dividend(),
+          ],
+          'B': [dividend(date: DateTime.now().add(const Duration(days: 1)))],
+          'C': [dividend(currency: 'XXX')],
+        },
+        'USD',
+      );
+      final income = result.holdingDividends;
+      expect(income.items.single.amount, 14);
+      expect(income.total, 14);
+      expect(income.usesExchangeRates, isTrue);
+      expect(
+        income.percentOf(result.totalMarketValue),
+        closeTo(14 / 240 * 100, 1e-8),
+      );
+      expect(result.totalAssets, 240);
+      expect(result.totalProfit, 40);
+    });
+
+    test('缺少汇率时不展示部分股息合计，无持仓时比例为零', () {
+      final income = StockCalculator.calculateAssetSummary(
+        [stock(), stock(symbol: 'B')],
+        {},
+        {
+          'TEST': [dividend()],
+          'B': [dividend(currency: 'XXX')],
+        },
+        'USD',
+      ).holdingDividends;
+      expect(income.total, isNaN);
+      expect(income.percentOf(240), isNaN);
+      expect(income.items.first.amount, 9);
+      final empty = StockCalculator.calculateAssetSummary(
+        [],
+        {},
+      ).holdingDividends;
+      expect(empty.total, 0);
+      expect(empty.percentOf(0), 0);
+      expect(empty.percentOf(double.nan), isNaN);
+    });
 
     test('closed-only portfolio has zero holding profit and return', () {
       final result = StockCalculator.calculateAssetSummary(

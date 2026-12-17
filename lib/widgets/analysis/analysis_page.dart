@@ -41,7 +41,9 @@ import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
 import '../dividend/dividend_announcement_sheet.dart';
 import '../dividend/global_dividend_page.dart';
+import '../stock/stock_detail_row.dart';
 import '../stock/stock_logo.dart';
+import 'analysis_tabs.dart';
 import 'income_review_sheet.dart';
 
 /// 收入日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
@@ -89,7 +91,8 @@ class AnalysisPageState extends State<AnalysisPage>
   late final StreamSubscription<(String, DividendAnnouncementResult)> _updates;
   static final _key = DividendAnnouncementService.securityKey;
   Map<String, DividendEstimateOverride> _overrides = {};
-  int _tab = 0, _request = 0;
+  final _pages = PageController(keepPage: false);
+  int _request = 0;
   bool _loading = false;
   bool _weekOnly = false;
   DateTime _selected = DateUtils.dateOnly(DateTime.now());
@@ -129,7 +132,7 @@ class AnalysisPageState extends State<AnalysisPage>
   int _termGeneration = 0;
   IncomeSource _source = IncomeSource.all;
   void showCalendar() => setState(() {
-    _tab = 0;
+    if (_pages.hasClients) _pages.jumpToPage(0);
     _source = IncomeSource.all;
   });
   Future<void> reloadTerms() async {
@@ -171,7 +174,7 @@ class AnalysisPageState extends State<AnalysisPage>
         .where((t) => targets.contains(DepositReminders.target(t.deposit)))
         .toList();
     setState(() {
-      _tab = 0;
+      if (_pages.hasClients) _pages.jumpToPage(0);
       _source = _terms.isEmpty ? IncomeSource.all : IncomeSource.interest;
       _selected =
           matching.firstOrNull?.date ??
@@ -304,6 +307,7 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   void dispose() {
     ++_request;
+    _pages.dispose();
     _updates.cancel();
     if (widget.service == null) _service.dispose();
     super.dispose();
@@ -393,127 +397,66 @@ class AnalysisPageState extends State<AnalysisPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final labels = [
-      'analysisCalendar',
-      'analysisHoldings',
-      'analysisAnnual',
-      'dividendOverviewTitle',
-    ].map(L10n.t).toList();
-    final tabs = Row(
-      children: [
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final width = (box.maxWidth - 3 * 6) / 4;
-              final fits = labels.every(
-                (label) =>
-                    _textWidth(context, label, TextStyles.filterLabel) + 16 <=
-                    width,
-              );
-              Widget tab(int index) => Builder(
-                builder: (ctx) => FilterPill(
-                  label: labels[index],
-                  selected: _tab == index,
-                  compact: fits,
-                  onTap: () {
-                    setState(() => _tab = index);
-                    if (!fits) {
-                      Scrollable.of(ctx).position.ensureVisible(
-                        ctx.findRenderObject()!,
-                        alignment: .5,
-                      );
-                    }
-                  },
-                ),
-              );
-              final row = Row(
-                spacing: 6,
-                children: [
-                  for (var i = 0; i < labels.length; i++)
-                    if (fits) Expanded(child: tab(i)) else tab(i),
+    return AnalysisPager(
+      controller: _pages,
+      trailing: widget.currencyInHeader
+          ? null
+          : CurrencySelectorButton(
+              currency: widget.currency,
+              onTap: (ctx) => CurrencySelector.show(
+                context: ctx,
+                selectedCurrency: widget.currency,
+                onCurrencyChanged: widget.onCurrencyChanged,
+              ),
+            ),
+      itemBuilder: (context, index) {
+        if (index == 3) {
+          return GlobalDividendPage(
+            closed: widget.closed,
+            embedded: true,
+            stocks: widget.stocks,
+            operationRecords: widget.operations,
+            dividendRecords: widget.dividends,
+            selectedCurrency: widget.currency,
+            onRefresh: widget.onRefreshRecords,
+          );
+        }
+        return LayoutBuilder(
+          builder: (context, box) {
+            final wide = PortfolioPanes.fits(context, box);
+            if (widget.stocks.isEmpty &&
+                (index == 1 ||
+                    (index == 0 &&
+                        widget.closed.isEmpty &&
+                        _terms.isEmpty &&
+                        !_termError))) {
+              final noIncome = index == 0 && widget.loadTerms != null;
+              return PortfolioPanes(
+                onRefresh: _refreshAll,
+                slivers: [
+                  SliverEmptyState(
+                    bottomInset: FloatingBottomBar.contentInset(context),
+                    child: EmptyStateWidget(
+                      icon: Icons.insights_outlined,
+                      title: L10n.t(
+                        noIncome ? 'profitNoData' : 'homeEmptyTitle',
+                      ),
+                      subtitle: noIncome
+                          ? null
+                          : L10n.t('analysisNoStocksHint'),
+                    ),
+                  ),
                 ],
               );
-              return fits
-                  ? row
-                  : SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: row,
-                    );
-            },
-          ),
-        ),
-        if (!widget.currencyInHeader) ...[
-          const SizedBox(width: 8),
-          CurrencySelectorButton(
-            currency: widget.currency,
-            onTap: (ctx) => CurrencySelector.show(
-              context: ctx,
-              selectedCurrency: widget.currency,
-              onCurrencyChanged: widget.onCurrencyChanged,
-            ),
-          ),
-        ],
-      ],
-    );
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, AppLayout.sectionGap),
-          child: tabs,
-        ),
-        Expanded(
-          child: IndexedStack(
-            index: _tab == 3 ? 1 : 0,
-            children: [
-              LayoutBuilder(
-                builder: (context, box) {
-                  final wide = PortfolioPanes.fits(context, box);
-                  if (widget.stocks.isEmpty &&
-                      (_tab == 1 ||
-                          (_tab == 0 &&
-                              widget.closed.isEmpty &&
-                              _terms.isEmpty &&
-                              !_termError))) {
-                    return PortfolioPanes(
-                      onRefresh: _refreshAll,
-                      slivers: [
-                        SliverEmptyState(
-                          bottomInset: FloatingBottomBar.contentInset(context),
-                          child: EmptyStateWidget(
-                            icon: Icons.insights_outlined,
-                            title: L10n.t(
-                              _tab == 0 && widget.loadTerms != null
-                                  ? 'profitNoData'
-                                  : 'homeEmptyTitle',
-                            ),
-                            subtitle: _tab == 0 && widget.loadTerms != null
-                                ? null
-                                : L10n.t('analysisNoStocksHint'),
-                          ),
-                        ),
-                      ],
-                    );
-                  }
-                  return switch (_tab) {
-                    0 => _calendar(wide),
-                    2 => _annual(wide),
-                    _ => _holdings(wide),
-                  };
-                },
-              ),
-              GlobalDividendPage(
-                closed: widget.closed,
-                embedded: true,
-                stocks: widget.stocks,
-                operationRecords: widget.operations,
-                dividendRecords: widget.dividends,
-                selectedCurrency: widget.currency,
-                onRefresh: widget.onRefreshRecords,
-              ),
-            ],
-          ),
-        ),
-      ],
+            }
+            return switch (index) {
+              0 => _calendar(wide),
+              1 => _holdings(wide),
+              _ => _annual(wide),
+            };
+          },
+        );
+      },
     );
   }
 
@@ -526,9 +469,9 @@ class AnalysisPageState extends State<AnalysisPage>
     List<Widget> overview,
     List<Widget> detail, {
     Widget? empty,
+    Key? detailKey,
     List<Widget> footer = const [],
   }) => PortfolioPanes(
-    key: ValueKey(_tab),
     onRefresh: _refreshAll,
     slivers: wide
         ? _sectionSlivers(overview)
@@ -540,7 +483,7 @@ class AnalysisPageState extends State<AnalysisPage>
     details: wide
         ? _sectionSlivers(detail, empty: empty, footer: footer)
         : null,
-    detailKey: _tab == 0 ? ValueKey(_selected) : null,
+    detailKey: detailKey,
   );
 
   // 只有末尾空区占满剩余高度，夹在两段内容间的提示保持紧凑。
@@ -990,6 +933,7 @@ class AnalysisPageState extends State<AnalysisPage>
       wide,
       overview,
       content,
+      detailKey: ValueKey(_selected),
       empty: upcoming.isEmpty
           ? EmptyStateWidget(
               icon: Icons.event_available_outlined,
@@ -1056,7 +1000,7 @@ class AnalysisPageState extends State<AnalysisPage>
   Widget _reviewDividend(StockModel stock, DividendAnnouncement row) {
     final gross = _gross(stock, row);
     return _incomeRow(
-      icon: _stockIcon(stock),
+      icon: StockDetailRow.icon(stock),
       title: stock.companyName,
       date:
           "${L10n.t('analysisPaymentDate')} ${AppDateTime.regionalDate(row.paymentDate!)}",
@@ -1325,45 +1269,13 @@ class AnalysisPageState extends State<AnalysisPage>
     height: size,
     decoration: BoxDecoration(color: color, shape: BoxShape.circle),
   );
-  Widget _stockIcon(StockModel stock) => SizedBox.square(
-    dimension: 34,
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(9),
-      child: StockLogo(stock: stock),
-    ),
-  );
-  Widget _stockTitle(StockModel stock, Widget trailing) => Row(
-    children: [
-      _stockIcon(stock),
-      const SizedBox(width: AppLayout.sectionGap),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(stock.companyName, style: TextStyles.subtitle),
-            Text(
-              '${stock.symbol} · ${MarketUtil.marketLabel(stock.marketType)}',
-              style: TextStyles.caption,
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(width: 8),
-      Expanded(
-        child: Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: trailing,
-        ),
-      ),
-    ],
-  );
   Widget _recordCard(StockModel stock, DividendRecord row) => _panel(
     Column(
       spacing: AppLayout.listItemGap,
       children: [
-        _stockTitle(
-          stock,
-          SensitiveText(
+        StockDetailRow(
+          stock: stock,
+          trailing: SensitiveText(
             _money(row.afterTaxAmount, row.currency),
             style: TextStyles.subtitle.copyWith(color: AppColors.warning),
           ),
@@ -1388,9 +1300,9 @@ class AnalysisPageState extends State<AnalysisPage>
           Row(
             children: [
               Expanded(
-                child: _stockTitle(
-                  stock,
-                  Column(
+                child: StockDetailRow(
+                  stock: stock,
+                  trailing: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       SensitiveText(
@@ -1427,9 +1339,9 @@ class AnalysisPageState extends State<AnalysisPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppLayout.listItemGap,
           children: [
-            _stockTitle(
-              stock,
-              Column(
+            StockDetailRow(
+              stock: stock,
+              trailing: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   SensitiveText(

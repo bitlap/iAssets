@@ -235,13 +235,8 @@ const Map<String, String> stringsNl = {
   "sectionOther": "Anders",
   "syncSettingsLabel": "iCloud-synchronisatie",
   "syncItemSettings": "Instellingen",
-  "syncItemStocks": "Beleggingsposities",
-  "syncItemRecords": "Opnames",
-  "syncHelpSettingsDesc":
-      "Thema, taal, lokale valuta, sortering, kosten en andere instellingen",
-  "syncHelpStocksDesc":
-      "Aankoopprijzen, aandelenaantallen en andere positiegegevens",
-  "syncHelpRecordsDesc": "Openen, toevoegen, dividend en andere records",
+  "syncScope":
+      "Toegangsgegevens voor beurzen, privacyinstellingen en vervaldatumherinneringen blijven op dit apparaat.",
   "syncPrivacyNote":
       "Zonder synchronisatie blijven vermogensgegevens op dit apparaat. De servers van de ontwikkelaar slaan ze niet op.",
   "sortLabel": "Standaard sortering",
@@ -276,11 +271,8 @@ const Map<String, String> stringsNl = {
   "feeValueHint": "bijv. 0.03 betekent 0.03%",
   "feeAmountLabel": "Bedrag",
   "feeAmountHint": "Vaste vergoeding per transactie",
-  "feeHelpTitle": "Toelichting op de vergoeding",
-  "feeHelpDesc":
-      "Standaardvergoeding wordt automatisch ingevuld bij het toevoegen of verlagen van een positie; kan handmatig worden bewerkt",
+  "feeSummary": "Percentage of vast bedrag per transactie",
   "feeHelpRate": "Transactiebedrag × Provisiepercentage",
-  "feeHelpFixed": "Vaste vergoeding per transactie",
   "licenseDescFlutter": "Platformonafhankelijk UI-framework",
   "licenseDescDart": "Programmeertaal / runtime",
   "licenseDescCupertino": "Pictogramserie in iOS-stijl",
@@ -308,7 +300,7 @@ const Map<String, String> stringsNl = {
       "Het resultaat van vandaag is het resultaat van aangehouden aandelen zonder cumulatieve boekhoudkundige verschillen door positiecorrecties, min de handelsdagbasis om 9.00 uur Eastern Time. De basis gebruikt dezelfde berekening en volgt de Amerikaanse zomertijd.",
   "assetTotalCost": "Marktwaarde",
   "assetTotalProfit": "Winst/verlies op posities",
-  "assetTotalDividends": "Totale dividenden",
+  "assetTotalDividends": "Dividend",
   "assetExchangeRate": "Wisselkoers",
   "exchangeRateStatus": "FX-tarieven",
   "exchangeRateLive": "Leef",
@@ -330,7 +322,7 @@ const Map<String, String> stringsNl = {
   "assetOverallAssetsHelp":
       "Totaal vermogen = marktwaarde van aangehouden aandelen + cryptowaarde + overige vermogenssaldi, omgerekend naar de gekozen valuta. Dividenden en verkoopopbrengsten worden niet apart opgeteld. Als contanten geregistreerd, zijn ze opgenomen in de saldi.",
   "assetTotalDividendsHelp":
-      "Cumulatieve dividenden na belastingen / huidige beurswaarde; toont 0% als er geen holdings zijn. Dit is geen dividendrendement op jaarbasis.",
+      "Ontvangen dividend na belasting op open posities. Na volledige verkoop begint de telling opnieuw bij aankoop. Het percentage is het totaal gedeeld door de huidige marktwaarde van alle posities, zonder omrekening naar jaarbasis.",
   "assetTotalSellAmount": "Nettoverkoopopbrengst",
   "assetCostDetailLabel": "Kosten van posities",
   "assetFloatProfitLabel": "Winst/verlies op posities",
@@ -405,7 +397,11 @@ const Map<String, String> stringsNl = {
   "editReduceSharesHint": "Voer aandelen in om te verminderen",
   "editInvalidInput": "Voer een geldig aantal aandelen en prijs in",
   "editOverflow": "Kan niet meer aandelen verminderen dan er gehouden worden",
-  "deleteConfirmContent": "{symbol} ({name}) verwijderen?",
+  "deleteConfirmContent":
+      "Deze positie en alle bijbehorende transacties en dividenden worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+  "stockDeleteImpact": "Deze gegevens tellen niet meer mee in {reports}.",
+  "stockDeleteKeepHistory":
+      "Heb je alle aandelen verkocht? Kies ‘{path}’ om de geschiedenis te bewaren.",
   "dividendTitle": "Dividend",
   "dividendDateLabel": "Dividenddatum",
   "dividendAmountLabel": "Dividend per aandeel",

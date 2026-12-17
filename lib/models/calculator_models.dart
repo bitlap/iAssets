@@ -29,6 +29,25 @@ class RecordStats {
   });
 }
 
+/// 仅含当前持仓周期已到账的税后股息，明细与合计均使用组合展示币种。
+class HoldingDividends {
+  final List<({StockModel stock, double amount})> items;
+  final bool usesExchangeRates;
+
+  const HoldingDividends({
+    this.items = const [],
+    this.usesExchangeRates = false,
+  });
+
+  double get total => items.fold(0.0, (sum, item) => sum + item.amount);
+
+  double percentOf(double marketValue) {
+    final amount = total;
+    if (!amount.isFinite || !marketValue.isFinite) return double.nan;
+    return marketValue > 0 ? amount / marketValue * 100 : 0;
+  }
+}
+
 /// 资产汇总结果
 class AssetSummary {
   final double totalAssets; // 股票当前资产 = 当前持仓市值
@@ -39,6 +58,7 @@ class AssetSummary {
   final double totalProfitPercent; // 持仓盈亏率，仅以仍有持仓股票包含成本校正的有效投入基数为分母
   final double totalSellAmount; // 累计卖出净额，仅作为历史交易统计
   final double totalAfterTaxDividends; // 总税后股息
+  final HoldingDividends holdingDividends;
 
   const AssetSummary({
     this.totalAssets = 0,
@@ -49,6 +69,7 @@ class AssetSummary {
     this.totalProfitPercent = 0,
     this.totalSellAmount = 0,
     this.totalAfterTaxDividends = 0,
+    this.holdingDividends = const HoldingDividends(),
   });
 }
 

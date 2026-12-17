@@ -1,0 +1,6 @@
+• Na carteira, toque em «Dividendos». Confirme os dividendos líquidos recebidos por título e o total. Mude de moeda e volte a verificar.
+• Deslize pelos quatro separadores de análise. Confirme que as ações só aparecem ao deslizar mais uma vez no último separador.
+
+Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
+
+https://github.com/bitlap/iAssets/issues

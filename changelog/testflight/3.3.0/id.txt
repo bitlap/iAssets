@@ -1,0 +1,6 @@
+• Buka “Dividen” di portofolio saham. Periksa dividen bersih yang diterima per saham dan totalnya. Ubah mata uang dan periksa lagi.
+• Geser keempat tab analisis. Pastikan halaman saham hanya terbuka jika Anda menggeser sekali lagi dari tab terakhir.
+
+Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
+
+https://github.com/bitlap/iAssets/issues

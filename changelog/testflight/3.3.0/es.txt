@@ -1,0 +1,6 @@
+• En la cartera, abre «Dividendos». Comprueba los dividendos netos recibidos por valor y el total. Cambia de moneda y vuelve a comprobarlos.
+• Desliza el dedo por las cuatro pestañas de análisis. Comprueba que las acciones solo aparecen al deslizar una vez más desde la última pestaña.
+
+Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
+
+https://github.com/bitlap/iAssets/issues

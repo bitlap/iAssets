@@ -14,7 +14,7 @@
 | [Pro 说明](pro.md) / [购买测试](pro-testing.md) | 免费限制、权益、固定老用户分界、StoreKit 与沙盒验证。 |
 | [数字币只读同步](crypto-sync.md) | 账户范围、权限、估值、凭据与刷新边界。 |
 | [资产分类](asset-categories.md) | 分类、模板、估值方式、排序与迁移。 |
-| [记录菜单](implementation-checks/record-choice-menu.md) | 操作与派息独立底部列表、移除 Tab、共用「操作」选项样式。 |
+| [记录菜单](implementation-checks/record-choice-menu.md) | 交易与派息独立底部列表、移除 Tab、共用「操作」选项样式。 |
 | [同步、保存与恢复](sync-storage.md) | 原子保存、盈亏与自定义图片、同步时间、冲突处理、备份兼容与真机验证边界。 |
 | [统一操作结果提示](implementation-checks/2026-12-13-operation-feedback.md) | 底部 2 秒提示、主题与失败原因、入口覆盖及同步边界。 |
 | [表单保存与记录权限](form-save-and-record-permissions.md) | 未修改时禁用保存、校正与交易记录只读、派息可编辑删除。 |

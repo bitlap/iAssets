@@ -1,6 +1,7 @@
 import 'package:assets/widgets/common/portfolio_section_heading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/utils/market_util.dart';
@@ -11,6 +12,77 @@ import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:assets/models/stock_model.dart';
 
 void main() {
+  testWidgets('平仓记录在所有语言下保持单行，空间不足时图标仍可点击', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(() => L10n.applyLanguage('zh'));
+    for (final language in L10n.languages.keys) {
+      L10n.applyLanguage(language);
+      for (final (width, scale) in [(402.0, 1.0), (320.0, 1.0), (320.0, 2.0)]) {
+        tester.view.physicalSize = Size(width, 1100);
+        var opened = false;
+        final reason = '$language / $width / $scale';
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: L10n.currentLocale,
+            supportedLocales: L10n.supportedLocales,
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: Scaffold(
+              body: MediaQuery(
+                data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+                child: StockListHeader(
+                  sortColumn: 'name',
+                  sortAscending: true,
+                  onColumnTap: (_) {},
+                  filterMarket: null,
+                  onMarketChanged: (_) {},
+                  onHistory: () => opened = true,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final button = find.byKey(const ValueKey('closed-positions'));
+        final label = find.descendant(
+          of: button,
+          matching: find.text(L10n.t('closedPositions')),
+        );
+        final icon = find.descendant(
+          of: button,
+          matching: find.byIcon(Icons.history),
+        );
+        expect(icon.hitTestable(), findsOneWidget, reason: reason);
+        if (label.evaluate().isEmpty) {
+          expect(
+            tester.widget<Icon>(icon).semanticLabel,
+            L10n.t('closedPositions'),
+            reason: reason,
+          );
+          expect(find.byTooltip(L10n.t('closedPositions')), findsOneWidget);
+        } else {
+          expect(label.hitTestable(), findsOneWidget, reason: reason);
+          expect(tester.widget<Text>(label).maxLines, 1);
+          expect(tester.widget<Text>(label).softWrap, isFalse);
+        }
+        final title = tester.getRect(find.text(StockConfig.stockMarketTitle));
+        final action = tester.getRect(button);
+        expect(action.overlaps(title), isFalse, reason: reason);
+        expect(action.left, greaterThanOrEqualTo(15.99), reason: reason);
+        expect(action.right, lessThanOrEqualTo(width - 15.99), reason: reason);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(opened, isTrue, reason: reason);
+        expect(tester.takeException(), isNull, reason: reason);
+      }
+    }
+  });
+
   testWidgets('只显示全部和已持仓市场，无额外下拉菜单，保留市场颜色', (tester) async {
     L10n.applyLanguage('zh');
     String? selected;

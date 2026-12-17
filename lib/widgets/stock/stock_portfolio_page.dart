@@ -1383,14 +1383,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
   }
 
-  void _showDeleteDialog(StockModel stock) {
-    showDialog(
-      context: context,
-      builder: (_) => DeleteStockDialog(
-        stock: stock,
-        onDelete: () => _onDeleteStock(stock),
-      ),
+  Future<void> _showDeleteDialog(StockModel stock) async {
+    final confirmed = await confirmStockDeletion(
+      context,
+      stock: stock,
+      hasDividends: _dividendRecords[stock.symbol]?.isNotEmpty ?? false,
     );
+    if (mounted && confirmed) await _onDeleteStock(stock);
   }
 
   bool _canAddStock() {
@@ -1660,6 +1659,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 股票标签页内容
   Widget _buildStockTab(bool wide) {
     final sorted = _sortedStocks;
+    final summary = _assetSummary;
     return GestureDetector(
       behavior: HitTestBehavior.deferToChild,
       onTap: _collapseExpandedStock,
@@ -1675,12 +1675,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                 StockHeaderCard(
                   usesExchangeRates: usesExchangeRates,
                   selectedCurrency: selectedCurrency,
-                  totalAssets: totalAssets,
-                  totalMarketValue: totalMarketValue,
-                  totalCost: totalCost,
-                  totalProfit: totalProfit,
-                  totalRealizedPL: totalRealizedPL,
-                  totalProfitPercent: totalProfitPercent,
+                  totalAssets: summary.totalAssets,
+                  totalMarketValue: summary.totalMarketValue,
+                  totalCost: summary.totalCost,
+                  totalProfit: summary.totalProfit,
+                  totalRealizedPL: summary.totalRealizedPL,
+                  totalProfitPercent: summary.totalProfitPercent,
                   todaySeries: _demo != null
                       ? null
                       : _currentSeries ??
@@ -1700,8 +1700,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       : null,
                   todayProfit: todayProfit,
                   todayProfitPercent: todayProfitPercent,
-                  totalAfterTaxDividends: totalAfterTaxDividends,
-                  totalSellAmount: totalSellAmount,
+                  holdingDividends: summary.holdingDividends,
+                  totalSellAmount: summary.totalSellAmount,
                   onCurrencyChanged: _onCurrencyChanged,
                   onCollapse: _collapseExpandedStock,
                 ),

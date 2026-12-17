@@ -166,6 +166,15 @@ void main() {
         findsOneWidget,
         reason: language,
       );
+      final syncLabel = find.text(SettingsConfig.syncSettingsLabel);
+      final syncHint = find.text(SettingsConfig.syncScope);
+      expect(syncHint, findsOneWidget, reason: language);
+      expect(
+        tester.getTopLeft(syncHint).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(syncLabel).dy),
+        reason: language,
+      );
+      expect(find.byIcon(Icons.help_outline), findsNothing);
       for (final key in ['sectionFee', 'sortLabel', 'feedbackLabel']) {
         tester
             .state<ScrollableState>(find.byType(Scrollable).first)
@@ -180,6 +189,18 @@ void main() {
         );
         await tester.ensureVisible(header);
         await tester.pumpAndSettle();
+        if (key == 'sectionFee') {
+          final summary = SettingsConfig.feeSummary;
+          expect(summary, isNotEmpty, reason: language);
+          final hint = find.text(summary);
+          expect(hint, findsOneWidget, reason: language);
+          expect(
+            tester.getTopLeft(hint).dy,
+            greaterThanOrEqualTo(tester.getBottomLeft(header).dy),
+            reason: language,
+          );
+          expect(find.byIcon(Icons.help_outline), findsNothing);
+        }
         await tester.tap(header);
         await tester.pumpAndSettle();
         expect(

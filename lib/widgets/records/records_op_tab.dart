@@ -16,7 +16,7 @@ import '../common/app_ui.dart';
 import 'record_empty_state.dart';
 import '../common/action_sheet.dart';
 
-/// 不可编辑的股票操作记录列表
+/// 只读的股票交易记录列表
 class OperationRecordsTab extends StatefulWidget {
   final StockModel stock;
   final List<DividendRecord> dividendRecords;

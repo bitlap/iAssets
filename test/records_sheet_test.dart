@@ -36,6 +36,20 @@ Widget recordHost(Brightness brightness, Widget records) => MaterialApp(
 );
 
 void main() {
+  test('股票交易记录与资产操作记录使用不同名称', () {
+    addTearDown(() => L10n.applyLanguage(L10n.langZh));
+    for (final (lang, trades, activity) in [
+      (L10n.langZh, '交易记录', '操作记录'),
+      (L10n.langZhHant, '交易記錄', '操作紀錄'),
+    ]) {
+      L10n.applyLanguage(lang);
+      expect(StockRecordKind.operations.title, trades);
+      expect(StockConfig.recordsEmptyOp, contains(trades));
+      expect(L10n.t('syncTrades'), contains(trades));
+      expect(L10n.t('activityTitle'), activity);
+    }
+  });
+
   late Directory storage;
   setUpAll(() async => storage = await initializeTestStorage());
   tearDownAll(() => storage.deleteSync(recursive: true));

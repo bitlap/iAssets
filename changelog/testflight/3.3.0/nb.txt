@@ -1,0 +1,6 @@
+• Åpne «Utbytte» i porteføljen. Kontroller mottatt utbytte etter skatt for hver aksje og totalt. Bytt valuta og kontroller på nytt.
+• Sveip gjennom de fire analysefanene. Sjekk at aksjene først vises når du sveiper én gang til fra den siste fanen.
+
+Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
+
+https://github.com/bitlap/iAssets/issues

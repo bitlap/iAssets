@@ -138,11 +138,31 @@ void main() {
       await staysSelected(3);
       await select(0);
       await staysSelected(0);
+      final inner = find.byKey(const ValueKey('analysis-pages'));
+      double tabIndex() => tester.widget<PageView>(inner).controller!.page!;
+      for (final index in [1, 2, 1, 2, 3]) {
+        final start = index == 2
+            ? tester.getCenter(find.byKey(const ValueKey('analysisAnnual')))
+            : tester.getCenter(inner);
+        await tester.dragFrom(
+          start,
+          Offset(width * (index > tabIndex() ? -.78 : .78), 0),
+        );
+        await staysSelected(0);
+        await tester.pump(const Duration(seconds: 1));
+        expect(tabIndex(), closeTo(index, .001));
+      }
+      await tester.drag(inner, Offset(-width * .78, 0));
+      await tester.pump(const Duration(seconds: 1));
+      expect(bar().selectedIndex, 1);
+      await select(0);
+      await staysSelected(0);
+      expect(tabIndex(), 3);
       // 动画中途开始拖动后，按钮应回到手势最终停留的页面。
       await select(3);
       await tester.pump(const Duration(milliseconds: 80));
       final gesture = await tester.startGesture(
-        tester.getCenter(find.byType(PageView)),
+        tester.getCenter(find.byKey(const ValueKey('app-pages'))),
       );
       await gesture.moveBy(Offset(width * .4, 0));
       await tester.pump(const Duration(milliseconds: 16));
@@ -151,7 +171,7 @@ void main() {
       expect(
         bar().selectedIndex,
         tester
-            .widget<PageView>(find.byType(PageView))
+            .widget<PageView>(find.byKey(const ValueKey('app-pages')))
             .controller!
             .page!
             .round(),
@@ -199,10 +219,16 @@ void main() {
       await select(1);
       await staysSelected(1);
 
-      await tester.drag(find.byType(PageView), Offset(-width * .8, 0));
+      await tester.drag(
+        find.byKey(const ValueKey('app-pages')),
+        Offset(-width * .8, 0),
+      );
       await tester.pump(const Duration(seconds: 1));
       expect(bar().selectedIndex, 2);
-      await tester.drag(find.byType(PageView), Offset(width * .8, 0));
+      await tester.drag(
+        find.byKey(const ValueKey('app-pages')),
+        Offset(width * .8, 0),
+      );
       await tester.pump(const Duration(seconds: 1));
       expect(bar().selectedIndex, 1);
       expect(tester.takeException(), isNull);

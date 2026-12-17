@@ -231,12 +231,8 @@ const Map<String, String> stringsVi = {
   "sectionOther": "Khác",
   "syncSettingsLabel": "Đồng bộ hóa iCloud",
   "syncItemSettings": "Cài đặt",
-  "syncItemStocks": "Cổ phần đầu tư",
-  "syncItemRecords": "Hồ sơ",
-  "syncHelpSettingsDesc":
-      "Chủ đề, ngôn ngữ, nội tệ, sắp xếp, phí và các cài đặt khác",
-  "syncHelpStocksDesc": "Giá mua, số lượng cổ phiếu và dữ liệu vị trí khác",
-  "syncHelpRecordsDesc": "Khai trương, bổ sung, chia cổ tức và các hồ sơ khác",
+  "syncScope":
+      "Thông tin xác thực sàn giao dịch, cài đặt quyền riêng tư và lời nhắc đáo hạn chỉ được lưu trên thiết bị này.",
   "syncPrivacyNote":
       "Khi tắt đồng bộ, dữ liệu tài sản chỉ nằm trên thiết bị này. Máy chủ của nhà phát triển không lưu dữ liệu đó.",
   "sortLabel": "Sắp xếp mặc định",
@@ -271,11 +267,8 @@ const Map<String, String> stringsVi = {
   "feeValueHint": "ví dụ. 0.03 nghĩa là 0.03%",
   "feeAmountLabel": "Số tiền",
   "feeAmountHint": "Phí cố định cho mỗi giao dịch",
-  "feeHelpTitle": "Giải thích về phí",
-  "feeHelpDesc":
-      "Phí mặc định tự động được điền khi thêm hoặc giảm vị thế; có thể được chỉnh sửa bằng tay",
+  "feeSummary": "Tỷ lệ phần trăm hoặc phí cố định mỗi giao dịch",
   "feeHelpRate": "Giá trị giao dịch × Tỷ lệ phí",
-  "feeHelpFixed": "Phí cố định cho mỗi giao dịch",
   "licenseDescFlutter": "Khung giao diện người dùng đa nền tảng",
   "licenseDescDart": "Ngôn ngữ lập trình/thời gian chạy",
   "licenseDescCupertino": "Bộ biểu tượng phong cách iOS",
@@ -303,7 +296,7 @@ const Map<String, String> stringsVi = {
       "Lãi/lỗ hôm nay là lãi/lỗ cổ phiếu còn nắm giữ sau khi loại trừ chênh lệch sổ sách lũy kế do điều chỉnh vị thế, trừ mốc ngày giao dịch lúc 9 giờ sáng miền Đông Hoa Kỳ. Mốc được tính cùng phương pháp và theo giờ mùa hè của Hoa Kỳ.",
   "assetTotalCost": "Giá trị thị trường",
   "assetTotalProfit": "Lãi/lỗ nắm giữ",
-  "assetTotalDividends": "Tổng cổ tức",
+  "assetTotalDividends": "Cổ tức",
   "assetExchangeRate": "Tỷ giá",
   "exchangeRateStatus": "tỷ giá hối đoái",
   "exchangeRateLive": "Trực tiếp",
@@ -325,7 +318,7 @@ const Map<String, String> stringsVi = {
   "assetOverallAssetsHelp":
       "Tổng tài sản = giá trị thị trường cổ phiếu đang nắm giữ + giá trị tiền mã hóa + số dư tài sản khác, quy đổi sang đồng tiền đã chọn. Cổ tức và tiền bán không được cộng riêng. Nếu đã ghi nhận là tiền mặt, chúng được tính trong số dư tài sản.",
   "assetTotalDividendsHelp":
-      "Cổ tức tích lũy sau thuế/giá trị thị trường chứng khoán hiện tại; hiển thị 0% khi không có cổ phần. Đây không phải là tỷ suất cổ tức hàng năm.",
+      "Cổ tức sau thuế đã nhận từ các vị thế đang mở. Khi bán hết rồi mua lại, số tiền được cộng lại từ đầu. Tỷ lệ bằng tổng cổ tức chia cho giá trị thị trường hiện tại của tất cả vị thế, không quy đổi theo năm.",
   "assetTotalSellAmount": "Tiền thu ròng từ bán",
   "assetCostDetailLabel": "Giá vốn nắm giữ",
   "assetFloatProfitLabel": "Lãi/lỗ nắm giữ",
@@ -400,7 +393,11 @@ const Map<String, String> stringsVi = {
   "editReduceSharesHint": "Nhập số cổ phiếu cần bán",
   "editInvalidInput": "Nhập số lượng cổ phiếu hợp lệ và giá",
   "editOverflow": "Không thể giảm số lượng cổ phiếu nắm giữ",
-  "deleteConfirmContent": "Xóa {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Vị thế này và toàn bộ lịch sử giao dịch, cổ tức của vị thế sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+  "stockDeleteImpact": "Các mục {reports} sẽ không còn tính những dữ liệu này.",
+  "stockDeleteKeepHistory":
+      "Nếu đã bán hết cổ phiếu, hãy chọn “{path}” để giữ lại lịch sử.",
   "dividendTitle": "Cổ tức",
   "dividendDateLabel": "Ngày trả cổ tức",
   "dividendAmountLabel": "Cổ tức trên mỗi cổ phiếu",

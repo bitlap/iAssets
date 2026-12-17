@@ -225,11 +225,8 @@ const Map<String, String> stringsHe = {
   "sectionOther": "אחר",
   "syncSettingsLabel": "סנכרון iCloud",
   "syncItemSettings": "הגדרות",
-  "syncItemStocks": "אחזקות השקעות",
-  "syncItemRecords": "שיאים",
-  "syncHelpSettingsDesc": "נושא, שפה, מטבע מקומי, מיון, עמלות והגדרות אחרות",
-  "syncHelpStocksDesc": "מחירי רכישה, ספירת מניות ונתוני עמדה אחרים",
-  "syncHelpRecordsDesc": "פתיחה, הוספה, דיבידנד ורשומות אחרות",
+  "syncScope":
+      "פרטי הגישה לבורסות, הגדרות הפרטיות ותזכורות הפירעון נשמרים במכשיר זה בלבד.",
   "syncPrivacyNote":
       "ללא סנכרון, נתוני הנכסים נשארים במכשיר זה בלבד. שרתי המפתח אינם שומרים אותם.",
   "sortLabel": "מיון ברירת מחדל",
@@ -263,11 +260,8 @@ const Map<String, String> stringsHe = {
   "feeValueHint": "לְמָשָׁל 0.03 פירושו 0.03%",
   "feeAmountLabel": "כמות",
   "feeAmountHint": "עמלה קבועה לכל עסקה",
-  "feeHelpTitle": "הסבר שכר טרחה",
-  "feeHelpDesc":
-      "עמלת ברירת מחדל מילוי אוטומטית בעת הוספה או הפחתה של עמדה; ניתן לערוך באופן ידני",
+  "feeSummary": "אחוז או עמלה קבועה לכל עסקה",
   "feeHelpRate": "סכום העסקה × שיעור עמלה",
-  "feeHelpFixed": "עמלה קבועה לכל עסקה",
   "licenseDescFlutter": "מסגרת ממשק משתמש חוצה פלטפורמות",
   "licenseDescDart": "שפת תכנות / זמן ריצה",
   "licenseDescCupertino": "סט אייקונים בסגנון iOS",
@@ -295,7 +289,7 @@ const Map<String, String> stringsHe = {
       "הרווח/הפסד היומי הוא הרווח/הפסד של המניות המוחזקות ללא הפרשים חשבונאיים מצטברים מתיקוני החזקות, פחות בסיס יום המסחר בשעה 9:00 לפי שעון החוף המזרחי בארה״ב. הבסיס מחושב באותה שיטה ומתחשב בשעון הקיץ האמריקאי.",
   "assetTotalCost": "ערך שוק",
   "assetTotalProfit": "רווח והפסד מההחזקות",
-  "assetTotalDividends": "סך הדיבידנדים",
+  "assetTotalDividends": "דיבידנדים",
   "assetExchangeRate": "שער חליפין",
   "exchangeRateStatus": "שערי מטבעות",
   "exchangeRateLive": "חי",
@@ -316,7 +310,7 @@ const Map<String, String> stringsHe = {
   "assetOverallAssetsHelp":
       "סך הנכסים = שווי השוק של המניות המוחזקות + שווי הקריפטו + יתרות הנכסים האחרים, במטבע שנבחר. דיבידנדים ותמורה ממכירות אינם מתווספים בנפרד. אם נרשמו כמזומן, הם נכללים ביתרות הנכסים.",
   "assetTotalDividendsHelp":
-      "דיבידנדים מצטברים לאחר מס / שווי שוק המניות הנוכחי; מציג 0% כאשר אין אחזקות. זו אינה תשואת דיבידנד שנתית.",
+      "דיבידנדים שהתקבלו לאחר מס בגין ההחזקות הנוכחיות. לאחר מכירה מלאה ורכישה חוזרת החישוב מתחיל מחדש. האחוז הוא הסכום הכולל חלקי שווי השוק הנוכחי של כל ההחזקות, ללא המרה לשיעור שנתי.",
   "assetTotalSellAmount": "תקבולים נטו ממכירות",
   "assetCostDetailLabel": "עלות ההחזקות",
   "assetFloatProfitLabel": "רווח והפסד מההחזקות",
@@ -391,7 +385,11 @@ const Map<String, String> stringsHe = {
   "editReduceSharesHint": "הזן מניות כדי להפחית",
   "editInvalidInput": "הזן מספר חוקי של מניות ומחיר",
   "editOverflow": "לא ניתן להקטין יותר מניות ממה שהוחזק",
-  "deleteConfirmContent": "למחוק את {symbol} ({name})?",
+  "deleteConfirmContent":
+      "הפוזיציה וכל רישומי העסקאות והדיבידנדים שלה יימחקו לצמיתות. לא ניתן לבטל פעולה זו.",
+  "stockDeleteImpact": "הנתונים לא ייכללו עוד בחישובים במסכים {reports}.",
+  "stockDeleteKeepHistory":
+      "אם כל המניות נמכרו, יש לבחור ב״{path}״ כדי לשמור את ההיסטוריה.",
   "dividendTitle": "דיבידנד",
   "dividendDateLabel": "תאריך דיבידנד",
   "dividendAmountLabel": "דיבידנד למניה",

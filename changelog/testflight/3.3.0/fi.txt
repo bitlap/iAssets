@@ -1,0 +1,6 @@
+• Avaa salkun ”Osingot”. Tarkista saadut netto-osingot osakkeittain ja yhteensä. Vaihda valuuttaa ja tarkista uudelleen.
+• Pyyhkäise neljän analyysivälilehden läpi. Tarkista, että osakkeet avautuvat vasta, kun pyyhkäiset viimeisellä välilehdellä vielä kerran.
+
+Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
+
+https://github.com/bitlap/iAssets/issues

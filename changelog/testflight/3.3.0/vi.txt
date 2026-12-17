@@ -1,0 +1,6 @@
+• Mở “Cổ tức” trong danh mục cổ phiếu. Kiểm tra cổ tức sau thuế đã nhận theo từng mã và tổng số tiền. Đổi tiền tệ rồi kiểm tra lại.
+• Vuốt qua bốn thẻ phân tích. Kiểm tra xem màn hình cổ phiếu có chỉ mở khi bạn vuốt thêm một lần từ thẻ cuối hay không.
+
+Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
+
+https://github.com/bitlap/iAssets/issues

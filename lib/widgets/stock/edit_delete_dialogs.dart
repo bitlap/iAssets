@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
 import '../../utils/stock_calculator.dart';
 import '../../config/app_config.dart';
+import '../../utils/date_time_util.dart';
+import '../common/app_ui.dart';
 import '../common/confirm_delete_dialog.dart';
 import '../common/action_sheet.dart';
 import 'trade_entry_sheet.dart';
@@ -53,27 +55,68 @@ class EditStockDialog extends StatelessWidget {
   );
 }
 
-/// 删除确认对话框（使用通用组件）
-class DeleteStockDialog extends StatelessWidget {
-  final StockModel stock;
-  final VoidCallback onDelete;
-
-  const DeleteStockDialog({
-    super.key,
-    required this.stock,
-    required this.onDelete,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ConfirmDeleteDialog(
-      title: AppConfig.btnConfirm,
-      content: StockConfig.deleteConfirmContent
-          .replaceAll('{symbol}', stock.symbol)
-          .replaceAll('{name}', stock.companyName),
-      onConfirm: onDelete,
-    );
-  }
+/// 只提示所选持仓周期的影响。已平仓的交易本身不参与持仓分析。
+Future<bool> confirmStockDeletion(
+  BuildContext context, {
+  required StockModel stock,
+  required bool hasDividends,
+  DateTime? closedAt,
+}) {
+  final held = closedAt == null;
+  final reports = [
+    // 自定义股票没有派息公告，只有已登记的股息会进入日历。
+    if (hasDividends || (held && !stock.isCustom)) L10n.t('analysisCalendar'),
+    if (held) L10n.t('analysisHoldings'),
+    if (hasDividends) ...[
+      L10n.t('analysisAnnual'),
+      L10n.t('dividendOverviewTitle'),
+    ],
+  ];
+  final separator = switch (L10n.currentLocale.languageCode) {
+    'zh' || 'ja' => '、',
+    'ar' => '، ',
+    _ => ', ',
+  };
+  final identity = {
+    stock.companyName.trim(),
+    stock.symbol,
+  }.where((value) => value.isNotEmpty).join(' · ');
+  final body = TextStyles.subtitleRegular.copyWith(height: 1.4);
+  return ConfirmDeleteDialog.show(
+    context,
+    title: held ? StockConfig.opDeleteStock : AppConfig.btnDelete,
+    content: closedAt == null
+        ? identity
+        : '$identity\n${L10n.t('closedDate')} · ${AppDateTime.timestamp(closedAt)}',
+    details: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
+      children: [
+        Text(
+          held ? StockConfig.deleteConfirmContent : L10n.t('closedDelete'),
+          style: body,
+        ),
+        if (reports.isNotEmpty)
+          Text(
+            L10n.t(
+              'stockDeleteImpact',
+            ).replaceAll('{reports}', reports.join(separator)),
+            style: body,
+          ),
+        if (held)
+          Text(
+            L10n.t('stockDeleteKeepHistory').replaceAll(
+              '{path}',
+              [
+                StockConfig.opReducePosition,
+                L10n.t('entrySellAll'),
+              ].join(L10n.isRtl ? ' ← ' : ' → '),
+            ),
+            style: TextStyles.body13Grey.copyWith(height: 1.4),
+          ),
+      ],
+    ),
+  );
 }
 
 /// 股票操作菜单，与记录菜单共用底部弹窗及选项组件。

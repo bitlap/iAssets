@@ -234,12 +234,8 @@ const Map<String, String> stringsSv = {
   "sectionOther": "Annat",
   "syncSettingsLabel": "iCloud synk",
   "syncItemSettings": "Inställningar",
-  "syncItemStocks": "Investeringsinnehav",
-  "syncItemRecords": "Rekord",
-  "syncHelpSettingsDesc":
-      "Tema, språk, lokal valuta, sortering, avgifter och andra inställningar",
-  "syncHelpStocksDesc": "Inköpspriser, antal aktier och annan positionsdata",
-  "syncHelpRecordsDesc": "Öppna, lägga till, utdelning och andra poster",
+  "syncScope":
+      "Inloggningsuppgifter till börser, integritetsinställningar och påminnelser om förfallodatum sparas bara på den här enheten.",
   "syncPrivacyNote":
       "Utan synkronisering finns tillgångsdata bara på den här enheten. Utvecklarens servrar lagrar dem inte.",
   "sortLabel": "Standardsortering",
@@ -273,11 +269,8 @@ const Map<String, String> stringsSv = {
   "feeValueHint": "till exempel 0.03 betyder 0.03 %",
   "feeAmountLabel": "Belopp",
   "feeAmountHint": "Fast avgift per handel",
-  "feeHelpTitle": "Avgiftsförklaring",
-  "feeHelpDesc":
-      "Standardavgift fylls i automatiskt när en position läggs till eller minskas; kan redigeras manuellt",
+  "feeSummary": "Procentsats eller fast avgift per affär",
   "feeHelpRate": "Handelsbelopp × Avgiftssats",
-  "feeHelpFixed": "Fast avgift per handel",
   "licenseDescFlutter": "Ramverk för gränssnitt för plattformar",
   "licenseDescDart": "Programmeringsspråk / körtid",
   "licenseDescCupertino": "Ikonuppsättning i iOS-stil",
@@ -305,7 +298,7 @@ const Map<String, String> stringsSv = {
       "Dagens resultat är resultatet för innehavda aktier utan ackumulerade bokföringsskillnader från innehavskorrigeringar, minus handelsdagens basvärde kl. 9 Eastern Time. Basvärdet använder samma beräkning och följer amerikansk sommartid.",
   "assetTotalCost": "Marknadsvärde",
   "assetTotalProfit": "Vinst/förlust på innehav",
-  "assetTotalDividends": "Totala utdelningar",
+  "assetTotalDividends": "Utdelningar",
   "assetExchangeRate": "Växelkurs",
   "exchangeRateStatus": "FX-kurser",
   "exchangeRateLive": "Live",
@@ -327,7 +320,7 @@ const Map<String, String> stringsSv = {
   "assetOverallAssetsHelp":
       "Totala tillgångar = aktieinnehavens marknadsvärde + kryptovärde + övriga tillgångssaldon, omräknade till vald valuta. Utdelningar och försäljningsintäkter läggs inte till separat. Registrerade som kontanter ingår de i tillgångssaldona.",
   "assetTotalDividendsHelp":
-      "Kumulativ utdelning efter skatt / aktuellt börsvärde; visar 0 % när det inte finns några innehav. Detta är inte en årlig utdelningsavkastning.",
+      "Mottagna utdelningar efter skatt för nuvarande innehav. Efter en fullständig försäljning börjar summeringen om vid återköp. Andelen är summan delad med det aktuella marknadsvärdet för alla innehav, utan omräkning till årstakt.",
   "assetTotalSellAmount": "Nettoförsäljningslikvid",
   "assetCostDetailLabel": "Anskaffningsvärde för innehav",
   "assetFloatProfitLabel": "Vinst/förlust på innehav",
@@ -402,7 +395,11 @@ const Map<String, String> stringsSv = {
   "editReduceSharesHint": "Ange andelar för att minska",
   "editInvalidInput": "Ange ett giltigt antal aktier och pris",
   "editOverflow": "Kan inte minska fler aktier än innehavet",
-  "deleteConfirmContent": "Ta bort {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Den här positionen och alla tillhörande affärer och utdelningar raderas permanent. Det går inte att ångra.",
+  "stockDeleteImpact": "Uppgifterna räknas inte längre med i {reports}.",
+  "stockDeleteKeepHistory":
+      "Om du har sålt alla aktier väljer du ”{path}” för att behålla historiken.",
   "dividendTitle": "Utdelning",
   "dividendDateLabel": "Utdelningsdatum",
   "dividendAmountLabel": "Utdelning per aktie",

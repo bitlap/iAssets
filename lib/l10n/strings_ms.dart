@@ -233,12 +233,8 @@ const Map<String, String> stringsMs = {
   "sectionOther": "Lain-lain",
   "syncSettingsLabel": "iCloud segerak",
   "syncItemSettings": "tetapan",
-  "syncItemStocks": "Pegangan pelaburan",
-  "syncItemRecords": "Rekod",
-  "syncHelpSettingsDesc":
-      "Tema, bahasa, mata wang tempatan, pengisihan, yuran dan tetapan lain",
-  "syncHelpStocksDesc": "Harga belian, kiraan saham dan data kedudukan lain",
-  "syncHelpRecordsDesc": "Pembukaan, penambahan, dividen dan rekod lain",
+  "syncScope":
+      "Bukti kelayakan bursa, tetapan privasi dan peringatan tarikh matang disimpan pada peranti ini sahaja.",
   "syncPrivacyNote":
       "Tanpa penyegerakan, data aset disimpan pada peranti ini sahaja. Pelayan pembangun tidak menyimpannya.",
   "sortLabel": "Isih Lalai",
@@ -272,11 +268,8 @@ const Map<String, String> stringsMs = {
   "feeValueHint": "cth. 0.03 bermakna 0.03%",
   "feeAmountLabel": "Jumlah",
   "feeAmountHint": "Yuran tetap setiap dagangan",
-  "feeHelpTitle": "Penjelasan Yuran",
-  "feeHelpDesc":
-      "Yuran lalai diisi secara automatik apabila menambah atau mengurangkan kedudukan; boleh diedit secara manual",
+  "feeSummary": "Peratusan atau fi tetap setiap dagangan",
   "feeHelpRate": "Amaun urus niaga × Kadar fi",
-  "feeHelpFixed": "Yuran tetap setiap dagangan",
   "licenseDescFlutter": "Rangka kerja UI merentas platform",
   "licenseDescDart": "Bahasa pengaturcaraan / masa jalan",
   "licenseDescCupertino": "Set ikon gaya iOS",
@@ -304,7 +297,7 @@ const Map<String, String> stringsMs = {
       "Untung/rugi hari ini ialah untung/rugi saham yang masih dipegang tanpa perbezaan perakaunan terkumpul daripada pelarasan pegangan, ditolak garis dasar hari dagangan pada 9 pagi Waktu Timur AS. Garis dasar menggunakan pengiraan yang sama dan mengikut waktu musim panas AS.",
   "assetTotalCost": "Nilai Pasaran",
   "assetTotalProfit": "Untung/Rugi Pegangan",
-  "assetTotalDividends": "Jumlah Dividen",
+  "assetTotalDividends": "Dividen",
   "assetExchangeRate": "Kadar pertukaran",
   "exchangeRateStatus": "Kadar FX",
   "exchangeRateLive": "Langsung",
@@ -326,7 +319,7 @@ const Map<String, String> stringsMs = {
   "assetOverallAssetsHelp":
       "Jumlah aset = nilai pasaran saham dipegang + nilai kripto + baki aset lain, dalam mata wang pilihan. Dividen dan hasil jualan tidak ditambah secara berasingan. Jika direkodkan sebagai tunai, nilainya termasuk dalam baki aset.",
   "assetTotalDividendsHelp":
-      "Dividen selepas cukai kumulatif / nilai pasaran saham semasa; menunjukkan 0% apabila tiada pegangan. Ini bukan hasil dividen tahunan.",
+      "Dividen selepas cukai yang diterima bagi pegangan semasa. Kiraan bermula semula apabila saham dibeli semula selepas dijual sepenuhnya. Peratusan ialah jumlah ini dibahagi dengan nilai pasaran semasa semua pegangan, tanpa penukaran kepada kadar tahunan.",
   "assetTotalSellAmount": "Hasil jualan bersih",
   "assetCostDetailLabel": "Kos Pegangan",
   "assetFloatProfitLabel": "Untung/Rugi Pegangan",
@@ -402,7 +395,11 @@ const Map<String, String> stringsMs = {
   "editInvalidInput": "Masukkan bilangan saham dan harga yang sah",
   "editOverflow":
       "Tidak boleh mengurangkan lebih banyak saham daripada dipegang",
-  "deleteConfirmContent": "Padamkan {symbol} ({name})?",
+  "deleteConfirmContent":
+      "Posisi ini dan semua rekod urus niaga serta dividennya akan dipadam secara kekal. Tindakan ini tidak boleh dibuat asal.",
+  "stockDeleteImpact": "Data ini tidak akan diambil kira lagi dalam {reports}.",
+  "stockDeleteKeepHistory":
+      "Jika anda sudah menjual semua saham, pilih “{path}” untuk mengekalkan rekod.",
   "dividendTitle": "Dividen",
   "dividendDateLabel": "Tarikh Dividen",
   "dividendAmountLabel": "Dividen Sesaham",

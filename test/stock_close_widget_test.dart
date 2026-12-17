@@ -9,6 +9,7 @@ import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
+import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
@@ -30,7 +31,7 @@ void main() {
   });
 
   for (final wide in [false, true]) {
-    testWidgets('平仓后移出持仓、保留平仓记录并可重新开仓，双栏 $wide', (tester) async {
+    testWidgets('平仓后保留记录，重新开仓再删除也不影响上次持仓，双栏 $wide', (tester) async {
       if (wide) {
         tester.view.devicePixelRatio = 1;
         tester.view.physicalSize = const Size(1024, 1500);
@@ -66,6 +67,11 @@ void main() {
       expect(key.currentState!.stocks, hasLength(1));
       expect(key.currentState!.closedPositions, isEmpty);
       await tester.pump();
+      double holdingDividends() => tester
+          .widget<StockHeaderCard>(find.byType(StockHeaderCard))
+          .holdingDividends
+          .total;
+      expect(holdingDividends(), dividend().afterTaxAmount);
       final header = find.byType(StockListHeader);
       final market = key.currentState!.stocks.single.marketType;
       await tester.tap(
@@ -88,6 +94,14 @@ void main() {
       // Sliver 滚动完成并稳定布局后再点击，避免点到视口外的旧坐标。
       await tester.ensureVisible(find.byIcon(Icons.more_horiz));
       await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.more_horiz));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(StockConfig.opDeleteStock));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(L10n.t('analysisAnnual')), findsOneWidget);
+      await tester.tap(find.text(AppConfig.btnCancel));
+      await tester.pumpAndSettle();
+      expect(holdingDividends(), dividend().afterTaxAmount);
       await tester.tap(find.byIcon(Icons.more_horiz));
       await tester.pumpAndSettle();
       await tester.tap(find.text(StockConfig.opReducePosition));
@@ -126,6 +140,7 @@ void main() {
       expect(tester.widget<StockListHeader>(header).filterMarket, isNull);
       expect(tester.widget<StockListHeader>(header).heldMarkets, isEmpty);
       expect(key.currentState!.totalAssets, 0);
+      expect(holdingDividends(), 0);
       final archived = key.currentState!.closedPositions.single;
       expect(archived.operations, hasLength(2));
       expect(archived.sale.action, TradeAction.close);
@@ -170,7 +185,26 @@ void main() {
         TradeAction.open,
       );
       expect(key.currentState!.dividendRecords, isEmpty);
+      expect(holdingDividends(), 0);
       expect(key.currentState!.closedPositions.single.id, archived.id);
+      // 上个周期的股息不能触发本次持仓的年度统计提示，也不能随本次删除。
+      tester.widget<StockCard>(find.byType(StockCard)).onMoreTap();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(StockConfig.opDeleteStock));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(L10n.t('analysisAnnual')), findsNothing);
+      await tester.tap(find.text(AppConfig.btnDelete));
+      for (var i = 0; i < 1000 && key.currentState!.stocks.isNotEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 2)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      await tester.pumpAndSettle();
+      expect(key.currentState!.stocks, isEmpty);
+      expect(key.currentState!.operationRecords, isEmpty);
+      expect(key.currentState!.closedPositions.single.id, archived.id);
+      expect(key.currentState!.closedPositions.single.dividends, hasLength(1));
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 4));
       await drainTestStorage(tester);

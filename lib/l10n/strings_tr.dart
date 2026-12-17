@@ -233,14 +233,8 @@ const Map<String, String> stringsTr = {
   "sectionOther": "Diğer",
   "syncSettingsLabel": "iCloud senkronizasyonu",
   "syncItemSettings": "Ayarlar",
-  "syncItemStocks": "Yatırım varlıkları",
-  "syncItemRecords": "Kayıtlar",
-  "syncHelpSettingsDesc":
-      "Tema, dil, yerel para birimi, sıralama, ücretler ve diğer ayarlar",
-  "syncHelpStocksDesc":
-      "Satın alma fiyatları, hisse sayıları ve diğer konum verileri",
-  "syncHelpRecordsDesc":
-      "Kayıtların açılması, eklenmesi, temettü ve diğer kayıtlar",
+  "syncScope":
+      "Borsa erişim bilgileri, gizlilik ayarları ve vade hatırlatıcıları yalnızca bu cihazda saklanır.",
   "syncPrivacyNote":
       "Senkronizasyon kapalıyken varlık verileri yalnızca bu cihazda kalır. Geliştiricinin sunucuları bunları saklamaz.",
   "sortLabel": "Varsayılan Sıralama",
@@ -275,11 +269,8 @@ const Map<String, String> stringsTr = {
   "feeValueHint": "örneğin 0.03 %0.03 anlamına gelir",
   "feeAmountLabel": "Tutar",
   "feeAmountHint": "İşlem başına sabit ücret",
-  "feeHelpTitle": "Ücret Açıklaması",
-  "feeHelpDesc":
-      "Bir pozisyon eklenirken veya azaltılırken varsayılan ücret otomatik olarak doldurulur; manuel olarak düzenlenebilir",
+  "feeSummary": "İşlem başına yüzde veya sabit tutar",
   "feeHelpRate": "İşlem tutarı × Komisyon oranı",
-  "feeHelpFixed": "İşlem başına sabit ücret",
   "licenseDescFlutter": "Platformlar arası kullanıcı arayüzü çerçevesi",
   "licenseDescDart": "Programlama dili / çalışma zamanı",
   "licenseDescCupertino": "iOS tarzı simge seti",
@@ -307,7 +298,7 @@ const Map<String, String> stringsTr = {
       "Bugünkü kâr/zarar, birikmiş pozisyon düzeltme farkları çıkarılmış elde tutulan hisse kâr/zararından, ABD Doğu Saati 09.00 işlem günü bazının çıkarılmasıdır. Baz aynı yöntemle hesaplanır ve ABD yaz saatine uyar.",
   "assetTotalCost": "Piyasa Değeri",
   "assetTotalProfit": "Pozisyon Kâr/Zararı",
-  "assetTotalDividends": "Toplam Temettü",
+  "assetTotalDividends": "Temettüler",
   "assetExchangeRate": "Döviz kuru",
   "exchangeRateStatus": "Döviz kurları",
   "exchangeRateLive": "Canlı",
@@ -328,7 +319,7 @@ const Map<String, String> stringsTr = {
   "assetOverallAssetsHelp":
       "Toplam varlıklar = tutulan hisselerin piyasa değeri + kripto değeri + diğer varlık bakiyeleri, seçili para biriminde. Temettüler ve satış gelirleri ayrıca eklenmez. Nakit olarak kaydedilmişlerse varlık bakiyelerine dahildir.",
   "assetTotalDividendsHelp":
-      "Kümülatif vergi sonrası temettüler / mevcut borsa değeri; hiç varlık olmadığında %0'ı gösterir. Bu yıllık temettü getirisi değil.",
+      "Açık pozisyonlardan alınan vergi sonrası temettüler. Pozisyonun tamamı satılıp yeniden alındığında toplam sıfırdan başlar. Yüzde, toplamın tüm pozisyonların güncel piyasa değerine bölünmesiyle hesaplanır. Yıllıklandırılmaz.",
   "assetTotalSellAmount": "Net satış hasılatı",
   "assetCostDetailLabel": "Pozisyon Maliyeti",
   "assetFloatProfitLabel": "Pozisyon Kâr/Zararı",
@@ -403,7 +394,12 @@ const Map<String, String> stringsTr = {
   "editReduceSharesHint": "Azaltılacak paylaşımları girin",
   "editInvalidInput": "Geçerli sayıda hisse ve fiyat girin",
   "editOverflow": "Elde tutulandan daha fazla hisse azaltılamaz",
-  "deleteConfirmContent": "{symbol} ({name}) silinsin mi?",
+  "deleteConfirmContent":
+      "Bu pozisyon ve tüm işlem ve temettü kayıtları kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+  "stockDeleteImpact":
+      "Bu veriler artık {reports} bölümlerindeki hesaplamalara dahil edilmeyecek.",
+  "stockDeleteKeepHistory":
+      "Tüm hisseleri sattıysanız kayıtları korumak için “{path}” seçeneğini kullanın.",
   "dividendTitle": "Temettü",
   "dividendDateLabel": "Temettü Tarihi",
   "dividendAmountLabel": "Hisse Başına Temettü",

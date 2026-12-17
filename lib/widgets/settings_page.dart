@@ -691,8 +691,16 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   Widget _buildFeeTile() {
+    final theme = Theme.of(context);
     return Theme(
-      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+      data: theme.copyWith(
+        dividerColor: Colors.transparent,
+        listTileTheme: theme.listTileTheme.copyWith(
+          minLeadingWidth: 32,
+          horizontalTitleGap: 10,
+          minVerticalPadding: AppOptionSpacing.vertical,
+        ),
+      ),
       child: ExpansionTile(
         minTileHeight: AppOptionSpacing.height,
         initiallyExpanded: _isFeeExpanded,
@@ -700,42 +708,9 @@ class _SettingsPageState extends State<SettingsPage> {
             setState(() => _isFeeExpanded = expanded),
         tilePadding: const EdgeInsetsDirectional.fromSTEB(14, 0, 12, 0),
         childrenPadding: EdgeInsets.zero,
-        title: Row(
-          children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: Colors.teal.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(Icons.receipt_long, size: 18, color: Colors.teal),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Row(
-                children: [
-                  Flexible(
-                    child: Text(
-                      SettingsConfig.sectionFee,
-                      style: TextStyles.bodyMedium,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  IconButton(
-                    tooltip: SettingsConfig.sectionFee,
-                    onPressed: _showFeeHelp,
-                    icon: const Icon(
-                      Icons.help_outline,
-                      size: 16,
-                      color: Colors.teal,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+        leading: _settingsIcon(Icons.receipt_long, Colors.teal),
+        title: Text(SettingsConfig.sectionFee, style: TextStyles.bodyMedium),
+        subtitle: Text(SettingsConfig.feeSummary, style: TextStyles.body13Grey),
         trailing: Icon(
           _isFeeExpanded ? Icons.expand_less : Icons.expand_more,
           size: 22,
@@ -797,31 +772,15 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  void _showFeeHelp() {
-    showHelpDialog(
-      context,
-      title: SettingsConfig.feeHelpTitle,
-      icon: Icons.info_outline,
-      iconColor: Colors.teal,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          HintRow(
-            color: Colors.greenAccent,
-            label: SettingsConfig.feeTypePercentage,
-            desc: SettingsConfig.feeHelpRate,
-          ),
-          const SizedBox(height: 12),
-          HintRow(
-            color: Colors.orangeAccent,
-            label: SettingsConfig.feeTypeFixed,
-            desc: SettingsConfig.feeHelpFixed,
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _settingsIcon(IconData icon, Color color) => Container(
+    width: 32,
+    height: 32,
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: .15),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Icon(icon, size: 18, color: color),
+  );
 
   Widget _buildGroupDivider() {
     return Padding(
@@ -941,19 +900,36 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
       child: Column(
         children: [
-          _buildSyncTile(
-            Icons.cloud_outlined,
-            AppColors.accent,
-            SettingsConfig.syncSettingsLabel,
-            _syncSettings,
-            (v) => _runSetting(() async {
-              await SettingsService.setSyncSettings(v);
-              if (mounted) setState(() => _syncSettings = v);
-              if (v) await widget.onSyncToggled?.call();
-            }),
-            onHelp: _showSyncHelp,
+          ListTile(
+            minTileHeight: AppOptionSpacing.height,
+            minVerticalPadding: AppOptionSpacing.vertical,
+            horizontalTitleGap: 10,
+            minLeadingWidth: 32,
+            contentPadding: const EdgeInsetsDirectional.fromSTEB(14, 0, 8, 0),
+            leading: _settingsIcon(Icons.cloud_outlined, AppColors.accent),
+            title: Text(
+              SettingsConfig.syncSettingsLabel,
+              style: TextStyles.bodyMedium,
+            ),
+            subtitle: Text(
+              SettingsConfig.syncScope,
+              style: TextStyles.body13Grey,
+            ),
+            trailing: Switch(
+              value: _syncSettings,
+              onChanged: (v) => _runSetting(() async {
+                await SettingsService.setSyncSettings(v);
+                if (mounted) setState(() => _syncSettings = v);
+                if (v) await widget.onSyncToggled?.call();
+              }),
+              activeTrackColor: AppColors.accent.withValues(alpha: .45),
+              activeThumbColor: AppColors.accent,
+              inactiveThumbColor: AppColors.switchInactiveThumb,
+              inactiveTrackColor: AppColors.switchInactiveTrack,
+            ),
           ),
-          if (!_loadingSettings && _syncSettings)
+          if (!_loadingSettings && _syncSettings) ...[
+            _buildGroupDivider(),
             _buildGroupItem(
               icon: Icons.sync,
               iconColor: AppColors.accent,
@@ -964,118 +940,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
               ),
             ),
-        ],
-      ),
-    );
-  }
-
-  void _showSyncHelp() {
-    showHelpDialog(
-      context,
-      title: SettingsConfig.syncSettingsLabel,
-      icon: Icons.info_outline,
-      iconColor: AppColors.accent,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          HintRow(
-            color: AppColors.accent,
-            label: SettingsConfig.syncItemSettings,
-            desc: SettingsConfig.syncHelpSettingsDesc,
-          ),
-          const SizedBox(height: 12),
-          HintRow(
-            color: AppColors.greenAccent,
-            label: SettingsConfig.syncItemStocks,
-            desc: SettingsConfig.syncHelpStocksDesc,
-          ),
-          const SizedBox(height: 12),
-          HintRow(
-            color: Colors.orangeAccent,
-            label: SettingsConfig.syncItemRecords,
-            desc: SettingsConfig.syncHelpRecordsDesc,
-          ),
-          const SizedBox(height: 12),
-          HintRow(
-            color: AppColors.accent,
-            label: L10n.t('syncProfitHistory'),
-            desc:
-                '${L10n.t('syncDailyProfits')} · ${L10n.t('syncIntradayProfits')} · ${L10n.t('syncProfitBaseline')}',
-          ),
-          const SizedBox(height: 12),
-          HintRow(
-            color: AppColors.accent,
-            label: L10n.t('tabAsset'),
-            desc: '${L10n.t('activityTitle')} · ${L10n.t('syncCategories')}',
-          ),
-          const SizedBox(height: 16),
-          Text(
-            SettingsConfig.syncPrivacyNote,
-            style: TextStyles.bodySmall.copyWith(height: 1.5),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSyncTile(
-    IconData icon,
-    Color iconColor,
-    String label,
-    bool value,
-    ValueChanged<bool> onChanged, {
-    VoidCallback? onHelp,
-  }) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        14,
-        AppOptionSpacing.vertical,
-        8,
-        AppOptionSpacing.vertical,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              color: iconColor.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon, size: 18, color: iconColor),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    label,
-                    style: TextStyles.bodyMedium,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                if (onHelp != null) ...[
-                  const SizedBox(width: 4),
-                  IconButton(
-                    tooltip: label,
-                    onPressed: onHelp,
-                    icon: Icon(Icons.help_outline, size: 16, color: iconColor),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          Switch(
-            value: value,
-            onChanged: onChanged,
-            activeTrackColor: AppColors.accent.withValues(alpha: 0.6),
-            activeThumbColor: AppColors.accent,
-            inactiveThumbColor: AppColors.switchInactiveThumb,
-            inactiveTrackColor: AppColors.switchInactiveTrack,
-          ),
+          ],
         ],
       ),
     );
