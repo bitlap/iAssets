@@ -7,13 +7,15 @@ import '../common/app_ui.dart';
 import '../common/form_sheet.dart';
 
 enum IncomeSource {
-  all('incomeAll'),
-  dividend('recordsDivLabel'),
+  all('incomeAll', reviewKey: 'marketAll'),
+  dividend('incomeDividends', reviewKey: 'recordsDivLabel'),
   interest('depositIncome');
 
-  const IncomeSource(this.key);
+  const IncomeSource(this.key, {this.reviewKey});
   final String key;
+  final String? reviewKey;
   String get label => L10n.t(key);
+  String get reviewLabel => L10n.t(reviewKey ?? key);
 }
 
 typedef IncomeReviewItem = ({
@@ -58,7 +60,7 @@ class _ReviewSheetState extends State<_ReviewSheet> {
     final filters = [
       for (final value in IncomeSource.values)
         FilterPill(
-          label: value == IncomeSource.all ? L10n.t('marketAll') : value.label,
+          label: value.reviewLabel,
           selected: value == source,
           onTap: () => setState(() => source = value),
         ),

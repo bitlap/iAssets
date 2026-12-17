@@ -23,6 +23,7 @@ const Map<String, String> stringsTh = {
   "incomeMonthRecorded": "บันทึกใน {month}",
   "incomeReview": "รอตรวจสอบ",
   "incomeAll": "รายรับทั้งหมด",
+  "incomeDividends": "เงินปันผล",
   "incomePending": "ประมาณการที่ยังไม่บันทึก",
   "incomeReceived": "บันทึกเดือนนี้",
   "incomeActual": "ดอกเบี้ยจริง",

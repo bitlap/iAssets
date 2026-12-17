@@ -33,6 +33,8 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 年度统计的 `analysisMonthly` 对应[月度图表](../lib/widgets/analysis/analysis_page.dart)和[年度收入汇总](../lib/utils/annual_income.dart)，供全部收入、股息和定期利息三种筛选共用。2026-12-17 逐项对照 31 种语言的 `incomeMonthlyAverage`、`incomeNetDividends` 和 `incomeTermInterest`，保留简繁中文“月度到账／月度到帳”，其余 29 种语言去掉仅限股息的含义，英文为 Monthly income。此处是 App 内收入范围的修正，不调整证券术语或金额计算。
 
+收入日历和年度统计的来源筛选用 `incomeDividends`。简繁中文均显示「股息收益」，分别与「定期收益」和「定存收益」并列。[工银红利混合投资目标](https://fundf10.eastmoney.com/jbgk_481006.html)将股息收益与资本增值分列，[摩根资产管理繁体产品资料](https://am.jpmorgan.com/hk/zh/asset-management/adv/products/jpm-emerging-markets-dividend-a-mth-hkd-lu0862451670)也区分「股息收益」和「股息收益率」。此处筛选收入来源，不表示收益率。待核对弹窗和记录行保留 `recordsDivLabel` 的「股息」，其余语言沿用原有股息译文。
+
 ## 平台语言映射
 
 2.3.0 期间完成了 [33 种语言文案质量复核](implementation-checks/2.3.0-language-review.md)，统一「本次派息股数」语义，修正股数误译、手续费术语及更新说明表达。该记录区分 AI 复核与母语者人工审校，后者尚无验收记录。

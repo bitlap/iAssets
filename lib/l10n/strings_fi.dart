@@ -23,6 +23,7 @@ const Map<String, String> stringsFi = {
   "incomeMonthRecorded": "Kirjattu ({month})",
   "incomeReview": "Tarkistettavat",
   "incomeAll": "Kaikki tulot",
+  "incomeDividends": "Osinko",
   "incomePending": "Kirjaamaton arvio",
   "incomeReceived": "Kirjattu tässä kuussa",
   "incomeActual": "Toteutunut korko",

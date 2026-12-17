@@ -23,6 +23,7 @@ const Map<String, String> stringsBn = {
   "incomeMonthRecorded": "{month} মাসে নথিভুক্ত",
   "incomeReview": "যাচাই বাকি",
   "incomeAll": "সব আয়",
+  "incomeDividends": "লভ্যাংশ",
   "incomePending": "আনুমানিক, লেখা হয়নি",
   "incomeReceived": "এ মাসে নথিভুক্ত",
   "incomeActual": "প্রকৃত সুদ",

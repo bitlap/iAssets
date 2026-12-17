@@ -23,6 +23,7 @@ const Map<String, String> stringsVi = {
   "incomeMonthRecorded": "Đã ghi nhận trong {month}",
   "incomeReview": "Cần kiểm tra",
   "incomeAll": "Mọi thu nhập",
+  "incomeDividends": "Cổ tức",
   "incomePending": "Dự kiến chưa ghi",
   "incomeReceived": "Đã ghi tháng này",
   "incomeActual": "Lãi thực nhận",

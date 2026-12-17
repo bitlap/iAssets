@@ -21,6 +21,7 @@ const Map<String, String> stringsZhHant = {
   "incomeMonthRecorded": "{month}已登記",
   "incomeReview": "待核對",
   "incomeAll": "全部收入",
+  "incomeDividends": "股息收益",
   "incomePending": "本月預估未登記",
   "incomeReceived": "本月已登記",
   "incomeActual": "實際利息",

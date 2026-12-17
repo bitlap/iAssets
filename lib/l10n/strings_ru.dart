@@ -23,6 +23,7 @@ const Map<String, String> stringsRu = {
   "incomeMonthRecorded": "Записано за {month}",
   "incomeReview": "Требуют проверки",
   "incomeAll": "Все доходы",
+  "incomeDividends": "Дивиденды",
   "incomePending": "Прогноз без записи",
   "incomeReceived": "Записано за месяц",
   "incomeActual": "Фактические проценты",

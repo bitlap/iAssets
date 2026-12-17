@@ -29,7 +29,7 @@ Future<void> selectDividends(WidgetTester tester) async {
   expect(find.byType(AppFilterDropdown<PositionScope>), findsNothing);
   await tester.tap(find.byKey(const ValueKey('annual-source')));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(L10n.t('recordsDivLabel')).last);
+  await tester.tap(find.text(L10n.t('incomeDividends')).last);
   await tester.pumpAndSettle();
 }
 

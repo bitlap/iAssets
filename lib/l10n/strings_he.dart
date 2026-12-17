@@ -22,6 +22,7 @@ const Map<String, String> stringsHe = {
   "incomeMonthRecorded": "נרשם ב{month}",
   "incomeReview": "לבדיקה",
   "incomeAll": "כל ההכנסות",
+  "incomeDividends": "דיבידנד",
   "incomePending": "אומדן שטרם נרשם",
   "incomeReceived": "נרשם החודש",
   "incomeActual": "ריבית בפועל",

@@ -22,6 +22,7 @@ const Map<String, String> stringsKo = {
   "incomeMonthRecorded": "{month} 기록",
   "incomeReview": "확인 필요",
   "incomeAll": "전체 수입",
+  "incomeDividends": "배당금",
   "incomePending": "이번 달 미등록 예상액",
   "incomeReceived": "이번 달 등록액",
   "incomeActual": "실제 이자",

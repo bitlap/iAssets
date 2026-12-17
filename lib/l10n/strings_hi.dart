@@ -23,6 +23,7 @@ const Map<String, String> stringsHi = {
   "incomeMonthRecorded": "{month} में दर्ज",
   "incomeReview": "जाँच बाकी है",
   "incomeAll": "सभी आय",
+  "incomeDividends": "लाभांश",
   "incomePending": "अनुमानित, दर्ज नहीं",
   "incomeReceived": "इस महीने दर्ज",
   "incomeActual": "वास्तविक ब्याज",

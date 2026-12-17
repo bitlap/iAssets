@@ -128,6 +128,11 @@ void main() {
     await tester.pumpAndSettle();
     await drainTestStorage(tester);
     expect(find.text('19 笔'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('income-filter')));
+    await tester.pumpAndSettle();
+    expect(find.text('股息收益'), findsOneWidget);
+    await tester.tap(find.text('全部收入').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('income-review')));
     await tester.pumpAndSettle();
     final sheet = find.byType(AppFormSheet);
@@ -136,7 +141,7 @@ void main() {
     expect(find.text('到期日 ${britishDate(terms.first.date)}'), findsOneWidget);
     final tall = tester.getSize(sheet).height;
     expect(tall, closeTo(800 * .85, 1));
-    final pill = find.widgetWithText(FilterPill, L10n.t('recordsDivLabel'));
+    final pill = find.widgetWithText(FilterPill, '股息');
     final panel = find
         .descendant(of: sheet, matching: find.byType(DetailPanel))
         .first;
@@ -273,6 +278,7 @@ void main() {
     expect(chart().upperValues!.take(3), [15, 12, 0]);
     await tester.tap(find.byKey(const ValueKey('annual-source')));
     await tester.pumpAndSettle();
+    expect(find.text('股息收益'), findsWidgets);
     await tester.tap(find.text(L10n.t('depositIncome')).last);
     await tester.pumpAndSettle();
     expect(chart().values.take(3), [15, 12, 0]);
@@ -472,7 +478,7 @@ void main() {
     await filter('depositIncome');
     expect(review, findsNothing);
     expect(find.text(r'$120.00'), findsWidgets);
-    await filter('recordsDivLabel');
+    await filter('incomeDividends');
     expect(review, findsOneWidget);
     expect(find.text(r'$120.00'), findsNothing);
     final card = find
@@ -584,7 +590,7 @@ void main() {
         }
         await tester.tap(find.byKey(const ValueKey('annual-source')));
         await tester.pumpAndSettle();
-        final source = size.width == 1024 ? 'depositIncome' : 'recordsDivLabel';
+        final source = size.width == 1024 ? 'depositIncome' : 'incomeDividends';
         await tester.tap(find.text(L10n.t(source)).last);
         await tester.pumpAndSettle();
         final history = find.byKey(const ValueKey('annual-history'));

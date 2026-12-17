@@ -22,6 +22,7 @@ const Map<String, String> stringsAr = {
   "incomeMonthRecorded": "المسجّل في {month}",
   "incomeReview": "بانتظار المراجعة",
   "incomeAll": "كل الدخل",
+  "incomeDividends": "توزيعات الأرباح",
   "incomePending": "تقديرات غير مسجلة",
   "incomeReceived": "المسجل هذا الشهر",
   "incomeActual": "الفائدة الفعلية",
