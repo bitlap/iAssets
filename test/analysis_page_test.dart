@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
+import 'package:assets/widgets/common/form_sheet.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
+import 'package:assets/widgets/common/monthly_amount_chart.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/services.dart';
@@ -49,6 +53,246 @@ void main() {
   });
   tearDownAll(() async {
     await directory.delete(recursive: true);
+  });
+  testWidgets('待核对跨月排除已登记、未确认、仅除息、今天及未来，切换来源自适应高度', (tester) async {
+    L10n.applyLanguage('zh');
+    final originalLocale = L10n.deviceLocale;
+    addTearDown(() => L10n.deviceLocale = originalLocale);
+    L10n.deviceLocale = const Locale('en', 'GB');
+    tester.view.physicalSize = const Size(390, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final today = DateUtils.dateOnly(DateTime.now());
+    DateTime day(int offset) =>
+        DateTime(today.year, today.month, today.day + offset);
+    DividendAnnouncement event(
+      int offset, {
+      bool confirmed = true,
+      bool payment = true,
+    }) => DividendAnnouncement(
+      symbol: 'TEST',
+      source: 'Nasdaq',
+      sourceUrl: '',
+      fetchedAt: today,
+      declaredDate: confirmed ? day(offset - 8) : null,
+      exDate: day(offset - 5),
+      paymentDate: payment ? day(offset) : null,
+      amount: 1,
+      currency: 'USD',
+    );
+    final service = FixtureDividendService(
+      event(-45),
+      additional: [
+        event(-40),
+        event(-35, confirmed: false),
+        event(-34, payment: false),
+        event(0),
+        event(1),
+      ],
+    );
+    addTearDown(service.dispose);
+    final terms = [
+      for (var i = 0; i < 18; i++)
+        DepositTerm(
+          TimeDeposit(
+            id: 'd$i',
+            name: 'D$i',
+            principal: 1000,
+            annualRate: 3,
+            currency: 'USD',
+            startDate: DateTime(today.year, today.month - 2, i + 1),
+            durationMonths: 1,
+          ),
+        ),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            active: true,
+            stocks: [stock()],
+            dividends: {
+              'TEST': [dividend(date: day(-40))],
+            },
+            operations: const {},
+            currency: 'USD',
+            onRegister: (_, _) {},
+            onCurrencyChanged: (_) {},
+            service: service,
+            loadTerms: () async => terms,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await drainTestStorage(tester);
+    expect(find.text('19 笔'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('income-review')));
+    await tester.pumpAndSettle();
+    final sheet = find.byType(AppFormSheet);
+    String britishDate(DateTime d) =>
+        "${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}";
+    expect(find.text('到期日 ${britishDate(terms.first.date)}'), findsOneWidget);
+    final tall = tester.getSize(sheet).height;
+    expect(tall, closeTo(800 * .85, 1));
+    final pill = find.widgetWithText(FilterPill, L10n.t('recordsDivLabel'));
+    final panel = find
+        .descendant(of: sheet, matching: find.byType(DetailPanel))
+        .first;
+    void checkNote() {
+      final note = find.widgetWithText(DetailNote, L10n.t('incomeReviewHint'));
+      expect(note, findsOneWidget);
+      final card = tester.getRect(panel);
+      final bounds = tester.getRect(note);
+      expect(bounds.top - card.bottom, closeTo(AppLayout.sectionGap, .01));
+      expect(bounds.left, card.left);
+      expect(bounds.right, card.right);
+      expect(bounds.bottom, lessThan(tester.getRect(sheet).bottom));
+    }
+
+    checkNote();
+    final top = tester.getTopLeft(pill);
+    await tester.drag(
+      find.descendant(of: sheet, matching: find.byType(ListView)),
+      const Offset(0, -380),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(pill), top);
+    checkNote();
+    await tester.tap(pill);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(sheet).height, lessThan(tall / 2));
+    expect(find.text('派息日 ${britishDate(day(-45))}'), findsOneWidget);
+    checkNote();
+    expect(
+      find.descendant(of: sheet, matching: find.text('TEST company')),
+      findsOneWidget,
+    );
+    // 从待核对列表进入派息详情，标题栏、关闭按钮和正文卡片使用相同基准。
+    final close = find.byIcon(Icons.close).hitTestable().last;
+    final divider = find
+        .descendant(of: sheet, matching: find.byType(AppDivider))
+        .first;
+    final reviewBounds = tester.getRect(sheet);
+    final card = tester.getRect(panel);
+    final headerHeight = tester.getRect(divider).top - reviewBounds.top;
+    final closeOffset = tester.getCenter(close) - reviewBounds.topLeft;
+    expect(tester.widget<AppFormSheet>(sheet).showHeaderDivider, isTrue);
+    expect(card.left - reviewBounds.left, AppFormSpacing.inset);
+    expect(reviewBounds.right - card.right, AppFormSpacing.inset);
+    expect(
+      tester.getCenter(find.text(L10n.t('incomeReviewTitle')).hitTestable()).dx,
+      reviewBounds.center.dx,
+    );
+    await tester.tap(
+      find.descendant(of: sheet, matching: find.text('TEST company')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('analysisDetails')).hitTestable(), findsOneWidget);
+    final detailBounds = tester.getRect(sheet);
+    expect(
+      tester.getRect(divider).top - detailBounds.top,
+      closeTo(headerHeight, .01),
+    );
+    expect(tester.getCenter(close) - detailBounds.topLeft, closeOffset);
+    expect(tester.getRect(panel).left, card.left);
+    expect(tester.getRect(panel).right, card.right);
+    await tester.tap(close);
+    await tester.pumpAndSettle();
+    expect(sheet, findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await drainTestStorage(tester);
+  });
+
+  testWidgets('年度合并税后股息和历史实收利息，月度下钻不改变年度汇总', (tester) async {
+    L10n.applyLanguage('zh');
+    final now = DateTime.now();
+    final year = now.year - 1;
+    DepositTerm term(int month, double? amount) {
+      final deposit = TimeDeposit(
+        id: 'd$month',
+        name: 'Bank $month',
+        principal: 10000,
+        annualRate: 5,
+        currency: 'USD',
+        startDate: DateTime(year, month - 1, 1),
+        durationMonths: 1,
+      );
+      return DepositTerm(
+        deposit,
+        current: false,
+        receipt: amount == null
+            ? null
+            : DepositTerm(
+                deposit,
+              ).record(amount, DateTime(year, month, 4), false, now),
+      );
+    }
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            active: true,
+            stocks: [stock(custom: true)],
+            dividends: {
+              'TEST': [dividend(date: DateTime(year, 1, 1))],
+            },
+            operations: const {},
+            currency: 'USD',
+            onRegister: (_, _) {},
+            onCurrencyChanged: (_) {},
+            loadTerms: () async => [term(1, 15), term(2, 12), term(3, null)],
+            service: FixtureDividendService(
+              DividendAnnouncement(
+                symbol: 'TEST',
+                source: '',
+                sourceUrl: '',
+                fetchedAt: now,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await drainTestStorage(tester);
+    await tester.tap(find.widgetWithText(FilterPill, L10n.t('analysisAnnual')));
+    await tester.pumpAndSettle();
+    tester
+        .widget<AppFilterDropdown<int>>(find.byType(AppFilterDropdown<int>))
+        .onChanged(year);
+    await tester.pumpAndSettle();
+    expect(find.text('月均收入'), findsOneWidget);
+    expect(find.text(r'$3.00'), findsOneWidget);
+    expect(find.text(r'$36.00'), findsWidgets);
+    MonthlyAmountChart chart() =>
+        tester.widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart));
+    expect(chart().values.take(3), [24, 12, 0]);
+    expect(chart().upperValues!.take(3), [15, 12, 0]);
+    await tester.tap(find.byKey(const ValueKey('annual-source')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(L10n.t('depositIncome')).last);
+    await tester.pumpAndSettle();
+    expect(chart().values.take(3), [15, 12, 0]);
+    final bar = find.byKey(const ValueKey('monthly-bar-0'));
+    await tester.tap(bar);
+    await tester.pumpAndSettle();
+    expect(chart().selectedMonth, 0);
+    expect(find.text(r'$2.25'), findsOneWidget);
+    expect(find.text('1月到账明细'), findsOneWidget);
+    expect(find.text('Bank 2'), findsNothing);
+    await tester.tap(bar);
+    await tester.pumpAndSettle();
+    expect(chart().selectedMonth, isNull);
+    expect(find.text('Bank 2'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('annual-history')));
+    await tester.tap(find.byKey(const ValueKey('annual-history')));
+    await tester.pumpAndSettle();
+    expect(find.text('历年同期到账'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await drainTestStorage(tester);
   });
   for (final (language, width) in [('zh', 390.0), ('en', 1024.0)]) {
     testWidgets('全部持仓按换算后的市值降序，缺失汇率排最后，隐藏金额也隐藏占比 $language', (tester) async {
@@ -235,7 +479,7 @@ void main() {
     await drainTestStorage(tester);
   });
   for (final brightness in Brightness.values) {
-    testWidgets('年度贡献和日历后续日程在标题与页尾之间居中，窄屏可滚动 $brightness', (tester) async {
+    testWidgets('历年同期和日历后续日程在标题与页尾之间居中，窄屏可滚动 $brightness', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -319,13 +563,13 @@ void main() {
           scroll.position.jumpTo(scroll.position.maxScrollExtent);
           await tester.pumpAndSettle();
           expect(
-            find.text(L10n.t('recordsEmptyDiv')).hitTestable(),
+            find.text(L10n.t('profitNoData')).hitTestable(),
             findsOneWidget,
           );
         }
         checkCenter(
-          find.text(L10n.t('analysisContribution')),
-          'recordsEmptyDiv',
+          find.text(L10n.t('incomeHistory')),
+          'profitNoData',
           'analysisCurrentRates',
         );
         expect(tester.takeException(), isNull);

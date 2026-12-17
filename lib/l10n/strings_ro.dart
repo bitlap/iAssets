@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
   "incomeEmpty": "Niciun venit programat în această zi",
+  "incomeReviewTitle": "Venituri de verificat",
+  "incomeReviewHint":
+      "Data plății sau a scadenței a trecut, dar încasarea nu a fost înregistrată.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Dobândă estimată",
+  "incomeThisYear": "Încasat anul acesta",
+  "analysisAnnualReceived": "Încasat în cursul anului",
+  "incomeYoY": "Variație anuală",
+  "incomeMonthlyAverage": "Venit lunar mediu",
+  "incomeIncludesCurrent": "inclusiv luna curentă",
+  "incomeHistory": "Încasări în aceeași perioadă pe ani",
+  "incomeThrough": "Până la {date}",
+  "incomeDetails": "Detalii încasări",
+  "incomeMonthDetails": "Încasări în {month}",
+  "incomeSamePeriod": "Compară anii",
+  "incomeInterestOnly": "Se include doar dobânda încasată, fără capital.",
+  "incomeNetDividends": "Dividende după impozitare",
+  "incomeTermInterest": "Dobânda depozitelor la termen",
+  "incomeMonthRecorded": "Înregistrate în {month}",
   "incomeReview": "De verificat",
   "incomeAll": "Toate veniturile",
   "incomePending": "Estimări neînregistrate",
@@ -34,6 +53,7 @@ const Map<String, String> stringsRo = {
   "fxScenario": "Simulare curs valutar",
   "fxNote":
       "Arată doar efectul asupra totalului convertit. Nu este inclus în randament.",
+  "depositUnmaturedInterest": "Dobândă estimată la depozite active",
   "depositMonthlySummary": "Dobânda medie lunară la depozite",
   "depositIncome": "Dobânda depozitelor la termen",
   "depositMonthlyAverage": "Media lunară",
@@ -43,7 +63,7 @@ const Map<String, String> stringsRo = {
   "depositMonthlyEstimate": "Estimare lunară",
   "depositAtMaturity": "Dobândă la scadență",
   "depositIncomeNote":
-      "Doar termenele în curs. Banca stabilește dobânda efectivă.",
+      "Totalul activelor include dobânda estimată pentru întreaga durată a depozitelor la termen care nu au ajuns la scadență. Banca stabilește dobânda efectivă.",
   "depositIncomeHelp":
       "Media lunară = capital × rata anuală ÷ 12. Dobânda acumulată se estimează după zilele trecute de la început.\n\nGraficul împarte dobânda fiecărei luni de depozit pe zile între lunile calendaristice. Nu indică plăți lunare. La scadență, întreaga dobândă fără capital apare în luna scadenței.\n\nSe include doar termenul curent. La reînnoire se folosește noul capital. Totalul activelor include deja suma estimată la scadență.",
   "guideTitle": "Ghid de utilizare",
@@ -1016,7 +1036,6 @@ const Map<String, String> stringsRo = {
   "analysisNoEvents": "Nu există evenimente la această dată",
   "analysisNoStocksHint":
       "Adăugați o acțiune în fila Acțiuni pentru a vedea analiza acesteia.",
-  "analysisAnnualReceived": "Dividende anuale după impozitare",
   "analysisMonthly": "Venituri lunare din dividende",
   "analysisContribution": "Contribuția la dividende",
   "analysisCurrentRates":

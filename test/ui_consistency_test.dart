@@ -351,11 +351,8 @@ void main() {
                     AnimatedHomeHeader(
                       page: 0,
                       stockTitle: '股票',
-                      stockSubtitle: '最近更新：2026-12-09 20:00',
                       cryptoTitle: '数字币',
-                      cryptoSubtitle: '',
                       assetTitle: '资产',
-                      assetSubtitle: '',
                       onBackup: () {},
                       onSettings: () {},
                       onPrivacy: () {},

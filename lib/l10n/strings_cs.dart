@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsCs = {
   "incomeEmpty": "Na tento den nejsou plánovány žádné příjmy",
+  "incomeReviewTitle": "Příjmy ke kontrole",
+  "incomeReviewHint":
+      "Datum výplaty nebo splatnosti již uplynulo a příjem není zaznamenán.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Odhadovaný úrok",
+  "incomeThisYear": "Přijato letos",
+  "analysisAnnualReceived": "Přijato za rok",
+  "incomeYoY": "Meziročně",
+  "incomeMonthlyAverage": "Průměrný měsíční příjem",
+  "incomeIncludesCurrent": "včetně tohoto měsíce",
+  "incomeHistory": "Příjmy za stejné období podle roku",
+  "incomeThrough": "Do {date}",
+  "incomeDetails": "Přehled příjmů",
+  "incomeMonthDetails": "Příjmy za {month}",
+  "incomeSamePeriod": "Porovnat roky",
+  "incomeInterestOnly": "Zahrnuty jsou pouze přijaté úroky bez jistiny.",
+  "incomeNetDividends": "Dividendy po zdanění",
+  "incomeTermInterest": "Úroky z termínovaných vkladů",
+  "incomeMonthRecorded": "Zaznamenáno za {month}",
   "incomeReview": "Ke kontrole",
   "incomeAll": "Všechny příjmy",
   "incomePending": "Nezapsaný odhad",
@@ -33,6 +52,7 @@ const Map<String, String> stringsCs = {
   "fxScenario": "Simulace kurzu",
   "fxNote":
       "Zobrazuje jen vliv na přepočtený součet. Nezapočítává se do výnosu.",
+  "depositUnmaturedInterest": "Odhad úroků z běžících vkladů",
   "depositMonthlySummary": "Průměrný měsíční úrok z vkladů",
   "depositIncome": "Úroky z termínovaných vkladů",
   "depositMonthlyAverage": "Měsíční průměr",
@@ -41,7 +61,8 @@ const Map<String, String> stringsCs = {
   "depositMaturityAmount": "Částka při splatnosti",
   "depositMonthlyEstimate": "Měsíční odhad",
   "depositAtMaturity": "Úrok při splatnosti",
-  "depositIncomeNote": "Pouze běžící období. Rozhoduje vyúčtování banky.",
+  "depositIncomeNote":
+      "Celková aktiva zahrnují odhad úroků za celé období dosud nesplatných termínovaných vkladů. Skutečnou výši úroků určí banka.",
   "depositIncomeHelp":
       "Měsíční průměr = jistina × roční sazba ÷ 12. Naběhlý úrok se odhaduje podle dní od začátku vkladu.\n\nÚrok za každý měsíc vkladu je rozdělen podle dní mezi kalendářní měsíce. Nejde o měsíční platby. Při splatnosti je celý úrok bez jistiny v měsíci splatnosti.\n\nZahrnuto je jen aktuální období. Po obnově platí nová jistina. Celková aktiva již zahrnují odhadovanou částku při splatnosti.",
   "guideTitle": "Průvodce",
@@ -1003,7 +1024,6 @@ const Map<String, String> stringsCs = {
   "analysisNoEvents": "K tomuto datu nejsou žádné akce",
   "analysisNoStocksHint":
       "Přidejte akcii na kartě Akcie a zobrazte její analýzu.",
-  "analysisAnnualReceived": "Roční dividendy po zdanění",
   "analysisMonthly": "Měsíční dividendový příjem",
   "analysisContribution": "Příspěvek na dividendu",
   "analysisCurrentRates":

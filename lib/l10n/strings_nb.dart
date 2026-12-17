@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsNb = {
   "incomeEmpty": "Ingen inntekter planlagt denne dagen",
+  "incomeReviewTitle": "Inntekter til kontroll",
+  "incomeReviewHint":
+      "Betalings- eller forfallsdatoen er passert uten registrert innbetaling.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Anslåtte renter",
+  "incomeThisYear": "Mottatt i år",
+  "analysisAnnualReceived": "Mottatt i løpet av året",
+  "incomeYoY": "Årsendring",
+  "incomeMonthlyAverage": "Gjennomsnitt per måned",
+  "incomeIncludesCurrent": "inkl. denne måneden",
+  "incomeHistory": "Innbetalinger i samme periode per år",
+  "incomeThrough": "Til og med {date}",
+  "incomeDetails": "Innbetalinger",
+  "incomeMonthDetails": "Innbetalinger i {month}",
+  "incomeSamePeriod": "Sammenlign år",
+  "incomeInterestOnly": "Bare mottatte renter er inkludert, uten hovedstolen.",
+  "incomeNetDividends": "Utbytte etter skatt",
+  "incomeTermInterest": "Renter på fastrenteinnskudd",
+  "incomeMonthRecorded": "Registrert i {month}",
   "incomeReview": "Må kontrolleres",
   "incomeAll": "Alle inntekter",
   "incomePending": "Anslått, ikke registrert",
@@ -33,6 +52,7 @@ const Map<String, String> stringsNb = {
   "fxScenario": "Valutakursscenario",
   "fxNote":
       "Viser bare effekten på omregnet totalbeløp. Regnes ikke som avkastning.",
+  "depositUnmaturedInterest": "Anslåtte renter på aktive innskudd",
   "depositMonthlySummary": "Gj.sn. innskuddsrenter per måned",
   "depositIncome": "Renter på fastrenteinnskudd",
   "depositMonthlyAverage": "Månedssnitt",
@@ -41,7 +61,8 @@ const Map<String, String> stringsNb = {
   "depositMaturityAmount": "Beløp ved forfall",
   "depositMonthlyEstimate": "Månedsanslag",
   "depositAtMaturity": "Renter ved forfall",
-  "depositIncomeNote": "Kun løpende perioder. Bankens oppgjør gjelder.",
+  "depositIncomeNote":
+      "Samlede eiendeler inkluderer anslåtte renter for hele løpetiden på fastrenteinnskudd som ikke har forfalt. Banken fastsetter de faktiske rentene.",
   "depositIncomeHelp":
       "Månedssnitt = hovedstol × årsrente ÷ 12. Påløpte renter anslås etter antall dager siden start.\n\nRentene for hver innskuddsmåned fordeles per dag på kalendermåneder. Dette er ikke månedlige utbetalinger. Ved forfall vises alle renter uten hovedstolen i forfallsmåneden.\n\nKun gjeldende periode tas med. Ved fornyelse brukes ny hovedstol. Samlede eiendeler inkluderer allerede anslått beløp ved forfall.",
   "guideTitle": "Kom i gang",
@@ -1005,7 +1026,6 @@ const Map<String, String> stringsNb = {
   "analysisRetry": "Prøv på nytt",
   "analysisNoEvents": "Ingen arrangementer på denne datoen",
   "analysisNoStocksHint": "Legg til en aksje i Aksjer-fanen for å se analysen.",
-  "analysisAnnualReceived": "Årlig utbytte etter skatt",
   "analysisMonthly": "Månedlig utbytteinntekt",
   "analysisContribution": "Utbyttebidrag",
   "analysisCurrentRates":

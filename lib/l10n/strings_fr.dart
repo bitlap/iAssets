@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFr = {
   "incomeEmpty": "Aucun revenu prévu ce jour-là",
+  "incomeReviewTitle": "Revenus à vérifier",
+  "incomeReviewHint":
+      "La date de paiement ou d’échéance est passée sans encaissement enregistré.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Intérêts estimés",
+  "incomeThisYear": "Reçu cette année",
+  "analysisAnnualReceived": "Reçu sur l’année",
+  "incomeYoY": "Sur un an",
+  "incomeMonthlyAverage": "Revenu mensuel moyen",
+  "incomeIncludesCurrent": "mois en cours inclus",
+  "incomeHistory": "Encaissements sur la même période",
+  "incomeThrough": "Au {date}",
+  "incomeDetails": "Encaissements",
+  "incomeMonthDetails": "Encaissements de {month}",
+  "incomeSamePeriod": "Comparer les années",
+  "incomeInterestOnly": "Seuls les intérêts perçus sont inclus, hors capital.",
+  "incomeNetDividends": "Dividendes après impôts",
+  "incomeTermInterest": "Intérêts des dépôts à terme",
+  "incomeMonthRecorded": "Enregistrés en {month}",
   "incomeReview": "À vérifier",
   "incomeAll": "Tous les revenus",
   "incomePending": "Estimations non saisies",
@@ -35,6 +54,7 @@ const Map<String, String> stringsFr = {
   "fxScenario": "Simulation de change",
   "fxNote":
       "Seul l’effet sur le total converti est affiché. Il n’entre pas dans le rendement.",
+  "depositUnmaturedInterest": "Intérêts estimés des dépôts en cours",
   "depositMonthlySummary": "Intérêts mensuels moyens des dépôts",
   "depositIncome": "Intérêts des dépôts à terme",
   "depositMonthlyAverage": "Moyenne mensuelle",
@@ -44,7 +64,7 @@ const Map<String, String> stringsFr = {
   "depositMonthlyEstimate": "Estimation mensuelle",
   "depositAtMaturity": "Intérêts à l’échéance",
   "depositIncomeNote":
-      "Périodes en cours uniquement. Le décompte de la banque fait foi.",
+      "Le total des actifs inclut les intérêts estimés sur toute la durée des dépôts à terme en cours. Le décompte de la banque fait foi.",
   "depositIncomeHelp":
       "Moyenne mensuelle = capital × taux annuel ÷ 12. Les intérêts courus sont estimés selon les jours écoulés depuis le début du dépôt.\n\nLe graphique répartit les intérêts de chaque mois de dépôt par jour entre les mois civils. Il ne représente pas des versements mensuels. La vue à l’échéance regroupe tous les intérêts hors capital dans le mois de l’échéance.\n\nSeuls les dépôts en cours sont inclus. Au renouvellement, le nouveau capital sert de base. Le total des actifs inclut déjà le montant estimé à l’échéance.",
   "guideTitle": "Guide de démarrage",
@@ -1026,7 +1046,6 @@ const Map<String, String> stringsFr = {
   "analysisNoEvents": "Aucun événement à cette date",
   "analysisNoStocksHint":
       "Ajoutez un titre dans l'onglet Actions pour visualiser son analyse.",
-  "analysisAnnualReceived": "Dividendes annuels après impôts",
   "analysisMonthly": "Revenu mensuel de dividendes",
   "analysisContribution": "Contribution au dividende",
   "analysisCurrentRates":

@@ -2,6 +2,26 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsIt = {
   "incomeEmpty": "Nessuna entrata prevista per questo giorno",
+  "incomeReviewTitle": "Entrate da verificare",
+  "incomeReviewHint":
+      "La data di pagamento o scadenza è passata e non è stato registrato alcun incasso.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Interessi stimati",
+  "incomeThisYear": "Incassato quest’anno",
+  "analysisAnnualReceived": "Incassato nell’anno",
+  "incomeYoY": "Su base annua",
+  "incomeMonthlyAverage": "Entrata media mensile",
+  "incomeIncludesCurrent": "mese in corso incluso",
+  "incomeHistory": "Incassi nello stesso periodo per anno",
+  "incomeThrough": "Fino al {date}",
+  "incomeDetails": "Incassi",
+  "incomeMonthDetails": "Incassi di {month}",
+  "incomeSamePeriod": "Confronta anni",
+  "incomeInterestOnly":
+      "Sono inclusi solo gli interessi incassati, escluso il capitale.",
+  "incomeNetDividends": "Dividendi al netto delle imposte",
+  "incomeTermInterest": "Interessi sui depositi vincolati",
+  "incomeMonthRecorded": "Registrati a {month}",
   "incomeReview": "Da verificare",
   "incomeAll": "Tutte le entrate",
   "incomePending": "Stime non registrate",
@@ -34,6 +54,7 @@ const Map<String, String> stringsIt = {
   "fxScenario": "Simulazione valutaria",
   "fxNote":
       "Mostra solo l’effetto sul totale convertito. Non incide sul rendimento.",
+  "depositUnmaturedInterest": "Interessi stimati sui depositi in corso",
   "depositMonthlySummary": "Interessi medi mensili sui depositi",
   "depositIncome": "Interessi sui depositi vincolati",
   "depositMonthlyAverage": "Media mensile",
@@ -43,7 +64,7 @@ const Map<String, String> stringsIt = {
   "depositMonthlyEstimate": "Stima mensile",
   "depositAtMaturity": "Interessi a scadenza",
   "depositIncomeNote":
-      "Solo periodi in corso. Fa fede il conteggio della banca.",
+      "Il totale delle attività include gli interessi stimati per l’intera durata dei depositi vincolati non ancora scaduti. La banca determina gli interessi effettivi.",
   "depositIncomeHelp":
       "Media mensile = capitale × tasso annuo ÷ 12. Gli interessi maturati sono stimati in base ai giorni trascorsi dall’inizio del vincolo.\n\nIl grafico ripartisce per giorno gli interessi di ogni mese di deposito tra i mesi di calendario. Non indica pagamenti mensili. La vista a scadenza riporta tutti gli interessi, capitale escluso, nel mese di scadenza.\n\nSi considera solo il periodo in corso. Al rinnovo si usa il nuovo capitale. Il patrimonio totale include già l’importo stimato a scadenza.",
   "guideTitle": "Guida introduttiva",
@@ -1015,7 +1036,6 @@ const Map<String, String> stringsIt = {
   "analysisNoEvents": "Nessun evento in questa data",
   "analysisNoStocksHint":
       "Aggiungi un titolo nella scheda Azioni per visualizzarne l'analisi.",
-  "analysisAnnualReceived": "Dividendi annuali al netto delle imposte",
   "analysisMonthly": "Reddito mensile da dividendi",
   "analysisContribution": "Contributo ai dividendi",
   "analysisCurrentRates":

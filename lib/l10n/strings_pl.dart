@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
   "incomeEmpty": "Na ten dzień nie zaplanowano wpływów",
+  "incomeReviewTitle": "Dochody do sprawdzenia",
+  "incomeReviewHint":
+      "Minął termin wypłaty lub zapadalności, a wpływ nie został zapisany.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Szacowane odsetki",
+  "incomeThisYear": "Otrzymano w tym roku",
+  "analysisAnnualReceived": "Otrzymano w ciągu roku",
+  "incomeYoY": "Rok do roku",
+  "incomeMonthlyAverage": "Średni miesięczny dochód",
+  "incomeIncludesCurrent": "z bieżącym miesiącem",
+  "incomeHistory": "Wpływy w tym samym okresie według roku",
+  "incomeThrough": "Do {date}",
+  "incomeDetails": "Szczegóły wpływów",
+  "incomeMonthDetails": "Wpływy ({month})",
+  "incomeSamePeriod": "Porównaj lata",
+  "incomeInterestOnly": "Uwzględniono tylko otrzymane odsetki, bez kapitału.",
+  "incomeNetDividends": "Dywidendy po opodatkowaniu",
+  "incomeTermInterest": "Odsetki z lokat",
+  "incomeMonthRecorded": "Zapisano ({month})",
   "incomeReview": "Do sprawdzenia",
   "incomeAll": "Wszystkie dochody",
   "incomePending": "Szacowane, niezapisane",
@@ -33,6 +52,7 @@ const Map<String, String> stringsPl = {
   "fxScenario": "Symulacja kursu",
   "fxNote":
       "Pokazuje tylko wpływ na przeliczoną sumę. Nie wlicza się do stopy zwrotu.",
+  "depositUnmaturedInterest": "Szacowane odsetki z trwających lokat",
   "depositMonthlySummary": "Średnie odsetki miesięczne z lokat",
   "depositIncome": "Odsetki z lokat",
   "depositMonthlyAverage": "Średnio miesięcznie",
@@ -42,7 +62,7 @@ const Map<String, String> stringsPl = {
   "depositMonthlyEstimate": "Szacunek miesięczny",
   "depositAtMaturity": "Odsetki na koniec",
   "depositIncomeNote":
-      "Tylko bieżące okresy lokat. Ostateczne odsetki ustala bank.",
+      "Suma aktywów obejmuje szacowane odsetki za cały okres trwających lokat terminowych. Ostateczną kwotę odsetek ustala bank.",
   "depositIncomeHelp":
       "Średnia miesięczna = kapitał × oprocentowanie roczne ÷ 12. Odsetki narosłe szacujemy według dni od początku lokaty.\n\nWykres rozdziela odsetki z każdego miesiąca lokaty na miesiące kalendarzowe według liczby dni. Nie oznacza to wypłat miesięcznych. Widok zapadalności ujmuje wszystkie odsetki bez kapitału w miesiącu zakończenia lokaty.\n\nLiczy się tylko bieżący okres. Po odnowieniu obowiązuje nowy kapitał. Suma aktywów zawiera już szacowaną kwotę końcową.",
   "guideTitle": "Pierwsze kroki",
@@ -1008,7 +1028,6 @@ const Map<String, String> stringsPl = {
   "analysisNoEvents": "Brak wydarzeń w tym dniu",
   "analysisNoStocksHint":
       "Dodaj akcje na karcie Akcje, aby wyświetlić ich analizę.",
-  "analysisAnnualReceived": "Roczne dywidendy po opodatkowaniu",
   "analysisMonthly": "Miesięczny dochód z dywidendy",
   "analysisContribution": "Wkład w dywidendę",
   "analysisCurrentRates":

@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
   "incomeEmpty": "Tidak ada pendapatan terjadwal pada hari ini",
+  "incomeReviewTitle": "Pendapatan perlu diperiksa",
+  "incomeReviewHint":
+      "Tanggal pembayaran atau jatuh tempo sudah lewat dan penerimaan belum dicatat.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Estimasi bunga",
+  "incomeThisYear": "Diterima tahun ini",
+  "analysisAnnualReceived": "Diterima dalam setahun",
+  "incomeYoY": "Perubahan tahunan",
+  "incomeMonthlyAverage": "Rata-rata pendapatan bulanan",
+  "incomeIncludesCurrent": "termasuk bulan ini",
+  "incomeHistory": "Penerimaan pada periode yang sama tiap tahun",
+  "incomeThrough": "Hingga {date}",
+  "incomeDetails": "Rincian penerimaan",
+  "incomeMonthDetails": "Penerimaan {month}",
+  "incomeSamePeriod": "Bandingkan tahun",
+  "incomeInterestOnly": "Hanya bunga yang diterima, tidak termasuk pokok.",
+  "incomeNetDividends": "Dividen setelah pajak",
+  "incomeTermInterest": "Bunga deposito",
+  "incomeMonthRecorded": "Dicatat pada {month}",
   "incomeReview": "Perlu diperiksa",
   "incomeAll": "Semua pendapatan",
   "incomePending": "Estimasi belum dicatat",
@@ -34,6 +53,7 @@ const Map<String, String> stringsId = {
   "fxScenario": "Simulasi kurs",
   "fxNote":
       "Hanya menampilkan dampak pada total konversi. Tidak dihitung sebagai imbal hasil.",
+  "depositUnmaturedInterest": "Estimasi bunga deposito aktif",
   "depositMonthlySummary": "Rata-rata bunga deposito per bulan",
   "depositIncome": "Bunga deposito",
   "depositMonthlyAverage": "Rata-rata per bulan",
@@ -42,7 +62,8 @@ const Map<String, String> stringsId = {
   "depositMaturityAmount": "Nilai saat jatuh tempo",
   "depositMonthlyEstimate": "Estimasi bulanan",
   "depositAtMaturity": "Bunga jatuh tempo",
-  "depositIncomeNote": "Hanya periode berjalan. Bunga aktual ditentukan bank.",
+  "depositIncomeNote":
+      "Total aset mencakup estimasi bunga selama seluruh tenor deposito yang belum jatuh tempo. Bank menentukan bunga yang dibayarkan.",
   "depositIncomeHelp":
       "Rata-rata bulanan = pokok × suku bunga tahunan ÷ 12. Bunga berjalan dihitung menurut hari yang berlalu sejak awal periode.\n\nGrafik membagi bunga tiap bulan deposito per hari ke bulan kalender. Ini bukan pembayaran bulanan. Tampilan jatuh tempo menunjukkan seluruh bunga tanpa pokok pada bulan jatuh tempo.\n\nHanya periode berjalan yang dihitung. Perpanjangan menggunakan pokok baru. Total aset sudah mencakup estimasi nilai saat jatuh tempo.",
   "guideTitle": "Panduan penggunaan",
@@ -1007,7 +1028,6 @@ const Map<String, String> stringsId = {
   "analysisNoEvents": "Tidak ada acara pada tanggal ini",
   "analysisNoStocksHint":
       "Tambahkan saham di tab Saham untuk melihat analisisnya.",
-  "analysisAnnualReceived": "Dividen tahunan setelah pajak",
   "analysisMonthly": "Pendapatan dividen bulanan",
   "analysisContribution": "Kontribusi dividen",
   "analysisCurrentRates":

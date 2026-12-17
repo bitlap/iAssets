@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsUk = {
   "incomeEmpty": "На цей день надходжень не заплановано",
+  "incomeReviewTitle": "Доходи для перевірки",
+  "incomeReviewHint":
+      "Дата виплати або завершення вкладу минула, але надходження не записано.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Очікувані відсотки",
+  "incomeThisYear": "Отримано цьогоріч",
+  "analysisAnnualReceived": "Отримано за рік",
+  "incomeYoY": "Рік до року",
+  "incomeMonthlyAverage": "Середньомісячний дохід",
+  "incomeIncludesCurrent": "включно з поточним місяцем",
+  "incomeHistory": "Надходження за той самий період за роками",
+  "incomeThrough": "До {date}",
+  "incomeDetails": "Деталі надходжень",
+  "incomeMonthDetails": "Надходження за {month}",
+  "incomeSamePeriod": "Порівняти роки",
+  "incomeInterestOnly": "Лише отримані відсотки, без суми вкладу.",
+  "incomeNetDividends": "Дивіденди після оподаткування",
+  "incomeTermInterest": "Відсотки за вкладами",
+  "incomeMonthRecorded": "Записано за {month}",
   "incomeReview": "Потребують перевірки",
   "incomeAll": "Усі доходи",
   "incomePending": "Прогноз без запису",
@@ -33,6 +52,7 @@ const Map<String, String> stringsUk = {
   "fxScenario": "Зміна курсу",
   "fxNote":
       "Показано лише вплив на перераховану суму. Не враховується в дохідності.",
+  "depositUnmaturedInterest": "Очікувані відсотки за чинними вкладами",
   "depositMonthlySummary": "Середні відсотки за вкладами на місяць",
   "depositIncome": "Відсотки за вкладами",
   "depositMonthlyAverage": "У середньому за місяць",
@@ -42,7 +62,7 @@ const Map<String, String> stringsUk = {
   "depositMonthlyEstimate": "Оцінка за місяцями",
   "depositAtMaturity": "У кінці строку",
   "depositIncomeNote":
-      "Лише поточні строки вкладів. Остаточну суму визначає банк.",
+      "Загальна сума активів включає очікувані відсотки за весь строк вкладів, термін яких ще не закінчився. Фактичну суму відсотків визначає банк.",
   "depositIncomeHelp":
       "Середнє за місяць = сума вкладу × річна ставка ÷ 12. Нараховані відсотки оцінюються за днями від початку строку.\n\nВідсотки за кожен місяць вкладу розподіляються за днями між календарними місяцями. Це не щомісячні виплати. У кінці строку всі відсотки без основної суми показано в місяці завершення.\n\nВраховано лише поточний строк. Після поновлення діє нова сума. Загальні активи вже містять очікувану суму з відсотками.",
   "guideTitle": "Посібник",
@@ -1005,7 +1025,6 @@ const Map<String, String> stringsUk = {
   "analysisNoEvents": "Немає подій на цю дату",
   "analysisNoStocksHint":
       "Додайте акцію на вкладці «Акції», щоб переглянути її аналіз.",
-  "analysisAnnualReceived": "Річні дивіденди після оподаткування",
   "analysisMonthly": "Щомісячний дивідендний дохід",
   "analysisContribution": "Дивідендний внесок",
   "analysisCurrentRates":

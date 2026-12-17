@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsSv = {
   "incomeEmpty": "Inga inkomster planerade den här dagen",
+  "incomeReviewTitle": "Inkomster att granska",
+  "incomeReviewHint":
+      "Betalnings- eller förfallodagen har passerat utan registrerad inbetalning.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Beräknad ränta",
+  "incomeThisYear": "Mottaget i år",
+  "analysisAnnualReceived": "Mottaget under året",
+  "incomeYoY": "Årsförändring",
+  "incomeMonthlyAverage": "Genomsnitt per månad",
+  "incomeIncludesCurrent": "inkl. denna månad",
+  "incomeHistory": "Inbetalningar under samma period per år",
+  "incomeThrough": "Till och med {date}",
+  "incomeDetails": "Inbetalningar",
+  "incomeMonthDetails": "Inbetalningar i {month}",
+  "incomeSamePeriod": "Jämför år",
+  "incomeInterestOnly": "Endast mottagen ränta ingår, inte kapitalbeloppet.",
+  "incomeNetDividends": "Utdelning efter skatt",
+  "incomeTermInterest": "Ränta på fasträntekonton",
+  "incomeMonthRecorded": "Registrerat i {month}",
   "incomeReview": "Att granska",
   "incomeAll": "Alla inkomster",
   "incomePending": "Beräknat, ej registrerat",
@@ -34,6 +53,7 @@ const Map<String, String> stringsSv = {
   "fxScenario": "Valutakursscenario",
   "fxNote":
       "Visar endast effekten på det omräknade totalbeloppet. Räknas inte som avkastning.",
+  "depositUnmaturedInterest": "Beräknad ränta på aktiva insättningar",
   "depositMonthlySummary": "Genomsnittlig inlåningsränta per månad",
   "depositIncome": "Ränta på fasträntekonton",
   "depositMonthlyAverage": "Månadsgenomsnitt",
@@ -42,7 +62,8 @@ const Map<String, String> stringsSv = {
   "depositMaturityAmount": "Belopp vid förfall",
   "depositMonthlyEstimate": "Månadsprognos",
   "depositAtMaturity": "Ränta vid förfall",
-  "depositIncomeNote": "Endast pågående löptider. Bankens avräkning gäller.",
+  "depositIncomeNote":
+      "De totala tillgångarna inkluderar beräknad ränta för hela bindningstiden på fasträntekonton som ännu inte förfallit. Bankens avräkning gäller.",
   "depositIncomeHelp":
       "Månadsgenomsnitt = kapital × årsränta ÷ 12. Upplupen ränta beräknas efter antalet dagar sedan start.\n\nRäntan för varje insättningsmånad fördelas per dag mellan kalendermånader. Det är inga månadsutbetalningar. Vid förfall visas all ränta utan kapitalet i förfallomånaden.\n\nEndast aktuell löptid räknas. Vid förnyelse används det nya kapitalet. Det beräknade slutbeloppet ingår redan i de totala tillgångarna.",
   "guideTitle": "Kom igång",
@@ -1009,7 +1030,6 @@ const Map<String, String> stringsSv = {
   "analysisNoEvents": "Inga händelser det här datumet",
   "analysisNoStocksHint":
       "Lägg till en aktie på fliken Aktier för att se dess analys.",
-  "analysisAnnualReceived": "Årlig utdelning efter skatt",
   "analysisMonthly": "Månatlig utdelningsinkomst",
   "analysisContribution": "Utdelningsbidrag",
   "analysisCurrentRates":

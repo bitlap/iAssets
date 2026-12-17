@@ -2,6 +2,26 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEs = {
   "incomeEmpty": "No hay ingresos previstos para este día",
+  "incomeReviewTitle": "Ingresos por revisar",
+  "incomeReviewHint":
+      "Ya pasó la fecha de pago o vencimiento y no se ha registrado el cobro.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Intereses estimados",
+  "incomeThisYear": "Cobrado este año",
+  "analysisAnnualReceived": "Cobrado en el año",
+  "incomeYoY": "Interanual",
+  "incomeMonthlyAverage": "Ingreso medio mensual",
+  "incomeIncludesCurrent": "incluye este mes",
+  "incomeHistory": "Cobros del mismo período por año",
+  "incomeThrough": "Hasta el {date}",
+  "incomeDetails": "Cobros",
+  "incomeMonthDetails": "Cobros de {month}",
+  "incomeSamePeriod": "Comparar años",
+  "incomeInterestOnly":
+      "Solo se incluyen los intereses cobrados, sin el capital.",
+  "incomeNetDividends": "Dividendos después de impuestos",
+  "incomeTermInterest": "Intereses de depósitos a plazo",
+  "incomeMonthRecorded": "Registrados en {month}",
   "incomeReview": "Por revisar",
   "incomeAll": "Todos los ingresos",
   "incomePending": "Estimados sin registrar",
@@ -34,6 +54,7 @@ const Map<String, String> stringsEs = {
   "fxScenario": "Simulación de cambio",
   "fxNote":
       "Solo muestra el efecto en el total convertido. No se cuenta como rentabilidad.",
+  "depositUnmaturedInterest": "Interés estimado de depósitos vigentes",
   "depositMonthlySummary": "Interés mensual medio de depósitos",
   "depositIncome": "Intereses de depósitos a plazo",
   "depositMonthlyAverage": "Media mensual",
@@ -43,7 +64,7 @@ const Map<String, String> stringsEs = {
   "depositMonthlyEstimate": "Estimación mensual",
   "depositAtMaturity": "Interés al vencimiento",
   "depositIncomeNote":
-      "Solo plazos vigentes. El banco determina el interés final.",
+      "El total de activos incluye los intereses estimados para todo el plazo de los depósitos que aún no han vencido. El banco determina el importe final.",
   "depositIncomeHelp":
       "Media mensual = capital × tasa anual ÷ 12. El interés devengado se estima según los días transcurridos desde el inicio.\n\nEl gráfico distribuye por días el interés de cada mes de depósito entre los meses naturales. No representa pagos mensuales. La vista de vencimiento muestra todo el interés sin el capital en el mes de vencimiento.\n\nSolo se incluye el plazo vigente. Al renovar se usa el nuevo capital. El total de activos ya incluye el importe estimado al vencimiento.",
   "guideTitle": "Guía de inicio",
@@ -1023,7 +1044,6 @@ const Map<String, String> stringsEs = {
   "analysisNoEvents": "No hay eventos en esta fecha",
   "analysisNoStocksHint":
       "Agregue una acción en la pestaña Acciones para ver su análisis.",
-  "analysisAnnualReceived": "Dividendos anuales después de impuestos",
   "analysisMonthly": "Ingresos mensuales por dividendos",
   "analysisContribution": "Contribución de dividendos",
   "analysisCurrentRates":

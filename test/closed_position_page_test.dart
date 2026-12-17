@@ -25,6 +25,14 @@ Widget host(Widget body, Brightness theme) => MaterialApp(
   home: Scaffold(body: body),
 );
 
+Future<void> selectDividends(WidgetTester tester) async {
+  expect(find.byType(AppFilterDropdown<PositionScope>), findsNothing);
+  await tester.tap(find.byKey(const ValueKey('annual-source')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(L10n.t('recordsDivLabel')).last);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
@@ -219,7 +227,7 @@ void main() {
     expect(find.text('AAA company'), findsNothing);
   });
 
-  testWidgets('没有平仓记录时，年度统计和股息记录始终可筛选持仓状态', (tester) async {
+  testWidgets('没有平仓记录时，年度股息视图和股息记录仍可筛选持仓状态', (tester) async {
     L10n.applyLanguage('zh');
     final today = DateUtils.dateOnly(DateTime.now());
     Future<void> showPortfolio({required bool held}) async {
@@ -250,6 +258,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(tab);
       await tester.pumpAndSettle();
+      if (key == 'analysisAnnual') await selectDividends(tester);
       expect(menu, findsOneWidget);
       await showPortfolio(held: true);
       final receipt = key == 'analysisAnnual'
@@ -311,6 +320,7 @@ void main() {
     await tab('analysisHoldings');
     expect(find.text(L10n.t('homeEmptyTitle')), findsOneWidget);
     await tab('analysisAnnual');
+    await selectDividends(tester);
     expect(find.text(r'$9.00'), findsWidgets);
     final menu = find.byType(AppFilterDropdown<PositionScope>);
     tester
@@ -325,11 +335,21 @@ void main() {
     expect(find.text(r'$9.00'), findsWidgets);
     final annualSize = tester.getSize(menu);
     final annualTop = tester.getTopLeft(menu).dy;
+    final source = find.byKey(const ValueKey('annual-source'));
+    expect(tester.getSize(source), annualSize);
+    expect(
+      tester.getSize(find.byType(AppFilterDropdown<int>)).width,
+      closeTo(annualSize.width, .01),
+    );
+    expect(
+      tester.getTopLeft(menu).dx - tester.getTopRight(source).dx,
+      closeTo(AppLayout.sectionGap, .01),
+    );
     await tab('dividendOverviewTitle');
     final market = find.byType(AppFilterDropdown<String>);
-    expect(tester.getSize(menu), annualSize);
+    expect(tester.getSize(menu).height, annualSize.height);
     expect(tester.getTopLeft(menu).dy, annualTop);
-    expect(tester.getSize(market), annualSize);
+    expect(tester.getSize(market), tester.getSize(menu));
     expect(tester.getTopLeft(market).dy, tester.getTopLeft(menu).dy);
     expect(
       tester.getTopLeft(menu).dx - tester.getTopRight(market).dx,

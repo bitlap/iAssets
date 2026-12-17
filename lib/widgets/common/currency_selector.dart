@@ -81,7 +81,7 @@ class CurrencySelector {
   }
 }
 
-/// 顶部汇总卡片共用的货币入口，与 CurrencySelector 浮层配合。
+/// 首页与汇总卡片共用的无底色币种入口，保留至少 44 点的点击范围。
 class CurrencySelectorButton extends StatelessWidget {
   final String currency;
   final ValueChanged<BuildContext> onTap;
@@ -96,20 +96,28 @@ class CurrencySelectorButton extends StatelessWidget {
       onPressed: () => onTap(buttonContext),
       style: TextButton.styleFrom(
         minimumSize: const Size(44, 44),
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        backgroundColor: AppColors.tertiaryBg,
-        foregroundColor: AppColors.textPrimary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        padding: const EdgeInsetsDirectional.only(start: 10, end: 7),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        foregroundColor: AppColors.headerAction,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             currency,
-            style: TextStyles.body13.copyWith(fontWeight: FontWeight.w600),
+            style: TextStyles.body13.copyWith(
+              fontSize: 12.5,
+              height: 1.2,
+              fontWeight: FontWeight.w600,
+              color: AppColors.headerAction,
+            ),
           ),
-          const SizedBox(width: 2),
-          Icon(Icons.arrow_drop_down, size: 18, color: AppColors.textPrimary),
+          const SizedBox(width: 3),
+          Icon(
+            Icons.keyboard_arrow_down_rounded,
+            size: 15,
+            color: AppColors.headerAction,
+          ),
         ],
       ),
     ),

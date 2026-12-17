@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtPt = {
   "incomeEmpty": "Sem rendimentos previstos para este dia",
+  "incomeReviewTitle": "Rendimentos a verificar",
+  "incomeReviewHint":
+      "A data de pagamento ou vencimento já passou e o recebimento não foi registado.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Juros estimados",
+  "incomeThisYear": "Recebido este ano",
+  "analysisAnnualReceived": "Recebido no ano",
+  "incomeYoY": "Variação homóloga",
+  "incomeMonthlyAverage": "Rendimento médio mensal",
+  "incomeIncludesCurrent": "inclui o mês atual",
+  "incomeHistory": "Recebimentos no período homólogo",
+  "incomeThrough": "Até {date}",
+  "incomeDetails": "Recebimentos",
+  "incomeMonthDetails": "Recebimentos de {month}",
+  "incomeSamePeriod": "Comparar anos",
+  "incomeInterestOnly": "Inclui apenas os juros recebidos, sem o capital.",
+  "incomeNetDividends": "Dividendos após impostos",
+  "incomeTermInterest": "Juros de depósitos a prazo",
+  "incomeMonthRecorded": "Registados em {month}",
   "incomeReview": "Por verificar",
   "incomeAll": "Todos os rendimentos",
   "incomePending": "Estimativa não registada",
@@ -34,6 +53,7 @@ const Map<String, String> stringsPtPt = {
   "fxScenario": "Simulação cambial",
   "fxNote":
       "Mostra apenas o efeito no total convertido. Não conta como rendimento.",
+  "depositUnmaturedInterest": "Juros estimados de depósitos em curso",
   "depositMonthlySummary": "Juros médios mensais dos depósitos",
   "depositIncome": "Juros de depósitos a prazo",
   "depositMonthlyAverage": "Média mensal",
@@ -42,7 +62,8 @@ const Map<String, String> stringsPtPt = {
   "depositMaturityAmount": "Montante no vencimento",
   "depositMonthlyEstimate": "Estimativa mensal",
   "depositAtMaturity": "Juros no vencimento",
-  "depositIncomeNote": "Apenas prazos em curso. Prevalece o cálculo do banco.",
+  "depositIncomeNote":
+      "O total dos ativos inclui os juros estimados para todo o prazo dos depósitos ainda não vencidos. Prevalece o cálculo de juros do banco.",
   "depositIncomeHelp":
       "Média mensal = capital × taxa anual ÷ 12. Os juros corridos são estimados pelos dias decorridos desde o início.\n\nO gráfico reparte os juros de cada mês de depósito por dia entre meses de calendário. Não representa pagamentos mensais. A vista de vencimento mostra todos os juros sem o capital no mês do vencimento.\n\nApenas se inclui o prazo atual. A renovação usa o novo capital. Os ativos totais já incluem o montante estimado no vencimento.",
   "guideTitle": "Guia de utilização",
@@ -1019,7 +1040,6 @@ const Map<String, String> stringsPtPt = {
   "analysisNoEvents": "Nenhum evento nesta data",
   "analysisNoStocksHint":
       "Adicione uma ação no separador Ações para visualizar a sua análise.",
-  "analysisAnnualReceived": "Dividendos anuais após impostos",
   "analysisMonthly": "Rendimento mensal de dividendos",
   "analysisContribution": "Contribuição de dividendos",
   "analysisCurrentRates":

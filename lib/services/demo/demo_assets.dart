@@ -197,6 +197,27 @@ class DemoAssets {
         assets.last = renewed;
       }
     }
+    // 已结束并移除的存款仍有历史实收，不改变演示资产余额。
+    for (final (i, monthsAgo) in [2, 4, 4, 7, 10, 14, 19, 23, 26, 31].indexed) {
+      final currency = currencies[i % currencies.length];
+      final start = DateTime(now.year, now.month - monthsAgo - 6, 3 + i * 2);
+      final past = TimeDeposit(
+        id: 'past-term-$i',
+        name: name('timeDeposit', i, currency),
+        currency: currency,
+        principal: balance(),
+        annualRate: (180 + random.nextInt(240)) / 100,
+        startDate: start,
+        durationMonths: 6,
+      )..createdAt = start;
+      change(null, past, start);
+      activity.add(
+        DepositTerm(
+          past,
+        ).record(past.interest, past.endDate, false, past.endDate),
+      );
+      change(past, null, past.endDate.add(const Duration(hours: 1)));
+    }
     for (var i = 0; i < 2; i++) {
       final retired = CashAccount(
         id: 'archived-$i',

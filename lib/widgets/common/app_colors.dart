@@ -59,6 +59,9 @@ class AppColors {
       isDark ? const Color(0xFF636366) : const Color(0xFF8E8E93);
 
   // 图标
+  // 首页菜单和币种使用相同的中性前景色，静止时直接透出页面或卡片背景。
+  static Color get headerAction =>
+      isDark ? const Color(0xFFC3C5CB) : const Color(0xFF54575F);
   static Color get iconMuted =>
       isDark ? const Color(0xFF48484A) : const Color(0xFFAEAEB2);
   static Color get switchInactiveTrack =>

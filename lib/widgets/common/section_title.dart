@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 import '../../l10n/l10n.dart';
+import '../../utils/date_time_util.dart';
 import '../../services/privacy_service.dart';
 
 class SectionTitle extends StatelessWidget {
@@ -45,13 +46,13 @@ class AnimatedHomeHeader extends StatelessWidget {
   final double page;
   final Widget? analysisAction;
   final String? analysisTitle;
-  final String? analysisSubtitle;
+  final DateTime? analysisUpdatedAt;
   final String stockTitle;
-  final String stockSubtitle;
+  final DateTime? stockUpdatedAt;
   final String cryptoTitle;
-  final String cryptoSubtitle;
+  final DateTime? cryptoUpdatedAt;
   final String assetTitle;
-  final String assetSubtitle;
+  final DateTime? assetUpdatedAt;
   final VoidCallback onBackup;
   final VoidCallback onSettings;
   final VoidCallback onPrivacy;
@@ -62,13 +63,13 @@ class AnimatedHomeHeader extends StatelessWidget {
     required this.page,
     this.analysisTitle,
     this.analysisAction,
-    this.analysisSubtitle,
+    this.analysisUpdatedAt,
     required this.stockTitle,
-    required this.stockSubtitle,
+    this.stockUpdatedAt,
     required this.cryptoTitle,
-    required this.cryptoSubtitle,
+    this.cryptoUpdatedAt,
     required this.assetTitle,
-    required this.assetSubtitle,
+    this.assetUpdatedAt,
     required this.onBackup,
     required this.onSettings,
     required this.onPrivacy,
@@ -82,52 +83,47 @@ class AnimatedHomeHeader extends StatelessWidget {
         MediaQuery.sizeOf(context).width /
                 MediaQuery.textScalerOf(context).scale(13) <
             24;
-    Widget title(String text, String subtitle, double opacity) =>
-        ExcludeSemantics(
-          excluding: opacity < .5,
+    final demo = onExitDemo != null;
+    Widget title(int index, String text, DateTime? updatedAt) {
+      final opacity = (1 - (progress - index).abs()).clamp(0.0, 1.0);
+      if (opacity == 0) return const SizedBox.shrink();
+      return ExcludeSemantics(
+        excluding: progress.round() != index,
+        child: IgnorePointer(
+          ignoring: progress != index,
           child: Opacity(
             opacity: opacity,
-            child: _HeaderTitle(
-              title: text,
-              subtitle: onExitDemo == null
-                  ? subtitle
-                  : compactDemo
-                  ? null
-                  : L10n.t('demoHint'),
-              demo: onExitDemo != null,
-            ),
+            child: demo
+                ? _HeaderTitle(
+                    title: text,
+                    subtitle: compactDemo ? null : L10n.t('demoHint'),
+                    demo: true,
+                  )
+                : _UpdateTitle(
+                    key: ValueKey((index, progress == index)),
+                    title: text,
+                    updatedAt: updatedAt,
+                  ),
           ),
-        );
+        ),
+      );
+    }
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: demo
+          ? const EdgeInsets.fromLTRB(16, 8, 16, 0)
+          : const EdgeInsetsDirectional.only(start: 16, end: 8),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: Stack(
-              alignment: AlignmentDirectional.topStart,
+              alignment: AlignmentDirectional.centerStart,
               children: [
                 if (analysisTitle != null)
-                  title(
-                    analysisTitle!,
-                    analysisSubtitle ?? '',
-                    (1 - (progress + 1).abs()).clamp(0.0, 1.0),
-                  ),
-                title(
-                  stockTitle,
-                  stockSubtitle,
-                  (1 - progress.abs()).clamp(0.0, 1.0),
-                ),
-                title(
-                  cryptoTitle,
-                  cryptoSubtitle,
-                  (1 - (progress - 1).abs()).clamp(0.0, 1.0),
-                ),
-                title(
-                  assetTitle,
-                  assetSubtitle,
-                  (progress - 1).clamp(0.0, 1.0),
-                ),
+                  title(-1, analysisTitle!, analysisUpdatedAt),
+                title(0, stockTitle, stockUpdatedAt),
+                title(1, cryptoTitle, cryptoUpdatedAt),
+                title(2, assetTitle, assetUpdatedAt),
               ],
             ),
           ),
@@ -140,10 +136,23 @@ class AnimatedHomeHeader extends StatelessWidget {
                 child: ClipRect(
                   child: Align(
                     widthFactor: -progress,
+                    heightFactor: 1,
                     alignment: AlignmentDirectional.centerEnd,
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 8),
-                      child: analysisAction,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        analysisAction!,
+                        if (demo)
+                          const SizedBox(width: 8)
+                        else
+                          Container(
+                            width: 1,
+                            height: 14,
+                            color: AppColors.headerAction.withValues(
+                              alpha: .18,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),
@@ -180,6 +189,127 @@ class AnimatedHomeHeader extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// 只在标题旁有足够空间时展开，避免长译文、分屏或大字体挤动内容。
+class _UpdateTitle extends StatefulWidget {
+  const _UpdateTitle({super.key, required this.title, required this.updatedAt});
+  final String title;
+  final DateTime? updatedAt;
+
+  @override
+  State<_UpdateTitle> createState() => _UpdateTitleState();
+}
+
+class _UpdateTitleState extends State<_UpdateTitle> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final time = widget.updatedAt;
+    final label = L10n.t('homeSubtitleRefresh').replaceAll(
+      '{time}',
+      time == null
+          ? '-'
+          : AppDateTime.headerTime(
+              time,
+              use24Hour: MediaQuery.alwaysUse24HourFormatOf(context),
+            ),
+    );
+    final titleStyle = TextStyles.headline.copyWith(fontSize: 22, height: 1.2);
+    final detailStyle = TextStyles.body13.copyWith(
+      color: AppColors.textSecondary,
+    );
+    double width(String text, TextStyle style) => TextPainter.computeWidth(
+      text: TextSpan(
+        text: text,
+        style: DefaultTextStyle.of(context).style.merge(style),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+    ).ceilToDouble();
+    return LayoutBuilder(
+      builder: (context, bounds) {
+        const gap = 7.0;
+        const icon = 16.0;
+        const spacing = 5.0;
+        bool fits() =>
+            width(widget.title, titleStyle) +
+                gap +
+                icon +
+                spacing +
+                width(label, detailStyle) <=
+            bounds.maxWidth;
+        final visible = _expanded && fits();
+        final content = ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(child: Text(widget.title, style: titleStyle)),
+              const SizedBox(width: gap),
+              Icon(
+                Icons.schedule_rounded,
+                size: icon,
+                color: visible ? AppColors.accent : AppColors.textSecondary,
+              ),
+              if (visible) ...[
+                const SizedBox(width: spacing),
+                Text(label, style: detailStyle),
+              ],
+            ],
+          ),
+        );
+        return Semantics(
+          button: true,
+          header: true,
+          expanded: visible,
+          value: visible ? null : label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              if (fits()) {
+                setState(() => _expanded = !_expanded);
+              } else {
+                _showUpdate(context, label);
+              }
+            },
+            child: content,
+          ),
+        );
+      },
+    );
+  }
+
+  void _showUpdate(BuildContext context, String label) {
+    final box = context.findRenderObject()! as RenderBox;
+    final overlay =
+        Navigator.of(context).overlay!.context.findRenderObject()! as RenderBox;
+    final origin = box.localToGlobal(Offset.zero, ancestor: overlay);
+    showMenu<void>(
+      context: context,
+      position: RelativeRect.fromRect(
+        Rect.fromLTWH(
+          origin.dx,
+          origin.dy + box.size.height,
+          box.size.width,
+          0,
+        ),
+        Offset.zero & overlay.size,
+      ),
+      color: AppColors.surfaceMenu,
+      surfaceTintColor: Colors.transparent,
+      menuPadding: EdgeInsets.zero,
+      items: [
+        PopupMenuItem<void>(
+          enabled: false,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          child: Text(label, style: TextStyles.bodyRegular),
+        ),
+      ],
     );
   }
 }
@@ -321,10 +451,13 @@ class _HomeActionsMenu extends StatelessWidget {
           minimumSize: const Size(44, 44),
           fixedSize: const Size(44, 44),
           padding: EdgeInsets.zero,
-          backgroundColor: AppColors.surfaceElevated,
-          shape: const CircleBorder(),
+          backgroundColor: Colors.transparent,
         ),
-        icon: Icon(Icons.more_horiz, color: AppColors.textPrimary, size: 20),
+        icon: Icon(
+          Icons.more_horiz_rounded,
+          color: AppColors.headerAction,
+          size: 19,
+        ),
         onSelected: (value) => actions.firstWhere((a) => a.$1 == value).$4(),
         itemBuilder: (_) => [
           for (final action in actions)

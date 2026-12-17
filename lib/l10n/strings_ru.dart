@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRu = {
   "incomeEmpty": "На этот день поступлений не ожидается",
+  "incomeReviewTitle": "Доходы для проверки",
+  "incomeReviewHint":
+      "Дата выплаты или окончания вклада прошла, но поступление не записано.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Ожидаемые проценты",
+  "incomeThisYear": "Получено в этом году",
+  "analysisAnnualReceived": "Получено за год",
+  "incomeYoY": "Год к году",
+  "incomeMonthlyAverage": "Среднемесячный доход",
+  "incomeIncludesCurrent": "включая текущий месяц",
+  "incomeHistory": "Поступления за тот же период по годам",
+  "incomeThrough": "По {date}",
+  "incomeDetails": "Список поступлений",
+  "incomeMonthDetails": "Поступления за {month}",
+  "incomeSamePeriod": "Сравнить годы",
+  "incomeInterestOnly": "Только полученные проценты, без суммы вклада.",
+  "incomeNetDividends": "Дивиденды после налогов",
+  "incomeTermInterest": "Проценты по вкладам",
+  "incomeMonthRecorded": "Записано за {month}",
   "incomeReview": "Требуют проверки",
   "incomeAll": "Все доходы",
   "incomePending": "Прогноз без записи",
@@ -34,6 +53,7 @@ const Map<String, String> stringsRu = {
   "fxScenario": "Сценарий изменения курса",
   "fxNote":
       "Показано влияние на пересчитанную сумму. Оно не входит в доходность.",
+  "depositUnmaturedInterest": "Ожидаемые проценты по действующим вкладам",
   "depositMonthlySummary": "Средние проценты по вкладам за месяц",
   "depositIncome": "Проценты по вкладам",
   "depositMonthlyAverage": "В среднем за месяц",
@@ -43,7 +63,7 @@ const Map<String, String> stringsRu = {
   "depositMonthlyEstimate": "Оценка по месяцам",
   "depositAtMaturity": "В конце срока",
   "depositIncomeNote":
-      "Только текущие сроки вкладов. Точную сумму определяет банк.",
+      "В общую сумму активов входят ожидаемые проценты за весь срок действующих вкладов. Фактическую сумму процентов определяет банк.",
   "depositIncomeHelp":
       "Среднее за месяц = сумма вклада × годовая ставка ÷ 12. Начисленные проценты оцениваются по числу дней с начала срока.\n\nПроценты за каждый месяц вклада распределяются по дням между календарными месяцами. Это не ежемесячные выплаты. В конце срока все проценты без суммы вклада показаны в месяце окончания срока.\n\nУчитывается только текущий срок. При продлении расчёт идёт от новой суммы. Итог активов уже включает ожидаемую сумму с процентами.",
   "guideTitle": "Краткое руководство",
@@ -1013,7 +1033,6 @@ const Map<String, String> stringsRu = {
   "analysisNoEvents": "На эту дату нет событий",
   "analysisNoStocksHint":
       "Добавьте акцию на вкладку «Акции», чтобы просмотреть ее анализ.",
-  "analysisAnnualReceived": "Годовые дивиденды после уплаты налогов",
   "analysisMonthly": "Ежемесячный дивидендный доход",
   "analysisContribution": "Дивидендный взнос",
   "analysisCurrentRates":

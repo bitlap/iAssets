@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtBr = {
   "incomeEmpty": "Nenhuma receita prevista para este dia",
+  "incomeReviewTitle": "Renda a conferir",
+  "incomeReviewHint":
+      "A data de pagamento ou vencimento já passou e o recebimento não foi registrado.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Juros estimados",
+  "incomeThisYear": "Recebido este ano",
+  "analysisAnnualReceived": "Recebido no ano",
+  "incomeYoY": "Variação anual",
+  "incomeMonthlyAverage": "Renda média mensal",
+  "incomeIncludesCurrent": "inclui o mês atual",
+  "incomeHistory": "Recebimentos no mesmo período por ano",
+  "incomeThrough": "Até {date}",
+  "incomeDetails": "Recebimentos",
+  "incomeMonthDetails": "Recebimentos de {month}",
+  "incomeSamePeriod": "Comparar anos",
+  "incomeInterestOnly": "Só inclui os juros recebidos, sem o principal.",
+  "incomeNetDividends": "Dividendos após impostos",
+  "incomeTermInterest": "Juros de depósitos a prazo",
+  "incomeMonthRecorded": "Registrados em {month}",
   "incomeReview": "A conferir",
   "incomeAll": "Toda a renda",
   "incomePending": "Estimativa não registrada",
@@ -34,6 +53,7 @@ const Map<String, String> stringsPtBr = {
   "fxScenario": "Simulação cambial",
   "fxNote":
       "Mostra apenas o efeito no total convertido. Não entra no rendimento.",
+  "depositUnmaturedInterest": "Juros estimados de depósitos vigentes",
   "depositMonthlySummary": "Juros médios mensais dos depósitos",
   "depositIncome": "Juros de depósitos a prazo",
   "depositMonthlyAverage": "Média mensal",
@@ -43,7 +63,7 @@ const Map<String, String> stringsPtBr = {
   "depositMonthlyEstimate": "Estimativa mensal",
   "depositAtMaturity": "Juros no vencimento",
   "depositIncomeNote":
-      "Somente prazos em curso. O valor final depende do banco.",
+      "O total de ativos inclui os juros estimados para todo o prazo dos depósitos que ainda não venceram. O banco determina os juros efetivamente pagos.",
   "depositIncomeHelp":
       "Média mensal = principal × taxa anual ÷ 12. Os juros acumulados são estimados pelos dias decorridos desde o início.\n\nO gráfico distribui por dia os juros de cada mês de depósito entre os meses do calendário. Não indica pagamentos mensais. No vencimento, todos os juros sem o principal são exibidos no mês do vencimento.\n\nSó entra o prazo atual. A renovação usa o novo principal. O total de ativos já inclui o valor estimado no vencimento.",
   "guideTitle": "Guia de uso",
@@ -1017,7 +1037,6 @@ const Map<String, String> stringsPtBr = {
   "analysisNoEvents": "Nenhum evento nesta data",
   "analysisNoStocksHint":
       "Adicione uma ação na guia Ações para visualizar sua análise.",
-  "analysisAnnualReceived": "Dividendos anuais após impostos",
   "analysisMonthly": "Renda mensal de dividendos",
   "analysisContribution": "Contribuição de dividendos",
   "analysisCurrentRates":

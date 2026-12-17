@@ -338,11 +338,8 @@ void main() {
                   AnimatedHomeHeader(
                     page: 0,
                     stockTitle: L10n.t('homeTitle'),
-                    stockSubtitle: 'Updated',
                     cryptoTitle: L10n.t('cryptoTitle'),
-                    cryptoSubtitle: 'Updated',
                     assetTitle: L10n.t('tabAsset'),
-                    assetSubtitle: 'Updated',
                     onBackup: () {},
                     onSettings: () {},
                     onPrivacy: () {},

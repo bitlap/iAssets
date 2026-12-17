@@ -62,7 +62,7 @@ void main() {
         ),
       );
       Future<void> openSettings() async {
-        await tap(find.byIcon(Icons.more_horiz));
+        await tap(find.byKey(const ValueKey('home-actions-menu')));
         await tap(find.text('系统设置'));
         await tester.scrollUntilVisible(
           find.text('使用指南'),

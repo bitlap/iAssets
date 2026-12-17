@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsFi = {
   "incomeEmpty": "Tälle päivälle ei ole odotettavissa tuloja",
+  "incomeReviewTitle": "Tarkistettavat tulot",
+  "incomeReviewHint":
+      "Maksu- tai eräpäivä on ohitettu, mutta suoritusta ei ole kirjattu.",
+  "incomeEntryCount": "{n}",
+  "incomeExpectedInterest": "Arvioitu korko",
+  "incomeThisYear": "Saatu tänä vuonna",
+  "analysisAnnualReceived": "Saatu vuoden aikana",
+  "incomeYoY": "Vuosimuutos",
+  "incomeMonthlyAverage": "Keskitulot kuukaudessa",
+  "incomeIncludesCurrent": "kuluva kuukausi mukana",
+  "incomeHistory": "Saman ajanjakson tulot vuosittain",
+  "incomeThrough": "{date} asti",
+  "incomeDetails": "Saadut tulot",
+  "incomeMonthDetails": "Saadut tulot ({month})",
+  "incomeSamePeriod": "Vertaa vuosia",
+  "incomeInterestOnly": "Vain saadut korot, ei pääomaa.",
+  "incomeNetDividends": "Osingot verojen jälkeen",
+  "incomeTermInterest": "Määräaikaistalletusten korot",
+  "incomeMonthRecorded": "Kirjattu ({month})",
   "incomeReview": "Tarkistettavat",
   "incomeAll": "Kaikki tulot",
   "incomePending": "Kirjaamaton arvio",
@@ -33,6 +52,7 @@ const Map<String, String> stringsFi = {
   "fxScenario": "Valuuttakurssin vaikutus",
   "fxNote":
       "Näyttää vain vaikutuksen muunnettuun kokonaissummaan. Ei lasketa tuotoksi.",
+  "depositUnmaturedInterest": "Arvioidut korot avoimista talletuksista",
   "depositMonthlySummary": "Talletusten keskikorkotuotto kuukaudessa",
   "depositIncome": "Määräaikaistalletusten korot",
   "depositMonthlyAverage": "Keskimäärin kuussa",
@@ -42,7 +62,7 @@ const Map<String, String> stringsFi = {
   "depositMonthlyEstimate": "Kuukausiarvio",
   "depositAtMaturity": "Korko eräpäivänä",
   "depositIncomeNote":
-      "Vain kuluvat talletusjaksot. Pankki vahvistaa lopullisen koron.",
+      "Kokonaisvaroihin sisältyvät voimassa olevien määräaikaistalletusten arvioidut korot koko talletusajalta. Pankki vahvistaa lopulliset korot.",
   "depositIncomeHelp":
       "Kuukausikeskiarvo = pääoma × vuosikorko ÷ 12. Kertynyt korko arvioidaan alusta kuluneiden päivien mukaan.\n\nTalletuskuukauden korko jaetaan päivittäin kalenterikuukausille. Kyse ei ole kuukausittaisista maksuista. Eräpäivänäkymässä koko korko ilman pääomaa näkyy eräkuussa.\n\nVain kuluva jakso lasketaan. Uusittaessa käytetään uutta pääomaa. Arvioitu loppusumma sisältyy jo kokonaisvaroihin.",
   "guideTitle": "Käyttöopas",
@@ -1005,7 +1025,6 @@ const Map<String, String> stringsFi = {
   "analysisNoEvents": "Ei tapahtumia tälle päivälle",
   "analysisNoStocksHint":
       "Lisää osake Osakkeet-välilehteen nähdäksesi sen analyysin.",
-  "analysisAnnualReceived": "Vuosittaiset osingot verojen jälkeen",
   "analysisMonthly": "Kuukausittainen osinkotulo",
   "analysisContribution": "Osingonmaksu",
   "analysisCurrentRates":

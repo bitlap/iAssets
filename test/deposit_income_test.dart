@@ -115,9 +115,11 @@ void main() {
     final other = example(DateTime(2026), currency: 'CNY');
     final summary = DepositIncomeSummary([d, other], 'CNY', DateTime(2026, 2));
     expect(summary.monthly, closeTo(1200, .001));
+    expect(summary.interest, closeTo(14400, .001));
     expect(summary.principal, 800000);
     final missing = DepositIncomeSummary([d, other], 'XXX', DateTime(2026, 2));
     expect(missing.maturity, isNaN);
+    expect(missing.interest, isNaN);
     expect(missing.byMonth(2026, atMaturity: false).first, isNaN);
     expect(missing.byMonth(2026, atMaturity: true).first, 0);
     d.annualRate = 0;
@@ -163,6 +165,15 @@ void main() {
       tester.widget<AssetHeader>(find.byType(AssetHeader)).totalAssets,
       203700,
     );
+    final row = find.byType(DepositIncomeRow);
+    expect(
+      find.descendant(of: row, matching: find.text(r'$150.00')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: row, matching: find.text(r'$1,800.00')),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('section_timeDeposit')));
     await tester.pumpAndSettle();
     final cards = tester.widgetList<AssetCardFrame>(
@@ -175,6 +186,11 @@ void main() {
     PrivacyService.instance.hideAmounts.value = true;
     await tester.pumpAndSettle();
     expect(find.textContaining(r'$150.00'), findsNothing);
+    expect(find.textContaining(r'$1,800.00'), findsNothing);
+    expect(
+      find.descendant(of: row, matching: find.text('••••')),
+      findsNWidgets(2),
+    );
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -190,9 +206,26 @@ void main() {
       final now = DateTime.now();
       final deposit = example(DateTime(now.year, 1), months: 24);
       await tester.pumpWidget(host(header([deposit])));
-      await tester.tap(find.text('定期月均收益'));
+      final average = find.text('定期月均收益');
+      final interest = find.text('未到期预计利息');
+      expect(tester.getTopLeft(average).dy, tester.getTopLeft(interest).dy);
+      expect(
+        tester.getTopRight(average).dx,
+        lessThan(tester.getTopLeft(interest).dx),
+      );
+      expect(
+        tester.getTopLeft(find.text(r'$150.00')).dy,
+        tester.getTopLeft(find.text(r'$3,600.00')).dy,
+      );
+      await tester.tap(brightness == Brightness.light ? interest : average);
       await tester.pumpAndSettle();
       expect(find.byType(DepositIncomeSheet), findsOneWidget);
+      final note = find.text(L10n.t('depositIncomeNote'));
+      expect(note, findsOneWidget);
+      expect(
+        tester.getTopLeft(note).dy,
+        greaterThan(tester.getBottomLeft(find.text(deposit.name)).dy),
+      );
       await tester.tap(find.byKey(const ValueKey('deposit-income-help')));
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('depositIncomeHelp')), findsOneWidget);
@@ -227,6 +260,30 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+  testWidgets('未到期利息支持大额数字，缺少汇率时两列都显示破折号', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final large = example(DateTime.now())..principal = 100000000000;
+    await tester.pumpWidget(host(header([large])));
+    final big = find.text(r'$1,800,000,000.00');
+    expect(big, findsOneWidget);
+    final row = find.byType(DepositIncomeRow);
+    expect(
+      tester.getTopRight(big).dx,
+      lessThanOrEqualTo(tester.getTopRight(row).dx),
+    );
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(
+      host(header([example(DateTime.now(), currency: 'XXX')])),
+    );
+    expect(
+      find.descendant(of: row, matching: find.text('—')),
+      findsNWidgets(2),
+    );
+  });
+
   testWidgets('所有语言小屏大字和 iPad 横屏不溢出', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.platformDispatcher.textScaleFactorTestValue = 1.8;

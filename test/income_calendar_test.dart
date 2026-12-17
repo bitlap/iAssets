@@ -383,6 +383,75 @@ void main() {
     onRegister: (_, _) {},
   );
   final now = DateTime.now();
+  testWidgets('窄屏大字长译文下待核对弹窗保留关闭按钮和滚动区', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    L10n.applyLanguage('it');
+    addTearDown(() => L10n.applyLanguage('en'));
+    await tester.pumpWidget(host(page([DepositTerm(term())]), scale: 1.45));
+    await drainTestStorage(tester);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('income-review')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final list = find.descendant(
+      of: find.byType(AppFormSheet),
+      matching: find.byType(ListView),
+    );
+    expect(tester.getSize(list).height, greaterThan(44));
+    expect(
+      tester.getTopLeft(find.text(L10n.t('incomeReviewHint'))).dy,
+      greaterThan(tester.getBottomLeft(list).dy),
+    );
+    await tester.tap(find.byIcon(Icons.close).hitTestable().last);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppFormSheet), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+  testWidgets('跨月待核对存款登记后隐藏入口，跳转到实际结息日', (tester) async {
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final past = term(id: 'past')
+      ..startDate = DateTime(now.year, now.month - 7, 1);
+    await tester.runAsync(
+      () async => IcloudStorage.saveAssets([past], restoredActivity: []),
+    );
+    await tester.pumpWidget(
+      host(
+        AnalysisPage(
+          stocks: const [],
+          operations: const {},
+          dividends: const {},
+          currency: 'USD',
+          active: true,
+          loadTerms: IcloudStorage.loadDepositTerms,
+          onCurrencyChanged: (_) {},
+          onRegister: (_, _) {},
+        ),
+      ),
+    );
+    await drainTestStorage(tester);
+    await tester.pumpAndSettle();
+    final entry = find.byKey(const ValueKey('income-review'));
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(past.name));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('term-register')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '117.25');
+    await tester.pump();
+    await tester.tap(find.text(L10n.t('btnSave')).last);
+    await drainTestStorage(tester);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(entry, findsNothing);
+    expect(find.text(r'$117.25'), findsWidgets);
+    expect(find.text(past.name), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
   final today = term()
     ..durationMonths = 48
     ..startDate = DateTime(now.year - 4, now.month, now.day);
@@ -411,6 +480,7 @@ void main() {
       );
       await drainTestStorage(tester);
       await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('income-review')), findsNothing);
       Future<void> open() async {
         await tester.tap(find.text(today.name));
         await tester.pumpAndSettle();

@@ -2,6 +2,25 @@
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
   "incomeEmpty": "ไม่มีรายรับที่กำหนดไว้ในวันนี้",
+  "incomeReviewTitle": "รายรับที่ต้องตรวจสอบ",
+  "incomeReviewHint":
+      "เลยวันจ่ายหรือวันครบกำหนดแล้ว แต่ยังไม่ได้บันทึกการรับเงิน",
+  "incomeEntryCount": "{n} รายการ",
+  "incomeExpectedInterest": "ดอกเบี้ยโดยประมาณ",
+  "incomeThisYear": "ได้รับปีนี้",
+  "analysisAnnualReceived": "ได้รับในปี",
+  "incomeYoY": "เทียบปีก่อน",
+  "incomeMonthlyAverage": "รายรับเฉลี่ยต่อเดือน",
+  "incomeIncludesCurrent": "รวมเดือนนี้",
+  "incomeHistory": "ยอดรับช่วงเดียวกันของแต่ละปี",
+  "incomeThrough": "ถึง {date}",
+  "incomeDetails": "รายละเอียดการรับเงิน",
+  "incomeMonthDetails": "ยอดรับเดือน {month}",
+  "incomeSamePeriod": "เปรียบเทียบรายปี",
+  "incomeInterestOnly": "รวมเฉพาะดอกเบี้ยที่ได้รับจริง ไม่รวมเงินต้น",
+  "incomeNetDividends": "เงินปันผลหลังหักภาษี",
+  "incomeTermInterest": "ดอกเบี้ยเงินฝากประจำ",
+  "incomeMonthRecorded": "บันทึกใน {month}",
   "incomeReview": "รอตรวจสอบ",
   "incomeAll": "รายรับทั้งหมด",
   "incomePending": "ประมาณการที่ยังไม่บันทึก",
@@ -31,6 +50,7 @@ const Map<String, String> stringsTh = {
   "fxExposure": "จัดกลุ่มตามสกุลเงินที่กำหนดราคา แยกคริปโตออกจากยอด USD",
   "fxScenario": "จำลองอัตราแลกเปลี่ยน",
   "fxNote": "แสดงเฉพาะผลต่อยอดรวมที่แปลงแล้ว ไม่นับเป็นผลตอบแทน",
+  "depositUnmaturedInterest": "ดอกเบี้ยโดยประมาณของเงินฝากที่ยังไม่ครบกำหนด",
   "depositMonthlySummary": "ดอกเบี้ยเงินฝากเฉลี่ยต่อเดือน",
   "depositIncome": "ดอกเบี้ยเงินฝากประจำ",
   "depositMonthlyAverage": "เฉลี่ยต่อเดือน",
@@ -39,7 +59,8 @@ const Map<String, String> stringsTh = {
   "depositMaturityAmount": "ยอดเมื่อครบกำหนด",
   "depositMonthlyEstimate": "ประมาณการรายเดือน",
   "depositAtMaturity": "ดอกเบี้ยครบกำหนด",
-  "depositIncomeNote": "เฉพาะงวดปัจจุบัน ดอกเบี้ยจริงเป็นไปตามที่ธนาคารคำนวณ",
+  "depositIncomeNote":
+      "สินทรัพย์รวมได้รวมดอกเบี้ยโดยประมาณตลอดระยะเวลาของเงินฝากประจำที่ยังไม่ครบกำหนดแล้ว ดอกเบี้ยที่ได้รับจริงเป็นไปตามที่ธนาคารคำนวณ",
   "depositIncomeHelp":
       "ค่าเฉลี่ยรายเดือน = เงินต้น × อัตราต่อปี ÷ 12 ดอกเบี้ยสะสมคำนวณตามจำนวนวันที่ผ่านไปนับจากวันเริ่มฝาก\n\nกราฟแบ่งดอกเบี้ยของแต่ละเดือนที่ฝากตามจำนวนวันในเดือนปฏิทิน ไม่ใช่ยอดจ่ายรายเดือน มุมมองครบกำหนดแสดงดอกเบี้ยทั้งงวดโดยไม่รวมเงินต้นในเดือนที่ครบกำหนด\n\nนับเฉพาะงวดปัจจุบัน เมื่อต่ออายุจะใช้เงินต้นใหม่ สินทรัพย์รวมมียอดประมาณการเมื่อครบกำหนดอยู่แล้ว",
   "guideTitle": "คู่มือการใช้งาน",
@@ -984,7 +1005,6 @@ const Map<String, String> stringsTh = {
   "analysisRetry": "ลองอีกครั้ง",
   "analysisNoEvents": "ไม่มีกิจกรรมในวันที่นี้",
   "analysisNoStocksHint": "เพิ่มหุ้นในแท็บหุ้นเพื่อดูการวิเคราะห์",
-  "analysisAnnualReceived": "เงินปันผลหลังหักภาษีประจำปี",
   "analysisMonthly": "รายได้เงินปันผลรายเดือน",
   "analysisContribution": "การจ่ายเงินปันผล",
   "analysisCurrentRates":
