@@ -1,6 +1,7 @@
-name: Website checks
+name: Website checks and deployment
 
 on:
+  workflow_dispatch:
   push:
     branches: [ master, develop ]
     paths:
@@ -22,13 +23,15 @@ permissions:
   contents: read
 
 concurrency:
-  group: website-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: website-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 jobs:
   website:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,3 +44,47 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/site-check" --ignore-scripts --no-audit --no-fund playwright@1.66.0
           export CHROME_PATH="$(command -v google-chrome)"
           bash site/check.sh "$RUNNER_TEMP/site-check"
+
+      - name: Compare checked site with production
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        id: compare
+        run: |
+          # Do not let a rerun of an old commit roll back newer site changes.
+          git fetch --no-tags --depth=1 origin master
+          git diff --exit-code --quiet HEAD FETCH_HEAD -- site .github/workflows/website.yml docs/images/manifest.json docs/images/iphone-17-pro ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_60@2x.png
+          python3 site/check_live.py --compare
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.compare.outputs.changed == 'true'
+        with:
+          path: output/site
+
+  deploy:
+    needs: website
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && needs.website.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: pages
+
+  verify:
+    needs: [website, deploy]
+    if: >-
+      !cancelled() && needs.website.result == 'success' &&
+      (needs.deploy.result == 'success' || needs.website.outputs.changed == 'false')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify published pages, screenshots and privacy links
+        run: |
+          python3 site/build.py
+          python3 site/check_live.py

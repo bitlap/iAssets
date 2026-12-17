@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 bash -n scripts/release_ios.sh
 bash -n scripts/check_ios_toolchain.sh
+python3 site/check_docs.py
 python3 scripts/check_release_notes.py
 python3 scripts/test_release_notes.py
 python3 scripts/test_github_release_notes.py
