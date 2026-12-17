@@ -1,5 +1,5 @@
-• Buka “Dividen” dalam portfolio saham. Semak dividen bersih yang diterima bagi setiap saham dan jumlahnya. Tukar mata wang dan semak semula.
-• Leret antara empat tab analisis. Pastikan halaman saham hanya dibuka apabila anda meleret sekali lagi dari tab terakhir.
+• Baca nota di bawah sejarah dagangan saham. Pastikan rekod pembukaan, penambahan dan pengurangan posisi hanya boleh dilihat.
+• Leret rekod dividen ujian ke kiri. Semak bahawa nota di bawah dan pengesahan pemadaman menyatakan pendapatan dividen dalam Analisis akan dikira semula. Batalkan dahulu, kemudian padamkan rekod ujian dan semak jumlahnya.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

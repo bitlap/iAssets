@@ -1,5 +1,5 @@
-• Touchez « Dividendes » dans le portefeuille. Vérifiez les dividendes nets reçus par titre et le total, puis changez de devise et vérifiez à nouveau.
-• Balayez les quatre onglets d’analyse. Vérifiez que les actions ne s’affichent qu’après un balayage supplémentaire depuis le dernier onglet.
+• Dans l’historique des opérations d’une action, lisez la note en bas de liste. Vérifiez que les opérations d’ouverture, de renforcement et de réduction sont en lecture seule.
+• Balayez un dividende de test vers la gauche. La note et la confirmation de suppression doivent annoncer le recalcul des dividendes dans « Analyse ». Annulez, puis supprimez la ligne de test et vérifiez le total.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

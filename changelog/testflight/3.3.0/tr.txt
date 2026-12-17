@@ -1,5 +1,5 @@
-• Portföyde “Temettüler”i açın. Hisse bazında alınan net temettüleri ve toplamı kontrol edin. Para birimini değiştirip tekrar kontrol edin.
-• Dört analiz sekmesi arasında kaydırın. Hisselerin yalnızca son sekmede bir kez daha kaydırınca açıldığını kontrol edin.
+• Bir hissenin işlem geçmişinin sonundaki notu okuyun. Pozisyon açma, artırma ve azaltma kayıtlarının salt okunur olduğunu doğrulayın.
+• Bir deneme temettü kaydını sola kaydırın. Alttaki notta ve silme onayında Analiz sayfasındaki temettü gelirinin yeniden hesaplanacağının belirtildiğini kontrol edin. Önce iptal edin, sonra deneme kaydını silip toplamı kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

@@ -1,5 +1,5 @@
-• Öffnen Sie „Dividenden“ im Aktienportfolio. Prüfen Sie die Nettodividenden je Aktie und insgesamt. Wechseln Sie die Währung und prüfen Sie erneut.
-• Wischen Sie durch die vier Analyse-Tabs. Prüfen Sie, ob die Aktien erst nach einem weiteren Wischen auf dem letzten Tab erscheinen.
+• Scrollen Sie in der Handelshistorie einer Aktie zum Hinweis am Ende. Prüfen Sie, dass Einträge zur Eröffnung, Aufstockung und Reduzierung einer Position schreibgeschützt sind.
+• Wischen Sie bei einer Testdividende nach links. Der Hinweis am Ende und die Löschbestätigung sollten die Neuberechnung in „Analyse“ erwähnen. Brechen Sie erst ab, löschen Sie dann den Testeintrag und prüfen Sie die Summe.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

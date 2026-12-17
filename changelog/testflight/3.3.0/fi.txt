@@ -1,5 +1,5 @@
-• Avaa salkun ”Osingot”. Tarkista saadut netto-osingot osakkeittain ja yhteensä. Vaihda valuuttaa ja tarkista uudelleen.
-• Pyyhkäise neljän analyysivälilehden läpi. Tarkista, että osakkeet avautuvat vasta, kun pyyhkäiset viimeisellä välilehdellä vielä kerran.
+• Lue osakkeen kauppahistorian lopussa oleva huomautus. Tarkista, että position avaamista, kasvattamista ja pienentämistä koskevia merkintöjä voi vain katsella.
+• Pyyhkäise testimerkintää vasemmalle kohdassa Osinkokirjaukset. Tarkista, että huomautus ja poistovahvistus kertovat osinkotulojen uudelleenlaskennasta Analyysi-näkymässä. Peruuta ensin, poista sitten testimerkintä ja tarkista summa.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

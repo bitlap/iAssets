@@ -1,5 +1,5 @@
-• Na carteira, toque em “Dividendos”. Confira os dividendos líquidos recebidos por ação e o total. Troque a moeda e confira novamente.
-• Deslize pelas quatro abas de análise. Confira se as ações só aparecem ao deslizar mais uma vez na última aba.
+• Leia o aviso no fim do histórico de operações de uma ação. Confira se os registros de abertura, aumento e redução da posição são somente para leitura.
+• Deslize um dividendo de teste para a esquerda. Confira se o aviso e a confirmação de exclusão mencionam o recálculo dos dividendos em “Análise”. Cancele, depois exclua o registro de teste e confira o total.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

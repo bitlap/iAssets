@@ -1,5 +1,5 @@
-• Open ‘Dividend’ in de portefeuille. Controleer het ontvangen nettodividend per aandeel en het totaal. Wissel van valuta en controleer opnieuw.
-• Veeg door de vier analysetabbladen. Controleer of de aandelen pas verschijnen als u op het laatste tabblad nogmaals veegt.
+• Lees de toelichting onder de transactiegeschiedenis van een aandeel. Controleer of je het openen, uitbreiden en verkleinen van een positie alleen kunt bekijken.
+• Veeg een testdividend naar links. Controleer of de toelichting en de bevestiging melden dat de dividendinkomsten in ‘Analyse’ opnieuw worden berekend. Annuleer eerst, verwijder daarna de testregel en controleer het totaal.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 
