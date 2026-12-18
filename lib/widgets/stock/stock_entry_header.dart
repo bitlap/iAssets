@@ -74,7 +74,7 @@ class StockEntryHeader extends StatelessWidget {
                 style: TextStyles.caption,
               ),
               SensitiveText(
-                CurrencyUtil.formatDecimal(stock.shares, digits: 4),
+                CurrencyUtil.formatQuantity(stock.shares),
                 textAlign: TextAlign.end,
                 style: TextStyles.body13,
               ),

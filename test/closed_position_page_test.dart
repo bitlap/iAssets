@@ -197,6 +197,41 @@ void main() {
       await drainTestStorage(tester);
     });
   }
+  testWidgets('平仓详情的跨币种股息按原币分别显示前缀，隐藏金额时同步隐藏', (tester) async {
+    final hidden = PrivacyService.instance.hideAmounts;
+    final previous = hidden.value;
+    addTearDown(() => hidden.value = previous);
+    hidden.value = false;
+    final p = cycle().withDividends([
+      dividend(amount: 200),
+      dividend(amount: 150, currency: 'HKD'),
+    ]);
+    await tester.pumpWidget(
+      host(
+        ClosedPositionsPage(
+          positions: () => [p],
+          held: (_) => false,
+          canEdit: (_) => true,
+          canOpen: (_) => true,
+          onChange: (_, _) async => null,
+          onOpen: (_, _, _) async {},
+        ),
+        Brightness.light,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('TEST company').first);
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('closedNet')), findsOneWidget);
+    final totals = find.textContaining(r'HK$1,350.00');
+    expect(totals, findsOneWidget);
+    expect(find.textContaining(r'$1,800.00'), findsOneWidget);
+    hidden.value = true;
+    await tester.pump();
+    expect(totals, findsNothing);
+    expect(find.textContaining(r'$1,800.00'), findsNothing);
+  });
+
   testWidgets('市场筛选同步更新股息列表、到账金额和持仓股息率', (tester) async {
     final today = DateUtils.dateOnly(DateTime.now());
     await tester.pumpWidget(

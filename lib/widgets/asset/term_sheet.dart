@@ -70,8 +70,8 @@ Future<bool> showTerm(
                 sensitive: true,
               ),
               DetailRow(
-                AssetConfig.fieldAnnualRate,
-                CurrencyUtil.formatDecimal(deposit.annualRate, digits: 4),
+                AssetConfig.annualRateLabel,
+                '${CurrencyUtil.formatDecimal(deposit.annualRate)}%',
                 sensitive: true,
               ),
               DetailRow(
@@ -131,9 +131,7 @@ class _ReceiptFormState extends State<_ReceiptForm> {
   late DateTime date = term.date;
   late bool capitalized = term.capitalized;
   late final amount = TextEditingController(
-    text: term.paid
-        ? term.amount.toString()
-        : CurrencyUtil.formatInput(term.amount),
+    text: CurrencyUtil.formatInput(term.amount),
   )..addListener(_changed);
   void _changed() => setState(() {});
   @override

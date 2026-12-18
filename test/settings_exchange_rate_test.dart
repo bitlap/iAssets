@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.text('CNY'));
     await tester.pumpAndSettle();
     expect(old, findsOneWidget);
-    expect(find.text('¥ 7.0000'), findsNWidgets(2));
+    expect(find.text('¥ 7.00'), findsNWidgets(2));
     await tester.runAsync(
       () => http.runWithClient(
         () => service.fetchRates(),
@@ -111,7 +111,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(old, findsNothing);
-    expect(find.text('¥ 7.2000'), findsNWidgets(2));
+    expect(find.text('¥ 7.20'), findsNWidgets(2));
     expect(
       find.text('汇率更新于 ${formatRefreshTime(service.lastUpdatedAt!)}'),
       findsOneWidget,

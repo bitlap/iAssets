@@ -490,14 +490,18 @@ void main() {
       }
 
       await open();
-      await tester.enterText(find.byType(TextField), '123.25');
+      await tester.enterText(find.byType(TextField), '123');
       await tester.pump();
       await tester.tap(find.text(L10n.t('btnSave')).last);
       await drainTestStorage(tester);
       await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();
-      expect(find.text(r'$123.25'), findsWidgets);
+      expect(find.text(r'$123.00'), findsWidgets);
       await open();
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        '123',
+      );
       expect(
         tester.widget<AppSheetForm>(find.byType(AppSheetForm)).confirmEnabled,
         false,
@@ -513,7 +517,7 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();
       expect(find.text(r'$130.75'), findsWidgets);
-      expect(find.text(r'$123.25'), findsNothing);
+      expect(find.text(r'$123.00'), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
@@ -708,9 +712,27 @@ void main() {
             final cny = find.byKey(const ValueKey('currency-group-CNY'));
             await tester.ensureVisible(cny);
             await tester.pumpAndSettle();
+            final ratio =
+                '${(10000 / (today.totalValue + 100)).toStringAsFixed(2)}%';
+            expect(
+              find.descendant(of: cny, matching: find.text(ratio)),
+              findsOneWidget,
+              reason: lang,
+            );
             await tester.tap(cny);
             await tester.pumpAndSettle();
             expect(find.text(L10n.t('fxScenario')), findsOneWidget);
+            expect(
+              find.text('CNY / USD  +1.00%'),
+              findsOneWidget,
+              reason: lang,
+            );
+            expect(
+              find.text('CNY / USD  -1.00%'),
+              findsOneWidget,
+              reason: lang,
+            );
+            expect(find.text(ratio), findsOneWidget, reason: lang);
           }
           expect(tester.takeException(), isNull, reason: lang);
         }

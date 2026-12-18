@@ -5,6 +5,10 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/settings_service.dart';
+import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/utils/currency_util.dart';
+import 'package:assets/models/dividend_announcement.dart';
+import 'package:assets/widgets/dividend/dividend_estimate_sheet.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/records/records_op_tab.dart';
 import 'package:assets/widgets/records/records_div_tab.dart';
@@ -45,7 +49,7 @@ void main() {
           L10n.applyLanguage(language);
           await tester.runAsync(() async {
             await SettingsService.setDefaultFeeType(feeType);
-            await SettingsService.setDefaultFeeValue(1.23);
+            await SettingsService.setDefaultFeeValue(1.23123);
           });
           OperationRecord? saved;
           await tester.pumpWidget(
@@ -73,14 +77,31 @@ void main() {
                 .widget<TextField>(find.byType(TextField).at(0))
                 .controller!
                 .text,
-            '12.0000',
+            '12',
             reason: language,
           );
           await tester.enterText(find.byType(TextField).at(1), '2');
           await tester.pumpAndSettle();
           final expected = feeType == SettingsService.feeTypeFixed
-              ? 1.23
-              : .2952;
+              ? 1.23123
+              : .2954952;
+          expect(
+            tester
+                .widget<TextField>(find.byType(TextField).at(2))
+                .controller!
+                .text,
+            expected.toString(),
+            reason: language,
+          );
+          expect(
+            find.text(
+              feeType == SettingsService.feeTypeFixed
+                  ? r'+$1.2312'
+                  : r'+$0.2955',
+            ),
+            findsOneWidget,
+            reason: language,
+          );
           await tester.ensureVisible(
             find.byKey(const ValueKey('trade-submit')),
           );
@@ -90,7 +111,7 @@ void main() {
           expect(saved, isNotNull, reason: language);
           expect(saved!.amount, 12, reason: language);
           expect(saved!.shares, 2, reason: language);
-          expect(saved!.fee, closeTo(expected, 1e-9), reason: language);
+          expect(saved!.fee, expected, reason: language);
           expect(saved!.action, TradeAction.open);
           expect(tester.takeException(), isNull, reason: language);
         }
@@ -156,7 +177,7 @@ void main() {
                     cash: CashAccount(
                       id: 'cash',
                       name: 'Savings',
-                      balance: 1234.56,
+                      balance: 1234.560012345,
                     ),
                     defaultCurrency: 'USD',
                     assetCount: 1,
@@ -174,7 +195,7 @@ void main() {
               .widget<TextField>(find.byType(TextField).at(1))
               .controller!
               .text,
-          '1234.5600',
+          '1234.560012345',
         );
         await tester.enterText(find.byType(TextField).first, 'Renamed savings');
         await tester.ensureVisible(find.text(AssetConfig.categorySave));
@@ -182,7 +203,7 @@ void main() {
         await tester.tap(find.text(AssetConfig.categorySave));
         await tester.pumpAndSettle();
         expect(saved, isNotNull);
-        expect(saved!.balance, 1234.56);
+        expect(saved!.balance, 1234.560012345);
         expect(saved!.name, 'Renamed savings');
         expect(tester.takeException(), isNull);
       },
@@ -209,7 +230,11 @@ void main() {
       expect(find.text(AppConfig.btnSave), findsNothing);
       expect(find.byType(BottomSheet), findsNothing);
       DividendRecord? savedDividend;
-      final originalDividend = dividend(amount: 1.23, shares: 2, tax: .15);
+      final originalDividend = dividend(
+        amount: 1.230000000127,
+        shares: 2,
+        tax: .15,
+      );
       await tester.pumpWidget(
         host(
           DividendRecordsTab(
@@ -225,7 +250,7 @@ void main() {
       expect(find.byType(TextField), findsNWidgets(3));
       expect(
         tester.widget<TextField>(find.byType(TextField).first).controller!.text,
-        '1.2300',
+        '1.230000000127',
       );
       await tester.enterText(
         find.descendant(
@@ -239,11 +264,89 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('trade-submit')));
       await tester.pumpAndSettle();
       expect(savedDividend, isNotNull);
-      expect(savedDividend!.amount, 1.23);
+      expect(savedDividend!.amount, 1.230000000127);
       expect(savedDividend!.shares, 3);
       expect(savedDividend!.taxRate, .15);
       expect(savedDividend!.receivedAmount, isNull);
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('调整预计股数不会改变原有税率，百分比回填没有浮点尾数', (tester) async {
+    DividendEstimateOverride? saved;
+    await tester.pumpWidget(
+      host(
+        DividendEstimateSheet(
+          initial: const DividendEstimateOverride(
+            shares: 10.123456789,
+            taxRate: .07,
+          ),
+          onSave: (value) async {
+            saved = value;
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextField);
+    expect(
+      tester.widget<TextField>(fields.first).controller!.text,
+      '10.123456789',
+    );
+    expect(tester.widget<TextField>(fields.last).controller!.text, '7');
+    await tester.enterText(fields.first, '11.123456789');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(AppConfig.btnSave));
+    await tester.tap(find.text(AppConfig.btnSave));
+    await tester.pumpAndSettle();
+    expect(saved!.taxRate, .07);
+    expect(saved!.shares, 11.123456789);
+  });
+
+  test('原值回填并写入本地后，交易、股息和理财数据保持精度', () async {
+    double refill(double v) =>
+        CurrencyUtil.parseInput(CurrencyUtil.formatInput(v))!;
+    const price = 12.345678912345;
+    const shares = 20.12000073;
+    const fee = .00254321;
+    const perShare = .0100000001;
+    const received = .17654321;
+    final purchase = trade(
+      price: refill(price),
+      shares: refill(shares),
+      fee: refill(fee),
+    );
+    final payout = dividend(
+      amount: refill(perShare),
+      shares: refill(shares),
+    ).copyWith(receivedAmount: refill(received));
+    await IcloudStorage.saveStocks(
+      [stock(shares: shares)],
+      {
+        'TEST': [purchase],
+      },
+      {
+        'TEST': [payout],
+      },
+    );
+    final (_, operations, dividends) = await IcloudStorage.loadStocks();
+    final tradeRow = operations['TEST']!.single;
+    final receipt = dividends['TEST']!.single;
+    expect(tradeRow.amount, price);
+    expect(tradeRow.shares, shares);
+    expect(tradeRow.fee, fee);
+    expect(receipt.amount, perShare);
+    expect(receipt.afterTaxAmount, received);
+    await IcloudStorage.saveAssets([
+      WealthProduct(
+        id: 'precision',
+        nav: refill(price),
+        shares: refill(shares),
+      ),
+    ], requireSuccess: true);
+    final product = (await IcloudStorage.loadAssets()).single as WealthProduct;
+    expect(product.nav, price);
+    expect(product.shares, shares);
+    expect(product.totalValue, price * shares);
+  });
 }

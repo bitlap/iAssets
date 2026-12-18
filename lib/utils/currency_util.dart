@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:intl/intl.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
@@ -81,20 +82,63 @@ class CurrencyUtil {
     return result.toString();
   }
 
-  /// 单价和净值保留四位小数，整数部分每三位分组。
+  /// 单价和净值保留两到四位小数，整数部分每三位分组。
   static String formatPrice(double? value) =>
       value == null ? '—' : formatDecimal(value, digits: 4, grouped: true);
 
-  /// 股数、数量和汇率保留原有位数，不作金额分组。
+  /// 汇率保留两到四位小数，不作金额分组。
   static String formatRate(double? rate) {
     return rate == null || !rate.isFinite
         ? '—'
         : formatDecimal(rate, digits: 4);
   }
 
-  /// Form controllers use ungrouped ASCII numbers, independent of UI language.
-  static String formatInput(double value, {int digits = 4}) =>
-      value.isFinite ? value.toStringAsFixed(digits) : '';
+  /// 股数与份额最多四位，不在整数后补零。
+  static String formatQuantity(double? value) =>
+      value == null || !value.isFinite
+      ? '—'
+      : NumberFormat('0.####', numberLocale).format(value);
+
+  /// 手续费显示两到四位，沿用金额的正负号和币种前缀。
+  static String formatFee(
+    double value,
+    String currency, {
+    bool showPositiveSign = false,
+  }) => formatMoney(
+    value,
+    currency,
+    digits: 4,
+    showPositiveSign: showPositiveSign,
+  );
+
+  /// 冲突比对和多笔公告的明细至少显示两位，额外的小数不能因舍入而丢失。
+  static String formatExactDecimal(
+    num value, {
+    bool asPercent = false,
+    bool grouped = true,
+  }) {
+    if (!value.isFinite) return '—';
+    final decimal = Decimal.parse(value.toString()).shift(asPercent ? 2 : 0);
+    final text = decimal.scale < 2
+        ? decimal.toStringAsFixed(2)
+        : decimal.toString();
+    return localizeNumericText(text, grouped: grouped);
+  }
+
+  /// 资产分类、币种分布和持仓分析共用占比格式。
+  static String formatRatio(double value, double total) {
+    if (!total.isFinite || !value.isFinite) return '—';
+    final percent = total <= 0 ? 0.0 : value / total * 100;
+    return '${formatDecimal(percent)}%';
+  }
+
+  /// 输入框回填可还原原值的十进制文本。展开科学计数法，不按显示位数舍入。
+  static String formatInput(double value) {
+    if (!value.isFinite) return '';
+    final raw = value.toString();
+    if (raw.contains('e')) return Decimal.parse(raw).toString();
+    return raw.endsWith('.0') ? raw.substring(0, raw.length - 2) : raw;
+  }
 
   static double? parseInput(String text) {
     final value = double.tryParse(text);
@@ -109,7 +153,12 @@ class CurrencyUtil {
   }) {
     if (!value.isFinite) return '—';
     final integer = grouped ? '#,##0' : '0';
-    final pattern = digits == 0 ? integer : '$integer.${'0' * digits}';
+    // 单价、汇率和手续费的第三、四位只在有值时显示。校正时的更高精度仍按指定值展示。
+    final pattern = switch (digits) {
+      0 => integer,
+      4 => '$integer.00##',
+      _ => '$integer.${'0' * digits}',
+    };
     return NumberFormat(pattern, numberLocale).format(value);
   }
 

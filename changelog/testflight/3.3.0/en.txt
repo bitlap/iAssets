@@ -1,5 +1,5 @@
-• Compare amounts and times in trade and dividend records. Hide amounts and check that fees and formulas disappear too.
-• Change the app language and open Closed positions. Check the date format and make sure the time includes seconds.
+• Switch currencies and check the symbols before amounts and the percentages in Analysis and Assets.
+• Enter 1.23456 in “Latest NAV” for an asset. Save and edit it again to check that all digits are preserved.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

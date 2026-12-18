@@ -32,29 +32,12 @@ class PositionAdjustmentSheet extends StatefulWidget {
 }
 
 class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
-  late final shares = TextEditingController(text: _input(widget.stock.shares));
-  late final cost = TextEditingController(text: _input(widget.initialCost));
-  // 原值完整回填，避免仅打开表单就将小数持仓四舍五入。
-  String _input(double value) {
-    final raw = value.toString();
-    if (!raw.contains('e')) {
-      return raw.endsWith('.0') ? raw.substring(0, raw.length - 2) : raw;
-    }
-    final parts = raw.split('e');
-    final negative = parts[0].startsWith('-');
-    final mantissa = parts[0].replaceAll('-', '');
-    final digits = mantissa.replaceAll('.', '');
-    final dot =
-        (mantissa.contains('.') ? mantissa.indexOf('.') : mantissa.length) +
-        int.parse(parts[1]);
-    final expanded = dot <= 0
-        ? '0.${'0' * -dot}$digits'
-        : dot >= digits.length
-        ? '$digits${'0' * (dot - digits.length)}'
-        : '${digits.substring(0, dot)}.${digits.substring(dot)}';
-    return '${negative ? '-' : ''}$expanded';
-  }
-
+  late final shares = TextEditingController(
+    text: CurrencyUtil.formatInput(widget.stock.shares),
+  );
+  late final cost = TextEditingController(
+    text: CurrencyUtil.formatInput(widget.initialCost),
+  );
   bool _saving = false;
   String? _saveError;
   bool _edited = false;
@@ -269,8 +252,9 @@ class PositionAdjustmentPreview extends StatelessWidget {
     int digits = 4,
     bool summary = false,
   }) {
-    String format(double? v) =>
-        changePreviewNumber(v, currency: currency, digits: digits);
+    String format(double? v) => currency == null && digits == 4
+        ? CurrencyUtil.formatQuantity(v)
+        : changePreviewNumber(v, currency: currency, digits: digits);
     // 微小校正不能因显示位数相同而隐藏；普通金额仍使用原来的两位小数。
     while (before != after && format(before) == format(after) && digits < 16) {
       digits += 2;

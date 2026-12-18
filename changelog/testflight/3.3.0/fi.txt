@@ -1,5 +1,5 @@
-• Vertaa kauppojen ja osinkojen summia ja kellonaikoja. Piilota summat ja tarkista, että myös kulut ja laskukaavat piiloutuvat.
-• Vaihda sovelluksen kieltä ja avaa Suljetut positiot. Tarkista päivämäärän muoto ja että kellonajassa näkyvät sekunnit.
+• Vaihda valuuttaa ja tarkista analyysi- ja varallisuusnäkymien valuuttamerkit summien edessä sekä prosenttiosuudet.
+• Syötä kenttään ”Uusin NAV” 1.23456 ja tallenna. Avaa hinta uudelleen muokattavaksi ja tarkista, että kaikki numerot ovat tallella.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

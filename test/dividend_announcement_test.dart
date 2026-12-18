@@ -121,6 +121,7 @@ void main() {
     json['data']['dividends']['rows'] = [
       first,
       {...first, 'amount': r'$0.30'},
+      {...first, 'amount': r'$0.300012'},
     ];
     final service = DividendAnnouncementService(
       client: MockClient((_) async => http.Response(jsonEncode(json), 200)),
@@ -133,6 +134,7 @@ void main() {
     expect(result.announcements.length, 1);
     expect(result.announcements.single.amount, isNull);
     final row = result.announcements.single;
+    expect(row.description, r'$0.27 / $0.30 / $0.300012');
     final rescheduled = DividendAnnouncement(
       symbol: row.symbol,
       source: row.source,

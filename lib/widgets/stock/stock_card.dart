@@ -219,7 +219,7 @@ class StockCard extends StatelessWidget {
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
             child: SensitiveText(
-              '${CurrencyUtil.formatRate(stock.shares)}${StockConfig.stockSharesSuffix}',
+              '${CurrencyUtil.formatQuantity(stock.shares)}${StockConfig.stockSharesSuffix}',
               style: TextStyles.smallBold.copyWith(fontWeight: FontWeight.bold),
             ),
           ),

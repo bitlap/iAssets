@@ -1,3 +1,4 @@
+import '../../config/asset_config.dart';
 import '../../config/institution.dart';
 import '../../models/deposit_term.dart';
 import '../common/demo_scope.dart';
@@ -490,7 +491,9 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                             }.entries)
                               if (entry.$2!.containsKey(field.key))
                                 _detailRow(
-                                  L10n.t(field.value),
+                                  field.key == 'annualRate'
+                                      ? AssetConfig.annualRateLabel
+                                      : L10n.t(field.value),
                                   _value(
                                     field.key,
                                     entry.$2![field.key],
@@ -527,7 +530,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         'principal' => CurrencyUtil.formatMoney(number, currency),
         'nav' => CurrencyUtil.formatMoney(number, currency, digits: 4),
         'annualRate' => '${CurrencyUtil.formatDecimal(number)}%',
-        'shares' => CurrencyUtil.formatDecimal(number, digits: 4),
+        'shares' => CurrencyUtil.formatQuantity(number),
         'durationMonths' => CurrencyUtil.formatDecimal(number, digits: 0),
         _ => CurrencyUtil.formatDecimal(number),
       };

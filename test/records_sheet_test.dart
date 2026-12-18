@@ -188,7 +188,7 @@ void main() {
               : StockConfig.recordsDivDeleteHint;
           expect(note, isNot(contains('{')), reason: language);
           if (kind == StockRecordKind.dividends) {
-            expect(find.text(r'$9.0000'), findsOneWidget, reason: language);
+            expect(find.text(r'$9.00'), findsOneWidget, reason: language);
             expect(note, contains(L10n.t('analysisTitle')), reason: language);
           }
           final scrollable = find.byType(Scrollable).last;
@@ -254,9 +254,9 @@ void main() {
         await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
         final title = find.text(isTrade ? '买入 TEST' : '派息 TEST');
-        final amount = find.text(isTrade ? r'$100.0000' : r'$9.0000');
+        final amount = find.text(isTrade ? r'$100.00' : r'$9.00');
         final detail = find.textContaining(' × ');
-        final trailing = find.text(isTrade ? '+10.0000股' : '2026/1/2');
+        final trailing = find.text(isTrade ? '+10股' : '2026/1/2');
         final time = find.text(
           AppDateTime.timestamp(
             isTrade ? tradeRow.operationTime : payout.operationTime,
@@ -288,7 +288,7 @@ void main() {
           greaterThan(tester.getBottomLeft(trailing).dy),
         );
         if (isTrade) {
-          final fee = find.textContaining(r'$1.2300');
+          final fee = find.textContaining(r'$1.23');
           expect(
             tester.getTopLeft(fee).dy,
             closeTo(tester.getTopLeft(time).dy, .01),
@@ -306,7 +306,7 @@ void main() {
         expect(detail, findsNothing);
         expect(trailing, isTrade ? findsNothing : findsOneWidget);
         expect(time, findsOneWidget);
-        expect(find.textContaining(r'$1.2300'), findsNothing);
+        expect(find.textContaining(r'$1.23'), findsNothing);
         hidden.value = false;
         await tester.tap(find.byIcon(Icons.close));
         await tester.pumpAndSettle();
@@ -570,12 +570,12 @@ void main() {
       final hidden = PrivacyService.instance.hideAmounts;
       final previous = hidden.value;
       addTearDown(() => hidden.value = previous);
-      expect(find.textContaining(r'$1.2300'), findsOneWidget);
+      expect(find.textContaining(r'$1.23'), findsOneWidget);
       hidden.value = true;
       await tester.pumpAndSettle();
-      expect(find.textContaining('1.2300'), findsNothing);
-      expect(find.textContaining(r'$100.0000'), findsNothing);
-      expect(find.textContaining('10.0000股'), findsNothing);
+      expect(find.textContaining('1.23'), findsNothing);
+      expect(find.textContaining(r'$100.00'), findsNothing);
+      expect(find.textContaining('10股'), findsNothing);
       expect(original.amount, 10);
       expect(original.shares, 10);
       expect(tester.takeException(), isNull);

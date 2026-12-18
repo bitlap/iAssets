@@ -1,5 +1,5 @@
-• So sánh số tiền và thời gian trong lịch sử giao dịch và cổ tức. Ẩn số tiền và kiểm tra xem phí và công thức tính có được ẩn theo không.
-• Đổi ngôn ngữ ứng dụng rồi mở các vị thế đã đóng. Kiểm tra định dạng ngày và xác nhận thời gian hiển thị cả giây.
+• Đổi loại tiền rồi kiểm tra ký hiệu trước số tiền và tỷ lệ phần trăm trên trang Phân tích và Tài sản.
+• Nhập 1.23456 vào mục “NAV mới nhất” rồi lưu. Mở lại để chỉnh sửa và kiểm tra xem tất cả các chữ số có được giữ nguyên không.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

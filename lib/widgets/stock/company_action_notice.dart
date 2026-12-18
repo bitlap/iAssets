@@ -10,10 +10,7 @@ import '../common/app_ui.dart';
 String corporateActionLabel(CorporateAction event) =>
     L10n.t(event.isReverse ? 'corporateReverseSplit' : 'corporateSplit');
 String corporateActionRatio(CorporateAction event) {
-  String number(double value) => CurrencyUtil.formatDecimal(
-    value,
-    digits: value == value.truncateToDouble() ? 0 : 4,
-  );
+  String number(double value) => CurrencyUtil.formatQuantity(value);
   return '\u2066${number(event.denominator)} → ${number(event.numerator)}\u2069';
 }
 

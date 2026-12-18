@@ -197,7 +197,7 @@ void main() {
       }
     }
   });
-  testWidgets('参考价明细保留四位精度，刷新后提示与填入值同步', (tester) async {
+  testWidgets('参考价明细最多保留四位小数，刷新后提示与填入值同步', (tester) async {
     await http.runWithClient(
       () async {
         await showTrade(
@@ -206,6 +206,7 @@ void main() {
         );
         expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
         expect(find.text('填入参考价'), findsOneWidget);
+        expect(find.text(L10n.t('entryBuyTotal')), findsOneWidget);
         expect(find.text('成交价 · USD'), findsNothing);
         expect(find.text('手续费（可选） · USD'), findsNothing);
         await tester.enterText(find.byType(TextField).first, '9');
@@ -303,7 +304,7 @@ void main() {
         }
         response.complete(http.Response('v="0~TEST~TEST~1.2345~0";', 200));
         await tester.pumpAndSettle();
-        expect(enteredPrice(tester), changeCurrency ? '12.0000' : '9.8765');
+        expect(enteredPrice(tester), changeCurrency ? '12' : '9.8765');
       }, () => MockClient((_) => response.future));
     });
   }
@@ -590,7 +591,7 @@ void main() {
       await tester.pump();
       expect(
         tester.widget<TextField>(find.byType(TextField).at(1)).controller!.text,
-        '100.0',
+        '100',
       );
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('trade-submit')));

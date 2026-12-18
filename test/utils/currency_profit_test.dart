@@ -98,7 +98,7 @@ void main() {
       );
       L10n.applyLanguage('ar');
       expect(CurrencyUtil.localizeNumericText('12.34'), '12.34');
-      expect(CurrencyUtil.formatInput(12.34), '12.3400');
+      expect(CurrencyUtil.formatInput(12.34), '12.34');
       expect(CurrencyUtil.localizeNumericText('--'), '--');
     },
   );

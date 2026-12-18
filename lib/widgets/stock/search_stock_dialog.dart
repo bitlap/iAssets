@@ -631,9 +631,13 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
     final priceColor = isPositive ? AppColors.rise : AppColors.fall;
     final priceLabel = quote == null
         ? ''
-        : CurrencyUtil.formatCompact(
-            quote.currentPrice,
-            formatBase: CurrencyUtil.formatPrice,
+        : CurrencyUtil.moneyFromNumericText(
+            CurrencyUtil.formatCompact(
+              quote.currentPrice,
+              formatBase: CurrencyUtil.formatPrice,
+            ),
+            quote.currency,
+            grouped: false,
           );
 
     return InkWell(
@@ -758,7 +762,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
-                            '$priceLabel ${quote.currency}',
+                            priceLabel,
                             style: TextStyles.subtitle.copyWith(
                               fontWeight: FontWeight.w500,
                             ),

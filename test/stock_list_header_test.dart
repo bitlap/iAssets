@@ -302,12 +302,9 @@ void main() {
       final headerLeft = tester
           .getTopLeft(find.text(StockConfig.homeHoldingHeader))
           .dx;
+      expect(tester.getTopLeft(find.text('2股')).dx, closeTo(headerLeft, .01));
       expect(
-        tester.getTopLeft(find.text('2.0000股')).dx,
-        closeTo(headerLeft, .01),
-      );
-      expect(
-        tester.getTopLeft(find.text('336.9100')).dx,
+        tester.getTopLeft(find.text('336.91')).dx,
         closeTo(headerLeft, .01),
       );
       expect(tester.takeException(), isNull);

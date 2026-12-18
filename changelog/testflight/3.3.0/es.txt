@@ -1,5 +1,5 @@
-• Compara los importes y las horas de las operaciones y los dividendos. Oculta los importes y comprueba que también se oculten las comisiones y los cálculos.
-• Cambia el idioma de la app y abre Posiciones cerradas. Revisa el formato de la fecha y comprueba que la hora incluya los segundos.
+• Cambia de moneda y revisa los símbolos delante de los importes y los porcentajes en Análisis y Activos.
+• Introduce 1.23456 en «Último NAV» y guarda los cambios. Vuelve a editarlo y comprueba que se conservan todas las cifras.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

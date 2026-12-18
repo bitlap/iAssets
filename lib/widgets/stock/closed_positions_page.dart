@@ -522,10 +522,7 @@ class _DetailState extends State<_Detail> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppLayout.sectionGap,
                 children: [
-                  Text(
-                    '${L10n.t('closedNet')} · ${s.currency}',
-                    style: TextStyles.body13Grey,
-                  ),
+                  Text(L10n.t('closedNet'), style: TextStyles.body13Grey),
                   SensitiveText(p.money(p.net), style: TextStyles.amountLarge),
                   const AppDivider(),
                   _line(
@@ -547,9 +544,7 @@ class _DetailState extends State<_Detail> {
                   ),
                   _line(
                     'closedShares',
-                    _value(
-                      CurrencyUtil.formatDecimal(p.sale.shares, digits: 4),
-                    ),
+                    _value(CurrencyUtil.formatQuantity(p.sale.shares)),
                   ),
                   _line(
                     'editPriceHint',
@@ -563,13 +558,7 @@ class _DetailState extends State<_Detail> {
                   ),
                   _line(
                     'sectionFee',
-                    _value(
-                      CurrencyUtil.formatMoney(
-                        p.sale.fee,
-                        s.currency,
-                        digits: 4,
-                      ),
-                    ),
+                    _value(CurrencyUtil.formatFee(p.sale.fee, s.currency)),
                   ),
                   _line('cycleProfit', p.profitText),
                   _line(
@@ -582,7 +571,7 @@ class _DetailState extends State<_Detail> {
                           : totals.entries
                                 .map(
                                   (e) =>
-                                      '${CurrencyUtil.formatDecimal(e.value, grouped: true)} ${e.key}',
+                                      CurrencyUtil.formatMoney(e.value, e.key),
                                 )
                                 .join('\n'),
                     ),

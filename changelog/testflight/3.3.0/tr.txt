@@ -1,5 +1,5 @@
-• İşlem ve temettü kayıtlarındaki tutarları ve saatleri karşılaştırın. Tutarları gizleyince ücretlerin ve hesaplamaların da gizlendiğini doğrulayın.
-• Uygulama dilini değiştirip kapanan pozisyonları açın. Tarih biçimini ve saatin saniyeleri de gösterdiğini kontrol edin.
+• Para birimini değiştirip analiz ve varlıklar sayfalarında tutarlardan önce gelen para birimi simgelerini ve yüzdeleri kontrol edin.
+• “En son NAV” alanına 1.23456 girip kaydedin. Tekrar düzenlerken tüm rakamların korunduğunu doğrulayın.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

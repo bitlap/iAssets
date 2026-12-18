@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/dividend_announcement.dart';
 import '../models/stock_model.dart';
+import '../utils/currency_util.dart';
 import '../utils/market_util.dart';
 
 /// 仅访问无需账号的公开数据；供应商变更或阻断时返回不可用，不推算公告。
@@ -154,6 +155,19 @@ class DividendAnnouncementService {
     }
   }
 
+  // 保留公告原文。仅在没有原文时按原币展示每笔金额，不推测未知币种。
+  String _component(DividendAnnouncement row) {
+    if (row.description != null) return row.description!;
+    final amount = row.amount;
+    if (amount == null || !amount.isFinite) return '—';
+    // 合并后说明是各笔金额的唯一记录，不能把不同的组成舍入成同一数值。
+    final text = CurrencyUtil.formatExactDecimal(amount, grouped: false);
+    final currency = row.currency;
+    return currency == null
+        ? text
+        : CurrencyUtil.moneyFromNumericText(text, currency);
+  }
+
   DividendAnnouncementResult _result(List<DividendAnnouncement> rows) {
     // 只保留可定位日期的有效事件；相同来源重复返回时只展示一次。
     final unique = <String, DividendAnnouncement>{};
@@ -176,8 +190,7 @@ class DividendAnnouncementService {
               : null,
           declaredDate: row.declaredDate,
           currency: previous.currency == row.currency ? row.currency : null,
-          description:
-              '${previous.description ?? '${previous.amount} ${previous.currency}'} / ${row.description ?? '${row.amount} ${row.currency}'}',
+          description: '${_component(previous)} / ${_component(row)}',
         );
       } else {
         unique.putIfAbsent(row.id, () => row);

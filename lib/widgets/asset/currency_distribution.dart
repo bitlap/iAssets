@@ -51,7 +51,7 @@ class _DistributionState extends State<CurrencyDistribution> {
   String money(double v, [String? currency]) =>
       CurrencyUtil.formatMoney(v, currency ?? widget.base);
   String ratio(CurrencyExposure g) =>
-      '${CurrencyUtil.formatDecimal(100 * g.converted / widget.total, digits: 1)}%';
+      CurrencyUtil.formatRatio(g.converted, widget.total);
   Widget _row(int index, CurrencyExposure group) {
     final code = group.code;
     final colors = [
@@ -145,7 +145,7 @@ class _DistributionState extends State<CurrencyDistribution> {
             DetailRow(widget.base, money(group.converted), sensitive: true),
           if (complete && widget.total > 0)
             DetailRow(
-              "${L10n.t('assetTotalAssets')} (%)",
+              L10n.t('assetTotalAssets'),
               ratio(group),
               sensitive: true,
             ),
@@ -179,7 +179,7 @@ class _DistributionState extends State<CurrencyDistribution> {
             Text(L10n.t('fxScenario'), style: TextStyles.subtitle),
             for (final sign in [1, -1])
               DetailRow(
-                '$code / ${widget.base}  ${sign > 0 ? '+' : '-'}1%',
+                '$code / ${widget.base}  ${sign > 0 ? '+' : '-'}${CurrencyUtil.formatDecimal(1)}%',
                 CurrencyUtil.formatMoney(
                   impact * sign,
                   widget.base,

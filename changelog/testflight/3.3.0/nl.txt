@@ -1,5 +1,5 @@
-• Vergelijk de bedragen en tijden van transacties en dividenden. Verberg de bedragen en controleer of de kosten en berekeningen ook verdwijnen.
-• Wijzig de taal van de app en open Gesloten posities. Controleer de datumnotatie en kijk of de tijd ook seconden toont.
+• Wissel van valuta en controleer de valutasymbolen vóór de bedragen en de percentages bij Analyse en Bezittingen.
+• Voer 1.23456 in in het veld ‘Nieuwste NAV’ en sla op. Bewerk de prijs opnieuw en controleer of alle cijfers behouden zijn.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

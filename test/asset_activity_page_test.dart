@@ -413,10 +413,11 @@ void main() {
       if (asset is TimeDeposit) {
         expect(find.text(r'HK$1,250.00'), findsWidgets);
         expect(find.text('2.50%'), findsOneWidget);
+        expect(find.text(L10n.t('fieldAnnualRate')), findsNothing);
       } else {
         expect(find.text('€25.00'), findsOneWidget);
-        expect(find.text('€2.5000'), findsOneWidget);
-        expect(find.text('10.0000'), findsOneWidget);
+        expect(find.text('€2.50'), findsOneWidget);
+        expect(find.text('10'), findsOneWidget);
       }
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());

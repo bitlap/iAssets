@@ -8,7 +8,6 @@ import '../models/asset_category.dart';
 import '../services/serde/stock_snapshot.dart';
 import '../services/serde/sync_request_history.dart';
 import '../services/serde/converters.dart';
-import 'package:intl/intl.dart';
 import '../services/settings_service.dart';
 import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
@@ -169,9 +168,15 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       return L10n.t(value ? 'activityEnabled' : 'activityDisabled');
     }
     if (value is num) {
-      final format = NumberFormat.decimalPattern(CurrencyUtil.numberLocale)
-        ..maximumFractionDigits = 16;
-      return format.format(value);
+      if (settingKey == 'default_fee_value') {
+        return CurrencyUtil.formatExactDecimal(value);
+      }
+      // 用可还原原数值的最短表示，避免强制展开小数引入浮点尾数。
+      final raw = value.toString();
+      return CurrencyUtil.localizeNumericText(
+        raw.endsWith('.0') ? raw.substring(0, raw.length - 2) : raw,
+        grouped: true,
+      );
     }
     final text = '$value';
     if (settingKey == 'theme_mode') {
@@ -424,7 +429,14 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
             ? AppDateTime.date(date)
             : AppDateTime.timestamp(date, seconds: true);
       } else if (e.key == 'taxRate' && item is num) {
-        display = '${_display(item * 100)}%';
+        display = '${CurrencyUtil.formatExactDecimal(item, asPercent: true)}%';
+      } else if (e.key == 'annualRate' && item is num) {
+        display = '${CurrencyUtil.formatExactDecimal(item)}%';
+      } else if ((e.key == 'shares' || e.key == 'beforeShares') &&
+          item is num) {
+        display = item is int
+            ? item.toString()
+            : CurrencyUtil.formatInput(item.toDouble());
       } else if (e.key == 'type') {
         const types = {
           'cash',
@@ -459,9 +471,37 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         display = actions.containsKey('$item')
             ? L10n.t(actions['$item']!)
             : _display(item);
+      } else if (e.key == 'labelKey') {
+        display = L10n.t('$item');
       } else {
-        display =
-            '${e.key == 'labelKey' ? L10n.t('$item') : _display(item)}${item is num && const {'balance', 'principal', 'interest', 'amount', 'currentPrice', 'nav', 'fee', 'receivedAmount', 'cost', 'beforeCost', 'totalProfit', 'baseline'}.contains(e.key) && value['currency'] != null ? ' ${value['currency']}' : ''}';
+        display = _display(item);
+        final currency = value['currency'];
+        if (item is num &&
+            const {
+              'balance',
+              'principal',
+              'interest',
+              'amount',
+              'currentPrice',
+              'referencePrice',
+              'nav',
+              'fee',
+              'receivedAmount',
+              'cost',
+              'beforeCost',
+              'totalProfit',
+              'baseline',
+            }.contains(e.key)) {
+          // 保留冲突预览中可供比对的原始精度和千分位。
+          display = CurrencyUtil.formatExactDecimal(item);
+          if (currency is String && currency.isNotEmpty) {
+            display = CurrencyUtil.moneyFromNumericText(
+              display,
+              currency,
+              grouped: false,
+            );
+          }
+        }
       }
       rows.add(
         Padding(
@@ -476,6 +516,8 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                       ? '${L10n.t('activityBefore')} · ${L10n.t('recordsOpTotalCost')}'
                       : e.key == 'beforeShares'
                       ? '${L10n.t('activityBefore')} · ${L10n.t('recordsDivShares')}'
+                      : e.key == 'annualRate'
+                      ? AssetConfig.annualRateLabel
                       : L10n.t(e.value),
                   style: TextStyles.bodySmall,
                 ),
