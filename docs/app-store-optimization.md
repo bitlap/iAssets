@@ -4,6 +4,8 @@
 
 ## 版本与状态
 
+[3.3.0（85）](release-checks/3.3.0-85-testflight.md) 已在仓库更新分账户持仓的三语展示图、31 种语言的产品描述与关键词。内测只修改构建专属说明。正式送审前需以最终版本同步商店各地区的文案、截图与升级提醒。
+
 [3.3.0（84）](release-checks/3.3.0-84-testflight.md) 已重新采集 iPhone 和 iPad 的简体中文、繁体中文和英文展示图，包含新版收入日历、年度统计和持仓分析。此次仅更新仓库图片，商店草稿中的图片和更新说明待正式送审前同步。三种语言沿用同一组演示数据，来源见[展示图清单](images/manifest.json)。README 和官网直接引用对应的 iPhone 图片。[3.3.0 商店草稿](release-checks/3.3.0-无构建-store-copy.md)已同步下表所列文案。[更新说明和截图](release-checks/3.3.0-无构建-screenshots-notes.md)此前已按四条版本日志和构建 79、80 的展示图同步至 32 个地区，当时回读 512 张截图均已处理完成。草稿尚未绑定构建或送审。
 
 [3.3.0（77）内测及草稿](release-checks/3.3.0-77-testflight.md)已同步持仓股息、分析标签和四页顶部币种入口。资产图显示精简后的定期收益与机构卡片金额。32 个地区的商店草稿文案、截图、审核说明和 TestFlight 共享简介已核对。营销网址指向[官网](https://bitlap.org/iAssets/)，支持网址指向 [GitHub Issues](https://github.com/bitlap/iAssets/issues)。草稿尚未送审，在售版本为 3.2.0。
