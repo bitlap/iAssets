@@ -1,4 +1,4 @@
-"""Compare the Pages build with production and check the old privacy URLs."""
+"""Verify deployed product and privacy pages against the Pages build."""
 import argparse
 import hashlib
 import os
@@ -10,7 +10,6 @@ from urllib.request import Request, urlopen
 from build import ICONS, LANGS, OUT
 
 BASE = 'https://bitlap.org/iAssets/'
-LEGACY = 'https://bitlap.org/iAssets-privacy/'
 STAMP = 'site.sha256'
 
 
@@ -55,14 +54,11 @@ def verify(files, stamp):
     urls[BASE + STAMP] = stamp
     for folder in ('', 'privacy/'):
         urls[BASE + folder + '?lang=en'] = urls[BASE + folder]
-    urls[LEGACY] = urls[LEGACY + 'index.html'] = None
 
     def check(url):
         try:
             actual = fetch(url)
-            expected = urls[url]
-            valid = b'iAssets' in actual if expected is None else actual == expected
-            return None if valid else 'content mismatch'
+            return None if actual == urls[url] else 'content mismatch'
         except (OSError, URLError, ValueError) as error:
             return str(error)
 
@@ -73,7 +69,7 @@ def verify(files, stamp):
             time.sleep(delay)
             errors = {url: reason for url, reason in zip(pending, pool.map(check, pending)) if reason}
             if not errors:
-                print(f'Verified {len(urls)} live URLs including both legacy privacy links')
+                print(f'Verified {len(urls)} live URLs including localized privacy pages')
                 return
             pending = list(errors)
             print(f'Waiting for {len(pending)} URLs: {pending[:3]}', flush=True)

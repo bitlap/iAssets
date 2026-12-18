@@ -10,8 +10,9 @@
 | App Store 在售 | 3.2.0（72）审核通过后自动上架，已核对在售构建和美区公开版本 | [上架回读](3.2.0-72-github.md) · [送审核对](3.2.0-72-app-store.md) |
 | GitHub 源码 | [v3.2.0](https://github.com/bitlap/iAssets/releases/tag/v3.2.0) 已公开并设为 Latest，标签指向构建 72 的归档提交 | [源码发布核对](3.2.0-72-github.md) |
 | App Store 历史草稿 | 3.2.0 送审前曾精简 32 份更新说明，最终文案见送审记录 | [更新说明核对](3.2.0-无构建-whats-new.md) |
-| TestFlight 当前 | 3.3.0（78）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 78](3.3.0-78-testflight.md) |
-| TestFlight 上次 | 3.3.0（77）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 77](3.3.0-77-testflight.md) |
+| TestFlight 当前 | 3.3.0（79）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 79](3.3.0-79-testflight.md) |
+| TestFlight 上次 | 3.3.0（78）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 78](3.3.0-78-testflight.md) |
+| TestFlight 历史 | 3.3.0（77）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 77](3.3.0-77-testflight.md) |
 | TestFlight 历史 | 3.3.0（76）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 76](3.3.0-76-testflight.md) |
 | TestFlight 历史 | 3.3.0（75）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 75](3.3.0-75-testflight.md) |
 | TestFlight 历史 | 3.3.0（74）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 74](3.3.0-74-testflight.md) |
@@ -27,7 +28,7 @@
 | 历史正式版 | 3.0.0（55）已上架，实际下载安装未验证 | [ASO 上传与重新送审](3.0.0-55-aso.md) · [上架回读](3.0.0-55-age-rating.md) · [文案修订](3.0.0-55-copy-refresh.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
 | 文档与图片 | [英文首页](../../README.md)和[简体中文版](../../README.zh-CN.md)各六图。三语两种设备共 [48 张展示图](../images/manifest.json)，32 个地区共 512 张已核对。 | [商店优化](../app-store-optimization.md) |
-| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已切换至 master 自动部署。已核对 24 张截图和新旧隐私入口 | [首次自动部署](website-20261217.md) · [历次运行](https://github.com/bitlap/iAssets/actions/workflows/website.yml) · [网站维护](../../site/README.md) |
+| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已切换至 master 自动部署。使用 24 张 iPhone 截图和官网三语隐私页 | [首次自动部署](website-20261217.md) · [历次运行](https://github.com/bitlap/iAssets/actions/workflows/website.yml) · [网站维护](../../site/README.md) |
 | 年龄分级 | 3.1.0 问卷更正，已回读 13+ 覆盖。各设备与地区的最终分级以商店为准 | [本次核对](3.1.0-64-app-store.md) · [前次记录](3.0.0-55-age-rating.md) |
 | 待验证 | 真机安装和升级、多设备同步、真实行情、购买恢复、母语审校、美区外的商店展示 | [检查边界](3.2.0-72-app-store.md) |
 

@@ -14,9 +14,9 @@
 
 官网和隐私政策共用页头、语言偏好、字体及明暗主题。隐私政策的默认入口为 `https://bitlap.org/iAssets/privacy/`，指定语言使用 `privacy/?lang=en`、`privacy/zh-hans/` 和 `privacy/zh-hant/`。从官网页脚进入后切换语言会留在隐私政策页，点左上角图标返回同语言的首页。
 
-[官网隐私政策](https://bitlap.org/iAssets/privacy/)已上线，详见[迁移记录](../docs/release-checks/website-20261216.md)。3.2.0 起使用官网隐私页。3.1.0 及更早版本仍使用[旧入口](https://bitlap.org/iAssets-privacy/)，由独立仓库 `bitlap/iAssets-privacy` 的 GitHub Pages 提供。保留该仓库及其 Pages 配置。仅在本仓库新增同名目录无法接管旧网址。
+[官网隐私政策](https://bitlap.org/iAssets/privacy/)是唯一维护和发布的入口。自 3.2.0 起，App 与 App Store Connect 使用这个地址。3.1.0 及更早版本内置的旧地址停用后，用户需通过官网页脚访问政策。详见[迁移记录](../docs/release-checks/website-20261216.md)。
 
-修改政策时同步核对新旧入口的三语正文和联系方式。旧页独立部署，官网更新不会自动同步到旧页。后续发布前检查旧入口及其 [index.html](https://bitlap.org/iAssets-privacy/index.html) 均可访问。App Store Connect 隐私网址和商店文案单独维护。
+修改政策时核对三语正文、联系方式、目录和语言切换。发布前同时核对 App Store Connect 的隐私网址、产品描述和 TestFlight 共享简介。
 
 ## 本地预览
 
@@ -44,11 +44,11 @@ bash site/check.sh
 
 ## 部署与核对
 
-GitHub Pages 使用 [GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) 发布。仓库 Settings → Pages 的来源设为 GitHub Actions，`github-pages` 环境仅允许 `master` 分支。保留原 `gh-pages` 分支作迁移前的快照。旧隐私入口仍由独立仓库提供。
+GitHub Pages 使用 [GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) 发布。仓库 Settings → Pages 的来源设为 GitHub Actions，`github-pages` 环境仅允许 `master` 分支。保留原 `gh-pages` 分支作迁移前的快照。
 
 1. PR 和 `develop` 只检查。与官网相关的变更推送到 `master` 后先构建并检查，本地页面、截图和资源的统一 SHA-256 与线上 `site.sha256` 一致时跳过部署。摘要不含时间和提交号。
 2. 内容变化时仅打包 `output/site/`。独立的部署任务使用 Pages 和 OIDC 权限，不需要个人令牌。主分支工作流串行运行。重新运行旧任务时，如官网源码已被更新，旧任务会停止。
-3. 在[工作流记录](https://github.com/bitlap/iAssets/actions/workflows/website.yml)查看 `deploy` 和 `verify`。自动回读三语官网、隐私政策、样式、站点地图、图标及截图，并检查旧隐私入口和 `index.html`。部署跳过时也会回读。内容不一致或链接失效时检查失败，先核对 Pages 与缓存状态。
+3. 在[工作流记录](https://github.com/bitlap/iAssets/actions/workflows/website.yml)查看 `deploy` 和 `verify`。自动回读三语官网、隐私政策、样式、站点地图、图标及截图。部署跳过时也会回读。内容不一致或链接失效时检查失败，先核对 Pages 与缓存状态。
 4. 需要重试时，在 Actions 手动选择最新 `master` 运行。回退时通过 PR 还原官网源文件和截图清单。不要推送整个仓库或整个 `output/`。
 
 可从目标提交执行 `python3 site/build.py` 后用 `python3 site/check_live.py --compare` 查看是否需部署，用 `python3 site/check_live.py` 核对实际线上内容。两条命令都不会上传文件。
