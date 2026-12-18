@@ -486,11 +486,6 @@ void main() {
                     onScopeChanged: (_) {},
                     onFilterChanged: (market) => selected = market,
                   ),
-                  DividendSortRow(
-                    sortKey: 'name',
-                    sortAscending: true,
-                    onSortChanged: (_) {},
-                  ),
                 ],
               ),
             ),

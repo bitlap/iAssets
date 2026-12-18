@@ -30,14 +30,14 @@ class StockSnapshot {
 
   StockSnapshot get recalculated => StockSnapshot(
     stocks.map((original) {
-      final prefix = 'operation/${Uri.encodeComponent(original.symbol)}/';
+      final prefix = 'operation/${Uri.encodeComponent(original.positionKey)}/';
       final conflicted =
           revision?.records.keys.any(
             (id) => id.startsWith(prefix) && revision!.needsResolution(id),
           ) ??
           false;
       final stock = original.copyWith(hasTradeConflict: conflicted);
-      final rows = operations[stock.symbol];
+      final rows = operations[stock.positionKey];
       if (rows != null && rows.isNotEmpty) {
         return StockCalculator.recalculateFromRecords(stock, rows);
       }
@@ -73,7 +73,8 @@ class StockSnapshot {
     final stocksJson = stocksToJson(stocks);
     for (var i = 0; i < stocksJson.length; i++) {
       final data = stocksJson[i];
-      final key = 'stock/${Uri.encodeComponent(data['symbol'] as String)}';
+      final key =
+          'stock/${Uri.encodeComponent((data['positionId'] ?? data['symbol']) as String)}';
       if (result.containsKey(key)) {
         throw const FormatException('Ambiguous security identity');
       }
@@ -160,7 +161,8 @@ class StockSnapshot {
         }
         closed.add(position);
       } else if (e.key.startsWith('stock/')) {
-        if (e.key != 'stock/${Uri.encodeComponent(data['symbol'] as String)}') {
+        if (e.key !=
+            'stock/${Uri.encodeComponent((data['positionId'] ?? data['symbol']) as String)}') {
           throw const FormatException('Stock identity mismatch');
         }
         stocks.add(data);
@@ -195,6 +197,9 @@ class StockSnapshot {
     );
     // 严格编码也拒绝 NaN/Infinity，避免在下一次保存时才发现损坏。
     for (final stock in snapshot.stocks) {
+      if (!stock.hasValidPositionIdentity) {
+        throw const FormatException('Invalid position identity');
+      }
       if (![
         stock.currentPrice,
         stock.shares,

@@ -1,6 +1,6 @@
-• Bandingkan tarikh, amaun dan sumber dividen ETF AS pada halaman saham dan kalendar pendapatan. Muat semula dan semak jika ada rekod berulang.
-• Jika beberapa amaun dipaparkan, pilih satu semasa mengedit. Pastikan perubahan hanya berkuat kuasa selepas disimpan. Amaun bertanda ≈ ialah anggaran.
+• Rekod saham yang sama dalam beberapa akaun dan bandingkan kos serta dividen mengikut akaun.
+• Tetapkan akaun untuk pegangan sedia ada. Tutup posisi dalam satu akaun sahaja dan semak sejarah, akaun lain serta data yang dipulihkan daripada sandaran.
 
-Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
+Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 
 https://github.com/bitlap/iAssets/issues

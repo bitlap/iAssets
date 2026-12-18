@@ -1,6 +1,6 @@
-• Sammenlign datoer, beløb og kilder for udbytter fra amerikanske ETF’er under aktier og i indkomstkalenderen. Opdater og tjek for dubletter.
-• Hvis der vises flere beløb, skal du vælge et under redigeringen. Tjek, at ændringen først træder i kraft, når du gemmer. Beløb med ≈ er skøn.
+• Registrer samme aktie på flere konti, og sammenlign omkostninger og udbytte pr. konto.
+• Vælg en konto til en eksisterende beholdning. Luk kun positionen på én konto, og kontrollér historikken, den anden konto og gendannelsen fra en sikkerhedskopi.
 
-Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
+Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 
 https://github.com/bitlap/iAssets/issues

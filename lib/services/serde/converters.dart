@@ -11,6 +11,8 @@ List<Map<String, dynamic>> stocksToJson(List<StockModel> stocks) {
       .map(
         (s) => {
           'symbol': s.symbol,
+          if (s.positionId != null) 'positionId': s.positionId,
+          if (s.institutionId != null) 'institutionId': s.institutionId,
           'companyName': s.originalCompanyName,
           if (s.englishName != null) 'englishName': s.englishName,
           'currentPrice': s.currentPrice,
@@ -37,6 +39,8 @@ List<StockModel> stocksFromJson(List<Map<String, dynamic>> json) {
       .map(
         (j) => StockModel(
           symbol: j['symbol'] as String,
+          positionId: j['positionId'] as String?,
+          institutionId: j['institutionId'] as String?,
           companyName: j['companyName'] as String,
           englishName: j['englishName'] is String
               ? j['englishName'] as String
@@ -118,7 +122,10 @@ Map<String, List<OperationRecord>> recordsFromJson(
         );
         if (record['type'] != 'corporateAction' ||
             record['id'] != action.event.id ||
-            action.event.security.split('/')[1] != entry['symbol'] ||
+            !StockModel.matchesSymbol(
+              entry['symbol'] as String,
+              action.event.security.split('/')[1],
+            ) ||
             DateTime.parse(record['date'] as String).toUtc() !=
                 action.event.effectiveAt ||
             record['adjustment'] != null ||

@@ -1,3 +1,4 @@
+import '../stock/trading_account.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/stock_model.dart';
@@ -34,7 +35,10 @@ class StockDetailRow extends StatelessWidget {
           children: [
             Text(stock.companyName, style: TextStyles.subtitle),
             Text(
-              '${stock.symbol} · ${MarketUtil.marketLabel(stock.marketType)}',
+              withAccount(
+                '${stock.symbol} · ${MarketUtil.marketLabel(stock.marketType)}',
+                stock,
+              ),
               style: TextStyles.caption,
             ),
           ],

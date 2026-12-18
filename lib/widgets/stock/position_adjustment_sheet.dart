@@ -1,3 +1,4 @@
+import 'trading_account.dart';
 import '../common/sensitive_text.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -19,12 +20,15 @@ import '../common/operation_feedback_anchor.dart';
 class PositionAdjustmentSheet extends StatefulWidget {
   final StockModel stock;
   final double initialCost;
-  final Future<void> Function(double shares, double cost) onSave;
+  final List<StockModel> holdings;
+  final Future<void> Function(double shares, double cost, String? account)
+  onSave;
   const PositionAdjustmentSheet({
     super.key,
     required this.stock,
     required this.initialCost,
     required this.onSave,
+    this.holdings = const [],
   });
   @override
   State<PositionAdjustmentSheet> createState() =>
@@ -37,6 +41,14 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
   );
   late final cost = TextEditingController(
     text: CurrencyUtil.formatInput(widget.initialCost),
+  );
+  late String? _account = widget.stock.institutionId;
+  bool get _accountChanged => _account != widget.stock.institutionId;
+  bool get _duplicate => positionExists(
+    widget.holdings,
+    widget.stock.symbol,
+    _account,
+    except: widget.stock.positionKey,
   );
   bool _saving = false;
   String? _saveError;
@@ -56,7 +68,11 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
         referencePrice: widget.stock.currentPrice,
       ).isValid;
   bool get _changed =>
-      _valid && (_shares != widget.stock.shares || _cost != widget.initialCost);
+      !_duplicate &&
+      _valid &&
+      (_accountChanged ||
+          _shares != widget.stock.shares ||
+          _cost != widget.initialCost);
 
   @override
   void initState() {
@@ -84,7 +100,7 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
       _saveError = null;
     });
     try {
-      await widget.onSave(_shares!, _cost!);
+      await widget.onSave(_shares!, _cost!, _account);
       if (mounted) {
         CenterToast.saved(context);
         Navigator.pop(context);
@@ -131,7 +147,17 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: AppFormSpacing.field,
                     children: [
-                      StockEntryHeader(stock: widget.stock),
+                      StockEntryHeader(stock: widget.stock, showAccount: false),
+                      TradingAccountField(
+                        value: _account,
+                        holdings: widget.holdings,
+                        symbol: widget.stock.symbol,
+                        duplicate: _duplicate,
+                        onChanged: (v) => setState(() {
+                          _account = v;
+                          _saveError = null;
+                        }),
+                      ),
                       AppFormFieldGroup(
                         label: L10n.t('positionFinalShares'),
                         child: AppNumberField(
@@ -150,7 +176,9 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
                           hintText: L10n.t('positionCostHint'),
                         ),
                       ),
-                      if (!_changed)
+                      if (!_changed ||
+                          (_shares == widget.stock.shares &&
+                              _cost == widget.initialCost))
                         Row(
                           children: [
                             Expanded(
@@ -177,6 +205,7 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
                       if (_changed)
                         PositionAdjustmentPreview(
                           stock: widget.stock,
+                          account: _account,
                           beforeShares: widget.stock.shares,
                           beforeCost: widget.initialCost,
                           shares: _shares!,
@@ -234,10 +263,12 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
 /// 校正时使用的原始快照，后续交易不会改写这份对照。
 class PositionAdjustmentPreview extends StatelessWidget {
   final StockModel stock;
+  final String? account;
   final double beforeShares, beforeCost, shares, cost;
   const PositionAdjustmentPreview({
     super.key,
     required this.stock,
+    this.account,
     required this.beforeShares,
     required this.beforeCost,
     required this.shares,
@@ -276,6 +307,14 @@ class PositionAdjustmentPreview extends StatelessWidget {
   Widget build(BuildContext context) => ChangePreview(
     namespace: 'position',
     rows: [
+      if (stock.institutionId != account)
+        ChangePreviewRow(
+          id: 'account',
+          label: L10n.t('tradingAccount'),
+          before: accountName(stock.institutionId),
+          after: accountName(account),
+          sensitive: false,
+        ),
       _row('shares', L10n.t('recordsDivShares'), beforeShares, shares),
       _row(
         'cost',

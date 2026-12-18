@@ -1,6 +1,6 @@
-• Vergelijk de datums, bedragen en bronnen van dividenden van Amerikaanse ETF’s bij aandelen en in de inkomstenkalender. Vernieuw en controleer op dubbele vermeldingen.
-• Als er meerdere bedragen staan, kies er dan één tijdens het bewerken. Controleer of de wijziging pas na het opslaan wordt toegepast. Bedragen met ≈ zijn schattingen.
+• Houd hetzelfde aandeel bij op verschillende rekeningen en vergelijk kosten en dividend per rekening.
+• Koppel een rekening aan een bestaande positie. Sluit de positie op één rekening en controleer de historie, de andere rekening en het herstel van de back-up.
 
-Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
+Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 
 https://github.com/bitlap/iAssets/issues

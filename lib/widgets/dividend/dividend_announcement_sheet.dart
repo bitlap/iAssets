@@ -40,12 +40,20 @@ Future<void> showDividendAnnouncementDetails(
     var open = true, adjust = false;
     // Open immediately; both entry points hydrate from the same saved estimates.
     if (demo != null) {
-      estimate.value = row.estimateIn(demo.estimates);
+      estimate.value = row.estimateIn(
+        demo.estimates,
+        positionId: stock.positionId,
+      );
     } else {
       unawaited(
         SettingsService.getDividendEstimates().then<void>(
           (values) {
-            if (open) estimate.value = row.estimateIn(values);
+            if (open) {
+              estimate.value = row.estimateIn(
+                values,
+                positionId: stock.positionId,
+              );
+            }
           },
           onError: (Object error) {
             if (open && context.mounted) CenterToast.failure(context, error);
@@ -96,18 +104,18 @@ Future<void> showDividendAnnouncementDetails(
         initial: current,
         onSave: (value) async {
           if (demo != null) {
-            demo.estimates.remove(row.paymentId);
+            demo.estimates.remove(row.previousEstimateKey(stock.positionId));
             if (value.isEmpty) {
-              demo.estimates.remove(row.id);
+              demo.estimates.remove(row.estimateKey(stock.positionId));
             } else {
-              demo.estimates[row.id] = value;
+              demo.estimates[row.estimateKey(stock.positionId)] = value;
             }
             demo.dividendEstimatesRevision.value++;
           } else {
             await SettingsService.setDividendEstimate(
-              row.id,
+              row.estimateKey(stock.positionId),
               value,
-              previousId: row.paymentId,
+              previousId: row.previousEstimateKey(stock.positionId),
             );
           }
           current = value.isEmpty ? null : value;

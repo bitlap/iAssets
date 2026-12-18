@@ -38,8 +38,39 @@ OperationRecord apply(CorporateAction e, {bool applied = true}) =>
       applied: applied,
       now: DateTime.utc(2026, 12, 14),
     );
+
+class _DueSplitService extends CorporateActionService {
+  _DueSplitService() : super(clock: () => DateTime.utc(2026, 12, 17));
+  @override
+  Future<CorporateActionResult> fetch(
+    StockModel stock, {
+    bool force = false,
+  }) async => CorporateActionResult([event()]);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('同一拆股逐账户确认，全部处理后才能继续记录收益', () async {
+    final first = stock(), other = stock().openIn('IBKR');
+    final service = _DueSplitService();
+    addTearDown(service.dispose);
+    final rows = {
+      first.positionKey: [apply(event()), trade()],
+      other.positionKey: [trade()],
+    };
+    expect(await service.canRecordPerformance([first, other], rows), isFalse);
+    rows[other.positionKey]!.insert(0, apply(event()));
+    final data = StockSnapshot([first, other], rows, {}).entities;
+    final recovered = StockSnapshot.fromEntities(data).recalculated;
+    expect(recovered.stocks.map((s) => s.shares), [20, 20]);
+    expect(
+      await service.canRecordPerformance(
+        recovered.stocks,
+        recovered.operations,
+      ),
+      isTrue,
+    );
+  });
   test(
     'split/reverse preserve cost and real cash flows, later trades use new units',
     () {

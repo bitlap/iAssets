@@ -121,7 +121,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
                 try {
                   final originalIndex = widget.dividendRecords.indexOf(record);
                   await widget.onDeleteRecord?.call(
-                    widget.stock.symbol,
+                    widget.stock.positionKey,
                     originalIndex < 0 ? index : originalIndex,
                   );
                   if (context.mounted) {
@@ -170,7 +170,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
           final originalIndex = widget.dividendRecords.indexOf(record);
           try {
             await widget.onEditRecord?.call(
-              widget.stock.symbol,
+              widget.stock.positionKey,
               originalIndex < 0 ? index : originalIndex,
               updated,
             );

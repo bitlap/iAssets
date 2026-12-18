@@ -3,7 +3,7 @@ iAssets: Il tuo portafoglio
 Quanti dividendi e interessi ti aspetti questo mese? Consulta azioni, fondi, liquidità e depositi nella valuta che preferisci.
 
 Azioni, fondi ed ETF
-• Cerca azioni, fondi ed ETF su più mercati. Registra acquisti e vendite, consulta utili e perdite separatamente dai dividendi netti e verifica gli avvisi di frazionamento e raggruppamento azionario. Lo storico delle operazioni e dei dividendi resta disponibile anche dopo la chiusura della posizione.
+• Cerca azioni, fondi ed ETF su più mercati. Registra acquisti e vendite, consulta utili e perdite separatamente dai dividendi netti e verifica gli avvisi di frazionamento e raggruppamento azionario. Lo storico delle operazioni e dei dividendi resta disponibile anche dopo la chiusura della posizione. Registra lo stesso titolo in più conti e confronta costi e dividendi per conto.
 
 Calendario entrate
 • Confronta i dividendi e gli interessi sui depositi vincolati previsti con gli importi incassati che registri a mano. Controlla la media mensile e confronta lo stesso periodo di anni diversi.

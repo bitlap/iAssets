@@ -1,3 +1,5 @@
+import '../asset/institution_picker.dart';
+import '../../config/institution.dart';
 import 'company_action_carousel.dart';
 import '../../models/corporate_action.dart';
 import '../../l10n/l10n.dart';
@@ -19,6 +21,7 @@ import 'stock_columns.dart';
 
 /// 股票卡片组件（仅负责界面展示）
 class StockCard extends StatelessWidget {
+  final bool showAccount;
   final StockModel stock;
   final bool isExpanded;
   final VoidCallback onExpandTap;
@@ -30,6 +33,7 @@ class StockCard extends StatelessWidget {
   final VoidCallback? onCorporateActionTap;
 
   const StockCard({
+    this.showAccount = true,
     super.key,
     required this.stock,
     required this.isExpanded,
@@ -71,9 +75,47 @@ class StockCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      MarketAndCurrencyBadges(
-                        market: stock.marketType,
-                        currency: stock.currency,
+                      Expanded(
+                        flex: 2,
+                        child: Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            MarketAndCurrencyBadges(
+                              market: stock.marketType,
+                              currency: stock.currency,
+                            ),
+                            if ((showAccount
+                                    ? Institution.find(stock.institutionId)
+                                    : null)
+                                case final item?)
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 0.7,
+                                    height: 13,
+                                    color: AppColors.separator,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  InstitutionIcon(item, size: 17),
+                                  const SizedBox(width: 5),
+                                  Flexible(
+                                    child: Text(
+                                      item.displayName,
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
+                                      style: TextStyles.caption.copyWith(
+                                        color: AppColors.textSecondary,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                          ],
+                        ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(

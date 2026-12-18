@@ -81,6 +81,8 @@ void main() {
             onReduce: () {},
             onDelete: () {},
             onDividend: () {},
+            onAdjust: () {},
+            onChangeAccount: () {},
           ),
         ),
         'backup': (context) => showAppBottomSheet<void>(

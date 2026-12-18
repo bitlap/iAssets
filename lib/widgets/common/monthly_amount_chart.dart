@@ -13,6 +13,7 @@ class MonthlyAmountChart extends StatefulWidget {
   final List<double> values;
   final List<String> amounts;
   final Color? color;
+  final double plotHeight;
 
   /// 已包含在 values 中的上层金额。
   final List<double>? upperValues;
@@ -25,11 +26,13 @@ class MonthlyAmountChart extends StatefulWidget {
     required this.values,
     required this.amounts,
     this.color,
+    this.plotHeight = 100,
     this.upperValues,
     this.upperColor,
     this.selectedMonth,
     this.onSelected,
-  }) : assert(values.length == 12 && amounts.length == 12),
+  }) : assert(plotHeight > 0 && plotHeight < double.infinity),
+       assert(values.length == 12 && amounts.length == 12),
        assert(
          upperValues == null ||
              (upperValues.length == 12 && upperColor != null),
@@ -51,7 +54,7 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
         ? widget.values[i] / maxValue
         : 0;
     Widget bar(int i) {
-      final height = ratio(i).clamp(0.0, 1.0) * 100;
+      final height = ratio(i).clamp(0.0, 1.0) * widget.plotHeight;
       final upper = widget.upperValues?[i] ?? 0;
       return Opacity(
         opacity: widget.selectedMonth == null || widget.selectedMonth == i
@@ -107,7 +110,7 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
                   child: Column(
                     children: [
                       SizedBox(
-                        height: 100,
+                        height: widget.plotHeight,
                         child: Align(
                           alignment: Alignment.bottomCenter,
                           child: hidden
@@ -118,7 +121,8 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
                                       '${DateFormat.yMMMM(L10n.intlLocale).format(DateTime(widget.year, i + 1))}\n${widget.amounts[i]}',
                                   triggerMode: TooltipTriggerMode.manual,
                                   preferBelow: false,
-                                  verticalOffset: ratio(i) * 50 + 8,
+                                  verticalOffset:
+                                      ratio(i) * widget.plotHeight / 2 + 8,
                                   excludeFromSemantics: true,
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 12,

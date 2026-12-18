@@ -170,7 +170,7 @@ class StockConfig {
   static String get recordsEmptyDivHint =>
       L10n.t('recordsEmptyDivHint').replaceAll('{action}', stockMore);
   static String get profitNoData => L10n.t('profitNoData');
-  static String get stockMarketTitle => L10n.t('stockMarketTitle');
+  static String get stockMarketTitle => L10n.t('tradingAccount');
   static String get filterMarketTitle => L10n.t('filterMarketTitle');
   static String get dragBetweenCategoriesHint =>
       L10n.t('dragBetweenCategoriesHint');
@@ -239,11 +239,6 @@ class StockConfig {
   static String get dividendExpandAll => L10n.t('dividendExpandAll');
   static String get dividendCollapseAll => L10n.t('dividendCollapseAll');
   static String get dividendLatestDate => L10n.t('dividendLatestDate');
-  static String get dividendSortYield => L10n.t('dividendSortYield');
-  static String get dividendSortCostYield => L10n.t('dividendSortCostYield');
-  static String get dividendSortAmount => L10n.t('dividendSortAmount');
-  static String get dividendSortDate => L10n.t('dividendSortDate');
-  static String get dividendSortName => L10n.t('dividendSortName');
   static String get dividendRecords => L10n.t('dividendRecords');
   static String get dividendAllMarkets => L10n.t('dividendAllMarkets');
 

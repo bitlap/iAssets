@@ -1,6 +1,6 @@
-• Compare as datas, os montantes e as fontes dos dividendos de ETF dos EUA em Ações e no calendário de rendimentos. Atualize e verifique se há registos duplicados.
-• Se aparecerem vários valores, escolha um ao editar. Verifique se a alteração só é aplicada depois de guardar. Os valores com ≈ são estimativas.
+• Registe a mesma ação em várias contas e compare os custos e dividendos de cada uma.
+• Associe uma conta a uma posição existente. Feche a posição numa só conta e verifique o histórico, a outra conta e o restauro da cópia de segurança.
 
-Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
+Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 
 https://github.com/bitlap/iAssets/issues

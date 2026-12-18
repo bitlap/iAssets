@@ -1,6 +1,6 @@
-• Comparați datele, sumele și sursele dividendelor ETF-urilor americane în secțiunea de acțiuni și în calendarul veniturilor. Actualizați și verificați dacă apar dubluri.
-• Dacă apar mai multe sume, alege una în timpul editării. Verifică dacă modificarea se aplică doar după salvare. Sumele marcate cu ≈ sunt estimări.
+• Înregistrează aceeași acțiune în mai multe conturi și compară costurile și dividendele pe cont.
+• Alege un cont pentru o deținere existentă. Închide poziția într-un singur cont și verifică istoricul, celălalt cont și datele restaurate din copie.
 
-Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
+Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 
 https://github.com/bitlap/iAssets/issues

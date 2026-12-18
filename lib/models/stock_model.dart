@@ -10,6 +10,26 @@ import '../utils/stock_name.dart';
 /// 股票数据模型
 class StockModel {
   final String symbol;
+  // 旧持仓继续使用代码作为账本键。新建分账户持仓后，修改归属不改变账本键。
+  final String? positionId;
+  final String? institutionId;
+  String get positionKey => positionId ?? symbol;
+  bool get hasValidPositionIdentity =>
+      (positionId == null ||
+          (positionId != symbol && matchesSymbol(positionKey, symbol))) &&
+      (institutionId == null ||
+          (institutionId!.isNotEmpty &&
+              institutionId!.trim() == institutionId));
+  static String newPositionId(String symbol) => '$symbol::${newStorageId()}';
+  static bool matchesSymbol(String key, String symbol) =>
+      key == symbol ||
+      (key.startsWith('$symbol::') &&
+          RegExp(r'^[0-9a-f]{32}$').hasMatch(key.substring(symbol.length + 2)));
+
+  StockModel openIn(String? account, {bool separate = false}) => copyWith(
+    institutionId: account ?? '',
+    positionId: account != null || separate ? newPositionId(symbol) : '',
+  );
   final String originalCompanyName;
   final String? englishName;
   String get companyName => isCustom
@@ -35,6 +55,8 @@ class StockModel {
 
   StockModel({
     required this.symbol,
+    this.positionId,
+    this.institutionId,
     required String companyName,
     this.englishName,
     required this.currentPrice,
@@ -60,6 +82,8 @@ class StockModel {
   /// 复制并修改
   StockModel copyWith({
     String? symbol,
+    String? institutionId,
+    String? positionId,
     String? companyName,
     String? englishName,
     double? currentPrice,
@@ -80,6 +104,10 @@ class StockModel {
   }) {
     return StockModel(
       symbol: symbol ?? this.symbol,
+      institutionId: institutionId == ''
+          ? null
+          : institutionId ?? this.institutionId,
+      positionId: positionId == '' ? null : positionId ?? this.positionId,
       companyName: companyName ?? originalCompanyName,
       englishName: englishName ?? this.englishName,
       currentPrice: currentPrice ?? this.currentPrice,
@@ -117,6 +145,7 @@ class OperationRecord {
   final PositionAdjustment? adjustment;
   final CorporateActionResolution? corporateAction;
   bool get isAdjustment => adjustment != null;
+  bool get changesPosition => adjustment != null && !adjustment!.accountOnly;
 
   OperationRecord({
     String? id,
@@ -164,8 +193,14 @@ class OperationRecord {
 
 /// 持仓校正是绝对快照，独立于买卖现金流；原始成交记录保持不变。
 class PositionAdjustment {
+  final String? beforeInstitution, afterInstitution;
+  bool get accountChanged => beforeInstitution != afterInstitution;
+  bool get accountOnly =>
+      accountChanged && beforeShares == shares && beforeCost == cost;
   final double beforeShares, beforeCost, shares, cost, referencePrice;
   const PositionAdjustment({
+    this.beforeInstitution,
+    this.afterInstitution,
     required this.beforeShares,
     required this.beforeCost,
     required this.shares,
@@ -191,6 +226,10 @@ class PositionAdjustment {
       referencePrice >= 0;
 
   Map<String, dynamic> toJson() => {
+    if (accountChanged) ...{
+      'beforeInstitution': beforeInstitution,
+      'afterInstitution': afterInstitution,
+    },
     'beforeShares': beforeShares,
     'beforeCost': beforeCost,
     'shares': shares,
@@ -200,6 +239,8 @@ class PositionAdjustment {
 
   factory PositionAdjustment.fromJson(Map<String, dynamic> json) {
     final value = PositionAdjustment(
+      beforeInstitution: json['beforeInstitution'] as String?,
+      afterInstitution: json['afterInstitution'] as String?,
       beforeShares: (json['beforeShares'] as num).toDouble(),
       beforeCost: (json['beforeCost'] as num).toDouble(),
       shares: (json['shares'] as num).toDouble(),

@@ -30,6 +30,7 @@ class AnnualIncome {
   final DateTime today;
   final String currency;
   final monthly = List.filled(12, _zero);
+  final dividendsByMonth = List.filled(12, _zero);
   final interestByMonth = List.filled(12, _zero);
   final history = <int, ConvertedTotal>{};
   ConvertedTotal interest = _zero;
@@ -62,18 +63,20 @@ class AnnualIncome {
     return (total.amount / previous.amount - 1) * 100;
   }
 
+  bool inRange(DateTime date) =>
+      date.year <= year &&
+      date.year <= today.year &&
+      (!current ||
+          date.month < today.month ||
+          (date.month == today.month && date.day <= today.day));
+
   void add(
     DateTime date,
     double amount,
     String source, {
     required bool isInterest,
   }) {
-    if (date.year > year || date.year > today.year) return;
-    if ((current || date.year == today.year) &&
-        (date.month > today.month ||
-            (date.month == today.month && date.day > today.day))) {
-      return;
-    }
+    if (!inRange(date)) return;
     final value = CurrencyUtil.tryConvertCurrency(amount, source, currency);
     history[date.year] = (history[date.year] ?? _zero).add(value);
     if (date.year != year) return;
@@ -84,6 +87,7 @@ class AnnualIncome {
       interestByMonth[index] = interestByMonth[index].add(value);
     } else {
       dividends = dividends.add(value);
+      dividendsByMonth[index] = dividendsByMonth[index].add(value);
     }
   }
 }

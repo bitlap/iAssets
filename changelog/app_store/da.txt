@@ -3,7 +3,7 @@ iAssets: Dine aktiver
 Hvor meget forventer du i udbytte og renter denne måned? Se aktier, fonde, kontanter og indskud i din foretrukne valuta.
 
 Aktier, fonde og ETF’er
-• Find aktier, fonde og ETF’er på flere markeder. Registrér køb og salg, se gevinster og tab adskilt fra nettoudbytte, og følg aktiesplit og aktiesammenlægninger. Se handler og udbytte, selv efter at du har solgt hele beholdningen.
+• Find aktier, fonde og ETF’er på flere markeder. Registrér køb og salg, se gevinster og tab adskilt fra nettoudbytte, og følg aktiesplit og aktiesammenlægninger. Se handler og udbytte, selv efter at du har solgt hele beholdningen. Registrer samme aktie på flere konti, og sammenlign omkostninger og udbytte pr. konto.
 
 Indkomstkalender
 • Sammenhold forventet udbytte og renter på tidsindskud med de beløb, du selv registrerer. Se dit månedlige gennemsnit, og sammenlign samme periode på tværs af år.

@@ -1,6 +1,6 @@
-• Compare US ETF dividend dates, amounts and sources in Stocks and the income calendar. Refresh and check for duplicates.
-• If multiple amounts appear, tap one to fill in the adjustment. Check that it takes effect only after you save. Amounts marked ≈ are estimates.
+• Track the same stock in different accounts and compare costs and dividends by account.
+• Assign an account to an existing holding. Close the position in one account and check the history, the other account and the restored backup.
 
-Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
+Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 
 https://github.com/bitlap/iAssets/issues

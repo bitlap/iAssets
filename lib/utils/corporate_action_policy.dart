@@ -36,7 +36,7 @@ class CorporateActionPolicy {
       records.isEmpty ||
       stock.hasTradeConflict ||
       records.any(
-        (r) => r.isAdjustment && !r.date.toUtc().isBefore(event.effectiveAt),
+        (r) => r.changesPosition && !r.date.toUtc().isBefore(event.effectiveAt),
       ) ||
       (StockCalculator.calculateRecordStats(records).currentShares -
                   stock.shares)

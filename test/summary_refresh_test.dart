@@ -306,7 +306,10 @@ void main() {
         expect(frame.bottom - last.bottom, closeTo(10.5, .01));
       }
 
-      expectSummarySpacing(StockConfig.assetTotalCost, toggleRect);
+      expectSummarySpacing(
+        "${L10n.t('cryptoAll')} · ${L10n.t('assetTotalAssets')}",
+        toggleRect,
+      );
       final metricsBottom = tester.getRect(metrics.first).bottom;
       expect(
         tester.getRect(find.byKey(const ValueKey('profit-preview'))).top -
@@ -478,7 +481,10 @@ void main() {
           ),
           findsNothing,
         );
-        expect(find.text(StockConfig.assetTotalCost), findsNWidgets(2));
+        expect(
+          find.text("${L10n.t('cryptoAll')} · ${L10n.t('assetTotalAssets')}"),
+          findsNWidgets(2),
+        );
         expect(tester.takeException(), isNull);
 
         Navigator.of(
@@ -553,7 +559,9 @@ void main() {
           ),
         );
         final stockAmount = tester.getRect(find.text(r'$100.00'));
-        final heading = tester.getRect(find.text(StockConfig.assetTotalCost));
+        final heading = tester.getRect(
+          find.text("${L10n.t('cryptoAll')} · ${L10n.t('assetTotalAssets')}"),
+        );
         expect(stockAmount.top - heading.bottom, inInclusiveRange(4, 6));
         expect(
           tester.getRect(find.text('-12.34%')).left,
@@ -592,7 +600,10 @@ void main() {
         // 窄屏译文可能换行，只有标题多出的行高可以下推金额。
         expect(
           assetAmount.top - stockAmount.top,
-          closeTo(action.top - assetTitle.top, 1),
+          closeTo(
+            action.top - assetTitle.top - (heading.height - assetTitle.height),
+            2,
+          ),
         );
         expect(assetAmount.top - action.bottom, inInclusiveRange(4, 6));
         expect(tester.takeException(), isNull);
@@ -646,7 +657,10 @@ void main() {
             ),
           ),
         );
-        expect(find.text(StockConfig.assetTotalCost), findsOneWidget);
+        expect(
+          find.text("${L10n.t('cryptoAll')} · ${L10n.t('assetTotalAssets')}"),
+          findsOneWidget,
+        );
         expect(find.text(StockConfig.assetTotalProfit), findsOneWidget);
         expect(find.text(StockConfig.assetTodayProfit), findsOneWidget);
         expect(tester.takeException(), isNull);

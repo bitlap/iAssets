@@ -1,6 +1,6 @@
-• Confronta date, importi e fonti dei dividendi degli ETF statunitensi in Azioni e nel calendario delle entrate. Aggiorna e verifica che non ci siano duplicati.
-• Se compaiono più importi, selezionane uno durante la modifica. Verifica che la modifica abbia effetto solo dopo il salvataggio. Gli importi con ≈ sono stime.
+• Registra lo stesso titolo in più conti e confronta costi e dividendi per conto.
+• Assegna un conto a una posizione esistente. Chiudila su un solo conto e verifica la cronologia, l’altro conto e il ripristino del backup.
 
-Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
+Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 
 https://github.com/bitlap/iAssets/issues

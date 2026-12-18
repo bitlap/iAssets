@@ -1,6 +1,6 @@
+import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_menu_selection.dart';
-import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,10 +42,11 @@ void main() {
           find
               .ancestor(
                 of: find.text('其他选项').last,
-                matching: find.byType(ClipRRect),
+                matching: find.byType(IntrinsicWidth),
               )
               .first,
         );
+        expect(menuRect.top, closeTo(fieldRect.bottom + 4, 0.1));
         expect(menuRect.width, closeTo(fieldRect.width, 1));
         expect(menuRect.left, closeTo(fieldRect.left, 1));
         final check = find.byIcon(Icons.check);
@@ -110,21 +111,12 @@ void main() {
         ),
       );
       final field = find.byType(AppFilterDropdown<String>);
-      final button = tester.widget<DropdownButton<String>>(
-        find.descendant(
-          of: field,
-          matching: find.byType(DropdownButton<String>),
-        ),
-      );
-      expect(button.dropdownColor, AppColors.surfaceMenu);
-      expect(button.style!.fontFamily, 'ReviewFont');
-      expect(button.style!.fontFamilyFallback, ['ReviewCJK']);
+      final style = tester.widget<Text>(find.text('全部')).style!;
+      expect(style.fontFamily, 'ReviewFont');
+      expect(style.fontFamilyFallback, ['ReviewCJK']);
       FocusNode focus() => tester
-          .widget<DropdownButton<String>>(
-            find.descendant(
-              of: field,
-              matching: find.byType(DropdownButton<String>),
-            ),
+          .widget<InkWell>(
+            find.descendant(of: field, matching: find.byType(InkWell)),
           )
           .focusNode!;
       for (var i = 0; i < 2; i++) {

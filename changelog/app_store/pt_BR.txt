@@ -3,7 +3,7 @@ iAssets: Seu patrimônio
 Quanto você espera receber em dividendos e juros este mês? Veja ações, fundos, dinheiro e depósitos na moeda que preferir.
 
 Ações, fundos e ETFs
-• Busque ações, fundos e ETFs em vários mercados. Registre compras e vendas, veja ganhos e perdas separados dos dividendos líquidos e confira avisos de desdobramentos e grupamentos de ações. Mesmo depois de encerrar a posição, você pode consultar o histórico de operações e dividendos.
+• Busque ações, fundos e ETFs em vários mercados. Registre compras e vendas, veja ganhos e perdas separados dos dividendos líquidos e confira avisos de desdobramentos e grupamentos de ações. Mesmo depois de encerrar a posição, você pode consultar o histórico de operações e dividendos. Registre a mesma ação em várias contas e compare os custos e dividendos de cada uma.
 
 Calendário de renda
 • Confira as previsões de dividendos e juros de depósitos a prazo e registre manualmente o que recebeu. Veja a renda média mensal e compare o mesmo período de anos diferentes.

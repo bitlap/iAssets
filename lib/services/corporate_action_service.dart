@@ -123,7 +123,7 @@ class CorporateActionService {
             result.conflictingIds.isNotEmpty ||
             CorporateActionPolicy.pending(
               stock,
-              records[stock.symbol] ?? [],
+              records[stock.positionKey] ?? [],
               result.events,
             ).any((e) => e.isDue(_clock()))) {
           safe = false;

@@ -1,6 +1,6 @@
-• Vergleiche bei US-ETFs Datum, Betrag und Quelle der Ausschüttungen unter Aktien und im Einkommenskalender. Prüfe nach dem Aktualisieren auf doppelte Einträge.
-• Wenn mehrere Beträge angezeigt werden, wähle beim Bearbeiten einen aus. Prüfe, ob die Änderung erst nach dem Speichern wirksam wird. Beträge mit ≈ sind Schätzwerte.
+• Erfassen Sie dieselbe Aktie in mehreren Depots und vergleichen Sie Kosten und Dividenden je Depot.
+• Ordnen Sie einem bestehenden Bestand ein Depot zu. Verkaufen Sie die Aktie nur in einem Depot vollständig. Prüfen Sie Verlauf, zweites Depot und Wiederherstellung der Sicherung.
 
-Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
+Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 
 https://github.com/bitlap/iAssets/issues

@@ -1,6 +1,6 @@
-• Comparez les dates, les montants et les sources des dividendes des ETF américains dans Actions et dans le calendrier des revenus. Actualisez et vérifiez l’absence de doublons.
-• Si plusieurs montants apparaissent, choisissez-en un lors de la modification. Vérifiez que le changement ne prend effet qu’après l’enregistrement. Les montants marqués ≈ sont des estimations.
+• Suivez une même action dans plusieurs comptes et comparez les coûts et les dividendes par compte.
+• Attribuez un compte à une position existante. Clôturez-la dans un seul compte, puis vérifiez l’historique, l’autre compte et la restauration de la sauvegarde.
 
-Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
+Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 
 https://github.com/bitlap/iAssets/issues

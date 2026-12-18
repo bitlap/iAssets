@@ -1,6 +1,6 @@
-• Porównaj daty, kwoty i źródła dywidend z amerykańskich ETF-ów w sekcji akcji i w kalendarzu dochodów. Odśwież dane i sprawdź, czy nie ma duplikatów.
-• Jeśli widzisz kilka kwot, wybierz jedną podczas edycji. Sprawdź, czy zmiana zostanie zastosowana dopiero po zapisaniu. Kwoty oznaczone ≈ są szacunkowe.
+• Zapisuj akcje tej samej spółki na różnych rachunkach i porównuj koszty oraz dywidendy dla każdego z nich.
+• Przypisz rachunek do istniejącej pozycji. Zamknij ją na jednym rachunku i sprawdź historię, drugi rachunek oraz dane przywrócone z kopii.
 
-Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
+Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 
 https://github.com/bitlap/iAssets/issues

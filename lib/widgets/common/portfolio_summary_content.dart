@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../config/stock_config.dart';
+import '../../l10n/l10n.dart';
 import 'app_colors.dart';
 import 'app_tap_surface.dart';
 import 'app_ui.dart';
@@ -9,6 +10,9 @@ import 'sensitive_text.dart';
 
 /// 三个资产首页共用字号、标题、金额和汇总间距，股票可插入收益图，资产可附加定期收益入口。
 class PortfolioSummaryContent extends StatelessWidget {
+  static String get allAccountsTitle =>
+      "${L10n.t('cryptoAll')} · ${StockConfig.assetTotalAssets}";
+
   final String? titleLabel;
   final String? actionLabel;
   final String amount;
@@ -37,33 +41,45 @@ class PortfolioSummaryContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = titleLabel ?? StockConfig.assetTotalAssets;
-    final title = Wrap(
-      runAlignment: WrapAlignment.center,
-      spacing: 6,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text(label, style: TextStyles.body13.copyWith(height: 1.1)),
-        if (onHelp != null)
-          if (actionLabel != null)
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    actionLabel!,
-                    style: TextStyles.body13Bold.copyWith(
-                      height: 1.1,
+    final heading = Text(label, style: TextStyles.body13.copyWith(height: 1.1));
+    // 为问号预留位置，长标题可换行，图标不单独占一行。
+    final title = onHelp != null && actionLabel == null
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(child: heading),
+              const SizedBox(width: 6),
+              Icon(Icons.help_outline, size: 14, color: AppColors.warning),
+            ],
+          )
+        : Wrap(
+            runAlignment: WrapAlignment.center,
+            spacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              heading,
+              if (onHelp != null && actionLabel != null)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        actionLabel!,
+                        style: TextStyles.body13Bold.copyWith(
+                          height: 1.1,
+                          color: AppColors.accent,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right,
+                      size: 16,
                       color: AppColors.accent,
                     ),
-                  ),
+                  ],
                 ),
-                Icon(Icons.chevron_right, size: 16, color: AppColors.accent),
-              ],
-            )
-          else
-            Icon(Icons.help_outline, size: 14, color: AppColors.warning),
-      ],
-    );
+            ],
+          );
     // 标题与金额共用点击区域，避免给短标题单独撑出一行按钮高度。
     final summary = Column(
       mainAxisSize: MainAxisSize.min,

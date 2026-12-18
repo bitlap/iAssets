@@ -3,7 +3,7 @@ iAssets: Varlık ve temettü
 Bu ay ne kadar temettü ve faiz bekliyorsunuz? Hisseleri, fonları, nakdi ve mevduatı seçtiğiniz para biriminde görün.
 
 Hisseler, fonlar ve ETF’ler
-• Farklı piyasalarda hisse, fon ve ETF arayın. Alım satımları kaydedin, kâr ve zararı net temettülerden ayrı inceleyin. Hisse bölünmelerini ve birleştirmelerini takip edin. Pozisyonu kapattıktan sonra da işlem ve temettü geçmişini görebilirsiniz.
+• Farklı piyasalarda hisse, fon ve ETF arayın. Alım satımları kaydedin, kâr ve zararı net temettülerden ayrı inceleyin. Hisse bölünmelerini ve birleştirmelerini takip edin. Pozisyonu kapattıktan sonra da işlem ve temettü geçmişini görebilirsiniz. Aynı hisseyi farklı hesaplarda kaydedin ve maliyetleri ve temettüleri hesap bazında karşılaştırın.
 
 Gelir takvimi
 • Beklenen temettüleri ve vadeli mevduat faizlerini elle kaydettiğiniz ödemelerle karşılaştırın. Aylık ortalamayı görün ve farklı yılların aynı dönemlerini karşılaştırın.

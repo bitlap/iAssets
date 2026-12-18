@@ -1,6 +1,6 @@
-• Hisseler ekranında ve gelir takviminde ABD ETF’lerinin temettü tarihlerini, tutarlarını ve kaynaklarını karşılaştırın. Yenileyip yinelenen kayıt olup olmadığını kontrol edin.
-• Birden fazla tutar görünüyorsa düzenleme sırasında birini seçin. Değişikliğin yalnızca kaydettikten sonra uygulandığını kontrol edin. ≈ işaretli tutarlar tahminidir.
+• Aynı hisseyi farklı hesaplarda kaydedin ve maliyetleri ve temettüleri hesap bazında karşılaştırın.
+• Mevcut pozisyona bir hesap atayın. Pozisyonu tek bir hesapta kapatın ve geçmişi, diğer hesabı ve yedekten geri yüklenen verileri kontrol edin.
 
-Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
+Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 
 https://github.com/bitlap/iAssets/issues

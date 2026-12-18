@@ -88,27 +88,24 @@ class AssetSummary {
 
 /// 单只股票的全局股息聚合结果（币种为股票自身币种）
 class GlobalDividendStockItem {
-  final String symbol;
-  final String companyName;
-  final String marketType;
-  final String currency;
-  final double currentShares;
+  final StockModel stock;
+  String get symbol => stock.symbol;
+  String get companyName => stock.companyName;
+  String get marketType => stock.marketType;
+  String get currency => stock.currency;
+  double get currentShares => stock.shares;
   final double currentCost; // 持仓成本（avgCost × shares，自身币种）
   final double currentMarketValue; // 当前市值（自身币种）
-  final double totalAfterTaxDividends; // 全部历史税后股息（自身币种）
+  final double totalAfterTaxDividends; // 所选时段税后股息（自身币种）
   final double trailingAfterTaxDividends; // 近12月税后股息（自身币种）
   final double costDividendYield; // 成本股息率 = trailing / currentCost
   final double marketDividendYield; // 现价股息率 = trailing / currentMarketValue
   final DateTime? latestDividendDate;
-  final int recordCount;
+  int get recordCount => records.length;
   final List<DividendRecord> records;
 
   const GlobalDividendStockItem({
-    required this.symbol,
-    required this.companyName,
-    required this.marketType,
-    required this.currency,
-    required this.currentShares,
+    required this.stock,
     required this.currentCost,
     required this.currentMarketValue,
     required this.totalAfterTaxDividends,
@@ -116,7 +113,6 @@ class GlobalDividendStockItem {
     required this.costDividendYield,
     required this.marketDividendYield,
     required this.latestDividendDate,
-    required this.recordCount,
     required this.records,
   });
 }

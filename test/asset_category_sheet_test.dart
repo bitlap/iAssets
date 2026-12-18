@@ -131,9 +131,10 @@ void main() {
       await tester.pumpAndSettle();
       final option = find.text(AssetConfig.categoryValueNav).last;
       final bounds = tester.getRect(
-        find.ancestor(of: option, matching: find.byType(ClipRRect)).first,
+        find.ancestor(of: option, matching: find.byType(IntrinsicWidth)).first,
       );
       final fieldBounds = tester.getRect(selector);
+      expect(bounds.overlaps(fieldBounds), isFalse);
       expect(bounds.width, closeTo(fieldBounds.width, 1));
       expect(bounds.left, closeTo(fieldBounds.left, 1));
       expect(bounds.left, greaterThanOrEqualTo(0));

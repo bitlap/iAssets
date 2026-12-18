@@ -11,6 +11,7 @@ import 'stock_columns.dart';
 import 'stock_style.dart';
 
 class StockListHeader extends StatelessWidget {
+  final Widget? accountFilter;
   final String sortColumn;
   final bool sortAscending;
   final ValueChanged<String> onColumnTap;
@@ -22,6 +23,7 @@ class StockListHeader extends StatelessWidget {
 
   const StockListHeader({
     super.key,
+    this.accountFilter,
     required this.sortColumn,
     required this.sortAscending,
     required this.onColumnTap,
@@ -60,6 +62,10 @@ class StockListHeader extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppLayout.sectionGap),
+          if (accountFilter != null) ...[
+            accountFilter!,
+            const SizedBox(height: AppLayout.sectionGap),
+          ],
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(

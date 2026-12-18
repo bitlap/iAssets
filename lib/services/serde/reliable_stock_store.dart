@@ -119,7 +119,7 @@ class ReliableStockStore {
         if (await file.length() > CustomStockImage.maxSourceBytes) {
           throw const FormatException('Invalid custom stock image size');
         }
-        images['stock/${Uri.encodeComponent(stock.symbol)}'] =
+        images['stock/${Uri.encodeComponent(stock.positionKey)}'] =
             await CustomStockImage.encode(await file.readAsBytes());
       } catch (error) {
         // 单张旧图片不可用不应阻断金额读取；原文件保留，不用占位图覆盖。
@@ -195,7 +195,9 @@ class ReliableStockStore {
                 return stock;
               }
               final existing = old.stocks
-                  .where((s) => s.isCustom && s.symbol == stock.symbol)
+                  .where(
+                    (s) => s.isCustom && s.positionKey == stock.positionKey,
+                  )
                   .firstOrNull;
               return existing == null
                   ? stock

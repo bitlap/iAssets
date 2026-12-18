@@ -3,7 +3,7 @@ iAssets: Tu cartera
 ¿Cuánto esperas cobrar este mes en dividendos e intereses? Consulta acciones, fondos, efectivo y depósitos en tu moneda.
 
 Acciones, fondos y ETF
-• Busca acciones, fondos y ETF en varios mercados. Registra compras y ventas, consulta las ganancias y pérdidas por separado de los dividendos netos y revisa los avisos de desdoblamientos y agrupaciones de acciones. Conserva el historial de operaciones y dividendos al cerrar una posición.
+• Busca acciones, fondos y ETF en varios mercados. Registra compras y ventas, consulta las ganancias y pérdidas por separado de los dividendos netos y revisa los avisos de desdoblamientos y agrupaciones de acciones. Conserva el historial de operaciones y dividendos al cerrar una posición. Registra la misma acción en distintas cuentas y compara los costes y dividendos de cada una.
 
 Calendario de ingresos
 • Consulta los dividendos e intereses de depósitos a plazo previstos y anota a mano lo que recibes. Revisa tu media mensual y compara el mismo periodo de distintos años.

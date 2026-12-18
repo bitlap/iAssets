@@ -414,8 +414,8 @@ class IcloudStorage {
   loadStocks() async {
     final snapshot = await (await _stocks()).read();
     final corrected = snapshot.stocks.map((stock) {
-      final history = snapshot.operations[stock.symbol] ?? [];
-      return history.any((r) => r.isAdjustment)
+      final history = snapshot.operations[stock.positionKey] ?? [];
+      return history.any((r) => r.changesPosition)
           ? StockCalculator.recalculateFromRecords(stock, history)
           : stock;
     }).toList();

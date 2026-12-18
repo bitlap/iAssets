@@ -199,8 +199,7 @@ class CryptoPageState extends State<CryptoPage>
                         gradient: CryptoStyle.summaryGradient,
                         borderColor: CryptoStyle.border(CryptoStyle.lead),
                         child: PortfolioSummaryContent(
-                          titleLabel:
-                              "${L10n.t('cryptoAll')} · ${L10n.t('assetTotalAssets')}",
+                          titleLabel: PortfolioSummaryContent.allAccountsTitle,
                           usesExchangeRates:
                               widget.currency != 'USD' &&
                               snapshots.any(
@@ -261,7 +260,7 @@ class CryptoPageState extends State<CryptoPage>
                       const SizedBox(height: AppLayout.sectionGap),
                       PortfolioSectionHeading(
                         title: Text(
-                          L10n.t('cryptoConnections'),
+                          L10n.t('tradingAccount'),
                           style: TextStyles.sectionTitle,
                         ),
                       ),
