@@ -51,7 +51,7 @@ void main() {
     expect(isUpcomingDividendDate(null, today, null), isFalse);
   });
   for (final stockStatus in [200, 404]) {
-    test('普通股接口为空或失败仍查询 ETF，保留 ETF 来源链接：$stockStatus', () async {
+    test('普通股空数据或 404 时查询 ETF 派息和资料，保留 ETF 来源链接：$stockStatus', () async {
       final uris = <Uri>[];
       final service = DividendAnnouncementService(
         client: MockClient((request) async {
@@ -59,25 +59,37 @@ void main() {
           if (request.url.queryParameters['assetclass'] == 'stocks') {
             return http.Response('{"data":null}', stockStatus);
           }
-          // 合成路由测试，金额和日期不是 VUG 实际公告。
+          if (request.url.path.endsWith('/info')) {
+            return http.Response(
+              '{"data":{"symbol":"ETFX","companyName":"Example ETF","assetClass":"ETF"}}',
+              200,
+            );
+          }
+          // 合成路由测试，金额和日期不是 ETFX 实际公告。
           return http.Response(jsonEncode(fixture('nasdaq-aapl')), 200);
         }),
         clock: () => now,
       );
       addTearDown(service.dispose);
-      final security = stock(symbol: 'VUG', market: MarketUtil.exchangeAMEX);
+      final security = stock(symbol: 'ETFX', market: MarketUtil.exchangeAMEX);
       final result = await service.fetch(security);
       expect(result.status, DividendSourceStatus.available);
       expect(uris.map((uri) => uri.queryParameters['assetclass']), [
         'stocks',
         'etf',
+        'etf',
+      ]);
+      expect(uris.map((uri) => uri.path), [
+        '/api/quote/ETFX/dividends',
+        '/api/quote/ETFX/dividends',
+        '/api/quote/ETFX/info',
       ]);
       expect(
         result.announcements.first.sourceUrl,
-        'https://www.nasdaq.com/market-activity/etf/vug/dividend-history',
+        'https://www.nasdaq.com/market-activity/etf/etfx/dividend-history',
       );
       await service.fetch(security);
-      expect(uris.length, 2);
+      expect(uris.length, 3);
     });
   }
   test('ETF 和普通股都缺失时继续备用源，不伪造 VUG 公告', () async {

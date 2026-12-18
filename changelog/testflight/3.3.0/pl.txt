@@ -1,5 +1,5 @@
-• Zarejestruj testową dywidendę w analizie. Sprawdź tytuł przy wyborze akcji i w formularzu. Zapisz i sprawdź wpis.
-• Sprawdź odmianę słowa „akcja” i wyrównanie dla ilości 1, 100 i 0.5 w portfelu i historii transakcji.
+• Porównaj daty, kwoty i źródła dywidend z amerykańskich ETF-ów w sekcji akcji i w kalendarzu dochodów. Odśwież dane i sprawdź, czy nie ma duplikatów.
+• Otwórz dywidendę oznaczoną ≈ i sprawdź, czy podczas zapisywania szacowana kwota nie jest wpisywana automatycznie.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

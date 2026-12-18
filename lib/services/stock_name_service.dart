@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
-import 'dart:io' show HttpDate, HttpException;
 
 import 'package:http/http.dart' as http;
 
 import '../models/stock_search_models.dart';
 import '../models/stock_model.dart';
+import '../utils/retry_after.dart';
 import '../utils/stock_name.dart';
 
 /// 英文名称用于搜索和旧持仓补齐，失败不影响主搜索、报价或证券身份。
@@ -63,22 +63,8 @@ class StockNameService {
 
   void _coolDown(String? retryAfter) {
     final now = _now();
-    final value = retryAfter?.trim() ?? '';
-    DateTime? until;
-    // 限制异常超长的秒数，避免转换为微秒时溢出。
-    final seconds = value.length <= 10 ? int.tryParse(value, radix: 10) : null;
-    if (seconds != null && seconds >= 0) {
-      until = now.add(Duration(seconds: seconds));
-    } else if (value.isNotEmpty) {
-      try {
-        until = HttpDate.parse(value);
-      } on HttpException {
-        // 无效的 Retry-After 使用默认冷却时间。
-      }
-    }
-    if (until == null || until.isBefore(now)) {
-      until = now.add(const Duration(minutes: 15));
-    }
+    final until =
+        retryAfterDate(retryAfter, now) ?? now.add(const Duration(minutes: 15));
     if (_blockedUntil == null || until.isAfter(_blockedUntil!)) {
       _blockedUntil = until;
     }
@@ -253,10 +239,7 @@ class StockNameService {
           client = http.Client();
           response = await client.get(uri).timeout(const Duration(seconds: 3));
           if (response.statusCode == 429) {
-            final retryAfter = response.headers.entries
-                .where((entry) => entry.key.toLowerCase() == 'retry-after')
-                .firstOrNull;
-            _coolDown(retryAfter?.value);
+            _coolDown(retryAfterHeader(response.headers));
             throw const _LookupSkipped();
           }
         } finally {

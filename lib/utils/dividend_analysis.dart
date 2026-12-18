@@ -1,6 +1,14 @@
 import '../models/dividend_announcement.dart';
 import '../models/stock_model.dart';
 import 'stock_calculator.dart';
+import 'currency_util.dart';
+
+String? dividendPerShareText(DividendAnnouncement row) {
+  final amount = row.displayAmount;
+  if (amount == null) return null;
+  final text = CurrencyUtil.formatMoney(amount, row.currency!, digits: 4);
+  return row.isEstimate ? '≈ $text' : text;
+}
 
 /// 后续日程按自然日筛选，包含今天；有限范围的结束日不包含在内。
 bool isUpcomingDividendDate(DateTime? date, DateTime today, int? days) {

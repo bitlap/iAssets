@@ -4,6 +4,7 @@ import '../../models/dividend_announcement.dart';
 import '../../l10n/l10n.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/date_time_util.dart';
+import '../../utils/dividend_analysis.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 
@@ -58,8 +59,8 @@ class CompanyActionItem {
   ) => CompanyActionItem(
     id: 'dividend/${event.id}',
     compactDividend: event.announcementConfirmed && event.hasCashAmount,
-    title: event.hasCashAmount
-        ? '${L10n.t('dividendAmountLabel')} · ${CurrencyUtil.formatMoney(event.amount!, event.currency!, digits: 4)}'
+    title: event.displayAmount != null
+        ? '${L10n.t('dividendAmountLabel')} · ${dividendPerShareText(event)}'
         : L10n.t('opDividend'),
     subtitle:
         '${L10n.t(event.paymentDate != null ? 'analysisPaymentDate' : 'analysisExDate')} · ${AppDateTime.date(event.calendarDate!)}${event.announcementConfirmed ? '' : ' · ${L10n.t('analysisUnverified')}'}',

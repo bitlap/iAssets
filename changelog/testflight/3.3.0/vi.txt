@@ -1,5 +1,5 @@
-• Thử ghi nhận cổ tức từ trang phân tích. Kiểm tra tiêu đề khi chọn cổ phiếu và khi điền biểu mẫu. Lưu rồi kiểm tra bản ghi.
-• Kiểm tra cách hiển thị và căn chỉnh 1 cổ phiếu, 100 cổ phiếu và 0.5 cổ phiếu trong danh mục và lịch sử giao dịch.
+• So sánh ngày, số tiền và nguồn cổ tức của các ETF Mỹ ở trang cổ phiếu và lịch thu nhập. Làm mới và kiểm tra xem có bản ghi trùng lặp không.
+• Mở cổ tức có dấu ≈ và kiểm tra để đảm bảo số tiền ước tính không được tự động điền khi ghi nhận.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

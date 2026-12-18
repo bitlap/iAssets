@@ -32,6 +32,42 @@ DividendAnnouncement announcement({
   currency: 'USD',
 );
 void main() {
+  final scheduled = DividendAnnouncement(
+    symbol: 'VUG',
+    source: 'Yahoo Chart',
+    sourceUrl: 'https://finance.yahoo.com/',
+    fetchedAt: DateTime(2026, 12, 18),
+    exDate: DateTime(2026, 12, 17),
+    estimatedAmount: 0.13,
+    currency: 'USD',
+  );
+  testWidgets('ETF 估算显示近似金额，确认登记时不预填暂估股息', (tester) async {
+    L10n.applyLanguage('zh');
+    double? registered;
+    final sheet = DividendAnnouncementSheet(
+      stock: stock(symbol: 'VUG'),
+      row: scheduled,
+      records: [trade()],
+      estimate: const DividendEstimateOverride(shares: 10, taxRate: 0.1),
+      currency: 'USD',
+      recorded: false,
+      onAdjust: () {},
+      onRegister: (record) => registered = record.amount,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.dark),
+        home: Scaffold(body: sheet),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(r'≈ $0.13'), findsOneWidget);
+    expect(find.text(L10n.t('analysisUnverified')), findsOneWidget);
+    await tester
+        .widget<CompanyActionForm>(find.byType(CompanyActionForm))
+        .onConfirm();
+    expect(registered, 0);
+  });
   test(
     'only upcoming, unrecorded and potentially entitled dividends become slides',
     () {
@@ -161,6 +197,7 @@ void main() {
             final items = [
               CompanyActionItem.forSplit(fixture.event(), () {}),
               CompanyActionItem.forDividend(announcement(), () {}),
+              CompanyActionItem.forDividend(scheduled, () {}),
               CompanyActionItem.forDividend(
                 announcement(confirmed: false, ex: DateTime(2027, 1, 4)),
                 () {},

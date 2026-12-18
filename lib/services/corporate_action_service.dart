@@ -6,6 +6,7 @@ import '../models/corporate_action.dart';
 import '../models/stock_model.dart';
 import '../utils/market_util.dart';
 import 'dividend_announcement_service.dart';
+import 'nasdaq_client.dart';
 
 class CorporateActionResult {
   final List<CorporateAction> events;
@@ -29,20 +30,20 @@ class CorporateActionService {
   final DateTime Function() _clock;
   final _cache = <String, CorporateActionResult>{};
   final _pending = <String, Future<CorporateActionResult>>{};
+  late final _nasdaq = NasdaqClient(_client, _clock);
   Future<Map<String, dynamic>>? _calendar;
   DateTime? _calendarTime;
   CorporateActionService({http.Client? client, DateTime Function()? clock})
     : _client = client ?? http.Client(),
       _clock = clock ?? DateTime.now;
   void dispose() => _client.close();
-  Future<Map<String, dynamic>> _get(Uri uri) async {
+  Future<Map<String, dynamic>> _getYahoo(Uri uri) async {
     final response = await _client
         .get(
           uri,
           headers: const {
             'User-Agent': 'Mozilla/5.0',
             'Accept': 'application/json',
-            'Referer': 'https://www.nasdaq.com/',
           },
         )
         .timeout(const Duration(seconds: 12));
@@ -155,7 +156,7 @@ class CorporateActionService {
     }
     for (final symbol in symbols) {
       try {
-        final data = await _get(
+        final data = await _getYahoo(
           Uri.https('query1.finance.yahoo.com', '/v8/finance/chart/$symbol', {
             'range': '5y',
             'interval': '1mo',
@@ -177,7 +178,7 @@ class CorporateActionService {
             _calendarTime == null ||
             time.difference(_calendarTime!) >= const Duration(hours: 6)) {
           _calendarTime = time;
-          _calendar = _get(Uri.https('api.nasdaq.com', '/api/calendar/splits'));
+          _calendar = _nasdaq.get('/api/calendar/splits');
         }
         rows.addAll(parseNasdaq(await _calendar!, stock: stock));
         success = true;
