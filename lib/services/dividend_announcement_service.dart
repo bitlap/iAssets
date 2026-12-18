@@ -1,12 +1,15 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:decimal/decimal.dart';
 import 'package:http/http.dart' as http;
 import '../models/dividend_announcement.dart';
 import '../models/stock_model.dart';
 import '../utils/currency_util.dart';
 import '../utils/market_util.dart';
+import 'dividend_enrichment.dart';
 import 'etf_issuer_service.dart';
 import 'nasdaq_client.dart';
+import 'public_data_client.dart';
 import 'public_request_queue.dart';
 import 'yahoo_dividend_chart.dart';
 
@@ -20,8 +23,21 @@ class DividendAnnouncementService {
   late final _issuers = EtfIssuerService(_client, _clock);
   late final _chart = YahooDividendChart(_client, _clock);
   late final _nasdaq = NasdaqClient(_client, _clock);
+  late final _cashData = PublicDataClient(_client, _clock, 'Eastmoney F10');
+  late final _cashQueue = PublicRequestQueue(
+    _clock,
+    () => _cashData.isInCooldown,
+  );
+  late final _cashDays = PublicLookup<List<DividendAnnouncement>>(_clock);
+  late final _days = PublicLookup<List<Map>>(_clock);
+  late final _chartSupplements = PublicLookup<List<DividendAnnouncement>>(
+    _clock,
+    ttl: const Duration(minutes: 5),
+  );
+  late final _pages = PublicLookup<List<DividendAnnouncement>>(_clock);
+  late final _pageQueue = PublicRequestQueue(_clock, () => _chart.serverPaused);
   late final _profiles = PublicLookup<String>(_clock);
-  late final _profileQueue = PublicRequestQueue(
+  late final _nasdaqSupplementQueue = PublicRequestQueue(
     _clock,
     () => _nasdaq.isInCooldown,
   );
@@ -36,7 +52,9 @@ class DividendAnnouncementService {
   void dispose() {
     _chart.dispose();
     _issuers.dispose();
-    _profileQueue.dispose();
+    _nasdaqSupplementQueue.dispose();
+    _pageQueue.dispose();
+    _cashQueue.dispose();
     _updates.close();
     _client.close();
   }
@@ -134,7 +152,10 @@ class DividendAnnouncementService {
           ),
         );
         if (type == 'stocks' && rows.isNotEmpty) {
-          return (result: _result(rows), retrySoon: false);
+          return (
+            result: await _complete(stock, _result(rows)),
+            retrySoon: false,
+          );
         }
         if (type == 'etf' && data['data']?['dividends'] != null) {
           checkProfile = true;
@@ -144,6 +165,7 @@ class DividendAnnouncementService {
     } catch (_) {
       retrySoon = true;
     }
+    final nasdaqAvailable = !retrySoon;
     // 已知 iShares 基金只走通用市场来源，跳过额外的发行人资料查询。
     if (!_iSharesName.hasMatch(name) &&
         !rows.any(
@@ -165,20 +187,41 @@ class DividendAnnouncementService {
       if (name.isNotEmpty) {
         try {
           final income = await _issuers.fetch(symbol, name);
-          // 已有历史时只补未到期的新事件，同期不同来源不累加。
-          _supplement(
+          // 已有历史也可补齐同期字段，只追加未到期的新事件。
+          final noHistory = rows.isEmpty;
+          DividendEnrichment.merge(
             rows,
-            rows.isEmpty
-                ? income
-                : income.where((r) => !r.paymentDate!.isBefore(today)),
+            income,
+            append: (r) => noHistory || r.noticeDate?.isBefore(today) == false,
           );
         } catch (_) {
           retrySoon = true;
         }
       }
     }
-    if (rows.isNotEmpty) return (result: _result(rows), retrySoon: retrySoon);
-    return _usFallback(stock, retrySoon);
+    if (rows.isNotEmpty) {
+      return (
+        result: await _complete(
+          stock,
+          _result(rows),
+          nasdaqAvailable: nasdaqAvailable,
+        ),
+        retrySoon: retrySoon,
+      );
+    }
+    final fallback = await _usFallback(stock, retrySoon);
+    return (
+      result: await _complete(
+        stock,
+        fallback.result,
+        yahooChecked: true,
+        chartChecked: fallback.result.announcements.any(
+          (r) => r.source == YahooDividendChart.source,
+        ),
+        nasdaqAvailable: nasdaqAvailable,
+      ),
+      retrySoon: fallback.retrySoon,
+    );
   }
 
   static final _iSharesName = RegExp(r'\biShares\b', caseSensitive: false);
@@ -188,7 +231,7 @@ class DividendAnnouncementService {
   );
 
   Future<String> _fundProfile(String symbol) async {
-    final response = await _profileQueue.run(
+    final response = await _nasdaqSupplementQueue.run(
       symbol,
       () => _nasdaq.get('/api/quote/$symbol/info', assetClass: 'etf'),
     );
@@ -218,9 +261,13 @@ class DividendAnnouncementService {
       // 同源修订替换旧日历，不能覆盖 Nasdaq 或发行人的精确值。
       final priorCalendar = rows.where((r) => r.source == _yahooPage).toList();
       rows.removeWhere((r) => r.source == _yahooPage);
-      final fresh = _supplement(rows, calendar.announcements);
+      final fresh = DividendEnrichment.merge(
+        rows,
+        calendar.announcements,
+        append: (_) => true,
+      );
       if (!fresh && previous != null) return _cachedResult(previous);
-      _supplement(rows, priorCalendar);
+      DividendEnrichment.merge(rows, priorCalendar, append: (_) => true);
       return (result: _result(rows), retrySoon: retrySoon);
     }
     final provider = yahooSymbols(stock).singleOrNull;
@@ -243,12 +290,16 @@ class DividendAnnouncementService {
       if (chart == null) {
         retrySoon = true;
       } else {
-        added = _supplement(rows, chart.where(uncovered));
+        added = DividendEnrichment.merge(rows, chart, append: uncovered);
       }
     } catch (_) {
       retrySoon = true;
     }
-    _supplement(rows, cached.where((row) => row.isEstimate && uncovered(row)));
+    DividendEnrichment.merge(
+      rows,
+      cached.where((row) => row.isEstimate),
+      append: uncovered,
+    );
     if (added) {
       return (
         result: _result(rows),
@@ -280,25 +331,174 @@ class DividendAnnouncementService {
     retrySoon: true,
   );
 
-  /// 只按更高优先级来源已有的日期排重。同一来源内部的冲突交给 _result 处理。
-  static bool _supplement(
-    List<DividendAnnouncement> rows,
-    Iterable<DividendAnnouncement> candidates,
-  ) {
-    final exDates = rows.map((r) => r.exDate).whereType<DateTime>().toSet();
-    final payDates = rows
-        .map((r) => r.paymentDate)
-        .whereType<DateTime>()
-        .toSet();
-    final size = rows.length;
-    rows.addAll(
-      candidates.where(
-        (row) =>
-            !exDates.contains(row.exDate) &&
-            !payDates.contains(row.paymentDate),
-      ),
+  /// 一只证券只按最新一期请求日历，不逐条遍历历史发请求。
+  Future<DividendAnnouncementResult> _complete(
+    StockModel stock,
+    DividendAnnouncementResult primary, {
+    bool yahooChecked = false,
+    bool chartChecked = false,
+    bool nasdaqAvailable = true,
+  }) async {
+    if (primary.status != DividendSourceStatus.available ||
+        primary.announcements.isEmpty) {
+      return primary;
+    }
+    final rows = [...primary.announcements];
+    final us = MarketUtil.isUSMarket(stock.marketType);
+    final provider = yahooSymbols(stock).singleOrNull;
+    // 仅有公告日或登记日的提醒缺少跨来源匹配键，不为它发起补查。
+    final index = rows.indexWhere((row) => row.calendarDate != null);
+    if (index < 0) return primary;
+    final first = rows[index];
+    final now = _clock();
+    final since = DateTime(now.year - 1, now.month, now.day);
+    if (provider == null || first.calendarDate!.isBefore(since)) {
+      return primary;
+    }
+    Future<void> fillYahooPage() async {
+      try {
+        final supplement = await _pages.get(provider, () async {
+          final data = await _pageQueue.run(
+            provider,
+            () => _yahooPageRows(stock, provider, short: true),
+          );
+          if (data == null) throw const FormatException('Missing calendar');
+          return data;
+        });
+        DividendEnrichment.merge(rows, supplement);
+      } catch (_) {
+        /* 无可核对的日历时保留原记录。 */
+      }
+    }
+
+    // 发行人只缺除息日时优先核对 Chart，查不到再按派息日核对 Yahoo 页面。
+    final chartFirst =
+        us &&
+        first.exDate == null &&
+        first.recordDate != null &&
+        first.hasCashAmount &&
+        first.paymentDate != null;
+    if (!yahooChecked &&
+        !chartFirst &&
+        (first.description == null || first.hasCashAmount) &&
+        (first.paymentDate == null ||
+            !first.hasCashAmount ||
+            first.exDate == null)) {
+      await fillYahooPage();
+    }
+    if (!chartChecked &&
+        us &&
+        rows
+            .where((r) => r.calendarDate?.isBefore(since) == false)
+            .any(
+              (r) =>
+                  (r.exDate == null &&
+                      r.recordDate != null &&
+                      r.hasCashAmount) ||
+                  (r.exDate != null &&
+                      r.description == null &&
+                      r.displayAmount == null),
+            )) {
+      try {
+        final chart = await _chartSupplements.get(provider, () async {
+          final result = await _chart.fetch(stock.symbol, provider);
+          if (result == null) throw const FormatException('Chart cooling down');
+          return result;
+        });
+        DividendEnrichment.merge(rows, chart);
+      } catch (_) {
+        /* 参考数据源的故障不影响已取得的明细。 */
+      }
+    }
+    if (!yahooChecked && chartFirst && rows[index].exDate == null) {
+      await fillYahooPage();
+    }
+    final target = rows[index];
+    if (us &&
+        nasdaqAvailable &&
+        target.exDate != null &&
+        target.currency == 'USD' &&
+        target.displayAmount != null &&
+        (target.declaredDate == null || target.paymentDate == null)) {
+      try {
+        final event = await _nasdaqCalendar(target.symbol, target.exDate!);
+        if (event != null) {
+          DividendEnrichment.merge(rows, [event], datesOnly: true);
+        }
+      } catch (_) {
+        /* 补查失败、限流或数据缺失时，原始公告仍然可用。 */
+      }
+    }
+    return _result(rows);
+  }
+
+  /// 日历不区分分配成分，单价只供核对，不能据此登记或覆盖精确值。
+  Future<DividendAnnouncement?> _nasdaqCalendar(
+    String symbol,
+    DateTime ex,
+  ) async {
+    final day = ex.toIso8601String().split('T').first;
+    final data = await _days.get(day, () async {
+      final raw = await _nasdaqSupplementQueue.run(
+        'calendar/$day',
+        () => _nasdaq.get('/api/calendar/dividends', date: day),
+      );
+      final events = raw?['data']?['calendar']?['rows'];
+      if (events is! List) {
+        throw const FormatException('Missing Nasdaq calendar');
+      }
+      return events.whereType<Map>().toList();
+    });
+    final event = data
+        .where(
+          (r) =>
+              r['symbol'] == symbol &&
+              _date(r['dividend_Ex_Date'], us: true) == ex,
+        )
+        .singleOrNull;
+    if (event == null) return null;
+    final rate = _number(event['dividend_Rate']);
+    if (rate == null) return null;
+    final now = _clock();
+    final pay = _date(event['payment_Date'], us: true);
+    return DividendAnnouncement(
+      symbol: symbol,
+      source: 'Nasdaq Calendar',
+      sourceUrl: 'https://www.nasdaq.com/market-activity/dividends?date=$day',
+      fetchedAt: now,
+      exDate: ex,
+      recordDate: _date(event['record_Date'], us: true),
+      paymentDate: pay != null && !pay.isBefore(ex) ? pay : null,
+      declaredDate: _nasdaqDeclared(event['announcement_Date'], ex, now),
+      currency: 'USD',
+      amount: rate,
     );
-    return rows.length > size;
+  }
+
+  Future<List<DividendAnnouncement>?> _yahooPageRows(
+    StockModel stock,
+    String symbol, {
+    bool short = false,
+  }) async {
+    final response = await _client
+        .get(
+          Uri.https('finance.yahoo.com', '/quote/$symbol/'),
+          headers: const {'User-Agent': 'Mozilla/5.0', 'Accept': 'text/html'},
+        )
+        .timeout(Duration(seconds: short ? 4 : 12));
+    if (MarketUtil.isUSMarket(stock.marketType) || short) {
+      _chart.observeCalendarResponse(response);
+    }
+    if (response.statusCode == 404) return null;
+    if (response.statusCode != 200) {
+      throw const FormatException('Dividend source unavailable');
+    }
+    return parseYahooPage(
+      response.body,
+      stock: stock,
+      providerSymbol: symbol,
+      fetchedAt: _clock(),
+    );
   }
 
   Future<DividendAnnouncementResult> _fetchOtherSources(
@@ -317,7 +517,7 @@ class DividendAnnouncementService {
         MarketUtil.exchangeBJ,
         MarketUtil.searchMarketCN,
       }.contains(stock.marketType)) {
-        return _result(await _eastMoney(stock, hk: false));
+        return await _mainland(stock);
       }
       if ({
         MarketUtil.exchangeHK,
@@ -325,7 +525,7 @@ class DividendAnnouncementService {
       }.contains(stock.marketType)) {
         try {
           final rows = await _eastMoney(stock, hk: true);
-          if (rows.isNotEmpty) return _result(rows);
+          if (rows.isNotEmpty) return await _complete(stock, _result(rows));
         } catch (_) {
           /* 单一来源不可用时继续查询同一证券的公开页面。 */
         }
@@ -338,28 +538,7 @@ class DividendAnnouncementService {
         );
       }
       for (final symbol in symbols) {
-        final response = await _client
-            .get(
-              Uri.https('finance.yahoo.com', '/quote/$symbol/'),
-              headers: const {
-                'User-Agent': 'Mozilla/5.0',
-                'Accept': 'text/html',
-              },
-            )
-            .timeout(const Duration(seconds: 12));
-        if (MarketUtil.isUSMarket(stock.marketType)) {
-          _chart.observeCalendarResponse(response);
-        }
-        if (response.statusCode == 404) continue;
-        if (response.statusCode != 200) {
-          throw const FormatException('Dividend source unavailable');
-        }
-        final rows = parseYahooPage(
-          response.body,
-          stock: stock,
-          providerSymbol: symbol,
-          fetchedAt: _clock(),
-        );
+        final rows = await _yahooPageRows(stock, symbol);
         if (rows != null) return _result(rows);
       }
       return const DividendAnnouncementResult([], DividendSourceStatus.failed);
@@ -385,7 +564,7 @@ class DividendAnnouncementService {
     // 只保留可定位日期的有效事件；相同来源重复返回时只展示一次。
     final unique = <String, DividendAnnouncement>{};
     for (final row in rows) {
-      if (row.calendarDate == null) continue;
+      if (row.noticeDate == null) continue;
       final previous = unique[row.id];
       if (previous != null &&
           (previous.amount != row.amount ||
@@ -402,6 +581,7 @@ class DividendAnnouncementService {
               ? row.paymentDate
               : null,
           declaredDate: row.declaredDate,
+          recordDate: row.recordDate,
           currency: previous.currency == row.currency ? row.currency : null,
           description: '${_component(previous)} / ${_component(row)}',
         );
@@ -411,7 +591,7 @@ class DividendAnnouncementService {
     }
     return DividendAnnouncementResult(
       unique.values.toList()
-        ..sort((a, b) => b.calendarDate!.compareTo(a.calendarDate!)),
+        ..sort((a, b) => b.noticeDate!.compareTo(a.noticeDate!)),
       unique.isEmpty
           ? DividendSourceStatus.empty
           : DividendSourceStatus.available,
@@ -446,6 +626,19 @@ class DividendAnnouncementService {
     }
   }
 
+  static DateTime? _nasdaqDeclared(
+    Object? raw,
+    DateTime? cutoff,
+    DateTime fetchedAt,
+  ) {
+    final declared = _date(raw, us: true);
+    return declared != null &&
+            (cutoff == null || !declared.isAfter(cutoff)) &&
+            !declared.isAfter(fetchedAt)
+        ? declared
+        : null;
+  }
+
   static List<DividendAnnouncement> parseNasdaq(
     Map<String, dynamic> json, {
     required String symbol,
@@ -453,29 +646,157 @@ class DividendAnnouncementService {
     String assetClass = 'stocks',
   }) {
     final rows = json['data']?['dividends']?['rows'] as List? ?? [];
-    return [
-      for (final row in rows)
-        if (row['type'] == 'Cash' &&
-            _date(row['exOrEffDate'], us: true) != null)
-          DividendAnnouncement(
-            symbol: symbol,
-            source: 'Nasdaq',
-            sourceUrl:
-                'https://www.nasdaq.com/market-activity/$assetClass/${symbol.toLowerCase()}/dividend-history',
-            fetchedAt: fetchedAt,
-            exDate: _date(row['exOrEffDate'], us: true),
-            paymentDate: _date(row['paymentDate'], us: true),
-            declaredDate: _date(row['declarationDate'], us: true),
-            amount: _number(row['amount']),
-            currency:
-                row['currency'] == 'USD' ||
-                    (row['currency'] == null &&
-                        row['amount'] is String &&
-                        (row['amount'] as String).startsWith(r'$'))
-                ? 'USD'
-                : null,
+    final result = <DividendAnnouncement>[];
+    for (final row in rows) {
+      if (row['type'] != 'Cash') continue;
+      final rawEx = row['exOrEffDate'];
+      final ex = _date(rawEx, us: true);
+      // 缺值可以回退，明确返回的非法日期不能作为有效事件。
+      const missing = {'', 'N/A', '--', '-'};
+      if (ex == null &&
+          !missing.contains(rawEx?.toString().trim().toUpperCase() ?? '')) {
+        continue;
+      }
+      final pay = _date(row['paymentDate'], us: true);
+      final record = _date(row['recordDate'], us: true);
+      final declared = _nasdaqDeclared(
+        row['declarationDate'],
+        ex ?? record ?? pay,
+        fetchedAt,
+      );
+      if (ex == null && pay == null && declared == null && record == null) {
+        continue;
+      }
+      result.add(
+        DividendAnnouncement(
+          symbol: symbol,
+          source: 'Nasdaq',
+          sourceUrl:
+              'https://www.nasdaq.com/market-activity/$assetClass/${symbol.toLowerCase()}/dividend-history',
+          fetchedAt: fetchedAt,
+          exDate: ex,
+          paymentDate: pay,
+          recordDate: record,
+          declaredDate: declared,
+          amount: _number(row['amount']),
+          currency:
+              row['currency'] == 'USD' ||
+                  (row['currency'] == null &&
+                      row['amount'] is String &&
+                      (row['amount'] as String).startsWith(r'$'))
+              ? 'USD'
+              : null,
+        ),
+      );
+    }
+    return result;
+  }
+
+  static double? _perShare(Object? raw) {
+    final perTen = _number(raw);
+    // 按十进制移动小数点，避免把每十股 10.13 元转成每股 1.0130000000000001 元。
+    return perTen == null
+        ? null
+        : Decimal.parse(perTen.toString()).shift(-1).toDouble();
+  }
+
+  Future<DividendAnnouncementResult> _mainland(StockModel stock) async {
+    final primary = _result(await _eastMoney(stock, hk: false));
+    final symbol = stock.symbol;
+    final market = MarketUtil.marketFromProvider(
+      stock.marketType,
+      secid: stock.secid,
+    );
+    final exchange = switch (market) {
+      MarketUtil.exchangeSH => 'SH',
+      MarketUtil.exchangeSZ => 'SZ',
+      MarketUtil.exchangeBJ => 'BJ',
+      _ => null,
+    };
+    final rows = [...primary.announcements];
+    if (exchange == null ||
+        !rows
+            .take(10)
+            .any(
+              (r) =>
+                  r.hasCashAmount &&
+                  r.exDate != null &&
+                  (r.paymentDate == null || r.declaredDate == null),
+            )) {
+      return primary;
+    }
+    final code = '$exchange$symbol';
+    try {
+      final extra = await _cashDays.get(code, () async {
+        final result = await _cashQueue.run(
+          code,
+          () => _cashData.read<List<DividendAnnouncement>>(
+            Uri.https(
+              'emweb.securities.eastmoney.com',
+              '/PC_HSF10/BonusFinancing/PageAjax',
+              {'code': code},
+            ),
+            timeout: const Duration(seconds: 4),
+            parse: (bytes) => _cashCalendar(
+              jsonDecode(utf8.decode(bytes))['fhyx'] as List,
+              symbol,
+              exchange,
+              _clock(),
+            ),
           ),
-    ];
+        );
+        if (result == null) {
+          throw const FormatException('Eastmoney F10 cooling down');
+        }
+        return result;
+      });
+      DividendEnrichment.merge(rows, extra, datesOnly: true);
+      return _result(rows);
+    } catch (_) {
+      return primary;
+    }
+  }
+
+  // F10 只有近期方案。仅取已实施的单一现金方案，用明示发放日补齐主表。
+  static List<DividendAnnouncement> _cashCalendar(
+    List events,
+    String symbol,
+    String exchange,
+    DateTime now,
+  ) {
+    final dates = <DividendAnnouncement>[];
+    for (final item in events.whereType<Map>()) {
+      if (item['SECUCODE'] != '$symbol.$exchange' ||
+          item['SECURITY_CODE'] != symbol ||
+          item['ASSIGN_PROGRESS'] != '实施方案') {
+        continue;
+      }
+      final plan = RegExp(
+        r'^10派([0-9]+(?:\.[0-9]+)?)元$',
+      ).firstMatch(item['IMPL_PLAN_PROFILE']?.toString() ?? '');
+      final amount = _perShare(plan?[1]);
+      final ex = _date(item['EX_DIVIDEND_DATE']);
+      final pay = _date(item['PAY_CASH_DATE']);
+      if (ex == null || pay == null || amount == null || pay.isBefore(ex)) {
+        continue;
+      }
+      dates.add(
+        DividendAnnouncement(
+          source: 'Eastmoney F10',
+          sourceUrl:
+              'https://emweb.securities.eastmoney.com/PC_HSF10/BonusFinancing/Index?type=web&code=$exchange$symbol',
+          fetchedAt: now,
+          symbol: symbol,
+          exDate: ex,
+          paymentDate: pay,
+          declaredDate: _date(item['NOTICE_DATE']),
+          recordDate: _date(item['EQUITY_RECORD_DATE']),
+          amount: amount,
+          currency: 'CNY',
+        ),
+      );
+    }
+    return dates;
   }
 
   Future<List<DividendAnnouncement>> _eastMoney(
@@ -507,7 +828,8 @@ class DividendAnnouncementService {
     if (response.statusCode != 200) {
       throw const FormatException('Eastmoney unavailable');
     }
-    final json = jsonDecode(response.body) as Map<String, dynamic>;
+    final json =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     if (json['success'] != true) {
       throw const FormatException('Eastmoney rejected query');
     }
@@ -535,7 +857,8 @@ class DividendAnnouncementService {
       }
       final exDate = _date(row['EX_DIVIDEND_DATE']);
       final payDate = hk ? _date(row['DIVIDEND_DATE']) : _date(row['PAY_DATE']);
-      if (exDate == null && payDate == null) continue;
+      final record = _date(row['EQUITY_RECORD_DATE']);
+      final declared = _date(row['NOTICE_DATE']);
       double? amount;
       String? currency;
       final description = row['PLAN_EXPLAIN'] as String?;
@@ -554,9 +877,15 @@ class DividendAnnouncementService {
         }
       } else {
         // 东方财富现金分红字段单位为每十股，不是每股。
-        final perTen = _number(row['PRETAX_BONUS_RMB']);
-        amount = perTen == null ? null : perTen / 10;
+        amount = _perShare(row['PRETAX_BONUS_RMB']);
         currency = 'CNY';
+      }
+      if (exDate == null &&
+          payDate == null &&
+          ((declared == null && record == null) ||
+              amount == null ||
+              amount <= 0)) {
+        continue;
       }
       result.add(
         DividendAnnouncement(
@@ -568,7 +897,8 @@ class DividendAnnouncementService {
           fetchedAt: fetchedAt,
           exDate: exDate,
           paymentDate: payDate,
-          declaredDate: _date(row['NOTICE_DATE']),
+          recordDate: record,
+          declaredDate: declared,
           amount: amount,
           currency: currency,
           description: description,

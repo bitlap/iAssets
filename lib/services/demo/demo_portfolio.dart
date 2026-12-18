@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 
 import '../../models/asset_account.dart';
 import '../../models/asset_activity.dart';
@@ -19,6 +20,7 @@ import 'demo_stocks.dart';
 /// can only reach this object, never the user's files or sync services.
 class DemoPortfolio {
   final DateTime now;
+  final dividendEstimatesRevision = ValueNotifier<int>(0);
   final estimates = <String, DividendEstimateOverride>{};
   late StockSnapshot _stocks;
   final int seed;

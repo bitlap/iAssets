@@ -214,6 +214,7 @@ List<DividendAnnouncement> _vanguardRows(
           row['exDividendDate'],
           row['payableDate'],
           row['share'],
+          record: row['recordDate'],
         ),
   ];
 }
@@ -232,18 +233,23 @@ DividendAnnouncement? _income(
   DateTime now,
   Object? ex,
   Object? pay,
-  Object? amount,
-) {
+  Object? amount, {
+  Object? record,
+}) {
   final value = double.tryParse(
     amount.toString().replaceFirst(RegExp(r'^\$'), ''),
   );
-  final payment = _date(pay), exDate = _date(ex);
+  final payment = _date(pay), exDate = _date(ex), recordDate = _date(record);
+  // 允许来源缺值，但不把明确给出的非法日期解释为缺值。
+  bool malformed(Object? raw, DateTime? parsed) =>
+      parsed == null && raw != null && raw.toString().trim().isNotEmpty;
   if (value == null ||
       !value.isFinite ||
       value <= 0 ||
-      payment == null ||
-      (exDate == null && source != 'Vanguard') ||
-      (exDate != null && exDate.isAfter(payment))) {
+      malformed(ex, exDate) ||
+      malformed(pay, payment) ||
+      (payment == null && exDate == null && recordDate == null) ||
+      (payment != null && exDate != null && exDate.isAfter(payment))) {
     return null;
   }
   return DividendAnnouncement(
@@ -253,6 +259,7 @@ DividendAnnouncement? _income(
     fetchedAt: now,
     exDate: exDate,
     paymentDate: payment,
+    recordDate: recordDate,
     amount: value,
     currency: 'USD',
   );

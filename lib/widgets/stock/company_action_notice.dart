@@ -17,7 +17,8 @@ String corporateActionRatio(CorporateAction event) {
 
 class CompanyActionItem {
   final String id, title, subtitle;
-  final bool compactDividend;
+  final bool compactDividend, manuallyAdjusted;
+  final String? shortTitle;
   final DateTime date;
   final IconData icon;
   final Color color;
@@ -32,7 +33,9 @@ class CompanyActionItem {
     required this.icon,
     required this.color,
     required this.onTap,
+    this.shortTitle,
     this.compactDividend = false,
+    this.manuallyAdjusted = false,
     this.onDismiss,
     this.split,
   });
@@ -55,30 +58,50 @@ class CompanyActionItem {
   );
   factory CompanyActionItem.forDividend(
     DividendAnnouncement event,
-    VoidCallback onTap,
-  ) => CompanyActionItem(
-    id: 'dividend/${event.id}',
-    compactDividend: event.announcementConfirmed && event.hasCashAmount,
-    title: event.displayAmount != null
-        ? '${L10n.t('dividendAmountLabel')} · ${dividendPerShareText(event)}'
-        : L10n.t('opDividend'),
-    subtitle:
-        '${L10n.t(event.paymentDate != null ? 'analysisPaymentDate' : 'analysisExDate')} · ${AppDateTime.date(event.calendarDate!)}${event.announcementConfirmed ? '' : ' · ${L10n.t('analysisUnverified')}'}',
-    date: event.calendarDate!,
-    icon: Icons.payments_outlined,
-    color: AppColors.accent,
-    onTap: onTap,
-  );
+    VoidCallback onTap, {
+    DividendEstimateOverride? estimate,
+  }) {
+    final projection = DividendProjection(event, estimate);
+    final price = projection.perShareText();
+    return CompanyActionItem(
+      id: 'dividend/${event.id}',
+      compactDividend: true,
+      manuallyAdjusted: projection.manual,
+      title: price != null
+          ? '${L10n.t('dividendAmountLabel')} · $price'
+          : L10n.t('opDividend'),
+      shortTitle: price == null
+          ? null
+          : "${L10n.t('recordsDivAmountPerShare')} $price",
+      subtitle:
+          "${L10n.t(switch (event) {
+            DividendAnnouncement(paymentDate: != null) => 'analysisPaymentDate',
+            DividendAnnouncement(exDate: != null) => 'analysisExDate',
+            DividendAnnouncement(declaredDate: != null) => 'analysisDeclaredDate',
+            _ => 'analysisRecordDate',
+          })} · ${AppDateTime.date(event.noticeDate!)}",
+      date: event.noticeDate!,
+      icon: Icons.payments_outlined,
+      color: AppColors.accent,
+      onTap: onTap,
+    );
+  }
 }
 
 class CompanyActionNotice extends StatelessWidget {
   final CompanyActionItem item;
-  final bool compact;
-  const CompanyActionNotice({
-    super.key,
-    required this.item,
-    this.compact = false,
-  });
+  final String? compactTitle;
+
+  // 横滑容器也使用这些尺寸测量文字，给日期换行和手动校正标记留足空间。
+  static const dividendPadding = EdgeInsets.symmetric(
+    horizontal: 8,
+    vertical: 6,
+  );
+  static const editSize = 14.0, arrowSize = 16.0;
+  static TextStyle get dividendStyle =>
+      TextStyles.caption.copyWith(fontWeight: FontWeight.w600);
+
+  const CompanyActionNotice({super.key, required this.item, this.compactTitle});
   @override
   Widget build(BuildContext context) => Material(
     color: item.color.withValues(alpha: AppColors.isDark ? .10 : .07),
@@ -86,32 +109,46 @@ class CompanyActionNotice extends StatelessWidget {
     child: InkWell(
       borderRadius: BorderRadius.circular(10),
       onTap: item.onTap,
-      child: compact
+      child: item.compactDividend
           ? ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 44),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: dividendPadding,
                 child: Row(
                   children: [
+                    if (item.manuallyAdjusted)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          end: AppLayout.listItemGap,
+                        ),
+                        child: Icon(
+                          Icons.edit_outlined,
+                          size: editSize,
+                          color: item.color,
+                          semanticLabel: L10n.t('analysisManuallyAdjusted'),
+                        ),
+                      ),
                     Expanded(
                       child: Wrap(
-                        spacing: 8,
-                        runSpacing: 2,
+                        spacing: AppLayout.sectionGap,
+                        runSpacing: AppLayout.listItemGap,
                         alignment: WrapAlignment.spaceBetween,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            item.title,
-                            style: TextStyles.caption.copyWith(
-                              color: item.color,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            compactTitle ?? item.title,
+                            semanticsLabel: item.title,
+                            style: dividendStyle.copyWith(color: item.color),
                           ),
                           Text(item.subtitle, style: TextStyles.caption),
                         ],
                       ),
                     ),
-                    Icon(Icons.chevron_right, size: 16, color: item.color),
+                    Icon(
+                      Icons.chevron_right,
+                      size: arrowSize,
+                      color: item.color,
+                    ),
                   ],
                 ),
               ),

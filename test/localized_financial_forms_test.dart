@@ -277,6 +277,16 @@ void main() {
     await tester.pumpWidget(
       host(
         DividendEstimateSheet(
+          row: DividendAnnouncement(
+            symbol: 'PEP',
+            source: 'Nasdaq',
+            sourceUrl: 'https://www.nasdaq.com/',
+            fetchedAt: DateTime(2026, 12, 18),
+            amount: 0.325641,
+            currency: 'USD',
+          ),
+          stockCurrency: 'USD',
+          referenceShares: 10,
           initial: const DividendEstimateOverride(
             shares: 10.123456789,
             taxRate: .07,
@@ -290,11 +300,11 @@ void main() {
     await tester.pumpAndSettle();
     final fields = find.byType(TextField);
     expect(
-      tester.widget<TextField>(fields.first).controller!.text,
+      tester.widget<TextField>(fields.at(1)).controller!.text,
       '10.123456789',
     );
     expect(tester.widget<TextField>(fields.last).controller!.text, '7');
-    await tester.enterText(fields.first, '11.123456789');
+    await tester.enterText(fields.at(1), '11.123456789');
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text(AppConfig.btnSave));
     await tester.tap(find.text(AppConfig.btnSave));

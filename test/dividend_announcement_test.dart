@@ -190,6 +190,15 @@ void main() {
     expect(rows.first.paymentDate, isNull);
     expect(rows.first.exDate, DateTime(2026, 6, 26));
     final json = fixture('east-cn');
+    json['result']['data'][0]['PRETAX_BONUS_RMB'] = 10.13;
+    final precise = DividendAnnouncementService.parseEastMoney(
+      json,
+      symbol: '600519',
+      hk: false,
+      fetchedAt: now,
+    ).first;
+    expect(precise.amount, 1.013);
+    expect(dividendPerShareText(precise, exact: true), endsWith('1.013'));
     json['result']['data'][0]['ASSIGN_PROGRESS'] = '董事会预案';
     expect(
       DividendAnnouncementService.parseEastMoney(
@@ -242,6 +251,48 @@ void main() {
       ),
       isEmpty,
     );
+  });
+  test('缺除息日时保留派息日、公告日或登记日，过滤无日期记录', () {
+    final json = fixture('nasdaq-aapl');
+    final row = json['data']['dividends']['rows'][0];
+    final noEx = {...row as Map, 'exOrEffDate': 'N/A'};
+    final noPay = {...noEx, 'paymentDate': null};
+    final noDeclaration = {...noPay, 'declarationDate': null};
+    json['data']['dividends']['rows'] = [
+      noEx,
+      noPay,
+      noDeclaration,
+      {...noDeclaration, 'recordDate': null},
+    ];
+    final rows = DividendAnnouncementService.parseNasdaq(
+      json,
+      symbol: 'AAPL',
+      fetchedAt: DateTime(2026, 12, 18),
+    );
+    expect(rows.map((r) => r.noticeDate), [
+      DateTime(2026, 11, 16),
+      DateTime(2026, 11, 2),
+      DateTime(2026, 11, 12),
+    ]);
+    expect(rows.map((r) => r.id).toSet(), hasLength(3));
+    expect(rows.skip(1).every((r) => r.calendarDate == null), isTrue);
+    final cn = fixture('east-cn');
+    cn['result']['data'] = [
+      {
+        ...cn['result']['data'][0] as Map,
+        'PAY_DATE': null,
+        'EX_DIVIDEND_DATE': null,
+        'NOTICE_DATE': '2026-06-20',
+      },
+    ];
+    final notice = DividendAnnouncementService.parseEastMoney(
+      cn,
+      symbol: '600519',
+      hk: false,
+      fetchedAt: now,
+    ).single;
+    expect(notice.calendarDate, isNull);
+    expect(notice.noticeDate, DateTime(2026, 6, 20));
   });
   test('Yahoo核对证券身份及本期除息日，不能用年化金额推算', () {
     final html = File(
@@ -365,7 +416,8 @@ void main() {
     );
     addTearDown(service.dispose);
     expect((await service.fetch(stock())).announcements.single.amount, .53);
-    expect(uris.last.host, 'finance.yahoo.com');
+    expect(uris.where((uri) => uri.host == 'finance.yahoo.com'), hasLength(1));
+    expect(uris.last.path, '/api/calendar/dividends');
     expect(
       uris.any(
         (u) => u.path.contains('crumb') || u.path.contains('quoteSummary'),

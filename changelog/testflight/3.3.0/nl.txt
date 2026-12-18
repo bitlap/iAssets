@@ -1,5 +1,5 @@
 • Vergelijk de datums, bedragen en bronnen van dividenden van Amerikaanse ETF’s bij aandelen en in de inkomstenkalender. Vernieuw en controleer op dubbele vermeldingen.
-• Open een dividend met het teken ≈ en controleer of het geschatte bedrag bij het registreren niet automatisch wordt ingevuld.
+• Pas het dividend per aandeel aan en controleer na het vernieuwen of de wijziging behouden blijft. Herstel daarna het bronbedrag. ≈ geeft een schatting aan.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

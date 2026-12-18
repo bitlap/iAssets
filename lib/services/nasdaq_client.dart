@@ -13,12 +13,17 @@ class NasdaqClient {
   Future<Map<String, dynamic>> get(
     String path, {
     String? assetClass,
+    String? date,
     Duration timeout = budget,
   }) => _data.read<Map<String, dynamic>>(
     Uri.https(
       'api.nasdaq.com',
       path,
-      assetClass == null ? null : {'assetclass': assetClass},
+      date != null
+          ? {'date': date}
+          : assetClass == null
+          ? null
+          : {'assetclass': assetClass},
     ),
     timeout: timeout,
     accept: 'application/json',

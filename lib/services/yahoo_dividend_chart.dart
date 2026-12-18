@@ -7,7 +7,7 @@ import '../models/dividend_announcement.dart';
 import 'public_data_client.dart';
 import 'public_request_queue.dart';
 
-/// 仅作美股 ETF 派息的最后备用源。股票页与收入日历共用调用方的服务实例。
+/// 补查美股 ETF 的除息日和参考金额。股票页与收入日历共用调用方的服务实例。
 class YahooDividendChart {
   static const source = 'Yahoo Chart';
   final PublicDataClient _data;

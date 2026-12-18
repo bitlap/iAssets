@@ -74,6 +74,7 @@ class SettingsService {
     if (hasPendingWrites || generation != _generation) return false;
     _cache = _copy(data)..remove(_retiredKeepStockKey);
     _persisted = _copy(_cache!);
+    dividendEstimatesRevision.value++;
     return true;
   }
 
@@ -403,6 +404,8 @@ class SettingsService {
     return _copy(await _load());
   }
 
+  static final dividendEstimatesRevision = ValueNotifier<int>(0);
+
   /// 随设置导出及同步，公告缓存不混入用户的实际股息记录。
   static Future<Map<String, DividendEstimateOverride>>
   getDividendEstimates() async {
@@ -424,20 +427,30 @@ class SettingsService {
 
   static Future<void> setDividendEstimate(
     String id,
-    DividendEstimateOverride value,
-  ) async {
+    DividendEstimateOverride value, {
+    String? previousId,
+  }) async {
     if (!value.isValid) {
       throw const FormatException('Invalid dividend estimate');
     }
     final settings = await _load();
     final before = settings['dividend_estimates'];
-    settings['dividend_estimates'] = {...?before as Map?, id: value.toJson()};
+    final next = {...?before as Map?};
+    // 只有派息日的旧公告补齐除息日后迁移旧键，恢复时不能让旧值再次生效。
+    if (previousId != null) next.remove(previousId);
+    if (value.isEmpty) {
+      next.remove(id);
+    } else {
+      next[id] = value.toJson();
+    }
+    settings['dividend_estimates'] = next;
     try {
       await _save(requireSuccess: true);
     } catch (_) {
       settings['dividend_estimates'] = before;
       rethrow;
     }
+    dividendEstimatesRevision.value++;
   }
 
   /// 用 Map 批量更新设置
@@ -446,5 +459,8 @@ class SettingsService {
     settings.addAll(data);
     settings.remove(_retiredKeepStockKey);
     await _save();
+    if (data.containsKey('dividend_estimates')) {
+      dividendEstimatesRevision.value++;
+    }
   }
 }

@@ -118,7 +118,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     _tax = record?.taxRate ?? .1;
     _price = TextEditingController(
       text: _dividend
-          ? record == null
+          ? record == null ||
+                    (widget.initialDividend != null && record.amount == 0)
                 ? ''
                 : CurrencyUtil.formatInput(record.amount)
           : widget.stock.currentPrice > 0
@@ -190,15 +191,18 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     setState(() {});
   }
 
+  bool get _futureReceipt =>
+      _dividend &&
+      widget.initialDividend != null &&
+      DateUtils.dateOnly(_date).isAfter(DateUtils.dateOnly(DateTime.now()));
+
   String? get _error {
     if (_dividend &&
         _received.text.trim().isNotEmpty &&
         (_actualReceived == null || _actualReceived! < 0)) {
       return StockConfig.editInvalidInput;
     }
-    if (_dividend &&
-        widget.initialDividend != null &&
-        DateUtils.dateOnly(_date).isAfter(DateUtils.dateOnly(DateTime.now()))) {
+    if (_futureReceipt) {
       return L10n.t('analysisReceiptDateError');
     }
     if (_p == null || _p! <= 0 || _q == null || _q! <= 0) {
@@ -412,6 +416,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                         if (_dividend)
                           AppFormFieldGroup(
                             label: StockConfig.dividendDateLabel,
+                            helper: _futureReceipt
+                                ? L10n.t('analysisReceiptDateError')
+                                : null,
                             child: InkWell(
                               borderRadius: BorderRadius.circular(12),
                               onTap: () async {
@@ -643,7 +650,10 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           style: TextStyles.caption,
                         ),
                       ),
-                    if ((_submitted || widget.initialDividend != null) &&
+                    if ((_submitted ||
+                            (widget.initialDividend != null &&
+                                _price.text.isNotEmpty)) &&
+                        !_futureReceipt &&
                         _error != null)
                       Padding(
                         padding: const EdgeInsets.only(

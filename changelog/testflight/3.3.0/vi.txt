@@ -1,5 +1,5 @@
 • So sánh ngày, số tiền và nguồn cổ tức của các ETF Mỹ ở trang cổ phiếu và lịch thu nhập. Làm mới và kiểm tra xem có bản ghi trùng lặp không.
-• Mở cổ tức có dấu ≈ và kiểm tra để đảm bảo số tiền ước tính không được tự động điền khi ghi nhận.
+• Chỉnh cổ tức trên mỗi cổ phiếu và kiểm tra xem thay đổi có được giữ lại sau khi làm mới không. Sau đó khôi phục số tiền từ nguồn. Dấu ≈ chỉ số tiền ước tính.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

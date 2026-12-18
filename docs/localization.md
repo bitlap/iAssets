@@ -113,6 +113,44 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 | `zh_Hant` | 1股 | [台湾证券交易所](https://www.twse.com.tw/zh/products/system/trading.html) |
 | `zh` | 100股 | [上海证券交易所](https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml) |
 
+### 股票派息提醒的股权登记日
+
+2026-12-18 核对了下表各语言的派息说明、交易所日程或公司公告。表中术语对应股东名册确定派息资格的日期。股票提醒只有在派息日、除息日、公告日均缺失时，才用 `analysisRecordDate` 标注来源明示的 `recordDate`，不能据此推算除息或到账。日期按 App 语言显示。详情的 `analysisViewSource` 表示查看数据提供方的页面，避免将英文 “Open source” 误读为开源软件。
+
+| 语言 | 股权登记日 | 用语依据 |
+| --- | --- | --- |
+| `ar` | تاريخ الاستحقاق | [saudiexchange.sa](https://www.saudiexchange.sa/Resources/fsPdf/444_0_2026-03-31_16-19-07_Ar.pdf#page=69) |
+| `bn` | রেকর্ড তারিখ | [dse.com.bd](https://www.dse.com.bd/bn/corporate-actions) |
+| `cs` | Rozhodný den | [fio.cz](https://www.fio.cz/zpravodajstvi/odborne-clanky/212322-dividendovy-expres-jak-ziskat-dividendu-jak-casto-je-vyplacena) |
+| `da` | Registreringsdato | [nordea.com](https://www.nordea.com/da/investorer) |
+| `de` | Nachweisstichtag | [wienerborse.at](https://www.wienerborse.at/wissen/finanzinstrumente/aktien/dividendenberechtigt/) |
+| `el` | Ημερομηνία καταγραφής | [degiro.gr](https://www.degiro.gr/helpdesk/platforma-synallagon/hartofylakio-moy/pos-mporo-na-tyho-mias-eperhomenis-pliromis-merismatos) |
+| `en` | Record date | [investor.gov](https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and) |
+| `es` | Fecha de registro | [r4.com](https://www.r4.com/centro-de-ayuda/articulo/como-funciona-el-cobro-de-dividendos) |
+| `fi` | Täsmäytyspäivä | [nordnet.fi](https://www.nordnet.fi/faq/yhtiotapahtumat-ja-osingot/osingot/osingonmaksut-kenella-on-oikeus-osinkoon) |
+| `fr` | Date d’enregistrement | [pernod-ricard.com](https://www.pernod-ricard.com/sites/default/files/inline-files/Q%26A%20-%20dividende%20en%20actions1.pdf#page=2) |
+| `he` | היום הקובע | [mayafiles.tase.co.il](https://mayafiles.tase.co.il/reports/1623001-1624000/E1623472.pdf#page=1) |
+| `hi` | रिकॉर्ड तिथि | [idbi.bank.in](https://www.idbi.bank.in/hindi/pdf/Tax-on-Dividend-Payouts.pdf#page=1) |
+| `id` | Tanggal pencatatan | [bankbba.co.id](https://www.bankbba.co.id/bumiarta/id/kebijakandividen) |
+| `it` | Data di registrazione | [help.mintos.com](https://help.mintos.com/hc/it/articles/51723311300113-Come-funzionano-i-dividendi-delle-azioni) |
+| `ja` | 権利確定日 | [faq.mizuho-sc.com](https://faq.mizuho-sc.com/faq/show/5047?site_domain=default) |
+| `ko` | 배당기준일 | [ktb.co.kr](https://www.ktb.co.kr/customer/task/bizDividend.jsp) |
+| `ms` | Tarikh rekod | [ifcmarkets.my](https://www.ifcmarkets.my/trading-instruments/stock-dividends/lloy) |
+| `nb` | Registreringsdato | [aksje.net](https://aksje.net/articles/utbytteaksjer-oslo-bors) |
+| `nl` | Registratiedatum | [brokers.nl](https://brokers.nl/kennisbank/dividend/) |
+| `pl` | Dzień dywidendy | [aliorbank.pl](https://www.aliorbank.pl/dodatkowe-informacje/relacje-inwestorskie/dywidenda.html) |
+| `pt_br` | Data de registro | [borainvestir.b3.com.br](https://borainvestir.b3.com.br/tipos-de-investimentos/saiba-tudo-sobre-dividendos-como-receber-esse-dinheiro/) |
+| `pt_pt` | Data de registo | [santander.pt](https://www.santander.pt/investimentos/bolsas-e-mercados/curso-mercados-financeiros) |
+| `ro` | Data de înregistrare | [bvb.ro](https://bvb.ro/info/Raportari/APP/APP_20230411104312_Raport-Anual-2022-APP-ANEXE.pdf#page=16) |
+| `ru` | Дата закрытия реестра | [fs.moex.com](https://fs.moex.com/f/23697/prezentacija-dividendnaja-popravka-i-fanding-v-v.pdf#page=7) |
+| `sv` | Avstämningsdag | [nordea.se](https://www.nordea.se/privat/produkter/spara-investera/aktier/aktieutdelning.html) |
+| `th` | วันกำหนดรายชื่อผู้ถือหุ้น | [scb.co.th](https://www.scb.co.th/th/personal-banking/stories/grow-your-wealth/what-is-dividend) |
+| `tr` | Kayıt tarihi | [getmidas.com](https://www.getmidas.com/midas-akademi/temettu-nedir/) |
+| `uk` | Дата фіксації реєстру | [brokerchooser.com](https://brokerchooser.com/uk/education/stocks/dividend-stocks-in-italy) |
+| `vi` | Ngày đăng ký cuối cùng | [vsdc.vn](https://vsdc.vn/vi/ad/201621) |
+| `zh` | 股权登记日 | [big5.sse.com.cn](https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-20/600663_20261120_6MNZ.pdf#page=2) |
+| `zh_hant` | 股權登記日 | [hk.usmartglobal.com](https://hk.usmartglobal.com/zh-cn/helpframe/103/detail/10217) |
+
 ### 派息登记
 
 选股弹窗、新增表单与平仓补记入口共用 `dividendAddTitle`。中文按「添加派息记录」「保存记录」「已添加派息记录」区分操作、按钮和结果。已有记录仍使用 `dividendEditTitle`。预填公告只提供初始值，保存后才有实收记录。

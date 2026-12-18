@@ -71,6 +71,42 @@ void main() {
     expect(saved!.receivedAmount, isNull);
     expect(saved!.afterTaxAmount, closeTo(.123456 * 10 * .9, 1e-12));
   });
+  testWidgets('公告缺单价时留空，手动输入实际单价后保留精度与关联', (tester) async {
+    L10n.applyLanguage('zh');
+    DividendRecord? saved;
+    await tester.pumpWidget(
+      host(
+        TradeEntrySheet(
+          stock: stock(),
+          mode: TradeEntryMode.dividend,
+          initialDividend: DividendRecord(
+            date: DateTime.now(),
+            amount: 0,
+            shares: 10,
+            currency: 'USD',
+            announcementId: 'unpriced',
+          ),
+          onDividend: (value) => saved = value,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final price = find.descendant(
+      of: find.byKey(const ValueKey('trade-price-group')),
+      matching: find.byType(TextField),
+    );
+    expect(tester.widget<TextField>(price).controller!.text, isEmpty);
+    expect(find.byKey(const ValueKey('trade-error')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('trade-submit')));
+    await tester.pumpAndSettle();
+    expect(saved, isNull);
+    await tester.enterText(price, '2.7588999');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('trade-submit')));
+    await tester.pumpAndSettle();
+    expect(saved!.amount, 2.7588999);
+    expect(saved!.announcementId, 'unpriced');
+  });
   testWidgets('公告预填不允许把未来派息保存为已到账，实际到账关联保留', (tester) async {
     L10n.applyLanguage('zh');
     final tomorrow = DateTime.now().add(const Duration(days: 1));
@@ -98,7 +134,14 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
     expect(saved, isNull);
-    expect(find.text(L10n.t('analysisReceiptDateError')), findsOneWidget);
+    final warning = find.text(L10n.t('analysisReceiptDateError'));
+    expect(warning, findsOneWidget);
+    expect(
+      tester.getBottomLeft(warning).dy,
+      lessThan(
+        tester.getTopLeft(find.byKey(const ValueKey('trade-price-group'))).dy,
+      ),
+    );
     await tester.pumpWidget(const SizedBox.shrink());
   });
   String enteredPrice(WidgetTester tester) =>

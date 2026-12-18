@@ -5,16 +5,23 @@ import '../../l10n/l10n.dart';
 import '../../config/app_config.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/center_toast.dart';
+import '../../utils/dividend_analysis.dart';
 import '../common/form_sheet.dart';
 import '../common/app_number_field.dart';
 import '../common/app_ui.dart';
 import '../common/detail_panel.dart';
 
 class DividendEstimateSheet extends StatefulWidget {
+  final DividendAnnouncement row;
+  final String stockCurrency;
+  final double? referenceShares;
   final DividendEstimateOverride? initial;
   final Future<void> Function(DividendEstimateOverride) onSave;
   const DividendEstimateSheet({
     super.key,
+    required this.row,
+    required this.stockCurrency,
+    required this.referenceShares,
     required this.initial,
     required this.onSave,
   });
@@ -23,61 +30,131 @@ class DividendEstimateSheet extends StatefulWidget {
 }
 
 class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
+  bool _restored = false;
   String? _saveError;
-  late final shares = TextEditingController(
-    text: widget.initial == null
-        ? ''
-        : CurrencyUtil.formatInput(widget.initial!.shares),
+  late final source = DividendProjection(widget.row, null);
+  late final sourceCurrency = widget.row.currency ?? widget.stockCurrency;
+  late String currency = widget.initial?.currency ?? sourceCurrency;
+  static String input(double? value) =>
+      value == null ? '' : CurrencyUtil.formatInput(value);
+  late final amount = TextEditingController(
+    text: input(widget.initial?.amount ?? source.registerAmount),
   );
-  // 百分比回填只移动小数点，避免 7% 变成 7.000000000000001。
-  late final initialTax = widget.initial == null
+  late final shares = TextEditingController(
+    text: input(widget.initial?.shares ?? widget.referenceShares),
+  );
+  late final initialTax = widget.initial?.taxRate == null
       ? ''
       : Decimal.parse(widget.initial!.taxRate.toString()).shift(2).toString();
   late final tax = TextEditingController(text: initialTax);
   @override
   void initState() {
     super.initState();
-    shares.addListener(_changed);
-    tax.addListener(_changed);
+    for (final field in [amount, shares, tax]) {
+      field.addListener(_changed);
+    }
   }
 
-  void _changed() => setState(() {});
+  void _changed() => setState(() => _saveError = null);
   @override
   void dispose() {
+    amount.dispose();
     shares.dispose();
     tax.dispose();
     super.dispose();
   }
 
+  // 保存和登记复用同一数值类型，避免超长输入在转为 double 时被静默舍入。
+  double? _parse(String text, {int shift = 0}) {
+    if (text.isEmpty) return null;
+    final decimal = Decimal.tryParse(text)?.shift(shift);
+    final value = decimal?.toDouble();
+    if (value == null ||
+        !value.isFinite ||
+        Decimal.parse(value.toString()) != decimal) {
+      return null;
+    }
+    return value;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final q = CurrencyUtil.parseInput(shares.text),
-        t = CurrencyUtil.parseInput(tax.text);
-    final taxRate = tax.text == initialTax
-        ? widget.initial?.taxRate
-        : t == null
-        ? null
-        : t / 100;
-    final valid =
-        q != null &&
-        q >= 0 &&
-        t != null &&
-        t >= 0 &&
-        t <= 100 &&
-        (q != widget.initial?.shares || taxRate != widget.initial?.taxRate);
+    final initial = widget.initial;
+    final price = _parse(amount.text);
+    final q = _parse(shares.text);
+    final rate = _parse(tax.text, shift: -2);
+    final badAmount = amount.text.isNotEmpty && (price == null || price <= 0);
+    final badShares = shares.text.isNotEmpty && (q == null || q < 0);
+    final badRate =
+        tax.text.isNotEmpty && (rate == null || rate < 0 || rate > 1);
+    // 未修改的回填值保持自动更新；已保存的校正不因来源后来恰好相同而丢失。
+    final manual =
+        price != null &&
+        (price != source.registerAmount ||
+            currency != sourceCurrency ||
+            (price == initial?.amount && !_restored));
+    final value = DividendEstimateOverride(
+      amount: manual ? price : null,
+      currency: manual ? currency : null,
+      shares: q == widget.referenceShares && initial?.shares == null ? null : q,
+      taxRate: rate,
+    );
+    final changed =
+        value.amount != initial?.amount ||
+        value.currency != initial?.currency ||
+        value.shares != initial?.shares ||
+        value.taxRate != initial?.taxRate;
+    final error = badAmount
+        ? 'dividendInvalidAmount'
+        : badShares
+        ? 'toastInvalidShares'
+        : badRate
+        ? 'toastInvalidRate'
+        : null;
     return AppSheetForm(
       title: L10n.t('analysisAdjust'),
       confirmText: AppConfig.btnSave,
-      confirmEnabled: valid,
-      errorText: _saveError,
+      confirmEnabled: error == null && changed && value.isValid,
+      errorText: error == null ? _saveError : L10n.t(error),
       fields: [
         AppNumberField(
+          key: const ValueKey('estimate-amount'),
+          controller: amount,
+          hintText: source.approximate
+              ? source.perShareText(exact: true)!
+              : L10n.t('dividendAmountHint'),
+          label: "${L10n.t('dividendAmountLabel')} ($currency)",
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton.icon(
+            onPressed: !manual && !badAmount && price == source.registerAmount
+                ? null
+                : () {
+                    setState(() {
+                      _restored = true;
+                      currency = sourceCurrency;
+                      amount.text = input(source.registerAmount);
+                    });
+                  },
+            icon: const Icon(Icons.restore, size: 16),
+            label: Text(
+              L10n.t('analysisRestoreSource'),
+              textAlign: TextAlign.end,
+            ),
+          ),
+        ),
+        AppNumberField(
+          key: const ValueKey('estimate-shares'),
           controller: shares,
-          hintText: L10n.t('analysisEstimatedShares'),
+          hintText: input(widget.referenceShares).isEmpty
+              ? L10n.t('analysisEstimatedShares')
+              : input(widget.referenceShares),
           label: L10n.t('analysisEstimatedShares'),
         ),
         const SizedBox(height: AppFormSpacing.field),
         AppNumberField(
+          key: const ValueKey('estimate-tax'),
           controller: tax,
           hintText: '0–100',
           label: '${L10n.t('dividendTaxRateLabel')} (%)',
@@ -87,9 +164,7 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
       ],
       onConfirm: () async {
         try {
-          await widget.onSave(
-            DividendEstimateOverride(shares: q!, taxRate: taxRate!),
-          );
+          await widget.onSave(value);
         } catch (error) {
           if (context.mounted) CenterToast.failure(context, error);
           if (mounted) setState(() => _saveError = L10n.t('assetSaveFailed'));

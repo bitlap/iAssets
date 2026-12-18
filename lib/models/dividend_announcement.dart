@@ -2,6 +2,12 @@
 class DividendAnnouncement {
   final String symbol, source, sourceUrl;
   final DateTime? exDate, paymentDate, declaredDate;
+
+  /// 用于跨来源核对或股票卡片的末级日期提示，不能当成除息日。
+  final DateTime? recordDate;
+  final Map<String, String> additionalSources;
+  Map<String, String> get sources => {source: sourceUrl, ...additionalSources};
+  String get sourceLabel => sources.keys.join(' · ');
   final double? amount;
 
   /// 发行人暂估值或数据商提供的近似金额，仅供展示，不用于登记预填、到账匹配或收入统计。
@@ -16,6 +22,8 @@ class DividendAnnouncement {
     required this.sourceUrl,
     required this.fetchedAt,
     this.exDate,
+    this.recordDate,
+    this.additionalSources = const {},
     this.paymentDate,
     this.declaredDate,
     this.amount,
@@ -25,9 +33,26 @@ class DividendAnnouncement {
   });
 
   // 派息日调整仍属同一期；有除息日时不把派息日纳入标识。
-  String get id =>
-      '$symbol/${exDate != null ? 'ex:${exDate!.toIso8601String()}' : 'pay:${paymentDate?.toIso8601String()}'}';
+  String get id {
+    if (exDate != null) return '$symbol/ex:${exDate!.toIso8601String()}';
+    if (paymentId != null) return paymentId!;
+    if (declaredDate != null) {
+      return '$symbol/declared:${declaredDate!.toIso8601String()}';
+    }
+    return '$symbol/record:${recordDate?.toIso8601String()}';
+  }
+
+  // 旧公告可能只有派息日。补齐除息日后仍能识别原登记和估算设置。
+  String? get paymentId => paymentDate == null
+      ? null
+      : '$symbol/pay:${paymentDate!.toIso8601String()}';
+  DividendEstimateOverride? estimateIn(
+    Map<String, DividendEstimateOverride> values,
+  ) => values[id] ?? values[paymentId];
   DateTime? get calendarDate => paymentDate ?? exDate;
+  // 公告和登记仅用于股票提醒，不能作为收入日历中的到账日或除息日。
+  DateTime? get noticeDate => calendarDate ?? declaredDate ?? recordDate;
+
   bool get announcementConfirmed =>
       !isEstimate && declaredDate != null && !declaredDate!.isAfter(fetchedAt);
   bool get hasCashAmount =>
@@ -49,6 +74,8 @@ class DividendAnnouncement {
     'symbol': symbol,
     'source': source,
     'sourceUrl': sourceUrl,
+    if (recordDate != null) 'recordDate': recordDate!.toIso8601String(),
+    if (additionalSources.isNotEmpty) 'additionalSources': additionalSources,
     'fetchedAt': fetchedAt.toIso8601String(),
     'exDate': exDate?.toIso8601String(),
     'paymentDate': paymentDate?.toIso8601String(),
@@ -64,6 +91,10 @@ class DividendAnnouncement {
         symbol: json['symbol'] as String,
         source: json['source'] as String,
         sourceUrl: json['sourceUrl'] as String,
+        recordDate: DateTime.tryParse(json['recordDate'] as String? ?? ''),
+        additionalSources:
+            (json['additionalSources'] as Map?)?.cast<String, String>() ??
+            const {},
         fetchedAt: DateTime.parse(json['fetchedAt'] as String),
         exDate: DateTime.tryParse(json['exDate'] as String? ?? ''),
         paymentDate: DateTime.tryParse(json['paymentDate'] as String? ?? ''),
@@ -90,23 +121,42 @@ class DividendAnnouncementResult {
   });
 }
 
-/// 用户只校正估算股数及税率，不改写供应商公告。实际到账复用股息表单。
+/// 只存用户改过的字段，未改的单价和股数继续跟随数据源和交易历史。
+/// 旧版只保存 shares 和 taxRate。手动单价与当时的原币一起保存。
 class DividendEstimateOverride {
-  final double shares, taxRate;
-  const DividendEstimateOverride({required this.shares, required this.taxRate});
+  final double? shares, taxRate, amount;
+  final String? currency;
+  const DividendEstimateOverride({
+    this.shares,
+    this.taxRate,
+    this.amount,
+    this.currency,
+  });
+  bool get isEmpty => shares == null && taxRate == null && amount == null;
   bool get isValid =>
-      shares.isFinite &&
-      shares >= 0 &&
-      taxRate.isFinite &&
-      taxRate >= 0 &&
-      taxRate <= 1;
-  Map<String, dynamic> toJson() => {'shares': shares, 'taxRate': taxRate};
+      (shares == null || (shares!.isFinite && shares! >= 0)) &&
+      (taxRate == null ||
+          (taxRate!.isFinite && taxRate! >= 0 && taxRate! <= 1)) &&
+      (amount == null
+          ? currency == null
+          : amount!.isFinite &&
+                amount! > 0 &&
+                currency != null &&
+                RegExp(r'^[A-Z]{3}$').hasMatch(currency!));
+  Map<String, dynamic> toJson() => {
+    if (shares != null) 'shares': shares,
+    if (taxRate != null) 'taxRate': taxRate,
+    if (amount != null) 'amount': amount,
+    if (currency != null) 'currency': currency,
+  };
   factory DividendEstimateOverride.fromJson(Map<String, dynamic> json) {
     final result = DividendEstimateOverride(
-      shares: (json['shares'] as num).toDouble(),
-      taxRate: (json['taxRate'] as num).toDouble(),
+      shares: (json['shares'] as num?)?.toDouble(),
+      taxRate: (json['taxRate'] as num?)?.toDouble(),
+      amount: (json['amount'] as num?)?.toDouble(),
+      currency: json['currency'] as String?,
     );
-    if (!result.isValid) {
+    if (result.isEmpty || !result.isValid) {
       throw const FormatException('Invalid dividend estimate');
     }
     return result;
