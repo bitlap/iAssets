@@ -134,6 +134,7 @@ void main() {
       first,
       {...first, 'amount': r'$0.30'},
       {...first, 'amount': r'$0.300012'},
+      {...first, 'amount': r'$0.30'},
     ];
     final service = DividendAnnouncementService(
       client: MockClient((_) async => http.Response(jsonEncode(json), 200)),
@@ -146,7 +147,18 @@ void main() {
     expect(result.announcements.length, 1);
     expect(result.announcements.single.amount, isNull);
     final row = result.announcements.single;
-    expect(row.description, r'$0.27 / $0.30 / $0.300012');
+    expect(row.description, isNull);
+    expect(row.components, [
+      (amount: .27, currency: 'USD'),
+      (amount: .30, currency: 'USD'),
+      (amount: .300012, currency: 'USD'),
+    ]);
+    final restored = DividendAnnouncement.fromJson(row.toJson());
+    expect(restored.components, row.components);
+    final projection = DividendProjection(restored, null);
+    expect(projection.needsAmountReview, isTrue);
+    expect(projection.registerAmount, isNull);
+    expect(projection.gross(100), isNull);
     final rescheduled = DividendAnnouncement(
       symbol: row.symbol,
       source: row.source,

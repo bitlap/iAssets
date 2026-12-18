@@ -1,5 +1,5 @@
 • Compare as datas, os valores e as fontes dos dividendos de ETFs dos EUA em Ações e no calendário de receitas. Atualize e confira se há registros duplicados.
-• Ajuste o dividendo por ação e confirme que a mudança permanece após atualizar. Depois, restaure o valor da fonte. ≈ indica uma estimativa.
+• Se aparecerem vários valores, selecione um ao editar. Confira se a alteração só é aplicada depois de salvar. Valores com ≈ são estimativas.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

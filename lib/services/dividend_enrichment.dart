@@ -52,6 +52,8 @@ class DividendEnrichment {
   ) {
     if ((datesOnly && a.displayAmount == null) ||
         a.source == b.source ||
+        a.hasMultipleAmounts ||
+        b.hasMultipleAmounts ||
         (a.description != null && !a.hasCashAmount) ||
         (b.description != null && !b.hasCashAmount) ||
         _conflict(a.currency, b.currency) ||

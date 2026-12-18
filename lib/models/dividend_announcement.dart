@@ -1,3 +1,6 @@
+/// 同一期内无法确定为完整派息的各笔原币金额，只供核对。
+typedef DividendComponent = ({double amount, String currency});
+
 /// 数据商公开的派息信息，不代表用户已到账，也不直接参与资产计算。
 class DividendAnnouncement {
   final String symbol, source, sourceUrl;
@@ -9,6 +12,8 @@ class DividendAnnouncement {
   Map<String, String> get sources => {source: sourceUrl, ...additionalSources};
   String get sourceLabel => sources.keys.join(' · ');
   final double? amount;
+  final List<DividendComponent> components;
+  bool get hasMultipleAmounts => components.length > 1;
 
   /// 发行人暂估值或数据商提供的近似金额，仅供展示，不用于登记预填、到账匹配或收入统计。
   final double? estimatedAmount;
@@ -24,6 +29,7 @@ class DividendAnnouncement {
     this.exDate,
     this.recordDate,
     this.additionalSources = const {},
+    this.components = const [],
     this.paymentDate,
     this.declaredDate,
     this.amount,
@@ -80,6 +86,11 @@ class DividendAnnouncement {
     'exDate': exDate?.toIso8601String(),
     'paymentDate': paymentDate?.toIso8601String(),
     'declaredDate': declaredDate?.toIso8601String(),
+    if (hasMultipleAmounts)
+      'components': [
+        for (final c in components)
+          {'amount': c.amount, 'currency': c.currency},
+      ],
     'amount': amount,
     if (estimatedAmount != null) 'estimatedAmount': estimatedAmount,
     'currency': currency,
@@ -99,6 +110,13 @@ class DividendAnnouncement {
         exDate: DateTime.tryParse(json['exDate'] as String? ?? ''),
         paymentDate: DateTime.tryParse(json['paymentDate'] as String? ?? ''),
         declaredDate: DateTime.tryParse(json['declaredDate'] as String? ?? ''),
+        components: [
+          for (final c in json['components'] as List? ?? const [])
+            (
+              amount: (c['amount'] as num).toDouble(),
+              currency: c['currency'] as String,
+            ),
+        ],
         amount: (json['amount'] as num?)?.toDouble(),
         estimatedAmount: (json['estimatedAmount'] as num?)?.toDouble(),
         currency: json['currency'] as String?,

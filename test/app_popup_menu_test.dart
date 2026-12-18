@@ -136,6 +136,50 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('优先上弹的长菜单在上方滚动，触发按钮贴近屏幕顶部时向下展开', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    addTearDown(tester.view.reset);
+    for (final top in [200.0, 16.0]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Padding(
+              padding: EdgeInsets.only(top: top),
+              child: const SizedBox.square(
+                dimension: 48,
+                child: Icon(Icons.link),
+              ),
+            ),
+          ),
+        ),
+      );
+      final anchor = find.byIcon(Icons.link);
+      final result = showAppMenu<int>(
+        context: tester.element(anchor),
+        preferAbove: true,
+        constraints: const BoxConstraints.tightFor(width: 140),
+        items: [
+          for (var i = 0; i < 6; i++)
+            PopupMenuItem(value: i, child: Text('来源 $i')),
+        ],
+      );
+      await tester.pumpAndSettle();
+      final bounds = tester.getRect(menu);
+      if (top == 200) {
+        expect(bounds.top, 8);
+        expect(bounds.bottom, top - 4);
+      } else {
+        expect(bounds.top, tester.getRect(anchor).bottom + 4);
+      }
+      await tester.ensureVisible(options.last);
+      await tester.pumpAndSettle();
+      await tester.tap(options.last);
+      await tester.pumpAndSettle();
+      expect(await result, 5);
+    }
+  });
+
   testWidgets('键盘完全盖住触发按钮时，菜单仍留在可见区域', (tester) async {
     await open(tester, top: 400, labels: List.generate(10, (i) => '操作 $i'));
     tester.view.viewInsets = const FakeViewPadding(bottom: 300);

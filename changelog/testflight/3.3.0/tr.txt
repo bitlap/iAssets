@@ -1,5 +1,5 @@
 • Hisseler ekranında ve gelir takviminde ABD ETF’lerinin temettü tarihlerini, tutarlarını ve kaynaklarını karşılaştırın. Yenileyip yinelenen kayıt olup olmadığını kontrol edin.
-• Hisse başına temettüyü değiştirin. Yeniledikten sonra değişikliğin korunduğunu doğrulayın ve kaynaktaki tutarı geri yükleyin. ≈ tahmini tutarı belirtir.
+• Birden fazla tutar görünüyorsa düzenleme sırasında birini seçin. Değişikliğin yalnızca kaydettikten sonra uygulandığını kontrol edin. ≈ işaretli tutarlar tahminidir.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

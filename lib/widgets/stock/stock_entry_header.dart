@@ -13,11 +13,13 @@ import 'stock_logo.dart';
 class StockEntryHeader extends StatelessWidget {
   final StockModel stock;
   final String? currency;
+  final Color? currencyColor;
   final bool showShares;
   const StockEntryHeader({
     super.key,
     required this.stock,
     this.currency,
+    this.currencyColor,
     this.showShares = true,
   });
   @override
@@ -55,7 +57,10 @@ class StockEntryHeader extends StatelessWidget {
                     color: StockStyle.marketColor(stock.marketType),
                   ),
                 ),
-                Text(currency ?? stock.currency, style: TextStyles.caption),
+                Text(
+                  currency ?? stock.currency,
+                  style: TextStyles.caption.copyWith(color: currencyColor),
+                ),
               ],
             ),
           ],

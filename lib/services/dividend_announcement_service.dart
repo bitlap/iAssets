@@ -380,6 +380,7 @@ class DividendAnnouncementService {
         first.paymentDate != null;
     if (!yahooChecked &&
         !chartFirst &&
+        !first.hasMultipleAmounts &&
         (first.description == null || first.hasCashAmount) &&
         (first.paymentDate == null ||
             !first.hasCashAmount ||
@@ -396,6 +397,7 @@ class DividendAnnouncementService {
                       r.recordDate != null &&
                       r.hasCashAmount) ||
                   (r.exDate != null &&
+                      !r.hasMultipleAmounts &&
                       r.description == null &&
                       r.displayAmount == null),
             )) {
@@ -562,36 +564,56 @@ class DividendAnnouncementService {
 
   DividendAnnouncementResult _result(List<DividendAnnouncement> rows) {
     // 只保留可定位日期的有效事件；相同来源重复返回时只展示一次。
-    final unique = <String, DividendAnnouncement>{};
+    final grouped = <String, List<DividendAnnouncement>>{};
     for (final row in rows) {
-      if (row.noticeDate == null) continue;
-      final previous = unique[row.id];
-      if (previous != null &&
-          (previous.amount != row.amount ||
-              previous.currency != row.currency ||
-              previous.paymentDate != row.paymentDate)) {
-        // 同期数据冲突或包含不同现金组成时，不丢掉一项后冒充完整金额。
-        unique[row.id] = DividendAnnouncement(
+      if (row.noticeDate != null) (grouped[row.id] ??= []).add(row);
+    }
+    final unique = <DividendAnnouncement>[];
+    for (final group in grouped.values) {
+      final first = group.first;
+      final samePayment = group.every(
+        (r) => r.paymentDate == first.paymentDate,
+      );
+      final sameCurrency = group.every((r) => r.currency == first.currency);
+      if (samePayment &&
+          sameCurrency &&
+          group.every((r) => r.amount == first.amount)) {
+        unique.add(first);
+        continue;
+      }
+      // 同期可能有多笔现金组成。只展示可核对的原币金额，不选取或合计。
+      final amounts = <DividendComponent>{
+        for (final r in group) ...[
+          ...r.components,
+          if (r.hasCashAmount) (amount: r.amount!, currency: r.currency!),
+        ],
+      };
+      final row = group.last;
+      final descriptions = {
+        for (final r in group)
+          if (r.description != null ||
+              !r.hasCashAmount && !r.hasMultipleAmounts ||
+              amounts.length < 2)
+            _component(r),
+      };
+      unique.add(
+        DividendAnnouncement(
           symbol: row.symbol,
           source: row.source,
           sourceUrl: row.sourceUrl,
           fetchedAt: row.fetchedAt,
           exDate: row.exDate,
-          paymentDate: previous.paymentDate == row.paymentDate
-              ? row.paymentDate
-              : null,
+          paymentDate: samePayment ? row.paymentDate : null,
           declaredDate: row.declaredDate,
           recordDate: row.recordDate,
-          currency: previous.currency == row.currency ? row.currency : null,
-          description: '${_component(previous)} / ${_component(row)}',
-        );
-      } else {
-        unique.putIfAbsent(row.id, () => row);
-      }
+          currency: sameCurrency ? row.currency : null,
+          components: amounts.length < 2 ? const [] : amounts.toList(),
+          description: descriptions.isEmpty ? null : descriptions.join(' / '),
+        ),
+      );
     }
     return DividendAnnouncementResult(
-      unique.values.toList()
-        ..sort((a, b) => b.noticeDate!.compareTo(a.noticeDate!)),
+      unique..sort((a, b) => b.noticeDate!.compareTo(a.noticeDate!)),
       unique.isEmpty
           ? DividendSourceStatus.empty
           : DividendSourceStatus.available,

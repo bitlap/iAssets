@@ -1,5 +1,5 @@
 • Sammenlign datoer, beløb og kilder for udbytter fra amerikanske ETF’er under aktier og i indkomstkalenderen. Opdater og tjek for dubletter.
-• Ret udbyttet pr. aktie, og tjek, at ændringen bevares efter opdatering. Gendan beløbet fra kilden. ≈ angiver et skøn.
+• Hvis der vises flere beløb, skal du vælge et under redigeringen. Tjek, at ændringen først træder i kraft, når du gemmer. Beløb med ≈ er skøn.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

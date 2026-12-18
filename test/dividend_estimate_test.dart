@@ -5,6 +5,7 @@ import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/dividend_announcement.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/settings_service.dart';
+import 'package:assets/services/privacy_service.dart';
 import 'package:assets/utils/dividend_analysis.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -110,6 +111,73 @@ void main() {
   );
   AppSheetForm form(WidgetTester t) =>
       t.widget<AppSheetForm>(find.byType(AppSheetForm));
+  final multiple = variant({
+    'currency': null,
+    'amount': null,
+    'components': [
+      {'currency': 'USD', 'amount': .123456789123},
+      {'currency': 'HKD', 'amount': .123456789123},
+    ],
+  });
+  testWidgets('多个金额按原币和完整精度填入，切换与编辑不保存，确认保留股数和税率', (t) async {
+    final hidden = PrivacyService.instance.hideAmounts;
+    final previous = hidden.value;
+    addTearDown(() => hidden.value = previous);
+    hidden.value = true;
+    DividendEstimateOverride? saved;
+    await t.pumpWidget(
+      host(
+        DividendEstimateSheet(
+          row: multiple,
+          stockCurrency: 'CNY',
+          referenceShares: 10,
+          initial: const DividendEstimateOverride(shares: 12.34, taxRate: .075),
+          onSave: (value) async {
+            saved = value;
+          },
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    String text(String name) =>
+        t.widget<TextField>(field(name)).controller!.text;
+    expect(find.textContaining('0.123456789123'), findsNothing);
+    expect(find.text(L10n.t('analysisTapToFill')), findsNothing);
+    expect(text('amount'), isEmpty);
+    expect(form(t).confirmEnabled, isFalse);
+    hidden.value = false;
+    await t.pumpAndSettle();
+    for (final code in ['HKD', 'USD']) {
+      await t.tap(find.text('$code 0.123456789123'));
+      await t.pumpAndSettle();
+      expect(text('amount'), '0.123456789123');
+      expect(
+        find.text("${L10n.t('dividendAmountLabel')} ($code)"),
+        findsOneWidget,
+      );
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+      expect(form(t).confirmEnabled, isTrue);
+      expect(saved, isNull);
+    }
+    await t.enterText(field('amount'), '0.23456789123');
+    await t.pumpAndSettle();
+    expect(find.byIcon(Icons.check_rounded), findsNothing);
+    await t.tap(find.text(L10n.t('analysisRestoreSource')));
+    await t.pumpAndSettle();
+    expect(text('amount'), isEmpty);
+    expect(form(t).confirmEnabled, isFalse);
+    await t.tap(find.text('HKD 0.123456789123'));
+    await t.pumpAndSettle();
+    expect(saved, isNull);
+    await form(t).onConfirm();
+    expect(saved!.amount, .123456789123);
+    expect(saved!.currency, 'HKD');
+    expect(saved!.shares, 12.34);
+    expect(saved!.taxRate, .075);
+    expect(multiple.amount, isNull);
+    expect(multiple.announcementConfirmed, isTrue);
+  });
+
   testWidgets('单价单独补填或校正，拒绝静默截断，恢复单价保留股数和税率', (t) async {
     L10n.applyLanguage('zh');
     DividendEstimateOverride? saved;
@@ -225,6 +293,10 @@ void main() {
     for (final lang in L10n.languages.keys) {
       L10n.applyLanguage(lang);
       for (final k in [
+        'analysisNoDeclaredDate',
+        'analysisReferenceOnly',
+        'analysisAmountReview',
+        'analysisTapToFill',
         'analysisManuallyAdjusted',
         'analysisSourceAmount',
         'analysisRestoreSource',
@@ -242,7 +314,7 @@ void main() {
           host(
             DividendEstimateSheet(
               key: UniqueKey(),
-              row: row,
+              row: multiple,
               stockCurrency: 'USD',
               referenceShares: 10,
               initial: manual,
@@ -253,6 +325,8 @@ void main() {
         );
         await t.pumpAndSettle();
         expect(find.text(L10n.t('analysisRestoreSource')), findsOneWidget);
+        expect(find.text(L10n.t('analysisTapToFill')), findsOneWidget);
+        expect(find.byIcon(Icons.check_rounded), findsOneWidget);
         expect(t.takeException(), isNull, reason: lang);
         await t.pumpWidget(
           host(CompanyActionCarousel(items: [item]), theme: theme),

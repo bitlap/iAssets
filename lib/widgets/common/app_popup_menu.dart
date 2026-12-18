@@ -11,6 +11,7 @@ Future<T?> showAppMenu<T>({
   required BuildContext context,
   required List<PopupMenuEntry<T>> items,
   required BoxConstraints constraints,
+  bool preferAbove = false,
   EdgeInsetsGeometry menuPadding = const EdgeInsets.symmetric(vertical: 8),
 }) {
   final button = context.findRenderObject()! as RenderBox;
@@ -70,7 +71,12 @@ Future<T?> showAppMenu<T>({
               (media.padding + media.viewInsets + const EdgeInsets.all(8))
                   .deflateRect(Offset.zero & bounds.biggest);
           return CustomSingleChildLayout(
-            delegate: _MenuLayout(lastAnchor, safe, Directionality.of(context)),
+            delegate: _MenuLayout(
+              lastAnchor,
+              safe,
+              Directionality.of(context),
+              preferAbove,
+            ),
             child: menu,
           );
         },
@@ -83,18 +89,25 @@ class _MenuLayout extends SingleChildLayoutDelegate {
   final Rect anchor;
   final Rect safe;
   final TextDirection direction;
+  final bool preferAbove;
   static const gap = 4.0;
 
-  const _MenuLayout(this.anchor, this.safe, this.direction);
+  const _MenuLayout(this.anchor, this.safe, this.direction, this.preferAbove);
 
   double get above => math.max(0, anchor.top - gap - safe.top);
   double get below => math.max(0, safe.bottom - anchor.bottom - gap);
+
+  // 触发按钮下有固定操作栏时，长菜单在上方滚动。上方连一项都放不下时才回退。
+  bool get useAbove => preferAbove && above >= kMinInteractiveDimension;
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
       BoxConstraints(
         maxWidth: math.max(0, safe.width),
-        maxHeight: math.max(0, math.min(safe.height, math.max(above, below))),
+        maxHeight: math.max(
+          0,
+          math.min(safe.height, useAbove ? above : math.max(above, below)),
+        ),
       );
 
   @override
@@ -103,7 +116,7 @@ class _MenuLayout extends SingleChildLayoutDelegate {
         ? direction == TextDirection.rtl
         : anchor.center.dx > safe.center.dx;
     final x = alignRight ? anchor.right - childSize.width : anchor.left;
-    final y = childSize.height <= below
+    final y = !useAbove && childSize.height <= below
         ? anchor.bottom + gap
         : anchor.top - gap - childSize.height;
     return Offset(
@@ -116,7 +129,8 @@ class _MenuLayout extends SingleChildLayoutDelegate {
   bool shouldRelayout(_MenuLayout oldDelegate) =>
       anchor != oldDelegate.anchor ||
       safe != oldDelegate.safe ||
-      direction != oldDelegate.direction;
+      direction != oldDelegate.direction ||
+      preferAbove != oldDelegate.preferAbove;
 }
 
 class AppPopupMenuButton<T> extends StatelessWidget {
