@@ -4,6 +4,8 @@
 
 ## 版本与状态
 
+3.3.0（79）的仓库展示图已更新为同一组演示数据，覆盖简中、繁中和英文的 iPhone 与 iPad。重点核对资产分类和币种占比、收入日历原币金额及持仓分析中的手续费。官网使用同一批 iPhone 图片，合入 master 后自动部署。App Store Connect 草稿仍使用构建 77 时的文案和图片，正式送审前需按当前版本日志和展示图重新核对。
+
 [3.3.0（77）内测及草稿](release-checks/3.3.0-77-testflight.md)已同步持仓股息、分析标签和四页顶部币种入口。资产图显示精简后的定期收益与机构卡片金额。32 个地区的商店草稿文案、截图、审核说明和 TestFlight 共享简介已核对。营销网址指向[官网](https://bitlap.org/iAssets/)，支持网址指向 [GitHub Issues](https://github.com/bitlap/iAssets/issues)。草稿尚未送审，在售版本为 3.2.0。
 
 [3.2.0（72）送审记录](release-checks/3.2.0-72-app-store.md)包含 32 个地区的文案、更新说明和 512 张截图的回读结果。各地区的隐私政策字段和描述均已使用[官网隐私页](https://bitlap.org/iAssets/privacy/)。[3.1.0（64）](release-checks/3.1.0-64-app-store.md)及更早版本的旧隐私入口继续可用。下表为 3.2.0 送审名称和副标题，3.3.0 草稿沿用同一组名称和副标题。
@@ -49,6 +51,8 @@
 ## 图片维护与复现
 
 每次从专用模拟器重新采集，再用 `scripts/prepare_readme_images.py` 校验原图。三语标题与说明维护在 `scripts/app_store/screenshots.json`，版式见 `scripts/app_store/screenshot.html`。清单的 `originalCapture` 记录原图来源，`rendering` 记录排版来源。无损校验分别比较采集 PNG 和原图 WebP、排版 PNG 和最终 WebP。
+
+iPad 状态栏的日期跟随模拟器系统语言，应用内日期跟随 App 语言。重拍前记录专用模拟器的语言和地区，检查原图的状态栏、日历和操作记录。若状态栏语言不符，切换系统语言后用同一提交和演示种子重拍对应语言。完成后恢复设备设置，并核对各语言的采集时间和来源。
 
 复现命令及依赖见 [iOS 发布指南](../scripts/README.md#展示图维护)。新图保持手机1206×2622、iPad2048×2732；如需上传 App Store，使用渲染 PNG 或将 WebP 无损转换为 PNG，不能直接上传 WebP。
 
