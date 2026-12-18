@@ -21,6 +21,54 @@ void main() {
 
   final empty = http.Response('{"data":{"dividends":{"rows":[]}}}', 200);
 
+  test('发行人缺派息日时保留可用日期，单独的登记日不触发补查', () async {
+    for (final hasEx in [false, true]) {
+      final calls = <Uri>[];
+      final sut = service(
+        MockClient((req) async {
+          calls.add(req.url);
+          if (req.url.host == 'api.nasdaq.com') return empty;
+          if (req.url.host != 'investor.vanguard.com') {
+            return http.Response('', 404);
+          }
+          final data = jsonEncode({
+            'dashboard': {'ticker': 'VUG'},
+            'distributions': {
+              'incomeCapitalGains': [
+                {
+                  'type': 'Dividend',
+                  'share': r'$0.01234567',
+                  'recordDate': '12/21/2026',
+                  if (hasEx) 'exDividendDate': '12/20/2026',
+                },
+                {
+                  'type': 'Dividend',
+                  'share': r'$0.12345',
+                  'exDividendDate': '02/30/2026',
+                  'payableDate': '12/22/2026',
+                },
+                {'type': 'Dividend', 'share': r'$0.1'},
+              ],
+            },
+          });
+          return http.Response(
+            '<div data-vgn-funds-profile="${const HtmlEscape().convert(data)}"></div>',
+            200,
+          );
+        }),
+      );
+      final fund = stock(
+        symbol: 'VUG',
+      ).copyWith(englishName: 'Vanguard Example ETF');
+      final event = (await sut.fetch(fund)).announcements.single;
+      expect(event.paymentDate, isNull);
+      expect(event.noticeDate, DateTime(2026, 12, hasEx ? 20 : 21));
+      expect(event.calendarDate, hasEx ? DateTime(2026, 12, 20) : null);
+      expect(event.amount, 0.01234567);
+      if (!hasEx) expect(calls, hasLength(2));
+    }
+  });
+
   test('根据名称优先查询 ETF，不根据记录日推算除息日，强刷不重复访问发行人', () async {
     final calls = <Uri>[];
     var paid = false;
@@ -28,6 +76,9 @@ void main() {
       MockClient((req) async {
         calls.add(req.url);
         if (req.url.host == 'api.nasdaq.com') return empty;
+        if (req.url.host.endsWith('finance.yahoo.com')) {
+          return http.Response('', 404);
+        }
         final data = jsonEncode({
           'dashboard': {'ticker': 'VUG'},
           'distributions': {
@@ -65,6 +116,8 @@ void main() {
     expect(calls.map((q) => q.host), [
       'api.nasdaq.com',
       'investor.vanguard.com',
+      'query1.finance.yahoo.com',
+      'finance.yahoo.com',
     ]);
     expect(calls.first.queryParameters['assetclass'], 'etf');
     expect(events, hasLength(1));
@@ -154,7 +207,8 @@ void main() {
     expect(rows.map((r) => r.source), ['Invesco', 'Nasdaq']);
     expect(rows.map((r) => r.amount), [0.2312345678, 0.75143]);
     expect(calls[3].path, endsWith('/invesco-sp-example-etf.html'));
-    expect(calls.last.path, endsWith('/46090E103/distribution'));
+    expect(calls[calls.length - 2].path, endsWith('/46090E103/distribution'));
+    expect(calls.last.path, '/api/calendar/dividends');
     expect(rows.first.announcementConfirmed, isFalse);
     now = now.add(const Duration(minutes: 6));
     await sut.fetch(fund, force: true);

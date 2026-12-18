@@ -86,9 +86,13 @@ void main() {
       'api.nasdaq.com',
       'finance.yahoo.com',
       api,
+      'api.nasdaq.com',
     ]);
-    expect(calls.last.path, '/v8/finance/chart/SCHD');
-    expect(calls.last.queryParameters, {
+    expect(calls.last.path, '/api/calendar/dividends');
+    expect(calls.last.queryParameters, {'date': '2026-12-09'});
+    final chart = calls.singleWhere((uri) => uri.host == api);
+    expect(chart.path, '/v8/finance/chart/SCHD');
+    expect(chart.queryParameters, {
       'events': 'div',
       'range': '1y',
       'interval': '1d',

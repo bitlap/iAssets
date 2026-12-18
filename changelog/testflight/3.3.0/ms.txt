@@ -1,5 +1,5 @@
 • Bandingkan tarikh, amaun dan sumber dividen ETF AS pada halaman saham dan kalendar pendapatan. Muat semula dan semak jika ada rekod berulang.
-• Buka dividen bertanda ≈ dan pastikan amaun anggaran tidak diisi secara automatik semasa merekodkannya.
+• Ubah dividen sesaham dan pastikan perubahan kekal selepas muat semula. Kemudian pulihkan amaun daripada sumber. ≈ menandakan anggaran.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

@@ -1,5 +1,5 @@
 • Vergleiche bei US-ETFs Datum, Betrag und Quelle der Ausschüttungen unter Aktien und im Einkommenskalender. Prüfe nach dem Aktualisieren auf doppelte Einträge.
-• Öffne eine mit ≈ markierte Ausschüttung und prüfe, dass der geschätzte Betrag beim Erfassen nicht vorausgefüllt wird.
+• Passen Sie die Dividende je Aktie an. Prüfen Sie nach dem Aktualisieren, ob die Änderung erhalten bleibt, und stellen Sie den Quellwert wieder her. ≈ kennzeichnet Schätzwerte.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

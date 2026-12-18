@@ -149,6 +149,16 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   late final StreamSubscription<(String, DividendAnnouncementResult)>
   _dividendUpdates;
   bool _loadingDividend = false;
+  late final _estimateRevision =
+      _demo?.dividendEstimatesRevision ??
+      SettingsService.dividendEstimatesRevision;
+  Map<String, DividendEstimateOverride> _estimates = {};
+  Future<void> _loadEstimates() async {
+    final values =
+        _demo?.estimates ?? await SettingsService.getDividendEstimates();
+    if (mounted) setState(() => _estimates = values);
+  }
+
   static final _security = DividendAnnouncementService.securityKey;
 
   void _acceptDividend(String key, DividendAnnouncementResult result) {
@@ -208,6 +218,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         CompanyActionItem.forDividend(
           event,
           () => _showDividendAction(stock, event),
+          estimate: event.estimateIn(_estimates),
         ),
     ]..sort((a, b) {
       final date = a.date.compareTo(b.date);
@@ -225,6 +236,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     records: _operationRecords[stock.symbol] ?? [],
     dividends: _allReceipts(stock),
     currency: selectedCurrency,
+    initialEstimate: row.estimateIn(_estimates),
     onRegister: showDividendEntry,
   );
   bool _loadingCorporate = false;
@@ -456,6 +468,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   @override
   void initState() {
     super.initState();
+    _estimateRevision.addListener(_loadEstimates);
     _dividendUpdates = _dividendService.updates.listen((update) {
       if (stocks.any((stock) => _security(stock) == update.$1)) {
         _acceptDividend(update.$1, update.$2);
@@ -511,6 +524,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   /// 从本地加载股票和记录，并尝试从 iCloud 拉取最新
   void _reloadAfterRecovery() {
+    unawaited(_loadEstimates());
     _syncStockData().catchError((Object error) {
       if (mounted) CenterToast.failure(context, error);
     });
@@ -721,6 +735,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     IcloudStorage.dataRevision.removeListener(_reloadAfterRecovery);
     WidgetsBinding.instance.removeObserver(this);
     _priceRefreshTimer?.cancel();
+    _estimateRevision.removeListener(_loadEstimates);
     _dividendUpdates.cancel();
     _corporateService.dispose();
     if (widget.dividendService == null) _dividendService.dispose();

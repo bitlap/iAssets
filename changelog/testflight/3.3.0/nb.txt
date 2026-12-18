@@ -1,5 +1,5 @@
 • Sammenlign datoer, beløp og kilder for utbytte fra amerikanske ETF-er under aksjer og i inntektskalenderen. Oppdater og se etter duplikater.
-• Åpne et utbytte merket med ≈, og sjekk at det anslåtte beløpet ikke fylles ut automatisk ved registrering.
+• Endre utbyttet per aksje og sjekk at endringen beholdes etter oppdatering. Gjenopprett deretter beløpet fra kilden. ≈ betyr anslag.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

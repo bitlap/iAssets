@@ -1,14 +1,50 @@
+import 'package:decimal/decimal.dart';
 import '../models/dividend_announcement.dart';
 import '../models/stock_model.dart';
 import 'stock_calculator.dart';
 import 'currency_util.dart';
 
-String? dividendPerShareText(DividendAnnouncement row) {
-  final amount = row.displayAmount;
-  if (amount == null) return null;
-  final text = CurrencyUtil.formatMoney(amount, row.currency!, digits: 4);
-  return row.isEstimate ? '≈ $text' : text;
+/// 手工校正、来源单价与仅供显示的参考值分开处理。校正不会改变公告核验状态。
+class DividendProjection {
+  final DividendAnnouncement row;
+  final DividendEstimateOverride? estimate;
+  const DividendProjection(this.row, this.estimate);
+
+  bool get manual => estimate?.amount != null;
+  bool get approximate => !manual && row.isEstimate;
+  String? get currency => manual ? estimate!.currency : row.currency;
+  double? get amount => estimate?.amount ?? row.displayAmount;
+  double? get registerAmount => approximate ? null : amount;
+
+  Decimal? _gross(double? shares) {
+    final price = amount;
+    if (shares == null || price == null) return null;
+    return Decimal.parse(price.toString()) * Decimal.parse(shares.toString());
+  }
+
+  double? gross(double? shares) => _gross(shares)?.toDouble();
+  double? net(double? shares) {
+    final tax = estimate?.taxRate;
+    final before = _gross(shares);
+    if (tax == null || before == null) return null;
+    return (before * (Decimal.one - Decimal.parse(tax.toString()))).toDouble();
+  }
+
+  String? perShareText({bool exact = false}) {
+    final price = amount;
+    if (price == null) return null;
+    final text = exact || manual
+        ? CurrencyUtil.moneyFromNumericText(
+            CurrencyUtil.formatExactDecimal(price, grouped: false),
+            currency!,
+          )
+        : CurrencyUtil.formatMoney(price, currency!, digits: 4);
+    return approximate ? '≈ $text' : text;
+  }
 }
+
+String? dividendPerShareText(DividendAnnouncement row, {bool exact = false}) =>
+    DividendProjection(row, null).perShareText(exact: exact);
 
 /// 后续日程按自然日筛选，包含今天；有限范围的结束日不包含在内。
 bool isUpcomingDividendDate(DateTime? date, DateTime today, int? days) {
@@ -28,7 +64,7 @@ double? dividendReferenceShares(
   DividendAnnouncement announcement,
   DividendEstimateOverride? override,
 ) {
-  if (override != null && override.isValid) return override.shares;
+  if (override?.shares != null && override!.isValid) return override.shares;
   if (announcement.exDate == null || records.isEmpty) return null;
   if (records.any((r) => r.corporateAction?.applied == false)) return null;
   final all = StockCalculator.calculateRecordStats(records);
@@ -55,6 +91,8 @@ bool dividendAlreadyRecorded(
 ) => records.any(
   (r) =>
       r.announcementId == announcement.id ||
+      (r.announcementId != null &&
+          r.announcementId == announcement.paymentId) ||
       (announcement.paymentDate != null &&
           r.date.year == announcement.paymentDate!.year &&
           r.date.month == announcement.paymentDate!.month &&
@@ -78,7 +116,7 @@ List<DividendAnnouncement> upcomingDividendActions(
   final today = DateTime(clock.year, clock.month, clock.day);
   final unique = <String, DividendAnnouncement>{};
   for (final event in events) {
-    final date = event.calendarDate;
+    final date = event.noticeDate;
     if (event.symbol != stock.symbol ||
         date == null ||
         DateTime(date.year, date.month, date.day).isBefore(today) ||
@@ -89,5 +127,5 @@ List<DividendAnnouncement> upcomingDividendActions(
     unique[event.id] = event;
   }
   return unique.values.toList()
-    ..sort((a, b) => a.calendarDate!.compareTo(b.calendarDate!));
+    ..sort((a, b) => a.noticeDate!.compareTo(b.noticeDate!));
 }

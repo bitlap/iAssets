@@ -92,6 +92,9 @@ class AnalysisPageState extends State<AnalysisPage>
   late final StreamSubscription<(String, DividendAnnouncementResult)> _updates;
   static final _key = DividendAnnouncementService.securityKey;
   Map<String, DividendEstimateOverride> _overrides = {};
+  late final _estimateRevision =
+      DemoScope.read(context)?.dividendEstimatesRevision ??
+      SettingsService.dividendEstimatesRevision;
   final _pages = PageController(keepPage: false);
   int _request = 0;
   bool _loading = false;
@@ -121,6 +124,7 @@ class AnalysisPageState extends State<AnalysisPage>
         _accept(update.$1, update.$2);
       }
     });
+    _estimateRevision.addListener(_loadOverrides);
     unawaited(_loadOverrides());
     if (widget.active) {
       unawaited(reloadTerms());
@@ -309,6 +313,7 @@ class AnalysisPageState extends State<AnalysisPage>
   void dispose() {
     ++_request;
     _pages.dispose();
+    _estimateRevision.removeListener(_loadOverrides);
     _updates.cancel();
     if (widget.service == null) _service.dispose();
     super.dispose();
@@ -335,7 +340,7 @@ class AnalysisPageState extends State<AnalysisPage>
   bool _sameMonth(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month;
   String _date(DateTime? date) => date == null
-      ? L10n.t('analysisDateUnknown')
+      ? L10n.t('profitNoData')
       : DateFormat.yMd(L10n.intlLocale).format(date);
   String _money(double value, [String? currency]) =>
       CurrencyUtil.formatMoney(value, currency ?? widget.currency);
@@ -344,7 +349,7 @@ class AnalysisPageState extends State<AnalysisPage>
         stock,
         widget.operations[stock.symbol] ?? [],
         row,
-        _overrides[row.id],
+        row.estimateIn(_overrides),
       );
   List<DividendRecord> _receipts(StockModel stock) => [
     ...?widget.dividends[stock.symbol],
@@ -367,9 +372,13 @@ class AnalysisPageState extends State<AnalysisPage>
     ];
   }
 
+  DividendProjection _projection(DividendAnnouncement row) =>
+      DividendProjection(row, row.estimateIn(_overrides));
+
   double? _gross(StockModel stock, DividendAnnouncement row) {
-    final shares = _shares(stock, row);
-    return shares == null || !row.hasCashAmount ? null : row.amount! * shares;
+    final projection = _projection(row);
+    if (projection.registerAmount == null) return null;
+    return projection.gross(_shares(stock, row));
   }
 
   ConvertedTotal _sum(Iterable<(double?, String?)> values) =>
@@ -697,7 +706,7 @@ class AnalysisPageState extends State<AnalysisPage>
         if (t.paid) (t.amount, t.deposit.currency),
     ]);
     final forecast = _sum([
-      ...pending.map((e) => (_gross(e.$1, e.$2), e.$2.currency)),
+      ...pending.map((e) => (_gross(e.$1, e.$2), _projection(e.$2).currency)),
       for (final t in terms)
         if (!t.paid) (t.amount, t.deposit.currency),
     ]);
@@ -1005,7 +1014,9 @@ class AnalysisPageState extends State<AnalysisPage>
       title: stock.companyName,
       date:
           "${L10n.t('analysisPaymentDate')} ${AppDateTime.date(row.paymentDate!)}",
-      amount: gross == null ? '—' : _money(gross, row.currency),
+      amount: gross == null
+          ? L10n.t('profitNoData')
+          : _money(gross, _projection(row).currency),
       caption: L10n.t('analysisBeforeTax'),
       paid: false,
     );
@@ -1286,10 +1297,11 @@ class AnalysisPageState extends State<AnalysisPage>
   );
   Widget _announcementCard(StockModel stock, DividendAnnouncement row) {
     final shares = _shares(stock, row);
-    final amount = row.displayAmount;
-    final grossText = shares == null || amount == null
-        ? '—'
-        : '${row.isEstimate ? '≈ ' : ''}${_money(shares * amount, row.currency)}';
+    final projection = _projection(row);
+    final gross = projection.gross(shares);
+    final grossText = gross == null
+        ? L10n.t('profitNoData')
+        : '${projection.approximate ? '≈ ' : ''}${_money(gross, projection.currency)}';
     if (_terms.isNotEmpty &&
         _source == IncomeSource.all &&
         row.paymentDate != null &&
@@ -1314,7 +1326,11 @@ class AnalysisPageState extends State<AnalysisPage>
                       ),
                       _gap(4),
                       Text(
-                        L10n.t('entryGrossDividend'),
+                        L10n.t(
+                          projection.manual
+                              ? 'analysisManuallyAdjusted'
+                              : 'entryGrossDividend',
+                        ),
                         style: TextStyles.caption,
                         textAlign: TextAlign.end,
                       ),
@@ -1355,6 +1371,11 @@ class AnalysisPageState extends State<AnalysisPage>
                 ],
               ),
             ),
+            if (projection.manual)
+              Text(
+                L10n.t('analysisManuallyAdjusted'),
+                style: TextStyles.caption.copyWith(color: AppColors.accent),
+              ),
             if (!row.announcementConfirmed)
               Text(
                 L10n.t('analysisUnverified'),
@@ -1364,7 +1385,9 @@ class AnalysisPageState extends State<AnalysisPage>
             _line(L10n.t('analysisPaymentDate'), _date(row.paymentDate)),
             Row(
               children: [
-                Expanded(child: Text(row.source, style: TextStyles.caption)),
+                Expanded(
+                  child: Text(row.sourceLabel, style: TextStyles.caption),
+                ),
                 Expanded(
                   child: Text(
                     L10n.t('analysisDetails'),
@@ -1573,7 +1596,7 @@ class AnalysisPageState extends State<AnalysisPage>
       if (dividend && _scope != PositionScope.closed)
         for (final (stock, event) in _unrecorded)
           if (event.announcementConfirmed && event.paymentDate?.year == _year)
-            (_gross(stock, event), event.currency),
+            (_gross(stock, event), _projection(event).currency),
     ]);
     final error = !dividend && _termError;
     final change = error ? null : stats.changePercent;
@@ -2075,11 +2098,8 @@ class AnalysisPageState extends State<AnalysisPage>
         records: widget.operations[stock.symbol] ?? [],
         dividends: _receipts(stock),
         currency: widget.currency,
-        initialEstimate: _overrides[row.id],
+        initialEstimate: row.estimateIn(_overrides),
         onRegister: widget.onRegister,
-        onEstimateChanged: (value) {
-          if (mounted) setState(() => _overrides[row.id] = value);
-        },
       );
 
   void showAddDividendPicker() {

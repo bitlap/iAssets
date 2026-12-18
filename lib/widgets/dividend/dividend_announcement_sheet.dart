@@ -1,4 +1,5 @@
 import '../common/demo_scope.dart';
+import '../common/app_popup_menu.dart';
 import 'dart:async';
 import '../common/detail_panel.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +28,6 @@ Future<void> showDividendAnnouncementDetails(
   required String currency,
   required void Function(StockModel, DividendRecord?) onRegister,
   DividendEstimateOverride? initialEstimate,
-  ValueChanged<DividendEstimateOverride>? onEstimateChanged,
 }) async {
   final demo = DemoScope.read(context);
   var current = initialEstimate;
@@ -36,12 +36,12 @@ Future<void> showDividendAnnouncementDetails(
     var open = true, adjust = false;
     // Open immediately; both entry points hydrate from the same saved estimates.
     if (demo != null) {
-      estimate.value = demo.estimates[row.id];
+      estimate.value = row.estimateIn(demo.estimates);
     } else {
       unawaited(
         SettingsService.getDividendEstimates().then<void>(
           (values) {
-            if (open) estimate.value = values[row.id];
+            if (open) estimate.value = row.estimateIn(values);
           },
           onError: (Object error) {
             if (open && context.mounted) CenterToast.failure(context, error);
@@ -86,15 +86,27 @@ Future<void> showDividendAnnouncementDetails(
     await showAppBottomSheet<void>(
       context: context,
       builder: (ctx) => DividendEstimateSheet(
+        row: row,
+        stockCurrency: stock.currency,
+        referenceShares: dividendReferenceShares(stock, records, row, null),
         initial: current,
         onSave: (value) async {
           if (demo != null) {
-            demo.estimates[row.id] = value;
+            demo.estimates.remove(row.paymentId);
+            if (value.isEmpty) {
+              demo.estimates.remove(row.id);
+            } else {
+              demo.estimates[row.id] = value;
+            }
+            demo.dividendEstimatesRevision.value++;
           } else {
-            await SettingsService.setDividendEstimate(row.id, value);
+            await SettingsService.setDividendEstimate(
+              row.id,
+              value,
+              previousId: row.paymentId,
+            );
           }
-          current = value;
-          onEstimateChanged?.call(value);
+          current = value.isEmpty ? null : value;
           if (ctx.mounted) {
             CenterToast.saved(ctx);
             Navigator.pop(ctx);
@@ -125,29 +137,73 @@ class DividendAnnouncementSheet extends StatelessWidget {
     required this.onAdjust,
     required this.onRegister,
   });
+
+  Future<void> _viewSource(BuildContext context) async {
+    final sources = row.sources;
+    final url = sources.length == 1
+        ? sources.values.single
+        : await showAppMenu<String>(
+            context: context,
+            constraints: const BoxConstraints(minWidth: 156, maxWidth: 240),
+            items: [
+              for (final entry in sources.entries)
+                PopupMenuItem<String>(
+                  value: entry.value,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(entry.key, style: TextStyles.body13),
+                      ),
+                      const SizedBox(width: 12),
+                      Icon(
+                        Icons.open_in_new,
+                        size: 16,
+                        color: AppColors.textSecondary,
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          );
+    if (url == null || !context.mounted) return;
+    try {
+      final uri = Uri.tryParse(url);
+      if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
+        throw StateError('Source unavailable');
+      }
+      if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+        throw StateError('Source unavailable');
+      }
+    } catch (error) {
+      if (context.mounted) {
+        CenterToast.failure(context, error, message: L10n.t('proLinkError'));
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final missing = L10n.t('profitNoData');
     final shares = dividendReferenceShares(stock, records, row, estimate);
-    final gross = shares == null || row.displayAmount == null
-        ? null
-        : shares * row.displayAmount!;
+    final projection = DividendProjection(row, estimate);
+    final gross = projection.gross(shares), net = projection.net(shares);
     String date(DateTime? value) =>
-        value == null ? L10n.t('analysisDateUnknown') : AppDateTime.date(value);
+        value == null ? missing : AppDateTime.date(value);
     String money(double value) =>
-        '${row.isEstimate ? '≈ ' : ''}${CurrencyUtil.formatMoney(value, row.currency ?? currency)}';
+        '${projection.approximate ? '≈ ' : ''}${CurrencyUtil.formatMoney(value, projection.currency ?? stock.currency)}';
     return CompanyActionForm(
       title: L10n.t('analysisDetails'),
       stock: stock,
-      currency: row.currency ?? '—',
+      currency: projection.currency ?? missing,
       confirmText: L10n.t(recorded ? 'analysisRecorded' : 'analysisRegister'),
       confirmEnabled: !recorded,
       onConfirm: () async => onRegister(
         DividendRecord(
           date: row.paymentDate ?? DateTime.now(),
-          amount: row.amount ?? 0,
+          amount: projection.registerAmount ?? 0,
           shares: shares ?? stock.shares,
           taxRate: estimate?.taxRate ?? 0,
-          currency: row.currency ?? stock.currency,
+          currency: projection.currency ?? stock.currency,
           announcementId: row.id,
         ),
       ),
@@ -155,9 +211,18 @@ class DividendAnnouncementSheet extends StatelessWidget {
         CompanyActionPanel(
           children: [
             DetailAmount(
-              L10n.t('dividendAmountLabel'),
-              dividendPerShareText(row) ?? L10n.t('analysisAmountUnknown'),
+              projection.manual
+                  ? "${L10n.t('dividendAmountLabel')} · ${L10n.t('analysisManuallyAdjusted')}"
+                  : L10n.t('dividendAmountLabel'),
+              projection.perShareText(exact: true) ?? missing,
+              sensitive: projection.amount != null,
             ),
+            if (projection.manual)
+              CompanyActionRow(
+                L10n.t('analysisSourceAmount'),
+                dividendPerShareText(row, exact: true) ?? missing,
+                sensitive: row.displayAmount != null,
+              ),
             const AppDivider(height: 1),
             if (!row.announcementConfirmed)
               Text(
@@ -173,32 +238,36 @@ class DividendAnnouncementSheet extends StatelessWidget {
               L10n.t('analysisDeclaredDate'),
               date(row.declaredDate),
             ),
+            if (row.calendarDate == null &&
+                row.declaredDate == null &&
+                row.recordDate != null)
+              CompanyActionRow(
+                L10n.t('analysisRecordDate'),
+                date(row.recordDate),
+              ),
             CompanyActionRow(
               L10n.t('analysisEstimatedShares'),
-              shares == null
-                  ? L10n.t('analysisSharesUnknown')
-                  : CurrencyUtil.formatQuantity(shares),
-              sensitive: true,
+              shares == null ? missing : CurrencyUtil.formatQuantity(shares),
+              sensitive: shares != null,
             ),
             CompanyActionRow(
               L10n.t('dividendTaxRateLabel'),
-              estimate == null
-                  ? L10n.t('analysisTaxUnknown')
-                  : '${CurrencyUtil.formatDecimal(estimate!.taxRate * 100)}%',
+              estimate?.taxRate == null
+                  ? missing
+                  : '${CurrencyUtil.formatExactDecimal(estimate!.taxRate!, asPercent: true)}%',
             ),
             CompanyActionRow(
               L10n.t('analysisBeforeTax'),
-              gross == null ? '—' : money(gross),
-              sensitive: true,
-              color: AppColors.accent,
+              gross == null ? missing : money(gross),
+              sensitive: gross != null,
+              color: gross == null ? null : AppColors.accent,
             ),
-            if (gross != null && estimate != null)
-              CompanyActionRow(
-                L10n.t('analysisAfterTax'),
-                money(gross * (1 - estimate!.taxRate)),
-                sensitive: true,
-                color: AppColors.accent,
-              ),
+            CompanyActionRow(
+              L10n.t('analysisAfterTax'),
+              net == null ? missing : money(net),
+              sensitive: net != null,
+              color: net == null ? null : AppColors.accent,
+            ),
           ],
         ),
         const SizedBox(height: AppLayout.sectionGap),
@@ -213,7 +282,7 @@ class DividendAnnouncementSheet extends StatelessWidget {
         const SizedBox(height: AppLayout.sectionGap),
         CompanyActionPanel(
           children: [
-            CompanyActionRow(L10n.t('analysisSource'), row.source),
+            CompanyActionRow(L10n.t('analysisSource'), row.sourceLabel),
             CompanyActionRow(
               L10n.t('analysisRetrieved'),
               AppDateTime.timestamp(row.fetchedAt),
@@ -222,33 +291,21 @@ class DividendAnnouncementSheet extends StatelessWidget {
             if (DemoScope.read(context) == null)
               Align(
                 alignment: AlignmentDirectional.centerEnd,
-                child: TextButton.icon(
-                  onPressed: () async {
-                    try {
-                      final uri = Uri.tryParse(row.sourceUrl);
-                      if (uri == null ||
-                          uri.scheme != 'https' ||
-                          uri.host.isEmpty) {
-                        throw StateError('Source unavailable');
-                      }
-                      if (!await launchUrl(
-                        uri,
-                        mode: LaunchMode.externalApplication,
-                      )) {
-                        throw StateError('Source unavailable');
-                      }
-                    } catch (error) {
-                      if (context.mounted) {
-                        CenterToast.failure(
-                          context,
-                          error,
-                          message: L10n.t('proLinkError'),
-                        );
-                      }
-                    }
-                  },
-                  icon: const Icon(Icons.open_in_new, size: 16),
-                  label: Text(L10n.t('analysisViewSource')),
+                child: Builder(
+                  builder: (buttonContext) => TextButton.icon(
+                    onPressed: () => _viewSource(buttonContext),
+                    iconAlignment: IconAlignment.end,
+                    icon: Icon(
+                      row.sources.length > 1
+                          ? Icons.expand_more
+                          : Icons.open_in_new,
+                      size: 16,
+                    ),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(L10n.t('analysisViewSource'), maxLines: 1),
+                    ),
+                  ),
                 ),
               ),
           ],

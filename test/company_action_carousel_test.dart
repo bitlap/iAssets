@@ -41,6 +41,106 @@ void main() {
     estimatedAmount: 0.13,
     currency: 'USD',
   );
+  testWidgets('派息详情在所有语言窄屏显示缺失项和每个来源，税率未知时不推算税后金额', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 720);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final row = DividendAnnouncement(
+      symbol: 'TEST',
+      source: 'Nasdaq',
+      sourceUrl: 'https://www.nasdaq.com/',
+      additionalSources: const {'Yahoo Chart': 'https://finance.yahoo.com/'},
+      fetchedAt: DateTime(2026, 12, 18),
+      exDate: DateTime(2026, 12, 15),
+      estimatedAmount: .12345678,
+      currency: 'USD',
+    );
+    for (final lang in L10n.languages.keys) {
+      L10n.applyLanguage(lang);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: L10n.currentLocale,
+          supportedLocales: L10n.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: AppTheme.data(Brightness.dark),
+          home: Scaffold(
+            body: DividendAnnouncementSheet(
+              stock: stock(),
+              row: row,
+              records: const [],
+              estimate: null,
+              currency: 'USD',
+              recorded: false,
+              onAdjust: () {},
+              onRegister: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final missing = L10n.t('profitNoData');
+      expect(missing, isNot('profitNoData'));
+      expect(find.text(missing), findsNWidgets(6), reason: lang);
+      expect(find.text(r'≈ $0.12345678'), findsOneWidget);
+      expect(find.text('Nasdaq · Yahoo Chart'), findsOneWidget);
+      final button = find.text(L10n.t('analysisViewSource'));
+      expect(button, findsOneWidget, reason: lang);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      for (final key in row.sources.keys) {
+        expect(find.text(key), findsOneWidget, reason: lang);
+      }
+      await tester.tapAt(const Offset(1, 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Yahoo Chart'), findsNothing);
+      expect(tester.takeException(), isNull, reason: lang);
+    }
+  });
+  test('股票提醒单独回退日期，不把公告或登记计入收入日历', () {
+    L10n.applyLanguage('zh');
+    final now = DateTime(2026, 12, 18);
+    final dates = [
+      DateTime(2026, 12, 28),
+      DateTime(2026, 12, 21),
+      now,
+      DateTime(2026, 12, 22),
+    ];
+    final labels = ['派息日', '除息日', '公告日', '股权登记日'];
+    final events = [
+      for (var i = 0; i <= 4; i++)
+        DividendAnnouncement(
+          symbol: 'TEST',
+          source: 'Nasdaq',
+          sourceUrl: 'https://www.nasdaq.com/',
+          fetchedAt: now,
+          paymentDate: i == 0 ? dates[0] : null,
+          exDate: i <= 1 ? dates[1] : null,
+          declaredDate: i <= 2 ? dates[2] : null,
+          recordDate: i <= 3 ? dates[3] : null,
+        ),
+    ];
+    for (var i = 0; i < 4; i++) {
+      final item = CompanyActionItem.forDividend(events[i], () {});
+      expect(item.date, dates[i]);
+      expect(item.subtitle, startsWith(labels[i]));
+      expect(item.subtitle, isNot(contains(L10n.t('analysisUnverified'))));
+      expect(item.compactDividend, isTrue);
+      if (i >= 2) expect(events[i].calendarDate, isNull);
+    }
+    expect(
+      upcomingDividendActions(
+        stock(),
+        [],
+        [],
+        events.skip(1).toList(),
+        now: now,
+      ),
+      [events[2], events[1], events[3]],
+    );
+  });
   testWidgets('ETF 估算显示近似金额，确认登记时不预填暂估股息', (tester) async {
     L10n.applyLanguage('zh');
     double? registered;
@@ -162,6 +262,10 @@ void main() {
       expect(find.byType(PageView), findsOneWidget);
       await tester.drag(find.byType(PageView), const Offset(-600, 0));
       await tester.pumpAndSettle();
+      expect(
+        tester.getCenter(find.text(b.title)).dy,
+        closeTo(tester.getCenter(find.text(b.subtitle)).dy, 1),
+      );
       await tester.tap(find.text(b.title));
       expect(tapped, 'dividend');
       expect(expands, 0);
@@ -182,6 +286,65 @@ void main() {
       expect(find.byType(PageView), findsNothing);
     },
   );
+  testWidgets('派息按可用宽度换行，单条和横滑都保留字号、日期与点击区域', (tester) async {
+    L10n.applyLanguage('zh');
+    var taps = 0;
+    final item = CompanyActionItem.forDividend(announcement(), () => taps++);
+    final other = CompanyActionItem.forDividend(scheduled, () {});
+    for (final items in [
+      [item],
+      [item, other],
+    ]) {
+      for (final (width, scale, stack) in [
+        (400.0, 1.0, false),
+        (280.0, 1.8, true),
+        (720.0, 1.8, false),
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.data(Brightness.light),
+            home: Scaffold(
+              body: MediaQuery(
+                data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+                child: SizedBox(
+                  width: width,
+                  child: CompanyActionCarousel(items: items),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final title = find.textContaining(r'$0.25');
+        final date = find.text(item.subtitle);
+        expect(
+          find.ancestor(of: title, matching: find.byType(FittedBox)),
+          findsNothing,
+        );
+        expect(tester.getSize(title).height, greaterThanOrEqualTo(11 * scale));
+        if (stack) {
+          expect(
+            tester.getTopLeft(date).dy,
+            greaterThan(tester.getBottomLeft(title).dy),
+          );
+          expect(
+            tester.getTopLeft(date).dx,
+            closeTo(tester.getTopLeft(title).dx, 1),
+          );
+        } else {
+          expect(
+            tester.getCenter(date).dy,
+            closeTo(tester.getCenter(title).dy, 1),
+          );
+        }
+        final before = taps;
+        await tester.tap(date);
+        await tester.pumpAndSettle();
+        expect(taps, before + 1);
+        expect(tester.takeException(), isNull);
+      }
+    }
+  });
   testWidgets(
     'All languages and themes: all slides keep one height at small large-text and tablet widths',
     (tester) async {
@@ -218,7 +381,10 @@ void main() {
                 home: Scaffold(
                   body: Padding(
                     padding: const EdgeInsets.all(16),
-                    child: CompanyActionCarousel(items: items),
+                    child: CompanyActionCarousel(
+                      key: ValueKey((lang, brightness, width)),
+                      items: items,
+                    ),
                   ),
                 ),
               ),
@@ -237,6 +403,18 @@ void main() {
             );
             await tester.pumpAndSettle();
             expect(tester.getSize(find.byType(CompanyActionCarousel)), size);
+            expect(
+              find.textContaining(L10n.t('analysisUnverified')),
+              findsNothing,
+            );
+            final title = tester.getRect(find.textContaining(r'$0.13'));
+            final date = tester.getRect(find.text(items[2].subtitle));
+            expect(title.overlaps(date), isFalse, reason: lang);
+            expect(
+              tester.getRect(find.byType(PageView)).bottom,
+              greaterThanOrEqualTo(date.bottom),
+              reason: lang,
+            );
             expect(
               tester.takeException(),
               isNull,

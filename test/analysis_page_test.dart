@@ -14,6 +14,7 @@ import 'package:assets/models/deposit_term.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/dividend_announcement_service.dart';
 import 'package:assets/services/privacy_service.dart';
+import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/dividend/dividend_header.dart';
@@ -810,7 +811,80 @@ void main() {
     expect(requests.where((s) => s == 'SHARED'), hasLength(1));
     expect(tester.takeException(), isNull);
   });
-  for (final outcome in ['false', 'exception', 'invalid', 'success']) {
+  testWidgets('手动单价更新收入日历与本月预计，恢复来源或刷新不产生到账', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.physicalSize = const Size(414, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final today = DateUtils.dateOnly(DateTime.now());
+    final event = DividendAnnouncement(
+      symbol: 'TEST',
+      source: 'Nasdaq',
+      sourceUrl: 'https://www.nasdaq.com/',
+      fetchedAt: today,
+      paymentDate: today,
+      declaredDate: today,
+      amount: 1,
+      currency: 'USD',
+    );
+    final service = FixtureDividendService(event);
+    addTearDown(service.dispose);
+    var registered = false;
+    final key = GlobalKey<AnalysisPageState>();
+    Future<void> update(DividendEstimateOverride v) async {
+      var done = false;
+      unawaited(
+        SettingsService.setDividendEstimate(
+          event.id,
+          v,
+        ).then((_) => done = true),
+      );
+      await waitForTestCondition(
+        tester,
+        () => done,
+        description: '等待派息校正写入本地设置',
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            key: key,
+            stocks: [stock()],
+            dividends: const {},
+            operations: const {},
+            currency: 'USD',
+            active: true,
+            service: service,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) => registered = true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await update(
+      const DividendEstimateOverride(
+        shares: 10,
+        taxRate: .2,
+        amount: .123456789123,
+        currency: 'USD',
+      ),
+    );
+    expect(find.text(r'$1.23'), findsNWidgets(2));
+    expect(find.text(L10n.t('analysisManuallyAdjusted')), findsOneWidget);
+    await key.currentState!.refresh(force: true);
+    await tester.pumpAndSettle();
+    expect(find.text(r'$1.23'), findsNWidgets(2));
+    await update(const DividendEstimateOverride(shares: 10, taxRate: .2));
+    expect(find.text(r'$10.00'), findsNWidgets(2));
+    expect(find.text(L10n.t('analysisManuallyAdjusted')), findsNothing);
+    expect(registered, isFalse);
+    await update(const DividendEstimateOverride());
+  });
+  for (final outcome in ['false', 'exception', 'invalid', 'success', 'menu']) {
     testWidgets('打开公告来源反馈失败且不误报成功：$outcome', (tester) async {
       tester.view.physicalSize = const Size(400, 2400);
       tester.view.devicePixelRatio = 1;
@@ -823,10 +897,13 @@ void main() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, (call) async {
             launches++;
+            if (outcome == 'menu') {
+              expect(call.arguments['url'], 'https://example.org/calendar');
+            }
             if (outcome == 'exception') {
               throw PlatformException(code: 'launch_failed');
             }
-            return outcome == 'success';
+            return outcome == 'success' || outcome == 'menu';
           });
       addTearDown(
         () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -837,6 +914,9 @@ void main() {
         DividendAnnouncement(
           symbol: 'AAPL',
           source: 'test',
+          additionalSources: outcome == 'menu'
+              ? const {'Calendar': 'https://example.org/calendar'}
+              : const {},
           sourceUrl: outcome == 'invalid' ? 'invalid' : 'https://example.com',
           fetchedAt: now,
           paymentDate: now,
@@ -870,10 +950,17 @@ void main() {
       await tester.ensureVisible(source);
       await tester.tap(source);
       await tester.pumpAndSettle();
+      if (outcome == 'menu') {
+        expect(launches, 0);
+        await tester.tap(find.text('Calendar'));
+        await tester.pumpAndSettle();
+      }
       expect(launches, outcome == 'invalid' ? 0 : 1);
       expect(
         find.text(L10n.t('proLinkError')),
-        outcome == 'success' ? findsNothing : findsOneWidget,
+        outcome == 'success' || outcome == 'menu'
+            ? findsNothing
+            : findsOneWidget,
       );
       expect(find.text(L10n.t('operationCompleted')), findsNothing);
       expect(tester.takeException(), isNull);
