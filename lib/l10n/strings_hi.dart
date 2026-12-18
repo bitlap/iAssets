@@ -105,6 +105,7 @@ const Map<String, String> stringsHi = {
   "closedDetails": "बंद होने का विवरण",
   "closedNet": "शुद्ध बिक्री राशि",
   "cycleProfit": "लाभ या हानि",
+  "closedProfit": "लाभ या हानि",
   "openedDate": "खोलने की तारीख",
   "closedDate": "बंद होने का समय",
   "closedShares": "अंतिम बिक्री के शेयर",

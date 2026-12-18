@@ -1,5 +1,5 @@
-• Pour une action détenue sur deux comptes, enregistrez le dividende sur un seul. Vérifiez qu’il reste à contrôler sur l’autre.
-• Passez des 30 aux 180 puis aux 365 derniers jours et changez de type de revenu. Sans résultat, le message doit être centré et sans fond.
+• Changez de compte pour une même action, développez les dividendes regroupés et filtrez les revenus à venir ou à vérifier. Quittez Analyse puis revenez pour vérifier la réinitialisation des filtres et le maintien de l’onglet.
+• Importez une sauvegarde de test avec des changements de compte et un historique sans position associée. Vérifiez la conservation des positions valides et clôturées, les entrées ignorées et les deux pages d’historique avec les heures dans les détails sur iPhone et iPad.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

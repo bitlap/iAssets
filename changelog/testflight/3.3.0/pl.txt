@@ -1,5 +1,5 @@
-• Dla akcji na dwóch rachunkach zapisz dywidendę tylko na jednym. Sprawdź, czy na drugim nadal czeka na weryfikację.
-• Przełączaj zakres między ostatnimi 30, 180 i 365 dniami i zmieniaj rodzaj dochodu. Przy braku wyników komunikat powinien być wyśrodkowany i bez tła.
+• Zmieniaj konta tej samej akcji, rozwiń zsumowane dywidendy i filtruj nadchodzące przychody oraz przychody do sprawdzenia. Wyjdź z analizy i wróć, aby sprawdzić reset filtrów przy zachowaniu bieżącej karty.
+• Importuj kopię testową ze zmianami kont i historią bez powiązanej pozycji. Sprawdź zachowanie poprawnych i zamkniętych pozycji, pomijanie niepowiązanych wpisów oraz obie strony historii i godziny w szczegółach na iPhonie i iPadzie.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

@@ -1,3 +1,4 @@
+import 'package:assets/widgets/stock/stock_card_identity.dart';
 import 'package:assets/services/serde/closed_position.dart';
 import 'package:assets/widgets/stock/trading_account.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
@@ -79,12 +80,54 @@ void main() {
     await t.tap(find.text(accountName('FUTU')).last);
     await t.pumpAndSettle();
     expect(t.widget<TradingAccountFilter>(filter).value, 'FUTU');
-    final label = find.text(accountName('FUTU')).last;
+    expect(find.byType(StockCardBadges), findsOneWidget);
+    expect(find.byType(StockCardIdentity), findsOneWidget);
+    expect(find.text('TEST'), findsOneWidget);
+    expect(find.text('USD'), findsOneWidget);
+    final nameBounds = t.getRect(find.text('TEST company'));
+    expect(t.getRect(find.text('TEST')).top, greaterThan(nameBounds.bottom));
     expect(
-      t.getTopLeft(label).dx,
-      greaterThan(t.getTopLeft(find.text('TEST company')).dx),
+      t.widget<Text>(find.text('TEST company')).style!.fontSize,
+      TextStyles.smallBold.fontSize,
     );
-    expect(find.text('TEST · USD'), findsOneWidget);
+    expect(
+      t.widget<Text>(find.text('TEST company')).style!.fontWeight,
+      FontWeight.bold,
+    );
+    expect(
+      t.widget<Text>(find.text('TEST')).style!.color,
+      AppColors.textSecondary,
+    );
+    final netLabel = t.getRect(find.text(L10n.t('closedNet')));
+    final profitLabel = t.getRect(find.text(L10n.t('closedProfit')));
+    expect(netLabel.left, profitLabel.left);
+    expect(netLabel.bottom, lessThan(profitLabel.top));
+    final identityBounds = t.getRect(find.byType(StockCardIdentity));
+    final amountBounds = t.getRect(
+      find.byKey(const ValueKey('closed-card-amounts')),
+    );
+    expect(amountBounds.left, greaterThan(identityBounds.right));
+    expect(amountBounds.top, lessThan(identityBounds.bottom));
+    expect(amountBounds.bottom, greaterThan(identityBounds.top));
+    final amountTexts = find.descendant(
+      of: find.byKey(const ValueKey('closed-card-amounts')),
+      matching: find.byWidgetPredicate(
+        (widget) => widget is Text && widget.textAlign == TextAlign.end,
+      ),
+    );
+    expect(amountTexts, findsNWidgets(2));
+    expect(
+      t.getRect(amountTexts.last).top - t.getRect(amountTexts.first).bottom,
+      closeTo(AppLayout.listItemGap, .01),
+    );
+    expect(
+      t.getRect(amountTexts.first).right,
+      t.getRect(amountTexts.last).right,
+    );
+    expect(
+      t.widget<Text>(amountTexts.first).style!.fontSize,
+      t.widget<Text>(amountTexts.last).style!.fontSize,
+    );
     await t.tap(find.text('TEST company'));
     await t.pumpAndSettle();
     expect(find.text(L10n.t('tradingAccount')), findsOneWidget);
@@ -201,16 +244,10 @@ void main() {
           ? '2026/3/3 14:05:37'
           : '3/3/2026 2:05:37\u202fPM';
       final closedAt = find.text(timestamp);
-      expect(closedAt, findsWidgets);
+      expect(closedAt, findsNothing);
       final arrow = find.byIcon(Icons.chevron_right).first;
       await tester.ensureVisible(arrow);
-      expect(
-        tester.getCenter(arrow).dx,
-        greaterThan(tester.getTopRight(closedAt.first).dx),
-      );
-      await tester.tap(
-        theme == Brightness.dark ? arrow : find.text('TEST company').first,
-      );
+      await tester.tap(arrow);
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('closedDetails')), findsOneWidget);
       expect(closedAt, findsOneWidget);

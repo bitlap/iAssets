@@ -9,6 +9,7 @@ import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
 import 'stock_style.dart';
 import 'stock_logo.dart';
+import 'stock_identity_title.dart';
 
 /// 交易及派息表单使用相同的股票标识、市场和持仓信息。
 class StockEntryHeader extends StatelessWidget {
@@ -48,14 +49,14 @@ class StockEntryHeader extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(stock.companyName, style: TextStyles.subtitle),
+            StockIdentityTitle(
+              stock: stock,
+              currency: currency,
+              currencyColor: currencyColor,
+            ),
             Wrap(
               spacing: 6,
               children: [
-                Text(
-                  showAccount ? withAccount(stock.symbol, stock) : stock.symbol,
-                  style: TextStyles.caption,
-                ),
                 Text(
                   MarketUtil.marketLabel(stock.marketType),
                   key: const ValueKey('entry-market'),
@@ -63,10 +64,12 @@ class StockEntryHeader extends StatelessWidget {
                     color: StockStyle.marketColor(stock.marketType),
                   ),
                 ),
-                Text(
-                  currency ?? stock.currency,
-                  style: TextStyles.caption.copyWith(color: currencyColor),
-                ),
+                if (showAccount && stock.institutionId != null)
+                  TradingAccountLabel(
+                    stock.institutionId,
+                    size: 16,
+                    style: TextStyles.caption,
+                  ),
               ],
             ),
           ],

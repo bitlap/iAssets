@@ -105,6 +105,7 @@ const Map<String, String> stringsDa = {
   "closedDetails": "Lukningsdetaljer",
   "closedNet": "Nettoprovenu",
   "cycleProfit": "Positionens resultat",
+  "closedProfit": "Positionens resultat",
   "openedDate": "Åbnet",
   "closedDate": "Lukket",
   "closedShares": "Aktier solgt ved lukning",

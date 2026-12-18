@@ -106,6 +106,7 @@ const Map<String, String> stringsDe = {
   "closedDetails": "Positionsdetails",
   "closedNet": "Nettoerlös",
   "cycleProfit": "Gewinn/Verlust",
+  "closedProfit": "Gewinn/Verlust",
   "openedDate": "Eröffnet",
   "closedDate": "Geschlossen",
   "closedShares": "Zuletzt verkaufte Aktien",

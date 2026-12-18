@@ -1,5 +1,5 @@
-• Jos samaa osaketta on kahdella tilillä, kirjaa osinko vain toiselle. Tarkista, että toisen tilin osinko odottaa vielä tarkistusta.
-• Vaihda ajanjaksoksi viimeiset 30, 180 tai 365 päivää ja vaihda tulolajia. Kun tuloksia ei ole, viestin tulee näkyä keskellä ilman taustaa.
+• Vaihda saman osakkeen tilien välillä, avaa yhteenlasketut osingot ja suodata tulevat tai tarkistettavat tulot. Poistu analyysistä ja palaa tarkistaaksesi suodattimien nollautumisen nykyisen välilehden säilyessä.
+• Tuo testivarmuuskopio, jossa on tilimuutoksia ja historiaa ilman vastaavaa positiota. Tarkista kelvollisten ja suljettujen positioiden säilyminen, irrallisten tietueiden ohittaminen sekä molemmat tapahtumasivut ja tietojen kellonajat iPhonessa ja iPadissa.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

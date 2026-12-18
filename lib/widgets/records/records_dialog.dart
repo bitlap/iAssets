@@ -1,3 +1,4 @@
+import '../stock/stock_identity_title.dart';
 import '../stock/trading_account.dart';
 import '../common/form_sheet.dart';
 import '../common/action_sheet.dart';
@@ -31,10 +32,7 @@ class StockRecordsMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppActionSheet(
     title: StockConfig.stockRecord,
-    subtitle: withAccount(
-      '${stock.companyName} · ${stock.symbol} · ${stock.currency}',
-      stock,
-    ),
+    subtitle: withAccount(stockIdentityTitle(stock), stock),
     child: AppOptionList(
       children: [
         for (final kind in StockRecordKind.values)
@@ -103,10 +101,7 @@ class _RecordsDialogState extends State<RecordsDialog> {
   @override
   Widget build(BuildContext context) => AppFormSheet(
     title: widget.kind.title,
-    subtitle: withAccount(
-      '${widget.stock.companyName} · ${widget.stock.symbol} · ${widget.stock.currency}',
-      widget.stock,
-    ),
+    subtitle: withAccount(stockIdentityTitle(widget.stock), widget.stock),
     onClose: () => Navigator.pop(context),
     child: _operations
         ? OperationRecordsTab(

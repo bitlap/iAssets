@@ -105,6 +105,7 @@ const Map<String, String> stringsRu = {
   "closedDetails": "Детали закрытия",
   "closedNet": "Чистая выручка",
   "cycleProfit": "Результат позиции",
+  "closedProfit": "Результат позиции",
   "openedDate": "Открытие",
   "closedDate": "Закрытие",
   "closedShares": "Акций продано при закрытии",

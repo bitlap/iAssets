@@ -101,6 +101,7 @@ const Map<String, String> stringsHe = {
   "closedDetails": "פרטי סגירה",
   "closedNet": "תמורה נטו",
   "cycleProfit": "רווח והפסד",
+  "closedProfit": "רווח והפסד",
   "openedDate": "תאריך פתיחה",
   "closedDate": "מועד סגירה",
   "closedShares": "מניות שנמכרו בסגירה",

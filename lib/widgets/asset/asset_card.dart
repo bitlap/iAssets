@@ -71,7 +71,7 @@ class AssetCardFrame extends StatelessWidget {
               bank.displayName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyles.body13,
+              style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
             ),
           ),
         ],

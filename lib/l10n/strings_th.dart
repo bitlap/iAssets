@@ -102,6 +102,7 @@ const Map<String, String> stringsTh = {
   "closedDetails": "รายละเอียดการปิด",
   "closedNet": "ยอดขายสุทธิ",
   "cycleProfit": "กำไรขาดทุน",
+  "closedProfit": "กำไรขาดทุน",
   "openedDate": "วันที่เปิด",
   "closedDate": "เวลาปิด",
   "closedShares": "จำนวนหุ้นที่ขายตอนปิด",

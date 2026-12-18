@@ -100,6 +100,7 @@ const Map<String, String> stringsJa = {
   "closedDetails": "売却の詳細",
   "closedNet": "売却手取額",
   "cycleProfit": "保有期間の損益",
+  "closedProfit": "保有期間の損益",
   "openedDate": "購入日",
   "closedDate": "売却日時",
   "closedShares": "最終売却株数",

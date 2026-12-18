@@ -25,6 +25,7 @@ import '../common/form_sheet.dart';
 import '../common/portfolio_panes.dart';
 import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
+import '../stock/market_badges.dart' show CurrencyBadge;
 
 import 'institution_picker.dart';
 

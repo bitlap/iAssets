@@ -1,3 +1,4 @@
+import 'stock_identity_title.dart';
 import '../stock/trading_account.dart';
 import 'dart:async';
 import '../../l10n/l10n.dart';
@@ -151,10 +152,7 @@ class MoreOptionsDialog extends StatelessWidget {
 
     return AppActionSheet(
       title: StockConfig.stockMore,
-      subtitle: withAccount(
-        '${stock.companyName} · ${stock.symbol} · ${stock.currency}',
-        stock,
-      ),
+      subtitle: withAccount(stockIdentityTitle(stock), stock),
       child: AppOptionList(
         children: [
           AppSheetAction(

@@ -106,6 +106,7 @@ const Map<String, String> stringsTr = {
   "closedDetails": "Kapanış ayrıntıları",
   "closedNet": "Net satış tutarı",
   "cycleProfit": "Kâr veya zarar",
+  "closedProfit": "Kâr veya zarar",
   "openedDate": "Açılış",
   "closedDate": "Kapanış",
   "closedShares": "Kapanışta satılan paylar",

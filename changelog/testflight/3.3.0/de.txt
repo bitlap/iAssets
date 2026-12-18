@@ -1,5 +1,5 @@
-• Erfasse die Dividende einer Aktie in zwei Depots nur in einem davon. Prüfe, ob sie im anderen noch zur Prüfung steht.
-• Wechsle zwischen den letzten 30, 180 und 365 Tagen und ändere die Einkommensart. Bei leeren Ergebnissen soll der Hinweis mittig und ohne Hintergrund erscheinen.
+• Wechsle zwischen Konten derselben Aktie, öffne die zusammengefassten Dividenden und filtere kommende oder zu prüfende Einnahmen. Verlasse die Analyse und kehre zurück, um zurückgesetzte Filter bei unverändertem Tab zu prüfen.
+• Importiere eine Testdatei mit Kontoänderungen und historischen Einträgen ohne zugehörige Position. Prüfe erhaltene gültige und geschlossene Positionen, übersprungene verwaiste Einträge sowie beide Verlaufsseiten und die Zeitangaben in den Details auf iPhone und iPad.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

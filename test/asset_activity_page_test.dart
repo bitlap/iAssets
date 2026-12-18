@@ -1,3 +1,6 @@
+import 'package:assets/widgets/stock/market_badges.dart';
+import 'package:assets/config/institution.dart';
+import 'package:assets/widgets/asset/institution_picker.dart';
 import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
@@ -121,7 +124,7 @@ void main() {
                 AppDateTime.timestamp(latestEdit, seconds: true),
               ),
             ),
-            findsOneWidget,
+            findsNothing,
           );
           final first = tester.getRect(cards.first);
           final second = tester.getRect(cards.last);
@@ -487,6 +490,52 @@ void main() {
     expect(tester.widget<AppFilterDropdown<String>>(filter).value, isNull);
     expect(tester.takeException(), isNull);
   });
+  testWidgets('操作记录共用货币标签，摘要与图标纵向居中', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(440, 900);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final cash = CashAccount(
+      id: 'layout',
+      name: '工资卡',
+      balance: 200,
+      currency: 'CNY',
+      institutionId: 'CMB',
+    );
+    await tester.pumpWidget(
+      host(
+        Scaffold(
+          body: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: AssetActivityCard(
+                record: AssetActivity(
+                  id: 'layout',
+                  assetId: cash.id,
+                  action: 'edit',
+                  time: DateTime.now(),
+                  before: {...cash.toJson(), 'balance': 100},
+                  after: cash.toJson(),
+                ),
+                onTap: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(CurrencyBadge), findsOneWidget);
+    final icon = tester.getRect(find.byType(InstitutionIcon));
+    final amounts = tester.getRect(find.byType(Table));
+    expect(amounts.left, greaterThan(icon.right));
+    expect(amounts.center.dy, closeTo(icon.center.dy, .01));
+    final currency = tester.getRect(find.byType(CurrencyBadge));
+    expect(currency.bottom, lessThan(icon.top));
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('变更前后内容同字号同字重，标签与内容分别对齐', (tester) async {
     L10n.applyLanguage('zh');
     tester.view.devicePixelRatio = 1;
@@ -526,6 +575,10 @@ void main() {
           find.descendant(of: card, matching: find.text(value));
       final oldStyle = tester.widget<Text>(text('原分类名称')).style!;
       final newStyle = tester.widget<Text>(text('目标分类')).style!;
+      expect(
+        tester.getRect(text('目标分类')).top - tester.getRect(text('原分类名称')).bottom,
+        closeTo(AppLayout.listItemGap, .01),
+      );
       expect(oldStyle.fontSize, newStyle.fontSize);
       expect(oldStyle.fontWeight, newStyle.fontWeight);
       expect(oldStyle.color, isNot(newStyle.color));
@@ -669,7 +722,13 @@ void main() {
     await tester.runAsync(() async {
       await IcloudStorage.saveAssets([], restoredActivity: []);
       await IcloudStorage.saveAssets([
-        CashAccount(id: 'cash', name: '日常备用金', balance: 1200, currency: 'USD'),
+        CashAccount(
+          id: 'cash',
+          name: '日常备用金',
+          balance: 1200,
+          currency: 'USD',
+          institutionId: 'CMB',
+        ),
       ]);
     });
     for (final language in L10n.languages.keys) {
@@ -678,6 +737,29 @@ void main() {
       await settleStorage(tester);
       expect(tester.takeException(), isNull, reason: language);
       expect(find.text(r'$1,200.00'), findsOneWidget, reason: language);
+      final bank = tester.getRect(find.text(Institution.label('CMB')));
+      final icon = tester.getRect(find.byType(InstitutionIcon));
+      final currency = tester.getRect(find.text('USD'));
+      final name = tester.getRect(find.text('日常备用金'));
+      expect(bank.bottom, lessThan(icon.top), reason: language);
+      expect(
+        L10n.isRtl
+            ? tester.getRect(find.byType(CurrencyBadge)).right
+            : tester.getRect(find.byType(CurrencyBadge)).left,
+        L10n.isRtl ? icon.right : icon.left,
+        reason: language,
+      );
+      expect(
+        currency.center.dy,
+        closeTo(bank.center.dy, .01),
+        reason: language,
+      );
+      expect(
+        L10n.isRtl ? currency.left > bank.right : currency.right < bank.left,
+        isTrue,
+        reason: language,
+      );
+      expect(currency.bottom, lessThan(name.top), reason: language);
       await tester.tap(find.byType(AssetActivityCard).first);
       await tester.pumpAndSettle();
       expect(find.text(r'$1,200.00'), findsOneWidget, reason: language);

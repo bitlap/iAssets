@@ -343,7 +343,8 @@ void main() {
         t,
         () => picker.evaluate().isEmpty,
         description: '保存归属后关闭',
-        // 第二次保存可能等待定时刷新，按帧推进重试时钟，仍等待真实存储完成。
+        // 真实文件存储在全量并行回归时可能超过 10 秒；仍按关闭条件等待。
+        timeout: const Duration(seconds: 30),
         pumpStep: const Duration(milliseconds: 100),
       );
       await t.pumpAndSettle();

@@ -60,16 +60,16 @@
 
 格式 4 在写入前检查持仓键、重复代码与机构组合、归档和记录归属。对不支持的版本或损坏的备份，保留现有账本与回滚文件。恢复成功会替换备份覆盖的内容，先保存好当前数据。普通导出不迁移当日盈亏点和基线。私有回滚文件保留当日会话。备份不包含数字币凭据、购买权益或设备身份。
 
-旧版账本有时还保留找不到对应持仓的交易或派息。格式 4 遇到这类记录时，按原持仓键保存，并在 `detachedRecordDigests` 中记录每组的校验值。导入时必须逐组匹配。重新买入同一代码时会使用独立持仓键，旧记录不会计入新持仓。
+旧版账本有时保留找不到对应持仓的交易或派息。普通导入和导出均按完整持仓键忽略这类分组及其同步恢复候选，不猜测它们属于哪个账户，也不再依赖本机旧记录或 `detachedRecordDigests` 校验。早期格式 4 文件可在空账本恢复有效持仓。有效持仓中的损坏数据仍会导致导入失败，并保留现有账本与回滚点。
 
-早期格式 4 没有校验值。如果文件中有上述记录，只能在本机仍保留相同无归属记录时导入。换设备前请在原设备更新后重新导出，保留原文件和原账本。没有这类记录的备份无需重新导出。
+平仓记录保存自己的交易和派息，不依赖这些无归属分组，继续完整恢复。普通导出不会删除本机旧记录，原备份文件也不会被改写。私有回滚文件保留原账本全部分组，仍可撤销导入。
 
 ## 测试与验收
 
 | 路径 | 自动化覆盖 |
 | --- | --- |
-| 备份文件与回滚 | [文件往返测试](../test/services/backup_file_roundtrip_test.dart)检查新旧格式 4、历史记录校验、空账本恢复和回滚。[弹窗测试](../test/backup_dialog_import_test.dart)从选择文件到回读落盘数据，核对导入与回滚的提示。 |
-| 老用户升级、导入及保护 | [兼容性测试](../test/services/trading_account_compatibility_test.dart)读取旧版三个 JSON 文件、缺失记录 ID、旧备份 1 至 3、升级后补录及清除、格式 4、回滚、版本伪降级、缺失分组、损坏归档、孤立键、重复持仓和高精度金额。 |
+| 备份文件与回滚 | [文件往返测试](../test/services/backup_file_roundtrip_test.dart)检查新旧格式 4、无归属历史忽略、空账本恢复和完整回滚。[弹窗测试](../test/backup_dialog_import_test.dart)从选择文件到回读落盘数据，核对导入与回滚的提示。 |
+| 老用户升级、导入及保护 | [兼容性测试](../test/services/trading_account_compatibility_test.dart)读取旧版三个 JSON 文件、缺失记录 ID、旧备份 1 至 3、升级后补录及清除、格式 4、回滚、版本伪降级、缺失分组、损坏归档、重复持仓和高精度金额；无归属历史由文件往返测试核对跳过规则。 |
 | 多账户交易与并发 | 同一套测试用两个独立本地副本模拟云目录，覆盖加减仓、派息更正、清仓重开、历史补记、删除、交错提交、重复合并及重复开仓。另见[同步安全](../test/services/sync_business_safety_test.dart)和[导入中断](../test/services/backup_import_transaction_test.dart)。 |
 | 表单及权限 | [交易账户](../test/trading_account_test.dart)、[校正](../test/position_adjustment_flow_test.dart)、[平仓](../test/stock_close_widget_test.dart)、[平仓列表](../test/closed_position_page_test.dart)覆盖可选输入、重选、额度、筛选、原始精度、跨账户与双栏。 |
 | 分析和行情 | [持仓分析](../test/analysis_insights_test.dart)、[公司行动](../test/corporate_action_test.dart)、[行情](../test/services/stock_data_manager_test.dart)覆盖汇总、缺价、试算、隐藏金额、窄屏大字及逐账户处理。 |

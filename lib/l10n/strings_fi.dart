@@ -105,6 +105,7 @@ const Map<String, String> stringsFi = {
   "closedDetails": "Sulkemistiedot",
   "closedNet": "Nettotuotto",
   "cycleProfit": "Position tulos",
+  "closedProfit": "Position tulos",
   "openedDate": "Avattu",
   "closedDate": "Suljettu",
   "closedShares": "Lopuksi myydyt osakkeet",

@@ -1,5 +1,4 @@
-import '../asset/institution_picker.dart';
-import '../../config/institution.dart';
+import 'stock_card_identity.dart';
 import 'company_action_carousel.dart';
 import '../../models/corporate_action.dart';
 import '../../l10n/l10n.dart';
@@ -13,10 +12,8 @@ import '../common/app_colors.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/stock_calculator.dart';
 import '../../utils/profit_util.dart';
-import 'stock_logo.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
-import 'market_badges.dart';
 import 'stock_columns.dart';
 
 /// 股票卡片组件（仅负责界面展示）
@@ -51,7 +48,7 @@ class StockCard extends StatelessWidget {
     return AnimatedContainer(
       duration: AppButtonStyle.duration(context, 200),
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+      padding: AppLayout.listCardPadding,
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
@@ -77,44 +74,9 @@ class StockCard extends StatelessWidget {
                     children: [
                       Expanded(
                         flex: 2,
-                        child: Wrap(
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 8,
-                          runSpacing: 4,
-                          children: [
-                            MarketAndCurrencyBadges(
-                              market: stock.marketType,
-                              currency: stock.currency,
-                            ),
-                            if ((showAccount
-                                    ? Institution.find(stock.institutionId)
-                                    : null)
-                                case final item?)
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    width: 0.7,
-                                    height: 13,
-                                    color: AppColors.separator,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  InstitutionIcon(item, size: 17),
-                                  const SizedBox(width: 5),
-                                  Flexible(
-                                    child: Text(
-                                      item.displayName,
-                                      overflow: TextOverflow.ellipsis,
-                                      maxLines: 1,
-                                      style: TextStyles.caption.copyWith(
-                                        color: AppColors.textSecondary,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                          ],
+                        child: StockCardBadges(
+                          stock: stock,
+                          showAccount: showAccount,
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -158,13 +120,7 @@ class StockCard extends StatelessWidget {
                   ],
                   const SizedBox(height: AppLayout.listItemGap),
                   StockColumns(
-                    name: Row(
-                      children: [
-                        _buildLogo(),
-                        const SizedBox(width: StockColumns.logoGap),
-                        Expanded(child: _buildCompanyInfo()),
-                      ],
-                    ),
+                    name: StockCardIdentity(stock: stock),
                     holdings: _buildSharesAndPrice(),
                     profit: Align(
                       alignment: AlignmentDirectional.centerEnd,
@@ -200,52 +156,6 @@ class StockCard extends StatelessWidget {
           ],
         ],
       ),
-    );
-  }
-
-  Widget _buildLogo() {
-    return Container(
-      width: StockColumns.logoWidth,
-      height: 40,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        gradient: LinearGradient(
-          colors: [
-            stock.isPositive
-                ? AppColors.rise.withValues(alpha: 0.7)
-                : AppColors.fall.withValues(alpha: 0.7),
-            stock.isPositive
-                ? AppColors.rise.withValues(alpha: 0.4)
-                : AppColors.fall.withValues(alpha: 0.4),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: StockLogo(stock: stock),
-      ),
-    );
-  }
-
-  Widget _buildCompanyInfo() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          stock.companyName,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyles.caption,
-        ),
-        const SizedBox(height: AppLayout.listItemGap),
-        Text(
-          stock.symbol,
-          style: TextStyles.smallBold.copyWith(fontWeight: FontWeight.bold),
-        ),
-      ],
     );
   }
 

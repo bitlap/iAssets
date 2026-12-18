@@ -104,6 +104,7 @@ const Map<String, String> stringsBn = {
   "closedDetails": "বন্ধের বিবরণ",
   "closedNet": "নিট বিক্রয়মূল্য",
   "cycleProfit": "পজিশনের লাভ-ক্ষতি",
+  "closedProfit": "পজিশনের লাভ-ক্ষতি",
   "openedDate": "খোলার তারিখ",
   "closedDate": "বন্ধের সময়",
   "closedShares": "শেষ বিক্রির শেয়ার",

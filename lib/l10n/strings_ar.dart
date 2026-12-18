@@ -102,6 +102,7 @@ const Map<String, String> stringsAr = {
   "closedDetails": "تفاصيل الإغلاق",
   "closedNet": "صافي البيع",
   "cycleProfit": "ربح أو خسارة المركز",
+  "closedProfit": "ربح أو خسارة المركز",
   "openedDate": "تاريخ الفتح",
   "closedDate": "وقت الإغلاق",
   "closedShares": "الأسهم المبيعة عند الإغلاق",

@@ -101,6 +101,7 @@ const Map<String, String> stringsKo = {
   "closedDetails": "청산 상세",
   "closedNet": "순매도 금액",
   "cycleProfit": "보유 기간 손익",
+  "closedProfit": "보유 기간 손익",
   "openedDate": "매수일",
   "closedDate": "청산 일시",
   "closedShares": "최종 매도 수량",

@@ -106,6 +106,7 @@ const Map<String, String> stringsSv = {
   "closedDetails": "Stängningsdetaljer",
   "closedNet": "Nettointäkt",
   "cycleProfit": "Positionens resultat",
+  "closedProfit": "Positionens resultat",
   "openedDate": "Öppnad",
   "closedDate": "Stängd",
   "closedShares": "Aktier sålda vid stängning",

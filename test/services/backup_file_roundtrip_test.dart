@@ -1,3 +1,4 @@
+import '../closed_position_test.dart' show cycle;
 import 'dart:convert';
 import 'dart:io';
 
@@ -63,61 +64,106 @@ void main() {
     }
   });
 
-  test('旧版账本保留已删除股票的历史分组，升级并添加账户后仍能导入同版导出的备份', () async {
+  test('无归属历史在导入导出时忽略，旧格式4在空账本恢复有效持仓与归档', () async {
     await IcloudStorage.commitStocks([], {}, {}, closed: []);
-    final original = stock();
-    final legacy = <String, dynamic>{
-      'version': 2,
-      'stocks': stocksToJson([original]),
-      'operationRecords': recordsToJson({
-        original.symbol: [trade()],
-        'PAST': [trade()],
-      }),
-      'dividendRecords': dividendRecordsToJson({
-        'PAST': [dividend()],
-      }),
-    };
-    expect(await BackupService.importAll(legacy, throwOnError: true), isTrue);
-    final saved = await IcloudStorage.loadStockSnapshot();
+    final held = stock().copyWith(institutionId: 'IBKR');
     await IcloudStorage.commitStocks(
-      [saved.stocks.single.copyWith(institutionId: 'IBKR')],
-      saved.operations,
-      saved.dividends,
-      base: saved,
+      [held],
+      {
+        held.positionKey: [trade()],
+        'PAST': [trade()],
+      },
+      {
+        held.positionKey: [dividend()],
+        'PAST': [dividend()],
+      },
+      closed: [cycle()],
     );
-    final exported = await exportFile('legacy');
+    final exported = await exportFile('held-only');
     expect(exported['version'], 4);
-    expect((exported['detachedRecordDigests'] as Map).keys, ['PAST']);
-    // 已经导出的 TestFlight 文件只有原来的记录数组。
-    final previous = {...exported}..remove('detachedRecordDigests');
-    expect(await BackupService.importAll(previous, throwOnError: true), isTrue);
-    final rollback = File('${dir.path}/backup.bak');
-    final before = await rollback.readAsBytes();
-    for (final source in [previous, exported]) {
-      final bad = jsonDecode(jsonEncode(source));
-      bad['dividendRecords'][0]['records'][0]['amount'] = 9.99;
-      expect(await BackupService.importAll(bad), isFalse);
-      expect(await rollback.readAsBytes(), before);
-    }
-    // 旧文件无法核对时不能擅自恢复，新导出可在空账本上恢复。
-    await IcloudStorage.commitStocks([], {}, {}, closed: []);
-    expect(await BackupService.importAll(previous), isFalse);
-    expect(await rollback.readAsBytes(), before);
-    expect(await BackupService.importAll(exported, throwOnError: true), isTrue);
-    Future<void> verify() async {
+    expect(exported.containsKey('detachedRecordDigests'), isFalse);
+    expect(
+      (await IcloudStorage.loadStockSnapshot()).operations.containsKey('PAST'),
+      isTrue,
+    );
+    for (final hasMetadata in [false, true]) {
+      final old = jsonDecode(jsonEncode(exported)) as Map<String, dynamic>;
+      (old['operationRecords'] as List).add({
+        'symbol': 'PAST',
+        'records': 'unreadable history',
+      });
+      (old['dividendRecords'] as List).add({'symbol': 'PAST', 'records': null});
+      if (hasMetadata) old['detachedRecordDigests'] = {'PAST': 'obsolete'};
+      old['syncRecovery']['stocks'] = {
+        'operation/PAST/old': null,
+        'dividend/PAST/old': 'unreadable history',
+      };
+      final raw = jsonEncode(old);
+      final file = File('${dir.path}/old-account.json')..writeAsStringSync(raw);
+      await IcloudStorage.commitStocks([], {}, {}, closed: []);
+      expect(
+        await BackupService.importAll(
+          jsonDecode(await file.readAsString()) as Map<String, dynamic>,
+          throwOnError: true,
+        ),
+        isTrue,
+      );
+      expect(await file.readAsString(), raw);
       final restored = await IcloudStorage.loadStockSnapshot();
       expect(restored.stocks.single.institutionId, 'IBKR');
       expect(restored.stocks.single.shares, 10);
+      expect(restored.operations.keys, [held.positionKey]);
+      expect(restored.dividends.keys, [held.positionKey]);
       expect(recordsToJson(restored.operations), exported['operationRecords']);
       expect(
         dividendRecordsToJson(restored.dividends),
         exported['dividendRecords'],
       );
+      expect(
+        restored.closed.map((p) => p.toJson()).toList(),
+        exported['closedPositions'],
+      );
+      final rollback = File('${dir.path}/backup.bak');
+      final before = await rollback.readAsBytes();
+      final bad = jsonDecode(jsonEncode(exported));
+      bad['operationRecords'][0]['records'][0]['amount'] =
+          'invalid active amount';
+      expect(await BackupService.importAll(bad), isFalse);
+      expect(await rollback.readAsBytes(), before);
     }
+  });
 
-    await verify();
-    expect(await BackupService.importAll(legacy, throwOnError: true), isTrue);
+  test('普通导出跳过无归属分组，私有回滚仍保存完整原始账本', () async {
+    final held = stock().copyWith(institutionId: 'IBKR');
+    await IcloudStorage.commitStocks(
+      [held],
+      {
+        held.positionKey: [trade()],
+        'PAST': [trade()],
+      },
+      {
+        'PAST': [dividend()],
+      },
+      closed: [],
+    );
+    final previous = await IcloudStorage.loadStockSnapshot();
+    final portable = await exportFile('portable');
+    expect((portable['operationRecords'] as List).length, 1);
+    expect(portable['dividendRecords'], isEmpty);
+    expect(await BackupService.importAll(portable, throwOnError: true), isTrue);
+    expect(
+      (await IcloudStorage.loadStockSnapshot()).operations.containsKey('PAST'),
+      isFalse,
+    );
     expect(await BackupService.rollbackFromBackup(throwOnError: true), isTrue);
-    await verify();
+    final restored = await IcloudStorage.loadStockSnapshot();
+    expect(
+      recordsToJson(restored.operations),
+      recordsToJson(previous.operations),
+    );
+    expect(
+      dividendRecordsToJson(restored.dividends),
+      dividendRecordsToJson(previous.dividends),
+    );
   });
 }

@@ -107,6 +107,7 @@ const Map<String, String> stringsEl = {
   "closedDetails": "Στοιχεία κλεισίματος",
   "closedNet": "Καθαρά έσοδα",
   "cycleProfit": "Κέρδος ή ζημία",
+  "closedProfit": "Κέρδος ή ζημία",
   "openedDate": "Άνοιγμα",
   "closedDate": "Κλείσιμο",
   "closedShares": "Μετοχές που πωλήθηκαν στο κλείσιμο",

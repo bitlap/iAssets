@@ -106,6 +106,7 @@ const Map<String, String> stringsMs = {
   "closedDetails": "Butiran penutupan",
   "closedNet": "Hasil jualan bersih",
   "cycleProfit": "Untung rugi posisi",
+  "closedProfit": "Untung rugi posisi",
   "openedDate": "Dibuka",
   "closedDate": "Ditutup",
   "closedShares": "Saham dijual semasa penutupan",

@@ -105,6 +105,7 @@ const Map<String, String> stringsVi = {
   "closedDetails": "Chi tiết đóng vị thế",
   "closedNet": "Tiền bán ròng",
   "cycleProfit": "Lãi lỗ vị thế",
+  "closedProfit": "Lãi lỗ vị thế",
   "openedDate": "Ngày mở",
   "closedDate": "Thời điểm đóng",
   "closedShares": "Số cổ phiếu bán lần cuối",

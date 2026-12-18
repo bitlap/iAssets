@@ -1,5 +1,5 @@
-• Registrer utbytte på bare én konto når to kontoer har samme aksje. Kontroller at utbyttet på den andre fortsatt må gjennomgås.
-• Bytt mellom de siste 30, 180 og 365 dagene og endre inntektstype. Uten treff skal meldingen stå midtstilt uten bakgrunn.
+• Bytt konto for samme aksje, utvid samlede utbytter og filtrer kommende inntekter eller inntekter til kontroll. Gå ut av analysen og tilbake for å kontrollere at filtrene nullstilles mens gjeldende fane beholdes.
+• Importer en testkopi med kontoendringer og historikk uten tilknyttet posisjon. Kontroller at gyldige og lukkede posisjoner beholdes, løse poster hoppes over, og begge historikksidene samt tidene i detaljene vises riktig på iPhone og iPad.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

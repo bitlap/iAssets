@@ -104,6 +104,7 @@ const Map<String, String> stringsCs = {
   "closedDetails": "Detail uzavření",
   "closedNet": "Čistý výnos z prodeje",
   "cycleProfit": "Zisk či ztráta",
+  "closedProfit": "Zisk či ztráta",
   "openedDate": "Otevření",
   "closedDate": "Uzavření",
   "closedShares": "Akcie prodané při uzavření",

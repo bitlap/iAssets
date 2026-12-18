@@ -1,3 +1,4 @@
+import 'package:assets/widgets/stock/stock_entry_header.dart';
 import 'package:assets/widgets/stock/trading_account.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
 import 'dart:async';
@@ -277,7 +278,12 @@ void main() {
     expect(secondRow.last.hitTestable(), findsOneWidget);
     await selectRange(30);
     await tap(secondRow);
-    expect(inside(withAccount(second.symbol, second)), findsOneWidget);
+    final entryHeader = tester.widget<StockEntryHeader>(
+      find.descendant(of: sheet, matching: find.byType(StockEntryHeader)),
+    );
+    expect(entryHeader.stock.positionKey, second.positionKey);
+    expect(entryHeader.showAccount, isTrue);
+    expect(inside(accountName(second.institutionId)), findsOneWidget);
     await tap(find.widgetWithText(FilledButton, L10n.t('analysisRegister')));
     expect(receipts.keys, [second.positionKey]);
     expect(receipts[second.positionKey]!.single.announcementId, event.id);

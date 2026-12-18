@@ -1,5 +1,5 @@
-• Jika dua akaun memegang saham yang sama, rekodkan dividen dalam satu akaun sahaja. Pastikan dividen dalam akaun lain masih perlu disemak.
-• Tukar tempoh antara 30, 180 dan 365 hari lalu dan ubah jenis pendapatan. Jika tiada hasil, mesej perlu dipaparkan di tengah tanpa latar belakang.
+• Tukar akaun untuk saham yang sama, buka dividen terkumpul dan tapis pendapatan akan datang atau yang perlu disemak. Keluar daripada Analisis dan kembali untuk memastikan penapis ditetapkan semula tetapi tab semasa kekal.
+• Import sandaran ujian dengan perubahan akaun dan sejarah tanpa kedudukan berkaitan. Pastikan kedudukan sah dan ditutup dikekalkan, rekod tidak berkaitan dilangkau, serta kedua-dua halaman rekod dan masa dalam butiran dipaparkan dengan betul pada iPhone dan iPad.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

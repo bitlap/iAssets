@@ -106,6 +106,7 @@ const Map<String, String> stringsRo = {
   "closedDetails": "Detalii închidere",
   "closedNet": "Încasări nete",
   "cycleProfit": "Profit sau pierdere",
+  "closedProfit": "Profit sau pierdere",
   "openedDate": "Deschidere",
   "closedDate": "Închidere",
   "closedShares": "Acțiuni vândute la închidere",

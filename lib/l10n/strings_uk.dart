@@ -104,6 +104,7 @@ const Map<String, String> stringsUk = {
   "closedDetails": "Деталі закриття",
   "closedNet": "Чиста виручка",
   "cycleProfit": "Результат позиції",
+  "closedProfit": "Результат позиції",
   "openedDate": "Відкриття",
   "closedDate": "Закриття",
   "closedShares": "Акцій продано при закритті",

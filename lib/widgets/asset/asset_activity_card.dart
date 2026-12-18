@@ -70,16 +70,17 @@ class _ActivityDisplay {
 }
 
 class _ActivityIdentity extends StatelessWidget {
-  const _ActivityIdentity(this.item, {this.detail = false});
+  const _ActivityIdentity(this.item, {this.detail = false, this.trailing});
   final _ActivityDisplay item;
   final bool detail;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
     final id = item.asset.institutionId;
     final bank = Institution.find(id);
     final size = detail ? 40.0 : 36.0;
-    return Row(
+    final body = Row(
       spacing: 8,
       children: [
         if (bank != null)
@@ -109,50 +110,86 @@ class _ActivityIdentity extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppLayout.listItemGap,
             children: [
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 6,
-                runSpacing: 4,
-                children: [
-                  Text(
-                    _assetName(item.data),
-                    style: TextStyles.subtitle,
-                    maxLines: detail ? null : 2,
-                    overflow: detail ? null : TextOverflow.ellipsis,
-                  ),
-                  if (id != null)
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 1,
-                          height: 12,
-                          color: AppColors.separator,
-                        ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            Institution.label(id),
-                            style: TextStyles.caption,
-                            maxLines: detail ? null : 2,
-                            overflow: detail ? null : TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                ],
+              Text(
+                _assetName(item.data),
+                style: TextStyles.subtitle,
+                maxLines: detail ? null : 2,
+                overflow: detail ? null : TextOverflow.ellipsis,
               ),
               Text(
                 [
                   item.action.label,
                   if (item.action != _Action.move) L10n.t(item.asset.type.name),
-                  item.asset.currency,
                 ].join(' · '),
                 style: TextStyles.caption,
               ),
             ],
           ),
         ),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.listItemGap,
+      children: [
+        Row(
+          spacing: 6,
+          children: [
+            CurrencyBadge(item.asset.currency),
+            if (id != null)
+              Expanded(
+                child: Text(
+                  Institution.label(id),
+                  style: TextStyles.caption,
+                  maxLines: detail ? null : 2,
+                  overflow: detail ? null : TextOverflow.ellipsis,
+                ),
+              ),
+          ],
+        ),
+        if (trailing == null)
+          body
+        else
+          LayoutBuilder(
+            builder: (context, box) {
+              final scaler = MediaQuery.textScalerOf(context);
+              double amountWidth = 0;
+              for (final value in [
+                item.amount(item.asset),
+                if (item.before != null) item.amount(item.before!),
+                if (item.delta != null) item.delta!,
+              ]) {
+                final painter = TextPainter(
+                  text: TextSpan(
+                    text: value,
+                    style: SensitiveText.numberStyle(TextStyles.body13Bold),
+                  ),
+                  textDirection: Directionality.of(context),
+                  textScaler: scaler,
+                )..layout();
+                if (painter.width > amountWidth) {
+                  amountWidth = painter.width;
+                }
+                painter.dispose();
+              }
+              if (box.maxWidth < scaler.scale(290) ||
+                  amountWidth >
+                      (box.maxWidth - AppLayout.sectionGap) * 7 / 12 * .6) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppLayout.listItemGap,
+                  children: [body, trailing!],
+                );
+              }
+              return Row(
+                spacing: AppLayout.sectionGap,
+                children: [
+                  Expanded(flex: 5, child: body),
+                  Expanded(flex: 7, child: trailing!),
+                ],
+              );
+            },
+          ),
       ],
     );
   }
@@ -187,79 +224,82 @@ class AssetActivityCard extends StatelessWidget {
       return TableRow(
         children: [
           Padding(
-            padding: const EdgeInsetsDirectional.only(
-              end: 6,
-              bottom: AppLayout.listItemGap,
-            ),
+            padding: const EdgeInsetsDirectional.only(end: 6),
             child: Text(label, style: TextStyles.caption),
           ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppLayout.listItemGap),
-            child: money
-                ? SensitiveText(
-                    value,
-                    style: style,
-                    textAlign: TextAlign.end,
-                    softWrap: true,
-                  )
-                : Text(value, style: style, textAlign: TextAlign.end),
-          ),
+          money
+              ? SensitiveText(
+                  value,
+                  style: style,
+                  textAlign: TextAlign.end,
+                  softWrap: true,
+                )
+              : Text(value, style: style, textAlign: TextAlign.end),
         ],
       );
     }
 
     final delta = item.delta;
-    return Table(
-      columnWidths: const {0: FlexColumnWidth(1), 1: FlexColumnWidth(1.7)},
-      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-      children: [
-        if (item.moved && !item.differentCurrency && delta == null) ...[
-          line(L10n.t('activityOldCategory'), _category(item.row.before!)),
+    final rows = <TableRow>[
+      if (item.moved && !item.differentCurrency && delta == null) ...[
+        line(L10n.t('activityOldCategory'), _category(item.row.before!)),
+        line(
+          L10n.t('activityNewCategory'),
+          _category(item.row.after!),
+          primary: true,
+        ),
+      ] else if (before != null &&
+          after != null &&
+          delta == null &&
+          !item.differentCurrency &&
+          before.institutionId != after.institutionId) ...[
+        line(L10n.t('activityBefore'), Institution.label(before.institutionId)),
+        line(
+          L10n.t('activityAfter'),
+          Institution.label(after.institutionId),
+          primary: true,
+        ),
+      ] else if (before != null &&
+          after != null &&
+          delta == null &&
+          !item.differentCurrency &&
+          before.name != after.name) ...[
+        line(L10n.t('activityBefore'), _assetName(item.row.before!)),
+        line(
+          L10n.t('activityAfter'),
+          _assetName(item.row.after!),
+          primary: true,
+        ),
+      ] else ...[
+        if (item.differentCurrency)
           line(
-            L10n.t('activityNewCategory'),
-            _category(item.row.after!),
-            primary: true,
-          ),
-        ] else if (before != null &&
-            after != null &&
-            delta == null &&
-            !item.differentCurrency &&
-            before.institutionId != after.institutionId) ...[
-          line(
-            L10n.t('activityBefore'),
-            Institution.label(before.institutionId),
-          ),
-          line(
-            L10n.t('activityAfter'),
-            Institution.label(after.institutionId),
-            primary: true,
-          ),
-        ] else if (before != null &&
-            after != null &&
-            delta == null &&
-            !item.differentCurrency &&
-            before.name != after.name) ...[
-          line(L10n.t('activityBefore'), _assetName(item.row.before!)),
-          line(
-            L10n.t('activityAfter'),
-            _assetName(item.row.after!),
-            primary: true,
-          ),
-        ] else ...[
-          if (item.differentCurrency)
-            line(
-              "${L10n.t('activityBefore')} · ${before!.currency}",
-              item.amount(before),
-              money: true,
-            ),
-          line(
-            item.totalLabel,
-            item.amount(item.asset),
-            primary: true,
+            "${L10n.t('activityBefore')} · ${before!.currency}",
+            item.amount(before),
             money: true,
           ),
-          if (delta != null)
-            line(L10n.t('activityChange'), delta, accent: true, money: true),
+        line(
+          item.totalLabel,
+          item.amount(item.asset),
+          primary: true,
+          money: true,
+        ),
+        if (delta != null)
+          line(L10n.t('activityChange'), delta, accent: true, money: true),
+      ],
+    ];
+    return Table(
+      columnWidths: const {0: FlexColumnWidth(1.2), 1: FlexColumnWidth(1.8)},
+      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+      children: [
+        for (var i = 0; i < rows.length; i++) ...[
+          if (i > 0)
+            const TableRow(
+              children: [
+                SizedBox(height: AppLayout.listItemGap),
+                SizedBox(height: AppLayout.listItemGap),
+              ],
+            ),
+          rows[i],
         ],
       ],
     );
@@ -268,14 +308,7 @@ class AssetActivityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final item = _ActivityDisplay(record);
-    final identity = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppLayout.listItemGap,
-      children: [
-        _ActivityIdentity(item),
-        Text(item.time, style: TextStyles.caption),
-      ],
-    );
+    final identity = _ActivityIdentity(item, trailing: _summary(item));
     return Material(
       shape: RoundedRectangleBorder(
         side: AppBorders.side(),
@@ -286,57 +319,11 @@ class AssetActivityCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: AppLayout.listCardPadding,
           child: Row(
             spacing: 4,
             children: [
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    final scaler = MediaQuery.textScalerOf(context);
-                    final amounts = [
-                      item.amount(item.asset),
-                      if (item.before != null) item.amount(item.before!),
-                      if (item.delta != null) item.delta!,
-                    ];
-                    double amountWidth = 0;
-                    for (final amount in amounts) {
-                      final painter = TextPainter(
-                        text: TextSpan(
-                          text: amount,
-                          style: TextStyles.body13Bold,
-                        ),
-                        textDirection: Directionality.of(context),
-                        textScaler: scaler,
-                      )..layout();
-                      if (painter.width > amountWidth) {
-                        amountWidth = painter.width;
-                      }
-                      painter.dispose();
-                    }
-                    if (box.maxWidth < scaler.scale(290) ||
-                        amountWidth > box.maxWidth * .46 * 1.7 / 2.7) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: 8,
-                        children: [identity, _summary(item)],
-                      );
-                    }
-                    return Row(
-                      spacing: 8,
-                      children: [
-                        Expanded(child: identity),
-                        ConstrainedBox(
-                          constraints: BoxConstraints(
-                            maxWidth: box.maxWidth * .46,
-                          ),
-                          child: _summary(item),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
+              Expanded(child: identity),
               Icon(
                 Icons.chevron_right,
                 size: 18,
