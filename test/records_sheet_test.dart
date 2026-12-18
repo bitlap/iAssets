@@ -442,7 +442,7 @@ void main() {
                   ? StockConfig.recordsDeleteHint
                   : StockConfig.recordsDivDeleteImpact,
             ),
-            findsOneWidget,
+            findsNothing,
           );
           expect(tester.takeException(), isNull, reason: '$language/$kind');
           await tester.tap(find.byIcon(Icons.close));

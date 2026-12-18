@@ -110,8 +110,17 @@ void main() {
         addTearDown(actions.dispose);
         addTearDown(dividends.dispose);
         final splits = <(bool, bool)>{};
+        final second = held.singleWhere((s) => s.positionId != null);
+        final pair = held.where((s) => s.symbol == second.symbol);
+        expect(
+          pair.map((s) => s.institutionId),
+          unorderedEquals(['FUTU', 'USMART']),
+        );
+        expect(pair.map((s) => s.positionKey).toSet(), hasLength(2));
+        final events = (await dividends.fetch(second)).announcements;
+        expect(events.any((e) => e.paymentDate!.isBefore(demo.now)), isTrue);
         for (final stock in held) {
-          final trades = snapshot.operations[stock.symbol]!;
+          final trades = snapshot.operations[stock.positionKey]!;
           final stats = StockCalculator.calculateRecordStats(trades);
           expect(stats.hasShareDeficit, isFalse);
           expect(stats.currentShares, stock.shares);
@@ -123,7 +132,7 @@ void main() {
               TradeAction.reduce,
             ]),
           );
-          final receipts = snapshot.dividends[stock.symbol]!;
+          final receipts = snapshot.dividends[stock.positionKey]!;
           expect(receipts.length, greaterThan(1));
           for (final d in receipts) {
             expect(

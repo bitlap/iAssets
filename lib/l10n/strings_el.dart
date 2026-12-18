@@ -23,6 +23,8 @@ const Map<String, String> stringsEl = {
   "scenarioDelta": "Μεταβολή μερισμάτων χαρτοφυλακίου",
   "incomeEmpty": "Δεν προβλέπονται έσοδα για αυτή την ημέρα",
   "incomeReviewTitle": "Έσοδα προς έλεγχο",
+  "incomeReviewDays": "Τελευταίες {days} ημέρες",
+  "incomeReviewEmpty": "Δεν υπάρχουν έσοδα για έλεγχο",
   "incomeReviewHint":
       "Η ημερομηνία πληρωμής ή λήξης πέρασε χωρίς καταχώριση είσπραξης.",
   "incomeEntryCount": "{n}",
@@ -451,7 +453,6 @@ const Map<String, String> stringsEl = {
   "searchNotFoundMarket": "Δεν βρέθηκαν αποθέματα {market}",
   "searchFailed": "Η αναζήτηση απέτυχε, δοκιμάστε ξανά",
   "searchInitHint": "Αναζήτηση παγκόσμιων μετοχών με όνομα ή κωδικό",
-  "searchInitExample": "AAPL · 00700 · TSLA · 600519",
   "searchAlreadyExists": "Το {code} είναι ήδη στο χαρτοφυλάκιο",
   "searchAddTitle": "Προσθέστε {code}",
   "searchStockName": "Όνομα",
@@ -632,10 +633,8 @@ const Map<String, String> stringsEl = {
   "institutionBrokerType": "Χρηματιστηριακή εταιρεία",
   "institutionBrokers": "Χρηματιστηριακές εταιρείες",
   "institutionResults": "Αποτελέσματα",
-  "institutionEmpty":
-      "Δεν βρέθηκε αποτέλεσμα. Δοκιμάστε άλλο όνομα ή συντομογραφία.",
+  "institutionEmpty": "Δεν βρέθηκε αποτέλεσμα",
   "institutionSearchAll": "Αναζήτηση σε όλες τις αγορές",
-  "institutionBack": "Επιστροφή στο στοιχείο",
   "licenseDescSvg": "Εμφάνιση εικονιδίων SVG",
   "assetRegionMO": "Μακάο",
   "assetRegionUK": "Ηνωμένο Βασίλειο",

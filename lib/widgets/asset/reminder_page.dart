@@ -5,6 +5,7 @@ import '../../models/asset_account.dart';
 import '../../services/deposit_reminders.dart';
 import '../../utils/center_toast.dart';
 import '../../utils/currency_util.dart';
+import '../common/empty_state_widget.dart';
 import '../common/action_sheet.dart';
 import '../common/app_colors.dart';
 import '../common/app_menu_selection.dart';
@@ -406,13 +407,9 @@ class _ReminderPageState extends State<ReminderPage>
                         L10n.t('reminderUpcoming'),
                       ),
                       if (first.isEmpty)
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Text(
-                            L10n.t('reminderEmpty'),
-                            style: TextStyles.body13Grey,
-                            textAlign: TextAlign.center,
-                          ),
+                        EmptyStateWidget(
+                          icon: Icons.notifications_none_outlined,
+                          title: L10n.t('reminderEmpty'),
                         )
                       else
                         DetailPanel.options([

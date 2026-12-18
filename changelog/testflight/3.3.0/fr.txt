@@ -1,5 +1,5 @@
-• Suivez une même action dans plusieurs comptes et comparez les coûts et les dividendes par compte.
-• Attribuez un compte à une position existante. Clôturez-la dans un seul compte, puis vérifiez l’historique, l’autre compte et la restauration de la sauvegarde.
+• Pour une action détenue sur deux comptes, enregistrez le dividende sur un seul. Vérifiez qu’il reste à contrôler sur l’autre.
+• Passez des 30 aux 180 puis aux 365 derniers jours et changez de type de revenu. Sans résultat, le message doit être centré et sans fond.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

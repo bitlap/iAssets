@@ -1,5 +1,5 @@
-• Ghi nhận cùng một cổ phiếu ở nhiều tài khoản và so sánh chi phí, cổ tức theo tài khoản.
-• Chọn tài khoản cho khoản đầu tư hiện có. Chỉ bán hết cổ phiếu ở một tài khoản rồi kiểm tra lịch sử, tài khoản còn lại và dữ liệu khôi phục từ bản sao lưu.
+• Nếu hai tài khoản cùng nắm giữ một cổ phiếu, hãy ghi cổ tức vào một tài khoản. Kiểm tra xem tài khoản kia vẫn còn khoản cổ tức chờ đối soát hay không.
+• Chuyển giữa 30, 180 và 365 ngày qua và đổi loại thu nhập. Khi không có kết quả, thông báo cần nằm ở giữa và không có màu nền.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

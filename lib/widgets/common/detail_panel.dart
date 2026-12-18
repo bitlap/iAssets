@@ -146,6 +146,59 @@ class DetailRow extends StatelessWidget {
   }
 }
 
+/// 收益列表的图标、名称和副标题与右侧金额整组居中。
+class DetailSummaryRow extends StatelessWidget {
+  const DetailSummaryRow({
+    super.key,
+    required this.leading,
+    required this.title,
+    required this.subtitle,
+    required this.trailing,
+    this.showChevron = false,
+  });
+
+  final Widget leading, trailing;
+  final String title, subtitle;
+  final bool showChevron;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      leading,
+      const SizedBox(width: AppLayout.sectionGap),
+      Expanded(
+        child: LayoutBuilder(
+          builder: (context, box) => Row(
+            spacing: AppLayout.sectionGap,
+            children: [
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: TextStyles.subtitle),
+                    Text(subtitle, style: TextStyles.caption),
+                  ],
+                ),
+              ),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: (box.maxWidth - AppLayout.sectionGap) / 2,
+                ),
+                child: trailing,
+              ),
+            ],
+          ),
+        ),
+      ),
+      if (showChevron) ...[
+        const SizedBox(width: AppLayout.listItemGap),
+        Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary),
+      ],
+    ],
+  );
+}
+
 class DetailNote extends StatelessWidget {
   final String text;
   const DetailNote(this.text, {super.key});

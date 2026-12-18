@@ -1,3 +1,6 @@
+import 'package:assets/l10n/l10n.dart';
+import 'package:assets/widgets/asset/currency_distribution.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/sliver_empty_state.dart';
 import 'package:assets/widgets/records/record_empty_state.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
@@ -5,6 +8,38 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('币种分布无明细时移除卡片，保留汇率缺失提示', (tester) async {
+    for (final incomplete in [false, true]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: CurrencyDistribution(
+              key: ValueKey(incomplete),
+              groups: const [],
+              total: 0,
+              base: 'USD',
+              incomplete: incomplete,
+              types: const SizedBox(),
+              onViewTab: null,
+              onViewAsset: null,
+              category: (_) => '',
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text(L10n.t('fxCurrency')));
+      await tester.pumpAndSettle();
+      expect(
+        find.widgetWithText(
+          EmptyStateWidget,
+          L10n.t(incomplete ? 'exchangeRateCannotValue' : 'profitNoData'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(DetailPanel), findsNothing);
+    }
+  });
+
   testWidgets('空状态填满剩余区域，内容超出小屏时可以滚动', (tester) async {
     tester.view.physicalSize = const Size(320, 600);
     tester.view.devicePixelRatio = 1;
@@ -113,6 +148,20 @@ void main() {
             matching: find.byType(Row),
           );
           expect(tester.getRect(row).center.dx, closeTo(width / 2, .01));
+          final empty = find.byType(EmptyStateWidget);
+          expect(
+            find.descendant(of: empty, matching: find.byType(DecoratedBox)),
+            findsNothing,
+          );
+          expect(
+            find.descendant(of: empty, matching: find.byType(ColoredBox)),
+            findsNothing,
+          );
+          for (final label in tester.widgetList<Text>(
+            find.descendant(of: empty, matching: find.byType(Text)),
+          )) {
+            expect(label.textAlign, TextAlign.center);
+          }
           if (width >= 390 && scale == 1) {
             expect(tester.getSize(row).width, lessThan(width - 40));
           }

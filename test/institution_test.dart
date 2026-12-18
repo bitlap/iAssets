@@ -16,6 +16,8 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
+import 'package:assets/widgets/common/empty_state_widget.dart';
+import 'package:assets/widgets/common/sliver_empty_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -499,6 +501,27 @@ void main() {
     }
     await tester.enterText(find.byType(TextField).last, 'inMotion');
     await tester.pumpAndSettle();
+    final empty = find.widgetWithText(
+      EmptyStateWidget,
+      L10n.t('institutionEmpty'),
+    );
+    expect(empty, findsOneWidget);
+    final area = tester.widget<SliverEmptyState>(find.byType(SliverEmptyState));
+    final group = tester.getRect(find.byWidget(area.child));
+    final scroll = tester.getRect(
+      find.descendant(
+        of: find.byType(InstitutionPicker),
+        matching: find.byType(CustomScrollView),
+      ),
+    );
+    final results = Rect.fromLTRB(
+      scroll.left,
+      tester.getBottomLeft(filters.last).dy + 12,
+      scroll.right,
+      scroll.bottom,
+    );
+    expect(group.center.dx, closeTo(results.center.dx, .01));
+    expect(group.center.dy, closeTo(results.center.dy, .01));
     await tap(L10n.t('institutionSearchAll'));
     await tap('中信银行（国际）');
     expect(find.text('中信银行国际'), findsWidgets);

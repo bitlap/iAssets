@@ -16,6 +16,7 @@ import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
 import 'package:assets/widgets/common/summary_metric.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/exchange_rate_notice.dart';
 import 'support/core_fixtures.dart' show stock;
 
@@ -215,7 +216,14 @@ void main() {
 
     const phone = Size(390, 844);
     await open(phone, 0);
-    expect(find.text(L10n.t('dividendOverviewEmpty')), findsOneWidget);
+    final empty = find.text(L10n.t('dividendOverviewEmpty'));
+    expect(empty, findsOneWidget);
+    expect(
+      find.ancestor(of: empty, matching: find.byType(DetailPanel)),
+      findsNothing,
+    );
+    expect(find.byType(DetailNote), findsNothing);
+    expect(find.byType(DetailPanel), findsNothing);
     final sheet = find.byType(AppFormSheet);
     expect(tester.getBottomLeft(sheet).dy, closeTo(phone.height, 1));
     expect(tester.getSize(sheet).height, lessThan(phone.height * .65));

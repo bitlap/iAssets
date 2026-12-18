@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/stock_model.dart';
 import '../../utils/market_util.dart';
-import '../common/app_ui.dart';
+import '../common/detail_panel.dart';
 import 'stock_logo.dart';
 
 /// 收入日历与持仓股息的股票图标、名称和市场信息使用相同布局。
@@ -25,32 +25,13 @@ class StockDetailRow extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      icon(stock),
-      const SizedBox(width: AppLayout.sectionGap),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(stock.companyName, style: TextStyles.subtitle),
-            Text(
-              withAccount(
-                '${stock.symbol} · ${MarketUtil.marketLabel(stock.marketType)}',
-                stock,
-              ),
-              style: TextStyles.caption,
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(width: 8),
-      Expanded(
-        child: Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: trailing,
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => DetailSummaryRow(
+    leading: icon(stock),
+    title: stock.companyName,
+    subtitle: withAccount(
+      '${stock.symbol} · ${MarketUtil.marketLabel(stock.marketType)}',
+      stock,
+    ),
+    trailing: trailing,
   );
 }

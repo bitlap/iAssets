@@ -232,7 +232,13 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
                 child: EmptyStateWidget(
                   icon: Icons.attach_money,
                   title: StockConfig.dividendOverviewEmpty,
-                  subtitle: StockConfig.dividendOverviewEmptyHint,
+                  subtitle:
+                      _year == null &&
+                          _filterMarket == null &&
+                          _scope == PositionScope.all &&
+                          widget.stocks.isNotEmpty
+                      ? StockConfig.dividendOverviewEmptyHint
+                      : null,
                 ),
               ),
             ],

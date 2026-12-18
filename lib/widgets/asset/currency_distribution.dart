@@ -7,6 +7,7 @@ import '../../services/privacy_service.dart';
 import '../../utils/asset_calculator.dart';
 import '../../utils/currency_exposure.dart';
 import '../../utils/currency_util.dart';
+import '../common/empty_state_widget.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/dialog_utils.dart';
@@ -236,6 +237,13 @@ class _DistributionState extends State<CurrencyDistribution> {
             ),
             if (!byCurrency)
               widget.types
+            else if (widget.groups.isEmpty)
+              EmptyStateWidget(
+                icon: Icons.currency_exchange,
+                title: L10n.t(
+                  complete ? 'profitNoData' : 'exchangeRateCannotValue',
+                ),
+              )
             else ...[
               DetailPanel(
                 children: [
@@ -247,19 +255,11 @@ class _DistributionState extends State<CurrencyDistribution> {
                     sensitive: true,
                   ),
                   const AppDivider(height: 1),
-                  if (widget.groups.isEmpty)
-                    Center(
-                      child: Text(
-                        L10n.t('profitNoData'),
-                        style: TextStyles.bodySmall,
-                      ),
-                    )
-                  else
-                    Column(
-                      children: [
-                        for (final (i, g) in widget.groups.indexed) _row(i, g),
-                      ],
-                    ),
+                  Column(
+                    children: [
+                      for (final (i, g) in widget.groups.indexed) _row(i, g),
+                    ],
+                  ),
                 ],
               ),
               DetailNote(L10n.t('fxExposure')),

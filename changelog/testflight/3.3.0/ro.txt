@@ -1,5 +1,5 @@
-• Înregistrează aceeași acțiune în mai multe conturi și compară costurile și dividendele pe cont.
-• Alege un cont pentru o deținere existentă. Închide poziția într-un singur cont și verifică istoricul, celălalt cont și datele restaurate din copie.
+• Pentru aceeași acțiune din două conturi, înregistrați dividendul într-un singur cont. Verificați dacă în celălalt a rămas de verificat.
+• Comutați între ultimele 30, 180 și 365 de zile și schimbați tipul de venit. Dacă nu există rezultate, mesajul trebuie să fie centrat și fără fundal.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

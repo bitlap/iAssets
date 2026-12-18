@@ -64,8 +64,8 @@ class DemoStocks {
         final dividends = _receipts(stock, rows, end, index);
         if (held) {
           holdings.add(stock);
-          trades[symbol] = rows;
-          receipts[symbol] = dividends;
+          trades[stock.positionKey] = rows;
+          receipts[stock.positionKey] = dividends;
           if (!custom) _events(stock, index);
         } else {
           closed.add(
@@ -115,6 +115,17 @@ class DemoStocks {
       ('DEMO-C', '蓝湾制造', 'Bay Works', 62),
       ('DEMO-D', '森屿设计', 'Forest Design', 49),
     ]);
+    // 港股同一公告在两个账户分别待核对。保留原账户的旧代码键，
+    // 第二个账户使用新持仓键，交易和已到账股息不共用。
+    final hk = holdings.firstWhere(
+      (s) => s.marketType == MarketUtil.exchangeHK,
+    );
+    final second = hk.openIn('USMART');
+    final index = holdings.length;
+    final rows = _operations(second, index, 0);
+    holdings.add(second);
+    trades[second.positionKey] = rows;
+    receipts[second.positionKey] = _receipts(second, rows, 0, index);
     snapshot = StockSnapshot(
       holdings,
       trades,
@@ -128,7 +139,7 @@ class DemoStocks {
       (base * (90 + random.nextInt(21))).round() / 100;
 
   List<OperationRecord> _operations(StockModel stock, int index, int end) {
-    final code = stock.symbol;
+    final code = stock.positionKey;
     final price = stock.currentPrice;
     final lot = switch (stock.currency) {
       'CNY' => 100.0,
@@ -207,7 +218,7 @@ class DemoStocks {
       ).currentShares;
       final amount = _coupon(stock);
       return DividendRecord(
-        id: 'demo-${stock.symbol}-receipt-$i',
+        id: 'demo-${stock.positionKey}-receipt-$i',
         date: date,
         operationTime: date,
         amount: amount,
@@ -232,13 +243,15 @@ class DemoStocks {
         offset,
         if (index % 3 == 1) offset + 90,
         if (index == 4 || index == 6) -index,
+        if (index == 7) -90,
+        if (index == 8) -270,
       ])
         DividendAnnouncement(
           symbol: stock.symbol,
           fetchedAt: now,
           source: L10n.t('demoTitle'),
           sourceUrl: '',
-          declaredDate: _day(-15),
+          declaredDate: _day(min(-15, days - 15)),
           exDate: _day(days - 7),
           paymentDate: _day(days),
           amount: _coupon(stock),

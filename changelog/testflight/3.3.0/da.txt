@@ -1,5 +1,5 @@
-• Registrer samme aktie på flere konti, og sammenlign omkostninger og udbytte pr. konto.
-• Vælg en konto til en eksisterende beholdning. Luk kun positionen på én konto, og kontrollér historikken, den anden konto og gendannelsen fra en sikkerhedskopi.
+• Registrer kun udbytte på den ene konto, når to konti har samme aktie. Tjek, at udbyttet på den anden stadig skal gennemgås.
+• Skift mellem de seneste 30, 180 og 365 dage og mellem indkomsttyper. Uden resultater skal beskeden stå centreret uden baggrund.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

@@ -1,3 +1,4 @@
+import '../common/empty_state_widget.dart';
 import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
 import 'trade_entry_sheet.dart';
@@ -537,57 +538,10 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       );
     }
 
-    if (_hasSearched && _results.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(40),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.search_off, color: AppColors.textSecondary, size: 48),
-              const SizedBox(height: 12),
-              Text(
-                _errorMessage,
-                textAlign: TextAlign.center,
-                style: TextStyles.subtitleRegular.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    if (!_hasSearched) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(40),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.tips_and_updates_outlined,
-                color: AppColors.textSecondary,
-                size: 48,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                StockConfig.searchInitHint,
-                textAlign: TextAlign.center,
-                style: TextStyles.subtitleRegular.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                StockConfig.searchInitExample,
-                textAlign: TextAlign.center,
-                style: TextStyles.bodySmall,
-              ),
-            ],
-          ),
-        ),
+    if (!_hasSearched || _results.isEmpty) {
+      return EmptyStateWidget(
+        icon: _hasSearched ? Icons.search_off : Icons.search,
+        title: _hasSearched ? _errorMessage : StockConfig.searchInitHint,
       );
     }
 

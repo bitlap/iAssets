@@ -1,5 +1,5 @@
-• Registrer samme aksje på flere kontoer og sammenlign kostnader og utbytte per konto.
-• Velg en konto for en eksisterende beholdning. Lukk posisjonen på bare én konto og sjekk historikken, den andre kontoen og gjenopprettingen fra sikkerhetskopien.
+• Registrer utbytte på bare én konto når to kontoer har samme aksje. Kontroller at utbyttet på den andre fortsatt må gjennomgås.
+• Bytt mellom de siste 30, 180 og 365 dagene og endre inntektstype. Uten treff skal meldingen stå midtstilt uten bakgrunn.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

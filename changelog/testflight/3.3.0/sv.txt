@@ -1,5 +1,5 @@
-• Registrera samma aktie på flera konton och jämför kostnader och utdelningar per konto.
-• Välj ett konto för ett befintligt innehav. Stäng positionen på bara ett konto och kontrollera historiken, det andra kontot och återställningen från säkerhetskopian.
+• Registrera utdelningen på bara ett konto när samma aktie finns på två konton. Kontrollera att utdelningen på det andra fortfarande väntar på granskning.
+• Växla mellan de senaste 30, 180 och 365 dagarna och byt inkomsttyp. Utan träffar ska meddelandet vara centrerat utan bakgrund.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

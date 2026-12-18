@@ -23,6 +23,8 @@ const Map<String, String> stringsSv = {
   "scenarioDelta": "Ändring av portföljutdelning",
   "incomeEmpty": "Inga inkomster planerade den här dagen",
   "incomeReviewTitle": "Inkomster att granska",
+  "incomeReviewDays": "Senaste {days} dagarna",
+  "incomeReviewEmpty": "Inga inkomster att granska",
   "incomeReviewHint":
       "Betalnings- eller förfallodagen har passerat utan registrerad inbetalning.",
   "incomeEntryCount": "{n}",
@@ -445,7 +447,6 @@ const Map<String, String> stringsSv = {
   "searchNotFoundMarket": "Inga {market}-aktier hittades",
   "searchFailed": "Sökningen misslyckades, försök igen",
   "searchInitHint": "Sök globala aktier efter namn eller kod",
-  "searchInitExample": "AAPL · 00700 · TSLA · 600519",
   "searchAlreadyExists": "{code} redan i portfölj",
   "searchAddTitle": "Lägg till {code}",
   "searchStockName": "Namn",
@@ -626,10 +627,8 @@ const Map<String, String> stringsSv = {
   "institutionBrokerType": "Mäklare",
   "institutionBrokers": "Mäklare",
   "institutionResults": "Sökresultat",
-  "institutionEmpty":
-      "Inga träffar. Prova ett annat namn eller en förkortning.",
+  "institutionEmpty": "Inga träffar",
   "institutionSearchAll": "Sök på alla marknader",
-  "institutionBack": "Tillbaka till tillgången",
   "licenseDescSvg": "Visning av SVG-ikoner",
   "assetRegionMO": "Macao",
   "assetRegionUK": "Storbritannien",
