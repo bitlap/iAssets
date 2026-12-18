@@ -1,18 +1,28 @@
 iAssets: Dina tillgångar
 
-Följ aktier, krypto, kontanter och insättningar i iAssets. Registrera affärer och utdelningar, se betalningsdatum samt tillgångarnas totalvärde, fördelning och resultat.
+Hur mycket väntar du dig i utdelning och ränta den här månaden? Se aktier, fonder, kontanter och sparande i valfri valuta.
 
-Huvudfunktioner
-• Följ aktier på flera marknader, registrera affärer och utdelningar samt justera innehav. Innehavens resultat omfattar aktier som fortfarande ägs och deras delförsäljningar, utan utdelningar; registrera försäljningslikvid separat som kontanter. Visa tillgängliga påminnelser om aktiesplit och omvänd aktiesplit. Bekräfta ändrat antal aktier utan att ändra total kostnad. Se affärer och utdelningar för stängda positioner. Nya köp registreras separat. Se utdelningar efter skatt som du fått sedan varje aktuell position öppnades.
-• Analys visar innehavsfördelning, årliga nettoutdelningar, inkomstkalender och utdelningshistorik med datumfilter. Offentliga data kan vara försenade eller saknas; registrera faktiska betalningar manuellt. Granska oregistrerade utdelningar och ränta på bundna insättningar, se genomsnittlig månadsinkomst och jämför samma period över flera år.
-• Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet
-• Hantera kontanter, insättningar, investeringsprodukter och egna kategorier med flervalutasummor, aktivitetshistorik, ändringsjämförelser och anteckningar. Se genomsnittlig månadsränta, beräknad ränta per månad och ränta på förfallodagen för bundna insättningar. Se utdelningar och ränta på insättningar tillsammans. Ställ in påminnelser om förfall, se tillgångar per valuta och simulera hur ändrade växelkurser påverkar totalen.
+Aktier, fonder och ETF:er
+• Sök efter aktier, fonder och ETF:er på flera marknader. Registrera köp och försäljningar, se vinster och förluster separat från nettoutdelningar och följ aktiesplittar och sammanläggningar. Du kan se affärer och utdelningar även efter att du sålt hela innehavet.
 
-Integritet och användning
-• Lås appen med Face ID / Touch ID och dölj belopp med ett tryck
-• Synkronisera aktier (inklusive egna bilder), vinst-/förlusthistorik, manuella tillgångar och inställningar med iCloud. Försök synkronisera igen eller lös konflikter i Inställningar; kryptouppgifter för åtkomst stannar på enheten.
-• Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen
-• Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst. Guiden innehåller en demoportfölj som du kan lämna när som helst; övningar ändrar inte dina riktiga tillgångar.
+Inkomstkalender
+• Jämför väntade utdelningar och räntor på fasträntekonton med beloppen du registrerar manuellt. Se snittet per månad och jämför samma period olika år.
+
+Krypto · Pro
+• Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet.
+
+Tillgångar i flera valutor
+• Ordna kontanter, sparande och investeringar i egna kategorier. Få påminnelser inför förfallodagar och se hur ändrade valutakurser skulle påverka totalen.
+
+Integritet och säkerhet
+• Ingen registrering krävs. Uppgifterna sparas lokalt och API-nycklarna stannar på enheten. Lås appen med Face ID / Touch ID och dölj belopp med ett tryck.
+• Synkronisera aktier (inklusive egna bilder), vinst-/förlusthistorik, manuella tillgångar och inställningar med iCloud.
+
+På iPhone och iPad
+• Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen. Appen har även mörkt läge.
+• Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst. Med Pro kan du registrera obegränsat med aktier och tillgångar, lägga in egna aktier samt importera och exportera data.
+
+Appen utför inga affärer och ger inga investeringsråd. Kurser, växelkurser och information om bolagshändelser kan vara försenade eller saknas.
 
 Användarvillkor (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Integritetspolicy: https://bitlap.org/iAssets/privacy/

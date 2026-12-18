@@ -1,18 +1,28 @@
 iAssets: Aset dan dividen
 
-Pantau saham, kripto, uang tunai dan deposito di iAssets. Catat transaksi dan dividen, periksa jadwal pembayaran, serta lihat total, alokasi dan hasil aset Anda.
+Berapa dividen dan bunga yang Anda nantikan bulan ini? Lihat saham, reksa dana, kas, dan deposito dalam mata uang pilihan Anda.
 
-Fitur Utama
-• Pantau saham lintas pasar, catat transaksi dan dividen, serta sesuaikan kepemilikan. Laba/rugi kepemilikan mencakup saham yang masih dimiliki beserta penjualan parsialnya, tanpa dividen; catat kas hasil penjualan secara terpisah. Lihat pengingat pemecahan dan penggabungan saham yang tersedia. Konfirmasikan penyesuaian jumlah saham tanpa mengubah total biaya. Tinjau transaksi dan dividen posisi yang ditutup. Pembelian kembali dicatat terpisah. Lihat dividen bersih yang diterima sejak setiap posisi aktif dibuka.
-• Analisis menampilkan alokasi kepemilikan, dividen tahunan setelah pajak, kalender pendapatan dan riwayat dividen dengan filter tanggal. Data publik dapat terlambat atau tidak tersedia; catat penerimaan aktual secara manual. Tinjau dividen dan bunga deposito berjangka yang belum dicatat, lihat rata-rata pendapatan bulanan, dan bandingkan periode yang sama pada tahun berbeda.
-• Lihat aset spot, futures, dan lead trader Binance melalui akses API hanya baca
-• Kelola kas, deposito, produk investasi dan kategori sendiri, dengan total berbagai mata uang, riwayat aktivitas, perbandingan perubahan dan catatan. Lihat rata-rata bunga bulanan, perkiraan tiap bulan, dan bunga saat jatuh tempo untuk deposito berjangka. Lihat dividen dan bunga deposito sekaligus. Atur pengingat jatuh tempo, tinjau aset menurut mata uang, dan simulasikan dampak perubahan kurs pada total aset.
+Saham, reksa dana, dan ETF
+• Cari saham, reksa dana, dan ETF di berbagai pasar. Catat pembelian dan penjualan, lihat laba rugi terpisah dari dividen bersih, serta pantau pemecahan dan penggabungan saham. Riwayat transaksi dan dividen tetap tersedia setelah posisi ditutup.
 
-Privasi dan Pengalaman
-• Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan
-• Sinkronkan saham (termasuk gambar kustom), riwayat laba/rugi, aset manual, dan pengaturan melalui iCloud. Coba sinkronisasi lagi atau selesaikan konflik di Pengaturan; kredensial kripto hanya tersimpan di perangkat.
-• Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci
-• Gunakan fitur dasar secara gratis atau buka Pro dengan langganan atau pembelian seumur hidup. Panduan menyediakan portofolio demo yang dapat ditutup kapan saja; latihan tidak mengubah aset asli Anda.
+Kalender pendapatan
+• Bandingkan perkiraan dividen dan bunga deposito dengan pembayaran yang Anda catat secara manual. Lihat rata-rata pendapatan bulanan dan bandingkan periode yang sama pada tahun berbeda.
+
+Aset kripto · Pro
+• Lihat aset spot, futures, dan lead trader Binance melalui akses API hanya baca.
+
+Aset dalam berbagai mata uang
+• Kelompokkan kas, deposito, dan investasi sesuai kebutuhan. Atur pengingat jatuh tempo dan simulasikan dampak perubahan kurs terhadap total aset.
+
+Privasi dan keamanan
+• Tanpa pendaftaran. Data disimpan secara lokal dan kunci API hanya tersimpan di perangkat Anda. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan.
+• Sinkronkan saham (termasuk gambar kustom), riwayat laba/rugi, aset manual, dan pengaturan melalui iCloud.
+
+Di iPhone dan iPad
+• Lihat ringkasan aset dengan widget Layar Utama dan Layar Terkunci. Mode gelap juga tersedia.
+• Gunakan fitur dasar secara gratis atau buka Pro dengan langganan atau pembelian seumur hidup. Dengan Pro, Anda dapat mencatat saham dan aset tanpa batas, menambahkan saham kustom, serta mengimpor dan mengekspor data.
+
+Aplikasi ini tidak menjalankan transaksi atau memberikan saran investasi. Harga, kurs, dan pengumuman aksi korporasi dapat terlambat atau tidak lengkap.
 
 Ketentuan Penggunaan (EULA Standar Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Kebijakan Privasi: https://bitlap.org/iAssets/privacy/

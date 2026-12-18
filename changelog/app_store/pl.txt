@@ -1,18 +1,28 @@
 iAssets: Twój portfel
 
-Śledź akcje, krypto, gotówkę i depozyty w iAssets. Zapisuj transakcje i dywidendy, sprawdzaj terminy wypłat oraz łączną wartość, alokację i wyniki swoich aktywów.
+Ile dywidend i odsetek spodziewasz się w tym miesiącu? Sprawdź wartość akcji, funduszy, gotówki i lokat w wybranej walucie.
 
-Główne funkcje
-• Śledź akcje z wielu rynków, zapisuj transakcje i dywidendy oraz koryguj pozycje. Wynik pozycji obejmuje nadal posiadane akcje i ich częściową sprzedaż, bez dywidend; gotówkę ze sprzedaży zapisuj osobno. Przeglądaj dostępne powiadomienia o podziale i scaleniu akcji. Potwierdzaj zmianę liczby akcji bez zmiany łącznego kosztu. Sprawdzaj transakcje i dywidendy zamkniętych pozycji. Ponowny zakup jest zapisywany osobno. Sprawdź dywidendy netto otrzymane od otwarcia każdej bieżącej pozycji.
-• Analiza pokazuje strukturę pozycji, roczne dywidendy netto, kalendarz dochodów i historię dywidend z filtrami dat. Dane publiczne mogą być opóźnione lub niepełne; rzeczywiste wpływy zapisuj ręcznie. Sprawdzaj niezapisane dywidendy i odsetki z lokat terminowych, przeglądaj średni miesięczny dochód i porównuj te same okresy w różnych latach.
-• Przeglądaj aktywa spot, futures i głównego tradera Binance przez API tylko do odczytu
-• Zarządzaj gotówką, depozytami, produktami inwestycyjnymi i własnymi kategoriami: sumy wielu walut, historia działań, porównanie zmian i notatki. Sprawdź średnie miesięczne odsetki z lokat, prognozy na każdy miesiąc i odsetki w dniu zapadalności. Zobacz razem dywidendy i odsetki od lokat. Ustaw przypomnienia o końcu lokaty, sprawdź aktywa według walut i oszacuj wpływ zmian kursu na sumę.
+Akcje, fundusze i ETF-y
+• Wyszukuj akcje, fundusze i ETF-y na różnych rynkach. Zapisuj zakupy i sprzedaż, przeglądaj zyski i straty oddzielnie od dywidend netto i sprawdzaj informacje o podziałach i scaleniach akcji. Historia transakcji i dywidend pozostaje dostępna po zamknięciu pozycji.
 
-Prywatność i wygoda
-• Chroń aplikację za pomocą Face ID / Touch ID i ukrywaj kwoty jednym stuknięciem
-• Synchronizuj akcje (z własnymi obrazami), historię zysków i strat, ręcznie dodane aktywa i ustawienia przez iCloud. Ponów synchronizację lub rozwiąż konflikty w ustawieniach; dane uwierzytelniające do kryptowalut pozostają na urządzeniu.
-• Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady
-• Korzystaj z podstawowych funkcji za darmo lub odblokuj Pro subskrypcją albo jednorazowym zakupem na stałe. Przewodnik zawiera portfel demonstracyjny, z którego można wyjść w każdej chwili; ćwiczenia nie zmieniają prawdziwych aktywów.
+Kalendarz dochodów
+• Porównuj planowane dywidendy i odsetki z lokat z ręcznie wpisanymi wpływami. Sprawdź średni miesięczny dochód i porównaj te same okresy w różnych latach.
+
+Kryptowaluty · Pro
+• Przeglądaj aktywa spot, futures i głównego tradera Binance przez API tylko do odczytu.
+
+Majątek w wielu walutach
+• Grupuj gotówkę, lokaty i inwestycje we własnych kategoriach. Ustaw przypomnienia o końcu lokat i sprawdź, jak zmiany kursów walut wpłynęłyby na całość majątku.
+
+Prywatność i bezpieczeństwo
+• Bez rejestracji. Dane są zapisywane lokalnie, a klucze API pozostają na urządzeniu. Chroń aplikację za pomocą Face ID / Touch ID i ukrywaj kwoty jednym stuknięciem.
+• Synchronizuj akcje (z własnymi obrazami), historię zysków i strat, ręcznie dodane aktywa i ustawienia przez iCloud.
+
+Na iPhonie i iPadzie
+• Sprawdzaj majątek w widżetach na ekranie początkowym i ekranie blokady. Dostępny jest też tryb ciemny.
+• Korzystaj z podstawowych funkcji za darmo lub odblokuj Pro subskrypcją albo jednorazowym zakupem na stałe. Pro pozwala zapisywać akcje i aktywa bez limitu, dodawać własne akcje oraz importować i eksportować dane.
+
+Aplikacja nie realizuje zleceń ani nie doradza w inwestowaniu. Notowania, kursy walut i informacje o zdarzeniach korporacyjnych mogą być opóźnione lub niepełne.
 
 Warunki użytkowania (standardowa umowa EULA Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Polityka prywatności: https://bitlap.org/iAssets/privacy/

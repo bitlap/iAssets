@@ -1,18 +1,28 @@
 iAssets: Dine aktiver
 
-Følg aktier, krypto, kontanter og indlån i iAssets. Registrer handler og udbytte, se betalingsdatoer samt aktivernes samlede værdi, fordeling og afkast.
+Hvor meget forventer du i udbytte og renter denne måned? Se aktier, fonde, kontanter og indskud i din foretrukne valuta.
 
-Vigtigste funktioner
-• Følg aktier på flere markeder, registrér handler og udbytter, og justér beholdninger. Beholdningernes resultat omfatter stadig ejede aktier og deres delsalg, uden udbytter; registrér salgsprovenu separat som kontanter. Se tilgængelige påmindelser om aktiesplit og omvendt aktiesplit. Bekræft ændret antal aktier uden at ændre den samlede omkostning. Se handler og udbytte for lukkede positioner. Genkøb registreres separat. Se modtaget udbytte efter skat, siden hver nuværende position blev åbnet.
-• Analyse viser beholdningsfordeling, årlige nettoudbytter, indkomstkalender og udbyttehistorik med datofiltre. Offentlige data kan være forsinkede eller mangle; registrér faktiske betalinger manuelt. Kontrollér uregistrerede udbytter og renter på tidsindskud, se den gennemsnitlige månedsindkomst, og sammenlign samme periode på tværs af år.
-• Se Binance-aktiver for spot, futures og lead trader via API-adgang med kun læserettigheder
-• Administrér kontanter, indskud, investeringsprodukter og egne kategorier med summer i flere valutaer, aktivitetshistorik, sammenligning af ændringer og noter. Se den gennemsnitlige månedsrente, skøn pr. måned og renten ved udløb for tidsindskud. Se udbytte og indlånsrenter samlet. Indstil påmindelser om udløb, se aktiver efter valuta, og simulér effekten af kursændringer på den samlede værdi.
+Aktier, fonde og ETF’er
+• Find aktier, fonde og ETF’er på flere markeder. Registrér køb og salg, se gevinster og tab adskilt fra nettoudbytte, og følg aktiesplit og aktiesammenlægninger. Se handler og udbytte, selv efter at du har solgt hele beholdningen.
 
-Anonymitet og brug
-• Lås appen med Face ID / Touch ID, og skjul beløb med ét tryk
-• Synkroniser aktier (inklusive egne billeder), gevinst-/tabshistorik, manuelt indtastede aktiver og indstillinger via iCloud. Prøv synkronisering igen, eller løs konflikter i Indstillinger; loginoplysninger til krypto bliver på enheden.
-• Se aktivoversigten med widgets på hjemmeskærmen og låseskærmen
-• Brug basisfunktionerne gratis, eller lås op for Pro med et abonnement eller et engangskøb med livstidsadgang. Vejledningen indeholder en demoportefølje, som du kan forlade når som helst; øvelser ændrer ikke dine rigtige aktiver.
+Indkomstkalender
+• Sammenhold forventet udbytte og renter på tidsindskud med de beløb, du selv registrerer. Se dit månedlige gennemsnit, og sammenlign samme periode på tværs af år.
+
+Krypto · Pro
+• Se Binance-aktiver for spot, futures og lead trader via API-adgang med kun læserettigheder.
+
+Formue i flere valutaer
+• Inddel kontanter, indskud og investeringer i egne kategorier. Få påmindelser før udløb, og se, hvad ændrede valutakurser kan betyde for din samlede formue.
+
+Privatliv og sikkerhed
+• Ingen tilmelding. Data gemmes lokalt, og dine API-nøgler bliver på enheden. Lås appen med Face ID / Touch ID, og skjul beløb med ét tryk.
+• Synkroniser aktier (inklusive egne billeder), gevinst-/tabshistorik, manuelt indtastede aktiver og indstillinger via iCloud.
+
+På iPhone og iPad
+• Se aktivoversigten med widgets på hjemmeskærmen og låseskærmen. Appen understøtter også mørk tilstand.
+• Brug basisfunktionerne gratis, eller lås op for Pro med et abonnement eller et engangskøb med livstidsadgang. Med Pro kan du registrere ubegrænset mange aktier og aktiver, oprette egne aktier samt importere og eksportere data.
+
+Appen udfører ikke handler og giver ikke investeringsråd. Kurser, valutakurser og oplysninger om selskabshændelser kan være forsinkede eller mangle.
 
 Brugsvilkår (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Anonymitetspolitik: https://bitlap.org/iAssets/privacy/

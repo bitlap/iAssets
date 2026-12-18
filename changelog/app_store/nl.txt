@@ -1,18 +1,28 @@
 iAssets: Vermogen & dividend
 
-Volg aandelen, crypto, contant geld en deposito’s in iAssets. Leg transacties en dividenden vast en bekijk betaaldata, de totale waarde, verdeling en resultaten van uw bezittingen.
+Hoeveel dividend en rente verwacht je deze maand? Bekijk aandelen, fondsen, contant geld en deposito’s in je eigen valuta.
 
-Belangrijkste functies
-• Volg aandelen op meerdere markten, registreer transacties en dividenden en corrigeer posities. Positieresultaten omvatten nog aangehouden aandelen en hun gedeeltelijke verkopen, zonder dividenden; registreer verkoopopbrengsten apart als contant geld. Bekijk beschikbare meldingen over aandelensplitsingen en omgekeerde splitsingen. Bevestig een aangepast aantal aandelen zonder de totale kosten te veranderen. Bekijk transacties en dividenden van gesloten posities. Een nieuwe aankoop wordt apart geboekt. Bekijk per open positie het nettodividend dat u sinds de opening hebt ontvangen.
-• Analyse toont positieverdeling, jaarlijkse nettodividenden, een inkomstenkalender en dividendhistorie met datumfilters. Openbare gegevens kunnen vertraagd zijn of ontbreken; registreer werkelijke ontvangsten handmatig. Controleer nog niet geboekte dividenden en rente op termijndeposito’s, bekijk het gemiddelde maandinkomen en vergelijk dezelfde periode in verschillende jaren.
-• Bekijk Binance-spot-, futures- en lead-traderbezittingen via API-toegang met alleen leesrechten
-• Beheer contanten, deposito’s, beleggingsproducten en eigen categorieën met totalen in meerdere valuta, activiteitshistorie, wijzigingsvergelijkingen en notities. Bekijk de gemiddelde maandrente, de maandelijkse ramingen en de rente op de einddatum van termijndeposito’s. Bekijk dividend en depositorente samen. Stel herinneringen voor de vervaldatum in, bekijk bezittingen per valuta en simuleer koerswijzigingen.
+Aandelen, fondsen en ETF’s
+• Zoek aandelen, fondsen en ETF’s op verschillende markten. Leg aan- en verkopen vast, bekijk winst en verlies apart van nettodividend en volg aandelensplitsingen en samenvoegingen. Ook na verkoop kun je je transacties en dividend terugzien.
 
-Privacy en gebruik
-• Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik
-• Synchroniseer aandelen (inclusief eigen afbeeldingen), winst-/verliesgeschiedenis, handmatige bezittingen en instellingen via iCloud. Probeer de synchronisatie opnieuw of los conflicten op in Instellingen; cryptotoegangsgegevens blijven op je apparaat.
-• Bekijk je vermogen met widgets op het beginscherm en toegangsscherm
-• Gebruik basisfuncties gratis of ontgrendel Pro met een abonnement of een eenmalige aankoop voor levenslang gebruik. De handleiding bevat een demoportefeuille die u op elk moment kunt verlaten; oefenen verandert uw echte bezittingen niet.
+Inkomstenkalender
+• Vergelijk verwacht dividend en depositorente met de bedragen die je zelf als ontvangen boekt. Bekijk je maandgemiddelde en vergelijk dezelfde periode in verschillende jaren.
+
+Crypto · Pro
+• Bekijk Binance-spot-, futures- en lead-traderbezittingen via API-toegang met alleen leesrechten.
+
+Vermogen in meerdere valuta’s
+• Deel geld, deposito’s en beleggingen in eigen categorieën in. Stel herinneringen in voor vervaldata en bereken wat een koerswijziging van een valuta voor je totale vermogen betekent.
+
+Privacy en beveiliging
+• Aanmelden hoeft niet. Je gegevens worden lokaal opgeslagen. API-sleutels blijven op je apparaat. Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik.
+• Synchroniseer aandelen (inclusief eigen afbeeldingen), winst-/verliesgeschiedenis, handmatige bezittingen en instellingen via iCloud.
+
+Op iPhone en iPad
+• Bekijk je vermogen met widgets op het beginscherm en toegangsscherm. De app ondersteunt ook de donkere modus.
+• Gebruik basisfuncties gratis of ontgrendel Pro met een abonnement of een eenmalige aankoop voor levenslang gebruik. Met Pro kun je onbeperkt aandelen en andere bezittingen vastleggen, eigen aandelen toevoegen en gegevens importeren en exporteren.
+
+De app voert geen orders uit en geeft geen beleggingsadvies. Koersen, wisselkoersen en berichten over bedrijfsacties kunnen vertraagd of onvolledig zijn.
 
 Gebruiksvoorwaarden (standaard-EULA van Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacybeleid: https://bitlap.org/iAssets/privacy/
