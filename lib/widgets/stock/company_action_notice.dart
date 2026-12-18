@@ -6,6 +6,7 @@ import '../../utils/currency_util.dart';
 import '../../utils/date_time_util.dart';
 import '../../utils/dividend_analysis.dart';
 import '../common/app_colors.dart';
+import '../dividend/dividend_announcement_fields.dart';
 import '../common/app_ui.dart';
 
 String corporateActionLabel(CorporateAction event) =>
@@ -69,7 +70,9 @@ class CompanyActionItem {
       manuallyAdjusted: projection.manual,
       title: price != null
           ? '${L10n.t('dividendAmountLabel')} · $price'
-          : L10n.t('opDividend'),
+          : projection.needsAmountReview
+          ? "${L10n.t('opDividend')} · ${L10n.t('analysisAmountReview')}"
+          : projection.amountNotice!,
       shortTitle: price == null
           ? null
           : "${L10n.t('recordsDivAmountPerShare')} $price",
@@ -82,7 +85,7 @@ class CompanyActionItem {
           })} · ${AppDateTime.date(event.noticeDate!)}",
       date: event.noticeDate!,
       icon: Icons.payments_outlined,
-      color: AppColors.accent,
+      color: price == null ? AppColors.warningText : AppColors.accent,
       onTap: onTap,
     );
   }

@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 BoxConstraints appTextMenuConstraints(
   BuildContext context,
   Iterable<String> labels,
-  TextStyle style,
-) {
+  TextStyle style, {
+  double trailingWidth = 0,
+}) {
   var textWidth = 0.0;
   for (final label in labels) {
     final painter = TextPainter(
@@ -17,7 +18,8 @@ BoxConstraints appTextMenuConstraints(
     if (painter.width > textWidth) textWidth = painter.width;
     painter.dispose();
   }
-  final width = (textWidth.ceilToDouble() + 24).clamp(
+  // 两侧各 12 点。带尾部图标时只加图标及其与文字的间距。
+  final width = (textWidth.ceilToDouble() + 24 + trailingWidth).clamp(
     0.0,
     (MediaQuery.sizeOf(context).width - 32).clamp(0.0, double.infinity),
   );

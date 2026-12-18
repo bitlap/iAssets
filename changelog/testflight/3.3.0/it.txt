@@ -1,5 +1,5 @@
 • Confronta date, importi e fonti dei dividendi degli ETF statunitensi in Azioni e nel calendario delle entrate. Aggiorna e verifica che non ci siano duplicati.
-• Modifica il dividendo per azione e verifica che la modifica resti dopo l’aggiornamento. Ripristina poi l’importo della fonte. ≈ indica una stima.
+• Se compaiono più importi, selezionane uno durante la modifica. Verifica che la modifica abbia effetto solo dopo il salvataggio. Gli importi con ≈ sono stime.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

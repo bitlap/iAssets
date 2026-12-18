@@ -41,6 +41,7 @@ import '../common/portfolio_panes.dart';
 import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
 import '../dividend/dividend_announcement_sheet.dart';
+import '../dividend/dividend_announcement_fields.dart';
 import '../dividend/global_dividend_page.dart';
 import '../stock/stock_detail_row.dart';
 import '../stock/stock_logo.dart';
@@ -1009,14 +1010,16 @@ class AnalysisPageState extends State<AnalysisPage>
 
   Widget _reviewDividend(StockModel stock, DividendAnnouncement row) {
     final gross = _gross(stock, row);
+    final projection = _projection(row);
     return _incomeRow(
       icon: StockDetailRow.icon(stock),
       title: stock.companyName,
       date:
           "${L10n.t('analysisPaymentDate')} ${AppDateTime.date(row.paymentDate!)}",
       amount: gross == null
-          ? L10n.t('profitNoData')
-          : _money(gross, _projection(row).currency),
+          ? projection.amountNotice ?? L10n.t('profitNoData')
+          : _money(gross, projection.currency),
+      amountWarning: projection.amountNotice != null,
       caption: L10n.t('analysisBeforeTax'),
       paid: false,
     );
@@ -1029,6 +1032,7 @@ class AnalysisPageState extends State<AnalysisPage>
     required String amount,
     required String caption,
     required bool paid,
+    bool amountWarning = false,
   }) => Row(
     children: [
       icon,
@@ -1045,14 +1049,24 @@ class AnalysisPageState extends State<AnalysisPage>
                 Flexible(
                   child: Align(
                     alignment: AlignmentDirectional.centerEnd,
-                    child: SensitiveText(
-                      amount,
-                      fitWidth: true,
-                      textAlign: TextAlign.end,
-                      style: TextStyles.subtitle.copyWith(
-                        color: paid ? AppColors.warning : AppColors.accent,
-                      ),
-                    ),
+                    child: amountWarning
+                        ? Text(
+                            amount,
+                            textAlign: TextAlign.end,
+                            style: TextStyles.body13Bold.copyWith(
+                              color: AppColors.warningText,
+                            ),
+                          )
+                        : SensitiveText(
+                            amount,
+                            fitWidth: true,
+                            textAlign: TextAlign.end,
+                            style: TextStyles.subtitle.copyWith(
+                              color: paid
+                                  ? AppColors.warning
+                                  : AppColors.accent,
+                            ),
+                          ),
                   ),
                 ),
               ],
@@ -1299,9 +1313,20 @@ class AnalysisPageState extends State<AnalysisPage>
     final shares = _shares(stock, row);
     final projection = _projection(row);
     final gross = projection.gross(shares);
+    final notice = projection.amountNotice;
     final grossText = gross == null
         ? L10n.t('profitNoData')
         : '${projection.approximate ? '≈ ' : ''}${_money(gross, projection.currency)}';
+    Widget grossLabel() => notice != null
+        ? Text(
+            notice,
+            textAlign: TextAlign.end,
+            style: TextStyles.body13Bold.copyWith(color: AppColors.warningText),
+          )
+        : SensitiveText(
+            grossText,
+            style: TextStyles.subtitle.copyWith(color: AppColors.accent),
+          );
     if (_terms.isNotEmpty &&
         _source == IncomeSource.all &&
         row.paymentDate != null &&
@@ -1318,12 +1343,7 @@ class AnalysisPageState extends State<AnalysisPage>
                   trailing: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      SensitiveText(
-                        grossText,
-                        style: TextStyles.subtitle.copyWith(
-                          color: AppColors.accent,
-                        ),
-                      ),
+                      grossLabel(),
                       _gap(4),
                       Text(
                         L10n.t(
@@ -1361,12 +1381,7 @@ class AnalysisPageState extends State<AnalysisPage>
               trailing: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  SensitiveText(
-                    grossText,
-                    style: TextStyles.subtitle.copyWith(
-                      color: AppColors.accent,
-                    ),
-                  ),
+                  grossLabel(),
                   Text(L10n.t('analysisBeforeTax'), style: TextStyles.caption),
                 ],
               ),
@@ -1376,13 +1391,22 @@ class AnalysisPageState extends State<AnalysisPage>
                 L10n.t('analysisManuallyAdjusted'),
                 style: TextStyles.caption.copyWith(color: AppColors.accent),
               ),
-            if (!row.announcementConfirmed)
+            if (!projection.needsAmountReview &&
+                !row.announcementConfirmed &&
+                !projection.manual)
               Text(
-                L10n.t('analysisUnverified'),
-                style: TextStyles.caption.copyWith(color: AppColors.warning),
+                L10n.t(
+                  projection.approximate
+                      ? 'analysisReferenceOnly'
+                      : row.declaredDate == null
+                      ? 'analysisNoDeclaredDate'
+                      : 'incomeReview',
+                ),
+                style: TextStyles.caption.copyWith(
+                  color: AppColors.warningText,
+                ),
               ),
-            _line(L10n.t('analysisExDate'), _date(row.exDate)),
-            _line(L10n.t('analysisPaymentDate'), _date(row.paymentDate)),
+            ...row.scheduleRows,
             Row(
               children: [
                 Expanded(

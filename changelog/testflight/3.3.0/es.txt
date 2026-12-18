@@ -1,5 +1,5 @@
 • Compara las fechas, los importes y las fuentes de los dividendos de ETF de EE. UU. en Acciones y en el calendario de ingresos. Actualiza y comprueba si hay duplicados.
-• Ajusta el dividendo por acción y comprueba que el cambio se mantiene al actualizar. Luego restaura el importe de la fuente. ≈ indica una estimación.
+• Si aparecen varios importes, selecciona uno al editar. Comprueba que el cambio solo se aplica al guardar. Los importes con ≈ son estimaciones.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

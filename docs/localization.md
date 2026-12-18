@@ -151,6 +151,21 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 | `zh` | 股权登记日 | [big5.sse.com.cn](https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-20/600663_20261120_6MNZ.pdf#page=2) |
 | `zh_hant` | 股權登記日 | [hk.usmartglobal.com](https://hk.usmartglobal.com/zh-cn/helpframe/103/detail/10217) |
 
+### 派息金额与日期提示
+
+2026-12-18 对照 [31 种语言目录](../lib/l10n/)中的 `analysisDeclaredDate`、`analysisSourceAmount` 和 `incomeReview`，按[派息详情](../lib/widgets/dividend/dividend_announcement_sheet.dart)和[校正表单](../lib/widgets/dividend/dividend_estimate_sheet.dart)区分提示。沿用各语言已有的公告日与金额术语。缺失公告日使用 `analysisNoDeclaredDate`，参考金额使用 `analysisReferenceOnly`，多个待核对金额使用 `analysisAmountReview`。`analysisTapToFill` 只表示填入表单，不能译作确认到账或保存。
+
+31 种语言为来源缺项提供完整句子，分别对应除息日 `exDate`、派息日 `paymentDate`、公告日 `declaredDate`、每股金额、校正前的来源金额和 `currency`，避免在所有语言中拼接同一组前后缀。简中沿用「暂无××数据」。本地估算不使用来源缺项提示。
+
+2026-12-18 核对日期字段及上述文案时，以下语言的旧标签存在将除息误解为「过去的股息」、混用付款日或译为结算日的情况。对应来源如下。
+
+| 语言 | 字段用语及依据 |
+| --- | --- |
+| 阿拉伯语、孟加拉语、印地语 | 除息日分别采用 [Boursa Kuwait 的 تداول السهم دون استحقاق](https://www.boursakuwait.com.kw/ar/securities/company-information/corporate-actions/)、[MTrading 的 এক্স-ডিভিডেন্ড তারিখ](https://mtrading.com/bn/education/articles/forex-basics/what-is-a-dividend-stock-and-how-does-it-work) 和 [Angel One 的 एक्स-डिविडेंड](https://www.angelone.in/news/hindi/market-updates/ajanta-pharma-power-grid-route-mobile-among-6-stocks-going-ex-dividend-today-november-10-2025)，强调从这一天起交易不带本次股息权利。 |
+| 芬兰语、波兰语 | [Nordnet 的 Osingon irtoamispäivä](https://www.nordnet.fi/faq/yhtiotapahtumat-ja-osingot/osingot/osingonmaksut-kenella-on-oikeus-osinkoon) 和 [XTB 的 Data odcięcia dywidendy](https://www.xtb.com/pl/edukacja/dywidenda) 均指除息日，波兰语[派息日使用 Data wypłaty](https://www.xtb.com/pl/centrum-pomocy/instrumenty/gdzie-mozna-sprawdzic-date-wyplaty-dywidendy)。 |
+| 泰语、土耳其语 | [泰国交易所](https://www.set.or.th/th/about/mediacenter/set-fact-check/article/789-xd)用 วันขึ้น XD 指除息日，区别于实际派息。[KAP 公告](https://www.kap.org.tr/tr/Bildirim/1701640)将 Kâr payı hak kullanım tarihi 和 Ödeme tarihi 分列。 |
+| 韩语 | [韩国交易所披露](https://kind.krx.co.kr/external/2026/10/23/000653/20261013000618/61500.htm)的 배당금지급 예정일자 指股息支付时间，派息日标签采用 배당금 지급일。 |
+
 ### 派息登记
 
 选股弹窗、新增表单与平仓补记入口共用 `dividendAddTitle`。中文按「添加派息记录」「保存记录」「已添加派息记录」区分操作、按钮和结果。已有记录仍使用 `dividendEditTitle`。预填公告只提供初始值，保存后才有实收记录。

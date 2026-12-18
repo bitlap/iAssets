@@ -1,7 +1,9 @@
 import '../common/demo_scope.dart';
 import '../common/app_popup_menu.dart';
+import '../common/app_menu_layout.dart';
 import 'dart:async';
 import '../common/detail_panel.dart';
+import '../common/sensitive_text.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../l10n/l10n.dart';
@@ -17,6 +19,8 @@ import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/company_action_form.dart';
 import 'dividend_estimate_sheet.dart';
+import 'dividend_announcement_fields.dart';
+import 'dividend_amount_comparison.dart';
 
 /// Both the calendar and stock carousel open this exact detail flow.
 Future<void> showDividendAnnouncementDetails(
@@ -140,24 +144,39 @@ class DividendAnnouncementSheet extends StatelessWidget {
 
   Future<void> _viewSource(BuildContext context) async {
     final sources = row.sources;
+    final menuStyle = DefaultTextStyle.of(
+      context,
+    ).style.merge(TextStyles.bodyRegular);
+    const iconSize = 16.0;
+    const iconGap = AppLayout.sectionGap;
     final url = sources.length == 1
         ? sources.values.single
         : await showAppMenu<String>(
             context: context,
-            constraints: const BoxConstraints(minWidth: 156, maxWidth: 240),
+            preferAbove: true,
+            menuPadding: const EdgeInsets.symmetric(vertical: 4),
+            constraints: appTextMenuConstraints(
+              context,
+              sources.keys,
+              menuStyle,
+              trailingWidth: iconGap + iconSize,
+            ),
             items: [
               for (final entry in sources.entries)
                 PopupMenuItem<String>(
                   value: entry.value,
+                  height: 48,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
                   child: Row(
                     children: [
-                      Expanded(
-                        child: Text(entry.key, style: TextStyles.body13),
-                      ),
-                      const SizedBox(width: 12),
+                      Expanded(child: Text(entry.key, style: menuStyle)),
+                      const SizedBox(width: iconGap),
                       Icon(
                         Icons.open_in_new,
-                        size: 16,
+                        size: iconSize,
                         color: AppColors.textSecondary,
                       ),
                     ],
@@ -187,14 +206,13 @@ class DividendAnnouncementSheet extends StatelessWidget {
     final shares = dividendReferenceShares(stock, records, row, estimate);
     final projection = DividendProjection(row, estimate);
     final gross = projection.gross(shares), net = projection.net(shares);
-    String date(DateTime? value) =>
-        value == null ? missing : AppDateTime.date(value);
     String money(double value) =>
         '${projection.approximate ? '≈ ' : ''}${CurrencyUtil.formatMoney(value, projection.currency ?? stock.currency)}';
     return CompanyActionForm(
       title: L10n.t('analysisDetails'),
       stock: stock,
-      currency: projection.currency ?? missing,
+      currency: projection.currency ?? L10n.t('analysisNoCurrency'),
+      currencyColor: projection.currency == null ? AppColors.warningText : null,
       confirmText: L10n.t(recorded ? 'analysisRecorded' : 'analysisRegister'),
       confirmEnabled: !recorded,
       onConfirm: () async => onRegister(
@@ -210,40 +228,48 @@ class DividendAnnouncementSheet extends StatelessWidget {
       fields: [
         CompanyActionPanel(
           children: [
-            DetailAmount(
-              projection.manual
-                  ? "${L10n.t('dividendAmountLabel')} · ${L10n.t('analysisManuallyAdjusted')}"
-                  : L10n.t('dividendAmountLabel'),
-              projection.perShareText(exact: true) ?? missing,
-              sensitive: projection.amount != null,
-            ),
-            if (projection.manual)
+            if (projection.amount == null && !row.hasMultipleAmounts)
+              CompanyActionRow(
+                L10n.t('dividendAmountLabel'),
+                L10n.t('analysisNoDividendAmount'),
+                color: AppColors.warningText,
+              )
+            else if (projection.amount != null)
+              DetailAmount(
+                projection.manual
+                    ? "${L10n.t('dividendAmountLabel')} · ${L10n.t('analysisManuallyAdjusted')}"
+                    : L10n.t('dividendAmountLabel'),
+                projection.perShareText(exact: true)!,
+              ),
+            if (row.hasMultipleAmounts)
+              DividendAmountComparison(
+                components: row.components,
+                showSourceLabel: projection.manual,
+              )
+            else if (projection.manual)
               CompanyActionRow(
                 L10n.t('analysisSourceAmount'),
-                dividendPerShareText(row, exact: true) ?? missing,
+                dividendPerShareText(row, exact: true) ??
+                    L10n.t('analysisNoSourceAmount'),
+                color: row.displayAmount == null ? AppColors.warningText : null,
                 sensitive: row.displayAmount != null,
               ),
-            const AppDivider(height: 1),
-            if (!row.announcementConfirmed)
+            if (row.isEstimate)
               Text(
-                L10n.t('analysisUnverified'),
-                style: TextStyles.body13.copyWith(color: AppColors.warningText),
+                L10n.t('analysisReferenceOnly'),
+                style: TextStyles.bodySmall.copyWith(
+                  color: AppColors.warningText,
+                ),
               ),
-            CompanyActionRow(L10n.t('analysisExDate'), date(row.exDate)),
-            CompanyActionRow(
-              L10n.t('analysisPaymentDate'),
-              date(row.paymentDate),
-            ),
-            CompanyActionRow(
-              L10n.t('analysisDeclaredDate'),
-              date(row.declaredDate),
-            ),
+            const AppDivider(height: 1),
+            ...row.scheduleRows,
+            row.declarationRow,
             if (row.calendarDate == null &&
                 row.declaredDate == null &&
                 row.recordDate != null)
               CompanyActionRow(
                 L10n.t('analysisRecordDate'),
-                date(row.recordDate),
+                AppDateTime.date(row.recordDate!),
               ),
             CompanyActionRow(
               L10n.t('analysisEstimatedShares'),
@@ -287,7 +313,9 @@ class DividendAnnouncementSheet extends StatelessWidget {
               L10n.t('analysisRetrieved'),
               AppDateTime.timestamp(row.fetchedAt),
             ),
-            if (row.description != null) DetailNote(row.description!),
+            // 方案原文也可能包含派息金额。
+            if (row.description != null)
+              SensitiveText(row.description!, style: TextStyles.bodySmall),
             if (DemoScope.read(context) == null)
               Align(
                 alignment: AlignmentDirectional.centerEnd,

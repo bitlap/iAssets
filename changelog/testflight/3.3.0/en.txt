@@ -1,5 +1,5 @@
 • Compare US ETF dividend dates, amounts and sources in Stocks and the income calendar. Refresh and check for duplicates.
-• Edit the dividend per share, refresh to check that the change persists, then restore the source amount. Amounts marked ≈ are estimates.
+• If multiple amounts appear, tap one to fill in the adjustment. Check that it takes effect only after you save. Amounts marked ≈ are estimates.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

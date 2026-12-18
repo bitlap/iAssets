@@ -1,5 +1,5 @@
 • Porovnejte data, částky a zdroje dividend amerických ETF v akciích a v kalendáři příjmů. Po obnovení ověřte, že záznamy nejsou duplicitní.
-• Upravte dividendu na akcii a po obnovení dat ověřte, že změna zůstala. Pak obnovte částku ze zdroje. ≈ označuje odhad.
+• Pokud se zobrazí více částek, při úpravě jednu vyberte. Ověřte, že se změna projeví až po uložení. Částky označené ≈ jsou odhady.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

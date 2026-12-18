@@ -11,6 +11,7 @@ class DividendProjection {
   const DividendProjection(this.row, this.estimate);
 
   bool get manual => estimate?.amount != null;
+  bool get needsAmountReview => !manual && row.hasMultipleAmounts;
   bool get approximate => !manual && row.isEstimate;
   String? get currency => manual ? estimate!.currency : row.currency;
   double? get amount => estimate?.amount ?? row.displayAmount;

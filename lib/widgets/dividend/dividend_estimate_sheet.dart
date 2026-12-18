@@ -10,6 +10,7 @@ import '../common/form_sheet.dart';
 import '../common/app_number_field.dart';
 import '../common/app_ui.dart';
 import '../common/detail_panel.dart';
+import 'dividend_amount_comparison.dart';
 
 class DividendEstimateSheet extends StatefulWidget {
   final DividendAnnouncement row;
@@ -53,6 +54,18 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
     for (final field in [amount, shares, tax]) {
       field.addListener(_changed);
     }
+  }
+
+  void _fillAmount(DividendComponent component) {
+    final text = input(component.amount);
+    setState(() {
+      _restored = false;
+      currency = component.currency;
+      amount.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
+    });
   }
 
   void _changed() => setState(() => _saveError = null);
@@ -117,6 +130,17 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
       confirmEnabled: error == null && changed && value.isValid,
       errorText: error == null ? _saveError : L10n.t(error),
       fields: [
+        if (widget.row.hasMultipleAmounts) ...[
+          DividendAmountComparison(
+            components: widget.row.components,
+            showSourceLabel: true,
+            selected: price == null
+                ? null
+                : (amount: price, currency: currency),
+            onSelect: _fillAmount,
+          ),
+          const SizedBox(height: AppFormSpacing.field),
+        ],
         AppNumberField(
           key: const ValueKey('estimate-amount'),
           controller: amount,
