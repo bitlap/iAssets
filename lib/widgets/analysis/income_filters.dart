@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'package:intl/intl.dart';
 import '../../l10n/l10n.dart';
+import '../../utils/income_review.dart';
+import '../common/app_popup_menu.dart';
+import '../common/app_menu_selection.dart';
+import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/app_ui.dart';
 
@@ -14,7 +19,125 @@ enum IncomeSource {
   String get label => L10n.t(key);
 }
 
-/// 年度统计和待核对收入共用。时间和收入类型等宽并排，长译文或大字放不下时整行排列。
+extension IncomeRangeLabel on IncomeRange {
+  String get label => L10n.t(switch (this) {
+    IncomeRange.all => 'marketAll',
+    IncomeRange.days7 => 'profitRange7d',
+    IncomeRange.days30 => 'profitRange30d',
+    IncomeRange.days180 => 'profitRange180d',
+  });
+  String get pastLabel => days == null
+      ? label
+      : L10n.t(
+          'incomeReviewDays',
+        ).replaceAll('{days}', NumberFormat('0', L10n.intlLocale).format(days));
+}
+
+Widget _incomeSourceMenu({
+  required Key key,
+  required IncomeSource source,
+  required ValueChanged<IncomeSource> onSelected,
+}) => AppPopupMenuButton<IncomeSource>(
+  key: key,
+  constraints: const BoxConstraints(minWidth: 112, maxWidth: 400),
+  onSelected: onSelected,
+  itemBuilder: (_) => [
+    for (final e in IncomeSource.values)
+      PopupMenuItem(
+        value: e,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: AppMenuSelection(
+          selected: e == source,
+          child: Text(e.label, style: TextStyles.body13),
+        ),
+      ),
+  ],
+  child: Container(
+    constraints: const BoxConstraints(minHeight: 44),
+    padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: Text(source.label, style: TextStyles.body13Bold)),
+        Icon(Icons.arrow_drop_down, color: AppColors.textSecondary, size: 20),
+      ],
+    ),
+  ),
+);
+
+/// 两处共用时间选项。待核对截至昨天，后续日程从今天开始。
+class IncomeRangeFilters extends StatelessWidget {
+  const IncomeRangeFilters({
+    super.key,
+    required this.today,
+    required this.range,
+    required this.onChanged,
+    required this.past,
+    required this.source,
+    required this.onSourceChanged,
+  });
+  final DateTime today;
+  final IncomeRange range;
+  final ValueChanged<IncomeRange> onChanged;
+  final bool past;
+  final IncomeSource source;
+  final ValueChanged<IncomeSource> onSourceChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final prefix = past ? 'income-review' : 'upcoming';
+    final format = DateFormat.yMd(L10n.intlLocale);
+    String day(int offset) =>
+        format.format(DateUtils.addDaysToDate(today, offset));
+    final days = range.days;
+    final dates = days == null
+        ? (past ? '≤ ${day(-1)}' : '≥ ${day(0)}')
+        : (past
+              ? '${day(-days)} – ${day(-1)}'
+              : '${day(0)} – ${day(days - 1)}');
+    // 日期和菜单可分行。大字或长译文换行时仍与上下内容留出最小间距。
+    final period = Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
+      child: Text(dates, style: TextStyles.caption),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            spacing: AppLayout.sectionGap,
+            children: [
+              for (final option in IncomeRange.values)
+                FilterPill(
+                  key: ValueKey('$prefix-range-${option.days ?? 'all'}'),
+                  label: option.label,
+                  selected: range == option,
+                  onTap: () => onChanged(option),
+                ),
+            ],
+          ),
+        ),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppLayout.sectionGap,
+          children: [
+            period,
+            _incomeSourceMenu(
+              key: ValueKey(past ? 'income-review-source' : 'income-filter'),
+              source: source,
+              onSelected: onSourceChanged,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// 年度统计。时间和收入类型等宽并排，长译文或大字放不下时整行排列。
 class IncomeFilters extends StatelessWidget {
   final Widget timeField;
   final String timeLabel;

@@ -11,10 +11,9 @@ import '../../services/backup_service.dart';
 import '../pro/pro_page.dart';
 
 class BackupDialog extends StatefulWidget {
-  final VoidCallback? onDataChanged;
   final BuildContext? rootContext;
 
-  const BackupDialog({super.key, this.onDataChanged, this.rootContext});
+  const BackupDialog({super.key, this.rootContext});
 
   @override
   State<BackupDialog> createState() => _BackupDialogState();
@@ -120,61 +119,25 @@ class _BackupDialogState extends State<BackupDialog> {
     if (parentCtx == null || !parentCtx.mounted || !mounted) return;
 
     // 文件浏览器展示在备份弹窗上方，关闭备份弹窗在其返回后进行
-    final selectedPath = await FileBrowserDialog.show(
-      parentCtx,
-      fileFilter: (file) => file.path.endsWith('.json'),
-    );
+    final selectedPath = await FileBrowserDialog.show(parentCtx);
     if (mounted) Navigator.pop(context);
     if (selectedPath == null) return;
 
-    String jsonText;
     try {
-      jsonText = await File(selectedPath).readAsString();
-    } catch (e) {
-      // ignore: use_build_context_synchronously
-      CenterToast.failure(parentCtx, e, message: StockConfig.backupImportFail);
-      return;
-    }
-
-    Map<String, dynamic> data;
-    try {
-      data = jsonDecode(jsonText) as Map<String, dynamic>;
-    } catch (e) {
-      // ignore: use_build_context_synchronously
-      CenterToast.failure(parentCtx, e, message: StockConfig.backupImportFail);
-      return;
-    }
-
-    if (!BackupService.validateImportData(data)) {
-      // ignore: use_build_context_synchronously
-      if (!parentCtx.mounted) return;
-      CenterToast.failure(
-        parentCtx,
-        const FormatException(),
-        message: StockConfig.backupImportFail,
-      );
-      return;
-    }
-
-    try {
-      final ok = await BackupService.importAll(data, throwOnError: true);
-      if (ok) {
-        // ignore: use_build_context_synchronously
-        CenterToast.success(parentCtx, StockConfig.backupImportSuccess);
-        widget.onDataChanged?.call();
-      } else {
-        // ignore: use_build_context_synchronously
-        if (!parentCtx.mounted) return;
-        CenterToast.failure(
-          parentCtx,
-          const FormatException(),
-          message: StockConfig.backupImportFail,
-        );
+      final data = jsonDecode(await File(selectedPath).readAsString());
+      if (data is! Map<String, dynamic> ||
+          !BackupService.validateImportData(data) ||
+          !await BackupService.importAll(data, throwOnError: true)) {
+        throw const FormatException('Invalid backup');
       }
     } catch (e) {
-      // ignore: use_build_context_synchronously
+      if (!parentCtx.mounted) return;
       CenterToast.failure(parentCtx, e, message: StockConfig.backupImportFail);
+      return;
     }
+    // 导入与回滚由 dataRevision 通知所有页面刷新，弹窗只负责显示结果。
+    if (!parentCtx.mounted) return;
+    CenterToast.success(parentCtx, StockConfig.backupImportSuccess);
   }
 
   Future<void> _handleRollback() async {
@@ -193,24 +156,23 @@ class _BackupDialogState extends State<BackupDialog> {
     // 确认后关闭备份弹窗，再用页面级 context 提示结果
     if (mounted) Navigator.pop(context);
 
+    final bool ok;
     try {
-      final ok = await BackupService.rollbackFromBackup(throwOnError: true);
-      if (ok) {
-        // ignore: use_build_context_synchronously
-        CenterToast.success(parentCtx, StockConfig.backupRollbackSuccess);
-        widget.onDataChanged?.call();
-      } else {
-        // ignore: use_build_context_synchronously
-        CenterToast.error(parentCtx, StockConfig.backupRollbackFail);
-      }
+      ok = await BackupService.rollbackFromBackup(throwOnError: true);
     } catch (e) {
-      // ignore: use_build_context_synchronously
       if (!parentCtx.mounted) return;
       CenterToast.failure(
         parentCtx,
         e,
         message: StockConfig.backupRollbackFail,
       );
+      return;
+    }
+    if (!parentCtx.mounted) return;
+    if (ok) {
+      CenterToast.success(parentCtx, StockConfig.backupRollbackSuccess);
+    } else {
+      CenterToast.error(parentCtx, StockConfig.backupRollbackFail);
     }
   }
 }

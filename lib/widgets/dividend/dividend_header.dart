@@ -5,6 +5,7 @@ import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/calculator_models.dart';
 import '../../utils/market_util.dart';
+import '../../utils/dividend_groups.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/app_ui.dart';
@@ -46,7 +47,7 @@ class _DividendHeaderState extends State<DividendHeader> {
       if (widget.scope != PositionScope.all) widget.scope.label,
     ];
     final count = widget.overview.items
-        .map((i) => (i.marketType, i.symbol, i.currency))
+        .map((i) => DividendGroup.keyOf(i.stock))
         .toSet()
         .length;
     return Column(

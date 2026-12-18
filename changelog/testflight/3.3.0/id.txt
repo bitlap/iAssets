@@ -1,5 +1,5 @@
-• Untuk saham yang sama di dua akun, catat dividen hanya di satu akun. Pastikan dividen di akun lain masih perlu diperiksa.
-• Beralih antara 30, 180, dan 365 hari terakhir dan ubah jenis pendapatan. Jika tidak ada hasil, pesan harus berada di tengah tanpa latar belakang.
+• Beralih akun untuk saham yang sama, buka dividen gabungan dan filter pendapatan mendatang atau yang perlu diperiksa. Keluar dari Analisis lalu kembali untuk memeriksa filter direset dan tab saat ini tetap dipilih.
+• Impor cadangan uji dengan perubahan akun dan riwayat tanpa posisi terkait. Pastikan posisi valid dan tertutup tetap ada, catatan tak terkait dilewati, serta kedua halaman catatan dan waktu pada detail tampil benar di iPhone dan iPad.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

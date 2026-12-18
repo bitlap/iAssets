@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
-import '../../models/calculator_models.dart';
+import '../../utils/dividend_groups.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
@@ -12,13 +12,15 @@ import '../common/sensitive_text.dart';
 
 /// 股票列表只显示标识、所选时段的到账和笔数。
 class DividendStockSection extends StatelessWidget {
-  final GlobalDividendStockItem item;
+  final DividendGroup item;
   final bool selected;
+  final bool expanded;
   final VoidCallback onTap;
   const DividendStockSection({
     super.key,
     required this.item,
     required this.selected,
+    this.expanded = false,
     required this.onTap,
   });
 
@@ -29,40 +31,30 @@ class DividendStockSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 2,
       children: [
-        Text(name, style: TextStyles.subtitle),
+        Text(
+          item.accountCount > 1 ? '$name (${item.accountCount})' : name,
+          style: TextStyles.subtitle,
+        ),
         Text(
           [
-            withAccount(item.symbol, item.stock),
-            if (item.currentShares <= 0) L10n.t('closedScope'),
+            item.accountCount > 1
+                ? item.symbol
+                : withAccount(item.symbol, item.stock),
+            if (!item.hasHoldings) L10n.t('closedScope'),
           ].join(' · '),
           style: TextStyles.caption,
         ),
       ],
     );
-    final count = item.recordCount;
-    final countLabel = L10n.t('incomeEntryCount');
-    final amount = Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: 2,
-      children: [
-        SensitiveText(
-          CurrencyUtil.formatMoney(item.totalAfterTaxDividends, item.currency),
-          style: TextStyles.subtitle,
-          textAlign: TextAlign.end,
-          fitWidth: true,
-        ),
-        Text(
-          countLabel == '{n}'
-              ? '$count ${L10n.counted('dividendRecordCount', count)}'
-              : countLabel.replaceAll('{n}', '$count'),
-          textAlign: TextAlign.end,
-          style: TextStyles.caption,
-        ),
-      ],
+    final amount = dividendAccountAmount(
+      item.totalAfterTaxDividends,
+      item.currency,
+      item.recordCount,
     );
     final radius = BorderRadius.circular(10);
     return Semantics(
       selected: selected,
+      expanded: item.expandable ? expanded : null,
       button: true,
       child: InkWell(
         onTap: onTap,
@@ -120,9 +112,15 @@ class DividendStockSection extends StatelessWidget {
                 ),
               ),
               Icon(
-                Icons.chevron_right,
+                item.expandable
+                    ? (expanded
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down)
+                    : Icons.chevron_right,
                 size: 16,
-                color: AppColors.textSecondary,
+                color: item.expandable
+                    ? AppColors.accent
+                    : AppColors.textSecondary,
               ),
             ],
           ),
@@ -133,7 +131,7 @@ class DividendStockSection extends StatelessWidget {
 }
 
 class DividendStockDetails extends StatelessWidget {
-  final GlobalDividendStockItem item;
+  final DividendGroup item;
   final String contribution;
   final VoidCallback? onHoldings;
   const DividendStockDetails({
@@ -145,6 +143,7 @@ class DividendStockDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final name = item.companyName.isEmpty ? item.symbol : item.companyName;
     Widget metric(String label, String value, Color color) => Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -188,10 +187,7 @@ class DividendStockDetails extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  withAccount(
-                    item.companyName.isEmpty ? item.symbol : item.companyName,
-                    item.stock,
-                  ),
+                  item.accountCount > 1 ? name : withAccount(name, item.stock),
                   style: TextStyles.sectionTitle,
                 ),
               ),
@@ -226,7 +222,7 @@ class DividendStockDetails extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (item.currentShares <= 0)
+              if (!item.hasHoldings)
                 Flexible(
                   child: Text(L10n.t('closedScope'), style: TextStyles.caption),
                 ),
@@ -246,4 +242,27 @@ class DividendStockDetails extends StatelessWidget {
       ],
     );
   }
+}
+
+Widget dividendAccountAmount(double value, String currency, int count) {
+  final countLabel = L10n.t('incomeEntryCount');
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.end,
+    spacing: 2,
+    children: [
+      SensitiveText(
+        CurrencyUtil.formatMoney(value, currency),
+        style: TextStyles.subtitle,
+        textAlign: TextAlign.end,
+        fitWidth: true,
+      ),
+      Text(
+        countLabel == '{n}'
+            ? '$count ${L10n.counted('dividendRecordCount', count)}'
+            : countLabel.replaceAll('{n}', '$count'),
+        textAlign: TextAlign.end,
+        style: TextStyles.caption,
+      ),
+    ],
+  );
 }

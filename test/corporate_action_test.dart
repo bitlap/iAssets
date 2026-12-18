@@ -40,12 +40,16 @@ OperationRecord apply(CorporateAction e, {bool applied = true}) =>
     );
 
 class _DueSplitService extends CorporateActionService {
+  int requests = 0;
   _DueSplitService() : super(clock: () => DateTime.utc(2026, 12, 17));
   @override
   Future<CorporateActionResult> fetch(
     StockModel stock, {
     bool force = false,
-  }) async => CorporateActionResult([event()]);
+  }) async {
+    requests++;
+    return CorporateActionResult([event()]);
+  }
 }
 
 void main() {
@@ -59,6 +63,7 @@ void main() {
       other.positionKey: [trade()],
     };
     expect(await service.canRecordPerformance([first, other], rows), isFalse);
+    expect(service.requests, 1);
     rows[other.positionKey]!.insert(0, apply(event()));
     final data = StockSnapshot([first, other], rows, {}).entities;
     final recovered = StockSnapshot.fromEntities(data).recalculated;
@@ -70,6 +75,7 @@ void main() {
       ),
       isTrue,
     );
+    expect(service.requests, 2);
   });
   test(
     'split/reverse preserve cost and real cash flows, later trades use new units',

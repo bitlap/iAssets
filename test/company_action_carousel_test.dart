@@ -373,13 +373,7 @@ void main() {
       if (i >= 2) expect(events[i].calendarDate, isNull);
     }
     expect(
-      upcomingDividendActions(
-        stock(),
-        [],
-        [],
-        events.skip(1).toList(),
-        now: now,
-      ),
+      stockDividendActions(stock(), [], [], events.skip(1).toList(), now: now),
       [events[2], events[1], events[3]],
     );
   });
@@ -410,64 +404,158 @@ void main() {
         .onConfirm();
     expect(registered, 0);
   });
-  test(
-    'only upcoming, unrecorded and potentially entitled dividends become slides',
-    () {
-      final row = announcement();
-      final old = announcement(pay: DateTime(2026, 12, 13));
-      expect(
-        upcomingDividendActions(
-          stock(),
-          [trade()],
-          [],
-          [row, row, old],
-          now: DateTime(2026, 12, 14),
-        ),
+  test('同股两账户各自核对过去 30 天的派息，登记和校正互不影响', () {
+    final now = DateTime(2026, 12, 18, 14);
+    DateTime ago(int days) => DateTime(now.year, now.month, now.day - days);
+    DividendAnnouncement event(int days, {bool confirmed = true}) =>
+        DividendAnnouncement(
+          symbol: 'TEST',
+          source: 'fixture',
+          sourceUrl: '',
+          fetchedAt: now,
+          declaredDate: confirmed ? ago(days + 10) : null,
+          exDate: ago(days + 4),
+          paymentDate: ago(days),
+          amount: 0.25,
+          currency: 'USD',
+        );
+    final a = stock().copyWith(institutionId: 'FUTU');
+    final b = stock().openIn('IBKR');
+    final recent = event(30), today = event(0), next = event(-1);
+    final events = [
+      recent,
+      recent,
+      event(31),
+      event(1, confirmed: false),
+      today,
+      next,
+    ];
+    final paid = DividendRecord(
+      date: recent.paymentDate!,
+      shares: 10,
+      amount: 0.25,
+      currency: 'USD',
+      taxRate: 0,
+      announcementId: recent.id,
+    );
+    final estimates = {
+      recent.estimateKey(b.positionId): const DividendEstimateOverride(
+        shares: 0,
+      ),
+    };
+    for (final position in [a, b]) {
+      expect(stockDividendActions(position, [trade()], [], events, now: now), [
+        recent,
+        today,
+        next,
+      ]);
+    }
+    expect(stockDividendActions(a, [trade()], [paid], events, now: now), [
+      today,
+      next,
+    ]);
+    expect(stockDividendActions(b, [trade()], [], events, now: now), [
+      recent,
+      today,
+      next,
+    ]);
+    expect(
+      stockDividendActions(
+        a,
+        [trade()],
+        [],
+        events,
+        now: now,
+        estimates: estimates,
+      ),
+      [recent, today, next],
+    );
+    expect(
+      stockDividendActions(
+        b,
+        [trade()],
+        [],
+        events,
+        now: now,
+        estimates: estimates,
+      ),
+      [today, next],
+    );
+    expect(stockDividendActions(a, [], [], [recent], now: now), [recent]);
+    final late = trade().copyWith(date: ago(1));
+    expect(stockDividendActions(a, [late], [], [recent], now: now), isEmpty);
+    expect(
+      stockDividendActions(
+        a,
+        [late],
+        [],
+        [recent],
+        now: now,
+        estimates: {
+          recent.estimateKey(a.positionId): const DividendEstimateOverride(
+            shares: 5,
+          ),
+        },
+      ),
+      [recent],
+    );
+  });
+  test('股票卡片不显示更早的历史、已登记及确认无权益的派息', () {
+    final row = announcement();
+    final old = announcement(
+      ex: DateTime(2026, 11, 1),
+      pay: DateTime(2026, 11, 13),
+    );
+    expect(
+      stockDividendActions(
+        stock(),
+        [trade()],
+        [],
+        [row, row, old],
+        now: DateTime(2026, 12, 14),
+      ),
+      [row],
+    );
+    expect(
+      stockDividendActions(
+        stock(),
+        [trade()],
+        [],
+        [announcement(symbol: 'OTHER')],
+        now: DateTime(2026, 12, 14),
+      ),
+      isEmpty,
+    );
+    final recorded = DividendRecord(
+      date: row.paymentDate!,
+      amount: .25,
+      shares: 10,
+      taxRate: 0,
+      currency: 'USD',
+      announcementId: row.id,
+    );
+    expect(
+      stockDividendActions(stock(), [trade()], [recorded], [
+        row,
+      ], now: DateTime(2026, 12, 14)),
+      isEmpty,
+    );
+    final afterEx = trade().copyWith(date: DateTime(2026, 12, 20));
+    expect(
+      stockDividendActions(
+        stock(),
+        [afterEx],
+        [],
         [row],
-      );
-      expect(
-        upcomingDividendActions(
-          stock(),
-          [trade()],
-          [],
-          [announcement(symbol: 'OTHER')],
-          now: DateTime(2026, 12, 14),
-        ),
-        isEmpty,
-      );
-      final recorded = DividendRecord(
-        date: row.paymentDate!,
-        amount: .25,
-        shares: 10,
-        taxRate: 0,
-        currency: 'USD',
-        announcementId: row.id,
-      );
-      expect(
-        upcomingDividendActions(stock(), [trade()], [recorded], [
-          row,
-        ], now: DateTime(2026, 12, 14)),
-        isEmpty,
-      );
-      final afterEx = trade().copyWith(date: DateTime(2026, 12, 20));
-      expect(
-        upcomingDividendActions(
-          stock(),
-          [afterEx],
-          [],
-          [row],
-          now: DateTime(2026, 12, 21),
-        ),
-        isEmpty,
-      );
-      expect(
-        upcomingDividendActions(stock(), [], [], [
-          row,
-        ], now: DateTime(2026, 12, 14)),
-        [row],
-      );
-    },
-  );
+        now: DateTime(2026, 12, 21),
+      ),
+      isEmpty,
+    );
+    expect(
+      stockDividendActions(stock(), [], [], [row], now: DateTime(2026, 12, 14)),
+      [row],
+    );
+  });
   testWidgets(
     'single slot swipes without expanding stock; retains page and hides dots for one/zero events',
     (tester) async {

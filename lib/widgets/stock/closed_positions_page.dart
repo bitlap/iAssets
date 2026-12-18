@@ -25,7 +25,7 @@ import '../common/sliver_empty_state.dart';
 import '../records/records_dialog.dart';
 import 'edit_delete_dialogs.dart';
 import 'stock_entry_header.dart';
-import 'stock_logo.dart';
+import 'stock_card_identity.dart';
 import 'trade_entry_sheet.dart';
 
 class ClosedPositionsPage extends StatefulWidget {
@@ -260,6 +260,7 @@ extension on ClosedPosition {
             showPositiveSign: true,
           ),
     textAlign: TextAlign.end,
+    fitWidth: true,
     style: TextStyles.body13Bold.copyWith(
       color: profit == null || profit == 0
           ? AppColors.textPrimary
@@ -278,87 +279,39 @@ class _HistoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = position;
     final s = p.stock;
-    final identity = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppLayout.listItemGap,
-      children: [
-        Row(
+    TableRow amount(String label, Widget value, {bool last = false}) =>
+        TableRow(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: SizedBox.square(dimension: 36, child: StockLogo(stock: s)),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppLayout.listItemGap,
-                children: [
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 6,
-                    runSpacing: 4,
-                    children: [
-                      Text(
-                        s.companyName,
-                        style: TextStyles.subtitle,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if (s.institutionId != null)
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 1,
-                              height: 12,
-                              color: AppColors.separator,
-                            ),
-                            const SizedBox(width: 6),
-                            Flexible(
-                              child: TradingAccountLabel(
-                                s.institutionId,
-                                size: 16,
-                                style: TextStyles.caption,
-                              ),
-                            ),
-                          ],
-                        ),
-                    ],
-                  ),
-                  Text(
-                    '${s.symbol} · ${s.currency}',
-                    style: TextStyles.caption,
-                  ),
-                ],
+            Padding(
+              padding: EdgeInsetsDirectional.only(
+                end: 8,
+                bottom: last ? 0 : AppLayout.listItemGap,
               ),
+              child: Text(L10n.t(label), style: TextStyles.caption),
+            ),
+            Padding(
+              padding: EdgeInsets.only(
+                bottom: last ? 0 : AppLayout.listItemGap,
+              ),
+              child: value,
             ),
           ],
-        ),
-        Text(
-          AppDateTime.timestamp(p.sale.date, seconds: true),
-          style: TextStyles.caption,
-        ),
-      ],
-    );
-    Widget amount(String label, Widget value) => Wrap(
-      alignment: WrapAlignment.end,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 6,
-      children: [
-        Text(L10n.t(label), style: TextStyles.caption),
-        value,
-      ],
-    );
-    final amounts = Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: AppLayout.listItemGap,
+        );
+    final amounts = Table(
+      key: const ValueKey('closed-card-amounts'),
+      columnWidths: const {0: FlexColumnWidth(1.2), 1: FlexColumnWidth(1.8)},
+      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
       children: [
         amount(
           'closedNet',
-          SensitiveText(p.money(p.net), style: TextStyles.subtitle),
+          SensitiveText(
+            p.money(p.net),
+            style: TextStyles.body13Bold,
+            textAlign: TextAlign.end,
+            fitWidth: true,
+          ),
         ),
-        amount('cycleProfit', p.profitText),
+        amount('closedProfit', p.profitText, last: true),
       ],
     );
     return Material(
@@ -371,32 +324,24 @@ class _HistoryCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: AppLayout.listCardPadding,
           child: Row(
             spacing: 4,
             children: [
               Expanded(
-                child: LayoutBuilder(
-                  builder: (context, c) =>
-                      c.maxWidth < MediaQuery.textScalerOf(context).scale(290)
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: 8,
-                          children: [identity, amounts],
-                        )
-                      : Row(
-                          spacing: 8,
-                          children: [
-                            Expanded(
-                              flex: s.institutionId == null ? 5 : 7,
-                              child: identity,
-                            ),
-                            Expanded(
-                              flex: s.institutionId == null ? 7 : 5,
-                              child: amounts,
-                            ),
-                          ],
-                        ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppLayout.listItemGap,
+                  children: [
+                    StockCardBadges(stock: s),
+                    Row(
+                      spacing: AppLayout.sectionGap,
+                      children: [
+                        Expanded(flex: 5, child: StockCardIdentity(stock: s)),
+                        Expanded(flex: 7, child: amounts),
+                      ],
+                    ),
+                  ],
                 ),
               ),
               Icon(
@@ -636,7 +581,7 @@ class _DetailState extends State<_Detail> {
                     'sectionFee',
                     _value(CurrencyUtil.formatFee(p.sale.fee, s.currency)),
                   ),
-                  _line('cycleProfit', p.profitText),
+                  _line('closedProfit', p.profitText),
                   _line(
                     'dividendTotalAfterTax',
                     _value(

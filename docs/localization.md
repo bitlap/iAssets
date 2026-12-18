@@ -33,7 +33,7 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实现盈亏；旧版保留的已平仓股票统计也不等于账户完整已实现收益。因此英文说明中的 `Holding P&L`、`Closed-position P&L` 保留本App范围限定，不机械替换为Yahoo的指标名或计算公式。
 
-平仓记录使用 Closed positions，状态筛选为 Open / Closed。参照 [IBKR 对持仓状态和盈亏的区分](https://www.ibkrguides.com/releasenotes/archive/statements-and-reports-archive.htm)，结合本 App 的交易范围，Net proceeds 仅指最后一笔卖出净额，Position P&L 指本次持仓盈亏，股息另列。详见[汇总范围与全部平仓](financial-terms.md#汇总范围与全部平仓)。
+平仓记录使用 Closed positions，状态筛选为 Open / Closed。参照 [IBKR 对持仓状态和盈亏的区分](https://www.ibkrguides.com/releasenotes/archive/statements-and-reports-archive.htm)，结合本 App 的交易范围，Net proceeds 仅指最后一笔卖出净额，Position P&L 在平仓记录中指平仓盈亏（该次持仓周期），股息另列。详见[汇总范围与全部平仓](financial-terms.md#汇总范围与全部平仓)。
 
 年度统计的 `analysisMonthly` 对应[月度图表](../lib/widgets/analysis/analysis_page.dart)和[年度收入汇总](../lib/utils/annual_income.dart)，供全部收入、股息和定期利息三种筛选共用。2026-12-17 逐项对照 31 种语言的 `incomeMonthlyAverage`、`incomeNetDividends` 和 `incomeTermInterest`，保留简繁中文“月度到账／月度到帳”，其余 29 种语言去掉仅限股息的含义，英文为 Monthly income。此处是 App 内收入范围的修正，不调整证券术语或金额计算。
 
@@ -300,7 +300,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 首页四个页面的更新时间当天只显示时分，跨日附上完整日期。汇率、交易、派息、平仓、资产操作及公告读取时间均使用 `AppDateTime`，按页面需要保留到分钟或秒。真实时间戳先转设备本地时区，格式切换不改变请求时间或缓存判断。
 
-「待核对收入」的时间范围使用 `incomeReviewDays`，按应用语言填入 30、180 或 365，译文决定数字与单位的顺序。空列表使用 `incomeReviewEmpty`，保留两个筛选框。测试说明沿用各语言现有股息与交易账户术语。
+「待核对收入」入口使用 `incomeReviewDays` 表示过去 30 天。弹窗和日历上方的后续日程筛选共用 `marketAll` 和 `profitRange7d/30d/180d`。日期范围按应用语言显示，弹窗截至昨天，日程从今天开始。右侧收入类型菜单使用相同译文，放不下时换行。空列表使用 `incomeReviewEmpty`，保留时间按钮和收入类型菜单。测试说明沿用各语言现有股息与交易账户术语。
 
 「待核对收入」先显示「派息日」或「到期日」，后接与收入日历一致的短日期。到期提醒的时分是用户指定的本地钟点，切换语言只改变显示方式。
 
@@ -351,3 +351,9 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 [构建 53 后的复查](implementation-checks/repository-audit-build53.md)修正了 33 份本地产品描述的句子边界，明确持仓盈亏包含仍持有股票的部分减仓盈亏，卖出现金另记。当时的复查限于本地文案。
 
 拆股／合股使用 Stock split／Reverse stock split（不是买卖或现金股息），依据 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/key-statistics/)、[SEC](https://www.sec.gov/answers/stocksplit.htm) 与 [Schwab](https://www.schwab.com/learn/story/what-are-stock-splits-and-why-do-stocks-split)。比例表示新股数／旧股数，总成本保持不变。新增提示覆盖全部 App 语言，IANA市场生效日期按应用语言显示，详情见[公司行动](corporate-actions.md)。译文结构及布局测试不替代母语者审校。
+
+### 资产操作记录
+
+31 种语言的搜索、筛选和前后对比文案以 [AssetActivity 的操作和快照](../lib/models/asset_activity.dart) 与 [资产字段](../lib/models/asset_account.dart) 为准。余额和本金沿用各语言资产表单对应字段的含义，转存比较本金，余额变动不表示投资收益。日期与时间使用 App 语言，机构名称复用机构目录，资产名称和备注保留用户原文。
+
+平仓列表与详情使用独立的 `closedProfit` 标签。简繁中文显示「平仓盈亏／平倉損益」，其他语言沿用原有的持仓周期盈亏译文，未改变计算口径。仍持有股票的顶部盈亏标签继续使用原有键。

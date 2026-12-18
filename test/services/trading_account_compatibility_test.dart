@@ -363,7 +363,7 @@ void main() {
     );
     expect((await BackupService.exportAll())['version'], 4);
   });
-  test('损坏、降级、重复、孤立键及不完整备份不得写入本地或覆盖回滚点', () async {
+  test('损坏、降级、重复及不完整备份不得写入本地或覆盖回滚点', () async {
     final s = stock().openIn('FUTU');
     await IcloudStorage.commitStocks(
       [s],
@@ -389,8 +389,6 @@ void main() {
       (v) => v['stocks'][0]['positionId'] = 'broken',
       (v) => v['stocks'][0]['institutionId'] = '',
       (v) => v['stocks'].add(stocksToJson([stock().openIn('FUTU')]).single),
-      (v) => v['operationRecords'][0]['symbol'] = 'missing',
-      (v) => v['dividendRecords'][0]['symbol'] = 'missing',
       (v) => v['closedPositions'][0]['stock']['positionId'] = 'wrong',
     ];
     for (final mutate in mutations) {

@@ -1,5 +1,5 @@
-• Para uma ação em duas contas, registre o dividendo em apenas uma. Confira se ele ainda está pendente de verificação na outra.
-• Alterne entre os últimos 30, 180 e 365 dias e mude o tipo de renda. Sem resultados, a mensagem deve aparecer centralizada e sem fundo.
+• Troque de conta para a mesma ação, expanda os dividendos agrupados e filtre receitas futuras ou a conferir. Saia de Análise e volte para verificar se os filtros são redefinidos e a aba atual é mantida.
+• Importe um backup de teste com mudanças de conta e histórico sem posição associada. Confira se posições válidas e encerradas permanecem, registros sem vínculo são ignorados e as duas páginas de registros e os horários dos detalhes aparecem corretamente no iPhone e iPad.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

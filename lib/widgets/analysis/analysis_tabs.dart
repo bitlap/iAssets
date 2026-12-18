@@ -16,11 +16,13 @@ class AnalysisPager extends StatefulWidget {
     super.key,
     required this.controller,
     required this.itemBuilder,
+    this.onPageChanged,
     this.trailing,
   });
 
   final PageController controller;
   final IndexedWidgetBuilder itemBuilder;
+  final ValueChanged<int>? onPageChanged;
   final Widget? trailing;
 
   @override
@@ -131,6 +133,7 @@ class _AnalysisPagerState extends State<AnalysisPager> {
           child: PageView.builder(
             key: const ValueKey('analysis-pages'),
             controller: _pages,
+            onPageChanged: widget.onPageChanged,
             physics: const NeverScrollableScrollPhysics(
               parent: ClampingScrollPhysics(),
             ),

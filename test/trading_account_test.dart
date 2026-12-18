@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/config/institution.dart';
@@ -6,6 +7,8 @@ import 'package:assets/models/dividend_announcement.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/models/stock_search_models.dart';
 import 'package:assets/services/backup_service.dart';
+import 'package:assets/services/corporate_action_service.dart';
+import 'package:assets/services/dividend_announcement_service.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/serde/closed_position.dart';
 import 'package:assets/services/serde/converters.dart';
@@ -21,6 +24,7 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
 import 'package:assets/widgets/stock/position_adjustment_sheet.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
+import 'package:assets/widgets/stock/search_stock_dialog.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
@@ -32,6 +36,43 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'support/core_fixtures.dart';
 import 'support/pro_fixtures.dart';
+
+class _Splits extends CorporateActionService {
+  int requests = 0;
+  @override
+  Future<CorporateActionResult> fetch(
+    StockModel stock, {
+    bool force = false,
+  }) async {
+    requests++;
+    return const CorporateActionResult([]);
+  }
+}
+
+class _Dividends extends DividendAnnouncementService {
+  int requests = 0;
+  @override
+  Future<DividendAnnouncementResult> fetch(
+    StockModel stock, {
+    bool force = false,
+  }) async {
+    requests++;
+    final now = DateTime.now();
+    return DividendAnnouncementResult([
+      DividendAnnouncement(
+        symbol: stock.symbol,
+        source: 'Nasdaq',
+        sourceUrl: '',
+        fetchedAt: now,
+        declaredDate: now,
+        exDate: now.add(const Duration(days: 30)),
+        paymentDate: now.add(const Duration(days: 40)),
+        amount: .25,
+        currency: 'USD',
+      ),
+    ], DividendSourceStatus.available);
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -188,9 +229,21 @@ void main() {
       );
     });
     final page = GlobalKey<StockPortfolioPageState>();
+    final splits = _Splits(), payouts = _Dividends();
+    addTearDown(payouts.dispose);
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(430, 1450);
+    addTearDown(t.view.reset);
+
     await t.pumpWidget(
       MaterialApp(
-        home: Scaffold(body: StockPortfolioPage(key: page)),
+        home: Scaffold(
+          body: StockPortfolioPage(
+            key: page,
+            corporateActionService: splits,
+            dividendService: payouts,
+          ),
+        ),
       ),
     );
     for (var i = 0; i < 1000 && !page.currentState!.isLoaded; i++) {
@@ -214,6 +267,13 @@ void main() {
         t.widget<StockListHeader>(find.byType(StockListHeader)).stockCount,
         id == null ? 2 : 1,
       );
+      final cards = t.widgetList<StockCard>(find.byType(StockCard));
+      expect(cards.length, id == null ? 2 : 1);
+      for (final card in cards) {
+        expect(card.companyActions, hasLength(1));
+      }
+      expect(splits.requests, 1);
+      expect(payouts.requests, 1);
       expect(find.text('全部账户 · 总资产'), findsOneWidget);
       expect(summary().totalAssets, all.totalAssets);
       expect(summary().totalProfit, all.totalProfit);
@@ -283,7 +343,8 @@ void main() {
         t,
         () => picker.evaluate().isEmpty,
         description: '保存归属后关闭',
-        // 第二次保存可能等待定时刷新，按帧推进重试时钟，仍等待真实存储完成。
+        // 真实文件存储在全量并行回归时可能超过 10 秒；仍按关闭条件等待。
+        timeout: const Duration(seconds: 30),
         pumpStep: const Duration(milliseconds: 100),
       );
       await t.pumpAndSettle();
@@ -338,6 +399,79 @@ void main() {
           .institutionId,
       'IBKR',
     );
+    await t.pumpWidget(const SizedBox.shrink());
+    await t.pump(const Duration(seconds: 10));
+    await drainTestStorage(t);
+    await t.runAsync(() async {
+      final file = File('${directory.path}/accounts.json');
+      expect(
+        await BackupService.exportToFile(file.path, throwOnError: true),
+        isTrue,
+      );
+      final data =
+          jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+      expect(data['version'], 4);
+      await IcloudStorage.commitStocks([], {}, {}, closed: []);
+      expect(await BackupService.importAll(data, throwOnError: true), isTrue);
+      final restored = await IcloudStorage.loadStockSnapshot();
+      expect(stocksToJson(restored.stocks), stocksToJson(snapshot.stocks));
+      expect(
+        recordsToJson(restored.operations),
+        recordsToJson(snapshot.operations),
+      );
+      expect(
+        dividendRecordsToJson(restored.dividends),
+        dividendRecordsToJson(snapshot.dividends),
+      );
+    });
+  });
+  testWidgets('重新添加同代码股票时不覆盖无持仓的旧交易，也不继承其派息', (t) async {
+    final oldTrade = trade(), oldDividend = dividend(), buy = trade(shares: 4);
+    await t.runAsync(() async {
+      await IcloudStorage.commitStocks(
+        [],
+        {
+          'TEST': [oldTrade],
+        },
+        {
+          'TEST': [oldDividend],
+        },
+        closed: [],
+      );
+    });
+    final page = GlobalKey<StockPortfolioPageState>();
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: StockPortfolioPage(key: page)),
+      ),
+    );
+    await waitForTestCondition(
+      t,
+      () => page.currentState!.isLoaded,
+      description: '读取历史分组',
+    );
+    page.currentState!.showSearchStockDialog();
+    await t.pumpAndSettle();
+    final search = t.widget<SearchStockDialog>(find.byType(SearchStockDialog));
+    final completed = Future<void>.sync(
+      () => search.onStockAdded(stock(custom: true), buy),
+    );
+    await waitForTestCondition(
+      t,
+      () => page.currentState!.stocks.isNotEmpty,
+      description: '重新开仓',
+      ioStep: const Duration(milliseconds: 1),
+    );
+    await completed;
+    final restored = (await t.runAsync(IcloudStorage.loadStockSnapshot))!;
+    final opened = restored.stocks.single;
+    expect(opened.positionKey, isNot('TEST'));
+    expect(opened.institutionId, isNull);
+    expect(opened.shares, 4);
+    expect(restored.operations[opened.positionKey]!.single.id, buy.id);
+    expect(restored.dividends[opened.positionKey], isNull);
+    expect(restored.operations['TEST']!.single.id, oldTrade.id);
+    expect(restored.dividends['TEST']!.single.id, oldDividend.id);
     await t.pumpWidget(const SizedBox.shrink());
     await t.pump(const Duration(seconds: 10));
     await drainTestStorage(t);

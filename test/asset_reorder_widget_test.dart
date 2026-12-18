@@ -117,9 +117,25 @@ void main() {
         expect(right.left, greaterThan(cash.right));
         expect(tester.getRect(card).right, lessThan(right.left));
         expect(
-          find.descendant(of: activity, matching: find.byType(ListTile)),
+          find.descendant(
+            of: activity,
+            matching: find.byType(AssetActivityCard),
+          ),
           findsNWidgets(3),
         );
+        final search = find.byKey(const ValueKey('activity-search'));
+        expect(tester.getRect(search).left, greaterThan(right.left));
+        expect(
+          tester.getRect(find.byType(AssetActivityCard).first).right,
+          lessThan(right.right),
+        );
+        await tester.enterText(search, 'unmatched');
+        await tester.pumpAndSettle();
+        expect(find.byType(AssetActivityCard), findsNothing);
+        expect(find.byKey(const ValueKey('asset_cash')), findsOneWidget);
+        await tester.enterText(search, '');
+        await tester.pumpAndSettle();
+        expect(find.byType(AssetActivityCard), findsNWidgets(3));
         await tester.tap(surface('current'));
         await tester.pumpAndSettle();
         expect(tester.getRect(activity), right);

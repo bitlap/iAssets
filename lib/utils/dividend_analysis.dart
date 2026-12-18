@@ -1,6 +1,7 @@
 import 'package:decimal/decimal.dart';
 import '../models/dividend_announcement.dart';
 import '../models/stock_model.dart';
+import 'income_review.dart';
 import 'stock_calculator.dart';
 import 'currency_util.dart';
 
@@ -103,14 +104,15 @@ bool dividendAlreadyRecorded(
           (r.amount - announcement.amount!).abs() < 1e-8),
 );
 
-/// The stock card surfaces actionable upcoming schedules, not historic receipts.
-/// Missing share history remains visible for review; confirmed zero entitlement does not.
-List<DividendAnnouncement> upcomingDividendActions(
+/// 证券共用公告。是否需要提醒取决于本次持仓的交易、校正与到账记录。
+/// 仅保留未来日程、今天的日程和默认核对期内已确认的逾期派息。
+List<DividendAnnouncement> stockDividendActions(
   StockModel stock,
   List<OperationRecord> records,
   List<DividendRecord> dividends,
   List<DividendAnnouncement> events, {
   DateTime? now,
+  Map<String, DividendEstimateOverride> estimates = const {},
 }) {
   if (stock.shares <= 0) return [];
   final clock = now ?? DateTime.now();
@@ -120,11 +122,13 @@ List<DividendAnnouncement> upcomingDividendActions(
     final date = event.noticeDate;
     if (event.symbol != stock.symbol ||
         date == null ||
-        DateTime(date.year, date.month, date.day).isBefore(today) ||
+        (!isUpcomingDividendDate(date, today, null) &&
+            !IncomeRange.initial.includesPastDividend(event, today)) ||
         dividendAlreadyRecorded(event, dividends)) {
       continue;
     }
-    if (dividendReferenceShares(stock, records, event, null) == 0) continue;
+    final estimate = event.estimateIn(estimates, positionId: stock.positionId);
+    if (dividendReferenceShares(stock, records, event, estimate) == 0) continue;
     unique[event.id] = event;
   }
   return unique.values.toList()

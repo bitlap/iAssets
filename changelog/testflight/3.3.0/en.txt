@@ -1,5 +1,5 @@
-• For a stock held in two accounts, record a dividend in just one. Check that the other still needs review.
-• Switch between the past 30, 180 and 365 days and change the income type. With no results, check that the message is centered with no background.
+• Switch accounts for the same stock, expand grouped dividends and filter upcoming or pending income. Leave Analysis and return to check that filters reset while the current tab stays selected.
+• Import a test backup with account changes and history no longer linked to a position. Check that valid holdings and closed positions remain, unlinked records are skipped, and both record pages and detail times display correctly on iPhone and iPad.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

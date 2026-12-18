@@ -37,20 +37,84 @@ class BackupService {
   /// 导出支持备份的数据为统一 JSON Map，须先通过 Pro 权益检查。
   static Future<Map<String, dynamic>> exportAll() => _snapshot(rollback: false);
 
+  static Map<String, List<T>>? _heldRecords<T>(
+    Map<String, List<T>>? records,
+    Set<String> positions,
+  ) => records == null
+      ? null
+      : {
+          for (final entry in records.entries)
+            if (positions.contains(entry.key)) entry.key: entry.value,
+        };
+
+  // 普通导入先按持仓键筛选，再解析记录正文。无归属历史不阻断有效账本。
+  static List<Map<String, dynamic>> _recordGroups(
+    Object raw,
+    Set<String>? positions,
+  ) {
+    if (raw is! List) throw const FormatException('Invalid record groups');
+    final result = <Map<String, dynamic>>[];
+    for (final item in raw) {
+      if (item is! Map ||
+          item['symbol'] is! String ||
+          (item['symbol'] as String).isEmpty) {
+        throw const FormatException('Invalid record group identity');
+      }
+      if (positions == null || positions.contains(item['symbol'])) {
+        result.add(item.cast<String, dynamic>());
+      }
+    }
+    return result;
+  }
+
+  static void _ignoreDetachedRecovery(
+    Map<String, dynamic> archive,
+    Set<String> positions,
+  ) {
+    final stocks = archive['stocks'];
+    if (stocks is! Map) return;
+    archive['stocks'] = {
+      for (final entry in stocks.entries)
+        if (entry.key is! String ||
+            !const [
+              'operation',
+              'dividend',
+            ].contains((entry.key as String).split('/').first) ||
+            (entry.key as String).split('/').length < 2 ||
+            positions.contains(
+              Uri.decodeComponent((entry.key as String).split('/')[1]),
+            ))
+          entry.key: entry.value,
+    };
+  }
+
   // Only the private rollback file is an exact image of the live session.
   static Future<Map<String, dynamic>> _snapshot({
     required bool rollback,
   }) async {
     ProService.instance.requirePro();
-    final snapshot = await IcloudStorage.loadStockSnapshot();
+    final original = await IcloudStorage.loadStockSnapshot();
+    final positions = original.stocks.map((s) => s.positionKey).toSet();
+    final snapshot = rollback
+        ? original
+        : StockSnapshot(
+            original.stocks,
+            _heldRecords(original.operations, positions)!,
+            _heldRecords(original.dividends, positions)!,
+            closed: original.closed,
+          );
     final settings = await SettingsService.getAll();
     final assets = await IcloudStorage.loadAssets();
     final profits = await IcloudStorage.exportProfitHistory();
     final recovery = await IcloudStorage.exportRecoveryArchive();
-    if (!rollback) _dailyOnly(recovery);
+    if (!rollback) {
+      _dailyOnly(recovery);
+      _ignoreDetachedRecovery(recovery, positions);
+    }
+    final accounts = _usesAccounts(snapshot);
 
     return {
-      'version': _usesAccounts(snapshot)
+      'version': accounts
           ? 4
           : snapshot.closed.isEmpty
           ? 2
@@ -170,22 +234,22 @@ class BackupService {
                   .toList(),
             );
 
+      final importedPositions = rollback
+          ? null
+          : importedStocks?.map((s) => s.positionKey).toSet();
+
       // 校正快照必须先完整解析，不能先覆盖股票再发现记录损坏。
       final importedOperations = data['operationRecords'] == null
           ? null
           : recordsFromJson(
-              (data['operationRecords'] as List)
-                  .map((r) => (r as Map).cast<String, dynamic>())
-                  .toList(),
+              _recordGroups(data['operationRecords'], importedPositions),
             );
 
       // 先解析实际到账额，不能覆盖股票后才发现新字段损坏。
       final importedDividends = data['dividendRecords'] == null
           ? null
           : dividendRecordsFromJson(
-              (data['dividendRecords'] as List)
-                  .map((r) => (r as Map).cast<String, dynamic>())
-                  .toList(),
+              _recordGroups(data['dividendRecords'], importedPositions),
             );
 
       // 分账户备份是完整账本，不能把缺失的分组与本机旧记录拼接。
@@ -204,16 +268,7 @@ class BackupService {
       if (version < 4 && _usesAccounts(incoming)) {
         throw const FormatException('Invalid account backup version');
       }
-      if (version == 4) {
-        final keys = incoming.stocks.map((s) => s.positionKey).toSet();
-        if (![
-          ...incoming.operations.keys,
-          ...incoming.dividends.keys,
-        ].every(keys.contains)) {
-          throw const FormatException('Unknown position in account backup');
-        }
-        StockLedger.validate(incoming.entities);
-      }
+      if (version == 4) StockLedger.validate(incoming.entities);
 
       final importedAssets = data['assets'] == null
           ? null
@@ -249,6 +304,9 @@ class BackupService {
           ? null
           : Map<String, dynamic>.from(data['syncRecovery'] as Map);
       if (archive != null) {
+        if (!rollback && importedPositions != null) {
+          _ignoreDetachedRecovery(archive, importedPositions);
+        }
         for (final scope in archive.values) {
           ReplicatedDocument.fromJson({
             'schema': 1,
@@ -272,10 +330,15 @@ class BackupService {
               ? await IcloudStorage.loadStocks()
               : null;
           final stocks = importedStocks ?? current!.$1;
+          final positions = stocks.map((s) => s.positionKey).toSet();
           await IcloudStorage.commitStocks(
             stocks,
-            importedOperations,
-            importedDividends,
+            rollback
+                ? importedOperations
+                : _heldRecords(importedOperations, positions),
+            rollback
+                ? importedDividends
+                : _heldRecords(importedDividends, positions),
             closed: closed,
           );
         }
@@ -308,6 +371,14 @@ class BackupService {
 
         if (archive != null) {
           if (!rollback) _dailyOnly(archive);
+          if (!rollback && importedPositions == null) {
+            _ignoreDetachedRecovery(
+              archive,
+              (await IcloudStorage.loadStockSnapshot()).stocks
+                  .map((s) => s.positionKey)
+                  .toSet(),
+            );
+          }
           await IcloudStorage.importRecoveryArchive(archive);
         }
       });

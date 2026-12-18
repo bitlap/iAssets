@@ -5,6 +5,13 @@ import 'package:assets/models/deposit_term.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
+import 'package:assets/widgets/analysis/income_filters.dart';
+import 'package:assets/utils/income_review.dart';
+import 'package:assets/widgets/dividend/dividend_header.dart';
+import 'package:assets/widgets/dividend/dividend_accounts.dart';
+import 'package:assets/widgets/dividend/dividend_stock_section.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:assets/widgets/stock/stock_detail_row.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
@@ -142,6 +149,35 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(chosen(), b.positionKey);
+    await tap(
+      find.widgetWithText(AnalysisTab, L10n.t('dividendOverviewTitle')),
+    );
+    await tap(find.byType(DividendStockSection));
+    await tap(find.byType(DividendAccountRow).last);
+    expect(find.byType(DividendAccountRow), findsNWidgets(2));
+    await tap(find.widgetWithText(AnalysisTab, L10n.t('analysisHoldings')));
+    expect(
+      find.byKey(ValueKey('holding-weights-${b.positionKey}')),
+      findsNothing,
+    );
+    expect(
+      t
+          .widget<StockDetailRow>(find.byType(StockDetailRow).first)
+          .stock
+          .institutionId,
+      isNull,
+    );
+    await tap(
+      find.widgetWithText(AnalysisTab, L10n.t('dividendOverviewTitle')),
+    );
+    expect(find.byType(DividendAccountRow), findsNothing);
+    expect(
+      t
+          .widget<DividendStockDetails>(find.byType(DividendStockDetails))
+          .item
+          .records,
+      hasLength(2),
+    );
   });
   testWidgets('窄屏大字下无股息也按合计市值排序，展开后隐藏账户金额', (t) async {
     final hidden = PrivacyService.instance.hideAmounts;
@@ -205,6 +241,208 @@ void main() {
     expect(find.text(r'$300.00'), findsNothing);
     expect(find.text(r'$200.00'), findsNothing);
   });
+  testWidgets('切换页面清空日历、年度和股息筛选，底部切换保留顶部标签', (t) async {
+    L10n.applyLanguage('zh');
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(430, 1800);
+    addTearDown(t.view.reset);
+    final holding = stock(custom: true);
+    final records = [
+      dividend(date: now),
+      dividend(date: DateTime(now.year - 1)),
+    ];
+    Future<void> show(bool active) async {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AnalysisPage(
+              active: active,
+              currencyInHeader: true,
+              currency: 'USD',
+              stocks: [holding],
+              operations: const {},
+              dividends: {'TEST': records},
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) {},
+              loadTerms: () async => [term],
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+    }
+
+    Future<void> tap(Finder finder) async {
+      await t.ensureVisible(finder);
+      await t.pumpAndSettle();
+      await t.tap(finder);
+      await t.pumpAndSettle();
+    }
+
+    Finder key(String id) => find.byKey(ValueKey(id));
+    Future<void> tab(String id) =>
+        tap(find.widgetWithText(AnalysisTab, L10n.t(id)));
+    IncomeRangeFilters calendar() => t.widget(find.byType(IncomeRangeFilters));
+    IncomeFilters annual() => t.widget(find.byType(IncomeFilters));
+    MonthlyAmountChart chart() => t.widget(find.byType(MonthlyAmountChart));
+    DividendHeader header() => t.widget(find.byType(DividendHeader));
+    await show(true);
+    await drainTestStorage(t);
+    await tap(find.text(L10n.t('planPrincipal')));
+    await tap(key('upcoming-range-180'));
+    calendar().onSourceChanged(IncomeSource.interest);
+    await t.pumpAndSettle();
+    await tap(key('calendar-week-toggle'));
+    await tap(find.byTooltip(L10n.t('analysisPreviousMonth')));
+    expect(calendar().range, IncomeRange.days180);
+    expect(calendar().source, IncomeSource.interest);
+    await tab('analysisAnnual');
+    annual().onSourceChanged(IncomeSource.dividend);
+    await t.pumpAndSettle();
+    t
+        .widget<AppFilterDropdown<int>>(key('annual-year'))
+        .onChanged(now.year - 1);
+    t
+        .widget<AppFilterDropdown<PositionScope>>(
+          find.byType(AppFilterDropdown<PositionScope>),
+        )
+        .onChanged(PositionScope.held);
+    await t.pumpAndSettle();
+    chart().onSelected!(0);
+    await t.pumpAndSettle();
+    expect(chart().selectedMonth, 0);
+    expect(chart().year, now.year - 1);
+    await tab('analysisCalendar');
+    expect(calendar().source, IncomeSource.all);
+    expect(calendar().range, IncomeRange.days30);
+    expect(
+      find.text(DateFormat.yMMMMEEEEd(L10n.intlLocale).format(now)),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: key('calendar-week-toggle'),
+        matching: find.byIcon(Icons.expand_less),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      t
+          .widget<FilterPill>(
+            find.widgetWithText(FilterPill, L10n.t('planCash')),
+          )
+          .selected,
+      isTrue,
+    );
+    await tab('analysisAnnual');
+    expect(annual().source, IncomeSource.all);
+    expect(chart().year, now.year);
+    expect(chart().selectedMonth, isNull);
+    annual().onSourceChanged(IncomeSource.dividend);
+    await t.pumpAndSettle();
+    expect(
+      t
+          .widget<AppFilterDropdown<PositionScope>>(
+            find.byType(AppFilterDropdown<PositionScope>),
+          )
+          .value,
+      PositionScope.all,
+    );
+    await tab('dividendOverviewTitle');
+    await tap(key('dividend-filters'));
+    header().onFilter(now.year - 1, holding.marketType, PositionScope.held);
+    await t.pumpAndSettle();
+    expect(header().year, now.year - 1);
+    await show(true);
+    expect(header().scope, PositionScope.held);
+    expect(key('dividend-year'), findsOneWidget);
+    await show(false);
+    await show(true);
+    expect(
+      t.widget<AnalysisTab>(find.byType(AnalysisTab).last).selected,
+      isTrue,
+    );
+    expect(header().year, now.year);
+    expect(header().market, isNull);
+    expect(header().scope, PositionScope.all);
+    expect(key('dividend-year'), findsNothing);
+    await t.pumpWidget(const SizedBox.shrink());
+    await drainTestStorage(t);
+  });
+
+  testWidgets('派息试算随分析标签或底部页面切换重置，普通重建保留试算', (t) async {
+    L10n.applyLanguage('zh');
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(393, 920);
+    addTearDown(t.view.reset);
+    final holding = stock(custom: true);
+    final paid = dividend(date: now);
+    Future<void> show(bool active) async {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AnalysisPage(
+              active: active,
+              currencyInHeader: true,
+              currency: 'USD',
+              stocks: [holding],
+              operations: const {},
+              dividends: {
+                'TEST': [paid],
+              },
+              onCurrencyChanged: (_) {},
+              onRegister: (_, _) => fail('试算不能写入派息记录'),
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+    }
+
+    Future<void> tab(String name) async {
+      final target = find.widgetWithText(AnalysisTab, L10n.t(name));
+      await t.ensureVisible(target);
+      await t.tap(target);
+      await t.pumpAndSettle();
+    }
+
+    Slider slider() => t.widget<Slider>(
+      find.byKey(const ValueKey('dividend-scenario-slider')),
+    );
+    Future<void> adjust() async {
+      slider().onChanged!(10);
+      await t.pumpAndSettle();
+      expect(slider().value, 10);
+    }
+
+    await show(true);
+    await drainTestStorage(t);
+    await tab('analysisHoldings');
+    expect(slider().value, -50);
+    await adjust();
+    await show(true);
+    expect(slider().value, 10);
+    await show(false);
+    await show(true);
+    expect(slider().value, -50);
+    await adjust();
+    await tab('analysisAnnual');
+    await tab('analysisHoldings');
+    expect(slider().value, -50);
+    await adjust();
+    await t.drag(
+      find.byKey(const ValueKey('analysis-pages')),
+      const Offset(320, 0),
+    );
+    await t.pumpAndSettle();
+    expect(find.byType(MonthlyAmountChart), findsNothing);
+    expect(find.byKey(const ValueKey('calendar-week-toggle')), findsOneWidget);
+    await tab('analysisHoldings');
+    expect(slider().value, -50);
+    await t.pumpWidget(const SizedBox.shrink());
+    await drainTestStorage(t);
+  });
+
   for (final theme in Brightness.values) {
     for (final (lang, width, scale) in [
       ('zh', 1024.0, 1.0),
@@ -280,13 +518,36 @@ void main() {
 
         Future<void> tab(String k) =>
             tap(find.widgetWithText(AnalysisTab, L10n.t(k)));
+        // 窄屏大字下，日历下方的明细可能尚未进入滚动列表的构建范围。
+        if (width < 840) {
+          final calendarScroll = find
+              .descendant(
+                of: find.byType(CustomScrollView).first,
+                matching: find.byType(Scrollable),
+              )
+              .first;
+          await tester.scrollUntilVisible(
+            key('income-month-list'),
+            240,
+            scrollable: calendarScroll,
+          );
+          await tester.pumpAndSettle();
+        }
         expect(key('income-month-list'), findsOneWidget);
         if (lang == 'zh') {
           final filter = key('income-filter');
           final month = key('calendar-week-toggle');
           expect(
-            tester.getCenter(filter).dy,
-            closeTo(tester.getCenter(month).dy, 1),
+            tester.getBottomLeft(filter).dy,
+            lessThan(tester.getTopLeft(month).dy),
+          );
+          expect(
+            tester.getCenter(filter).dx,
+            greaterThan(tester.getCenter(month).dx),
+          );
+          expect(
+            tester.getCenter(key('upcoming-range-30')).dy,
+            lessThan(tester.getCenter(filter).dy),
           );
           await tap(filter);
           await tester.tap(find.text(L10n.t('incomeDividends')).last);
@@ -330,6 +591,24 @@ void main() {
         );
         await tap(find.text(L10n.t('analysisToday')));
         await tab('analysisHoldings');
+        Offset heading(String id) => tester.getTopLeft(find.text(L10n.t(id)));
+        final market = heading('analysisMarketDistribution');
+        final breakdown = heading('analysisProfitBreakdown');
+        final allocation = heading('incomeAllocation');
+        final scenario = heading('scenarioDividend');
+        if (width >= 840) {
+          expect(allocation.dx, lessThan(width / 2));
+          expect(scenario.dx, greaterThan(width / 2));
+          expect(allocation.dy, greaterThan(market.dy));
+          expect(scenario.dy, greaterThan(breakdown.dy));
+        } else {
+          expect(breakdown.dy, greaterThan(market.dy));
+          expect(
+            allocation.dy,
+            greaterThan(heading('analysisHoldingsNotice').dy),
+          );
+          expect(scenario.dy, greaterThan(allocation.dy));
+        }
         await tap(find.text('BBB company'));
         await tap(key('payout--50'));
         if (lang == 'zh') {

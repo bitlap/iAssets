@@ -1,14 +1,19 @@
+import 'package:assets/widgets/stock/market_badges.dart';
+import 'package:assets/config/institution.dart';
+import 'package:assets/widgets/asset/institution_picker.dart';
 import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_activity.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/privacy_service.dart';
 import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'support/core_fixtures.dart';
@@ -111,95 +116,81 @@ void main() {
             ),
           );
           await settleStorage(tester);
-          final cards = find.byType(ListTile);
+          final cards = find.byType(AssetActivityCard);
           expect(
             find.descendant(
               of: cards.first,
-              matching: find.textContaining(AppDateTime.timestamp(latestEdit)),
+              matching: find.textContaining(
+                AppDateTime.timestamp(latestEdit, seconds: true),
+              ),
             ),
-            findsOneWidget,
+            findsNothing,
           );
           final first = tester.getRect(cards.first);
           final second = tester.getRect(cards.last);
-          final chips = find.descendant(
-            of: find.byKey(const ValueKey('asset-activity-actions')),
-            matching: find.byType(FilterPill),
+          final search = tester.getRect(
+            find.byKey(const ValueKey('activity-search')),
           );
-          final chipRect = tester.getRect(chips.first);
-          expect(first.top - chipRect.bottom, closeTo(8, .01));
-          expect(chipRect.height, greaterThanOrEqualTo(44));
+          final action = tester.getRect(
+            find.byKey(const ValueKey('asset-activity-actions')),
+          );
           final assetFilter = tester.getRect(
             find.byType(AppFilterDropdown<String>),
           );
           final timeFilter = tester.getRect(
             find.byType(AppFilterDropdown<int>),
           );
-          expect(chipRect.top - timeFilter.bottom, closeTo(8, .01));
-          if (width < 380 || scale > 1.3) {
-            expect(timeFilter.top - assetFilter.bottom, closeTo(8, .01));
+          expect(
+            assetFilter.top - search.bottom,
+            closeTo(AppLayout.sectionGap, .01),
+          );
+          expect(
+            action.top - assetFilter.bottom,
+            closeTo(AppLayout.sectionGap, .01),
+          );
+          if (width == 320 && scale > 1) {
+            expect(
+              timeFilter.top - action.bottom,
+              closeTo(AppLayout.sectionGap, .01),
+            );
+          } else {
+            expect(action.top, timeFilter.top);
+            expect(action.height, timeFilter.height);
+            expect(action.width, closeTo(timeFilter.width, .01));
           }
-
-          expect(second.top - first.bottom, closeTo(4, .01));
-          final names = find.descendant(
-            of: cards.first,
-            matching: find.text('新名称'),
+          final month = tester.getRect(
+            find.text(DateFormat.yMMMM(L10n.intlLocale).format(latestEdit)),
           );
-          final rename = find.descendant(
-            of: cards.first,
-            matching: find.textContaining('旧名称 → 新名称'),
-          );
-          final category = find.descendant(
-            of: cards.first,
-            matching: find.textContaining('旧分类 → 新分类'),
-          );
-          expect(tester.getRect(names).top - first.top, closeTo(8, .01));
+          expect(first.top - month.bottom, closeTo(AppLayout.sectionGap, .01));
+          if (DateUtils.isSameMonth(
+            latestEdit,
+            latestEdit.subtract(const Duration(seconds: 1)),
+          )) {
+            expect(
+              second.top - first.bottom,
+              closeTo(AppLayout.listItemGap, .01),
+            );
+          }
           expect(
-            tester.getRect(rename).top - tester.getRect(names).bottom,
-            closeTo(4, .01),
-          );
-          expect(
-            tester.getRect(category).top - tester.getRect(rename).bottom,
-            closeTo(4, .01),
+            find.descendant(
+              of: cards.first,
+              matching: find.byIcon(Icons.chevron_right),
+            ),
+            findsOneWidget,
           );
           await tester.tap(cards.first);
           await tester.pumpAndSettle();
           expect(
-            find.textContaining(
-              AppDateTime.timestamp(latestEdit, seconds: true),
-            ),
+            find.text(AppDateTime.timestamp(latestEdit, seconds: true)),
             findsOneWidget,
           );
-          final before = find.text(L10n.t('activityBefore'));
-          final after = find.text(L10n.t('activityAfter'));
-          final panels = find.byWidgetPredicate(
-            (w) =>
-                w is Container &&
-                w.decoration is BoxDecoration &&
-                (w.decoration! as BoxDecoration).borderRadius ==
-                    BorderRadius.circular(16),
-          );
-          final panel = tester.getRect(panels.first);
-          expect(panel.top - tester.getRect(before).bottom, closeTo(8, .01));
-          expect(tester.getRect(after).top - panel.bottom, closeTo(8, .01));
-          final labels = find.descendant(
-            of: panels.first,
-            matching: find.byType(Row),
-          );
-          final snapshotValue = find.descendant(
-            of: panels.first,
-            matching: find.text('旧名称'),
-          );
+          expect(find.text('旧名称 → 新名称'), findsOneWidget);
+          expect(find.text('旧分类 → 新分类'), findsOneWidget);
           expect(
-            panel.right - tester.getRect(snapshotValue).right,
-            closeTo(14, .01),
+            find.byKey(const ValueKey('activity-snapshot')),
+            findsOneWidget,
           );
-          for (var i = 1; i < labels.evaluate().length; i++) {
-            expect(
-              tester.getRect(labels.at(i)).top -
-                  tester.getRect(labels.at(i - 1)).bottom,
-              closeTo(4, .01),
-            );
-          }
+          expect(find.text(L10n.t('activitySaveNote')), findsOneWidget);
           expect(tester.takeException(), isNull);
         }
       }
@@ -237,7 +228,9 @@ void main() {
       await tester.tap(find.text(L10n.t('activityAllTime')).last);
       await tester.pumpAndSettle();
       expect(tester.widget<AppFilterDropdown<int>>(time).value, 0);
-      await tester.tap(find.widgetWithText(FilterPill, L10n.t('activityEdit')));
+      await tester.tap(find.byKey(const ValueKey('asset-activity-actions')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(L10n.t('activityEdit')).last);
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('activityEmpty')), findsOneWidget);
       expect(asset, findsOneWidget);
@@ -314,14 +307,19 @@ void main() {
         ),
       );
       await settleStorage(tester);
-      expect(find.textContaining('旧账户 → 新账户'), findsOneWidget);
-      expect(find.textContaining('原分类 → 新分类'), findsOneWidget);
+      expect(find.text('新账户'), findsWidgets);
+      expect(find.text('原分类'), findsWidgets);
+      expect(find.text('新分类'), findsWidgets);
+      await tester.tap(find.byType(AssetActivityCard));
+      await tester.pumpAndSettle();
+      expect(find.text('旧账户 → 新账户'), findsOneWidget);
+      expect(find.text('原分类 → 新分类'), findsOneWidget);
       expect(find.textContaining(r'$200.00 → $200.00'), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
   for (final brightness in Brightness.values) {
-    testWidgets('同名资产合并筛选、金额不重复且类型单行滑动：$brightness', (tester) async {
+    testWidgets('同名资产合并筛选、对比金额且可按操作过滤：$brightness', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.physicalSize = const Size(320, 900);
       tester.view.devicePixelRatio = 1;
@@ -361,20 +359,20 @@ void main() {
       );
       expect(filter.items.map((item) => item.value), [null, 'same-1']);
       expect(filter.value, 'same-1');
-      expect(find.byType(ListTile), findsNWidgets(2));
-      expect(find.text('¥100.00 → ¥200.00'), findsOneWidget);
+      expect(find.byType(AssetActivityCard), findsNWidgets(2));
+      expect(find.text('¥200.00'), findsOneWidget);
+      expect(find.text('+¥100.00'), findsOneWidget);
       final row = find.byKey(const ValueKey('asset-activity-actions'));
-      final chips = find.descendant(of: row, matching: find.byType(FilterPill));
-      final y = tester.getTopLeft(chips.first).dy;
-      for (final chip in chips.evaluate()) {
-        expect(tester.getTopLeft(find.byWidget(chip.widget)).dy, y);
-      }
-      await tester.drag(row, const Offset(-900, 0));
+      await tester.tap(row);
       await tester.pumpAndSettle();
-      expect(find.text(L10n.t('activityDelete')).hitTestable(), findsOneWidget);
-      await tester.tap(find.text('¥100.00 → ¥200.00'));
+      expect(find.text(L10n.t('activityDelete')), findsOneWidget);
+      await tester.tap(find.text(L10n.t('activityEdit')).last);
       await tester.pumpAndSettle();
-      expect(find.text(L10n.t('feeAmountLabel')), findsNWidgets(2));
+      expect(find.byType(AssetActivityCard), findsNWidgets(2));
+      await tester.tap(find.text('¥200.00'));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('activityNewBalance')), findsOneWidget);
+      expect(find.text(L10n.t('activityOldBalance')), findsOneWidget);
       expect(find.text('¥100.00'), findsOneWidget);
       expect(find.text('¥200.00'), findsOneWidget);
       expect(find.text('100.00'), findsNothing);
@@ -408,7 +406,7 @@ void main() {
       );
       await tester.pumpWidget(host(const AssetActivityPage()));
       await settleStorage(tester);
-      await tester.tap(find.byType(ListTile).first);
+      await tester.tap(find.byType(AssetActivityCard).first);
       await tester.pumpAndSettle();
       if (asset is TimeDeposit) {
         expect(find.text(r'HK$1,250.00'), findsWidgets);
@@ -470,7 +468,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(L10n.t('activityAllTime')).last);
     await tester.pumpAndSettle();
-    expect(find.byType(ListTile), findsOneWidget);
+    expect(find.byType(AssetActivityCard), findsOneWidget);
     await tester.runAsync(() async {
       await IcloudStorage.saveAssets([], restoredActivity: []);
     });
@@ -492,6 +490,228 @@ void main() {
     expect(tester.widget<AppFilterDropdown<String>>(filter).value, isNull);
     expect(tester.takeException(), isNull);
   });
+  testWidgets('操作记录共用货币标签，摘要与图标纵向居中', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(440, 900);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final cash = CashAccount(
+      id: 'layout',
+      name: '工资卡',
+      balance: 200,
+      currency: 'CNY',
+      institutionId: 'CMB',
+    );
+    await tester.pumpWidget(
+      host(
+        Scaffold(
+          body: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: AssetActivityCard(
+                record: AssetActivity(
+                  id: 'layout',
+                  assetId: cash.id,
+                  action: 'edit',
+                  time: DateTime.now(),
+                  before: {...cash.toJson(), 'balance': 100},
+                  after: cash.toJson(),
+                ),
+                onTap: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(CurrencyBadge), findsOneWidget);
+    final icon = tester.getRect(find.byType(InstitutionIcon));
+    final amounts = tester.getRect(find.byType(Table));
+    expect(amounts.left, greaterThan(icon.right));
+    expect(amounts.center.dy, closeTo(icon.center.dy, .01));
+    final currency = tester.getRect(find.byType(CurrencyBadge));
+    expect(currency.bottom, lessThan(icon.top));
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('变更前后内容同字号同字重，标签与内容分别对齐', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    for (final width in [320.0, 600.0]) {
+      tester.view.physicalSize = Size(width, 1000);
+      final asset = CashAccount(id: 'align', name: '新名称', balance: 200);
+      await tester.runAsync(
+        () => IcloudStorage.saveAssets(
+          [asset],
+          restoredActivity: [
+            AssetActivity(
+              id: 'align-record',
+              assetId: asset.id,
+              action: 'move',
+              time: DateTime.now(),
+              before: {
+                ...asset.toJson(),
+                'categoryId': 'old',
+                '_categoryName': '原分类名称',
+              },
+              after: {
+                ...asset.toJson(),
+                'categoryId': 'new',
+                '_categoryName': '目标分类',
+              },
+            ),
+          ],
+        ),
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpWidget(host(const AssetActivityPage()));
+      await settleStorage(tester);
+      final card = find.byType(AssetActivityCard);
+      Finder text(String value) =>
+          find.descendant(of: card, matching: find.text(value));
+      final oldStyle = tester.widget<Text>(text('原分类名称')).style!;
+      final newStyle = tester.widget<Text>(text('目标分类')).style!;
+      expect(
+        tester.getRect(text('目标分类')).top - tester.getRect(text('原分类名称')).bottom,
+        closeTo(AppLayout.listItemGap, .01),
+      );
+      expect(oldStyle.fontSize, newStyle.fontSize);
+      expect(oldStyle.fontWeight, newStyle.fontWeight);
+      expect(oldStyle.color, isNot(newStyle.color));
+      expect(
+        tester.getRect(text('原分类')).left,
+        tester.getRect(text('新分类')).left,
+      );
+      expect(
+        tester.getRect(text('原分类名称')).right,
+        tester.getRect(text('目标分类')).right,
+      );
+      expect(tester.takeException(), isNull);
+    }
+  });
+  testWidgets('搜索当前与历史名称、原机构别名和备注，跨币种不显示变动', (tester) async {
+    L10n.applyLanguage('zh');
+    final cash = CashAccount(
+      id: 'wallet',
+      name: '现名',
+      balance: 123,
+      currency: 'USD',
+    );
+    final now = DateTime.now();
+    await tester.runAsync(
+      () => IcloudStorage.saveAssets(
+        [cash],
+        restoredActivity: [
+          AssetActivity(
+            id: 'curr',
+            assetId: cash.id,
+            action: 'edit',
+            time: now,
+            note: 'Bonus',
+            before: {
+              ...cash.toJson(),
+              'currency': 'CNY',
+              'institutionId': 'CMB',
+              'name': '工资卡',
+            },
+            after: {...cash.toJson(), 'name': '曾用名'},
+          ),
+          AssetActivity(
+            id: 'unrelated',
+            assetId: 'other',
+            action: 'delete',
+            time: now,
+            before: CashAccount(id: 'other', name: '日常').toJson(),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpWidget(host(const AssetActivityPage()));
+    await settleStorage(tester);
+    expect(find.byType(AssetActivityCard), findsNWidgets(2));
+    final search = find.byKey(const ValueKey('activity-search'));
+    for (final term in [
+      '现名',
+      '工资卡',
+      '曾用名',
+      '招行',
+      'China Merchants Bank',
+      ' bonus ',
+    ]) {
+      await tester.enterText(search, term);
+      await tester.pumpAndSettle();
+      expect(find.byType(AssetActivityCard), findsOneWidget, reason: term);
+      expect(find.text('变更前 · CNY'), findsOneWidget, reason: term);
+    }
+    expect(find.text('¥123.00'), findsOneWidget);
+    expect(find.text(r'$123.00'), findsOneWidget);
+    expect(find.text('变动'), findsNothing);
+    await tester.tap(find.byType(AssetActivityCard));
+    await tester.pumpAndSettle();
+    expect(find.text('¥123.00 · CNY'), findsOneWidget);
+    expect(find.text('余额变动'), findsNothing);
+    expect(find.text('工资卡 → 曾用名'), findsOneWidget);
+  });
+  testWidgets('转存按本金比较，列表和详情都遵循隐藏金额设置', (tester) async {
+    L10n.applyLanguage('zh');
+    final hidden = PrivacyService.instance.hideAmounts;
+    final original = hidden.value;
+    addTearDown(() => hidden.value = original);
+    hidden.value = false;
+    final now = DateTime.now();
+    final term = TimeDeposit(
+      id: 'savings',
+      name: '教育储备',
+      currency: 'CNY',
+      principal: 50900,
+      annualRate: 1.8,
+      startDate: now,
+    );
+    await tester.runAsync(
+      () => IcloudStorage.saveAssets(
+        [term],
+        restoredActivity: [
+          AssetActivity(
+            id: 'renewal',
+            assetId: term.id,
+            action: 'renew',
+            time: now,
+            before: {
+              ...term.toJson(),
+              'principal': 50000,
+              'startDate': DateTime(
+                now.year - 1,
+                now.month,
+                now.day,
+              ).toIso8601String(),
+            },
+            after: term.toJson(),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpWidget(host(const AssetActivityPage()));
+    await settleStorage(tester);
+    for (final detail in [false, true]) {
+      if (detail) {
+        await tester.tap(find.byType(AssetActivityCard));
+        await tester.pumpAndSettle();
+        expect(find.text('¥50,000.00'), findsOneWidget);
+      }
+      expect(find.text('¥50,900.00'), findsOneWidget);
+      expect(find.text('+¥900.00'), findsOneWidget);
+      hidden.value = true;
+      await tester.pumpAndSettle();
+      expect(find.textContaining('¥'), findsNothing);
+      expect(find.text('••••'), findsWidgets);
+      hidden.value = false;
+      await tester.pumpAndSettle();
+    }
+  });
   testWidgets('资产记录筛选和详情支持全部语言的窄屏大字体', (tester) async {
     tester.view.physicalSize = const Size(320, 900);
     tester.view.devicePixelRatio = 1;
@@ -502,7 +722,13 @@ void main() {
     await tester.runAsync(() async {
       await IcloudStorage.saveAssets([], restoredActivity: []);
       await IcloudStorage.saveAssets([
-        CashAccount(id: 'cash', name: '日常备用金', balance: 1200, currency: 'USD'),
+        CashAccount(
+          id: 'cash',
+          name: '日常备用金',
+          balance: 1200,
+          currency: 'USD',
+          institutionId: 'CMB',
+        ),
       ]);
     });
     for (final language in L10n.languages.keys) {
@@ -510,8 +736,31 @@ void main() {
       await tester.pumpWidget(host(const AssetActivityPage()));
       await settleStorage(tester);
       expect(tester.takeException(), isNull, reason: language);
-      expect(find.text(r'— → $1,200.00'), findsOneWidget, reason: language);
-      await tester.tap(find.byType(ListTile).first);
+      expect(find.text(r'$1,200.00'), findsOneWidget, reason: language);
+      final bank = tester.getRect(find.text(Institution.label('CMB')));
+      final icon = tester.getRect(find.byType(InstitutionIcon));
+      final currency = tester.getRect(find.text('USD'));
+      final name = tester.getRect(find.text('日常备用金'));
+      expect(bank.bottom, lessThan(icon.top), reason: language);
+      expect(
+        L10n.isRtl
+            ? tester.getRect(find.byType(CurrencyBadge)).right
+            : tester.getRect(find.byType(CurrencyBadge)).left,
+        L10n.isRtl ? icon.right : icon.left,
+        reason: language,
+      );
+      expect(
+        currency.center.dy,
+        closeTo(bank.center.dy, .01),
+        reason: language,
+      );
+      expect(
+        L10n.isRtl ? currency.left > bank.right : currency.right < bank.left,
+        isTrue,
+        reason: language,
+      );
+      expect(currency.bottom, lessThan(name.top), reason: language);
+      await tester.tap(find.byType(AssetActivityCard).first);
       await tester.pumpAndSettle();
       expect(find.text(r'$1,200.00'), findsOneWidget, reason: language);
       await tester.ensureVisible(find.byType(TextField));
@@ -544,15 +793,18 @@ void main() {
           ),
         );
         await settleStorage(tester);
-        await tester.tap(find.byType(ListTile).first);
+        await tester.tap(find.byType(AssetActivityCard).first);
         await tester.pumpAndSettle();
-        expect(find.text('变更前'), findsOneWidget);
+        expect(find.text('删除前'), findsOneWidget);
         await tester.ensureVisible(find.byType(TextField));
         final labelBounds = tester.getRect(
           find.text(L10n.t('activityNote')).last,
         );
         final inputBounds = tester.getRect(find.byType(TextField));
-        expect(inputBounds.top - labelBounds.bottom, closeTo(6, .01));
+        expect(
+          inputBounds.top - labelBounds.bottom,
+          closeTo(AppLayout.sectionGap, .01),
+        );
         expect(
           tester
               .widget<TextField>(find.byType(TextField))
@@ -561,9 +813,9 @@ void main() {
           isNull,
         );
         await tester.enterText(find.byType(TextField), '账户已停用');
-        await tester.ensureVisible(find.text(L10n.t('btnSave')));
+        await tester.ensureVisible(find.text(L10n.t('activitySaveNote')));
         await tester.pump();
-        await tester.tap(find.text(L10n.t('btnSave')));
+        await tester.tap(find.text(L10n.t('activitySaveNote')));
         for (var i = 0; i < 150 && find.text('操作记录').evaluate().isEmpty; i++) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 10)),
@@ -572,7 +824,7 @@ void main() {
         }
         await settleStorage(tester);
         expect(find.text('操作记录'), findsOneWidget);
-        await tester.tap(find.byType(ListTile).first);
+        await tester.tap(find.byType(AssetActivityCard).first);
         await tester.pumpAndSettle();
         await tester.ensureVisible(find.byType(TextField));
         expect(

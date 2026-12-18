@@ -11,6 +11,7 @@ class DetailListSheet extends StatelessWidget {
     super.key,
     required this.title,
     required this.header,
+    this.headerGap = AppLayout.sectionGap,
     required this.note,
     required this.empty,
     required this.itemCount,
@@ -21,6 +22,7 @@ class DetailListSheet extends StatelessWidget {
 
   final String title;
   final Widget? header;
+  final double headerGap;
   final String note;
   final EmptyStateWidget empty;
   final int itemCount;
@@ -81,10 +83,12 @@ class DetailListSheet extends StatelessWidget {
                   final body = Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: AppLayout.sectionGap,
                     children: [
                       ?header,
+                      if (header != null && headerGap > 0)
+                        SizedBox(height: headerGap),
                       compact ? list : Flexible(child: list),
+                      const SizedBox(height: AppLayout.sectionGap),
                       DetailNote(note),
                     ],
                   );

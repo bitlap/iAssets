@@ -1,5 +1,5 @@
-• U akcie ve dvou účtech zapište dividendu jen na jednom. Na druhém by měla zůstat ke kontrole.
-• Přepínejte mezi posledními 30, 180 a 365 dny a měňte druh příjmu. Bez výsledků má být zpráva uprostřed bez pozadí.
+• Přepínejte účty stejné akcie, rozbalte souhrn dividend a filtrujte nadcházející příjmy i příjmy ke kontrole. Po návratu do analýzy se mají filtry obnovit a aktuální karta zůstat vybraná.
+• Importujte zkušební zálohu se změnami účtů a historií bez odpovídající pozice. Ověřte zachování platných i uzavřených pozic, vynechání nepřiřazených záznamů a obě stránky záznamů včetně času v detailu na iPhonu a iPadu.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

@@ -1,5 +1,5 @@
-• Pentru aceeași acțiune din două conturi, înregistrați dividendul într-un singur cont. Verificați dacă în celălalt a rămas de verificat.
-• Comutați între ultimele 30, 180 și 365 de zile și schimbați tipul de venit. Dacă nu există rezultate, mesajul trebuie să fie centrat și fără fundal.
+• Schimbați conturile pentru aceeași acțiune, extindeți dividendele grupate și filtrați veniturile viitoare sau de verificat. Ieșiți din Analiză și reveniți pentru a verifica resetarea filtrelor și păstrarea filei curente.
+• Importați o copie de test cu modificări de cont și istoric fără o poziție asociată. Verificați păstrarea pozițiilor valide și închise, omiterea înregistrărilor neasociate și afișarea ambelor pagini de istoric și a orelor din detalii pe iPhone și iPad.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

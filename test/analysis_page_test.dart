@@ -1,3 +1,4 @@
+import 'package:assets/widgets/stock/stock_entry_header.dart';
 import 'package:assets/widgets/stock/trading_account.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
 import 'dart:async';
@@ -36,17 +37,21 @@ import 'support/core_fixtures.dart';
 class FixtureDividendService extends DividendAnnouncementService {
   final DividendAnnouncement announcement;
   final List<DividendAnnouncement> additional;
+  int requests = 0;
   FixtureDividendService(this.announcement, {this.additional = const []})
     : super(client: MockClient((_) async => http.Response('', 404)));
   @override
   Future<DividendAnnouncementResult> fetch(
     StockModel stock, {
     bool force = false,
-  }) async => DividendAnnouncementResult(
-    [announcement, ...additional],
-    DividendSourceStatus.available,
-    requestedAt: announcement.fetchedAt,
-  );
+  }) async {
+    requests++;
+    return DividendAnnouncementResult(
+      [announcement, ...additional],
+      DividendSourceStatus.available,
+      requestedAt: announcement.fetchedAt,
+    );
+  }
 }
 
 void main() {
@@ -139,7 +144,7 @@ void main() {
       await drainTestStorage(tester);
     });
   }
-  testWidgets('同股按账户分别核对，同期重复公告、零股、超出时间范围不重复计数', (tester) async {
+  testWidgets('同股按账户分别核对，同期重复公告和零股不计数，全部可查看超过一年的记录', (tester) async {
     L10n.applyLanguage('zh');
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
@@ -196,6 +201,7 @@ void main() {
     }
 
     await load();
+    expect(service.requests, 1);
     final entry = find.byKey(const ValueKey('income-review'));
     final sheet = find.byType(AppFormSheet);
     Finder inside(String label) =>
@@ -205,16 +211,23 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Future<void> selectRange(int days) async {
-      await tap(find.byKey(const ValueKey('income-review-range')));
-      await tap(find.text('过去 $days 天').last);
-    }
+    Finder rangeButton(Object range) =>
+        find.byKey(ValueKey('income-review-range-$range'));
+    Future<void> selectRange(Object days) => tap(rangeButton(days));
 
     expect(
-      find.descendant(of: entry, matching: find.text('6 笔')),
+      find.descendant(of: entry, matching: find.text('2 笔')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: entry, matching: find.text('过去 30 天')),
       findsOneWidget,
     );
     await tap(entry);
+    expect(tester.widget<FilterPill>(rangeButton(30)).selected, isTrue);
+    await selectRange(7);
+    expect(inside(L10n.t('incomeReviewEmpty')), findsOneWidget);
+    await selectRange(30);
     final firstRow = inside(withAccount(legacy.companyName, legacy));
     final secondRow = inside(withAccount(second.companyName, second));
     expect(firstRow, findsOneWidget);
@@ -252,10 +265,10 @@ void main() {
     await tap(find.text(L10n.t('incomeDividends')).last);
     expect(firstRow, findsNWidgets(2));
     expect(secondRow, findsNWidgets(2));
-    await selectRange(365);
+    await selectRange('all');
     final list = find.descendant(of: sheet, matching: find.byType(ListView));
-    expect(tester.widget<ListView>(list).semanticChildCount, 6);
-    final oldest = ago(365);
+    expect(tester.widget<ListView>(list).semanticChildCount, 8);
+    final oldest = ago(366);
     expect(
       inside('派息日 ${oldest.year}/${oldest.month}/${oldest.day}'),
       findsNWidgets(2),
@@ -265,20 +278,29 @@ void main() {
     expect(secondRow.last.hitTestable(), findsOneWidget);
     await selectRange(30);
     await tap(secondRow);
-    expect(inside(withAccount(second.symbol, second)), findsOneWidget);
+    final entryHeader = tester.widget<StockEntryHeader>(
+      find.descendant(of: sheet, matching: find.byType(StockEntryHeader)),
+    );
+    expect(entryHeader.stock.positionKey, second.positionKey);
+    expect(entryHeader.showAccount, isTrue);
+    expect(inside(accountName(second.institutionId)), findsOneWidget);
     await tap(find.widgetWithText(FilledButton, L10n.t('analysisRegister')));
     expect(receipts.keys, [second.positionKey]);
     expect(receipts[second.positionKey]!.single.announcementId, event.id);
     expect(receipts[second.positionKey]!.single.shares, 20);
     await load();
+    expect(
+      find.descendant(of: entry, matching: find.text('1 笔')),
+      findsOneWidget,
+    );
     await tap(entry);
-    expect(inside('过去 30 天'), findsOneWidget);
+    expect(tester.widget<FilterPill>(rangeButton(30)).selected, isTrue);
     expect(firstRow, findsOneWidget);
     expect(secondRow, findsNothing);
     await selectRange(180);
     await tap(find.byIcon(Icons.close).hitTestable().last);
     await tap(entry);
-    expect(inside('过去 30 天'), findsOneWidget);
+    expect(tester.widget<FilterPill>(rangeButton(30)).selected, isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -355,7 +377,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     await drainTestStorage(tester);
-    expect(find.text('19 笔'), findsOneWidget);
+    final recent = terms.where((term) => !term.date.isBefore(day(-30))).length;
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('income-review')),
+        matching: find.text('$recent 笔'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('income-filter')));
     await tester.pumpAndSettle();
     expect(find.text('股息分红'), findsOneWidget);
@@ -364,10 +393,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('income-review')));
     await tester.pumpAndSettle();
     final sheet = find.byType(AppFormSheet);
-    expect(find.text('过去 30 天'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('income-review-range')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('过去 180 天').last);
+    expect(
+      tester
+          .widget<FilterPill>(
+            find.byKey(const ValueKey('income-review-range-30')),
+          )
+          .selected,
+      isTrue,
+    );
+    await tester.tap(find.byKey(const ValueKey('income-review-range-180')));
     await tester.pumpAndSettle();
     String chineseDate(DateTime d) => '${d.year}/${d.month}/${d.day}';
     expect(find.text('到期日 ${chineseDate(terms.first.date)}'), findsOneWidget);
@@ -379,15 +413,23 @@ void main() {
       find.descendant(of: source, matching: find.text('全部收入')),
       findsOneWidget,
     );
-    expect(
-      find.descendant(of: sheet, matching: find.byType(FilterPill)),
-      findsNothing,
+    final buttons = find.descendant(
+      of: range,
+      matching: find.byType(FilterPill),
     );
-    expect(tester.getSize(source), tester.getSize(range));
-    expect(tester.getTopLeft(source).dy, tester.getTopLeft(range).dy);
+    expect(tester.widgetList<FilterPill>(buttons).map((e) => e.label), [
+      '全部',
+      '7天',
+      '30天',
+      '180天',
+    ]);
     expect(
-      tester.getTopLeft(source).dx - tester.getTopRight(range).dx,
-      closeTo(AppLayout.sectionGap, .01),
+      tester.getTopLeft(source).dy,
+      greaterThanOrEqualTo(tester.getBottomLeft(buttons.first).dy),
+    );
+    expect(
+      tester.getTopRight(source).dx,
+      closeTo(tester.getTopRight(range).dx, .01),
     );
     final panel = find
         .descendant(of: sheet, matching: find.byType(DetailPanel))
@@ -396,6 +438,16 @@ void main() {
       final note = find.widgetWithText(DetailNote, L10n.t('incomeReviewHint'));
       expect(note, findsOneWidget);
       final card = tester.getRect(panel);
+      final controls = tester.getRect(source);
+      final buttonsBottom = tester.getBottomLeft(buttons.first).dy;
+      final date = tester.getRect(
+        find.text('${chineseDate(day(-180))} – ${chineseDate(day(-1))}'),
+      );
+      expect(controls.height, greaterThanOrEqualTo(44));
+      expect(controls.center.dy, closeTo(date.center.dy, .01));
+      expect(date.top - buttonsBottom, closeTo(card.top - date.bottom, .01));
+      expect(date.left, closeTo(card.left, .01));
+      expect(controls.right, closeTo(card.right, .01));
       final bounds = tester.getRect(note);
       expect(bounds.top - card.bottom, closeTo(AppLayout.sectionGap, .01));
       expect(bounds.left, card.left);
@@ -807,10 +859,13 @@ void main() {
         }
 
         if (size.height > 1200) {
-          final range = find.byWidgetPredicate(
-            (w) => w is Text && (w.data?.startsWith('≥ ') ?? false),
-          );
-          checkCenter(range, 'profitNoData', 'analysisDataNotice');
+          final heading = find.text(L10n.t('analysisUpcoming'));
+          checkCenter(heading, 'profitNoData', 'analysisDataNotice');
+          final all = find.byKey(const ValueKey('upcoming-range-all'));
+          await tester.tap(all);
+          await tester.pumpAndSettle();
+          expect(tester.widget<FilterPill>(all).selected, isTrue);
+          checkCenter(heading, 'profitNoData', 'analysisDataNotice');
           expect(find.text(L10n.t('analysisNoEvents')), findsOneWidget);
         }
         final tab = find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual'));
@@ -1207,7 +1262,7 @@ void main() {
     });
   }
 
-  testWidgets('后续日程的全部选项排在首位且默认选中，切换范围后按日期筛选', (tester) async {
+  testWidgets('后续日程全部排在首位，默认 30 天，切换范围后按自然日筛选', (tester) async {
     tester.view.physicalSize = const Size(400, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -1272,8 +1327,29 @@ void main() {
         'profitRange180d',
       ].map((key) => L10n.t(key)),
     );
-    expect(tester.widget<FilterPill>(rangeButtons.first).selected, isTrue);
-    expect(cards(), findsNWidgets(10));
+    expect(tester.widget<FilterPill>(rangeButtons.at(2)).selected, isTrue);
+    final source = find.byKey(const ValueKey('income-filter'));
+    final month = find.byKey(const ValueKey('calendar-week-toggle'));
+    String day(int offset) {
+      final d = DateUtils.addDaysToDate(now, offset);
+      return '${d.year}/${d.month}/${d.day}';
+    }
+
+    final period = find.text('${day(0)} – ${day(29)}');
+    expect(
+      tester.getBottomLeft(rangeButtons.first).dy,
+      lessThan(tester.getTopLeft(period).dy),
+    );
+    expect(
+      tester.getCenter(period).dy,
+      closeTo(tester.getCenter(source).dy, 1),
+    );
+    expect(tester.getCenter(period).dx, lessThan(tester.getCenter(source).dx));
+    expect(
+      tester.getBottomLeft(source).dy,
+      lessThan(tester.getTopLeft(month).dy),
+    );
+    expect(cards(), findsNWidgets(7));
     for (final (range, count) in [
       ('7', 5),
       ('180', 9),
@@ -1285,7 +1361,30 @@ void main() {
       await tester.tap(button);
       await tester.pumpAndSettle();
       expect(cards(), findsNWidgets(count), reason: range);
+      expect(
+        find.text(
+          range == 'all'
+              ? '≥ ${day(0)}'
+              : '${day(0)} – ${day(int.parse(range) - 1)}',
+        ),
+        findsOneWidget,
+      );
     }
+    await tester.tap(rangeButtons.at(1));
+    await tester.pumpAndSettle();
+    Future<void> chooseSource(String label) async {
+      await tester.tap(source);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(L10n.t(label)).last);
+      await tester.pumpAndSettle();
+      expect(tester.widget<FilterPill>(rangeButtons.at(1)).selected, isTrue);
+    }
+
+    await chooseSource('incomeTermInterest');
+    expect(cards(), findsNothing);
+    await chooseSource('incomeDividends');
+    expect(cards(), findsNWidgets(5));
+    expect(service.requests, 1);
     expect(tester.takeException(), isNull);
   });
   for (final (width, height, scale) in [

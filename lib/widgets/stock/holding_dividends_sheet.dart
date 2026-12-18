@@ -12,63 +12,100 @@ import '../common/empty_state_widget.dart';
 import '../common/detail_list_sheet.dart';
 import '../common/sensitive_text.dart';
 import 'stock_detail_row.dart';
+import '../../utils/dividend_groups.dart';
+import '../dividend/dividend_accounts.dart';
 
 Future<void> showHoldingDividendsSheet(
   BuildContext context, {
   required HoldingDividends dividends,
   required String currency,
 }) {
-  final rows = dividends.items.toList()
-    ..sort((a, b) {
-      if (a.amount.isFinite != b.amount.isFinite) {
-        return a.amount.isFinite ? -1 : 1;
-      }
-      final byAmount = b.amount.compareTo(a.amount);
-      return byAmount != 0
-          ? byAmount
-          : a.stock.symbol.compareTo(b.stock.symbol);
-    });
+  final rows = HoldingDividendGroup.from(dividends);
+  String? expanded;
+  Widget amounts(Map<String, DividendAmounts> values) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.end,
+    spacing: AppLayout.listItemGap,
+    children: [
+      for (final entry in values.entries)
+        _DividendAmount(
+          currency: entry.key,
+          displayCurrency: currency,
+          amounts: entry.value,
+        ),
+    ],
+  );
   String money(double value) => CurrencyUtil.formatMoney(value, currency);
   return showAppBottomSheet<void>(
     context: context,
-    builder: (context) => DetailListSheet(
-      title: StockConfig.assetTotalDividends,
-      header: rows.isEmpty
-          ? null
-          : DetailPanel(
-              children: [
-                DetailAmount(
-                  L10n.t('incomeNetDividends'),
-                  money(dividends.total),
-                  color: AppColors.warningText,
-                ),
-              ],
-            ),
-      note: StockConfig.assetTotalDividendsHelp,
-      empty: EmptyStateWidget(
-        icon: Icons.payments_outlined,
-        title: L10n.t('dividendOverviewEmpty'),
-      ),
-      itemCount: rows.length,
-      itemBuilder: (context, index) {
-        final row = rows[index];
-        return StockDetailRow(
-          stock: row.stock,
-          trailing: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            spacing: AppLayout.listItemGap,
+    builder: (context) => StatefulBuilder(
+      builder: (context, update) => DetailListSheet(
+        title: StockConfig.assetTotalDividends,
+        header: rows.isEmpty
+            ? null
+            : DetailPanel(
+                children: [
+                  DetailAmount(
+                    L10n.t('incomeNetDividends'),
+                    money(dividends.total),
+                    color: AppColors.warningText,
+                  ),
+                ],
+              ),
+        note: StockConfig.assetTotalDividendsHelp,
+        empty: EmptyStateWidget(
+          icon: Icons.payments_outlined,
+          title: L10n.t('dividendOverviewEmpty'),
+        ),
+        itemCount: rows.length,
+        itemBuilder: (context, index) {
+          final row = rows[index];
+          final multi = row.accounts.length > 1;
+          final key = row.stock.securityKey;
+          final open = expanded == key;
+          final summary = StockDetailRow(
+            stock: row.stock,
+            accountCount: multi ? row.accounts.length : null,
+            trailing: amounts(row.amounts),
+          );
+          if (!multi) return summary;
+          return Column(
             children: [
-              for (final entry in row.byCurrency.entries)
-                _DividendAmount(
-                  currency: entry.key,
-                  displayCurrency: currency,
-                  amounts: entry.value,
+              Semantics(
+                expanded: open,
+                button: true,
+                child: InkWell(
+                  key: ValueKey('holding-dividends/$key'),
+                  onTap: () => update(() => expanded = open ? null : key),
+                  child: Row(
+                    spacing: 4,
+                    children: [
+                      Expanded(child: summary),
+                      Icon(
+                        open
+                            ? Icons.keyboard_arrow_up
+                            : Icons.keyboard_arrow_down,
+                        size: 18,
+                        color: AppColors.accent,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              if (open)
+                DividendAccounts(
+                  children: [
+                    for (final account in row.accounts)
+                      DividendAccountRow(
+                        institutionId: account.stock.institutionId,
+                        trailing: amounts(account.byCurrency),
+                      ),
+                  ],
                 ),
             ],
-          ),
-        );
-      },
+          );
+        },
+      ),
     ),
   );
 }

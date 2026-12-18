@@ -1,5 +1,5 @@
-• Boek voor een aandeel op twee rekeningen het dividend op slechts één rekening. Controleer of het op de andere nog moet worden nagekeken.
-• Wissel tussen de afgelopen 30, 180 en 365 dagen en wijzig de inkomstensoort. Bij geen resultaten hoort de melding gecentreerd en zonder achtergrond te verschijnen.
+• Wissel accounts voor hetzelfde aandeel, klap gegroepeerde dividenden uit en filter komende of te controleren inkomsten. Verlaat Analyse en keer terug om te controleren dat filters herstellen en het huidige tabblad behouden blijft.
+• Importeer een testback-up met accountwijzigingen en historie zonder bijbehorende positie. Controleer dat geldige en gesloten posities blijven bestaan, losse records worden overgeslagen en beide recordpagina’s en tijden in details goed worden weergegeven op iPhone en iPad.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

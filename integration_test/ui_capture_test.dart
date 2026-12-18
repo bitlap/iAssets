@@ -464,7 +464,7 @@ void main() {
         const Duration(seconds: 30),
       );
       await capture('$theme-activity');
-      await tester.tap(find.byType(ListTile).first);
+      await tester.tap(find.byType(AssetActivityCard).first);
       await tester.pumpAndSettle(
         const Duration(milliseconds: 100),
         EnginePhase.sendSemanticsUpdate,

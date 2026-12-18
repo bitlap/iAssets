@@ -82,6 +82,8 @@ iOS 在协调读取和写入每个受控云文件前再次核对账号，防止�
 
 格式 3 和 4 必须包含 `closedPositions`。如果归档标识重复，导入也会停止。详见[归档与备份](trade-forms-asset-activity.md#归档与备份)和[备份实现](../lib/services/backup_service.dart)。
 
+普通导入导出忽略无对应持仓的交易与派息，不再要求在原设备重新导出。有效持仓和平仓归档保留，详情见[交易账户备份兼容说明](trading-accounts.md)。
+
 其他可选字段按以下规则兼容旧备份。
 
 | 字段 | 兼容规则 |

@@ -57,7 +57,7 @@ class CorporateActionService {
     StockModel stock, {
     bool force = false,
   }) async {
-    final key = '${stock.marketType}/${stock.symbol}/${stock.secid}';
+    final key = stock.securityKey;
     if (_pending[key] case final pending?) return pending;
     final previous = _cache[key];
     if (!force &&
@@ -112,20 +112,22 @@ class CorporateActionService {
     Map<String, List<OperationRecord>> records, {
     Duration budget = const Duration(seconds: 20),
   }) async {
-    final queue = stocks.where((s) => !s.isCustom && s.shares > 0).toList();
+    final queue = StockModel.actionGroups(stocks).toList();
     var safe = true;
     Future<void> worker() async {
       while (queue.isNotEmpty && safe) {
-        final stock = queue.removeLast();
-        final result = await fetch(stock);
+        final positions = queue.removeLast();
+        final result = await fetch(positions.first);
         if (result.unavailable ||
             result.partial ||
             result.conflictingIds.isNotEmpty ||
-            CorporateActionPolicy.pending(
-              stock,
-              records[stock.positionKey] ?? [],
-              result.events,
-            ).any((e) => e.isDue(_clock()))) {
+            positions.any(
+              (stock) => CorporateActionPolicy.pending(
+                stock,
+                records[stock.positionKey] ?? [],
+                result.events,
+              ).any((e) => e.isDue(_clock())),
+            )) {
           safe = false;
         }
       }
@@ -247,7 +249,7 @@ class CorporateActionService {
     final day =
         '${local.year}-${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')}';
     return CorporateAction.fromJson({
-      'security': '${stock.marketType}/${stock.symbol}/${stock.secid}',
+      'security': stock.securityKey,
       'day': day,
       'zone': zone,
       'numerator': raw['numerator'],
@@ -277,7 +279,7 @@ class CorporateActionService {
       ).firstMatch(raw['executionDate']?.toString() ?? '');
       if (ratio == null || date == null) continue;
       final event = CorporateAction.fromJson({
-        'security': '${stock.marketType}/${stock.symbol}/${stock.secid}',
+        'security': stock.securityKey,
         'day': '${date[3]}-${date[1]}-${date[2]}',
         'zone': 'America/New_York',
         'numerator': double.parse(ratio[1]!),

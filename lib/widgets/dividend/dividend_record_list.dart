@@ -5,15 +5,17 @@ import '../../l10n/l10n.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_borders.dart';
+import '../stock/trading_account.dart';
+import '../../utils/dividend_groups.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
-import '../common/detail_panel.dart';
 import '../common/sensitive_text.dart';
 
 /// 每股税后金额仅用于解释实收。右侧始终直接显示记录的税后总额。
 class DividendRecordList extends StatelessWidget {
   final List<DividendRecord> records;
-  const DividendRecordList({super.key, required this.records});
+  final Map<DividendRecord, DividendAccount>? origins;
+  const DividendRecordList({super.key, required this.records, this.origins});
 
   @override
   Widget build(BuildContext context) {
@@ -37,23 +39,67 @@ class DividendRecordList extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppLayout.sectionGap,
             children: [
-              DetailRow(
-                date.format(row.date),
-                CurrencyUtil.formatMoney(amount, row.currency),
-                sensitive: true,
+              if (origins?[row] case final account?)
+                Row(
+                  spacing: 6,
+                  children: [
+                    Expanded(
+                      child: TradingAccountLabel(
+                        account.$1,
+                        size: 16,
+                        style: TextStyles.caption,
+                      ),
+                    ),
+                    if (!account.$2)
+                      Flexible(
+                        child: Text(
+                          L10n.t('closedScope'),
+                          style: TextStyles.caption,
+                        ),
+                      ),
+                  ],
+                ),
+              LayoutBuilder(
+                builder: (context, box) => Row(
+                  spacing: AppLayout.sectionGap,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: AppLayout.sectionGap,
+                        children: [
+                          Text(
+                            date.format(row.date),
+                            style: TextStyles.body13Grey,
+                          ),
+                          if (row.shares > 0 && net.isFinite)
+                            SensitiveText(
+                              '${CurrencyUtil.formatStockShares(row.shares)} × $perShare  ${L10n.t('dividendNetPerShare')}',
+                              style: TextStyles.bodySmall,
+                            ),
+                          if (row.receivedAmount != null)
+                            Text(
+                              L10n.t('dividendReceivedAmount'),
+                              style: TextStyles.caption.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: box.maxWidth * .45),
+                      child: SensitiveText(
+                        CurrencyUtil.formatMoney(amount, row.currency),
+                        textAlign: TextAlign.end,
+                        fitWidth: true,
+                        style: TextStyles.body13Bold.copyWith(height: 1.2),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              if (row.shares > 0 && net.isFinite)
-                SensitiveText(
-                  '${CurrencyUtil.formatStockShares(row.shares)} × $perShare  ${L10n.t('dividendNetPerShare')}',
-                  style: TextStyles.bodySmall,
-                ),
-              if (row.receivedAmount != null)
-                Text(
-                  L10n.t('dividendReceivedAmount'),
-                  style: TextStyles.caption.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
             ],
           ),
         );

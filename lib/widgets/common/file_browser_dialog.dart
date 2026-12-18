@@ -59,6 +59,7 @@ class FileBrowserDialog extends StatefulWidget {
 
 class _FileBrowserDialogState extends State<FileBrowserDialog> {
   Directory? _currentDir;
+  String? _documentsPath;
   late Future<List<FileSystemEntity>> _entitiesFuture;
   late final TextEditingController _fileNameController;
   String? _selectedPath;
@@ -98,7 +99,10 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
       return [];
     }
     if (mounted) {
-      setState(() => _currentDir = dir);
+      setState(() {
+        _documentsPath = dir.path;
+        _currentDir = dir;
+      });
     }
     return _listEntities(dir);
   }
@@ -130,6 +134,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
 
   void _navigateTo(Directory dir) {
     setState(() {
+      _selectedPath = null;
       _currentDir = dir;
       _entitiesFuture = _listEntities(dir);
     });
@@ -317,7 +322,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
         onTap: () => _navigateTo(entity),
       );
     } else if (entity is File) {
-      final isJson = entity.path.endsWith('.json');
+      final isJson = name.toLowerCase().endsWith('.json');
       if (widget.isSaveMode) {
         final protected = BackupExportPolicy.isReservedName(name);
         // 保存模式下文件不可选，点击仅用于快速填入文件名
@@ -350,22 +355,26 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
               : null,
         );
       }
-      final canSelect = widget.fileFilter == null || widget.fileFilter!(entity);
+      final internal =
+          entity.parent.path == _documentsPath &&
+          BackupExportPolicy.isReservedName(name);
+      final canSelect =
+          isJson && !internal && (widget.fileFilter?.call(entity) ?? true);
       final selected = _selectedPath == entity.path;
       return appOptionTile(
         leading: Icon(
           Icons.insert_drive_file,
-          color: isJson ? AppColors.accent : AppColors.textSecondary,
+          color: canSelect ? AppColors.accent : AppColors.textSecondary,
         ),
         title: Text(
           name,
           style: TextStyles.listTileTitle.copyWith(
-            color: isJson && canSelect
+            color: canSelect
                 ? (selected ? AppColors.accent : null)
                 : AppColors.textSecondary,
           ),
         ),
-        trailing: isJson && canSelect
+        trailing: canSelect
             ? Icon(
                 selected ? Icons.check_circle : Icons.check_circle_outline,
                 color: selected ? AppColors.accent : AppColors.textSecondary,
@@ -373,7 +382,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
               )
             : null,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-        onTap: isJson && canSelect
+        onTap: canSelect
             ? () {
                 setState(() {
                   _selectedPath = selected ? null : entity.path;

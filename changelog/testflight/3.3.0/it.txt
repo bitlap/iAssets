@@ -1,5 +1,5 @@
-• Per un titolo presente in due conti, registra il dividendo solo su uno. Verifica che resti da controllare sull’altro.
-• Passa dagli ultimi 30 agli ultimi 180 e 365 giorni e cambia il tipo di reddito. Senza risultati, il messaggio deve essere centrato e senza sfondo.
+• Cambia account per lo stesso titolo, espandi i dividendi raggruppati e filtra le entrate future o da verificare. Esci da Analisi e torna per controllare che i filtri si azzerino mantenendo la scheda attuale.
+• Importa un backup di prova con modifiche agli account e cronologia senza posizione associata. Verifica che le posizioni valide e chiuse restino, i record non associati siano ignorati e le due pagine dei record con gli orari nei dettagli siano corrette su iPhone e iPad.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

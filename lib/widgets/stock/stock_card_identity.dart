@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+
+import '../../config/institution.dart';
+import '../../models/stock_model.dart';
+import '../asset/institution_picker.dart';
+import '../common/app_colors.dart';
+import '../common/app_ui.dart';
+import 'market_badges.dart';
+import 'stock_columns.dart';
+import 'stock_logo.dart';
+
+/// 持仓列表与平仓列表共用股票图标、名称及代码布局。
+class StockCardIdentity extends StatelessWidget {
+  const StockCardIdentity({super.key, required this.stock});
+  final StockModel stock;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      _buildLogo(),
+      const SizedBox(width: StockColumns.logoGap),
+      Expanded(child: _buildCompanyInfo()),
+    ],
+  );
+
+  Widget _buildLogo() {
+    return Container(
+      width: StockColumns.logoWidth,
+      height: 40,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        gradient: LinearGradient(
+          colors: [
+            stock.isPositive
+                ? AppColors.rise.withValues(alpha: 0.7)
+                : AppColors.fall.withValues(alpha: 0.7),
+            stock.isPositive
+                ? AppColors.rise.withValues(alpha: 0.4)
+                : AppColors.fall.withValues(alpha: 0.4),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: StockLogo(stock: stock),
+      ),
+    );
+  }
+
+  Widget _buildCompanyInfo() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          stock.companyName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyles.smallBold.copyWith(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: AppLayout.listItemGap),
+        Text(stock.symbol, style: TextStyles.caption),
+      ],
+    );
+  }
+}
+
+/// 持仓列表与平仓列表共用货币、市场与证券账户标识。
+class StockCardBadges extends StatelessWidget {
+  const StockCardBadges({
+    super.key,
+    required this.stock,
+    this.showAccount = true,
+  });
+  final StockModel stock;
+  final bool showAccount;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    crossAxisAlignment: WrapCrossAlignment.center,
+    spacing: 8,
+    runSpacing: 4,
+    children: [
+      MarketAndCurrencyBadges(
+        market: stock.marketType,
+        currency: stock.currency,
+      ),
+      if ((showAccount ? Institution.find(stock.institutionId) : null)
+          case final item?)
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(width: .7, height: 13, color: AppColors.separator),
+            const SizedBox(width: 8),
+            InstitutionIcon(item, size: 17),
+            const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                item.displayName,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+                style: TextStyles.caption.copyWith(
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
+    ],
+  );
+}
