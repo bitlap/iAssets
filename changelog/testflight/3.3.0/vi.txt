@@ -1,5 +1,5 @@
-• Đổi loại tiền rồi kiểm tra ký hiệu trước số tiền và tỷ lệ phần trăm trên trang Phân tích và Tài sản.
-• Nhập 1.23456 vào mục “NAV mới nhất” rồi lưu. Mở lại để chỉnh sửa và kiểm tra xem tất cả các chữ số có được giữ nguyên không.
+• Thử ghi nhận cổ tức từ trang phân tích. Kiểm tra tiêu đề khi chọn cổ phiếu và khi điền biểu mẫu. Lưu rồi kiểm tra bản ghi.
+• Kiểm tra cách hiển thị và căn chỉnh 1 cổ phiếu, 100 cổ phiếu và 0.5 cổ phiếu trong danh mục và lịch sử giao dịch.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

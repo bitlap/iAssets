@@ -1,5 +1,5 @@
-• Troque a moeda e confira os símbolos antes dos valores e os percentuais em Análise e Ativos.
-• Digite 1.23456 em “NAV mais recente” e salve. Edite de novo e confira se todos os dígitos foram mantidos.
+• Registre um dividendo de teste na análise. Confira o título ao escolher a ação e no formulário. Salve e confira o registro.
+• Verifique o texto e o alinhamento de 1 ação, 100 ações e 0.5 ação nas posições e no histórico de operações.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

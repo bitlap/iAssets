@@ -215,11 +215,11 @@ class StockCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 4),
             child: SensitiveText(
-              '${CurrencyUtil.formatQuantity(stock.shares)}${StockConfig.stockSharesSuffix}',
+              CurrencyUtil.formatStockShares(stock.shares),
+              fitWidth: true,
               style: TextStyles.smallBold.copyWith(fontWeight: FontWeight.bold),
             ),
           ),

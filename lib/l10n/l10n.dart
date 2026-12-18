@@ -187,6 +187,31 @@ class L10n {
           );
   }
 
+  /// 股数支持碎股，不能使用只接受整数的 counted。
+  static String stockShareCount(num count) {
+    // intl 0.20.2 用 round() 取 CLDR 的整数部分。以下语言的碎股需要按截断值选词。
+    if (count % 1 != 0) {
+      switch (currentLang) {
+        case 'fr':
+        case 'pt_BR':
+        case 'da':
+          return t(count < 2 ? 'stockShareCountOne' : 'stockShareCount');
+        case 'he':
+          return t(count < 1 ? 'stockShareCountOne' : 'stockShareCount');
+      }
+    }
+    return Intl.pluralLogic(
+      count,
+      locale: intlLocale,
+      useExplicitNumberCases: false,
+      one: t('stockShareCountOne'),
+      two: t('stockShareCountTwo'),
+      few: t('stockShareCountFew'),
+      many: t('stockShareCountMany'),
+      other: t('stockShareCount'),
+    );
+  }
+
   static String resolveSystemLang(Locale locale) {
     final code = switch (locale.languageCode) {
       'no' => 'nb',

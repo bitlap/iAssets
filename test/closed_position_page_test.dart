@@ -167,8 +167,11 @@ void main() {
       );
       await tester.ensureVisible(add);
       await tester.pumpAndSettle();
+      expect(find.byTooltip(L10n.t('dividendAddTitle')), findsOneWidget);
       await tester.tap(add);
       await tester.pumpAndSettle();
+      expect(find.text(L10n.t('dividendAddTitle')), findsOneWidget);
+      expect(find.text(L10n.t('dividendConfirm')), findsOneWidget);
       final fields = find.descendant(
         of: find.byType(TradeEntrySheet),
         matching: find.byType(TextField),
@@ -178,6 +181,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('trade-submit')));
       await tester.pumpAndSettle();
+      expect(find.text(L10n.t('dividendSuccess')), findsOneWidget);
       expect(items.first.dividends, hasLength(2));
       expect(items.last.dividends, hasLength(1));
       await tester.tap(find.byIcon(Icons.more_horiz));

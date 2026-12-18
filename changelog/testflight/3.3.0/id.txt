@@ -1,5 +1,5 @@
-• Ganti mata uang dan periksa simbol di depan nominal serta persentase pada halaman Analisis dan Aset.
-• Masukkan 1.23456 di kolom “NAV terbaru”, lalu simpan. Edit kembali dan pastikan semua digit tetap ada.
+• Catat dividen percobaan dari halaman analisis. Periksa judul saat memilih saham dan mengisi formulir. Simpan dan periksa catatannya.
+• Periksa penulisan dan perataan 1 saham, 100 saham, dan 0.5 saham di portofolio dan riwayat transaksi.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

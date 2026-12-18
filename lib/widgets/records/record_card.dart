@@ -70,6 +70,7 @@ class StockRecordCard extends StatelessWidget {
                             )
                           : SensitiveText(
                               c.summary,
+                              fitWidth: c.summaryIsShares,
                               style: c.summaryStyle,
                               textAlign: TextAlign.end,
                             ),
@@ -89,6 +90,7 @@ class StockRecordCard extends StatelessWidget {
                         )
                       : SensitiveText(
                           c.trailing,
+                          fitWidth: c.trailingIsShares,
                           style: c.trailingStyle,
                           textAlign: TextAlign.end,
                         ),

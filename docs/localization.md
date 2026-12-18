@@ -73,6 +73,52 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 | `zh` | 股息收益 | [工银红利混合投资目标](https://fundf10.eastmoney.com/jbgk_481006.html) |
 | `zh_Hant` | 股息收益 | [摩根资产管理](https://am.jpmorgan.com/hk/zh/asset-management/adv/products/jpm-emerging-markets-dividend-a-mth-hkd-lu0862451670) |
 
+### 股票数量单位
+
+持仓列表、交易记录和持仓校正中的独立股数共用 `CurrencyUtil.formatStockShares`。中文、日文和韩文的量词紧随数字，其他语言在数字和单位之间留一个空格。英文显示 `1 share`、`100 shares` 和 `0.5 shares`。交易方向符号跟随数字，在从右向左的界面中两者保持从左到右显示。单价乘股数的算式和输入框保留纯数字。
+
+下表记录 31 种语言中股票数量用词的参考原文。词形按[Unicode CLDR 基数规则](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)和显示精度处理，例如俄语的 `1 акция`、`2 акции` 和 `5 акций`。布局与词形测试见 `test/stock_share_count_test.dart`。本次核对未经过母语者审校。
+
+| 语言代码 | 参考用词 | 目标语言来源 |
+| --- | --- | --- |
+| `ar` | 3 أسهم | [沙特交易所](https://www.saudiexchange.sa/wps/wcm/connect/a2adda1f-e88d-4a5b-97c6-452f398860e0/Saudi%2BExchange%2BStatistical%2BReport%2B1st%2BQuarter%2B2026.pdf?MOD=AJPERES#page=6) |
+| `bn` | শেয়ার | [孟加拉国证券交易委员会](https://sec.gov.bd/storage/publications/bangla/publication_bangla_20260723171621_EQWRZO7UBwE5fLFkImB5uXlC.pdf#page=67) |
+| `cs` | akcií | [布拉格证券交易所](https://www.pse.cz/userfiles/related_documents/cs/START-Nastaveni-lotu.pdf#page=1) |
+| `da` | aktier | [Nordnet 丹麦](https://files.nordnet.dk/pdf/da-DK/risk.pdf#page=2) |
+| `de` | Aktie | [德意志交易所](https://live.deutsche-boerse.com/wissen/wertpapiere/aktien) |
+| `el` | μετοχές | [Eurobank](https://www.eurobank.gr/el/retail/proionta-upiresies/proionta/ependuseis/xrimatistiriakes-sunallages/ilektroniki-platforma-eurobanktrader) |
+| `en` | 1 share | [Fidelity](https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/WLP_User_Guide.pdf#page=306) |
+| `es` | acción | [西班牙证券市场委员会](https://www.bolsasymercados.es/bme-exchange/docs/docsSubidos/Para-inversores/Guias-del-inversor/CNMV-Como-invertir-en-Bolsa.pdf#page=7) |
+| `fi` | osaketta | [Nordnet 芬兰](https://www.nordnet.fi/faq/kaupankaynti-ja-arvopaperit/toimeksiannot/kuinka-stop-loss-toimeksiantoja-kaytetaan) |
+| `fr` | action | [Boursorama](https://www.boursorama.com/patrimoine/fiches-pratiques/comment-acheter-sa-premiere-action-en-bourse-852a28bc784024eae05715bd62cb55e4) |
+| `he` | מניות | [特拉维夫证券交易所](https://www.tase.co.il/he/content/knowledge_center/securities_derivatives) |
+| `hi` | शेयर | [印度证券交易委员会](https://investor.sebi.gov.in/pdf/reference-material/languages/hindi/homemakerhindi.pdf#page=12) |
+| `id` | 100 Saham | [印度尼西亚证券交易所](https://www.idx.co.id/id/produk/derivatif/) |
+| `it` | azione | [意大利证券交易所](https://www.borsaitaliana.it/borsa/glossario/azioni.html) |
+| `ja` | 100株 | [乐天证券](https://www.rakuten-sec.co.jp/web/domestic/special/beginner/stock03.html) |
+| `ko` | 1주 | [三星证券](https://www.samsungpop.com/contents/poptrading/help/2401.html) |
+| `ms` | 100 saham | [马来西亚交易所](https://www.bursamalaysia.com/sites/5d809dcf39fba22790cad230/assets/67e0a01fcd34aab230a6217f/250321_Bursa_SSF_Booklet.pdf#page=4) |
+| `nb` | aksje | [Nordnet 挪威](https://www.nordnet.no/tjenester/kontoer/aksje-og-fondskonto) |
+| `nl` | aandeel | [DEGIRO](https://www.degiro.nl/zelf-beleggen/aandelen-kopen) |
+| `pl` | akcje | [ING 波兰](https://www.ing.pl/wiem/inwestowanie/instrumenty-finansowe-na-gieldzie) |
+| `pt_BR` | ação | [巴西交易所 B3](https://www.b3.com.br/pt/para-voce/tipos-de-investimentos/renda-variavel/acoes) |
+| `pt_PT` | ações | [葡萄牙证券市场委员会](https://investidor.cmvm.pt/PInvestidor/SimuladorAcaoMS) |
+| `ro` | de acțiuni | [布加勒斯特证券交易所](https://m.bvb.ro/info/Rapoarte/Ghiduri/Ghid%20Fluent%20in%20Finante%202017.pdf#page=7) |
+| `ru` | Акция | [莫斯科交易所](https://school.moex.com/articles/chto-takoe-aktsii-i-kak-oni-rabotayut%3A-ob%22yasnyaem-s-nulya) |
+| `sv` | aktie | [Nordnet 瑞典](https://www.nordnet.se/aktier) |
+| `th` | 100 หุ้น | [泰国证券交易所](https://elearning.set.or.th/SETGroup/glossary/odd-lot?lang=th) |
+| `tr` | 100 adet hisse | [Garanti BBVA Yatırım](https://www.garantibbvayatirim.com.tr/blog/finansal-okuryazarlik/hisse-bolunmesi-stock-split-ne-demek-orneklerle-acikliyoruz) |
+| `uk` | акції | [乌克兰国家银行](https://events.bank.gov.ua/gmw2021/src/files/Financial_Literacy_Textbook_Aug2019.pdf#page=149) |
+| `vi` | 90 cổ phiếu | [胡志明市证券交易所公告](https://staticfile.hsx.vn/Uploads/UploadDocuments/2518536/20261202%20-%20BID%20-%20TB%20ngay%20DKCC%20vv%20phat%20hanh%20co%20phieu%20de%20tra%20co%20tuc.pdf#page=1) |
+| `zh_Hant` | 1股 | [台湾证券交易所](https://www.twse.com.tw/zh/products/system/trading.html) |
+| `zh` | 100股 | [上海证券交易所](https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml) |
+
+### 派息登记
+
+选股弹窗、新增表单与平仓补记入口共用 `dividendAddTitle`。中文按「添加派息记录」「保存记录」「已添加派息记录」区分操作、按钮和结果。已有记录仍使用 `dividendEditTitle`。预填公告只提供初始值，保存后才有实收记录。
+
+2026-12-18 对照 31 种语言的 `dividendRecords`、`dividendEditTitle`、`dividendTitle` 和 `btnSave`，沿用各语言现有股息名词，按当地表达选择「记录」或「添加记录」的动词。参考上表各语言股息用语以及 [IBKR 股息报表](https://www.ibkrguides.com/reportingreference/reportguide/dividends.htm)中按派付日、币种与每股金额列示的款项。这里表示用户保存一笔到账记录，不会发起付款。
+
 ### 股票页持仓股息
 
 `assetTotalDividends` 和 `assetTotalDividendsHelp` 使用上表的各语言股息术语，逐项对照 `incomeNetDividends`、`assetTotalProfit` 与原有股息占比说明。三列汇总采用短标题，例如「持仓股息」「持倉股息」和 Dividends。详情说明范围为当前持仓周期内已到账的税后股息，并解释清仓后重新累计以及占当前市值的比例。这里采用[应用的计算口径](financial-terms.md)，与近 12 个月股息率分开。

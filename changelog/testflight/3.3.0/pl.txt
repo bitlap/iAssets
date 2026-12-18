@@ -1,5 +1,5 @@
-• Zmień walutę i sprawdź symbole przed kwotami oraz udziały procentowe w analizie i zestawieniu aktywów.
-• Wpisz 1.23456 w polu „Najnowszy NAV” i zapisz. Otwórz ponownie do edycji i sprawdź, czy zachowano wszystkie cyfry.
+• Zarejestruj testową dywidendę w analizie. Sprawdź tytuł przy wyborze akcji i w formularzu. Zapisz i sprawdź wpis.
+• Sprawdź odmianę słowa „akcja” i wyrównanie dla ilości 1, 100 i 0.5 w portfelu i historii transakcji.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

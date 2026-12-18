@@ -1,5 +1,5 @@
-• Byt valuta och kontrollera valutasymbolerna före beloppen och procentandelarna under Analys och Tillgångar.
-• Ange 1.23456 i fältet ”Senaste NAV” och spara. Redigera igen och kontrollera att alla siffror finns kvar.
+• Registrera en utdelning som test i analysvyn. Kontrollera rubriken när du väljer aktie och fyller i formuläret. Spara och granska posten.
+• Kontrollera text och justering för 1 aktie, 100 aktier och 0.5 aktier i innehav och handelshistorik.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

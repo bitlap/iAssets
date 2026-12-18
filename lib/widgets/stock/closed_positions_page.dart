@@ -421,7 +421,7 @@ class _DetailState extends State<_Detail> {
     if (open) {
       Navigator.pop(context, true);
     } else {
-      CenterToast.saved(context);
+      CenterToast.saved(context, message: StockConfig.dividendSuccess);
     }
   }
 
@@ -596,7 +596,7 @@ class _DetailState extends State<_Detail> {
                         ? null
                         : IconButton(
                             key: const ValueKey('closed-add-dividend'),
-                            tooltip: StockConfig.dividendTitle,
+                            tooltip: StockConfig.dividendAddTitle,
                             onPressed: _deleting
                                 ? null
                                 : () => _trade(open: false),

@@ -1,5 +1,5 @@
-• Skift valuta, og tjek valutasymboler foran beløb og procentandele under Analyse og Aktiver.
-• Indtast 1.23456 i feltet “Seneste NAV”, og gem. Rediger igen, og se, om alle cifre er bevaret.
+• Registrer et udbytte som test fra analysesiden. Tjek overskriften ved valg af aktie og i formularen. Gem og kontrollér posten.
+• Tjek ordvalg og justering for 1 aktie, 100 aktier og 0.5 aktie i beholdninger og handelshistorik.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

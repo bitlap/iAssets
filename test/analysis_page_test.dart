@@ -1286,6 +1286,7 @@ void main() {
       await tester.pumpAndSettle();
       key.currentState!.showAddDividendPicker();
       await tester.pumpAndSettle();
+      expect(find.text('添加派息记录'), findsOneWidget);
       final options = find.byType(AppOptionList);
       expect(options, findsOneWidget);
       expect(

@@ -1,5 +1,5 @@
-• Wissel van valuta en controleer de valutasymbolen vóór de bedragen en de percentages bij Analyse en Bezittingen.
-• Voer 1.23456 in in het veld ‘Nieuwste NAV’ en sla op. Bewerk de prijs opnieuw en controleer of alle cijfers behouden zijn.
+• Leg vanuit de analyse een testdividend vast. Controleer de titel bij de aandelenkeuze en op het formulier. Sla de invoer op en controleer deze.
+• Controleer de tekst en uitlijning van 1 aandeel, 100 aandelen en 0.5 aandelen in de portefeuille en de transactiegeschiedenis.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

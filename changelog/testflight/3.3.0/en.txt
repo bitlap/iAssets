@@ -1,5 +1,5 @@
-• Switch currencies and check the symbols before amounts and the percentages in Analysis and Assets.
-• Enter 1.23456 in “Latest NAV” for an asset. Save and edit it again to check that all digits are preserved.
+• Add a test dividend from Analysis. Check the title when choosing a stock and filling in the form, then save and review the record.
+• Check the wording and alignment of 1 share, 100 shares and 0.5 shares in holdings and trade records.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

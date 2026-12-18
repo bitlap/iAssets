@@ -1,5 +1,5 @@
-• Schimbați moneda și verificați simbolurile din fața sumelor și procentele din paginile de analiză și active.
-• Introduceți 1.23456 în câmpul „Cel mai recent NAV” și salvați. Redeschideți formularul și verificați dacă s-au păstrat toate cifrele.
+• Înregistrați un dividend de test din pagina de analiză. Verificați titlul la alegerea acțiunii și în formular. Salvați și verificați înregistrarea.
+• Verificați formularea și alinierea pentru 1 acțiune, 100 de acțiuni și 0.5 acțiuni în portofoliu și în istoricul tranzacțiilor.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

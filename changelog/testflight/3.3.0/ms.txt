@@ -1,5 +1,5 @@
-• Tukar mata wang dan semak simbol sebelum amaun serta peratusan pada halaman Analisis dan Aset.
-• Masukkan 1.23456 dalam medan “NAV terkini” dan simpan. Edit semula dan pastikan semua digit dikekalkan.
+• Tambah rekod dividen percubaan daripada halaman analisis. Semak tajuk semasa memilih saham dan mengisi borang. Simpan dan semak rekod.
+• Semak paparan dan penjajaran 1 saham, 100 saham dan 0.5 saham dalam pegangan dan rekod dagangan.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 
