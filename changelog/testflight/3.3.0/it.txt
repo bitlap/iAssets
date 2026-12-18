@@ -1,5 +1,5 @@
-• Cambia valuta e controlla i simboli prima degli importi e le percentuali nelle sezioni Analisi e Patrimonio.
-• Inserisci 1.23456 nel campo “Ultimo NAV” e salva. Riapri il modulo e verifica che tutte le cifre siano rimaste invariate.
+• Registra un dividendo di prova dalla pagina di analisi. Controlla il titolo nella selezione del titolo azionario e nel modulo. Salva e verifica la registrazione.
+• Controlla la dicitura e l’allineamento di 1 azione, 100 azioni e 0.5 azioni nelle posizioni e nello storico delle operazioni.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

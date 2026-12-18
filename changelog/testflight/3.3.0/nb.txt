@@ -1,5 +1,5 @@
-• Bytt valuta og sjekk valutasymboler foran beløp og prosentandeler i analysen og oversikten over eiendeler.
-• Angi 1.23456 i feltet «Siste NAV» og lagre. Rediger på nytt og kontroller at alle sifrene er bevart.
+• Registrer et utbytte som test fra analysesiden. Sjekk overskriften når du velger aksje og fyller ut skjemaet. Lagre og sjekk posten.
+• Sjekk ordlyd og justering for 1 aksje, 100 aksjer og 0.5 aksjer i beholdninger og handelshistorikk.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

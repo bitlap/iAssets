@@ -2082,7 +2082,7 @@ class AnalysisPageState extends State<AnalysisPage>
     showAppBottomSheet<void>(
       context: context,
       builder: (ctx) => AppActionSheet(
-        title: L10n.t('analysisSelectStock'),
+        title: L10n.t('dividendAddTitle'),
         child: AppOptionList(
           children: [
             for (final stock in widget.stocks)

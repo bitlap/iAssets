@@ -93,9 +93,11 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   double? get _f => _fee.text.isEmpty ? 0 : CurrencyUtil.parseInput(_fee.text);
   bool get _closed =>
       _sell && _q != null && (_q! - widget.stock.shares).abs() < 1e-9;
+  // 从公告预填的 initialDividend 仍是新增，只有 dividend 指向已保存的记录。
+  bool get _addingDividend => _dividend && widget.dividend == null;
   String get _title => _dividend
-      ? (widget.dividend == null
-            ? StockConfig.dividendTitle
+      ? (_addingDividend
+            ? StockConfig.dividendAddTitle
             : StockConfig.dividendEditTitle)
       : _closed
       ? StockConfig.opClosePosition
@@ -695,7 +697,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           loading: _saving && !_confirming,
                           autoLoading: false,
                           bgColor: AppColors.primaryButton,
-                          text: AppConfig.btnSave,
+                          text: _addingDividend
+                              ? StockConfig.dividendConfirm
+                              : AppConfig.btnSave,
                         ),
                       ),
                     ),

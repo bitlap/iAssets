@@ -387,7 +387,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             if (!mounted) return;
             _publishCommitted(committed);
             widget.onHeaderChanged?.call();
-            CenterToast.saved(context);
+            CenterToast.saved(context, message: StockConfig.dividendSuccess);
             if (ctx.mounted) Navigator.pop(ctx);
             AppReview.instance.afterSave(context, entries: stocks.length);
           } catch (error) {

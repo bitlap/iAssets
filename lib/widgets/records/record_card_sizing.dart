@@ -57,8 +57,10 @@ class RecordCardContent {
     final adjustment = record.adjustment;
     String money(double amount) =>
         CurrencyUtil.formatMoney(amount, stock.currency);
-    final shares =
-        '${CurrencyUtil.formatQuantity(adjustment?.shares ?? record.shares)}${StockConfig.stockSharesSuffix}';
+    final shares = CurrencyUtil.formatStockShares(
+      adjustment?.shares ?? record.shares,
+      sign: adjustment != null ? '' : (buy ? '+' : '-'),
+    );
     return RecordCardContent._(
       title: StockConfig.recordTitle(
         record.description,
@@ -75,9 +77,7 @@ class RecordCardContent {
           : record.amount > 0
           ? '${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatQuantity(record.shares)}'
           : '-',
-      trailing: adjustment == null
-          ? "${buy ? '+' : '-'}$shares"
-          : money(adjustment.cost),
+      trailing: adjustment == null ? shares : money(adjustment.cost),
       timestamp: timestamp,
       footer: adjustment == null && record.fee != 0
           ? "${L10n.t('sectionFee')} ${CurrencyUtil.formatFee(record.fee, stock.currency)}"
@@ -104,6 +104,10 @@ class RecordCardContent {
         accent: AppColors.amber,
         isDividend: true,
       );
+
+  bool get summaryIsShares => isAdjustment;
+  bool get trailingIsShares =>
+      !isCorporateAction && !isDividend && !isAdjustment;
 
   bool get sensitiveSummary => !isCorporateAction;
   bool get sensitiveDetail => !isCorporateAction && !isAdjustment;
@@ -172,6 +176,7 @@ class RecordCardSizing {
           card.summaryStyle,
           bodyWidth / 2,
           sensitive: card.sensitiveSummary,
+          maxLines: card.summaryIsShares ? 1 : null,
         ),
       );
       final detailHeight = math.max(
@@ -186,6 +191,7 @@ class RecordCardSizing {
           card.trailingStyle,
           half,
           sensitive: card.sensitiveTrailing,
+          maxLines: card.trailingIsShares ? 1 : null,
         ),
       );
       final footer = card.footer;

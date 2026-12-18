@@ -1,5 +1,5 @@
-• Wechsle die Währung und prüfe in der Analyse und der Vermögensübersicht die Währungssymbole vor den Beträgen und die Prozentanteile.
-• Gib 1.23456 im Feld „Neueste NAV“ ein und speichere ihn. Prüfe beim erneuten Bearbeiten, ob alle Ziffern erhalten sind.
+• Erfasse in der Analyse eine Dividende zum Testen. Prüfe die Überschrift bei der Aktienauswahl und im Formular. Speichere und prüfe den Eintrag.
+• Prüfe in den Beständen und im Handelsverlauf die Schreibweise und Ausrichtung von 1 Aktie, 100 Aktien und 0.5 Aktien.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

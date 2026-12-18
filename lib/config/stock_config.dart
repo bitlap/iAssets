@@ -52,7 +52,6 @@ class StockConfig {
   static String get stockTotalValue => L10n.t('stockTotalValue');
   static String get stockRecord => L10n.t('stockRecord');
   static String get stockMore => L10n.t('stockMore');
-  static String get stockSharesSuffix => L10n.t('stockSharesSuffix');
   static String get stockDetailTradingActivity =>
       L10n.t('stockDetailTradingActivity');
   static String get stockDetailTotalCost => L10n.t('stockDetailTotalCost');
@@ -92,7 +91,8 @@ class StockConfig {
   static String get editOverflow => L10n.t('editOverflow');
   static String get deleteConfirmContent => L10n.t('deleteConfirmContent');
 
-  // 派息对话框 文案
+  // 新增入口共用标题，已有记录的编辑标题和空状态单独处理。
+  static String get dividendAddTitle => L10n.t('dividendAddTitle');
   static String get dividendTitle => L10n.t('dividendTitle');
   static String get dividendDateLabel => L10n.t('dividendDateLabel');
   static String get dividendAmountLabel => L10n.t('dividendAmountLabel');

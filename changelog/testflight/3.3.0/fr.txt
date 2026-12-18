@@ -1,5 +1,5 @@
-• Changez de devise et vérifiez les symboles devant les montants et les pourcentages dans Analyse et Actifs.
-• Saisissez 1.23456 dans le champ « Dernière NAV » et enregistrez. Rouvrez le formulaire et vérifiez que tous les chiffres sont conservés.
+• Ajoutez un dividende de test depuis l’analyse. Vérifiez le titre lors du choix de l’action et dans le formulaire. Enregistrez et vérifiez la saisie.
+• Vérifiez le libellé et l’alignement de 1 action, 100 actions et 0.5 action dans les positions et l’historique des transactions.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

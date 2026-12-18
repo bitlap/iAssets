@@ -99,6 +99,17 @@ class CurrencyUtil {
       ? '—'
       : NumberFormat('0.####', numberLocale).format(value);
 
+  /// 仅为独立股数加单位。选择词形时使用界面上可见的数量，正负号不参与判断。
+  static String formatStockShares(double shares, {String sign = ''}) {
+    if (!shares.isFinite) return '—';
+    final number = formatQuantity(shares);
+    final count = num.parse(number).abs();
+    final text = '$sign$number';
+    // 右到左界面中将交易符号与数字作为一个从左到右的片段。
+    final label = L10n.isRtl && sign.isNotEmpty ? '\u2066$text\u2069' : text;
+    return L10n.stockShareCount(count).replaceAll('{count}', label);
+  }
+
   /// 手续费显示两到四位，沿用金额的正负号和币种前缀。
   static String formatFee(
     double value,

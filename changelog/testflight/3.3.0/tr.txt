@@ -1,5 +1,5 @@
-• Para birimini değiştirip analiz ve varlıklar sayfalarında tutarlardan önce gelen para birimi simgelerini ve yüzdeleri kontrol edin.
-• “En son NAV” alanına 1.23456 girip kaydedin. Tekrar düzenlerken tüm rakamların korunduğunu doğrulayın.
+• Analiz sayfasından deneme amaçlı bir temettü kaydı ekleyin. Hisse seçerken ve formu doldururken başlığı kontrol edin. Kaydedip kaydı inceleyin.
+• Portföyde ve işlem geçmişinde 1 hisse, 100 hisse ve 0.5 hisse ifadelerinin yazımını ve hizalamasını kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

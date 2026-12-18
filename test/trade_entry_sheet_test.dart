@@ -46,6 +46,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('编辑派息记录'), findsOneWidget);
+    expect(find.text('保存'), findsOneWidget);
+    expect(find.text('添加派息记录'), findsNothing);
     expect(
       tester.widget<TextField>(find.byType(TextField).first).controller!.text,
       '0.123456',
@@ -89,6 +92,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('添加派息记录'), findsOneWidget);
+    expect(find.text('保存记录'), findsOneWidget);
+    expect(find.text('编辑派息记录'), findsNothing);
     await tester.tap(find.byKey(const ValueKey('trade-submit')));
     await tester.pumpAndSettle();
     expect(saved, isNull);
@@ -414,6 +420,18 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        if (mode == TradeEntryMode.dividend) {
+          expect(
+            find.text(L10n.t('dividendAddTitle')),
+            findsOneWidget,
+            reason: language,
+          );
+          expect(
+            find.text(L10n.t('dividendConfirm')),
+            findsOneWidget,
+            reason: language,
+          );
+        }
         await tester.ensureVisible(
           find.byKey(const ValueKey('trade-fee-group')),
         );
