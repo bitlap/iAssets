@@ -4,7 +4,7 @@
 
 ## 版本与状态
 
-3.3.0（80）重新采集了 iPhone 和 iPad 的英文展示图，持仓股数显示完整的 share 或 shares。简中和繁中保留构建 79 的图片。三种语言沿用同一组演示数据，来源见[展示图清单](images/manifest.json)。README 和官网直接引用对应的 iPhone 图片。App Store Connect 草稿仍沿用构建 77 时的文案和图片，正式送审前需按当前版本日志和展示图重新核对。
+3.3.0（80）重新采集了 iPhone 和 iPad 的英文展示图，持仓股数显示完整的 share 或 shares。简中和繁中保留构建 79 的图片。三种语言沿用同一组演示数据，来源见[展示图清单](images/manifest.json)。README 和官网直接引用对应的 iPhone 图片。[3.3.0 商店草稿](release-checks/3.3.0-无构建-store-copy.md)已同步下表所列文案。更新说明和截图仍沿用构建 77 时的内容，正式送审前需按当前版本日志和展示图重新核对。
 
 [3.3.0（77）内测及草稿](release-checks/3.3.0-77-testflight.md)已同步持仓股息、分析标签和四页顶部币种入口。资产图显示精简后的定期收益与机构卡片金额。32 个地区的商店草稿文案、截图、审核说明和 TestFlight 共享简介已核对。营销网址指向[官网](https://bitlap.org/iAssets/)，支持网址指向 [GitHub Issues](https://github.com/bitlap/iAssets/issues)。草稿尚未送审，在售版本为 3.2.0。
 
@@ -18,9 +18,9 @@
 
 历史依据为本机 `output/release-3.0.0-55/app-info-locales-*.json` 和[3.0.0（55）发布记录](release-checks/3.0.0-55-app-store.md)，这些记录不代表当前后台状态。历史回读中，`en-US` 名称为「iAssets — 看清资产，轻松记录」，副标题为「股票基金资产一站管理」；`en-GB` 则为英文。本轮明确为两个英文 locale 准备同一套英文名称与副标题，发布时必须分别保存并回读。
 
-## 下次发布用的本地文案
+## 3.3.0 商店草稿文案
 
-以下是本地候选名称和副标题，尚未同步到 App Store Connect。其余地区沿用原名称与副标题。提交前分别核对 App 信息、版本描述和 TestFlight 共享简介。
+已回读 32 个地区的名称、副标题、描述、关键词和推广文本，160 项均与仓库一致。下表列出修改名称或副标题的地区。TestFlight 共享简介未改。
 
 | 语言 | 名称 | 副标题 |
 | --- | --- | --- |
