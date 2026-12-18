@@ -28,7 +28,7 @@ BUILD_NUMBER=2 ./scripts/release_ios.sh
 
 版本默认读取 `pubspec.yaml`，构建号读取 `+` 后缀（缺省为 `1`），可通过 `BUILD_NAME`、`BUILD_NUMBER` 覆盖。团队默认读取 `ios/Config.xcconfig`，也可指定 `APPLE_TEAM_ID`。本地和 CI 默认固定构建号。先对照后台和正在运行的任务选取未占用且递增的编号。第一段为 1 至 4 位正整数，其余最多两段，各为 0 至 99，不补零。仅本地明确需要 Xcode 上传时改号才设置 `IOS_MANAGE_BUILD_NUMBER=true`，此时本地导出编号可能与 Apple 不同，按后台实际值登记。
 
-本地自动签名和 CI 手动签名都在上传前检查锁文件、归档、dSYM 和 IPA。自动签名的中间归档可以使用开发权限，导出的 IPA 必须具有生产签名、有效描述文件和精确的 iCloud 与推送权限。脚本将本地校验信息和上传命令结果写入 `evidence.json`，另存 `SHA256SUMS`。归档、IPA、导出配置及各阶段日志默认保存在 `output/ios-releases/` 的独立目录；可用 `RELEASE_OUTPUT_DIR` 指定一个尚不存在的目录。任何阶段失败立即停止，上传成功后仍需等待 Apple 处理，不会自动提交审核或发布。
+本地自动签名和 CI 手动签名都在上传前检查锁文件、归档、dSYM 和 IPA。自动签名的中间归档可以使用开发权限，导出的 IPA 必须具有生产签名、有效描述文件和精确的 iCloud 与推送权限。脚本将本地校验信息和上传命令结果写入 `evidence.json`，另存 `SHA256SUMS`。归档、IPA、导出配置及各阶段日志默认保存在 `output/ios-releases/` 的独立目录；可用 `RELEASE_OUTPUT_DIR` 指定一个尚不存在的目录。指定该目录做预演时也会生成本地配置；实际归档须另用一个尚不存在的目录，保留预演结果。任何阶段失败立即停止，上传成功后仍需等待 Apple 处理，不会自动提交审核或发布。
 
 清理构建缓存时保留发布归档、IPA、dSYM 和验证日志。新发布默认与 `build/` 分开保存，避免 `flutter clean` 同时删除发布证据。历史版本仍可能位于 `build/ios/releases/`，清理前必须迁移并核对其归档、IPA、dSYM 和日志；也可用 `RELEASE_OUTPUT_DIR` 指定独立保存位置。编译缓存可重新生成，已上传包对应的签名归档与符号文件应单独保留。
 
