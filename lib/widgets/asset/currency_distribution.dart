@@ -1,3 +1,4 @@
+import '../stock/trading_account.dart';
 import 'package:flutter/material.dart';
 import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
@@ -154,7 +155,7 @@ class _DistributionState extends State<CurrencyDistribution> {
       DetailPanel.options([
         for (final s in group.stocks)
           DetailRow(
-            '${s.companyName} · ${s.symbol}',
+            withAccount('${s.companyName} · ${s.symbol}', s),
             money(s.totalValue, code),
             sensitive: true,
             onTap: () {

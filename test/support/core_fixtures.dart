@@ -113,6 +113,7 @@ Future<void> waitForTestCondition(
   bool Function() ready, {
   required String description,
   Duration timeout = const Duration(seconds: 10),
+  Duration pumpStep = const Duration(milliseconds: 10),
 }) async {
   final elapsed = Stopwatch()..start();
   const step = Duration(milliseconds: 10);
@@ -121,6 +122,6 @@ Future<void> waitForTestCondition(
       throw TestFailure('等待超时：$description（$timeout）');
     }
     await tester.runAsync(() => Future<void>.delayed(step));
-    await tester.pump(step);
+    await tester.pump(pumpStep);
   }
 }

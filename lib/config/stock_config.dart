@@ -170,7 +170,7 @@ class StockConfig {
   static String get recordsEmptyDivHint =>
       L10n.t('recordsEmptyDivHint').replaceAll('{action}', stockMore);
   static String get profitNoData => L10n.t('profitNoData');
-  static String get stockMarketTitle => L10n.t('stockMarketTitle');
+  static String get stockMarketTitle => L10n.t('tradingAccount');
   static String get filterMarketTitle => L10n.t('filterMarketTitle');
   static String get dragBetweenCategoriesHint =>
       L10n.t('dragBetweenCategoriesHint');

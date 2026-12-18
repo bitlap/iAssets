@@ -1,6 +1,6 @@
-• Näytä viikko napauttamalla kuukautta tai valitse kuukausi painamalla pitkään. Suodata osingot ja talletuskorot ja tarkista kuukauden tiedot ja erääntyessä käytettävissä oleva summa.
-• Vaihda vuotta ja tarkista muutos edellisvuodesta ja netto-osinko osaketta kohti. Osinkomuutoksen simulointi ei saa muuttaa kirjauksia.
+• Kirjaa sama osake eri tileille ja vertaa kuluja ja osinkoja tileittäin.
+• Valitse tili nykyiselle omistukselle. Sulje positio vain yhdellä tilillä ja tarkista historia, toinen tili ja varmuuskopiosta palautetut tiedot.
 
-Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo muodon 3 varmuuskopioita, joissa on suljettuja positioita. Ilmoitukset voivat viivästyä tai puuttua. Tarkista ja kirjaa maksut itse. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
+Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 
 https://github.com/bitlap/iAssets/issues

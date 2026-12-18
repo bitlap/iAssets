@@ -21,7 +21,7 @@ class StockCalculator {
     double netCost = 0, profitAdjustment = 0;
     // 新记录通常倒序保存；校正按创建时刻、公司行动按市场生效日回放，编辑时间不改变顺序。
     var ordered = records;
-    if (records.any((r) => r.isAdjustment || r.corporateAction != null)) {
+    if (records.any((r) => r.changesPosition || r.corporateAction != null)) {
       final indexed = records.indexed.toList()
         ..sort((a, b) {
           final date = a.$2.date.compareTo(b.$2.date);
@@ -48,6 +48,8 @@ class StockCalculator {
         if (!correction.isValid) {
           throw const FormatException('Invalid position adjustment');
         }
+        // 只修改归属的记录不能覆盖并发交易或之后补录的拆股。
+        if (correction.accountOnly) continue;
         netCost = correction.cost;
         currentShares = correction.shares;
         profitAdjustment += correction.profitChange;
@@ -119,7 +121,7 @@ class StockCalculator {
       var received = 0.0;
       final payments = <String, DividendAmounts>{};
       for (final record
-          in dividendRecords?[stock.symbol] ?? const <DividendRecord>[]) {
+          in dividendRecords?[stock.positionKey] ?? const <DividendRecord>[]) {
         if (record.date.isAfter(now)) continue;
         final amount = record.afterTaxAmount;
         final converted = CurrencyUtil.convertCurrency(
@@ -172,7 +174,7 @@ class StockCalculator {
         closedPositionPL += pl;
       }
 
-      final records = operationRecords[stock.symbol] ?? [];
+      final records = operationRecords[stock.positionKey] ?? [];
       final stats = calculateRecordStats(records);
       totalSellAmount += CurrencyUtil.convertCurrency(
         stats.totalSellAmount,
@@ -235,7 +237,7 @@ class StockCalculator {
             sum +
             CurrencyUtil.convertCurrency(
               calculateRecordStats(
-                records[stock.symbol] ?? [],
+                records[stock.positionKey] ?? [],
               ).profitAdjustment,
               stock.currency,
               currency,
@@ -418,11 +420,11 @@ class StockCalculator {
     double totalCost = 0;
     double totalMarketValue = 0;
     for (final stock in stocks) {
-      final divs = dividendRecords[stock.symbol] ?? [];
+      final divs = dividendRecords[stock.positionKey] ?? [];
       if (divs.isEmpty) continue;
       final item = calculateDividendItem(
         stock,
-        operationRecords[stock.symbol] ?? [],
+        operationRecords[stock.positionKey] ?? [],
         divs,
         year: year,
       );

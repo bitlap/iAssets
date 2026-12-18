@@ -111,7 +111,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final title = tester.getRect(find.text(L10n.t('cryptoConnections')));
+        final title = tester.getRect(find.text(L10n.t('tradingAccount')));
         if (width == 1024 && scale == 1) {
           final first = find.byKey(const ValueKey('account-option-one'));
           expect(tester.getRect(first).right, lessThanOrEqualTo(width / 2));
@@ -411,9 +411,7 @@ void main() {
 
       void expectAccountContentSpacing() {
         final heading = tester.getRect(find.byType(PortfolioSectionHeading));
-        final headingText = tester.getRect(
-          find.text(L10n.t('cryptoConnections')),
-        );
+        final headingText = tester.getRect(find.text(L10n.t('tradingAccount')));
         expect(heading.height, closeTo(headingText.height, .01));
         expect(heading.left, 16);
         expect(headingText.center.dy, closeTo(heading.center.dy, .01));
@@ -904,19 +902,21 @@ void main() {
         expect(optionRect.left, greaterThanOrEqualTo(0));
         expect(optionRect.right, lessThanOrEqualTo(320));
         final menuRect = tester.getRect(
-          find.ancestor(of: option, matching: find.byType(ClipRRect)).first,
+          find
+              .ancestor(of: option, matching: find.byType(IntrinsicWidth))
+              .first,
         );
         expect(menuRect.left, greaterThanOrEqualTo(fieldRect.left - 1));
         expect(menuRect.right, lessThanOrEqualTo(fieldRect.right + 1));
+        expect(menuRect.overlaps(fieldRect), isFalse);
         expect(
           tester
-              .widget<DropdownButton<String>>(
-                find.descendant(
-                  of: filterField,
-                  matching: find.byType(DropdownButton<String>),
-                ),
+              .widget<Material>(
+                find
+                    .ancestor(of: option, matching: find.byType(Material))
+                    .first,
               )
-              .dropdownColor,
+              .color,
           AppColors.surfaceMenu,
         );
         expect(tester.takeException(), isNull);

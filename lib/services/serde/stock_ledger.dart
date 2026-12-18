@@ -10,12 +10,18 @@ import 'replicated_document.dart';
 class StockLedger {
   static Set<String> deficits(Map<String, Object?> entities) {
     final snapshot = StockSnapshot.fromEntities(entities);
+    final identities = <(String, String?)>{};
+    for (final stock in snapshot.stocks) {
+      if (!identities.add((stock.symbol, stock.institutionId))) {
+        throw const StockTradeConflictException();
+      }
+    }
     return {
       for (final stock in snapshot.stocks)
         if (StockCalculator.calculateRecordStats(
-          snapshot.operations[stock.symbol] ?? [],
+          snapshot.operations[stock.positionKey] ?? [],
         ).hasShareDeficit)
-          stock.symbol,
+          stock.positionKey,
     };
   }
 
@@ -103,7 +109,9 @@ class StockLedger {
         if (previous.containsKey(key)) continue;
         // 归档依据打开交易表单时的账本。期间如有交易或股息写入，先重新加载。
         final stock = ((desired[key] as Map)['data'] as Map)['stock'] as Map;
-        final symbol = Uri.encodeComponent(stock['symbol'] as String);
+        final symbol = Uri.encodeComponent(
+          (stock['positionId'] ?? stock['symbol']) as String,
+        );
         bool belongs(String id) =>
             id.startsWith('operation/$symbol/') ||
             id.startsWith('dividend/$symbol/');
@@ -133,7 +141,7 @@ class StockLedger {
         (data['corporateAction'] as Map).cast<String, dynamic>(),
       );
       final symbol = (entry.value as Map)['symbol'];
-      final matches = current.stocks.where((s) => s.symbol == symbol);
+      final matches = current.stocks.where((s) => s.positionKey == symbol);
       if (matches.length != 1) throw const StockTradeConflictException();
       final stock = matches.single;
       final rows = current.operations[symbol] ?? [];

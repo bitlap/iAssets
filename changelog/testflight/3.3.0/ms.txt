@@ -1,6 +1,6 @@
-• Ketik bulan untuk melihat minggu atau tekan lama untuk memilih bulan. Tapis dividen dan faedah deposit, kemudian semak butiran bulanan dan dana yang tersedia pada tarikh matang.
-• Tukar tahun dan semak perubahan berbanding tahun lalu serta dividen bersih sesaham. Pastikan simulasi perubahan dividen tidak mengubah rekod.
+• Rekod saham yang sama dalam beberapa akaun dan bandingkan kos serta dividen mengikut akaun.
+• Tetapkan akaun untuk pegangan sedia ada. Tutup posisi dalam satu akaun sahaja dan semak sejarah, akaun lain serta data yang dipulihkan daripada sandaran.
 
-Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
+Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 
 https://github.com/bitlap/iAssets/issues

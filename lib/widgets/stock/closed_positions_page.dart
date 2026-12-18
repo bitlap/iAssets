@@ -1,3 +1,4 @@
+import 'trading_account.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -31,20 +32,24 @@ class ClosedPositionsPage extends StatefulWidget {
   final List<ClosedPosition> Function() positions;
   final bool Function(StockModel) canOpen, canEdit;
   final bool Function(String) held;
+  final List<StockModel> Function()? holdings;
   final Future<ClosedPosition?> Function(ClosedPosition, List<DividendRecord>?)
   onChange;
   final Future<void> Function(ClosedPosition, StockModel, OperationRecord)
   onOpen;
 
+  final String? initialAccount;
   final VoidCallback? onInlineReopen;
 
   const ClosedPositionsPage({
     this.onInlineReopen,
+    this.initialAccount,
     super.key,
     required this.positions,
     required this.canOpen,
     required this.canEdit,
     required this.held,
+    this.holdings,
     required this.onChange,
     required this.onOpen,
   });
@@ -53,7 +58,17 @@ class ClosedPositionsPage extends StatefulWidget {
 }
 
 class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
+  late String? _account = widget.initialAccount;
   String? _market;
+  @override
+  void didUpdateWidget(ClosedPositionsPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialAccount != oldWidget.initialAccount) {
+      _account = widget.initialAccount;
+      _market = null;
+    }
+  }
+
   int _days = 0;
   String _query = '';
 
@@ -88,10 +103,21 @@ class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
   @override
   Widget build(BuildContext context) {
     final all = widget.positions();
-    final markets = all.map((p) => p.stock.marketType).toSet();
+    // 不能只从当前持仓取选项。已清仓的账户仍可单独查看其历史。
+    final accounts = [
+      for (final p in all) p.stock,
+      ...?widget.holdings?.call(),
+    ];
+    final account = accounts.any((s) => (s.institutionId ?? '') == _account)
+        ? _account
+        : null;
+    final scoped = all.where(
+      (p) => account == null || (p.stock.institutionId ?? '') == account,
+    );
+    final markets = scoped.map((p) => p.stock.marketType).toSet();
     final market = markets.contains(_market) ? _market : null;
     final cutoff = DateTime.now().subtract(Duration(days: _days));
-    final items = all.where((p) {
+    final items = scoped.where((p) {
       final s = p.stock;
       return (market == null || s.marketType == market) &&
           (_days == 0 || !p.sale.date.isBefore(cutoff)) &&
@@ -100,6 +126,7 @@ class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
             s.companyName,
             s.originalCompanyName,
             ?s.englishName,
+            accountName(s.institutionId),
           ].any((v) => v.toLowerCase().contains(_query));
     }).toList();
     final embedded = widget.onInlineReopen != null;
@@ -124,6 +151,15 @@ class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
                     onChanged: (v) =>
                         setState(() => _query = v.trim().toLowerCase()),
                   ),
+                  if (accounts.any((s) => s.institutionId != null))
+                    TradingAccountFilter(
+                      value: account,
+                      holdings: accounts,
+                      onChanged: (value) => setState(() {
+                        _account = value;
+                        _market = null;
+                      }),
+                    ),
                   Row(
                     spacing: AppLayout.sectionGap,
                     children: [
@@ -258,11 +294,37 @@ class _HistoryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppLayout.listItemGap,
                 children: [
-                  Text(
-                    s.companyName,
-                    style: TextStyles.subtitle,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: [
+                      Text(
+                        s.companyName,
+                        style: TextStyles.subtitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (s.institutionId != null)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 1,
+                              height: 12,
+                              color: AppColors.separator,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: TradingAccountLabel(
+                                s.institutionId,
+                                size: 16,
+                                style: TextStyles.caption,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
                   ),
                   Text(
                     '${s.symbol} · ${s.currency}',
@@ -325,8 +387,14 @@ class _HistoryCard extends StatelessWidget {
                       : Row(
                           spacing: 8,
                           children: [
-                            Expanded(flex: 5, child: identity),
-                            Expanded(flex: 7, child: amounts),
+                            Expanded(
+                              flex: s.institutionId == null ? 5 : 7,
+                              child: identity,
+                            ),
+                            Expanded(
+                              flex: s.institutionId == null ? 7 : 5,
+                              child: amounts,
+                            ),
                           ],
                         ),
                 ),
@@ -394,7 +462,8 @@ class _DetailState extends State<_Detail> {
           await _change([r, ..._position.dividends]);
           if (ctx.mounted) Navigator.pop(ctx, true);
         },
-        onTrade: (price, shares, fee, currency) async {
+        holdings: widget.history.holdings?.call() ?? const [],
+        onOpen: (price, shares, fee, currency, account) async {
           final record = OperationRecord(
             date: DateTime.now(),
             type: StockConfig.opBuyType,
@@ -406,11 +475,13 @@ class _DetailState extends State<_Detail> {
           );
           await widget.history.onOpen(
             _position,
-            s.copyWith(
-              currency: currency,
-              currentPrice: price,
-              changePercent: 0,
-            ),
+            s
+                .copyWith(
+                  currency: currency,
+                  currentPrice: price,
+                  changePercent: 0,
+                )
+                .openIn(account, separate: widget.history.held(s.symbol)),
             record,
           );
           if (ctx.mounted) Navigator.pop(ctx, true);
@@ -431,7 +502,7 @@ class _DetailState extends State<_Detail> {
       builder: (ctx) => AppActionSheet(
         title: L10n.t('closedDetails'),
         subtitle:
-            '${_position.stock.symbol} · ${AppDateTime.timestamp(_position.sale.date, seconds: true)}',
+            '${withAccount(_position.stock.symbol, _position.stock)} · ${AppDateTime.timestamp(_position.sale.date, seconds: true)}',
         child: AppSheetAction(
           icon: Icons.delete_outline,
           title: AppConfig.btnDelete,
@@ -477,7 +548,8 @@ class _DetailState extends State<_Detail> {
   Widget build(BuildContext context) {
     final p = _position;
     final s = p.stock;
-    final held = widget.history.held(s.symbol);
+    final held =
+        widget.history.holdings == null && widget.history.held(s.symbol);
     final totals = <String, double>{};
     for (final d in p.dividends.where((d) => !d.date.isAfter(DateTime.now()))) {
       totals[d.currency] = (totals[d.currency] ?? 0) + d.afterTaxAmount;
@@ -510,7 +582,7 @@ class _DetailState extends State<_Detail> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
           children: [
-            StockEntryHeader(stock: s, showShares: false),
+            StockEntryHeader(stock: s, showShares: false, showAccount: false),
             const SizedBox(height: AppLayout.sectionGap),
             Container(
               decoration: BoxDecoration(
@@ -525,6 +597,10 @@ class _DetailState extends State<_Detail> {
                   Text(L10n.t('closedNet'), style: TextStyles.body13Grey),
                   SensitiveText(p.money(p.net), style: TextStyles.amountLarge),
                   const AppDivider(),
+                  _line(
+                    'tradingAccount',
+                    TradingAccountLabel(s.institutionId, end: true),
+                  ),
                   _line(
                     'openedDate',
                     Text(

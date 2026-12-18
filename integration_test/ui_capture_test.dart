@@ -289,6 +289,8 @@ void main() {
           onAdd: () {},
           onReduce: () {},
           onDividend: () {},
+          onAdjust: () {},
+          onChangeAccount: () {},
           onDelete: () {},
         ),
       );

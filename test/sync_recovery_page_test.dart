@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:assets/config/institution.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/serde/atomic_document.dart';
@@ -347,7 +348,7 @@ void main() {
         base.pending.clear();
         base.conflicts.clear();
         final id = 'stock/TEST';
-        Map<String, Object?> changed(double shares) {
+        Map<String, Object?> changed(double shares, String account) {
           final entity = (base.visible[id] as Map).cast<String, dynamic>();
           return {
             ...base.visible,
@@ -356,6 +357,7 @@ void main() {
               'data': {
                 ...(entity['data'] as Map).cast<String, dynamic>(),
                 'shares': shares,
+                'institutionId': account,
               },
             },
           };
@@ -364,8 +366,10 @@ void main() {
         await file.locked(
           () => file.write(
             base
-                .apply('deviceA', base.visible, changed(999))
-                .merge(base.apply('deviceB', base.visible, changed(888)))
+                .apply('deviceA', base.visible, changed(999, 'IBKR'))
+                .merge(
+                  base.apply('deviceB', base.visible, changed(888, 'FUTU')),
+                )
                 .toJson(),
           ),
         );
@@ -382,6 +386,9 @@ void main() {
       expect(find.text(L10n.t('syncStockRecoveryNotice')), findsNWidgets(2));
       expect(find.text('999'), findsNothing);
       expect(find.text('888'), findsNothing);
+      for (final id in ['IBKR', 'FUTU']) {
+        expect(find.textContaining(Institution.label(id)), findsWidgets);
+      }
       expect(find.text('10'), findsNWidgets(2));
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());

@@ -3,7 +3,7 @@ iAssets: Dine eiendeler
 Hvor mye venter du i utbytte og renter denne måneden? Se aksjer, fond, kontanter og innskudd i ønsket valuta.
 
 Aksjer, fond og ETF-er
-• Finn aksjer, fond og ETF-er i flere markeder. Registrer kjøp og salg, se gevinst og tap atskilt fra nettoutbytte og følg aksjesplitter og spleiser. Se handler og utbytte også etter at du har solgt hele beholdningen.
+• Finn aksjer, fond og ETF-er i flere markeder. Registrer kjøp og salg, se gevinst og tap atskilt fra nettoutbytte og følg aksjesplitter og spleiser. Se handler og utbytte også etter at du har solgt hele beholdningen. Registrer samme aksje på flere kontoer og sammenlign kostnader og utbytte per konto.
 
 Inntektskalender
 • Sammenlign forventet utbytte og renter på fastrenteinnskudd med beløpene du registrerer manuelt. Se gjennomsnittet per måned og sammenlign samme periode på tvers av år.

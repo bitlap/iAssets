@@ -2,6 +2,7 @@ import '../services/serde/closed_position.dart';
 import '../utils/currency_util.dart';
 import '../models/corporate_action.dart';
 import 'stock/corporate_action_sheet.dart';
+import 'stock/trading_account.dart';
 import 'stock/stock_logo.dart';
 import '../config/app_config.dart';
 import '../models/asset_category.dart';
@@ -89,7 +90,9 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         }
         _stockCurrencies
           ..clear()
-          ..addAll({for (final stock in stocks) stock.symbol: stock.currency});
+          ..addAll({
+            for (final stock in stocks) stock.positionKey: stock.currency,
+          });
       }
       if (mounted) {
         setState(() {
@@ -240,6 +243,15 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     return _scope(conflict.scope);
   }
 
+  String _positionLabel(String key) {
+    final stock = _stockState?.stocks
+        .where((s) => s.positionKey == key)
+        .firstOrNull;
+    return stock == null
+        ? key.replaceFirst(RegExp(r'::[0-9a-f]{32}$'), '')
+        : withAccount(stock.symbol, stock);
+  }
+
   Widget _preview(
     Map<String, dynamic> version, {
     String? settingKey,
@@ -252,7 +264,8 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     var value = raw is Map && raw['data'] is Map
         ? {
             ...(raw['data'] as Map),
-            if (raw['symbol'] is String) 'symbol': raw['symbol'],
+            if (raw['symbol'] is String)
+              'symbol': _positionLabel(raw['symbol'] as String),
             if ((raw['data'] as Map)['currency'] == null &&
                 _stockCurrencies[raw['symbol']] != null)
               'currency': _stockCurrencies[raw['symbol']],
@@ -280,7 +293,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         spacing: AppLayout.listItemGap,
         children: [
           Text(
-            '${position.stock.companyName} · ${AppDateTime.timestamp(position.sale.date, seconds: true)}',
+            '${withAccount(position.stock.companyName, position.stock)} · ${AppDateTime.timestamp(position.sale.date, seconds: true)}',
             style: TextStyles.body13,
           ),
           SensitiveText(
@@ -315,7 +328,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       value = {
         ...value,
         'shares': projected.shares,
-        'companyName': projected.companyName,
+        'companyName': withAccount(projected.companyName, projected),
       };
     }
     final fields = {
@@ -628,6 +641,12 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     _ => Icons.settings_outlined,
   };
 
+  String _stockLabel(Map<dynamic, dynamic> stock) {
+    final symbol = stock['symbol'] as String;
+    final id = stock['institutionId'];
+    return id is String ? '$symbol · ${accountName(id)}' : symbol;
+  }
+
   String _recordName(SyncConflict conflict) {
     if (conflict.scope == 'settings') return _conflictTitle(conflict);
     if (conflict.scope == 'profits') {
@@ -642,11 +661,14 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       if (raw is Map) {
         final data = raw['data'] is Map ? raw['data'] as Map : raw;
         if (data['stock'] is Map) {
-          return (data['stock'] as Map)['symbol'] as String;
+          final stock = data['stock'] as Map;
+          return _stockLabel(stock);
         }
         if (data['name'] is String) return data['name'] as String;
-        if (raw['symbol'] is String) return raw['symbol'] as String;
-        if (data['symbol'] is String) return data['symbol'] as String;
+        if (raw['symbol'] is String) {
+          return _positionLabel(raw['symbol'] as String);
+        }
+        if (data['symbol'] is String) return _stockLabel(data);
         for (final key in ['after', 'before']) {
           if (data[key] is Map && (data[key] as Map)['name'] is String) {
             return (data[key] as Map)['name'] as String;

@@ -1,3 +1,5 @@
+import 'package:assets/services/serde/closed_position.dart';
+import 'package:assets/widgets/stock/trading_account.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
@@ -39,6 +41,64 @@ void main() {
   setUpAll(() async {
     final directory = await initializeTestStorage();
     addTearDown(() => directory.delete(recursive: true));
+  });
+  testWidgets('平仓列表继承交易账户，历史机构、未指定和详情可独立查看', (t) async {
+    L10n.applyLanguage('zh');
+    final items = [
+      for (final id in ['IBKR', 'FUTU', null])
+        () {
+          final p = cycle();
+          return ClosedPosition(
+            stock: p.stock.openIn(id),
+            operations: p.operations,
+            dividends: p.dividends,
+          );
+        }(),
+    ];
+    await t.pumpWidget(
+      host(
+        ClosedPositionsPage(
+          positions: () => items,
+          initialAccount: 'IBKR',
+          holdings: () => [stock().openIn('IBKR')],
+          held: (_) => false,
+          canEdit: (_) => true,
+          canOpen: (_) => true,
+          onChange: (_, _) async => fail('unexpected change'),
+          onOpen: (_, _, _) async => fail('unexpected reopen'),
+        ),
+        Brightness.light,
+      ),
+    );
+    await t.pumpAndSettle();
+    final filter = find.byType(TradingAccountFilter);
+    expect(t.widget<TradingAccountFilter>(filter).value, 'IBKR');
+    expect(find.text('TEST company'), findsOneWidget);
+    await t.tap(filter);
+    await t.pumpAndSettle();
+    await t.tap(find.text(accountName('FUTU')).last);
+    await t.pumpAndSettle();
+    expect(t.widget<TradingAccountFilter>(filter).value, 'FUTU');
+    final label = find.text(accountName('FUTU')).last;
+    expect(
+      t.getTopLeft(label).dx,
+      greaterThan(t.getTopLeft(find.text('TEST company')).dx),
+    );
+    expect(find.text('TEST · USD'), findsOneWidget);
+    await t.tap(find.text('TEST company'));
+    await t.pumpAndSettle();
+    expect(find.text(L10n.t('tradingAccount')), findsOneWidget);
+    expect(find.text(accountName('FUTU')), findsOneWidget);
+    Navigator.of(t.element(find.text(L10n.t('closedDetails')))).pop();
+    await t.pumpAndSettle();
+    for (final id in ['', null]) {
+      t.widget<TradingAccountFilter>(filter).onChanged(id);
+      await t.pumpAndSettle();
+      expect(find.text('TEST company'), findsNWidgets(id == null ? 3 : 1));
+    }
+    await t.enterText(find.byType(TextField), accountName('IBKR'));
+    await t.pumpAndSettle();
+    expect(find.text('TEST company'), findsOneWidget);
   });
   for (final theme in Brightness.values) {
     testWidgets('$theme 平仓历史为空仍可搜索和切换筛选', (tester) async {
@@ -421,11 +481,8 @@ void main() {
     Future<void> choose(Finder field, String label) async {
       await tester.tap(field);
       await tester.pumpAndSettle();
-      // 顶部下拉菜单会滚到已选市场，切回全部时先滚到首项。
-      if (label == StockConfig.dividendAllMarkets) {
-        await tester.drag(find.byType(ListView).last, const Offset(0, 250));
-        await tester.pumpAndSettle();
-      }
+      await tester.ensureVisible(find.text(label).last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text(label).last);
       await tester.pumpAndSettle();
     }

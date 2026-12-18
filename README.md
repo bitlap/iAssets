@@ -22,7 +22,7 @@ iAssets is an open-source personal asset tracker for iPhone and iPad. Bring stoc
 
 ## Features
 
-- **Track stock holdings** — Record trades across markets, adjust shares and costs, and review P&L charts and [corporate actions](docs/corporate-actions.md). Closed positions keep their trade, dividend and P&L history. Buying again starts a new position.
+- **Track stock holdings** — Record the same stock in different trading accounts. Compare costs, dividends and closed positions by account, and review P&L charts and [corporate actions](docs/corporate-actions.md). Closed positions keep their trade, dividend and P&L history. Buying again starts a new position.
 - **Plan income** — Review dividends and deposit interest in the [income calendar](docs/dividend-analysis.md). Estimate cash available at maturity and see how changes in share counts, dividends per share and interest affect income year over year.
 - **View Binance balances** — Connect a read-only API to view spot, futures and lead trader assets. Credentials stay in the device Keychain, excluded from sync and exports. The app does not execute trades or transfers.
 - **Manage cash and deposits** — Track cash, deposits, investment products and custom categories. Optionally label each asset with a bank, wallet or securities firm. Review [monthly and maturity interest](docs/asset-categories.md#定期收益) and set [maturity reminders](docs/asset-categories.md#到期提醒). With notifications enabled, the default is 9 am three days before maturity. Auto-renewing deposits are excluded by default.
@@ -32,7 +32,9 @@ Data is stored locally, with optional iCloud sync for stocks (including custom i
 
 Update all devices before [syncing](docs/sync-storage.md). Restoring [backups with closed positions](docs/sync-storage.md#旧版与备份) requires version 3.1.0 or later.
 
-The free plan supports 3 stocks, 3 categories containing assets, and 3 assets per category. Pro unlocks unlimited entries, crypto, import/export and custom stocks. See [Pro details](docs/pro.md). The app is available outside mainland China.
+Update all synced devices before assigning trading accounts. Older builds cannot import format 4 backups.
+
+The free plan supports 3 open stock positions across accounts, 3 categories containing assets, and 3 assets per category. Pro unlocks unlimited entries, crypto, import/export and custom stocks. See [Pro details](docs/pro.md). The app is available outside mainland China.
 
 Quotes, exchange rates and corporate action announcements may be delayed or missing. Confirm stock splits and reverse splits before applying them. Record dividend payments manually. Holdings P&L excludes dividends and fully closed positions. If you keep the proceeds of a sale, add them as a separate cash asset. See [analysis and data sources](docs/dividend-analysis.md).
 

@@ -11,6 +11,8 @@ import 'pro_service.dart';
 import 'backup_export_policy.dart';
 import '../services/serde/converters.dart';
 import 'serde/closed_position.dart';
+import 'serde/stock_ledger.dart';
+import 'serde/stock_snapshot.dart';
 import 'serde/replicated_document.dart';
 import 'serde/reliable_profit_store.dart';
 
@@ -19,7 +21,18 @@ import 'serde/reliable_profit_store.dart';
 class BackupService {
   BackupService._();
 
-  static const int _backupVersion = 3;
+  static const int _backupVersion = 4;
+
+  // 旧客户端按代码归并持仓。即使已清除归属，仍须保留独立键和历史变更。
+  static bool _usesAccounts(StockSnapshot snapshot) =>
+      [
+        ...snapshot.stocks,
+        ...snapshot.closed.map((p) => p.stock),
+      ].any((s) => s.positionId != null || s.institutionId != null) ||
+      [
+        ...snapshot.operations.values,
+        ...snapshot.closed.map((p) => p.operations),
+      ].any((rows) => rows.any((r) => r.adjustment?.accountChanged == true));
 
   /// 导出支持备份的数据为统一 JSON Map，须先通过 Pro 权益检查。
   static Future<Map<String, dynamic>> exportAll() => _snapshot(rollback: false);
@@ -37,7 +50,11 @@ class BackupService {
     if (!rollback) _dailyOnly(recovery);
 
     return {
-      'version': snapshot.closed.isEmpty ? 2 : _backupVersion,
+      'version': _usesAccounts(snapshot)
+          ? 4
+          : snapshot.closed.isEmpty
+          ? 2
+          : 3,
       'closedPositions': snapshot.closed.map((p) => p.toJson()).toList(),
       'exportedAt': DateTime.now().toIso8601String(),
       'appVersion': AppConfig.appVersion,
@@ -125,7 +142,7 @@ class BackupService {
     ProService.instance.requirePro();
     try {
       final version = data['version'] as int?;
-      if (version == null || version > _backupVersion) {
+      if (version == null || version < 1 || version > _backupVersion) {
         debugPrint('[Backup] ===> 不支持的备份版本: $version');
         if (throwOnError) {
           throw const FormatException('Unsupported backup version');
@@ -140,7 +157,7 @@ class BackupService {
                 ClosedPosition.fromJson((item as Map).cast<String, dynamic>()),
           )
           .toList();
-      if ((version == 3 && closed == null) ||
+      if ((version >= 3 && closed == null) ||
           (closed != null &&
               closed.map((p) => p.id).toSet().length != closed.length)) {
         throw const FormatException('Invalid closed positions');
@@ -170,6 +187,33 @@ class BackupService {
                   .map((r) => (r as Map).cast<String, dynamic>())
                   .toList(),
             );
+
+      // 分账户备份是完整账本，不能把缺失的分组与本机旧记录拼接。
+      if (version == 4 &&
+          (importedStocks == null ||
+              importedOperations == null ||
+              importedDividends == null)) {
+        throw const FormatException('Incomplete account backup');
+      }
+      final incoming = StockSnapshot(
+        importedStocks ?? const [],
+        importedOperations ?? const {},
+        importedDividends ?? const {},
+        closed: closed ?? const [],
+      );
+      if (version < 4 && _usesAccounts(incoming)) {
+        throw const FormatException('Invalid account backup version');
+      }
+      if (version == 4) {
+        final keys = incoming.stocks.map((s) => s.positionKey).toSet();
+        if (![
+          ...incoming.operations.keys,
+          ...incoming.dividends.keys,
+        ].every(keys.contains)) {
+          throw const FormatException('Unknown position in account backup');
+        }
+        StockLedger.validate(incoming.entities);
+      }
 
       final importedAssets = data['assets'] == null
           ? null

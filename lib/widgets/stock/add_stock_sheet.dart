@@ -1,3 +1,5 @@
+import '../../models/stock_model.dart';
+import 'trading_account.dart';
 import '../../utils/custom_stock_image.dart';
 import '../common/app_borders.dart';
 import '../common/app_option_tile.dart';
@@ -24,6 +26,7 @@ enum AddStockMethod { search, custom }
 class CustomStockDraft {
   final String companyName;
   final String stockCode;
+  final String? institutionId;
   final double shares;
   final double currentPrice;
   final String currency;
@@ -32,6 +35,7 @@ class CustomStockDraft {
   const CustomStockDraft({
     required this.companyName,
     required this.stockCode,
+    this.institutionId,
     required this.shares,
     required this.currentPrice,
     required this.currency,
@@ -68,7 +72,8 @@ Future<CustomStockDraft?> showCustomStockSheet(
   BuildContext context, {
   required String initialCurrency,
   Future<void> Function(CustomStockDraft)? onSave,
-  required Set<String> existingSymbols,
+  Set<String> existingSymbols = const {},
+  List<StockModel> holdings = const [],
 }) {
   return showModalBottomSheet<CustomStockDraft>(
     context: context,
@@ -80,6 +85,7 @@ Future<CustomStockDraft?> showCustomStockSheet(
       initialCurrency: initialCurrency,
       onSave: onSave,
       existingSymbols: existingSymbols,
+      holdings: holdings,
     ),
   );
 }
@@ -121,11 +127,13 @@ class _CustomStockSheet extends StatefulWidget {
   final String initialCurrency;
   final Future<void> Function(CustomStockDraft)? onSave;
   final Set<String> existingSymbols;
+  final List<StockModel> holdings;
 
   const _CustomStockSheet({
     required this.initialCurrency,
     this.onSave,
     required this.existingSymbols,
+    required this.holdings,
   });
 
   @override
@@ -133,6 +141,9 @@ class _CustomStockSheet extends StatefulWidget {
 }
 
 class _CustomStockSheetState extends State<_CustomStockSheet> {
+  String? _account;
+  bool get _duplicate =>
+      positionExists(widget.holdings, _codeController.text, _account);
   bool _saving = false;
   final _nameController = TextEditingController();
   final _codeController = TextEditingController();
@@ -163,7 +174,8 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     final code = _codeController.text.trim().toUpperCase();
     final shares = CurrencyUtil.parseInput(_sharesController.text);
     final price = CurrencyUtil.parseInput(_priceController.text);
-    return !_saving &&
+    return !_duplicate &&
+        !_saving &&
         !_pickingImage &&
         _nameController.text.trim().isNotEmpty &&
         code.isNotEmpty &&
@@ -281,6 +293,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
     final draft = CustomStockDraft(
       companyName: name,
       stockCode: code,
+      institutionId: _account,
       shares: shares,
       currentPrice: price,
       currency: _currency,
@@ -318,6 +331,14 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
                   _buildImagePicker(),
                   const SizedBox(height: AppFormSpacing.section),
                   _buildIdentityFields(),
+                  const SizedBox(height: AppFormSpacing.field),
+                  TradingAccountField(
+                    value: _account,
+                    holdings: widget.holdings,
+                    symbol: _codeController.text.toUpperCase(),
+                    duplicate: _duplicate,
+                    onChanged: (v) => setState(() => _account = v),
+                  ),
                   const SizedBox(height: AppFormSpacing.field),
                   AppNumberField(
                     controller: _sharesController,

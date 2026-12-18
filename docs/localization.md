@@ -14,6 +14,10 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 ## 金融术语依据
 
+2026-12-18 股票卡片操作 `opChangeSecuritiesAccount` 按产品指定使用「修改证券账户」，只改变持仓的机构归属。英文 Change brokerage account 沿用 [Fidelity 证券账户介绍](https://www.fidelity.com/investing/brokerage-account) 的 Brokerage Account。股票与数字币列表的共用标题仍为「交易账户」。其余语言为本应用菜单译文，未逐语种核对机构官网。
+
+2026-12-18 新增共用界面字段 `tradingAccount`。简中按产品约定使用「交易账户」。英文采用 Trading account，参照 [IBKR 账户说明](https://www.interactivebrokers.com/support/faq/content/ib-australia-account-types-product-1117409435) 中的 Trading Account。[币安演示交易说明](https://www.binance.com/en-NG/learn/binance-demo-trading) 分列 Spot 和 Futures Accounts。这里的标题用于股票机构归属和数字币账户筛选，不改变产品名称、账户权限或现货及合约分类。其余语言为应用界面译文，未逐语种取得机构官方译名。
+
 数字币以币安官方帮助中心、交易界面及API字段定义为主要依据；OKX、Bybit专属账户和产品名称再核对各自官方文档。股票以Yahoo Finance帮助中心及证券交易所、券商等金融机构的术语为依据。不得用普通词典的字面含义替换行业惯用词，也不得因为界面中出现英文就认定漏译。修改须记录术语、目标语言、实际读取的来源正文、对应字段及理由。
 
 英文合约方向保留 **Long / Short**，它们是标准交易术语，不是待翻译的“长／短”。其他语言采用对应金融语境的惯用表达；不能一律强制翻译，也不能一律替换成英文。官方页面URL含目标语言但正文回退英文时，只能作为英文依据，不能标记为已核对目标语言译文。未取得来源的项目保留待核对状态，不根据AI判断批量改写。

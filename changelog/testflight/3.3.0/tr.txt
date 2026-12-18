@@ -1,6 +1,6 @@
-• Haftayı görmek için aya dokunun, ay seçmek için basılı tutun. Temettüleri ve mevduat faizlerini filtreleyip aylık ayrıntıları ve vade sonunda kullanılabilir tutarı kontrol edin.
-• Yılı değiştirip geçen yıla göre değişimi ve hisse başına net temettüyü kontrol edin. Temettü değişikliği simülasyonu kayıtları değiştirmemeli.
+• Aynı hisseyi farklı hesaplarda kaydedin ve maliyetleri ve temettüleri hesap bazında karşılaştırın.
+• Mevcut pozisyona bir hesap atayın. Pozisyonu tek bir hesapta kapatın ve geçmişi, diğer hesabı ve yedekten geri yüklenen verileri kontrol edin.
 
-Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler kapanan pozisyonlar içeren biçim 3 dosyalarını alamaz. Duyurular gecikebilir veya eksik olabilir. Ödemeleri doğrulayıp elle girin. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
+Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 
 https://github.com/bitlap/iAssets/issues

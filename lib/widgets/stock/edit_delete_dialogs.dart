@@ -1,3 +1,4 @@
+import '../stock/trading_account.dart';
 import 'dart:async';
 import '../../l10n/l10n.dart';
 import '../common/app_option_tile.dart';
@@ -80,6 +81,7 @@ Future<bool> confirmStockDeletion(
   final identity = {
     stock.companyName.trim(),
     stock.symbol,
+    if (stock.institutionId != null) accountName(stock.institutionId),
   }.where((value) => value.isNotEmpty).join(' · ');
   final body = TextStyles.subtitleRegular.copyWith(height: 1.4);
   return ConfirmDeleteDialog.show(
@@ -127,6 +129,7 @@ class MoreOptionsDialog extends StatelessWidget {
   final VoidCallback onDelete;
   final VoidCallback onDividend;
   final VoidCallback? onAdjust;
+  final VoidCallback onChangeAccount;
 
   const MoreOptionsDialog({
     super.key,
@@ -136,6 +139,7 @@ class MoreOptionsDialog extends StatelessWidget {
     required this.onDelete,
     required this.onDividend,
     this.onAdjust,
+    required this.onChangeAccount,
   });
 
   @override
@@ -147,7 +151,10 @@ class MoreOptionsDialog extends StatelessWidget {
 
     return AppActionSheet(
       title: StockConfig.stockMore,
-      subtitle: '${stock.companyName} · ${stock.symbol} · ${stock.currency}',
+      subtitle: withAccount(
+        '${stock.companyName} · ${stock.symbol} · ${stock.currency}',
+        stock,
+      ),
       child: AppOptionList(
         children: [
           AppSheetAction(
@@ -164,6 +171,11 @@ class MoreOptionsDialog extends StatelessWidget {
             icon: Icons.monetization_on_outlined,
             title: StockConfig.opDividend,
             onTap: () => select(onDividend),
+          ),
+          AppSheetAction(
+            icon: Icons.account_balance_outlined,
+            title: L10n.t('opChangeSecuritiesAccount'),
+            onTap: () => select(onChangeAccount),
           ),
           if (onAdjust != null)
             AppSheetAction(

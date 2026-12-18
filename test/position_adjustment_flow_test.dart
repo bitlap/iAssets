@@ -1,3 +1,5 @@
+import 'package:assets/widgets/asset/institution_picker.dart';
+import 'package:assets/widgets/stock/trading_account.dart';
 import 'dart:io';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/icloud_storage.dart';
@@ -72,6 +74,10 @@ void main() {
       of: find.byType(PositionAdjustmentSheet),
       matching: find.byType(TextField),
     );
+    tester
+        .widget<InstitutionField>(find.byType(InstitutionField))
+        .onChanged('IBKR');
+    await tester.pumpAndSettle();
     await tester.enterText(fields.at(0), '12');
     await tester.enterText(fields.at(1), '2340');
     // 模拟真实磁盘写入失败，原始记录移到临时备份，恢复后再验证重试。
@@ -89,6 +95,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(L10n.t('operationStorageError')), findsWidgets);
     expect(key.currentState!.stocks.single.shares, 10);
+    expect(key.currentState!.stocks.single.institutionId, isNull);
     expect(tester.widget<TextField>(fields.at(1)).controller!.text, '2340');
     expect(
       tester.widget<AppActionButton>(find.byType(AppActionButton)).onTap,
@@ -107,6 +114,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PositionAdjustmentSheet), findsNothing);
     expect(key.currentState!.stocks.single.shares, 12);
+    expect(key.currentState!.stocks.single.institutionId, 'IBKR');
+    expect(find.byType(TradingAccountFilter), findsOneWidget);
     expect(key.currentState!.totalCost, 2340);
     expect(key.currentState!.totalProfit, 360);
     expect(key.currentState!.performanceProfit, 250);
@@ -115,6 +124,8 @@ void main() {
     await tester.runAsync(() async {
       final loaded = await StockDataManager.loadStocks();
       expect(loaded.$1.single.shares, 12);
+      expect(loaded.$1.single.institutionId, 'IBKR');
+      expect(loaded.$2['TEST']!.first.adjustment!.afterInstitution, 'IBKR');
       expect(loaded.$2['TEST'], hasLength(2));
       expect(loaded.$2['TEST']!.first.isAdjustment, isTrue);
       expect(loaded.$2['TEST']!.last.amount, 200);

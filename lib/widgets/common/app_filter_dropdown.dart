@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_menu_layout.dart';
+import 'app_popup_menu.dart';
 import 'app_menu_selection.dart';
 import 'app_ui.dart';
 import 'form_sheet.dart';
@@ -26,6 +28,7 @@ class AppFilterDropdown<T> extends StatefulWidget {
 }
 
 class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
+  bool _open = false;
   final FocusNode _focusNode = FocusNode();
 
   @override
@@ -42,70 +45,96 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
     final textStyle = Theme.of(
       context,
     ).textTheme.bodyMedium!.merge(widget.style ?? TextStyles.body13);
-    final labels = widget.items.map((item) {
-      final child = item.child;
-      return child is Text
-          ? child.data ?? child.textSpan?.toPlainText() ?? ''
-          : '';
-    }).toList();
-    return TapRegion(
-      onTapOutside: (_) => _focusNode.unfocus(),
-      child: ButtonTheme.fromButtonThemeData(
-        data: ButtonTheme.of(context).copyWith(alignedDropdown: true),
-        // 使用表单控件自身的外沿定位，避免嵌套装饰器造成菜单偏移。
-        child: DropdownButtonFormField<T>(
-          decoration: appInputDecoration(),
-          initialValue: selectedValue,
-          focusNode: _focusNode,
-          dropdownColor: AppColors.surfaceMenu,
+    final items = widget.items;
+    final selected = items.indexWhere((item) => item.value == selectedValue);
+    Widget label(int index, {bool compact = false}) {
+      final child = items[index].child;
+      if (child is Text && child.data != null) {
+        return Text(
+          child.data!,
           style: textStyle,
-          isExpanded: true,
-          isDense: !widget.wrapSelectedLabel,
-          itemHeight: null,
-          borderRadius: BorderRadius.circular(12),
-          menuMaxHeight: MediaQuery.sizeOf(context).height * .45,
-          iconEnabledColor: AppColors.textSecondary,
-          selectedItemBuilder: (_) => [
-            for (var i = 0; i < widget.items.length; i++)
-              // DropdownButton 用 IndexedStack 布局，未选中的长选项不应撑高按钮。
-              if (widget.wrapSelectedLabel &&
-                  widget.items[i].value != selectedValue)
-                const SizedBox.shrink()
-              else
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: labels[i].isNotEmpty
-                      ? Text(
-                          labels[i],
-                          maxLines: widget.wrapSelectedLabel ? null : 1,
-                          overflow: widget.wrapSelectedLabel
-                              ? TextOverflow.clip
-                              : TextOverflow.ellipsis,
-                        )
-                      : widget.items[i].child,
-                ),
-          ],
+          maxLines: compact ? 1 : null,
+          overflow: compact ? TextOverflow.ellipsis : null,
+        );
+      }
+      return DefaultTextStyle(style: textStyle, child: child);
+    }
+
+    Future<void> open() async {
+      if (_open || items.isEmpty) return;
+      FocusScope.of(context).unfocus();
+      setState(() => _open = true);
+      // 表单下方有固定操作区，向上展开时同时避开字段标题。
+      BuildContext? group;
+      context.visitAncestorElements((ancestor) {
+        if (ancestor.widget is AppFormFieldGroup) {
+          group = ancestor;
+          return false;
+        }
+        if (ancestor.widget is AppFormSheet) return false;
+        return true;
+      });
+      final box = context.findRenderObject()! as RenderBox;
+      try {
+        // 返回索引，以便区分选中空值（全部）和在外面点按关闭。
+        final index = await showAppMenu<int>(
+          context: group ?? context,
+          constraints: appFieldMenuConstraints(context, box.size.width),
+          preferAbove: group != null,
+          menuPadding: const EdgeInsets.symmetric(vertical: 4),
           items: [
-            for (var i = 0; i < widget.items.length; i++)
-              DropdownMenuItem<T>(
-                value: widget.items[i].value,
-                enabled: widget.items[i].enabled,
-                onTap: widget.items[i].onTap,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: AppMenuSelection(
-                    selected: widget.items[i].value == selectedValue,
-                    child: labels[i].isNotEmpty
-                        ? Text(labels[i], style: textStyle)
-                        : widget.items[i].child,
-                  ),
+            for (var i = 0; i < items.length; i++)
+              PopupMenuItem<int>(
+                value: i,
+                enabled: items[i].enabled,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
+                child: AppMenuSelection(
+                  selected: i == selected,
+                  child: label(i),
                 ),
               ),
           ],
-          onChanged: (value) {
-            _focusNode.unfocus();
-            widget.onChanged(value);
-          },
+        );
+        if (!mounted || index == null) return;
+        items[index].onTap?.call();
+        if (mounted) widget.onChanged(items[index].value);
+      } finally {
+        if (mounted) {
+          _focusNode.unfocus();
+          setState(() => _open = false);
+        }
+      }
+    }
+
+    return TapRegion(
+      onTapOutside: (_) => _focusNode.unfocus(),
+      child: Semantics(
+        button: true,
+        expanded: _open,
+        child: InkWell(
+          onTap: items.isEmpty ? null : open,
+          focusNode: _focusNode,
+          borderRadius: BorderRadius.circular(12),
+          child: InputDecorator(
+            decoration: appInputDecoration(),
+            isFocused: _open,
+            child: Row(
+              children: [
+                Expanded(
+                  child: selected < 0
+                      ? const SizedBox.shrink()
+                      : label(selected, compact: !widget.wrapSelectedLabel),
+                ),
+                Icon(
+                  _open ? Icons.arrow_drop_up : Icons.arrow_drop_down,
+                  color: _open ? AppColors.accent : AppColors.textSecondary,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

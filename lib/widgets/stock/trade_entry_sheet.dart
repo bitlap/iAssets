@@ -1,3 +1,4 @@
+import 'trading_account.dart';
 import '../common/demo_scope.dart';
 import '../../utils/center_toast.dart';
 import '../common/operation_feedback_anchor.dart';
@@ -33,6 +34,15 @@ enum TradeEntryMode { open, add, reduce, dividend }
 /// 行情仅供参考，后台刷新不得覆盖用户输入。
 class TradeEntrySheet extends StatefulWidget {
   final StockModel stock;
+  final List<StockModel> holdings;
+  final FutureOr<void> Function(
+    double price,
+    double shares,
+    double fee,
+    String currency,
+    String? account,
+  )?
+  onOpen;
   final TradeEntryMode mode;
   final bool canSelectCurrency;
   final DividendRecord? dividend;
@@ -53,6 +63,8 @@ class TradeEntrySheet extends StatefulWidget {
     this.dividend,
     this.initialDividend,
     this.onTrade,
+    this.onOpen,
+    this.holdings = const [],
     this.onDividend,
   });
   @override
@@ -60,19 +72,25 @@ class TradeEntrySheet extends StatefulWidget {
 }
 
 class _TradeEntrySheetState extends State<TradeEntrySheet> {
+  late String? _account = widget.stock.institutionId;
+  bool get _duplicate =>
+      widget.mode == TradeEntryMode.open &&
+      positionExists(widget.holdings, widget.stock.symbol, _account);
   late final TextEditingController _price, _shares, _fee, _received;
   late String _currency, _referenceCurrency;
   late double _referencePrice;
   int _priceRevision = 0, _referenceRequest = 0;
   late final FormChangeTracker _changes;
   List<Object?> get _draft => [
+    _account,
     _p,
     _q,
     _f,
     _currency,
     if (_dividend) ...[DateUtils.dateOnly(_date), _tax, _actualReceived],
   ];
-  bool get _canSave => _changes.hasChanges(_draft) && _error == null;
+  bool get _canSave =>
+      !_duplicate && _changes.hasChanges(_draft) && _error == null;
   String? _saveError;
   late DateTime _date;
   double _tax = .1;
@@ -348,7 +366,11 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                 ),
         );
       } else {
-        await widget.onTrade?.call(_p!, _q!, _f!, _currency);
+        if (widget.onOpen != null) {
+          await widget.onOpen!(_p!, _q!, _f!, _currency, _account);
+        } else {
+          await widget.onTrade?.call(_p!, _q!, _f!, _currency);
+        }
       }
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
@@ -410,9 +432,18 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                       spacing: AppFormSpacing.field,
                       children: [
                         StockEntryHeader(
+                          showAccount: widget.mode != TradeEntryMode.open,
                           stock: widget.stock,
                           currency: _currency,
                         ),
+                        if (widget.mode == TradeEntryMode.open)
+                          TradingAccountField(
+                            value: _account,
+                            holdings: widget.holdings,
+                            symbol: widget.stock.symbol,
+                            duplicate: _duplicate,
+                            onChanged: (v) => setState(() => _account = v),
+                          ),
                         if (_dividend)
                           AppFormFieldGroup(
                             label: StockConfig.dividendDateLabel,

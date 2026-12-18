@@ -1,3 +1,5 @@
+import '../asset/institution_picker.dart';
+import 'trading_account.dart';
 import '../../utils/date_time_util.dart';
 import '../../services/serde/reliable_profit_store.dart';
 import '../../utils/trading_day_util.dart';
@@ -119,14 +121,27 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   // 状态
   List<StockModel> _stocks = [];
-  Set<String> _heldMarkets = const {};
+  String? _account;
+  bool get _hasAccounts => stocks.any((s) => s.institutionId != null);
+  List<StockModel> get _accountStocks => _account == null
+      ? stocks
+      : stocks.where((s) => (s.institutionId ?? '') == _account).toList();
+  Set<String> get _heldMarkets => {
+    for (final s in _accountStocks)
+      if (s.shares > 0) s.marketType,
+  };
+  void _switchAccount(String? id) => setState(() {
+    _account = id;
+    _filterMarket = null;
+    _expandedPositionKey = null;
+  });
   List<StockModel> get stocks => _stocks;
   set stocks(List<StockModel> value) {
     _stocks = value;
-    _heldMarkets = {
-      for (final stock in value)
-        if (stock.shares > 0) stock.marketType,
-    };
+    if (!_hasAccounts ||
+        !value.any((s) => (s.institutionId ?? '') == _account)) {
+      _account = null;
+    }
     // 平仓、删除或同步后，已消失的市场不能继续过滤其他持仓。
     if (!_heldMarkets.contains(_filterMarket)) _filterMarket = null;
   }
@@ -135,9 +150,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   StockSnapshot? _storageBase;
   List<ClosedPosition> get closedPositions => _storageBase?.closed ?? const [];
   List<DividendRecord> _allReceipts(StockModel stock) => [
-    ...?_dividendRecords[stock.symbol],
+    ...?_dividendRecords[stock.positionKey],
     for (final p in closedPositions)
-      if (_security(p.stock) == _security(stock)) ...p.dividends,
+      if (_security(p.stock) == _security(stock) &&
+          p.stock.institutionId == stock.institutionId)
+        ...p.dividends,
   ];
   bool _positionSaving = false;
   late final _corporateService =
@@ -180,7 +197,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     if (_loadingDividend || !mounted) return;
     _loadingDividend = true;
     try {
-      final queue = stocks.where((s) => !s.isCustom && s.shares > 0).toList();
+      final seen = <String>{};
+      final queue = stocks
+          .where((s) => !s.isCustom && s.shares > 0 && seen.add(_security(s)))
+          .toList();
       Future<void> worker() async {
         while (queue.isNotEmpty && mounted) {
           final stock = queue.removeLast();
@@ -196,11 +216,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   List<CompanyActionItem> _companyActions(StockModel stock) {
-    final records = _operationRecords[stock.symbol] ?? [];
+    final records = _operationRecords[stock.positionKey] ?? [];
     final splits = CorporateActionPolicy.pending(
       stock,
       records,
-      _corporateEvents[stock.symbol] ?? [],
+      _corporateEvents[_security(stock)] ?? [],
     );
     final dividends = upcomingDividendActions(
       stock,
@@ -218,7 +238,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         CompanyActionItem.forDividend(
           event,
           () => _showDividendAction(stock, event),
-          estimate: event.estimateIn(_estimates),
+          estimate: event.estimateIn(_estimates, positionId: stock.positionId),
         ),
     ]..sort((a, b) {
       final date = a.date.compareTo(b.date);
@@ -233,10 +253,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     context,
     stock: stock,
     row: row,
-    records: _operationRecords[stock.symbol] ?? [],
+    records: _operationRecords[stock.positionKey] ?? [],
     dividends: _allReceipts(stock),
     currency: selectedCurrency,
-    initialEstimate: row.estimateIn(_estimates),
+    initialEstimate: row.estimateIn(_estimates, positionId: stock.positionId),
     onRegister: showDividendEntry,
   );
   bool _loadingCorporate = false;
@@ -245,15 +265,18 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     if (_loadingCorporate || !mounted) return;
     _loadingCorporate = true;
     try {
-      final queue = stocks.where((s) => !s.isCustom && s.shares > 0).toList();
+      final seen = <String>{};
+      final queue = stocks
+          .where((s) => !s.isCustom && s.shares > 0 && seen.add(_security(s)))
+          .toList();
       Future<void> worker() async {
         while (queue.isNotEmpty && mounted) {
           final stock = queue.removeLast();
           final result = await _corporateService.fetch(stock, force: force);
           if (mounted && !result.unavailable) {
             setState(() {
-              _corporateEvents[stock.symbol] = result.events;
-              _corporateConflicts[stock.symbol] = result.conflictingIds;
+              _corporateEvents[_security(stock)] = result.events;
+              _corporateConflicts[_security(stock)] = result.conflictingIds;
             });
           }
         }
@@ -268,15 +291,15 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   CorporateAction? _pendingCorporate(StockModel stock) {
     final pending = CorporateActionPolicy.pending(
       stock,
-      _operationRecords[stock.symbol] ?? [],
-      _corporateEvents[stock.symbol] ?? [],
+      _operationRecords[stock.positionKey] ?? [],
+      _corporateEvents[_security(stock)] ?? [],
     );
     return pending.isEmpty ? null : pending.first;
   }
 
   void _showCorporateAction(StockModel stock, CorporateAction event) {
     final openedRecords = List<OperationRecord>.of(
-      _operationRecords[stock.symbol] ?? [],
+      _operationRecords[stock.positionKey] ?? [],
     );
     showAppBottomSheet<void>(
       context: context,
@@ -284,7 +307,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         stock: stock,
         records: openedRecords,
         sourceConflict:
-            _corporateConflicts[stock.symbol]?.contains(event.id) ?? false,
+            _corporateConflicts[_security(stock)]?.contains(event.id) ?? false,
         event: event,
         onResolve: (applied) =>
             _resolveCorporateAction(stock, event, applied, openedRecords),
@@ -304,21 +327,25 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       await _refreshInFlight;
       await _saveAll();
       final latest = await _readStocks();
-      final matches = latest.stocks.where((s) => s.symbol == original.symbol);
+      final matches = latest.stocks.where(
+        (s) => s.positionKey == original.positionKey,
+      );
       if (matches.length != 1) throw PositionChangedException();
       final stock = matches.single;
-      final records = latest.operations[stock.symbol] ?? [];
-      final currentEvents = (_corporateEvents[stock.symbol] ?? []).where(
+      final records = latest.operations[stock.positionKey] ?? [];
+      final currentEvents = (_corporateEvents[_security(stock)] ?? []).where(
         (e) => e.id == event.id,
       );
       if (currentEvents.length != 1 ||
           currentEvents.single.factor != event.factor ||
           currentEvents.single.effectiveAt != event.effectiveAt ||
           (applied &&
-              (_corporateConflicts[stock.symbol]?.contains(event.id) ??
+              (_corporateConflicts[_security(stock)]?.contains(event.id) ??
                   false)) ||
-          storageFingerprint(recordsToJson({stock.symbol: openedRecords})) !=
-              storageFingerprint(recordsToJson({stock.symbol: records}))) {
+          storageFingerprint(
+                recordsToJson({stock.positionKey: openedRecords}),
+              ) !=
+              storageFingerprint(recordsToJson({stock.positionKey: records}))) {
         _publishCommitted(latest);
         throw PositionChangedException();
       }
@@ -339,7 +366,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       if (stock.shares != original.shares ||
           StockCalculator.calculateRecordStats(records).netCost !=
               StockCalculator.calculateRecordStats(
-                _operationRecords[stock.symbol] ?? [],
+                _operationRecords[stock.positionKey] ?? [],
               ).netCost) {
         throw PositionChangedException();
       }
@@ -350,7 +377,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       );
       final committed = await _saveOperations({
         ...latest.operations,
-        stock.symbol: [record, ...records],
+        stock.positionKey: [record, ...records],
       }, base: latest);
       if (mounted) _publishCommitted(committed);
     } finally {
@@ -359,7 +386,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   String selectedCurrency = AppConfig.defaultCurrency;
-  String? _expandedStockSymbol;
+  String? _expandedPositionKey;
   // 每只股票的操作记录
   final Map<String, List<OperationRecord>> _operationRecords = {};
   // 每只股票的派息记录
@@ -391,10 +418,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             await _refreshInFlight;
             await _saveAll();
             if (!mounted || !_canUseStock(stock)) return;
-            final updated = [...?_dividendRecords[stock.symbol], record];
+            final updated = [...?_dividendRecords[stock.positionKey], record];
             final committed = await _saveDividends({
               ..._dividendRecords,
-              stock.symbol: updated,
+              stock.positionKey: updated,
             }, base: _storageBase);
             if (!mounted) return;
             _publishCommitted(committed);
@@ -610,7 +637,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           .map(
             (s) => StockDataManager.recalculateStock(
               s,
-              _operationRecords[s.symbol],
+              _operationRecords[s.positionKey],
             ),
           )
           .toList();
@@ -967,8 +994,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   double get exchangeRate =>
       _exchangeRateService.effectiveRates[selectedCurrency] ?? double.nan;
   List<StockModel> get _filteredStocks => _filterMarket == null
-      ? stocks
-      : stocks
+      ? _accountStocks
+      : _accountStocks
             .where((s) => MarketUtil.matchesFilter(_filterMarket, s.marketType))
             .toList();
 
@@ -994,16 +1021,16 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   // 事件处理
   void _onStockTap(StockModel stock) {
     setState(() {
-      _expandedStockSymbol = _expandedStockSymbol == stock.symbol
+      _expandedPositionKey = _expandedPositionKey == stock.positionKey
           ? null
-          : stock.symbol;
+          : stock.positionKey;
     });
   }
 
   /// 收缩已展开的股票卡片（仅收缩，不切换）
   void collapseExpandedStock() {
-    if (_expandedStockSymbol != null) {
-      setState(() => _expandedStockSymbol = null);
+    if (_expandedPositionKey != null) {
+      setState(() => _expandedPositionKey = null);
     }
   }
 
@@ -1043,9 +1070,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         _storageBase = committed;
         stocks = committed.stocks;
         if (!committed.stocks.any(
-          (stock) => stock.symbol == _expandedStockSymbol,
+          (stock) => stock.positionKey == _expandedPositionKey,
         )) {
-          _expandedStockSymbol = null;
+          _expandedPositionKey = null;
         }
         _operationRecords
           ..clear()
@@ -1077,7 +1104,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     ClosedPosition? archive;
     if (isClosed) {
       final original = stocks.singleWhere(
-        (s) => s.symbol == updatedStock.symbol,
+        (s) => s.positionKey == updatedStock.positionKey,
       );
       if (original.hasTradeConflict ||
           record == null ||
@@ -1091,19 +1118,19 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           profitLossAmount: 0,
           profitLossPercent: 0,
         ),
-        operations: [record, ...?nextOperations[original.symbol]],
-        dividends: nextDividends[original.symbol] ?? [],
+        operations: [record, ...?nextOperations[original.positionKey]],
+        dividends: nextDividends[original.positionKey] ?? [],
       );
-      nextStocks.removeWhere((s) => s.symbol == updatedStock.symbol);
-      nextOperations.remove(updatedStock.symbol);
-      nextDividends.remove(updatedStock.symbol);
+      nextStocks.removeWhere((s) => s.positionKey == updatedStock.positionKey);
+      nextOperations.remove(updatedStock.positionKey);
+      nextDividends.remove(updatedStock.positionKey);
     } else {
       final index = nextStocks.indexWhere(
-        (s) => s.symbol == updatedStock.symbol,
+        (s) => s.positionKey == updatedStock.positionKey,
       );
       if (index < 0) throw StateError('Position unavailable');
-      final records = [?record, ...?nextOperations[updatedStock.symbol]];
-      nextOperations[updatedStock.symbol] = records;
+      final records = [?record, ...?nextOperations[updatedStock.positionKey]];
+      nextOperations[updatedStock.positionKey] = records;
       nextStocks[index] = StockDataManager.recalculateStock(
         updatedStock,
         records,
@@ -1156,11 +1183,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   ClosedPositionsPage _historyPage({bool embedded = false}) =>
       ClosedPositionsPage(
+        initialAccount: _account,
         onInlineReopen: embedded ? _didReopen : null,
         positions: () => closedPositions,
         canEdit: _canUseStock,
         canOpen: (stock) => _canUseStock(stock) && _canAddStock(),
-        held: (symbol) => stocks.any((s) => s.symbol == symbol),
+        holdings: () => stocks,
+        held: (symbol) => stocks.any((s) => s.positionKey == symbol),
         onChange: (position, rows) async {
           if (!_hasCurrentArchive(position)) {
             throw StateError('Position changed');
@@ -1181,9 +1210,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         },
         onOpen: (position, stock, record) async {
           if (!_hasCurrentArchive(position) ||
-              stocks.any((s) => s.symbol == stock.symbol) ||
-              (_operationRecords[stock.symbol]?.isNotEmpty ?? false) ||
-              (_dividendRecords[stock.symbol]?.isNotEmpty ?? false) ||
+              positionExists(stocks, stock.symbol, stock.institutionId) ||
+              (_operationRecords[stock.positionKey]?.isNotEmpty ?? false) ||
+              (_dividendRecords[stock.positionKey]?.isNotEmpty ?? false) ||
               !_canUseStock(stock) ||
               !_canAddStock()) {
             throw StateError('Position unavailable');
@@ -1195,7 +1224,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             ],
             {
               ..._operationRecords,
-              stock.symbol: [record],
+              stock.positionKey: [record],
             },
             _dividendRecords,
           );
@@ -1206,9 +1235,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Future<void> _onDeleteStock(StockModel stock) async {
     try {
       await _commitStockState(
-        stocks.where((s) => s.symbol != stock.symbol).toList(),
-        Map.of(_operationRecords)..remove(stock.symbol),
-        Map.of(_dividendRecords)..remove(stock.symbol),
+        stocks.where((s) => s.positionKey != stock.positionKey).toList(),
+        Map.of(_operationRecords)..remove(stock.positionKey),
+        Map.of(_dividendRecords)..remove(stock.positionKey),
       );
       if (mounted) {
         CenterToast.saved(context, message: StockConfig.resultDeleteSuccess);
@@ -1234,8 +1263,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   void _showRecordList(StockModel stock, StockRecordKind kind) {
     if (!mounted) return;
-    final records = _operationRecords[stock.symbol] ?? [];
-    final divRecords = _dividendRecords[stock.symbol] ?? [];
+    final records = _operationRecords[stock.positionKey] ?? [];
+    final divRecords = _dividendRecords[stock.positionKey] ?? [];
     showAppBottomSheet<void>(
       context: context,
       builder: (_) => RecordsDialog(
@@ -1293,22 +1322,68 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         onReduce: () => _showEditDialog(stock, isAdd: false),
         onDelete: () => _showDeleteDialog(stock),
         onDividend: () => _showDividendDialog(stock),
+        onChangeAccount: () => _changeSecuritiesAccount(stock),
         onAdjust: () => _showPositionAdjustment(stock),
+      ),
+    );
+  }
+
+  void _changeSecuritiesAccount(StockModel stock) {
+    final initial = StockCalculator.calculateRecordStats(
+      _operationRecords[stock.positionKey] ?? [],
+    );
+    showAppBottomSheet<String>(
+      context: context,
+      builder: (_) => InstitutionPicker(
+        selected: stock.institutionId,
+        subtitle: '${stock.symbol} · ${accountName(stock.institutionId)}',
+        recent: recentTradingInstitutions(stock.institutionId, stocks),
+        onSubmit: (account) async {
+          if (positionExists(
+            stocks,
+            stock.symbol,
+            account,
+            except: stock.positionKey,
+          )) {
+            return duplicatePositionMessage(stock.symbol, account);
+          }
+          try {
+            await _savePositionAdjustment(
+              stock,
+              initial.netCost,
+              stock.shares,
+              initial.netCost,
+              account,
+            );
+            if (mounted) CenterToast.saved(context);
+            return null;
+          } on PositionChangedException {
+            return L10n.t('positionAdjustmentStale');
+          } catch (error) {
+            return CenterToast.failureText(error);
+          }
+        },
       ),
     );
   }
 
   void _showPositionAdjustment(StockModel stock) {
     final initial = StockCalculator.calculateRecordStats(
-      _operationRecords[stock.symbol] ?? [],
+      _operationRecords[stock.positionKey] ?? [],
     );
     showAppBottomSheet<void>(
       context: context,
       builder: (_) => PositionAdjustmentSheet(
         stock: stock,
         initialCost: initial.netCost,
-        onSave: (shares, cost) =>
-            _savePositionAdjustment(stock, initial.netCost, shares, cost),
+        holdings: stocks,
+        onSave: (shares, cost, account) => _savePositionAdjustment(
+          stock,
+          initial.netCost,
+          shares,
+          cost,
+          account,
+        ),
       ),
     );
   }
@@ -1318,6 +1393,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     double initialCost,
     double shares,
     double cost,
+    String? account,
   ) async {
     if (_positionSaving || !_canUseStock(original)) {
       throw StateError('Position unavailable');
@@ -1328,15 +1404,27 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       await _refreshInFlight;
       await _saveAll();
       if (!mounted) throw StateError('Page disposed');
-      final index = stocks.indexWhere((s) => s.symbol == original.symbol);
+      final index = stocks.indexWhere(
+        (s) => s.positionKey == original.positionKey,
+      );
       if (index < 0) throw PositionChangedException();
       final current = stocks[index];
-      final records = _operationRecords[current.symbol] ?? [];
+      final records = _operationRecords[current.positionKey] ?? [];
       final stats = StockCalculator.calculateRecordStats(records);
-      if (current.shares != original.shares || stats.netCost != initialCost) {
+      if (current.shares != original.shares ||
+          stats.netCost != initialCost ||
+          current.institutionId != original.institutionId ||
+          positionExists(
+            stocks,
+            current.symbol,
+            account,
+            except: current.positionKey,
+          )) {
         throw PositionChangedException();
       }
       final correction = PositionAdjustment(
+        beforeInstitution: current.institutionId,
+        afterInstitution: account,
         beforeShares: stats.currentShares,
         beforeCost: stats.netCost,
         shares: shares,
@@ -1358,10 +1446,14 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         adjustment: correction,
       );
       final updatedRecords = [record, ...records];
-      final committed = await _saveOperations({
-        ..._operationRecords,
-        current.symbol: updatedRecords,
-      }, base: _storageBase);
+      final next = List.of(stocks);
+      next[index] = current.copyWith(institutionId: account ?? '');
+      final committed = await _commit(
+        next,
+        {..._operationRecords, current.positionKey: updatedRecords},
+        null,
+        base: _storageBase,
+      );
       if (!mounted) return;
       _publishCommitted(committed);
     } finally {
@@ -1382,7 +1474,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       unawaited(showProPage(context, reason: ProReason.customStock));
       return;
     }
-    final records = _operationRecords[stock.symbol] ?? [];
+    final records = _operationRecords[stock.positionKey] ?? [];
     showModalBottomSheet(
       context: context,
       sheetAnimationStyle: appSheetAnimationStyle(context),
@@ -1402,7 +1494,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final confirmed = await confirmStockDeletion(
       context,
       stock: stock,
-      hasDividends: _dividendRecords[stock.symbol]?.isNotEmpty ?? false,
+      hasDividends: _dividendRecords[stock.positionKey]?.isNotEmpty ?? false,
     );
     if (mounted && confirmed) await _onDeleteStock(stock);
   }
@@ -1439,7 +1531,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     await showCustomStockSheet(
       context,
       initialCurrency: selectedCurrency,
-      existingSymbols: stocks.map((stock) => stock.symbol).toSet(),
+      holdings: stocks,
       onSave: _addCustomStock,
     );
   }
@@ -1452,9 +1544,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return;
     }
     final id = draft.stockCode.trim().toUpperCase();
-    final hasConflict = stocks.any(
-      (stock) => stock.symbol.trim().toUpperCase() == id,
-    );
+    final hasConflict = positionExists(stocks, id, draft.institutionId);
     if (hasConflict) {
       CenterToast.warning(
         context,
@@ -1472,22 +1562,26 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return;
     }
 
-    final stock = StockModel(
-      symbol: id,
-      companyName: draft.companyName,
-      currentPrice: draft.currentPrice,
-      shares: draft.shares,
-      totalValue: draft.currentPrice * draft.shares,
-      profitLossPercent: 0,
-      profitLossAmount: 0,
-      isPositive: true,
-      marketType: MarketUtil.customMarket,
-      currency: draft.currency,
-      secid: 'CUSTOM.$id',
-      isCustom: true,
-      customLogo: customLogo,
-      customLogoSpecified: true,
-    );
+    final stock =
+        StockModel(
+          symbol: id,
+          companyName: draft.companyName,
+          currentPrice: draft.currentPrice,
+          shares: draft.shares,
+          totalValue: draft.currentPrice * draft.shares,
+          profitLossPercent: 0,
+          profitLossAmount: 0,
+          isPositive: true,
+          marketType: MarketUtil.customMarket,
+          currency: draft.currency,
+          secid: 'CUSTOM.$id',
+          isCustom: true,
+          customLogo: customLogo,
+          customLogoSpecified: true,
+        ).openIn(
+          draft.institutionId,
+          separate: stocks.any((s) => s.positionKey == id),
+        );
     final record = OperationRecord(
       date: DateTime.now(),
       type: StockConfig.opBuyType,
@@ -1501,7 +1595,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       [...stocks, stock],
       {
         ..._operationRecords,
-        id: [record],
+        stock.positionKey: [record],
       },
       Map.of(_dividendRecords),
     );
@@ -1514,7 +1608,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   void showSearchStockDialog() {
     if (!_canAddStock()) return;
     collapseExpandedStock();
-    final existingSymbols = stocks.map((s) => s.symbol).toSet();
+
     showModalBottomSheet(
       context: context,
       sheetAnimationStyle: appSheetAnimationStyle(context),
@@ -1522,9 +1616,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (_) => SearchStockDialog(
-        existingSymbols: existingSymbols,
+        holdings: stocks,
         canAddStock: _canAddStock,
         onStockAdded: (newStock, buyRecord) async {
+          if (positionExists(stocks, newStock.symbol, newStock.institutionId)) {
+            throw PositionChangedException();
+          }
           final recalculated = StockDataManager.recalculateStock(newStock, [
             buyRecord,
           ]);
@@ -1532,7 +1629,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             [...stocks, recalculated],
             {
               ..._operationRecords,
-              newStock.symbol: [buyRecord],
+              newStock.positionKey: [buyRecord],
             },
             Map.of(_dividendRecords),
           );
@@ -1674,6 +1771,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 股票标签页内容
   Widget _buildStockTab(bool wide) {
     final sorted = _sortedStocks;
+    // 与数字币页一致，账户和市场只筛选列表，顶部始终汇总全部账户。
     final summary = _assetSummary;
     return GestureDetector(
       behavior: HitTestBehavior.deferToChild,
@@ -1730,6 +1828,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   ),
                 const SizedBox(height: AppLayout.sectionGap),
                 StockListHeader(
+                  accountFilter: _hasAccounts
+                      ? TradingAccountFilter(
+                          value: _account,
+                          holdings: stocks,
+                          onChanged: _switchAccount,
+                        )
+                      : null,
                   onHistory: wide ? null : _showHistory,
                   sortColumn: _sortColumn,
                   sortAscending: _sortAscending,
@@ -1737,7 +1842,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   filterMarket: _filterMarket,
                   onMarketChanged: (market) => setState(() {
                     _filterMarket = market;
-                    _expandedStockSymbol = null;
+                    _expandedPositionKey = null;
                   }),
                   heldMarkets: _heldMarkets,
                   stockCount: sorted.length,
@@ -1763,12 +1868,15 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                     if (index > 0)
                       const SizedBox(height: AppLayout.listItemGap),
                     StockCard(
+                      key: ValueKey(stock.positionKey),
+                      showAccount: _account == null,
                       stock: stock,
-                      isExpanded: _expandedStockSymbol == stock.symbol,
+                      isExpanded: _expandedPositionKey == stock.positionKey,
                       onExpandTap: () => _onStockTap(stock),
                       onRecordTap: () => _showRecordsDialog(stock),
                       onMoreTap: () => _showMoreOptions(stock),
-                      operationRecords: _operationRecords[stock.symbol] ?? [],
+                      operationRecords:
+                          _operationRecords[stock.positionKey] ?? [],
                       companyActions: _companyActions(stock),
                       onCorporateActionTap: () {
                         final event = _pendingCorporate(stock);

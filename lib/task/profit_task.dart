@@ -36,7 +36,7 @@ Future<void> updateBackgroundProfit({
   final records = data.operations;
   final dividendRecords = data.dividends;
   var stocks = data.stocks
-      .map((s) => StockDataManager.recalculateStock(s, records[s.symbol]))
+      .map((s) => StockDataManager.recalculateStock(s, records[s.positionKey]))
       .toList();
   if (!stocks.any((s) => s.shares > 0)) return;
   final actions = corporateActionService ?? CorporateActionService();

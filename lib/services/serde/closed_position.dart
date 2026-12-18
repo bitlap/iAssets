@@ -17,6 +17,7 @@ class ClosedPosition {
   }) : operations = List.unmodifiable(operations),
        dividends = List.unmodifiable(dividends) {
     if (stock.symbol.isEmpty ||
+        !stock.hasValidPositionIdentity ||
         stock.shares != 0 ||
         stock.totalValue != 0 ||
         operations.isEmpty ||

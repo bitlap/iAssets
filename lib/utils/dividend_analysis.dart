@@ -82,7 +82,7 @@ double? dividendReferenceShares(
       )
       .toList();
   // 绝对校正覆盖了缺失的交易或拆股时，无法证明除息日前股数完整。
-  if (records.any((r) => r.isAdjustment)) return null;
+  if (records.any((r) => r.changesPosition)) return null;
   return StockCalculator.calculateRecordStats(before).currentShares;
 }
 

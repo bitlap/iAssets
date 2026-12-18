@@ -1,5 +1,34 @@
 part of 'analysis_page.dart';
 
+typedef _HoldingPosition = ({
+  StockModel stock,
+  double? value,
+  ConvertedTotal paid,
+});
+
+class _HoldingGroup {
+  final String key;
+  final List<_HoldingPosition> positions;
+  _HoldingGroup(this.key, this.positions);
+  bool get multi => positions.length > 1;
+  // 合计行和试算标题只借用证券名称与图标，不显示首个账户的名称。
+  late final StockModel labelStock = multi
+      ? positions.first.stock.copyWith(institutionId: '')
+      : positions.first.stock;
+  late final double? value = positions.any((p) => p.value == null)
+      ? null
+      : positions.fold<double>(0, (v, p) => v + p.value!);
+  late final ConvertedTotal paid = positions
+      .map((p) => p.paid)
+      .reduce(
+        (a, b) => (
+          amount: a.amount + b.amount,
+          counted: a.counted + b.counted,
+          missing: a.missing + b.missing,
+        ),
+      );
+}
+
 /// Uses the same panels, sensitive values and spacing as the existing analysis tabs.
 extension _AnalysisInsights on AnalysisPageState {
   String _signed(double value) =>
@@ -65,7 +94,7 @@ extension _AnalysisInsights on AnalysisPageState {
       for (final (stock, r) in actual)
         (
           r.date,
-          stock.companyName,
+          withAccount(stock.companyName, stock),
           L10n.t('incomeDividends'),
           _money(r.afterTaxAmount, r.currency),
           true,
@@ -75,12 +104,15 @@ extension _AnalysisInsights on AnalysisPageState {
             _sameMonth(event.calendarDate!, _month))
           (
             event.calendarDate!,
-            stock.companyName,
+            withAccount(stock.companyName, stock),
             L10n.t('incomeDividends'),
             event.announcementConfirmed &&
                     event.paymentDate != null &&
                     _gross(stock, event) != null
-                ? _money(_gross(stock, event)!, _projection(event).currency)
+                ? _money(
+                    _gross(stock, event)!,
+                    _projection(stock, event).currency,
+                  )
                 : '—',
             false,
           ),
@@ -245,13 +277,15 @@ extension _AnalysisInsights on AnalysisPageState {
   }
 
   Widget _holdingRow(
-    StockModel stock,
-    double? value,
+    _HoldingGroup group,
     double? weight,
     double? dividend, {
     required bool selected,
+    required bool expanded,
     required VoidCallback? onTap,
   }) {
+    final stock = group.labelStock;
+    final value = group.value;
     Widget bar(double? share, Color color, String label) => Semantics(
       label: label,
       child: Row(
@@ -282,7 +316,25 @@ extension _AnalysisInsights on AnalysisPageState {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 4,
       children: [
-        Text(stock.companyName, style: TextStyles.body13Bold),
+        Row(
+          children: [
+            Flexible(
+              child: Text(
+                withAccount(stock.companyName, stock),
+                style: TextStyles.body13Bold,
+              ),
+            ),
+            if (group.multi) ...[
+              const SizedBox(width: 4),
+              Text('(${group.positions.length})', style: TextStyles.caption),
+              Icon(
+                expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                size: 16,
+                color: AppColors.accent,
+              ),
+            ],
+          ],
+        ),
         SensitiveText(
           value == null ? '—' : _money(value),
           style: TextStyles.caption,
@@ -300,7 +352,9 @@ extension _AnalysisInsights on AnalysisPageState {
       selected: selected,
       button: onTap != null,
       child: InkWell(
-        key: ValueKey('holding-weights-${AnalysisPageState._key(stock)}'),
+        key: group.multi
+            ? ValueKey('holding-group-${group.key}')
+            : ValueKey('holding-weights-${stock.positionKey}'),
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
         child: Container(
@@ -331,6 +385,118 @@ extension _AnalysisInsights on AnalysisPageState {
                   ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _holdingAccounts(
+    _HoldingGroup group,
+    String? selected,
+    ValueChanged<_HoldingPosition> onSelect,
+  ) {
+    Widget columns(Widget name, Widget value, Widget dividends) => Row(
+      spacing: 6,
+      children: [
+        Expanded(flex: 4, child: name),
+        Expanded(flex: 3, child: value),
+        Expanded(flex: 3, child: dividends),
+      ],
+    );
+    Widget heading(String key) =>
+        Text(L10n.t(key), style: TextStyles.caption, textAlign: TextAlign.end);
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final stacked =
+              c.maxWidth < MediaQuery.textScalerOf(context).scale(264);
+          Widget row(_HoldingPosition p) {
+            final s = p.stock;
+            final active = selected == s.positionKey;
+            final label = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 3,
+              children: [
+                TradingAccountLabel(
+                  s.institutionId,
+                  size: 17,
+                  style: TextStyles.body13.copyWith(
+                    color: active ? AppColors.accent : AppColors.textPrimary,
+                  ),
+                ),
+                SensitiveText(
+                  CurrencyUtil.formatStockShares(s.shares),
+                  style: TextStyles.caption,
+                ),
+              ],
+            );
+            Widget money(String text) => SensitiveText(
+              text,
+              style: TextStyles.body13,
+              textAlign: TextAlign.end,
+              fitWidth: true,
+            );
+            final value = money(p.value == null ? '—' : _money(p.value!));
+            final dividends = money(_incomeTotal(p.paid));
+            return Semantics(
+              selected: active,
+              button: true,
+              child: InkWell(
+                key: ValueKey('holding-weights-${s.positionKey}'),
+                onTap: () => onSelect(p),
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: stacked
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: 6,
+                          children: [
+                            label,
+                            for (final (title, amount) in [
+                              ('assetTotalCost', value),
+                              ('scenarioYear', dividends),
+                            ])
+                              Row(
+                                spacing: 8,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      L10n.t(title),
+                                      style: TextStyles.caption,
+                                    ),
+                                  ),
+                                  Expanded(child: amount),
+                                ],
+                              ),
+                          ],
+                        )
+                      : columns(label, value, dividends),
+                ),
+              ),
+            );
+          }
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (!stacked)
+                columns(
+                  Text(L10n.t('tradingAccount'), style: TextStyles.caption),
+                  heading('assetTotalCost'),
+                  heading('scenarioYear'),
+                ),
+              for (final (i, p) in group.positions.indexed) ...[
+                if (i > 0) const AppDivider(),
+                row(p),
+              ],
+            ],
+          );
+        },
       ),
     );
   }
@@ -389,7 +555,7 @@ extension _AnalysisInsights on AnalysisPageState {
             children: [
               if (available) ...[
                 _line(
-                  stock.symbol,
+                  withAccount(stock.symbol, stock),
                   _percent(_payoutChange.toDouble(), digits: 0),
                   color: AppColors.accent,
                 ),

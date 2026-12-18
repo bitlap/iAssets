@@ -33,7 +33,7 @@ class StockDataManager {
     Map<String, List<OperationRecord>> operationRecords,
   ) {
     final result = List<StockModel>.from(stocks);
-    for (final stock in result) {
+    for (final (index, stock) in stocks.indexed) {
       final secid = stock.secid;
       final quote = quotes[secid];
       if (quote != null &&
@@ -45,17 +45,15 @@ class StockDataManager {
           stock.currency,
         );
         if (rate == null) continue;
-        final index = result.indexWhere((s) => s.symbol == stock.symbol);
-        if (index != -1) {
-          result[index] = stock.copyWith(
-            currentPrice: quote.currentPrice * rate,
-            changePercent: quote.changePercent,
-          );
-          result[index] = recalculateStock(
-            result[index],
-            operationRecords[stock.symbol],
-          );
-        }
+
+        result[index] = stock.copyWith(
+          currentPrice: quote.currentPrice * rate,
+          changePercent: quote.changePercent,
+        );
+        result[index] = recalculateStock(
+          result[index],
+          operationRecords[stock.positionKey],
+        );
       }
     }
     return result;
@@ -63,8 +61,9 @@ class StockDataManager {
 
   /// 构建行情查询参数列表
   static List<StockSearchResult> buildSearchResults(List<StockModel> stocks) {
+    final seen = <String>{};
     return stocks
-        .where((stock) => !stock.isCustom)
+        .where((stock) => !stock.isCustom && seen.add(stock.secid))
         .map(
           (stock) => StockSearchResult(
             code: stock.symbol,
@@ -173,7 +172,7 @@ class StockDataManager {
   loadStocks() async {
     final data = await IcloudStorage.loadStocks();
     return (
-      data.$1.map((s) => recalculateStock(s, data.$2[s.symbol])).toList(),
+      data.$1.map((s) => recalculateStock(s, data.$2[s.positionKey])).toList(),
       data.$2,
       data.$3,
     );

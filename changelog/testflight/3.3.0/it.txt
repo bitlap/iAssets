@@ -1,6 +1,6 @@
-• Tocca il mese per vedere la settimana o tieni premuto per scegliere un mese. Filtra dividendi e interessi sui depositi e verifica i dettagli mensili e la somma disponibile alla scadenza.
-• Cambia anno e verifica la variazione annua e il dividendo netto per azione. La simulazione delle variazioni dei dividendi deve lasciare inalterate le registrazioni.
+• Registra lo stesso titolo in più conti e confronta costi e dividendi per conto.
+• Assegna un conto a una posizione esistente. Chiudila su un solo conto e verifica la cronologia, l’altro conto e il ripristino del backup.
 
-Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
+Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 
 https://github.com/bitlap/iAssets/issues

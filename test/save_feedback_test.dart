@@ -30,7 +30,7 @@ void main() {
                   builder: (_) => PositionAdjustmentSheet(
                     stock: stock(custom: true, shares: 10),
                     initialCost: 2000,
-                    onSave: (_, _) {
+                    onSave: (_, _, _) {
                       final pending = Completer<void>();
                       attempts.add(pending);
                       return pending.future;

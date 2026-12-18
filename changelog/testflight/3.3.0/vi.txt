@@ -1,6 +1,6 @@
-• Chạm vào tháng để xem tuần hoặc nhấn giữ để chọn tháng. Lọc cổ tức và lãi tiền gửi, kiểm tra chi tiết theo tháng và số tiền có thể dùng khi đáo hạn.
-• Đổi năm để kiểm tra biến động so với cùng kỳ và cổ tức sau thuế trên mỗi cổ phiếu. Thử mô phỏng thay đổi cổ tức và xác nhận dữ liệu đã ghi không thay đổi.
+• Ghi nhận cùng một cổ phiếu ở nhiều tài khoản và so sánh chi phí, cổ tức theo tài khoản.
+• Chọn tài khoản cho khoản đầu tư hiện có. Chỉ bán hết cổ phiếu ở một tài khoản rồi kiểm tra lịch sử, tài khoản còn lại và dữ liệu khôi phục từ bản sao lưu.
 
-Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
+Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 
 https://github.com/bitlap/iAssets/issues

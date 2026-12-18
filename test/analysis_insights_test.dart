@@ -5,6 +5,8 @@ import 'package:assets/models/deposit_term.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
+import 'package:assets/widgets/stock/stock_detail_row.dart';
+import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -51,6 +53,158 @@ void main() {
       paidDeposit,
     ).record(20, DateTime(now.year, 1), false, now),
   );
+  testWidgets('跨账户同股汇总，点击权重和从股息记录跳转时定位到对应持仓', (t) async {
+    L10n.applyLanguage('zh');
+    // 同时检查收入日历底部按证券去重的数据源状态。
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(500, 1800);
+    addTearDown(t.view.reset);
+    final a = stock(custom: true, value: 300).openIn('IBKR');
+    final b = stock(custom: true, value: 200).openIn('FUTU');
+    await t.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: Scaffold(
+          body: AnalysisPage(
+            active: true,
+            currency: 'USD',
+            currencyInHeader: true,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            stocks: [a, b],
+            operations: const {},
+            dividends: {
+              a.positionKey: [
+                dividend(date: DateTime(now.year), amount: 3, tax: 0),
+              ],
+              b.positionKey: [
+                dividend(date: DateTime(now.year), amount: 2, tax: 0),
+              ],
+            },
+            loadTerms: () async => [],
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await drainTestStorage(t);
+    expect(find.text(L10n.t('analysisUnsupported')), findsOneWidget);
+    Future<void> tap(Finder f) async {
+      await Scrollable.ensureVisible(t.element(f), alignment: .5);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await tap(find.widgetWithText(AnalysisTab, L10n.t('analysisHoldings')));
+    expect(find.text(r'$500.00'), findsWidgets);
+    expect(find.text(r'$50.00'), findsWidgets);
+    String chosen() => t
+        .widget<StockDetailRow>(find.byType(StockDetailRow).first)
+        .stock
+        .positionKey;
+    final group = find.byKey(
+      ValueKey('holding-group-${a.marketType}/${a.symbol}/${a.secid}'),
+    );
+    expect(find.text("${L10n.t('tabStock')} (1)"), findsOneWidget);
+    expect(
+      find.descendant(of: group, matching: find.text(r'$500.00')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(ValueKey('holding-weights-${b.positionKey}')),
+      findsNothing,
+    );
+    await tap(group);
+    expect(find.text(r'$30.00'), findsWidgets);
+    expect(find.text(r'$20.00'), findsWidgets);
+    await tap(find.byKey(ValueKey('holding-weights-${b.positionKey}')));
+    expect(chosen(), b.positionKey);
+    await tap(find.byKey(ValueKey('holding-weights-${a.positionKey}')));
+    expect(chosen(), a.positionKey);
+    await tap(group);
+    expect(
+      find.byKey(ValueKey('holding-weights-${b.positionKey}')),
+      findsNothing,
+    );
+    expect(
+      t
+          .widget<StockDetailRow>(find.byType(StockDetailRow).first)
+          .stock
+          .institutionId,
+      isNull,
+    );
+    await tap(
+      find.widgetWithText(AnalysisTab, L10n.t('dividendOverviewTitle')),
+    );
+    t.widget<GlobalDividendPage>(find.byType(GlobalDividendPage)).onHoldings!(
+      b,
+    );
+    await t.pumpAndSettle();
+    expect(chosen(), b.positionKey);
+  });
+  testWidgets('窄屏大字下无股息也按合计市值排序，展开后隐藏账户金额', (t) async {
+    final hidden = PrivacyService.instance.hideAmounts;
+    final original = hidden.value;
+    addTearDown(() {
+      hidden.value = original;
+      t.view.reset();
+      t.platformDispatcher.clearTextScaleFactorTestValue();
+      L10n.applyLanguage('zh');
+    });
+    hidden.value = false;
+    L10n.applyLanguage('en');
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(320, 1260);
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    final a = stock(custom: true, value: 300).openIn('IBKR');
+    final b = stock(custom: true, value: 200).openIn('FUTU');
+    final other = stock(custom: true, symbol: 'XYZ', value: 400);
+    await t.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.data(Brightness.light),
+        home: Scaffold(
+          body: AnalysisPage(
+            active: true,
+            currency: 'USD',
+            currencyInHeader: true,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            stocks: [other, a, b],
+            operations: const {},
+            dividends: const {},
+            loadTerms: () async => [],
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await drainTestStorage(t);
+    Future<void> tap(Finder f) async {
+      await Scrollable.ensureVisible(t.element(f), alignment: .5);
+      await t.pumpAndSettle();
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
+    await tap(find.widgetWithText(AnalysisTab, L10n.t('analysisHoldings')));
+    final group = find.byKey(
+      ValueKey('holding-group-${a.marketType}/${a.symbol}/${a.secid}'),
+    );
+    final single = find.byKey(ValueKey('holding-weights-${other.positionKey}'));
+    expect(t.getTopLeft(group).dy, lessThan(t.getTopLeft(single).dy));
+    await tap(group);
+    final row = find.byKey(ValueKey('holding-weights-${a.positionKey}'));
+    expect(
+      find.descendant(of: row, matching: find.text(r'$300.00')),
+      findsOneWidget,
+    );
+    hidden.value = true;
+    await t.pumpAndSettle();
+    expect(row, findsOneWidget);
+    expect(find.text(r'$300.00'), findsNothing);
+    expect(find.text(r'$200.00'), findsNothing);
+  });
   for (final theme in Brightness.values) {
     for (final (lang, width, scale) in [
       ('zh', 1024.0, 1.0),

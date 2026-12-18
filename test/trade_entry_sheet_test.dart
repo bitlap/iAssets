@@ -573,14 +573,8 @@ void main() {
         expect(bounds.left, greaterThanOrEqualTo(anchor.left - 1));
         expect(bounds.right, lessThanOrEqualTo(anchor.right + 1));
         expect(bounds.height, lessThanOrEqualTo(844 * .45 + 1));
-        final selector = tester.widget<DropdownButton<double>>(
-          find.descendant(
-            of: field,
-            matching: find.byType(DropdownButton<double>),
-          ),
-        );
-        expect(selector.dropdownColor, AppColors.surfaceMenu);
-        expect(selector.borderRadius, BorderRadius.circular(12));
+        expect(bounds.overlaps(anchor), isFalse);
+        expect(tester.widget<Material>(menu).color, AppColors.surfaceMenu);
         if (editing) expect(find.text('23.00%'), findsWidgets);
         await tester.tap(option);
         await tester.pumpAndSettle();

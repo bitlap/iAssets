@@ -1,4 +1,5 @@
 import 'package:assets/config/app_config.dart';
+import 'package:assets/config/institution.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
@@ -33,12 +34,13 @@ void main() {
       for (final paid in [false, true]) {
         final result = confirmStockDeletion(
           context,
-          stock: stock(symbol: 'TEST'),
+          stock: stock(symbol: 'TEST').openIn('IBKR'),
           closedAt: closed ? sale : null,
           hasDividends: paid,
         );
         await tester.pumpAndSettle();
         expect(find.textContaining('TEST company · TEST'), findsOneWidget);
+        expect(find.textContaining(Institution.label('IBKR')), findsOneWidget);
         expect(find.textContaining('无法撤销'), findsOneWidget);
         expect(
           find.textContaining(AppDateTime.timestamp(sale, seconds: true)),
@@ -92,10 +94,11 @@ void main() {
       await tester.pumpAndSettle();
       final result = confirmStockDeletion(
         tester.element(find.byType(Scaffold)),
-        stock: stock(),
+        stock: stock().openIn('IBKR'),
         hasDividends: true,
       );
       await tester.pumpAndSettle();
+      expect(find.textContaining(Institution.label('IBKR')), findsOneWidget);
       for (final key in [
         'analysisCalendar',
         'analysisHoldings',

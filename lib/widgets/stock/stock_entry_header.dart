@@ -1,3 +1,4 @@
+import '../stock/trading_account.dart';
 import 'package:flutter/material.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_util.dart';
@@ -14,12 +15,14 @@ class StockEntryHeader extends StatelessWidget {
   final StockModel stock;
   final String? currency;
   final Color? currencyColor;
+  final bool showAccount;
   final bool showShares;
   const StockEntryHeader({
     super.key,
     required this.stock,
     this.currency,
     this.currencyColor,
+    this.showAccount = true,
     this.showShares = true,
   });
   @override
@@ -49,7 +52,10 @@ class StockEntryHeader extends StatelessWidget {
             Wrap(
               spacing: 6,
               children: [
-                Text(stock.symbol, style: TextStyles.caption),
+                Text(
+                  showAccount ? withAccount(stock.symbol, stock) : stock.symbol,
+                  style: TextStyles.caption,
+                ),
                 Text(
                   MarketUtil.marketLabel(stock.marketType),
                   key: const ValueKey('entry-market'),

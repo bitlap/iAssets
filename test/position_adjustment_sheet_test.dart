@@ -62,7 +62,9 @@ void main() {
   }) => PositionAdjustmentSheet(
     stock: stock(custom: true, price: 225, shares: quantity),
     initialCost: totalCost,
-    onSave: save ?? (_, _) async {},
+    onSave: (q, c, _) async {
+      await save?.call(q, c);
+    },
   );
 
   testWidgets('校正记录快照只读不可删除，记录与股息卡片等高', (tester) async {

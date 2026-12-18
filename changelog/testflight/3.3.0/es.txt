@@ -1,6 +1,6 @@
-• Toca el mes para ver la semana o mantenlo pulsado para elegir otro mes. Filtra dividendos e intereses de depósitos y revisa el detalle mensual y el importe disponible al vencimiento.
-• Cambia de año y comprueba la variación interanual y el dividendo neto por acción. Simular cambios en los dividendos no debe modificar tus registros.
+• Registra la misma acción en distintas cuentas y compara los costes y dividendos de cada una.
+• Asigna una cuenta a una posición existente. Ciérrala en una sola cuenta y revisa el historial, la otra cuenta y la restauración de la copia.
 
-Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no importan el formato 3 con posiciones cerradas. Los avisos pueden faltar o llegar tarde. Verifica y registra los cobros a mano. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
+Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 
 https://github.com/bitlap/iAssets/issues

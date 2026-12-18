@@ -1,3 +1,4 @@
+import '../stock/trading_account.dart';
 import '../common/app_popup_menu.dart';
 import 'dart:async';
 import 'dart:math' as math;
@@ -108,7 +109,7 @@ class AnalysisPageState extends State<AnalysisPage>
   PositionScope _scope = PositionScope.all;
   int _year = DateTime.now().year;
   int? _selectedMonth;
-  String? _selectedSecurity;
+  String? _selectedPositionKey, _chosenSecurity, _expandedSecurity;
   int _payoutChange = -50;
   final _calendarDetail = GlobalKey();
   final _holdingDetail = GlobalKey();
@@ -119,7 +120,10 @@ class AnalysisPageState extends State<AnalysisPage>
   int? _upcomingDays;
   String _requestedStocks = '';
   DateTime? _lastDataRequest;
-  String get _signature => widget.stocks
+  // 网络请求和源状态按证券去重，公告金额及登记状态仍按持仓计算。
+  Iterable<StockModel> get _securities =>
+      {for (final s in widget.stocks) _key(s): s}.values;
+  String get _signature => _securities
       .map((s) => '${s.marketType}/${s.symbol}/${s.secid}/${s.isCustom}')
       .join('|');
   @override
@@ -261,7 +265,7 @@ class AnalysisPageState extends State<AnalysisPage>
   Future<void> refresh({bool force = false}) async {
     if (_loading) return;
     final generation = ++_request;
-    final stocks = widget.stocks.toList();
+    final stocks = _securities;
     _requestedStocks = _signature;
     final queue = <StockModel>[];
     DateTime? latest;
@@ -344,7 +348,8 @@ class AnalysisPageState extends State<AnalysisPage>
   ];
   List<(StockModel, DividendRecord)> get _activeRecords => [
     for (final stock in widget.stocks)
-      for (final row in widget.dividends[stock.symbol] ?? <DividendRecord>[])
+      for (final row
+          in widget.dividends[stock.positionKey] ?? <DividendRecord>[])
         if (!row.date.isAfter(DateTime.now())) (stock, row),
   ];
   bool _sameDay(DateTime a, DateTime b) => DateUtils.isSameDay(a, b);
@@ -358,14 +363,15 @@ class AnalysisPageState extends State<AnalysisPage>
   double? _shares(StockModel stock, DividendAnnouncement row) =>
       dividendReferenceShares(
         stock,
-        widget.operations[stock.symbol] ?? [],
+        widget.operations[stock.positionKey] ?? [],
         row,
-        row.estimateIn(_overrides),
+        row.estimateIn(_overrides, positionId: stock.positionId),
       );
   List<DividendRecord> _receipts(StockModel stock) => [
-    ...?widget.dividends[stock.symbol],
+    ...?widget.dividends[stock.positionKey],
     for (final p in widget.closed)
       if (p.stock.symbol == stock.symbol &&
+          p.stock.institutionId == stock.institutionId &&
           p.stock.marketType == stock.marketType &&
           p.stock.secid == stock.secid)
         ...p.dividends,
@@ -383,11 +389,14 @@ class AnalysisPageState extends State<AnalysisPage>
     ];
   }
 
-  DividendProjection _projection(DividendAnnouncement row) =>
-      DividendProjection(row, row.estimateIn(_overrides));
+  DividendProjection _projection(StockModel stock, DividendAnnouncement row) =>
+      DividendProjection(
+        row,
+        row.estimateIn(_overrides, positionId: stock.positionId),
+      );
 
   double? _gross(StockModel stock, DividendAnnouncement row) {
-    final projection = _projection(row);
+    final projection = _projection(stock, row);
     if (projection.registerAmount == null) return null;
     return projection.gross(_shares(stock, row));
   }
@@ -438,7 +447,10 @@ class AnalysisPageState extends State<AnalysisPage>
           return GlobalDividendPage(
             key: _dividendPage,
             onHoldings: (stock) {
-              setState(() => _selectedSecurity = _key(stock));
+              setState(() {
+                _chosenSecurity = _expandedSecurity = _key(stock);
+                _selectedPositionKey = stock.positionKey;
+              });
               _pages.jumpToPage(1);
               _focusDetail(_holdingSelection);
             },
@@ -749,7 +761,9 @@ class AnalysisPageState extends State<AnalysisPage>
         if (t.paid) (t.amount, t.deposit.currency),
     ]);
     final forecast = _sum([
-      ...pending.map((e) => (_gross(e.$1, e.$2), _projection(e.$2).currency)),
+      ...pending.map(
+        (e) => (_gross(e.$1, e.$2), _projection(e.$1, e.$2).currency),
+      ),
       for (final t in terms)
         if (!t.paid) (t.amount, t.deposit.currency),
     ]);
@@ -800,7 +814,7 @@ class AnalysisPageState extends State<AnalysisPage>
           if (!term.paid && upcomingDate(term.date))
             (term.date, _termCard(term)),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
-    final hasProblems = widget.stocks.any(
+    final hasProblems = _securities.any(
       (s) => {
         DividendSourceStatus.failed,
         DividendSourceStatus.unsupported,
@@ -1084,10 +1098,10 @@ class AnalysisPageState extends State<AnalysisPage>
 
   Widget _reviewDividend(StockModel stock, DividendAnnouncement row) {
     final gross = _gross(stock, row);
-    final projection = _projection(row);
+    final projection = _projection(stock, row);
     return _incomeRow(
       icon: StockDetailRow.icon(stock),
-      title: stock.companyName,
+      title: withAccount(stock.companyName, stock),
       date:
           "${L10n.t('analysisPaymentDate')} ${AppDateTime.date(row.paymentDate!)}",
       amount: gross == null
@@ -1551,7 +1565,7 @@ class AnalysisPageState extends State<AnalysisPage>
   );
   Widget _announcementCard(StockModel stock, DividendAnnouncement row) {
     final shares = _shares(stock, row);
-    final projection = _projection(row);
+    final projection = _projection(stock, row);
     final gross = projection.gross(shares);
     final notice = projection.amountNotice;
     final grossText = gross == null
@@ -1677,7 +1691,7 @@ class AnalysisPageState extends State<AnalysisPage>
         spacing: AppLayout.listItemGap,
         children: [
           Text(L10n.t('analysisSourceHelp'), style: TextStyles.caption),
-          for (final stock in widget.stocks)
+          for (final stock in _securities)
             if ({
               DividendSourceStatus.failed,
               DividendSourceStatus.unsupported,
@@ -1891,7 +1905,7 @@ class AnalysisPageState extends State<AnalysisPage>
           if (event.announcementConfirmed &&
               event.paymentDate != null &&
               detailDate(event.paymentDate!))
-            (_gross(stock, event), _projection(event).currency),
+            (_gross(stock, event), _projection(stock, event).currency),
     ]);
     final error = !dividend && _termError;
     final change = error ? null : stats.changePercent;
@@ -2320,20 +2334,56 @@ class AnalysisPageState extends State<AnalysisPage>
         (byStock[stock] ??= []).add((record.afterTaxAmount, record.currency));
       }
     }
-    final paid = {
-      for (final (stock, _) in stocks) stock: _sum(byStock[stock] ?? []),
-    };
+    // 分组仅用于分析。市值和到账股息先按持仓原币换算，再汇总到同一证券。
+    final positions = <String, List<_HoldingPosition>>{};
+    for (final (stock, value) in stocks) {
+      positions.putIfAbsent(_key(stock), () => []).add((
+        stock: stock,
+        value: value,
+        paid: _sum(byStock[stock] ?? []),
+      ));
+    }
+    final groups =
+        [
+          for (final entry in positions.entries)
+            _HoldingGroup(entry.key, entry.value),
+        ]..sort((a, b) {
+          final order = (b.value ?? double.negativeInfinity).compareTo(
+            a.value ?? double.negativeInfinity,
+          );
+          return order != 0 ? order : a.key.compareTo(b.key);
+        });
     final annual = _sum(byStock.values.expand((values) => values));
     final chosen =
-        stocks.where((e) => _key(e.$1) == _selectedSecurity).firstOrNull ??
-        stocks.where((e) => paid[e.$1]!.amount > 0).firstOrNull ??
-        stocks.firstOrNull;
+        groups.where((g) => g.key == _chosenSecurity).firstOrNull ??
+        groups.where((g) => g.paid.amount > 0).firstOrNull ??
+        groups.firstOrNull;
+    final activePosition = chosen?.positions
+        .where((p) => p.stock.positionKey == _selectedPositionKey)
+        .firstOrNull;
+    final selectedValue = activePosition == null
+        ? chosen?.value
+        : activePosition.value;
     final compare = annual.amount > 0 && annual.missing == 0;
     final fees = _sum([
       for (final (s, _) in stocks)
-        for (final r in widget.operations[s.symbol] ?? <OperationRecord>[])
+        for (final r in widget.operations[s.positionKey] ?? <OperationRecord>[])
           if (!r.isAdjustment) (r.fee, s.currency),
     ]);
+    void choose(_HoldingGroup group, {_HoldingPosition? position}) {
+      setState(() {
+        _chosenSecurity = group.key;
+        _selectedPositionKey = position?.stock.positionKey;
+        _expandedSecurity =
+            group.multi && (position != null || _expandedSecurity != group.key)
+            ? group.key
+            : null;
+      });
+      if (compare && (!group.multi || position != null)) {
+        _focusDetail(_holdingDetail);
+      }
+    }
+
     final weights = _panel(
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2347,25 +2397,27 @@ class AnalysisPageState extends State<AnalysisPage>
               _legend(L10n.t('incomeNetDividends'), AppColors.warning),
             ],
           ),
-          for (final (stock, value) in stocks)
+          for (final group in groups) ...[
             KeyedSubtree(
-              key: chosen?.$1 == stock ? _holdingSelection : null,
+              key: chosen == group ? _holdingSelection : null,
               child: _holdingRow(
-                stock,
-                value,
-                complete && value != null ? value / amount : null,
-                compare ? paid[stock]!.amount / annual.amount : null,
+                group,
+                complete && group.value != null ? group.value! / amount : null,
+                compare ? group.paid.amount / annual.amount : null,
+                expanded: _expandedSecurity == group.key,
                 selected:
-                    (compare || _selectedSecurity == _key(stock)) &&
-                    chosen?.$1 == stock,
-                onTap: compare
-                    ? () {
-                        setState(() => _selectedSecurity = _key(stock));
-                        _focusDetail(_holdingDetail);
-                      }
-                    : null,
+                    chosen == group &&
+                    (compare || group.key == _chosenSecurity),
+                onTap: group.multi || compare ? () => choose(group) : null,
               ),
             ),
+            if (group.multi && _expandedSecurity == group.key)
+              _holdingAccounts(
+                group,
+                _selectedPositionKey,
+                (position) => choose(group, position: position),
+              ),
+          ],
         ],
       ),
     );
@@ -2374,11 +2426,11 @@ class AnalysisPageState extends State<AnalysisPage>
         : KeyedSubtree(
             key: _holdingDetail,
             child: _scenario(
-              chosen.$1,
-              chosen.$2,
-              paid[chosen.$1]!,
+              activePosition?.stock ?? chosen.labelStock,
+              selectedValue,
+              activePosition?.paid ?? chosen.paid,
               annual,
-              complete && chosen.$2 != null ? chosen.$2! / amount : null,
+              complete && selectedValue != null ? selectedValue / amount : null,
               (value) => setState(() => _payoutChange = value),
             ),
           );
@@ -2387,7 +2439,7 @@ class AnalysisPageState extends State<AnalysisPage>
         _metric(
           L10n.t('assetTotalCost'),
           _incomeTotal(total),
-          "${L10n.t('tabStock')} (${stocks.length})",
+          "${L10n.t('tabStock')} (${groups.length})",
           AppColors.textPrimary,
         ),
         _metric(
@@ -2474,10 +2526,13 @@ class AnalysisPageState extends State<AnalysisPage>
         context,
         stock: stock,
         row: row,
-        records: widget.operations[stock.symbol] ?? [],
+        records: widget.operations[stock.positionKey] ?? [],
         dividends: _receipts(stock),
         currency: widget.currency,
-        initialEstimate: row.estimateIn(_overrides),
+        initialEstimate: row.estimateIn(
+          _overrides,
+          positionId: stock.positionId,
+        ),
         onRegister: widget.onRegister,
       );
 
@@ -2496,7 +2551,7 @@ class AnalysisPageState extends State<AnalysisPage>
                   child: StockLogo(stock: stock),
                 ),
                 title: Text(stock.companyName),
-                subtitle: Text(stock.symbol),
+                subtitle: Text(withAccount(stock.symbol, stock)),
                 onTap: () {
                   Navigator.pop(ctx);
                   widget.onRegister(stock, null);

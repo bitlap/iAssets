@@ -70,11 +70,12 @@ class MarketAndCurrencyBadges extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 4,
+      runSpacing: 4,
       children: [
         CurrencyBadge(currency, fontSize: fontSize),
-        const SizedBox(width: 4),
         MarketBadge(market, fontSize: fontSize),
       ],
     );

@@ -1,3 +1,4 @@
+import '../stock/trading_account.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -62,12 +63,14 @@ class RecordCardContent {
       sign: adjustment != null ? '' : (buy ? '+' : '-'),
     );
     return RecordCardContent._(
-      title: StockConfig.recordTitle(
-        record.description,
-        stock.symbol,
-        action: record.action,
-        type: record.type,
-      ),
+      title: adjustment?.accountOnly == true
+          ? "${L10n.t('opChangeSecuritiesAccount')} ${stock.symbol}"
+          : StockConfig.recordTitle(
+              record.description,
+              stock.symbol,
+              action: record.action,
+              type: record.type,
+            ),
       // 校正没有成交额，保留最终股数及明确标注的持仓总成本。
       summary: adjustment == null
           ? money(record.amount * record.shares)
@@ -79,7 +82,9 @@ class RecordCardContent {
           : '-',
       trailing: adjustment == null ? shares : money(adjustment.cost),
       timestamp: timestamp,
-      footer: adjustment == null && record.fee != 0
+      footer: adjustment?.accountChanged == true
+          ? '${accountName(adjustment!.beforeInstitution)} → ${accountName(adjustment.afterInstitution)}'
+          : adjustment == null && record.fee != 0
           ? "${L10n.t('sectionFee')} ${CurrencyUtil.formatFee(record.fee, stock.currency)}"
           : null,
       accent: adjustment != null

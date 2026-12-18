@@ -10,7 +10,6 @@ import '../../models/stock_search_models.dart';
 import '../../services/stock_search_service.dart';
 import '../../services/stock_name_service.dart';
 import '../../services/stock_quote_service.dart';
-import '../../utils/center_toast.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/logo_cacher.dart';
 import '../../utils/stock_logo_urls.dart';
@@ -28,15 +27,14 @@ class SearchStockDialog extends StatefulWidget {
   final FutureOr<void> Function(StockModel stock, OperationRecord buyRecord)
   onStockAdded;
 
-  /// 当前已持有的股票代码列表，用于去重
-  final Set<String> existingSymbols;
+  final List<StockModel> holdings;
   final bool Function()? canAddStock;
   final StockNameService? nameService;
 
   const SearchStockDialog({
     super.key,
     required this.onStockAdded,
-    this.existingSymbols = const {},
+    this.holdings = const [],
     this.canAddStock,
     this.nameService,
   });
@@ -241,14 +239,6 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
   /// 添加股票到持仓列表
   Future<void> _addStock(StockSearchResult stock) async {
-    if (widget.existingSymbols.contains(stock.code)) {
-      CenterToast.warning(
-        context,
-        StockConfig.searchAlreadyExists.replaceAll('{code}', stock.code),
-      );
-      return;
-    }
-
     final name = usesEnglishStockNames ? _names.resolve(stock) : null;
     // 先尝试从缓存获取行情，没有则实时获取
     StockQuote? quote = _quoteCache[stock.secid];
@@ -277,6 +267,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => _AddStockConfirmDialog(
+        holdings: widget.holdings,
         onSave: (result) async {
           final price = result['price'] as double;
           final shares = result['shares'] as double;
@@ -316,7 +307,13 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
           );
 
           if (widget.canAddStock?.call() == false) return;
-          await widget.onStockAdded(stockModel, buyRecord);
+          await widget.onStockAdded(
+            stockModel.openIn(
+              result['account'] as String?,
+              separate: widget.holdings.any((s) => s.positionKey == stock.code),
+            ),
+            buyRecord,
+          );
           if (sheetContext.mounted) Navigator.pop(sheetContext);
           if (mounted) Navigator.pop(context);
         },
@@ -605,15 +602,8 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
         final quote = _quoteCache[stock.secid];
         final isLoadingQuote = _loadingQuotes.contains(stock.secid);
         final isFailedQuote = _failedQuotes.contains(stock.secid);
-        final isExisting = widget.existingSymbols.contains(stock.code);
 
-        return _buildStockItem(
-          stock,
-          quote,
-          isLoadingQuote,
-          isFailedQuote,
-          isExisting,
-        );
+        return _buildStockItem(stock, quote, isLoadingQuote, isFailedQuote);
       },
     );
   }
@@ -624,7 +614,6 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
     StockQuote? quote,
     bool isLoadingQuote,
     bool isFailedQuote,
-    bool isExisting,
   ) {
     final changePercent = quote?.changePercent ?? 0.0;
     final isPositive = changePercent >= 0;
@@ -642,7 +631,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
     return InkWell(
       key: _rowKeys.putIfAbsent(stock.secid, () => GlobalKey()),
-      onTap: isExisting ? null : () => _addStock(stock),
+      onTap: () => _addStock(stock),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(border: Border(bottom: AppDivider.side)),
@@ -786,13 +775,11 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: isExisting
-                          ? AppColors.border
-                          : AppColors.surfaceElevated.withValues(alpha: 0.5),
+                      color: AppColors.surfaceElevated.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      isExisting ? AppConfig.btnAdded : AppConfig.btnAdd,
+                      AppConfig.btnAdd,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyles.body13,
@@ -829,11 +816,13 @@ class FlexibleChild extends StatelessWidget {
 
 /// 开仓与后续加减仓共用同一套交易表单。
 class _AddStockConfirmDialog extends StatelessWidget {
+  final List<StockModel> holdings;
   final Future<void> Function(Map<String, dynamic>) onSave;
   final String stockCode, stockName, market, currency;
   final double defaultPrice;
   final bool canSelectCurrency;
   const _AddStockConfirmDialog({
+    required this.holdings,
     required this.onSave,
     required this.stockCode,
     required this.stockName,
@@ -859,7 +848,9 @@ class _AddStockConfirmDialog extends StatelessWidget {
     ),
     mode: TradeEntryMode.open,
     canSelectCurrency: canSelectCurrency,
-    onTrade: (price, shares, fee, currency) => onSave({
+    holdings: holdings,
+    onOpen: (price, shares, fee, currency, account) => onSave({
+      'account': account,
       'price': price,
       'shares': shares,
       'fee': fee,

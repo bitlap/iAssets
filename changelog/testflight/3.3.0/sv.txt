@@ -1,6 +1,6 @@
-• Tryck på månaden för att se veckan eller håll ned för att välja månad. Filtrera utdelningar och inlåningsräntor och kontrollera månadens detaljer och tillgängligt belopp på förfallodagen.
-• Byt år och kontrollera förändringen från föregående år och nettoutdelningen per aktie. En simulering av ändrad utdelning ska inte påverka registreringarna.
+• Registrera samma aktie på flera konton och jämför kostnader och utdelningar per konto.
+• Välj ett konto för ett befintligt innehav. Stäng positionen på bara ett konto och kontrollera historiken, det andra kontot och återställningen från säkerhetskopian.
 
-Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
+Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 
 https://github.com/bitlap/iAssets/issues

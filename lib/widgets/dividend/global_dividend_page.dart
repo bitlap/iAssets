@@ -57,10 +57,15 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
   final _detail = GlobalKey();
   int? _year;
   String? _filterMarket;
-  (String, String, String, bool)? _selected;
+  (String, String, String, bool, String?)? _selected;
   PositionScope _scope = PositionScope.all;
-  (String, String, String, bool) _key(GlobalDividendStockItem i) =>
-      (i.marketType, i.symbol, i.currency, i.currentShares > 0);
+  (String, String, String, bool, String?) _key(GlobalDividendStockItem i) => (
+    i.marketType,
+    i.symbol,
+    i.currency,
+    i.currentShares > 0,
+    i.stock.institutionId,
+  );
   late GlobalDividendOverview _overview;
 
   @override
@@ -101,7 +106,10 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
         MarketUtil.matchesFilter(_filterMarket, stock.marketType);
 
     final groups =
-        <(String, String, String), (StockModel, List<DividendRecord>)>{};
+        <
+          (String, String, String, String?),
+          (StockModel, List<DividendRecord>)
+        >{};
     if (_scope != PositionScope.held) {
       for (final p in widget.closed) {
         if (p.dividends.isEmpty || !matchesMarket(p.stock)) continue;
@@ -111,6 +119,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
               s.marketType,
               s.symbol,
               s.currency,
+              s.institutionId,
             ), () => (s, <DividendRecord>[]))
             .$2
             .addAll(p.dividends);

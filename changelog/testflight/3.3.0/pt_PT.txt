@@ -1,6 +1,6 @@
-• Toque no mês para ver a semana ou mantenha premido para escolher um mês. Filtre dividendos e juros de depósitos e verifique os detalhes mensais e o montante disponível no vencimento.
-• Mude de ano e verifique a variação homóloga e o dividendo líquido por ação. A simulação de alterações nos dividendos deve manter os registos intactos.
+• Registe a mesma ação em várias contas e compare os custos e dividendos de cada uma.
+• Associe uma conta a uma posição existente. Feche a posição numa só conta e verifique o histórico, a outra conta e o restauro da cópia de segurança.
 
-Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
+Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 
 https://github.com/bitlap/iAssets/issues

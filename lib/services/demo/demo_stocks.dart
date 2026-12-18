@@ -35,6 +35,13 @@ class DemoStocks {
         final custom = exchange == MarketUtil.customMarket;
         final stock = StockModel(
           symbol: symbol,
+          institutionId: switch (exchange) {
+            MarketUtil.exchangeNASDAQ ||
+            MarketUtil.exchangeNYSE => i.isEven ? 'IBKR' : 'FUTU',
+            MarketUtil.exchangeHK => i.isEven ? 'FUTU' : 'USMART',
+            MarketUtil.customMarket => i.isEven ? 'ALIPAY' : null,
+            _ => i.isEven ? 'CMB' : null,
+          },
           companyName: custom && L10n.currentLang != L10n.langZh
               ? english
               : original,

@@ -1,3 +1,4 @@
+import '../stock/trading_account.dart';
 import 'package:flutter/material.dart';
 
 import '../../config/app_config.dart';
@@ -31,7 +32,7 @@ class DividendStockSection extends StatelessWidget {
         Text(name, style: TextStyles.subtitle),
         Text(
           [
-            item.symbol,
+            withAccount(item.symbol, item.stock),
             if (item.currentShares <= 0) L10n.t('closedScope'),
           ].join(' · '),
           style: TextStyles.caption,
@@ -187,7 +188,10 @@ class DividendStockDetails extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  item.companyName.isEmpty ? item.symbol : item.companyName,
+                  withAccount(
+                    item.companyName.isEmpty ? item.symbol : item.companyName,
+                    item.stock,
+                  ),
                   style: TextStyles.sectionTitle,
                 ),
               ),

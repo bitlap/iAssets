@@ -52,9 +52,19 @@ class DividendAnnouncement {
   String? get paymentId => paymentDate == null
       ? null
       : '$symbol/pay:${paymentDate!.toIso8601String()}';
+  // 公告来自同一证券，手动校正的股数、税率和每股金额按持仓分开。
+  String estimateKey(String? positionId) =>
+      positionId == null ? id : '$positionId/$id';
+  String? previousEstimateKey(String? positionId) =>
+      positionId == null || paymentId == null
+      ? paymentId
+      : '$positionId/$paymentId';
   DividendEstimateOverride? estimateIn(
-    Map<String, DividendEstimateOverride> values,
-  ) => values[id] ?? values[paymentId];
+    Map<String, DividendEstimateOverride> values, {
+    String? positionId,
+  }) =>
+      values[estimateKey(positionId)] ??
+      values[previousEstimateKey(positionId)];
   DateTime? get calendarDate => paymentDate ?? exDate;
   // 公告和登记仅用于股票提醒，不能作为收入日历中的到账日或除息日。
   DateTime? get noticeDate => calendarDate ?? declaredDate ?? recordDate;
