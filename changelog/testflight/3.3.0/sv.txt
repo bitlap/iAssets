@@ -1,5 +1,5 @@
-• Jämför belopp och tider för affärer och utdelningar. Dölj beloppen och kontrollera att även avgifter och beräkningar döljs.
-• Byt språk i appen och öppna Stängda positioner. Kontrollera datumformatet och att klockslaget visar sekunder.
+• Byt valuta och kontrollera valutasymbolerna före beloppen och procentandelarna under Analys och Tillgångar.
+• Ange 1.23456 i fältet ”Senaste NAV” och spara. Redigera igen och kontrollera att alla siffror finns kvar.
 
 Uppdatera alla enheter innan du synkroniserar. Äldre versioner kan inte importera format 3 med stängda positioner. Besked kan saknas eller komma sent. Kontrollera och registrera betalningar manuellt. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

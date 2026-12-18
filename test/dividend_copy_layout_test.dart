@@ -22,7 +22,7 @@ void main() {
       (1.0, '0.0'),
     ]) {
       final row = dividend(tax: rate);
-      final expected = '10.0000 × 1.0000 × $factor';
+      final expected = '10 × 1.00 × $factor';
       expect(RecordCardContent.dividend(stock(), row).detail, expected);
       await tester.pumpWidget(
         MaterialApp(
@@ -67,7 +67,7 @@ void main() {
       final hkd = tester.getRect(find.text(r'HK$9,870.00'));
       for (final (record, detail, amount) in [
         (received, find.text(L10n.t('dividendReceivedAmount')), usd),
-        (calculated, find.textContaining('987.0000'), hkd),
+        (calculated, find.textContaining('987.00'), hkd),
       ]) {
         final top = tester
             .getTopLeft(find.text(AppDateTime.date(record.date)))

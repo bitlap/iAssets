@@ -123,7 +123,7 @@ void main() {
               .widget<TextField>(find.byType(TextField).at(1))
               .controller!
               .text,
-          '1030.0000',
+          '1030',
           reason: language,
         );
         await tester.enterText(find.byType(TextField).first, 'Renewed savings');
@@ -177,7 +177,7 @@ void main() {
       final originalRate = tester.widget<TextField>(rate).controller!.text;
       await tester.enterText(amount, '1,299');
       await tester.enterText(rate, '3,65');
-      expect(tester.widget<TextField>(amount).controller!.text, '1030.0000');
+      expect(tester.widget<TextField>(amount).controller!.text, '1030');
       expect(tester.widget<TextField>(rate).controller!.text, originalRate);
       await tester.enterText(amount, '1299.32');
       await tester.enterText(rate, '3.65');

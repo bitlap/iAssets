@@ -209,7 +209,7 @@ class AssetHeader extends StatelessWidget {
                   Expanded(
                     child: DetailRow(
                       label,
-                      _formatRatio(value),
+                      CurrencyUtil.formatRatio(value, totalAssets),
                       sensitive: true,
                     ),
                   ),
@@ -219,12 +219,6 @@ class AssetHeader extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _formatRatio(double value) {
-    if (!totalAssets.isFinite || !value.isFinite) return '—';
-    if (totalAssets <= 0) return '0.0%';
-    return '${CurrencyUtil.formatDecimal(value / totalAssets * 100, digits: 1)}%';
   }
 }
 

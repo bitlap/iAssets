@@ -1,5 +1,5 @@
-• Porovnejte částky a časy u obchodů a dividend. Skryjte částky a ověřte, že zmizí i poplatky a výpočty.
-• Změňte jazyk aplikace a otevřete uzavřené pozice. Zkontrolujte formát data a zobrazení sekund v čase.
+• Změňte měnu a v analýze a přehledu aktiv zkontrolujte symboly měn před částkami a procentní podíly.
+• Do pole „Nejnovější NAV“ zadejte 1.23456 a uložte ji. Při další úpravě ověřte, že se zachovaly všechny číslice.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

@@ -84,6 +84,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(Dialog), findsNothing);
     expect(find.byType(AppFormSheet), findsOneWidget);
+    expect(find.text(L10n.t('incomeNetDividends')), findsOneWidget);
     expect(find.text(StockConfig.assetTotalDividendsHelp), findsOneWidget);
     expect(find.text(r'$123.00'), findsOneWidget);
     expect(find.text(r'$100.00'), findsOneWidget);
@@ -515,6 +516,8 @@ void main() {
         await tester.tap(find.text(StockConfig.assetPositionRatioLabel));
         await tester.pumpAndSettle();
         expect(find.text(StockConfig.assetOverallAssetsHelp), findsOneWidget);
+        expect(find.text('60.00%'), findsOneWidget);
+        expect(find.text('0.00%'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

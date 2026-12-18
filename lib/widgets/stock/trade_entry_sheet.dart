@@ -10,6 +10,7 @@ import '../common/app_filter_dropdown.dart';
 import '../common/change_preview.dart';
 import '../../models/stock_search_models.dart';
 import '../../services/stock_quote_service.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../config/app_config.dart';
@@ -27,10 +28,6 @@ import '../common/form_sheet.dart';
 import '../common/detail_panel.dart';
 
 enum TradeEntryMode { open, add, reduce, dividend }
-
-// 沿用四位展示；公告及实际到账有更多小数时保留，不在预填或编辑时截断。
-String _dividendInput(double value) =>
-    NumberFormat('0.0000############', CurrencyUtil.numberLocale).format(value);
 
 /// 开仓、加仓、减仓和派息共用的记录表单。
 /// 行情仅供参考，后台刷新不得覆盖用户输入。
@@ -121,7 +118,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       text: _dividend
           ? record == null
                 ? ''
-                : _dividendInput(record.amount)
+                : CurrencyUtil.formatInput(record.amount)
           : widget.stock.currentPrice > 0
           ? CurrencyUtil.formatInput(widget.stock.currentPrice)
           : '',
@@ -130,14 +127,16 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       text: _dividend
           ? record == null && widget.stock.shares == 0
                 ? ''
-                : _dividendInput(record?.shares ?? widget.stock.shares)
+                : CurrencyUtil.formatInput(
+                    record?.shares ?? widget.stock.shares,
+                  )
           : '',
     );
     _fee = TextEditingController();
     _received = TextEditingController(
       text: record?.receivedAmount == null
           ? ''
-          : _dividendInput(record!.receivedAmount!),
+          : CurrencyUtil.formatInput(record!.receivedAmount!),
     );
     _received.addListener(_changed);
     _price.addListener(_priceChanged);
@@ -161,11 +160,15 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   }
 
   void _prefillFee() {
-    final amount = _feeType == SettingsService.feeTypePercentage
-        ? (_p ?? 0) * (_q ?? 0) * _defaultFee / 100
-        : _defaultFee;
+    // 自动回填也不截断小数，避免二进制乘法的尾数进入表单。
+    var amount = CurrencyUtil.formatInput(_defaultFee);
+    if (_feeType == SettingsService.feeTypePercentage) {
+      final price = Decimal.tryParse(_price.text) ?? Decimal.zero;
+      final shares = Decimal.tryParse(_shares.text) ?? Decimal.zero;
+      amount = (price * shares * Decimal.parse(amount)).shift(-2).toString();
+    }
     _changingFee = true;
-    _fee.text = CurrencyUtil.formatInput(amount);
+    _fee.text = amount;
     _changingFee = false;
   }
 
@@ -274,9 +277,11 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
         );
         return;
       }
-      final converted = price * rate;
+      final converted =
+          (Decimal.parse(price.toString()) * Decimal.parse(rate.toString()))
+              .toDouble();
       if (!converted.isFinite || converted <= 0) return;
-      // 按钮与输入框使用同一份行情、币种和精度，避免刷新后显示旧参考价。
+      // 按钮和输入框使用同一份换算结果，按钮显示两到四位小数。
       _referencePrice = converted;
       _referenceCurrency = currency;
       _price.text = CurrencyUtil.formatInput(converted);
@@ -493,10 +498,10 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                           action: _sell
                               ? TextButton(
                                   key: const ValueKey('trade-sell-all'),
-                                  onPressed: () => _shares.text = widget
-                                      .stock
-                                      .shares
-                                      .toString(),
+                                  onPressed: () =>
+                                      _shares.text = CurrencyUtil.formatInput(
+                                        widget.stock.shares,
+                                      ),
                                   style: _inlineActionStyle,
                                   child: Text(
                                     L10n.t('entrySellAll'),
@@ -577,11 +582,13 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                         key: const ValueKey('trade-summary'),
                         children: [
                           DetailAmount(
-                            "${L10n.t(_dividend
-                                ? 'assetAfterTaxDividendsLabel'
-                                : _sell
-                                ? 'entrySellNet'
-                                : 'entryBuyTotal')} · $_currency",
+                            L10n.t(
+                              _dividend
+                                  ? 'assetAfterTaxDividendsLabel'
+                                  : _sell
+                                  ? 'entrySellNet'
+                                  : 'entryBuyTotal',
+                            ),
                             valid ? _money(total) : '—',
                             key: const ValueKey('trade-net'),
                           ),
@@ -600,11 +607,16 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                 ? L10n.t('entryTax')
                                 : StockConfig.editFeeLabel,
                             valid
-                                ? CurrencyUtil.formatMoney(
-                                    _dividend || _sell ? -fee : fee,
-                                    _currency,
-                                    showPositiveSign: true,
-                                  )
+                                ? _dividend
+                                      ? CurrencyUtil.formatMoney(
+                                          -fee,
+                                          _currency,
+                                        )
+                                      : CurrencyUtil.formatFee(
+                                          _sell ? -fee : fee,
+                                          _currency,
+                                          showPositiveSign: true,
+                                        )
                                 : '—',
                             sensitive: true,
                           ),
@@ -612,7 +624,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                             DetailRow(
                               L10n.t('entrySharesAfter'),
                               valid
-                                  ? '${CurrencyUtil.formatDecimal(widget.stock.shares, digits: 4)} → ${CurrencyUtil.formatDecimal(after, digits: 4)}'
+                                  ? '${CurrencyUtil.formatQuantity(widget.stock.shares)} → ${CurrencyUtil.formatQuantity(after)}'
                                   : '—',
                               sensitive: true,
                             ),
@@ -727,8 +739,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
         ChangePreviewRow(
           id: 'shares',
           label: StockConfig.dividendEditSharesLabel,
-          before: changePreviewNumber(original.shares),
-          after: changePreviewNumber(_q != null && _q! > 0 ? _q : null),
+          before: CurrencyUtil.formatQuantity(original.shares),
+          after: CurrencyUtil.formatQuantity(_q != null && _q! > 0 ? _q : null),
         ),
         ChangePreviewRow(
           id: 'rate',
@@ -750,7 +762,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
         ),
         ChangePreviewRow(
           id: 'net',
-          label: '${StockConfig.dividendTotalAfterTax} · ${original.currency}',
+          label: StockConfig.dividendTotalAfterTax,
           before: money(original.afterTaxAmount),
           after: money(valid ? net : null),
           summary: true,

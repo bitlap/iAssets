@@ -1,5 +1,5 @@
-• Porównaj kwoty i godziny transakcji oraz wypłat dywidend. Ukryj kwoty i sprawdź, czy znikają także prowizje i obliczenia.
-• Zmień język aplikacji i otwórz zamknięte pozycje. Sprawdź format daty i upewnij się, że czas zawiera sekundy.
+• Zmień walutę i sprawdź symbole przed kwotami oraz udziały procentowe w analizie i zestawieniu aktywów.
+• Wpisz 1.23456 w polu „Najnowszy NAV” i zapisz. Otwórz ponownie do edycji i sprawdź, czy zachowano wszystkie cyfry.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

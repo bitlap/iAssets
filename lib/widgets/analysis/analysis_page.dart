@@ -375,12 +375,15 @@ class AnalysisPageState extends State<AnalysisPage>
   ConvertedTotal _sum(Iterable<(double?, String?)> values) =>
       convertedTotal(values, widget.currency);
 
-  String _total(ConvertedTotal total, {bool signed = false}) {
-    final money = CurrencyUtil.formatMoney(
-      total.amount,
-      widget.currency,
-      showPositiveSign: signed,
-    );
+  // 汇总后再格式化，避免逐笔舍入。小额手续费最多显示四位小数。
+  String _total(ConvertedTotal total, {bool signed = false, bool fee = false}) {
+    final money = fee
+        ? CurrencyUtil.formatFee(total.amount, widget.currency)
+        : CurrencyUtil.formatMoney(
+            total.amount,
+            widget.currency,
+            showPositiveSign: signed,
+          );
     return total.missing > 0 ? '$money *' : money;
   }
 
@@ -982,7 +985,7 @@ class AnalysisPageState extends State<AnalysisPage>
       title: deposit.name.isEmpty ? L10n.t('timeDeposit') : deposit.name,
       date: review
           ? "${L10n.t('incomeMaturity')} ${AppDateTime.date(term.date)}"
-          : '${_date(term.date)} · ${deposit.currency}',
+          : _date(term.date),
       amount: _money(term.amount, deposit.currency),
       caption: L10n.t(
         term.paid
@@ -1277,10 +1280,7 @@ class AnalysisPageState extends State<AnalysisPage>
             style: TextStyles.subtitle.copyWith(color: AppColors.warning),
           ),
         ),
-        _line(
-          L10n.t('analysisReceived'),
-          '${_date(row.date)} · ${row.currency}',
-        ),
+        _line(L10n.t('analysisReceived'), _date(row.date)),
       ],
     ),
   );
@@ -1960,7 +1960,7 @@ class AnalysisPageState extends State<AnalysisPage>
     );
     final complete = missing == 0 && amount > 0;
     String weight(double value) =>
-        complete ? '${CurrencyUtil.formatDecimal(value / amount * 100)}%' : '—';
+        complete ? CurrencyUtil.formatRatio(value, amount) : '—';
     final profit = _sum(
       stocks.map((e) => (e.$1.profitLossAmount, e.$1.currency)),
     );
@@ -2043,7 +2043,11 @@ class AnalysisPageState extends State<AnalysisPage>
               sensitive: true,
               color: AppColors.warning,
             ),
-            _line(L10n.t('analysisFees'), _total(fees), sensitive: true),
+            _line(
+              L10n.t('analysisFees'),
+              _total(fees, fee: true),
+              sensitive: true,
+            ),
           ],
         ),
       ),

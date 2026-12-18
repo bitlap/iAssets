@@ -29,7 +29,7 @@ void main() {
                       textDirection: direction,
                       child: SettingsSelectableItem(
                         label: 'USD',
-                        detailText: r'$ 1.0000',
+                        detailText: r'$ 1.00',
                         isSelected: true,
                         onTap: () {},
                       ),
@@ -39,7 +39,7 @@ void main() {
               ),
             );
             final label = tester.getRect(find.text('USD'));
-            final detail = tester.getRect(find.text(r'$ 1.0000'));
+            final detail = tester.getRect(find.text(r'$ 1.00'));
             final check = tester.getRect(find.byIcon(Icons.check));
             if ((detail.center.dy - label.center.dy).abs() < 1) {
               expect(

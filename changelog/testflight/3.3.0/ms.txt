@@ -1,5 +1,5 @@
-• Bandingkan amaun dan masa dalam rekod dagangan dan dividen. Sembunyikan amaun dan pastikan yuran serta formula turut disembunyikan.
-• Tukar bahasa aplikasi dan buka posisi yang ditutup. Semak format tarikh dan pastikan masa merangkumi saat.
+• Tukar mata wang dan semak simbol sebelum amaun serta peratusan pada halaman Analisis dan Aset.
+• Masukkan 1.23456 dalam medan “NAV terkini” dan simpan. Edit semula dan pastikan semua digit dikekalkan.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

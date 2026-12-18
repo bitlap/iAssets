@@ -7,6 +7,7 @@ import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/stock_name_service.dart';
+import 'package:assets/utils/currency_util.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_ui.dart';
@@ -291,7 +292,11 @@ void main() {
             }
             expect(find.text(AppConfig.btnAdd), findsOneWidget);
             expect(find.text(AppConfig.btnSave), findsNothing);
-            expect(find.text('10.0000 $currency'), findsOneWidget);
+            expect(
+              find.text('${CurrencyUtil.getSymbol(currency)}10.00'),
+              findsOneWidget,
+            );
+            expect(find.text('10.00 $currency'), findsNothing);
             final resultLabel = tester.widget<Text>(
               find.text(MarketUtil.marketLabel(entry.key)).last,
             );
@@ -324,7 +329,7 @@ void main() {
             expect(find.text(currency), findsOneWidget);
             expect(
               tester.widget<TextField>(inputs.at(1)).controller!.text,
-              '10.0000',
+              '10',
             );
             // 搜索输入框仍保留在确认弹窗后方。
             await tester.enterText(inputs.at(1), '10');

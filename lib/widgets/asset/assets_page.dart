@@ -1220,11 +1220,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           ? AssetConfig.remainingDays(daysLeft)
           : AssetConfig.expired;
       detail =
-          '$term\n${AssetConfig.fieldAnnualRate.replaceAll(' (%)', '')} ${CurrencyUtil.formatCompact(asset.annualRate, grouped: false)}%\n${AssetConfig.depositMaturityDate.replaceAll('{date}', DateFormat.yMd(L10n.intlLocale).format(asset.endDate))}${asset.autoRenew ? ' · ${AssetConfig.depositAutoRenew}' : ''}';
+          '$term\n${AssetConfig.annualRateLabel} ${CurrencyUtil.formatDecimal(asset.annualRate)}%\n${AssetConfig.depositMaturityDate.replaceAll('{date}', DateFormat.yMd(L10n.intlLocale).format(asset.endDate))}${asset.autoRenew ? ' · ${AssetConfig.depositAutoRenew}' : ''}';
       if (daysLeft <= 0) detailColor = AssetStyle.deposit;
     } else if (asset is WealthProduct) {
       detail =
-          '${AssetConfig.fieldNav} ${CurrencyUtil.formatPrice(asset.nav)}\n${AssetConfig.fieldShares} ${CurrencyUtil.formatCompact(asset.shares, grouped: false)}';
+          '${AssetConfig.fieldNav} ${CurrencyUtil.formatPrice(asset.nav)}\n${AssetConfig.fieldShares} ${CurrencyUtil.formatCompact(asset.shares, formatBase: CurrencyUtil.formatQuantity)}';
     }
     final category = _categories.firstWhere(
       (category) => category.id == asset.categoryKey,

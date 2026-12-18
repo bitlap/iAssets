@@ -99,7 +99,7 @@ void main() {
     expect(find.byType(PositionAdjustmentPreview), findsNothing);
     expect(find.byType(BottomSheet), findsNothing);
     expect(find.byType(TextField), findsNothing);
-    expect(find.text(r'$2,340.0000'), findsOneWidget);
+    expect(find.text(r'$2,340.00'), findsOneWidget);
     await tester.drag(opCards.first, const Offset(-600, 0));
     await tester.pumpAndSettle();
     // 左滑不会删除或切换到派息列表。

@@ -85,7 +85,7 @@ void main() {
             await tester.pumpAndSettle();
             if (row.$3 > 0) {
               expect(
-                find.text('${CurrencyUtil.formatRate(row.$3)} ${row.$2}'),
+                find.text('${row.$2}${CurrencyUtil.formatPrice(row.$3)}'),
                 findsOneWidget,
               );
             }
@@ -274,8 +274,8 @@ void main() {
             await tester.pumpAndSettle();
             final fields = find.byType(TextField);
             final expected = availableFx
-                ? (24.565 / .9 * .8).toStringAsFixed(4)
-                : '10.0000';
+                ? (24.565 * (.8 / .9)).toString()
+                : '10';
             expect(
               tester.widget<TextField>(fields.first).controller!.text,
               expected,

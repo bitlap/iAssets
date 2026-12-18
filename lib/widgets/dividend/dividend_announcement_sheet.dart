@@ -133,7 +133,6 @@ class DividendAnnouncementSheet extends StatelessWidget {
         : shares * row.amount!;
     String date(DateTime? value) =>
         value == null ? L10n.t('analysisDateUnknown') : AppDateTime.date(value);
-    String number(double value) => CurrencyUtil.formatDecimal(value, digits: 4);
     String money(double value) =>
         CurrencyUtil.formatMoney(value, row.currency ?? currency);
     return CompanyActionForm(
@@ -182,7 +181,9 @@ class DividendAnnouncementSheet extends StatelessWidget {
             ),
             CompanyActionRow(
               L10n.t('analysisEstimatedShares'),
-              shares == null ? L10n.t('analysisSharesUnknown') : number(shares),
+              shares == null
+                  ? L10n.t('analysisSharesUnknown')
+                  : CurrencyUtil.formatQuantity(shares),
               sensitive: true,
             ),
             CompanyActionRow(

@@ -1,5 +1,5 @@
-• Sammenlign beløp og klokkeslett for handler og utbytte. Skjul beløpene og sjekk at gebyrer og beregninger også skjules.
-• Bytt språk i appen og åpne Lukkede posisjoner. Kontroller datoformatet og at klokkeslettet viser sekunder.
+• Bytt valuta og sjekk valutasymboler foran beløp og prosentandeler i analysen og oversikten over eiendeler.
+• Angi 1.23456 i feltet «Siste NAV» og lagre. Rediger på nytt og kontroller at alle sifrene er bevart.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

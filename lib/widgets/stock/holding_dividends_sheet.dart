@@ -49,7 +49,7 @@ Future<void> showHoldingDividendsSheet(
               final total = DetailPanel(
                 children: [
                   DetailAmount(
-                    "${L10n.t('incomeNetDividends')} · $currency",
+                    L10n.t('incomeNetDividends'),
                     money(dividends.total),
                     color: AppColors.warningText,
                   ),

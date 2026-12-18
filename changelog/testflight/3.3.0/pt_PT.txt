@@ -1,5 +1,5 @@
-• Compare os valores e as horas das operações e dos dividendos. Oculte os valores e confirme que as comissões e os cálculos também ficam ocultos.
-• Altere o idioma da aplicação e abra Posições fechadas. Verifique o formato da data e se a hora inclui os segundos.
+• Mude de moeda e verifique os símbolos antes dos montantes e as percentagens em Análise e Ativos.
+• Introduza 1.23456 em «NAV mais recente» e guarde. Volte a editar e confirme que todos os algarismos foram mantidos.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

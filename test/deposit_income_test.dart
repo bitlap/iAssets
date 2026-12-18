@@ -13,6 +13,7 @@ import 'package:assets/widgets/asset/deposit_income_sheet.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/demo_scope.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/monthly_amount_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -227,6 +228,13 @@ void main() {
       expect(
         find.descendant(of: sheet, matching: find.text(r'$3,600.00')),
         findsWidgets,
+      );
+      expect(
+        find.descendant(
+          of: find.descendant(of: sheet, matching: find.byType(DetailAmount)),
+          matching: find.text(L10n.t('depositMonthlyAverage')),
+        ),
+        findsOneWidget,
       );
       expect(find.text(r'$100,000.00 · 1.80%'), findsOneWidget);
       final note = find.text(L10n.t('depositIncomeNote'));

@@ -21,6 +21,7 @@ class DepositIncomeRow extends StatelessWidget {
   final DepositIncomeSummary summary;
   const DepositIncomeRow({super.key, required this.summary});
 
+  // 两项摘要都沿用总资产的显示币种，逐笔明细再标出各自的原币。
   Widget _metric(String label, double amount) => Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,7 +163,7 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
             style: TextStyles.subtitle,
           ),
           SensitiveText(
-            '${CurrencyUtil.formatMoney(d.principal, d.currency)} · ${CurrencyUtil.formatCompact(d.annualRate)}%',
+            '${CurrencyUtil.formatMoney(d.principal, d.currency)} · ${CurrencyUtil.formatDecimal(d.annualRate)}%',
             style: TextStyles.caption,
           ),
           Text(
@@ -209,7 +210,7 @@ class _DepositIncomeSheetState extends State<DepositIncomeSheet> {
           DetailPanel(
             children: [
               DetailAmount(
-                '${L10n.t('depositMonthlyAverage')} · ${summary.currency}',
+                L10n.t('depositMonthlyAverage'),
                 _money(summary.monthly),
               ),
               const AppDivider(height: 1),

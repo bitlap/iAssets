@@ -67,8 +67,10 @@ void main() {
           await file.locked(
             () => file.write(
               base
-                  .apply('deviceA', base.visible, variant(20))
-                  .merge(base.apply('deviceB', base.visible, variant(30)))
+                  .apply('deviceA', base.visible, variant(-52.43))
+                  .merge(
+                    base.apply('deviceB', base.visible, variant(1298.67001)),
+                  )
                   .toJson(),
             ),
           );
@@ -81,11 +83,11 @@ void main() {
         );
         await settleStorage(tester);
         expect(find.text('${L10n.t('syncProfitHistory')}(1)'), findsOneWidget);
-        expect(find.text('20 USD'), findsNothing);
+        expect(find.text(r'-$52.43'), findsNothing);
         await toggleGroup(tester, 'profit');
         expect(find.text(L10n.t('syncDailyProfits')), findsOneWidget);
-        expect(find.text('20 USD'), findsOneWidget);
-        expect(find.text('30 USD'), findsOneWidget);
+        expect(find.text(r'-$52.43'), findsOneWidget);
+        expect(find.text(r'$1,298.67001'), findsOneWidget);
         expect(find.text(L10n.t('syncRestoreAction')), findsNWidgets(2));
         final restore = find.text(L10n.t('syncRestoreAction')).first;
         await tester.ensureVisible(restore);
@@ -104,7 +106,10 @@ void main() {
         await settleStorage(tester);
         await tester.runAsync(() async {
           final data = await IcloudStorage.exportProfitHistory();
-          expect((data['daily'] as List).single['totalProfit'], anyOf(20, 30));
+          expect(
+            (data['daily'] as List).single['totalProfit'],
+            anyOf(-52.43, 1298.67001),
+          );
           expect(await IcloudStorage.syncConflicts(), isEmpty);
           expect(
             (await IcloudStorage.exportRecoveryArchive())['profits'],
@@ -208,7 +213,7 @@ void main() {
     (tester) async {
       L10n.applyLanguage('en');
       await tester.runAsync(() async {
-        final record = dividend(amount: 1);
+        final record = dividend(amount: 1, tax: .07);
         await IcloudStorage.saveStocks(
           [stock()],
           {},
@@ -254,12 +259,12 @@ void main() {
       );
       await settleStorage(tester);
       expect(find.text(L10n.t('syncVersions')), findsOneWidget);
-      expect(find.text('2 USD'), findsNothing);
+      expect(find.text(r'$2.00'), findsNothing);
       expect(find.text(L10n.t('syncRestoreAction')), findsNothing);
       await toggleGroup(tester, 'dividend');
-      expect(find.text('2 USD'), findsOneWidget);
+      expect(find.text(r'$2.00'), findsOneWidget);
       await toggleGroup(tester, 'dividend');
-      expect(find.text('2 USD'), findsNothing);
+      expect(find.text(r'$2.00'), findsNothing);
       await toggleGroup(tester, 'dividend');
       expect(
         find.text('${L10n.t('dividendOverviewTitle')}(1)'),
@@ -268,16 +273,16 @@ void main() {
       expect(find.text(L10n.t('syncHoldingDetails')), findsNothing);
       expect(find.text(L10n.t('syncRestoreAction')), findsNWidgets(2));
       expect(find.text(L10n.t('btnSave')), findsNothing);
-      final amount = tester.getRect(find.text('2 USD'));
+      final amount = tester.getRect(find.text(r'$2.00'));
       final symbol = tester.getRect(find.text('TEST').last);
       expect(amount.right, closeTo(symbol.right, .01));
-      expect(find.text('10%'), findsNWidgets(2));
-      expect(find.text('3 USD'), findsOneWidget);
+      expect(find.text('7.00%'), findsNWidgets(2));
+      expect(find.text(r'$3.00'), findsOneWidget);
       final save = find
           .descendant(
             of: find
                 .ancestor(
-                  of: find.text('2 USD'),
+                  of: find.text(r'$2.00'),
                   matching: find.byType(Container),
                 )
                 .first,

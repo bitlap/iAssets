@@ -1,5 +1,5 @@
-• Comparez les montants et les heures des opérations et des dividendes. Masquez les montants et vérifiez que les frais et les calculs disparaissent aussi.
-• Changez la langue de l’app et ouvrez les positions clôturées. Vérifiez le format de la date et la présence des secondes dans l’heure.
+• Changez de devise et vérifiez les symboles devant les montants et les pourcentages dans Analyse et Actifs.
+• Saisissez 1.23456 dans le champ « Dernière NAV » et enregistrez. Rouvrez le formulaire et vérifiez que tous les chiffres sont conservés.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

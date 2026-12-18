@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import '../../models/dividend_announcement.dart';
 import '../../l10n/l10n.dart';
@@ -28,11 +29,11 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
         ? ''
         : CurrencyUtil.formatInput(widget.initial!.shares),
   );
-  late final tax = TextEditingController(
-    text: widget.initial == null
-        ? ''
-        : CurrencyUtil.formatInput(widget.initial!.taxRate * 100),
-  );
+  // 百分比回填只移动小数点，避免 7% 变成 7.000000000000001。
+  late final initialTax = widget.initial == null
+      ? ''
+      : Decimal.parse(widget.initial!.taxRate.toString()).shift(2).toString();
+  late final tax = TextEditingController(text: initialTax);
   @override
   void initState() {
     super.initState();
@@ -52,13 +53,18 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
   Widget build(BuildContext context) {
     final q = CurrencyUtil.parseInput(shares.text),
         t = CurrencyUtil.parseInput(tax.text);
+    final taxRate = tax.text == initialTax
+        ? widget.initial?.taxRate
+        : t == null
+        ? null
+        : t / 100;
     final valid =
         q != null &&
         q >= 0 &&
         t != null &&
         t >= 0 &&
         t <= 100 &&
-        (q != widget.initial?.shares || t / 100 != widget.initial?.taxRate);
+        (q != widget.initial?.shares || taxRate != widget.initial?.taxRate);
     return AppSheetForm(
       title: L10n.t('analysisAdjust'),
       confirmText: AppConfig.btnSave,
@@ -82,7 +88,7 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
       onConfirm: () async {
         try {
           await widget.onSave(
-            DividendEstimateOverride(shares: q!, taxRate: t! / 100),
+            DividendEstimateOverride(shares: q!, taxRate: taxRate!),
           );
         } catch (error) {
           if (context.mounted) CenterToast.failure(context, error);

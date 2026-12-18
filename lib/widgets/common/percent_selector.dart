@@ -1,3 +1,4 @@
+import '../../utils/currency_util.dart';
 import 'app_popup_menu.dart';
 import 'app_borders.dart';
 import 'app_tap_surface.dart';
@@ -33,7 +34,7 @@ Widget buildPercentSelector(
                 child: AppMenuSelection(
                   selected: isSel,
                   child: Text(
-                    '${v.toInt()}%',
+                    '${CurrencyUtil.formatDecimal(v)}%',
                     style: TextStyles.body13.copyWith(
                       fontWeight: isSel ? FontWeight.w600 : FontWeight.normal,
                     ),
@@ -57,7 +58,10 @@ Widget buildPercentSelector(
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('${selected.toInt()}%', style: TextStyles.bodyMedium),
+              Text(
+                '${CurrencyUtil.formatDecimal(selected)}%',
+                style: TextStyles.bodyMedium,
+              ),
               const SizedBox(width: 4),
               Icon(
                 Icons.keyboard_arrow_down,

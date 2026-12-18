@@ -79,7 +79,7 @@ class _CorporateActionSheetState extends State<CorporateActionSheet> {
           children: [
             _row(
               L10n.t('recordsDivShares'),
-              '${CurrencyUtil.formatRate(widget.stock.shares)} → ${CurrencyUtil.formatRate(after)}',
+              '${CurrencyUtil.formatQuantity(widget.stock.shares)} → ${CurrencyUtil.formatQuantity(after)}',
               sensitive: true,
             ),
             _row(

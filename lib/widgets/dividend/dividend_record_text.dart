@@ -14,7 +14,7 @@ String dividendRecordDetail(DividendRecord record) {
   if (rate == null) return '—';
   final factor = Decimal.one - rate;
   return [
-    CurrencyUtil.formatRate(record.shares),
+    CurrencyUtil.formatQuantity(record.shares),
     CurrencyUtil.formatPrice(record.amount),
     factor.scale == 0 ? factor.toStringAsFixed(1) : factor.toString(),
   ].join(StockConfig.recordsTimesSign);

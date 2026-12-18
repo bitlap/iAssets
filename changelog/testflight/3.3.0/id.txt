@@ -1,5 +1,5 @@
-• Bandingkan jumlah dan waktu pada catatan transaksi dan dividen. Sembunyikan jumlah dan pastikan biaya serta rumus juga tersembunyi.
-• Ubah bahasa aplikasi dan buka posisi yang ditutup. Periksa format tanggal dan pastikan waktu mencakup detik.
+• Ganti mata uang dan periksa simbol di depan nominal serta persentase pada halaman Analisis dan Aset.
+• Masukkan 1.23456 di kolom “NAV terbaru”, lalu simpan. Edit kembali dan pastikan semua digit tetap ada.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

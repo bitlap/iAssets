@@ -419,7 +419,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           : '',
     );
     rateCtrl = TextEditingController(
-      text: td != null ? td.annualRate.toString() : '',
+      text: td != null ? CurrencyUtil.formatInput(td.annualRate) : '',
     );
     startDate = widget.rollover ? td!.endDate : td?.startDate ?? DateTime.now();
     durationMonths = td?.durationMonths ?? 12;
@@ -646,7 +646,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
               ),
               ChangePreviewRow(
                 id: 'rate',
-                label: AssetConfig.fieldAnnualRate,
+                label: AssetConfig.annualRateLabel,
                 before:
                     '${changePreviewNumber(widget.td!.annualRate, digits: 2)}%',
                 after: _previewInput(rateCtrl, allowZero: true) == null
@@ -876,7 +876,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: AppNumberField(controller: navCtrl, hintText: '1.0000'),
+              child: AppNumberField(controller: navCtrl, hintText: '1.00'),
             ),
             const SizedBox(width: 8),
             _currencySelector(
@@ -900,8 +900,8 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
               ChangePreviewRow(
                 id: 'shares',
                 label: AssetConfig.fieldShares,
-                before: changePreviewNumber(widget.wp!.shares),
-                after: changePreviewNumber(_previewInput(sharesCtrl)),
+                before: CurrencyUtil.formatQuantity(widget.wp!.shares),
+                after: CurrencyUtil.formatQuantity(_previewInput(sharesCtrl)),
               ),
               ChangePreviewRow(
                 id: 'nav',

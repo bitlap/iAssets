@@ -83,14 +83,11 @@ void main() {
           expect(find.text('696.99'), findsOneWidget);
           expect(find.text(StockConfig.stockDetailTotalCost), findsOneWidget);
           expect(tester.widget<Text>(find.text('696.99')).style!.fontSize, 16);
-          expect(
-            tester.widget<Text>(find.text('348.4950')).style!.fontSize,
-            16,
-          );
+          expect(tester.widget<Text>(find.text('348.495')).style!.fontSize, 16);
 
-          expect(find.text('348.4950'), findsOneWidget);
-          expect(find.text('342.0000'), findsOneWidget);
-          expect(find.text('355.0000'), findsOneWidget);
+          expect(find.text('348.495'), findsOneWidget);
+          expect(find.text('342.00'), findsOneWidget);
+          expect(find.text('355.00'), findsOneWidget);
           expect(
             find.text('${StockConfig.opBuy} 3 ${AppConfig.suffixCount}'),
             findsOneWidget,
@@ -100,9 +97,9 @@ void main() {
             findsOneWidget,
           );
           final cost = tester.getRect(find.text('696.99'));
-          final average = tester.getRect(find.text('348.4950'));
-          final low = tester.getRect(find.text('342.0000'));
-          final high = tester.getRect(find.text('355.0000'));
+          final average = tester.getRect(find.text('348.495'));
+          final low = tester.getRect(find.text('342.00'));
+          final high = tester.getRect(find.text('355.00'));
           expect(cost.top, closeTo(average.top, 6));
           expect(low.top, closeTo(high.top, .01));
           expect(low.top, greaterThan(cost.bottom));
@@ -134,7 +131,7 @@ void main() {
           );
           final background = find
               .ancestor(
-                of: find.text('342.0000'),
+                of: find.text('342.00'),
                 matching: find.byType(Container),
               )
               .first;

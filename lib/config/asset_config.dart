@@ -31,6 +31,9 @@ class AssetConfig {
   static String get fieldBalance => L10n.t('fieldBalance');
   static String get fieldPrincipal => L10n.t('fieldPrincipal');
   static String get fieldAnnualRate => L10n.t('fieldAnnualRate');
+  // 输入框在标题标注单位，只读明细直接在数字后显示百分号。
+  static String get annualRateLabel =>
+      fieldAnnualRate.replaceFirst(RegExp(r' \(%\)$'), '');
   static String get fieldStartDate => L10n.t('fieldStartDate');
   static String get fieldDuration => L10n.t('fieldDuration');
   static String get fieldShares => L10n.t('fieldShares');

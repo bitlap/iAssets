@@ -28,22 +28,22 @@ class PagesTest(unittest.TestCase):
 
     @patch('check_live.time.sleep')
     @patch('check_live.fetch')
-    def test_verify_checks_real_contents_and_both_legacy_links(self, get, sleep):
-        files = {'index.html': b'en', 'privacy/index.html': b'privacy', 'media/example.webp': b'pic'}
+    def test_verify_checks_only_current_site_and_localized_privacy_pages(self, get, sleep):
+        files = {'index.html': b'en', 'privacy/index.html': b'privacy', 'media/example.webp': b'pic',
+                 'privacy/zh-hans/index.html': b'hans', 'privacy/zh-hant/index.html': b'hant'}
         urls = {live.BASE + path.removesuffix('index.html'): data for path, data in files.items()}
         urls.update({live.BASE + live.STAMP: b'stamp', live.BASE + '?lang=en': b'en',
-                     live.BASE + 'privacy/?lang=en': b'privacy', live.LEGACY: b'iAssets',
-                     live.LEGACY + 'index.html': b'iAssets'})
+                     live.BASE + 'privacy/?lang=en': b'privacy'})
         get.side_effect = urls.__getitem__
         with redirect_stdout(StringIO()):
             live.verify(files, b'stamp')
         self.assertEqual({call.args[0] for call in get.call_args_list}, set(urls))
         urls[live.BASE + 'media/example.webp'] = b'old'
-        urls[live.LEGACY] = b'Not Found'
+        urls[live.BASE + 'privacy/zh-hans/'] = b'old'
         with redirect_stdout(StringIO()), self.assertRaises(SystemExit) as error:
             live.verify(files, b'stamp')
         self.assertIn('media/example.webp', str(error.exception))
-        self.assertIn(live.LEGACY, str(error.exception))
+        self.assertIn('privacy/zh-hans/', str(error.exception))
 
 
 if __name__ == '__main__':

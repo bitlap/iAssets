@@ -56,9 +56,9 @@ class RecordCardContent {
     final buy = record.type == StockConfig.opBuyType;
     final adjustment = record.adjustment;
     String money(double amount) =>
-        CurrencyUtil.formatMoney(amount, stock.currency, digits: 4);
+        CurrencyUtil.formatMoney(amount, stock.currency);
     final shares =
-        '${CurrencyUtil.formatRate(adjustment?.shares ?? record.shares)}${StockConfig.stockSharesSuffix}';
+        '${CurrencyUtil.formatQuantity(adjustment?.shares ?? record.shares)}${StockConfig.stockSharesSuffix}';
     return RecordCardContent._(
       title: StockConfig.recordTitle(
         record.description,
@@ -73,14 +73,14 @@ class RecordCardContent {
       detail: adjustment != null
           ? L10n.t('positionTotalCost')
           : record.amount > 0
-          ? '${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatRate(record.shares)}'
+          ? '${CurrencyUtil.formatPrice(record.amount)}${StockConfig.recordsTimesSign}${CurrencyUtil.formatQuantity(record.shares)}'
           : '-',
       trailing: adjustment == null
           ? "${buy ? '+' : '-'}$shares"
           : money(adjustment.cost),
       timestamp: timestamp,
       footer: adjustment == null && record.fee != 0
-          ? "${L10n.t('sectionFee')} ${money(record.fee)}"
+          ? "${L10n.t('sectionFee')} ${CurrencyUtil.formatFee(record.fee, stock.currency)}"
           : null,
       accent: adjustment != null
           ? AppColors.accent
@@ -97,7 +97,6 @@ class RecordCardContent {
         summary: CurrencyUtil.formatMoney(
           record.afterTaxAmount,
           record.currency,
-          digits: 4,
         ),
         detail: dividendRecordDetail(record),
         trailing: AppDateTime.date(record.date),
