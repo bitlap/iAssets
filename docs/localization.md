@@ -35,7 +35,13 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 ### 收入来源筛选
 
-收入日历和年度统计共用 `incomeDividends`。日历涵盖已登记和预计的股息，年度统计汇总已登记的税后股息。筛选名表达股息带来的收入，不限定税前税后，也不表示股息率或股价涨跌。定期一项沿用 `depositIncome`，与 `incomeTermInterest` 对照，范围为利息，不含本金。待核对弹窗和记录行仍使用简短的 `recordsDivLabel`。
+收入日历和年度统计共用 `incomeDividends`。日历涵盖已登记和预计的股息，年度统计汇总已登记的税后股息。筛选名表达股息带来的收入，不限定税前税后，也不表示股息率或股价涨跌。收入日历、待核对筛选和年度统计统一使用 `incomeTermInterest`，范围为利息，不含本金。简繁中文按本次产品命名要求使用「股息分红／股息分紅」。下表的原始用语保留为语义参考。资产页原有的 `depositIncome` 仍表示定期收益功能。
+
+新增分析文案沿用下表的股息用语及各语言已有的 `incomeNetDividends`、`depositRollover`、`fieldPrincipal` 和 `incomeYoY`。每股净派息指登记的税后到账额除以派息股数，`scenarioGap` 的参数为百分点差，非收益率。新增译文已按字段校对，尚未经全部语言的母语者确认。
+
+年度统计的「同比变化来源」和详情共用金额标签。按[同期比较计算](../lib/utils/income_comparison.dart)核对 31 种语言已有的 `incomeShares`、`incomeUnit` 和 `incomeTermInterest` 文案，前两项明确表示对税后股息金额的影响。简中按产品命名使用「持股数量变化影响」「每股派息变化影响」。利息差额单独使用 `incomeInterestChange`，筛选项和月度图例仍用 `incomeTermInterest`。金融术语沿用各语言原有用词和下表依据。
+
+股息记录的 31 种语言逐项对照同语言的 `dividendOverviewTitle`、`analysisHoldings`、`tabStock`、`incomeNetDividends` 和 `incomeUnit`。新增标题、股票数、持仓分析链接及每股税后股息标签沿用这些用词和下表依据。[逐笔记录](../lib/widgets/dividend/dividend_record_list.dart)按实际税后到账额和派息股数计算，日期使用当前语言的年月日格式，股数使用原有复数规则。
 
 下表记录各语言中表示股息收入的用语依据。结合原有 `incomeAll`、`incomeNetDividends` 和定期利息文案，按当地用法选择短语或复合词。资料中的税务和会计规则不用于应用计算。
 

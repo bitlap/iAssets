@@ -1,5 +1,5 @@
-• Sammenlign datoer, beløp og kilder for utbytte fra amerikanske ETF-er under aksjer og i inntektskalenderen. Oppdater og se etter duplikater.
-• Velg ett av beløpene under redigering hvis flere vises. Sjekk at endringen først trer i kraft når du lagrer. Beløp merket med ≈ er anslag.
+• Trykk på måneden for å se uken eller hold inne for å velge måned. Filtrer utbytte og innskuddsrenter og sjekk månedsdetaljene og beløpet som er tilgjengelig ved forfall.
+• Bytt år og sjekk endringen fra året før og netto utbytte per aksje. Simulering av endret utbytte skal ikke endre registreringene.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere format 3 med lukkede posisjoner. Meldinger kan mangle eller være forsinket. Bekreft og registrer utbetalinger manuelt. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

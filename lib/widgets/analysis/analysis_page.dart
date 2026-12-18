@@ -4,7 +4,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../l10n/l10n.dart';
 import '../../models/deposit_term.dart';
@@ -21,6 +21,7 @@ import '../../utils/currency_util.dart';
 import '../../utils/date_time_util.dart';
 import '../../utils/dividend_analysis.dart';
 import '../../utils/market_util.dart';
+import '../../utils/income_comparison.dart';
 import '../asset/asset_style.dart';
 import '../asset/term_sheet.dart';
 import '../common/action_sheet.dart';
@@ -47,6 +48,8 @@ import '../stock/stock_detail_row.dart';
 import '../stock/stock_logo.dart';
 import 'analysis_tabs.dart';
 import 'income_review_sheet.dart';
+
+part 'analysis_insights.dart';
 
 /// 收入日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
 class AnalysisPage extends StatefulWidget {
@@ -105,6 +108,13 @@ class AnalysisPageState extends State<AnalysisPage>
   PositionScope _scope = PositionScope.all;
   int _year = DateTime.now().year;
   int? _selectedMonth;
+  String? _selectedSecurity;
+  int _payoutChange = -50;
+  final _calendarDetail = GlobalKey();
+  final _holdingDetail = GlobalKey();
+  final _holdingSelection = GlobalKey();
+  final _dividendPage = GlobalKey<GlobalDividendPageState>();
+  final _plans = <String, MaturityPlan>{};
   IncomeSource _annualSource = IncomeSource.all;
   int? _upcomingDays;
   String _requestedStocks = '';
@@ -426,6 +436,12 @@ class AnalysisPageState extends State<AnalysisPage>
       itemBuilder: (context, index) {
         if (index == 3) {
           return GlobalDividendPage(
+            key: _dividendPage,
+            onHoldings: (stock) {
+              setState(() => _selectedSecurity = _key(stock));
+              _pages.jumpToPage(1);
+              _focusDetail(_holdingSelection);
+            },
             closed: widget.closed,
             embedded: true,
             stocks: widget.stocks,
@@ -438,12 +454,13 @@ class AnalysisPageState extends State<AnalysisPage>
         return LayoutBuilder(
           builder: (context, box) {
             final wide = PortfolioPanes.fits(context, box);
-            if (widget.stocks.isEmpty &&
-                (index == 1 ||
-                    (index == 0 &&
-                        widget.closed.isEmpty &&
-                        _terms.isEmpty &&
-                        !_termError))) {
+            if ((index == 1 &&
+                    !widget.stocks.any((stock) => stock.shares > 0)) ||
+                (index == 0 &&
+                    widget.stocks.isEmpty &&
+                    widget.closed.isEmpty &&
+                    _terms.isEmpty &&
+                    !_termError)) {
               final noIncome = index == 0 && widget.loadTerms != null;
               return PortfolioPanes(
                 onRefresh: _refreshAll,
@@ -466,7 +483,7 @@ class AnalysisPageState extends State<AnalysisPage>
             return switch (index) {
               0 => _calendar(wide),
               1 => _holdings(wide),
-              _ => _annual(wide),
+              _ => _annual(wide, box.maxHeight),
             };
           },
         );
@@ -543,29 +560,40 @@ class AnalysisPageState extends State<AnalysisPage>
     spacing: AppLayout.listItemGap,
     children: cards,
   );
-  Widget _panel(Widget child, {bool fill = false}) => Container(
-    width: double.infinity,
-    alignment: AlignmentDirectional.centerStart,
-    padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(
-      color: fill ? AppColors.surfaceMuted : AppColors.surface,
-      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-      border: Border.all(color: AppColors.border, width: AppBorders.width),
-    ),
-    child: DefaultTextHeightBehavior(
-      textHeightBehavior: const TextHeightBehavior(
-        applyHeightToFirstAscent: false,
-        applyHeightToLastDescent: false,
-        leadingDistribution: TextLeadingDistribution.even,
-      ),
-      // 并排卡片等高时，正文按内容收缩并居中，不把额外高度留在底部。
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [child],
-      ),
-    ),
-  );
+  Widget _panel(Widget child, {bool fill = false, bool selected = false}) =>
+      Container(
+        width: double.infinity,
+        alignment: AlignmentDirectional.centerStart,
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: selected
+              ? Color.alphaBlend(
+                  AppColors.accent.withValues(alpha: .09),
+                  AppColors.surface,
+                )
+              : fill
+              ? AppColors.surfaceMuted
+              : AppColors.surface,
+          borderRadius: BorderRadius.circular(AppLayout.cardRadius),
+          border: Border.all(
+            color: selected ? AppColors.accent : AppColors.border,
+            width: AppBorders.width,
+          ),
+        ),
+        child: DefaultTextHeightBehavior(
+          textHeightBehavior: const TextHeightBehavior(
+            applyHeightToFirstAscent: false,
+            applyHeightToLastDescent: false,
+            leadingDistribution: TextLeadingDistribution.even,
+          ),
+          // 并排卡片等高时，正文按内容收缩并居中，不把额外高度留在底部。
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [child],
+          ),
+        ),
+      );
   Widget _heading(String title, {Widget? trailing}) => Row(
     children: [
       Expanded(child: Text(title, style: TextStyles.sectionTitle)),
@@ -654,6 +682,20 @@ class AnalysisPageState extends State<AnalysisPage>
             ),
           ),
   );
+
+  void _focusDetail(GlobalKey key) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final anchor = key.currentContext;
+      if (anchor != null && anchor.mounted) {
+        Scrollable.ensureVisible(
+          anchor,
+          alignment: .05,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
 
   Widget _calendar(bool wide) {
     final calendar = MaterialLocalizations.of(context);
@@ -883,8 +925,18 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
       ),
     ];
-    final content = <Widget>[
-      _heading(DateFormat.yMMMMEEEEd(L10n.intlLocale).format(_selected)),
+    final monthly = _monthList(terms, actual, events, (date) {
+      setState(() => _selected = DateUtils.dateOnly(date));
+      if (!wide) _focusDetail(_calendarDetail);
+    });
+    if (wide && monthly != null) overview.addAll([_gap(), monthly]);
+    final dayContent = <Widget>[
+      KeyedSubtree(
+        key: _calendarDetail,
+        child: _heading(
+          DateFormat.yMMMMEEEEd(L10n.intlLocale).format(_selected),
+        ),
+      ),
       _gap(),
       if (selectedTerms.isNotEmpty ||
           selectedRecords.isNotEmpty ||
@@ -902,6 +954,28 @@ class AnalysisPageState extends State<AnalysisPage>
           icon: Icons.event_available_outlined,
           title: L10n.t(combined ? 'incomeEmpty' : 'analysisNoEvents'),
         ),
+      for (final term in selectedTerms)
+        if (!term.paid && term.current && !term.renewed) ...[
+          _gap(),
+          _maturityPlan(
+            term,
+            _plans[term.id] ??
+                (term.deposit.autoRenew
+                    ? MaturityPlan.compound
+                    : MaturityPlan.withdraw),
+            (plan) => setState(() => _plans[term.id] = plan),
+            showName: selectedTerms.length > 1,
+          ),
+        ],
+    ];
+    final content = <Widget>[
+      if (!wide && monthly != null)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [...dayContent, _gap(), monthly],
+        )
+      else
+        ...dayContent,
       _gap(),
       _heading(L10n.t('analysisUpcoming')),
       _gap(),
@@ -1094,6 +1168,108 @@ class AnalysisPageState extends State<AnalysisPage>
     ],
   );
 
+  Future<DateTime?> _chooseMonth() {
+    var year = _month.year;
+    final years = {
+      for (var y = 2000; y <= 2100; y++) y,
+      year,
+      for (final term in _terms) term.date.year,
+      for (final row in _records) row.$2.date.year,
+      for (final (_, event) in _announcements)
+        if (event.calendarDate != null) event.calendarDate!.year,
+    }.toList()..sort((a, b) => b.compareTo(a));
+    return showAppBottomSheet<DateTime>(
+      context: context,
+      builder: (context) => AppFormSheet(
+        title: L10n.t('analysisCalendar'),
+        onClose: () => Navigator.pop(context),
+        child: AppSheetBody(
+          child: StatefulBuilder(
+            builder: (context, change) {
+              return Column(
+                spacing: AppLayout.sectionGap,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AppFilterDropdown<int>(
+                    key: const ValueKey('calendar-year'),
+                    value: year,
+                    items: [
+                      for (final option in years)
+                        DropdownMenuItem(
+                          value: option,
+                          child: Text(_yearLabel(option)),
+                        ),
+                    ],
+                    onChanged: (v) {
+                      if (v != null) change(() => year = v);
+                    },
+                  ),
+                  LayoutBuilder(
+                    builder: (context, box) {
+                      const gap = AppLayout.sectionGap;
+                      final columns =
+                          (box.maxWidth /
+                                  MediaQuery.textScalerOf(context).scale(86))
+                              .floor()
+                              .clamp(1, 4);
+                      return Wrap(
+                        spacing: gap,
+                        runSpacing: gap,
+                        children: [
+                          for (var m = 1; m <= 12; m++)
+                            SizedBox(
+                              width:
+                                  (box.maxWidth - gap * (columns - 1)) /
+                                  columns,
+                              child: FilterPill(
+                                key: ValueKey('calendar-month-$m'),
+                                label: _monthLabel(m),
+                                selected:
+                                    year == _month.year && m == _month.month,
+                                onTap: () => Navigator.pop(
+                                  context,
+                                  DateTime(
+                                    year,
+                                    m,
+                                    math.min(
+                                      _selected.day,
+                                      DateUtils.getDaysInMonth(year, m),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  double _sourceWidth() {
+    final longest = IncomeSource.values
+        .map((s) => _textWidth(context, s.label, TextStyles.filterLabel))
+        .reduce(math.max);
+    return 3 * (longest + 18) + 2 * AppLayout.listItemGap;
+  }
+
+  Widget _sourceButtons(
+    IncomeSource source,
+    ValueChanged<IncomeSource> select,
+    String key,
+  ) => _choiceRow(
+    {for (final s in IncomeSource.values) s: s.label},
+    source,
+    select,
+    key,
+  );
+
   Widget _monthBar() {
     final options = {
       for (final source in IncomeSource.values) source: source.label,
@@ -1173,28 +1349,41 @@ class AnalysisPageState extends State<AnalysisPage>
                   icon: const Icon(Icons.chevron_left),
                 ),
                 Expanded(
-                  child: TextButton(
-                    key: const ValueKey('calendar-week-toggle'),
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: const Size(44, 44),
-                    ),
-                    onPressed: () => setState(() => _weekOnly = !_weekOnly),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            month,
-                            textAlign: TextAlign.center,
-                            style: TextStyles.subtitle,
+                  child: Semantics(
+                    onLongPressHint: MaterialLocalizations.of(
+                      context,
+                    ).datePickerHelpText,
+                    child: TextButton(
+                      key: const ValueKey('calendar-week-toggle'),
+                      onLongPress: () async {
+                        final date = await _chooseMonth();
+                        if (date == null || !mounted) return;
+                        setState(() {
+                          _selected = date;
+                          _month = DateTime(date.year, date.month);
+                        });
+                      },
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: const Size(44, 44),
+                      ),
+                      onPressed: () => setState(() => _weekOnly = !_weekOnly),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              month,
+                              textAlign: TextAlign.center,
+                              style: TextStyles.subtitle,
+                            ),
                           ),
-                        ),
-                        Icon(
-                          _weekOnly ? Icons.expand_more : Icons.expand_less,
-                          size: 16,
-                        ),
-                      ],
+                          Icon(
+                            _weekOnly ? Icons.expand_more : Icons.expand_less,
+                            size: 16,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -1305,7 +1494,58 @@ class AnalysisPageState extends State<AnalysisPage>
             style: TextStyles.subtitle.copyWith(color: AppColors.warning),
           ),
         ),
-        _line(L10n.t('analysisReceived'), _date(row.date)),
+        InkWell(
+          key: ValueKey('calendar-receipt-${row.id}'),
+          onTap: () {
+            _pages.jumpToPage(3);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              _dividendPage.currentState?.showReceipt(row);
+            });
+          },
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(
+              spacing: 8,
+              children: [
+                Expanded(
+                  child: Wrap(
+                    spacing: 6,
+                    children: [
+                      Text(
+                        L10n.t('analysisReceived'),
+                        style: TextStyles.body13Grey,
+                      ),
+                      Text(_date(row.date), style: TextStyles.body13Grey),
+                    ],
+                  ),
+                ),
+                Flexible(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            L10n.t('dividendOverviewTitle'),
+                            style: TextStyles.body13Bold.copyWith(
+                              color: AppColors.accent,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right,
+                          size: 16,
+                          color: AppColors.accent,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
     ),
   );
@@ -1481,13 +1721,14 @@ class AnalysisPageState extends State<AnalysisPage>
   String _monthLabel(int month) =>
       DateFormat.MMM(L10n.intlLocale).format(DateTime(_year, month));
 
-  Widget _annualFilters(List<int> years) {
+  Widget _annualFilters(List<int> years, bool wide) {
     void update(VoidCallback change) => setState(() {
       change();
       _selectedMonth = null;
     });
     final fields = [
       AppFilterDropdown<int>(
+        key: const ValueKey('annual-year'),
         value: _year,
         items: [
           for (final year in years)
@@ -1524,6 +1765,31 @@ class AnalysisPageState extends State<AnalysisPage>
     return LayoutBuilder(
       builder: (context, box) {
         const gap = AppLayout.sectionGap;
+        final yearWidth = math.max(
+          108.0,
+          _textWidth(context, _yearLabel(_year), TextStyles.body13) + 60,
+        );
+        if (wide && yearWidth + gap + _sourceWidth() <= box.maxWidth) {
+          return Column(
+            spacing: gap,
+            children: [
+              Row(
+                spacing: gap,
+                children: [
+                  SizedBox(width: yearWidth, child: fields.first),
+                  Expanded(
+                    child: _sourceButtons(
+                      _annualSource,
+                      (value) => update(() => _annualSource = value),
+                      'annual-kind',
+                    ),
+                  ),
+                ],
+              ),
+              if (fields.length == 3) fields.last,
+            ],
+          );
+        }
         final width =
             (box.maxWidth - gap * (fields.length - 1)) / fields.length;
         final labels = [
@@ -1547,7 +1813,7 @@ class AnalysisPageState extends State<AnalysisPage>
   String _incomeTotal(ConvertedTotal total) =>
       total.missing > 0 && total.counted == 0 ? '—' : _total(total);
 
-  Widget _annual(bool wide) {
+  Widget _annual(bool wide, double paneHeight) {
     final today = DateUtils.dateOnly(DateTime.now());
     final all = _annualSource == IncomeSource.all;
     final dividend = _annualSource == IncomeSource.dividend;
@@ -1558,7 +1824,7 @@ class AnalysisPageState extends State<AnalysisPage>
         .toList();
     final years = {
       _year,
-      today.year,
+      for (var year = today.year; year >= 2000; year--) year,
       ...records.map((e) => e.$2.date.year),
       ...paid.map((t) => t.date.year),
       for (final (_, event) in _announcements)
@@ -1571,6 +1837,7 @@ class AnalysisPageState extends State<AnalysisPage>
       currency: widget.currency,
     );
     final month = _selectedMonth;
+    final comparison = IncomeComparison(stats, month);
     bool detailDate(DateTime d) =>
         d.year == _year && (month == null || d.month == month + 1);
     final groups =
@@ -1581,6 +1848,7 @@ class AnalysisPageState extends State<AnalysisPage>
     if (!interest) {
       for (final (stock, record) in records) {
         if (dividend && !_scope.includes(stock)) continue;
+        comparison.addDividend(stock, record);
         stats.add(
           record.date,
           record.afterTaxAmount,
@@ -1599,6 +1867,7 @@ class AnalysisPageState extends State<AnalysisPage>
     }
     if (!dividend) {
       for (final term in paid) {
+        comparison.addInterest(term.date, term.amount, term.deposit.currency);
         stats.add(
           term.date,
           term.amount,
@@ -1619,7 +1888,9 @@ class AnalysisPageState extends State<AnalysisPage>
     final forecast = _sum([
       if (dividend && _scope != PositionScope.closed)
         for (final (stock, event) in _unrecorded)
-          if (event.announcementConfirmed && event.paymentDate?.year == _year)
+          if (event.announcementConfirmed &&
+              event.paymentDate != null &&
+              detailDate(event.paymentDate!))
             (_gross(stock, event), _projection(event).currency),
     ]);
     final error = !dividend && _termError;
@@ -1633,7 +1904,7 @@ class AnalysisPageState extends State<AnalysisPage>
         ? '1–${_monthLabel(stats.months)}'
         : '${_monthLabel(1)}–${_monthLabel(stats.months)}';
     final overview = <Widget>[
-      _annualFilters(years),
+      _annualFilters(years, wide),
       _gap(),
       if (error)
         TextButton(
@@ -1645,7 +1916,7 @@ class AnalysisPageState extends State<AnalysisPage>
           L10n.t(stats.current ? 'incomeThisYear' : 'analysisAnnualReceived'),
           _incomeTotal(stats.total),
           L10n.t('incomeYoY'),
-          AppColors.warning,
+          AppColors.warningText,
           change: rate,
         ),
         _metric(
@@ -1656,7 +1927,12 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
       ),
       _gap(),
-      _annualChart(stats, forecast, receipts.length),
+      _annualChart(
+        stats,
+        forecast,
+        receipts.length,
+        plotHeight: wide ? (paneHeight * .19).clamp(100.0, 160.0) : 100,
+      ),
     ];
     final historyTitle = L10n.t('incomeHistory');
     final through = stats.current
@@ -1665,68 +1941,89 @@ class AnalysisPageState extends State<AnalysisPage>
           ).replaceAll('{date}', DateFormat.MMMd(L10n.intlLocale).format(today))
         : null;
     final selectedTotal = month == null ? stats.total : stats.monthly[month];
-    final hasData = all
-        ? stats.history.isNotEmpty
-        : dividend
-        ? contributions.isNotEmpty
-        : receipts.isNotEmpty;
-    final content = <Widget>[
-      if (all)
-        _heading(
-          historyTitle,
-          trailing: through == null
-              ? null
-              : Flexible(
-                  child: Text(
-                    through,
-                    textAlign: TextAlign.end,
-                    style: TextStyles.caption,
-                  ),
-                ),
-        )
-      else
-        _heading(
-          dividend
-              ? L10n.t('analysisContribution')
-              : month == null
-              ? L10n.t('incomeDetails')
-              : L10n.t(
-                  'incomeMonthDetails',
-                ).replaceAll('{month}', _monthLabel(month + 1)),
-          trailing: Flexible(
-            child: Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: InkWell(
-                key: const ValueKey('annual-history'),
-                onTap: () => _showHistory(stats, through, error),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 44),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          L10n.t('incomeSamePeriod'),
-                          style: TextStyles.body13Bold.copyWith(
-                            color: AppColors.accent,
-                          ),
-                          textAlign: TextAlign.end,
-                        ),
-                      ),
-                      Icon(
-                        Icons.chevron_right,
-                        size: 18,
-                        color: AppColors.accent,
-                      ),
-                    ],
-                  ),
+    // 宽屏把历年趋势固定在月度图下，切换月份时只更新右侧的分析。
+    final inlineHistory = wide && stats.history.isNotEmpty;
+    final showDrivers = !error && comparison.comparable;
+    final history = <Widget>[
+      _heading(
+        historyTitle,
+        trailing: through == null
+            ? null
+            : Expanded(
+                child: Text(
+                  through,
+                  textAlign: TextAlign.end,
+                  style: TextStyles.caption,
                 ),
               ),
-            ),
-          ),
+      ),
+      _gap(),
+      if (stats.history.isNotEmpty) _panel(_historyRows(stats)),
+    ];
+    if (inlineHistory) overview.addAll([_gap(), ...history]);
+
+    final detailsTitle = month == null
+        ? L10n.t('incomeDetails')
+        : L10n.t(
+            'incomeMonthDetails',
+          ).replaceAll('{month}', _monthLabel(month + 1));
+    // 首年或同期不可比时，展示已登记的实际收入，不把缺少的对照期当作零。
+    final showReceipts = all && inlineHistory && !showDrivers;
+    final periodReceipts = showReceipts
+        ? _periodReceipts(records, paid, detailDate)
+        : const <Widget>[];
+    final hasData = switch (_annualSource) {
+      IncomeSource.all =>
+        showReceipts ? periodReceipts.isNotEmpty : stats.history.isNotEmpty,
+      IncomeSource.dividend => contributions.isNotEmpty,
+      IncomeSource.interest => receipts.isNotEmpty,
+    };
+    final content = <Widget>[
+      if (showDrivers) ...[
+        ..._drivers(comparison, dividend: !interest, interest: !dividend),
+        if (!all || !inlineHistory) _gap(),
+      ],
+      if (all && !inlineHistory) ...history,
+      if (showReceipts) ...[_heading(detailsTitle), _gap(), ...periodReceipts],
+      if (!all) ...[
+        _heading(
+          dividend ? L10n.t('analysisContribution') : detailsTitle,
+          trailing: inlineHistory
+              ? null
+              : Flexible(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: InkWell(
+                      key: const ValueKey('annual-history'),
+                      onTap: () => _showHistory(stats, through, error),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                L10n.t('incomeSamePeriod'),
+                                style: TextStyles.body13Bold.copyWith(
+                                  color: AppColors.accent,
+                                ),
+                                textAlign: TextAlign.end,
+                              ),
+                            ),
+                            Icon(
+                              Icons.chevron_right,
+                              size: 18,
+                              color: AppColors.accent,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
         ),
-      if (all) _gap(),
-      if (hasData && all) _panel(_historyRows(stats)),
+        if (inlineHistory) _gap(),
+      ],
       if (hasData && dividend)
         _panel(
           Column(
@@ -1764,6 +2061,25 @@ class AnalysisPageState extends State<AnalysisPage>
         ],
       ],
     );
+  }
+
+  List<Widget> _periodReceipts(
+    List<(StockModel, DividendRecord)> records,
+    List<DepositTerm> paid,
+    bool Function(DateTime) includes,
+  ) {
+    final rows = <(DateTime, Widget)>[
+      for (final (stock, record) in records)
+        if (includes(record.date)) (record.date, _recordCard(stock, record)),
+      for (final term in paid)
+        if (includes(term.date)) (term.date, _termCard(term)),
+    ]..sort((a, b) => b.$1.compareTo(a.$1));
+    return [
+      for (final (index, row) in rows.indexed) ...[
+        if (index > 0) _gap(AppLayout.listItemGap),
+        row.$2,
+      ],
+    ];
   }
 
   Widget _annualEmpty({bool dividend = false}) => EmptyStateWidget(
@@ -1821,13 +2137,23 @@ class AnalysisPageState extends State<AnalysisPage>
     );
   }
 
-  Widget _annualChart(AnnualIncome stats, ConvertedTotal forecast, int count) {
+  Widget _annualChart(
+    AnnualIncome stats,
+    ConvertedTotal forecast,
+    int count, {
+    required double plotHeight,
+  }) {
     final all = _annualSource == IncomeSource.all;
     final interest = _annualSource == IncomeSource.interest;
     final month = _selectedMonth;
     final label = month == null ? '' : _monthLabel(month + 1);
-    const teal = Color(0xFF00B897);
-    final color = interest ? teal : AppColors.accent;
+    final color = interest ? AppColors.accent : AppColors.warning;
+    final interestTotal = month == null
+        ? stats.interest
+        : stats.interestByMonth[month];
+    final dividendTotal = month == null
+        ? stats.dividends
+        : stats.dividendsByMonth[month];
     Widget summary(
       String title,
       String amount, {
@@ -1876,6 +2202,7 @@ class AnalysisPageState extends State<AnalysisPage>
                   ),
           ),
           MonthlyAmountChart(
+            plotHeight: plotHeight,
             year: _year,
             selectedMonth: month,
             onSelected: (i) =>
@@ -1886,19 +2213,19 @@ class AnalysisPageState extends State<AnalysisPage>
             upperValues: all
                 ? [for (final item in stats.interestByMonth) item.amount]
                 : null,
-            upperColor: teal,
+            upperColor: AppColors.accent,
           ),
           if (!interest)
             summary(
               L10n.t('incomeNetDividends'),
-              _incomeTotal(stats.dividends),
-              dot: all ? AppColors.accent : null,
+              _incomeTotal(dividendTotal),
+              dot: all ? AppColors.warning : null,
             ),
           if (all || interest)
             summary(
               L10n.t('incomeTermInterest'),
-              _incomeTotal(stats.interest),
-              dot: all ? teal : null,
+              _incomeTotal(interestTotal),
+              dot: all ? AppColors.accent : null,
             )
           else
             summary(
@@ -1920,42 +2247,9 @@ class AnalysisPageState extends State<AnalysisPage>
 
   ValueListenable<bool> get _hiddenAmounts =>
       PrivacyService.instance.hideAmounts;
-  Widget _contribution(
-    String label,
-    String value,
-    double ratio, {
-    String? weight,
-  }) => Column(
+  Widget _contribution(String label, String value, double ratio) => Column(
     children: [
-      if (weight == null)
-        _line(label, value, sensitive: true)
-      else
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: AppLayout.sectionGap,
-          children: [
-            Expanded(child: Text(label, style: TextStyles.body13Grey)),
-            Expanded(
-              flex: 2,
-              child: Wrap(
-                alignment: WrapAlignment.end,
-                spacing: 12,
-                children: [
-                  SensitiveText(
-                    value,
-                    style: TextStyles.body13,
-                    textAlign: TextAlign.end,
-                  ),
-                  SensitiveText(
-                    weight,
-                    style: TextStyles.body13Grey,
-                    textAlign: TextAlign.end,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+      _line(label, value, sensitive: true),
       _gap(4),
       ValueListenableBuilder<bool>(
         valueListenable: _hiddenAmounts,
@@ -2015,67 +2309,127 @@ class AnalysisPageState extends State<AnalysisPage>
     final profit = _sum(
       stocks.map((e) => (e.$1.profitLossAmount, e.$1.currency)),
     );
+    final active = _activeRecords.where((e) => e.$1.shares > 0).toList();
     final dividends = _sum(
-      _activeRecords.map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
+      active.map((e) => (e.$2.afterTaxAmount, e.$2.currency)),
     );
+    final year = DateTime.now().year;
+    final byStock = <StockModel, List<(double, String)>>{};
+    for (final (stock, record) in active) {
+      if (record.date.year == year) {
+        (byStock[stock] ??= []).add((record.afterTaxAmount, record.currency));
+      }
+    }
+    final paid = {
+      for (final (stock, _) in stocks) stock: _sum(byStock[stock] ?? []),
+    };
+    final annual = _sum(byStock.values.expand((values) => values));
+    final chosen =
+        stocks.where((e) => _key(e.$1) == _selectedSecurity).firstOrNull ??
+        stocks.where((e) => paid[e.$1]!.amount > 0).firstOrNull ??
+        stocks.firstOrNull;
+    final compare = annual.amount > 0 && annual.missing == 0;
     final fees = _sum([
       for (final (s, _) in stocks)
         for (final r in widget.operations[s.symbol] ?? <OperationRecord>[])
           if (!r.isAdjustment) (r.fee, s.currency),
     ]);
-    final overview = [
-      _panel(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _heading(L10n.t('assetTotalCost')),
-            _gap(4),
-            SensitiveText(_total(total), style: TextStyles.amountLarge),
-            _gap(4),
-            Text(
-              '${L10n.t('tabStock')}(${stocks.length})',
-              style: TextStyles.caption,
-            ),
-          ],
-        ),
-      ),
-      _gap(),
-      _heading(L10n.t('analysisConcentration')),
-      _gap(),
-      _panel(
-        Column(
-          spacing: AppLayout.listItemGap,
-          children: [
-            for (final (stock, value) in stocks)
-              _contribution(
-                stock.companyName,
-                value == null ? '—' : _money(value),
-                complete && value != null ? value / amount : 0,
-                weight: value == null ? '—' : weight(value),
+    final weights = _panel(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppLayout.listItemGap,
+        children: [
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
+            children: [
+              _legend(L10n.t('assetTotalCost'), AppColors.accent),
+              _legend(L10n.t('incomeNetDividends'), AppColors.warning),
+            ],
+          ),
+          for (final (stock, value) in stocks)
+            KeyedSubtree(
+              key: chosen?.$1 == stock ? _holdingSelection : null,
+              child: _holdingRow(
+                stock,
+                value,
+                complete && value != null ? value / amount : null,
+                compare ? paid[stock]!.amount / annual.amount : null,
+                selected:
+                    (compare || _selectedSecurity == _key(stock)) &&
+                    chosen?.$1 == stock,
+                onTap: compare
+                    ? () {
+                        setState(() => _selectedSecurity = _key(stock));
+                        _focusDetail(_holdingDetail);
+                      }
+                    : null,
               ),
-          ],
+            ),
+        ],
+      ),
+    );
+    final scenario = chosen == null || !compare
+        ? null
+        : KeyedSubtree(
+            key: _holdingDetail,
+            child: _scenario(
+              chosen.$1,
+              chosen.$2,
+              paid[chosen.$1]!,
+              annual,
+              complete && chosen.$2 != null ? chosen.$2! / amount : null,
+              (value) => setState(() => _payoutChange = value),
+            ),
+          );
+    final overview = [
+      _metrics(
+        _metric(
+          L10n.t('assetTotalCost'),
+          _incomeTotal(total),
+          "${L10n.t('tabStock')} (${stocks.length})",
+          AppColors.textPrimary,
+        ),
+        _metric(
+          L10n.t('scenarioYear'),
+          _incomeTotal(annual),
+          _yearLabel(year),
+          AppColors.warningText,
         ),
       ),
+      _gap(),
+      _heading(L10n.t('incomeAllocation')),
+      _gap(),
+      // Keep the drill-down target mounted with long lists on phones.
+      if (!wide && scenario != null)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppLayout.sectionGap,
+          children: [weights, scenario],
+        )
+      else
+        weights,
     ];
-    return _sections(wide, overview, [
-      if (market.length != 1) ...[
+    final details = <Widget>[
+      if (wide && scenario != null) ...[scenario, _gap()],
+      if (market.isNotEmpty) ...[
         _heading(L10n.t('analysisMarketDistribution')),
         _gap(),
-      ],
-      _panel(
-        Column(
-          spacing: AppLayout.listItemGap,
-          children: [
-            for (final entry in market.entries)
-              _line(
-                MarketUtil.marketLabel(entry.key),
-                weight(entry.value),
-                sensitive: true,
-              ),
-          ],
+        _panel(
+          Column(
+            spacing: AppLayout.listItemGap,
+            children: [
+              for (final entry in market.entries)
+                _line(
+                  MarketUtil.marketLabel(entry.key),
+                  weight(entry.value),
+                  sensitive: true,
+                ),
+            ],
+          ),
         ),
-      ),
-      _gap(),
+        _gap(),
+      ],
       _heading(L10n.t('analysisProfitBreakdown')),
       _gap(),
       _panel(
@@ -2111,7 +2465,8 @@ class AnalysisPageState extends State<AnalysisPage>
         _gap(),
         Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
       ],
-    ]);
+    ];
+    return _sections(wide, overview, details);
   }
 
   Future<void> _showDetail(StockModel stock, DividendAnnouncement row) =>

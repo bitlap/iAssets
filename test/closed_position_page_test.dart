@@ -259,6 +259,8 @@ void main() {
         Brightness.light,
       ),
     );
+    await tester.tap(find.byKey(const ValueKey('dividend-filters')));
+    await tester.pumpAndSettle();
     final header = find.byType(DividendHeader);
     expect(
       tester.widget<DividendHeader>(header).overview.totalAfterTaxDividends,
@@ -276,7 +278,7 @@ void main() {
     expect(overview.trailingAfterTaxDividends, 18);
     expect(overview.costDividendYield, 18);
     expect(overview.marketDividendYield, 15);
-    expect(find.text('BBB company'), findsOneWidget);
+    expect(find.text('BBB company'), findsWidgets);
     expect(find.text('AAA company'), findsNothing);
   });
 
@@ -311,7 +313,12 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(tab);
       await tester.pumpAndSettle();
-      if (key == 'analysisAnnual') await selectDividends(tester);
+      if (key == 'analysisAnnual') {
+        await selectDividends(tester);
+      } else {
+        await tester.tap(find.byKey(const ValueKey('dividend-filters')));
+        await tester.pumpAndSettle();
+      }
       expect(menu, findsOneWidget);
       await showPortfolio(held: true);
       final receipt = key == 'analysisAnnual'
@@ -387,7 +394,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(r'$9.00'), findsWidgets);
     final annualSize = tester.getSize(menu);
-    final annualTop = tester.getTopLeft(menu).dy;
+
     final source = find.byKey(const ValueKey('annual-source'));
     expect(tester.getSize(source), annualSize);
     expect(
@@ -399,9 +406,12 @@ void main() {
       closeTo(AppLayout.sectionGap, .01),
     );
     await tab('dividendOverviewTitle');
+    expect(menu, findsNothing);
+    await tester.tap(find.byKey(const ValueKey('dividend-filters')));
+    await tester.pumpAndSettle();
     final market = find.byType(AppFilterDropdown<String>);
     expect(tester.getSize(menu).height, annualSize.height);
-    expect(tester.getTopLeft(menu).dy, annualTop);
+
     expect(tester.getSize(market), tester.getSize(menu));
     expect(tester.getTopLeft(market).dy, tester.getTopLeft(menu).dy);
     expect(
@@ -424,8 +434,9 @@ void main() {
     await choose(menu, L10n.t('heldScope'));
     expect(find.text('TEST company'), findsNothing);
     await choose(menu, L10n.t('closedScope'));
-    expect(find.text(StockConfig.dividendSortYield), findsNothing);
-    expect(find.text(StockConfig.dividendSortAmount), findsOneWidget);
+    expect(find.byType(FilterPill), findsNothing);
+    expect(find.byKey(const ValueKey('dividend-holdings')), findsNothing);
+    expect(find.text('100.00%'), findsOneWidget);
     expect(find.text('TEST company'), findsWidgets);
     await choose(market, MarketUtil.marketLabel('NYSE'));
     expect(find.text(r'$9.00'), findsNothing);

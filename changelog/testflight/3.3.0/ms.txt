@@ -1,5 +1,5 @@
-• Bandingkan tarikh, amaun dan sumber dividen ETF AS pada halaman saham dan kalendar pendapatan. Muat semula dan semak jika ada rekod berulang.
-• Jika beberapa amaun dipaparkan, pilih satu semasa mengedit. Pastikan perubahan hanya berkuat kuasa selepas disimpan. Amaun bertanda ≈ ialah anggaran.
+• Ketik bulan untuk melihat minggu atau tekan lama untuk memilih bulan. Tapis dividen dan faedah deposit, kemudian semak butiran bulanan dan dana yang tersedia pada tarikh matang.
+• Tukar tahun dan semak perubahan berbanding tahun lalu serta dividen bersih sesaham. Pastikan simulasi perubahan dividen tidak mengubah rekod.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

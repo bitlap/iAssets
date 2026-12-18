@@ -1,5 +1,5 @@
-• Sammenlign datoer, beløb og kilder for udbytter fra amerikanske ETF’er under aktier og i indkomstkalenderen. Opdater og tjek for dubletter.
-• Hvis der vises flere beløb, skal du vælge et under redigeringen. Tjek, at ændringen først træder i kraft, når du gemmer. Beløb med ≈ er skøn.
+• Tryk på måneden for at se en uge, eller hold nede for at vælge måned. Filtrer udbytte og indlånsrenter, og tjek månedsdetaljer og beløbet ved udløb.
+• Skift år, og tjek ændringen fra året før og nettoudbytte pr. aktie. En simulering af udbyttet må ikke ændre dine registreringer.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere format 3 med lukkede positioner. Meddelelser kan mangle eller være forsinkede. Kontrollér og registrer betalinger manuelt. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

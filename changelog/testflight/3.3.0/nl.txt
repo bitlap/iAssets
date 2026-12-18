@@ -1,5 +1,5 @@
-• Vergelijk de datums, bedragen en bronnen van dividenden van Amerikaanse ETF’s bij aandelen en in de inkomstenkalender. Vernieuw en controleer op dubbele vermeldingen.
-• Als er meerdere bedragen staan, kies er dan één tijdens het bewerken. Controleer of de wijziging pas na het opslaan wordt toegepast. Bedragen met ≈ zijn schattingen.
+• Tik op de maand voor de weekweergave of houd ingedrukt om een maand te kiezen. Filter op dividend en depositorente en controleer de maanddetails en het beschikbare bedrag op de vervaldag.
+• Wissel van jaar en controleer het verschil met vorig jaar en het nettodividend per aandeel. Een simulatie van een dividendwijziging mag de gegevens niet wijzigen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies lezen formaat 3 met gesloten posities niet. Meldingen kunnen ontbreken of te laat komen. Controleer en boek betalingen handmatig. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

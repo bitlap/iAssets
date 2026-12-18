@@ -11,6 +11,9 @@ import '../../utils/market_util.dart';
 import '../../utils/stock_calculator.dart';
 import '../common/empty_state_widget.dart';
 import '../common/app_ui.dart';
+import '../common/app_borders.dart';
+import '../common/portfolio_panes.dart';
+import 'dividend_record_list.dart';
 import 'dividend_header.dart';
 import 'dividend_filter_row.dart';
 import 'dividend_stock_section.dart';
@@ -27,6 +30,7 @@ class GlobalDividendPage extends StatefulWidget {
   final String selectedCurrency;
   final Future<void> Function()? onRefresh;
   final bool embedded;
+  final ValueChanged<StockModel>? onHoldings;
 
   const GlobalDividendPage({
     super.key,
@@ -37,21 +41,23 @@ class GlobalDividendPage extends StatefulWidget {
     required this.selectedCurrency,
     this.onRefresh,
     this.embedded = false,
+    this.onHoldings,
   });
 
   @override
-  State<GlobalDividendPage> createState() => _GlobalDividendPageState();
+  State<GlobalDividendPage> createState() => GlobalDividendPageState();
 }
 
-class _GlobalDividendPageState extends State<GlobalDividendPage>
+class GlobalDividendPageState extends State<GlobalDividendPage>
     with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => widget.embedded;
 
-  String _sortKey = 'marketYield';
-  bool _sortAscending = false;
+  final _header = GlobalKey();
+  final _detail = GlobalKey();
+  int? _year;
   String? _filterMarket;
-  (String, String, String, bool)? _expandedSymbol;
+  (String, String, String, bool)? _selected;
   PositionScope _scope = PositionScope.all;
   (String, String, String, bool) _key(GlobalDividendStockItem i) =>
       (i.marketType, i.symbol, i.currency, i.currentShares > 0);
@@ -60,6 +66,8 @@ class _GlobalDividendPageState extends State<GlobalDividendPage>
   @override
   void initState() {
     super.initState();
+    final now = DateTime.now();
+    if (_years.contains(now.year)) _year = now.year;
     _overview = _calculateOverview();
   }
 
@@ -73,6 +81,19 @@ class _GlobalDividendPageState extends State<GlobalDividendPage>
         oldWidget.selectedCurrency != widget.selectedCurrency) {
       _overview = _calculateOverview();
     }
+  }
+
+  List<int> get _years {
+    final now = DateTime.now();
+    return {
+      for (final rows in widget.dividendRecords.values)
+        for (final r in rows)
+          if (!r.date.isAfter(now)) r.date.year,
+      for (final p in widget.closed)
+        for (final r in p.dividends)
+          if (!r.date.isAfter(now)) r.date.year,
+      ?_year,
+    }.toList()..sort((a, b) => b.compareTo(a));
   }
 
   GlobalDividendOverview _calculateOverview() {
@@ -101,76 +122,42 @@ class _GlobalDividendPageState extends State<GlobalDividendPage>
       widget.dividendRecords,
       widget.selectedCurrency,
       archived: groups.values,
+      year: _year,
     );
   }
 
-  bool get _showYields =>
-      _scope != PositionScope.closed &&
-      (_overview.items.isEmpty ||
-          _overview.items.any((item) => item.currentShares > 0));
-  String get _effectiveSort =>
-      !_showYields && (_sortKey == 'marketYield' || _sortKey == 'costYield')
-      ? 'totalAmount'
-      : _sortKey;
-
-  List<GlobalDividendStockItem> get _sortedItems {
-    final sortKey = _effectiveSort;
-    final items = _overview.items.toList();
-    items.sort((a, b) {
-      int cmp;
-      switch (sortKey) {
-        case 'costYield':
-          cmp = a.costDividendYield.compareTo(b.costDividendYield);
-          break;
-        case 'totalAmount':
-          cmp =
-              CurrencyUtil.convertCurrency(
-                a.totalAfterTaxDividends,
-                a.currency,
-                widget.selectedCurrency,
-              ).compareTo(
-                CurrencyUtil.convertCurrency(
-                  b.totalAfterTaxDividends,
-                  b.currency,
-                  widget.selectedCurrency,
-                ),
-              );
-          break;
-        case 'latestDate':
-          final da = a.latestDividendDate ?? DateTime(2000);
-          final db = b.latestDividendDate ?? DateTime(2000);
-          cmp = da.compareTo(db);
-          break;
-        case 'name':
-          cmp = a.symbol.compareTo(b.symbol);
-          break;
-        default:
-          cmp = a.marketDividendYield.compareTo(b.marketDividendYield);
-      }
-      return _sortAscending ? cmp : -cmp;
-    });
-    return items;
-  }
-
-  void _applyFilters(String? market, PositionScope scope) {
+  void _applyFilters(int? year, String? market, PositionScope scope) {
     setState(() {
+      _year = year;
       _filterMarket = market;
       _scope = scope;
-      _expandedSymbol = null;
+      _selected = null;
       _overview = _calculateOverview();
     });
   }
 
-  void _toggleSort(String key) {
-    setState(() {
-      if (_effectiveSort == key) {
-        _sortKey = key;
-        _sortAscending = !_sortAscending;
-      } else {
-        _sortKey = key;
-        _sortAscending = false;
+  void _select(GlobalDividendStockItem item) {
+    setState(() => _selected = _key(item));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _detail.currentContext;
+      if (target != null && target.mounted) {
+        Scrollable.ensureVisible(
+          target,
+          alignment: 0,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+        );
       }
     });
+  }
+
+  /// 日历可能指向同代码已平仓的旧周期，按记录 ID 定位，不按代码猜测。
+  void showReceipt(DividendRecord record) {
+    _applyFilters(record.date.year, null, PositionScope.all);
+    final item = _overview.items
+        .where((i) => i.records.any((r) => r.id == record.id))
+        .firstOrNull;
+    if (item != null) _select(item);
   }
 
   Future<void> _handleRefresh() async {
@@ -183,79 +170,129 @@ class _GlobalDividendPageState extends State<GlobalDividendPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final items = _sortedItems;
-    final body = RefreshIndicator(
-      onRefresh: _handleRefresh,
-      color: AppColors.accent,
-      backgroundColor: AppColors.surface,
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: [
-          SliverToBoxAdapter(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: widget.embedded ? 0 : 4),
-                DividendFilterRow(
-                  filterMarket: _filterMarket,
-                  scope: _scope,
-                  onScopeChanged: (scope) =>
-                      _applyFilters(_filterMarket, scope),
-                  onFilterChanged: (market) => _applyFilters(market, _scope),
+    // 按筛选范围内税后股息降序，跨币种比较使用同一显示币种。
+    final amounts = {
+      for (final item in _overview.items)
+        item: CurrencyUtil.tryConvertCurrency(
+          item.totalAfterTaxDividends,
+          item.currency,
+          widget.selectedCurrency,
+        ),
+    };
+    final items = _overview.items.toList()
+      ..sort((a, b) {
+        final cmp = (amounts[b] ?? double.negativeInfinity).compareTo(
+          amounts[a] ?? double.negativeInfinity,
+        );
+        return cmp != 0 ? cmp : a.symbol.compareTo(b.symbol);
+      });
+    final selected =
+        items.where((i) => _key(i) == _selected).firstOrNull ??
+        items.firstOrNull;
+    final total = _overview.totalAfterTaxDividends;
+    final inset = widget.embedded
+        ? FloatingBottomBar.contentInset(context)
+        : 40.0;
+    const padding = EdgeInsets.symmetric(horizontal: 16);
+    const gap = SizedBox(height: AppLayout.sectionGap);
+    final bottom = SliverToBoxAdapter(child: SizedBox(height: inset));
+    final body = LayoutBuilder(
+      builder: (context, box) {
+        final wide = selected != null && PortfolioPanes.fits(context, box);
+        final header = DividendHeader(
+          key: _header,
+          overview: _overview,
+          year: _year,
+          years: _years,
+          market: _filterMarket,
+          scope: _scope,
+          onFilter: _applyFilters,
+        );
+        if (selected == null) {
+          return PortfolioPanes(
+            onRefresh: _handleRefresh,
+            slivers: [
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [header],
                 ),
-                const SizedBox(height: AppLayout.sectionGap),
-                DividendHeader(
-                  overview: _overview,
-                  currency: widget.selectedCurrency,
+              ),
+              SliverEmptyState(
+                bottomInset: inset,
+                child: EmptyStateWidget(
+                  icon: Icons.attach_money,
+                  title: StockConfig.dividendOverviewEmpty,
+                  subtitle: StockConfig.dividendOverviewEmptyHint,
                 ),
-                const SizedBox(height: AppLayout.sectionGap),
-                DividendSortRow(
-                  showYields: _showYields,
-                  sortKey: _effectiveSort,
-                  sortAscending: _sortAscending,
-                  onSortChanged: _toggleSort,
-                ),
-                const SizedBox(height: AppLayout.sectionGap),
-              ],
-            ),
+              ),
+            ],
+          );
+        }
+        final amount = amounts[selected];
+        final summary = Padding(
+          padding: padding,
+          child: DividendStockDetails(
+            key: _detail,
+            item: selected,
+            contribution: total > 0 && amount != null
+                ? CurrencyUtil.formatRatio(amount, total)
+                : '—',
+            onHoldings: widget.onHoldings != null && selected.currentShares > 0
+                ? () => widget.onHoldings!(selected.stock)
+                : null,
           ),
-          if (items.isEmpty)
-            SliverEmptyState(
-              bottomInset: widget.embedded
-                  ? FloatingBottomBar.contentInset(context)
-                  : 0,
-              child: EmptyStateWidget(
-                icon: Icons.attach_money,
-                title: StockConfig.dividendOverviewEmpty,
-                subtitle: StockConfig.dividendOverviewEmptyHint,
-              ),
-            )
-          else ...[
-            SliverList.list(
-              children: items
-                  .map(
-                    (item) => DividendStockSection(
-                      item: item,
-                      isExpanded: _expandedSymbol == _key(item),
-                      onTap: () => setState(() {
-                        _expandedSymbol = _expandedSymbol == _key(item)
-                            ? null
-                            : _key(item);
-                      }),
-                    ),
-                  )
-                  .toList(),
-            ),
+        );
+        final list = Container(
+          margin: padding,
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            border: Border.fromBorderSide(AppBorders.side()),
+            borderRadius: BorderRadius.circular(AppLayout.cardRadius),
+          ),
+          child: Column(
+            children: [
+              for (final item in items)
+                DividendStockSection(
+                  key: ValueKey(_key(item)),
+                  item: item,
+                  selected: item == selected,
+                  onTap: () => _select(item),
+                ),
+            ],
+          ),
+        );
+        final records = SliverPadding(
+          padding: const EdgeInsets.only(
+            top: AppLayout.sectionGap,
+            left: 16,
+            right: 16,
+          ),
+          sliver: DividendRecordList(records: selected.records),
+        );
+        return PortfolioPanes(
+          onRefresh: _handleRefresh,
+          slivers: [
             SliverToBoxAdapter(
-              child: SizedBox(
-                height: widget.embedded
-                    ? FloatingBottomBar.contentInset(context)
-                    : 40,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  header,
+                  gap,
+                  list,
+                  if (!wide) ...[gap, summary],
+                ],
               ),
             ),
+            if (!wide) records,
+            bottom,
           ],
-        ],
-      ),
+          detailKey: ValueKey((_key(selected), _year)),
+          details: wide
+              ? [SliverToBoxAdapter(child: summary), records, bottom]
+              : null,
+        );
+      },
     );
     if (widget.embedded) return body;
     return Scaffold(

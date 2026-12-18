@@ -422,6 +422,37 @@ void main() {
       },
     );
 
+    test('股息记录按年排除未来日期，跨币种折算后再计算贡献', () {
+      final today = DateTime.now();
+      final result = StockCalculator.calculateGlobalDividendOverview(
+        [
+          stock(symbol: 'US'),
+          stock(symbol: 'HK', currency: 'HKD'),
+          stock(symbol: 'OLD'),
+        ],
+        const {},
+        {
+          'US': [
+            dividend(date: today),
+            dividend(date: today.add(const Duration(days: 1))),
+          ],
+          'HK': [dividend(date: today, amount: 16, currency: 'HKD')],
+          'OLD': [dividend(date: DateTime(today.year - 1, 1))],
+        },
+        'USD',
+        year: today.year,
+      );
+      expect(result.items.map((i) => i.symbol), ['US', 'HK']);
+      expect(result.items.first.recordCount, 1);
+      expect(result.items.first.latestDividendDate, today);
+      expect(result.totalAfterTaxDividends, 27);
+      expect(
+        result.items.first.totalAfterTaxDividends /
+            result.totalAfterTaxDividends,
+        closeTo(1 / 3, .0001),
+      );
+    });
+
     test('empty global dividend overview has no NaN yields', () {
       final result = StockCalculator.calculateGlobalDividendOverview(
         [],

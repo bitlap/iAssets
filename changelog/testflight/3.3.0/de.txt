@@ -1,5 +1,5 @@
-• Vergleiche bei US-ETFs Datum, Betrag und Quelle der Ausschüttungen unter Aktien und im Einkommenskalender. Prüfe nach dem Aktualisieren auf doppelte Einträge.
-• Wenn mehrere Beträge angezeigt werden, wähle beim Bearbeiten einen aus. Prüfe, ob die Änderung erst nach dem Speichern wirksam wird. Beträge mit ≈ sind Schätzwerte.
+• Tippe für die Wochenansicht auf den Monat oder halte ihn gedrückt, um einen Monat zu wählen. Filtere Dividenden und Festgeldzinsen und prüfe Monatsdetails und den verfügbaren Betrag bei Fälligkeit.
+• Wechsle das Jahr und prüfe den Vorjahresvergleich und die Nettodividende je Aktie. Eine Dividendensimulation darf deine Einträge nicht ändern.
 
 Vor der Synchronisierung alle Geräte aktualisieren. Ältere Versionen können Format 3 mit geschlossenen Positionen nicht importieren. Meldungen können fehlen oder verspätet sein. Zahlungen prüfen und manuell eintragen. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

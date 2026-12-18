@@ -1,5 +1,5 @@
-• Compare US ETF dividend dates, amounts and sources in Stocks and the income calendar. Refresh and check for duplicates.
-• If multiple amounts appear, tap one to fill in the adjustment. Check that it takes effect only after you save. Amounts marked ≈ are estimates.
+• Tap the month to switch to a week or hold to choose a month. Filter dividends and deposit interest and check the monthly details and cash available at maturity.
+• Switch years and check year-over-year changes and net dividends per share. Confirm that simulating a dividend change leaves your records intact.
 
 Update all devices before syncing. Backups with closed positions use format 3 and cannot be imported by older versions. Public announcements may be late or missing. Verify and record payments manually. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

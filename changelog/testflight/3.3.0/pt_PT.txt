@@ -1,5 +1,5 @@
-• Compare as datas, os montantes e as fontes dos dividendos de ETF dos EUA em Ações e no calendário de rendimentos. Atualize e verifique se há registos duplicados.
-• Se aparecerem vários valores, escolha um ao editar. Verifique se a alteração só é aplicada depois de guardar. Os valores com ≈ são estimativas.
+• Toque no mês para ver a semana ou mantenha premido para escolher um mês. Filtre dividendos e juros de depósitos e verifique os detalhes mensais e o montante disponível no vencimento.
+• Mude de ano e verifique a variação homóloga e o dividendo líquido por ação. A simulação de alterações nos dividendos deve manter os registos intactos.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam o formato 3 com posições fechadas. Os avisos podem atrasar-se ou faltar. Confirme e registe os pagamentos manualmente. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

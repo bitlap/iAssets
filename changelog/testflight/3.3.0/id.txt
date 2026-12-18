@@ -1,5 +1,5 @@
-• Bandingkan tanggal, jumlah, dan sumber dividen ETF AS di halaman saham dan kalender pendapatan. Segarkan dan periksa apakah ada catatan ganda.
-• Jika ada beberapa nominal, pilih salah satunya saat mengedit. Pastikan perubahan baru berlaku setelah disimpan. Nominal bertanda ≈ merupakan perkiraan.
+• Ketuk bulan untuk melihat minggu atau tekan lama untuk memilih bulan. Filter dividen dan bunga deposito, lalu periksa rincian bulanan dan dana yang tersedia saat jatuh tempo.
+• Ganti tahun dan periksa perubahan tahunan serta dividen bersih per saham. Pastikan simulasi perubahan dividen tidak mengubah catatan.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor format 3 berisi posisi yang ditutup. Pengumuman bisa terlambat atau tidak tersedia. Verifikasi dan catat pembayaran secara manual. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

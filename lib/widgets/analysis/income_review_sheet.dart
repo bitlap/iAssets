@@ -8,8 +8,8 @@ import '../common/form_sheet.dart';
 
 enum IncomeSource {
   all('incomeAll', reviewKey: 'marketAll'),
-  dividend('incomeDividends', reviewKey: 'recordsDivLabel'),
-  interest('depositIncome');
+  dividend('incomeDividends'),
+  interest('incomeTermInterest');
 
   const IncomeSource(this.key, {this.reviewKey});
   final String key;

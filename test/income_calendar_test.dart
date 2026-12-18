@@ -450,7 +450,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(entry, findsNothing);
     expect(find.text(r'$117.25'), findsWidgets);
-    expect(find.text(past.name), findsOneWidget);
+    expect(find.text(past.name), findsNWidgets(2));
     await tester.pumpWidget(const SizedBox.shrink());
   });
   final today = term()
@@ -483,7 +483,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('income-review')), findsNothing);
       Future<void> open() async {
-        await tester.tap(find.text(today.name));
+        await tester.tap(
+          find.byKey(ValueKey('income-${DepositTerm(today).id}')),
+        );
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('term-register')));
         await tester.pumpAndSettle();

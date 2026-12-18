@@ -1,196 +1,245 @@
-import '../../utils/date_time_util.dart';
-import '../../l10n/l10n.dart';
-import '../common/app_borders.dart';
 import 'package:flutter/material.dart';
-import '../../models/calculator_models.dart';
-import '../common/app_colors.dart';
+
 import '../../config/app_config.dart';
+import '../../l10n/l10n.dart';
+import '../../models/calculator_models.dart';
 import '../../utils/currency_util.dart';
+import '../common/app_borders.dart';
+import '../common/app_colors.dart';
 import '../common/app_ui.dart';
-import '../stock/market_badges.dart';
-import 'dividend_record_list.dart';
 import '../common/sensitive_text.dart';
 
-/// 每只股票的股息聚合区块
+/// 股票列表只显示标识、所选时段的到账和笔数。
 class DividendStockSection extends StatelessWidget {
   final GlobalDividendStockItem item;
-  final bool isExpanded;
+  final bool selected;
   final VoidCallback onTap;
-
   const DividendStockSection({
     super.key,
     required this.item,
-    required this.isExpanded,
+    required this.selected,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      // 首项前的组件间距由页面提供，卡片只在后方留下列表间距。
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, AppLayout.listItemGap),
-      child: GestureDetector(
+    final name = item.companyName.isEmpty ? item.symbol : item.companyName;
+    final identity = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 2,
+      children: [
+        Text(name, style: TextStyles.subtitle),
+        Text(
+          [
+            item.symbol,
+            if (item.currentShares <= 0) L10n.t('closedScope'),
+          ].join(' · '),
+          style: TextStyles.caption,
+        ),
+      ],
+    );
+    final count = item.recordCount;
+    final countLabel = L10n.t('incomeEntryCount');
+    final amount = Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      spacing: 2,
+      children: [
+        SensitiveText(
+          CurrencyUtil.formatMoney(item.totalAfterTaxDividends, item.currency),
+          style: TextStyles.subtitle,
+          textAlign: TextAlign.end,
+          fitWidth: true,
+        ),
+        Text(
+          countLabel == '{n}'
+              ? '$count ${L10n.counted('dividendRecordCount', count)}'
+              : countLabel.replaceAll('{n}', '$count'),
+          textAlign: TextAlign.end,
+          style: TextStyles.caption,
+        ),
+      ],
+    );
+    final radius = BorderRadius.circular(10);
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: InkWell(
         onTap: onTap,
+        borderRadius: radius,
         child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 9),
           decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-            border: Border.all(
-              color: AppColors.border,
-              width: AppBorders.width,
+            color: selected ? AppColors.accent.withValues(alpha: .09) : null,
+            borderRadius: radius,
+            border: Border.fromBorderSide(
+              AppBorders.side(
+                color: selected
+                    ? AppColors.accent.withValues(alpha: .55)
+                    : Colors.transparent,
+              ),
             ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
+            spacing: AppLayout.sectionGap,
             children: [
-              _buildHeader(),
-              if (item.currentShares > 0) _buildYieldTiles(),
-              _buildDetailRow(),
-              const SizedBox(height: 8),
-              const DashedDivider(),
-              const SizedBox(height: 8),
-              _buildFooter(),
-              if (isExpanded) DividendRecordList(records: item.records),
+              Container(
+                width: 35,
+                height: 35,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.accent.withValues(alpha: .12),
+                  borderRadius: radius,
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    name.characters.take(1).toString(),
+                    style: TextStyles.sectionTitle.copyWith(
+                      color: AppColors.accent,
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, c) =>
+                      c.maxWidth < MediaQuery.textScalerOf(context).scale(184)
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: 4,
+                          children: [identity, amount],
+                        )
+                      : Row(
+                          spacing: 8,
+                          children: [
+                            Expanded(flex: 5, child: identity),
+                            Expanded(flex: 4, child: amount),
+                          ],
+                        ),
+                ),
+              ),
+              Icon(
+                Icons.chevron_right,
+                size: 16,
+                color: AppColors.textSecondary,
+              ),
             ],
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildHeader() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-      child: Row(
+class DividendStockDetails extends StatelessWidget {
+  final GlobalDividendStockItem item;
+  final String contribution;
+  final VoidCallback? onHoldings;
+  const DividendStockDetails({
+    super.key,
+    required this.item,
+    required this.contribution,
+    this.onHoldings,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Widget metric(String label, String value, Color color) => Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        border: Border.fromBorderSide(AppBorders.side()),
+        borderRadius: BorderRadius.circular(AppLayout.cardRadius),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 4,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.companyName,
-                  style: TextStyles.subtitle.copyWith(height: 1.2),
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${item.symbol} · ${item.currentShares > 0 ? "" : "${L10n.t('closedScope')} · "}${item.recordCount} ${L10n.counted('dividendRecordCount', item.recordCount)}',
-                  style: TextStyles.bodySmall,
-                ),
-              ],
-            ),
-          ),
-          MarketAndCurrencyBadges(
-            market: item.marketType,
-            currency: item.currency,
-            fontSize: 11,
+          Text(label, style: TextStyles.bodySmall),
+          SensitiveText(
+            value,
+            style: TextStyles.headline.copyWith(color: color),
+            fitWidth: true,
           ),
         ],
       ),
     );
-  }
-
-  Widget _buildYieldTiles() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Row(
-        children: [
-          Expanded(
-            child: YieldTile(
-              label: StockConfig.dividendCostYield,
-              value: '${CurrencyUtil.formatDecimal(item.costDividendYield)}%',
-              valueColor: AppColors.success,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: YieldTile(
-              label: StockConfig.dividendMarketYield,
-              value: '${CurrencyUtil.formatDecimal(item.marketDividendYield)}%',
-              valueColor: AppColors.danger,
-            ),
-          ),
-        ],
+    final metrics = [
+      metric(
+        StockConfig.dividendTotalAfterTax,
+        CurrencyUtil.formatMoney(item.totalAfterTaxDividends, item.currency),
+        AppColors.warningText,
       ),
-    );
-  }
-
-  Widget _buildDetailRow() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-      child: Row(
-        children: [
-          Expanded(
-            child: _buildDetailCell(
-              StockConfig.dividendTotalAfterTax,
-              CurrencyUtil.formatMoney(
-                item.totalAfterTaxDividends,
-                item.currency,
-                compact: true,
-              ),
-            ),
-          ),
-          if (item.currentShares > 0)
-            Expanded(
-              child: _buildDetailCell(
-                StockConfig.dividendCurrentCost,
-                CurrencyUtil.formatMoney(
-                  item.currentCost,
-                  item.currency,
-                  compact: true,
-                ),
-              ),
-            ),
-          if (item.currentShares > 0)
-            Expanded(
-              child: _buildDetailCell(
-                StockConfig.dividendCurrentValue,
-                CurrencyUtil.formatMoney(
-                  item.currentMarketValue,
-                  item.currency,
-                  compact: true,
-                ),
-              ),
-            ),
-        ],
+      metric(
+        L10n.t('analysisContribution'),
+        contribution,
+        AppColors.textPrimary,
       ),
-    );
-  }
-
-  Widget _buildDetailCell(String label, String value) {
+    ];
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.sectionGap,
       children: [
-        Text(label, style: TextStyles.label),
-        const SizedBox(height: 2),
-        SensitiveText(
-          value,
-          style: TextStyles.valueSmallMono,
-          overflow: TextOverflow.ellipsis,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: Text(
+                  item.companyName.isEmpty ? item.symbol : item.companyName,
+                  style: TextStyles.sectionTitle,
+                ),
+              ),
+              if (onHoldings != null)
+                Flexible(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: InkWell(
+                      key: const ValueKey('dividend-holdings'),
+                      onTap: onHoldings,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                L10n.t('dividendViewHoldings'),
+                                style: TextStyles.body13Bold.copyWith(
+                                  color: AppColors.accent,
+                                ),
+                              ),
+                            ),
+                            Icon(
+                              Icons.chevron_right,
+                              size: 16,
+                              color: AppColors.accent,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              if (item.currentShares <= 0)
+                Flexible(
+                  child: Text(L10n.t('closedScope'), style: TextStyles.caption),
+                ),
+            ],
+          ),
         ),
-      ],
-    );
-  }
-
-  Widget _buildFooter() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              '${StockConfig.dividendLatestDate} ${item.latestDividendDate != null ? AppDateTime.date(item.latestDividendDate!) : '-'}',
-              style: TextStyles.caption,
+        if (MediaQuery.textScalerOf(context).scale(14) > 20)
+          ...metrics
+        else
+          IntrinsicHeight(
+            child: Row(
+              spacing: 8,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [for (final m in metrics) Expanded(child: m)],
             ),
           ),
-          Text(
-            isExpanded
-                ? StockConfig.dividendCollapseAll
-                : StockConfig.dividendExpandAll,
-            style: TextStyles.accentLink,
-          ),
-        ],
-      ),
+      ],
     );
   }
 }

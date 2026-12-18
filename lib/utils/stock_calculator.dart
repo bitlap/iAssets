@@ -356,8 +356,9 @@ class StockCalculator {
   static GlobalDividendStockItem calculateDividendItem(
     StockModel stock,
     List<OperationRecord> operationRecords,
-    List<DividendRecord> dividendRecords,
-  ) {
+    List<DividendRecord> dividendRecords, {
+    int? year,
+  }) {
     final stats = calculateRecordStats(operationRecords);
     final shares = stock.shares;
     final avgCost = stats.avgBuyPrice;
@@ -368,25 +369,25 @@ class StockCalculator {
     double totalAfterTax = 0;
     double trailingAfterTax = 0;
     DateTime? latestDate;
+    final receipts = <DividendRecord>[];
     for (final r in dividendRecords) {
       if (r.date.isAfter(now)) continue;
-      if (latestDate == null || r.date.isAfter(latestDate)) latestDate = r.date;
       final amount = CurrencyUtil.convertCurrency(
         r.afterTaxAmount,
         r.currency,
         stock.currency,
       );
-      totalAfterTax += amount;
       if (!r.date.isBefore(trailingCutoff)) {
         trailingAfterTax += amount;
       }
+      // 年份筛选仅限制到账记录，股息率始终使用截至今天的近 12 个月股息。
+      if (year != null && r.date.year != year) continue;
+      receipts.add(r);
+      totalAfterTax += amount;
+      if (latestDate == null || r.date.isAfter(latestDate)) latestDate = r.date;
     }
     return GlobalDividendStockItem(
-      symbol: stock.symbol,
-      companyName: stock.companyName,
-      marketType: stock.marketType,
-      currency: stock.currency,
-      currentShares: shares,
+      stock: stock,
       currentCost: currentCost,
       currentMarketValue: currentMarketValue,
       totalAfterTaxDividends: totalAfterTax,
@@ -398,8 +399,7 @@ class StockCalculator {
           ? trailingAfterTax / currentMarketValue * 100
           : 0,
       latestDividendDate: latestDate,
-      recordCount: dividendRecords.length,
-      records: dividendRecords,
+      records: receipts,
     );
   }
 
@@ -410,6 +410,7 @@ class StockCalculator {
     Map<String, List<DividendRecord>> dividendRecords,
     String targetCurrency, {
     Iterable<(StockModel, List<DividendRecord>)> archived = const [],
+    int? year,
   }) {
     final items = <GlobalDividendStockItem>[];
     double totalAfterTax = 0;
@@ -423,7 +424,9 @@ class StockCalculator {
         stock,
         operationRecords[stock.symbol] ?? [],
         divs,
+        year: year,
       );
+      if (item.records.isEmpty) continue;
       items.add(item);
       totalAfterTax += CurrencyUtil.convertCurrency(
         item.totalAfterTaxDividends,
@@ -449,7 +452,8 @@ class StockCalculator {
     // 历史到账计入总额与近十二个月，不能用新持仓的成本作历史股息率分母。
     final holdingTrailing = trailingAfterTax;
     for (final (stock, rows) in archived) {
-      final item = calculateDividendItem(stock, const [], rows);
+      final item = calculateDividendItem(stock, const [], rows, year: year);
+      if (item.records.isEmpty) continue;
       items.add(item);
       totalAfterTax += CurrencyUtil.convertCurrency(
         item.totalAfterTaxDividends,

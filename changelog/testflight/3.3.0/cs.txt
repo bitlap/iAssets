@@ -1,5 +1,5 @@
-• Porovnejte data, částky a zdroje dividend amerických ETF v akciích a v kalendáři příjmů. Po obnovení ověřte, že záznamy nejsou duplicitní.
-• Pokud se zobrazí více částek, při úpravě jednu vyberte. Ověřte, že se změna projeví až po uložení. Částky označené ≈ jsou odhady.
+• Klepnutím na měsíc zobrazíte týden, podržením zvolíte měsíc. Filtrujte dividendy a úroky z vkladů a ověřte měsíční přehled a částku dostupnou při splatnosti.
+• Změňte rok a ověřte meziroční změnu a čistou dividendu na akcii. Simulace změny dividendy nesmí změnit záznamy.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

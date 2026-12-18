@@ -373,11 +373,6 @@ void main() {
                       onScopeChanged: (_) {},
                       onFilterChanged: (_) {},
                     ),
-                    DividendSortRow(
-                      sortKey: 'name',
-                      sortAscending: true,
-                      onSortChanged: (_) {},
-                    ),
                   ],
                 ),
               ),

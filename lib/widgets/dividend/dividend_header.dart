@@ -1,81 +1,146 @@
 import 'package:flutter/material.dart';
-import '../common/app_colors.dart';
+import 'package:intl/intl.dart' show DateFormat;
+
 import '../../config/app_config.dart';
-import '../../utils/currency_util.dart';
+import '../../l10n/l10n.dart';
 import '../../models/calculator_models.dart';
+import '../../utils/market_util.dart';
+import '../common/app_colors.dart';
+import '../common/app_filter_dropdown.dart';
 import '../common/app_ui.dart';
+import 'dividend_filter_row.dart';
 
-/// 全局股息页汇总指标卡片
-class DividendHeader extends StatelessWidget {
+/// 默认只显示标题和股票数。点标题切换年份、市场或持仓范围。
+class DividendHeader extends StatefulWidget {
   final GlobalDividendOverview overview;
-  final String currency;
-
+  final int? year;
+  final List<int> years;
+  final String? market;
+  final PositionScope scope;
+  final void Function(int?, String?, PositionScope) onFilter;
   const DividendHeader({
     super.key,
     required this.overview,
-    required this.currency,
+    required this.year,
+    required this.years,
+    required this.market,
+    required this.scope,
+    required this.onFilter,
   });
+  @override
+  State<DividendHeader> createState() => _DividendHeaderState();
+}
+
+class _DividendHeaderState extends State<DividendHeader> {
+  bool expanded = false;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: StatMetricCard(
-                  label: StockConfig.dividendTotalAfterTax,
-                  value: CurrencyUtil.formatMoney(
-                    overview.totalAfterTaxDividends,
-                    currency,
-                    compact: true,
-                  ),
-                  valueColor: AppColors.warning,
+    final year = widget.year;
+    final format = DateFormat.y(L10n.intlLocale);
+    final title = year == DateTime.now().year
+        ? L10n.t('dividendThisYear')
+        : '${StockConfig.dividendOverviewTitle} · ${year == null ? L10n.t('activityAllTime') : format.format(DateTime(year))}';
+    final filters = [
+      if (widget.market != null) MarketUtil.marketLabel(widget.market!),
+      if (widget.scope != PositionScope.all) widget.scope.label,
+    ];
+    final count = widget.overview.items
+        .map((i) => (i.marketType, i.symbol, i.currency))
+        .toSet()
+        .length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.sectionGap,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Semantics(
+            expanded: expanded,
+            button: true,
+            child: InkWell(
+              key: const ValueKey('dividend-filters'),
+              onTap: () => setState(() => expanded = !expanded),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Row(
+                  spacing: 8,
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  title,
+                                  style: TextStyles.sectionTitle,
+                                ),
+                              ),
+                              Icon(
+                                expanded
+                                    ? Icons.arrow_drop_up
+                                    : Icons.arrow_drop_down,
+                                color: AppColors.accent,
+                                size: 20,
+                              ),
+                            ],
+                          ),
+                          if (!expanded && filters.isNotEmpty)
+                            Text(
+                              filters.join(' · '),
+                              style: TextStyles.caption,
+                            ),
+                        ],
+                      ),
+                    ),
+                    Flexible(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: Text(
+                          L10n.t(
+                            'dividendStockCount',
+                          ).replaceAll('{n}', '$count'),
+                          textAlign: TextAlign.end,
+                          style: TextStyles.bodySmall,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: StatMetricCard(
-                  label: StockConfig.dividendTrailing12m,
-                  value: CurrencyUtil.formatMoney(
-                    overview.trailingAfterTaxDividends,
-                    currency,
-                    compact: true,
-                  ),
-                  valueColor: AppColors.accent,
-                ),
-              ),
-            ],
-          ),
-          if (overview.items.isEmpty ||
-              overview.items.any((item) => item.currentShares > 0)) ...[
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: StatMetricCard(
-                    label: StockConfig.dividendCostYield,
-                    value:
-                        '${CurrencyUtil.formatDecimal(overview.costDividendYield)}%',
-                    valueColor: AppColors.success,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: StatMetricCard(
-                    label: StockConfig.dividendMarketYield,
-                    value:
-                        '${CurrencyUtil.formatDecimal(overview.marketDividendYield)}%',
-                    valueColor: AppColors.danger,
-                  ),
-                ),
-              ],
             ),
-          ],
+          ),
+        ),
+        if (expanded) ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: AppFilterDropdown<int>(
+              key: const ValueKey('dividend-year'),
+              value: year,
+              items: [
+                DropdownMenuItem(child: Text(L10n.t('activityAllTime'))),
+                for (final y in widget.years)
+                  DropdownMenuItem(
+                    value: y,
+                    child: Text(format.format(DateTime(y))),
+                  ),
+              ],
+              onChanged: (y) => widget.onFilter(y, widget.market, widget.scope),
+            ),
+          ),
+          DividendFilterRow(
+            filterMarket: widget.market,
+            scope: widget.scope,
+            onScopeChanged: (v) => widget.onFilter(year, widget.market, v),
+            onFilterChanged: (v) => widget.onFilter(year, v, widget.scope),
+          ),
         ],
-      ),
+      ],
     );
   }
 }

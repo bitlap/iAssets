@@ -1,5 +1,24 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "incomeMonthList": "Monthly income details",
+  "planTitle": "Maturity scenarios",
+  "planCash": "Withdraw all",
+  "planPrincipal": "Roll over principal",
+  "planAvailable": "Available at maturity",
+  "scenarioNote": "Simulation only. Records and settings stay unchanged.",
+  "incomeAllocation": "Market value vs. dividend weight",
+  "scenarioDividend": "Dividend scenarios",
+  "scenarioYear": "Net dividends this year",
+  "scenarioResult": "Simulated portfolio dividends",
+  "scenarioMonthly": "Monthly impact (12 months)",
+  "incomeDrivers": "Year-over-year drivers",
+  "incomeShares": "Impact of share count changes",
+  "incomeUnit": "Impact of changes in net dividends per share",
+  "incomeInterestChange": "Change in time deposit interest",
+  "incomeUnpaired": "Unmatched dividends",
+  "priorPeriod": "Same period last year",
+  "scenarioGap": "Dividend weight vs. market value weight: {n} pp",
+  "scenarioDelta": "Portfolio dividend change",
   "incomeEmpty": "No income scheduled for this day",
   "incomeReviewTitle": "Income to review",
   "incomeReviewHint":
@@ -517,6 +536,10 @@ const Map<String, String> stringsEn = {
   'profitRange360d': '360D',
 
   // 全局股息页面
+  "dividendThisYear": "Dividends this year",
+  "dividendViewHoldings": "View holdings analysis",
+  "dividendNetPerShare": "Net dividend per share",
+  "dividendStockCount": "Stocks ({n})",
   'dividendOverviewTitle': 'Dividends',
   'dividendOverviewEmpty': 'No dividends yet',
   'dividendOverviewEmptyHint':
@@ -534,11 +557,6 @@ const Map<String, String> stringsEn = {
   'dividendExpandAll': 'Show Records',
   'dividendCollapseAll': 'Hide Records',
   'dividendLatestDate': 'Latest Payout',
-  'dividendSortYield': 'By Trailing Dividend Yield',
-  'dividendSortCostYield': 'By Yield on Cost',
-  'dividendSortAmount': 'By Total After-tax Dividends',
-  'dividendSortDate': 'By Latest Payout',
-  'dividendSortName': 'By Name',
   'dividendRecords': 'Dividend Records',
   'dividendAllMarkets': 'All Markets',
 

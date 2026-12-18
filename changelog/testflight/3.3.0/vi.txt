@@ -1,5 +1,5 @@
-• So sánh ngày, số tiền và nguồn cổ tức của các ETF Mỹ ở trang cổ phiếu và lịch thu nhập. Làm mới và kiểm tra xem có bản ghi trùng lặp không.
-• Nếu có nhiều số tiền, hãy chọn một số khi chỉnh sửa. Kiểm tra xem thay đổi có chỉ được áp dụng sau khi lưu hay không. Các số tiền có dấu ≈ là ước tính.
+• Chạm vào tháng để xem tuần hoặc nhấn giữ để chọn tháng. Lọc cổ tức và lãi tiền gửi, kiểm tra chi tiết theo tháng và số tiền có thể dùng khi đáo hạn.
+• Đổi năm để kiểm tra biến động so với cùng kỳ và cổ tức sau thuế trên mỗi cổ phiếu. Thử mô phỏng thay đổi cổ tức và xác nhận dữ liệu đã ghi không thay đổi.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được định dạng 3 có vị thế đã đóng. Thông báo có thể chậm hoặc thiếu. Hãy kiểm tra và tự ghi khoản đã nhận. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

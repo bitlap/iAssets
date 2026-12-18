@@ -1,5 +1,5 @@
-• Comparez les dates, les montants et les sources des dividendes des ETF américains dans Actions et dans le calendrier des revenus. Actualisez et vérifiez l’absence de doublons.
-• Si plusieurs montants apparaissent, choisissez-en un lors de la modification. Vérifiez que le changement ne prend effet qu’après l’enregistrement. Les montants marqués ≈ sont des estimations.
+• Touchez le mois pour voir la semaine ou appuyez longuement pour choisir un mois. Filtrez les dividendes et les intérêts des dépôts et vérifiez le détail du mois et le montant disponible à l’échéance.
+• Changez d’année et vérifiez l’évolution sur un an et le dividende net par action. La simulation d’une variation du dividende doit laisser les écritures intactes.
 
 Mettez à jour tous les appareils avant la synchronisation. Le format 3 avec positions clôturées est incompatible avec les anciennes versions. Les annonces peuvent manquer ou tarder. Vérifiez et saisissez les versements. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

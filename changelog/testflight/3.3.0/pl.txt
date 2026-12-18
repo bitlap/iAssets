@@ -1,5 +1,5 @@
-• Porównaj daty, kwoty i źródła dywidend z amerykańskich ETF-ów w sekcji akcji i w kalendarzu dochodów. Odśwież dane i sprawdź, czy nie ma duplikatów.
-• Jeśli widzisz kilka kwot, wybierz jedną podczas edycji. Sprawdź, czy zmiana zostanie zastosowana dopiero po zapisaniu. Kwoty oznaczone ≈ są szacunkowe.
+• Stuknij miesiąc, aby zobaczyć tydzień, lub przytrzymaj, aby wybrać miesiąc. Filtruj dywidendy i odsetki z lokat. Sprawdź szczegóły miesiąca i kwotę dostępną po zakończeniu lokaty.
+• Zmień rok i sprawdź zmianę rok do roku oraz dywidendę netto na akcję. Symulacja zmiany dywidendy nie powinna zmieniać wpisów.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują formatu 3 z zamkniętymi pozycjami. Komunikaty mogą być opóźnione lub niepełne. Sprawdzaj i wpisuj wypłaty ręcznie. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 
