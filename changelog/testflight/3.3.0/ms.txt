@@ -1,5 +1,5 @@
-• Tambah rekod dividen percubaan daripada halaman analisis. Semak tajuk semasa memilih saham dan mengisi borang. Simpan dan semak rekod.
-• Semak paparan dan penjajaran 1 saham, 100 saham dan 0.5 saham dalam pegangan dan rekod dagangan.
+• Bandingkan tarikh, amaun dan sumber dividen ETF AS pada halaman saham dan kalendar pendapatan. Muat semula dan semak jika ada rekod berulang.
+• Buka dividen bertanda ≈ dan pastikan amaun anggaran tidak diisi secara automatik semasa merekodkannya.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport format 3 dengan posisi yang ditutup. Pengumuman mungkin lewat atau tiada. Sahkan dan rekod bayaran secara manual. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

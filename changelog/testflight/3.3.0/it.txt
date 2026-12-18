@@ -1,5 +1,5 @@
-• Registra un dividendo di prova dalla pagina di analisi. Controlla il titolo nella selezione del titolo azionario e nel modulo. Salva e verifica la registrazione.
-• Controlla la dicitura e l’allineamento di 1 azione, 100 azioni e 0.5 azioni nelle posizioni e nello storico delle operazioni.
+• Confronta date, importi e fonti dei dividendi degli ETF statunitensi in Azioni e nel calendario delle entrate. Aggiorna e verifica che non ci siano duplicati.
+• Apri un dividendo contrassegnato con ≈ e verifica che l’importo stimato non sia precompilato nel modulo di registrazione.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano il formato 3 con posizioni chiuse. Gli annunci possono tardare o mancare. Verifica e registra manualmente gli incassi. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

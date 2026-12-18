@@ -1,5 +1,5 @@
-• Înregistrați un dividend de test din pagina de analiză. Verificați titlul la alegerea acțiunii și în formular. Salvați și verificați înregistrarea.
-• Verificați formularea și alinierea pentru 1 acțiune, 100 de acțiuni și 0.5 acțiuni în portofoliu și în istoricul tranzacțiilor.
+• Comparați datele, sumele și sursele dividendelor ETF-urilor americane în secțiunea de acțiuni și în calendarul veniturilor. Actualizați și verificați dacă apar dubluri.
+• Deschideți un dividend marcat cu ≈ și verificați că suma estimată nu este completată automat la înregistrare.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă formatul 3 cu poziții închise. Anunțurile pot lipsi sau întârzia. Verifică și înregistrează manual plățile. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

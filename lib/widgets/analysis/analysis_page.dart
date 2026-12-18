@@ -1285,7 +1285,11 @@ class AnalysisPageState extends State<AnalysisPage>
     ),
   );
   Widget _announcementCard(StockModel stock, DividendAnnouncement row) {
-    final gross = _gross(stock, row);
+    final shares = _shares(stock, row);
+    final amount = row.displayAmount;
+    final grossText = shares == null || amount == null
+        ? '—'
+        : '${row.isEstimate ? '≈ ' : ''}${_money(shares * amount, row.currency)}';
     if (_terms.isNotEmpty &&
         _source == IncomeSource.all &&
         row.paymentDate != null &&
@@ -1303,7 +1307,7 @@ class AnalysisPageState extends State<AnalysisPage>
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       SensitiveText(
-                        gross == null ? '—' : _money(gross, row.currency),
+                        grossText,
                         style: TextStyles.subtitle.copyWith(
                           color: AppColors.accent,
                         ),
@@ -1342,7 +1346,7 @@ class AnalysisPageState extends State<AnalysisPage>
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   SensitiveText(
-                    gross == null ? '—' : _money(gross, row.currency),
+                    grossText,
                     style: TextStyles.subtitle.copyWith(
                       color: AppColors.accent,
                     ),

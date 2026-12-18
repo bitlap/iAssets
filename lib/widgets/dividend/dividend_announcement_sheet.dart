@@ -128,13 +128,13 @@ class DividendAnnouncementSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shares = dividendReferenceShares(stock, records, row, estimate);
-    final gross = shares == null || !row.hasCashAmount
+    final gross = shares == null || row.displayAmount == null
         ? null
-        : shares * row.amount!;
+        : shares * row.displayAmount!;
     String date(DateTime? value) =>
         value == null ? L10n.t('analysisDateUnknown') : AppDateTime.date(value);
     String money(double value) =>
-        CurrencyUtil.formatMoney(value, row.currency ?? currency);
+        '${row.isEstimate ? '≈ ' : ''}${CurrencyUtil.formatMoney(value, row.currency ?? currency)}';
     return CompanyActionForm(
       title: L10n.t('analysisDetails'),
       stock: stock,
@@ -156,13 +156,7 @@ class DividendAnnouncementSheet extends StatelessWidget {
           children: [
             DetailAmount(
               L10n.t('dividendAmountLabel'),
-              row.hasCashAmount
-                  ? CurrencyUtil.formatMoney(
-                      row.amount!,
-                      row.currency!,
-                      digits: 4,
-                    )
-                  : L10n.t('analysisAmountUnknown'),
+              dividendPerShareText(row) ?? L10n.t('analysisAmountUnknown'),
             ),
             const AppDivider(height: 1),
             if (!row.announcementConfirmed)

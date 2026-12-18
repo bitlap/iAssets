@@ -3,6 +3,9 @@ class DividendAnnouncement {
   final String symbol, source, sourceUrl;
   final DateTime? exDate, paymentDate, declaredDate;
   final double? amount;
+
+  /// 发行人暂估值或数据商提供的近似金额，仅供展示，不用于登记预填、到账匹配或收入统计。
+  final double? estimatedAmount;
   final String? currency;
   final DateTime fetchedAt;
   final String? description;
@@ -16,6 +19,7 @@ class DividendAnnouncement {
     this.paymentDate,
     this.declaredDate,
     this.amount,
+    this.estimatedAmount,
     this.currency,
     this.description,
   });
@@ -25,9 +29,21 @@ class DividendAnnouncement {
       '$symbol/${exDate != null ? 'ex:${exDate!.toIso8601String()}' : 'pay:${paymentDate?.toIso8601String()}'}';
   DateTime? get calendarDate => paymentDate ?? exDate;
   bool get announcementConfirmed =>
-      declaredDate != null && !declaredDate!.isAfter(fetchedAt);
+      !isEstimate && declaredDate != null && !declaredDate!.isAfter(fetchedAt);
   bool get hasCashAmount =>
       amount != null && amount!.isFinite && amount! > 0 && currency != null;
+
+  bool get isEstimate =>
+      !hasCashAmount &&
+      currency != null &&
+      estimatedAmount != null &&
+      estimatedAmount!.isFinite &&
+      estimatedAmount! > 0;
+  double? get displayAmount => hasCashAmount
+      ? amount
+      : isEstimate
+      ? estimatedAmount
+      : null;
 
   Map<String, dynamic> toJson() => {
     'symbol': symbol,
@@ -38,6 +54,7 @@ class DividendAnnouncement {
     'paymentDate': paymentDate?.toIso8601String(),
     'declaredDate': declaredDate?.toIso8601String(),
     'amount': amount,
+    if (estimatedAmount != null) 'estimatedAmount': estimatedAmount,
     'currency': currency,
     'description': description,
   };
@@ -52,6 +69,7 @@ class DividendAnnouncement {
         paymentDate: DateTime.tryParse(json['paymentDate'] as String? ?? ''),
         declaredDate: DateTime.tryParse(json['declaredDate'] as String? ?? ''),
         amount: (json['amount'] as num?)?.toDouble(),
+        estimatedAmount: (json['estimatedAmount'] as num?)?.toDouble(),
         currency: json['currency'] as String?,
         description: json['description'] as String?,
       );

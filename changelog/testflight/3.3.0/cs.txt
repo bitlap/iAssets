@@ -1,5 +1,5 @@
-• V analýze zapište zkušební dividendu. Při výběru akcie a vyplňování formuláře zkontrolujte nadpis. Záznam uložte a ověřte.
-• V portfoliu a historii obchodů zkontrolujte tvar slova a zarovnání u počtů 1, 100 a 0.5 akcie.
+• Porovnejte data, částky a zdroje dividend amerických ETF v akciích a v kalendáři příjmů. Po obnovení ověřte, že záznamy nejsou duplicitní.
+• Otevřete dividendu označenou ≈ a ověřte, že se při zápisu nepředvyplní odhadovaná částka.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou formát 3 s uzavřenými pozicemi. Oznámení mohou chybět nebo mít zpoždění. Platby ověřte a zapište ručně. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

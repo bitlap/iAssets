@@ -1,5 +1,5 @@
-• Registre um dividendo de teste na análise. Confira o título ao escolher a ação e no formulário. Salve e confira o registro.
-• Verifique o texto e o alinhamento de 1 ação, 100 ações e 0.5 ação nas posições e no histórico de operações.
+• Compare as datas, os valores e as fontes dos dividendos de ETFs dos EUA em Ações e no calendário de receitas. Atualize e confira se há registros duplicados.
+• Abra um dividendo marcado com ≈ e confira se o valor estimado não é preenchido automaticamente ao registrar.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam o formato 3 com posições encerradas. Avisos podem atrasar ou faltar. Confira e registre os pagamentos manualmente. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 
