@@ -15,6 +15,8 @@ import 'package:assets/widgets/asset/asset_header.dart';
 import 'package:assets/widgets/asset/reminder_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/app_ui.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -406,11 +408,7 @@ void main() {
         ),
       ], day);
       await tester.pumpAndSettle();
-      expect(
-        find.text(IncomeReviewRange.days30.label),
-        findsOneWidget,
-        reason: lang,
-      );
+      expect(find.text(IncomeRange.days30.label), findsOneWidget, reason: lang);
       final empty = find.text(L10n.t('incomeReviewEmpty'));
       await tester.ensureVisible(empty);
       await tester.pumpAndSettle();
@@ -433,17 +431,30 @@ void main() {
         findsOneWidget,
         reason: lang,
       );
-      final range = find.byKey(const ValueKey('income-review-range'));
-      await tester.ensureVisible(range);
-      await tester.pumpAndSettle();
-      await tester.tap(range);
-      await tester.pumpAndSettle();
-      final choice = find.text(IncomeReviewRange.days365.label);
+      final choice = find.byKey(const ValueKey('income-review-range-all'));
       await tester.ensureVisible(choice);
       await tester.pumpAndSettle();
       await tester.tap(choice);
       await tester.pumpAndSettle();
       expect(empty, findsNothing, reason: lang);
+      final period = find.text(
+        '≤ ${DateFormat.yMd(L10n.intlLocale).format(DateUtils.addDaysToDate(day, -1))}',
+      );
+      final menuLabel = find.descendant(
+        of: source,
+        matching: find.text(IncomeSource.interest.label),
+      );
+      expect(
+        tester.getTopLeft(period).dy - tester.getBottomLeft(choice).dy,
+        greaterThanOrEqualTo(AppLayout.sectionGap - .01),
+        reason: lang,
+      );
+      expect(
+        tester.getTopLeft(find.byType(DetailPanel)).dy -
+            tester.getBottomLeft(menuLabel).dy,
+        greaterThanOrEqualTo(AppLayout.sectionGap - .01),
+        reason: lang,
+      );
       await tester.ensureVisible(find.text('Deposit'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Deposit'));
@@ -519,9 +530,7 @@ void main() {
     await tester.tap(entry);
     await tester.pumpAndSettle();
     expect(find.text(L10n.t('incomeReviewEmpty')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('income-review-range')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Past 365 days').last);
+    await tester.tap(find.byKey(const ValueKey('income-review-range-all')));
     await tester.pumpAndSettle();
     await tester.tap(find.text(past.name));
     await tester.pumpAndSettle();

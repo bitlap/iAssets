@@ -14,6 +14,20 @@ class StockModel {
   final String? positionId;
   final String? institutionId;
   String get positionKey => positionId ?? symbol;
+
+  /// 公开行情与公司行动按证券共享。保留历史事件的标识格式，不含账户或持仓周期。
+  String get securityKey => '$marketType/$symbol/$secid';
+
+  static Iterable<List<StockModel>> actionGroups(Iterable<StockModel> stocks) {
+    final groups = <String, List<StockModel>>{};
+    for (final stock in stocks) {
+      if (!stock.isCustom && stock.shares > 0) {
+        (groups[stock.securityKey] ??= []).add(stock);
+      }
+    }
+    return groups.values;
+  }
+
   bool get hasValidPositionIdentity =>
       (positionId == null ||
           (positionId != symbol && matchesSymbol(positionKey, symbol))) &&

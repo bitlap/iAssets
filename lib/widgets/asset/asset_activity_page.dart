@@ -1,27 +1,47 @@
-import '../../config/asset_config.dart';
-import '../../config/institution.dart';
-import '../../models/deposit_term.dart';
-import '../common/demo_scope.dart';
-import '../../utils/date_time_util.dart';
-import '../common/app_filter_dropdown.dart';
-import '../common/dialog_utils.dart';
-import '../common/empty_state_widget.dart';
-import '../common/sliver_empty_state.dart';
-import '../common/form_sheet.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
+import '../../config/asset_config.dart';
+import '../../config/institution.dart';
 import '../../l10n/l10n.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_activity.dart';
 import '../../models/asset_category.dart';
+import '../../models/deposit_term.dart';
 import '../../services/icloud_storage.dart';
 import '../../utils/asset_calculator.dart';
+import '../../utils/center_toast.dart';
 import '../../utils/currency_util.dart';
+import '../../utils/date_time_util.dart';
+import '../common/app_borders.dart';
 import '../common/app_colors.dart';
+import '../common/app_filter_dropdown.dart';
 import '../common/app_ui.dart';
+import '../common/demo_scope.dart';
+import '../common/dialog_utils.dart';
+import '../common/empty_state_widget.dart';
+import '../common/form_sheet.dart';
 import '../common/portfolio_panes.dart';
 import '../common/sensitive_text.dart';
-import '../../utils/center_toast.dart';
+import '../common/sliver_empty_state.dart';
+
+import 'institution_picker.dart';
+
+part 'asset_activity_card.dart';
+part 'asset_activity_detail.dart';
+
+enum _Action {
+  create('activityCreate'),
+  edit('activityEdit'),
+  renew('activityRenew'),
+  move('activityMove'),
+  delete('activityDelete');
+
+  const _Action(this.labelKey);
+  final String labelKey;
+  String get label => L10n.t(labelKey);
+}
 
 class AssetActivityPage extends StatefulWidget {
   final String? assetId;
@@ -35,7 +55,15 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
   List<AssetActivity> _records = [];
   List<AssetBase> _currentAssets = [];
   bool _loading = true, _failed = false;
-  String _action = 'all';
+  _Action? _action;
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
   int _days = 30;
   String? _asset;
   @override
@@ -100,78 +128,94 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     }
   }
 
-  String _name(AssetActivity record) {
-    final data = record.after ?? record.before!;
-    return (data['name'] as String?)?.isNotEmpty == true
-        ? data['name'] as String
-        : L10n.t(data['type'] as String);
-  }
-
-  String _amount(Map<String, dynamic>? data) {
-    if (data == null) return '—';
-    final asset = AssetBase.fromJson(data);
-    return CurrencyUtil.formatMoney(
-      AssetCalculator.getAssetValue(asset, asset.currency),
-      asset.currency,
+  Future<void> _details(_ActivityDisplay item) async {
+    FocusScope.of(context).unfocus();
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => _ActivityDetail(item: item, onSaved: _load),
+      ),
     );
   }
 
-  String _category(Map<String, dynamic> data) {
-    if (data['_categoryName'] is String) return data['_categoryName'] as String;
-    final id = data['categoryId'] as String? ?? data['type'] as String;
-    for (final category in AssetCategory.builtIns) {
-      if (category.id == id) return L10n.t(category.labelKey);
-    }
-    return id;
+  Widget _filters(Map<String, String> assetGroups, String? selectedName) {
+    final action = AppFilterDropdown<_Action>(
+      key: const ValueKey('asset-activity-actions'),
+      value: _action,
+      wrapSelectedLabel: true,
+      items: [
+        DropdownMenuItem(child: Text(L10n.t('activityAllActions'))),
+        for (final kind in _Action.values)
+          DropdownMenuItem(value: kind, child: Text(kind.label)),
+      ],
+      onChanged: (value) => setState(() => _action = value),
+    );
+    final time = AppFilterDropdown<int>(
+      value: _days,
+      wrapSelectedLabel: true,
+      items: PortfolioHistory.timeRangeItems,
+      onChanged: (value) => setState(() => _days = value ?? 0),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppLayout.sectionGap,
+        children: [
+          TextField(
+            key: const ValueKey('activity-search'),
+            controller: _search,
+            decoration:
+                appInputDecoration(
+                  hintText: L10n.t('activitySearch'),
+                  prefixIcon: const Icon(Icons.search),
+                ).copyWith(
+                  hintMaxLines: 3,
+                  suffixIcon: _search.text.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).clearButtonTooltip,
+                          icon: const Icon(Icons.cancel, size: 18),
+                          onPressed: () => setState(_search.clear),
+                        ),
+                ),
+            onChanged: (_) => setState(() {}),
+          ),
+          AppFilterDropdown<String>(
+            value: assetGroups[selectedName],
+            items: [
+              DropdownMenuItem(child: Text(L10n.t('activityAllAssets'))),
+              for (final e in assetGroups.entries)
+                DropdownMenuItem(value: e.value, child: Text(e.key)),
+            ],
+            onChanged: (value) => setState(() => _asset = value),
+          ),
+          LayoutBuilder(
+            builder: (context, box) {
+              if (box.maxWidth < MediaQuery.textScalerOf(context).scale(270)) {
+                return Column(
+                  spacing: AppLayout.sectionGap,
+                  children: [action, time],
+                );
+              }
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppLayout.sectionGap,
+                  children: [
+                    Expanded(child: action),
+                    Expanded(child: time),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
   }
-
-  List<Widget> _changeSummary(AssetActivity record) {
-    final before = record.before, after = record.after;
-    final rows = <Widget>[];
-    if (before != null && after != null) {
-      if (before['name'] != after['name']) {
-        rows.add(
-          Text(
-            '${L10n.t('fieldName')}: ${before['name']?.toString().isNotEmpty == true ? before['name'] : '—'} → ${after['name']?.toString().isNotEmpty == true ? after['name'] : '—'}',
-            style: TextStyles.body13,
-          ),
-        );
-      }
-      if (before['institutionId'] != after['institutionId']) {
-        rows.add(
-          Text(
-            "${L10n.t('institution')}: ${Institution.label(before['institutionId'] as String?)} → ${Institution.label(after['institutionId'] as String?)}",
-            style: TextStyles.body13,
-          ),
-        );
-      }
-      if (_category(before) != _category(after)) {
-        rows.add(
-          Text(
-            '${L10n.t('assetCategoryName')}: ${_category(before)} → ${_category(after)}',
-            style: TextStyles.body13,
-          ),
-        );
-      }
-    }
-    if (rows.isEmpty || _amount(before) != _amount(after)) {
-      rows.add(
-        SensitiveText(
-          '${_amount(before)} → ${_amount(after)}',
-          style: TextStyles.body13,
-        ),
-      );
-    }
-    return rows;
-  }
-
-  IconData _icon(String action) => switch (action) {
-    'create' => Icons.add_circle_outline,
-    'delete' => Icons.delete_outline,
-    'move' => Icons.drive_file_move_outline,
-    'renew' => Icons.autorenew,
-    _ => Icons.edit_outlined,
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +227,10 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     };
     // 已删除资产使用最新快照；同名资产共用选项，并保留全部相关记录。
     for (final record in _records) {
-      assets.putIfAbsent(record.assetId, () => _name(record).trim());
+      assets.putIfAbsent(
+        record.assetId,
+        () => _assetName(record.after ?? record.before!),
+      );
     }
     final assetGroups = <String, String>{};
     for (final entry in assets.entries) {
@@ -191,12 +238,36 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     }
     final selectedName = assets[_asset];
     final cutoff = DateTime.now().subtract(Duration(days: _days));
+
+    final query = _search.text.trim().toLowerCase();
+    final institutions = query.isEmpty
+        ? const <String>{}
+        : Institution.search(query).map((item) => item.id).toSet();
+    bool matches(AssetActivity row) {
+      if (query.isEmpty ||
+          row.note.toLowerCase().contains(query) ||
+          (assets[row.assetId]?.toLowerCase().contains(query) ?? false)) {
+        return true;
+      }
+      for (final snapshot in [?row.before, ?row.after]) {
+        final id = snapshot['institutionId'] as String?;
+        if (_assetName(snapshot).toLowerCase().contains(query) ||
+            (id != null &&
+                (institutions.contains(id) ||
+                    Institution.label(id).toLowerCase().contains(query)))) {
+          return true;
+        }
+      }
+      return false;
+    }
+
     final visible = _records
         .where(
           (r) =>
               (_days == 0 || !r.time.isBefore(cutoff)) &&
-              (_action == 'all' || r.action == _action) &&
-              (selectedName == null || assets[r.assetId] == selectedName),
+              (_action == null || r.action == _action!.name) &&
+              (selectedName == null || assets[r.assetId] == selectedName) &&
+              matches(r),
         )
         .toList();
     final embedded = widget.inlineAssets != null;
@@ -208,101 +279,9 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         child: CustomScrollView(
           primary: embedded ? false : null,
           physics: const AlwaysScrollableScrollPhysics(),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
-            SliverToBoxAdapter(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final vertical =
-                            constraints.maxWidth < 380 ||
-                            MediaQuery.textScalerOf(context).scale(1) > 1.3;
-                        Widget field(Widget child) =>
-                            vertical ? child : Expanded(child: child);
-                        final fields = [
-                          field(
-                            AppFilterDropdown<String>(
-                              value: assetGroups[selectedName],
-                              items: [
-                                DropdownMenuItem(
-                                  value: null,
-                                  child: Text(
-                                    L10n.t('activityAllAssets'),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                ...assetGroups.entries.map(
-                                  (a) => DropdownMenuItem(
-                                    value: a.value,
-                                    child: Text(
-                                      a.key,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                              onChanged: (value) =>
-                                  setState(() => _asset = value),
-                            ),
-                          ),
-                          SizedBox(
-                            width: vertical ? 0 : 16,
-                            height: vertical ? AppLayout.sectionGap : 0,
-                          ),
-                          field(
-                            AppFilterDropdown<int>(
-                              value: _days,
-                              items: PortfolioHistory.timeRangeItems,
-                              onChanged: (value) =>
-                                  setState(() => _days = value ?? 30),
-                            ),
-                          ),
-                        ];
-                        return vertical
-                            ? Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: fields,
-                              )
-                            : Row(children: fields);
-                      },
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: SingleChildScrollView(
-                      key: const ValueKey('asset-activity-actions'),
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        spacing: AppLayout.sectionGap,
-                        children: [
-                          for (final action in [
-                            'all',
-                            'create',
-                            'edit',
-                            'renew',
-                            'move',
-                            'delete',
-                          ])
-                            FilterPill(
-                              label: L10n.t(
-                                'activity${action[0].toUpperCase()}${action.substring(1)}',
-                              ),
-                              selected: _action == action,
-                              onTap: () => setState(() => _action = action),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            SliverToBoxAdapter(child: _filters(assetGroups, selectedName)),
             if (_loading)
               const SliverFillRemaining(
                 hasScrollBody: false,
@@ -327,11 +306,15 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                       icon: Icons.history,
                       title: L10n.t('activityEmpty'),
                     ),
-                    if (_asset != null || _action != 'all' || _days != 0)
+                    if (_asset != null ||
+                        _action != null ||
+                        query.isNotEmpty ||
+                        _days != 0)
                       TextButton(
                         onPressed: () => setState(() {
                           _asset = null;
-                          _action = 'all';
+                          _action = null;
+                          _search.clear();
                           _days = 0;
                         }),
                         child: Text(L10n.t('activityAll')),
@@ -339,299 +322,58 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                   ],
                 ),
               )
-            else
-              SliverList.list(
-                children: [
-                  for (final (index, record) in visible.indexed)
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        16,
-                        index == 0
-                            ? AppLayout.sectionGap
-                            : AppLayout.listItemGap,
-                        16,
-                        0,
-                      ),
-                      child: Material(
-                        color: AppColors.surfaceElevated,
-                        borderRadius: BorderRadius.circular(15),
-                        child: ListTile(
-                          key: ValueKey('activity-card-${record.id}'),
-                          minTileHeight: 0,
-                          minVerticalPadding: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 8,
-                          ),
-                          leading: Icon(
-                            _icon(record.action),
-                            color: AppColors.accent,
-                          ),
-                          title: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: AppLayout.listItemGap,
-                            children: [
-                              Text(_name(record), style: TextStyles.subtitle),
-                              ..._changeSummary(record),
-                              Text(
-                                '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${AppDateTime.timestamp(record.time)}',
-                                style: TextStyles.caption,
-                              ),
-                            ],
-                          ),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => _details(record),
+            else ...[
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                sliver: SliverList.builder(
+                  itemCount: visible.length,
+                  itemBuilder: (context, i) {
+                    final row = visible[i];
+                    final date = row.time.toLocal();
+                    final first =
+                        i == 0 ||
+                        !DateUtils.isSameMonth(
+                          date,
+                          visible[i - 1].time.toLocal(),
+                        );
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (first)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppLayout.sectionGap,
+                            ),
+                            child: Text(
+                              DateFormat.yMMMM(L10n.intlLocale).format(date),
+                              style: TextStyles.subtitle,
+                            ),
+                          )
+                        else
+                          const SizedBox(height: AppLayout.listItemGap),
+                        AssetActivityCard(
+                          key: ValueKey('activity-card-${row.id}'),
+                          record: row,
+                          onTap: () => _details(_ActivityDisplay(row)),
                         ),
-                      ),
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: AppLayout.sectionGap,
-                    ),
-                    child: Text(
-                      L10n.t('activityHistoryHint'),
-                      style: TextStyles.caption,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
+                      ],
+                    );
+                  },
+                ),
               ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  child: Text(
+                    L10n.t('activityHistoryHint'),
+                    style: TextStyles.caption,
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
     );
-  }
-
-  Future<void> _details(AssetActivity record) async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute<void>(
-        builder: (detailContext) => Scaffold(
-          appBar: AppBar(
-            title: Text(
-              L10n.t('activityDetails'),
-              style: TextStyles.appBarTitle,
-            ),
-          ),
-          body: ListView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: AppLayout.sectionGap,
-            ),
-            children: [
-              Text(_name(record), style: TextStyles.sectionTitle),
-              const SizedBox(height: AppLayout.sectionGap),
-              Text(
-                '${L10n.t('activity${record.action[0].toUpperCase()}${record.action.substring(1)}')} · ${AppDateTime.timestamp(record.time, seconds: true)}',
-                style: TextStyles.caption,
-              ),
-              const SizedBox(height: AppLayout.sectionGap),
-              for (final entry in [
-                (L10n.t('activityBefore'), record.before),
-                (L10n.t('activityAfter'), record.after),
-              ]) ...[
-                Text(entry.$1, style: TextStyles.subtitle),
-                const SizedBox(height: AppLayout.sectionGap),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: AppLayout.sectionGap,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceElevated,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: entry.$2 == null
-                      ? Text('—', style: TextStyles.body13Grey)
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: AppLayout.listItemGap,
-                          children: [
-                            _detailRow(
-                              L10n.t('fieldName'),
-                              (entry.$2!['name'] as String?) ?? '',
-                            ),
-                            if (record.before?['institutionId'] != null ||
-                                record.after?['institutionId'] != null)
-                              _detailRow(
-                                L10n.t('institution'),
-                                Institution.label(
-                                  entry.$2!['institutionId'] as String?,
-                                ),
-                              ),
-                            _detailRow(
-                              L10n.t('assetCategoryName'),
-                              _category(entry.$2!),
-                            ),
-                            _detailRow(
-                              L10n.t('feeAmountLabel'),
-                              _amount(entry.$2!),
-                            ),
-                            for (final field in <String, String>{
-                              'principal': 'fieldPrincipal',
-                              'annualRate': 'fieldAnnualRate',
-                              'durationMonths': 'fieldDuration',
-                              'shares': 'searchShares',
-                              'nav': 'fieldNav',
-                              'startDate': 'fieldStartDate',
-                              'autoRenew': 'depositAutoRenew',
-                            }.entries)
-                              if (entry.$2!.containsKey(field.key))
-                                _detailRow(
-                                  field.key == 'annualRate'
-                                      ? AssetConfig.annualRateLabel
-                                      : L10n.t(field.value),
-                                  _value(
-                                    field.key,
-                                    entry.$2![field.key],
-                                    entry.$2!['currency'] as String? ?? 'USD',
-                                  ),
-                                ),
-                          ],
-                        ),
-                ),
-                const SizedBox(height: AppLayout.sectionGap),
-              ],
-              _ActivityNoteEditor(record: record, onSaved: _load),
-              const SizedBox(height: AppLayout.sectionGap),
-              Text(L10n.t('activitySnapshotHint'), style: TextStyles.caption),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  String _value(String key, dynamic value, String currency) {
-    if (value is bool) {
-      return L10n.t(value ? 'activityEnabled' : 'activityDisabled');
-    }
-    if (key == 'startDate') {
-      return DateFormat.yMd(
-        L10n.intlLocale,
-      ).format(DateTime.parse(value as String));
-    }
-    if (value is num) {
-      final number = value.toDouble();
-      return switch (key) {
-        'principal' => CurrencyUtil.formatMoney(number, currency),
-        'nav' => CurrencyUtil.formatMoney(number, currency, digits: 4),
-        'annualRate' => '${CurrencyUtil.formatDecimal(number)}%',
-        'shares' => CurrencyUtil.formatQuantity(number),
-        'durationMonths' => CurrencyUtil.formatDecimal(number, digits: 0),
-        _ => CurrencyUtil.formatDecimal(number),
-      };
-    }
-    return value.toString();
-  }
-
-  Widget _detailRow(String label, String value) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(
-        child: Text(
-          label,
-          style: TextStyles.caption.copyWith(height: 13 * 1.2 / 11),
-        ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: SensitiveText(
-          value,
-          textAlign: TextAlign.end,
-          style: TextStyles.body13.copyWith(height: 1.2),
-        ),
-      ),
-    ],
-  );
-}
-
-class _ActivityNoteEditor extends StatefulWidget {
-  final AssetActivity record;
-  final Future<void> Function() onSaved;
-  const _ActivityNoteEditor({required this.record, required this.onSaved});
-  @override
-  State<_ActivityNoteEditor> createState() => _ActivityNoteEditorState();
-}
-
-class _ActivityNoteEditorState extends State<_ActivityNoteEditor> {
-  late final TextEditingController _note = TextEditingController(
-    text: widget.record.note,
-  );
-  bool _saving = false;
-  String? _error;
-  @override
-  void initState() {
-    super.initState();
-    _note.addListener(_refresh);
-  }
-
-  void _refresh() => setState(() {});
-  bool get _changed =>
-      _note.text.trim() != widget.record.note.trim() &&
-      _note.text.length <= 500;
-  Future<void> _save() async {
-    if (_saving || !_changed) return;
-    setState(() {
-      _saving = true;
-      _error = null;
-    });
-    try {
-      await (DemoScope.read(context)?.annotateAssetActivity ??
-          IcloudStorage.annotateAssetActivity)(widget.record.id, _note.text);
-      await widget.onSaved();
-      if (mounted) {
-        CenterToast.saved(context);
-        Navigator.pop(context);
-      }
-    } catch (error) {
-      if (mounted) {
-        CenterToast.failure(context, error);
-        setState(() {
-          _saving = false;
-          _error = CenterToast.failureText(error);
-        });
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      AppFormFieldGroup(
-        key: const ValueKey('activity-note-group'),
-        label: L10n.t('activityNote'),
-        child: TextField(
-          controller: _note,
-          maxLines: 3,
-          maxLength: 500,
-          style: TextStyles.inputText,
-          decoration: appInputDecoration(),
-        ),
-      ),
-      if (_error != null)
-        Text(
-          _error!,
-          style: TextStyles.caption.copyWith(color: AppColors.danger),
-        ),
-      const SizedBox(height: AppFormSpacing.action),
-      SizedBox(
-        width: double.infinity,
-        child: confirmButton(
-          onTap: _saving || !_changed ? null : _save,
-          text: L10n.t('btnSave'),
-          bgColor: AppColors.primaryButton,
-        ),
-      ),
-    ],
-  );
-  @override
-  void dispose() {
-    _note.dispose();
-    super.dispose();
   }
 }

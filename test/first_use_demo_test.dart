@@ -50,7 +50,7 @@ void main() {
       final holding = snapshot.stocks.first;
       final records = snapshot.operations[holding.symbol]!;
       final announcements = (await service.fetch(holding)).announcements;
-      final row = upcomingDividendActions(
+      final row = stockDividendActions(
         holding,
         records,
         [],
@@ -71,7 +71,7 @@ void main() {
         holding.symbol: [receipt, ...snapshot.dividends[holding.symbol]!],
       }, base: snapshot);
       expect(
-        upcomingDividendActions(
+        stockDividendActions(
           holding,
           records,
           updated.dividends[holding.symbol]!,

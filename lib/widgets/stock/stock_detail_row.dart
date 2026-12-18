@@ -10,9 +10,11 @@ import 'stock_logo.dart';
 class StockDetailRow extends StatelessWidget {
   final StockModel stock;
   final Widget trailing;
+  final int? accountCount;
   const StockDetailRow({
     super.key,
     required this.stock,
+    this.accountCount,
     required this.trailing,
   });
 
@@ -25,13 +27,16 @@ class StockDetailRow extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => DetailSummaryRow(
-    leading: icon(stock),
-    title: stock.companyName,
-    subtitle: withAccount(
-      '${stock.symbol} · ${MarketUtil.marketLabel(stock.marketType)}',
-      stock,
-    ),
-    trailing: trailing,
-  );
+  Widget build(BuildContext context) {
+    final market =
+        '${stock.symbol} · ${MarketUtil.marketLabel(stock.marketType)}';
+    return DetailSummaryRow(
+      leading: icon(stock),
+      title: accountCount == null
+          ? stock.companyName
+          : '${stock.companyName} ($accountCount)',
+      subtitle: accountCount == null ? withAccount(market, stock) : market,
+      trailing: trailing,
+    );
+  }
 }

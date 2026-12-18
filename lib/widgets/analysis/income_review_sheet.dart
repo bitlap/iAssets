@@ -1,34 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../l10n/l10n.dart';
+import '../../utils/income_review.dart';
 import '../common/action_sheet.dart';
-import '../common/app_filter_dropdown.dart';
 import '../common/detail_list_sheet.dart';
 import '../common/empty_state_widget.dart';
 import 'income_filters.dart';
 
-export 'income_filters.dart' show IncomeSource;
-
-enum IncomeReviewRange {
-  days30(30),
-  days180(180),
-  days365(365);
-
-  const IncomeReviewRange(this.days);
-  final int days;
-
-  String get label => L10n.t(
-    'incomeReviewDays',
-  ).replaceAll('{days}', NumberFormat('0', L10n.intlLocale).format(days));
-
-  // 派息日和到期日是自然日，跨夏令时也不要按 24 小时折算。
-  bool includes(DateTime date, DateTime today) {
-    final day = DateUtils.dateOnly(date);
-    return day.isBefore(today) &&
-        !day.isBefore(DateUtils.addDaysToDate(today, -days));
-  }
-}
+export '../../utils/income_review.dart' show IncomeRange;
+export 'income_filters.dart' show IncomeSource, IncomeRangeLabel;
 
 typedef IncomeReviewItem = ({
   DateTime date,
@@ -60,7 +40,7 @@ class _ReviewSheet extends StatefulWidget {
 
 class _ReviewSheetState extends State<_ReviewSheet> {
   IncomeSource source = IncomeSource.all;
-  IncomeReviewRange range = IncomeReviewRange.days30;
+  IncomeRange range = IncomeRange.initial;
 
   @override
   Widget build(BuildContext context) {
@@ -68,26 +48,19 @@ class _ReviewSheetState extends State<_ReviewSheet> {
         .where(
           (item) =>
               (source == IncomeSource.all || source == item.source) &&
-              range.includes(item.date, widget.today),
+              range.includesPast(item.date, widget.today),
         )
         .toList();
     return DetailListSheet(
       title: L10n.t('incomeReviewTitle'),
-      header: IncomeFilters(
-        timeLabel: range.label,
-        timeField: AppFilterDropdown<IncomeReviewRange>(
-          key: const ValueKey('income-review-range'),
-          value: range,
-          wrapSelectedLabel: true,
-          items: [
-            for (final option in IncomeReviewRange.values)
-              DropdownMenuItem(value: option, child: Text(option.label)),
-          ],
-          onChanged: (value) {
-            if (value != null) setState(() => range = value);
-          },
-        ),
-        sourceKey: const ValueKey('income-review-source'),
+      // 日期和收入菜单行已自带上下留白，与日历上方的筛选栏一致。
+      headerGap: 0,
+      header: IncomeRangeFilters(
+        key: const ValueKey('income-review-range'),
+        today: widget.today,
+        range: range,
+        onChanged: (value) => setState(() => range = value),
+        past: true,
         source: source,
         onSourceChanged: (value) => setState(() => source = value),
       ),

@@ -61,21 +61,25 @@ class CompanyActionItem {
     DividendAnnouncement event,
     VoidCallback onTap, {
     DividendEstimateOverride? estimate,
+    bool review = false,
   }) {
     final projection = DividendProjection(event, estimate);
     final price = projection.perShareText();
+    final compactPrice = price == null
+        ? null
+        : "${L10n.t('recordsDivAmountPerShare')} $price";
     return CompanyActionItem(
       id: 'dividend/${event.id}',
       compactDividend: true,
       manuallyAdjusted: projection.manual,
-      title: price != null
+      title: review
+          ? "${L10n.t('incomeReview')} · ${compactPrice ?? L10n.t('opDividend')}"
+          : price != null
           ? '${L10n.t('dividendAmountLabel')} · $price'
           : projection.needsAmountReview
           ? "${L10n.t('opDividend')} · ${L10n.t('analysisAmountReview')}"
           : projection.amountNotice!,
-      shortTitle: price == null
-          ? null
-          : "${L10n.t('recordsDivAmountPerShare')} $price",
+      shortTitle: review ? null : compactPrice,
       subtitle:
           "${L10n.t(switch (event) {
             DividendAnnouncement(paymentDate: != null) => 'analysisPaymentDate',
@@ -85,7 +89,7 @@ class CompanyActionItem {
           })} · ${AppDateTime.date(event.noticeDate!)}",
       date: event.noticeDate!,
       icon: Icons.payments_outlined,
-      color: price == null ? AppColors.warningText : AppColors.accent,
+      color: review || price == null ? AppColors.warningText : AppColors.accent,
       onTap: onTap,
     );
   }

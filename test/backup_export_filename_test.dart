@@ -19,6 +19,43 @@ void main() {
   });
   tearDownAll(() => dir.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage('zh'));
+  testWidgets('导入禁选内部文件，切换目录清除之前的选择', (t) async {
+    final backup = File('${dir.path}/backup.JSON');
+    final folder = Directory('${dir.path}/folder');
+    await t.runAsync(() async {
+      await backup.writeAsString('{}');
+      await folder.create();
+    });
+    addTearDown(() {
+      backup.deleteSync();
+      folder.deleteSync();
+    });
+    await t.pumpWidget(
+      const MaterialApp(home: Scaffold(body: FileBrowserDialog())),
+    );
+    await waitForTestCondition(
+      t,
+      () => find.text('stocks.json').evaluate().isNotEmpty,
+      description: '加载文件列表',
+    );
+    ListTile tile(String name) => t.widget<ListTile>(
+      find.ancestor(of: find.text(name), matching: find.byType(ListTile)),
+    );
+    expect(tile('stocks.json').onTap, isNull);
+    expect(tile('backup.JSON').onTap, isNotNull);
+    await t.tap(find.text('backup.JSON'));
+    await t.pumpAndSettle();
+    expect(
+      t.widget<AppActionButton>(find.byType(AppActionButton)).onTap,
+      isNotNull,
+    );
+    await t.tap(find.text('folder'));
+    await t.pumpAndSettle();
+    expect(
+      t.widget<AppActionButton>(find.byType(AppActionButton)).onTap,
+      isNull,
+    );
+  });
   for (final brightness in Brightness.values) {
     testWidgets('备份导出禁选内部文件，手动输入不可绕过且可改名：$brightness', (tester) async {
       L10n.applyLanguage('zh');

@@ -1,5 +1,4 @@
 import '../stock/trading_account.dart';
-import '../common/app_popup_menu.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -29,7 +28,6 @@ import '../common/action_sheet.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
-import '../common/app_menu_selection.dart';
 import '../common/app_option_tile.dart';
 import '../common/app_ui.dart';
 import '../common/currency_selector.dart';
@@ -102,6 +100,7 @@ class AnalysisPageState extends State<AnalysisPage>
       DemoScope.read(context)?.dividendEstimatesRevision ??
       SettingsService.dividendEstimatesRevision;
   final _pages = PageController(keepPage: false);
+  int _visibleTab = 0;
   int _request = 0;
   bool _loading = false;
   bool _weekOnly = false;
@@ -111,22 +110,22 @@ class AnalysisPageState extends State<AnalysisPage>
   int _year = DateTime.now().year;
   int? _selectedMonth;
   String? _selectedPositionKey, _chosenSecurity, _expandedSecurity;
-  int _payoutChange = -50;
+  static const _defaultPayoutChange = -50;
+  int _payoutChange = _defaultPayoutChange;
   final _calendarDetail = GlobalKey();
   final _holdingDetail = GlobalKey();
   final _holdingSelection = GlobalKey();
-  final _dividendPage = GlobalKey<GlobalDividendPageState>();
+  var _dividendPage = GlobalKey<GlobalDividendPageState>();
   final _plans = <String, MaturityPlan>{};
   IncomeSource _annualSource = IncomeSource.all;
-  int? _upcomingDays;
+  IncomeRange _upcomingRange = IncomeRange.initial;
   String _requestedStocks = '';
   DateTime? _lastDataRequest;
   // 网络请求和源状态按证券去重，公告金额及登记状态仍按持仓计算。
   Iterable<StockModel> get _securities =>
       {for (final s in widget.stocks) _key(s): s}.values;
-  String get _signature => _securities
-      .map((s) => '${s.marketType}/${s.symbol}/${s.secid}/${s.isCustom}')
-      .join('|');
+  String get _signature =>
+      _securities.map((s) => '${s.securityKey}/${s.isCustom}').join('|');
   @override
   bool get wantKeepAlive => true;
   @override
@@ -165,7 +164,6 @@ class AnalysisPageState extends State<AnalysisPage>
       setState(() {
         _terms = terms;
         _termError = false;
-        if (terms.isEmpty) _source = IncomeSource.all;
       });
     } catch (_) {
       if (mounted && token == _termGeneration) {
@@ -232,9 +230,34 @@ class AnalysisPageState extends State<AnalysisPage>
     if (mounted) setState(() => _overrides = values);
   }
 
+  // 只清理离开的页面，保留跳转时为目标页面指定的股票、账户或到账记录。
+  void _resetLeavingTab() {
+    switch (_visibleTab) {
+      case 0:
+        _selected = DateUtils.dateOnly(DateTime.now());
+        _month = DateTime(_selected.year, _selected.month);
+        _weekOnly = false;
+        _source = IncomeSource.all;
+        _upcomingRange = IncomeRange.initial;
+        _plans.clear();
+      case 1:
+        _chosenSecurity = _expandedSecurity = _selectedPositionKey = null;
+        _payoutChange = _defaultPayoutChange;
+      case 2:
+        _year = DateTime.now().year;
+        _annualSource = IncomeSource.all;
+        _scope = PositionScope.all;
+        _selectedMonth = null;
+      case 3:
+        // 股息页与筛选标题各自维护选择和展开状态，重新按现有记录计算默认年份。
+        _dividendPage = GlobalKey<GlobalDividendPageState>();
+    }
+  }
+
   @override
   void didUpdateWidget(AnalysisPage oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.active && !widget.active) _resetLeavingTab();
     if (oldWidget.currency != widget.currency) _selectedMonth = null;
     if (widget.active && !oldWidget.active) {
       unawaited(_loadOverrides());
@@ -428,11 +451,27 @@ class AnalysisPageState extends State<AnalysisPage>
     return width;
   }
 
+  void _showHoldings(String security, [String? position]) {
+    setState(() {
+      _chosenSecurity = _expandedSecurity = security;
+      _selectedPositionKey = position;
+    });
+    _pages.jumpToPage(1);
+    _focusDetail(_holdingSelection);
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
     return AnalysisPager(
       controller: _pages,
+      onPageChanged: (index) {
+        if (index == _visibleTab) return;
+        setState(() {
+          _resetLeavingTab();
+          _visibleTab = index;
+        });
+      },
       trailing: widget.currencyInHeader
           ? null
           : CurrencySelectorButton(
@@ -447,14 +486,9 @@ class AnalysisPageState extends State<AnalysisPage>
         if (index == 3) {
           return GlobalDividendPage(
             key: _dividendPage,
-            onHoldings: (stock) {
-              setState(() {
-                _chosenSecurity = _expandedSecurity = _key(stock);
-                _selectedPositionKey = stock.positionKey;
-              });
-              _pages.jumpToPage(1);
-              _focusDetail(_holdingSelection);
-            },
+            onHoldings: (stock) =>
+                _showHoldings(stock.securityKey, stock.positionKey),
+            onSecurityHoldings: _showHoldings,
             closed: widget.closed,
             embedded: true,
             stocks: widget.stocks,
@@ -719,7 +753,9 @@ class AnalysisPageState extends State<AnalysisPage>
     );
     final days = DateUtils.getDaysInMonth(_month.year, _month.month);
     final dividends = _source != IncomeSource.interest;
-    final combined = _terms.isNotEmpty && _source != IncomeSource.dividend;
+    final combined =
+        _source == IncomeSource.interest ||
+        (_source == IncomeSource.all && _terms.isNotEmpty);
     final terms = _terms
         .where(
           (t) =>
@@ -781,14 +817,12 @@ class AnalysisPageState extends State<AnalysisPage>
         )
         .toList();
     final today = DateUtils.dateOnly(DateTime.now());
-    const reviewWindow = IncomeReviewRange.days365;
+    // 保留已知的全部历史候选项供弹窗切换，入口只统计打开时可见的记录。
     // 公告按证券共享，核对项按持仓和派息期区分。旧持仓沿用代码键。
     final seenPayouts = <(String, String)>{};
     final review = <IncomeReviewItem>[
       for (final (stock, event) in outstanding)
-        if (event.announcementConfirmed &&
-            event.paymentDate != null &&
-            reviewWindow.includes(event.paymentDate!, today) &&
+        if (IncomeRange.all.includesPastDividend(event, today) &&
             _shares(stock, event) != 0 &&
             seenPayouts.add((stock.positionKey, event.id)))
           (
@@ -798,7 +832,7 @@ class AnalysisPageState extends State<AnalysisPage>
             open: () => _showDetail(stock, event),
           ),
       for (final term in _terms)
-        if (!term.paid && reviewWindow.includes(term.date, today))
+        if (!term.paid && IncomeRange.all.includesPast(term.date, today))
           (
             date: term.date,
             source: IncomeSource.interest,
@@ -806,10 +840,13 @@ class AnalysisPageState extends State<AnalysisPage>
             open: () => _openTerm(term),
           ),
     ]..sort((a, b) => a.date.compareTo(b.date));
+    final reviewCount = review
+        .where((item) => IncomeRange.initial.includesPast(item.date, today))
+        .length;
     bool upcomingDate(DateTime? d) =>
         d != null &&
         !_sameDay(d, _selected) &&
-        isUpcomingDividendDate(d, today, _upcomingDays);
+        isUpcomingDividendDate(d, today, _upcomingRange.days);
     final upcoming = <(DateTime, Widget)>[
       for (final (stock, event) in events)
         if (upcomingDate(event.calendarDate))
@@ -877,12 +914,15 @@ class AnalysisPageState extends State<AnalysisPage>
                         L10n.t('incomeReviewTitle'),
                         style: TextStyles.subtitle,
                       ),
-                      Text(reviewWindow.label, style: TextStyles.caption),
+                      Text(
+                        IncomeRange.initial.pastLabel,
+                        style: TextStyles.caption,
+                      ),
                     ],
                   ),
                 ),
                 Text(
-                  _count(review.length),
+                  _count(reviewCount),
                   style: TextStyles.subtitle.copyWith(color: AppColors.accent),
                 ),
                 Icon(
@@ -896,6 +936,15 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
       ],
       _gap(),
+      // 时间只筛选后续日程，收入类型同时筛选日历和日程。待核对弹窗独立选择。
+      IncomeRangeFilters(
+        today: today,
+        range: _upcomingRange,
+        onChanged: (range) => setState(() => _upcomingRange = range),
+        past: false,
+        source: _source,
+        onSourceChanged: (source) => setState(() => _source = source),
+      ),
       _panel(
         Column(
           children: [
@@ -1004,35 +1053,6 @@ class AnalysisPageState extends State<AnalysisPage>
         ...dayContent,
       _gap(),
       _heading(L10n.t('analysisUpcoming')),
-      _gap(),
-      SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          spacing: AppLayout.sectionGap,
-          children: [
-            for (final entry in const <(int?, String)>[
-              (null, 'marketAll'),
-              (7, 'profitRange7d'),
-              (30, 'profitRange30d'),
-              (180, 'profitRange180d'),
-            ])
-              FilterPill(
-                key: ValueKey('upcoming-range-${entry.$1 ?? 'all'}'),
-                label: L10n.t(entry.$2),
-                selected: _upcomingDays == entry.$1,
-                onTap: () => setState(() => _upcomingDays = entry.$1),
-              ),
-          ],
-        ),
-      ),
-      _gap(),
-      Text(
-        _upcomingDays == null
-            ? '≥ ${DateFormat.yMd(L10n.intlLocale).format(today)}'
-            : '${DateFormat.yMd(L10n.intlLocale).format(today)} – '
-                  '${DateFormat.yMd(L10n.intlLocale).format(DateTime(today.year, today.month, today.day + _upcomingDays! - 1))}',
-        style: TextStyles.caption,
-      ),
       _gap(),
       if (upcoming.isNotEmpty)
         KeyedSubtree(
@@ -1265,41 +1285,6 @@ class AnalysisPageState extends State<AnalysisPage>
   );
 
   Widget _monthBar() {
-    final options = {
-      for (final source in IncomeSource.values) source: source.label,
-    };
-    final picker = AppPopupMenuButton<IncomeSource>(
-      key: const ValueKey('income-filter'),
-      constraints: const BoxConstraints(minWidth: 112, maxWidth: 400),
-      onSelected: (s) => setState(() => _source = s),
-      itemBuilder: (_) => [
-        for (final e in options.entries)
-          PopupMenuItem(
-            value: e.key,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: AppMenuSelection(
-              selected: e.key == _source,
-              child: Text(e.value, style: TextStyles.body13),
-            ),
-          ),
-      ],
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 44),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: Text(options[_source]!, style: TextStyles.body13Bold),
-            ),
-            Icon(
-              Icons.arrow_drop_down,
-              color: AppColors.textSecondary,
-              size: 20,
-            ),
-          ],
-        ),
-      ),
-    );
     final today = TextButton(
       onPressed: () => setState(() {
         _selected = DateUtils.dateOnly(DateTime.now());
@@ -1310,8 +1295,7 @@ class AnalysisPageState extends State<AnalysisPage>
     final month = DateFormat.yMMMM(L10n.intlLocale).format(_month);
     return LayoutBuilder(
       builder: (context, box) {
-        // 两个 48pt 的月份按钮和 16pt 展开图标。来源按实际宽度排版，
-        // 避免与月份等分剩余空间，导致双位数月份换行。
+        // 两个月份按钮和展开图标共 112pt，放不下时将「今天」移到下一行。
         final needed =
             112 +
             _textWidth(context, month, TextStyles.subtitle) +
@@ -1323,15 +1307,7 @@ class AnalysisPageState extends State<AnalysisPage>
                     TextStyles.subtitle,
                   ) +
                   24,
-            ) +
-            (_terms.isEmpty
-                ? 0
-                : 28 +
-                      _textWidth(
-                        context,
-                        options[_source]!,
-                        TextStyles.body13Bold,
-                      ));
+            );
         final split = needed > box.maxWidth;
         return Column(
           children: [
@@ -1386,19 +1362,10 @@ class AnalysisPageState extends State<AnalysisPage>
                   onPressed: () => _changeMonth(1),
                   icon: const Icon(Icons.chevron_right),
                 ),
-                if (!split) ...[
-                  today,
-                  if (_terms.isNotEmpty) ...[const SizedBox(width: 8), picker],
-                ],
+                if (!split) today,
               ],
             ),
-            if (split)
-              Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 12,
-                children: [today, if (_terms.isNotEmpty) picker],
-              ),
+            if (split) today,
           ],
         );
       },
@@ -2394,6 +2361,12 @@ class AnalysisPageState extends State<AnalysisPage>
               (value) => setState(() => _payoutChange = value),
             ),
           );
+    // 保持选中行和试算锚点挂载，长列表或大字号下也能从股息记录直接定位。
+    Widget stack(List<Widget> children) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.sectionGap,
+      children: children,
+    );
     final overview = [
       _metrics(
         _metric(
@@ -2409,24 +2382,8 @@ class AnalysisPageState extends State<AnalysisPage>
           AppColors.warningText,
         ),
       ),
-      _gap(),
-      _heading(L10n.t('incomeAllocation')),
-      _gap(),
-      // Keep the drill-down target mounted with long lists on phones.
-      if (!wide && scenario != null)
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppLayout.sectionGap,
-          children: [weights, scenario],
-        )
-      else
-        weights,
-    ];
-    final details = <Widget>[
-      if (wide && scenario != null) ...[scenario, _gap()],
       if (market.isNotEmpty) ...[
         _heading(L10n.t('analysisMarketDistribution')),
-        _gap(),
         _panel(
           Column(
             spacing: AppLayout.listItemGap,
@@ -2440,10 +2397,10 @@ class AnalysisPageState extends State<AnalysisPage>
             ],
           ),
         ),
-        _gap(),
       ],
+    ];
+    final breakdown = [
       _heading(L10n.t('analysisProfitBreakdown')),
-      _gap(),
       _panel(
         Column(
           spacing: AppLayout.listItemGap,
@@ -2468,17 +2425,32 @@ class AnalysisPageState extends State<AnalysisPage>
           ],
         ),
       ),
-      _gap(),
       Text(L10n.t('analysisHoldingsNotice'), style: TextStyles.caption),
       if (total.missing > 0 ||
           profit.missing > 0 ||
           fees.missing > 0 ||
           dividends.missing > 0) ...[
-        _gap(),
         Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
       ],
     ];
-    return _sections(wide, overview, details);
+    final allocation = [_heading(L10n.t('incomeAllocation')), weights];
+    if (wide) {
+      return _sections(
+        wide,
+        [
+          stack([...overview, ...allocation]),
+        ],
+        [
+          stack([...breakdown, ?scenario]),
+        ],
+      );
+    }
+    return PortfolioPanes(
+      onRefresh: _refreshAll,
+      slivers: _sectionSlivers([
+        stack([...overview, ...breakdown, ...allocation, ?scenario]),
+      ]),
+    );
   }
 
   Future<void> _showDetail(StockModel stock, DividendAnnouncement row) =>

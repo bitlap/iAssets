@@ -177,7 +177,7 @@ class StockCard extends StatelessWidget {
           ),
           CompanyActionCarousel(
             key: ValueKey(
-              'company-actions/${stock.marketType}/${stock.symbol}/${stock.secid}',
+              'company-actions/${stock.marketType}/${stock.positionKey}/${stock.secid}',
             ),
             items: companyActions.isNotEmpty
                 ? companyActions

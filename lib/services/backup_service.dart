@@ -37,6 +37,27 @@ class BackupService {
   /// 导出支持备份的数据为统一 JSON Map，须先通过 Pro 权益检查。
   static Future<Map<String, dynamic>> exportAll() => _snapshot(rollback: false);
 
+  // 旧版分文件保存，可能保留已无持仓的交易或股息。原键和正文均保留，
+  // 单独校验这些分组，不能按股票代码猜测它们属于哪个交易账户。
+  static Map<String, String> _detachedRecords(StockSnapshot snapshot) {
+    final held = snapshot.stocks.map((s) => s.positionKey).toSet();
+    final detached = <String, String>{};
+    for (final key in {
+      ...snapshot.operations.keys,
+      ...snapshot.dividends.keys,
+    }) {
+      if (held.contains(key)) continue;
+      final trades = snapshot.operations[key];
+      final dividends = snapshot.dividends[key];
+      detached[key] = storageFingerprint({
+        if (trades != null) 'operations': recordsToJson({key: trades}),
+        if (dividends != null)
+          'dividends': dividendRecordsToJson({key: dividends}),
+      });
+    }
+    return detached;
+  }
+
   // Only the private rollback file is an exact image of the live session.
   static Future<Map<String, dynamic>> _snapshot({
     required bool rollback,
@@ -48,9 +69,13 @@ class BackupService {
     final profits = await IcloudStorage.exportProfitHistory();
     final recovery = await IcloudStorage.exportRecoveryArchive();
     if (!rollback) _dailyOnly(recovery);
+    final accounts = _usesAccounts(snapshot);
+    final detached = accounts
+        ? _detachedRecords(snapshot)
+        : const <String, String>{};
 
     return {
-      'version': _usesAccounts(snapshot)
+      'version': accounts
           ? 4
           : snapshot.closed.isEmpty
           ? 2
@@ -61,6 +86,7 @@ class BackupService {
       'stocks': stocksToJson(snapshot.stocks),
       'operationRecords': recordsToJson(snapshot.operations),
       'dividendRecords': dividendRecordsToJson(snapshot.dividends),
+      if (detached.isNotEmpty) 'detachedRecordDigests': detached,
       'settings': settings,
       'profitHistory': rollback ? profits : _portableHistory(profits),
       'syncRecovery': recovery,
@@ -201,16 +227,22 @@ class BackupService {
         importedDividends ?? const {},
         closed: closed ?? const [],
       );
-      if (version < 4 && _usesAccounts(incoming)) {
+      if (version < 4 &&
+          (_usesAccounts(incoming) ||
+              data.containsKey('detachedRecordDigests'))) {
         throw const FormatException('Invalid account backup version');
       }
+      Map<String, String>? verifyAgainstLocal;
       if (version == 4) {
-        final keys = incoming.stocks.map((s) => s.positionKey).toSet();
-        if (![
-          ...incoming.operations.keys,
-          ...incoming.dividends.keys,
-        ].every(keys.contains)) {
-          throw const FormatException('Unknown position in account backup');
+        final detached = _detachedRecords(incoming);
+        if (data.containsKey('detachedRecordDigests')) {
+          final expected = data['detachedRecordDigests'];
+          if (expected is! Map ||
+              !mapEquals<Object?, Object?>(expected, detached)) {
+            throw const FormatException('Invalid detached records');
+          }
+        } else if (detached.isNotEmpty) {
+          verifyAgainstLocal = detached;
         }
         StockLedger.validate(incoming.entities);
       }
@@ -260,6 +292,16 @@ class BackupService {
 
       // 原子导入期间暂停云端发布，进程中断由日志恢复。
       await IcloudStorage.importAtomically(() async {
+        // 早期格式 4 没有摘要。仅允许与本机无归属记录逐组一致的旧文件，
+        // 在同一事务内核对，失败时不替换回滚点。
+        if (verifyAgainstLocal != null) {
+          final local = _detachedRecords(
+            await IcloudStorage.loadStockSnapshot(),
+          );
+          if (verifyAgainstLocal.entries.any((e) => local[e.key] != e.value)) {
+            throw const FormatException('Unknown position in account backup');
+          }
+        }
         // 备份当前数据到 .bak
         await _backupCurrent();
         ProService.instance.requirePro();

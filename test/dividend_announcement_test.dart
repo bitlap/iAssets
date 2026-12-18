@@ -391,7 +391,16 @@ void main() {
     );
     addTearDown(service.dispose);
     final security = stock(symbol: 'AAPL', market: MarketUtil.exchangeNASDAQ);
-    final initial = await service.fetch(security);
+    final second = security.openIn('IBKR');
+    final results = await Future.wait([
+      service.fetch(security),
+      service.fetch(second, force: true),
+      service.fetch(security.openIn('FUTU')),
+    ]);
+    final initial = results.first;
+    expect(results, everyElement(same(initial)));
+    expect(service.cached(second), same(initial));
+    expect(requests, 1);
     expect(initial.status, DividendSourceStatus.available);
     expect(initial.requestedAt, now);
     expect(service.cached(security), same(initial));

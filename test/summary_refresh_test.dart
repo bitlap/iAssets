@@ -6,6 +6,7 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
 import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/stock/stock_detail_row.dart';
+import 'package:assets/widgets/dividend/dividend_accounts.dart';
 import 'package:assets/widgets/stock/holding_dividends_sheet.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/config/stock_config.dart';
@@ -87,6 +88,14 @@ void main() {
     expect(find.byType(AppFormSheet), findsOneWidget);
     expect(find.text(L10n.t('incomeNetDividends')), findsOneWidget);
     expect(find.text(StockConfig.assetTotalDividendsHelp), findsOneWidget);
+    final panels = find.descendant(
+      of: find.byType(AppFormSheet),
+      matching: find.byType(DetailPanel),
+    );
+    expect(
+      tester.getTopLeft(panels.last).dy - tester.getBottomLeft(panels.first).dy,
+      closeTo(AppLayout.sectionGap, .01),
+    );
     expect(find.text(r'$123.00'), findsOneWidget);
     expect(find.text(r'$100.00'), findsOneWidget);
     expect(find.text('¥161.00'), findsOneWidget);
@@ -127,6 +136,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AppFormSheet), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('持仓股息同股合并后排序，展开可核对每个账户的原币和折算值', (t) async {
+    final s = stock(custom: true);
+    await t.pumpWidget(const MaterialApp(home: Scaffold()));
+    showHoldingDividendsSheet(
+      t.element(find.byType(Scaffold)),
+      dividends: HoldingDividends(
+        items: [
+          for (final id in [null, 'IBKR'])
+            HoldingDividendItem(
+              stock: s.openIn(id),
+              byCurrency: const {'HKD': (original: 80.004, converted: 10.004)},
+            ),
+          HoldingDividendItem(
+            stock: s.copyWith(secid: 'different', companyName: 'Second'),
+            byCurrency: const {'USD': (original: 18, converted: 18)},
+          ),
+        ],
+      ),
+      currency: 'USD',
+    );
+    await t.pumpAndSettle();
+    final rows = find.byType(StockDetailRow);
+    final toggle = find.byKey(ValueKey('holding-dividends/${s.securityKey}'));
+    expect(rows, findsNWidgets(2));
+    expect(t.widget<StockDetailRow>(rows.first).accountCount, 2);
+    expect(find.text(r'HK$160.01'), findsOneWidget);
+    expect(find.text(r'≈ $20.01'), findsOneWidget);
+    expect(find.byType(DividendAccountRow), findsNothing);
+    await t.tap(toggle);
+    await t.pumpAndSettle();
+    expect(find.byType(DividendAccountRow), findsNWidgets(2));
+    expect(find.text(L10n.t('unassignedAccount')), findsOneWidget);
+    expect(find.text(r'HK$80.00'), findsNWidgets(2));
+    expect(find.text(r'≈ $10.00'), findsNWidgets(2));
+    final hidden = PrivacyService.instance.hideAmounts;
+    addTearDown(() => hidden.value = false);
+    hidden.value = true;
+    await t.pumpAndSettle();
+    expect(find.textContaining(r'$'), findsNothing);
+    await t.tap(toggle);
+    await t.pumpAndSettle();
+    expect(find.byType(DividendAccountRow), findsNothing);
+    await t.tap(find.byIcon(Icons.close));
+    await t.pumpAndSettle();
   });
 
   testWidgets('一只股票多币种派息只列一次，缺少汇率仍能查看原币', (tester) async {

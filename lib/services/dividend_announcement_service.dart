@@ -59,8 +59,7 @@ class DividendAnnouncementService {
     _client.close();
   }
 
-  static String securityKey(StockModel stock) =>
-      '${stock.marketType}/${stock.symbol}/${stock.secid}';
+  static String securityKey(StockModel stock) => stock.securityKey;
 
   /// 首帧可直接使用有效结果，即使该证券正在后台强制刷新。
   DividendAnnouncementResult? cached(StockModel stock) {

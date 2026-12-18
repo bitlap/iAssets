@@ -11,6 +11,7 @@ import 'closed_positions_page.dart';
 import '../../models/dividend_announcement.dart';
 import '../../services/dividend_announcement_service.dart';
 import '../../utils/dividend_analysis.dart';
+import '../../utils/income_review.dart';
 import '../dividend/dividend_announcement_sheet.dart';
 import 'company_action_carousel.dart';
 import 'company_action_notice.dart' show CompanyActionNotice;
@@ -189,18 +190,18 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   void _queryCompanyActions({bool force = false}) {
-    unawaited(_loadCorporateActions(force: force));
-    unawaited(_loadDividendActions(force: force));
+    final securities = StockModel.actionGroups(stocks).map((g) => g.first);
+    unawaited(_loadCorporateActions(securities.toList(), force: force));
+    unawaited(_loadDividendActions(securities.toList(), force: force));
   }
 
-  Future<void> _loadDividendActions({bool force = false}) async {
+  Future<void> _loadDividendActions(
+    List<StockModel> queue, {
+    required bool force,
+  }) async {
     if (_loadingDividend || !mounted) return;
     _loadingDividend = true;
     try {
-      final seen = <String>{};
-      final queue = stocks
-          .where((s) => !s.isCustom && s.shares > 0 && seen.add(_security(s)))
-          .toList();
       Future<void> worker() async {
         while (queue.isNotEmpty && mounted) {
           final stock = queue.removeLast();
@@ -222,11 +223,14 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       records,
       _corporateEvents[_security(stock)] ?? [],
     );
-    final dividends = upcomingDividendActions(
+    final now = DateTime.now();
+    final dividends = stockDividendActions(
       stock,
       records,
       _allReceipts(stock),
       _dividendEvents[_security(stock)] ?? [],
+      now: now,
+      estimates: _estimates,
     );
     return [
       for (final event in splits)
@@ -238,6 +242,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         CompanyActionItem.forDividend(
           event,
           () => _showDividendAction(stock, event),
+          review: IncomeRange.initial.includesPastDividend(event, now),
           estimate: event.estimateIn(_estimates, positionId: stock.positionId),
         ),
     ]..sort((a, b) {
@@ -261,14 +266,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   );
   bool _loadingCorporate = false;
   final _corporateConflicts = <String, Set<String>>{};
-  Future<void> _loadCorporateActions({bool force = false}) async {
+  Future<void> _loadCorporateActions(
+    List<StockModel> queue, {
+    required bool force,
+  }) async {
     if (_loadingCorporate || !mounted) return;
     _loadingCorporate = true;
     try {
-      final seen = <String>{};
-      final queue = stocks
-          .where((s) => !s.isCustom && s.shares > 0 && seen.add(_security(s)))
-          .toList();
       Future<void> worker() async {
         while (queue.isNotEmpty && mounted) {
           final stock = queue.removeLast();
@@ -353,8 +357,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         throw PositionChangedException();
       }
       if (stock.hasTradeConflict ||
-          event.security !=
-              '${stock.marketType}/${stock.symbol}/${stock.secid}' ||
+          event.security != stock.securityKey ||
           !event.isDue(DateTime.now()) ||
           (applied &&
               (CorporateActionPolicy.needsReview(stock, records, event) ||
@@ -1181,6 +1184,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     AppReview.instance.afterSave(context, entries: stocks.length);
   }
 
+  // 旧账本可能只剩交易或股息，新开仓不能覆盖或继承这些记录。
+  bool _positionKeyInUse(String key) =>
+      stocks.any((s) => s.positionKey == key) ||
+      (_operationRecords[key]?.isNotEmpty ?? false) ||
+      (_dividendRecords[key]?.isNotEmpty ?? false);
+
   ClosedPositionsPage _historyPage({bool embedded = false}) =>
       ClosedPositionsPage(
         initialAccount: _account,
@@ -1189,7 +1198,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         canEdit: _canUseStock,
         canOpen: (stock) => _canUseStock(stock) && _canAddStock(),
         holdings: () => stocks,
-        held: (symbol) => stocks.any((s) => s.positionKey == symbol),
+        held: _positionKeyInUse,
         onChange: (position, rows) async {
           if (!_hasCurrentArchive(position)) {
             throw StateError('Position changed');
@@ -1211,8 +1220,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         onOpen: (position, stock, record) async {
           if (!_hasCurrentArchive(position) ||
               positionExists(stocks, stock.symbol, stock.institutionId) ||
-              (_operationRecords[stock.positionKey]?.isNotEmpty ?? false) ||
-              (_dividendRecords[stock.positionKey]?.isNotEmpty ?? false) ||
+              _positionKeyInUse(stock.positionKey) ||
               !_canUseStock(stock) ||
               !_canAddStock()) {
             throw StateError('Position unavailable');
@@ -1562,26 +1570,22 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       return;
     }
 
-    final stock =
-        StockModel(
-          symbol: id,
-          companyName: draft.companyName,
-          currentPrice: draft.currentPrice,
-          shares: draft.shares,
-          totalValue: draft.currentPrice * draft.shares,
-          profitLossPercent: 0,
-          profitLossAmount: 0,
-          isPositive: true,
-          marketType: MarketUtil.customMarket,
-          currency: draft.currency,
-          secid: 'CUSTOM.$id',
-          isCustom: true,
-          customLogo: customLogo,
-          customLogoSpecified: true,
-        ).openIn(
-          draft.institutionId,
-          separate: stocks.any((s) => s.positionKey == id),
-        );
+    final stock = StockModel(
+      symbol: id,
+      companyName: draft.companyName,
+      currentPrice: draft.currentPrice,
+      shares: draft.shares,
+      totalValue: draft.currentPrice * draft.shares,
+      profitLossPercent: 0,
+      profitLossAmount: 0,
+      isPositive: true,
+      marketType: MarketUtil.customMarket,
+      currency: draft.currency,
+      secid: 'CUSTOM.$id',
+      isCustom: true,
+      customLogo: customLogo,
+      customLogoSpecified: true,
+    ).openIn(draft.institutionId, separate: _positionKeyInUse(id));
     final record = OperationRecord(
       date: DateTime.now(),
       type: StockConfig.opBuyType,
@@ -1622,14 +1626,17 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           if (positionExists(stocks, newStock.symbol, newStock.institutionId)) {
             throw PositionChangedException();
           }
-          final recalculated = StockDataManager.recalculateStock(newStock, [
+          final position = _positionKeyInUse(newStock.positionKey)
+              ? newStock.openIn(newStock.institutionId, separate: true)
+              : newStock;
+          final recalculated = StockDataManager.recalculateStock(position, [
             buyRecord,
           ]);
           await _commitStockState(
             [...stocks, recalculated],
             {
               ..._operationRecords,
-              newStock.positionKey: [buyRecord],
+              position.positionKey: [buyRecord],
             },
             Map.of(_dividendRecords),
           );
@@ -1716,9 +1723,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     showAppBottomSheet<void>(
       context: context,
       builder: (dialogContext) => BackupDialog(
-        onDataChanged: () {
-          _syncStockData();
-        },
         // 传入页面的 context（而非弹窗自身的 context），
         // 保证关闭备份弹窗后仍可用它打开文件浏览器等后续弹窗
         rootContext: context,

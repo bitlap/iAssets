@@ -219,7 +219,11 @@ void main() {
           expect(
             find.descendant(
               of: find.byType(AssetActivityPage),
-              matching: find.byIcon(Icons.drive_file_move_outline),
+              matching: find.byWidgetPredicate(
+                (widget) =>
+                    widget is AssetActivityCard &&
+                    widget.record.action == 'move',
+              ),
             ),
             findsOneWidget,
           );

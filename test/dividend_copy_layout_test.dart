@@ -9,6 +9,7 @@ import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/dividend/dividend_record_list.dart';
+import 'package:assets/widgets/dividend/dividend_accounts.dart';
 import 'package:assets/widgets/dividend/dividend_stock_section.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/records/record_card_sizing.dart';
@@ -88,21 +89,61 @@ void main() {
     }
   });
 
-  testWidgets('31 种语言小屏大字的日期、实收额和股息贡献不溢出', (t) async {
+  testWidgets('股息明细总额相对日期与每股说明垂直居中，实际到账和隐藏金额也对齐', (t) async {
+    size(t, const Size(393, 852));
+    L10n.applyLanguage('zh');
+    final payment = dividend(date: now, shares: 2, amount: 1.184, tax: 0);
+    for (final mode in Brightness.values) {
+      for (final received in [false, true]) {
+        PrivacyService.instance.hideAmounts.value = false;
+        await t.pumpWidget(
+          host(
+            CustomScrollView(
+              slivers: [
+                DividendRecordList(
+                  records: [
+                    received ? payment.copyWith(receivedAmount: 2.37) : payment,
+                  ],
+                ),
+              ],
+            ),
+            mode,
+          ),
+        );
+        final date = find.text(DateFormat.yMMMd(L10n.intlLocale).format(now));
+        final amount = find.text(r'$2.37');
+        final bottom = received
+            ? find.text(L10n.t('dividendReceivedAmount'))
+            : find.textContaining('每股税后股息');
+        final mid = (t.getTopLeft(date).dy + t.getBottomLeft(bottom).dy) / 2;
+        expect(t.getCenter(amount).dy, closeTo(mid, .1));
+        expect(t.getTopLeft(amount).dx, greaterThan(t.getTopRight(date).dx));
+        PrivacyService.instance.hideAmounts.value = true;
+        await t.pumpAndSettle();
+        expect(amount, findsNothing);
+        expect(find.textContaining('每股税后股息'), findsNothing);
+        expect(t.getCenter(find.text('••••').last).dy, closeTo(mid, .1));
+      }
+    }
+  });
+
+  testWidgets('31 种语言小屏大字的多账户、日期、实收额和股息贡献不溢出', (t) async {
     size(t, const Size(320, 1600));
     t.platformDispatcher.textScaleFactorTestValue = 1.5;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
     for (final lang in L10n.languages.keys) {
       L10n.applyLanguage(lang);
+      final second = stock().openIn('IBKR');
       await t.pumpWidget(
         host(
           GlobalDividendPage(
+            key: ValueKey(lang),
             embedded: true,
-            stocks: [stock()],
+            stocks: [stock(), second],
             operationRecords: const {},
             dividendRecords: {
-              'TEST': [
-                dividend(date: now, amount: 987, tax: 0),
+              'TEST': [dividend(date: now, amount: 987, tax: 0)],
+              second.positionKey: [
                 dividend(date: now).copyWith(receivedAmount: 2.37),
               ],
             },
@@ -113,6 +154,9 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
+      await t.tap(find.byType(DividendStockSection));
+      await t.pumpAndSettle();
+      expect(find.byType(DividendAccountRow), findsNWidgets(2), reason: lang);
       final list = find.byType(DividendRecordList);
       expect(
         find.text(DateFormat.yMMMd(L10n.intlLocale).format(now)),
@@ -134,6 +178,69 @@ void main() {
       expect(t.takeException(), isNull, reason: lang);
     }
   });
+
+  for (final width in [360.0, 1024.0]) {
+    testWidgets('股息记录按合计排序，切换证券和账户时同步明细、贡献和持仓跳转 $width', (t) async {
+      L10n.applyLanguage('zh');
+      size(t, Size(width, 950));
+      final a = stock().openIn('IBKR'),
+          b = stock().openIn('FUTU'),
+          c = stock(symbol: 'OTHER');
+      final first = dividend(date: now, amount: 3, tax: 0);
+      final second = dividend(date: now, amount: 2, tax: 0);
+      String? target;
+      await t.pumpWidget(
+        host(
+          GlobalDividendPage(
+            stocks: [c, a, b],
+            operationRecords: const {},
+            dividendRecords: {
+              a.positionKey: [first],
+              b.positionKey: [second],
+              c.positionKey: [dividend(date: now, amount: 4, tax: 0)],
+            },
+            selectedCurrency: 'USD',
+            onHoldings: (s) => target = s.positionKey,
+            onSecurityHoldings: (key) => target = key,
+          ),
+          Brightness.light,
+        ),
+      );
+      await t.pumpAndSettle();
+      final rows = find.byType(DividendStockSection);
+      final children = find.byType(DividendAccountRow);
+      DividendStockDetails details() =>
+          t.widget(find.byType(DividendStockDetails));
+      expect(rows, findsNWidgets(2));
+      expect(t.widget<DividendStockSection>(rows.first).item.symbol, a.symbol);
+      expect(details().item.totalAfterTaxDividends, 50);
+      expect(details().contribution, '55.56%');
+      expect(children, findsNothing);
+      await t.tap(rows.first);
+      await t.pumpAndSettle();
+      expect(children, findsNWidgets(2));
+      details().onHoldings!();
+      expect(target, a.securityKey);
+      final list = t.widget<DividendRecordList>(
+        find.byType(DividendRecordList),
+      );
+      expect(list.origins![first], ('IBKR', true));
+      expect(list.origins![second], ('FUTU', true));
+      await t.tap(children.last);
+      await t.pumpAndSettle();
+      expect(details().item.records.single.id, second.id);
+      expect(details().contribution, '22.22%');
+      details().onHoldings!();
+      expect(target, b.positionKey);
+      await t.ensureVisible(rows.first);
+      await t.pumpAndSettle();
+      await t.tap(rows.first);
+      await t.pumpAndSettle();
+      expect(children, findsNothing);
+      expect(details().item.recordCount, 2);
+      expect(t.takeException(), isNull);
+    });
+  }
 
   testWidgets('日历选择同代码的旧派息，定位已平仓记录，不能跳到新持仓', (t) async {
     L10n.applyLanguage('zh');
