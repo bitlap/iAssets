@@ -1,5 +1,5 @@
-• Erfassen Sie dieselbe Aktie in mehreren Depots und vergleichen Sie Kosten und Dividenden je Depot.
-• Ordnen Sie einem bestehenden Bestand ein Depot zu. Verkaufen Sie die Aktie nur in einem Depot vollständig. Prüfen Sie Verlauf, zweites Depot und Wiederherstellung der Sicherung.
+• Erfasse die Dividende einer Aktie in zwei Depots nur in einem davon. Prüfe, ob sie im anderen noch zur Prüfung steht.
+• Wechsle zwischen den letzten 30, 180 und 365 Tagen und ändere die Einkommensart. Bei leeren Ergebnissen soll der Hinweis mittig und ohne Hintergrund erscheinen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

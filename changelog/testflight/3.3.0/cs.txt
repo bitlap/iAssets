@@ -1,5 +1,5 @@
-• Evidujte stejnou akcii na více účtech a porovnejte náklady a dividendy podle účtu.
-• Přiřaďte účet ke stávající pozici. Uzavřete ji jen na jednom účtu a ověřte historii, druhý účet a obnovení ze zálohy.
+• U akcie ve dvou účtech zapište dividendu jen na jednom. Na druhém by měla zůstat ke kontrole.
+• Přepínejte mezi posledními 30, 180 a 365 dny a měňte druh příjmu. Bez výsledků má být zpráva uprostřed bez pozadí.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

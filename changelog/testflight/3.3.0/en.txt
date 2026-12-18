@@ -1,5 +1,5 @@
-• Track the same stock in different accounts and compare costs and dividends by account.
-• Assign an account to an existing holding. Close the position in one account and check the history, the other account and the restored backup.
+• For a stock held in two accounts, record a dividend in just one. Check that the other still needs review.
+• Switch between the past 30, 180 and 365 days and change the income type. With no results, check that the message is centered with no background.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

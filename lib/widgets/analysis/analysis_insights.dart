@@ -548,12 +548,17 @@ extension _AnalysisInsights on AnalysisPageState {
           ),
         ),
         _heading(L10n.t('scenarioDividend')),
-        _panel(
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppLayout.sectionGap,
-            children: [
-              if (available) ...[
+        if (!available)
+          EmptyStateWidget(
+            icon: Icons.payments_outlined,
+            title: L10n.t('profitNoData'),
+          )
+        else
+          _panel(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppLayout.sectionGap,
+              children: [
                 _line(
                   withAccount(stock.symbol, stock),
                   _percent(_payoutChange.toDouble(), digits: 0),
@@ -603,11 +608,9 @@ extension _AnalysisInsights on AnalysisPageState {
                   fill: true,
                 ),
                 Text(L10n.t('scenarioNote'), style: TextStyles.caption),
-              ] else
-                Text(L10n.t('profitNoData'), style: TextStyles.body13Grey),
-            ],
+              ],
+            ),
           ),
-        ),
       ],
     );
   }

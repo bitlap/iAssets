@@ -9,7 +9,7 @@ import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/detail_panel.dart';
 import '../common/empty_state_widget.dart';
-import '../common/form_sheet.dart';
+import '../common/detail_list_sheet.dart';
 import '../common/sensitive_text.dart';
 import 'stock_detail_row.dart';
 
@@ -31,88 +31,44 @@ Future<void> showHoldingDividendsSheet(
   String money(double value) => CurrencyUtil.formatMoney(value, currency);
   return showAppBottomSheet<void>(
     context: context,
-    builder: (context) => ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * .85,
-      ),
-      child: AppFormSheet(
-        title: StockConfig.assetTotalDividends,
-        onClose: () => Navigator.pop(context),
-        child: Padding(
-          padding: AppFormSpacing.bodyPadding,
-          child: LayoutBuilder(
-            builder: (context, box) {
-              // 横屏或大字体时随列表滚动合计和说明，避免挤掉股票行。
-              final compact =
-                  box.maxHeight <
-                  320 * MediaQuery.textScalerOf(context).scale(14) / 14;
-              final total = DetailPanel(
-                children: [
-                  DetailAmount(
-                    L10n.t('incomeNetDividends'),
-                    money(dividends.total),
-                    color: AppColors.warningText,
-                  ),
-                ],
-              );
-              final note = DetailNote(StockConfig.assetTotalDividendsHelp);
-              final list = DetailPanel.list(
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  primary: false,
-                  physics: compact
-                      ? const NeverScrollableScrollPhysics()
-                      : null,
-                  padding: EdgeInsets.zero,
-                  itemCount: rows.isEmpty ? 1 : rows.length,
-                  separatorBuilder: (_, _) => const AppDivider(height: 1),
-                  itemBuilder: (context, index) {
-                    if (rows.isEmpty) {
-                      return EmptyStateWidget(
-                        icon: Icons.payments_outlined,
-                        title: L10n.t('dividendOverviewEmpty'),
-                      );
-                    }
-                    final row = rows[index];
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AppFormSpacing.action,
-                      ),
-                      child: StockDetailRow(
-                        stock: row.stock,
-                        trailing: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          spacing: AppLayout.listItemGap,
-                          children: [
-                            for (final entry in row.byCurrency.entries)
-                              _DividendAmount(
-                                currency: entry.key,
-                                displayCurrency: currency,
-                                amounts: entry.value,
-                              ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
+    builder: (context) => DetailListSheet(
+      title: StockConfig.assetTotalDividends,
+      header: rows.isEmpty
+          ? null
+          : DetailPanel(
+              children: [
+                DetailAmount(
+                  L10n.t('incomeNetDividends'),
+                  money(dividends.total),
+                  color: AppColors.warningText,
                 ),
-              );
-              final body = Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppLayout.sectionGap,
-                children: [
-                  total,
-                  compact ? list : Flexible(child: list),
-                  note,
-                ],
-              );
-              return compact ? SingleChildScrollView(child: body) : body;
-            },
-          ),
-        ),
+              ],
+            ),
+      note: StockConfig.assetTotalDividendsHelp,
+      empty: EmptyStateWidget(
+        icon: Icons.payments_outlined,
+        title: L10n.t('dividendOverviewEmpty'),
       ),
+      itemCount: rows.length,
+      itemBuilder: (context, index) {
+        final row = rows[index];
+        return StockDetailRow(
+          stock: row.stock,
+          trailing: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            spacing: AppLayout.listItemGap,
+            children: [
+              for (final entry in row.byCurrency.entries)
+                _DividendAmount(
+                  currency: entry.key,
+                  displayCurrency: currency,
+                  amounts: entry.value,
+                ),
+            ],
+          ),
+        );
+      },
     ),
   );
 }

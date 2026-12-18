@@ -1,21 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
 import '../../l10n/l10n.dart';
 import '../common/action_sheet.dart';
-import '../common/app_button_style.dart';
-import '../common/detail_panel.dart';
-import '../common/app_ui.dart';
-import '../common/form_sheet.dart';
+import '../common/app_filter_dropdown.dart';
+import '../common/detail_list_sheet.dart';
+import '../common/empty_state_widget.dart';
+import 'income_filters.dart';
 
-enum IncomeSource {
-  all('incomeAll', reviewKey: 'marketAll'),
-  dividend('incomeDividends'),
-  interest('incomeTermInterest');
+export 'income_filters.dart' show IncomeSource;
 
-  const IncomeSource(this.key, {this.reviewKey});
-  final String key;
-  final String? reviewKey;
-  String get label => L10n.t(key);
-  String get reviewLabel => L10n.t(reviewKey ?? key);
+enum IncomeReviewRange {
+  days30(30),
+  days180(180),
+  days365(365);
+
+  const IncomeReviewRange(this.days);
+  final int days;
+
+  String get label => L10n.t(
+    'incomeReviewDays',
+  ).replaceAll('{days}', NumberFormat('0', L10n.intlLocale).format(days));
+
+  // 派息日和到期日是自然日，跨夏令时也不要按 24 小时折算。
+  bool includes(DateTime date, DateTime today) {
+    final day = DateUtils.dateOnly(date);
+    return day.isBefore(today) &&
+        !day.isBefore(DateUtils.addDaysToDate(today, -days));
+  }
 }
 
 typedef IncomeReviewItem = ({
@@ -28,22 +40,19 @@ typedef IncomeReviewItem = ({
 Future<void> showIncomeReview(
   BuildContext context,
   List<IncomeReviewItem> items,
+  DateTime today,
 ) async {
   final selected = await showAppBottomSheet<IncomeReviewItem>(
     context: context,
-    builder: (context) => ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * .85,
-      ),
-      child: _ReviewSheet(items),
-    ),
+    builder: (_) => _ReviewSheet(items, today),
   );
   if (context.mounted) selected?.open();
 }
 
 class _ReviewSheet extends StatefulWidget {
   final List<IncomeReviewItem> items;
-  const _ReviewSheet(this.items);
+  final DateTime today;
+  const _ReviewSheet(this.items, this.today);
 
   @override
   State<_ReviewSheet> createState() => _ReviewSheetState();
@@ -51,94 +60,46 @@ class _ReviewSheet extends StatefulWidget {
 
 class _ReviewSheetState extends State<_ReviewSheet> {
   IncomeSource source = IncomeSource.all;
+  IncomeReviewRange range = IncomeReviewRange.days30;
 
   @override
   Widget build(BuildContext context) {
-    final rows = source == IncomeSource.all
-        ? widget.items
-        : widget.items.where((e) => e.source == source).toList();
-    final filters = [
-      for (final value in IncomeSource.values)
-        FilterPill(
-          label: value.reviewLabel,
-          selected: value == source,
-          onTap: () => setState(() => source = value),
-        ),
-    ];
-    return AppFormSheet(
+    final rows = widget.items
+        .where(
+          (item) =>
+              (source == IncomeSource.all || source == item.source) &&
+              range.includes(item.date, widget.today),
+        )
+        .toList();
+    return DetailListSheet(
       title: L10n.t('incomeReviewTitle'),
-      onClose: () => Navigator.pop(context),
-      child: Padding(
-        padding: AppFormSpacing.bodyPadding,
-        child: LayoutBuilder(
-          builder: (context, box) {
-            // 标题和安全区已占用部分高度。大字或横屏时为记录留下滚动空间。
-            final compact =
-                box.maxHeight <
-                320 * MediaQuery.textScalerOf(context).scale(14) / 14;
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppLayout.sectionGap,
-              children: [
-                if (compact)
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      spacing: AppLayout.sectionGap,
-                      children: filters,
-                    ),
-                  )
-                else
-                  Wrap(
-                    spacing: AppLayout.sectionGap,
-                    runSpacing: AppLayout.listItemGap,
-                    children: filters,
-                  ),
-                Flexible(
-                  child: AnimatedSize(
-                    duration: AppButtonStyle.duration(context, 220),
-                    alignment: Alignment.topCenter,
-                    curve: Curves.easeOut,
-                    child: DetailPanel.list(
-                      child: ListView.separated(
-                        key: ValueKey(source),
-                        shrinkWrap: true,
-                        padding: EdgeInsets.zero,
-                        itemCount: rows.isEmpty ? 1 : rows.length,
-                        separatorBuilder: (_, _) => const AppDivider(height: 1),
-                        itemBuilder: (context, index) {
-                          if (rows.isEmpty) {
-                            return Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Text(
-                                L10n.t('profitNoData'),
-                                style: TextStyles.body13Grey,
-                                textAlign: TextAlign.center,
-                              ),
-                            );
-                          }
-                          final item = rows[index];
-                          return InkWell(
-                            onTap: () => Navigator.pop(context, item),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: AppFormSpacing.action,
-                              ),
-                              child: item.row(context),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                ),
-                DetailNote(L10n.t('incomeReviewHint')),
-              ],
-            );
+      header: IncomeFilters(
+        timeLabel: range.label,
+        timeField: AppFilterDropdown<IncomeReviewRange>(
+          key: const ValueKey('income-review-range'),
+          value: range,
+          wrapSelectedLabel: true,
+          items: [
+            for (final option in IncomeReviewRange.values)
+              DropdownMenuItem(value: option, child: Text(option.label)),
+          ],
+          onChanged: (value) {
+            if (value != null) setState(() => range = value);
           },
         ),
+        sourceKey: const ValueKey('income-review-source'),
+        source: source,
+        onSourceChanged: (value) => setState(() => source = value),
       ),
+      note: L10n.t('incomeReviewHint'),
+      empty: EmptyStateWidget(
+        icon: Icons.event_available_outlined,
+        title: L10n.t('incomeReviewEmpty'),
+      ),
+      listKey: ValueKey((source, range)),
+      itemCount: rows.length,
+      itemBuilder: (context, index) => rows[index].row(context),
+      onItemTap: (index) => Navigator.pop(context, rows[index]),
     );
   }
 }

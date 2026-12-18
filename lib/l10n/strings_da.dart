@@ -23,6 +23,8 @@ const Map<String, String> stringsDa = {
   "scenarioDelta": "Ændring i porteføljens udbytte",
   "incomeEmpty": "Ingen indtægter planlagt denne dag",
   "incomeReviewTitle": "Indtægter til kontrol",
+  "incomeReviewDays": "Seneste {days} dage",
+  "incomeReviewEmpty": "Ingen indtægter til kontrol",
   "incomeReviewHint":
       "Betalings- eller udløbsdatoen er passeret uden registreret indbetaling.",
   "incomeEntryCount": "{n}",
@@ -443,7 +445,6 @@ const Map<String, String> stringsDa = {
   "searchNotFoundMarket": "Ingen {market}-aktier fundet",
   "searchFailed": "Søgning mislykkedes. Prøv venligst igen",
   "searchInitHint": "Søg globale aktier efter navn eller kode",
-  "searchInitExample": "AAPL · 00700 · TSLA · 600519",
   "searchAlreadyExists": "{code} allerede i portefølje",
   "searchAddTitle": "Tilføj {code}",
   "searchStockName": "Navn",
@@ -623,10 +624,8 @@ const Map<String, String> stringsDa = {
   "institutionBrokerType": "Mægler",
   "institutionBrokers": "Mæglere",
   "institutionResults": "Søgeresultater",
-  "institutionEmpty":
-      "Ingen resultater. Prøv et andet navn eller en forkortelse.",
+  "institutionEmpty": "Ingen resultater",
   "institutionSearchAll": "Søg på alle markeder",
-  "institutionBack": "Tilbage til aktivet",
   "licenseDescSvg": "Visning af SVG-ikoner",
   "assetRegionMO": "Macao",
   "assetRegionUK": "Storbritannien",

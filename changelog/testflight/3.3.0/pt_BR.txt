@@ -1,5 +1,5 @@
-• Registre a mesma ação em várias contas e compare os custos e dividendos de cada uma.
-• Atribua uma conta a uma posição existente. Encerre a posição em apenas uma conta e confira o histórico, a outra conta e a restauração do backup.
+• Para uma ação em duas contas, registre o dividendo em apenas uma. Confira se ele ainda está pendente de verificação na outra.
+• Alterne entre os últimos 30, 180 e 365 dias e mude o tipo de renda. Sem resultados, a mensagem deve aparecer centralizada e sem fundo.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

@@ -1,3 +1,4 @@
+import 'package:assets/widgets/stock/trading_account.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
 import 'dart:async';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
@@ -138,6 +139,149 @@ void main() {
       await drainTestStorage(tester);
     });
   }
+  testWidgets('同股按账户分别核对，同期重复公告、零股、超出时间范围不重复计数', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final today = DateUtils.dateOnly(DateTime.now());
+    DateTime ago(int days) => DateUtils.addDaysToDate(today, -days);
+    DividendAnnouncement payout(int days) => DividendAnnouncement(
+      symbol: 'TEST',
+      source: 'Nasdaq',
+      sourceUrl: '',
+      fetchedAt: today,
+      declaredDate: ago(days + 10),
+      exDate: ago(days + 5),
+      paymentDate: ago(days),
+      amount: 1,
+      currency: 'USD',
+    );
+    final event = payout(30);
+    final service = FixtureDividendService(
+      event,
+      additional: [event, payout(180), payout(365), payout(366)],
+    );
+    addTearDown(service.dispose);
+    final legacy = stock().copyWith(institutionId: 'FUTU');
+    final second = stock(shares: 20).openIn('IBKR');
+    final late = stock().openIn('USMART');
+    final receipts = <String, List<DividendRecord>>{};
+    Future<void> load() async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AnalysisPage(
+              active: true,
+              stocks: [legacy, second, late],
+              dividends: Map.of(receipts),
+              operations: {
+                for (final s in [legacy, second, late])
+                  s.positionKey: [
+                    trade(
+                      shares: s.shares,
+                    ).copyWith(date: ago(s == late ? 1 : 400)),
+                  ],
+              },
+              onRegister: (s, r) => receipts[s.positionKey] = [r!],
+              currency: 'USD',
+              onCurrencyChanged: (_) {},
+              service: service,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await drainTestStorage(tester);
+    }
+
+    await load();
+    final entry = find.byKey(const ValueKey('income-review'));
+    final sheet = find.byType(AppFormSheet);
+    Finder inside(String label) =>
+        find.descendant(of: sheet, matching: find.text(label));
+    Future<void> tap(Finder target) async {
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> selectRange(int days) async {
+      await tap(find.byKey(const ValueKey('income-review-range')));
+      await tap(find.text('过去 $days 天').last);
+    }
+
+    expect(
+      find.descendant(of: entry, matching: find.text('6 笔')),
+      findsOneWidget,
+    );
+    await tap(entry);
+    final firstRow = inside(withAccount(legacy.companyName, legacy));
+    final secondRow = inside(withAccount(second.companyName, second));
+    expect(firstRow, findsOneWidget);
+    expect(secondRow, findsOneWidget);
+    expect(inside(r'$10.00'), findsOneWidget);
+    expect(inside(r'$20.00'), findsOneWidget);
+    expect(inside(withAccount(late.companyName, late)), findsNothing);
+    final source = find.byKey(const ValueKey('income-review-source'));
+    await tap(source);
+    await tap(find.text(L10n.t('incomeTermInterest')).last);
+    expect(
+      find.widgetWithText(EmptyStateWidget, L10n.t('incomeReviewEmpty')),
+      findsOneWidget,
+    );
+    final emptyRow = find.descendant(
+      of: find.widgetWithText(EmptyStateWidget, L10n.t('incomeReviewEmpty')),
+      matching: find.byType(Row),
+    );
+    expect(
+      find.descendant(of: sheet, matching: find.byType(DetailPanel)),
+      findsNothing,
+    );
+    expect(inside(L10n.t('incomeReviewHint')), findsNothing);
+    final bounds = tester.getRect(sheet);
+    final areaTop = tester.getBottomLeft(source).dy;
+    final areaBottom = bounds.bottom;
+    expect(tester.getCenter(emptyRow).dx, closeTo(bounds.center.dx, .01));
+    expect(
+      tester.getCenter(emptyRow).dy,
+      closeTo((areaTop + areaBottom) / 2, .01),
+    );
+    await selectRange(180);
+    expect(inside(L10n.t('incomeReviewEmpty')), findsOneWidget);
+    await tap(source);
+    await tap(find.text(L10n.t('incomeDividends')).last);
+    expect(firstRow, findsNWidgets(2));
+    expect(secondRow, findsNWidgets(2));
+    await selectRange(365);
+    final list = find.descendant(of: sheet, matching: find.byType(ListView));
+    expect(tester.widget<ListView>(list).semanticChildCount, 6);
+    final oldest = ago(365);
+    expect(
+      inside('派息日 ${oldest.year}/${oldest.month}/${oldest.day}'),
+      findsNWidgets(2),
+    );
+    await tester.drag(list, const Offset(0, -850));
+    await tester.pumpAndSettle();
+    expect(secondRow.last.hitTestable(), findsOneWidget);
+    await selectRange(30);
+    await tap(secondRow);
+    expect(inside(withAccount(second.symbol, second)), findsOneWidget);
+    await tap(find.widgetWithText(FilledButton, L10n.t('analysisRegister')));
+    expect(receipts.keys, [second.positionKey]);
+    expect(receipts[second.positionKey]!.single.announcementId, event.id);
+    expect(receipts[second.positionKey]!.single.shares, 20);
+    await load();
+    await tap(entry);
+    expect(inside('过去 30 天'), findsOneWidget);
+    expect(firstRow, findsOneWidget);
+    expect(secondRow, findsNothing);
+    await selectRange(180);
+    await tap(find.byIcon(Icons.close).hitTestable().last);
+    await tap(entry);
+    expect(inside('过去 30 天'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('待核对跨月排除已登记、未确认、仅除息、今天及未来，切换来源自适应高度', (tester) async {
     L10n.applyLanguage('zh');
     final originalLocale = L10n.deviceLocale;
@@ -220,11 +364,31 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('income-review')));
     await tester.pumpAndSettle();
     final sheet = find.byType(AppFormSheet);
+    expect(find.text('过去 30 天'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('income-review-range')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('过去 180 天').last);
+    await tester.pumpAndSettle();
     String chineseDate(DateTime d) => '${d.year}/${d.month}/${d.day}';
     expect(find.text('到期日 ${chineseDate(terms.first.date)}'), findsOneWidget);
     final tall = tester.getSize(sheet).height;
     expect(tall, closeTo(800 * .85, 1));
-    final pill = find.widgetWithText(FilterPill, '股息分红');
+    final source = find.byKey(const ValueKey('income-review-source'));
+    final range = find.byKey(const ValueKey('income-review-range'));
+    expect(
+      find.descendant(of: source, matching: find.text('全部收入')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: sheet, matching: find.byType(FilterPill)),
+      findsNothing,
+    );
+    expect(tester.getSize(source), tester.getSize(range));
+    expect(tester.getTopLeft(source).dy, tester.getTopLeft(range).dy);
+    expect(
+      tester.getTopLeft(source).dx - tester.getTopRight(range).dx,
+      closeTo(AppLayout.sectionGap, .01),
+    );
     final panel = find
         .descendant(of: sheet, matching: find.byType(DetailPanel))
         .first;
@@ -240,15 +404,17 @@ void main() {
     }
 
     checkNote();
-    final top = tester.getTopLeft(pill);
+    final top = tester.getTopLeft(source);
     await tester.drag(
       find.descendant(of: sheet, matching: find.byType(ListView)),
       const Offset(0, -380),
     );
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(pill), top);
+    expect(tester.getTopLeft(source), top);
     checkNote();
-    await tester.tap(pill);
+    await tester.tap(source);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('股息分红').last);
     await tester.pumpAndSettle();
     expect(tester.getSize(sheet).height, lessThan(tall / 2));
     expect(find.text('派息日 ${chineseDate(day(-45))}'), findsOneWidget);
@@ -715,10 +881,9 @@ void main() {
           tester.getCenter(row).dx,
           closeTo(tester.getCenter(sheet).dx, .1),
         );
-        final note = inSheet(find.text(L10n.t('analysisCurrentRates')));
         expect(
-          tester.getRect(note).top,
-          greaterThan(tester.getRect(row).bottom),
+          inSheet(find.text(L10n.t('analysisCurrentRates'))),
+          findsNothing,
         );
         expect(
           tester.getSize(sheet).height,

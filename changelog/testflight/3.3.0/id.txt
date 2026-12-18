@@ -1,5 +1,5 @@
-• Catat saham yang sama di beberapa akun dan bandingkan biaya serta dividen tiap akun.
-• Pilih akun untuk posisi yang ada. Tutup posisi di satu akun saja, lalu periksa riwayat, akun lain, dan hasil pemulihan cadangan.
+• Untuk saham yang sama di dua akun, catat dividen hanya di satu akun. Pastikan dividen di akun lain masih perlu diperiksa.
+• Beralih antara 30, 180, dan 365 hari terakhir dan ubah jenis pendapatan. Jika tidak ada hasil, pesan harus berada di tengah tanpa latar belakang.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../config/institution.dart';
 import '../../l10n/l10n.dart';
+import '../common/empty_state_widget.dart';
+import '../common/sliver_empty_state.dart';
 import '../common/action_sheet.dart';
 import '../common/app_colors.dart';
 import '../common/app_tap_surface.dart';
@@ -290,26 +292,7 @@ class _PickerState extends State<InstitutionPicker> {
           const SizedBox(height: 16),
         ],
         if (_results.isNotEmpty)
-          Text('$title (${_results.length})', style: TextStyles.body13Grey)
-        else ...[
-          const SizedBox(height: 20),
-          Icon(Icons.search_off, size: 38, color: AppColors.iconMuted),
-          const SizedBox(height: 8),
-          Text(
-            L10n.t('institutionEmpty'),
-            style: TextStyles.bodyRegular,
-            textAlign: TextAlign.center,
-          ),
-          if (_market != null)
-            TextButton(
-              onPressed: () => _filter(null),
-              child: Text(L10n.t('institutionSearchAll')),
-            ),
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(L10n.t('institutionBack')),
-          ),
-        ],
+          Text('$title (${_results.length})', style: TextStyles.body13Grey),
       ],
     );
   }
@@ -448,17 +431,41 @@ class _PickerState extends State<InstitutionPicker> {
                 ),
               ),
             Expanded(
-              child: ListView.builder(
+              child: CustomScrollView(
                 controller: _scroll,
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 12,
-                ),
-                itemCount: _results.length + 1,
-                itemBuilder: (_, i) =>
-                    i == 0 ? _header() : _row(_results[i - 1]),
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+                    sliver: SliverToBoxAdapter(child: _header()),
+                  ),
+                  if (_results.isEmpty)
+                    SliverEmptyState(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          EmptyStateWidget(
+                            icon: Icons.search_off,
+                            title: L10n.t('institutionEmpty'),
+                          ),
+                          if (_market != null)
+                            TextButton(
+                              onPressed: () => _filter(null),
+                              child: Text(L10n.t('institutionSearchAll')),
+                            ),
+                        ],
+                      ),
+                    )
+                  else
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+                      sliver: SliverList.builder(
+                        itemCount: _results.length,
+                        itemBuilder: (_, i) => _row(_results[i]),
+                      ),
+                    ),
+                ],
               ),
             ),
           ],

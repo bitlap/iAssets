@@ -1,3 +1,4 @@
+import 'empty_state_widget.dart';
 import 'app_popup_menu.dart';
 import 'dart:async';
 import '../../services/icloud_storage.dart';
@@ -472,13 +473,11 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         .where((snapshot) => snapshot.totalProfit.isFinite)
         .toList();
     if (data.isEmpty) {
-      return Container(
+      return ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 200),
-        alignment: Alignment.center,
-        child: Text(
-          StockConfig.profitNoData,
-          textAlign: TextAlign.center,
-          style: TextStyles.bodySmall,
+        child: EmptyStateWidget(
+          icon: Icons.show_chart,
+          title: StockConfig.profitNoData,
         ),
       );
     }

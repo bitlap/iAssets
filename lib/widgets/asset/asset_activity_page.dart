@@ -336,16 +336,6 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                         }),
                         child: Text(L10n.t('activityAll')),
                       ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AppLayout.sectionGap,
-                      ),
-                      child: Text(
-                        L10n.t('activityHistoryHint'),
-                        style: TextStyles.caption,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
                   ],
                 ),
               )

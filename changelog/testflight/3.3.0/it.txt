@@ -1,5 +1,5 @@
-• Registra lo stesso titolo in più conti e confronta costi e dividendi per conto.
-• Assegna un conto a una posizione esistente. Chiudila su un solo conto e verifica la cronologia, l’altro conto e il ripristino del backup.
+• Per un titolo presente in due conti, registra il dividendo solo su uno. Verifica che resti da controllare sull’altro.
+• Passa dagli ultimi 30 agli ultimi 180 e 365 giorni e cambia il tipo di reddito. Senza risultati, il messaggio deve essere centrato e senza sfondo.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

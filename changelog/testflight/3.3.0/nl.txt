@@ -1,5 +1,5 @@
-• Houd hetzelfde aandeel bij op verschillende rekeningen en vergelijk kosten en dividend per rekening.
-• Koppel een rekening aan een bestaande positie. Sluit de positie op één rekening en controleer de historie, de andere rekening en het herstel van de back-up.
+• Boek voor een aandeel op twee rekeningen het dividend op slechts één rekening. Controleer of het op de andere nog moet worden nagekeken.
+• Wissel tussen de afgelopen 30, 180 en 365 dagen en wijzig de inkomstensoort. Bij geen resultaten hoort de melding gecentreerd en zonder achtergrond te verschijnen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

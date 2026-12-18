@@ -23,6 +23,8 @@ const Map<String, String> stringsDe = {
   "scenarioDelta": "Änderung der Portfoliodividenden",
   "incomeEmpty": "Für diesen Tag sind keine Einnahmen geplant",
   "incomeReviewTitle": "Einnahmen prüfen",
+  "incomeReviewDays": "Letzte {days} Tage",
+  "incomeReviewEmpty": "Keine Einnahmen zu prüfen",
   "incomeReviewHint":
       "Zahlungs- oder Fälligkeitstag verstrichen, Eingang noch nicht erfasst.",
   "incomeEntryCount": "{n}",
@@ -452,7 +454,6 @@ const Map<String, String> stringsDe = {
   "searchNotFoundMarket": "Keine {market}-Aktien gefunden",
   "searchFailed": "Die Suche ist fehlgeschlagen. Bitte versuchen Sie es erneut",
   "searchInitHint": "Suchen Sie globale Aktien nach Namen oder Code",
-  "searchInitExample": "AAPL · 00700 · TSLA · 600519",
   "searchAlreadyExists": "{code} bereits im Portfolio",
   "searchAddTitle": "Fügen Sie {code} hinzu",
   "searchStockName": "Name",
@@ -634,10 +635,8 @@ const Map<String, String> stringsDe = {
   "institutionBrokerType": "Broker",
   "institutionBrokers": "Broker",
   "institutionResults": "Suchergebnisse",
-  "institutionEmpty":
-      "Keine Treffer. Anderen Namen oder anderes Kürzel versuchen.",
+  "institutionEmpty": "Keine Treffer",
   "institutionSearchAll": "Alle Märkte durchsuchen",
-  "institutionBack": "Zurück zum Vermögenswert",
   "licenseDescSvg": "Anzeige von SVG-Symbolen",
   "assetRegionMO": "Macau",
   "assetRegionUK": "Vereinigtes Königreich",

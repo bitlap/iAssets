@@ -1,5 +1,5 @@
-• Registra la misma acción en distintas cuentas y compara los costes y dividendos de cada una.
-• Asigna una cuenta a una posición existente. Ciérrala en una sola cuenta y revisa el historial, la otra cuenta y la restauración de la copia.
+• Si tienes la misma acción en dos cuentas, registra el dividendo solo en una. Comprueba que siga pendiente en la otra.
+• Alterna entre los últimos 30, 180 y 365 días y cambia el tipo de ingreso. Sin resultados, el mensaje debe aparecer centrado y sin fondo.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

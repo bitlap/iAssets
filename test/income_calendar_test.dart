@@ -10,6 +10,7 @@ import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/utils/currency_exposure.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
+import 'package:assets/widgets/analysis/income_review_sheet.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
 import 'package:assets/widgets/asset/reminder_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
@@ -384,13 +385,84 @@ void main() {
     onRegister: (_, _) {},
   );
   final now = DateTime.now();
+  testWidgets('31 种语言窄屏大字下，待核对空状态可以切换时间并打开较早记录', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final previous = L10n.currentLang;
+    addTearDown(() => L10n.applyLanguage(previous));
+    final day = DateUtils.dateOnly(now);
+    for (final lang in L10n.languages.keys) {
+      L10n.applyLanguage(lang);
+      await tester.pumpWidget(host(const SizedBox.shrink(), scale: 1.65));
+      await tester.pumpAndSettle();
+      var opened = false;
+      final result = showIncomeReview(tester.element(find.byType(Scaffold)), [
+        (
+          date: DateUtils.addDaysToDate(day, -181),
+          source: IncomeSource.interest,
+          row: (_) => const Text('Deposit'),
+          open: () => opened = true,
+        ),
+      ], day);
+      await tester.pumpAndSettle();
+      expect(
+        find.text(IncomeReviewRange.days30.label),
+        findsOneWidget,
+        reason: lang,
+      );
+      final empty = find.text(L10n.t('incomeReviewEmpty'));
+      await tester.ensureVisible(empty);
+      await tester.pumpAndSettle();
+      expect(empty.hitTestable(), findsOneWidget, reason: lang);
+      final source = find.byKey(const ValueKey('income-review-source'));
+      await tester.ensureVisible(source);
+      await tester.pumpAndSettle();
+      await tester.tap(source);
+      await tester.pumpAndSettle();
+      final interest = find.text(IncomeSource.interest.label).last;
+      await tester.ensureVisible(interest);
+      await tester.pumpAndSettle();
+      await tester.tap(interest);
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: source,
+          matching: find.text(IncomeSource.interest.label),
+        ),
+        findsOneWidget,
+        reason: lang,
+      );
+      final range = find.byKey(const ValueKey('income-review-range'));
+      await tester.ensureVisible(range);
+      await tester.pumpAndSettle();
+      await tester.tap(range);
+      await tester.pumpAndSettle();
+      final choice = find.text(IncomeReviewRange.days365.label);
+      await tester.ensureVisible(choice);
+      await tester.pumpAndSettle();
+      await tester.tap(choice);
+      await tester.pumpAndSettle();
+      expect(empty, findsNothing, reason: lang);
+      await tester.ensureVisible(find.text('Deposit'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Deposit'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppFormSheet), findsNothing, reason: lang);
+      await result;
+      expect(opened, isTrue, reason: lang);
+      expect(tester.takeException(), isNull, reason: lang);
+    }
+  });
   testWidgets('窄屏大字长译文下待核对弹窗保留关闭按钮和滚动区', (tester) async {
     tester.view.physicalSize = const Size(320, 568);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     L10n.applyLanguage('it');
     addTearDown(() => L10n.applyLanguage('en'));
-    await tester.pumpWidget(host(page([DepositTerm(term())]), scale: 1.45));
+    final recent = term()
+      ..startDate = DateTime(now.year, now.month - 6, now.day - 10);
+    await tester.pumpWidget(host(page([DepositTerm(recent)]), scale: 1.45));
     await drainTestStorage(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('income-review')));
@@ -401,6 +473,14 @@ void main() {
       matching: find.byType(ListView),
     );
     expect(tester.getSize(list).height, greaterThan(44));
+    expect(
+      tester.widget<ListView>(list).physics,
+      isA<NeverScrollableScrollPhysics>(),
+    );
+    final note = find.text(L10n.t('incomeReviewHint'));
+    await tester.ensureVisible(note);
+    await tester.pumpAndSettle();
+    expect(note.hitTestable(), findsOneWidget);
     expect(
       tester.getTopLeft(find.text(L10n.t('incomeReviewHint'))).dy,
       greaterThan(tester.getBottomLeft(list).dy),
@@ -437,6 +517,11 @@ void main() {
     await tester.pumpAndSettle();
     final entry = find.byKey(const ValueKey('income-review'));
     await tester.tap(entry);
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('incomeReviewEmpty')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('income-review-range')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Past 365 days').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text(past.name));
     await tester.pumpAndSettle();

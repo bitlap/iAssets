@@ -22,6 +22,8 @@ const Map<String, String> stringsRu = {
   "scenarioDelta": "Изменение дивидендов портфеля",
   "incomeEmpty": "На этот день поступлений не ожидается",
   "incomeReviewTitle": "Доходы для проверки",
+  "incomeReviewDays": "Последние {days} дней",
+  "incomeReviewEmpty": "Нет доходов для проверки",
   "incomeReviewHint":
       "Дата выплаты или окончания вклада прошла, но поступление не записано.",
   "incomeEntryCount": "{n}",
@@ -448,7 +450,6 @@ const Map<String, String> stringsRu = {
   "searchNotFoundMarket": "Акции {market} не найдены",
   "searchFailed": "Поиск не удался, повторите попытку",
   "searchInitHint": "Поиск мировых акций по названию или коду",
-  "searchInitExample": "AAPL · 00700 · TSLA · 600519",
   "searchAlreadyExists": "{code} уже в портфолио",
   "searchAddTitle": "Добавить {code}",
   "searchStockName": "Имя",
@@ -627,10 +628,8 @@ const Map<String, String> stringsRu = {
   "institutionBrokerType": "Брокер",
   "institutionBrokers": "Брокеры",
   "institutionResults": "Результаты поиска",
-  "institutionEmpty":
-      "Совпадений нет. Попробуйте другое название или сокращение.",
+  "institutionEmpty": "Совпадений нет",
   "institutionSearchAll": "Искать на всех рынках",
-  "institutionBack": "Вернуться к активу",
   "licenseDescSvg": "Отображение значков SVG",
   "assetRegionMO": "Макао",
   "assetRegionUK": "Великобритания",

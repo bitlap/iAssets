@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 
-/// 通用空状态组件 - 居中显示图标 + 标题 + 副标题
+/// 图标与文案整体居中。直接放在可用区域内，空状态不绘制卡片或底色。
 class EmptyStateWidget extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -32,12 +32,20 @@ class EmptyStateWidget extends StatelessWidget {
             Flexible(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(title, style: TextStyles.body13Grey),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: TextStyles.body13Grey,
+                  ),
                   if (subtitle != null && subtitle!.isNotEmpty) ...[
                     const SizedBox(height: 4),
-                    Text(subtitle!, style: TextStyles.caption),
+                    Text(
+                      subtitle!,
+                      textAlign: TextAlign.center,
+                      style: TextStyles.caption,
+                    ),
                   ],
                 ],
               ),

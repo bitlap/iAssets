@@ -23,6 +23,8 @@ const Map<String, String> stringsHi = {
   "scenarioDelta": "पोर्टफ़ोलियो के लाभांश में बदलाव",
   "incomeEmpty": "इस दिन कोई आय निर्धारित नहीं है",
   "incomeReviewTitle": "जाँच के लिए आय",
+  "incomeReviewDays": "पिछले {days} दिन",
+  "incomeReviewEmpty": "जाँच के लिए कोई आय नहीं है",
   "incomeReviewHint":
       "भुगतान या परिपक्वता की तारीख बीत गई है और प्राप्ति दर्ज नहीं हुई है।",
   "incomeEntryCount": "{n}",
@@ -442,7 +444,6 @@ const Map<String, String> stringsHi = {
   "searchNotFoundMarket": "कोई {market} स्टॉक नहीं मिला",
   "searchFailed": "खोज विफल रही, कृपया पुनः प्रयास करें",
   "searchInitHint": "नाम या कोड द्वारा वैश्विक स्टॉक खोजें",
-  "searchInitExample": "AAPL · 00700 · TSLA · 600519",
   "searchAlreadyExists": "{code} पहले से ही पोर्टफोलियो में है",
   "searchAddTitle": "{code} जोड़ें",
   "searchStockName": "नाम",
@@ -619,10 +620,8 @@ const Map<String, String> stringsHi = {
   "institutionBrokerType": "ब्रोकर",
   "institutionBrokers": "ब्रोकर",
   "institutionResults": "खोज के नतीजे",
-  "institutionEmpty":
-      "कोई मिलान नहीं मिला। दूसरा नाम या संक्षिप्त नाम आज़माएँ।",
+  "institutionEmpty": "कोई मिलान नहीं मिला",
   "institutionSearchAll": "सभी बाज़ारों में खोजें",
-  "institutionBack": "संपत्ति पर लौटें",
   "licenseDescSvg": "SVG आइकन दिखाना",
   "assetRegionMO": "मकाऊ",
   "assetRegionUK": "यूनाइटेड किंगडम",

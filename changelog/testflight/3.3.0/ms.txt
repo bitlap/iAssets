@@ -1,5 +1,5 @@
-• Rekod saham yang sama dalam beberapa akaun dan bandingkan kos serta dividen mengikut akaun.
-• Tetapkan akaun untuk pegangan sedia ada. Tutup posisi dalam satu akaun sahaja dan semak sejarah, akaun lain serta data yang dipulihkan daripada sandaran.
+• Jika dua akaun memegang saham yang sama, rekodkan dividen dalam satu akaun sahaja. Pastikan dividen dalam akaun lain masih perlu disemak.
+• Tukar tempoh antara 30, 180 dan 365 hari lalu dan ubah jenis pendapatan. Jika tiada hasil, mesej perlu dipaparkan di tengah tanpa latar belakang.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

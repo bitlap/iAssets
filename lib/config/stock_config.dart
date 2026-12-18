@@ -117,7 +117,6 @@ class StockConfig {
   static String get searchNotFoundMarket => L10n.t('searchNotFoundMarket');
   static String get searchFailed => L10n.t('searchFailed');
   static String get searchInitHint => L10n.t('searchInitHint');
-  static String get searchInitExample => L10n.t('searchInitExample');
   static String get searchAlreadyExists => L10n.t('searchAlreadyExists');
   static String get searchAddTitle => L10n.t('searchAddTitle');
   static String get searchStockName => L10n.t('searchStockName');

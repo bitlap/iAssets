@@ -48,6 +48,7 @@ import '../dividend/global_dividend_page.dart';
 import '../stock/stock_detail_row.dart';
 import '../stock/stock_logo.dart';
 import 'analysis_tabs.dart';
+import 'income_filters.dart';
 import 'income_review_sheet.dart';
 
 part 'analysis_insights.dart';
@@ -378,12 +379,12 @@ class AnalysisPageState extends State<AnalysisPage>
   ];
   // 每次构建只匹配一次公告与到账，避免每个日历格重扫全部平仓记录。
   List<(StockModel, DividendAnnouncement)> get _unrecorded {
-    final receipts = <StockModel, List<DividendRecord>>{};
+    final receipts = <String, List<DividendRecord>>{};
     return [
       for (final (stock, event) in _announcements)
         if (!dividendAlreadyRecorded(
           event,
-          receipts.putIfAbsent(stock, () => _receipts(stock)),
+          receipts.putIfAbsent(stock.positionKey, () => _receipts(stock)),
         ))
           (stock, event),
     ];
@@ -780,12 +781,16 @@ class AnalysisPageState extends State<AnalysisPage>
         )
         .toList();
     final today = DateUtils.dateOnly(DateTime.now());
+    const reviewWindow = IncomeReviewRange.days365;
+    // 公告按证券共享，核对项按持仓和派息期区分。旧持仓沿用代码键。
+    final seenPayouts = <(String, String)>{};
     final review = <IncomeReviewItem>[
       for (final (stock, event) in outstanding)
         if (event.announcementConfirmed &&
             event.paymentDate != null &&
-            DateUtils.dateOnly(event.paymentDate!).isBefore(today) &&
-            _shares(stock, event) != 0)
+            reviewWindow.includes(event.paymentDate!, today) &&
+            _shares(stock, event) != 0 &&
+            seenPayouts.add((stock.positionKey, event.id)))
           (
             date: event.paymentDate!,
             source: IncomeSource.dividend,
@@ -793,7 +798,7 @@ class AnalysisPageState extends State<AnalysisPage>
             open: () => _showDetail(stock, event),
           ),
       for (final term in _terms)
-        if (!term.paid && DateUtils.dateOnly(term.date).isBefore(today))
+        if (!term.paid && reviewWindow.includes(term.date, today))
           (
             date: term.date,
             source: IncomeSource.interest,
@@ -853,7 +858,7 @@ class AnalysisPageState extends State<AnalysisPage>
         _gap(),
         InkWell(
           key: const ValueKey('income-review'),
-          onTap: () => showIncomeReview(context, review),
+          onTap: () => showIncomeReview(context, review, today),
           child: _panel(
             Row(
               children: [
@@ -864,9 +869,16 @@ class AnalysisPageState extends State<AnalysisPage>
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
-                    L10n.t('incomeReviewTitle'),
-                    style: TextStyles.subtitle,
+                  child: Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        L10n.t('incomeReviewTitle'),
+                        style: TextStyles.subtitle,
+                      ),
+                      Text(reviewWindow.label, style: TextStyles.caption),
+                    ],
                   ),
                 ),
                 Text(
@@ -1121,65 +1133,33 @@ class AnalysisPageState extends State<AnalysisPage>
     required String caption,
     required bool paid,
     bool amountWarning = false,
-  }) => Row(
-    children: [
-      icon,
-      const SizedBox(width: 8),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 6,
-              children: [
-                Expanded(child: Text(title, style: TextStyles.subtitle)),
-                Flexible(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: amountWarning
-                        ? Text(
-                            amount,
-                            textAlign: TextAlign.end,
-                            style: TextStyles.body13Bold.copyWith(
-                              color: AppColors.warningText,
-                            ),
-                          )
-                        : SensitiveText(
-                            amount,
-                            fitWidth: true,
-                            textAlign: TextAlign.end,
-                            style: TextStyles.subtitle.copyWith(
-                              color: paid
-                                  ? AppColors.warning
-                                  : AppColors.accent,
-                            ),
-                          ),
-                  ),
-                ),
-              ],
+  }) => DetailSummaryRow(
+    leading: icon,
+    title: title,
+    subtitle: date,
+    showChevron: true,
+    trailing: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        if (amountWarning)
+          Text(
+            amount,
+            textAlign: TextAlign.end,
+            style: TextStyles.body13Bold.copyWith(color: AppColors.warningText),
+          )
+        else
+          SensitiveText(
+            amount,
+            fitWidth: true,
+            textAlign: TextAlign.end,
+            style: TextStyles.subtitle.copyWith(
+              color: paid ? AppColors.warning : AppColors.accent,
             ),
-            _gap(4),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 6,
-              children: [
-                Expanded(flex: 3, child: Text(date, style: TextStyles.caption)),
-                Expanded(
-                  flex: 2,
-                  child: Text(
-                    caption,
-                    style: TextStyles.caption,
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-      Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary),
-    ],
+          ),
+        Text(caption, style: TextStyles.caption, textAlign: TextAlign.end),
+      ],
+    ),
   );
 
   Future<DateTime?> _chooseMonth() {
@@ -1740,42 +1720,29 @@ class AnalysisPageState extends State<AnalysisPage>
       change();
       _selectedMonth = null;
     });
-    final fields = [
-      AppFilterDropdown<int>(
-        key: const ValueKey('annual-year'),
-        value: _year,
-        items: [
-          for (final year in years)
-            DropdownMenuItem(value: year, child: Text(_yearLabel(year))),
-        ],
-        onChanged: (value) {
-          if (value != null) update(() => _year = value);
-        },
-      ),
-      AppFilterDropdown<IncomeSource>(
-        key: const ValueKey('annual-source'),
-        wrapSelectedLabel: true,
-        value: _annualSource,
-        items: [
-          for (final item in IncomeSource.values)
-            DropdownMenuItem(value: item, child: Text(item.label)),
-        ],
-        onChanged: (value) {
-          if (value != null) update(() => _annualSource = value);
-        },
-      ),
-      if (_annualSource == IncomeSource.dividend)
-        AppFilterDropdown<PositionScope>(
-          value: _scope,
-          items: [
-            for (final item in PositionScope.values)
-              DropdownMenuItem(value: item, child: Text(item.label)),
-          ],
-          onChanged: (value) {
-            if (value != null) update(() => _scope = value);
-          },
-        ),
-    ];
+    final year = AppFilterDropdown<int>(
+      key: const ValueKey('annual-year'),
+      value: _year,
+      items: [
+        for (final year in years)
+          DropdownMenuItem(value: year, child: Text(_yearLabel(year))),
+      ],
+      onChanged: (value) {
+        if (value != null) update(() => _year = value);
+      },
+    );
+    final scope = _annualSource == IncomeSource.dividend
+        ? AppFilterDropdown<PositionScope>(
+            value: _scope,
+            items: [
+              for (final item in PositionScope.values)
+                DropdownMenuItem(value: item, child: Text(item.label)),
+            ],
+            onChanged: (value) {
+              if (value != null) update(() => _scope = value);
+            },
+          )
+        : null;
     return LayoutBuilder(
       builder: (context, box) {
         const gap = AppLayout.sectionGap;
@@ -1790,7 +1757,7 @@ class AnalysisPageState extends State<AnalysisPage>
               Row(
                 spacing: gap,
                 children: [
-                  SizedBox(width: yearWidth, child: fields.first),
+                  SizedBox(width: yearWidth, child: year),
                   Expanded(
                     child: _sourceButtons(
                       _annualSource,
@@ -1800,25 +1767,17 @@ class AnalysisPageState extends State<AnalysisPage>
                   ),
                 ],
               ),
-              if (fields.length == 3) fields.last,
+              ?scope,
             ],
           );
         }
-        final width =
-            (box.maxWidth - gap * (fields.length - 1)) / fields.length;
-        final labels = [
-          _yearLabel(_year),
-          _annualSource.label,
-          if (fields.length == 3) _scope.label,
-        ];
-        final fits = labels.every(
-          (label) =>
-              _textWidth(context, label, TextStyles.body13) + 54 <= width,
-        );
-        if (!fits) return Column(spacing: gap, children: fields);
-        return Row(
-          spacing: gap,
-          children: [for (final field in fields) Expanded(child: field)],
+        return IncomeFilters(
+          timeLabel: _yearLabel(_year),
+          timeField: year,
+          sourceKey: const ValueKey('annual-source'),
+          source: _annualSource,
+          onSourceChanged: (value) => update(() => _annualSource = value),
+          scope: scope == null ? null : (label: _scope.label, field: scope),
         );
       },
     );
@@ -2101,33 +2060,34 @@ class AnalysisPageState extends State<AnalysisPage>
     title: L10n.t(dividend ? 'recordsEmptyDiv' : 'profitNoData'),
   );
 
-  Future<void> _showHistory(AnnualIncome stats, String? through, bool error) =>
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (context) => AppFormSheet(
-          title: L10n.t('incomeHistory'),
-          subtitle: through,
-          onClose: () => Navigator.pop(context),
-          child: AppSheetBody(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 8,
-              children: [
-                _historyRows(stats),
-                Text(L10n.t('analysisCurrentRates'), style: TextStyles.caption),
-                if (error || stats.history.values.any((e) => e.missing > 0))
-                  Text(
-                    L10n.t('analysisPartialData'),
-                    style: TextStyles.caption,
-                  ),
-              ],
-            ),
-          ),
+  Future<void> _showHistory(
+    AnnualIncome stats,
+    String? through,
+    bool error,
+  ) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (context) => AppFormSheet(
+      title: L10n.t('incomeHistory'),
+      subtitle: through,
+      onClose: () => Navigator.pop(context),
+      child: AppSheetBody(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 8,
+          children: [
+            _historyRows(stats),
+            if (stats.history.isNotEmpty)
+              Text(L10n.t('analysisCurrentRates'), style: TextStyles.caption),
+            if (error || stats.history.values.any((e) => e.missing > 0))
+              Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _historyRows(AnnualIncome stats) {
     if (stats.history.isEmpty) return _annualEmpty();

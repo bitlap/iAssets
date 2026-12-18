@@ -1,5 +1,5 @@
-• Kirjaa sama osake eri tileille ja vertaa kuluja ja osinkoja tileittäin.
-• Valitse tili nykyiselle omistukselle. Sulje positio vain yhdellä tilillä ja tarkista historia, toinen tili ja varmuuskopiosta palautetut tiedot.
+• Jos samaa osaketta on kahdella tilillä, kirjaa osinko vain toiselle. Tarkista, että toisen tilin osinko odottaa vielä tarkistusta.
+• Vaihda ajanjaksoksi viimeiset 30, 180 tai 365 päivää ja vaihda tulolajia. Kun tuloksia ei ole, viestin tulee näkyä keskellä ilman taustaa.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 
