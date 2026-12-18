@@ -1,18 +1,28 @@
 iAssets: Seu patrimônio
 
-Acompanhe ações, cripto, dinheiro e depósitos no iAssets. Registre operações e dividendos, consulte datas de pagamento e veja o total, a distribuição e os resultados dos seus ativos.
+Quanto você espera receber em dividendos e juros este mês? Veja ações, fundos, dinheiro e depósitos na moeda que preferir.
 
-Principais recursos
-• Acompanhe ações de vários mercados, registre operações e dividendos e ajuste posições. O resultado das posições inclui ações ainda mantidas e suas vendas parciais, sem dividendos; registre o dinheiro das vendas separadamente. Consulte os avisos disponíveis de desdobramento e grupamento de ações. Confirme o ajuste da quantidade sem alterar o custo total. Consulte operações e dividendos de posições encerradas. Uma nova compra é registrada separadamente. Veja os dividendos líquidos recebidos desde a abertura de cada posição atual.
-• Análise oferece distribuição das posições, dividendos anuais líquidos, calendário de renda e histórico de dividendos com filtros de datas. Dados públicos podem atrasar ou faltar; registre os recebimentos reais manualmente. Confira dividendos e juros de depósitos a prazo ainda não registrados, veja a renda média mensal e compare o mesmo período de anos diferentes.
-• Consulte ativos spot, de futuros e de lead trader da Binance por meio de acesso à API somente para leitura
-• Gerencie dinheiro, depósitos, investimentos e categorias próprias, com totais em várias moedas, histórico, comparação de alterações e notas. Veja a média mensal dos juros, as estimativas por mês e os juros no vencimento dos depósitos a prazo. Veja dividendos e juros de depósitos juntos. Ative lembretes de vencimento, confira os ativos por moeda e simule o impacto do câmbio no total.
+Ações, fundos e ETFs
+• Busque ações, fundos e ETFs em vários mercados. Registre compras e vendas, veja ganhos e perdas separados dos dividendos líquidos e confira avisos de desdobramentos e grupamentos de ações. Mesmo depois de encerrar a posição, você pode consultar o histórico de operações e dividendos.
 
-Privacidade e experiência
-• Proteja o app com Face ID / Touch ID e oculte os valores com um toque
-• Sincronize ações (incluindo imagens personalizadas), histórico de lucros/perdas, ativos manuais e ajustes pelo iCloud. Tente sincronizar novamente ou resolva conflitos nos Ajustes; as credenciais de cripto ficam apenas no dispositivo.
-• Confira seus ativos com widgets na Tela de Início e na Tela Bloqueada
-• Use os recursos básicos de graça ou desbloqueie o Pro com uma assinatura ou compra vitalícia. O guia inclui uma carteira de demonstração que pode ser encerrada a qualquer momento, sem alterar seus ativos reais.
+Calendário de renda
+• Confira as previsões de dividendos e juros de depósitos a prazo e registre manualmente o que recebeu. Veja a renda média mensal e compare o mesmo período de anos diferentes.
+
+Criptoativos · Pro
+• Consulte ativos spot, de futuros e de lead trader da Binance por meio de acesso à API somente para leitura.
+
+Patrimônio em várias moedas
+• Organize dinheiro, depósitos e investimentos por categoria. Ative lembretes de vencimento e simule o impacto das variações cambiais no patrimônio por moeda.
+
+Privacidade e segurança
+• Sem cadastro. Os dados ficam salvos no dispositivo e as chaves de API ficam somente nele. Proteja o app com Face ID / Touch ID e oculte os valores com um toque.
+• Sincronize ações (incluindo imagens personalizadas), histórico de lucros/perdas, ativos manuais e ajustes pelo iCloud.
+
+No iPhone e no iPad
+• Confira seus ativos com widgets na Tela de Início e na Tela Bloqueada. O app também oferece modo escuro.
+• Use os recursos básicos de graça ou desbloqueie o Pro com uma assinatura ou compra vitalícia. Com o Pro, registre ações e ativos sem limite, adicione ações personalizadas e importe e exporte dados.
+
+O app não executa ordens nem oferece consultoria de investimentos. Cotações, taxas de câmbio e avisos de eventos corporativos podem sofrer atrasos ou estar incompletos.
 
 Termos de Uso (EULA padrão da Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Política de Privacidade: https://bitlap.org/iAssets/privacy/

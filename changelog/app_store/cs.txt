@@ -1,18 +1,28 @@
 iAssets: Majetek a dividendy
 
-Sledujte akcie, krypto, hotovost a vklady v iAssets. Zaznamenávejte obchody a dividendy, kontrolujte termíny výplat a celkovou hodnotu, rozložení i výsledky svých aktiv.
+Kolik tento měsíc očekáváte na dividendách a úrocích? Zjistěte hodnotu akcií, fondů, hotovosti a vkladů ve zvolené měně.
 
-Hlavní funkce
-• Sledujte akcie více trhů, zapisujte obchody a dividendy a upravujte pozice. Výsledek pozic zahrnuje stále držené akcie a jejich částečné prodeje, bez dividend; hotovost z prodejů zapisujte zvlášť. Zobrazte dostupná upozornění na štěpení a sloučení akcií. Potvrďte úpravu počtu akcií beze změny celkových nákladů. Prohlížejte obchody a dividendy uzavřených pozic. Nový nákup se zaznamená samostatně. Zobrazte si čisté dividendy přijaté od otevření každé aktuální pozice.
-• Analýza nabízí rozložení pozic, roční čisté dividendy, kalendář příjmů a historii dividend s filtry dat. Veřejná data mohou být opožděná nebo chybět; skutečné příjmy zapisujte ručně. Zkontrolujte nezapsané dividendy a úroky z termínovaných vkladů, zobrazte průměrný měsíční příjem a porovnejte stejná období různých let.
-• Prohlížejte spotová, futures a lead trader aktiva Binance přes API pouze pro čtení
-• Spravujte hotovost, vklady, investiční produkty a vlastní kategorie se součty více měn, historií aktivit, porovnáním změn a poznámkami. U termínovaných vkladů uvidíte průměrný měsíční úrok, odhady pro jednotlivé měsíce a úrok při splatnosti. Zobrazte si dividendy a úroky z vkladů společně. Nastavte si připomínky splatnosti, zobrazte aktiva podle měny a vyzkoušejte vliv změn kurzu na celkovou hodnotu.
+Akcie, fondy a ETF
+• Vyhledávejte akcie, fondy a ETF na různých trzích. Zapisujte nákupy i prodeje, sledujte zisky a ztráty odděleně od čistých dividend a kontrolujte oznámení o štěpení a slučování akcií. Historie obchodů a dividend zůstane dostupná i po uzavření pozice.
 
-Soukromí a používání
-• Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím
-• Synchronizujte akcie (včetně vlastních obrázků), historii zisků a ztrát, ručně zadaná aktiva a nastavení přes iCloud. V Nastavení opakujte synchronizaci nebo vyřešte konflikty; přihlašovací údaje ke kryptoslužbám zůstávají jen v zařízení.
-• Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce
-• Používejte základní funkce zdarma nebo odemkněte Pro předplatným či jednorázovým nákupem na doživotí. Průvodce obsahuje ukázkové portfolio, které lze kdykoli opustit; procvičování nemění vaše skutečná aktiva.
+Kalendář příjmů
+• Porovnejte očekávané dividendy a úroky z termínovaných vkladů s ručně zadanými platbami. Sledujte měsíční průměr a porovnávejte stejná období různých let.
+
+Kryptoměny · Pro
+• Prohlížejte spotová, futures a lead trader aktiva Binance přes API pouze pro čtení.
+
+Majetek ve více měnách
+• Rozdělte hotovost, vklady a investice do vlastních kategorií. Nastavte si připomínky splatnosti a zjistěte, jak by změny měnových kurzů ovlivnily celkovou hodnotu majetku.
+
+Soukromí a zabezpečení
+• Bez registrace. Data se ukládají místně a klíče API zůstávají v zařízení. Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím.
+• Synchronizujte akcie (včetně vlastních obrázků), historii zisků a ztrát, ručně zadaná aktiva a nastavení přes iCloud.
+
+Na iPhonu a iPadu
+• Prohlížejte přehled aktiv pomocí widgetů na ploše a zamčené obrazovce. K dispozici je i tmavý režim.
+• Používejte základní funkce zdarma nebo odemkněte Pro předplatným či jednorázovým nákupem na doživotí. S Pro můžete evidovat neomezený počet akcií a aktiv, přidávat vlastní akcie a importovat i exportovat data.
+
+Aplikace neprovádí obchody ani neposkytuje investiční poradenství. Ceny, kurzy a zprávy o firemních událostech mohou být opožděné nebo neúplné.
 
 Podmínky použití (standardní EULA Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Zásady ochrany soukromí: https://bitlap.org/iAssets/privacy/

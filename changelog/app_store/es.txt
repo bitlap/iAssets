@@ -1,18 +1,28 @@
 iAssets: Tu cartera
 
-Sigue acciones, cripto, efectivo y depósitos en iAssets. Registra operaciones y dividendos, consulta sus fechas y revisa el total, la distribución y los resultados de tus activos.
+¿Cuánto esperas cobrar este mes en dividendos e intereses? Consulta acciones, fondos, efectivo y depósitos en tu moneda.
 
-Funciones principales
-• Sigue acciones de varios mercados, registra operaciones y dividendos y ajusta posiciones. El resultado de posiciones incluye acciones aún mantenidas y sus ventas parciales, sin dividendos; registra el efectivo de las ventas por separado. Consulta los avisos disponibles de desdoblamiento o agrupación de acciones. Confirma el ajuste del número de acciones sin cambiar el coste total. Consulta operaciones y dividendos de posiciones cerradas. Una nueva compra se registra por separado. Consulta los dividendos netos recibidos desde la apertura de cada posición vigente.
-• Análisis ofrece distribución de posiciones, dividendos anuales netos, calendario de ingresos e historial de dividendos, con filtros de fechas. Los datos públicos pueden retrasarse o faltar; registra los cobros reales manualmente. Revisa dividendos e intereses de depósitos a plazo sin registrar, consulta el ingreso mensual medio y compara el mismo periodo de distintos años.
-• Consulta activos de Binance al contado, de futuros y de trader principal mediante acceso API de solo lectura
-• Gestiona efectivo, depósitos, inversiones y categorías propias con totales multidivisa, historial, comparación de cambios y notas. Consulta el interés mensual medio, las estimaciones por mes y los intereses al vencimiento de los depósitos a plazo. Consulta dividendos e intereses de depósitos juntos. Activa avisos de vencimiento, revisa los activos por moneda y simula cambios en los tipos de cambio.
+Acciones, fondos y ETF
+• Busca acciones, fondos y ETF en varios mercados. Registra compras y ventas, consulta las ganancias y pérdidas por separado de los dividendos netos y revisa los avisos de desdoblamientos y agrupaciones de acciones. Conserva el historial de operaciones y dividendos al cerrar una posición.
 
-Privacidad y experiencia
-• Protege la app con Face ID / Touch ID y oculta los importes con un toque
-• Sincroniza acciones (incluidas imágenes personalizadas), historial de ganancias/pérdidas, activos manuales y ajustes con iCloud. Reintenta la sincronización o resuelve conflictos en Ajustes; las credenciales cripto permanecen en tu dispositivo.
-• Consulta tus activos con widgets para la pantalla de inicio y la pantalla de bloqueo
-• Usa las funciones básicas gratis o desbloquea Pro con una suscripción o una compra de por vida. La guía incluye una cartera de demostración que puedes cerrar en cualquier momento; practicar no modifica tus activos reales.
+Calendario de ingresos
+• Consulta los dividendos e intereses de depósitos a plazo previstos y anota a mano lo que recibes. Revisa tu media mensual y compara el mismo periodo de distintos años.
+
+Criptomonedas · Pro
+• Consulta activos de Binance al contado, de futuros y de trader principal mediante acceso API de solo lectura.
+
+Patrimonio en varias divisas
+• Agrupa efectivo, depósitos e inversiones en categorías propias. Activa recordatorios de vencimiento y simula cómo afectarían los cambios de divisa a tu patrimonio total.
+
+Privacidad y seguridad
+• Sin registro. Los datos se guardan en el dispositivo y las claves API permanecen en él. Protege la app con Face ID / Touch ID y oculta los importes con un toque.
+• Sincroniza acciones (incluidas imágenes personalizadas), historial de ganancias/pérdidas, activos manuales y ajustes con iCloud.
+
+En iPhone y iPad
+• Consulta tus activos con widgets para la pantalla de inicio y la pantalla de bloqueo. También puedes usar el modo oscuro.
+• Usa las funciones básicas gratis o desbloquea Pro con una suscripción o una compra de por vida. Con Pro puedes registrar acciones y activos sin límite, añadir valores personalizados e importar y exportar datos.
+
+La app no ejecuta operaciones ni ofrece asesoramiento financiero. Las cotizaciones, los tipos de cambio y los avisos corporativos pueden llegar tarde o estar incompletos.
 
 Condiciones de uso (EULA estándar de Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Política de privacidad: https://bitlap.org/iAssets/privacy/

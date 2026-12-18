@@ -1,18 +1,28 @@
 iAssets: Vermögen & Dividenden
 
-Aktien, Krypto, Bargeld und Einlagen in iAssets im Blick behalten. Erfassen Sie Käufe, Verkäufe und Dividenden und sehen Sie Termine, Gesamtwerte, Verteilung und Ergebnisse.
+Welche Dividenden und Zinsen stehen diesen Monat an? Sehen Sie Aktien, Fonds, Bargeld und Einlagen in Ihrer Währung.
 
-Hauptfunktionen
-• Verfolgen Sie Aktien verschiedener Märkte, Transaktionen und Dividenden und korrigieren Sie Positionen. Positionsgewinne und -verluste umfassen noch gehaltene Aktien samt Teilverkäufen, ohne Dividenden; Verkaufserlöse als Bargeld separat erfassen. Prüfen Sie verfügbare Hinweise zu Aktiensplits und Aktienzusammenlegungen. Bestätigen Sie die Stückzahländerung bei unveränderten Gesamtkosten. Geschlossene Positionen behalten ihre Transaktionen und Dividenden. Ein erneuter Kauf zählt separat. Sehen Sie je offener Position, wie viel Dividende nach Steuern seit der Eröffnung eingegangen ist.
-• Analyse zeigt Positionsverteilung, jährliche Nettodividenden, Einnahmenkalender und Dividendenverlauf mit Datumsfiltern. Öffentliche Daten können verspätet oder unvollständig sein; tatsächliche Zahlungen manuell erfassen. Prüfe noch nicht erfasste Dividenden und Festgeldzinsen, sieh dir die durchschnittlichen monatlichen Einnahmen an und vergleiche denselben Zeitraum über mehrere Jahre.
-• Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten
-• Verwalten Sie Bargeld, Einlagen, Anlageprodukte und eigene Kategorien mit Mehrwährungssummen, Aktivitätsverlauf, Änderungsvergleichen und Notizen. Für Festgeld sehen Sie den Monatsdurchschnitt, die geschätzten Zinsen je Monat und die Zinsen bei Fälligkeit. Sehen Sie Dividenden und Einlagenzinsen auf einen Blick. Richten Sie Fälligkeitserinnerungen ein, prüfen Sie Ihr Vermögen nach Währung und simulieren Sie Wechselkursänderungen.
+Aktien, Fonds und ETFs
+• Suchen Sie Aktien, Fonds und ETFs an verschiedenen Märkten. Erfassen Sie Käufe und Verkäufe, sehen Sie Gewinne und Verluste getrennt von Nettodividenden und prüfen Sie Hinweise zu Aktiensplits und Zusammenlegungen. Auch nach dem Verkauf bleiben Käufe, Verkäufe und Dividenden einsehbar.
 
-Datenschutz und Bedienung
-• Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus
-• Synchronisieren Sie Aktien (einschließlich eigener Bilder), den Gewinn-/Verlustverlauf, manuell erfasste Werte und Einstellungen über iCloud. Wiederholen Sie die Synchronisierung oder lösen Sie Konflikte in den Einstellungen; Krypto-Zugangsdaten bleiben auf Ihrem Gerät.
-• Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm
-• Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei. Die Anleitung bietet ein jederzeit beendbares Demoportfolio; Übungen verändern Ihre echten Vermögenswerte nicht.
+Einnahmenkalender
+• Gleichen Sie erwartete Dividenden und Festgeldzinsen mit manuell erfassten Zahlungen ab. Vergleichen Sie Monatsdurchschnitte und dieselben Zeiträume mehrerer Jahre.
+
+Kryptowährungen · Pro
+• Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten.
+
+Vermögen in mehreren Währungen
+• Ordnen Sie Bargeld, Einlagen und Anlagen eigenen Kategorien zu. Lassen Sie sich an Fälligkeiten erinnern und simulieren Sie, wie sich Wechselkurse auf Ihr Gesamtvermögen auswirken.
+
+Datenschutz und Sicherheit
+• Keine Registrierung nötig. Ihre Daten werden lokal gespeichert. API-Schlüssel bleiben auf Ihrem Gerät. Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus.
+• Synchronisieren Sie Aktien (einschließlich eigener Bilder), den Gewinn-/Verlustverlauf, manuell erfasste Werte und Einstellungen über iCloud.
+
+Auf iPhone und iPad
+• Prüfen Sie Ihre Vermögensübersicht mit Widgets für Home- und Sperrbildschirm. Die App unterstützt den Dunkelmodus.
+• Nutzen Sie Grundfunktionen kostenlos oder schalten Sie Pro per Abo oder einmaligem Kauf dauerhaft frei. Mit Pro erfassen Sie unbegrenzt viele Aktien und Vermögenswerte, legen eigene Titel an und importieren oder exportieren Ihre Daten.
+
+Keine Handelsausführung oder Anlageberatung. Kurse, Wechselkurse und Meldungen zu Kapitalmaßnahmen können verzögert oder unvollständig sein.
 
 Nutzungsbedingungen (Apple-Standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Datenschutzerklärung: https://bitlap.org/iAssets/privacy/

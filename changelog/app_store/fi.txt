@@ -1,18 +1,28 @@
 iAssets: Varojen seuranta
 
-Seuraa osakkeita, kryptoa, käteistä ja talletuksia iAssetsissa. Kirjaa kaupat ja osingot, tarkista maksupäivät ja katso varojen kokonaisarvo, jakauma ja tuotto.
+Paljonko osinkoja ja korkoja on odotettavissa tässä kuussa? Näet osakkeet, rahastot, käteisen ja talletukset valitsemassasi valuutassa.
 
-Tärkeimmät ominaisuudet
-• Seuraa eri markkinoiden osakkeita, kirjaa kaupat ja osingot sekä korjaa omistuksia. Omistusten tulos kattaa yhä omistetut osakkeet ja niiden osittaiset myynnit, ei osinkoja; kirjaa myyntitulot erikseen käteisenä. Tarkastele saatavilla olevia osakkeiden jakamis- ja yhdistämisilmoituksia. Vahvista osakemäärän muutos muuttamatta kokonaiskustannusta. Tarkista suljettujen positioiden kaupat ja osingot. Uusi osto kirjataan erikseen. Katso kunkin avoimen position avaamisen jälkeen saadut netto-osingot.
-• Analyysi näyttää omistusjakauman, vuotuiset netto-osingot, tulokalenterin ja osinkohistorian päivämääräsuodattimilla. Julkiset tiedot voivat viivästyä tai puuttua; kirjaa toteutuneet maksut käsin. Tarkista kirjaamattomat osingot ja määräaikaistalletusten korot, katso keskimääräiset kuukausitulot ja vertaa eri vuosien samoja ajanjaksoja.
-• Tarkastele Binancen spot-, futuuri- ja johtavan kaupankävijän varoja vain luku -oikeuksin toimivan API-yhteyden kautta
-• Hallitse käteistä, talletuksia, sijoitustuotteita ja omia luokkia monivaluuttasummilla, tapahtumahistorialla, muutosvertailuilla ja muistiinpanoilla. Näet määräaikaistalletusten keskimääräisen kuukausikoron, kuukausittaiset arviot ja erääntyessä maksettavan koron. Näet osingot ja talletuskorot yhdessä. Aseta eräpäivämuistutuksia, tarkastele varoja valuutoittain ja kokeile, miten valuuttakurssit vaikuttavat kokonaisarvoon.
+Osakkeet, rahastot ja ETF:t
+• Hae osakkeita, rahastoja ja ETF:iä eri markkinoilta. Kirjaa ostot ja myynnit, tarkastele voittoja ja tappioita erillään netto-osingoista ja seuraa osakkeiden jakamisia ja yhdistämisiä. Kaupat ja osingot näkyvät historiassa myös myynnin jälkeen.
 
-Tietosuoja ja käyttö
-• Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella
-• Synkronoi osakkeet (myös omat kuvat), voitto-/tappiohistoria, käsin syötetyt varat ja asetukset iCloudissa. Yritä synkronointia uudelleen tai ratkaise ristiriidat Asetuksissa; kryptopalvelujen tunnistetiedot säilyvät vain laitteessa.
-• Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä
-• Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön. Oppaassa on demosalkku, josta voit poistua milloin tahansa; harjoittelu ei muuta oikeita varojasi.
+Tulokalenteri
+• Vertaa odotettuja osinkoja ja määräaikaistalletusten korkoja itse kirjaamiisi maksuihin. Katso kuukausikeskiarvo ja vertaa samaa jaksoa eri vuosina.
+
+Kryptovarat · Pro
+• Tarkastele Binancen spot-, futuuri- ja johtavan kaupankävijän varoja vain luku -oikeuksin toimivan API-yhteyden kautta.
+
+Varat eri valuutoissa
+• Ryhmittele käteinen, talletukset ja sijoitukset omiin luokkiin. Aseta eräpäivämuistutuksia ja arvioi valuuttakurssien muutosten vaikutusta kokonaisarvoon.
+
+Tietosuoja ja turvallisuus
+• Rekisteröitymistä ei tarvita. Tiedot tallennetaan paikallisesti ja API-avaimet pysyvät laitteellasi. Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella.
+• Synkronoi osakkeet (myös omat kuvat), voitto-/tappiohistoria, käsin syötetyt varat ja asetukset iCloudissa.
+
+iPhone ja iPad
+• Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä. Voit käyttää myös tummaa tilaa.
+• Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön. Pro-versiossa voit kirjata rajattomasti osakkeita ja muita varoja, lisätä omia osakkeita sekä tuoda ja viedä tietoja.
+
+Sovellus ei toteuta toimeksiantoja eikä anna sijoitusneuvoja. Kurssit, valuuttakurssit ja tiedot yhtiötapahtumista voivat viivästyä tai puuttua.
 
 Käyttöehdot (Applen vakio-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Tietosuojakäytäntö: https://bitlap.org/iAssets/privacy/

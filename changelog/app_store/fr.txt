@@ -1,18 +1,28 @@
 iAssets : Portefeuille
 
-Suivez vos actions, cryptos, liquidités et dépôts dans iAssets. Enregistrez vos opérations et dividendes, consultez les échéances et visualisez vos actifs, leur répartition et leurs résultats.
+Quels dividendes et intérêts attendez-vous ce mois-ci ? Retrouvez actions, fonds, liquidités et dépôts dans la devise de votre choix.
 
-Fonctionnalités principales
-• Suivez les actions de plusieurs marchés, les opérations et dividendes, et ajustez vos positions. Le résultat des positions couvre les actions encore détenues, ventes partielles comprises, hors dividendes ; enregistrez séparément les liquidités issues des ventes. Consultez les alertes disponibles de division ou regroupement d’actions. Confirmez le nouveau nombre d’actions sans modifier le coût total. Retrouvez les transactions et dividendes des positions clôturées. Un nouvel achat crée une position distincte. Consultez les dividendes nets reçus depuis l’ouverture de chaque position en cours.
-• Analyse présente la répartition des positions, les dividendes annuels après impôt, un calendrier des revenus et un historique des dividendes, avec filtres de dates. Les données publiques peuvent être retardées ou manquantes ; enregistrez manuellement les versements réels. Repérez les dividendes et intérêts des dépôts à terme non enregistrés, consultez le revenu mensuel moyen et comparez la même période sur plusieurs années.
-• Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule
-• Gérez espèces, dépôts, placements et catégories personnalisées, avec totaux multidevises, historique, comparaison des changements et notes. Consultez les intérêts mensuels moyens, les estimations par mois et les intérêts à l’échéance des dépôts à terme. Retrouvez dividendes et intérêts des dépôts au même endroit. Activez les rappels d’échéance, consultez les avoirs par devise et simulez les variations de change.
+Actions, fonds et ETF
+• Recherchez des actions, fonds et ETF sur plusieurs marchés. Notez vos achats et ventes, distinguez les gains et pertes des dividendes nets et suivez les divisions et regroupements d’actions. Retrouvez vos opérations et dividendes même après la clôture d’une position.
 
-Confidentialité et utilisation
-• Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste
-• Synchronisez les actions (avec leurs images personnalisées), l’historique des gains/pertes, les actifs saisis manuellement et les réglages avec iCloud. Réessayez la synchronisation ou résolvez les conflits dans les réglages ; les identifiants crypto restent sur votre appareil.
-• Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé
-• Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie. Le guide propose un portefeuille de démonstration que vous pouvez quitter à tout moment, sans modifier vos actifs réels.
+Calendrier des revenus
+• Comparez les dividendes et intérêts des dépôts à terme prévus aux montants reçus, à saisir manuellement. Consultez votre moyenne mensuelle et comparez les mêmes périodes d’une année à l’autre.
+
+Cryptomonnaies · Pro
+• Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule.
+
+Patrimoine en plusieurs devises
+• Classez vos liquidités, dépôts et placements. Programmez des rappels d’échéance et simulez l’effet des variations de change sur la valeur de votre patrimoine.
+
+Confidentialité et sécurité
+• Aucune inscription. Les données sont enregistrées sur votre appareil et vos clés API y restent. Verrouillez l’app avec Face ID / Touch ID et masquez les montants d’un geste.
+• Synchronisez les actions (avec leurs images personnalisées), l’historique des gains/pertes, les actifs saisis manuellement et les réglages avec iCloud.
+
+Sur iPhone et iPad
+• Consultez vos actifs avec les widgets de l’écran d’accueil et de l’écran verrouillé. Le mode sombre est également disponible.
+• Utilisez les fonctions de base gratuitement ou débloquez Pro par abonnement ou achat à vie. Pro permet de suivre un nombre illimité de titres et d’actifs, d’ajouter des titres personnalisés et d’importer ou d’exporter vos données.
+
+Aucun ordre exécuté ni conseil en investissement. Les cours, taux de change et avis d’opérations sur titres peuvent être retardés ou incomplets.
 
 Conditions d’utilisation (CLUF standard Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Politique de confidentialité: https://bitlap.org/iAssets/privacy/
