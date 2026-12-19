@@ -109,6 +109,11 @@ void main() {
     expect(amountBounds.left, greaterThan(identityBounds.right));
     expect(amountBounds.top, lessThan(identityBounds.bottom));
     expect(amountBounds.bottom, greaterThan(identityBounds.top));
+    expect(amountBounds.center.dy, closeTo(identityBounds.center.dy, .01));
+    expect(
+      t.getCenter(find.byIcon(Icons.chevron_right)).dy,
+      closeTo(identityBounds.center.dy, .01),
+    );
     final amountTexts = find.descendant(
       of: find.byKey(const ValueKey('closed-card-amounts')),
       matching: find.byWidgetPredicate(

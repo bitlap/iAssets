@@ -532,6 +532,14 @@ void main() {
     final amounts = tester.getRect(find.byType(Table));
     expect(amounts.left, greaterThan(icon.right));
     expect(amounts.center.dy, closeTo(icon.center.dy, .01));
+    expect(icon.width, 40);
+    expect(
+      tester.getCenter(find.byIcon(Icons.chevron_right)).dy,
+      closeTo(icon.center.dy, .01),
+    );
+    final title = tester.getRect(find.text('工资卡'));
+    final subtitle = tester.getRect(find.text('编辑 · 现金'));
+    expect((title.top + subtitle.bottom) / 2, closeTo(icon.center.dy, .01));
     final currency = tester.getRect(find.byType(CurrencyBadge));
     expect(currency.bottom, lessThan(icon.top));
     expect(tester.takeException(), isNull);

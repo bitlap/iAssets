@@ -35,6 +35,7 @@ class GlobalDividendPage extends StatefulWidget {
   final bool embedded;
   final ValueChanged<StockModel>? onHoldings;
   final ValueChanged<String>? onSecurityHoldings;
+  final (StockModel, DividendRecord)? receiptTarget;
 
   const GlobalDividendPage({
     super.key,
@@ -47,6 +48,7 @@ class GlobalDividendPage extends StatefulWidget {
     this.embedded = false,
     this.onHoldings,
     this.onSecurityHoldings,
+    this.receiptTarget,
   });
 
   @override
@@ -73,12 +75,16 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
     final now = DateTime.now();
     if (_years.contains(now.year)) _year = now.year;
     _overview = _calculateOverview();
+    if (widget.receiptTarget case final target?) _showReceipt(target);
   }
 
   @override
   void didUpdateWidget(GlobalDividendPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.closed != widget.closed ||
+    if (widget.receiptTarget != oldWidget.receiptTarget &&
+        widget.receiptTarget != null) {
+      _showReceipt(widget.receiptTarget!);
+    } else if (oldWidget.closed != widget.closed ||
         oldWidget.stocks != widget.stocks ||
         oldWidget.dividendRecords != widget.dividendRecords ||
         oldWidget.operationRecords != widget.operationRecords ||
@@ -149,30 +155,49 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
           : null;
     });
     if (item == null && group.expandable) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final target = _detail.currentContext;
-      if (target != null && target.mounted) {
-        Scrollable.ensureVisible(
-          target,
-          alignment: 0,
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-        );
-      }
-    });
+    _focusSelected();
   }
 
-  /// 日历可能指向同代码已平仓的旧周期，按记录 ID 定位，不按代码猜测。
-  void showReceipt(DividendRecord record) {
-    _applyFilters(record.date.year, null, PositionScope.all);
+  void _focusSelected() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    final target = _detail.currentContext;
+    if (target != null && target.mounted) {
+      Scrollable.ensureVisible(
+        target,
+        alignment: 0,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      );
+    }
+  });
+
+  /// 由页面参数传入，首次挂载及已挂载页面均能定位；离页后仍按原规则重置。
+  /// 除记录 ID 外核对证券、币种和账户，兼容不同账户含相同历史记录 ID。
+  void _showReceipt((StockModel, DividendRecord) target) {
+    final (stock, record) = target;
+    _year = record.date.year;
+    _filterMarket = null;
+    _scope = PositionScope.all;
+    _selected = _expanded = null;
+    _account = null;
+    _overview = _calculateOverview();
     final item = _overview.items
-        .where((i) => i.records.any((r) => r.id == record.id))
+        .where(
+          (i) =>
+              i.stock.securityKey == stock.securityKey &&
+              i.stock.currency == stock.currency &&
+              i.stock.institutionId == stock.institutionId &&
+              i.records.any((r) => r.id == record.id),
+        )
         .firstOrNull;
     if (item != null) {
       final group = DividendGroup.from(
         _overview,
       ).firstWhere((g) => g.items.contains(item));
-      _select(group, item);
+      _selected = group.key;
+      _account = DividendGroup.accountOf(item);
+      _expanded = group.expandable ? group.key : null;
+      _focusSelected();
     }
   }
 

@@ -325,29 +325,31 @@ class _HistoryCard extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: AppLayout.listCardPadding,
-          child: Row(
-            spacing: 4,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppLayout.listItemGap,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppLayout.listItemGap,
-                  children: [
-                    StockCardBadges(stock: s),
-                    Row(
+              StockCardBadges(stock: s),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: AppLayout.listItemGap,
+                children: [
+                  Expanded(
+                    child: Row(
                       spacing: AppLayout.sectionGap,
                       children: [
                         Expanded(flex: 5, child: StockCardIdentity(stock: s)),
                         Expanded(flex: 7, child: amounts),
                       ],
                     ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.chevron_right,
-                size: 18,
-                color: AppColors.textSecondary,
+                  ),
+                  Icon(
+                    Icons.chevron_right,
+                    size: 18,
+                    color: AppColors.textSecondary,
+                  ),
+                ],
               ),
             ],
           ),

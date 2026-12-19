@@ -79,9 +79,10 @@ class _ActivityIdentity extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = item.asset.institutionId;
     final bank = Institution.find(id);
-    final size = detail ? 40.0 : 36.0;
+    const size = StockColumns.logoWidth;
     final body = Row(
-      spacing: 8,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: StockColumns.logoGap,
       children: [
         if (bank != null)
           InstitutionIcon(bank, size: size)
@@ -107,6 +108,7 @@ class _ActivityIdentity extends StatelessWidget {
           ),
         Expanded(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppLayout.listItemGap,
             children: [
@@ -129,11 +131,12 @@ class _ActivityIdentity extends StatelessWidget {
       ],
     );
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppLayout.listItemGap,
       children: [
         Row(
-          spacing: 6,
+          spacing: AppLayout.sectionGap,
           children: [
             CurrencyBadge(item.asset.currency),
             if (id != null)
@@ -152,6 +155,20 @@ class _ActivityIdentity extends StatelessWidget {
         else
           LayoutBuilder(
             builder: (context, box) {
+              // 箭头跟随图标所在内容行居中，不计入上方机构行的高度。
+              Widget withArrow(Widget child) => Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: AppLayout.listItemGap,
+                children: [
+                  Expanded(child: child),
+                  Icon(
+                    Icons.chevron_right,
+                    size: 18,
+                    color: AppColors.textSecondary,
+                  ),
+                ],
+              );
+              final width = box.maxWidth - 18 - AppLayout.listItemGap;
               final scaler = MediaQuery.textScalerOf(context);
               double amountWidth = 0;
               for (final value in [
@@ -172,21 +189,23 @@ class _ActivityIdentity extends StatelessWidget {
                 }
                 painter.dispose();
               }
-              if (box.maxWidth < scaler.scale(290) ||
-                  amountWidth >
-                      (box.maxWidth - AppLayout.sectionGap) * 7 / 12 * .6) {
+              if (width < scaler.scale(290) ||
+                  amountWidth > (width - AppLayout.sectionGap) * 7 / 12 * .6) {
                 return Column(
+                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: AppLayout.listItemGap,
-                  children: [body, trailing!],
+                  children: [withArrow(body), trailing!],
                 );
               }
-              return Row(
-                spacing: AppLayout.sectionGap,
-                children: [
-                  Expanded(flex: 5, child: body),
-                  Expanded(flex: 7, child: trailing!),
-                ],
+              return withArrow(
+                Row(
+                  spacing: AppLayout.sectionGap,
+                  children: [
+                    Expanded(flex: 5, child: body),
+                    Expanded(flex: 7, child: trailing!),
+                  ],
+                ),
               );
             },
           ),
@@ -318,20 +337,7 @@ class AssetActivityCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: AppLayout.listCardPadding,
-          child: Row(
-            spacing: 4,
-            children: [
-              Expanded(child: identity),
-              Icon(
-                Icons.chevron_right,
-                size: 18,
-                color: AppColors.textSecondary,
-              ),
-            ],
-          ),
-        ),
+        child: Padding(padding: AppLayout.listCardPadding, child: identity),
       ),
     );
   }

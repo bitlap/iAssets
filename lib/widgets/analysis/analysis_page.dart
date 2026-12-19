@@ -116,6 +116,7 @@ class AnalysisPageState extends State<AnalysisPage>
   final _holdingDetail = GlobalKey();
   final _holdingSelection = GlobalKey();
   var _dividendPage = GlobalKey<GlobalDividendPageState>();
+  (StockModel, DividendRecord)? _receiptTarget;
   final _plans = <String, MaturityPlan>{};
   IncomeSource _annualSource = IncomeSource.all;
   IncomeRange _upcomingRange = IncomeRange.initial;
@@ -251,6 +252,7 @@ class AnalysisPageState extends State<AnalysisPage>
       case 3:
         // 股息页与筛选标题各自维护选择和展开状态，重新按现有记录计算默认年份。
         _dividendPage = GlobalKey<GlobalDividendPageState>();
+        _receiptTarget = null;
     }
   }
 
@@ -486,6 +488,7 @@ class AnalysisPageState extends State<AnalysisPage>
         if (index == 3) {
           return GlobalDividendPage(
             key: _dividendPage,
+            receiptTarget: _receiptTarget,
             onHoldings: (stock) =>
                 _showHoldings(stock.securityKey, stock.positionKey),
             onSecurityHoldings: _showHoldings,
@@ -1444,70 +1447,43 @@ class AnalysisPageState extends State<AnalysisPage>
     height: size,
     decoration: BoxDecoration(color: color, shape: BoxShape.circle),
   );
-  Widget _recordCard(StockModel stock, DividendRecord row) => _panel(
-    Column(
-      spacing: AppLayout.listItemGap,
-      children: [
-        StockDetailRow(
-          stock: stock,
-          trailing: SensitiveText(
-            _money(row.afterTaxAmount, row.currency),
-            style: TextStyles.subtitle.copyWith(color: AppColors.warning),
-          ),
-        ),
-        InkWell(
-          key: ValueKey('calendar-receipt-${row.id}'),
-          onTap: () {
-            _pages.jumpToPage(3);
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              _dividendPage.currentState?.showReceipt(row);
-            });
-          },
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
-            child: Row(
-              spacing: 8,
-              children: [
-                Expanded(
-                  child: Wrap(
-                    spacing: 6,
-                    children: [
-                      Text(
-                        L10n.t('analysisReceived'),
-                        style: TextStyles.body13Grey,
+  Widget _recordCard(StockModel stock, DividendRecord row) => Semantics(
+    button: true,
+    label:
+        '${L10n.t('analysisReceived')} ${_date(row.date)} · ${L10n.t('dividendOverviewTitle')}',
+    child: InkWell(
+      key: ValueKey('calendar-receipt-${row.id}'),
+      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
+      onTap: () {
+        setState(() => _receiptTarget = (stock, row));
+        _pages.jumpToPage(3);
+      },
+      child: _panel(
+        Row(
+          children: [
+            Expanded(
+              child: StockDetailRow(
+                stock: stock,
+                trailing: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  spacing: AppLayout.listItemGap,
+                  children: [
+                    SensitiveText(
+                      _money(row.afterTaxAmount, row.currency),
+                      style: TextStyles.subtitle.copyWith(
+                        color: AppColors.warning,
                       ),
-                      Text(_date(row.date), style: TextStyles.body13Grey),
-                    ],
-                  ),
-                ),
-                Flexible(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            L10n.t('dividendOverviewTitle'),
-                            style: TextStyles.body13Bold.copyWith(
-                              color: AppColors.accent,
-                            ),
-                          ),
-                        ),
-                        Icon(
-                          Icons.chevron_right,
-                          size: 16,
-                          color: AppColors.accent,
-                        ),
-                      ],
                     ),
-                  ),
+                    Text(_date(row.date), style: TextStyles.caption),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
+            Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary),
+          ],
         ),
-      ],
+      ),
     ),
   );
   Widget _announcementCard(StockModel stock, DividendAnnouncement row) {
