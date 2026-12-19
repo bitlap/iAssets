@@ -1,12 +1,12 @@
-import '../stock/trading_account.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/stock_model.dart';
 import '../../utils/market_util.dart';
-import '../common/detail_panel.dart';
-import 'stock_logo.dart';
+import '../common/app_ui.dart';
+import 'stock_card_identity.dart';
+import 'trading_account.dart';
 
-/// 收入日历与持仓股息的股票图标、名称和市场信息使用相同布局。
+/// 收入日历、持仓股息和试算共用与股票卡片一致的图标、名称和代码布局。
 class StockDetailRow extends StatelessWidget {
   final StockModel stock;
   final Widget trailing;
@@ -18,25 +18,35 @@ class StockDetailRow extends StatelessWidget {
     required this.trailing,
   });
 
-  static Widget icon(StockModel stock) => SizedBox.square(
-    dimension: 34,
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(9),
-      child: StockLogo(stock: stock),
-    ),
-  );
+  static Widget icon(StockModel stock) => StockCardIdentity.logo(stock);
 
   @override
   Widget build(BuildContext context) {
     final market =
         '${stock.symbol} · ${MarketUtil.marketLabel(stock.marketType)}';
-    return DetailSummaryRow(
-      leading: icon(stock),
-      title: accountCount == null
-          ? stock.companyName
-          : '${stock.companyName} ($accountCount)',
-      subtitle: accountCount == null ? withAccount(market, stock) : market,
-      trailing: trailing,
+    return LayoutBuilder(
+      builder: (context, box) => Row(
+        spacing: AppLayout.sectionGap,
+        children: [
+          Expanded(
+            child: StockCardIdentity(
+              stock: stock,
+              title: accountCount == null
+                  ? stock.companyName
+                  : '${stock.companyName} ($accountCount)',
+              subtitle: accountCount == null
+                  ? withAccount(market, stock)
+                  : market,
+            ),
+          ),
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: (box.maxWidth - AppLayout.sectionGap) / 2,
+            ),
+            child: trailing,
+          ),
+        ],
+      ),
     );
   }
 }

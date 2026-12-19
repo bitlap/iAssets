@@ -98,6 +98,17 @@ class _CompanyActionCarouselState extends State<CompanyActionCarousel> {
             ? math.max(title.height, date.height)
             : title.height + AppLayout.listItemGap + date.height;
         height = math.max(height, padding.vertical + lines);
+      } else if (item.split != null) {
+        // 拆合股无前置图标，标题和时间优先同排，放不下时再换行。
+        final available = width - 20 - 8 - (item.onDismiss != null ? 48 : 18);
+        final style = TextStyles.body13.copyWith(fontWeight: FontWeight.w600);
+        final title = measure(item.title, style, available);
+        final subtitle = measure(item.subtitle, TextStyles.caption, available);
+        final lines =
+            title.width + AppLayout.sectionGap + subtitle.width <= available
+            ? math.max(title.height, subtitle.height)
+            : title.height + AppLayout.listItemGap + subtitle.height;
+        height = math.max(height, 16 + lines);
       } else {
         final title = measure(
           item.title,

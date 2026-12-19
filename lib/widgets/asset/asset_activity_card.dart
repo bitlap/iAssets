@@ -114,7 +114,7 @@ class _ActivityIdentity extends StatelessWidget {
             children: [
               Text(
                 _assetName(item.data),
-                style: TextStyles.subtitle,
+                style: TextStyles.subtitle.copyWith(height: 1.2),
                 maxLines: detail ? null : 2,
                 overflow: detail ? null : TextOverflow.ellipsis,
               ),
@@ -130,85 +130,54 @@ class _ActivityIdentity extends StatelessWidget {
         ),
       ],
     );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppLayout.listItemGap,
-      children: [
-        Row(
+    if (trailing == null) return body;
+    final content = LayoutBuilder(
+      builder: (context, box) {
+        final width = box.maxWidth;
+        final scaler = MediaQuery.textScalerOf(context);
+        double amountWidth = 0;
+        for (final value in [
+          item.amount(item.asset),
+          if (item.before != null) item.amount(item.before!),
+          if (item.delta != null) item.delta!,
+        ]) {
+          final painter = TextPainter(
+            text: TextSpan(
+              text: value,
+              style: SensitiveText.numberStyle(TextStyles.body13Bold),
+            ),
+            textDirection: Directionality.of(context),
+            textScaler: scaler,
+          )..layout();
+          if (painter.width > amountWidth) {
+            amountWidth = painter.width;
+          }
+          painter.dispose();
+        }
+        if (width < scaler.scale(290) ||
+            amountWidth > (width - AppLayout.sectionGap) * 7 / 12 * .6) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppLayout.listItemGap,
+            children: [body, trailing!],
+          );
+        }
+        return Row(
           spacing: AppLayout.sectionGap,
           children: [
-            CurrencyBadge(item.asset.currency),
-            if (id != null)
-              Expanded(
-                child: Text(
-                  Institution.label(id),
-                  style: TextStyles.caption,
-                  maxLines: detail ? null : 2,
-                  overflow: detail ? null : TextOverflow.ellipsis,
-                ),
-              ),
+            Expanded(flex: 5, child: body),
+            Expanded(flex: 7, child: trailing!),
           ],
-        ),
-        if (trailing == null)
-          body
-        else
-          LayoutBuilder(
-            builder: (context, box) {
-              // 箭头跟随图标所在内容行居中，不计入上方机构行的高度。
-              Widget withArrow(Widget child) => Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                spacing: AppLayout.listItemGap,
-                children: [
-                  Expanded(child: child),
-                  Icon(
-                    Icons.chevron_right,
-                    size: 18,
-                    color: AppColors.textSecondary,
-                  ),
-                ],
-              );
-              final width = box.maxWidth - 18 - AppLayout.listItemGap;
-              final scaler = MediaQuery.textScalerOf(context);
-              double amountWidth = 0;
-              for (final value in [
-                item.amount(item.asset),
-                if (item.before != null) item.amount(item.before!),
-                if (item.delta != null) item.delta!,
-              ]) {
-                final painter = TextPainter(
-                  text: TextSpan(
-                    text: value,
-                    style: SensitiveText.numberStyle(TextStyles.body13Bold),
-                  ),
-                  textDirection: Directionality.of(context),
-                  textScaler: scaler,
-                )..layout();
-                if (painter.width > amountWidth) {
-                  amountWidth = painter.width;
-                }
-                painter.dispose();
-              }
-              if (width < scaler.scale(290) ||
-                  amountWidth > (width - AppLayout.sectionGap) * 7 / 12 * .6) {
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppLayout.listItemGap,
-                  children: [withArrow(body), trailing!],
-                );
-              }
-              return withArrow(
-                Row(
-                  spacing: AppLayout.sectionGap,
-                  children: [
-                    Expanded(flex: 5, child: body),
-                    Expanded(flex: 7, child: trailing!),
-                  ],
-                ),
-              );
-            },
-          ),
+        );
+      },
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: AppLayout.listItemGap,
+      children: [
+        Expanded(child: content),
+        Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary),
       ],
     );
   }

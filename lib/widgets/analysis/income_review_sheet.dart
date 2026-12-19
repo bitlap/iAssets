@@ -14,23 +14,20 @@ typedef IncomeReviewItem = ({
   DateTime date,
   IncomeSource source,
   WidgetBuilder row,
-  VoidCallback open,
+  Future<void> Function() open,
 });
 
 Future<void> showIncomeReview(
   BuildContext context,
-  List<IncomeReviewItem> items,
+  List<IncomeReviewItem> Function() items,
   DateTime today,
-) async {
-  final selected = await showAppBottomSheet<IncomeReviewItem>(
-    context: context,
-    builder: (_) => _ReviewSheet(items, today),
-  );
-  if (context.mounted) selected?.open();
-}
+) => showAppBottomSheet<void>(
+  context: context,
+  builder: (_) => _ReviewSheet(items, today),
+);
 
 class _ReviewSheet extends StatefulWidget {
-  final List<IncomeReviewItem> items;
+  final List<IncomeReviewItem> Function() items;
   final DateTime today;
   const _ReviewSheet(this.items, this.today);
 
@@ -42,9 +39,15 @@ class _ReviewSheetState extends State<_ReviewSheet> {
   IncomeSource source = IncomeSource.all;
   IncomeRange range = IncomeRange.initial;
 
+  Future<void> _open(IncomeReviewItem item) async {
+    await item.open();
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
-    final rows = widget.items
+    final rows = widget
+        .items()
         .where(
           (item) =>
               (source == IncomeSource.all || source == item.source) &&
@@ -66,13 +69,14 @@ class _ReviewSheetState extends State<_ReviewSheet> {
       ),
       note: L10n.t('incomeReviewHint'),
       empty: EmptyStateWidget(
-        icon: Icons.event_available_outlined,
+        icon: Icons.fact_check_outlined,
         title: L10n.t('incomeReviewEmpty'),
       ),
       listKey: ValueKey((source, range)),
       itemCount: rows.length,
       itemBuilder: (context, index) => rows[index].row(context),
-      onItemTap: (index) => Navigator.pop(context, rows[index]),
+      // 打开详情后保留待核对弹窗，便于返回后继续点开其他记录。
+      onItemTap: (index) => _open(rows[index]),
     );
   }
 }

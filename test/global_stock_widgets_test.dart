@@ -322,11 +322,7 @@ void main() {
             await tester.tap(find.text(code));
             await tester.pumpAndSettle();
             final inputs = find.byType(TextField);
-            final marketInfo = tester.widget<Text>(
-              find.byKey(const ValueKey('entry-market')),
-            );
-            expect(marketInfo.style!.color, StockStyle.marketColor(entry.key));
-            expect(find.text(currency), findsOneWidget);
+            expect(find.text(currency), findsNothing);
             expect(
               tester.widget<TextField>(inputs.at(1)).controller!.text,
               '10',

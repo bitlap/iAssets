@@ -330,9 +330,8 @@ class StockDetails extends StatelessWidget {
     final totalCost = stats.netCost;
     return [
       const SizedBox(height: AppLayout.listItemGap),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Row(
+      _buildDetailPanel(
+        Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Expanded(
@@ -354,16 +353,8 @@ class StockDetails extends StatelessWidget {
         ),
       ),
       const SizedBox(height: AppLayout.listItemGap),
-      Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: AppLayout.sectionGap,
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceMuted,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(
+      _buildDetailPanel(
+        Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Expanded(
@@ -409,6 +400,20 @@ class StockDetails extends StatelessWidget {
       ),
       const SizedBox(height: AppLayout.listItemGap),
     ];
+  }
+
+  Widget _buildDetailPanel(Widget child) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: AppLayout.sectionGap,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: child,
+    );
   }
 
   Widget _buildDetailMetric({

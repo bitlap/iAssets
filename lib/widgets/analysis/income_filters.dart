@@ -65,6 +65,49 @@ Widget _incomeSourceMenu({
   ),
 );
 
+String incomeRangePeriod(
+  DateTime today,
+  IncomeRange range, {
+  required bool past,
+}) {
+  final format = DateFormat.yMd(L10n.intlLocale);
+  String day(int offset) =>
+      format.format(DateUtils.addDaysToDate(today, offset));
+  final days = range.days;
+  if (days == null) return past ? '≤ ${day(-1)}' : '≥ ${day(0)}';
+  return past ? '${day(-days)} – ${day(-1)}' : '${day(0)} – ${day(days - 1)}';
+}
+
+/// 后续日程时间选项，位于「后续日程」标题下方。
+class IncomeRangePills extends StatelessWidget {
+  const IncomeRangePills({
+    super.key,
+    required this.prefix,
+    required this.range,
+    required this.onChanged,
+  });
+  final String prefix;
+  final IncomeRange range;
+  final ValueChanged<IncomeRange> onChanged;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(
+      spacing: AppLayout.sectionGap,
+      children: [
+        for (final option in IncomeRange.values)
+          FilterPill(
+            key: ValueKey('$prefix-range-${option.days ?? 'all'}'),
+            label: option.label,
+            selected: range == option,
+            onTap: () => onChanged(option),
+          ),
+      ],
+    ),
+  );
+}
+
 /// 两处共用时间选项。待核对截至昨天，后续日程从今天开始。
 class IncomeRangeFilters extends StatelessWidget {
   const IncomeRangeFilters({
@@ -75,6 +118,8 @@ class IncomeRangeFilters extends StatelessWidget {
     required this.past,
     required this.source,
     required this.onSourceChanged,
+    this.showRanges = true,
+    this.showPeriod = true,
   });
   final DateTime today;
   final IncomeRange range;
@@ -82,55 +127,40 @@ class IncomeRangeFilters extends StatelessWidget {
   final bool past;
   final IncomeSource source;
   final ValueChanged<IncomeSource> onSourceChanged;
+  final bool showRanges;
+  final bool showPeriod;
 
   @override
   Widget build(BuildContext context) {
     final prefix = past ? 'income-review' : 'upcoming';
-    final format = DateFormat.yMd(L10n.intlLocale);
-    String day(int offset) =>
-        format.format(DateUtils.addDaysToDate(today, offset));
-    final days = range.days;
-    final dates = days == null
-        ? (past ? '≤ ${day(-1)}' : '≥ ${day(0)}')
-        : (past
-              ? '${day(-days)} – ${day(-1)}'
-              : '${day(0)} – ${day(days - 1)}');
+    final dates = incomeRangePeriod(today, range, past: past);
     // 日期和菜单可分行。大字或长译文换行时仍与上下内容留出最小间距。
     final period = Padding(
       padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionGap),
       child: Text(dates, style: TextStyles.caption),
     );
+    final sourceMenu = _incomeSourceMenu(
+      key: ValueKey(past ? 'income-review-source' : 'income-filter'),
+      source: source,
+      onSelected: onSourceChanged,
+    );
+    if (!showRanges && !showPeriod) {
+      return Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: sourceMenu,
+      );
+    }
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            spacing: AppLayout.sectionGap,
-            children: [
-              for (final option in IncomeRange.values)
-                FilterPill(
-                  key: ValueKey('$prefix-range-${option.days ?? 'all'}'),
-                  label: option.label,
-                  selected: range == option,
-                  onTap: () => onChanged(option),
-                ),
-            ],
-          ),
-        ),
+        if (showRanges)
+          IncomeRangePills(prefix: prefix, range: range, onChanged: onChanged),
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: AppLayout.sectionGap,
-          children: [
-            period,
-            _incomeSourceMenu(
-              key: ValueKey(past ? 'income-review-source' : 'income-filter'),
-              source: source,
-              onSelected: onSourceChanged,
-            ),
-          ],
+          children: [if (showPeriod) period, sourceMenu],
         ),
       ],
     );

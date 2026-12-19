@@ -196,7 +196,9 @@ class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
           if (items.isEmpty)
             SliverEmptyState(
               child: EmptyStateWidget(
-                icon: Icons.history,
+                icon: all.isEmpty
+                    ? Icons.archive_outlined
+                    : Icons.search_off_outlined,
                 title: L10n.t(all.isEmpty ? 'closedEmpty' : 'searchNotFound'),
                 subtitle: all.isEmpty ? L10n.t('closedLegacy') : null,
               ),
@@ -325,31 +327,31 @@ class _HistoryCard extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: AppLayout.listCardPadding,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             spacing: AppLayout.listItemGap,
             children: [
-              StockCardBadges(stock: s),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                spacing: AppLayout.listItemGap,
-                children: [
-                  Expanded(
-                    child: Row(
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppLayout.listItemGap,
+                  children: [
+                    StockCardBadges(stock: s),
+                    Row(
                       spacing: AppLayout.sectionGap,
                       children: [
                         Expanded(flex: 5, child: StockCardIdentity(stock: s)),
                         Expanded(flex: 7, child: amounts),
                       ],
                     ),
-                  ),
-                  Icon(
-                    Icons.chevron_right,
-                    size: 18,
-                    color: AppColors.textSecondary,
-                  ),
-                ],
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right,
+                size: 18,
+                color: AppColors.textSecondary,
               ),
             ],
           ),
@@ -529,7 +531,7 @@ class _DetailState extends State<_Detail> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
           children: [
-            StockEntryHeader(stock: s, showShares: false, showAccount: false),
+            StockEntryHeader(stock: s, showShares: false),
             const SizedBox(height: AppLayout.sectionGap),
             Container(
               decoration: BoxDecoration(

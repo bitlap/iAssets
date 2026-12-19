@@ -19,6 +19,7 @@ import 'package:assets/services/privacy_service.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
+import 'package:assets/widgets/dividend/dividend_announcement_sheet.dart';
 import 'package:assets/widgets/dividend/dividend_header.dart';
 import 'package:assets/widgets/common/app_option_tile.dart';
 import 'package:assets/widgets/common/app_colors.dart';
@@ -32,6 +33,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart' show DateFormat;
 import 'support/core_fixtures.dart';
 
 class FixtureDividendService extends DividendAnnouncementService {
@@ -282,12 +284,18 @@ void main() {
       find.descendant(of: sheet, matching: find.byType(StockEntryHeader)),
     );
     expect(entryHeader.stock.positionKey, second.positionKey);
-    expect(entryHeader.showAccount, isTrue);
-    expect(inside(accountName(second.institutionId)), findsOneWidget);
+    expect(inside(second.companyName), findsOneWidget);
+    expect(inside(second.symbol), findsWidgets);
+    expect(inside(accountName(second.institutionId)), findsNothing);
+    expect(find.byKey(const ValueKey('entry-market')), findsNothing);
     await tap(find.widgetWithText(FilledButton, L10n.t('analysisRegister')));
     expect(receipts.keys, [second.positionKey]);
     expect(receipts[second.positionKey]!.single.announcementId, event.id);
     expect(receipts[second.positionKey]!.single.shares, 20);
+    // 登记完成后回到仍打开的待核对弹窗，手动关闭后再刷新页面。
+    expect(find.byType(AppFormSheet), findsOneWidget);
+    await tap(find.byIcon(Icons.close).hitTestable().last);
+    expect(find.byType(AppFormSheet), findsNothing);
     await load();
     expect(
       find.descendant(of: entry, matching: find.text('1 笔')),
@@ -431,13 +439,18 @@ void main() {
       tester.getTopRight(source).dx,
       closeTo(tester.getTopRight(range).dx, .01),
     );
-    final panel = find
-        .descendant(of: sheet, matching: find.byType(DetailPanel))
+    final list = find.descendant(of: sheet, matching: find.byType(ListView));
+    Finder firstCard() => find
+        .ancestor(
+          of: find.byType(DetailSummaryRow).first,
+          matching: find.byType(DecoratedBox),
+        )
         .first;
     void checkNote() {
       final note = find.widgetWithText(DetailNote, L10n.t('incomeReviewHint'));
       expect(note, findsOneWidget);
-      final card = tester.getRect(panel);
+      final sheetRect = tester.getRect(sheet);
+      final listRect = tester.getRect(list);
       final controls = tester.getRect(source);
       final buttonsBottom = tester.getBottomLeft(buttons.first).dy;
       final date = tester.getRect(
@@ -445,22 +458,40 @@ void main() {
       );
       expect(controls.height, greaterThanOrEqualTo(44));
       expect(controls.center.dy, closeTo(date.center.dy, .01));
-      expect(date.top - buttonsBottom, closeTo(card.top - date.bottom, .01));
-      expect(date.left, closeTo(card.left, .01));
-      expect(controls.right, closeTo(card.right, .01));
+      expect(
+        date.top - buttonsBottom,
+        closeTo(listRect.top - date.bottom, .01),
+      );
+      expect(date.left, closeTo(sheetRect.left + AppFormSpacing.inset, .01));
+      expect(
+        controls.right,
+        closeTo(sheetRect.right - AppFormSpacing.inset, .01),
+      );
+      // 每条记录是带边框的圆角卡片，左右各留 12 点，与交易记录一致。
+      final card = tester.getRect(firstCard());
+      final decoration =
+          tester.widget<DecoratedBox>(firstCard()).decoration as BoxDecoration;
+      expect(decoration.color, AppColors.surface);
+      expect(
+        decoration.borderRadius,
+        BorderRadius.circular(AppLayout.cardRadius),
+      );
+      expect(decoration.border, isNotNull);
+      expect(card.left, closeTo(sheetRect.left + 12, .01));
+      expect(card.right, closeTo(sheetRect.right - 12, .01));
       final bounds = tester.getRect(note);
-      expect(bounds.top - card.bottom, closeTo(AppLayout.sectionGap, .01));
-      expect(bounds.left, card.left);
-      expect(bounds.right, card.right);
-      expect(bounds.bottom, lessThan(tester.getRect(sheet).bottom));
+      expect(bounds.top - listRect.bottom, closeTo(AppLayout.sectionGap, .01));
+      expect(bounds.left, closeTo(sheetRect.left + AppFormSpacing.inset, .01));
+      expect(
+        bounds.right,
+        closeTo(sheetRect.right - AppFormSpacing.inset, .01),
+      );
+      expect(bounds.bottom, lessThan(sheetRect.bottom));
     }
 
     checkNote();
     final top = tester.getTopLeft(source);
-    await tester.drag(
-      find.descendant(of: sheet, matching: find.byType(ListView)),
-      const Offset(0, -380),
-    );
+    await tester.drag(list, const Offset(0, -380));
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(source), top);
     checkNote();
@@ -475,18 +506,23 @@ void main() {
       find.descendant(of: sheet, matching: find.text('TEST company')),
       findsOneWidget,
     );
+    // 列表内不绘制分隔线，仅保留标题栏下方的一条。
+    expect(
+      find.descendant(of: sheet, matching: find.byType(AppDivider)),
+      findsOneWidget,
+    );
     // 从待核对列表进入派息详情，标题栏、关闭按钮和正文卡片使用相同基准。
     final close = find.byIcon(Icons.close).hitTestable().last;
     final divider = find
         .descendant(of: sheet, matching: find.byType(AppDivider))
         .first;
     final reviewBounds = tester.getRect(sheet);
-    final card = tester.getRect(panel);
+    final card = tester.getRect(firstCard());
     final headerHeight = tester.getRect(divider).top - reviewBounds.top;
     final closeOffset = tester.getCenter(close) - reviewBounds.topLeft;
     expect(tester.widget<AppFormSheet>(sheet).showHeaderDivider, isTrue);
-    expect(card.left - reviewBounds.left, AppFormSpacing.inset);
-    expect(reviewBounds.right - card.right, AppFormSpacing.inset);
+    expect(card.left - reviewBounds.left, 12);
+    expect(reviewBounds.right - card.right, 12);
     expect(
       tester.getCenter(find.text(L10n.t('incomeReviewTitle')).hitTestable()).dx,
       reviewBounds.center.dx,
@@ -496,17 +532,57 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text(L10n.t('analysisDetails')).hitTestable(), findsOneWidget);
-    final detailBounds = tester.getRect(sheet);
+    // 打开详情后待核对弹窗保持在下层，不被关闭。
+    expect(find.byType(AppFormSheet), findsNWidgets(2));
+    final detailSheet = find.byType(AppFormSheet).last;
+    final detailBounds = tester.getRect(detailSheet);
     expect(
-      tester.getRect(divider).top - detailBounds.top,
+      tester
+              .getRect(
+                find
+                    .descendant(
+                      of: detailSheet,
+                      matching: find.byType(AppDivider),
+                    )
+                    .first,
+              )
+              .top -
+          detailBounds.top,
       closeTo(headerHeight, .01),
     );
     expect(tester.getCenter(close) - detailBounds.topLeft, closeOffset);
-    expect(tester.getRect(panel).left, card.left);
-    expect(tester.getRect(panel).right, card.right);
+    final detailPanel = find
+        .descendant(of: detailSheet, matching: find.byType(DetailPanel))
+        .first;
+    expect(
+      tester.getRect(detailPanel).left,
+      detailBounds.left + AppFormSpacing.inset,
+    );
+    expect(
+      tester.getRect(detailPanel).right,
+      detailBounds.right - AppFormSpacing.inset,
+    );
     await tester.tap(close);
     await tester.pumpAndSettle();
-    expect(sheet, findsNothing);
+    expect(find.byType(AppFormSheet), findsOneWidget);
+    expect(find.text(L10n.t('analysisDetails')), findsNothing);
+    expect(
+      find.text(L10n.t('incomeReviewTitle')).hitTestable(),
+      findsOneWidget,
+    );
+    // 返回后可以继续点开同一条或其他记录查看详情。
+    await tester.tap(
+      find.descendant(of: sheet, matching: find.text('TEST company')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(AppFormSheet), findsNWidgets(2));
+    expect(find.text(L10n.t('analysisDetails')).hitTestable(), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close).hitTestable().last);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppFormSheet), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close).hitTestable().last);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppFormSheet), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await drainTestStorage(tester);
   });
@@ -607,6 +683,128 @@ void main() {
       ),
       findsNothing,
     );
+    await tester.pumpWidget(const SizedBox());
+    await drainTestStorage(tester);
+  });
+  testWidgets('手机窄屏年度统计点按月份显示到账明细，记录卡片与公告卡片结构一致', (tester) async {
+    L10n.applyLanguage('zh');
+    addTearDown(() => L10n.applyLanguage('zh'));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 1000);
+    addTearDown(tester.view.reset);
+    final now = DateTime.now();
+    final year = now.year - 1;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            active: true,
+            stocks: [stock(custom: true)],
+            dividends: {
+              'TEST': [dividend(date: DateTime(year, 1, 1), amount: 10)],
+            },
+            operations: const {},
+            currency: 'USD',
+            onRegister: (_, _) {},
+            onCurrencyChanged: (_) {},
+            loadTerms: () async => const [],
+            service: FixtureDividendService(
+              DividendAnnouncement(
+                symbol: 'TEST',
+                source: '',
+                sourceUrl: '',
+                fetchedAt: now,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await drainTestStorage(tester);
+    await tester.tap(
+      find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
+    );
+    await tester.pumpAndSettle();
+    tester
+        .widget<AppFilterDropdown<int>>(find.byType(AppFilterDropdown<int>))
+        .onChanged(year);
+    await tester.pumpAndSettle();
+    expect(find.text('1月到账明细'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('monthly-bar-0')));
+    await tester.pumpAndSettle();
+    expect(find.text('1月到账明细'), findsOneWidget);
+    expect(find.text(L10n.t('analysisAfterTaxReceived')), findsOneWidget);
+    expect(find.text(L10n.t('dividendReceivedAmount')), findsNothing);
+    expect(find.text(L10n.t('analysisDetails')), findsNothing);
+    expect(find.text(r'$90.00'), findsWidgets);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await drainTestStorage(tester);
+  });
+  testWidgets('日历已到账记录关联公告时打开同一份派息详情', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 1200);
+    addTearDown(tester.view.reset);
+    final today = DateUtils.dateOnly(DateTime.now());
+    final event = DividendAnnouncement(
+      symbol: 'TEST',
+      source: 'Nasdaq',
+      sourceUrl: 'https://www.nasdaq.com/',
+      fetchedAt: today,
+      paymentDate: today,
+      declaredDate: today,
+      amount: 1,
+      currency: 'USD',
+    );
+    final service = FixtureDividendService(event);
+    addTearDown(service.dispose);
+    final record = DividendRecord(
+      date: today,
+      amount: 1,
+      shares: 10,
+      taxRate: .1,
+      currency: 'USD',
+      announcementId: event.id,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            stocks: [stock()],
+            dividends: {
+              'TEST': [record],
+            },
+            operations: const {},
+            currency: 'USD',
+            active: true,
+            service: service,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await drainTestStorage(tester);
+    final card = find.byKey(ValueKey('calendar-receipt-${record.id}'));
+    await tester.ensureVisible(card);
+    await tester.pumpAndSettle();
+    await tester.tap(card);
+    await tester.pumpAndSettle();
+    final sheet = find.byType(DividendAnnouncementSheet);
+    expect(sheet, findsOneWidget);
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.widgetWithText(FilledButton, L10n.t('analysisRecorded')),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.byIcon(Icons.close).last);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppFormSheet), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await drainTestStorage(tester);
   });
@@ -859,13 +1057,25 @@ void main() {
         }
 
         if (size.height > 1200) {
-          final heading = find.text(L10n.t('analysisUpcoming'));
-          checkCenter(heading, 'profitNoData', 'analysisDataNotice');
+          final today = DateUtils.dateOnly(DateTime.now());
+          final format = DateFormat.yMd(L10n.intlLocale);
+          String period(int? days) => days == null
+              ? '≥ ${format.format(today)}'
+              : '${format.format(today)} – ${format.format(DateUtils.addDaysToDate(today, days - 1))}';
+          checkCenter(
+            find.text(period(30)),
+            'profitNoData',
+            'analysisDataNotice',
+          );
           final all = find.byKey(const ValueKey('upcoming-range-all'));
           await tester.tap(all);
           await tester.pumpAndSettle();
           expect(tester.widget<FilterPill>(all).selected, isTrue);
-          checkCenter(heading, 'profitNoData', 'analysisDataNotice');
+          checkCenter(
+            find.text(period(null)),
+            'profitNoData',
+            'analysisDataNotice',
+          );
           expect(find.text(L10n.t('analysisNoEvents')), findsOneWidget);
         }
         final tab = find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual'));
@@ -929,7 +1139,7 @@ void main() {
         );
         expect(
           tester.widget<EmptyStateWidget>(empty).icon,
-          Icons.payments_outlined,
+          Icons.bar_chart_outlined,
         );
         final row = find.descendant(of: empty, matching: find.byType(Row));
         expect(
@@ -1336,13 +1546,18 @@ void main() {
     }
 
     final period = find.text('${day(0)} – ${day(29)}');
+    final heading = find.text(L10n.t('analysisUpcoming'));
     expect(
       tester.getBottomLeft(rangeButtons.first).dy,
       lessThan(tester.getTopLeft(period).dy),
     );
     expect(
-      tester.getCenter(period).dy,
-      closeTo(tester.getCenter(source).dy, 1),
+      tester.getBottomLeft(source).dy,
+      lessThan(tester.getTopLeft(heading).dy),
+    );
+    expect(
+      tester.getBottomLeft(heading).dy,
+      lessThan(tester.getTopLeft(rangeButtons.first).dy),
     );
     expect(tester.getCenter(period).dx, lessThan(tester.getCenter(source).dx));
     expect(

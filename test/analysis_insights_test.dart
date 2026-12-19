@@ -13,6 +13,9 @@ import 'package:assets/widgets/dividend/dividend_stock_section.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:assets/widgets/stock/stock_detail_row.dart';
+import 'package:assets/widgets/stock/stock_entry_header.dart';
+import 'package:assets/widgets/stock/stock_logo.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
@@ -144,21 +147,21 @@ void main() {
     await tap(
       find.widgetWithText(AnalysisTab, L10n.t('dividendOverviewTitle')),
     );
+    expect(find.byType(DividendAccountRow), findsNothing);
+    expect(
+      t
+          .widget<DividendStockDetails>(find.byType(DividendStockDetails))
+          .item
+          .records,
+      hasLength(2),
+    );
     t.widget<GlobalDividendPage>(find.byType(GlobalDividendPage)).onHoldings!(
       b,
     );
     await t.pumpAndSettle();
-    expect(chosen(), b.positionKey);
-    await tap(
-      find.widgetWithText(AnalysisTab, L10n.t('dividendOverviewTitle')),
-    );
-    await tap(find.byType(DividendStockSection));
-    await tap(find.byType(DividendAccountRow).last);
-    expect(find.byType(DividendAccountRow), findsNWidgets(2));
-    await tap(find.widgetWithText(AnalysisTab, L10n.t('analysisHoldings')));
     expect(
       find.byKey(ValueKey('holding-weights-${b.positionKey}')),
-      findsNothing,
+      findsOneWidget,
     );
     expect(
       t
@@ -170,13 +173,17 @@ void main() {
     await tap(
       find.widgetWithText(AnalysisTab, L10n.t('dividendOverviewTitle')),
     );
-    expect(find.byType(DividendAccountRow), findsNothing);
+    await tap(find.byKey(const ValueKey('dividend-holdings')));
+    expect(
+      find.byKey(ValueKey('holding-weights-${b.positionKey}')),
+      findsOneWidget,
+    );
     expect(
       t
-          .widget<DividendStockDetails>(find.byType(DividendStockDetails))
-          .item
-          .records,
-      hasLength(2),
+          .widget<StockDetailRow>(find.byType(StockDetailRow).first)
+          .stock
+          .institutionId,
+      isNull,
     );
   });
   testWidgets('窄屏大字下无股息也按合计市值排序，展开后隐藏账户金额', (t) async {
@@ -418,17 +425,17 @@ void main() {
     await show(true);
     await drainTestStorage(t);
     await tab('analysisHoldings');
-    expect(slider().value, -50);
+    expect(slider().value, 0);
     await adjust();
     await show(true);
     expect(slider().value, 10);
     await show(false);
     await show(true);
-    expect(slider().value, -50);
+    expect(slider().value, 0);
     await adjust();
     await tab('analysisAnnual');
     await tab('analysisHoldings');
-    expect(slider().value, -50);
+    expect(slider().value, 0);
     await adjust();
     await t.drag(
       find.byKey(const ValueKey('analysis-pages')),
@@ -438,7 +445,7 @@ void main() {
     expect(find.byType(MonthlyAmountChart), findsNothing);
     expect(find.byKey(const ValueKey('calendar-week-toggle')), findsOneWidget);
     await tab('analysisHoldings');
-    expect(slider().value, -50);
+    expect(slider().value, 0);
     await t.pumpWidget(const SizedBox.shrink());
     await drainTestStorage(t);
   });
@@ -547,7 +554,7 @@ void main() {
           );
           expect(
             tester.getCenter(key('upcoming-range-30')).dy,
-            lessThan(tester.getCenter(filter).dy),
+            greaterThan(tester.getCenter(filter).dy),
           );
           await tap(filter);
           await tester.tap(find.text(L10n.t('incomeDividends')).last);
@@ -681,8 +688,63 @@ void main() {
         if (scale == 1) {
           expect(find.text(L10n.t('incomeDrivers')), findsOneWidget);
         }
-        await tap(key('income-change-BBB'));
-        expect(find.byType(AppFormSheet), findsOneWidget);
+        // 股息分红列表沿用股票卡片的图标、名称和代码，图标与两行文字垂直居中。
+        final changeRow = key('income-change-BBB');
+        final logo = find.descendant(
+          of: changeRow,
+          matching: find.byType(StockLogo),
+        );
+        final company = find.descendant(
+          of: changeRow,
+          matching: find.text('BBB company'),
+        );
+        final symbol = find.descendant(
+          of: changeRow,
+          matching: find.text('BBB'),
+        );
+        expect(logo, findsOneWidget);
+        expect(company, findsOneWidget);
+        expect(symbol, findsOneWidget);
+        final logoRect = tester.getRect(logo);
+        final companyRect = tester.getRect(company);
+        final symbolRect = tester.getRect(symbol);
+        expect(logoRect.width, 40);
+        expect(
+          (companyRect.top + symbolRect.bottom) / 2,
+          closeTo(logoRect.center.dy, .01),
+        );
+        final companyText = tester.widget<Text>(company);
+        expect(companyText.style?.fontSize, TextStyles.smallBold.fontSize);
+        expect(companyText.style?.fontWeight, FontWeight.bold);
+        expect(companyText.style?.height, 1.2);
+        expect(tester.widget<Text>(symbol).style?.height, 1.2);
+        await tap(changeRow);
+        final changeSheet = find.byType(AppFormSheet);
+        expect(changeSheet, findsOneWidget);
+        // 股票同比弹窗沿用派息详情格式，但标题保持为「同比变化」。
+        expect(
+          find.widgetWithText(AppFormSheet, L10n.t('incomeYoYChange')),
+          findsOneWidget,
+        );
+        expect(
+          find.widgetWithText(AppFormSheet, L10n.t('analysisDetails')),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: changeSheet,
+            matching: find.byType(StockEntryHeader),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: changeSheet, matching: find.byType(DetailPanel)),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: changeSheet, matching: find.byType(DetailAmount)),
+          findsOneWidget,
+        );
         for (final k in ['incomeShares', 'incomeUnit']) {
           expect(find.widgetWithText(AppFormSheet, L10n.t(k)), findsOneWidget);
         }

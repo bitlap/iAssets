@@ -239,7 +239,7 @@ class _DistributionState extends State<CurrencyDistribution> {
               widget.types
             else if (widget.groups.isEmpty)
               EmptyStateWidget(
-                icon: Icons.currency_exchange,
+                icon: Icons.currency_exchange_outlined,
                 title: L10n.t(
                   complete ? 'profitNoData' : 'exchangeRateCannotValue',
                 ),

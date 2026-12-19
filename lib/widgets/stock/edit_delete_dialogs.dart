@@ -85,6 +85,13 @@ Future<bool> confirmStockDeletion(
     if (stock.institutionId != null) accountName(stock.institutionId),
   }.where((value) => value.isNotEmpty).join(' · ');
   final body = TextStyles.subtitleRegular.copyWith(height: 1.4);
+  // 译文中用换行标出适合断句的位置：窄屏按断句换行，宽屏能放下时合并为一行。
+  Widget softText(String text, TextStyle style) {
+    final parts = text.split('\n');
+    if (parts.length == 1) return Text(text, style: style);
+    return Wrap(children: [for (final part in parts) Text(part, style: style)]);
+  }
+
   return ConfirmDeleteDialog.show(
     context,
     title: held ? StockConfig.opDeleteStock : AppConfig.btnDelete,
@@ -95,19 +102,19 @@ Future<bool> confirmStockDeletion(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
       children: [
-        Text(
+        softText(
           held ? StockConfig.deleteConfirmContent : L10n.t('closedDelete'),
-          style: body,
+          body,
         ),
         if (reports.isNotEmpty)
-          Text(
+          softText(
             L10n.t(
               'stockDeleteImpact',
             ).replaceAll('{reports}', reports.join(separator)),
-            style: body,
+            body,
           ),
         if (held)
-          Text(
+          softText(
             L10n.t('stockDeleteKeepHistory').replaceAll(
               '{path}',
               [
@@ -115,7 +122,7 @@ Future<bool> confirmStockDeletion(
                 L10n.t('entrySellAll'),
               ].join(L10n.isRtl ? ' ← ' : ' → '),
             ),
-            style: TextStyles.body13Grey.copyWith(height: 1.4),
+            TextStyles.body13Grey.copyWith(height: 1.4),
           ),
       ],
     ),

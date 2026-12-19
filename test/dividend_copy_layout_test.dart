@@ -9,6 +9,8 @@ import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/dividend/dividend_record_list.dart';
+import 'package:assets/widgets/dividend/dividend_record_sheet.dart';
+import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/dividend/dividend_accounts.dart';
 import 'package:assets/widgets/dividend/dividend_stock_section.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
@@ -80,7 +82,8 @@ void main() {
         ),
       );
       expect(find.textContaining('每股税后股息'), findsNWidgets(2));
-      expect(find.textContaining(r'3股 × $0.7933'), findsOneWidget);
+      expect(find.textContaining(r'3股 × $0.90'), findsOneWidget);
+      expect(find.text(r'$2.70'), findsOneWidget);
       expect(find.text(r'$2.38'), findsOneWidget);
       expect(find.text(L10n.t('dividendReceivedAmount')), findsOneWidget);
       if (rate == .07) {
@@ -89,7 +92,7 @@ void main() {
     }
   });
 
-  testWidgets('股息明细总额相对日期与每股说明垂直居中，实际到账和隐藏金额也对齐', (t) async {
+  testWidgets('股息明细总额与日期同行右对齐，实际到账单独成行并右对齐', (t) async {
     size(t, const Size(393, 852));
     L10n.applyLanguage('zh');
     final payment = dividend(date: now, shares: 2, amount: 1.184, tax: 0);
@@ -102,7 +105,7 @@ void main() {
               slivers: [
                 DividendRecordList(
                   records: [
-                    received ? payment.copyWith(receivedAmount: 2.37) : payment,
+                    received ? payment.copyWith(receivedAmount: 2.00) : payment,
                   ],
                 ),
               ],
@@ -112,17 +115,49 @@ void main() {
         );
         final date = find.text(DateFormat.yMMMd(L10n.intlLocale).format(now));
         final amount = find.text(r'$2.37');
-        final bottom = received
-            ? find.text(L10n.t('dividendReceivedAmount'))
-            : find.textContaining('每股税后股息');
-        final mid = (t.getTopLeft(date).dy + t.getBottomLeft(bottom).dy) / 2;
-        expect(t.getCenter(amount).dy, closeTo(mid, .1));
+        final shares = find.textContaining('每股税后股息');
+        expect(amount, findsOneWidget);
+        expect(t.getCenter(amount).dy, closeTo(t.getCenter(date).dy, .1));
         expect(t.getTopLeft(amount).dx, greaterThan(t.getTopRight(date).dx));
+        expect(t.getTopLeft(shares).dy, greaterThan(t.getBottomLeft(date).dy));
+        if (received) {
+          final receivedAmount = find.text(r'$2.00');
+          final label = find.text(L10n.t('dividendReceivedAmount'));
+          expect(receivedAmount, findsOneWidget);
+          expect(label, findsOneWidget);
+          expect(
+            t.getCenter(receivedAmount).dy,
+            closeTo(t.getCenter(label).dy, .1),
+          );
+          expect(
+            t.getTopLeft(label).dy,
+            greaterThan(t.getBottomLeft(shares).dy),
+          );
+          expect(
+            t.getTopRight(receivedAmount).dx,
+            closeTo(t.getTopRight(amount).dx, .1),
+          );
+          expect(
+            t.widget<Text>(receivedAmount).style!.color,
+            AppColors.warningText,
+          );
+        } else {
+          expect(find.text(L10n.t('dividendReceivedAmount')), findsNothing);
+        }
         PrivacyService.instance.hideAmounts.value = true;
         await t.pumpAndSettle();
-        expect(amount, findsNothing);
+        expect(find.text(r'$2.37'), findsNothing);
+        expect(find.text(r'$2.00'), findsNothing);
         expect(find.textContaining('每股税后股息'), findsNothing);
-        expect(t.getCenter(find.text('••••').last).dy, closeTo(mid, .1));
+        final dots = find.text('••••');
+        expect(dots, findsNWidgets(received ? 3 : 2));
+        expect(t.getCenter(dots.first).dy, closeTo(t.getCenter(date).dy, .1));
+        if (received) {
+          expect(
+            t.getTopRight(dots.last).dx,
+            closeTo(t.getTopRight(dots.first).dx, .1),
+          );
+        }
       }
     }
   });
@@ -156,7 +191,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byType(DividendStockSection));
       await t.pumpAndSettle();
-      expect(find.byType(DividendAccountRow), findsNWidgets(2), reason: lang);
+      expect(find.byType(DividendAccountRow), findsNothing, reason: lang);
       final list = find.byType(DividendRecordList);
       expect(
         find.text(DateFormat.yMMMd(L10n.intlLocale).format(now)),
@@ -165,7 +200,7 @@ void main() {
       );
       expect(find.text(L10n.t('analysisContribution')), findsOneWidget);
       final a = t.getRect(
-        find.descendant(of: list, matching: find.text(r'$2.37')),
+        find.descendant(of: list, matching: find.text(r'$2.37')).first,
       );
       final b = t.getRect(
         find.descendant(of: list, matching: find.text(r'$9,870.00')),
@@ -180,7 +215,7 @@ void main() {
   });
 
   for (final width in [360.0, 1024.0]) {
-    testWidgets('股息记录按合计排序，切换证券和账户时同步明细、贡献和持仓跳转 $width', (t) async {
+    testWidgets('股息记录按合计排序，同股跨账户合并统计并同步明细、贡献和持仓跳转 $width', (t) async {
       L10n.applyLanguage('zh');
       size(t, Size(width, 950));
       final a = stock().openIn('IBKR'),
@@ -208,41 +243,36 @@ void main() {
       );
       await t.pumpAndSettle();
       final rows = find.byType(DividendStockSection);
-      final children = find.byType(DividendAccountRow);
       DividendStockDetails details() =>
           t.widget(find.byType(DividendStockDetails));
       expect(rows, findsNWidgets(2));
       expect(t.widget<DividendStockSection>(rows.first).item.symbol, a.symbol);
       expect(details().item.totalAfterTaxDividends, 50);
+      expect(details().item.accountCount, 2);
       expect(details().contribution, '55.56%');
-      expect(children, findsNothing);
+      expect(find.byType(DividendAccountRow), findsNothing);
       await t.tap(rows.first);
       await t.pumpAndSettle();
-      expect(children, findsNWidgets(2));
+      expect(find.byType(DividendAccountRow), findsNothing);
+      expect(details().item.recordCount, 2);
       details().onHoldings!();
       expect(target, a.securityKey);
       final list = t.widget<DividendRecordList>(
         find.byType(DividendRecordList),
       );
-      expect(list.origins![first], ('IBKR', true));
-      expect(list.origins![second], ('FUTU', true));
-      await t.tap(children.last);
+      expect(list.records, hasLength(2));
+      expect(list.records.map((r) => r.id), containsAll([first.id, second.id]));
+      await t.ensureVisible(rows.last);
       await t.pumpAndSettle();
-      expect(details().item.records.single.id, second.id);
-      expect(details().contribution, '22.22%');
-      details().onHoldings!();
-      expect(target, b.positionKey);
-      await t.ensureVisible(rows.first);
+      await t.tap(rows.last);
       await t.pumpAndSettle();
-      await t.tap(rows.first);
-      await t.pumpAndSettle();
-      expect(children, findsNothing);
-      expect(details().item.recordCount, 2);
+      expect(details().item.symbol, c.symbol);
+      expect(details().item.recordCount, 1);
       expect(t.takeException(), isNull);
     });
   }
 
-  testWidgets('日历选择同代码的旧派息，定位已平仓记录，不能跳到新持仓', (t) async {
+  testWidgets('日历点击旧派息记录打开派息详情，不切换股息记录页', (t) async {
     L10n.applyLanguage('zh');
     size(t, const Size(393, 852));
     final archived = dividend(date: now, amount: 1, tax: 0);
@@ -272,13 +302,29 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(entry);
     await t.pumpAndSettle();
-    final details = t.widget<DividendStockDetails>(
-      find.byType(DividendStockDetails),
+    final sheet = find.byType(AppFormSheet);
+    expect(sheet, findsOneWidget);
+    expect(find.byType(DividendRecordSheet), findsOneWidget);
+    expect(find.byType(DividendStockDetails), findsNothing);
+    Finder inside(Finder match) => find.descendant(of: sheet, matching: match);
+    expect(inside(find.text(L10n.t('analysisDetails'))), findsOneWidget);
+    expect(inside(find.text('TEST company')), findsOneWidget);
+    expect(inside(find.text(r'$1.00')), findsOneWidget);
+    expect(inside(find.text(r'$10.00')), findsNWidgets(2));
+    expect(inside(find.text(L10n.t('analysisPaymentDate'))), findsOneWidget);
+    expect(
+      inside(find.text(L10n.t('dividendEditSharesLabel'))),
+      findsOneWidget,
     );
-    expect(details.item.records.single.id, archived.id);
-    expect(details.contribution, '25.00%');
-    expect(details.onHoldings, isNull);
-    expect(find.text('1 只股票'), findsOneWidget);
+    expect(inside(find.text(L10n.t('dividendTaxRateLabel'))), findsOneWidget);
+    expect(inside(find.text(L10n.t('entryGrossDividend'))), findsOneWidget);
+    expect(
+      inside(find.text(L10n.t('analysisAfterTaxReceived'))),
+      findsOneWidget,
+    );
+    await t.tap(find.byIcon(Icons.close).last);
+    await t.pumpAndSettle();
+    expect(find.byType(AppFormSheet), findsNothing);
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox.shrink());
     await drainTestStorage(t);

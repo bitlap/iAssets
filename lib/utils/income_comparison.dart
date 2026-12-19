@@ -34,6 +34,7 @@ typedef _Receipt = ({double net, double shares});
 typedef _Period = ({List<_Receipt> before, List<_Receipt> after});
 typedef _Security = (String, String, String);
 typedef IncomeDelta = ({
+  StockModel stock,
   String name,
   String symbol,
   double before,
@@ -51,7 +52,10 @@ class IncomeComparison {
   final int? month; // zero based, null for the full selected period
   IncomeComparison(this.stats, this.month);
   final _groups =
-      <_Security, ({String name, Map<(int, String), _Period> periods})>{};
+      <
+        _Security,
+        ({StockModel stock, String name, Map<(int, String), _Period> periods})
+      >{};
   double before = 0, after = 0, previousInterest = 0, interest = 0;
   bool missing = false, hasPrevious = false, hasCurrent = false;
 
@@ -101,7 +105,7 @@ class IncomeComparison {
       stock.marketType,
       stock.symbol,
       stock.secid,
-    ), () => (name: stock.companyName, periods: {}));
+    ), () => (stock: stock, name: stock.companyName, periods: {}));
     final period = group.periods.putIfAbsent((
       date.month,
       record.currency,
@@ -136,6 +140,7 @@ class IncomeComparison {
         other += now - last;
       }
       result.add((
+        stock: entry.value.stock,
         name: entry.value.name,
         symbol: entry.key.$2,
         before: old,

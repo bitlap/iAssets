@@ -9,8 +9,6 @@ import '../stock/stock_entry_header.dart';
 class CompanyActionForm extends StatelessWidget {
   final String title, confirmText;
   final StockModel stock;
-  final String? currency;
-  final Color? currencyColor;
   final List<Widget> fields;
   final Future<void> Function() onConfirm;
   final bool confirmEnabled;
@@ -21,19 +19,13 @@ class CompanyActionForm extends StatelessWidget {
     required this.fields,
     required this.confirmText,
     required this.onConfirm,
-    this.currency,
-    this.currencyColor,
     this.confirmEnabled = true,
   });
   @override
   Widget build(BuildContext context) => AppSheetForm(
     title: title,
     fields: [
-      StockEntryHeader(
-        stock: stock,
-        currency: currency,
-        currencyColor: currencyColor,
-      ),
+      StockEntryHeader(stock: stock),
       const SizedBox(height: AppLayout.sectionGap),
       ...fields,
     ],

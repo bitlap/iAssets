@@ -42,9 +42,11 @@ import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
 import '../dividend/dividend_announcement_sheet.dart';
 import '../dividend/dividend_announcement_fields.dart';
+import '../dividend/dividend_record_sheet.dart';
 import '../dividend/global_dividend_page.dart';
 import '../stock/stock_detail_row.dart';
-import '../stock/stock_logo.dart';
+import '../stock/stock_entry_header.dart';
+import '../stock/stock_card_identity.dart';
 import 'analysis_tabs.dart';
 import 'income_filters.dart';
 import 'income_review_sheet.dart';
@@ -110,13 +112,12 @@ class AnalysisPageState extends State<AnalysisPage>
   int _year = DateTime.now().year;
   int? _selectedMonth;
   String? _selectedPositionKey, _chosenSecurity, _expandedSecurity;
-  static const _defaultPayoutChange = -50;
+  static const _defaultPayoutChange = 0;
   int _payoutChange = _defaultPayoutChange;
   final _calendarDetail = GlobalKey();
   final _holdingDetail = GlobalKey();
   final _holdingSelection = GlobalKey();
   var _dividendPage = GlobalKey<GlobalDividendPageState>();
-  (StockModel, DividendRecord)? _receiptTarget;
   final _plans = <String, MaturityPlan>{};
   IncomeSource _annualSource = IncomeSource.all;
   IncomeRange _upcomingRange = IncomeRange.initial;
@@ -252,7 +253,6 @@ class AnalysisPageState extends State<AnalysisPage>
       case 3:
         // 股息页与筛选标题各自维护选择和展开状态，重新按现有记录计算默认年份。
         _dividendPage = GlobalKey<GlobalDividendPageState>();
-        _receiptTarget = null;
     }
   }
 
@@ -488,9 +488,7 @@ class AnalysisPageState extends State<AnalysisPage>
         if (index == 3) {
           return GlobalDividendPage(
             key: _dividendPage,
-            receiptTarget: _receiptTarget,
-            onHoldings: (stock) =>
-                _showHoldings(stock.securityKey, stock.positionKey),
+            onHoldings: (stock) => _showHoldings(stock.securityKey),
             onSecurityHoldings: _showHoldings,
             closed: widget.closed,
             embedded: true,
@@ -518,7 +516,11 @@ class AnalysisPageState extends State<AnalysisPage>
                   SliverEmptyState(
                     bottomInset: FloatingBottomBar.contentInset(context),
                     child: EmptyStateWidget(
-                      icon: Icons.insights_outlined,
+                      icon: noIncome
+                          ? Icons.event_note_outlined
+                          : index == 1
+                          ? Icons.candlestick_chart_outlined
+                          : Icons.insights_outlined,
                       title: L10n.t(
                         noIncome ? 'profitNoData' : 'homeEmptyTitle',
                       ),
@@ -737,12 +739,7 @@ class AnalysisPageState extends State<AnalysisPage>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final anchor = key.currentContext;
       if (anchor != null && anchor.mounted) {
-        Scrollable.ensureVisible(
-          anchor,
-          alignment: .05,
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-        );
+        revealVertically(anchor, alignment: .05);
       }
     });
   }
@@ -820,29 +817,7 @@ class AnalysisPageState extends State<AnalysisPage>
         )
         .toList();
     final today = DateUtils.dateOnly(DateTime.now());
-    // 保留已知的全部历史候选项供弹窗切换，入口只统计打开时可见的记录。
-    // 公告按证券共享，核对项按持仓和派息期区分。旧持仓沿用代码键。
-    final seenPayouts = <(String, String)>{};
-    final review = <IncomeReviewItem>[
-      for (final (stock, event) in outstanding)
-        if (IncomeRange.all.includesPastDividend(event, today) &&
-            _shares(stock, event) != 0 &&
-            seenPayouts.add((stock.positionKey, event.id)))
-          (
-            date: event.paymentDate!,
-            source: IncomeSource.dividend,
-            row: (_) => _reviewDividend(stock, event),
-            open: () => _showDetail(stock, event),
-          ),
-      for (final term in _terms)
-        if (!term.paid && IncomeRange.all.includesPast(term.date, today))
-          (
-            date: term.date,
-            source: IncomeSource.interest,
-            row: (_) => _termRow(term, review: true),
-            open: () => _openTerm(term),
-          ),
-    ]..sort((a, b) => a.date.compareTo(b.date));
+    final review = _reviewItems(today);
     final reviewCount = review
         .where((item) => IncomeRange.initial.includesPast(item.date, today))
         .length;
@@ -898,7 +873,8 @@ class AnalysisPageState extends State<AnalysisPage>
         _gap(),
         InkWell(
           key: const ValueKey('income-review'),
-          onTap: () => showIncomeReview(context, review, today),
+          onTap: () =>
+              showIncomeReview(context, () => _reviewItems(today), today),
           child: _panel(
             Row(
               children: [
@@ -947,6 +923,8 @@ class AnalysisPageState extends State<AnalysisPage>
         past: false,
         source: _source,
         onSourceChanged: (source) => setState(() => _source = source),
+        showRanges: false,
+        showPeriod: false,
       ),
       _panel(
         Column(
@@ -1029,7 +1007,7 @@ class AnalysisPageState extends State<AnalysisPage>
           selectedRecords.isEmpty &&
           selectedEvents.isEmpty)
         EmptyStateWidget(
-          icon: Icons.event_available_outlined,
+          icon: Icons.event_busy_outlined,
           title: L10n.t(combined ? 'incomeEmpty' : 'analysisNoEvents'),
         ),
       for (final term in selectedTerms)
@@ -1057,6 +1035,17 @@ class AnalysisPageState extends State<AnalysisPage>
       _gap(),
       _heading(L10n.t('analysisUpcoming')),
       _gap(),
+      IncomeRangePills(
+        prefix: 'upcoming',
+        range: _upcomingRange,
+        onChanged: (range) => setState(() => _upcomingRange = range),
+      ),
+      _gap(),
+      Text(
+        incomeRangePeriod(today, _upcomingRange, past: false),
+        style: TextStyles.caption,
+      ),
+      _gap(),
       if (upcoming.isNotEmpty)
         KeyedSubtree(
           key: const ValueKey('upcoming-announcements'),
@@ -1070,7 +1059,7 @@ class AnalysisPageState extends State<AnalysisPage>
       detailKey: ValueKey(_selected),
       empty: upcoming.isEmpty
           ? EmptyStateWidget(
-              icon: Icons.event_available_outlined,
+              icon: Icons.schedule_outlined,
               title: L10n.t('profitNoData'),
             )
           : null,
@@ -1093,6 +1082,32 @@ class AnalysisPageState extends State<AnalysisPage>
     CurrencyUtil.formatDecimal(n.toDouble(), digits: 0, grouped: true),
   );
 
+  /// 保留已知的全部历史候选项供弹窗切换，入口只统计打开时可见的记录。
+  /// 公告按证券共享，核对项按持仓和派息期区分。旧持仓沿用代码键。
+  List<IncomeReviewItem> _reviewItems(DateTime today) {
+    final seenPayouts = <(String, String)>{};
+    return <IncomeReviewItem>[
+      for (final (stock, event) in _unrecorded)
+        if (IncomeRange.all.includesPastDividend(event, today) &&
+            _shares(stock, event) != 0 &&
+            seenPayouts.add((stock.positionKey, event.id)))
+          (
+            date: event.paymentDate!,
+            source: IncomeSource.dividend,
+            row: (_) => _reviewDividend(stock, event),
+            open: () => _showDetail(stock, event),
+          ),
+      for (final term in _terms)
+        if (!term.paid && IncomeRange.all.includesPast(term.date, today))
+          (
+            date: term.date,
+            source: IncomeSource.interest,
+            row: (_) => _termRow(term, review: true),
+            open: () => _openTerm(term),
+          ),
+    ]..sort((a, b) => a.date.compareTo(b.date));
+  }
+
   Widget _termCard(DepositTerm term) => InkWell(
     key: ValueKey('income-${term.id}'),
     onTap: () => _openTerm(term),
@@ -1103,15 +1118,15 @@ class AnalysisPageState extends State<AnalysisPage>
     final deposit = term.deposit;
     return _incomeRow(
       icon: Container(
-        width: 34,
-        height: 34,
+        width: 40,
+        height: 40,
         decoration: BoxDecoration(
           color: AssetStyle.deposit.withValues(alpha: .12),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Icon(
           Icons.savings_outlined,
-          size: 20,
+          size: 22,
           color: AssetStyle.deposit,
         ),
       ),
@@ -1447,6 +1462,9 @@ class AnalysisPageState extends State<AnalysisPage>
     height: size,
     decoration: BoxDecoration(color: color, shape: BoxShape.circle),
   );
+
+  /// 已登记到账与未登记公告共用卡片结构：上方股票行显示金额与口径，
+  /// 右侧箭头提示可继续查看。点击整卡打开对应公告或已登记记录的派息详情。
   Widget _recordCard(StockModel stock, DividendRecord row) => Semantics(
     button: true,
     label:
@@ -1454,10 +1472,7 @@ class AnalysisPageState extends State<AnalysisPage>
     child: InkWell(
       key: ValueKey('calendar-receipt-${row.id}'),
       borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-      onTap: () {
-        setState(() => _receiptTarget = (stock, row));
-        _pages.jumpToPage(3);
-      },
+      onTap: () => _openRecord(stock, row),
       child: _panel(
         Row(
           children: [
@@ -1467,7 +1482,6 @@ class AnalysisPageState extends State<AnalysisPage>
                 trailing: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.end,
-                  spacing: AppLayout.listItemGap,
                   children: [
                     SensitiveText(
                       _money(row.afterTaxAmount, row.currency),
@@ -1475,7 +1489,11 @@ class AnalysisPageState extends State<AnalysisPage>
                         color: AppColors.warning,
                       ),
                     ),
-                    Text(_date(row.date), style: TextStyles.caption),
+                    Text(
+                      L10n.t('analysisAfterTaxReceived'),
+                      style: TextStyles.caption,
+                      textAlign: TextAlign.end,
+                    ),
                   ],
                 ),
               ),
@@ -1884,7 +1902,7 @@ class AnalysisPageState extends State<AnalysisPage>
             'incomeMonthDetails',
           ).replaceAll('{month}', _monthLabel(month + 1));
     // 首年或同期不可比时，展示已登记的实际收入，不把缺少的对照期当作零。
-    final showReceipts = all && inlineHistory && !showDrivers;
+    final showReceipts = all && (month != null || !showDrivers);
     final periodReceipts = showReceipts
         ? _periodReceipts(records, paid, detailDate)
         : const <Widget>[];
@@ -1900,7 +1918,11 @@ class AnalysisPageState extends State<AnalysisPage>
         if (!all || !inlineHistory) _gap(),
       ],
       if (all && !inlineHistory) ...history,
-      if (showReceipts) ...[_heading(detailsTitle), _gap(), ...periodReceipts],
+      if (showReceipts && (periodReceipts.isNotEmpty || month != null)) ...[
+        _heading(detailsTitle),
+        _gap(),
+        ...periodReceipts,
+      ],
       if (!all) ...[
         _heading(
           dividend ? L10n.t('analysisContribution') : detailsTitle,
@@ -1999,7 +2021,7 @@ class AnalysisPageState extends State<AnalysisPage>
   }
 
   Widget _annualEmpty({bool dividend = false}) => EmptyStateWidget(
-    icon: Icons.payments_outlined,
+    icon: dividend ? Icons.payments_outlined : Icons.bar_chart_outlined,
     title: L10n.t(dividend ? 'recordsEmptyDiv' : 'profitNoData'),
   );
 
@@ -2444,6 +2466,21 @@ class AnalysisPageState extends State<AnalysisPage>
         onRegister: widget.onRegister,
       );
 
+  /// 有对应公告时打开同一份派息详情，否则展示已登记记录本身。
+  void _openRecord(StockModel stock, DividendRecord row) {
+    for (final (target, event) in _announcements) {
+      if (target.positionKey != stock.positionKey) continue;
+      final linked = row.announcementId != null
+          ? row.announcementId == event.id ||
+                row.announcementId == event.paymentId
+          : dividendAlreadyRecorded(event, [row]);
+      if (!linked) continue;
+      _showDetail(target, event);
+      return;
+    }
+    showDividendRecordDetails(context, stock: stock, record: row);
+  }
+
   void showAddDividendPicker() {
     showAppBottomSheet<void>(
       context: context,
@@ -2453,13 +2490,21 @@ class AnalysisPageState extends State<AnalysisPage>
           children: [
             for (final stock in widget.stocks)
               appOptionTile(
-                leading: SizedBox(
-                  width: 32,
-                  height: 32,
-                  child: StockLogo(stock: stock),
+                leading: StockCardIdentity.logo(stock),
+                title: Text(
+                  stock.companyName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyles.smallBold.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                title: Text(stock.companyName),
-                subtitle: Text(withAccount(stock.symbol, stock)),
+                subtitle: Text(
+                  withAccount(stock.symbol, stock),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyles.caption,
+                ),
                 onTap: () {
                   Navigator.pop(ctx);
                   widget.onRegister(stock, null);

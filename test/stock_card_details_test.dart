@@ -140,6 +140,25 @@ void main() {
                 .color,
             AppColors.surfaceMuted,
           );
+          final costPanel = find
+              .ancestor(
+                of: find.text('696.99'),
+                matching: find.byType(Container),
+              )
+              .first;
+          expect(
+            (tester.widget<Container>(costPanel).decoration as BoxDecoration)
+                .color,
+            AppColors.surfaceMuted,
+          );
+          expect(
+            tester.getRect(costPanel).left,
+            closeTo(tester.getRect(background).left, .01),
+          );
+          expect(
+            tester.getRect(costPanel).right,
+            closeTo(tester.getRect(background).right, .01),
+          );
           expect(
             tester
                 .getRect(

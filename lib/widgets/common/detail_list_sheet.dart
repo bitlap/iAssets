@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
+import 'app_borders.dart';
+import 'app_colors.dart';
+import 'app_tap_surface.dart';
 import 'app_ui.dart';
 import 'detail_panel.dart';
 import 'empty_state_widget.dart';
 import 'form_sheet.dart';
 
-/// 收益明细弹窗共用标题、列表卡片和底部说明。空间不足时整段正文一起滚动。
+/// 收益明细弹窗共用标题、卡片列表和底部说明。空间不足时整段正文一起滚动。
 class DetailListSheet extends StatelessWidget {
   const DetailListSheet({
     super.key,
@@ -49,47 +52,80 @@ class DetailListSheet extends StatelessWidget {
               ),
             )
           : Padding(
-              padding: AppFormSpacing.bodyPadding,
+              padding: const EdgeInsets.symmetric(
+                vertical: AppFormSpacing.action,
+              ),
               child: LayoutBuilder(
                 builder: (context, box) {
                   final compact =
                       box.maxHeight <
                       320 * MediaQuery.textScalerOf(context).scale(14) / 14;
-                  final list = DetailPanel.list(
-                    child: ListView.separated(
-                      key: listKey,
-                      shrinkWrap: true,
-                      primary: false,
-                      physics: compact
-                          ? const NeverScrollableScrollPhysics()
-                          : null,
-                      padding: EdgeInsets.zero,
-                      itemCount: itemCount,
-                      separatorBuilder: (_, _) => const AppDivider(height: 1),
-                      itemBuilder: (context, index) {
-                        final row = Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: AppFormSpacing.action,
+                  // 每条记录一张与交易记录一致的圆角边框卡片。
+                  final list = ListView.builder(
+                    key: listKey,
+                    shrinkWrap: true,
+                    primary: false,
+                    physics: compact
+                        ? const NeverScrollableScrollPhysics()
+                        : null,
+                    padding: EdgeInsets.zero,
+                    itemCount: itemCount,
+                    itemBuilder: (context, index) {
+                      final card = Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface,
+                          borderRadius: BorderRadius.circular(
+                            AppLayout.cardRadius,
                           ),
-                          child: itemBuilder(context, index),
-                        );
-                        final tap = onItemTap;
-                        return tap == null
-                            ? row
-                            : InkWell(onTap: () => tap(index), child: row);
-                      },
-                    ),
+                          border: Border.all(
+                            color: AppColors.border,
+                            width: AppBorders.width,
+                          ),
+                        ),
+                        child: itemBuilder(context, index),
+                      );
+                      final tap = onItemTap;
+                      return Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          12,
+                          0,
+                          12,
+                          AppLayout.listItemGap,
+                        ),
+                        child: tap == null
+                            ? card
+                            : AppTapSurface(
+                                onTap: () => tap(index),
+                                borderRadius: BorderRadius.circular(
+                                  AppLayout.cardRadius,
+                                ),
+                                child: card,
+                              ),
+                      );
+                    },
                   );
                   final body = Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ?header,
+                      if (header != null)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppFormSpacing.inset,
+                          ),
+                          child: header,
+                        ),
                       if (header != null && headerGap > 0)
                         SizedBox(height: headerGap),
                       compact ? list : Flexible(child: list),
                       const SizedBox(height: AppLayout.sectionGap),
-                      DetailNote(note),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppFormSpacing.inset,
+                        ),
+                        child: DetailNote(note),
+                      ),
                     ],
                   );
                   return compact ? SingleChildScrollView(child: body) : body;

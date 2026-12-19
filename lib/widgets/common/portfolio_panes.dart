@@ -1,9 +1,72 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../../l10n/l10n.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 import 'floating_bottom_bar.dart';
+
+final _revealTickers = Expando<Ticker>();
+
+/// 只滚动最近的纵向区域，避免外层横向分页或嵌套滚动参与产生回弹。
+/// 懒加载列表的 maxScrollExtent 可能先高估再收缩，逐帧按最新上限截断目标，
+/// 防止越过真实底部后又被弹性物理弹回。
+void revealVertically(BuildContext anchor, {double alignment = 0}) {
+  final render = anchor.findRenderObject();
+  if (render == null || !render.attached) return;
+  ScrollableState? state;
+  anchor.visitAncestorElements((element) {
+    final widget = element.widget;
+    if (widget is Scrollable &&
+        axisDirectionToAxis(widget.axisDirection) == Axis.vertical) {
+      state = (element as StatefulElement).state as ScrollableState;
+      return false;
+    }
+    return true;
+  });
+  final scrollable = state;
+  final position = scrollable?.position;
+  if (scrollable == null ||
+      position == null ||
+      !position.hasPixels ||
+      !position.hasContentDimensions) {
+    return;
+  }
+  final viewport = RenderAbstractViewport.maybeOf(render);
+  if (viewport == null) return;
+  final target = viewport.getOffsetToReveal(render, alignment).offset;
+  final start = position.pixels;
+  double end() =>
+      target.clamp(position.minScrollExtent, position.maxScrollExtent);
+  if ((end() - start).abs() < .5) return;
+  _revealTickers[position]?.dispose();
+  const duration = Duration(milliseconds: 200);
+  late final Ticker ticker;
+  ticker = Ticker((elapsed) {
+    if (!scrollable.mounted ||
+        !position.hasPixels ||
+        !position.hasContentDimensions) {
+      _revealTickers[position] = null;
+      ticker.dispose();
+      return;
+    }
+    final progress = (elapsed.inMicroseconds / duration.inMicroseconds).clamp(
+      0.0,
+      1.0,
+    );
+    final value = start + (end() - start) * Curves.easeOut.transform(progress);
+    if ((position.pixels - value).abs() > .01) {
+      position.jumpTo(value);
+    }
+    if (progress >= 1) {
+      _revealTickers[position] = null;
+      ticker.dispose();
+    }
+  });
+  _revealTickers[position] = ticker;
+  ticker.start();
+}
 
 /// 按实际窗口分栏。窄分屏、横屏手机和辅助大字号沿用单列。
 class PortfolioPanes extends StatelessWidget {

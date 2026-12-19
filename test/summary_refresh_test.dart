@@ -6,8 +6,9 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
 import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/stock/stock_detail_row.dart';
-import 'package:assets/widgets/dividend/dividend_accounts.dart';
+import 'package:assets/widgets/stock/stock_logo.dart';
 import 'package:assets/widgets/stock/holding_dividends_sheet.dart';
+import 'package:assets/widgets/dividend/dividend_accounts.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/l10n/l10n.dart';
@@ -18,6 +19,7 @@ import 'package:assets/widgets/common/profit_chart.dart';
 import 'package:assets/widgets/common/summary_metric.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/common/detail_panel.dart';
+import 'package:assets/widgets/records/record_list.dart';
 import 'package:assets/widgets/common/exchange_rate_notice.dart';
 import 'support/core_fixtures.dart' show stock;
 
@@ -86,17 +88,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(Dialog), findsNothing);
     expect(find.byType(AppFormSheet), findsOneWidget);
-    expect(find.text(L10n.t('incomeNetDividends')), findsOneWidget);
+    // 打开弹窗直接显示股票列表，不再重复显示顶部合计卡片；每只股票一张卡片。
+    expect(find.text(L10n.t('incomeNetDividends')), findsNothing);
     expect(find.text(StockConfig.assetTotalDividendsHelp), findsOneWidget);
-    final panels = find.descendant(
-      of: find.byType(AppFormSheet),
-      matching: find.byType(DetailPanel),
-    );
     expect(
-      tester.getTopLeft(panels.last).dy - tester.getBottomLeft(panels.first).dy,
-      closeTo(AppLayout.sectionGap, .01),
+      find.descendant(
+        of: find.byType(AppFormSheet),
+        matching: find.byType(DetailPanel),
+      ),
+      findsNothing,
     );
-    expect(find.text(r'$123.00'), findsOneWidget);
+    expect(find.byType(RecordList), findsOneWidget);
+    expect(find.text(r'$123.00'), findsNothing);
     expect(find.text(r'$100.00'), findsOneWidget);
     expect(find.text('¥161.00'), findsOneWidget);
     expect(find.text(r'≈ $23.00'), findsOneWidget);
@@ -111,7 +114,20 @@ void main() {
       of: find.text('LARGE company'),
       matching: find.byType(StockDetailRow),
     );
-    expect(single.center.dy, closeTo(tester.getCenter(row).dy, .1));
+    final rowRect = tester.getRect(row);
+    expect(single.center.dy, closeTo(rowRect.center.dy, .1));
+    final iconRect = tester.getRect(
+      find.descendant(of: row, matching: find.byType(StockLogo)),
+    );
+    final titleRect = tester.getRect(find.text('LARGE company'));
+    final subtitleRect = tester.getRect(
+      find.descendant(of: row, matching: find.textContaining('LARGE ·')),
+    );
+    expect(iconRect.center.dy, closeTo(rowRect.center.dy, .1));
+    expect(
+      (titleRect.top + subtitleRect.bottom) / 2,
+      closeTo(rowRect.center.dy, .1),
+    );
     expect(
       tester.getTopLeft(find.text('LARGE company')).dy,
       lessThan(tester.getTopLeft(find.text('SMALL company')).dy),
@@ -120,6 +136,50 @@ void main() {
       tester.getTopLeft(find.text(StockConfig.assetTotalDividendsHelp)).dy,
       greaterThan(tester.getBottomLeft(find.text('SMALL company')).dy),
     );
+    // 每只股票一张带边框的圆角卡片，卡片之间保留间距；说明跟随列表滚动。
+    Rect cardRect(String name) {
+      final row = find.ancestor(
+        of: find.text(name),
+        matching: find.byType(StockDetailRow),
+      );
+      final card = find
+          .ancestor(of: row, matching: find.byType(DecoratedBox))
+          .first;
+      final decoration =
+          tester.widget<DecoratedBox>(card).decoration as BoxDecoration;
+      expect(
+        decoration.borderRadius,
+        BorderRadius.circular(AppLayout.cardRadius),
+      );
+      expect(decoration.border, isNotNull);
+      return tester.getRect(card);
+    }
+
+    final sheetRect = tester.getRect(find.byType(AppFormSheet));
+    final largeCard = cardRect('LARGE company');
+    final smallCard = cardRect('SMALL company');
+    for (final card in [largeCard, smallCard]) {
+      expect(card.left, closeTo(sheetRect.left + 12, .01));
+      expect(card.right, closeTo(sheetRect.right - 12, .01));
+    }
+    expect(
+      smallCard.top - largeCard.bottom,
+      closeTo(AppLayout.listItemGap, .01),
+    );
+    // 列表内不绘制分隔线，仅保留弹窗标题栏下方的一条。
+    expect(
+      find.descendant(
+        of: find.byType(AppFormSheet),
+        matching: find.byType(AppDivider),
+      ),
+      findsOneWidget,
+    );
+    final note = find.text(StockConfig.assetTotalDividendsHelp);
+    expect(
+      find.descendant(of: find.byType(RecordList), matching: note),
+      findsOneWidget,
+    );
+    expect(tester.getTopLeft(note).dy, greaterThan(smallCard.bottom));
     hidden.value = true;
     await tester.pumpAndSettle();
     for (final value in [
@@ -138,7 +198,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('持仓股息同股合并后排序，展开可核对每个账户的原币和折算值', (t) async {
+  testWidgets('持仓股息同股跨账户合并为一行，直接显示合计后的原币和折算值', (t) async {
     final s = stock(custom: true);
     await t.pumpWidget(const MaterialApp(home: Scaffold()));
     showHoldingDividendsSheet(
@@ -151,7 +211,7 @@ void main() {
               byCurrency: const {'HKD': (original: 80.004, converted: 10.004)},
             ),
           HoldingDividendItem(
-            stock: s.copyWith(secid: 'different', companyName: 'Second'),
+            stock: stock(symbol: 'OTHER', custom: true),
             byCurrency: const {'USD': (original: 18, converted: 18)},
           ),
         ],
@@ -160,26 +220,35 @@ void main() {
     );
     await t.pumpAndSettle();
     final rows = find.byType(StockDetailRow);
-    final toggle = find.byKey(ValueKey('holding-dividends/${s.securityKey}'));
     expect(rows, findsNWidgets(2));
-    expect(t.widget<StockDetailRow>(rows.first).accountCount, 2);
+    expect(t.widget<StockDetailRow>(rows.first).accountCount, isNull);
+    expect(find.textContaining('('), findsNothing);
+    // 合并后的行沿用该证券名称，不附带首个账户。
+    final first = t.widget<StockDetailRow>(rows.first);
+    expect(first.stock.symbol, s.symbol);
+    expect(find.text(first.stock.companyName), findsOneWidget);
+    expect(find.byType(DividendAccountRow), findsNothing);
+    expect(
+      find.byKey(ValueKey('holding-dividends/${s.securityKey}')),
+      findsNothing,
+    );
     expect(find.text(r'HK$160.01'), findsOneWidget);
     expect(find.text(r'≈ $20.01'), findsOneWidget);
-    expect(find.byType(DividendAccountRow), findsNothing);
-    await t.tap(toggle);
-    await t.pumpAndSettle();
-    expect(find.byType(DividendAccountRow), findsNWidgets(2));
-    expect(find.text(L10n.t('unassignedAccount')), findsOneWidget);
-    expect(find.text(r'HK$80.00'), findsNWidgets(2));
-    expect(find.text(r'≈ $10.00'), findsNWidgets(2));
+    expect(find.text(r'HK$80.00'), findsNothing);
+    expect(find.text(L10n.t('unassignedAccount')), findsNothing);
+    expect(find.byIcon(Icons.keyboard_arrow_down), findsNothing);
+    expect(
+      rows
+          .evaluate()
+          .map((e) => (e.widget as StockDetailRow).stock.symbol)
+          .toList(),
+      ['TEST', 'OTHER'],
+    );
     final hidden = PrivacyService.instance.hideAmounts;
     addTearDown(() => hidden.value = false);
     hidden.value = true;
     await t.pumpAndSettle();
     expect(find.textContaining(r'$'), findsNothing);
-    await t.tap(toggle);
-    await t.pumpAndSettle();
-    expect(find.byType(DividendAccountRow), findsNothing);
     await t.tap(find.byIcon(Icons.close));
     await t.pumpAndSettle();
   });
@@ -212,7 +281,7 @@ void main() {
     expect(find.text(r'≈ $10.00'), findsOneWidget);
     expect(find.text('€35.00'), findsOneWidget);
     expect(find.textContaining('≈'), findsOneWidget);
-    expect(find.text('—'), findsNWidgets(2));
+    expect(find.text('—'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
   });
@@ -277,28 +346,49 @@ void main() {
       find.ancestor(of: empty, matching: find.byType(DetailPanel)),
       findsNothing,
     );
-    expect(find.byType(DetailNote), findsNothing);
+    expect(find.text(StockConfig.assetTotalDividendsHelp), findsNothing);
     expect(find.byType(DetailPanel), findsNothing);
     final sheet = find.byType(AppFormSheet);
     expect(tester.getBottomLeft(sheet).dy, closeTo(phone.height, 1));
-    expect(tester.getSize(sheet).height, lessThan(phone.height * .65));
+    // 空列表不显示底部说明，弹窗只包住空状态。
+    expect(find.byType(RecordList), findsNothing);
+    expect(tester.getSize(sheet).height, lessThan(phone.height * .5));
     await close();
 
     await open(phone, 30);
+    expect(find.byType(RecordList), findsOneWidget);
     expect(
       tester.getSize(sheet).height,
       lessThanOrEqualTo(phone.height * .85 + 1),
     );
     final top = tester.getTopLeft(find.byIcon(Icons.close));
-    await tester.drag(find.byType(ListView), const Offset(0, -2400));
+    final scroll = find
+        .descendant(
+          of: find.byType(AppFormSheet),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    expect(scroll, findsOneWidget);
+    await tester.drag(scroll, const Offset(0, -2400));
     await tester.pumpAndSettle();
-    expect(find.text('T0 company'), findsOneWidget);
+    final listNote = find.text(StockConfig.assetTotalDividendsHelp);
+    expect(listNote, findsOneWidget);
+    expect(listNote.hitTestable(), findsOneWidget);
     expect(tester.getTopLeft(find.byIcon(Icons.close)), top);
     await close();
 
     await open(const Size(680, 320), 6, scale: 1.7);
     final note = find.text(StockConfig.assetTotalDividendsHelp);
-    await tester.ensureVisible(note);
+    await tester.scrollUntilVisible(
+      note,
+      80,
+      scrollable: find
+          .descendant(
+            of: find.byType(AppFormSheet),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
     expect(note.hitTestable(), findsOneWidget);
     await close();

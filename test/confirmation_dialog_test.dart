@@ -71,6 +71,65 @@ void main() {
     }
   });
 
+  testWidgets('中文删除提示按断句换行，宽屏可合并为一行', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.devicePixelRatio = 1;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+      L10n.applyLanguage('zh');
+    });
+    for (final width in [390.0, 700.0]) {
+      tester.view.physicalSize = Size(width, 900);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(width),
+          locale: L10n.currentLocale,
+          supportedLocales: L10n.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: const Scaffold(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final result = confirmStockDeletion(
+        tester.element(find.byType(Scaffold)),
+        stock: stock(symbol: 'TEST'),
+        hasDividends: false,
+      );
+      await tester.pumpAndSettle();
+      final first = find.text('本次持仓及其交易和派息记录');
+      final second = find.text('将永久删除，无法撤销。');
+      final keep = find.text('若已清仓并想保留记录，');
+      final path = find.textContaining('请选择「减仓 → 全部卖出」。');
+      expect(first, findsOneWidget);
+      expect(second, findsOneWidget);
+      expect(keep, findsOneWidget);
+      expect(path, findsOneWidget);
+      if (width < 500) {
+        expect(
+          tester.getTopLeft(second).dy,
+          greaterThan(tester.getTopLeft(first).dy),
+        );
+        expect(
+          tester.getTopLeft(path).dy,
+          greaterThan(tester.getTopLeft(keep).dy),
+        );
+      } else {
+        expect(
+          tester.getTopLeft(second).dy,
+          closeTo(tester.getTopLeft(first).dy, .01),
+        );
+        expect(
+          tester.getTopLeft(path).dy,
+          closeTo(tester.getTopLeft(keep).dy, .01),
+        );
+      }
+      await tester.tap(find.text(AppConfig.btnCancel));
+      await tester.pumpAndSettle();
+      expect(await result, isFalse);
+    }
+  });
+
   testWidgets('31 种语言的股票删除提示使用实际入口名称，窄屏大字可确认', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(320, 568);
