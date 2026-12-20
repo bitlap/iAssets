@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:intl/intl.dart';
+
 import '../../l10n/l10n.dart';
 import '../../utils/income_review.dart';
 import '../common/app_popup_menu.dart';
@@ -210,9 +211,8 @@ class IncomeFilters extends StatelessWidget {
         final width =
             (box.maxWidth - gap * (fields.length - 1)) / fields.length;
         final labels = [timeLabel, source.label, ?scope?.label];
-        final style = Theme.of(
-          context,
-        ).textTheme.bodyMedium!.merge(TextStyles.body13);
+        final style = Theme.of(context).textTheme.bodyMedium!
+            .merge(TextStyles.body13);
         // 为下拉箭头及输入框左右内边距预留空间。
         final fits = labels.every(
           (label) =>

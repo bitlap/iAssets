@@ -1,7 +1,10 @@
 import '../utils/corporate_action_policy.dart';
+
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:timezone/timezone.dart' as tz;
+
 import '../models/corporate_action.dart';
 import '../models/stock_model.dart';
 import '../utils/market_util.dart';
@@ -271,12 +274,10 @@ class CorporateActionService {
     final result = <CorporateAction>[];
     for (final raw in rows) {
       if (raw['symbol'] != stock.symbol) continue;
-      final ratio = RegExp(
-        r'^\s*(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)\s*$',
-      ).firstMatch(raw['ratio']?.toString() ?? '');
-      final date = RegExp(
-        r'^(\d{2})/(\d{2})/(\d{4})$',
-      ).firstMatch(raw['executionDate']?.toString() ?? '');
+      final ratio = RegExp(r'^\s*(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)\s*$')
+          .firstMatch(raw['ratio']?.toString() ?? '');
+      final date = RegExp(r'^(\d{2})/(\d{2})/(\d{4})$')
+          .firstMatch(raw['executionDate']?.toString() ?? '');
       if (ratio == null || date == null) continue;
       final event = CorporateAction.fromJson({
         'security': stock.securityKey,

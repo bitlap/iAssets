@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../../services/demo/demo_portfolio.dart';
 
 /// The whole demo navigation stack (including sheets) owns a separate data

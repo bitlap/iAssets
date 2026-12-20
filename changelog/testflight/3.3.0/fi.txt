@@ -1,5 +1,5 @@
-• Tarkista saatujen tulojen maksutiedot ja osinkojen muutoslaskelma, joka alkaa arvosta 0 %.
-• Tarkista tilien yhteenlasketut osingot, osinkoluettelo sekä kortit ja tyhjät näkymät iPhonessa ja iPadissa.
+• Tarkista kuukausipaketin maksuton kokeilukuukausi, uusimishinta ja päättymispäivä. Epäonnistuneen palautuksen jälkeen vanha kokeilukelpoisuus on poistettava.
+• Ota järjestelmän iCloud-avainnippu käyttöön ja testaa yhteyksien ja tunnistetietojen synkronointi sekä poistaminen laitteiden välillä. Viedyt varmuuskopiot eivät sisällä API-tunnistetietoja.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

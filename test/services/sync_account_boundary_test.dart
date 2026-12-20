@@ -1,11 +1,13 @@
 import 'dart:io';
 import 'dart:async';
+
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/serde/reliable_stock_store.dart';
 import 'package:assets/services/serde/sync_account_binding.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../support/core_fixtures.dart';
 
 void main() {

@@ -4,7 +4,9 @@ import 'currency_distribution.dart';
 import '../../utils/deposit_income.dart';
 import 'deposit_income_sheet.dart';
 import '../common/summary_metric.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../models/asset_account.dart';
 import '../../models/asset_category.dart';
 import '../../utils/currency_util.dart';

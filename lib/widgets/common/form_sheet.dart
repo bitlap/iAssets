@@ -1,6 +1,9 @@
 import '../../utils/center_toast.dart';
+
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import 'app_colors.dart';
 import 'operation_feedback_anchor.dart';
 import 'app_borders.dart';
@@ -230,9 +233,8 @@ class AppFormSheet extends StatelessWidget {
     duration: AppButtonStyle.duration(context, 240),
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
     child: ConstrainedBox(
-      constraints: appSheetConstraints(
-        context,
-      ).copyWith(minWidth: MediaQuery.sizeOf(context).width),
+      constraints: appSheetConstraints(context)
+          .copyWith(minWidth: MediaQuery.sizeOf(context).width),
       child: Material(
         color: backgroundColor ?? AppColors.surfaceOverlay,
         clipBehavior: Clip.antiAlias,

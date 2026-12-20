@@ -11,10 +11,11 @@ publish_to: 'none' # 如需发布到 pub.dev，可删除本行
 # iOS 版本说明：
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # Windows 使用版本号作为产品和文件版本的前三段，构建号作为后缀。
-version: 3.3.0+88
+version: 3.3.0+89
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.14.3
+  flutter: ">=3.50.3"
 
 # 项目运行所需的依赖，可手动修改版本，或通过
 # flutter pub upgrade --major-versions 升级至最新主版本。
@@ -24,6 +25,9 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  # 初始独立版本保留原设计库行为；工具链迁移时固定 UI 基线。
+  material_ui: 1.0.0
+  cupertino_ui: 1.0.0
 
   intl: ^0.20.2
   http: ^1.5.0

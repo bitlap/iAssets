@@ -16,9 +16,12 @@ import '../../services/settings_service.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import 'asset_activity_page.dart';
+
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import '../../l10n/l10n.dart';
 import '../../services/icloud_storage.dart';
 import '../../services/app_review.dart';
@@ -1213,9 +1216,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     String? detail;
     Color? detailColor;
     if (asset is TimeDeposit) {
-      final daysLeft = DateUtils.dateOnly(
-        asset.endDate,
-      ).difference(DateUtils.dateOnly(DateTime.now())).inDays;
+      final daysLeft = DateUtils.dateOnly(asset.endDate)
+          .difference(DateUtils.dateOnly(DateTime.now()))
+          .inDays;
       final term = daysLeft > 0
           ? AssetConfig.remainingDays(daysLeft)
           : AssetConfig.expired;
@@ -1234,16 +1237,14 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         labelKey: asset.type.name,
       ),
     );
-    final menuTextStyle = DefaultTextStyle.of(
-      context,
-    ).style.merge(TextStyles.bodyRegular);
+    final menuTextStyle = DefaultTextStyle.of(context).style
+        .merge(TextStyles.bodyRegular);
     final canChangeCategory = _moveDestinations(asset).isNotEmpty;
     final canRemind = asset is TimeDeposit && _demo == null;
     final canRollover =
         asset is TimeDeposit &&
-        !DateUtils.dateOnly(
-          asset.endDate,
-        ).isAfter(DateUtils.dateOnly(DateTime.now()));
+        !DateUtils.dateOnly(asset.endDate)
+            .isAfter(DateUtils.dateOnly(DateTime.now()));
     return AssetCardFrame(
       institution: Institution.find(asset.institutionId),
       leading: ReorderableDragStartListener(

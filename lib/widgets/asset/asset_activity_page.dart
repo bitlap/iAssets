@@ -1,5 +1,5 @@
 import 'package:decimal/decimal.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../config/asset_config.dart';
@@ -175,9 +175,8 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                   suffixIcon: _search.text.isEmpty
                       ? null
                       : IconButton(
-                          tooltip: MaterialLocalizations.of(
-                            context,
-                          ).clearButtonTooltip,
+                          tooltip: MaterialLocalizations.of(context)
+                              .clearButtonTooltip,
                           icon: const Icon(Icons.cancel, size: 18),
                           onPressed: () => setState(_search.clear),
                         ),

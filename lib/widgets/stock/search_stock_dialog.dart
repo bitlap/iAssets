@@ -2,8 +2,10 @@ import '../common/empty_state_widget.dart';
 import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
 import 'trade_entry_sheet.dart';
+
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/stock_model.dart';
 import '../../l10n/l10n.dart';
@@ -403,9 +405,8 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                 ),
                 if (_controller.text.isNotEmpty)
                   IconButton(
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).clearButtonTooltip,
+                    tooltip: MaterialLocalizations.of(context)
+                        .clearButtonTooltip,
                     onPressed: () {
                       _controller.clear();
                       _debounceTimer?.cancel();

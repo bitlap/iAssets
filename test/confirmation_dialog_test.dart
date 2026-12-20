@@ -1,3 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:assets/config/app_config.dart';
 import 'package:assets/config/institution.dart';
 import 'package:assets/l10n/l10n.dart';
@@ -6,9 +8,10 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/confirm_delete_dialog.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 
 import 'support/core_fixtures.dart' show stock;
 import 'time_deposit_rollover_test.dart' show host;

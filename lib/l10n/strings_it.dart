@@ -25,8 +25,7 @@ const Map<String, String> stringsIt = {
   "incomeReviewTitle": "Entrate da verificare",
   "incomeReviewDays": "Ultimi {days} giorni",
   "incomeReviewEmpty": "Nessuna entrata da verificare",
-  "incomeReviewHint":
-      "La data di pagamento o scadenza è passata e non è stato registrato alcun incasso.",
+  "incomeReviewHint": "La data di pagamento o scadenza è passata e non è stato registrato alcun incasso.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Interessi stimati",
   "incomeThisYear": "Incassato quest’anno",
@@ -56,8 +55,7 @@ const Map<String, String> stringsIt = {
   "incomeDestination": "Destinazione interessi",
   "incomeMaturity": "Scadenza",
   "incomeAsset": "Vedi attività",
-  "incomeNote":
-      "Solo interessi, capitale escluso. La registrazione non aumenta il patrimonio totale.",
+  "incomeNote": "Solo interessi, capitale escluso. La registrazione non aumenta il patrimonio totale.",
   "reminderTitle": "Promemoria scadenze",
   "reminderLead": "Giorni di anticipo",
   "reminderDay": "Alla scadenza",
@@ -73,8 +71,7 @@ const Map<String, String> stringsIt = {
   "reminderBody": "Controlla i depositi in scadenza il {date}.",
   "fxType": "Per tipo",
   "fxCurrency": "Per valuta",
-  "fxExposure":
-      "Per valuta di denominazione. Le criptovalute sono separate dai saldi in USD.",
+  "fxExposure": "Per valuta di denominazione. Le criptovalute sono separate dai saldi in USD.",
   "fxScenario": "Simulazione valutaria",
   "fxNote":
       "Mostra solo l’effetto sul totale convertito. Non incide sul rendimento.",
@@ -87,10 +84,8 @@ const Map<String, String> stringsIt = {
   "depositMaturityAmount": "Importo a scadenza",
   "depositMonthlyEstimate": "Stima mensile",
   "depositAtMaturity": "Interessi a scadenza",
-  "depositIncomeNote":
-      "Il totale delle attività include gli interessi stimati per l’intera durata dei depositi vincolati non ancora scaduti. La banca determina gli interessi effettivi.",
-  "depositIncomeHelp":
-      "Media mensile = capitale × tasso annuo ÷ 12. Gli interessi maturati sono stimati in base ai giorni trascorsi dall’inizio del vincolo.\n\nIl grafico ripartisce per giorno gli interessi di ogni mese di deposito tra i mesi di calendario. Non indica pagamenti mensili. La vista a scadenza riporta tutti gli interessi, capitale escluso, nel mese di scadenza.\n\nSi considera solo il periodo in corso. Al rinnovo si usa il nuovo capitale. Il patrimonio totale include già l’importo stimato a scadenza.",
+  "depositIncomeNote": "Il totale delle attività include gli interessi stimati per l’intera durata dei depositi vincolati non ancora scaduti. La banca determina gli interessi effettivi.",
+  "depositIncomeHelp": "Media mensile = capitale × tasso annuo ÷ 12. Gli interessi maturati sono stimati in base ai giorni trascorsi dall’inizio del vincolo.\n\nIl grafico ripartisce per giorno gli interessi di ogni mese di deposito tra i mesi di calendario. Non indica pagamenti mensili. La vista a scadenza riporta tutti gli interessi, capitale escluso, nel mese di scadenza.\n\nSi considera solo il periodo in corso. Al rinnovo si usa il nuovo capitale. Il patrimonio totale include già l’importo stimato a scadenza.",
   "guideTitle": "Guida introduttiva",
   "guideStart": "Inizia con iAssets",
   "guideSkip": "Salta",
@@ -117,16 +112,12 @@ const Map<String, String> stringsIt = {
   "heldScope": "Aperte",
   "closedScope": "Chiuse",
   "closedEmpty": "Nessuna posizione chiusa",
-  "closedLegacy":
-      "I dati eliminati dalle versioni precedenti non possono essere ripristinati automaticamente.",
+  "closedLegacy": "I dati eliminati dalle versioni precedenti non possono essere ripristinati automaticamente.",
   "confirmClose": "Chiudere la posizione?",
-  "closeArchiveHint":
-      "Verrà rimossa dal portafoglio. Operazioni e dividendi resteranno in Posizioni chiuse.",
+  "closeArchiveHint": "Verrà rimossa dal portafoglio. Operazioni e dividendi resteranno in Posizioni chiuse.",
   "resultCloseSuccess": "Posizione chiusa e archiviata",
-  "closedDelete":
-      "Eliminare definitivamente operazioni e dividendi di questa posizione? Non è possibile annullare. Altre posizioni e backup non cambieranno.",
-  "corporateSourceConflict":
-      "Le fonti dell’operazione non concordano. Verificale prima di applicare un rapporto.",
+  "closedDelete": "Eliminare definitivamente operazioni e dividendi di questa posizione? Non è possibile annullare. Altre posizioni e backup non cambieranno.",
+  "corporateSourceConflict": "Le fonti dell’operazione non concordano. Verificale prima di applicare un rapporto.",
   "corporateLater": "Più tardi",
   "corporateActions": "Operazioni societarie",
   "corporateSplit": "Frazionamento azionario",
@@ -135,12 +126,9 @@ const Map<String, String> stringsIt = {
   "corporateDue": "In vigore · Da verificare",
   "corporateApply": "Conferma rettifica",
   "corporateHandled": "Già gestito",
-  "corporateHint":
-      "Cambia solo il numero di azioni; il costo totale resta invariato. Verifica rapporto, data di efficacia e trattamento delle frazioni del broker. I dati pubblici possono essere ritardati o incompleti.",
-  "corporateReview":
-      "La posizione è stata corretta o lo storico è incompleto. Verifica prima di applicare due volte la rettifica.",
-  "corporateHandledHint":
-      "Segna come gestito senza modificare azioni o costo. Conferma che la posizione nell’app è corretta e non richiede altre conversioni.",
+  "corporateHint": "Cambia solo il numero di azioni; il costo totale resta invariato. Verifica rapporto, data di efficacia e trattamento delle frazioni del broker. I dati pubblici possono essere ritardati o incompleti.",
+  "corporateReview": "La posizione è stata corretta o lo storico è incompleto. Verifica prima di applicare due volte la rettifica.",
+  "corporateHandledHint": "Segna come gestito senza modificare azioni o costo. Conferma che la posizione nell’app è corretta e non richiede altre conversioni.",
   "corporateEffectiveDate": "Data di efficacia",
 
   "imageTooLarge": "Le immagini non devono superare 20 MB",
@@ -149,10 +137,8 @@ const Map<String, String> stringsIt = {
   "syncAccountChanged":
       "Il tuo account iCloud è cambiato. La sincronizzazione è in pausa.",
   "syncUseAccount": "Sincronizza con questo account",
-  "syncAccountMergeWarning":
-      "I dati locali verranno uniti all’account iCloud attuale. Conferma che l’account ti appartiene.",
-  "syncTradeConflict":
-      "Le operazioni simultanee sono in conflitto. Controlla i record in Sincronizzazione e recupero prima di continuare.",
+  "syncAccountMergeWarning": "I dati locali verranno uniti all’account iCloud attuale. Conferma che l’account ti appartiene.",
+  "syncTradeConflict": "Le operazioni simultanee sono in conflitto. Controlla i record in Sincronizzazione e recupero prima di continuare.",
 
   "syncProfitHistory": "Storico profitti/perdite",
   "syncDailyProfits": "Storico giornaliero profitti/perdite",
@@ -161,39 +147,31 @@ const Map<String, String> stringsIt = {
 
   "syncLastSuccess": "Ultima sincronizzazione riuscita",
   "syncLastAttempt": "Ultimo tentativo",
-  "syncTimeHint":
-      "Gli orari indicano richieste manuali su questo dispositivo, non la ricezione dei dati sugli altri.",
+  "syncTimeHint": "Gli orari indicano richieste manuali su questo dispositivo, non la ricezione dei dati sugli altri.",
   "syncTimeUnavailable": "Orari di sincronizzazione non disponibili",
 
   "syncRetryAction": "Sincronizza di nuovo",
-  "syncRetryDescription":
-      "Riconnetti iCloud per caricare le modifiche locali e leggere gli aggiornamenti nel cloud.",
-  "syncBackupDescription":
-      "Se i dati locali non sono leggibili, ripristina l’ultimo salvataggio completo di questo gruppo. Le modifiche successive potrebbero andare perse; l’originale danneggiato viene conservato.",
+  "syncRetryDescription": "Riconnetti iCloud per caricare le modifiche locali e leggere gli aggiornamenti nel cloud.",
+  "syncBackupDescription": "Se i dati locali non sono leggibili, ripristina l’ultimo salvataggio completo di questo gruppo. Le modifiche successive potrebbero andare perse; l’originale danneggiato viene conservato.",
   "syncRestoreAction": "Ripristina questa versione",
-  "syncRestoreDescription":
-      "Ripristina solo questo record alla versione scelta. Gli altri record non cambiano e le versioni conservate rimangono disponibili.",
+  "syncRestoreDescription": "Ripristina solo questo record alla versione scelta. Gli altri record non cambiano e le versioni conservate rimangono disponibili.",
   "syncRestoreDone": "Ripristinato",
-  "syncRetryDone":
-      "Richiesta di sincronizzazione completata. Verifica la ricezione sugli altri dispositivi.",
+  "syncRetryDone": "Richiesta di sincronizzazione completata. Verifica la ricezione sugli altri dispositivi.",
   "syncHoldingDetails": "Dettagli delle azioni",
   "syncTrades": "Attività delle azioni",
   "syncCategories": "Categorie di attività",
   "syncRecordType": "Tipo di attività",
 
-  "syncStockRecoveryNotice":
-      "I dettagli delle azioni e i relativi registri vengono ripristinati separatamente. I totali vengono ricalcolati dai dati ripristinati.",
+  "syncStockRecoveryNotice": "I dettagli delle azioni e i relativi registri vengono ripristinati separatamente. I totali vengono ricalcolati dai dati ripristinati.",
   // 同步状态与显式恢复。
   "syncRecovery": "Sincronizzazione e recupero",
   "syncVersions": "Versioni in conflitto conservate",
   "syncRecoverPrevious": "Ripristina backup locale",
-  "syncRecoveryNotice":
-      "Le modifiche in conflitto vengono conservate. Scegli la versione da ripristinare.",
+  "syncRecoveryNotice": "Le modifiche in conflitto vengono conservate. Scegli la versione da ripristinare.",
   "syncCloudUnavailable":
       "iCloud non è disponibile. I dati locali sono conservati.",
   "syncCloudPending": "In attesa del download dei dati da iCloud.",
-  "syncLocalReady":
-      "I dati locali sono leggibili. Verifica la ricezione su ciascun altro dispositivo.",
+  "syncLocalReady": "I dati locali sono leggibili. Verifica la ricezione su ciascun altro dispositivo.",
 
   "appName": "iAssets",
   'btnSaving': 'Salvataggio…',
@@ -235,8 +213,7 @@ const Map<String, String> stringsIt = {
   "addStockBySearchDesc":
       "Cerca nel mercato e recupera le quotazioni automaticamente",
   "addCustomStock": "Azione personalizzata",
-  "addCustomStockDesc":
-      "Inserisci manualmente il nome della società, le azioni possedute e il prezzo corrente delle azioni",
+  "addCustomStockDesc": "Inserisci manualmente il nome della società, le azioni possedute e il prezzo corrente delle azioni",
   "customStockName": "Nome dell'azienda",
   "customStockNameHint": "Inserisci il nome dell'azienda",
   "customStockCode": "Simbolo del titolo azionario",
@@ -263,10 +240,8 @@ const Map<String, String> stringsIt = {
   "sectionOther": "Altro",
   "syncSettingsLabel": "Sincronizzazione iCloud",
   "syncItemSettings": "Impostazioni",
-  "syncScope":
-      "Le impostazioni di privacy e i promemoria di scadenza restano su questo dispositivo. Le credenziali dell’exchange sono salvate nel portachiavi di sistema. La loro sincronizzazione tra dispositivi dipende dalle impostazioni di sistema del portachiavi iCloud, indipendentemente da questo interruttore.",
-  "syncPrivacyNote":
-      "Senza sincronizzazione, i dati patrimoniali restano su questo dispositivo. I server dello sviluppatore non li memorizzano.",
+  "syncScope": "Le impostazioni di privacy e i promemoria di scadenza restano su questo dispositivo. Le credenziali dell’exchange sono salvate nel portachiavi di sistema. La loro sincronizzazione tra dispositivi dipende dalle impostazioni di sistema del portachiavi iCloud, indipendentemente da questo interruttore.",
+  "syncPrivacyNote": "Senza sincronizzazione, i dati patrimoniali restano su questo dispositivo. I server dello sviluppatore non li memorizzano.",
   "sortLabel": "Ordinamento predefinito",
   "sortByProfit": "Ordina per profitto dell'investimento",
   "sortByHoldings": "Ordina per valore delle partecipazioni",
@@ -312,10 +287,8 @@ const Map<String, String> stringsIt = {
   "licenseDescWorkmanager": "Pianificazione delle attività in background",
   "dataSourceDescEastMoney": "Ricerca titoli/ricerca codici",
   "dataSourceDescTencent": "Preventivi/modifiche in tempo reale",
-  "dataSourceDescYahoo":
-      "Quotazioni di Londra/Quotazioni di backup per Giappone, Corea e OTC (potrebbero subire ritardi)",
-  "dataSourceDescStockLogos":
-      "Loghi aziendali; Le azioni di Pechino possono ricorrere ai siti Web delle società",
+  "dataSourceDescYahoo": "Quotazioni di Londra/Quotazioni di backup per Giappone, Corea e OTC (potrebbero subire ritardi)",
+  "dataSourceDescStockLogos": "Loghi aziendali; Le azioni di Pechino possono ricorrere ai siti Web delle società",
   "dataSourceDescExchangeRate": "Dati sui tassi di cambio",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
@@ -323,8 +296,7 @@ const Map<String, String> stringsIt = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Patrimonio totale",
   "assetTodayProfit": "Guadagno/perdita di oggi",
-  "assetTodayProfitHelp":
-      "Il risultato odierno è il risultato delle posizioni detenute, escluse le differenze contabili cumulative delle rettifiche, meno il riferimento del giorno di negoziazione alle 9:00 Eastern Time. Il riferimento usa lo stesso calcolo e segue l’ora legale statunitense.",
+  "assetTodayProfitHelp": "Il risultato odierno è il risultato delle posizioni detenute, escluse le differenze contabili cumulative delle rettifiche, meno il riferimento del giorno di negoziazione alle 9:00 Eastern Time. Il riferimento usa lo stesso calcolo e segue l’ora legale statunitense.",
   "assetTotalCost": "Valore di mercato",
   "assetTotalProfit": "Profitti/perdite delle posizioni",
   "assetTotalDividends": "Dividendi",
@@ -342,22 +314,17 @@ const Map<String, String> stringsIt = {
   "assetSelectCurrency": "Seleziona Valuta",
   "assetTotalCostHelp": "Prezzo attuale per azione × azioni possedute",
   "assetTotalRealizedPL": "Guadagni/perdite realizzati",
-  "assetTotalProfitHelp":
-      "Profitti/perdite delle posizioni = valore di mercato delle posizioni − costo delle posizioni. Il costo comprende gli acquisti e le commissioni, al netto dei ricavi di vendita e delle rettifiche delle posizioni. Include solo le azioni ancora detenute, con utili e perdite derivanti dalle loro vendite parziali.",
-  "assetTotalAssetsHelp":
-      "Il patrimonio azionario corrisponde al valore di mercato delle azioni attualmente detenute. I ricavi netti delle vendite passate non vengono aggiunti al patrimonio attuale. Registra separatamente la liquidità ancora detenuta nella pagina Patrimonio.",
-  "assetOverallAssetsHelp":
-      "Patrimonio totale = valore di mercato delle azioni detenute + valore delle criptovalute + saldi degli altri beni, convertiti nella valuta scelta. Dividendi e ricavi delle vendite non si aggiungono separatamente. Se registrati come liquidità, sono inclusi nei saldi.",
-  "assetTotalDividendsHelp":
-      "Dividendi netti ricevuti sulle posizioni aperte. Dopo la vendita totale, il conteggio riparte al riacquisto. La percentuale è il totale diviso per il valore di mercato attuale di tutte le posizioni, senza annualizzazione.",
+  "assetTotalProfitHelp": "Profitti/perdite delle posizioni = valore di mercato delle posizioni − costo delle posizioni. Il costo comprende gli acquisti e le commissioni, al netto dei ricavi di vendita e delle rettifiche delle posizioni. Include solo le azioni ancora detenute, con utili e perdite derivanti dalle loro vendite parziali.",
+  "assetTotalAssetsHelp": "Il patrimonio azionario corrisponde al valore di mercato delle azioni attualmente detenute. I ricavi netti delle vendite passate non vengono aggiunti al patrimonio attuale. Registra separatamente la liquidità ancora detenuta nella pagina Patrimonio.",
+  "assetOverallAssetsHelp": "Patrimonio totale = valore di mercato delle azioni detenute + valore delle criptovalute + saldi degli altri beni, convertiti nella valuta scelta. Dividendi e ricavi delle vendite non si aggiungono separatamente. Se registrati come liquidità, sono inclusi nei saldi.",
+  "assetTotalDividendsHelp": "Dividendi netti ricevuti sulle posizioni aperte. Dopo la vendita totale, il conteggio riparte al riacquisto. La percentuale è il totale diviso per il valore di mercato attuale di tutte le posizioni, senza annualizzazione.",
   "assetTotalSellAmount": "Ricavi netti delle vendite",
   "assetCostDetailLabel": "Costo delle posizioni",
   "assetFloatProfitLabel": "Profitti/perdite delle posizioni",
   "assetAfterTaxDividendsLabel": "Dividendi al netto delle imposte",
   "assetDividendRateLabel": "Rapporto dividendi cumulativi",
   "assetPositionRatioLabel": "Allocazione delle risorse",
-  "assetPositionRatioHelp":
-      "Valore di ciascuna categoria di asset/attivo totale; le azioni includono solo le partecipazioni correnti",
+  "assetPositionRatioHelp": "Valore di ciascuna categoria di asset/attivo totale; le azioni includono solo le partecipazioni correnti",
   "marketAll": "Tutto",
   "marketUS": "Stati Uniti",
   "marketNASDAQ": "NASDAQ",
@@ -428,11 +395,9 @@ const Map<String, String> stringsIt = {
   "editReduceSharesHint": "Inserisci le quote da ridurre",
   "editInvalidInput": "Inserisci un numero valido di azioni e un prezzo",
   "editOverflow": "Non è possibile ridurre più azioni di quelle possedute",
-  "deleteConfirmContent":
-      "Questa posizione e tutte le relative registrazioni di operazioni e dividendi saranno eliminate definitivamente. L’azione è irreversibile.",
+  "deleteConfirmContent": "Questa posizione e tutte le relative registrazioni di operazioni e dividendi saranno eliminate definitivamente. L’azione è irreversibile.",
   "stockDeleteImpact": "Questi dati non saranno più inclusi in {reports}.",
-  "stockDeleteKeepHistory":
-      "Se hai venduto tutte le azioni, scegli “{path}” per conservare lo storico.",
+  "stockDeleteKeepHistory": "Se hai venduto tutte le azioni, scegli “{path}” per conservare lo storico.",
   "dividendAddTitle": "Registra dividendo",
   "dividendTitle": "Dividendo",
   "dividendDateLabel": "Data del dividendo",
@@ -472,16 +437,13 @@ const Map<String, String> stringsIt = {
   "recordsEmptyOp": "Ancora nessuno scambio",
   "recordsEmptyOpHint": "Aggiungi il tuo primo acquisto o vendita",
   "recordsEmptyDiv": "Nessun dividendo ancora",
-  "recordsEmptyDivHint":
-      "Apri una scheda del titolo e scegli {action} per aggiungere un dividendo",
+  "recordsEmptyDivHint": "Apri una scheda del titolo e scegli {action} per aggiungere un dividendo",
   "profitResetToday": "Reimposta il grafico di oggi",
-  "profitResetTodayHint":
-      "Cancella i punti di oggi e azzera il risultato giornaliero usando il valore attuale come riferimento. I giorni precedenti e le operazioni restano invariati. La modifica verrà sincronizzata.",
+  "profitResetTodayHint": "Cancella i punti di oggi e azzera il risultato giornaliero usando il valore attuale come riferimento. I giorni precedenti e le operazioni restano invariati. La modifica verrà sincronizzata.",
   "profitSelectPointHint":
       "Tocca o trascina sul grafico per selezionare un punto da eliminare",
   "profitRemovePoint": "Elimina il punto selezionato",
-  "profitRemovePointHint":
-      "Verrà rimosso solo questo punto. Il valore iniziale di oggi e gli altri punti resteranno invariati. La modifica verrà sincronizzata.",
+  "profitRemovePointHint": "Verrà rimosso solo questo punto. Il valore iniziale di oggi e gli altri punti resteranno invariati. La modifica verrà sincronizzata.",
   "profitNoData": "Nessun dato",
   "filterMarketTitle": "Filtra mercato",
   "dragBetweenCategoriesHint": "Trascina tra le intestazioni delle categorie",
@@ -494,12 +456,10 @@ const Map<String, String> stringsIt = {
   "recordsOpTotalCost": "Costo totale",
   "recordsDeleteOpConfirm": "Eliminare questo record dell'operazione?",
   "recordsDeleteDivConfirm": "Eliminare questo record di dividendi?",
-  "recordsDeleteHint":
-      "I record di apertura, incremento, riduzione, chiusura e correzione di una posizione non si possono modificare o eliminare.",
+  "recordsDeleteHint": "I record di apertura, incremento, riduzione, chiusura e correzione di una posizione non si possono modificare o eliminare.",
   "recordsDivDeleteHint":
       "Tocca per modificare o scorri verso sinistra per eliminare. {impact}",
-  "recordsDivDeleteImpact":
-      "L’eliminazione di un dividendo è definitiva. I proventi da dividendi vengono ricalcolati in «{analysis}».",
+  "recordsDivDeleteImpact": "L’eliminazione di un dividendo è definitiva. I proventi da dividendi vengono ricalcolati in «{analysis}».",
   "recordsFormulaLabel": "Formula",
   "recordsOpLabel": "Valore",
   "recordsDivLabel": "Dividendo",
@@ -525,8 +485,7 @@ const Map<String, String> stringsIt = {
   "dividendStockCount": "Azioni ({n})",
   "dividendOverviewTitle": "Dividendi",
   "dividendOverviewEmpty": "Nessun dividendo ancora",
-  "dividendOverviewEmptyHint":
-      "Apri una scheda del titolo e scegli {action} per aggiungere un dividendo",
+  "dividendOverviewEmptyHint": "Apri una scheda del titolo e scegli {action} per aggiungere un dividendo",
   "dividendTabByStock": "Per azione",
   "dividendTabByRecord": "Per registrazione",
   "dividendCostYield": "Rendimento dei dividendi sul costo",
@@ -622,8 +581,7 @@ const Map<String, String> stringsIt = {
   "institutionOptional": "Banca, portafoglio o intermediario (facoltativo)",
   "institutionChoose": "Scegli operatore",
   "institutionRemove": "Rimuovi etichetta",
-  "institutionHelp":
-      "Visibile solo espandendo la categoria. Il nome dell’attività non cambia.",
+  "institutionHelp": "Visibile solo espandendo la categoria. Il nome dell’attività non cambia.",
   "institutionSearch": "Cerca per nome o sigla",
   "institutionRecent": "Usati di recente",
   "institutionAll": "Tutti gli operatori",
@@ -656,8 +614,7 @@ const Map<String, String> stringsIt = {
   "backupImport": "Importa dati",
   "backupExportDesc":
       "Esporta tutte le posizioni, i record e le impostazioni come file JSON",
-  "backupImportDesc":
-      "Il ripristino da JSON sovrascrive i dati attuali. Importare posizioni riavvia il grafico di oggi.",
+  "backupImportDesc": "Il ripristino da JSON sovrascrive i dati attuali. Importare posizioni riavvia il grafico di oggi.",
   "backupExportSuccess": "Esportazione riuscita",
   "backupImportSuccess": "Importazione riuscita",
   "backupImportConfirm":
@@ -681,14 +638,12 @@ const Map<String, String> stringsIt = {
   "fileBrowserEmpty": "Directory vuota",
   "fileBrowserFileName": "Nome del file",
   "fileBrowserSave": "Salva",
-  'backupInvalidFileName':
-      "Scegli un altro nome per il backup. I file interni dell’app sono protetti.",
+  'backupInvalidFileName': "Scegli un altro nome per il backup. I file interni dell’app sono protetti.",
   "fileBrowserSaveFail": "Salvataggio non riuscito",
   "fileBrowserImportConfirm": "Importa",
   "cryptoAccountEquity": "Patrimonio netto del conto",
   "cryptoBinanceOnly": "Attualmente è supportato solo Binance",
-  "cryptoRiskTestPassed":
-      "Le query sull'account sono state superate. Rilevate autorizzazioni di trading; riconoscere il rischio prima di aggiungere.",
+  "cryptoRiskTestPassed": "Le query sull'account sono state superate. Rilevate autorizzazioni di trading; riconoscere il rischio prima di aggiungere.",
   "cryptoBreakdownLead": "Piombo",
   "cryptoBreakdownFutures": "Futuri",
   "cryptoBreakdownSpot": "Spot",
@@ -712,29 +667,23 @@ const Map<String, String> stringsIt = {
   "cryptoUS": "Stati Uniti/Australia",
   "cryptoEU": "SEE",
   "cryptoNotes": "Prima di connettersi",
-  "cryptoNotesBody":
-      "Preferisci sempre una chiave API dedicata di sola lettura. Disabilita trading, prelievi e trasferimenti. Le chiavi abilitate al trading comportano il rischio di perdita di asset; Stai attento. Possono ancora essere aggiunti dopo aver superato con successo il test e il riconoscimento del rischio. Questa app interroga solo i dati e non effettua mai scambi. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. Controlla le restrizioni IP. I valori delle monete utilizzano i prezzi di mercato di riferimento e i tassi di cambio di Coinbase; gli importi fiat utilizzano i tassi di cambio dell'app. Le stime sono solo di riferimento.",
-  "cryptoAcknowledge":
-      "Ho letto le note, ho capito che sono preferibili le chiavi di sola lettura e disabilitati prelievi e trasferimenti",
+  "cryptoNotesBody": "Preferisci sempre una chiave API dedicata di sola lettura. Disabilita trading, prelievi e trasferimenti. Le chiavi abilitate al trading comportano il rischio di perdita di asset; Stai attento. Possono ancora essere aggiunti dopo aver superato con successo il test e il riconoscimento del rischio. Questa app interroga solo i dati e non effettua mai scambi. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. Controlla le restrizioni IP. I valori delle monete utilizzano i prezzi di mercato di riferimento e i tassi di cambio di Coinbase; gli importi fiat utilizzano i tassi di cambio dell'app. Le stime sono solo di riferimento.",
+  "cryptoAcknowledge": "Ho letto le note, ho capito che sono preferibili le chiavi di sola lettura e disabilitati prelievi e trasferimenti",
   "cryptoTest": "Testare la connessione",
   "cryptoTesting": "Verifica dell'account e delle autorizzazioni…",
-  "cryptoTestPassed":
-      "Query sull'account e controlli delle autorizzazioni completati. Pronto per essere aggiunto.",
+  "cryptoTestPassed": "Query sull'account e controlli delle autorizzazioni completati. Pronto per essere aggiunto.",
   "cryptoSave": "Aggiungi connessione",
   "cryptoRemove": "Rimuovere la connessione",
-  "cryptoRemoveConfirm":
-      "Rimuovere questa connessione e le sue credenziali dal portachiavi iCloud? La rimozione si sincronizza con gli altri dispositivi e non modifica l’account dell’exchange.",
+  "cryptoRemoveConfirm": "Rimuovere questa connessione e le sue credenziali dal portachiavi iCloud? La rimozione si sincronizza con gli altri dispositivi e non modifica l’account dell’exchange.",
   "cryptoCancel": "Annulla",
   "cryptoEmpty": "Nessuna centrale collegata",
-  "cryptoEmptyHint":
-      "Aggiungi un API di sola lettura per visualizzare le risorse. Tirare verso il basso per rinfrescare.",
+  "cryptoEmptyHint": "Aggiungi un API di sola lettura per visualizzare le risorse. Tirare verso il basso per rinfrescare.",
   "cryptoNoBalances": "Nessuna risorsa da visualizzare",
   "cryptoNoPositions": "Nessuna posizione future da visualizzare",
   "cryptoNoTime": "Non ancora sincronizzato",
   "cryptoUpdated": "{time} aggiornato",
   "cryptoIncomplete": "Valutazione incompleta",
-  "cryptoRefreshHint":
-      "Si aggiorna ogni 5 minuti mentre l'app è in primo piano. Tirare verso il basso per rinfrescare immediatamente. I dati sulle risorse vengono conservati solo per la sessione corrente e non vengono salvati su questo dispositivo.",
+  "cryptoRefreshHint": "Si aggiorna ogni 5 minuti mentre l'app è in primo piano. Tirare verso il basso per rinfrescare immediatamente. I dati sulle risorse vengono conservati solo per la sessione corrente e non vengono salvati su questo dispositivo.",
   "cryptoUnknown": "Non valutato",
   "cryptoAvailable": "Saldo disponibile",
   "cryptoFrozen": "Saldo bloccato",
@@ -756,30 +705,18 @@ const Map<String, String> stringsIt = {
   "cryptoLeadEquity": "Conto del trader principale",
   "cryptoCopyEquity": "Conto di copy trading",
   "cryptoScope": "Copertura del conto",
-  "cryptoScopeBinance":
-      "Sincronizza i saldi spot, le azioni e le posizioni USD-M e COIN-M. Nessun ordine o modifica delle risorse. Aggiungi portafogli lead separatamente utilizzando il tipo corrispondente e API. Si consigliano chiavi di sola lettura; le autorizzazioni di trading attivano un avviso di rischio. I portafogli dei follower, i finanziamenti, il guadagno, il margine e altri conti secondari non sono coperti dalla copertura.",
-  "cryptoScopeOkx":
-      "Legge il capitale e le posizioni del conto di trading corrente, compresi i fondel trader principale/copia restituiti al suo interno, conteggiati una volta. Finanziamento, Guadagno e altri account secondari non sono coperti.",
-  "cryptoScopeBybit":
-      "Quantità di azioni/monete di trading unificato globale e copy trading restituite da Panoramica risorse. Collega un conto master-trader separato utilizzando la propria chiave API. Copia i dettagli della posizione del portafoglio potrebbero non essere disponibili.",
-  "cryptoNoticeUnified":
-      "Il patrimonio unificato comprende già garanzie e derivati ​​P&L. Le righe di saldo e posizione sono informative e non vengono aggiunte nuovamente.",
-  "cryptoNoticeCopyUnavailable":
-      "La query di copy trading non è riuscita o non è supportata; tali beni mancano dalla valutazione.",
-  "cryptoNoticeCopyPositions":
-      "Il copy trading utilizza il patrimonio netto riportato in borsa; i dettagli delle posizioni di portafoglio non disponibili non indicano posizioni pari a zero.",
-  "cryptoErrorReadOnly":
-      "È richiesto l'accesso in lettura. Disabilita prelievi e trasferimenti, quindi prova di nuovo.",
-  "cryptoErrorNetwork":
-      "Impossibile leggere l'account. Controlla la rete, le autorizzazioni API, la regione di registrazione e la lista consentita degli IP.",
-  "cryptoErrorNetworkConnection":
-      "Impossibile connettersi allo scambio. Controlla le impostazioni della rete o del proxy e riprova.",
-  "cryptoErrorNetworkTls":
-      "Connessione protetta non riuscita. Controlla l'orologio del dispositivo e i certificati di rete, quindi riprova.",
-  "cryptoErrorBinanceAccess":
-      "Binance ha rifiutato la richiesta API. Controlla la chiave API, l'autorizzazione di lettura e la lista consentita degli IP.",
-  "cryptoErrorBinanceTime":
-      "L'orologio del dispositivo è diverso dall'orario del server Binance. Correggilo e riprova.",
+  "cryptoScopeBinance": "Sincronizza i saldi spot, le azioni e le posizioni USD-M e COIN-M. Nessun ordine o modifica delle risorse. Aggiungi portafogli lead separatamente utilizzando il tipo corrispondente e API. Si consigliano chiavi di sola lettura; le autorizzazioni di trading attivano un avviso di rischio. I portafogli dei follower, i finanziamenti, il guadagno, il margine e altri conti secondari non sono coperti dalla copertura.",
+  "cryptoScopeOkx": "Legge il capitale e le posizioni del conto di trading corrente, compresi i fondel trader principale/copia restituiti al suo interno, conteggiati una volta. Finanziamento, Guadagno e altri account secondari non sono coperti.",
+  "cryptoScopeBybit": "Quantità di azioni/monete di trading unificato globale e copy trading restituite da Panoramica risorse. Collega un conto master-trader separato utilizzando la propria chiave API. Copia i dettagli della posizione del portafoglio potrebbero non essere disponibili.",
+  "cryptoNoticeUnified": "Il patrimonio unificato comprende già garanzie e derivati ​​P&L. Le righe di saldo e posizione sono informative e non vengono aggiunte nuovamente.",
+  "cryptoNoticeCopyUnavailable": "La query di copy trading non è riuscita o non è supportata; tali beni mancano dalla valutazione.",
+  "cryptoNoticeCopyPositions": "Il copy trading utilizza il patrimonio netto riportato in borsa; i dettagli delle posizioni di portafoglio non disponibili non indicano posizioni pari a zero.",
+  "cryptoErrorReadOnly": "È richiesto l'accesso in lettura. Disabilita prelievi e trasferimenti, quindi prova di nuovo.",
+  "cryptoErrorNetwork": "Impossibile leggere l'account. Controlla la rete, le autorizzazioni API, la regione di registrazione e la lista consentita degli IP.",
+  "cryptoErrorNetworkConnection": "Impossibile connettersi allo scambio. Controlla le impostazioni della rete o del proxy e riprova.",
+  "cryptoErrorNetworkTls": "Connessione protetta non riuscita. Controlla l'orologio del dispositivo e i certificati di rete, quindi riprova.",
+  "cryptoErrorBinanceAccess": "Binance ha rifiutato la richiesta API. Controlla la chiave API, l'autorizzazione di lettura e la lista consentita degli IP.",
+  "cryptoErrorBinanceTime": "L'orologio del dispositivo è diverso dall'orario del server Binance. Correggilo e riprova.",
   "cryptoErrorBinanceSignature":
       "Firma API rifiutata. Controlla il segreto API e riprova.",
   "cryptoStagePermissions": "Controllo dei permessi",
@@ -787,60 +724,44 @@ const Map<String, String> stringsIt = {
   "cryptoStageUsdm": "Future USD-M",
   "cryptoStageCoinm": "Future COIN-M",
   "cryptoErrorTimeout": "Richiesta scaduta. Per favore riprova.",
-  "cryptoErrorResponse":
-      "Risposta di scambio incompleta. L'ultimo risultato positivo di questa sessione è ancora mostrato.",
+  "cryptoErrorResponse": "Risposta di scambio incompleta. L'ultimo risultato positivo di questa sessione è ancora mostrato.",
   "cryptoErrorDuplicate": "Questo conto di scambio è già connesso.",
   "cryptoErrorDuplicateCredentials":
       "Questa chiave API e il segreto sono già stati aggiunti.",
   "cryptoErrorRetest":
       "Risultato del test scaduto. Testare nuovamente la connessione.",
-  "cryptoErrorStorage":
-      "L'archiviazione sicura non è disponibile. Sblocca questo dispositivo e riprova.",
+  "cryptoErrorStorage": "L'archiviazione sicura non è disponibile. Sblocca questo dispositivo e riprova.",
   "cryptoErrorAccountChanged":
       "L'identità dell'account è cambiata. Rimuovere e ricollegare.",
-  "cryptoErrorFuturesUnavailable":
-      "Impossibile leggere il conto futures. Controlla l'attivazione dell'account, i permessi di lettura API e le restrizioni IP.",
+  "cryptoErrorFuturesUnavailable": "Impossibile leggere il conto futures. Controlla l'attivazione dell'account, i permessi di lettura API e le restrizioni IP.",
   "cryptoRequired": "Obbligatorio",
   "cryptoCredentialsChanged": "Le credenziali sono cambiate. Prova di nuovo.",
-  "cryptoPartial":
-      "Non è stato possibile valutare alcune risorse o non rientrano nell'ambito supportato.",
+  "cryptoPartial": "Non è stato possibile valutare alcune risorse o non rientrano nell'ambito supportato.",
   "cryptoRefresh": "Aggiorna",
   "cryptoAccountRole": "Scopo dell'account",
   "cryptoRegularAccount": "Conto regolare",
-  "cryptoScopeBinanceLead":
-      "Utilizza il lead future API corrispondente per sincronizzare il saldo del portafoglio USDT, il capitale, lo P&L non realizzato e le posizioni. Aggiungi ciascun portafoglio separatamente. Nessuna query Spot o COIN-M. Si consigliano chiavi di sola lettura; le autorizzazioni di trading richiedono il riconoscimento del rischio prima di essere aggiunte.",
-  "cryptoPermissionUnverified":
-      "Impossibile verificare le autorizzazioni API. Controllare le impostazioni API ed eseguire nuovamente il test prima di aggiungere.",
-  "cryptoTestPassedUnverified":
-      "Impossibile verificare le autorizzazioni API. Controllare le impostazioni API ed eseguire nuovamente il test prima di aggiungere.",
+  "cryptoScopeBinanceLead": "Utilizza il lead future API corrispondente per sincronizzare il saldo del portafoglio USDT, il capitale, lo P&L non realizzato e le posizioni. Aggiungi ciascun portafoglio separatamente. Nessuna query Spot o COIN-M. Si consigliano chiavi di sola lettura; le autorizzazioni di trading richiedono il riconoscimento del rischio prima di essere aggiunte.",
+  "cryptoPermissionUnverified": "Impossibile verificare le autorizzazioni API. Controllare le impostazioni API ed eseguire nuovamente il test prima di aggiungere.",
+  "cryptoTestPassedUnverified": "Impossibile verificare le autorizzazioni API. Controllare le impostazioni API ed eseguire nuovamente il test prima di aggiungere.",
   "cryptoWalletBalance": "Saldo del portafoglio",
-  "cryptoBinanceCopyUnsupported":
-      "Le risorse del portafoglio dei follower Binance non sono disponibili tramite API supportato. Per un portafoglio lead, seleziona Conto lead trader, scegli Spot o Futures e utilizza la chiave API del portafoglio dedicato.",
+  "cryptoBinanceCopyUnsupported": "Le risorse del portafoglio dei follower Binance non sono disponibili tramite API supportato. Per un portafoglio lead, seleziona Conto lead trader, scegli Spot o Futures e utilizza la chiave API del portafoglio dedicato.",
   "cryptoLeadMarket": "Tipo di portafoglio del trader principale",
   "cryptoSpotLead": "Portafoglio spot del trader principale",
   "cryptoFuturesLead": "Portafoglio futures del trader principale",
-  "cryptoLeadAcknowledge":
-      "Ho controllato il portafoglio e le note, ho capito che sono preferibili le chiavi di sola lettura e ho disabilitato prelievi e trasferimenti",
-  "cryptoLeadNotesBody":
-      "Preferisci sempre uno API di sola lettura per il portafoglio lead corrispondente. Aggiungi Spot e Futures separatamente. Alcune chiavi dedicate hanno un permesso di scambio, che comporta il rischio di perdita di asset; Stai attento. Possono ancora essere aggiunti dopo aver superato con successo il test e il riconoscimento del rischio. Disattiva il trading ove possibile e disattiva prelievi e trasferimenti. Questa app interroga solo i dati e non effettua mai scambi. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. I valori delle monete utilizzano prezzi di riferimento e tassi di cambio Coinbase; gli importi fiat utilizzano i tassi di cambio dell'app.",
-  "cryptoScopeBinanceSpotLead":
-      "Utilizza il cavo Spot API corrispondente per sincronizzare le quantità disponibili, bloccate e totali e i valori stimati. Aggiungi ciascun portafoglio separatamente. Nessuna richiesta di futures, base di costo o Spot P&L non realizzato. Si consigliano chiavi di sola lettura; le autorizzazioni di trading richiedono il riconoscimento del rischio prima di essere aggiunte.",
-  "cryptoLeadTradingPermission":
-      "Attenzione: questa chiave API dispone di permessi di scambio e comporta il rischio di perdita di asset. Se possibile, disabilita il trading. Riconoscere il rischio di continuare ad aggiungere. Questa app interroga solo i dati e non effettua mai scambi.",
-  "cryptoLeadTestPassed":
-      "Query sul portafoglio lead e controlli delle autorizzazioni completati. Pronto per essere aggiunto.",
-  "cryptoSpotLeadNoContracts":
-      "I portafogli spot del trader principale non hanno posizioni future. Visualizza le partecipazioni in Saldi spot/monete.",
+  "cryptoLeadAcknowledge": "Ho controllato il portafoglio e le note, ho capito che sono preferibili le chiavi di sola lettura e ho disabilitato prelievi e trasferimenti",
+  "cryptoLeadNotesBody": "Preferisci sempre uno API di sola lettura per il portafoglio lead corrispondente. Aggiungi Spot e Futures separatamente. Alcune chiavi dedicate hanno un permesso di scambio, che comporta il rischio di perdita di asset; Stai attento. Possono ancora essere aggiunti dopo aver superato con successo il test e il riconoscimento del rischio. Disattiva il trading ove possibile e disattiva prelievi e trasferimenti. Questa app interroga solo i dati e non effettua mai scambi. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. I valori delle monete utilizzano prezzi di riferimento e tassi di cambio Coinbase; gli importi fiat utilizzano i tassi di cambio dell'app.",
+  "cryptoScopeBinanceSpotLead": "Utilizza il cavo Spot API corrispondente per sincronizzare le quantità disponibili, bloccate e totali e i valori stimati. Aggiungi ciascun portafoglio separatamente. Nessuna richiesta di futures, base di costo o Spot P&L non realizzato. Si consigliano chiavi di sola lettura; le autorizzazioni di trading richiedono il riconoscimento del rischio prima di essere aggiunte.",
+  "cryptoLeadTradingPermission": "Attenzione: questa chiave API dispone di permessi di scambio e comporta il rischio di perdita di asset. Se possibile, disabilita il trading. Riconoscere il rischio di continuare ad aggiungere. Questa app interroga solo i dati e non effettua mai scambi.",
+  "cryptoLeadTestPassed": "Query sul portafoglio lead e controlli delle autorizzazioni completati. Pronto per essere aggiunto.",
+  "cryptoSpotLeadNoContracts": "I portafogli spot del trader principale non hanno posizioni future. Visualizza le partecipazioni in Saldi spot/monete.",
   "proView": "Visualizza Pro",
   "proActive": "Pro sbloccato",
   "proFree": "Gratuito",
   "proLegacy": "Grazie! Il tuo account esistente ha Pro a vita.",
   "proLifetimeActive": "Pro sbloccato a vita",
   "proSubscriptionActive": "Abbonamento Pro attivo",
-  "proFeatures":
-      "Pro: Risorse illimitate (Azioni / Beni) · Conti crittografici · Importazione ed esportazione · Azione personalizzata",
-  "proFreeLimits":
-      "Gratuito: fino a 3 azioni e 3 tipi di asset, con un massimo di 3 record per tipo. I dati esistenti vengono conservati alla scadenza dell'abbonamento.",
+  "proFeatures": "Pro: Risorse illimitate (Azioni / Beni) · Conti crittografici · Importazione ed esportazione · Azione personalizzata",
+  "proFreeLimits": "Gratuito: fino a 3 azioni e 3 tipi di asset, con un massimo di 3 record per tipo. I dati esistenti vengono conservati alla scadenza dell'abbonamento.",
   "proMonthly": "Mensile · si rinnova automaticamente ogni mese",
   "proYearly": "Annuale · si rinnova automaticamente ogni anno",
   "proLifetime": "A vita · acquisto una tantum",
@@ -851,8 +772,7 @@ const Map<String, String> stringsIt = {
   "proPrivacy": "Informativa sulla privacy",
   "privacySection": "Privacy",
   "privacyBiometricLock": "Serratura Face ID / Touch ID",
-  "privacyBiometricHint":
-      "Autenticarsi all'avvio e al ritorno; il passcode del dispositivo può ripristinare l'accesso",
+  "privacyBiometricHint": "Autenticarsi all'avvio e al ritorno; il passcode del dispositivo può ripristinare l'accesso",
   "privacyHideAmounts": "Nascondi importi",
   "privacyShowAmounts": "Mostra importi",
   "privacyHideHint": "Nascondi importi in attività, partecipazioni e guadagni",
@@ -861,59 +781,42 @@ const Map<String, String> stringsIt = {
   "privacyUnlock": "Sblocca",
   "privacyUnavailable":
       "Configurare prima Face ID o Touch ID nelle impostazioni del dispositivo",
-  "privacyAuthFailed":
-      "L'autenticazione non è stata completata. Riprova o utilizza il passcode del tuo dispositivo.",
+  "privacyAuthFailed": "L'autenticazione non è stata completata. Riprova o utilizza il passcode del tuo dispositivo.",
   "privacyAuthCanceled":
       "Autenticazione annullata; il blocco non era abilitato",
   "privacySaveFailed":
       "Impossibile salvare le impostazioni sulla privacy. Riprova.",
-  "proRenewalTerms":
-      "I piani mensili e annuali si rinnovano automaticamente a meno che non vengano annullati almeno 24 ore prima della fine del periodo corrente. Gestisci o annulla nelle impostazioni del tuo account App Store. Lifetime è un acquisto una tantum senza rinnovo.",
-  "proLifetimeWarning":
-      "Un acquisto a vita non annulla automaticamente un abbonamento esistente. Annullalo in Gestisci abbonamenti per evitare ulteriori addebiti.",
-  "proNotConfigured":
-      "Gli acquisti Pro non sono ancora disponibili. Per favore riprova più tardi.",
-  "proLegacyUnverified":
-      "Non è stato possibile confermare la proprietà esistente, pertanto gli acquisti sono temporaneamente disabilitati. Connetti e ripristina gli acquisti.",
-  "proVerificationError":
-      "Impossibile verificare l'accesso. Connetti e ripristina gli acquisti. I tuoi dati vengono conservati.",
+  "proRenewalTerms": "I piani mensili e annuali si rinnovano automaticamente a meno che non vengano annullati almeno 24 ore prima della fine del periodo corrente. Gestisci o annulla nelle impostazioni del tuo account App Store. Lifetime è un acquisto una tantum senza rinnovo.",
+  "proLifetimeWarning": "Un acquisto a vita non annulla automaticamente un abbonamento esistente. Annullalo in Gestisci abbonamenti per evitare ulteriori addebiti.",
+  "proNotConfigured": "Gli acquisti Pro non sono ancora disponibili. Per favore riprova più tardi.",
+  "proLegacyUnverified": "Non è stato possibile confermare la proprietà esistente, pertanto gli acquisti sono temporaneamente disabilitati. Connetti e ripristina gli acquisti.",
+  "proVerificationError": "Impossibile verificare l'accesso. Connetti e ripristina gli acquisti. I tuoi dati vengono conservati.",
   "proPurchaseError": "Impossibile completare l'acquisto. Per favore riprova.",
   "proPurchaseSuccess": "Pro è sbloccato",
-  "proPending":
-      "L'acquisto è in attesa di approvazione. Accedi automaticamente agli aggiornamenti dopo l'approvazione.",
+  "proPending": "L'acquisto è in attesa di approvazione. Accedi automaticamente agli aggiornamenti dopo l'approvazione.",
   "proNoPurchases": "Nessun accesso Pro trovato da ripristinare.",
-  "proNoPurchasesTesting":
-      "Non è stato trovato alcun acquisto di prova. TestFlight non può verificare un download App Store a pagamento precedente. La versione pubblica controllerà la cronologia degli acquisti Apple per l'accesso del proprietario esistente.",
+  "proNoPurchasesTesting": "Non è stato trovato alcun acquisto di prova. TestFlight non può verificare un download App Store a pagamento precedente. La versione pubblica controllerà la cronologia degli acquisti Apple per l'accesso del proprietario esistente.",
   "proLinkError": "Impossibile aprire il collegamento. Per favore riprova.",
   "proReasonStocks":
       "Hai raggiunto il limite di 3 azioni. Sblocca Pro per aggiungerne altre.",
-  "proReasonAssetTypes":
-      "Hai raggiunto il limite di 3 tipi di asset. Pro sblocca ogni tipo di risorsa.",
-  "proReasonAssetRecords":
-      "Questo tipo di risorsa ha raggiunto 3 record. Sblocca Pro per record illimitati.",
-  "proReasonCrypto":
-      "I conti di criptovaluta richiedono Pro. Esegui l'upgrade per connetterti e visualizzare i tuoi account di scambio.",
-  "proReasonBackup":
-      "L'importazione e l'esportazione richiedono Pro. Esegui il backup e sposta facilmente i dati delle tue risorse.",
+  "proReasonAssetTypes": "Hai raggiunto il limite di 3 tipi di asset. Pro sblocca ogni tipo di risorsa.",
+  "proReasonAssetRecords": "Questo tipo di risorsa ha raggiunto 3 record. Sblocca Pro per record illimitati.",
+  "proReasonCrypto": "I conti di criptovaluta richiedono Pro. Esegui l'upgrade per connetterti e visualizzare i tuoi account di scambio.",
+  "proReasonBackup": "L'importazione e l'esportazione richiedono Pro. Esegui il backup e sposta facilmente i dati delle tue risorse.",
   "proReasonCustom": "Le azioni personalizzate richiedono Pro.",
   "proCryptoTitle": "Le tue criptovalute, in un unico posto",
-  "proCryptoDescription":
-      "Collega i tuoi conti di scambio con iAssets Pro.\nVisualizza saldi, asset spot e posizioni future.\nAccesso di sola visualizzazione. Nessun commercio.",
-  "proLegacyHint":
-      "Gli utenti esistenti ricevono Pro a vita senza alcun costo. Tocca Ripristina per verificare.",
-  "proLegacyTestingHint":
-      "TestFlight non può verificare un download App Store a pagamento precedente. Ripristina qui recupera solo gli acquisti di prova Pro. La versione pubblica verificherà automaticamente l'accesso del proprietario esistente.",
+  "proCryptoDescription": "Collega i tuoi conti di scambio con iAssets Pro.\nVisualizza saldi, asset spot e posizioni future.\nAccesso di sola visualizzazione. Nessun commercio.",
+  "proLegacyHint": "Gli utenti esistenti ricevono Pro a vita senza alcun costo. Tocca Ripristina per verificare.",
+  "proLegacyTestingHint": "TestFlight non può verificare un download App Store a pagamento precedente. Ripristina qui recupera solo gli acquisti di prova Pro. La versione pubblica verificherà automaticamente l'accesso del proprietario esistente.",
   "proRestoreShort": "Ripristina",
   "proHeroTitle": "Più risorse.\nA quadro più chiaro.",
-  "proHeroSubtitle":
-      "Dalle azioni alle criptovalute, dal monitoraggio ai backup.\nSblocca gli strumenti per il tuo quadro finanziario completo.",
+  "proHeroSubtitle": "Dalle azioni alle criptovalute, dal monitoraggio ai backup.\nSblocca gli strumenti per il tuo quadro finanziario completo.",
   "proBenefitsHeading": "Tutto per il tuo portafoglio",
   "proBenefitUnlimited": "Risorse illimitate",
   "proBenefitUnlimitedDetail":
       "Più azioni, ogni tipo di asset, record illimitati",
   "proBenefitCrypto": "Conti crittografici",
-  "proBenefitCryptoDetail":
-      "Visualizza i saldi e le posizioni di cambio con la sincronizzazione di sola lettura",
+  "proBenefitCryptoDetail": "Visualizza i saldi e le posizioni di cambio con la sincronizzazione di sola lettura",
   "proBenefitBackup": "Importazione ed esportazione",
   "proBenefitBackupDetail":
       "Esegui il backup, sposta e ripristina i record delle tue risorse",
@@ -950,40 +853,32 @@ const Map<String, String> stringsIt = {
   "widgetIncomplete": "Incompleto",
   "widgetEmpty": "Apri l'app per aggiornare",
   "widgetHidden": "Importi nascosti",
-  "widgetDescription":
-      "Visualizza le tue risorse totali, il riepilogo del portafoglio e l'ora di aggiornamento.",
-  "iosPhotoLibraryUsage":
-      "Scegli un'immagine aziendale per una partecipazione azionaria aggiunta manualmente.",
+  "widgetDescription": "Visualizza le tue risorse totali, il riepilogo del portafoglio e l'ora di aggiornamento.",
+  "iosPhotoLibraryUsage": "Scegli un'immagine aziendale per una partecipazione azionaria aggiunta manualmente.",
   "iosFaceIDUsage":
       "Sblocca iAssets e proteggi le tue informazioni finanziarie.",
-  "feedbackOpenSource":
-      "Questo software è open source. Puoi inviare suggerimenti o segnalare problemi su GitHub.",
+  "feedbackOpenSource": "Questo software è open source. Puoi inviare suggerimenti o segnalare problemi su GitHub.",
   "assetActions": "Azioni",
   "depositRollover": "Reinvesti capitale e interessi",
-  "depositRolloverHint":
-      "Il nuovo capitale usa il totale stimato alla scadenza. Verifica l’importo effettivo della banca. La conferma sostituisce la voce attuale.",
+  "depositRolloverHint": "Il nuovo capitale usa il totale stimato alla scadenza. Verifica l’importo effettivo della banca. La conferma sostituisce la voce attuale.",
   "assetSaveFailed":
       "Salvataggio non riuscito. La voce originale è invariata. Riprova.",
   "depositAutoRenew": "Rinnovo automatico",
-  "depositAutoRenewHint":
-      "Alla scadenza reinveste capitale e interessi allo stesso tasso e per la stessa durata. I rinnovi mancati vengono applicati alla successiva apertura. Gli importi sono stimati: verifica quelli della banca.",
+  "depositAutoRenewHint": "Alla scadenza reinveste capitale e interessi allo stesso tasso e per la stessa durata. I rinnovi mancati vengono applicati alla successiva apertura. Gli importi sono stimati: verifica quelli della banca.",
   "depositMaturityDate": "Scadenza {date}",
   "entryCurrentShares": "Azioni attuali",
   "entryInvalidFee": "Controlla la commissione e l’importo dell’operazione.",
   "entryReferencePrice": "Usa prezzo di riferimento",
   "entrySellAll": "Vendi tutto",
-  "entryDividendSharesHint":
-      "Inserisci il numero di azioni usato per calcolare questo dividendo. Può essere diverso dalla posizione attuale.",
+  "entryDividendSharesHint": "Inserisci il numero di azioni usato per calcolare questo dividendo. Può essere diverso dalla posizione attuale.",
   "entryGrossDividend": "Dividendo lordo",
   "entryTradeAmount": "Importo dell’operazione",
   "entryTax": "Ritenuta fiscale",
   "entryBuyTotal": "Costo totale di acquisto",
   "entrySharesAfter": "Azioni dopo l’operazione",
   "entrySaveRecord": "Salva registrazione: {action}",
-  "entryCashHint":
-      "Registra separatamente il ricavato della vendita nelle attività liquide.",
-  "entryRecordOnly":
-      "Solo per la registrazione. Non verrà inviato alcun ordine a un intermediario.",
+  "entryCashHint": "Registra separatamente il ricavato della vendita nelle attività liquide.",
+  "entryRecordOnly": "Solo per la registrazione. Non verrà inviato alcun ordine a un intermediario.",
   "activityTitle": "Registro attività",
   "activitySearch": "Cerca attività, istituto o nota",
   "activityAllActions": "Tutte le azioni",
@@ -1014,8 +909,7 @@ const Map<String, String> stringsIt = {
   "activityDetails": "Dettagli dell’operazione",
   "activityBefore": "Prima",
   "activityAfter": "Dopo",
-  "activitySnapshotHint":
-      "Il registro mostra i dati al momento dell’operazione e non cambia con le modifiche successive.",
+  "activitySnapshotHint": "Il registro mostra i dati al momento dell’operazione e non cambia con le modifiche successive.",
   "activityEnabled": "Attivato",
   "activityDisabled": "Disattivato",
   "activityNote": "Nota",
@@ -1029,15 +923,12 @@ const Map<String, String> stringsIt = {
   "positionCostHint": "Inserisci il costo totale",
   "positionCostHelper": "Incluse le commissioni, secondo il costo del broker",
   "positionAverageCost": "Costo medio",
-  "positionAdjustmentHint":
-      "Le correzioni sono registrate separatamente. Le operazioni originali restano invariate.",
+  "positionAdjustmentHint": "Le correzioni sono registrate separatamente. Le operazioni originali restano invariate.",
   "positionInvalidInput":
       "Le azioni devono superare 0 e il costo deve essere un numero valido.",
   "positionAdjustmentStale": "La posizione è cambiata. Riapri il modulo.",
-  "positionAdjustmentDeleteConfirm":
-      "Eliminando questa correzione la posizione viene ricalcolata dai record rimanenti. Eliminare?",
-  "positionPerformanceHint":
-      "Il risultato della posizione usa il costo corretto. I grafici di rendimento e il risultato odierno escludono le variazioni contabili dovute alle correzioni di posizione.",
+  "positionAdjustmentDeleteConfirm": "Eliminando questa correzione la posizione viene ricalcolata dai record rimanenti. Eliminare?",
+  "positionPerformanceHint": "Il risultato della posizione usa il costo corretto. I grafici di rendimento e il risultato odierno escludono le variazioni contabili dovute alle correzioni di posizione.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analisi",
@@ -1069,16 +960,12 @@ const Map<String, String> stringsIt = {
   "analysisSource": "Origine dati",
   "analysisRetrieved": "Estratto a",
   "analysisViewSource": "Vedi fonte dei dati",
-  "analysisEstimateHelp":
-      "Solo riferimento. Le operazioni mancanti o i frazionamenti azionari possono modificare le azioni idonee. Conferma le azioni e le tasse prima di registrare il pagamento dei dividendi.",
-  "analysisConfirmReceipt":
-      "Conferma la data effettiva di pagamento del dividendo, la valuta, le azioni, le tasse e l'importo nel modulo successivo. Non viene registrato nulla finché non si salva.",
-  "analysisDataNotice":
-      "I programmi di dividendi di terze parti non sono pagamenti confermati. Vengono mostrate solo le date pubblicate; non sono previsti dividendi futuri.",
+  "analysisEstimateHelp": "Solo riferimento. Le operazioni mancanti o i frazionamenti azionari possono modificare le azioni idonee. Conferma le azioni e le tasse prima di registrare il pagamento dei dividendi.",
+  "analysisConfirmReceipt": "Conferma la data effettiva di pagamento del dividendo, la valuta, le azioni, le tasse e l'importo nel modulo successivo. Non viene registrato nulla finché non si salva.",
+  "analysisDataNotice": "I programmi di dividendi di terze parti non sono pagamenti confermati. Vengono mostrate solo le date pubblicate; non sono previsti dividendi futuri.",
   "analysisPartialData":
       "* Totale parziale: sono esclusi importi mancanti, quote o cambi.",
-  "analysisSourceHelp":
-      "Alcune fonti non sono disponibili o non sono supportate. Un programma mancante non significa nessun dividendo.",
+  "analysisSourceHelp": "Alcune fonti non sono disponibili o non sono supportate. Un programma mancante non significa nessun dividendo.",
   "analysisUnavailable": "Temporaneamente non disponibile",
   "analysisUnsupported": "Non supportato",
   "analysisCached": "Dati memorizzati nella cache, aggiornamento non riuscito",
@@ -1088,14 +975,12 @@ const Map<String, String> stringsIt = {
       "Aggiungi un titolo nella scheda Azioni per visualizzarne l'analisi.",
   "analysisMonthly": "Entrate mensili",
   "analysisContribution": "Contributo ai dividendi",
-  "analysisCurrentRates":
-      "Le valute estere utilizzano i tassi correnti disponibili, non i tassi storici relativi alla data di ricevimento.",
+  "analysisCurrentRates": "Le valute estere utilizzano i tassi correnti disponibili, non i tassi storici relativi alla data di ricevimento.",
   "analysisConcentration": "Concentrazione delle partecipazioni",
   "analysisMarketDistribution": "Ripartizione del mercato",
   "analysisProfitBreakdown": "Componenti del profitto",
   "analysisFees": "Commissioni di negoziazione registrate",
-  "analysisHoldingsNotice":
-      "Solo partecipazioni correnti. I componenti sono indicati separatamente e non devono essere sommati come rendimento totale.",
+  "analysisHoldingsNotice": "Solo partecipazioni correnti. I componenti sono indicati separatamente e non devono essere sommati come rendimento totale.",
   "analysisPreviousMonth": "Mese precedente",
   "analysisNextMonth": "Il mese prossimo",
   "analysisToday": "Oggi",
@@ -1113,8 +998,7 @@ const Map<String, String> stringsIt = {
   "analysisUpcoming": "Prossime date",
   "dividendReceivedAmount":
       "Dividendo effettivo al netto delle imposte ricevuto",
-  "dividendReceivedHint":
-      "Facoltativo. Utilizza il dividendo netto effettivo del broker anziché l’importo calcolato.",
+  "dividendReceivedHint": "Facoltativo. Utilizza il dividendo netto effettivo del broker anziché l’importo calcolato.",
   'durationMonthsOne': '{m} mese',
   'durationMonthsTwo': '{m} mesi',
   'durationMonthsFew': '{m} mesi',

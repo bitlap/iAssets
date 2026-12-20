@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -149,65 +150,62 @@ void main() {
     },
   );
 
-  test(
-    'Binance lead key reads its portfolio equity and PnL without Spot or COIN-M',
-    () async {
-      final requested = <String>[];
-      final client = ExchangeClient(
-        client: MockClient((request) async {
-          requested.add(request.url.path);
-          return switch (request.url.path) {
-            '/fapi/v2/account' => json({
-              'totalWalletBalance': '1000',
-              'totalUnrealizedProfit': '50',
-              'totalMarginBalance': '1050',
-              'availableBalance': '800',
-            }),
-            '/fapi/v2/balance' => json([
-              {'asset': 'USDT', 'accountAlias': 'portfolio-A'},
-            ]),
-            '/fapi/v2/positionRisk' => json([
-              {
-                'symbol': 'BTCUSDT',
-                'positionSide': 'BOTH',
-                'positionAmt': '.1',
-                'markPrice': '65000',
-                'unRealizedProfit': '50',
-              },
-            ]),
-            '/sapi/v1/account/apiRestrictions' => json({'enableReading': true}),
-            '/v2/exchange-rates' => json({
-              'data': {
-                'rates': {'USDT': '2'},
-              },
-            }),
-            _ => throw StateError('Unexpected API'),
-          };
-        }),
-      );
-      final result = await client.read(
-        const ExchangeConnection(
-          id: 'lead',
-          name: 'Lead',
-          exchange: CryptoExchange.binance,
-          role: CryptoAccountRole.lead,
-          apiKey: 'key',
-          secret: 'secret',
-        ),
-      );
-      expect(result.accountId, 'usdm:portfolio-A');
-      expect(
-        result.totalUsd,
-        amount('525'),
-      ); // 特意将 USDT 报价设为 0.50 美元，验证没有硬编码为 1 美元。
-      expect(result.wallets.single.walletBalance, amount('1000'));
-      expect(result.wallets.single.unrealizedPnl, amount('50'));
-      expect(result.notices, isNot(contains('permissionUnverified')));
-      expect(result.positions.single.isLong, true);
-      expect(requested, isNot(contains('/api/v3/account')));
-      expect(requested, isNot(contains('/dapi/v1/account')));
-    },
-  );
+  test('Binance lead key reads its portfolio equity and PnL without Spot or COIN-M', () async {
+    final requested = <String>[];
+    final client = ExchangeClient(
+      client: MockClient((request) async {
+        requested.add(request.url.path);
+        return switch (request.url.path) {
+          '/fapi/v2/account' => json({
+            'totalWalletBalance': '1000',
+            'totalUnrealizedProfit': '50',
+            'totalMarginBalance': '1050',
+            'availableBalance': '800',
+          }),
+          '/fapi/v2/balance' => json([
+            {'asset': 'USDT', 'accountAlias': 'portfolio-A'},
+          ]),
+          '/fapi/v2/positionRisk' => json([
+            {
+              'symbol': 'BTCUSDT',
+              'positionSide': 'BOTH',
+              'positionAmt': '.1',
+              'markPrice': '65000',
+              'unRealizedProfit': '50',
+            },
+          ]),
+          '/sapi/v1/account/apiRestrictions' => json({'enableReading': true}),
+          '/v2/exchange-rates' => json({
+            'data': {
+              'rates': {'USDT': '2'},
+            },
+          }),
+          _ => throw StateError('Unexpected API'),
+        };
+      }),
+    );
+    final result = await client.read(
+      const ExchangeConnection(
+        id: 'lead',
+        name: 'Lead',
+        exchange: CryptoExchange.binance,
+        role: CryptoAccountRole.lead,
+        apiKey: 'key',
+        secret: 'secret',
+      ),
+    );
+    expect(result.accountId, 'usdm:portfolio-A');
+    expect(
+      result.totalUsd,
+      amount('525'),
+    ); // 特意将 USDT 报价设为 0.50 美元，验证没有硬编码为 1 美元。
+    expect(result.wallets.single.walletBalance, amount('1000'));
+    expect(result.wallets.single.unrealizedPnl, amount('50'));
+    expect(result.notices, isNot(contains('permissionUnverified')));
+    expect(result.positions.single.isLong, true);
+    expect(requested, isNot(contains('/api/v3/account')));
+    expect(requested, isNot(contains('/dapi/v1/account')));
+  });
   for (final market in CryptoLeadMarket.values) {
     for (final unverified in [false, true]) {
       test(
@@ -312,35 +310,30 @@ void main() {
       );
     },
   );
-  test(
-    'Binance follower remains explicitly unsupported without querying main-account assets',
-    () async {
-      final client = ExchangeClient(
-        client: MockClient(
-          (request) async => throw StateError('must not query'),
+  test('Binance follower remains explicitly unsupported without querying main-account assets', () async {
+    final client = ExchangeClient(
+      client: MockClient((request) async => throw StateError('must not query')),
+    );
+    await expectLater(
+      client.read(
+        const ExchangeConnection(
+          id: 'copy',
+          name: 'Copy',
+          exchange: CryptoExchange.binance,
+          role: CryptoAccountRole.copy,
+          apiKey: 'key',
+          secret: 'secret',
         ),
-      );
-      await expectLater(
-        client.read(
-          const ExchangeConnection(
-            id: 'copy',
-            name: 'Copy',
-            exchange: CryptoExchange.binance,
-            role: CryptoAccountRole.copy,
-            apiKey: 'key',
-            secret: 'secret',
-          ),
+      ),
+      throwsA(
+        isA<CryptoSyncException>().having(
+          (e) => e.code,
+          'code',
+          'copyUnsupported',
         ),
-        throwsA(
-          isA<CryptoSyncException>().having(
-            (e) => e.code,
-            'code',
-            'copyUnsupported',
-          ),
-        ),
-      );
-    },
-  );
+      ),
+    );
+  });
 
   test(
     'OKX signs exact request path using a millisecond UTC timestamp',
@@ -363,80 +356,74 @@ void main() {
       await client.okx(key(CryptoExchange.okx), '/api/v5/account/config');
     },
   );
-  test(
-    'Binance regular account is complete when Spot and both Futures wallets are priced',
-    () async {
-      final client = ExchangeClient(
-        client: MockClient(
-          (request) async => switch (request.url.path) {
-            '/sapi/v1/account/apiRestrictions' => json({'enableReading': true}),
-            '/api/v3/account' => json({
-              'uid': 123,
-              'balances': [
-                {'asset': 'BTC', 'free': '1', 'locked': '0'},
-              ],
-            }),
-            '/api/v3/ticker/price' => json([
-              {'symbol': 'BTCUSDT', 'price': '100'},
-            ]),
-            '/v2/exchange-rates' => json({
-              'data': {
-                'rates': {'USDT': '1', 'BTC': '0.01'},
-              },
-            }),
-            '/fapi/v3/account' => json({
-              'assets': [
-                {'asset': 'USDT', 'marginBalance': '50'},
-              ],
-            }),
-            '/dapi/v1/account' => json({'assets': []}),
-            '/fapi/v3/balance' ||
-            '/dapi/v1/balance' ||
-            '/fapi/v3/positionRisk' ||
-            '/dapi/v1/positionRisk' => json([]),
-            _ => throw StateError('Unexpected API'),
-          },
-        ),
-      );
-      final snapshot = await client.read(key(CryptoExchange.binance));
-      expect(snapshot.totalUsd, amount('150'));
-      expect(snapshot.complete, true);
-      expect(snapshot.notices, isNot(contains('binanceCopyUnsupported')));
-    },
-  );
-  test(
-    'Binance regular account reports incomplete only when an owned asset lacks a price',
-    () async {
-      final client = ExchangeClient(
-        client: MockClient(
-          (request) async => switch (request.url.path) {
-            '/sapi/v1/account/apiRestrictions' => json({'enableReading': true}),
-            '/api/v3/account' => json({
-              'uid': 123,
-              'balances': [
-                {'asset': 'UNKNOWN', 'free': '1', 'locked': '0'},
-              ],
-            }),
-            '/api/v3/ticker/price' => json([]),
-            '/v2/exchange-rates' => json({
-              'data': {
-                'rates': {'USDT': '1'},
-              },
-            }),
-            '/fapi/v3/account' || '/dapi/v1/account' => json({'assets': []}),
-            '/fapi/v3/balance' ||
-            '/dapi/v1/balance' ||
-            '/fapi/v3/positionRisk' ||
-            '/dapi/v1/positionRisk' => json([]),
-            _ => throw StateError('Unexpected API'),
-          },
-        ),
-      );
-      final snapshot = await client.read(key(CryptoExchange.binance));
-      expect(snapshot.balances.single.priceUsd, isNull);
-      expect(snapshot.complete, false);
-    },
-  );
+  test('Binance regular account is complete when Spot and both Futures wallets are priced', () async {
+    final client = ExchangeClient(
+      client: MockClient(
+        (request) async => switch (request.url.path) {
+          '/sapi/v1/account/apiRestrictions' => json({'enableReading': true}),
+          '/api/v3/account' => json({
+            'uid': 123,
+            'balances': [
+              {'asset': 'BTC', 'free': '1', 'locked': '0'},
+            ],
+          }),
+          '/api/v3/ticker/price' => json([
+            {'symbol': 'BTCUSDT', 'price': '100'},
+          ]),
+          '/v2/exchange-rates' => json({
+            'data': {
+              'rates': {'USDT': '1', 'BTC': '0.01'},
+            },
+          }),
+          '/fapi/v3/account' => json({
+            'assets': [
+              {'asset': 'USDT', 'marginBalance': '50'},
+            ],
+          }),
+          '/dapi/v1/account' => json({'assets': []}),
+          '/fapi/v3/balance' ||
+          '/dapi/v1/balance' ||
+          '/fapi/v3/positionRisk' ||
+          '/dapi/v1/positionRisk' => json([]),
+          _ => throw StateError('Unexpected API'),
+        },
+      ),
+    );
+    final snapshot = await client.read(key(CryptoExchange.binance));
+    expect(snapshot.totalUsd, amount('150'));
+    expect(snapshot.complete, true);
+    expect(snapshot.notices, isNot(contains('binanceCopyUnsupported')));
+  });
+  test('Binance regular account reports incomplete only when an owned asset lacks a price', () async {
+    final client = ExchangeClient(
+      client: MockClient(
+        (request) async => switch (request.url.path) {
+          '/sapi/v1/account/apiRestrictions' => json({'enableReading': true}),
+          '/api/v3/account' => json({
+            'uid': 123,
+            'balances': [
+              {'asset': 'UNKNOWN', 'free': '1', 'locked': '0'},
+            ],
+          }),
+          '/api/v3/ticker/price' => json([]),
+          '/v2/exchange-rates' => json({
+            'data': {
+              'rates': {'USDT': '1'},
+            },
+          }),
+          '/fapi/v3/account' || '/dapi/v1/account' => json({'assets': []}),
+          '/fapi/v3/balance' ||
+          '/dapi/v1/balance' ||
+          '/fapi/v3/positionRisk' ||
+          '/dapi/v1/positionRisk' => json([]),
+          _ => throw StateError('Unexpected API'),
+        },
+      ),
+    );
+    final snapshot = await client.read(key(CryptoExchange.binance));
+    expect(snapshot.balances.single.priceUsd, isNull);
+    expect(snapshot.complete, false);
+  });
   test(
     'Binance futures permission failure cannot masquerade as an empty wallet',
     () async {
@@ -604,100 +591,97 @@ void main() {
     expect(snapshot.positions.single.unit, 'contracts');
     expect(snapshot.positions.single.wallet, contains('Lead'));
   });
-  test(
-    'Bybit paginates hedge positions and includes copy categories without parent double-count',
-    () async {
-      var pages = 0;
-      final client = ExchangeClient(
-        client: MockClient((request) async {
-          expect(request.method, 'GET');
-          final path = request.url.path;
-          Object result = {};
-          if (request.url.host == 'api.coinbase.com') {
-            return json({
-              'data': {
-                'rates': {'USDT': '1', 'USDC': '1'},
-              },
-            });
-          }
-          if (path == '/v5/user/query-api') {
-            result = {'userID': 456, 'readOnly': 1};
-          }
-          if (path == '/v5/account/wallet-balance') {
-            result = {
-              'list': [
-                {
-                  'totalEquity': '1050',
-                  'coin': [
-                    {
-                      'coin': 'USDT',
-                      'walletBalance': '1000',
-                      'spotBorrow': '0',
-                      'usdValue': '1050',
-                    },
-                  ],
-                },
-              ],
-            };
-          }
-          if (path == '/v5/market/tickers') result = {'list': []};
-          if (path == '/v5/position/list') {
-            if (request.url.queryParameters['settleCoin'] == 'USDT') {
-              pages++;
-              final next = request.url.queryParameters['cursor'] == null;
-              result = {
-                'nextPageCursor': next ? 'page2' : '',
-                'list': [
+  test('Bybit paginates hedge positions and includes copy categories without parent double-count', () async {
+    var pages = 0;
+    final client = ExchangeClient(
+      client: MockClient((request) async {
+        expect(request.method, 'GET');
+        final path = request.url.path;
+        Object result = {};
+        if (request.url.host == 'api.coinbase.com') {
+          return json({
+            'data': {
+              'rates': {'USDT': '1', 'USDC': '1'},
+            },
+          });
+        }
+        if (path == '/v5/user/query-api') {
+          result = {'userID': 456, 'readOnly': 1};
+        }
+        if (path == '/v5/account/wallet-balance') {
+          result = {
+            'list': [
+              {
+                'totalEquity': '1050',
+                'coin': [
                   {
-                    'symbol': 'BTCUSDT',
-                    'side': next ? 'Buy' : 'Sell',
-                    'size': '.1',
-                    'markPrice': '65000',
-                    'unrealisedPnl': '50',
+                    'coin': 'USDT',
+                    'walletBalance': '1000',
+                    'spotBorrow': '0',
+                    'usdValue': '1050',
                   },
                 ],
-              };
-            } else {
-              result = {'nextPageCursor': '', 'list': []};
-            }
-          }
-          if (path == '/v5/asset/asset-overview') {
+              },
+            ],
+          };
+        }
+        if (path == '/v5/market/tickers') result = {'list': []};
+        if (path == '/v5/position/list') {
+          if (request.url.queryParameters['settleCoin'] == 'USDT') {
+            pages++;
+            final next = request.url.queryParameters['cursor'] == null;
             result = {
+              'nextPageCursor': next ? 'page2' : '',
               'list': [
                 {
-                  'accountType': 'CopyTrading',
-                  'totalEquity': '300',
-                  'categories': [
-                    {
-                      'category': 'Copy Trading Classic',
-                      'equity': '100',
-                      'coinDetail': [
-                        {'coin': 'USDT', 'equity': '100'},
-                      ],
-                    },
-                    {
-                      'category': 'Copy Trading Pro',
-                      'equity': '200',
-                      'coinDetail': [
-                        {'coin': 'USDT', 'equity': '200'},
-                      ],
-                    },
-                  ],
+                  'symbol': 'BTCUSDT',
+                  'side': next ? 'Buy' : 'Sell',
+                  'size': '.1',
+                  'markPrice': '65000',
+                  'unrealisedPnl': '50',
                 },
               ],
             };
+          } else {
+            result = {'nextPageCursor': '', 'list': []};
           }
-          return json({'retCode': 0, 'result': result});
-        }),
-      );
-      final snapshot = await client.read(key(CryptoExchange.bybit));
-      expect(pages, 2);
-      expect(snapshot.positions.length, 2);
-      expect(snapshot.positions.map((p) => p.isLong), [true, false]);
-      expect(snapshot.totalUsd, amount('1350'));
-      expect(snapshot.subtotal(CryptoWalletKind.copy), amount('300'));
-    },
-  );
+        }
+        if (path == '/v5/asset/asset-overview') {
+          result = {
+            'list': [
+              {
+                'accountType': 'CopyTrading',
+                'totalEquity': '300',
+                'categories': [
+                  {
+                    'category': 'Copy Trading Classic',
+                    'equity': '100',
+                    'coinDetail': [
+                      {'coin': 'USDT', 'equity': '100'},
+                    ],
+                  },
+                  {
+                    'category': 'Copy Trading Pro',
+                    'equity': '200',
+                    'coinDetail': [
+                      {'coin': 'USDT', 'equity': '200'},
+                    ],
+                  },
+                ],
+              },
+            ],
+          };
+        }
+        return json({'retCode': 0, 'result': result});
+      }),
+    );
+    final snapshot = await client.read(key(CryptoExchange.bybit));
+    expect(pages, 2);
+    expect(snapshot.positions.length, 2);
+    expect(snapshot.positions.map((p) => p.isLong), [true, false]);
+    expect(snapshot.totalUsd, amount('1350'));
+    expect(snapshot.subtotal(CryptoWalletKind.copy), amount('300'));
+  });
   test(
     'failed or malformed private response is never an empty account',
     () async {
@@ -712,78 +696,68 @@ void main() {
       );
     },
   );
-  test(
-    'a dropped Binance connection is retried once with a fresh signature timestamp',
-    () async {
-      var calls = 0;
-      final timestamps = <String>[];
-      final client = ExchangeClient(
-        clock: () => DateTime.fromMillisecondsSinceEpoch((calls + 1) * 1000),
-        client: MockClient((request) async {
-          calls++;
-          timestamps.add(request.url.queryParameters['timestamp']!);
-          if (calls == 1) throw const SocketException('closed connection');
-          return json({'enableReading': true});
-        }),
-      );
-      final result = await client.binance(
-        key(CryptoExchange.binance),
-        'api.binance.com',
-        '/sapi/v1/account/apiRestrictions',
-      );
-      expect(result, {'enableReading': true});
-      expect(calls, 2);
-      expect(timestamps, ['1000', '2000']);
-    },
-  );
-  test(
-    'transport errors identify the failing Binance stage without exposing request secrets',
-    () async {
-      L10n.applyLanguage(L10n.langZh);
-      final client = ExchangeClient(
-        client: MockClient(
-          (_) async => throw const SocketException(
-            'fake-secret signature=private-value',
-          ),
-        ),
-      );
-      try {
-        await client.read(key(CryptoExchange.binance));
-        fail('expected failure');
-      } on CryptoSyncException catch (error) {
-        expect(error.code, 'networkConnection');
-        expect(error.stage, 'cryptoStagePermissions');
-        expect(error.detail, 'api.binance.com');
-        expect(cryptoError(error), contains('权限检查'));
-        expect(cryptoError(error), isNot(contains('fake-secret')));
-        expect(cryptoError(error), isNot(contains('signature')));
-      }
-    },
-  );
-  test(
-    'HTTP errors expose only safe codes, never signed URL or returned credentials',
-    () async {
-      var calls = 0;
-      final client = ExchangeClient(
-        client: MockClient((request) async {
-          calls++;
-          return json({
-            'code': -2015,
-            'msg': 'fake-secret fake-key ${request.url}',
-          }, 401);
-        }),
-      );
-      try {
-        await client.read(key(CryptoExchange.binance));
-        fail('expected failure');
-      } on CryptoSyncException catch (e) {
-        expect(e.detail, '-2015');
-        expect(e.stage, 'cryptoStagePermissions');
-        expect(cryptoError(e), contains('IP 白名单'));
-        expect(calls, 1);
-        expect('$e', isNot(contains('fake-secret')));
-        expect('$e', isNot(contains('signature')));
-      }
-    },
-  );
+  test('a dropped Binance connection is retried once with a fresh signature timestamp', () async {
+    var calls = 0;
+    final timestamps = <String>[];
+    final client = ExchangeClient(
+      clock: () => DateTime.fromMillisecondsSinceEpoch((calls + 1) * 1000),
+      client: MockClient((request) async {
+        calls++;
+        timestamps.add(request.url.queryParameters['timestamp']!);
+        if (calls == 1) throw const SocketException('closed connection');
+        return json({'enableReading': true});
+      }),
+    );
+    final result = await client.binance(
+      key(CryptoExchange.binance),
+      'api.binance.com',
+      '/sapi/v1/account/apiRestrictions',
+    );
+    expect(result, {'enableReading': true});
+    expect(calls, 2);
+    expect(timestamps, ['1000', '2000']);
+  });
+  test('transport errors identify the failing Binance stage without exposing request secrets', () async {
+    L10n.applyLanguage(L10n.langZh);
+    final client = ExchangeClient(
+      client: MockClient(
+        (_) async =>
+            throw const SocketException('fake-secret signature=private-value'),
+      ),
+    );
+    try {
+      await client.read(key(CryptoExchange.binance));
+      fail('expected failure');
+    } on CryptoSyncException catch (error) {
+      expect(error.code, 'networkConnection');
+      expect(error.stage, 'cryptoStagePermissions');
+      expect(error.detail, 'api.binance.com');
+      expect(cryptoError(error), contains('权限检查'));
+      expect(cryptoError(error), isNot(contains('fake-secret')));
+      expect(cryptoError(error), isNot(contains('signature')));
+    }
+  });
+  test('HTTP errors expose only safe codes, never signed URL or returned credentials', () async {
+    var calls = 0;
+    final client = ExchangeClient(
+      client: MockClient((request) async {
+        calls++;
+        return json({
+          'code': -2015,
+          'msg': 'fake-secret fake-key ${request.url}',
+        }, 401);
+      }),
+    );
+    try {
+      await client.read(key(CryptoExchange.binance));
+      fail('expected failure');
+    } on CryptoSyncException catch (e) {
+      expect(e.detail, '-2015');
+      expect(e.stage, 'cryptoStagePermissions');
+      expect(cryptoError(e), contains('IP 白名单'));
+      expect(calls, 1);
+      expect('$e', isNot(contains('fake-secret')));
+      expect('$e', isNot(contains('signature')));
+    }
+  });
 }

@@ -1,11 +1,14 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/pro_service.dart';
 import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/pro/pro_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -135,9 +138,8 @@ void main() {
         await open(tester);
         expect(
           find.textContaining(
-            L10n.t(
-              renews ? 'proRenewsAt' : 'proAccessUntil',
-            ).replaceAll('{date}', AppDateTime.timestamp(expiry)),
+            L10n.t(renews ? 'proRenewsAt' : 'proAccessUntil')
+                .replaceAll('{date}', AppDateTime.timestamp(expiry)),
           ),
           findsOneWidget,
         );

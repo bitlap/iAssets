@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show HandshakeException, SocketException;
+
 import 'package:crypto/crypto.dart';
 import 'package:decimal/decimal.dart';
 import 'package:http/http.dart' as http;
+
 import '../../models/crypto/crypto_models.dart';
 
 part 'binance_client.dart';

@@ -1,5 +1,5 @@
-• Vérifiez les détails des versements reçus et la simulation de variation des dividendes initialisée à 0 %.
-• Vérifiez les dividendes cumulés entre comptes, leur liste et les cartes et vues vides sur iPhone et iPad.
+• Vérifiez l’essai gratuit d’un mois du forfait mensuel, le prix de renouvellement et l’expiration. Un échec de restauration doit effacer l’ancienne éligibilité à l’essai.
+• Activez le trousseau iCloud du système et testez la synchronisation et la suppression des connexions et identifiants entre appareils. Les sauvegardes exportées excluent les identifiants API.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

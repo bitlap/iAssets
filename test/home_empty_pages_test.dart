@@ -3,6 +3,7 @@ import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/common/sliver_empty_state.dart';
 import 'package:flutter/rendering.dart';
+
 import 'dart:io';
 
 import 'package:assets/services/crypto/crypto_store.dart';
@@ -10,7 +11,7 @@ import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/crypto/crypto_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'crypto/crypto_store_test.dart' as fixtures;

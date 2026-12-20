@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:assets/models/dividend_announcement.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/dividend_announcement_service.dart';
@@ -9,6 +10,7 @@ import 'package:assets/utils/market_util.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
 import '../support/core_fixtures.dart';
 
 void main() {
@@ -222,18 +224,17 @@ void main() {
         if (host == 'query1.finance.yahoo.com') return http.Response('', 404);
         if (host == 'finance.yahoo.com') {
           return http.Response(
-            File(
-              'test/fixtures/dividend_announcements/yahoo-ko.html',
-            ).readAsStringSync().replaceAll('KO', 'ETFX'),
+            File('test/fixtures/dividend_announcements/yahoo-ko.html')
+                .readAsStringSync()
+                .replaceAll('KO', 'ETFX'),
             200,
           );
         }
         return http.Response('{"data":{"dividends":{"rows":[]}}}', 200);
       }),
     );
-    final s = stock(
-      symbol: 'ETFX',
-    ).copyWith(englishName: 'Vanguard Example ETF');
+    final s = stock(symbol: 'ETFX')
+        .copyWith(englishName: 'Vanguard Example ETF');
     for (final force in [false, true]) {
       final row = (await sut.fetch(s, force: force)).announcements.single;
       expect(row.amount, .53);
@@ -254,9 +255,8 @@ void main() {
         urls.add(req.url);
         if (req.url.host == 'finance.yahoo.com') {
           return http.Response(
-            File(
-              'test/fixtures/dividend_announcements/yahoo-ko.html',
-            ).readAsStringSync(),
+            File('test/fixtures/dividend_announcements/yahoo-ko.html')
+                .readAsStringSync(),
             200,
           );
         }
@@ -373,9 +373,8 @@ void main() {
         );
       }),
     );
-    final s = stock(
-      symbol: '600036',
-    ).copyWith(marketType: MarketUtil.exchangeSH, secid: '1.600036');
+    final s = stock(symbol: '600036')
+        .copyWith(marketType: MarketUtil.exchangeSH, secid: '1.600036');
     for (final force in [false, true]) {
       final rows = (await sut.fetch(s, force: force)).announcements;
       expect(rows.length, 5);

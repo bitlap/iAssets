@@ -18,8 +18,7 @@ const Map<String, String> stringsFi = {
   "incomeInterestChange": "Määräaikaistalletusten korkojen muutos",
   "incomeUnpaired": "Kohdistamattomat osingot",
   "priorPeriod": "Viime vuoden vastaava jakso",
-  "scenarioGap":
-      "Osinkojen osuus suhteessa markkina-arvon osuuteen: {n} prosenttiyksikköä",
+  "scenarioGap": "Osinkojen osuus suhteessa markkina-arvon osuuteen: {n} prosenttiyksikköä",
   "scenarioDelta": "Salkun osinkojen muutos",
   "incomeEmpty": "Tälle päivälle ei ole odotettavissa tuloja",
   "incomeReviewTitle": "Tarkistettavat tulot",
@@ -74,8 +73,7 @@ const Map<String, String> stringsFi = {
   "fxExposure":
       "Nimellisvaluutan mukaan. Kryptovarat näkyvät erillään USD-saldoista.",
   "fxScenario": "Valuuttakurssin vaikutus",
-  "fxNote":
-      "Näyttää vain vaikutuksen muunnettuun kokonaissummaan. Ei lasketa tuotoksi.",
+  "fxNote": "Näyttää vain vaikutuksen muunnettuun kokonaissummaan. Ei lasketa tuotoksi.",
   "depositUnmaturedInterest": "Arvioidut korot avoimista talletuksista",
   "depositMonthlySummary": "Talletusten keskikorkotuotto kuukaudessa",
   "depositIncome": "Määräaikaistalletusten korot",
@@ -85,10 +83,8 @@ const Map<String, String> stringsFi = {
   "depositMaturityAmount": "Erääntyvä summa",
   "depositMonthlyEstimate": "Kuukausiarvio",
   "depositAtMaturity": "Korko eräpäivänä",
-  "depositIncomeNote":
-      "Kokonaisvaroihin sisältyvät voimassa olevien määräaikaistalletusten arvioidut korot koko talletusajalta. Pankki vahvistaa lopulliset korot.",
-  "depositIncomeHelp":
-      "Kuukausikeskiarvo = pääoma × vuosikorko ÷ 12. Kertynyt korko arvioidaan alusta kuluneiden päivien mukaan.\n\nTalletuskuukauden korko jaetaan päivittäin kalenterikuukausille. Kyse ei ole kuukausittaisista maksuista. Eräpäivänäkymässä koko korko ilman pääomaa näkyy eräkuussa.\n\nVain kuluva jakso lasketaan. Uusittaessa käytetään uutta pääomaa. Arvioitu loppusumma sisältyy jo kokonaisvaroihin.",
+  "depositIncomeNote": "Kokonaisvaroihin sisältyvät voimassa olevien määräaikaistalletusten arvioidut korot koko talletusajalta. Pankki vahvistaa lopulliset korot.",
+  "depositIncomeHelp": "Kuukausikeskiarvo = pääoma × vuosikorko ÷ 12. Kertynyt korko arvioidaan alusta kuluneiden päivien mukaan.\n\nTalletuskuukauden korko jaetaan päivittäin kalenterikuukausille. Kyse ei ole kuukausittaisista maksuista. Eräpäivänäkymässä koko korko ilman pääomaa näkyy eräkuussa.\n\nVain kuluva jakso lasketaan. Uusittaessa käytetään uutta pääomaa. Arvioitu loppusumma sisältyy jo kokonaisvaroihin.",
   "guideTitle": "Käyttöopas",
   "guideStart": "Tervetuloa iAssetsiin",
   "guideSkip": "Ohita",
@@ -114,16 +110,12 @@ const Map<String, String> stringsFi = {
   "heldScope": "Avoimet",
   "closedScope": "Suljetut",
   "closedEmpty": "Ei suljettuja positioita",
-  "closedLegacy":
-      "Vanhoissa versioissa poistettuja tietoja ei voi palauttaa automaattisesti.",
+  "closedLegacy": "Vanhoissa versioissa poistettuja tietoja ei voi palauttaa automaattisesti.",
   "confirmClose": "Suljetaanko positio?",
-  "closeArchiveHint":
-      "Positio poistuu omistuksista. Kaupat ja osingot jäävät suljettuihin positioihin.",
+  "closeArchiveHint": "Positio poistuu omistuksista. Kaupat ja osingot jäävät suljettuihin positioihin.",
   "resultCloseSuccess": "Positio suljettu ja tallennettu",
-  "closedDelete":
-      "Poistetaanko tämän position kaupat ja osingot pysyvästi? Toimintoa ei voi kumota. Muut positiot ja varmuuskopiot säilyvät.",
-  "corporateSourceConflict":
-      "Yhtiötapahtuman lähteet ovat ristiriidassa. Tarkista ne ennen suhteen soveltamista.",
+  "closedDelete": "Poistetaanko tämän position kaupat ja osingot pysyvästi? Toimintoa ei voi kumota. Muut positiot ja varmuuskopiot säilyvät.",
+  "corporateSourceConflict": "Yhtiötapahtuman lähteet ovat ristiriidassa. Tarkista ne ennen suhteen soveltamista.",
   "corporateLater": "Myöhemmin",
   "corporateActions": "Yhtiötapahtumat",
   "corporateSplit": "Osakkeen jakaminen",
@@ -132,12 +124,9 @@ const Map<String, String> stringsFi = {
   "corporateDue": "Voimassa · Tarkista",
   "corporateApply": "Vahvista oikaisu",
   "corporateHandled": "Jo käsitelty",
-  "corporateHint":
-      "Vain osakemäärä muuttuu; kokonaiskustannus säilyy. Tarkista suhde, voimaantulopäivä ja välittäjän murto-osien käsittely. Julkiset tiedot voivat viivästyä tai olla puutteellisia.",
-  "corporateReview":
-      "Positio on korjattu tai historia on puutteellinen. Tarkista ensin, jotta oikaisua ei tehdä kahdesti.",
-  "corporateHandledHint":
-      "Merkitse käsitellyksi muuttamatta osakkeita tai kustannusta. Vahvista, että sovelluksen positio on oikein eikä tarvitse uutta muunnosta.",
+  "corporateHint": "Vain osakemäärä muuttuu; kokonaiskustannus säilyy. Tarkista suhde, voimaantulopäivä ja välittäjän murto-osien käsittely. Julkiset tiedot voivat viivästyä tai olla puutteellisia.",
+  "corporateReview": "Positio on korjattu tai historia on puutteellinen. Tarkista ensin, jotta oikaisua ei tehdä kahdesti.",
+  "corporateHandledHint": "Merkitse käsitellyksi muuttamatta osakkeita tai kustannusta. Vahvista, että sovelluksen positio on oikein eikä tarvitse uutta muunnosta.",
   "corporateEffectiveDate": "Voimaantulopäivä",
 
   "imageTooLarge": "Kuvien koko saa olla enintään 20 Mt",
@@ -145,10 +134,8 @@ const Map<String, String> stringsFi = {
   "syncAccountChanged":
       "iCloud-tilisi on vaihtunut. Synkronointi on keskeytetty.",
   "syncUseAccount": "Synkronoi tällä tilillä",
-  "syncAccountMergeWarning":
-      "Paikalliset tiedot yhdistetään nykyiseen iCloud-tiliin. Vahvista, että tili kuuluu sinulle.",
-  "syncTradeConflict":
-      "Samanaikaiset kaupat ovat ristiriidassa. Tarkista tietueet kohdassa Synkronointi ja palautus ennen jatkamista.",
+  "syncAccountMergeWarning": "Paikalliset tiedot yhdistetään nykyiseen iCloud-tiliin. Vahvista, että tili kuuluu sinulle.",
+  "syncTradeConflict": "Samanaikaiset kaupat ovat ristiriidassa. Tarkista tietueet kohdassa Synkronointi ja palautus ennen jatkamista.",
 
   "syncProfitHistory": "Voitto-/tappiohistoria",
   "syncDailyProfits": "Päivittäinen voitto-/tappiohistoria",
@@ -157,18 +144,14 @@ const Map<String, String> stringsFi = {
 
   "syncLastSuccess": "Viimeisin onnistunut synkronointi",
   "syncLastAttempt": "Viimeisin yritys",
-  "syncTimeHint":
-      "Ajat koskevat tämän laitteen manuaalisia pyyntöjä, eivät tietojen vastaanottoa muilla laitteilla.",
+  "syncTimeHint": "Ajat koskevat tämän laitteen manuaalisia pyyntöjä, eivät tietojen vastaanottoa muilla laitteilla.",
   "syncTimeUnavailable": "Synkronointiajat eivät ole saatavilla",
 
   "syncRetryAction": "Synkronoi uudelleen",
-  "syncRetryDescription":
-      "Yhdistä iCloudiin uudelleen, lähetä paikalliset muutokset ja lue pilvipäivitykset.",
-  "syncBackupDescription":
-      "Jos paikallisia tietoja ei voi lukea, palauta tämän ryhmän viimeisin täydellinen tallennus. Myöhemmät muutokset voivat kadota; vioittunut alkuperäinen säilytetään.",
+  "syncRetryDescription": "Yhdistä iCloudiin uudelleen, lähetä paikalliset muutokset ja lue pilvipäivitykset.",
+  "syncBackupDescription": "Jos paikallisia tietoja ei voi lukea, palauta tämän ryhmän viimeisin täydellinen tallennus. Myöhemmät muutokset voivat kadota; vioittunut alkuperäinen säilytetään.",
   "syncRestoreAction": "Palauta tämä versio",
-  "syncRestoreDescription":
-      "Palauta vain tämä tietue valittuun versioon. Muut tietueet eivät muutu ja säilytetyt versiot jäävät talteen.",
+  "syncRestoreDescription": "Palauta vain tämä tietue valittuun versioon. Muut tietueet eivät muutu ja säilytetyt versiot jäävät talteen.",
   "syncRestoreDone": "Palautettu",
   "syncRetryDone":
       "Synkronointipyyntö valmis. Tarkista vastaanotto muilta laitteilta.",
@@ -177,8 +160,7 @@ const Map<String, String> stringsFi = {
   "syncCategories": "Varallisuusluokat",
   "syncRecordType": "Tapahtumatyyppi",
 
-  "syncStockRecoveryNotice":
-      "Osaketiedot ja niihin liittyvät merkinnät palautetaan erikseen. Summat lasketaan uudelleen palautetuista tiedoista.",
+  "syncStockRecoveryNotice": "Osaketiedot ja niihin liittyvät merkinnät palautetaan erikseen. Summat lasketaan uudelleen palautetuista tiedoista.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synkronointi ja palautus",
   "syncVersions": "Tallennetut ristiriitaiset versiot",
@@ -188,8 +170,7 @@ const Map<String, String> stringsFi = {
   "syncCloudUnavailable":
       "iCloud ei ole käytettävissä. Paikalliset tiedot säilytetään.",
   "syncCloudPending": "Odotetaan tietojen lataamista iCloudista.",
-  "syncLocalReady":
-      "Paikalliset tiedot ovat luettavissa. Tarkista vastaanotto jokaiselta muulta laitteelta.",
+  "syncLocalReady": "Paikalliset tiedot ovat luettavissa. Tarkista vastaanotto jokaiselta muulta laitteelta.",
 
   "appName": "iAssets",
   'btnSaving': 'Tallennetaan…',
@@ -230,8 +211,7 @@ const Map<String, String> stringsFi = {
   "addStockBySearch": "Etsi osakkeista",
   "addStockBySearchDesc": "Hae markkinoita ja hae tarjoukset automaattisesti",
   "addCustomStock": "Oma osake",
-  "addCustomStockDesc":
-      "Syötä manuaalisesti yrityksen nimi, hallussa olevat osakkeet ja nykyinen osakekurssi",
+  "addCustomStockDesc": "Syötä manuaalisesti yrityksen nimi, hallussa olevat osakkeet ja nykyinen osakekurssi",
   "customStockName": "Yrityksen nimi",
   "customStockNameHint": "Anna yrityksen nimi",
   "customStockCode": "Osakekurssisymboli",
@@ -257,10 +237,8 @@ const Map<String, String> stringsFi = {
   "sectionOther": "muu",
   "syncSettingsLabel": "iCloud synkronointi",
   "syncItemSettings": "Asetukset",
-  "syncScope":
-      "Tietosuoja-asetukset ja erääntymismuistutukset pysyvät tällä laitteella. Pörssin tunnistetiedot tallennetaan järjestelmän avainnippuun. Niiden synkronointia laitteiden välillä ohjaavat järjestelmän iCloud-avainnipun asetukset tästä kytkimestä riippumatta.",
-  "syncPrivacyNote":
-      "Ilman synkronointia varallisuustiedot säilyvät vain tässä laitteessa. Kehittäjän palvelimet eivät tallenna niitä.",
+  "syncScope": "Tietosuoja-asetukset ja erääntymismuistutukset pysyvät tällä laitteella. Pörssin tunnistetiedot tallennetaan järjestelmän avainnippuun. Niiden synkronointia laitteiden välillä ohjaavat järjestelmän iCloud-avainnipun asetukset tästä kytkimestä riippumatta.",
+  "syncPrivacyNote": "Ilman synkronointia varallisuustiedot säilyvät vain tässä laitteessa. Kehittäjän palvelimet eivät tallenna niitä.",
   "sortLabel": "Oletuslajittelu",
   "sortByProfit": "Lajittele sijoitustulon mukaan",
   "sortByHoldings": "Lajittele osuuden arvon mukaan",
@@ -281,8 +259,7 @@ const Map<String, String> stringsFi = {
   "contactEmail": "Sähköposti",
   "contactWechat": "WeChat",
   "openSourceTitle": "Avoimen lähdekoodin lisenssit",
-  "openSourceDesc":
-      "Tämä sovellus käyttää seuraavia avoimen lähdekoodin kirjastoja ja datapalveluita",
+  "openSourceDesc": "Tämä sovellus käyttää seuraavia avoimen lähdekoodin kirjastoja ja datapalveluita",
   "licenseSectionLibs": "Flutter / Dart -kirjastot",
   "licenseSectionData": "Datapalvelut",
   "sectionFee": "Kaupankäyntimaksut",
@@ -307,10 +284,8 @@ const Map<String, String> stringsFi = {
   "licenseDescWorkmanager": "Taustatehtävien ajoitus",
   "dataSourceDescEastMoney": "Osakehaku / koodihaku",
   "dataSourceDescTencent": "Reaaliaikaiset tarjoukset/muutos",
-  "dataSourceDescYahoo":
-      "Lontoon tarjoukset / varatarjoukset Japanille, Korealle ja OTC:lle (voi viivästyä)",
-  "dataSourceDescStockLogos":
-      "Yritysten logot; Pekingin osakkeet voivat pudota takaisin yritysten verkkosivuille",
+  "dataSourceDescYahoo": "Lontoon tarjoukset / varatarjoukset Japanille, Korealle ja OTC:lle (voi viivästyä)",
+  "dataSourceDescStockLogos": "Yritysten logot; Pekingin osakkeet voivat pudota takaisin yritysten verkkosivuille",
   "dataSourceDescExchangeRate": "Valuuttakurssitiedot",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
@@ -318,8 +293,7 @@ const Map<String, String> stringsFi = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Omaisuus yhteensä",
   "assetTodayProfit": "Päivän voitto/tappio",
-  "assetTodayProfitHelp":
-      "Päivän tulos on omistettujen osakkeiden tulos ilman omistusten korjauksista kertyneitä kirjanpidollisia eroja, vähennettynä kaupankäyntipäivän vertailuarvolla kello 9 Yhdysvaltain itäistä aikaa. Vertailuarvo lasketaan samalla tavalla ja noudattaa Yhdysvaltain kesäaikaa.",
+  "assetTodayProfitHelp": "Päivän tulos on omistettujen osakkeiden tulos ilman omistusten korjauksista kertyneitä kirjanpidollisia eroja, vähennettynä kaupankäyntipäivän vertailuarvolla kello 9 Yhdysvaltain itäistä aikaa. Vertailuarvo lasketaan samalla tavalla ja noudattaa Yhdysvaltain kesäaikaa.",
   "assetTotalCost": "Markkina-arvo",
   "assetTotalProfit": "Omistusten voitto/tappio",
   "assetTotalDividends": "Osingot",
@@ -338,22 +312,17 @@ const Map<String, String> stringsFi = {
   "assetTotalCostHelp":
       "Tämänhetkinen osakekohtainen hinta × hallussa olevat osakkeet",
   "assetTotalRealizedPL": "Realisoitunut voitto/tappio",
-  "assetTotalProfitHelp":
-      "Omistusten voitto/tappio = omistusten markkina-arvo − omistusten hankintameno. Hankintameno sisältää ostokulut ja palkkiot, joista on vähennetty myyntien nettotuotot ja joihin on sovellettu positiokorjaukset. Sisältää vain edelleen omistetut osakkeet sekä niiden osittaisten myyntien voitot ja tappiot.",
-  "assetTotalAssetsHelp":
-      "Osakevarat ovat tällä hetkellä omistettujen osakkeiden markkina-arvo. Aiempien myyntien nettotuottoja ei lisätä nykyisiin varoihin. Kirjaa jäljellä oleva käteinen erikseen Varat-sivulle.",
-  "assetOverallAssetsHelp":
-      "Varat yhteensä = osakeomistusten markkina-arvo + kryptovarojen arvo + muiden varojen saldot valittuun valuuttaan muunnettuina. Osinkoja ja myyntituottoja ei lisätä erikseen. Käteiseksi kirjattuina ne sisältyvät varojen saldoihin.",
-  "assetTotalDividendsHelp":
-      "Nykyisistä omistuksista saadut osingot verojen jälkeen. Jos myyt kaikki osakkeet ja ostat niitä uudelleen, laskenta alkaa alusta. Prosenttiosuus on summa jaettuna kaikkien omistusten nykyisellä markkina-arvolla ilman vuositasolle muuntamista.",
+  "assetTotalProfitHelp": "Omistusten voitto/tappio = omistusten markkina-arvo − omistusten hankintameno. Hankintameno sisältää ostokulut ja palkkiot, joista on vähennetty myyntien nettotuotot ja joihin on sovellettu positiokorjaukset. Sisältää vain edelleen omistetut osakkeet sekä niiden osittaisten myyntien voitot ja tappiot.",
+  "assetTotalAssetsHelp": "Osakevarat ovat tällä hetkellä omistettujen osakkeiden markkina-arvo. Aiempien myyntien nettotuottoja ei lisätä nykyisiin varoihin. Kirjaa jäljellä oleva käteinen erikseen Varat-sivulle.",
+  "assetOverallAssetsHelp": "Varat yhteensä = osakeomistusten markkina-arvo + kryptovarojen arvo + muiden varojen saldot valittuun valuuttaan muunnettuina. Osinkoja ja myyntituottoja ei lisätä erikseen. Käteiseksi kirjattuina ne sisältyvät varojen saldoihin.",
+  "assetTotalDividendsHelp": "Nykyisistä omistuksista saadut osingot verojen jälkeen. Jos myyt kaikki osakkeet ja ostat niitä uudelleen, laskenta alkaa alusta. Prosenttiosuus on summa jaettuna kaikkien omistusten nykyisellä markkina-arvolla ilman vuositasolle muuntamista.",
   "assetTotalSellAmount": "Nettomyyntitulot",
   "assetCostDetailLabel": "Omistusten hankintameno",
   "assetFloatProfitLabel": "Omistusten voitto/tappio",
   "assetAfterTaxDividendsLabel": "Osingot verojen jälkeen",
   "assetDividendRateLabel": "Kumulatiivinen osinkosuhde",
   "assetPositionRatioLabel": "Omaisuuden allokointi",
-  "assetPositionRatioHelp":
-      "kunkin omaisuusluokan arvo / kokonaisvarallisuus; osakkeet sisältävät vain nykyiset omistukset",
+  "assetPositionRatioHelp": "kunkin omaisuusluokan arvo / kokonaisvarallisuus; osakkeet sisältävät vain nykyiset omistukset",
   "marketAll": "Kaikki",
   "marketUS": "Yhdysvallat",
   "marketNASDAQ": "NASDAQ",
@@ -424,11 +393,9 @@ const Map<String, String> stringsFi = {
   "editReduceSharesHint": "Syötä osakkeita vähentääksesi",
   "editInvalidInput": "Syötä kelvollinen osakkeiden määrä ja hinta",
   "editOverflow": "Osakkeita ei voi alentaa enempää kuin omistaa",
-  "deleteConfirmContent":
-      "Tämä positio sekä kaikki sen kaupat ja osinkotiedot poistetaan pysyvästi. Toimintoa ei voi kumota.",
+  "deleteConfirmContent": "Tämä positio sekä kaikki sen kaupat ja osinkotiedot poistetaan pysyvästi. Toimintoa ei voi kumota.",
   "stockDeleteImpact": "Tietoja ei enää lasketa mukaan näkymiin {reports}.",
-  "stockDeleteKeepHistory":
-      "Jos olet myynyt kaikki osakkeet, säilytä historia valitsemalla ”{path}”.",
+  "stockDeleteKeepHistory": "Jos olet myynyt kaikki osakkeet, säilytä historia valitsemalla ”{path}”.",
   "dividendAddTitle": "Kirjaa osinko",
   "dividendTitle": "Osinko",
   "dividendDateLabel": "Osingon päivämäärä",
@@ -471,13 +438,11 @@ const Map<String, String> stringsFi = {
   "recordsEmptyDivHint":
       "Avaa osakekortti ja lisää osinko valitsemalla {action}",
   "profitResetToday": "Nollaa tämän päivän kaavio",
-  "profitResetTodayHint":
-      "Poista päivän pisteet ja aloita päivän tuloksen laskenta nollasta nykyisen arvon perusteella. Aiemmat päivät ja kaupat säilyvät. Muutos synkronoidaan.",
+  "profitResetTodayHint": "Poista päivän pisteet ja aloita päivän tuloksen laskenta nollasta nykyisen arvon perusteella. Aiemmat päivät ja kaupat säilyvät. Muutos synkronoidaan.",
   "profitSelectPointHint":
       "Valitse poistettava piste napauttamalla tai vetämällä kaaviota",
   "profitRemovePoint": "Poista valittu piste",
-  "profitRemovePointHint":
-      "Vain tämä piste poistetaan. Päivän alkuarvo ja muut pisteet säilyvät. Muutos synkronoidaan.",
+  "profitRemovePointHint": "Vain tämä piste poistetaan. Päivän alkuarvo ja muut pisteet säilyvät. Muutos synkronoidaan.",
   "profitNoData": "Ei dataa",
   "filterMarketTitle": "Suodatinmarkkinat",
   "dragBetweenCategoriesHint": "Vedä luokkaotsikoiden välillä",
@@ -490,12 +455,10 @@ const Map<String, String> stringsFi = {
   "recordsOpTotalCost": "Kokonaiskustannukset",
   "recordsDeleteOpConfirm": "Poistetaanko tämä toimintatietue?",
   "recordsDeleteDivConfirm": "Poistetaanko tämä osinkotietue?",
-  "recordsDeleteHint":
-      "Position avaamista, kasvattamista, pienentämistä, sulkemista tai korjaamista koskevia merkintöjä ei voi muokata eikä poistaa.",
+  "recordsDeleteHint": "Position avaamista, kasvattamista, pienentämistä, sulkemista tai korjaamista koskevia merkintöjä ei voi muokata eikä poistaa.",
   "recordsDivDeleteHint":
       "Muokkaa napauttamalla tai poista pyyhkäisemällä vasemmalle. {impact}",
-  "recordsDivDeleteImpact":
-      "Poistettua osinkomerkintää ei voi palauttaa. Osinkotulot lasketaan uudelleen kohdassa ”{analysis}”.",
+  "recordsDivDeleteImpact": "Poistettua osinkomerkintää ei voi palauttaa. Osinkotulot lasketaan uudelleen kohdassa ”{analysis}”.",
   "recordsFormulaLabel": "kaava",
   "recordsOpLabel": "Arvo",
   "recordsDivLabel": "Osinko",
@@ -651,8 +614,7 @@ const Map<String, String> stringsFi = {
   "backupImport": "Tuo tiedot",
   "backupExportDesc":
       "Vie kaikki sijainnit, tietueet ja asetukset JSON-tiedostona",
-  "backupImportDesc":
-      "Palautus JSON-tiedostosta korvaa nykyiset tiedot. Omistusten tuonti nollaa tämän päivän kaavion.",
+  "backupImportDesc": "Palautus JSON-tiedostosta korvaa nykyiset tiedot. Omistusten tuonti nollaa tämän päivän kaavion.",
   "backupExportSuccess": "Vienti onnistui",
   "backupImportSuccess": "Tuonti onnistui",
   "backupImportConfirm": "Tuonti korvaa kaikki nykyiset tiedot. Jatkaa?",
@@ -674,14 +636,12 @@ const Map<String, String> stringsFi = {
   "fileBrowserEmpty": "Tyhjä hakemisto",
   "fileBrowserFileName": "Tiedoston nimi",
   "fileBrowserSave": "Tallenna",
-  'backupInvalidFileName':
-      "Valitse varmuuskopiolle toinen tiedostonimi. Sovelluksen sisäiset tiedostot on suojattu.",
+  'backupInvalidFileName': "Valitse varmuuskopiolle toinen tiedostonimi. Sovelluksen sisäiset tiedostot on suojattu.",
   "fileBrowserSaveFail": "Tallennus epäonnistui",
   "fileBrowserImportConfirm": "Tuo",
   "cryptoAccountEquity": "Tilin pääoma",
   "cryptoBinanceOnly": "Vain Binance on tällä hetkellä tuettu",
-  "cryptoRiskTestPassed":
-      "Tilikyselyt läpäisty. Kaupankäyntiluvat havaittu; tunnusta riski ennen lisäämistä.",
+  "cryptoRiskTestPassed": "Tilikyselyt läpäisty. Kaupankäyntiluvat havaittu; tunnusta riski ennen lisäämistä.",
   "cryptoBreakdownLead": "Lyijy",
   "cryptoBreakdownFutures": "Futuurit",
   "cryptoBreakdownSpot": "Kohta",
@@ -705,29 +665,24 @@ const Map<String, String> stringsFi = {
   "cryptoUS": "USA / Australia",
   "cryptoEU": "ETA",
   "cryptoNotes": "Ennen yhdistämistä",
-  "cryptoNotesBody":
-      "Suosi aina erityistä vain luku -avainta API. Poista kaupankäynti, nostot ja siirrot käytöstä. Kaupankäyntiä tukeviin avaimiin liittyy varojen menetyksen riski; pidä huolta. Ne voidaan silti lisätä onnistuneen testin ja riskin kuittauksen jälkeen. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa. Kun järjestelmän iCloud-avainnippu on käytössä, tunnistetiedot voivat synkronoitua samaa Apple-tiliä käyttävien laitteiden välillä. Niitä ei lähetetä kehittäjän palvelimille eikä sisällytetä JSON-vienteihin. Tarkista IP-rajoitukset. Kolikoiden arvot käyttävät viitemarkkinahintoja ja Coinbase-valuuttakursseja; fiat-summat käyttävät sovelluksen vaihtokursseja. Arviot ovat vain viitteellisiä.",
-  "cryptoAcknowledge":
-      "Olen lukenut muistiinpanot, ymmärrän, että vain luku -avaimet ovat etusijalla, ja poistan nostot ja siirrot käytöstä",
+  "cryptoNotesBody": "Suosi aina erityistä vain luku -avainta API. Poista kaupankäynti, nostot ja siirrot käytöstä. Kaupankäyntiä tukeviin avaimiin liittyy varojen menetyksen riski; pidä huolta. Ne voidaan silti lisätä onnistuneen testin ja riskin kuittauksen jälkeen. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa. Kun järjestelmän iCloud-avainnippu on käytössä, tunnistetiedot voivat synkronoitua samaa Apple-tiliä käyttävien laitteiden välillä. Niitä ei lähetetä kehittäjän palvelimille eikä sisällytetä JSON-vienteihin. Tarkista IP-rajoitukset. Kolikoiden arvot käyttävät viitemarkkinahintoja ja Coinbase-valuuttakursseja; fiat-summat käyttävät sovelluksen vaihtokursseja. Arviot ovat vain viitteellisiä.",
+  "cryptoAcknowledge": "Olen lukenut muistiinpanot, ymmärrän, että vain luku -avaimet ovat etusijalla, ja poistan nostot ja siirrot käytöstä",
   "cryptoTest": "Testaa yhteys",
   "cryptoTesting": "Vahvistetaan tiliä ja käyttöoikeuksia…",
   "cryptoTestPassed":
       "Tilikyselyt ja lupatarkastukset suoritettu. Valmis lisättäväksi.",
   "cryptoSave": "Lisää yhteys",
   "cryptoRemove": "Poista yhteys",
-  "cryptoRemoveConfirm":
-      "Poistetaanko tämä yhteys ja sen tunnistetiedot iCloud-avainnipusta? Poisto synkronoituu muihin laitteisiisi eikä vaikuta pörssitiliisi.",
+  "cryptoRemoveConfirm": "Poistetaanko tämä yhteys ja sen tunnistetiedot iCloud-avainnipusta? Poisto synkronoituu muihin laitteisiisi eikä vaikuta pörssitiliisi.",
   "cryptoCancel": "Peruuta",
   "cryptoEmpty": "Vaihtoa ei ole kytketty",
-  "cryptoEmptyHint":
-      "Lisää vain luku -muotoinen API nähdäksesi resurssit. Vedä alas päivittääksesi.",
+  "cryptoEmptyHint": "Lisää vain luku -muotoinen API nähdäksesi resurssit. Vedä alas päivittääksesi.",
   "cryptoNoBalances": "Ei näytettävää omaisuutta",
   "cryptoNoPositions": "Ei näytettävää futuuripositiota",
   "cryptoNoTime": "Ei vielä synkronoitu",
   "cryptoUpdated": "Päivitetty {time}",
   "cryptoIncomplete": "Epätäydellinen arvostus",
-  "cryptoRefreshHint":
-      "Päivittyy 5 minuutin välein, kun sovellus on etualalla. Vedä alas päivittääksesi välittömästi. Omaisuustiedot säilytetään vain nykyisen istunnon ajalta, eikä niitä tallenneta tälle laitteelle.",
+  "cryptoRefreshHint": "Päivittyy 5 minuutin välein, kun sovellus on etualalla. Vedä alas päivittääksesi välittömästi. Omaisuustiedot säilytetään vain nykyisen istunnon ajalta, eikä niitä tallenneta tälle laitteelle.",
   "cryptoUnknown": "Ei arvostettu",
   "cryptoAvailable": "Käytettävissä oleva saldo",
   "cryptoFrozen": "Lukittu saldo",
@@ -749,30 +704,18 @@ const Map<String, String> stringsFi = {
   "cryptoLeadEquity": "Johtavan treidaajan tili",
   "cryptoCopyEquity": "Kopiokaupankäyntitili",
   "cryptoScope": "Tilin kattavuus",
-  "cryptoScopeBinance":
-      "Synkronoi Spot-saldot, USD-M ja COIN-M osakkeet ja positiot. Ei tilauksia tai omaisuusmuokkauksia. Lisää johtavan treidaajan portfoliot erikseen käyttämällä vastaavaa tyyppiä ja API. Vain luku -näppäimiä suositellaan; kaupankäyntiluvat laukaisevat riskivaroituksen. Seuraajasalkut, rahoitus-, tulo-, marginaali- ja muut alatilit ovat suojan ulkopuolella.",
-  "cryptoScopeOkx":
-      "Lukee käyvän kaupankäyntitilin osakepääoman ja positiot, mukaan lukien sen sisällä palautetut johtavan treidaajan -/kopiovarat, laskettuna kerran. Rahoitus-, tulo- ja muut alatilit ovat kattavuuden ulkopuolella.",
-  "cryptoScopeBybit":
-      "Asset Overview palauttaa maailmanlaajuisen yhtenäisen kaupankäynnin ja kopiokaupan osake-/kolikkomäärät. Yhdistä erillinen master-trader -tili käyttämällä sen omaa API-avainta. Salkun positiotietojen kopiointi ei ehkä ole saatavilla.",
-  "cryptoNoticeUnified":
-      "Unified equity sisältää jo vakuudet ja johdannaiset P&L. Saldo- ja sijaintirivit ovat informatiivisia, eikä niitä lisätä uudelleen.",
-  "cryptoNoticeCopyUnavailable":
-      "Kaupankäyntikyselyn kopiointi epäonnistui tai sitä ei tueta; nämä varat puuttuvat arvostuksesta.",
-  "cryptoNoticeCopyPositions":
-      "Kopioinnissa käytetään pörssiraportoitua omaa pääomaa; salkun positiotiedot eivät ole saatavilla, eivät tarkoita nollapositiota.",
-  "cryptoErrorReadOnly":
-      "Lukuoikeus vaaditaan. Poista nostot ja siirrot käytöstä ja testaa sitten uudelleen.",
-  "cryptoErrorNetwork":
-      "Tiliä ei voi lukea. Tarkista verkko, API-oikeudet, rekisteröintialue ja IP-sallitut luettelo.",
-  "cryptoErrorNetworkConnection":
-      "Vaihtoon ei voitu muodostaa yhteyttä. Tarkista verkko- tai välityspalvelinasetukset ja yritä uudelleen.",
-  "cryptoErrorNetworkTls":
-      "Suojattu yhteys epäonnistui. Tarkista laitteen kello ja verkkovarmenteet ja yritä sitten uudelleen.",
-  "cryptoErrorBinanceAccess":
-      "Binance hylkäsi API-pyynnön. Tarkista API-avain, lukuoikeudet ja IP-sallitut luettelo.",
-  "cryptoErrorBinanceTime":
-      "Laitteen kello eroaa Binance-palvelimen ajasta. Korjaa se ja yritä uudelleen.",
+  "cryptoScopeBinance": "Synkronoi Spot-saldot, USD-M ja COIN-M osakkeet ja positiot. Ei tilauksia tai omaisuusmuokkauksia. Lisää johtavan treidaajan portfoliot erikseen käyttämällä vastaavaa tyyppiä ja API. Vain luku -näppäimiä suositellaan; kaupankäyntiluvat laukaisevat riskivaroituksen. Seuraajasalkut, rahoitus-, tulo-, marginaali- ja muut alatilit ovat suojan ulkopuolella.",
+  "cryptoScopeOkx": "Lukee käyvän kaupankäyntitilin osakepääoman ja positiot, mukaan lukien sen sisällä palautetut johtavan treidaajan -/kopiovarat, laskettuna kerran. Rahoitus-, tulo- ja muut alatilit ovat kattavuuden ulkopuolella.",
+  "cryptoScopeBybit": "Asset Overview palauttaa maailmanlaajuisen yhtenäisen kaupankäynnin ja kopiokaupan osake-/kolikkomäärät. Yhdistä erillinen master-trader -tili käyttämällä sen omaa API-avainta. Salkun positiotietojen kopiointi ei ehkä ole saatavilla.",
+  "cryptoNoticeUnified": "Unified equity sisältää jo vakuudet ja johdannaiset P&L. Saldo- ja sijaintirivit ovat informatiivisia, eikä niitä lisätä uudelleen.",
+  "cryptoNoticeCopyUnavailable": "Kaupankäyntikyselyn kopiointi epäonnistui tai sitä ei tueta; nämä varat puuttuvat arvostuksesta.",
+  "cryptoNoticeCopyPositions": "Kopioinnissa käytetään pörssiraportoitua omaa pääomaa; salkun positiotiedot eivät ole saatavilla, eivät tarkoita nollapositiota.",
+  "cryptoErrorReadOnly": "Lukuoikeus vaaditaan. Poista nostot ja siirrot käytöstä ja testaa sitten uudelleen.",
+  "cryptoErrorNetwork": "Tiliä ei voi lukea. Tarkista verkko, API-oikeudet, rekisteröintialue ja IP-sallitut luettelo.",
+  "cryptoErrorNetworkConnection": "Vaihtoon ei voitu muodostaa yhteyttä. Tarkista verkko- tai välityspalvelinasetukset ja yritä uudelleen.",
+  "cryptoErrorNetworkTls": "Suojattu yhteys epäonnistui. Tarkista laitteen kello ja verkkovarmenteet ja yritä sitten uudelleen.",
+  "cryptoErrorBinanceAccess": "Binance hylkäsi API-pyynnön. Tarkista API-avain, lukuoikeudet ja IP-sallitut luettelo.",
+  "cryptoErrorBinanceTime": "Laitteen kello eroaa Binance-palvelimen ajasta. Korjaa se ja yritä uudelleen.",
   "cryptoErrorBinanceSignature":
       "API-allekirjoitus hylätty. Tarkista API-salaisuus ja yritä uudelleen.",
   "cryptoStagePermissions": "Luvan tarkistus",
@@ -780,59 +723,43 @@ const Map<String, String> stringsFi = {
   "cryptoStageUsdm": "USD-M-futuurit",
   "cryptoStageCoinm": "COIN-M-futuurit",
   "cryptoErrorTimeout": "Pyyntö aikakatkaistiin. Yritä uudelleen.",
-  "cryptoErrorResponse":
-      "Epätäydellinen vaihtovastaus. Tämän istunnon viimeinen onnistunut tulos näytetään edelleen.",
+  "cryptoErrorResponse": "Epätäydellinen vaihtovastaus. Tämän istunnon viimeinen onnistunut tulos näytetään edelleen.",
   "cryptoErrorDuplicate": "Tämä vaihtotili on jo yhdistetty.",
   "cryptoErrorDuplicateCredentials":
       "Tämä API-avain ja salaisuus on jo lisätty.",
   "cryptoErrorRetest": "Testitulos vanhentunut. Testaa yhteyttä uudelleen.",
-  "cryptoErrorStorage":
-      "Suojattu tallennustila ei ole käytettävissä. Avaa tämän laitteen lukitus ja yritä uudelleen.",
+  "cryptoErrorStorage": "Suojattu tallennustila ei ole käytettävissä. Avaa tämän laitteen lukitus ja yritä uudelleen.",
   "cryptoErrorAccountChanged":
       "Tilin identiteetti muutettu. Poista ja yhdistä uudelleen.",
-  "cryptoErrorFuturesUnavailable":
-      "Futuuritiliä ei voi lukea. Tarkista tilin aktivointi, API-lukuoikeudet ja IP-rajoitukset.",
+  "cryptoErrorFuturesUnavailable": "Futuuritiliä ei voi lukea. Tarkista tilin aktivointi, API-lukuoikeudet ja IP-rajoitukset.",
   "cryptoRequired": "Pakollinen",
   "cryptoCredentialsChanged": "Tunnistetiedot vaihdettu. Testaa uudelleen.",
-  "cryptoPartial":
-      "Joitakin resursseja ei voitu arvostaa tai ne ovat tuetun alueen ulkopuolella.",
+  "cryptoPartial": "Joitakin resursseja ei voitu arvostaa tai ne ovat tuetun alueen ulkopuolella.",
   "cryptoRefresh": "Päivitä",
   "cryptoAccountRole": "Tilin tarkoitus",
   "cryptoRegularAccount": "Tavallinen tili",
-  "cryptoScopeBinanceLead":
-      "Käyttää vastaavaa Futures-lyijyä API USDT-lompakkosaldon, osakepääoman, realisoitumattoman P&L:n ja positioiden synkronoimiseen. Lisää jokainen portfolio erikseen. Ei Spot- tai COIN-M-kyselyitä. Vain luku -näppäimiä suositellaan; kaupankäyntiluvat edellyttävät riskin hyväksymistä ennen lisäämistä.",
-  "cryptoPermissionUnverified":
-      "API-oikeuksia ei voitu vahvistaa. Tarkista API-asetukset ja testaa uudelleen ennen lisäämistä.",
-  "cryptoTestPassedUnverified":
-      "API-oikeuksia ei voitu vahvistaa. Tarkista API-asetukset ja testaa uudelleen ennen lisäämistä.",
+  "cryptoScopeBinanceLead": "Käyttää vastaavaa Futures-lyijyä API USDT-lompakkosaldon, osakepääoman, realisoitumattoman P&L:n ja positioiden synkronoimiseen. Lisää jokainen portfolio erikseen. Ei Spot- tai COIN-M-kyselyitä. Vain luku -näppäimiä suositellaan; kaupankäyntiluvat edellyttävät riskin hyväksymistä ennen lisäämistä.",
+  "cryptoPermissionUnverified": "API-oikeuksia ei voitu vahvistaa. Tarkista API-asetukset ja testaa uudelleen ennen lisäämistä.",
+  "cryptoTestPassedUnverified": "API-oikeuksia ei voitu vahvistaa. Tarkista API-asetukset ja testaa uudelleen ennen lisäämistä.",
   "cryptoWalletBalance": "Lompakon saldo",
-  "cryptoBinanceCopyUnsupported":
-      "Binance-seuraajaportfolion varat eivät ole saatavilla tuetun API:n kautta. Liidien salkkua varten valitse Lead trader -tili, valitse Spot tai Futuurit ja käytä sen omaa salkkua API.",
+  "cryptoBinanceCopyUnsupported": "Binance-seuraajaportfolion varat eivät ole saatavilla tuetun API:n kautta. Liidien salkkua varten valitse Lead trader -tili, valitse Spot tai Futuurit ja käytä sen omaa salkkua API.",
   "cryptoLeadMarket": "Johtavan treidaajan salkkutyyppi",
   "cryptoSpotLead": "Johtavan treidaajan spot-salkku",
   "cryptoFuturesLead": "Johtavan treidaajan futuurisalkku",
-  "cryptoLeadAcknowledge":
-      "Olen tarkistanut salkun ja muistiinpanot, ymmärrän, että vain luku -avaimet ovat suositeltavia ja poistanut nostot ja siirrot käytöstä",
-  "cryptoLeadNotesBody":
-      "Suosi aina vain luku -muotoista API-mallia vastaavalle johtavan treidaajan portfoliolle. Lisää Spot ja Futuurit erikseen. Joillakin omistetuilla avaimilla on kaupankäyntilupa, johon liittyy omaisuuden menetyksen riski; pidä huolta. Ne voidaan silti lisätä onnistuneen testin ja riskin kuittauksen jälkeen. Poista kaupankäynti käytöstä mahdollisuuksien mukaan ja poista nostot ja siirrot käytöstä. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa. Kun järjestelmän iCloud-avainnippu on käytössä, tunnistetiedot voivat synkronoitua samaa Apple-tiliä käyttävien laitteiden välillä. Niitä ei lähetetä kehittäjän palvelimille eikä sisällytetä JSON-vienteihin. Kolikoiden arvot käyttävät viitehintoja ja Coinbase-valuuttakursseja; fiat-summat käyttävät sovelluksen vaihtokursseja.",
-  "cryptoScopeBinanceSpotLead":
-      "Käyttää vastaavaa Spot-johtoa API synkronoidakseen käytettävissä olevat, lukitut ja kokonaismäärät ja arvioidut arvot. Lisää jokainen portfolio erikseen. Ei futuurikyselyitä, kustannusperusteita tai realisoitumatonta paikantaa P&L. Vain luku -näppäimiä suositellaan; kaupankäyntiluvat edellyttävät riskin hyväksymistä ennen lisäämistä.",
-  "cryptoLeadTradingPermission":
-      "Ole varovainen: tällä API-avaimella on kaupankäyntioikeudet ja siihen liittyy omaisuuden menetyksen riski. Poista kaupankäynti, jos mahdollista. Hyväksy riski jatkaaksesi lisäämistä. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa.",
-  "cryptoLeadTestPassed":
-      "Liidien salkun kyselyt ja lupien tarkistukset suoritettu. Valmis lisättäväksi.",
-  "cryptoSpotLeadNoContracts":
-      "Spot-johtosalkuilla ei ole futuuripositiota. Tarkastele sijoituksia Spot-/kolikkosaldot-kohdassa.",
+  "cryptoLeadAcknowledge": "Olen tarkistanut salkun ja muistiinpanot, ymmärrän, että vain luku -avaimet ovat suositeltavia ja poistanut nostot ja siirrot käytöstä",
+  "cryptoLeadNotesBody": "Suosi aina vain luku -muotoista API-mallia vastaavalle johtavan treidaajan portfoliolle. Lisää Spot ja Futuurit erikseen. Joillakin omistetuilla avaimilla on kaupankäyntilupa, johon liittyy omaisuuden menetyksen riski; pidä huolta. Ne voidaan silti lisätä onnistuneen testin ja riskin kuittauksen jälkeen. Poista kaupankäynti käytöstä mahdollisuuksien mukaan ja poista nostot ja siirrot käytöstä. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa. Kun järjestelmän iCloud-avainnippu on käytössä, tunnistetiedot voivat synkronoitua samaa Apple-tiliä käyttävien laitteiden välillä. Niitä ei lähetetä kehittäjän palvelimille eikä sisällytetä JSON-vienteihin. Kolikoiden arvot käyttävät viitehintoja ja Coinbase-valuuttakursseja; fiat-summat käyttävät sovelluksen vaihtokursseja.",
+  "cryptoScopeBinanceSpotLead": "Käyttää vastaavaa Spot-johtoa API synkronoidakseen käytettävissä olevat, lukitut ja kokonaismäärät ja arvioidut arvot. Lisää jokainen portfolio erikseen. Ei futuurikyselyitä, kustannusperusteita tai realisoitumatonta paikantaa P&L. Vain luku -näppäimiä suositellaan; kaupankäyntiluvat edellyttävät riskin hyväksymistä ennen lisäämistä.",
+  "cryptoLeadTradingPermission": "Ole varovainen: tällä API-avaimella on kaupankäyntioikeudet ja siihen liittyy omaisuuden menetyksen riski. Poista kaupankäynti, jos mahdollista. Hyväksy riski jatkaaksesi lisäämistä. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa.",
+  "cryptoLeadTestPassed": "Liidien salkun kyselyt ja lupien tarkistukset suoritettu. Valmis lisättäväksi.",
+  "cryptoSpotLeadNoContracts": "Spot-johtosalkuilla ei ole futuuripositiota. Tarkastele sijoituksia Spot-/kolikkosaldot-kohdassa.",
   "proView": "Katso Pro",
   "proActive": "Pro lukitsematon",
   "proFree": "Ilmainen",
   "proLegacy": "Kiitos! Nykyisellä tililläsi on elinikäinen Pro.",
   "proLifetimeActive": "Elinikäinen Pro lukitsematon",
   "proSubscriptionActive": "Pro-tilaus aktiivinen",
-  "proFeatures":
-      "Pro: Rajoittamaton omaisuus (Osakkeet / Omaisuus) · Kryptotilit · Tuonti ja vienti · Oma osake",
-  "proFreeLimits":
-      "Ilmainen: enintään 3 osaketta ja 3 omaisuustyyppiä, enintään 3 tietuetta tyyppiä kohden. Olemassa olevat tiedot säilytetään, kun tilaus päättyy.",
+  "proFeatures": "Pro: Rajoittamaton omaisuus (Osakkeet / Omaisuus) · Kryptotilit · Tuonti ja vienti · Oma osake",
+  "proFreeLimits": "Ilmainen: enintään 3 osaketta ja 3 omaisuustyyppiä, enintään 3 tietuetta tyyppiä kohden. Olemassa olevat tiedot säilytetään, kun tilaus päättyy.",
   "proMonthly": "Kuukausittain · uusiutuu automaattisesti joka kuukausi",
   "proYearly": "Vuosittain · uusiutuu automaattisesti joka vuosi",
   "proLifetime": "Elinikäinen · kertaostos",
@@ -843,8 +770,7 @@ const Map<String, String> stringsFi = {
   "proPrivacy": "Tietosuojakäytäntö",
   "privacySection": "Yksityisyys",
   "privacyBiometricLock": "Face ID / Touch ID lukko",
-  "privacyBiometricHint":
-      "Todennus käynnistettäessä ja palatessa; laitteen salasana voi palauttaa pääsyn",
+  "privacyBiometricHint": "Todennus käynnistettäessä ja palatessa; laitteen salasana voi palauttaa pääsyn",
   "privacyHideAmounts": "Piilota määrät",
   "privacyShowAmounts": "Näytä summat",
   "privacyHideHint": "Piilota varat, omistukset ja tulot",
@@ -857,46 +783,32 @@ const Map<String, String> stringsFi = {
   "privacyAuthCanceled": "Todennus peruutettu; lukko ei ollut käytössä",
   "privacySaveFailed":
       "Yksityisyysasetuksia ei voitu tallentaa. Yritä uudelleen.",
-  "proRenewalTerms":
-      "Kuukausi- ja vuosisopimukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen nykyisen kauden päättymistä. Hallinnoi tai peruuta App Store-tilisi asetuksissa. Lifetime on kertaostos ilman uusimista.",
-  "proLifetimeWarning":
-      "Elinikäinen ostos ei peruuta automaattisesti olemassa olevaa tilausta. Peruuta se Hallinnoi tilauksia -kohdassa lisäkulujen välttämiseksi.",
+  "proRenewalTerms": "Kuukausi- ja vuosisopimukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen nykyisen kauden päättymistä. Hallinnoi tai peruuta App Store-tilisi asetuksissa. Lifetime on kertaostos ilman uusimista.",
+  "proLifetimeWarning": "Elinikäinen ostos ei peruuta automaattisesti olemassa olevaa tilausta. Peruuta se Hallinnoi tilauksia -kohdassa lisäkulujen välttämiseksi.",
   "proNotConfigured":
       "Pro-ostokset eivät ole vielä saatavilla. Yritä myöhemmin uudelleen.",
-  "proLegacyUnverified":
-      "Nykyistä omistajuutta ei voitu vahvistaa, joten ostokset on tilapäisesti poistettu käytöstä. Yhdistä ja palauta ostokset.",
-  "proVerificationError":
-      "Käyttöoikeutta ei voi vahvistaa. Yhdistä ja palauta ostokset. Tietosi säilytetään.",
+  "proLegacyUnverified": "Nykyistä omistajuutta ei voitu vahvistaa, joten ostokset on tilapäisesti poistettu käytöstä. Yhdistä ja palauta ostokset.",
+  "proVerificationError": "Käyttöoikeutta ei voi vahvistaa. Yhdistä ja palauta ostokset. Tietosi säilytetään.",
   "proPurchaseError": "Ostoa ei voitu suorittaa loppuun. Yritä uudelleen.",
   "proPurchaseSuccess": "Pro on auki",
-  "proPending":
-      "Osto odottaa hyväksyntää. Käytä päivityksiä automaattisesti hyväksynnän jälkeen.",
+  "proPending": "Osto odottaa hyväksyntää. Käytä päivityksiä automaattisesti hyväksynnän jälkeen.",
   "proNoPurchases": "Palautettavaa Pro-käyttöoikeutta ei löytynyt.",
-  "proNoPurchasesTesting":
-      "Koeostosta ei löytynyt. TestFlight ei voi vahvistaa aikaisempaa maksettua App Store-latausta. Julkinen julkaisu tarkistaa Applen ostohistoriasi olemassa olevien omistajien pääsyn varalta.",
+  "proNoPurchasesTesting": "Koeostosta ei löytynyt. TestFlight ei voi vahvistaa aikaisempaa maksettua App Store-latausta. Julkinen julkaisu tarkistaa Applen ostohistoriasi olemassa olevien omistajien pääsyn varalta.",
   "proLinkError": "Linkkiä ei voi avata. Yritä uudelleen.",
   "proReasonStocks":
       "Kolmen osakkeen raja on täynnä. Avaa Pro, jotta voit lisätä muita.",
-  "proReasonAssetTypes":
-      "Olet saavuttanut kolmen sisältötyypin rajan. Pro avaa jokaisen omaisuustyypin lukituksen.",
-  "proReasonAssetRecords":
-      "Tämä sisältötyyppi on saavuttanut 3 tietuetta. Avaa Pro rajattomasti tallenteita varten.",
-  "proReasonCrypto":
-      "Kryptovaluuttatilit vaativat Pro:n. Päivitä yhdistääksesi ja tarkastellaksesi Exchange-tilejäsi.",
-  "proReasonBackup":
-      "Tuonti ja vienti vaativat Pro:n. Varmuuskopioi ja siirrä omaisuustietosi helposti.",
+  "proReasonAssetTypes": "Olet saavuttanut kolmen sisältötyypin rajan. Pro avaa jokaisen omaisuustyypin lukituksen.",
+  "proReasonAssetRecords": "Tämä sisältötyyppi on saavuttanut 3 tietuetta. Avaa Pro rajattomasti tallenteita varten.",
+  "proReasonCrypto": "Kryptovaluuttatilit vaativat Pro:n. Päivitä yhdistääksesi ja tarkastellaksesi Exchange-tilejäsi.",
+  "proReasonBackup": "Tuonti ja vienti vaativat Pro:n. Varmuuskopioi ja siirrä omaisuustietosi helposti.",
   "proReasonCustom": "Omat osakkeet edellyttävät Prota.",
   "proCryptoTitle": "Kryptosi yhdessä paikassa",
-  "proCryptoDescription":
-      "Yhdistä vaihtotilisi iAssets Pro.\nKatso saldot, spot-omaisuus ja futuuripositiot.\nVain katseluoikeus. Ei kauppaa.",
-  "proLegacyHint":
-      "Nykyiset käyttäjät saavat elinikäisen Pro:n veloituksetta. Vahvista napauttamalla Palauta.",
-  "proLegacyTestingHint":
-      "TestFlight ei voi vahvistaa aikaisempaa maksettua App Store-latausta. Palauta täällä palauttaa vain Pro-testiostot. Julkinen julkaisu vahvistaa olemassa olevan omistajan käyttöoikeudet automaattisesti.",
+  "proCryptoDescription": "Yhdistä vaihtotilisi iAssets Pro.\nKatso saldot, spot-omaisuus ja futuuripositiot.\nVain katseluoikeus. Ei kauppaa.",
+  "proLegacyHint": "Nykyiset käyttäjät saavat elinikäisen Pro:n veloituksetta. Vahvista napauttamalla Palauta.",
+  "proLegacyTestingHint": "TestFlight ei voi vahvistaa aikaisempaa maksettua App Store-latausta. Palauta täällä palauttaa vain Pro-testiostot. Julkinen julkaisu vahvistaa olemassa olevan omistajan käyttöoikeudet automaattisesti.",
   "proRestoreShort": "Palauta",
   "proHeroTitle": "Enemmän omaisuutta.\nA selkeämpi kuva.",
-  "proHeroSubtitle":
-      "Osakkeista salaukseen, seurannasta varmuuskopioihin.\nAvaa työkalut kokonaisvaltaiseen taloudelliseen kuvaasi.",
+  "proHeroSubtitle": "Osakkeista salaukseen, seurannasta varmuuskopioihin.\nAvaa työkalut kokonaisvaltaiseen taloudelliseen kuvaasi.",
   "proBenefitsHeading": "Kaikki portfoliollesi",
   "proBenefitUnlimited": "Rajoittamaton omaisuus",
   "proBenefitUnlimitedDetail":
@@ -921,8 +833,7 @@ const Map<String, String> stringsFi = {
   "proRecommended": "Suositeltava",
   "proFreeTrialMonth": "1 kuukausi ilmaiseksi",
   "proStartTrial": "Aloita ilmainen kokeilu",
-  "proTrialBilling":
-      "1 kuukausi ilmaiseksi, sitten {price}/kuukausi. Uusiutuu automaattisesti.",
+  "proTrialBilling": "1 kuukausi ilmaiseksi, sitten {price}/kuukausi. Uusiutuu automaattisesti.",
   "proRenewsAt": "Seuraava uusiminen: {date}",
   "proAccessUntil": "Käyttöoikeus päättyy {date}",
   "proMonthlyBilling": "{price} kuukaudessa · Automaattinen uusiutuminen",
@@ -947,24 +858,19 @@ const Map<String, String> stringsFi = {
   "iosPhotoLibraryUsage":
       "Valitse yrityksen kuva manuaalisesti lisättävälle osakeomistukselle.",
   "iosFaceIDUsage": "Avaa iAssets ja suojaa taloustietosi.",
-  "feedbackOpenSource":
-      "Tämä on avoimen lähdekoodin ohjelmisto. Lähetä ehdotuksia tai ilmoita ongelmista GitHubissa.",
+  "feedbackOpenSource": "Tämä on avoimen lähdekoodin ohjelmisto. Lähetä ehdotuksia tai ilmoita ongelmista GitHubissa.",
   "assetActions": "Toiminnot",
   "depositRollover": "Uudista pääoma ja korot",
-  "depositRolloverHint":
-      "Uusi pääoma on arvioitu erääntymissumma. Tarkista pankin todellinen summa. Vahvistus korvaa nykyisen merkinnän.",
-  "assetSaveFailed":
-      "Tallennus epäonnistui. Alkuperäinen merkintä ei muuttunut. Yritä uudelleen.",
+  "depositRolloverHint": "Uusi pääoma on arvioitu erääntymissumma. Tarkista pankin todellinen summa. Vahvistus korvaa nykyisen merkinnän.",
+  "assetSaveFailed": "Tallennus epäonnistui. Alkuperäinen merkintä ei muuttunut. Yritä uudelleen.",
   "depositAutoRenew": "Automaattinen uusiminen",
-  "depositAutoRenewHint":
-      "Eräpäivänä pääoma ja korot uusitaan samalla korolla ja ajalla. Väliin jääneet uusimiset lasketaan, kun sovellus seuraavan kerran avataan. Summat ovat arvioita; tarkista ne pankista.",
+  "depositAutoRenewHint": "Eräpäivänä pääoma ja korot uusitaan samalla korolla ja ajalla. Väliin jääneet uusimiset lasketaan, kun sovellus seuraavan kerran avataan. Summat ovat arvioita; tarkista ne pankista.",
   "depositMaturityDate": "Erääntyy {date}",
   "entryCurrentShares": "Nykyinen osakemäärä",
   "entryInvalidFee": "Tarkista palkkio ja kaupan arvo.",
   "entryReferencePrice": "Käytä viitehintaa",
   "entrySellAll": "Myy kaikki",
-  "entryDividendSharesHint":
-      "Anna osakemäärä, jonka perusteella tämä osinko laskettiin. Se voi poiketa nykyisestä omistuksestasi.",
+  "entryDividendSharesHint": "Anna osakemäärä, jonka perusteella tämä osinko laskettiin. Se voi poiketa nykyisestä omistuksestasi.",
   "entryGrossDividend": "Osinko ennen veroja",
   "entryTradeAmount": "Kaupan arvo",
   "entryTax": "Lähdevero",
@@ -1003,8 +909,7 @@ const Map<String, String> stringsFi = {
   "activityDetails": "Tapahtuman tiedot",
   "activityBefore": "Ennen",
   "activityAfter": "Jälkeen",
-  "activitySnapshotHint":
-      "Tiedot kuvaavat tilannetta toiminnon hetkellä. Myöhemmät muutokset eivät vaikuta niihin.",
+  "activitySnapshotHint": "Tiedot kuvaavat tilannetta toiminnon hetkellä. Myöhemmät muutokset eivät vaikuta niihin.",
   "activityEnabled": "Käytössä",
   "activityDisabled": "Ei käytössä",
   "activityNote": "Muistiinpano",
@@ -1023,10 +928,8 @@ const Map<String, String> stringsFi = {
   "positionInvalidInput":
       "Määrän on oltava yli 0 ja kustannuksen kelvollinen luku.",
   "positionAdjustmentStale": "Positio on muuttunut. Avaa lomake uudelleen.",
-  "positionAdjustmentDeleteConfirm":
-      "Korjauksen poistaminen laskee position uudelleen muista tiedoista. Poistetaanko?",
-  "positionPerformanceHint":
-      "Position tulos käyttää korjattua kustannusta. Tuottokaaviot ja päivän tulos eivät sisällä positiokorjausten kirjanpidollisia muutoksia.",
+  "positionAdjustmentDeleteConfirm": "Korjauksen poistaminen laskee position uudelleen muista tiedoista. Poistetaanko?",
+  "positionPerformanceHint": "Position tulos käyttää korjattua kustannusta. Tuottokaaviot ja päivän tulos eivät sisällä positiokorjausten kirjanpidollisia muutoksia.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analyysi",
@@ -1058,16 +961,11 @@ const Map<String, String> stringsFi = {
   "analysisSource": "Tietolähde",
   "analysisRetrieved": "Haettu klo",
   "analysisViewSource": "Näytä tietolähde",
-  "analysisEstimateHelp":
-      "Vain viite. Puuttuvat kaupat tai osakesplit voivat muuttaa hyväksyttäviä osakkeita. Vahvista osakkeet ja verot ennen osingonmaksun kirjaamista.",
-  "analysisConfirmReceipt":
-      "Vahvista todellinen osingonmaksupäivä, valuutta, osakkeet, vero ja määrä seuraavassa lomakkeessa. Mitään ei tallenneta ennen kuin tallennat.",
-  "analysisDataNotice":
-      "Kolmannen osapuolen osinkoaikataulut eivät ole vahvistettuja maksuja. Vain julkaistut päivämäärät näytetään; tulevia osinkoja ei ennusteta.",
-  "analysisPartialData":
-      "* Osittainen summa: puuttuvat summat, osakkeet tai valuuttakurssit eivät sisälly.",
-  "analysisSourceHelp":
-      "Jotkut lähteet eivät ole käytettävissä tai niitä ei tueta. Puuttuva aikataulu ei tarkoita, ettei osinkoa ole.",
+  "analysisEstimateHelp": "Vain viite. Puuttuvat kaupat tai osakesplit voivat muuttaa hyväksyttäviä osakkeita. Vahvista osakkeet ja verot ennen osingonmaksun kirjaamista.",
+  "analysisConfirmReceipt": "Vahvista todellinen osingonmaksupäivä, valuutta, osakkeet, vero ja määrä seuraavassa lomakkeessa. Mitään ei tallenneta ennen kuin tallennat.",
+  "analysisDataNotice": "Kolmannen osapuolen osinkoaikataulut eivät ole vahvistettuja maksuja. Vain julkaistut päivämäärät näytetään; tulevia osinkoja ei ennusteta.",
+  "analysisPartialData": "* Osittainen summa: puuttuvat summat, osakkeet tai valuuttakurssit eivät sisälly.",
+  "analysisSourceHelp": "Jotkut lähteet eivät ole käytettävissä tai niitä ei tueta. Puuttuva aikataulu ei tarkoita, ettei osinkoa ole.",
   "analysisUnavailable": "Tilapäisesti poissa käytöstä",
   "analysisUnsupported": "Ei tuettu",
   "analysisCached": "Välimuistissa olevat tiedot, päivitys epäonnistui",
@@ -1077,14 +975,12 @@ const Map<String, String> stringsFi = {
       "Lisää osake Osakkeet-välilehteen nähdäksesi sen analyysin.",
   "analysisMonthly": "Kuukausitulot",
   "analysisContribution": "Osingonmaksu",
-  "analysisCurrentRates":
-      "Ulkomaan valuutat käyttävät saatavilla olevia nykyisiä kursseja, eivät historiallisia vastaanottopäiväkursseja.",
+  "analysisCurrentRates": "Ulkomaan valuutat käyttävät saatavilla olevia nykyisiä kursseja, eivät historiallisia vastaanottopäiväkursseja.",
   "analysisConcentration": "Holdings keskittyminen",
   "analysisMarketDistribution": "Markkinoiden jakaminen",
   "analysisProfitBreakdown": "Voiton komponentit",
   "analysisFees": "Kirjatut kaupankäyntikulut",
-  "analysisHoldingsNotice":
-      "Vain nykyiset omistukset. Komponentit esitetään erikseen, eikä niitä saa lisätä kokonaistuottoon.",
+  "analysisHoldingsNotice": "Vain nykyiset omistukset. Komponentit esitetään erikseen, eikä niitä saa lisätä kokonaistuottoon.",
   "analysisPreviousMonth": "Edellinen kuukausi",
   "analysisNextMonth": "Ensi kuussa",
   "analysisToday": "Tänään",
@@ -1101,8 +997,7 @@ const Map<String, String> stringsFi = {
       "Todellinen osingon vastaanottopäivä ei voi olla tulevaisuudessa.",
   "analysisUpcoming": "Tulevat päivämäärät",
   "dividendReceivedAmount": "Todellinen osinko saatu verojen jälkeen",
-  "dividendReceivedHint":
-      "Valinnainen. Käytä välittäjän todellista nettoosinkoa lasketun määrän sijaan.",
+  "dividendReceivedHint": "Valinnainen. Käytä välittäjän todellista nettoosinkoa lasketun määrän sijaan.",
   'durationMonthsOne': '{m} kuukausi',
   'durationMonthsTwo': '{m} kuukautta',
   'durationMonthsFew': '{m} kuukautta',

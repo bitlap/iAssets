@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'support/material_finders.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:assets/widgets/common/app_colors.dart';
@@ -21,6 +23,7 @@ import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/records/record_list.dart';
 import 'package:assets/widgets/common/exchange_rate_notice.dart';
+
 import 'support/core_fixtures.dart' show stock;
 
 void main() {
@@ -295,9 +298,8 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           home: Scaffold(
@@ -558,7 +560,7 @@ void main() {
     Color? todayHelpColor() => tester
         .widget<Icon>(
           find.descendant(
-            of: find.byTooltip(StockConfig.assetTodayProfitHelp),
+            of: findTooltip(StockConfig.assetTodayProfitHelp),
             matching: find.byIcon(Icons.help_outline),
           ),
         )

@@ -1,5 +1,8 @@
+import 'support/material_finders.dart';
+
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/icloud_storage.dart';
+
 import 'dart:io';
 
 import 'package:assets/main.dart';
@@ -7,7 +10,7 @@ import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
@@ -66,7 +69,7 @@ void main() {
       final capsule = tester.getRect(
         find.descendant(of: bar, matching: find.byType(ClipRRect)).first,
       );
-      final add = tester.getRect(find.byTooltip('添加'));
+      final add = tester.getRect(findTooltip('添加'));
       final gap = height - capsule.bottom;
       expect(add.bottom, closeTo(capsule.bottom, .1));
       if (inset > 0) {
@@ -190,7 +193,7 @@ void main() {
         );
         await tester.pump(const Duration(milliseconds: 10));
       }
-      await tester.tap(find.byTooltip(AppConfig.btnAdd));
+      await tester.tap(findTooltip(AppConfig.btnAdd));
       await tester.pump();
       // 文件锁重试同时需要真实 IO 与测试时钟推进；等待可见结果而非固定帧数。
       for (

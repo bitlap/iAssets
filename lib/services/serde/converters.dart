@@ -1,6 +1,7 @@
 import '../../models/corporate_action.dart';
 import '../../utils/custom_stock_image.dart';
 import 'replicated_document.dart' show storageFingerprint;
+
 import 'package:assets/config/app_config.dart';
 
 import '../../models/stock_model.dart';

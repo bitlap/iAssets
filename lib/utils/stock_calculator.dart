@@ -236,9 +236,8 @@ class StockCalculator {
         (sum, stock) =>
             sum +
             CurrencyUtil.convertCurrency(
-              calculateRecordStats(
-                records[stock.positionKey] ?? [],
-              ).profitAdjustment,
+              calculateRecordStats(records[stock.positionKey] ?? [])
+                  .profitAdjustment,
               stock.currency,
               currency,
             ),

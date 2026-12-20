@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../models/dividend_announcement.dart';
 import '../../l10n/l10n.dart';
 import '../../config/app_config.dart';

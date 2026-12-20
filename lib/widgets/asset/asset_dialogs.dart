@@ -10,10 +10,14 @@ import '../common/app_menu_selection.dart';
 import '../common/change_preview.dart';
 import '../common/app_option_tile.dart';
 import '../../l10n/l10n.dart';
+
 import 'package:intl/intl.dart';
+
 import '../common/action_sheet.dart';
 import '../common/form_sheet.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../models/asset_account.dart';
 import '../../utils/currency_util.dart';
 import '../common/currency_selector.dart';
@@ -508,9 +512,8 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
               final painter = TextPainter(
                 text: TextSpan(
                   text: label,
-                  style: DefaultTextStyle.of(
-                    context,
-                  ).style.merge(TextStyles.inputText),
+                  style: DefaultTextStyle.of(context).style
+                      .merge(TextStyles.inputText),
                 ),
                 textDirection: Directionality.of(context),
                 textScaler: MediaQuery.textScalerOf(context),
@@ -663,9 +666,8 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
               ChangePreviewRow(
                 id: 'date',
                 label: AssetConfig.fieldStartDate,
-                before: DateFormat.yMd(
-                  L10n.intlLocale,
-                ).format(widget.td!.startDate),
+                before: DateFormat.yMd(L10n.intlLocale)
+                    .format(widget.td!.startDate),
                 after: DateFormat.yMd(L10n.intlLocale).format(startDate),
                 sensitive: false,
               ),

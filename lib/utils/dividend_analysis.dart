@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+
 import '../models/dividend_announcement.dart';
 import '../models/stock_model.dart';
 import 'income_review.dart';

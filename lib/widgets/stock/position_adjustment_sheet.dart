@@ -1,7 +1,10 @@
 import 'trading_account.dart';
 import '../common/sensitive_text.dart';
+
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/stock_model.dart';

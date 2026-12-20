@@ -1,5 +1,5 @@
-• Verifique os detalhes dos pagamentos recebidos e a simulação da variação dos dividendos iniciada em 0%.
-• Confira os dividendos agregados entre contas, a lista e os cartões e estados vazios no iPhone e iPad.
+• Verifique o mês de avaliação gratuita do plano mensal, o preço de renovação e a validade. Se o restauro falhar, a elegibilidade antiga para avaliação deve desaparecer.
+• Ative o Porta-chaves iCloud do sistema e teste a sincronização e remoção de ligações e credenciais entre dispositivos. As cópias exportadas não incluem credenciais de API.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

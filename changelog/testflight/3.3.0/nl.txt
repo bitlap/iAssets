@@ -1,5 +1,5 @@
-• Controleer de betalingsdetails bij ontvangen inkomsten en de dividendberekening met 0% als beginwaarde.
-• Controleer samengevoegde dividenden van rekeningen, de dividendlijst en kaarten en lege weergaven op iPhone en iPad.
+• Controleer de gratis proefmaand van het maandabonnement, de verlengingsprijs en de vervaldatum. Na een mislukte herstelactie mag oude proefgeschiktheid niet blijven staan.
+• Schakel iCloud-sleutelhanger in en test het synchroniseren en verwijderen van verbindingen en inloggegevens tussen apparaten. Geëxporteerde back-ups bevatten geen API-inloggegevens.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

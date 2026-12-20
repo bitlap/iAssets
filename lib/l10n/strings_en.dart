@@ -54,8 +54,7 @@ const Map<String, String> stringsEn = {
   "incomeDestination": "Interest paid to",
   "incomeMaturity": "Maturity date",
   "incomeAsset": "View asset",
-  "incomeNote":
-      "Interest only, excluding principal. Recording it does not increase total assets.",
+  "incomeNote": "Interest only, excluding principal. Recording it does not increase total assets.",
   "reminderTitle": "Maturity reminders",
   "reminderLead": "Days in advance",
   "reminderDay": "On maturity day",
@@ -72,11 +71,9 @@ const Map<String, String> stringsEn = {
   "reminderBody": "Check your deposits maturing on {date}.",
   "fxType": "By type",
   "fxCurrency": "By currency",
-  "fxExposure":
-      "Grouped by currency of denomination. Crypto is separate from USD holdings.",
+  "fxExposure": "Grouped by currency of denomination. Crypto is separate from USD holdings.",
   "fxScenario": "FX scenario",
-  "fxNote":
-      "Only the converted total changes in this scenario. It does not count as a return.",
+  "fxNote": "Only the converted total changes in this scenario. It does not count as a return.",
   "depositUnmaturedInterest": "Est. interest on active deposits",
   "depositMonthlySummary": "Avg. monthly deposit interest",
   "depositIncome": "Time deposit interest",
@@ -86,10 +83,8 @@ const Map<String, String> stringsEn = {
   "depositMaturityAmount": "Amount at maturity",
   "depositMonthlyEstimate": "Monthly estimate",
   "depositAtMaturity": "Interest at maturity",
-  "depositIncomeNote":
-      "Total assets include estimated interest for the full term of active time deposits. Your bank determines the actual interest paid.",
-  "depositIncomeHelp":
-      "Average monthly interest is principal × annual rate ÷ 12. Accrued interest is estimated for the days elapsed since the start of the term.\n\nThe monthly chart allocates each deposit month’s interest by day across calendar months. It does not show monthly payments. The maturity view shows all interest in the month the deposit matures, excluding principal.\n\nOnly active terms are included. Renewal resets the estimate using the new principal. Total assets already include the estimated maturity amount.",
+  "depositIncomeNote": "Total assets include estimated interest for the full term of active time deposits. Your bank determines the actual interest paid.",
+  "depositIncomeHelp": "Average monthly interest is principal × annual rate ÷ 12. Accrued interest is estimated for the days elapsed since the start of the term.\n\nThe monthly chart allocates each deposit month’s interest by day across calendar months. It does not show monthly payments. The maturity view shows all interest in the month the deposit matures, excluding principal.\n\nOnly active terms are included. Renewal resets the estimate using the new principal. Total assets already include the estimated maturity amount.",
   "guideTitle": "Getting started",
   "guideStart": "Welcome to iAssets",
   "guideSkip": "Skip",
@@ -118,13 +113,10 @@ const Map<String, String> stringsEn = {
   "closedLegacy":
       "Records deleted by earlier versions cannot be restored automatically.",
   "confirmClose": "Close position?",
-  "closeArchiveHint":
-      "This stock will leave your holdings. Trades and dividends will remain in Closed positions.",
+  "closeArchiveHint": "This stock will leave your holdings. Trades and dividends will remain in Closed positions.",
   "resultCloseSuccess": "Position closed and archived",
-  "closedDelete":
-      "Permanently delete all trades and dividends for this position? This cannot be undone. Other positions and existing backups are unaffected.",
-  "corporateSourceConflict":
-      "Corporate action sources disagree. Verify the sources before applying a ratio.",
+  "closedDelete": "Permanently delete all trades and dividends for this position? This cannot be undone. Other positions and existing backups are unaffected.",
+  "corporateSourceConflict": "Corporate action sources disagree. Verify the sources before applying a ratio.",
   "corporateLater": "Later",
   "corporateActions": "Corporate actions",
   "corporateSplit": "Stock split",
@@ -133,22 +125,17 @@ const Map<String, String> stringsEn = {
   "corporateDue": "Effective · Review required",
   "corporateApply": "Confirm adjustment",
   "corporateHandled": "Already handled",
-  "corporateHint":
-      "Only share units change; total cost stays the same. Verify the ratio, effective date and broker treatment of fractional shares. Public data may be delayed or incomplete.",
-  "corporateReview":
-      "The position was corrected or its history is incomplete. Review it first to avoid applying the action twice.",
-  "corporateHandledHint":
-      "Mark as handled without changing shares or cost. Confirm that the position in this app is already correct and needs no further conversion.",
+  "corporateHint": "Only share units change; total cost stays the same. Verify the ratio, effective date and broker treatment of fractional shares. Public data may be delayed or incomplete.",
+  "corporateReview": "The position was corrected or its history is incomplete. Review it first to avoid applying the action twice.",
+  "corporateHandledHint": "Mark as handled without changing shares or cost. Confirm that the position in this app is already correct and needs no further conversion.",
   "corporateEffectiveDate": "Effective date",
 
   "imageTooLarge": "Images must be 20 MB or smaller",
   "imageInvalid": "This image cannot be read. Choose a valid image file.",
   "syncAccountChanged": "Your iCloud account changed. Sync is paused.",
   "syncUseAccount": "Sync with this account",
-  "syncAccountMergeWarning":
-      "This will merge local data with the current iCloud account. Confirm that this account belongs to you.",
-  "syncTradeConflict":
-      "Concurrent trades conflict. Review the records in Sync & Recovery before trading again.",
+  "syncAccountMergeWarning": "This will merge local data with the current iCloud account. Confirm that this account belongs to you.",
+  "syncTradeConflict": "Concurrent trades conflict. Review the records in Sync & Recovery before trading again.",
 
   "syncProfitHistory": "Profit/loss history",
   "syncDailyProfits": "Daily profit/loss history",
@@ -157,18 +144,15 @@ const Map<String, String> stringsEn = {
 
   "syncLastSuccess": "Last successful sync",
   "syncLastAttempt": "Last sync attempt",
-  "syncTimeHint":
-      "Times refer to manual resync requests on this device, not receipt of data on other devices.",
+  "syncTimeHint": "Times refer to manual resync requests on this device, not receipt of data on other devices.",
   "syncTimeUnavailable": "Sync times are unavailable",
 
   "syncRetryAction": "Sync again",
   "syncRetryDescription":
       "Reconnect to iCloud, upload local changes and read cloud updates.",
-  "syncBackupDescription":
-      "If local data cannot be read, restore the last complete save for this data group. Later changes may be lost; the damaged original is kept.",
+  "syncBackupDescription": "If local data cannot be read, restore the last complete save for this data group. Later changes may be lost; the damaged original is kept.",
   "syncRestoreAction": "Restore this version",
-  "syncRestoreDescription":
-      "Restore only this record to the selected version. Other records stay unchanged and retained versions are kept.",
+  "syncRestoreDescription": "Restore only this record to the selected version. Other records stay unchanged and retained versions are kept.",
   "syncRestoreDone": "Restored",
   "syncRetryDone":
       "Sync request completed. Confirm receipt on your other devices.",
@@ -177,8 +161,7 @@ const Map<String, String> stringsEn = {
   "syncCategories": "Asset categories",
   "syncRecordType": "Activity type",
 
-  "syncStockRecoveryNotice":
-      "Stock details and related records are restored separately. Totals are recalculated from the restored data.",
+  "syncStockRecoveryNotice": "Stock details and related records are restored separately. Totals are recalculated from the restored data.",
   // 同步状态与显式恢复。
   "syncRecovery": "Sync and recovery",
   "syncVersions": "Saved conflict versions",
@@ -258,10 +241,8 @@ const Map<String, String> stringsEn = {
   'sectionOther': 'Other',
   'syncSettingsLabel': 'iCloud Sync',
   'syncItemSettings': 'Settings',
-  "syncScope":
-      "Privacy settings and maturity reminders stay on this device. Exchange credentials are stored in the system Keychain. Whether they sync across devices is controlled by the system’s iCloud Keychain settings, independently of this switch.",
-  'syncPrivacyNote':
-      'With sync off, asset data stays on this device. Developer servers do not store your asset data.',
+  "syncScope": "Privacy settings and maturity reminders stay on this device. Exchange credentials are stored in the system Keychain. Whether they sync across devices is controlled by the system’s iCloud Keychain settings, independently of this switch.",
+  'syncPrivacyNote': 'With sync off, asset data stays on this device. Developer servers do not store your asset data.',
   'sortLabel': 'Default Sort',
   'sortByProfit': 'By Profit',
   'sortByHoldings': 'By Position',
@@ -320,8 +301,7 @@ const Map<String, String> stringsEn = {
   // 股票顶部汇总卡片文案
   'assetTotalAssets': 'Total Assets',
   'assetTodayProfit': "Today's P&L",
-  'assetTodayProfitHelp':
-      "Today’s P&L is holding P&L excluding cumulative position-adjustment differences, minus the trading-day baseline at 9:00 AM Eastern Time. The baseline uses the same calculation and follows U.S. daylight saving time.",
+  'assetTodayProfitHelp': "Today’s P&L is holding P&L excluding cumulative position-adjustment differences, minus the trading-day baseline at 9:00 AM Eastern Time. The baseline uses the same calculation and follows U.S. daylight saving time.",
   'assetTotalCost': 'Market Value',
   'assetTotalProfit': 'Holding P&L',
   'assetTotalDividends': "Dividends",
@@ -338,22 +318,17 @@ const Map<String, String> stringsEn = {
   'assetSelectCurrency': 'Select Currency',
   'assetTotalCostHelp': 'Current price per share × shares held',
   'assetTotalRealizedPL': 'Closed-position P&L',
-  'assetTotalProfitHelp':
-      'Holding P&L = holding market value − holding cost. Holding cost is purchase cost including fees, less net sale proceeds, with position corrections applied. Includes only stocks still held, including their partial-sale gains and losses.',
-  'assetTotalAssetsHelp':
-      'Stock assets equal the market value of holdings. Net sale proceeds are not included in stock assets. If you still hold the cash, record it on the Assets page.',
-  'assetOverallAssetsHelp':
-      'Total assets = stock holdings market value + crypto value + other asset balances, converted to the selected currency. Dividends and sale proceeds are not added separately. If recorded as cash, they are included in asset balances.',
-  'assetTotalDividendsHelp':
-      "After-tax dividends received on current holdings. Selling all shares and buying again starts a new total. The percentage is this total divided by the current market value of all holdings. It is not annualized.",
+  'assetTotalProfitHelp': 'Holding P&L = holding market value − holding cost. Holding cost is purchase cost including fees, less net sale proceeds, with position corrections applied. Includes only stocks still held, including their partial-sale gains and losses.',
+  'assetTotalAssetsHelp': 'Stock assets equal the market value of holdings. Net sale proceeds are not included in stock assets. If you still hold the cash, record it on the Assets page.',
+  'assetOverallAssetsHelp': 'Total assets = stock holdings market value + crypto value + other asset balances, converted to the selected currency. Dividends and sale proceeds are not added separately. If recorded as cash, they are included in asset balances.',
+  'assetTotalDividendsHelp': "After-tax dividends received on current holdings. Selling all shares and buying again starts a new total. The percentage is this total divided by the current market value of all holdings. It is not annualized.",
   'assetTotalSellAmount': 'Net Sale Proceeds',
   'assetCostDetailLabel': 'Holding Cost',
   'assetFloatProfitLabel': 'Holding P&L',
   'assetAfterTaxDividendsLabel': 'After-tax Dividends',
   'assetDividendRateLabel': 'Cumulative Dividend Ratio',
   'assetPositionRatioLabel': 'Asset Allocation',
-  'assetPositionRatioHelp':
-      'Each asset category value / total assets; stocks include current holdings only',
+  'assetPositionRatioHelp': 'Each asset category value / total assets; stocks include current holdings only',
 
   // 市场筛选
   'marketAll': 'All',
@@ -436,8 +411,7 @@ const Map<String, String> stringsEn = {
   'editReduceSharesHint': 'Enter shares to reduce',
   'editInvalidInput': 'Enter a valid number of shares and price',
   'editOverflow': 'Cannot reduce more shares than held',
-  "deleteConfirmContent":
-      "This position and all its trade and dividend records will be permanently deleted. This can’t be undone.",
+  "deleteConfirmContent": "This position and all its trade and dividend records will be permanently deleted. This can’t be undone.",
   "stockDeleteImpact": "This data will no longer appear in {reports}.",
   "stockDeleteKeepHistory":
       "If you sold all your shares, use “{path}” to keep your records.",
@@ -489,13 +463,11 @@ const Map<String, String> stringsEn = {
   'recordsEmptyDivHint':
       'Open a stock card and choose {action} to add a dividend',
   "profitResetToday": "Reset today’s chart",
-  "profitResetTodayHint":
-      "Clear today’s points and start today’s P&L at zero using the current value. Past days and trades stay intact. This change applies to synced devices.",
+  "profitResetTodayHint": "Clear today’s points and start today’s P&L at zero using the current value. Past days and trades stay intact. This change applies to synced devices.",
   "profitSelectPointHint":
       "Tap or drag on the chart to select a point to delete",
   "profitRemovePoint": "Delete selected point",
-  "profitRemovePointHint":
-      "Remove only this sample. Today’s starting value and all other points stay intact. This change syncs across devices.",
+  "profitRemovePointHint": "Remove only this sample. Today’s starting value and all other points stay intact. This change syncs across devices.",
   'profitNoData': 'No data',
   'filterMarketTitle': 'Filter Market',
   'dragBetweenCategoriesHint': 'Drag between category headers',
@@ -508,11 +480,9 @@ const Map<String, String> stringsEn = {
   'recordsOpTotalCost': 'Total Cost',
   'recordsDeleteOpConfirm': 'Delete this operation record?',
   'recordsDeleteDivConfirm': 'Delete this dividend record?',
-  "recordsDeleteHint":
-      "Records of opening, adding to, reducing, closing or adjusting a position can’t be edited or deleted.",
+  "recordsDeleteHint": "Records of opening, adding to, reducing, closing or adjusting a position can’t be edited or deleted.",
   "recordsDivDeleteHint": "Tap to edit or swipe left to delete. {impact}",
-  "recordsDivDeleteImpact":
-      "Deleting a dividend record can’t be undone. Dividend income in {analysis} will be recalculated.",
+  "recordsDivDeleteImpact": "Deleting a dividend record can’t be undone. Dividend income in {analysis} will be recalculated.",
   'recordsFormulaLabel': 'Formula',
   'recordsOpLabel': 'Value',
   'recordsDivLabel': 'Dividend',
@@ -679,8 +649,7 @@ const Map<String, String> stringsEn = {
   'backupImport': 'Import Data',
   'backupExportDesc':
       'Export all positions, records and settings as a JSON file',
-  'backupImportDesc':
-      "Restore from JSON and overwrite current data. Importing holdings restarts today’s chart.",
+  'backupImportDesc': "Restore from JSON and overwrite current data. Importing holdings restarts today’s chart.",
   'backupExportSuccess': 'Export successful',
   'backupImportSuccess': 'Import successful',
   'backupImportConfirm': 'Import will overwrite all current data. Continue?',
@@ -712,8 +681,7 @@ const Map<String, String> stringsEn = {
   // 交易所只读数字币资产
   "cryptoAccountEquity": "Account equity",
   "cryptoBinanceOnly": "Only Binance is currently supported",
-  "cryptoRiskTestPassed":
-      "Account queries passed. Trading permissions detected; acknowledge the risk before adding.",
+  "cryptoRiskTestPassed": "Account queries passed. Trading permissions detected; acknowledge the risk before adding.",
   "cryptoBreakdownLead": "Lead",
   "cryptoBreakdownFutures": "Futures",
   "cryptoBreakdownSpot": "Spot",
@@ -737,18 +705,15 @@ const Map<String, String> stringsEn = {
   "cryptoUS": "US / Australia",
   "cryptoEU": "EEA",
   "cryptoNotes": "Before connecting",
-  "cryptoNotesBody":
-      "Always prefer a dedicated read-only API key. Disable trading, withdrawals and transfers. Trading-enabled keys carry a risk of asset loss; take care. They can still be added after a successful test and risk acknowledgement. This app only queries data and never trades. With system iCloud Keychain enabled, credentials can sync across devices using the same Apple Account. They are not sent to developer servers or included in JSON exports. Check IP restrictions. Coin values use reference market prices and Coinbase exchange rates; fiat amounts use the app’s exchange rates. Estimates are for reference only.",
-  "cryptoAcknowledge":
-      "I have read the notes, understand that read-only keys are preferred, and disabled withdrawals and transfers",
+  "cryptoNotesBody": "Always prefer a dedicated read-only API key. Disable trading, withdrawals and transfers. Trading-enabled keys carry a risk of asset loss; take care. They can still be added after a successful test and risk acknowledgement. This app only queries data and never trades. With system iCloud Keychain enabled, credentials can sync across devices using the same Apple Account. They are not sent to developer servers or included in JSON exports. Check IP restrictions. Coin values use reference market prices and Coinbase exchange rates; fiat amounts use the app’s exchange rates. Estimates are for reference only.",
+  "cryptoAcknowledge": "I have read the notes, understand that read-only keys are preferred, and disabled withdrawals and transfers",
   "cryptoTest": "Test connection",
   "cryptoTesting": "Verifying account and permissions…",
   "cryptoTestPassed":
       "Account queries and permission checks completed. Ready to add.",
   "cryptoSave": "Add connection",
   "cryptoRemove": "Remove connection",
-  "cryptoRemoveConfirm":
-      "Remove this connection and its iCloud Keychain credentials? Removal syncs to your other devices and does not affect your exchange account.",
+  "cryptoRemoveConfirm": "Remove this connection and its iCloud Keychain credentials? Removal syncs to your other devices and does not affect your exchange account.",
   "cryptoCancel": "Cancel",
   "cryptoEmpty": "No exchange connected",
   "cryptoEmptyHint":
@@ -758,8 +723,7 @@ const Map<String, String> stringsEn = {
   "cryptoNoTime": "Not synced yet",
   "cryptoUpdated": "Updated {time}",
   "cryptoIncomplete": "Incomplete valuation",
-  "cryptoRefreshHint":
-      "Refreshes every 5 minutes while the app is in the foreground. Pull down to refresh immediately. Asset data is kept only for the current session and is not saved to this device.",
+  "cryptoRefreshHint": "Refreshes every 5 minutes while the app is in the foreground. Pull down to refresh immediately. Asset data is kept only for the current session and is not saved to this device.",
   "cryptoUnknown": "Not valued",
   "cryptoAvailable": "Available balance",
   "cryptoFrozen": "Locked balance",
@@ -781,30 +745,18 @@ const Map<String, String> stringsEn = {
   "cryptoLeadEquity": "Lead trader account",
   "cryptoCopyEquity": "Copy trading account",
   "cryptoScope": "Account coverage",
-  "cryptoScopeBinance":
-      "Syncs Spot balances, USD-M and COIN-M equity and positions. No orders or asset edits. Add lead portfolios separately using the corresponding type and API. Read-only keys are recommended; trading permissions trigger a risk warning. Follower portfolios, Funding, Earn, margin and other subaccounts are outside coverage.",
-  "cryptoScopeOkx":
-      "Reads current trading account equity and positions, including lead/copy funds returned within it, counted once. Funding, Earn and other subaccounts are outside coverage.",
-  "cryptoScopeBybit":
-      "Global unified trading and copy trading equity/coin quantities returned by Asset Overview. Connect a separate master-trader account using its own API key. Copy portfolio position details may be unavailable.",
-  "cryptoNoticeUnified":
-      "Unified equity already includes collateral and derivatives P&L. Balance and position rows are informational and are not added again.",
-  "cryptoNoticeCopyUnavailable":
-      "Copy trading query failed or is unsupported; those assets are missing from the valuation.",
-  "cryptoNoticeCopyPositions":
-      "Copy trading uses exchange-reported equity; unavailable portfolio position details do not mean zero positions.",
-  "cryptoErrorReadOnly":
-      "Read access is required. Disable withdrawals and transfers, then test again.",
-  "cryptoErrorNetwork":
-      "Cannot read account. Check network, API permissions, registration region and IP allowlist.",
-  "cryptoErrorNetworkConnection":
-      "Could not connect to the exchange. Check your network or proxy settings and retry.",
-  "cryptoErrorNetworkTls":
-      "Secure connection failed. Check the device clock and network certificates, then retry.",
-  "cryptoErrorBinanceAccess":
-      "Binance rejected the API request. Check the API key, read permission and IP allowlist.",
-  "cryptoErrorBinanceTime":
-      "The device clock differs from Binance server time. Correct it and retry.",
+  "cryptoScopeBinance": "Syncs Spot balances, USD-M and COIN-M equity and positions. No orders or asset edits. Add lead portfolios separately using the corresponding type and API. Read-only keys are recommended; trading permissions trigger a risk warning. Follower portfolios, Funding, Earn, margin and other subaccounts are outside coverage.",
+  "cryptoScopeOkx": "Reads current trading account equity and positions, including lead/copy funds returned within it, counted once. Funding, Earn and other subaccounts are outside coverage.",
+  "cryptoScopeBybit": "Global unified trading and copy trading equity/coin quantities returned by Asset Overview. Connect a separate master-trader account using its own API key. Copy portfolio position details may be unavailable.",
+  "cryptoNoticeUnified": "Unified equity already includes collateral and derivatives P&L. Balance and position rows are informational and are not added again.",
+  "cryptoNoticeCopyUnavailable": "Copy trading query failed or is unsupported; those assets are missing from the valuation.",
+  "cryptoNoticeCopyPositions": "Copy trading uses exchange-reported equity; unavailable portfolio position details do not mean zero positions.",
+  "cryptoErrorReadOnly": "Read access is required. Disable withdrawals and transfers, then test again.",
+  "cryptoErrorNetwork": "Cannot read account. Check network, API permissions, registration region and IP allowlist.",
+  "cryptoErrorNetworkConnection": "Could not connect to the exchange. Check your network or proxy settings and retry.",
+  "cryptoErrorNetworkTls": "Secure connection failed. Check the device clock and network certificates, then retry.",
+  "cryptoErrorBinanceAccess": "Binance rejected the API request. Check the API key, read permission and IP allowlist.",
+  "cryptoErrorBinanceTime": "The device clock differs from Binance server time. Correct it and retry.",
   "cryptoErrorBinanceSignature":
       "API signature rejected. Check the API secret and retry.",
   "cryptoStagePermissions": "Permission check",
@@ -812,8 +764,7 @@ const Map<String, String> stringsEn = {
   "cryptoStageUsdm": "USD-M Futures",
   "cryptoStageCoinm": "COIN-M Futures",
   "cryptoErrorTimeout": "Request timed out. Please retry.",
-  "cryptoErrorResponse":
-      "Incomplete exchange response. The last successful result from this session is still shown.",
+  "cryptoErrorResponse": "Incomplete exchange response. The last successful result from this session is still shown.",
   "cryptoErrorDuplicate": "This exchange account is already connected.",
   "cryptoErrorDuplicateCredentials":
       "This API Key and Secret have already been added.",
@@ -822,8 +773,7 @@ const Map<String, String> stringsEn = {
       "Secure storage is unavailable. Unlock this device and retry.",
   "cryptoErrorAccountChanged":
       "Account identity changed. Remove and reconnect.",
-  "cryptoErrorFuturesUnavailable":
-      "Unable to read the futures account. Check account activation, API read permissions and IP restrictions.",
+  "cryptoErrorFuturesUnavailable": "Unable to read the futures account. Check account activation, API read permissions and IP restrictions.",
   "cryptoRequired": "Required",
   "cryptoCredentialsChanged": "Credentials changed. Test again.",
   "cryptoPartial":
@@ -831,40 +781,29 @@ const Map<String, String> stringsEn = {
   "cryptoRefresh": "Refresh",
   'cryptoAccountRole': 'Account purpose',
   'cryptoRegularAccount': 'Regular account',
-  "cryptoScopeBinanceLead":
-      "Uses the corresponding Futures lead API to sync USDT wallet balance, equity, unrealized P&L and positions. Add each portfolio separately. No Spot or COIN-M queries. Read-only keys are recommended; trading permissions require risk acknowledgement before adding.",
-  "cryptoPermissionUnverified":
-      "API permissions could not be verified. Check the API settings and test again before adding.",
-  "cryptoTestPassedUnverified":
-      "API permissions could not be verified. Check the API settings and test again before adding.",
+  "cryptoScopeBinanceLead": "Uses the corresponding Futures lead API to sync USDT wallet balance, equity, unrealized P&L and positions. Add each portfolio separately. No Spot or COIN-M queries. Read-only keys are recommended; trading permissions require risk acknowledgement before adding.",
+  "cryptoPermissionUnverified": "API permissions could not be verified. Check the API settings and test again before adding.",
+  "cryptoTestPassedUnverified": "API permissions could not be verified. Check the API settings and test again before adding.",
   "cryptoWalletBalance": "Wallet balance",
-  "cryptoBinanceCopyUnsupported":
-      "Binance follower portfolio assets are not available through the supported API. For a lead portfolio, select Lead trader account, choose Spot or Futures, and use its dedicated portfolio API key.",
+  "cryptoBinanceCopyUnsupported": "Binance follower portfolio assets are not available through the supported API. For a lead portfolio, select Lead trader account, choose Spot or Futures, and use its dedicated portfolio API key.",
   "cryptoLeadMarket": "Lead portfolio type",
   "cryptoSpotLead": "Spot lead portfolio",
   "cryptoFuturesLead": "Futures lead portfolio",
-  "cryptoLeadAcknowledge":
-      "I have checked the portfolio and notes, understand that read-only keys are preferred, and disabled withdrawals and transfers",
-  "cryptoLeadNotesBody":
-      "Always prefer a read-only API for the corresponding lead portfolio. Add Spot and Futures separately. Some dedicated keys have trading permission, which carries a risk of asset loss; take care. They can still be added after a successful test and risk acknowledgement. Disable trading where possible, and disable withdrawals and transfers. This app only queries data and never trades. With system iCloud Keychain enabled, credentials can sync across devices using the same Apple Account. They are not sent to developer servers or included in JSON exports. Coin values use reference prices and Coinbase exchange rates; fiat amounts use the app’s exchange rates.",
-  "cryptoScopeBinanceSpotLead":
-      "Uses the corresponding Spot lead API to sync available, locked and total quantities and estimated values. Add each portfolio separately. No Futures queries, cost basis or Spot unrealized P&L. Read-only keys are recommended; trading permissions require risk acknowledgement before adding.",
-  "cryptoLeadTradingPermission":
-      "Take care: this API key has trading permissions and carries a risk of asset loss. Disable trading if possible. Acknowledge the risk to continue adding. This app only queries data and never trades.",
+  "cryptoLeadAcknowledge": "I have checked the portfolio and notes, understand that read-only keys are preferred, and disabled withdrawals and transfers",
+  "cryptoLeadNotesBody": "Always prefer a read-only API for the corresponding lead portfolio. Add Spot and Futures separately. Some dedicated keys have trading permission, which carries a risk of asset loss; take care. They can still be added after a successful test and risk acknowledgement. Disable trading where possible, and disable withdrawals and transfers. This app only queries data and never trades. With system iCloud Keychain enabled, credentials can sync across devices using the same Apple Account. They are not sent to developer servers or included in JSON exports. Coin values use reference prices and Coinbase exchange rates; fiat amounts use the app’s exchange rates.",
+  "cryptoScopeBinanceSpotLead": "Uses the corresponding Spot lead API to sync available, locked and total quantities and estimated values. Add each portfolio separately. No Futures queries, cost basis or Spot unrealized P&L. Read-only keys are recommended; trading permissions require risk acknowledgement before adding.",
+  "cryptoLeadTradingPermission": "Take care: this API key has trading permissions and carries a risk of asset loss. Disable trading if possible. Acknowledge the risk to continue adding. This app only queries data and never trades.",
   "cryptoLeadTestPassed":
       "Lead portfolio queries and permission checks completed. Ready to add.",
-  "cryptoSpotLeadNoContracts":
-      "Spot lead portfolios have no Futures positions. View holdings under Spot / coin balances.",
+  "cryptoSpotLeadNoContracts": "Spot lead portfolios have no Futures positions. View holdings under Spot / coin balances.",
   "proView": "View Pro",
   "proActive": "Pro unlocked",
   "proFree": "Free",
   "proLegacy": "Thank you! Your existing account has lifetime Pro.",
   "proLifetimeActive": "Lifetime Pro unlocked",
   "proSubscriptionActive": "Pro subscription active",
-  "proFeatures":
-      "Pro: Unlimited assets (Stocks / Assets) · Crypto accounts · Import & export · Custom Stock",
-  "proFreeLimits":
-      "Free: up to 3 stocks and 3 asset types, with up to 3 records per type. Existing data is kept when a subscription expires.",
+  "proFeatures": "Pro: Unlimited assets (Stocks / Assets) · Crypto accounts · Import & export · Custom Stock",
+  "proFreeLimits": "Free: up to 3 stocks and 3 asset types, with up to 3 records per type. Existing data is kept when a subscription expires.",
   "proMonthly": "Monthly · auto-renews every month",
   "proYearly": "Annual · auto-renews every year",
   "proLifetime": "Lifetime · one-time purchase",
@@ -875,8 +814,7 @@ const Map<String, String> stringsEn = {
   "proPrivacy": "Privacy policy",
   'privacySection': 'Privacy',
   'privacyBiometricLock': 'Face ID / Touch ID lock',
-  'privacyBiometricHint':
-      'Authenticate at launch and on return; device passcode can recover access',
+  'privacyBiometricHint': 'Authenticate at launch and on return; device passcode can recover access',
   'privacyHideAmounts': 'Hide amounts',
   'privacyShowAmounts': 'Show amounts',
   'privacyHideHint': 'Hide amounts in assets, holdings, and earnings',
@@ -888,46 +826,33 @@ const Map<String, String> stringsEn = {
       'Authentication did not complete. Try again or use your device passcode.',
   'privacyAuthCanceled': 'Authentication canceled; the lock was not enabled',
   'privacySaveFailed': 'Could not save privacy settings. Try again.',
-  "proRenewalTerms":
-      "Monthly and annual plans renew automatically unless canceled at least 24 hours before the current period ends. Manage or cancel in your App Store account settings. Lifetime is a one-time purchase with no renewal.",
-  "proLifetimeWarning":
-      "A lifetime purchase does not automatically cancel an existing subscription. Cancel it in Manage Subscriptions to avoid further charges.",
+  "proRenewalTerms": "Monthly and annual plans renew automatically unless canceled at least 24 hours before the current period ends. Manage or cancel in your App Store account settings. Lifetime is a one-time purchase with no renewal.",
+  "proLifetimeWarning": "A lifetime purchase does not automatically cancel an existing subscription. Cancel it in Manage Subscriptions to avoid further charges.",
   "proNotConfigured":
       "Pro purchases are not available yet. Please try again later.",
-  "proLegacyUnverified":
-      "Existing ownership could not be confirmed, so purchases are temporarily disabled. Connect and restore purchases.",
-  "proVerificationError":
-      "Unable to verify access. Connect and restore purchases. Your data is kept.",
+  "proLegacyUnverified": "Existing ownership could not be confirmed, so purchases are temporarily disabled. Connect and restore purchases.",
+  "proVerificationError": "Unable to verify access. Connect and restore purchases. Your data is kept.",
   "proPurchaseError": "Purchase could not be completed. Please try again.",
   "proPurchaseSuccess": "Pro is unlocked",
-  "proPending":
-      "Purchase is awaiting approval. Access updates automatically after approval.",
+  "proPending": "Purchase is awaiting approval. Access updates automatically after approval.",
   "proNoPurchases": "No Pro access was found to restore.",
-  "proNoPurchasesTesting":
-      "No test purchase was found. TestFlight cannot verify an earlier paid App Store download. The public release will check your Apple purchase history for existing-owner access.",
+  "proNoPurchasesTesting": "No test purchase was found. TestFlight cannot verify an earlier paid App Store download. The public release will check your Apple purchase history for existing-owner access.",
   "proLinkError": "Unable to open the link. Please try again.",
   "proReasonStocks":
       "You have reached the 3-stock limit. Unlock Pro to add more.",
   "proReasonAssetTypes":
       "You have reached the 3-asset-type limit. Pro unlocks every asset type.",
-  "proReasonAssetRecords":
-      "This asset type has reached 3 records. Unlock Pro for unlimited records.",
-  "proReasonCrypto":
-      "Cryptocurrency accounts require Pro. Upgrade to connect and view your exchange accounts.",
-  "proReasonBackup":
-      "Import and export require Pro. Back up and move your asset data with ease.",
+  "proReasonAssetRecords": "This asset type has reached 3 records. Unlock Pro for unlimited records.",
+  "proReasonCrypto": "Cryptocurrency accounts require Pro. Upgrade to connect and view your exchange accounts.",
+  "proReasonBackup": "Import and export require Pro. Back up and move your asset data with ease.",
   "proReasonCustom": "Custom stocks require Pro.",
   "proCryptoTitle": "Your crypto, in one place",
-  "proCryptoDescription":
-      "Connect your exchange accounts with iAssets Pro.\nSee balances, spot assets and futures positions.\nView-only access. No trading.",
-  "proLegacyHint":
-      "Existing users receive lifetime Pro at no charge. Tap Restore to verify.",
-  "proLegacyTestingHint":
-      "TestFlight cannot verify an earlier paid App Store download. Restore here only recovers Pro test purchases. The public release will verify existing-owner access automatically.",
+  "proCryptoDescription": "Connect your exchange accounts with iAssets Pro.\nSee balances, spot assets and futures positions.\nView-only access. No trading.",
+  "proLegacyHint": "Existing users receive lifetime Pro at no charge. Tap Restore to verify.",
+  "proLegacyTestingHint": "TestFlight cannot verify an earlier paid App Store download. Restore here only recovers Pro test purchases. The public release will verify existing-owner access automatically.",
   "proRestoreShort": "Restore",
   "proHeroTitle": "More assets.\nA clearer picture.",
-  "proHeroSubtitle":
-      "From stocks to crypto, tracking to backups.\nUnlock the tools for your full financial picture.",
+  "proHeroSubtitle": "From stocks to crypto, tracking to backups.\nUnlock the tools for your full financial picture.",
   "proBenefitsHeading": "Everything for your portfolio",
   "proBenefitUnlimited": "Unlimited assets",
   "proBenefitUnlimitedDetail":
@@ -975,24 +900,20 @@ const Map<String, String> stringsEn = {
       "See your total assets, portfolio summary, and update time.",
   "iosPhotoLibraryUsage": "Choose an image to display for a custom stock.",
   "iosFaceIDUsage": "Unlock iAssets and protect your financial information.",
-  "feedbackOpenSource":
-      "This is open-source software. Share suggestions or report issues on GitHub.",
+  "feedbackOpenSource": "This is open-source software. Share suggestions or report issues on GitHub.",
   "assetActions": "Actions",
   "depositRollover": "Reinvest principal and interest",
-  "depositRolloverHint":
-      "The new principal defaults to the estimated maturity total. Check the actual bank amount. Confirming replaces the current record.",
+  "depositRolloverHint": "The new principal defaults to the estimated maturity total. Check the actual bank amount. Confirming replaces the current record.",
   "assetSaveFailed":
       "Could not save. The original record is unchanged. Try again.",
   "depositAutoRenew": "Auto-renew",
-  "depositAutoRenewHint":
-      "At maturity, renew principal and interest at the same rate and term. Missed renewals are applied when the app next opens. Amounts are estimates; check bank totals.",
+  "depositAutoRenewHint": "At maturity, renew principal and interest at the same rate and term. Missed renewals are applied when the app next opens. Amounts are estimates; check bank totals.",
   "depositMaturityDate": "Matures {date}",
   "entryCurrentShares": "Current shares",
   "entryInvalidFee": "Check the fee and trade amount.",
   "entryReferencePrice": "Use reference price",
   "entrySellAll": "Sell all",
-  "entryDividendSharesHint":
-      "Enter the number of shares used to calculate this dividend. It may differ from your current holding.",
+  "entryDividendSharesHint": "Enter the number of shares used to calculate this dividend. It may differ from your current holding.",
   "entryGrossDividend": "Gross dividend",
   "entryTradeAmount": "Trade amount",
   "entryTax": "Withholding tax",
@@ -1030,8 +951,7 @@ const Map<String, String> stringsEn = {
   "activityDetails": "Activity details",
   "activityBefore": "Before",
   "activityAfter": "After",
-  "activitySnapshotHint":
-      "This record shows the asset at the time of the action. Later edits won’t change it.",
+  "activitySnapshotHint": "This record shows the asset at the time of the action. Later edits won’t change it.",
   "activityEnabled": "Enabled",
   "activityDisabled": "Disabled",
   "activityNote": "Note",
@@ -1051,10 +971,8 @@ const Map<String, String> stringsEn = {
       "Shares must exceed 0 and cost must be a valid number.",
   "positionAdjustmentStale":
       "The position has changed. Reopen the form to adjust it.",
-  "positionAdjustmentDeleteConfirm":
-      "Deleting this adjustment recalculates the position from the remaining records. Delete it?",
-  "positionPerformanceHint":
-      "Position P&L uses the corrected cost. Return charts and today’s P&L exclude accounting changes from position adjustments.",
+  "positionAdjustmentDeleteConfirm": "Deleting this adjustment recalculates the position from the remaining records. Delete it?",
+  "positionPerformanceHint": "Position P&L uses the corrected cost. Return charts and today’s P&L exclude accounting changes from position adjustments.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analysis",
@@ -1086,16 +1004,11 @@ const Map<String, String> stringsEn = {
   "analysisSource": "Data source",
   "analysisRetrieved": "Retrieved at",
   "analysisViewSource": "View data source",
-  "analysisEstimateHelp":
-      "Reference only. Missing trades or stock splits may change eligible shares. Confirm shares and tax before recording a dividend payment.",
-  "analysisConfirmReceipt":
-      "Confirm the actual dividend payment date, currency, shares, tax and amount in the next form. Nothing is recorded until you save.",
-  "analysisDataNotice":
-      "Third-party dividend schedules are not confirmed payments. Only published dates are shown; future dividends are not projected.",
-  "analysisPartialData":
-      "* Partial total: missing amounts, shares or exchange rates are excluded.",
-  "analysisSourceHelp":
-      "Some sources are unavailable or unsupported. A missing schedule does not mean no dividend.",
+  "analysisEstimateHelp": "Reference only. Missing trades or stock splits may change eligible shares. Confirm shares and tax before recording a dividend payment.",
+  "analysisConfirmReceipt": "Confirm the actual dividend payment date, currency, shares, tax and amount in the next form. Nothing is recorded until you save.",
+  "analysisDataNotice": "Third-party dividend schedules are not confirmed payments. Only published dates are shown; future dividends are not projected.",
+  "analysisPartialData": "* Partial total: missing amounts, shares or exchange rates are excluded.",
+  "analysisSourceHelp": "Some sources are unavailable or unsupported. A missing schedule does not mean no dividend.",
   "analysisUnavailable": "Temporarily unavailable",
   "analysisUnsupported": "Not supported",
   "analysisCached": "Cached data, refresh failed",
@@ -1104,14 +1017,12 @@ const Map<String, String> stringsEn = {
   "analysisNoStocksHint": "Add a stock in the Stocks tab to view its analysis.",
   "analysisMonthly": "Monthly income",
   "analysisContribution": "Dividend contribution",
-  "analysisCurrentRates":
-      "Foreign currencies use available current rates, not historical receipt-date rates.",
+  "analysisCurrentRates": "Foreign currencies use available current rates, not historical receipt-date rates.",
   "analysisConcentration": "Holdings concentration",
   "analysisMarketDistribution": "Market allocation",
   "analysisProfitBreakdown": "Profit components",
   "analysisFees": "Recorded trading fees",
-  "analysisHoldingsNotice":
-      "Current holdings only. Components are shown separately and must not be added as total return.",
+  "analysisHoldingsNotice": "Current holdings only. Components are shown separately and must not be added as total return.",
   "analysisPreviousMonth": "Previous month",
   "analysisNextMonth": "Next month",
   "analysisToday": "Today",
@@ -1128,8 +1039,7 @@ const Map<String, String> stringsEn = {
       "The actual dividend receipt date cannot be in the future.",
   "analysisUpcoming": "Upcoming schedule",
   "dividendReceivedAmount": "Actual after-tax dividend received",
-  "dividendReceivedHint":
-      "Optional. Use the broker’s actual net dividend instead of the calculated amount.",
+  "dividendReceivedHint": "Optional. Use the broker’s actual net dividend instead of the calculated amount.",
   'durationMonthsOne': '{m} month',
   'durationMonthsTwo': '{m} months',
   'durationMonthsFew': '{m} months',

@@ -5,8 +5,9 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/pro/pro_page.dart';
 import 'package:assets/widgets/crypto/crypto_page.dart';
 import 'package:assets/services/crypto/crypto_store.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/pro_fixtures.dart';
 
 void main() {

@@ -3,10 +3,13 @@ import '../services/backup_export_policy.dart' show ProtectedBackupDestination;
 import '../services/serde/replicated_document.dart'
     show SyncConflictException, StockTradeConflictException;
 import '../services/icloud_storage.dart';
+
 import 'dart:async';
 import 'dart:io';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../l10n/l10n.dart';
 import '../widgets/common/app_borders.dart';
 import '../widgets/common/operation_feedback_anchor.dart';
@@ -25,9 +28,8 @@ class CenterToast {
     if (cloudError != null) {
       warning(
         context,
-        L10n.t(
-          'operationCloudReason',
-        ).replaceAll('{reason}', reason(cloudError)),
+        L10n.t('operationCloudReason')
+            .replaceAll('{reason}', reason(cloudError)),
       );
     } else {
       success(context, message ?? L10n.t('toastSaved'));

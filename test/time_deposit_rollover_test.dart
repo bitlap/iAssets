@@ -1,4 +1,7 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:assets/widgets/common/app_popup_menu.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,8 +14,9 @@ import 'package:assets/services/serde/file_io.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
@@ -354,26 +358,23 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
   });
 
-  test(
-    'strict atomic JSON replacement reports encoding failure without damaging original data',
-    () async {
-      final original = '[{"principal":1000}]';
-      final file = File('${storage.path}/atomic.json')
-        ..writeAsStringSync(original);
-      await expectLater(
-        writeJson(storage.path, 'atomic.json', [
-          {'invalid': Object()},
-        ], requireSuccess: true),
-        throwsA(isA<JsonUnsupportedObjectError>()),
-      );
-      expect(file.readAsStringSync(), original);
-      await writeJson(storage.path, 'atomic.json', [
-        {'principal': 1030},
-      ], requireSuccess: true);
-      expect(jsonDecode(file.readAsStringSync()), [
-        {'principal': 1030},
-      ]);
-      expect(storage.listSync().where((f) => f.path.endsWith('.tmp')), isEmpty);
-    },
-  );
+  test('strict atomic JSON replacement reports encoding failure without damaging original data', () async {
+    final original = '[{"principal":1000}]';
+    final file = File('${storage.path}/atomic.json')
+      ..writeAsStringSync(original);
+    await expectLater(
+      writeJson(storage.path, 'atomic.json', [
+        {'invalid': Object()},
+      ], requireSuccess: true),
+      throwsA(isA<JsonUnsupportedObjectError>()),
+    );
+    expect(file.readAsStringSync(), original);
+    await writeJson(storage.path, 'atomic.json', [
+      {'principal': 1030},
+    ], requireSuccess: true);
+    expect(jsonDecode(file.readAsStringSync()), [
+      {'principal': 1030},
+    ]);
+    expect(storage.listSync().where((f) => f.path.endsWith('.tmp')), isEmpty);
+  });
 }

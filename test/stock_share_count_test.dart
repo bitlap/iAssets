@@ -7,8 +7,7 @@ import 'package:assets/widgets/records/record_card_sizing.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:assets/widgets/stock/stock_columns.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';

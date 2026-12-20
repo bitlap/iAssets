@@ -1,5 +1,5 @@
-• Zkontrolujte podrobnosti přijatých příjmů a simulaci změny dividend s výchozí hodnotou 0 %.
-• Ověřte součet dividend napříč účty, seznam dividend a karty i prázdné stavy na iPhonu a iPadu.
+• Ověřte bezplatný zkušební měsíc měsíčního plánu, cenu obnovení a platnost. Po neúspěšném obnovení nákupů se nesmí zobrazovat starý nárok na zkoušku.
+• Zapněte systémovou Klíčenku na iCloudu a ověřte synchronizaci a odstranění připojení a přihlašovacích údajů mezi zařízeními. Exportované zálohy neobsahují přihlašovací údaje API.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

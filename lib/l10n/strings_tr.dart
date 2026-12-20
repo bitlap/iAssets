@@ -55,8 +55,7 @@ const Map<String, String> stringsTr = {
   "incomeDestination": "Faiz aktarımı",
   "incomeMaturity": "Vade tarihi",
   "incomeAsset": "Varlığı görüntüle",
-  "incomeNote":
-      "Anapara hariç yalnızca faiz gösterilir. Kayıt toplam varlıkları artırmaz.",
+  "incomeNote": "Anapara hariç yalnızca faiz gösterilir. Kayıt toplam varlıkları artırmaz.",
   "reminderTitle": "Vade hatırlatıcıları",
   "reminderLead": "Kaç gün önce",
   "reminderDay": "Vade gününde",
@@ -72,8 +71,7 @@ const Map<String, String> stringsTr = {
   "reminderBody": "Vadesi {date} tarihinde dolan mevduatları kontrol edin.",
   "fxType": "Türe göre",
   "fxCurrency": "Para birimine göre",
-  "fxExposure":
-      "Fiyatlandırma para birimine göre gruplanır. Kripto varlıklar USD bakiyesinden ayrıdır.",
+  "fxExposure": "Fiyatlandırma para birimine göre gruplanır. Kripto varlıklar USD bakiyesinden ayrıdır.",
   "fxScenario": "Kur senaryosu",
   "fxNote":
       "Yalnızca çevrilmiş toplama etkisi gösterilir. Getiriye dahil edilmez.",
@@ -86,10 +84,8 @@ const Map<String, String> stringsTr = {
   "depositMaturityAmount": "Vade sonu tutarı",
   "depositMonthlyEstimate": "Aylık tahmin",
   "depositAtMaturity": "Vade sonu faizi",
-  "depositIncomeNote":
-      "Toplam varlıklara, vadesi henüz dolmamış mevduatın tüm vadesi için tahmini faiz dahildir. Ödenecek gerçek faizi banka belirler.",
-  "depositIncomeHelp":
-      "Aylık ortalama = anapara × yıllık oran ÷ 12. Birikmiş faiz başlangıçtan beri geçen günlere göre tahmin edilir.\n\nGrafik her mevduat ayının faizini gün bazında takvim aylarına dağıtır. Aylık ödemeleri göstermez. Vade görünümünde anapara hariç tüm faiz vadenin bittiği ayda gösterilir.\n\nYalnızca mevcut vade dahildir. Yenilemede yeni anapara kullanılır. Toplam varlıklar tahmini vade sonu tutarını zaten içerir.",
+  "depositIncomeNote": "Toplam varlıklara, vadesi henüz dolmamış mevduatın tüm vadesi için tahmini faiz dahildir. Ödenecek gerçek faizi banka belirler.",
+  "depositIncomeHelp": "Aylık ortalama = anapara × yıllık oran ÷ 12. Birikmiş faiz başlangıçtan beri geçen günlere göre tahmin edilir.\n\nGrafik her mevduat ayının faizini gün bazında takvim aylarına dağıtır. Aylık ödemeleri göstermez. Vade görünümünde anapara hariç tüm faiz vadenin bittiği ayda gösterilir.\n\nYalnızca mevcut vade dahildir. Yenilemede yeni anapara kullanılır. Toplam varlıklar tahmini vade sonu tutarını zaten içerir.",
   "guideTitle": "Kullanım kılavuzu",
   "guideStart": "iAssets’e hoş geldiniz",
   "guideSkip": "Atla",
@@ -118,13 +114,10 @@ const Map<String, String> stringsTr = {
   "closedLegacy":
       "Eski sürümlerde silinen kayıtlar otomatik olarak kurtarılamaz.",
   "confirmClose": "Pozisyon kapatılsın mı?",
-  "closeArchiveHint":
-      "Portföyden çıkarılır. İşlemler ve temettüler kapanan pozisyonlarda saklanır.",
+  "closeArchiveHint": "Portföyden çıkarılır. İşlemler ve temettüler kapanan pozisyonlarda saklanır.",
   "resultCloseSuccess": "Pozisyon kapatıldı ve arşivlendi",
-  "closedDelete":
-      "Bu pozisyonun işlemleri ve temettüleri kalıcı olarak silinsin mi? Bu işlem geri alınamaz. Diğer pozisyonlar ve mevcut yedekler etkilenmez.",
-  "corporateSourceConflict":
-      "Kurumsal işlem kaynakları uyuşmuyor. Oranı uygulamadan önce kaynakları kontrol edin.",
+  "closedDelete": "Bu pozisyonun işlemleri ve temettüleri kalıcı olarak silinsin mi? Bu işlem geri alınamaz. Diğer pozisyonlar ve mevcut yedekler etkilenmez.",
+  "corporateSourceConflict": "Kurumsal işlem kaynakları uyuşmuyor. Oranı uygulamadan önce kaynakları kontrol edin.",
   "corporateLater": "Daha sonra",
   "corporateActions": "Kurumsal işlemler",
   "corporateSplit": "Hisse bölünmesi",
@@ -133,22 +126,17 @@ const Map<String, String> stringsTr = {
   "corporateDue": "Yürürlükte · Kontrol edin",
   "corporateApply": "Düzeltmeyi onayla",
   "corporateHandled": "Zaten işlendi",
-  "corporateHint":
-      "Yalnızca hisse adedi değişir; toplam maliyet aynı kalır. Oranı, yürürlük tarihini ve aracı kurumun küsurat işlemini kontrol edin. Açık veriler gecikebilir veya eksik olabilir.",
-  "corporateReview":
-      "Pozisyon düzeltildi veya geçmişi eksik. İşlemi iki kez uygulamamak için önce kontrol edin.",
-  "corporateHandledHint":
-      "Hisse veya maliyeti değiştirmeden işlenmiş olarak işaretle. Uygulamadaki pozisyonun doğru olduğunu ve yeniden dönüşüm gerekmediğini onaylayın.",
+  "corporateHint": "Yalnızca hisse adedi değişir; toplam maliyet aynı kalır. Oranı, yürürlük tarihini ve aracı kurumun küsurat işlemini kontrol edin. Açık veriler gecikebilir veya eksik olabilir.",
+  "corporateReview": "Pozisyon düzeltildi veya geçmişi eksik. İşlemi iki kez uygulamamak için önce kontrol edin.",
+  "corporateHandledHint": "Hisse veya maliyeti değiştirmeden işlenmiş olarak işaretle. Uygulamadaki pozisyonun doğru olduğunu ve yeniden dönüşüm gerekmediğini onaylayın.",
   "corporateEffectiveDate": "Yürürlük tarihi",
 
   "imageTooLarge": "Görseller en fazla 20 MB olmalıdır",
   "imageInvalid": "Bu görsel okunamıyor. Geçerli bir görsel dosyası seçin.",
   "syncAccountChanged": "iCloud hesabınız değişti. Eşzamanlama duraklatıldı.",
   "syncUseAccount": "Bu hesapla eşzamanla",
-  "syncAccountMergeWarning":
-      "Yerel veriler geçerli iCloud hesabıyla birleştirilecek. Bu hesabın size ait olduğunu doğrulayın.",
-  "syncTradeConflict":
-      "Eşzamanlı işlemler çakışıyor. Devam etmeden önce Eşzamanlama ve Kurtarma bölümündeki kayıtları inceleyin.",
+  "syncAccountMergeWarning": "Yerel veriler geçerli iCloud hesabıyla birleştirilecek. Bu hesabın size ait olduğunu doğrulayın.",
+  "syncTradeConflict": "Eşzamanlı işlemler çakışıyor. Devam etmeden önce Eşzamanlama ve Kurtarma bölümündeki kayıtları inceleyin.",
 
   "syncProfitHistory": "Kâr/zarar geçmişi",
   "syncDailyProfits": "Günlük kâr/zarar geçmişi",
@@ -157,18 +145,14 @@ const Map<String, String> stringsTr = {
 
   "syncLastSuccess": "Son başarılı eşitleme",
   "syncLastAttempt": "Son eşitleme denemesi",
-  "syncTimeHint":
-      "Saatler bu aygıttaki elle yapılan isteklere aittir; diğer aygıtların verileri aldığını göstermez.",
+  "syncTimeHint": "Saatler bu aygıttaki elle yapılan isteklere aittir; diğer aygıtların verileri aldığını göstermez.",
   "syncTimeUnavailable": "Eşitleme saatleri kullanılamıyor",
 
   "syncRetryAction": "Yeniden eşitle",
-  "syncRetryDescription":
-      "Yerel değişiklikleri yüklemek ve bulut güncellemelerini okumak için iCloud’a yeniden bağlanın.",
-  "syncBackupDescription":
-      "Yerel veriler okunamıyorsa bu grubun son tam kaydını geri yükleyin. Sonraki değişiklikler kaybolabilir; hasarlı asıl dosya korunur.",
+  "syncRetryDescription": "Yerel değişiklikleri yüklemek ve bulut güncellemelerini okumak için iCloud’a yeniden bağlanın.",
+  "syncBackupDescription": "Yerel veriler okunamıyorsa bu grubun son tam kaydını geri yükleyin. Sonraki değişiklikler kaybolabilir; hasarlı asıl dosya korunur.",
   "syncRestoreAction": "Bu sürümü geri yükle",
-  "syncRestoreDescription":
-      "Yalnızca bu kaydı seçilen sürüme geri yükleyin. Diğer kayıtlar değişmez ve saklanan sürümler korunur.",
+  "syncRestoreDescription": "Yalnızca bu kaydı seçilen sürüme geri yükleyin. Diğer kayıtlar değişmez ve saklanan sürümler korunur.",
   "syncRestoreDone": "Geri yüklendi",
   "syncRetryDone":
       "Eşitleme isteği tamamlandı. Diğer aygıtlarda alındığını doğrulayın.",
@@ -177,8 +161,7 @@ const Map<String, String> stringsTr = {
   "syncCategories": "Varlık kategorileri",
   "syncRecordType": "İşlem türü",
 
-  "syncStockRecoveryNotice":
-      "Hisse bilgileri ve ilgili kayıtlar ayrı ayrı geri yüklenir. Toplamlar geri yüklenen verilerden yeniden hesaplanır.",
+  "syncStockRecoveryNotice": "Hisse bilgileri ve ilgili kayıtlar ayrı ayrı geri yüklenir. Toplamlar geri yüklenen verilerden yeniden hesaplanır.",
   // 同步状态与显式恢复。
   "syncRecovery": "Eşitleme ve kurtarma",
   "syncVersions": "Saklanan çakışan sürümler",
@@ -230,8 +213,7 @@ const Map<String, String> stringsTr = {
   "addStockBySearchDesc":
       "Piyasayı arayın ve teklifleri otomatik olarak getirin",
   "addCustomStock": "Özel hisse",
-  "addCustomStockDesc":
-      "Şirket adını, sahip olunan hisseleri ve mevcut hisse fiyatını manuel olarak girin",
+  "addCustomStockDesc": "Şirket adını, sahip olunan hisseleri ve mevcut hisse fiyatını manuel olarak girin",
   "customStockName": "Şirket Adı",
   "customStockNameHint": "Şirket adını girin",
   "customStockCode": "Hisse senedi sembolü",
@@ -257,10 +239,8 @@ const Map<String, String> stringsTr = {
   "sectionOther": "Diğer",
   "syncSettingsLabel": "iCloud senkronizasyonu",
   "syncItemSettings": "Ayarlar",
-  "syncScope":
-      "Gizlilik ayarları ve vade hatırlatmaları bu aygıtta kalır. Borsa kimlik bilgileri sistemin Anahtar Zinciri’nde saklanır. Aygıtlar arasında eşzamanlanıp eşzamanlanmayacakları bu anahtardan bağımsız olarak sistemin iCloud Anahtar Zinciri ayarlarıyla kontrol edilir.",
-  "syncPrivacyNote":
-      "Senkronizasyon kapalıyken varlık verileri yalnızca bu cihazda kalır. Geliştiricinin sunucuları bunları saklamaz.",
+  "syncScope": "Gizlilik ayarları ve vade hatırlatmaları bu aygıtta kalır. Borsa kimlik bilgileri sistemin Anahtar Zinciri’nde saklanır. Aygıtlar arasında eşzamanlanıp eşzamanlanmayacakları bu anahtardan bağımsız olarak sistemin iCloud Anahtar Zinciri ayarlarıyla kontrol edilir.",
+  "syncPrivacyNote": "Senkronizasyon kapalıyken varlık verileri yalnızca bu cihazda kalır. Geliştiricinin sunucuları bunları saklamaz.",
   "sortLabel": "Varsayılan Sıralama",
   "sortByProfit": "Yatırım kârına göre sırala",
   "sortByHoldings": "Varlıkların değerine göre sırala",
@@ -281,8 +261,7 @@ const Map<String, String> stringsTr = {
   "contactEmail": "E-posta",
   "contactWechat": "WeChat",
   "openSourceTitle": "Açık Kaynak Lisansları",
-  "openSourceDesc":
-      "Bu uygulama aşağıdaki açık kaynak kitaplıklarını ve veri hizmetlerini kullanır",
+  "openSourceDesc": "Bu uygulama aşağıdaki açık kaynak kitaplıklarını ve veri hizmetlerini kullanır",
   "licenseSectionLibs": "Flutter / Dart Kitaplıkları",
   "licenseSectionData": "Veri Hizmetleri",
   "sectionFee": "İşlem Ücretleri",
@@ -307,8 +286,7 @@ const Map<String, String> stringsTr = {
   "licenseDescWorkmanager": "Arka planda görev zamanlaması",
   "dataSourceDescEastMoney": "Hisse / kod arama",
   "dataSourceDescTencent": "Gerçek zamanlı fiyat teklifleri/değişim",
-  "dataSourceDescYahoo":
-      "Japonya, Kore ve OTC için Londra kotasyonları / yedek kotasyonlar (gecikmiş olabilir)",
+  "dataSourceDescYahoo": "Japonya, Kore ve OTC için Londra kotasyonları / yedek kotasyonlar (gecikmiş olabilir)",
   "dataSourceDescStockLogos":
       "Şirket logoları; Pekin hisseleri şirket web sitelerine geri dönebilir",
   "dataSourceDescExchangeRate": "Döviz kuru verileri",
@@ -318,8 +296,7 @@ const Map<String, String> stringsTr = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Toplam Varlıklar",
   "assetTodayProfit": "Bugünkü kâr/zarar",
-  "assetTodayProfitHelp":
-      "Bugünkü kâr/zarar, birikmiş pozisyon düzeltme farkları çıkarılmış elde tutulan hisse kâr/zararından, ABD Doğu Saati 09.00 işlem günü bazının çıkarılmasıdır. Baz aynı yöntemle hesaplanır ve ABD yaz saatine uyar.",
+  "assetTodayProfitHelp": "Bugünkü kâr/zarar, birikmiş pozisyon düzeltme farkları çıkarılmış elde tutulan hisse kâr/zararından, ABD Doğu Saati 09.00 işlem günü bazının çıkarılmasıdır. Baz aynı yöntemle hesaplanır ve ABD yaz saatine uyar.",
   "assetTotalCost": "Piyasa Değeri",
   "assetTotalProfit": "Pozisyon Kâr/Zararı",
   "assetTotalDividends": "Temettüler",
@@ -336,22 +313,17 @@ const Map<String, String> stringsTr = {
   "assetSelectCurrency": "Para Birimi Seçin",
   "assetTotalCostHelp": "Hisse başına güncel fiyat × elde tutulan hisseler",
   "assetTotalRealizedPL": "Gerçekleşmiş kâr/zarar",
-  "assetTotalProfitHelp":
-      "Pozisyon Kâr/Zararı = pozisyonların piyasa değeri − pozisyon maliyeti. Pozisyon maliyeti, ücretler dahil alım maliyetinden net satış gelirleri düşülerek ve pozisyon düzeltmeleri uygulanarak hesaplanır. Yalnızca hâlâ tutulan hisseleri ve bunların kısmi satış kâr ve zararlarını kapsar.",
-  "assetTotalAssetsHelp":
-      "Hisse varlıkları, şu anda tutulan hisselerin piyasa değeridir. Geçmiş satışların net hasılatı mevcut varlıklara eklenmez. Hâlâ elinizde bulunan nakdi Varlıklar sayfasında ayrıca kaydedin.",
-  "assetOverallAssetsHelp":
-      "Toplam varlıklar = tutulan hisselerin piyasa değeri + kripto değeri + diğer varlık bakiyeleri, seçili para biriminde. Temettüler ve satış gelirleri ayrıca eklenmez. Nakit olarak kaydedilmişlerse varlık bakiyelerine dahildir.",
-  "assetTotalDividendsHelp":
-      "Açık pozisyonlardan alınan vergi sonrası temettüler. Pozisyonun tamamı satılıp yeniden alındığında toplam sıfırdan başlar. Yüzde, toplamın tüm pozisyonların güncel piyasa değerine bölünmesiyle hesaplanır. Yıllıklandırılmaz.",
+  "assetTotalProfitHelp": "Pozisyon Kâr/Zararı = pozisyonların piyasa değeri − pozisyon maliyeti. Pozisyon maliyeti, ücretler dahil alım maliyetinden net satış gelirleri düşülerek ve pozisyon düzeltmeleri uygulanarak hesaplanır. Yalnızca hâlâ tutulan hisseleri ve bunların kısmi satış kâr ve zararlarını kapsar.",
+  "assetTotalAssetsHelp": "Hisse varlıkları, şu anda tutulan hisselerin piyasa değeridir. Geçmiş satışların net hasılatı mevcut varlıklara eklenmez. Hâlâ elinizde bulunan nakdi Varlıklar sayfasında ayrıca kaydedin.",
+  "assetOverallAssetsHelp": "Toplam varlıklar = tutulan hisselerin piyasa değeri + kripto değeri + diğer varlık bakiyeleri, seçili para biriminde. Temettüler ve satış gelirleri ayrıca eklenmez. Nakit olarak kaydedilmişlerse varlık bakiyelerine dahildir.",
+  "assetTotalDividendsHelp": "Açık pozisyonlardan alınan vergi sonrası temettüler. Pozisyonun tamamı satılıp yeniden alındığında toplam sıfırdan başlar. Yüzde, toplamın tüm pozisyonların güncel piyasa değerine bölünmesiyle hesaplanır. Yıllıklandırılmaz.",
   "assetTotalSellAmount": "Net satış hasılatı",
   "assetCostDetailLabel": "Pozisyon Maliyeti",
   "assetFloatProfitLabel": "Pozisyon Kâr/Zararı",
   "assetAfterTaxDividendsLabel": "Vergi Sonrası Temettüler",
   "assetDividendRateLabel": "Kümülatif Temettü Oranı",
   "assetPositionRatioLabel": "Varlık Tahsisi",
-  "assetPositionRatioHelp":
-      "Her bir varlık kategorisinin değeri/toplam varlıkları; hisse senetleri yalnızca mevcut varlıkları içerir",
+  "assetPositionRatioHelp": "Her bir varlık kategorisinin değeri/toplam varlıkları; hisse senetleri yalnızca mevcut varlıkları içerir",
   "marketAll": "Hepsi",
   "marketUS": "ABD",
   "marketNASDAQ": "NASDAQ",
@@ -422,12 +394,9 @@ const Map<String, String> stringsTr = {
   "editReduceSharesHint": "Azaltılacak paylaşımları girin",
   "editInvalidInput": "Geçerli sayıda hisse ve fiyat girin",
   "editOverflow": "Elde tutulandan daha fazla hisse azaltılamaz",
-  "deleteConfirmContent":
-      "Bu pozisyon ve tüm işlem ve temettü kayıtları kalıcı olarak silinecek. Bu işlem geri alınamaz.",
-  "stockDeleteImpact":
-      "Bu veriler artık {reports} bölümlerindeki hesaplamalara dahil edilmeyecek.",
-  "stockDeleteKeepHistory":
-      "Tüm hisseleri sattıysanız kayıtları korumak için “{path}” seçeneğini kullanın.",
+  "deleteConfirmContent": "Bu pozisyon ve tüm işlem ve temettü kayıtları kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+  "stockDeleteImpact": "Bu veriler artık {reports} bölümlerindeki hesaplamalara dahil edilmeyecek.",
+  "stockDeleteKeepHistory": "Tüm hisseleri sattıysanız kayıtları korumak için “{path}” seçeneğini kullanın.",
   "dividendAddTitle": "Temettü Kaydı Ekle",
   "dividendTitle": "Temettü",
   "dividendDateLabel": "Temettü Tarihi",
@@ -470,13 +439,11 @@ const Map<String, String> stringsTr = {
   "recordsEmptyDivHint":
       "Hisse kartını açın ve temettü eklemek için {action} seçin",
   "profitResetToday": "Bugünkü grafiği sıfırla",
-  "profitResetTodayHint":
-      "Bugünkü noktaları silip güncel değeri temel alarak bugünkü kâr ve zararı sıfırdan başlatır. Önceki günler ve işlemler korunur. Değişiklik eşzamanlanır.",
+  "profitResetTodayHint": "Bugünkü noktaları silip güncel değeri temel alarak bugünkü kâr ve zararı sıfırdan başlatır. Önceki günler ve işlemler korunur. Değişiklik eşzamanlanır.",
   "profitSelectPointHint":
       "Silinecek noktayı seçmek için grafiğe dokunun veya parmağınızı kaydırın",
   "profitRemovePoint": "Seçili noktayı sil",
-  "profitRemovePointHint":
-      "Yalnızca bu nokta silinir. Bugünün başlangıç değeri ve diğer noktalar korunur. Değişiklik eşzamanlanır.",
+  "profitRemovePointHint": "Yalnızca bu nokta silinir. Bugünün başlangıç değeri ve diğer noktalar korunur. Değişiklik eşzamanlanır.",
   "profitNoData": "Veri yok",
   "filterMarketTitle": "Filtre Pazarı",
   "dragBetweenCategoriesHint": "Kategori başlıkları arasında sürükleyin",
@@ -489,12 +456,10 @@ const Map<String, String> stringsTr = {
   "recordsOpTotalCost": "Toplam Maliyet",
   "recordsDeleteOpConfirm": "Bu işlem kaydı silinsin mi?",
   "recordsDeleteDivConfirm": "Bu temettü kaydı silinsin mi?",
-  "recordsDeleteHint":
-      "Pozisyon açma, artırma, azaltma, kapatma ve düzeltme kayıtları düzenlenemez veya silinemez.",
+  "recordsDeleteHint": "Pozisyon açma, artırma, azaltma, kapatma ve düzeltme kayıtları düzenlenemez veya silinemez.",
   "recordsDivDeleteHint":
       "Düzenlemek için dokunun, silmek için sola kaydırın. {impact}",
-  "recordsDivDeleteImpact":
-      "Silinen temettü kaydı geri alınamaz. {analysis} sayfasındaki temettü geliri yeniden hesaplanır.",
+  "recordsDivDeleteImpact": "Silinen temettü kaydı geri alınamaz. {analysis} sayfasındaki temettü geliri yeniden hesaplanır.",
   "recordsFormulaLabel": "Formül",
   "recordsOpLabel": "Değer",
   "recordsDivLabel": "Temettü",
@@ -648,14 +613,11 @@ const Map<String, String> stringsTr = {
   "backupTitle": "Veri Yedekleme",
   "backupExport": "Verileri Dışa Aktar",
   "backupImport": "Verileri İçe Aktar",
-  "backupExportDesc":
-      "Tüm pozisyonları, kayıtları ve ayarları JSON dosyası olarak dışa aktarın",
-  "backupImportDesc":
-      "JSON dosyasından geri yükleme mevcut verilerin üzerine yazar. Pozisyonları içe aktarmak bugünkü grafiği sıfırlar.",
+  "backupExportDesc": "Tüm pozisyonları, kayıtları ve ayarları JSON dosyası olarak dışa aktarın",
+  "backupImportDesc": "JSON dosyasından geri yükleme mevcut verilerin üzerine yazar. Pozisyonları içe aktarmak bugünkü grafiği sıfırlar.",
   "backupExportSuccess": "Dışa aktarma başarılı",
   "backupImportSuccess": "İçe aktarma başarılı",
-  "backupImportConfirm":
-      "İçe aktarma işlemi tüm mevcut verilerin üzerine yazacaktır. Devam etmek?",
+  "backupImportConfirm": "İçe aktarma işlemi tüm mevcut verilerin üzerine yazacaktır. Devam etmek?",
   "backupExportFail": "Dışa aktarma başarısız oldu",
   "backupImportFail": "İçe aktarma başarısız oldu, geçersiz veri biçimi",
   "backupNoData": "Dışa aktarılacak veri yok",
@@ -675,14 +637,12 @@ const Map<String, String> stringsTr = {
   "fileBrowserEmpty": "Boş dizin",
   "fileBrowserFileName": "Dosya adı",
   "fileBrowserSave": "Kaydet",
-  'backupInvalidFileName':
-      "Yedek dosyası için başka bir ad seçin. Uygulamanın dahili dosyaları korunmaktadır.",
+  'backupInvalidFileName': "Yedek dosyası için başka bir ad seçin. Uygulamanın dahili dosyaları korunmaktadır.",
   "fileBrowserSaveFail": "Kaydetme başarısız oldu",
   "fileBrowserImportConfirm": "İthalat",
   "cryptoAccountEquity": "Hesap özsermayesi",
   "cryptoBinanceOnly": "Şu anda yalnızca Binance desteklenmektedir",
-  "cryptoRiskTestPassed":
-      "Hesap sorguları geçildi. Ticaret izinleri tespit edildi; Eklemeden önce riski kabul edin.",
+  "cryptoRiskTestPassed": "Hesap sorguları geçildi. Ticaret izinleri tespit edildi; Eklemeden önce riski kabul edin.",
   "cryptoBreakdownLead": "Kurşun",
   "cryptoBreakdownFutures": "Vadeli işlemler",
   "cryptoBreakdownSpot": "nokta",
@@ -706,29 +666,24 @@ const Map<String, String> stringsTr = {
   "cryptoUS": "ABD / Avustralya",
   "cryptoEU": "AEA",
   "cryptoNotes": "Bağlanmadan önce",
-  "cryptoNotesBody":
-      "Her zaman özel salt okunur bir API anahtarını tercih edin. Ticareti, para çekme ve transferleri devre dışı bırakın. Ticaret özellikli anahtarlar varlık kaybı riski taşır; Dikkatli ol. Başarılı bir test ve risk onayından sonra yine de eklenebilirler. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. IP kısıtlamalarını kontrol edin. Coin değerlerinde referans piyasa fiyatları ve Coinbase döviz kurları kullanılır; fiat tutarları uygulamanın döviz kurlarını kullanır. Tahminler yalnızca referans amaçlıdır.",
-  "cryptoAcknowledge":
-      "Notları okudum, salt okunur anahtarların tercih edildiğini ve para çekme ve aktarma işlemlerinin devre dışı bırakıldığını anladım",
+  "cryptoNotesBody": "Her zaman özel salt okunur bir API anahtarını tercih edin. Ticareti, para çekme ve transferleri devre dışı bırakın. Ticaret özellikli anahtarlar varlık kaybı riski taşır; Dikkatli ol. Başarılı bir test ve risk onayından sonra yine de eklenebilirler. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. IP kısıtlamalarını kontrol edin. Coin değerlerinde referans piyasa fiyatları ve Coinbase döviz kurları kullanılır; fiat tutarları uygulamanın döviz kurlarını kullanır. Tahminler yalnızca referans amaçlıdır.",
+  "cryptoAcknowledge": "Notları okudum, salt okunur anahtarların tercih edildiğini ve para çekme ve aktarma işlemlerinin devre dışı bırakıldığını anladım",
   "cryptoTest": "Bağlantıyı test edin",
   "cryptoTesting": "Hesap ve izinler doğrulanıyor…",
   "cryptoTestPassed":
       "Hesap sorguları ve izin kontrolleri tamamlandı. Eklemeye hazır.",
   "cryptoSave": "Bağlantı ekle",
   "cryptoRemove": "Bağlantıyı kaldır",
-  "cryptoRemoveConfirm":
-      "Bu bağlantı ve iCloud Anahtar Zincirindeki kimlik bilgileri kaldırılsın mı? Kaldırma diğer aygıtlarınıza eşzamanlanır ve borsa hesabınızı etkilemez.",
+  "cryptoRemoveConfirm": "Bu bağlantı ve iCloud Anahtar Zincirindeki kimlik bilgileri kaldırılsın mı? Kaldırma diğer aygıtlarınıza eşzamanlanır ve borsa hesabınızı etkilemez.",
   "cryptoCancel": "İptal",
   "cryptoEmpty": "Bağlı santral yok",
-  "cryptoEmptyHint":
-      "Varlıkları görüntülemek için salt okunur bir API ekleyin. Yenilemek için aşağı çekin.",
+  "cryptoEmptyHint": "Varlıkları görüntülemek için salt okunur bir API ekleyin. Yenilemek için aşağı çekin.",
   "cryptoNoBalances": "Görüntülenecek öğe yok",
   "cryptoNoPositions": "Görüntülenecek vadeli işlem pozisyonu yok",
   "cryptoNoTime": "Henüz senkronize edilmedi",
   "cryptoUpdated": "{time} güncellendi",
   "cryptoIncomplete": "Eksik değerleme",
-  "cryptoRefreshHint":
-      "Uygulama ön plandayken her 5 dakikada bir yenilenir. Hemen yenilemek için aşağı çekin. Varlık verileri yalnızca geçerli oturum için tutulur ve bu cihaza kaydedilmez.",
+  "cryptoRefreshHint": "Uygulama ön plandayken her 5 dakikada bir yenilenir. Hemen yenilemek için aşağı çekin. Varlık verileri yalnızca geçerli oturum için tutulur ve bu cihaza kaydedilmez.",
   "cryptoUnknown": "Değer verilmedi",
   "cryptoAvailable": "Mevcut bakiye",
   "cryptoFrozen": "Kilitli bakiye",
@@ -750,28 +705,17 @@ const Map<String, String> stringsTr = {
   "cryptoLeadEquity": "Lider yatırımcı hesabı",
   "cryptoCopyEquity": "Kopya işlem hesabı",
   "cryptoScope": "Hesap kapsamı",
-  "cryptoScopeBinance":
-      "Spot bakiyeleri, USD-M ve COIN-M özsermayesini ve pozisyonlarını senkronize eder. Sipariş veya varlık düzenlemesi yok. İlgili türü ve API'yi kullanarak lider yatırımcı portföylerini ayrı ayrı ekleyin. Salt okunur anahtarlar önerilir; ticaret izinleri bir risk uyarısını tetikler. Takipçi portföyleri, Fonlama, Kazanç, marj ve diğer alt hesaplar kapsam dışındadır.",
-  "cryptoScopeOkx":
-      "Bir kez sayılan, içinde iade edilen olası satış/kopya fonları da dahil olmak üzere mevcut ticari hesap özsermayesini ve pozisyonlarını okur. Finansman, Kazanç ve diğer alt hesaplar kapsam dışındadır.",
-  "cryptoScopeBybit":
-      "Varlıklara Genel Bakış tarafından döndürülen küresel birleşik ticaret ve kopya ticaret özsermaye/coin miktarları. Kendi API anahtarını kullanarak ayrı bir ana-tüccar hesabı bağlayın. Portföy pozisyonu ayrıntılarını kopyala kullanılamayabilir.",
-  "cryptoNoticeUnified":
-      "Birleşik özsermaye zaten P&L teminat ve türevleri içermektedir. Bakiye ve pozisyon satırları bilgilendirme amaçlıdır ve tekrar eklenmez.",
-  "cryptoNoticeCopyUnavailable":
-      "Kopya alım satım sorgusu başarısız oldu veya desteklenmiyor; bu varlıklar değerlemede eksiktir.",
-  "cryptoNoticeCopyPositions":
-      "Kopya ticaret, borsa tarafından bildirilen özsermayeyi kullanır; mevcut olmayan portföy pozisyon ayrıntıları sıfır pozisyon anlamına gelmez.",
-  "cryptoErrorReadOnly":
-      "Okuma erişimi gerekli. Para çekme ve aktarma işlemlerini devre dışı bırakın, ardından tekrar test edin.",
-  "cryptoErrorNetwork":
-      "Hesap okunamıyor. Ağı, API izinlerini, kayıt bölgesini ve IP izin verilenler listesini kontrol edin.",
-  "cryptoErrorNetworkConnection":
-      "Exchange'e bağlanılamadı. Ağınızı veya proxy ayarlarınızı kontrol edip yeniden deneyin.",
-  "cryptoErrorNetworkTls":
-      "Güvenli bağlantı başarısız oldu. Cihaz saatini ve ağ sertifikalarını kontrol edip yeniden deneyin.",
-  "cryptoErrorBinanceAccess":
-      "Binance, API isteğini reddetti. API anahtarını, okuma iznini ve IP izin verilenler listesini kontrol edin.",
+  "cryptoScopeBinance": "Spot bakiyeleri, USD-M ve COIN-M özsermayesini ve pozisyonlarını senkronize eder. Sipariş veya varlık düzenlemesi yok. İlgili türü ve API'yi kullanarak lider yatırımcı portföylerini ayrı ayrı ekleyin. Salt okunur anahtarlar önerilir; ticaret izinleri bir risk uyarısını tetikler. Takipçi portföyleri, Fonlama, Kazanç, marj ve diğer alt hesaplar kapsam dışındadır.",
+  "cryptoScopeOkx": "Bir kez sayılan, içinde iade edilen olası satış/kopya fonları da dahil olmak üzere mevcut ticari hesap özsermayesini ve pozisyonlarını okur. Finansman, Kazanç ve diğer alt hesaplar kapsam dışındadır.",
+  "cryptoScopeBybit": "Varlıklara Genel Bakış tarafından döndürülen küresel birleşik ticaret ve kopya ticaret özsermaye/coin miktarları. Kendi API anahtarını kullanarak ayrı bir ana-tüccar hesabı bağlayın. Portföy pozisyonu ayrıntılarını kopyala kullanılamayabilir.",
+  "cryptoNoticeUnified": "Birleşik özsermaye zaten P&L teminat ve türevleri içermektedir. Bakiye ve pozisyon satırları bilgilendirme amaçlıdır ve tekrar eklenmez.",
+  "cryptoNoticeCopyUnavailable": "Kopya alım satım sorgusu başarısız oldu veya desteklenmiyor; bu varlıklar değerlemede eksiktir.",
+  "cryptoNoticeCopyPositions": "Kopya ticaret, borsa tarafından bildirilen özsermayeyi kullanır; mevcut olmayan portföy pozisyon ayrıntıları sıfır pozisyon anlamına gelmez.",
+  "cryptoErrorReadOnly": "Okuma erişimi gerekli. Para çekme ve aktarma işlemlerini devre dışı bırakın, ardından tekrar test edin.",
+  "cryptoErrorNetwork": "Hesap okunamıyor. Ağı, API izinlerini, kayıt bölgesini ve IP izin verilenler listesini kontrol edin.",
+  "cryptoErrorNetworkConnection": "Exchange'e bağlanılamadı. Ağınızı veya proxy ayarlarınızı kontrol edip yeniden deneyin.",
+  "cryptoErrorNetworkTls": "Güvenli bağlantı başarısız oldu. Cihaz saatini ve ağ sertifikalarını kontrol edip yeniden deneyin.",
+  "cryptoErrorBinanceAccess": "Binance, API isteğini reddetti. API anahtarını, okuma iznini ve IP izin verilenler listesini kontrol edin.",
   "cryptoErrorBinanceTime":
       "Cihaz saati Binance sunucu saatinden farklı. Düzeltip tekrar deneyin.",
   "cryptoErrorBinanceSignature":
@@ -781,59 +725,43 @@ const Map<String, String> stringsTr = {
   "cryptoStageUsdm": "USD-M Vadeli İşlemler",
   "cryptoStageCoinm": "COIN-M Vadeli İşlemler",
   "cryptoErrorTimeout": "İstek zaman aşımına uğradı. Lütfen tekrar deneyin.",
-  "cryptoErrorResponse":
-      "Eksik değişim yanıtı. Bu oturumun son başarılı sonucu hala gösterilmektedir.",
+  "cryptoErrorResponse": "Eksik değişim yanıtı. Bu oturumun son başarılı sonucu hala gösterilmektedir.",
   "cryptoErrorDuplicate": "Bu değişim hesabı zaten bağlı.",
   "cryptoErrorDuplicateCredentials": "Bu API Anahtarı ve Sırrı zaten eklenmiş.",
   "cryptoErrorRetest":
       "Test sonucunun süresi doldu. Lütfen bağlantıyı tekrar test edin.",
-  "cryptoErrorStorage":
-      "Güvenli depolama kullanılamıyor. Bu cihazın kilidini açın ve yeniden deneyin.",
+  "cryptoErrorStorage": "Güvenli depolama kullanılamıyor. Bu cihazın kilidini açın ve yeniden deneyin.",
   "cryptoErrorAccountChanged":
       "Hesap kimliği değişti. Kaldırıp yeniden bağlayın.",
-  "cryptoErrorFuturesUnavailable":
-      "Vadeli hesap okunamıyor. Hesap aktivasyonunu, API okuma izinlerini ve IP kısıtlamalarını kontrol edin.",
+  "cryptoErrorFuturesUnavailable": "Vadeli hesap okunamıyor. Hesap aktivasyonunu, API okuma izinlerini ve IP kısıtlamalarını kontrol edin.",
   "cryptoRequired": "Gerekli",
   "cryptoCredentialsChanged": "Kimlik bilgileri değişti. Tekrar test edin.",
-  "cryptoPartial":
-      "Bazı varlıkların değeri belirlenemedi veya desteklenen kapsamın dışında.",
+  "cryptoPartial": "Bazı varlıkların değeri belirlenemedi veya desteklenen kapsamın dışında.",
   "cryptoRefresh": "Yenile",
   "cryptoAccountRole": "Hesabın amacı",
   "cryptoRegularAccount": "Normal hesap",
-  "cryptoScopeBinanceLead":
-      "USDT cüzdan bakiyesini, eşitliği, gerçekleşmemiş P&L'yi ve pozisyonları senkronize etmek için ilgili Vadeli İşlemler öncüsü API'yi kullanır. Her portföyü ayrı ayrı ekleyin. Spot veya COIN-M sorgusu yok. Salt okunur anahtarlar önerilir; Ticaret izinleri, eklemeden önce riskin onaylanmasını gerektirir.",
-  "cryptoPermissionUnverified":
-      "API izinleri doğrulanamadı. API ayarlarını kontrol edin ve eklemeden önce tekrar test edin.",
-  "cryptoTestPassedUnverified":
-      "API izinleri doğrulanamadı. API ayarlarını kontrol edin ve eklemeden önce tekrar test edin.",
+  "cryptoScopeBinanceLead": "USDT cüzdan bakiyesini, eşitliği, gerçekleşmemiş P&L'yi ve pozisyonları senkronize etmek için ilgili Vadeli İşlemler öncüsü API'yi kullanır. Her portföyü ayrı ayrı ekleyin. Spot veya COIN-M sorgusu yok. Salt okunur anahtarlar önerilir; Ticaret izinleri, eklemeden önce riskin onaylanmasını gerektirir.",
+  "cryptoPermissionUnverified": "API izinleri doğrulanamadı. API ayarlarını kontrol edin ve eklemeden önce tekrar test edin.",
+  "cryptoTestPassedUnverified": "API izinleri doğrulanamadı. API ayarlarını kontrol edin ve eklemeden önce tekrar test edin.",
   "cryptoWalletBalance": "Cüzdan bakiyesi",
-  "cryptoBinanceCopyUnsupported":
-      "Binance takipçi portföy varlıkları, desteklenen API aracılığıyla kullanılamaz. Lider yatırımcı portföyü için Lider yatırımcı hesabını seçin, Spot veya Vadeli İşlemler'i seçin ve özel portföy API anahtarını kullanın.",
+  "cryptoBinanceCopyUnsupported": "Binance takipçi portföy varlıkları, desteklenen API aracılığıyla kullanılamaz. Lider yatırımcı portföyü için Lider yatırımcı hesabını seçin, Spot veya Vadeli İşlemler'i seçin ve özel portföy API anahtarını kullanın.",
   "cryptoLeadMarket": "Lider yatırımcı portföy türü",
   "cryptoSpotLead": "Lider yatırımcı spot portföyü",
   "cryptoFuturesLead": "Lider yatırımcı vadeli işlem portföyü",
-  "cryptoLeadAcknowledge":
-      "Portföyü ve notları kontrol ettim, salt okunur anahtarların tercih edildiğini ve para çekme ve aktarma işlemlerinin devre dışı bırakıldığını anladım",
-  "cryptoLeadNotesBody":
-      "İlgili lider yatırımcı portföyü için her zaman salt okunur API'yi tercih edin. Spot ve Vadeli İşlemleri ayrı ayrı ekleyin. Bazı özel anahtarların alım satım izni vardır ve bu da varlık kaybı riski taşır; Dikkatli ol. Başarılı bir test ve risk onayından sonra yine de eklenebilirler. Mümkün olduğunda ticareti devre dışı bırakın ve para çekme ve aktarma işlemlerini devre dışı bırakın. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. Coin değerlerinde referans fiyatlar ve Coinbase döviz kurları kullanılır; fiat tutarları uygulamanın döviz kurlarını kullanır.",
-  "cryptoScopeBinanceSpotLead":
-      "Mevcut, kilitli ve toplam miktarları ve tahmini değerleri senkronize etmek için ilgili Spot ucu API'yi kullanır. Her portföyü ayrı ayrı ekleyin. Vadeli İşlem sorgusu, maliyet esası veya Spot gerçekleşmemiş P&L yok. Salt okunur anahtarlar önerilir; Ticaret izinleri, eklemeden önce riskin onaylanmasını gerektirir.",
-  "cryptoLeadTradingPermission":
-      "Dikkatli olun: Bu API anahtarının alım satım izinleri vardır ve varlık kaybı riski taşır. Mümkünse ticareti devre dışı bırakın. Eklemeye devam etmenin riskini kabul edin. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz.",
-  "cryptoLeadTestPassed":
-      "Lider yatırımcı portföyü sorguları ve izin kontrolleri tamamlandı. Eklemeye hazır.",
-  "cryptoSpotLeadNoContracts":
-      "Spot lider portföylerinde Vadeli işlem pozisyonu yoktur. Spot/coin bakiyeleri altında varlıkları görüntüleyin.",
+  "cryptoLeadAcknowledge": "Portföyü ve notları kontrol ettim, salt okunur anahtarların tercih edildiğini ve para çekme ve aktarma işlemlerinin devre dışı bırakıldığını anladım",
+  "cryptoLeadNotesBody": "İlgili lider yatırımcı portföyü için her zaman salt okunur API'yi tercih edin. Spot ve Vadeli İşlemleri ayrı ayrı ekleyin. Bazı özel anahtarların alım satım izni vardır ve bu da varlık kaybı riski taşır; Dikkatli ol. Başarılı bir test ve risk onayından sonra yine de eklenebilirler. Mümkün olduğunda ticareti devre dışı bırakın ve para çekme ve aktarma işlemlerini devre dışı bırakın. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. Coin değerlerinde referans fiyatlar ve Coinbase döviz kurları kullanılır; fiat tutarları uygulamanın döviz kurlarını kullanır.",
+  "cryptoScopeBinanceSpotLead": "Mevcut, kilitli ve toplam miktarları ve tahmini değerleri senkronize etmek için ilgili Spot ucu API'yi kullanır. Her portföyü ayrı ayrı ekleyin. Vadeli İşlem sorgusu, maliyet esası veya Spot gerçekleşmemiş P&L yok. Salt okunur anahtarlar önerilir; Ticaret izinleri, eklemeden önce riskin onaylanmasını gerektirir.",
+  "cryptoLeadTradingPermission": "Dikkatli olun: Bu API anahtarının alım satım izinleri vardır ve varlık kaybı riski taşır. Mümkünse ticareti devre dışı bırakın. Eklemeye devam etmenin riskini kabul edin. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz.",
+  "cryptoLeadTestPassed": "Lider yatırımcı portföyü sorguları ve izin kontrolleri tamamlandı. Eklemeye hazır.",
+  "cryptoSpotLeadNoContracts": "Spot lider portföylerinde Vadeli işlem pozisyonu yoktur. Spot/coin bakiyeleri altında varlıkları görüntüleyin.",
   "proView": "Pro'yi görüntüle",
   "proActive": "Pro'nin kilidi açıldı",
   "proFree": "Ücretsiz",
   "proLegacy": "Teşekkür ederim! Mevcut hesabınızın kullanım ömrü Pro'dir.",
   "proLifetimeActive": "Ömür boyu Pro'nin kilidi açıldı",
   "proSubscriptionActive": "Pro aboneliği aktif",
-  "proFeatures":
-      "Pro: Sınırsız varlık (Hisseler / Varlıklar) · Kripto hesapları · İthalat ve ihracat · Özel hisse",
-  "proFreeLimits":
-      "Ücretsiz: En fazla 3 hisse senedi ve 3 varlık türü, tür başına en fazla 3 kayıt. Aboneliğin süresi dolduğunda mevcut veriler korunur.",
+  "proFeatures": "Pro: Sınırsız varlık (Hisseler / Varlıklar) · Kripto hesapları · İthalat ve ihracat · Özel hisse",
+  "proFreeLimits": "Ücretsiz: En fazla 3 hisse senedi ve 3 varlık türü, tür başına en fazla 3 kayıt. Aboneliğin süresi dolduğunda mevcut veriler korunur.",
   "proMonthly": "Aylık · her ay otomatik olarak yenilenir",
   "proYearly": "Yıllık · her yıl otomatik olarak yenilenir",
   "proLifetime": "Ömür boyu · tek seferlik satın alma",
@@ -844,8 +772,7 @@ const Map<String, String> stringsTr = {
   "proPrivacy": "Gizlilik politikası",
   "privacySection": "Gizlilik",
   "privacyBiometricLock": "Face ID / Touch ID kilidi",
-  "privacyBiometricHint":
-      "Başlatma sırasında ve dönüşte kimlik doğrulaması yapın; cihaz şifresi erişimi kurtarabilir",
+  "privacyBiometricHint": "Başlatma sırasında ve dönüşte kimlik doğrulaması yapın; cihaz şifresi erişimi kurtarabilir",
   "privacyHideAmounts": "Tutarları gizle",
   "privacyShowAmounts": "Tutarları göster",
   "privacyHideHint": "Varlıklar, varlıklar ve kazançlardaki tutarları gizleyin",
@@ -854,58 +781,42 @@ const Map<String, String> stringsTr = {
   "privacyLocked": "iAssets kilitli",
   "privacyUnlock": "Kilidi aç",
   "privacyUnavailable": "Önce cihaz ayarlarında Face ID veya Touch ID'yi kurun",
-  "privacyAuthFailed":
-      "Kimlik doğrulama tamamlanmadı. Tekrar deneyin veya cihazınızın şifresini kullanın.",
+  "privacyAuthFailed": "Kimlik doğrulama tamamlanmadı. Tekrar deneyin veya cihazınızın şifresini kullanın.",
   "privacyAuthCanceled":
       "Kimlik doğrulama iptal edildi; kilit etkinleştirilmedi",
   "privacySaveFailed": "Gizlilik ayarları kaydedilemedi. Tekrar deneyin.",
-  "proRenewalTerms":
-      "Aylık ve yıllık planlar, cari dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. App Store hesap ayarlarınızda yönetin veya iptal edin. Ömür boyu, yenilenmesi gerekmeyen tek seferlik bir satın alma işlemidir.",
-  "proLifetimeWarning":
-      "Ömür boyu satın alma, mevcut bir aboneliği otomatik olarak iptal etmez. Daha fazla ücretlendirmeyi önlemek için Abonelikleri Yönet bölümünden iptal edin.",
-  "proNotConfigured":
-      "Pro satın alımları henüz mevcut değil. Lütfen daha sonra tekrar deneyin.",
-  "proLegacyUnverified":
-      "Mevcut sahiplik doğrulanamadığından satın alma işlemleri geçici olarak devre dışı bırakıldı. Satın alınanları bağlayın ve geri yükleyin.",
-  "proVerificationError":
-      "Erişim doğrulanamıyor. Satın alınanları bağlayın ve geri yükleyin. Verileriniz saklanmaktadır.",
+  "proRenewalTerms": "Aylık ve yıllık planlar, cari dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. App Store hesap ayarlarınızda yönetin veya iptal edin. Ömür boyu, yenilenmesi gerekmeyen tek seferlik bir satın alma işlemidir.",
+  "proLifetimeWarning": "Ömür boyu satın alma, mevcut bir aboneliği otomatik olarak iptal etmez. Daha fazla ücretlendirmeyi önlemek için Abonelikleri Yönet bölümünden iptal edin.",
+  "proNotConfigured": "Pro satın alımları henüz mevcut değil. Lütfen daha sonra tekrar deneyin.",
+  "proLegacyUnverified": "Mevcut sahiplik doğrulanamadığından satın alma işlemleri geçici olarak devre dışı bırakıldı. Satın alınanları bağlayın ve geri yükleyin.",
+  "proVerificationError": "Erişim doğrulanamıyor. Satın alınanları bağlayın ve geri yükleyin. Verileriniz saklanmaktadır.",
   "proPurchaseError": "Satın alma tamamlanamadı. Lütfen tekrar deneyin.",
   "proPurchaseSuccess": "Pro'nin kilidi açıldı",
-  "proPending":
-      "Satın alma onayı bekleniyor. Onaylandıktan sonra güncellemelere otomatik olarak erişin.",
+  "proPending": "Satın alma onayı bekleniyor. Onaylandıktan sonra güncellemelere otomatik olarak erişin.",
   "proNoPurchases": "Geri yüklenecek Pro erişimi bulunamadı.",
-  "proNoPurchasesTesting":
-      "Deneme amaçlı satın alma bulunamadı. TestFlight, daha önce ödenmiş bir App Store indirmesini doğrulayamaz. Herkese açık sürüm, mevcut sahip erişimi için Apple satın alma geçmişinizi kontrol edecek.",
+  "proNoPurchasesTesting": "Deneme amaçlı satın alma bulunamadı. TestFlight, daha önce ödenmiş bir App Store indirmesini doğrulayamaz. Herkese açık sürüm, mevcut sahip erişimi için Apple satın alma geçmişinizi kontrol edecek.",
   "proLinkError": "Bağlantı açılamıyor. Lütfen tekrar deneyin.",
   "proReasonStocks":
       "3 hisse sınırına ulaştınız. Daha fazla eklemek için Pro kilidini açın.",
   "proReasonAssetTypes":
       "3 öğe türü sınırına ulaştınız. Pro her varlık türünün kilidini açar.",
-  "proReasonAssetRecords":
-      "Bu varlık türü 3 kayda ulaştı. Sınırsız kayıt için Pro'nin kilidini açın.",
-  "proReasonCrypto":
-      "Kripto para hesapları Pro gerektirir. Exchange hesaplarınıza bağlanmak ve görüntülemek için yükseltme yapın.",
-  "proReasonBackup":
-      "İçe ve dışa aktarma Pro gerektirir. Varlık verilerinizi kolaylıkla yedekleyin ve taşıyın.",
+  "proReasonAssetRecords": "Bu varlık türü 3 kayda ulaştı. Sınırsız kayıt için Pro'nin kilidini açın.",
+  "proReasonCrypto": "Kripto para hesapları Pro gerektirir. Exchange hesaplarınıza bağlanmak ve görüntülemek için yükseltme yapın.",
+  "proReasonBackup": "İçe ve dışa aktarma Pro gerektirir. Varlık verilerinizi kolaylıkla yedekleyin ve taşıyın.",
   "proReasonCustom": "Özel hisseler Pro gerektirir.",
   "proCryptoTitle": "Kriptonunuz tek bir yerde",
-  "proCryptoDescription":
-      "Döviz hesaplarınızı iAssets Pro ile bağlayın.\nBakiyeleri, spot varlıkları ve vadeli işlem pozisyonlarını görün.\nSalt görüntüleme erişimi. Ticaret yok.",
-  "proLegacyHint":
-      "Mevcut kullanıcılar ömür boyu Pro'yi ücretsiz olarak alırlar. Doğrulamak için Geri Yükle'ye dokunun.",
-  "proLegacyTestingHint":
-      "TestFlight, daha önce ödenmiş bir App Store indirmesini doğrulayamaz. Buradaki geri yükleme yalnızca Pro test satın alımlarını kurtarır. Herkese açık sürüm, mevcut sahip erişimini otomatik olarak doğrulayacaktır.",
+  "proCryptoDescription": "Döviz hesaplarınızı iAssets Pro ile bağlayın.\nBakiyeleri, spot varlıkları ve vadeli işlem pozisyonlarını görün.\nSalt görüntüleme erişimi. Ticaret yok.",
+  "proLegacyHint": "Mevcut kullanıcılar ömür boyu Pro'yi ücretsiz olarak alırlar. Doğrulamak için Geri Yükle'ye dokunun.",
+  "proLegacyTestingHint": "TestFlight, daha önce ödenmiş bir App Store indirmesini doğrulayamaz. Buradaki geri yükleme yalnızca Pro test satın alımlarını kurtarır. Herkese açık sürüm, mevcut sahip erişimini otomatik olarak doğrulayacaktır.",
   "proRestoreShort": "Geri yükle",
   "proHeroTitle": "Daha fazla varlık.\nA daha net resim.",
-  "proHeroSubtitle":
-      "Hisse senetlerinden kriptoya, takipten yedeklemelere.\nTüm finansal resminize yönelik araçların kilidini açın.",
+  "proHeroSubtitle": "Hisse senetlerinden kriptoya, takipten yedeklemelere.\nTüm finansal resminize yönelik araçların kilidini açın.",
   "proBenefitsHeading": "Portföyünüz için her şey",
   "proBenefitUnlimited": "Sınırsız varlık",
   "proBenefitUnlimitedDetail":
       "Daha fazla hisse senedi, her varlık türü, sınırsız kayıt",
   "proBenefitCrypto": "Kripto hesapları",
-  "proBenefitCryptoDetail":
-      "Salt okunur senkronizasyonla döviz bakiyelerini ve pozisyonlarını görüntüleyin",
+  "proBenefitCryptoDetail": "Salt okunur senkronizasyonla döviz bakiyelerini ve pozisyonlarını görüntüleyin",
   "proBenefitBackup": "İthalat ve ihracat",
   "proBenefitBackupDetail":
       "Varlık kayıtlarınızı yedekleyin, taşıyın ve geri yükleyin",
@@ -950,23 +861,19 @@ const Map<String, String> stringsTr = {
       "Manuel olarak eklenen stok tutma için bir şirket görseli seçin.",
   "iosFaceIDUsage":
       "iAssets'nin kilidini açın ve finansal bilgilerinizi koruyun.",
-  "feedbackOpenSource":
-      "Bu yazılım açık kaynaklıdır. GitHub üzerinden önerilerinizi paylaşabilir veya sorunları bildirebilirsiniz.",
+  "feedbackOpenSource": "Bu yazılım açık kaynaklıdır. GitHub üzerinden önerilerinizi paylaşabilir veya sorunları bildirebilirsiniz.",
   "assetActions": "İşlemler",
   "depositRollover": "Anapara ve faizi yenile",
-  "depositRolloverHint":
-      "Yeni anapara tahmini vade sonu tutarıdır. Bankanın gerçek tutarını kontrol edin. Onay, mevcut kaydın yerini alır.",
+  "depositRolloverHint": "Yeni anapara tahmini vade sonu tutarıdır. Bankanın gerçek tutarını kontrol edin. Onay, mevcut kaydın yerini alır.",
   "assetSaveFailed": "Kaydedilemedi. İlk kayıt değişmedi. Yeniden deneyin.",
   "depositAutoRenew": "Otomatik yenileme",
-  "depositAutoRenewHint":
-      "Vadede anapara ve faiz aynı oran ve vadeyle yenilenir. Kaçırılan yenilemeler uygulama yeniden açıldığında uygulanır. Tutarlar tahminidir; banka tutarlarıyla karşılaştırın.",
+  "depositAutoRenewHint": "Vadede anapara ve faiz aynı oran ve vadeyle yenilenir. Kaçırılan yenilemeler uygulama yeniden açıldığında uygulanır. Tutarlar tahminidir; banka tutarlarıyla karşılaştırın.",
   "depositMaturityDate": "Vade {date}",
   "entryCurrentShares": "Mevcut hisse adedi",
   "entryInvalidFee": "Komisyonu ve işlem tutarını kontrol edin.",
   "entryReferencePrice": "Referans fiyatı kullan",
   "entrySellAll": "Tümünü sat",
-  "entryDividendSharesHint":
-      "Bu temettünün hesaplandığı hisse adedini girin. Mevcut hisse adedinizden farklı olabilir.",
+  "entryDividendSharesHint": "Bu temettünün hesaplandığı hisse adedini girin. Mevcut hisse adedinizden farklı olabilir.",
   "entryGrossDividend": "Brüt temettü",
   "entryTradeAmount": "İşlem tutarı",
   "entryTax": "Stopaj",
@@ -1004,8 +911,7 @@ const Map<String, String> stringsTr = {
   "activityDetails": "İşlem ayrıntıları",
   "activityBefore": "Önce",
   "activityAfter": "Sonra",
-  "activitySnapshotHint":
-      "Bu kayıt işlem anındaki bilgileri gösterir. Sonraki değişikliklerden etkilenmez.",
+  "activitySnapshotHint": "Bu kayıt işlem anındaki bilgileri gösterir. Sonraki değişikliklerden etkilenmez.",
   "activityEnabled": "Etkin",
   "activityDisabled": "Devre dışı",
   "activityNote": "Not",
@@ -1025,10 +931,8 @@ const Map<String, String> stringsTr = {
   "positionInvalidInput":
       "Hisse adedi 0’dan büyük, maliyet geçerli bir sayı olmalıdır.",
   "positionAdjustmentStale": "Pozisyon değişti. Formu yeniden açın.",
-  "positionAdjustmentDeleteConfirm":
-      "Bu düzeltme silinince pozisyon kalan kayıtlardan yeniden hesaplanır. Silinsin mi?",
-  "positionPerformanceHint":
-      "Pozisyon kâr/zararı düzeltilmiş maliyeti kullanır. Getiri grafikleri ve bugünkü kâr/zarar, pozisyon düzeltmelerinin muhasebe farklarını içermez.",
+  "positionAdjustmentDeleteConfirm": "Bu düzeltme silinince pozisyon kalan kayıtlardan yeniden hesaplanır. Silinsin mi?",
+  "positionPerformanceHint": "Pozisyon kâr/zararı düzeltilmiş maliyeti kullanır. Getiri grafikleri ve bugünkü kâr/zarar, pozisyon düzeltmelerinin muhasebe farklarını içermez.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analiz",
@@ -1060,33 +964,26 @@ const Map<String, String> stringsTr = {
   "analysisSource": "Veri kaynağı",
   "analysisRetrieved": "Şu saatte alındı:",
   "analysisViewSource": "Veri kaynağını görüntüle",
-  "analysisEstimateHelp":
-      "Yalnızca referans. Eksik işlemler veya hisse bölünmeleri uygun hisseleri değiştirebilir. Temettü ödemesini kaydetmeden önce hisseleri ve vergiyi onaylayın.",
-  "analysisConfirmReceipt":
-      "Bir sonraki formda fiili temettü ödeme tarihini, para birimini, hisseleri, vergiyi ve tutarı onaylayın. Siz kaydedene kadar hiçbir şey kaydedilmez.",
-  "analysisDataNotice":
-      "Üçüncü taraf temettü planları onaylanmış ödemeler değildir. Yalnızca yayınlanan tarihler gösterilir; gelecekteki temettüler öngörülmemektedir.",
+  "analysisEstimateHelp": "Yalnızca referans. Eksik işlemler veya hisse bölünmeleri uygun hisseleri değiştirebilir. Temettü ödemesini kaydetmeden önce hisseleri ve vergiyi onaylayın.",
+  "analysisConfirmReceipt": "Bir sonraki formda fiili temettü ödeme tarihini, para birimini, hisseleri, vergiyi ve tutarı onaylayın. Siz kaydedene kadar hiçbir şey kaydedilmez.",
+  "analysisDataNotice": "Üçüncü taraf temettü planları onaylanmış ödemeler değildir. Yalnızca yayınlanan tarihler gösterilir; gelecekteki temettüler öngörülmemektedir.",
   "analysisPartialData":
       "* Kısmi toplam: eksik tutarlar, hisseler veya döviz kurları hariçtir.",
-  "analysisSourceHelp":
-      "Bazı kaynaklar kullanılamıyor veya desteklenmiyor. Eksik bir program, temettü olmadığı anlamına gelmez.",
+  "analysisSourceHelp": "Bazı kaynaklar kullanılamıyor veya desteklenmiyor. Eksik bir program, temettü olmadığı anlamına gelmez.",
   "analysisUnavailable": "Geçici olarak kullanılamıyor",
   "analysisUnsupported": "Desteklenmiyor",
   "analysisCached": "Veriler önbelleğe alındı, yenileme başarısız oldu",
   "analysisRetry": "Yeniden dene",
   "analysisNoEvents": "Bu tarihte etkinlik yok",
-  "analysisNoStocksHint":
-      "Analizini görüntülemek için Hisse Senetleri sekmesine bir hisse senedi ekleyin.",
+  "analysisNoStocksHint": "Analizini görüntülemek için Hisse Senetleri sekmesine bir hisse senedi ekleyin.",
   "analysisMonthly": "Aylık gelir",
   "analysisContribution": "Temettü katkısı",
-  "analysisCurrentRates":
-      "Yabancı para birimleri, geçmişteki tahsilat tarihi kurlarını değil, mevcut cari kurları kullanır.",
+  "analysisCurrentRates": "Yabancı para birimleri, geçmişteki tahsilat tarihi kurlarını değil, mevcut cari kurları kullanır.",
   "analysisConcentration": "Varlık konsantrasyonu",
   "analysisMarketDistribution": "Piyasa tahsisi",
   "analysisProfitBreakdown": "Kâr bileşenleri",
   "analysisFees": "Kaydedilen işlem ücretleri",
-  "analysisHoldingsNotice":
-      "Yalnızca mevcut varlıklar. Bileşenler ayrı ayrı gösterilir ve toplam getiri olarak eklenmemelidir.",
+  "analysisHoldingsNotice": "Yalnızca mevcut varlıklar. Bileşenler ayrı ayrı gösterilir ve toplam getiri olarak eklenmemelidir.",
   "analysisPreviousMonth": "Önceki ay",
   "analysisNextMonth": "Gelecek ay",
   "analysisToday": "Bugün",
@@ -1102,8 +999,7 @@ const Map<String, String> stringsTr = {
   "analysisReceiptDateError": "Gerçek temettü alma tarihi gelecekte olamaz.",
   "analysisUpcoming": "Yaklaşan takvim",
   "dividendReceivedAmount": "Alınan fiili vergi sonrası temettü",
-  "dividendReceivedHint":
-      "İsteğe bağlı. Hesaplanan tutar yerine komisyoncunun fiili net temettüsünü kullanın.",
+  "dividendReceivedHint": "İsteğe bağlı. Hesaplanan tutar yerine komisyoncunun fiili net temettüsünü kullanın.",
   'durationMonthsOne': '{m} ay',
   'durationMonthsTwo': '{m} ay',
   'durationMonthsFew': '{m} ay',

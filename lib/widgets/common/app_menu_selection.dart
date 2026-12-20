@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'app_colors.dart';
 
 /// 选择列表共用的末尾勾：固定占位，长文案换行时仍保持两端对齐。

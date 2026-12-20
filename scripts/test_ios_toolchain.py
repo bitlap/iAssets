@@ -10,7 +10,7 @@ SCRIPT = Path(__file__).with_name('check_ios_toolchain.sh')
 
 
 class ToolchainTests(unittest.TestCase):
-    def check_toolchain(self, xcode='26.6', device='26.5', simulator='26.5', fail=False):
+    def check_toolchain(self, xcode='27.3', device='27.3', simulator='27.3', fail=False):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             commands = {
@@ -32,8 +32,11 @@ class ToolchainTests(unittest.TestCase):
         self.assertEqual(self.check_toolchain(), 0)
 
     def test_rejects_old_beta_and_mismatched_toolchains(self):
-        for settings in ({'xcode': '26.5'}, {'xcode': '27.2'}, {'xcode': '26.6 beta'},
-                         {'device': '26.4'}, {'simulator': '26.4'}, {'fail': True}):
+        for settings in ({'xcode': '26.6', 'device': '26.5', 'simulator': '26.5'},
+                         {'xcode': '27.2'}, {'xcode': '27.3 beta'},
+                         {'device': '26.4'}, {'simulator': '26.4'},
+                         {'xcode': '27.3', 'device': '27.3', 'simulator': '26.5'},
+                         {'fail': True}):
             with self.subTest(settings=settings):
                 self.assertNotEqual(self.check_toolchain(**settings), 0)
 

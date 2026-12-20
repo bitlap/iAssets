@@ -3,8 +3,10 @@ import '../common/operation_feedback_anchor.dart';
 import '../common/app_borders.dart';
 import '../common/app_button_style.dart';
 import '../common/app_action_button.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../l10n/l10n.dart';
 import '../../services/pro_service.dart';
 import '../../utils/date_time_util.dart';
@@ -35,9 +37,9 @@ String _reasonKey(ProReason reason) => switch (reason) {
 Future<void> showProPage(
   BuildContext context, {
   ProReason reason = ProReason.general,
-}) => Navigator.of(
-  context,
-).push<void>(MaterialPageRoute(builder: (_) => ProPage(reason: reason)));
+}) =>
+    Navigator.of(context)
+        .push<void>(MaterialPageRoute(builder: (_) => ProPage(reason: reason)));
 
 Future<bool> ensurePro(
   BuildContext context, {
@@ -710,9 +712,8 @@ class _ProPageState extends State<ProPage> {
                         const SizedBox(height: 5),
                         Text(
                           product?.hasMonthlyTrial == true
-                              ? L10n.t(
-                                  'proTrialBilling',
-                                ).replaceAll('{price}', product!.price)
+                              ? L10n.t('proTrialBilling')
+                                    .replaceAll('{price}', product!.price)
                               : L10n.t(detail),
                           style: TextStyle(
                             fontSize: 11,

@@ -1,7 +1,10 @@
 import 'package:assets/services/pro_service.dart';
+
 import '../support/pro_fixtures.dart';
+
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -155,29 +158,26 @@ void main() {
     },
   );
 
-  test(
-    'changed synced credentials clear old session values before a fresh query completes',
-    () async {
-      final p = MemoryPersistence();
-      final r = FakeReader(sample(DateTime.now()));
-      final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
-      await s.add(await s.test(connection()));
-      final changed = connection().identified('123').toSecureJson()
-        ..['secret'] = 'changed-secret';
-      p.connections = jsonEncode([changed]);
-      r.gate = Completer<void>();
-      final refreshing = s.refresh();
-      for (var i = 0; i < 20 && r.calls < 2; i++) {
-        await Future<void>.delayed(Duration.zero);
-      }
-      expect(r.calls, 2);
-      expect(s.snapshot('a'), isNull);
-      expect(s.cachedValuation, isNull);
-      r.gate!.complete();
-      await refreshing;
-      expect(s.snapshot('a'), isNotNull);
-    },
-  );
+  test('changed synced credentials clear old session values before a fresh query completes', () async {
+    final p = MemoryPersistence();
+    final r = FakeReader(sample(DateTime.now()));
+    final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
+    await s.add(await s.test(connection()));
+    final changed = connection().identified('123').toSecureJson()
+      ..['secret'] = 'changed-secret';
+    p.connections = jsonEncode([changed]);
+    r.gate = Completer<void>();
+    final refreshing = s.refresh();
+    for (var i = 0; i < 20 && r.calls < 2; i++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    expect(r.calls, 2);
+    expect(s.snapshot('a'), isNull);
+    expect(s.cachedValuation, isNull);
+    r.gate!.complete();
+    await refreshing;
+    expect(s.snapshot('a'), isNotNull);
+  });
   test(
     'refresh reads cross-device additions and removals without stale balances',
     () async {
@@ -224,26 +224,23 @@ void main() {
     },
   );
 
-  test(
-    'adding after another device changes credentials does not replace its connections',
-    () async {
-      final p = MemoryPersistence();
-      final r = FakeReader(sample(DateTime.now()));
-      final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
-      final tested = await s.test(connection());
-      p.connections = jsonEncode([
-        connection(
-          id: 'remote',
-          key: 'remote-key',
-        ).identified('456').toSecureJson(),
-      ]);
-      await s.add(tested);
-      expect(s.connections.map((c) => c.id), unorderedEquals(['a', 'remote']));
-      expect((jsonDecode(p.connections!) as List).length, 2);
-      await s.remove('a');
-      expect((jsonDecode(p.connections!) as List).single['id'], 'remote');
-    },
-  );
+  test('adding after another device changes credentials does not replace its connections', () async {
+    final p = MemoryPersistence();
+    final r = FakeReader(sample(DateTime.now()));
+    final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
+    final tested = await s.test(connection());
+    p.connections = jsonEncode([
+      connection(
+        id: 'remote',
+        key: 'remote-key',
+      ).identified('456').toSecureJson(),
+    ]);
+    await s.add(tested);
+    expect(s.connections.map((c) => c.id), unorderedEquals(['a', 'remote']));
+    expect((jsonDecode(p.connections!) as List).length, 2);
+    await s.remove('a');
+    expect((jsonDecode(p.connections!) as List).single['id'], 'remote');
+  });
 
   test(
     'a duplicate arriving after testing blocks addition without overwriting it',
@@ -626,29 +623,26 @@ void main() {
       );
     },
   );
-  test(
-    'lead market survives identification and secure storage; legacy lead defaults to Futures',
-    () {
-      const c = ExchangeConnection(
-        id: 'spot',
-        exchange: CryptoExchange.binance,
-        name: 'Spot',
-        apiKey: 'key',
-        secret: 'secret',
-        role: CryptoAccountRole.lead,
-        leadMarket: CryptoLeadMarket.spot,
-      );
-      final identified = c.identified('spot:project-A', ['spot:project-A']);
-      expect(identified.leadMarket, CryptoLeadMarket.spot);
-      expect(
-        ExchangeConnection.fromSecureJson(identified.toSecureJson()).leadMarket,
-        CryptoLeadMarket.spot,
-      );
-      final legacy = identified.toSecureJson()..remove('leadMarket');
-      expect(
-        ExchangeConnection.fromSecureJson(legacy).leadMarket,
-        CryptoLeadMarket.futures,
-      );
-    },
-  );
+  test('lead market survives identification and secure storage; legacy lead defaults to Futures', () {
+    const c = ExchangeConnection(
+      id: 'spot',
+      exchange: CryptoExchange.binance,
+      name: 'Spot',
+      apiKey: 'key',
+      secret: 'secret',
+      role: CryptoAccountRole.lead,
+      leadMarket: CryptoLeadMarket.spot,
+    );
+    final identified = c.identified('spot:project-A', ['spot:project-A']);
+    expect(identified.leadMarket, CryptoLeadMarket.spot);
+    expect(
+      ExchangeConnection.fromSecureJson(identified.toSecureJson()).leadMarket,
+      CryptoLeadMarket.spot,
+    );
+    final legacy = identified.toSecureJson()..remove('leadMarket');
+    expect(
+      ExchangeConnection.fromSecureJson(legacy).leadMarket,
+      CryptoLeadMarket.futures,
+    );
+  });
 }

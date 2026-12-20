@@ -1,13 +1,15 @@
 import 'package:flutter/services.dart';
+
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/widgets/common/app_action_button.dart';
 import 'package:assets/utils/custom_stock_image.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/stock/add_stock_sheet.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FilePicker extends FilePickerPlatform {
@@ -58,89 +60,90 @@ final class _PickedImage extends PlatformFile {
 }
 
 void main() {
-  testWidgets('file image stays in the draft and save waits for image loading', (
-    tester,
-  ) async {
-    L10n.applyLanguage('zh');
-    tester.view.physicalSize = const Size(390, 900);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(() => tester.view.resetPhysicalSize());
-    addTearDown(() => tester.view.resetDevicePixelRatio());
-    final original = FilePickerPlatform.instance;
-    final picker = _FilePicker();
-    FilePickerPlatform.instance = picker;
-    addTearDown(() => FilePickerPlatform.instance = original);
-    final png = base64Decode(
-      'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGP8z8Dwn4GBgYGJAQoAHxcCAk+Uzr4AAAAASUVORK5CYII=',
-    );
-    final loading = Completer<Uint8List>();
-    picker.files = [_PickedImage(loading.future, png.length)];
-    CustomStockDraft? saved;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Builder(
-          builder: (context) => Scaffold(
-            body: TextButton(
-              onPressed: () => showCustomStockSheet(
-                context,
-                initialCurrency: 'USD',
-                existingSymbols: {},
-                onSave: (draft) async {
-                  saved = draft;
-                },
+  testWidgets(
+    'file image stays in the draft and save waits for image loading',
+    (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.physicalSize = const Size(390, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(() => tester.view.resetPhysicalSize());
+      addTearDown(() => tester.view.resetDevicePixelRatio());
+      final original = FilePickerPlatform.instance;
+      final picker = _FilePicker();
+      FilePickerPlatform.instance = picker;
+      addTearDown(() => FilePickerPlatform.instance = original);
+      final png = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGP8z8Dwn4GBgYGJAQoAHxcCAk+Uzr4AAAAASUVORK5CYII=',
+      );
+      final loading = Completer<Uint8List>();
+      picker.files = [_PickedImage(loading.future, png.length)];
+      CustomStockDraft? saved;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => showCustomStockSheet(
+                  context,
+                  initialCurrency: 'USD',
+                  existingSymbols: {},
+                  onSave: (draft) async {
+                    saved = draft;
+                  },
+                ),
+                child: const Text('打开'),
               ),
-              child: const Text('打开'),
             ),
           ),
         ),
-      ),
-    );
-    await tester.tap(find.text('打开'));
-    await tester.pumpAndSettle();
-    for (final pair in [
-      (StockConfig.customStockNameHint, 'Custom'),
-      (StockConfig.customStockCodeHint, 'PIC'),
-      (StockConfig.customStockSharesHint, '10'),
-      (StockConfig.customStockPriceHint, '12'),
-    ]) {
-      final input = find.byWidgetPredicate(
-        (w) => w is TextField && w.decoration?.hintText == pair.$1,
       );
-      await tester.ensureVisible(input);
+      await tester.tap(find.text('打开'));
+      await tester.pumpAndSettle();
+      for (final pair in [
+        (StockConfig.customStockNameHint, 'Custom'),
+        (StockConfig.customStockCodeHint, 'PIC'),
+        (StockConfig.customStockSharesHint, '10'),
+        (StockConfig.customStockPriceHint, '12'),
+      ]) {
+        final input = find.byWidgetPredicate(
+          (w) => w is TextField && w.decoration?.hintText == pair.$1,
+        );
+        await tester.ensureVisible(input);
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.enterText(input, pair.$2);
+        await tester.pump();
+      }
+      final save = find.byType(AppActionButton);
+      expect(tester.widget<AppActionButton>(save).onTap, isNotNull);
+      final file = find.byIcon(Icons.folder_open_outlined);
+      await tester.ensureVisible(file);
       await tester.pump(const Duration(milliseconds: 200));
-      await tester.enterText(input, pair.$2);
+      await tester.tap(file);
       await tester.pump();
-    }
-    final save = find.byType(AppActionButton);
-    expect(tester.widget<AppActionButton>(save).onTap, isNotNull);
-    final file = find.byIcon(Icons.folder_open_outlined);
-    await tester.ensureVisible(file);
-    await tester.pump(const Duration(milliseconds: 200));
-    await tester.tap(file);
-    await tester.pump();
-    expect(tester.widget<AppActionButton>(save).onTap, isNull);
-    loading.complete(png);
-    for (var i = 0; i < 50 && find.byType(Image).evaluate().isEmpty; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      expect(tester.widget<AppActionButton>(save).onTap, isNull);
+      loading.complete(png);
+      for (var i = 0; i < 50 && find.byType(Image).evaluate().isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+      }
+      expect(find.byType(Image), findsOneWidget);
+      expect(tester.widget<AppActionButton>(save).onTap, isNotNull);
+      await tester.ensureVisible(save);
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(saved, isNotNull);
+      expect(saved!.imageBytes, isNotNull);
+      expect(
+        CustomStockImage.decode(base64Encode(saved!.imageBytes!)),
+        saved!.imageBytes,
       );
-      await tester.pump();
-    }
-    expect(find.byType(Image), findsOneWidget);
-    expect(tester.widget<AppActionButton>(save).onTap, isNotNull);
-    await tester.ensureVisible(save);
-    await tester.pump(const Duration(milliseconds: 200));
-    await tester.tap(save);
-    await tester.pumpAndSettle();
-    expect(saved, isNotNull);
-    expect(saved!.imageBytes, isNotNull);
-    expect(
-      CustomStockImage.decode(base64Encode(saved!.imageBytes!)),
-      saved!.imageBytes,
-    );
-    expect(saved!.stockCode, 'PIC');
-    expect(tester.takeException(), isNull);
-  });
+      expect(saved!.stockCode, 'PIC');
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   for (final brightness in Brightness.values) {
     testWidgets(

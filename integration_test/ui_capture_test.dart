@@ -1,3 +1,7 @@
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
+
+import '../test/support/material_finders.dart';
+
 import 'package:assets/widgets/common/app_popup_menu.dart';
 import 'package:assets/services/crypto/crypto_store.dart';
 import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
@@ -11,8 +15,10 @@ import 'package:assets/widgets/common/backup_dialog.dart';
 import 'package:assets/widgets/common/file_browser_dialog.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
+
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:assets/main.dart' as app;
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
@@ -25,7 +31,7 @@ import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -43,9 +49,8 @@ void main() {
     await SettingsService.setDefaultCurrency('USD');
     await SettingsService.setDefaultFeeType(SettingsService.feeTypeFixed);
     await SettingsService.setDefaultFeeValue(1);
-    await File(
-      '${directory.path}/exchange_rates.json',
-    ).writeAsString(jsonEncode({'USD': 1, 'CNY': 7, 'HKD': 8, 'EUR': .93}));
+    await File('${directory.path}/exchange_rates.json')
+        .writeAsString(jsonEncode({'USD': 1, 'CNY': 7, 'HKD': 8, 'EUR': .93}));
     L10n.applyLanguage(L10n.langZh);
     final demo = DemoPortfolio(DateTime.now());
     addTearDown(demo.crypto.dispose);
@@ -117,19 +122,26 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 500));
       await tester.pump();
       debugPrint("CAPTURE: $name");
-      // 为原生截图工具保留稳定页面，截图后再继续导航。
-      if (const bool.fromEnvironment('IASSETS_BOTTOM_BAR_CAPTURE')) {
-        final ack = File('${directory.path}/bottom-bar-ack-$name');
+      // 使用文件握手保留稳定画面；新 Flutter 不保证向 drive 转发 debugPrint。
+      if (const bool.fromEnvironment('IASSETS_NATIVE_CAPTURE')) {
+        const bottomBar = bool.fromEnvironment('IASSETS_BOTTOM_BAR_CAPTURE');
+        final prefix = bottomBar ? 'bottom-bar-ack-' : 'ui-capture-ack-';
+        final ack = File('${directory.path}/$prefix$name');
+        if (await ack.exists()) await ack.delete();
+        final request = File('${directory.path}/ui-capture-request.json');
+        await request.writeAsString(
+          jsonEncode({'name': name, 'bottomBar': bottomBar}),
+          flush: true,
+        );
         final deadline = DateTime.now().add(const Duration(seconds: 45));
         while (!await ack.exists() && DateTime.now().isBefore(deadline)) {
           await Future<void>.delayed(const Duration(milliseconds: 50));
         }
         expect(await ack.exists(), isTrue, reason: '截图确认超时：$name');
         await ack.delete();
+        await request.delete();
       } else {
         await Future<void>.delayed(const Duration(seconds: 1));
-      }
-      if (!const bool.fromEnvironment('IASSETS_NATIVE_CAPTURE')) {
         await binding.takeScreenshot(name);
       }
       expect(tester.takeException(), isNull);
@@ -173,9 +185,7 @@ void main() {
           await capture('$theme-bottom-sliding');
           await gesture.up();
           await capture('$theme-bottom-released');
-          final add = await press(
-            tester.getCenter(find.byTooltip(labels.last)),
-          );
+          final add = await press(tester.getCenter(findTooltip(labels.last)));
           await capture('$theme-bottom-add-pressed');
           await add.cancel();
           await tester.pumpAndSettle();
@@ -268,7 +278,7 @@ void main() {
       await type(fields().at(0), '0.30');
       await type(fields().at(1), '80');
       await capture('$theme-dividend-edit');
-      final taxField = find.byType(DropdownButtonFormField<double>);
+      final taxField = find.byType(AppFilterDropdown<double>);
       await tester.ensureVisible(taxField);
       await tester.pumpAndSettle();
       await tester.tap(taxField);

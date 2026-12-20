@@ -1,4 +1,5 @@
 import 'package:assets/services/icloud_storage.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,20 +14,17 @@ void main() {
   setUpAll(() async => directory = await initializeTestStorage());
   tearDownAll(() => directory.deleteSync(recursive: true));
 
-  test(
-    'settings changed with sync disabled remain after re-enabling and reloading',
-    () async {
-      await SettingsService.setSyncSettings(false);
-      await SettingsService.setDefaultCurrency('EUR');
-      await IcloudStorage.loadSettings();
-      expect(await SettingsService.getDefaultCurrency(), 'EUR');
-      await SettingsService.setSyncSettings(true);
-      await IcloudStorage.loadSettings();
-      await SettingsService.reload();
-      expect(await SettingsService.getDefaultCurrency(), 'EUR');
-      expect(await SettingsService.getSyncSettings(), isTrue);
-    },
-  );
+  test('settings changed with sync disabled remain after re-enabling and reloading', () async {
+    await SettingsService.setSyncSettings(false);
+    await SettingsService.setDefaultCurrency('EUR');
+    await IcloudStorage.loadSettings();
+    expect(await SettingsService.getDefaultCurrency(), 'EUR');
+    await SettingsService.setSyncSettings(true);
+    await IcloudStorage.loadSettings();
+    await SettingsService.reload();
+    expect(await SettingsService.getDefaultCurrency(), 'EUR');
+    expect(await SettingsService.getSyncSettings(), isTrue);
+  });
 
   test(
     'retired closed-position setting is removed locally and on import',

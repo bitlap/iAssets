@@ -1,9 +1,11 @@
 import 'dart:io';
+
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/serde/reliable_profit_store.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../support/core_fixtures.dart';
 
 void main() {
@@ -32,9 +34,8 @@ void main() {
       final daily = File('${local.path}/profit_history_daily.json');
       const content = '[{"time":"2026-12-12T14:00:00.000Z","totalProfit":12}]';
       await daily.writeAsString(content);
-      await File(
-        '${local.path}/settings.json',
-      ).writeAsString('{"sync_settings":true}');
+      await File('${local.path}/settings.json')
+          .writeAsString('{"sync_settings":true}');
       await SettingsService.reload();
       await SettingsService.setSyncSettings(true);
       await expectLater(
@@ -60,9 +61,8 @@ void main() {
       await File(
         '${cloud.path}/profit_history_intraday.json',
       ).writeAsString('[{"time":"2026-12-13T14:00:00.000Z","totalProfit":15}]');
-      await File(
-        '${cloud.path}/today_baseline.json',
-      ).writeAsString('{"day":"2026-12-13","baseline":10}');
+      await File('${cloud.path}/today_baseline.json')
+          .writeAsString('{"day":"2026-12-13","baseline":10}');
       pending = false;
       await IcloudStorage.retrySync();
       expect(

@@ -84,10 +84,8 @@ const Map<String, String> stringsCs = {
   "depositMaturityAmount": "Částka při splatnosti",
   "depositMonthlyEstimate": "Měsíční odhad",
   "depositAtMaturity": "Úrok při splatnosti",
-  "depositIncomeNote":
-      "Celková aktiva zahrnují odhad úroků za celé období dosud nesplatných termínovaných vkladů. Skutečnou výši úroků určí banka.",
-  "depositIncomeHelp":
-      "Měsíční průměr = jistina × roční sazba ÷ 12. Naběhlý úrok se odhaduje podle dní od začátku vkladu.\n\nÚrok za každý měsíc vkladu je rozdělen podle dní mezi kalendářní měsíce. Nejde o měsíční platby. Při splatnosti je celý úrok bez jistiny v měsíci splatnosti.\n\nZahrnuto je jen aktuální období. Po obnově platí nová jistina. Celková aktiva již zahrnují odhadovanou částku při splatnosti.",
+  "depositIncomeNote": "Celková aktiva zahrnují odhad úroků za celé období dosud nesplatných termínovaných vkladů. Skutečnou výši úroků určí banka.",
+  "depositIncomeHelp": "Měsíční průměr = jistina × roční sazba ÷ 12. Naběhlý úrok se odhaduje podle dní od začátku vkladu.\n\nÚrok za každý měsíc vkladu je rozdělen podle dní mezi kalendářní měsíce. Nejde o měsíční platby. Při splatnosti je celý úrok bez jistiny v měsíci splatnosti.\n\nZahrnuto je jen aktuální období. Po obnově platí nová jistina. Celková aktiva již zahrnují odhadovanou částku při splatnosti.",
   "guideTitle": "Průvodce",
   "guideStart": "Začínáme s iAssets",
   "guideSkip": "Přeskočit",
@@ -116,11 +114,9 @@ const Map<String, String> stringsCs = {
   "closedLegacy":
       "Záznamy smazané ve starších verzích nelze automaticky obnovit.",
   "confirmClose": "Uzavřít pozici?",
-  "closeArchiveHint":
-      "Pozice zmizí z portfolia. Obchody a dividendy zůstanou v uzavřených pozicích.",
+  "closeArchiveHint": "Pozice zmizí z portfolia. Obchody a dividendy zůstanou v uzavřených pozicích.",
   "resultCloseSuccess": "Pozice uzavřena a uložena",
-  "closedDelete":
-      "Trvale smazat obchody a dividendy této pozice? Akci nelze vrátit. Ostatní pozice a zálohy zůstanou beze změny.",
+  "closedDelete": "Trvale smazat obchody a dividendy této pozice? Akci nelze vrátit. Ostatní pozice a zálohy zůstanou beze změny.",
   "corporateSourceConflict":
       "Zdroje korporátní události si odporují. Před použitím poměru je ověřte.",
   "corporateLater": "Později",
@@ -131,12 +127,9 @@ const Map<String, String> stringsCs = {
   "corporateDue": "Účinné · Zkontrolujte",
   "corporateApply": "Potvrdit úpravu",
   "corporateHandled": "Již vyřízeno",
-  "corporateHint":
-      "Mění se jen počet akcií; celkové náklady zůstávají stejné. Ověřte poměr, datum účinnosti a zpracování zlomků brokerem. Veřejná data mohou být opožděná nebo neúplná.",
-  "corporateReview":
-      "Pozice byla opravena nebo historie není úplná. Nejdříve ji zkontrolujte, aby nedošlo ke dvojí úpravě.",
-  "corporateHandledHint":
-      "Označit jako vyřízené beze změny akcií či nákladů. Potvrďte, že pozice v aplikaci je správná a další přepočet není nutný.",
+  "corporateHint": "Mění se jen počet akcií; celkové náklady zůstávají stejné. Ověřte poměr, datum účinnosti a zpracování zlomků brokerem. Veřejná data mohou být opožděná nebo neúplná.",
+  "corporateReview": "Pozice byla opravena nebo historie není úplná. Nejdříve ji zkontrolujte, aby nedošlo ke dvojí úpravě.",
+  "corporateHandledHint": "Označit jako vyřízené beze změny akcií či nákladů. Potvrďte, že pozice v aplikaci je správná a další přepočet není nutný.",
   "corporateEffectiveDate": "Datum účinnosti",
 
   "imageTooLarge": "Obrázky mohou mít nejvýše 20 MB",
@@ -144,10 +137,8 @@ const Map<String, String> stringsCs = {
   "syncAccountChanged":
       "Váš účet iCloud se změnil. Synchronizace je pozastavena.",
   "syncUseAccount": "Synchronizovat s tímto účtem",
-  "syncAccountMergeWarning":
-      "Místní data budou sloučena s aktuálním účtem iCloud. Potvrďte, že účet patří vám.",
-  "syncTradeConflict":
-      "Souběžné obchody jsou v konfliktu. Před pokračováním zkontrolujte záznamy v části synchronizace a obnovení.",
+  "syncAccountMergeWarning": "Místní data budou sloučena s aktuálním účtem iCloud. Potvrďte, že účet patří vám.",
+  "syncTradeConflict": "Souběžné obchody jsou v konfliktu. Před pokračováním zkontrolujte záznamy v části synchronizace a obnovení.",
 
   "syncProfitHistory": "Historie zisků a ztrát",
   "syncDailyProfits": "Denní historie zisků a ztrát",
@@ -156,28 +147,22 @@ const Map<String, String> stringsCs = {
 
   "syncLastSuccess": "Poslední úspěšná synchronizace",
   "syncLastAttempt": "Poslední pokus",
-  "syncTimeHint":
-      "Časy označují ruční požadavky na tomto zařízení, nikoli přijetí dat na jiných zařízeních.",
+  "syncTimeHint": "Časy označují ruční požadavky na tomto zařízení, nikoli přijetí dat na jiných zařízeních.",
   "syncTimeUnavailable": "Časy synchronizace nejsou dostupné",
 
   "syncRetryAction": "Synchronizovat znovu",
-  "syncRetryDescription":
-      "Znovu připojte iCloud, odešlete místní změny a načtěte aktualizace z cloudu.",
-  "syncBackupDescription":
-      "Pokud místní data nelze přečíst, obnovte poslední úplné uložení této skupiny. Pozdější změny mohou být ztraceny; poškozený originál zůstane zachován.",
+  "syncRetryDescription": "Znovu připojte iCloud, odešlete místní změny a načtěte aktualizace z cloudu.",
+  "syncBackupDescription": "Pokud místní data nelze přečíst, obnovte poslední úplné uložení této skupiny. Pozdější změny mohou být ztraceny; poškozený originál zůstane zachován.",
   "syncRestoreAction": "Obnovit tuto verzi",
-  "syncRestoreDescription":
-      "Obnovte pouze tento záznam na zvolenou verzi. Ostatní záznamy se nezmění a uchované verze zůstanou.",
+  "syncRestoreDescription": "Obnovte pouze tento záznam na zvolenou verzi. Ostatní záznamy se nezmění a uchované verze zůstanou.",
   "syncRestoreDone": "Obnoveno",
-  "syncRetryDone":
-      "Požadavek synchronizace dokončen. Ověřte přijetí na ostatních zařízeních.",
+  "syncRetryDone": "Požadavek synchronizace dokončen. Ověřte přijetí na ostatních zařízeních.",
   "syncHoldingDetails": "Údaje o akciích",
   "syncTrades": "Aktivita akcií",
   "syncCategories": "Kategorie aktiv",
   "syncRecordType": "Typ aktivity",
 
-  "syncStockRecoveryNotice":
-      "Údaje o akciích a související záznamy se obnovují samostatně. Součty se přepočítají z obnovených dat.",
+  "syncStockRecoveryNotice": "Údaje o akciích a související záznamy se obnovují samostatně. Součty se přepočítají z obnovených dat.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synchronizace a obnova",
   "syncVersions": "Uložené konfliktní verze",
@@ -255,10 +240,8 @@ const Map<String, String> stringsCs = {
   "sectionOther": "Jiné",
   "syncSettingsLabel": "Synchronizace iCloud",
   "syncItemSettings": "Nastavení",
-  "syncScope":
-      "Nastavení soukromí a připomínky splatnosti zůstávají na tomto zařízení. Přihlašovací údaje burzy jsou uložené v systémové Klíčence. Jejich synchronizaci mezi zařízeními řídí systémové nastavení Klíčenky na iCloudu, nezávisle na tomto přepínači.",
-  "syncPrivacyNote":
-      "Bez synchronizace zůstávají údaje o aktivech jen v tomto zařízení. Servery vývojáře je neukládají.",
+  "syncScope": "Nastavení soukromí a připomínky splatnosti zůstávají na tomto zařízení. Přihlašovací údaje burzy jsou uložené v systémové Klíčence. Jejich synchronizaci mezi zařízeními řídí systémové nastavení Klíčenky na iCloudu, nezávisle na tomto přepínači.",
+  "syncPrivacyNote": "Bez synchronizace zůstávají údaje o aktivech jen v tomto zařízení. Servery vývojáře je neukládají.",
   "sortLabel": "Výchozí řazení",
   "sortByProfit": "Seřadit podle investičního zisku",
   "sortByHoldings": "Podle hodnoty držených akcií",
@@ -304,10 +287,8 @@ const Map<String, String> stringsCs = {
   "licenseDescWorkmanager": "Plánování úloh na pozadí",
   "dataSourceDescEastMoney": "Vyhledávání akcií / vyhledávání kódu",
   "dataSourceDescTencent": "Citace / změna v reálném čase",
-  "dataSourceDescYahoo":
-      "Londýnské nabídky / záložní nabídky pro Japonsko, Koreu a OTC (mohou být zpožděny)",
-  "dataSourceDescStockLogos":
-      "Firemní loga; Pekingské akcie se mohou vrátit zpět na webové stránky společnosti",
+  "dataSourceDescYahoo": "Londýnské nabídky / záložní nabídky pro Japonsko, Koreu a OTC (mohou být zpožděny)",
+  "dataSourceDescStockLogos": "Firemní loga; Pekingské akcie se mohou vrátit zpět na webové stránky společnosti",
   "dataSourceDescExchangeRate": "Údaje o směnných kurzech",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
@@ -315,8 +296,7 @@ const Map<String, String> stringsCs = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Celková aktiva",
   "assetTodayProfit": "Dnešní zisk/ztráta",
-  "assetTodayProfitHelp":
-      "Dnešní výsledek je výsledek držených akcií bez kumulovaných účetních rozdílů z oprav pozic, snížený o základ obchodního dne v 9:00 východního času USA. Základ používá stejný výpočet a zohledňuje americký letní čas.",
+  "assetTodayProfitHelp": "Dnešní výsledek je výsledek držených akcií bez kumulovaných účetních rozdílů z oprav pozic, snížený o základ obchodního dne v 9:00 východního času USA. Základ používá stejný výpočet a zohledňuje americký letní čas.",
   "assetTotalCost": "Tržní hodnota",
   "assetTotalProfit": "Zisk a ztráta držených pozic",
   "assetTotalDividends": "Dividendy",
@@ -333,22 +313,17 @@ const Map<String, String> stringsCs = {
   "assetSelectCurrency": "Vyberte možnost Měna",
   "assetTotalCostHelp": "Aktuální cena za akcii × držené akcie",
   "assetTotalRealizedPL": "Realizovaný zisk/ztráta",
-  "assetTotalProfitHelp":
-      "Zisk a ztráta držených pozic = tržní hodnota držených pozic − náklady na držbu. Náklady na držbu jsou nákupní náklady včetně poplatků po odečtení čistých výnosů z prodeje a zohlednění oprav pozic. Zahrnuje pouze stále držené akcie včetně zisků a ztrát z jejich částečných prodejů.",
-  "assetTotalAssetsHelp":
-      "Akciová aktiva odpovídají tržní hodnotě aktuálně držených akcií. Čisté příjmy z minulých prodejů se k současným aktivům nepřičítají. Zbývající hotovost evidujte samostatně na stránce Aktiva.",
-  "assetOverallAssetsHelp":
-      "Celková aktiva = tržní hodnota držených akcií + hodnota kryptoměn + zůstatky ostatních aktiv, přepočtené do vybrané měny. Dividendy a výnosy z prodeje se nepřičítají zvlášť. Pokud jsou evidovány jako hotovost, jsou zahrnuty v zůstatcích aktiv.",
-  "assetTotalDividendsHelp":
-      "Přijaté dividendy po zdanění z otevřených pozic. Po úplném prodeji a opětovném nákupu se částka sčítá od začátku. Procento je součet dělený aktuální tržní hodnotou všech pozic bez přepočtu na rok.",
+  "assetTotalProfitHelp": "Zisk a ztráta držených pozic = tržní hodnota držených pozic − náklady na držbu. Náklady na držbu jsou nákupní náklady včetně poplatků po odečtení čistých výnosů z prodeje a zohlednění oprav pozic. Zahrnuje pouze stále držené akcie včetně zisků a ztrát z jejich částečných prodejů.",
+  "assetTotalAssetsHelp": "Akciová aktiva odpovídají tržní hodnotě aktuálně držených akcií. Čisté příjmy z minulých prodejů se k současným aktivům nepřičítají. Zbývající hotovost evidujte samostatně na stránce Aktiva.",
+  "assetOverallAssetsHelp": "Celková aktiva = tržní hodnota držených akcií + hodnota kryptoměn + zůstatky ostatních aktiv, přepočtené do vybrané měny. Dividendy a výnosy z prodeje se nepřičítají zvlášť. Pokud jsou evidovány jako hotovost, jsou zahrnuty v zůstatcích aktiv.",
+  "assetTotalDividendsHelp": "Přijaté dividendy po zdanění z otevřených pozic. Po úplném prodeji a opětovném nákupu se částka sčítá od začátku. Procento je součet dělený aktuální tržní hodnotou všech pozic bez přepočtu na rok.",
   "assetTotalSellAmount": "Čisté příjmy z prodeje",
   "assetCostDetailLabel": "Náklady na držbu",
   "assetFloatProfitLabel": "Zisk a ztráta držených pozic",
   "assetAfterTaxDividendsLabel": "Dividendy po zdanění",
   "assetDividendRateLabel": "Kumulativní dividendový poměr",
   "assetPositionRatioLabel": "Alokace aktiv",
-  "assetPositionRatioHelp":
-      "Hodnota každé kategorie aktiv / celková aktiva; zásoby zahrnují pouze současné držby",
+  "assetPositionRatioHelp": "Hodnota každé kategorie aktiv / celková aktiva; zásoby zahrnují pouze současné držby",
   "marketAll": "všechny",
   "marketUS": "USA",
   "marketNASDAQ": "NASDAQ",
@@ -419,11 +394,9 @@ const Map<String, String> stringsCs = {
   "editReduceSharesHint": "Zadejte akcie ke snížení",
   "editInvalidInput": "Zadejte platný počet akcií a cenu",
   "editOverflow": "Nelze snížit více akcií, než kolik drží",
-  "deleteConfirmContent":
-      "Tato pozice a všechny její obchody a dividendy budou trvale smazány. Akci nelze vrátit.",
+  "deleteConfirmContent": "Tato pozice a všechny její obchody a dividendy budou trvale smazány. Akci nelze vrátit.",
   "stockDeleteImpact": "V přehledech {reports} se tyto údaje už nezapočítají.",
-  "stockDeleteKeepHistory":
-      "Pokud jste prodali všechny akcie, zvolte „{path}“ a záznamy zůstanou zachovány.",
+  "stockDeleteKeepHistory": "Pokud jste prodali všechny akcie, zvolte „{path}“ a záznamy zůstanou zachovány.",
   "dividendAddTitle": "Zapsat dividendu",
   "dividendTitle": "Dividenda",
   "dividendDateLabel": "Datum dividendy",
@@ -466,13 +439,11 @@ const Map<String, String> stringsCs = {
   "recordsEmptyDivHint":
       "Otevřete kartu akcie a výběrem {action} přidejte dividendu",
   "profitResetToday": "Vynulovat dnešní graf",
-  "profitResetTodayHint":
-      "Smažte dnešní body a začněte počítat dnešní výsledek od nuly podle aktuální hodnoty. Předchozí dny a obchody zůstanou zachovány. Změna se synchronizuje.",
+  "profitResetTodayHint": "Smažte dnešní body a začněte počítat dnešní výsledek od nuly podle aktuální hodnoty. Předchozí dny a obchody zůstanou zachovány. Změna se synchronizuje.",
   "profitSelectPointHint":
       "Klepnutím nebo tažením v grafu vyberte bod, který chcete smazat",
   "profitRemovePoint": "Smazat vybraný bod",
-  "profitRemovePointHint":
-      "Smaže se pouze tento bod. Počáteční hodnota dne a ostatní body zůstanou zachovány. Změna se synchronizuje.",
+  "profitRemovePointHint": "Smaže se pouze tento bod. Počáteční hodnota dne a ostatní body zůstanou zachovány. Změna se synchronizuje.",
   "profitNoData": "Žádná data",
   "filterMarketTitle": "Trh filtrů",
   "dragBetweenCategoriesHint": "Přetáhněte mezi záhlavími kategorií",
@@ -485,12 +456,10 @@ const Map<String, String> stringsCs = {
   "recordsOpTotalCost": "Celkové náklady",
   "recordsDeleteOpConfirm": "Smazat tento záznam operace?",
   "recordsDeleteDivConfirm": "Smazat tento záznam o dividendě?",
-  "recordsDeleteHint":
-      "Záznamy o otevření, navýšení, snížení, uzavření a opravě pozice nelze upravit ani smazat.",
+  "recordsDeleteHint": "Záznamy o otevření, navýšení, snížení, uzavření a opravě pozice nelze upravit ani smazat.",
   "recordsDivDeleteHint":
       "Klepnutím upravíte, přejetím doleva smažete. {impact}",
-  "recordsDivDeleteImpact":
-      "Smazaný záznam o dividendě nelze obnovit. Příjmy z dividend v části „{analysis}“ se přepočítají.",
+  "recordsDivDeleteImpact": "Smazaný záznam o dividendě nelze obnovit. Příjmy z dividend v části „{analysis}“ se přepočítají.",
   "recordsFormulaLabel": "Vzorec",
   "recordsOpLabel": "Hodnota",
   "recordsDivLabel": "Dividendu",
@@ -647,8 +616,7 @@ const Map<String, String> stringsCs = {
   "backupImport": "Importovat data",
   "backupExportDesc":
       "Exportujte všechny pozice, záznamy a nastavení jako soubor JSON",
-  "backupImportDesc":
-      "Obnovení z JSON přepíše aktuální data. Import pozic vynuluje dnešní graf.",
+  "backupImportDesc": "Obnovení z JSON přepíše aktuální data. Import pozic vynuluje dnešní graf.",
   "backupExportSuccess": "Export byl úspěšný",
   "backupImportSuccess": "Import byl úspěšný",
   "backupImportConfirm": "Import přepíše všechna aktuální data. Pokračovat?",
@@ -671,14 +639,12 @@ const Map<String, String> stringsCs = {
   "fileBrowserEmpty": "Prázdný adresář",
   "fileBrowserFileName": "Název souboru",
   "fileBrowserSave": "Uložit",
-  'backupInvalidFileName':
-      "Zvolte jiný název záložního souboru. Interní soubory aplikace jsou chráněné.",
+  'backupInvalidFileName': "Zvolte jiný název záložního souboru. Interní soubory aplikace jsou chráněné.",
   "fileBrowserSaveFail": "Uložení se nezdařilo",
   "fileBrowserImportConfirm": "Importovat",
   "cryptoAccountEquity": "Vlastní kapitál účtu",
   "cryptoBinanceOnly": "V současné době je podporován pouze Binance",
-  "cryptoRiskTestPassed":
-      "Dotazy na účet prošly. Zjištěna povolení k obchodování; vzít na vědomí riziko před přidáním.",
+  "cryptoRiskTestPassed": "Dotazy na účet prošly. Zjištěna povolení k obchodování; vzít na vědomí riziko před přidáním.",
   "cryptoBreakdownLead": "olovo",
   "cryptoBreakdownFutures": "Budoucnosti",
   "cryptoBreakdownSpot": "Spot",
@@ -702,29 +668,24 @@ const Map<String, String> stringsCs = {
   "cryptoUS": "USA / Austrálie",
   "cryptoEU": "EHP",
   "cryptoNotes": "Před připojením",
-  "cryptoNotesBody":
-      "Vždy preferujte vyhrazený klíč API pouze pro čtení. Zakázat obchodování, výběry a převody. Klíče umožňující obchodování s sebou nesou riziko ztráty aktiv; starat se. Stále je lze přidat po úspěšném testu a uznání rizika. Tato aplikace pouze dotazuje data a nikdy neobchoduje. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Zkontrolujte omezení IP. Hodnoty mincí používají referenční tržní ceny a směnné kurzy Coinbase; fiat částky používají směnné kurzy aplikace. Odhady jsou pouze orientační.",
-  "cryptoAcknowledge":
-      "Přečetl jsem si poznámky, rozumím tomu, že preferovány jsou klíče pouze pro čtení, a deaktivoval jsem výběry a převody",
+  "cryptoNotesBody": "Vždy preferujte vyhrazený klíč API pouze pro čtení. Zakázat obchodování, výběry a převody. Klíče umožňující obchodování s sebou nesou riziko ztráty aktiv; starat se. Stále je lze přidat po úspěšném testu a uznání rizika. Tato aplikace pouze dotazuje data a nikdy neobchoduje. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Zkontrolujte omezení IP. Hodnoty mincí používají referenční tržní ceny a směnné kurzy Coinbase; fiat částky používají směnné kurzy aplikace. Odhady jsou pouze orientační.",
+  "cryptoAcknowledge": "Přečetl jsem si poznámky, rozumím tomu, že preferovány jsou klíče pouze pro čtení, a deaktivoval jsem výběry a převody",
   "cryptoTest": "Test připojení",
   "cryptoTesting": "Ověřování účtu a oprávnění…",
   "cryptoTestPassed":
       "Dotazy na účet a kontroly oprávnění dokončeny. Připraveno k přidání.",
   "cryptoSave": "Přidat připojení",
   "cryptoRemove": "Odstraňte připojení",
-  "cryptoRemoveConfirm":
-      "Odstranit toto připojení a jeho údaje z Klíčenky na iCloudu? Odstranění se synchronizuje s dalšími zařízeními a neovlivní váš účet na burze.",
+  "cryptoRemoveConfirm": "Odstranit toto připojení a jeho údaje z Klíčenky na iCloudu? Odstranění se synchronizuje s dalšími zařízeními a neovlivní váš účet na burze.",
   "cryptoCancel": "Zrušit",
   "cryptoEmpty": "Není připojena žádná ústředna",
-  "cryptoEmptyHint":
-      "Chcete-li zobrazit položky, přidejte API pouze pro čtení. Zatažením dolů obnovte.",
+  "cryptoEmptyHint": "Chcete-li zobrazit položky, přidejte API pouze pro čtení. Zatažením dolů obnovte.",
   "cryptoNoBalances": "Žádné podklady k zobrazení",
   "cryptoNoPositions": "Žádné futures pozice k zobrazení",
   "cryptoNoTime": "Dosud nesynchronizováno",
   "cryptoUpdated": "Aktualizováno {time}",
   "cryptoIncomplete": "Neúplné ocenění",
-  "cryptoRefreshHint":
-      "Obnovuje se každých 5 minut, když je aplikace v popředí. Zatažením dolů okamžitě obnovíte. Data aktiv se uchovávají pouze pro aktuální relaci a neukládají se do tohoto zařízení.",
+  "cryptoRefreshHint": "Obnovuje se každých 5 minut, když je aplikace v popředí. Zatažením dolů okamžitě obnovíte. Data aktiv se uchovávají pouze pro aktuální relaci a neukládají se do tohoto zařízení.",
   "cryptoUnknown": "Není oceněn",
   "cryptoAvailable": "Disponibilní zůstatek",
   "cryptoFrozen": "Uzamčený zůstatek",
@@ -746,30 +707,18 @@ const Map<String, String> stringsCs = {
   "cryptoLeadEquity": "Účet vedoucího obchodníka",
   "cryptoCopyEquity": "Účet kopírování obchodů",
   "cryptoScope": "Pokrytí účtu",
-  "cryptoScopeBinance":
-      "Synchronizuje spotové zůstatky, akcie a pozice USD-M a COIN-M. Žádné objednávky ani úpravy aktiv. Přidejte portfolia potenciálních zákazníků samostatně pomocí odpovídajícího typu a API. Doporučují se klíče pouze pro čtení; povolení k obchodování spouští varování před rizikem. Portfolia sledujících, financování, výdělky, marže a další podúčty jsou mimo pokrytí.",
-  "cryptoScopeOkx":
-      "Čte jmění a pozice běžného obchodního účtu, včetně prostředků pro vedení/kopie vrácených v rámci něj, započítané jednou. Financování, Výdělky a další podúčty jsou mimo pokrytí.",
-  "cryptoScopeBybit":
-      "Globální jednotné obchodování a kopírování množství akcií/coinů vrácených přehledem aktiv. Připojte samostatný účet hlavního obchodníka pomocí vlastního klíče API. Kopírování podrobností o pozici portfolia nemusí být k dispozici.",
-  "cryptoNoticeUnified":
-      "Unified equity již zahrnuje kolaterál a deriváty P&L. Řádky zůstatku a pozice jsou informativní a znovu se nepřidávají.",
-  "cryptoNoticeCopyUnavailable":
-      "Kopírování obchodního dotazu se nezdařilo nebo není podporováno; tato aktiva v ocenění chybí.",
-  "cryptoNoticeCopyPositions":
-      "Copy trading využívá burzovně vykazovaný kapitál; nedostupné detaily pozice portfolia neznamenají nulové pozice.",
-  "cryptoErrorReadOnly":
-      "Je vyžadován přístup ke čtení. Deaktivujte výběry a převody a poté znovu otestujte.",
-  "cryptoErrorNetwork":
-      "Účet nelze číst. Zkontrolujte síť, oprávnění API, registrační region a seznam povolených IP.",
-  "cryptoErrorNetworkConnection":
-      "Nelze se připojit k ústředně. Zkontrolujte nastavení sítě nebo proxy a zkuste to znovu.",
-  "cryptoErrorNetworkTls":
-      "Zabezpečené připojení se nezdařilo. Zkontrolujte hodiny zařízení a síťové certifikáty a zkuste to znovu.",
-  "cryptoErrorBinanceAccess":
-      "Binance odmítl požadavek API. Zkontrolujte klíč API, oprávnění ke čtení a seznam povolených IP adres.",
-  "cryptoErrorBinanceTime":
-      "Hodiny zařízení se liší od času serveru Binance. Opravte to a zkuste to znovu.",
+  "cryptoScopeBinance": "Synchronizuje spotové zůstatky, akcie a pozice USD-M a COIN-M. Žádné objednávky ani úpravy aktiv. Přidejte portfolia potenciálních zákazníků samostatně pomocí odpovídajícího typu a API. Doporučují se klíče pouze pro čtení; povolení k obchodování spouští varování před rizikem. Portfolia sledujících, financování, výdělky, marže a další podúčty jsou mimo pokrytí.",
+  "cryptoScopeOkx": "Čte jmění a pozice běžného obchodního účtu, včetně prostředků pro vedení/kopie vrácených v rámci něj, započítané jednou. Financování, Výdělky a další podúčty jsou mimo pokrytí.",
+  "cryptoScopeBybit": "Globální jednotné obchodování a kopírování množství akcií/coinů vrácených přehledem aktiv. Připojte samostatný účet hlavního obchodníka pomocí vlastního klíče API. Kopírování podrobností o pozici portfolia nemusí být k dispozici.",
+  "cryptoNoticeUnified": "Unified equity již zahrnuje kolaterál a deriváty P&L. Řádky zůstatku a pozice jsou informativní a znovu se nepřidávají.",
+  "cryptoNoticeCopyUnavailable": "Kopírování obchodního dotazu se nezdařilo nebo není podporováno; tato aktiva v ocenění chybí.",
+  "cryptoNoticeCopyPositions": "Copy trading využívá burzovně vykazovaný kapitál; nedostupné detaily pozice portfolia neznamenají nulové pozice.",
+  "cryptoErrorReadOnly": "Je vyžadován přístup ke čtení. Deaktivujte výběry a převody a poté znovu otestujte.",
+  "cryptoErrorNetwork": "Účet nelze číst. Zkontrolujte síť, oprávnění API, registrační region a seznam povolených IP.",
+  "cryptoErrorNetworkConnection": "Nelze se připojit k ústředně. Zkontrolujte nastavení sítě nebo proxy a zkuste to znovu.",
+  "cryptoErrorNetworkTls": "Zabezpečené připojení se nezdařilo. Zkontrolujte hodiny zařízení a síťové certifikáty a zkuste to znovu.",
+  "cryptoErrorBinanceAccess": "Binance odmítl požadavek API. Zkontrolujte klíč API, oprávnění ke čtení a seznam povolených IP adres.",
+  "cryptoErrorBinanceTime": "Hodiny zařízení se liší od času serveru Binance. Opravte to a zkuste to znovu.",
   "cryptoErrorBinanceSignature":
       "Podpis API zamítnut. Zkontrolujte tajný kód API a zkuste to znovu.",
   "cryptoStagePermissions": "Kontrola povolení",
@@ -777,19 +726,16 @@ const Map<String, String> stringsCs = {
   "cryptoStageUsdm": "Budoucnosti USD-M",
   "cryptoStageCoinm": "Budoucnosti COIN-M",
   "cryptoErrorTimeout": "Časový limit požadavku vypršel. Zkuste to znovu.",
-  "cryptoErrorResponse":
-      "Neúplná odpověď výměny. Stále se zobrazuje poslední úspěšný výsledek z této relace.",
+  "cryptoErrorResponse": "Neúplná odpověď výměny. Stále se zobrazuje poslední úspěšný výsledek z této relace.",
   "cryptoErrorDuplicate": "Tento burzovní účet je již připojen.",
   "cryptoErrorDuplicateCredentials":
       "Tento klíč a tajemství API již byly přidány.",
   "cryptoErrorRetest":
       "Platnost výsledku testu vypršela. Otestujte připojení znovu.",
-  "cryptoErrorStorage":
-      "Zabezpečené úložiště není k dispozici. Odemkněte toto zařízení a zkuste to znovu.",
+  "cryptoErrorStorage": "Zabezpečené úložiště není k dispozici. Odemkněte toto zařízení a zkuste to znovu.",
   "cryptoErrorAccountChanged":
       "Identita účtu změněna. Odeberte a znovu připojte.",
-  "cryptoErrorFuturesUnavailable":
-      "Nelze číst termínovaný účet. Zkontrolujte aktivaci účtu, oprávnění ke čtení API a omezení IP.",
+  "cryptoErrorFuturesUnavailable": "Nelze číst termínovaný účet. Zkontrolujte aktivaci účtu, oprávnění ke čtení API a omezení IP.",
   "cryptoRequired": "Povinné",
   "cryptoCredentialsChanged": "Pověření změněno. Otestujte znovu.",
   "cryptoPartial":
@@ -797,40 +743,28 @@ const Map<String, String> stringsCs = {
   "cryptoRefresh": "Obnovit",
   "cryptoAccountRole": "Účel účtu",
   "cryptoRegularAccount": "Běžný účet",
-  "cryptoScopeBinanceLead":
-      "Používá odpovídající Futures lead API k synchronizaci zůstatku USDT peněženky, vlastního kapitálu, nerealizovaných P&L a pozic. Přidejte každé portfolio samostatně. Žádné Spot nebo COIN-M dotazy. Doporučují se klíče pouze pro čtení; obchodní oprávnění vyžadují před přidáním uznání rizika.",
-  "cryptoPermissionUnverified":
-      "Oprávnění API se nepodařilo ověřit. Zkontrolujte nastavení API a před přidáním znovu otestujte.",
-  "cryptoTestPassedUnverified":
-      "Oprávnění API se nepodařilo ověřit. Zkontrolujte nastavení API a před přidáním znovu otestujte.",
+  "cryptoScopeBinanceLead": "Používá odpovídající Futures lead API k synchronizaci zůstatku USDT peněženky, vlastního kapitálu, nerealizovaných P&L a pozic. Přidejte každé portfolio samostatně. Žádné Spot nebo COIN-M dotazy. Doporučují se klíče pouze pro čtení; obchodní oprávnění vyžadují před přidáním uznání rizika.",
+  "cryptoPermissionUnverified": "Oprávnění API se nepodařilo ověřit. Zkontrolujte nastavení API a před přidáním znovu otestujte.",
+  "cryptoTestPassedUnverified": "Oprávnění API se nepodařilo ověřit. Zkontrolujte nastavení API a před přidáním znovu otestujte.",
   "cryptoWalletBalance": "Zůstatek v peněžence",
-  "cryptoBinanceCopyUnsupported":
-      "Aktiva portfolia následovníků Binance nejsou dostupná prostřednictvím podporovaného API. Pro hlavní portfolio vyberte účet hlavního obchodníka, vyberte Spot nebo Futures a použijte jeho vyhrazený klíč portfolia API.",
+  "cryptoBinanceCopyUnsupported": "Aktiva portfolia následovníků Binance nejsou dostupná prostřednictvím podporovaného API. Pro hlavní portfolio vyberte účet hlavního obchodníka, vyberte Spot nebo Futures a použijte jeho vyhrazený klíč portfolia API.",
   "cryptoLeadMarket": "Typ portfolia vedoucího obchodníka",
   "cryptoSpotLead": "Spotové portfolio vedoucího obchodníka",
   "cryptoFuturesLead": "Futures portfolio vedoucího obchodníka",
-  "cryptoLeadAcknowledge":
-      "Zkontroloval jsem portfolio a poznámky, pochopil jsem, že preferovány jsou klíče pouze pro čtení, a zakázal jsem výběry a převody",
-  "cryptoLeadNotesBody":
-      "Pro odpovídající portfolio leadů vždy upřednostňujte API pouze pro čtení. Přidejte Spot a Futures samostatně. Některé vyhrazené klíče mají povolení k obchodování, což s sebou nese riziko ztráty aktiv; starat se. Stále je lze přidat po úspěšném testu a uznání rizika. Zakažte obchodování, kde je to možné, a deaktivujte výběry a převody. Tato aplikace pouze dotazuje data a nikdy neobchoduje. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Hodnoty mincí používají referenční ceny a směnné kurzy Coinbase; fiat částky používají směnné kurzy aplikace.",
-  "cryptoScopeBinanceSpotLead":
-      "Používá odpovídající bodové vedení API k synchronizaci dostupných, uzamčených a celkových množství a odhadovaných hodnot. Přidejte každé portfolio samostatně. Žádné dotazy na futures, základ nákladů nebo nerealizovaný Spot P&L. Doporučují se klíče pouze pro čtení; obchodní oprávnění vyžadují před přidáním uznání rizika.",
-  "cryptoLeadTradingPermission":
-      "Buďte opatrní: tento klíč API má obchodní oprávnění a nese riziko ztráty aktiv. Pokud je to možné, zakažte obchodování. Uvědomte si riziko a pokračujte v přidávání. Tato aplikace pouze dotazuje data a nikdy neobchoduje.",
-  "cryptoLeadTestPassed":
-      "Dotazy na portfolio potenciálních zákazníků a kontroly oprávnění dokončeny. Připraveno k přidání.",
-  "cryptoSpotLeadNoContracts":
-      "Spotová hlavní portfolia nemají žádné futures pozice. Prohlédněte si držbu v části Spot / zůstatky mincí.",
+  "cryptoLeadAcknowledge": "Zkontroloval jsem portfolio a poznámky, pochopil jsem, že preferovány jsou klíče pouze pro čtení, a zakázal jsem výběry a převody",
+  "cryptoLeadNotesBody": "Pro odpovídající portfolio leadů vždy upřednostňujte API pouze pro čtení. Přidejte Spot a Futures samostatně. Některé vyhrazené klíče mají povolení k obchodování, což s sebou nese riziko ztráty aktiv; starat se. Stále je lze přidat po úspěšném testu a uznání rizika. Zakažte obchodování, kde je to možné, a deaktivujte výběry a převody. Tato aplikace pouze dotazuje data a nikdy neobchoduje. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Hodnoty mincí používají referenční ceny a směnné kurzy Coinbase; fiat částky používají směnné kurzy aplikace.",
+  "cryptoScopeBinanceSpotLead": "Používá odpovídající bodové vedení API k synchronizaci dostupných, uzamčených a celkových množství a odhadovaných hodnot. Přidejte každé portfolio samostatně. Žádné dotazy na futures, základ nákladů nebo nerealizovaný Spot P&L. Doporučují se klíče pouze pro čtení; obchodní oprávnění vyžadují před přidáním uznání rizika.",
+  "cryptoLeadTradingPermission": "Buďte opatrní: tento klíč API má obchodní oprávnění a nese riziko ztráty aktiv. Pokud je to možné, zakažte obchodování. Uvědomte si riziko a pokračujte v přidávání. Tato aplikace pouze dotazuje data a nikdy neobchoduje.",
+  "cryptoLeadTestPassed": "Dotazy na portfolio potenciálních zákazníků a kontroly oprávnění dokončeny. Připraveno k přidání.",
+  "cryptoSpotLeadNoContracts": "Spotová hlavní portfolia nemají žádné futures pozice. Prohlédněte si držbu v části Spot / zůstatky mincí.",
   "proView": "Zobrazit Pro",
   "proActive": "Pro odemčeno",
   "proFree": "Zdarma",
   "proLegacy": "děkuji! Váš stávající účet má doživotní Pro.",
   "proLifetimeActive": "Doživotní Pro odemčeno",
   "proSubscriptionActive": "Předplatné Pro je aktivní",
-  "proFeatures":
-      "Pro: Neomezený majetek (Akcie / Aktiva) · Krypto účty · Import a export · Vlastní akcie",
-  "proFreeLimits":
-      "Zdarma: až 3 akcie a 3 typy majetku s až 3 záznamy na typ. Stávající data jsou uchována, když předplatné vyprší.",
+  "proFeatures": "Pro: Neomezený majetek (Akcie / Aktiva) · Krypto účty · Import a export · Vlastní akcie",
+  "proFreeLimits": "Zdarma: až 3 akcie a 3 typy majetku s až 3 záznamy na typ. Stávající data jsou uchována, když předplatné vyprší.",
   "proMonthly": "Měsíčně · automaticky se obnovuje každý měsíc",
   "proYearly": "Roční · každý rok se automaticky obnovuje",
   "proLifetime": "Doživotní · jednorázový nákup",
@@ -841,8 +775,7 @@ const Map<String, String> stringsCs = {
   "proPrivacy": "Zásady ochrany osobních údajů",
   "privacySection": "soukromí",
   "privacyBiometricLock": "Zámek Face ID / Touch ID",
-  "privacyBiometricHint":
-      "Ověřit při startu a při návratu; přístupový kód zařízení může obnovit přístup",
+  "privacyBiometricHint": "Ověřit při startu a při návratu; přístupový kód zařízení může obnovit přístup",
   "privacyHideAmounts": "Skrýt částky",
   "privacyShowAmounts": "Zobrazit částky",
   "privacyHideHint": "Skryjte částky v aktivech, držbách a výdělcích",
@@ -851,28 +784,21 @@ const Map<String, String> stringsCs = {
   "privacyUnlock": "Odemknout",
   "privacyUnavailable":
       "Nejprve nastavte Face ID nebo Touch ID v nastavení zařízení",
-  "privacyAuthFailed":
-      "Ověřování nebylo dokončeno. Zkuste to znovu nebo použijte přístupový kód zařízení.",
+  "privacyAuthFailed": "Ověřování nebylo dokončeno. Zkuste to znovu nebo použijte přístupový kód zařízení.",
   "privacyAuthCanceled": "Autentizace zrušena; zámek nebyl povolen",
   "privacySaveFailed":
       "Nastavení ochrany osobních údajů nelze uložit. Zkuste to znovu.",
-  "proRenewalTerms":
-      "Měsíční a roční plány se automaticky obnovují, pokud nejsou zrušeny alespoň 24 hodin před koncem aktuálního období. Spravujte nebo zrušte v nastavení účtu App Store. Lifetime je jednorázový nákup bez obnovení.",
-  "proLifetimeWarning":
-      "Doživotní nákup automaticky nezruší stávající předplatné. Chcete-li se vyhnout dalším poplatkům, zrušte jej v části Správa předplatných.",
+  "proRenewalTerms": "Měsíční a roční plány se automaticky obnovují, pokud nejsou zrušeny alespoň 24 hodin před koncem aktuálního období. Spravujte nebo zrušte v nastavení účtu App Store. Lifetime je jednorázový nákup bez obnovení.",
+  "proLifetimeWarning": "Doživotní nákup automaticky nezruší stávající předplatné. Chcete-li se vyhnout dalším poplatkům, zrušte jej v části Správa předplatných.",
   "proNotConfigured":
       "Nákupy Pro zatím nejsou k dispozici. Zkuste to znovu později.",
-  "proLegacyUnverified":
-      "Stávající vlastnictví nebylo možné potvrdit, takže nákupy jsou dočasně zakázány. Připojte a obnovte nákupy.",
-  "proVerificationError":
-      "Nelze ověřit přístup. Připojte a obnovte nákupy. Vaše údaje jsou uchovávány.",
+  "proLegacyUnverified": "Stávající vlastnictví nebylo možné potvrdit, takže nákupy jsou dočasně zakázány. Připojte a obnovte nákupy.",
+  "proVerificationError": "Nelze ověřit přístup. Připojte a obnovte nákupy. Vaše údaje jsou uchovávány.",
   "proPurchaseError": "Nákup nebylo možné dokončit. Zkuste to prosím znovu.",
   "proPurchaseSuccess": "Pro je odemčeno",
-  "proPending":
-      "Nákup čeká na schválení. Přístup k aktualizacím automaticky po schválení.",
+  "proPending": "Nákup čeká na schválení. Přístup k aktualizacím automaticky po schválení.",
   "proNoPurchases": "Nebyl nalezen žádný přístup Pro k obnovení.",
-  "proNoPurchasesTesting":
-      "Nebyl nalezen žádný zkušební nákup. TestFlight nemůže ověřit dřívější placené stažení App Store. Veřejná verze zkontroluje vaši historii nákupů Apple pro přístup stávajícího vlastníka.",
+  "proNoPurchasesTesting": "Nebyl nalezen žádný zkušební nákup. TestFlight nemůže ověřit dřívější placené stažení App Store. Veřejná verze zkontroluje vaši historii nákupů Apple pro přístup stávajícího vlastníka.",
   "proLinkError": "Odkaz nelze otevřít. Zkuste to prosím znovu.",
   "proReasonStocks":
       "Byl dosažen limit 3 akcií. Odemkněte Pro pro přidání dalších.",
@@ -880,22 +806,16 @@ const Map<String, String> stringsCs = {
       "Dosáhli jste limitu 3 typů aktiv. Pro odemkne každý typ aktiva.",
   "proReasonAssetRecords":
       "Tento typ aktiv dosáhl 3 záznamů. Odemkněte Pro pro neomezené záznamy.",
-  "proReasonCrypto":
-      "Účty kryptoměn vyžadují Pro. Upgradujte, abyste se mohli připojit a zobrazit své účty Exchange.",
-  "proReasonBackup":
-      "Import a export vyžaduje Pro. Snadno zálohujte a přesouvejte data svých aktiv.",
+  "proReasonCrypto": "Účty kryptoměn vyžadují Pro. Upgradujte, abyste se mohli připojit a zobrazit své účty Exchange.",
+  "proReasonBackup": "Import a export vyžaduje Pro. Snadno zálohujte a přesouvejte data svých aktiv.",
   "proReasonCustom": "Vlastní akcie vyžadují Pro.",
   "proCryptoTitle": "Vaše kryptoměna na jednom místě",
-  "proCryptoDescription":
-      "Propojte své burzovní účty se iAssets Pro.\nZobrazte zůstatky, okamžitá aktiva a futures pozice.\n Přístup pouze k prohlížení. Žádné obchodování.",
-  "proLegacyHint":
-      "Stávající uživatelé obdrží doživotní Pro zdarma. Pro ověření klepněte na Obnovit.",
-  "proLegacyTestingHint":
-      "TestFlight nemůže ověřit dřívější placené stažení App Store. Obnovit zde obnoví pouze testovací nákupy Pro. Veřejná verze automaticky ověří přístup stávajícího vlastníka.",
+  "proCryptoDescription": "Propojte své burzovní účty se iAssets Pro.\nZobrazte zůstatky, okamžitá aktiva a futures pozice.\n Přístup pouze k prohlížení. Žádné obchodování.",
+  "proLegacyHint": "Stávající uživatelé obdrží doživotní Pro zdarma. Pro ověření klepněte na Obnovit.",
+  "proLegacyTestingHint": "TestFlight nemůže ověřit dřívější placené stažení App Store. Obnovit zde obnoví pouze testovací nákupy Pro. Veřejná verze automaticky ověří přístup stávajícího vlastníka.",
   "proRestoreShort": "Obnovit",
   "proHeroTitle": "Více aktiv.\nA jasnější obrázek.",
-  "proHeroSubtitle":
-      "Od akcií po krypto, sledování až po zálohy.\nOdemkněte nástroje pro svůj úplný finanční obraz.",
+  "proHeroSubtitle": "Od akcií po krypto, sledování až po zálohy.\nOdemkněte nástroje pro svůj úplný finanční obraz.",
   "proBenefitsHeading": "Vše pro vaše portfolio",
   "proBenefitUnlimited": "Neomezený majetek",
   "proBenefitUnlimitedDetail":
@@ -940,29 +860,24 @@ const Map<String, String> stringsCs = {
   "widgetIncomplete": "Nekompletní",
   "widgetEmpty": "Otevřete aplikaci pro aktualizaci",
   "widgetHidden": "Částky skryté",
-  "widgetDescription":
-      "Podívejte se na vaše celková aktiva, souhrn portfolia a čas aktualizace.",
+  "widgetDescription": "Podívejte se na vaše celková aktiva, souhrn portfolia a čas aktualizace.",
   "iosPhotoLibraryUsage":
       "Vyberte obrázek společnosti pro ručně přidaný sklad.",
   "iosFaceIDUsage": "Odemkněte iAssets a chraňte své finanční informace.",
-  "feedbackOpenSource":
-      "Tento software má otevřený zdrojový kód. Návrhy a problémy můžete hlásit na GitHubu.",
+  "feedbackOpenSource": "Tento software má otevřený zdrojový kód. Návrhy a problémy můžete hlásit na GitHubu.",
   "assetActions": "Akce",
   "depositRollover": "Obnovit jistinu i úrok",
-  "depositRolloverHint":
-      "Nová jistina je odhadovaná částka při splatnosti. Ověřte skutečnou částku banky. Potvrzení nahradí aktuální záznam.",
+  "depositRolloverHint": "Nová jistina je odhadovaná částka při splatnosti. Ověřte skutečnou částku banky. Potvrzení nahradí aktuální záznam.",
   "assetSaveFailed":
       "Uložení se nezdařilo. Původní záznam se nezměnil. Zkuste to znovu.",
   "depositAutoRenew": "Automatické obnovení",
-  "depositAutoRenewHint":
-      "Při splatnosti se jistina a úroky obnoví se stejnou sazbou a dobou. Zmeškaná obnovení se dopočítají při příštím otevření aplikace. Částky jsou odhady; ověřte je u banky.",
+  "depositAutoRenewHint": "Při splatnosti se jistina a úroky obnoví se stejnou sazbou a dobou. Zmeškaná obnovení se dopočítají při příštím otevření aplikace. Částky jsou odhady; ověřte je u banky.",
   "depositMaturityDate": "Splatnost {date}",
   "entryCurrentShares": "Aktuální počet akcií",
   "entryInvalidFee": "Zkontrolujte poplatek a částku obchodu.",
   "entryReferencePrice": "Použít referenční cenu",
   "entrySellAll": "Prodat vše",
-  "entryDividendSharesHint":
-      "Zadejte počet akcií, ze kterého byla tato dividenda vypočtena. Může se lišit od aktuálního počtu akcií.",
+  "entryDividendSharesHint": "Zadejte počet akcií, ze kterého byla tato dividenda vypočtena. Může se lišit od aktuálního počtu akcií.",
   "entryGrossDividend": "Hrubá dividenda",
   "entryTradeAmount": "Částka obchodu",
   "entryTax": "Srážková daň",
@@ -1024,8 +939,7 @@ const Map<String, String> stringsCs = {
   "positionAdjustmentStale": "Pozice se změnila. Otevřete formulář znovu.",
   "positionAdjustmentDeleteConfirm":
       "Smazání opravy přepočítá pozici ze zbývajících záznamů. Smazat?",
-  "positionPerformanceHint":
-      "Výsledek pozice používá opravené náklady. Grafy výnosů a dnešní výsledek nezahrnují účetní změny způsobené opravami pozice.",
+  "positionPerformanceHint": "Výsledek pozice používá opravené náklady. Grafy výnosů a dnešní výsledek nezahrnují účetní změny způsobené opravami pozice.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analýza",
@@ -1057,16 +971,11 @@ const Map<String, String> stringsCs = {
   "analysisSource": "Zdroj dat",
   "analysisRetrieved": "Načteno v",
   "analysisViewSource": "Zobrazit zdroj dat",
-  "analysisEstimateHelp":
-      "Pouze reference. Chybějící obchody nebo rozdělení akcií mohou změnit způsobilé akcie. Před zaúčtováním výplaty dividendy potvrďte akcie a daň.",
-  "analysisConfirmReceipt":
-      "V dalším formuláři potvrďte skutečné datum výplaty dividendy, měnu, akcie, daň a částku. Dokud neuložíte, nic se nezaznamená.",
-  "analysisDataNotice":
-      "Rozvrhy dividend třetích stran nejsou potvrzenými platbami. Jsou zobrazena pouze publikovaná data; budoucí dividendy se nepředpokládají.",
-  "analysisPartialData":
-      "* Částečný součet: chybějící částky, podíly nebo směnné kurzy jsou vyloučeny.",
-  "analysisSourceHelp":
-      "Některé zdroje jsou nedostupné nebo nepodporované. Chybějící harmonogram neznamená žádnou dividendu.",
+  "analysisEstimateHelp": "Pouze reference. Chybějící obchody nebo rozdělení akcií mohou změnit způsobilé akcie. Před zaúčtováním výplaty dividendy potvrďte akcie a daň.",
+  "analysisConfirmReceipt": "V dalším formuláři potvrďte skutečné datum výplaty dividendy, měnu, akcie, daň a částku. Dokud neuložíte, nic se nezaznamená.",
+  "analysisDataNotice": "Rozvrhy dividend třetích stran nejsou potvrzenými platbami. Jsou zobrazena pouze publikovaná data; budoucí dividendy se nepředpokládají.",
+  "analysisPartialData": "* Částečný součet: chybějící částky, podíly nebo směnné kurzy jsou vyloučeny.",
+  "analysisSourceHelp": "Některé zdroje jsou nedostupné nebo nepodporované. Chybějící harmonogram neznamená žádnou dividendu.",
   "analysisUnavailable": "Dočasně nedostupné",
   "analysisUnsupported": "Není podporováno",
   "analysisCached": "Data uložená v mezipaměti, obnovení se nezdařilo",
@@ -1076,14 +985,12 @@ const Map<String, String> stringsCs = {
       "Přidejte akcii na kartě Akcie a zobrazte její analýzu.",
   "analysisMonthly": "Měsíční příjem",
   "analysisContribution": "Příspěvek na dividendu",
-  "analysisCurrentRates":
-      "Cizí měny používají dostupné aktuální kurzy, nikoli historické kurzy k datu přijetí.",
+  "analysisCurrentRates": "Cizí měny používají dostupné aktuální kurzy, nikoli historické kurzy k datu přijetí.",
   "analysisConcentration": "Koncentrace hospodářství",
   "analysisMarketDistribution": "Alokace trhu",
   "analysisProfitBreakdown": "Komponenty zisku",
   "analysisFees": "Zaznamenané poplatky za obchodování",
-  "analysisHoldingsNotice":
-      "Pouze aktuální držby. Komponenty jsou zobrazeny samostatně a nelze je přičítat jako celkový výnos.",
+  "analysisHoldingsNotice": "Pouze aktuální držby. Komponenty jsou zobrazeny samostatně a nelze je přičítat jako celkový výnos.",
   "analysisPreviousMonth": "Předchozí měsíc",
   "analysisNextMonth": "Příští měsíc",
   "analysisToday": "dnes",
@@ -1100,8 +1007,7 @@ const Map<String, String> stringsCs = {
       "Skutečné datum přijetí dividendy nemůže být v budoucnosti.",
   "analysisUpcoming": "Nadcházející termíny",
   "dividendReceivedAmount": "Skutečná přijatá dividenda po zdanění",
-  "dividendReceivedHint":
-      "Volitelné. Místo vypočítané částky použijte skutečnou čistou dividendu makléře.",
+  "dividendReceivedHint": "Volitelné. Místo vypočítané částky použijte skutečnou čistou dividendu makléře.",
   'durationMonthsOne': '{m} měsíc',
   'durationMonthsTwo': '{m} měsíce',
   'durationMonthsFew': '{m} měsíce',

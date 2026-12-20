@@ -1,5 +1,7 @@
 import 'app_borders.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import 'app_colors.dart';
 import 'app_ui.dart';
 import '../../l10n/l10n.dart';
@@ -390,9 +392,8 @@ class _HomeActionsMenu extends StatelessWidget {
             onSettings!,
           ),
       ];
-      final textStyle = DefaultTextStyle.of(
-        context,
-      ).style.merge(TextStyles.bodyRegular);
+      final textStyle = DefaultTextStyle.of(context).style
+          .merge(TextStyles.bodyRegular);
       // 原生菜单默认按 56 点递增宽度；按最长文案计算，避免右侧多出空白。
       var textWidth = 0.0;
       for (final action in actions) {

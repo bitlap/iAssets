@@ -1,8 +1,10 @@
 import 'dart:convert';
+
 import 'package:assets/config/app_config.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/services/serde/converters.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../support/core_fixtures.dart';
 
 List<Map<String, dynamic>> wire(List<Map<String, dynamic>> value) =>

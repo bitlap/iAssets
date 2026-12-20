@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import 'app_colors.dart';
 import 'app_ui.dart';
 import 'form_sheet.dart';
@@ -35,9 +36,8 @@ class LocalizedDecimalInputFormatter extends TextInputFormatter {
       }
     }
     final normalized = digits.replaceAll(',', '.');
-    return RegExp(
-          allowNegative ? r'^-?\d*\.?\d*$' : r'^\d*\.?\d*$',
-        ).hasMatch(normalized)
+    return RegExp(allowNegative ? r'^-?\d*\.?\d*$' : r'^\d*\.?\d*$')
+            .hasMatch(normalized)
         ? newValue.copyWith(text: normalized)
         : oldValue;
   }

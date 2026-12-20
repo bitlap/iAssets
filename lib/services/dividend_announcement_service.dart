@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:decimal/decimal.dart';
 import 'package:http/http.dart' as http;
+
 import '../models/dividend_announcement.dart';
 import '../models/stock_model.dart';
 import '../utils/currency_util.dart';
@@ -792,9 +794,8 @@ class DividendAnnouncementService {
           item['ASSIGN_PROGRESS'] != '实施方案') {
         continue;
       }
-      final plan = RegExp(
-        r'^10派([0-9]+(?:\.[0-9]+)?)元$',
-      ).firstMatch(item['IMPL_PLAN_PROFILE']?.toString() ?? '');
+      final plan = RegExp(r'^10派([0-9]+(?:\.[0-9]+)?)元$')
+          .firstMatch(item['IMPL_PLAN_PROFILE']?.toString() ?? '');
       final amount = _perShare(plan?[1]);
       final ex = _date(item['EX_DIVIDEND_DATE']);
       final pay = _date(item['PAY_CASH_DATE']);
@@ -885,9 +886,8 @@ class DividendAnnouncementService {
       final description = row['PLAN_EXPLAIN'] as String?;
       if (hk) {
         // 多币种、实物分派和复杂方案不猜金额；保留方案原文供核验。
-        final match = RegExp(
-          r'^每股派(港币|人民币|美元|港元|美金)([\d.]+)元?$',
-        ).firstMatch(description ?? '');
+        final match = RegExp(r'^每股派(港币|人民币|美元|港元|美金)([\d.]+)元?$')
+            .firstMatch(description ?? '');
         if (match != null) {
           amount = _number(match[2]);
           currency = switch (match[1]) {

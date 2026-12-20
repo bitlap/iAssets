@@ -85,10 +85,8 @@ const Map<String, String> stringsDa = {
   "depositMaturityAmount": "Beløb ved udløb",
   "depositMonthlyEstimate": "Månedsestimat",
   "depositAtMaturity": "Renter ved udløb",
-  "depositIncomeNote":
-      "De samlede aktiver omfatter de anslåede renter for hele løbetiden på tidsindskud, der endnu ikke er udløbet. Banken fastsætter de faktiske renter.",
-  "depositIncomeHelp":
-      "Månedsgennemsnit = hovedstol × årlig rente ÷ 12. Påløbne renter anslås ud fra antal dage siden start.\n\nHver indskudsmåneds renter fordeles pr. dag på kalendermåneder. Det er ikke månedlige udbetalinger. Ved udløb vises alle renter uden hovedstol i udløbsmåneden.\n\nKun den aktuelle periode tæller. Efter fornyelse bruges den nye hovedstol. De samlede aktiver omfatter allerede det anslåede slutbeløb.",
+  "depositIncomeNote": "De samlede aktiver omfatter de anslåede renter for hele løbetiden på tidsindskud, der endnu ikke er udløbet. Banken fastsætter de faktiske renter.",
+  "depositIncomeHelp": "Månedsgennemsnit = hovedstol × årlig rente ÷ 12. Påløbne renter anslås ud fra antal dage siden start.\n\nHver indskudsmåneds renter fordeles pr. dag på kalendermåneder. Det er ikke månedlige udbetalinger. Ved udløb vises alle renter uden hovedstol i udløbsmåneden.\n\nKun den aktuelle periode tæller. Efter fornyelse bruges den nye hovedstol. De samlede aktiver omfatter allerede det anslåede slutbeløb.",
   "guideTitle": "Kom godt i gang",
   "guideStart": "Velkommen til iAssets",
   "guideSkip": "Spring over",
@@ -117,13 +115,10 @@ const Map<String, String> stringsDa = {
   "closedLegacy":
       "Data slettet i tidligere versioner kan ikke gendannes automatisk.",
   "confirmClose": "Luk positionen?",
-  "closeArchiveHint":
-      "Positionen fjernes fra beholdningen. Handler og udbytter gemmes under Lukkede positioner.",
+  "closeArchiveHint": "Positionen fjernes fra beholdningen. Handler og udbytter gemmes under Lukkede positioner.",
   "resultCloseSuccess": "Position lukket og gemt",
-  "closedDelete":
-      "Slet alle handler og udbytter for denne position permanent? Handlingen kan ikke fortrydes. Andre positioner og sikkerhedskopier påvirkes ikke.",
-  "corporateSourceConflict":
-      "Kilderne til selskabshændelsen er uenige. Kontrollér dem, før et forhold anvendes.",
+  "closedDelete": "Slet alle handler og udbytter for denne position permanent? Handlingen kan ikke fortrydes. Andre positioner og sikkerhedskopier påvirkes ikke.",
+  "corporateSourceConflict": "Kilderne til selskabshændelsen er uenige. Kontrollér dem, før et forhold anvendes.",
   "corporateLater": "Senere",
   "corporateActions": "Selskabshændelser",
   "corporateSplit": "Aktiesplit",
@@ -132,12 +127,9 @@ const Map<String, String> stringsDa = {
   "corporateDue": "Gældende · Kontrollér",
   "corporateApply": "Bekræft justering",
   "corporateHandled": "Allerede håndteret",
-  "corporateHint":
-      "Kun antal aktier ændres; den samlede omkostning er uændret. Kontrollér forhold, ikrafttrædelsesdato og mæglerens håndtering af brøkdele. Offentlige data kan være forsinkede eller ufuldstændige.",
-  "corporateReview":
-      "Positionen er korrigeret, eller historikken er ufuldstændig. Kontrollér først for at undgå dobbelt justering.",
-  "corporateHandledHint":
-      "Markér håndteret uden at ændre aktier eller omkostning. Bekræft, at positionen i appen er korrekt og ikke kræver ny omregning.",
+  "corporateHint": "Kun antal aktier ændres; den samlede omkostning er uændret. Kontrollér forhold, ikrafttrædelsesdato og mæglerens håndtering af brøkdele. Offentlige data kan være forsinkede eller ufuldstændige.",
+  "corporateReview": "Positionen er korrigeret, eller historikken er ufuldstændig. Kontrollér først for at undgå dobbelt justering.",
+  "corporateHandledHint": "Markér håndteret uden at ændre aktier eller omkostning. Bekræft, at positionen i appen er korrekt og ikke kræver ny omregning.",
   "corporateEffectiveDate": "Ikrafttrædelsesdato",
 
   "imageTooLarge": "Billeder må højst fylde 20 MB",
@@ -145,10 +137,8 @@ const Map<String, String> stringsDa = {
   "syncAccountChanged":
       "Din iCloud-konto er ændret. Synkronisering er sat på pause.",
   "syncUseAccount": "Synkroniser med denne konto",
-  "syncAccountMergeWarning":
-      "Lokale data flettes med den aktuelle iCloud-konto. Bekræft, at kontoen tilhører dig.",
-  "syncTradeConflict":
-      "Samtidige handler er i konflikt. Gennemgå posterne under Synkronisering og gendannelse, før du fortsætter.",
+  "syncAccountMergeWarning": "Lokale data flettes med den aktuelle iCloud-konto. Bekræft, at kontoen tilhører dig.",
+  "syncTradeConflict": "Samtidige handler er i konflikt. Gennemgå posterne under Synkronisering og gendannelse, før du fortsætter.",
 
   "syncProfitHistory": "Gevinst-/tabshistorik",
   "syncDailyProfits": "Daglig gevinst-/tabshistorik",
@@ -157,28 +147,22 @@ const Map<String, String> stringsDa = {
 
   "syncLastSuccess": "Seneste vellykkede synkronisering",
   "syncLastAttempt": "Seneste forsøg",
-  "syncTimeHint":
-      "Tiderne gælder manuelle anmodninger på denne enhed, ikke modtagelse på andre enheder.",
+  "syncTimeHint": "Tiderne gælder manuelle anmodninger på denne enhed, ikke modtagelse på andre enheder.",
   "syncTimeUnavailable": "Synkroniseringstider er ikke tilgængelige",
 
   "syncRetryAction": "Synkroniser igen",
-  "syncRetryDescription":
-      "Opret forbindelse til iCloud igen for at overføre lokale ændringer og hente opdateringer fra skyen.",
-  "syncBackupDescription":
-      "Hvis lokale data ikke kan læses, gendan den seneste komplette lagring for denne gruppe. Senere ændringer kan gå tabt; den beskadigede original bevares.",
+  "syncRetryDescription": "Opret forbindelse til iCloud igen for at overføre lokale ændringer og hente opdateringer fra skyen.",
+  "syncBackupDescription": "Hvis lokale data ikke kan læses, gendan den seneste komplette lagring for denne gruppe. Senere ændringer kan gå tabt; den beskadigede original bevares.",
   "syncRestoreAction": "Gendan denne version",
-  "syncRestoreDescription":
-      "Gendan kun denne post til den valgte version. Andre poster ændres ikke, og bevarede versioner beholdes.",
+  "syncRestoreDescription": "Gendan kun denne post til den valgte version. Andre poster ændres ikke, og bevarede versioner beholdes.",
   "syncRestoreDone": "Gendannet",
-  "syncRetryDone":
-      "Synkroniseringsanmodning fuldført. Bekræft modtagelsen på dine andre enheder.",
+  "syncRetryDone": "Synkroniseringsanmodning fuldført. Bekræft modtagelsen på dine andre enheder.",
   "syncHoldingDetails": "Aktieoplysninger",
   "syncTrades": "Aktieaktivitet",
   "syncCategories": "Aktivkategorier",
   "syncRecordType": "Aktivitetstype",
 
-  "syncStockRecoveryNotice":
-      "Aktieoplysninger og tilhørende poster gendannes separat. Summerne genberegnes ud fra de gendannede data.",
+  "syncStockRecoveryNotice": "Aktieoplysninger og tilhørende poster gendannes separat. Summerne genberegnes ud fra de gendannede data.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synkronisering og gendannelse",
   "syncVersions": "Gemte konfliktversioner",
@@ -256,10 +240,8 @@ const Map<String, String> stringsDa = {
   "sectionOther": "Andet",
   "syncSettingsLabel": "iCloud synkronisering",
   "syncItemSettings": "Indstillinger",
-  "syncScope":
-      "Privatlivsindstillinger og påmindelser om forfald bliver på denne enhed. Børsens loginoplysninger gemmes i systemets nøglering. Synkronisering mellem enheder styres af systemets indstillinger for iCloud-nøglering, uafhængigt af denne kontakt.",
-  "syncPrivacyNote":
-      "Uden synkronisering gemmes aktivdata kun på denne enhed. Udviklerens servere gemmer dem ikke.",
+  "syncScope": "Privatlivsindstillinger og påmindelser om forfald bliver på denne enhed. Børsens loginoplysninger gemmes i systemets nøglering. Synkronisering mellem enheder styres af systemets indstillinger for iCloud-nøglering, uafhængigt af denne kontakt.",
+  "syncPrivacyNote": "Uden synkronisering gemmes aktivdata kun på denne enhed. Udviklerens servere gemmer dem ikke.",
   "sortLabel": "Standard sortering",
   "sortByProfit": "Sorter efter investeringsoverskud",
   "sortByHoldings": "Sorter efter værdi af besiddelser",
@@ -305,10 +287,8 @@ const Map<String, String> stringsDa = {
   "licenseDescWorkmanager": "Opgaveplanlægning i baggrunden",
   "dataSourceDescEastMoney": "Aktiesøgning / kodeopslag",
   "dataSourceDescTencent": "Realtidstilbud/ændringer",
-  "dataSourceDescYahoo":
-      "London-tilbud / backup-tilbud for Japan, Korea og OTC (kan blive forsinket)",
-  "dataSourceDescStockLogos":
-      "Firmalogoer; Beijing-aktier kan falde tilbage til virksomhedens hjemmesider",
+  "dataSourceDescYahoo": "London-tilbud / backup-tilbud for Japan, Korea og OTC (kan blive forsinket)",
+  "dataSourceDescStockLogos": "Firmalogoer; Beijing-aktier kan falde tilbage til virksomhedens hjemmesider",
   "dataSourceDescExchangeRate": "Valutakursdata",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
@@ -316,8 +296,7 @@ const Map<String, String> stringsDa = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Samlede aktiver",
   "assetTodayProfit": "Dagens gevinst/tab",
-  "assetTodayProfitHelp":
-      "Dagens resultat er resultatet af aktier, der stadig ejes, uden akkumulerede bogføringsforskelle fra beholdningskorrektioner, minus handelsdagens basis kl. 9 Eastern Time. Basis bruger samme beregning og følger amerikansk sommertid.",
+  "assetTodayProfitHelp": "Dagens resultat er resultatet af aktier, der stadig ejes, uden akkumulerede bogføringsforskelle fra beholdningskorrektioner, minus handelsdagens basis kl. 9 Eastern Time. Basis bruger samme beregning og følger amerikansk sommertid.",
   "assetTotalCost": "Markedsværdi",
   "assetTotalProfit": "Afkast på beholdninger",
   "assetTotalDividends": "Udbytte",
@@ -335,22 +314,17 @@ const Map<String, String> stringsDa = {
   "assetSelectCurrency": "Vælg Valuta",
   "assetTotalCostHelp": "Aktuel kurs pr. aktie × aktier",
   "assetTotalRealizedPL": "Realiseret gevinst/tab",
-  "assetTotalProfitHelp":
-      "Afkast på beholdninger = beholdningernes markedsværdi − beholdningsomkostninger. Beholdningsomkostninger er købsomkostninger inklusive gebyrer minus nettoprovenu fra salg, justeret for positionskorrektioner. Omfatter kun aktier, der stadig ejes, inklusive gevinst og tab fra delvise salg.",
-  "assetTotalAssetsHelp":
-      "Aktieaktiver er markedsværdien af de aktier, du ejer nu. Nettoprovenu fra tidligere salg lægges ikke til de nuværende aktiver. Registrer resterende kontanter separat på siden Aktiver.",
-  "assetOverallAssetsHelp":
-      "Samlede aktiver = markedsværdi af aktiebeholdninger + kryptoværdi + øvrige aktivsaldi, omregnet til den valgte valuta. Udbytter og salgsprovenu tilføjes ikke separat. Hvis de registreres som kontanter, indgår de i aktivsaldi.",
-  "assetTotalDividendsHelp":
-      "Modtaget udbytte efter skat for nuværende beholdninger. Efter et fuldt salg starter optællingen forfra ved genkøb. Procenten er summen divideret med den aktuelle markedsværdi af alle beholdninger, uden omregning til årsbasis.",
+  "assetTotalProfitHelp": "Afkast på beholdninger = beholdningernes markedsværdi − beholdningsomkostninger. Beholdningsomkostninger er købsomkostninger inklusive gebyrer minus nettoprovenu fra salg, justeret for positionskorrektioner. Omfatter kun aktier, der stadig ejes, inklusive gevinst og tab fra delvise salg.",
+  "assetTotalAssetsHelp": "Aktieaktiver er markedsværdien af de aktier, du ejer nu. Nettoprovenu fra tidligere salg lægges ikke til de nuværende aktiver. Registrer resterende kontanter separat på siden Aktiver.",
+  "assetOverallAssetsHelp": "Samlede aktiver = markedsværdi af aktiebeholdninger + kryptoværdi + øvrige aktivsaldi, omregnet til den valgte valuta. Udbytter og salgsprovenu tilføjes ikke separat. Hvis de registreres som kontanter, indgår de i aktivsaldi.",
+  "assetTotalDividendsHelp": "Modtaget udbytte efter skat for nuværende beholdninger. Efter et fuldt salg starter optællingen forfra ved genkøb. Procenten er summen divideret med den aktuelle markedsværdi af alle beholdninger, uden omregning til årsbasis.",
   "assetTotalSellAmount": "Nettosalgsprovenu",
   "assetCostDetailLabel": "Beholdningsomkostninger",
   "assetFloatProfitLabel": "Afkast på beholdninger",
   "assetAfterTaxDividendsLabel": "Udbytte efter skat",
   "assetDividendRateLabel": "Kumulativt udbytteforhold",
   "assetPositionRatioLabel": "Fordeling af aktiver",
-  "assetPositionRatioHelp":
-      "Hver aktivkategori værdi / samlede aktiver; aktier omfatter kun nuværende beholdninger",
+  "assetPositionRatioHelp": "Hver aktivkategori værdi / samlede aktiver; aktier omfatter kun nuværende beholdninger",
   "marketAll": "Alle",
   "marketUS": "USA",
   "marketNASDAQ": "NASDAQ",
@@ -421,11 +395,9 @@ const Map<String, String> stringsDa = {
   "editReduceSharesHint": "Indtast aktier for at reducere",
   "editInvalidInput": "Indtast et gyldigt antal aktier og pris",
   "editOverflow": "Kan ikke reducere flere aktier end de besidde",
-  "deleteConfirmContent":
-      "Denne position og alle tilhørende handler og udbytter slettes permanent. Det kan ikke fortrydes.",
+  "deleteConfirmContent": "Denne position og alle tilhørende handler og udbytter slettes permanent. Det kan ikke fortrydes.",
   "stockDeleteImpact": "Disse data vil ikke længere indgå i {reports}.",
-  "stockDeleteKeepHistory":
-      "Hvis du har solgt alle aktierne, kan du bevare historikken ved at vælge „{path}“.",
+  "stockDeleteKeepHistory": "Hvis du har solgt alle aktierne, kan du bevare historikken ved at vælge „{path}“.",
   "dividendAddTitle": "Registrer udbytte",
   "dividendTitle": "Udbytte",
   "dividendDateLabel": "Udbyttedato",
@@ -468,13 +440,11 @@ const Map<String, String> stringsDa = {
   "recordsEmptyDivHint":
       "Åbn et aktiekort, og vælg {action} for at tilføje udbytte",
   "profitResetToday": "Nulstil dagens graf",
-  "profitResetTodayHint":
-      "Slet dagens punkter, og start dagens resultat fra nul med den aktuelle værdi som udgangspunkt. Tidligere dage og handler bevares. Ændringen synkroniseres.",
+  "profitResetTodayHint": "Slet dagens punkter, og start dagens resultat fra nul med den aktuelle værdi som udgangspunkt. Tidligere dage og handler bevares. Ændringen synkroniseres.",
   "profitSelectPointHint":
       "Tryk eller træk på diagrammet for at vælge et punkt, der skal slettes",
   "profitRemovePoint": "Slet det valgte punkt",
-  "profitRemovePointHint":
-      "Kun dette punkt slettes. Dagens startværdi og øvrige punkter bevares. Ændringen synkroniseres.",
+  "profitRemovePointHint": "Kun dette punkt slettes. Dagens startværdi og øvrige punkter bevares. Ændringen synkroniseres.",
   "profitNoData": "Ingen data",
   "filterMarketTitle": "Filtermarked",
   "dragBetweenCategoriesHint": "Træk mellem kategorioverskrifter",
@@ -487,12 +457,10 @@ const Map<String, String> stringsDa = {
   "recordsOpTotalCost": "Samlede omkostninger",
   "recordsDeleteOpConfirm": "Vil du slette denne operationspost?",
   "recordsDeleteDivConfirm": "Vil du slette denne udbyttepost?",
-  "recordsDeleteHint":
-      "Registreringer af åbning, forøgelse, reduktion, lukning og rettelse af en position kan ikke redigeres eller slettes.",
+  "recordsDeleteHint": "Registreringer af åbning, forøgelse, reduktion, lukning og rettelse af en position kan ikke redigeres eller slettes.",
   "recordsDivDeleteHint":
       "Tryk for at redigere, eller stryg til venstre for at slette. {impact}",
-  "recordsDivDeleteImpact":
-      "En slettet udbyttepost kan ikke gendannes. Udbytteindtægterne under »{analysis}« beregnes på ny.",
+  "recordsDivDeleteImpact": "En slettet udbyttepost kan ikke gendannes. Udbytteindtægterne under »{analysis}« beregnes på ny.",
   "recordsFormulaLabel": "Formel",
   "recordsOpLabel": "Værdi",
   "recordsDivLabel": "Udbytte",
@@ -650,8 +618,7 @@ const Map<String, String> stringsDa = {
   "backupImport": "Importer data",
   "backupExportDesc":
       "Eksporter alle positioner, poster og indstillinger som en JSON-fil",
-  "backupImportDesc":
-      "Gendannelse fra JSON overskriver aktuelle data. Import af beholdninger nulstiller dagens graf.",
+  "backupImportDesc": "Gendannelse fra JSON overskriver aktuelle data. Import af beholdninger nulstiller dagens graf.",
   "backupExportSuccess": "Eksporten lykkedes",
   "backupImportSuccess": "Importen lykkedes",
   "backupImportConfirm": "Import vil overskrive alle aktuelle data. Fortsætte?",
@@ -673,14 +640,12 @@ const Map<String, String> stringsDa = {
   "fileBrowserEmpty": "Tom mappe",
   "fileBrowserFileName": "Filnavn",
   "fileBrowserSave": "Gem",
-  'backupInvalidFileName':
-      "Vælg et andet navn til sikkerhedskopien. Appens interne filer er beskyttede.",
+  'backupInvalidFileName': "Vælg et andet navn til sikkerhedskopien. Appens interne filer er beskyttede.",
   "fileBrowserSaveFail": "Gem mislykkedes",
   "fileBrowserImportConfirm": "Importer",
   "cryptoAccountEquity": "Kontoens egenkapital",
   "cryptoBinanceOnly": "Kun Binance understøttes i øjeblikket",
-  "cryptoRiskTestPassed":
-      "Kontoforespørgsler bestået. Handelstilladelser opdaget; anerkend risikoen, før du tilføjer.",
+  "cryptoRiskTestPassed": "Kontoforespørgsler bestået. Handelstilladelser opdaget; anerkend risikoen, før du tilføjer.",
   "cryptoBreakdownLead": "Bly",
   "cryptoBreakdownFutures": "Futures",
   "cryptoBreakdownSpot": "Spot",
@@ -704,29 +669,23 @@ const Map<String, String> stringsDa = {
   "cryptoUS": "USA / Australien",
   "cryptoEU": "EØS",
   "cryptoNotes": "Før tilslutning",
-  "cryptoNotesBody":
-      "Foretrækker altid en dedikeret skrivebeskyttet API-nøgle. Deaktiver handel, hævninger og overførsler. Handelsaktiverede nøgler medfører en risiko for tab af aktiver; passe på. De kan stadig tilføjes efter en vellykket test og risikoanerkendelse. Denne app forespørger kun data og handler aldrig. Når systemets iCloud-nøglering er slået til, kan loginoplysninger synkroniseres mellem enheder med samme Apple-konto. De sendes ikke til udviklerens servere og medtages ikke i JSON-eksporter. Tjek IP-begrænsninger. Møntværdier bruger referencemarkedspriser og Coinbase-valutakurser; fiat-beløb bruger appens valutakurser. Estimater er kun til reference.",
-  "cryptoAcknowledge":
-      "Jeg har læst noterne, forstår, at skrivebeskyttede nøgler foretrækkes, og deaktiverede hævninger og overførsler",
+  "cryptoNotesBody": "Foretrækker altid en dedikeret skrivebeskyttet API-nøgle. Deaktiver handel, hævninger og overførsler. Handelsaktiverede nøgler medfører en risiko for tab af aktiver; passe på. De kan stadig tilføjes efter en vellykket test og risikoanerkendelse. Denne app forespørger kun data og handler aldrig. Når systemets iCloud-nøglering er slået til, kan loginoplysninger synkroniseres mellem enheder med samme Apple-konto. De sendes ikke til udviklerens servere og medtages ikke i JSON-eksporter. Tjek IP-begrænsninger. Møntværdier bruger referencemarkedspriser og Coinbase-valutakurser; fiat-beløb bruger appens valutakurser. Estimater er kun til reference.",
+  "cryptoAcknowledge": "Jeg har læst noterne, forstår, at skrivebeskyttede nøgler foretrækkes, og deaktiverede hævninger og overførsler",
   "cryptoTest": "Test forbindelse",
   "cryptoTesting": "Bekræfter konto og tilladelser...",
-  "cryptoTestPassed":
-      "Kontoforespørgsler og tilladelsestjek er gennemført. Klar til at tilføje.",
+  "cryptoTestPassed": "Kontoforespørgsler og tilladelsestjek er gennemført. Klar til at tilføje.",
   "cryptoSave": "Tilføj forbindelse",
   "cryptoRemove": "Fjern forbindelsen",
-  "cryptoRemoveConfirm":
-      "Fjern denne forbindelse og dens oplysninger fra iCloud-nøgleringen? Fjernelsen synkroniseres til dine andre enheder og påvirker ikke din børskonto.",
+  "cryptoRemoveConfirm": "Fjern denne forbindelse og dens oplysninger fra iCloud-nøgleringen? Fjernelsen synkroniseres til dine andre enheder og påvirker ikke din børskonto.",
   "cryptoCancel": "Annuller",
   "cryptoEmpty": "Ingen central tilsluttet",
-  "cryptoEmptyHint":
-      "Tilføj en skrivebeskyttet API for at se aktiver. Træk ned for at opdatere.",
+  "cryptoEmptyHint": "Tilføj en skrivebeskyttet API for at se aktiver. Træk ned for at opdatere.",
   "cryptoNoBalances": "Ingen aktiver at vise",
   "cryptoNoPositions": "Ingen futures-positioner at vise",
   "cryptoNoTime": "Ikke synkroniseret endnu",
   "cryptoUpdated": "Opdateret {time}",
   "cryptoIncomplete": "Ufuldstændig værdiansættelse",
-  "cryptoRefreshHint":
-      "Opdateres hvert 5. minut, mens appen er i forgrunden. Træk ned for at opdatere med det samme. Aktivdata opbevares kun for den aktuelle session og gemmes ikke på denne enhed.",
+  "cryptoRefreshHint": "Opdateres hvert 5. minut, mens appen er i forgrunden. Træk ned for at opdatere med det samme. Aktivdata opbevares kun for den aktuelle session og gemmes ikke på denne enhed.",
   "cryptoUnknown": "Ikke værdsat",
   "cryptoAvailable": "Tilgængelig saldo",
   "cryptoFrozen": "Låst saldo",
@@ -748,30 +707,18 @@ const Map<String, String> stringsDa = {
   "cryptoLeadEquity": "Førende traders konto",
   "cryptoCopyEquity": "Copytradingkonto",
   "cryptoScope": "Kontodækning",
-  "cryptoScopeBinance":
-      "Synkroniserer spotsaldi, USD-M og COIN-M egenkapital og positioner. Ingen ordrer eller aktivredigeringer. Tilføj leadporteføljer separat ved hjælp af den tilsvarende type og API. Skrivebeskyttede nøgler anbefales; handelstilladelser udløser en risikoadvarsel. Følgerporteføljer, Funding, Earn, margin og andre underkonti er uden for dækning.",
-  "cryptoScopeOkx":
-      "Læser den aktuelle handelskontos egenkapital og positioner, inklusive lead/kopi-midler, der er returneret inden for den, talt én gang. Finansiering, Tjen og andre underkonti er uden for dækning.",
-  "cryptoScopeBybit":
-      "Globalt samlet handel og kopihandel med aktier/mønter returneret af Asset Overview. Tilslut en separat master-trader-konto ved hjælp af sin egen API-nøgle. Kopier porteføljepositionsoplysninger kan være utilgængelige.",
-  "cryptoNoticeUnified":
-      "Unified equity inkluderer allerede sikkerhedsstillelse og derivater P&L. Balance- og positionsrækker er informative og tilføjes ikke igen.",
-  "cryptoNoticeCopyUnavailable":
-      "Kopihandelsforespørgsel mislykkedes eller understøttes ikke; disse aktiver mangler i værdiansættelsen.",
-  "cryptoNoticeCopyPositions":
-      "Kopihandel bruger børsrapporteret egenkapital; utilgængelige porteføljepositionsdetaljer betyder ikke nul positioner.",
-  "cryptoErrorReadOnly":
-      "Læseadgang er påkrævet. Deaktiver udbetalinger og overførsler, og test derefter igen.",
-  "cryptoErrorNetwork":
-      "Kan ikke læse kontoen. Tjek netværk, API-tilladelser, registreringsområde og IP-tilladelsesliste.",
-  "cryptoErrorNetworkConnection":
-      "Kunne ikke oprette forbindelse til centralen. Tjek dine netværks- eller proxyindstillinger, og prøv igen.",
-  "cryptoErrorNetworkTls":
-      "Sikker forbindelse mislykkedes. Tjek enhedens ur og netværkscertifikater, og prøv derefter igen.",
-  "cryptoErrorBinanceAccess":
-      "Binance afviste API-anmodningen. Tjek API-nøglen, læsetilladelsen og IP-tilladelseslisten.",
-  "cryptoErrorBinanceTime":
-      "Enhedens ur adskiller sig fra Binance-servertiden. Ret det og prøv igen.",
+  "cryptoScopeBinance": "Synkroniserer spotsaldi, USD-M og COIN-M egenkapital og positioner. Ingen ordrer eller aktivredigeringer. Tilføj leadporteføljer separat ved hjælp af den tilsvarende type og API. Skrivebeskyttede nøgler anbefales; handelstilladelser udløser en risikoadvarsel. Følgerporteføljer, Funding, Earn, margin og andre underkonti er uden for dækning.",
+  "cryptoScopeOkx": "Læser den aktuelle handelskontos egenkapital og positioner, inklusive lead/kopi-midler, der er returneret inden for den, talt én gang. Finansiering, Tjen og andre underkonti er uden for dækning.",
+  "cryptoScopeBybit": "Globalt samlet handel og kopihandel med aktier/mønter returneret af Asset Overview. Tilslut en separat master-trader-konto ved hjælp af sin egen API-nøgle. Kopier porteføljepositionsoplysninger kan være utilgængelige.",
+  "cryptoNoticeUnified": "Unified equity inkluderer allerede sikkerhedsstillelse og derivater P&L. Balance- og positionsrækker er informative og tilføjes ikke igen.",
+  "cryptoNoticeCopyUnavailable": "Kopihandelsforespørgsel mislykkedes eller understøttes ikke; disse aktiver mangler i værdiansættelsen.",
+  "cryptoNoticeCopyPositions": "Kopihandel bruger børsrapporteret egenkapital; utilgængelige porteføljepositionsdetaljer betyder ikke nul positioner.",
+  "cryptoErrorReadOnly": "Læseadgang er påkrævet. Deaktiver udbetalinger og overførsler, og test derefter igen.",
+  "cryptoErrorNetwork": "Kan ikke læse kontoen. Tjek netværk, API-tilladelser, registreringsområde og IP-tilladelsesliste.",
+  "cryptoErrorNetworkConnection": "Kunne ikke oprette forbindelse til centralen. Tjek dine netværks- eller proxyindstillinger, og prøv igen.",
+  "cryptoErrorNetworkTls": "Sikker forbindelse mislykkedes. Tjek enhedens ur og netværkscertifikater, og prøv derefter igen.",
+  "cryptoErrorBinanceAccess": "Binance afviste API-anmodningen. Tjek API-nøglen, læsetilladelsen og IP-tilladelseslisten.",
+  "cryptoErrorBinanceTime": "Enhedens ur adskiller sig fra Binance-servertiden. Ret det og prøv igen.",
   "cryptoErrorBinanceSignature":
       "API underskrift afvist. Tjek API-hemmeligheden og prøv igen.",
   "cryptoStagePermissions": "Tilladelseskontrol",
@@ -779,59 +726,43 @@ const Map<String, String> stringsDa = {
   "cryptoStageUsdm": "USD-M-futures",
   "cryptoStageCoinm": "COIN-M-futures",
   "cryptoErrorTimeout": "Anmodningen fik timeout. Prøv venligst igen.",
-  "cryptoErrorResponse":
-      "Ufuldstændig udvekslingssvar. Det sidste vellykkede resultat fra denne session vises stadig.",
+  "cryptoErrorResponse": "Ufuldstændig udvekslingssvar. Det sidste vellykkede resultat fra denne session vises stadig.",
   "cryptoErrorDuplicate": "Denne udvekslingskonto er allerede forbundet.",
   "cryptoErrorDuplicateCredentials":
       "Denne API nøgle og hemmelighed er allerede blevet tilføjet.",
   "cryptoErrorRetest":
       "Testresultatet er udløbet. Test venligst forbindelsen igen.",
-  "cryptoErrorStorage":
-      "Sikker opbevaring er ikke tilgængelig. Lås denne enhed op, og prøv igen.",
+  "cryptoErrorStorage": "Sikker opbevaring er ikke tilgængelig. Lås denne enhed op, og prøv igen.",
   "cryptoErrorAccountChanged": "Kontoidentitet ændret. Fjern og tilslut igen.",
-  "cryptoErrorFuturesUnavailable":
-      "Kan ikke læse futures-kontoen. Tjek kontoaktivering, API læsetilladelser og IP-begrænsninger.",
+  "cryptoErrorFuturesUnavailable": "Kan ikke læse futures-kontoen. Tjek kontoaktivering, API læsetilladelser og IP-begrænsninger.",
   "cryptoRequired": "Påkrævet",
   "cryptoCredentialsChanged": "Legitimationsoplysninger ændret. Test igen.",
-  "cryptoPartial":
-      "Nogle aktiver kunne ikke værdiansættes eller er uden for det understøttede omfang.",
+  "cryptoPartial": "Nogle aktiver kunne ikke værdiansættes eller er uden for det understøttede omfang.",
   "cryptoRefresh": "Opdater",
   "cryptoAccountRole": "Konto formål",
   "cryptoRegularAccount": "Almindelig konto",
-  "cryptoScopeBinanceLead":
-      "Bruger den tilsvarende Futures-lead API til at synkronisere USDT-pungsaldo, egenkapital, urealiserede P&L og positioner. Tilføj hver portefølje separat. Ingen Spot- eller COIN-M-forespørgsler. Skrivebeskyttede nøgler anbefales; handelstilladelser kræver risikoanerkendelse, før de tilføjes.",
-  "cryptoPermissionUnverified":
-      "API-tilladelser kunne ikke bekræftes. Kontroller API-indstillingerne, og test igen, før du tilføjer.",
-  "cryptoTestPassedUnverified":
-      "API-tilladelser kunne ikke bekræftes. Kontroller API-indstillingerne, og test igen, før du tilføjer.",
+  "cryptoScopeBinanceLead": "Bruger den tilsvarende Futures-lead API til at synkronisere USDT-pungsaldo, egenkapital, urealiserede P&L og positioner. Tilføj hver portefølje separat. Ingen Spot- eller COIN-M-forespørgsler. Skrivebeskyttede nøgler anbefales; handelstilladelser kræver risikoanerkendelse, før de tilføjes.",
+  "cryptoPermissionUnverified": "API-tilladelser kunne ikke bekræftes. Kontroller API-indstillingerne, og test igen, før du tilføjer.",
+  "cryptoTestPassedUnverified": "API-tilladelser kunne ikke bekræftes. Kontroller API-indstillingerne, og test igen, før du tilføjer.",
   "cryptoWalletBalance": "Pung-saldo",
-  "cryptoBinanceCopyUnsupported":
-      "Binance-følgerporteføljeaktiver er ikke tilgængelige via den understøttede API. For en kundeemneportefølje skal du vælge Lead trader-konto, vælge Spot eller Futures og bruge dens dedikerede portefølje API nøgle.",
+  "cryptoBinanceCopyUnsupported": "Binance-følgerporteføljeaktiver er ikke tilgængelige via den understøttede API. For en kundeemneportefølje skal du vælge Lead trader-konto, vælge Spot eller Futures og bruge dens dedikerede portefølje API nøgle.",
   "cryptoLeadMarket": "Førende traders porteføljetype",
   "cryptoSpotLead": "Førende traders spotportefølje",
   "cryptoFuturesLead": "Førende traders futuresportefølje",
-  "cryptoLeadAcknowledge":
-      "Jeg har tjekket porteføljen og noterne, forstår, at skrivebeskyttede nøgler foretrækkes, og deaktiveret hævninger og overførsler",
-  "cryptoLeadNotesBody":
-      "Foretrækker altid en skrivebeskyttet API til den tilsvarende kundeemneportefølje. Tilføj Spot og Futures separat. Nogle dedikerede nøgler har handelstilladelse, hvilket indebærer en risiko for tab af aktiver; passe på. De kan stadig tilføjes efter en vellykket test og risikoanerkendelse. Deaktiver handel, hvor det er muligt, og deaktiver hævninger og overførsler. Denne app forespørger kun data og handler aldrig. Når systemets iCloud-nøglering er slået til, kan loginoplysninger synkroniseres mellem enheder med samme Apple-konto. De sendes ikke til udviklerens servere og medtages ikke i JSON-eksporter. Møntværdier bruger referencepriser og Coinbase-valutakurser; fiat-beløb bruger appens valutakurser.",
-  "cryptoScopeBinanceSpotLead":
-      "Bruger den tilsvarende Spot-afledning API til at synkronisere tilgængelige, låste og samlede mængder og estimerede værdier. Tilføj hver portefølje separat. Ingen Futures-forespørgsler, omkostningsgrundlag eller Spot urealiseret P&L. Skrivebeskyttede nøgler anbefales; handelstilladelser kræver risikoanerkendelse, før de tilføjes.",
-  "cryptoLeadTradingPermission":
-      "Pas på: denne API-nøgle har handelstilladelser og indebærer en risiko for tab af aktiver. Deaktiver handel, hvis det er muligt. Anerkend risikoen for at fortsætte med at tilføje. Denne app forespørger kun data og handler aldrig.",
-  "cryptoLeadTestPassed":
-      "Lead porteføljeforespørgsler og tilladelsestjek gennemført. Klar til at tilføje.",
-  "cryptoSpotLeadNoContracts":
-      "Spot-leadporteføljer har ingen Futures-positioner. Se beholdninger under Spot-/møntsaldi.",
+  "cryptoLeadAcknowledge": "Jeg har tjekket porteføljen og noterne, forstår, at skrivebeskyttede nøgler foretrækkes, og deaktiveret hævninger og overførsler",
+  "cryptoLeadNotesBody": "Foretrækker altid en skrivebeskyttet API til den tilsvarende kundeemneportefølje. Tilføj Spot og Futures separat. Nogle dedikerede nøgler har handelstilladelse, hvilket indebærer en risiko for tab af aktiver; passe på. De kan stadig tilføjes efter en vellykket test og risikoanerkendelse. Deaktiver handel, hvor det er muligt, og deaktiver hævninger og overførsler. Denne app forespørger kun data og handler aldrig. Når systemets iCloud-nøglering er slået til, kan loginoplysninger synkroniseres mellem enheder med samme Apple-konto. De sendes ikke til udviklerens servere og medtages ikke i JSON-eksporter. Møntværdier bruger referencepriser og Coinbase-valutakurser; fiat-beløb bruger appens valutakurser.",
+  "cryptoScopeBinanceSpotLead": "Bruger den tilsvarende Spot-afledning API til at synkronisere tilgængelige, låste og samlede mængder og estimerede værdier. Tilføj hver portefølje separat. Ingen Futures-forespørgsler, omkostningsgrundlag eller Spot urealiseret P&L. Skrivebeskyttede nøgler anbefales; handelstilladelser kræver risikoanerkendelse, før de tilføjes.",
+  "cryptoLeadTradingPermission": "Pas på: denne API-nøgle har handelstilladelser og indebærer en risiko for tab af aktiver. Deaktiver handel, hvis det er muligt. Anerkend risikoen for at fortsætte med at tilføje. Denne app forespørger kun data og handler aldrig.",
+  "cryptoLeadTestPassed": "Lead porteføljeforespørgsler og tilladelsestjek gennemført. Klar til at tilføje.",
+  "cryptoSpotLeadNoContracts": "Spot-leadporteføljer har ingen Futures-positioner. Se beholdninger under Spot-/møntsaldi.",
   "proView": "Se Pro",
   "proActive": "Pro låst op",
   "proFree": "Gratis",
   "proLegacy": "Tak! Din eksisterende konto har levetid Pro.",
   "proLifetimeActive": "Levetid Pro oplåst",
   "proSubscriptionActive": "Pro abonnement aktivt",
-  "proFeatures":
-      "Pro: Ubegrænsede aktiver (Aktier / Aktiver) · Krypto-konti · Import & eksport · Egen aktie",
-  "proFreeLimits":
-      "Gratis: op til 3 aktier og 3 aktivtyper med op til 3 poster pr. type. Eksisterende data opbevares, når et abonnement udløber.",
+  "proFeatures": "Pro: Ubegrænsede aktiver (Aktier / Aktiver) · Krypto-konti · Import & eksport · Egen aktie",
+  "proFreeLimits": "Gratis: op til 3 aktier og 3 aktivtyper med op til 3 poster pr. type. Eksisterende data opbevares, når et abonnement udløber.",
   "proMonthly": "Månedlig · fornyes automatisk hver måned",
   "proYearly": "Årlig · automatisk fornyes hvert år",
   "proLifetime": "Levetid · engangskøb",
@@ -842,8 +773,7 @@ const Map<String, String> stringsDa = {
   "proPrivacy": "Privatlivspolitik",
   "privacySection": "Privatliv",
   "privacyBiometricLock": "Face ID / Touch ID lås",
-  "privacyBiometricHint":
-      "Autentificere ved lancering og ved retur; enhedens adgangskode kan gendanne adgang",
+  "privacyBiometricHint": "Autentificere ved lancering og ved retur; enhedens adgangskode kan gendanne adgang",
   "privacyHideAmounts": "Skjul beløb",
   "privacyShowAmounts": "Vis beløb",
   "privacyHideHint": "Skjul beløb i aktiver, beholdninger og indtjening",
@@ -852,51 +782,38 @@ const Map<String, String> stringsDa = {
   "privacyUnlock": "Lås op",
   "privacyUnavailable":
       "Konfigurer Face ID eller Touch ID i enhedsindstillinger først",
-  "privacyAuthFailed":
-      "Godkendelsen blev ikke fuldført. Prøv igen, eller brug din enheds adgangskode.",
+  "privacyAuthFailed": "Godkendelsen blev ikke fuldført. Prøv igen, eller brug din enheds adgangskode.",
   "privacyAuthCanceled": "Godkendelse annulleret; låsen var ikke aktiveret",
   "privacySaveFailed":
       "Privatlivsindstillingerne kunne ikke gemmes. Prøv igen.",
-  "proRenewalTerms":
-      "Månedlige og årlige planer fornyes automatisk, medmindre de annulleres mindst 24 timer før den nuværende periode slutter. Administrer eller annuller i dine App Store-kontoindstillinger. Lifetime er et engangskøb uden fornyelse.",
-  "proLifetimeWarning":
-      "Et livstidskøb annullerer ikke automatisk et eksisterende abonnement. Annuller det i Administrer abonnementer for at undgå yderligere gebyrer.",
+  "proRenewalTerms": "Månedlige og årlige planer fornyes automatisk, medmindre de annulleres mindst 24 timer før den nuværende periode slutter. Administrer eller annuller i dine App Store-kontoindstillinger. Lifetime er et engangskøb uden fornyelse.",
+  "proLifetimeWarning": "Et livstidskøb annullerer ikke automatisk et eksisterende abonnement. Annuller det i Administrer abonnementer for at undgå yderligere gebyrer.",
   "proNotConfigured":
       "Pro-køb er ikke tilgængelige endnu. Prøv venligst igen senere.",
-  "proLegacyUnverified":
-      "Eksisterende ejerskab kunne ikke bekræftes, så køb er midlertidigt deaktiveret. Tilslut og gendan køb.",
+  "proLegacyUnverified": "Eksisterende ejerskab kunne ikke bekræftes, så køb er midlertidigt deaktiveret. Tilslut og gendan køb.",
   "proVerificationError":
       "Kan ikke bekræfte adgangen. Tilslut og gendan køb. Dine data opbevares.",
   "proPurchaseError": "Købet kunne ikke gennemføres. Prøv venligst igen.",
   "proPurchaseSuccess": "Pro er låst op",
-  "proPending":
-      "Køb afventer godkendelse. Få automatisk adgang til opdateringer efter godkendelse.",
+  "proPending": "Køb afventer godkendelse. Få automatisk adgang til opdateringer efter godkendelse.",
   "proNoPurchases": "Der blev ikke fundet nogen Pro-adgang at gendanne.",
-  "proNoPurchasesTesting":
-      "Der blev ikke fundet noget testkøb. TestFlight kan ikke bekræfte en tidligere betalt App Store-download. Den offentlige udgivelse vil tjekke din Apple-købshistorik for eksisterende ejeradgang.",
+  "proNoPurchasesTesting": "Der blev ikke fundet noget testkøb. TestFlight kan ikke bekræfte en tidligere betalt App Store-download. Den offentlige udgivelse vil tjekke din Apple-købshistorik for eksisterende ejeradgang.",
   "proLinkError": "Kunne ikke åbne linket. Prøv venligst igen.",
   "proReasonStocks":
       "Grænsen på 3 aktier er nået. Lås Pro op for at tilføje flere.",
   "proReasonAssetTypes":
       "Du har nået grænsen på 3 aktivtyper. Pro låser alle aktivtyper op.",
-  "proReasonAssetRecords":
-      "Denne aktivtype har nået 3 registreringer. Lås Pro op for ubegrænsede registreringer.",
-  "proReasonCrypto":
-      "Kryptovalutakonti kræver Pro. Opgrader for at oprette forbindelse og se dine udvekslingskonti.",
-  "proReasonBackup":
-      "Import og eksport kræver Pro. Sikkerhedskopier og flyt nemt dine aktivdata.",
+  "proReasonAssetRecords": "Denne aktivtype har nået 3 registreringer. Lås Pro op for ubegrænsede registreringer.",
+  "proReasonCrypto": "Kryptovalutakonti kræver Pro. Opgrader for at oprette forbindelse og se dine udvekslingskonti.",
+  "proReasonBackup": "Import og eksport kræver Pro. Sikkerhedskopier og flyt nemt dine aktivdata.",
   "proReasonCustom": "Egne aktier kræver Pro.",
   "proCryptoTitle": "Din krypto, på ét sted",
-  "proCryptoDescription":
-      "Forbind dine udvekslingskonti med iAssets Pro.\nSe saldi, spotaktiver og futures-positioner.\n Kun visningsadgang. Ingen handel.",
-  "proLegacyHint":
-      "Eksisterende brugere modtager livstids Pro uden beregning. Tryk på Gendan for at bekræfte.",
-  "proLegacyTestingHint":
-      "TestFlight kan ikke bekræfte en tidligere betalt App Store-download. Gendan her gendanner kun Pro testkøb. Den offentlige udgivelse vil automatisk bekræfte eksisterende ejeradgang.",
+  "proCryptoDescription": "Forbind dine udvekslingskonti med iAssets Pro.\nSe saldi, spotaktiver og futures-positioner.\n Kun visningsadgang. Ingen handel.",
+  "proLegacyHint": "Eksisterende brugere modtager livstids Pro uden beregning. Tryk på Gendan for at bekræfte.",
+  "proLegacyTestingHint": "TestFlight kan ikke bekræfte en tidligere betalt App Store-download. Gendan her gendanner kun Pro testkøb. Den offentlige udgivelse vil automatisk bekræfte eksisterende ejeradgang.",
   "proRestoreShort": "Gendan",
   "proHeroTitle": "Flere aktiver.\nA klarere billede.",
-  "proHeroSubtitle":
-      "Fra aktier til krypto, sporing til sikkerhedskopier.\nLås op for værktøjerne til dit fulde økonomiske billede.",
+  "proHeroSubtitle": "Fra aktier til krypto, sporing til sikkerhedskopier.\nLås op for værktøjerne til dit fulde økonomiske billede.",
   "proBenefitsHeading": "Alt til din portefølje",
   "proBenefitUnlimited": "Ubegrænsede aktiver",
   "proBenefitUnlimitedDetail":
@@ -946,24 +863,20 @@ const Map<String, String> stringsDa = {
   "iosPhotoLibraryUsage":
       "Vælg et firmabillede til en manuelt tilføjet aktiebeholdning.",
   "iosFaceIDUsage": "Lås op for iAssets og beskyt dine økonomiske oplysninger.",
-  "feedbackOpenSource":
-      "Denne software er open source. Send forslag eller rapportér problemer på GitHub.",
+  "feedbackOpenSource": "Denne software er open source. Send forslag eller rapportér problemer på GitHub.",
   "assetActions": "Handlinger",
   "depositRollover": "Genindsæt kapital og renter",
-  "depositRolloverHint":
-      "Den nye hovedstol er det anslåede beløb ved udløb. Kontroller bankens faktiske beløb. Bekræftelse erstatter den aktuelle post.",
+  "depositRolloverHint": "Den nye hovedstol er det anslåede beløb ved udløb. Kontroller bankens faktiske beløb. Bekræftelse erstatter den aktuelle post.",
   "assetSaveFailed":
       "Kunne ikke gemme. Den oprindelige post er uændret. Prøv igen.",
   "depositAutoRenew": "Automatisk fornyelse",
-  "depositAutoRenewHint":
-      "Ved udløb fornyes hovedstol og renter med samme rente og løbetid. Manglende fornyelser beregnes næste gang appen åbnes. Beløb er skøn; kontrollér dem hos banken.",
+  "depositAutoRenewHint": "Ved udløb fornyes hovedstol og renter med samme rente og løbetid. Manglende fornyelser beregnes næste gang appen åbnes. Beløb er skøn; kontrollér dem hos banken.",
   "depositMaturityDate": "Udløber {date}",
   "entryCurrentShares": "Nuværende antal aktier",
   "entryInvalidFee": "Kontrollér gebyret og handelsbeløbet.",
   "entryReferencePrice": "Brug referencekurs",
   "entrySellAll": "Sælg alt",
-  "entryDividendSharesHint":
-      "Angiv det antal aktier, som dette udbytte er beregnet ud fra. Det kan afvige fra din nuværende beholdning.",
+  "entryDividendSharesHint": "Angiv det antal aktier, som dette udbytte er beregnet ud fra. Det kan afvige fra din nuværende beholdning.",
   "entryGrossDividend": "Udbytte før skat",
   "entryTradeAmount": "Handelsbeløb",
   "entryTax": "Kildeskat",
@@ -1002,8 +915,7 @@ const Map<String, String> stringsDa = {
   "activityDetails": "Aktivitetsdetaljer",
   "activityBefore": "Før",
   "activityAfter": "Efter",
-  "activitySnapshotHint":
-      "Her vises oplysningerne på handlingstidspunktet. Senere ændringer påvirker ikke denne registrering.",
+  "activitySnapshotHint": "Her vises oplysningerne på handlingstidspunktet. Senere ændringer påvirker ikke denne registrering.",
   "activityEnabled": "Aktiveret",
   "activityDisabled": "Deaktiveret",
   "activityNote": "Note",
@@ -1023,10 +935,8 @@ const Map<String, String> stringsDa = {
   "positionInvalidInput":
       "Antallet skal være over 0, og omkostningen skal være et gyldigt tal.",
   "positionAdjustmentStale": "Positionen er ændret. Åbn formularen igen.",
-  "positionAdjustmentDeleteConfirm":
-      "Hvis rettelsen slettes, genberegnes positionen ud fra de øvrige poster. Slet?",
-  "positionPerformanceHint":
-      "Positionens resultat bruger den korrigerede omkostning. Afkastgrafer og dagens resultat udelukker regnskabsændringer fra positionsrettelser.",
+  "positionAdjustmentDeleteConfirm": "Hvis rettelsen slettes, genberegnes positionen ud fra de øvrige poster. Slet?",
+  "positionPerformanceHint": "Positionens resultat bruger den korrigerede omkostning. Afkastgrafer og dagens resultat udelukker regnskabsændringer fra positionsrettelser.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analyse",
@@ -1058,16 +968,11 @@ const Map<String, String> stringsDa = {
   "analysisSource": "Datakilde",
   "analysisRetrieved": "Hentes kl",
   "analysisViewSource": "Vis datakilde",
-  "analysisEstimateHelp":
-      "Kun reference. Manglende handler eller aktieopdelinger kan ændre berettigede aktier. Bekræft aktier og skat, før der registreres en udbyttebetaling.",
-  "analysisConfirmReceipt":
-      "Bekræft den faktiske udbyttebetalingsdato, valuta, aktier, skat og beløb i den næste formular. Der bliver ikke registreret noget, før du gemmer.",
-  "analysisDataNotice":
-      "Tredjeparts udbytteplaner er ikke bekræftede betalinger. Kun offentliggjorte datoer vises; fremtidige udbytter forventes ikke.",
-  "analysisPartialData":
-      "* Delvis total: manglende beløb, aktier eller valutakurser er ekskluderet.",
-  "analysisSourceHelp":
-      "Nogle kilder er ikke tilgængelige eller understøttes ikke. En manglende tidsplan betyder ikke noget udbytte.",
+  "analysisEstimateHelp": "Kun reference. Manglende handler eller aktieopdelinger kan ændre berettigede aktier. Bekræft aktier og skat, før der registreres en udbyttebetaling.",
+  "analysisConfirmReceipt": "Bekræft den faktiske udbyttebetalingsdato, valuta, aktier, skat og beløb i den næste formular. Der bliver ikke registreret noget, før du gemmer.",
+  "analysisDataNotice": "Tredjeparts udbytteplaner er ikke bekræftede betalinger. Kun offentliggjorte datoer vises; fremtidige udbytter forventes ikke.",
+  "analysisPartialData": "* Delvis total: manglende beløb, aktier eller valutakurser er ekskluderet.",
+  "analysisSourceHelp": "Nogle kilder er ikke tilgængelige eller understøttes ikke. En manglende tidsplan betyder ikke noget udbytte.",
   "analysisUnavailable": "Midlertidigt utilgængelig",
   "analysisUnsupported": "Ikke understøttet",
   "analysisCached": "Cachelagrede data, opdatering mislykkedes",
@@ -1077,14 +982,12 @@ const Map<String, String> stringsDa = {
       "Tilføj en aktie på fanen Aktier for at se dens analyse.",
   "analysisMonthly": "Månedlig indkomst",
   "analysisContribution": "Udbyttebidrag",
-  "analysisCurrentRates":
-      "Fremmede valutaer bruger tilgængelige aktuelle kurser, ikke historiske modtagelsesdatokurser.",
+  "analysisCurrentRates": "Fremmede valutaer bruger tilgængelige aktuelle kurser, ikke historiske modtagelsesdatokurser.",
   "analysisConcentration": "Besiddelser koncentration",
   "analysisMarketDistribution": "Markedsfordeling",
   "analysisProfitBreakdown": "Overskudskomponenter",
   "analysisFees": "Registrerede handelsgebyrer",
-  "analysisHoldingsNotice":
-      "Kun nuværende beholdninger. Komponenter vises separat og må ikke tilføjes som samlet afkast.",
+  "analysisHoldingsNotice": "Kun nuværende beholdninger. Komponenter vises separat og må ikke tilføjes som samlet afkast.",
   "analysisPreviousMonth": "Forrige måned",
   "analysisNextMonth": "Næste måned",
   "analysisToday": "I dag",
@@ -1101,8 +1004,7 @@ const Map<String, String> stringsDa = {
       "Den faktiske udbyttemodtagelsesdato kan ikke ligge i fremtiden.",
   "analysisUpcoming": "Kommende datoer",
   "dividendReceivedAmount": "Faktisk modtaget udbytte efter skat",
-  "dividendReceivedHint":
-      "Valgfrit. Brug mæglerens faktiske nettoudbytte i stedet for det beregnede beløb.",
+  "dividendReceivedHint": "Valgfrit. Brug mæglerens faktiske nettoudbytte i stedet for det beregnede beløb.",
   'durationMonthsOne': '{m} måned',
   'durationMonthsTwo': '{m} måneder',
   'durationMonthsFew': '{m} måneder',

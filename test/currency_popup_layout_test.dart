@@ -2,7 +2,7 @@ import 'package:assets/services/exchange_rate_service.dart';
 import 'package:assets/utils/currency_util.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

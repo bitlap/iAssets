@@ -1,7 +1,9 @@
 import '../../l10n/l10n.dart';
 import '../common/portfolio_section_heading.dart';
 import '../common/app_tap_surface.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../common/app_colors.dart';
 import '../../config/app_config.dart';
 import '../common/app_ui.dart';

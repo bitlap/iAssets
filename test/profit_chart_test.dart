@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:assets/config/stock_config.dart';
@@ -42,9 +42,8 @@ void main() {
           builder: (context, child) => Directionality(
             textDirection: L10n.isRtl ? TextDirection.rtl : TextDirection.ltr,
             child: MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(1.5)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(1.5)),
               child: child!,
             ),
           ),
@@ -176,9 +175,10 @@ void main() {
           final style = tester.widget<TextButton>(button).style!;
           expect(
             (style.overlayColor ??
-                    Theme.of(
-                      tester.element(button),
-                    ).textButtonTheme.style!.overlayColor)!
+                    Theme.of(tester.element(button))
+                        .textButtonTheme
+                        .style!
+                        .overlayColor)!
                 .resolve({WidgetState.pressed})!
                 .a,
             greaterThan(0),

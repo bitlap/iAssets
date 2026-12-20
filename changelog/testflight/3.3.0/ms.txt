@@ -1,5 +1,5 @@
-• Semak butiran bayaran daripada kad pendapatan diterima dan simulasi perubahan dividen bermula pada 0%.
-• Semak jumlah dividen merentas akaun, senarai dividen pegangan serta kad dan paparan kosong pada iPhone dan iPad.
+• Semak percubaan percuma 1 bulan pelan bulanan, harga pembaharuan dan tarikh luput. Pemulihan yang gagal mesti mengosongkan kelayakan percubaan lama.
+• Dayakan Rantai Kunci iCloud sistem dan uji penyegerakan serta pemadaman sambungan dan kelayakan antara peranti. Sandaran yang dieksport tidak mengandungi kelayakan API.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

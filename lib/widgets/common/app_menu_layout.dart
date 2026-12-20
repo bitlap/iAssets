@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 文字操作菜单按最长文案确定宽度，避免系统按固定档位扩宽后右侧留白。
 BoxConstraints appTextMenuConstraints(

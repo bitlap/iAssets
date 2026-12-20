@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/stock_name_service.dart';
 import 'package:assets/services/serde/converters.dart';
@@ -13,6 +14,7 @@ import 'package:assets/services/stock_data_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
 import '../support/core_fixtures.dart';
 
 class StubQuoteService implements StockQuoteService {
@@ -117,9 +119,8 @@ void main() {
   test('旧持仓首次刷新补齐并持久化，已有英文和自定义股票不重复请求', () async {
     L10n.applyLanguage(L10n.langEn);
     final original = stock(symbol: 'OLD').copyWith(companyName: '旧中文名');
-    final existing = stock(
-      symbol: 'KNOWN',
-    ).copyWith(englishName: 'Existing name');
+    final existing = stock(symbol: 'KNOWN')
+        .copyWith(englishName: 'Existing name');
     final custom = stock(symbol: 'CUSTOM', custom: true);
     var requests = 0;
     final names = StubNameService((value) async {

@@ -4,7 +4,7 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/dialog_utils.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -98,9 +98,8 @@ void main() {
             builder: (ctx) => Directionality(
               textDirection: TextDirection.rtl,
               child: MediaQuery(
-                data: MediaQuery.of(
-                  ctx,
-                ).copyWith(textScaler: const TextScaler.linear(1.8)),
+                data: MediaQuery.of(ctx)
+                    .copyWith(textScaler: const TextScaler.linear(1.8)),
                 child: Align(
                   alignment: Alignment.bottomCenter,
                   child: AppActionSheet(

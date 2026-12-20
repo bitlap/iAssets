@@ -1,10 +1,14 @@
 import 'dart:async';
+
 import 'serde/storage_transaction.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show Locale, PlatformDispatcher;
+
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
+
 import '../l10n/l10n.dart';
 import '../models/dividend_announcement.dart';
 import 'icloud_storage.dart';

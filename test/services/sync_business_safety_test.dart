@@ -1,5 +1,7 @@
 import 'package:assets/services/serde/replicated_document.dart';
+
 import 'dart:io';
+
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_activity.dart';
 import 'package:assets/services/serde/reliable_stock_store.dart';
@@ -11,6 +13,7 @@ import 'package:assets/services/settings_service.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/utils/stock_calculator.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../support/core_fixtures.dart';
 import '../support/pro_fixtures.dart';
 
@@ -76,89 +79,86 @@ void main() {
     },
   );
 
-  test(
-    'regression: concurrent sales pause, preserve originals and require valid choices',
-    () async {
-      final root = await Directory.systemTemp.createTemp('oversell-audit-');
-      addTearDown(() => root.delete(recursive: true));
-      for (final name in ['a', 'b', 'cloud']) {
-        await Directory('${root.path}/$name').create();
-      }
-      final a = ReliableStockStore(
-        '${root.path}/a',
-        cloudDirectory: '${root.path}/cloud',
-      );
-      final b = ReliableStockStore(
-        '${root.path}/b',
-        cloudDirectory: '${root.path}/cloud',
-      );
-      await a.save(
-        [stock()],
-        {
-          'TEST': [trade(shares: 10)],
-        },
-        {},
-      );
-      final beforeA = await a.read(), beforeB = await b.read();
-      a.cloudDirectory = b.cloudDirectory = null;
-      final aRows = [
-        ...beforeA.operations['TEST']!,
-        trade(type: StockConfig.opSellType, shares: 8, price: 12),
-      ];
-      final bRows = [
-        ...beforeB.operations['TEST']!,
-        trade(type: StockConfig.opSellType, shares: 8, price: 12),
-      ];
-      expect(StockCalculator.calculateRecordStats(aRows).currentShares, 2);
-      expect(StockCalculator.calculateRecordStats(bRows).currentShares, 2);
-      await a.save(
-        [StockCalculator.recalculateFromRecords(beforeA.stocks.single, aRows)],
-        {'TEST': aRows},
-        null,
-        base: beforeA,
-      );
-      await b.save(
-        [StockCalculator.recalculateFromRecords(beforeB.stocks.single, bRows)],
-        {'TEST': bRows},
-        null,
-        base: beforeB,
-      );
-      a.cloudDirectory = b.cloudDirectory = '${root.path}/cloud';
-      await a.read();
-      await b.read();
-      final merged = await a.read();
-      final sold = merged.operations['TEST']!
-          .where((r) => r.type == StockConfig.opSellType)
-          .fold(0.0, (sum, r) => sum + r.shares);
-      expect(sold, 0);
-      expect(merged.stocks.single.shares, 10);
-      expect(merged.stocks.single.hasTradeConflict, isTrue);
-      final conflicts = await a.conflicts(unresolvedOnly: true);
-      final trades = conflicts.entries
-          .where((e) => e.key.startsWith('operation/'))
-          .toList();
-      expect(trades, hasLength(2));
-      final keep = trades.first.value.firstWhere((v) => v['deleted'] != true);
-      await a.resolve(trades.first.key, storageFingerprint(keep));
-      final other = trades.last.value.firstWhere((v) => v['deleted'] != true);
-      await expectLater(
-        a.resolve(trades.last.key, storageFingerprint(other)),
-        throwsA(isA<StockTradeConflictException>()),
-      );
-      final reject = trades.last.value.firstWhere((v) => v['deleted'] == true);
-      await a.resolve(trades.last.key, storageFingerprint(reject));
-      await b.read();
-      final confirmed = await a.read();
-      expect(confirmed.stocks.single.shares, 2);
-      expect(confirmed.stocks.single.hasTradeConflict, isFalse);
-      expect(await a.conflicts(unresolvedOnly: true), isEmpty);
-      expect(await b.conflicts(unresolvedOnly: true), isEmpty);
-      // Repeated exchanges do not recreate resolved semantic conflicts.
-      await b.read();
-      await a.read();
-      expect(await a.conflicts(unresolvedOnly: true), isEmpty);
-    },
-  );
+  test('regression: concurrent sales pause, preserve originals and require valid choices', () async {
+    final root = await Directory.systemTemp.createTemp('oversell-audit-');
+    addTearDown(() => root.delete(recursive: true));
+    for (final name in ['a', 'b', 'cloud']) {
+      await Directory('${root.path}/$name').create();
+    }
+    final a = ReliableStockStore(
+      '${root.path}/a',
+      cloudDirectory: '${root.path}/cloud',
+    );
+    final b = ReliableStockStore(
+      '${root.path}/b',
+      cloudDirectory: '${root.path}/cloud',
+    );
+    await a.save(
+      [stock()],
+      {
+        'TEST': [trade(shares: 10)],
+      },
+      {},
+    );
+    final beforeA = await a.read(), beforeB = await b.read();
+    a.cloudDirectory = b.cloudDirectory = null;
+    final aRows = [
+      ...beforeA.operations['TEST']!,
+      trade(type: StockConfig.opSellType, shares: 8, price: 12),
+    ];
+    final bRows = [
+      ...beforeB.operations['TEST']!,
+      trade(type: StockConfig.opSellType, shares: 8, price: 12),
+    ];
+    expect(StockCalculator.calculateRecordStats(aRows).currentShares, 2);
+    expect(StockCalculator.calculateRecordStats(bRows).currentShares, 2);
+    await a.save(
+      [StockCalculator.recalculateFromRecords(beforeA.stocks.single, aRows)],
+      {'TEST': aRows},
+      null,
+      base: beforeA,
+    );
+    await b.save(
+      [StockCalculator.recalculateFromRecords(beforeB.stocks.single, bRows)],
+      {'TEST': bRows},
+      null,
+      base: beforeB,
+    );
+    a.cloudDirectory = b.cloudDirectory = '${root.path}/cloud';
+    await a.read();
+    await b.read();
+    final merged = await a.read();
+    final sold = merged.operations['TEST']!
+        .where((r) => r.type == StockConfig.opSellType)
+        .fold(0.0, (sum, r) => sum + r.shares);
+    expect(sold, 0);
+    expect(merged.stocks.single.shares, 10);
+    expect(merged.stocks.single.hasTradeConflict, isTrue);
+    final conflicts = await a.conflicts(unresolvedOnly: true);
+    final trades = conflicts.entries
+        .where((e) => e.key.startsWith('operation/'))
+        .toList();
+    expect(trades, hasLength(2));
+    final keep = trades.first.value.firstWhere((v) => v['deleted'] != true);
+    await a.resolve(trades.first.key, storageFingerprint(keep));
+    final other = trades.last.value.firstWhere((v) => v['deleted'] != true);
+    await expectLater(
+      a.resolve(trades.last.key, storageFingerprint(other)),
+      throwsA(isA<StockTradeConflictException>()),
+    );
+    final reject = trades.last.value.firstWhere((v) => v['deleted'] == true);
+    await a.resolve(trades.last.key, storageFingerprint(reject));
+    await b.read();
+    final confirmed = await a.read();
+    expect(confirmed.stocks.single.shares, 2);
+    expect(confirmed.stocks.single.hasTradeConflict, isFalse);
+    expect(await a.conflicts(unresolvedOnly: true), isEmpty);
+    expect(await b.conflicts(unresolvedOnly: true), isEmpty);
+    // Repeated exchanges do not recreate resolved semantic conflicts.
+    await b.read();
+    await a.read();
+    expect(await a.conflicts(unresolvedOnly: true), isEmpty);
+  });
 
   test('regression: malformed assets fail before any stock changes', () async {
     final dir = await initializeTestStorage();

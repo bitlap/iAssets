@@ -1,8 +1,12 @@
+import 'support/material_finders.dart';
+
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'dart:ui' as ui;
+
 import 'package:flutter/rendering.dart';
 
 void main() {
@@ -33,7 +37,7 @@ void main() {
             ),
           ),
         );
-        final addBounds = tester.getRect(find.byTooltip('添加'));
+        final addBounds = tester.getRect(findTooltip('添加'));
         Future<List<int>> addPixels() async => (await tester.runAsync(() async {
           final boundary =
               boundaryKey.currentContext!.findRenderObject()!
@@ -66,7 +70,7 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 250));
-        expect(tester.getRect(find.byTooltip('添加')), addBounds);
+        expect(tester.getRect(findTooltip('添加')), addBounds);
         expect(
           find.ancestor(
             of: find.byKey(const ValueKey('bottom-tab-background')),
@@ -364,7 +368,7 @@ void main() {
               expect(tester.widget<ScaleTransition>(transition).scale.value, 1);
               expect(taps, index + 1);
             }
-            final add = find.byTooltip('添加');
+            final add = findTooltip('添加');
             final glass = find.descendant(
               of: add,
               matching: find.byType(ClipRRect),
@@ -409,7 +413,7 @@ void main() {
         ),
       );
       final capsule = tester.getRect(find.byType(ClipRRect).first);
-      final add = tester.getRect(find.byTooltip('添加'));
+      final add = tester.getRect(findTooltip('添加'));
       expect(add.height, closeTo(capsule.height, 0.1));
       expect(add.top, closeTo(capsule.top, 0.1));
       expect(add.width, add.height);
@@ -475,12 +479,12 @@ void main() {
                 : const Color(0xFF19181E),
             reason: '深色主题恢复浅色文字，浅色主题保留截图深色',
           );
-          await tester.tap(find.byTooltip('Add'));
+          await tester.tap(findTooltip('Add'));
           await tester.pumpAndSettle();
           expect(additions, 1);
           expect(selected, 1);
           expect(find.byIcon(Icons.search), findsNothing);
-          final addSize = tester.getSize(find.byTooltip('Add'));
+          final addSize = tester.getSize(findTooltip('Add'));
           expect(addSize.width, addSize.height);
           expect(addSize.height, scale == 1 ? 56 : 44 + (12 * scale).ceil());
           expect(
@@ -489,10 +493,10 @@ void main() {
           );
           expect(
             tester.getRect(find.byType(ClipRRect).first).right,
-            lessThan(tester.getRect(find.byTooltip('Add')).left),
+            lessThan(tester.getRect(findTooltip('Add')).left),
           );
           expect(
-            tester.getCenter(find.byTooltip('Add')).dx,
+            tester.getCenter(findTooltip('Add')).dx,
             greaterThan(tester.getCenter(find.text('Assets')).dx),
           );
           for (final label in ['Stocks', 'Crypto', 'Assets']) {

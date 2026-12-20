@@ -1,8 +1,10 @@
 import 'package:assets/services/corporate_action_service.dart';
 import 'package:http/testing.dart';
 import 'package:http/http.dart' as http;
+
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:assets/config/app_config.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/models/stock_search_models.dart';
@@ -10,6 +12,7 @@ import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/stock_quote_service.dart';
 import 'package:assets/task/profit_task.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../support/core_fixtures.dart';
 
 class QuoteStub implements StockQuoteService {

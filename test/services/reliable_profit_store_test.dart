@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/serde/reliable_profit_store.dart';
 import 'package:assets/services/serde/replicated_document.dart';
@@ -41,15 +42,12 @@ void main() {
   test(
     'migrates each legacy source independently and rejects malformed originals',
     () async {
-      await File(
-        '${a.path}/profit_history_daily.json',
-      ).writeAsString(jsonEncode([point(0, 10).toJson()]));
-      await File(
-        '${cloud.path}/profit_history_intraday.json',
-      ).writeAsString(jsonEncode([point(1, 20).toJson()]));
-      await File(
-        '${cloud.path}/today_baseline.json',
-      ).writeAsString('{"day":"2026-12-12","baseline":3}');
+      await File('${a.path}/profit_history_daily.json')
+          .writeAsString(jsonEncode([point(0, 10).toJson()]));
+      await File('${cloud.path}/profit_history_intraday.json')
+          .writeAsString(jsonEncode([point(1, 20).toJson()]));
+      await File('${cloud.path}/today_baseline.json')
+          .writeAsString('{"day":"2026-12-12","baseline":3}');
       one.cloudDirectory = cloud.path;
       expect((await one.readHistory('daily')).single.totalProfit, 10);
       expect((await one.readHistory('intraday')).single.totalProfit, 20);
@@ -100,8 +98,7 @@ void main() {
       final remote = await two.readHistory('daily');
       remote.add(point(1, 20));
       await two.saveHistory('daily', remote);
-      await one
-          .readBaseline(); // Advances generic baseline, not the loaded list token.
+      await one.readBaseline(); // Advances generic baseline, not the loaded list token.
       stale.clear();
       await one.saveHistory('daily', stale);
       expect((await one.readHistory('daily')).map((s) => s.totalProfit), [20]);
@@ -145,41 +142,30 @@ void main() {
     },
   );
 
-  test(
-    'invalid values, duplicate timestamps and currencies never replace valid data',
-    () async {
-      await one.saveHistory('daily', [point(0, 10)]);
-      final before = await File(
-        '${a.path}/$profitSyncStateFile',
-      ).readAsString();
-      await expectLater(
-        one.saveHistory('daily', [point(0, double.nan)]),
-        throwsFormatException,
-      );
-      await expectLater(
-        one.saveHistory('daily', [point(0, 10), point(0, 20)]),
-        throwsFormatException,
-      );
-      await expectLater(
-        one.saveBaseline('2026-02-31', 3),
-        throwsFormatException,
-      );
-      await expectLater(
-        one.importData({
-          'daily': [],
-          'intraday': [],
-          'baselines': [
-            {'day': '2026-12-12', 'baseline': 4, 'currency': 'HKD'},
-          ],
-        }),
-        throwsFormatException,
-      );
-      expect(
-        await File('${a.path}/$profitSyncStateFile').readAsString(),
-        before,
-      );
-    },
-  );
+  test('invalid values, duplicate timestamps and currencies never replace valid data', () async {
+    await one.saveHistory('daily', [point(0, 10)]);
+    final before = await File('${a.path}/$profitSyncStateFile').readAsString();
+    await expectLater(
+      one.saveHistory('daily', [point(0, double.nan)]),
+      throwsFormatException,
+    );
+    await expectLater(
+      one.saveHistory('daily', [point(0, 10), point(0, 20)]),
+      throwsFormatException,
+    );
+    await expectLater(one.saveBaseline('2026-02-31', 3), throwsFormatException);
+    await expectLater(
+      one.importData({
+        'daily': [],
+        'intraday': [],
+        'baselines': [
+          {'day': '2026-12-12', 'baseline': 4, 'currency': 'HKD'},
+        ],
+      }),
+      throwsFormatException,
+    );
+    expect(await File('${a.path}/$profitSyncStateFile').readAsString(), before);
+  });
 
   test(
     'newer or corrupt legacy mirrors cannot replace canonical history',
@@ -208,21 +194,18 @@ void main() {
     },
   );
 
-  test(
-    'damaged canonical requires explicit recovery and retains the damaged original',
-    () async {
-      await one.saveHistory('daily', [point(0, 10)]);
-      await one.saveHistory('daily', [point(0, 20)]);
-      final file = File('${a.path}/$profitSyncStateFile');
-      await file.writeAsString('{damaged');
-      await expectLater(one.readHistory('daily'), throwsFormatException);
-      expect(await one.canRecover(), isTrue);
-      await one.recover();
-      expect((await one.readHistory('daily')).single.totalProfit, 10);
-      expect(
-        a.listSync().whereType<File>().any((f) => f.path.contains('.damaged.')),
-        isTrue,
-      );
-    },
-  );
+  test('damaged canonical requires explicit recovery and retains the damaged original', () async {
+    await one.saveHistory('daily', [point(0, 10)]);
+    await one.saveHistory('daily', [point(0, 20)]);
+    final file = File('${a.path}/$profitSyncStateFile');
+    await file.writeAsString('{damaged');
+    await expectLater(one.readHistory('daily'), throwsFormatException);
+    expect(await one.canRecover(), isTrue);
+    await one.recover();
+    expect((await one.readHistory('daily')).single.totalProfit, 10);
+    expect(
+      a.listSync().whereType<File>().any((f) => f.path.contains('.damaged.')),
+      isTrue,
+    );
+  });
 }

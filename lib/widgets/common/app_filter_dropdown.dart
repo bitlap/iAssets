@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'app_colors.dart';
 import 'app_menu_layout.dart';
 import 'app_popup_menu.dart';
@@ -42,9 +43,8 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
     final selectedValue = widget.items.any((item) => item.value == widget.value)
         ? widget.value
         : null;
-    final textStyle = Theme.of(
-      context,
-    ).textTheme.bodyMedium!.merge(widget.style ?? TextStyles.body13);
+    final textStyle = Theme.of(context).textTheme.bodyMedium!
+        .merge(widget.style ?? TextStyles.body13);
     final items = widget.items;
     final selected = items.indexWhere((item) => item.value == selectedValue);
     Widget label(int index, {bool compact = false}) {

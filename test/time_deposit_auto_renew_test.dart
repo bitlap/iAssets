@@ -1,4 +1,5 @@
 import 'package:assets/widgets/common/app_popup_menu.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -11,7 +12,7 @@ import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
@@ -57,49 +58,46 @@ void main() {
     },
   );
 
-  test(
-    'renewal respects maturity date, compounds missed terms once and preserves identity',
-    () {
-      final original = sample();
-      final snapshot = jsonEncode(original.toJson());
-      expect(
-        identical(
-          original.renewedThrough(DateTime(2100, 4, 14, 23, 59)),
-          original,
-        ),
-        isTrue,
-      );
-      final first = original.renewedThrough(DateTime(2100, 4, 15));
-      expect(first.principal, 1015);
-      expect(first.startDate, DateTime(2100, 4, 15));
-      expect(first.endDate, DateTime(2100, 7, 15));
-      final caughtUp = original.renewedThrough(DateTime(2101, 1, 15, 17));
-      expect(caughtUp.principal, closeTo(1000 * pow(1.015, 4), 1e-9));
-      expect(caughtUp.startDate, DateTime(2101, 1, 15));
-      expect(caughtUp.endDate, DateTime(2101, 4, 15));
-      expect(caughtUp.id, original.id);
-      expect(caughtUp.categoryId, original.categoryId);
-      expect(caughtUp.currency, original.currency);
-      expect(caughtUp.sortOrder, 7);
-      expect(caughtUp.createdAt, original.createdAt);
-      expect(caughtUp.annualRate, 6);
-      expect(caughtUp.durationMonths, 3);
-      expect(
-        identical(caughtUp.renewedThrough(DateTime(2101, 1, 15, 23)), caughtUp),
-        isTrue,
-      );
-      expect(jsonEncode(original.toJson()), snapshot);
-      expect(
-        identical(
-          sample(autoRenew: false).renewedThrough(DateTime(2200)),
-          original,
-        ),
-        isFalse,
-      );
-      final off = sample(autoRenew: false);
-      expect(identical(off.renewedThrough(DateTime(2200)), off), isTrue);
-    },
-  );
+  test('renewal respects maturity date, compounds missed terms once and preserves identity', () {
+    final original = sample();
+    final snapshot = jsonEncode(original.toJson());
+    expect(
+      identical(
+        original.renewedThrough(DateTime(2100, 4, 14, 23, 59)),
+        original,
+      ),
+      isTrue,
+    );
+    final first = original.renewedThrough(DateTime(2100, 4, 15));
+    expect(first.principal, 1015);
+    expect(first.startDate, DateTime(2100, 4, 15));
+    expect(first.endDate, DateTime(2100, 7, 15));
+    final caughtUp = original.renewedThrough(DateTime(2101, 1, 15, 17));
+    expect(caughtUp.principal, closeTo(1000 * pow(1.015, 4), 1e-9));
+    expect(caughtUp.startDate, DateTime(2101, 1, 15));
+    expect(caughtUp.endDate, DateTime(2101, 4, 15));
+    expect(caughtUp.id, original.id);
+    expect(caughtUp.categoryId, original.categoryId);
+    expect(caughtUp.currency, original.currency);
+    expect(caughtUp.sortOrder, 7);
+    expect(caughtUp.createdAt, original.createdAt);
+    expect(caughtUp.annualRate, 6);
+    expect(caughtUp.durationMonths, 3);
+    expect(
+      identical(caughtUp.renewedThrough(DateTime(2101, 1, 15, 23)), caughtUp),
+      isTrue,
+    );
+    expect(jsonEncode(original.toJson()), snapshot);
+    expect(
+      identical(
+        sample(autoRenew: false).renewedThrough(DateTime(2200)),
+        original,
+      ),
+      isFalse,
+    );
+    final off = sample(autoRenew: false);
+    expect(identical(off.renewedThrough(DateTime(2200)), off), isTrue);
+  });
 
   test(
     'month-end and leap-year maturities clamp without skipping February',

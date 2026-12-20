@@ -1,5 +1,5 @@
-• Prüfe Ausschüttungsdetails gebuchter Einnahmen und die Dividendensimulation mit 0 % als Startwert.
-• Prüfe kontenübergreifende Dividenden, die Dividendenliste sowie Karten und leere Ansichten auf iPhone und iPad.
+• Prüfe den kostenlosen Probemonat im Monatsabo, den Verlängerungspreis und das Ablaufdatum. Nach fehlgeschlagener Wiederherstellung darf keine veraltete Testberechtigung erscheinen.
+• Aktiviere den iCloud-Schlüsselbund und teste das Synchronisieren und Entfernen von Verbindungen und Zugangsdaten auf mehreren Geräten. Exportierte Backups enthalten keine API-Zugangsdaten.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

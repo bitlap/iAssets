@@ -1,10 +1,12 @@
 import 'dart:convert';
+
 import 'package:archive/archive.dart';
 import 'package:assets/services/dividend_announcement_service.dart';
 import 'package:assets/services/etf_issuer_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
 import '../support/core_fixtures.dart';
 
 void main() {
@@ -57,9 +59,8 @@ void main() {
           );
         }),
       );
-      final fund = stock(
-        symbol: 'VUG',
-      ).copyWith(englishName: 'Vanguard Example ETF');
+      final fund = stock(symbol: 'VUG')
+          .copyWith(englishName: 'Vanguard Example ETF');
       final event = (await sut.fetch(fund)).announcements.single;
       expect(event.paymentDate, isNull);
       expect(event.noticeDate, DateTime(2026, 12, hasEx ? 20 : 21));
@@ -109,9 +110,8 @@ void main() {
         );
       }),
     );
-    final vug = stock(
-      symbol: 'VUG',
-    ).copyWith(englishName: 'Vanguard Example ETF');
+    final vug = stock(symbol: 'VUG')
+        .copyWith(englishName: 'Vanguard Example ETF');
     final events = (await sut.fetch(vug)).announcements;
     expect(calls.map((q) => q.host), [
       'api.nasdaq.com',
@@ -292,9 +292,8 @@ void main() {
           return http.Response('', 404);
         }),
       );
-      final fund = stock(
-        symbol: 'FUND',
-      ).copyWith(englishName: known ? 'iShares Example ETF' : null);
+      final fund = stock(symbol: 'FUND')
+          .copyWith(englishName: known ? 'iShares Example ETF' : null);
       await sut.fetch(fund);
       expect(calls.map((uri) => uri.host), [
         if (!known) 'api.nasdaq.com',

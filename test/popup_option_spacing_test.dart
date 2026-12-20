@@ -11,7 +11,7 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/backup_dialog.dart';
 import 'package:assets/widgets/stock/add_stock_sheet.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';

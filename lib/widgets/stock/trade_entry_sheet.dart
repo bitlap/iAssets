@@ -4,16 +4,20 @@ import '../../utils/center_toast.dart';
 import '../common/operation_feedback_anchor.dart';
 import '../../utils/date_time_util.dart';
 import '../common/form_change_tracker.dart';
+
 import 'dart:async';
+
 import '../common/currency_selector.dart';
 import 'stock_entry_header.dart';
 import '../common/app_filter_dropdown.dart';
 import '../common/change_preview.dart';
 import '../../models/stock_search_models.dart';
 import '../../services/stock_quote_service.dart';
+
 import 'package:decimal/decimal.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/stock_model.dart';

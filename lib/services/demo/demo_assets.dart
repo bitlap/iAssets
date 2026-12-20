@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import '../../l10n/l10n.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_activity.dart';
@@ -190,9 +191,8 @@ class DemoAssets {
         final renewed = term.renewedThrough(now);
         change(term, renewed, renewed.startDate);
         activity.add(
-          DepositTerm(
-            term,
-          ).record(term.interest, term.endDate, true, term.endDate),
+          DepositTerm(term)
+              .record(term.interest, term.endDate, true, term.endDate),
         );
         assets.last = renewed;
       }
@@ -212,9 +212,8 @@ class DemoAssets {
       )..createdAt = start;
       change(null, past, start);
       activity.add(
-        DepositTerm(
-          past,
-        ).record(past.interest, past.endDate, false, past.endDate),
+        DepositTerm(past)
+            .record(past.interest, past.endDate, false, past.endDate),
       );
       change(past, null, past.endDate.add(const Duration(hours: 1)));
     }

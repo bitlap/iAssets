@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 确保列表表头与卡片内容的列边界一致。
 class StockColumns extends StatelessWidget {

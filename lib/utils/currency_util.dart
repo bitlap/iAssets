@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/utils/market_util.dart';
+
 import '../services/exchange_rate_service.dart';
 
 /// 货币格式化与转换工具（数据源来自 ExchangeRateService）

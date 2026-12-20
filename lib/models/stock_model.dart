@@ -2,6 +2,7 @@ import 'corporate_action.dart';
 import '../services/serde/replicated_document.dart' show newStorageId;
 import 'trade_action.dart';
 export 'trade_action.dart';
+
 import 'package:assets/utils/currency_util.dart';
 
 import '../utils/market_util.dart';

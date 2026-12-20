@@ -1,5 +1,5 @@
-• Sprawdź szczegóły otrzymanych wypłat oraz symulację zmiany dywidendy z wartością początkową 0%.
-• Sprawdź łączne dywidendy z różnych rachunków, listę dywidend oraz karty i puste widoki na iPhonie i iPadzie.
+• Sprawdź bezpłatny miesiąc próbny planu miesięcznego, cenę odnowienia i termin ważności. Po nieudanym odtworzeniu stare uprawnienie do okresu próbnego musi zniknąć.
+• Włącz systemowy Pęk kluczy iCloud i sprawdź synchronizację oraz usuwanie połączeń i danych uwierzytelniających między urządzeniami. Eksportowane kopie nie zawierają danych API.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

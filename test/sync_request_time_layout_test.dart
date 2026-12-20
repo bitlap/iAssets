@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
@@ -6,9 +7,10 @@ import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/sync_recovery_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 
 void main() {
@@ -111,9 +113,9 @@ void main() {
         history!.completedAt,
       );
       await tester.runAsync(
-        () => File(
-          '${directory.path}/iAssetsSync/sync_request_history.json',
-        ).writeAsString('{damaged'),
+        () =>
+            File('${directory.path}/iAssetsSync/sync_request_history.json')
+                .writeAsString('{damaged'),
       );
       await tester.pumpWidget(
         MaterialApp(

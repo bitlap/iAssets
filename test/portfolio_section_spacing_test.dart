@@ -1,6 +1,7 @@
 import 'package:assets/widgets/stock/closed_positions_page.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/widgets/common/portfolio_section_heading.dart';
+
 import 'dart:io';
 
 import 'package:assets/services/icloud_storage.dart';
@@ -8,7 +9,7 @@ import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';

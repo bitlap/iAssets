@@ -1,10 +1,14 @@
 import 'closed_position.dart';
 import 'stock_ledger.dart';
 import 'replicated_document.dart';
+
 import 'package:flutter/foundation.dart';
+
 import '../../utils/custom_stock_image.dart';
+
 import 'dart:convert';
 import 'dart:io';
+
 import '../../models/stock_model.dart';
 import 'converters.dart';
 import 'file_io.dart';
@@ -47,9 +51,9 @@ class ReliableStockStore {
           ? const StockTradeConflictException()
           : const SyncConflictException(),
       compatibilityFiles: (entities, revision) {
-        final snapshot = StockSnapshot.fromEntities(
-          entities,
-        ).withRevision(revision).recalculated;
+        final snapshot = StockSnapshot.fromEntities(entities)
+            .withRevision(revision)
+            .recalculated;
         return {
           stocksFile: stocksToJson(snapshot.stocks),
           recordsFile: recordsToJson(snapshot.operations),
@@ -145,9 +149,9 @@ class ReliableStockStore {
         baseRevision: state.revision,
       );
     }
-    return StockSnapshot.fromEntities(
-      state.visible,
-    ).withRevision(state.revision).recalculated;
+    return StockSnapshot.fromEntities(state.visible)
+        .withRevision(state.revision)
+        .recalculated;
   }
 
   /// 名称查询可能耗时，只修改当前仍存在且缺少英文名的证券。
@@ -172,9 +176,9 @@ class ReliableStockStore {
       }
       return updated;
     });
-    return StockSnapshot.fromEntities(
-      state.visible,
-    ).withRevision(state.revision).recalculated;
+    return StockSnapshot.fromEntities(state.visible)
+        .withRevision(state.revision)
+        .recalculated;
   }
 
   Future<StockSnapshot> save(
@@ -215,9 +219,9 @@ class ReliableStockStore {
         ordering: entities,
       ).entities;
     }, baseRevision: base?.revision);
-    return StockSnapshot.fromEntities(
-      state.visible,
-    ).withRevision(state.revision).recalculated;
+    return StockSnapshot.fromEntities(state.visible)
+        .withRevision(state.revision)
+        .recalculated;
   }
 
   Future<bool> canRecover() => _store.canRecover();
@@ -230,8 +234,8 @@ class ReliableStockStore {
   }) => _store.conflicts(unresolvedOnly: unresolvedOnly);
   Future<StockSnapshot> resolve(String id, String fingerprint) async {
     final state = await _store.resolve(id, fingerprint);
-    return StockSnapshot.fromEntities(
-      state.visible,
-    ).withRevision(state.revision).recalculated;
+    return StockSnapshot.fromEntities(state.visible)
+        .withRevision(state.revision)
+        .recalculated;
   }
 }

@@ -54,9 +54,8 @@ class _ActivityDetailState extends State<_ActivityDetail> {
       return L10n.t(value ? 'activityEnabled' : 'activityDisabled');
     }
     if (key == 'startDate') {
-      return DateFormat.yMd(
-        L10n.intlLocale,
-      ).format(DateTime.parse(value as String));
+      return DateFormat.yMd(L10n.intlLocale)
+          .format(DateTime.parse(value as String));
     }
     if (value is num) {
       final number = value.toDouble();

@@ -25,8 +25,7 @@ const Map<String, String> stringsSv = {
   "incomeReviewTitle": "Inkomster att granska",
   "incomeReviewDays": "Senaste {days} dagarna",
   "incomeReviewEmpty": "Inga inkomster att granska",
-  "incomeReviewHint":
-      "Betalnings- eller förfallodagen har passerat utan registrerad inbetalning.",
+  "incomeReviewHint": "Betalnings- eller förfallodagen har passerat utan registrerad inbetalning.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Beräknad ränta",
   "incomeThisYear": "Mottaget i år",
@@ -55,8 +54,7 @@ const Map<String, String> stringsSv = {
   "incomeDestination": "Räntan betalas till",
   "incomeMaturity": "Förfallodag",
   "incomeAsset": "Visa tillgång",
-  "incomeNote":
-      "Endast ränta utan kapitalbelopp. Registrering ökar inte de totala tillgångarna.",
+  "incomeNote": "Endast ränta utan kapitalbelopp. Registrering ökar inte de totala tillgångarna.",
   "reminderTitle": "Påminnelser om förfall",
   "reminderLead": "Dagar i förväg",
   "reminderDay": "På förfallodagen",
@@ -75,8 +73,7 @@ const Map<String, String> stringsSv = {
   "fxExposure":
       "Efter noteringsvaluta. Kryptotillgångar visas separat från USD-saldon.",
   "fxScenario": "Valutakursscenario",
-  "fxNote":
-      "Visar endast effekten på det omräknade totalbeloppet. Räknas inte som avkastning.",
+  "fxNote": "Visar endast effekten på det omräknade totalbeloppet. Räknas inte som avkastning.",
   "depositUnmaturedInterest": "Beräknad ränta på aktiva insättningar",
   "depositMonthlySummary": "Genomsnittlig inlåningsränta per månad",
   "depositIncome": "Ränta på fasträntekonton",
@@ -86,10 +83,8 @@ const Map<String, String> stringsSv = {
   "depositMaturityAmount": "Belopp vid förfall",
   "depositMonthlyEstimate": "Månadsprognos",
   "depositAtMaturity": "Ränta vid förfall",
-  "depositIncomeNote":
-      "De totala tillgångarna inkluderar beräknad ränta för hela bindningstiden på fasträntekonton som ännu inte förfallit. Bankens avräkning gäller.",
-  "depositIncomeHelp":
-      "Månadsgenomsnitt = kapital × årsränta ÷ 12. Upplupen ränta beräknas efter antalet dagar sedan start.\n\nRäntan för varje insättningsmånad fördelas per dag mellan kalendermånader. Det är inga månadsutbetalningar. Vid förfall visas all ränta utan kapitalet i förfallomånaden.\n\nEndast aktuell löptid räknas. Vid förnyelse används det nya kapitalet. Det beräknade slutbeloppet ingår redan i de totala tillgångarna.",
+  "depositIncomeNote": "De totala tillgångarna inkluderar beräknad ränta för hela bindningstiden på fasträntekonton som ännu inte förfallit. Bankens avräkning gäller.",
+  "depositIncomeHelp": "Månadsgenomsnitt = kapital × årsränta ÷ 12. Upplupen ränta beräknas efter antalet dagar sedan start.\n\nRäntan för varje insättningsmånad fördelas per dag mellan kalendermånader. Det är inga månadsutbetalningar. Vid förfall visas all ränta utan kapitalet i förfallomånaden.\n\nEndast aktuell löptid räknas. Vid förnyelse används det nya kapitalet. Det beräknade slutbeloppet ingår redan i de totala tillgångarna.",
   "guideTitle": "Kom igång",
   "guideStart": "Välkommen till iAssets",
   "guideSkip": "Hoppa över",
@@ -115,16 +110,12 @@ const Map<String, String> stringsSv = {
   "heldScope": "Öppna",
   "closedScope": "Stängda",
   "closedEmpty": "Inga stängda positioner",
-  "closedLegacy":
-      "Uppgifter som tagits bort i äldre versioner kan inte återställas automatiskt.",
+  "closedLegacy": "Uppgifter som tagits bort i äldre versioner kan inte återställas automatiskt.",
   "confirmClose": "Stäng positionen?",
-  "closeArchiveHint":
-      "Positionen tas bort från innehaven. Affärer och utdelningar sparas under Stängda positioner.",
+  "closeArchiveHint": "Positionen tas bort från innehaven. Affärer och utdelningar sparas under Stängda positioner.",
   "resultCloseSuccess": "Positionen stängdes och sparades",
-  "closedDelete":
-      "Ta bort alla affärer och utdelningar för denna position permanent? Åtgärden kan inte ångras. Andra positioner och säkerhetskopior påverkas inte.",
-  "corporateSourceConflict":
-      "Källorna för bolagshändelsen skiljer sig åt. Kontrollera dem innan en kvot tillämpas.",
+  "closedDelete": "Ta bort alla affärer och utdelningar för denna position permanent? Åtgärden kan inte ångras. Andra positioner och säkerhetskopior påverkas inte.",
+  "corporateSourceConflict": "Källorna för bolagshändelsen skiljer sig åt. Kontrollera dem innan en kvot tillämpas.",
   "corporateLater": "Senare",
   "corporateActions": "Bolagshändelser",
   "corporateSplit": "Aktiesplit",
@@ -133,12 +124,9 @@ const Map<String, String> stringsSv = {
   "corporateDue": "Gäller · Kontrollera",
   "corporateApply": "Bekräfta justering",
   "corporateHandled": "Redan hanterat",
-  "corporateHint":
-      "Endast antalet aktier ändras; total kostnad är oförändrad. Kontrollera kvot, ikraftträdandedatum och mäklarens hantering av fraktioner. Offentliga data kan vara försenade eller ofullständiga.",
-  "corporateReview":
-      "Positionen har korrigerats eller historiken är ofullständig. Kontrollera först för att undvika dubbel justering.",
-  "corporateHandledHint":
-      "Markera hanterat utan att ändra aktier eller kostnad. Bekräfta att positionen i appen är korrekt och inte behöver räknas om igen.",
+  "corporateHint": "Endast antalet aktier ändras; total kostnad är oförändrad. Kontrollera kvot, ikraftträdandedatum och mäklarens hantering av fraktioner. Offentliga data kan vara försenade eller ofullständiga.",
+  "corporateReview": "Positionen har korrigerats eller historiken är ofullständig. Kontrollera först för att undvika dubbel justering.",
+  "corporateHandledHint": "Markera hanterat utan att ändra aktier eller kostnad. Bekräfta att positionen i appen är korrekt och inte behöver räknas om igen.",
   "corporateEffectiveDate": "Ikraftträdandedatum",
 
   "imageTooLarge": "Bilder får vara högst 20 MB",
@@ -146,10 +134,8 @@ const Map<String, String> stringsSv = {
   "syncAccountChanged":
       "Ditt iCloud-konto har ändrats. Synkroniseringen är pausad.",
   "syncUseAccount": "Synkronisera med detta konto",
-  "syncAccountMergeWarning":
-      "Lokala data slås ihop med det aktuella iCloud-kontot. Bekräfta att kontot tillhör dig.",
-  "syncTradeConflict":
-      "Samtidiga transaktioner står i konflikt. Granska posterna under Synkronisering och återställning innan du fortsätter.",
+  "syncAccountMergeWarning": "Lokala data slås ihop med det aktuella iCloud-kontot. Bekräfta att kontot tillhör dig.",
+  "syncTradeConflict": "Samtidiga transaktioner står i konflikt. Granska posterna under Synkronisering och återställning innan du fortsätter.",
 
   "syncProfitHistory": "Vinst-/förlusthistorik",
   "syncDailyProfits": "Daglig vinst-/förlusthistorik",
@@ -158,18 +144,14 @@ const Map<String, String> stringsSv = {
 
   "syncLastSuccess": "Senaste lyckade synkronisering",
   "syncLastAttempt": "Senaste försök",
-  "syncTimeHint":
-      "Tiderna gäller manuella förfrågningar på denna enhet, inte mottagandet på andra enheter.",
+  "syncTimeHint": "Tiderna gäller manuella förfrågningar på denna enhet, inte mottagandet på andra enheter.",
   "syncTimeUnavailable": "Synkroniseringstider är inte tillgängliga",
 
   "syncRetryAction": "Synkronisera igen",
-  "syncRetryDescription":
-      "Anslut till iCloud igen för att ladda upp lokala ändringar och läsa molnuppdateringar.",
-  "syncBackupDescription":
-      "Om lokala data inte kan läsas, återställ den senaste fullständiga sparningen för denna grupp. Senare ändringar kan gå förlorade; det skadade originalet sparas.",
+  "syncRetryDescription": "Anslut till iCloud igen för att ladda upp lokala ändringar och läsa molnuppdateringar.",
+  "syncBackupDescription": "Om lokala data inte kan läsas, återställ den senaste fullständiga sparningen för denna grupp. Senare ändringar kan gå förlorade; det skadade originalet sparas.",
   "syncRestoreAction": "Återställ denna version",
-  "syncRestoreDescription":
-      "Återställ endast denna post till vald version. Andra poster ändras inte och sparade versioner behålls.",
+  "syncRestoreDescription": "Återställ endast denna post till vald version. Andra poster ändras inte och sparade versioner behålls.",
   "syncRestoreDone": "Återställt",
   "syncRetryDone":
       "Synkroniseringsbegäran slutförd. Bekräfta mottagandet på andra enheter.",
@@ -178,8 +160,7 @@ const Map<String, String> stringsSv = {
   "syncCategories": "Tillgångskategorier",
   "syncRecordType": "Aktivitetstyp",
 
-  "syncStockRecoveryNotice":
-      "Aktieuppgifter och tillhörande poster återställs separat. Summorna räknas om från återställda data.",
+  "syncStockRecoveryNotice": "Aktieuppgifter och tillhörande poster återställs separat. Summorna räknas om från återställda data.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synkronisering och återställning",
   "syncVersions": "Sparade konfliktversioner",
@@ -258,10 +239,8 @@ const Map<String, String> stringsSv = {
   "sectionOther": "Annat",
   "syncSettingsLabel": "iCloud synk",
   "syncItemSettings": "Inställningar",
-  "syncScope":
-      "Integritetsinställningar och förfallopåminnelser stannar på den här enheten. Börsens inloggningsuppgifter sparas i systemets nyckelring. Synkronisering mellan enheter styrs av systemets inställningar för iCloud-nyckelring, oberoende av det här reglaget.",
-  "syncPrivacyNote":
-      "Utan synkronisering finns tillgångsdata bara på den här enheten. Utvecklarens servrar lagrar dem inte.",
+  "syncScope": "Integritetsinställningar och förfallopåminnelser stannar på den här enheten. Börsens inloggningsuppgifter sparas i systemets nyckelring. Synkronisering mellan enheter styrs av systemets inställningar för iCloud-nyckelring, oberoende av det här reglaget.",
+  "syncPrivacyNote": "Utan synkronisering finns tillgångsdata bara på den här enheten. Utvecklarens servrar lagrar dem inte.",
   "sortLabel": "Standardsortering",
   "sortByProfit": "Sortera efter investeringsvinst",
   "sortByHoldings": "Sortera efter värde på innehav",
@@ -307,10 +286,8 @@ const Map<String, String> stringsSv = {
   "licenseDescWorkmanager": "Uppgiftsschemaläggning i bakgrunden",
   "dataSourceDescEastMoney": "Aktiesökning/kodsökning",
   "dataSourceDescTencent": "Realtidscitat/ändring",
-  "dataSourceDescYahoo":
-      "London offerter / reservpriser för Japan, Korea och OTC (kan bli försenade)",
-  "dataSourceDescStockLogos":
-      "Företagets logotyper; Pekingaktier kan falla tillbaka till företagets webbplatser",
+  "dataSourceDescYahoo": "London offerter / reservpriser för Japan, Korea och OTC (kan bli försenade)",
+  "dataSourceDescStockLogos": "Företagets logotyper; Pekingaktier kan falla tillbaka till företagets webbplatser",
   "dataSourceDescExchangeRate": "Valutakursdata",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
@@ -318,8 +295,7 @@ const Map<String, String> stringsSv = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Totala tillgångar",
   "assetTodayProfit": "Dagens vinst/förlust",
-  "assetTodayProfitHelp":
-      "Dagens resultat är resultatet för innehavda aktier utan ackumulerade bokföringsskillnader från innehavskorrigeringar, minus handelsdagens basvärde kl. 9 Eastern Time. Basvärdet använder samma beräkning och följer amerikansk sommartid.",
+  "assetTodayProfitHelp": "Dagens resultat är resultatet för innehavda aktier utan ackumulerade bokföringsskillnader från innehavskorrigeringar, minus handelsdagens basvärde kl. 9 Eastern Time. Basvärdet använder samma beräkning och följer amerikansk sommartid.",
   "assetTotalCost": "Marknadsvärde",
   "assetTotalProfit": "Vinst/förlust på innehav",
   "assetTotalDividends": "Utdelningar",
@@ -337,22 +313,17 @@ const Map<String, String> stringsSv = {
   "assetSelectCurrency": "Välj Valuta",
   "assetTotalCostHelp": "Aktuellt pris per aktie × innehav av aktier",
   "assetTotalRealizedPL": "Realiserad vinst/förlust",
-  "assetTotalProfitHelp":
-      "Vinst/förlust på innehav = innehavens marknadsvärde − anskaffningsvärde för innehav. Anskaffningsvärdet är köpkostnader inklusive avgifter minus nettoförsäljningsintäkter, med positionskorrigeringar. Omfattar endast aktier som fortfarande innehas, inklusive vinster och förluster från delförsäljningar.",
-  "assetTotalAssetsHelp":
-      "Aktietillgångarna är marknadsvärdet av de aktier som innehas nu. Nettolikvid från tidigare försäljningar läggs inte till nuvarande tillgångar. Registrera kvarvarande kontanter separat på sidan Tillgångar.",
-  "assetOverallAssetsHelp":
-      "Totala tillgångar = aktieinnehavens marknadsvärde + kryptovärde + övriga tillgångssaldon, omräknade till vald valuta. Utdelningar och försäljningsintäkter läggs inte till separat. Registrerade som kontanter ingår de i tillgångssaldona.",
-  "assetTotalDividendsHelp":
-      "Mottagna utdelningar efter skatt för nuvarande innehav. Efter en fullständig försäljning börjar summeringen om vid återköp. Andelen är summan delad med det aktuella marknadsvärdet för alla innehav, utan omräkning till årstakt.",
+  "assetTotalProfitHelp": "Vinst/förlust på innehav = innehavens marknadsvärde − anskaffningsvärde för innehav. Anskaffningsvärdet är köpkostnader inklusive avgifter minus nettoförsäljningsintäkter, med positionskorrigeringar. Omfattar endast aktier som fortfarande innehas, inklusive vinster och förluster från delförsäljningar.",
+  "assetTotalAssetsHelp": "Aktietillgångarna är marknadsvärdet av de aktier som innehas nu. Nettolikvid från tidigare försäljningar läggs inte till nuvarande tillgångar. Registrera kvarvarande kontanter separat på sidan Tillgångar.",
+  "assetOverallAssetsHelp": "Totala tillgångar = aktieinnehavens marknadsvärde + kryptovärde + övriga tillgångssaldon, omräknade till vald valuta. Utdelningar och försäljningsintäkter läggs inte till separat. Registrerade som kontanter ingår de i tillgångssaldona.",
+  "assetTotalDividendsHelp": "Mottagna utdelningar efter skatt för nuvarande innehav. Efter en fullständig försäljning börjar summeringen om vid återköp. Andelen är summan delad med det aktuella marknadsvärdet för alla innehav, utan omräkning till årstakt.",
   "assetTotalSellAmount": "Nettoförsäljningslikvid",
   "assetCostDetailLabel": "Anskaffningsvärde för innehav",
   "assetFloatProfitLabel": "Vinst/förlust på innehav",
   "assetAfterTaxDividendsLabel": "Utdelning efter skatt",
   "assetDividendRateLabel": "Kumulativ utdelningskvot",
   "assetPositionRatioLabel": "Tillgångsallokering",
-  "assetPositionRatioHelp":
-      "Varje tillgångskategori värde / totala tillgångar; aktier inkluderar endast nuvarande innehav",
+  "assetPositionRatioHelp": "Varje tillgångskategori värde / totala tillgångar; aktier inkluderar endast nuvarande innehav",
   "marketAll": "Alla",
   "marketUS": "USA",
   "marketNASDAQ": "NASDAQ",
@@ -423,11 +394,9 @@ const Map<String, String> stringsSv = {
   "editReduceSharesHint": "Ange andelar för att minska",
   "editInvalidInput": "Ange ett giltigt antal aktier och pris",
   "editOverflow": "Kan inte minska fler aktier än innehavet",
-  "deleteConfirmContent":
-      "Den här positionen och alla tillhörande affärer och utdelningar raderas permanent. Det går inte att ångra.",
+  "deleteConfirmContent": "Den här positionen och alla tillhörande affärer och utdelningar raderas permanent. Det går inte att ångra.",
   "stockDeleteImpact": "Uppgifterna räknas inte längre med i {reports}.",
-  "stockDeleteKeepHistory":
-      "Om du har sålt alla aktier väljer du ”{path}” för att behålla historiken.",
+  "stockDeleteKeepHistory": "Om du har sålt alla aktier väljer du ”{path}” för att behålla historiken.",
   "dividendAddTitle": "Registrera utdelning",
   "dividendTitle": "Utdelning",
   "dividendDateLabel": "Utdelningsdatum",
@@ -470,13 +439,11 @@ const Map<String, String> stringsSv = {
   "recordsEmptyDivHint":
       "Öppna ett aktiekort och välj {action} för att lägga till utdelning",
   "profitResetToday": "Återställ dagens diagram",
-  "profitResetTodayHint":
-      "Ta bort dagens punkter och börja räkna dagens resultat från noll med det aktuella värdet som utgångspunkt. Tidigare dagar och affärer sparas. Ändringen synkroniseras.",
+  "profitResetTodayHint": "Ta bort dagens punkter och börja räkna dagens resultat från noll med det aktuella värdet som utgångspunkt. Tidigare dagar och affärer sparas. Ändringen synkroniseras.",
   "profitSelectPointHint":
       "Tryck eller dra på diagrammet för att välja en punkt att ta bort",
   "profitRemovePoint": "Ta bort markerad punkt",
-  "profitRemovePointHint":
-      "Bara denna punkt tas bort. Dagens startvärde och övriga punkter sparas. Ändringen synkroniseras.",
+  "profitRemovePointHint": "Bara denna punkt tas bort. Dagens startvärde och övriga punkter sparas. Ändringen synkroniseras.",
   "profitNoData": "Inga data",
   "filterMarketTitle": "Filtermarknad",
   "dragBetweenCategoriesHint": "Dra mellan kategorirubriker",
@@ -489,12 +456,10 @@ const Map<String, String> stringsSv = {
   "recordsOpTotalCost": "Total kostnad",
   "recordsDeleteOpConfirm": "Ta bort denna operationspost?",
   "recordsDeleteDivConfirm": "Ta bort denna utdelningspost?",
-  "recordsDeleteHint":
-      "Poster för att öppna, öka, minska, stänga eller korrigera en position kan inte ändras eller raderas.",
+  "recordsDeleteHint": "Poster för att öppna, öka, minska, stänga eller korrigera en position kan inte ändras eller raderas.",
   "recordsDivDeleteHint":
       "Tryck för att ändra eller svep åt vänster för att radera. {impact}",
-  "recordsDivDeleteImpact":
-      "En raderad utdelningspost kan inte återställas. Utdelningsinkomsten räknas om under ”{analysis}”.",
+  "recordsDivDeleteImpact": "En raderad utdelningspost kan inte återställas. Utdelningsinkomsten räknas om under ”{analysis}”.",
   "recordsFormulaLabel": "Formel",
   "recordsOpLabel": "Värde",
   "recordsDivLabel": "Utdelning",
@@ -576,8 +541,7 @@ const Map<String, String> stringsSv = {
   "toastCrossSection":
       "Kan inte flyttas till en kategori med ett annat inmatningsformulär",
   "emptyTitle": "Inga tillgångar ännu",
-  "emptySubtitle":
-      "Tryck på + för att lägga till kontanter, insättningar eller investeringar",
+  "emptySubtitle": "Tryck på + för att lägga till kontanter, insättningar eller investeringar",
   "defaultNameFallback": "Denna artikel",
   "defaultNameCash": "Kontanter ({currency})",
   "defaultNameCurrent": "Avistainlåning ({currency})",
@@ -653,8 +617,7 @@ const Map<String, String> stringsSv = {
   "backupImport": "Importera data",
   "backupExportDesc":
       "Exportera alla positioner, poster och inställningar som en JSON-fil",
-  "backupImportDesc":
-      "Återställning från JSON skriver över aktuella data. Import av innehav återställer dagens diagram.",
+  "backupImportDesc": "Återställning från JSON skriver över aktuella data. Import av innehav återställer dagens diagram.",
   "backupExportSuccess": "Exporten lyckades",
   "backupImportSuccess": "Importen lyckades",
   "backupImportConfirm":
@@ -679,14 +642,12 @@ const Map<String, String> stringsSv = {
   "fileBrowserEmpty": "Tom katalog",
   "fileBrowserFileName": "Filnamn",
   "fileBrowserSave": "Spara",
-  'backupInvalidFileName':
-      "Välj ett annat namn för säkerhetskopian. Appens interna filer är skyddade.",
+  'backupInvalidFileName': "Välj ett annat namn för säkerhetskopian. Appens interna filer är skyddade.",
   "fileBrowserSaveFail": "Det gick inte att spara",
   "fileBrowserImportConfirm": "Importera",
   "cryptoAccountEquity": "Kontot eget kapital",
   "cryptoBinanceOnly": "Endast Binance stöds för närvarande",
-  "cryptoRiskTestPassed":
-      "Kontofrågor har godkänts. Handelstillstånd har upptäckts; erkänn risken innan du lägger till.",
+  "cryptoRiskTestPassed": "Kontofrågor har godkänts. Handelstillstånd har upptäckts; erkänn risken innan du lägger till.",
   "cryptoBreakdownLead": "Bly",
   "cryptoBreakdownFutures": "Futures",
   "cryptoBreakdownSpot": "Fläck",
@@ -710,29 +671,24 @@ const Map<String, String> stringsSv = {
   "cryptoUS": "USA / Australien",
   "cryptoEU": "EES",
   "cryptoNotes": "Innan du ansluter",
-  "cryptoNotesBody":
-      "Föredrar alltid en dedikerad skrivskyddad API-nyckel. Inaktivera handel, uttag och överföringar. Handelsaktiverade nycklar medför en risk för förlust av tillgångar; ta hand om dig. De kan fortfarande läggas till efter ett lyckat test och riskbekräftelse. Denna app frågar bara efter data och handlar aldrig. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Kontrollera IP-begränsningar. Myntvärden använder referensmarknadspriser och Coinbase-växelkurser; fiat-belopp använder appens växelkurser. Uppskattningar är endast för referens.",
-  "cryptoAcknowledge":
-      "Jag har läst anteckningarna, förstår att skrivskyddade nycklar är att föredra, och har inaktiverat uttag och överföringar",
+  "cryptoNotesBody": "Föredrar alltid en dedikerad skrivskyddad API-nyckel. Inaktivera handel, uttag och överföringar. Handelsaktiverade nycklar medför en risk för förlust av tillgångar; ta hand om dig. De kan fortfarande läggas till efter ett lyckat test och riskbekräftelse. Denna app frågar bara efter data och handlar aldrig. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Kontrollera IP-begränsningar. Myntvärden använder referensmarknadspriser och Coinbase-växelkurser; fiat-belopp använder appens växelkurser. Uppskattningar är endast för referens.",
+  "cryptoAcknowledge": "Jag har läst anteckningarna, förstår att skrivskyddade nycklar är att föredra, och har inaktiverat uttag och överföringar",
   "cryptoTest": "Testa anslutningen",
   "cryptoTesting": "Verifierar konto och behörigheter...",
   "cryptoTestPassed":
       "Kontofrågor och behörighetskontroller slutförda. Klar att lägga till.",
   "cryptoSave": "Lägg till anslutning",
   "cryptoRemove": "Ta bort anslutningen",
-  "cryptoRemoveConfirm":
-      "Ta bort anslutningen och dess uppgifter i iCloud-nyckelringen? Borttagningen synkas till dina andra enheter och påverkar inte ditt börskonto.",
+  "cryptoRemoveConfirm": "Ta bort anslutningen och dess uppgifter i iCloud-nyckelringen? Borttagningen synkas till dina andra enheter och påverkar inte ditt börskonto.",
   "cryptoCancel": "Avbryt",
   "cryptoEmpty": "Ingen växel ansluten",
-  "cryptoEmptyHint":
-      "Lägg till en skrivskyddad API för att se tillgångar. Dra ned för att uppdatera.",
+  "cryptoEmptyHint": "Lägg till en skrivskyddad API för att se tillgångar. Dra ned för att uppdatera.",
   "cryptoNoBalances": "Inga tillgångar att visa",
   "cryptoNoPositions": "Inga terminspositioner att visa",
   "cryptoNoTime": "Inte synkroniserat ännu",
   "cryptoUpdated": "Uppdaterad {time}",
   "cryptoIncomplete": "Ofullständig värdering",
-  "cryptoRefreshHint":
-      "Uppdateras var 5:e minut medan appen är i förgrunden. Dra ner för att uppdatera omedelbart. Tillgångsdata sparas endast för den aktuella sessionen och sparas inte på den här enheten.",
+  "cryptoRefreshHint": "Uppdateras var 5:e minut medan appen är i förgrunden. Dra ner för att uppdatera omedelbart. Tillgångsdata sparas endast för den aktuella sessionen och sparas inte på den här enheten.",
   "cryptoUnknown": "Inte värderad",
   "cryptoAvailable": "Tillgängligt saldo",
   "cryptoFrozen": "Låst balans",
@@ -754,30 +710,18 @@ const Map<String, String> stringsSv = {
   "cryptoLeadEquity": "Ledande traders konto",
   "cryptoCopyEquity": "Copytradingkonto",
   "cryptoScope": "Kontotäckning",
-  "cryptoScopeBinance":
-      "Synkroniserar avistabalanser, USD-M och COIN-M eget kapital och positioner. Inga beställningar eller tillgångsredigeringar. Lägg till leadportföljer separat med hjälp av motsvarande typ och API. Skrivskyddade nycklar rekommenderas; handelstillstånd utlöser en riskvarning. Följande portföljer, finansiering, tjäna pengar, marginal och andra underkonton är utanför täckningen.",
-  "cryptoScopeOkx":
-      "Läser aktier och positioner på aktuellt handelskonto, inklusive bly/kopia-medel som returneras inom det, räknat en gång. Finansiering, tjäna och andra underkonton är utanför täckningen.",
-  "cryptoScopeBybit":
-      "Global enhetlig handel och kopia handel med aktier/myntkvantiteter som returneras av tillgångsöversikt. Anslut ett separat master-trader-konto med sin egen API-nyckel. Kopiera portföljpositionsinformation kan vara otillgänglig.",
-  "cryptoNoticeUnified":
-      "Unified equity inkluderar redan säkerheter och derivat P&L. Balans- och positionsrader är informativa och läggs inte till igen.",
-  "cryptoNoticeCopyUnavailable":
-      "Kopieringshandelsfråga misslyckades eller stöds inte; dessa tillgångar saknas i värderingen.",
-  "cryptoNoticeCopyPositions":
-      "Copy trading använder börsrapporterat eget kapital; otillgängliga portföljpositionsdetaljer betyder inte nollpositioner.",
-  "cryptoErrorReadOnly":
-      "Läsåtkomst krävs. Inaktivera uttag och överföringar och testa sedan igen.",
-  "cryptoErrorNetwork":
-      "Kan inte läsa kontot. Kontrollera nätverk, API-behörigheter, registreringsregion och IP-godkännandelista.",
-  "cryptoErrorNetworkConnection":
-      "Kunde inte ansluta till växeln. Kontrollera dina nätverks- eller proxyinställningar och försök igen.",
-  "cryptoErrorNetworkTls":
-      "Säker anslutning misslyckades. Kontrollera enhetens klocka och nätverkscertifikat och försök sedan igen.",
-  "cryptoErrorBinanceAccess":
-      "Binance avvisade begäran om API. Kontrollera API-nyckeln, läsbehörighet och IP-godkännandelista.",
-  "cryptoErrorBinanceTime":
-      "Enhetens klocka skiljer sig från Binance servertid. Rätta till det och försök igen.",
+  "cryptoScopeBinance": "Synkroniserar avistabalanser, USD-M och COIN-M eget kapital och positioner. Inga beställningar eller tillgångsredigeringar. Lägg till leadportföljer separat med hjälp av motsvarande typ och API. Skrivskyddade nycklar rekommenderas; handelstillstånd utlöser en riskvarning. Följande portföljer, finansiering, tjäna pengar, marginal och andra underkonton är utanför täckningen.",
+  "cryptoScopeOkx": "Läser aktier och positioner på aktuellt handelskonto, inklusive bly/kopia-medel som returneras inom det, räknat en gång. Finansiering, tjäna och andra underkonton är utanför täckningen.",
+  "cryptoScopeBybit": "Global enhetlig handel och kopia handel med aktier/myntkvantiteter som returneras av tillgångsöversikt. Anslut ett separat master-trader-konto med sin egen API-nyckel. Kopiera portföljpositionsinformation kan vara otillgänglig.",
+  "cryptoNoticeUnified": "Unified equity inkluderar redan säkerheter och derivat P&L. Balans- och positionsrader är informativa och läggs inte till igen.",
+  "cryptoNoticeCopyUnavailable": "Kopieringshandelsfråga misslyckades eller stöds inte; dessa tillgångar saknas i värderingen.",
+  "cryptoNoticeCopyPositions": "Copy trading använder börsrapporterat eget kapital; otillgängliga portföljpositionsdetaljer betyder inte nollpositioner.",
+  "cryptoErrorReadOnly": "Läsåtkomst krävs. Inaktivera uttag och överföringar och testa sedan igen.",
+  "cryptoErrorNetwork": "Kan inte läsa kontot. Kontrollera nätverk, API-behörigheter, registreringsregion och IP-godkännandelista.",
+  "cryptoErrorNetworkConnection": "Kunde inte ansluta till växeln. Kontrollera dina nätverks- eller proxyinställningar och försök igen.",
+  "cryptoErrorNetworkTls": "Säker anslutning misslyckades. Kontrollera enhetens klocka och nätverkscertifikat och försök sedan igen.",
+  "cryptoErrorBinanceAccess": "Binance avvisade begäran om API. Kontrollera API-nyckeln, läsbehörighet och IP-godkännandelista.",
+  "cryptoErrorBinanceTime": "Enhetens klocka skiljer sig från Binance servertid. Rätta till det och försök igen.",
   "cryptoErrorBinanceSignature":
       "API-signaturen avvisades. Kontrollera API-hemligheten och försök igen.",
   "cryptoStagePermissions": "Tillståndskontroll",
@@ -785,59 +729,43 @@ const Map<String, String> stringsSv = {
   "cryptoStageUsdm": "USD-M-terminer",
   "cryptoStageCoinm": "COIN-M-terminer",
   "cryptoErrorTimeout": "Begäran tog timeout. Försök igen.",
-  "cryptoErrorResponse":
-      "Ofullständigt utbytessvar. Det senaste lyckade resultatet från denna session visas fortfarande.",
+  "cryptoErrorResponse": "Ofullständigt utbytessvar. Det senaste lyckade resultatet från denna session visas fortfarande.",
   "cryptoErrorDuplicate": "Detta utbyteskonto är redan anslutet.",
   "cryptoErrorDuplicateCredentials":
       "Denna API-nyckel och hemlighet har redan lagts till.",
   "cryptoErrorRetest": "Testresultatet har gått ut. Testa anslutningen igen.",
-  "cryptoErrorStorage":
-      "Säker lagring är inte tillgänglig. Lås upp den här enheten och försök igen.",
+  "cryptoErrorStorage": "Säker lagring är inte tillgänglig. Lås upp den här enheten och försök igen.",
   "cryptoErrorAccountChanged":
       "Kontoidentitet har ändrats. Ta bort och anslut igen.",
-  "cryptoErrorFuturesUnavailable":
-      "Det går inte att läsa terminskontot. Kontrollera kontoaktivering, API läsbehörigheter och IP-begränsningar.",
+  "cryptoErrorFuturesUnavailable": "Det går inte att läsa terminskontot. Kontrollera kontoaktivering, API läsbehörigheter och IP-begränsningar.",
   "cryptoRequired": "Obligatoriskt",
   "cryptoCredentialsChanged": "Inloggningsuppgifter ändrade. Testa igen.",
-  "cryptoPartial":
-      "Vissa tillgångar kunde inte värderas eller ligger utanför det stödda omfånget.",
+  "cryptoPartial": "Vissa tillgångar kunde inte värderas eller ligger utanför det stödda omfånget.",
   "cryptoRefresh": "Uppdatera",
   "cryptoAccountRole": "Kontots syfte",
   "cryptoRegularAccount": "Vanligt konto",
-  "cryptoScopeBinanceLead":
-      "Använder motsvarande Futures lead API för att synkronisera USDT-plånboksaldo, eget kapital, orealiserade P&L och positioner. Lägg till varje portfölj separat. Inga Spot- eller COIN-M-frågor. Skrivskyddade nycklar rekommenderas; handelstillstånd kräver riskbekräftelse innan de läggs till.",
-  "cryptoPermissionUnverified":
-      "API-behörigheter kunde inte verifieras. Kontrollera API-inställningarna och testa igen innan du lägger till.",
-  "cryptoTestPassedUnverified":
-      "API-behörigheter kunde inte verifieras. Kontrollera API-inställningarna och testa igen innan du lägger till.",
+  "cryptoScopeBinanceLead": "Använder motsvarande Futures lead API för att synkronisera USDT-plånboksaldo, eget kapital, orealiserade P&L och positioner. Lägg till varje portfölj separat. Inga Spot- eller COIN-M-frågor. Skrivskyddade nycklar rekommenderas; handelstillstånd kräver riskbekräftelse innan de läggs till.",
+  "cryptoPermissionUnverified": "API-behörigheter kunde inte verifieras. Kontrollera API-inställningarna och testa igen innan du lägger till.",
+  "cryptoTestPassedUnverified": "API-behörigheter kunde inte verifieras. Kontrollera API-inställningarna och testa igen innan du lägger till.",
   "cryptoWalletBalance": "Saldo i plånboken",
-  "cryptoBinanceCopyUnsupported":
-      "Binance-följersportföljtillgångar är inte tillgängliga via API som stöds. För en leadsportfölj, välj Lead trader-konto, välj Spot eller Futures och använd dess dedikerade portfölj API-nyckel.",
+  "cryptoBinanceCopyUnsupported": "Binance-följersportföljtillgångar är inte tillgängliga via API som stöds. För en leadsportfölj, välj Lead trader-konto, välj Spot eller Futures och använd dess dedikerade portfölj API-nyckel.",
   "cryptoLeadMarket": "Ledande traders portföljtyp",
   "cryptoSpotLead": "Ledande traders spotportfölj",
   "cryptoFuturesLead": "Ledande traders terminsportfölj",
-  "cryptoLeadAcknowledge":
-      "Jag har kontrollerat portföljen och anteckningarna, förstår att skrivskyddade nycklar är att föredra och inaktiverat uttag och överföringar",
-  "cryptoLeadNotesBody":
-      "Föredrar alltid en skrivskyddad API för motsvarande leadportfölj. Lägg till Spot och Futures separat. Vissa dedikerade nycklar har handelstillstånd, vilket medför en risk för förlust av tillgångar; ta hand om dig. De kan fortfarande läggas till efter ett lyckat test och riskbekräftelse. Inaktivera handel där det är möjligt och inaktivera uttag och överföringar. Denna app frågar bara efter data och handlar aldrig. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Myntvärden använder referenspriser och Coinbase-växelkurser; fiat-belopp använder appens växelkurser.",
-  "cryptoScopeBinanceSpotLead":
-      "Använder motsvarande Spot-avledning API för att synkronisera tillgängliga, låsta och totala kvantiteter och uppskattade värden. Lägg till varje portfölj separat. Inga terminsfrågor, kostnadsbas eller Spot orealiserade P&L. Skrivskyddade nycklar rekommenderas; handelstillstånd kräver riskbekräftelse innan de läggs till.",
-  "cryptoLeadTradingPermission":
-      "Var försiktig: denna API-nyckel har handelsbehörighet och medför en risk för tillgångsförlust. Inaktivera handel om möjligt. Erkänn risken för att fortsätta lägga till. Denna app frågar bara efter data och handlar aldrig.",
-  "cryptoLeadTestPassed":
-      "Leda portföljfrågor och behörighetskontroller slutförda. Klar att lägga till.",
-  "cryptoSpotLeadNoContracts":
-      "Spotleadportföljer har inga terminspositioner. Se innehav under Spot-/myntsaldon.",
+  "cryptoLeadAcknowledge": "Jag har kontrollerat portföljen och anteckningarna, förstår att skrivskyddade nycklar är att föredra och inaktiverat uttag och överföringar",
+  "cryptoLeadNotesBody": "Föredrar alltid en skrivskyddad API för motsvarande leadportfölj. Lägg till Spot och Futures separat. Vissa dedikerade nycklar har handelstillstånd, vilket medför en risk för förlust av tillgångar; ta hand om dig. De kan fortfarande läggas till efter ett lyckat test och riskbekräftelse. Inaktivera handel där det är möjligt och inaktivera uttag och överföringar. Denna app frågar bara efter data och handlar aldrig. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Myntvärden använder referenspriser och Coinbase-växelkurser; fiat-belopp använder appens växelkurser.",
+  "cryptoScopeBinanceSpotLead": "Använder motsvarande Spot-avledning API för att synkronisera tillgängliga, låsta och totala kvantiteter och uppskattade värden. Lägg till varje portfölj separat. Inga terminsfrågor, kostnadsbas eller Spot orealiserade P&L. Skrivskyddade nycklar rekommenderas; handelstillstånd kräver riskbekräftelse innan de läggs till.",
+  "cryptoLeadTradingPermission": "Var försiktig: denna API-nyckel har handelsbehörighet och medför en risk för tillgångsförlust. Inaktivera handel om möjligt. Erkänn risken för att fortsätta lägga till. Denna app frågar bara efter data och handlar aldrig.",
+  "cryptoLeadTestPassed": "Leda portföljfrågor och behörighetskontroller slutförda. Klar att lägga till.",
+  "cryptoSpotLeadNoContracts": "Spotleadportföljer har inga terminspositioner. Se innehav under Spot-/myntsaldon.",
   "proView": "Se Pro",
   "proActive": "Pro upplåst",
   "proFree": "Gratis",
   "proLegacy": "Tack! Ditt befintliga konto har livstid Pro.",
   "proLifetimeActive": "Livstid Pro upplåst",
   "proSubscriptionActive": "Pro-abonnemang aktivt",
-  "proFeatures":
-      "Pro: Obegränsade tillgångar (Aktier / Tillgångar) · Kryptokonton · Import och export · Egen aktie",
-  "proFreeLimits":
-      "Gratis: upp till 3 aktier och 3 tillgångstyper, med upp till 3 poster per typ. Befintlig data bevaras när ett abonnemang löper ut.",
+  "proFeatures": "Pro: Obegränsade tillgångar (Aktier / Tillgångar) · Kryptokonton · Import och export · Egen aktie",
+  "proFreeLimits": "Gratis: upp till 3 aktier och 3 tillgångstyper, med upp till 3 poster per typ. Befintlig data bevaras när ett abonnemang löper ut.",
   "proMonthly": "Månatlig · förnyas automatiskt varje månad",
   "proYearly": "Årlig · förnyas automatiskt varje år",
   "proLifetime": "Livstid · engångsköp",
@@ -848,8 +776,7 @@ const Map<String, String> stringsSv = {
   "proPrivacy": "Sekretesspolicy",
   "privacySection": "Sekretess",
   "privacyBiometricLock": "Face ID / Touch ID lås",
-  "privacyBiometricHint":
-      "Autentisera vid lansering och vid retur; enhetslösenord kan återställa åtkomst",
+  "privacyBiometricHint": "Autentisera vid lansering och vid retur; enhetslösenord kan återställa åtkomst",
   "privacyHideAmounts": "Dölj belopp",
   "privacyShowAmounts": "Visa belopp",
   "privacyHideHint": "Dölj belopp i tillgångar, innehav och intäkter",
@@ -858,50 +785,35 @@ const Map<String, String> stringsSv = {
   "privacyUnlock": "Lås upp",
   "privacyUnavailable":
       "Ställ in Face ID eller Touch ID i enhetsinställningar först",
-  "privacyAuthFailed":
-      "Autentiseringen slutfördes inte. Försök igen eller använd enhetens lösenord.",
+  "privacyAuthFailed": "Autentiseringen slutfördes inte. Försök igen eller använd enhetens lösenord.",
   "privacyAuthCanceled": "Autentisering avbröts; låset var inte aktiverat",
   "privacySaveFailed":
       "Det gick inte att spara sekretessinställningarna. Försök igen.",
-  "proRenewalTerms":
-      "Månads- och årsplaner förnyas automatiskt om de inte avbokas minst 24 timmar innan den aktuella perioden slutar. Hantera eller avbryt i dina App Store-kontoinställningar. Lifetime är ett engångsköp utan förnyelse.",
-  "proLifetimeWarning":
-      "Ett livstidsköp avbryter inte automatiskt ett befintligt abonnemang. Avbryt det i Hantera prenumerationer för att undvika ytterligare avgifter.",
+  "proRenewalTerms": "Månads- och årsplaner förnyas automatiskt om de inte avbokas minst 24 timmar innan den aktuella perioden slutar. Hantera eller avbryt i dina App Store-kontoinställningar. Lifetime är ett engångsköp utan förnyelse.",
+  "proLifetimeWarning": "Ett livstidsköp avbryter inte automatiskt ett befintligt abonnemang. Avbryt det i Hantera prenumerationer för att undvika ytterligare avgifter.",
   "proNotConfigured": "Pro-köp är inte tillgängliga ännu. Försök igen senare.",
-  "proLegacyUnverified":
-      "Befintligt ägande kunde inte bekräftas, så köp är tillfälligt inaktiverade. Anslut och återställ köp.",
-  "proVerificationError":
-      "Det gick inte att verifiera åtkomst. Anslut och återställ köp. Dina uppgifter sparas.",
+  "proLegacyUnverified": "Befintligt ägande kunde inte bekräftas, så köp är tillfälligt inaktiverade. Anslut och återställ köp.",
+  "proVerificationError": "Det gick inte att verifiera åtkomst. Anslut och återställ köp. Dina uppgifter sparas.",
   "proPurchaseError": "Köpet kunde inte slutföras. Försök igen.",
   "proPurchaseSuccess": "Pro är upplåst",
-  "proPending":
-      "Köpet väntar på godkännande. Få tillgång till uppdateringar automatiskt efter godkännande.",
+  "proPending": "Köpet väntar på godkännande. Få tillgång till uppdateringar automatiskt efter godkännande.",
   "proNoPurchases": "Ingen Pro-åtkomst hittades att återställa.",
-  "proNoPurchasesTesting":
-      "Inget testköp hittades. TestFlight kan inte verifiera en tidigare betald App Store-nedladdning. Den offentliga versionen kommer att kontrollera din Apples köphistorik för befintlig ägares åtkomst.",
+  "proNoPurchasesTesting": "Inget testköp hittades. TestFlight kan inte verifiera en tidigare betald App Store-nedladdning. Den offentliga versionen kommer att kontrollera din Apples köphistorik för befintlig ägares åtkomst.",
   "proLinkError": "Det gick inte att öppna länken. Försök igen.",
   "proReasonStocks":
       "Gränsen på 3 aktier är nådd. Lås upp Pro för att lägga till fler.",
-  "proReasonAssetTypes":
-      "Du har nått gränsen för tre tillgångstyper. Pro låser upp alla tillgångstyper.",
-  "proReasonAssetRecords":
-      "Den här tillgångstypen har nått 3 rekord. Lås upp Pro för obegränsade poster.",
-  "proReasonCrypto":
-      "Kryptovalutakonton kräver Pro. Uppgradera för att ansluta och se dina utbyteskonton.",
-  "proReasonBackup":
-      "Import och export kräver Pro. Säkerhetskopiera och flytta dina tillgångsdata med lätthet.",
+  "proReasonAssetTypes": "Du har nått gränsen för tre tillgångstyper. Pro låser upp alla tillgångstyper.",
+  "proReasonAssetRecords": "Den här tillgångstypen har nått 3 rekord. Lås upp Pro för obegränsade poster.",
+  "proReasonCrypto": "Kryptovalutakonton kräver Pro. Uppgradera för att ansluta och se dina utbyteskonton.",
+  "proReasonBackup": "Import och export kräver Pro. Säkerhetskopiera och flytta dina tillgångsdata med lätthet.",
   "proReasonCustom": "Egna aktier kräver Pro.",
   "proCryptoTitle": "Din krypto, på ett ställe",
-  "proCryptoDescription":
-      "Koppla dina börskonton med iAssets Pro.\nSe saldon, avistatillgångar och terminspositioner.\n Endast åtkomst. Ingen handel.",
-  "proLegacyHint":
-      "Befintliga användare får livstids Pro utan kostnad. Tryck på Återställ för att verifiera.",
-  "proLegacyTestingHint":
-      "TestFlight kan inte verifiera en tidigare betald App Store-nedladdning. Återställ här återställer endast Pro-testköp. Den offentliga versionen kommer att verifiera befintlig ägares åtkomst automatiskt.",
+  "proCryptoDescription": "Koppla dina börskonton med iAssets Pro.\nSe saldon, avistatillgångar och terminspositioner.\n Endast åtkomst. Ingen handel.",
+  "proLegacyHint": "Befintliga användare får livstids Pro utan kostnad. Tryck på Återställ för att verifiera.",
+  "proLegacyTestingHint": "TestFlight kan inte verifiera en tidigare betald App Store-nedladdning. Återställ här återställer endast Pro-testköp. Den offentliga versionen kommer att verifiera befintlig ägares åtkomst automatiskt.",
   "proRestoreShort": "Återställ",
   "proHeroTitle": "Fler tillgångar.\nA tydligare bild.",
-  "proHeroSubtitle":
-      "Från aktier till krypto, spårning till säkerhetskopior.\nLås upp verktygen för din fullständiga ekonomiska bild.",
+  "proHeroSubtitle": "Från aktier till krypto, spårning till säkerhetskopior.\nLås upp verktygen för din fullständiga ekonomiska bild.",
   "proBenefitsHeading": "Allt för din portfölj",
   "proBenefitUnlimited": "Obegränsade tillgångar",
   "proBenefitUnlimitedDetail":
@@ -951,24 +863,20 @@ const Map<String, String> stringsSv = {
   "iosPhotoLibraryUsage":
       "Välj en företagsbild för ett manuellt tillagt aktieinnehav.",
   "iosFaceIDUsage": "Lås upp iAssets och skydda din finansiella information.",
-  "feedbackOpenSource":
-      "Detta är programvara med öppen källkod. Lämna förslag eller rapportera problem på GitHub.",
+  "feedbackOpenSource": "Detta är programvara med öppen källkod. Lämna förslag eller rapportera problem på GitHub.",
   "assetActions": "Åtgärder",
   "depositRollover": "Återinvestera kapital och ränta",
-  "depositRolloverHint":
-      "Det nya kapitalet är det uppskattade beloppet vid förfall. Kontrollera bankens faktiska belopp. Bekräftelsen ersätter den aktuella posten.",
+  "depositRolloverHint": "Det nya kapitalet är det uppskattade beloppet vid förfall. Kontrollera bankens faktiska belopp. Bekräftelsen ersätter den aktuella posten.",
   "assetSaveFailed":
       "Kunde inte spara. Ursprungsposten är oförändrad. Försök igen.",
   "depositAutoRenew": "Automatisk förnyelse",
-  "depositAutoRenewHint":
-      "Vid förfall förnyas kapital och ränta med samma räntesats och löptid. Missade förnyelser beräknas nästa gång appen öppnas. Beloppen är uppskattningar; kontrollera dem mot banken.",
+  "depositAutoRenewHint": "Vid förfall förnyas kapital och ränta med samma räntesats och löptid. Missade förnyelser beräknas nästa gång appen öppnas. Beloppen är uppskattningar; kontrollera dem mot banken.",
   "depositMaturityDate": "Förfaller {date}",
   "entryCurrentShares": "Nuvarande antal aktier",
   "entryInvalidFee": "Kontrollera avgiften och handelsbeloppet.",
   "entryReferencePrice": "Använd referenskurs",
   "entrySellAll": "Sälj allt",
-  "entryDividendSharesHint":
-      "Ange antalet aktier som användes för att beräkna denna utdelning. Det kan skilja sig från ditt nuvarande innehav.",
+  "entryDividendSharesHint": "Ange antalet aktier som användes för att beräkna denna utdelning. Det kan skilja sig från ditt nuvarande innehav.",
   "entryGrossDividend": "Utdelning före skatt",
   "entryTradeAmount": "Handelsbelopp",
   "entryTax": "Källskatt",
@@ -1009,8 +917,7 @@ const Map<String, String> stringsSv = {
   "activityDetails": "Aktivitetsdetaljer",
   "activityBefore": "Före",
   "activityAfter": "Efter",
-  "activitySnapshotHint":
-      "Uppgifterna visar läget vid åtgärden och påverkas inte av senare ändringar.",
+  "activitySnapshotHint": "Uppgifterna visar läget vid åtgärden och påverkas inte av senare ändringar.",
   "activityEnabled": "Aktiverad",
   "activityDisabled": "Inaktiverad",
   "activityNote": "Anteckning",
@@ -1029,10 +936,8 @@ const Map<String, String> stringsSv = {
   "positionInvalidInput":
       "Antalet måste överstiga 0 och kostnaden vara ett giltigt tal.",
   "positionAdjustmentStale": "Positionen har ändrats. Öppna formuläret igen.",
-  "positionAdjustmentDeleteConfirm":
-      "Om korrigeringen tas bort räknas positionen om från återstående poster. Ta bort?",
-  "positionPerformanceHint":
-      "Positionens resultat använder den korrigerade kostnaden. Avkastningsgrafer och dagens resultat utesluter bokföringsändringar från positionskorrigeringar.",
+  "positionAdjustmentDeleteConfirm": "Om korrigeringen tas bort räknas positionen om från återstående poster. Ta bort?",
+  "positionPerformanceHint": "Positionens resultat använder den korrigerade kostnaden. Avkastningsgrafer och dagens resultat utesluter bokföringsändringar från positionskorrigeringar.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analys",
@@ -1064,16 +969,11 @@ const Map<String, String> stringsSv = {
   "analysisSource": "Datakälla",
   "analysisRetrieved": "Hämtad kl",
   "analysisViewSource": "Visa datakälla",
-  "analysisEstimateHelp":
-      "Endast referens. Saknade affärer eller aktiesplit kan ändra kvalificerade aktier. Bekräfta aktier och skatt innan du bokför en utdelning.",
-  "analysisConfirmReceipt":
-      "Bekräfta det faktiska utdelningsdatumet, valutan, aktierna, skatten och beloppet i nästa formulär. Inget registreras förrän du sparar.",
-  "analysisDataNotice":
-      "Utdelningsplaner för tredje part är inte bekräftade betalningar. Endast publicerade datum visas; framtida utdelningar beräknas inte.",
-  "analysisPartialData":
-      "* Delvis summa: saknade belopp, aktier eller växelkurser är exkluderade.",
-  "analysisSourceHelp":
-      "Vissa källor är inte tillgängliga eller stöds inte. Ett saknat schema betyder inte att ingen utdelning.",
+  "analysisEstimateHelp": "Endast referens. Saknade affärer eller aktiesplit kan ändra kvalificerade aktier. Bekräfta aktier och skatt innan du bokför en utdelning.",
+  "analysisConfirmReceipt": "Bekräfta det faktiska utdelningsdatumet, valutan, aktierna, skatten och beloppet i nästa formulär. Inget registreras förrän du sparar.",
+  "analysisDataNotice": "Utdelningsplaner för tredje part är inte bekräftade betalningar. Endast publicerade datum visas; framtida utdelningar beräknas inte.",
+  "analysisPartialData": "* Delvis summa: saknade belopp, aktier eller växelkurser är exkluderade.",
+  "analysisSourceHelp": "Vissa källor är inte tillgängliga eller stöds inte. Ett saknat schema betyder inte att ingen utdelning.",
   "analysisUnavailable": "Tillfälligt otillgänglig",
   "analysisUnsupported": "Stöds inte",
   "analysisCached": "Cachad data, uppdatering misslyckades",
@@ -1083,14 +983,12 @@ const Map<String, String> stringsSv = {
       "Lägg till en aktie på fliken Aktier för att se dess analys.",
   "analysisMonthly": "Månadsinkomst",
   "analysisContribution": "Utdelningsbidrag",
-  "analysisCurrentRates":
-      "Utländska valutor använder tillgängliga aktuella kurser, inte historiska mottagningsdatum.",
+  "analysisCurrentRates": "Utländska valutor använder tillgängliga aktuella kurser, inte historiska mottagningsdatum.",
   "analysisConcentration": "Innehav koncentration",
   "analysisMarketDistribution": "Marknadsfördelning",
   "analysisProfitBreakdown": "Vinstkomponenter",
   "analysisFees": "Inspelade handelsavgifter",
-  "analysisHoldingsNotice":
-      "Endast nuvarande innehav. Komponenter visas separat och får inte läggas till som totalavkastning.",
+  "analysisHoldingsNotice": "Endast nuvarande innehav. Komponenter visas separat och får inte läggas till som totalavkastning.",
   "analysisPreviousMonth": "Föregående månad",
   "analysisNextMonth": "Nästa månad",
   "analysisToday": "Idag",
@@ -1103,12 +1001,10 @@ const Map<String, String> stringsSv = {
   "analysisReferenceOnly": "Endast vägledande",
   "analysisAmountReview": "Kontrollera beloppet",
   "analysisTapToFill": "Tryck för att fylla i",
-  "analysisReceiptDateError":
-      "Det faktiska datumet för mottagande av utdelning kan inte ligga i framtiden.",
+  "analysisReceiptDateError": "Det faktiska datumet för mottagande av utdelning kan inte ligga i framtiden.",
   "analysisUpcoming": "Kommande datum",
   "dividendReceivedAmount": "Faktisk erhållen utdelning efter skatt",
-  "dividendReceivedHint":
-      "Valfritt. Använd mäklarens faktiska nettoutdelning istället för det beräknade beloppet.",
+  "dividendReceivedHint": "Valfritt. Använd mäklarens faktiska nettoutdelning istället för det beräknade beloppet.",
   'durationMonthsOne': '{m} månad',
   'durationMonthsTwo': '{m} månader',
   'durationMonthsFew': '{m} månader',

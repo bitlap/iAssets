@@ -25,8 +25,7 @@ const Map<String, String> stringsId = {
   "incomeReviewTitle": "Pendapatan perlu diperiksa",
   "incomeReviewDays": "{days} hari terakhir",
   "incomeReviewEmpty": "Tidak ada pendapatan untuk ditinjau",
-  "incomeReviewHint":
-      "Tanggal pembayaran atau jatuh tempo sudah lewat dan penerimaan belum dicatat.",
+  "incomeReviewHint": "Tanggal pembayaran atau jatuh tempo sudah lewat dan penerimaan belum dicatat.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Estimasi bunga",
   "incomeThisYear": "Diterima tahun ini",
@@ -75,8 +74,7 @@ const Map<String, String> stringsId = {
   "fxExposure":
       "Berdasarkan mata uang denominasi. Kripto terpisah dari saldo USD.",
   "fxScenario": "Simulasi kurs",
-  "fxNote":
-      "Hanya menampilkan dampak pada total konversi. Tidak dihitung sebagai imbal hasil.",
+  "fxNote": "Hanya menampilkan dampak pada total konversi. Tidak dihitung sebagai imbal hasil.",
   "depositUnmaturedInterest": "Estimasi bunga deposito aktif",
   "depositMonthlySummary": "Rata-rata bunga deposito per bulan",
   "depositIncome": "Bunga deposito",
@@ -86,10 +84,8 @@ const Map<String, String> stringsId = {
   "depositMaturityAmount": "Nilai saat jatuh tempo",
   "depositMonthlyEstimate": "Estimasi bulanan",
   "depositAtMaturity": "Bunga jatuh tempo",
-  "depositIncomeNote":
-      "Total aset mencakup estimasi bunga selama seluruh tenor deposito yang belum jatuh tempo. Bank menentukan bunga yang dibayarkan.",
-  "depositIncomeHelp":
-      "Rata-rata bulanan = pokok × suku bunga tahunan ÷ 12. Bunga berjalan dihitung menurut hari yang berlalu sejak awal periode.\n\nGrafik membagi bunga tiap bulan deposito per hari ke bulan kalender. Ini bukan pembayaran bulanan. Tampilan jatuh tempo menunjukkan seluruh bunga tanpa pokok pada bulan jatuh tempo.\n\nHanya periode berjalan yang dihitung. Perpanjangan menggunakan pokok baru. Total aset sudah mencakup estimasi nilai saat jatuh tempo.",
+  "depositIncomeNote": "Total aset mencakup estimasi bunga selama seluruh tenor deposito yang belum jatuh tempo. Bank menentukan bunga yang dibayarkan.",
+  "depositIncomeHelp": "Rata-rata bulanan = pokok × suku bunga tahunan ÷ 12. Bunga berjalan dihitung menurut hari yang berlalu sejak awal periode.\n\nGrafik membagi bunga tiap bulan deposito per hari ke bulan kalender. Ini bukan pembayaran bulanan. Tampilan jatuh tempo menunjukkan seluruh bunga tanpa pokok pada bulan jatuh tempo.\n\nHanya periode berjalan yang dihitung. Perpanjangan menggunakan pokok baru. Total aset sudah mencakup estimasi nilai saat jatuh tempo.",
   "guideTitle": "Panduan penggunaan",
   "guideStart": "Mulai gunakan iAssets",
   "guideSkip": "Lewati",
@@ -118,11 +114,9 @@ const Map<String, String> stringsId = {
   "closedLegacy":
       "Catatan yang dihapus versi lama tidak dapat dipulihkan otomatis.",
   "confirmClose": "Tutup posisi?",
-  "closeArchiveHint":
-      "Posisi akan dihapus dari portofolio. Transaksi dan dividen disimpan di Posisi ditutup.",
+  "closeArchiveHint": "Posisi akan dihapus dari portofolio. Transaksi dan dividen disimpan di Posisi ditutup.",
   "resultCloseSuccess": "Posisi ditutup dan diarsipkan",
-  "closedDelete":
-      "Hapus permanen transaksi dan dividen posisi ini? Tindakan ini tidak dapat dibatalkan. Posisi lain dan cadangan yang ada tidak terpengaruh.",
+  "closedDelete": "Hapus permanen transaksi dan dividen posisi ini? Tindakan ini tidak dapat dibatalkan. Posisi lain dan cadangan yang ada tidak terpengaruh.",
   "corporateSourceConflict":
       "Sumber aksi korporasi berbeda. Periksa sumber sebelum menerapkan rasio.",
   "corporateLater": "Nanti",
@@ -133,12 +127,9 @@ const Map<String, String> stringsId = {
   "corporateDue": "Berlaku · Perlu diperiksa",
   "corporateApply": "Konfirmasi penyesuaian",
   "corporateHandled": "Sudah ditangani",
-  "corporateHint":
-      "Hanya jumlah saham yang berubah; total biaya tetap. Periksa rasio, tanggal efektif, dan penanganan pecahan saham oleh broker. Data publik bisa terlambat atau tidak lengkap.",
-  "corporateReview":
-      "Posisi sudah dikoreksi atau riwayatnya tidak lengkap. Periksa dahulu agar penyesuaian tidak diterapkan dua kali.",
-  "corporateHandledHint":
-      "Tandai sudah ditangani tanpa mengubah saham atau biaya. Pastikan posisi di aplikasi sudah benar dan tidak perlu konversi lagi.",
+  "corporateHint": "Hanya jumlah saham yang berubah; total biaya tetap. Periksa rasio, tanggal efektif, dan penanganan pecahan saham oleh broker. Data publik bisa terlambat atau tidak lengkap.",
+  "corporateReview": "Posisi sudah dikoreksi atau riwayatnya tidak lengkap. Periksa dahulu agar penyesuaian tidak diterapkan dua kali.",
+  "corporateHandledHint": "Tandai sudah ditangani tanpa mengubah saham atau biaya. Pastikan posisi di aplikasi sudah benar dan tidak perlu konversi lagi.",
   "corporateEffectiveDate": "Tanggal efektif",
 
   "imageTooLarge": "Ukuran gambar maksimal 20 MB",
@@ -146,10 +137,8 @@ const Map<String, String> stringsId = {
       "Gambar ini tidak dapat dibaca. Pilih berkas gambar yang valid.",
   "syncAccountChanged": "Akun iCloud Anda berubah. Sinkronisasi dijeda.",
   "syncUseAccount": "Sinkronkan dengan akun ini",
-  "syncAccountMergeWarning":
-      "Data lokal akan digabungkan dengan akun iCloud saat ini. Pastikan akun ini milik Anda.",
-  "syncTradeConflict":
-      "Transaksi bersamaan bertentangan. Tinjau catatan di Sinkronisasi dan Pemulihan sebelum melanjutkan.",
+  "syncAccountMergeWarning": "Data lokal akan digabungkan dengan akun iCloud saat ini. Pastikan akun ini milik Anda.",
+  "syncTradeConflict": "Transaksi bersamaan bertentangan. Tinjau catatan di Sinkronisasi dan Pemulihan sebelum melanjutkan.",
 
   "syncProfitHistory": "Riwayat laba/rugi",
   "syncDailyProfits": "Riwayat laba/rugi harian",
@@ -158,18 +147,14 @@ const Map<String, String> stringsId = {
 
   "syncLastSuccess": "Sinkronisasi terakhir berhasil",
   "syncLastAttempt": "Percobaan terakhir",
-  "syncTimeHint":
-      "Waktu menunjukkan permintaan manual di perangkat ini, bukan penerimaan data di perangkat lain.",
+  "syncTimeHint": "Waktu menunjukkan permintaan manual di perangkat ini, bukan penerimaan data di perangkat lain.",
   "syncTimeUnavailable": "Waktu sinkronisasi tidak tersedia",
 
   "syncRetryAction": "Sinkronkan lagi",
-  "syncRetryDescription":
-      "Hubungkan kembali ke iCloud untuk mengunggah perubahan lokal dan membaca pembaruan cloud.",
-  "syncBackupDescription":
-      "Jika data lokal tidak dapat dibaca, pulihkan penyimpanan lengkap terakhir untuk grup ini. Perubahan setelahnya mungkin hilang; berkas asli yang rusak tetap disimpan.",
+  "syncRetryDescription": "Hubungkan kembali ke iCloud untuk mengunggah perubahan lokal dan membaca pembaruan cloud.",
+  "syncBackupDescription": "Jika data lokal tidak dapat dibaca, pulihkan penyimpanan lengkap terakhir untuk grup ini. Perubahan setelahnya mungkin hilang; berkas asli yang rusak tetap disimpan.",
   "syncRestoreAction": "Pulihkan versi ini",
-  "syncRestoreDescription":
-      "Pulihkan hanya catatan ini ke versi yang dipilih. Catatan lain tidak berubah dan versi yang disimpan tetap tersedia.",
+  "syncRestoreDescription": "Pulihkan hanya catatan ini ke versi yang dipilih. Catatan lain tidak berubah dan versi yang disimpan tetap tersedia.",
   "syncRestoreDone": "Dipulihkan",
   "syncRetryDone":
       "Permintaan sinkronisasi selesai. Pastikan penerimaan di perangkat lain.",
@@ -178,8 +163,7 @@ const Map<String, String> stringsId = {
   "syncCategories": "Kategori aset",
   "syncRecordType": "Jenis aktivitas",
 
-  "syncStockRecoveryNotice":
-      "Detail saham dan catatan terkait dipulihkan secara terpisah. Total dihitung ulang dari data yang dipulihkan.",
+  "syncStockRecoveryNotice": "Detail saham dan catatan terkait dipulihkan secara terpisah. Total dihitung ulang dari data yang dipulihkan.",
   // 同步状态与显式恢复。
   "syncRecovery": "Sinkronisasi dan pemulihan",
   "syncVersions": "Versi konflik tersimpan",
@@ -230,8 +214,7 @@ const Map<String, String> stringsId = {
   "addStockBySearch": "Cari Saham",
   "addStockBySearchDesc": "Cari pasar dan ambil penawaran secara otomatis",
   "addCustomStock": "Saham kustom",
-  "addCustomStockDesc":
-      "Masukkan nama perusahaan, saham yang dimiliki, dan harga saham saat ini secara manual",
+  "addCustomStockDesc": "Masukkan nama perusahaan, saham yang dimiliki, dan harga saham saat ini secara manual",
   "customStockName": "Nama Perusahaan",
   "customStockNameHint": "Masukkan nama perusahaan",
   "customStockCode": "Simbol ticker saham",
@@ -257,10 +240,8 @@ const Map<String, String> stringsId = {
   "sectionOther": "Lainnya",
   "syncSettingsLabel": "Sinkronisasi iCloud",
   "syncItemSettings": "Pengaturan",
-  "syncScope":
-      "Pengaturan privasi dan pengingat jatuh tempo tetap di perangkat ini. Kredensial bursa disimpan di Rantai Kunci sistem. Sinkronisasinya antarperangkat dikendalikan oleh pengaturan Rantai Kunci iCloud sistem, terlepas dari sakelar ini.",
-  "syncPrivacyNote":
-      "Tanpa sinkronisasi, data aset hanya disimpan di perangkat ini. Server pengembang tidak menyimpannya.",
+  "syncScope": "Pengaturan privasi dan pengingat jatuh tempo tetap di perangkat ini. Kredensial bursa disimpan di Rantai Kunci sistem. Sinkronisasinya antarperangkat dikendalikan oleh pengaturan Rantai Kunci iCloud sistem, terlepas dari sakelar ini.",
+  "syncPrivacyNote": "Tanpa sinkronisasi, data aset hanya disimpan di perangkat ini. Server pengembang tidak menyimpannya.",
   "sortLabel": "Penyortiran Bawaan",
   "sortByProfit": "Urutkan berdasarkan keuntungan investasi",
   "sortByHoldings": "Urutkan berdasarkan nilai kepemilikan",
@@ -280,8 +261,7 @@ const Map<String, String> stringsId = {
   "contactEmail": "Surel",
   "contactWechat": "WeChat",
   "openSourceTitle": "Lisensi Sumber Terbuka",
-  "openSourceDesc":
-      "Aplikasi ini menggunakan perpustakaan sumber terbuka dan layanan data berikut",
+  "openSourceDesc": "Aplikasi ini menggunakan perpustakaan sumber terbuka dan layanan data berikut",
   "licenseSectionLibs": "Perpustakaan Flutter / Dart",
   "licenseSectionData": "Layanan Data",
   "sectionFee": "Biaya Perdagangan",
@@ -306,10 +286,8 @@ const Map<String, String> stringsId = {
   "licenseDescWorkmanager": "Penjadwalan tugas latar belakang",
   "dataSourceDescEastMoney": "Pencarian saham / kode",
   "dataSourceDescTencent": "Kutipan / perubahan waktu nyata",
-  "dataSourceDescYahoo":
-      "Kutipan London / kutipan cadangan untuk Jepang, Korea dan OTC (mungkin tertunda)",
-  "dataSourceDescStockLogos":
-      "logo perusahaan; Saham Beijing dapat jatuh kembali ke situs web perusahaan",
+  "dataSourceDescYahoo": "Kutipan London / kutipan cadangan untuk Jepang, Korea dan OTC (mungkin tertunda)",
+  "dataSourceDescStockLogos": "logo perusahaan; Saham Beijing dapat jatuh kembali ke situs web perusahaan",
   "dataSourceDescExchangeRate": "Data kurs",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
@@ -317,8 +295,7 @@ const Map<String, String> stringsId = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Jumlah Aset",
   "assetTodayProfit": "Laba/rugi hari ini",
-  "assetTodayProfitHelp":
-      "Laba/rugi hari ini adalah laba/rugi saham yang masih dimiliki tanpa selisih pembukuan kumulatif dari penyesuaian posisi, dikurangi acuan hari perdagangan pukul 09.00 Waktu Timur AS. Acuan menggunakan perhitungan yang sama dan mengikuti waktu musim panas AS.",
+  "assetTodayProfitHelp": "Laba/rugi hari ini adalah laba/rugi saham yang masih dimiliki tanpa selisih pembukuan kumulatif dari penyesuaian posisi, dikurangi acuan hari perdagangan pukul 09.00 Waktu Timur AS. Acuan menggunakan perhitungan yang sama dan mengikuti waktu musim panas AS.",
   "assetTotalCost": "Nilai Pasar",
   "assetTotalProfit": "Laba/Rugi Kepemilikan",
   "assetTotalDividends": "Dividen",
@@ -336,22 +313,17 @@ const Map<String, String> stringsId = {
   "assetSelectCurrency": "Pilih Mata Uang",
   "assetTotalCostHelp": "Harga per saham saat ini × saham yang dimiliki",
   "assetTotalRealizedPL": "Laba/rugi terealisasi",
-  "assetTotalProfitHelp":
-      "Laba/Rugi Kepemilikan = nilai pasar kepemilikan − biaya kepemilikan. Biaya kepemilikan adalah biaya pembelian termasuk biaya transaksi, dikurangi hasil penjualan bersih, setelah koreksi posisi. Hanya mencakup saham yang masih dimiliki, termasuk laba dan rugi dari penjualan sebagian.",
-  "assetTotalAssetsHelp":
-      "Aset saham adalah nilai pasar saham yang saat ini dimiliki. Hasil penjualan bersih sebelumnya tidak ditambahkan ke aset saat ini. Catat kas yang masih dimiliki secara terpisah di halaman Aset.",
-  "assetOverallAssetsHelp":
-      "Total aset = nilai pasar saham yang dimiliki + nilai kripto + saldo aset lainnya, dalam mata uang pilihan. Dividen dan hasil penjualan tidak ditambahkan secara terpisah. Jika dicatat sebagai kas, nilainya termasuk dalam saldo aset.",
-  "assetTotalDividendsHelp":
-      "Dividen setelah pajak yang diterima dari posisi terbuka. Perhitungan dimulai ulang saat membeli kembali setelah menjual seluruh posisi. Persentase dihitung dari total dibagi nilai pasar semua posisi saat ini, tanpa disetahunkan.",
+  "assetTotalProfitHelp": "Laba/Rugi Kepemilikan = nilai pasar kepemilikan − biaya kepemilikan. Biaya kepemilikan adalah biaya pembelian termasuk biaya transaksi, dikurangi hasil penjualan bersih, setelah koreksi posisi. Hanya mencakup saham yang masih dimiliki, termasuk laba dan rugi dari penjualan sebagian.",
+  "assetTotalAssetsHelp": "Aset saham adalah nilai pasar saham yang saat ini dimiliki. Hasil penjualan bersih sebelumnya tidak ditambahkan ke aset saat ini. Catat kas yang masih dimiliki secara terpisah di halaman Aset.",
+  "assetOverallAssetsHelp": "Total aset = nilai pasar saham yang dimiliki + nilai kripto + saldo aset lainnya, dalam mata uang pilihan. Dividen dan hasil penjualan tidak ditambahkan secara terpisah. Jika dicatat sebagai kas, nilainya termasuk dalam saldo aset.",
+  "assetTotalDividendsHelp": "Dividen setelah pajak yang diterima dari posisi terbuka. Perhitungan dimulai ulang saat membeli kembali setelah menjual seluruh posisi. Persentase dihitung dari total dibagi nilai pasar semua posisi saat ini, tanpa disetahunkan.",
   "assetTotalSellAmount": "Hasil penjualan bersih",
   "assetCostDetailLabel": "Biaya Kepemilikan",
   "assetFloatProfitLabel": "Laba/Rugi Kepemilikan",
   "assetAfterTaxDividendsLabel": "Dividen Setelah Pajak",
   "assetDividendRateLabel": "Rasio Dividen Kumulatif",
   "assetPositionRatioLabel": "Alokasi Aset",
-  "assetPositionRatioHelp":
-      "Setiap kategori aset nilai/total aset; saham hanya mencakup kepemilikan saat ini",
+  "assetPositionRatioHelp": "Setiap kategori aset nilai/total aset; saham hanya mencakup kepemilikan saat ini",
   "marketAll": "Semua",
   "marketUS": "AS",
   "marketNASDAQ": "NASDAQ",
@@ -423,11 +395,9 @@ const Map<String, String> stringsId = {
   "editInvalidInput": "Masukkan jumlah saham dan harga yang valid",
   "editOverflow":
       "Tidak dapat mengurangi lebih banyak saham daripada yang dimiliki",
-  "deleteConfirmContent":
-      "Posisi ini beserta seluruh riwayat transaksi dan dividennya akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+  "deleteConfirmContent": "Posisi ini beserta seluruh riwayat transaksi dan dividennya akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
   "stockDeleteImpact": "Data ini tidak akan disertakan lagi dalam {reports}.",
-  "stockDeleteKeepHistory":
-      "Jika Anda sudah menjual semua saham, pilih “{path}” untuk menyimpan riwayat.",
+  "stockDeleteKeepHistory": "Jika Anda sudah menjual semua saham, pilih “{path}” untuk menyimpan riwayat.",
   "dividendAddTitle": "Catat Dividen",
   "dividendTitle": "Dividen",
   "dividendDateLabel": "Tanggal Dividen",
@@ -470,13 +440,11 @@ const Map<String, String> stringsId = {
   "recordsEmptyDivHint":
       "Buka kartu saham dan pilih {action} untuk menambah dividen",
   "profitResetToday": "Atur ulang grafik hari ini",
-  "profitResetTodayHint":
-      "Hapus titik hari ini dan mulai laba rugi hari ini dari nol berdasarkan nilai saat ini. Data hari sebelumnya dan transaksi tetap ada. Perubahan akan disinkronkan.",
+  "profitResetTodayHint": "Hapus titik hari ini dan mulai laba rugi hari ini dari nol berdasarkan nilai saat ini. Data hari sebelumnya dan transaksi tetap ada. Perubahan akan disinkronkan.",
   "profitSelectPointHint":
       "Ketuk atau seret pada grafik untuk memilih titik yang ingin dihapus",
   "profitRemovePoint": "Hapus titik terpilih",
-  "profitRemovePointHint":
-      "Hanya titik ini yang dihapus. Nilai awal hari ini dan titik lainnya tetap ada. Perubahan akan disinkronkan.",
+  "profitRemovePointHint": "Hanya titik ini yang dihapus. Nilai awal hari ini dan titik lainnya tetap ada. Perubahan akan disinkronkan.",
   "profitNoData": "Tidak ada data",
   "filterMarketTitle": "Filter Pasar",
   "dragBetweenCategoriesHint": "Seret antar header kategori",
@@ -489,12 +457,10 @@ const Map<String, String> stringsId = {
   "recordsOpTotalCost": "Jumlah Biaya",
   "recordsDeleteOpConfirm": "Hapus catatan operasi ini?",
   "recordsDeleteDivConfirm": "Hapus catatan dividen ini?",
-  "recordsDeleteHint":
-      "Catatan pembukaan, penambahan, pengurangan, penutupan, dan koreksi posisi tidak dapat diedit atau dihapus.",
+  "recordsDeleteHint": "Catatan pembukaan, penambahan, pengurangan, penutupan, dan koreksi posisi tidak dapat diedit atau dihapus.",
   "recordsDivDeleteHint":
       "Ketuk untuk mengedit atau geser ke kiri untuk menghapus. {impact}",
-  "recordsDivDeleteImpact":
-      "Catatan dividen yang dihapus tidak dapat dipulihkan. Pendapatan dividen di halaman {analysis} akan dihitung ulang.",
+  "recordsDivDeleteImpact": "Catatan dividen yang dihapus tidak dapat dipulihkan. Pendapatan dividen di halaman {analysis} akan dihitung ulang.",
   "recordsFormulaLabel": "Rumus",
   "recordsOpLabel": "Nilai",
   "recordsDivLabel": "Dividen",
@@ -652,8 +618,7 @@ const Map<String, String> stringsId = {
   "backupImport": "Impor Data",
   "backupExportDesc":
       "Ekspor semua posisi, catatan, dan pengaturan sebagai file JSON",
-  "backupImportDesc":
-      "Pemulihan dari JSON menimpa data saat ini. Impor posisi memulai ulang grafik hari ini.",
+  "backupImportDesc": "Pemulihan dari JSON menimpa data saat ini. Impor posisi memulai ulang grafik hari ini.",
   "backupExportSuccess": "Ekspor berhasil",
   "backupImportSuccess": "Impor berhasil",
   "backupImportConfirm": "Impor akan menimpa semua data saat ini. Melanjutkan?",
@@ -682,8 +647,7 @@ const Map<String, String> stringsId = {
   "fileBrowserImportConfirm": "Impor",
   "cryptoAccountEquity": "Ekuitas akun",
   "cryptoBinanceOnly": "Hanya Binance yang saat ini didukung",
-  "cryptoRiskTestPassed":
-      "Kueri akun berhasil. Izin perdagangan terdeteksi; Akui risikonya sebelum menambahkan.",
+  "cryptoRiskTestPassed": "Kueri akun berhasil. Izin perdagangan terdeteksi; Akui risikonya sebelum menambahkan.",
   "cryptoBreakdownLead": "Memimpin",
   "cryptoBreakdownFutures": "Masa depan",
   "cryptoBreakdownSpot": "Tempat",
@@ -707,29 +671,24 @@ const Map<String, String> stringsId = {
   "cryptoUS": "AS/Australia",
   "cryptoEU": "EEA",
   "cryptoNotes": "Sebelum menghubungkan",
-  "cryptoNotesBody":
-      "Selalu pilih kunci API khusus baca-saja. Nonaktifkan perdagangan, penarikan, dan transfer. Kunci yang memungkinkan perdagangan membawa risiko kehilangan aset; Hati-hati. Mereka masih dapat ditambahkan setelah pengujian berhasil dan pengakuan risiko. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Periksa batasan IP. Nilai koin menggunakan harga pasar referensi dan nilai tukar Coinbase; jumlah fiat menggunakan nilai tukar aplikasi. Perkiraan hanya untuk referensi.",
-  "cryptoAcknowledge":
-      "Saya telah membaca catatannya, memahami bahwa kunci hanya-baca lebih disukai, dan menonaktifkan penarikan dan transfer",
+  "cryptoNotesBody": "Selalu pilih kunci API khusus baca-saja. Nonaktifkan perdagangan, penarikan, dan transfer. Kunci yang memungkinkan perdagangan membawa risiko kehilangan aset; Hati-hati. Mereka masih dapat ditambahkan setelah pengujian berhasil dan pengakuan risiko. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Periksa batasan IP. Nilai koin menggunakan harga pasar referensi dan nilai tukar Coinbase; jumlah fiat menggunakan nilai tukar aplikasi. Perkiraan hanya untuk referensi.",
+  "cryptoAcknowledge": "Saya telah membaca catatannya, memahami bahwa kunci hanya-baca lebih disukai, dan menonaktifkan penarikan dan transfer",
   "cryptoTest": "Uji koneksi",
   "cryptoTesting": "Memverifikasi akun dan izin…",
   "cryptoTestPassed":
       "Kueri akun dan pemeriksaan izin selesai. Siap untuk ditambahkan.",
   "cryptoSave": "Tambahkan koneksi",
   "cryptoRemove": "Hapus koneksi",
-  "cryptoRemoveConfirm":
-      "Hapus koneksi ini dan kredensialnya dari Rantai Kunci iCloud? Penghapusan disinkronkan ke perangkat lain dan tidak memengaruhi akun bursa Anda.",
+  "cryptoRemoveConfirm": "Hapus koneksi ini dan kredensialnya dari Rantai Kunci iCloud? Penghapusan disinkronkan ke perangkat lain dan tidak memengaruhi akun bursa Anda.",
   "cryptoCancel": "Batalkan",
   "cryptoEmpty": "Tidak ada pertukaran yang terhubung",
-  "cryptoEmptyHint":
-      "Tambahkan API hanya baca untuk melihat aset. Tarik ke bawah untuk menyegarkan.",
+  "cryptoEmptyHint": "Tambahkan API hanya baca untuk melihat aset. Tarik ke bawah untuk menyegarkan.",
   "cryptoNoBalances": "Tidak ada aset untuk ditampilkan",
   "cryptoNoPositions": "Tidak ada posisi berjangka untuk ditampilkan",
   "cryptoNoTime": "Belum disinkronkan",
   "cryptoUpdated": "{time} yang diperbarui",
   "cryptoIncomplete": "Penilaian tidak lengkap",
-  "cryptoRefreshHint":
-      "Disegarkan setiap 5 menit saat aplikasi berada di latar depan. Tarik ke bawah untuk segera menyegarkan. Data aset disimpan hanya untuk sesi saat ini dan tidak disimpan ke perangkat ini.",
+  "cryptoRefreshHint": "Disegarkan setiap 5 menit saat aplikasi berada di latar depan. Tarik ke bawah untuk segera menyegarkan. Data aset disimpan hanya untuk sesi saat ini dan tidak disimpan ke perangkat ini.",
   "cryptoUnknown": "Tidak dihargai",
   "cryptoAvailable": "Saldo tersedia",
   "cryptoFrozen": "Saldo terkunci",
@@ -751,30 +710,18 @@ const Map<String, String> stringsId = {
   "cryptoLeadEquity": "Akun lead trader",
   "cryptoCopyEquity": "Akun copy trading",
   "cryptoScope": "Cakupan akun",
-  "cryptoScopeBinance":
-      "Menyinkronkan saldo Spot, ekuitas dan posisi USD-M dan COIN-M. Tidak ada pesanan atau pengeditan aset. Tambahkan portofolio lead trader secara terpisah menggunakan jenis dan API yang sesuai. Kunci hanya-baca direkomendasikan; izin perdagangan memicu peringatan risiko. Portofolio pengikut, Pendanaan, Pendapatan, margin, dan sub-akun lainnya berada di luar cakupan.",
-  "cryptoScopeOkx":
-      "Membaca ekuitas dan posisi akun perdagangan saat ini, termasuk dana utama/salinan yang dikembalikan di dalamnya, dihitung satu kali. Pendanaan, Pendapatan, dan sub-akun lainnya berada di luar cakupan.",
-  "cryptoScopeBybit":
-      "Perdagangan terpadu global dan jumlah ekuitas/koin perdagangan salinan yang dikembalikan oleh Ikhtisar Aset. Hubungkan akun master-trader terpisah menggunakan kunci API miliknya sendiri. Salin detail posisi portofolio mungkin tidak tersedia.",
-  "cryptoNoticeUnified":
-      "Ekuitas terpadu sudah termasuk agunan dan derivatif P&L. Baris saldo dan posisi bersifat informatif dan tidak ditambahkan lagi.",
-  "cryptoNoticeCopyUnavailable":
-      "Permintaan penyalinan perdagangan gagal atau tidak didukung; aset tersebut hilang dari penilaian.",
-  "cryptoNoticeCopyPositions":
-      "Copy trading menggunakan ekuitas yang dilaporkan di bursa; rincian posisi portofolio yang tidak tersedia bukan berarti posisi nol.",
-  "cryptoErrorReadOnly":
-      "Akses baca diperlukan. Nonaktifkan penarikan dan transfer, lalu uji lagi.",
-  "cryptoErrorNetwork":
-      "Tidak dapat membaca akun. Periksa jaringan, izin API, wilayah pendaftaran, dan daftar IP yang diizinkan.",
-  "cryptoErrorNetworkConnection":
-      "Tidak dapat terhubung ke bursa. Periksa pengaturan jaringan atau proxy Anda dan coba lagi.",
-  "cryptoErrorNetworkTls":
-      "Koneksi aman gagal. Periksa jam perangkat dan sertifikat jaringan, lalu coba lagi.",
-  "cryptoErrorBinanceAccess":
-      "Binance menolak permintaan API. Periksa kunci API, izin baca dan daftar IP yang diizinkan.",
-  "cryptoErrorBinanceTime":
-      "Jam perangkat berbeda dari waktu server Binance. Perbaiki dan coba lagi.",
+  "cryptoScopeBinance": "Menyinkronkan saldo Spot, ekuitas dan posisi USD-M dan COIN-M. Tidak ada pesanan atau pengeditan aset. Tambahkan portofolio lead trader secara terpisah menggunakan jenis dan API yang sesuai. Kunci hanya-baca direkomendasikan; izin perdagangan memicu peringatan risiko. Portofolio pengikut, Pendanaan, Pendapatan, margin, dan sub-akun lainnya berada di luar cakupan.",
+  "cryptoScopeOkx": "Membaca ekuitas dan posisi akun perdagangan saat ini, termasuk dana utama/salinan yang dikembalikan di dalamnya, dihitung satu kali. Pendanaan, Pendapatan, dan sub-akun lainnya berada di luar cakupan.",
+  "cryptoScopeBybit": "Perdagangan terpadu global dan jumlah ekuitas/koin perdagangan salinan yang dikembalikan oleh Ikhtisar Aset. Hubungkan akun master-trader terpisah menggunakan kunci API miliknya sendiri. Salin detail posisi portofolio mungkin tidak tersedia.",
+  "cryptoNoticeUnified": "Ekuitas terpadu sudah termasuk agunan dan derivatif P&L. Baris saldo dan posisi bersifat informatif dan tidak ditambahkan lagi.",
+  "cryptoNoticeCopyUnavailable": "Permintaan penyalinan perdagangan gagal atau tidak didukung; aset tersebut hilang dari penilaian.",
+  "cryptoNoticeCopyPositions": "Copy trading menggunakan ekuitas yang dilaporkan di bursa; rincian posisi portofolio yang tidak tersedia bukan berarti posisi nol.",
+  "cryptoErrorReadOnly": "Akses baca diperlukan. Nonaktifkan penarikan dan transfer, lalu uji lagi.",
+  "cryptoErrorNetwork": "Tidak dapat membaca akun. Periksa jaringan, izin API, wilayah pendaftaran, dan daftar IP yang diizinkan.",
+  "cryptoErrorNetworkConnection": "Tidak dapat terhubung ke bursa. Periksa pengaturan jaringan atau proxy Anda dan coba lagi.",
+  "cryptoErrorNetworkTls": "Koneksi aman gagal. Periksa jam perangkat dan sertifikat jaringan, lalu coba lagi.",
+  "cryptoErrorBinanceAccess": "Binance menolak permintaan API. Periksa kunci API, izin baca dan daftar IP yang diizinkan.",
+  "cryptoErrorBinanceTime": "Jam perangkat berbeda dari waktu server Binance. Perbaiki dan coba lagi.",
   "cryptoErrorBinanceSignature":
       "Tanda tangan API ditolak. Periksa rahasia API dan coba lagi.",
   "cryptoStagePermissions": "Pemeriksaan izin",
@@ -782,60 +729,44 @@ const Map<String, String> stringsId = {
   "cryptoStageUsdm": "USD-M Berjangka",
   "cryptoStageCoinm": "COIN-M Berjangka",
   "cryptoErrorTimeout": "Waktu permintaan habis. Silakan coba lagi.",
-  "cryptoErrorResponse":
-      "Respons pertukaran tidak lengkap. Hasil sukses terakhir dari sesi ini masih ditampilkan.",
+  "cryptoErrorResponse": "Respons pertukaran tidak lengkap. Hasil sukses terakhir dari sesi ini masih ditampilkan.",
   "cryptoErrorDuplicate": "Akun pertukaran ini sudah terhubung.",
   "cryptoErrorDuplicateCredentials":
       "Kunci dan Rahasia API ini telah ditambahkan.",
   "cryptoErrorRetest":
       "Hasil tes sudah habis masa berlakunya. Silakan uji koneksi lagi.",
-  "cryptoErrorStorage":
-      "Penyimpanan aman tidak tersedia. Buka kunci perangkat ini dan coba lagi.",
+  "cryptoErrorStorage": "Penyimpanan aman tidak tersedia. Buka kunci perangkat ini dan coba lagi.",
   "cryptoErrorAccountChanged":
       "Identitas akun berubah. Hapus dan sambungkan kembali.",
-  "cryptoErrorFuturesUnavailable":
-      "Tidak dapat membaca akun berjangka. Periksa aktivasi akun, izin baca API dan batasan IP.",
+  "cryptoErrorFuturesUnavailable": "Tidak dapat membaca akun berjangka. Periksa aktivasi akun, izin baca API dan batasan IP.",
   "cryptoRequired": "Diperlukan",
   "cryptoCredentialsChanged": "Kredensial berubah. Uji lagi.",
-  "cryptoPartial":
-      "Beberapa aset tidak dapat dinilai atau berada di luar cakupan yang didukung.",
+  "cryptoPartial": "Beberapa aset tidak dapat dinilai atau berada di luar cakupan yang didukung.",
   "cryptoRefresh": "Segarkan",
   "cryptoAccountRole": "Tujuan akun",
   "cryptoRegularAccount": "Akun biasa",
-  "cryptoScopeBinanceLead":
-      "Menggunakan lead trader Futures yang sesuai API untuk menyinkronkan saldo dompet USDT, ekuitas, P&L dan posisi yang belum direalisasi. Tambahkan setiap portofolio secara terpisah. Tidak ada pertanyaan Spot atau COIN-M. Kunci hanya-baca direkomendasikan; izin perdagangan memerlukan pengakuan risiko sebelum menambahkan.",
-  "cryptoPermissionUnverified":
-      "Izin API tidak dapat diverifikasi. Periksa pengaturan API dan uji lagi sebelum menambahkan.",
-  "cryptoTestPassedUnverified":
-      "Izin API tidak dapat diverifikasi. Periksa pengaturan API dan uji lagi sebelum menambahkan.",
+  "cryptoScopeBinanceLead": "Menggunakan lead trader Futures yang sesuai API untuk menyinkronkan saldo dompet USDT, ekuitas, P&L dan posisi yang belum direalisasi. Tambahkan setiap portofolio secara terpisah. Tidak ada pertanyaan Spot atau COIN-M. Kunci hanya-baca direkomendasikan; izin perdagangan memerlukan pengakuan risiko sebelum menambahkan.",
+  "cryptoPermissionUnverified": "Izin API tidak dapat diverifikasi. Periksa pengaturan API dan uji lagi sebelum menambahkan.",
+  "cryptoTestPassedUnverified": "Izin API tidak dapat diverifikasi. Periksa pengaturan API dan uji lagi sebelum menambahkan.",
   "cryptoWalletBalance": "Saldo dompet",
-  "cryptoBinanceCopyUnsupported":
-      "Aset portofolio pengikut Binance tidak tersedia melalui API yang didukung. Untuk portofolio lead trader, pilih akun Trader utama, pilih Spot atau Futures, dan gunakan kunci portofolio khusus API.",
+  "cryptoBinanceCopyUnsupported": "Aset portofolio pengikut Binance tidak tersedia melalui API yang didukung. Untuk portofolio lead trader, pilih akun Trader utama, pilih Spot atau Futures, dan gunakan kunci portofolio khusus API.",
   "cryptoLeadMarket": "Jenis portofolio lead trader",
   "cryptoSpotLead": "Portofolio spot lead trader",
   "cryptoFuturesLead": "Portofolio futures lead trader",
-  "cryptoLeadAcknowledge":
-      "Saya telah memeriksa portofolio dan catatan, memahami bahwa kunci hanya-baca lebih disukai, dan menonaktifkan penarikan dan transfer",
-  "cryptoLeadNotesBody":
-      "Selalu pilih API read-only untuk portofolio lead trader yang sesuai. Tambahkan Spot dan Futures secara terpisah. Beberapa kunci khusus memiliki izin perdagangan, yang menimbulkan risiko kehilangan aset; Hati-hati. Mereka masih dapat ditambahkan setelah pengujian berhasil dan pengakuan risiko. Nonaktifkan perdagangan jika memungkinkan, dan nonaktifkan penarikan dan transfer. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Nilai koin menggunakan harga referensi dan nilai tukar Coinbase; jumlah fiat menggunakan nilai tukar aplikasi.",
-  "cryptoScopeBinanceSpotLead":
-      "Menggunakan lead trader Spot API yang sesuai untuk menyinkronkan jumlah yang tersedia, terkunci, dan jumlah total serta nilai perkiraan. Tambahkan setiap portofolio secara terpisah. Tidak ada pertanyaan Futures, basis biaya atau Spot P&L yang belum direalisasi. Kunci hanya-baca direkomendasikan; izin perdagangan memerlukan pengakuan risiko sebelum menambahkan.",
-  "cryptoLeadTradingPermission":
-      "Hati-hati: kunci API ini memiliki izin perdagangan dan memiliki risiko kehilangan aset. Nonaktifkan perdagangan jika memungkinkan. Akui risikonya untuk terus menambahkan. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang.",
-  "cryptoLeadTestPassed":
-      "Kueri portofolio lead trader dan pemeriksaan izin selesai. Siap untuk ditambahkan.",
-  "cryptoSpotLeadNoContracts":
-      "Portofolio spot lead tidak memiliki posisi Futures. Lihat kepemilikan di bawah saldo Spot / koin.",
+  "cryptoLeadAcknowledge": "Saya telah memeriksa portofolio dan catatan, memahami bahwa kunci hanya-baca lebih disukai, dan menonaktifkan penarikan dan transfer",
+  "cryptoLeadNotesBody": "Selalu pilih API read-only untuk portofolio lead trader yang sesuai. Tambahkan Spot dan Futures secara terpisah. Beberapa kunci khusus memiliki izin perdagangan, yang menimbulkan risiko kehilangan aset; Hati-hati. Mereka masih dapat ditambahkan setelah pengujian berhasil dan pengakuan risiko. Nonaktifkan perdagangan jika memungkinkan, dan nonaktifkan penarikan dan transfer. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Nilai koin menggunakan harga referensi dan nilai tukar Coinbase; jumlah fiat menggunakan nilai tukar aplikasi.",
+  "cryptoScopeBinanceSpotLead": "Menggunakan lead trader Spot API yang sesuai untuk menyinkronkan jumlah yang tersedia, terkunci, dan jumlah total serta nilai perkiraan. Tambahkan setiap portofolio secara terpisah. Tidak ada pertanyaan Futures, basis biaya atau Spot P&L yang belum direalisasi. Kunci hanya-baca direkomendasikan; izin perdagangan memerlukan pengakuan risiko sebelum menambahkan.",
+  "cryptoLeadTradingPermission": "Hati-hati: kunci API ini memiliki izin perdagangan dan memiliki risiko kehilangan aset. Nonaktifkan perdagangan jika memungkinkan. Akui risikonya untuk terus menambahkan. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang.",
+  "cryptoLeadTestPassed": "Kueri portofolio lead trader dan pemeriksaan izin selesai. Siap untuk ditambahkan.",
+  "cryptoSpotLeadNoContracts": "Portofolio spot lead tidak memiliki posisi Futures. Lihat kepemilikan di bawah saldo Spot / koin.",
   "proView": "Lihat Pro",
   "proActive": "Pro tidak terkunci",
   "proFree": "Gratis",
   "proLegacy": "Terima kasih! Akun Anda saat ini memiliki Pro seumur hidup.",
   "proLifetimeActive": "Pro seumur hidup tidak terkunci",
   "proSubscriptionActive": "Langganan Pro aktif",
-  "proFeatures":
-      "Pro: Aset tidak terbatas (Saham / Aset) · Akun kripto · Impor & ekspor · Saham kustom",
-  "proFreeLimits":
-      "Gratis: hingga 3 saham dan 3 jenis aset, dengan hingga 3 catatan per jenis. Data yang ada disimpan saat langganan berakhir.",
+  "proFeatures": "Pro: Aset tidak terbatas (Saham / Aset) · Akun kripto · Impor & ekspor · Saham kustom",
+  "proFreeLimits": "Gratis: hingga 3 saham dan 3 jenis aset, dengan hingga 3 catatan per jenis. Data yang ada disimpan saat langganan berakhir.",
   "proMonthly": "Bulanan · diperbarui secara otomatis setiap bulan",
   "proYearly": "Tahunan · diperbarui secara otomatis setiap tahun",
   "proLifetime": "Seumur hidup · pembelian satu kali",
@@ -846,8 +777,7 @@ const Map<String, String> stringsId = {
   "proPrivacy": "Kebijakan privasi",
   "privacySection": "Privasi",
   "privacyBiometricLock": "Kunci Face ID / Touch ID",
-  "privacyBiometricHint":
-      "Otentikasi saat peluncuran dan saat kembali; kode sandi perangkat dapat memulihkan akses",
+  "privacyBiometricHint": "Otentikasi saat peluncuran dan saat kembali; kode sandi perangkat dapat memulihkan akses",
   "privacyHideAmounts": "Sembunyikan jumlah",
   "privacyShowAmounts": "Tunjukkan jumlah",
   "privacyHideHint":
@@ -857,49 +787,34 @@ const Map<String, String> stringsId = {
   "privacyUnlock": "Buka kunci",
   "privacyUnavailable":
       "Siapkan Face ID atau Touch ID di pengaturan perangkat terlebih dahulu",
-  "privacyAuthFailed":
-      "Otentikasi tidak selesai. Coba lagi atau gunakan kode sandi perangkat Anda.",
+  "privacyAuthFailed": "Otentikasi tidak selesai. Coba lagi atau gunakan kode sandi perangkat Anda.",
   "privacyAuthCanceled": "Otentikasi dibatalkan; kuncinya tidak diaktifkan",
   "privacySaveFailed": "Tidak dapat menyimpan pengaturan privasi. Coba lagi.",
-  "proRenewalTerms":
-      "Paket bulanan dan tahunan diperbarui secara otomatis kecuali dibatalkan setidaknya 24 jam sebelum periode berjalan berakhir. Kelola atau batalkan di pengaturan akun App Store Anda. Seumur hidup adalah pembelian satu kali tanpa perpanjangan.",
-  "proLifetimeWarning":
-      "Pembelian seumur hidup tidak secara otomatis membatalkan langganan yang sudah ada. Batalkan di Kelola Langganan untuk menghindari biaya lebih lanjut.",
+  "proRenewalTerms": "Paket bulanan dan tahunan diperbarui secara otomatis kecuali dibatalkan setidaknya 24 jam sebelum periode berjalan berakhir. Kelola atau batalkan di pengaturan akun App Store Anda. Seumur hidup adalah pembelian satu kali tanpa perpanjangan.",
+  "proLifetimeWarning": "Pembelian seumur hidup tidak secara otomatis membatalkan langganan yang sudah ada. Batalkan di Kelola Langganan untuk menghindari biaya lebih lanjut.",
   "proNotConfigured": "Pembelian Pro belum tersedia. Silakan coba lagi nanti.",
-  "proLegacyUnverified":
-      "Kepemilikan yang ada tidak dapat dikonfirmasi, sehingga pembelian dinonaktifkan untuk sementara. Hubungkan dan pulihkan pembelian.",
-  "proVerificationError":
-      "Tidak dapat memverifikasi akses. Hubungkan dan pulihkan pembelian. Data Anda disimpan.",
+  "proLegacyUnverified": "Kepemilikan yang ada tidak dapat dikonfirmasi, sehingga pembelian dinonaktifkan untuk sementara. Hubungkan dan pulihkan pembelian.",
+  "proVerificationError": "Tidak dapat memverifikasi akses. Hubungkan dan pulihkan pembelian. Data Anda disimpan.",
   "proPurchaseError": "Pembelian tidak dapat diselesaikan. Silakan coba lagi.",
   "proPurchaseSuccess": "Pro tidak terkunci",
-  "proPending":
-      "Pembelian sedang menunggu persetujuan. Akses pembaruan secara otomatis setelah persetujuan.",
+  "proPending": "Pembelian sedang menunggu persetujuan. Akses pembaruan secara otomatis setelah persetujuan.",
   "proNoPurchases": "Tidak ada akses Pro yang ditemukan untuk memulihkan.",
-  "proNoPurchasesTesting":
-      "Tidak ada pembelian tes yang ditemukan. TestFlight tidak dapat memverifikasi unduhan App Store berbayar sebelumnya. Rilis publik akan memeriksa riwayat pembelian Apple Anda untuk akses pemilik yang ada.",
+  "proNoPurchasesTesting": "Tidak ada pembelian tes yang ditemukan. TestFlight tidak dapat memverifikasi unduhan App Store berbayar sebelumnya. Rilis publik akan memeriksa riwayat pembelian Apple Anda untuk akses pemilik yang ada.",
   "proLinkError": "Tidak dapat membuka tautan. Silakan coba lagi.",
   "proReasonStocks":
       "Batas 3 saham telah tercapai. Buka Pro untuk menambah lebih banyak.",
-  "proReasonAssetTypes":
-      "Anda telah mencapai batas 3 jenis aset. Pro membuka kunci setiap jenis aset.",
-  "proReasonAssetRecords":
-      "Jenis aset ini telah mencapai 3 catatan. Buka kunci Pro untuk rekaman tanpa batas.",
-  "proReasonCrypto":
-      "Akun Cryptocurrency memerlukan Pro. Tingkatkan untuk menghubungkan dan melihat akun pertukaran Anda.",
-  "proReasonBackup":
-      "Impor dan ekspor memerlukan Pro. Cadangkan dan pindahkan data aset Anda dengan mudah.",
+  "proReasonAssetTypes": "Anda telah mencapai batas 3 jenis aset. Pro membuka kunci setiap jenis aset.",
+  "proReasonAssetRecords": "Jenis aset ini telah mencapai 3 catatan. Buka kunci Pro untuk rekaman tanpa batas.",
+  "proReasonCrypto": "Akun Cryptocurrency memerlukan Pro. Tingkatkan untuk menghubungkan dan melihat akun pertukaran Anda.",
+  "proReasonBackup": "Impor dan ekspor memerlukan Pro. Cadangkan dan pindahkan data aset Anda dengan mudah.",
   "proReasonCustom": "Saham kustom memerlukan Pro.",
   "proCryptoTitle": "Kripto Anda, di satu tempat",
-  "proCryptoDescription":
-      "Hubungkan akun bursa Anda dengan iAssets Pro.\nLihat saldo, aset spot, dan posisi berjangka.\nAkses hanya lihat. Tidak ada perdagangan.",
-  "proLegacyHint":
-      "Pengguna lama menerima Pro seumur hidup tanpa biaya. Ketuk Pulihkan untuk memverifikasi.",
-  "proLegacyTestingHint":
-      "TestFlight tidak dapat memverifikasi unduhan App Store berbayar sebelumnya. Pulihkan di sini hanya memulihkan pembelian pengujian Pro. Rilis publik akan memverifikasi akses pemilik yang ada secara otomatis.",
+  "proCryptoDescription": "Hubungkan akun bursa Anda dengan iAssets Pro.\nLihat saldo, aset spot, dan posisi berjangka.\nAkses hanya lihat. Tidak ada perdagangan.",
+  "proLegacyHint": "Pengguna lama menerima Pro seumur hidup tanpa biaya. Ketuk Pulihkan untuk memverifikasi.",
+  "proLegacyTestingHint": "TestFlight tidak dapat memverifikasi unduhan App Store berbayar sebelumnya. Pulihkan di sini hanya memulihkan pembelian pengujian Pro. Rilis publik akan memverifikasi akses pemilik yang ada secara otomatis.",
   "proRestoreShort": "Pulihkan",
   "proHeroTitle": "Lebih banyak aset. Gambaran \nA lebih jelas.",
-  "proHeroSubtitle":
-      "Dari saham hingga kripto, pelacakan hingga pencadangan. \nBuka kunci alat untuk gambaran keuangan lengkap Anda.",
+  "proHeroSubtitle": "Dari saham hingga kripto, pelacakan hingga pencadangan. \nBuka kunci alat untuk gambaran keuangan lengkap Anda.",
   "proBenefitsHeading": "Semuanya untuk portofolio Anda",
   "proBenefitUnlimited": "Aset tidak terbatas",
   "proBenefitUnlimitedDetail":
@@ -948,26 +863,21 @@ const Map<String, String> stringsId = {
   "widgetHidden": "Jumlah yang disembunyikan",
   "widgetDescription":
       "Lihat total aset Anda, ringkasan portofolio, dan waktu pembaruan.",
-  "iosPhotoLibraryUsage":
-      "Pilih gambar perusahaan untuk penyimpanan saham yang ditambahkan secara manual.",
+  "iosPhotoLibraryUsage": "Pilih gambar perusahaan untuk penyimpanan saham yang ditambahkan secara manual.",
   "iosFaceIDUsage": "Buka kunci iAssets dan lindungi informasi keuangan Anda.",
-  "feedbackOpenSource":
-      "Perangkat lunak ini bersifat sumber terbuka. Kirim saran atau laporkan masalah di GitHub.",
+  "feedbackOpenSource": "Perangkat lunak ini bersifat sumber terbuka. Kirim saran atau laporkan masalah di GitHub.",
   "assetActions": "Tindakan",
   "depositRollover": "Perpanjang pokok dan bunga",
-  "depositRolloverHint":
-      "Pokok baru memakai perkiraan total saat jatuh tempo. Periksa jumlah aktual dari bank. Konfirmasi akan mengganti catatan saat ini.",
+  "depositRolloverHint": "Pokok baru memakai perkiraan total saat jatuh tempo. Periksa jumlah aktual dari bank. Konfirmasi akan mengganti catatan saat ini.",
   "assetSaveFailed": "Gagal menyimpan. Catatan awal tidak berubah. Coba lagi.",
   "depositAutoRenew": "Perpanjangan otomatis",
-  "depositAutoRenewHint":
-      "Saat jatuh tempo, pokok dan bunga diperpanjang dengan suku bunga dan tenor yang sama. Perpanjangan tertunda diterapkan saat aplikasi dibuka kembali. Nilainya perkiraan; cocokkan dengan bank.",
+  "depositAutoRenewHint": "Saat jatuh tempo, pokok dan bunga diperpanjang dengan suku bunga dan tenor yang sama. Perpanjangan tertunda diterapkan saat aplikasi dibuka kembali. Nilainya perkiraan; cocokkan dengan bank.",
   "depositMaturityDate": "Jatuh tempo {date}",
   "entryCurrentShares": "Jumlah saham saat ini",
   "entryInvalidFee": "Periksa biaya dan nilai transaksi.",
   "entryReferencePrice": "Gunakan harga acuan",
   "entrySellAll": "Jual semua",
-  "entryDividendSharesHint":
-      "Masukkan jumlah saham yang digunakan untuk menghitung dividen ini. Jumlahnya boleh berbeda dari kepemilikan saat ini.",
+  "entryDividendSharesHint": "Masukkan jumlah saham yang digunakan untuk menghitung dividen ini. Jumlahnya boleh berbeda dari kepemilikan saat ini.",
   "entryGrossDividend": "Dividen bruto",
   "entryTradeAmount": "Nilai transaksi",
   "entryTax": "Potongan pajak",
@@ -1007,8 +917,7 @@ const Map<String, String> stringsId = {
   "activityDetails": "Detail aktivitas",
   "activityBefore": "Sebelum",
   "activityAfter": "Sesudah",
-  "activitySnapshotHint":
-      "Data ini sesuai dengan waktu tindakan dan tidak terpengaruh oleh perubahan berikutnya.",
+  "activitySnapshotHint": "Data ini sesuai dengan waktu tindakan dan tidak terpengaruh oleh perubahan berikutnya.",
   "activityEnabled": "Aktif",
   "activityDisabled": "Nonaktif",
   "activityNote": "Catatan",
@@ -1027,10 +936,8 @@ const Map<String, String> stringsId = {
   "positionInvalidInput":
       "Jumlah saham harus lebih dari 0 dan biaya harus berupa angka valid.",
   "positionAdjustmentStale": "Posisi telah berubah. Buka kembali formulir.",
-  "positionAdjustmentDeleteConfirm":
-      "Menghapus koreksi ini menghitung ulang posisi dari catatan yang tersisa. Hapus?",
-  "positionPerformanceHint":
-      "Laba/rugi posisi memakai biaya yang dikoreksi. Grafik imbal hasil dan laba/rugi hari ini tidak mencakup perubahan pembukuan dari koreksi posisi.",
+  "positionAdjustmentDeleteConfirm": "Menghapus koreksi ini menghitung ulang posisi dari catatan yang tersisa. Hapus?",
+  "positionPerformanceHint": "Laba/rugi posisi memakai biaya yang dikoreksi. Grafik imbal hasil dan laba/rugi hari ini tidak mencakup perubahan pembukuan dari koreksi posisi.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analisis",
@@ -1062,16 +969,11 @@ const Map<String, String> stringsId = {
   "analysisSource": "Sumber data",
   "analysisRetrieved": "Diperoleh di",
   "analysisViewSource": "Lihat sumber data",
-  "analysisEstimateHelp":
-      "Hanya referensi. Perdagangan yang hilang atau pemecahan saham dapat mengubah saham yang memenuhi syarat. Konfirmasikan saham dan pajak sebelum mencatat pembayaran dividen.",
-  "analysisConfirmReceipt":
-      "Konfirmasikan tanggal pembayaran dividen sebenarnya, mata uang, saham, pajak dan jumlah di formulir berikutnya. Tidak ada yang direkam sampai Anda menyimpannya.",
-  "analysisDataNotice":
-      "Jadwal dividen pihak ketiga bukanlah pembayaran yang dikonfirmasi. Hanya tanggal publikasi yang ditampilkan; dividen masa depan tidak diproyeksikan.",
-  "analysisPartialData":
-      "* Total sebagian: jumlah, saham, atau nilai tukar yang hilang tidak termasuk.",
-  "analysisSourceHelp":
-      "Beberapa sumber tidak tersedia atau tidak didukung. Jadwal yang hilang bukan berarti tidak ada dividen.",
+  "analysisEstimateHelp": "Hanya referensi. Perdagangan yang hilang atau pemecahan saham dapat mengubah saham yang memenuhi syarat. Konfirmasikan saham dan pajak sebelum mencatat pembayaran dividen.",
+  "analysisConfirmReceipt": "Konfirmasikan tanggal pembayaran dividen sebenarnya, mata uang, saham, pajak dan jumlah di formulir berikutnya. Tidak ada yang direkam sampai Anda menyimpannya.",
+  "analysisDataNotice": "Jadwal dividen pihak ketiga bukanlah pembayaran yang dikonfirmasi. Hanya tanggal publikasi yang ditampilkan; dividen masa depan tidak diproyeksikan.",
+  "analysisPartialData": "* Total sebagian: jumlah, saham, atau nilai tukar yang hilang tidak termasuk.",
+  "analysisSourceHelp": "Beberapa sumber tidak tersedia atau tidak didukung. Jadwal yang hilang bukan berarti tidak ada dividen.",
   "analysisUnavailable": "Untuk sementara tidak tersedia",
   "analysisUnsupported": "Tidak didukung",
   "analysisCached": "Data di-cache, penyegaran gagal",
@@ -1081,14 +983,12 @@ const Map<String, String> stringsId = {
       "Tambahkan saham di tab Saham untuk melihat analisisnya.",
   "analysisMonthly": "Pendapatan bulanan",
   "analysisContribution": "Kontribusi dividen",
-  "analysisCurrentRates":
-      "Mata uang asing menggunakan kurs terkini yang tersedia, bukan kurs tanggal penerimaan historis.",
+  "analysisCurrentRates": "Mata uang asing menggunakan kurs terkini yang tersedia, bukan kurs tanggal penerimaan historis.",
   "analysisConcentration": "Memegang konsentrasi",
   "analysisMarketDistribution": "Alokasi pasar",
   "analysisProfitBreakdown": "Komponen keuntungan",
   "analysisFees": "Biaya perdagangan yang tercatat",
-  "analysisHoldingsNotice":
-      "Hanya kepemilikan saat ini. Komponen ditampilkan secara terpisah dan tidak boleh ditambahkan sebagai pengembalian total.",
+  "analysisHoldingsNotice": "Hanya kepemilikan saat ini. Komponen ditampilkan secara terpisah dan tidak boleh ditambahkan sebagai pengembalian total.",
   "analysisPreviousMonth": "Bulan sebelumnya",
   "analysisNextMonth": "Bulan depan",
   "analysisToday": "Hari ini",
@@ -1101,12 +1001,10 @@ const Map<String, String> stringsId = {
   "analysisReferenceOnly": "Hanya sebagai referensi",
   "analysisAmountReview": "Periksa jumlah",
   "analysisTapToFill": "Ketuk untuk mengisi",
-  "analysisReceiptDateError":
-      "Tanggal penerimaan dividen sebenarnya tidak boleh di masa yang akan datang.",
+  "analysisReceiptDateError": "Tanggal penerimaan dividen sebenarnya tidak boleh di masa yang akan datang.",
   "analysisUpcoming": "Jadwal mendatang",
   "dividendReceivedAmount": "Dividen aktual setelah pajak diterima",
-  "dividendReceivedHint":
-      "Opsional. Gunakan dividen bersih aktual broker, bukan jumlah yang dihitung.",
+  "dividendReceivedHint": "Opsional. Gunakan dividen bersih aktual broker, bukan jumlah yang dihitung.",
   'durationMonthsOne': '{m} bulan',
   'durationMonthsTwo': '{m} bulan',
   'durationMonthsFew': '{m} bulan',

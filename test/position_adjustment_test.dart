@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:assets/config/app_config.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/icloud_storage.dart';
@@ -7,6 +8,7 @@ import 'package:assets/services/serde/converters.dart';
 import 'package:assets/services/stock_data_manager.dart';
 import 'package:assets/utils/stock_calculator.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 
 OperationRecord adjustment({

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../config/institution.dart';
@@ -410,9 +410,8 @@ class _PickerState extends State<InstitutionPicker> {
                             _filter(_market);
                           },
                           icon: const Icon(Icons.cancel_outlined),
-                          tooltip: MaterialLocalizations.of(
-                            context,
-                          ).clearButtonTooltip,
+                          tooltip: MaterialLocalizations.of(context)
+                              .clearButtonTooltip,
                         ),
                   border: OutlineInputBorder(
                     borderSide: BorderSide.none,

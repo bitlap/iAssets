@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'app_borders.dart';
 import 'app_button_style.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 悬浮胶囊栏包含页面标签，并提供独立的圆形添加按钮。
 class FloatingBottomBar extends StatefulWidget {

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:assets/utils/market_util.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
@@ -70,9 +71,8 @@ class StockSearchService {
         // 东方财富以 BRK_B 表示类别股，界面和腾讯使用 BRK.B。
         // 先保留原始搜索，避免影响其他市场中本来就含点号的代码。
         if (results.isEmpty &&
-            RegExp(
-              r'^[A-Za-z][A-Za-z0-9]*\.[A-Za-z0-9]+$',
-            ).hasMatch(keyword.trim())) {
+            RegExp(r'^[A-Za-z][A-Za-z0-9]*\.[A-Za-z0-9]+$')
+                .hasMatch(keyword.trim())) {
           results = await searchStocks(keyword.trim().replaceAll('.', '_'));
         }
         _searchCacheTime[keyword] = DateTime.now();

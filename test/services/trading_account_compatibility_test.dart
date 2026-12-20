@@ -15,6 +15,7 @@ import 'package:assets/services/serde/stock_snapshot.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/utils/stock_calculator.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../support/core_fixtures.dart';
 import '../support/pro_fixtures.dart';
 
@@ -108,9 +109,8 @@ void main() {
       expect(snapshot.operations[ticker]!.last.id, buy.id);
       expect(snapshot.stocks.single.shares, 10);
       expect(
-        StockCalculator.calculateRecordStats(
-          snapshot.operations[ticker]!,
-        ).netCost,
+        StockCalculator.calculateRecordStats(snapshot.operations[ticker]!)
+            .netCost,
         9.123456789 * 10 + .003,
       );
     }

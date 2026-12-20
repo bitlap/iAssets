@@ -25,8 +25,7 @@ const Map<String, String> stringsNl = {
   "incomeReviewTitle": "Inkomsten controleren",
   "incomeReviewDays": "Afgelopen {days} dagen",
   "incomeReviewEmpty": "Geen inkomsten om te controleren",
-  "incomeReviewHint":
-      "De betaal- of vervaldatum is verstreken zonder geregistreerde ontvangst.",
+  "incomeReviewHint": "De betaal- of vervaldatum is verstreken zonder geregistreerde ontvangst.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Geschatte rente",
   "incomeThisYear": "Dit jaar ontvangen",
@@ -55,8 +54,7 @@ const Map<String, String> stringsNl = {
   "incomeDestination": "Rentebestemming",
   "incomeMaturity": "Vervaldatum",
   "incomeAsset": "Bezit bekijken",
-  "incomeNote":
-      "Alleen rente, zonder hoofdsom. Boeken verhoogt het totale vermogen niet.",
+  "incomeNote": "Alleen rente, zonder hoofdsom. Boeken verhoogt het totale vermogen niet.",
   "reminderTitle": "Vervalherinneringen",
   "reminderLead": "Dagen vooraf",
   "reminderDay": "Op de vervaldag",
@@ -74,8 +72,7 @@ const Map<String, String> stringsNl = {
   "fxCurrency": "Per valuta",
   "fxExposure": "Per noteringsvaluta. Crypto staat los van het USD-saldo.",
   "fxScenario": "Wisselkoersscenario",
-  "fxNote":
-      "Alleen het effect op het omgerekende totaal wordt getoond. Dit telt niet mee als rendement.",
+  "fxNote": "Alleen het effect op het omgerekende totaal wordt getoond. Dit telt niet mee als rendement.",
   "depositUnmaturedInterest": "Geschatte rente op lopende deposito’s",
   "depositMonthlySummary": "Gemiddelde maandrente op deposito’s",
   "depositIncome": "Depositorente",
@@ -85,10 +82,8 @@ const Map<String, String> stringsNl = {
   "depositMaturityAmount": "Eindbedrag",
   "depositMonthlyEstimate": "Maandraming",
   "depositAtMaturity": "Rente bij afloop",
-  "depositIncomeNote":
-      "Het totale vermogen omvat de geschatte rente over de volledige looptijd van nog niet vervallen deposito’s. De bank bepaalt de werkelijke rente.",
-  "depositIncomeHelp":
-      "Gemiddelde maandrente = inleg × jaarrente ÷ 12. De opgebouwde rente is gebaseerd op de verstreken dagen sinds de start.\n\nDe grafiek verdeelt de rente per depositomaand naar rato van dagen over kalendermaanden. Dit zijn geen maandelijkse betalingen. Bij afloop staat alle rente zonder de inleg in de eindmaand.\n\nAlleen lopende termijnen tellen mee. Bij verlenging geldt de nieuwe inleg. Het totale vermogen bevat al het geschatte eindbedrag.",
+  "depositIncomeNote": "Het totale vermogen omvat de geschatte rente over de volledige looptijd van nog niet vervallen deposito’s. De bank bepaalt de werkelijke rente.",
+  "depositIncomeHelp": "Gemiddelde maandrente = inleg × jaarrente ÷ 12. De opgebouwde rente is gebaseerd op de verstreken dagen sinds de start.\n\nDe grafiek verdeelt de rente per depositomaand naar rato van dagen over kalendermaanden. Dit zijn geen maandelijkse betalingen. Bij afloop staat alle rente zonder de inleg in de eindmaand.\n\nAlleen lopende termijnen tellen mee. Bij verlenging geldt de nieuwe inleg. Het totale vermogen bevat al het geschatte eindbedrag.",
   "guideTitle": "Aan de slag",
   "guideStart": "Welkom bij iAssets",
   "guideSkip": "Overslaan",
@@ -114,16 +109,12 @@ const Map<String, String> stringsNl = {
   "heldScope": "Open",
   "closedScope": "Gesloten",
   "closedEmpty": "Geen gesloten posities",
-  "closedLegacy":
-      "In eerdere versies verwijderde gegevens kunnen niet automatisch worden hersteld.",
+  "closedLegacy": "In eerdere versies verwijderde gegevens kunnen niet automatisch worden hersteld.",
   "confirmClose": "Positie sluiten?",
-  "closeArchiveHint":
-      "De positie verdwijnt uit de portefeuille. Transacties en dividenden blijven bewaard onder Gesloten posities.",
+  "closeArchiveHint": "De positie verdwijnt uit de portefeuille. Transacties en dividenden blijven bewaard onder Gesloten posities.",
   "resultCloseSuccess": "Positie gesloten en opgeslagen",
-  "closedDelete":
-      "Alle transacties en dividenden van deze positie definitief verwijderen? Dit kan niet ongedaan worden gemaakt. Andere posities en back-ups blijven behouden.",
-  "corporateSourceConflict":
-      "De bronnen van de bedrijfsactie verschillen. Controleer ze voordat u een verhouding toepast.",
+  "closedDelete": "Alle transacties en dividenden van deze positie definitief verwijderen? Dit kan niet ongedaan worden gemaakt. Andere posities en back-ups blijven behouden.",
+  "corporateSourceConflict": "De bronnen van de bedrijfsactie verschillen. Controleer ze voordat u een verhouding toepast.",
   "corporateLater": "Later",
   "corporateActions": "Bedrijfsacties",
   "corporateSplit": "Aandelensplitsing",
@@ -132,24 +123,18 @@ const Map<String, String> stringsNl = {
   "corporateDue": "Van kracht · Controleren",
   "corporateApply": "Aanpassing bevestigen",
   "corporateHandled": "Al verwerkt",
-  "corporateHint":
-      "Alleen het aantal aandelen verandert; de totale kosten blijven gelijk. Controleer de verhouding, ingangsdatum en verwerking van fracties door de broker. Openbare gegevens kunnen vertraagd of onvolledig zijn.",
-  "corporateReview":
-      "De positie is gecorrigeerd of de historie is onvolledig. Controleer eerst om dubbele aanpassing te voorkomen.",
-  "corporateHandledHint":
-      "Markeer als verwerkt zonder aandelen of kosten te wijzigen. Bevestig dat de positie in de app klopt en geen nieuwe omrekening nodig heeft.",
+  "corporateHint": "Alleen het aantal aandelen verandert; de totale kosten blijven gelijk. Controleer de verhouding, ingangsdatum en verwerking van fracties door de broker. Openbare gegevens kunnen vertraagd of onvolledig zijn.",
+  "corporateReview": "De positie is gecorrigeerd of de historie is onvolledig. Controleer eerst om dubbele aanpassing te voorkomen.",
+  "corporateHandledHint": "Markeer als verwerkt zonder aandelen of kosten te wijzigen. Bevestig dat de positie in de app klopt en geen nieuwe omrekening nodig heeft.",
   "corporateEffectiveDate": "Ingangsdatum",
 
   "imageTooLarge": "Afbeeldingen mogen maximaal 20 MB zijn",
-  "imageInvalid":
-      "Deze afbeelding kan niet worden gelezen. Kies een geldig afbeeldingsbestand.",
+  "imageInvalid": "Deze afbeelding kan niet worden gelezen. Kies een geldig afbeeldingsbestand.",
   "syncAccountChanged":
       "Je iCloud-account is gewijzigd. Synchronisatie is gepauzeerd.",
   "syncUseAccount": "Synchroniseer met dit account",
-  "syncAccountMergeWarning":
-      "Lokale gegevens worden samengevoegd met het huidige iCloud-account. Bevestig dat dit jouw account is.",
-  "syncTradeConflict":
-      "Gelijktijdige transacties conflicteren. Controleer de records bij Synchronisatie en herstel voordat je verdergaat.",
+  "syncAccountMergeWarning": "Lokale gegevens worden samengevoegd met het huidige iCloud-account. Bevestig dat dit jouw account is.",
+  "syncTradeConflict": "Gelijktijdige transacties conflicteren. Controleer de records bij Synchronisatie en herstel voordat je verdergaat.",
 
   "syncProfitHistory": "Winst-/verliesgeschiedenis",
   "syncDailyProfits": "Dagelijkse winst-/verliesgeschiedenis",
@@ -158,39 +143,31 @@ const Map<String, String> stringsNl = {
 
   "syncLastSuccess": "Laatste geslaagde synchronisatie",
   "syncLastAttempt": "Laatste poging",
-  "syncTimeHint":
-      "De tijden gelden voor handmatige verzoeken op dit apparaat, niet voor ontvangst op andere apparaten.",
+  "syncTimeHint": "De tijden gelden voor handmatige verzoeken op dit apparaat, niet voor ontvangst op andere apparaten.",
   "syncTimeUnavailable": "Synchronisatietijden niet beschikbaar",
 
   "syncRetryAction": "Opnieuw synchroniseren",
-  "syncRetryDescription":
-      "Verbind opnieuw met iCloud om lokale wijzigingen te uploaden en cloudupdates te lezen.",
-  "syncBackupDescription":
-      "Als lokale gegevens niet leesbaar zijn, herstel dan de laatste volledige opslag van deze groep. Latere wijzigingen kunnen verloren gaan; het beschadigde origineel blijft bewaard.",
+  "syncRetryDescription": "Verbind opnieuw met iCloud om lokale wijzigingen te uploaden en cloudupdates te lezen.",
+  "syncBackupDescription": "Als lokale gegevens niet leesbaar zijn, herstel dan de laatste volledige opslag van deze groep. Latere wijzigingen kunnen verloren gaan; het beschadigde origineel blijft bewaard.",
   "syncRestoreAction": "Deze versie herstellen",
-  "syncRestoreDescription":
-      "Herstel alleen dit record naar de gekozen versie. Andere records blijven ongewijzigd en bewaarde versies blijven beschikbaar.",
+  "syncRestoreDescription": "Herstel alleen dit record naar de gekozen versie. Andere records blijven ongewijzigd en bewaarde versies blijven beschikbaar.",
   "syncRestoreDone": "Hersteld",
-  "syncRetryDone":
-      "Synchronisatieverzoek voltooid. Controleer de ontvangst op andere apparaten.",
+  "syncRetryDone": "Synchronisatieverzoek voltooid. Controleer de ontvangst op andere apparaten.",
   "syncHoldingDetails": "Aandeelgegevens",
   "syncTrades": "Aandelenactiviteit",
   "syncCategories": "Vermogenscategorieën",
   "syncRecordType": "Activiteitstype",
 
-  "syncStockRecoveryNotice":
-      "Aandelendetails en bijbehorende gegevens worden afzonderlijk hersteld. Totalen worden opnieuw berekend uit de herstelde gegevens.",
+  "syncStockRecoveryNotice": "Aandelendetails en bijbehorende gegevens worden afzonderlijk hersteld. Totalen worden opnieuw berekend uit de herstelde gegevens.",
   // 同步状态与显式恢复。
   "syncRecovery": "Synchronisatie en herstel",
   "syncVersions": "Bewaarde conflicterende versies",
   "syncRecoverPrevious": "Lokale back-up herstellen",
-  "syncRecoveryNotice":
-      "Conflicterende wijzigingen blijven bewaard. Kies de versie om te herstellen.",
+  "syncRecoveryNotice": "Conflicterende wijzigingen blijven bewaard. Kies de versie om te herstellen.",
   "syncCloudUnavailable":
       "iCloud is niet beschikbaar. Lokale gegevens blijven bewaard.",
   "syncCloudPending": "Wachten op het downloaden van iCloud-gegevens.",
-  "syncLocalReady":
-      "Lokale gegevens zijn leesbaar. Controleer de ontvangst op elk ander apparaat.",
+  "syncLocalReady": "Lokale gegevens zijn leesbaar. Controleer de ontvangst op elk ander apparaat.",
 
   "appName": "iAssets",
   'btnSaving': 'Opslaan…',
@@ -231,8 +208,7 @@ const Map<String, String> stringsNl = {
   "addStockBySearch": "Zoek aandelen",
   "addStockBySearchDesc": "Doorzoek de markt en haal automatisch offertes op",
   "addCustomStock": "Eigen aandeel",
-  "addCustomStockDesc":
-      "Voer handmatig de bedrijfsnaam, de gehouden aandelen en de huidige aandelenkoers in",
+  "addCustomStockDesc": "Voer handmatig de bedrijfsnaam, de gehouden aandelen en de huidige aandelenkoers in",
   "customStockName": "Bedrijfsnaam",
   "customStockNameHint": "Voer bedrijfsnaam in",
   "customStockCode": "Aandelenticker-symbool",
@@ -259,10 +235,8 @@ const Map<String, String> stringsNl = {
   "sectionOther": "Anders",
   "syncSettingsLabel": "iCloud-synchronisatie",
   "syncItemSettings": "Instellingen",
-  "syncScope":
-      "Privacyinstellingen en vervalherinneringen blijven op dit apparaat. Inloggegevens van de beurs worden bewaard in de sleutelhanger van het systeem. Synchronisatie tussen apparaten wordt geregeld via de systeeminstellingen voor de iCloud-sleutelhanger, onafhankelijk van deze schakelaar.",
-  "syncPrivacyNote":
-      "Zonder synchronisatie blijven vermogensgegevens op dit apparaat. De servers van de ontwikkelaar slaan ze niet op.",
+  "syncScope": "Privacyinstellingen en vervalherinneringen blijven op dit apparaat. Inloggegevens van de beurs worden bewaard in de sleutelhanger van het systeem. Synchronisatie tussen apparaten wordt geregeld via de systeeminstellingen voor de iCloud-sleutelhanger, onafhankelijk van deze schakelaar.",
+  "syncPrivacyNote": "Zonder synchronisatie blijven vermogensgegevens op dit apparaat. De servers van de ontwikkelaar slaan ze niet op.",
   "sortLabel": "Standaard sortering",
   "sortByProfit": "Sorteer op beleggingswinst",
   "sortByHoldings": "Sorteer op waarde van de bezittingen",
@@ -283,8 +257,7 @@ const Map<String, String> stringsNl = {
   "contactEmail": "E-mail",
   "contactWechat": "WeChat",
   "openSourceTitle": "Open Source-licenties",
-  "openSourceDesc":
-      "Deze app maakt gebruik van de volgende open source-bibliotheken en dataservices",
+  "openSourceDesc": "Deze app maakt gebruik van de volgende open source-bibliotheken en dataservices",
   "licenseSectionLibs": "Flutter / Dart-bibliotheken",
   "licenseSectionData": "Datadiensten",
   "sectionFee": "Handelskosten",
@@ -309,10 +282,8 @@ const Map<String, String> stringsNl = {
   "licenseDescWorkmanager": "Planning van achtergrondtaken",
   "dataSourceDescEastMoney": "Zoeken naar aandelen / opzoeken van codes",
   "dataSourceDescTencent": "Realtime koersen/wijzigingen",
-  "dataSourceDescYahoo":
-      "Londense koersen / back-up koersen voor Japan, Korea en OTC (kan vertraging oplopen)",
-  "dataSourceDescStockLogos":
-      "Bedrijfslogo's; Aandelen in Peking kunnen terugvallen op bedrijfswebsites",
+  "dataSourceDescYahoo": "Londense koersen / back-up koersen voor Japan, Korea en OTC (kan vertraging oplopen)",
+  "dataSourceDescStockLogos": "Bedrijfslogo's; Aandelen in Peking kunnen terugvallen op bedrijfswebsites",
   "dataSourceDescExchangeRate": "Wisselkoersgegevens",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
@@ -320,8 +291,7 @@ const Map<String, String> stringsNl = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Totaal activa",
   "assetTodayProfit": "Winst/verlies vandaag",
-  "assetTodayProfitHelp":
-      "Het resultaat van vandaag is het resultaat van aangehouden aandelen zonder cumulatieve boekhoudkundige verschillen door positiecorrecties, min de handelsdagbasis om 9.00 uur Eastern Time. De basis gebruikt dezelfde berekening en volgt de Amerikaanse zomertijd.",
+  "assetTodayProfitHelp": "Het resultaat van vandaag is het resultaat van aangehouden aandelen zonder cumulatieve boekhoudkundige verschillen door positiecorrecties, min de handelsdagbasis om 9.00 uur Eastern Time. De basis gebruikt dezelfde berekening en volgt de Amerikaanse zomertijd.",
   "assetTotalCost": "Marktwaarde",
   "assetTotalProfit": "Winst/verlies op posities",
   "assetTotalDividends": "Dividend",
@@ -339,22 +309,17 @@ const Map<String, String> stringsNl = {
   "assetSelectCurrency": "Selecteer Valuta",
   "assetTotalCostHelp": "Huidige prijs per aandeel × gehouden aandelen",
   "assetTotalRealizedPL": "Gerealiseerde winst/verlies",
-  "assetTotalProfitHelp":
-      "Winst/verlies op posities = marktwaarde van posities − kosten van posities. De kosten omvatten aankopen en transactiekosten, verminderd met de nettoverkoopopbrengsten en aangepast voor positiecorrecties. Omvat alleen aandelen die nog worden aangehouden, inclusief winst en verlies uit gedeeltelijke verkopen.",
-  "assetTotalAssetsHelp":
-      "Het aandelenvermogen is de marktwaarde van de momenteel gehouden aandelen. Netto-opbrengsten uit eerdere verkopen worden niet bij het huidige vermogen opgeteld. Registreer nog aangehouden contanten apart op de pagina Vermogen.",
-  "assetOverallAssetsHelp":
-      "Totaal vermogen = marktwaarde van aangehouden aandelen + cryptowaarde + overige vermogenssaldi, omgerekend naar de gekozen valuta. Dividenden en verkoopopbrengsten worden niet apart opgeteld. Als contanten geregistreerd, zijn ze opgenomen in de saldi.",
-  "assetTotalDividendsHelp":
-      "Ontvangen dividend na belasting op open posities. Na volledige verkoop begint de telling opnieuw bij aankoop. Het percentage is het totaal gedeeld door de huidige marktwaarde van alle posities, zonder omrekening naar jaarbasis.",
+  "assetTotalProfitHelp": "Winst/verlies op posities = marktwaarde van posities − kosten van posities. De kosten omvatten aankopen en transactiekosten, verminderd met de nettoverkoopopbrengsten en aangepast voor positiecorrecties. Omvat alleen aandelen die nog worden aangehouden, inclusief winst en verlies uit gedeeltelijke verkopen.",
+  "assetTotalAssetsHelp": "Het aandelenvermogen is de marktwaarde van de momenteel gehouden aandelen. Netto-opbrengsten uit eerdere verkopen worden niet bij het huidige vermogen opgeteld. Registreer nog aangehouden contanten apart op de pagina Vermogen.",
+  "assetOverallAssetsHelp": "Totaal vermogen = marktwaarde van aangehouden aandelen + cryptowaarde + overige vermogenssaldi, omgerekend naar de gekozen valuta. Dividenden en verkoopopbrengsten worden niet apart opgeteld. Als contanten geregistreerd, zijn ze opgenomen in de saldi.",
+  "assetTotalDividendsHelp": "Ontvangen dividend na belasting op open posities. Na volledige verkoop begint de telling opnieuw bij aankoop. Het percentage is het totaal gedeeld door de huidige marktwaarde van alle posities, zonder omrekening naar jaarbasis.",
   "assetTotalSellAmount": "Nettoverkoopopbrengst",
   "assetCostDetailLabel": "Kosten van posities",
   "assetFloatProfitLabel": "Winst/verlies op posities",
   "assetAfterTaxDividendsLabel": "Dividenden na belastingen",
   "assetDividendRateLabel": "Cumulatieve dividendratio",
   "assetPositionRatioLabel": "Toewijzing van activa",
-  "assetPositionRatioHelp":
-      "Waarde van elke activacategorie / totale activa; De aandelen omvatten alleen de huidige bezittingen",
+  "assetPositionRatioHelp": "Waarde van elke activacategorie / totale activa; De aandelen omvatten alleen de huidige bezittingen",
   "marketAll": "Allemaal",
   "marketUS": "VS",
   "marketNASDAQ": "NASDAQ",
@@ -425,11 +390,9 @@ const Map<String, String> stringsNl = {
   "editReduceSharesHint": "Voer aandelen in om te verminderen",
   "editInvalidInput": "Voer een geldig aantal aandelen en prijs in",
   "editOverflow": "Kan niet meer aandelen verminderen dan er gehouden worden",
-  "deleteConfirmContent":
-      "Deze positie en alle bijbehorende transacties en dividenden worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+  "deleteConfirmContent": "Deze positie en alle bijbehorende transacties en dividenden worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
   "stockDeleteImpact": "Deze gegevens tellen niet meer mee in {reports}.",
-  "stockDeleteKeepHistory":
-      "Heb je alle aandelen verkocht? Kies ‘{path}’ om de geschiedenis te bewaren.",
+  "stockDeleteKeepHistory": "Heb je alle aandelen verkocht? Kies ‘{path}’ om de geschiedenis te bewaren.",
   "dividendAddTitle": "Dividend vastleggen",
   "dividendTitle": "Dividend",
   "dividendDateLabel": "Dividenddatum",
@@ -472,13 +435,10 @@ const Map<String, String> stringsNl = {
   "recordsEmptyDivHint":
       "Open een aandelenkaart en kies {action} om een dividend toe te voegen",
   "profitResetToday": "Grafiek van vandaag resetten",
-  "profitResetTodayHint":
-      "Wis alle punten van vandaag en begin de dagwinst of het dagverlies vanaf nul met de huidige waarde als uitgangspunt. Eerdere dagen en transacties blijven behouden. De wijziging wordt gesynchroniseerd.",
-  "profitSelectPointHint":
-      "Tik of sleep op de grafiek om een punt te selecteren dat je wilt verwijderen",
+  "profitResetTodayHint": "Wis alle punten van vandaag en begin de dagwinst of het dagverlies vanaf nul met de huidige waarde als uitgangspunt. Eerdere dagen en transacties blijven behouden. De wijziging wordt gesynchroniseerd.",
+  "profitSelectPointHint": "Tik of sleep op de grafiek om een punt te selecteren dat je wilt verwijderen",
   "profitRemovePoint": "Geselecteerd punt verwijderen",
-  "profitRemovePointHint":
-      "Alleen dit punt wordt verwijderd. De beginwaarde van vandaag en andere punten blijven behouden. De wijziging wordt gesynchroniseerd.",
+  "profitRemovePointHint": "Alleen dit punt wordt verwijderd. De beginwaarde van vandaag en andere punten blijven behouden. De wijziging wordt gesynchroniseerd.",
   "profitNoData": "Geen gegevens",
   "filterMarketTitle": "Filtermarkt",
   "dragBetweenCategoriesHint": "Sleep tussen categoriekoppen",
@@ -491,12 +451,10 @@ const Map<String, String> stringsNl = {
   "recordsOpTotalCost": "Totale kosten",
   "recordsDeleteOpConfirm": "Dit bewerkingsrecord verwijderen?",
   "recordsDeleteDivConfirm": "Dit dividendrecord verwijderen?",
-  "recordsDeleteHint":
-      "Gegevens over het openen, uitbreiden, verkleinen, sluiten en corrigeren van een positie kunnen niet worden bewerkt of verwijderd.",
+  "recordsDeleteHint": "Gegevens over het openen, uitbreiden, verkleinen, sluiten en corrigeren van een positie kunnen niet worden bewerkt of verwijderd.",
   "recordsDivDeleteHint":
       "Tik om te bewerken of veeg naar links om te verwijderen. {impact}",
-  "recordsDivDeleteImpact":
-      "Een verwijderd dividend kan niet worden hersteld. De dividendinkomsten in ‘{analysis}’ worden opnieuw berekend.",
+  "recordsDivDeleteImpact": "Een verwijderd dividend kan niet worden hersteld. De dividendinkomsten in ‘{analysis}’ worden opnieuw berekend.",
   "recordsFormulaLabel": "Formule",
   "recordsOpLabel": "Waarde",
   "recordsDivLabel": "Dividend",
@@ -575,8 +533,7 @@ const Map<String, String> stringsNl = {
   "toastInvalidNav": "Voer een geldige NAV in",
   "toastDeleted": "{name} verwijderd",
   "toastSaved": "Opgeslagen",
-  "toastCrossSection":
-      "Kan niet worden verplaatst naar een categorie met een ander invoerformulier",
+  "toastCrossSection": "Kan niet worden verplaatst naar een categorie met een ander invoerformulier",
   "emptyTitle": "Nog geen activa",
   "emptySubtitle":
       "Tik op + om contant geld, stortingen of beleggingen toe te voegen",
@@ -620,8 +577,7 @@ const Map<String, String> stringsNl = {
   "institutionOptional": "Bank, wallet of broker (optioneel)",
   "institutionChoose": "Aanbieder kiezen",
   "institutionRemove": "Label verwijderen",
-  "institutionHelp":
-      "Alleen zichtbaar in een uitgeklapte categorie. De naam van de bezitting blijft gelijk.",
+  "institutionHelp": "Alleen zichtbaar in een uitgeklapte categorie. De naam van de bezitting blijft gelijk.",
   "institutionSearch": "Zoek op naam of afkorting",
   "institutionRecent": "Recent gebruikt",
   "institutionAll": "Alle aanbieders",
@@ -654,8 +610,7 @@ const Map<String, String> stringsNl = {
   "backupImport": "Gegevens importeren",
   "backupExportDesc":
       "Exporteer alle posities, records en instellingen als JSON-bestand",
-  "backupImportDesc":
-      "Herstellen uit JSON overschrijft de huidige gegevens. Posities importeren reset de grafiek van vandaag.",
+  "backupImportDesc": "Herstellen uit JSON overschrijft de huidige gegevens. Posities importeren reset de grafiek van vandaag.",
   "backupExportSuccess": "Exporteren succesvol",
   "backupImportSuccess": "Importeren succesvol",
   "backupImportConfirm":
@@ -679,14 +634,12 @@ const Map<String, String> stringsNl = {
   "fileBrowserEmpty": "Lege map",
   "fileBrowserFileName": "Bestandsnaam",
   "fileBrowserSave": "Opslaan",
-  'backupInvalidFileName':
-      "Kies een andere naam voor het back-upbestand. Interne app-bestanden zijn beveiligd.",
+  'backupInvalidFileName': "Kies een andere naam voor het back-upbestand. Interne app-bestanden zijn beveiligd.",
   "fileBrowserSaveFail": "Opslaan mislukt",
   "fileBrowserImportConfirm": "Importeren",
   "cryptoAccountEquity": "Rekeningvermogen",
   "cryptoBinanceOnly": "Momenteel wordt alleen Binance ondersteund",
-  "cryptoRiskTestPassed":
-      "Accountvragen zijn doorgegeven. Handelsrechten gedetecteerd; erken het risico voordat u iets toevoegt.",
+  "cryptoRiskTestPassed": "Accountvragen zijn doorgegeven. Handelsrechten gedetecteerd; erken het risico voordat u iets toevoegt.",
   "cryptoBreakdownLead": "Lood",
   "cryptoBreakdownFutures": "Toekomsten",
   "cryptoBreakdownSpot": "Vlek",
@@ -710,29 +663,23 @@ const Map<String, String> stringsNl = {
   "cryptoUS": "VS / Australië",
   "cryptoEU": "EER",
   "cryptoNotes": "Voordat u verbinding maakt",
-  "cryptoNotesBody":
-      "Geef altijd de voorkeur aan een speciale alleen-lezen API-sleutel. Schakel handelen, opnames en overdrachten uit. Voor handel geschikte sleutels brengen het risico van activaverlies met zich mee; groetjes. Ze kunnen na een succesvolle test en risicoherkenning nog steeds worden toegevoegd. Deze app vraagt ​​alleen gegevens op en handelt nooit. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Controleer IP-beperkingen. Muntwaarden gebruiken referentiemarktprijzen en Coinbase-wisselkoersen; fiatbedragen gebruiken de wisselkoersen van de app. Schattingen zijn alleen ter referentie.",
-  "cryptoAcknowledge":
-      "Ik heb de opmerkingen gelezen, begrijp dat alleen-lezen sleutels de voorkeur hebben en heb opnames en overdrachten uitgeschakeld",
+  "cryptoNotesBody": "Geef altijd de voorkeur aan een speciale alleen-lezen API-sleutel. Schakel handelen, opnames en overdrachten uit. Voor handel geschikte sleutels brengen het risico van activaverlies met zich mee; groetjes. Ze kunnen na een succesvolle test en risicoherkenning nog steeds worden toegevoegd. Deze app vraagt ​​alleen gegevens op en handelt nooit. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Controleer IP-beperkingen. Muntwaarden gebruiken referentiemarktprijzen en Coinbase-wisselkoersen; fiatbedragen gebruiken de wisselkoersen van de app. Schattingen zijn alleen ter referentie.",
+  "cryptoAcknowledge": "Ik heb de opmerkingen gelezen, begrijp dat alleen-lezen sleutels de voorkeur hebben en heb opnames en overdrachten uitgeschakeld",
   "cryptoTest": "Verbinding testen",
   "cryptoTesting": "Account en rechten verifiëren…",
-  "cryptoTestPassed":
-      "Accountquery's en toestemmingscontroles voltooid. Klaar om toe te voegen.",
+  "cryptoTestPassed": "Accountquery's en toestemmingscontroles voltooid. Klaar om toe te voegen.",
   "cryptoSave": "Verbinding toevoegen",
   "cryptoRemove": "Verbinding verwijderen",
-  "cryptoRemoveConfirm":
-      "Deze verbinding en de bijbehorende iCloud-sleutelhangergegevens verwijderen? De verwijdering synchroniseert met je andere apparaten en heeft geen invloed op je beursaccount.",
+  "cryptoRemoveConfirm": "Deze verbinding en de bijbehorende iCloud-sleutelhangergegevens verwijderen? De verwijdering synchroniseert met je andere apparaten en heeft geen invloed op je beursaccount.",
   "cryptoCancel": "Annuleer",
   "cryptoEmpty": "Geen uitwisseling aangesloten",
-  "cryptoEmptyHint":
-      "Voeg een alleen-lezen API toe om assets te bekijken. Trek omlaag om te vernieuwen.",
+  "cryptoEmptyHint": "Voeg een alleen-lezen API toe om assets te bekijken. Trek omlaag om te vernieuwen.",
   "cryptoNoBalances": "Er zijn geen items om weer te geven",
   "cryptoNoPositions": "Er zijn geen futuresposities om weer te geven",
   "cryptoNoTime": "Nog niet gesynchroniseerd",
   "cryptoUpdated": "{time} bijgewerkt",
   "cryptoIncomplete": "Onvolledige waardering",
-  "cryptoRefreshHint":
-      "Vernieuwt elke 5 minuten terwijl de app op de voorgrond staat. Trek omlaag om onmiddellijk te vernieuwen. Activagegevens worden alleen bewaard voor de huidige sessie en worden niet op dit apparaat opgeslagen.",
+  "cryptoRefreshHint": "Vernieuwt elke 5 minuten terwijl de app op de voorgrond staat. Trek omlaag om onmiddellijk te vernieuwen. Activagegevens worden alleen bewaard voor de huidige sessie en worden niet op dit apparaat opgeslagen.",
   "cryptoUnknown": "Niet gewaardeerd",
   "cryptoAvailable": "Beschikbaar saldo",
   "cryptoFrozen": "Geblokkeerd saldo",
@@ -754,90 +701,61 @@ const Map<String, String> stringsNl = {
   "cryptoLeadEquity": "Account van hoofdtrader",
   "cryptoCopyEquity": "Copytradingaccount",
   "cryptoScope": "Accountdekking",
-  "cryptoScopeBinance":
-      "Synchroniseert contante saldi, aandelen en posities van USD-M en COIN-M. Geen bestellingen of activabewerkingen. Voeg leadportfolio's afzonderlijk toe met het bijbehorende type en API. Alleen-lezen sleutels worden aanbevolen; handelsvergunningen activeren een risicowaarschuwing. Volgerportfolio's, Funding, Earn, Marge en andere subaccounts vallen buiten de dekking.",
-  "cryptoScopeOkx":
-      "Leest het huidige aandelenvermogen en de posities op de handelsrekening, inclusief de daarin geretourneerde lead-/copy-fondsen, één keer geteld. Funding-, Earn- en andere subaccounts vallen buiten de dekking.",
-  "cryptoScopeBybit":
-      "Wereldwijde uniforme handels- en kopiehandelaandelen-/munthoeveelheden geretourneerd door Activaoverzicht. Koppel een afzonderlijk hoofdhandelaarsaccount met behulp van zijn eigen API-sleutel. Het kopiëren van portefeuillepositiegegevens is mogelijk niet beschikbaar.",
-  "cryptoNoticeUnified":
-      "Unified equity omvat al onderpand en derivaten P&L. Saldo- en positierijen zijn informatief en worden niet opnieuw toegevoegd.",
-  "cryptoNoticeCopyUnavailable":
-      "Kopieer handelsquery is mislukt of wordt niet ondersteund; deze activa ontbreken in de taxatie.",
-  "cryptoNoticeCopyPositions":
-      "Copy trading maakt gebruik van op de beurs gerapporteerde aandelen; niet-beschikbare portefeuillepositiegegevens betekenen niet dat er nulposities zijn.",
-  "cryptoErrorReadOnly":
-      "Leestoegang is vereist. Schakel opnames en overdrachten uit en test opnieuw.",
-  "cryptoErrorNetwork":
-      "Kan account niet lezen. Controleer het netwerk, de API-machtigingen, de registratieregio en de IP-toelatingslijst.",
-  "cryptoErrorNetworkConnection":
-      "Kan geen verbinding maken met de centrale. Controleer uw netwerk- of proxy-instellingen en probeer het opnieuw.",
-  "cryptoErrorNetworkTls":
-      "Beveiligde verbinding mislukt. Controleer de apparaatklok en netwerkcertificaten en probeer het opnieuw.",
-  "cryptoErrorBinanceAccess":
-      "Binance heeft het API-verzoek afgewezen. Controleer de API-sleutel, leesrechten en IP-toelatingslijst.",
-  "cryptoErrorBinanceTime":
-      "De apparaatklok verschilt van de Binance-servertijd. Corrigeer het en probeer het opnieuw.",
-  "cryptoErrorBinanceSignature":
-      "API-handtekening afgewezen. Controleer het API-geheim en probeer het opnieuw.",
+  "cryptoScopeBinance": "Synchroniseert contante saldi, aandelen en posities van USD-M en COIN-M. Geen bestellingen of activabewerkingen. Voeg leadportfolio's afzonderlijk toe met het bijbehorende type en API. Alleen-lezen sleutels worden aanbevolen; handelsvergunningen activeren een risicowaarschuwing. Volgerportfolio's, Funding, Earn, Marge en andere subaccounts vallen buiten de dekking.",
+  "cryptoScopeOkx": "Leest het huidige aandelenvermogen en de posities op de handelsrekening, inclusief de daarin geretourneerde lead-/copy-fondsen, één keer geteld. Funding-, Earn- en andere subaccounts vallen buiten de dekking.",
+  "cryptoScopeBybit": "Wereldwijde uniforme handels- en kopiehandelaandelen-/munthoeveelheden geretourneerd door Activaoverzicht. Koppel een afzonderlijk hoofdhandelaarsaccount met behulp van zijn eigen API-sleutel. Het kopiëren van portefeuillepositiegegevens is mogelijk niet beschikbaar.",
+  "cryptoNoticeUnified": "Unified equity omvat al onderpand en derivaten P&L. Saldo- en positierijen zijn informatief en worden niet opnieuw toegevoegd.",
+  "cryptoNoticeCopyUnavailable": "Kopieer handelsquery is mislukt of wordt niet ondersteund; deze activa ontbreken in de taxatie.",
+  "cryptoNoticeCopyPositions": "Copy trading maakt gebruik van op de beurs gerapporteerde aandelen; niet-beschikbare portefeuillepositiegegevens betekenen niet dat er nulposities zijn.",
+  "cryptoErrorReadOnly": "Leestoegang is vereist. Schakel opnames en overdrachten uit en test opnieuw.",
+  "cryptoErrorNetwork": "Kan account niet lezen. Controleer het netwerk, de API-machtigingen, de registratieregio en de IP-toelatingslijst.",
+  "cryptoErrorNetworkConnection": "Kan geen verbinding maken met de centrale. Controleer uw netwerk- of proxy-instellingen en probeer het opnieuw.",
+  "cryptoErrorNetworkTls": "Beveiligde verbinding mislukt. Controleer de apparaatklok en netwerkcertificaten en probeer het opnieuw.",
+  "cryptoErrorBinanceAccess": "Binance heeft het API-verzoek afgewezen. Controleer de API-sleutel, leesrechten en IP-toelatingslijst.",
+  "cryptoErrorBinanceTime": "De apparaatklok verschilt van de Binance-servertijd. Corrigeer het en probeer het opnieuw.",
+  "cryptoErrorBinanceSignature": "API-handtekening afgewezen. Controleer het API-geheim en probeer het opnieuw.",
   "cryptoStagePermissions": "Toestemmingscontrole",
   "cryptoStageSpot": "Spot-account",
   "cryptoStageUsdm": "USD-M-futures",
   "cryptoStageCoinm": "COIN-M-futures",
   "cryptoErrorTimeout": "Verzoek is verlopen. Probeer het opnieuw.",
-  "cryptoErrorResponse":
-      "Onvolledige uitwisselingsreactie. Het laatste succesvolle resultaat van deze sessie wordt nog steeds getoond.",
+  "cryptoErrorResponse": "Onvolledige uitwisselingsreactie. Het laatste succesvolle resultaat van deze sessie wordt nog steeds getoond.",
   "cryptoErrorDuplicate": "Dit wisselaccount is al gekoppeld.",
   "cryptoErrorDuplicateCredentials":
       "Deze API-sleutel en -geheim zijn al toegevoegd.",
   "cryptoErrorRetest": "Testresultaat verlopen. Test de verbinding opnieuw.",
-  "cryptoErrorStorage":
-      "Veilige opslag is niet beschikbaar. Ontgrendel dit apparaat en probeer het opnieuw.",
+  "cryptoErrorStorage": "Veilige opslag is niet beschikbaar. Ontgrendel dit apparaat en probeer het opnieuw.",
   "cryptoErrorAccountChanged":
       "Accountidentiteit gewijzigd. Verwijderen en opnieuw verbinden.",
-  "cryptoErrorFuturesUnavailable":
-      "Kan de futuresrekening niet lezen. Controleer accountactivering, API-leesrechten en IP-beperkingen.",
+  "cryptoErrorFuturesUnavailable": "Kan de futuresrekening niet lezen. Controleer accountactivering, API-leesrechten en IP-beperkingen.",
   "cryptoRequired": "Vereist",
   "cryptoCredentialsChanged": "Inloggegevens gewijzigd. Opnieuw testen.",
-  "cryptoPartial":
-      "Sommige activa kunnen niet worden gewaardeerd of vallen buiten het ondersteunde bereik.",
+  "cryptoPartial": "Sommige activa kunnen niet worden gewaardeerd of vallen buiten het ondersteunde bereik.",
   "cryptoRefresh": "Vernieuwen",
   "cryptoAccountRole": "Accountdoel",
   "cryptoRegularAccount": "Reguliere rekening",
-  "cryptoScopeBinanceLead":
-      "Gebruikt de overeenkomstige Futures-lead API om het saldo van de USDT-portemonnee, het eigen vermogen, de ongerealiseerde P&L en posities te synchroniseren. Voeg elke portefeuille afzonderlijk toe. Geen Spot- of COIN-M-query's. Alleen-lezen sleutels worden aanbevolen; handelsvergunningen vereisen risico-erkenning voordat ze worden toegevoegd.",
-  "cryptoPermissionUnverified":
-      "API-rechten kunnen niet worden geverifieerd. Controleer de API-instellingen en test opnieuw voordat u deze toevoegt.",
-  "cryptoTestPassedUnverified":
-      "API-rechten kunnen niet worden geverifieerd. Controleer de API-instellingen en test opnieuw voordat u deze toevoegt.",
+  "cryptoScopeBinanceLead": "Gebruikt de overeenkomstige Futures-lead API om het saldo van de USDT-portemonnee, het eigen vermogen, de ongerealiseerde P&L en posities te synchroniseren. Voeg elke portefeuille afzonderlijk toe. Geen Spot- of COIN-M-query's. Alleen-lezen sleutels worden aanbevolen; handelsvergunningen vereisen risico-erkenning voordat ze worden toegevoegd.",
+  "cryptoPermissionUnverified": "API-rechten kunnen niet worden geverifieerd. Controleer de API-instellingen en test opnieuw voordat u deze toevoegt.",
+  "cryptoTestPassedUnverified": "API-rechten kunnen niet worden geverifieerd. Controleer de API-instellingen en test opnieuw voordat u deze toevoegt.",
   "cryptoWalletBalance": "Wallet-saldo",
-  "cryptoBinanceCopyUnsupported":
-      "Binance-portfolio-items voor volgers zijn niet beschikbaar via de ondersteunde API. Voor een leadportfolio selecteert u Leadtraderaccount, kiest u Spot of Futures en gebruikt u de speciale portfolio API-sleutel.",
+  "cryptoBinanceCopyUnsupported": "Binance-portfolio-items voor volgers zijn niet beschikbaar via de ondersteunde API. Voor een leadportfolio selecteert u Leadtraderaccount, kiest u Spot of Futures en gebruikt u de speciale portfolio API-sleutel.",
   "cryptoLeadMarket": "Portefeuilletype hoofdtrader",
   "cryptoSpotLead": "Spotportefeuille hoofdtrader",
   "cryptoFuturesLead": "Futuresportefeuille hoofdtrader",
-  "cryptoLeadAcknowledge":
-      "Ik heb de portefeuille en aantekeningen gecontroleerd, begrijp dat alleen-lezen sleutels de voorkeur hebben en heb opnames en overdrachten uitgeschakeld",
-  "cryptoLeadNotesBody":
-      "Geef altijd de voorkeur aan een alleen-lezen API voor de bijbehorende leadportfolio. Voeg Spot en Futures afzonderlijk toe. Sommige speciale sleutels hebben handelstoestemming, wat een risico op activaverlies met zich meebrengt; groetjes. Ze kunnen na een succesvolle test en risicoherkenning nog steeds worden toegevoegd. Schakel waar mogelijk de handel uit en schakel opnames en overdrachten uit. Deze app vraagt ​​alleen gegevens op en handelt nooit. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Muntwaarden gebruiken referentieprijzen en Coinbase-wisselkoersen; fiatbedragen gebruiken de wisselkoersen van de app.",
-  "cryptoScopeBinanceSpotLead":
-      "Gebruikt de bijbehorende Spot Lead API om beschikbare, vergrendelde en totale hoeveelheden en geschatte waarden te synchroniseren. Voeg elke portefeuille afzonderlijk toe. Geen Futures-vragen, kostenbasis of Spot ongerealiseerde P&L. Alleen-lezen sleutels worden aanbevolen; handelsvergunningen vereisen risico-erkenning voordat ze worden toegevoegd.",
-  "cryptoLeadTradingPermission":
-      "Let op: deze API-sleutel heeft handelsrechten en brengt een risico op activaverlies met zich mee. Schakel de handel indien mogelijk uit. Erken het risico om door te gaan met toevoegen. Deze app vraagt ​​alleen gegevens op en handelt nooit.",
-  "cryptoLeadTestPassed":
-      "Leadportfolioquery's en toestemmingscontroles voltooid. Klaar om toe te voegen.",
-  "cryptoSpotLeadNoContracts":
-      "Spot-leadportefeuilles hebben geen Futures-posities. Bekijk je bezittingen onder Spot-/muntsaldi.",
+  "cryptoLeadAcknowledge": "Ik heb de portefeuille en aantekeningen gecontroleerd, begrijp dat alleen-lezen sleutels de voorkeur hebben en heb opnames en overdrachten uitgeschakeld",
+  "cryptoLeadNotesBody": "Geef altijd de voorkeur aan een alleen-lezen API voor de bijbehorende leadportfolio. Voeg Spot en Futures afzonderlijk toe. Sommige speciale sleutels hebben handelstoestemming, wat een risico op activaverlies met zich meebrengt; groetjes. Ze kunnen na een succesvolle test en risicoherkenning nog steeds worden toegevoegd. Schakel waar mogelijk de handel uit en schakel opnames en overdrachten uit. Deze app vraagt ​​alleen gegevens op en handelt nooit. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Muntwaarden gebruiken referentieprijzen en Coinbase-wisselkoersen; fiatbedragen gebruiken de wisselkoersen van de app.",
+  "cryptoScopeBinanceSpotLead": "Gebruikt de bijbehorende Spot Lead API om beschikbare, vergrendelde en totale hoeveelheden en geschatte waarden te synchroniseren. Voeg elke portefeuille afzonderlijk toe. Geen Futures-vragen, kostenbasis of Spot ongerealiseerde P&L. Alleen-lezen sleutels worden aanbevolen; handelsvergunningen vereisen risico-erkenning voordat ze worden toegevoegd.",
+  "cryptoLeadTradingPermission": "Let op: deze API-sleutel heeft handelsrechten en brengt een risico op activaverlies met zich mee. Schakel de handel indien mogelijk uit. Erken het risico om door te gaan met toevoegen. Deze app vraagt ​​alleen gegevens op en handelt nooit.",
+  "cryptoLeadTestPassed": "Leadportfolioquery's en toestemmingscontroles voltooid. Klaar om toe te voegen.",
+  "cryptoSpotLeadNoContracts": "Spot-leadportefeuilles hebben geen Futures-posities. Bekijk je bezittingen onder Spot-/muntsaldi.",
   "proView": "Bekijk Pro",
   "proActive": "Pro ontgrendeld",
   "proFree": "Gratis",
   "proLegacy": "Dank je! Uw bestaande account heeft levenslang Pro.",
   "proLifetimeActive": "Levenslange Pro ontgrendeld",
   "proSubscriptionActive": "Pro-abonnement actief",
-  "proFeatures":
-      "Pro: Onbeperkte activa (Aandelen / Activa) · Crypto-accounts · Importeren en exporteren · Eigen aandeel",
-  "proFreeLimits":
-      "Gratis: maximaal 3 aandelen en 3 activatypen, met maximaal 3 records per type. Bestaande gegevens worden bewaard wanneer een abonnement afloopt.",
+  "proFeatures": "Pro: Onbeperkte activa (Aandelen / Activa) · Crypto-accounts · Importeren en exporteren · Eigen aandeel",
+  "proFreeLimits": "Gratis: maximaal 3 aandelen en 3 activatypen, met maximaal 3 records per type. Bestaande gegevens worden bewaard wanneer een abonnement afloopt.",
   "proMonthly": "Maandelijks · wordt elke maand automatisch verlengd",
   "proYearly": "Jaarlijks · Wordt elk jaar automatisch verlengd",
   "proLifetime": "Levenslang · eenmalige aankoop",
@@ -848,8 +766,7 @@ const Map<String, String> stringsNl = {
   "proPrivacy": "Privacybeleid",
   "privacySection": "Privacy",
   "privacyBiometricLock": "Face ID / Touch ID-slot",
-  "privacyBiometricHint":
-      "Authenticeren bij lancering en bij terugkomst; De toegangscode van het apparaat kan de toegang herstellen",
+  "privacyBiometricHint": "Authenticeren bij lancering en bij terugkomst; De toegangscode van het apparaat kan de toegang herstellen",
   "privacyHideAmounts": "Verberg bedragen",
   "privacyShowAmounts": "Toon bedragen",
   "privacyHideHint":
@@ -859,52 +776,36 @@ const Map<String, String> stringsNl = {
   "privacyUnlock": "Ontgrendelen",
   "privacyUnavailable":
       "Stel eerst Face ID of Touch ID in in de apparaatinstellingen",
-  "privacyAuthFailed":
-      "Authenticatie is niet voltooid. Probeer het opnieuw of gebruik de toegangscode van uw apparaat.",
+  "privacyAuthFailed": "Authenticatie is niet voltooid. Probeer het opnieuw of gebruik de toegangscode van uw apparaat.",
   "privacyAuthCanceled":
       "Authenticatie geannuleerd; het slot was niet ingeschakeld",
   "privacySaveFailed":
       "Kan privacy-instellingen niet opslaan. Probeer het opnieuw.",
-  "proRenewalTerms":
-      "Maand- en jaarabonnementen worden automatisch verlengd, tenzij ze ten minste 24 uur vóór het einde van de huidige periode worden opgezegd. Beheer of annuleer in uw App Store-accountinstellingen. Lifetime is een eenmalige aankoop zonder verlenging.",
-  "proLifetimeWarning":
-      "Een levenslange aankoop annuleert niet automatisch een bestaand abonnement. Annuleer het in Abonnementen beheren om verdere kosten te voorkomen.",
+  "proRenewalTerms": "Maand- en jaarabonnementen worden automatisch verlengd, tenzij ze ten minste 24 uur vóór het einde van de huidige periode worden opgezegd. Beheer of annuleer in uw App Store-accountinstellingen. Lifetime is een eenmalige aankoop zonder verlenging.",
+  "proLifetimeWarning": "Een levenslange aankoop annuleert niet automatisch een bestaand abonnement. Annuleer het in Abonnementen beheren om verdere kosten te voorkomen.",
   "proNotConfigured":
       "Pro-aankopen zijn nog niet beschikbaar. Probeer het later opnieuw.",
-  "proLegacyUnverified":
-      "Het bestaande eigendom kan niet worden bevestigd. Daarom zijn aankopen tijdelijk uitgeschakeld. Aankopen verbinden en herstellen.",
-  "proVerificationError":
-      "Kan de toegang niet verifiëren. Aankopen verbinden en herstellen. Uw gegevens worden bewaard.",
+  "proLegacyUnverified": "Het bestaande eigendom kan niet worden bevestigd. Daarom zijn aankopen tijdelijk uitgeschakeld. Aankopen verbinden en herstellen.",
+  "proVerificationError": "Kan de toegang niet verifiëren. Aankopen verbinden en herstellen. Uw gegevens worden bewaard.",
   "proPurchaseError": "Aankoop kon niet worden voltooid. Probeer het opnieuw.",
   "proPurchaseSuccess": "Pro is ontgrendeld",
-  "proPending":
-      "Aankoop wacht op goedkeuring. Krijg automatisch toegang tot updates na goedkeuring.",
+  "proPending": "Aankoop wacht op goedkeuring. Krijg automatisch toegang tot updates na goedkeuring.",
   "proNoPurchases": "Er is geen Pro-toegang gevonden om te herstellen.",
-  "proNoPurchasesTesting":
-      "Er is geen testaankoop gevonden. TestFlight kan een eerder betaalde App Store-download niet verifiëren. Bij de openbare release wordt uw Apple-aankoopgeschiedenis gecontroleerd op toegang voor bestaande eigenaren.",
+  "proNoPurchasesTesting": "Er is geen testaankoop gevonden. TestFlight kan een eerder betaalde App Store-download niet verifiëren. Bij de openbare release wordt uw Apple-aankoopgeschiedenis gecontroleerd op toegang voor bestaande eigenaren.",
   "proLinkError": "Kan de link niet openen. Probeer het opnieuw.",
-  "proReasonStocks":
-      "De limiet van 3 aandelen is bereikt. Ontgrendel Pro om meer toe te voegen.",
-  "proReasonAssetTypes":
-      "U heeft de limiet van drie itemtypen bereikt. Pro ontgrendelt elk activatype.",
-  "proReasonAssetRecords":
-      "Dit itemtype heeft drie records bereikt. Ontgrendel Pro voor onbeperkte records.",
-  "proReasonCrypto":
-      "Voor cryptocurrency-accounts is Pro vereist. Upgrade om verbinding te maken en uw uitwisselingsaccounts te bekijken.",
-  "proReasonBackup":
-      "Voor import en export is Pro vereist. Maak eenvoudig een back-up van uw assetgegevens en verplaats deze.",
+  "proReasonStocks": "De limiet van 3 aandelen is bereikt. Ontgrendel Pro om meer toe te voegen.",
+  "proReasonAssetTypes": "U heeft de limiet van drie itemtypen bereikt. Pro ontgrendelt elk activatype.",
+  "proReasonAssetRecords": "Dit itemtype heeft drie records bereikt. Ontgrendel Pro voor onbeperkte records.",
+  "proReasonCrypto": "Voor cryptocurrency-accounts is Pro vereist. Upgrade om verbinding te maken en uw uitwisselingsaccounts te bekijken.",
+  "proReasonBackup": "Voor import en export is Pro vereist. Maak eenvoudig een back-up van uw assetgegevens en verplaats deze.",
   "proReasonCustom": "Eigen aandelen vereisen Pro.",
   "proCryptoTitle": "Uw crypto, op één plek",
-  "proCryptoDescription":
-      "Koppel uw wisselrekeningen met iAssets Pro.\nBekijk saldi, spotactiva en futuresposities.\nAlleen toegang. Geen handel.",
-  "proLegacyHint":
-      "Bestaande gebruikers ontvangen levenslange Pro kosteloos. Tik op Herstellen om te verifiëren.",
-  "proLegacyTestingHint":
-      "TestFlight kan een eerder betaalde App Store-download niet verifiëren. Als u hier herstelt, worden alleen Pro-testaankopen hersteld. De openbare release verifieert automatisch de toegang van bestaande eigenaren.",
+  "proCryptoDescription": "Koppel uw wisselrekeningen met iAssets Pro.\nBekijk saldi, spotactiva en futuresposities.\nAlleen toegang. Geen handel.",
+  "proLegacyHint": "Bestaande gebruikers ontvangen levenslange Pro kosteloos. Tik op Herstellen om te verifiëren.",
+  "proLegacyTestingHint": "TestFlight kan een eerder betaalde App Store-download niet verifiëren. Als u hier herstelt, worden alleen Pro-testaankopen hersteld. De openbare release verifieert automatisch de toegang van bestaande eigenaren.",
   "proRestoreShort": "Herstellen",
   "proHeroTitle": "Meer activa.\nA duidelijker beeld.",
-  "proHeroSubtitle":
-      "Van aandelen tot cryptovaluta, van tracking tot back-ups.\nOntgrendel de tools voor uw volledige financiële beeld.",
+  "proHeroSubtitle": "Van aandelen tot cryptovaluta, van tracking tot back-ups.\nOntgrendel de tools voor uw volledige financiële beeld.",
   "proBenefitsHeading": "Alles voor uw portefeuille",
   "proBenefitUnlimited": "Onbeperkte activa",
   "proBenefitUnlimitedDetail":
@@ -954,24 +855,19 @@ const Map<String, String> stringsNl = {
       "Bekijk uw totale vermogen, portfoliooverzicht en updatetijd.",
   "iosPhotoLibraryUsage": "Kies een afbeelding voor een eigen aandeel.",
   "iosFaceIDUsage": "Ontgrendel iAssets en bescherm uw financiële gegevens.",
-  "feedbackOpenSource":
-      "Deze software is opensource. Deel suggesties of meld problemen op GitHub.",
+  "feedbackOpenSource": "Deze software is opensource. Deel suggesties of meld problemen op GitHub.",
   "assetActions": "Acties",
   "depositRollover": "Hoofdsom en rente herbeleggen",
-  "depositRolloverHint":
-      "De nieuwe hoofdsom is het geschatte eindbedrag. Controleer het werkelijke bankbedrag. Bevestigen vervangt de huidige registratie.",
-  "assetSaveFailed":
-      "Opslaan mislukt. De oorspronkelijke registratie is ongewijzigd. Probeer opnieuw.",
+  "depositRolloverHint": "De nieuwe hoofdsom is het geschatte eindbedrag. Controleer het werkelijke bankbedrag. Bevestigen vervangt de huidige registratie.",
+  "assetSaveFailed": "Opslaan mislukt. De oorspronkelijke registratie is ongewijzigd. Probeer opnieuw.",
   "depositAutoRenew": "Automatisch verlengen",
-  "depositAutoRenewHint":
-      "Op de vervaldatum worden hoofdsom en rente tegen dezelfde rente en looptijd verlengd. Gemiste verlengingen worden bij de volgende keer openen verwerkt. Bedragen zijn schattingen; controleer ze bij de bank.",
+  "depositAutoRenewHint": "Op de vervaldatum worden hoofdsom en rente tegen dezelfde rente en looptijd verlengd. Gemiste verlengingen worden bij de volgende keer openen verwerkt. Bedragen zijn schattingen; controleer ze bij de bank.",
   "depositMaturityDate": "Vervalt {date}",
   "entryCurrentShares": "Huidig aantal aandelen",
   "entryInvalidFee": "Controleer de kosten en het transactiebedrag.",
   "entryReferencePrice": "Referentiekoers gebruiken",
   "entrySellAll": "Alles verkopen",
-  "entryDividendSharesHint":
-      "Vul het aantal aandelen in waarmee dit dividend is berekend. Dit mag afwijken van uw huidige bezit.",
+  "entryDividendSharesHint": "Vul het aantal aandelen in waarmee dit dividend is berekend. Dit mag afwijken van uw huidige bezit.",
   "entryGrossDividend": "Brutodividend",
   "entryTradeAmount": "Transactiebedrag",
   "entryTax": "Bronbelasting",
@@ -980,8 +876,7 @@ const Map<String, String> stringsNl = {
   "entrySaveRecord": "{action} vastleggen",
   "entryCashHint":
       "Leg de verkoopopbrengst apart vast bij uw liquide middelen.",
-  "entryRecordOnly":
-      "Alleen voor administratie. Er wordt geen order naar een broker gestuurd.",
+  "entryRecordOnly": "Alleen voor administratie. Er wordt geen order naar een broker gestuurd.",
   "activityTitle": "Activiteitenlogboek",
   "activitySearch": "Zoek op bezit, instelling of notitie",
   "activityAllActions": "Alle acties",
@@ -1012,8 +907,7 @@ const Map<String, String> stringsNl = {
   "activityDetails": "Activiteitsdetails",
   "activityBefore": "Voor",
   "activityAfter": "Na",
-  "activitySnapshotHint":
-      "Dit is de situatie op het moment van de actie. Latere wijzigingen hebben hier geen invloed op.",
+  "activitySnapshotHint": "Dit is de situatie op het moment van de actie. Latere wijzigingen hebben hier geen invloed op.",
   "activityEnabled": "Ingeschakeld",
   "activityDisabled": "Uitgeschakeld",
   "activityNote": "Notitie",
@@ -1027,16 +921,12 @@ const Map<String, String> stringsNl = {
   "positionCostHint": "Voer de totale kosten in",
   "positionCostHelper": "Inclusief kosten, volgens de positie bij uw broker",
   "positionAverageCost": "Gemiddelde kosten",
-  "positionAdjustmentHint":
-      "Correcties worden apart vastgelegd. Oorspronkelijke transacties blijven bewaard.",
-  "positionInvalidInput":
-      "Het aantal moet groter zijn dan 0 en de kosten moeten een geldig getal zijn.",
+  "positionAdjustmentHint": "Correcties worden apart vastgelegd. Oorspronkelijke transacties blijven bewaard.",
+  "positionInvalidInput": "Het aantal moet groter zijn dan 0 en de kosten moeten een geldig getal zijn.",
   "positionAdjustmentStale":
       "De positie is gewijzigd. Open het formulier opnieuw.",
-  "positionAdjustmentDeleteConfirm":
-      "Deze correctie verwijderen en de positie herberekenen uit de overige gegevens?",
-  "positionPerformanceHint":
-      "Het positieresultaat gebruikt de gecorrigeerde kosten. Rendementsgrafieken en het resultaat van vandaag sluiten boekhoudkundige wijzigingen door positiecorrecties uit.",
+  "positionAdjustmentDeleteConfirm": "Deze correctie verwijderen en de positie herberekenen uit de overige gegevens?",
+  "positionPerformanceHint": "Het positieresultaat gebruikt de gecorrigeerde kosten. Rendementsgrafieken en het resultaat van vandaag sluiten boekhoudkundige wijzigingen door positiecorrecties uit.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analyse",
@@ -1068,33 +958,25 @@ const Map<String, String> stringsNl = {
   "analysisSource": "Gegevensbron",
   "analysisRetrieved": "Opgehaald op",
   "analysisViewSource": "Gegevensbron bekijken",
-  "analysisEstimateHelp":
-      "Alleen referentie. Ontbrekende transacties of aandelensplitsingen kunnen in aanmerking komende aandelen wijzigen. Bevestig aandelen en belastingen voordat u een dividenduitkering registreert.",
-  "analysisConfirmReceipt":
-      "Bevestig de daadwerkelijke dividendbetalingsdatum, valuta, aandelen, belasting en bedrag in het volgende formulier. Er wordt niets opgenomen totdat u opslaat.",
-  "analysisDataNotice":
-      "Dividendschema's van derden zijn geen bevestigde betalingen. Alleen gepubliceerde data worden getoond; toekomstige dividenden worden niet geprojecteerd.",
-  "analysisPartialData":
-      "* Gedeeltelijk totaal: ontbrekende bedragen, aandelen of wisselkoersen zijn uitgesloten.",
-  "analysisSourceHelp":
-      "Sommige bronnen zijn niet beschikbaar of worden niet ondersteund. Een ontbrekend schema betekent niet dat er geen dividend is.",
+  "analysisEstimateHelp": "Alleen referentie. Ontbrekende transacties of aandelensplitsingen kunnen in aanmerking komende aandelen wijzigen. Bevestig aandelen en belastingen voordat u een dividenduitkering registreert.",
+  "analysisConfirmReceipt": "Bevestig de daadwerkelijke dividendbetalingsdatum, valuta, aandelen, belasting en bedrag in het volgende formulier. Er wordt niets opgenomen totdat u opslaat.",
+  "analysisDataNotice": "Dividendschema's van derden zijn geen bevestigde betalingen. Alleen gepubliceerde data worden getoond; toekomstige dividenden worden niet geprojecteerd.",
+  "analysisPartialData": "* Gedeeltelijk totaal: ontbrekende bedragen, aandelen of wisselkoersen zijn uitgesloten.",
+  "analysisSourceHelp": "Sommige bronnen zijn niet beschikbaar of worden niet ondersteund. Een ontbrekend schema betekent niet dat er geen dividend is.",
   "analysisUnavailable": "Tijdelijk niet beschikbaar",
   "analysisUnsupported": "Niet ondersteund",
   "analysisCached": "Gegevens in cache opgeslagen, vernieuwen mislukt",
   "analysisRetry": "Opnieuw proberen",
   "analysisNoEvents": "Geen evenementen op deze datum",
-  "analysisNoStocksHint":
-      "Voeg een aandeel toe op het tabblad Aandelen om de analyse ervan te bekijken.",
+  "analysisNoStocksHint": "Voeg een aandeel toe op het tabblad Aandelen om de analyse ervan te bekijken.",
   "analysisMonthly": "Maandelijkse inkomsten",
   "analysisContribution": "Dividendbijdrage",
-  "analysisCurrentRates":
-      "Voor vreemde valuta wordt gebruik gemaakt van beschikbare actuele koersen, en niet van historische koersen op ontvangstdatum.",
+  "analysisCurrentRates": "Voor vreemde valuta wordt gebruik gemaakt van beschikbare actuele koersen, en niet van historische koersen op ontvangstdatum.",
   "analysisConcentration": "Concentratie van holdings",
   "analysisMarketDistribution": "Marktallocatie",
   "analysisProfitBreakdown": "Winstcomponenten",
   "analysisFees": "Geregistreerde handelskosten",
-  "analysisHoldingsNotice":
-      "Alleen huidige bezittingen. Componenten worden apart weergegeven en mogen niet als totaalrendement worden opgeteld.",
+  "analysisHoldingsNotice": "Alleen huidige bezittingen. Componenten worden apart weergegeven en mogen niet als totaalrendement worden opgeteld.",
   "analysisPreviousMonth": "Vorige maand",
   "analysisNextMonth": "Volgende maand",
   "analysisToday": "Vandaag",
@@ -1107,12 +989,10 @@ const Map<String, String> stringsNl = {
   "analysisReferenceOnly": "Alleen ter indicatie",
   "analysisAmountReview": "Bedrag controleren",
   "analysisTapToFill": "Tik om in te vullen",
-  "analysisReceiptDateError":
-      "De feitelijke ontvangstdatum van het dividend kan niet in de toekomst liggen.",
+  "analysisReceiptDateError": "De feitelijke ontvangstdatum van het dividend kan niet in de toekomst liggen.",
   "analysisUpcoming": "Komende datums",
   "dividendReceivedAmount": "Feitelijk ontvangen dividend na belastingen",
-  "dividendReceivedHint":
-      "Optioneel. Gebruik het werkelijke nettodividend van de makelaar in plaats van het berekende bedrag.",
+  "dividendReceivedHint": "Optioneel. Gebruik het werkelijke nettodividend van de makelaar in plaats van het berekende bedrag.",
   'durationMonthsOne': '{m} maand',
   'durationMonthsTwo': '{m} maanden',
   'durationMonthsFew': '{m} maanden',
@@ -1127,8 +1007,7 @@ const Map<String, String> stringsNl = {
   "operationPermission": "Geen toegang tot dit bestand of deze opslaglocatie.",
   "operationStorageFull": "De apparaatopslag is vol.",
   "operationFileMissing": "Het bestand ontbreekt of is niet toegankelijk.",
-  "operationStorageError":
-      "Lokale gegevens konden niet worden gelezen of geschreven. Probeer opnieuw.",
+  "operationStorageError": "Lokale gegevens konden niet worden gelezen of geschreven. Probeer opnieuw.",
   "operationUnknownError": "De oorzaak is onbekend. Probeer opnieuw.",
   "operationCompleted": "Voltooid",
   "operationCloudPending":

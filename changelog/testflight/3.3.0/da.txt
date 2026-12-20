@@ -1,5 +1,5 @@
-• Kontrollér udbetalingsdetaljer for modtaget indkomst og udbyttesimuleringen, som starter ved 0 %.
-• Kontrollér samlet udbytte på tværs af konti, udbyttelisten samt kort og tomme visninger på iPhone og iPad.
+• Kontrollér den gratis prøvemåned i månedsplanen, fornyelsesprisen og udløbsdatoen. Efter mislykket gendannelse skal gammel prøveberettigelse fjernes.
+• Aktivér systemets iCloud-nøglering og test synkronisering og sletning af forbindelser og loginoplysninger mellem enheder. Eksporterede sikkerhedskopier indeholder ikke API-loginoplysninger.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

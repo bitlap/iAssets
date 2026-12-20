@@ -1,7 +1,9 @@
 import 'package:assets/widgets/stock/market_badges.dart';
 import 'package:assets/config/institution.dart';
 import 'package:assets/widgets/asset/institution_picker.dart';
+
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_activity.dart';
@@ -14,8 +16,9 @@ import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 import 'time_deposit_rollover_test.dart' show host, settleStorage;
 

@@ -25,9 +25,9 @@ class AppDateTime {
   }
 
   /// 提醒设置保存的是一天中的分钟数，不对应某个带时区的时刻。
-  static String timeOfDay(int minutes) => DateFormat.jm(
-    L10n.intlLocale,
-  ).format(DateTime.utc(2000, 1, 1, minutes ~/ 60, minutes % 60));
+  static String timeOfDay(int minutes) =>
+      DateFormat.jm(L10n.intlLocale)
+          .format(DateTime.utc(2000, 1, 1, minutes ~/ 60, minutes % 60));
 
   static bool get uses24HourFormat =>
       DateFormat.jm(L10n.intlLocale).pattern!.contains('H');

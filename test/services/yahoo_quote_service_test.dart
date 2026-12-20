@@ -1,4 +1,5 @@
 import '../support/source_breakers.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -207,84 +208,78 @@ void main() {
     },
   );
 
-  test(
-    'real fallback survives EastMoney failure and its circuit breaker, then caches by secid',
-    () async {
-      var domesticRequests = 0;
-      var yahooRequests = 0;
-      await http.runWithClient(
-        () async {
-          final service = StockQuoteService();
-          // 进入国内行情源冷却期后，独立的备用行情源仍须运行。
-          for (var i = 0; i < 3; i++) {
-            CircuitBreaker.eastMoney.onFailure();
-          }
-          final first = await service.getStockQuotesBatch(stocks);
-          expect(first.keys, containsAll(stocks.map((s) => s.secid)));
-          expect(first['155.HSBA']!.currentPrice, closeTo(13.518, 1e-9));
-          expect(domesticRequests, 0);
-          expect(yahooRequests, 4);
-          expect(CircuitBreaker.eastMoney.isInCooldown, isTrue);
-          await service.getStockQuotesBatch(stocks);
-          expect(yahooRequests, 4);
-          CircuitBreaker.eastMoney.onSuccess();
-          // 使用不同的 secid 避开单例缓存，确保触发东方财富请求失败。
-          final other = StockSearchResult(
-            code: '7203',
-            name: 'Toyota',
-            market: 'JPX',
-            secid: 'test.7203',
-          );
-          expect(
-            (await service.getStockQuotesBatch([
-              other,
-            ]))[other.secid]!.currentPrice,
-            3105,
-          );
-          expect(domesticRequests, 1);
-        },
-        () => MockClient((request) async {
-          if (request.url.host == 'push2.eastmoney.com') {
-            domesticRequests++;
-            throw const SocketException('connection closed');
-          }
-          expect(request.url.host, 'query1.finance.yahoo.com');
-          yahooRequests++;
-          return response(request.url.pathSegments.last);
-        }),
-      );
-    },
-  );
+  test('real fallback survives EastMoney failure and its circuit breaker, then caches by secid', () async {
+    var domesticRequests = 0;
+    var yahooRequests = 0;
+    await http.runWithClient(
+      () async {
+        final service = StockQuoteService();
+        // 进入国内行情源冷却期后，独立的备用行情源仍须运行。
+        for (var i = 0; i < 3; i++) {
+          CircuitBreaker.eastMoney.onFailure();
+        }
+        final first = await service.getStockQuotesBatch(stocks);
+        expect(first.keys, containsAll(stocks.map((s) => s.secid)));
+        expect(first['155.HSBA']!.currentPrice, closeTo(13.518, 1e-9));
+        expect(domesticRequests, 0);
+        expect(yahooRequests, 4);
+        expect(CircuitBreaker.eastMoney.isInCooldown, isTrue);
+        await service.getStockQuotesBatch(stocks);
+        expect(yahooRequests, 4);
+        CircuitBreaker.eastMoney.onSuccess();
+        // 使用不同的 secid 避开单例缓存，确保触发东方财富请求失败。
+        final other = StockSearchResult(
+          code: '7203',
+          name: 'Toyota',
+          market: 'JPX',
+          secid: 'test.7203',
+        );
+        expect(
+          (await service.getStockQuotesBatch([
+            other,
+          ]))[other.secid]!.currentPrice,
+          3105,
+        );
+        expect(domesticRequests, 1);
+      },
+      () => MockClient((request) async {
+        if (request.url.host == 'push2.eastmoney.com') {
+          domesticRequests++;
+          throw const SocketException('connection closed');
+        }
+        expect(request.url.host, 'query1.finance.yahoo.com');
+        yahooRequests++;
+        return response(request.url.pathSegments.last);
+      }),
+    );
+  });
 
-  test(
-    'temporary failure is retried on the next refresh rather than cached for 15 minutes',
-    () async {
-      var succeed = false;
-      final stock = StockSearchResult(
-        code: 'NSRGY',
-        name: 'Nestle',
-        market: 'OTCBB',
-        secid: 'retry.NSRGY',
-      );
-      await http.runWithClient(
-        () async {
-          final service = StockQuoteService();
-          expect(await service.getStockQuotesBatch([stock]), isEmpty);
-          succeed = true;
-          expect(
-            (await service.getStockQuotesBatch([
-              stock,
-            ]))[stock.secid]!.currentPrice,
-            104,
-          );
-        },
-        () => MockClient((request) async {
-          if (request.url.host == 'push2.eastmoney.com') {
-            return http.Response('{}', 200);
-          }
-          return succeed ? response('NSRGY') : http.Response('{}', 503);
-        }),
-      );
-    },
-  );
+  test('temporary failure is retried on the next refresh rather than cached for 15 minutes', () async {
+    var succeed = false;
+    final stock = StockSearchResult(
+      code: 'NSRGY',
+      name: 'Nestle',
+      market: 'OTCBB',
+      secid: 'retry.NSRGY',
+    );
+    await http.runWithClient(
+      () async {
+        final service = StockQuoteService();
+        expect(await service.getStockQuotesBatch([stock]), isEmpty);
+        succeed = true;
+        expect(
+          (await service.getStockQuotesBatch([
+            stock,
+          ]))[stock.secid]!.currentPrice,
+          104,
+        );
+      },
+      () => MockClient((request) async {
+        if (request.url.host == 'push2.eastmoney.com') {
+          return http.Response('{}', 200);
+        }
+        return succeed ? response('NSRGY') : http.Response('{}', 503);
+      }),
+    );
+  });
 }

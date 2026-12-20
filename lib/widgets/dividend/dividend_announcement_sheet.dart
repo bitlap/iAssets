@@ -1,11 +1,15 @@
 import '../common/demo_scope.dart';
 import '../common/app_popup_menu.dart';
 import '../common/app_menu_layout.dart';
+
 import 'dart:async';
+
 import '../common/detail_panel.dart';
 import '../common/sensitive_text.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../l10n/l10n.dart';
 import '../../models/dividend_announcement.dart';
 import '../../models/stock_model.dart';
@@ -152,9 +156,8 @@ class DividendAnnouncementSheet extends StatelessWidget {
 
   Future<void> _viewSource(BuildContext context) async {
     final sources = row.sources;
-    final menuStyle = DefaultTextStyle.of(
-      context,
-    ).style.merge(TextStyles.bodyRegular);
+    final menuStyle = DefaultTextStyle.of(context).style
+        .merge(TextStyles.bodyRegular);
     const iconSize = 16.0;
     const iconGap = AppLayout.sectionGap;
     final url = sources.length == 1

@@ -1,11 +1,16 @@
+import '../support/material_finders.dart';
+
 import 'package:assets/widgets/common/portfolio_section_heading.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
+
 import '../support/pro_fixtures.dart';
+
 import 'dart:convert';
 import 'dart:io';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,7 +32,9 @@ import 'package:assets/widgets/crypto/crypto_page.dart';
 import 'package:assets/widgets/crypto/crypto_text.dart';
 import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
+
 import 'crypto_store_test.dart' as fixtures;
+
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
@@ -115,18 +122,18 @@ void main() {
         if (width == 1024 && scale == 1) {
           final first = find.byKey(const ValueKey('account-option-one'));
           expect(tester.getRect(first).right, lessThanOrEqualTo(width / 2));
-          expect(find.byTooltip(L10n.t('opMoreActions')), findsNWidgets(2));
+          expect(findTooltip(L10n.t('opMoreActions')), findsNWidgets(2));
           await tester.tap(first);
           await tester.pumpAndSettle();
-          expect(find.byTooltip(L10n.t('opMoreActions')), findsOneWidget);
+          expect(findTooltip(L10n.t('opMoreActions')), findsOneWidget);
           expect(
-            tester.getRect(find.byTooltip(L10n.t('opMoreActions'))).left,
+            tester.getRect(findTooltip(L10n.t('opMoreActions'))).left,
             greaterThan(width / 2),
           );
           expect(find.text(r'$132.00'), findsOneWidget);
           await tester.tap(find.byKey(const ValueKey('account-option-null')));
           await tester.pumpAndSettle();
-          expect(find.byTooltip(L10n.t('opMoreActions')), findsNWidgets(2));
+          expect(findTooltip(L10n.t('opMoreActions')), findsNWidgets(2));
           continue;
         }
         final dropdown = tester.getRect(find.byType(AppFilterDropdown<String>));
@@ -135,7 +142,7 @@ void main() {
         );
         expect(dropdown.top - title.bottom, closeTo(8, .01));
         expect(pills.top - dropdown.bottom, closeTo(8, .01));
-        final remove = find.byTooltip(L10n.t('opMoreActions')).first;
+        final remove = findTooltip(L10n.t('opMoreActions')).first;
         final account = find
             .ancestor(of: remove, matching: find.byType(Row))
             .first;
@@ -213,7 +220,7 @@ void main() {
         final spotAccount = tester.getRect(
           find
               .ancestor(
-                of: find.byTooltip(L10n.t('opMoreActions')).first,
+                of: findTooltip(L10n.t('opMoreActions')).first,
                 matching: find.byType(Row),
               )
               .first,
@@ -281,7 +288,7 @@ void main() {
       matching: find.byType(Row),
     );
     expect(rows, findsNWidgets(2));
-    final headers = find.byTooltip(L10n.t('opMoreActions'));
+    final headers = findTooltip(L10n.t('opMoreActions'));
     final first = tester.getRect(headers.first);
     final last = tester.getRect(headers.last);
     final bottom =
@@ -424,7 +431,7 @@ void main() {
         );
         final title = find
             .ancestor(
-              of: find.byTooltip(L10n.t('opMoreActions')),
+              of: findTooltip(L10n.t('opMoreActions')),
               matching: find.byType(Row),
             )
             .first;
@@ -985,7 +992,7 @@ void main() {
         expect(tester.takeException(), isNull, reason: 'currency changed');
         expect(currency, 'CNY');
         expect(find.byType(CurrencySelectorButton), findsOneWidget);
-        final trigger = find.byTooltip(L10n.t('opMoreActions'));
+        final trigger = findTooltip(L10n.t('opMoreActions'));
         await tester.ensureVisible(trigger);
         final anchor = tester.getRect(trigger);
         await tester.tap(trigger);

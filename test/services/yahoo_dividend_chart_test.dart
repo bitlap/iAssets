@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:assets/models/dividend_announcement.dart';
 import 'package:assets/services/dividend_announcement_service.dart';
 import 'package:assets/services/yahoo_dividend_chart.dart';
@@ -7,6 +8,7 @@ import 'package:assets/utils/market_util.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
 import '../support/core_fixtures.dart';
 
 const api = 'query1.finance.yahoo.com';

@@ -1,11 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:assets/utils/custom_stock_image.dart';
 import 'package:assets/utils/logo_cacher.dart';
 import 'package:assets/widgets/stock/stock_logo.dart';
 import 'package:assets/widgets/common/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 
 void main() {
@@ -59,9 +61,8 @@ void main() {
               width: 48,
               height: 48,
               child: StockLogo(
-                stock: stock(
-                  custom: true,
-                ).copyWith(customLogo: image, currentPrice: 20),
+                stock: stock(custom: true)
+                    .copyWith(customLogo: image, currentPrice: 20),
               ),
             ),
           ),

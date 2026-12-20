@@ -1,4 +1,7 @@
+import 'support/material_finders.dart';
+
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/deposit_term.dart';
@@ -22,9 +25,9 @@ import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/common/monthly_amount_chart.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 
 void main() {
@@ -59,9 +62,8 @@ void main() {
   );
   final paid = DepositTerm(
     paidDeposit,
-    receipt: DepositTerm(
-      paidDeposit,
-    ).record(20, DateTime(now.year, 1), false, now),
+    receipt: DepositTerm(paidDeposit)
+        .record(20, DateTime(now.year, 1), false, now),
   );
   testWidgets('跨账户同股汇总，点击权重和从股息记录跳转时定位到对应持仓', (t) async {
     L10n.applyLanguage('zh');
@@ -300,7 +302,7 @@ void main() {
     calendar().onSourceChanged(IncomeSource.interest);
     await t.pumpAndSettle();
     await tap(key('calendar-week-toggle'));
-    await tap(find.byTooltip(L10n.t('analysisPreviousMonth')));
+    await tap(findTooltip(L10n.t('analysisPreviousMonth')));
     expect(calendar().range, IncomeRange.days180);
     expect(calendar().source, IncomeSource.interest);
     await tab('analysisAnnual');

@@ -25,8 +25,7 @@ const Map<String, String> stringsRo = {
   "incomeReviewTitle": "Venituri de verificat",
   "incomeReviewDays": "Ultimele {days} de zile",
   "incomeReviewEmpty": "Nu există venituri de verificat",
-  "incomeReviewHint":
-      "Data plății sau a scadenței a trecut, dar încasarea nu a fost înregistrată.",
+  "incomeReviewHint": "Data plății sau a scadenței a trecut, dar încasarea nu a fost înregistrată.",
   "incomeEntryCount": "{n}",
   "incomeExpectedInterest": "Dobândă estimată",
   "incomeThisYear": "Încasat anul acesta",
@@ -55,8 +54,7 @@ const Map<String, String> stringsRo = {
   "incomeDestination": "Destinația dobânzii",
   "incomeMaturity": "Scadență",
   "incomeAsset": "Vezi activul",
-  "incomeNote":
-      "Doar dobânda, fără principal. Înregistrarea nu crește totalul activelor.",
+  "incomeNote": "Doar dobânda, fără principal. Înregistrarea nu crește totalul activelor.",
   "reminderTitle": "Mementouri scadență",
   "reminderLead": "Zile în avans",
   "reminderDay": "În ziua scadenței",
@@ -72,11 +70,9 @@ const Map<String, String> stringsRo = {
   "reminderBody": "Verifică depozitele scadente pe {date}.",
   "fxType": "După tip",
   "fxCurrency": "După monedă",
-  "fxExposure":
-      "După moneda de denominare. Criptoactivele sunt separate de soldurile în USD.",
+  "fxExposure": "După moneda de denominare. Criptoactivele sunt separate de soldurile în USD.",
   "fxScenario": "Simulare curs valutar",
-  "fxNote":
-      "Arată doar efectul asupra totalului convertit. Nu este inclus în randament.",
+  "fxNote": "Arată doar efectul asupra totalului convertit. Nu este inclus în randament.",
   "depositUnmaturedInterest": "Dobândă estimată la depozite active",
   "depositMonthlySummary": "Dobânda medie lunară la depozite",
   "depositIncome": "Dobânda depozitelor la termen",
@@ -86,10 +82,8 @@ const Map<String, String> stringsRo = {
   "depositMaturityAmount": "Suma la scadență",
   "depositMonthlyEstimate": "Estimare lunară",
   "depositAtMaturity": "Dobândă la scadență",
-  "depositIncomeNote":
-      "Totalul activelor include dobânda estimată pentru întreaga durată a depozitelor la termen care nu au ajuns la scadență. Banca stabilește dobânda efectivă.",
-  "depositIncomeHelp":
-      "Media lunară = capital × rata anuală ÷ 12. Dobânda acumulată se estimează după zilele trecute de la început.\n\nGraficul împarte dobânda fiecărei luni de depozit pe zile între lunile calendaristice. Nu indică plăți lunare. La scadență, întreaga dobândă fără capital apare în luna scadenței.\n\nSe include doar termenul curent. La reînnoire se folosește noul capital. Totalul activelor include deja suma estimată la scadență.",
+  "depositIncomeNote": "Totalul activelor include dobânda estimată pentru întreaga durată a depozitelor la termen care nu au ajuns la scadență. Banca stabilește dobânda efectivă.",
+  "depositIncomeHelp": "Media lunară = capital × rata anuală ÷ 12. Dobânda acumulată se estimează după zilele trecute de la început.\n\nGraficul împarte dobânda fiecărei luni de depozit pe zile între lunile calendaristice. Nu indică plăți lunare. La scadență, întreaga dobândă fără capital apare în luna scadenței.\n\nSe include doar termenul curent. La reînnoire se folosește noul capital. Totalul activelor include deja suma estimată la scadență.",
   "guideTitle": "Ghid de utilizare",
   "guideStart": "Bun venit în iAssets",
   "guideSkip": "Omite",
@@ -118,13 +112,10 @@ const Map<String, String> stringsRo = {
   "closedLegacy":
       "Înregistrările șterse în versiunile vechi nu pot fi recuperate automat.",
   "confirmClose": "Închizi poziția?",
-  "closeArchiveHint":
-      "Poziția va fi scoasă din portofoliu. Tranzacțiile și dividendele rămân în Poziții închise.",
+  "closeArchiveHint": "Poziția va fi scoasă din portofoliu. Tranzacțiile și dividendele rămân în Poziții închise.",
   "resultCloseSuccess": "Poziție închisă și arhivată",
-  "closedDelete":
-      "Ștergi definitiv tranzacțiile și dividendele acestei poziții? Acțiunea este ireversibilă. Alte poziții și copii de siguranță nu sunt afectate.",
-  "corporateSourceConflict":
-      "Sursele acțiunii corporative nu coincid. Verifică-le înainte de aplicarea raportului.",
+  "closedDelete": "Ștergi definitiv tranzacțiile și dividendele acestei poziții? Acțiunea este ireversibilă. Alte poziții și copii de siguranță nu sunt afectate.",
+  "corporateSourceConflict": "Sursele acțiunii corporative nu coincid. Verifică-le înainte de aplicarea raportului.",
   "corporateLater": "Mai târziu",
   "corporateActions": "Acțiuni corporative",
   "corporateSplit": "Divizare de acțiuni",
@@ -133,12 +124,9 @@ const Map<String, String> stringsRo = {
   "corporateDue": "În vigoare · Verifică",
   "corporateApply": "Confirmă ajustarea",
   "corporateHandled": "Deja gestionat",
-  "corporateHint":
-      "Se schimbă doar numărul de acțiuni; costul total rămâne același. Verifică raportul, data și tratarea fracțiunilor de către broker. Datele publice pot întârzia sau pot fi incomplete.",
-  "corporateReview":
-      "Poziția a fost corectată sau istoricul este incomplet. Verifică întâi pentru a evita ajustarea dublă.",
-  "corporateHandledHint":
-      "Marchează gestionat fără a schimba acțiunile sau costul. Confirmă că poziția din aplicație este corectă și nu mai necesită conversie.",
+  "corporateHint": "Se schimbă doar numărul de acțiuni; costul total rămâne același. Verifică raportul, data și tratarea fracțiunilor de către broker. Datele publice pot întârzia sau pot fi incomplete.",
+  "corporateReview": "Poziția a fost corectată sau istoricul este incomplet. Verifică întâi pentru a evita ajustarea dublă.",
+  "corporateHandledHint": "Marchează gestionat fără a schimba acțiunile sau costul. Confirmă că poziția din aplicație este corectă și nu mai necesită conversie.",
   "corporateEffectiveDate": "Data intrării în vigoare",
 
   "imageTooLarge": "Imaginile trebuie să aibă cel mult 20 MB",
@@ -146,10 +134,8 @@ const Map<String, String> stringsRo = {
   "syncAccountChanged":
       "Contul iCloud s-a schimbat. Sincronizarea este întreruptă.",
   "syncUseAccount": "Sincronizează cu acest cont",
-  "syncAccountMergeWarning":
-      "Datele locale vor fi îmbinate cu actualul cont iCloud. Confirmă că acest cont îți aparține.",
-  "syncTradeConflict":
-      "Tranzacțiile simultane sunt în conflict. Verifică înregistrările în Sincronizare și recuperare înainte de a continua.",
+  "syncAccountMergeWarning": "Datele locale vor fi îmbinate cu actualul cont iCloud. Confirmă că acest cont îți aparține.",
+  "syncTradeConflict": "Tranzacțiile simultane sunt în conflict. Verifică înregistrările în Sincronizare și recuperare înainte de a continua.",
 
   "syncProfitHistory": "Istoric profit/pierdere",
   "syncDailyProfits": "Istoric zilnic profit/pierdere",
@@ -158,28 +144,22 @@ const Map<String, String> stringsRo = {
 
   "syncLastSuccess": "Ultima sincronizare reușită",
   "syncLastAttempt": "Ultima încercare",
-  "syncTimeHint":
-      "Orele indică cereri manuale pe acest dispozitiv, nu primirea datelor pe celelalte.",
+  "syncTimeHint": "Orele indică cereri manuale pe acest dispozitiv, nu primirea datelor pe celelalte.",
   "syncTimeUnavailable": "Orele sincronizării nu sunt disponibile",
 
   "syncRetryAction": "Sincronizează din nou",
-  "syncRetryDescription":
-      "Reconectează iCloud pentru a încărca modificările locale și a citi actualizările din cloud.",
-  "syncBackupDescription":
-      "Dacă datele locale nu pot fi citite, restaurează ultima salvare completă a acestui grup. Modificările ulterioare pot fi pierdute; originalul deteriorat este păstrat.",
+  "syncRetryDescription": "Reconectează iCloud pentru a încărca modificările locale și a citi actualizările din cloud.",
+  "syncBackupDescription": "Dacă datele locale nu pot fi citite, restaurează ultima salvare completă a acestui grup. Modificările ulterioare pot fi pierdute; originalul deteriorat este păstrat.",
   "syncRestoreAction": "Restaurează această versiune",
-  "syncRestoreDescription":
-      "Restaurează doar această înregistrare la versiunea aleasă. Celelalte nu se schimbă, iar versiunile păstrate rămân disponibile.",
+  "syncRestoreDescription": "Restaurează doar această înregistrare la versiunea aleasă. Celelalte nu se schimbă, iar versiunile păstrate rămân disponibile.",
   "syncRestoreDone": "Restaurat",
-  "syncRetryDone":
-      "Cererea de sincronizare s-a încheiat. Confirmă primirea pe celelalte dispozitive.",
+  "syncRetryDone": "Cererea de sincronizare s-a încheiat. Confirmă primirea pe celelalte dispozitive.",
   "syncHoldingDetails": "Detalii acțiuni",
   "syncTrades": "Activitatea acțiunilor",
   "syncCategories": "Categorii de active",
   "syncRecordType": "Tip de activitate",
 
-  "syncStockRecoveryNotice":
-      "Detaliile acțiunilor și înregistrările asociate sunt restabilite separat. Totalurile sunt recalculate din datele restabilite.",
+  "syncStockRecoveryNotice": "Detaliile acțiunilor și înregistrările asociate sunt restabilite separat. Totalurile sunt recalculate din datele restabilite.",
   // 同步状态与显式恢复。
   "syncRecovery": "Sincronizare și recuperare",
   "syncVersions": "Versiuni în conflict păstrate",
@@ -189,8 +169,7 @@ const Map<String, String> stringsRo = {
   "syncCloudUnavailable":
       "iCloud nu este disponibil. Datele locale sunt păstrate.",
   "syncCloudPending": "Se așteaptă descărcarea datelor din iCloud.",
-  "syncLocalReady":
-      "Datele locale pot fi citite. Verifică primirea pe fiecare alt dispozitiv.",
+  "syncLocalReady": "Datele locale pot fi citite. Verifică primirea pe fiecare alt dispozitiv.",
 
   "appName": "iAssets",
   'btnSaving': 'Se salvează…',
@@ -231,8 +210,7 @@ const Map<String, String> stringsRo = {
   "addStockBySearch": "Căutați acțiuni",
   "addStockBySearchDesc": "Căutați pe piață și obțineți automat cotații",
   "addCustomStock": "Acțiune personalizată",
-  "addCustomStockDesc":
-      "Introduceți manual numele companiei, acțiunile deținute și prețul actual al acțiunilor",
+  "addCustomStockDesc": "Introduceți manual numele companiei, acțiunile deținute și prețul actual al acțiunilor",
   "customStockName": "Numele companiei",
   "customStockNameHint": "Introduceți numele companiei",
   "customStockCode": "Simbol bursier",
@@ -258,10 +236,8 @@ const Map<String, String> stringsRo = {
   "sectionOther": "Altele",
   "syncSettingsLabel": "Sincronizare iCloud",
   "syncItemSettings": "Setări",
-  "syncScope":
-      "Setările de confidențialitate și mementourile de scadență rămân pe acest dispozitiv. Datele de acces la bursă sunt stocate în Portchei al sistemului. Sincronizarea lor între dispozitive este controlată de setările de sistem pentru Portchei iCloud, independent de acest comutator.",
-  "syncPrivacyNote":
-      "Fără sincronizare, datele activelor rămân pe acest dispozitiv. Serverele dezvoltatorului nu le stochează.",
+  "syncScope": "Setările de confidențialitate și mementourile de scadență rămân pe acest dispozitiv. Datele de acces la bursă sunt stocate în Portchei al sistemului. Sincronizarea lor între dispozitive este controlată de setările de sistem pentru Portchei iCloud, independent de acest comutator.",
+  "syncPrivacyNote": "Fără sincronizare, datele activelor rămân pe acest dispozitiv. Serverele dezvoltatorului nu le stochează.",
   "sortLabel": "Sortare implicită",
   "sortByProfit": "Sortați după profitul investiției",
   "sortByHoldings": "După valoarea deținerilor",
@@ -282,8 +258,7 @@ const Map<String, String> stringsRo = {
   "contactEmail": "E-mail",
   "contactWechat": "WeChat",
   "openSourceTitle": "Licențe Open Source",
-  "openSourceDesc":
-      "Această aplicație folosește următoarele biblioteci open source și servicii de date",
+  "openSourceDesc": "Această aplicație folosește următoarele biblioteci open source și servicii de date",
   "licenseSectionLibs": "Biblioteci Flutter / Dart",
   "licenseSectionData": "Servicii de date",
   "sectionFee": "Taxe de tranzacționare",
@@ -308,10 +283,8 @@ const Map<String, String> stringsRo = {
   "licenseDescWorkmanager": "Programarea sarcinilor în fundal",
   "dataSourceDescEastMoney": "Căutare de acțiuni / coduri",
   "dataSourceDescTencent": "Cotații / modificare în timp real",
-  "dataSourceDescYahoo":
-      "Cotații de la Londra / de rezervă pentru Japonia, Coreea și OTC (poate fi amânate)",
-  "dataSourceDescStockLogos":
-      "Logo-uri ale companiei; Acțiunile din Beijing pot reveni pe site-urile web ale companiilor",
+  "dataSourceDescYahoo": "Cotații de la Londra / de rezervă pentru Japonia, Coreea și OTC (poate fi amânate)",
+  "dataSourceDescStockLogos": "Logo-uri ale companiei; Acțiunile din Beijing pot reveni pe site-urile web ale companiilor",
   "dataSourceDescExchangeRate": "Date despre cursurile de schimb",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
@@ -319,8 +292,7 @@ const Map<String, String> stringsRo = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Active totale",
   "assetTodayProfit": "Câștig/pierdere de azi",
-  "assetTodayProfitHelp":
-      "Rezultatul de azi este rezultatul acțiunilor deținute, fără diferențele contabile cumulate din corecțiile pozițiilor, minus baza zilei de tranzacționare de la ora 9:00, ora de est a SUA. Baza folosește același calcul și respectă ora de vară din SUA.",
+  "assetTodayProfitHelp": "Rezultatul de azi este rezultatul acțiunilor deținute, fără diferențele contabile cumulate din corecțiile pozițiilor, minus baza zilei de tranzacționare de la ora 9:00, ora de est a SUA. Baza folosește același calcul și respectă ora de vară din SUA.",
   "assetTotalCost": "Valoarea de piata",
   "assetTotalProfit": "Profit/pierdere din dețineri",
   "assetTotalDividends": "Dividende",
@@ -337,22 +309,17 @@ const Map<String, String> stringsRo = {
   "assetSelectCurrency": "Selectați Moneda",
   "assetTotalCostHelp": "Prețul curent pe acțiune × acțiuni deținute",
   "assetTotalRealizedPL": "Câștig/pierdere realizată",
-  "assetTotalProfitHelp":
-      "Profit/pierdere din dețineri = valoarea de piață a deținerilor − costul deținerilor. Costul include achizițiile și comisioanele, minus încasările nete din vânzări, cu corecțiile pozițiilor aplicate. Include doar acțiunile încă deținute, cu profiturile și pierderile din vânzările lor parțiale.",
-  "assetTotalAssetsHelp":
-      "Activele în acțiuni reprezintă valoarea de piață a acțiunilor deținute în prezent. Încasările nete din vânzările anterioare nu se adaugă activelor curente. Înregistrează separat numerarul rămas pe pagina Active.",
-  "assetOverallAssetsHelp":
-      "Active totale = valoarea de piață a acțiunilor deținute + valoarea cripto + soldurile celorlalte active, în moneda selectată. Dividendele și încasările din vânzări nu se adaugă separat. Înregistrate ca numerar, sunt incluse în solduri.",
-  "assetTotalDividendsHelp":
-      "Dividendele primite după impozitare pentru pozițiile deschise. După vânzarea integrală, calculul reîncepe la răscumpărare. Procentul este suma împărțită la valoarea de piață actuală a tuturor pozițiilor, fără anualizare.",
+  "assetTotalProfitHelp": "Profit/pierdere din dețineri = valoarea de piață a deținerilor − costul deținerilor. Costul include achizițiile și comisioanele, minus încasările nete din vânzări, cu corecțiile pozițiilor aplicate. Include doar acțiunile încă deținute, cu profiturile și pierderile din vânzările lor parțiale.",
+  "assetTotalAssetsHelp": "Activele în acțiuni reprezintă valoarea de piață a acțiunilor deținute în prezent. Încasările nete din vânzările anterioare nu se adaugă activelor curente. Înregistrează separat numerarul rămas pe pagina Active.",
+  "assetOverallAssetsHelp": "Active totale = valoarea de piață a acțiunilor deținute + valoarea cripto + soldurile celorlalte active, în moneda selectată. Dividendele și încasările din vânzări nu se adaugă separat. Înregistrate ca numerar, sunt incluse în solduri.",
+  "assetTotalDividendsHelp": "Dividendele primite după impozitare pentru pozițiile deschise. După vânzarea integrală, calculul reîncepe la răscumpărare. Procentul este suma împărțită la valoarea de piață actuală a tuturor pozițiilor, fără anualizare.",
   "assetTotalSellAmount": "Încasări nete din vânzări",
   "assetCostDetailLabel": "Costul deținerilor",
   "assetFloatProfitLabel": "Profit/pierdere din dețineri",
   "assetAfterTaxDividendsLabel": "Dividende după impozitare",
   "assetDividendRateLabel": "Raportul cumulativ al dividendelor",
   "assetPositionRatioLabel": "Alocarea activelor",
-  "assetPositionRatioHelp":
-      "Valoarea fiecărei categorii de active/total active; stocurile includ numai deținerile curente",
+  "assetPositionRatioHelp": "Valoarea fiecărei categorii de active/total active; stocurile includ numai deținerile curente",
   "marketAll": "Toate",
   "marketUS": "SUA",
   "marketNASDAQ": "NASDAQ",
@@ -423,11 +390,9 @@ const Map<String, String> stringsRo = {
   "editReduceSharesHint": "Introduceți acțiuni pentru a reduce",
   "editInvalidInput": "Introduceți un număr valid de acțiuni și preț",
   "editOverflow": "Nu se pot reduce mai multe acțiuni decât cele deținute",
-  "deleteConfirmContent":
-      "Această poziție și toate înregistrările tranzacțiilor și dividendelor sale vor fi șterse definitiv. Acțiunea este ireversibilă.",
+  "deleteConfirmContent": "Această poziție și toate înregistrările tranzacțiilor și dividendelor sale vor fi șterse definitiv. Acțiunea este ireversibilă.",
   "stockDeleteImpact": "Aceste date nu vor mai fi incluse în {reports}.",
-  "stockDeleteKeepHistory":
-      "Dacă ai vândut toate acțiunile, alege „{path}” pentru a păstra istoricul.",
+  "stockDeleteKeepHistory": "Dacă ai vândut toate acțiunile, alege „{path}” pentru a păstra istoricul.",
   "dividendAddTitle": "Înregistrați dividendul",
   "dividendTitle": "Dividende",
   "dividendDateLabel": "Data dividendului",
@@ -467,16 +432,13 @@ const Map<String, String> stringsRo = {
   "recordsEmptyOp": "Nicio tranzacție încă",
   "recordsEmptyOpHint": "Adăugați prima tranzacție de cumpărare sau vânzare",
   "recordsEmptyDiv": "Încă nu există dividende",
-  "recordsEmptyDivHint":
-      "Deschideți cardul acțiunii și alegeți {action} pentru a adăuga un dividend",
+  "recordsEmptyDivHint": "Deschideți cardul acțiunii și alegeți {action} pentru a adăuga un dividend",
   "profitResetToday": "Resetează graficul de azi",
-  "profitResetTodayHint":
-      "Șterge punctele de azi și calculează din nou rezultatul zilei de la zero, pornind de la valoarea curentă. Zilele anterioare și tranzacțiile se păstrează. Modificarea se sincronizează.",
+  "profitResetTodayHint": "Șterge punctele de azi și calculează din nou rezultatul zilei de la zero, pornind de la valoarea curentă. Zilele anterioare și tranzacțiile se păstrează. Modificarea se sincronizează.",
   "profitSelectPointHint":
       "Atinge sau glisează pe grafic pentru a selecta un punct de șters",
   "profitRemovePoint": "Șterge punctul selectat",
-  "profitRemovePointHint":
-      "Se va șterge doar acest punct. Valoarea inițială a zilei și celelalte puncte se păstrează. Modificarea se sincronizează.",
+  "profitRemovePointHint": "Se va șterge doar acest punct. Valoarea inițială a zilei și celelalte puncte se păstrează. Modificarea se sincronizează.",
   "profitNoData": "Fără date",
   "filterMarketTitle": "Piața de filtre",
   "dragBetweenCategoriesHint": "Trageți între antetele categoriei",
@@ -489,12 +451,9 @@ const Map<String, String> stringsRo = {
   "recordsOpTotalCost": "Costul total",
   "recordsDeleteOpConfirm": "Ștergeți această înregistrare a operațiunii?",
   "recordsDeleteDivConfirm": "Ștergeți această înregistrare a dividendelor?",
-  "recordsDeleteHint":
-      "Înregistrările privind deschiderea, mărirea, reducerea, închiderea sau corectarea unei poziții nu pot fi editate sau șterse.",
-  "recordsDivDeleteHint":
-      "Atinge pentru a edita sau glisează spre stânga pentru a șterge. {impact}",
-  "recordsDivDeleteImpact":
-      "O înregistrare de dividende ștearsă nu poate fi recuperată. Veniturile din dividende vor fi recalculate în „{analysis}”.",
+  "recordsDeleteHint": "Înregistrările privind deschiderea, mărirea, reducerea, închiderea sau corectarea unei poziții nu pot fi editate sau șterse.",
+  "recordsDivDeleteHint": "Atinge pentru a edita sau glisează spre stânga pentru a șterge. {impact}",
+  "recordsDivDeleteImpact": "O înregistrare de dividende ștearsă nu poate fi recuperată. Veniturile din dividende vor fi recalculate în „{analysis}”.",
   "recordsFormulaLabel": "Formula",
   "recordsOpLabel": "Valoare",
   "recordsDivLabel": "Dividende",
@@ -520,8 +479,7 @@ const Map<String, String> stringsRo = {
   "dividendStockCount": "Acțiuni ({n})",
   "dividendOverviewTitle": "Dividende",
   "dividendOverviewEmpty": "Încă nu există dividende",
-  "dividendOverviewEmptyHint":
-      "Deschideți cardul acțiunii și alegeți {action} pentru a adăuga un dividend",
+  "dividendOverviewEmptyHint": "Deschideți cardul acțiunii și alegeți {action} pentru a adăuga un dividend",
   "dividendTabByStock": "După acțiune",
   "dividendTabByRecord": "Prin Înregistrare",
   "dividendCostYield": "Randamentul dividendelor raportat la cost",
@@ -619,8 +577,7 @@ const Map<String, String> stringsRo = {
   "institutionOptional": "Bancă, portofel sau broker (opțional)",
   "institutionChoose": "Alege instituția",
   "institutionRemove": "Elimină eticheta",
-  "institutionHelp":
-      "Se afișează doar la extinderea categoriei. Numele activului rămâne neschimbat.",
+  "institutionHelp": "Se afișează doar la extinderea categoriei. Numele activului rămâne neschimbat.",
   "institutionSearch": "Caută după nume sau abreviere",
   "institutionRecent": "Utilizate recent",
   "institutionAll": "Toate instituțiile",
@@ -653,8 +610,7 @@ const Map<String, String> stringsRo = {
   "backupImport": "Importați date",
   "backupExportDesc":
       "Exportați toate pozițiile, înregistrările și setările ca fișier JSON",
-  "backupImportDesc":
-      "Restaurarea din JSON suprascrie datele curente. Importarea pozițiilor resetează graficul de azi.",
+  "backupImportDesc": "Restaurarea din JSON suprascrie datele curente. Importarea pozițiilor resetează graficul de azi.",
   "backupExportSuccess": "Export cu succes",
   "backupImportSuccess": "Import cu succes",
   "backupImportConfirm":
@@ -678,14 +634,12 @@ const Map<String, String> stringsRo = {
   "fileBrowserEmpty": "Director gol",
   "fileBrowserFileName": "Nume fișier",
   "fileBrowserSave": "Salvați",
-  'backupInvalidFileName':
-      "Alegeți alt nume pentru fișierul de rezervă. Fișierele interne ale aplicației sunt protejate.",
+  'backupInvalidFileName': "Alegeți alt nume pentru fișierul de rezervă. Fișierele interne ale aplicației sunt protejate.",
   "fileBrowserSaveFail": "Salvarea nu a reușit",
   "fileBrowserImportConfirm": "Import",
   "cryptoAccountEquity": "Capitalul propriu al contului",
   "cryptoBinanceOnly": "Numai Binance este acceptat în prezent",
-  "cryptoRiskTestPassed":
-      "Interogările privind contul au fost trecute. Permisiuni de tranzacționare detectate; recunoașteți riscul înainte de a adăuga.",
+  "cryptoRiskTestPassed": "Interogările privind contul au fost trecute. Permisiuni de tranzacționare detectate; recunoașteți riscul înainte de a adăuga.",
   "cryptoBreakdownLead": "Plumb",
   "cryptoBreakdownFutures": "Viitoarele",
   "cryptoBreakdownSpot": "Spot",
@@ -709,29 +663,23 @@ const Map<String, String> stringsRo = {
   "cryptoUS": "SUA / Australia",
   "cryptoEU": "SEE",
   "cryptoNotes": "Înainte de conectare",
-  "cryptoNotesBody":
-      "Preferați întotdeauna o cheie API dedicată numai pentru citire. Dezactivați tranzacționarea, retragerile și transferurile. Cheile activate pentru tranzacționare prezintă un risc de pierdere a activelor; ai grijă. Ele pot fi adăugate în continuare după un test de succes și confirmarea riscului. Această aplicație interogează doar date și nu tranzacționează niciodată. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Verificați restricțiile IP. Valorile monedelor folosesc prețurile de referință ale pieței și ratele de schimb Coinbase; sumele fiat folosesc cursurile de schimb ale aplicației. Estimările sunt doar pentru referință.",
-  "cryptoAcknowledge":
-      "Am citit notele, am înțeles că sunt de preferat cheile numai pentru citire și am dezactivat retragerile și transferurile",
+  "cryptoNotesBody": "Preferați întotdeauna o cheie API dedicată numai pentru citire. Dezactivați tranzacționarea, retragerile și transferurile. Cheile activate pentru tranzacționare prezintă un risc de pierdere a activelor; ai grijă. Ele pot fi adăugate în continuare după un test de succes și confirmarea riscului. Această aplicație interogează doar date și nu tranzacționează niciodată. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Verificați restricțiile IP. Valorile monedelor folosesc prețurile de referință ale pieței și ratele de schimb Coinbase; sumele fiat folosesc cursurile de schimb ale aplicației. Estimările sunt doar pentru referință.",
+  "cryptoAcknowledge": "Am citit notele, am înțeles că sunt de preferat cheile numai pentru citire și am dezactivat retragerile și transferurile",
   "cryptoTest": "Testați conexiunea",
   "cryptoTesting": "Se verifică contul și permisiunile...",
-  "cryptoTestPassed":
-      "Interogările privind contul și verificările de permisiuni au fost finalizate. Gata de adaugat.",
+  "cryptoTestPassed": "Interogările privind contul și verificările de permisiuni au fost finalizate. Gata de adaugat.",
   "cryptoSave": "Adăugați conexiune",
   "cryptoRemove": "Eliminați conexiunea",
-  "cryptoRemoveConfirm":
-      "Eliminați această conexiune și datele sale de acces din Portchei iCloud? Eliminarea se sincronizează cu celelalte dispozitive și nu afectează contul de pe bursă.",
+  "cryptoRemoveConfirm": "Eliminați această conexiune și datele sale de acces din Portchei iCloud? Eliminarea se sincronizează cu celelalte dispozitive și nu afectează contul de pe bursă.",
   "cryptoCancel": "Anulează",
   "cryptoEmpty": "Niciun schimb conectat",
-  "cryptoEmptyHint":
-      "Adăugați un API numai pentru citire pentru a vedea elementele. Trageți în jos pentru a reîmprospăta.",
+  "cryptoEmptyHint": "Adăugați un API numai pentru citire pentru a vedea elementele. Trageți în jos pentru a reîmprospăta.",
   "cryptoNoBalances": "Nu există elemente de afișat",
   "cryptoNoPositions": "Nu există poziții futures de afișat",
   "cryptoNoTime": "Nu s-a sincronizat încă",
   "cryptoUpdated": "{time} actualizat",
   "cryptoIncomplete": "Evaluare incompletă",
-  "cryptoRefreshHint":
-      "Se actualizează la fiecare 5 minute în timp ce aplicația este în prim-plan. Trageți în jos pentru a reîmprospăta imediat. Datele materialelor sunt păstrate numai pentru sesiunea curentă și nu sunt salvate pe acest dispozitiv.",
+  "cryptoRefreshHint": "Se actualizează la fiecare 5 minute în timp ce aplicația este în prim-plan. Trageți în jos pentru a reîmprospăta imediat. Datele materialelor sunt păstrate numai pentru sesiunea curentă și nu sunt salvate pe acest dispozitiv.",
   "cryptoUnknown": "Nu este evaluat",
   "cryptoAvailable": "Sold disponibil",
   "cryptoFrozen": "Sold blocat",
@@ -753,30 +701,18 @@ const Map<String, String> stringsRo = {
   "cryptoLeadEquity": "Contul traderului principal",
   "cryptoCopyEquity": "Cont de copy trading",
   "cryptoScope": "Acoperirea contului",
-  "cryptoScopeBinance":
-      "Sincronizează soldurile spot, capitalurile și pozițiile USD-M și COIN-M. Fără comenzi sau modificări ale activelor. Adăugați portofolii traderului principal separat, folosind tipul corespunzător și API. Se recomandă cheile numai pentru citire; permisiunile de tranzacționare declanșează un avertisment de risc. Portofoliile de urmăritori, Finanțarea, Câștigul, marja și alte subconturi sunt în afara acoperirii.",
-  "cryptoScopeOkx":
-      "Citește capitalul propriu și pozițiile contului de tranzacționare curent, inclusiv fondurile lead/copy returnate în cadrul acestuia, numărate o dată. Finanțarea, Earn și alte subconturi sunt în afara acoperirii.",
-  "cryptoScopeBybit":
-      "Tranzacționare globală unificată și tranzacționare de copiere a acțiunilor/cantităților de monede returnate de Prezentare generală a activelor. Conectați un cont master-trader separat folosind propria sa cheie API. Copierea detaliilor poziției portofoliului poate fi indisponibilă.",
-  "cryptoNoticeUnified":
-      "Capitalul propriu unificat include deja garanții și instrumente derivate P&L. Rândurile de sold și poziție sunt informative și nu sunt adăugate din nou.",
-  "cryptoNoticeCopyUnavailable":
-      "Copierea interogării de tranzacționare a eșuat sau nu este acceptată; acele active lipsesc din evaluare.",
-  "cryptoNoticeCopyPositions":
-      "Copy trading utilizează capitaluri proprii raportate la bursă; detaliile indisponibile privind pozițiile din portofoliu nu înseamnă poziții zero.",
-  "cryptoErrorReadOnly":
-      "Este necesar accesul la citire. Dezactivați retragerile și transferurile, apoi testați din nou.",
-  "cryptoErrorNetwork":
-      "Nu se poate citi contul. Verificați rețeaua, permisiunile API, regiunea de înregistrare și lista IP permisă.",
-  "cryptoErrorNetworkConnection":
-      "Nu s-a putut conecta la schimb. Verificați setările de rețea sau proxy și reîncercați.",
-  "cryptoErrorNetworkTls":
-      "Conexiunea securizată a eșuat. Verificați ceasul dispozitivului și certificatele de rețea, apoi reîncercați.",
-  "cryptoErrorBinanceAccess":
-      "Binance a respins cererea API. Verificați cheia API, permisiunea de citire și lista IP permisă.",
-  "cryptoErrorBinanceTime":
-      "Ceasul dispozitivului diferă de ora serverului Binance. Corectați-l și reîncercați.",
+  "cryptoScopeBinance": "Sincronizează soldurile spot, capitalurile și pozițiile USD-M și COIN-M. Fără comenzi sau modificări ale activelor. Adăugați portofolii traderului principal separat, folosind tipul corespunzător și API. Se recomandă cheile numai pentru citire; permisiunile de tranzacționare declanșează un avertisment de risc. Portofoliile de urmăritori, Finanțarea, Câștigul, marja și alte subconturi sunt în afara acoperirii.",
+  "cryptoScopeOkx": "Citește capitalul propriu și pozițiile contului de tranzacționare curent, inclusiv fondurile lead/copy returnate în cadrul acestuia, numărate o dată. Finanțarea, Earn și alte subconturi sunt în afara acoperirii.",
+  "cryptoScopeBybit": "Tranzacționare globală unificată și tranzacționare de copiere a acțiunilor/cantităților de monede returnate de Prezentare generală a activelor. Conectați un cont master-trader separat folosind propria sa cheie API. Copierea detaliilor poziției portofoliului poate fi indisponibilă.",
+  "cryptoNoticeUnified": "Capitalul propriu unificat include deja garanții și instrumente derivate P&L. Rândurile de sold și poziție sunt informative și nu sunt adăugate din nou.",
+  "cryptoNoticeCopyUnavailable": "Copierea interogării de tranzacționare a eșuat sau nu este acceptată; acele active lipsesc din evaluare.",
+  "cryptoNoticeCopyPositions": "Copy trading utilizează capitaluri proprii raportate la bursă; detaliile indisponibile privind pozițiile din portofoliu nu înseamnă poziții zero.",
+  "cryptoErrorReadOnly": "Este necesar accesul la citire. Dezactivați retragerile și transferurile, apoi testați din nou.",
+  "cryptoErrorNetwork": "Nu se poate citi contul. Verificați rețeaua, permisiunile API, regiunea de înregistrare și lista IP permisă.",
+  "cryptoErrorNetworkConnection": "Nu s-a putut conecta la schimb. Verificați setările de rețea sau proxy și reîncercați.",
+  "cryptoErrorNetworkTls": "Conexiunea securizată a eșuat. Verificați ceasul dispozitivului și certificatele de rețea, apoi reîncercați.",
+  "cryptoErrorBinanceAccess": "Binance a respins cererea API. Verificați cheia API, permisiunea de citire și lista IP permisă.",
+  "cryptoErrorBinanceTime": "Ceasul dispozitivului diferă de ora serverului Binance. Corectați-l și reîncercați.",
   "cryptoErrorBinanceSignature":
       "Semnătura API respinsă. Verificați secretul API și încercați din nou.",
   "cryptoStagePermissions": "Verificarea permisiunii",
@@ -784,61 +720,45 @@ const Map<String, String> stringsRo = {
   "cryptoStageUsdm": "USD-M Futuri",
   "cryptoStageCoinm": "COIN-M Futuri",
   "cryptoErrorTimeout": "Solicitarea a expirat. Vă rugăm să reîncercați.",
-  "cryptoErrorResponse":
-      "Răspuns de schimb incomplet. Ultimul rezultat de succes din această sesiune este încă afișat.",
+  "cryptoErrorResponse": "Răspuns de schimb incomplet. Ultimul rezultat de succes din această sesiune este încă afișat.",
   "cryptoErrorDuplicate": "Acest cont de schimb este deja conectat.",
   "cryptoErrorDuplicateCredentials":
       "Această cheie și secret API au fost deja adăugate.",
   "cryptoErrorRetest":
       "Rezultatul testului a expirat. Testați din nou conexiunea.",
-  "cryptoErrorStorage":
-      "Stocarea securizată nu este disponibilă. Deblocați acest dispozitiv și încercați din nou.",
+  "cryptoErrorStorage": "Stocarea securizată nu este disponibilă. Deblocați acest dispozitiv și încercați din nou.",
   "cryptoErrorAccountChanged":
       "Identitatea contului a fost schimbată. Scoateți și reconectați.",
-  "cryptoErrorFuturesUnavailable":
-      "Nu se poate citi contul futures. Verificați activarea contului, permisiunile de citire API și restricțiile IP.",
+  "cryptoErrorFuturesUnavailable": "Nu se poate citi contul futures. Verificați activarea contului, permisiunile de citire API și restricțiile IP.",
   "cryptoRequired": "Necesar",
   "cryptoCredentialsChanged":
       "Acreditările au fost schimbate. Testează din nou.",
-  "cryptoPartial":
-      "Unele active nu au putut fi evaluate sau se află în afara domeniului de aplicare acceptat.",
+  "cryptoPartial": "Unele active nu au putut fi evaluate sau se află în afara domeniului de aplicare acceptat.",
   "cryptoRefresh": "Reîmprospătați",
   "cryptoAccountRole": "Scopul contului",
   "cryptoRegularAccount": "Cont obișnuit",
-  "cryptoScopeBinanceLead":
-      "Utilizează lead-ul Futures API corespunzător pentru a sincroniza soldul portofelului USDT, capitalul propriu, P&L nerealizat și pozițiile. Adăugați fiecare portofoliu separat. Fără interogări Spot sau COIN-M. Se recomandă cheile numai pentru citire; permisiunile de tranzacționare necesită recunoașterea riscului înainte de adăugare.",
-  "cryptoPermissionUnverified":
-      "Permisiunile API nu au putut fi verificate. Verificați setările API și testați din nou înainte de a adăuga.",
-  "cryptoTestPassedUnverified":
-      "Permisiunile API nu au putut fi verificate. Verificați setările API și testați din nou înainte de a adăuga.",
+  "cryptoScopeBinanceLead": "Utilizează lead-ul Futures API corespunzător pentru a sincroniza soldul portofelului USDT, capitalul propriu, P&L nerealizat și pozițiile. Adăugați fiecare portofoliu separat. Fără interogări Spot sau COIN-M. Se recomandă cheile numai pentru citire; permisiunile de tranzacționare necesită recunoașterea riscului înainte de adăugare.",
+  "cryptoPermissionUnverified": "Permisiunile API nu au putut fi verificate. Verificați setările API și testați din nou înainte de a adăuga.",
+  "cryptoTestPassedUnverified": "Permisiunile API nu au putut fi verificate. Verificați setările API și testați din nou înainte de a adăuga.",
   "cryptoWalletBalance": "Soldul portofelului",
-  "cryptoBinanceCopyUnsupported":
-      "Activele din portofoliul de urmăritori Binance nu sunt disponibile prin intermediul API acceptat. Pentru un portofoliu traderului principal, selectați Contul de comerciant potențial, alegeți Spot sau Futures și utilizați cheia API pentru portofoliul său dedicat.",
+  "cryptoBinanceCopyUnsupported": "Activele din portofoliul de urmăritori Binance nu sunt disponibile prin intermediul API acceptat. Pentru un portofoliu traderului principal, selectați Contul de comerciant potențial, alegeți Spot sau Futures și utilizați cheia API pentru portofoliul său dedicat.",
   "cryptoLeadMarket": "Tip de portofoliu al traderului principal",
   "cryptoSpotLead": "Portofoliu spot al traderului principal",
   "cryptoFuturesLead": "Portofoliu futures al traderului principal",
-  "cryptoLeadAcknowledge":
-      "Am verificat portofoliul și notele, am înțeles că sunt preferate cheile numai pentru citire și am dezactivat retragerile și transferurile",
-  "cryptoLeadNotesBody":
-      "Preferați întotdeauna un API numai în citire pentru portofoliul traderului principal corespunzător. Adăugați Spot și Futures separat. Unele chei dedicate au permisiunea de tranzacționare, ceea ce implică un risc de pierdere a activelor; ai grijă. Ele pot fi adăugate în continuare după un test de succes și confirmarea riscului. Dezactivați tranzacționarea acolo unde este posibil și dezactivați retragerile și transferurile. Această aplicație interogează doar date și nu tranzacționează niciodată. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Valorile monedelor folosesc prețuri de referință și rate de schimb Coinbase; sumele fiat folosesc cursurile de schimb ale aplicației.",
-  "cryptoScopeBinanceSpotLead":
-      "Utilizează lead-ul spot API corespunzător pentru a sincroniza cantitățile disponibile, blocate și totale și valorile estimate. Adăugați fiecare portofoliu separat. Fără interogări Futures, bază de cost sau Spot P&L nerealizate. Se recomandă cheile numai pentru citire; permisiunile de tranzacționare necesită recunoașterea riscului înainte de adăugare.",
-  "cryptoLeadTradingPermission":
-      "Aveți grijă: această cheie API are permisiuni de tranzacționare și prezintă un risc de pierdere a activelor. Dezactivați tranzacționarea dacă este posibil. Recunoașteți riscul de a continua să adăugați. Această aplicație interogează doar date și nu tranzacționează niciodată.",
-  "cryptoLeadTestPassed":
-      "Interogările din portofoliul traderului principal și verificările permisiunilor au fost finalizate. Gata de adaugat.",
-  "cryptoSpotLeadNoContracts":
-      "Portofoliile spot traderului principal nu au poziții futures. Vizualizați deținerile sub Solduri spot/monede.",
+  "cryptoLeadAcknowledge": "Am verificat portofoliul și notele, am înțeles că sunt preferate cheile numai pentru citire și am dezactivat retragerile și transferurile",
+  "cryptoLeadNotesBody": "Preferați întotdeauna un API numai în citire pentru portofoliul traderului principal corespunzător. Adăugați Spot și Futures separat. Unele chei dedicate au permisiunea de tranzacționare, ceea ce implică un risc de pierdere a activelor; ai grijă. Ele pot fi adăugate în continuare după un test de succes și confirmarea riscului. Dezactivați tranzacționarea acolo unde este posibil și dezactivați retragerile și transferurile. Această aplicație interogează doar date și nu tranzacționează niciodată. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Valorile monedelor folosesc prețuri de referință și rate de schimb Coinbase; sumele fiat folosesc cursurile de schimb ale aplicației.",
+  "cryptoScopeBinanceSpotLead": "Utilizează lead-ul spot API corespunzător pentru a sincroniza cantitățile disponibile, blocate și totale și valorile estimate. Adăugați fiecare portofoliu separat. Fără interogări Futures, bază de cost sau Spot P&L nerealizate. Se recomandă cheile numai pentru citire; permisiunile de tranzacționare necesită recunoașterea riscului înainte de adăugare.",
+  "cryptoLeadTradingPermission": "Aveți grijă: această cheie API are permisiuni de tranzacționare și prezintă un risc de pierdere a activelor. Dezactivați tranzacționarea dacă este posibil. Recunoașteți riscul de a continua să adăugați. Această aplicație interogează doar date și nu tranzacționează niciodată.",
+  "cryptoLeadTestPassed": "Interogările din portofoliul traderului principal și verificările permisiunilor au fost finalizate. Gata de adaugat.",
+  "cryptoSpotLeadNoContracts": "Portofoliile spot traderului principal nu au poziții futures. Vizualizați deținerile sub Solduri spot/monede.",
   "proView": "Vizualizați Pro",
   "proActive": "Pro deblocat",
   "proFree": "Gratuit",
   "proLegacy": "Multumesc! Contul dvs. existent are Pro pe viață.",
   "proLifetimeActive": "Pro pe viață deblocat",
   "proSubscriptionActive": "Abonament Pro activ",
-  "proFeatures":
-      "Pro: Active nelimitate (Acțiuni / Active) · Conturi cripto · Import și export · Acțiune personalizată",
-  "proFreeLimits":
-      "Gratuit: până la 3 acțiuni și 3 tipuri de active, cu până la 3 înregistrări per tip. Datele existente sunt păstrate atunci când un abonament expiră.",
+  "proFeatures": "Pro: Active nelimitate (Acțiuni / Active) · Conturi cripto · Import și export · Acțiune personalizată",
+  "proFreeLimits": "Gratuit: până la 3 acțiuni și 3 tipuri de active, cu până la 3 înregistrări per tip. Datele existente sunt păstrate atunci când un abonament expiră.",
   "proMonthly": "Lunar · se reînnoiește automat în fiecare lună",
   "proYearly": "Anual · se reînnoiește automat în fiecare an",
   "proLifetime": "Viață · achiziție unică",
@@ -850,8 +770,7 @@ const Map<String, String> stringsRo = {
   "proPrivacy": "Politica de confidențialitate",
   "privacySection": "Confidențialitate",
   "privacyBiometricLock": "Face ID / Touch ID blocare",
-  "privacyBiometricHint":
-      "Autentificare la lansare și la retur; parola dispozitivului poate recupera accesul",
+  "privacyBiometricHint": "Autentificare la lansare și la retur; parola dispozitivului poate recupera accesul",
   "privacyHideAmounts": "Ascundeți sumele",
   "privacyShowAmounts": "Afișați sumele",
   "privacyHideHint": "Ascundeți sumele din active, dețineri și câștiguri",
@@ -860,59 +779,42 @@ const Map<String, String> stringsRo = {
   "privacyUnlock": "Deblocați",
   "privacyUnavailable":
       "Configurați mai întâi Face ID sau Touch ID în setările dispozitivului",
-  "privacyAuthFailed":
-      "Autentificarea nu a fost finalizată. Încercați din nou sau utilizați parola dispozitivului.",
+  "privacyAuthFailed": "Autentificarea nu a fost finalizată. Încercați din nou sau utilizați parola dispozitivului.",
   "privacyAuthCanceled": "Autentificare anulată; blocarea nu a fost activată",
   "privacySaveFailed":
       "Nu s-au putut salva setările de confidențialitate. Încearcă din nou.",
-  "proRenewalTerms":
-      "Planurile lunare și anuale se reînnoiesc automat, cu excepția cazului în care sunt anulate cu cel puțin 24 de ore înainte de încheierea perioadei curente. Gestionați sau anulați din setările contului App Store. Viața este o achiziție unică, fără reînnoire.",
-  "proLifetimeWarning":
-      "O achiziție pe viață nu anulează automat un abonament existent. Anulați-l în Gestionați abonamente pentru a evita alte taxe.",
-  "proNotConfigured":
-      "Achizițiile Pro nu sunt încă disponibile. Vă rugăm să încercați din nou mai târziu.",
-  "proLegacyUnverified":
-      "Proprietatea existentă nu a putut fi confirmată, așa că achizițiile sunt dezactivate temporar. Conectați și restabiliți achizițiile.",
-  "proVerificationError":
-      "Nu se poate verifica accesul. Conectați și restabiliți achizițiile. Datele dvs. sunt păstrate.",
+  "proRenewalTerms": "Planurile lunare și anuale se reînnoiesc automat, cu excepția cazului în care sunt anulate cu cel puțin 24 de ore înainte de încheierea perioadei curente. Gestionați sau anulați din setările contului App Store. Viața este o achiziție unică, fără reînnoire.",
+  "proLifetimeWarning": "O achiziție pe viață nu anulează automat un abonament existent. Anulați-l în Gestionați abonamente pentru a evita alte taxe.",
+  "proNotConfigured": "Achizițiile Pro nu sunt încă disponibile. Vă rugăm să încercați din nou mai târziu.",
+  "proLegacyUnverified": "Proprietatea existentă nu a putut fi confirmată, așa că achizițiile sunt dezactivate temporar. Conectați și restabiliți achizițiile.",
+  "proVerificationError": "Nu se poate verifica accesul. Conectați și restabiliți achizițiile. Datele dvs. sunt păstrate.",
   "proPurchaseError":
       "Achiziția nu a putut fi finalizată. Vă rugăm să încercați din nou.",
   "proPurchaseSuccess": "Pro este deblocat",
-  "proPending":
-      "Achiziția așteaptă aprobarea. Accesați automat actualizările după aprobare.",
+  "proPending": "Achiziția așteaptă aprobarea. Accesați automat actualizările după aprobare.",
   "proNoPurchases": "Nu a fost găsit niciun acces Pro pentru restabilire.",
-  "proNoPurchasesTesting":
-      "Nu a fost găsită nicio achiziție de probă. TestFlight nu poate verifica o descărcare App Store plătită anterior. Versiunea publică va verifica istoricul achizițiilor Apple pentru accesul proprietarului existent.",
+  "proNoPurchasesTesting": "Nu a fost găsită nicio achiziție de probă. TestFlight nu poate verifica o descărcare App Store plătită anterior. Versiunea publică va verifica istoricul achizițiilor Apple pentru accesul proprietarului existent.",
   "proLinkError": "Nu se poate deschide linkul. Vă rugăm să încercați din nou.",
   "proReasonStocks":
       "Ați atins limita de 3 acțiuni. Deblocați Pro pentru a adăuga altele.",
-  "proReasonAssetTypes":
-      "Ați atins limita de 3 tipuri de active. Pro deblochează fiecare tip de activ.",
-  "proReasonAssetRecords":
-      "Acest tip de material a ajuns la 3 înregistrări. Deblocați Pro pentru înregistrări nelimitate.",
-  "proReasonCrypto":
-      "Conturile de criptomonede necesită Pro. Faceți upgrade pentru a vă conecta și a vizualiza conturile dvs. de schimb.",
-  "proReasonBackup":
-      "Importul și exportul necesită Pro. Faceți backup și mutați cu ușurință datele dvs. despre active.",
+  "proReasonAssetTypes": "Ați atins limita de 3 tipuri de active. Pro deblochează fiecare tip de activ.",
+  "proReasonAssetRecords": "Acest tip de material a ajuns la 3 înregistrări. Deblocați Pro pentru înregistrări nelimitate.",
+  "proReasonCrypto": "Conturile de criptomonede necesită Pro. Faceți upgrade pentru a vă conecta și a vizualiza conturile dvs. de schimb.",
+  "proReasonBackup": "Importul și exportul necesită Pro. Faceți backup și mutați cu ușurință datele dvs. despre active.",
   "proReasonCustom": "Acțiunile personalizate necesită Pro.",
   "proCryptoTitle": "Crypto-ul tău, într-un singur loc",
-  "proCryptoDescription":
-      "Conectați-vă conturile de schimb cu iAssets Pro.\nVedeți soldurile, activele spot și pozițiile futures.\nAcces numai pentru vizualizare. Fără tranzacționare.",
-  "proLegacyHint":
-      "Utilizatorii existenți primesc Pro pe viață gratuit. Atingeți Restaurare pentru a verifica.",
-  "proLegacyTestingHint":
-      "TestFlight nu poate verifica o descărcare App Store plătită anterior. Restaurare aici recuperează numai achizițiile de testare Pro. Versiunea publică va verifica automat accesul proprietarului existent.",
+  "proCryptoDescription": "Conectați-vă conturile de schimb cu iAssets Pro.\nVedeți soldurile, activele spot și pozițiile futures.\nAcces numai pentru vizualizare. Fără tranzacționare.",
+  "proLegacyHint": "Utilizatorii existenți primesc Pro pe viață gratuit. Atingeți Restaurare pentru a verifica.",
+  "proLegacyTestingHint": "TestFlight nu poate verifica o descărcare App Store plătită anterior. Restaurare aici recuperează numai achizițiile de testare Pro. Versiunea publică va verifica automat accesul proprietarului existent.",
   "proRestoreShort": "Restaurați",
   "proHeroTitle": "Mai multe active.\nA imagine mai clară.",
-  "proHeroSubtitle":
-      "De la stocuri la cripto, urmărire la copii de rezervă.\nUblochează instrumentele pentru imaginea ta financiară completă.",
+  "proHeroSubtitle": "De la stocuri la cripto, urmărire la copii de rezervă.\nUblochează instrumentele pentru imaginea ta financiară completă.",
   "proBenefitsHeading": "Totul pentru portofoliul tău",
   "proBenefitUnlimited": "Active nelimitate",
   "proBenefitUnlimitedDetail":
       "Mai multe acțiuni, fiecare tip de activ, înregistrări nelimitate",
   "proBenefitCrypto": "Conturi cripto",
-  "proBenefitCryptoDetail":
-      "Vizualizați soldurile și pozițiile valutare cu sincronizare numai în citire",
+  "proBenefitCryptoDetail": "Vizualizați soldurile și pozițiile valutare cu sincronizare numai în citire",
   "proBenefitBackup": "Import și export",
   "proBenefitBackupDetail":
       "Faceți backup, mutați și restaurați înregistrările dvs. de active",
@@ -949,30 +851,24 @@ const Map<String, String> stringsRo = {
   "widgetIncomplete": "Incomplet",
   "widgetEmpty": "Deschideți aplicația pentru a actualiza",
   "widgetHidden": "Sume ascunse",
-  "widgetDescription":
-      "Vedeți activele totale, rezumatul portofoliului și timpul de actualizare.",
+  "widgetDescription": "Vedeți activele totale, rezumatul portofoliului și timpul de actualizare.",
   "iosPhotoLibraryUsage":
       "Alegeți o imagine de companie pentru o stocare adăugată manual.",
   "iosFaceIDUsage":
       "Deblocați iAssets și protejați-vă informațiile financiare.",
-  "feedbackOpenSource":
-      "Acest software are codul sursă deschis. Trimite sugestii sau raportează probleme pe GitHub.",
+  "feedbackOpenSource": "Acest software are codul sursă deschis. Trimite sugestii sau raportează probleme pe GitHub.",
   "assetActions": "Acțiuni",
   "depositRollover": "Reînnoiește capitalul și dobânda",
-  "depositRolloverHint":
-      "Noul capital este totalul estimat la scadență. Verifică suma reală a băncii. Confirmarea înlocuiește înregistrarea curentă.",
-  "assetSaveFailed":
-      "Nu s-a putut salva. Înregistrarea inițială nu s-a schimbat. Încearcă din nou.",
+  "depositRolloverHint": "Noul capital este totalul estimat la scadență. Verifică suma reală a băncii. Confirmarea înlocuiește înregistrarea curentă.",
+  "assetSaveFailed": "Nu s-a putut salva. Înregistrarea inițială nu s-a schimbat. Încearcă din nou.",
   "depositAutoRenew": "Reînnoire automată",
-  "depositAutoRenewHint":
-      "La scadență, principalul și dobânda se reînnoiesc cu aceeași rată și perioadă. Reînnoirile omise se calculează la următoarea deschidere a aplicației. Sumele sunt estimative; verifică-le cu banca.",
+  "depositAutoRenewHint": "La scadență, principalul și dobânda se reînnoiesc cu aceeași rată și perioadă. Reînnoirile omise se calculează la următoarea deschidere a aplicației. Sumele sunt estimative; verifică-le cu banca.",
   "depositMaturityDate": "Scadență {date}",
   "entryCurrentShares": "Număr actual de acțiuni",
   "entryInvalidFee": "Verifică comisionul și valoarea tranzacției.",
   "entryReferencePrice": "Folosește prețul de referință",
   "entrySellAll": "Vinde tot",
-  "entryDividendSharesHint":
-      "Introdu numărul de acțiuni folosit la calcularea acestui dividend. Poate fi diferit de deținerea actuală.",
+  "entryDividendSharesHint": "Introdu numărul de acțiuni folosit la calcularea acestui dividend. Poate fi diferit de deținerea actuală.",
   "entryGrossDividend": "Dividend brut",
   "entryTradeAmount": "Valoarea tranzacției",
   "entryTax": "Impozit reținut la sursă",
@@ -1013,8 +909,7 @@ const Map<String, String> stringsRo = {
   "activityDetails": "Detalii activitate",
   "activityBefore": "Înainte",
   "activityAfter": "După",
-  "activitySnapshotHint":
-      "Înregistrarea reflectă situația din momentul acțiunii și nu este afectată de modificările ulterioare.",
+  "activitySnapshotHint": "Înregistrarea reflectă situația din momentul acțiunii și nu este afectată de modificările ulterioare.",
   "activityEnabled": "Activat",
   "activityDisabled": "Dezactivat",
   "activityNote": "Notă",
@@ -1028,15 +923,12 @@ const Map<String, String> stringsRo = {
   "positionCostHint": "Introdu costul total",
   "positionCostHelper": "Include comisioanele, conform costului de la broker",
   "positionAverageCost": "Cost mediu",
-  "positionAdjustmentHint":
-      "Corecțiile sunt înregistrate separat. Tranzacțiile originale sunt păstrate.",
+  "positionAdjustmentHint": "Corecțiile sunt înregistrate separat. Tranzacțiile originale sunt păstrate.",
   "positionInvalidInput":
       "Numărul trebuie să depășească 0, iar costul să fie un număr valid.",
   "positionAdjustmentStale": "Poziția s-a schimbat. Redeschide formularul.",
-  "positionAdjustmentDeleteConfirm":
-      "Ștergerea corecției recalculează poziția din înregistrările rămase. Ștergi?",
-  "positionPerformanceHint":
-      "Rezultatul poziției folosește costul corectat. Graficele de randament și rezultatul de azi exclud modificările contabile din corecțiile de poziție.",
+  "positionAdjustmentDeleteConfirm": "Ștergerea corecției recalculează poziția din înregistrările rămase. Ștergi?",
+  "positionPerformanceHint": "Rezultatul poziției folosește costul corectat. Graficele de randament și rezultatul de azi exclud modificările contabile din corecțiile de poziție.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Analiza",
@@ -1068,16 +960,11 @@ const Map<String, String> stringsRo = {
   "analysisSource": "Sursa datelor",
   "analysisRetrieved": "Preluat la",
   "analysisViewSource": "Vezi sursa datelor",
-  "analysisEstimateHelp":
-      "Doar referință. Tranzacțiile sau împărțirile de acțiuni lipsă pot schimba acțiunile eligibile. Confirmați acțiunile și impozitul înainte de a înregistra o plată a dividendelor.",
-  "analysisConfirmReceipt":
-      "Confirmați data reală a plății dividendului, moneda, acțiunile, impozitul și suma în formularul următor. Nu se înregistrează nimic până când nu salvezi.",
-  "analysisDataNotice":
-      "Programele de dividende ale terților nu sunt plăți confirmate. Sunt afișate doar datele publicate; dividendele viitoare nu sunt proiectate.",
-  "analysisPartialData":
-      "* Total parțial: sumele lipsă, acțiunile sau cursurile de schimb sunt excluse.",
-  "analysisSourceHelp":
-      "Unele surse sunt indisponibile sau neacceptate. Un program lipsă nu înseamnă că nu există dividende.",
+  "analysisEstimateHelp": "Doar referință. Tranzacțiile sau împărțirile de acțiuni lipsă pot schimba acțiunile eligibile. Confirmați acțiunile și impozitul înainte de a înregistra o plată a dividendelor.",
+  "analysisConfirmReceipt": "Confirmați data reală a plății dividendului, moneda, acțiunile, impozitul și suma în formularul următor. Nu se înregistrează nimic până când nu salvezi.",
+  "analysisDataNotice": "Programele de dividende ale terților nu sunt plăți confirmate. Sunt afișate doar datele publicate; dividendele viitoare nu sunt proiectate.",
+  "analysisPartialData": "* Total parțial: sumele lipsă, acțiunile sau cursurile de schimb sunt excluse.",
+  "analysisSourceHelp": "Unele surse sunt indisponibile sau neacceptate. Un program lipsă nu înseamnă că nu există dividende.",
   "analysisUnavailable": "Temporar indisponibil",
   "analysisUnsupported": "Nu este acceptat",
   "analysisCached": "Date stocate în cache, reîmprospătare eșuată",
@@ -1087,14 +974,12 @@ const Map<String, String> stringsRo = {
       "Adăugați o acțiune în fila Acțiuni pentru a vedea analiza acesteia.",
   "analysisMonthly": "Venituri lunare",
   "analysisContribution": "Contribuția la dividende",
-  "analysisCurrentRates":
-      "Monedele străine folosesc ratele curente disponibile, nu ratele istorice la data încasării.",
+  "analysisCurrentRates": "Monedele străine folosesc ratele curente disponibile, nu ratele istorice la data încasării.",
   "analysisConcentration": "Concentrarea exploatațiilor",
   "analysisMarketDistribution": "Alocarea pieței",
   "analysisProfitBreakdown": "Componentele profitului",
   "analysisFees": "Taxe de tranzacționare înregistrate",
-  "analysisHoldingsNotice":
-      "Numai deținerile curente. Componentele sunt afișate separat și nu trebuie adăugate ca profit total.",
+  "analysisHoldingsNotice": "Numai deținerile curente. Componentele sunt afișate separat și nu trebuie adăugate ca profit total.",
   "analysisPreviousMonth": "Luna anterioară",
   "analysisNextMonth": "Luna viitoare",
   "analysisToday": "Astăzi",
@@ -1111,8 +996,7 @@ const Map<String, String> stringsRo = {
       "Data reală de primire a dividendelor nu poate fi în viitor.",
   "analysisUpcoming": "Date viitoare",
   "dividendReceivedAmount": "Dividende efectiv după impozitare primite",
-  "dividendReceivedHint":
-      "Opțional. Utilizați dividendul net real al brokerului în loc de suma calculată.",
+  "dividendReceivedHint": "Opțional. Utilizați dividendul net real al brokerului în loc de suma calculată.",
   'durationMonthsOne': '{m} lună',
   'durationMonthsTwo': '{m} luni',
   'durationMonthsFew': '{m} luni',

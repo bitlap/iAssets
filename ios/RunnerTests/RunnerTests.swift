@@ -318,7 +318,8 @@ class RunnerTests: XCTestCase {
     let traditional = snapshot.formattedUpdateTime(language: "zh_Hant", timeZone: timeZone)
     XCTAssertTrue(traditional.contains("11月5日"))
     XCTAssertTrue(traditional.contains("9:25:58"))
-    XCTAssertTrue(traditional.contains("下午"))
+    // iOS 27 使用灵活时段“晚上”，旧系统使用上午/下午格式。
+    XCTAssertTrue(traditional.contains("下午") || traditional.contains("晚上"), traditional)
     let english = snapshot.formattedUpdateTime(language: "en", timeZone: timeZone)
     XCTAssertTrue(english.contains("Nov 5"))
     XCTAssertTrue(english.contains("9:25:58"))

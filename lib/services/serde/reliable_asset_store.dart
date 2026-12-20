@@ -1,6 +1,8 @@
 import 'replicated_document.dart';
+
 import 'dart:convert';
 import 'dart:io';
+
 import '../../models/asset_account.dart';
 import '../../models/asset_activity.dart';
 import 'converters.dart';
@@ -204,9 +206,8 @@ class ReliableAssetStore {
 
   Future<AssetSnapshot> read() async {
     final state = await _store.read();
-    return AssetSnapshot.fromEntities(
-      state.visible,
-    ).withRevision(state.revision);
+    return AssetSnapshot.fromEntities(state.visible)
+        .withRevision(state.revision);
   }
 
   Future<AssetSnapshot> save(
@@ -217,9 +218,8 @@ class ReliableAssetStore {
       (_) => snapshot.entities,
       baseRevision: base?.revision,
     );
-    return AssetSnapshot.fromEntities(
-      state.visible,
-    ).withRevision(state.revision);
+    return AssetSnapshot.fromEntities(state.visible)
+        .withRevision(state.revision);
   }
 
   Future<bool> canRecover() => _store.canRecover();
@@ -232,8 +232,7 @@ class ReliableAssetStore {
   }) => _store.conflicts(unresolvedOnly: unresolvedOnly);
   Future<AssetSnapshot> resolve(String id, String fingerprint) async {
     final state = await _store.resolve(id, fingerprint);
-    return AssetSnapshot.fromEntities(
-      state.visible,
-    ).withRevision(state.revision);
+    return AssetSnapshot.fromEntities(state.visible)
+        .withRevision(state.revision);
   }
 }

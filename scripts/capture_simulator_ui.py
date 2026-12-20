@@ -3,9 +3,8 @@
 
 import argparse
 import json
-import os
 from pathlib import Path
-import re
+from simulator_capture import capture_command
 import subprocess
 
 
@@ -56,37 +55,12 @@ def main():
         command.append("--dart-define=IASSETS_RECORDS_ONLY=true")
     if args.bottom_bar:
         command.append("--dart-define=IASSETS_BOTTOM_BAR_CAPTURE=true")
-    # 页面稳定后通过标准输出发出信号；使用模拟器原生截图保留完整屏幕。
-    with subprocess.Popen(
-        command,
-        cwd=root,
-        env=os.environ.copy(),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        bufsize=1,
-    ) as process:
-        for line in process.stdout:
-            print(line, end="", flush=True)
-            capture = re.search(r"CAPTURE: ([a-z-]+)", line)
-            if capture:
-                subprocess.run(
-                    [
-                        "xcrun",
-                        "simctl",
-                        "io",
-                        args.device,
-                        "screenshot",
-                        str(output / f"{capture.group(1)}.png"),
-                    ],
-                    check=True,
-                )
-                if args.bottom_bar:
-                    container = Path(subprocess.check_output(
-                        ["xcrun", "simctl", "get_app_container", args.device,
-                         "org.bitlap.assets", "data"], text=True).strip())
-                    (container / "Documents" / f"bottom-bar-ack-{capture.group(1)}").touch()
-        return process.wait()
+    code, captures = capture_command(command, root, args.device, output)
+    (output / "captures.json").write_text(json.dumps(
+        {"deviceId": args.device, "names": [c["name"] for c in captures], "exitCode": code},
+        ensure_ascii=False, indent=2,
+    ) + "\n")
+    return code
 
 
 if __name__ == "__main__":

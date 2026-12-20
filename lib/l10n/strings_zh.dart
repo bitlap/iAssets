@@ -81,8 +81,7 @@ const Map<String, String> stringsZh = {
   "depositMonthlyEstimate": "月度预计收益",
   "depositAtMaturity": "到期利息",
   "depositIncomeNote": "总资产已包含未到期定期存款的预计利息，实际收益以银行结息为准。",
-  "depositIncomeHelp":
-      "月均收益＝本金 × 年利率 ÷ 12。累计预计利息从起存日算到昨天。\n\n「月度预计收益」按天把利息分摊到各月，不代表每月到账。「到期利息」把整期利息计入到期月份，不含本金。\n\n只统计在存的定期。转存后按新本金重新估算。总资产已含预计到期本息，利息不会重复计入。",
+  "depositIncomeHelp": "月均收益＝本金 × 年利率 ÷ 12。累计预计利息从起存日算到昨天。\n\n「月度预计收益」按天把利息分摊到各月，不代表每月到账。「到期利息」把整期利息计入到期月份，不含本金。\n\n只统计在存的定期。转存后按新本金重新估算。总资产已含预计到期本息，利息不会重复计入。",
   "guideTitle": "使用指南",
   "guideStart": "开始使用 iAssets",
   "guideSkip": "跳过",
@@ -310,8 +309,7 @@ const Map<String, String> stringsZh = {
   'assetSelectCurrency': '选择货币',
   'assetTotalCostHelp': '每股现价 × 持仓股数',
   'assetTotalRealizedPL': '已平仓盈亏',
-  'assetTotalProfitHelp':
-      '持仓盈亏＝持仓市值－持仓成本。持仓成本为扣除卖出净额后的买入成本（含手续费，并计入持仓校正）。仅统计仍有持仓的股票，包含这些股票部分减仓产生的盈亏。',
+  'assetTotalProfitHelp': '持仓盈亏＝持仓市值－持仓成本。持仓成本为扣除卖出净额后的买入成本（含手续费，并计入持仓校正）。仅统计仍有持仓的股票，包含这些股票部分减仓产生的盈亏。',
   'assetTotalAssetsHelp': '股票总资产＝持仓市值。卖出净额不计入股票总资产；卖出所得现金如仍持有，请在资产页记录。',
   'assetOverallAssetsHelp':
       '总资产＝股票持仓市值＋数字币估值＋其他资产余额，均换算为所选币种。股息与卖出所得不单独计入；如已记录为现金，则按资产余额计入。',
@@ -692,8 +690,7 @@ const Map<String, String> stringsZh = {
   "cryptoUS": "美国 / 澳大利亚",
   "cryptoEU": "欧洲经济区",
   "cryptoNotes": "连接注意事项",
-  "cryptoNotesBody":
-      "请务必优先使用专用于本 App 的只读 API，关闭交易、提现和转账权限。含交易权限的 API 存在资产损失风险，请注意；测试成功并确认风险后仍可添加，本 App 始终仅查询，不执行交易。启用系统 iCloud 钥匙串后，凭证可在同一 Apple 账户的设备间同步。不上传开发者服务器，也不包含在 JSON 导出备份中。请核对 IP 白名单。币种按参考行情估值，汇率参考 Coinbase；法币金额按 App 汇率换算，仅供参考。",
+  "cryptoNotesBody": "请务必优先使用专用于本 App 的只读 API，关闭交易、提现和转账权限。含交易权限的 API 存在资产损失风险，请注意；测试成功并确认风险后仍可添加，本 App 始终仅查询，不执行交易。启用系统 iCloud 钥匙串后，凭证可在同一 Apple 账户的设备间同步。不上传开发者服务器，也不包含在 JSON 导出备份中。请核对 IP 白名单。币种按参考行情估值，汇率参考 Coinbase；法币金额按 App 汇率换算，仅供参考。",
   "cryptoAcknowledge": "我已阅读注意事项，了解应优先使用只读 API，并已关闭提现、转账权限",
   "cryptoTest": "测试连接",
   "cryptoTesting": "正在验证账户与权限…",
@@ -731,12 +728,10 @@ const Map<String, String> stringsZh = {
   "cryptoLeadEquity": "带单账户",
   "cryptoCopyEquity": "跟单账户",
   "cryptoScope": "账户覆盖范围",
-  "cryptoScopeBinance":
-      "同步现货余额、U 本位和币本位合约权益及仓位，不支持下单或修改资产。带单项目需选择对应类型并单独添加 API，建议只读；含交易权限时会提示风险。暂不覆盖跟单组合、资金、理财、杠杆及其他子账户。",
+  "cryptoScopeBinance": "同步现货余额、U 本位和币本位合约权益及仓位，不支持下单或修改资产。带单项目需选择对应类型并单独添加 API，建议只读；含交易权限时会提示风险。暂不覆盖跟单组合、资金、理财、杠杆及其他子账户。",
   "cryptoScopeOkx":
       "读取当前交易账户权益和仓位，包含该账户返回的带单/跟单资金；不会额外累加这些资金。资金账户、理财和其他子账户未覆盖。",
-  "cryptoScopeBybit":
-      "国际站统一交易账户，以及资产总览接口返回的跟单账户权益与币种数量。独立带单账户需使用该账户自己的 API 连接；跟单组合仓位明细未开放时仅展示权益和余额。",
+  "cryptoScopeBybit": "国际站统一交易账户，以及资产总览接口返回的跟单账户权益与币种数量。独立带单账户需使用该账户自己的 API 连接；跟单组合仓位明细未开放时仅展示权益和余额。",
   "cryptoNoticeUnified": "统一账户权益已包含抵押币和合约盈亏，币种余额及仓位只作明细，不重复计入总额。",
   "cryptoNoticeCopyUnavailable": "跟单账户读取失败或接口不支持，当前估值未包含该部分。",
   "cryptoNoticeCopyPositions": "跟单账户按交易所返回权益计入，未提供的组合仓位明细不会显示为零仓位。",
@@ -765,8 +760,7 @@ const Map<String, String> stringsZh = {
   "cryptoRefresh": "刷新",
   'cryptoAccountRole': '账户用途',
   'cryptoRegularAccount': '普通账户',
-  "cryptoScopeBinanceLead":
-      "使用对应合约带单项目 API，同步 USDT 钱包余额、总权益、未实现盈亏及仓位。每个项目单独添加，不读取现货或币本位账户。建议使用只读 API；含交易权限时须注意风险并确认后添加。",
+  "cryptoScopeBinanceLead": "使用对应合约带单项目 API，同步 USDT 钱包余额、总权益、未实现盈亏及仓位。每个项目单独添加，不读取现货或币本位账户。建议使用只读 API；含交易权限时须注意风险并确认后添加。",
   "cryptoPermissionUnverified": "无法核验 API 权限，不能添加。请检查 API 设置并重新测试。",
   "cryptoTestPassedUnverified": "无法核验 API 权限，不能添加。请检查 API 设置并重新测试。",
   "cryptoWalletBalance": "钱包余额",
@@ -776,10 +770,8 @@ const Map<String, String> stringsZh = {
   "cryptoSpotLead": "现货带单",
   "cryptoFuturesLead": "合约带单",
   "cryptoLeadAcknowledge": "我已核对带单项目并阅读注意事项，了解应优先使用只读 API，已关闭提现、转账权限",
-  "cryptoLeadNotesBody":
-      "请务必优先使用对应带单项目的只读 API，现货与合约分别添加。部分专用 API 自带交易权限，存在资产损失风险，请注意；测试成功并确认风险后仍可添加。请关闭可关闭的交易权限，以及提现、转账权限。本 App 始终仅查询，不执行交易。启用系统 iCloud 钥匙串后，凭证可在同一 Apple 账户的设备间同步。不上传开发者服务器，也不包含在 JSON 导出备份中。币种按参考行情估值，汇率参考 Coinbase；法币金额按 App 汇率换算，仅供参考。",
-  "cryptoScopeBinanceSpotLead":
-      "使用对应现货带单项目 API，同步币种可用、冻结和总数量及参考估值。每个项目单独添加，不读取合约账户，不计算成本或现货未实现盈亏。建议使用只读 API；含交易权限时须注意风险并确认后添加。",
+  "cryptoLeadNotesBody": "请务必优先使用对应带单项目的只读 API，现货与合约分别添加。部分专用 API 自带交易权限，存在资产损失风险，请注意；测试成功并确认风险后仍可添加。请关闭可关闭的交易权限，以及提现、转账权限。本 App 始终仅查询，不执行交易。启用系统 iCloud 钥匙串后，凭证可在同一 Apple 账户的设备间同步。不上传开发者服务器，也不包含在 JSON 导出备份中。币种按参考行情估值，汇率参考 Coinbase；法币金额按 App 汇率换算，仅供参考。",
+  "cryptoScopeBinanceSpotLead": "使用对应现货带单项目 API，同步币种可用、冻结和总数量及参考估值。每个项目单独添加，不读取合约账户，不计算成本或现货未实现盈亏。建议使用只读 API；含交易权限时须注意风险并确认后添加。",
   "cryptoLeadTradingPermission":
       "请注意：该 API 含交易权限，存在资产损失风险。建议关闭交易权限；若继续添加，请确认风险。本 App 仅查询，不执行交易。",
   "cryptoLeadTestPassed": "带单项目查询和权限检查完成，可以添加。",
@@ -813,8 +805,7 @@ const Map<String, String> stringsZh = {
   'privacyAuthFailed': '验证未完成，请重试；必要时使用设备密码',
   'privacyAuthCanceled': '验证已取消，隐私锁未开启',
   'privacySaveFailed': '隐私设置保存失败，请重试',
-  "proRenewalTerms":
-      "月付和年付将自动续订，除非在当前周期结束前至少 24 小时取消。可在 App Store 账户设置中管理或取消。买断为一次性购买，不会自动续费。",
+  "proRenewalTerms": "月付和年付将自动续订，除非在当前周期结束前至少 24 小时取消。可在 App Store 账户设置中管理或取消。买断为一次性购买，不会自动续费。",
   "proLifetimeWarning": "购买买断不会自动取消现有订阅。请在「管理订阅」中取消原订阅，避免继续扣费。",
   "proNotConfigured": "Pro 购买尚未开放，请稍后重试。",
   "proLegacyUnverified": "尚未确认老用户权益，暂不开放购买。请联网后恢复购买。",
@@ -836,8 +827,7 @@ const Map<String, String> stringsZh = {
   "proCryptoDescription":
       "升级 iAssets Pro，连接交易所账户，\n集中查看余额、现货与合约持仓。\n仅查询展示，不提供交易操作。",
   "proLegacyHint": "老用户可免费获赠永久 Pro，点击「恢复购买」验证。",
-  "proLegacyTestingHint":
-      "TestFlight 无法验证旧版 App 的正式购买记录。此处「恢复购买」仅恢复测试环境中的 Pro 内购；正式版上线后会自动验证老用户权益。",
+  "proLegacyTestingHint": "TestFlight 无法验证旧版 App 的正式购买记录。此处「恢复购买」仅恢复测试环境中的 Pro 内购；正式版上线后会自动验证老用户权益。",
   "proRestoreShort": "恢复购买",
   "proHeroTitle": "更多资产，\n更清晰的全貌。",
   "proHeroSubtitle": "从股票到数字币，从记录到备份。\n解锁完整工具，专注你的财富积累。",

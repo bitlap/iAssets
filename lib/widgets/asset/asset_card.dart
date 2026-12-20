@@ -1,7 +1,9 @@
 import '../../config/institution.dart';
 import 'institution_picker.dart';
 import '../common/app_borders.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
@@ -147,9 +149,8 @@ class AssetCardFrame extends StatelessWidget {
                               final stacked =
                                   !fitDetailLines &&
                                   (constraints.maxWidth < 310 ||
-                                      MediaQuery.textScalerOf(
-                                            context,
-                                          ).scale(1) >
+                                      MediaQuery.textScalerOf(context)
+                                              .scale(1) >
                                           1.2);
                               final amountValue = FittedBox(
                                 fit: BoxFit.scaleDown,

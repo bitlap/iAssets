@@ -6,7 +6,7 @@ import hashlib
 from datetime import datetime, timezone
 import struct
 from pathlib import Path
-import re
+from simulator_capture import capture_command
 import secrets
 import subprocess
 
@@ -49,25 +49,9 @@ def main():
     source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
     dirty_files = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=root, text=True).splitlines()
     started_at = datetime.now(timezone.utc).isoformat()
-    names = []
-    inline_history = False
-    with subprocess.Popen(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1) as process:
-        for line in process.stdout:
-            print(line, end='', flush=True)
-            if 'STOCK_HISTORY_INLINE' in line:
-                inline_history = True
-            match = re.search(r'CAPTURE: ([a-z-]+)', line)
-            if not match:
-                continue
-            name = match[1]
-            if name in names:
-                process.terminate()
-                raise RuntimeError('重复的截图名称：' + name)
-            subprocess.run(['xcrun', 'simctl', 'io', args.device, 'screenshot', str(output / (name + '.png'))], check=True, capture_output=True)
-            container = Path(subprocess.check_output(['xcrun', 'simctl', 'get_app_container', args.device, 'org.bitlap.assets', 'data'], text=True).strip())
-            (container / 'Documents' / ('readme-ack-' + name)).touch()
-            names.append(name)
-        code = process.wait()
+    code, captures = capture_command(command, root, args.device, output)
+    names = [capture['name'] for capture in captures]
+    inline_history = any(capture.get('inlineHistory', False) for capture in captures)
     if code:
         raise SystemExit(code)
     scenes = json.loads((root / 'scripts/app_store/screenshots.json').read_text())['order']

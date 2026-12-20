@@ -1,9 +1,12 @@
 import '../services/corporate_action_service.dart';
+
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:workmanager/workmanager.dart';
+
 import '../config/app_config.dart';
 import '../services/settings_service.dart';
 import '../services/stock_data_manager.dart';
