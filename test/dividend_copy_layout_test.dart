@@ -375,7 +375,15 @@ void main() {
 
         Finder key(String s) => find.byKey(ValueKey(s));
         await tap(find.widgetWithText(AnalysisTab, '股息记录'));
-        expect(find.text('今年股息记录'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: key('dividend-filters'),
+            matching: find.text(
+              DateFormat.y(L10n.intlLocale).format(DateTime(now.year)),
+            ),
+          ),
+          findsOneWidget,
+        );
         expect(find.text('2 只股票'), findsOneWidget);
         expect(find.byType(FilterPill), findsNothing);
         final rows = find.byType(DividendReceiptCard);
@@ -401,6 +409,13 @@ void main() {
         expect(find.byType(DividendAccountRow), findsNothing);
         year(null);
         await t.pumpAndSettle();
+        expect(
+          find.descendant(
+            of: key('dividend-filters'),
+            matching: find.text(L10n.t('activityAllTime')),
+          ),
+          findsOneWidget,
+        );
         expect(rows, findsNWidgets(2));
         expect(t.widget<DividendReceiptCard>(rows.first).recordCount, 2);
         expect(t.widget<DividendReceiptCard>(rows.first).total, r'$60.00');

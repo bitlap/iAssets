@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
-import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/calculator_models.dart';
 import '../../utils/market_util.dart';
@@ -39,9 +38,9 @@ class _DividendHeaderState extends State<DividendHeader> {
   Widget build(BuildContext context) {
     final year = widget.year;
     final format = DateFormat.y(L10n.intlLocale);
-    final title = year == DateTime.now().year
-        ? L10n.t('dividendThisYear')
-        : '${StockConfig.dividendOverviewTitle} · ${year == null ? L10n.t('activityAllTime') : format.format(DateTime(year))}';
+    final title = year == null
+        ? L10n.t('activityAllTime')
+        : format.format(DateTime(year));
     final filters = [
       if (widget.market != null) MarketUtil.marketLabel(widget.market!),
       if (widget.scope != PositionScope.all) widget.scope.label,

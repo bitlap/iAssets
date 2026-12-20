@@ -5,6 +5,7 @@ import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
 import 'package:assets/widgets/dividend/dividend_accounts.dart';
+import 'package:assets/widgets/dividend/dividend_record_sheet.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,6 +71,28 @@ void main() {
           findsOneWidget,
         );
       }
+      for (final label in [
+        'dividendEditSharesLabel',
+        'dividendAmountLabel',
+        'dividendTaxRateLabel',
+      ]) {
+        expect(
+          find.descendant(of: card, matching: find.text(L10n.t(label))),
+          findsNothing,
+        );
+      }
+      await t.tap(find.byKey(ValueKey('dividend-receipt-${first.id}')));
+      await t.pumpAndSettle();
+      final sheet = t.widget<DividendRecordSheet>(
+        find.byType(DividendRecordSheet),
+      );
+      expect(sheet.stock.positionKey, a.positionKey);
+      expect(sheet.record.id, first.id);
+      expect(sheet.record.receivedAmount, 2.37);
+      expect(find.text(L10n.t('dividendTaxRateLabel')), findsOneWidget);
+      await t.tap(find.byIcon(Icons.close).last);
+      await t.pumpAndSettle();
+      expect(find.byType(DividendAccountRow), findsNWidgets(2));
       PrivacyService.instance.hideAmounts.value = true;
       await t.pumpAndSettle();
       expect(find.textContaining(r'$'), findsNothing);

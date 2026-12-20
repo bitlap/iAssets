@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
-import '../../config/stock_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_util.dart';
@@ -12,6 +11,7 @@ import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
 import '../stock/stock_card_identity.dart';
 import 'dividend_accounts.dart';
+import 'dividend_record_sheet.dart';
 
 typedef DividendReceiptEntry = (StockModel, DividendRecord);
 
@@ -201,9 +201,18 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
                               ..sort((a, b) => b.$2.date.compareTo(a.$2.date))))
                           _DividendReceiptRow(
                             entry: entry,
-                            onTap: widget.onRecordTap == null
-                                ? null
-                                : () => widget.onRecordTap!(entry.$1, entry.$2),
+                            onTap: () {
+                              final open = widget.onRecordTap;
+                              if (open != null) {
+                                open(entry.$1, entry.$2);
+                              } else {
+                                showDividendRecordDetails(
+                                  context,
+                                  stock: entry.$1,
+                                  record: entry.$2,
+                                );
+                              }
+                            },
                           ),
                       ],
                     ),
@@ -227,25 +236,11 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
 
 class _DividendReceiptRow extends StatelessWidget {
   final DividendReceiptEntry entry;
-  final VoidCallback? onTap;
-  const _DividendReceiptRow({required this.entry, this.onTap});
+  final VoidCallback onTap;
+  const _DividendReceiptRow({required this.entry, required this.onTap});
   @override
   Widget build(BuildContext context) {
     final row = entry.$2;
-    Widget field(String label, String value) => Row(
-      spacing: 8,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: Text(label, style: TextStyles.caption)),
-        Expanded(
-          child: SensitiveText(
-            value,
-            style: TextStyles.body13,
-            textAlign: TextAlign.end,
-          ),
-        ),
-      ],
-    );
     final content = Padding(
       padding: const EdgeInsets.all(8),
       child: Column(
@@ -284,25 +279,12 @@ class _DividendReceiptRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (onTap != null)
-                Icon(
-                  Icons.chevron_right,
-                  size: 18,
-                  color: AppColors.textSecondary,
-                ),
+              Icon(
+                Icons.chevron_right,
+                size: 18,
+                color: AppColors.textSecondary,
+              ),
             ],
-          ),
-          field(
-            StockConfig.dividendEditSharesLabel,
-            CurrencyUtil.formatStockShares(row.shares),
-          ),
-          field(
-            StockConfig.dividendAmountLabel,
-            CurrencyUtil.formatMoney(row.amount, row.currency, digits: 4),
-          ),
-          field(
-            StockConfig.dividendTaxRateLabel,
-            '${CurrencyUtil.formatDecimal(row.taxRate * 100)}%',
           ),
         ],
       ),
