@@ -299,27 +299,9 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
               )
             else if (visible.isEmpty)
               SliverEmptyState(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    EmptyStateWidget(
-                      icon: Icons.history_outlined,
-                      title: L10n.t('activityEmpty'),
-                    ),
-                    if (_asset != null ||
-                        _action != null ||
-                        query.isNotEmpty ||
-                        _days != 0)
-                      TextButton(
-                        onPressed: () => setState(() {
-                          _asset = null;
-                          _action = null;
-                          _search.clear();
-                          _days = 0;
-                        }),
-                        child: Text(L10n.t('activityAll')),
-                      ),
-                  ],
+                child: EmptyStateWidget(
+                  icon: Icons.history_outlined,
+                  title: L10n.t('activityEmpty'),
                 ),
               )
             else ...[

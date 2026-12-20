@@ -3,7 +3,6 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../l10n/l10n.dart';
 import '../../models/calculator_models.dart';
-import '../../utils/market_util.dart';
 import '../../utils/dividend_groups.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
@@ -43,10 +42,7 @@ class _DividendHeaderState extends State<DividendHeader> {
         : year == null
         ? L10n.t('activityAllTime')
         : format.format(DateTime(year));
-    final filters = [
-      if (widget.market != null) MarketUtil.marketLabel(widget.market!),
-      if (widget.scope != PositionScope.all) widget.scope.label,
-    ];
+    final filters = [if (widget.scope != PositionScope.all) widget.scope.label];
     final count = widget.overview.items
         .map((i) => DividendGroup.keyOf(i.stock))
         .toSet()
