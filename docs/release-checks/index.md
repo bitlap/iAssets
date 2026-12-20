@@ -6,12 +6,13 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
-| App Store 草稿 | 3.3.0 的 32 个地区描述、关键词与更新说明已回读，未绑定构建或送审。此前核对的 512 张后台截图尚未更新为本轮 UI，送审前另行同步 | [构建 87 文案回读](3.3.0-87-testflight.md) · [原截图记录](3.3.0-无构建-screenshots-notes.md) |
+| App Store 草稿 | 3.3.0 的 32 个地区描述、关键词与更新说明已回读，未绑定构建或送审。此前核对的 512 张后台截图尚未更新为本轮 UI，送审前另行同步 | [构建 88 文案回读](3.3.0-88-testflight.md) · [原截图记录](3.3.0-无构建-screenshots-notes.md) |
 | App Store 在售 | 3.2.0（72）审核通过后自动上架，已核对在售构建和美区公开版本 | [上架回读](3.2.0-72-github.md) · [送审核对](3.2.0-72-app-store.md) |
 | GitHub 源码 | [v3.2.0](https://github.com/bitlap/iAssets/releases/tag/v3.2.0) 已公开并设为 Latest，标签指向构建 72 的归档提交 | [源码发布核对](3.2.0-72-github.md) |
 | App Store 历史草稿 | 3.2.0 送审前曾精简 32 份更新说明，最终文案见送审记录 | [更新说明核对](3.2.0-无构建-whats-new.md) |
-| TestFlight 当前 | 3.3.0（87）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 87](3.3.0-87-testflight.md) |
-| TestFlight 上次 | 3.3.0（86）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 86](3.3.0-86-testflight.md) |
+| TestFlight 当前 | 3.3.0（88）内部群可用，32 个地区说明已回读，真机安装待验 | [构建 88](3.3.0-88-testflight.md) |
+| TestFlight 上次 | 3.3.0（87）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 87](3.3.0-87-testflight.md) |
+| TestFlight 历史 | 3.3.0（86）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 86](3.3.0-86-testflight.md) |
 | TestFlight 历史 | 3.3.0（85）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 85](3.3.0-85-testflight.md) |
 | TestFlight 历史 | 3.3.0（84）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 84](3.3.0-84-testflight.md) |
 | TestFlight 历史 | 3.3.0（83）内部群可用，已回读 32 个地区的测试说明，真机安装待验 | [构建 83](3.3.0-83-testflight.md) |
@@ -35,8 +36,8 @@
 | 上次正式版 | 3.1.0（64）已上架，GitHub 已公开 [v3.1.0](https://github.com/bitlap/iAssets/releases/tag/v3.1.0) | [上架回读与源码发布](3.1.0-64-github.md) · [送审核对](3.1.0-64-app-store.md) |
 | 历史正式版 | 3.0.0（55）已上架，实际下载安装未验证 | [ASO 上传与重新送审](3.0.0-55-aso.md) · [上架回读](3.0.0-55-age-rating.md) · [文案修订](3.0.0-55-copy-refresh.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
-| 文档与图片 | [英文首页](../../README.md)和[简体中文版](../../README.zh-CN.md)各六图。三语两种设备共 [48 张展示图](../images/manifest.json)已按构建 87 界面更新；此前 32 个地区共 512 张商店图待送审前同步。 | [商店优化](../app-store-optimization.md) |
-| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已切换至 master 自动部署。已部署本轮 24 张 iPhone 展示图，36 个线上地址及三语隐私页回读通过，见[构建 87](3.3.0-87-testflight.md) | [首次自动部署](website-20261217.md) · [历次运行](https://github.com/bitlap/iAssets/actions/workflows/website.yml) · [网站维护](../../site/README.md) |
+| 文档与图片 | [英文首页](../../README.md)和[简体中文版](../../README.zh-CN.md)各六图。三语两种设备共 [48 张展示图](../images/manifest.json)已按构建 88 界面更新；此前 32 个地区共 512 张商店图待送审前同步。 | [商店优化](../app-store-optimization.md) |
+| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已切换至 master 自动部署。构建 88 的 24 张 iPhone 展示图及六页本地检查通过，合入后自动部署并回读；此前构建 87 的 36 个线上地址已通过，见[构建 88](3.3.0-88-testflight.md) | [首次自动部署](website-20261217.md) · [历次运行](https://github.com/bitlap/iAssets/actions/workflows/website.yml) · [网站维护](../../site/README.md) |
 | 年龄分级 | 3.1.0 问卷更正，已回读 13+ 覆盖。各设备与地区的最终分级以商店为准 | [本次核对](3.1.0-64-app-store.md) · [前次记录](3.0.0-55-age-rating.md) |
 | 待验证 | 真机安装和升级、多设备同步、真实行情、购买恢复、母语审校、美区外的商店展示 | [检查边界](3.2.0-72-app-store.md) |
 
