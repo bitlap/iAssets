@@ -1,5 +1,5 @@
-• Chuyển tài khoản cho cùng một cổ phiếu, mở cổ tức tổng hợp và lọc thu nhập sắp tới hoặc cần đối soát. Rời trang Phân tích rồi quay lại để kiểm tra bộ lọc được đặt lại nhưng vẫn giữ tab hiện tại.
-• Nhập bản sao lưu thử có thay đổi tài khoản và lịch sử không gắn với vị thế nào. Kiểm tra vị thế hợp lệ và đã đóng được giữ lại, bản ghi không liên quan bị bỏ qua, đồng thời hai trang lịch sử và thời gian trong chi tiết hiển thị đúng trên iPhone và iPad.
+• Kiểm tra chi tiết khoản đã nhận và phép tính thay đổi cổ tức bắt đầu từ 0%.
+• Kiểm tra tổng cổ tức giữa các tài khoản, danh sách cổ tức, thẻ và trạng thái trống trên iPhone và iPad.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

@@ -1,5 +1,5 @@
-• Zmieniaj konta tej samej akcji, rozwiń zsumowane dywidendy i filtruj nadchodzące przychody oraz przychody do sprawdzenia. Wyjdź z analizy i wróć, aby sprawdzić reset filtrów przy zachowaniu bieżącej karty.
-• Importuj kopię testową ze zmianami kont i historią bez powiązanej pozycji. Sprawdź zachowanie poprawnych i zamkniętych pozycji, pomijanie niepowiązanych wpisów oraz obie strony historii i godziny w szczegółach na iPhonie i iPadzie.
+• Sprawdź szczegóły otrzymanych wypłat oraz symulację zmiany dywidendy z wartością początkową 0%.
+• Sprawdź łączne dywidendy z różnych rachunków, listę dywidend oraz karty i puste widoki na iPhonie i iPadzie.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

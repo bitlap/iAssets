@@ -1,5 +1,5 @@
-• Wissel accounts voor hetzelfde aandeel, klap gegroepeerde dividenden uit en filter komende of te controleren inkomsten. Verlaat Analyse en keer terug om te controleren dat filters herstellen en het huidige tabblad behouden blijft.
-• Importeer een testback-up met accountwijzigingen en historie zonder bijbehorende positie. Controleer dat geldige en gesloten posities blijven bestaan, losse records worden overgeslagen en beide recordpagina’s en tijden in details goed worden weergegeven op iPhone en iPad.
+• Controleer de betalingsdetails bij ontvangen inkomsten en de dividendberekening met 0% als beginwaarde.
+• Controleer samengevoegde dividenden van rekeningen, de dividendlijst en kaarten en lege weergaven op iPhone en iPad.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 
