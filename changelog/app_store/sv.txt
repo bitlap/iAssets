@@ -20,7 +20,7 @@ Integritet och säkerhet
 
 På iPhone och iPad
 • Se tillgångsöversikten med widgetar på hemskärmen och låsskärmen. Appen har även mörkt läge.
-• Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst. Med Pro kan du registrera obegränsat med aktier och tillgångar, lägga in egna aktier samt importera och exportera data.
+• Använd grundfunktionerna gratis eller lås upp Pro med en prenumeration eller ett engångsköp för livstidsåtkomst. Med Pro kan du registrera obegränsat med aktier och tillgångar, lägga in egna aktier samt importera och exportera data. Berättigade konton kan prova månadsabonnemanget gratis i 1 månad. Därefter förnyas det automatiskt till det lokala månadspriset. Apple avgör vilka konton som är berättigade.
 
 Appen utför inga affärer och ger inga investeringsråd. Kurser, växelkurser och information om bolagshändelser kan vara försenade eller saknas.
 

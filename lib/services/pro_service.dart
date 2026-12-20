@@ -201,6 +201,9 @@ class ProService extends ChangeNotifier {
       await channel.invokeMethod<void>('restore');
       await refresh();
     } catch (_) {
+      // 恢复失败也不能沿用旧价格和试用资格；有效的已验证权益继续保留。
+      products = const [];
+      willAutoRenew = null;
       error = 'proVerificationError';
     } finally {
       busy = false;

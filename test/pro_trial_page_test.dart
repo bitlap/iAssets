@@ -4,6 +4,7 @@ import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/pro/pro_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -97,6 +98,31 @@ void main() {
       await close(tester);
     },
   );
+
+  testWidgets('failed restore removes cached trial and disables checkout', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.scrollUntilVisible(plan(ProService.monthly), 220);
+    await tester.tap(plan(ProService.monthly));
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('proStartTrial')), findsOneWidget);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(ProService.channel, (call) async {
+          if (call.method == 'restore') {
+            throw PlatformException(code: 'offline');
+          }
+          return call.method == 'status' ? status : 'cancelled';
+        });
+    await tester.tap(find.text(L10n.t('proRestoreShort')).first);
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('proStartTrial')), findsNothing);
+    expect(find.text(L10n.t('proFreeTrialMonth')), findsNothing);
+    final checkout = find.byKey(const ValueKey('pro-purchase'));
+    expect(tester.widget<FilledButton>(checkout).onPressed, isNull);
+    expect(service.isPro, isFalse);
+    await close(tester);
+  });
 
   for (final renews in [true, false]) {
     testWidgets(

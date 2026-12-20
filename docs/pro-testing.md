@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Flutter 权益与配额 | `test/services/pro_service_test.dart` | 免费上限、永久权益、验证失败、到期锁定、导入导出拦截 |
 | Flutter 购买流程 | `test/services/pro_purchase_test.dart` | 月/年/买断商品、重复点击、取消、待批准、异常重试、恢复失败、续订、精确到期、交易更新并发、当地价格及配置校验 |
-| 试用与续费展示 | `test/pro_trial_page_test.dart` | 试用资格变化、取消续费后的有效期、31 种语言的手机/iPad 布局 |
+| 试用与续费展示 | `test/pro_trial_page_test.dart` | 试用资格变化、恢复失败后撤下旧试用且禁用购买、取消续费后的有效期、31 种语言的手机/iPad 布局 |
 | 购买页交互 | `test/pro_purchase_page_test.dart` | 默认年付、选择月付/买断后实际商品 ID、商品缺失与身份未验证时禁用付款、订阅转买断确认与取消 |
 | 界面与功能限制 | `test/pro_page_test.dart`、`test/pro_limits_widget_test.dart`、`test/crypto/` | 现有购买页用例覆盖中简/中繁/英的深浅主题、受限入口、免费状态不查询交易所、同步过程中失去权益 |
 | iOS 原生判定 | `ios/RunnerTests/RunnerTests.swift` | 老用户严格分界、生产/沙盒与 Bundle ID、商品 ID/类型匹配、撤销/升级、订阅与宽限期截止时间、永久权益优先级 |

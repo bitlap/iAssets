@@ -182,7 +182,15 @@ void main() {
     'restore failure preserves valid entitlement and always releases lock',
     () async {
       subscribe(const Duration(days: 1));
+      status['willAutoRenew'] = true;
+      final products = status['products'] as List;
+      products[0] = <String, Object?>{
+        ...Map<String, Object?>.from(products.first as Map),
+        'trialMonths': 1,
+        'trialPrice': r'US$0.00',
+      };
       await service.refresh();
+      expect(service.products.first.hasMonthlyTrial, isTrue);
       intercept = (call) async {
         if (call.method == 'restore') throw PlatformException(code: 'offline');
         return status;
@@ -191,6 +199,8 @@ void main() {
       expect(service.error, 'proVerificationError');
       expect(service.busy, isFalse);
       expect(service.isPro, isTrue);
+      expect(service.products, isEmpty);
+      expect(service.willAutoRenew, isNull);
       intercept = null;
       status['kind'] = 'free';
       status.remove('expiresAt');
