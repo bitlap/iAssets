@@ -37,7 +37,7 @@
 | 历史正式版 | 3.0.0（55）已上架，实际下载安装未验证 | [ASO 上传与重新送审](3.0.0-55-aso.md) · [上架回读](3.0.0-55-age-rating.md) · [文案修订](3.0.0-55-copy-refresh.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
 | 文档与图片 | [英文首页](../../README.md)和[简体中文版](../../README.zh-CN.md)各六图。三语两种设备共 [48 张展示图](../images/manifest.json)已按构建 88 界面更新；此前 32 个地区共 512 张商店图待送审前同步。 | [商店优化](../app-store-optimization.md) |
-| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已切换至 master 自动部署。构建 88 的 24 张 iPhone 展示图及六页本地检查通过，合入后自动部署并回读；此前构建 87 的 36 个线上地址已通过，见[构建 88](3.3.0-88-testflight.md) | [首次自动部署](website-20261217.md) · [历次运行](https://github.com/bitlap/iAssets/actions/workflows/website.yml) · [网站维护](../../site/README.md) |
+| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已切换至 master 自动部署。构建 88 的 24 张 iPhone 展示图及六页本地检查通过，合入后自动部署并回读，结果见 [PR #186](https://github.com/bitlap/iAssets/pull/186)；此前构建 87 的 36 个线上地址已通过，见[构建 88](3.3.0-88-testflight.md) | [首次自动部署](website-20261217.md) · [历次运行](https://github.com/bitlap/iAssets/actions/workflows/website.yml) · [网站维护](../../site/README.md) |
 | 年龄分级 | 3.1.0 问卷更正，已回读 13+ 覆盖。各设备与地区的最终分级以商店为准 | [本次核对](3.1.0-64-app-store.md) · [前次记录](3.0.0-55-age-rating.md) |
 | 待验证 | 真机安装和升级、多设备同步、真实行情、购买恢复、母语审校、美区外的商店展示 | [检查边界](3.2.0-72-app-store.md) |
 
