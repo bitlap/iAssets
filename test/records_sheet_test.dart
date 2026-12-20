@@ -438,8 +438,8 @@ void main() {
           expect(
             find.text(
               kind == StockRecordKind.operations
-                  ? StockConfig.recordsEmptyOpHint
-                  : StockConfig.recordsEmptyDivHint,
+                  ? StockConfig.recordsEmptyOp
+                  : StockConfig.recordsEmptyDiv,
             ),
             findsOneWidget,
           );

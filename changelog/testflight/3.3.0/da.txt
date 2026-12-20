@@ -1,4 +1,4 @@
-• Kontrollér den gratis prøvemåned i månedsplanen, fornyelsesprisen og udløbsdatoen. Efter mislykket gendannelse skal gammel prøveberettigelse fjernes. Kontrollér afstanden til knapper i korte bundpaneler, forhåndsvisning af ændringer og layout med åbent tastatur.
+• Vælg “Udbytteindtægter” i årsstatistikken og kontrollér registrerede betalinger for hele året, en måned og hvert positionsfilter. Demo og rigtige porteføljer skal fungere ens. Kontrollér afstanden til knapper i korte bundpaneler, forhåndsvisning af ændringer og layout med åbent tastatur.
 • Aktivér systemets iCloud-nøglering og test synkronisering og sletning af forbindelser og loginoplysninger mellem enheder. Eksporterede sikkerhedskopier indeholder ikke API-loginoplysninger.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.

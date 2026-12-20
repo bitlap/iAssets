@@ -1,4 +1,4 @@
-• Periksa uji coba gratis 1 bulan paket bulanan, harga perpanjangan dan masa berlaku. Kegagalan pemulihan harus menghapus kelayakan uji coba lama. Periksa jarak tombol pada panel bawah dengan sedikit konten, pratinjau perubahan, dan tata letak saat papan ketik terbuka.
+• Pilih “Pendapatan dividen” dalam statistik tahunan dan periksa pembayaran tercatat untuk setahun, per bulan, dan setiap filter posisi. Demo dan portofolio nyata harus berfungsi sama. Periksa jarak tombol pada panel bawah dengan sedikit konten, pratinjau perubahan, dan tata letak saat papan ketik terbuka.
 • Aktifkan Rantai Kunci iCloud sistem dan uji sinkronisasi serta penghapusan koneksi dan kredensial antarperangkat. Cadangan ekspor tidak menyertakan kredensial API.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.

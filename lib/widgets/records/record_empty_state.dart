@@ -6,14 +6,8 @@ import '../common/empty_state_widget.dart';
 class RecordEmptyState extends StatelessWidget {
   final IconData icon;
   final String title;
-  final String? subtitle;
 
-  const RecordEmptyState({
-    super.key,
-    required this.icon,
-    required this.title,
-    this.subtitle,
-  });
+  const RecordEmptyState({super.key, required this.icon, required this.title});
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -23,7 +17,7 @@ class RecordEmptyState extends StatelessWidget {
         constraints: BoxConstraints(
           minHeight: constraints.hasTightHeight ? constraints.maxHeight : 0,
         ),
-        child: EmptyStateWidget(icon: icon, title: title, subtitle: subtitle),
+        child: EmptyStateWidget(icon: icon, title: title),
       ),
     ),
   );

@@ -33,6 +33,9 @@ Widget host(Widget body, Brightness theme) => MaterialApp(
 
 Future<void> selectDividends(WidgetTester tester) async {
   expect(find.byType(AppFilterDropdown<PositionScope>), findsNothing);
+  expect(find.byKey(const ValueKey('annual-source')), findsNothing);
+  await tester.tap(find.byKey(const ValueKey('annual-filters')));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('annual-source')));
   await tester.pumpAndSettle();
   await tester.tap(find.text(L10n.t('incomeDividends')).last);

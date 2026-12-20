@@ -62,7 +62,10 @@ void main() {
       final gap =
           tester.getRect(find.byType(FilledButton)).top -
           tester.getRect(find.byKey(last)).bottom;
-      expect(gap, closeTo(AppFormSpacing.action + 1, .01));
+      expect(
+        gap,
+        closeTo(AppFormSpacing.bodyBottom + AppFormSpacing.action + 1, .01),
+      );
       tester.view.physicalSize = const Size(390, 1800);
       await tester.pumpAndSettle();
       expect(
@@ -101,7 +104,7 @@ void main() {
         final gap = tester.getRect(button).top - tester.getRect(field).bottom;
         expect(
           gap,
-          closeTo(AppFormSpacing.action + 1, .01),
+          closeTo(AppFormSpacing.bodyBottom + AppFormSpacing.action + 1, .01),
           reason: 'editing=$editing',
         );
         if (editing) {
@@ -117,7 +120,7 @@ void main() {
           final preview = tester.getRect(find.byType(ChangePreview));
           expect(
             tester.getRect(button).top - preview.bottom,
-            closeTo(AppFormSpacing.action + 1, .01),
+            closeTo(AppFormSpacing.bodyBottom + AppFormSpacing.action + 1, .01),
           );
           await tester.enterText(
             find.descendant(of: field, matching: find.byType(TextField)),

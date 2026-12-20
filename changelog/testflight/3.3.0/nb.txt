@@ -1,4 +1,4 @@
-• Kontroller den gratis prøvemåneden i månedsabonnementet, fornyelsesprisen og utløpsdatoen. Etter mislykket gjenoppretting skal gammel prøveberettigelse fjernes. Kontroller avstanden til knapper i korte bunnpaneler, forhåndsvisning av endringer og layout med åpent tastatur.
+• Velg “Utbytteinntekter” i årsstatistikken og kontroller registrerte betalinger for hele året, en måned og hvert posisjonsfilter. Demo og ekte porteføljer skal fungere likt. Kontroller avstanden til knapper i korte bunnpaneler, forhåndsvisning av endringer og layout med åpent tastatur.
 • Slå på systemets iCloud-nøkkelring og test synkronisering og sletting av tilkoblinger og påloggingsinformasjon mellom enheter. Eksporterte sikkerhetskopier inneholder ikke API-påloggingsinformasjon.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.

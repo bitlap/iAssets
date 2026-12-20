@@ -26,7 +26,6 @@ class OperationRecordsTab extends StatelessWidget {
       return RecordEmptyState(
         icon: Icons.receipt_long_outlined,
         title: StockConfig.recordsEmptyOp,
-        subtitle: StockConfig.recordsEmptyOpHint,
       );
     }
 

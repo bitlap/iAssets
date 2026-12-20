@@ -201,7 +201,6 @@ class _ClosedPositionsPageState extends State<ClosedPositionsPage> {
                     ? Icons.archive_outlined
                     : Icons.search_off_outlined,
                 title: L10n.t(all.isEmpty ? 'closedEmpty' : 'searchNotFound'),
-                subtitle: all.isEmpty ? L10n.t('closedLegacy') : null,
               ),
             )
           else ...[

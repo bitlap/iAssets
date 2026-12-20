@@ -16,6 +16,7 @@ import '../common/app_ui.dart';
 import '../common/app_borders.dart';
 import '../common/portfolio_panes.dart';
 import 'dividend_record_list.dart';
+import 'dividend_receipt_card.dart';
 import '../../utils/dividend_groups.dart';
 import 'dividend_header.dart';
 import 'dividend_filter_row.dart';
@@ -140,16 +141,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
 
   void _select(DividendGroup group) {
     setState(() => _selected = group.key);
-    _focusSelected();
   }
-
-  void _focusSelected() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (!mounted) return;
-    final target = _detail.currentContext;
-    if (target != null && target.mounted) {
-      revealVertically(target);
-    }
-  });
 
   Future<void> _handleRefresh() async {
     if (widget.onRefresh != null) {
@@ -180,6 +172,30 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
     final selected =
         items.where((i) => i.key == _selected).firstOrNull ?? items.firstOrNull;
     final total = _overview.totalAfterTaxDividends;
+    List<DividendReceiptAccount> accounts(DividendGroup group) {
+      final items = <String?, List<GlobalDividendStockItem>>{};
+      for (final item in group.items) {
+        (items[item.stock.institutionId] ??= []).add(item);
+      }
+      return [
+        for (final account in items.entries)
+          DividendReceiptAccount(
+            institutionId: account.key,
+            total: CurrencyUtil.formatMoney(
+              account.value.fold(
+                0.0,
+                (sum, item) => sum + item.totalAfterTaxDividends,
+              ),
+              group.currency,
+            ),
+            entries: [
+              for (final item in account.value)
+                for (final record in item.records) (item.stock, record),
+            ],
+          ),
+      ];
+    }
+
     final inset = widget.embedded
         ? FloatingBottomBar.contentInset(context)
         : 40.0;
@@ -213,13 +229,6 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
                 child: EmptyStateWidget(
                   icon: Icons.payments_outlined,
                   title: StockConfig.dividendOverviewEmpty,
-                  subtitle:
-                      _year == null &&
-                          _filterMarket == null &&
-                          _scope == PositionScope.all &&
-                          widget.stocks.isNotEmpty
-                      ? StockConfig.dividendOverviewEmptyHint
-                      : null,
                 ),
               ),
             ],
@@ -260,13 +269,25 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
             borderRadius: BorderRadius.circular(AppLayout.cardRadius),
           ),
           child: Column(
+            spacing: AppLayout.listItemGap,
             children: [
               for (final item in items)
-                DividendStockSection(
-                  key: ValueKey(item.key),
-                  item: item,
+                DividendReceiptCard(
+                  key: ValueKey((
+                    'global-dividend-receipts',
+                    item.key,
+                    _year,
+                    _filterMarket,
+                    _scope,
+                  )),
+                  stock: item.labelStock,
+                  total: CurrencyUtil.formatMoney(
+                    item.totalAfterTaxDividends,
+                    item.currency,
+                  ),
+                  accounts: accounts(item),
                   selected: item == selected,
-                  onTap: () => _select(item),
+                  onSelected: () => _select(item),
                 ),
             ],
           ),

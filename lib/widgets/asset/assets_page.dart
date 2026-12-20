@@ -988,7 +988,6 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     child: EmptyStateWidget(
                       icon: Icons.account_balance_wallet_outlined,
                       title: AssetConfig.emptyTitle,
-                      subtitle: AssetConfig.emptySubtitle,
                     ),
                   )
                 else

@@ -1,3 +1,5 @@
+import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
+
 import 'dart:io';
 
 import 'package:assets/l10n/l10n.dart';
@@ -189,21 +191,24 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      await t.tap(find.byType(DividendStockSection));
+      await t.tap(find.byType(DividendReceiptCard));
       await t.pumpAndSettle();
-      expect(find.byType(DividendAccountRow), findsNothing, reason: lang);
-      final list = find.byType(DividendRecordList);
+      expect(find.byType(DividendAccountRow), findsNWidgets(2), reason: lang);
+      final list = find.byType(DividendReceiptCard);
       expect(
-        find.text(DateFormat.yMMMd(L10n.intlLocale).format(now)),
+        find.descendant(
+          of: list,
+          matching: find.text(DateFormat.yMMMd(L10n.intlLocale).format(now)),
+        ),
         findsNWidgets(2),
         reason: lang,
       );
-      expect(find.text(L10n.t('analysisContribution')), findsOneWidget);
+      expect(t.widget<DividendReceiptCard>(list).recordCount, 2);
       final a = t.getRect(
-        find.descendant(of: list, matching: find.text(r'$2.37')).first,
+        find.descendant(of: list, matching: find.text(r'$2.37')).last,
       );
       final b = t.getRect(
-        find.descendant(of: list, matching: find.text(r'$9,870.00')),
+        find.descendant(of: list, matching: find.text(r'$9,870.00')).last,
       );
       expect(
         L10n.isRtl ? a.left : a.right,
@@ -242,32 +247,32 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      final rows = find.byType(DividendStockSection);
-      DividendStockDetails details() =>
-          t.widget(find.byType(DividendStockDetails));
+      final rows = find.byType(DividendReceiptCard);
+      DividendReceiptCard card(int index) => t.widget(rows.at(index));
       expect(rows, findsNWidgets(2));
-      expect(t.widget<DividendStockSection>(rows.first).item.symbol, a.symbol);
-      expect(details().item.totalAfterTaxDividends, 50);
-      expect(details().item.accountCount, 2);
-      expect(details().contribution, '55.56%');
+      expect(card(0).stock.symbol, a.symbol);
+      expect(card(0).total, r'$50.00');
+      expect(card(0).accounts, hasLength(2));
       expect(find.byType(DividendAccountRow), findsNothing);
       await t.tap(rows.first);
       await t.pumpAndSettle();
-      expect(find.byType(DividendAccountRow), findsNothing);
-      expect(details().item.recordCount, 2);
-      details().onHoldings!();
+      expect(find.byType(DividendAccountRow), findsNWidgets(2));
+      expect(card(0).recordCount, 2);
+      t
+          .widget<DividendStockDetails>(find.byType(DividendStockDetails))
+          .onHoldings!();
       expect(target, a.securityKey);
-      final list = t.widget<DividendRecordList>(
-        find.byType(DividendRecordList),
-      );
-      expect(list.records, hasLength(2));
-      expect(list.records.map((r) => r.id), containsAll([first.id, second.id]));
+      final records = card(0).accounts
+          .expand((account) => account.entries)
+          .map((entry) => entry.$2);
+      expect(records, hasLength(2));
+      expect(records.map((r) => r.id), containsAll([first.id, second.id]));
       await t.ensureVisible(rows.last);
       await t.pumpAndSettle();
       await t.tap(rows.last);
       await t.pumpAndSettle();
-      expect(details().item.symbol, c.symbol);
-      expect(details().item.recordCount, 1);
+      expect(card(1).stock.symbol, c.symbol);
+      expect(card(1).recordCount, 1);
       expect(t.takeException(), isNull);
     });
   }
@@ -332,7 +337,7 @@ void main() {
 
   for (final mode in Brightness.values) {
     for (final width in [393.0, 1194.0]) {
-      testWidgets('股息记录单栏与双栏、年份和选中股票联动 $mode $width', (t) async {
+      testWidgets('股息分组卡片在手机和平板支持年份、隐私和持仓跳转 $mode $width', (t) async {
         L10n.applyLanguage('zh');
         size(t, Size(width, 852));
         await t.pumpWidget(
@@ -373,25 +378,14 @@ void main() {
         expect(find.text('今年股息记录'), findsOneWidget);
         expect(find.text('2 只股票'), findsOneWidget);
         expect(find.byType(FilterPill), findsNothing);
-        final rows = find.byType(DividendStockSection);
-        final detail = find.byType(DividendStockDetails);
-        expect(t.widget<DividendStockSection>(rows.first).item.symbol, 'BBB');
-        expect(find.text('75.00%'), findsOneWidget);
-        if (width > 840) {
-          expect(t.getTopLeft(detail).dx, greaterThan(width / 2));
-          expect(t.getTopLeft(rows.first).dx, lessThan(width / 2));
-        } else {
-          expect(
-            t.getTopLeft(detail).dy,
-            greaterThan(t.getBottomLeft(rows.last).dy),
-          );
-        }
+        final rows = find.byType(DividendReceiptCard);
+        expect(t.widget<DividendReceiptCard>(rows.first).stock.symbol, 'BBB');
+        expect(t.widget<DividendReceiptCard>(rows.first).total, r'$30.00');
+        expect(find.byType(DividendAccountRow), findsNothing);
         await tap(rows.last);
-        expect(find.text('25.00%'), findsOneWidget);
-        expect(t.widget<DividendStockDetails>(detail).item.symbol, 'AAA');
+        expect(find.byType(DividendAccountRow), findsOneWidget);
         PrivacyService.instance.hideAmounts.value = true;
         await t.pumpAndSettle();
-        expect(find.text('25.00%'), findsNothing);
         expect(find.textContaining(r'$'), findsNothing);
         expect(find.textContaining('10股'), findsNothing);
         PrivacyService.instance.hideAmounts.value = false;
@@ -403,13 +397,14 @@ void main() {
         year(lastYear.year);
         await t.pumpAndSettle();
         expect(rows, findsOneWidget);
-        expect(find.text('100.00%'), findsOneWidget);
+        expect(t.widget<DividendReceiptCard>(rows.first).total, r'$50.00');
+        expect(find.byType(DividendAccountRow), findsNothing);
         year(null);
         await t.pumpAndSettle();
         expect(rows, findsNWidgets(2));
-        expect(t.widget<DividendStockDetails>(detail).item.recordCount, 2);
-        expect(find.text('66.67%'), findsOneWidget);
-        await tap(rows.last);
+        expect(t.widget<DividendReceiptCard>(rows.first).recordCount, 2);
+        expect(t.widget<DividendReceiptCard>(rows.first).total, r'$60.00');
+        await tap(rows.first);
         await tap(key('dividend-holdings'));
         expect(
           t
@@ -417,7 +412,7 @@ void main() {
               .selected,
           isTrue,
         );
-        expect(find.text('BBB company'), findsNWidgets(2));
+        expect(find.text('BBB company'), findsOneWidget);
         expect(t.takeException(), isNull);
         await t.pumpWidget(const SizedBox.shrink());
         await drainTestStorage(t);

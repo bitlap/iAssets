@@ -146,16 +146,17 @@ class AppFormSpacing {
   static const double section = 20;
   static const double inset = 20;
   static const double action = 12;
+  static const double bodyBottom = 8;
   static const bodyPadding = EdgeInsets.symmetric(
     horizontal: inset,
     vertical: action,
   );
-  // 有底栏时由底栏提供间距，正文不再重复添加底部留白。
+  // 正文与底栏分隔线保留少量间距，按钮上方的间距由底栏提供。
   static const bodyWithFooterPadding = EdgeInsets.fromLTRB(
     inset,
     action,
     inset,
-    0,
+    bodyBottom,
   );
   static const footerPadding = EdgeInsets.fromLTRB(inset, action, inset, inset);
 }

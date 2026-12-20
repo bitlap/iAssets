@@ -1,4 +1,4 @@
-• Check the monthly plan’s 1-month free trial, renewal price and expiry. Failed restores must clear stale trial eligibility. Check button spacing in short bottom sheets, change previews and keyboard handling.
+• Select “Dividend income” in annual statistics and check recorded payments for the full year, a month and each position filter. Demo and real portfolios should behave consistently. Check button spacing in short bottom sheets, change previews and keyboard handling.
 • Enable system iCloud Keychain and test connection and credential sync and removal across devices. Exported backups exclude API credentials.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.

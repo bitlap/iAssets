@@ -1,4 +1,4 @@
-• Aylık planın 1 aylık ücretsiz denemesini, yenileme fiyatını ve bitiş tarihini kontrol edin. Geri yükleme başarısız olursa eski deneme uygunluğu temizlenmelidir. Az içerikli alt panellerde düğme aralığını, değişiklik önizlemelerini ve klavye açıkken düzeni kontrol edin.
+• Yıllık istatistiklerde “Temettü geliri” seçin; yıl, ay ve her pozisyon filtresi için kayıtlı ödemeleri kontrol edin. Demo ve gerçek portföyler aynı şekilde çalışmalıdır. Az içerikli alt panellerde düğme aralığını, değişiklik önizlemelerini ve klavye açıkken düzeni kontrol edin.
 • Sistemde iCloud Anahtar Zinciri’ni açın; aygıtlar arasında bağlantı ve kimlik bilgisi eşzamanlamasını ve silmeyi test edin. Dışa aktarılan yedekler API kimlik bilgilerini içermez.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.

@@ -75,6 +75,13 @@ void main() {
           // 空状态可能先于文件读取出现；排空事务后再验证，避免旧测试留下锁等待。
           await drainTestStorage(tester);
           expect(find.byType(EmptyStateWidget), findsOneWidget);
+          expect(
+            find.descendant(
+              of: find.byType(EmptyStateWidget),
+              matching: find.byType(Text),
+            ),
+            findsOneWidget,
+          );
           final row = find.descendant(
             of: find.byType(EmptyStateWidget),
             matching: find.byType(Row),
