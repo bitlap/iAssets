@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:intl/intl.dart' show DateFormat;
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -26,7 +28,7 @@ void main() {
       t.view.devicePixelRatio = 1;
       t.view.physicalSize = const Size(390, 1400);
       addTearDown(t.view.reset);
-      final a = stock(custom: true).openIn('IBKR');
+      final a = stock(custom: true, shares: 0).openIn('IBKR');
       final b = stock(custom: true).openIn('FUTU');
       final first = dividend().copyWith(receivedAmount: 2.37);
       final second = dividend().copyWith(receivedAmount: 0);
@@ -70,6 +72,26 @@ void main() {
           find.descendant(of: detail, matching: find.text(value)),
           findsOneWidget,
         );
+        final status = find.descendant(
+          of: detail,
+          matching: find.text(L10n.t('closedScope')),
+        );
+        if (row.id == third.id) {
+          expect(status, findsNothing);
+        } else {
+          final date = find.descendant(
+            of: detail,
+            matching: find.text(
+              DateFormat.yMMMd(L10n.intlLocale).format(row.date),
+            ),
+          );
+          expect(date, findsOneWidget);
+          expect(status, findsOneWidget);
+          expect(
+            t.getTopLeft(status).dy,
+            greaterThanOrEqualTo(t.getBottomLeft(date).dy),
+          );
+        }
       }
       for (final label in [
         'dividendEditSharesLabel',

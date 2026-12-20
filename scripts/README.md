@@ -183,4 +183,4 @@ python3 scripts/install_app_store_images.py --source output/aso-source --rendere
 
 App Store截图设备组必须与平台必需规格一致，不能只核对像素：当前手机使用 `APP_IPHONE_61`，13英寸iPad使用 `APP_IPAD_PRO_3GEN_129`，不能误用旧 `APP_IPAD_PRO_129`。上传后分别回读设备组类型、八张顺序和COMPLETE，再执行送审校验；平台规格变化时以Apple当时要求为准。
 
-年度统计与股息记录的股票分组预览使用独立的 `iAssets Group Card Preview` 模拟器，避免与其他 UI 任务复用设备。命令 `python3 scripts/capture_dividend_groups.py --device <UUID> --output output/dividend-group-review` 采集两页的折叠、展开、筛选和统计共九张原图。示例数据固定种子，当前年每个账户保留一笔已登记记录，历史年度保留用于展示同比；此配置仅用于截图测试，不用于发布包。原生 XCTest 可能留下系统通知弹窗，布局采集前冷启动该专用模拟器；截图用例隔离通知通道，不代表系统授权流程已验证。
+年度统计与股息记录的股票分组预览使用独立的 `iAssets Group Card Preview` 模拟器，避免与其他 UI 任务复用设备。命令 `python3 scripts/capture_dividend_groups.py --device <UUID> --output output/dividend-group-review` 采集两页的折叠、展开、筛选和年度统计共八张原图。示例数据固定种子，当前年每个账户保留一笔已登记记录，历史年度保留用于展示同比；此配置仅用于截图测试，不用于发布包。原生 XCTest 可能留下系统通知弹窗，布局采集前冷启动该专用模拟器；截图用例隔离通知通道，不代表系统授权流程已验证。

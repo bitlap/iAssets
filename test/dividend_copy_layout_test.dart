@@ -220,7 +220,7 @@ void main() {
   });
 
   for (final width in [360.0, 1024.0]) {
-    testWidgets('股息记录按合计排序，同股跨账户合并统计并同步明细、贡献和持仓跳转 $width', (t) async {
+    testWidgets('股息记录按合计排序，同股跨账户展开明细与持仓跳转且不重复统计 $width', (t) async {
       L10n.applyLanguage('zh');
       size(t, Size(width, 950));
       final a = stock().openIn('IBKR'),
@@ -258,9 +258,9 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byType(DividendAccountRow), findsNWidgets(2));
       expect(card(0).recordCount, 2);
-      t
-          .widget<DividendStockDetails>(find.byType(DividendStockDetails))
-          .onHoldings!();
+      expect(find.byType(DividendStockDetails), findsNothing);
+      expect(find.byType(DividendRecordList), findsNothing);
+      card(0).onHoldings!();
       expect(target, a.securityKey);
       final records = card(0).accounts
           .expand((account) => account.entries)

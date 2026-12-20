@@ -1688,7 +1688,7 @@ class AnalysisPageState extends State<AnalysisPage>
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppLayout.sectionGap,
+      spacing: AppLayout.listItemGap,
       children: [
         Semantics(
           expanded: _annualFiltersExpanded,
@@ -1698,8 +1698,10 @@ class AnalysisPageState extends State<AnalysisPage>
             onTap: () => setState(
               () => _annualFiltersExpanded = !_annualFiltersExpanded,
             ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: AppLayout.listItemGap,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,5 +1,3 @@
-import 'package:assets/widgets/dividend/dividend_stock_section.dart';
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -187,24 +185,5 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('dividend-filters')));
     await tester.pumpAndSettle();
     await card('records-group');
-    final statistics = find.byType(DividendStockDetails);
-    final views = tester
-        .stateList<ScrollableState>(
-          find.byWidgetPredicate(
-            (w) =>
-                w is Scrollable &&
-                axisDirectionToAxis(w.axisDirection) == Axis.vertical,
-          ),
-        )
-        .toList();
-    for (var i = 0; i < 40 && statistics.evaluate().isEmpty; i++) {
-      final p = views.last.position;
-      p.jumpTo((p.pixels + 220).clamp(p.minScrollExtent, p.maxScrollExtent));
-      await tester.pumpAndSettle();
-    }
-    expect(statistics, findsOneWidget);
-    revealVertically(tester.element(statistics));
-    await tester.pumpAndSettle();
-    await capture('records-statistics');
   });
 }

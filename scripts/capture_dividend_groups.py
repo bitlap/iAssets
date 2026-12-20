@@ -33,13 +33,13 @@ def main():
     ], root, args.device, output)
     names = [item['name'] for item in captures]
     expected = {f'{page}-group-{state}' for page in ('annual', 'records')
-                for state in ('collapsed', 'expanded')} | {'annual-filters-collapsed', 'annual-overview', 'annual-statistics', 'records-filters', 'records-statistics'}
+                for state in ('collapsed', 'expanded')} | {'annual-filters-collapsed', 'annual-overview', 'annual-statistics', 'records-filters'}
     (output / 'captures.json').write_text(json.dumps(
         {'exitCode': code, 'device': args.device, 'names': names}, indent=2) + '\n')
     if code:
         return code
     if set(names) != expected:
-        raise RuntimeError('年度统计与股息记录的卡片与筛选统计的九个采集状态不完整')
+        raise RuntimeError('年度统计与股息记录的卡片与筛选统计的八个采集状态不完整')
     return 0
 
 

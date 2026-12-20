@@ -52,8 +52,6 @@ class DividendReceiptCard extends StatefulWidget {
   final List<DividendReceiptAccount> accounts;
   final void Function(StockModel, DividendRecord)? onRecordTap;
   final VoidCallback? onHoldings;
-  final VoidCallback? onSelected;
-  final bool selected;
   const DividendReceiptCard({
     super.key,
     required this.stock,
@@ -61,8 +59,6 @@ class DividendReceiptCard extends StatefulWidget {
     required this.accounts,
     this.onRecordTap,
     this.onHoldings,
-    this.onSelected,
-    this.selected = false,
   });
   int get recordCount =>
       accounts.fold(0, (n, account) => n + account.entries.length);
@@ -102,13 +98,7 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
     return Container(
       decoration: BoxDecoration(
         borderRadius: radius,
-        border: Border.fromBorderSide(
-          AppBorders.side(
-            color: widget.selected
-                ? AppColors.accent.withValues(alpha: .55)
-                : AppColors.border,
-          ),
-        ),
+        border: Border.fromBorderSide(AppBorders.side()),
         color: AppColors.surface,
       ),
       child: Column(
@@ -118,7 +108,6 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
           Semantics(
             button: true,
             expanded: _expanded,
-            selected: widget.selected,
             child: InkWell(
               key: ValueKey(
                 'dividend-receipt-toggle-${widget.stock.securityKey}',
@@ -126,7 +115,6 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
               borderRadius: radius,
               onTap: () {
                 setState(() => _expanded = !_expanded);
-                widget.onSelected?.call();
               },
               child: Padding(
                 padding: const EdgeInsets.all(12),
@@ -178,7 +166,7 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 8,
+                spacing: AppLayout.listItemGap,
                 children: [
                   for (final account in widget.accounts)
                     DividendAccounts(
@@ -222,6 +210,12 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
                       child: TextButton(
                         key: const ValueKey('dividend-holdings'),
                         onPressed: widget.onHoldings,
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(44, 0),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          textStyle: TextStyles.body13Bold,
+                        ),
                         child: Text(L10n.t('dividendViewHoldings')),
                       ),
                     ),
@@ -251,9 +245,16 @@ class _DividendReceiptRow extends StatelessWidget {
             spacing: 8,
             children: [
               Expanded(
-                child: Text(
-                  '${DateFormat.yMMMd(L10n.intlLocale).format(row.date)}${entry.$1.shares <= 0 ? ' · ${L10n.t('closedScope')}' : ''}',
-                  style: TextStyles.body13Grey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      DateFormat.yMMMd(L10n.intlLocale).format(row.date),
+                      style: TextStyles.body13Grey,
+                    ),
+                    if (entry.$1.shares <= 0)
+                      Text(L10n.t('closedScope'), style: TextStyles.caption),
+                  ],
                 ),
               ),
               Expanded(

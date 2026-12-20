@@ -51,7 +51,7 @@ class _DividendHeaderState extends State<DividendHeader> {
         .length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppLayout.sectionGap,
+      spacing: AppLayout.listItemGap,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -61,8 +61,10 @@ class _DividendHeaderState extends State<DividendHeader> {
             child: InkWell(
               key: const ValueKey('dividend-filters'),
               onTap: () => setState(() => expanded = !expanded),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 44),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: AppLayout.listItemGap,
+                ),
                 child: Row(
                   spacing: 8,
                   children: [
