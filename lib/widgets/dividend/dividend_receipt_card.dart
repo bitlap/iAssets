@@ -52,6 +52,10 @@ class DividendReceiptCard extends StatefulWidget {
   final List<DividendReceiptAccount> accounts;
   final void Function(StockModel, DividendRecord)? onRecordTap;
   final VoidCallback? onHoldings;
+  // 宽屏由页面控制选中项，账户内容显示在右栏。
+  final bool? expanded;
+  final ValueChanged<bool>? onExpansionChanged;
+  final bool showDetails;
   const DividendReceiptCard({
     super.key,
     required this.stock,
@@ -59,6 +63,9 @@ class DividendReceiptCard extends StatefulWidget {
     required this.accounts,
     this.onRecordTap,
     this.onHoldings,
+    this.expanded,
+    this.onExpansionChanged,
+    this.showDetails = true,
   });
   int get recordCount =>
       accounts.fold(0, (n, account) => n + account.entries.length);
@@ -67,7 +74,8 @@ class DividendReceiptCard extends StatefulWidget {
 }
 
 class _DividendReceiptCardState extends State<DividendReceiptCard> {
-  bool _expanded = false;
+  bool _localExpanded = false;
+  bool get _expanded => widget.expanded ?? _localExpanded;
   String count(int n) {
     final label = L10n.t('incomeEntryCount');
     return label == '{n}'
@@ -98,7 +106,11 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
     return Container(
       decoration: BoxDecoration(
         borderRadius: radius,
-        border: Border.fromBorderSide(AppBorders.side()),
+        border: Border.fromBorderSide(
+          AppBorders.side(
+            color: _expanded && !widget.showDetails ? AppColors.accent : null,
+          ),
+        ),
         color: AppColors.surface,
       ),
       child: Column(
@@ -114,7 +126,13 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
               ),
               borderRadius: radius,
               onTap: () {
-                setState(() => _expanded = !_expanded);
+                final expanded = !_expanded;
+                final onChanged = widget.onExpansionChanged;
+                if (onChanged != null) {
+                  onChanged(expanded);
+                } else {
+                  setState(() => _localExpanded = expanded);
+                }
               },
               child: Padding(
                 padding: const EdgeInsets.all(12),
@@ -161,7 +179,7 @@ class _DividendReceiptCardState extends State<DividendReceiptCard> {
               ),
             ),
           ),
-          if (_expanded)
+          if (_expanded && widget.showDetails)
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               child: Column(

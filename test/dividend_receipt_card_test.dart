@@ -22,6 +22,76 @@ void main() {
     L10n.applyLanguage('zh');
     PrivacyService.instance.hideAmounts.value = false;
   });
+  for (final (width, scale, split) in [
+    (1024.0, 1.0, true),
+    (700.0, 1.0, false),
+    (1024.0, 2.0, false),
+  ]) {
+    testWidgets('股息点选在宽屏右栏显示，窄窗口和大字号原地展开 $width/$scale', (t) async {
+      L10n.applyLanguage('zh');
+      t.view.devicePixelRatio = 1;
+      t.view.physicalSize = Size(width, 1400);
+      t.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(t.view.reset);
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      final a = stock(custom: true).openIn('IBKR');
+      final b = stock(symbol: 'OTHER', custom: true).openIn('FUTU');
+      final first = dividend().copyWith(receivedAmount: 2.37);
+      final second = dividend().copyWith(receivedAmount: 1.20);
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.data(Brightness.light),
+          home: Scaffold(
+            body: GlobalDividendPage(
+              embedded: true,
+              stocks: [a, b],
+              operationRecords: const {},
+              dividendRecords: {
+                a.positionKey: [first],
+                b.positionKey: [second],
+              },
+              selectedCurrency: 'USD',
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      final panes = find.byKey(const ValueKey('portfolio-split'));
+      expect(panes, findsNothing);
+      Finder toggle(String key) =>
+          find.byKey(ValueKey('dividend-receipt-toggle-$key')).first;
+      await t.tap(toggle(a.securityKey));
+      await t.pumpAndSettle();
+      expect(panes, split ? findsOneWidget : findsNothing);
+      final entry = find.byKey(ValueKey('dividend-receipt-${first.id}'));
+      expect(entry, findsOneWidget);
+      if (split) {
+        expect(t.getTopLeft(entry).dx, greaterThan(width / 2));
+        expect(t.getTopLeft(toggle(a.securityKey)).dx, lessThan(width / 2));
+        // 右栏只切换所选股票，不能遗留前一只股票的账户或记录。
+        await t.tap(toggle(b.securityKey));
+        await t.pumpAndSettle();
+        expect(entry, findsNothing);
+        final next = find.byKey(ValueKey('dividend-receipt-${second.id}'));
+        expect(next, findsOneWidget);
+        expect(t.getTopLeft(next).dx, greaterThan(width / 2));
+        await t.tap(next);
+        await t.pumpAndSettle();
+        final sheet = t.widget<DividendRecordSheet>(
+          find.byType(DividendRecordSheet),
+        );
+        expect(sheet.stock.positionKey, b.positionKey);
+        expect(sheet.record.id, second.id);
+        await t.tap(find.byIcon(Icons.close).last);
+        await t.pumpAndSettle();
+        await t.tap(toggle(b.securityKey));
+        await t.pumpAndSettle();
+        expect(panes, findsNothing);
+        expect(find.byType(DividendAccountRow), findsNothing);
+      }
+      expect(t.takeException(), isNull);
+    });
+  }
   for (final mode in Brightness.values) {
     testWidgets('同代码多账户默认折叠，汇总笔数与实际税后到账，展开保留账户与零值 $mode', (t) async {
       L10n.applyLanguage('zh');

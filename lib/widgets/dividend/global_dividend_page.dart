@@ -60,6 +60,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
   int? _year;
   String? _filterMarket;
   PositionScope _scope = PositionScope.all;
+  DividendSecurity? _selectedSecurity;
   late GlobalDividendOverview _overview;
 
   @override
@@ -126,6 +127,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
 
   void _applyFilters(int? year, String? market, PositionScope scope) {
     setState(() {
+      _selectedSecurity = null;
       _year = year;
       _filterMarket = market;
       _scope = scope;
@@ -208,50 +210,78 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
       scope: _scope,
       onFilter: _applyFilters,
     );
-    final body = PortfolioPanes(
-      onRefresh: _handleRefresh,
-      slivers: [
-        SliverToBoxAdapter(child: header),
-        if (items.isEmpty)
-          SliverEmptyState(
-            bottomInset: inset,
-            child: EmptyStateWidget(
-              icon: Icons.payments_outlined,
-              title: StockConfig.dividendOverviewEmpty,
-            ),
-          )
-        else ...[
-          const SliverToBoxAdapter(child: gap),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: padding,
-              child: Column(
-                spacing: AppLayout.listItemGap,
-                children: [
-                  for (final item in items)
-                    DividendReceiptCard(
-                      key: ValueKey((
-                        'global-dividend-receipts',
-                        item.key,
-                        _year,
-                        _filterMarket,
-                        _scope,
-                      )),
-                      stock: item.labelStock,
-                      total: CurrencyUtil.formatMoney(
-                        item.totalAfterTaxDividends,
-                        item.currency,
-                      ),
-                      accounts: accounts(item),
-                      onHoldings: holdings(item),
-                    ),
-                ],
+    final body = LayoutBuilder(
+      builder: (context, box) {
+        final wide = PortfolioPanes.fits(context, box);
+        DividendGroup? selected;
+        for (final item in items) {
+          if (item.key == _selectedSecurity) selected = item;
+        }
+        Widget card(DividendGroup item, {bool detail = false}) =>
+            DividendReceiptCard(
+              key: ValueKey((
+                detail ? 'global-dividend-detail' : 'global-dividend-receipts',
+                item.key,
+                _year,
+                _filterMarket,
+                _scope,
+              )),
+              stock: item.labelStock,
+              total: CurrencyUtil.formatMoney(
+                item.totalAfterTaxDividends,
+                item.currency,
               ),
-            ),
-          ),
-          bottom,
-        ],
-      ],
+              accounts: accounts(item),
+              onHoldings: holdings(item),
+              expanded: wide ? detail || item.key == selected?.key : null,
+              showDetails: !wide || detail,
+              onExpansionChanged: wide
+                  ? (expanded) => setState(() {
+                      _selectedSecurity = expanded ? item.key : null;
+                    })
+                  : null,
+            );
+        return PortfolioPanes(
+          onRefresh: _handleRefresh,
+          slivers: [
+            SliverToBoxAdapter(child: header),
+            if (items.isEmpty)
+              SliverEmptyState(
+                bottomInset: inset,
+                child: EmptyStateWidget(
+                  icon: Icons.payments_outlined,
+                  title: StockConfig.dividendOverviewEmpty,
+                ),
+              )
+            else ...[
+              const SliverToBoxAdapter(child: gap),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: padding,
+                  child: Column(
+                    spacing: AppLayout.listItemGap,
+                    children: [for (final item in items) card(item)],
+                  ),
+                ),
+              ),
+              bottom,
+            ],
+          ],
+          // 与其他分析页共用窗口及字号断点；只在点选后显示右栏。
+          details: wide && selected != null
+              ? [
+                  SliverPadding(
+                    padding: padding,
+                    sliver: SliverToBoxAdapter(
+                      child: card(selected, detail: true),
+                    ),
+                  ),
+                  bottom,
+                ]
+              : null,
+          detailKey: ValueKey(('dividend-detail-pane', selected?.key)),
+        );
+      },
     );
     if (widget.embedded) return body;
     return Scaffold(
