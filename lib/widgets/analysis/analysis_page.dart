@@ -1679,7 +1679,7 @@ class AnalysisPageState extends State<AnalysisPage>
 
   Widget _annualFilters(List<int> years, bool wide) {
     final title = _year == DateTime.now().year
-        ? L10n.t('analysisAnnual')
+        ? L10n.t('incomeThisYearTitle')
         : '${L10n.t('analysisAnnual')} · ${_yearLabel(_year)}';
     final filters = [
       if (_annualSource != IncomeSource.all) _annualSource.label,

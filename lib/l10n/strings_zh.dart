@@ -27,6 +27,7 @@ const Map<String, String> stringsZh = {
   "incomeEntryCount": "{n} 笔",
   "incomeExpectedInterest": "预计利息",
   "incomeThisYear": "今年已到账",
+  "incomeThisYearTitle": "今年收入",
   "analysisAnnualReceived": "年度已到账",
   "incomeYoY": "同比",
   "incomeYoYChange": "同比变化",
@@ -233,8 +234,7 @@ const Map<String, String> stringsZh = {
   'sectionOther': '其他',
   'syncSettingsLabel': 'iCloud 同步',
   'syncItemSettings': '设置',
-  "syncScope":
-      "隐私设置和到期提醒仅保存在本机。交易所凭证保存在系统钥匙串，是否跨设备同步由系统 iCloud 钥匙串设置控制，不受此开关影响。",
+  "syncScope": "隐私与提醒仅存本机，凭证同步由系统钥匙串控制。",
   'syncPrivacyNote': '关闭同步后，资产数据仅保存在本机。开发者服务器不保存您的资产数据。',
   'sortLabel': '默认排序',
   'sortByProfit': '按盈亏',
@@ -499,7 +499,7 @@ const Map<String, String> stringsZh = {
   'profitRange360d': '360天',
 
   // 全局股息页
-  "dividendThisYear": "今年股息记录",
+  "dividendThisYear": "今年股息",
   "dividendViewHoldings": "查看持仓分析",
   "dividendNetPerShare": "每股税后股息",
   "dividendStockCount": "{n} 只股票",

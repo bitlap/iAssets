@@ -378,9 +378,7 @@ void main() {
         expect(
           find.descendant(
             of: key('dividend-filters'),
-            matching: find.text(
-              DateFormat.y(L10n.intlLocale).format(DateTime(now.year)),
-            ),
+            matching: find.text(L10n.t('dividendThisYear')),
           ),
           findsOneWidget,
         );

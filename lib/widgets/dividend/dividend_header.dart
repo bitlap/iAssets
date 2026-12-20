@@ -38,7 +38,9 @@ class _DividendHeaderState extends State<DividendHeader> {
   Widget build(BuildContext context) {
     final year = widget.year;
     final format = DateFormat.y(L10n.intlLocale);
-    final title = year == null
+    final title = year == DateTime.now().year
+        ? L10n.t('dividendThisYear')
+        : year == null
         ? L10n.t('activityAllTime')
         : format.format(DateTime(year));
     final filters = [

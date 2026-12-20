@@ -836,7 +836,7 @@ void main() {
       expect(
         find.descendant(
           of: filterHeader,
-          matching: find.text(L10n.t('analysisAnnual')),
+          matching: find.text(L10n.t('incomeThisYearTitle')),
         ),
         findsOneWidget,
       );
