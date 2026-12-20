@@ -1,5 +1,5 @@
-• Beralih akun untuk saham yang sama, buka dividen gabungan dan filter pendapatan mendatang atau yang perlu diperiksa. Keluar dari Analisis lalu kembali untuk memeriksa filter direset dan tab saat ini tetap dipilih.
-• Impor cadangan uji dengan perubahan akun dan riwayat tanpa posisi terkait. Pastikan posisi valid dan tertutup tetap ada, catatan tak terkait dilewati, serta kedua halaman catatan dan waktu pada detail tampil benar di iPhone dan iPad.
+• Periksa detail pembayaran dari kartu pendapatan yang diterima dan simulasi perubahan dividen yang dimulai dari 0%.
+• Periksa gabungan dividen antar akun, daftar dividen kepemilikan, serta kartu dan tampilan kosong di iPhone dan iPad.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

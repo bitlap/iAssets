@@ -1,5 +1,5 @@
-• Switch accounts for the same stock, expand grouped dividends and filter upcoming or pending income. Leave Analysis and return to check that filters reset while the current tab stays selected.
-• Import a test backup with account changes and history no longer linked to a position. Check that valid holdings and closed positions remain, unlinked records are skipped, and both record pages and detail times display correctly on iPhone and iPad.
+• Check payout details from received income cards and the dividend scenario starting at 0%.
+• Check dividends combined across accounts, the holding dividend list, and cards and empty states on iPhone and iPad.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

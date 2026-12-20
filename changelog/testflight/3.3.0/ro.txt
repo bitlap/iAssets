@@ -1,5 +1,5 @@
-• Schimbați conturile pentru aceeași acțiune, extindeți dividendele grupate și filtrați veniturile viitoare sau de verificat. Ieșiți din Analiză și reveniți pentru a verifica resetarea filtrelor și păstrarea filei curente.
-• Importați o copie de test cu modificări de cont și istoric fără o poziție asociată. Verificați păstrarea pozițiilor valide și închise, omiterea înregistrărilor neasociate și afișarea ambelor pagini de istoric și a orelor din detalii pe iPhone și iPad.
+• Verificați detaliile plăților din veniturile încasate și simularea modificării dividendelor, pornind de la 0%.
+• Verificați dividendele cumulate între conturi, lista și cardurile și stările goale pe iPhone și iPad.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

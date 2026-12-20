@@ -1,5 +1,5 @@
-• Cambia de cuenta para la misma acción, despliega los dividendos agrupados y filtra los ingresos próximos o pendientes de revisión. Sal de Análisis y vuelve para comprobar que los filtros se restablecen y se mantiene la pestaña.
-• Importa una copia de prueba con cambios de cuenta e historial sin posición asociada. Comprueba que se conservan las posiciones válidas y cerradas, se omiten los registros sin vincular y ambas páginas de registros y las horas del detalle se ven bien en iPhone y iPad.
+• Comprueba los detalles de los ingresos recibidos y la simulación de dividendos que comienza en 0 %.
+• Revisa los dividendos sumados entre cuentas, su lista y las tarjetas y vistas vacías en iPhone y iPad.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

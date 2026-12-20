@@ -1,5 +1,5 @@
-• Mude de conta para a mesma ação, expanda os dividendos agrupados e filtre rendimentos futuros ou a verificar. Saia da Análise e regresse para verificar se os filtros são repostos e o separador atual se mantém.
-• Importe uma cópia de teste com alterações de conta e histórico sem posição associada. Confirme que as posições válidas e encerradas são preservadas, os registos sem ligação são ignorados e as duas páginas de registos e horas nos detalhes aparecem corretamente no iPhone e iPad.
+• Verifique os detalhes dos pagamentos recebidos e a simulação da variação dos dividendos iniciada em 0%.
+• Confira os dividendos agregados entre contas, a lista e os cartões e estados vazios no iPhone e iPad.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

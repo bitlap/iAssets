@@ -1,5 +1,5 @@
-• Bytt konto for samme aksje, utvid samlede utbytter og filtrer kommende inntekter eller inntekter til kontroll. Gå ut av analysen og tilbake for å kontrollere at filtrene nullstilles mens gjeldende fane beholdes.
-• Importer en testkopi med kontoendringer og historikk uten tilknyttet posisjon. Kontroller at gyldige og lukkede posisjoner beholdes, løse poster hoppes over, og begge historikksidene samt tidene i detaljene vises riktig på iPhone og iPad.
+• Kontroller utbetalingsdetaljer for mottatt inntekt og simulering av utbytteendring som starter på 0 %.
+• Kontroller samlet utbytte på tvers av kontoer, utbyttelisten samt kort og tomme visninger på iPhone og iPad.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

@@ -1,5 +1,5 @@
-• Växla konto för samma aktie, öppna grupperade utdelningar och filtrera kommande inkomster eller inkomster att kontrollera. Lämna analysen och återvänd för att kontrollera att filtren återställs och aktuell flik behålls.
-• Importera en testkopia med kontoändringar och historik utan kopplad position. Kontrollera att giltiga och stängda positioner bevaras, lösa poster hoppas över samt att båda historiksidorna och tiderna i detaljerna visas rätt på iPhone och iPad.
+• Kontrollera betalningsdetaljer för mottagna inkomster och simuleringen av utdelningsförändring som börjar på 0 %.
+• Kontrollera sammanlagda utdelningar över konton, utdelningslistan samt kort och tomma vyer på iPhone och iPad.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 
