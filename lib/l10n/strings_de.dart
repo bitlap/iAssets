@@ -262,7 +262,7 @@ const Map<String, String> stringsDe = {
   "syncSettingsLabel": "iCloud-Synchronisierung",
   "syncItemSettings": "Einstellungen",
   "syncScope":
-      "Datenschutzeinstellungen und Fälligkeitserinnerungen bleiben auf diesem Gerät. Börsenzugangsdaten werden separat über den iCloud-Schlüsselbund des Systems synchronisiert.",
+      "Datenschutzeinstellungen und Fälligkeitserinnerungen bleiben auf diesem Gerät. Börsenzugangsdaten werden im Schlüsselbund des Systems gespeichert. Ihre Synchronisierung zwischen Geräten wird über die Systemeinstellungen für den iCloud-Schlüsselbund gesteuert, unabhängig von diesem Schalter.",
   "syncPrivacyNote":
       "Ohne Synchronisierung bleiben Vermögensdaten auf diesem Gerät. Die Server des Entwicklers speichern sie nicht.",
   "sortLabel": "Standardsortierung",
@@ -941,6 +941,12 @@ const Map<String, String> stringsDe = {
   "proLifetimeDetail":
       "Eine Zahlung. Lebenslanger Zugriff. Keine Verlängerung.",
   "proRecommended": "Empfohlen",
+  "proFreeTrialMonth": "1 Monat kostenlos",
+  "proStartTrial": "Kostenlos testen",
+  "proTrialBilling":
+      "1 Monat kostenlos, danach {price}/Monat. Automatische Verlängerung.",
+  "proRenewsAt": "Nächste Verlängerung: {date}",
+  "proAccessUntil": "Zugriff bis {date}",
   "proMonthlyBilling": "{price} pro Monat · Automatische Verlängerung",
   "proYearlyBilling": "{price} pro Jahr · Automatische Verlängerung",
   "proLifetimeBilling": "{price} einmalig · Keine automatische Verlängerung",

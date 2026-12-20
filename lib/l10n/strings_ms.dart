@@ -258,7 +258,7 @@ const Map<String, String> stringsMs = {
   "syncSettingsLabel": "iCloud segerak",
   "syncItemSettings": "tetapan",
   "syncScope":
-      "Tetapan privasi dan peringatan matang kekal pada peranti ini. Bukti kelayakan bursa disegerakkan secara berasingan melalui Rantai Kunci iCloud sistem.",
+      "Tetapan privasi dan peringatan matang kekal pada peranti ini. Bukti kelayakan bursa disimpan dalam Rantai Kunci sistem. Penyegerakannya antara peranti dikawal oleh tetapan Rantai Kunci iCloud sistem, tanpa bergantung pada suis ini.",
   "syncPrivacyNote":
       "Tanpa penyegerakan, data aset disimpan pada peranti ini sahaja. Pelayan pembangun tidak menyimpannya.",
   "sortLabel": "Isih Lalai",
@@ -920,6 +920,12 @@ const Map<String, String> stringsMs = {
       "Dibaharui setiap tahun. Dibina untuk jangka masa panjang.",
   "proLifetimeDetail": "Satu bayaran. Akses seumur hidup. Tiada pembaharuan.",
   "proRecommended": "Disyorkan",
+  "proFreeTrialMonth": "Percuma 1 bulan",
+  "proStartTrial": "Mulakan percubaan percuma",
+  "proTrialBilling":
+      "Percuma 1 bulan, kemudian {price}/bulan. Diperbaharui secara automatik.",
+  "proRenewsAt": "Pembaharuan seterusnya: {date}",
+  "proAccessUntil": "Akses sehingga {date}",
   "proMonthlyBilling": "{price} sebulan · Autobaharui",
   "proYearlyBilling": "{price} setahun · Pembaharuan automatik",
   "proLifetimeBilling": "{price} sekali · Tiada pembaharuan automatik",

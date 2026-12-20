@@ -257,7 +257,7 @@ const Map<String, String> stringsDa = {
   "syncSettingsLabel": "iCloud synkronisering",
   "syncItemSettings": "Indstillinger",
   "syncScope":
-      "Privatlivsindstillinger og påmindelser om forfald bliver på denne enhed. Børsens loginoplysninger synkroniseres separat via systemets iCloud-nøglering.",
+      "Privatlivsindstillinger og påmindelser om forfald bliver på denne enhed. Børsens loginoplysninger gemmes i systemets nøglering. Synkronisering mellem enheder styres af systemets indstillinger for iCloud-nøglering, uafhængigt af denne kontakt.",
   "syncPrivacyNote":
       "Uden synkronisering gemmes aktivdata kun på denne enhed. Udviklerens servere gemmer dem ikke.",
   "sortLabel": "Standard sortering",
@@ -918,6 +918,12 @@ const Map<String, String> stringsDa = {
   "proYearlyDetail": "Fornyes årligt. Bygget til lang sigt.",
   "proLifetimeDetail": "Én betaling. Livsvarig adgang. Ingen fornyelse.",
   "proRecommended": "Anbefales",
+  "proFreeTrialMonth": "1 måned gratis",
+  "proStartTrial": "Start gratis prøveperiode",
+  "proTrialBilling":
+      "1 måned gratis, derefter {price}/måned. Fornyes automatisk.",
+  "proRenewsAt": "Næste fornyelse: {date}",
+  "proAccessUntil": "Adgang indtil {date}",
   "proMonthlyBilling": "{price} om måneden · Automatisk fornyelse",
   "proYearlyBilling": "{price} om året · Automatisk fornyelse",
   "proLifetimeBilling": "{price} én gang · Ingen automatisk fornyelse",

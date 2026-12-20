@@ -22,7 +22,7 @@ Privacy and security
 
 Made for iPhone and iPad
 • Use Dark Mode and check your totals with Home Screen and Lock Screen widgets.
-• Start for free. Pro adds unlimited stocks and manual asset entries, read-only crypto tracking and custom stocks. Choose a subscription or a one-time lifetime purchase.
+• Start for free. Pro adds unlimited stocks and manual asset entries, read-only crypto tracking and custom stocks. Choose a subscription or a one-time lifetime purchase. Eligible accounts can try the monthly plan free for 1 month, then renew automatically at the local monthly price. Apple determines eligibility.
 
 iAssets is an open-source portfolio tracker. It doesn’t execute trades or provide investment advice. Quotes, exchange rates and corporate action notices may be delayed or unavailable.
 

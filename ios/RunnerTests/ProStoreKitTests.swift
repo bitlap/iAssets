@@ -61,12 +61,46 @@ final class ProStoreKitTests: XCTestCase {
   func testCatalogLoadsAllThreeRealStoreKitProductsWithoutGrantingLegacy() async throws {
     try await withStore { _, store in
       let value = try await self.status(store)
-      let products = try XCTUnwrap(value["products"] as? [[String: String]])
-      XCTAssertEqual(Set(products.compactMap { $0["id"] }), ProEntitlementPolicy.ids)
-      XCTAssertTrue(products.allSatisfy { !($0["price"] ?? "").isEmpty })
+      let products = try XCTUnwrap(value["products"] as? [[String: Any]])
+      XCTAssertEqual(Set(products.compactMap { $0["id"] as? String }), ProEntitlementPolicy.ids)
+      XCTAssertTrue(products.allSatisfy { !(($0["price"] as? String) ?? "").isEmpty })
       XCTAssertEqual(value["kind"] as? String, "free")
       XCTAssertEqual(value["legacyVerified"] as? Bool, true)
       XCTAssertEqual(value["appTransactionEnvironment"] as? String, "testing")
+    }
+  }
+
+  @MainActor
+  func testMonthlyTrialIsAnAppleIntroductoryTransactionAndNotOfferedTwice() async throws {
+    try await withStore { session, store in
+      guard let verification = try? await AppTransaction.shared,
+            case .verified(let app) = verification, app.environment == .xcode else {
+        return XCTFail("The Xcode test store is unavailable; do not open a sandbox or production checkout")
+      }
+      let initial = try await self.status(store)
+      let catalog = try XCTUnwrap(initial["products"] as? [[String: Any]])
+      let monthly = try XCTUnwrap(catalog.first { $0["id"] as? String == ProEntitlementPolicy.monthly })
+      guard monthly["trialMonths"] as? Int == 1, monthly["trialPrice"] is String else {
+        return XCTFail("The local StoreKit trial configuration could not be activated; do not fall back to the real store")
+      }
+      // The local Apple trial transaction does not replace production acquisition
+      // and account-eligibility verification, which need sandbox/device coverage.
+      let loaded = try await Product.products(for: [ProEntitlementPolicy.monthly])
+      let product = try XCTUnwrap(loaded.first)
+      let result = try await product.purchase()
+      guard case .success(.verified(let purchase)) = result else {
+        return XCTFail("Local trial purchase was not verified")
+      }
+      await purchase.finish()
+      let latest = await Transaction.latest(for: ProEntitlementPolicy.monthly)
+      guard case .verified(let transaction) = latest else { return XCTFail("Unverified trial purchase") }
+      XCTAssertEqual(transaction.offerType, .introductory)
+      _ = try await self.waitForKind(store, "subscription")
+      try session.expireSubscription(productIdentifier: ProEntitlementPolicy.monthly)
+      let expired = try await self.waitForKind(store, "free")
+      let usedCatalog = try XCTUnwrap(expired["products"] as? [[String: Any]])
+      let usedMonthly = try XCTUnwrap(usedCatalog.first { $0["id"] as? String == ProEntitlementPolicy.monthly })
+      XCTAssertNil(usedMonthly["trialMonths"])
     }
   }
 

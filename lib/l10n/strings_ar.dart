@@ -251,7 +251,7 @@ const Map<String, String> stringsAr = {
   "syncSettingsLabel": "مزامنة iCloud",
   "syncItemSettings": "الإعدادات",
   "syncScope":
-      "تبقى إعدادات الخصوصية وتذكيرات الاستحقاق على هذا الجهاز. تُزامَن بيانات اعتماد المنصة بشكل مستقل عبر سلسلة مفاتيح iCloud في النظام.",
+      "تبقى إعدادات الخصوصية وتذكيرات الاستحقاق على هذا الجهاز. تُحفظ بيانات اعتماد المنصة في سلسلة مفاتيح النظام. تتحكم إعدادات سلسلة مفاتيح iCloud في النظام في مزامنتها بين الأجهزة، بشكل مستقل عن هذا المفتاح.",
   "syncPrivacyNote":
       "عند إيقاف المزامنة تبقى بيانات الأصول على هذا الجهاز فقط. لا تخزنها خوادم المطور.",
   "sortLabel": "الفرز الافتراضي",
@@ -898,6 +898,11 @@ const Map<String, String> stringsAr = {
   "proYearlyDetail": "يتجدد سنويا. بنيت على المدى الطويل.",
   "proLifetimeDetail": "دفعة واحدة. الوصول مدى الحياة. لا تجديد.",
   "proRecommended": "موصى به",
+  "proFreeTrialMonth": "شهر مجاني",
+  "proStartTrial": "بدء التجربة المجانية",
+  "proTrialBilling": "شهر مجاني، ثم {price} شهريًا. يتجدد تلقائيًا.",
+  "proRenewsAt": "التجديد القادم: {date}",
+  "proAccessUntil": "الوصول متاح حتى {date}",
   "proMonthlyBilling": "{price} شهريا · التجديد التلقائي",
   "proYearlyBilling": "{price} سنويا · التجديد التلقائي",
   "proLifetimeBilling": "{price} مرة واحدة · لا يوجد تجديد تلقائي",

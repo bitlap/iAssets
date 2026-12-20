@@ -20,7 +20,7 @@ Tietosuoja ja turvallisuus
 
 iPhone ja iPad
 • Katso omaisuuden yhteenveto Koti-valikon ja lukitusnäytön widgeteistä. Voit käyttää myös tummaa tilaa.
-• Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön. Pro-versiossa voit kirjata rajattomasti osakkeita ja muita varoja, lisätä omia osakkeita sekä tuoda ja viedä tietoja.
+• Käytä perustoimintoja ilmaiseksi tai avaa Pro tilauksella tai kertamaksulla pysyvään käyttöön. Pro-versiossa voit kirjata rajattomasti osakkeita ja muita varoja, lisätä omia osakkeita sekä tuoda ja viedä tietoja. Kelpoiset tilit voivat kokeilla kuukausitilausta ilmaiseksi 1 kuukauden. Sen jälkeen tilaus uusiutuu automaattisesti paikalliseen kuukausihintaan. Apple määrittää kelpoisuuden.
 
 Sovellus ei toteuta toimeksiantoja eikä anna sijoitusneuvoja. Kurssit, valuuttakurssit ja tiedot yhtiötapahtumista voivat viivästyä tai puuttua.
 

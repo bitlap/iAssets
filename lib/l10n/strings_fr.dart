@@ -264,7 +264,7 @@ const Map<String, String> stringsFr = {
   "syncSettingsLabel": "Synchronisation iCloud",
   "syncItemSettings": "Paramètres",
   "syncScope":
-      "Les réglages de confidentialité et les rappels d’échéance restent sur cet appareil. Les identifiants de plateforme se synchronisent séparément via le trousseau iCloud du système.",
+      "Les réglages de confidentialité et les rappels d’échéance restent sur cet appareil. Les identifiants de plateforme sont enregistrés dans le trousseau du système. Leur synchronisation entre appareils dépend des réglages du trousseau iCloud du système, indépendamment de cet interrupteur.",
   "syncPrivacyNote":
       "Sans synchronisation, les données d’actifs restent sur cet appareil. Les serveurs du développeur ne les stockent pas.",
   "sortLabel": "Tri par défaut",
@@ -938,6 +938,12 @@ const Map<String, String> stringsFr = {
       "Se renouvelle chaque année. Construit pour le long terme.",
   "proLifetimeDetail": "Un paiement. Accès à vie. Pas de renouvellement.",
   "proRecommended": "Recommandé",
+  "proFreeTrialMonth": "1 mois offert",
+  "proStartTrial": "Essayer gratuitement",
+  "proTrialBilling":
+      "1 mois offert, puis {price}/mois. Renouvellement automatique.",
+  "proRenewsAt": "Prochain renouvellement : {date}",
+  "proAccessUntil": "Accès jusqu’au {date}",
   "proMonthlyBilling": "{price} par mois · Renouvellement automatique",
   "proYearlyBilling": "{price} par an · Renouvellement automatique",
   "proLifetimeBilling": "{price} une fois · Pas de renouvellement automatique",

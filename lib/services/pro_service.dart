@@ -32,7 +32,10 @@ class ProRequiredException implements Exception {
 class ProProduct {
   final String id;
   final String price;
-  const ProProduct(this.id, this.price);
+  final String? trialPrice;
+  const ProProduct(this.id, this.price, {this.trialPrice});
+
+  bool get hasMonthlyTrial => id == ProService.monthly && trialPrice != null;
 }
 
 class ProService extends ChangeNotifier {
@@ -62,6 +65,8 @@ class ProService extends ChangeNotifier {
   Timer? _expiryTimer;
   Future<void>? _refreshing;
   bool loading = true;
+  bool? willAutoRenew;
+  DateTime? get expiresAt => _expiresAt;
   bool busy = false;
   bool legacyVerified = false;
   String appTransactionEnvironment = 'unknown';
@@ -109,11 +114,13 @@ class ProService extends ChangeNotifier {
       final value = await channel
           .invokeMapMethod<String, dynamic>('status', {
             'legacyCutoff': legacyCutoffDate,
+            'refreshProducts': true,
           })
           .timeout(const Duration(seconds: 20));
       if (value == null) throw const FormatException('Missing status');
       _kind = value['kind'] as String? ?? 'free';
       _expiresAt = DateTime.tryParse(value['expiresAt'] as String? ?? '');
+      willAutoRenew = value['willAutoRenew'] as bool?;
       legacyVerified = value['legacyVerified'] == true;
       appTransactionEnvironment =
           value['appTransactionEnvironment'] as String? ?? 'unknown';
@@ -122,7 +129,16 @@ class ProService extends ChangeNotifier {
           if (raw is Map &&
               productIds.contains(raw['id']) &&
               raw['price'] is String)
-            ProProduct(raw['id'] as String, raw['price'] as String),
+            ProProduct(
+              raw['id'] as String,
+              raw['price'] as String,
+              trialPrice:
+                  raw['trialMonths'] == 1 &&
+                      raw['trialPrice'] is String &&
+                      (raw['trialPrice'] as String).isNotEmpty
+                  ? raw['trialPrice'] as String
+                  : null,
+            ),
       ];
       error = null;
       _expiryTimer?.cancel();
@@ -134,6 +150,9 @@ class ProService extends ChangeNotifier {
       }
     } catch (_) {
       // 当前会话中已验证的权益仅保留到其到期时间。
+      // 不沿用旧价格或试用资格，避免把失效的试用继续显示为可购买。
+      products = const [];
+      willAutoRenew = null;
       error = 'proVerificationError';
     } finally {
       loading = false;
@@ -182,6 +201,9 @@ class ProService extends ChangeNotifier {
       await channel.invokeMethod<void>('restore');
       await refresh();
     } catch (_) {
+      // 恢复失败也不能沿用旧价格和试用资格；有效的已验证权益继续保留。
+      products = const [];
+      willAutoRenew = null;
       error = 'proVerificationError';
     } finally {
       busy = false;

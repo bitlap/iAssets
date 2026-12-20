@@ -34,7 +34,7 @@ Update all devices before [syncing](docs/sync-storage.md). Restoring [backups wi
 
 Update all synced devices before assigning trading accounts. Older builds cannot import format 4 backups.
 
-The free plan supports 3 open stock positions across accounts, 3 categories containing assets, and 3 assets per category. Pro unlocks unlimited entries, crypto, import/export and custom stocks. See [Pro details](docs/pro.md). The app is available outside mainland China.
+The free plan supports 3 open stock positions across accounts, 3 categories containing assets, and 3 assets per category. Pro unlocks unlimited entries, crypto, import/export and custom stocks. Eligible Apple accounts can try the monthly plan free for 1 month, then renew automatically at the local monthly price. See [Pro details](docs/pro.md). The app is available outside mainland China.
 
 Quotes, exchange rates and corporate action announcements may be delayed or missing. Confirm stock splits and reverse splits before applying them. Record dividend payments manually. Holdings P&L excludes dividends and fully closed positions. If you keep the proceeds of a sale, add them as a separate cash asset. See [analysis and data sources](docs/dividend-analysis.md).
 

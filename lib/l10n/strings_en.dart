@@ -259,7 +259,7 @@ const Map<String, String> stringsEn = {
   'syncSettingsLabel': 'iCloud Sync',
   'syncItemSettings': 'Settings',
   "syncScope":
-      "Privacy settings and maturity reminders stay on this device. Exchange credentials sync separately through system iCloud Keychain.",
+      "Privacy settings and maturity reminders stay on this device. Exchange credentials are stored in the system Keychain. Whether they sync across devices is controlled by the system’s iCloud Keychain settings, independently of this switch.",
   'syncPrivacyNote':
       'With sync off, asset data stays on this device. Developer servers do not store your asset data.',
   'sortLabel': 'Default Sort',
@@ -948,6 +948,11 @@ const Map<String, String> stringsEn = {
   "proYearlyDetail": "Renews yearly. Built for the long term.",
   "proLifetimeDetail": "One payment. Lifetime access. No renewal.",
   "proRecommended": "Recommended",
+  "proFreeTrialMonth": "1 month free",
+  "proStartTrial": "Start Free Trial",
+  "proTrialBilling": "1 month free, then {price}/month. Renews automatically.",
+  "proRenewsAt": "Next renewal: {date}",
+  "proAccessUntil": "Access until {date}",
   "proMonthlyBilling": "{price} per month · Auto-renewing",
   "proYearlyBilling": "{price} per year · Auto-renewing",
   "proLifetimeBilling": "{price} once · No automatic renewal",

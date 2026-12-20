@@ -256,7 +256,7 @@ const Map<String, String> stringsVi = {
   "syncSettingsLabel": "Đồng bộ hóa iCloud",
   "syncItemSettings": "Cài đặt",
   "syncScope":
-      "Cài đặt quyền riêng tư và lời nhắc đáo hạn chỉ lưu trên thiết bị này. Thông tin xác thực sàn được đồng bộ riêng qua Chuỗi khóa iCloud của hệ thống.",
+      "Cài đặt quyền riêng tư và lời nhắc đáo hạn chỉ lưu trên thiết bị này. Thông tin xác thực sàn được lưu trong Chuỗi khóa của hệ thống. Việc đồng bộ giữa các thiết bị do cài đặt Chuỗi khóa iCloud của hệ thống kiểm soát, không phụ thuộc vào công tắc này.",
   "syncPrivacyNote":
       "Khi tắt đồng bộ, dữ liệu tài sản chỉ nằm trên thiết bị này. Máy chủ của nhà phát triển không lưu dữ liệu đó.",
   "sortLabel": "Sắp xếp mặc định",
@@ -913,6 +913,11 @@ const Map<String, String> stringsVi = {
   "proLifetimeDetail":
       "Một khoản thanh toán. Truy cập trọn đời. Không đổi mới.",
   "proRecommended": "Được đề xuất",
+  "proFreeTrialMonth": "Miễn phí 1 tháng",
+  "proStartTrial": "Bắt đầu dùng thử miễn phí",
+  "proTrialBilling": "Miễn phí 1 tháng, sau đó {price}/tháng. Tự động gia hạn.",
+  "proRenewsAt": "Gia hạn tiếp theo: {date}",
+  "proAccessUntil": "Quyền truy cập đến {date}",
   "proMonthlyBilling": "{price} mỗi tháng · Tự động gia hạn",
   "proYearlyBilling": "{price} mỗi năm · Tự động gia hạn",
   "proLifetimeBilling": "{price} một lần · Không tự động gia hạn",
