@@ -67,7 +67,7 @@ class AppActionSheet extends StatelessWidget {
                     20,
                     0,
                     20,
-                    footer == null ? 12 : 0,
+                    footer == null ? 12 : AppFormSpacing.bodyBottom,
                   ),
                   child: child,
                 ),

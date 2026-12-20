@@ -1,4 +1,4 @@
-• Kontrollera den kostnadsfria provmånaden i månadsplanen, förnyelsepriset och slutdatumet. Efter misslyckad återställning ska gammal provbehörighet rensas. Kontrollera avståndet till knappar i korta bottenpaneler, förhandsvisning av ändringar och layout med öppet tangentbord.
+• Kontrollera grupper, filter och kontodetaljer i Årlig statistik och Utdelningar. Kontrollera månadsprovets behörighet, standardplan, förnyelse och återställning av köp.
 • Aktivera systemets iCloud-nyckelring och testa synkronisering och borttagning av anslutningar och inloggningsuppgifter mellan enheter. Exporterade säkerhetskopior innehåller inga API-inloggningsuppgifter.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.

@@ -54,11 +54,7 @@ void main() {
                 SliverToBoxAdapter(child: SizedBox(height: headerHeight)),
                 const SliverEmptyState(
                   bottomInset: 80,
-                  child: EmptyStateWidget(
-                    icon: Icons.history,
-                    title: '暂无记录',
-                    subtitle: '更改筛选条件后重试',
-                  ),
+                  child: EmptyStateWidget(icon: Icons.history, title: '暂无记录'),
                 ),
               ],
             ),
@@ -94,7 +90,6 @@ void main() {
                 child: const RecordEmptyState(
                   icon: Icons.history,
                   title: '暂无记录',
-                  subtitle: '添加后显示',
                 ),
               ),
             ),
@@ -114,7 +109,7 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
-  testWidgets('空状态图标与标题首行垂直居中，不随说明文字整体下移', (tester) async {
+  testWidgets('空状态仅显示图标与一段提示，首行间距固定', (tester) async {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     for (final scale in [1.0, 2.0]) {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -125,7 +120,6 @@ void main() {
               child: EmptyStateWidget(
                 icon: Icons.archive_outlined,
                 title: '暂无平仓记录',
-                subtitle: '旧版本已删除的记录无法自动恢复。',
               ),
             ),
           ),
@@ -133,10 +127,13 @@ void main() {
       );
       final icon = tester.getCenter(find.byIcon(Icons.archive_outlined));
       final title = tester.getRect(find.text('暂无平仓记录'));
-      final subtitle = tester.getRect(find.text('旧版本已删除的记录无法自动恢复。'));
       final lineHeight = 13 * 1.2 * scale;
       expect(icon.dy, closeTo(title.top + lineHeight / 2, .01));
-      expect(icon.dy, lessThan((title.top + subtitle.bottom) / 2));
+      expect(find.byType(Text), findsOneWidget);
+      expect(
+        title.left - tester.getRect(find.byIcon(Icons.archive_outlined)).right,
+        closeTo(12, .01),
+      );
       expect(icon.dx, lessThan(title.left));
       expect(tester.takeException(), isNull);
     }
@@ -152,7 +149,6 @@ void main() {
               child: EmptyStateWidget(
                 icon: Icons.history_outlined,
                 title: '这个范围内暂无操作记录，可以调整筛选条件后重试',
-                subtitle: '重置筛选后可查看全部记录',
               ),
             ),
           ),
@@ -187,7 +183,6 @@ void main() {
                         icon: Icons.show_chart,
                         iconSize: iconSize,
                         title: '暂无股票持仓',
-                        subtitle: '点击右下角 + 添加股票开始投资',
                       ),
                     ],
                   ),
@@ -212,12 +207,12 @@ void main() {
           for (final label in tester.widgetList<Text>(
             find.descendant(of: empty, matching: find.byType(Text)),
           )) {
-            expect(label.textAlign, TextAlign.center);
+            expect(label.textAlign, TextAlign.start);
           }
           if (width >= 390 && scale == 1) {
             expect(tester.getSize(row).width, lessThan(width - 40));
           }
-          final text = tester.getRect(find.text('点击右下角 + 添加股票开始投资'));
+          final text = tester.getRect(find.text('暂无股票持仓'));
           expect(text.right, lessThanOrEqualTo(width - 20));
           expect(tester.takeException(), isNull);
         }

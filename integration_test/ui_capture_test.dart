@@ -1,3 +1,7 @@
+import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
+import 'package:assets/widgets/analysis/analysis_tabs.dart';
+import 'package:assets/widgets/analysis/income_filters.dart';
+import 'package:assets/widgets/common/portfolio_panes.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 
 import '../test/support/material_finders.dart';
@@ -547,6 +551,81 @@ void main() {
         await tester.pumpAndSettle();
       }
       Navigator.of(tester.element(find.byType(SettingsPage))).pop();
+      await tester.pumpAndSettle();
+      tester
+          .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
+          .onSelected(0);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
+      );
+      await tester.pumpAndSettle();
+      // 上个主题采集过明细后可能保留纵向位置，先回到筛选栏再切换来源。
+      for (final view in tester.stateList<ScrollableState>(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Scrollable &&
+              axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+        ),
+      )) {
+        view.position.jumpTo(0);
+      }
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('annual-filters')));
+      await tester.pumpAndSettle();
+      tester
+          .widget<AppFilterDropdown<IncomeSource>>(
+            find.byKey(const ValueKey('annual-source')),
+          )
+          .onChanged(IncomeSource.dividend);
+      await tester.pumpAndSettle();
+      await capture('$theme-annual-dividends');
+      final pane = tester.widget<PortfolioPanes>(
+        find
+            .ancestor(
+              of: find.byKey(const ValueKey('annual-year')),
+              matching: find.byType(PortfolioPanes),
+            )
+            .first,
+      );
+      final scroll = tester
+          .stateList<ScrollableState>(
+            find.descendant(
+              of: find.byWidget(pane),
+              matching: find.byWidgetPredicate(
+                (w) =>
+                    w is Scrollable &&
+                    axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+              ),
+            ),
+          )
+          .last;
+      final receipts = find.byType(DividendReceiptCard).first;
+      for (var i = 0; i < 30 && receipts.evaluate().isEmpty; i++) {
+        final position = scroll.position;
+        position.jumpTo(
+          (position.pixels + 220).clamp(
+            position.minScrollExtent,
+            position.maxScrollExtent,
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+      expect(receipts, findsOneWidget);
+      revealVertically(tester.element(receipts));
+      await tester.pumpAndSettle();
+      await capture('$theme-annual-dividend-groups', preserveScroll: true);
+      await tester.tap(
+        find.descendant(of: receipts, matching: find.byType(InkWell)).first,
+      );
+      await tester.pumpAndSettle();
+      revealVertically(tester.element(receipts));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('analysisAfterTaxReceived')), findsWidgets);
+      await capture('$theme-annual-dividend-receipts', preserveScroll: true);
+      tester
+          .widget<FloatingBottomBar>(find.byType(FloatingBottomBar))
+          .onSelected(1);
       await tester.pumpAndSettle();
     }
   });

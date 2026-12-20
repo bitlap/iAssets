@@ -1,3 +1,5 @@
+import '../../utils/dividend_groups.dart';
+import '../dividend/dividend_receipt_card.dart';
 import '../stock/trading_account.dart';
 
 import 'dart:async';
@@ -111,6 +113,7 @@ class AnalysisPageState extends State<AnalysisPage>
   late DateTime _month = DateTime(_selected.year, _selected.month);
   PositionScope _scope = PositionScope.all;
   int _year = DateTime.now().year;
+  bool _annualFiltersExpanded = false;
   int? _selectedMonth;
   String? _selectedPositionKey, _chosenSecurity, _expandedSecurity;
   static const _defaultPayoutChange = 0;
@@ -247,6 +250,7 @@ class AnalysisPageState extends State<AnalysisPage>
         _chosenSecurity = _expandedSecurity = _selectedPositionKey = null;
         _payoutChange = _defaultPayoutChange;
       case 2:
+        _annualFiltersExpanded = false;
         _year = DateTime.now().year;
         _annualSource = IncomeSource.all;
         _scope = PositionScope.all;
@@ -525,9 +529,6 @@ class AnalysisPageState extends State<AnalysisPage>
                       title: L10n.t(
                         noIncome ? 'profitNoData' : 'homeEmptyTitle',
                       ),
-                      subtitle: noIncome
-                          ? null
-                          : L10n.t('analysisNoStocksHint'),
                     ),
                   ),
                 ],
@@ -1677,6 +1678,63 @@ class AnalysisPageState extends State<AnalysisPage>
       DateFormat.MMM(L10n.intlLocale).format(DateTime(_year, month));
 
   Widget _annualFilters(List<int> years, bool wide) {
+    final title = _year == DateTime.now().year
+        ? L10n.t('incomeThisYearTitle')
+        : '${L10n.t('analysisAnnual')} · ${_yearLabel(_year)}';
+    final filters = [
+      if (_annualSource != IncomeSource.all) _annualSource.label,
+      if (_annualSource == IncomeSource.dividend && _scope != PositionScope.all)
+        _scope.label,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppLayout.listItemGap,
+      children: [
+        Semantics(
+          expanded: _annualFiltersExpanded,
+          button: true,
+          child: InkWell(
+            key: const ValueKey('annual-filters'),
+            onTap: () => setState(
+              () => _annualFiltersExpanded = !_annualFiltersExpanded,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: AppLayout.listItemGap,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(title, style: TextStyles.sectionTitle),
+                      ),
+                      Icon(
+                        _annualFiltersExpanded
+                            ? Icons.arrow_drop_up
+                            : Icons.arrow_drop_down,
+                        color: AppColors.accent,
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                  if (!_annualFiltersExpanded && filters.isNotEmpty)
+                    Text(filters.join(' · '), style: TextStyles.caption),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (_annualFiltersExpanded) _annualFilterFields(years, wide),
+      ],
+    );
+  }
+
+  Widget _annualFilterFields(List<int> years, bool wide) {
     void update(VoidCallback change) => setState(() {
       change();
       _selectedMonth = null;
@@ -1900,15 +1958,21 @@ class AnalysisPageState extends State<AnalysisPage>
         ? L10n.t('incomeDetails')
         : L10n.t('incomeMonthDetails')
               .replaceAll('{month}', _monthLabel(month + 1));
-    // 首年或同期不可比时，展示已登记的实际收入，不把缺少的对照期当作零。
-    final showReceipts = all && (month != null || !showDrivers);
+    // 所选时段的股息始终按股票分组，先按来源和持仓范围筛选再汇总。
+    final showReceipts = !interest;
     final periodReceipts = showReceipts
-        ? _periodReceipts(records, paid, detailDate)
+        ? _periodReceipts(
+            dividend
+                ? records.where((row) => _scope.includes(row.$1)).toList()
+                : records,
+            dividend ? const <DepositTerm>[] : paid,
+            detailDate,
+          )
         : const <Widget>[];
     final hasData = switch (_annualSource) {
       IncomeSource.all =>
         showReceipts ? periodReceipts.isNotEmpty : stats.history.isNotEmpty,
-      IncomeSource.dividend => contributions.isNotEmpty,
+      IncomeSource.dividend => periodReceipts.isNotEmpty,
       IncomeSource.interest => receipts.isNotEmpty,
     };
     final content = <Widget>[
@@ -1917,7 +1981,9 @@ class AnalysisPageState extends State<AnalysisPage>
         if (!all || !inlineHistory) _gap(),
       ],
       if (all && !inlineHistory) ...history,
-      if (showReceipts && (periodReceipts.isNotEmpty || month != null)) ...[
+      if (all &&
+          showReceipts &&
+          (periodReceipts.isNotEmpty || month != null)) ...[
         _heading(detailsTitle),
         _gap(),
         ...periodReceipts,
@@ -1977,6 +2043,12 @@ class AnalysisPageState extends State<AnalysisPage>
             ],
           ),
         ),
+      if (dividend && periodReceipts.isNotEmpty) ...[
+        _gap(),
+        _heading(L10n.t('incomeDividends')),
+        _gap(),
+        ...periodReceipts,
+      ],
       if (interest)
         for (final term in receipts) ...[_termCard(term), _gap(4)],
     ];
@@ -2005,16 +2077,39 @@ class AnalysisPageState extends State<AnalysisPage>
     List<DepositTerm> paid,
     bool Function(DateTime) includes,
   ) {
-    final rows = <(DateTime, Widget)>[
-      for (final (stock, record) in records)
-        if (includes(record.date)) (record.date, _recordCard(stock, record)),
-      for (final term in paid)
-        if (includes(term.date)) (term.date, _termCard(term)),
-    ]..sort((a, b) => b.$1.compareTo(a.$1));
+    final groups = <DividendSecurity, List<DividendReceiptEntry>>{};
+    final visible = records.where((row) => includes(row.$2.date)).toList()
+      ..sort((a, b) => b.$2.date.compareTo(a.$2.date));
+    for (final row in visible) {
+      (groups[DividendGroup.keyOf(row.$1)] ??= []).add(row);
+    }
+    String totalFor(List<DividendRecord> rows) => _incomeTotal(
+      _sum(rows.map((row) => (row.afterTaxAmount, row.currency))),
+    );
+    final terms = paid.where((term) => includes(term.date)).toList()
+      ..sort((a, b) => b.date.compareTo(a.date));
+    final cards = <Widget>[
+      for (final group in groups.entries)
+        DividendReceiptCard(
+          key: ValueKey((
+            'annual-dividend-receipts',
+            _year,
+            _selectedMonth,
+            _annualSource,
+            _scope,
+            group.key,
+          )),
+          stock: group.value.first.$1.copyWith(institutionId: ''),
+          total: totalFor([for (final row in group.value) row.$2]),
+          accounts: dividendReceiptAccounts(group.value, totalFor),
+          onRecordTap: _openRecord,
+        ),
+      for (final term in terms) _termCard(term),
+    ];
     return [
-      for (final (index, row) in rows.indexed) ...[
+      for (final (index, card) in cards.indexed) ...[
         if (index > 0) _gap(AppLayout.listItemGap),
-        row.$2,
+        card,
       ],
     ];
   }

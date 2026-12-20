@@ -1,3 +1,5 @@
+import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
+
 import 'support/material_finders.dart';
 
 import 'dart:io';
@@ -12,7 +14,6 @@ import 'package:assets/widgets/analysis/income_filters.dart';
 import 'package:assets/utils/income_review.dart';
 import 'package:assets/widgets/dividend/dividend_header.dart';
 import 'package:assets/widgets/dividend/dividend_accounts.dart';
-import 'package:assets/widgets/dividend/dividend_stock_section.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:assets/widgets/stock/stock_detail_row.dart';
@@ -152,9 +153,9 @@ void main() {
     expect(find.byType(DividendAccountRow), findsNothing);
     expect(
       t
-          .widget<DividendStockDetails>(find.byType(DividendStockDetails))
-          .item
-          .records,
+          .widget<DividendReceiptCard>(find.byType(DividendReceiptCard))
+          .accounts
+          .expand((account) => account.entries),
       hasLength(2),
     );
     t.widget<GlobalDividendPage>(find.byType(GlobalDividendPage)).onHoldings!(
@@ -175,6 +176,7 @@ void main() {
     await tap(
       find.widgetWithText(AnalysisTab, L10n.t('dividendOverviewTitle')),
     );
+    await tap(find.byType(DividendReceiptCard));
     await tap(find.byKey(const ValueKey('dividend-holdings')));
     expect(
       find.byKey(ValueKey('holding-weights-${b.positionKey}')),
@@ -306,6 +308,8 @@ void main() {
     expect(calendar().range, IncomeRange.days180);
     expect(calendar().source, IncomeSource.interest);
     await tab('analysisAnnual');
+    expect(key('annual-year'), findsNothing);
+    await tap(key('annual-filters'));
     annual().onSourceChanged(IncomeSource.dividend);
     await t.pumpAndSettle();
     t
@@ -344,6 +348,8 @@ void main() {
       isTrue,
     );
     await tab('analysisAnnual');
+    expect(key('annual-year'), findsNothing);
+    await tap(key('annual-filters'));
     expect(annual().source, IncomeSource.all);
     expect(chart().year, now.year);
     expect(chart().selectedMonth, isNull);
@@ -632,6 +638,7 @@ void main() {
         }
         await tap(key('payout--100'));
         await tab('analysisAnnual');
+        await tap(key('annual-filters'));
         final chart = find.byType(MonthlyAmountChart);
         final history = find.text(L10n.t('incomeHistory'));
         if (width >= 840) {
@@ -762,7 +769,7 @@ void main() {
         if (width >= 840) {
           expect(tester.getCenter(history).dx, lessThan(width / 2));
           expect(
-            tester.getCenter(find.text(L10n.t('incomeDetails'))).dx,
+            tester.getCenter(find.byType(DividendReceiptCard).first).dx,
             greaterThan(width / 2),
           );
           expect(find.text('AAA company'), findsOneWidget);

@@ -1,3 +1,5 @@
+import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
+
 import 'support/material_finders.dart';
 
 import 'package:assets/widgets/stock/stock_entry_header.dart';
@@ -8,6 +10,9 @@ import 'dart:async';
 
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
+import 'package:assets/widgets/common/portfolio_panes.dart';
+import 'package:assets/widgets/common/demo_scope.dart';
+import 'package:assets/services/demo/demo_portfolio.dart';
 import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/monthly_amount_chart.dart';
 
@@ -145,6 +150,8 @@ void main() {
       await Scrollable.ensureVisible(tester.element(tab), alignment: .5);
       await tester.pumpAndSettle();
       await tester.tap(tab);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('annual-filters')));
       await tester.pumpAndSettle();
       await select('annual-source', dividends);
       await select('annual-source', L10n.t('incomeTermInterest'));
@@ -648,6 +655,8 @@ void main() {
       find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('annual-filters')));
+    await tester.pumpAndSettle();
     tester
         .widget<AppFilterDropdown<int>>(find.byType(AppFilterDropdown<int>))
         .onChanged(year);
@@ -690,62 +699,224 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await drainTestStorage(tester);
   });
-  testWidgets('手机窄屏年度统计点按月份显示到账明细，记录卡片与公告卡片结构一致', (tester) async {
-    L10n.applyLanguage('zh');
-    addTearDown(() => L10n.applyLanguage('zh'));
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(390, 1000);
-    addTearDown(tester.view.reset);
-    final now = DateTime.now();
-    final year = now.year - 1;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: AnalysisPage(
-            active: true,
-            stocks: [stock(custom: true)],
-            dividends: {
-              'TEST': [dividend(date: DateTime(year, 1, 1), amount: 10)],
-            },
-            operations: const {},
-            currency: 'USD',
-            onRegister: (_, _) {},
-            onCurrencyChanged: (_) {},
-            loadTerms: () async => const [],
-            service: FixtureDividendService(
-              DividendAnnouncement(
-                symbol: 'TEST',
-                source: '',
-                sourceUrl: '',
-                fetchedAt: now,
+  for (final (width, demoMode) in [
+    (390.0, false),
+    (1080.0, false),
+    (390.0, true),
+    (1080.0, true),
+  ]) {
+    testWidgets('年度统计切换股息分红保留到账明细：$width / demo=$demoMode', (tester) async {
+      L10n.applyLanguage('zh');
+      addTearDown(() => L10n.applyLanguage('zh'));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 1000);
+      addTearDown(tester.view.reset);
+      final now = DateTime.now();
+      final year = now.year - 1;
+      final first = stock(custom: true).openIn('account-a');
+      final second = stock(custom: true).openIn('account-b');
+      Widget environment(Widget child) {
+        if (!demoMode) return child;
+        final demo = DemoPortfolio(now);
+        addTearDown(demo.crypto.dispose);
+        return DemoScope(portfolio: demo, child: child);
+      }
+
+      await tester.pumpWidget(
+        environment(
+          MaterialApp(
+            home: Scaffold(
+              body: AnalysisPage(
+                active: true,
+                stocks: [first, second],
+                dividends: {
+                  first.positionKey: [
+                    dividend(date: DateTime(year, 1, 1), amount: 10),
+                    dividend(date: DateTime(year - 1, 1, 1), amount: 5),
+                  ],
+                  second.positionKey: [
+                    dividend(date: DateTime(year, 2, 1), amount: 2, tax: 0),
+                  ],
+                },
+                operations: const {},
+                currency: 'USD',
+                onRegister: (_, _) {},
+                onCurrencyChanged: (_) {},
+                loadTerms: () async => const [],
+                service: FixtureDividendService(
+                  DividendAnnouncement(
+                    symbol: 'TEST',
+                    source: '',
+                    sourceUrl: '',
+                    fetchedAt: now,
+                  ),
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await drainTestStorage(tester);
-    await tester.tap(
-      find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
-    );
-    await tester.pumpAndSettle();
-    tester
-        .widget<AppFilterDropdown<int>>(find.byType(AppFilterDropdown<int>))
-        .onChanged(year);
-    await tester.pumpAndSettle();
-    expect(find.text('1月到账明细'), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('monthly-bar-0')));
-    await tester.pumpAndSettle();
-    expect(find.text('1月到账明细'), findsOneWidget);
-    expect(find.text(L10n.t('analysisAfterTaxReceived')), findsOneWidget);
-    expect(find.text(L10n.t('dividendReceivedAmount')), findsNothing);
-    expect(find.text(L10n.t('analysisDetails')), findsNothing);
-    expect(find.text(r'$90.00'), findsWidgets);
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox());
-    await drainTestStorage(tester);
-  });
+      );
+      await tester.pumpAndSettle();
+      await drainTestStorage(tester);
+      Future<void> details(int count) async {
+        final cards = find.byType(DividendReceiptCard);
+        final pane = tester.widget<PortfolioPanes>(
+          find
+              .ancestor(
+                of: find.byKey(const ValueKey('annual-year')),
+                matching: find.byType(PortfolioPanes),
+              )
+              .first,
+        );
+        final scroll = tester
+            .stateList<ScrollableState>(
+              find.descendant(
+                of: find.byWidget(pane),
+                matching: find.byWidgetPredicate(
+                  (w) =>
+                      w is Scrollable &&
+                      axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+                ),
+              ),
+            )
+            .last;
+        for (var i = 0; i < 20 && cards.evaluate().isEmpty; i++) {
+          final position = scroll.position;
+          position.jumpTo(
+            (position.pixels + 200).clamp(
+              position.minScrollExtent,
+              position.maxScrollExtent,
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
+        expect(cards, findsOneWidget);
+        final heading = cards.first;
+        // 仅滚动最近的纵向区域，避免 ensureVisible 带动外层横向分页。
+        revealVertically(tester.element(heading));
+        await tester.pumpAndSettle();
+        expect(heading.hitTestable(), findsOneWidget);
+        final card = find.byType(DividendReceiptCard);
+        expect(card, findsOneWidget);
+        expect(tester.widget<DividendReceiptCard>(card).recordCount, count);
+        expect(find.text(L10n.t('analysisAfterTaxReceived')), findsNothing);
+        await tester.tap(
+          find.descendant(of: card, matching: find.byType(InkWell)).first,
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(L10n.t('analysisAfterTaxReceived')),
+          findsNWidgets(count),
+        );
+      }
+
+      Future<void> top() async {
+        for (final view in tester.stateList<ScrollableState>(
+          find.byWidgetPredicate(
+            (w) =>
+                w is Scrollable &&
+                axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+          ),
+        )) {
+          view.position.jumpTo(0);
+        }
+        await tester.pumpAndSettle();
+      }
+
+      await tester.tap(
+        find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('annual-year')), findsNothing);
+      final filterHeader = find.byKey(const ValueKey('annual-filters'));
+      expect(
+        find.descendant(of: filterHeader, matching: find.byType(Text)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: filterHeader,
+          matching: find.text(L10n.t('incomeThisYearTitle')),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const ValueKey('annual-filters')));
+      await tester.pumpAndSettle();
+      tester
+          .widget<AppFilterDropdown<int>>(find.byType(AppFilterDropdown<int>))
+          .onChanged(year);
+      await tester.pumpAndSettle();
+      await details(2);
+      await top();
+      expect(find.text('1月到账明细'), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('monthly-bar-0')));
+      await tester.pumpAndSettle();
+      expect(find.text('1月到账明细'), findsOneWidget);
+      expect(find.text(L10n.t('analysisAfterTaxReceived')), findsNothing);
+      expect(find.text(L10n.t('dividendReceivedAmount')), findsNothing);
+      expect(find.text(L10n.t('analysisDetails')), findsNothing);
+      expect(find.text(r'$90.00'), findsWidgets);
+      await tester.tap(find.byKey(const ValueKey('annual-filters')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('annual-year')), findsNothing);
+      final foldedChart = tester.widget<MonthlyAmountChart>(
+        find.byType(MonthlyAmountChart),
+      );
+      expect(foldedChart.year, year);
+      expect(foldedChart.selectedMonth, 0);
+      await tester.tap(find.byKey(const ValueKey('annual-filters')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<AppFilterDropdown<int>>(
+              find.byKey(const ValueKey('annual-year')),
+            )
+            .value,
+        year,
+      );
+      final source = find.byKey(const ValueKey('annual-source'));
+      if (source.evaluate().isEmpty) {
+        await tester.tap(
+          find.byKey(const ValueKey('annual-kind-IncomeSource.dividend')),
+        );
+      } else {
+        await tester.tap(source);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(L10n.t('incomeDividends')).last);
+      }
+      await tester.pumpAndSettle();
+      // 切换来源按既有约定清除月份，此时全年明细也应保留。
+      await details(2);
+      await top();
+      await tester.tap(find.byKey(const ValueKey('monthly-bar-0')));
+      await tester.pumpAndSettle();
+      await details(1);
+      await top();
+      await tester.tap(find.byKey(const ValueKey('monthly-bar-0')));
+      await tester.pumpAndSettle();
+      await details(2);
+
+      await top();
+      tester
+          .widget<AppFilterDropdown<PositionScope>>(
+            find.byType(AppFilterDropdown<PositionScope>),
+          )
+          .onChanged(PositionScope.closed);
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('analysisAfterTaxReceived')), findsNothing);
+      expect(find.text(L10n.t('recordsEmptyDiv')), findsOneWidget);
+      tester
+          .widget<AppFilterDropdown<PositionScope>>(
+            find.byType(AppFilterDropdown<PositionScope>),
+          )
+          .onChanged(PositionScope.held);
+      await tester.pumpAndSettle();
+      await details(2);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await drainTestStorage(tester);
+    });
+  }
   testWidgets('日历已到账记录关联公告时打开同一份派息详情', (tester) async {
     L10n.applyLanguage('zh');
     tester.view.devicePixelRatio = 1;
@@ -1111,6 +1282,8 @@ void main() {
           scroll.position.jumpTo(0);
           await tester.pumpAndSettle();
         }
+        await tester.tap(find.byKey(const ValueKey('annual-filters')));
+        await tester.pumpAndSettle();
         final source = size.width == 1024
             ? 'incomeTermInterest'
             : 'incomeDividends';
@@ -1973,6 +2146,9 @@ void main() {
         find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
       );
       await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('annual-year')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('annual-filters')));
+      await tester.pumpAndSettle();
       expect(find.text(english ? 'Monthly income' : '月度到账'), findsOneWidget);
       final bar = find.byKey(const ValueKey('monthly-bar-0'));
       await tester.tap(bar);
@@ -2048,6 +2224,8 @@ void main() {
     await tester.tap(
       find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
     );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('annual-filters')));
     await tester.pumpAndSettle();
     expect(find.textContaining(r'$10'), findsNothing);
     expect(find.bySemanticsLabel(RegExp(r'\$10')), findsNothing);

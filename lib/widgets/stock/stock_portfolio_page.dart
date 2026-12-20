@@ -1862,7 +1862,6 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               child: EmptyStateWidget(
                 icon: Icons.candlestick_chart_outlined,
                 title: StockConfig.homeEmptyTitle,
-                subtitle: StockConfig.homeEmptySubtitle,
               ),
             )
           else ...[

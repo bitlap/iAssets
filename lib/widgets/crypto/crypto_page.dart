@@ -304,7 +304,6 @@ class CryptoPageState extends State<CryptoPage>
                   child: EmptyStateWidget(
                     icon: Icons.currency_bitcoin_outlined,
                     title: L10n.t('cryptoEmpty'),
-                    subtitle: L10n.t('cryptoEmptyHint'),
                   ),
                 )
               else ...[

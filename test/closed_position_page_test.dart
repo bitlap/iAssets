@@ -33,6 +33,9 @@ Widget host(Widget body, Brightness theme) => MaterialApp(
 
 Future<void> selectDividends(WidgetTester tester) async {
   expect(find.byType(AppFilterDropdown<PositionScope>), findsNothing);
+  expect(find.byKey(const ValueKey('annual-source')), findsNothing);
+  await tester.tap(find.byKey(const ValueKey('annual-filters')));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('annual-source')));
   await tester.pumpAndSettle();
   await tester.tap(find.text(L10n.t('incomeDividends')).last);
@@ -549,7 +552,7 @@ void main() {
     await choose(menu, L10n.t('closedScope'));
     expect(find.byType(FilterPill), findsNothing);
     expect(find.byKey(const ValueKey('dividend-holdings')), findsNothing);
-    expect(find.text('100.00%'), findsOneWidget);
+    expect(find.text('100.00%'), findsNothing);
     expect(find.text('TEST company'), findsWidgets);
     await choose(market, MarketUtil.marketLabel('NYSE'));
     expect(find.text(r'$9.00'), findsNothing);

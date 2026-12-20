@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
-import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/calculator_models.dart';
 import '../../utils/market_util.dart';
@@ -41,7 +40,9 @@ class _DividendHeaderState extends State<DividendHeader> {
     final format = DateFormat.y(L10n.intlLocale);
     final title = year == DateTime.now().year
         ? L10n.t('dividendThisYear')
-        : '${StockConfig.dividendOverviewTitle} · ${year == null ? L10n.t('activityAllTime') : format.format(DateTime(year))}';
+        : year == null
+        ? L10n.t('activityAllTime')
+        : format.format(DateTime(year));
     final filters = [
       if (widget.market != null) MarketUtil.marketLabel(widget.market!),
       if (widget.scope != PositionScope.all) widget.scope.label,
@@ -52,7 +53,7 @@ class _DividendHeaderState extends State<DividendHeader> {
         .length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppLayout.sectionGap,
+      spacing: AppLayout.listItemGap,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -62,8 +63,10 @@ class _DividendHeaderState extends State<DividendHeader> {
             child: InkWell(
               key: const ValueKey('dividend-filters'),
               onTap: () => setState(() => expanded = !expanded),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 44),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: AppLayout.listItemGap,
+                ),
                 child: Row(
                   spacing: 8,
                   children: [

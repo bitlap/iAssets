@@ -1,4 +1,4 @@
-• Verificați luna de probă gratuită a planului lunar, prețul reînnoirii și expirarea. Dacă restaurarea eșuează, vechea eligibilitate pentru probă trebuie ștearsă. Verifică spațiul până la butoane în panourile de jos cu puțin conținut, previzualizarea modificărilor și afișarea cu tastatura deschisă.
+• Verificați grupurile, filtrele și detaliile conturilor în Statistici anuale și Dividende. Verificați eligibilitatea pentru proba lunară, planul implicit, reînnoirea și restaurarea achizițiilor.
 • Activați Portchei iCloud din sistem și testați sincronizarea și eliminarea conexiunilor și acreditărilor între dispozitive. Copiile exportate nu includ acreditări API.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.

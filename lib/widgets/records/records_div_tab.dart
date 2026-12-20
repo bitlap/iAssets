@@ -70,9 +70,6 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
       return RecordEmptyState(
         icon: Icons.payments_outlined,
         title: StockConfig.recordsEmptyDiv,
-        subtitle: widget.stock.shares == 0
-            ? null
-            : StockConfig.recordsEmptyDivHint,
       );
     }
 
