@@ -262,7 +262,7 @@ const Map<String, String> stringsDe = {
   "syncSettingsLabel": "iCloud-Synchronisierung",
   "syncItemSettings": "Einstellungen",
   "syncScope":
-      "Börsenzugangsdaten, Datenschutzeinstellungen und Fälligkeitserinnerungen bleiben auf diesem Gerät.",
+      "Datenschutzeinstellungen und Fälligkeitserinnerungen bleiben auf diesem Gerät. Börsenzugangsdaten werden separat über den iCloud-Schlüsselbund des Systems synchronisiert.",
   "syncPrivacyNote":
       "Ohne Synchronisierung bleiben Vermögensdaten auf diesem Gerät. Die Server des Entwicklers speichern sie nicht.",
   "sortLabel": "Standardsortierung",
@@ -718,7 +718,7 @@ const Map<String, String> stringsDe = {
   "cryptoEU": "EWR",
   "cryptoNotes": "Vor dem Anschließen",
   "cryptoNotesBody":
-      "Bevorzugen Sie immer einen dedizierten schreibgeschützten API-Schlüssel. Deaktivieren Sie Handel, Abhebungen und Überweisungen. Bei handelsfähigen Schlüsseln besteht das Risiko eines Vermögensverlustes; Pass' auf dich auf. Sie können nach erfolgreicher Prüfung und Risikobestätigung noch hinzugefügt werden. Diese App fragt nur Daten ab und handelt niemals. Anmeldeinformationen bleiben im Schlüsselbund dieses Geräts, außerhalb von Entwicklerservern, in iCloud und in Backups. Überprüfen Sie die IP-Einschränkungen. Münzwerte basieren auf Referenzmarktpreisen und Coinbase-Wechselkursen; Für Fiat-Beträge werden die Wechselkurse der App verwendet. Schätzungen dienen nur als Referenz.",
+      "Bevorzugen Sie immer einen dedizierten schreibgeschützten API-Schlüssel. Deaktivieren Sie Handel, Abhebungen und Überweisungen. Bei handelsfähigen Schlüsseln besteht das Risiko eines Vermögensverlustes; Pass' auf dich auf. Sie können nach erfolgreicher Prüfung und Risikobestätigung noch hinzugefügt werden. Diese App fragt nur Daten ab und handelt niemals. Bei aktiviertem iCloud-Schlüsselbund des Systems können Zugangsdaten zwischen Geräten desselben Apple Accounts synchronisiert werden. Sie werden weder an Entwicklerserver gesendet noch in JSON-Exporte aufgenommen. Überprüfen Sie die IP-Einschränkungen. Münzwerte basieren auf Referenzmarktpreisen und Coinbase-Wechselkursen; Für Fiat-Beträge werden die Wechselkurse der App verwendet. Schätzungen dienen nur als Referenz.",
   "cryptoAcknowledge":
       "Ich habe die Hinweise gelesen, verstehe, dass schreibgeschützte Schlüssel bevorzugt werden, und habe Abhebungen und Überweisungen deaktiviert",
   "cryptoTest": "Testverbindung",
@@ -728,7 +728,7 @@ const Map<String, String> stringsDe = {
   "cryptoSave": "Verbindung hinzufügen",
   "cryptoRemove": "Verbindung entfernen",
   "cryptoRemoveConfirm":
-      "Diese Verbindung und ihre lokalen Anmeldeinformationen entfernen? Ihr Exchange-Konto ist davon nicht betroffen.",
+      "Diese Verbindung und ihre Zugangsdaten im iCloud-Schlüsselbund entfernen? Das Entfernen wird mit Ihren anderen Geräten synchronisiert. Ihr Börsenkonto bleibt unberührt.",
   "cryptoCancel": "Abbrechen",
   "cryptoEmpty": "Keine Börse angeschlossen",
   "cryptoEmptyHint":
@@ -828,7 +828,7 @@ const Map<String, String> stringsDe = {
   "cryptoLeadAcknowledge":
       "Ich habe das Portfolio und die Notizen überprüft, verstehe, dass schreibgeschützte Schlüssel bevorzugt werden, und habe Abhebungen und Überweisungen deaktiviert",
   "cryptoLeadNotesBody":
-      "Bevorzugen Sie immer einen schreibgeschützten API für das entsprechende Lead-Portfolio. Fügen Sie Spot und Futures separat hinzu. Einige dedizierte Schlüssel verfügen über eine Handelserlaubnis, was das Risiko eines Vermögensverlusts birgt. Pass' auf dich auf. Sie können nach erfolgreicher Prüfung und Risikobestätigung noch hinzugefügt werden. Deaktivieren Sie den Handel nach Möglichkeit sowie Abhebungen und Überweisungen. Diese App fragt nur Daten ab und handelt niemals. Anmeldeinformationen bleiben im Schlüsselbund dieses Geräts, außerhalb von Entwicklerservern, in iCloud und in Backups. Für Münzwerte werden Referenzpreise und Coinbase-Wechselkurse verwendet. Für Fiat-Beträge werden die Wechselkurse der App verwendet.",
+      "Bevorzugen Sie immer einen schreibgeschützten API für das entsprechende Lead-Portfolio. Fügen Sie Spot und Futures separat hinzu. Einige dedizierte Schlüssel verfügen über eine Handelserlaubnis, was das Risiko eines Vermögensverlusts birgt. Pass' auf dich auf. Sie können nach erfolgreicher Prüfung und Risikobestätigung noch hinzugefügt werden. Deaktivieren Sie den Handel nach Möglichkeit sowie Abhebungen und Überweisungen. Diese App fragt nur Daten ab und handelt niemals. Bei aktiviertem iCloud-Schlüsselbund des Systems können Zugangsdaten zwischen Geräten desselben Apple Accounts synchronisiert werden. Sie werden weder an Entwicklerserver gesendet noch in JSON-Exporte aufgenommen. Für Münzwerte werden Referenzpreise und Coinbase-Wechselkurse verwendet. Für Fiat-Beträge werden die Wechselkurse der App verwendet.",
   "cryptoScopeBinanceSpotLead":
       "Verwendet den entsprechenden Spot-Lead API, um verfügbare, gesperrte und Gesamtmengen sowie geschätzte Werte zu synchronisieren. Fügen Sie jedes Portfolio separat hinzu. Keine Futures-Anfragen, Kostenbasis oder nicht realisierter Spot P&L. Es werden schreibgeschützte Schlüssel empfohlen; Handelserlaubnisse erfordern vor dem Hinzufügen eine Risikoanerkennung.",
   "cryptoLeadTradingPermission":

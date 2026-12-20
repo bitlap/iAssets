@@ -15,7 +15,7 @@ Tài sản theo loại tiền
 • Phân loại tiền mặt, tiền gửi và các khoản đầu tư theo ý bạn. Đặt lời nhắc đáo hạn và ước tính tác động của biến động tỷ giá lên tổng tài sản.
 
 Quyền riêng tư và bảo mật
-• Không cần đăng ký. Dữ liệu được lưu cục bộ và khóa API chỉ được lưu trên thiết bị của bạn. Khóa ứng dụng bằng Face ID / Touch ID và ẩn số tiền bằng một lần chạm.
+• Không cần đăng ký. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Khóa ứng dụng bằng Face ID / Touch ID và ẩn số tiền bằng một lần chạm.
 • Đồng bộ cổ phiếu (gồm hình ảnh tùy chỉnh), lịch sử lãi/lỗ, tài sản nhập thủ công và cài đặt qua iCloud.
 
 Trên iPhone và iPad

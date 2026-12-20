@@ -256,7 +256,7 @@ const Map<String, String> stringsPl = {
   "syncSettingsLabel": "Synchronizacja iCloud",
   "syncItemSettings": "Ustawienia",
   "syncScope":
-      "Dane dostępowe do giełd, ustawienia prywatności i przypomnienia o zapadalności są zapisywane tylko na tym urządzeniu.",
+      "Ustawienia prywatności i przypomnienia o terminach pozostają na tym urządzeniu. Dane dostępu do giełdy synchronizują się osobno przez systemowy Pęk kluczy iCloud.",
   "syncPrivacyNote":
       "Bez synchronizacji dane aktywów pozostają na tym urządzeniu. Serwery dewelopera ich nie przechowują.",
   "sortLabel": "Sortowanie domyślne",
@@ -707,7 +707,7 @@ const Map<String, String> stringsPl = {
   "cryptoEU": "EOG",
   "cryptoNotes": "Przed podłączeniem",
   "cryptoNotesBody":
-      "Zawsze preferuj dedykowany klucz API tylko do odczytu. Wyłącz handel, wypłaty i przelewy. Klucze umożliwiające handel niosą ze sobą ryzyko utraty aktywów; dbać o siebie. Można je nadal dodawać po pomyślnym teście i potwierdzeniu ryzyka. Ta aplikacja wyszukuje jedynie dane i nigdy nie dokonuje transakcji. Dane uwierzytelniające pozostają w pęku kluczy tego urządzenia, poza serwerami programistów, iCloud i kopiami zapasowymi. Sprawdź ograniczenia IP. Wartości monet opierają się na referencyjnych cenach rynkowych i kursach wymiany Coinbase; kwoty fiducjarne korzystają z kursów wymiany aplikacji. Szacunki mają wyłącznie charakter poglądowy.",
+      "Zawsze preferuj dedykowany klucz API tylko do odczytu. Wyłącz handel, wypłaty i przelewy. Klucze umożliwiające handel niosą ze sobą ryzyko utraty aktywów; dbać o siebie. Można je nadal dodawać po pomyślnym teście i potwierdzeniu ryzyka. Ta aplikacja wyszukuje jedynie dane i nigdy nie dokonuje transakcji. Po włączeniu systemowego Pęku kluczy iCloud dane dostępu mogą synchronizować się między urządzeniami tego samego konta Apple. Nie są wysyłane na serwery dewelopera ani umieszczane w eksportach JSON. Sprawdź ograniczenia IP. Wartości monet opierają się na referencyjnych cenach rynkowych i kursach wymiany Coinbase; kwoty fiducjarne korzystają z kursów wymiany aplikacji. Szacunki mają wyłącznie charakter poglądowy.",
   "cryptoAcknowledge":
       "Przeczytałem uwagi, rozumiem, że preferowane są klucze tylko do odczytu i wyłączone są wypłaty i przelewy",
   "cryptoTest": "Połączenie testowe",
@@ -717,7 +717,7 @@ const Map<String, String> stringsPl = {
   "cryptoSave": "Dodaj połączenie",
   "cryptoRemove": "Usuń połączenie",
   "cryptoRemoveConfirm":
-      "Usunąć to połączenie i jego lokalne poświadczenia? Nie ma to wpływu na Twoje konto wymiany.",
+      "Usunąć to połączenie i jego dane dostępu z Pęku kluczy iCloud? Usunięcie synchronizuje się z innymi urządzeniami i nie wpływa na konto na giełdzie.",
   "cryptoCancel": "Anuluj",
   "cryptoEmpty": "Żadna giełda nie jest podłączona",
   "cryptoEmptyHint":
@@ -816,7 +816,7 @@ const Map<String, String> stringsPl = {
   "cryptoLeadAcknowledge":
       "Sprawdziłem portfel i notatki, rozumiem, że preferowane są klucze tylko do odczytu, a wypłaty i przelewy są wyłączone",
   "cryptoLeadNotesBody":
-      "Zawsze preferuj API tylko do odczytu dla odpowiedniego portfela potencjalnych klientów. Dodaj oddzielnie spot i futures. Niektóre dedykowane klucze mają pozwolenie na handel, co niesie ze sobą ryzyko utraty aktywów; dbać o siebie. Można je nadal dodawać po pomyślnym teście i potwierdzeniu ryzyka. Jeśli to możliwe, wyłącz handel oraz wypłaty i przelewy. Ta aplikacja wyszukuje jedynie dane i nigdy nie dokonuje transakcji. Dane uwierzytelniające pozostają w pęku kluczy tego urządzenia, poza serwerami programistów, iCloud i kopiami zapasowymi. Wartości monet opierają się na cenach referencyjnych i kursach wymiany Coinbase; kwoty fiducjarne korzystają z kursów wymiany aplikacji.",
+      "Zawsze preferuj API tylko do odczytu dla odpowiedniego portfela potencjalnych klientów. Dodaj oddzielnie spot i futures. Niektóre dedykowane klucze mają pozwolenie na handel, co niesie ze sobą ryzyko utraty aktywów; dbać o siebie. Można je nadal dodawać po pomyślnym teście i potwierdzeniu ryzyka. Jeśli to możliwe, wyłącz handel oraz wypłaty i przelewy. Ta aplikacja wyszukuje jedynie dane i nigdy nie dokonuje transakcji. Po włączeniu systemowego Pęku kluczy iCloud dane dostępu mogą synchronizować się między urządzeniami tego samego konta Apple. Nie są wysyłane na serwery dewelopera ani umieszczane w eksportach JSON. Wartości monet opierają się na cenach referencyjnych i kursach wymiany Coinbase; kwoty fiducjarne korzystają z kursów wymiany aplikacji.",
   "cryptoScopeBinanceSpotLead":
       "Wykorzystuje odpowiedni przewód punktowy API do synchronizacji dostępnych, zablokowanych i całkowitych ilości oraz wartości szacunkowych. Dodaj każdy portfel osobno. Brak zapytań dotyczących kontraktów futures, podstawy kosztów lub niezrealizowanego spotu P&L. Zalecane są klucze tylko do odczytu; zezwolenia na handel wymagają potwierdzenia ryzyka przed dodaniem.",
   "cryptoLeadTradingPermission":

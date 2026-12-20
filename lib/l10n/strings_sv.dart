@@ -259,7 +259,7 @@ const Map<String, String> stringsSv = {
   "syncSettingsLabel": "iCloud synk",
   "syncItemSettings": "Inställningar",
   "syncScope":
-      "Inloggningsuppgifter till börser, integritetsinställningar och påminnelser om förfallodatum sparas bara på den här enheten.",
+      "Integritetsinställningar och förfallopåminnelser stannar på den här enheten. Börsens inloggningsuppgifter synkas separat via systemets iCloud-nyckelring.",
   "syncPrivacyNote":
       "Utan synkronisering finns tillgångsdata bara på den här enheten. Utvecklarens servrar lagrar dem inte.",
   "sortLabel": "Standardsortering",
@@ -711,7 +711,7 @@ const Map<String, String> stringsSv = {
   "cryptoEU": "EES",
   "cryptoNotes": "Innan du ansluter",
   "cryptoNotesBody":
-      "Föredrar alltid en dedikerad skrivskyddad API-nyckel. Inaktivera handel, uttag och överföringar. Handelsaktiverade nycklar medför en risk för förlust av tillgångar; ta hand om dig. De kan fortfarande läggas till efter ett lyckat test och riskbekräftelse. Denna app frågar bara efter data och handlar aldrig. Inloggningsuppgifterna finns kvar i enhetens nyckelring, externa utvecklarservrar, iCloud och säkerhetskopior. Kontrollera IP-begränsningar. Myntvärden använder referensmarknadspriser och Coinbase-växelkurser; fiat-belopp använder appens växelkurser. Uppskattningar är endast för referens.",
+      "Föredrar alltid en dedikerad skrivskyddad API-nyckel. Inaktivera handel, uttag och överföringar. Handelsaktiverade nycklar medför en risk för förlust av tillgångar; ta hand om dig. De kan fortfarande läggas till efter ett lyckat test och riskbekräftelse. Denna app frågar bara efter data och handlar aldrig. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Kontrollera IP-begränsningar. Myntvärden använder referensmarknadspriser och Coinbase-växelkurser; fiat-belopp använder appens växelkurser. Uppskattningar är endast för referens.",
   "cryptoAcknowledge":
       "Jag har läst anteckningarna, förstår att skrivskyddade nycklar är att föredra, och har inaktiverat uttag och överföringar",
   "cryptoTest": "Testa anslutningen",
@@ -721,7 +721,7 @@ const Map<String, String> stringsSv = {
   "cryptoSave": "Lägg till anslutning",
   "cryptoRemove": "Ta bort anslutningen",
   "cryptoRemoveConfirm":
-      "Vill du ta bort den här anslutningen och dess lokala inloggningsuppgifter? Ditt utbyteskonto påverkas inte.",
+      "Ta bort anslutningen och dess uppgifter i iCloud-nyckelringen? Borttagningen synkas till dina andra enheter och påverkar inte ditt börskonto.",
   "cryptoCancel": "Avbryt",
   "cryptoEmpty": "Ingen växel ansluten",
   "cryptoEmptyHint":
@@ -819,7 +819,7 @@ const Map<String, String> stringsSv = {
   "cryptoLeadAcknowledge":
       "Jag har kontrollerat portföljen och anteckningarna, förstår att skrivskyddade nycklar är att föredra och inaktiverat uttag och överföringar",
   "cryptoLeadNotesBody":
-      "Föredrar alltid en skrivskyddad API för motsvarande leadportfölj. Lägg till Spot och Futures separat. Vissa dedikerade nycklar har handelstillstånd, vilket medför en risk för förlust av tillgångar; ta hand om dig. De kan fortfarande läggas till efter ett lyckat test och riskbekräftelse. Inaktivera handel där det är möjligt och inaktivera uttag och överföringar. Denna app frågar bara efter data och handlar aldrig. Inloggningsuppgifterna finns kvar i enhetens nyckelring, externa utvecklarservrar, iCloud och säkerhetskopior. Myntvärden använder referenspriser och Coinbase-växelkurser; fiat-belopp använder appens växelkurser.",
+      "Föredrar alltid en skrivskyddad API för motsvarande leadportfölj. Lägg till Spot och Futures separat. Vissa dedikerade nycklar har handelstillstånd, vilket medför en risk för förlust av tillgångar; ta hand om dig. De kan fortfarande läggas till efter ett lyckat test och riskbekräftelse. Inaktivera handel där det är möjligt och inaktivera uttag och överföringar. Denna app frågar bara efter data och handlar aldrig. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Myntvärden använder referenspriser och Coinbase-växelkurser; fiat-belopp använder appens växelkurser.",
   "cryptoScopeBinanceSpotLead":
       "Använder motsvarande Spot-avledning API för att synkronisera tillgängliga, låsta och totala kvantiteter och uppskattade värden. Lägg till varje portfölj separat. Inga terminsfrågor, kostnadsbas eller Spot orealiserade P&L. Skrivskyddade nycklar rekommenderas; handelstillstånd kräver riskbekräftelse innan de läggs till.",
   "cryptoLeadTradingPermission":

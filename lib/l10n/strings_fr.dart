@@ -264,7 +264,7 @@ const Map<String, String> stringsFr = {
   "syncSettingsLabel": "Synchronisation iCloud",
   "syncItemSettings": "Paramètres",
   "syncScope":
-      "Les identifiants des plateformes d’échange, les réglages de confidentialité et les rappels d’échéance restent sur cet appareil.",
+      "Les réglages de confidentialité et les rappels d’échéance restent sur cet appareil. Les identifiants de plateforme se synchronisent séparément via le trousseau iCloud du système.",
   "syncPrivacyNote":
       "Sans synchronisation, les données d’actifs restent sur cet appareil. Les serveurs du développeur ne les stockent pas.",
   "sortLabel": "Tri par défaut",
@@ -719,7 +719,7 @@ const Map<String, String> stringsFr = {
   "cryptoEU": "EEE",
   "cryptoNotes": "Avant de vous connecter",
   "cryptoNotesBody":
-      "Préférez toujours une clé API dédiée en lecture seule. Désactivez les échanges, les retraits et les transferts. Les clés permettant le trading comportent un risque de perte d'actifs ; prends soin de toi. Ils peuvent toujours être ajoutés après un test réussi et une reconnaissance des risques. Cette application interroge uniquement les données et n'échange jamais. Les informations d'identification restent dans le trousseau de cet appareil, en dehors des serveurs de développement, iCloud et dans les sauvegardes. Vérifiez les restrictions IP. Les valeurs des pièces utilisent les prix de référence du marché et les taux de change de Coinbase ; les montants fiduciaires utilisent les taux de change de l’application. Les estimations sont à titre de référence seulement.",
+      "Préférez toujours une clé API dédiée en lecture seule. Désactivez les échanges, les retraits et les transferts. Les clés permettant le trading comportent un risque de perte d'actifs ; prends soin de toi. Ils peuvent toujours être ajoutés après un test réussi et une reconnaissance des risques. Cette application interroge uniquement les données et n'échange jamais. Lorsque le trousseau iCloud du système est activé, les identifiants peuvent se synchroniser entre appareils utilisant le même compte Apple. Ils ne sont ni envoyés aux serveurs du développeur ni inclus dans les exports JSON. Vérifiez les restrictions IP. Les valeurs des pièces utilisent les prix de référence du marché et les taux de change de Coinbase ; les montants fiduciaires utilisent les taux de change de l’application. Les estimations sont à titre de référence seulement.",
   "cryptoAcknowledge":
       "J'ai lu les notes, je comprends que les clés en lecture seule sont préférées et j'ai désactivé les retraits et les transferts",
   "cryptoTest": "Tester la connexion",
@@ -729,7 +729,7 @@ const Map<String, String> stringsFr = {
   "cryptoSave": "Ajouter une connexion",
   "cryptoRemove": "Supprimer la connexion",
   "cryptoRemoveConfirm":
-      "Supprimer cette connexion et ses informations d'identification locales ? Votre compte d'échange n'est pas affecté.",
+      "Supprimer cette connexion et ses identifiants du trousseau iCloud ? La suppression se synchronise avec vos autres appareils, sans affecter votre compte sur la plateforme.",
   "cryptoCancel": "Annuler",
   "cryptoEmpty": "Aucun échange connecté",
   "cryptoEmptyHint":
@@ -829,7 +829,7 @@ const Map<String, String> stringsFr = {
   "cryptoLeadAcknowledge":
       "J'ai vérifié le portefeuille et les notes, je comprends que les clés en lecture seule sont préférées et j'ai désactivé les retraits et les transferts",
   "cryptoLeadNotesBody":
-      "Préférez toujours un API en lecture seule pour le portefeuille du trader principal correspondant. Ajoutez Spot et Futures séparément. Certaines clés dédiées disposent d'une autorisation de négociation, ce qui comporte un risque de perte d'actifs ; prends soin de toi. Ils peuvent toujours être ajoutés après un test réussi et une reconnaissance des risques. Désactivez le trading lorsque cela est possible, ainsi que les retraits et les transferts. Cette application interroge uniquement les données et n'échange jamais. Les informations d'identification restent dans le trousseau de cet appareil, en dehors des serveurs de développement, iCloud et dans les sauvegardes. Les valeurs des pièces utilisent les prix de référence et les taux de change de Coinbase ; les montants fiduciaires utilisent les taux de change de l’application.",
+      "Préférez toujours un API en lecture seule pour le portefeuille du trader principal correspondant. Ajoutez Spot et Futures séparément. Certaines clés dédiées disposent d'une autorisation de négociation, ce qui comporte un risque de perte d'actifs ; prends soin de toi. Ils peuvent toujours être ajoutés après un test réussi et une reconnaissance des risques. Désactivez le trading lorsque cela est possible, ainsi que les retraits et les transferts. Cette application interroge uniquement les données et n'échange jamais. Lorsque le trousseau iCloud du système est activé, les identifiants peuvent se synchroniser entre appareils utilisant le même compte Apple. Ils ne sont ni envoyés aux serveurs du développeur ni inclus dans les exports JSON. Les valeurs des pièces utilisent les prix de référence et les taux de change de Coinbase ; les montants fiduciaires utilisent les taux de change de l’application.",
   "cryptoScopeBinanceSpotLead":
       "Utilise le fil Spot API correspondant pour synchroniser les quantités disponibles, verrouillées et totales et les valeurs estimées. Ajoutez chaque portefeuille séparément. Aucune requête Futures, base de coût ou Spot P&L non réalisé. Les clés en lecture seule sont recommandées ; les autorisations de trading nécessitent une reconnaissance des risques avant d’être ajoutées.",
   "cryptoLeadTradingPermission":

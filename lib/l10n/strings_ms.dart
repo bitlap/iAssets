@@ -258,7 +258,7 @@ const Map<String, String> stringsMs = {
   "syncSettingsLabel": "iCloud segerak",
   "syncItemSettings": "tetapan",
   "syncScope":
-      "Bukti kelayakan bursa, tetapan privasi dan peringatan tarikh matang disimpan pada peranti ini sahaja.",
+      "Tetapan privasi dan peringatan matang kekal pada peranti ini. Bukti kelayakan bursa disegerakkan secara berasingan melalui Rantai Kunci iCloud sistem.",
   "syncPrivacyNote":
       "Tanpa penyegerakan, data aset disimpan pada peranti ini sahaja. Pelayan pembangun tidak menyimpannya.",
   "sortLabel": "Isih Lalai",
@@ -708,7 +708,7 @@ const Map<String, String> stringsMs = {
   "cryptoEU": "EEA",
   "cryptoNotes": "Sebelum menyambung",
   "cryptoNotesBody":
-      "Sentiasa memilih kunci API baca sahaja khusus. Lumpuhkan perdagangan, pengeluaran dan pemindahan. Kunci yang didayakan dagangan membawa risiko kehilangan aset; jaga diri. Mereka masih boleh ditambah selepas ujian yang berjaya dan pengakuan risiko. Apl ini hanya menanyakan data dan tidak pernah berdagang. Bukti kelayakan kekal dalam Rantai Kunci peranti ini, pelayan pembangun luar, iCloud dan sandaran. Semak sekatan IP. Nilai syiling menggunakan harga pasaran rujukan dan kadar pertukaran Coinbase; jumlah fiat menggunakan kadar pertukaran apl. Anggaran adalah untuk rujukan sahaja.",
+      "Sentiasa memilih kunci API baca sahaja khusus. Lumpuhkan perdagangan, pengeluaran dan pemindahan. Kunci yang didayakan dagangan membawa risiko kehilangan aset; jaga diri. Mereka masih boleh ditambah selepas ujian yang berjaya dan pengakuan risiko. Apl ini hanya menanyakan data dan tidak pernah berdagang. Apabila Rantai Kunci iCloud sistem diaktifkan, bukti kelayakan boleh disegerakkan antara peranti dengan Akaun Apple yang sama. Ia tidak dihantar ke pelayan pembangun atau disertakan dalam eksport JSON. Semak sekatan IP. Nilai syiling menggunakan harga pasaran rujukan dan kadar pertukaran Coinbase; jumlah fiat menggunakan kadar pertukaran apl. Anggaran adalah untuk rujukan sahaja.",
   "cryptoAcknowledge":
       "Saya telah membaca nota, memahami bahawa kunci baca sahaja lebih diutamakan, dan pengeluaran dan pemindahan yang dilumpuhkan",
   "cryptoTest": "Uji sambungan",
@@ -718,7 +718,7 @@ const Map<String, String> stringsMs = {
   "cryptoSave": "Tambah sambungan",
   "cryptoRemove": "Alih keluar sambungan",
   "cryptoRemoveConfirm":
-      "Alih keluar sambungan ini dan bukti kelayakan tempatannya? Akaun pertukaran anda tidak terjejas.",
+      "Alih keluar sambungan ini dan bukti kelayakannya daripada Rantai Kunci iCloud? Pengalihan keluar disegerakkan ke peranti lain dan tidak menjejaskan akaun bursa anda.",
   "cryptoCancel": "Batal",
   "cryptoEmpty": "Tiada pertukaran disambungkan",
   "cryptoEmptyHint":
@@ -817,7 +817,7 @@ const Map<String, String> stringsMs = {
   "cryptoLeadAcknowledge":
       "Saya telah menyemak portfolio dan nota, memahami bahawa kunci baca sahaja lebih disukai dan melumpuhkan pengeluaran dan pemindahan",
   "cryptoLeadNotesBody":
-      "Sentiasa memilih API baca sahaja untuk portfolio pedagang utama yang sepadan. Tambah Spot dan Niaga Hadapan secara berasingan. Beberapa kunci khusus mempunyai kebenaran perdagangan, yang membawa risiko kehilangan aset; jaga diri. Mereka masih boleh ditambah selepas ujian yang berjaya dan pengakuan risiko. Lumpuhkan perdagangan jika boleh, dan lumpuhkan pengeluaran dan pemindahan. Apl ini hanya menanyakan data dan tidak pernah berdagang. Bukti kelayakan kekal dalam Rantai Kunci peranti ini, pelayan pembangun luar, iCloud dan sandaran. Nilai syiling menggunakan harga rujukan dan kadar pertukaran Coinbase; jumlah fiat menggunakan kadar pertukaran apl.",
+      "Sentiasa memilih API baca sahaja untuk portfolio pedagang utama yang sepadan. Tambah Spot dan Niaga Hadapan secara berasingan. Beberapa kunci khusus mempunyai kebenaran perdagangan, yang membawa risiko kehilangan aset; jaga diri. Mereka masih boleh ditambah selepas ujian yang berjaya dan pengakuan risiko. Lumpuhkan perdagangan jika boleh, dan lumpuhkan pengeluaran dan pemindahan. Apl ini hanya menanyakan data dan tidak pernah berdagang. Apabila Rantai Kunci iCloud sistem diaktifkan, bukti kelayakan boleh disegerakkan antara peranti dengan Akaun Apple yang sama. Ia tidak dihantar ke pelayan pembangun atau disertakan dalam eksport JSON. Nilai syiling menggunakan harga rujukan dan kadar pertukaran Coinbase; jumlah fiat menggunakan kadar pertukaran apl.",
   "cryptoScopeBinanceSpotLead":
       "Menggunakan pedagang utama Spot yang sepadan API untuk menyegerakkan yang tersedia, dikunci dan jumlah kuantiti dan nilai anggaran. Tambah setiap portfolio secara berasingan. Tiada pertanyaan Niaga Hadapan, asas kos atau Spot belum direalisasikan P&L. Kekunci baca sahaja disyorkan; kebenaran perdagangan memerlukan pengakuan risiko sebelum menambah.",
   "cryptoLeadTradingPermission":

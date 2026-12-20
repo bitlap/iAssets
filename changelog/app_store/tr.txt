@@ -15,7 +15,7 @@ Farklı para birimlerinde varlıklar
 • Nakit, mevduat ve yatırımlarınızı kendi kategorilerinize ayırın. Vade hatırlatıcıları ayarlayın ve döviz kuru değişimlerinin toplam değere etkisini hesaplayın.
 
 Gizlilik ve güvenlik
-• Kayıt gerekmez. Veriler yerel olarak kaydedilir ve API anahtarları yalnızca cihazınızda kalır. Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin.
+• Kayıt gerekmez. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin.
 • Hisseleri (özel görseller dahil), kâr/zarar geçmişini, elle girilen varlıkları ve ayarları iCloud ile eşzamanlayın.
 
 iPhone ve iPad’de

@@ -15,7 +15,7 @@ Varat eri valuutoissa
 • Ryhmittele käteinen, talletukset ja sijoitukset omiin luokkiin. Aseta eräpäivämuistutuksia ja arvioi valuuttakurssien muutosten vaikutusta kokonaisarvoon.
 
 Tietosuoja ja turvallisuus
-• Rekisteröitymistä ei tarvita. Tiedot tallennetaan paikallisesti ja API-avaimet pysyvät laitteellasi. Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella.
+• Rekisteröitymistä ei tarvita. Kun järjestelmän iCloud-avainnippu on käytössä, tunnistetiedot voivat synkronoitua samaa Apple-tiliä käyttävien laitteiden välillä. Niitä ei lähetetä kehittäjän palvelimille eikä sisällytetä JSON-vienteihin. Lukitse sovellus Face ID / Touch ID -tunnistuksella ja piilota summat yhdellä napautuksella.
 • Synkronoi osakkeet (myös omat kuvat), voitto-/tappiohistoria, käsin syötetyt varat ja asetukset iCloudissa.
 
 iPhone ja iPad

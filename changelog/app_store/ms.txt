@@ -15,7 +15,7 @@ Aset dalam pelbagai mata wang
 • Susun tunai, deposit dan pelaburan mengikut kategori sendiri. Tetapkan peringatan tarikh matang dan anggarkan kesan perubahan kadar tukaran terhadap jumlah aset.
 
 Privasi dan keselamatan
-• Tiada pendaftaran diperlukan. Data disimpan secara setempat dan kunci API kekal pada peranti anda sahaja. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan amaun dengan satu ketikan.
+• Tiada pendaftaran diperlukan. Apabila Rantai Kunci iCloud sistem diaktifkan, bukti kelayakan boleh disegerakkan antara peranti dengan Akaun Apple yang sama. Ia tidak dihantar ke pelayan pembangun atau disertakan dalam eksport JSON. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan amaun dengan satu ketikan.
 • Segerakkan saham (termasuk imej tersuai), sejarah untung/rugi, aset manual dan tetapan melalui iCloud.
 
 Pada iPhone dan iPad

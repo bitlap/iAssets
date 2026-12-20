@@ -844,20 +844,21 @@ class _SettingsPageState extends State<SettingsPage> {
               onTap: () => _onSortChanged(option['key']!),
             );
           }),
-          // 排序方向切换
+          // 标题紧邻两个方向选项；长译文或大字号按内容换行。
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 12),
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 4,
               children: [
                 Text(
                   SettingsConfig.sortDirectionLabel,
                   style: TextStyles.body13Grey,
                 ),
-                const SizedBox(height: 8),
                 Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                  spacing: 4,
+                  runSpacing: 4,
                   children: [
                     appChoiceChip(
                       avatar: const Icon(Icons.arrow_upward, size: 16),

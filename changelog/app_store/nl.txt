@@ -15,7 +15,7 @@ Vermogen in meerdere valuta’s
 • Deel geld, deposito’s en beleggingen in eigen categorieën in. Stel herinneringen in voor vervaldata en bereken wat een koerswijziging van een valuta voor je totale vermogen betekent.
 
 Privacy en beveiliging
-• Aanmelden hoeft niet. Je gegevens worden lokaal opgeslagen. API-sleutels blijven op je apparaat. Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik.
+• Aanmelden hoeft niet. Je gegevens worden lokaal opgeslagen. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik.
 • Synchroniseer aandelen (inclusief eigen afbeeldingen), winst-/verliesgeschiedenis, handmatige bezittingen en instellingen via iCloud.
 
 Op iPhone en iPad

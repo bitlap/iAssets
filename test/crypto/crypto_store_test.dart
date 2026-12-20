@@ -23,7 +23,26 @@ class MemoryPersistence implements CryptoPersistence {
   }
 
   @override
-  Future<void> writeConnections(String value) async => connections = value;
+  Future<void> saveConnection(String id, String value) async {
+    if (fail) throw Exception('locked');
+    final rows = connections == null
+        ? <dynamic>[]
+        : jsonDecode(connections!) as List;
+    rows.removeWhere((row) => row['id'] == id);
+    rows.add(jsonDecode(value));
+    connections = jsonEncode(rows);
+  }
+
+  @override
+  Future<void> removeConnections(List<String> ids) async {
+    if (fail) throw Exception('locked');
+    final rows = connections == null
+        ? <dynamic>[]
+        : jsonDecode(connections!) as List;
+    rows.removeWhere((row) => ids.contains(row['id']));
+    connections = jsonEncode(rows);
+  }
+
   @override
   Future<void> clearLegacyCache() async {
     legacyCache = null;
@@ -102,6 +121,172 @@ void main() {
   late MemoryPersistence persistence;
   late FakeReader reader;
   late CryptoStore store;
+  test(
+    'duplicate wallet checks include every alias of the displayed account',
+    () async {
+      final p = MemoryPersistence()
+        ..connections = jsonEncode([
+          connection(
+            id: 'a',
+            key: 'first',
+          ).identified('one', ['wallet-x']).toSecureJson(),
+          connection(
+            id: 'b',
+            key: 'second',
+          ).identified('two', ['wallet-x', 'wallet-y']).toSecureJson(),
+        ]);
+      final r = FakeReader(
+        CryptoSnapshot(
+          accountId: 'three',
+          updatedAt: DateTime.now(),
+          balances: [],
+          positions: [],
+          wallets: [],
+          accountReferences: ['wallet-y'],
+        ),
+      );
+      final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
+      await expectLater(
+        s.test(connection(id: 'c', key: 'third')),
+        throwsA(isA<CryptoSyncException>()),
+      );
+      expect(s.connections.single.id, 'a');
+      expect((jsonDecode(p.connections!) as List).length, 2);
+    },
+  );
+
+  test(
+    'changed synced credentials clear old session values before a fresh query completes',
+    () async {
+      final p = MemoryPersistence();
+      final r = FakeReader(sample(DateTime.now()));
+      final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
+      await s.add(await s.test(connection()));
+      final changed = connection().identified('123').toSecureJson()
+        ..['secret'] = 'changed-secret';
+      p.connections = jsonEncode([changed]);
+      r.gate = Completer<void>();
+      final refreshing = s.refresh();
+      for (var i = 0; i < 20 && r.calls < 2; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      expect(r.calls, 2);
+      expect(s.snapshot('a'), isNull);
+      expect(s.cachedValuation, isNull);
+      r.gate!.complete();
+      await refreshing;
+      expect(s.snapshot('a'), isNotNull);
+    },
+  );
+  test(
+    'refresh reads cross-device additions and removals without stale balances',
+    () async {
+      final p = MemoryPersistence();
+      final r = FakeReader(sample(DateTime.now()));
+      final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
+      await s.refresh();
+      expect(s.connections, isEmpty);
+      p.connections = jsonEncode([
+        connection().identified('123').toSecureJson(),
+      ]);
+      await s.refresh();
+      expect(s.connections.single.id, 'a');
+      expect(s.totalUsd, amount('1050'));
+      p.connections = '[]';
+      await s.refresh();
+      expect(s.connections, isEmpty);
+      expect(s.snapshot('a'), isNull);
+      expect(s.cachedValuation!.totalUsd, Decimal.zero);
+      expect(r.calls, 1);
+    },
+  );
+
+  test(
+    'cross-device duplicate accounts are valued once and removed together',
+    () async {
+      final p = MemoryPersistence()
+        ..connections = jsonEncode([
+          connection(id: 'a').identified('123').toSecureJson(),
+          connection(
+            id: 'z',
+            key: 'second-key',
+          ).identified('123').toSecureJson(),
+        ]);
+      final r = FakeReader(sample(DateTime.now()));
+      final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
+      await s.refresh();
+      expect(s.connections.single.id, 'a');
+      expect(s.totalUsd, amount('1050'));
+      expect(r.calls, 1);
+      await s.remove('a');
+      expect(jsonDecode(p.connections!), isEmpty);
+      expect(s.connections, isEmpty);
+    },
+  );
+
+  test(
+    'adding after another device changes credentials does not replace its connections',
+    () async {
+      final p = MemoryPersistence();
+      final r = FakeReader(sample(DateTime.now()));
+      final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
+      final tested = await s.test(connection());
+      p.connections = jsonEncode([
+        connection(
+          id: 'remote',
+          key: 'remote-key',
+        ).identified('456').toSecureJson(),
+      ]);
+      await s.add(tested);
+      expect(s.connections.map((c) => c.id), unorderedEquals(['a', 'remote']));
+      expect((jsonDecode(p.connections!) as List).length, 2);
+      await s.remove('a');
+      expect((jsonDecode(p.connections!) as List).single['id'], 'remote');
+    },
+  );
+
+  test(
+    'a duplicate arriving after testing blocks addition without overwriting it',
+    () async {
+      final p = MemoryPersistence();
+      final r = FakeReader(sample(DateTime.now()));
+      final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
+      final tested = await s.test(connection());
+      p.connections = jsonEncode([
+        connection(
+          id: 'remote',
+          key: 'remote-key',
+        ).identified('123').toSecureJson(),
+      ]);
+      final saved = p.connections;
+      await expectLater(s.add(tested), throwsA(isA<CryptoSyncException>()));
+      expect(p.connections, saved);
+      expect(s.connections.single.id, 'remote');
+    },
+  );
+
+  test(
+    'failed cross-device reads preserve data and block writes until recovery',
+    () async {
+      final p = MemoryPersistence();
+      final r = FakeReader(sample(DateTime.now()));
+      final s = CryptoStore(persistence: p, reader: r, canAccess: () => true);
+      await s.add(await s.test(connection()));
+      final saved = p.connections;
+      p.fail = true;
+      await s.refresh();
+      expect(s.storageError, isNotNull);
+      expect(s.connections.single.id, 'a');
+      expect(s.snapshot('a'), isNotNull);
+      await expectLater(s.remove('a'), throwsA(isA<CryptoSyncException>()));
+      expect(p.connections, saved);
+      expect(r.calls, 1);
+      p.fail = false;
+      await s.refresh();
+      expect(s.storageError, isNull);
+      expect(r.calls, 2);
+    },
+  );
   test(
     'free crypto neither loads credentials nor makes exchange requests',
     () async {

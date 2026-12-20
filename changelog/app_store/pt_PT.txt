@@ -15,7 +15,7 @@ Património em várias moedas
 • Organize dinheiro, depósitos e investimentos por categoria. Ative lembretes de vencimento e simule o efeito das variações cambiais no seu património por moeda.
 
 Privacidade e segurança
-• Sem registo. Os dados são guardados no dispositivo e as chaves da API ficam apenas nele. Proteja a app com Face ID / Touch ID e oculte os valores com um toque.
+• Sem registo. Com o Porta-chaves iCloud do sistema ativo, as credenciais podem ser sincronizadas entre dispositivos da mesma conta Apple. Não são enviadas para servidores do programador nem incluídas nas exportações JSON. Proteja a app com Face ID / Touch ID e oculte os valores com um toque.
 • Sincronize ações (incluindo imagens personalizadas), histórico de ganhos/perdas, ativos manuais e definições através do iCloud.
 
 No iPhone e no iPad

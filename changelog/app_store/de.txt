@@ -15,7 +15,7 @@ Vermögen in mehreren Währungen
 • Ordnen Sie Bargeld, Einlagen und Anlagen eigenen Kategorien zu. Lassen Sie sich an Fälligkeiten erinnern und simulieren Sie, wie sich Wechselkurse auf Ihr Gesamtvermögen auswirken.
 
 Datenschutz und Sicherheit
-• Keine Registrierung nötig. Ihre Daten werden lokal gespeichert. API-Schlüssel bleiben auf Ihrem Gerät. Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus.
+• Keine Registrierung nötig. Ihre Daten werden lokal gespeichert. Bei aktiviertem iCloud-Schlüsselbund des Systems können Zugangsdaten zwischen Geräten desselben Apple Accounts synchronisiert werden. Sie werden weder an Entwicklerserver gesendet noch in JSON-Exporte aufgenommen. Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus.
 • Synchronisieren Sie Aktien (einschließlich eigener Bilder), den Gewinn-/Verlustverlauf, manuell erfasste Werte und Einstellungen über iCloud.
 
 Auf iPhone und iPad

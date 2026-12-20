@@ -256,7 +256,7 @@ const Map<String, String> stringsVi = {
   "syncSettingsLabel": "Đồng bộ hóa iCloud",
   "syncItemSettings": "Cài đặt",
   "syncScope":
-      "Thông tin xác thực sàn giao dịch, cài đặt quyền riêng tư và lời nhắc đáo hạn chỉ được lưu trên thiết bị này.",
+      "Cài đặt quyền riêng tư và lời nhắc đáo hạn chỉ lưu trên thiết bị này. Thông tin xác thực sàn được đồng bộ riêng qua Chuỗi khóa iCloud của hệ thống.",
   "syncPrivacyNote":
       "Khi tắt đồng bộ, dữ liệu tài sản chỉ nằm trên thiết bị này. Máy chủ của nhà phát triển không lưu dữ liệu đó.",
   "sortLabel": "Sắp xếp mặc định",
@@ -703,7 +703,7 @@ const Map<String, String> stringsVi = {
   "cryptoEU": "EEA",
   "cryptoNotes": "Trước khi kết nối",
   "cryptoNotesBody":
-      "Luôn ưu tiên khóa API chỉ đọc chuyên dụng. Vô hiệu hóa giao dịch, rút ​​tiền và chuyển khoản. Các khóa hỗ trợ giao dịch có nguy cơ mất tài sản; bảo trọng. Chúng vẫn có thể được thêm vào sau khi thử nghiệm thành công và thừa nhận rủi ro. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch. Thông tin xác thực nằm trong Chuỗi khóa của thiết bị này, bên ngoài máy chủ của nhà phát triển, iCloud và các bản sao lưu. Kiểm tra các hạn chế IP. Giá trị tiền xu sử dụng giá thị trường tham chiếu và tỷ giá hối đoái Coinbase; số tiền fiat sử dụng tỷ giá hối đoái của ứng dụng. Ước tính chỉ mang tính chất tham khảo.",
+      "Luôn ưu tiên khóa API chỉ đọc chuyên dụng. Vô hiệu hóa giao dịch, rút ​​tiền và chuyển khoản. Các khóa hỗ trợ giao dịch có nguy cơ mất tài sản; bảo trọng. Chúng vẫn có thể được thêm vào sau khi thử nghiệm thành công và thừa nhận rủi ro. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Kiểm tra các hạn chế IP. Giá trị tiền xu sử dụng giá thị trường tham chiếu và tỷ giá hối đoái Coinbase; số tiền fiat sử dụng tỷ giá hối đoái của ứng dụng. Ước tính chỉ mang tính chất tham khảo.",
   "cryptoAcknowledge":
       "Tôi đã đọc ghi chú, hiểu rằng ưu tiên các khóa chỉ đọc và vô hiệu hóa việc rút và chuyển khoản",
   "cryptoTest": "Kiểm tra kết nối",
@@ -713,7 +713,7 @@ const Map<String, String> stringsVi = {
   "cryptoSave": "Thêm kết nối",
   "cryptoRemove": "Xóa kết nối",
   "cryptoRemoveConfirm":
-      "Xóa kết nối này và thông tin đăng nhập cục bộ của nó? Tài khoản trao đổi của bạn không bị ảnh hưởng.",
+      "Xóa kết nối này và thông tin xác thực trong Chuỗi khóa iCloud? Việc xóa sẽ đồng bộ với các thiết bị khác và không ảnh hưởng đến tài khoản trên sàn.",
   "cryptoCancel": "Hủy bỏ",
   "cryptoEmpty": "Không có trao đổi nào được kết nối",
   "cryptoEmptyHint": "Thêm API chỉ đọc để xem nội dung. Kéo xuống để làm mới.",
@@ -810,7 +810,7 @@ const Map<String, String> stringsVi = {
   "cryptoLeadAcknowledge":
       "Tôi đã kiểm tra danh mục đầu tư và ghi chú, hiểu rằng ưu tiên các khóa chỉ đọc và vô hiệu hóa việc rút tiền và chuyển khoản",
   "cryptoLeadNotesBody":
-      "Luôn ưu tiên API chỉ đọc cho danh mục khách hàng tiềm năng tương ứng. Thêm giao ngay và tương lai riêng biệt. Một số khóa chuyên dụng có quyền giao dịch, điều này có nguy cơ mất tài sản; bảo trọng. Chúng vẫn có thể được thêm vào sau khi thử nghiệm thành công và thừa nhận rủi ro. Vô hiệu hóa giao dịch nếu có thể và vô hiệu hóa việc rút tiền và chuyển khoản. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch. Thông tin xác thực nằm trong Chuỗi khóa của thiết bị này, bên ngoài máy chủ của nhà phát triển, iCloud và các bản sao lưu. Giá trị tiền xu sử dụng giá tham chiếu và tỷ giá hối đoái Coinbase; số tiền fiat sử dụng tỷ giá hối đoái của ứng dụng.",
+      "Luôn ưu tiên API chỉ đọc cho danh mục khách hàng tiềm năng tương ứng. Thêm giao ngay và tương lai riêng biệt. Một số khóa chuyên dụng có quyền giao dịch, điều này có nguy cơ mất tài sản; bảo trọng. Chúng vẫn có thể được thêm vào sau khi thử nghiệm thành công và thừa nhận rủi ro. Vô hiệu hóa giao dịch nếu có thể và vô hiệu hóa việc rút tiền và chuyển khoản. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Giá trị tiền xu sử dụng giá tham chiếu và tỷ giá hối đoái Coinbase; số tiền fiat sử dụng tỷ giá hối đoái của ứng dụng.",
   "cryptoScopeBinanceSpotLead":
       "Sử dụng Spot lead API tương ứng để đồng bộ hóa số lượng có sẵn, bị khóa và tổng số cũng như giá trị ước tính. Thêm từng danh mục đầu tư riêng biệt. Không có truy vấn Hợp đồng tương lai, cơ sở chi phí hoặc P&L chưa thực hiện giao ngay. Nên sử dụng các khóa chỉ đọc; quyền giao dịch yêu cầu thừa nhận rủi ro trước khi thêm.",
   "cryptoLeadTradingPermission":

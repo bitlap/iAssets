@@ -263,7 +263,7 @@ const Map<String, String> stringsEs = {
   "syncSettingsLabel": "Sincronización iCloud",
   "syncItemSettings": "Configuración",
   "syncScope":
-      "Las credenciales de las plataformas de intercambio, los ajustes de privacidad y los avisos de vencimiento solo se guardan en este dispositivo.",
+      "Los ajustes de privacidad y los avisos de vencimiento permanecen en este dispositivo. Las credenciales del exchange se sincronizan por separado mediante el llavero de iCloud del sistema.",
   "syncPrivacyNote":
       "Sin sincronización, los datos de activos quedan en este dispositivo. Los servidores del desarrollador no los almacenan.",
   "sortLabel": "Orden predeterminado",
@@ -716,7 +716,7 @@ const Map<String, String> stringsEs = {
   "cryptoEU": "EEE",
   "cryptoNotes": "Antes de conectar",
   "cryptoNotesBody":
-      "Prefiera siempre una clave API dedicada de solo lectura. Deshabilite el comercio, los retiros y las transferencias. Las claves habilitadas para el comercio conllevan un riesgo de pérdida de activos; cuidarse. Aún se pueden agregar después de una prueba exitosa y el reconocimiento del riesgo. Esta aplicación solo consulta datos y nunca realiza transacciones. Las credenciales permanecen en el llavero de este dispositivo, en los servidores externos del desarrollador, en iCloud y en las copias de seguridad. Verifique las restricciones de IP. Los valores de las monedas utilizan precios de mercado de referencia y tipos de cambio de Coinbase; Los montos fiduciarios utilizan los tipos de cambio de la aplicación. Las estimaciones son sólo para referencia.",
+      "Prefiera siempre una clave API dedicada de solo lectura. Deshabilite el comercio, los retiros y las transferencias. Las claves habilitadas para el comercio conllevan un riesgo de pérdida de activos; cuidarse. Aún se pueden agregar después de una prueba exitosa y el reconocimiento del riesgo. Esta aplicación solo consulta datos y nunca realiza transacciones. Con el llavero de iCloud del sistema activado, las credenciales pueden sincronizarse entre dispositivos de la misma cuenta de Apple. No se envían a servidores del desarrollador ni se incluyen en las exportaciones JSON. Verifique las restricciones de IP. Los valores de las monedas utilizan precios de mercado de referencia y tipos de cambio de Coinbase; Los montos fiduciarios utilizan los tipos de cambio de la aplicación. Las estimaciones son sólo para referencia.",
   "cryptoAcknowledge":
       "He leído las notas, entiendo que se prefieren las claves de solo lectura y deshabilité los retiros y transferencias.",
   "cryptoTest": "Conexión de prueba",
@@ -726,7 +726,7 @@ const Map<String, String> stringsEs = {
   "cryptoSave": "Agregar conexión",
   "cryptoRemove": "Quitar conexión",
   "cryptoRemoveConfirm":
-      "¿Eliminar esta conexión y sus credenciales locales? Su cuenta de intercambio no se ve afectada.",
+      "¿Eliminar esta conexión y sus credenciales del llavero de iCloud? La eliminación se sincroniza con tus otros dispositivos y no afecta a tu cuenta del exchange.",
   "cryptoCancel": "Cancelar",
   "cryptoEmpty": "No hay intercambio conectado",
   "cryptoEmptyHint":
@@ -826,7 +826,7 @@ const Map<String, String> stringsEs = {
   "cryptoLeadAcknowledge":
       "Revisé la cartera y las notas, entiendo que se prefieren las claves de solo lectura y deshabilité los retiros y transferencias.",
   "cryptoLeadNotesBody":
-      "Prefiera siempre un API de solo lectura para la cartera de clientes potenciales correspondiente. Agregue al contado y futuros por separado. Algunas claves dedicadas tienen permiso comercial, lo que conlleva un riesgo de pérdida de activos; cuidarse. Aún se pueden agregar después de una prueba exitosa y el reconocimiento del riesgo. Deshabilite el comercio cuando sea posible y deshabilite los retiros y transferencias. Esta aplicación solo consulta datos y nunca realiza transacciones. Las credenciales permanecen en el llavero de este dispositivo, en los servidores externos del desarrollador, en iCloud y en las copias de seguridad. Los valores de las monedas utilizan precios de referencia y tipos de cambio de Coinbase; Los montos fiduciarios utilizan los tipos de cambio de la aplicación.",
+      "Prefiera siempre un API de solo lectura para la cartera de clientes potenciales correspondiente. Agregue al contado y futuros por separado. Algunas claves dedicadas tienen permiso comercial, lo que conlleva un riesgo de pérdida de activos; cuidarse. Aún se pueden agregar después de una prueba exitosa y el reconocimiento del riesgo. Deshabilite el comercio cuando sea posible y deshabilite los retiros y transferencias. Esta aplicación solo consulta datos y nunca realiza transacciones. Con el llavero de iCloud del sistema activado, las credenciales pueden sincronizarse entre dispositivos de la misma cuenta de Apple. No se envían a servidores del desarrollador ni se incluyen en las exportaciones JSON. Los valores de las monedas utilizan precios de referencia y tipos de cambio de Coinbase; Los montos fiduciarios utilizan los tipos de cambio de la aplicación.",
   "cryptoScopeBinanceSpotLead":
       "Utiliza el cable spot correspondiente API para sincronizar las cantidades disponibles, bloqueadas y totales y los valores estimados. Agregue cada cartera por separado. No consultas de Futuros, base costo o Spot no realizados P&L. Se recomiendan claves de sólo lectura; Los permisos comerciales requieren el reconocimiento del riesgo antes de agregarlos.",
   "cryptoLeadTradingPermission":

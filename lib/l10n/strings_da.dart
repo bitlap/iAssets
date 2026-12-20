@@ -257,7 +257,7 @@ const Map<String, String> stringsDa = {
   "syncSettingsLabel": "iCloud synkronisering",
   "syncItemSettings": "Indstillinger",
   "syncScope":
-      "Adgangsoplysninger til børser, anonymitetsindstillinger og påmindelser om udløb gemmes kun på denne enhed.",
+      "Privatlivsindstillinger og påmindelser om forfald bliver på denne enhed. Børsens loginoplysninger synkroniseres separat via systemets iCloud-nøglering.",
   "syncPrivacyNote":
       "Uden synkronisering gemmes aktivdata kun på denne enhed. Udviklerens servere gemmer dem ikke.",
   "sortLabel": "Standard sortering",
@@ -705,7 +705,7 @@ const Map<String, String> stringsDa = {
   "cryptoEU": "EØS",
   "cryptoNotes": "Før tilslutning",
   "cryptoNotesBody":
-      "Foretrækker altid en dedikeret skrivebeskyttet API-nøgle. Deaktiver handel, hævninger og overførsler. Handelsaktiverede nøgler medfører en risiko for tab af aktiver; passe på. De kan stadig tilføjes efter en vellykket test og risikoanerkendelse. Denne app forespørger kun data og handler aldrig. Legitimationsoplysningerne forbliver i denne enheds nøglering, eksterne udviklerservere, iCloud og sikkerhedskopier. Tjek IP-begrænsninger. Møntværdier bruger referencemarkedspriser og Coinbase-valutakurser; fiat-beløb bruger appens valutakurser. Estimater er kun til reference.",
+      "Foretrækker altid en dedikeret skrivebeskyttet API-nøgle. Deaktiver handel, hævninger og overførsler. Handelsaktiverede nøgler medfører en risiko for tab af aktiver; passe på. De kan stadig tilføjes efter en vellykket test og risikoanerkendelse. Denne app forespørger kun data og handler aldrig. Når systemets iCloud-nøglering er slået til, kan loginoplysninger synkroniseres mellem enheder med samme Apple-konto. De sendes ikke til udviklerens servere og medtages ikke i JSON-eksporter. Tjek IP-begrænsninger. Møntværdier bruger referencemarkedspriser og Coinbase-valutakurser; fiat-beløb bruger appens valutakurser. Estimater er kun til reference.",
   "cryptoAcknowledge":
       "Jeg har læst noterne, forstår, at skrivebeskyttede nøgler foretrækkes, og deaktiverede hævninger og overførsler",
   "cryptoTest": "Test forbindelse",
@@ -715,7 +715,7 @@ const Map<String, String> stringsDa = {
   "cryptoSave": "Tilføj forbindelse",
   "cryptoRemove": "Fjern forbindelsen",
   "cryptoRemoveConfirm":
-      "Vil du fjerne denne forbindelse og dens lokale legitimationsoplysninger? Din udvekslingskonto er upåvirket.",
+      "Fjern denne forbindelse og dens oplysninger fra iCloud-nøgleringen? Fjernelsen synkroniseres til dine andre enheder og påvirker ikke din børskonto.",
   "cryptoCancel": "Annuller",
   "cryptoEmpty": "Ingen central tilsluttet",
   "cryptoEmptyHint":
@@ -813,7 +813,7 @@ const Map<String, String> stringsDa = {
   "cryptoLeadAcknowledge":
       "Jeg har tjekket porteføljen og noterne, forstår, at skrivebeskyttede nøgler foretrækkes, og deaktiveret hævninger og overførsler",
   "cryptoLeadNotesBody":
-      "Foretrækker altid en skrivebeskyttet API til den tilsvarende kundeemneportefølje. Tilføj Spot og Futures separat. Nogle dedikerede nøgler har handelstilladelse, hvilket indebærer en risiko for tab af aktiver; passe på. De kan stadig tilføjes efter en vellykket test og risikoanerkendelse. Deaktiver handel, hvor det er muligt, og deaktiver hævninger og overførsler. Denne app forespørger kun data og handler aldrig. Legitimationsoplysningerne forbliver i denne enheds nøglering, eksterne udviklerservere, iCloud og sikkerhedskopier. Møntværdier bruger referencepriser og Coinbase-valutakurser; fiat-beløb bruger appens valutakurser.",
+      "Foretrækker altid en skrivebeskyttet API til den tilsvarende kundeemneportefølje. Tilføj Spot og Futures separat. Nogle dedikerede nøgler har handelstilladelse, hvilket indebærer en risiko for tab af aktiver; passe på. De kan stadig tilføjes efter en vellykket test og risikoanerkendelse. Deaktiver handel, hvor det er muligt, og deaktiver hævninger og overførsler. Denne app forespørger kun data og handler aldrig. Når systemets iCloud-nøglering er slået til, kan loginoplysninger synkroniseres mellem enheder med samme Apple-konto. De sendes ikke til udviklerens servere og medtages ikke i JSON-eksporter. Møntværdier bruger referencepriser og Coinbase-valutakurser; fiat-beløb bruger appens valutakurser.",
   "cryptoScopeBinanceSpotLead":
       "Bruger den tilsvarende Spot-afledning API til at synkronisere tilgængelige, låste og samlede mængder og estimerede værdier. Tilføj hver portefølje separat. Ingen Futures-forespørgsler, omkostningsgrundlag eller Spot urealiseret P&L. Skrivebeskyttede nøgler anbefales; handelstilladelser kræver risikoanerkendelse, før de tilføjes.",
   "cryptoLeadTradingPermission":

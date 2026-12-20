@@ -259,7 +259,7 @@ const Map<String, String> stringsRo = {
   "syncSettingsLabel": "Sincronizare iCloud",
   "syncItemSettings": "Setări",
   "syncScope":
-      "Datele de acces la burse, setările de confidențialitate și mementourile de scadență rămân doar pe acest dispozitiv.",
+      "Setările de confidențialitate și mementourile de scadență rămân pe acest dispozitiv. Datele de acces la bursă se sincronizează separat prin Portchei iCloud al sistemului.",
   "syncPrivacyNote":
       "Fără sincronizare, datele activelor rămân pe acest dispozitiv. Serverele dezvoltatorului nu le stochează.",
   "sortLabel": "Sortare implicită",
@@ -710,7 +710,7 @@ const Map<String, String> stringsRo = {
   "cryptoEU": "SEE",
   "cryptoNotes": "Înainte de conectare",
   "cryptoNotesBody":
-      "Preferați întotdeauna o cheie API dedicată numai pentru citire. Dezactivați tranzacționarea, retragerile și transferurile. Cheile activate pentru tranzacționare prezintă un risc de pierdere a activelor; ai grijă. Ele pot fi adăugate în continuare după un test de succes și confirmarea riscului. Această aplicație interogează doar date și nu tranzacționează niciodată. Acreditările rămân în brelocul acestui dispozitiv, serverele de dezvoltare din afara, iCloud și backup-urile. Verificați restricțiile IP. Valorile monedelor folosesc prețurile de referință ale pieței și ratele de schimb Coinbase; sumele fiat folosesc cursurile de schimb ale aplicației. Estimările sunt doar pentru referință.",
+      "Preferați întotdeauna o cheie API dedicată numai pentru citire. Dezactivați tranzacționarea, retragerile și transferurile. Cheile activate pentru tranzacționare prezintă un risc de pierdere a activelor; ai grijă. Ele pot fi adăugate în continuare după un test de succes și confirmarea riscului. Această aplicație interogează doar date și nu tranzacționează niciodată. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Verificați restricțiile IP. Valorile monedelor folosesc prețurile de referință ale pieței și ratele de schimb Coinbase; sumele fiat folosesc cursurile de schimb ale aplicației. Estimările sunt doar pentru referință.",
   "cryptoAcknowledge":
       "Am citit notele, am înțeles că sunt de preferat cheile numai pentru citire și am dezactivat retragerile și transferurile",
   "cryptoTest": "Testați conexiunea",
@@ -720,7 +720,7 @@ const Map<String, String> stringsRo = {
   "cryptoSave": "Adăugați conexiune",
   "cryptoRemove": "Eliminați conexiunea",
   "cryptoRemoveConfirm":
-      "Eliminați această conexiune și acreditările locale? Contul dvs. de schimb nu este afectat.",
+      "Eliminați această conexiune și datele sale de acces din Portchei iCloud? Eliminarea se sincronizează cu celelalte dispozitive și nu afectează contul de pe bursă.",
   "cryptoCancel": "Anulează",
   "cryptoEmpty": "Niciun schimb conectat",
   "cryptoEmptyHint":
@@ -820,7 +820,7 @@ const Map<String, String> stringsRo = {
   "cryptoLeadAcknowledge":
       "Am verificat portofoliul și notele, am înțeles că sunt preferate cheile numai pentru citire și am dezactivat retragerile și transferurile",
   "cryptoLeadNotesBody":
-      "Preferați întotdeauna un API numai în citire pentru portofoliul traderului principal corespunzător. Adăugați Spot și Futures separat. Unele chei dedicate au permisiunea de tranzacționare, ceea ce implică un risc de pierdere a activelor; ai grijă. Ele pot fi adăugate în continuare după un test de succes și confirmarea riscului. Dezactivați tranzacționarea acolo unde este posibil și dezactivați retragerile și transferurile. Această aplicație interogează doar date și nu tranzacționează niciodată. Acreditările rămân în brelocul acestui dispozitiv, serverele de dezvoltare din afara, iCloud și backup-urile. Valorile monedelor folosesc prețuri de referință și rate de schimb Coinbase; sumele fiat folosesc cursurile de schimb ale aplicației.",
+      "Preferați întotdeauna un API numai în citire pentru portofoliul traderului principal corespunzător. Adăugați Spot și Futures separat. Unele chei dedicate au permisiunea de tranzacționare, ceea ce implică un risc de pierdere a activelor; ai grijă. Ele pot fi adăugate în continuare după un test de succes și confirmarea riscului. Dezactivați tranzacționarea acolo unde este posibil și dezactivați retragerile și transferurile. Această aplicație interogează doar date și nu tranzacționează niciodată. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Valorile monedelor folosesc prețuri de referință și rate de schimb Coinbase; sumele fiat folosesc cursurile de schimb ale aplicației.",
   "cryptoScopeBinanceSpotLead":
       "Utilizează lead-ul spot API corespunzător pentru a sincroniza cantitățile disponibile, blocate și totale și valorile estimate. Adăugați fiecare portofoliu separat. Fără interogări Futures, bază de cost sau Spot P&L nerealizate. Se recomandă cheile numai pentru citire; permisiunile de tranzacționare necesită recunoașterea riscului înainte de adăugare.",
   "cryptoLeadTradingPermission":

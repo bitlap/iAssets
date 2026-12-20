@@ -256,7 +256,7 @@ const Map<String, String> stringsCs = {
   "syncSettingsLabel": "Synchronizace iCloud",
   "syncItemSettings": "Nastavení",
   "syncScope":
-      "Přístupové údaje k burzám, nastavení soukromí a připomínky splatnosti zůstávají jen na tomto zařízení.",
+      "Nastavení soukromí a připomínky splatnosti zůstávají na tomto zařízení. Přihlašovací údaje burzy se synchronizují samostatně přes systémovou Klíčenku na iCloudu.",
   "syncPrivacyNote":
       "Bez synchronizace zůstávají údaje o aktivech jen v tomto zařízení. Servery vývojáře je neukládají.",
   "sortLabel": "Výchozí řazení",
@@ -703,7 +703,7 @@ const Map<String, String> stringsCs = {
   "cryptoEU": "EHP",
   "cryptoNotes": "Před připojením",
   "cryptoNotesBody":
-      "Vždy preferujte vyhrazený klíč API pouze pro čtení. Zakázat obchodování, výběry a převody. Klíče umožňující obchodování s sebou nesou riziko ztráty aktiv; starat se. Stále je lze přidat po úspěšném testu a uznání rizika. Tato aplikace pouze dotazuje data a nikdy neobchoduje. Přihlašovací údaje zůstávají v Keychain tohoto zařízení, externích vývojářských serverech, iCloudu a zálohách. Zkontrolujte omezení IP. Hodnoty mincí používají referenční tržní ceny a směnné kurzy Coinbase; fiat částky používají směnné kurzy aplikace. Odhady jsou pouze orientační.",
+      "Vždy preferujte vyhrazený klíč API pouze pro čtení. Zakázat obchodování, výběry a převody. Klíče umožňující obchodování s sebou nesou riziko ztráty aktiv; starat se. Stále je lze přidat po úspěšném testu a uznání rizika. Tato aplikace pouze dotazuje data a nikdy neobchoduje. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Zkontrolujte omezení IP. Hodnoty mincí používají referenční tržní ceny a směnné kurzy Coinbase; fiat částky používají směnné kurzy aplikace. Odhady jsou pouze orientační.",
   "cryptoAcknowledge":
       "Přečetl jsem si poznámky, rozumím tomu, že preferovány jsou klíče pouze pro čtení, a deaktivoval jsem výběry a převody",
   "cryptoTest": "Test připojení",
@@ -713,7 +713,7 @@ const Map<String, String> stringsCs = {
   "cryptoSave": "Přidat připojení",
   "cryptoRemove": "Odstraňte připojení",
   "cryptoRemoveConfirm":
-      "Odebrat toto připojení a jeho místní pověření? Váš výměnný účet není ovlivněn.",
+      "Odstranit toto připojení a jeho údaje z Klíčenky na iCloudu? Odstranění se synchronizuje s dalšími zařízeními a neovlivní váš účet na burze.",
   "cryptoCancel": "Zrušit",
   "cryptoEmpty": "Není připojena žádná ústředna",
   "cryptoEmptyHint":
@@ -812,7 +812,7 @@ const Map<String, String> stringsCs = {
   "cryptoLeadAcknowledge":
       "Zkontroloval jsem portfolio a poznámky, pochopil jsem, že preferovány jsou klíče pouze pro čtení, a zakázal jsem výběry a převody",
   "cryptoLeadNotesBody":
-      "Pro odpovídající portfolio leadů vždy upřednostňujte API pouze pro čtení. Přidejte Spot a Futures samostatně. Některé vyhrazené klíče mají povolení k obchodování, což s sebou nese riziko ztráty aktiv; starat se. Stále je lze přidat po úspěšném testu a uznání rizika. Zakažte obchodování, kde je to možné, a deaktivujte výběry a převody. Tato aplikace pouze dotazuje data a nikdy neobchoduje. Přihlašovací údaje zůstávají v Keychain tohoto zařízení, externích vývojářských serverech, iCloudu a zálohách. Hodnoty mincí používají referenční ceny a směnné kurzy Coinbase; fiat částky používají směnné kurzy aplikace.",
+      "Pro odpovídající portfolio leadů vždy upřednostňujte API pouze pro čtení. Přidejte Spot a Futures samostatně. Některé vyhrazené klíče mají povolení k obchodování, což s sebou nese riziko ztráty aktiv; starat se. Stále je lze přidat po úspěšném testu a uznání rizika. Zakažte obchodování, kde je to možné, a deaktivujte výběry a převody. Tato aplikace pouze dotazuje data a nikdy neobchoduje. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Hodnoty mincí používají referenční ceny a směnné kurzy Coinbase; fiat částky používají směnné kurzy aplikace.",
   "cryptoScopeBinanceSpotLead":
       "Používá odpovídající bodové vedení API k synchronizaci dostupných, uzamčených a celkových množství a odhadovaných hodnot. Přidejte každé portfolio samostatně. Žádné dotazy na futures, základ nákladů nebo nerealizovaný Spot P&L. Doporučují se klíče pouze pro čtení; obchodní oprávnění vyžadují před přidáním uznání rizika.",
   "cryptoLeadTradingPermission":
