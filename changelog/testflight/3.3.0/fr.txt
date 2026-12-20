@@ -1,4 +1,4 @@
-• Sélectionnez “Revenus de dividendes” dans les statistiques annuelles et vérifiez les paiements enregistrés par année, mois et filtre de positions. La démo et les portefeuilles réels doivent fonctionner de la même façon. Vérifiez l’espace avant les boutons dans les panneaux inférieurs courts, les aperçus des modifications et la disposition avec le clavier ouvert.
+• Vérifiez groupes, filtres et détails des comptes dans Statistiques annuelles et Dividendes. Contrôlez l’éligibilité à l’essai mensuel, le forfait par défaut, le renouvellement et la restauration des achats.
 • Activez le trousseau iCloud du système et testez la synchronisation et la suppression des connexions et identifiants entre appareils. Les sauvegardes exportées excluent les identifiants API.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.

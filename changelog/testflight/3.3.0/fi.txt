@@ -1,4 +1,4 @@
-• Valitse “Osinkotulot” vuositilastoissa ja tarkista kirjatut maksut koko vuodelta, kuukaudelta ja eri positiosuodattimilla. Demon ja oikeiden salkkujen tulee toimia samalla tavalla. Tarkista lyhyiden alapaneelien painikevälit, muutosten esikatselu ja asettelu näppäimistön ollessa auki.
+• Tarkista ryhmät, suodattimet ja tilitiedot näkymissä Vuosittaiset tilastot ja Osingot. Tarkista kuukausikokeilun kelpoisuus, oletustilaus, uusiminen ja ostojen palautus.
 • Ota järjestelmän iCloud-avainnippu käyttöön ja testaa yhteyksien ja tunnistetietojen synkronointi sekä poistaminen laitteiden välillä. Viedyt varmuuskopiot eivät sisällä API-tunnistetietoja.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.

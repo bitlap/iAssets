@@ -1,4 +1,4 @@
-• Chọn “Thu nhập từ cổ tức” trong thống kê năm và kiểm tra các khoản đã ghi nhận theo năm, tháng và từng bộ lọc vị thế. Danh mục demo và thực tế phải hoạt động giống nhau. Kiểm tra khoảng cách đến nút trong bảng dưới có ít nội dung, bản xem trước thay đổi và bố cục khi mở bàn phím.
+• Kiểm tra nhóm, bộ lọc và chi tiết tài khoản trong Thống kê hàng năm và Cổ tức. Kiểm tra điều kiện dùng thử tháng, gói mặc định, gia hạn và khôi phục giao dịch mua.
 • Bật Chuỗi khóa iCloud của hệ thống và kiểm tra đồng bộ, xóa kết nối và thông tin xác thực giữa các thiết bị. Bản sao lưu xuất ra không chứa thông tin xác thực API.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.

@@ -1,4 +1,4 @@
-• Wybierz “Dochody z dywidend” w statystykach rocznych i sprawdź zapisane płatności dla całego roku, miesiąca i każdego filtra pozycji. Demo i rzeczywiste portfele powinny działać jednakowo. Sprawdź odstęp do przycisków w dolnych panelach z krótką treścią, podgląd zmian i układ przy otwartej klawiaturze.
+• Sprawdź grupy, filtry i szczegóły kont w Statystyki roczne i Dywidendy. Sprawdź uprawnienia do miesięcznej próby, plan domyślny, odnowienie i przywracanie zakupów.
 • Włącz systemowy Pęk kluczy iCloud i sprawdź synchronizację oraz usuwanie połączeń i danych uwierzytelniających między urządzeniami. Eksportowane kopie nie zawierają danych API.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.

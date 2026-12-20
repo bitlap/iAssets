@@ -1,4 +1,4 @@
-• Selecteer “Dividendinkomsten” in de jaarstatistieken en controleer vastgelegde betalingen per jaar, maand en positiefilter. De demo en echte portefeuilles moeten hetzelfde werken. Controleer de ruimte tot knoppen in korte onderpanelen, wijzigingsvoorbeelden en de indeling met geopend toetsenbord.
+• Controleer groepen, filters en rekeningdetails in Jaarlijkse statistieken en Dividenden. Controleer de maandelijkse proefperiode, het standaardabonnement, verlenging en aankopen herstellen.
 • Schakel iCloud-sleutelhanger in en test het synchroniseren en verwijderen van verbindingen en inloggegevens tussen apparaten. Geëxporteerde back-ups bevatten geen API-inloggegevens.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.

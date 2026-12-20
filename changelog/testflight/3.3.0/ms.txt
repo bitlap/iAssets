@@ -1,4 +1,4 @@
-• Pilih “Pendapatan dividen” dalam statistik tahunan dan semak pembayaran yang direkodkan mengikut tahun, bulan dan setiap penapis posisi. Demo dan portfolio sebenar harus berfungsi sama. Semak jarak butang dalam panel bawah yang mempunyai sedikit kandungan, pratonton perubahan dan susun atur apabila papan kekunci dibuka.
+• Semak kumpulan, penapis dan butiran akaun dalam Perangkaan tahunan dan Dividen. Semak kelayakan percubaan bulanan, pelan lalai, pembaharuan dan pemulihan pembelian.
 • Dayakan Rantai Kunci iCloud sistem dan uji penyegerakan serta pemadaman sambungan dan kelayakan antara peranti. Sandaran yang dieksport tidak mengandungi kelayakan API.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.

@@ -1,4 +1,4 @@
-• Selecione “Renda de dividendos” nas estatísticas anuais e confira os pagamentos registrados por ano, mês e filtro de posições. A demonstração e as carteiras reais devem funcionar da mesma forma. Verifique o espaço até os botões nos painéis inferiores com pouco conteúdo, a prévia das alterações e o layout com o teclado aberto.
+• Confira grupos, filtros e detalhes das contas em Estatísticas anuais e Dividendos. Verifique a elegibilidade ao teste mensal, o plano padrão, a renovação e a restauração de compras.
 • Ative as Chaves do iCloud do sistema e teste a sincronização e remoção de conexões e credenciais entre dispositivos. Os backups exportados não incluem credenciais de API.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
