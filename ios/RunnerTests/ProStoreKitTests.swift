@@ -73,14 +73,18 @@ final class ProStoreKitTests: XCTestCase {
   @MainActor
   func testMonthlyTrialIsAnAppleIntroductoryTransactionAndNotOfferedTwice() async throws {
     try await withStore { session, store in
+      guard let verification = try? await AppTransaction.shared,
+            case .verified(let app) = verification, app.environment == .xcode else {
+        return XCTFail("The Xcode test store is unavailable; do not open a sandbox or production checkout")
+      }
       let initial = try await self.status(store)
       let catalog = try XCTUnwrap(initial["products"] as? [[String: Any]])
       let monthly = try XCTUnwrap(catalog.first { $0["id"] as? String == ProEntitlementPolicy.monthly })
       guard monthly["trialMonths"] as? Int == 1, monthly["trialPrice"] is String else {
         return XCTFail("The local StoreKit trial configuration could not be activated; do not fall back to the real store")
       }
-      // Validate the local Apple trial transaction independently of AppTransaction
-      // acquisition verification, which requires separate sandbox/device coverage.
+      // The local Apple trial transaction does not replace production acquisition
+      // and account-eligibility verification, which need sandbox/device coverage.
       let loaded = try await Product.products(for: [ProEntitlementPolicy.monthly])
       let product = try XCTUnwrap(loaded.first)
       let result = try await product.purchase()

@@ -42,7 +42,7 @@
 
 商品在打开购买页、恢复前台及购买前刷新，避免一直使用会话初次读取的试用信息。商品查询失败时禁用新购买，不丢弃尚有效的已验证权益。年付和永久买断维持原价与现有购买方式，不增加限时优惠、原价划线、营销倒计时或优惠配置文件。
 
-试用必须先在 App Store Connect 为月付创建 `FREE_TRIAL`、`ONE_MONTH`、1 个周期的介绍优惠；App 不自行赠送本地权益。配置仅覆盖商品已可售地区，不扩大 App 发行地区，也不改动固定老用户分界时间。后台设置和回读结果另记实施证据。
+试用必须先在 App Store Connect 为月付创建 `FREE_TRIAL`、`ONE_MONTH`、1 个周期的介绍优惠；App 不自行赠送本地权益。配置仅覆盖商品已可售地区，不扩大 App 发行地区，也不改动固定老用户分界时间。后台已于 2026-12-20 完成现有 174 个可售地区的配置和独立回读，详情见[试用发布记录](release-checks/3.3.0-无构建-monthly-trial.md)。新购买页代码需后续构建发布，后台设置不代表真实 Apple 账户的付款与续费链路已经验收。
 
 依据：[Apple 介绍优惠设置](https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-introductory-offers-for-auto-renewable-subscriptions/)、[StoreKit 介绍优惠资格](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/iseligibleforintrooffer)。
 
