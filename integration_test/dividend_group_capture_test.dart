@@ -99,11 +99,16 @@ void main() {
     await capture('annual-filters-collapsed');
     await tester.tap(find.byKey(const ValueKey('annual-filters')));
     await tester.pumpAndSettle();
-    tester
-        .widget<AppFilterDropdown<IncomeSource>>(
-          find.byKey(const ValueKey('annual-source')),
-        )
-        .onChanged(IncomeSource.dividend);
+    final sourceMenu = find.byKey(const ValueKey('annual-source'));
+    if (sourceMenu.evaluate().isNotEmpty) {
+      tester
+          .widget<AppFilterDropdown<IncomeSource>>(sourceMenu)
+          .onChanged(IncomeSource.dividend);
+    } else {
+      await tester.tap(
+        find.byKey(const ValueKey('annual-kind-IncomeSource.dividend')),
+      );
+    }
     await tester.pumpAndSettle();
     Future<void> card(String prefix) async {
       final finder = find.byWidgetPredicate(
@@ -128,14 +133,14 @@ void main() {
       }
       expect(finder, findsOneWidget);
       expect(tester.widget<DividendReceiptCard>(finder).accounts.length, 2);
-      revealVertically(tester.element(finder));
+      revealVertically(tester.element(finder.first));
       await tester.pumpAndSettle();
       await capture('$prefix-collapsed');
       await tester.tap(
         find.descendant(of: finder, matching: find.byType(InkWell)).first,
       );
       await tester.pumpAndSettle();
-      revealVertically(tester.element(finder));
+      revealVertically(tester.element(finder.first));
       await tester.pumpAndSettle();
       await capture('$prefix-expanded');
     }
