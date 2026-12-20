@@ -171,7 +171,14 @@ void main() {
   });
   test('new trading day archives only the last intraday value and updates baseline', () async {
     final now = DateTime.now();
-    final yesterday = now.subtract(const Duration(days: 2));
+    final priorDate = now.toUtc().subtract(const Duration(days: 2));
+    // UTC 18:00 在美东冬夏令时都远离 09:00 日界线，避免前一笔意外落入另一交易日。
+    final yesterday = DateTime.utc(
+      priorDate.year,
+      priorDate.month,
+      priorDate.day,
+      18,
+    );
     await IcloudStorage.saveDailyProfitHistory([
       ProfitSnapshot(
         time: now.subtract(const Duration(days: 400)),
