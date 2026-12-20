@@ -325,7 +325,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
         children: [
           Flexible(
             child: SingleChildScrollView(
-              padding: AppFormSpacing.bodyPadding,
+              padding: AppFormSpacing.bodyWithFooterPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

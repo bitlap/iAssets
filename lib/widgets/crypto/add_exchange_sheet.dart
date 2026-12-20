@@ -162,7 +162,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
           children: [
             Flexible(
               child: SingleChildScrollView(
-                padding: AppFormSpacing.bodyPadding,
+                padding: AppFormSpacing.bodyWithFooterPadding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

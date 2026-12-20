@@ -145,7 +145,7 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
               child: AbsorbPointer(
                 absorbing: _saving,
                 child: SingleChildScrollView(
-                  padding: AppFormSpacing.bodyPadding,
+                  padding: AppFormSpacing.bodyWithFooterPadding,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: AppFormSpacing.field,

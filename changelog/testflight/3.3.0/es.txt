@@ -1,4 +1,4 @@
-• Comprueba el mes de prueba gratis del plan mensual, el precio de renovación y el vencimiento. Si falla la restauración, no debe mostrarse la elegibilidad anterior.
+• Comprueba el mes de prueba gratis del plan mensual, el precio de renovación y el vencimiento. Si falla la restauración, no debe mostrarse la elegibilidad anterior. Comprueba el espacio hasta los botones en paneles inferiores con poco contenido, las vistas previas de cambios y el diseño con el teclado abierto.
 • Activa el llavero de iCloud del sistema y prueba la sincronización y eliminación de conexiones y credenciales entre dispositivos. Las copias exportadas no incluyen credenciales API.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.

@@ -427,7 +427,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
           children: [
             Flexible(
               child: SingleChildScrollView(
-                padding: AppFormSpacing.bodyPadding,
+                padding: AppFormSpacing.bodyWithFooterPadding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -614,7 +614,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                         ),
                       ),
                     ],
-                    const SizedBox(height: AppFormSpacing.section),
+                    if (!(_dividend && widget.dividend != null))
+                      const SizedBox(height: AppFormSpacing.section),
                     if (_dividend && widget.dividend != null)
                       _dividendComparison(valid, gross, fee, total)
                     else
@@ -760,6 +761,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
         changePreviewNumber(value, currency: original.currency, digits: 2);
     return ChangePreview(
       key: const ValueKey('dividend-edit-comparison'),
+      topGap: AppFormSpacing.section,
       namespace: 'dividend',
       rows: [
         ChangePreviewRow(

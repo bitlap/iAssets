@@ -63,7 +63,12 @@ class AppActionSheet extends StatelessWidget {
             children: [
               Flexible(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    0,
+                    20,
+                    footer == null ? 12 : 0,
+                  ),
                   child: child,
                 ),
               ),

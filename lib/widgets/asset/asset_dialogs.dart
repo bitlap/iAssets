@@ -252,9 +252,9 @@ class _BalanceDialogState extends State<_BalanceDialog> {
             ),
           ],
         ),
-        const SizedBox(height: AppFormSpacing.section),
         if (widget.asset != null)
           ChangePreview(
+            topGap: AppFormSpacing.section,
             namespace: 'asset',
             rows: [
               ..._assetIdentityPreview(
@@ -636,9 +636,9 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           value: autoRenew,
           onChanged: (value) => setState(() => autoRenew = value),
         ),
-        const SizedBox(height: 16),
         if (widget.td != null)
           ChangePreview(
+            topGap: 16,
             namespace: 'asset',
             rows: [
               ..._assetIdentityPreview(
@@ -888,9 +888,9 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
             ),
           ],
         ),
-        const SizedBox(height: AppFormSpacing.section),
         if (widget.wp != null)
           ChangePreview(
+            topGap: AppFormSpacing.section,
             namespace: 'asset',
             rows: [
               ..._assetIdentityPreview(

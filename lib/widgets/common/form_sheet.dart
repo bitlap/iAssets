@@ -124,7 +124,9 @@ class AppSheetBody extends StatelessWidget {
     children: [
       Flexible(
         child: SingleChildScrollView(
-          padding: AppFormSpacing.bodyPadding,
+          padding: footer == null
+              ? AppFormSpacing.bodyPadding
+              : AppFormSpacing.bodyWithFooterPadding,
           child: child,
         ),
       ),
@@ -147,6 +149,13 @@ class AppFormSpacing {
   static const bodyPadding = EdgeInsets.symmetric(
     horizontal: inset,
     vertical: action,
+  );
+  // 有底栏时由底栏提供间距，正文不再重复添加底部留白。
+  static const bodyWithFooterPadding = EdgeInsets.fromLTRB(
+    inset,
+    action,
+    inset,
+    0,
   );
   static const footerPadding = EdgeInsets.fromLTRB(inset, action, inset, inset);
 }

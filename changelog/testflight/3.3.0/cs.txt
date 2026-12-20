@@ -1,4 +1,4 @@
-• Ověřte bezplatný zkušební měsíc měsíčního plánu, cenu obnovení a platnost. Po neúspěšném obnovení nákupů se nesmí zobrazovat starý nárok na zkoušku.
+• Ověřte bezplatný zkušební měsíc měsíčního plánu, cenu obnovení a platnost. Po neúspěšném obnovení nákupů se nesmí zobrazovat starý nárok na zkoušku. Zkontrolujte odstup tlačítek v krátkých spodních panelech, náhled změn a rozložení při otevřené klávesnici.
 • Zapněte systémovou Klíčenku na iCloudu a ověřte synchronizaci a odstranění připojení a přihlašovacích údajů mezi zařízeními. Exportované zálohy neobsahují přihlašovací údaje API.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.

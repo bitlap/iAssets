@@ -26,6 +26,7 @@ import 'package:assets/models/asset_account.dart';
 import 'package:assets/services/demo/demo_portfolio.dart';
 import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/services/settings_service.dart';
+import 'package:assets/services/deposit_reminders.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
@@ -41,6 +42,21 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
   testWidgets('采集黑白主题的真实表单与操作记录', (tester) async {
+    // 布局采集不测试系统授权，避免通知提示覆盖原生截图。
+    // 只替换测试宿主的提醒通道，生产授权流程保持原样。
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      DepositReminders.channel,
+      (call) async => switch (call.method) {
+        'authorized' || 'request' => false,
+        _ => null,
+      },
+    );
+    addTearDown(() {
+      binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        DepositReminders.channel,
+        null,
+      );
+    });
     // 仅在专用 UI Review 模拟器运行：此处会写入示例记录。
     final directory = await getApplicationDocumentsDirectory();
     binding.testTextInput.register();
