@@ -31,11 +31,6 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.scrollUntilVisible(
-          find.text(L10n.t('proFreeLimits')),
-          180,
-        );
-        expect(find.text(L10n.t('proFreeLimits')), findsOneWidget);
-        await tester.scrollUntilVisible(
           find.text(L10n.t('proMonthlyName')),
           200,
         );
@@ -50,6 +45,22 @@ void main() {
           200,
         );
         expect(find.text(L10n.t('proLifetimeName')), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text(L10n.t('proFreeLimits')),
+          180,
+        );
+        expect(find.text(L10n.t('proFreeLimits')), findsOneWidget);
+        for (final key in [
+          'proBenefitUnlimited',
+          'proBenefitCategories',
+          'proBenefitRecords',
+          'proBenefitCrypto',
+          'proBenefitBackup',
+          'proBenefitCustom',
+        ]) {
+          expect(find.text(L10n.t(key)), findsOneWidget);
+        }
+        expect(find.text('免费版也包含'), findsNothing);
         expect(tester.takeException(), isNull);
       });
     }

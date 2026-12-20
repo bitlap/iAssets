@@ -128,11 +128,16 @@ class ProPage extends StatefulWidget {
 
 class _ProPageState extends State<ProPage> {
   late final ProService service = widget.service ?? ProService.instance;
-  String _selected = ProService.yearly;
+  String? _selected;
   bool _upgradeLifetime = false;
   bool get _permanent => service.kind == 'legacy' || service.kind == 'lifetime';
   bool get _showPlans => !_permanent && (!service.isPro || _upgradeLifetime);
-  String get _selectedId => _upgradeLifetime ? ProService.lifetime : _selected;
+  String get _selectedId => _upgradeLifetime
+      ? ProService.lifetime
+      : _selected ??
+            (!service.isPro && service.products.any((p) => p.hasMonthlyTrial)
+                ? ProService.monthly
+                : ProService.yearly);
   ProProduct? get _product =>
       service.products.where((p) => p.id == _selectedId).firstOrNull;
 
@@ -240,9 +245,21 @@ class _ProPageState extends State<ProPage> {
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
         ),
         actions: [
-          TextButton(
-            onPressed: service.busy ? null : _restore,
-            child: Text(L10n.t('proRestoreShort')),
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.sizeOf(context).width * .45,
+            ),
+            child: Tooltip(
+              message: L10n.t('proRestoreShort'),
+              child: TextButton(
+                onPressed: service.busy ? null : _restore,
+                child: Text(
+                  L10n.t('proRestoreShort'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
           ),
           const SizedBox(width: 8),
         ],
@@ -266,27 +283,7 @@ class _ProPageState extends State<ProPage> {
             ),
             const SizedBox(height: 24),
           ],
-          Text(
-            L10n.t('proBenefitsHeading'),
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 14),
-          _benefits(),
-          const SizedBox(height: 16),
-          Text(
-            L10n.t('proFreeLimits'),
-            style: TextStyle(
-              fontSize: 12,
-              height: 1.6,
-              color: AppColors.textSecondary,
-            ),
-          ),
           if (_showPlans) ...[
-            const SizedBox(height: 28),
             Text(
               L10n.t('proChoosePlan'),
               style: TextStyle(
@@ -321,6 +318,26 @@ class _ProPageState extends State<ProPage> {
               ),
             ),
           ],
+          const SizedBox(height: 28),
+          Text(
+            L10n.t('proBenefitsHeading'),
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 14),
+          _benefits(),
+          const SizedBox(height: 16),
+          Text(
+            L10n.t('proFreeLimits'),
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.6,
+              color: AppColors.textSecondary,
+            ),
+          ),
           if (service.kind == 'subscription') ...[
             TextButton(
               onPressed: () =>
@@ -348,6 +365,9 @@ class _ProPageState extends State<ProPage> {
                 color: AppColors.textSecondary,
               ),
             ),
+          const SizedBox(height: 16),
+          _privacyNotes(),
+          const SizedBox(height: 8),
           Wrap(
             alignment: WrapAlignment.center,
             children: [
@@ -420,10 +440,12 @@ class _ProPageState extends State<ProPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   const Icon(Icons.auto_awesome, size: 22, color: _gold),
-                  const SizedBox(width: 10),
                   const Text(
                     'iAssets',
                     style: TextStyle(
@@ -432,7 +454,6 @@ class _ProPageState extends State<ProPage> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 8,
@@ -551,60 +572,99 @@ class _ProPageState extends State<ProPage> {
             ],
           ),
         );
+    final benefits = [
+      (
+        Icons.show_chart,
+        const Color(0xFF537EAB),
+        'proBenefitUnlimited',
+        'proBenefitUnlimitedDetail',
+      ),
+      (
+        Icons.category_outlined,
+        const Color(0xFF648D83),
+        'proBenefitCategories',
+        'proBenefitCategoriesDetail',
+      ),
+      (
+        Icons.all_inclusive,
+        const Color(0xFF6586A3),
+        'proBenefitRecords',
+        'proBenefitRecordsDetail',
+      ),
+      (
+        Icons.currency_bitcoin,
+        const Color(0xFFB38A43),
+        'proBenefitCrypto',
+        'proBenefitCryptoDetail',
+      ),
+      (
+        Icons.import_export_rounded,
+        const Color(0xFF4C8D79),
+        'proBenefitBackup',
+        'proBenefitBackupDetail',
+      ),
+      (
+        Icons.edit_note_rounded,
+        const Color(0xFF8A6AA6),
+        'proBenefitCustom',
+        'proBenefitCustomDetail',
+      ),
+    ];
     return Column(
       children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: item(
-                  Icons.all_inclusive,
-                  const Color(0xFF537EAB),
-                  'proBenefitUnlimited',
-                  'proBenefitUnlimitedDetail',
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: item(
-                  Icons.currency_bitcoin,
-                  const Color(0xFFB38A43),
-                  'proBenefitCrypto',
-                  'proBenefitCryptoDetail',
-                ),
-              ),
-            ],
+        for (var row = 0; row < benefits.length; row += 2) ...[
+          if (row > 0) const SizedBox(height: 10),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var column = 0; column < 2; column++) ...[
+                  if (column > 0) const SizedBox(width: 10),
+                  Expanded(
+                    child: item(
+                      benefits[row + column].$1,
+                      benefits[row + column].$2,
+                      benefits[row + column].$3,
+                      benefits[row + column].$4,
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 10),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: item(
-                  Icons.import_export_rounded,
-                  const Color(0xFF4C8D79),
-                  'proBenefitBackup',
-                  'proBenefitBackupDetail',
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: item(
-                  Icons.edit_note_rounded,
-                  const Color(0xFF8A6AA6),
-                  'proBenefitCustom',
-                  'proBenefitCustomDetail',
-                ),
-              ),
-            ],
-          ),
-        ),
+        ],
       ],
     );
   }
+
+  Widget _privacyNotes() => Wrap(
+    alignment: WrapAlignment.center,
+    spacing: 16,
+    runSpacing: 8,
+    children: [
+      for (final note in [
+        (Icons.verified_user_outlined, 'proNoAds'),
+        (Icons.cloud_outlined, 'proDataStorage'),
+      ])
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(note.$1, size: 15, color: AppColors.textTertiary),
+            const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                L10n.t(note.$2),
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.5,
+                  color: AppColors.textTertiary,
+                ),
+              ),
+            ),
+          ],
+        ),
+    ],
+  );
 
   String _membershipStatus() {
     final title = L10n.t(switch (service.kind) {
@@ -711,16 +771,34 @@ class _ProPageState extends State<ProPage> {
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          product?.hasMonthlyTrial == true
-                              ? L10n.t('proTrialBilling')
-                                    .replaceAll('{price}', product!.price)
-                              : L10n.t(detail),
+                          L10n.t('proPlanAccess'),
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 1.5,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          L10n.t(detail),
                           style: TextStyle(
                             fontSize: 11,
                             height: 1.4,
                             color: AppColors.textSecondary,
                           ),
                         ),
+                        if (product?.hasMonthlyTrial == true) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            L10n.t('proTrialBilling')
+                                .replaceAll('{price}', product!.price),
+                            style: TextStyle(
+                              fontSize: 11,
+                              height: 1.5,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
                         if (price != null) ...[
                           const SizedBox(height: 8),
                           Text(
