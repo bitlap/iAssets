@@ -1,6 +1,7 @@
 import 'demo_scope.dart';
 import 'app_option_tile.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_ui.dart';
@@ -62,7 +63,12 @@ class AppActionSheet extends StatelessWidget {
             children: [
               Flexible(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    0,
+                    20,
+                    footer == null ? 12 : 0,
+                  ),
                   child: child,
                 ),
               ),

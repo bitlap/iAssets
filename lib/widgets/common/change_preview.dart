@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../../utils/currency_util.dart';
@@ -28,47 +28,58 @@ class ChangePreviewRow {
 class ChangePreview extends StatelessWidget {
   final String namespace;
   final List<ChangePreviewRow> rows;
-  const ChangePreview({super.key, required this.namespace, required this.rows});
+
+  /// 仅在有变更内容时保留与上方字段的间距。
+  final double topGap;
+  const ChangePreview({
+    super.key,
+    required this.namespace,
+    required this.rows,
+    this.topGap = 0,
+  });
 
   @override
   Widget build(BuildContext context) {
     final changedRows = rows.where((row) => row.before != row.after).toList();
     if (changedRows.isEmpty) return const SizedBox.shrink();
-    return DetailPanel(
-      children: [
-        Row(
-          children: [
-            const Expanded(child: SizedBox()),
-            Expanded(
-              child: Text(
-                L10n.t('activityBefore'),
-                textAlign: TextAlign.end,
-                style: TextStyles.caption,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                L10n.t('activityAfter'),
-                textAlign: TextAlign.end,
-                style: TextStyles.caption,
-              ),
-            ),
-          ],
-        ),
-        for (final row in changedRows) ...[
-          if (row.summary) const AppDivider(height: 1),
+    return Padding(
+      padding: EdgeInsets.only(top: topGap),
+      child: DetailPanel(
+        children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text(row.label, style: TextStyles.body13Grey)),
-              Expanded(child: _value(row, false)),
+              const Expanded(child: SizedBox()),
+              Expanded(
+                child: Text(
+                  L10n.t('activityBefore'),
+                  textAlign: TextAlign.end,
+                  style: TextStyles.caption,
+                ),
+              ),
               const SizedBox(width: 12),
-              Expanded(child: _value(row, true)),
+              Expanded(
+                child: Text(
+                  L10n.t('activityAfter'),
+                  textAlign: TextAlign.end,
+                  style: TextStyles.caption,
+                ),
+              ),
             ],
           ),
+          for (final row in changedRows) ...[
+            if (row.summary) const AppDivider(height: 1),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: Text(row.label, style: TextStyles.body13Grey)),
+                Expanded(child: _value(row, false)),
+                const SizedBox(width: 12),
+                Expanded(child: _value(row, true)),
+              ],
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 

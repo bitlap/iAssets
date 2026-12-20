@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../services/privacy_service.dart';
 
 /// 金额隐藏时，不构建原始数值，也不向无障碍服务暴露该数值。

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 空状态占据标题、筛选栏之后的剩余区域；内容过高时仍可随页面滚动。
 class SliverEmptyState extends StatelessWidget {

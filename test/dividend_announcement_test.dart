@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:assets/config/app_config.dart';
 import 'package:assets/models/dividend_announcement.dart';
 import 'package:assets/models/stock_model.dart';
@@ -11,13 +12,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
-Map<String, dynamic> fixture(String name) =>
-    jsonDecode(
-          File(
-            'test/fixtures/dividend_announcements/$name.json',
-          ).readAsStringSync(),
-        )
-        as Map<String, dynamic>;
+Map<String, dynamic> fixture(String name) => jsonDecode(
+  File('test/fixtures/dividend_announcements/$name.json').readAsStringSync(),
+) as Map<String, dynamic>;
 StockModel stock({
   String symbol = 'KO',
   String market = MarketUtil.exchangeNYSE,
@@ -307,9 +304,8 @@ void main() {
     expect(notice.noticeDate, DateTime(2026, 6, 20));
   });
   test('Yahoo核对证券身份及本期除息日，不能用年化金额推算', () {
-    final html = File(
-      'test/fixtures/dividend_announcements/yahoo-ko.html',
-    ).readAsStringSync();
+    final html = File('test/fixtures/dividend_announcements/yahoo-ko.html')
+        .readAsStringSync();
     final row = DividendAnnouncementService.parseYahooPage(
       html,
       stock: stock(),
@@ -427,9 +423,8 @@ void main() {
           return http.Response('{"data":{"dividends":{"rows":null}}}', 200);
         }
         return http.Response(
-          File(
-            'test/fixtures/dividend_announcements/yahoo-ko.html',
-          ).readAsStringSync(),
+          File('test/fixtures/dividend_announcements/yahoo-ko.html')
+              .readAsStringSync(),
           200,
         );
       }),

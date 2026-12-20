@@ -83,8 +83,7 @@ const Map<String, String> stringsKo = {
   "depositAtMaturity": "만기 이자",
   "depositIncomeNote":
       "총자산에는 아직 만기가 되지 않은 정기예금의 만기까지 예상 이자가 포함됩니다. 실제 지급 이자는 은행의 정산 내역을 확인하세요.",
-  "depositIncomeHelp":
-      "월평균 이자는 원금 × 연이율 ÷ 12입니다. 예상 누적 이자는 예치일부터 경과한 일수를 기준으로 계산합니다.\n\n월별 보기에서는 예치일부터 한 달씩 계산한 이자를 일수에 따라 달력의 각 월에 배분합니다. 매월 지급되는 금액은 아닙니다. 만기 보기에서는 원금을 제외한 전체 이자를 만기 월에 표시합니다.\n\n현재 예치 중인 기간만 포함하며 재예치하면 새 원금을 적용합니다. 총자산에는 예상 만기 원리금이 이미 포함되어 있습니다.",
+  "depositIncomeHelp": "월평균 이자는 원금 × 연이율 ÷ 12입니다. 예상 누적 이자는 예치일부터 경과한 일수를 기준으로 계산합니다.\n\n월별 보기에서는 예치일부터 한 달씩 계산한 이자를 일수에 따라 달력의 각 월에 배분합니다. 매월 지급되는 금액은 아닙니다. 만기 보기에서는 원금을 제외한 전체 이자를 만기 월에 표시합니다.\n\n현재 예치 중인 기간만 포함하며 재예치하면 새 원금을 적용합니다. 총자산에는 예상 만기 원리금이 이미 포함되어 있습니다.",
   "guideTitle": "사용 가이드",
   "guideStart": "iAssets 시작하기",
   "guideSkip": "건너뛰기",
@@ -125,8 +124,7 @@ const Map<String, String> stringsKo = {
   "corporateDue": "발효 · 확인 필요",
   "corporateApply": "조정 확인",
   "corporateHandled": "처리 완료",
-  "corporateHint":
-      "주식 수만 환산하며 총원가는 유지됩니다. 비율, 효력일 및 증권사의 단주 처리를 확인하세요. 공개 데이터는 지연되거나 누락될 수 있습니다.",
+  "corporateHint": "주식 수만 환산하며 총원가는 유지됩니다. 비율, 효력일 및 증권사의 단주 처리를 확인하세요. 공개 데이터는 지연되거나 누락될 수 있습니다.",
   "corporateReview": "보유 내역이 보정되었거나 이력이 불완전합니다. 중복 조정을 피하려면 먼저 확인하세요.",
   "corporateHandledHint":
       "주식 수나 원가를 변경하지 않고 처리 완료로 표시합니다. 앱의 보유 내역이 정확하고 추가 환산이 필요 없는지 확인하세요.",
@@ -151,8 +149,7 @@ const Map<String, String> stringsKo = {
 
   "syncRetryAction": "다시 동기화",
   "syncRetryDescription": "iCloud에 다시 연결하여 기기의 변경 사항을 올리고 클라우드 업데이트를 읽습니다.",
-  "syncBackupDescription":
-      "기기 데이터를 읽을 수 없으면 이 데이터 유형의 마지막 완전한 저장본을 복원할 수 있습니다. 이후 변경 사항은 손실될 수 있으며 손상된 원본은 보관됩니다.",
+  "syncBackupDescription": "기기 데이터를 읽을 수 없으면 이 데이터 유형의 마지막 완전한 저장본을 복원할 수 있습니다. 이후 변경 사항은 손실될 수 있으며 손상된 원본은 보관됩니다.",
   "syncRestoreAction": "이 버전 복원",
   "syncRestoreDescription":
       "이 기록만 선택한 버전으로 복원합니다. 다른 기록은 변경되지 않으며 보관된 버전도 유지됩니다.",
@@ -238,8 +235,7 @@ const Map<String, String> stringsKo = {
   "sectionOther": "기타",
   "syncSettingsLabel": "iCloud 동기화",
   "syncItemSettings": "설정",
-  "syncScope":
-      "개인정보 설정과 만기 알림은 이 기기에만 저장됩니다. 거래소 인증 정보는 시스템 키체인에 저장됩니다. 기기 간 동기화 여부는 시스템 iCloud 키체인 설정에서 제어하며, 이 스위치의 영향을 받지 않습니다.",
+  "syncScope": "개인정보 설정과 만기 알림은 이 기기에만 저장됩니다. 거래소 인증 정보는 시스템 키체인에 저장됩니다. 기기 간 동기화 여부는 시스템 iCloud 키체인 설정에서 제어하며, 이 스위치의 영향을 받지 않습니다.",
   "syncPrivacyNote": "동기화를 끄면 자산 데이터는 이 기기에만 저장됩니다. 개발자 서버에는 저장되지 않습니다.",
   "sortLabel": "기본 정렬",
   "sortByProfit": "투자이익순으로 정렬",
@@ -294,8 +290,7 @@ const Map<String, String> stringsKo = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "총자산",
   "assetTodayProfit": "오늘 손익",
-  "assetTodayProfitHelp":
-      "오늘의 손익은 누적 보유 조정 차액을 제외한 보유 손익에서 미국 동부 시간 오전 9시의 거래일 기준값을 뺀 금액입니다. 기준값도 같은 방식으로 계산하며 미국 서머타임을 따릅니다.",
+  "assetTodayProfitHelp": "오늘의 손익은 누적 보유 조정 차액을 제외한 보유 손익에서 미국 동부 시간 오전 9시의 거래일 기준값을 뺀 금액입니다. 기준값도 같은 방식으로 계산하며 미국 서머타임을 따릅니다.",
   "assetTotalCost": "시장 가치",
   "assetTotalProfit": "보유 손익",
   "assetTotalDividends": "보유 주식 배당금",
@@ -312,14 +307,10 @@ const Map<String, String> stringsKo = {
   "assetSelectCurrency": "통화 선택",
   "assetTotalCostHelp": "주당 현재 가격 × 보유 주식 수",
   "assetTotalRealizedPL": "실현손익",
-  "assetTotalProfitHelp":
-      "보유 손익 = 보유 평가금액 − 보유 원가. 보유 원가는 수수료를 포함한 매수 비용에서 순매도 대금을 차감하고 포지션 정정을 반영한 금액입니다. 현재 보유 중인 주식만 집계하며 해당 주식의 일부 매도 손익을 포함합니다.",
-  "assetTotalAssetsHelp":
-      "주식 자산은 현재 보유 주식의 평가금액입니다. 과거 순매도대금은 현재 자산에 더하지 않습니다. 매도대금을 현금으로 보유 중이면 자산 페이지에 별도로 기록하세요.",
-  "assetOverallAssetsHelp":
-      "총자산 = 보유 주식 평가금액 + 암호화폐 평가금액 + 기타 자산 잔액으로, 선택한 통화로 환산합니다. 배당금과 매도 대금은 별도로 더하지 않습니다. 현금으로 기록하면 자산 잔액에 포함됩니다.",
-  "assetTotalDividendsHelp":
-      "현재 보유 기간에 받은 세후 배당금의 합계입니다. 전량 매도 후 다시 매수하면 새로 집계합니다. 비율은 합계를 보유 주식의 현재 평가액으로 나눈 값이며 연 환산하지 않습니다.",
+  "assetTotalProfitHelp": "보유 손익 = 보유 평가금액 − 보유 원가. 보유 원가는 수수료를 포함한 매수 비용에서 순매도 대금을 차감하고 포지션 정정을 반영한 금액입니다. 현재 보유 중인 주식만 집계하며 해당 주식의 일부 매도 손익을 포함합니다.",
+  "assetTotalAssetsHelp": "주식 자산은 현재 보유 주식의 평가금액입니다. 과거 순매도대금은 현재 자산에 더하지 않습니다. 매도대금을 현금으로 보유 중이면 자산 페이지에 별도로 기록하세요.",
+  "assetOverallAssetsHelp": "총자산 = 보유 주식 평가금액 + 암호화폐 평가금액 + 기타 자산 잔액으로, 선택한 통화로 환산합니다. 배당금과 매도 대금은 별도로 더하지 않습니다. 현금으로 기록하면 자산 잔액에 포함됩니다.",
+  "assetTotalDividendsHelp": "현재 보유 기간에 받은 세후 배당금의 합계입니다. 전량 매도 후 다시 매수하면 새로 집계합니다. 비율은 합계를 보유 주식의 현재 평가액으로 나눈 값이며 연 환산하지 않습니다.",
   "assetTotalSellAmount": "순매도대금",
   "assetCostDetailLabel": "보유 원가",
   "assetFloatProfitLabel": "보유 손익",
@@ -441,8 +432,7 @@ const Map<String, String> stringsKo = {
   "recordsEmptyDiv": "아직 배당금이 없습니다",
   "recordsEmptyDivHint": "종목 카드를 열고 {action}에서 배당 추가",
   "profitResetToday": "오늘 차트 초기화",
-  "profitResetTodayHint":
-      "오늘의 모든 점을 지우고 현재 값을 기준으로 오늘 손익을 0부터 기록합니다. 이전 날짜의 차트와 거래 기록은 유지됩니다. 동기화된 기기에도 적용됩니다.",
+  "profitResetTodayHint": "오늘의 모든 점을 지우고 현재 값을 기준으로 오늘 손익을 0부터 기록합니다. 이전 날짜의 차트와 거래 기록은 유지됩니다. 동기화된 기기에도 적용됩니다.",
   "profitSelectPointHint": "차트를 탭하거나 드래그하여 삭제할 지점을 선택하세요",
   "profitRemovePoint": "선택한 점 삭제",
   "profitRemovePointHint":
@@ -666,8 +656,7 @@ const Map<String, String> stringsKo = {
   "cryptoUS": "미국/호주",
   "cryptoEU": "EEA",
   "cryptoNotes": "연결하기 전에",
-  "cryptoNotesBody":
-      "항상 전용 읽기 전용 API 키를 선호하세요. 거래, 출금 및 이체를 비활성화합니다. 거래가 가능한 키는 자산 손실의 위험이 있습니다. 잘 지내세요. 테스트가 성공적으로 완료되고 위험이 인정된 후에도 추가할 수 있습니다. 이 앱은 데이터를 조회만 하고 거래를 하지 않습니다. 시스템 iCloud 키체인을 켜면 동일한 Apple 계정을 사용하는 기기 간에 인증 정보를 동기화할 수 있습니다. 개발자 서버로 전송되지 않으며 JSON 내보내기에 포함되지 않습니다. IP 제한을 확인하세요. 코인 가치는 기준 시장 가격과 Coinbase 환율을 사용합니다. 법정화폐 금액은 앱의 환율을 사용합니다. 견적은 참고용입니다.",
+  "cryptoNotesBody": "항상 전용 읽기 전용 API 키를 선호하세요. 거래, 출금 및 이체를 비활성화합니다. 거래가 가능한 키는 자산 손실의 위험이 있습니다. 잘 지내세요. 테스트가 성공적으로 완료되고 위험이 인정된 후에도 추가할 수 있습니다. 이 앱은 데이터를 조회만 하고 거래를 하지 않습니다. 시스템 iCloud 키체인을 켜면 동일한 Apple 계정을 사용하는 기기 간에 인증 정보를 동기화할 수 있습니다. 개발자 서버로 전송되지 않으며 JSON 내보내기에 포함되지 않습니다. IP 제한을 확인하세요. 코인 가치는 기준 시장 가격과 Coinbase 환율을 사용합니다. 법정화폐 금액은 앱의 환율을 사용합니다. 견적은 참고용입니다.",
   "cryptoAcknowledge": "나는 메모를 읽었으며 읽기 전용 키가 선호되며 출금 및 이체가 비활성화되어 있음을 이해했습니다.",
   "cryptoTest": "테스트 연결",
   "cryptoTesting": "계정 및 권한 확인 중…",
@@ -684,8 +673,7 @@ const Map<String, String> stringsKo = {
   "cryptoNoTime": "아직 동기화되지 않음",
   "cryptoUpdated": "{time}를 업데이트했습니다.",
   "cryptoIncomplete": "불완전한 평가",
-  "cryptoRefreshHint":
-      "앱이 포그라운드에 있는 동안 5분마다 새로 고침됩니다. 아래로 당겨 즉시 새로고침하세요. 자산 데이터는 현재 세션 동안만 보관되며 이 장치에는 저장되지 않습니다.",
+  "cryptoRefreshHint": "앱이 포그라운드에 있는 동안 5분마다 새로 고침됩니다. 아래로 당겨 즉시 새로고침하세요. 자산 데이터는 현재 세션 동안만 보관되며 이 장치에는 저장되지 않습니다.",
   "cryptoUnknown": "가치가 없음",
   "cryptoAvailable": "사용 가능한 잔액",
   "cryptoFrozen": "잠긴 잔액",
@@ -707,18 +695,13 @@ const Map<String, String> stringsKo = {
   "cryptoLeadEquity": "리드 트레이더 계좌",
   "cryptoCopyEquity": "카피 트레이딩 계좌",
   "cryptoScope": "계정 적용 범위",
-  "cryptoScopeBinance":
-      "현물 잔액, USD-M 및 COIN-M 자산 및 포지션을 동기화합니다. 주문이나 자산 편집이 없습니다. 해당 유형과 API를 사용하여 리드 포트폴리오를 별도로 추가하세요. 읽기 전용 키가 권장됩니다. 거래 권한은 위험 경고를 유발합니다. 팔로어 포트폴리오, 자금, 수익, 마진 및 기타 하위 계정은 적용 범위를 벗어납니다.",
-  "cryptoScopeOkx":
-      "현재 거래 계좌 자산 및 그 안에 반환된 리드/카피 자금을 포함하여 한 번 계산된 포지션을 읽습니다. 자금 조달, 적립 및 기타 하위 계정은 적용 범위를 벗어납니다.",
-  "cryptoScopeBybit":
-      "자산 개요에서 반환된 글로벌 통합 거래 및 카피 트레이딩 주식/코인 수량입니다. 자체 API 키를 사용하여 별도의 마스터 트레이더 계정을 연결합니다. 포트폴리오 위치 세부정보 복사가 불가능할 수 있습니다.",
-  "cryptoNoticeUnified":
-      "통합 자산에는 이미 담보 및 파생 상품 P&L가 포함되어 있습니다. 잔액 및 위치 행은 정보 제공용이므로 다시 추가되지 않습니다.",
+  "cryptoScopeBinance": "현물 잔액, USD-M 및 COIN-M 자산 및 포지션을 동기화합니다. 주문이나 자산 편집이 없습니다. 해당 유형과 API를 사용하여 리드 포트폴리오를 별도로 추가하세요. 읽기 전용 키가 권장됩니다. 거래 권한은 위험 경고를 유발합니다. 팔로어 포트폴리오, 자금, 수익, 마진 및 기타 하위 계정은 적용 범위를 벗어납니다.",
+  "cryptoScopeOkx": "현재 거래 계좌 자산 및 그 안에 반환된 리드/카피 자금을 포함하여 한 번 계산된 포지션을 읽습니다. 자금 조달, 적립 및 기타 하위 계정은 적용 범위를 벗어납니다.",
+  "cryptoScopeBybit": "자산 개요에서 반환된 글로벌 통합 거래 및 카피 트레이딩 주식/코인 수량입니다. 자체 API 키를 사용하여 별도의 마스터 트레이더 계정을 연결합니다. 포트폴리오 위치 세부정보 복사가 불가능할 수 있습니다.",
+  "cryptoNoticeUnified": "통합 자산에는 이미 담보 및 파생 상품 P&L가 포함되어 있습니다. 잔액 및 위치 행은 정보 제공용이므로 다시 추가되지 않습니다.",
   "cryptoNoticeCopyUnavailable":
       "카피 트레이딩 쿼리가 실패했거나 지원되지 않습니다. 해당 자산은 평가에서 누락되었습니다.",
-  "cryptoNoticeCopyPositions":
-      "카피 트레이딩은 거래소에 보고된 주식을 사용합니다. 사용할 수 없는 포트폴리오 포지션 세부정보가 포지션이 0이라는 의미는 아닙니다.",
+  "cryptoNoticeCopyPositions": "카피 트레이딩은 거래소에 보고된 주식을 사용합니다. 사용할 수 없는 포트폴리오 포지션 세부정보가 포지션이 0이라는 의미는 아닙니다.",
   "cryptoErrorReadOnly": "읽기 액세스 권한이 필요합니다. 출금 및 이체를 비활성화한 후 다시 테스트하세요.",
   "cryptoErrorNetwork": "계정을 읽을 수 없습니다. 네트워크, API 권한, 등록 지역 및 IP 허용 목록을 확인하세요.",
   "cryptoErrorNetworkConnection":
@@ -747,26 +730,21 @@ const Map<String, String> stringsKo = {
   "cryptoRefresh": "새로고침",
   "cryptoAccountRole": "계정 목적",
   "cryptoRegularAccount": "일반계좌",
-  "cryptoScopeBinanceLead":
-      "해당 선물 리드 API를 사용하여 USDT 지갑 잔액, 자산, 미실현 P&L 및 포지션을 동기화합니다. 각 포트폴리오를 별도로 추가하세요. Spot 또는 COIN-M 쿼리가 없습니다. 읽기 전용 키가 권장됩니다. 거래 권한은 추가하기 전에 위험 승인이 필요합니다.",
+  "cryptoScopeBinanceLead": "해당 선물 리드 API를 사용하여 USDT 지갑 잔액, 자산, 미실현 P&L 및 포지션을 동기화합니다. 각 포트폴리오를 별도로 추가하세요. Spot 또는 COIN-M 쿼리가 없습니다. 읽기 전용 키가 권장됩니다. 거래 권한은 추가하기 전에 위험 승인이 필요합니다.",
   "cryptoPermissionUnverified":
       "API 권한을 확인할 수 없습니다. API 설정을 확인하고 추가하기 전에 다시 테스트하세요.",
   "cryptoTestPassedUnverified":
       "API 권한을 확인할 수 없습니다. API 설정을 확인하고 추가하기 전에 다시 테스트하세요.",
   "cryptoWalletBalance": "지갑 잔액",
-  "cryptoBinanceCopyUnsupported":
-      "Binance 팔로어 포트폴리오 자산은 지원되는 API를 통해 사용할 수 없습니다. 리드 포트폴리오의 경우 리드 거래자 계정을 선택하고 현물 또는 선물을 선택한 후 전용 포트폴리오 API 키를 사용하세요.",
+  "cryptoBinanceCopyUnsupported": "Binance 팔로어 포트폴리오 자산은 지원되는 API를 통해 사용할 수 없습니다. 리드 포트폴리오의 경우 리드 거래자 계정을 선택하고 현물 또는 선물을 선택한 후 전용 포트폴리오 API 키를 사용하세요.",
   "cryptoLeadMarket": "리드 포트폴리오 유형",
   "cryptoSpotLead": "현물 리드 포트폴리오",
   "cryptoFuturesLead": "선물 리드 포트폴리오",
   "cryptoLeadAcknowledge":
       "포트폴리오와 메모를 확인했으며, 읽기 전용 키가 선호되고 출금 및 이체가 비활성화되어 있음을 이해했습니다.",
-  "cryptoLeadNotesBody":
-      "해당 리드 포트폴리오에는 항상 읽기 전용 API를 선호합니다. 현물과 선물을 별도로 추가하세요. 일부 전용 키에는 거래 권한이 있어 자산 손실 위험이 있습니다. 잘 지내세요. 테스트가 성공적으로 완료되고 위험이 인정된 후에도 추가할 수 있습니다. 가능한 경우 거래를 비활성화하고 인출 및 이체를 비활성화하십시오. 이 앱은 데이터를 조회만 하고 거래를 하지 않습니다. 시스템 iCloud 키체인을 켜면 동일한 Apple 계정을 사용하는 기기 간에 인증 정보를 동기화할 수 있습니다. 개발자 서버로 전송되지 않으며 JSON 내보내기에 포함되지 않습니다. 코인 가치는 기준 가격과 Coinbase 환율을 사용합니다. 법정화폐 금액은 앱의 환율을 사용합니다.",
-  "cryptoScopeBinanceSpotLead":
-      "해당 스팟 리드 API를 사용하여 사용 가능한 수량, 잠긴 수량, 총 수량 및 예상 값을 동기화합니다. 각 포트폴리오를 별도로 추가하세요. 선물 쿼리, 비용 기준 또는 현물 미실현 P&L가 없습니다. 읽기 전용 키가 권장됩니다. 거래 권한은 추가하기 전에 위험 승인이 필요합니다.",
-  "cryptoLeadTradingPermission":
-      "주의하세요: 이 API 키에는 거래 권한이 있으며 자산 손실 위험이 있습니다. 가능하면 거래를 비활성화하십시오. 계속 추가하려면 위험을 인정하세요. 이 앱은 데이터를 조회만 하고 거래를 하지 않습니다.",
+  "cryptoLeadNotesBody": "해당 리드 포트폴리오에는 항상 읽기 전용 API를 선호합니다. 현물과 선물을 별도로 추가하세요. 일부 전용 키에는 거래 권한이 있어 자산 손실 위험이 있습니다. 잘 지내세요. 테스트가 성공적으로 완료되고 위험이 인정된 후에도 추가할 수 있습니다. 가능한 경우 거래를 비활성화하고 인출 및 이체를 비활성화하십시오. 이 앱은 데이터를 조회만 하고 거래를 하지 않습니다. 시스템 iCloud 키체인을 켜면 동일한 Apple 계정을 사용하는 기기 간에 인증 정보를 동기화할 수 있습니다. 개발자 서버로 전송되지 않으며 JSON 내보내기에 포함되지 않습니다. 코인 가치는 기준 가격과 Coinbase 환율을 사용합니다. 법정화폐 금액은 앱의 환율을 사용합니다.",
+  "cryptoScopeBinanceSpotLead": "해당 스팟 리드 API를 사용하여 사용 가능한 수량, 잠긴 수량, 총 수량 및 예상 값을 동기화합니다. 각 포트폴리오를 별도로 추가하세요. 선물 쿼리, 비용 기준 또는 현물 미실현 P&L가 없습니다. 읽기 전용 키가 권장됩니다. 거래 권한은 추가하기 전에 위험 승인이 필요합니다.",
+  "cryptoLeadTradingPermission": "주의하세요: 이 API 키에는 거래 권한이 있으며 자산 손실 위험이 있습니다. 가능하면 거래를 비활성화하십시오. 계속 추가하려면 위험을 인정하세요. 이 앱은 데이터를 조회만 하고 거래를 하지 않습니다.",
   "cryptoLeadTestPassed": "리드 포트폴리오 쿼리 및 권한 확인이 완료되었습니다. 추가할 준비가 되었습니다.",
   "cryptoSpotLeadNoContracts":
       "현물 선도 포트폴리오에는 선물 포지션이 없습니다. 현물/코인 잔액에서 보유량을 확인하세요.",
@@ -777,8 +755,7 @@ const Map<String, String> stringsKo = {
   "proLifetimeActive": "평생 Pro 잠금 해제",
   "proSubscriptionActive": "Pro 구독 활성",
   "proFeatures": "Pro: 무제한 자산 (주식 / 자산) · 암호화폐 계정 · 가져오기 및 내보내기 · 사용자 지정 종목",
-  "proFreeLimits":
-      "무료: 최대 3개의 주식과 3개의 자산 유형이 있으며 유형당 최대 3개의 기록이 있습니다. 구독이 만료되더라도 기존 데이터는 유지됩니다.",
+  "proFreeLimits": "무료 버전: 모든 계좌를 합쳐 주식 보유 카드 3개, 자산이 있는 카테고리 3개, 카테고리당 기록 3개까지. 구독이 만료되어도 기존 데이터는 유지됩니다.",
   "proMonthly": "월간 · 매달 자동 갱신",
   "proYearly": "연간 · 매년 자동 갱신",
   "proLifetime": "평생 · 일회성 구매",
@@ -800,8 +777,7 @@ const Map<String, String> stringsKo = {
   "privacyAuthFailed": "인증이 완료되지 않았습니다. 다시 시도하거나 장치 비밀번호를 사용하세요.",
   "privacyAuthCanceled": "인증이 취소되었습니다. 잠금이 활성화되지 않았습니다",
   "privacySaveFailed": "개인정보 보호 설정을 저장할 수 없습니다. 다시 시도해 보세요.",
-  "proRenewalTerms":
-      "월간 및 연간 요금제는 현재 기간이 끝나기 최소 24시간 전에 취소하지 않으면 자동으로 갱신됩니다. App Store 계정 설정에서 관리하거나 취소하세요. 평생 구매는 갱신이 없는 일회성 구매입니다.",
+  "proRenewalTerms": "월간 및 연간 요금제는 현재 기간이 끝나기 최소 24시간 전에 취소하지 않으면 자동으로 갱신됩니다. App Store 계정 설정에서 관리하거나 취소하세요. 평생 구매는 갱신이 없는 일회성 구매입니다.",
   "proLifetimeWarning":
       "평생 구매는 기존 구독을 자동으로 취소하지 않습니다. 추가 비용이 청구되지 않도록 구독 관리에서 취소하세요.",
   "proNotConfigured": "Pro 구매는 아직 불가능합니다. 나중에 다시 시도해 주세요.",
@@ -811,8 +787,7 @@ const Map<String, String> stringsKo = {
   "proPurchaseSuccess": "Pro가 잠금 해제되었습니다.",
   "proPending": "구매가 승인 대기 중입니다. 승인 후 자동으로 업데이트에 액세스하세요.",
   "proNoPurchases": "복원할 Pro 액세스를 찾을 수 없습니다.",
-  "proNoPurchasesTesting":
-      "테스트 구매를 찾을 수 없습니다. TestFlight는 이전 유료 App Store 다운로드를 확인할 수 없습니다. 공개 릴리스에서는 기존 소유자 액세스에 대한 Apple 구매 내역을 확인합니다.",
+  "proNoPurchasesTesting": "테스트 구매를 찾을 수 없습니다. TestFlight는 이전 유료 App Store 다운로드를 확인할 수 없습니다. 공개 릴리스에서는 기존 소유자 액세스에 대한 Apple 구매 내역을 확인합니다.",
   "proLinkError": "링크를 열 수 없습니다. 다시 시도해 주세요.",
   "proReasonStocks": "무료 한도인 3종목에 도달했습니다. 더 추가하려면 Pro를 이용하세요.",
   "proReasonAssetTypes": "3개 자산 유형 한도에 도달했습니다. Pro는 모든 자산 유형을 잠금 해제합니다.",
@@ -821,17 +796,19 @@ const Map<String, String> stringsKo = {
   "proReasonBackup": "가져오기 및 내보내기에는 Pro가 필요합니다. 자산 데이터를 쉽게 백업하고 이동하세요.",
   "proReasonCustom": "사용자 지정 종목에는 Pro가 필요합니다.",
   "proCryptoTitle": "귀하의 암호화폐를 한 곳에",
-  "proCryptoDescription":
-      "iAssets Pro.\n잔고, 현물 자산 및 선물 포지션을 확인하세요.\n보기 전용 액세스로 교환 계좌를 연결하세요. 거래가 없습니다.",
+  "proCryptoDescription": "iAssets Pro.\n잔고, 현물 자산 및 선물 포지션을 확인하세요.\n보기 전용 액세스로 교환 계좌를 연결하세요. 거래가 없습니다.",
   "proLegacyHint": "기존 사용자는 평생 무료로 Pro를 받습니다. 복원을 눌러 확인하세요.",
-  "proLegacyTestingHint":
-      "TestFlight는 이전 유료 App Store 다운로드를 확인할 수 없습니다. 여기에서 복원하면 Pro 테스트 구매만 복구됩니다. 공개 릴리스에서는 기존 소유자 액세스가 자동으로 확인됩니다.",
+  "proLegacyTestingHint": "TestFlight는 이전 유료 App Store 다운로드를 확인할 수 없습니다. 여기에서 복원하면 Pro 테스트 구매만 복구됩니다. 공개 릴리스에서는 기존 소유자 액세스가 자동으로 확인됩니다.",
   "proRestoreShort": "복원",
   "proHeroTitle": "더 많은 자산.\nA 더 선명한 그림.",
   "proHeroSubtitle": "주식부터 암호화폐, 백업까지 추적합니다. \n전체 재무 상황을 위한 도구를 잠금 해제하세요.",
   "proBenefitsHeading": "포트폴리오를 위한 모든 것",
-  "proBenefitUnlimited": "무제한 자산",
-  "proBenefitUnlimitedDetail": "더 많은 주식, 모든 자산 유형, 무제한 기록",
+  "proBenefitUnlimited": "주식 수 무제한",
+  "proBenefitUnlimitedDetail": "모든 계좌의 주식 보유 카드 수 무제한",
+  "proBenefitCategories": "카테고리 무제한",
+  "proBenefitCategoriesDetail": "필요한 카테고리를 만들어 자산 관리",
+  "proBenefitRecords": "기록 수 무제한",
+  "proBenefitRecordsDetail": "카테고리별 자산 기록 수 무제한",
   "proBenefitCrypto": "암호화폐 계정",
   "proBenefitCryptoDetail": "읽기 전용 동기화로 거래소 잔액 및 포지션 보기",
   "proBenefitBackup": "가져오기 및 내보내기",
@@ -839,12 +816,15 @@ const Map<String, String> stringsKo = {
   "proBenefitCustom": "사용자 지정 종목",
   "proBenefitCustomDetail": "자신의 이름, 보유 자산 및 가격을 추가하세요.",
   "proChoosePlan": "계획을 선택하세요",
+  "proPlanAccess": "iAssets Pro의 모든 기능 잠금 해제",
+  "proNoAds": "광고와 추적 없음",
+  "proDataStorage": "기기에 저장 · 개인 iCloud 동기화",
   "proSameBenefits": "모든 플랜에 동일한 완전한 Pro 기능 제공",
   "proMonthlyName": "월간",
   "proYearlyName": "연간",
   "proLifetimeName": "평생",
   "proMonthlyDetail": "매월 갱신됩니다. 언제든지 취소하세요.",
-  "proYearlyDetail": "매년 갱신됩니다. 장기간 사용할 수 있도록 제작되었습니다.",
+  "proYearlyDetail": "매년 자동 갱신, 언제든 취소 가능",
   "proLifetimeDetail": "한 번의 지불. 평생 액세스. 갱신이 없습니다.",
   "proRecommended": "추천",
   "proFreeTrialMonth": "1개월 무료 체험",
@@ -879,8 +859,7 @@ const Map<String, String> stringsKo = {
       "새 원금에는 예상 만기 금액이 입력됩니다. 은행의 실제 만기 금액을 확인해 주세요. 확인하면 현재 기록이 대체됩니다.",
   "assetSaveFailed": "저장하지 못했습니다. 기존 기록은 그대로입니다. 다시 시도해 주세요.",
   "depositAutoRenew": "자동 재예치",
-  "depositAutoRenewHint":
-      "만기 시 같은 금리와 기간으로 원리금을 재예치합니다. 앱이 실행되지 않은 동안의 재예치는 다음 실행 시 반영합니다. 예상 금액이므로 은행의 실제 금액을 확인하세요.",
+  "depositAutoRenewHint": "만기 시 같은 금리와 기간으로 원리금을 재예치합니다. 앱이 실행되지 않은 동안의 재예치는 다음 실행 시 반영합니다. 예상 금액이므로 은행의 실제 금액을 확인하세요.",
   "depositMaturityDate": "만기 {date}",
   "entryCurrentShares": "현재 보유 주식 수",
   "entryInvalidFee": "수수료와 거래 금액을 확인하세요.",
@@ -976,8 +955,7 @@ const Map<String, String> stringsKo = {
   "analysisSource": "데이터 소스",
   "analysisRetrieved": "검색 시간",
   "analysisViewSource": "데이터 출처 보기",
-  "analysisEstimateHelp":
-      "참고용입니다. 누락된 거래 또는 주식 분할로 인해 적격 주식이 변경될 수 있습니다. 배당금 지급을 기록하기 전에 주식과 세금을 확인하세요.",
+  "analysisEstimateHelp": "참고용입니다. 누락된 거래 또는 주식 분할로 인해 적격 주식이 변경될 수 있습니다. 배당금 지급을 기록하기 전에 주식과 세금을 확인하세요.",
   "analysisConfirmReceipt":
       "실제 배당금 지급일, 통화, 주식, 세금, 금액을 다음 양식에서 확인하세요. 저장하기 전까지는 아무 것도 기록되지 않습니다.",
   "analysisDataNotice":

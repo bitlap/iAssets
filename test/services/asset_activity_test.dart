@@ -2,13 +2,17 @@ import 'package:assets/services/asset_data_manager.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/models/asset_category.dart';
 import 'package:assets/services/backup_service.dart';
+
 import '../support/pro_fixtures.dart';
+
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/serde/converters.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../support/core_fixtures.dart';
 
 void main() {
@@ -22,39 +26,35 @@ void main() {
       file.deleteSync(recursive: true);
     }
   });
-  test(
-    'legacy baseline, edits, moves and deletion persist without duplicate records',
-    () async {
-      final original = CashAccount(
-        id: 'cash',
-        name: 'Reserve',
-        balance: 200,
-        currency: 'USD',
-      );
-      File(
-        '${storage.path}/assets.json',
-      ).writeAsStringSync(jsonEncode(assetsToJson([original])));
-      expect(await IcloudStorage.loadAssetActivity(), isEmpty);
-      await IcloudStorage.saveAssets([original]);
-      expect(await IcloudStorage.loadAssetActivity(), isEmpty);
-      original.balance = 150;
-      await IcloudStorage.saveAssets([original]);
-      original.sortOrder = 5;
-      original.updatedAt = DateTime.now();
-      await IcloudStorage.saveAssets([original]);
-      original.categoryId = 'custom.travel';
-      await IcloudStorage.saveAssets([original]);
-      await IcloudStorage.saveAssets([]);
-      final records = await IcloudStorage.loadAssetActivity();
-      expect(records.map((r) => r.action), ['edit', 'move', 'delete']);
-      expect(records.first.before!['balance'], 200);
-      expect(records.first.after!['balance'], 150);
-      expect(records.last.before!['name'], 'Reserve');
-      expect(await IcloudStorage.loadAssets(), isEmpty);
-      await IcloudStorage.saveAssets([]);
-      expect(await IcloudStorage.loadAssetActivity(), hasLength(3));
-    },
-  );
+  test('legacy baseline, edits, moves and deletion persist without duplicate records', () async {
+    final original = CashAccount(
+      id: 'cash',
+      name: 'Reserve',
+      balance: 200,
+      currency: 'USD',
+    );
+    File('${storage.path}/assets.json')
+        .writeAsStringSync(jsonEncode(assetsToJson([original])));
+    expect(await IcloudStorage.loadAssetActivity(), isEmpty);
+    await IcloudStorage.saveAssets([original]);
+    expect(await IcloudStorage.loadAssetActivity(), isEmpty);
+    original.balance = 150;
+    await IcloudStorage.saveAssets([original]);
+    original.sortOrder = 5;
+    original.updatedAt = DateTime.now();
+    await IcloudStorage.saveAssets([original]);
+    original.categoryId = 'custom.travel';
+    await IcloudStorage.saveAssets([original]);
+    await IcloudStorage.saveAssets([]);
+    final records = await IcloudStorage.loadAssetActivity();
+    expect(records.map((r) => r.action), ['edit', 'move', 'delete']);
+    expect(records.first.before!['balance'], 200);
+    expect(records.first.after!['balance'], 150);
+    expect(records.last.before!['name'], 'Reserve');
+    expect(await IcloudStorage.loadAssets(), isEmpty);
+    await IcloudStorage.saveAssets([]);
+    expect(await IcloudStorage.loadAssetActivity(), hasLength(3));
+  });
   test('资产改名、移动及分类重命名保存独立快照，读取不重复', () async {
     final cash = AssetCategory.builtIns.firstWhere((c) => c.id == 'cash');
     final target = AssetCategory(
@@ -194,30 +194,27 @@ void main() {
     expect(restored.single.toJson(), before.toJson());
   });
 
-  test(
-    'balances and journal commit atomically and restored records are not regenerated',
-    () async {
-      await IcloudStorage.saveAssets([CashAccount(id: 'cash', balance: 10)]);
-      final history = await IcloudStorage.loadAssetActivity();
-      final file = File('${storage.path}/asset_state.json');
-      final saved = file.readAsStringSync();
-      file.renameSync('${file.path}.bak');
-      final blocker = Directory(file.path)..createSync();
-      await expectLater(
-        IcloudStorage.saveAssets([], requireSuccess: true),
-        throwsA(isA<FileSystemException>()),
-      );
-      blocker.deleteSync();
-      File('${file.path}.bak').renameSync(file.path);
-      expect(file.readAsStringSync(), saved);
-      expect((await IcloudStorage.loadAssets()).single.id, 'cash');
-      expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
-      await IcloudStorage.saveAssets([
-        CashAccount(id: 'cash', balance: 10),
-      ], restoredActivity: history);
-      expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
-    },
-  );
+  test('balances and journal commit atomically and restored records are not regenerated', () async {
+    await IcloudStorage.saveAssets([CashAccount(id: 'cash', balance: 10)]);
+    final history = await IcloudStorage.loadAssetActivity();
+    final file = File('${storage.path}/asset_state.json');
+    final saved = file.readAsStringSync();
+    file.renameSync('${file.path}.bak');
+    final blocker = Directory(file.path)..createSync();
+    await expectLater(
+      IcloudStorage.saveAssets([], requireSuccess: true),
+      throwsA(isA<FileSystemException>()),
+    );
+    blocker.deleteSync();
+    File('${file.path}.bak').renameSync(file.path);
+    expect(file.readAsStringSync(), saved);
+    expect((await IcloudStorage.loadAssets()).single.id, 'cash');
+    expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
+    await IcloudStorage.saveAssets([
+      CashAccount(id: 'cash', balance: 10),
+    ], restoredActivity: history);
+    expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
+  });
   test(
     'notes and deleted snapshots survive backup restoration without new events',
     () async {
@@ -238,33 +235,28 @@ void main() {
     },
   );
 
-  test(
-    'newer legacy mirror cannot replace canonical state; damage cannot be overwritten',
-    () async {
-      await IcloudStorage.saveAssets([CashAccount(id: 'cash', balance: 10)]);
-      final legacy = File('${storage.path}/assets.json');
-      legacy.writeAsStringSync(
-        jsonEncode(assetsToJson([CashAccount(id: 'cash', balance: 20)])),
-      );
-      legacy.setLastModifiedSync(
-        DateTime.now().add(const Duration(seconds: 1)),
-      );
-      expect(
-        ((await IcloudStorage.loadAssets()).single as CashAccount).balance,
-        10,
-      );
-      expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
-      expect(
-        ((await IcloudStorage.loadAssets()).single as CashAccount).balance,
-        10,
-      );
-      expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
-      final state = File('${storage.path}/asset_sync_state.json');
-      state.writeAsStringSync('{bad json');
-      await expectLater(IcloudStorage.saveAssets([]), throwsFormatException);
-      expect(state.readAsStringSync(), '{bad json');
-    },
-  );
+  test('newer legacy mirror cannot replace canonical state; damage cannot be overwritten', () async {
+    await IcloudStorage.saveAssets([CashAccount(id: 'cash', balance: 10)]);
+    final legacy = File('${storage.path}/assets.json');
+    legacy.writeAsStringSync(
+      jsonEncode(assetsToJson([CashAccount(id: 'cash', balance: 20)])),
+    );
+    legacy.setLastModifiedSync(DateTime.now().add(const Duration(seconds: 1)));
+    expect(
+      ((await IcloudStorage.loadAssets()).single as CashAccount).balance,
+      10,
+    );
+    expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
+    expect(
+      ((await IcloudStorage.loadAssets()).single as CashAccount).balance,
+      10,
+    );
+    expect(await IcloudStorage.loadAssetActivity(), hasLength(1));
+    final state = File('${storage.path}/asset_sync_state.json');
+    state.writeAsStringSync('{bad json');
+    await expectLater(IcloudStorage.saveAssets([]), throwsFormatException);
+    expect(state.readAsStringSync(), '{bad json');
+  });
 
   test('automatic renewals have one durable before/after record', () async {
     await IcloudStorage.saveAssets([

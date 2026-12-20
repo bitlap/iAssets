@@ -1,7 +1,11 @@
+import 'support/material_finders.dart';
+
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
+
 import 'dart:async';
 import 'dart:io';
+
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:assets/l10n/l10n.dart';
@@ -11,8 +15,9 @@ import 'package:assets/widgets/stock/stock_entry_header.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 import 'time_deposit_rollover_test.dart' show host;
 
@@ -253,7 +258,7 @@ void main() {
           tester,
           stock(symbol: 'REFERENCE_FRESH', price: 1.2345),
         );
-        expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
+        expect(findTooltip('填入参考价: \$1.2345'), findsOneWidget);
         expect(find.text('填入参考价'), findsOneWidget);
         expect(find.text(L10n.t('entryBuyTotal')), findsOneWidget);
         expect(find.text('成交价 · USD'), findsNothing);
@@ -262,8 +267,8 @@ void main() {
         await tester.tap(getReferenceButton());
         await tester.pumpAndSettle();
         expect(enteredPrice(tester), '1.2367');
-        expect(find.byTooltip('填入参考价: \$1.2367'), findsOneWidget);
-        expect(find.byTooltip('填入参考价: \$1.2345'), findsNothing);
+        expect(findTooltip('填入参考价: \$1.2367'), findsOneWidget);
+        expect(findTooltip('填入参考价: \$1.2345'), findsNothing);
       },
       () => MockClient(
         (_) async => http.Response('v="0~TEST~TEST~1.2367~0";', 200),
@@ -281,7 +286,7 @@ void main() {
         await tester.tap(getReferenceButton());
         await tester.pumpAndSettle();
         expect(enteredPrice(tester), '8.6394');
-        expect(find.byTooltip('填入参考价: ¥8.6394'), findsOneWidget);
+        expect(findTooltip('填入参考价: ¥8.6394'), findsOneWidget);
       },
       () => MockClient(
         (_) async => http.Response('v="0~TEST~TEST~1.2342~0";', 200),
@@ -299,7 +304,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('CNY').last);
     await tester.pumpAndSettle();
-    expect(find.byTooltip('填入参考价: ¥8.6415'), findsOneWidget);
+    expect(findTooltip('填入参考价: ¥8.6415'), findsOneWidget);
     await tester.tap(getReferenceButton());
     await tester.pumpAndSettle();
     expect(enteredPrice(tester), '8.6415');
@@ -322,11 +327,11 @@ void main() {
       );
       await tester.tap(find.text('CHF').last);
       await tester.pumpAndSettle();
-      expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
+      expect(findTooltip('填入参考价: \$1.2345'), findsOneWidget);
       await tester.tap(getReferenceButton());
       await tester.pumpAndSettle();
       expect(enteredPrice(tester), '9.8765');
-      expect(find.byTooltip('填入参考价: \$1.2345'), findsOneWidget);
+      expect(findTooltip('填入参考价: \$1.2345'), findsOneWidget);
     }, () => MockClient((_) async => http.Response('{}', 400)));
   });
 

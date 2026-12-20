@@ -1,9 +1,10 @@
 import '../stock/trading_account.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../l10n/l10n.dart';
@@ -1338,9 +1339,8 @@ class AnalysisPageState extends State<AnalysisPage>
                 ),
                 Expanded(
                   child: Semantics(
-                    onLongPressHint: MaterialLocalizations.of(
-                      context,
-                    ).datePickerHelpText,
+                    onLongPressHint: MaterialLocalizations.of(context)
+                        .datePickerHelpText,
                     child: TextButton(
                       key: const ValueKey('calendar-week-toggle'),
                       onLongPress: () async {
@@ -1898,9 +1898,8 @@ class AnalysisPageState extends State<AnalysisPage>
 
     final detailsTitle = month == null
         ? L10n.t('incomeDetails')
-        : L10n.t(
-            'incomeMonthDetails',
-          ).replaceAll('{month}', _monthLabel(month + 1));
+        : L10n.t('incomeMonthDetails')
+              .replaceAll('{month}', _monthLabel(month + 1));
     // 首年或同期不可比时，展示已登记的实际收入，不把缺少的对照期当作零。
     final showReceipts = all && (month != null || !showDrivers);
     final periodReceipts = showReceipts

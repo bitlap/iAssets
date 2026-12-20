@@ -642,9 +642,8 @@ extension _ChangeDetails on AnalysisPageState {
     final peak = effects.values.fold(0.0, (s, e) => math.max(e.abs(), s));
     final date = data.month == null
         ? _yearLabel(data.stats.year)
-        : DateFormat.yMMM(
-            L10n.intlLocale,
-          ).format(DateTime(data.stats.year, data.month! + 1));
+        : DateFormat.yMMM(L10n.intlLocale)
+              .format(DateTime(data.stats.year, data.month! + 1));
     return [
       _heading('${L10n.t('incomeYoY')} · $period'),
       _panel(

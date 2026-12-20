@@ -14,9 +14,9 @@ import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/dividend/dividend_announcement_sheet.dart';
 import 'package:assets/widgets/dividend/dividend_estimate_sheet.dart';
 import 'package:assets/widgets/stock/company_action_carousel.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 
 void main() {

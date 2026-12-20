@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:assets/config/app_config.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/backup_service.dart';
@@ -9,6 +10,7 @@ import 'package:assets/services/serde/replicated_document.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/utils/stock_calculator.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 import 'support/pro_fixtures.dart';
 

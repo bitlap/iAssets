@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../config/app_config.dart';
@@ -103,9 +103,8 @@ class _DividendHeaderState extends State<DividendHeader> {
                       child: Align(
                         alignment: AlignmentDirectional.centerEnd,
                         child: Text(
-                          L10n.t(
-                            'dividendStockCount',
-                          ).replaceAll('{n}', '$count'),
+                          L10n.t('dividendStockCount')
+                              .replaceAll('{n}', '$count'),
                           textAlign: TextAlign.end,
                           style: TextStyles.bodySmall,
                         ),

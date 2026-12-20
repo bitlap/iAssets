@@ -10,6 +10,8 @@ analyzer:
   # 本地截图、发布证据及临时脚本不属于应用源码。
   exclude:
     - output/**
+    - build/**
+    - ios/**
 
 linter:
   # 可在下方禁用推荐规则，或启用其他检查规则。

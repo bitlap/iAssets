@@ -1,5 +1,7 @@
 import 'package:assets/widgets/stock/closed_positions_page.dart';
+
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
@@ -13,7 +15,7 @@ import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
 import 'package:assets/utils/market_util.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';

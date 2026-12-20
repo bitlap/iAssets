@@ -1,13 +1,19 @@
+import 'support/material_finders.dart';
+
 import 'package:assets/widgets/stock/stock_entry_header.dart';
 import 'package:assets/widgets/stock/trading_account.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
+
 import 'dart:async';
+
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/monthly_amount_chart.dart';
+
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/dividend_announcement.dart';
@@ -27,13 +33,13 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart' show DateFormat;
+
 import 'support/core_fixtures.dart';
 
 class FixtureDividendService extends DividendAnnouncementService {
@@ -185,9 +191,8 @@ void main() {
               operations: {
                 for (final s in [legacy, second, late])
                   s.positionKey: [
-                    trade(
-                      shares: s.shares,
-                    ).copyWith(date: ago(s == late ? 1 : 400)),
+                    trade(shares: s.shares)
+                        .copyWith(date: ago(s == late ? 1 : 400)),
                   ],
               },
               onRegister: (s, r) => receipts[s.positionKey] = [r!],
@@ -606,9 +611,8 @@ void main() {
         current: false,
         receipt: amount == null
             ? null
-            : DepositTerm(
-                deposit,
-              ).record(amount, DateTime(year, month, 4), false, now),
+            : DepositTerm(deposit)
+                  .record(amount, DateTime(year, month, 4), false, now),
       );
     }
 
@@ -1900,7 +1904,7 @@ void main() {
         ),
       ),
     );
-    expect(find.byTooltip('添加'), findsOneWidget);
+    expect(findTooltip('添加'), findsOneWidget);
     for (final label in ['分析', '股票', '数字币', '资产']) {
       expect(find.text(label), findsOneWidget);
     }
@@ -1929,7 +1933,7 @@ void main() {
     final capsule = tester.getRect(
       find.descendant(of: bar, matching: find.byType(ClipRRect)).first,
     );
-    final add = tester.getRect(find.byTooltip('Add'));
+    final add = tester.getRect(findTooltip('Add'));
     expect(capsule.height, closeTo(add.height, .1));
     expect(tester.takeException(), isNull);
   });

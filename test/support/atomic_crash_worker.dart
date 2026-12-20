@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:assets/services/serde/atomic_document.dart';
 
 Future<void> main(List<String> args) async {

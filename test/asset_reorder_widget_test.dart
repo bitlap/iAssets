@@ -1,6 +1,9 @@
+import 'support/material_finders.dart';
+
 import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/l10n/l10n.dart';
+
 import 'dart:io';
 
 import 'package:assets/models/asset_account.dart';
@@ -9,7 +12,7 @@ import 'package:assets/services/asset_data_manager.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:assets/widgets/common/app_tap_surface.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
@@ -154,7 +157,7 @@ void main() {
         } else if (sample.$1 == 320 && scale == 3) {
           expect(find.text(label), findsNothing);
           expect(tester.widget<Icon>(icon).semanticLabel, label);
-          expect(find.byTooltip(label), findsOneWidget);
+          expect(findTooltip(label), findsOneWidget);
         }
       }
       expect(

@@ -1,5 +1,5 @@
-• Check payout details from received income cards and the dividend scenario starting at 0%.
-• Check dividends combined across accounts, the holding dividend list, and cards and empty states on iPhone and iPad.
+• Check the monthly plan’s 1-month free trial, renewal price and expiry. Failed restores must clear stale trial eligibility. Check button spacing in short bottom sheets, change previews and keyboard handling.
+• Enable system iCloud Keychain and test connection and credential sync and removal across devices. Exported backups exclude API credentials.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

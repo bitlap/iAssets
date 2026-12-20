@@ -1,14 +1,18 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+
 import 'dart:io';
 
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/widgets/common/app_number_field.dart';
 import 'package:assets/widgets/settings_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';
@@ -210,9 +214,8 @@ void main() {
         );
         if (key == 'feedbackLabel') {
           expect(find.text(AppConfig.repositoryUrl), findsOneWidget);
-          Navigator.of(
-            tester.element(find.text(AppConfig.repositoryUrl)),
-          ).pop();
+          Navigator.of(tester.element(find.text(AppConfig.repositoryUrl)))
+              .pop();
         } else {
           if (key == 'sectionFee') {
             expect(find.byType(AppNumberField), findsOneWidget);

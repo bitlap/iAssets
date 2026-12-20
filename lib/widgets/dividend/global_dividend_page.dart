@@ -1,7 +1,9 @@
 import '../../services/serde/closed_position.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../models/stock_model.dart';
 import '../../models/calculator_models.dart';
 import '../../config/app_config.dart';

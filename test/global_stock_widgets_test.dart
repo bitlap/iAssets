@@ -16,7 +16,7 @@ import 'package:assets/widgets/stock/search_stock_dialog.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:assets/widgets/stock/stock_style.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -203,9 +203,8 @@ void main() {
         }
         if (request.url.host == 'qt.gtimg.cn') {
           return http.Response(
-            [
-              for (var i = 0; i < 20; i++) 'v_test$i="1~company~VIS$i~10~0";',
-            ].join(),
+            [for (var i = 0; i < 20; i++) 'v_test$i="1~company~VIS$i~10~0";']
+                .join(),
             200,
           );
         }

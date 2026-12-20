@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:timezone/timezone.dart' as tz;
+
 import '../models/corporate_action.dart';
 import '../models/dividend_announcement.dart';
 import 'public_data_client.dart';

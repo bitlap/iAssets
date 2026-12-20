@@ -4,7 +4,7 @@ import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/sliver_empty_state.dart';
 import 'package:assets/widgets/records/record_empty_state.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

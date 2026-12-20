@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+
 import '../l10n/l10n.dart';
 import '../models/asset_account.dart';
 import '../models/deposit_term.dart';

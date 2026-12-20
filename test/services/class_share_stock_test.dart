@@ -1,4 +1,5 @@
 import '../support/source_breakers.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,9 +13,8 @@ import 'package:http/testing.dart';
 
 // 搜索和腾讯行情测试数据采集自 2026-10-23 的公开接口。
 void main() {
-  final searchFixture = File(
-    'test/fixtures/stock_search_berkshire.json',
-  ).readAsStringSync();
+  final searchFixture = File('test/fixtures/stock_search_berkshire.json')
+      .readAsStringSync();
   String tencentFixture(String share) =>
       File('test/fixtures/tencent_berkshire_$share.txt').readAsStringSync();
   setUp(resetSourceBreakers);
@@ -144,9 +144,8 @@ void main() {
       var requests = 0;
       await http.runWithClient(
         () async {
-          final stock = (await StockSearchService().searchStocks(
-            'BT.A',
-          )).single;
+          final stock = (await StockSearchService().searchStocks('BT.A'))
+              .single;
           expect(stock.code, 'BT.A');
           expect(stock.secid, '155.BT.A');
           expect(requests, 1);

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:convert';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/config/app_config.dart';
@@ -9,10 +10,11 @@ import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/stock/corporate_action_sheet.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
 import 'support/core_fixtures.dart';
 
 void main() {

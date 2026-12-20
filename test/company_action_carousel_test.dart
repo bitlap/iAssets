@@ -11,9 +11,9 @@ import 'package:assets/widgets/dividend/dividend_announcement_sheet.dart';
 import 'package:assets/widgets/stock/company_action_carousel.dart';
 import 'package:assets/widgets/stock/corporate_action_sheet.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'corporate_action_test.dart' as fixture;
 import 'support/core_fixtures.dart';
 
@@ -698,9 +698,8 @@ void main() {
                 supportedLocales: L10n.supportedLocales,
                 localizationsDelegates: GlobalMaterialLocalizations.delegates,
                 builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(textScaler: TextScaler.linear(1.8)),
+                  data: MediaQuery.of(context)
+                      .copyWith(textScaler: TextScaler.linear(1.8)),
                   child: child!,
                 ),
                 home: Scaffold(

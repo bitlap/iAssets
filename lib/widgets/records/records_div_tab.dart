@@ -4,7 +4,9 @@ import '../common/action_sheet.dart';
 import 'record_card.dart';
 import 'record_card_sizing.dart';
 import '../stock/trade_entry_sheet.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../models/stock_model.dart';
 import '../../config/app_config.dart';
 import '../common/app_colors.dart';
@@ -12,7 +14,9 @@ import '../common/app_ui.dart';
 import 'record_empty_state.dart';
 import 'record_list.dart';
 import '../common/confirm_delete_dialog.dart';
+
 import 'dart:async';
+
 import '../../utils/center_toast.dart';
 
 /// 派息记录标签页

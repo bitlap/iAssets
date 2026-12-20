@@ -10,7 +10,9 @@ import '../services/serde/stock_snapshot.dart';
 import '../services/serde/sync_request_history.dart';
 import '../services/serde/converters.dart';
 import '../services/settings_service.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../l10n/l10n.dart';
 import '../services/icloud_storage.dart';
 import '../utils/center_toast.dart';
@@ -402,9 +404,9 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
                       width: 48,
                       height: 48,
                       child: StockLogo(
-                        stock: stocksFromJson([
-                          value.cast<String, dynamic>(),
-                        ]).single.copyWith(customLogoSpecified: true),
+                        stock: stocksFromJson([value.cast<String, dynamic>()])
+                            .single
+                            .copyWith(customLogoSpecified: true),
                       ),
                     ),
                   ),

@@ -348,33 +348,30 @@ void main() {
       },
     );
 
-    test(
-      'unpriced holdings without a previous valuation are never published as zero',
-      () async {
-        reader.snapshot = CryptoSnapshot(
-          accountId: '123',
-          updatedAt: clock,
-          balances: [
-            CryptoBalance(
-              asset: 'USDT',
-              wallet: 'Spot',
-              quantity: amount('1000'),
-            ),
-          ],
-          positions: [],
-          wallets: [
-            CryptoWallet(
-              name: 'Spot',
-              kind: CryptoWalletKind.spot,
-              equityUsd: amount('0'),
-            ),
-          ],
-        );
-        await store.add(await store.test(fixtures.connection()));
-        await publishPortfolio();
-        expect(captured, isNull);
-      },
-    );
+    test('unpriced holdings without a previous valuation are never published as zero', () async {
+      reader.snapshot = CryptoSnapshot(
+        accountId: '123',
+        updatedAt: clock,
+        balances: [
+          CryptoBalance(
+            asset: 'USDT',
+            wallet: 'Spot',
+            quantity: amount('1000'),
+          ),
+        ],
+        positions: [],
+        wallets: [
+          CryptoWallet(
+            name: 'Spot',
+            kind: CryptoWalletKind.spot,
+            equityUsd: amount('0'),
+          ),
+        ],
+      );
+      await store.add(await store.test(fixtures.connection()));
+      await publishPortfolio();
+      expect(captured, isNull);
+    });
 
     test(
       'a consistently unpriced token does not block new available values',

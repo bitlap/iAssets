@@ -85,10 +85,8 @@ const Map<String, String> stringsVi = {
   "depositMaturityAmount": "Tổng tiền khi đáo hạn",
   "depositMonthlyEstimate": "Ước tính theo tháng",
   "depositAtMaturity": "Lãi khi đáo hạn",
-  "depositIncomeNote":
-      "Tổng tài sản đã bao gồm lãi dự kiến cho cả kỳ hạn của các khoản tiền gửi chưa đáo hạn. Số tiền lãi thực tế do ngân hàng xác định.",
-  "depositIncomeHelp":
-      "Bình quân tháng = tiền gốc × lãi suất năm ÷ 12. Lãi tích lũy ước tính theo số ngày đã qua từ đầu kỳ.\n\nBiểu đồ phân bổ lãi của mỗi tháng gửi theo ngày vào các tháng dương lịch. Đây không phải khoản trả hàng tháng. Chế độ đáo hạn hiển thị toàn bộ tiền lãi không gồm gốc vào tháng đáo hạn.\n\nChỉ tính kỳ đang gửi. Khi tái tục, tiền gốc mới được dùng để tính. Tổng tài sản đã bao gồm số tiền dự kiến khi đáo hạn.",
+  "depositIncomeNote": "Tổng tài sản đã bao gồm lãi dự kiến cho cả kỳ hạn của các khoản tiền gửi chưa đáo hạn. Số tiền lãi thực tế do ngân hàng xác định.",
+  "depositIncomeHelp": "Bình quân tháng = tiền gốc × lãi suất năm ÷ 12. Lãi tích lũy ước tính theo số ngày đã qua từ đầu kỳ.\n\nBiểu đồ phân bổ lãi của mỗi tháng gửi theo ngày vào các tháng dương lịch. Đây không phải khoản trả hàng tháng. Chế độ đáo hạn hiển thị toàn bộ tiền lãi không gồm gốc vào tháng đáo hạn.\n\nChỉ tính kỳ đang gửi. Khi tái tục, tiền gốc mới được dùng để tính. Tổng tài sản đã bao gồm số tiền dự kiến khi đáo hạn.",
   "guideTitle": "Hướng dẫn sử dụng",
   "guideStart": "Bắt đầu với iAssets",
   "guideSkip": "Bỏ qua",
@@ -117,13 +115,10 @@ const Map<String, String> stringsVi = {
   "closedLegacy":
       "Không thể tự động khôi phục dữ liệu đã xóa ở các phiên bản cũ.",
   "confirmClose": "Đóng vị thế?",
-  "closeArchiveHint":
-      "Vị thế sẽ rời danh mục. Giao dịch và cổ tức được lưu trong Vị thế đã đóng.",
+  "closeArchiveHint": "Vị thế sẽ rời danh mục. Giao dịch và cổ tức được lưu trong Vị thế đã đóng.",
   "resultCloseSuccess": "Đã đóng và lưu vị thế",
-  "closedDelete":
-      "Xóa vĩnh viễn giao dịch và cổ tức của vị thế này? Không thể hoàn tác. Các vị thế khác và bản sao lưu hiện có không bị ảnh hưởng.",
-  "corporateSourceConflict":
-      "Các nguồn sự kiện doanh nghiệp không thống nhất. Kiểm tra nguồn trước khi áp dụng tỷ lệ.",
+  "closedDelete": "Xóa vĩnh viễn giao dịch và cổ tức của vị thế này? Không thể hoàn tác. Các vị thế khác và bản sao lưu hiện có không bị ảnh hưởng.",
+  "corporateSourceConflict": "Các nguồn sự kiện doanh nghiệp không thống nhất. Kiểm tra nguồn trước khi áp dụng tỷ lệ.",
   "corporateLater": "Để sau",
   "corporateActions": "Sự kiện doanh nghiệp",
   "corporateSplit": "Chia tách cổ phiếu",
@@ -132,22 +127,17 @@ const Map<String, String> stringsVi = {
   "corporateDue": "Đã có hiệu lực · Cần kiểm tra",
   "corporateApply": "Xác nhận điều chỉnh",
   "corporateHandled": "Đã xử lý",
-  "corporateHint":
-      "Chỉ đổi số cổ phiếu, tổng chi phí giữ nguyên. Kiểm tra tỷ lệ, ngày hiệu lực và cách công ty chứng khoán xử lý cổ phiếu lẻ. Dữ liệu công khai có thể chậm hoặc thiếu.",
-  "corporateReview":
-      "Vị thế đã được hiệu chỉnh hoặc lịch sử chưa đầy đủ. Kiểm tra trước để tránh điều chỉnh hai lần.",
-  "corporateHandledHint":
-      "Đánh dấu đã xử lý mà không đổi cổ phiếu hay chi phí. Xác nhận vị thế trong ứng dụng đã đúng và không cần chuyển đổi nữa.",
+  "corporateHint": "Chỉ đổi số cổ phiếu, tổng chi phí giữ nguyên. Kiểm tra tỷ lệ, ngày hiệu lực và cách công ty chứng khoán xử lý cổ phiếu lẻ. Dữ liệu công khai có thể chậm hoặc thiếu.",
+  "corporateReview": "Vị thế đã được hiệu chỉnh hoặc lịch sử chưa đầy đủ. Kiểm tra trước để tránh điều chỉnh hai lần.",
+  "corporateHandledHint": "Đánh dấu đã xử lý mà không đổi cổ phiếu hay chi phí. Xác nhận vị thế trong ứng dụng đã đúng và không cần chuyển đổi nữa.",
   "corporateEffectiveDate": "Ngày hiệu lực",
 
   "imageTooLarge": "Ảnh phải có dung lượng tối đa 20 MB",
   "imageInvalid": "Không thể đọc ảnh này. Hãy chọn tệp ảnh hợp lệ.",
   "syncAccountChanged": "Tài khoản iCloud đã thay đổi. Đồng bộ đã tạm dừng.",
   "syncUseAccount": "Đồng bộ với tài khoản này",
-  "syncAccountMergeWarning":
-      "Dữ liệu cục bộ sẽ được hợp nhất với tài khoản iCloud hiện tại. Hãy xác nhận tài khoản này thuộc về bạn.",
-  "syncTradeConflict":
-      "Các giao dịch đồng thời xung đột. Hãy xem lại bản ghi trong Đồng bộ và khôi phục trước khi tiếp tục.",
+  "syncAccountMergeWarning": "Dữ liệu cục bộ sẽ được hợp nhất với tài khoản iCloud hiện tại. Hãy xác nhận tài khoản này thuộc về bạn.",
+  "syncTradeConflict": "Các giao dịch đồng thời xung đột. Hãy xem lại bản ghi trong Đồng bộ và khôi phục trước khi tiếp tục.",
 
   "syncProfitHistory": "Lịch sử lãi/lỗ",
   "syncDailyProfits": "Lịch sử lãi/lỗ hằng ngày",
@@ -156,28 +146,23 @@ const Map<String, String> stringsVi = {
 
   "syncLastSuccess": "Lần đồng bộ thành công gần nhất",
   "syncLastAttempt": "Lần thử đồng bộ gần nhất",
-  "syncTimeHint":
-      "Thời gian là của yêu cầu đồng bộ thủ công trên thiết bị này, không phải thời điểm thiết bị khác nhận dữ liệu.",
+  "syncTimeHint": "Thời gian là của yêu cầu đồng bộ thủ công trên thiết bị này, không phải thời điểm thiết bị khác nhận dữ liệu.",
   "syncTimeUnavailable": "Không có thông tin thời gian đồng bộ",
 
   "syncRetryAction": "Đồng bộ lại",
   "syncRetryDescription":
       "Kết nối lại iCloud để tải lên thay đổi cục bộ và đọc cập nhật đám mây.",
-  "syncBackupDescription":
-      "Nếu không đọc được dữ liệu cục bộ, hãy khôi phục bản lưu đầy đủ gần nhất của nhóm này. Thay đổi sau đó có thể mất; bản gốc bị hỏng được giữ lại.",
+  "syncBackupDescription": "Nếu không đọc được dữ liệu cục bộ, hãy khôi phục bản lưu đầy đủ gần nhất của nhóm này. Thay đổi sau đó có thể mất; bản gốc bị hỏng được giữ lại.",
   "syncRestoreAction": "Khôi phục phiên bản này",
-  "syncRestoreDescription":
-      "Chỉ khôi phục bản ghi này về phiên bản đã chọn. Các bản ghi khác không đổi và các phiên bản được giữ lại vẫn còn.",
+  "syncRestoreDescription": "Chỉ khôi phục bản ghi này về phiên bản đã chọn. Các bản ghi khác không đổi và các phiên bản được giữ lại vẫn còn.",
   "syncRestoreDone": "Đã khôi phục",
-  "syncRetryDone":
-      "Yêu cầu đồng bộ đã hoàn tất. Hãy kiểm tra việc nhận dữ liệu trên thiết bị khác.",
+  "syncRetryDone": "Yêu cầu đồng bộ đã hoàn tất. Hãy kiểm tra việc nhận dữ liệu trên thiết bị khác.",
   "syncHoldingDetails": "Thông tin cổ phiếu",
   "syncTrades": "Hoạt động cổ phiếu",
   "syncCategories": "Danh mục tài sản",
   "syncRecordType": "Loại hoạt động",
 
-  "syncStockRecoveryNotice":
-      "Thông tin cổ phiếu và các bản ghi liên quan được khôi phục riêng. Tổng được tính lại từ dữ liệu đã khôi phục.",
+  "syncStockRecoveryNotice": "Thông tin cổ phiếu và các bản ghi liên quan được khôi phục riêng. Tổng được tính lại từ dữ liệu đã khôi phục.",
   // 同步状态与显式恢复。
   "syncRecovery": "Đồng bộ và khôi phục",
   "syncVersions": "Các phiên bản xung đột đã lưu",
@@ -186,8 +171,7 @@ const Map<String, String> stringsVi = {
       "Các thay đổi xung đột được giữ lại. Chọn phiên bản để khôi phục.",
   "syncCloudUnavailable": "iCloud không khả dụng. Dữ liệu cục bộ được giữ lại.",
   "syncCloudPending": "Đang chờ tải dữ liệu từ iCloud.",
-  "syncLocalReady":
-      "Có thể đọc dữ liệu cục bộ. Hãy kiểm tra việc nhận trên từng thiết bị khác.",
+  "syncLocalReady": "Có thể đọc dữ liệu cục bộ. Hãy kiểm tra việc nhận trên từng thiết bị khác.",
 
   "appName": "iAssets",
   'btnSaving': 'Đang lưu…',
@@ -255,10 +239,8 @@ const Map<String, String> stringsVi = {
   "sectionOther": "Khác",
   "syncSettingsLabel": "Đồng bộ hóa iCloud",
   "syncItemSettings": "Cài đặt",
-  "syncScope":
-      "Cài đặt quyền riêng tư và lời nhắc đáo hạn chỉ lưu trên thiết bị này. Thông tin xác thực sàn được lưu trong Chuỗi khóa của hệ thống. Việc đồng bộ giữa các thiết bị do cài đặt Chuỗi khóa iCloud của hệ thống kiểm soát, không phụ thuộc vào công tắc này.",
-  "syncPrivacyNote":
-      "Khi tắt đồng bộ, dữ liệu tài sản chỉ nằm trên thiết bị này. Máy chủ của nhà phát triển không lưu dữ liệu đó.",
+  "syncScope": "Cài đặt quyền riêng tư và lời nhắc đáo hạn chỉ lưu trên thiết bị này. Thông tin xác thực sàn được lưu trong Chuỗi khóa của hệ thống. Việc đồng bộ giữa các thiết bị do cài đặt Chuỗi khóa iCloud của hệ thống kiểm soát, không phụ thuộc vào công tắc này.",
+  "syncPrivacyNote": "Khi tắt đồng bộ, dữ liệu tài sản chỉ nằm trên thiết bị này. Máy chủ của nhà phát triển không lưu dữ liệu đó.",
   "sortLabel": "Sắp xếp mặc định",
   "sortByProfit": "Sắp xếp theo lợi nhuận đầu tư",
   "sortByHoldings": "Sắp xếp theo giá trị cổ phiếu",
@@ -305,10 +287,8 @@ const Map<String, String> stringsVi = {
   "licenseDescWorkmanager": "Lập lịch tác vụ nền",
   "dataSourceDescEastMoney": "Tìm kiếm chứng khoán/tra cứu mã",
   "dataSourceDescTencent": "Báo giá / thay đổi theo thời gian thực",
-  "dataSourceDescYahoo":
-      "Báo giá London/báo giá dự phòng cho Nhật Bản, Hàn Quốc và OTC (có thể bị trì hoãn)",
-  "dataSourceDescStockLogos":
-      "Logo công ty; Chứng khoán Bắc Kinh có thể quay trở lại trang web của công ty",
+  "dataSourceDescYahoo": "Báo giá London/báo giá dự phòng cho Nhật Bản, Hàn Quốc và OTC (có thể bị trì hoãn)",
+  "dataSourceDescStockLogos": "Logo công ty; Chứng khoán Bắc Kinh có thể quay trở lại trang web của công ty",
   "dataSourceDescExchangeRate": "Dữ liệu tỷ giá",
   "dataSourceNameEastMoney": "Eastmoney API",
   "dataSourceAuthorEastMoney": "Eastmoney",
@@ -316,8 +296,7 @@ const Map<String, String> stringsVi = {
   "dataSourceAuthorTencent": "Tencent",
   "assetTotalAssets": "Tổng tài sản",
   "assetTodayProfit": "Lãi/lỗ hôm nay",
-  "assetTodayProfitHelp":
-      "Lãi/lỗ hôm nay là lãi/lỗ cổ phiếu còn nắm giữ sau khi loại trừ chênh lệch sổ sách lũy kế do điều chỉnh vị thế, trừ mốc ngày giao dịch lúc 9 giờ sáng miền Đông Hoa Kỳ. Mốc được tính cùng phương pháp và theo giờ mùa hè của Hoa Kỳ.",
+  "assetTodayProfitHelp": "Lãi/lỗ hôm nay là lãi/lỗ cổ phiếu còn nắm giữ sau khi loại trừ chênh lệch sổ sách lũy kế do điều chỉnh vị thế, trừ mốc ngày giao dịch lúc 9 giờ sáng miền Đông Hoa Kỳ. Mốc được tính cùng phương pháp và theo giờ mùa hè của Hoa Kỳ.",
   "assetTotalCost": "Giá trị thị trường",
   "assetTotalProfit": "Lãi/lỗ nắm giữ",
   "assetTotalDividends": "Cổ tức",
@@ -335,22 +314,17 @@ const Map<String, String> stringsVi = {
   "assetSelectCurrency": "Chọn tiền tệ",
   "assetTotalCostHelp": "Giá hiện tại trên mỗi cổ phiếu × số cổ phiếu nắm giữ",
   "assetTotalRealizedPL": "Lãi/lỗ đã thực hiện",
-  "assetTotalProfitHelp":
-      "Lãi/lỗ nắm giữ = giá trị thị trường nắm giữ − giá vốn nắm giữ. Giá vốn nắm giữ là chi phí mua gồm phí, trừ tiền bán ròng, sau khi áp dụng điều chỉnh vị thế. Chỉ tính cổ phiếu còn nắm giữ, bao gồm lãi lỗ từ việc bán một phần các cổ phiếu đó.",
-  "assetTotalAssetsHelp":
-      "Tài sản cổ phiếu bằng giá trị thị trường của cổ phiếu đang nắm giữ. Tiền thu ròng từ các giao dịch bán trước đây không được cộng vào tài sản hiện tại. Ghi riêng tiền mặt còn giữ ở trang Tài sản.",
-  "assetOverallAssetsHelp":
-      "Tổng tài sản = giá trị thị trường cổ phiếu đang nắm giữ + giá trị tiền mã hóa + số dư tài sản khác, quy đổi sang đồng tiền đã chọn. Cổ tức và tiền bán không được cộng riêng. Nếu đã ghi nhận là tiền mặt, chúng được tính trong số dư tài sản.",
-  "assetTotalDividendsHelp":
-      "Cổ tức sau thuế đã nhận từ các vị thế đang mở. Khi bán hết rồi mua lại, số tiền được cộng lại từ đầu. Tỷ lệ bằng tổng cổ tức chia cho giá trị thị trường hiện tại của tất cả vị thế, không quy đổi theo năm.",
+  "assetTotalProfitHelp": "Lãi/lỗ nắm giữ = giá trị thị trường nắm giữ − giá vốn nắm giữ. Giá vốn nắm giữ là chi phí mua gồm phí, trừ tiền bán ròng, sau khi áp dụng điều chỉnh vị thế. Chỉ tính cổ phiếu còn nắm giữ, bao gồm lãi lỗ từ việc bán một phần các cổ phiếu đó.",
+  "assetTotalAssetsHelp": "Tài sản cổ phiếu bằng giá trị thị trường của cổ phiếu đang nắm giữ. Tiền thu ròng từ các giao dịch bán trước đây không được cộng vào tài sản hiện tại. Ghi riêng tiền mặt còn giữ ở trang Tài sản.",
+  "assetOverallAssetsHelp": "Tổng tài sản = giá trị thị trường cổ phiếu đang nắm giữ + giá trị tiền mã hóa + số dư tài sản khác, quy đổi sang đồng tiền đã chọn. Cổ tức và tiền bán không được cộng riêng. Nếu đã ghi nhận là tiền mặt, chúng được tính trong số dư tài sản.",
+  "assetTotalDividendsHelp": "Cổ tức sau thuế đã nhận từ các vị thế đang mở. Khi bán hết rồi mua lại, số tiền được cộng lại từ đầu. Tỷ lệ bằng tổng cổ tức chia cho giá trị thị trường hiện tại của tất cả vị thế, không quy đổi theo năm.",
   "assetTotalSellAmount": "Tiền thu ròng từ bán",
   "assetCostDetailLabel": "Giá vốn nắm giữ",
   "assetFloatProfitLabel": "Lãi/lỗ nắm giữ",
   "assetAfterTaxDividendsLabel": "Cổ tức sau thuế",
   "assetDividendRateLabel": "Tỷ lệ cổ tức tích lũy",
   "assetPositionRatioLabel": "Phân bổ tài sản",
-  "assetPositionRatioHelp":
-      "Giá trị từng loại tài sản/tổng tài sản; cổ phiếu chỉ bao gồm cổ phiếu hiện tại",
+  "assetPositionRatioHelp": "Giá trị từng loại tài sản/tổng tài sản; cổ phiếu chỉ bao gồm cổ phiếu hiện tại",
   "marketAll": "Tất cả",
   "marketUS": "Hoa Kỳ",
   "marketNASDAQ": "NASDAQ",
@@ -421,8 +395,7 @@ const Map<String, String> stringsVi = {
   "editReduceSharesHint": "Nhập số cổ phiếu cần bán",
   "editInvalidInput": "Nhập số lượng cổ phiếu hợp lệ và giá",
   "editOverflow": "Không thể giảm số lượng cổ phiếu nắm giữ",
-  "deleteConfirmContent":
-      "Vị thế này và toàn bộ lịch sử giao dịch, cổ tức của vị thế sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+  "deleteConfirmContent": "Vị thế này và toàn bộ lịch sử giao dịch, cổ tức của vị thế sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
   "stockDeleteImpact": "Các mục {reports} sẽ không còn tính những dữ liệu này.",
   "stockDeleteKeepHistory":
       "Nếu đã bán hết cổ phiếu, hãy chọn “{path}” để giữ lại lịch sử.",
@@ -467,12 +440,10 @@ const Map<String, String> stringsVi = {
   "recordsEmptyDiv": "Chưa có cổ tức",
   "recordsEmptyDivHint": "Mở thẻ cổ phiếu và chọn {action} để thêm cổ tức",
   "profitResetToday": "Đặt lại biểu đồ hôm nay",
-  "profitResetTodayHint":
-      "Xóa các điểm hôm nay và tính lại lãi/lỗ hôm nay từ 0 theo giá trị hiện tại. Giữ nguyên dữ liệu các ngày trước và giao dịch. Thay đổi sẽ được đồng bộ.",
+  "profitResetTodayHint": "Xóa các điểm hôm nay và tính lại lãi/lỗ hôm nay từ 0 theo giá trị hiện tại. Giữ nguyên dữ liệu các ngày trước và giao dịch. Thay đổi sẽ được đồng bộ.",
   "profitSelectPointHint": "Chạm hoặc kéo trên biểu đồ để chọn điểm cần xóa",
   "profitRemovePoint": "Xóa điểm đã chọn",
-  "profitRemovePointHint":
-      "Chỉ xóa điểm này. Giữ nguyên giá trị đầu ngày và các điểm khác. Thay đổi sẽ được đồng bộ.",
+  "profitRemovePointHint": "Chỉ xóa điểm này. Giữ nguyên giá trị đầu ngày và các điểm khác. Thay đổi sẽ được đồng bộ.",
   "profitNoData": "Không có dữ liệu",
   "filterMarketTitle": "Lọc thị trường",
   "dragBetweenCategoriesHint": "Kéo giữa các tiêu đề danh mục",
@@ -485,11 +456,9 @@ const Map<String, String> stringsVi = {
   "recordsOpTotalCost": "Tổng chi phí",
   "recordsDeleteOpConfirm": "Xóa bản ghi hoạt động này?",
   "recordsDeleteDivConfirm": "Xóa bản ghi cổ tức này?",
-  "recordsDeleteHint":
-      "Không thể sửa hoặc xóa các bản ghi mở, tăng, giảm, đóng hoặc điều chỉnh vị thế.",
+  "recordsDeleteHint": "Không thể sửa hoặc xóa các bản ghi mở, tăng, giảm, đóng hoặc điều chỉnh vị thế.",
   "recordsDivDeleteHint": "Chạm để sửa hoặc vuốt sang trái để xóa. {impact}",
-  "recordsDivDeleteImpact":
-      "Không thể khôi phục bản ghi cổ tức đã xóa. Thu nhập từ cổ tức trên trang {analysis} sẽ được tính lại.",
+  "recordsDivDeleteImpact": "Không thể khôi phục bản ghi cổ tức đã xóa. Thu nhập từ cổ tức trên trang {analysis} sẽ được tính lại.",
   "recordsFormulaLabel": "Công thức",
   "recordsOpLabel": "Giá trị",
   "recordsDivLabel": "Cổ tức",
@@ -646,8 +615,7 @@ const Map<String, String> stringsVi = {
   "backupImport": "Nhập dữ liệu",
   "backupExportDesc":
       "Xuất tất cả các vị trí, bản ghi và cài đặt dưới dạng tệp JSON",
-  "backupImportDesc":
-      "Khôi phục từ JSON sẽ ghi đè dữ liệu hiện tại. Nhập danh mục nắm giữ sẽ đặt lại biểu đồ hôm nay.",
+  "backupImportDesc": "Khôi phục từ JSON sẽ ghi đè dữ liệu hiện tại. Nhập danh mục nắm giữ sẽ đặt lại biểu đồ hôm nay.",
   "backupExportSuccess": "Xuất thành công",
   "backupImportSuccess": "Nhập thành công",
   "backupImportConfirm":
@@ -677,8 +645,7 @@ const Map<String, String> stringsVi = {
   "fileBrowserImportConfirm": "Nhập khẩu",
   "cryptoAccountEquity": "Vốn chủ sở hữu tài khoản",
   "cryptoBinanceOnly": "Hiện chỉ hỗ trợ Binance",
-  "cryptoRiskTestPassed":
-      "Truy vấn tài khoản đã được thông qua. Quyền giao dịch được phát hiện; thừa nhận rủi ro trước khi thêm.",
+  "cryptoRiskTestPassed": "Truy vấn tài khoản đã được thông qua. Quyền giao dịch được phát hiện; thừa nhận rủi ro trước khi thêm.",
   "cryptoBreakdownLead": "Chì",
   "cryptoBreakdownFutures": "Hợp đồng tương lai",
   "cryptoBreakdownSpot": "tại chỗ",
@@ -702,18 +669,15 @@ const Map<String, String> stringsVi = {
   "cryptoUS": "Mỹ / Úc",
   "cryptoEU": "EEA",
   "cryptoNotes": "Trước khi kết nối",
-  "cryptoNotesBody":
-      "Luôn ưu tiên khóa API chỉ đọc chuyên dụng. Vô hiệu hóa giao dịch, rút ​​tiền và chuyển khoản. Các khóa hỗ trợ giao dịch có nguy cơ mất tài sản; bảo trọng. Chúng vẫn có thể được thêm vào sau khi thử nghiệm thành công và thừa nhận rủi ro. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Kiểm tra các hạn chế IP. Giá trị tiền xu sử dụng giá thị trường tham chiếu và tỷ giá hối đoái Coinbase; số tiền fiat sử dụng tỷ giá hối đoái của ứng dụng. Ước tính chỉ mang tính chất tham khảo.",
-  "cryptoAcknowledge":
-      "Tôi đã đọc ghi chú, hiểu rằng ưu tiên các khóa chỉ đọc và vô hiệu hóa việc rút và chuyển khoản",
+  "cryptoNotesBody": "Luôn ưu tiên khóa API chỉ đọc chuyên dụng. Vô hiệu hóa giao dịch, rút ​​tiền và chuyển khoản. Các khóa hỗ trợ giao dịch có nguy cơ mất tài sản; bảo trọng. Chúng vẫn có thể được thêm vào sau khi thử nghiệm thành công và thừa nhận rủi ro. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Kiểm tra các hạn chế IP. Giá trị tiền xu sử dụng giá thị trường tham chiếu và tỷ giá hối đoái Coinbase; số tiền fiat sử dụng tỷ giá hối đoái của ứng dụng. Ước tính chỉ mang tính chất tham khảo.",
+  "cryptoAcknowledge": "Tôi đã đọc ghi chú, hiểu rằng ưu tiên các khóa chỉ đọc và vô hiệu hóa việc rút và chuyển khoản",
   "cryptoTest": "Kiểm tra kết nối",
   "cryptoTesting": "Đang xác minh tài khoản và quyền…",
   "cryptoTestPassed":
       "Truy vấn tài khoản và kiểm tra quyền đã hoàn tất. Sẵn sàng để thêm.",
   "cryptoSave": "Thêm kết nối",
   "cryptoRemove": "Xóa kết nối",
-  "cryptoRemoveConfirm":
-      "Xóa kết nối này và thông tin xác thực trong Chuỗi khóa iCloud? Việc xóa sẽ đồng bộ với các thiết bị khác và không ảnh hưởng đến tài khoản trên sàn.",
+  "cryptoRemoveConfirm": "Xóa kết nối này và thông tin xác thực trong Chuỗi khóa iCloud? Việc xóa sẽ đồng bộ với các thiết bị khác và không ảnh hưởng đến tài khoản trên sàn.",
   "cryptoCancel": "Hủy bỏ",
   "cryptoEmpty": "Không có trao đổi nào được kết nối",
   "cryptoEmptyHint": "Thêm API chỉ đọc để xem nội dung. Kéo xuống để làm mới.",
@@ -722,8 +686,7 @@ const Map<String, String> stringsVi = {
   "cryptoNoTime": "Chưa được đồng bộ hóa",
   "cryptoUpdated": "Đã cập nhật {time}",
   "cryptoIncomplete": "Định giá chưa đầy đủ",
-  "cryptoRefreshHint":
-      "Làm mới cứ sau 5 phút khi ứng dụng ở nền trước. Kéo xuống để làm mới ngay lập tức. Dữ liệu nội dung chỉ được lưu giữ cho phiên hiện tại và không được lưu vào thiết bị này.",
+  "cryptoRefreshHint": "Làm mới cứ sau 5 phút khi ứng dụng ở nền trước. Kéo xuống để làm mới ngay lập tức. Dữ liệu nội dung chỉ được lưu giữ cho phiên hiện tại và không được lưu vào thiết bị này.",
   "cryptoUnknown": "Không có giá trị",
   "cryptoAvailable": "Số dư khả dụng",
   "cryptoFrozen": "Số dư bị khóa",
@@ -745,30 +708,18 @@ const Map<String, String> stringsVi = {
   "cryptoLeadEquity": "Tài khoản người dẫn giao dịch",
   "cryptoCopyEquity": "Tài khoản sao chép giao dịch",
   "cryptoScope": "Bảo hiểm tài khoản",
-  "cryptoScopeBinance":
-      "Đồng bộ hóa số dư Spot, vốn sở hữu và vị trí USD-M và COIN-M. Không có đơn đặt hàng hoặc chỉnh sửa tài sản. Thêm danh mục khách hàng tiềm năng riêng biệt bằng loại tương ứng và API. Nên sử dụng các khóa chỉ đọc; quyền giao dịch kích hoạt cảnh báo rủi ro. Danh mục đầu tư của người theo dõi, Tài trợ, Kiếm tiền, ký quỹ và các tài khoản phụ khác nằm ngoài phạm vi phủ sóng.",
-  "cryptoScopeOkx":
-      "Đọc vốn chủ sở hữu và vị thế của tài khoản giao dịch hiện tại, bao gồm cả tiền chính/sao chép được trả lại trong tài khoản đó, được tính một lần. Tài trợ, Kiếm tiền và các tài khoản phụ khác nằm ngoài phạm vi bảo hiểm.",
-  "cryptoScopeBybit":
-      "Giao dịch thống nhất toàn cầu và sao chép số lượng vốn/tiền giao dịch được trả về bởi Tổng quan về tài sản. Kết nối một tài khoản nhà giao dịch chính riêng biệt bằng khóa API của chính tài khoản đó. Sao chép chi tiết vị trí danh mục đầu tư có thể không có sẵn.",
-  "cryptoNoticeUnified":
-      "Vốn chủ sở hữu hợp nhất đã bao gồm tài sản thế chấp và các công cụ phái sinh P&L. Các hàng số dư và vị trí mang tính thông tin và không được thêm lại.",
-  "cryptoNoticeCopyUnavailable":
-      "Sao chép truy vấn giao dịch không thành công hoặc không được hỗ trợ; những tài sản đó bị thiếu trong việc định giá.",
-  "cryptoNoticeCopyPositions":
-      "Giao dịch sao chép sử dụng vốn chủ sở hữu được báo cáo trên sàn giao dịch; chi tiết vị trí danh mục đầu tư không có sẵn không có nghĩa là không có vị trí.",
-  "cryptoErrorReadOnly":
-      "Cần có quyền truy cập đọc. Vô hiệu hóa việc rút tiền và chuyển khoản, sau đó kiểm tra lại.",
-  "cryptoErrorNetwork":
-      "Không thể đọc tài khoản. Kiểm tra mạng, quyền API, khu vực đăng ký và danh sách IP cho phép.",
-  "cryptoErrorNetworkConnection":
-      "Không thể kết nối với sàn giao dịch. Hãy kiểm tra cài đặt mạng hoặc proxy của bạn và thử lại.",
-  "cryptoErrorNetworkTls":
-      "Kết nối an toàn không thành công. Kiểm tra đồng hồ thiết bị và chứng chỉ mạng, sau đó thử lại.",
-  "cryptoErrorBinanceAccess":
-      "Binance đã từ chối yêu cầu API. Kiểm tra khóa API, quyền đọc và danh sách cho phép IP.",
-  "cryptoErrorBinanceTime":
-      "Đồng hồ của thiết bị khác với giờ của máy chủ Binance. Hãy sửa nó và thử lại.",
+  "cryptoScopeBinance": "Đồng bộ hóa số dư Spot, vốn sở hữu và vị trí USD-M và COIN-M. Không có đơn đặt hàng hoặc chỉnh sửa tài sản. Thêm danh mục khách hàng tiềm năng riêng biệt bằng loại tương ứng và API. Nên sử dụng các khóa chỉ đọc; quyền giao dịch kích hoạt cảnh báo rủi ro. Danh mục đầu tư của người theo dõi, Tài trợ, Kiếm tiền, ký quỹ và các tài khoản phụ khác nằm ngoài phạm vi phủ sóng.",
+  "cryptoScopeOkx": "Đọc vốn chủ sở hữu và vị thế của tài khoản giao dịch hiện tại, bao gồm cả tiền chính/sao chép được trả lại trong tài khoản đó, được tính một lần. Tài trợ, Kiếm tiền và các tài khoản phụ khác nằm ngoài phạm vi bảo hiểm.",
+  "cryptoScopeBybit": "Giao dịch thống nhất toàn cầu và sao chép số lượng vốn/tiền giao dịch được trả về bởi Tổng quan về tài sản. Kết nối một tài khoản nhà giao dịch chính riêng biệt bằng khóa API của chính tài khoản đó. Sao chép chi tiết vị trí danh mục đầu tư có thể không có sẵn.",
+  "cryptoNoticeUnified": "Vốn chủ sở hữu hợp nhất đã bao gồm tài sản thế chấp và các công cụ phái sinh P&L. Các hàng số dư và vị trí mang tính thông tin và không được thêm lại.",
+  "cryptoNoticeCopyUnavailable": "Sao chép truy vấn giao dịch không thành công hoặc không được hỗ trợ; những tài sản đó bị thiếu trong việc định giá.",
+  "cryptoNoticeCopyPositions": "Giao dịch sao chép sử dụng vốn chủ sở hữu được báo cáo trên sàn giao dịch; chi tiết vị trí danh mục đầu tư không có sẵn không có nghĩa là không có vị trí.",
+  "cryptoErrorReadOnly": "Cần có quyền truy cập đọc. Vô hiệu hóa việc rút tiền và chuyển khoản, sau đó kiểm tra lại.",
+  "cryptoErrorNetwork": "Không thể đọc tài khoản. Kiểm tra mạng, quyền API, khu vực đăng ký và danh sách IP cho phép.",
+  "cryptoErrorNetworkConnection": "Không thể kết nối với sàn giao dịch. Hãy kiểm tra cài đặt mạng hoặc proxy của bạn và thử lại.",
+  "cryptoErrorNetworkTls": "Kết nối an toàn không thành công. Kiểm tra đồng hồ thiết bị và chứng chỉ mạng, sau đó thử lại.",
+  "cryptoErrorBinanceAccess": "Binance đã từ chối yêu cầu API. Kiểm tra khóa API, quyền đọc và danh sách cho phép IP.",
+  "cryptoErrorBinanceTime": "Đồng hồ của thiết bị khác với giờ của máy chủ Binance. Hãy sửa nó và thử lại.",
   "cryptoErrorBinanceSignature":
       "Chữ ký API bị từ chối. Kiểm tra bí mật API và thử lại.",
   "cryptoStagePermissions": "Kiểm tra quyền",
@@ -776,8 +727,7 @@ const Map<String, String> stringsVi = {
   "cryptoStageUsdm": "Hợp đồng Tương lai USD-M",
   "cryptoStageCoinm": "Hợp đồng Tương lai COIN-M",
   "cryptoErrorTimeout": "Yêu cầu đã hết thời gian chờ. Vui lòng thử lại.",
-  "cryptoErrorResponse":
-      "Phản hồi trao đổi không đầy đủ. Kết quả thành công cuối cùng từ phiên này vẫn được hiển thị.",
+  "cryptoErrorResponse": "Phản hồi trao đổi không đầy đủ. Kết quả thành công cuối cùng từ phiên này vẫn được hiển thị.",
   "cryptoErrorDuplicate": "Tài khoản trao đổi này đã được kết nối.",
   "cryptoErrorDuplicateCredentials": "Khóa và Bí mật API này đã được thêm vào.",
   "cryptoErrorRetest":
@@ -786,49 +736,35 @@ const Map<String, String> stringsVi = {
       "Lưu trữ an toàn không có sẵn. Hãy mở khóa thiết bị này và thử lại.",
   "cryptoErrorAccountChanged":
       "Nhận dạng tài khoản đã thay đổi. Loại bỏ và kết nối lại.",
-  "cryptoErrorFuturesUnavailable":
-      "Không thể đọc tài khoản tương lai. Kiểm tra kích hoạt tài khoản, quyền đọc API và hạn chế IP.",
+  "cryptoErrorFuturesUnavailable": "Không thể đọc tài khoản tương lai. Kiểm tra kích hoạt tài khoản, quyền đọc API và hạn chế IP.",
   "cryptoRequired": "Bắt buộc",
   "cryptoCredentialsChanged": "Thông tin xác thực đã thay đổi. Kiểm tra lại.",
-  "cryptoPartial":
-      "Một số nội dung không thể định giá được hoặc nằm ngoài phạm vi được hỗ trợ.",
+  "cryptoPartial": "Một số nội dung không thể định giá được hoặc nằm ngoài phạm vi được hỗ trợ.",
   "cryptoRefresh": "Làm mới",
   "cryptoAccountRole": "Mục đích tài khoản",
   "cryptoRegularAccount": "Tài khoản thông thường",
-  "cryptoScopeBinanceLead":
-      "Sử dụng hợp đồng tương lai API tương ứng để đồng bộ hóa số dư, vốn sở hữu trong ví USDT, P&L chưa thực hiện và các vị trí. Thêm từng danh mục đầu tư riêng biệt. Không có truy vấn Spot hoặc COIN-M. Nên sử dụng các khóa chỉ đọc; quyền giao dịch yêu cầu thừa nhận rủi ro trước khi thêm.",
-  "cryptoPermissionUnverified":
-      "Không thể xác minh quyền API. Kiểm tra cài đặt API và kiểm tra lại trước khi thêm.",
-  "cryptoTestPassedUnverified":
-      "Không thể xác minh quyền API. Kiểm tra cài đặt API và kiểm tra lại trước khi thêm.",
+  "cryptoScopeBinanceLead": "Sử dụng hợp đồng tương lai API tương ứng để đồng bộ hóa số dư, vốn sở hữu trong ví USDT, P&L chưa thực hiện và các vị trí. Thêm từng danh mục đầu tư riêng biệt. Không có truy vấn Spot hoặc COIN-M. Nên sử dụng các khóa chỉ đọc; quyền giao dịch yêu cầu thừa nhận rủi ro trước khi thêm.",
+  "cryptoPermissionUnverified": "Không thể xác minh quyền API. Kiểm tra cài đặt API và kiểm tra lại trước khi thêm.",
+  "cryptoTestPassedUnverified": "Không thể xác minh quyền API. Kiểm tra cài đặt API và kiểm tra lại trước khi thêm.",
   "cryptoWalletBalance": "Số dư trên ví",
-  "cryptoBinanceCopyUnsupported":
-      "Tài sản danh mục đầu tư của người theo dõi Binance không có sẵn thông qua API được hỗ trợ. Đối với danh mục đầu tư chính, hãy chọn tài khoản Nhà giao dịch chính, chọn Giao ngay hoặc Hợp đồng tương lai và sử dụng khóa API dành riêng cho danh mục đầu tư của nó.",
+  "cryptoBinanceCopyUnsupported": "Tài sản danh mục đầu tư của người theo dõi Binance không có sẵn thông qua API được hỗ trợ. Đối với danh mục đầu tư chính, hãy chọn tài khoản Nhà giao dịch chính, chọn Giao ngay hoặc Hợp đồng tương lai và sử dụng khóa API dành riêng cho danh mục đầu tư của nó.",
   "cryptoLeadMarket": "Loại danh mục của người dẫn giao dịch",
   "cryptoSpotLead": "Danh mục giao ngay của người dẫn giao dịch",
   "cryptoFuturesLead": "Danh mục hợp đồng tương lai của người dẫn giao dịch",
-  "cryptoLeadAcknowledge":
-      "Tôi đã kiểm tra danh mục đầu tư và ghi chú, hiểu rằng ưu tiên các khóa chỉ đọc và vô hiệu hóa việc rút tiền và chuyển khoản",
-  "cryptoLeadNotesBody":
-      "Luôn ưu tiên API chỉ đọc cho danh mục khách hàng tiềm năng tương ứng. Thêm giao ngay và tương lai riêng biệt. Một số khóa chuyên dụng có quyền giao dịch, điều này có nguy cơ mất tài sản; bảo trọng. Chúng vẫn có thể được thêm vào sau khi thử nghiệm thành công và thừa nhận rủi ro. Vô hiệu hóa giao dịch nếu có thể và vô hiệu hóa việc rút tiền và chuyển khoản. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Giá trị tiền xu sử dụng giá tham chiếu và tỷ giá hối đoái Coinbase; số tiền fiat sử dụng tỷ giá hối đoái của ứng dụng.",
-  "cryptoScopeBinanceSpotLead":
-      "Sử dụng Spot lead API tương ứng để đồng bộ hóa số lượng có sẵn, bị khóa và tổng số cũng như giá trị ước tính. Thêm từng danh mục đầu tư riêng biệt. Không có truy vấn Hợp đồng tương lai, cơ sở chi phí hoặc P&L chưa thực hiện giao ngay. Nên sử dụng các khóa chỉ đọc; quyền giao dịch yêu cầu thừa nhận rủi ro trước khi thêm.",
-  "cryptoLeadTradingPermission":
-      "Hãy cẩn thận: khóa API này có quyền giao dịch và có nguy cơ mất tài sản. Vô hiệu hóa giao dịch nếu có thể. Thừa nhận rủi ro để tiếp tục bổ sung. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch.",
-  "cryptoLeadTestPassed":
-      "Các truy vấn danh mục đầu tư chính và kiểm tra quyền đã hoàn tất. Sẵn sàng để thêm.",
-  "cryptoSpotLeadNoContracts":
-      "Danh mục đầu tư giao ngay không có vị thế Hợp đồng tương lai. Xem các khoản nắm giữ trong số dư Spot/coin.",
+  "cryptoLeadAcknowledge": "Tôi đã kiểm tra danh mục đầu tư và ghi chú, hiểu rằng ưu tiên các khóa chỉ đọc và vô hiệu hóa việc rút tiền và chuyển khoản",
+  "cryptoLeadNotesBody": "Luôn ưu tiên API chỉ đọc cho danh mục khách hàng tiềm năng tương ứng. Thêm giao ngay và tương lai riêng biệt. Một số khóa chuyên dụng có quyền giao dịch, điều này có nguy cơ mất tài sản; bảo trọng. Chúng vẫn có thể được thêm vào sau khi thử nghiệm thành công và thừa nhận rủi ro. Vô hiệu hóa giao dịch nếu có thể và vô hiệu hóa việc rút tiền và chuyển khoản. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Giá trị tiền xu sử dụng giá tham chiếu và tỷ giá hối đoái Coinbase; số tiền fiat sử dụng tỷ giá hối đoái của ứng dụng.",
+  "cryptoScopeBinanceSpotLead": "Sử dụng Spot lead API tương ứng để đồng bộ hóa số lượng có sẵn, bị khóa và tổng số cũng như giá trị ước tính. Thêm từng danh mục đầu tư riêng biệt. Không có truy vấn Hợp đồng tương lai, cơ sở chi phí hoặc P&L chưa thực hiện giao ngay. Nên sử dụng các khóa chỉ đọc; quyền giao dịch yêu cầu thừa nhận rủi ro trước khi thêm.",
+  "cryptoLeadTradingPermission": "Hãy cẩn thận: khóa API này có quyền giao dịch và có nguy cơ mất tài sản. Vô hiệu hóa giao dịch nếu có thể. Thừa nhận rủi ro để tiếp tục bổ sung. Ứng dụng này chỉ truy vấn dữ liệu và không bao giờ giao dịch.",
+  "cryptoLeadTestPassed": "Các truy vấn danh mục đầu tư chính và kiểm tra quyền đã hoàn tất. Sẵn sàng để thêm.",
+  "cryptoSpotLeadNoContracts": "Danh mục đầu tư giao ngay không có vị thế Hợp đồng tương lai. Xem các khoản nắm giữ trong số dư Spot/coin.",
   "proView": "Xem Pro",
   "proActive": "Pro đã được mở khóa",
   "proFree": "miễn phí",
   "proLegacy": "Cảm ơn bạn! Tài khoản hiện tại của bạn có Pro trọn đời.",
   "proLifetimeActive": "Đã mở khóa Pro trọn đời",
   "proSubscriptionActive": "Đăng ký Pro đang hoạt động",
-  "proFeatures":
-      "Pro: Tài sản không giới hạn (Cổ phiếu / Tài sản) · Tài khoản tiền điện tử · Xuất nhập khẩu · Cổ phiếu tùy chỉnh",
-  "proFreeLimits":
-      "Miễn phí: tối đa 3 cổ phiếu và 3 loại tài sản, với tối đa 3 bản ghi cho mỗi loại. Dữ liệu hiện có được lưu giữ khi đăng ký hết hạn.",
+  "proFeatures": "Pro: Tài sản không giới hạn (Cổ phiếu / Tài sản) · Tài khoản tiền điện tử · Xuất nhập khẩu · Cổ phiếu tùy chỉnh",
+  "proFreeLimits": "Miễn phí: tối đa 3 thẻ vị thế cổ phiếu trên tất cả tài khoản, 3 danh mục có tài sản và 3 bản ghi mỗi danh mục. Dữ liệu hiện có được giữ lại khi đăng ký hết hạn.",
   "proMonthly": "Hàng tháng · tự động gia hạn hàng tháng",
   "proYearly": "Hàng năm · tự động gia hạn hàng năm",
   "proLifetime": "Trọn đời · mua một lần",
@@ -839,8 +775,7 @@ const Map<String, String> stringsVi = {
   "proPrivacy": "Chính sách bảo mật",
   "privacySection": "Quyền riêng tư",
   "privacyBiometricLock": "Khóa Face ID / Touch ID",
-  "privacyBiometricHint":
-      "Xác thực khi khởi chạy và khi quay trở lại; mật mã thiết bị có thể khôi phục quyền truy cập",
+  "privacyBiometricHint": "Xác thực khi khởi chạy và khi quay trở lại; mật mã thiết bị có thể khôi phục quyền truy cập",
   "privacyHideAmounts": "Ẩn số tiền",
   "privacyShowAmounts": "Hiển thị số tiền",
   "privacyHideHint": "Ẩn số tiền trong tài sản, cổ phần và thu nhập",
@@ -849,52 +784,43 @@ const Map<String, String> stringsVi = {
   "privacyUnlock": "Mở khóa",
   "privacyUnavailable":
       "Trước tiên, hãy thiết lập Face ID hoặc Touch ID trong cài đặt thiết bị",
-  "privacyAuthFailed":
-      "Xác thực không hoàn tất. Hãy thử lại hoặc sử dụng mật mã thiết bị của bạn.",
+  "privacyAuthFailed": "Xác thực không hoàn tất. Hãy thử lại hoặc sử dụng mật mã thiết bị của bạn.",
   "privacyAuthCanceled": "Xác thực bị hủy; khóa chưa được kích hoạt",
   "privacySaveFailed": "Không thể lưu cài đặt bảo mật. Hãy thử lại.",
-  "proRenewalTerms":
-      "Các gói hàng tháng và hàng năm sẽ tự động gia hạn trừ khi bị hủy ít nhất 24 giờ trước khi giai đoạn hiện tại kết thúc. Quản lý hoặc hủy trong cài đặt tài khoản App Store của bạn. Trọn đời là mua một lần mà không cần gia hạn.",
-  "proLifetimeWarning":
-      "Giao dịch mua trọn đời không tự động hủy đăng ký hiện có. Hãy hủy nó trong phần Quản lý đăng ký để tránh phải trả thêm phí.",
+  "proRenewalTerms": "Các gói hàng tháng và hàng năm sẽ tự động gia hạn trừ khi bị hủy ít nhất 24 giờ trước khi giai đoạn hiện tại kết thúc. Quản lý hoặc hủy trong cài đặt tài khoản App Store của bạn. Trọn đời là mua một lần mà không cần gia hạn.",
+  "proLifetimeWarning": "Giao dịch mua trọn đời không tự động hủy đăng ký hiện có. Hãy hủy nó trong phần Quản lý đăng ký để tránh phải trả thêm phí.",
   "proNotConfigured": "Việc mua Pro chưa khả dụng. Vui lòng thử lại sau.",
-  "proLegacyUnverified":
-      "Không thể xác nhận quyền sở hữu hiện tại nên việc mua hàng tạm thời bị vô hiệu hóa. Kết nối và khôi phục mua hàng.",
-  "proVerificationError":
-      "Không thể xác minh quyền truy cập. Kết nối và khôi phục mua hàng. Dữ liệu của bạn được lưu giữ.",
+  "proLegacyUnverified": "Không thể xác nhận quyền sở hữu hiện tại nên việc mua hàng tạm thời bị vô hiệu hóa. Kết nối và khôi phục mua hàng.",
+  "proVerificationError": "Không thể xác minh quyền truy cập. Kết nối và khôi phục mua hàng. Dữ liệu của bạn được lưu giữ.",
   "proPurchaseError": "Không thể hoàn tất việc mua hàng. Vui lòng thử lại.",
   "proPurchaseSuccess": "Pro đã được mở khóa",
-  "proPending":
-      "Việc mua đang chờ phê duyệt. Truy cập cập nhật tự động sau khi được phê duyệt.",
+  "proPending": "Việc mua đang chờ phê duyệt. Truy cập cập nhật tự động sau khi được phê duyệt.",
   "proNoPurchases": "Không tìm thấy quyền truy cập Pro nào để khôi phục.",
-  "proNoPurchasesTesting":
-      "Không tìm thấy giao dịch mua thử nghiệm nào. TestFlight không thể xác minh bản tải xuống App Store trả phí trước đó. Bản phát hành công khai sẽ kiểm tra lịch sử mua hàng Apple của bạn để biết quyền truy cập của chủ sở hữu hiện tại.",
+  "proNoPurchasesTesting": "Không tìm thấy giao dịch mua thử nghiệm nào. TestFlight không thể xác minh bản tải xuống App Store trả phí trước đó. Bản phát hành công khai sẽ kiểm tra lịch sử mua hàng Apple của bạn để biết quyền truy cập của chủ sở hữu hiện tại.",
   "proLinkError": "Không thể mở liên kết. Vui lòng thử lại.",
   "proReasonStocks": "Đã đạt giới hạn 3 cổ phiếu. Mở khóa Pro để thêm nữa.",
   "proReasonAssetTypes":
       "Bạn đã đạt đến giới hạn 3 loại nội dung. Pro mở khóa mọi loại tài sản.",
-  "proReasonAssetRecords":
-      "Loại tài sản này đã đạt tới 3 bản ghi. Mở khóa Pro để có hồ sơ không giới hạn.",
-  "proReasonCrypto":
-      "Tài khoản tiền điện tử yêu cầu Pro. Nâng cấp để kết nối và xem tài khoản trao đổi của bạn.",
-  "proReasonBackup":
-      "Nhập và xuất yêu cầu Pro. Sao lưu và di chuyển dữ liệu tài sản của bạn một cách dễ dàng.",
+  "proReasonAssetRecords": "Loại tài sản này đã đạt tới 3 bản ghi. Mở khóa Pro để có hồ sơ không giới hạn.",
+  "proReasonCrypto": "Tài khoản tiền điện tử yêu cầu Pro. Nâng cấp để kết nối và xem tài khoản trao đổi của bạn.",
+  "proReasonBackup": "Nhập và xuất yêu cầu Pro. Sao lưu và di chuyển dữ liệu tài sản của bạn một cách dễ dàng.",
   "proReasonCustom": "Cổ phiếu tùy chỉnh yêu cầu Pro.",
   "proCryptoTitle": "Tiền điện tử của bạn, ở một nơi",
-  "proCryptoDescription":
-      "Kết nối tài khoản trao đổi của bạn với iAssets Pro.\nXem số dư, tài sản giao ngay và vị thế hợp đồng tương lai.\nQuyền truy cập chỉ xem. Không giao dịch.",
-  "proLegacyHint":
-      "Người dùng hiện tại nhận được Pro trọn đời miễn phí. Nhấn vào Khôi phục để xác minh.",
-  "proLegacyTestingHint":
-      "TestFlight không thể xác minh bản tải xuống App Store trả phí trước đó. Khôi phục ở đây chỉ khôi phục các giao dịch mua thử nghiệm Pro. Bản phát hành công khai sẽ tự động xác minh quyền truy cập của chủ sở hữu hiện tại.",
+  "proCryptoDescription": "Kết nối tài khoản trao đổi của bạn với iAssets Pro.\nXem số dư, tài sản giao ngay và vị thế hợp đồng tương lai.\nQuyền truy cập chỉ xem. Không giao dịch.",
+  "proLegacyHint": "Người dùng hiện tại nhận được Pro trọn đời miễn phí. Nhấn vào Khôi phục để xác minh.",
+  "proLegacyTestingHint": "TestFlight không thể xác minh bản tải xuống App Store trả phí trước đó. Khôi phục ở đây chỉ khôi phục các giao dịch mua thử nghiệm Pro. Bản phát hành công khai sẽ tự động xác minh quyền truy cập của chủ sở hữu hiện tại.",
   "proRestoreShort": "Khôi phục",
   "proHeroTitle": "Nhiều tài sản hơn.\nA hình ảnh rõ ràng hơn.",
-  "proHeroSubtitle":
-      "Từ cổ phiếu đến tiền điện tử, theo dõi đến sao lưu.\nMở khóa các công cụ để có được bức tranh tài chính đầy đủ của bạn.",
+  "proHeroSubtitle": "Từ cổ phiếu đến tiền điện tử, theo dõi đến sao lưu.\nMở khóa các công cụ để có được bức tranh tài chính đầy đủ của bạn.",
   "proBenefitsHeading": "Mọi thứ cho danh mục đầu tư của bạn",
-  "proBenefitUnlimited": "Tài sản không giới hạn",
+  "proBenefitUnlimited": "Cổ phiếu không giới hạn",
   "proBenefitUnlimitedDetail":
-      "Nhiều cổ phiếu hơn, mọi loại tài sản, hồ sơ không giới hạn",
+      "Không giới hạn thẻ vị thế cổ phiếu trên các tài khoản",
+  "proBenefitCategories": "Danh mục không giới hạn",
+  "proBenefitCategoriesDetail": "Tạo danh mục để sắp xếp tài sản",
+  "proBenefitRecords": "Bản ghi không giới hạn",
+  "proBenefitRecordsDetail":
+      "Không giới hạn bản ghi tài sản trong mỗi danh mục",
   "proBenefitCrypto": "Tài khoản tiền điện tử",
   "proBenefitCryptoDetail":
       "Xem số dư và vị thế trao đổi với đồng bộ hóa chỉ đọc",
@@ -904,12 +830,15 @@ const Map<String, String> stringsVi = {
   "proBenefitCustom": "Cổ phiếu tùy chỉnh",
   "proBenefitCustomDetail": "Thêm tên, cổ phần và giá của riêng bạn",
   "proChoosePlan": "Chọn kế hoạch của bạn",
+  "proPlanAccess": "Mở khóa mọi tính năng iAssets Pro",
+  "proNoAds": "Không quảng cáo hay theo dõi",
+  "proDataStorage": "Lưu trên thiết bị · Đồng bộ iCloud riêng",
   "proSameBenefits": "Các tính năng Pro hoàn chỉnh tương tự với mọi gói",
   "proMonthlyName": "hàng tháng",
   "proYearlyName": "hàng năm",
   "proLifetimeName": "Trọn đời",
   "proMonthlyDetail": "Gia hạn hàng tháng. Hủy bỏ bất cứ lúc nào.",
-  "proYearlyDetail": "Gia hạn hàng năm. Được xây dựng lâu dài.",
+  "proYearlyDetail": "Tự động gia hạn hằng năm. Hủy bất cứ lúc nào",
   "proLifetimeDetail":
       "Một khoản thanh toán. Truy cập trọn đời. Không đổi mới.",
   "proRecommended": "Được đề xuất",
@@ -935,29 +864,24 @@ const Map<String, String> stringsVi = {
   "widgetIncomplete": "Chưa hoàn thành",
   "widgetEmpty": "Mở ứng dụng để cập nhật",
   "widgetHidden": "Số tiền ẩn",
-  "widgetDescription":
-      "Xem tổng tài sản, tóm tắt danh mục đầu tư và thời gian cập nhật của bạn.",
+  "widgetDescription": "Xem tổng tài sản, tóm tắt danh mục đầu tư và thời gian cập nhật của bạn.",
   "iosPhotoLibraryUsage":
       "Chọn hình ảnh công ty để nắm giữ cổ phiếu được thêm thủ công.",
   "iosFaceIDUsage": "Mở khóa iAssets và bảo vệ thông tin tài chính của bạn.",
-  "feedbackOpenSource":
-      "Đây là phần mềm mã nguồn mở. Bạn có thể gửi đề xuất hoặc báo cáo sự cố trên GitHub.",
+  "feedbackOpenSource": "Đây là phần mềm mã nguồn mở. Bạn có thể gửi đề xuất hoặc báo cáo sự cố trên GitHub.",
   "assetActions": "Thao tác",
   "depositRollover": "Tái tục gốc và lãi",
-  "depositRolloverHint":
-      "Tiền gốc mới lấy tổng tiền đáo hạn ước tính. Hãy kiểm tra số tiền thực tế của ngân hàng. Xác nhận sẽ thay thế bản ghi hiện tại.",
+  "depositRolloverHint": "Tiền gốc mới lấy tổng tiền đáo hạn ước tính. Hãy kiểm tra số tiền thực tế của ngân hàng. Xác nhận sẽ thay thế bản ghi hiện tại.",
   "assetSaveFailed":
       "Không lưu được. Bản ghi gốc không thay đổi. Vui lòng thử lại.",
   "depositAutoRenew": "Tự động tái tục",
-  "depositAutoRenewHint":
-      "Khi đáo hạn, tái tục cả gốc lẫn lãi với lãi suất và kỳ hạn cũ. Các kỳ bị bỏ lỡ được tính khi mở lại ứng dụng. Số tiền là ước tính; hãy đối chiếu với ngân hàng.",
+  "depositAutoRenewHint": "Khi đáo hạn, tái tục cả gốc lẫn lãi với lãi suất và kỳ hạn cũ. Các kỳ bị bỏ lỡ được tính khi mở lại ứng dụng. Số tiền là ước tính; hãy đối chiếu với ngân hàng.",
   "depositMaturityDate": "Đáo hạn {date}",
   "entryCurrentShares": "Số cổ phiếu hiện tại",
   "entryInvalidFee": "Kiểm tra phí và giá trị giao dịch.",
   "entryReferencePrice": "Điền giá tham chiếu",
   "entrySellAll": "Bán toàn bộ",
-  "entryDividendSharesHint":
-      "Nhập số cổ phiếu dùng để tính cổ tức lần này. Số này có thể khác với số cổ phiếu đang nắm giữ.",
+  "entryDividendSharesHint": "Nhập số cổ phiếu dùng để tính cổ tức lần này. Số này có thể khác với số cổ phiếu đang nắm giữ.",
   "entryGrossDividend": "Cổ tức trước thuế",
   "entryTradeAmount": "Giá trị giao dịch",
   "entryTax": "Thuế khấu trừ",
@@ -995,8 +919,7 @@ const Map<String, String> stringsVi = {
   "activityDetails": "Chi tiết hoạt động",
   "activityBefore": "Trước",
   "activityAfter": "Sau",
-  "activitySnapshotHint":
-      "Bản ghi thể hiện thông tin tại thời điểm thao tác và không bị ảnh hưởng bởi các chỉnh sửa sau đó.",
+  "activitySnapshotHint": "Bản ghi thể hiện thông tin tại thời điểm thao tác và không bị ảnh hưởng bởi các chỉnh sửa sau đó.",
   "activityEnabled": "Bật",
   "activityDisabled": "Tắt",
   "activityNote": "Ghi chú",
@@ -1017,8 +940,7 @@ const Map<String, String> stringsVi = {
   "positionAdjustmentStale": "Vị thế đã thay đổi. Hãy mở lại biểu mẫu.",
   "positionAdjustmentDeleteConfirm":
       "Xóa điều chỉnh này sẽ tính lại vị thế từ các bản ghi còn lại. Xóa?",
-  "positionPerformanceHint":
-      "Lãi/lỗ vị thế được tính theo chi phí đã điều chỉnh. Biểu đồ lợi nhuận và lãi/lỗ hôm nay không tính chênh lệch kế toán do điều chỉnh vị thế.",
+  "positionPerformanceHint": "Lãi/lỗ vị thế được tính theo chi phí đã điều chỉnh. Biểu đồ lợi nhuận và lãi/lỗ hôm nay không tính chênh lệch kế toán do điều chỉnh vị thế.",
 
   // 收入日历与股票分析。
   "analysisTitle": "Phân tích",
@@ -1050,16 +972,11 @@ const Map<String, String> stringsVi = {
   "analysisSource": "Nguồn dữ liệu",
   "analysisRetrieved": "Lấy tại",
   "analysisViewSource": "Xem nguồn dữ liệu",
-  "analysisEstimateHelp":
-      "Chỉ tham khảo. Thiếu giao dịch hoặc chia tách cổ phiếu có thể thay đổi cổ phiếu đủ điều kiện. Xác nhận cổ phiếu và thuế trước khi ghi nhận việc trả cổ tức.",
-  "analysisConfirmReceipt":
-      "Xác nhận ngày trả cổ tức thực tế, loại tiền tệ, cổ phiếu, thuế và số tiền theo mẫu tiếp theo. Không có gì được ghi lại cho đến khi bạn lưu.",
-  "analysisDataNotice":
-      "Lịch trình cổ tức của bên thứ ba không được xác nhận thanh toán. Chỉ ngày xuất bản mới được hiển thị; cổ tức trong tương lai không được dự kiến.",
-  "analysisPartialData":
-      "* Tổng một phần: số tiền còn thiếu, cổ phiếu hoặc tỷ giá hối đoái không được loại trừ.",
-  "analysisSourceHelp":
-      "Một số nguồn không có sẵn hoặc không được hỗ trợ. Thiếu lịch trình không có nghĩa là không có cổ tức.",
+  "analysisEstimateHelp": "Chỉ tham khảo. Thiếu giao dịch hoặc chia tách cổ phiếu có thể thay đổi cổ phiếu đủ điều kiện. Xác nhận cổ phiếu và thuế trước khi ghi nhận việc trả cổ tức.",
+  "analysisConfirmReceipt": "Xác nhận ngày trả cổ tức thực tế, loại tiền tệ, cổ phiếu, thuế và số tiền theo mẫu tiếp theo. Không có gì được ghi lại cho đến khi bạn lưu.",
+  "analysisDataNotice": "Lịch trình cổ tức của bên thứ ba không được xác nhận thanh toán. Chỉ ngày xuất bản mới được hiển thị; cổ tức trong tương lai không được dự kiến.",
+  "analysisPartialData": "* Tổng một phần: số tiền còn thiếu, cổ phiếu hoặc tỷ giá hối đoái không được loại trừ.",
+  "analysisSourceHelp": "Một số nguồn không có sẵn hoặc không được hỗ trợ. Thiếu lịch trình không có nghĩa là không có cổ tức.",
   "analysisUnavailable": "Tạm thời không có",
   "analysisUnsupported": "Không được hỗ trợ",
   "analysisCached": "Dữ liệu được lưu vào bộ nhớ đệm, làm mới không thành công",
@@ -1069,14 +986,12 @@ const Map<String, String> stringsVi = {
       "Thêm một cổ phiếu vào tab Cổ phiếu để xem phân tích của cổ phiếu đó.",
   "analysisMonthly": "Thu nhập hàng tháng",
   "analysisContribution": "Đóng góp cổ tức",
-  "analysisCurrentRates":
-      "Ngoại tệ sử dụng tỷ giá hiện hành, không phải tỷ giá ngày nhận trước đây.",
+  "analysisCurrentRates": "Ngoại tệ sử dụng tỷ giá hiện hành, không phải tỷ giá ngày nhận trước đây.",
   "analysisConcentration": "Sự tập trung nắm giữ",
   "analysisMarketDistribution": "Phân bổ thị trường",
   "analysisProfitBreakdown": "Thành phần lợi nhuận",
   "analysisFees": "Phí giao dịch được ghi nhận",
-  "analysisHoldingsNotice":
-      "Chỉ nắm giữ hiện tại. Các thành phần được hiển thị riêng biệt và không được cộng vào dưới dạng tổng lợi nhuận.",
+  "analysisHoldingsNotice": "Chỉ nắm giữ hiện tại. Các thành phần được hiển thị riêng biệt và không được cộng vào dưới dạng tổng lợi nhuận.",
   "analysisPreviousMonth": "Tháng trước",
   "analysisNextMonth": "Tháng tiếp theo",
   "analysisToday": "hôm nay",
@@ -1093,8 +1008,7 @@ const Map<String, String> stringsVi = {
       "Ngày nhận cổ tức thực tế không thể ở trong tương lai.",
   "analysisUpcoming": "Lịch sắp tới",
   "dividendReceivedAmount": "Cổ tức thực tế sau thuế nhận được",
-  "dividendReceivedHint":
-      "Tùy chọn. Sử dụng cổ tức ròng thực tế của nhà môi giới thay vì số tiền được tính toán.",
+  "dividendReceivedHint": "Tùy chọn. Sử dụng cổ tức ròng thực tế của nhà môi giới thay vì số tiền được tính toán.",
   'durationMonthsOne': '{m} tháng',
   'durationMonthsTwo': '{m} tháng',
   'durationMonthsFew': '{m} tháng',

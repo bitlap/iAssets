@@ -1,4 +1,5 @@
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -18,7 +19,7 @@ import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:assets/widgets/stock/closed_positions_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
@@ -27,6 +28,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../test/support/pro_fixtures.dart';
+
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/utils/logo_cacher.dart';
 
@@ -112,7 +114,7 @@ void main() {
           ),
         );
         await ExchangeRateService().fetchRates();
-        Future<void> capture(String name) async {
+        Future<void> capture(String name, {bool inlineHistory = false}) async {
           FocusManager.instance.primaryFocus?.unfocus();
           for (final r in tester.allRenderObjects) {
             r.markNeedsPaint();
@@ -122,12 +124,23 @@ void main() {
           await tester.pump();
           expect(tester.takeException(), isNull, reason: name);
           debugPrint('CAPTURE: $name');
+          final request = File('${directory.path}/ui-capture-request.json');
           final ack = File('${directory.path}/readme-ack-$name');
+          if (ack.existsSync()) ack.deleteSync();
+          await request.writeAsString(
+            jsonEncode({
+              'name': name,
+              'ackPrefix': 'readme-ack-',
+              'inlineHistory': inlineHistory,
+            }),
+            flush: true,
+          );
           for (var i = 0; i < 600 && !ack.existsSync(); i++) {
             await Future<void>.delayed(const Duration(milliseconds: 100));
           }
           expect(ack.existsSync(), isTrue, reason: name);
           ack.deleteSync();
+          await request.delete();
         }
 
         Future<void> navigation(int index) async {
@@ -192,7 +205,7 @@ void main() {
               expect(find.text(L10n.t('closedPositions')), findsOneWidget);
               expect(find.text(L10n.t('closedDetails')), findsNothing);
             }
-            await capture('$prefix-light-stocks');
+            await capture('$prefix-light-stocks', inlineHistory: inlineHistory);
             if (inlineHistory) debugPrint('STOCK_HISTORY_INLINE');
             if ((stockPages || review) && !inlineHistory) {
               await tester.tap(find.byKey(const ValueKey('closed-positions')));
@@ -201,9 +214,8 @@ void main() {
               expect(find.text(L10n.t('closedPositions')), findsOneWidget);
               expect(find.text(L10n.t('closedDetails')), findsNothing);
               await capture('$prefix-light-closed-positions');
-              Navigator.of(
-                tester.element(find.byType(ClosedPositionsPage)),
-              ).pop();
+              Navigator.of(tester.element(find.byType(ClosedPositionsPage)))
+                  .pop();
               await tester.pumpAndSettle();
             }
             if (stockPages) continue;

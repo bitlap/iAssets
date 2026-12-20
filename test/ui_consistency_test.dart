@@ -18,7 +18,7 @@ import 'package:assets/widgets/crypto/add_exchange_sheet.dart';
 import 'package:assets/widgets/dividend/dividend_filter_row.dart';
 import 'package:assets/widgets/stock/stock_list_header.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 

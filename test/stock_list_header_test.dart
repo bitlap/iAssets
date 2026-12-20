@@ -1,7 +1,12 @@
+import 'support/material_finders.dart';
+
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:assets/widgets/common/portfolio_section_heading.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/utils/market_util.dart';
@@ -64,7 +69,7 @@ void main() {
             L10n.t('closedPositions'),
             reason: reason,
           );
-          expect(find.byTooltip(L10n.t('closedPositions')), findsOneWidget);
+          expect(findTooltip(L10n.t('closedPositions')), findsOneWidget);
         } else {
           expect(label.hitTestable(), findsOneWidget, reason: reason);
           expect(tester.widget<Text>(label).maxLines, 1);

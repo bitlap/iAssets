@@ -1,3 +1,6 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+
 import 'services/icloud_storage.dart';
 import 'services/deposit_reminders.dart';
 import 'services/first_use.dart';
@@ -8,10 +11,13 @@ import 'widgets/usage_guide.dart';
 import 'widgets/common/demo_scope.dart';
 import 'utils/center_toast.dart';
 import 'widgets/common/operation_feedback_anchor.dart';
+
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:workmanager/workmanager.dart';
 

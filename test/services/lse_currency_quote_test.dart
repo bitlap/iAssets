@@ -1,4 +1,5 @@
 import '../support/source_breakers.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -74,101 +75,89 @@ void main() {
     },
   );
 
-  test(
-    'new native holdings retain quote currency and old GBP holdings need actual FX',
-    () async {
-      await http.runWithClient(
-        () async {
-          final quotes = await StockQuoteService().getStockQuotesBatch([
-            stock('0HCX'),
-            stock('0RUQ'),
-          ]);
-          final purchase = trade(price: 10, shares: 10);
-          final native = StockDataManager.applyQuotes(
-            [holding('0HCX', 'CHF')],
+  test('new native holdings retain quote currency and old GBP holdings need actual FX', () async {
+    await http.runWithClient(
+      () async {
+        final quotes = await StockQuoteService().getStockQuotesBatch([
+          stock('0HCX'),
+          stock('0RUQ'),
+        ]);
+        final purchase = trade(price: 10, shares: 10);
+        final native = StockDataManager.applyQuotes(
+          [holding('0HCX', 'CHF')],
+          quotes,
+          {
+            '0HCX': [purchase],
+          },
+        ).single;
+        expect(native.currency, 'CHF');
+        expect(native.currentPrice, 24.565);
+        expect(native.profitLossAmount, closeTo(145.65, 1e-9));
+        final old = holding('0HCX', 'GBP');
+        expect(
+          StockDataManager.applyQuotes(
+            [old],
             quotes,
             {
               '0HCX': [purchase],
             },
-          ).single;
-          expect(native.currency, 'CHF');
-          expect(native.currentPrice, 24.565);
-          expect(native.profitLossAmount, closeTo(145.65, 1e-9));
-          final old = holding('0HCX', 'GBP');
-          expect(
-            StockDataManager.applyQuotes(
-              [old],
-              quotes,
-              {
-                '0HCX': [purchase],
-              },
-            ).single,
-            same(old),
-          );
-          expect(purchase.amount, 10);
-          expect(quotes['155.0RUQ']!.currentPrice, .16);
-          expect(quotes['155.0RUQ']!.currency, 'SEK');
-        },
-        () => MockClient((request) async {
-          expect(request.url.host, 'query1.finance.yahoo.com');
-          return http.Response(
-            fixture(request.url.pathSegments.last.replaceAll('.L', '')),
-            200,
-          );
-        }),
-      );
-    },
-  );
+          ).single,
+          same(old),
+        );
+        expect(purchase.amount, 10);
+        expect(quotes['155.0RUQ']!.currentPrice, .16);
+        expect(quotes['155.0RUQ']!.currency, 'SEK');
+      },
+      () => MockClient((request) async {
+        expect(request.url.host, 'query1.finance.yahoo.com');
+        return http.Response(
+          fixture(request.url.pathSegments.last.replaceAll('.L', '')),
+          200,
+        );
+      }),
+    );
+  });
 
-  test(
-    'pence aliases stay out of currency selection while legacy records still convert',
-    () {
-      for (final code in [
-        'SEK',
-        'NOK',
-        'DKK',
-        'PLN',
-        'CZK',
-        'HUF',
-        'NZD',
-        'ZAR',
-        'ILS',
-        'MXN',
-        'TRY',
-      ]) {
-        expect(ExchangeRateService.supportedCurrencies, contains(code));
-        // 已支持的币种在尚未获取汇率时，仍应标记为不可用。
-        expect(ExchangeRateService().effectiveRates[code], isNull);
-      }
-      expect(ExchangeRateService.supportedCurrencies, isNot(contains('GBp')));
-      expect(ExchangeRateService.supportedCurrencies, isNot(contains('GBX')));
-      expect(
-        CurrencyUtil.convertCurrency(100, 'GBp', 'GBP'),
-        closeTo(1, 1e-12),
-      );
-      expect(
-        CurrencyUtil.convertCurrency(1, 'GBP', 'GBX'),
-        closeTo(100, 1e-12),
-      );
-      final quote = StockQuote(
-        code: 'UQLT',
-        name: 'UQLT',
-        currentPrice: 4031.5,
-        changePercent: 0,
-        market: 'LSE',
-        currency: 'GBp',
-      );
-      final old = StockDataManager.applyQuotes(
-        [holding('UQLT', 'GBP')],
-        {'155.UQLT': quote},
-        {
-          'UQLT': [trade(price: 10)],
-        },
-      ).single;
-      expect(old.currency, 'GBP');
-      expect(old.currentPrice, 40.315);
-    },
-  );
+  test('pence aliases stay out of currency selection while legacy records still convert', () {
+    for (final code in [
+      'SEK',
+      'NOK',
+      'DKK',
+      'PLN',
+      'CZK',
+      'HUF',
+      'NZD',
+      'ZAR',
+      'ILS',
+      'MXN',
+      'TRY',
+    ]) {
+      expect(ExchangeRateService.supportedCurrencies, contains(code));
+      // 已支持的币种在尚未获取汇率时，仍应标记为不可用。
+      expect(ExchangeRateService().effectiveRates[code], isNull);
+    }
+    expect(ExchangeRateService.supportedCurrencies, isNot(contains('GBp')));
+    expect(ExchangeRateService.supportedCurrencies, isNot(contains('GBX')));
+    expect(CurrencyUtil.convertCurrency(100, 'GBp', 'GBP'), closeTo(1, 1e-12));
+    expect(CurrencyUtil.convertCurrency(1, 'GBP', 'GBX'), closeTo(100, 1e-12));
+    final quote = StockQuote(
+      code: 'UQLT',
+      name: 'UQLT',
+      currentPrice: 4031.5,
+      changePercent: 0,
+      market: 'LSE',
+      currency: 'GBp',
+    );
+    final old = StockDataManager.applyQuotes(
+      [holding('UQLT', 'GBP')],
+      {'155.UQLT': quote},
+      {
+        'UQLT': [trade(price: 10)],
+      },
+    ).single;
+    expect(old.currency, 'GBP');
+    expect(old.currentPrice, 40.315);
+  });
 
   test(
     'real cached FX protects legacy GBP cost without changing native quotes',
@@ -220,31 +209,28 @@ void main() {
     },
   );
 
-  test(
-    'London currencies preserve provider prices except the pence-to-pound unit conversion',
-    () async {
-      for (final currency in [
-        ...ExchangeRateService.supportedCurrencies,
-        'GBp',
-        'GBX',
-      ]) {
-        final body = jsonDecode(fixture('0HCX'));
-        body['chart']['result'][0]['meta']['currency'] = currency;
-        await http.runWithClient(
-          () async {
-            final quote = await YahooQuoteService().fetchQuote(stock('0HCX'));
-            final inPence = currency == 'GBp' || currency == 'GBX';
-            expect(quote!.currentPrice, inPence ? 24.565 / 100 : 24.565);
-            expect(quote.currency, inPence ? 'GBP' : currency);
-          },
-          () => MockClient((request) async {
-            expect(request.url.host, 'query1.finance.yahoo.com');
-            return http.Response(jsonEncode(body), 200);
-          }),
-        );
-      }
-    },
-  );
+  test('London currencies preserve provider prices except the pence-to-pound unit conversion', () async {
+    for (final currency in [
+      ...ExchangeRateService.supportedCurrencies,
+      'GBp',
+      'GBX',
+    ]) {
+      final body = jsonDecode(fixture('0HCX'));
+      body['chart']['result'][0]['meta']['currency'] = currency;
+      await http.runWithClient(
+        () async {
+          final quote = await YahooQuoteService().fetchQuote(stock('0HCX'));
+          final inPence = currency == 'GBp' || currency == 'GBX';
+          expect(quote!.currentPrice, inPence ? 24.565 / 100 : 24.565);
+          expect(quote.currency, inPence ? 'GBP' : currency);
+        },
+        () => MockClient((request) async {
+          expect(request.url.host, 'query1.finance.yahoo.com');
+          return http.Response(jsonEncode(body), 200);
+        }),
+      );
+    }
+  });
 
   test(
     'unknown currency or a missing symbol never becomes a guessed quote',

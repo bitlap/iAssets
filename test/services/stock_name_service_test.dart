@@ -305,9 +305,8 @@ void main() {
   });
 
   test('中英名称独立持久化，复制与旧备份兼容，自定义名称不替换', () {
-    final value = stock(
-      symbol: 'AAPL',
-    ).copyWith(companyName: '苹果', englishName: 'Apple Inc.');
+    final value = stock(symbol: 'AAPL')
+        .copyWith(companyName: '苹果', englishName: 'Apple Inc.');
     L10n.applyLanguage('en');
     final wire = stocksToJson([value]);
     expect(wire.single['companyName'], '苹果');

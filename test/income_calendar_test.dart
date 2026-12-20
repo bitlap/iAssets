@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_activity.dart';
@@ -17,11 +18,11 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+
 import 'support/core_fixtures.dart';
 import 'support/pro_fixtures.dart';
 
@@ -93,108 +94,97 @@ void main() {
       expect(terms.last.current, true);
     },
   );
-  test(
-    'income correction is unique and survives rollover, deletion and backup, without changing balances',
-    () async {
-      final d = term();
-      await IcloudStorage.saveAssets(
-        [d],
-        restoredActivity: [],
-        requireSuccess: true,
-      );
-      final pending = (await IcloudStorage.loadDepositTerms()).single;
-      final paid = d.endDate.add(const Duration(days: 1));
-      await IcloudStorage.recordInterest(pending, 142.1234, paid, false);
-      final actual = (await IcloudStorage.loadDepositTerms()).single;
-      expect(actual.date, paid);
-      expect(actual.amount, 142.1234);
-      await expectLater(
-        IcloudStorage.recordInterest(pending, 444, paid, false),
-        throwsStateError,
-      );
-      await IcloudStorage.recordInterest(actual, 151, paid, true);
-      expect((await IcloudStorage.loadAssets()).single.toJson(), d.toJson());
-      await IcloudStorage.saveAssets([
-        TimeDeposit.fromJson({
-          ...d.toJson(),
-          'startDate': d.endDate.toIso8601String(),
-          'principal': 10151.0,
-        }),
-      ]);
-      final renewed = await IcloudStorage.loadDepositTerms();
-      expect(renewed.length, 2);
-      expect(renewed.first.paid, true);
-      expect(renewed.first.current, false);
-      expect(renewed.first.amount, 151);
-      final backup = await BackupService.exportAll();
-      await IcloudStorage.saveAssets([]);
-      expect((await IcloudStorage.loadDepositTerms()).single.amount, 151);
-      await IcloudStorage.saveAssets([], restoredActivity: []);
-      expect(await IcloudStorage.loadDepositTerms(), isEmpty);
-      expect(
-        await BackupService.importAll(
-          jsonDecode(jsonEncode(backup)),
-          throwOnError: true,
-        ),
-        true,
-      );
-      expect((await IcloudStorage.loadDepositTerms()).first.amount, 151);
-      final malformed = jsonDecode(jsonEncode(backup)) as Map<String, dynamic>;
-      (malformed['assetActivity'] as List).firstWhere(
-        (x) => x['action'] == 'interest',
-      )['after']['interest'] = -1;
-      expect(await BackupService.importAll(malformed), false);
-      expect((await IcloudStorage.loadDepositTerms()).first.amount, 151);
-    },
-  );
-  test(
-    'reminders respect privacy, device defaults, same-day grouping, local rules and cancellations',
-    () {
-      final s = ReminderSettings();
-      final a = term(),
-          b = term(id: 'second', auto: true),
-          c = term(id: 'third');
-      final list = [a, b, c];
-      final now = DateTime(2022, 7, 27);
-      expect(s.enabled, isTrue);
-      expect(s.rule, (days: 3, sameDay: false));
-      expect(s.alerts(list, now).map((a) => a.time), [
-        DateTime(2022, 7, 28, 9),
-        DateTime(2022, 7, 28, 9),
-      ]);
-      expect(s.alerts(list, DateTime(2022, 7, 29)), isEmpty);
-      s.rule = (days: 3, sameDay: true);
-      final alerts = s.alerts(list, now);
-      expect(alerts.length, 4);
-      expect(alerts.first.time, DateTime(2022, 7, 28, 9));
-      expect(alerts.last.time, DateTime(2022, 7, 31, 9));
-      final requests = DepositReminders.requests(alerts);
-      expect(requests.length, 2);
-      expect(requests.first['body'], contains('(2)'));
-      expect(
-        (requests.first['dates'] as String).split(','),
-        unorderedEquals([
-          DepositReminders.target(a),
-          DepositReminders.target(c),
-        ]),
-      );
-      expect(
-        requests.first['dates'],
-        isNot(contains(DepositReminders.target(b))),
-      );
-      expect(jsonEncode(requests), isNot(contains(a.name)));
-      expect(jsonEncode(requests), isNot(contains('10000')));
-      s.overrides[b.id] = (days: 1, sameDay: false);
-      s.overrides[a.id] = null;
-      final copy = s.copy();
-      expect(copy.alerts(list, now).map((a) => a.time.day), [28, 30, 31]);
-      expect(copy.alerts(list, DateTime(2022, 7, 31, 9)), isEmpty);
-      expect(copy.alerts([], now), isEmpty);
-      expect(copy.alerts([b], now).single.time.day, 30);
-      copy.enabled = false;
-      expect(copy.alerts(list, now), isEmpty);
-    },
-  );
+  test('income correction is unique and survives rollover, deletion and backup, without changing balances', () async {
+    final d = term();
+    await IcloudStorage.saveAssets(
+      [d],
+      restoredActivity: [],
+      requireSuccess: true,
+    );
+    final pending = (await IcloudStorage.loadDepositTerms()).single;
+    final paid = d.endDate.add(const Duration(days: 1));
+    await IcloudStorage.recordInterest(pending, 142.1234, paid, false);
+    final actual = (await IcloudStorage.loadDepositTerms()).single;
+    expect(actual.date, paid);
+    expect(actual.amount, 142.1234);
+    await expectLater(
+      IcloudStorage.recordInterest(pending, 444, paid, false),
+      throwsStateError,
+    );
+    await IcloudStorage.recordInterest(actual, 151, paid, true);
+    expect((await IcloudStorage.loadAssets()).single.toJson(), d.toJson());
+    await IcloudStorage.saveAssets([
+      TimeDeposit.fromJson({
+        ...d.toJson(),
+        'startDate': d.endDate.toIso8601String(),
+        'principal': 10151.0,
+      }),
+    ]);
+    final renewed = await IcloudStorage.loadDepositTerms();
+    expect(renewed.length, 2);
+    expect(renewed.first.paid, true);
+    expect(renewed.first.current, false);
+    expect(renewed.first.amount, 151);
+    final backup = await BackupService.exportAll();
+    await IcloudStorage.saveAssets([]);
+    expect((await IcloudStorage.loadDepositTerms()).single.amount, 151);
+    await IcloudStorage.saveAssets([], restoredActivity: []);
+    expect(await IcloudStorage.loadDepositTerms(), isEmpty);
+    expect(
+      await BackupService.importAll(
+        jsonDecode(jsonEncode(backup)),
+        throwOnError: true,
+      ),
+      true,
+    );
+    expect((await IcloudStorage.loadDepositTerms()).first.amount, 151);
+    final malformed = jsonDecode(jsonEncode(backup)) as Map<String, dynamic>;
+    (malformed['assetActivity'] as List).firstWhere(
+      (x) => x['action'] == 'interest',
+    )['after']['interest'] = -1;
+    expect(await BackupService.importAll(malformed), false);
+    expect((await IcloudStorage.loadDepositTerms()).first.amount, 151);
+  });
+  test('reminders respect privacy, device defaults, same-day grouping, local rules and cancellations', () {
+    final s = ReminderSettings();
+    final a = term(), b = term(id: 'second', auto: true), c = term(id: 'third');
+    final list = [a, b, c];
+    final now = DateTime(2022, 7, 27);
+    expect(s.enabled, isTrue);
+    expect(s.rule, (days: 3, sameDay: false));
+    expect(s.alerts(list, now).map((a) => a.time), [
+      DateTime(2022, 7, 28, 9),
+      DateTime(2022, 7, 28, 9),
+    ]);
+    expect(s.alerts(list, DateTime(2022, 7, 29)), isEmpty);
+    s.rule = (days: 3, sameDay: true);
+    final alerts = s.alerts(list, now);
+    expect(alerts.length, 4);
+    expect(alerts.first.time, DateTime(2022, 7, 28, 9));
+    expect(alerts.last.time, DateTime(2022, 7, 31, 9));
+    final requests = DepositReminders.requests(alerts);
+    expect(requests.length, 2);
+    expect(requests.first['body'], contains('(2)'));
+    expect(
+      (requests.first['dates'] as String).split(','),
+      unorderedEquals([DepositReminders.target(a), DepositReminders.target(c)]),
+    );
+    expect(
+      requests.first['dates'],
+      isNot(contains(DepositReminders.target(b))),
+    );
+    expect(jsonEncode(requests), isNot(contains(a.name)));
+    expect(jsonEncode(requests), isNot(contains('10000')));
+    s.overrides[b.id] = (days: 1, sameDay: false);
+    s.overrides[a.id] = null;
+    final copy = s.copy();
+    expect(copy.alerts(list, now).map((a) => a.time.day), [28, 30, 31]);
+    expect(copy.alerts(list, DateTime(2022, 7, 31, 9)), isEmpty);
+    expect(copy.alerts([], now), isEmpty);
+    expect(copy.alerts([b], now).single.time.day, 30);
+    copy.enabled = false;
+    expect(copy.alerts(list, now), isEmpty);
+  });
   for (final grant in [true, false]) {
     test(
       'first open requests once, preserves settings and schedules only with permission ($grant)',
@@ -329,38 +319,35 @@ void main() {
       expect((await service.read()).enabled, false);
     },
   );
-  test(
-    'exposure uses original denominations and excludes closed shares and crypto from USD',
-    () {
-      final groups = CurrencyExposure.group(
-        [CashAccount(id: 'c', currency: 'CNY', balance: 700), term()],
-        [
-          stock(value: 100),
-          stock(shares: 0, value: 100),
-          stock(currency: 'CNY', value: 700),
-        ],
-        'USD',
-        90,
-      );
-      expect(groups.length, 3);
-      expect(groups.first.original, 10250);
-      expect(groups.first.sensitivity('USD'), isNull);
-      expect(groups[1].original, 1400);
-      expect(groups[1].converted, 200);
-      expect(groups[1].sensitivity('USD'), 2);
-      expect(groups.last.code, isNull);
-      expect(groups.last.sensitivity('USD'), isNull);
-      final missing = CurrencyExposure.group(
-        [CashAccount(id: 'e', currency: 'XYZ', balance: 10)],
-        [],
-        'USD',
-        0,
-      ).single;
-      expect(missing.original, 10);
-      expect(missing.converted.isNaN, true);
-      expect(missing.sensitivity('USD'), isNull);
-    },
-  );
+  test('exposure uses original denominations and excludes closed shares and crypto from USD', () {
+    final groups = CurrencyExposure.group(
+      [CashAccount(id: 'c', currency: 'CNY', balance: 700), term()],
+      [
+        stock(value: 100),
+        stock(shares: 0, value: 100),
+        stock(currency: 'CNY', value: 700),
+      ],
+      'USD',
+      90,
+    );
+    expect(groups.length, 3);
+    expect(groups.first.original, 10250);
+    expect(groups.first.sensitivity('USD'), isNull);
+    expect(groups[1].original, 1400);
+    expect(groups[1].converted, 200);
+    expect(groups[1].sensitivity('USD'), 2);
+    expect(groups.last.code, isNull);
+    expect(groups.last.sensitivity('USD'), isNull);
+    final missing = CurrencyExposure.group(
+      [CashAccount(id: 'e', currency: 'XYZ', balance: 10)],
+      [],
+      'USD',
+      0,
+    ).single;
+    expect(missing.original, 10);
+    expect(missing.converted.isNaN, true);
+    expect(missing.sensitivity('USD'), isNull);
+  });
   Widget host(Widget child, {double scale = 1}) => MaterialApp(
     key: UniqueKey(),
     theme: AppTheme.data(AppColors.isDark ? Brightness.dark : Brightness.light),
@@ -368,9 +355,8 @@ void main() {
     supportedLocales: L10n.languages.values.map((v) => v.locale),
     locale: L10n.languages[L10n.currentLang]?.locale,
     builder: (context, w) => MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(scale)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(scale)),
       child: w!,
     ),
     home: Scaffold(body: child),
@@ -644,9 +630,8 @@ void main() {
         tester.element(find.byType(AnalysisPage)),
       );
       Finder day(int number) {
-        final date = DateFormat.yMMMMEEEEd(
-          L10n.intlLocale,
-        ).format(DateTime(2026, 2, number));
+        final date = DateFormat.yMMMMEEEEd(L10n.intlLocale)
+            .format(DateTime(2026, 2, number));
         return find.byWidgetPredicate(
           (w) => w is Semantics && w.properties.label == date,
         );
@@ -770,82 +755,69 @@ void main() {
       expect(tester.widget<Switch>(find.byType(Switch).at(1)).value, isFalse);
     },
   );
-  testWidgets(
-    'small screens, large type, both themes, all locales',
-    (tester) async {
-      tester.view.devicePixelRatio = 1;
-      tester.view.physicalSize = const Size(320, 620);
-      addTearDown(tester.view.reset);
-      final messenger =
-          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-      messenger.setMockMethodCallHandler(
-        DepositReminders.channel,
-        (call) async =>
-            call.method == 'read' ? ReminderSettings().encode() : true,
-      );
-      addTearDown(
-        () =>
-            messenger.setMockMethodCallHandler(DepositReminders.channel, null),
-      );
-      for (final (i, lang) in L10n.languages.keys.indexed) {
-        L10n.applyLanguage(lang);
-        AppColors.applyBrightness(
-          i.isEven ? Brightness.light : Brightness.dark,
-        );
-        for (final w in [
-          page([DepositTerm(today)]),
-          const ReminderPage(),
-          AssetHeader(
-            totalAssets: today.totalValue + 100,
-            stockTotalValue: 0,
-            currency: 'USD',
-            totalsByType: const {},
-            assets: [
-              today,
-              CashAccount(id: 'c', currency: 'CNY', balance: 700),
-            ],
-          ),
-        ]) {
-          await tester.pumpWidget(host(w, scale: 1.65));
-          await drainTestStorage(tester);
+  testWidgets('small screens, large type, both themes, all locales', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 620);
+    addTearDown(tester.view.reset);
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      DepositReminders.channel,
+      (call) async =>
+          call.method == 'read' ? ReminderSettings().encode() : true,
+    );
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(DepositReminders.channel, null),
+    );
+    for (final (i, lang) in L10n.languages.keys.indexed) {
+      L10n.applyLanguage(lang);
+      AppColors.applyBrightness(i.isEven ? Brightness.light : Brightness.dark);
+      for (final w in [
+        page([DepositTerm(today)]),
+        const ReminderPage(),
+        AssetHeader(
+          totalAssets: today.totalValue + 100,
+          stockTotalValue: 0,
+          currency: 'USD',
+          totalsByType: const {},
+          assets: [
+            today,
+            CashAccount(id: 'c', currency: 'CNY', balance: 700),
+          ],
+        ),
+      ]) {
+        await tester.pumpWidget(host(w, scale: 1.65));
+        await drainTestStorage(tester);
+        await tester.pumpAndSettle();
+        if (w is AssetHeader) {
+          await tester.tap(find.text(L10n.t('assetPositionRatioLabel')));
           await tester.pumpAndSettle();
-          if (w is AssetHeader) {
-            await tester.tap(find.text(L10n.t('assetPositionRatioLabel')));
-            await tester.pumpAndSettle();
-            await tester.ensureVisible(find.text(L10n.t('fxCurrency')));
-            await tester.pumpAndSettle();
-            await tester.tap(find.text(L10n.t('fxCurrency')));
-            await tester.pumpAndSettle();
-            final cny = find.byKey(const ValueKey('currency-group-CNY'));
-            await tester.ensureVisible(cny);
-            await tester.pumpAndSettle();
-            final ratio =
-                '${(10000 / (today.totalValue + 100)).toStringAsFixed(2)}%';
-            expect(
-              find.descendant(of: cny, matching: find.text(ratio)),
-              findsOneWidget,
-              reason: lang,
-            );
-            await tester.tap(cny);
-            await tester.pumpAndSettle();
-            expect(find.text(L10n.t('fxScenario')), findsOneWidget);
-            expect(
-              find.text('CNY / USD  +1.00%'),
-              findsOneWidget,
-              reason: lang,
-            );
-            expect(
-              find.text('CNY / USD  -1.00%'),
-              findsOneWidget,
-              reason: lang,
-            );
-            expect(find.text(ratio), findsOneWidget, reason: lang);
-          }
-          expect(tester.takeException(), isNull, reason: lang);
+          await tester.ensureVisible(find.text(L10n.t('fxCurrency')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(L10n.t('fxCurrency')));
+          await tester.pumpAndSettle();
+          final cny = find.byKey(const ValueKey('currency-group-CNY'));
+          await tester.ensureVisible(cny);
+          await tester.pumpAndSettle();
+          final ratio =
+              '${(10000 / (today.totalValue + 100)).toStringAsFixed(2)}%';
+          expect(
+            find.descendant(of: cny, matching: find.text(ratio)),
+            findsOneWidget,
+            reason: lang,
+          );
+          await tester.tap(cny);
+          await tester.pumpAndSettle();
+          expect(find.text(L10n.t('fxScenario')), findsOneWidget);
+          expect(find.text('CNY / USD  +1.00%'), findsOneWidget, reason: lang);
+          expect(find.text('CNY / USD  -1.00%'), findsOneWidget, reason: lang);
+          expect(find.text(ratio), findsOneWidget, reason: lang);
         }
+        expect(tester.takeException(), isNull, reason: lang);
       }
-      await tester.pumpWidget(const SizedBox.shrink());
-    },
-    timeout: const Timeout(Duration(minutes: 4)),
-  );
+    }
+    await tester.pumpWidget(const SizedBox.shrink());
+  }, timeout: const Timeout(Duration(minutes: 4)));
 }

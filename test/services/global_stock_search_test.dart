@@ -1,4 +1,5 @@
 import '../support/source_breakers.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,9 +15,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
-  final fixture = File(
-    'test/fixtures/stock_search_global.json',
-  ).readAsStringSync();
+  final fixture = File('test/fixtures/stock_search_global.json')
+      .readAsStringSync();
   final breaker = CircuitBreaker.tencent;
   setUp(resetSourceBreakers);
   tearDown(resetSourceBreakers);

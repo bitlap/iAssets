@@ -1,13 +1,17 @@
 import 'asset/reminder_page.dart';
 import 'sync_recovery_page.dart';
+
 import 'dart:async';
+
 import 'common/app_borders.dart';
 import 'common/app_tap_surface.dart';
 import 'common/app_choice_chip.dart';
 import 'common/app_option_tile.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../l10n/l10n.dart';
 import '../services/pro_service.dart';
 import 'pro/pro_page.dart';

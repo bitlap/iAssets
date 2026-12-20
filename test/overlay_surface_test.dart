@@ -2,7 +2,7 @@ import 'package:assets/widgets/common/action_sheet.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -38,9 +38,8 @@ void main() {
           final page = tester.widget<Scaffold>(find.byType(Scaffold));
           expect(
             page.backgroundColor ??
-                Theme.of(
-                  tester.element(find.byType(Scaffold)),
-                ).scaffoldBackgroundColor,
+                Theme.of(tester.element(find.byType(Scaffold)))
+                    .scaffoldBackgroundColor,
             Colors.black,
           );
           expect(material.color, isNot(AppColors.surface));

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../models/corporate_action.dart';
 import '../../models/dividend_announcement.dart';
 import '../../l10n/l10n.dart';
@@ -192,9 +193,8 @@ class CompanyActionNotice extends StatelessWidget {
                     if (item.onDismiss != null)
                       IconButton(
                         onPressed: item.onDismiss,
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).closeButtonTooltip,
+                        tooltip: MaterialLocalizations.of(context)
+                            .closeButtonTooltip,
                         icon: Icon(Icons.close, size: 18, color: item.color),
                       )
                     else
@@ -230,9 +230,8 @@ class CompanyActionNotice extends StatelessWidget {
                   if (item.onDismiss != null)
                     IconButton(
                       onPressed: item.onDismiss,
-                      tooltip: MaterialLocalizations.of(
-                        context,
-                      ).closeButtonTooltip,
+                      tooltip: MaterialLocalizations.of(context)
+                          .closeButtonTooltip,
                       icon: Icon(Icons.close, size: 18, color: item.color),
                     )
                   else

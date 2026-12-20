@@ -37,42 +37,37 @@ void main() {
     );
   });
 
-  test(
-    'Demo charts match initial ledger after conversion and remain stable after practice trades',
-    () async {
-      final storage = await initializeTestStorage();
-      addTearDown(() => storage.deleteSync(recursive: true));
-      for (final seed in [15, 16]) {
-        final demo = DemoPortfolio(DateTime(2028, 2, 29, 16), seed: seed);
-        final snapshot = await demo.loadStockSnapshot();
-        final summary = StockCalculator.calculateAssetSummary(
-          snapshot.stocks,
-          snapshot.operations,
-          snapshot.dividends,
-        );
-        final expected =
-            summary.totalProfit -
-            StockCalculator.performanceAdjustment(
-              snapshot.stocks,
-              snapshot.operations,
-              'USD',
-            );
-        final curve = await demo.loadIntradayProfitHistory(
-          targetCurrency: 'CNY',
-        );
-        expect(curve.last.totalProfit, closeTo(expected * 7, .001));
-        expect(curve.first.totalProfit, closeTo(demo.todayBaseline * 7, .001));
-        final daily = await demo.loadDailyProfitHistory();
-        expect(daily, hasLength(360));
-        expect(daily.every((point) => point.totalProfit.isFinite), isTrue);
-        await demo.commitStocks([], {}, {}, base: snapshot);
-        expect(
-          (await demo.loadIntradayProfitHistory()).last.totalProfit,
-          closeTo(expected, .001),
-        );
-      }
-    },
-  );
+  test('Demo charts match initial ledger after conversion and remain stable after practice trades', () async {
+    final storage = await initializeTestStorage();
+    addTearDown(() => storage.deleteSync(recursive: true));
+    for (final seed in [15, 16]) {
+      final demo = DemoPortfolio(DateTime(2028, 2, 29, 16), seed: seed);
+      final snapshot = await demo.loadStockSnapshot();
+      final summary = StockCalculator.calculateAssetSummary(
+        snapshot.stocks,
+        snapshot.operations,
+        snapshot.dividends,
+      );
+      final expected =
+          summary.totalProfit -
+          StockCalculator.performanceAdjustment(
+            snapshot.stocks,
+            snapshot.operations,
+            'USD',
+          );
+      final curve = await demo.loadIntradayProfitHistory(targetCurrency: 'CNY');
+      expect(curve.last.totalProfit, closeTo(expected * 7, .001));
+      expect(curve.first.totalProfit, closeTo(demo.todayBaseline * 7, .001));
+      final daily = await demo.loadDailyProfitHistory();
+      expect(daily, hasLength(360));
+      expect(daily.every((point) => point.totalProfit.isFinite), isTrue);
+      await demo.commitStocks([], {}, {}, base: snapshot);
+      expect(
+        (await demo.loadIntradayProfitHistory()).last.totalProfit,
+        closeTo(expected, .001),
+      );
+    }
+  });
   test(
     'Every market has reconciled trades, closed lots, receipts and events',
     () async {

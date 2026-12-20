@@ -1,6 +1,8 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import '../../l10n/l10n.dart';
 import '../../services/privacy_service.dart';
 import 'app_borders.dart';
@@ -154,9 +156,8 @@ class _MonthlyAmountChartState extends State<MonthlyAmountChart> {
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          NumberFormat.decimalPattern(
-                            L10n.intlLocale,
-                          ).format(i + 1),
+                          NumberFormat.decimalPattern(L10n.intlLocale)
+                              .format(i + 1),
                           style: !hidden && widget.selectedMonth == i
                               ? TextStyles.caption.copyWith(
                                   color: widget.color ?? AppColors.accent,

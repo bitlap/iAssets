@@ -58,13 +58,17 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 ## iOS SDK 与 Xcode
 
-本地及 CI 统一使用 **Xcode 26.6 / iOS 26.5 SDK**。26.6 是 Xcode 版本，自带真机和模拟器 SDK 为26.5。CI 的原生测试及 TestFlight 归档使用 `macos-26` GitHub 托管镜像，通过 `DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer` 固定工具链，不依赖镜像默认版本。签名和构建前执行 `bash scripts/check_ios_toolchain.sh`，同时核对 Xcode、真机 SDK 及模拟器 SDK；版本不符立即失败。规则回归：`python3 scripts/test_ios_toolchain.py`。
+本地和 CI 统一使用 **Xcode 27.3 / iOS 27.3 SDK、Flutter 3.50.3 / Dart 3.14.3**。Dart 使用 Flutter 自带版本；不要让独立安装的 Dart 替代 Flutter 工具链。CI 的原生测试及 TestFlight 归档使用 GitHub 的 `xcode-27` Apple Silicon 镜像，通过 `DEVELOPER_DIR=/Applications/Xcode_27.3.app/Contents/Developer` 固定工具链。本机可使用 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` 选择完整 Xcode。签名和构建前执行 `bash scripts/check_ios_toolchain.sh`，同时核对 Xcode、真机 SDK 及模拟器 SDK；不匹配或为 beta 时立即失败。每次保存实际工具版本并运行本地检查。规则回归：`python3 scripts/test_ios_toolchain.py`。
+
+新 Mac 的全局开发者目录应指向完整 Xcode：`sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer`，用 `xcode-select -p` 回读。Dart 原生构建钩子会过滤部分环境变量，仅在外层设置 `DEVELOPER_DIR` 不能替代这个首次设置；仍指向 Command Line Tools 时，`objective_c` 等包无法找到 iOS SDK。管理员密码由本机用户输入。
+
+Flutter 3.50 的界面库按[官方迁移指南](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)使用 `material_ui` 与 `cupertino_ui`，本地化委托来自对应界面库。当前固定两包的 1.0.0，沿用原设计库的初始行为，避免工具链迁移同时引入后续设计变动；后续升级两包需单独检查主题、交互及布局。依赖锁文件、Dart 格式与 CI 使用同一 SDK。
 
 工程 `SDKROOT=iphoneos` 自动使用所选 Xcode 的 SDK，无需写死SDK版本；主 App 和 Widget 最低支持仍为 iOS 16。SDK 版本与最低支持系统是不同配置。
 
-发布前核对 Apple 最新 SDK 要求和上传警告。当前 Intel 本机无法升级 Xcode 27，需要升级时提前安排兼容的 Apple silicon 构建环境，同步更新工作流和版本检查。
+发布前核对 Apple 最新 SDK 要求和上传警告。Xcode 27 使用 Apple Silicon 构建环境；当前本机与 CI 均使用 arm64。升级工具链时同步更新工作流和版本检查。
 
-依据：[Apple Xcode版本和SDK要求](https://developer.apple.com/xcode/system-requirements/)、[Apple Xcode 27硬件要求](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes)、[GitHub macOS 26预装版本](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)。
+依据：[Apple Xcode版本和SDK要求](https://developer.apple.com/xcode/system-requirements/)、[Apple Xcode 27硬件要求](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes)、[GitHub Xcode 27预装版本](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)。
 
 ## TestFlight 构建上传 CI
 

@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:isolate';
 import 'dart:typed_data';
+
 import 'package:html/parser.dart' as html;
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
+
 import '../models/dividend_announcement.dart';
 import 'public_request_queue.dart';
 import 'public_data_client.dart';

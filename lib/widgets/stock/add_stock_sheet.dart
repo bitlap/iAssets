@@ -5,8 +5,9 @@ import '../common/app_borders.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import '../../utils/currency_util.dart';
+
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -324,7 +325,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
         children: [
           Flexible(
             child: SingleChildScrollView(
-              padding: AppFormSpacing.bodyPadding,
+              padding: AppFormSpacing.bodyWithFooterPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

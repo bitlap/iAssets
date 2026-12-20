@@ -3,7 +3,9 @@ import 'company_action_carousel.dart';
 import '../../models/corporate_action.dart';
 import '../../l10n/l10n.dart';
 import '../common/app_borders.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../common/app_tap_surface.dart';
 import '../common/app_button_style.dart';
 import '../../models/stock_model.dart';

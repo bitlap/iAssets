@@ -17,6 +17,7 @@
 | 功能 | 检查场景 | 测试入口示例 |
 | --- | --- | --- |
 | iOS 系统评分 | 首次使用满 5 天、启动 6 次、至少 3 项，排除演示组合。同版本限次，跨版本至少间隔 120 天。检查保存后切页、继续操作及同步冲突时取消请求。设置中的手动评价入口独立验证目标链接和失败提示 | `test/app_review_test.dart`、`test/settings_l10n_layout_test.dart`、[评分触发条件](app-store-optimization.md#自然流量与原生评分)。开发版单独验证系统面板，不以 TestFlight 判断展示效果。 |
+| 工具链与界面库迁移 | Xcode 27.3 / iOS 27.3、Flutter 3.50.3 / Dart 3.14.3；全量格式、分析、业务与 31 语言布局回归，模拟器构建和原生权益测试。独立界面库的 Tooltip 使用相应类型的查找器，继续检查命中区域与语义 | [工具链与首次环境设置](../scripts/README.md#ios-sdk-与-xcode)、`test/support/material_finders.dart`、`test/stock_list_header_test.dart`、`test/asset_reorder_widget_test.dart`、`test/floating_bottom_bar_test.dart`、`test/settings_l10n_layout_test.dart` |
 | 发布工具与 CI | 官网、文档、混合变更和 tag 的检查范围，手动上传、构建号、各语言说明、签名权限及符号匹配 | [轻量检查](../scripts/check_release_tools.sh)、[触发范围](../scripts/README.md#ci-触发范围)。不上传真实包 |
 | 产品官网 | 三语导航、真实截图、下载地址、八项功能展开和小屏溢出。部署后复核 HTTPS、页面路径和图片 | [构建与浏览器检查](../site/README.md)、`site/check.mjs` |
 | 首次使用与演示组合 | 新安装与升级区分、设置入口、跳过与关闭、股票/派息/资产练习、退出清除、真实记录与 Pro 权益隔离；深浅主题、31 语言窄屏及平板大字体 | `test/first_use_demo_test.dart`、`test/demo_data_test.dart`、`integration_test/guide_capture_test.dart`；另做 TestFlight 首装/升级与实际设备验证 |
@@ -74,3 +75,5 @@
 修改功能或测试文件后同步维护此索引。详细行为见 [组件](widgets.md)、[数字币同步](crypto-sync.md)、[资产分类](asset-categories.md)、[Pro](pro.md) 和 [购买测试](pro-testing.md)。
 
 TestFlight 构建 39 的表单保存状态及股票记录权限，检查入口与边界见[表单保存与记录权限](form-save-and-record-permissions.md)。普通交易和校正无编辑删除入口，只有派息可编辑删除；已有测试中的历史交易编辑预期已替换为只读与防删除检查。
+
+底部弹窗间距回归见 `test/sheet_content_spacing_test.dart`：短表单随内容收缩，隐藏变更预览不占位，修改再还原后恢复原高度；长内容、键盘和深浅主题由 `test/bottom_sheet_layout_test.dart` 覆盖。

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../config/app_config.dart';
 
 class CircuitBreaker {

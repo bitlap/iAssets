@@ -1,14 +1,19 @@
 import 'empty_state_widget.dart';
 import 'app_popup_menu.dart';
+
 import 'dart:async';
+
 import '../../services/icloud_storage.dart';
 import '../../services/serde/reliable_profit_store.dart';
 import 'demo_scope.dart';
 import '../../utils/date_time_util.dart';
 import '../../l10n/l10n.dart';
+
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import 'app_colors.dart';
 import 'app_menu_layout.dart';
 import '../../config/app_config.dart';
@@ -292,9 +297,8 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             (_snapshots.isEmpty || widget.onRemovePoint == null))) {
       return toggle;
     }
-    final style = DefaultTextStyle.of(
-      context,
-    ).style.merge(TextStyles.bodyRegular);
+    final style = DefaultTextStyle.of(context).style
+        .merge(TextStyles.bodyRegular);
     final labels = [
       if (widget.onRemovePoint != null && _snapshots.isNotEmpty)
         L10n.t('profitRemovePoint'),

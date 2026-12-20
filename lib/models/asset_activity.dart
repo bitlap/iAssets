@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'asset_account.dart';
 import '../services/serde/replicated_document.dart' show storageFingerprint;
 

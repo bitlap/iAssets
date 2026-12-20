@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_category.dart';
@@ -9,8 +10,9 @@ import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/form_change_tracker.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 import 'time_deposit_rollover_test.dart' show host, deposit;
 

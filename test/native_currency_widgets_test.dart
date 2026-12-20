@@ -1,5 +1,7 @@
 import 'support/source_breakers.dart';
+
 import 'package:assets/services/circuit_breaker.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,7 +15,7 @@ import 'package:assets/services/serde/converters.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/stock/search_stock_dialog.dart';
 import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -151,9 +153,8 @@ void main() {
             }
             if (request.url.host == 'query1.finance.yahoo.com' && row.$3 > 0) {
               return http.Response(
-                File(
-                  'test/fixtures/global_quotes/${row.$1}.L.json',
-                ).readAsStringSync(),
+                File('test/fixtures/global_quotes/${row.$1}.L.json')
+                    .readAsStringSync(),
                 200,
                 headers: {'content-type': 'application/json; charset=utf-8'},
               );

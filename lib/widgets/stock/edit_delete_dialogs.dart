@@ -1,9 +1,13 @@
 import 'stock_identity_title.dart';
 import '../stock/trading_account.dart';
+
 import 'dart:async';
+
 import '../../l10n/l10n.dart';
 import '../common/app_option_tile.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../models/stock_model.dart';
 import '../../utils/stock_calculator.dart';
 import '../../config/app_config.dart';
@@ -108,9 +112,8 @@ Future<bool> confirmStockDeletion(
         ),
         if (reports.isNotEmpty)
           softText(
-            L10n.t(
-              'stockDeleteImpact',
-            ).replaceAll('{reports}', reports.join(separator)),
+            L10n.t('stockDeleteImpact')
+                .replaceAll('{reports}', reports.join(separator)),
             body,
           ),
         if (held)

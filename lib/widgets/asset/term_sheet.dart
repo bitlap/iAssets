@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
 import '../../models/deposit_term.dart';

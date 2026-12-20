@@ -1,3 +1,5 @@
+import 'support/material_finders.dart';
+
 import 'package:assets/widgets/stock/stock_card_identity.dart';
 import 'package:assets/services/serde/closed_position.dart';
 import 'package:assets/widgets/stock/trading_account.dart';
@@ -15,9 +17,9 @@ import 'package:assets/widgets/dividend/dividend_header.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/stock/closed_positions_page.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'closed_position_test.dart' show cycle;
 import 'support/core_fixtures.dart';
 
@@ -279,7 +281,7 @@ void main() {
       );
       await tester.ensureVisible(add);
       await tester.pumpAndSettle();
-      expect(find.byTooltip(L10n.t('dividendAddTitle')), findsOneWidget);
+      expect(findTooltip(L10n.t('dividendAddTitle')), findsOneWidget);
       await tester.tap(add);
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('dividendAddTitle')), findsOneWidget);

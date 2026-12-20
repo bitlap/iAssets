@@ -53,17 +53,14 @@ void main() {
     expect(StockStyle.marketColor('深A'), StockStyle.marketA);
   });
 
-  test(
-    'legacy stock records infer the new market currency without explicit currency',
-    () {
-      for (final market in currencies.keys) {
-        final json = stocksToJson([stock()]).single..remove('currency');
-        json['marketType'] = market;
-        final inferred = stocksFromJson([json]).single;
-        expect(inferred.currency, currencies[market]);
-      }
-    },
-  );
+  test('legacy stock records infer the new market currency without explicit currency', () {
+    for (final market in currencies.keys) {
+      final json = stocksToJson([stock()]).single..remove('currency');
+      json['marketType'] = market;
+      final inferred = stocksFromJson([json]).single;
+      expect(inferred.currency, currencies[market]);
+    }
+  });
 
   test(
     'legacy US holdings recover the exchange without changing custom records',

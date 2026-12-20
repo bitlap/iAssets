@@ -1,11 +1,13 @@
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/settings_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 
 void main() {

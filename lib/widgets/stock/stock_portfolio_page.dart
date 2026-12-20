@@ -31,8 +31,10 @@ import '../../services/app_review.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
 import '../common/action_sheet.dart';
+
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/stock_model.dart';
 import '../../models/calculator_models.dart';
@@ -412,9 +414,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         onDividend: (record) async {
           if (!_canUseStock(stock)) return;
           if (record.announcementId != null &&
-              _allReceipts(
-                stock,
-              ).any((r) => r.announcementId == record.announcementId)) {
+              _allReceipts(stock)
+                  .any((r) => r.announcementId == record.announcementId)) {
             return;
           }
           try {

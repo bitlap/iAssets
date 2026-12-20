@@ -1,5 +1,9 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:assets/widgets/common/currency_selector.dart';
+
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/config/asset_config.dart';
 import 'package:assets/config/stock_config.dart';
@@ -8,8 +12,9 @@ import 'package:assets/utils/currency_util.dart';
 import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/summary_metric.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -17,7 +22,9 @@ import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/widgets/asset/asset_header.dart';
 import 'package:assets/widgets/stock/stock_header_card.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
+
 import 'support/core_fixtures.dart';
+
 import 'package:assets/widgets/common/app_number_field.dart';
 import 'package:assets/widgets/common/section_title.dart';
 
@@ -276,51 +283,45 @@ void main() {
       );
       expect(
         formatRefreshTime(DateTime(2026, 11, 8, 9, 7)),
-        DateFormat.yMd(
-          L10n.intlLocale,
-        ).add_jm().format(DateTime(2026, 11, 8, 9, 7)),
+        DateFormat.yMd(L10n.intlLocale)
+            .add_jm()
+            .format(DateTime(2026, 11, 8, 9, 7)),
       );
     }
     L10n.applyLanguage('fr');
     expect(formatRefreshTime(DateTime(2026, 11, 8, 9, 7)), '08/11/2026 09:07');
   });
 
-  test(
-    'decimal keyboards accept Arabic/Persian digits without changing stored format',
-    () {
-      L10n.applyLanguage('de');
-      const formatter = LocalizedDecimalInputFormatter();
-      for (final text in [
-        '١٢٫٣٤',
-        '۱۲٫۳۴',
-        '१२.३४',
-        '১২.৩৪',
-        '๑๒.๓๔',
-        '１２.３４',
-        '12.34',
-      ]) {
-        final value = TextEditingValue(
-          text: text,
-          selection: const TextSelection.collapsed(offset: 5),
-        );
-        final result = formatter.formatEditUpdate(
-          TextEditingValue.empty,
-          value,
-        );
-        expect(result.text, '12.34');
-        expect(result.selection.baseOffset, 5);
-        expect(double.parse(result.text), 12.34);
-      }
-      const previous = TextEditingValue(text: '12.34');
-      expect(
-        formatter.formatEditUpdate(
-          previous,
-          const TextEditingValue(text: '12,3,4'),
-        ),
-        previous,
+  test('decimal keyboards accept Arabic/Persian digits without changing stored format', () {
+    L10n.applyLanguage('de');
+    const formatter = LocalizedDecimalInputFormatter();
+    for (final text in [
+      '١٢٫٣٤',
+      '۱۲٫۳۴',
+      '१२.३४',
+      '১২.৩৪',
+      '๑๒.๓๔',
+      '１２.３４',
+      '12.34',
+    ]) {
+      final value = TextEditingValue(
+        text: text,
+        selection: const TextSelection.collapsed(offset: 5),
       );
-    },
-  );
+      final result = formatter.formatEditUpdate(TextEditingValue.empty, value);
+      expect(result.text, '12.34');
+      expect(result.selection.baseOffset, 5);
+      expect(double.parse(result.text), 12.34);
+    }
+    const previous = TextEditingValue(text: '12.34');
+    expect(
+      formatter.formatEditUpdate(
+        previous,
+        const TextEditingValue(text: '12,3,4'),
+      ),
+      previous,
+    );
+  });
 
   testWidgets('portfolio cards fit a narrow screen in every language', (
     tester,

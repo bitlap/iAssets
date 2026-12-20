@@ -5,7 +5,8 @@ import '../common/app_menu_layout.dart';
 import '../common/app_menu_selection.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 import '../../config/asset_config.dart';
 import '../../l10n/l10n.dart';
@@ -222,9 +223,8 @@ class _CategorySheetState extends State<_CategorySheet> {
 
   Widget _categoryTile(AssetCategory category) {
     final color = assetCategoryColor(category);
-    final menuTextStyle = DefaultTextStyle.of(
-      context,
-    ).style.merge(TextStyles.bodyRegular);
+    final menuTextStyle = DefaultTextStyle.of(context).style
+        .merge(TextStyles.bodyRegular);
     return appOptionTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
       leading: CircleAvatar(

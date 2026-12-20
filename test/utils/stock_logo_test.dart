@@ -6,7 +6,7 @@ import 'package:assets/services/stock_quote_service.dart';
 import 'package:assets/utils/logo_cacher.dart';
 import 'package:assets/utils/stock_logo_urls.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/widgets/stock/stock_card.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -136,9 +136,10 @@ void main() {
         }),
       );
       await http.runWithClient(() async {
-        final uk =
-            await LogoCacher.getLogo(ukKey, 'https://example.com/uk.png')
-                as FileImage;
+        final uk = await LogoCacher.getLogo(
+          ukKey,
+          'https://example.com/uk.png',
+        ) as FileImage;
         final us = LogoCacher.syncCached(usKey) as FileImage;
         expect(uk.file.path, isNot(us.file.path));
       }, () => MockClient((_) async => http.Response.bytes(png, 200)));
@@ -175,31 +176,28 @@ void main() {
     },
   );
 
-  test(
-    'an absent icon returns null and does not repeat failed network requests on rebuild',
-    () async {
-      var requests = 0;
-      await http.runWithClient(
-        () async {
-          for (var i = 0; i < 3; i++) {
-            expect(
-              await LogoCacher.getLogo(
-                'MISSING:TEST',
-                'https://example.com/missing',
-              ),
-              isNull,
-            );
-          }
-          expect(requests, 1);
-          expect(LogoCacher.syncCached('MISSING:TEST'), isNull);
-        },
-        () => MockClient((_) async {
-          requests++;
-          return http.Response('', 404);
-        }),
-      );
-    },
-  );
+  test('an absent icon returns null and does not repeat failed network requests on rebuild', () async {
+    var requests = 0;
+    await http.runWithClient(
+      () async {
+        for (var i = 0; i < 3; i++) {
+          expect(
+            await LogoCacher.getLogo(
+              'MISSING:TEST',
+              'https://example.com/missing',
+            ),
+            isNull,
+          );
+        }
+        expect(requests, 1);
+        expect(LogoCacher.syncCached('MISSING:TEST'), isNull);
+      },
+      () => MockClient((_) async {
+        requests++;
+        return http.Response('', 404);
+      }),
+    );
+  });
 
   test(
     'locally selected custom logos still use their existing identifier',

@@ -122,9 +122,8 @@ void main() {
       expect(fallback.announcements.single.source, 'Yahoo Finance');
     }
     expect(calls, 3);
-    final a = stock(
-      symbol: '600519',
-    ).copyWith(marketType: MarketUtil.exchangeSH, secid: '1.600519');
+    final a = stock(symbol: '600519')
+        .copyWith(marketType: MarketUtil.exchangeSH, secid: '1.600519');
     expect((await service.fetch(a)).status, DividendSourceStatus.empty);
     available = true;
     now = now.add(const Duration(minutes: 4));

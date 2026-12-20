@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:assets/config/institution.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/icloud_storage.dart';
@@ -6,8 +7,9 @@ import 'package:assets/services/serde/atomic_document.dart';
 import 'package:assets/services/serde/replicated_document.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/sync_recovery_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 
 Future<void> settleStorage(WidgetTester tester) async {
@@ -158,9 +160,8 @@ void main() {
           await IcloudStorage.saveStocks([stock(price: 20)], {}, {});
           await IcloudStorage.saveAssets([]);
           await IcloudStorage.saveSettings();
-          await File(
-            '${directory.path}/stock_state.json',
-          ).writeAsString('{damaged');
+          await File('${directory.path}/stock_state.json')
+              .writeAsString('{damaged');
         });
         await tester.pumpWidget(
           MaterialApp(

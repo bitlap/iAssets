@@ -15,10 +15,10 @@ import 'package:assets/widgets/dividend/dividend_accounts.dart';
 import 'package:assets/widgets/dividend/dividend_stock_section.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/records/record_card_sizing.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show DateFormat;
+
 import 'closed_position_test.dart' show cycle;
 import 'support/core_fixtures.dart';
 

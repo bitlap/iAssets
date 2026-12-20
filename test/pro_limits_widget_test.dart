@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/services/icloud_storage.dart';
@@ -7,8 +8,9 @@ import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:assets/widgets/pro/pro_page.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:assets/widgets/stock/search_stock_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 import 'support/pro_fixtures.dart';
 

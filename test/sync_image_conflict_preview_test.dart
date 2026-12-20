@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/serde/atomic_document.dart';
@@ -7,8 +8,9 @@ import 'package:assets/utils/custom_stock_image.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/stock/stock_logo.dart';
 import 'package:assets/widgets/sync_recovery_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/core_fixtures.dart';
 import 'support/image_fixtures.dart';
 

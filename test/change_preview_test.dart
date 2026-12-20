@@ -6,7 +6,7 @@ import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/common/change_preview.dart';
 import 'package:assets/widgets/common/sensitive_text.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/core_fixtures.dart';

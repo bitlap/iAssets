@@ -54,7 +54,7 @@ These screenshots show the 3.3.0 beta on an iPhone simulator in light mode with 
 
 ## Run locally
 
-Use macOS, Xcode and a compatible Flutter SDK. CI uses Flutter 3.44.4. The app requires iOS 16 or later.
+Use macOS, Xcode and a compatible Flutter SDK. The toolchain is Flutter 3.50.3 with its bundled Dart 3.14.3, and Xcode 27.3 with the iOS 27.3 SDK. The app requires iOS 16 or later.
 
 ```bash
 git clone https://github.com/bitlap/iAssets.git

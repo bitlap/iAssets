@@ -6,13 +6,13 @@
 | --- | --- | --- |
 | Flutter 权益与配额 | `test/services/pro_service_test.dart` | 免费上限、永久权益、验证失败、到期锁定、导入导出拦截 |
 | Flutter 购买流程 | `test/services/pro_purchase_test.dart` | 月/年/买断商品、重复点击、取消、待批准、异常重试、恢复失败、续订、精确到期、交易更新并发、当地价格及配置校验 |
-| 试用与续费展示 | `test/pro_trial_page_test.dart` | 试用资格变化、恢复失败后撤下旧试用且禁用购买、取消续费后的有效期、31 种语言的手机/iPad 布局 |
-| 购买页交互 | `test/pro_purchase_page_test.dart` | 默认年付、选择月付/买断后实际商品 ID、商品缺失与身份未验证时禁用付款、订阅转买断确认与取消 |
+| 试用与续费展示 | `test/pro_trial_page_test.dart` | 符合资格默认月付、手动选择不被刷新覆盖、试用资格变化、恢复失败后撤下旧试用且禁用购买、取消续费后的有效期、31 种语言的手机/iPad 布局 |
+| 购买页交互 | `test/pro_purchase_page_test.dart` | 无试用默认年付、选择月付/买断后实际商品 ID、商品缺失与身份未验证时禁用付款、订阅转买断确认与取消 |
 | 界面与功能限制 | `test/pro_page_test.dart`、`test/pro_limits_widget_test.dart`、`test/crypto/` | 现有购买页用例覆盖中简/中繁/英的深浅主题、受限入口、免费状态不查询交易所、同步过程中失去权益 |
 | iOS 原生判定 | `ios/RunnerTests/RunnerTests.swift` | 老用户严格分界、生产/沙盒与 Bundle ID、商品 ID/类型匹配、撤销/升级、订阅与宽限期截止时间、永久权益优先级 |
 | Xcode 本地 StoreKit | `ios/RunnerTests/ProStoreKitTests.swift`、`ios/RunnerTests/Pro.storekit` | 通过原生 `ProStore` 加载真实 StoreKit 测试商品，验证购买、恢复、重复购买、退款、续订、到期与 Ask to Buy |
 
-试用展示增加全部 31 种语言的 320px 手机和 1024px iPad 自动布局检查，不代表全部语言已完成母语审校或真机视觉验收；完整语言范围及待测项按 [多语言维护说明](localization.md) 和 [发布测试索引](release-testing.md) 核对。
+购买页自动布局检查覆盖全部 31 种语言、320×900 手机与 1024×1100 iPad、深浅主题及 1.0 / 1.5 倍字号，共 248 组组合，逐项检查购买方案、六张权益卡片、免费额度与隐私说明。此次检查修复了大字号品牌标识和长语言恢复按钮的横向溢出。74 项相关 Flutter 测试、全项目静态分析、格式及 2 项原生文案脚本测试通过；这不代表全部语言已完成母语审校或真机视觉验收。完整语言范围及待测项按 [多语言维护说明](localization.md) 和 [发布测试索引](release-testing.md) 核对。
 
 StoreKit 适配器先检查 `VerificationResult.verified`，再将事实交给 `ProEntitlementPolicy`。原生测试直接覆盖生产代码使用的判定规则，不构造或伪造 Apple 签名交易。Flutter 测试模拟平台通道，验证购买结果字符串本身不能解锁权益，必须在后续权益快照中确认。
 

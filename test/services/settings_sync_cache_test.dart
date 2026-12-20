@@ -1,9 +1,11 @@
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/serde/reliable_settings_store.dart';
+
 import '../support/core_fixtures.dart';
 
 void main() {

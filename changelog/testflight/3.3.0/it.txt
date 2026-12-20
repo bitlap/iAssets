@@ -1,5 +1,5 @@
-• Verifica i dettagli dei pagamenti ricevuti e la simulazione della variazione dei dividendi con valore iniziale 0%.
-• Controlla i dividendi aggregati tra conti, l'elenco e le schede e gli stati vuoti su iPhone e iPad.
+• Verifica il mese di prova gratuita del piano mensile, il prezzo di rinnovo e la scadenza. Se il ripristino fallisce, la vecchia idoneità alla prova non deve più apparire. Verifica la distanza dai pulsanti nei pannelli inferiori brevi, le anteprime delle modifiche e la visualizzazione con la tastiera aperta.
+• Attiva il Portachiavi iCloud di sistema e verifica sincronizzazione e rimozione di connessioni e credenziali tra dispositivi. I backup esportati non includono credenziali API.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

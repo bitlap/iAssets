@@ -1,7 +1,8 @@
 import '../stock/trading_account.dart';
+
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../config/app_config.dart';
 import '../../l10n/l10n.dart';
@@ -157,9 +158,8 @@ class RecordCardSizing {
       final painter = TextPainter(
         text: TextSpan(
           text: text,
-          style: DefaultTextStyle.of(
-            context,
-          ).style.merge(sensitive ? SensitiveText.numberStyle(style) : style),
+          style: DefaultTextStyle.of(context).style
+              .merge(sensitive ? SensitiveText.numberStyle(style) : style),
         ),
         maxLines: maxLines,
         ellipsis: maxLines == 1 ? '…' : null,

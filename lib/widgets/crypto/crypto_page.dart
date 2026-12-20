@@ -8,8 +8,10 @@ import '../common/portfolio_section_heading.dart';
 import '../common/summary_metric.dart';
 import '../common/sliver_empty_state.dart';
 import '../common/floating_bottom_bar.dart';
+
 import 'package:decimal/decimal.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../common/app_colors.dart';
 import '../../l10n/l10n.dart';
 import '../../models/crypto/crypto_models.dart';
@@ -503,9 +505,9 @@ class CryptoPageState extends State<CryptoPage>
   Widget _connectionStatus(ExchangeConnection c, {required bool showTotal}) {
     final error = widget.store.errors[c.id];
     final removeLabel = L10n.t('cryptoRemove');
-    final menuTextStyle = DefaultTextStyle.of(
-      context,
-    ).style.merge(TextStyles.bodyRegular).copyWith(color: AppColors.danger);
+    final menuTextStyle = DefaultTextStyle.of(context).style
+        .merge(TextStyles.bodyRegular)
+        .copyWith(color: AppColors.danger);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

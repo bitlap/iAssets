@@ -64,11 +64,13 @@ void main() {
     test(
       'fractional shares preserve value within floating point tolerance',
       () {
-        final result =
-            StockCalculator.recalculateFromRecords(stock(price: 100), [
-              trade(price: 80, shares: .3),
-              trade(type: StockConfig.opSellType, price: 90, shares: .1),
-            ]);
+        final result = StockCalculator.recalculateFromRecords(
+          stock(price: 100),
+          [
+            trade(price: 80, shares: .3),
+            trade(type: StockConfig.opSellType, price: 90, shares: .1),
+          ],
+        );
         expect(result.shares, closeTo(.2, 1e-12));
         expect(result.totalValue, closeTo(20, 1e-12));
         expect(result.profitLossAmount, closeTo(5, 1e-12));
@@ -155,40 +157,37 @@ void main() {
       expect(result.totalAfterTaxDividends, 0);
     });
 
-    test(
-      'holding profit excludes closed positions while keeping historical statistics separate',
-      () {
-        final result = StockCalculator.calculateAssetSummary(
-          [
-            stock(symbol: 'OPEN'),
-            stock(symbol: 'CLOSED', currency: 'HKD', shares: 0, profit: 80),
+    test('holding profit excludes closed positions while keeping historical statistics separate', () {
+      final result = StockCalculator.calculateAssetSummary(
+        [
+          stock(symbol: 'OPEN'),
+          stock(symbol: 'CLOSED', currency: 'HKD', shares: 0, profit: 80),
+        ],
+        {
+          'OPEN': [trade()],
+          'CLOSED': [
+            trade(price: 80),
+            trade(type: StockConfig.opSellType, price: 88),
           ],
-          {
-            'OPEN': [trade()],
-            'CLOSED': [
-              trade(price: 80),
-              trade(type: StockConfig.opSellType, price: 88),
-            ],
-          },
-          {
-            'OPEN': [dividend()],
-            'CLOSED': [dividend(amount: 8, currency: 'HKD')],
-          },
-          'USD',
-        );
-        expect(result.totalMarketValue, 120);
-        expect(result.totalSellAmount, 110);
-        expect(result.totalAssets, 120);
-        expect(result.totalCost, 100);
-        expect(result.totalRealizedPL, 10);
-        expect(result.totalProfit, 20);
-        expect(result.totalProfitPercent, 20);
-        expect(result.totalAfterTaxDividends, 18);
-        expect(result.holdingDividends.items.single.stock.symbol, 'OPEN');
-        expect(result.holdingDividends.total, 9);
-        expect(result.holdingDividends.percentOf(result.totalMarketValue), 7.5);
-      },
-    );
+        },
+        {
+          'OPEN': [dividend()],
+          'CLOSED': [dividend(amount: 8, currency: 'HKD')],
+        },
+        'USD',
+      );
+      expect(result.totalMarketValue, 120);
+      expect(result.totalSellAmount, 110);
+      expect(result.totalAssets, 120);
+      expect(result.totalCost, 100);
+      expect(result.totalRealizedPL, 10);
+      expect(result.totalProfit, 20);
+      expect(result.totalProfitPercent, 20);
+      expect(result.totalAfterTaxDividends, 18);
+      expect(result.holdingDividends.items.single.stock.symbol, 'OPEN');
+      expect(result.holdingDividends.total, 9);
+      expect(result.holdingDividends.percentOf(result.totalMarketValue), 7.5);
+    });
 
     test('持仓股息按派息币种换算，优先用实收额，排除未来派息和清仓记录', () {
       final result = StockCalculator.calculateAssetSummary(

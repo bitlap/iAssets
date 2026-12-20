@@ -2,7 +2,9 @@ import '../common/operation_feedback_anchor.dart';
 import '../common/app_borders.dart';
 import '../common/action_sheet.dart';
 import '../common/app_choice_chip.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../common/app_colors.dart';
 import '../../l10n/l10n.dart';
 import '../../models/crypto/crypto_models.dart';
@@ -160,7 +162,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
           children: [
             Flexible(
               child: SingleChildScrollView(
-                padding: AppFormSpacing.bodyPadding,
+                padding: AppFormSpacing.bodyWithFooterPadding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../utils/date_time_util.dart';
 import '../../l10n/l10n.dart';
 import '../../models/asset_account.dart';
@@ -189,9 +190,8 @@ Future<void> showDepositReminder(
     if (!context.mounted) return;
     if (saved == true) CenterToast.saved(context);
     if (saved == false) {
-      await Navigator.of(
-        context,
-      ).push(MaterialPageRoute(builder: (_) => const ReminderPage()));
+      await Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => const ReminderPage()));
     }
   } catch (error) {
     if (context.mounted) CenterToast.failure(context, error);

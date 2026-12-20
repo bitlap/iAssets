@@ -18,7 +18,7 @@ import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/common/sliver_empty_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -109,9 +109,8 @@ void main() {
       for (final code in Institution.markets) {
         expect(Institution.region(code), isNot('assetRegion$code'));
         expect(
-          Institution.search(
-            Institution.region(code),
-          ).where((i) => i.market == code),
+          Institution.search(Institution.region(code))
+              .where((i) => i.market == code),
           isNotEmpty,
           reason: '$lang $code',
         );

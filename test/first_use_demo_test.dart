@@ -1,5 +1,9 @@
+import 'support/material_finders.dart';
+
 import 'package:assets/config/stock_config.dart';
+
 import 'dart:io';
+
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/stock_model.dart';
@@ -12,128 +16,118 @@ import 'package:assets/utils/dividend_analysis.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/section_title.dart';
 import 'package:assets/widgets/common/app_colors.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/usage_guide.dart';
 import 'package:assets/widgets/stock/company_action_notice.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => L10n.applyLanguage('zh'));
-  test(
-    'First use is local, once only, and never inferred from an empty position list',
-    () async {
-      for (final existing in [true, false]) {
-        final dir = Directory.systemTemp.createTempSync('guide-test');
-        addTearDown(() => dir.deleteSync(recursive: true));
-        final docs = Directory('${dir.path}/docs')..createSync();
-        if (existing) {
-          File('${docs.path}/settings.json').writeAsStringSync('{}');
-        }
-        expect(await FirstUse.claim(documents: docs, support: dir), !existing);
-        expect(await FirstUse.claim(documents: docs, support: dir), false);
+  test('First use is local, once only, and never inferred from an empty position list', () async {
+    for (final existing in [true, false]) {
+      final dir = Directory.systemTemp.createTempSync('guide-test');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final docs = Directory('${dir.path}/docs')..createSync();
+      if (existing) {
+        File('${docs.path}/settings.json').writeAsStringSync('{}');
       }
-    },
-  );
-  test(
-    'Practice data is per route and uses normal announcements, ledger and receipt rules',
-    () async {
-      final now = DateTime.now();
-      final pro = ProService.instance.isPro;
-      final demo = DemoPortfolio(now, seed: 42);
-      final next = DemoPortfolio(now, seed: 42);
-      final service = DemoDividends(demo.market);
-      addTearDown(service.dispose);
-      final snapshot = await demo.loadStockSnapshot();
-      final holding = snapshot.stocks.first;
-      final records = snapshot.operations[holding.symbol]!;
-      final announcements = (await service.fetch(holding)).announcements;
-      final row = stockDividendActions(
+      expect(await FirstUse.claim(documents: docs, support: dir), !existing);
+      expect(await FirstUse.claim(documents: docs, support: dir), false);
+    }
+  });
+  test('Practice data is per route and uses normal announcements, ledger and receipt rules', () async {
+    final now = DateTime.now();
+    final pro = ProService.instance.isPro;
+    final demo = DemoPortfolio(now, seed: 42);
+    final next = DemoPortfolio(now, seed: 42);
+    final service = DemoDividends(demo.market);
+    addTearDown(service.dispose);
+    final snapshot = await demo.loadStockSnapshot();
+    final holding = snapshot.stocks.first;
+    final records = snapshot.operations[holding.symbol]!;
+    final announcements = (await service.fetch(holding)).announcements;
+    final row = stockDividendActions(
+      holding,
+      records,
+      [],
+      announcements,
+    ).single;
+    final item = CompanyActionItem.forDividend(row, () {});
+    expect(item.title, contains('每股派息金额'));
+    expect(item.subtitle, contains('派息日'));
+    final receipt = DividendRecord(
+      date: now,
+      amount: row.amount!,
+      shares: holding.shares,
+      currency: 'USD',
+      announcementId: row.id,
+    );
+    final updated = await demo.saveDividendRecords({
+      ...snapshot.dividends,
+      holding.symbol: [receipt, ...snapshot.dividends[holding.symbol]!],
+    }, base: snapshot);
+    expect(
+      stockDividendActions(
         holding,
         records,
-        [],
+        updated.dividends[holding.symbol]!,
         announcements,
-      ).single;
-      final item = CompanyActionItem.forDividend(row, () {});
-      expect(item.title, contains('每股派息金额'));
-      expect(item.subtitle, contains('派息日'));
-      final receipt = DividendRecord(
-        date: now,
-        amount: row.amount!,
-        shares: holding.shares,
-        currency: 'USD',
-        announcementId: row.id,
-      );
-      final updated = await demo.saveDividendRecords({
-        ...snapshot.dividends,
-        holding.symbol: [receipt, ...snapshot.dividends[holding.symbol]!],
-      }, base: snapshot);
-      expect(
-        stockDividendActions(
-          holding,
-          records,
-          updated.dividends[holding.symbol]!,
-          announcements,
+      ),
+      isEmpty,
+    );
+    expect(updated.closed, snapshot.closed);
+    expect(
+      (await next.loadStockSnapshot()).dividends[holding.symbol]!.length,
+      5,
+    );
+    await demo.saveOperationRecords({
+      ...updated.operations,
+      holding.symbol: [
+        ...records,
+        OperationRecord(
+          date: now,
+          type: StockConfig.opBuyType,
+          amount: 180,
+          shares: 3,
+          description: '',
+          action: TradeAction.add,
         ),
-        isEmpty,
-      );
-      expect(updated.closed, snapshot.closed);
-      expect(
-        (await next.loadStockSnapshot()).dividends[holding.symbol]!.length,
-        5,
-      );
-      await demo.saveOperationRecords({
-        ...updated.operations,
-        holding.symbol: [
-          ...records,
-          OperationRecord(
-            date: now,
-            type: StockConfig.opBuyType,
-            amount: 180,
-            shares: 3,
-            description: '',
-            action: TradeAction.add,
-          ),
-        ],
-      }, base: updated);
-      expect(
-        (await demo.loadStockSnapshot()).stocks.first.shares,
-        holding.shares + 3,
-      );
-      expect(
-        (await next.loadStockSnapshot()).stocks.first.shares,
-        holding.shares,
-      );
-      demo.estimates[row.id] = const DividendEstimateOverride(
-        shares: 4,
-        taxRate: .1,
-      );
-      expect(next.estimates, isEmpty);
-      final assets = await demo.loadAssets();
-      final initial = (assets.first as CashAccount).balance;
-      (assets.first as CashAccount).balance = 55;
-      await demo.saveAssets(assets);
-      final activity = await demo.loadAssetActivity();
-      expect(activity.last.before?['balance'], initial);
-      await demo.annotateAssetActivity(activity.last.id, 'practice');
-      expect((await demo.loadAssetActivity()).last.note, 'practice');
-      await demo.saveAssets([]);
-      expect(await demo.loadAssets(), isEmpty);
-      expect(await next.loadAssets(), hasLength(assets.length));
-      expect(
-        (await next.loadAssetActivity()).every((r) => r.note.isEmpty),
-        true,
-      );
-      await demo.crypto.refresh();
-      expect(demo.crypto.storageError, isNull);
-      expect(demo.crypto.errors, isEmpty);
-      expect(demo.crypto.totalUsd.toDouble(), greaterThan(0));
-      expect(ProService.instance.isPro, pro);
-      demo.crypto.dispose();
-    },
-  );
+      ],
+    }, base: updated);
+    expect(
+      (await demo.loadStockSnapshot()).stocks.first.shares,
+      holding.shares + 3,
+    );
+    expect(
+      (await next.loadStockSnapshot()).stocks.first.shares,
+      holding.shares,
+    );
+    demo.estimates[row.id] = const DividendEstimateOverride(
+      shares: 4,
+      taxRate: .1,
+    );
+    expect(next.estimates, isEmpty);
+    final assets = await demo.loadAssets();
+    final initial = (assets.first as CashAccount).balance;
+    (assets.first as CashAccount).balance = 55;
+    await demo.saveAssets(assets);
+    final activity = await demo.loadAssetActivity();
+    expect(activity.last.before?['balance'], initial);
+    await demo.annotateAssetActivity(activity.last.id, 'practice');
+    expect((await demo.loadAssetActivity()).last.note, 'practice');
+    await demo.saveAssets([]);
+    expect(await demo.loadAssets(), isEmpty);
+    expect(await next.loadAssets(), hasLength(assets.length));
+    expect((await next.loadAssetActivity()).every((r) => r.note.isEmpty), true);
+    await demo.crypto.refresh();
+    expect(demo.crypto.storageError, isNull);
+    expect(demo.crypto.errors, isEmpty);
+    expect(demo.crypto.totalUsd.toDouble(), greaterThan(0));
+    expect(ProService.instance.isPro, pro);
+    demo.crypto.dispose();
+  });
   testWidgets('Localized guide and demo exit stay reachable with large text', (
     tester,
   ) async {
@@ -181,7 +175,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip(L10n.t('demoExit')));
+      await tester.tap(findTooltip(L10n.t('demoExit')));
       await tester.pumpAndSettle();
       expect(
         find.text(L10n.t('guideSkip')).hitTestable(),

@@ -15,8 +15,7 @@ import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/monthly_amount_chart.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../common/app_colors.dart';
 
 /// 资产分类颜色；浅色使用较深前景以保持图标和标签清晰。
