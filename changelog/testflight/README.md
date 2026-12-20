@@ -1,6 +1,6 @@
 # TestFlight 测试说明
 
-[3.3.0（91）](../../docs/release-checks/3.3.0-91-testflight.md) 已完成上传，Apple 正在处理，尚未确认内部测试可用。本轮包含购买页、股息分组、折叠筛选和空状态调整；[本地检查](../../docs/release-checks/3.3.0-91-local.md)保留分阶段过程。
+[3.3.0（91）](../../docs/release-checks/3.3.0-91-testflight.md) 已在内部测试群可用，32 个地区说明已回读，真机安装待验。本轮包含购买页、股息分组、折叠筛选和空状态调整；[本地检查](../../docs/release-checks/3.3.0-91-local.md)保留分阶段过程。
 
 [3.3.0（90）](../../docs/release-checks/3.3.0-90-testflight.md) 已在内部测试群可用，修复短弹窗按钮上方留白及隐藏预览占位。32 个地区说明已回读。年度股息明细修复不包含在此构建，真机安装待验。
 
