@@ -2045,7 +2045,7 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
       if (dividend && periodReceipts.isNotEmpty) ...[
         _gap(),
-        _heading(L10n.t('incomeDividends')),
+        _heading(detailsTitle),
         _gap(),
         ...periodReceipts,
       ],
