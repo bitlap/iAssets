@@ -15,7 +15,7 @@ Majetek ve více měnách
 • Rozdělte hotovost, vklady a investice do vlastních kategorií. Nastavte si připomínky splatnosti a zjistěte, jak by změny měnových kurzů ovlivnily celkovou hodnotu majetku.
 
 Soukromí a zabezpečení
-• Bez registrace. Data se ukládají místně a klíče API zůstávají v zařízení. Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím.
+• Bez registrace. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím.
 • Synchronizujte akcie (včetně vlastních obrázků), historii zisků a ztrát, ručně zadaná aktiva a nastavení přes iCloud.
 
 Na iPhonu a iPadu

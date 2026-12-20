@@ -10,18 +10,23 @@ import '../pro_service.dart';
 
 abstract interface class CryptoPersistence {
   Future<String?> readConnections();
-  Future<void> writeConnections(String value);
+  Future<void> saveConnection(String id, String value);
+  Future<void> removeConnections(List<String> ids);
   Future<void> clearLegacyCache();
 }
 
+/// 通过本机系统接口访问 iCloud 钥匙串；传递和开关由系统管理。
 class DeviceCryptoPersistence implements CryptoPersistence {
   static const _channel = MethodChannel('org.bitlap.assets/crypto-storage');
   @override
   Future<String?> readConnections() =>
       _channel.invokeMethod<String>('readConnections');
   @override
-  Future<void> writeConnections(String value) =>
-      _channel.invokeMethod<void>('writeConnections', value);
+  Future<void> saveConnection(String id, String value) =>
+      _channel.invokeMethod<void>('saveConnection', {'id': id, 'value': value});
+  @override
+  Future<void> removeConnections(List<String> ids) =>
+      _channel.invokeMethod<void>('removeConnections', ids);
   @override
   Future<void> clearLegacyCache() =>
       _channel.invokeMethod<void>('clearLegacyCache');
@@ -56,6 +61,8 @@ class CryptoStore extends ChangeNotifier {
        canAccess = canAccess ?? (() => ProService.instance.isPro);
 
   List<ExchangeConnection> _connections = [];
+  List<ExchangeConnection> _storedConnections = [];
+  Map<String, List<String>> _connectionAliases = {};
   final Map<String, CryptoSnapshot> _snapshots = {};
   final Map<String, CryptoSnapshot> _valuationSnapshots = {};
   final Map<String, CryptoSyncException> _errors = {};
@@ -159,18 +166,72 @@ class CryptoStore extends ChangeNotifier {
   }
 
   Future<void> initialize() => _initializing ??= _initialize();
-  Future<void> _initialize() async {
+
+  static bool _sameAccount(ExchangeConnection a, ExchangeConnection b) =>
+      a.exchange == b.exchange &&
+      a.region == b.region &&
+      ((a.accountId.isNotEmpty && a.accountId == b.accountId) ||
+          a.accountReferences.any(b.accountReferences.contains) ||
+          (a.apiKey.isNotEmpty &&
+              a.apiKey == b.apiKey &&
+              a.secret == b.secret));
+
+  Future<void> _readConnections() async {
     try {
       final raw = await persistence.readConnections();
-      if (raw != null) {
-        _connections = (jsonDecode(raw) as List)
-            .map(
-              (j) => ExchangeConnection.fromSecureJson(
-                Map<String, dynamic>.from(j),
-              ),
-            )
-            .toList();
+      final rows = raw == null
+          ? <ExchangeConnection>[]
+          : (jsonDecode(raw) as List)
+                .map(
+                  (j) => ExchangeConnection.fromSecureJson(
+                    Map<String, dynamic>.from(j),
+                  ),
+                )
+                .toList();
+      if (rows.map((c) => c.id).toSet().length != rows.length) {
+        throw const FormatException();
       }
+      rows.sort((a, b) => a.id.compareTo(b.id));
+      // 两台离线设备可能分别添加同一交易所账户，合并后只估值一次。
+      final groups = <List<ExchangeConnection>>[];
+      for (final row in rows) {
+        final matches = groups
+            .where((g) => g.any((c) => _sameAccount(c, row)))
+            .toList();
+        final group = <ExchangeConnection>[row, for (final g in matches) ...g]
+          ..sort((a, b) => a.id.compareTo(b.id));
+        groups.removeWhere(matches.contains);
+        groups.add(group);
+      }
+      final next = [for (final group in groups) group.first];
+      final retained = {
+        for (final c in next)
+          if (_connections.any(
+            (old) => old.id == c.id && _identity(old) == _identity(c),
+          ))
+            c.id,
+      };
+      _snapshots.removeWhere((id, _) => !retained.contains(id));
+      _valuationSnapshots.removeWhere((id, _) => !retained.contains(id));
+      _errors.removeWhere((id, _) => !retained.contains(id));
+      _connectionAliases = {
+        for (final group in groups)
+          group.first.id: [for (final c in group) c.id],
+      };
+      _connections = next;
+      _storedConnections = rows;
+      storageError = null;
+      if (initialized) notifyListeners();
+    } catch (_) {
+      storageError = const CryptoSyncException('storage');
+      if (initialized) notifyListeners();
+      throw const CryptoSyncException('storage');
+    }
+  }
+
+  Future<void> _initialize() async {
+    try {
+      await _readConnections();
     } catch (_) {
       storageError = const CryptoSyncException('storage');
       _initializing = null;
@@ -192,6 +253,8 @@ class CryptoStore extends ChangeNotifier {
     await initialize();
     if (!canAccess()) throw const ProRequiredException();
     if (!initialized) throw const CryptoSyncException('storage');
+    await _serialize(_readConnections);
+    if (!canAccess()) throw const ProRequiredException();
     _requireSupported(c);
     _checkDuplicateCredentials(c);
     final s = await reader.read(c);
@@ -210,19 +273,22 @@ class CryptoStore extends ChangeNotifier {
 
   void _checkDuplicate(ExchangeConnection c) {
     _checkDuplicateCredentials(c);
-    if (_connections.any(
+    if (_storedConnections.any(
       (existing) =>
-          existing.exchange == c.exchange &&
-          existing.region == c.region &&
-          (existing.accountId == c.accountId ||
-              existing.accountReferences.any(c.accountReferences.contains)),
+          existing.id == c.id ||
+          (existing.exchange == c.exchange &&
+              existing.region == c.region &&
+              (existing.accountId == c.accountId ||
+                  existing.accountReferences.any(
+                    c.accountReferences.contains,
+                  ))),
     )) {
       throw const CryptoSyncException('duplicate');
     }
   }
 
   void _checkDuplicateCredentials(ExchangeConnection c) {
-    if (_connections.any(
+    if (_storedConnections.any(
       (existing) =>
           existing.exchange == c.exchange &&
           existing.region == c.region &&
@@ -243,26 +309,37 @@ class CryptoStore extends ChangeNotifier {
     }
     await _serialize(() async {
       if (!canAccess()) throw const ProRequiredException();
+      await _readConnections();
+      if (!canAccess()) throw const ProRequiredException();
       _checkDuplicate(tested.connection);
       final next = [..._connections, tested.connection];
-      await persistence.writeConnections(
-        jsonEncode(next.map((c) => c.toSecureJson()).toList()),
+      await persistence.saveConnection(
+        tested.connection.id,
+        jsonEncode(tested.connection.toSecureJson()),
       );
       _connections = next;
+      _storedConnections = [..._storedConnections, tested.connection];
+      _connectionAliases[tested.connection.id] = [tested.connection.id];
       _acceptSnapshot(tested.connection.id, tested.snapshot);
       notifyListeners();
     });
   }
 
   Future<void> remove(String id) => _serialize(() async {
+    final aliases = _connectionAliases[id] ?? [id];
+    await _readConnections();
+    final ids = <String>{...aliases};
+    for (final group in _connectionAliases.values) {
+      if (group.any(ids.contains)) ids.addAll(group);
+    }
     final next = _connections.where((c) => c.id != id).toList();
-    await persistence.writeConnections(
-      jsonEncode(next.map((c) => c.toSecureJson()).toList()),
-    );
-    _connections = next;
-    _snapshots.remove(id);
-    _valuationSnapshots.remove(id);
-    _errors.remove(id);
+    await persistence.removeConnections(ids.toList());
+    _connections = next.where((c) => !ids.contains(c.id)).toList();
+    _storedConnections.removeWhere((c) => ids.contains(c.id));
+    _connectionAliases.removeWhere((key, _) => ids.contains(key));
+    _snapshots.removeWhere((key, _) => ids.contains(key));
+    _valuationSnapshots.removeWhere((key, _) => ids.contains(key));
+    _errors.removeWhere((key, _) => ids.contains(key));
     notifyListeners();
   });
 
@@ -281,8 +358,17 @@ class CryptoStore extends ChangeNotifier {
 
   Future<void> _refresh() async {
     if (!canAccess()) return;
+    final loaded = initialized;
     await initialize();
     if (!initialized || !canAccess()) return;
+    if (loaded) {
+      try {
+        await _serialize(_readConnections);
+      } catch (_) {
+        notifyListeners();
+        return;
+      }
+    }
     final targets = List<ExchangeConnection>.of(_connections);
     if (targets.isEmpty) {
       notifyListeners();
@@ -294,6 +380,9 @@ class CryptoStore extends ChangeNotifier {
       // 按账户顺序请求，避免并发请求触发交易所限流。
       for (final c in targets) {
         if (!canAccess()) break;
+        bool current() => _connections.any(
+          (v) => v.id == c.id && _identity(v) == _identity(c),
+        );
         try {
           _requireSupported(c);
           final s = await reader.read(c);
@@ -301,11 +390,11 @@ class CryptoStore extends ChangeNotifier {
           if (s.accountId != c.accountId) {
             throw const CryptoSyncException('accountChanged');
           }
-          if (!_connections.any((v) => v.id == c.id)) continue;
+          if (!current()) continue;
           _acceptSnapshot(c.id, s);
           _errors.remove(c.id);
         } catch (error) {
-          if (!_connections.any((v) => v.id == c.id)) continue;
+          if (!current()) continue;
           _errors[c.id] = error is CryptoSyncException
               ? error
               : const CryptoSyncException('network');

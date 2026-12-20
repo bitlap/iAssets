@@ -11,7 +11,7 @@ Income calendar
 • See dividends and interest on term deposits together. Check expected payments by date and record what you actually receive. See your monthly average and compare the same period across years.
 
 Crypto with Pro
-• View Binance spot, futures and lead trader assets through read-only API access. No trading or transfer permissions are needed. API credentials stay on your device.
+• View Binance spot, futures and lead trader assets through read-only API access. No trading or transfer permissions are needed. With system iCloud Keychain enabled, credentials can sync across devices using the same Apple Account. They are not sent to developer servers or included in JSON exports.
 
 Multiple currencies
 • Organize cash, deposits and investments into your own categories. Estimate interest and set maturity reminders. See your assets by category or currency and explore how a change in exchange rates could affect your total.

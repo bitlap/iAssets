@@ -1,5 +1,5 @@
 <h1>iAssets Privacy Policy</h1>
-<p class="update-date">Last updated: December 18, 2026</p>
+<p class="update-date">Last updated: December 20, 2026</p>
 <p>iAssets is a personal asset management app for stocks, deposits, wealth products and supported cryptocurrency account viewing. This policy explains data handling for the free app and Pro in-app purchases.</p>
 
 <h2 id="storage">Local storage and iCloud</h2>
@@ -18,7 +18,7 @@
 <p>Providers receive network information necessary to serve requests, such as IP addresses, request times and parameters, and may log it under their own policies. Our not operating data servers does not mean third-party services process no data. Apple's payment, purchase-history and iCloud services are subject to the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</p>
 
 <h2 id="crypto">Cryptocurrency accounts and API credentials</h2>
-<p>If you choose to add a supported exchange connection (currently Binance), its API Key, API Secret and connection details are stored in the local iOS Keychain, not in the app's iCloud sync files or JSON exports. Your device sends queries directly to the exchange. Requests include the API Key, request parameters and required signatures; the API Secret generates signatures locally and is not sent in plain text. The exchange handles authentication and query information under its own rules.</p>
+<p>If you choose to add a supported exchange connection (currently Binance), its API Key, API Secret and connection details are stored in the iOS Keychain. In versions that support credential sync, enabling system iCloud Keychain allows these details to sync across devices using the same Apple Account, independently of the app’s asset sync switch. Upgrading migrates earlier local credentials to this storage; removing a connection also propagates to synced devices. Credentials are not stored in the app’s iCloud Documents files or JSON exports. Your device sends queries directly to the exchange. Requests include the API Key, request parameters and required signatures; the API Secret generates signatures locally and is not sent in plain text. The exchange handles authentication and query information under its own rules.</p>
 <p>The app only retrieves and displays balances, positions and valuations. It does not place orders, withdraw or transfer funds. Query results are displayed in session memory, not written to local asset snapshot files. Connection details and credentials remain until you remove the connection in the app. Prefer read-only keys and disable withdrawal and transfer permissions. You can also revoke a key at the exchange at any time.</p>
 
 <h2 id="files">Photos, files, import and export</h2>

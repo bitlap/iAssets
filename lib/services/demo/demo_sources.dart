@@ -203,8 +203,18 @@ class DemoExchange implements CryptoPersistence, ExchangeReader {
   @override
   Future<String?> readConnections() async => _data;
   @override
-  Future<void> writeConnections(String value) async {
-    _data = value;
+  Future<void> saveConnection(String id, String value) async {
+    final rows = jsonDecode(_data) as List;
+    rows.removeWhere((row) => row['id'] == id);
+    rows.add(jsonDecode(value));
+    _data = jsonEncode(rows);
+  }
+
+  @override
+  Future<void> removeConnections(List<String> ids) async {
+    final rows = jsonDecode(_data) as List;
+    rows.removeWhere((row) => ids.contains(row['id']));
+    _data = jsonEncode(rows);
   }
 
   @override

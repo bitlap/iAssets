@@ -260,7 +260,7 @@ const Map<String, String> stringsNl = {
   "syncSettingsLabel": "iCloud-synchronisatie",
   "syncItemSettings": "Instellingen",
   "syncScope":
-      "Toegangsgegevens voor beurzen, privacyinstellingen en vervaldatumherinneringen blijven op dit apparaat.",
+      "Privacyinstellingen en vervalherinneringen blijven op dit apparaat. Inloggegevens van de beurs synchroniseren apart via de iCloud-sleutelhanger van het systeem.",
   "syncPrivacyNote":
       "Zonder synchronisatie blijven vermogensgegevens op dit apparaat. De servers van de ontwikkelaar slaan ze niet op.",
   "sortLabel": "Standaard sortering",
@@ -711,7 +711,7 @@ const Map<String, String> stringsNl = {
   "cryptoEU": "EER",
   "cryptoNotes": "Voordat u verbinding maakt",
   "cryptoNotesBody":
-      "Geef altijd de voorkeur aan een speciale alleen-lezen API-sleutel. Schakel handelen, opnames en overdrachten uit. Voor handel geschikte sleutels brengen het risico van activaverlies met zich mee; groetjes. Ze kunnen na een succesvolle test en risicoherkenning nog steeds worden toegevoegd. Deze app vraagt ​​alleen gegevens op en handelt nooit. Inloggegevens blijven in de sleutelhanger van dit apparaat, buiten ontwikkelaarsservers, iCloud en back-ups. Controleer IP-beperkingen. Muntwaarden gebruiken referentiemarktprijzen en Coinbase-wisselkoersen; fiatbedragen gebruiken de wisselkoersen van de app. Schattingen zijn alleen ter referentie.",
+      "Geef altijd de voorkeur aan een speciale alleen-lezen API-sleutel. Schakel handelen, opnames en overdrachten uit. Voor handel geschikte sleutels brengen het risico van activaverlies met zich mee; groetjes. Ze kunnen na een succesvolle test en risicoherkenning nog steeds worden toegevoegd. Deze app vraagt ​​alleen gegevens op en handelt nooit. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Controleer IP-beperkingen. Muntwaarden gebruiken referentiemarktprijzen en Coinbase-wisselkoersen; fiatbedragen gebruiken de wisselkoersen van de app. Schattingen zijn alleen ter referentie.",
   "cryptoAcknowledge":
       "Ik heb de opmerkingen gelezen, begrijp dat alleen-lezen sleutels de voorkeur hebben en heb opnames en overdrachten uitgeschakeld",
   "cryptoTest": "Verbinding testen",
@@ -721,7 +721,7 @@ const Map<String, String> stringsNl = {
   "cryptoSave": "Verbinding toevoegen",
   "cryptoRemove": "Verbinding verwijderen",
   "cryptoRemoveConfirm":
-      "Deze verbinding en de lokale inloggegevens verwijderen? Uw wisselrekening blijft onaangetast.",
+      "Deze verbinding en de bijbehorende iCloud-sleutelhangergegevens verwijderen? De verwijdering synchroniseert met je andere apparaten en heeft geen invloed op je beursaccount.",
   "cryptoCancel": "Annuleer",
   "cryptoEmpty": "Geen uitwisseling aangesloten",
   "cryptoEmptyHint":
@@ -819,7 +819,7 @@ const Map<String, String> stringsNl = {
   "cryptoLeadAcknowledge":
       "Ik heb de portefeuille en aantekeningen gecontroleerd, begrijp dat alleen-lezen sleutels de voorkeur hebben en heb opnames en overdrachten uitgeschakeld",
   "cryptoLeadNotesBody":
-      "Geef altijd de voorkeur aan een alleen-lezen API voor de bijbehorende leadportfolio. Voeg Spot en Futures afzonderlijk toe. Sommige speciale sleutels hebben handelstoestemming, wat een risico op activaverlies met zich meebrengt; groetjes. Ze kunnen na een succesvolle test en risicoherkenning nog steeds worden toegevoegd. Schakel waar mogelijk de handel uit en schakel opnames en overdrachten uit. Deze app vraagt ​​alleen gegevens op en handelt nooit. Inloggegevens blijven in de sleutelhanger van dit apparaat, buiten ontwikkelaarsservers, iCloud en back-ups. Muntwaarden gebruiken referentieprijzen en Coinbase-wisselkoersen; fiatbedragen gebruiken de wisselkoersen van de app.",
+      "Geef altijd de voorkeur aan een alleen-lezen API voor de bijbehorende leadportfolio. Voeg Spot en Futures afzonderlijk toe. Sommige speciale sleutels hebben handelstoestemming, wat een risico op activaverlies met zich meebrengt; groetjes. Ze kunnen na een succesvolle test en risicoherkenning nog steeds worden toegevoegd. Schakel waar mogelijk de handel uit en schakel opnames en overdrachten uit. Deze app vraagt ​​alleen gegevens op en handelt nooit. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Muntwaarden gebruiken referentieprijzen en Coinbase-wisselkoersen; fiatbedragen gebruiken de wisselkoersen van de app.",
   "cryptoScopeBinanceSpotLead":
       "Gebruikt de bijbehorende Spot Lead API om beschikbare, vergrendelde en totale hoeveelheden en geschatte waarden te synchroniseren. Voeg elke portefeuille afzonderlijk toe. Geen Futures-vragen, kostenbasis of Spot ongerealiseerde P&L. Alleen-lezen sleutels worden aanbevolen; handelsvergunningen vereisen risico-erkenning voordat ze worden toegevoegd.",
   "cryptoLeadTradingPermission":

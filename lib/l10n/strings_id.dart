@@ -258,7 +258,7 @@ const Map<String, String> stringsId = {
   "syncSettingsLabel": "Sinkronisasi iCloud",
   "syncItemSettings": "Pengaturan",
   "syncScope":
-      "Kredensial bursa, pengaturan privasi, dan pengingat jatuh tempo hanya disimpan di perangkat ini.",
+      "Pengaturan privasi dan pengingat jatuh tempo tetap di perangkat ini. Kredensial bursa disinkronkan secara terpisah melalui Rantai Kunci iCloud sistem.",
   "syncPrivacyNote":
       "Tanpa sinkronisasi, data aset hanya disimpan di perangkat ini. Server pengembang tidak menyimpannya.",
   "sortLabel": "Penyortiran Bawaan",
@@ -708,7 +708,7 @@ const Map<String, String> stringsId = {
   "cryptoEU": "EEA",
   "cryptoNotes": "Sebelum menghubungkan",
   "cryptoNotesBody":
-      "Selalu pilih kunci API khusus baca-saja. Nonaktifkan perdagangan, penarikan, dan transfer. Kunci yang memungkinkan perdagangan membawa risiko kehilangan aset; Hati-hati. Mereka masih dapat ditambahkan setelah pengujian berhasil dan pengakuan risiko. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang. Kredensial tetap berada di Rantai Kunci perangkat ini, di luar server pengembang, iCloud, dan cadangan. Periksa batasan IP. Nilai koin menggunakan harga pasar referensi dan nilai tukar Coinbase; jumlah fiat menggunakan nilai tukar aplikasi. Perkiraan hanya untuk referensi.",
+      "Selalu pilih kunci API khusus baca-saja. Nonaktifkan perdagangan, penarikan, dan transfer. Kunci yang memungkinkan perdagangan membawa risiko kehilangan aset; Hati-hati. Mereka masih dapat ditambahkan setelah pengujian berhasil dan pengakuan risiko. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Periksa batasan IP. Nilai koin menggunakan harga pasar referensi dan nilai tukar Coinbase; jumlah fiat menggunakan nilai tukar aplikasi. Perkiraan hanya untuk referensi.",
   "cryptoAcknowledge":
       "Saya telah membaca catatannya, memahami bahwa kunci hanya-baca lebih disukai, dan menonaktifkan penarikan dan transfer",
   "cryptoTest": "Uji koneksi",
@@ -718,7 +718,7 @@ const Map<String, String> stringsId = {
   "cryptoSave": "Tambahkan koneksi",
   "cryptoRemove": "Hapus koneksi",
   "cryptoRemoveConfirm":
-      "Hapus koneksi ini dan kredensial lokalnya? Akun pertukaran Anda tidak terpengaruh.",
+      "Hapus koneksi ini dan kredensialnya dari Rantai Kunci iCloud? Penghapusan disinkronkan ke perangkat lain dan tidak memengaruhi akun bursa Anda.",
   "cryptoCancel": "Batalkan",
   "cryptoEmpty": "Tidak ada pertukaran yang terhubung",
   "cryptoEmptyHint":
@@ -817,7 +817,7 @@ const Map<String, String> stringsId = {
   "cryptoLeadAcknowledge":
       "Saya telah memeriksa portofolio dan catatan, memahami bahwa kunci hanya-baca lebih disukai, dan menonaktifkan penarikan dan transfer",
   "cryptoLeadNotesBody":
-      "Selalu pilih API read-only untuk portofolio lead trader yang sesuai. Tambahkan Spot dan Futures secara terpisah. Beberapa kunci khusus memiliki izin perdagangan, yang menimbulkan risiko kehilangan aset; Hati-hati. Mereka masih dapat ditambahkan setelah pengujian berhasil dan pengakuan risiko. Nonaktifkan perdagangan jika memungkinkan, dan nonaktifkan penarikan dan transfer. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang. Kredensial tetap berada di Rantai Kunci perangkat ini, di luar server pengembang, iCloud, dan cadangan. Nilai koin menggunakan harga referensi dan nilai tukar Coinbase; jumlah fiat menggunakan nilai tukar aplikasi.",
+      "Selalu pilih API read-only untuk portofolio lead trader yang sesuai. Tambahkan Spot dan Futures secara terpisah. Beberapa kunci khusus memiliki izin perdagangan, yang menimbulkan risiko kehilangan aset; Hati-hati. Mereka masih dapat ditambahkan setelah pengujian berhasil dan pengakuan risiko. Nonaktifkan perdagangan jika memungkinkan, dan nonaktifkan penarikan dan transfer. Aplikasi ini hanya menanyakan data dan tidak pernah berdagang. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Nilai koin menggunakan harga referensi dan nilai tukar Coinbase; jumlah fiat menggunakan nilai tukar aplikasi.",
   "cryptoScopeBinanceSpotLead":
       "Menggunakan lead trader Spot API yang sesuai untuk menyinkronkan jumlah yang tersedia, terkunci, dan jumlah total serta nilai perkiraan. Tambahkan setiap portofolio secara terpisah. Tidak ada pertanyaan Futures, basis biaya atau Spot P&L yang belum direalisasi. Kunci hanya-baca direkomendasikan; izin perdagangan memerlukan pengakuan risiko sebelum menambahkan.",
   "cryptoLeadTradingPermission":

@@ -62,7 +62,7 @@ class ExchangeConnection {
     accountReferences: List.unmodifiable(references),
   );
 
-  // 此表示形式只能持久化到仅限本机访问的钥匙串。
+  // 仅用于系统钥匙串（含 iCloud 钥匙串），不得写入账本、导出文件或日志。
   Map<String, dynamic> toSecureJson() => {
     'id': id,
     'exchange': exchange.name,

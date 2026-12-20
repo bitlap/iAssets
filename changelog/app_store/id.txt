@@ -15,7 +15,7 @@ Aset dalam berbagai mata uang
 • Kelompokkan kas, deposito, dan investasi sesuai kebutuhan. Atur pengingat jatuh tempo dan simulasikan dampak perubahan kurs terhadap total aset.
 
 Privasi dan keamanan
-• Tanpa pendaftaran. Data disimpan secara lokal dan kunci API hanya tersimpan di perangkat Anda. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan.
+• Tanpa pendaftaran. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan.
 • Sinkronkan saham (termasuk gambar kustom), riwayat laba/rugi, aset manual, dan pengaturan melalui iCloud.
 
 Di iPhone dan iPad

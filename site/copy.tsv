@@ -8,7 +8,7 @@ platform	For iPhone and iPad	适用于 iPhone 和 iPad	適用於 iPhone 和 iPad
 download	Download on the App Store	在 App Store 下载	在 App Store 下載
 source	View source	查看源代码	查看原始碼
 plans	Free to download · In-app purchases	免费下载 · 提供 App 内购买	免費下載 · 提供 App 內購買
-availability	Available outside mainland China. Some screenshots show beta features that may not yet be in the App Store version.	在中国大陆以外的地区提供。部分截图展示测试版功能，实际功能以商店版本为准。	在中國大陸以外的地區提供。部分截圖展示測試版功能，實際功能以商店版本為準。
+availability	Available outside mainland China. Some features and screenshots preview versions in testing. Availability depends on the App Store version.	在中国大陆以外的地区提供。部分功能和截图来自测试中的版本，实际可用功能以 App Store 版本为准。	在中國大陸以外的地區提供。部分功能和截圖來自測試中的版本，實際可用功能以 App Store 版本為準。
 privacy	Privacy	隐私政策	隱私權政策
 privacy.info	How iAssets handles your data, how to delete it and how to contact the developer.	了解 iAssets 如何处理数据、如何删除数据以及如何联系开发者。	瞭解 iAssets 如何處理資料、如何刪除資料及如何聯絡開發者。
 contents	On this page	本页目录	本頁目錄
@@ -30,4 +30,4 @@ currency.info	See each currency’s share of your assets. Select a foreign curre
 reminders	Deposit reminders	存款到期提醒	存款到期提醒
 reminders.info	Choose when to get a reminder before each term deposit matures. Notifications keep amounts private.	为每笔定期存款设置提前提醒，锁屏通知不显示金额。	為每筆定存設定提前提醒，鎖定畫面通知不顯示金額。
 crypto	Crypto balances · Pro	数字币资产 · Pro	數字幣資產 · Pro
-crypto.info	View Binance spot and futures balances in read-only mode. Your API credentials stay on your device.	通过币安只读连接查看现货与合约资产，凭据仅保存在本机。	透過幣安唯讀連線查看現貨與合約資產，憑證僅儲存在本機。
+crypto.info	View Binance spot and futures balances in read-only mode. Connections can sync through system iCloud Keychain.	通过币安只读连接查看现货与合约资产，连接和凭证可通过系统 iCloud 钥匙串同步。	透過幣安唯讀連線查看現貨與合約資產，連線和憑證可透過系統 iCloud 鑰匙圈同步。

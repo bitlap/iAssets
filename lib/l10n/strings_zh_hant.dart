@@ -234,7 +234,7 @@ const Map<String, String> stringsZhHant = {
   'sectionOther': '其他',
   'syncSettingsLabel': 'iCloud 同步',
   'syncItemSettings': '設定',
-  "syncScope": "交易所憑證、隱私設定和到期提醒只儲存在此裝置。",
+  "syncScope": "隱私設定和到期提醒僅儲存在本機。交易所憑證由系統 iCloud 鑰匙圈獨立同步。",
   'syncPrivacyNote': '關閉同步後，資產資料僅儲存在本機。開發者伺服器不儲存您的資產資料。',
   'sortLabel': '預設排序',
   'sortByProfit': '按盈虧',
@@ -692,14 +692,14 @@ const Map<String, String> stringsZhHant = {
   "cryptoEU": "歐洲經濟區",
   "cryptoNotes": "連線注意事項",
   "cryptoNotesBody":
-      "請務必優先使用專用於本 App 的唯讀 API，關閉交易、提領和轉帳權限。含交易權限的 API 存在資產損失風險，請注意；測試成功並確認風險後仍可新增，本 App 始終僅查詢，不執行交易。憑證僅儲存於本機 Keychain，不上傳開發者伺服器，不參與 iCloud 同步或備份。請核對 IP 白名單。幣種按參考行情估值，匯率參考 Coinbase；法幣金額按 App 匯率換算，僅供參考。",
+      "請務必優先使用專用於本 App 的唯讀 API，關閉交易、提領和轉帳權限。含交易權限的 API 存在資產損失風險，請注意；測試成功並確認風險後仍可新增，本 App 始終僅查詢，不執行交易。啟用系統 iCloud 鑰匙圈後，憑證可在同一 Apple 帳號的裝置間同步。不會上傳至開發者伺服器，也不包含在 JSON 匯出備份中。請核對 IP 白名單。幣種按參考行情估值，匯率參考 Coinbase；法幣金額按 App 匯率換算，僅供參考。",
   "cryptoAcknowledge": "我已閱讀注意事項，了解應優先使用唯讀 API，並已關閉提領、轉帳權限",
   "cryptoTest": "測試連線",
   "cryptoTesting": "正在驗證帳戶與權限…",
   "cryptoTestPassed": "帳戶查詢和權限檢查完成，可以新增。",
   "cryptoSave": "新增連線",
   "cryptoRemove": "移除連線",
-  "cryptoRemoveConfirm": "移除該連線及本機憑證？不影響交易所帳戶。",
+  "cryptoRemoveConfirm": "移除此連線及 iCloud 鑰匙圈中的憑證？移除會同步至其他裝置，不影響交易所帳戶。",
   "cryptoCancel": "取消",
   "cryptoEmpty": "尚未連接交易所",
   "cryptoEmptyHint": "新增唯讀 API 後查看資產，下拉可重新整理。",
@@ -776,7 +776,7 @@ const Map<String, String> stringsZhHant = {
   "cryptoFuturesLead": "合約帶單",
   "cryptoLeadAcknowledge": "我已核對帶單項目並閱讀注意事項，了解應優先使用唯讀 API，已關閉提領、轉帳權限",
   "cryptoLeadNotesBody":
-      "請務必優先使用對應帶單項目的唯讀 API，現貨與合約分別新增。部分專用 API 自帶交易權限，存在資產損失風險，請注意；測試成功並確認風險後仍可新增。請關閉可關閉的交易權限，以及提領、轉帳權限。本 App 始終僅查詢，不執行交易。憑證僅儲存於本機 Keychain，不上傳開發者伺服器，不參與 iCloud 或備份。幣種按參考行情估值，匯率參考 Coinbase；法幣金額按 App 匯率換算，僅供參考。",
+      "請務必優先使用對應帶單項目的唯讀 API，現貨與合約分別新增。部分專用 API 自帶交易權限，存在資產損失風險，請注意；測試成功並確認風險後仍可新增。請關閉可關閉的交易權限，以及提領、轉帳權限。本 App 始終僅查詢，不執行交易。啟用系統 iCloud 鑰匙圈後，憑證可在同一 Apple 帳號的裝置間同步。不會上傳至開發者伺服器，也不包含在 JSON 匯出備份中。幣種按參考行情估值，匯率參考 Coinbase；法幣金額按 App 匯率換算，僅供參考。",
   "cryptoScopeBinanceSpotLead":
       "使用對應現貨帶單項目 API，同步幣種可用、凍結和總數量及參考估值。每個項目單獨新增，不讀取合約帳戶，不計算成本或現貨未實現損益。建議使用唯讀 API；含交易權限時須注意風險並確認後新增。",
   "cryptoLeadTradingPermission":

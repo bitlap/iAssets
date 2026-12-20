@@ -38,7 +38,7 @@
 | 详情弹窗 | 标题居中、明暗主题、卡片与按钮边距、长文本、平板横屏、键盘及从右向左的布局 | `test/detail_sheet_layout_test.dart`、`test/ui_consistency_test.dart` |
 | 定期自动转存 | 默认关闭与序列化、到期/闰月、跨多期补算、并发读取幂等、金额溢出/保存失败恢复、删除失败后重试、开关持久化、31 语言窄屏/大字体布局、到期日期标记 | `test/time_deposit_auto_renew_test.dart`；另做真机跨日、重启、iCloud 多设备和银行金额核对 |
 | 定期本息转存 | 31 语言预填、实际银行金额/新利率、到期限制、取消、免费超额记录更新、保存失败重试、单笔落盘与金额汇总 | `test/time_deposit_rollover_test.dart`；另做真机到期转存验收 |
-| 数字币 | 普通/带单账户、只读权限、现货/合约、估值不完整、断网和缓存保留 | `test/crypto/exchange_client_test.dart`、`test/crypto/crypto_store_test.dart`、`test/crypto/crypto_widgets_test.dart` |
+| 数字币 | 普通/带单账户、只读权限、现货/合约、估值不完整、断网和缓存保留；钥匙串跨设备增删、重复账户与钱包合并估值、凭证变化清理旧值、读取失败保留数据 | `test/crypto/exchange_client_test.dart`、`test/crypto/crypto_store_test.dart`、`test/crypto/crypto_widgets_test.dart`；原生 `ios/RunnerTests/RunnerTests.swift` 覆盖可同步/解锁属性、旧本机迁移及失败重试、独立删除标记与迟到条目清理。真实多设备钥匙串传播、锁屏及账号切换另做真机验收 |
 | 汇率与数字输入 | 成功请求时间持久化，缓存/失败不前移更新时间、源日期过期判断；币种换算、旧单位兼容、各语言统一小数点与千位分组、非法输入和回填后保存 | `test/utils/currency_profit_test.dart`、`test/portfolio_amount_test.dart`、`test/currency_popup_layout_test.dart`（首页与表单的汇率副标题、回调和滚动）、`test/native_currency_widgets_test.dart`、`test/localized_number_input_test.dart`、`test/localized_financial_forms_test.dart` |
 | 存储、同步与备份 | 原子提交、版本合并/删除、旧数据迁移、持久待同步任务、回退保护、坏副本、上一版本恢复、导入导出及保留内部文件。按[备份规则](sync-storage.md)验证格式 1、2、3，区分缺少归档和空数组 | `test/services/serde_test.dart`、`test/services/atomic_document_test.dart`、`test/services/atomic_process_crash_test.dart`、`test/services/replicated_document_test.dart`、`test/services/reliable_storage_sync_test.dart`、`test/services/backup_service_test.dart`；另做真实 iCloud 多设备验收 |
 | 并发交易与转存 | 两台离线设备卖出引起股数不足、原记录保留、选择后的复合校验和不复现；同一期自动转存只有一条活动 | `test/services/sync_business_safety_test.dart`；真实两设备另验 |

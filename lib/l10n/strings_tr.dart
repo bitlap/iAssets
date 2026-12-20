@@ -258,7 +258,7 @@ const Map<String, String> stringsTr = {
   "syncSettingsLabel": "iCloud senkronizasyonu",
   "syncItemSettings": "Ayarlar",
   "syncScope":
-      "Borsa erişim bilgileri, gizlilik ayarları ve vade hatırlatıcıları yalnızca bu cihazda saklanır.",
+      "Gizlilik ayarları ve vade hatırlatmaları bu aygıtta kalır. Borsa kimlik bilgileri sistemin iCloud Anahtar Zinciri üzerinden ayrı olarak eşzamanlanır.",
   "syncPrivacyNote":
       "Senkronizasyon kapalıyken varlık verileri yalnızca bu cihazda kalır. Geliştiricinin sunucuları bunları saklamaz.",
   "sortLabel": "Varsayılan Sıralama",
@@ -707,7 +707,7 @@ const Map<String, String> stringsTr = {
   "cryptoEU": "AEA",
   "cryptoNotes": "Bağlanmadan önce",
   "cryptoNotesBody":
-      "Her zaman özel salt okunur bir API anahtarını tercih edin. Ticareti, para çekme ve transferleri devre dışı bırakın. Ticaret özellikli anahtarlar varlık kaybı riski taşır; Dikkatli ol. Başarılı bir test ve risk onayından sonra yine de eklenebilirler. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz. Kimlik bilgileri bu cihazın Anahtar Zincirinde, geliştirici sunucularının, iCloud'un ve yedeklemelerin dışında kalır. IP kısıtlamalarını kontrol edin. Coin değerlerinde referans piyasa fiyatları ve Coinbase döviz kurları kullanılır; fiat tutarları uygulamanın döviz kurlarını kullanır. Tahminler yalnızca referans amaçlıdır.",
+      "Her zaman özel salt okunur bir API anahtarını tercih edin. Ticareti, para çekme ve transferleri devre dışı bırakın. Ticaret özellikli anahtarlar varlık kaybı riski taşır; Dikkatli ol. Başarılı bir test ve risk onayından sonra yine de eklenebilirler. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. IP kısıtlamalarını kontrol edin. Coin değerlerinde referans piyasa fiyatları ve Coinbase döviz kurları kullanılır; fiat tutarları uygulamanın döviz kurlarını kullanır. Tahminler yalnızca referans amaçlıdır.",
   "cryptoAcknowledge":
       "Notları okudum, salt okunur anahtarların tercih edildiğini ve para çekme ve aktarma işlemlerinin devre dışı bırakıldığını anladım",
   "cryptoTest": "Bağlantıyı test edin",
@@ -717,7 +717,7 @@ const Map<String, String> stringsTr = {
   "cryptoSave": "Bağlantı ekle",
   "cryptoRemove": "Bağlantıyı kaldır",
   "cryptoRemoveConfirm":
-      "Bu bağlantı ve yerel kimlik bilgileri kaldırılsın mı? Döviz hesabınız etkilenmez.",
+      "Bu bağlantı ve iCloud Anahtar Zincirindeki kimlik bilgileri kaldırılsın mı? Kaldırma diğer aygıtlarınıza eşzamanlanır ve borsa hesabınızı etkilemez.",
   "cryptoCancel": "İptal",
   "cryptoEmpty": "Bağlı santral yok",
   "cryptoEmptyHint":
@@ -815,7 +815,7 @@ const Map<String, String> stringsTr = {
   "cryptoLeadAcknowledge":
       "Portföyü ve notları kontrol ettim, salt okunur anahtarların tercih edildiğini ve para çekme ve aktarma işlemlerinin devre dışı bırakıldığını anladım",
   "cryptoLeadNotesBody":
-      "İlgili lider yatırımcı portföyü için her zaman salt okunur API'yi tercih edin. Spot ve Vadeli İşlemleri ayrı ayrı ekleyin. Bazı özel anahtarların alım satım izni vardır ve bu da varlık kaybı riski taşır; Dikkatli ol. Başarılı bir test ve risk onayından sonra yine de eklenebilirler. Mümkün olduğunda ticareti devre dışı bırakın ve para çekme ve aktarma işlemlerini devre dışı bırakın. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz. Kimlik bilgileri bu cihazın Anahtar Zincirinde, geliştirici sunucularının, iCloud'un ve yedeklemelerin dışında kalır. Coin değerlerinde referans fiyatlar ve Coinbase döviz kurları kullanılır; fiat tutarları uygulamanın döviz kurlarını kullanır.",
+      "İlgili lider yatırımcı portföyü için her zaman salt okunur API'yi tercih edin. Spot ve Vadeli İşlemleri ayrı ayrı ekleyin. Bazı özel anahtarların alım satım izni vardır ve bu da varlık kaybı riski taşır; Dikkatli ol. Başarılı bir test ve risk onayından sonra yine de eklenebilirler. Mümkün olduğunda ticareti devre dışı bırakın ve para çekme ve aktarma işlemlerini devre dışı bırakın. Bu uygulama yalnızca verileri sorgular ve asla işlem yapmaz. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. Coin değerlerinde referans fiyatlar ve Coinbase döviz kurları kullanılır; fiat tutarları uygulamanın döviz kurlarını kullanır.",
   "cryptoScopeBinanceSpotLead":
       "Mevcut, kilitli ve toplam miktarları ve tahmini değerleri senkronize etmek için ilgili Spot ucu API'yi kullanır. Her portföyü ayrı ayrı ekleyin. Vadeli İşlem sorgusu, maliyet esası veya Spot gerçekleşmemiş P&L yok. Salt okunur anahtarlar önerilir; Ticaret izinleri, eklemeden önce riskin onaylanmasını gerektirir.",
   "cryptoLeadTradingPermission":

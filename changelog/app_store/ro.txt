@@ -15,7 +15,7 @@ Active în mai multe valute
 • Grupează numerarul, depozitele și investițiile în categorii proprii. Setează mementouri pentru scadențe și estimează efectul cursului valutar asupra totalului.
 
 Confidențialitate și securitate
-• Fără înregistrare. Datele se salvează local, iar cheile API rămân doar pe dispozitiv. Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere.
+• Fără înregistrare. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere.
 • Sincronizează acțiunile (inclusiv imaginile personalizate), istoricul profitului/pierderii, activele manuale și configurările prin iCloud.
 
 Pe iPhone și iPad

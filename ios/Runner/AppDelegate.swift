@@ -189,45 +189,177 @@ import workmanager_apple
   }
 }
 
-// 连接密钥不得写入文档目录、iCloud 或 JSON 备份。
-private enum CryptoStorage {
-  static let service = "org.bitlap.assets.exchange-connections"
-  static var query: [String: Any] {
+/// 凭证逐连接保存在系统 iCloud 钥匙串；不进入 Documents 或 JSON 备份。
+/// 删除保留不含凭证的标记，避免另一台设备的旧本机条目再次迁入。
+final class ExchangeCredentialStore {
+  typealias Read = (CFDictionary, UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus
+  typealias Add = (CFDictionary, UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus
+  typealias Update = (CFDictionary, CFDictionary) -> OSStatus
+  typealias Delete = (CFDictionary) -> OSStatus
+  let read: Read
+  let add: Add
+  let update: Update
+  let delete: Delete
+  static let legacyService = "org.bitlap.assets.exchange-connections"
+  static let service = legacyService + ".v2"
+
+  init(read: @escaping Read = SecItemCopyMatching,
+       add: @escaping Add = SecItemAdd,
+       update: @escaping Update = SecItemUpdate,
+       delete: @escaping Delete = SecItemDelete) {
+    self.read = read; self.add = add; self.update = update; self.delete = delete
+  }
+
+  static var legacyQuery: [String: Any] {
     [kSecClass as String: kSecClassGenericPassword,
-     kSecAttrService as String: service,
+     kSecAttrService as String: legacyService,
      kSecAttrAccount as String: "connections-v1",
      kSecAttrSynchronizable as String: false]
   }
+
+  static func query(_ id: String? = nil, deleted: Bool = false) -> [String: Any] {
+    var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+      kSecAttrService as String: service + (deleted ? ".deleted" : ""), kSecAttrSynchronizable as String: true]
+    if let id { q[kSecAttrAccount as String] = id }
+    return q
+  }
+
+  private func check(_ status: OSStatus) throws {
+    guard status == errSecSuccess else {
+      throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
+    }
+  }
+
+  private func valid(_ row: [String: Any]) -> Bool {
+    guard let id = row["id"] as? String, !id.isEmpty else { return false }
+    if row["deleted"] as? Bool == true { return row.count == 2 }
+    return ["exchange", "name", "region", "apiKey", "secret"].allSatisfy { row[$0] is String }
+      && ["passphrase", "accountId", "role", "leadMarket"].allSatisfy { row[$0] == nil || row[$0] is String }
+      && (row["accountReferences"] == nil || row["accountReferences"] is [String])
+  }
+
+  private func readData(_ query: [String: Any]) throws -> Data? {
+    var q = query
+    q[kSecReturnData as String] = true
+    q[kSecMatchLimit as String] = kSecMatchLimitOne
+    var item: CFTypeRef?
+    let status = read(q as CFDictionary, &item)
+    if status == errSecItemNotFound { return nil }
+    try check(status)
+    guard let data = item as? Data else { throw CocoaError(.coderReadCorrupt) }
+    return data
+  }
+
+  private func migrate() throws {
+    guard let data = try readData(Self.legacyQuery) else { return }
+    guard let rows = try JSONSerialization.jsonObject(with: data) as? [[String: Any]],
+          rows.allSatisfy({ valid($0) && $0["deleted"] == nil }),
+          Set(rows.compactMap { $0["id"] as? String }).count == rows.count else {
+      throw CocoaError(.coderReadCorrupt)
+    }
+    for row in rows {
+      let id = row["id"] as! String
+      // 已同步的修改或删除优先；部分迁移失败时保留旧条目供下次重试。
+      if try readData(Self.query(id, deleted: true)) == nil,
+         try readData(Self.query(id)) == nil {
+        var q = Self.query(id)
+        q[kSecValueData as String] = try JSONSerialization.data(withJSONObject: row)
+        q[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlocked
+        let status = add(q as CFDictionary, nil)
+        if status != errSecDuplicateItem { try check(status) }
+      }
+    }
+    let status = delete(Self.legacyQuery as CFDictionary)
+    if status != errSecItemNotFound { try check(status) }
+  }
+
+  private func records(deleted: Bool = false) throws -> [[String: Any]] {
+    var q = Self.query(deleted: deleted)
+    q[kSecReturnData as String] = true
+    q[kSecReturnAttributes as String] = true
+    q[kSecMatchLimit as String] = kSecMatchLimitAll
+    var item: CFTypeRef?
+    let status = read(q as CFDictionary, &item)
+    if status == errSecItemNotFound { return [] }
+    try check(status)
+    guard let items = item as? [[String: Any]] else { throw CocoaError(.coderReadCorrupt) }
+    return try items.map { item in
+      guard let data = item[kSecValueData as String] as? Data,
+            let row = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+            valid(row), row["id"] as? String == item[kSecAttrAccount as String] as? String,
+            (row["deleted"] as? Bool == true) == deleted else {
+        throw CocoaError(.coderReadCorrupt)
+      }
+      return row
+    }
+  }
+
+  func connections() throws -> String {
+    try migrate()
+    // 删除标记独立保存；迟到的旧设备迁移不能覆盖删除意图。
+    let removed = Set(try records(deleted: true).compactMap { $0["id"] as? String })
+    let active = try records()
+    for row in active where removed.contains(row["id"] as! String) {
+      let status = delete(Self.query(row["id"] as? String) as CFDictionary)
+      if status != errSecItemNotFound { try check(status) }
+    }
+    var rows = active.filter { !removed.contains($0["id"] as! String) }
+    rows.sort { ($0["id"] as! String) < ($1["id"] as! String) }
+    return String(decoding: try JSONSerialization.data(withJSONObject: rows), as: UTF8.self)
+  }
+
+  private func write(_ id: String, _ row: [String: Any], deleted: Bool = false) throws {
+    guard valid(row), row["id"] as? String == id else { throw CocoaError(.coderInvalidValue) }
+    let q = Self.query(id, deleted: deleted)
+    let attrs: [String: Any] = [kSecValueData as String: try JSONSerialization.data(withJSONObject: row),
+      kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlocked]
+    var status = update(q as CFDictionary, attrs as CFDictionary)
+    if status == errSecItemNotFound {
+      status = add(q.merging(attrs) { _, new in new } as CFDictionary, nil)
+      if status == errSecDuplicateItem { status = update(q as CFDictionary, attrs as CFDictionary) }
+    }
+    try check(status)
+  }
+
+  func save(_ id: String, value: String) throws {
+    guard let data = value.data(using: .utf8),
+          let row = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+          row["deleted"] == nil else { throw CocoaError(.coderInvalidValue) }
+    try migrate()
+    guard try readData(Self.query(id, deleted: true)) == nil else { throw CocoaError(.coderInvalidValue) }
+    try write(id, row)
+  }
+
+  func remove(_ ids: [String]) throws {
+    guard ids.allSatisfy({ !$0.isEmpty }) else { throw CocoaError(.coderInvalidValue) }
+    try migrate()
+    for id in ids {
+      try write(id, ["id": id, "deleted": true], deleted: true)
+      let status = delete(Self.query(id) as CFDictionary)
+      if status != errSecItemNotFound { try check(status) }
+    }
+  }
+}
+
+private enum CryptoStorage {
+  static let store = ExchangeCredentialStore()
 
   static func handle(_ call: FlutterMethodCall, result: FlutterResult) {
     do {
       switch call.method {
       case "readConnections":
-        var request = query
-        request[kSecReturnData as String] = true
-        request[kSecMatchLimit as String] = kSecMatchLimitOne
-        var item: CFTypeRef?
-        let status = SecItemCopyMatching(request as CFDictionary, &item)
-        if status == errSecItemNotFound { result(nil); return }
-        guard status == errSecSuccess, let data = item as? Data else {
-          result(FlutterError(code: "keychain", message: "Keychain unavailable", details: nil)); return
-        }
-        result(String(data: data, encoding: .utf8))
-      case "writeConnections":
-        guard let value = call.arguments as? String, let data = value.data(using: .utf8) else {
+        result(try store.connections())
+      case "saveConnection":
+        guard let args = call.arguments as? [String: String], let id = args["id"], let value = args["value"] else {
           result(FlutterError(code: "arguments", message: nil, details: nil)); return
         }
-        let attributes: [String: Any] = [
-          kSecValueData as String: data,
-          kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
-        ]
-        var status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
-        if status == errSecItemNotFound {
-          status = SecItemAdd(query.merging(attributes) { _, new in new } as CFDictionary, nil)
+        try store.save(id, value: value)
+        result(nil)
+      case "removeConnections":
+        guard let ids = call.arguments as? [String] else {
+          result(FlutterError(code: "arguments", message: nil, details: nil)); return
         }
-        guard status == errSecSuccess else {
-          result(FlutterError(code: "keychain", message: "Keychain unavailable", details: nil)); return
-        }
+        try store.remove(ids)
         result(nil)
       case "clearLegacyCache":
         let url = try FileManager.default.url(for: .cachesDirectory, in: .userDomainMask,

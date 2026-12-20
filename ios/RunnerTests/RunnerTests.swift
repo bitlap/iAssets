@@ -229,6 +229,85 @@ class RunnerTests: XCTestCase {
     XCTAssertNil(protected.other)
   }
 
+  func testExchangeCredentialMigrationUsesUnlockedSynchronizableItems() throws {
+    let keychain = CredentialKeychainFixture()
+    let a = keychain.connection("a"), b = keychain.connection("b")
+    keychain.legacy = try JSONSerialization.data(withJSONObject: [a, b])
+    let rows = try keychain.rows()
+    XCTAssertEqual(rows.compactMap { $0["id"] as? String }, ["a", "b"])
+    XCTAssertEqual(rows[0]["secret"] as? String, "test-secret")
+    XCTAssertNil(keychain.legacy)
+    XCTAssertEqual(keychain.writes.count, 2)
+    for q in keychain.writes {
+      XCTAssertEqual(q[kSecAttrSynchronizable as String] as? Bool, true)
+      XCTAssertEqual(q[kSecAttrAccessible as String] as? String, kSecAttrAccessibleWhenUnlocked as String)
+    }
+  }
+
+  func testExchangeCredentialPartialMigrationCanRetryWithoutReplacingCloudValues() throws {
+    let keychain = CredentialKeychainFixture()
+    let original = try JSONSerialization.data(withJSONObject: [keychain.connection("a"), keychain.connection("b")])
+    keychain.legacy = original
+    keychain.failAdd = ["b"]
+    XCTAssertThrowsError(try keychain.store.connections())
+    XCTAssertEqual(keychain.legacy, original)
+    var changed = keychain.connection("a")
+    changed["name"] = "Other device"
+    keychain.values[ExchangeCredentialStore.service + "/a"] = try JSONSerialization.data(withJSONObject: changed)
+    keychain.failAdd = []
+    let rows = try keychain.rows()
+    XCTAssertEqual(rows[0]["name"] as? String, "Other device")
+    XCTAssertEqual(rows.count, 2)
+    XCTAssertNil(keychain.legacy)
+  }
+
+  func testExchangeMalformedLegacyAndLockedKeychainDoNotEraseData() throws {
+    let keychain = CredentialKeychainFixture()
+    let malformed = Data("[{\"id\":\"a\"},null]".utf8)
+    keychain.legacy = malformed
+    XCTAssertThrowsError(try keychain.store.connections())
+    XCTAssertEqual(keychain.legacy, malformed)
+    XCTAssertTrue(keychain.writes.isEmpty)
+    keychain.legacy = try JSONSerialization.data(withJSONObject: [keychain.connection("a")])
+    let saved = keychain.values
+    keychain.locked = true
+    XCTAssertThrowsError(try keychain.store.connections())
+    XCTAssertThrowsError(try keychain.store.remove(["a"]))
+    XCTAssertEqual(keychain.values, saved)
+  }
+
+  func testExchangeRemovalPropagatesAndDelayedLegacyCannotRestoreIt() throws {
+    let keychain = CredentialKeychainFixture()
+    try keychain.store.save("a", value: keychain.string(keychain.connection("a")))
+    try keychain.store.save("b", value: keychain.string(keychain.connection("b")))
+    try keychain.store.remove(["a"])
+    XCTAssertNil(keychain.values[ExchangeCredentialStore.service + "/a"])
+    let tombstone = keychain.values[ExchangeCredentialStore.service + ".deleted/a"]!
+    let fields = try JSONSerialization.jsonObject(with: tombstone) as! [String: Any]
+    XCTAssertEqual(Set(fields.keys), ["id", "deleted"])
+    XCTAssertEqual(fields["deleted"] as? Bool, true)
+    // 旧设备先迁入了已删条目，随后删除标记才抵达；删除仍然优先。
+    keychain.values[ExchangeCredentialStore.service + "/a"] = try JSONSerialization.data(withJSONObject: keychain.connection("a"))
+    keychain.legacy = try JSONSerialization.data(withJSONObject: [keychain.connection("a")])
+    XCTAssertEqual(try keychain.rows().compactMap { $0["id"] as? String }, ["b"])
+    XCTAssertNil(keychain.values[ExchangeCredentialStore.service + "/a"])
+    XCTAssertThrowsError(try keychain.store.save("a", value: keychain.string(keychain.connection("a"))))
+    XCTAssertEqual(keychain.values[ExchangeCredentialStore.service + ".deleted/a"], tombstone)
+  }
+
+  func testExchangePerConnectionWritePreservesOtherDeviceChangesAndRejectsMismatchedIDs() throws {
+    let keychain = CredentialKeychainFixture()
+    try keychain.store.save("a", value: keychain.string(keychain.connection("a")))
+    try keychain.store.save("remote", value: keychain.string(keychain.connection("remote")))
+    var changed = keychain.connection("a")
+    changed["name"] = "Updated"
+    try keychain.store.save("a", value: keychain.string(changed))
+    XCTAssertEqual(try keychain.rows().count, 2)
+    let saved = keychain.values
+    XCTAssertThrowsError(try keychain.store.save("different", value: keychain.string(changed)))
+    XCTAssertEqual(keychain.values, saved)
+  }
+
   func testWidgetUpdateTimeUsesLocalizedDateAndSeconds() {
     let date = ISO8601DateFormatter().date(from: "2026-11-05T13:25:58Z")!
     let snapshot = AssetWidgetSnapshot(
@@ -250,4 +329,62 @@ class RunnerTests: XCTestCase {
     XCTAssertTrue(previousDay.contains("Nov 4"))
   }
 
+}
+
+/// 注入系统 Keychain 适配器，只使用假凭证，不访问真实钥匙串或 iCloud。
+private final class CredentialKeychainFixture {
+  var values = [String: Data]()
+  var writes = [[String: Any]]()
+  var failAdd = Set<String>()
+  var locked = false
+  var legacy: Data? {
+    get { values[ExchangeCredentialStore.legacyService + "/connections-v1"] }
+    set { values[ExchangeCredentialStore.legacyService + "/connections-v1"] = newValue }
+  }
+  func key(_ q: [String: Any]) -> String {
+    (q[kSecAttrService as String] as! String) + "/" + (q[kSecAttrAccount as String] as! String)
+  }
+  lazy var store = ExchangeCredentialStore(read: { [unowned self] query, result in
+    if self.locked { return errSecInteractionNotAllowed }
+    let q = query as! [String: Any]
+    if q[kSecMatchLimit as String] as? String == kSecMatchLimitAll as String {
+      let prefix = (q[kSecAttrService as String] as! String) + "/"
+      let matches = self.values.filter { $0.key.hasPrefix(prefix) }.map {
+        [kSecAttrAccount as String: String($0.key.dropFirst(prefix.count)), kSecValueData as String: $0.value] as [String: Any]
+      }
+      if matches.isEmpty { return errSecItemNotFound }
+      result?.pointee = matches as CFArray
+    } else {
+      guard let data = self.values[self.key(q)] else { return errSecItemNotFound }
+      result?.pointee = data as CFData
+    }
+    return errSecSuccess
+  }, add: { [unowned self] query, _ in
+    let q = query as! [String: Any]
+    if self.failAdd.contains(q[kSecAttrAccount as String] as! String) { return errSecNotAvailable }
+    let key = self.key(q)
+    if self.values[key] != nil { return errSecDuplicateItem }
+    self.writes.append(q)
+    self.values[key] = q[kSecValueData as String] as? Data
+    return errSecSuccess
+  }, update: { [unowned self] query, attrs in
+    let q = query as! [String: Any], attrs = attrs as! [String: Any]
+    let key = self.key(q)
+    guard self.values[key] != nil else { return errSecItemNotFound }
+    self.writes.append(q.merging(attrs) { _, new in new })
+    self.values[key] = attrs[kSecValueData as String] as? Data
+    return errSecSuccess
+  }, delete: { [unowned self] query in
+    let q = query as! [String: Any]
+    return self.values.removeValue(forKey: self.key(q)) == nil ? errSecItemNotFound : errSecSuccess
+  })
+  func connection(_ id: String) -> [String: Any] {
+    ["id": id, "exchange": "binance", "name": "Test", "region": "global", "apiKey": "test-key", "secret": "test-secret"]
+  }
+  func string(_ row: [String: Any]) throws -> String {
+    String(decoding: try JSONSerialization.data(withJSONObject: row), as: UTF8.self)
+  }
+  func rows() throws -> [[String: Any]] {
+    try JSONSerialization.jsonObject(with: Data(store.connections().utf8)) as! [[String: Any]]
+  }
 }

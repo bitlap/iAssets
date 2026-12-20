@@ -258,7 +258,7 @@ const Map<String, String> stringsFi = {
   "syncSettingsLabel": "iCloud synkronointi",
   "syncItemSettings": "Asetukset",
   "syncScope":
-      "Pörssien tunnukset, tietosuoja-asetukset ja erääntymismuistutukset tallennetaan vain tälle laitteelle.",
+      "Tietosuoja-asetukset ja erääntymismuistutukset pysyvät tällä laitteella. Pörssin tunnistetiedot synkronoituvat erikseen järjestelmän iCloud-avainnipun kautta.",
   "syncPrivacyNote":
       "Ilman synkronointia varallisuustiedot säilyvät vain tässä laitteessa. Kehittäjän palvelimet eivät tallenna niitä.",
   "sortLabel": "Oletuslajittelu",
@@ -706,7 +706,7 @@ const Map<String, String> stringsFi = {
   "cryptoEU": "ETA",
   "cryptoNotes": "Ennen yhdistämistä",
   "cryptoNotesBody":
-      "Suosi aina erityistä vain luku -avainta API. Poista kaupankäynti, nostot ja siirrot käytöstä. Kaupankäyntiä tukeviin avaimiin liittyy varojen menetyksen riski; pidä huolta. Ne voidaan silti lisätä onnistuneen testin ja riskin kuittauksen jälkeen. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa. Kirjautumistiedot säilyvät tämän laitteen avainnipussa, kehittäjäpalvelimien ulkopuolella, iCloudissa ja varmuuskopioissa. Tarkista IP-rajoitukset. Kolikoiden arvot käyttävät viitemarkkinahintoja ja Coinbase-valuuttakursseja; fiat-summat käyttävät sovelluksen vaihtokursseja. Arviot ovat vain viitteellisiä.",
+      "Suosi aina erityistä vain luku -avainta API. Poista kaupankäynti, nostot ja siirrot käytöstä. Kaupankäyntiä tukeviin avaimiin liittyy varojen menetyksen riski; pidä huolta. Ne voidaan silti lisätä onnistuneen testin ja riskin kuittauksen jälkeen. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa. Kun järjestelmän iCloud-avainnippu on käytössä, tunnistetiedot voivat synkronoitua samaa Apple-tiliä käyttävien laitteiden välillä. Niitä ei lähetetä kehittäjän palvelimille eikä sisällytetä JSON-vienteihin. Tarkista IP-rajoitukset. Kolikoiden arvot käyttävät viitemarkkinahintoja ja Coinbase-valuuttakursseja; fiat-summat käyttävät sovelluksen vaihtokursseja. Arviot ovat vain viitteellisiä.",
   "cryptoAcknowledge":
       "Olen lukenut muistiinpanot, ymmärrän, että vain luku -avaimet ovat etusijalla, ja poistan nostot ja siirrot käytöstä",
   "cryptoTest": "Testaa yhteys",
@@ -716,7 +716,7 @@ const Map<String, String> stringsFi = {
   "cryptoSave": "Lisää yhteys",
   "cryptoRemove": "Poista yhteys",
   "cryptoRemoveConfirm":
-      "Poistetaanko tämä yhteys ja sen paikalliset kirjautumistiedot? Tämä ei vaikuta vaihtotiliisi.",
+      "Poistetaanko tämä yhteys ja sen tunnistetiedot iCloud-avainnipusta? Poisto synkronoituu muihin laitteisiisi eikä vaikuta pörssitiliisi.",
   "cryptoCancel": "Peruuta",
   "cryptoEmpty": "Vaihtoa ei ole kytketty",
   "cryptoEmptyHint":
@@ -814,7 +814,7 @@ const Map<String, String> stringsFi = {
   "cryptoLeadAcknowledge":
       "Olen tarkistanut salkun ja muistiinpanot, ymmärrän, että vain luku -avaimet ovat suositeltavia ja poistanut nostot ja siirrot käytöstä",
   "cryptoLeadNotesBody":
-      "Suosi aina vain luku -muotoista API-mallia vastaavalle johtavan treidaajan portfoliolle. Lisää Spot ja Futuurit erikseen. Joillakin omistetuilla avaimilla on kaupankäyntilupa, johon liittyy omaisuuden menetyksen riski; pidä huolta. Ne voidaan silti lisätä onnistuneen testin ja riskin kuittauksen jälkeen. Poista kaupankäynti käytöstä mahdollisuuksien mukaan ja poista nostot ja siirrot käytöstä. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa. Kirjautumistiedot säilyvät tämän laitteen avainnipussa, kehittäjäpalvelimien ulkopuolella, iCloudissa ja varmuuskopioissa. Kolikoiden arvot käyttävät viitehintoja ja Coinbase-valuuttakursseja; fiat-summat käyttävät sovelluksen vaihtokursseja.",
+      "Suosi aina vain luku -muotoista API-mallia vastaavalle johtavan treidaajan portfoliolle. Lisää Spot ja Futuurit erikseen. Joillakin omistetuilla avaimilla on kaupankäyntilupa, johon liittyy omaisuuden menetyksen riski; pidä huolta. Ne voidaan silti lisätä onnistuneen testin ja riskin kuittauksen jälkeen. Poista kaupankäynti käytöstä mahdollisuuksien mukaan ja poista nostot ja siirrot käytöstä. Tämä sovellus kysyy vain tietoja eikä koskaan käy kauppaa. Kun järjestelmän iCloud-avainnippu on käytössä, tunnistetiedot voivat synkronoitua samaa Apple-tiliä käyttävien laitteiden välillä. Niitä ei lähetetä kehittäjän palvelimille eikä sisällytetä JSON-vienteihin. Kolikoiden arvot käyttävät viitehintoja ja Coinbase-valuuttakursseja; fiat-summat käyttävät sovelluksen vaihtokursseja.",
   "cryptoScopeBinanceSpotLead":
       "Käyttää vastaavaa Spot-johtoa API synkronoidakseen käytettävissä olevat, lukitut ja kokonaismäärät ja arvioidut arvot. Lisää jokainen portfolio erikseen. Ei futuurikyselyitä, kustannusperusteita tai realisoitumatonta paikantaa P&L. Vain luku -näppäimiä suositellaan; kaupankäyntiluvat edellyttävät riskin hyväksymistä ennen lisäämistä.",
   "cryptoLeadTradingPermission":

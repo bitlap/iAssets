@@ -15,7 +15,7 @@ Formue i flere valutaer
 • Sorter kontanter, innskudd og investeringer i egne kategorier. Få påminnelser før forfall og se hvordan endrede valutakurser kan påvirke totalen.
 
 Personvern og sikkerhet
-• Ingen registrering kreves. Data lagres lokalt, og API-nøklene blir på enheten. Lås appen med Face ID / Touch ID og skjul beløp med ett trykk.
+• Ingen registrering kreves. Når systemets iCloud-nøkkelring er aktivert, kan påloggingsopplysninger synkroniseres mellom enheter med samme Apple-konto. De sendes ikke til utviklerens servere og tas ikke med i JSON-eksporter. Lås appen med Face ID / Touch ID og skjul beløp med ett trykk.
 • Synkroniser aksjer (inkludert egne bilder), gevinst-/tapshistorikk, manuelt registrerte eiendeler og innstillinger med iCloud.
 
 På iPhone og iPad

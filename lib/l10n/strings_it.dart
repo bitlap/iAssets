@@ -264,7 +264,7 @@ const Map<String, String> stringsIt = {
   "syncSettingsLabel": "Sincronizzazione iCloud",
   "syncItemSettings": "Impostazioni",
   "syncScope":
-      "Le credenziali degli exchange, le impostazioni di privacy e i promemoria delle scadenze restano solo su questo dispositivo.",
+      "Le impostazioni di privacy e i promemoria di scadenza restano su questo dispositivo. Le credenziali dell’exchange si sincronizzano separatamente tramite il portachiavi iCloud di sistema.",
   "syncPrivacyNote":
       "Senza sincronizzazione, i dati patrimoniali restano su questo dispositivo. I server dello sviluppatore non li memorizzano.",
   "sortLabel": "Ordinamento predefinito",
@@ -713,7 +713,7 @@ const Map<String, String> stringsIt = {
   "cryptoEU": "SEE",
   "cryptoNotes": "Prima di connettersi",
   "cryptoNotesBody":
-      "Preferisci sempre una chiave API dedicata di sola lettura. Disabilita trading, prelievi e trasferimenti. Le chiavi abilitate al trading comportano il rischio di perdita di asset; Stai attento. Possono ancora essere aggiunti dopo aver superato con successo il test e il riconoscimento del rischio. Questa app interroga solo i dati e non effettua mai scambi. Le credenziali rimangono nel portachiavi di questo dispositivo, all'esterno dei server degli sviluppatori, di iCloud e dei backup. Controlla le restrizioni IP. I valori delle monete utilizzano i prezzi di mercato di riferimento e i tassi di cambio di Coinbase; gli importi fiat utilizzano i tassi di cambio dell'app. Le stime sono solo di riferimento.",
+      "Preferisci sempre una chiave API dedicata di sola lettura. Disabilita trading, prelievi e trasferimenti. Le chiavi abilitate al trading comportano il rischio di perdita di asset; Stai attento. Possono ancora essere aggiunti dopo aver superato con successo il test e il riconoscimento del rischio. Questa app interroga solo i dati e non effettua mai scambi. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. Controlla le restrizioni IP. I valori delle monete utilizzano i prezzi di mercato di riferimento e i tassi di cambio di Coinbase; gli importi fiat utilizzano i tassi di cambio dell'app. Le stime sono solo di riferimento.",
   "cryptoAcknowledge":
       "Ho letto le note, ho capito che sono preferibili le chiavi di sola lettura e disabilitati prelievi e trasferimenti",
   "cryptoTest": "Testare la connessione",
@@ -723,7 +723,7 @@ const Map<String, String> stringsIt = {
   "cryptoSave": "Aggiungi connessione",
   "cryptoRemove": "Rimuovere la connessione",
   "cryptoRemoveConfirm":
-      "Rimuovere questa connessione e le relative credenziali locali? Il tuo conto di scambio non è interessato.",
+      "Rimuovere questa connessione e le sue credenziali dal portachiavi iCloud? La rimozione si sincronizza con gli altri dispositivi e non modifica l’account dell’exchange.",
   "cryptoCancel": "Annulla",
   "cryptoEmpty": "Nessuna centrale collegata",
   "cryptoEmptyHint":
@@ -822,7 +822,7 @@ const Map<String, String> stringsIt = {
   "cryptoLeadAcknowledge":
       "Ho controllato il portafoglio e le note, ho capito che sono preferibili le chiavi di sola lettura e ho disabilitato prelievi e trasferimenti",
   "cryptoLeadNotesBody":
-      "Preferisci sempre uno API di sola lettura per il portafoglio lead corrispondente. Aggiungi Spot e Futures separatamente. Alcune chiavi dedicate hanno un permesso di scambio, che comporta il rischio di perdita di asset; Stai attento. Possono ancora essere aggiunti dopo aver superato con successo il test e il riconoscimento del rischio. Disattiva il trading ove possibile e disattiva prelievi e trasferimenti. Questa app interroga solo i dati e non effettua mai scambi. Le credenziali rimangono nel portachiavi di questo dispositivo, all'esterno dei server degli sviluppatori, di iCloud e dei backup. I valori delle monete utilizzano prezzi di riferimento e tassi di cambio Coinbase; gli importi fiat utilizzano i tassi di cambio dell'app.",
+      "Preferisci sempre uno API di sola lettura per il portafoglio lead corrispondente. Aggiungi Spot e Futures separatamente. Alcune chiavi dedicate hanno un permesso di scambio, che comporta il rischio di perdita di asset; Stai attento. Possono ancora essere aggiunti dopo aver superato con successo il test e il riconoscimento del rischio. Disattiva il trading ove possibile e disattiva prelievi e trasferimenti. Questa app interroga solo i dati e non effettua mai scambi. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. I valori delle monete utilizzano prezzi di riferimento e tassi di cambio Coinbase; gli importi fiat utilizzano i tassi di cambio dell'app.",
   "cryptoScopeBinanceSpotLead":
       "Utilizza il cavo Spot API corrispondente per sincronizzare le quantità disponibili, bloccate e totali e i valori stimati. Aggiungi ciascun portafoglio separatamente. Nessuna richiesta di futures, base di costo o Spot P&L non realizzato. Si consigliano chiavi di sola lettura; le autorizzazioni di trading richiedono il riconoscimento del rischio prima di essere aggiunte.",
   "cryptoLeadTradingPermission":
