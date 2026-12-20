@@ -65,8 +65,9 @@ class CryptoPageState extends State<CryptoPage>
     });
   }
 
-  Widget _emptyResults(String title) => _CryptoEmptyResults(
+  Widget _emptyResults(String title, IconData icon) => _CryptoEmptyResults(
     title: title,
+    icon: icon,
     onClear: _search.isNotEmpty || (_tab == 1 && _hideSmall)
         ? _clearFilters
         : null,
@@ -299,7 +300,7 @@ class CryptoPageState extends State<CryptoPage>
                 SliverEmptyState(
                   bottomInset: FloatingBottomBar.contentInset(context),
                   child: EmptyStateWidget(
-                    icon: Icons.currency_bitcoin,
+                    icon: Icons.currency_bitcoin_outlined,
                     title: L10n.t('cryptoEmpty'),
                     subtitle: L10n.t('cryptoEmptyHint'),
                   ),
@@ -633,7 +634,14 @@ class CryptoPageState extends State<CryptoPage>
             ),
           );
     if (balances.isEmpty) {
-      return [_emptyResults(L10n.t('cryptoNoBalances'))];
+      return [
+        _emptyResults(
+          L10n.t('cryptoNoBalances'),
+          _search.isNotEmpty || _hideSmall
+              ? Icons.search_off_outlined
+              : Icons.wallet_outlined,
+        ),
+      ];
     }
     return balances
         .map(
@@ -668,7 +676,12 @@ class CryptoPageState extends State<CryptoPage>
     if (c.exchange == CryptoExchange.binance &&
         c.role == CryptoAccountRole.lead &&
         c.leadMarket == CryptoLeadMarket.spot) {
-      return [_CryptoEmptyResults(title: L10n.t('cryptoSpotLeadNoContracts'))];
+      return [
+        _CryptoEmptyResults(
+          title: L10n.t('cryptoSpotLeadNoContracts'),
+          icon: Icons.info_outlined,
+        ),
+      ];
     }
     final snapshot = widget.store.snapshot(c.id);
     if (snapshot == null) return [];
@@ -680,7 +693,13 @@ class CryptoPageState extends State<CryptoPage>
         (w) => w.kind != CryptoWalletKind.spot,
       ))
         _card(_row(_walletLabel(wallet), _money(wallet.equityUsd))),
-      if (positions.isEmpty) _emptyResults(L10n.t('cryptoNoPositions')),
+      if (positions.isEmpty)
+        _emptyResults(
+          L10n.t('cryptoNoPositions'),
+          _search.isNotEmpty
+              ? Icons.search_off_outlined
+              : Icons.candlestick_chart_outlined,
+        ),
       for (final p in positions)
         _card(
           Column(
@@ -875,15 +894,20 @@ class CryptoPageState extends State<CryptoPage>
 /// 单个账户内紧凑显示，列表末尾由 SliverEmptyState 占满剩余区域。
 class _CryptoEmptyResults extends StatelessWidget {
   final String title;
+  final IconData icon;
   final VoidCallback? onClear;
 
-  const _CryptoEmptyResults({required this.title, this.onClear});
+  const _CryptoEmptyResults({
+    required this.title,
+    required this.icon,
+    this.onClear,
+  });
 
   @override
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      EmptyStateWidget(icon: Icons.search_off, title: title),
+      EmptyStateWidget(icon: icon, title: title),
       if (onClear != null)
         TextButton(onPressed: onClear, child: Text(L10n.t('activityAll'))),
     ],

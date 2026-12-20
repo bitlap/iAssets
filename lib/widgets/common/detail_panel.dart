@@ -172,13 +172,29 @@ class DetailSummaryRow extends StatelessWidget {
             spacing: AppLayout.sectionGap,
             children: [
               Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: TextStyles.subtitle),
-                    Text(subtitle, style: TextStyles.caption),
-                  ],
+                child: DefaultTextHeightBehavior(
+                  textHeightBehavior: const TextHeightBehavior(),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyles.smallBold.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: AppLayout.listItemGap),
+                      Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyles.caption,
+                      ),
+                    ],
+                  ),
                 ),
               ),
               ConstrainedBox(

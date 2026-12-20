@@ -5,17 +5,15 @@ import '../../l10n/l10n.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_util.dart';
 import '../common/app_borders.dart';
-import '../stock/trading_account.dart';
-import '../../utils/dividend_groups.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/sensitive_text.dart';
 
-/// 每股税后金额仅用于解释实收。右侧始终直接显示记录的税后总额。
+/// 每股税后金额仅用于解释税后总额。右侧始终显示按股数与税率计算的税后总额，
+/// 填写实际税后到账时在下方单独显示实收金额。
 class DividendRecordList extends StatelessWidget {
   final List<DividendRecord> records;
-  final Map<DividendRecord, DividendAccount>? origins;
-  const DividendRecordList({super.key, required this.records, this.origins});
+  const DividendRecordList({super.key, required this.records});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +24,8 @@ class DividendRecordList extends StatelessWidget {
       separatorBuilder: (_, _) => const SizedBox(height: AppLayout.sectionGap),
       itemBuilder: (context, index) {
         final row = sorted[index];
-        final amount = row.afterTaxAmount;
+        final amount = row.calculatedAfterTaxAmount;
+        final received = row.receivedAmount;
         final net = amount / row.shares;
         final perShare = CurrencyUtil.formatMoney(net, row.currency, digits: 4);
         return Container(
@@ -35,72 +34,62 @@ class DividendRecordList extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppLayout.cardRadius),
             border: Border.fromBorderSide(AppBorders.side()),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppLayout.sectionGap,
-            children: [
-              if (origins?[row] case final account?)
-                Row(
-                  spacing: 6,
-                  children: [
-                    Expanded(
-                      child: TradingAccountLabel(
-                        account.$1,
-                        size: 16,
-                        style: TextStyles.caption,
-                      ),
-                    ),
-                    if (!account.$2)
-                      Flexible(
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final maxAmount = box.maxWidth * .45;
+              Widget amountText(double value, Color color) => ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxAmount),
+                child: SensitiveText(
+                  CurrencyUtil.formatMoney(value, row.currency),
+                  textAlign: TextAlign.end,
+                  fitWidth: true,
+                  style: TextStyles.body13Bold.copyWith(
+                    height: 1.2,
+                    color: color,
+                  ),
+                ),
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppLayout.sectionGap,
+                children: [
+                  Row(
+                    spacing: AppLayout.sectionGap,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
                         child: Text(
-                          L10n.t('closedScope'),
-                          style: TextStyles.caption,
+                          date.format(row.date),
+                          style: TextStyles.body13Grey,
                         ),
                       ),
-                  ],
-                ),
-              LayoutBuilder(
-                builder: (context, box) => Row(
-                  spacing: AppLayout.sectionGap,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: AppLayout.sectionGap,
-                        children: [
-                          Text(
-                            date.format(row.date),
-                            style: TextStyles.body13Grey,
+                      amountText(amount, AppColors.textPrimary),
+                    ],
+                  ),
+                  if (row.shares > 0 && net.isFinite)
+                    SensitiveText(
+                      '${CurrencyUtil.formatStockShares(row.shares)} × $perShare  ${L10n.t('dividendNetPerShare')}',
+                      style: TextStyles.bodySmall,
+                    ),
+                  if (received != null)
+                    Row(
+                      spacing: AppLayout.sectionGap,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            L10n.t('dividendReceivedAmount'),
+                            style: TextStyles.caption.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
                           ),
-                          if (row.shares > 0 && net.isFinite)
-                            SensitiveText(
-                              '${CurrencyUtil.formatStockShares(row.shares)} × $perShare  ${L10n.t('dividendNetPerShare')}',
-                              style: TextStyles.bodySmall,
-                            ),
-                          if (row.receivedAmount != null)
-                            Text(
-                              L10n.t('dividendReceivedAmount'),
-                              style: TextStyles.caption.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                            ),
-                        ],
-                      ),
+                        ),
+                        amountText(received, AppColors.warningText),
+                      ],
                     ),
-                    ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: box.maxWidth * .45),
-                      child: SensitiveText(
-                        CurrencyUtil.formatMoney(amount, row.currency),
-                        textAlign: TextAlign.end,
-                        fitWidth: true,
-                        style: TextStyles.body13Bold.copyWith(height: 1.2),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+                ],
+              );
+            },
           ),
         );
       },

@@ -64,7 +64,7 @@ class _DividendRecordsTabState extends State<DividendRecordsTab> {
   Widget build(BuildContext context) {
     if (allRecords.isEmpty) {
       return RecordEmptyState(
-        icon: Icons.attach_money,
+        icon: Icons.payments_outlined,
         title: StockConfig.recordsEmptyDiv,
         subtitle: widget.stock.shares == 0
             ? null

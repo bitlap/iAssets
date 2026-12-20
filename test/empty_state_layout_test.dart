@@ -114,6 +114,58 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets('空状态图标与标题首行垂直居中，不随说明文字整体下移', (tester) async {
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final scale in [1.0, 2.0]) {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: EmptyStateWidget(
+                icon: Icons.archive_outlined,
+                title: '暂无平仓记录',
+                subtitle: '旧版本已删除的记录无法自动恢复。',
+              ),
+            ),
+          ),
+        ),
+      );
+      final icon = tester.getCenter(find.byIcon(Icons.archive_outlined));
+      final title = tester.getRect(find.text('暂无平仓记录'));
+      final subtitle = tester.getRect(find.text('旧版本已删除的记录无法自动恢复。'));
+      final lineHeight = 13 * 1.2 * scale;
+      expect(icon.dy, closeTo(title.top + lineHeight / 2, .01));
+      expect(icon.dy, lessThan((title.top + subtitle.bottom) / 2));
+      expect(icon.dx, lessThan(title.left));
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('空状态标题换行时图标仍与第一行垂直居中', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 180,
+              child: EmptyStateWidget(
+                icon: Icons.history_outlined,
+                title: '这个范围内暂无操作记录，可以调整筛选条件后重试',
+                subtitle: '重置筛选后可查看全部记录',
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final icon = tester.getCenter(find.byIcon(Icons.history_outlined));
+    final title = tester.getRect(find.text('这个范围内暂无操作记录，可以调整筛选条件后重试'));
+    expect(title.height, greaterThan(13 * 1.2 * 1.5));
+    expect(icon.dy, closeTo(title.top + 13 * 1.2 / 2, .01));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('空状态图标和文字整体居中，窄屏大字体自然换行', (tester) async {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetDevicePixelRatio);

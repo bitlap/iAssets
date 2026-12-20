@@ -540,7 +540,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
 
     if (!_hasSearched || _results.isEmpty) {
       return EmptyStateWidget(
-        icon: _hasSearched ? Icons.search_off : Icons.search,
+        icon: _hasSearched ? Icons.search_off_outlined : Icons.search_outlined,
         title: _hasSearched ? _errorMessage : StockConfig.searchInitHint,
       );
     }

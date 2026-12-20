@@ -25,7 +25,7 @@ import '../common/form_sheet.dart';
 import '../common/portfolio_panes.dart';
 import '../common/sensitive_text.dart';
 import '../common/sliver_empty_state.dart';
-import '../stock/market_badges.dart' show CurrencyBadge;
+import '../stock/stock_columns.dart';
 
 import 'institution_picker.dart';
 
@@ -304,7 +304,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     EmptyStateWidget(
-                      icon: Icons.history,
+                      icon: Icons.history_outlined,
                       title: L10n.t('activityEmpty'),
                     ),
                     if (_asset != null ||

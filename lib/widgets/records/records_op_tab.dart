@@ -24,7 +24,7 @@ class OperationRecordsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     if (operationRecords.isEmpty) {
       return RecordEmptyState(
-        icon: Icons.list_alt,
+        icon: Icons.receipt_long_outlined,
         title: StockConfig.recordsEmptyOp,
         subtitle: StockConfig.recordsEmptyOpHint,
       );

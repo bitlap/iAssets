@@ -476,7 +476,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
       return ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 200),
         child: EmptyStateWidget(
-          icon: Icons.show_chart,
+          icon: Icons.show_chart_outlined,
           title: StockConfig.profitNoData,
         ),
       );

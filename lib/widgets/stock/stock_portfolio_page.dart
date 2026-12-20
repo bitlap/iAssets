@@ -1859,7 +1859,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
             SliverEmptyState(
               bottomInset: FloatingBottomBar.contentInset(context),
               child: EmptyStateWidget(
-                icon: Icons.show_chart,
+                icon: Icons.candlestick_chart_outlined,
                 title: StockConfig.homeEmptyTitle,
                 subtitle: StockConfig.homeEmptySubtitle,
               ),

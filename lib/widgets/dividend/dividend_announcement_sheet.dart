@@ -219,8 +219,6 @@ class DividendAnnouncementSheet extends StatelessWidget {
     return CompanyActionForm(
       title: L10n.t('analysisDetails'),
       stock: stock,
-      currency: projection.currency ?? L10n.t('analysisNoCurrency'),
-      currencyColor: projection.currency == null ? AppColors.warningText : null,
       confirmText: L10n.t(recorded ? 'analysisRecorded' : 'analysisRegister'),
       confirmEnabled: !recorded,
       onConfirm: () async => onRegister(

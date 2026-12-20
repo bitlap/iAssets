@@ -301,8 +301,11 @@ class DividendRecord {
   /// 总派息金额（税前）
   double get totalAmount => amount * shares;
 
+  /// 按股数和税率计算的税后股息
+  double get calculatedAfterTaxAmount => totalAmount * (1 - taxRate);
+
   /// 税后股息
-  double get afterTaxAmount => receivedAmount ?? totalAmount * (1 - taxRate);
+  double get afterTaxAmount => receivedAmount ?? calculatedAfterTaxAmount;
 
   /// 复制并修改
   DividendRecord copyWith({

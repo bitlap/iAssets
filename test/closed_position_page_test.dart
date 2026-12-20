@@ -109,6 +109,19 @@ void main() {
     expect(amountBounds.left, greaterThan(identityBounds.right));
     expect(amountBounds.top, lessThan(identityBounds.bottom));
     expect(amountBounds.bottom, greaterThan(identityBounds.top));
+    expect(amountBounds.center.dy, closeTo(identityBounds.center.dy, .01));
+    final cardBounds = t.getRect(
+      find
+          .ancestor(
+            of: find.byType(StockCardIdentity),
+            matching: find.byType(Material),
+          )
+          .first,
+    );
+    expect(
+      t.getCenter(find.byIcon(Icons.chevron_right)).dy,
+      closeTo(cardBounds.center.dy, .01),
+    );
     final amountTexts = find.descendant(
       of: find.byKey(const ValueKey('closed-card-amounts')),
       matching: find.byWidgetPredicate(
@@ -170,6 +183,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('closedEmpty')), findsOneWidget);
+      expect(find.byIcon(Icons.archive_outlined), findsOneWidget);
       final market = find.byType(AppFilterDropdown<String>);
       expect(
         tester
@@ -236,6 +250,7 @@ void main() {
       await tester.enterText(find.byType(TextField), 'unmatched');
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('searchNotFound')), findsOneWidget);
+      expect(find.byIcon(Icons.search_off_outlined), findsOneWidget);
       expect(find.byType(AppFilterDropdown<String>), findsOneWidget);
       expect(find.byType(AppFilterDropdown<int>), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'tEst');
@@ -286,7 +301,9 @@ void main() {
       expect(find.text('TEST · $timestamp'), findsOneWidget);
       await tester.tap(find.text(AppConfig.btnDelete));
       await tester.pumpAndSettle();
-      expect(find.text(L10n.t('closedDelete')), findsOneWidget);
+      for (final part in L10n.t('closedDelete').split('\n')) {
+        expect(find.text(part), findsOneWidget);
+      }
       await tester.ensureVisible(find.text(AppConfig.btnDelete).last);
       await tester.pumpAndSettle();
       await tester.tap(find.text(AppConfig.btnDelete).last);

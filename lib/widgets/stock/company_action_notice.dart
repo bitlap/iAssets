@@ -160,6 +160,49 @@ class CompanyActionNotice extends StatelessWidget {
                 ),
               ),
             )
+          : item.split != null
+          ? ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Wrap(
+                        spacing: AppLayout.sectionGap,
+                        runSpacing: AppLayout.listItemGap,
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            item.title,
+                            style: TextStyles.body13.copyWith(
+                              color: item.color,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(item.subtitle, style: TextStyles.caption),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    if (item.onDismiss != null)
+                      IconButton(
+                        onPressed: item.onDismiss,
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).closeButtonTooltip,
+                        icon: Icon(Icons.close, size: 18, color: item.color),
+                      )
+                    else
+                      Icon(Icons.chevron_right, size: 18, color: item.color),
+                  ],
+                ),
+              ),
+            )
           : Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               child: Row(

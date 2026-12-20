@@ -446,7 +446,7 @@ class _PickerState extends State<InstitutionPicker> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           EmptyStateWidget(
-                            icon: Icons.search_off,
+                            icon: Icons.search_off_outlined,
                             title: L10n.t('institutionEmpty'),
                           ),
                           if (_market != null)

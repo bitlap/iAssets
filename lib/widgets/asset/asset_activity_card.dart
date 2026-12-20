@@ -79,9 +79,10 @@ class _ActivityIdentity extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = item.asset.institutionId;
     final bank = Institution.find(id);
-    final size = detail ? 40.0 : 36.0;
+    const size = StockColumns.logoWidth;
     final body = Row(
-      spacing: 8,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: StockColumns.logoGap,
       children: [
         if (bank != null)
           InstitutionIcon(bank, size: size)
@@ -107,12 +108,13 @@ class _ActivityIdentity extends StatelessWidget {
           ),
         Expanded(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppLayout.listItemGap,
             children: [
               Text(
                 _assetName(item.data),
-                style: TextStyles.subtitle,
+                style: TextStyles.subtitle.copyWith(height: 1.2),
                 maxLines: detail ? null : 2,
                 overflow: detail ? null : TextOverflow.ellipsis,
               ),
@@ -128,68 +130,54 @@ class _ActivityIdentity extends StatelessWidget {
         ),
       ],
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    if (trailing == null) return body;
+    final content = LayoutBuilder(
+      builder: (context, box) {
+        final width = box.maxWidth;
+        final scaler = MediaQuery.textScalerOf(context);
+        double amountWidth = 0;
+        for (final value in [
+          item.amount(item.asset),
+          if (item.before != null) item.amount(item.before!),
+          if (item.delta != null) item.delta!,
+        ]) {
+          final painter = TextPainter(
+            text: TextSpan(
+              text: value,
+              style: SensitiveText.numberStyle(TextStyles.body13Bold),
+            ),
+            textDirection: Directionality.of(context),
+            textScaler: scaler,
+          )..layout();
+          if (painter.width > amountWidth) {
+            amountWidth = painter.width;
+          }
+          painter.dispose();
+        }
+        if (width < scaler.scale(290) ||
+            amountWidth > (width - AppLayout.sectionGap) * 7 / 12 * .6) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppLayout.listItemGap,
+            children: [body, trailing!],
+          );
+        }
+        return Row(
+          spacing: AppLayout.sectionGap,
+          children: [
+            Expanded(flex: 5, child: body),
+            Expanded(flex: 7, child: trailing!),
+          ],
+        );
+      },
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       spacing: AppLayout.listItemGap,
       children: [
-        Row(
-          spacing: 6,
-          children: [
-            CurrencyBadge(item.asset.currency),
-            if (id != null)
-              Expanded(
-                child: Text(
-                  Institution.label(id),
-                  style: TextStyles.caption,
-                  maxLines: detail ? null : 2,
-                  overflow: detail ? null : TextOverflow.ellipsis,
-                ),
-              ),
-          ],
-        ),
-        if (trailing == null)
-          body
-        else
-          LayoutBuilder(
-            builder: (context, box) {
-              final scaler = MediaQuery.textScalerOf(context);
-              double amountWidth = 0;
-              for (final value in [
-                item.amount(item.asset),
-                if (item.before != null) item.amount(item.before!),
-                if (item.delta != null) item.delta!,
-              ]) {
-                final painter = TextPainter(
-                  text: TextSpan(
-                    text: value,
-                    style: SensitiveText.numberStyle(TextStyles.body13Bold),
-                  ),
-                  textDirection: Directionality.of(context),
-                  textScaler: scaler,
-                )..layout();
-                if (painter.width > amountWidth) {
-                  amountWidth = painter.width;
-                }
-                painter.dispose();
-              }
-              if (box.maxWidth < scaler.scale(290) ||
-                  amountWidth >
-                      (box.maxWidth - AppLayout.sectionGap) * 7 / 12 * .6) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppLayout.listItemGap,
-                  children: [body, trailing!],
-                );
-              }
-              return Row(
-                spacing: AppLayout.sectionGap,
-                children: [
-                  Expanded(flex: 5, child: body),
-                  Expanded(flex: 7, child: trailing!),
-                ],
-              );
-            },
-          ),
+        Expanded(child: content),
+        Icon(Icons.chevron_right, size: 18, color: AppColors.textSecondary),
       ],
     );
   }
@@ -318,20 +306,7 @@ class AssetActivityCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: AppLayout.listCardPadding,
-          child: Row(
-            spacing: 4,
-            children: [
-              Expanded(child: identity),
-              Icon(
-                Icons.chevron_right,
-                size: 18,
-                color: AppColors.textSecondary,
-              ),
-            ],
-          ),
-        ),
+        child: Padding(padding: AppLayout.listCardPadding, child: identity),
       ),
     );
   }

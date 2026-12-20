@@ -1,3 +1,4 @@
+import '../stock/stock_card_identity.dart';
 import '../stock/trading_account.dart';
 import 'package:flutter/material.dart';
 
@@ -14,37 +15,24 @@ import '../common/sensitive_text.dart';
 class DividendStockSection extends StatelessWidget {
   final DividendGroup item;
   final bool selected;
-  final bool expanded;
   final VoidCallback onTap;
   const DividendStockSection({
     super.key,
     required this.item,
     required this.selected,
-    this.expanded = false,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final name = item.companyName.isEmpty ? item.symbol : item.companyName;
-    final identity = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 2,
-      children: [
-        Text(
-          item.accountCount > 1 ? '$name (${item.accountCount})' : name,
-          style: TextStyles.subtitle,
-        ),
-        Text(
-          [
-            item.accountCount > 1
-                ? item.symbol
-                : withAccount(item.symbol, item.stock),
-            if (!item.hasHoldings) L10n.t('closedScope'),
-          ].join(' · '),
-          style: TextStyles.caption,
-        ),
-      ],
+    final identity = StockCardIdentity(
+      stock: item.stock,
+      title: name,
+      subtitle: [
+        withAccount(item.symbol, item.labelStock),
+        if (!item.hasHoldings) L10n.t('closedScope'),
+      ].join(' · '),
     );
     final amount = dividendAccountAmount(
       item.totalAfterTaxDividends,
@@ -54,7 +42,6 @@ class DividendStockSection extends StatelessWidget {
     final radius = BorderRadius.circular(10);
     return Semantics(
       selected: selected,
-      expanded: item.expandable ? expanded : null,
       button: true,
       child: InkWell(
         onTap: onTap,
@@ -75,24 +62,6 @@ class DividendStockSection extends StatelessWidget {
           child: Row(
             spacing: AppLayout.sectionGap,
             children: [
-              Container(
-                width: 35,
-                height: 35,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.accent.withValues(alpha: .12),
-                  borderRadius: radius,
-                ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    name.characters.take(1).toString(),
-                    style: TextStyles.sectionTitle.copyWith(
-                      color: AppColors.accent,
-                    ),
-                  ),
-                ),
-              ),
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, c) =>
@@ -112,15 +81,9 @@ class DividendStockSection extends StatelessWidget {
                 ),
               ),
               Icon(
-                item.expandable
-                    ? (expanded
-                          ? Icons.keyboard_arrow_up
-                          : Icons.keyboard_arrow_down)
-                    : Icons.chevron_right,
+                Icons.chevron_right,
                 size: 16,
-                color: item.expandable
-                    ? AppColors.accent
-                    : AppColors.textSecondary,
+                color: AppColors.textSecondary,
               ),
             ],
           ),
@@ -187,7 +150,7 @@ class DividendStockDetails extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  item.accountCount > 1 ? name : withAccount(name, item.stock),
+                  withAccount(name, item.labelStock),
                   style: TextStyles.sectionTitle,
                 ),
               ),

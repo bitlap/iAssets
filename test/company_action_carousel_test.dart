@@ -195,10 +195,8 @@ void main() {
           'analysisNoDeclaredDate',
           if (adjusted)
             'analysisNoSourceAmount'
-          else ...[
+          else
             'analysisNoDividendAmount',
-            'analysisNoCurrency',
-          ],
         ]) {
           final label = L10n.t(key);
           expect(label, isNot(key), reason: lang);
@@ -211,10 +209,7 @@ void main() {
           );
         }
         expect(find.text(L10n.t('analysisNoPaymentDate')), findsNothing);
-        expect(
-          find.text(L10n.t('analysisNoCurrency')),
-          adjusted ? findsNothing : findsOneWidget,
-        );
+        expect(find.text(L10n.t('analysisNoCurrency')), findsNothing);
         for (final t in tester.widgetList<Text>(
           find.text(L10n.t('profitNoData')),
         )) {

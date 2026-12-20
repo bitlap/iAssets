@@ -431,11 +431,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: AppFormSpacing.field,
                       children: [
-                        StockEntryHeader(
-                          showAccount: widget.mode != TradeEntryMode.open,
-                          stock: widget.stock,
-                          currency: _currency,
-                        ),
+                        StockEntryHeader(stock: widget.stock),
                         if (widget.mode == TradeEntryMode.open)
                           TradingAccountField(
                             value: _account,

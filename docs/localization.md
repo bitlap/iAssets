@@ -45,7 +45,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 年度统计的「同比变化来源」和详情共用金额标签。按[同期比较计算](../lib/utils/income_comparison.dart)核对 31 种语言已有的 `incomeShares`、`incomeUnit` 和 `incomeTermInterest` 文案，前两项明确表示对税后股息金额的影响。简中按产品命名使用「持股数量变化影响」「每股派息变化影响」。利息差额单独使用 `incomeInterestChange`，筛选项和月度图例仍用 `incomeTermInterest`。金融术语沿用各语言原有用词和下表依据。
 
-股息记录的 31 种语言逐项对照同语言的 `dividendOverviewTitle`、`analysisHoldings`、`tabStock`、`incomeNetDividends` 和 `incomeUnit`。新增标题、股票数、持仓分析链接及每股税后股息标签沿用这些用词和下表依据。[逐笔记录](../lib/widgets/dividend/dividend_record_list.dart)按实际税后到账额和派息股数计算，日期使用当前语言的年月日格式，股数使用原有复数规则。
+股息记录的 31 种语言逐项对照同语言的 `dividendOverviewTitle`、`analysisHoldings`、`tabStock`、`incomeNetDividends` 和 `incomeUnit`。新增标题、股票数、持仓分析链接及每股税后股息标签沿用这些用词和下表依据。[逐笔记录](../lib/widgets/dividend/dividend_record_list.dart)按股数和税率计算税后总额与每股税后股息，填写的实际税后到账额另起一行显示；日期使用当前语言的年月日格式，股数使用原有复数规则。
 
 下表记录各语言中表示股息收入的用语依据。结合原有 `incomeAll`、`incomeNetDividends` 和定期利息文案，按当地用法选择短语或复合词。资料中的税务和会计规则不用于应用计算。
 
@@ -165,6 +165,8 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 2026-12-18 对照 [31 种语言目录](../lib/l10n/)中的 `analysisDeclaredDate`、`analysisSourceAmount` 和 `incomeReview`，按[派息详情](../lib/widgets/dividend/dividend_announcement_sheet.dart)和[校正表单](../lib/widgets/dividend/dividend_estimate_sheet.dart)区分提示。沿用各语言已有的公告日与金额术语。缺失公告日使用 `analysisNoDeclaredDate`，参考金额使用 `analysisReferenceOnly`，多个待核对金额使用 `analysisAmountReview`。`analysisTapToFill` 只表示填入表单，不能译作确认到账或保存。
 
+2026-12-19 收入日历已登记到账卡片与年度统计到账明细共用 `analysisAfterTaxReceived`，表示已实际到账的税后金额，简中为「税后到账」、繁中为「稅後到帳」、英文为 After-tax received，沿用各语言 `analysisAfterTax` 的税后用语并搭配已到账表达。31 种语言均已补齐，尚未经母语者审校。
+
 31 种语言为来源缺项提供完整句子，分别对应除息日 `exDate`、派息日 `paymentDate`、公告日 `declaredDate`、每股金额、校正前的来源金额和 `currency`，避免在所有语言中拼接同一组前后缀。简中沿用「暂无××数据」。本地估算不使用来源缺项提示。
 
 2026-12-18 核对日期字段及上述文案时，以下语言的旧标签存在将除息误解为「过去的股息」、混用付款日或译为结算日的情况。对应来源如下。
@@ -196,7 +198,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 ### 股票删除提示
 
-删除范围以[持仓与平仓记录](dividend-analysis.md)为准。31 种语言的 `deleteConfirmContent` 沿用各自 `closedDelete` 和 `closeArchiveHint` 中的交易、派息与持仓术语。`stockDeleteImpact` 引用分析页的本地化标签，`stockDeleteKeepHistory` 引用菜单的 `opReducePosition` 和交易表单的 `entrySellAll`，便于用户找到保留记录的操作。平仓记录使用与详情页一致的本地时间格式。
+删除范围以[持仓与平仓记录](dividend-analysis.md)为准。31 种语言的 `deleteConfirmContent` 沿用各自 `closedDelete` 和 `closeArchiveHint` 中的交易、派息与持仓术语。`stockDeleteImpact` 引用分析页的本地化标签，`stockDeleteKeepHistory` 引用菜单的 `opReducePosition` 和交易表单的 `entrySellAll`，便于用户找到保留记录的操作。平仓记录使用与详情页一致的本地时间格式。中文与繁体中文的 `deleteConfirmContent`、`closedDelete` 和 `stockDeleteKeepHistory` 用 `\n` 标出适合断句的换行位置，界面按可用宽度决定是否换行：窄屏在断句处换行，宽屏能放下时合并为一行，避免短句被拆成孤字。
 
 ### 设置页说明
 
@@ -300,7 +302,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 首页四个页面的更新时间当天只显示时分，跨日附上完整日期。汇率、交易、派息、平仓、资产操作及公告读取时间均使用 `AppDateTime`，按页面需要保留到分钟或秒。真实时间戳先转设备本地时区，格式切换不改变请求时间或缓存判断。
 
-「待核对收入」入口使用 `incomeReviewDays` 表示过去 30 天。弹窗和日历上方的后续日程筛选共用 `marketAll` 和 `profitRange7d/30d/180d`。日期范围按应用语言显示，弹窗截至昨天，日程从今天开始。右侧收入类型菜单使用相同译文，放不下时换行。空列表使用 `incomeReviewEmpty`，保留时间按钮和收入类型菜单。测试说明沿用各语言现有股息与交易账户术语。
+「待核对收入」入口使用 `incomeReviewDays` 表示过去 30 天。弹窗和日历「后续日程」标题下方的筛选共用 `marketAll` 和 `profitRange7d/30d/180d`。日期范围按应用语言显示，弹窗截至昨天，日程从今天开始。右侧收入类型菜单使用相同译文，放不下时换行。空列表使用 `incomeReviewEmpty`，保留时间按钮和收入类型菜单。测试说明沿用各语言现有股息与交易账户术语。
 
 「待核对收入」先显示「派息日」或「到期日」，后接与收入日历一致的短日期。到期提醒的时分是用户指定的本地钟点，切换语言只改变显示方式。
 

@@ -413,6 +413,14 @@ void main() {
           tester.getSize(find.byType(BottomSheet)).height,
           lessThan(populatedHeight),
         );
+        expect(
+          find.byIcon(
+            kind == StockRecordKind.operations
+                ? Icons.receipt_long_outlined
+                : Icons.payments_outlined,
+          ),
+          findsOneWidget,
+        );
         await tester.tap(find.byIcon(Icons.close));
         await tester.pumpAndSettle();
       }

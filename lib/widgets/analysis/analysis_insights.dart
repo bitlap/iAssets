@@ -550,7 +550,7 @@ extension _AnalysisInsights on AnalysisPageState {
         _heading(L10n.t('scenarioDividend')),
         if (!available)
           EmptyStateWidget(
-            icon: Icons.payments_outlined,
+            icon: Icons.calculate_outlined,
             title: L10n.t('profitNoData'),
           )
         else
@@ -787,7 +787,13 @@ extension _ChangeDetails on AnalysisPageState {
                     child: Row(
                       spacing: 8,
                       children: [
-                        Expanded(child: Text(d.name, style: TextStyles.body13)),
+                        Expanded(
+                          child: StockCardIdentity(
+                            stock: d.stock,
+                            title: d.name.isEmpty ? d.symbol : d.name,
+                            subtitle: d.symbol,
+                          ),
+                        ),
                         Expanded(
                           child: SensitiveText(
                             _signed(d.after - d.before),
@@ -820,40 +826,50 @@ extension _ChangeDetails on AnalysisPageState {
     return showAppBottomSheet<void>(
       context: context,
       builder: (context) => AppFormSheet(
-        title: item?.name ?? L10n.t('incomeInterestChange'),
-        subtitle: item?.symbol,
+        title: item == null
+            ? L10n.t('incomeInterestChange')
+            : L10n.t('incomeYoYChange'),
         onClose: () => Navigator.pop(context),
         child: AppSheetBody(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppLayout.sectionGap,
             children: [
-              _line(L10n.t('priorPeriod'), _money(before), sensitive: true),
-              _line(period, _money(after), sensitive: true),
-              const AppDivider(height: 1),
-              if (item != null) ...[
-                _line(
-                  L10n.t('incomeShares'),
-                  _signed(item.quantity),
-                  sensitive: true,
-                ),
-                _line(
-                  L10n.t('incomeUnit'),
-                  _signed(item.perShare),
-                  sensitive: true,
-                ),
-                if (item.unmatched != 0)
-                  _line(
-                    L10n.t('incomeUnpaired'),
-                    _signed(item.unmatched),
+              if (item != null) StockEntryHeader(stock: item.stock),
+              DetailPanel(
+                children: [
+                  DetailAmount(
+                    L10n.t('incomeYoY'),
+                    _signed(after - before),
+                    color: AppColors.accent,
+                  ),
+                  const AppDivider(height: 1),
+                  DetailRow(
+                    L10n.t('priorPeriod'),
+                    _money(before),
                     sensitive: true,
                   ),
-              ],
-              _line(
-                L10n.t('incomeYoY'),
-                _signed(after - before),
-                sensitive: true,
-                color: AppColors.accent,
+                  DetailRow(period, _money(after), sensitive: true),
+                  if (item != null) ...[
+                    const AppDivider(height: 1),
+                    DetailRow(
+                      L10n.t('incomeShares'),
+                      _signed(item.quantity),
+                      sensitive: true,
+                    ),
+                    DetailRow(
+                      L10n.t('incomeUnit'),
+                      _signed(item.perShare),
+                      sensitive: true,
+                    ),
+                    if (item.unmatched != 0)
+                      DetailRow(
+                        L10n.t('incomeUnpaired'),
+                        _signed(item.unmatched),
+                        sensitive: true,
+                      ),
+                  ],
+                ],
               ),
             ],
           ),

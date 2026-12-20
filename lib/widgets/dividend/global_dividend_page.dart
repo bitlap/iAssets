@@ -14,9 +14,7 @@ import '../common/app_ui.dart';
 import '../common/app_borders.dart';
 import '../common/portfolio_panes.dart';
 import 'dividend_record_list.dart';
-import 'dividend_accounts.dart';
 import '../../utils/dividend_groups.dart';
-import '../../l10n/l10n.dart';
 import 'dividend_header.dart';
 import 'dividend_filter_row.dart';
 import 'dividend_stock_section.dart';
@@ -62,8 +60,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
   final _detail = GlobalKey();
   int? _year;
   String? _filterMarket;
-  DividendSecurity? _selected, _expanded;
-  DividendAccount? _account;
+  DividendSecurity? _selected;
   PositionScope _scope = PositionScope.all;
   late GlobalDividendOverview _overview;
 
@@ -134,47 +131,23 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
       _year = year;
       _filterMarket = market;
       _scope = scope;
-      _selected = _expanded = null;
-      _account = null;
+      _selected = null;
       _overview = _calculateOverview();
     });
   }
 
-  void _select(DividendGroup group, [GlobalDividendStockItem? item]) {
-    setState(() {
-      _selected = group.key;
-      _account = item == null ? null : DividendGroup.accountOf(item);
-      _expanded = group.expandable && (item != null || _expanded != group.key)
-          ? group.key
-          : null;
-    });
-    if (item == null && group.expandable) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final target = _detail.currentContext;
-      if (target != null && target.mounted) {
-        Scrollable.ensureVisible(
-          target,
-          alignment: 0,
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-        );
-      }
-    });
+  void _select(DividendGroup group) {
+    setState(() => _selected = group.key);
+    _focusSelected();
   }
 
-  /// 日历可能指向同代码已平仓的旧周期，按记录 ID 定位，不按代码猜测。
-  void showReceipt(DividendRecord record) {
-    _applyFilters(record.date.year, null, PositionScope.all);
-    final item = _overview.items
-        .where((i) => i.records.any((r) => r.id == record.id))
-        .firstOrNull;
-    if (item != null) {
-      final group = DividendGroup.from(
-        _overview,
-      ).firstWhere((g) => g.items.contains(item));
-      _select(group, item);
+  void _focusSelected() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    final target = _detail.currentContext;
+    if (target != null && target.mounted) {
+      revealVertically(target);
     }
-  }
+  });
 
   Future<void> _handleRefresh() async {
     if (widget.onRefresh != null) {
@@ -202,12 +175,8 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
       );
       return cmp != 0 ? cmp : a.symbol.compareTo(b.symbol);
     });
-    final group =
+    final selected =
         items.where((i) => i.key == _selected).firstOrNull ?? items.firstOrNull;
-    final account = group?.items
-        .where((i) => DividendGroup.accountOf(i) == _account)
-        .firstOrNull;
-    final selected = account == null ? group : DividendGroup([account]);
     final total = _overview.totalAfterTaxDividends;
     final inset = widget.embedded
         ? FloatingBottomBar.contentInset(context)
@@ -240,7 +209,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
               SliverEmptyState(
                 bottomInset: inset,
                 child: EmptyStateWidget(
-                  icon: Icons.attach_money,
+                  icon: Icons.payments_outlined,
                   title: StockConfig.dividendOverviewEmpty,
                   subtitle:
                       _year == null &&
@@ -263,11 +232,11 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
             );
         VoidCallback? holdings;
         if (selected.hasHoldings) {
-          if (selected.expandable && widget.onSecurityHoldings != null) {
+          if (widget.onSecurityHoldings != null) {
             holdings = () =>
                 widget.onSecurityHoldings!(selected.stock.securityKey);
-          } else if (!selected.expandable && widget.onHoldings != null) {
-            holdings = () => widget.onHoldings!(selected.stock);
+          } else if (widget.onHoldings != null) {
+            holdings = () => widget.onHoldings!(selected.labelStock);
           }
         }
         final summary = Padding(
@@ -290,34 +259,13 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
           ),
           child: Column(
             children: [
-              for (final item in items) ...[
+              for (final item in items)
                 DividendStockSection(
                   key: ValueKey(item.key),
                   item: item,
-                  selected: item == group && account == null,
-                  expanded: _expanded == item.key,
+                  selected: item == selected,
                   onTap: () => _select(item),
                 ),
-                if (item.expandable && _expanded == item.key)
-                  DividendAccounts(
-                    children: [
-                      for (final child in item.items)
-                        DividendAccountRow(
-                          institutionId: child.stock.institutionId,
-                          subtitle: child.currentShares <= 0
-                              ? L10n.t('closedScope')
-                              : null,
-                          selected: child == account,
-                          trailing: dividendAccountAmount(
-                            child.totalAfterTaxDividends,
-                            child.currency,
-                            child.recordCount,
-                          ),
-                          onTap: () => _select(item, child),
-                        ),
-                    ],
-                  ),
-              ],
             ],
           ),
         );
@@ -327,16 +275,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
             left: 16,
             right: 16,
           ),
-          sliver: DividendRecordList(
-            records: selected.records,
-            origins: selected.expandable
-                ? {
-                    for (final child in selected.items)
-                      for (final record in child.records)
-                        record: DividendGroup.accountOf(child),
-                  }
-                : null,
-          ),
+          sliver: DividendRecordList(records: selected.records),
         );
         return PortfolioPanes(
           onRefresh: _handleRefresh,
@@ -355,7 +294,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
             if (!wide) records,
             bottom,
           ],
-          detailKey: ValueKey((selected.key, _account, _year)),
+          detailKey: ValueKey((selected.key, _year)),
           details: wide
               ? [SliverToBoxAdapter(child: summary), records, bottom]
               : null,

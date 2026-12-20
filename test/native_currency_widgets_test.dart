@@ -109,7 +109,8 @@ void main() {
               await tester.tap(find.text('SEK').last);
               await tester.pumpAndSettle();
             } else {
-              expect(find.text(row.$2), findsOneWidget);
+              // 股票标题只显示图标、名称和代码，不再显示币种。
+              expect(find.text(row.$2), findsNothing);
             }
             final fields = find.byType(TextField);
             if (row.$3 == 0) {

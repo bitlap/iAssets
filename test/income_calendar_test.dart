@@ -16,7 +16,6 @@ import 'package:assets/widgets/asset/reminder_page.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/app_ui.dart';
-import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -399,14 +398,20 @@ void main() {
       await tester.pumpWidget(host(const SizedBox.shrink(), scale: 1.65));
       await tester.pumpAndSettle();
       var opened = false;
-      final result = showIncomeReview(tester.element(find.byType(Scaffold)), [
-        (
-          date: DateUtils.addDaysToDate(day, -181),
-          source: IncomeSource.interest,
-          row: (_) => const Text('Deposit'),
-          open: () => opened = true,
-        ),
-      ], day);
+      final result = showIncomeReview(
+        tester.element(find.byType(Scaffold)),
+        () => [
+          (
+            date: DateUtils.addDaysToDate(day, -181),
+            source: IncomeSource.interest,
+            row: (_) => const Text('Deposit'),
+            open: () async {
+              opened = true;
+            },
+          ),
+        ],
+        day,
+      );
       await tester.pumpAndSettle();
       expect(find.text(IncomeRange.days30.label), findsOneWidget, reason: lang);
       final empty = find.text(L10n.t('incomeReviewEmpty'));
@@ -449,9 +454,11 @@ void main() {
         greaterThanOrEqualTo(AppLayout.sectionGap - .01),
         reason: lang,
       );
+      final card = find
+          .ancestor(of: find.text('Deposit'), matching: find.byType(Container))
+          .first;
       expect(
-        tester.getTopLeft(find.byType(DetailPanel)).dy -
-            tester.getBottomLeft(menuLabel).dy,
+        tester.getTopLeft(card).dy - tester.getBottomLeft(menuLabel).dy,
         greaterThanOrEqualTo(AppLayout.sectionGap - .01),
         reason: lang,
       );
@@ -459,9 +466,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Deposit'));
       await tester.pumpAndSettle();
+      // 点开记录不关闭待核对弹窗，关闭后 future 才结束。
+      expect(find.byType(AppFormSheet), findsOneWidget, reason: lang);
+      expect(opened, isTrue, reason: lang);
+      await tester.tap(find.byIcon(Icons.close).hitTestable().last);
+      await tester.pumpAndSettle();
       expect(find.byType(AppFormSheet), findsNothing, reason: lang);
       await result;
-      expect(opened, isTrue, reason: lang);
       expect(tester.takeException(), isNull, reason: lang);
     }
   });

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_ui.dart';
 
-/// 图标与文案整体居中。直接放在可用区域内，空状态不绘制卡片或底色。
+/// 图标与标题首行垂直居中，说明文字另起一行。直接放在可用区域内，
+/// 空状态不绘制卡片或底色。
 class EmptyStateWidget extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -21,24 +22,37 @@ class EmptyStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final titleStyle = TextStyles.body13Grey;
+    // 图标中心对齐标题第一行的行框中点，不随下方说明文字整体下移。
+    final lineHeight =
+        MediaQuery.textScalerOf(context).scale(titleStyle.fontSize ?? 13) *
+        (titleStyle.height ?? 1.2);
     return Center(
       child: Padding(
         padding: padding,
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, size: iconSize, color: AppColors.iconMuted),
+            SizedBox(
+              width: iconSize,
+              height: lineHeight,
+              child: OverflowBox(
+                minWidth: iconSize,
+                maxWidth: iconSize,
+                minHeight: iconSize,
+                maxHeight: iconSize,
+                alignment: Alignment.center,
+                child: Icon(icon, size: iconSize, color: AppColors.iconMuted),
+              ),
+            ),
             const SizedBox(width: 12),
             Flexible(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: TextStyles.body13Grey,
-                  ),
+                  Text(title, textAlign: TextAlign.center, style: titleStyle),
                   if (subtitle != null && subtitle!.isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Text(

@@ -490,7 +490,7 @@ void main() {
     expect(tester.widget<AppFilterDropdown<String>>(filter).value, isNull);
     expect(tester.takeException(), isNull);
   });
-  testWidgets('操作记录共用货币标签，摘要与图标纵向居中', (tester) async {
+  testWidgets('操作记录不显示顶部货币和机构行，摘要与图标纵向居中', (tester) async {
     L10n.applyLanguage('zh');
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(440, 900);
@@ -527,13 +527,26 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(CurrencyBadge), findsOneWidget);
+    expect(find.byType(CurrencyBadge), findsNothing);
+    expect(find.text(Institution.label('CMB')), findsNothing);
     final icon = tester.getRect(find.byType(InstitutionIcon));
     final amounts = tester.getRect(find.byType(Table));
     expect(amounts.left, greaterThan(icon.right));
     expect(amounts.center.dy, closeTo(icon.center.dy, .01));
-    final currency = tester.getRect(find.byType(CurrencyBadge));
-    expect(currency.bottom, lessThan(icon.top));
+    expect(icon.width, 40);
+    expect(
+      tester.getCenter(find.byIcon(Icons.chevron_right)).dy,
+      closeTo(tester.getRect(find.byType(AssetActivityCard)).center.dy, .01),
+    );
+    final title = tester.getRect(find.text('工资卡'));
+    final subtitle = tester.getRect(find.text('编辑 · 现金'));
+    expect((title.top + subtitle.bottom) / 2, closeTo(icon.center.dy, .01));
+    // 与平仓记录一致：名称和副标题都使用 1.2 倍行高，避免两行字整体偏移。
+    expect(tester.widget<Text>(find.text('工资卡')).style?.height, 1.2);
+    expect(tester.widget<Text>(find.text('编辑 · 现金')).style?.height, 1.2);
+    expect(title.height, closeTo(14 * 1.2, 1));
+    expect(subtitle.height, closeTo(11 * 1.2, 1));
+    expect(title.top - icon.top, closeTo(icon.bottom - subtitle.bottom, .01));
     expect(tester.takeException(), isNull);
   });
   testWidgets('变更前后内容同字号同字重，标签与内容分别对齐', (tester) async {
@@ -737,29 +750,19 @@ void main() {
       await settleStorage(tester);
       expect(tester.takeException(), isNull, reason: language);
       expect(find.text(r'$1,200.00'), findsOneWidget, reason: language);
-      final bank = tester.getRect(find.text(Institution.label('CMB')));
+      expect(find.byType(CurrencyBadge), findsNothing, reason: language);
+      expect(
+        find.text(Institution.label('CMB')),
+        findsNothing,
+        reason: language,
+      );
       final icon = tester.getRect(find.byType(InstitutionIcon));
-      final currency = tester.getRect(find.text('USD'));
       final name = tester.getRect(find.text('日常备用金'));
-      expect(bank.bottom, lessThan(icon.top), reason: language);
       expect(
-        L10n.isRtl
-            ? tester.getRect(find.byType(CurrencyBadge)).right
-            : tester.getRect(find.byType(CurrencyBadge)).left,
-        L10n.isRtl ? icon.right : icon.left,
-        reason: language,
-      );
-      expect(
-        currency.center.dy,
-        closeTo(bank.center.dy, .01),
-        reason: language,
-      );
-      expect(
-        L10n.isRtl ? currency.left > bank.right : currency.right < bank.left,
+        L10n.isRtl ? name.right < icon.left : name.left > icon.right,
         isTrue,
         reason: language,
       );
-      expect(currency.bottom, lessThan(name.top), reason: language);
       await tester.tap(find.byType(AssetActivityCard).first);
       await tester.pumpAndSettle();
       expect(find.text(r'$1,200.00'), findsOneWidget, reason: language);
