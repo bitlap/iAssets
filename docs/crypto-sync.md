@@ -68,6 +68,8 @@ iOS 原生测试通过注入的 Keychain 适配器覆盖同步属性、迁移失
 
 凭证属性依据：[Apple kSecAttrSynchronizable](https://developer.apple.com/documentation/security/ksecattrsynchronizable)。可同步条目不能使用以 ThisDeviceOnly 结尾的访问类；更新和删除会影响其他设备。
 
+本轮实现、兼容边界与检查证据见[凭证同步复核](implementation-checks/2026-12-20-exchange-keychain-sync.md)。
+
 ## 官方接口资料
 
 - [Binance 账户](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/account)
