@@ -249,7 +249,7 @@ const Map<String, String> stringsHe = {
   "syncSettingsLabel": "סנכרון iCloud",
   "syncItemSettings": "הגדרות",
   "syncScope":
-      "הגדרות פרטיות ותזכורות לפדיון נשארות במכשיר הזה. פרטי הגישה לבורסה מסתנכרנים בנפרד דרך צרור המפתחות של iCloud במערכת.",
+      "הגדרות פרטיות ותזכורות לפדיון נשארות במכשיר הזה. פרטי הגישה לבורסה נשמרים בצרור המפתחות של המערכת. הסנכרון שלהם בין מכשירים נשלט בהגדרות צרור המפתחות של iCloud במערכת, ללא תלות במתג הזה.",
   "syncPrivacyNote":
       "ללא סנכרון, נתוני הנכסים נשארים במכשיר זה בלבד. שרתי המפתח אינם שומרים אותם.",
   "sortLabel": "מיון ברירת מחדל",
@@ -888,6 +888,11 @@ const Map<String, String> stringsHe = {
   "proYearlyDetail": "מתחדש מדי שנה. נבנה לטווח ארוך.",
   "proLifetimeDetail": "תשלום אחד. גישה לכל החיים. אין חידוש.",
   "proRecommended": "מומלץ",
+  "proFreeTrialMonth": "חודש חינם",
+  "proStartTrial": "התחלת ניסיון חינם",
+  "proTrialBilling": "חודש חינם, לאחר מכן {price} לחודש. מתחדש אוטומטית.",
+  "proRenewsAt": "החידוש הבא: {date}",
+  "proAccessUntil": "גישה עד {date}",
   "proMonthlyBilling": "{price} לחודש · חידוש אוטומטי",
   "proYearlyBilling": "{price} לשנה · חידוש אוטומטי",
   "proLifetimeBilling": "{price} פעם אחת · אין חידוש אוטומטי",

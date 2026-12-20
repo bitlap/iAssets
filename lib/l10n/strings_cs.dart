@@ -256,7 +256,7 @@ const Map<String, String> stringsCs = {
   "syncSettingsLabel": "Synchronizace iCloud",
   "syncItemSettings": "Nastavení",
   "syncScope":
-      "Nastavení soukromí a připomínky splatnosti zůstávají na tomto zařízení. Přihlašovací údaje burzy se synchronizují samostatně přes systémovou Klíčenku na iCloudu.",
+      "Nastavení soukromí a připomínky splatnosti zůstávají na tomto zařízení. Přihlašovací údaje burzy jsou uložené v systémové Klíčence. Jejich synchronizaci mezi zařízeními řídí systémové nastavení Klíčenky na iCloudu, nezávisle na tomto přepínači.",
   "syncPrivacyNote":
       "Bez synchronizace zůstávají údaje o aktivech jen v tomto zařízení. Servery vývojáře je neukládají.",
   "sortLabel": "Výchozí řazení",
@@ -917,6 +917,12 @@ const Map<String, String> stringsCs = {
   "proYearlyDetail": "Obnovuje se ročně. Stavěno dlouhodobě.",
   "proLifetimeDetail": "Jedna platba. Doživotní přístup. Žádná obnova.",
   "proRecommended": "Doporučeno",
+  "proFreeTrialMonth": "1 měsíc zdarma",
+  "proStartTrial": "Vyzkoušet zdarma",
+  "proTrialBilling":
+      "1 měsíc zdarma, poté {price}/měsíc. Automaticky se obnovuje.",
+  "proRenewsAt": "Další obnovení: {date}",
+  "proAccessUntil": "Přístup do {date}",
   "proMonthlyBilling": "{price} za měsíc · Automatické obnovení",
   "proYearlyBilling": "{price} za rok · Automatické obnovení",
   "proLifetimeBilling": "{price} jednou · Bez automatického obnovení",

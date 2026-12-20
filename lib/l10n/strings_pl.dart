@@ -256,7 +256,7 @@ const Map<String, String> stringsPl = {
   "syncSettingsLabel": "Synchronizacja iCloud",
   "syncItemSettings": "Ustawienia",
   "syncScope":
-      "Ustawienia prywatności i przypomnienia o terminach pozostają na tym urządzeniu. Dane dostępu do giełdy synchronizują się osobno przez systemowy Pęk kluczy iCloud.",
+      "Ustawienia prywatności i przypomnienia o terminach pozostają na tym urządzeniu. Dane dostępu do giełdy są przechowywane w systemowym Pęku kluczy. Ich synchronizacją między urządzeniami zarządzają systemowe ustawienia Pęku kluczy iCloud, niezależnie od tego przełącznika.",
   "syncPrivacyNote":
       "Bez synchronizacji dane aktywów pozostają na tym urządzeniu. Serwery dewelopera ich nie przechowują.",
   "sortLabel": "Sortowanie domyślne",
@@ -922,6 +922,12 @@ const Map<String, String> stringsPl = {
   "proYearlyDetail": "Odnawia się co roku. Zbudowany na dłuższą metę.",
   "proLifetimeDetail": "Jedna płatność. Dożywotni dostęp. Brak odnowienia.",
   "proRecommended": "Zalecane",
+  "proFreeTrialMonth": "1 miesiąc gratis",
+  "proStartTrial": "Rozpocznij bezpłatny okres",
+  "proTrialBilling":
+      "1 miesiąc gratis, potem {price}/miesiąc. Automatyczne odnawianie.",
+  "proRenewsAt": "Następne odnowienie: {date}",
+  "proAccessUntil": "Dostęp do {date}",
   "proMonthlyBilling": "{price} miesięcznie · Automatyczne odnawianie",
   "proYearlyBilling": "{price} rocznie · Automatyczne odnawianie",
   "proLifetimeBilling": "{price} jednorazowo · Brak automatycznego odnawiania",

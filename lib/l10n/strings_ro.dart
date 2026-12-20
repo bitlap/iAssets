@@ -259,7 +259,7 @@ const Map<String, String> stringsRo = {
   "syncSettingsLabel": "Sincronizare iCloud",
   "syncItemSettings": "Setări",
   "syncScope":
-      "Setările de confidențialitate și mementourile de scadență rămân pe acest dispozitiv. Datele de acces la bursă se sincronizează separat prin Portchei iCloud al sistemului.",
+      "Setările de confidențialitate și mementourile de scadență rămân pe acest dispozitiv. Datele de acces la bursă sunt stocate în Portchei al sistemului. Sincronizarea lor între dispozitive este controlată de setările de sistem pentru Portchei iCloud, independent de acest comutator.",
   "syncPrivacyNote":
       "Fără sincronizare, datele activelor rămân pe acest dispozitiv. Serverele dezvoltatorului nu le stochează.",
   "sortLabel": "Sortare implicită",
@@ -927,6 +927,11 @@ const Map<String, String> stringsRo = {
   "proYearlyDetail": "Se reînnoiește anual. Construit pe termen lung.",
   "proLifetimeDetail": "O singură plată. Acces pe viață. Fără reînnoire.",
   "proRecommended": "Recomandat",
+  "proFreeTrialMonth": "1 lună gratuită",
+  "proStartTrial": "Începe perioada gratuită",
+  "proTrialBilling": "1 lună gratuită, apoi {price}/lună. Reînnoire automată.",
+  "proRenewsAt": "Următoarea reînnoire: {date}",
+  "proAccessUntil": "Acces până la {date}",
   "proMonthlyBilling": "{price} pe lună · Reînnoire automată",
   "proYearlyBilling": "{price} pe an · Reînnoire automată",
   "proLifetimeBilling": "{price} o dată · Fără reînnoire automată",

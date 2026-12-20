@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../l10n/l10n.dart';
 import '../../services/pro_service.dart';
+import '../../utils/date_time_util.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/dialog_utils.dart';
@@ -256,11 +257,7 @@ class _ProPageState extends State<ProPage> {
           const SizedBox(height: 24),
           if (service.isPro) ...[
             _notice(
-              L10n.t(switch (service.kind) {
-                'legacy' => 'proLegacy',
-                'lifetime' => 'proLifetimeActive',
-                _ => 'proSubscriptionActive',
-              }),
+              _membershipStatus(),
               service.kind == 'legacy'
                   ? Icons.card_giftcard
                   : Icons.verified_outlined,
@@ -607,9 +604,26 @@ class _ProPageState extends State<ProPage> {
     );
   }
 
+  String _membershipStatus() {
+    final title = L10n.t(switch (service.kind) {
+      'legacy' => 'proLegacy',
+      'lifetime' => 'proLifetimeActive',
+      _ => 'proSubscriptionActive',
+    });
+    final expiry = service.expiresAt;
+    if (service.kind != 'subscription' || expiry == null) return title;
+    final date = L10n.t(
+      service.willAutoRenew == true ? 'proRenewsAt' : 'proAccessUntil',
+    ).replaceAll('{date}', AppDateTime.timestamp(expiry));
+    return '$title\n$date';
+  }
+
   Widget _plan(String id) {
     final selected = _selectedId == id;
-    final price = service.products.where((p) => p.id == id).firstOrNull?.price;
+    final product = service.products.where((p) => p.id == id).firstOrNull;
+    final price = product?.hasMonthlyTrial == true
+        ? product!.trialPrice
+        : product?.price;
     final (name, detail) = switch (id) {
       ProService.monthly => ('proMonthlyName', 'proMonthlyDetail'),
       ProService.yearly => ('proYearlyName', 'proYearlyDetail'),
@@ -666,7 +680,8 @@ class _ProPageState extends State<ProPage> {
                                 color: AppColors.textPrimary,
                               ),
                             ),
-                            if (id == ProService.yearly)
+                            if (id == ProService.yearly ||
+                                product?.hasMonthlyTrial == true)
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 6,
@@ -677,7 +692,11 @@ class _ProPageState extends State<ProPage> {
                                   borderRadius: BorderRadius.circular(5),
                                 ),
                                 child: Text(
-                                  L10n.t('proRecommended'),
+                                  L10n.t(
+                                    product?.hasMonthlyTrial == true
+                                        ? 'proFreeTrialMonth'
+                                        : 'proRecommended',
+                                  ),
                                   style: TextStyle(
                                     fontSize: 10,
                                     color: AppColors.isDark
@@ -690,7 +709,11 @@ class _ProPageState extends State<ProPage> {
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          L10n.t(detail),
+                          product?.hasMonthlyTrial == true
+                              ? L10n.t(
+                                  'proTrialBilling',
+                                ).replaceAll('{price}', product!.price)
+                              : L10n.t(detail),
                           style: TextStyle(
                             fontSize: 11,
                             height: 1.4,
@@ -787,6 +810,8 @@ class _ProPageState extends State<ProPage> {
                     text: L10n.t(
                       continuePro
                           ? 'proContinue'
+                          : _product?.hasMonthlyTrial == true
+                          ? 'proStartTrial'
                           : _selectedId == ProService.lifetime
                           ? 'proUnlockLifetime'
                           : 'proSubscribe',
@@ -800,7 +825,11 @@ class _ProPageState extends State<ProPage> {
                     ? L10n.t('proAllUnlocked')
                     : _product == null
                     ? L10n.t('proUnavailable')
-                    : L10n.t(billingKey).replaceAll('{price}', _product!.price),
+                    : L10n.t(
+                        _product!.hasMonthlyTrial
+                            ? 'proTrialBilling'
+                            : billingKey,
+                      ).replaceAll('{price}', _product!.price),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,

@@ -49,7 +49,12 @@
           "adHocOffers": [],
           "codeOffers": [],
           "groupNumber": 1,
-          "introductoryOffer": null,
+          "introductoryOffer": {
+            "internalID": "86B24F81-967B-4C41-A995-A5B1A05BBBF0",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1M"
+          },
           "recurringSubscriptionPeriod": "P1M",
           "subscriptionGroupID": "2000001",
           "winBackOffers": []

@@ -260,7 +260,7 @@ const Map<String, String> stringsNl = {
   "syncSettingsLabel": "iCloud-synchronisatie",
   "syncItemSettings": "Instellingen",
   "syncScope":
-      "Privacyinstellingen en vervalherinneringen blijven op dit apparaat. Inloggegevens van de beurs synchroniseren apart via de iCloud-sleutelhanger van het systeem.",
+      "Privacyinstellingen en vervalherinneringen blijven op dit apparaat. Inloggegevens van de beurs worden bewaard in de sleutelhanger van het systeem. Synchronisatie tussen apparaten wordt geregeld via de systeeminstellingen voor de iCloud-sleutelhanger, onafhankelijk van deze schakelaar.",
   "syncPrivacyNote":
       "Zonder synchronisatie blijven vermogensgegevens op dit apparaat. De servers van de ontwikkelaar slaan ze niet op.",
   "sortLabel": "Standaard sortering",
@@ -927,6 +927,12 @@ const Map<String, String> stringsNl = {
   "proYearlyDetail": "Wordt jaarlijks verlengd. Gebouwd voor de lange termijn.",
   "proLifetimeDetail": "Eén betaling. Levenslange toegang. Geen verlenging.",
   "proRecommended": "Aanbevolen",
+  "proFreeTrialMonth": "1 maand gratis",
+  "proStartTrial": "Gratis proberen",
+  "proTrialBilling":
+      "1 maand gratis, daarna {price}/maand. Wordt automatisch verlengd.",
+  "proRenewsAt": "Volgende verlenging: {date}",
+  "proAccessUntil": "Toegang tot {date}",
   "proMonthlyBilling": "{price} per maand · Automatische verlenging",
   "proYearlyBilling": "{price} per jaar · Automatische verlenging",
   "proLifetimeBilling": "{price} eenmalig · Geen automatische verlenging",

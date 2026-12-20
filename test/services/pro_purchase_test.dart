@@ -259,7 +259,32 @@ void main() {
         '€12,99',
         r'HK$ 328.00',
       ]);
-      expect(calls.first.arguments, {'legacyCutoff': '2026-11-01T00:00:00Z'});
+      expect(calls.first.arguments, {
+        'legacyCutoff': '2026-11-01T00:00:00Z',
+        'refreshProducts': true,
+      });
+    },
+  );
+
+  test(
+    'failed refresh clears trial advertising while retaining valid paid entitlement',
+    () async {
+      subscribe(const Duration(days: 1));
+      status['willAutoRenew'] = true;
+      final products = status['products'] as List;
+      products[0] = <String, Object?>{
+        ...Map<String, Object?>.from(products.first as Map),
+        'trialMonths': 1,
+        'trialPrice': r'US$0.00',
+      };
+      await service.refresh();
+      expect(service.products.first.hasMonthlyTrial, isTrue);
+      intercept = (_) async => throw PlatformException(code: 'unavailable');
+      await service.refresh();
+      expect(service.products, isEmpty);
+      expect(service.willAutoRenew, isNull);
+      expect(service.isPro, isTrue);
+      expect(service.error, 'proVerificationError');
     },
   );
 

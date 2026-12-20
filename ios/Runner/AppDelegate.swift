@@ -423,6 +423,7 @@ final class ProStore {
   private let lifetime = ProEntitlementPolicy.lifetime
   private var ids: Set<String> { ProEntitlementPolicy.ids }
   private var products: [Product] = []
+  private var productsLoadedAt: Date?
   private var cutoff: Date?
   private var observer: Task<Void, Never>?
   private var channel: FlutterMethodChannel?
@@ -446,6 +447,7 @@ final class ProStore {
       switch call.method {
       case "status":
         let args = call.arguments as? [String: Any]
+        if args?["refreshProducts"] as? Bool == true { productsLoadedAt = nil }
         let formatter = ISO8601DateFormatter()
         let raw = args?["legacyCutoff"] as? String ?? ""
         cutoff = formatter.date(from: raw)
@@ -466,6 +468,7 @@ final class ProStore {
         }
         purchasing = true
         defer { purchasing = false }
+        productsLoadedAt = nil
         let current = await status()
         guard current["legacyVerified"] as? Bool == true else {
           result("unavailable"); return
@@ -475,7 +478,9 @@ final class ProStore {
             (kind == "subscription" && id != lifetime) {
           result("owned"); return
         }
-        guard let product = products.first(where: { $0.id == id }) else {
+        guard let catalog = current["products"] as? [[String: Any]],
+              catalog.contains(where: { $0["id"] as? String == id }),
+              let product = products.first(where: { $0.id == id }) else {
           result("unavailable"); return
         }
         switch try await product.purchase() {
@@ -535,12 +540,26 @@ final class ProStore {
       }
     }
     // 商品目录获取失败时，不得丢弃本地已验证的付费权益。
-    if products.isEmpty, let loaded = try? await Product.products(for: ids) {
-      products = loaded
+    var catalogAvailable = true
+    if productsLoadedAt == nil || now.timeIntervalSince(productsLoadedAt!) >= 60 {
+      if let loaded = try? await Product.products(for: ids) {
+        products = loaded
+        productsLoadedAt = now
+      } else {
+        catalogAvailable = false
+      }
     }
+    var willAutoRenew: Bool?
     if let subscription = products.first(where: { $0.id == monthly || $0.id == yearly })?.subscription,
        let statuses = try? await subscription.status {
-      for state in statuses where state.state == .inGracePeriod {
+      for state in statuses {
+        if case .verified(let transaction) = state.transaction,
+           ids.contains(transaction.productID), transaction.revocationDate == nil,
+           !transaction.isUpgraded, (transaction.expirationDate ?? .distantPast) > now,
+           case .verified(let renewal) = state.renewalInfo {
+          willAutoRenew = renewal.willAutoRenew
+        }
+        guard state.state == .inGracePeriod else { continue }
         guard case .verified(let transaction) = state.transaction,
               ids.contains(transaction.productID), transaction.revocationDate == nil,
               !transaction.isUpgraded,
@@ -554,11 +573,26 @@ final class ProStore {
     }
     kind = ProEntitlementPolicy.kind(legacy: kind == "legacy", lifetime: ownsLifetime,
                                      expiry: expiry, now: now)
+    var catalog: [[String: Any]] = []
+    if catalogAvailable {
+      for product in products {
+        var row: [String: Any] = ["id": product.id, "price": product.displayPrice]
+        if product.id == monthly, let subscription = product.subscription,
+           let offer = subscription.introductoryOffer, offer.paymentMode == .freeTrial,
+           offer.period.unit == .month, offer.period.value == 1, offer.periodCount == 1,
+           await subscription.isEligibleForIntroOffer {
+          row["trialMonths"] = 1
+          row["trialPrice"] = offer.displayPrice
+        }
+        catalog.append(row)
+      }
+    }
     var value: [String: Any] = [
       "kind": kind, "legacyVerified": legacyVerified,
       "appTransactionEnvironment": appTransactionEnvironment,
-      "products": products.map { ["id": $0.id, "price": $0.displayPrice] }
+      "products": catalog
     ]
+    if let willAutoRenew { value["willAutoRenew"] = willAutoRenew }
     if let expiry { value["expiresAt"] = ISO8601DateFormatter().string(from: expiry) }
     return value
   }

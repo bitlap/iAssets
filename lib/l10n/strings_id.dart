@@ -258,7 +258,7 @@ const Map<String, String> stringsId = {
   "syncSettingsLabel": "Sinkronisasi iCloud",
   "syncItemSettings": "Pengaturan",
   "syncScope":
-      "Pengaturan privasi dan pengingat jatuh tempo tetap di perangkat ini. Kredensial bursa disinkronkan secara terpisah melalui Rantai Kunci iCloud sistem.",
+      "Pengaturan privasi dan pengingat jatuh tempo tetap di perangkat ini. Kredensial bursa disimpan di Rantai Kunci sistem. Sinkronisasinya antarperangkat dikendalikan oleh pengaturan Rantai Kunci iCloud sistem, terlepas dari sakelar ini.",
   "syncPrivacyNote":
       "Tanpa sinkronisasi, data aset hanya disimpan di perangkat ini. Server pengembang tidak menyimpannya.",
   "sortLabel": "Penyortiran Bawaan",
@@ -923,6 +923,12 @@ const Map<String, String> stringsId = {
   "proLifetimeDetail":
       "Satu pembayaran. Akses seumur hidup. Tidak ada pembaruan.",
   "proRecommended": "Direkomendasikan",
+  "proFreeTrialMonth": "Gratis 1 bulan",
+  "proStartTrial": "Mulai uji coba gratis",
+  "proTrialBilling":
+      "Gratis 1 bulan, lalu {price}/bulan. Diperpanjang otomatis.",
+  "proRenewsAt": "Perpanjangan berikutnya: {date}",
+  "proAccessUntil": "Akses hingga {date}",
   "proMonthlyBilling": "{price} per bulan · Perpanjangan otomatis",
   "proYearlyBilling": "{price} per tahun · Perpanjangan otomatis",
   "proLifetimeBilling": "{price} sekali · Tidak ada perpanjangan otomatis",

@@ -262,7 +262,7 @@ const Map<String, String> stringsPtPt = {
   "syncSettingsLabel": "Sincronização iCloud",
   "syncItemSettings": "Configurações",
   "syncScope":
-      "As definições de privacidade e os lembretes de vencimento ficam neste dispositivo. As credenciais da plataforma são sincronizadas separadamente pelo Porta-chaves iCloud do sistema.",
+      "As definições de privacidade e os lembretes de vencimento ficam neste dispositivo. As credenciais da plataforma são guardadas no Porta-chaves do sistema. A sincronização entre dispositivos é controlada pelas definições do Porta-chaves iCloud do sistema, independentemente deste interruptor.",
   "syncPrivacyNote":
       "Sem sincronização, os dados de ativos ficam neste dispositivo. Os servidores do programador não os armazenam.",
   "sortLabel": "Classificação padrão",
@@ -930,6 +930,11 @@ const Map<String, String> stringsPtPt = {
   "proYearlyDetail": "Renova anualmente. Construído para o longo prazo.",
   "proLifetimeDetail": "Um pagamento. Acesso vitalício. Sem renovação.",
   "proRecommended": "Recomendado",
+  "proFreeTrialMonth": "1 mês grátis",
+  "proStartTrial": "Iniciar período grátis",
+  "proTrialBilling": "1 mês grátis, depois {price}/mês. Renovação automática.",
+  "proRenewsAt": "Próxima renovação: {date}",
+  "proAccessUntil": "Acesso até {date}",
   "proMonthlyBilling": "{price} por mês · Renovação automática",
   "proYearlyBilling": "{price} por ano · Renovação automática",
   "proLifetimeBilling": "{price} uma vez · Sem renovação automática",

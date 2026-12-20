@@ -258,7 +258,7 @@ const Map<String, String> stringsFi = {
   "syncSettingsLabel": "iCloud synkronointi",
   "syncItemSettings": "Asetukset",
   "syncScope":
-      "Tietosuoja-asetukset ja erääntymismuistutukset pysyvät tällä laitteella. Pörssin tunnistetiedot synkronoituvat erikseen järjestelmän iCloud-avainnipun kautta.",
+      "Tietosuoja-asetukset ja erääntymismuistutukset pysyvät tällä laitteella. Pörssin tunnistetiedot tallennetaan järjestelmän avainnippuun. Niiden synkronointia laitteiden välillä ohjaavat järjestelmän iCloud-avainnipun asetukset tästä kytkimestä riippumatta.",
   "syncPrivacyNote":
       "Ilman synkronointia varallisuustiedot säilyvät vain tässä laitteessa. Kehittäjän palvelimet eivät tallenna niitä.",
   "sortLabel": "Oletuslajittelu",
@@ -919,6 +919,12 @@ const Map<String, String> stringsFi = {
   "proYearlyDetail": "Uusitaan vuosittain. Rakennettu pitkäkestoiseksi.",
   "proLifetimeDetail": "Yksi maksu. Elinikäinen pääsy. Ei uusimista.",
   "proRecommended": "Suositeltava",
+  "proFreeTrialMonth": "1 kuukausi ilmaiseksi",
+  "proStartTrial": "Aloita ilmainen kokeilu",
+  "proTrialBilling":
+      "1 kuukausi ilmaiseksi, sitten {price}/kuukausi. Uusiutuu automaattisesti.",
+  "proRenewsAt": "Seuraava uusiminen: {date}",
+  "proAccessUntil": "Käyttöoikeus päättyy {date}",
   "proMonthlyBilling": "{price} kuukaudessa · Automaattinen uusiutuminen",
   "proYearlyBilling": "{price} vuodessa · Automaattinen uusiutuminen",
   "proLifetimeBilling": "{price} kerran · Ei automaattista uusimista",

@@ -258,7 +258,7 @@ const Map<String, String> stringsTr = {
   "syncSettingsLabel": "iCloud senkronizasyonu",
   "syncItemSettings": "Ayarlar",
   "syncScope":
-      "Gizlilik ayarları ve vade hatırlatmaları bu aygıtta kalır. Borsa kimlik bilgileri sistemin iCloud Anahtar Zinciri üzerinden ayrı olarak eşzamanlanır.",
+      "Gizlilik ayarları ve vade hatırlatmaları bu aygıtta kalır. Borsa kimlik bilgileri sistemin Anahtar Zinciri’nde saklanır. Aygıtlar arasında eşzamanlanıp eşzamanlanmayacakları bu anahtardan bağımsız olarak sistemin iCloud Anahtar Zinciri ayarlarıyla kontrol edilir.",
   "syncPrivacyNote":
       "Senkronizasyon kapalıyken varlık verileri yalnızca bu cihazda kalır. Geliştiricinin sunucuları bunları saklamaz.",
   "sortLabel": "Varsayılan Sıralama",
@@ -921,6 +921,12 @@ const Map<String, String> stringsTr = {
   "proYearlyDetail": "Her yıl yenilenir. Uzun vadeli olarak tasarlandı.",
   "proLifetimeDetail": "Bir ödeme. Ömür boyu erişim. Yenileme yok.",
   "proRecommended": "Önerilen",
+  "proFreeTrialMonth": "1 ay ücretsiz",
+  "proStartTrial": "Ücretsiz denemeyi başlat",
+  "proTrialBilling":
+      "1 ay ücretsiz, ardından aylık {price}. Otomatik yenilenir.",
+  "proRenewsAt": "Sonraki yenileme: {date}",
+  "proAccessUntil": "Erişim bitişi: {date}",
   "proMonthlyBilling": "Ayda {price} · Otomatik yenileniyor",
   "proYearlyBilling": "Yıllık {price} · Otomatik yenileniyor",
   "proLifetimeBilling": "{price} bir kez · Otomatik yenileme yok",

@@ -32,6 +32,20 @@
 
 年付为购买页默认选择。买断一次付款、不自动续期；已订阅用户购买买断后，原订阅不会自动取消，需通过“管理订阅”自行处理。已验证的永久 Pro 用户不会再次看到购买方案。
 
+## 月付试用与续费说明
+
+购买页以 Apple 返回的当地价格为准。月付只有在 StoreKit 同时返回 **免费 1 个月** 的介绍优惠、并确认当前 Apple 账户符合资格时，才显示免费价格、「开始免费试用」和试用后的每月自动续费金额。没有试用、已经用过同组介绍优惠或资格无法确认时，只显示正常月付。一个月按 Apple 的订阅周期计算，不用固定 30 天推算。
+
+月付和年付在同一个订阅组，Apple 账户在该组内只能使用一次介绍优惠。试用期结束后按当地月费自动续订，除非提前取消。恢复购买不会重新获得试用；试用不会改变老用户永久 Pro 或已买断的权益。
+
+已订阅用户的有效期取自验证后的交易；确认会自动续费时显示「下次续费」，已取消或无法确认续费状态时显示「有效期至」。时间按 App 语言排版、转换为设备本地时区。这里是页面提示，不增加本机通知权限或自动通知。
+
+商品在打开购买页、恢复前台及购买前刷新，避免一直使用会话初次读取的试用信息。商品查询失败时禁用新购买，不丢弃尚有效的已验证权益。年付和永久买断维持原价与现有购买方式，不增加限时优惠、原价划线、营销倒计时或优惠配置文件。
+
+试用必须先在 App Store Connect 为月付创建 `FREE_TRIAL`、`ONE_MONTH`、1 个周期的介绍优惠；App 不自行赠送本地权益。配置仅覆盖商品已可售地区，不扩大 App 发行地区，也不改动固定老用户分界时间。后台设置和回读结果另记实施证据。
+
+依据：[Apple 介绍优惠设置](https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-introductory-offers-for-auto-renewable-subscriptions/)、[StoreKit 介绍优惠资格](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/iseligibleforintrooffer)。
+
 ## 老用户永久 Pro
 
 `PRO_LEGACY_CUTOFF` 是引入 Pro 时确定的固定 UTC 资格分界时间，随构建通过 `--dart-define` 传入。Apple 验证通过的生产环境 `AppTransaction.originalPurchaseDate` 早于该时间时，用户自动获得永久 Pro；等于或晚于该时间按新用户处理。

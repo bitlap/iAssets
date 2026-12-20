@@ -259,7 +259,7 @@ const Map<String, String> stringsSv = {
   "syncSettingsLabel": "iCloud synk",
   "syncItemSettings": "Inställningar",
   "syncScope":
-      "Integritetsinställningar och förfallopåminnelser stannar på den här enheten. Börsens inloggningsuppgifter synkas separat via systemets iCloud-nyckelring.",
+      "Integritetsinställningar och förfallopåminnelser stannar på den här enheten. Börsens inloggningsuppgifter sparas i systemets nyckelring. Synkronisering mellan enheter styrs av systemets inställningar för iCloud-nyckelring, oberoende av det här reglaget.",
   "syncPrivacyNote":
       "Utan synkronisering finns tillgångsdata bara på den här enheten. Utvecklarens servrar lagrar dem inte.",
   "sortLabel": "Standardsortering",
@@ -923,6 +923,12 @@ const Map<String, String> stringsSv = {
   "proYearlyDetail": "Förnyas årligen. Byggd för lång sikt.",
   "proLifetimeDetail": "En betalning. Livstidsåtkomst. Ingen förnyelse.",
   "proRecommended": "Rekommenderas",
+  "proFreeTrialMonth": "1 månad gratis",
+  "proStartTrial": "Starta gratis provperiod",
+  "proTrialBilling":
+      "1 månad gratis, därefter {price}/månad. Förnyas automatiskt.",
+  "proRenewsAt": "Nästa förnyelse: {date}",
+  "proAccessUntil": "Tillgång till {date}",
   "proMonthlyBilling": "{price} per månad · Automatisk förnyelse",
   "proYearlyBilling": "{price} per år · Automatisk förnyelse",
   "proLifetimeBilling": "{price} en gång · Ingen automatisk förnyelse",
