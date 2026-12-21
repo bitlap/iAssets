@@ -4,8 +4,11 @@
 <p align="center">看持仓，记股息，汇总多币种资产。</p>
 <p align="center"><a href="https://bitlap.org/iAssets/zh-hans/">官网</a> · <a href="docs/README.md">文档</a> · <a href="https://github.com/bitlap/iAssets/releases">版本说明</a> · <a href="https://github.com/bitlap/iAssets/issues">反馈</a></p>
 <p align="center">
-  <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=CI" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-blue.svg" alt="BSD 3-Clause License"></a>
+  <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="GitHub 最新正式版本"></a>
+  <a href="#使用与开发"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="最低支持 iOS 16"></a>
+  <a href="docs/android-testing.md"><img src="https://img.shields.io/badge/Android-7.0%2B_%E5%86%85%E6%B5%8B-3DDC84.svg" alt="Android 7.0 及以上内测"></a>
+  <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=%E6%9E%84%E5%BB%BA%E6%A3%80%E6%9F%A5" alt="主分支 CI 状态"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-BSD--3--Clause-blue.svg" alt="BSD 3-Clause 许可证"></a>
 </p>
 
 iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理 App，集中查看股票、股息、存款与多币种资产。
@@ -17,12 +20,13 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 
 测试版无需购买。Android 尚未上架 Google Play；App Store 正式版在中国大陆以外地区提供。
 
-## 核心功能
+## 主要功能
 
-- **多账户持仓**：按账户记录股票成本、股息与平仓历史。
-- **收入分析**：股息与利息日历、年度贡献、同比和月度复盘。
-- **多币种资产**：管理现金、存款与自定义资产，查看分布和到期提醒。
-- **币安只读**：查看现货、合约与带单资产，不执行交易或转账。
+- **追踪股票持仓**　同一只股票可分[交易账户](docs/trading-accounts.md)记录成本、股息和平仓历史。可校正股数与成本，查看盈亏曲线和[公司行动](docs/corporate-actions.md)。平仓后仍可回看交易、股息和盈亏，重新开仓单独记账。
+- **查看收入日历**　在[收入日历](docs/dividend-analysis.md)按时间和收入类型筛选待核对项，分账户登记股息，试算存款到期可用资金。查看持股数量、每股派息和定期利息变化对同比收入的影响。
+- **只读查看币安资产**　查看现货、合约和带单资产。iOS 可通过系统 iCloud 钥匙串同步凭证；Android 凭证在本机加密保存，JSON 导出均不包含凭证。App 不执行交易或转账。
+- **管理现金与存款**　记录现金、存款、理财和自定义资产，可选填[银行、钱包或证券标识](docs/asset-categories.md#银行钱包或证券)。查看[定期月均收益与到期利息](docs/asset-categories.md#定期收益)。允许通知后，[到期提醒](docs/asset-categories.md#到期提醒)默认在到期前 3 天上午 9 点发送，自动转存的存款默认不提醒。
+- **查看币种分布**　按[币种](docs/asset-categories.md#币种分布)查看资产明细，试算汇率变动对总额的影响。试算结果不计入收益。
 
 数据保存在本地，支持生物识别、桌面组件和深浅主题。iOS 可选 iCloud 同步；Android 云同步暂未开放。
 
