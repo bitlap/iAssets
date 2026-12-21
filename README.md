@@ -31,17 +31,15 @@ iAssets is an open-source personal asset tracker for iPhone, iPad, Android phone
 - **Manage cash and deposits** — Track cash, deposits, investment products and custom categories. Optionally label each asset with a bank, wallet or securities firm. Review [monthly and maturity interest](docs/asset-categories.md#定期收益) and set [maturity reminders](docs/asset-categories.md#到期提醒). With notifications enabled, the default is 9 am three days before maturity. Auto-renewing deposits are excluded by default.
 - **Explore currency exposure** — See [assets by currency](docs/asset-categories.md#币种分布) and estimate how an exchange rate change would affect the total. This estimate does not count as investment income.
 
-Data is stored locally. iOS offers optional iCloud sync, Face ID / Touch ID and Home Screen / Lock Screen widgets. Android supports system biometrics, local credential encryption and Home Screen widgets; Google Drive sync is awaiting cloud configuration. Both share amount hiding, light and dark themes, and responsive phone/tablet layouts.
+Data stays on your device. Both platforms support biometrics, Home Screen widgets, hidden amounts, light and dark themes, and phone/tablet layouts. iOS offers optional iCloud sync; Android cloud sync is not available yet.
 
-Update all devices before [syncing](docs/sync-storage.md). Restoring [backups with closed positions](docs/sync-storage.md#旧版与备份) requires version 3.1.0 or later.
+Update all devices before [syncing, restoring or using multiple accounts](docs/sync-storage.md). Older versions cannot import format 4 backups; backups with closed positions require 3.1.0 or later.
 
-Update all synced devices before assigning trading accounts. Older builds cannot import format 4 backups.
+The free plan supports 3 open stock positions across accounts, 3 categories containing assets and 3 entries per category. [Pro](docs/pro.md) adds higher limits, crypto and import/export; see the guide for subscriptions and trials. Android testing requires no purchase. The App Store version is available outside mainland China.
 
-The store app's free plan supports 3 open stock positions across accounts, 3 categories containing assets, and 3 assets per category. Pro unlocks unlimited entries, crypto, import/export and custom stocks. Eligible Apple accounts can try the monthly plan free for 1 month, then renew automatically at the local monthly price. The separate Android test APK includes test Pro. See [Pro details](docs/pro.md). The App Store version is available outside mainland China.
+Quotes may be delayed. Record dividends and sale proceeds manually. Holdings P&L excludes dividends and closed positions; see the [analysis guide](docs/dividend-analysis.md).
 
-Quotes, exchange rates and corporate action announcements may be delayed or missing. Confirm stock splits and reverse splits before applying them. Record dividend payments manually. Holdings P&L excludes dividends and fully closed positions. If you keep the proceeds of a sale, add them as a separate cash asset. See [analysis and data sources](docs/dividend-analysis.md).
-
-Try the [demo portfolio](docs/first-use.md) to practice recording trades, dividends and deposits. You can clear the demo without affecting your own records and reopen the guide from Settings.
+Start with the [demo portfolio](docs/first-use.md) without affecting your own records.
 
 ## Screenshots
 
