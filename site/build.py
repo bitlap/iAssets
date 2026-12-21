@@ -93,9 +93,9 @@ def product(root, prefix, text):
         src = f'{root}media/{prefix}-light-{scene}.webp'
         image = f'<img {loading} width="1206" height="2622" alt="{text[scene]}" src="{src}">'
         if eager:
-            return f'<div class="device" data-ios="{src}" data-android="{root}media/android-{prefix}-light-{scene}.png">{image}</div>'
+            return f'<div class="device" data-ios="{src}" data-ipad="{root}media/ipad-{prefix}-light-{scene}.webp" data-android="{root}media/android-{prefix}-light-{scene}.png" data-androidtablet="{root}media/android-tablet-{prefix}-light-{scene}.png">{image}</div>'
         label = f"{text['enlarge']} · {text[scene]}"
-        return f'<a class="device" data-ios="{src}" data-android="{root}media/android-{prefix}-light-{scene}.png" href="{src}" aria-label="{label}" title="{label}">{image}</a>'
+        return f'<a class="device" data-ios="{src}" data-ipad="{root}media/ipad-{prefix}-light-{scene}.webp" data-android="{root}media/android-{prefix}-light-{scene}.png" data-androidtablet="{root}media/android-tablet-{prefix}-light-{scene}.png" href="{src}" aria-label="{label}" title="{label}">{image}</a>'
 
     features = ''
     for i, (scene, icon) in enumerate(ICONS.items()):
@@ -107,7 +107,7 @@ def product(root, prefix, text):
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
     android = f'<a class="download android-download" data-label="{text["android.apk"]}" href="{REPO}/actions/workflows/android.yml?query=branch%3Amaster">{text["android.button"]}</a>'
     ios_test = f'<a class="download ios-test" href="{TESTFLIGHT}">{text["ios.test"]}</a>'
-    downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
+    downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small><small>{text["ios.test.info"]}</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
       <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text['android.info']}</small><small class="store-pending">{text['android.store.pending']}</small></div>{android}</article></div>
       <div class="android-status" data-pending="{text['android.pending']}" data-fallback="{text['android.fallback']}">{text['android.fallback']}</div>
       <a class="release-notes" href="{REPO}/releases">{text['release.notes']} ↗</a>'''
@@ -129,9 +129,12 @@ def product(root, prefix, text):
       </div>
       <small>iOS · {text['plans']}</small>
     </div>
-    <div class="preview"><div class="platform-switch" role="group" aria-label="{text['preview.platform']}"><button type="button" data-platform="ios" aria-pressed="true">iOS</button><button type="button" data-platform="android" aria-pressed="false">Android · {text['beta']}</button></div>
-    <div class="art">{screen('stocks', True)}{screen('analysis-annual', True)}</div>
-    <a class="tablet-link" data-ios="{REPO}/blob/master/docs/images/ipad-air-13/{prefix}-light-analysis-annual.webp" data-android="{REPO}/blob/master/docs/images/android-beta/tablet/{prefix}-light-analysis-annual.png" href="{REPO}/blob/master/docs/images/ipad-air-13/{prefix}-light-analysis-annual.webp">{text['preview.tablet']}</a></div>
+    <div class="preview"><div class="platform-switch" role="tablist" aria-label="{text['preview.platform']}"><button type="button" role="tab" id="preview-ios" data-platform="ios" aria-controls="device-options" aria-selected="true">iOS</button><button type="button" role="tab" id="preview-android" data-platform="android" aria-controls="device-options" aria-selected="false" tabindex="-1">Android · {text['beta']}</button></div>
+    <div id="device-options" role="tabpanel" aria-labelledby="preview-ios">
+      <div class="device-switch" data-device-group="ios" role="tablist" aria-label="{text['preview.device']}"><button type="button" role="tab" id="device-ios" data-device="ios" aria-controls="preview-panel" aria-selected="true">iPhone</button><button type="button" role="tab" id="device-ipad" data-device="ipad" aria-controls="preview-panel" aria-selected="false" tabindex="-1">iPad</button></div>
+      <div class="device-switch" data-device-group="android" role="tablist" aria-label="{text['preview.device']}" hidden><button type="button" role="tab" id="device-android" data-device="android" aria-controls="preview-panel" aria-selected="true">{text['preview.phone']}</button><button type="button" role="tab" id="device-androidtablet" data-device="androidtablet" aria-controls="preview-panel" aria-selected="false" tabindex="-1">{text['preview.android.tablet']}</button></div>
+      <div class="art" id="preview-panel" role="tabpanel" aria-labelledby="device-ios">{screen('stocks', True)}{screen('analysis-annual', True)}</div>
+    </div></div>
   </section>
   <section class="workflow" aria-labelledby="workflow-title">
     <div class="section-heading"><div><div class="eyebrow">{text['workflow.eyebrow']}</div>
@@ -142,13 +145,13 @@ def product(root, prefix, text):
   <section class="tablet-feature" aria-labelledby="ipad-title">
     <svg class="ipad-icon" viewBox="0 0 80 64" aria-hidden="true"><rect x="2" y="2" width="76" height="60" rx="8"/><path d="M9 10H71V54H9Z M35 10V54 M15 19H28 M15 27H28 M42 19H64 M42 27H64 M42 35H60"/></svg>
     <div><div class="eyebrow">iPad</div><h2 id="ipad-title">{text['ipad.title']}</h2><p>{text['ipad.info']}</p></div>
-    <a class="ipad-feature-link" href="{REPO}/blob/master/docs/images/ipad-air-13/{prefix}-light-analysis-annual.webp">{text['ipad.preview']} ↗</a>
+    <button type="button" class="ipad-feature-link" data-preview-ipad>{text['ipad.preview']} ↑</button>
   </section>
   <section class="tour"><h2>{text['tour']}</h2>
     <div class="showcase">{features}</div>
   </section>
   <section class="closing"><div class="closing-platforms">
-    <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div></div>
+    <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div><small>{text["ios.test.info"]}</small></div>
     <div class="closing-platform"><h3>Android <span class="badge">{text['beta']}</span></h3><div class="closing-downloads">{android}</div><small>{text['android.store.pending']}</small></div>
     </div><small>{text['availability']}</small></section>'''
 
@@ -169,12 +172,11 @@ def build(base):
     shutil.copyfile(HERE / 'platform.mjs', OUT / 'platform.mjs')
     android_manifest = json.loads((ROOT / 'docs/images/android-beta/manifest.json').read_text())
     for image in android_manifest['files']:
-        if image['device'] != 'phone':
-            continue
         data = (ROOT / image['path']).read_bytes()
         if hashlib.sha256(data).hexdigest() != image['sha256']:
             raise ValueError(image['path'])
-        (media / ('android-' + Path(image['path']).name)).write_bytes(data)
+        label = 'android-' if image['device'] == 'phone' else 'android-tablet-'
+        (media / (label + Path(image['path']).name)).write_bytes(data)
     shutil.copyfile(ROOT / 'ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_60@2x.png', media / 'icon.png')
     manifest = json.loads((ROOT / 'docs/images/manifest.json').read_text())
     hashes = {r['path']: r['webpSha256'] for r in manifest['files']}
@@ -187,6 +189,11 @@ def build(base):
             if hashlib.sha256(data).hexdigest() != hashes[path]:
                 raise ValueError(path)
             (media / filename).write_bytes(data)
+            ipad_path = 'docs/images/ipad-air-13/' + filename
+            ipad_data = (ROOT / ipad_path).read_bytes()
+            if hashlib.sha256(ipad_data).hexdigest() != hashes[ipad_path]:
+                raise ValueError(ipad_path)
+            (media / ('ipad-' + filename)).write_bytes(ipad_data)
         text = {r['key']: escape(r[lang]) for r in rows}
         for section in ('', 'privacy/'):
             page = OUT / section / folder / 'index.html'
