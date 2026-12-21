@@ -84,10 +84,11 @@ class StockDataManager {
   /// 拉取行情
   static Future<Map<String, StockQuote?>> fetchQuotes(
     StockQuoteService quoteService,
-    List<StockModel> stocks,
-  ) async {
+    List<StockModel> stocks, {
+    bool force = false,
+  }) async {
     final searchResults = buildSearchResults(stocks);
-    return await quoteService.getStockQuotesBatch(searchResults);
+    return await quoteService.getStockQuotesBatch(searchResults, force: force);
   }
 
   // Keep partial quotes for the list, but never mix them into a new chart point.
@@ -121,6 +122,7 @@ class StockDataManager {
     Map<String, List<OperationRecord>> operationRecords,
     Map<String, List<DividendRecord>> dividendRecords, {
     StockNameService? nameService,
+    bool forceQuotes = false,
     void Function(bool)? onSampleReady,
     bool Function()? isCurrent,
   }) async {
@@ -130,7 +132,7 @@ class StockDataManager {
     final namesFuture = names
         .fillMissing(stocks)
         .catchError((Object _, StackTrace _) => stocks);
-    final quotes = await fetchQuotes(quoteService, stocks);
+    final quotes = await fetchQuotes(quoteService, stocks, force: forceQuotes);
     final named = await namesFuture.timeout(
       StockNameService.maxWaitAfterQuotes,
       onTimeout: () => names.applyCachedNames(stocks),
