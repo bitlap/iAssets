@@ -1151,22 +1151,20 @@ class AnalysisPageState extends State<AnalysisPage>
     child: _panel(_termRow(term)),
   );
 
+  Widget _depositIcon() => Container(
+    width: 40,
+    height: 40,
+    decoration: BoxDecoration(
+      color: AssetStyle.deposit.withValues(alpha: .12),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Icon(Icons.savings_outlined, size: 22, color: AssetStyle.deposit),
+  );
+
   Widget _termRow(DepositTerm term, {bool review = false}) {
     final deposit = term.deposit;
     return _incomeRow(
-      icon: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: AssetStyle.deposit.withValues(alpha: .12),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Icon(
-          Icons.savings_outlined,
-          size: 22,
-          color: AssetStyle.deposit,
-        ),
-      ),
+      icon: _depositIcon(),
       title: deposit.name.isEmpty ? L10n.t('timeDeposit') : deposit.name,
       date: review
           ? "${L10n.t('incomeMaturity')} ${AppDateTime.date(term.date)}"

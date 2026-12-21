@@ -838,11 +838,7 @@ extension _ChangeDetails on AnalysisPageState {
                     child: Row(
                       spacing: 8,
                       children: [
-                        Icon(
-                          Icons.savings_outlined,
-                          size: 24,
-                          color: AppColors.textSecondary,
-                        ),
+                        _depositIcon(),
                         Expanded(
                           child: Text(
                             d.deposit.name.isEmpty
