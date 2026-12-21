@@ -56,6 +56,8 @@ These screenshots show the 3.3.0 beta on an iPhone simulator in light mode with 
 
 Use macOS, Xcode and a compatible Flutter SDK. The toolchain is Flutter 3.50.3 with its bundled Dart 3.14.3, and Xcode 27.3 with the iOS 27.3 SDK. The app requires iOS 16 or later.
 
+Android adaptation code supports phone and tablet debug builds with JDK 21 and Android SDK 36 (minimum API 24). Google Play distribution is not available yet. See the [Android development guide](docs/android.md) for platform boundaries, Google Drive and billing configuration, signing and screenshots.
+
 ```bash
 git clone https://github.com/bitlap/iAssets.git
 cd iAssets

@@ -57,6 +57,8 @@ iAssets 是面向 iPhone 和 iPad 的开源个人资产管理 App。把股票与
 
 使用 macOS、Xcode 27.3 / iOS 27.3 SDK，以及 Flutter 3.50.3 和其自带的 Dart 3.14.3。App 最低支持 iOS 16。
 
+Android 适配代码支持手机和平板调试，使用 JDK 21 与 Android SDK 36，最低 API 24；Google Play 尚未开放发行。平台拆分、Google Drive／购买服务配置、签名及截图步骤见 [Android 开发说明](docs/android.md)。
+
 ```bash
 git clone https://github.com/bitlap/iAssets.git
 cd iAssets

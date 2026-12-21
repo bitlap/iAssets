@@ -236,15 +236,17 @@ class GoogleDriveBackend implements CloudBackend {
     );
     await _guard(account);
     final id = (jsonDecode(uploaded.body) as Map)['id'] as String;
-    if (!RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(id))
+    if (!RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(id)) {
       throw const FormatException('Invalid Drive id');
+    }
     final confirmed = await _request(
       'GET',
       Uri.https('www.googleapis.com', '/drive/v3/files/$id', {'alt': 'media'}),
       account: account,
     );
-    if (sha256.convert(confirmed.bodyBytes).toString() != digest)
+    if (sha256.convert(confirmed.bodyBytes).toString() != digest) {
       throw const FormatException('Incomplete Drive upload');
+    }
     final leaf = '$id.json';
     final local = File('${root.path}/$name.replicas/$leaf');
     await local.parent.create(recursive: true);
@@ -257,8 +259,9 @@ class GoogleDriveBackend implements CloudBackend {
     for (final key in _owners.keys.toList()) {
       if (_owners[key] != device ||
           !key.startsWith('$name/') ||
-          key == '$name/$leaf')
+          key == '$name/$leaf') {
         continue;
+      }
       try {
         final old = File(
           '${root.path}/$name.replicas/${key.substring(name.length + 1)}',
@@ -274,8 +277,9 @@ class GoogleDriveBackend implements CloudBackend {
         if (storageFingerprint(
               current.merge(previous).toJson(includePending: false),
             ) !=
-            storageFingerprint(current.toJson(includePending: false)))
+            storageFingerprint(current.toJson(includePending: false))) {
           continue;
+        }
         await _request(
           'DELETE',
           Uri.https('www.googleapis.com', '/drive/v3/files/${_remote[key]}'),
