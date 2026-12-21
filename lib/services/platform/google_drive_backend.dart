@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import '../serde/replicated_document.dart';
+import '../serde/storage_file_lock.dart';
 import 'cloud_backend.dart';
 import 'google_session.dart';
 
@@ -34,7 +35,6 @@ class GoogleDriveBackend implements CloudBackend {
   final Map<String, String> _remote = {};
   final Map<String, String> _owners = {};
   final Set<String> _knownContents = {};
-  static const _device = MethodChannel('org.bitlap.assets/device');
 
   @override
   Future<void> connect() => _session.connect();
@@ -182,9 +182,29 @@ class GoogleDriveBackend implements CloudBackend {
 
   @override
   Future<String> deviceIdentity() async {
-    final id = await _device.invokeMethod<String>('identity');
-    if (id == null) throw PlatformException(code: 'cloud_identity');
-    return id;
+    // Workmanager 的后台引擎没有 MainActivity；身份不能依赖前台通道。
+    final directory = await _supportDirectory();
+    await directory.create(recursive: true);
+    final lock = await StorageFileLock.acquire(
+      '${directory.path}/drive-device.lock',
+    );
+    try {
+      final file = File('${directory.path}/drive-device-id');
+      if (await file.exists()) {
+        final id = await file.readAsString();
+        if (!RegExp(r'^[a-zA-Z0-9_-]{16,128}$').hasMatch(id)) {
+          throw PlatformException(code: 'cloud_identity');
+        }
+        return id;
+      }
+      final id = newStorageId();
+      final pending = File('${file.path}.tmp');
+      await pending.writeAsString(id, flush: true);
+      await pending.rename(file.path);
+      return id;
+    } finally {
+      lock.close();
+    }
   }
 
   @override

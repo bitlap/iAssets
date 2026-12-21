@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:assets/services/platform/google_drive_backend.dart';
 import 'package:assets/services/platform/google_session.dart';
+import 'package:assets/services/serde/replicated_document.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,6 +55,93 @@ void main() {
     200,
     headers: {'content-type': 'application/json'},
   );
+
+  test(
+    'foreground and background instances share one durable device identity',
+    () async {
+      final first = GoogleDriveBackend(
+        session: session,
+        supportDirectory: () async => directory,
+      );
+      final second = GoogleDriveBackend(
+        session: session,
+        supportDirectory: () async => directory,
+      );
+      final values = await Future.wait([
+        first.deviceIdentity(),
+        second.deviceIdentity(),
+      ]);
+      expect(values.first, values.last);
+      expect(values.first, isNotEmpty);
+      expect(await first.deviceIdentity(), values.first);
+    },
+  );
+
+  test('compaction preserves concurrent versions and other devices after read-back', () async {
+    String snapshot(String device, int clock, int value) => jsonEncode({
+      'format': 1,
+      'payload': ReplicatedDocument(
+        records: {
+          'record': [
+            RecordVersion({device: clock}, value),
+          ],
+        },
+      ).toJson(includePending: false),
+    });
+    final fresh = snapshot('device-a', 2, 20);
+    final bodies = {
+      'old-a': snapshot('device-a', 1, 10),
+      'concurrent': snapshot('device-b', 1, 30),
+      'other-device': snapshot('device-a', 1, 10),
+    };
+    final removed = <String>[];
+    final cloud = GoogleDriveBackend(
+      session: session,
+      supportDirectory: () async => directory,
+      client: MockClient((request) async {
+        final id = request.url.pathSegments.last;
+        if (request.method == 'DELETE') {
+          removed.add(id);
+          return http.Response('', 204);
+        }
+        if (request.method == 'POST') {
+          bodies['new'] = fresh;
+          return json({'id': 'new'});
+        }
+        if (request.url.queryParameters['alt'] == 'media')
+          return http.Response(bodies[id]!, 200);
+        return json({
+          'files': [
+            for (final e in bodies.entries)
+              {
+                'id': e.key,
+                'appProperties': {
+                  'name': name,
+                  'device': e.key == 'other-device' ? 'device-b' : 'device-a',
+                  'digest': sha256.convert(utf8.encode(e.value)).toString(),
+                },
+              },
+          ],
+        });
+      }),
+    );
+    await cloud.container();
+    await cloud.prepare();
+    await cloud.writeReplica(name, 'device-a', fresh, 'google:account-a');
+    expect(removed, ['old-a']);
+    expect(
+      await cloud.readReplica(name, 'concurrent.json', 'google:account-a'),
+      bodies['concurrent'],
+    );
+    expect(
+      await cloud.readReplica(name, 'other-device.json', 'google:account-a'),
+      bodies['other-device'],
+    );
+    expect(
+      await cloud.readReplica(name, 'new.json', 'google:account-a'),
+      fresh,
+    );
+  });
 
   test(
     'paginated snapshots remain independent and unchanged data is not uploaded',

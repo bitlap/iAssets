@@ -7,6 +7,7 @@ import 'package:integration_test/integration_test.dart';
 
 import 'package:assets/main.dart' as app;
 import 'package:assets/services/serde/storage_file_lock.dart';
+import 'package:assets/services/platform/google_drive_backend.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -20,7 +21,6 @@ void main() {
       const credentials = MethodChannel('org.bitlap.assets/crypto-storage');
       const reminders = MethodChannel('org.bitlap.assets/deposit-reminders');
       const widget = MethodChannel('org.bitlap.assets/widget-snapshot');
-      const device = MethodChannel('org.bitlap.assets/device');
       const id = 'android-platform-test-credential';
       final before = await privacy.invokeMapMethod<String, bool>('read');
       try {
@@ -42,9 +42,10 @@ void main() {
           (await credentials.invokeMethod<String>('readConnections'))!,
         ) as List;
         expect(values.where((row) => row['id'] == id), hasLength(1));
-        final identity = await device.invokeMethod<String>('identity');
+        final device = GoogleDriveBackend();
+        final identity = await device.deviceIdentity();
         expect(identity, isNotEmpty);
-        expect(await device.invokeMethod<String>('identity'), identity);
+        expect(await device.deviceIdentity(), identity);
         await reminders.invokeMethod<void>(
           'write',
           jsonEncode({

@@ -28,15 +28,6 @@ class MainActivity : FlutterFragmentActivity() {
         MethodChannel(messenger, "org.bitlap.assets/deposit-reminders").setMethodCallHandler { call, result ->
             reminders!!.handle(call, result)
         }
-        MethodChannel(messenger, "org.bitlap.assets/device").setMethodCallHandler { call, result ->
-            if (call.method != "identity") result.notImplemented()
-            else {
-                val prefs = getSharedPreferences("device-identity", MODE_PRIVATE)
-                val id = prefs.getString("id", null) ?: java.util.UUID.randomUUID().toString()
-                if (prefs.edit().putString("id", id).commit()) result.success(id)
-                else result.error("storage", null, null)
-            }
-        }
         MethodChannel(messenger, "org.bitlap.assets/widget-snapshot").setMethodCallHandler { call, result ->
             if (call.method != "publish") result.notImplemented()
             else try {
