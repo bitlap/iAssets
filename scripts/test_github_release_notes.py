@@ -51,6 +51,27 @@ class GitHubReleaseNotesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'version heading'):
             renderer.render('2.2.0')
 
+    def test_android_section_roundtrip_and_duplicate_protection(self):
+        (renderer.ROOT / 'changelog/android-test.md').write_text(
+            '## 简体中文\n\n- **测试**\n\n## 繁體中文\n\n- **測試**\n\n## English\n\n- **Test**\n')
+        state = {'version': '3.3.0', 'build': '100010', 'sourceSHA': 'a' * 40,
+                 'sha256': 'b' * 64, 'size': 10, 'runID': 123,
+                 'apk': 'iAssets-3.3.0-internal-100010-aaaaaaaaaaaa.apk'}
+        base = renderer.render('2.2.0')
+        draft = renderer.compose(base, '3.3.0', state, True)
+        self.assertEqual(renderer.split_android(draft), (base.strip(), state))
+        self.assertEqual(draft.count('## Android 测试版 / Android test build'), 1)
+        self.assertIn('草稿', draft)
+        public = renderer.compose(draft, '3.3.0', state, False)
+        self.assertIn('/releases/download/v3.3.0/', public)
+        self.assertEqual(renderer.split_android(public)[0], base.strip())
+        for invalid in [draft + draft, renderer.ANDROID_START, renderer.ANDROID_END]:
+            with self.assertRaises(ValueError):
+                renderer.split_android(invalid)
+        with self.assertRaises(ValueError):
+            renderer.compose(base, '3.4.0', state)
+        self.assertNotIn('Android 测试版', renderer.compose(base, '3.2.0'))
+
 
 if __name__ == '__main__':
     unittest.main()

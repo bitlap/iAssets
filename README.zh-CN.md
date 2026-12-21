@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://bitlap.org/iAssets/zh-hans/">官网</a> ·
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">App Store 下载</a> ·
-  <a href="https://github.com/bitlap/iAssets/releases">Android 内测 APK</a> ·
+  <a href="docs/android-testing.md">Android 内测 APK</a> ·
   <a href="changelog/3.3.0.md">3.3.0 内测更新日志</a> ·
   <a href="docs/README.md">使用与开发文档</a> ·
   <a href="https://github.com/bitlap/iAssets/issues">反馈</a>
@@ -25,7 +25,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源个人资产
 
 ## Android 内测下载
 
-进入 [GitHub Releases](https://github.com/bitlap/iAssets/releases)，打开最新的 **Android Test Pro** 预发布版，直接下载并安装 APK，无需登录 Actions 或解压。内测包**无需购买即可使用 Pro**，名称为 `iAssets Test Pro`，独立包名，可以与正式版并存。
+Android 测试说明放在各版本 Release note 的 **Android 测试版** 章节。已公开版本可在 [GitHub Releases](https://github.com/bitlap/iAssets/releases) 下载 APK；**草稿阶段从 [Android CI](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster) 的 Artifacts 下载并解压安装**。内测包**无需购买即可使用 Pro**，名称为 `iAssets Test Pro`，独立包名，可以与正式版并存。
 
 测试包无需 Google Play 账号；“离线 APK”指可直接安装，行情、汇率与交易所查询仍需联网。当前仅在本机保存，Google 云同步尚未接通。源码、校验值、签名及升级说明见 [Android 测试指南](docs/android-testing.md)。
 

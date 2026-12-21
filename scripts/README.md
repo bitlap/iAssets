@@ -103,11 +103,13 @@ Flutter 3.50 的界面库按[官方迁移指南](https://docs.flutter.dev/releas
 
 ## GitHub Release 草稿
 
-触发后，Release Drafter 工作流按 `pubspec.yaml` 的版本创建或更新草稿，再用 `scripts/github_release_notes.py` 从 `changelog/<版本>.md` 提取简体中文、繁体中文和英文作为正文，包含直接提交的改动。版本 changelog 仅保留简体中文、繁体中文和英文；App Store 产品描述继续覆盖全部项目语言。运行 `python3 scripts/check_release_notes.py` 核对语言、条目数量及产品描述文件；缺少任一三语日志、产品描述语言或草稿版本不匹配时工作流失败，不将空说明视为成功。语言与平台文案映射见 [多语言维护说明](../docs/localization.md)。
+Release Drafter 工作流使用 `scripts/release_notes_sync.py` 维护一个 `v<版本>` 草稿。三语主说明从 `changelog/<版本>.md` 读取；Android 测试说明作为其中一个章节，不创建独立 Android Release。master／手动触发刷新草稿时保留已核验 APK 状态；同版本已公开后不将普通 master 改动写回正式主说明。
 
-重要功能和关键使用提醒在三语日志中使用短语加粗，GitHub 生成器原样保留 Markdown；Apple 测试说明生成器输出纯文本并去掉加粗标记。只调整当前待发布版本，不批量修改历史版本。
+推送正式 `v<版本>` tag 或 Release 发布时自动更新 Android 章节。tag 对应的主说明从该 tag 解析到的实际归档读取，不用当前 HEAD 代替；历史 tag 的 Flutter CI 成功后也会补查。该流程不创建或移动 tag，不公开草稿，不上传 TestFlight，不改变 Latest。
 
-Release Drafter 仅维护草稿。已公开的同版本会在草稿动作前跳过，仅清理旧工作流遗留、正文完全一致且无附件的同版本机器人重复草稿。
+Android 构建成功后，[APK 同步工作流](../.github/workflows/android-prerelease.yml)将验证过的 APK 附到同版本草稿，和草稿刷新共用串行锁。APK 来源、构建号和摘要保留在托管章节内，校验文件继续留在 CI。日常构建仅更新草稿，不覆盖已公开版本的测试附件；旧任务不能回退更高构建号。草稿内 APK 未公开时，日常测试使用 Actions 产物。
+
+重要功能和关键提醒继续在三语日志中加粗；Apple 文案生成器不包含 GitHub 的 Android 章节。`python3 scripts/github_release_notes.py --version <版本> --base-only` 输出主说明，`--android-state <JSON> --published` 用已核验状态生成正式版本的公开 APK 章节。`release_notes_sync.py --version <版本> --tag v<版本>` 可安全重跑，仅更新该版本章节。
 
 ## App Store 上架后同步 GitHub Release
 
@@ -119,7 +121,7 @@ Release Drafter 仅维护草稿。已公开的同版本会在草稿动作前跳�
 
 1. 对照 App Store Connect 的在售版本、关联构建与[美区公开商店](https://itunes.apple.com/lookup?id=6790114856&country=us)。自动上架与手动上架遵循相同条件。仅上传、送审或审核通过时保留草稿。
 2. 从相应构建的归档记录确认源码，核对该提交的 `pubspec.yaml`、三语版本日志和 tag 触发的工作流。即使 `master` 已推进，附注标签 `v<版本>` 仍指向归档提交。
-3. 用户已授权该任务在满足上述条件后自动同步，无需逐版本再次确认。核对并复用同版本草稿，从实际归档提交的三语日志生成正文，仅发布源码并将最新正式版设为 Latest，保留其他版本草稿。回读标签指向、正文、源码与比较链接、公开状态和 Latest，单独记录上架与源码发布结果。已有正确的公开版本时跳过，出现冲突或归档来源缺失时保留现场并报告；超时先回读再补缺失步骤，不猜测或移动标签。
+3. 用户已授权该任务在满足上述条件后自动同步，无需逐版本再次确认。核对并复用同版本草稿，从实际 Apple 归档提交的三语日志生成主说明，核验并保留草稿的 Android 章节及同版本测试 APK，生成公开 APK 链接后随主版本发布并设为 Latest，保留其他版本草稿。Android APK 的实际 SHA 独立记录，不冒充正式 iOS 归档；只允许源码与已核验 APK 附件。回读标签指向、正文、源码与比较链接、公开状态和 Latest，单独记录上架与源码发布结果。已有正确的公开版本时跳过，出现冲突或归档来源缺失时保留现场并报告；超时先回读再补缺失步骤，不猜测或移动标签。
 
 ## App Store 与 TestFlight 文案
 

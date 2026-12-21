@@ -31,3 +31,8 @@
 [发布指南](../../scripts/README.md#app-store-上架后同步-github-release)记录任务标识及运行条件，[发布清单](../../RELEASE_CHECKLIST.md)要求每次送审实时核对调度状态，避免再次将旧文档当成任务启用证明。GitHub Release Drafter 随 master 更新维护草稿，与本机每小时检查及正式上架后的源码发布分别记录。
 
 文档相关检查：`bash scripts/check_release_tools.sh` 及差异空白检查通过，日志为 `output/testflight-preflight/b94/release-monitor-docs-check.log`。本次没有 App 代码变化，未重跑 Flutter 或原生构建。
+
+
+## 后续规则调整：Android 章节并入主版本
+
+用户随后要求 Android 测试说明统一放在原版本 Release note 的一个章节：日常构建更新原版本草稿，tag／发布事件自动带入，不单独创建 Android Release。正式源码 tag 继续严格使用 Apple 实际在售归档 SHA；同步任务保留并核验同版本 Android APK 的独立构建来源，不能把它判成未知附件，也不能用它替代 Apple 正式包。正式主说明比较时单独剥离托管 Android 章节，主说明仍须与实际 Apple 归档一致；仅允许已核验 APK 随主版本公开。任务配置的实际更新结果见[统一发布说明记录](android-unified-notes-20261221.md)。
