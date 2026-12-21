@@ -96,10 +96,12 @@ class AndroidPrereleaseTests(unittest.TestCase):
             elif path.startswith('https://uploads.github.com/'):
                 from urllib.parse import parse_qs, urlparse
                 name = parse_qs(urlparse(path).query)['name'][0]
-                release['assets'].append({'name': name, 'digest': 'sha256:' + hashlib.sha256(data).hexdigest(),
+                release['assets'].append({'id': 100 + len(release['assets']), 'name': name, 'digest': 'sha256:' + hashlib.sha256(data).hexdigest(),
                                           'size': len(data), 'state': 'uploaded'})
             elif path == '/releases/7' and method == 'PATCH':
                 release.update(data)
+            elif path.startswith('/releases/assets/') and method == 'DELETE':
+                release['assets'] = [a for a in release['assets'] if str(a['id']) != path.rsplit('/', 1)[1]]
             else:
                 self.fail(f'Unexpected API call {method} {path}')
             return copy.deepcopy(release)
@@ -110,13 +112,32 @@ class AndroidPrereleaseTests(unittest.TestCase):
             self.assertTrue(release['prerelease'])
             self.assertFalse(release['draft'])
             self.assertEqual(release['make_latest'], 'false')
+            self.assertEqual([a['name'] for a in release['assets']], [evidence['apk']])
+            self.assertNotIn('SHA256SUMS', release['body'])
+            self.assertNotIn('[Evidence]', release['body'])
             count = len(mutations)
             publisher.publish(self.run, evidence, files, hashes)
             self.assertEqual(len(mutations), count)
             release['draft'] = True
             release['assets'].pop()
             publisher.publish(self.run, evidence, files, hashes)
-            self.assertEqual(len(release['assets']), 4)
+            self.assertEqual(len(release['assets']), 1)
+            # 模拟旧版公开 Release，附加文件必须先与原 CI 产物一致才允许移除。
+            for name in ('SHA256SUMS', 'evidence.json', 'README.txt'):
+                release['assets'].append({'id': 100 + len(release['assets']), 'name': name,
+                    'digest': 'sha256:' + hashes[name], 'size': files[name].stat().st_size, 'state': 'uploaded'})
+            release['assets'][-1]['digest'] = 'sha256:' + '0' * 64
+            count = len(mutations)
+            with self.assertRaisesRegex(ValueError, 'Conflicting asset'):
+                publisher.publish(self.run, evidence, files, hashes)
+            self.assertEqual(len(mutations), count)
+            release['assets'][-1]['digest'] = 'sha256:' + hashes['README.txt']
+            body = release['body']
+            release['body'] = body.replace(')\n\n## 简体中文', ') · [SHA256SUMS](https://github.com/bitlap/iAssets/releases/download/android-test-3.3.0-100010/SHA256SUMS)\n\n## 简体中文', 1).rstrip() + f' · [CI]({self.run["html_url"]}) · [Evidence](https://github.com/bitlap/iAssets/releases/download/android-test-3.3.0-100010/evidence.json)\n'
+            result = publisher.publish(self.run, evidence, files, hashes)
+            self.assertEqual(set(result['removedAssets']), {'SHA256SUMS', 'evidence.json', 'README.txt'})
+            self.assertEqual(release['body'], body)
+            self.assertEqual([a['name'] for a in release['assets']], [evidence['apk']])
             release['assets'][0]['digest'] = 'sha256:' + '0' * 64
             with self.assertRaisesRegex(ValueError, 'Conflicting asset'):
                 publisher.publish(self.run, evidence, files, hashes)

@@ -126,31 +126,42 @@ def publish(run, evidence, files, hashes):
     tag = f'android-test-{version.removesuffix("-internal")}-{build}'
     title = f'Android Test Pro {version} ({build})'
     base = f'https://github.com/{REPO}/releases/download/{tag}/'
-    body = f'[Download APK / 下载 APK]({base}{evidence["apk"]}) · [SHA256SUMS]({base}SHA256SUMS)\n\n'
-    body += (ROOT / 'changelog/android-test.md').read_text().strip()
-    body += f'\n\n[Source / 源码](https://github.com/{REPO}/commit/{run["head_sha"]}) · [CI]({run["html_url"]}) · [Evidence]({base}evidence.json)\n'
+    notes = (ROOT / 'changelog/android-test.md').read_text().strip()
+    source = f'[Source / 源码](https://github.com/{REPO}/commit/{run["head_sha"]})'
+    body = f'[Download APK / 下载 APK]({base}{evidence["apk"]})\n\n{notes}\n\n{source}\n'
+    # 只迁移本流程旧格式；用户编辑过的正文仍保留现场，不覆盖。
+    legacy_body = f'[Download APK / 下载 APK]({base}{evidence["apk"]}) · [SHA256SUMS]({base}SHA256SUMS)\n\n{notes}\n\n{source} · [CI]({run["html_url"]}) · [Evidence]({base}evidence.json)\n'
     ensure_tag(tag, run['head_sha'])
     release = find_release(tag)
     if release is None:
         release = api('/releases', 'POST', {'tag_name': tag, 'target_commitish': run['head_sha'],
             'name': title, 'body': body, 'draft': True, 'prerelease': True, 'make_latest': 'false'})
-    if release['name'] != title or release['body'] != body or release['prerelease'] is not True:
+    if release['name'] != title or release['body'] not in (body, legacy_body) or release['prerelease'] is not True:
         raise ValueError('Conflicting release; preserve existing content for review')
     assets = release['assets']
     if len({a['name'] for a in assets}) != len(assets) or any(a['name'] not in files for a in assets):
         raise ValueError('Unexpected or duplicate release assets')
     existing = {a['name']: a for a in assets}
-    for name, path in files.items():
-        asset = existing.get(name)
-        if asset is None:
-            if not release['draft']:
-                raise ValueError('Published release is incomplete; preserve it for review')
-            url = release['upload_url'].split('{', 1)[0] + '?' + urllib.parse.urlencode({'name': name})
-            api(url, 'POST', path.read_bytes(), raw=True)
-        elif asset.get('digest') != 'sha256:' + hashes[name] or asset['size'] != path.stat().st_size or asset['state'] != 'uploaded':
+    # 先核对所有已存在的附件，再按用户要求精简；不按文件名盲删。
+    for name, asset in existing.items():
+        if asset.get('digest') != 'sha256:' + hashes[name] or asset['size'] != files[name].stat().st_size or asset['state'] != 'uploaded':
             raise ValueError('Conflicting asset; attachments are never overwritten')
+    name = evidence['apk']
+    if name not in existing:
+        if not release['draft']:
+            raise ValueError('Published release is incomplete; preserve it for review')
+        url = release['upload_url'].split('{', 1)[0] + '?' + urllib.parse.urlencode({'name': name})
+        api(url, 'POST', files[name].read_bytes(), raw=True)
+    if release['body'] != body:
+        api('/releases/' + str(release['id']), 'PATCH', {'body': body, 'make_latest': 'false'})
+    # 校验材料继续保留在原 Actions 产物，本处仅移除旧流程公开的内部文件。
+    removed = []
+    for name in ('SHA256SUMS', 'evidence.json', 'README.txt'):
+        if name in existing:
+            api('/releases/assets/' + str(existing[name]['id']), 'DELETE')
+            removed.append(name)
     release = api('/releases/' + str(release['id']))
-    if {a['name']: a.get('digest') for a in release['assets']} != {n: 'sha256:' + h for n, h in hashes.items()}:
+    if {a['name']: a.get('digest') for a in release['assets']} != {evidence['apk']: 'sha256:' + hashes[evidence['apk']]}:
         raise ValueError('Uploaded assets failed independent metadata verification')
     if release['draft']:
         api('/releases/' + str(release['id']), 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
@@ -158,7 +169,7 @@ def publish(run, evidence, files, hashes):
     latest = api('/releases/latest')
     if release['draft'] or not release['prerelease'] or release['body'] != body or (latest and latest['id'] == release['id']):
         raise ValueError('Public prerelease or Latest verification failed')
-    return {'url': release['html_url'], 'apkURL': base + evidence['apk'], 'sourceSHA': run['head_sha'], 'build': build}
+    return {'url': release['html_url'], 'apkURL': base + evidence['apk'], 'sourceSHA': run['head_sha'], 'build': build, 'removedAssets': removed}
 
 
 def main():
