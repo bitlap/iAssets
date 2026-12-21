@@ -126,7 +126,6 @@ def product(root, prefix, text):
       <div class="actions">
         <a class="source" href="{REPO}">{text['source']} <span aria-hidden="true">↗</span></a>
       </div>
-      <small>iOS · {text['plans']}</small>
     </div>
     <div class="preview"><div class="platform-switch" role="tablist" aria-label="{text['preview.platform']}"><button type="button" role="tab" id="preview-ios" data-platform="ios" aria-controls="device-options" aria-selected="true">iOS</button><button type="button" role="tab" id="preview-android" data-platform="android" aria-controls="device-options" aria-selected="false" tabindex="-1">Android · {text['beta']}</button></div>
     <div id="device-options" role="tabpanel" aria-labelledby="preview-ios">
