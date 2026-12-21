@@ -54,7 +54,7 @@ iOS 卡片同时提供 App Store 正式版和 [TestFlight 测试版](https://tes
 
 页尾下载区分别用 iOS 与 Android 卡片分组，按钮归属在各自平台标题下，手机改为纵排。独立的 iPad 特性区说明分析与到账明细分栏、股息详情在右侧显示；“切换到 iPad 展示图”直接选择 iOS 下的 iPad，不跳转 GitHub 图片页。构建与部署回读覆盖三语、八场景的四种设备图片，iPad 展示图变化会触发官网 CI。
 
-Android 首尾“获取测试包”统一指向仓库的 [Releases 页面](https://github.com/bitlap/iAssets/releases)，从最新版本的发布说明中获取测试包，不直接下载 APK。此入口保留 GitHub 自身的登录权限：有权限的账号能看到最新草稿，普通访客只能看到公开版本。不使用排除草稿的 `/releases/latest`，也不把私有凭据放到静态网站。iOS 和 Android 的测试按钮均使用浅色次级样式，正式 App Store 入口使用深色样式。
+下载按钮下面不再重复展示 APK／CI 提示或额外发布说明链接。Android 首尾“获取测试包”统一指向仓库的 [Releases 页面](https://github.com/bitlap/iAssets/releases)，从最新版本的发布说明中获取测试包，不直接下载 APK。此入口保留 GitHub 自身的登录权限：有权限的账号能看到最新草稿，普通访客只能看到公开版本。不使用排除草稿的 `/releases/latest`，也不把私有凭据放到静态网站。iOS 和 Android 的测试按钮均使用浅色次级样式，正式 App Store 入口使用深色样式。
 
 页面不再请求或缓存 Release API 数据，`platform.mjs` 仅负责截图预览。禁用 JavaScript 时 App Store、TestFlight 与 Android 发布说明链接仍可访问。浏览器检查核对首尾测试按钮的目标、设备切换与偏好，不依赖 GitHub API 网络或额度。Android 截图与清单也会触发官网工作流，并纳入部署内容回读。
 
