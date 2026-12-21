@@ -72,6 +72,6 @@ python3 scripts/capture_android.py --device emulator-5582 --output output/androi
 
 签名读取 `IASSETS_ANDROID_KEY_PROPERTIES` 指向的仓库外文件，或忽略文件 `android/key.properties`，字段为 `storeFile`（建议绝对路径）、`storePassword`、`keyAlias`、`keyPassword`。缺失时 Gradle 拒绝 Release，绝不使用调试签名替代。
 
-Google Play 付款暂停；尚未创建商品、正式上传密钥、OAuth 客户端或部署验证服务。内测 APK 使用独立包名和调试签名，测试 Pro 不读取真实商店交易，只在 Actions 分发。本轮不付款、不上传商店、不部署收费服务。真实登录、两设备同步、撤权换号、购买恢复／续订／退款、地区价格及 Play 审核仍未验证，模拟测试不能代替商店验收。三语隐私政策的 Android 及独立内测说明已随 master 官网流程部署，见[本轮记录](release-checks/android-internal-20261221.md)。证据保存在忽略的 `output/android-bootstrap/` 与 `output/android-review/`，区分工作区截图和干净提交。
+Google Play 付款暂停；尚未创建商品、正式上传密钥、OAuth 客户端或部署验证服务。内测 APK 使用独立包名和调试签名，测试 Pro 不读取真实商店交易，经 Actions 构建后通过独立 GitHub Pre-release 分发。本轮不付款、不上传商店、不部署收费服务。真实登录、两设备同步、撤权换号、购买恢复／续订／退款、地区价格及 Play 审核仍未验证，模拟测试不能代替商店验收。三语隐私政策的 Android 及独立内测说明已随 master 官网流程部署，见[本轮记录](release-checks/android-internal-20261221.md)。证据保存在忽略的 `output/android-bootstrap/` 与 `output/android-review/`，区分工作区截图和干净提交。
 
 依据：[Flutter 插件](https://docs.flutter.dev/packages-and-plugins/developing-packages)、[Drive 应用数据](https://developers.google.com/workspace/drive/api/guides/appdata)、[购买验证](https://developer.android.com/google/play/billing/security)、[Play Integrity](https://developer.android.com/google/play/integrity/setup)、[提醒](https://developer.android.com/develop/background-work/services/alarms)、[通知权限](https://developer.android.com/develop/ui/compose/notifications/notification-permission)。

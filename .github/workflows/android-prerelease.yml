@@ -1,0 +1,52 @@
+name: Android Test Release
+
+on:
+  workflow_run:
+    workflows: [Android]
+    branches: [master]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful master Android workflow run ID
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-test-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      # 只执行已合入 master 的发布脚本，不运行产物归档中的源码。
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+      - name: Validate source run and locate artifact
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
+        run: python3 scripts/android_prerelease.py --run-id "$SOURCE_RUN_ID" --prepare
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run-id }}
+          name: ${{ steps.source.outputs.artifact-name }}
+          path: output/android-test-release
+      - name: Publish verified APK and release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ steps.source.outputs.run-id }}
+        run: python3 scripts/android_prerelease.py --run-id "$SOURCE_RUN_ID" --directory output/android-test-release

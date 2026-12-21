@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://bitlap.org/iAssets/">Website</a> ·
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
-  <a href="https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster">Android test APK</a> ·
+  <a href="https://github.com/bitlap/iAssets/releases">Android test APK</a> ·
   <a href="changelog/3.3.0.md#english">3.3.0 beta notes</a> ·
   <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
 </p>
@@ -24,7 +24,7 @@ iAssets is an open-source personal asset tracker for iPhone, iPad, Android phone
 
 ## Android test download
 
-Open the [Android workflow on master](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster), select the latest successful master run and download `iAssets-Android-internal-Pro-<number>` under **Artifacts**. Extract and install the APK. The test app, named `iAssets Test Pro`, includes **Pro without purchasing** and uses a separate package so it can coexist with the store app.
+Open [GitHub Releases](https://github.com/bitlap/iAssets/releases), select the newest **Android Test Pro** prerelease and download its APK directly. No Actions sign-in or ZIP extraction is required. The test app, named `iAssets Test Pro`, includes **Pro without purchasing** and uses a separate package so it can coexist with the store app.
 
 No Google Play account is required. The APK installs directly; quotes, exchange rates and exchange queries still require a connection. Data stays on this device while Google cloud setup is pending. See the [Android testing guide](docs/android-testing.md) for source information, checksums, signing and upgrades.
 

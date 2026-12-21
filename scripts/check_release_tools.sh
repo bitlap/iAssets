@@ -8,6 +8,7 @@ python3 site/check_docs.py
 python3 scripts/check_release_notes.py
 python3 scripts/test_release_notes.py
 python3 scripts/test_github_release_notes.py
+python3 scripts/test_android_prerelease.py
 python3 scripts/test_testflight_release_notes.py
 python3 scripts/test_ios_testflight_ci.py
 python3 scripts/test_ios_toolchain.py
