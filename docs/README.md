@@ -37,9 +37,9 @@
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-[默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)分别展示对应语言的六张 iPhone、六张 Android 手机图片。Android 独立标注「内测版／Beta」，iPad 和 Android 平板只提供截图链接。官网三语页面可切换 iOS 与 Android 手机预览，截图语言随页面切换。
+[默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)分别展示对应语言的六张 iPhone、六张 Android 手机图片。Android 独立标注「内测版／Beta」，README 中 iPad 和 Android 平板只提供截图链接。官网三语页面先切换 iOS／Android，再选择 iPhone／iPad 或 Android 手机／平板，直接展示对应设备的截图，截图语言随页面切换。
 
-商店送审图比 README 多展示币种分布与到期提醒。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
+商店送审图比 README 多展示币种分布与到期提醒。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机与 iPad 界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
 
 [展示图清单](images/manifest.json)覆盖简体中文、繁体中文和英文，每种语言包含 iPhone 与 iPad 各八张浅色主题展示图。图片由模拟器演示数据截图和价值标题组成。清单中每项的校验值对应最终 WebP，`originalCapture` 记录原始截图来源。原图和临时评审图只存放在忽略版本控制的 `output/` 下。模拟器截图无法替代其他语言和真机的验收。
 

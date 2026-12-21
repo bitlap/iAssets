@@ -16,6 +16,11 @@ async function newTestPage(options) {
 const dir = process.argv[3] || 'output/site-preview';
 await fs.mkdir(dir, {recursive:true});
 
+async function selectPreview(page, device) {
+  await page.locator(`[data-platform=${device.startsWith('android') ? 'android' : 'ios'}]`).click();
+  await page.locator(`[data-device=${device}]`).click();
+}
+
 async function checkLanguages(errors) {
   const scenarios = [
     ['zh', 'zh-Hans'], ['zh-CN', 'zh-Hans'], ['zh-SG', 'zh-Hans'],
@@ -108,15 +113,27 @@ async function checkDownloads() {
     const links = await page.locator('.android-download').evaluateAll(nodes => nodes.map(a => a.href));
     assert.deepEqual(links, Array(2).fill(scenario === 'available' || scenario === 'blocked-storage'
       ? url : `${repo}/actions/workflows/android.yml?query=branch%3Amaster`));
-    assert.ok(await page.locator('.badge').isVisible());
+    assert.ok(await page.locator('.hero .badge').isVisible());
     if (scenario === 'available') {
       await page.locator('[data-platform=android]').click();
       await page.locator('nav a[lang="zh-Hant"]').click();
       await page.waitForFunction(() => document.querySelector('.android-download').href.includes('/v3.4.0/'));
       assert.equal(calls, 1, 'Public metadata should be cached across languages');
-      assert.equal(await page.locator('[data-platform=android]').getAttribute('aria-pressed'), 'true');
-      assert.ok((await page.locator('.tablet-link').getAttribute('href')).endsWith('/android-beta/tablet/zh-hant-light-analysis-annual.png'));
+      assert.equal(await page.locator('[data-platform=android]').getAttribute('aria-selected'), 'true');
       assert.ok((await page.locator('.art img').first().getAttribute('src')).includes('android-zh-hant-light-stocks.png'));
+      await selectPreview(page, 'ios');
+      await page.locator('[data-device=ios]').press('ArrowRight');
+      assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
+      await page.locator('nav a[lang="en"]').click();
+      await page.waitForFunction(() => document.querySelector('[data-device=ipad]').getAttribute('aria-selected') === 'true');
+      assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
+      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('ipad-en-light-analysis-annual.webp'));
+      await selectPreview(page, 'androidtablet');
+      await page.locator('[data-platform=ios]').click();
+      assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
+      await page.locator('[data-platform=android]').click();
+      assert.equal(await page.locator('[data-device=androidtablet]').getAttribute('aria-selected'), 'true');
+      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('android-tablet-en-light-analysis-annual.png'));
     }
     await page.close();
   }
@@ -165,8 +182,19 @@ try {
     const sections = page.locator('summary');
     const scenes = ['stocks','analysis-annual','analysis-holdings','analysis-calendar','assets','currency','reminders','crypto'];
     const prefix = {en:'en','zh-Hans':'zh','zh-Hant':'zh-hant'}[code];
+    const platformGroups = page.locator('.closing-platform');
+    assert.equal(await platformGroups.count(), 2);
+    assert.deepEqual(await platformGroups.nth(0).locator('a').evaluateAll(nodes => nodes.map(a => a.href)),
+      ['https://apps.apple.com/app/id6790114856', 'https://testflight.apple.com/join/ZwARcf86']);
+    assert.equal(await platformGroups.nth(1).locator('.android-download').count(), 1);
+    assert.equal(await platformGroups.nth(1).locator('.ios-test').count(), 0);
+    await page.locator('.ipad-feature-link').click();
+    assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('.art img').last().getAttribute('src'),
+      `${lang ? '../' : './'}media/ipad-${prefix}-light-analysis-annual.webp`);
+    await selectPreview(page, 'ios');
     assert.equal(await sections.count(), scenes.length);
-    await page.locator('[data-platform=ios]').click();
+    await selectPreview(page, 'ios');
     assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-analysis-annual.webp');
     assert.equal(await page.locator('.workflow-card').count(), 3);
     assert.ok((await page.locator('.preview-note').innerText()).trim());
@@ -183,14 +211,14 @@ try {
       assert.ok(cards.every(card => card.x >= 0 && card.right <= width));
       if (width <= 760) assert.ok(cards[1].y >= cards[0].bottom - 1);
       else assert.ok(cards[1].x >= cards[0].right - 1 && cards[1].y === cards[0].y);
-      for (const platform of ['ios','android']) {
-      await page.locator(`[data-platform=${platform}]`).click();
+      for (const platform of ['ios','ipad','android','androidtablet']) {
+      await selectPreview(page, platform);
       for (let step = 1; step <= scenes.length; step++) {
         const index = step % scenes.length;
         await sections.nth(index).click();
         assert.equal(await page.locator('details[open]').count(), 1);
         const preview = page.locator('details[open] a.device');
-        const expected = origin + 'media/' + (platform === 'android' ? 'android-' : '') + prefix + '-light-' + scenes[index] + (platform === 'android' ? '.png' : '.webp');
+        const expected = origin + 'media/' + (platform === 'android' ? 'android-' : platform === 'androidtablet' ? 'android-tablet-' : platform === 'ipad' ? 'ipad-' : '') + prefix + '-light-' + scenes[index] + (platform.startsWith('android') ? '.png' : '.webp');
         assert.equal(await preview.evaluate(a => a.href), expected);
         await preview.locator('img').scrollIntoViewIfNeeded();
         assert.equal(await preview.locator('img').evaluate(async img => {
@@ -204,6 +232,11 @@ try {
       await page.screenshot({path:dir+'/'+(lang.slice(0,-1)||'en')+'-'+width+'-'+platform+'.png', fullPage:true});
       await page.evaluate(() => scrollTo(0,0));
       await page.screenshot({path:dir+'/'+(lang.slice(0,-1)||'en')+'-'+width+'-'+platform+'-hero.png'});
+      if (platform === 'android' && [390,1280].includes(width)) {
+        for (const [selector, label] of [['.closing','downloads'],['.tablet-feature','ipad']]) {
+          await page.locator(selector).screenshot({path:`${dir}/${lang.slice(0,-1)||'en'}-${width}-${label}.png`});
+        }
+      }
       }
     }
     await page.locator('footer a').last().click();
@@ -237,7 +270,7 @@ try {
     assert.equal(page.url(), origin + (lang || '?lang=en'));
   }
   assert.deepEqual(errors, []);
-  console.log('6 pages, 36 layouts, responsive workflow, privacy navigation, 192 feature selections and full-size links passed');
+  console.log('6 pages, 60 layouts, responsive workflow, privacy navigation, 384 feature selections and full-size links passed');
 } finally {
   await browser.close();
 }
