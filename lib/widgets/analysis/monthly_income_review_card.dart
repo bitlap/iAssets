@@ -34,12 +34,15 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
       children: [
         Expanded(child: Text(label, style: TextStyles.caption)),
         const SizedBox(width: 8),
-        Flexible(
-          child: SensitiveText(
-            value,
-            fitWidth: true,
-            style: TextStyles.body13,
-            textAlign: TextAlign.end,
+        Expanded(
+          child: Align(
+            alignment: AlignmentDirectional.topEnd,
+            child: SensitiveText(
+              value,
+              fitWidth: true,
+              style: TextStyles.body13,
+              textAlign: TextAlign.end,
+            ),
           ),
         ),
       ],
