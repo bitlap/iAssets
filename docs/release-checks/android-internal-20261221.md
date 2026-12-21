@@ -24,4 +24,5 @@
 | 修复后 master | PR #205 合并为 `aabbaf545672ba02252476c17e64366dc2362a9f`。[Flutter CI](https://github.com/bitlap/iAssets/actions/runs/50777953397)全量 1254 项及格式／静态分析通过。[Android 任务](https://github.com/bitlap/iAssets/actions/runs/50777953436)首试商店配置原生测试通过，启动内测用例时 ADB 设备离线，尚未运行内测断言；已仅重跑失败任务，保留首次失败。 |
 | 构建 100006 | 上述 Android 任务第二次通过，产物 #17430290074，APK SHA-256 为 `49c5f0676b1c2d6bf94ef8ee180a249d53bb1b2c5acb5817c803c0f4a3a8c07f`。实际下载 ZIP 及 APK 校验一致、签名有效；从 100004 覆盖安装被拒绝。两包证书不同，CI 日志确认 `~/.android/debug.keystore` 不存在、缓存未保存。此问题不能归为正常缓存过期，修复前不将此包作为最终交付。 |
 | 签名缓存修复 | Gradle 显式读取 `IASSETS_ANDROID_DEBUG_KEYSTORE`，CI 在确定路径生成或恢复独立调试证书，并在测试前保存缓存。出包先验证 APK 签名，再与所选 keystore 导出的公开证书比较 SHA-256；不一致则停止。仅公开证书摘要进入证据，不导出私钥。原生 Gradle signingReport 本地通过，见 `explicit-debug-signing.log`。 |
+| 工作流上下文修复 | PR #206 合并为 `edf5479043b5e236cf16626b5f01154c0d022b5f`；任务 #50782888855 在启动前失败，未生成 APK。此前仅核对 YAML 语法，漏掉 job 级 env 不允许使用 runner 上下文。现改为 github.workspace 下忽略目录的确定路径；actionlint 1.7.12 能重现原错误，修复后的工作流检查通过。见 `actionlint-before-fix.log`。本地显式证书 APK 构建及实际出包通过，签名不匹配的旧 APK 被拒绝且不生成产物。 |
 | 待完成 | 修复提交的 master CI、最终 APK 下载与独立核验待完成；Google Drive 云端配置及真实 Google Play 购买仍待接通，测试 APK 禁用云同步开关。 |
