@@ -50,7 +50,7 @@ bash site/check.sh
 
 首屏使用 iOS 与 Android 两张紧凑下载卡片，手机纵排，桌面与手机预览并列。Android 始终标注测试版、手机和平板支持及免购买测试 Pro；不宣传已上架 Google Play。首屏及八项功能的预览可切换平台，记住浏览器选择，随页面语言加载简中、繁中或英文手机截图。Android 使用原始 PNG，不套用 iOS 海报裁切。平板只保留对应语言的截图链接。
 
-iOS 卡片同时提供 App Store 正式版和 [TestFlight 测试版](https://testflight.apple.com/join/ZwARcf86)，页尾及双语 README 也保留测试入口。Android 当前只有测试版入口。窄屏下 iOS 两个按钮自动换行，测试入口使用次级样式，与正式商店入口区分。
+iOS 卡片同时提供 App Store 正式版和 [TestFlight 测试版](https://testflight.apple.com/join/ZwARcf86)，页尾及双语 README 也保留测试入口。Android 当前只有测试版入口，下载卡片明确提示“正式版准备中，暂未上线”。窄屏下 iOS 两个按钮自动换行，测试入口使用次级样式，与正式商店入口区分。
 
 `platform.mjs` 匿名查询 GitHub 公开 Release，按发布时间选取含匹配版本 internal APK 的主版本 Release，首尾按钮均指向实际最新 APK，并展示版本与构建号。排除草稿、独立测试标签、版本不符和非仓库下载地址。结果缓存五分钟，请求六秒超时；无公开 APK 时显示 CI 入口，失败时保留发布说明与 CI 入口。不把私有草稿或当前 master 当成公开下载。主版本正式发布后 Android 仍为测试版。
 

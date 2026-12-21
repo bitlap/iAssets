@@ -108,7 +108,7 @@ def product(root, prefix, text):
     android = f'<a class="download android-download" data-label="{text["android.apk"]}" href="{REPO}/actions/workflows/android.yml?query=branch%3Amaster">{text["android.button"]}</a>'
     ios_test = f'<a class="download ios-test" href="{TESTFLIGHT}">{text["ios.test"]}</a>'
     downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
-      <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text['android.info']}</small></div>{android}</article></div>
+      <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text['android.info']}</small><small class="store-pending">{text['android.store.pending']}</small></div>{android}</article></div>
       <div class="android-status" data-pending="{text['android.pending']}" data-fallback="{text['android.fallback']}">{text['android.fallback']}</div>
       <a class="release-notes" href="{REPO}/releases">{text['release.notes']} ↗</a>'''
     workflow = ''
