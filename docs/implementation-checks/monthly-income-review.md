@@ -38,3 +38,11 @@
 图标统一后已重新采集手机和 iPad：每台设备包含股息与定期利息的年度概览、年度同比分析、月度复盘，共 12 张原生 PNG。源码 `82342d43d7ae4a94c450157992d3bf48dabf267a`，采集时已跟踪文件干净；未改 App 行为，新增可重复的对照截图入口。演示种子 `427204892`，月度统一选取实际存在本年与上年实收利息的 2026 年 10 月，未补造记录。
 
 两个原生驱动均通过，12 张图的尺寸和 SHA-256 已核对。目视核对八张复盘画面：定期图标为金色，iPad 分析在左、到账明细在右；手机为单列。当前预览以 `output/income-review-matrix/iphone/`、`ipad/`、`captures.json` 及 `verification.json` 为准，旧灰色图标画面不再用于当前验收。原生截图不代表真机安装或 TestFlight 发布通过。源码分析与发布工具检查通过，命令见 `scripts/capture_income_reviews.py`。
+
+## 月度同比合并及手机内容顺序
+
+月度复盘现在合并实际到账、环比、同比、上年同期金额和同比差额，取消月度独立的同比汇总卡；年度视图保留年度同比汇总。手机按复盘、同比归因及分项、历年同期、到账明细排列；iPad 保持分析在左、到账明细在右。相关 86 项回归通过，新增月度汇总不重复及手机到账标题位于同比条目之后的断言；31 语言双主题大字号及隐私隐藏检查通过。
+
+主修正源码 `6e08b303265d1ea7a4430f9c9e8d89191e4904e3`；金额对齐后的最终预览源码 `28984a0d05e44c1402daf97b0fdbb2936d64e776`，对齐后另跑 31 语言卡片回归及源码分析通过。手机/iPad 两次原生驱动共 12 个状态通过，并断言月度不再出现独立的「同比·月份」标题。尺寸及 PNG 哈希核对通过，已目视核对两种收入的月度合并画面和手机明细末置。
+
+当前截图使用 `output/income-review-merged-final/iphone/`、`ipad/` 及各自 `captures.json`，统一摘要见 `verification.json`；旧 `income-review-matrix/` 为合并前画面。测试证据为 `output/review-merge-tests.log`、`review-merge-alignment-tests.log`、`review-merge-analyze-final.log`。仅更新开发预览，未发布 TestFlight。
