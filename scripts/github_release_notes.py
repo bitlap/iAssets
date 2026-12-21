@@ -62,14 +62,15 @@ def split_android(body):
 def android_section(version, state=None, draft=True):
     validate_android_state(state, version)
     lines = [ANDROID_START, '## Android 测试版 / Android test build']
+    lines.append('Android **目前仍为测试版**，主版本 Release 公开后也不会变成 Android 正式版。\n\nAndroid **目前仍為測試版**，主版本 Release 公開後也不會變成 Android 正式版。\n\nAndroid **remains a test build**, including APKs attached to published releases.')
     if state is None:
         lines.append('Android 测试构建通过检查后，将在本版本附上 APK。草稿期间可从 [Android CI](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster) 获取测试产物。\n\nAndroid 測試構建通過檢查後，會在本版本附上 APK；草稿期間可由上述 CI 取得。\n\nThe verified Android test APK will be attached to this version. Use the CI artifacts while this release is a draft.')
     else:
         lines.append('<!-- android-build: ' + json.dumps(state, sort_keys=True, ensure_ascii=True) + ' -->')
         if draft:
-            lines.append('**APK 已附于本版本草稿，随本版本公开发布。** 日常测试可从 [CI 产物](https://github.com/bitlap/iAssets/actions/runs/' + str(state['runID']) + ') 下载。\n\nAPK 已附於本版本草稿，隨本版本公開發布；日常測試請使用上述 CI 產物。\n\nThe APK is attached to this draft and becomes public when this version is published. Use the CI artifacts for daily testing.')
+            lines.append('**Android 测试 APK 已附于本版本草稿**，随主版本公开分发。日常测试可从 [CI 产物](https://github.com/bitlap/iAssets/actions/runs/' + str(state['runID']) + ') 下载。\n\nAndroid 測試 APK 已附於本版本草稿，隨主版本公開分發；日常測試請使用上述 CI 產物。\n\nThe Android test APK is attached to this draft and becomes publicly downloadable when the main release is published. Use the CI artifacts for daily testing.')
         else:
-            lines.append(f'[下载 APK / Download APK](https://github.com/bitlap/iAssets/releases/download/v{version}/{state["apk"]})')
+            lines.append(f'[下载 Android 测试版 APK / Download Android test APK](https://github.com/bitlap/iAssets/releases/download/v{version}/{state["apk"]})')
         notes = (ROOT / 'changelog/android-test.md').read_text().strip()
         lines.append(re.sub(r'^## ', '### ', notes, flags=re.M))
         lines.append(f'Android 测试构建 {state["build"]} · [测试包源码 / Test build source](https://github.com/bitlap/iAssets/commit/{state["sourceSHA"]})')
