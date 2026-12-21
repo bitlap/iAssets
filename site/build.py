@@ -69,6 +69,7 @@ def render(base, code, text, *, privacy=False):
 <nav aria-label="{text['languages']}">{switches}</nav></header>
 <main>{body}</main>
 <footer><a href="{home}"><strong>iAssets</strong></a>{footer}</footer>
+{("" if privacy else f'<script type="module" src="{root}platform.mjs"></script>')}
 </body></html>'''
 
 
@@ -91,9 +92,9 @@ def product(root, prefix, text):
         src = f'{root}media/{prefix}-light-{scene}.webp'
         image = f'<img {loading} width="1206" height="2622" alt="{text[scene]}" src="{src}">'
         if eager:
-            return f'<div class="device">{image}</div>'
+            return f'<div class="device" data-ios="{src}" data-android="{root}media/android-{prefix}-light-{scene}.png">{image}</div>'
         label = f"{text['enlarge']} · {text[scene]}"
-        return f'<a class="device" href="{src}" aria-label="{label}" title="{label}">{image}</a>'
+        return f'<a class="device" data-ios="{src}" data-android="{root}media/android-{prefix}-light-{scene}.png" href="{src}" aria-label="{label}" title="{label}">{image}</a>'
 
     features = ''
     for i, (scene, icon) in enumerate(ICONS.items()):
@@ -101,8 +102,13 @@ def product(root, prefix, text):
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{text[scene]}</summary>
           <p>{text[scene+'.info']}</p><div class="example">{screen(scene)}</div>
         </details>'''
-    download = f'''<a class="download" href="{STORE}">{text['download']}
+    download = f'''<a class="download" href="{STORE}">{text['ios.button']}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
+    android = f'<a class="download android-download" data-label="{text["android.apk"]}" href="{REPO}/actions/workflows/android.yml?query=branch%3Amaster">{text["android.button"]}</a>'
+    downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small></div>{download}</article>
+      <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text['android.info']}</small></div>{android}</article></div>
+      <div class="android-status" data-pending="{text['android.pending']}" data-fallback="{text['android.fallback']}">{text['android.fallback']}</div>
+      <a class="release-notes" href="{REPO}/releases">{text['release.notes']} ↗</a>'''
     workflow = ''
     for number, (key, scene) in enumerate((('accounts', 'stocks'),
                                           ('contribution', 'analysis-annual'),
@@ -115,12 +121,15 @@ def product(root, prefix, text):
     <div class="copy"><div class="platform">{text['platform']}</div>
       <h1>{text['headline']}<br><span>{text['accent']}</span></h1>
       <p>{text['intro']}</p>
-      <div class="actions">{download}
+      <div class="platform-downloads">{downloads}</div>
+      <div class="actions">
         <a class="source" href="{REPO}">{text['source']} <span aria-hidden="true">↗</span></a>
       </div>
-      <small>{text['plans']}</small>
+      <small>iOS · {text['plans']}</small>
     </div>
+    <div class="preview"><div class="platform-switch" role="group" aria-label="{text['preview.platform']}"><button type="button" data-platform="ios" aria-pressed="true">iOS</button><button type="button" data-platform="android" aria-pressed="false">Android · {text['beta']}</button></div>
     <div class="art">{screen('stocks', True)}{screen('analysis-annual', True)}</div>
+    <a class="tablet-link" data-ios="{REPO}/blob/master/docs/images/ipad-air-13/{prefix}-light-analysis-annual.webp" data-android="{REPO}/blob/master/docs/images/android-beta/tablet/{prefix}-light-analysis-annual.png" href="{REPO}/blob/master/docs/images/ipad-air-13/{prefix}-light-analysis-annual.webp">{text['preview.tablet']}</a></div>
   </section>
   <section class="workflow" aria-labelledby="workflow-title">
     <div class="section-heading"><div><div class="eyebrow">{text['workflow.eyebrow']}</div>
@@ -131,7 +140,7 @@ def product(root, prefix, text):
   <section class="tour"><h2>{text['tour']}</h2>
     <div class="showcase">{features}</div>
   </section>
-  <section class="closing">{download}<small>{text['availability']}</small></section>'''
+  <section class="closing"><div class="closing-downloads">{download}{android}</div><small>{text['availability']}</small></section>'''
 
 
 def build(base):
@@ -147,6 +156,15 @@ def build(base):
     media = OUT / 'media'
     media.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / 'style.css', OUT / 'style.css')
+    shutil.copyfile(HERE / 'platform.mjs', OUT / 'platform.mjs')
+    android_manifest = json.loads((ROOT / 'docs/images/android-beta/manifest.json').read_text())
+    for image in android_manifest['files']:
+        if image['device'] != 'phone':
+            continue
+        data = (ROOT / image['path']).read_bytes()
+        if hashlib.sha256(data).hexdigest() != image['sha256']:
+            raise ValueError(image['path'])
+        (media / ('android-' + Path(image['path']).name)).write_bytes(data)
     shutil.copyfile(ROOT / 'ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_60@2x.png', media / 'icon.png')
     manifest = json.loads((ROOT / 'docs/images/manifest.json').read_text())
     hashes = {r['path']: r['webpSha256'] for r in manifest['files']}

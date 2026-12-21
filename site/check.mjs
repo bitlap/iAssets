@@ -8,6 +8,11 @@ const require = createRequire(path.resolve(process.argv[2], 'package.json'));
 const { chromium } = require('playwright');
 const origin = 'http://127.0.0.1:8765/';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+async function newTestPage(options) {
+  const page = await browser.newPage(options);
+  await page.route('https://api.github.com/repos/bitlap/iAssets/releases?per_page=100', route => route.fulfill({json:[]}));
+  return page;
+}
 const dir = process.argv[3] || 'output/site-preview';
 await fs.mkdir(dir, {recursive:true});
 
@@ -20,7 +25,7 @@ async function checkLanguages(errors) {
   ];
   const folders = {en: '', 'zh-Hans': 'zh-hans/', 'zh-Hant': 'zh-hant/'};
   for (const [locale, expected] of scenarios) {
-    const page = await browser.newPage({locale});
+    const page = await newTestPage({locale});
     page.on('pageerror', error => errors.push(error.message));
     const visit = async (path, code, target = path) => {
       await page.goto(origin + path, {waitUntil:'commit'});
@@ -63,7 +68,7 @@ async function checkLanguages(errors) {
     }
     await page.close();
   }
-  const plain = await browser.newPage({locale:'zh-CN', javaScriptEnabled:false});
+  const plain = await newTestPage({locale:'zh-CN', javaScriptEnabled:false});
   await plain.goto(origin);
   assert.equal(await plain.locator('html').getAttribute('lang'), 'en');
   await plain.locator('nav a[lang="zh-Hans"]').click();
@@ -77,14 +82,57 @@ async function checkLanguages(errors) {
   console.log('Language routing, manual preference, direct links and fallbacks passed');
 }
 
+async function checkDownloads() {
+  const api = 'https://api.github.com/repos/bitlap/iAssets/releases?per_page=100';
+  const repo = 'https://github.com/bitlap/iAssets';
+  const name = 'iAssets-3.4.0-internal-100020-abcdef012345.apk';
+  const url = `${repo}/releases/download/v3.4.0/${name}`;
+  const fixture = {draft:false, tag_name:'v3.4.0', published_at:'2026-12-21T00:00:00Z',
+    assets:[{name, state:'uploaded', size:100, browser_download_url:url}]};
+  for (const scenario of ['available', 'pending', 'failed', 'blocked-storage']) {
+    const page = await newTestPage({locale:'en-US'});
+    let calls = 0;
+    await page.route(api, route => {
+      calls++;
+      if (scenario === 'failed') return route.fulfill({status:503, body:'unavailable'});
+      return route.fulfill({json:scenario === 'pending' ? [] : [fixture]});
+    });
+    if (scenario === 'blocked-storage') await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+      get() {throw new DOMException('Storage blocked', 'SecurityError');},
+    }));
+    await page.goto(origin + '?lang=en', {waitUntil:'networkidle'});
+    if (scenario !== 'failed') await page.waitForFunction(() => {
+      const status = document.querySelector('.android-status');
+      return status.textContent !== status.dataset.fallback;
+    });
+    const links = await page.locator('.android-download').evaluateAll(nodes => nodes.map(a => a.href));
+    assert.deepEqual(links, Array(2).fill(scenario === 'available' || scenario === 'blocked-storage'
+      ? url : `${repo}/actions/workflows/android.yml?query=branch%3Amaster`));
+    assert.ok(await page.locator('.badge').isVisible());
+    if (scenario === 'available') {
+      await page.locator('[data-platform=android]').click();
+      await page.locator('nav a[lang="zh-Hant"]').click();
+      await page.waitForFunction(() => document.querySelector('.android-download').href.includes('/v3.4.0/'));
+      assert.equal(calls, 1, 'Public metadata should be cached across languages');
+      assert.equal(await page.locator('[data-platform=android]').getAttribute('aria-pressed'), 'true');
+      assert.ok((await page.locator('.tablet-link').getAttribute('href')).endsWith('/android-beta/tablet/zh-hant-light-analysis-annual.png'));
+      assert.ok((await page.locator('.art img').first().getAttribute('src')).includes('android-zh-hant-light-stocks.png'));
+    }
+    await page.close();
+  }
+  console.log('APK download, CI fallback, cache, storage restrictions and localized platform preference passed');
+}
+
 try {
   const errors = [];
   await checkLanguages(errors);
-  const page = await browser.newPage({locale:'en-US'});
+  await checkDownloads();
+  const page = await newTestPage({locale:'en-US'});
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
   await page.route('**/*', route => {
     if (route.request().url().startsWith(origin)) return route.continue();
+    if (route.request().url().startsWith('https://api.github.com/repos/bitlap/iAssets/releases')) return route.fulfill({json:[]});
     errors.push(route.request().url());
     return route.abort();
   });
@@ -108,15 +156,16 @@ try {
     assert.equal(await page.locator('footer a').last().evaluate(a => a.href), privacy);
     assert.equal(await page.locator('meta[name="apple-itunes-app"]').getAttribute('content'), 'app-id=6790114856');
     assert.deepEqual(await page.locator('nav a').evaluateAll(nodes => nodes.map(a => a.href)), paths.map(p => origin+(p || '?lang=en')));
-    assert.deepEqual(await page.locator('.download').evaluateAll(nodes => nodes.map(a => a.href)), Array(2).fill('https://apps.apple.com/app/id6790114856'));
+    assert.deepEqual(await page.locator('.download:not(.android-download)').evaluateAll(nodes => nodes.map(a => a.href)), Array(2).fill('https://apps.apple.com/app/id6790114856'));
     const source = page.locator('.hero .actions').getByRole('link', {name:sourceLabels[code], exact:true});
     assert.equal(await source.getAttribute('href'), 'https://github.com/bitlap/iAssets');
-    assert.equal(await page.locator('script[src],input,form').count(), 0);
-    assert.equal(await page.locator('script').count(), 1);
+    assert.equal(await page.locator('input,form').count(), 0);
+    assert.equal(await page.locator('script').count(), 2);
     const sections = page.locator('summary');
     const scenes = ['stocks','analysis-annual','analysis-holdings','analysis-calendar','assets','currency','reminders','crypto'];
     const prefix = {en:'en','zh-Hans':'zh','zh-Hant':'zh-hant'}[code];
     assert.equal(await sections.count(), scenes.length);
+    await page.locator('[data-platform=ios]').click();
     assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-analysis-annual.webp');
     assert.equal(await page.locator('.workflow-card').count(), 3);
     assert.ok((await page.locator('.preview-note').innerText()).trim());
@@ -133,12 +182,14 @@ try {
       assert.ok(cards.every(card => card.x >= 0 && card.right <= width));
       if (width <= 760) assert.ok(cards[1].y >= cards[0].bottom - 1);
       else assert.ok(cards[1].x >= cards[0].right - 1 && cards[1].y === cards[0].y);
+      for (const platform of ['ios','android']) {
+      await page.locator(`[data-platform=${platform}]`).click();
       for (let step = 1; step <= scenes.length; step++) {
         const index = step % scenes.length;
         await sections.nth(index).click();
         assert.equal(await page.locator('details[open]').count(), 1);
         const preview = page.locator('details[open] a.device');
-        const expected = origin + 'media/' + prefix + '-light-' + scenes[index] + '.webp';
+        const expected = origin + 'media/' + (platform === 'android' ? 'android-' : '') + prefix + '-light-' + scenes[index] + (platform === 'android' ? '.png' : '.webp');
         assert.equal(await preview.evaluate(a => a.href), expected);
         assert.equal(await preview.locator('img').evaluate(async img => {
           await img.decode();
@@ -148,7 +199,10 @@ try {
       }
       await page.evaluate(() => Promise.all([...document.querySelectorAll('.art img')].map(image => image.decode())));
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      await page.screenshot({path:dir+'/'+(lang.slice(0,-1)||'en')+'-'+width+'.png', fullPage:true});
+      await page.screenshot({path:dir+'/'+(lang.slice(0,-1)||'en')+'-'+width+'-'+platform+'.png', fullPage:true});
+      await page.evaluate(() => scrollTo(0,0));
+      await page.screenshot({path:dir+'/'+(lang.slice(0,-1)||'en')+'-'+width+'-'+platform+'-hero.png'});
+      }
     }
     await page.locator('footer a').last().click();
     assert.equal(page.url(), privacy);
@@ -181,7 +235,7 @@ try {
     assert.equal(page.url(), origin + (lang || '?lang=en'));
   }
   assert.deepEqual(errors, []);
-  console.log('6 pages, 24 layouts, responsive workflow, privacy navigation, 96 feature selections and full-size links passed');
+  console.log('6 pages, 36 layouts, responsive workflow, privacy navigation, 192 feature selections and full-size links passed');
 } finally {
   await browser.close();
 }

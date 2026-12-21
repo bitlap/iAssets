@@ -65,15 +65,15 @@ Android 测试说明放在各版本 Release note 的 **Android 测试版** 章�
 
 ### Android（内测版）
 
-**以下为 Android 内测版界面**，使用中文演示数据。手机展示多账户持仓、资产总览和年度收入，平板展示左右分列布局。[下载 Android 内测版](docs/android-testing.md)。
+**Android 内测版界面**，使用简体中文演示数据。[下载 Android 内测版](docs/android-testing.md)，查看[平板分列截图](docs/images/android-beta/tablet/zh-light-analysis-annual.png)。
 
-| 手机 · 多账户持仓 | 手机 · 资产总览 | 手机 · 年度收入 |
+| 汇总多币种资产 | 查看股息和利息日程 | 记录股票买卖与盈亏 |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="Android 内测版手机：多账户股票持仓">](docs/images/android-beta/phone/zh-light-stocks.png) | [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="Android 内测版手机：多币种资产总览">](docs/images/android-beta/phone/zh-light-assets.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="Android 内测版手机：年度收入和同比分析">](docs/images/android-beta/phone/zh-light-analysis-annual.png) |
+| [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="多币种资产汇总及每笔资产的银行、钱包或证券标识">](docs/images/android-beta/phone/zh-light-assets.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-calendar.png" width="220" alt="查看股息和利息日程">](docs/images/android-beta/phone/zh-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="记录股票买卖与盈亏">](docs/images/android-beta/phone/zh-light-stocks.png) |
 
-**Android 平板（内测版）· 年度统计分列**
-
-[<img src="docs/images/android-beta/tablet/zh-light-analysis-annual.png" width="760" alt="Android 内测版平板：左侧年度收入统计，右侧到账明细">](docs/images/android-beta/tablet/zh-light-analysis-annual.png)
+| 查看年度收入贡献 | 看清持仓集中度 | 只读查看币安资产 |
+| --- | --- | --- |
+| [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="查看年度收入贡献">](docs/images/android-beta/phone/zh-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-holdings.png" width="220" alt="看清持仓集中度">](docs/images/android-beta/phone/zh-light-analysis-holdings.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="只读查看币安资产">](docs/images/android-beta/phone/zh-light-crypto.png) |
 
 ## 本地运行
 

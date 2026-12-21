@@ -4,6 +4,7 @@ set -euo pipefail
 
 python3 site/check_docs.py
 python3 site/test_check_live.py
+node site/test_platform.mjs
 python3 site/build.py
 python3 -m http.server 8765 --bind 127.0.0.1 --directory output/site >output/site-server.log 2>&1 &
 server=$!

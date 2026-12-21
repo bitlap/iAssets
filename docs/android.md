@@ -64,8 +64,8 @@ flutter test --no-pub
 flutter build apk --debug --flavor store --no-pub
 flutter drive --flavor store --driver=test_driver/android_platform_driver.dart \
   --target=integration_test/android_platform_test.dart --no-pub --no-dds -d emulator-5580
-python3 scripts/capture_android.py --device emulator-5580 --output output/android-review/phone
-python3 scripts/capture_android.py --device emulator-5582 --output output/android-review/tablet
+python3 scripts/capture_android.py --device emulator-5580 --output output/android-review/phone --language all --flavor internal
+python3 scripts/capture_android.py --device emulator-5582 --output output/android-review/tablet --language all --flavor internal
 ```
 
 使用专用模拟器及同一演示种子采集真实 PNG，不使用用户资产或凭证。当前 Flutter 的原生 test 入口在本机出现 DDS／golden-stream 协议错误，使用同一 integration_test 的官方 drive 入口，不绕过功能断言。workmanager_android 暂使用旧 KGP，当前可构建，Flutter 已提示未来版本将移除兼容，升级时复查。

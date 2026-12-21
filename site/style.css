@@ -171,3 +171,33 @@ footer {border-top:1px solid var(--line);font-size:.9rem}
   .policy aside {display:none}
   .policy .contact {padding:18px}
 }
+
+/* Platform downloads stay readable without mixing store and test availability. */
+.download-options {display:grid;gap:10px;margin:24px 0 8px}
+.download-options article {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--panel);text-align:start}
+.download-options strong {font-size:1rem}
+.download-options small {margin:3px 0 0;font-size:.72rem;max-width:24ch;line-height:1.5}
+.download-options .download {padding:11px 14px;border-radius:12px;font-size:.8rem;flex-shrink:0;gap:8px}
+.download-options .download svg {width:16px;height:16px}
+.badge {display:inline-block;font-size:.64rem;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--accent);vertical-align:middle}
+.android-status,.release-notes {font-size:.72rem;color:var(--quiet)}
+.release-notes {text-decoration:underline;text-underline-offset:3px}
+.actions {margin-top:10px}
+.platform-switch {display:flex;justify-content:center;gap:4px;margin:10px auto 28px;border:1px solid var(--line);border-radius:30px;width:fit-content;padding:4px;background:var(--panel)}
+.platform-switch button {font:inherit;font-size:.8rem;border:0;cursor:pointer;padding:9px 16px;border-radius:24px;background:transparent;color:var(--quiet)}
+.platform-switch button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.device.android {aspect-ratio:1080/2424}
+.device.android img {width:100%;top:0;left:0;transform:none}
+.tablet-link {display:block;text-align:center;color:var(--quiet);font-size:.76rem;text-decoration:underline;text-underline-offset:4px;margin-top:16px}
+.closing-downloads {display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.closing .closing-downloads a {margin:0}
+@media(max-width:760px) {
+ .preview {margin-top:28px}
+ .preview .art {margin-top:18px}
+ .download-options {max-width:440px;margin:22px auto 8px}
+ .download-options article {padding:13px 12px;gap:8px}
+ .download-options .download {padding:10px;font-size:.74rem}
+ .download-options small {font-size:.68rem;max-width:none}
+ .download-options .download svg {display:none}
+}

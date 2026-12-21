@@ -64,15 +64,15 @@ These screenshots show the 3.3.0 beta on an iPhone simulator in light mode with 
 
 ### Android · Beta
 
-**Android beta preview**, shown with Chinese demo data. Phone screens show multiple accounts, the asset overview and annual income; the tablet shows the split layout. [Download the Android beta](docs/android-testing.md).
+**Android beta preview** with English demo data. [Download the Android beta](docs/android-testing.md). View the [tablet split layout](docs/images/android-beta/tablet/en-light-analysis-annual.png).
 
-| Phone · Multiple accounts | Phone · Asset overview | Phone · Annual income |
+| All assets in one currency | Plan dividends and interest | Track trades and returns |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="Android beta phone: stock holdings across multiple accounts">](docs/images/android-beta/phone/zh-light-stocks.png) | [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="Android beta phone: multi-currency asset overview">](docs/images/android-beta/phone/zh-light-assets.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="Android beta phone: annual income and year-over-year analysis">](docs/images/android-beta/phone/zh-light-analysis-annual.png) |
+| [<img src="docs/images/android-beta/phone/en-light-assets.png" width="220" alt="Assets by bank, wallet and securities firm, totaled in one currency">](docs/images/android-beta/phone/en-light-assets.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-calendar.png" width="220" alt="Plan dividends and interest">](docs/images/android-beta/phone/en-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/en-light-stocks.png" width="220" alt="Track trades and returns">](docs/images/android-beta/phone/en-light-stocks.png) |
 
-**Android tablet · Beta · Annual statistics in split view**
-
-[<img src="docs/images/android-beta/tablet/zh-light-analysis-annual.png" width="760" alt="Android beta tablet: annual income on the left and receipt details on the right">](docs/images/android-beta/tablet/zh-light-analysis-annual.png)
+| Compare income contributions | See your largest holdings | Read-only Binance balances |
+| --- | --- | --- |
+| [<img src="docs/images/android-beta/phone/en-light-analysis-annual.png" width="220" alt="Compare income contributions">](docs/images/android-beta/phone/en-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-holdings.png" width="220" alt="See your largest holdings">](docs/images/android-beta/phone/en-light-analysis-holdings.png) | [<img src="docs/images/android-beta/phone/en-light-crypto.png" width="220" alt="Read-only Binance balances">](docs/images/android-beta/phone/en-light-crypto.png) |
 
 ## Run locally
 
