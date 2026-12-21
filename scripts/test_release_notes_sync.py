@@ -38,6 +38,27 @@ class ReleaseSyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate version'):
             syncer.find_version('3.3.0', lambda path: [draft, {**draft, 'id': 201}])
 
+    def test_refreshing_older_public_version_does_not_promote_it_to_latest(self):
+        release = {'id': 7, 'name': 'v3.3.0', 'tag_name': 'v3.3.0', 'draft': False,
+                   'body': '# 3.3.0\n\nOriginal published wording.', 'assets': []}
+        patches = []
+        def api(path, method='GET', data=None):
+            if path.startswith('/releases?'):
+                return [dict(release)]
+            if path == '/releases/latest':
+                return {'id': 999, 'tag_name': 'v3.4.0'}
+            if path == '/releases/7':
+                if method == 'PATCH':
+                    patches.append(data)
+                    release.update(data)
+                return dict(release)
+            self.fail(path)
+        syncer.sync('3.3.0', call=api)
+        self.assertEqual(len(patches), 1)
+        self.assertEqual(patches[0]['make_latest'], 'false')
+        self.assertTrue(release['body'].startswith('# 3.3.0\n\nOriginal published wording.'))
+        self.assertFalse(release['draft'])
+
 
 if __name__ == '__main__':
     unittest.main()

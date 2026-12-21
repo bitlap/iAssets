@@ -73,7 +73,11 @@ def sync(version, tag=None, call=api):
         if tag:
             changes['tag_name'] = tag
     if any(release.get(k) != value for k, value in changes.items()):
-        call('/releases/' + str(release['id']), 'PATCH', changes)
+        payload = dict(changes)
+        if not release['draft']:
+            latest = call('/releases/latest')
+            payload['make_latest'] = 'true' if latest and latest['id'] == release['id'] else 'false'
+        call('/releases/' + str(release['id']), 'PATCH', payload)
     result = call('/releases/' + str(release['id']))
     if result['body'] != body or result['draft'] != release['draft']:
         raise ValueError('Release notes readback failed')

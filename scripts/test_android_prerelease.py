@@ -77,6 +77,8 @@ class AndroidVersionAssetsTests(unittest.TestCase):
                 mutations.append((path, method))
             if path.startswith('/releases?'):
                 return copy.deepcopy(list(database.values()))
+            if path == '/releases/latest':
+                return {'id': 7 if database.get(7, {}).get('draft') is False else 999}
             if path == '/releases' and method == 'POST':
                 database[7] = {**data, 'id': 7, 'assets': [],
                     'upload_url': 'https://uploads.github.com/7/assets{?name}',
@@ -142,6 +144,7 @@ class AndroidVersionAssetsTests(unittest.TestCase):
             self.assertEqual(notes.split_android(database[7]['body'])[0], base)
             self.assertIn('/releases/download/v3.3.0/', database[7]['body'])
             self.assertFalse(database[7]['draft'])
+            self.assertEqual(database[7]['make_latest'], 'true')
             count = len(mutations)
             result = publisher.publish(self.run, evidence, files, hashes)
             self.assertIn('already public', result['skipped'])
