@@ -20,7 +20,7 @@ class AppLayout {
   // 参照股息页：主要组件留 8 点，卡片及分类内部使用 4 点。
   static const double sectionGap = 8;
   static const double listItemGap = 4;
-  // 股票、平仓记录和资产操作记录共用列表卡片留白。
+  // 股票、平仓记录和资产变更记录共用列表卡片留白。
   static const EdgeInsets listCardPadding = EdgeInsets.symmetric(
     horizontal: 10,
     vertical: 8,

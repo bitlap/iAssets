@@ -903,7 +903,7 @@ const Map<String, String> stringsSv = {
       "Registrera försäljningslikviden separat bland dina kontanta tillgångar.",
   "entryRecordOnly":
       "Endast för dokumentation. Ingen order skickas till en mäklare.",
-  "activityTitle": "Aktivitetslogg",
+  "activityTitle": "Ändringshistorik",
   "activitySearch": "Sök efter tillgång, institut eller anteckning",
   "activityAllActions": "Alla åtgärder",
   "activityChange": "Ändring",
@@ -927,10 +927,10 @@ const Map<String, String> stringsSv = {
   "activityMove": "Kategori ändrad",
   "activityDelete": "Raderad",
   "activityRetry": "Kunde inte läsa in. Tryck för att försöka igen.",
-  "activityEmpty": "Ingen aktivitet under perioden",
+  "activityEmpty": "Inga ändringar under perioden",
   "activityHistoryHint":
       "Saldoändringar motsvarar inte avkastningen på investeringar.",
-  "activityDetails": "Aktivitetsdetaljer",
+  "activityDetails": "Ändringsdetaljer",
   "activityBefore": "Före",
   "activityAfter": "Efter",
   "activitySnapshotHint": "Uppgifterna visar läget vid åtgärden och påverkas inte av senare ändringar.",

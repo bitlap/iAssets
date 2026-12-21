@@ -902,7 +902,7 @@ const Map<String, String> stringsId = {
   "entryCashHint": "Catat hasil penjualan secara terpisah dalam aset kas Anda.",
   "entryRecordOnly":
       "Hanya untuk pencatatan. Tidak ada order yang dikirim ke broker.",
-  "activityTitle": "Riwayat aktivitas",
+  "activityTitle": "Riwayat perubahan",
   "activitySearch": "Cari aset, institusi, atau catatan",
   "activityAllActions": "Semua tindakan",
   "activityChange": "Perubahan",
@@ -926,10 +926,10 @@ const Map<String, String> stringsId = {
   "activityMove": "Kategori diubah",
   "activityDelete": "Dihapus",
   "activityRetry": "Gagal memuat. Ketuk untuk mencoba lagi.",
-  "activityEmpty": "Tidak ada aktivitas pada periode ini",
+  "activityEmpty": "Tidak ada perubahan pada periode ini",
   "activityHistoryHint":
       "Perubahan saldo tidak menunjukkan imbal hasil investasi.",
-  "activityDetails": "Detail aktivitas",
+  "activityDetails": "Detail perubahan",
   "activityBefore": "Sebelum",
   "activityAfter": "Sesudah",
   "activitySnapshotHint": "Data ini sesuai dengan waktu tindakan dan tidak terpengaruh oleh perubahan berikutnya.",

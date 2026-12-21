@@ -22,7 +22,7 @@
 | [持仓校正](stock-position-adjustments.md) | 最终股数、成本校正、快照、收益口径及本地验证范围。 |
 | [股票财务口径](financial-terms.md) | 金额、盈亏与股息指标的统一定义。 |
 | [收入日历与分析](dividend-analysis.md) | 股息与定期利息、实际到账登记、公开公告来源及统计口径。 |
-| [交易表单与资产操作记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产操作快照及深浅主题。 |
+| [交易表单与资产变更记录](trade-forms-asset-activity.md) | 开仓、加减仓、派息股数、资产变更快照及深浅主题。 |
 | [底部弹窗验证记录](implementation-checks/bottom-action-sheets.md) | 自适应高度、仅变化项对照、统一按钮及多语言主题验证。 |
 | [iOS 组件](widgets.md) | 尺寸、语言、数据更新、隐私与 App Groups。 |
 | [构建53后仓库复查](implementation-checks/repository-audit-build53.md) | 文档、注释、33语言、间距、36张展示图及商店文案核对。 |

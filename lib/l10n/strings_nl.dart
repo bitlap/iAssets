@@ -893,7 +893,7 @@ const Map<String, String> stringsNl = {
   "entryCashHint":
       "Leg de verkoopopbrengst apart vast bij uw liquide middelen.",
   "entryRecordOnly": "Alleen voor administratie. Er wordt geen order naar een broker gestuurd.",
-  "activityTitle": "Activiteitenlogboek",
+  "activityTitle": "Wijzigingsgeschiedenis",
   "activitySearch": "Zoek op bezit, instelling of notitie",
   "activityAllActions": "Alle acties",
   "activityChange": "Wijziging",
@@ -917,10 +917,10 @@ const Map<String, String> stringsNl = {
   "activityMove": "Categorie gewijzigd",
   "activityDelete": "Verwijderd",
   "activityRetry": "Laden mislukt. Tik om opnieuw te proberen.",
-  "activityEmpty": "Geen activiteiten in deze periode",
+  "activityEmpty": "Geen wijzigingen in deze periode",
   "activityHistoryHint":
       "Saldowijzigingen geven het beleggingsrendement niet weer.",
-  "activityDetails": "Activiteitsdetails",
+  "activityDetails": "Wijzigingsdetails",
   "activityBefore": "Voor",
   "activityAfter": "Na",
   "activitySnapshotHint": "Dit is de situatie op het moment van de actie. Latere wijzigingen hebben hier geen invloed op.",

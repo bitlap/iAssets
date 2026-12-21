@@ -39,7 +39,7 @@ class PortfolioSectionHeading extends StatelessWidget {
   }
 }
 
-/// 平仓记录和资产操作记录共用单行入口。空间不足时只保留图标。
+/// 平仓记录和资产变更记录共用单行入口。空间不足时只保留图标。
 class PortfolioHistoryButton extends StatelessWidget {
   static const minWidth = 44.0;
   static const _iconSize = 18.0;

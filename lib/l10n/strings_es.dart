@@ -898,7 +898,7 @@ const Map<String, String> stringsEs = {
   "entryCashHint": "Registra por separado el producto de la venta en tus activos en efectivo.",
   "entryRecordOnly":
       "Solo para llevar registros. No se enviará ninguna orden a un bróker.",
-  "activityTitle": "Historial de operaciones",
+  "activityTitle": "Historial de cambios",
   "activitySearch": "Buscar activo, entidad o nota",
   "activityAllActions": "Todas las acciones",
   "activityChange": "Variación",
@@ -922,10 +922,10 @@ const Map<String, String> stringsEs = {
   "activityMove": "Cambio de categoría",
   "activityDelete": "Eliminado",
   "activityRetry": "No se pudo cargar. Toca para reintentar.",
-  "activityEmpty": "Sin operaciones en este período",
+  "activityEmpty": "Sin cambios en este período",
   "activityHistoryHint":
       "Los cambios de saldo no representan el rendimiento de la inversión.",
-  "activityDetails": "Detalles de la operación",
+  "activityDetails": "Detalles del cambio",
   "activityBefore": "Antes",
   "activityAfter": "Después",
   "activitySnapshotHint": "El registro muestra los datos en el momento de la acción. Los cambios posteriores no lo modifican.",

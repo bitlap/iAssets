@@ -908,7 +908,7 @@ const Map<String, String> stringsNb = {
   "entryCashHint":
       "Registrer salgsinntekten separat i dine kontante eiendeler.",
   "entryRecordOnly": "Kun for registrering. Ingen ordre sendes til en megler.",
-  "activityTitle": "Aktivitetslogg",
+  "activityTitle": "Endringshistorikk",
   "activitySearch": "Søk etter eiendel, institusjon eller notat",
   "activityAllActions": "Alle handlinger",
   "activityChange": "Endring",
@@ -932,10 +932,10 @@ const Map<String, String> stringsNb = {
   "activityMove": "Kategori endret",
   "activityDelete": "Slettet",
   "activityRetry": "Kunne ikke laste inn. Trykk for å prøve igjen.",
-  "activityEmpty": "Ingen aktivitet i denne perioden",
+  "activityEmpty": "Ingen endringer i denne perioden",
   "activityHistoryHint":
       "Saldoendringer viser ikke avkastningen på investeringen.",
-  "activityDetails": "Aktivitetsdetaljer",
+  "activityDetails": "Endringsdetaljer",
   "activityBefore": "Før",
   "activityAfter": "Etter",
   "activitySnapshotHint": "Opplysningene gjelder da handlingen ble utført og påvirkes ikke av senere endringer.",

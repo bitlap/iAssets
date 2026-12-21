@@ -904,7 +904,7 @@ const Map<String, String> stringsCs = {
       "Výnos z prodeje zaznamenejte zvlášť v hotovostních aktivech.",
   "entryRecordOnly":
       "Pouze pro evidenci. Brokerovi nebude odeslán žádný pokyn.",
-  "activityTitle": "Historie aktivit",
+  "activityTitle": "Historie změn",
   "activitySearch": "Hledat majetek, instituci nebo poznámku",
   "activityAllActions": "Všechny akce",
   "activityChange": "Změna",
@@ -928,9 +928,9 @@ const Map<String, String> stringsCs = {
   "activityMove": "Změněna kategorie",
   "activityDelete": "Smazáno",
   "activityRetry": "Načtení se nezdařilo. Klepnutím to zkuste znovu.",
-  "activityEmpty": "V tomto období nejsou žádné operace",
+  "activityEmpty": "V tomto období nejsou žádné změny",
   "activityHistoryHint": "Změny zůstatku nepředstavují výnos z investic.",
-  "activityDetails": "Podrobnosti operace",
+  "activityDetails": "Podrobnosti změny",
   "activityBefore": "Před",
   "activityAfter": "Po",
   "activitySnapshotHint":

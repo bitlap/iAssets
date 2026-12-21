@@ -42,11 +42,11 @@ Finder recordCards(StockRecordKind kind) => kind == StockRecordKind.operations
     : find.byType(Dismissible);
 
 void main() {
-  test('股票交易记录与资产操作记录使用不同名称', () {
+  test('股票交易记录与资产变更记录使用不同名称', () {
     addTearDown(() => L10n.applyLanguage(L10n.langZh));
     for (final (lang, trades, activity) in [
-      (L10n.langZh, '交易记录', '操作记录'),
-      (L10n.langZhHant, '交易記錄', '操作紀錄'),
+      (L10n.langZh, '交易记录', '变更记录'),
+      (L10n.langZhHant, '交易記錄', '變更紀錄'),
     ]) {
       L10n.applyLanguage(lang);
       expect(StockRecordKind.operations.title, trades);

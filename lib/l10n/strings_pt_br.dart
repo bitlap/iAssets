@@ -899,7 +899,7 @@ const Map<String, String> stringsPtBr = {
       "Registre o valor da venda separadamente nos seus ativos em dinheiro.",
   "entryRecordOnly":
       "Apenas para registro. Nenhuma ordem será enviada à corretora.",
-  "activityTitle": "Histórico de atividades",
+  "activityTitle": "Histórico de alterações",
   "activitySearch": "Buscar ativo, instituição ou nota",
   "activityAllActions": "Todas as ações",
   "activityChange": "Variação",
@@ -923,10 +923,10 @@ const Map<String, String> stringsPtBr = {
   "activityMove": "Mudança de categoria",
   "activityDelete": "Excluído",
   "activityRetry": "Não foi possível carregar. Toque para tentar novamente.",
-  "activityEmpty": "Nenhuma operação neste período",
+  "activityEmpty": "Nenhuma alteração neste período",
   "activityHistoryHint":
       "Variações no saldo não representam o rendimento dos investimentos.",
-  "activityDetails": "Detalhes da operação",
+  "activityDetails": "Detalhes da alteração",
   "activityBefore": "Antes",
   "activityAfter": "Depois",
   "activitySnapshotHint": "Este registro mostra os dados no momento da ação e não muda com edições posteriores.",

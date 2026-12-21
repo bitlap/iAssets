@@ -895,7 +895,7 @@ const Map<String, String> stringsBn = {
   "entryCashHint": "বিক্রির অর্থ আপনার নগদ সম্পদে আলাদাভাবে নথিভুক্ত করুন।",
   "entryRecordOnly":
       "শুধু হিসাব রাখার জন্য। ব্রোকারের কাছে কোনো অর্ডার পাঠানো হবে না।",
-  "activityTitle": "কার্যকলাপের রেকর্ড",
+  "activityTitle": "পরিবর্তনের ইতিহাস",
   "activitySearch": "সম্পদ, প্রতিষ্ঠান বা নোট খুঁজুন",
   "activityAllActions": "সব কার্যকলাপ",
   "activityChange": "পরিবর্তন",
@@ -919,10 +919,10 @@ const Map<String, String> stringsBn = {
   "activityMove": "বিভাগ পরিবর্তিত",
   "activityDelete": "মুছে ফেলা হয়েছে",
   "activityRetry": "লোড করা যায়নি। আবার চেষ্টা করতে ট্যাপ করুন।",
-  "activityEmpty": "এই সময়ে কোনো কার্যকলাপ নেই",
+  "activityEmpty": "এই সময়ে কোনো পরিবর্তনের রেকর্ড নেই",
   "activityHistoryHint":
       "ব্যালেন্সের পরিবর্তন বিনিয়োগের রিটার্ন নির্দেশ করে না।",
-  "activityDetails": "কার্যকলাপের বিবরণ",
+  "activityDetails": "পরিবর্তনের বিবরণ",
   "activityBefore": "আগে",
   "activityAfter": "পরে",
   "activitySnapshotHint": "এই রেকর্ডে কার্যকলাপের সময়কার তথ্য থাকে। পরের পরিবর্তন এতে প্রভাব ফেলে না।",

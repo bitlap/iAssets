@@ -895,7 +895,7 @@ const Map<String, String> stringsRo = {
       "Înregistrează separat încasările din vânzare în activele în numerar.",
   "entryRecordOnly":
       "Doar pentru evidență. Nu se trimite niciun ordin către un broker.",
-  "activityTitle": "Istoricul activităților",
+  "activityTitle": "Istoricul modificărilor",
   "activitySearch": "Caută un activ, o instituție sau o notă",
   "activityAllActions": "Toate acțiunile",
   "activityChange": "Variație",
@@ -919,10 +919,10 @@ const Map<String, String> stringsRo = {
   "activityMove": "Categorie schimbată",
   "activityDelete": "Șters",
   "activityRetry": "Nu s-a putut încărca. Atinge pentru a reîncerca.",
-  "activityEmpty": "Nicio activitate în această perioadă",
+  "activityEmpty": "Nicio modificare în această perioadă",
   "activityHistoryHint":
       "Variațiile soldului nu reprezintă randamentul investițiilor.",
-  "activityDetails": "Detalii activitate",
+  "activityDetails": "Detaliile modificării",
   "activityBefore": "Înainte",
   "activityAfter": "După",
   "activitySnapshotHint": "Înregistrarea reflectă situația din momentul acțiunii și nu este afectată de modificările ulterioare.",
