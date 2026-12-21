@@ -18,6 +18,8 @@ def main():
     parser.add_argument('--device', required=True)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--seed', default='20261221')
+    parser.add_argument('--language', choices=['zh', 'zh-hant', 'en', 'all'], default='zh')
+    parser.add_argument('--flavor', choices=['store', 'internal'], default='store')
     args = parser.parse_args()
     if not args.device.startswith('emulator-'):
         parser.error('Use a dedicated emulator, never a physical device')
@@ -25,10 +27,11 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     if list(output.glob('*.png')):
         parser.error('Choose a new output directory to preserve previous evidence')
-    command = [os.environ.get('FLUTTER_BIN', 'flutter'), 'drive', '--flavor', 'store', '--no-pub', '--no-dds',
+    language = '' if args.language == 'all' else args.language
+    command = [os.environ.get('FLUTTER_BIN', 'flutter'), 'drive', '--flavor', args.flavor, '--no-pub', '--no-dds',
                '--dart-define=IASSETS_README_CAPTURE=true',
                '--dart-define=IASSETS_README_REVISION=8',
-               '--dart-define=IASSETS_README_LANGUAGE=zh',
+               f'--dart-define=IASSETS_README_LANGUAGE={language}',
                f'--dart-define=IASSETS_DEMO_SEED={args.seed}',
                '--driver=test_driver/ui_capture_driver.dart',
                '--target=integration_test/readme_capture_test.dart', '-d', args.device]
@@ -36,7 +39,8 @@ def main():
     started = time.time()
     with (output/'capture.log').open('w') as log:
         result = subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
-    evidence = {'device':args.device, 'seed':args.seed, 'started':started,
+    evidence = {'device':args.device, 'seed':args.seed, 'language':args.language,
+                'flavor':args.flavor, 'started':started,
                 'sourceSHA':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                 'dirty':bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip()),
                 'exitCode':result.returncode,'images':sorted(p.name for p in output.glob('*.png'))}
