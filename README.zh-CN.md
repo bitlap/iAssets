@@ -43,15 +43,15 @@ iAssets 是面向 iPhone 和 iPad 的开源个人资产管理 App。把股票与
 
 ## 界面预览
 
-以下为 3.3.0 内测版的 iPhone 模拟器截图，使用浅色主题和演示数据。滑动切换分析标签，可查看收入和持仓占比。资产页按所选币种汇总，编辑净值时会保留原始精度。点击图片查看大图，或浏览 [iPad 展示图](docs/images/ipad-air-13)。
+以下为 3.3.0 内测版的 iPhone 模拟器截图，使用浅色主题和演示数据。年度统计展示收入占比、同比和账户合计，股息记录保留逐笔到账；滑动切换分析标签，可查看收入和持仓占比。资产页按所选币种汇总，编辑净值时会保留原始精度。点击图片查看大图，或浏览 [iPad 展示图](docs/images/ipad-air-13)。
 
 | 汇总多币种资产 | 查看股息和利息日程 | 记录股票买卖与盈亏 |
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="多币种资产汇总及每笔资产的银行、钱包或证券标识">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="查看股息和利息日程">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="记录股票买卖与盈亏">](docs/images/iphone-17-pro/zh-light-stocks.webp) |
 
-| 对比历年收入 | 看清持仓集中度 | 只读查看币安资产 |
+| 查看年度收入贡献 | 看清持仓集中度 | 只读查看币安资产 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="对比历年收入">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="看清持仓集中度">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="查看年度收入贡献">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="看清持仓集中度">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
 
 ## 本地运行
 

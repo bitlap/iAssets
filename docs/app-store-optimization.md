@@ -6,6 +6,8 @@
 
 [3.3.0（86）](release-checks/3.3.0-86-testflight.md) 更新三语手机和平板展示图，收入日历的待核对入口标注过去 365 天。商店产品描述和关键词仍适用。
 
+[3.3.0（93）展示图](release-checks/3.3.0-93-screenshots.md)已按年度贡献界面重新采集三语、两种设备的 48 张图片。年度统计突出收入占比与同比，股息记录保留逐笔到账，iPad 使用分栏。README 与官网引用同一批图片；App Store 后台截图尚未同步。
+
 [3.3.0（85）](release-checks/3.3.0-85-testflight.md) 已在仓库更新分账户持仓的三语展示图、31 种语言的产品描述与关键词。内测只修改构建专属说明。正式送审前需以最终版本同步商店各地区的文案、截图与升级提醒。
 
 [3.3.0（84）](release-checks/3.3.0-84-testflight.md) 已重新采集 iPhone 和 iPad 的简体中文、繁体中文和英文展示图，包含新版收入日历、年度统计和持仓分析。此次仅更新仓库图片，商店草稿中的图片和更新说明待正式送审前同步。三种语言沿用同一组演示数据，来源见[展示图清单](images/manifest.json)。README 和官网直接引用对应的 iPhone 图片。[3.3.0 商店草稿](release-checks/3.3.0-无构建-store-copy.md)已同步下表所列文案。[更新说明和截图](release-checks/3.3.0-无构建-screenshots-notes.md)此前已按四条版本日志和构建 79、80 的展示图同步至 32 个地区，当时回读 512 张截图均已处理完成。草稿尚未绑定构建或送审。
@@ -44,14 +46,14 @@
 
 ## 已完成的展示图
 
-八个场景均来自白色主题的 iPhone 和 iPad 模拟器，使用演示数据。股票页展示平仓记录入口，年度统计展示月均收入和历年同期到账金额。每张图保留完整界面，顶部配有价值标题和说明。手机标题分两行，iPad 标题为单行。
+八个场景均来自白色主题的 iPhone 和 iPad 模拟器，使用演示数据。股票页展示平仓记录入口，年度统计展示收入占比、同比、月均收入和历年同期到账金额。每张图保留完整界面，顶部配有价值标题和说明。手机标题分两行，iPad 标题为单行。
 
 | 顺序 | 场景 | 简体标题 | 繁體標題 | English heading |
 | --- | --- | --- | --- | --- |
 | 1 | assets | 所有资产，一目了然 | 所有資產，一目瞭然 | All your assets in one place |
 | 2 | analysis-calendar | 股息和利息，何时到账 | 股息和利息，何時入帳 | Dividends and interest, by date |
 | 3 | stocks | 每笔买卖，盈亏清晰 | 每筆買賣，損益清楚 | Track trades and returns |
-| 4 | analysis-annual | 年度收入，按月核对 | 年度收入，按月核對 | Your income by month |
+| 4 | analysis-annual | 年度收入，看清每股贡献 | 年度收入，看清每股貢獻 | Understand your income |
 | 5 | currency | 汇率变化，影响多少 | 匯率變化，影響多少 | See your currency mix |
 | 6 | reminders | 定期存款，到期前提醒 | 定期存款，到期前提醒 | Get a reminder before maturity |
 | 7 | analysis-holdings | 持仓集中度，一目了然 | 持倉集中度，一目瞭然 | See your largest holdings |

@@ -42,15 +42,15 @@ Try the [demo portfolio](docs/first-use.md) to practice recording trades, divide
 
 ## Screenshots
 
-These screenshots show the 3.3.0 beta on an iPhone simulator in light mode with sample data. Swipe between analysis tabs to compare income and portfolio weights. Assets shows totals in the selected currency and keeps the original NAV precision when you edit. Select an image to enlarge it or browse the [iPad screenshots](docs/images/ipad-air-13).
+These screenshots show the 3.3.0 beta on an iPhone simulator in light mode with sample data. Annual statistics show income shares and year-over-year changes; dividend records retain individual receipts. Swipe between analysis tabs to explore income and portfolio weights. Assets shows totals in the selected currency and keeps the original NAV precision when you edit. Select an image to enlarge it or browse the [iPad screenshots](docs/images/ipad-air-13).
 
 | All assets in one currency | Plan dividends and interest | Track trades and returns |
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="Assets by bank, wallet and securities firm, totaled in one currency">](docs/images/iphone-17-pro/en-light-assets.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-calendar.webp" width="220" alt="Plan dividends and interest">](docs/images/iphone-17-pro/en-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Track trades and returns">](docs/images/iphone-17-pro/en-light-stocks.webp) |
 
-| Compare income by year | See your largest holdings | Read-only Binance balances |
+| Compare income contributions | See your largest holdings | Read-only Binance balances |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Compare income by year">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-holdings.webp" width="220" alt="See your largest holdings">](docs/images/iphone-17-pro/en-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Read-only Binance balances">](docs/images/iphone-17-pro/en-light-crypto.webp) |
+| [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Compare income contributions">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-holdings.webp" width="220" alt="See your largest holdings">](docs/images/iphone-17-pro/en-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Read-only Binance balances">](docs/images/iphone-17-pro/en-light-crypto.webp) |
 
 ## Run locally
 
