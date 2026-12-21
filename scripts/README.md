@@ -186,3 +186,5 @@ App Store截图设备组必须与平台必需规格一致，不能只核对像�
 年度统计与股息记录的股票分组预览使用独立的 `iAssets Group Card Preview` 模拟器，避免与其他 UI 任务复用设备。命令 `python3 scripts/capture_dividend_groups.py --device <UUID> --output output/dividend-group-review` 采集两页的折叠、展开、筛选和年度统计共十张原图。示例数据固定种子，当前年每个账户保留一笔已登记记录，历史年度保留用于展示同比；此配置仅用于截图测试，不用于发布包。原生 XCTest 可能留下系统通知弹窗，布局采集前冷启动该专用模拟器；截图用例隔离通知通道，不代表系统授权流程已验证。
 
 月度复盘截图复用同类专用设备，运行 `python3 scripts/capture_monthly_review.py --device <UUID> --output output/monthly-review`。采集全年入口、完整月份复盘、当月截至今日、返回全年、股息筛选和定期利息筛选六个状态；手机和 iPad 分别运行，禁止使用用户调试中的设备。
+
+股息和定期利息的月度／年度复盘对照使用 `python3 scripts/capture_income_reviews.py --device <UUID> --output output/income-review-matrix`。两类收入各采集年度概览、年度同比分析和月度复盘，共六张；手机与 iPad 分别运行。月度选用演示数据中本年及上年均有实收利息的同一月份，不补造记录，采集清单保存实际年份、月份与源码。
