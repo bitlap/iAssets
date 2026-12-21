@@ -23,6 +23,27 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
     final month = DateFormat.yMMM(L10n.intlLocale)
         .format(DateTime(review.year, review.month));
     final driver = review.driver;
+    final baseline = review.lastYear;
+    final hasBaseline =
+        review.complete && baseline.missing == 0 && baseline.counted > 0;
+    final hasChange =
+        hasBaseline && review.total.missing == 0 && review.total.counted > 0;
+    final delta = review.total.amount - baseline.amount;
+    Widget detail(String label, String value) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: Text(label, style: TextStyles.caption)),
+        const SizedBox(width: 8),
+        Flexible(
+          child: SensitiveText(
+            value,
+            fitWidth: true,
+            style: TextStyles.body13,
+            textAlign: TextAlign.end,
+          ),
+        ),
+      ],
+    );
     Widget change(String label, double? value) => Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,6 +117,19 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
               const SizedBox(width: 12),
               change(L10n.t('incomeYoY'), review.yearChange),
             ],
+          ),
+          const Divider(height: 1),
+          detail(
+            L10n.t('priorPeriod'),
+            hasBaseline
+                ? CurrencyUtil.formatMoney(baseline.amount, review.currency)
+                : '—',
+          ),
+          detail(
+            L10n.t('incomeYoYChange'),
+            hasChange
+                ? '${delta > 0 ? '+' : ''}${CurrencyUtil.formatMoney(delta, review.currency)}'
+                : '—',
           ),
           if (driver != null) ...[
             const Divider(height: 1),

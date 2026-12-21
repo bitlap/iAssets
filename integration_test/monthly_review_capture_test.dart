@@ -121,6 +121,16 @@ void main() {
     expect(find.byType(MonthlyIncomeReviewCard), findsNothing);
     await capture('annual-after-review');
     for (final source in [IncomeSource.dividend, IncomeSource.interest]) {
+      for (final view in tester.stateList<ScrollableState>(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Scrollable &&
+              axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+        ),
+      )) {
+        view.position.jumpTo(0);
+      }
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('annual-filters')));
       await tester.pumpAndSettle();
       final menu = find.byKey(const ValueKey('annual-source'));
@@ -132,6 +142,31 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('annual-filters')));
       await tester.pumpAndSettle();
+      if (width < 840) {
+        final heading = find.text(L10n.t('incomeDetails'));
+        final view = tester
+            .stateList<ScrollableState>(
+              find.byWidgetPredicate(
+                (w) =>
+                    w is Scrollable &&
+                    axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+              ),
+            )
+            .last;
+        for (var i = 0; i < 60 && heading.evaluate().isEmpty; i++) {
+          final position = view.position;
+          position.jumpTo(
+            (position.pixels + 180).clamp(
+              position.minScrollExtent,
+              position.maxScrollExtent,
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
+        expect(heading, findsOneWidget);
+        revealVertically(tester.element(heading));
+        await tester.pumpAndSettle();
+      }
       expect(find.text(L10n.t('incomeDetails')), findsOneWidget);
       if (width >= 840 && source == IncomeSource.interest) {
         final changes = find.byWidgetPredicate(

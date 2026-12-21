@@ -621,6 +621,7 @@ extension _ChangeDetails on AnalysisPageState {
     IncomeComparison data, {
     required bool dividend,
     required bool interest,
+    bool summary = true,
   }) {
     final changes = data.changes;
     final period = data.month == null
@@ -645,36 +646,44 @@ extension _ChangeDetails on AnalysisPageState {
         : DateFormat.yMMM(L10n.intlLocale)
               .format(DateTime(data.stats.year, data.month! + 1));
     return [
-      _heading('${L10n.t('incomeYoY')} · $period'),
-      _panel(
-        Column(
-          spacing: AppLayout.sectionGap,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                SensitiveText(
-                  _signed(data.change),
-                  style: TextStyles.headline.copyWith(color: AppColors.accent),
-                ),
-                SensitiveText(
-                  data.before > 0
-                      ? _percent(data.change / data.before * 100)
-                      : '—',
-                  style: TextStyles.subtitle,
-                ),
-              ],
-            ),
-            _line(L10n.t('priorPeriod'), _money(data.before), sensitive: true),
-          ],
+      if (summary) ...[
+        _heading('${L10n.t('incomeYoY')} · $period'),
+        _panel(
+          Column(
+            spacing: AppLayout.sectionGap,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  SensitiveText(
+                    _signed(data.change),
+                    style: TextStyles.headline.copyWith(
+                      color: AppColors.accent,
+                    ),
+                  ),
+                  SensitiveText(
+                    data.before > 0
+                        ? _percent(data.change / data.before * 100)
+                        : '—',
+                    style: TextStyles.subtitle,
+                  ),
+                ],
+              ),
+              _line(
+                L10n.t('priorPeriod'),
+                _money(data.before),
+                sensitive: true,
+              ),
+            ],
+          ),
+          selected: true,
         ),
-        selected: true,
-      ),
-      _gap(),
+        _gap(),
+      ],
       _heading(L10n.t('incomeDrivers')),
       _gap(),
       _panel(

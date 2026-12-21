@@ -2046,7 +2046,12 @@ class AnalysisPageState extends State<AnalysisPage>
     final driverWidgets = <Widget>[
       if (showDrivers) ...[
         _gap(),
-        ..._drivers(comparison, dividend: !interest, interest: !dividend),
+        ..._drivers(
+          comparison,
+          dividend: !interest,
+          interest: !dividend,
+          summary: month == null,
+        ),
       ],
     ];
     if (wide) {
@@ -2057,7 +2062,12 @@ class AnalysisPageState extends State<AnalysisPage>
       ]);
     }
     final content = <Widget>[
-      if (!wide && review != null) ...[...reviewWidgets, _gap()],
+      if (!wide) ...[
+        ...reviewWidgets,
+        ...driverWidgets,
+        if (all) ...[_gap(), ...history],
+        _gap(),
+      ],
       _heading(
         detailsTitle,
         trailing: !all && !inlineHistory
@@ -2080,8 +2090,6 @@ class AnalysisPageState extends State<AnalysisPage>
       if (showReceipts) ...periodReceipts,
       if (interest)
         for (final term in receipts) ...[_termCard(term), _gap(4)],
-      if (!wide) ...driverWidgets,
-      if (all && !wide) ...[_gap(), ...history],
     ];
     return _sections(
       wide,

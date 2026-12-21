@@ -717,6 +717,12 @@ void main() {
         expect(recap, findsOneWidget);
         final review = tester.widget<MonthlyIncomeReviewCard>(recap).review;
         expect(review.month, 1);
+        expect(
+          find.text(
+            '${L10n.t('incomeYoY')} · ${DateFormat.MMM(L10n.intlLocale).format(DateTime(now.year, 1))}',
+          ),
+          findsNothing,
+        );
         if (width >= 840) {
           expect(tester.getCenter(recap).dx, lessThan(width / 2));
         } else {
@@ -748,7 +754,7 @@ void main() {
         }
         // 股息分红列表沿用股票卡片的图标、名称和代码，图标与两行文字垂直居中。
         final changeRow = key('income-change-BBB');
-        // 年度贡献卡片优先展示，同比归因位于列表下方，先滚入可见区域。
+        // 复盘与同比分析在到账明细前；按需滚入股票同比条目。
         final views = tester
             .stateList<ScrollableState>(
               find.byWidgetPredicate(
@@ -793,6 +799,34 @@ void main() {
         expect(companyText.style?.fontWeight, FontWeight.bold);
         expect(companyText.style?.height, 1.2);
         expect(tester.widget<Text>(symbol).style?.height, 1.2);
+        if (width < 840) {
+          final position = Scrollable.of(tester.element(changeRow)).position;
+          final savedOffset = position.pixels;
+          final analysisBottom =
+              savedOffset + tester.getBottomLeft(changeRow).dy;
+          final receiptsHeading = find.text(L10n.t('incomeDetails'));
+          for (var i = 0; i < 40 && receiptsHeading.evaluate().isEmpty; i++) {
+            position.jumpTo(
+              (position.pixels + 180).clamp(
+                position.minScrollExtent,
+                position.maxScrollExtent,
+              ),
+            );
+            await tester.pumpAndSettle();
+          }
+          expect(receiptsHeading, findsOneWidget);
+          expect(
+            position.pixels + tester.getTopLeft(receiptsHeading).dy,
+            greaterThan(analysisBottom),
+          );
+          position.jumpTo(
+            savedOffset.clamp(
+              position.minScrollExtent,
+              position.maxScrollExtent,
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
         await tap(changeRow);
         final changeSheet = find.byType(AppFormSheet);
         expect(changeSheet, findsOneWidget);

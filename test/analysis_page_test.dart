@@ -869,16 +869,18 @@ void main() {
           .onChanged(year);
       await tester.pumpAndSettle();
       await details(2);
+      expect(find.text(L10n.t('incomeDetails')), findsOneWidget);
       await top();
       expect(find.text('1月到账明细'), findsNothing);
-      expect(find.text(L10n.t('incomeDetails')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('monthly-bar-0')));
       await tester.pumpAndSettle();
+      await details(1);
       expect(find.text(L10n.t('incomeDetails')), findsOneWidget);
       expect(find.text(L10n.t('analysisAfterTaxReceived')), findsNothing);
       expect(find.text(L10n.t('dividendReceivedAmount')), findsNothing);
       expect(find.text(L10n.t('analysisDetails')), findsNothing);
       expect(find.text(r'$90.00'), findsWidgets);
+      await top();
       await tester.tap(find.byKey(const ValueKey('annual-filters')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('annual-year')), findsNothing);
@@ -935,9 +937,12 @@ void main() {
           .onChanged(PositionScope.held);
       await tester.pumpAndSettle();
       await details(2);
-      await tester.tap(
-        find.byKey(const ValueKey('annual-view-dividend-records')),
+      final ledgerLink = find.byKey(
+        const ValueKey('annual-view-dividend-records'),
       );
+      revealVertically(tester.element(ledgerLink));
+      await tester.pumpAndSettle();
+      await tester.tap(ledgerLink);
       await tester.pumpAndSettle();
       final ledger = tester.widget<GlobalDividendPage>(
         find.byType(GlobalDividendPage),
@@ -1313,9 +1318,7 @@ void main() {
           );
         }
         checkCenter(
-          find.text(
-            L10n.t(size.width == 1024 ? 'incomeDetails' : 'incomeHistory'),
-          ),
+          find.text(L10n.t('incomeDetails')),
           'profitNoData',
           'analysisCurrentRates',
         );

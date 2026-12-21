@@ -194,6 +194,7 @@ void main() {
       if (width >= 840) {
         expect(tester.getCenter(review).dx, lessThan(width / 2));
       }
+      expect(find.text('${L10n.t('incomeYoY')} · $month月'), findsNothing);
       await capture('monthly-$kind-review', month: month);
       tester.widget<MonthlyIncomeReviewCard>(review).onClose!();
       await tester.pumpAndSettle();

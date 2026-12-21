@@ -61,6 +61,8 @@ void main() {
           await t.pumpAndSettle();
           expect(t.takeException(), isNull, reason: '$lang $mode');
           expect(find.text(L10n.t('incomeMoM')), findsOneWidget);
+          expect(find.text(L10n.t('priorPeriod')), findsOneWidget);
+          expect(find.text(L10n.t('incomeYoYChange')), findsWidgets);
           expect(find.textContaining('AAA company'), findsOneWidget);
           PrivacyService.instance.hideAmounts.value = true;
           await t.pumpAndSettle();
