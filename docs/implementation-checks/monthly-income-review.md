@@ -46,3 +46,17 @@
 主修正源码 `6e08b303265d1ea7a4430f9c9e8d89191e4904e3`；金额对齐后的最终预览源码 `28984a0d05e44c1402daf97b0fdbb2936d64e776`，对齐后另跑 31 语言卡片回归及源码分析通过。手机/iPad 两次原生驱动共 12 个状态通过，并断言月度不再出现独立的「同比·月份」标题。尺寸及 PNG 哈希核对通过，已目视核对两种收入的月度合并画面和手机明细末置。
 
 当前截图使用 `output/income-review-merged-final/iphone/`、`ipad/` 及各自 `captures.json`，统一摘要见 `verification.json`；旧 `income-review-matrix/` 为合并前画面。测试证据为 `output/review-merge-tests.log`、`review-merge-alignment-tests.log`、`review-merge-analyze-final.log`。仅更新开发预览，未发布 TestFlight。
+
+## 排版与整页复核（当前验收）
+
+本节替代前述旧截图作为当前 UI 验收。最终 App 源码及原生截图来源：`985cf8e46e6ee330979f452f274707039febcb5b`，采集时已跟踪文件干净。
+
+月度复盘对照其他分析卡片，标题与金额归为紧凑标题区，金额统一 22 点；字段组内 4 点、组间 8 点，标签和值间 2 点。关闭入口保留 44 点点击区域。月度复盘和历年同期入口使用 13 点辅助字号，手机取消重复的段落间距；年度贡献展开字段缩减叠加内边距，空历史不再留下无内容标题。
+
+115 项相关回归通过，涵盖年度统计、真实与演示账户、股息记录卡片、月度复盘、31 语言深浅主题、小屏两倍字号、隐私隐藏与本地化目录；源码分析、格式及发布工具检查通过。本次未重跑完整 Flutter 测试套件，前述完整测试仅对应其记录的历史源码。日志见 `output/typography-audit-tests.log`、`typography-audit-analyze.log`、`typography-audit-format.log`、`typography-audit-tools.log`。
+
+四次原生驱动通过，手机和 iPad 各 16 个状态，共 32 张原图：股息／定期的年度概览、年度同比、月度复盘，以及年度统计和股息记录的筛选、卡片折叠／展开、全部收入状态。已核对文件数量、源码、尺寸及 SHA-256：iPhone 1206 × 2622，iPad 2048 × 2732。证据位于 `output/typography-audit/{iphone,ipad}/{reviews,groups}/`，统一摘要为 `output/typography-audit/verification.json`，四次结果见 `results.json`。
+
+目视复核手机两种复盘、年度展开及全部收入卡片、股息记录账户明细和筛选，以及 iPad 两种复盘、年度概览／同比／展开卡片、股息记录筛选与右侧账户明细；本次画面未发现新增的文字溢出、错位或异常间距。iPad 维持分析在左、到账明细在右，股息记录选中股票后在右栏展示逐笔内容；手机到账明细仍位于分析内容之后。两组采集使用不同密度的演示记录，不跨组比较金额。
+
+本轮仅开发预览，未执行真机安装或上传 TestFlight；仓库及商店展示截图仍须在正式发布前按最终 UI 更新。
