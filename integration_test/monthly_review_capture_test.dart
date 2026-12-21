@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/portfolio_panes.dart';
 import 'package:assets/widgets/analysis/monthly_income_review_card.dart';
 import 'package:assets/widgets/common/monthly_amount_chart.dart';
 
@@ -21,7 +22,7 @@ import 'package:path_provider/path_provider.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
-  testWidgets('年度统计与股息记录的分组卡片预览', (tester) async {
+  testWidgets('年度统计月度复盘的手机和平板预览', (tester) async {
     binding.defaultBinaryMessenger.setMockMethodCallHandler(
       DepositReminders.channel,
       (call) async => call.method == 'authorized' || call.method == 'request'
@@ -88,13 +89,25 @@ void main() {
       find.widgetWithText(AnalysisTab, L10n.t('analysisAnnual')),
     );
     await tester.pumpAndSettle();
+    final chartFinder = find.byType(MonthlyAmountChart);
+    final width = MediaQuery.sizeOf(tester.element(chartFinder)).width;
+    final chartTop = tester.getTopLeft(chartFinder).dy;
     await capture('annual-before-review');
     final selectMonth = tester
         .widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart))
         .onSelected!;
     await tester.tap(find.byKey(const ValueKey('monthly-review-toggle')));
     await tester.pumpAndSettle();
-    expect(find.byType(MonthlyIncomeReviewCard), findsOneWidget);
+    final reviewFinder = find.byType(MonthlyIncomeReviewCard);
+    expect(reviewFinder, findsOneWidget);
+    if (width >= 840) {
+      expect(tester.getTopLeft(chartFinder).dy, chartTop);
+      expect(tester.getCenter(reviewFinder).dx, greaterThan(width / 2));
+      expect(
+        tester.widget<PortfolioPanes>(find.byType(PortfolioPanes).last).details,
+        isNotNull,
+      );
+    }
     await capture('monthly-review');
     selectMonth(DateTime.now().month - 1);
     await tester.pumpAndSettle();

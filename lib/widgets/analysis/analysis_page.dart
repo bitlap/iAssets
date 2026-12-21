@@ -2294,20 +2294,23 @@ class AnalysisPageState extends State<AnalysisPage>
           _heading(
             L10n.t('analysisMonthly'),
             trailing: Flexible(
-              child: TextButton(
-                key: const ValueKey('monthly-review-toggle'),
-                onPressed: () => _selectReviewMonth(
-                  month != null
-                      ? null
-                      : stats.current
-                      ? math.max(0, stats.today.month - 2)
-                      : 11,
-                  wide: wide,
-                  reveal: true,
-                ),
-                child: Text(
-                  L10n.t(month == null ? 'monthlyReview' : 'incomeFullYear'),
-                  textAlign: TextAlign.end,
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  key: const ValueKey('monthly-review-toggle'),
+                  onPressed: () => _selectReviewMonth(
+                    month != null
+                        ? null
+                        : stats.current
+                        ? math.max(0, stats.today.month - 2)
+                        : 11,
+                    wide: wide,
+                    reveal: true,
+                  ),
+                  child: Text(
+                    L10n.t(month == null ? 'monthlyReview' : 'incomeFullYear'),
+                    textAlign: TextAlign.end,
+                  ),
                 ),
               ),
             ),
