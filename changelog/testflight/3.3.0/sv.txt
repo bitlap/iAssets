@@ -1,4 +1,4 @@
-• Kontrollera grupper, filter och kontodetaljer i Årlig statistik och Utdelningar. Kontrollera månadsprovets behörighet, standardplan, förnyelse och återställning av köp.
+• Kontrollera inkomstandelar, årsändringar och kontosummor i årsstatistiken. Dividendhistoriken ska behålla varje inbetalning. Testa utfällning på iPhone och delade paneler på iPad.
 • Aktivera systemets iCloud-nyckelring och testa synkronisering och borttagning av anslutningar och inloggningsuppgifter mellan enheter. Exporterade säkerhetskopior innehåller inga API-inloggningsuppgifter.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.

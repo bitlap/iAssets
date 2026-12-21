@@ -1,4 +1,4 @@
-• Controleer groepen, filters en rekeningdetails in Jaarlijkse statistieken en Dividenden. Controleer de maandelijkse proefperiode, het standaardabonnement, verlenging en aankopen herstellen.
+• Controleer in de jaarstatistieken de inkomensaandelen, veranderingen ten opzichte van vorig jaar en totalen per rekening. Dividendregistraties behouden elke ontvangst. Test uitklappen op iPhone en twee panelen op iPad.
 • Schakel iCloud-sleutelhanger in en test het synchroniseren en verwijderen van verbindingen en inloggegevens tussen apparaten. Geëxporteerde back-ups bevatten geen API-inloggegevens.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.

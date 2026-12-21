@@ -1,4 +1,4 @@
-• Revisa grupos, filtros y detalles de cuentas en Estadísticas anuales y Dividendos. Comprueba la prueba mensual, el plan predeterminado, la renovación y Restaurar compras.
+• Comprueba los porcentajes de ingresos, cambios interanuales y totales por cuenta en las estadísticas anuales. Los dividendos deben conservar cada abono. Prueba la expansión en iPhone y los paneles divididos en iPad.
 • Activa el llavero de iCloud del sistema y prueba la sincronización y eliminación de conexiones y credenciales entre dispositivos. Las copias exportadas no incluyen credenciales API.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.

@@ -1,4 +1,4 @@
-• Kontrollér grupper, filtre og kontodetaljer i Årlig statistik og Udbytte. Tjek adgang til månedsprøven, standardplan, fornyelse og gendannelse af køb.
+• Kontrollér indkomstandele, årlige ændringer og kontosummer i årsstatistikken. Udbytteregistreringer skal bevare hver indbetaling. Test udfoldning på iPhone og to paneler på iPad.
 • Aktivér systemets iCloud-nøglering og test synkronisering og sletning af forbindelser og loginoplysninger mellem enheder. Eksporterede sikkerhedskopier indeholder ikke API-loginoplysninger.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.

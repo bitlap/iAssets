@@ -1,4 +1,4 @@
-• Vérifiez groupes, filtres et détails des comptes dans Statistiques annuelles et Dividendes. Contrôlez l’éligibilité à l’essai mensuel, le forfait par défaut, le renouvellement et la restauration des achats.
+• Vérifiez les parts de revenus, les variations annuelles et les totaux par compte dans les statistiques annuelles. Les dividendes conservent chaque versement. Testez le dépliage sur iPhone et les volets sur iPad.
 • Activez le trousseau iCloud du système et testez la synchronisation et la suppression des connexions et identifiants entre appareils. Les sauvegardes exportées excluent les identifiants API.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.

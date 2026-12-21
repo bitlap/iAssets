@@ -1,3 +1,4 @@
+import 'package:assets/widgets/analysis/annual_dividend_card.dart';
 import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
 
 import 'support/material_finders.dart';
@@ -699,6 +700,23 @@ void main() {
         }
         // 股息分红列表沿用股票卡片的图标、名称和代码，图标与两行文字垂直居中。
         final changeRow = key('income-change-BBB');
+        // 年度贡献卡片优先展示，同比归因位于列表下方，先滚入可见区域。
+        final views = tester
+            .stateList<ScrollableState>(
+              find.byWidgetPredicate(
+                (w) =>
+                    w is Scrollable &&
+                    axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+              ),
+            )
+            .toList();
+        for (var i = 0; i < 20 && changeRow.evaluate().isEmpty; i++) {
+          final p = views.last.position;
+          p.jumpTo(
+            (p.pixels + 180).clamp(p.minScrollExtent, p.maxScrollExtent),
+          );
+          await tester.pumpAndSettle();
+        }
         final logo = find.descendant(
           of: changeRow,
           matching: find.byType(StockLogo),
@@ -769,7 +787,7 @@ void main() {
         if (width >= 840) {
           expect(tester.getCenter(history).dx, lessThan(width / 2));
           expect(
-            tester.getCenter(find.byType(DividendReceiptCard).first).dx,
+            tester.getCenter(find.byType(AnnualDividendCard).first).dx,
             greaterThan(width / 2),
           );
           expect(find.text('AAA company'), findsOneWidget);

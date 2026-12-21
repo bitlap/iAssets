@@ -380,3 +380,7 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 购买页的六张 Pro 权益卡片覆盖 31 种语言。原数量不限权益拆为股票、资产分类、资产记录三项，其余为数字币账户、导入导出与自定义股票；不单列免费功能区。数量文案依据 `ProAccess.canAddStock`、`ProAccess.canAddAsset`、[Pro 功能表](pro.md#免费版与-pro)和[账户计数说明](trading-accounts.md)，明确全部账户合计的持仓卡片、有资产的分类与每类记录。此处描述 App 内卡片计数，不改变股票、交易方向或交易所术语。31 种语言的文案与布局由自动检查覆盖，未完成母语者审校。
 
 购买方案的 `proPlanAccess`、`proNoAds` 和 `proDataStorage` 覆盖 31 种语言；月付试用保留单独的价格与续费披露，年付说明自动续订和可取消，买断说明一次购买永久解锁。隐私措辞依据[现有隐私政策](../site/privacy/zh.html)的数据存储、广告与分析章节，使用「本机存储／个人 iCloud 同步」，不声称数据只在本地。
+
+## 年度贡献卡片
+
+`incomeShare` 是本 App 的「收入占比」标签，含义为所选时段单股实际到账除以当前收入筛选下的总到账，不是股息率或市值权重。31 种语言依据各语言已有的 `incomeAll`、`incomeNetDividends`、`incomeYoY` 正文匹配收入范围；同比及上年同期直接复用 `incomeYoY`、`priorPeriod`，未批量改写现有金融术语。新增标签为界面译文，尚无全部语言的母语者审校记录；计算定义见[股息与分析](dividend-analysis.md)。

@@ -1,6 +1,7 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明.
 // 其余文案仍需母语使用者审校.
 const Map<String, String> stringsKo = {
+  "incomeShare": "수입 비중",
   "incomeMonthList": "이달의 수입 내역",
   "planTitle": "만기 자금 모의 계산",
   "planCash": "전액 인출",

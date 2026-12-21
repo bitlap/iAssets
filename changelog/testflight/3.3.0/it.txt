@@ -1,4 +1,4 @@
-• Verifica gruppi, filtri e dettagli dei conti in Statistiche annuali e Dividendi. Controlla l’idoneità alla prova mensile, il piano predefinito, il rinnovo e il ripristino degli acquisti.
+• Verifica quote di reddito, variazioni annue e totali per conto nelle statistiche annuali. I dividendi devono mantenere i singoli accrediti. Prova l’espansione su iPhone e i pannelli affiancati su iPad.
 • Attiva il Portachiavi iCloud di sistema e verifica sincronizzazione e rimozione di connessioni e credenziali tra dispositivi. I backup esportati non includono credenziali API.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.

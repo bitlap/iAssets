@@ -1,4 +1,4 @@
-• Sprawdź grupy, filtry i szczegóły kont w Statystyki roczne i Dywidendy. Sprawdź uprawnienia do miesięcznej próby, plan domyślny, odnowienie i przywracanie zakupów.
+• Sprawdź udział w dochodzie, zmiany rok do roku i sumy według kont w statystykach rocznych. Historia dywidend powinna zachować każdą wpłatę. Przetestuj rozwijanie na iPhonie i dwa panele na iPadzie.
 • Włącz systemowy Pęk kluczy iCloud i sprawdź synchronizację oraz usuwanie połączeń i danych uwierzytelniających między urządzeniami. Eksportowane kopie nie zawierają danych API.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.

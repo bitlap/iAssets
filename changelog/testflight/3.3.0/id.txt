@@ -1,4 +1,4 @@
-• Periksa grup, filter, dan detail akun di Statistik tahunan dan Dividen. Periksa kelayakan uji coba bulanan, paket bawaan, perpanjangan, dan pemulihan pembelian.
+• Periksa porsi pendapatan, perubahan tahunan, dan total akun dalam statistik tahunan. Catatan dividen harus mempertahankan setiap penerimaan. Uji perluasan di iPhone dan panel terpisah di iPad.
 • Aktifkan Rantai Kunci iCloud sistem dan uji sinkronisasi serta penghapusan koneksi dan kredensial antarperangkat. Cadangan ekspor tidak menyertakan kredensial API.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
