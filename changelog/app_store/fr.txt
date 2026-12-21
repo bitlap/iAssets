@@ -6,7 +6,7 @@ Actions, fonds et ETF
 • Recherchez des actions, fonds et ETF sur plusieurs marchés. Notez vos achats et ventes, distinguez les gains et pertes des dividendes nets et suivez les divisions et regroupements d’actions. Retrouvez vos opérations et dividendes même après la clôture d’une position. Suivez une même action dans plusieurs comptes et comparez les coûts et les dividendes par compte.
 
 Calendrier des revenus
-• Comparez les dividendes et intérêts des dépôts à terme prévus aux montants reçus, à saisir manuellement. Consultez votre moyenne mensuelle et comparez les mêmes périodes d’une année à l’autre.
+• Comparez les dividendes et intérêts des dépôts à terme prévus aux montants reçus, à saisir manuellement. Consultez votre moyenne mensuelle et comparez les mêmes périodes d’une année à l’autre. Les statistiques annuelles affichent la part de chaque action dans les revenus, les variations par rapport à l’année précédente et les totaux par compte ; l’historique des dividendes détaille chaque versement.
 
 Cryptomonnaies · Pro
 • Consultez vos actifs Binance au comptant, à terme et de lead trader grâce à un accès API en lecture seule.

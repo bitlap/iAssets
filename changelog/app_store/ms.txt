@@ -6,7 +6,7 @@ Saham, dana dan ETF
 • Cari saham, dana dan ETF di pelbagai pasaran. Rekod belian dan jualan, semak untung rugi berasingan daripada dividen bersih serta ikuti pengumuman pecahan dan penggabungan saham. Sejarah urus niaga dan dividen masih boleh dilihat selepas kedudukan ditutup. Rekod saham yang sama dalam beberapa akaun dan bandingkan kos serta dividen mengikut akaun.
 
 Kalendar pendapatan
-• Bandingkan jangkaan dividen dan faedah deposit tetap dengan bayaran yang anda rekod secara manual. Semak purata pendapatan bulanan dan bandingkan tempoh yang sama pada tahun berlainan.
+• Bandingkan jangkaan dividen dan faedah deposit tetap dengan bayaran yang anda rekod secara manual. Semak purata pendapatan bulanan dan bandingkan tempoh yang sama pada tahun berlainan. Statistik tahunan menunjukkan bahagian pendapatan setiap saham, perubahan berbanding tahun sebelumnya dan jumlah mengikut akaun; rekod dividen menunjukkan setiap penerimaan.
 
 Aset kripto · Pro
 • Lihat aset spot, niaga hadapan dan pedagang utama Binance melalui akses API baca sahaja.

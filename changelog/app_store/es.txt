@@ -6,7 +6,7 @@ Acciones, fondos y ETF
 • Busca acciones, fondos y ETF en varios mercados. Registra compras y ventas, consulta las ganancias y pérdidas por separado de los dividendos netos y revisa los avisos de desdoblamientos y agrupaciones de acciones. Conserva el historial de operaciones y dividendos al cerrar una posición. Registra la misma acción en distintas cuentas y compara los costes y dividendos de cada una.
 
 Calendario de ingresos
-• Consulta los dividendos e intereses de depósitos a plazo previstos y anota a mano lo que recibes. Revisa tu media mensual y compara el mismo periodo de distintos años.
+• Consulta los dividendos e intereses de depósitos a plazo previstos y anota a mano lo que recibes. Revisa tu media mensual y compara el mismo periodo de distintos años. Las estadísticas anuales muestran la proporción de ingresos de cada acción, los cambios interanuales y los totales por cuenta; el historial de dividendos muestra cada abono.
 
 Criptomonedas · Pro
 • Consulta activos de Binance al contado, de futuros y de trader principal mediante acceso API de solo lectura.
