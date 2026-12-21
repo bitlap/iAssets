@@ -64,7 +64,7 @@ These screenshots show the 3.3.0 beta on an iPhone simulator in light mode with 
 
 ### Android · Beta
 
-**Android beta preview**, shown with Chinese demo data. Phone screens show multiple accounts, the asset overview and annual income; the tablet shows the split layout. [Download the Android beta](https://github.com/bitlap/iAssets/releases).
+**Android beta preview**, shown with Chinese demo data. Phone screens show multiple accounts, the asset overview and annual income; the tablet shows the split layout. [Download the Android beta](docs/android-testing.md).
 
 | Phone · Multiple accounts | Phone · Asset overview | Phone · Annual income |
 | --- | --- | --- |

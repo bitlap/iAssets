@@ -65,7 +65,7 @@ Android 测试说明放在各版本 Release note 的 **Android 测试版** 章�
 
 ### Android（内测版）
 
-**以下为 Android 内测版界面**，使用中文演示数据。手机展示多账户持仓、资产总览和年度收入，平板展示左右分列布局。[下载 Android 内测版](https://github.com/bitlap/iAssets/releases)。
+**以下为 Android 内测版界面**，使用中文演示数据。手机展示多账户持仓、资产总览和年度收入，平板展示左右分列布局。[下载 Android 内测版](docs/android-testing.md)。
 
 | 手机 · 多账户持仓 | 手机 · 资产总览 | 手机 · 年度收入 |
 | --- | --- | --- |
