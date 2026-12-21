@@ -32,3 +32,9 @@
 本次补齐源码为 `1ed01bef1684f6b20630491376a53324bf3e75eb`，86 项相关测试、源码分析与发布工具检查通过。专用 iPad 六个原生场景通过，额外断言定期同比明细在左栏；已目视核对按存款列出的变动。原图及干净源码来源、PNG 摘要见 `output/interest-yoy/ipad/captures.json`，测试与采集日志为 `output/interest-yoy-tests.log`、`interest-yoy-analyze.log`、`interest-yoy-capture.log`。本轮未重新采集手机；手机布局包含在相关 Flutter 回归中。专用 iPad 已设为 en_US 并关闭。
 
 同比列表原先单独使用次级灰色图标，现与到账列表共用金色存款图标及浅色底框。源码分析与 12 项分析页回归通过；本轮未重拍，`output/interest-yoy/ipad/` 保留图标调整前的画面。
+
+## 最新月度／年度、股息／定期对照截图
+
+图标统一后已重新采集手机和 iPad：每台设备包含股息与定期利息的年度概览、年度同比分析、月度复盘，共 12 张原生 PNG。源码 `82342d43d7ae4a94c450157992d3bf48dabf267a`，采集时已跟踪文件干净；未改 App 行为，新增可重复的对照截图入口。演示种子 `427204892`，月度统一选取实际存在本年与上年实收利息的 2026 年 10 月，未补造记录。
+
+两个原生驱动均通过，12 张图的尺寸和 SHA-256 已核对。目视核对八张复盘画面：定期图标为金色，iPad 分析在左、到账明细在右；手机为单列。当前预览以 `output/income-review-matrix/iphone/`、`ipad/`、`captures.json` 及 `verification.json` 为准，旧灰色图标画面不再用于当前验收。原生截图不代表真机安装或 TestFlight 发布通过。源码分析与发布工具检查通过，命令见 `scripts/capture_income_reviews.py`。
