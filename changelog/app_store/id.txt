@@ -6,7 +6,7 @@ Saham, reksa dana, dan ETF
 • Cari saham, reksa dana, dan ETF di berbagai pasar. Catat pembelian dan penjualan, lihat laba rugi terpisah dari dividen bersih, serta pantau pemecahan dan penggabungan saham. Riwayat transaksi dan dividen tetap tersedia setelah posisi ditutup. Catat saham yang sama di beberapa akun dan bandingkan biaya serta dividen tiap akun.
 
 Kalender pendapatan
-• Bandingkan perkiraan dividen dan bunga deposito dengan pembayaran yang Anda catat secara manual. Lihat rata-rata pendapatan bulanan dan bandingkan periode yang sama pada tahun berbeda. Statistik tahunan menampilkan porsi pendapatan setiap saham, perubahan dibanding tahun sebelumnya, dan total per akun; catatan dividen menampilkan setiap penerimaan.
+• Bandingkan perkiraan dividen dan bunga deposito dengan pembayaran yang Anda catat secara manual. Lihat rata-rata pendapatan bulanan dan bandingkan periode yang sama pada tahun berbeda. Statistik tahunan menampilkan porsi pendapatan setiap saham, perubahan dibanding tahun sebelumnya, dan total per akun; catatan dividen menampilkan setiap penerimaan. Tinjau pendapatan bulanan dengan perbandingan terhadap bulan dan tahun sebelumnya.
 
 Aset kripto · Pro
 • Lihat aset spot, futures, dan lead trader Binance melalui akses API hanya baca.

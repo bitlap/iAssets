@@ -1,5 +1,5 @@
-• Kontroller inntektsandeler, årsendringer og kontosummer i årsstatistikken. Utbyttehistorikken skal beholde hver innbetaling. Test utvidelse på iPhone og to paneler på iPad.
-• Slå på systemets iCloud-nøkkelring og test synkronisering og sletting av tilkoblinger og påloggingsinformasjon mellom enheter. Eksporterte sikkerhetskopier inneholder ikke API-påloggingsinformasjon.
+• Kontroller månedsoversikter for alle inntekter, utbytte og innskuddsrenter, faktiske innbetalinger og begge sammenligninger.
+• Kontroller årlige bidrag og enkelte utbyttebetalinger. På iPhone følger innbetalinger etter analysen; på iPad er analysen til venstre og innbetalinger til høyre.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

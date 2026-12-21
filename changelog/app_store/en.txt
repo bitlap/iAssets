@@ -8,7 +8,7 @@ Stocks and funds
 • Find stocks, ETFs and funds across markets, including the US, Hong Kong and mainland China. Record trades and costs, track gains and losses separately from after-tax dividends, and check for dividends, splits and reverse splits. Your history stays available after you close a position. Track the same stock in different accounts and compare costs and dividends by account.
 
 Income calendar
-• See dividends and interest on term deposits together. Check expected payments by date and record what you actually receive. See your monthly average and compare the same period across years. Annual statistics show income shares, year-over-year changes and account totals for each stock; dividend records show individual receipts.
+• See dividends and interest on term deposits together. Check expected payments by date and record what you actually receive. See your monthly average and compare the same period across years. Annual statistics show income shares, year-over-year changes and account totals for each stock; dividend records show individual receipts. Review monthly income with month-over-month and year-over-year comparisons.
 
 Crypto with Pro
 • View Binance spot, futures and lead trader assets through read-only API access. No trading or transfer permissions are needed. With system iCloud Keychain enabled, credentials can sync across devices using the same Apple Account. They are not sent to developer servers or included in JSON exports.

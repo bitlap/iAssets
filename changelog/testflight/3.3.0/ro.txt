@@ -1,5 +1,5 @@
-• Verificați ponderea veniturilor, variațiile anuale și totalurile pe cont în statisticile anuale. Înregistrările dividendelor trebuie să păstreze fiecare încasare. Testați extinderea pe iPhone și cele două panouri pe iPad.
-• Activați Portchei iCloud din sistem și testați sincronizarea și eliminarea conexiunilor și acreditărilor între dispozitive. Copiile exportate nu includ acreditări API.
+• Verificați sintezele lunare pentru toate veniturile, dividende și dobânzi la depozite, încasările efective și ambele comparații.
+• Verificați contribuțiile anuale și fiecare încasare de dividende. Pe iPhone, încasările urmează analiza; pe iPad, analiza este în stânga și încasările în dreapta.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

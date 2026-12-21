@@ -1,5 +1,5 @@
-• Vérifiez les parts de revenus, les variations annuelles et les totaux par compte dans les statistiques annuelles. Les dividendes conservent chaque versement. Testez le dépliage sur iPhone et les volets sur iPad.
-• Activez le trousseau iCloud du système et testez la synchronisation et la suppression des connexions et identifiants entre appareils. Les sauvegardes exportées excluent les identifiants API.
+• Vérifiez les bilans mensuels de tous les revenus, dividendes et intérêts de dépôts, les encaissements réels et les deux comparaisons.
+• Vérifiez les contributions annuelles et chaque versement de dividende. Sur iPhone, les versements suivent l’analyse ; sur iPad, l’analyse reste à gauche et les versements à droite.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

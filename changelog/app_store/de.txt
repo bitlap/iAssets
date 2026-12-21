@@ -6,7 +6,7 @@ Aktien, Fonds und ETFs
 • Suchen Sie Aktien, Fonds und ETFs an verschiedenen Märkten. Erfassen Sie Käufe und Verkäufe, sehen Sie Gewinne und Verluste getrennt von Nettodividenden und prüfen Sie Hinweise zu Aktiensplits und Zusammenlegungen. Auch nach dem Verkauf bleiben Käufe, Verkäufe und Dividenden einsehbar. Erfassen Sie dieselbe Aktie in mehreren Depots und vergleichen Sie Kosten und Dividenden je Depot.
 
 Einnahmenkalender
-• Gleichen Sie erwartete Dividenden und Festgeldzinsen mit manuell erfassten Zahlungen ab. Vergleichen Sie Monatsdurchschnitte und dieselben Zeiträume mehrerer Jahre. Die Jahresstatistik zeigt für jede Aktie den Anteil an den Einnahmen, Veränderungen zum Vorjahr und Summen je Konto; die Dividendenhistorie zeigt einzelne Zahlungen.
+• Gleichen Sie erwartete Dividenden und Festgeldzinsen mit manuell erfassten Zahlungen ab. Vergleichen Sie Monatsdurchschnitte und dieselben Zeiträume mehrerer Jahre. Die Jahresstatistik zeigt für jede Aktie den Anteil an den Einnahmen, Veränderungen zum Vorjahr und Summen je Konto; die Dividendenhistorie zeigt einzelne Zahlungen. Prüfe Monatseinnahmen im Vergleich zum Vormonat und Vorjahr.
 
 Kryptowährungen · Pro
 • Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten.

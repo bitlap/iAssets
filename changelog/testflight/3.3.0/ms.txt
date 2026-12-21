@@ -1,5 +1,5 @@
-• Semak bahagian pendapatan, perubahan tahunan dan jumlah akaun dalam statistik tahunan. Rekod dividen perlu mengekalkan setiap penerimaan. Uji paparan berkembang pada iPhone dan dua panel pada iPad.
-• Dayakan Rantai Kunci iCloud sistem dan uji penyegerakan serta pemadaman sambungan dan kelayakan antara peranti. Sandaran yang dieksport tidak mengandungi kelayakan API.
+• Semak ulasan bulanan semua pendapatan, dividen dan faedah deposit, penerimaan sebenar serta kedua-dua perbandingan.
+• Semak sumbangan tahunan dan setiap penerimaan dividen. Pada iPhone, penerimaan selepas analisis; pada iPad, analisis di kiri dan penerimaan di kanan.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

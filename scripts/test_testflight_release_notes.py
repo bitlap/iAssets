@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 import ios_testflight_ci as ci
+import github_release_notes as github_renderer
 import testflight_release_notes as renderer
 
 
@@ -47,6 +48,32 @@ class TestFlightReleaseNotesTests(unittest.TestCase):
             path.write_text(path.read_text().replace('# 3.0.0', '# 2.2.0', 1))
             with self.assertRaisesRegex(ValueError, 'Translation version'):
                 renderer.render('3.0.0', '99', 'ja', Path(temp))
+
+    def test_github_emphasis_becomes_plain_text_for_apple(self):
+        original = renderer.ROOT
+        github_original = github_renderer.ROOT
+        with tempfile.TemporaryDirectory() as temp:
+            renderer.ROOT = github_renderer.ROOT = Path(temp)
+            try:
+                notes = renderer.ROOT / 'changelog/2.2.0.md'
+                notes.parent.mkdir()
+                notes.write_text('# 2.2.0\n\n' + '\n\n'.join(
+                    f'## {language}\n\n- **Monthly review** compares income. '
+                    '**Update all devices first.**'
+                    for language in github_renderer.GITHUB_LANGUAGES
+                ) + '\n')
+                focus = renderer.ROOT / 'changelog/testflight/2.2.0/en.txt'
+                focus.parent.mkdir(parents=True)
+                focus.write_text((original / 'changelog/testflight/2.2.0/en.txt').read_text())
+                github = github_renderer.render('2.2.0')
+                apple = renderer.render('2.2.0', '99', 'en')
+                self.assertEqual(github.count('**Monthly review**'), 3)
+                self.assertIn('**Update all devices first.**', github)
+                self.assertIn('- Monthly review compares income. Update all devices first.', apple)
+                self.assertNotIn('**', apple)
+            finally:
+                renderer.ROOT = original
+                github_renderer.ROOT = github_original
 
     def test_historical_build_requires_original_source(self):
         for build in ('32', '45', '47'):

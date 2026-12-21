@@ -1,5 +1,5 @@
-• Check income shares, year-over-year changes and account totals in annual statistics. Dividend records should retain individual receipts. Test expansion on iPhone and split panes on iPad.
-• Enable system iCloud Keychain and test connection and credential sync and removal across devices. Exported backups exclude API credentials.
+• Check monthly reviews for all income, dividends and deposit interest, including actual receipts and both comparisons.
+• Check annual contributions and individual dividend receipts. On iPhone, receipts follow analysis; on iPad, analysis stays left and receipts right.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

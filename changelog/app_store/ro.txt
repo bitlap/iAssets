@@ -6,7 +6,7 @@ Acțiuni, fonduri și ETF-uri
 • Caută acțiuni, fonduri și ETF-uri pe mai multe piețe. Notează cumpărările și vânzările, vezi câștigurile și pierderile separat de dividendele nete și urmărește divizările și consolidările de acțiuni. Istoricul tranzacțiilor și dividendelor rămâne disponibil după închiderea poziției. Înregistrează aceeași acțiune în mai multe conturi și compară costurile și dividendele pe cont.
 
 Calendar venituri
-• Compară dividendele și dobânzile estimate la depozitele la termen cu încasările introduse manual. Vezi media lunară și compară aceeași perioadă din ani diferiți. Statisticile anuale arată ponderea fiecărei acțiuni în venituri, variațiile față de anul precedent și totalurile pe cont; istoricul dividendelor arată fiecare încasare.
+• Compară dividendele și dobânzile estimate la depozitele la termen cu încasările introduse manual. Vezi media lunară și compară aceeași perioadă din ani diferiți. Statisticile anuale arată ponderea fiecărei acțiuni în venituri, variațiile față de anul precedent și totalurile pe cont; istoricul dividendelor arată fiecare încasare. Analizați venitul lunar și comparați-l cu luna și anul anterior.
 
 Criptomonede · Pro
 • Vezi activele Binance spot, futures și ale traderului principal prin acces API doar pentru citire.

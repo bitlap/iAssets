@@ -1,5 +1,5 @@
-• Sprawdź udział w dochodzie, zmiany rok do roku i sumy według kont w statystykach rocznych. Historia dywidend powinna zachować każdą wpłatę. Przetestuj rozwijanie na iPhonie i dwa panele na iPadzie.
-• Włącz systemowy Pęk kluczy iCloud i sprawdź synchronizację oraz usuwanie połączeń i danych uwierzytelniających między urządzeniami. Eksportowane kopie nie zawierają danych API.
+• Sprawdź miesięczne podsumowania wszystkich dochodów, dywidend i odsetek od lokat, faktyczne wpływy i oba porównania.
+• Sprawdź roczne udziały i poszczególne wpływy z dywidend. Na iPhonie wpływy są za analizą; na iPadzie analiza jest po lewej, a wpływy po prawej.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

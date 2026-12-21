@@ -62,6 +62,8 @@ def render(version, build, language, translations_dir=None):
             'TestFlight' not in focus or
             'https://github.com/bitlap/iAssets/issues' not in focus):
         raise ValueError('Missing test focus, limitations or feedback link')
+    # Apple 平台使用纯文本；GitHub 的 Markdown 强调由原日志保留。
+    notes = re.sub(r'\*\*(.*?)\*\*', r'\1', notes, flags=re.S)
     result = '\n\n'.join(part for part in (f'{version} ({build})', notes, focus) if part) + '\n'
     if len(result.strip()) > 4000:
         raise ValueError('TestFlight notes exceed 4000 characters')
