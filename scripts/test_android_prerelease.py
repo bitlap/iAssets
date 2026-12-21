@@ -84,7 +84,9 @@ class AndroidPrereleaseTests(unittest.TestCase):
             nonlocal release
             if method != 'GET':
                 mutations.append((path, method))
-            if path.startswith('/releases/tags/'):
+            if path.startswith('/releases?'):
+                return [copy.deepcopy(release)] if release else []
+            if path == '/releases/7' and method == 'GET':
                 return copy.deepcopy(release)
             if path == '/releases/latest':
                 return {'id': 999, 'tag_name': 'v3.2.0'}
@@ -118,6 +120,16 @@ class AndroidPrereleaseTests(unittest.TestCase):
             release['assets'][0]['digest'] = 'sha256:' + '0' * 64
             with self.assertRaisesRegex(ValueError, 'Conflicting asset'):
                 publisher.publish(self.run, evidence, files, hashes)
+
+    def test_finds_draft_on_later_page_and_rejects_duplicate_tags(self):
+        tag = 'android-test-3.3.0-100010'
+        first = [{'tag_name': f'v0.0.{i}'} for i in range(100)]
+        draft = {'id': 7, 'tag_name': tag, 'draft': True}
+        with patch.object(publisher, 'api', side_effect=[first, [draft]]):
+            self.assertEqual(publisher.find_release(tag), draft)
+        with patch.object(publisher, 'api', return_value=[draft, {**draft, 'id': 8}]):
+            with self.assertRaisesRegex(ValueError, 'Duplicate releases'):
+                publisher.find_release(tag)
 
 
 if __name__ == '__main__':

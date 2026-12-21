@@ -10,3 +10,7 @@
 - 本地：6 项发布验证测试、actionlint 及 Python 编译检查通过；覆盖来源拒绝、篡改附件、冲突标签、失败 Flutter CI、草稿断点续传、公开后重复执行不再写入。
 - 官网核对：现有官网以 iOS App Store 为主下载入口，未声称 Android 已上架 Google Play；本轮更新仓库 README 及 Android 测试指南的公开预发布入口，不改变官网。
 - 公开发布和下载回读：待工作流合入后执行，完成后补充 URL、附件及 Latest／iOS 草稿核对。
+
+## 首次执行与修复
+
+PR #209 已合入 master（`c4a66d0df2b32e74d41a792d6d92a9163c226abe`）。[发布任务 #1](https://github.com/bitlap/iAssets/actions/runs/50786739230)已验证原构建及 ZIP 摘要，并创建独立附注标签和草稿 #491079274，尚无附件、尚未公开。失败原因是 GitHub 按标签查询不返回未公开草稿，创建后回读得到空值。修复为分页列出草稿、严格匹配唯一标签，之后通过 Release ID 回读；重复草稿停止。7 项本地测试覆盖该边界及既有保护。
