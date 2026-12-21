@@ -19,11 +19,11 @@ STORE = f'https://apps.apple.com/app/id{APP_ID}'
 REPO = 'https://github.com/bitlap/iAssets'
 LANGUAGE_SCRIPT = (HERE / 'language.js').read_text(encoding='utf-8').strip()
 ICONS = {
-    'assets': 'M2 9L12 3L22 9H2Z M5 12V18 M12 12V18 M19 12V18 M2 21H22',
-    'analysis-calendar': 'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15',
     'stocks': 'M2 17L9 10L13 14L22 5 M16 5H22V11',
-    'analysis-holdings': 'M10 3A9 9 0 1 0 21 14H10Z M14 2V10H22A9 9 0 0 0 14 2Z',
     'analysis-annual': 'M4 20V13 M12 20V4 M20 20V9',
+    'analysis-holdings': 'M10 3A9 9 0 1 0 21 14H10Z M14 2V10H22A9 9 0 0 0 14 2Z',
+    'analysis-calendar': 'M3 5H21V21H3Z M7 3V7 M17 3V7 M3 10H21 M8 15H9 M14 15H15',
+    'assets': 'M2 9L12 3L22 9H2Z M5 12V18 M12 12V18 M19 12V18 M2 21H22',
     'currency': 'M3 8H21L16 3 M21 16H3L8 21',
     'reminders': 'M4 17H20L18 13V9A6 6 0 0 0 6 9V13Z M10 21H14 M12 1V3',
     'crypto': 'M4 6L18 2V6 M4 6H21V21H4Z M21 11H15V16H21 M17 13.5H18',
@@ -103,6 +103,14 @@ def product(root, prefix, text):
         </details>'''
     download = f'''<a class="download" href="{STORE}">{text['download']}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
+    workflow = ''
+    for number, (key, scene) in enumerate((('accounts', 'stocks'),
+                                          ('contribution', 'analysis-annual'),
+                                          ('review', 'analysis-calendar')), 1):
+        workflow += f'''<article class="workflow-card">
+          <div class="step" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{ICONS[scene]}"/></svg><span>{number:02}</span></div>
+          <div><h3>{text[f'workflow.{key}.title']}</h3><p>{text[f'workflow.{key}.info']}</p></div>
+        </article>'''
     return f'''<section class="hero">
     <div class="copy"><div class="platform">{text['platform']}</div>
       <h1>{text['headline']}<br><span>{text['accent']}</span></h1>
@@ -112,7 +120,13 @@ def product(root, prefix, text):
       </div>
       <small>{text['plans']}</small>
     </div>
-    <div class="art">{screen('analysis-calendar', True)}{screen('assets', True)}</div>
+    <div class="art">{screen('stocks', True)}{screen('analysis-annual', True)}</div>
+  </section>
+  <section class="workflow" aria-labelledby="workflow-title">
+    <div class="section-heading"><div><div class="eyebrow">{text['workflow.eyebrow']}</div>
+      <h2 id="workflow-title">{text['workflow.title']}</h2></div><p>{text['workflow.info']}</p></div>
+    <div class="workflow-grid">{workflow}</div>
+    <div class="workflow-foot"><p class="preview-note">{text['workflow.preview']}</p><p class="device-note">{text['workflow.devices']}</p></div>
   </section>
   <section class="tour"><h2>{text['tour']}</h2>
     <div class="showcase">{features}</div>

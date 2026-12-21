@@ -2,7 +2,7 @@ key	en	zh-Hans	zh-Hant
 title	iAssets — Stock portfolio, dividends and deposits	iAssets — 股票、股息与多币种资产管理	iAssets — 股票、股息與多幣別資產管理
 headline	All your assets.	资产一目了然，	資產一目瞭然，
 accent	One clear view.	收入心中有数。	收入心中有數。
-intro	Bring stocks, cash and deposits together in one currency. See when dividends and interest are due, and record what arrives.	股票、现金和存款，换算成同一种货币。用收入日历查看股息和利息，到账后随手记下。	股票、現金和存款，換算成同一種貨幣。用收入日曆查看股息和利息，入帳後隨手記下。
+intro	Track stocks across accounts. Bring holdings, dividends and deposit interest into one view, in your preferred currency.	分账户记清股票持仓，将股息、定期与其他资产汇总成你熟悉的币种。	分帳戶記清股票持倉，將股息、定存與其他資產彙總為你熟悉的幣別。
 languages	Language	语言	語言
 platform	For iPhone and iPad	适用于 iPhone 和 iPad	適用於 iPhone 和 iPad
 download	Download on the App Store	在 App Store 下载	在 App Store 下載
@@ -19,15 +19,26 @@ assets	Asset overview	资产总览	資產總覽
 assets.info	Keep your own asset names. Add a bank, wallet or securities firm to show its name and logo beside each asset.	为资产选择银行、钱包或证券公司后，机构图标和名称会显示在原有资产名右侧。	為資產選擇銀行、錢包或證券公司後，機構圖示和名稱會顯示在原有資產名稱右側。
 analysis-calendar	Income calendar	收入日历	收入日曆
 analysis-calendar.info	Check dividend dates and deposit interest by month. Compare estimates with the amounts you record.	按月查看预计派息和定期利息，逐笔核对实际到账金额。	按月查看預計配息和定存利息，逐筆核對實際入帳金額。
-stocks	Stock portfolio	股票持仓	股票持倉
-stocks.info	Track trades across markets. Your trades and dividends stay available after you sell.	记录不同市场的买卖，平仓后依然能查到交易和股息。	記錄不同市場的買賣，平倉後依然能查到交易和股息。
+stocks	Stocks across accounts	多账户股票持仓	多帳戶股票持倉
+stocks.info	Keep trades, costs and dividends separate for the same stock in different accounts. Your history stays available after you sell.	同一只股票可在不同交易账户分别记录买卖、成本和股息，平仓后仍可查看历史。	同一檔股票可在不同交易帳戶分別記錄買賣、成本及股息，平倉後仍可查看歷史。
 analysis-holdings	Holdings analysis	持仓分析	持倉分析
 analysis-holdings.info	Review all holdings by market value and compare the share of each stock and market.	按市值从高到低查看全部持仓，比较每只股票和各个市场的占比。	依市值由高到低查看所有持倉，比較每檔股票與各市場的占比。
-analysis-annual	Annual income	年度收入	年度收入
-analysis-annual.info	Review monthly income from dividends and time deposits. Compare the same period across years.	查看每月到账的股息和定期利息，比较历年同期收入。	查看每月入帳的股息和定存利息，比較歷年同期收入。
+analysis-annual	Annual income & monthly reviews	年度收入与月度复盘	年度收入與月度回顧
+analysis-annual.info	Compare each stock’s income share, year-over-year change and account totals. Select a month to review dividends and deposit interest; individual dividend receipts stay in dividend records.	按股票查看收入占比、同比和账户合计。点选月份复盘股息与定期利息，股息记录保留逐笔到账。	依股票查看收入佔比、年增率及帳戶合計。點選月份回顧股息與定存利息，股息記錄保留逐筆入帳。
 currency	Currency mix	币种分布	幣別分布
 currency.info	See each currency’s share of your assets. Select a foreign currency to see how a 1% rise or fall would change your total.	查看各币种的资产占比。点开外币，试算汇率涨跌 1% 对总资产的影响。	查看各幣別的資產占比。點選外幣，試算匯率漲跌 1% 對總資產的影響。
 reminders	Deposit reminders	存款到期提醒	存款到期提醒
 reminders.info	Choose when to get a reminder before each term deposit matures. Notifications keep amounts private.	为每笔定期存款设置提前提醒，锁屏通知不显示金额。	為每筆定存設定提前提醒，鎖定畫面通知不顯示金額。
 crypto	Crypto balances · Pro	数字币资产 · Pro	數字幣資產 · Pro
 crypto.info	View Binance spot and futures balances in read-only mode. Connections can sync through system iCloud Keychain.	通过币安只读连接查看现货与合约资产，连接和凭证可通过系统 iCloud 钥匙串同步。	透過幣安唯讀連線查看現貨與合約資產，連線和憑證可透過系統 iCloud 鑰匙圈同步。
+workflow.eyebrow	From accounts to insight	从记账到复盘	從記帳到回顧
+workflow.title	Separate accounts. A clearer picture.	账户分开记，收入看得清	帳戶分開記，收入看得清
+workflow.info	Keep the detail for each account, see each stock’s contribution and review how income changes over time.	账户明细各自清楚，股票贡献一起比较，再按月回看收入的变化。	帳戶明細各自清楚，股票貢獻一起比較，再按月回看收入的變化。
+workflow.accounts.title	One stock. Every account.	同一只股票，分账户记	同一檔股票，分帳戶記
+workflow.accounts.info	Keep costs and dividends separate by trading account. Combine the same stock for a total, with the account records still within reach.	按交易账户分别记录成本和股息，同一股票可跨账户汇总，也能展开查看各自明细。	依交易帳戶分別記錄成本與股息，同一股票可跨帳戶彙總，也能展開查看各自明細。
+workflow.contribution.title	See what drives your income.	每份收入，看清贡献	每份收入，看清貢獻
+workflow.contribution.info	See each stock’s income share, year-over-year change and account totals. Open dividend records for individual receipts.	年度统计突出股票收入占比、同比和账户合计，逐笔到账另在股息记录中查看。	年度統計突顯股票收入佔比、年增率及帳戶合計，逐筆入帳另在股息記錄中查看。
+workflow.review.title	A review for every month.	每个月，看懂变化	每個月，看懂變化
+workflow.review.info	Review actual dividends and deposit interest, compare month-over-month and year-over-year changes, and explore the sources behind them.	一起复盘股息与定期利息的实际到账、环比和同比，查看股票与存款的收入变化。	一起回顧股息與定存利息的實際入帳、月增率及年增率，查看股票與存款的收入變化。
+workflow.preview	Multi-account tracking and monthly reviews are in testing. Availability follows the App Store version.	多账户与月度复盘等新功能正在测试，实际可用功能以 App Store 版本为准。	多帳戶與月度回顧等新功能正在測試，實際可用功能以 App Store 版本為準。
+workflow.devices	Record on iPhone. Compare analysis and receipts side by side on iPad.	手机便捷记录，iPad 分栏对照分析与明细。	手機方便記錄，iPad 分欄對照分析與明細。
