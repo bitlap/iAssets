@@ -621,6 +621,7 @@ extension _ChangeDetails on AnalysisPageState {
     IncomeComparison data, {
     required bool dividend,
     required bool interest,
+    bool summary = true,
   }) {
     final changes = data.changes;
     final period = data.month == null
@@ -645,36 +646,44 @@ extension _ChangeDetails on AnalysisPageState {
         : DateFormat.yMMM(L10n.intlLocale)
               .format(DateTime(data.stats.year, data.month! + 1));
     return [
-      _heading('${L10n.t('incomeYoY')} · $period'),
-      _panel(
-        Column(
-          spacing: AppLayout.sectionGap,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                SensitiveText(
-                  _signed(data.change),
-                  style: TextStyles.headline.copyWith(color: AppColors.accent),
-                ),
-                SensitiveText(
-                  data.before > 0
-                      ? _percent(data.change / data.before * 100)
-                      : '—',
-                  style: TextStyles.subtitle,
-                ),
-              ],
-            ),
-            _line(L10n.t('priorPeriod'), _money(data.before), sensitive: true),
-          ],
+      if (summary) ...[
+        _heading('${L10n.t('incomeYoY')} · $period'),
+        _panel(
+          Column(
+            spacing: AppLayout.sectionGap,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  SensitiveText(
+                    _signed(data.change),
+                    style: TextStyles.headline.copyWith(
+                      color: AppColors.accent,
+                    ),
+                  ),
+                  SensitiveText(
+                    data.before > 0
+                        ? _percent(data.change / data.before * 100)
+                        : '—',
+                    style: TextStyles.subtitle,
+                  ),
+                ],
+              ),
+              _line(
+                L10n.t('priorPeriod'),
+                _money(data.before),
+                sensitive: true,
+              ),
+            ],
+          ),
+          selected: true,
         ),
-        selected: true,
-      ),
-      _gap(),
+        _gap(),
+      ],
       _heading(L10n.t('incomeDrivers')),
       _gap(),
       _panel(
@@ -813,6 +822,60 @@ extension _ChangeDetails on AnalysisPageState {
           ),
         ),
       ],
+      if (interest && data.interestChanges.isNotEmpty) ...[
+        _gap(),
+        _heading(
+          L10n.t('incomeTermInterest'),
+          trailing: Text(L10n.t('incomeYoY'), style: TextStyles.caption),
+        ),
+        _gap(),
+        _panel(
+          Column(
+            spacing: AppLayout.listItemGap,
+            children: [
+              for (final d in data.interestChanges)
+                InkWell(
+                  key: ValueKey('income-interest-change-${d.deposit.id}'),
+                  onTap: () => _changeSheet(
+                    date,
+                    d.before,
+                    d.after,
+                    depositName: d.deposit.name,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    child: Row(
+                      spacing: 8,
+                      children: [
+                        _depositIcon(),
+                        Expanded(
+                          child: Text(
+                            d.deposit.name.isEmpty
+                                ? L10n.t('incomeTermInterest')
+                                : d.deposit.name,
+                            style: TextStyles.body13Bold,
+                          ),
+                        ),
+                        Expanded(
+                          child: SensitiveText(
+                            _signed(d.after - d.before),
+                            style: TextStyles.body13Bold,
+                            textAlign: TextAlign.end,
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right,
+                          size: 18,
+                          color: AppColors.textSecondary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     ];
   }
 
@@ -821,6 +884,7 @@ extension _ChangeDetails on AnalysisPageState {
     double before,
     double after, {
     IncomeDelta? item,
+    String? depositName,
   }) {
     return showAppBottomSheet<void>(
       context: context,
@@ -835,6 +899,8 @@ extension _ChangeDetails on AnalysisPageState {
             spacing: AppLayout.sectionGap,
             children: [
               if (item != null) StockEntryHeader(stock: item.stock),
+              if (depositName != null)
+                Text(depositName, style: TextStyles.sectionTitle),
               DetailPanel(
                 children: [
                   DetailAmount(

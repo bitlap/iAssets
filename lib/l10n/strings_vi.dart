@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsVi = {
+  "monthlyReview": "Tổng kết tháng",
+  "monthlyReviewTitle": "Tổng kết {month}",
+  "incomeMoM": "So với tháng trước",
+  "incomeNoComparison": "Chưa có dữ liệu so sánh",
+  "incomeMonthlyDriver": "Thay đổi lớn nhất so với tháng trước",
+  "incomeFullYear": "Cả năm",
+
   "incomeShare": "Tỷ trọng thu nhập",
   "incomeMonthList": "Chi tiết thu nhập tháng",
   "planTitle": "Mô phỏng khi đáo hạn",

@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsBn = {
+  "monthlyReview": "মাসিক পর্যালোচনা",
+  "monthlyReviewTitle": "{month} পর্যালোচনা",
+  "incomeMoM": "আগের মাসের তুলনায়",
+  "incomeNoComparison": "তুলনা নেই",
+  "incomeMonthlyDriver": "আগের মাস থেকে সবচেয়ে বড় পরিবর্তন",
+  "incomeFullYear": "পুরো বছর",
+
   "incomeShare": "আয়ের অংশ",
   "incomeMonthList": "মাসের আয়ের বিবরণ",
   "planTitle": "মেয়াদপূর্তির হিসাব",

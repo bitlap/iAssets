@@ -1,3 +1,4 @@
+import 'package:assets/widgets/analysis/monthly_income_review_card.dart';
 import 'package:assets/widgets/analysis/annual_dividend_card.dart';
 import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
 
@@ -662,9 +663,37 @@ void main() {
           await tap(key('interest-change'));
           expect(find.widgetWithText(AppFormSheet, '定期利息变化'), findsOneWidget);
           await tap(find.byIcon(Icons.close).last);
+          final depositChange = key('income-interest-change-savings');
+          expect(depositChange, findsOneWidget);
+          expect(tester.getCenter(depositChange).dx, lessThan(width / 2));
+          await tap(depositChange);
+          final depositSheet = find.byType(AppFormSheet);
+          expect(
+            find.descendant(of: depositSheet, matching: find.text('Savings')),
+            findsOneWidget,
+          );
+          expect(
+            find.descendant(
+              of: depositSheet,
+              matching: find.text(L10n.t('priorPeriod')),
+            ),
+            findsOneWidget,
+          );
+          await tap(find.byIcon(Icons.close).last);
+          // Return to the left overview after checking the deposit comparison.
+          for (final view in tester.stateList<ScrollableState>(
+            find.byWidgetPredicate(
+              (w) =>
+                  w is Scrollable &&
+                  axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+            ),
+          )) {
+            view.position.jumpTo(0);
+          }
+          await tester.pumpAndSettle();
           expect(
             tester.getCenter(find.text(L10n.t('incomeDrivers'))).dx,
-            greaterThan(width / 2),
+            lessThan(width / 2),
           );
           await tap(key('annual-kind-IncomeSource.dividend'));
           checkHistory();
@@ -674,6 +703,31 @@ void main() {
           expect(tester.widget<MonthlyAmountChart>(chart).plotHeight, 100);
         }
         await tap(key('monthly-bar-0'));
+        final recap = find.byType(MonthlyIncomeReviewCard);
+        if (width < 840) {
+          final view = find
+              .descendant(
+                of: find.byType(CustomScrollView).first,
+                matching: find.byType(Scrollable),
+              )
+              .first;
+          await tester.scrollUntilVisible(recap, 160, scrollable: view);
+          await tester.pumpAndSettle();
+        }
+        expect(recap, findsOneWidget);
+        final review = tester.widget<MonthlyIncomeReviewCard>(recap).review;
+        expect(review.month, 1);
+        expect(
+          find.text(
+            '${L10n.t('incomeYoY')} · ${DateFormat.MMM(L10n.intlLocale).format(DateTime(now.year, 1))}',
+          ),
+          findsNothing,
+        );
+        if (width >= 840) {
+          expect(tester.getCenter(recap).dx, lessThan(width / 2));
+        } else {
+          expect(tester.getTopLeft(recap).dy, greaterThanOrEqualTo(0));
+        }
         if (scale > 1) {
           final scroll = find
               .descendant(
@@ -700,7 +754,7 @@ void main() {
         }
         // 股息分红列表沿用股票卡片的图标、名称和代码，图标与两行文字垂直居中。
         final changeRow = key('income-change-BBB');
-        // 年度贡献卡片优先展示，同比归因位于列表下方，先滚入可见区域。
+        // 复盘与同比分析在到账明细前；按需滚入股票同比条目。
         final views = tester
             .stateList<ScrollableState>(
               find.byWidgetPredicate(
@@ -745,6 +799,34 @@ void main() {
         expect(companyText.style?.fontWeight, FontWeight.bold);
         expect(companyText.style?.height, 1.2);
         expect(tester.widget<Text>(symbol).style?.height, 1.2);
+        if (width < 840) {
+          final position = Scrollable.of(tester.element(changeRow)).position;
+          final savedOffset = position.pixels;
+          final analysisBottom =
+              savedOffset + tester.getBottomLeft(changeRow).dy;
+          final receiptsHeading = find.text(L10n.t('incomeDetails'));
+          for (var i = 0; i < 40 && receiptsHeading.evaluate().isEmpty; i++) {
+            position.jumpTo(
+              (position.pixels + 180).clamp(
+                position.minScrollExtent,
+                position.maxScrollExtent,
+              ),
+            );
+            await tester.pumpAndSettle();
+          }
+          expect(receiptsHeading, findsOneWidget);
+          expect(
+            position.pixels + tester.getTopLeft(receiptsHeading).dy,
+            greaterThan(analysisBottom),
+          );
+          position.jumpTo(
+            savedOffset.clamp(
+              position.minScrollExtent,
+              position.maxScrollExtent,
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
         await tap(changeRow);
         final changeSheet = find.byType(AppFormSheet);
         expect(changeSheet, findsOneWidget);

@@ -1,5 +1,12 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "monthlyReview": "Monthly review",
+  "monthlyReviewTitle": "{month} review",
+  "incomeMoM": "MoM",
+  "incomeNoComparison": "No comparison",
+  "incomeMonthlyDriver": "Largest change from last month",
+  "incomeFullYear": "Full year",
+
   "incomeShare": "Income share",
   "incomeMonthList": "Monthly income details",
   "planTitle": "Maturity scenarios",

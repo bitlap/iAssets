@@ -1,5 +1,12 @@
 /// 简体中文字符串表
 const Map<String, String> stringsZh = {
+  "monthlyReview": "月度复盘",
+  "monthlyReviewTitle": "{month}复盘",
+  "incomeMoM": "环比",
+  "incomeNoComparison": "暂无对比",
+  "incomeMonthlyDriver": "较上月主要变化",
+  "incomeFullYear": "返回全年",
+
   "incomeShare": "收入占比",
   "incomeMonthList": "本月收入明细",
   "planTitle": "到期资金试算",

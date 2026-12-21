@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsId = {
+  "monthlyReview": "Tinjauan bulanan",
+  "monthlyReviewTitle": "Tinjauan {month}",
+  "incomeMoM": "Perubahan bulanan",
+  "incomeNoComparison": "Tidak ada perbandingan",
+  "incomeMonthlyDriver": "Perubahan terbesar dari bulan lalu",
+  "incomeFullYear": "Setahun penuh",
+
   "incomeShare": "Porsi pendapatan",
   "incomeMonthList": "Rincian pendapatan bulanan",
   "planTitle": "Simulasi jatuh tempo",
