@@ -1,5 +1,5 @@
 <h1>iAssets 隱私權政策</h1>
-<p class="update-date">更新日期：2026年12月20日</p>
+<p class="update-date">更新日期：2026年12月21日</p>
 <p>iAssets 是一款個人資產管理工具，支援股票、存款、理財及受支援的數位幣帳戶查詢。本政策說明免費版及 Pro App 內購買功能涉及的資料處理方式。</p>
 
 <h2 id="storage">資料儲存與 iCloud</h2>
@@ -9,6 +9,11 @@
 <p>iAssets Pro 提供月付、年付自動續訂及一次性永久買斷。價格、幣別、週期與實際可購買的方案以購買頁面和 App Store 確認頁為準。付款由 Apple 的 App Store App 內購買系統處理；App 不讀取您的 Apple 帳戶密碼、銀行卡號或完整付款資料。</p>
 <p>App 使用 Apple 的 StoreKit，在裝置端驗證 Apple 簽署的購買結果，並讀取判斷 Pro 權益所需的商品識別碼、有效期、退款或撤銷狀態及帳單寬限期狀態，以解鎖功能、恢復購買並處理續訂或到期。我們不會將這些裝置端權益驗證資訊另行上傳至開發者伺服器，也不會用於廣告、追蹤或使用者分析。開發者可能透過 App Store Connect 取得 Apple 提供的銷售及財務報告。</p>
 <p>月付和年付將自動續訂，除非您在目前週期結束前至少 24 小時取消。您可在 <a href="https://apps.apple.com/account/subscriptions">App Store 訂閱管理</a>中查看、管理或取消。買斷不自動續費，但購買買斷不會自動取消已有訂閱。取消續訂通常不影響已付費週期內的權益；到期、退款或撤銷可能影響後續 Pro 使用。退款由 Apple 依適用規則處理，可透過 <a href="https://reportaproblem.apple.com/">Apple 問題回報頁面</a>申請。</p>
+
+<h2 id="android">Android 版本與 Google 服務</h2>
+<p>以下規則僅適用於 Android 適配版本；Google Play 發行及購買將於商店設定完成後開放。Android 預設僅保存在本機。您主動開啟 Google Drive 同步時，由 Google 提供帳號登入和授權，僅申請應用專用隱藏資料夾權限，用於同步資產帳本。App 在本機保存識別同步帳號所需的 Google 帳號標識與電子郵件，不保存 Google 密碼；存取權杖由 Google SDK 管理。您可在 Google 帳號的第三方應用設定撤銷授權或刪除應用資料。Android 與 iOS 分別使用 Google Drive 和 iCloud，跨平台可使用不含憑證的備份檔遷移。</p>
+<p>Android 的交易所憑證透過 AndroidKeyStore 在本機加密保存，不參與 Google Drive、系統備份或裝置移轉。隱私設定和提醒也僅在本機保存。到期提醒需要通知權限，系統省電機制可能延遲送達；小工具僅接收資產彙總，隱藏金額或應用鎖定開啟時不顯示金額。</p>
+<p>Android 購買由 Google Play 處理，與 Apple 分別購買和恢復。驗證服務會接收商品標識、購買權杖及與請求綁定的 Play Integrity 權杖，向 Google 核實權益、期限、退款撤銷及購買確認狀態；這些資訊不包含資產帳本或交易所 API 憑證，不用於廣告或剖析，不寫入應用備份或服務存取記錄。服務僅按請求驗證，不保存購買權杖。網路服務仍會處理連線所需的 IP 位址等技術資訊。可在 <a href="https://play.google.com/store/account/subscriptions">Google Play 訂閱設定</a>管理續訂；移除應用不會取消訂閱。Google 登入、Drive、付款及完整性驗證適用 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>和 <a href="https://play.google.com/intl/en_us/about/play-terms/">Google Play 條款</a>。下方 Apple 舊用戶權益規則僅適用於 iOS。</p>
 
 <h2 id="lifetime-pro">老用戶永久 Pro 權益</h2>
 <p>為識別首個收費版本上線前已取得本應用程式的老用戶，App 會在裝置端驗證 Apple 提供的 AppTransaction，並將首次取得日期與固定的發布分界時間比較。符合條件的老用戶無須再次付費，即可獲得永久 Pro；此判斷不以本機資產內容或匯入檔案為依據。我們不會透過此流程取得您的 Apple 帳戶密碼或建立額外使用者帳戶。暫時無法完成驗證時，請連線後使用「恢復購買」，App 會暫時停用購買以避免誤收費。</p>

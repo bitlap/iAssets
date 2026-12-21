@@ -25,7 +25,9 @@ class AppReview {
   Timer? _timer;
 
   Future<void> start({File? file, DateTime? now}) async {
-    if (_started || (file == null && !Platform.isIOS)) return;
+    if (_started || (file == null && !Platform.isIOS && !Platform.isAndroid)) {
+      return;
+    }
     _started = true;
     try {
       final local =

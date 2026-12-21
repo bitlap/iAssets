@@ -1,3 +1,5 @@
+import '../services/platform/cloud_backend.dart';
+import '../services/platform/platform_services.dart';
 import 'asset/reminder_page.dart';
 import 'sync_recovery_page.dart';
 
@@ -923,6 +925,7 @@ class _SettingsPageState extends State<SettingsPage> {
             trailing: Switch(
               value: _syncSettings,
               onChanged: (v) => _runSetting(() async {
+                if (v) await CloudBackend.instance.connect();
                 await SettingsService.setSyncSettings(v);
                 if (mounted) setState(() => _syncSettings = v);
                 if (v) await widget.onSyncToggled?.call();
@@ -1175,7 +1178,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   // 手动评价直接打开商店，不占用 StoreKit 自动评分请求次数。
   Future<void> _openAppStoreReview() async {
-    if (!await _openExternalLink(AppConfig.reviewUrl) && mounted) {
+    if (!await _openExternalLink(PlatformServices.reviewUrl) && mounted) {
       CenterToast.error(context, L10n.t('proLinkError'));
     }
   }

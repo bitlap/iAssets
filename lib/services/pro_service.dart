@@ -1,7 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
+
+import 'dart:io';
+
+import 'platform/store_backend.dart';
+import 'platform/google_play_backend.dart';
 
 import '../models/asset_account.dart';
 
@@ -42,7 +46,7 @@ class ProProduct {
 
 class ProService extends ChangeNotifier {
   static final instance = ProService();
-  static const channel = MethodChannel('org.bitlap.assets/pro');
+  static const channel = AppleStoreBackend.channel;
   static const monthly = 'org.bitlap.assets.pro.subscription.monthly';
   static const yearly = 'org.bitlap.assets.pro.subscription.yearly';
   static const lifetime = 'org.bitlap.assets.pro.lifetime';
@@ -58,7 +62,12 @@ class ProService extends ChangeNotifier {
     this.legacyCutoffDate = legacyCutoff,
     this.privacyPolicyUrl = privacyUrl,
     DateTime Function()? clock,
-  }) : _now = clock ?? DateTime.now;
+    StoreBackend? store,
+  }) : _now = clock ?? DateTime.now,
+       _store =
+           store ??
+           (Platform.isAndroid ? GooglePlayBackend() : AppleStoreBackend());
+  final StoreBackend _store;
   final String legacyCutoffDate;
   final String privacyPolicyUrl;
   final DateTime Function() _now;
@@ -75,7 +84,10 @@ class ProService extends ChangeNotifier {
   String? error;
   List<ProProduct> products = const [];
 
-  bool get configured => DateTime.tryParse(legacyCutoffDate)?.isUtc == true;
+  bool get configured =>
+      _store.configured &&
+      (!_store.requiresAppleLegacyCheck ||
+          DateTime.tryParse(legacyCutoffDate)?.isUtc == true);
   bool get isPro =>
       _kind == 'legacy' ||
       _kind == 'lifetime' ||
@@ -87,6 +99,7 @@ class ProService extends ChangeNotifier {
   bool get canPurchase =>
       configured &&
       legacyVerified &&
+      error == null &&
       kind != 'legacy' &&
       kind != 'lifetime' &&
       !busy &&
@@ -94,12 +107,10 @@ class ProService extends ChangeNotifier {
       (Uri.tryParse(privacyPolicyUrl)?.host.isNotEmpty ?? false);
 
   Future<void> initialize() async {
-    channel.setMethodCallHandler((call) async {
-      if (call.method == 'changed') {
-        // 购买可能在进行中的权益快照请求取值之后才完成。
-        if (_refreshing != null) await _refreshing;
-        await refresh();
-      }
+    _store.onChanged(() async {
+      // 购买可能在进行中的权益快照请求取值之后才完成。
+      if (_refreshing != null) await _refreshing;
+      await refresh();
     });
     await refresh();
   }
@@ -113,16 +124,13 @@ class ProService extends ChangeNotifier {
 
   Future<void> _load() async {
     try {
-      final value = await channel
-          .invokeMapMethod<String, dynamic>('status', {
-            'legacyCutoff': legacyCutoffDate,
-            'refreshProducts': true,
-          })
+      final value = await _store
+          .status(legacyCutoffDate)
           .timeout(const Duration(seconds: 20));
-      if (value == null) throw const FormatException('Missing status');
       _kind = value['kind'] as String? ?? 'free';
       _expiresAt = DateTime.tryParse(value['expiresAt'] as String? ?? '');
       willAutoRenew = value['willAutoRenew'] as bool?;
+      // 兼容桥接字段：Android 表示商店查询完成，不代表 Apple 老用户资格。
       legacyVerified = value['legacyVerified'] == true;
       appTransactionEnvironment =
           value['appTransactionEnvironment'] as String? ?? 'unknown';
@@ -180,10 +188,7 @@ class ProService extends ChangeNotifier {
         return 'owned';
       }
       if (!legacyVerified || error != null) return 'unavailable';
-      return await channel.invokeMethod<String>('purchase', {
-            'id': productId,
-          }) ??
-          'unavailable';
+      return await _store.purchase(productId);
     } catch (_) {
       error = 'proPurchaseError';
       return 'error';
@@ -200,7 +205,7 @@ class ProService extends ChangeNotifier {
     error = null;
     notifyListeners();
     try {
-      await channel.invokeMethod<void>('restore');
+      await _store.restore();
       await refresh();
     } catch (_) {
       // 恢复失败也不能沿用旧价格和试用资格；有效的已验证权益继续保留。
@@ -216,6 +221,7 @@ class ProService extends ChangeNotifier {
   @override
   void dispose() {
     _expiryTimer?.cancel();
+    _store.dispose();
     super.dispose();
   }
 }

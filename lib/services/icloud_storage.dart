@@ -27,10 +27,12 @@ import 'serde/storage_file_lock.dart';
 import 'serde/reliable_settings_store.dart';
 import 'serde/reliable_profit_store.dart';
 import 'settings_service.dart';
+import 'platform/cloud_backend.dart';
 
-/// 本地持久化 + 配置 iCloud 同步服务
+/// 共用本地持久化和 CRDT 同步，传输能力按平台分派。
 class IcloudStorage {
-  static const _channel = MethodChannel('org.bitlap.assets/icloud');
+  static final _cloud = CloudBackend.instance;
+  static bool get _nativeCloud => Platform.isIOS || Platform.isAndroid;
 
   // 记录真实文件同步失败；本地提交仍然成功，UI 不得误报为云端已同步。
   static final Map<String, Object> _cloudWriteErrors = {};
@@ -63,11 +65,9 @@ class IcloudStorage {
   }
 
   static Future<String> _accountIdentity(String cloud) async {
-    if (!Platform.isIOS) return storageFingerprint(cloud);
-    final identity = await _channel.invokeMethod<String>(
-      'getSyncAccountIdentity',
-    );
-    if (identity == null || identity.isEmpty) {
+    if (!_nativeCloud) return storageFingerprint(cloud);
+    final identity = await _cloud.accountIdentity(cloud);
+    if (identity.isEmpty) {
       throw PlatformException(code: 'cloud_unavailable');
     }
     return identity;
@@ -123,7 +123,7 @@ class IcloudStorage {
       return;
     }
     try {
-      final candidate = await _channel.invokeMethod<String>('getContainerUrl');
+      final candidate = await _cloud.container();
       if (candidate == null || candidate.isEmpty) {
         throw PlatformException(code: 'cloud_unavailable');
       }
@@ -136,7 +136,7 @@ class IcloudStorage {
       _pendingAccount = null;
       _cloudPath = candidate;
       await Directory(_cloudPath!).create(recursive: true);
-      final status = await _channel.invokeMethod<Object?>('prepareSync');
+      final status = await _cloud.prepare();
       _cloudPending = status is Map && status['pending'] == true;
       if (_cloudPending) {
         _cloudWriteErrors['availability'] = PlatformException(
@@ -159,10 +159,7 @@ class IcloudStorage {
   static Object? _identityError;
   static Future<String> _deviceIdentity() async {
     try {
-      final identity = await _channel.invokeMethod<String>(
-        'getSyncDeviceIdentity',
-      );
-      if (identity == null) throw PlatformException(code: 'cloud_identity');
+      final identity = await _cloud.deviceIdentity();
       _identityError = null;
       _cloudWriteErrors.remove('identity');
       return identity;
@@ -182,12 +179,7 @@ class IcloudStorage {
       throw PlatformException(code: 'cloud_identity');
     }
     try {
-      await _channel.invokeMethod('writeReplica', {
-        'name': name,
-        'device': device,
-        'content': content,
-        'account': _activeAccount,
-      });
+      await _cloud.writeReplica(name, device, content, _activeAccount);
     } on PlatformException catch (error) {
       await _refreshChangedAccount(error);
       rethrow;
@@ -200,11 +192,7 @@ class IcloudStorage {
       throw PlatformException(code: 'cloud_account_changed');
     }
     try {
-      return (await _channel.invokeMethod<String>('readReplica', {
-        'name': name,
-        'leaf': leaf,
-        'account': account,
-      }))!;
+      return await _cloud.readReplica(name, leaf, account);
     } on PlatformException catch (error) {
       await _refreshChangedAccount(error);
       rethrow;
@@ -239,12 +227,10 @@ class IcloudStorage {
     }
     final store = _profitStore ??= ReliableProfitStore(
       _localPath!,
-      deviceIdentity: Platform.isIOS ? _deviceIdentity : null,
-      writeReplica: Platform.isIOS ? _publishReplica : null,
-      readReplica: Platform.isIOS ? _readReplica : null,
-      readCloudLegacy: Platform.isIOS
-          ? (name) => _readReplica(name, name)
-          : null,
+      deviceIdentity: _nativeCloud ? _deviceIdentity : null,
+      writeReplica: _nativeCloud ? _publishReplica : null,
+      readReplica: _nativeCloud ? _readReplica : null,
+      readCloudLegacy: _nativeCloud ? (name) => _readReplica(name, name) : null,
       onCloudError: (error) {
         if (error == null) {
           _cloudWriteErrors.remove(profitSyncStateFile);
@@ -332,12 +318,10 @@ class IcloudStorage {
     await _guardFirstDownload(stockStateFile, stocksFile);
     final store = _stockStore ??= ReliableStockStore(
       _localPath!,
-      deviceIdentity: Platform.isIOS ? _deviceIdentity : null,
-      writeReplica: Platform.isIOS ? _publishReplica : null,
-      readReplica: Platform.isIOS ? _readReplica : null,
-      readCloudLegacy: Platform.isIOS
-          ? (name) => _readReplica(name, name)
-          : null,
+      deviceIdentity: _nativeCloud ? _deviceIdentity : null,
+      writeReplica: _nativeCloud ? _publishReplica : null,
+      readReplica: _nativeCloud ? _readReplica : null,
+      readCloudLegacy: _nativeCloud ? (name) => _readReplica(name, name) : null,
       onCloudError: (error) {
         if (error == null) {
           _cloudWriteErrors.remove(stockStateFile);
@@ -616,12 +600,10 @@ class IcloudStorage {
     final store = _settingsStore ??= ReliableSettingsStore(
       _localPath!,
       syncEnabled: () => SettingsService.cachedSyncEnabled,
-      deviceIdentity: Platform.isIOS ? _deviceIdentity : null,
-      writeReplica: Platform.isIOS ? _publishReplica : null,
-      readReplica: Platform.isIOS ? _readReplica : null,
-      readCloudLegacy: Platform.isIOS
-          ? (name) => _readReplica(name, name)
-          : null,
+      deviceIdentity: _nativeCloud ? _deviceIdentity : null,
+      writeReplica: _nativeCloud ? _publishReplica : null,
+      readReplica: _nativeCloud ? _readReplica : null,
+      readCloudLegacy: _nativeCloud ? (name) => _readReplica(name, name) : null,
       onCloudError: (error) {
         if (error == null) {
           _cloudWriteErrors.remove(settingsSyncStateFile);
@@ -793,12 +775,10 @@ class IcloudStorage {
     final store = _assetStore ??= ReliableAssetStore(
       _localPath!,
       legacyCategoryNames: _categoryNames,
-      deviceIdentity: Platform.isIOS ? _deviceIdentity : null,
-      writeReplica: Platform.isIOS ? _publishReplica : null,
-      readReplica: Platform.isIOS ? _readReplica : null,
-      readCloudLegacy: Platform.isIOS
-          ? (name) => _readReplica(name, name)
-          : null,
+      deviceIdentity: _nativeCloud ? _deviceIdentity : null,
+      writeReplica: _nativeCloud ? _publishReplica : null,
+      readReplica: _nativeCloud ? _readReplica : null,
+      readCloudLegacy: _nativeCloud ? (name) => _readReplica(name, name) : null,
       onCloudError: (error) {
         if (error == null) {
           _cloudWriteErrors.remove(assetSyncStateFile);

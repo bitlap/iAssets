@@ -17,7 +17,7 @@ abstract interface class CryptoPersistence {
   Future<void> clearLegacyCache();
 }
 
-/// 通过本机系统接口访问 iCloud 钥匙串；传递和开关由系统管理。
+/// iOS 使用可同步的钥匙串，Android 使用仅本机的 AndroidKeyStore。
 class DeviceCryptoPersistence implements CryptoPersistence {
   static const _channel = MethodChannel('org.bitlap.assets/crypto-storage');
   @override

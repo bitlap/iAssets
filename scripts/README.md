@@ -1,5 +1,7 @@
 # iOS Release 编译与上传
 
+本页仅说明 iOS。Android 的平台分层、Google Drive／Play 配置、签名和截图步骤见 [Android 接入说明](../docs/android.md)。
+
 按[发布清单](../RELEASE_CHECKLIST.md)选择阶段和记录证据。本指南提供工具和命令，仅在需要新构建且获准上传时使用上传命令。
 
 使用 App Store Connect **团队 API Key**，从 App Store Connect 获取 Key ID、Issuer ID 和 `.p8` 私钥；账号/API Key 需要具有该 App 的上传权限。私钥保存在仓库外，本机需安装 Flutter、完整 Xcode、CocoaPods，并准备签名证书或启用 Xcode 自动签名。

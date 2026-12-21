@@ -43,6 +43,7 @@ void main() {
       fail('请使用专用 README 截图脚本');
     }
     const captureLanguage = String.fromEnvironment('IASSETS_README_LANGUAGE');
+    var androidSurfaceReady = false;
     binding.testTextInput.register();
     // Never request real notification permissions or schedule demo deposits.
     var reminders = (ReminderSettings()..enabled = true).encode();
@@ -124,6 +125,15 @@ void main() {
           await tester.pump();
           expect(tester.takeException(), isNull, reason: name);
           debugPrint('CAPTURE: $name');
+          if (Platform.isAndroid) {
+            if (!androidSurfaceReady) {
+              await binding.convertFlutterSurfaceToImage();
+              androidSurfaceReady = true;
+              await tester.pumpAndSettle();
+            }
+            await binding.takeScreenshot(name);
+            return;
+          }
           final request = File('${directory.path}/ui-capture-request.json');
           final ack = File('${directory.path}/readme-ack-$name');
           if (ack.existsSync()) ack.deleteSync();

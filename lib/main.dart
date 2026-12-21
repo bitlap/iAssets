@@ -13,6 +13,7 @@ import 'utils/center_toast.dart';
 import 'widgets/common/operation_feedback_anchor.dart';
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -67,7 +68,7 @@ void main() async {
   await Workmanager().registerPeriodicTask(
     'profit-snapshot',
     'profitSnapshot',
-    frequency: const Duration(minutes: 10),
+    frequency: Duration(minutes: Platform.isAndroid ? 15 : 10),
     constraints: Constraints(
       networkType: NetworkType.connected,
       requiresBatteryNotLow: false,

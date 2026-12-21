@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:io';
+
+import 'android_strings.dart';
 
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -163,11 +166,16 @@ class L10n {
     notifier.value = lang;
   }
 
-  static String t(String key) =>
-      translations[currentLang]?[key] ??
-      stringsEn[key] ??
-      stringsZh[key] ??
-      key;
+  static String t(String key) {
+    final text =
+        translations[currentLang]?[key] ??
+        stringsEn[key] ??
+        stringsZh[key] ??
+        key;
+    return Platform.isAndroid
+        ? androidText(currentLang, key, text) ?? text
+        : text;
+  }
 
   /// 基数变化使用当前语言的 CLDR 规则，不以 count == 1 代替所有语言。
   static String counted(String key, int count, {String? parameter}) {

@@ -5,7 +5,7 @@ import 'package:local_auth/local_auth.dart';
 enum BiometricSetupResult { enabled, unavailable, canceled }
 
 /// 仅在本机保存的展示偏好，不写入 settings.json、
-/// 应用备份或 iCloud 同步，也不改变交易所凭证的钥匙串存储策略。
+/// 应用备份或云同步，也不改变各平台的交易所凭证安全存储策略。
 class PrivacyService {
   PrivacyService._();
 
