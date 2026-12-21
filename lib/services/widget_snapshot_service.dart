@@ -72,6 +72,10 @@ class WidgetSnapshotService {
       'schema': 1,
       'currency': currency,
       'language': L10n.currentLang,
+      'labels': {
+        for (final key in ['total', 'stocks', 'crypto', 'other'])
+          key: L10n.t('widget${key[0].toUpperCase()}${key.substring(1)}'),
+      },
       'updatedAtMillis': updatedAt.millisecondsSinceEpoch,
       'incomplete': incomplete || !total.isFinite,
       'hidden': hidden,
@@ -83,7 +87,7 @@ class WidgetSnapshotService {
     try {
       await _channel.invokeMethod<void>('publish', payload);
     } on MissingPluginException {
-      // WidgetKit 仅支持 iOS，其他平台仍可运行 Flutter 应用。
+      // Unsupported hosts may run the shared Flutter app without a widget.
     }
   }
 }

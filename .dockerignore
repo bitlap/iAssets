@@ -1,0 +1,6 @@
+**
+!server
+!server/google_play
+!server/google_play/**
+server/google_play/__pycache__
+server/google_play/*.pyc

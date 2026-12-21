@@ -287,6 +287,22 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  google_sign_in_android:
+    dependency: "direct main"
+    description:
+      name: google_sign_in_android
+      sha256: a67815e872aaaccfca83fea047c3c930d9ba0ba4aade9aaf8dfd41960a63673d
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.2.20"
+  google_sign_in_platform_interface:
+    dependency: "direct main"
+    description:
+      name: google_sign_in_platform_interface
+      sha256: "7f59208c42b415a3cca203571128d6f84f885fead2d5b53eb65a9e27f2965bb5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.1.0"
   hooks:
     dependency: transitive
     description:
@@ -383,6 +399,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.2.2"
+  in_app_purchase_android:
+    dependency: "direct main"
+    description:
+      name: in_app_purchase_android
+      sha256: b76ab601573f8a848e72d015496257235066ba3479bef6300482239f417e0d72
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.5"
+  in_app_purchase_platform_interface:
+    dependency: "direct main"
+    description:
+      name: in_app_purchase_platform_interface
+      sha256: "0b0076cac8ce4fa7048f01e76af8b123aeb6a7c4e0dea2a5206d6664454f3e36"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.4.1"
   integration_test:
     dependency: "direct dev"
     description: flutter

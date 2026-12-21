@@ -46,7 +46,11 @@ class StorageFileLock implements Finalizable {
       >('fclose');
   static final _errno = _native
       .lookupFunction<Pointer<Int32> Function(), Pointer<Int32> Function()>(
-        Platform.isMacOS || Platform.isIOS ? '__error' : '__errno_location',
+        Platform.isMacOS || Platform.isIOS
+            ? '__error'
+            : Platform.isAndroid
+            ? '__errno'
+            : '__errno_location',
       );
 
   static Pointer<Uint8> _string(String value) {
@@ -58,7 +62,10 @@ class StorageFileLock implements Finalizable {
   }
 
   static Future<StorageFileLock> acquire(String path) async {
-    if (!Platform.isIOS && !Platform.isMacOS && !Platform.isLinux) {
+    if (!Platform.isIOS &&
+        !Platform.isMacOS &&
+        !Platform.isLinux &&
+        !Platform.isAndroid) {
       throw UnsupportedError('Storage locking is unavailable on this platform');
     }
     final name = _string(path), mode = _string('a+');

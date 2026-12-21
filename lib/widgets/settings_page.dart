@@ -1,3 +1,5 @@
+import '../services/platform/cloud_backend.dart';
+import '../services/platform/platform_services.dart';
 import 'asset/reminder_page.dart';
 import 'sync_recovery_page.dart';
 
@@ -232,7 +234,9 @@ class _SettingsPageState extends State<SettingsPage> {
               title: const Text('iAssets Pro'),
               subtitle: Text(
                 L10n.t(
-                  ProService.instance.kind == 'legacy'
+                  ProService.instance.isInternal
+                      ? 'internalPro'
+                      : ProService.instance.kind == 'legacy'
                       ? 'proLegacy'
                       : ProService.instance.isPro
                       ? 'proActive'
@@ -917,16 +921,21 @@ class _SettingsPageState extends State<SettingsPage> {
               style: TextStyles.bodyMedium,
             ),
             subtitle: Text(
-              SettingsConfig.syncScope,
+              PlatformServices.isInternal
+                  ? L10n.t('internalLocalOnly')
+                  : SettingsConfig.syncScope,
               style: TextStyles.body13Grey,
             ),
             trailing: Switch(
               value: _syncSettings,
-              onChanged: (v) => _runSetting(() async {
-                await SettingsService.setSyncSettings(v);
-                if (mounted) setState(() => _syncSettings = v);
-                if (v) await widget.onSyncToggled?.call();
-              }),
+              onChanged: PlatformServices.isInternal
+                  ? null
+                  : (v) => _runSetting(() async {
+                      if (v) await CloudBackend.instance.connect();
+                      await SettingsService.setSyncSettings(v);
+                      if (mounted) setState(() => _syncSettings = v);
+                      if (v) await widget.onSyncToggled?.call();
+                    }),
               activeTrackColor: AppColors.accent.withValues(alpha: .45),
               activeThumbColor: AppColors.accent,
               inactiveThumbColor: AppColors.switchInactiveThumb,
@@ -1175,7 +1184,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   // 手动评价直接打开商店，不占用 StoreKit 自动评分请求次数。
   Future<void> _openAppStoreReview() async {
-    if (!await _openExternalLink(AppConfig.reviewUrl) && mounted) {
+    if (!await _openExternalLink(PlatformServices.reviewUrl) && mounted) {
       CenterToast.error(context, L10n.t('proLinkError'));
     }
   }

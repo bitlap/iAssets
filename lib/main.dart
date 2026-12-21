@@ -13,6 +13,7 @@ import 'utils/center_toast.dart';
 import 'widgets/common/operation_feedback_anchor.dart';
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -33,6 +34,7 @@ import 'services/privacy_service.dart';
 import 'services/widget_snapshot_service.dart';
 import 'services/asset_data_manager.dart';
 import 'services/pro_service.dart';
+import 'services/platform/platform_services.dart';
 import 'services/crypto/crypto_store.dart';
 import 'services/exchange_rate_service.dart';
 import 'utils/currency_util.dart';
@@ -67,7 +69,7 @@ void main() async {
   await Workmanager().registerPeriodicTask(
     'profit-snapshot',
     'profitSnapshot',
-    frequency: const Duration(minutes: 10),
+    frequency: Duration(minutes: Platform.isAndroid ? 15 : 10),
     constraints: Constraints(
       networkType: NetworkType.connected,
       requiresBatteryNotLow: false,
@@ -154,7 +156,13 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                   },
                   child: Listener(
                     onPointerDown: (_) => AppReview.instance.cancel(),
-                    child: child ?? const SizedBox.shrink(),
+                    child: PlatformServices.isInternal
+                        ? Banner(
+                            message: L10n.t('internalPro'),
+                            location: BannerLocation.topEnd,
+                            child: child ?? const SizedBox.shrink(),
+                          )
+                        : child ?? const SizedBox.shrink(),
                   ),
                 ),
                 home: _AppShell(

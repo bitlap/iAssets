@@ -1,5 +1,7 @@
 # 同步、保存与恢复
 
+本页的 iCloud 专属说明适用于 iOS。Android 使用相同的本地保存、备份与 CRDT 合并机制，云传输改为 Google Drive；当前[独立内测 APK](android-testing.md)只在本机保存，Google 同步尚未接通。iOS／Android 跨平台迁移可使用不含凭证的备份，云账户不会互通。平台接入边界见 [Android 说明](android.md)。
+
 本页说明 [3.1.0](../changelog/3.1.0.md) 的同步与恢复规则。参与同步的设备请先全部升级。各版本的分发和验证状态见[发布记录](release-checks/index.md)。
 
 股票、交易、派息及自定义图片一起保存，手动资产与变更记录也一起提交。保存失败时保留原数据；云端失败不撤销已经成功的本机保存。

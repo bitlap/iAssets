@@ -1,0 +1,136 @@
+package org.bitlap.assets
+
+import android.Manifest
+import android.app.AlarmManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.provider.Settings
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import io.flutter.plugin.common.MethodChannel
+import org.json.JSONArray
+import org.json.JSONObject
+import java.time.LocalDateTime
+import java.time.ZoneId
+
+class DepositReminderBridge(private val activity: MainActivity) {
+    private var permission: MethodChannel.Result? = null
+    private val preferences = activity.getSharedPreferences("deposit-reminders", Context.MODE_PRIVATE)
+
+    fun handle(call: io.flutter.plugin.common.MethodCall, result: MethodChannel.Result) {
+        try {
+            when (call.method) {
+                "read" -> result.success(preferences.getString("settings", null))
+                "write" -> {
+                    val value = call.arguments as String
+                    JSONObject(value)
+                    check(preferences.edit().putString("settings", value).commit())
+                    result.success(null)
+                }
+                "authorized" -> result.success(allowed())
+                "request" -> {
+                    if (Build.VERSION.SDK_INT >= 33 && !allowed()) {
+                        if (permission != null) result.error("permission_pending", null, null)
+                        else {
+                            permission = result
+                            ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 4301)
+                        }
+                    } else result.success(allowed())
+                }
+                "settings" -> {
+                    val settings = if (Build.VERSION.SDK_INT >= 26)
+                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName)
+                    else Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${activity.packageName}"))
+                    activity.startActivity(settings)
+                    result.success(null)
+                }
+                "schedule" -> {
+                    val rows = call.arguments as List<*>
+                    require(rows.size <= 60)
+                    val data = JSONArray()
+                    for (raw in rows) {
+                        val row = JSONObject(raw as Map<*, *>)
+                        LocalDateTime.parse(row.getString("time"))
+                        require(row.getString("body").length < 4096)
+                        require(row.getString("dates").length < 8192)
+                        data.put(row)
+                    }
+                    check(preferences.edit().putString("schedule", data.toString()).commit())
+                    ReminderReceiver.reschedule(activity)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        } catch (_: Exception) { result.error("reminder_storage", null, null) }
+    }
+
+    fun permissionResult(requestCode: Int): Boolean {
+        if (requestCode != 4301) return false
+        permission?.success(allowed())
+        permission = null
+        return true
+    }
+
+    fun dispose() { permission?.success(false); permission = null }
+
+    private fun allowed(): Boolean = NotificationManagerCompat.from(activity).areNotificationsEnabled() &&
+        (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(activity, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
+}
+
+class ReminderReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != ACTION) { reschedule(context); return }
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        val manager = context.getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel(CHANNEL, "iAssets", NotificationManager.IMPORTANCE_DEFAULT))
+        val index = intent.getIntExtra("index", -1)
+        if (index !in 0..59) return
+        val rows = JSONArray(context.getSharedPreferences("deposit-reminders", Context.MODE_PRIVATE).getString("schedule", "[]"))
+        if (index >= rows.length()) return
+        val row = rows.getJSONObject(index)
+        // 已取消或替换的闹钟不能投递过时提醒。
+        if (intent.getStringExtra("time") != row.getString("time")) return
+        val open = Intent(context, MainActivity::class.java).putExtra("destination", "income:${row.getString("dates")}")
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        val pending = PendingIntent.getActivity(context, 1000 + index, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val notification = NotificationCompat.Builder(context, CHANNEL)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(row.optString("title", "iAssets"))
+            .setContentText(row.getString("body"))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(row.getString("body")))
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_notification).setContentTitle("iAssets").build())
+            .setContentIntent(pending).setAutoCancel(true).build()
+        try { manager.notify(2000 + index, notification) } catch (_: SecurityException) { }
+    }
+
+    companion object {
+        const val ACTION = "org.bitlap.assets.DEPOSIT_REMINDER"
+        private const val CHANNEL = "deposit_maturity_v1"
+        fun reschedule(context: Context) {
+            val alarms = context.getSystemService(AlarmManager::class.java)
+            val rows = JSONArray(context.getSharedPreferences("deposit-reminders", Context.MODE_PRIVATE).getString("schedule", "[]"))
+            for (index in 0..59) {
+                val intent = Intent(context, ReminderReceiver::class.java).setAction(ACTION).putExtra("index", index)
+                val row = if (index < rows.length()) rows.getJSONObject(index) else null
+                if (row != null) intent.putExtra("time", row.getString("time"))
+                val pending = PendingIntent.getBroadcast(context, index, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                alarms.cancel(pending)
+                if (row == null) continue
+                val time = LocalDateTime.parse(row.getString("time")).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                if (time <= System.currentTimeMillis()) continue
+                // 使用非精确提醒，不申请受限精确闹钟权限；省电机制可能延迟送达。
+                alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pending)
+            }
+        }
+    }
+}

@@ -12,6 +12,7 @@ analyzer:
     - output/**
     - build/**
     - ios/**
+    - android/**
 
 linter:
   # 可在下方禁用推荐规则，或启用其他检查规则。

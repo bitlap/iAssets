@@ -1,8 +1,10 @@
 # 数字币只读同步
 
+功能适用于 iOS 和 Android 手机／平板。Android 内测包已开放测试 Pro；iOS 凭证可通过系统 iCloud 钥匙串同步，Android 凭证仅在本机 AndroidKeyStore 加密保存，两端导出均不包含凭证。Google Play 的正式购买仍待接通，见 [Android 内测指南](android-testing.md)。
+
 ## Pro 权限与发行地区
 
-数字币功能自 2.0.0 起需要 Pro，支持月付、年付、买断及经 Apple 验证的老用户永久权益，具体见 [Pro 说明](pro.md)。App 只在中国大陆以外的地区上架。
+商店版的数字币功能需要 Pro，iOS 支持月付、年付、买断及经 Apple 验证的老用户永久权益，具体见 [Pro 说明](pro.md)。App Store 版本只在中国大陆以外地区上架；Android 独立内测 APK 已开放测试权益，尚未在 Google Play 发行。
 
 免费版展示 Pro 引导页，不读取交易所凭证、不发起账户查询，数字币不计入总资产。权益失效后保留连接配置，恢复 Pro 后可重新同步；同步过程中权益失效时不再接收该次结果或继续查询后续账户。
 

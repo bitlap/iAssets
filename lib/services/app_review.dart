@@ -10,6 +10,7 @@ import '../config/app_config.dart';
 import '../utils/center_toast.dart';
 import '../widgets/common/demo_scope.dart';
 import 'icloud_storage.dart';
+import 'platform/platform_services.dart';
 
 /// No balances, account identifiers or feedback are stored. A request is
 /// counted even when the system chooses not to display its review sheet.
@@ -25,7 +26,10 @@ class AppReview {
   Timer? _timer;
 
   Future<void> start({File? file, DateTime? now}) async {
-    if (_started || (file == null && !Platform.isIOS)) return;
+    if (PlatformServices.isInternal) return;
+    if (_started || (file == null && !Platform.isIOS && !Platform.isAndroid)) {
+      return;
+    }
     _started = true;
     try {
       final local =

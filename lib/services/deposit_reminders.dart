@@ -130,6 +130,7 @@ class DepositReminders {
         {
           'time': e.key.toIso8601String(),
           'body': message(e.value.map((d) => d.endDate)),
+          'title': L10n.t('reminderTitle'),
           'dates': e.value.map(target).toSet().join(','),
         },
     ];

@@ -72,7 +72,7 @@ async function checkLanguages(errors) {
   assert.equal(plain.url(), origin + 'privacy/zh-hans/');
   await plain.locator('nav a[lang="zh-Hant"]').click();
   assert.equal(plain.url(), origin + 'privacy/zh-hant/');
-  assert.equal(await plain.locator('article h2').count(), 10);
+  assert.equal(await plain.locator('article h2').count(), 11);
   await plain.close();
   console.log('Language routing, manual preference, direct links and fallbacks passed');
 }
@@ -161,10 +161,11 @@ try {
     }
     assert.equal(await page.locator('article h1').count(), 1);
     const ids = await page.locator('article h2').evaluateAll(nodes => nodes.map(n => '#' + n.id));
-    assert.equal(ids.length, 10);
+    assert.equal(ids.length, 11);
+    assert.ok(ids.includes('#android'));
     assert.deepEqual(await page.locator('aside a').evaluateAll(nodes => nodes.map(n => n.hash)), ids);
     assert.equal(await page.locator('.contact a').getAttribute('href'), 'mailto:dreamylost@outlook.com');
-    assert.equal(await page.locator('article a[href^="https://"]').count(), 5);
+    assert.equal(await page.locator('article a[href^="https://"]').count(), 8);
     for (const [width, height, colorScheme] of layouts) {
       await page.setViewportSize({width, height});
       await page.emulateMedia({colorScheme});

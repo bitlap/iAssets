@@ -1,3 +1,4 @@
+import '../../services/platform/platform_services.dart';
 import '../../utils/center_toast.dart';
 import '../common/operation_feedback_anchor.dart';
 import '../common/app_borders.dart';
@@ -130,7 +131,10 @@ class _ProPageState extends State<ProPage> {
   late final ProService service = widget.service ?? ProService.instance;
   String? _selected;
   bool _upgradeLifetime = false;
-  bool get _permanent => service.kind == 'legacy' || service.kind == 'lifetime';
+  bool get _permanent =>
+      service.isInternal ||
+      service.kind == 'legacy' ||
+      service.kind == 'lifetime';
   bool get _showPlans => !_permanent && (!service.isPro || _upgradeLifetime);
   String get _selectedId => _upgradeLifetime
       ? ProService.lifetime
@@ -302,11 +306,13 @@ class _ProPageState extends State<ProPage> {
               if (!_upgradeLifetime || id == ProService.lifetime) _plan(id),
             if (!service.configured || service.privacyPolicyUrl.isEmpty)
               _statusText('proNotConfigured'),
-            if (service.configured &&
+            if (!PlatformServices.isAndroid &&
+                service.configured &&
                 !service.legacyVerified &&
                 !service.loading)
               _statusText('proLegacyUnverified'),
-            if (service.error != null) _statusText(service.error!),
+            if (service.configured && service.error != null)
+              _statusText(service.error!),
             if (service.hasSubscription) _statusText('proLifetimeWarning'),
             const SizedBox(height: 12),
             Text(
@@ -340,8 +346,7 @@ class _ProPageState extends State<ProPage> {
           ),
           if (service.kind == 'subscription') ...[
             TextButton(
-              onPressed: () =>
-                  _open('https://apps.apple.com/account/subscriptions'),
+              onPressed: () => _open(PlatformServices.subscriptionUrl),
               child: Text(L10n.t('proManage')),
             ),
             if (!_upgradeLifetime)
@@ -351,7 +356,7 @@ class _ProPageState extends State<ProPage> {
               ),
           ],
           const SizedBox(height: 12),
-          if (!_permanent)
+          if (!_permanent && !PlatformServices.isAndroid)
             Text(
               L10n.t(
                 service.isStoreTesting
@@ -371,16 +376,16 @@ class _ProPageState extends State<ProPage> {
           Wrap(
             alignment: WrapAlignment.center,
             children: [
-              TextButton(
-                onPressed: service.busy ? null : _restore,
-                child: Text(L10n.t('proRestoreShort')),
-              ),
-              TextButton(
-                onPressed: () => _open(
-                  'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+              if (!service.isInternal)
+                TextButton(
+                  onPressed: service.busy ? null : _restore,
+                  child: Text(L10n.t('proRestoreShort')),
                 ),
-                child: Text(L10n.t('proTerms')),
-              ),
+              if (!service.isInternal)
+                TextButton(
+                  onPressed: () => _open(PlatformServices.termsUrl),
+                  child: Text(L10n.t('proTerms')),
+                ),
               if (service.privacyPolicyUrl.isNotEmpty)
                 TextButton(
                   onPressed: () => _open(service.privacyPolicyUrl),
@@ -644,7 +649,10 @@ class _ProPageState extends State<ProPage> {
     children: [
       for (final note in [
         (Icons.verified_user_outlined, 'proNoAds'),
-        (Icons.cloud_outlined, 'proDataStorage'),
+        (
+          Icons.cloud_outlined,
+          service.isInternal ? 'internalLocalOnly' : 'proDataStorage',
+        ),
       ])
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -668,6 +676,7 @@ class _ProPageState extends State<ProPage> {
 
   String _membershipStatus() {
     final title = L10n.t(switch (service.kind) {
+      'internal' => 'internalPro',
       'legacy' => 'proLegacy',
       'lifetime' => 'proLifetimeActive',
       _ => 'proSubscriptionActive',

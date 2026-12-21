@@ -46,7 +46,7 @@ class SettingsService {
   static const String themeDark = 'dark';
 
   static bool get cachedSyncEnabled =>
-      _cache?[keySyncSettings] as bool? ?? true;
+      _cache?[keySyncSettings] as bool? ?? !Platform.isAndroid;
 
   static Map<String, dynamic>? _cache;
   static Map<String, dynamic>? _persisted;
@@ -322,7 +322,7 @@ class SettingsService {
   /// 读取同步开关
   static Future<bool> getSyncSettings() async {
     final settings = await _load();
-    return settings[keySyncSettings] as bool? ?? true;
+    return settings[keySyncSettings] as bool? ?? !Platform.isAndroid;
   }
 
   /// 保存同步开关
