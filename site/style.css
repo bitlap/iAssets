@@ -25,7 +25,7 @@ nav {border:1px solid var(--line);border-radius:28px;padding:3px;font-size:14px;
 nav a {padding:7px 12px;border-radius:22px;min-width:40px;text-align:center}
 nav a[aria-current=page] {background:var(--ink);color:var(--paper)}
 nav a:hover,footer a:hover {text-decoration:underline}
-.hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5% 0 9%;gap:3%}
+.hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:32px 0 36px;gap:3%}
 .platform {font-size:.88rem;color:var(--accent);font-weight:600}
 h1,h2 {line-height:1.1;letter-spacing:-.055em;text-wrap:balance}
 h1 {font-size:clamp(38px,4.9vw,62px);margin:.35em 0}
@@ -87,7 +87,7 @@ footer {border-top:1px solid var(--line);font-size:.9rem}
   header {padding:16px 0}
   header strong {gap:8px;font-size:20px}
   header img {width:34px;height:34px}
-  .hero {display:block;text-align:center;padding:38px 0}
+  .hero {display:block;text-align:center;padding:28px 0 24px}
   h1 {font-size:clamp(32px,9vw,54px)}
   .hero p {font-size:1rem;margin:0 auto 24px}
   .actions {justify-content:center;column-gap:20px}
@@ -237,7 +237,7 @@ button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
 .device-switch button {font:inherit;font-size:.78rem;cursor:pointer;color:var(--quiet);border:0;border-bottom:2px solid transparent;background:transparent;padding:8px 16px}
 .device-switch button[aria-selected=true] {color:var(--accent);border-color:var(--accent);font-weight:600}
 .device.android-tablet {aspect-ratio:2560/1600;border-radius:4% / 6.4%}
-.art:has(.android-tablet) {aspect-ratio:1/.85}
+.art:has(.android-tablet) {aspect-ratio:1/.7}
 .art .device.android-tablet:first-child {display:none}
 .art .device.android-tablet + .device.android-tablet {width:94%;left:3%;top:15%;transform:rotate(2deg)}
 .example .device.android-tablet {width:min(90%,440px)}

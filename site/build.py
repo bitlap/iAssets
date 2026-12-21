@@ -107,7 +107,7 @@ def product(root, prefix, text):
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
     android = f'<a class="download android-download" href="{REPO}/releases">{text["android.button"]}</a>'
     ios_test = f'<a class="download ios-test" href="{TESTFLIGHT}">{text["ios.test"]}</a>'
-    downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small><small>{text["ios.test.info"]}</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
+    downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small><small>{text["beta.purchase.info"]}</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
       <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text['android.info']}</small><small class="store-pending">{text['android.store.pending']}</small></div>{android}</article></div>
 '''
     workflow = ''
@@ -149,8 +149,8 @@ def product(root, prefix, text):
     <div class="showcase">{features}</div>
   </section>
   <section class="closing"><div class="closing-platforms">
-    <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div><small>{text["ios.test.info"]}</small></div>
-    <div class="closing-platform"><h3>Android <span class="badge">{text['beta']}</span></h3><div class="closing-downloads">{android}</div><small>{text['android.store.pending']}</small></div>
+    <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div><small>{text["beta.purchase.info"]}</small></div>
+    <div class="closing-platform"><h3>Android <span class="badge">{text['beta']}</span></h3><div class="closing-downloads">{android}</div><small>{text["beta.purchase.info"]}<br>{text['android.store.pending']}</small></div>
     </div><small>{text['availability']}</small></section>'''
 
 
