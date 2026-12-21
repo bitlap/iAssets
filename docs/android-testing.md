@@ -1,15 +1,18 @@
 # Android 内测 APK
 
-Android 手机和平板使用同一个 APK，最低 Android 7.0（API 24）。GitHub Actions 构建并验证后，通过公开 GitHub Pre-release 提供直接安装包，Google Play 付款和注册仍暂停，不需要 Google Play 账号或真实付款。
+Android 手机和平板使用同一个 APK，最低 Android 7.0（API 24）。GitHub Actions 构建并验证后，附到同版本 Release 草稿，随该版本公开发布，Google Play 付款和注册仍暂停，不需要 Google Play 账号或真实付款。
 
 ## 下载与安装
 
-1. 打开 [GitHub Releases](https://github.com/bitlap/iAssets/releases)，选择最新的 **Android Test Pro** 预发布版。
-2. 点击 Release note 顶部的 **下载 APK**，或在 **Assets** 选择 `.apk` 文件，无需登录 Actions。
-3. 直接安装 APK，按设备提示允许该来源安装应用。
-4. 核对应用名称 `iAssets Test Pro` 和界面的「内测 Pro」标识。包名为 `org.bitlap.assets.internal`，不会覆盖未来的正式包 `org.bitlap.assets`。
+1. 已公开版本：打开 [GitHub Releases](https://github.com/bitlap/iAssets/releases)，查看对应 `v<版本>` 的 **Android 测试版** 章节，点击下载 APK，或在 Assets 中选择 `.apk`。
+2. 草稿阶段：打开 [Android CI](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster)，在最新成功 master 任务的 Artifacts 下载 ZIP，解压后安装 APK；下载 Actions 产物通常需要登录 GitHub。
+3. 按设备提示允许该来源安装应用。核对名称 `iAssets Test Pro` 和界面的「内测 Pro」标识；包名 `org.bitlap.assets.internal` 可与正式包并存。
 
-附件同时提供 `SHA256SUMS`、`evidence.json` 和安装说明，记录实际源码完整 SHA、版本、构建号及公开签名证书摘要。测试版使用独立标签 `android-test-<版本>-<构建>`，标记 Pre-release，不改变正式 Latest，也不上传 App Store 或 Google Play。Actions 原始 ZIP 仍保留 30 天，Release 附件提供持续的公开下载入口。
+**不再为 Android 测试包创建独立 Release 或独立发布标签。** APK 与测试说明只放在同版本的原有草稿／正式 Release。GitHub 草稿仅对仓库发布者可见，APK 会随版本发布后公开；日常测试继续使用 CI 产物。公开 Assets 仅有 APK 和 GitHub 自动源码 ZIP／tar.gz，校验文件、构建证据及安装说明保留在 Actions 原始产物中（30 天）。
+
+Android 测试 APK 有自己的实际构建号和源码 SHA，章节明确标示来源，不将其冒充正式 iOS 归档或该正式源码 tag 的同源二进制。
+
+**Android 目前在草稿与正式 Release 中均为测试版。** 主版本公开只表示 APK 可以公开下载，不会将 Android 变成正式版，也不代表已上架 Google Play。两种状态共用相同的测试标识和说明，公开下载链接也明确标注「Android 测试版 APK」。
 
 ## 测试权益与数据
 
@@ -37,6 +40,10 @@ flutter build apk --debug --flavor internal --no-pub
 
 Android CI 对 PR 和相关分支执行商店配置的构建、平台测试及模拟器验证，并验证内测 Pro 的原生边界。只有 `master` 推送或在 master 手动运行工作流，才在检查通过后生成普通应用入口的内测 APK 并上传产物，保留 30 天；构建号使用独立递增范围，不改变 iOS 构建号。
 
-[Android Test Release 工作流](../.github/workflows/android-prerelease.yml)在 master Android 任务成功后执行，还会等待同一源码的 master Flutter CI 成功，再验证构建来源、独立包名、测试权益与 APK 校验值。先上传到独立草稿，附件摘要齐全一致后才公开；标签、正文或附件冲突时停止，不覆盖。超时或部分成功可在 Actions 手动输入原 Android `run_id` 重试，只补充草稿中缺少的附件。正式 iOS Release 草稿继续沿用 App Store 上架流程。
+[Android Release Assets 工作流](../.github/workflows/android-prerelease.yml)在 master Android 任务成功后，等待同源 Flutter CI 成功，核对 APK、构建证据和签名摘要，再更新同版本草稿中的 APK 与 Android 章节。草稿刷新和 APK 同步共用串行锁，保留已核验的构建信息；旧任务重试不能回退到更老的包，同版本已公开后日常构建不覆盖正式附件。
+
+[Release Drafter 工作流](../.github/workflows/release-drafter.yml)在 master／手动触发时维护原版本草稿；推送 `v<版本>` tag 或版本发布时自动补齐 Android 章节，不创建或移动 Git tag，也不代替 App Store 上架后的正式发布门槛。历史 tag 的 Flutter CI 完成后也会补查。标签对应的主说明从实际 tag 归档读取，已公开的主说明保留原文。
+
+合并旧独立预发布时，先把原 APK 上传到同版本草稿并验证一致，再撤掉旧 Release，历史 Git tag 保留追溯。遇到重复草稿、未知附件或摘要冲突时停止；请求超时先回读，可输入原 Android `run_id` 重试。
 
 平台结构与 Google Play 后续接入见 [Android 开发说明](android.md)，权益差异见 [Pro 说明](pro.md)。

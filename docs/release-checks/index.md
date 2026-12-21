@@ -6,7 +6,8 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
-| Android 公开预发布 | 100010 已公开 Pre-release，4 个附件齐全，匿名实际下载及 SHA-256 验证通过；后续成功 master 构建自动同步 | [Android Release 下载](android-prerelease-20261221.md) |
+| Android 统一版本说明 | 已迁入原 v3.3.0 草稿：一个 Android 章节及 100010 APK，三语主说明不变；日常／tag 同步规则及每小时任务已更新 | [统一 Release note](android-unified-notes-20261221.md) |
+| Android 历史独立预发布 | 曾公开 100010 并核验匿名下载，后按用户要求撤除；APK 已迁入主版本草稿，当前日常下载使用 CI | [历史下载与清理](android-prerelease-20261221.md) |
 | Android 独立内测 Pro | master CI 已分发 3.3.0-internal（100010），免购买 Pro；1254 项测试及原生验证通过，实际下载／签名／安装已核验，固定签名缓存路径 | [Android 内测出包](android-internal-20261221.md) |
 | Android 开发适配 | 手机／平板截图、原生功能、构建与平台拆分已检查；Google Play 付款暂停，云端配置和真实购买待验收 | [Android 适配记录](android-20261221.md) |
 | 官网展示 | 三语补充多账户、年度贡献和月度复盘，手机／平板布局检查通过；已自动部署并独立核对 36 个线上地址 | [2026-12-21 官网部署](website-20261221.md) |

@@ -10,14 +10,14 @@ from unittest.mock import patch
 import android_prerelease as publisher
 
 
-class AndroidPrereleaseTests(unittest.TestCase):
+class AndroidVersionAssetsTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.directory = Path(self.temp.name)
         self.run = {'head_branch': 'master', 'conclusion': 'success', 'event': 'push',
                     'path': '.github/workflows/android.yml', 'head_repository': {'full_name': publisher.REPO},
-                    'head_sha': 'a' * 40, 'run_number': 10, 'html_url': 'https://github.com/bitlap/iAssets/actions/runs/123'}
+                    'id': 123, 'head_sha': 'a' * 40, 'run_number': 10, 'html_url': 'https://github.com/bitlap/iAssets/actions/runs/123'}
         apk = 'iAssets-3.3.0-internal-100010-aaaaaaaaaaaa.apk'
         (self.directory / apk).write_bytes(b'test fixture, not an actual APK')
         self.evidence = {'version': '3.3.0-internal', 'build': '100010', 'sourceSHA': 'a' * 40,
@@ -62,12 +62,6 @@ class AndroidPrereleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'checksum'):
             publisher.validate(self.directory, self.run)
 
-    def test_conflicting_tag_is_never_moved(self):
-        with patch.object(publisher, 'api', return_value={'object': {'type': 'commit', 'sha': 'c' * 40}}) as api:
-            with self.assertRaisesRegex(ValueError, 'Conflicting tag'):
-                publisher.ensure_tag('android-test-3.3.0-100010', 'a' * 40)
-            self.assertEqual(api.call_count, 1)
-
     def test_waits_for_matching_flutter_and_rejects_failure(self):
         run = {'path': '.github/workflows/flutter-ci.yml', 'event': 'push', 'head_branch': 'master',
                'status': 'completed', 'conclusion': 'failure'}
@@ -75,61 +69,124 @@ class AndroidPrereleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'did not pass'):
                 publisher.require_flutter_success(self.run)
 
-    def test_partial_draft_resumes_and_public_rerun_is_idempotent(self):
-        evidence, files, hashes = publisher.validate(self.directory, self.run)
-        release = None
+    def fake_api(self, initial=None, legacy=None):
+        database = {r['id']: copy.deepcopy(r) for r in [initial, legacy] if r}
         mutations = []
-
         def api(path, method='GET', data=None, raw=False):
-            nonlocal release
             if method != 'GET':
                 mutations.append((path, method))
             if path.startswith('/releases?'):
-                return [copy.deepcopy(release)] if release else []
-            if path == '/releases/7' and method == 'GET':
-                return copy.deepcopy(release)
+                return copy.deepcopy(list(database.values()))
             if path == '/releases/latest':
-                return {'id': 999, 'tag_name': 'v3.2.0'}
+                return {'id': 7 if database.get(7, {}).get('draft') is False else 999}
             if path == '/releases' and method == 'POST':
-                release = {**data, 'id': 7, 'assets': [], 'upload_url': 'https://uploads.github.com/assets{?name}',
-                           'html_url': 'https://github.com/bitlap/iAssets/releases/tag/' + data['tag_name']}
-            elif path.startswith('https://uploads.github.com/'):
+                database[7] = {**data, 'id': 7, 'assets': [],
+                    'upload_url': 'https://uploads.github.com/7/assets{?name}',
+                    'html_url': 'https://github.com/bitlap/iAssets/releases/tag/' + data['tag_name']}
+                return copy.deepcopy(database[7])
+            if path.startswith('https://uploads.github.com/'):
                 from urllib.parse import parse_qs, urlparse
                 name = parse_qs(urlparse(path).query)['name'][0]
-                release['assets'].append({'name': name, 'digest': 'sha256:' + hashlib.sha256(data).hexdigest(),
-                                          'size': len(data), 'state': 'uploaded'})
-            elif path == '/releases/7' and method == 'PATCH':
-                release.update(data)
-            else:
-                self.fail(f'Unexpected API call {method} {path}')
-            return copy.deepcopy(release)
+                item = {'id': 100 + len(database[7]['assets']), 'name': name,
+                    'digest': 'sha256:' + hashlib.sha256(data).hexdigest(), 'size': len(data), 'state': 'uploaded'}
+                database[7]['assets'].append(item)
+                return copy.deepcopy(item)
+            if path.startswith('/releases/assets/') and method == 'DELETE':
+                ident = int(path.rsplit('/', 1)[1])
+                for r in database.values():
+                    r['assets'] = [a for a in r['assets'] if a['id'] != ident]
+                return None
+            if path.startswith('/releases/'):
+                ident = int(path.rsplit('/', 1)[1])
+                if method == 'DELETE':
+                    database.pop(ident)
+                    return None
+                if method == 'PATCH':
+                    database[ident].update(data)
+                return copy.deepcopy(database.get(ident))
+            self.fail(f'Unexpected API call {method} {path}')
+        return api, database, mutations
 
-        with patch.object(publisher, 'api', side_effect=api), patch.object(publisher, 'ensure_tag'):
-            result = publisher.publish(self.run, evidence, files, hashes)
-            self.assertIn('/android-test-3.3.0-100010', result['url'])
-            self.assertTrue(release['prerelease'])
-            self.assertFalse(release['draft'])
-            self.assertEqual(release['make_latest'], 'false')
+    def test_same_version_draft_is_reused_and_never_published(self):
+        import release_notes_sync
+        import github_release_notes as notes
+        evidence, files, hashes = publisher.validate(self.directory, self.run)
+        api, database, mutations = self.fake_api()
+        with patch.object(publisher, 'api', side_effect=api):
+            publisher.publish(self.run, evidence, files, hashes)
+            draft = database[7]
+            self.assertEqual(draft['tag_name'], 'v3.3.0')
+            self.assertTrue(draft['draft'])
+            self.assertFalse(draft['prerelease'])
+            self.assertEqual([a['name'] for a in draft['assets']], [evidence['apk']])
+            self.assertEqual(notes.split_android(draft['body'])[1]['sourceSHA'], self.run['head_sha'])
+            self.assertEqual(sum(path == '/releases' and method == 'POST' for path, method in mutations), 1)
             count = len(mutations)
             publisher.publish(self.run, evidence, files, hashes)
             self.assertEqual(len(mutations), count)
-            release['draft'] = True
-            release['assets'].pop()
+            release_notes_sync.sync('3.3.0', call=api)
+            self.assertEqual(len(mutations), count)
+            self.assertFalse(any('/git/' in path for path, _ in mutations))
+            # 上传已成功但章节尚未保存的重试不重复上传 APK。
+            draft['body'] = notes.split_android(draft['body'])[0]
+            count = sum(method == 'POST' for _, method in mutations)
             publisher.publish(self.run, evidence, files, hashes)
-            self.assertEqual(len(release['assets']), 4)
-            release['assets'][0]['digest'] = 'sha256:' + '0' * 64
-            with self.assertRaisesRegex(ValueError, 'Conflicting asset'):
-                publisher.publish(self.run, evidence, files, hashes)
+            self.assertEqual(sum(method == 'POST' for _, method in mutations), count)
+            older = {**evidence, 'build': '100009'}
+            count = len(mutations)
+            result = publisher.publish({**self.run, 'run_number': 9, 'id': 122}, older, files, hashes)
+            self.assertIn('newer Android build', result['skipped'])
+            self.assertEqual(len(mutations), count)
+            # 正式发布后的章节切换为公开下载链接，原三语正式正文保留。
+            base, _ = notes.split_android(draft['body'])
+            draft['draft'] = False
+            release_notes_sync.sync('3.3.0', call=api)
+            self.assertEqual(notes.split_android(database[7]['body'])[0], base)
+            self.assertIn('/releases/download/v3.3.0/', database[7]['body'])
+            self.assertFalse(database[7]['draft'])
+            self.assertEqual(database[7]['make_latest'], 'true')
+            count = len(mutations)
+            result = publisher.publish(self.run, evidence, files, hashes)
+            self.assertIn('already public', result['skipped'])
+            self.assertEqual(len(mutations), count)
 
-    def test_finds_draft_on_later_page_and_rejects_duplicate_tags(self):
+    def test_corrupt_target_asset_stops_before_mutations(self):
+        evidence, files, hashes = publisher.validate(self.directory, self.run)
+        api, database, mutations = self.fake_api()
+        with patch.object(publisher, 'api', side_effect=api):
+            publisher.publish(self.run, evidence, files, hashes)
+            database[7]['assets'][0]['digest'] = 'sha256:' + '0' * 64
+            count = len(mutations)
+            with self.assertRaisesRegex(ValueError, 'attached APK'):
+                publisher.publish(self.run, evidence, files, hashes)
+            self.assertEqual(len(mutations), count)
+
+    def test_legacy_withdrawal_happens_after_verified_copy_to_version_draft(self):
+        import github_release_notes as notes
+        evidence, files, hashes = publisher.validate(self.directory, self.run)
+        state = {'version': '3.3.0', 'build': evidence['build'], 'sourceSHA': self.run['head_sha'],
+                 'sha256': evidence['sha256'], 'size': files[evidence['apk']].stat().st_size,
+                 'apk': evidence['apk'], 'runID': 123}
         tag = 'android-test-3.3.0-100010'
-        first = [{'tag_name': f'v0.0.{i}'} for i in range(100)]
-        draft = {'id': 7, 'tag_name': tag, 'draft': True}
-        with patch.object(publisher, 'api', side_effect=[first, [draft]]):
-            self.assertEqual(publisher.find_release(tag), draft)
-        with patch.object(publisher, 'api', return_value=[draft, {**draft, 'id': 8}]):
-            with self.assertRaisesRegex(ValueError, 'Duplicate releases'):
-                publisher.find_release(tag)
+        base = 'https://github.com/bitlap/iAssets/releases/download/' + tag + '/'
+        body = f'[Download APK / 下载 APK]({base}{state["apk"]})\n\n'
+        body += (publisher.ROOT / 'changelog/android-test.md').read_text().strip()
+        body += f'\n\n[Source / 源码](https://github.com/bitlap/iAssets/commit/{state["sourceSHA"]})\n'
+        legacy = {'id': 99, 'name': 'Android Test Pro 3.3.0-internal (100010)', 'tag_name': tag,
+            'draft': False, 'prerelease': True, 'body': body, 'assets': [{'id': 200, 'name': state['apk'],
+            'digest': 'sha256:' + state['sha256'], 'size': state['size'], 'state': 'uploaded'}]}
+        api, database, mutations = self.fake_api(legacy=legacy)
+        audit_root = Path(self.temp.name) / 'audit'
+        (audit_root / 'changelog').mkdir(parents=True)
+        (audit_root / 'changelog/android-test.md').write_text((publisher.ROOT / 'changelog/android-test.md').read_text())
+        with patch.object(publisher, 'api', side_effect=api), patch.object(publisher, 'ROOT', audit_root):
+            result = publisher.publish(self.run, evidence, files, hashes)
+        self.assertEqual(result['retiredLegacyRelease'], 99)
+        self.assertNotIn(99, database)
+        self.assertTrue(database[7]['draft'])
+        self.assertEqual(database[7]['assets'][0]['digest'], 'sha256:' + state['sha256'])
+        self.assertEqual(mutations[-1], ('/releases/99', 'DELETE'))
+        self.assertTrue((audit_root / 'output/android-release-migration/retired-99.json').exists())
 
 
 if __name__ == '__main__':

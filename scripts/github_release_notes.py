@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """从版本日志提取简体中文、繁体中文和英文 GitHub 更新说明。"""
 import argparse
+import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GITHUB_LANGUAGES = ('简体中文', '繁體中文', 'English')
+ANDROID_START = '<!-- android-test:start -->'
+ANDROID_END = '<!-- android-test:end -->'
 
 
-def render(version):
+def render_source(version, source):
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
         raise ValueError('Expected a numeric release version')
-    source = (ROOT / 'changelog' / f'{version}.md').read_text()
     if not source.startswith(f'# {version}\n'):
         raise ValueError('Changelog version heading does not match')
     parts = re.split(r'^## (.+)\n', source, flags=re.M)
@@ -28,13 +30,79 @@ def render(version):
     return '\n\n'.join(result) + '\n'
 
 
+def supports_android(version):
+    return tuple(map(int, version.split('.'))) >= (3, 3, 0)
+
+
+def validate_android_state(state, version):
+    if state is None:
+        return
+    if (state['version'] != version or not re.fullmatch(r'[0-9a-f]{40}', state['sourceSHA'])
+            or not re.fullmatch(r'[0-9a-f]{64}', state['sha256'])
+            or not re.fullmatch(r'\d+', state['build'])
+            or not isinstance(state['runID'], int) or state['runID'] <= 0
+            or not isinstance(state['size'], int) or state['size'] <= 0
+            or state['apk'] != f'iAssets-{version}-internal-{state["build"]}-{state["sourceSHA"][:12]}.apk'):
+        raise ValueError('Invalid Android build metadata')
+
+
+def split_android(body):
+    if ANDROID_START not in body and ANDROID_END not in body:
+        return body.strip(), None
+    if body.count(ANDROID_START) != 1 or body.count(ANDROID_END) != 1:
+        raise ValueError('Duplicate or incomplete Android section')
+    before, rest = body.split(ANDROID_START, 1)
+    section, after = rest.split(ANDROID_END, 1)
+    matches = re.findall(r'^<!-- android-build: (.+) -->$', section, re.M)
+    if len(matches) > 1:
+        raise ValueError('Duplicate Android build metadata')
+    return (before + after).strip(), json.loads(matches[0]) if matches else None
+
+
+def android_section(version, state=None, draft=True):
+    validate_android_state(state, version)
+    lines = [ANDROID_START, '## Android 测试版 / Android test build']
+    lines.append('Android **目前仍为测试版**，主版本 Release 公开后也不会变成 Android 正式版。\n\nAndroid **目前仍為測試版**，主版本 Release 公開後也不會變成 Android 正式版。\n\nAndroid **remains a test build**, including APKs attached to published releases.')
+    if state is None:
+        lines.append('Android 测试构建通过检查后，将在本版本附上 APK。草稿期间可从 [Android CI](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster) 获取测试产物。\n\nAndroid 測試構建通過檢查後，會在本版本附上 APK；草稿期間可由上述 CI 取得。\n\nThe verified Android test APK will be attached to this version. Use the CI artifacts while this release is a draft.')
+    else:
+        lines.append('<!-- android-build: ' + json.dumps(state, sort_keys=True, ensure_ascii=True) + ' -->')
+        if draft:
+            lines.append('**Android 测试 APK 已附于本版本草稿**，随主版本公开分发。日常测试可从 [CI 产物](https://github.com/bitlap/iAssets/actions/runs/' + str(state['runID']) + ') 下载。\n\nAndroid 測試 APK 已附於本版本草稿，隨主版本公開分發；日常測試請使用上述 CI 產物。\n\nThe Android test APK is attached to this draft and becomes publicly downloadable when the main release is published. Use the CI artifacts for daily testing.')
+        else:
+            lines.append(f'[下载 Android 测试版 APK / Download Android test APK](https://github.com/bitlap/iAssets/releases/download/v{version}/{state["apk"]})')
+        notes = (ROOT / 'changelog/android-test.md').read_text().strip()
+        lines.append(re.sub(r'^## ', '### ', notes, flags=re.M))
+        lines.append(f'Android 测试构建 {state["build"]} · [测试包源码 / Test build source](https://github.com/bitlap/iAssets/commit/{state["sourceSHA"]})')
+    lines.append(ANDROID_END)
+    return '\n\n'.join(lines)
+
+
+def compose(base, version, state=None, draft=True):
+    base, _ = split_android(base)
+    if not supports_android(version):
+        return base + '\n'
+    return base + '\n\n' + android_section(version, state, draft) + '\n'
+
+
+def render(version, android_state=None, draft=True, include_android=True):
+    if not re.fullmatch(r'\d+\.\d+\.\d+', version):
+        raise ValueError('Expected a numeric release version')
+    base = render_source(version, (ROOT / 'changelog' / f'{version}.md').read_text())
+    return compose(base, version, android_state, draft) if include_android else base
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version', required=True)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--base-only', action='store_true')
+    parser.add_argument('--android-state', type=Path)
+    parser.add_argument('--published', action='store_true')
     args = parser.parse_args()
     try:
-        notes = render(args.version)
+        state = json.loads(args.android_state.read_text()) if args.android_state else None
+        notes = render(args.version, state, not args.published, not args.base_only)
         if args.output:
             args.output.write_text(notes)
         else:

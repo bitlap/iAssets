@@ -1,41 +1,19 @@
 #!/usr/bin/env python3
-"""Publish verified master Android CI artifacts as independent public prereleases."""
+"""Sync a verified Android CI APK into the existing version draft."""
 import argparse
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
+
+from github_release_api import api, releases, REPO
+import github_release_notes as notes
+import release_notes_sync as note_sync
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = 'bitlap/iAssets'
-API = f'https://api.github.com/repos/{REPO}'
-
-
-def api(path, method='GET', data=None, raw=False):
-    url = path if path.startswith('https://') else API + path
-    headers = {'Authorization': f'Bearer {os.environ["GH_TOKEN"]}',
-               'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
-    if raw:
-        headers['Content-Type'] = 'application/octet-stream'
-    elif data is not None:
-        headers['Content-Type'] = 'application/json'
-        data = json.dumps(data).encode()
-    request = urllib.request.Request(url, data=data, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(request, timeout=180) as response:
-            body = response.read()
-            return json.loads(body) if body else None
-    except urllib.error.HTTPError as error:
-        if method == 'GET' and error.code == 404:
-            return None
-        # 不打印请求头、令牌或可能包含上传内容的错误响应。
-        raise RuntimeError(f'GitHub {method} failed: HTTP {error.code}') from None
 
 
 def source_run(run_id):
@@ -88,77 +66,75 @@ def validate(directory, run):
     return evidence, files, hashes
 
 
-def ensure_tag(tag, sha):
-    route = '/git/ref/tags/' + tag
-    ref = api(route)
-    if ref is None:
-        obj = api('/git/tags', 'POST', {'tag': tag, 'message': f'iAssets Android test {tag}',
-            'object': sha, 'type': 'commit', 'tagger': {'name': 'github-actions[bot]',
-            'email': '41898282+github-actions[bot]@users.noreply.github.com',
-            'date': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}})
-        api('/git/refs', 'POST', {'ref': 'refs/tags/' + tag, 'sha': obj['sha']})
-        ref = api(route)
-    obj = ref['object']
-    for _ in range(5):
-        if obj['type'] != 'tag':
-            break
-        obj = api('/git/tags/' + obj['sha'])['object']
-    if obj['type'] != 'commit' or obj['sha'] != sha:
-        raise ValueError('Conflicting tag; existing tags are never moved')
-
-
-def find_release(tag):
-    matches = []
-    page = 1
-    while True:
-        releases = api(f'/releases?per_page=100&page={page}')
-        matches.extend(release for release in releases if release['tag_name'] == tag)
-        if len(releases) < 100:
-            break
-        page += 1
-    if len(matches) > 1:
-        raise ValueError('Duplicate releases for tag; preserve them for review')
-    return matches[0] if matches else None
-
-
 def publish(run, evidence, files, hashes):
-    version, build = evidence['version'], evidence['build']
-    tag = f'android-test-{version.removesuffix("-internal")}-{build}'
-    title = f'Android Test Pro {version} ({build})'
-    base = f'https://github.com/{REPO}/releases/download/{tag}/'
-    body = f'[Download APK / 下载 APK]({base}{evidence["apk"]}) · [SHA256SUMS]({base}SHA256SUMS)\n\n'
-    body += (ROOT / 'changelog/android-test.md').read_text().strip()
-    body += f'\n\n[Source / 源码](https://github.com/{REPO}/commit/{run["head_sha"]}) · [CI]({run["html_url"]}) · [Evidence]({base}evidence.json)\n'
-    ensure_tag(tag, run['head_sha'])
-    release = find_release(tag)
+    version = evidence['version'].removesuffix('-internal')
+    release = note_sync.find_version(version, api)
     if release is None:
-        release = api('/releases', 'POST', {'tag_name': tag, 'target_commitish': run['head_sha'],
-            'name': title, 'body': body, 'draft': True, 'prerelease': True, 'make_latest': 'false'})
-    if release['name'] != title or release['body'] != body or release['prerelease'] is not True:
-        raise ValueError('Conflicting release; preserve existing content for review')
-    assets = release['assets']
-    if len({a['name'] for a in assets}) != len(assets) or any(a['name'] not in files for a in assets):
-        raise ValueError('Unexpected or duplicate release assets')
-    existing = {a['name']: a for a in assets}
-    for name, path in files.items():
-        asset = existing.get(name)
-        if asset is None:
-            if not release['draft']:
-                raise ValueError('Published release is incomplete; preserve it for review')
-            url = release['upload_url'].split('{', 1)[0] + '?' + urllib.parse.urlencode({'name': name})
-            api(url, 'POST', path.read_bytes(), raw=True)
-        elif asset.get('digest') != 'sha256:' + hashes[name] or asset['size'] != path.stat().st_size or asset['state'] != 'uploaded':
-            raise ValueError('Conflicting asset; attachments are never overwritten')
+        release = note_sync.sync(version, call=api)
+    if not release['draft']:
+        return {'url': release['html_url'], 'apkURL': None, 'sourceSHA': run['head_sha'],
+                'build': evidence['build'], 'skipped': 'Version already public; daily builds only update drafts'}
+    if release['name'] != 'v' + version or release['prerelease']:
+        raise ValueError('Unexpected target version draft')
+    _, previous = notes.split_android(release['body'] or '')
+    note_sync.verify_state(release, previous, version)
+    if previous and int(previous['build']) > int(evidence['build']):
+        return {'url': release['html_url'], 'apkURL': None, 'sourceSHA': run['head_sha'],
+                'build': evidence['build'], 'skipped': 'A newer Android build is already attached'}
+    state = {'version': version, 'build': evidence['build'], 'sourceSHA': run['head_sha'],
+             'sha256': hashes[evidence['apk']], 'apk': evidence['apk'], 'runID': run['id'],
+             'size': files[evidence['apk']].stat().st_size}
+    allowed = {state['apk']} | ({previous['apk']} if previous else set())
+    if len({a['name'] for a in release['assets']}) != len(release['assets']) or any(a['name'] not in allowed for a in release['assets']):
+        raise ValueError('Unexpected version release attachments')
+    matching = [a for a in release['assets'] if a['name'] == state['apk']]
+    if matching:
+        note_sync.verify_state(release, state, version)
+    else:
+        url = release['upload_url'].split('{', 1)[0] + '?' + urllib.parse.urlencode({'name': state['apk']})
+        api(url, 'POST', files[state['apk']].read_bytes(), raw=True)
     release = api('/releases/' + str(release['id']))
-    if {a['name']: a.get('digest') for a in release['assets']} != {n: 'sha256:' + h for n, h in hashes.items()}:
-        raise ValueError('Uploaded assets failed independent metadata verification')
-    if release['draft']:
-        api('/releases/' + str(release['id']), 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
-    release = api('/releases/' + str(release['id']))
-    latest = api('/releases/latest')
-    if release['draft'] or not release['prerelease'] or release['body'] != body or (latest and latest['id'] == release['id']):
-        raise ValueError('Public prerelease or Latest verification failed')
-    return {'url': release['html_url'], 'apkURL': base + evidence['apk'], 'sourceSHA': run['head_sha'], 'build': build}
+    note_sync.verify_state(release, state, version)
+    body = notes.compose(notes.render(version, include_android=False), version, state, True)
+    changes = {'body': body, 'name': 'v' + version}
+    if any(release.get(k) != v for k, v in changes.items()):
+        api('/releases/' + str(release['id']), 'PATCH', changes)
+    if previous and previous['apk'] != state['apk']:
+        old = next(a for a in release['assets'] if a['name'] == previous['apk'])
+        api('/releases/assets/' + str(old['id']), 'DELETE')
+    result = api('/releases/' + str(release['id']))
+    note_sync.verify_state(result, state, version)
+    if not result['draft'] or result['body'] != body or len(result['assets']) != 1:
+        raise ValueError('Unified version draft readback failed')
+    retired = retire_legacy(version, run, evidence, state)
+    return {'url': result['html_url'], 'apkURL': None, 'sourceSHA': run['head_sha'],
+            'build': evidence['build'], 'draft': True, 'retiredLegacyRelease': retired}
+
+
+def retire_legacy(version, run, evidence, state):
+    tag = f'android-test-{version}-{state["build"]}'
+    matches = [r for r in releases(api) if r['tag_name'] == tag]
+    if len(matches) > 1:
+        raise ValueError('Duplicate legacy releases; preserve them for review')
+    if not matches:
+        return None
+    legacy = matches[0]
+    base = f'https://github.com/{REPO}/releases/download/{tag}/'
+    expected_body = f'[Download APK / 下载 APK]({base}{state["apk"]})\n\n'
+    expected_body += (ROOT / 'changelog/android-test.md').read_text().strip()
+    expected_body += f'\n\n[Source / 源码](https://github.com/{REPO}/commit/{run["head_sha"]})\n'
+    if (not legacy['prerelease'] or legacy['name'] != f'Android Test Pro {evidence["version"]} ({state["build"]})'
+            or legacy['body'] != expected_body or len(legacy['assets']) != 1):
+        raise ValueError('Unexpected legacy release; preserve it for review')
+    note_sync.verify_state(legacy, state, version)
+    audit = ROOT / 'output/android-release-migration'
+    audit.mkdir(parents=True, exist_ok=True)
+    (audit / f'retired-{legacy["id"]}.json').write_text(json.dumps(legacy, ensure_ascii=False, indent=2) + '\n')
+    # 目标版本草稿已经独立核对完成，才撤掉旧的独立预发布；保留历史 Git tag。
+    api('/releases/' + str(legacy['id']), 'DELETE')
+    if any(r['id'] == legacy['id'] for r in releases(api)):
+        raise ValueError('Legacy release withdrawal readback failed')
+    return legacy['id']
 
 
 def main():
@@ -183,7 +159,7 @@ def main():
     print(json.dumps(result))
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-            summary.write(f'Published Android test APK: {result["url"]}\n\nAPK: {result["apkURL"]}\n')
+            summary.write(f'Android test APK synced to version draft: {result["url"]}\n')
 
 
 if __name__ == '__main__':
