@@ -1,0 +1,168 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:assets/models/corporate_action.dart';
+import 'package:assets/models/stock_model.dart';
+import 'package:assets/models/stock_search_models.dart';
+import 'package:assets/services/corporate_action_service.dart';
+import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/settings_service.dart';
+import 'package:assets/services/stock_quote_service.dart';
+import 'package:assets/widgets/stock/stock_portfolio_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support/core_fixtures.dart';
+
+class _Quotes implements StockQuoteService {
+  double price = 13;
+  final forced = <bool>[];
+  DateTime? time;
+  @override
+  Future<Map<String, StockQuote?>> getStockQuotesBatch(
+    List<StockSearchResult> stocks, {
+    bool force = false,
+  }) async {
+    forced.add(force);
+    time = DateTime.now();
+    return {
+      for (final s in stocks)
+        s.secid: StockQuote(
+          code: s.code,
+          name: s.name,
+          currentPrice: price,
+          changePercent: 1,
+          market: s.market,
+          currency: 'USD',
+        ),
+    };
+  }
+
+  @override
+  DateTime? requestedAt(String secid) => time;
+  @override
+  StockQuote? getCachedQuote(String secid) => null;
+}
+
+class _Actions extends CorporateActionService {
+  final pending = Completer<CorporateActionResult>();
+  @override
+  Future<CorporateActionResult> fetch(StockModel stock, {bool force = false}) =>
+      pending.future;
+}
+
+Future<void> _wait(WidgetTester tester, bool Function() ready) async {
+  for (var i = 0; i < 1000 && !ready(); i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 2)),
+    );
+    await tester.pump();
+  }
+  expect(ready(), isTrue);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory directory;
+  setUp(() async {
+    directory = await initializeTestStorage();
+    await SettingsService.setSyncSettings(false);
+    await IcloudStorage.saveStocks(
+      [stock()],
+      {
+        'TEST': [trade()],
+      },
+      {},
+    );
+  });
+  tearDown(() => directory.delete(recursive: true));
+
+  for (final dueSplit in [false, true]) {
+    testWidgets(
+      dueSplit ? 'unconfirmed split still prevents a new baseline' : 'slow company actions no longer lose the baseline; later manual quote updates daily profit',
+      (tester) async {
+        final actions = _Actions();
+        final quotes = _Quotes();
+        final key = GlobalKey<StockPortfolioPageState>();
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: StockPortfolioPage(
+                key: key,
+                quoteService: quotes,
+                corporateActionService: actions,
+              ),
+            ),
+          ),
+        );
+        await _wait(tester, () => key.currentState?.isLoaded == true);
+        var done = false;
+        late Future<void> refresh;
+        await tester.runAsync(() async {
+          refresh = key.currentState!.refreshData().whenComplete(
+            () => done = true,
+          );
+        });
+        await _wait(
+          tester,
+          () =>
+              quotes.forced.isNotEmpty &&
+              key.currentState!.stocks.single.currentPrice == 13,
+        );
+        expect(done, isFalse);
+        await tester.runAsync(() async {
+          expect((await IcloudStorage.loadTodayProfit()).baseline, isNull);
+        });
+        Future<void>? queued;
+        var queuedDone = false;
+        if (!dueSplit) {
+          quotes.price = 14;
+          await tester.runAsync(() async {
+            queued = key.currentState!.refreshData().whenComplete(
+              () => queuedDone = true,
+            );
+          });
+          expect(quotes.forced.length, 1);
+        }
+        actions.pending.complete(
+          CorporateActionResult(
+            dueSplit
+                ? [
+                    CorporateAction(
+                      security: stock().securityKey,
+                      day: '2026-06-01',
+                      zone: 'America/New_York',
+                      numerator: 2,
+                      denominator: 1,
+                      source: 'fixture',
+                      sourceUrl: 'https://example.com/split',
+                    ),
+                  ]
+                : [],
+          ),
+        );
+        await _wait(tester, () => done && (dueSplit || queuedDone));
+        await tester.runAsync(() => refresh);
+        expect(quotes.forced, everyElement(isTrue));
+        if (dueSplit) {
+          await tester.runAsync(() async {
+            expect((await IcloudStorage.loadTodayProfit()).baseline, isNull);
+          });
+        } else {
+          await tester.runAsync(() async {
+            expect((await IcloudStorage.loadTodayProfit()).baseline, 30);
+          });
+          await tester.runAsync(() => queued!);
+          expect(key.currentState!.todayProfit, 10);
+          await tester.runAsync(() async {
+            final series = await IcloudStorage.loadTodayProfit();
+            expect(series.baseline, 30);
+            expect(series.points.map((point) => point.totalProfit), [30, 40]);
+          });
+        }
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 5));
+      },
+    );
+  }
+}

@@ -70,6 +70,7 @@ class StockPortfolioPage extends StatefulWidget {
   final ValueChanged<bool>? onFirstTrade;
   final String selectedCurrency;
   final CorporateActionService? corporateActionService;
+  final StockQuoteService? quoteService;
   final DividendAnnouncementService? dividendService;
   final FutureOr<void> Function(String)? onCurrencyChanged;
   final VoidCallback? onHeaderChanged;
@@ -77,6 +78,7 @@ class StockPortfolioPage extends StatefulWidget {
   const StockPortfolioPage({
     super.key,
     this.corporateActionService,
+    this.quoteService,
     this.onGuide,
     this.onFirstTrade,
     this.dividendService,
@@ -193,7 +195,18 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
   void _queryCompanyActions({bool force = false}) {
     final securities = StockModel.actionGroups(stocks).map((g) => g.first);
-    unawaited(_loadCorporateActions(securities.toList(), force: force));
+    final queue = securities.toList();
+    final previous = _corporateLoad;
+    _corporateLoad = () async {
+      // 新持仓加载后仍需核对本轮证券，不能只等待旧列表的查询。
+      try {
+        await previous;
+      } catch (_) {
+        // 上轮异常不阻止本轮重新查询。
+      }
+      if (mounted) await _loadCorporateActions(queue, force: force);
+    }();
+    unawaited(_corporateLoad);
     unawaited(_loadDividendActions(securities.toList(), force: force));
   }
 
@@ -267,6 +280,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     onRegister: showDividendEntry,
   );
   bool _loadingCorporate = false;
+  Future<void>? _corporateLoad;
   final _corporateConflicts = <String, Set<String>>{};
   Future<void> _loadCorporateActions(
     List<StockModel> queue, {
@@ -448,7 +462,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   // 行情服务实例和定时刷新
-  final StockQuoteService _quoteService = StockQuoteService();
+  late final StockQuoteService _quoteService =
+      widget.quoteService ?? StockQuoteService();
   final ExchangeRateService _exchangeRateService = ExchangeRateService();
   Timer? _priceRefreshTimer;
   bool _isForeground = true;
@@ -807,14 +822,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         if (mounted) CenterToast.success(context, L10n.t('operationCompleted'));
         return;
       }
-      _queryCompanyActions(force: true);
-      await _refreshAll();
+      final requestedAfter = DateTime.now();
+      await _refreshAll(forceQuotes: true);
       if (!mounted) return;
       final incomplete = stocks.where((s) => !s.isCustom).any((s) {
         final time = _quoteService.requestedAt(s.secid);
-        return time == null ||
-            DateTime.now().difference(time) >
-                Duration(minutes: AppConfig.quoteCacheTTLMin);
+        return time == null || time.isBefore(requestedAfter);
       });
       if (incomplete) {
         CenterToast.warning(context, L10n.t('analysisUnavailable'));
@@ -826,7 +839,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
   }
 
-  Future<void> _refreshAll() {
+  Future<void> _refreshAll({bool forceQuotes = false}) {
     if (_demo != null ||
         !_isForeground ||
         !mounted ||
@@ -834,15 +847,18 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         _correctingProfit) {
       return Future.value();
     }
-    if (_refreshInFlight != null) return _refreshInFlight!;
-    final future = _performRefresh();
+    if (_refreshInFlight != null) {
+      if (!forceQuotes) return _refreshInFlight!;
+      return _refreshInFlight!.then((_) => _refreshAll(forceQuotes: true));
+    }
+    final future = _performRefresh(forceQuotes: forceQuotes);
     _refreshInFlight = future;
     return future.whenComplete(() {
       _refreshInFlight = null;
     });
   }
 
-  Future<void> _performRefresh() async {
+  Future<void> _performRefresh({bool forceQuotes = false}) async {
     collapseExpandedStock();
 
     await StockDataManager.loadSettings();
@@ -865,8 +881,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
           ..addAll(data.$3);
       });
     }
-    _queryCompanyActions();
-    await _refreshQuotesAndRecord(generation);
+    _queryCompanyActions(force: forceQuotes);
+    await _refreshQuotesAndRecord(generation, forceQuotes: forceQuotes);
     if (!mounted || generation != _loadGeneration) return;
     widget.onHeaderChanged?.call();
     if (_scrollController.hasClients) {
@@ -878,7 +894,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
   }
 
-  Future<void> _refreshQuotesAndRecord(int generation) async {
+  Future<void> _refreshQuotesAndRecord(
+    int generation, {
+    bool forceQuotes = false,
+  }) async {
     final startedAt = DateTime.now();
     final original = stocks;
     bool isCurrent() => mounted && generation == _loadGeneration;
@@ -888,11 +907,15 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       original,
       _operationRecords,
       _dividendRecords,
+      forceQuotes: forceQuotes,
       onSampleReady: (value) => ready = value,
       isCurrent: () => isCurrent() && identical(stocks, original),
     );
     if (!isCurrent() || !identical(stocks, original)) return;
     setState(() => stocks = updated);
+    // 公司行动查询与行情并行；查询完成后再采样，避免一直错过今日基线。
+    await _corporateLoad;
+    if (!isCurrent() || !identical(stocks, updated)) return;
     if (ready && _canRecordCorporatePerformance) {
       await IcloudStorage.recordProfitIfNeeded(
         performanceProfit,

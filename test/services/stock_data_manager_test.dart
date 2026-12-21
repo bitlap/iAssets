@@ -23,8 +23,9 @@ class StubQuoteService implements StockQuoteService {
   StubQuoteService(this.quotes);
   @override
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
-    List<StockSearchResult> stocks,
-  ) async {
+    List<StockSearchResult> stocks, {
+    bool force = false,
+  }) async {
     requested = stocks;
     return quotes;
   }

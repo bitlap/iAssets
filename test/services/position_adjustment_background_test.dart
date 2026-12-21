@@ -18,8 +18,9 @@ import '../support/core_fixtures.dart';
 class QuoteStub implements StockQuoteService {
   @override
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
-    List<StockSearchResult> stocks,
-  ) async => {
+    List<StockSearchResult> stocks, {
+    bool force = false,
+  }) async => {
     '105.TEST': StockQuote(
       code: 'TEST',
       name: 'Test',

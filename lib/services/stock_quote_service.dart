@@ -24,8 +24,9 @@ class StockQuoteService {
   );
 
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
-    List<StockSearchResult> stocks,
-  ) async {
+    List<StockSearchResult> stocks, {
+    bool force = false,
+  }) async {
     final result = <String, StockQuote?>{};
     final needFetch = <StockSearchResult>[];
     final seenSecids = <String>{};
@@ -36,7 +37,9 @@ class StockQuoteService {
       seenSecids.add(stock.secid);
       final cachedTime = _cacheTime[stock.secid];
       final cachedValue = _cacheValue[stock.secid];
-      if (cachedValue != null &&
+      // 手动刷新跳过本机缓存，仍遵守各行情源的冷却规则。
+      if (!force &&
+          cachedValue != null &&
           cachedTime != null &&
           now.difference(cachedTime) < _cacheTTL) {
         result[stock.secid] = cachedValue;
