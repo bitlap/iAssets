@@ -6,6 +6,8 @@
 
 以下命令均在项目根目录执行。
 
+独立工作区需要恢复被忽略的 `ios/Config.xcconfig`，其中配置实际团队，例如 `DEVELOPMENT_TEAM = RJRN9XZY88`。Flutter 配置阶段从 Xcode 工程读取团队；`release_ios.env` 中的 `APPLE_TEAM_ID` 不会自动写入该文件。发布前同时核对这两处团队与 App、Widget 描述文件，避免配置阶段误报缺少开发证书。
+
 ```bash
 cp -n scripts/release_ios.env.example scripts/release_ios.env
 # 编辑 scripts/release_ios.env，填写密钥、老用户分界时间和隐私政策 URL
