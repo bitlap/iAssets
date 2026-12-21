@@ -45,7 +45,7 @@ List<DividendReceiptAccount> dividendReceiptAccounts(
   ];
 }
 
-/// 年度统计与股息记录共用：一只股票一张卡片，默认折叠账户明细。
+/// 股息记录按股票分组，默认折叠账户明细；年度贡献由 AnnualDividendCard 展示。
 class DividendReceiptCard extends StatefulWidget {
   final StockModel stock;
   final String total;
