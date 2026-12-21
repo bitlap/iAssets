@@ -7,7 +7,7 @@
 | 仅官网 | 按[网站维护说明](site/README.md)构建和检查，涉及官网的改动合入 `master` 后按内容差异自动部署并复查。无需 App 构建、发布草稿或上传。 |
 | 仅文档、文案或截图 | 检查相关内容、链接及第 3 节对应项。后台改动先确认目标，保存后回读。 |
 | 仅代码或脚本 | 审查差异，运行相关测试。未获发布授权时到此为止。 |
-| Android 内测 APK | 按 [Android 内测指南](docs/android-testing.md)核对 master 源码、独立包名、测试 Pro、模拟器断言和产物校验；Actions 保留原始产物及校验材料，独立 Android Pre-release 仅提供 APK 和自动源码归档，不设为 Latest，不上传商店。 |
+| Android 内测 APK | 按 [Android 内测指南](docs/android-testing.md)核对实际构建、独立包名、测试 Pro 和校验；APK 与 Android 章节同步到同版本原草稿，随该版本公开，不另建 Release。Actions 保留校验材料，不上传商店。 |
 | TestFlight | 1、3、4、7。新构建执行 2，已有构建仅验证可复用性和分发结果。 |
 | App Store 送审 | 1、3、5 的送审部分、7。需要新包才执行 2。记录归档提交并从定时任务实际状态确认上架后的跟进安排（启用、下一次计划及最近结果），不以文档中的任务名称代替核实。 |
 | App Store 正式上架 | 1、3 的公开信息、5 的上架部分、6、7。自动上架和手动上架均须同步发布 GitHub 源码 Release，无需另打包。 |
@@ -85,9 +85,9 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 ## 6. GitHub tag 与 Release
 
 - [ ] 先查远端 tag、草稿、公开 Release 和 Latest。正式 tag 为 `v<版本>`，历史版本对准原始 SHA。预发布使用独立标识及 Pre-release。不得自动移动、覆盖或重复创建，获准修正时记录前后完整 SHA。
-- [ ] 用 `python3 scripts/github_release_notes.py --version <版本>` 核对草稿和正式正文，包含直接提交的变化，拒绝空白或 `No changes`。有二进制附件时查来源、签名和校验值，仅源码时说明范围。
+- [ ] 用 `python3 scripts/github_release_notes.py --version <版本>` 核对三语主说明及 Android 章节，拒绝空白或 `No changes`。主说明从实际正式归档生成；通过 `--base-only` 提取主说明，正式发布时使用已核验 Android 状态文件及 `--published` 生成公开 APK 链接。Android 元数据在章节内保留实际构建、完整 SHA 和摘要，不能用当前 master 冒充任一归档。
 - [ ] 推送前核对目标提交中的 `.github/workflows/`。当前版本仅手动上传 TestFlight，历史版本可能在推送 tag 时自动上传。仅发布源码时，先确认不会触发未授权上传。
-- [ ] 正式上架同步时，用归档完整 SHA 创建附注标签。已有标签先解析到提交，指向一致才复用。优先发布同版本且内容一致的草稿，无草稿时创建正式 Release。仅发布源码，最新正式版设为 Latest。遇到不一致、重复草稿或意外附件先报告，保留原状。部分成功或请求超时后先回读，只补缺失步骤。
+- [ ] 正式上架同步时，用实际 Apple 归档完整 SHA 创建附注标签。已有标签先解析到提交，指向一致才复用。复用同版本草稿，三语主说明与实际归档一致，保留并核验 Android 章节及同版本测试 APK；APK 的来源可以不同，须明确标示，不能当作正式 iOS 二进制。只允许源码与已核验测试 APK，最新正式版设为 Latest；未知附件、重复草稿或冲突保留现场并报告，超时先回读再补缺失步骤。
 - [ ] 分别回读 tag 指向、标题、正文、源码和比较链接、可见性与 Latest。GitHub 状态与 Apple 状态分别报告。
 
 ## 7. 收尾

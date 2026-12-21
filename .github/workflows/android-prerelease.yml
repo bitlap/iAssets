@@ -1,4 +1,4 @@
-name: Android Test Release
+name: Android Release Assets
 
 on:
   workflow_run:
@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: android-test-release
+  group: release-notes
   cancel-in-progress: false
 
 jobs:
@@ -45,8 +45,16 @@ jobs:
           run-id: ${{ steps.source.outputs.run-id }}
           name: ${{ steps.source.outputs.artifact-name }}
           path: output/android-test-release
-      - name: Publish verified APK and release notes
+      - name: Sync verified APK into the version draft
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE_RUN_ID: ${{ steps.source.outputs.run-id }}
         run: python3 scripts/android_prerelease.py --run-id "$SOURCE_RUN_ID" --directory output/android-test-release
+      - name: Preserve retired release audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-migration-${{ github.run_id }}
+          path: output/android-release-migration/
+          if-no-files-found: ignore
+          retention-days: 30
