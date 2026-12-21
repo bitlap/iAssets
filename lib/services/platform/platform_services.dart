@@ -1,10 +1,13 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart' show appFlavor;
+
 /// 平台差异集中管理，界面及资产计算保持共用。
 class PlatformServices {
   PlatformServices._();
 
   static bool get isAndroid => Platform.isAndroid;
+  static bool get isInternal => isAndroid && appFlavor == 'internal';
   static String get subscriptionUrl => isAndroid
       ? 'https://play.google.com/store/account/subscriptions'
       : 'https://apps.apple.com/account/subscriptions';

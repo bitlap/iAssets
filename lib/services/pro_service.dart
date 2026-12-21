@@ -6,6 +6,8 @@ import 'dart:io';
 
 import 'platform/store_backend.dart';
 import 'platform/google_play_backend.dart';
+import 'platform/internal_store_backend.dart';
+import 'platform/platform_services.dart';
 
 import '../models/asset_account.dart';
 
@@ -66,7 +68,11 @@ class ProService extends ChangeNotifier {
   }) : _now = clock ?? DateTime.now,
        _store =
            store ??
-           (Platform.isAndroid ? GooglePlayBackend() : AppleStoreBackend());
+           (PlatformServices.isInternal
+               ? InternalStoreBackend()
+               : Platform.isAndroid
+               ? GooglePlayBackend()
+               : AppleStoreBackend());
   final StoreBackend _store;
   final String legacyCutoffDate;
   final String privacyPolicyUrl;
@@ -88,7 +94,9 @@ class ProService extends ChangeNotifier {
       _store.configured &&
       (!_store.requiresAppleLegacyCheck ||
           DateTime.tryParse(legacyCutoffDate)?.isUtc == true);
+  bool get isInternal => _store is InternalStoreBackend;
   bool get isPro =>
+      (isInternal && _kind == 'internal') ||
       _kind == 'legacy' ||
       _kind == 'lifetime' ||
       (_kind == 'subscription' && (_expiresAt?.isAfter(_now()) ?? false));
@@ -97,6 +105,7 @@ class ProService extends ChangeNotifier {
   bool get isStoreTesting => appTransactionEnvironment == 'testing';
   ProAccess get access => ProAccess(isPro: isPro);
   bool get canPurchase =>
+      !isInternal &&
       configured &&
       legacyVerified &&
       error == null &&

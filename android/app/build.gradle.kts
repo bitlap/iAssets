@@ -17,6 +17,10 @@ android {
     namespace = "org.bitlap.assets"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+    buildFeatures {
+        buildConfig = true
+        resValues = true
+    }
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
@@ -36,6 +40,20 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("store") {
+            dimension = "distribution"
+            resValue("string", "app_name", "iAssets")
+        }
+        create("internal") {
+            dimension = "distribution"
+            applicationIdSuffix = ".internal"
+            versionNameSuffix = "-internal"
+            resValue("string", "app_name", "iAssets Test Pro")
+        }
     }
 
     signingConfigs {

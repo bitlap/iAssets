@@ -12,6 +12,8 @@ String? androidText(String language, String key, String original) {
 }
 
 const _en = {
+  'internalPro': 'Test Pro',
+  'internalLocalOnly': 'Test build: portfolio data stays on this device. Google sync is not connected.',
   'syncSettingsLabel': 'Google Drive sync',
   'syncScope': 'Sync portfolio data with your Google account. Privacy settings, reminders and API credentials stay on this device.',
   'cryptoRemoveConfirm': 'Remove this connection and its credentials from this device? Your exchange account is unchanged.',
@@ -22,6 +24,8 @@ const _en = {
   'proDataStorage': 'Local storage · Your own Google Drive sync',
 };
 const _zh = {
+  'internalPro': '内测 Pro',
+  'internalLocalOnly': '内测版仅在本机保存数据，Google 同步尚未接通。',
   'syncSettingsLabel': 'Google Drive 同步',
   'syncScope': '通过 Google 账号同步资产数据。隐私设置、提醒和 API 凭证仅保存在本机。',
   'cryptoRemoveConfirm': '移除此连接及本机保存的凭证？不会影响交易所账户。',
@@ -32,6 +36,8 @@ const _zh = {
   'proDataStorage': '本地保存 · 自己的 Google Drive 同步',
 };
 const _hant = {
+  'internalPro': '內測 Pro',
+  'internalLocalOnly': '內測版僅在本機保存資料，Google 同步尚未接通。',
   'syncSettingsLabel': 'Google Drive 同步',
   'syncScope': '透過 Google 帳號同步資產資料。隱私設定、提醒和 API 憑證僅保存在本機。',
   'cryptoRemoveConfirm': '移除此連線及本機保存的憑證？不會影響交易所帳戶。',

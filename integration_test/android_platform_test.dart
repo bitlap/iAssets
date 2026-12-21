@@ -21,6 +21,8 @@ void main() {
       const credentials = MethodChannel('org.bitlap.assets/crypto-storage');
       const reminders = MethodChannel('org.bitlap.assets/deposit-reminders');
       const widget = MethodChannel('org.bitlap.assets/widget-snapshot');
+      const build = MethodChannel('org.bitlap.assets/build-channel');
+      expect(await build.invokeMethod<bool>('internalPro'), isFalse);
       const id = 'android-platform-test-credential';
       final before = await privacy.invokeMapMethod<String, bool>('read');
       try {

@@ -22,6 +22,11 @@ class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "org.bitlap.assets/build-channel").setMethodCallHandler { call, result ->
+            if (call.method == "internalPro") {
+                result.success(BuildConfig.DEBUG && BuildConfig.FLAVOR == "internal" && packageName == "org.bitlap.assets.internal")
+            } else result.notImplemented()
+        }
         val integrity = PlayIntegrityBridge(this)
         MethodChannel(messenger, "org.bitlap.assets/play-integrity").setMethodCallHandler(integrity::handle)
         reminders = DepositReminderBridge(this)

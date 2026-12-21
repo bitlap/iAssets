@@ -25,7 +25,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     if list(output.glob('*.png')):
         parser.error('Choose a new output directory to preserve previous evidence')
-    command = [os.environ.get('FLUTTER_BIN', 'flutter'), 'drive', '--no-pub', '--no-dds',
+    command = [os.environ.get('FLUTTER_BIN', 'flutter'), 'drive', '--flavor', 'store', '--no-pub', '--no-dds',
                '--dart-define=IASSETS_README_CAPTURE=true',
                '--dart-define=IASSETS_README_REVISION=8',
                '--dart-define=IASSETS_README_LANGUAGE=zh',

@@ -19,6 +19,8 @@
 
 只引入官方 Google 登录和购买的 Android 实现包并显式初始化，不为 iOS 引入另一套购买 SDK。插件中的 iOS／Darwin 实现供 iOS 使用，Android 注册对应 Android 实现。自定义 Swift 通道需要 Kotlin 实现，不能依赖打包器转换。
 
+内测 APK 的下载、免费测试 Pro、独立包名及升级说明见 [Android 内测指南](android-testing.md)。`store` flavor 保留正式商店规则，`internalDebug` 专供直接安装测试；iOS 不使用这两个 Android flavor。
+
 ## Google Drive
 
 Android 默认关闭同步。用户开启开关才显示登录与授权，仅申请 `https://www.googleapis.com/auth/drive.appdata`。后台不弹出登录或授权。账号 ID 与邮箱只在本机用于账号绑定，不存密码或访问令牌。
@@ -59,8 +61,8 @@ Flutter 3.50.3 / Dart 3.14.3、完整 JDK 21、SDK 36、NDK 28.2.13676358；最�
 flutter pub get
 flutter analyze --no-pub
 flutter test --no-pub
-flutter build apk --debug --no-pub
-flutter drive --driver=test_driver/android_platform_driver.dart \
+flutter build apk --debug --flavor store --no-pub
+flutter drive --flavor store --driver=test_driver/android_platform_driver.dart \
   --target=integration_test/android_platform_test.dart --no-pub --no-dds -d emulator-5580
 python3 scripts/capture_android.py --device emulator-5580 --output output/android-review/phone
 python3 scripts/capture_android.py --device emulator-5582 --output output/android-review/tablet
@@ -70,6 +72,6 @@ python3 scripts/capture_android.py --device emulator-5582 --output output/androi
 
 签名读取 `IASSETS_ANDROID_KEY_PROPERTIES` 指向的仓库外文件，或忽略文件 `android/key.properties`，字段为 `storeFile`（建议绝对路径）、`storePassword`、`keyAlias`、`keyPassword`。缺失时 Gradle 拒绝 Release，绝不使用调试签名替代。
 
-Google Play 付款暂停；尚未创建商品、上传密钥、OAuth 客户端或部署验证服务。本轮不会付款、上传或部署收费服务。真实登录、两设备同步、撤权换号、购买恢复／续订／退款、地区价格及 Play 审核仍未验证，模拟测试不能代替商店验收。隐私政策已准备三语 Android 段落，尚未部署官网。证据保存在忽略的 `output/android-bootstrap/` 与 `output/android-review/`，区分工作区截图和干净提交。
+Google Play 付款暂停；尚未创建商品、正式上传密钥、OAuth 客户端或部署验证服务。内测 APK 使用独立包名和调试签名，测试 Pro 不读取真实商店交易。本轮不会付款、上传或部署收费服务。真实登录、两设备同步、撤权换号、购买恢复／续订／退款、地区价格及 Play 审核仍未验证，模拟测试不能代替商店验收。隐私政策已准备三语 Android 段落，尚未部署官网。证据保存在忽略的 `output/android-bootstrap/` 与 `output/android-review/`，区分工作区截图和干净提交。
 
 依据：[Flutter 插件](https://docs.flutter.dev/packages-and-plugins/developing-packages)、[Drive 应用数据](https://developers.google.com/workspace/drive/api/guides/appdata)、[购买验证](https://developer.android.com/google/play/billing/security)、[Play Integrity](https://developer.android.com/google/play/integrity/setup)、[提醒](https://developer.android.com/develop/background-work/services/alarms)、[通知权限](https://developer.android.com/develop/ui/compose/notifications/notification-permission)。

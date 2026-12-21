@@ -131,7 +131,10 @@ class _ProPageState extends State<ProPage> {
   late final ProService service = widget.service ?? ProService.instance;
   String? _selected;
   bool _upgradeLifetime = false;
-  bool get _permanent => service.kind == 'legacy' || service.kind == 'lifetime';
+  bool get _permanent =>
+      service.isInternal ||
+      service.kind == 'legacy' ||
+      service.kind == 'lifetime';
   bool get _showPlans => !_permanent && (!service.isPro || _upgradeLifetime);
   String get _selectedId => _upgradeLifetime
       ? ProService.lifetime
@@ -373,14 +376,16 @@ class _ProPageState extends State<ProPage> {
           Wrap(
             alignment: WrapAlignment.center,
             children: [
-              TextButton(
-                onPressed: service.busy ? null : _restore,
-                child: Text(L10n.t('proRestoreShort')),
-              ),
-              TextButton(
-                onPressed: () => _open(PlatformServices.termsUrl),
-                child: Text(L10n.t('proTerms')),
-              ),
+              if (!service.isInternal)
+                TextButton(
+                  onPressed: service.busy ? null : _restore,
+                  child: Text(L10n.t('proRestoreShort')),
+                ),
+              if (!service.isInternal)
+                TextButton(
+                  onPressed: () => _open(PlatformServices.termsUrl),
+                  child: Text(L10n.t('proTerms')),
+                ),
               if (service.privacyPolicyUrl.isNotEmpty)
                 TextButton(
                   onPressed: () => _open(service.privacyPolicyUrl),
@@ -644,7 +649,10 @@ class _ProPageState extends State<ProPage> {
     children: [
       for (final note in [
         (Icons.verified_user_outlined, 'proNoAds'),
-        (Icons.cloud_outlined, 'proDataStorage'),
+        (
+          Icons.cloud_outlined,
+          service.isInternal ? 'internalLocalOnly' : 'proDataStorage',
+        ),
       ])
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -668,6 +676,7 @@ class _ProPageState extends State<ProPage> {
 
   String _membershipStatus() {
     final title = L10n.t(switch (service.kind) {
+      'internal' => 'internalPro',
       'legacy' => 'proLegacy',
       'lifetime' => 'proLifetimeActive',
       _ => 'proSubscriptionActive',
