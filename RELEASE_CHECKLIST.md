@@ -7,7 +7,7 @@
 | 仅官网 | 按[网站维护说明](site/README.md)构建和检查，涉及官网的改动合入 `master` 后按内容差异自动部署并复查。无需 App 构建、发布草稿或上传。 |
 | 仅文档、文案或截图 | 检查相关内容、链接及第 3 节对应项。后台改动先确认目标，保存后回读。 |
 | 仅代码或脚本 | 审查差异，运行相关测试。未获发布授权时到此为止。 |
-| Android 内测 APK | 按 [Android 内测指南](docs/android-testing.md)核对 master 源码、独立包名、测试 Pro、模拟器断言和产物校验；Actions 保留原始产物，核验后发布独立 Android Pre-release 及 APK／校验附件，不设为 Latest，不上传商店。 |
+| Android 内测 APK | 按 [Android 内测指南](docs/android-testing.md)核对 master 源码、独立包名、测试 Pro、模拟器断言和产物校验；Actions 保留原始产物及校验材料，独立 Android Pre-release 仅提供 APK 和自动源码归档，不设为 Latest，不上传商店。 |
 | TestFlight | 1、3、4、7。新构建执行 2，已有构建仅验证可复用性和分发结果。 |
 | App Store 送审 | 1、3、5 的送审部分、7。需要新包才执行 2。记录归档提交并从定时任务实际状态确认上架后的跟进安排（启用、下一次计划及最近结果），不以文档中的任务名称代替核实。 |
 | App Store 正式上架 | 1、3 的公开信息、5 的上架部分、6、7。自动上架和手动上架均须同步发布 GitHub 源码 Release，无需另打包。 |
