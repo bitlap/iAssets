@@ -25,4 +25,22 @@
 | 构建 100006 | 上述 Android 任务第二次通过，产物 #17430290074，APK SHA-256 为 `49c5f0676b1c2d6bf94ef8ee180a249d53bb1b2c5acb5817c803c0f4a3a8c07f`。实际下载 ZIP 及 APK 校验一致、签名有效；从 100004 覆盖安装被拒绝。两包证书不同，CI 日志确认 `~/.android/debug.keystore` 不存在、缓存未保存。此问题不能归为正常缓存过期，修复前不将此包作为最终交付。 |
 | 签名缓存修复 | Gradle 显式读取 `IASSETS_ANDROID_DEBUG_KEYSTORE`，CI 在确定路径生成或恢复独立调试证书，并在测试前保存缓存。出包先验证 APK 签名，再与所选 keystore 导出的公开证书比较 SHA-256；不一致则停止。仅公开证书摘要进入证据，不导出私钥。原生 Gradle signingReport 本地通过，见 `explicit-debug-signing.log`。 |
 | 工作流上下文修复 | PR #206 合并为 `edf5479043b5e236cf16626b5f01154c0d022b5f`；任务 #50782888855 在启动前失败，未生成 APK。此前仅核对 YAML 语法，漏掉 job 级 env 不允许使用 runner 上下文。现改为 github.workspace 下忽略目录的确定路径；actionlint 1.7.12 能重现原错误，修复后的工作流检查通过。见 `actionlint-before-fix.log`。本地显式证书 APK 构建及实际出包通过，签名不匹配的旧 APK 被拒绝且不生成产物。 |
-| 待完成 | 修复提交的 master CI、最终 APK 下载与独立核验待完成；Google Drive 云端配置及真实 Google Play 购买仍待接通，测试 APK 禁用云同步开关。 |
+| 仍待接通 | Google Drive 云端配置及真实 Google Play 购买仍待接通，测试 APK 禁用云同步开关。Google Play 付款继续暂停。 |
+
+## 最终 CI 分发核验
+
+2026-12-21，PR #207 合并后的 master 源码为 `96930f5aee7592d195ca2e8f2b919017f0622f8d`。本次 APK 仅对应此提交，后续文档提交不改变已构建源码。
+
+| 项目 | 实际结果 |
+| --- | --- |
+| 版本与实际构建 | `3.3.0-internal`（100010），包名 `org.bitlap.assets.internal`，Debug、普通应用入口，不是 testOnly 包。 |
+| Android CI | [任务 #10](https://github.com/bitlap/iAssets/actions/runs/50783404525)成功；商店配置 2 项、内测配置 1 项原生测试通过，包含测试 Pro 与购买隔离。 |
+| 签名缓存 | CI 日志于 10:46:33 UTC 确认保存 `iassets-internal-debug-keystore-v2`，早于模拟器测试；出包核对实际签名与明确指定的 keystore 一致。缓存未来仍可能过期，不承诺永久升级签名。 |
+| 全量检查 | [Flutter CI](https://github.com/bitlap/iAssets/actions/runs/50783404173)1254 项测试、格式／静态分析和文档范围检查通过；本轮不运行 iOS 标签专用原生任务。此前 iOS 模拟器构建结果见上表。 |
+| 下载产物 | [iAssets-Android-internal-Pro-10](https://github.com/bitlap/iAssets/actions/runs/50783404525/artifacts/17429798713)，保留 30 天。实际下载 ZIP SHA-256：`05322872699282bde3f788beb8ae268d17f36e2ec5dd17a93f107c3a8f69781d`，与 GitHub 记录一致。 |
+| APK 校验 | `iAssets-3.3.0-internal-100010-96930f5aee75.apk`；SHA-256：`4b3b72edf4b86420bb0cf66534007c47896581e8cbd79fd49db10e721b7a0071`，实际文件、`SHA256SUMS`、`evidence.json` 一致。 |
+| 独立签名验证 | 本机 apksigner 验证通过，公开证书 SHA-256：`749564d360e6f1f890e5eecd94b68f880585a8176005809a0b465106f628232d`，与 CI 证据一致。仅存公开摘要，未下载签名私钥。 |
+| 安装 | 实际 CI APK 在专用 API 36 ARM 模拟器安装并冷启动通过；早期构建签名不同，测试指南明确要求先备份再卸载重装。真机与 Google Play 验收未执行。 |
+| 官网 | master 官网部署 #50775370654 检查、部署、线上验证均通过；另回读三语隐私政策为 HTTP 200，包含 Android 与免购买测试 Pro 说明。 |
+
+本地复核文件位于忽略目录 `output/android-internal-ci-100010/`，原始 CI 日志与下载核验结果保留。没有上传商店或新 iOS 构建，没有付款或发布正式 GitHub Release。
