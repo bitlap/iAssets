@@ -813,6 +813,64 @@ extension _ChangeDetails on AnalysisPageState {
           ),
         ),
       ],
+      if (interest && data.interestChanges.isNotEmpty) ...[
+        _gap(),
+        _heading(
+          L10n.t('incomeTermInterest'),
+          trailing: Text(L10n.t('incomeYoY'), style: TextStyles.caption),
+        ),
+        _gap(),
+        _panel(
+          Column(
+            spacing: AppLayout.listItemGap,
+            children: [
+              for (final d in data.interestChanges)
+                InkWell(
+                  key: ValueKey('income-interest-change-${d.deposit.id}'),
+                  onTap: () => _changeSheet(
+                    date,
+                    d.before,
+                    d.after,
+                    depositName: d.deposit.name,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    child: Row(
+                      spacing: 8,
+                      children: [
+                        Icon(
+                          Icons.savings_outlined,
+                          size: 24,
+                          color: AppColors.textSecondary,
+                        ),
+                        Expanded(
+                          child: Text(
+                            d.deposit.name.isEmpty
+                                ? L10n.t('incomeTermInterest')
+                                : d.deposit.name,
+                            style: TextStyles.body13Bold,
+                          ),
+                        ),
+                        Expanded(
+                          child: SensitiveText(
+                            _signed(d.after - d.before),
+                            style: TextStyles.body13Bold,
+                            textAlign: TextAlign.end,
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right,
+                          size: 18,
+                          color: AppColors.textSecondary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     ];
   }
 
@@ -821,6 +879,7 @@ extension _ChangeDetails on AnalysisPageState {
     double before,
     double after, {
     IncomeDelta? item,
+    String? depositName,
   }) {
     return showAppBottomSheet<void>(
       context: context,
@@ -835,6 +894,8 @@ extension _ChangeDetails on AnalysisPageState {
             spacing: AppLayout.sectionGap,
             children: [
               if (item != null) StockEntryHeader(stock: item.stock),
+              if (depositName != null)
+                Text(depositName, style: TextStyles.sectionTitle),
               DetailPanel(
                 children: [
                   DetailAmount(

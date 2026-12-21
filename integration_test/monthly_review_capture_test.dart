@@ -133,6 +133,17 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('annual-filters')));
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('incomeDetails')), findsOneWidget);
+      if (width >= 840 && source == IncomeSource.interest) {
+        final changes = find.byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey<String> &&
+              (w.key as ValueKey<String>).value.startsWith(
+                'income-interest-change-',
+              ),
+        );
+        expect(changes, findsWidgets);
+        expect(tester.getCenter(changes.first).dx, lessThan(width / 2));
+      }
       await capture(
         source == IncomeSource.dividend
             ? 'annual-dividend-receipts'

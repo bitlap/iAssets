@@ -24,3 +24,7 @@
 当前本地证据位于 `output/monthly-review/correction/`，包括两台设备原图、`captures.json` 与 `verification.json`；布局回归、源码分析、发布工具结果分别见 `output/monthly-review-layout-correction-tests.log`、`monthly-review-layout-correction-analyze.log`、`monthly-review-layout-correction-tools.log`。主实现的完整测试见 `output/monthly-review-full-final.log`。复现命令见[截图指南](../../scripts/README.md)。此前的 `final/` 目录为旧布局，不再作为当前预览。
 
 两次原生驱动通过。专用设备采集后设为 en_US、清除状态栏覆盖并关闭，未操作用户调试中的设备。构建有现存的 `workmanager_apple` 未支持 Swift Package Manager 提示，未影响此次模拟器构建。未执行真机安装、升级或本轮 TestFlight 上传。README、官网和 App Store 展示图仍以构建 93 的清单为准，正式发布前须按最终 UI 更新受影响画面。
+
+## 定期利息同比明细补齐
+
+按存款资产 ID 保存上年同期和本期实收利息，同一资产的转存与多个结息期合并，重名但不同 ID 的资产分列；按变动绝对值排序。原有总额计算不变。定期利息列表位于 iPad 左侧统计区，点击单项可查看存款名称和前后两期金额，右栏仍为到账明细。金额隐藏沿用共用敏感文本与详情组件。新增模型回归核对分组合计守恒、跨期改名、重名隔离、月份及同期截止日和缺汇率；页面回归核对左栏位置及单项详情。

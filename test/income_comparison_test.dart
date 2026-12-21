@@ -1,3 +1,5 @@
+import 'package:assets/models/asset_account.dart';
+
 import 'dart:io';
 
 import 'package:assets/utils/annual_income.dart';
@@ -102,5 +104,74 @@ void main() {
     expect(d.unmatched, closeTo(c.change, 1e-8));
     c.addInterest(DateTime(2025, 4), 9, 'ZZZ');
     expect(c.comparable, isFalse);
+  });
+  test('定期同比按资产ID合并转存，重名不合并，并遵循月份和同期截止日', () {
+    TimeDeposit deposit(String id, String name, int year) => TimeDeposit(
+      id: id,
+      name: name,
+      currency: 'USD',
+      principal: 1000,
+      annualRate: 2,
+      durationMonths: 12,
+      startDate: DateTime(year, 1),
+    );
+    for (final month in [null, 5]) {
+      final c = IncomeComparison(stats, month)
+        ..addInterest(
+          DateTime(2025, 6, 1),
+          20,
+          'USD',
+          deposit: deposit('a', '旧名称', 2024),
+        )
+        ..addInterest(
+          DateTime(2026, 6, 1),
+          30,
+          'USD',
+          deposit: deposit('a', '储备', 2025),
+        )
+        ..addInterest(
+          DateTime(2026, 6, 2),
+          40,
+          'USD',
+          deposit: deposit('a', '储备', 2026),
+        )
+        ..addInterest(
+          DateTime(2026, 6, 3),
+          5,
+          'USD',
+          deposit: deposit('b', '储备', 2026),
+        )
+        ..addInterest(
+          DateTime(2025, 6, 16),
+          999,
+          'USD',
+          deposit: deposit('a', '旧名称', 2024),
+        )
+        ..addInterest(
+          DateTime(2026, 7, 1),
+          999,
+          'USD',
+          deposit: deposit('a', '储备', 2026),
+        );
+      expect(c.interestChanges, hasLength(2));
+      final a = c.interestChanges.first;
+      expect(a.deposit.id, 'a');
+      expect(a.deposit.name, '储备');
+      expect(a.before, 20);
+      expect(a.after, 70);
+      expect(
+        c.interestChanges.fold(0.0, (s, d) => s + d.after - d.before),
+        c.interest - c.previousInterest,
+      );
+      expect(c.comparable, isTrue);
+      c.addInterest(
+        DateTime(2026, 6, 4),
+        1,
+        'ZZZ',
+        deposit: deposit('a', '储备', 2026),
+      );
+      expect(c.comparable, isFalse);
+      expect(c.interestChanges.first.after, 70);
+    }
   });
 }

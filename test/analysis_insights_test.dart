@@ -663,6 +663,34 @@ void main() {
           await tap(key('interest-change'));
           expect(find.widgetWithText(AppFormSheet, '定期利息变化'), findsOneWidget);
           await tap(find.byIcon(Icons.close).last);
+          final depositChange = key('income-interest-change-savings');
+          expect(depositChange, findsOneWidget);
+          expect(tester.getCenter(depositChange).dx, lessThan(width / 2));
+          await tap(depositChange);
+          final depositSheet = find.byType(AppFormSheet);
+          expect(
+            find.descendant(of: depositSheet, matching: find.text('Savings')),
+            findsOneWidget,
+          );
+          expect(
+            find.descendant(
+              of: depositSheet,
+              matching: find.text(L10n.t('priorPeriod')),
+            ),
+            findsOneWidget,
+          );
+          await tap(find.byIcon(Icons.close).last);
+          // Return to the left overview after checking the deposit comparison.
+          for (final view in tester.stateList<ScrollableState>(
+            find.byWidgetPredicate(
+              (w) =>
+                  w is Scrollable &&
+                  axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+            ),
+          )) {
+            view.position.jumpTo(0);
+          }
+          await tester.pumpAndSettle();
           expect(
             tester.getCenter(find.text(L10n.t('incomeDrivers'))).dx,
             lessThan(width / 2),

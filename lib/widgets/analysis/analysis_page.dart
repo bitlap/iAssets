@@ -1881,7 +1881,12 @@ class AnalysisPageState extends State<AnalysisPage>
     }
     if (!dividend) {
       for (final term in paid) {
-        comparison.addInterest(term.date, term.amount, term.deposit.currency);
+        comparison.addInterest(
+          term.date,
+          term.amount,
+          term.deposit.currency,
+          deposit: term.deposit,
+        );
         stats.add(
           term.date,
           term.amount,

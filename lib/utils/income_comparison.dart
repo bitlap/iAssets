@@ -1,3 +1,4 @@
+import '../models/asset_account.dart';
 import '../models/stock_model.dart';
 import 'annual_income.dart';
 import 'currency_util.dart';
@@ -44,6 +45,8 @@ typedef IncomeDelta = ({
   double unmatched,
 });
 
+typedef InterestDelta = ({TimeDeposit deposit, double before, double after});
+
 /// Compare actual receipts at the same conversion rates, never projections.
 /// A per-share attribution requires one unambiguous receipt in both years
 /// for the same security, calendar month and original currency.
@@ -56,6 +59,7 @@ class IncomeComparison {
         _Security,
         ({StockModel stock, String name, Map<(int, String), _Period> periods})
       >{};
+  final _interestGroups = <String, InterestDelta>{};
   double before = 0, after = 0, previousInterest = 0, interest = 0;
   bool missing = false, hasPrevious = false, hasCurrent = false;
 
@@ -87,15 +91,36 @@ class IncomeComparison {
     return value;
   }
 
-  void addInterest(DateTime date, double amount, String currency) {
+  void addInterest(
+    DateTime date,
+    double amount,
+    String currency, {
+    TimeDeposit? deposit,
+  }) {
     final value = _include(date, amount, currency);
     if (value == null) return;
+    if (deposit != null) {
+      // The asset ID survives rollovers; equal names never merge different deposits.
+      final old = _interestGroups[deposit.id];
+      final current = date.year == stats.year;
+      _interestGroups[deposit.id] = (
+        deposit: current || old == null ? deposit : old.deposit,
+        before: (old?.before ?? 0) + (current ? 0 : value),
+        after: (old?.after ?? 0) + (current ? value : 0),
+      );
+    }
     if (date.year == stats.year) {
       interest += value;
     } else {
       previousInterest += value;
     }
   }
+
+  List<InterestDelta> get interestChanges => _interestGroups.values.toList()
+    ..sort(
+      (a, b) =>
+          (b.after - b.before).abs().compareTo((a.after - a.before).abs()),
+    );
 
   void addDividend(StockModel stock, DividendRecord record) {
     final date = record.date;
