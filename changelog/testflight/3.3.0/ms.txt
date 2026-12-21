@@ -1,5 +1,5 @@
-• Semak ulasan bulanan semua pendapatan, dividen dan faedah deposit, penerimaan sebenar serta kedua-dua perbandingan.
-• Semak sumbangan tahunan dan setiap penerimaan dividen. Pada iPhone, penerimaan selepas analisis; pada iPad, analisis di kiri dan penerimaan di kanan.
+• Muat semula harga saham berulang kali dan semak bahawa “Untung/rugi hari ini” serta carta mengikut harga baharu.
+• Uji pertanyaan tindakan korporat yang perlahan dan muat semula berulang. Pecahan saham yang belum disahkan mesti mengekalkan sejarah untung sedia ada.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

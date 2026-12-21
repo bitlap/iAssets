@@ -1,5 +1,5 @@
-• Check monthly reviews for all income, dividends and deposit interest, including actual receipts and both comparisons.
-• Check annual contributions and individual dividend receipts. On iPhone, receipts follow analysis; on iPad, analysis stays left and receipts right.
+• Refresh stock quotes repeatedly and check “Today's P&L” and the chart as prices change.
+• Test slow corporate-action queries and repeated refreshes. Unconfirmed splits should preserve existing profit history.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

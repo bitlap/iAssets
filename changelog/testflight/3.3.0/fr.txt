@@ -1,5 +1,5 @@
-• Vérifiez les bilans mensuels de tous les revenus, dividendes et intérêts de dépôts, les encaissements réels et les deux comparaisons.
-• Vérifiez les contributions annuelles et chaque versement de dividende. Sur iPhone, les versements suivent l’analyse ; sur iPad, l’analyse reste à gauche et les versements à droite.
+• Actualisez plusieurs fois les cours et vérifiez que « Gain/perte du jour » et le graphique suivent les nouveaux prix.
+• Testez les requêtes lentes sur les opérations sur titres et les actualisations répétées. Les divisions d’actions non confirmées doivent préserver l’historique des gains.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

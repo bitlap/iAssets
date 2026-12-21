@@ -1,5 +1,5 @@
-• Verifica i riepiloghi mensili di tutti i redditi, dividendi e interessi sui depositi, gli accrediti effettivi e i due confronti.
-• Verifica i contributi annuali e i singoli accrediti dei dividendi. Su iPhone gli accrediti seguono l’analisi; su iPad l’analisi è a sinistra e gli accrediti a destra.
+• Aggiorna più volte le quotazioni e verifica che “Guadagno/perdita di oggi” e il grafico seguano i nuovi prezzi.
+• Prova richieste lente sulle operazioni societarie e aggiornamenti ripetuti. I frazionamenti non confermati devono conservare lo storico dei guadagni.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

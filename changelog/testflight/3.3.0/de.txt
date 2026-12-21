@@ -1,5 +1,5 @@
-• Prüfe Monatsrückblicke für alle Einnahmen, Dividenden und Einlagenzinsen, tatsächliche Zahlungen sowie beide Vergleiche.
-• Prüfe Jahresbeiträge und einzelne Dividendenzahlungen. Auf dem iPhone folgen Zahlungen nach der Analyse; auf dem iPad steht die Analyse links und die Zahlungen rechts.
+• Aktualisiere die Aktienkurse mehrfach und prüfe, ob „Gewinn/Verlust heute“ und das Diagramm neue Preise widerspiegeln.
+• Teste langsame Abfragen zu Kapitalmaßnahmen und wiederholte Aktualisierungen. Unbestätigte Aktiensplits sollen den bisherigen Gewinnverlauf erhalten.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 
