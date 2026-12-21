@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsEl = {
+  "monthlyReview": "Μηνιαία ανασκόπηση",
+  "monthlyReviewTitle": "Ανασκόπηση {month}",
+  "incomeMoM": "Από τον προηγούμενο μήνα",
+  "incomeNoComparison": "Χωρίς σύγκριση",
+  "incomeMonthlyDriver": "Μεγαλύτερη μεταβολή από τον προηγούμενο μήνα",
+  "incomeFullYear": "Ολόκληρο έτος",
+
   "incomeShare": "Μερίδιο εισοδήματος",
   "incomeMonthList": "Αναλυτικά έσοδα μήνα",
   "planTitle": "Σενάρια στη λήξη",

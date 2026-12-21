@@ -1,5 +1,12 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "monthlyReview": "月度回顧",
+  "monthlyReviewTitle": "{month}回顧",
+  "incomeMoM": "月增率",
+  "incomeNoComparison": "暫無比較",
+  "incomeMonthlyDriver": "較上月主要變化",
+  "incomeFullYear": "返回全年",
+
   "incomeShare": "收入佔比",
   "incomeMonthList": "本月收入明細",
   "planTitle": "到期資金試算",

@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsRo = {
+  "monthlyReview": "Bilanț lunar",
+  "monthlyReviewTitle": "Bilanț pentru {month}",
+  "incomeMoM": "Față de luna trecută",
+  "incomeNoComparison": "Fără comparație",
+  "incomeMonthlyDriver": "Cea mai mare schimbare față de luna trecută",
+  "incomeFullYear": "Anul întreg",
+
   "incomeShare": "Pondere în venit",
   "incomeMonthList": "Detaliile veniturilor lunare",
   "planTitle": "Simulare la scadență",

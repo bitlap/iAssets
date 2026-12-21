@@ -1,3 +1,4 @@
+import 'package:assets/widgets/analysis/monthly_income_review_card.dart';
 import 'package:assets/widgets/analysis/annual_dividend_card.dart';
 import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
 
@@ -674,6 +675,31 @@ void main() {
           expect(tester.widget<MonthlyAmountChart>(chart).plotHeight, 100);
         }
         await tap(key('monthly-bar-0'));
+        final recap = find.byType(MonthlyIncomeReviewCard);
+        if (width < 840) {
+          final view = find
+              .descendant(
+                of: find.byType(CustomScrollView).first,
+                matching: find.byType(Scrollable),
+              )
+              .first;
+          await tester.scrollUntilVisible(recap, 160, scrollable: view);
+          await tester.pumpAndSettle();
+        }
+        expect(recap, findsOneWidget);
+        final review = tester.widget<MonthlyIncomeReviewCard>(recap).review;
+        expect(review.month, 1);
+        if (width >= 840) {
+          expect(tester.getCenter(recap).dx, greaterThan(width / 2));
+          expect(
+            tester.getTopLeft(recap).dy,
+            lessThan(
+              tester.getTopLeft(find.byType(AnnualDividendCard).first).dy,
+            ),
+          );
+        } else {
+          expect(tester.getTopLeft(recap).dy, greaterThanOrEqualTo(0));
+        }
         if (scale > 1) {
           final scroll = find
               .descendant(

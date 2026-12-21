@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsTh = {
+  "monthlyReview": "สรุปรายเดือน",
+  "monthlyReviewTitle": "สรุป {month}",
+  "incomeMoM": "เทียบเดือนก่อน",
+  "incomeNoComparison": "ไม่มีข้อมูลเปรียบเทียบ",
+  "incomeMonthlyDriver": "การเปลี่ยนแปลงมากที่สุดจากเดือนก่อน",
+  "incomeFullYear": "ทั้งปี",
+
   "incomeShare": "สัดส่วนรายได้",
   "incomeMonthList": "รายละเอียดรายได้ประจำเดือน",
   "planTitle": "จำลองเมื่อครบกำหนด",

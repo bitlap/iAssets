@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsJa = {
+  "monthlyReview": "月次振り返り",
+  "monthlyReviewTitle": "{month}の振り返り",
+  "incomeMoM": "前月比",
+  "incomeNoComparison": "比較データなし",
+  "incomeMonthlyDriver": "前月からの主な変化",
+  "incomeFullYear": "年間に戻る",
+
   "incomeShare": "収入の割合",
   "incomeMonthList": "今月の収入明細",
   "planTitle": "満期時の資金試算",

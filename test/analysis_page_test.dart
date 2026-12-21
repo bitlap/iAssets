@@ -1,3 +1,4 @@
+import 'package:assets/widgets/analysis/monthly_income_review_card.dart';
 import 'package:assets/widgets/analysis/annual_dividend_card.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
@@ -680,11 +681,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(chart().selectedMonth, 0);
     expect(find.text(r'$2.25'), findsOneWidget);
+    final recap = find.byType(MonthlyIncomeReviewCard);
+    expect(
+      tester.widget<MonthlyIncomeReviewCard>(recap).review.total.amount,
+      15,
+    );
+    revealVertically(tester.element(recap));
+    await tester.pumpAndSettle();
     expect(find.text('1月到账明细'), findsOneWidget);
     expect(find.text('Bank 2'), findsNothing);
-    await tester.tap(bar);
+    tester.widget<MonthlyIncomeReviewCard>(recap).onClose!();
     await tester.pumpAndSettle();
     expect(chart().selectedMonth, isNull);
+    expect(find.text(r'$2.25'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Bank 2'),
+      150,
+      scrollable: find
+          .descendant(
+            of: find.byType(CustomScrollView).last,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Bank 2'), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('annual-history')));
     await tester.tap(find.byKey(const ValueKey('annual-history')));

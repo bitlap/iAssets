@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPtPt = {
+  "monthlyReview": "Resumo mensal",
+  "monthlyReviewTitle": "Resumo de {month}",
+  "incomeMoM": "Variação mensal",
+  "incomeNoComparison": "Sem comparação",
+  "incomeMonthlyDriver": "Maior variação face ao mês anterior",
+  "incomeFullYear": "Ano completo",
+
   "incomeShare": "Percentagem do rendimento",
   "incomeMonthList": "Detalhe dos rendimentos mensais",
   "planTitle": "Simular vencimento",

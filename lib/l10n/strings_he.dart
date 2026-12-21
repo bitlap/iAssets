@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsHe = {
+  "monthlyReview": "סקירה חודשית",
+  "monthlyReviewTitle": "סקירת {month}",
+  "incomeMoM": "לעומת החודש הקודם",
+  "incomeNoComparison": "אין השוואה",
+  "incomeMonthlyDriver": "השינוי הגדול ביותר לעומת החודש הקודם",
+  "incomeFullYear": "השנה כולה",
+
   "incomeShare": "חלק מההכנסה",
   "incomeMonthList": "פירוט ההכנסה החודשית",
   "planTitle": "הדמיית פדיון",

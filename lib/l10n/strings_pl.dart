@@ -1,6 +1,13 @@
 // 以 strings_en.dart 为源翻译，已修订核心交易术语及估值说明。
 // 其余文案仍需母语使用者审校。
 const Map<String, String> stringsPl = {
+  "monthlyReview": "Podsumowanie miesiąca",
+  "monthlyReviewTitle": "Podsumowanie: {month}",
+  "incomeMoM": "Miesiąc do miesiąca",
+  "incomeNoComparison": "Brak porównania",
+  "incomeMonthlyDriver": "Największa zmiana od poprzedniego miesiąca",
+  "incomeFullYear": "Cały rok",
+
   "incomeShare": "Udział w dochodzie",
   "incomeMonthList": "Szczegóły dochodów w miesiącu",
   "planTitle": "Symulacja zapadalności",

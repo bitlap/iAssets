@@ -20,6 +20,8 @@ import '../../services/privacy_service.dart';
 import '../../services/serde/closed_position.dart';
 import '../../services/settings_service.dart';
 import '../../utils/annual_income.dart';
+import '../../utils/monthly_income_review.dart';
+import 'monthly_income_review_card.dart';
 import '../../utils/center_toast.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/date_time_util.dart';
@@ -116,6 +118,38 @@ class AnalysisPageState extends State<AnalysisPage>
   int _year = DateTime.now().year;
   bool _annualFiltersExpanded = false;
   int? _selectedMonth;
+  final _monthlyReviewAnchor = GlobalKey();
+
+  void _selectReviewMonth(
+    int? month, {
+    bool wide = false,
+    bool reveal = false,
+  }) {
+    final reviewContext = _monthlyReviewAnchor.currentContext;
+    final position = reviewContext == null
+        ? null
+        : Scrollable.maybeOf(reviewContext)?.position;
+    setState(() => _selectedMonth = month);
+    if (month != null && !reveal) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (month == null) {
+        // A narrow list may have recycled the chart; restore the year overview.
+        // The wide overview stays in place while only the right pane resets.
+        if (!wide && position != null && position.hasPixels) {
+          position.animateTo(
+            0,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+          );
+        }
+        return;
+      }
+      final anchor = _monthlyReviewAnchor.currentContext;
+      if (anchor != null) revealVertically(anchor);
+    });
+  }
+
   String? _selectedPositionKey, _chosenSecurity, _expandedSecurity;
   static const _defaultPayoutChange = 0;
   int _payoutChange = _defaultPayoutChange;
@@ -1904,6 +1938,7 @@ class AnalysisPageState extends State<AnalysisPage>
         stats,
         forecast,
         receipts.length,
+        wide: wide,
         plotHeight: wide ? (paneHeight * .19).clamp(100.0, 160.0) : 100,
       ),
     ];
@@ -1965,7 +2000,49 @@ class AnalysisPageState extends State<AnalysisPage>
       IncomeSource.dividend => periodReceipts.isNotEmpty,
       IncomeSource.interest => receipts.isNotEmpty,
     };
+    final review = month == null
+        ? null
+        : MonthlyIncomeReview(
+            year: _year,
+            month: month + 1,
+            today: today,
+            currency: widget.currency,
+            complete: !error,
+          );
+    if (review != null) {
+      if (!interest) {
+        for (final (stock, record) in records) {
+          if (dividend && !_scope.includes(stock)) continue;
+          review.add(
+            record.date,
+            record.afterTaxAmount,
+            record.currency,
+            group: ('stock', stock.securityKey, record.currency),
+            name: stock.companyName,
+          );
+        }
+      }
+      if (!dividend) {
+        for (final term in paid) {
+          review.add(
+            term.date,
+            term.amount,
+            term.deposit.currency,
+            group: ('interest',),
+            name: L10n.t('incomeTermInterest'),
+          );
+        }
+      }
+    }
     final content = <Widget>[
+      if (review != null) ...[
+        MonthlyIncomeReviewCard(
+          key: _monthlyReviewAnchor,
+          review: review,
+          onClose: () => _selectReviewMonth(null, wide: wide),
+        ),
+        _gap(),
+      ],
       if (all &&
           showReceipts &&
           (periodReceipts.isNotEmpty || month != null)) ...[
@@ -2025,6 +2102,13 @@ class AnalysisPageState extends State<AnalysisPage>
       wide,
       overview,
       content,
+      detailKey: ValueKey((
+        'annual-period',
+        _year,
+        month,
+        _annualSource,
+        _scope,
+      )),
       empty: hasData ? null : _annualEmpty(dividend: dividend),
       footer: [
         if (interest)
@@ -2160,6 +2244,7 @@ class AnalysisPageState extends State<AnalysisPage>
     ConvertedTotal forecast,
     int count, {
     required double plotHeight,
+    required bool wide,
   }) {
     final all = _annualSource == IncomeSource.all;
     final interest = _annualSource == IncomeSource.interest;
@@ -2208,23 +2293,31 @@ class AnalysisPageState extends State<AnalysisPage>
         children: [
           _heading(
             L10n.t('analysisMonthly'),
-            trailing: month == null
-                ? Text(widget.currency, style: TextStyles.caption)
-                : Flexible(
-                    child: SensitiveText(
-                      '$label  ${_incomeTotal(stats.monthly[month])}',
-                      style: TextStyles.body13Bold.copyWith(color: color),
-                      textAlign: TextAlign.end,
-                      fitWidth: true,
-                    ),
-                  ),
+            trailing: Flexible(
+              child: TextButton(
+                key: const ValueKey('monthly-review-toggle'),
+                onPressed: () => _selectReviewMonth(
+                  month != null
+                      ? null
+                      : stats.current
+                      ? math.max(0, stats.today.month - 2)
+                      : 11,
+                  wide: wide,
+                  reveal: true,
+                ),
+                child: Text(
+                  L10n.t(month == null ? 'monthlyReview' : 'incomeFullYear'),
+                  textAlign: TextAlign.end,
+                ),
+              ),
+            ),
           ),
           MonthlyAmountChart(
             plotHeight: plotHeight,
             year: _year,
             selectedMonth: month,
             onSelected: (i) =>
-                setState(() => _selectedMonth = month == i ? null : i),
+                _selectReviewMonth(month == i ? null : i, wide: wide),
             values: [for (final item in stats.monthly) item.amount],
             amounts: [for (final item in stats.monthly) _incomeTotal(item)],
             color: color,
