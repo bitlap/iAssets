@@ -87,7 +87,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
   Future<void> _load({bool notify = false, bool useSnapshot = false}) async {
     final generation = ++_generation;
     try {
-      // 筛选也包含尚无操作记录的现有资产，查看记录不触发自动转存。
+      // 筛选也包含尚无变更记录的现有资产，查看记录不触发自动转存。
       final demo = DemoScope.read(context);
       final assets =
           widget.inlineAssets ??

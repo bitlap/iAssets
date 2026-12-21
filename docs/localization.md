@@ -190,7 +190,7 @@ App仍有持仓股票的盈亏包含部分卖出影响，并不等于纯未实�
 
 ### 股票交易记录
 
-股票卡片的「记录」菜单使用「交易记录／交易記錄」，与英文 `recordsOpTab` 的 Trade records 对应。该列表包含[买卖与持仓校正](form-save-and-record-permissions.md)，派息另列。空状态、平仓详情和同步恢复沿用同一名称。资产页继续使用独立的 `activityTitle`「操作记录」。
+股票卡片的「记录」菜单使用「交易记录／交易記錄」，与英文 `recordsOpTab` 的 Trade records 对应。该列表包含[买卖与持仓校正](form-save-and-record-permissions.md)，派息另列。空状态、平仓详情和同步恢复沿用同一名称。资产页继续使用独立的 `activityTitle`「变更记录／變更紀錄」，英文为 Change history。
 
 2026-12-17 核对了 [IBKR 交易报表](https://www.ibkrguides.com/reportingreference/reportguide/trades.htm)中开仓与平仓交易的区别，以及 [IBKR 股息报表](https://www.ibkrguides.com/reportingreference/reportguide/dividends.htm)按派付日列示股息的方式。31 种语言的交易说明沿用[交易动作](../lib/config/stock_config.dart)中开仓、加仓、减仓、平仓和持仓校正的含义。派息删除提示复用 `analysisTitle` 指向[分析页](../lib/widgets/analysis/analysis_page.dart)，列表与确认框共用 `recordsDivDeleteImpact`。滑动方向跟随 `DismissDirection.endToStart`，阿拉伯语和希伯来语向右，其余语言向左。
 
@@ -274,7 +274,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 
 [主标题目录](../lib/config/institution_picker_names.dart)按语言注册表列出 31 种语言。每份[语言文件](../lib/config/institution_titles)按稳定 ID 为 231 家机构各提供一个完整标题。选择器直接读取标题，不在运行时拼接品牌和类型。标题可跨语言搜索，地区使用 `assetRegion*`，参考 Unicode CLDR 地区名及短名。类型词 `institutionBankType`、`institutionWalletType`、`institutionBrokerType` 用于按类别搜索。
 
-每行副标题始终显示[机构清单](institution-icons.tsv)中的英文名称，包括英文界面。默认排序和匹配度相同的结果按英文名称升序，不区分大小写，重名时再比较 ID。资产卡片、最近使用、编辑预览及操作记录沿用原有名称，备份和同步仍只保存标识符。
+每行副标题始终显示[机构清单](institution-icons.tsv)中的英文名称，包括英文界面。默认排序和匹配度相同的结果按英文名称升序，不区分大小写，重名时再比较 ID。资产卡片、最近使用、编辑预览及变更记录沿用原有名称，备份和同步仍只保存标识符。
 
 主标题是应用内展示名。来源和取舍如下。
 
@@ -283,7 +283,7 @@ Apple 的[可本地化语言列表](https://developer.apple.com/help/app-store-c
 - 当地用词参考 Wikidata 各语言的[银行](https://www.wikidata.org/wiki/Q22687)、[数字钱包](https://www.wikidata.org/wiki/Q1147226)、[证券经纪人](https://www.wikidata.org/wiki/Q4182927)和[证券经纪公司](https://www.wikidata.org/wiki/Q2073644)词条。香港支付品牌参照[香港金管局储值支付工具持牌人名册](https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-svf-licensees/)，葡萄牙语「Banco da China」参照[中国银行巴西分行资料](https://pic.bankofchina.com/bocappd/brazil/202604/P020260421357210536746.pdf)。
 - 增加机构或界面语言时同时补全各语言标题，执行 `flutter test test/institution_test.dart` 核对 ID、名称、搜索、英文副标题和排序。
 
-资产表单、选择器和操作记录的 `institution`、`institutionOptional`、`institutionChoose` 统一使用「银行、钱包或证券」及其繁体写法。「证券」在此指证券公司，英文使用 “securities firm”。三类机构共用地区筛选。`institutionBrokers` 保留为各语言的本地搜索词。机构名称和搜索别名参考[盈透证券](https://www.interactivebrokers.com.hk/cn/general/about/ibkr-fact-sheet.php)、[盈立证券](https://www.usmart.hk/zh-cn/helpframe/142/detail/10830)、[富途证券](https://www.futuhk.com/about-us)和 [Moomoo Singapore](https://www.moomoo.com/sg)。地区标注用于区分机构或品牌，不代表其可交易市场。
+资产表单、选择器和变更记录的 `institution`、`institutionOptional`、`institutionChoose` 统一使用「银行、钱包或证券」及其繁体写法。「证券」在此指证券公司，英文使用 “securities firm”。三类机构共用地区筛选。`institutionBrokers` 保留为各语言的本地搜索词。机构名称和搜索别名参考[盈透证券](https://www.interactivebrokers.com.hk/cn/general/about/ibkr-fact-sheet.php)、[盈立证券](https://www.usmart.hk/zh-cn/helpframe/142/detail/10830)、[富途证券](https://www.futuhk.com/about-us)和 [Moomoo Singapore](https://www.moomoo.com/sg)。地区标注用于区分机构或品牌，不代表其可交易市场。
 
 选择器使用[日语标题](../lib/config/institution_titles/ja.dart)。机构目录中已有的 `localizedNames["ja"]` 另供卡片显示与搜索使用。仅使用机构品牌名，省略法人组织形式，不改变账户所属市场。核对依据如下。
 
@@ -362,7 +362,9 @@ TestFlight 测试重点覆盖全部 App 语言，按实际版本与构建生成�
 
 拆股／合股使用 Stock split／Reverse stock split（不是买卖或现金股息），依据 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/key-statistics/)、[SEC](https://www.sec.gov/answers/stocksplit.htm) 与 [Schwab](https://www.schwab.com/learn/story/what-are-stock-splits-and-why-do-stocks-split)。比例表示新股数／旧股数，总成本保持不变。新增提示覆盖全部 App 语言，IANA市场生效日期按应用语言显示，详情见[公司行动](corporate-actions.md)。译文结构及布局测试不替代母语者审校。
 
-### 资产操作记录
+### 资产变更记录
+
+2026-12-21 按产品命名约定，将资产页的标题 `activityTitle` 、空状态 `activityEmpty` 与详情标题 `activityDetails` 统一为「变更记录／變更紀錄」（英文 Change history）及对应的无变更提示、变更详情，覆盖 31 种 App 语言。名称指资产新增、编辑、转存、分类移动及删除的前后快照，不代表资金进出或完整投资流水；这是通用界面名称调整，未改写金融产品或交易术语。依据为本应用 AssetActivity 的动作和快照字段；其他语言为界面译文，未取得逐语种母语者审校。入口、iPad 右栏及同步恢复共用原键，保留已有数据和序列化字段。
 
 31 种语言的搜索、筛选和前后对比文案以 [AssetActivity 的操作和快照](../lib/models/asset_activity.dart) 与 [资产字段](../lib/models/asset_account.dart) 为准。余额和本金沿用各语言资产表单对应字段的含义，转存比较本金，余额变动不表示投资收益。日期与时间使用 App 语言，机构名称复用机构目录，资产名称和备注保留用户原文。
 

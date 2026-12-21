@@ -883,7 +883,7 @@ const Map<String, String> stringsKo = {
   "entrySaveRecord": "{action} 기록 저장",
   "entryCashHint": "매도 대금은 현금 자산에 별도로 기록하세요.",
   "entryRecordOnly": "기록용입니다. 증권사에 주문을 전송하지 않습니다.",
-  "activityTitle": "활동 기록",
+  "activityTitle": "변경 기록",
   "activitySearch": "자산명, 금융기관 또는 메모 검색",
   "activityAllActions": "모든 작업",
   "activityChange": "변동",

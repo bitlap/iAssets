@@ -902,7 +902,7 @@ const Map<String, String> stringsEl = {
   "entryCashHint": "Καταγράψτε χωριστά τα έσοδα πώλησης στα περιουσιακά στοιχεία σε μετρητά.",
   "entryRecordOnly":
       "Μόνο για καταγραφή. Δεν αποστέλλεται εντολή σε χρηματιστή.",
-  "activityTitle": "Ιστορικό ενεργειών",
+  "activityTitle": "Ιστορικό αλλαγών",
   "activitySearch": "Αναζήτηση στοιχείου, ιδρύματος ή σημείωσης",
   "activityAllActions": "Όλες οι ενέργειες",
   "activityChange": "Μεταβολή",
@@ -926,10 +926,10 @@ const Map<String, String> stringsEl = {
   "activityMove": "Αλλαγή κατηγορίας",
   "activityDelete": "Διαγραφή",
   "activityRetry": "Αποτυχία φόρτωσης. Πατήστε για επανάληψη.",
-  "activityEmpty": "Δεν υπάρχει δραστηριότητα σε αυτό το διάστημα",
+  "activityEmpty": "Δεν υπάρχουν αλλαγές σε αυτό το διάστημα",
   "activityHistoryHint":
       "Οι μεταβολές υπολοίπου δεν αντιστοιχούν σε επενδυτικές αποδόσεις.",
-  "activityDetails": "Λεπτομέρειες δραστηριότητας",
+  "activityDetails": "Λεπτομέρειες αλλαγής",
   "activityBefore": "Πριν",
   "activityAfter": "Μετά",
   "activitySnapshotHint": "Η εγγραφή δείχνει τα στοιχεία τη στιγμή της ενέργειας και δεν επηρεάζεται από μεταγενέστερες αλλαγές.",

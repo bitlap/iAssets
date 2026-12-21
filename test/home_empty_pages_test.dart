@@ -26,7 +26,7 @@ void main() {
   });
   tearDownAll(() => storage.deleteSync(recursive: true));
 
-  for (final page in ['股票', '股息', '资产', '数字币', '操作记录']) {
+  for (final page in ['股票', '股息', '资产', '数字币', '变更记录']) {
     testWidgets('$page 实际页面空状态在剩余区域上下左右居中', (tester) async {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -99,7 +99,7 @@ void main() {
           final bottom =
               tester.getBottomLeft(find.byType(CustomScrollView).first).dy -
               empty.bottomInset;
-          final group = page == '操作记录' ? find.byWidget(empty.child) : row;
+          final group = page == '变更记录' ? find.byWidget(empty.child) : row;
           expect(
             tester.getRect(group).center.dy,
             closeTo((top + bottom) / 2, .1),

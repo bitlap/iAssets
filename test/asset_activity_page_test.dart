@@ -28,7 +28,7 @@ void main() {
   tearDownAll(() => storage.deleteSync(recursive: true));
   tearDown(() => L10n.applyLanguage('zh'));
   for (final brightness in Brightness.values) {
-    testWidgets('操作记录手动重试提示实际结果，首次加载保持安静：$brightness', (tester) async {
+    testWidgets('变更记录手动重试提示实际结果，首次加载保持安静：$brightness', (tester) async {
       L10n.applyLanguage('zh');
       AppColors.applyBrightness(brightness);
       final state = File('${storage.path}/asset_sync_state.json');
@@ -213,7 +213,7 @@ void main() {
         ),
       );
       await settleStorage(tester);
-      expect(find.text('操作记录'), findsOneWidget);
+      expect(find.text('变更记录'), findsOneWidget);
       final asset = find.byType(AppFilterDropdown<String>);
       final time = find.byType(AppFilterDropdown<int>);
       expect(
@@ -240,7 +240,7 @@ void main() {
       expect(time, findsOneWidget);
       expect(tester.takeException(), isNull);
     });
-    testWidgets('无操作记录的现有资产可筛选：$brightness', (tester) async {
+    testWidgets('无变更记录的现有资产可筛选：$brightness', (tester) async {
       L10n.applyLanguage('zh');
       AppColors.applyBrightness(brightness);
       await tester.runAsync(() async {
@@ -493,7 +493,7 @@ void main() {
     expect(tester.widget<AppFilterDropdown<String>>(filter).value, isNull);
     expect(tester.takeException(), isNull);
   });
-  testWidgets('操作记录不显示顶部货币和机构行，摘要与图标纵向居中', (tester) async {
+  testWidgets('变更记录不显示顶部货币和机构行，摘要与图标纵向居中', (tester) async {
     L10n.applyLanguage('zh');
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(440, 900);
@@ -822,14 +822,14 @@ void main() {
         await tester.ensureVisible(find.text(L10n.t('activitySaveNote')));
         await tester.pump();
         await tester.tap(find.text(L10n.t('activitySaveNote')));
-        for (var i = 0; i < 150 && find.text('操作记录').evaluate().isEmpty; i++) {
+        for (var i = 0; i < 150 && find.text('变更记录').evaluate().isEmpty; i++) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 10)),
           );
           await tester.pump();
         }
         await settleStorage(tester);
-        expect(find.text('操作记录'), findsOneWidget);
+        expect(find.text('变更记录'), findsOneWidget);
         await tester.tap(find.byType(AssetActivityCard).first);
         await tester.pumpAndSettle();
         await tester.ensureVisible(find.byType(TextField));

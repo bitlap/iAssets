@@ -900,7 +900,7 @@ const Map<String, String> stringsMs = {
       "Rekodkan hasil jualan secara berasingan dalam aset tunai anda.",
   "entryRecordOnly":
       "Untuk rekod sahaja. Tiada pesanan akan dihantar kepada broker.",
-  "activityTitle": "Rekod aktiviti",
+  "activityTitle": "Sejarah perubahan",
   "activitySearch": "Cari aset, institusi atau nota",
   "activityAllActions": "Semua tindakan",
   "activityChange": "Perubahan",
@@ -924,10 +924,10 @@ const Map<String, String> stringsMs = {
   "activityMove": "Kategori ditukar",
   "activityDelete": "Dipadam",
   "activityRetry": "Gagal dimuatkan. Ketik untuk cuba lagi.",
-  "activityEmpty": "Tiada aktiviti dalam tempoh ini",
+  "activityEmpty": "Tiada perubahan dalam tempoh ini",
   "activityHistoryHint":
       "Perubahan baki tidak menggambarkan pulangan pelaburan.",
-  "activityDetails": "Butiran aktiviti",
+  "activityDetails": "Butiran perubahan",
   "activityBefore": "Sebelum",
   "activityAfter": "Selepas",
   "activitySnapshotHint": "Rekod ini menunjukkan maklumat semasa tindakan dibuat dan tidak terjejas oleh perubahan kemudian.",
