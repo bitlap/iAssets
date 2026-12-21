@@ -1,5 +1,5 @@
-• Zkontrolujte podíly na příjmu, meziroční změny a součty podle účtů v ročních statistikách. Záznamy dividend mají zachovat jednotlivé platby. Vyzkoušejte rozbalení na iPhonu a dva panely na iPadu.
-• Zapněte systémovou Klíčenku na iCloudu a ověřte synchronizaci a odstranění připojení a přihlašovacích údajů mezi zařízeními. Exportované zálohy neobsahují přihlašovací údaje API.
+• Zkontrolujte měsíční přehled všech příjmů, dividend a úroků z vkladů, skutečné platby a obě srovnání.
+• Zkontrolujte roční příspěvky a jednotlivé dividendové platby. Na iPhonu jsou platby za analýzou; na iPadu analýza vlevo a platby vpravo.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

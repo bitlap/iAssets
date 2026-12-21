@@ -1,5 +1,5 @@
-• Kiểm tra tỷ trọng thu nhập, thay đổi so với cùng kỳ và tổng theo tài khoản trong thống kê năm. Lịch sử cổ tức phải giữ từng khoản nhận. Kiểm tra mở rộng trên iPhone và hai khung trên iPad.
-• Bật Chuỗi khóa iCloud của hệ thống và kiểm tra đồng bộ, xóa kết nối và thông tin xác thực giữa các thiết bị. Bản sao lưu xuất ra không chứa thông tin xác thực API.
+• Kiểm tra tổng kết tháng cho toàn bộ thu nhập, cổ tức và lãi tiền gửi, khoản thực nhận và cả hai phép so sánh.
+• Kiểm tra đóng góp hằng năm và từng khoản cổ tức nhận được. Trên iPhone, khoản nhận nằm sau phân tích; trên iPad, phân tích bên trái và khoản nhận bên phải.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

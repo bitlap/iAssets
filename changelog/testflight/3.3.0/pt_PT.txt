@@ -1,5 +1,5 @@
-• Verifique a percentagem do rendimento, a comparação homóloga e os totais por conta nas estatísticas anuais. Os dividendos devem manter cada recebimento. Teste a expansão no iPhone e os painéis lado a lado no iPad.
-• Ative o Porta-chaves iCloud do sistema e teste a sincronização e remoção de ligações e credenciais entre dispositivos. As cópias exportadas não incluem credenciais de API.
+• Verifique os resumos mensais de todos os rendimentos, dividendos e juros de depósitos, os recebimentos reais e ambas as comparações.
+• Verifique as contribuições anuais e cada recebimento de dividendos. No iPhone, os recebimentos ficam após a análise; no iPad, a análise fica à esquerda e os recebimentos à direita.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

@@ -6,7 +6,7 @@ Ações, fundos e ETF
 • Pesquise ações, fundos e ETF em vários mercados. Registe compras e vendas, veja ganhos e perdas em separado dos dividendos líquidos e consulte os avisos de desdobramentos e agrupamentos de ações. Pode consultar as operações e os dividendos mesmo depois de fechar a posição. Registe a mesma ação em várias contas e compare os custos e dividendos de cada uma.
 
 Calendário de rendimentos
-• Consulte os dividendos e juros de depósitos a prazo previstos e registe manualmente os montantes recebidos. Veja a média mensal e compare o mesmo período de anos diferentes. As estatísticas anuais mostram a percentagem de cada ação no rendimento, as variações homólogas e os totais por conta; o histórico de dividendos mostra cada recebimento.
+• Consulte os dividendos e juros de depósitos a prazo previstos e registe manualmente os montantes recebidos. Veja a média mensal e compare o mesmo período de anos diferentes. As estatísticas anuais mostram a percentagem de cada ação no rendimento, as variações homólogas e os totais por conta; o histórico de dividendos mostra cada recebimento. Reveja o rendimento mensal e compare com o mês anterior e o período homólogo.
 
 Criptoativos · Pro
 • Consulte ativos spot, de futuros e de lead trader da Binance através de acesso à API apenas de leitura.

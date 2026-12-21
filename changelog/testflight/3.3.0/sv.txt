@@ -1,5 +1,5 @@
-• Kontrollera inkomstandelar, årsändringar och kontosummor i årsstatistiken. Dividendhistoriken ska behålla varje inbetalning. Testa utfällning på iPhone och delade paneler på iPad.
-• Aktivera systemets iCloud-nyckelring och testa synkronisering och borttagning av anslutningar och inloggningsuppgifter mellan enheter. Exporterade säkerhetskopior innehåller inga API-inloggningsuppgifter.
+• Kontrollera månadsöversikter för alla inkomster, utdelningar och inlåningsräntor, faktiska inbetalningar och båda jämförelserna.
+• Kontrollera årliga bidrag och enskilda utdelningsbetalningar. På iPhone följer inbetalningar efter analysen; på iPad ligger analysen till vänster och inbetalningar till höger.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

@@ -6,7 +6,7 @@ Osakkeet, rahastot ja ETF:t
 • Hae osakkeita, rahastoja ja ETF:iä eri markkinoilta. Kirjaa ostot ja myynnit, tarkastele voittoja ja tappioita erillään netto-osingoista ja seuraa osakkeiden jakamisia ja yhdistämisiä. Kaupat ja osingot näkyvät historiassa myös myynnin jälkeen. Kirjaa sama osake eri tileille ja vertaa kuluja ja osinkoja tileittäin.
 
 Tulokalenteri
-• Vertaa odotettuja osinkoja ja määräaikaistalletusten korkoja itse kirjaamiisi maksuihin. Katso kuukausikeskiarvo ja vertaa samaa jaksoa eri vuosina. Vuositilastot näyttävät kunkin osakkeen osuuden tuloista, muutokset edellisvuoteen ja tilikohtaiset summat; osinkohistoria näyttää yksittäiset maksut.
+• Vertaa odotettuja osinkoja ja määräaikaistalletusten korkoja itse kirjaamiisi maksuihin. Katso kuukausikeskiarvo ja vertaa samaa jaksoa eri vuosina. Vuositilastot näyttävät kunkin osakkeen osuuden tuloista, muutokset edellisvuoteen ja tilikohtaiset summat; osinkohistoria näyttää yksittäiset maksut. Tarkastele kuukausituloja ja vertaa edelliseen kuukauteen ja vuoteen.
 
 Kryptovarat · Pro
 • Tarkastele Binancen spot-, futuuri- ja johtavan kaupankävijän varoja vain luku -oikeuksin toimivan API-yhteyden kautta.
