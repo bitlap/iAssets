@@ -48,7 +48,7 @@ bash site/check.sh
 
 ## 双平台下载与预览
 
-首屏使用 iOS 与 Android 两张紧凑下载卡片，手机纵排，桌面与预览并列。Android 始终标注测试版、手机和平板支持及免购买测试 Pro；不宣传已上架 Google Play。预览先通过 iOS／Android Tab 选平台，再选择 iPhone／iPad 或 Android 手机／平板，八项功能同步换成对应设备、对应语言的截图。支持方向键、Home／End，并分别记住两个平台的设备选择，切语言后继续保留。iPad 和 Android 平板均直接展示真实截图，采用独立屏幕比例与边框；README 继续保留平板链接。
+首屏使用 iOS 与 Android 两张紧凑下载卡片，手机纵排，桌面与预览并列。Android 首尾下载卡片统一标注测试版、“测试版无需购买”和正式版准备中；不宣传已上架 Google Play。预览先通过 iOS／Android Tab 选平台，再选择 iPhone／iPad 或 Android 手机／平板，八项功能同步换成对应设备、对应语言的截图。支持方向键、Home／End，并分别记住两个平台的设备选择，切语言后继续保留。iPad 和 Android 平板均直接展示真实截图，采用独立屏幕比例与边框；README 继续保留平板链接。
 
 iOS 卡片同时提供 App Store 正式版和 [TestFlight 测试版](https://testflight.apple.com/join/ZwARcf86)，测试按钮写“获取测试版”，旁边说明“测试版无需购买”。页尾及双语 README 也保留测试入口。Android 当前只有测试版入口，下载卡片明确提示“正式版准备中，暂未上线”。窄屏下 iOS 两个按钮自动换行，测试入口使用次级样式，与正式商店入口区分。
 
