@@ -14,10 +14,11 @@ STAMP = 'site.sha256'
 
 
 def inventory():
-    paths = {'style.css', 'sitemap.xml', 'media/icon.png'}
+    paths = {'style.css', 'platform.mjs', 'sitemap.xml', 'media/icon.png'}
     for folder, _, prefix in LANGS.values():
         paths.update([folder + 'index.html', 'privacy/' + folder + 'index.html'])
         paths.update(f'media/{prefix}-light-{scene}.webp' for scene in ICONS)
+        paths.update(f'media/android-{prefix}-light-{scene}.png' for scene in ICONS)
     for path in OUT.rglob('*'):
         if path.is_symlink() or (path.is_file() and
                 path.relative_to(OUT).as_posix() not in paths | {'.nojekyll', STAMP}):

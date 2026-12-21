@@ -39,9 +39,21 @@ def check():
             errors.append(f'Missing or unexpected screenshot: {name}')
         elif hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != img['webpSha256']:
             errors.append(f'Screenshot checksum mismatch: {name}')
+    android = json.loads((ROOT / 'docs/images/android-beta/manifest.json').read_text())
+    expected_android = {f'docs/images/android-beta/{device}/{lang}-light-{scene}.png'
+                        for device in ('phone', 'tablet') for lang in ('en', 'zh', 'zh-hant')
+                        for scene in manifest['order']}
+    if len(android['files']) != len(expected_android) or {img['path'] for img in android['files']} != expected_android:
+        errors.append('Android screenshots must cover both devices, three languages and eight scenes')
+    for image in android['files']:
+        name = image['path']
+        if name not in tracked or not (ROOT / name).is_file():
+            errors.append(f'Missing Android screenshot: {name}')
+        elif hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != image['sha256']:
+            errors.append(f'Android screenshot checksum mismatch: {name}')
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'Checked local links in {len(docs)} Markdown files and {len(images)} screenshots')
+    print(f'Checked local links in {len(docs)} Markdown files and {len(images) + len(android["files"])} screenshots')
 
 
 if __name__ == '__main__':
