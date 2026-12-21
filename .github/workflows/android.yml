@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      IASSETS_ANDROID_DEBUG_KEYSTORE: ${{ runner.temp }}/iassets-debug/debug.keystore
+      IASSETS_ANDROID_DEBUG_KEYSTORE: ${{ github.workspace }}/output/android-debug-signing/debug.keystore
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
