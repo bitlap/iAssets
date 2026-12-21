@@ -1,4 +1,4 @@
-• Check groups, filters and account details in Annual statistics and Dividends. Verify monthly trial eligibility, the default plan, renewal terms and Restore Purchases.
+• Check income shares, year-over-year changes and account totals in annual statistics. Dividend records should retain individual receipts. Test expansion on iPhone and split panes on iPad.
 • Enable system iCloud Keychain and test connection and credential sync and removal across devices. Exported backups exclude API credentials.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.

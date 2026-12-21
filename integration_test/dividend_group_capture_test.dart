@@ -1,3 +1,5 @@
+import 'package:assets/widgets/analysis/annual_dividend_card.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -113,8 +115,10 @@ void main() {
     Future<void> card(String prefix) async {
       final finder = find.byWidgetPredicate(
         (widget) =>
-            widget is DividendReceiptCard &&
-            widget.stock.securityKey == target.securityKey,
+            (widget is DividendReceiptCard &&
+                widget.stock.securityKey == target.securityKey) ||
+            (widget is AnnualDividendCard &&
+                widget.stock.securityKey == target.securityKey),
       );
       final scrolls = tester
           .stateList<ScrollableState>(
@@ -126,13 +130,26 @@ void main() {
           )
           .toList();
       final scroll = scrolls.last;
+      scroll.position.jumpTo(0);
+      await tester.pumpAndSettle();
       for (var i = 0; i < 40 && finder.evaluate().isEmpty; i++) {
         final p = scroll.position;
         p.jumpTo((p.pixels + 200).clamp(p.minScrollExtent, p.maxScrollExtent));
         await tester.pumpAndSettle();
       }
       expect(finder, findsOneWidget);
-      expect(tester.widget<DividendReceiptCard>(finder).accounts.length, 2);
+      final candidate = tester.widget(finder);
+      if (candidate is AnnualDividendCard) {
+        expect(
+          candidate.contribution.entries
+              .map((e) => e.$1.institutionId)
+              .toSet()
+              .length,
+          2,
+        );
+      } else {
+        expect((candidate as DividendReceiptCard).accounts.length, 2);
+      }
       revealVertically(tester.element(finder.first));
       await tester.pumpAndSettle();
       await capture('$prefix-collapsed');
@@ -146,7 +163,7 @@ void main() {
     }
 
     await capture('annual-overview');
-    final contribution = find.text(L10n.t('analysisContribution'));
+    final contribution = find.text(L10n.t('incomeDrivers'));
     final annualScroll = tester
         .stateList<ScrollableState>(
           find.byWidgetPredicate(
@@ -166,6 +183,28 @@ void main() {
     await tester.pumpAndSettle();
     await capture('annual-statistics');
     await card('annual-group');
+    for (final view in tester.stateList<ScrollableState>(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Scrollable &&
+            axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+      ),
+    )) {
+      view.position.jumpTo(0);
+    }
+    await tester.pumpAndSettle();
+    final allSource = find.byKey(const ValueKey('annual-source'));
+    if (allSource.evaluate().isNotEmpty) {
+      tester
+          .widget<AppFilterDropdown<IncomeSource>>(allSource)
+          .onChanged(IncomeSource.all);
+    } else {
+      await tester.tap(
+        find.byKey(const ValueKey('annual-kind-IncomeSource.all')),
+      );
+    }
+    await tester.pumpAndSettle();
+    await card('annual-all');
     for (final view in tester.stateList<ScrollableState>(
       find.byWidgetPredicate(
         (w) =>

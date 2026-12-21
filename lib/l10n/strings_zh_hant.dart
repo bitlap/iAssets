@@ -1,5 +1,6 @@
 /// 繁体中文字符串表
 const Map<String, String> stringsZhHant = {
+  "incomeShare": "收入佔比",
   "incomeMonthList": "本月收入明細",
   "planTitle": "到期資金試算",
   "planCash": "全部提取",

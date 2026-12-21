@@ -1,3 +1,5 @@
+import 'package:assets/widgets/analysis/annual_dividend_card.dart';
+import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/dividend/dividend_receipt_card.dart';
 
 import 'support/material_finders.dart';
@@ -29,7 +31,6 @@ import 'package:assets/services/dividend_announcement_service.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
-import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/dividend/dividend_announcement_sheet.dart';
 import 'package:assets/widgets/dividend/dividend_header.dart';
 import 'package:assets/widgets/common/app_option_tile.dart';
@@ -759,7 +760,7 @@ void main() {
       await tester.pumpAndSettle();
       await drainTestStorage(tester);
       Future<void> details(int count) async {
-        final cards = find.byType(DividendReceiptCard);
+        final cards = find.byType(AnnualDividendCard);
         final pane = tester.widget<PortfolioPanes>(
           find
               .ancestor(
@@ -796,17 +797,18 @@ void main() {
         revealVertically(tester.element(heading));
         await tester.pumpAndSettle();
         expect(heading.hitTestable(), findsOneWidget);
-        final card = find.byType(DividendReceiptCard);
+        final card = find.byType(AnnualDividendCard);
         expect(card, findsOneWidget);
-        expect(tester.widget<DividendReceiptCard>(card).recordCount, count);
+        expect(tester.widget<AnnualDividendCard>(card).recordCount, count);
         expect(find.text(L10n.t('analysisAfterTaxReceived')), findsNothing);
         await tester.tap(
           find.descendant(of: card, matching: find.byType(InkWell)).first,
         );
         await tester.pumpAndSettle();
+        expect(find.text(L10n.t('analysisAfterTaxReceived')), findsNothing);
         expect(
-          find.text(L10n.t('analysisAfterTaxReceived')),
-          findsNWidgets(count),
+          find.byKey(const ValueKey('annual-view-dividend-records')),
+          findsOneWidget,
         );
       }
 
@@ -912,6 +914,22 @@ void main() {
           .onChanged(PositionScope.held);
       await tester.pumpAndSettle();
       await details(2);
+      await tester.tap(
+        find.byKey(const ValueKey('annual-view-dividend-records')),
+      );
+      await tester.pumpAndSettle();
+      final ledger = tester.widget<GlobalDividendPage>(
+        find.byType(GlobalDividendPage),
+      );
+      expect(ledger.stocks, isNotEmpty);
+      final ledgerCards = find.byType(DividendReceiptCard);
+      expect(ledgerCards, findsWidgets);
+      final raw = find.text(L10n.t('analysisAfterTaxReceived'));
+      expect(raw, findsWidgets);
+      expect(
+        tester.widget<DividendHeader>(find.byType(DividendHeader)).year,
+        year,
+      );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       await drainTestStorage(tester);

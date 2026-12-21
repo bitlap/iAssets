@@ -1,5 +1,6 @@
 import '../../utils/dividend_groups.dart';
-import '../dividend/dividend_receipt_card.dart';
+import '../../utils/annual_dividend_contribution.dart';
+import 'annual_dividend_card.dart';
 import '../stock/trading_account.dart';
 
 import 'dart:async';
@@ -1832,11 +1833,6 @@ class AnalysisPageState extends State<AnalysisPage>
     final comparison = IncomeComparison(stats, month);
     bool detailDate(DateTime d) =>
         d.year == _year && (month == null || d.month == month + 1);
-    final groups =
-        <
-          (String, String, String),
-          ({String name, List<DividendRecord> records})
-        >{};
     if (!interest) {
       for (final (stock, record) in records) {
         if (dividend && !_scope.includes(stock)) continue;
@@ -1847,14 +1843,6 @@ class AnalysisPageState extends State<AnalysisPage>
           record.currency,
           isInterest: false,
         );
-        if (dividend && detailDate(record.date)) {
-          final key = (stock.marketType, stock.symbol, stock.secid);
-          final group = groups.putIfAbsent(
-            key,
-            () => (name: stock.companyName, records: []),
-          );
-          group.records.add(record);
-        }
       }
     }
     if (!dividend) {
@@ -1868,13 +1856,6 @@ class AnalysisPageState extends State<AnalysisPage>
         );
       }
     }
-    final contributions = [
-      for (final group in groups.values)
-        (
-          group.name,
-          _sum(group.records.map((r) => (r.afterTaxAmount, r.currency))),
-        ),
-    ]..sort((a, b) => b.$2.amount.compareTo(a.$2.amount));
     final receipts = paid.where((t) => interest && detailDate(t.date)).toList()
       ..sort((a, b) => a.date.compareTo(b.date));
     final forecast = _sum([
@@ -1967,6 +1948,15 @@ class AnalysisPageState extends State<AnalysisPage>
                 : records,
             dividend ? const <DepositTerm>[] : paid,
             detailDate,
+            stats: stats,
+            month: month,
+            denominator: error
+                ? (
+                    amount: selectedTotal.amount,
+                    missing: selectedTotal.missing + 1,
+                    counted: selectedTotal.counted,
+                  )
+                : selectedTotal,
           )
         : const <Widget>[];
     final hasData = switch (_annualSource) {
@@ -1976,11 +1966,6 @@ class AnalysisPageState extends State<AnalysisPage>
       IncomeSource.interest => receipts.isNotEmpty,
     };
     final content = <Widget>[
-      if (showDrivers) ...[
-        ..._drivers(comparison, dividend: !interest, interest: !dividend),
-        if (!all || !inlineHistory) _gap(),
-      ],
-      if (all && !inlineHistory) ...history,
       if (all &&
           showReceipts &&
           (periodReceipts.isNotEmpty || month != null)) ...[
@@ -1990,7 +1975,7 @@ class AnalysisPageState extends State<AnalysisPage>
       ],
       if (!all) ...[
         _heading(
-          dividend ? L10n.t('analysisContribution') : detailsTitle,
+          detailsTitle,
           trailing: inlineHistory
               ? null
               : Flexible(
@@ -2027,28 +2012,12 @@ class AnalysisPageState extends State<AnalysisPage>
         ),
         if (inlineHistory) _gap(),
       ],
-      if (hasData && dividend)
-        _panel(
-          Column(
-            spacing: 8,
-            children: [
-              for (final (name, total) in contributions)
-                _contribution(
-                  name,
-                  _incomeTotal(total),
-                  selectedTotal.amount > 0
-                      ? total.amount / selectedTotal.amount
-                      : 0,
-                ),
-            ],
-          ),
-        ),
-      if (dividend && periodReceipts.isNotEmpty) ...[
+      if (dividend && periodReceipts.isNotEmpty) ...[_gap(), ...periodReceipts],
+      if (showDrivers) ...[
         _gap(),
-        _heading(detailsTitle),
-        _gap(),
-        ...periodReceipts,
+        ..._drivers(comparison, dividend: !interest, interest: !dividend),
       ],
+      if (all && !inlineHistory) ...[_gap(), ...history],
       if (interest)
         for (final term in receipts) ...[_termCard(term), _gap(4)],
     ];
@@ -2075,34 +2044,33 @@ class AnalysisPageState extends State<AnalysisPage>
   List<Widget> _periodReceipts(
     List<(StockModel, DividendRecord)> records,
     List<DepositTerm> paid,
-    bool Function(DateTime) includes,
-  ) {
-    final groups = <DividendSecurity, List<DividendReceiptEntry>>{};
-    final visible = records.where((row) => includes(row.$2.date)).toList()
-      ..sort((a, b) => b.$2.date.compareTo(a.$2.date));
-    for (final row in visible) {
-      (groups[DividendGroup.keyOf(row.$1)] ??= []).add(row);
-    }
-    String totalFor(List<DividendRecord> rows) => _incomeTotal(
-      _sum(rows.map((row) => (row.afterTaxAmount, row.currency))),
+    bool Function(DateTime) includes, {
+    required AnnualIncome stats,
+    required int? month,
+    required ConvertedTotal denominator,
+  }) {
+    final contributions = AnnualDividendContribution.from(
+      records: records,
+      stats: stats,
+      month: month,
+      denominator: denominator,
     );
     final terms = paid.where((term) => includes(term.date)).toList()
       ..sort((a, b) => b.date.compareTo(a.date));
     final cards = <Widget>[
-      for (final group in groups.entries)
-        DividendReceiptCard(
+      for (final item in contributions)
+        AnnualDividendCard(
           key: ValueKey((
             'annual-dividend-receipts',
             _year,
             _selectedMonth,
             _annualSource,
             _scope,
-            group.key,
+            item.key,
           )),
-          stock: group.value.first.$1.copyWith(institutionId: ''),
-          total: totalFor([for (final row in group.value) row.$2]),
-          accounts: dividendReceiptAccounts(group.value, totalFor),
-          onRecordTap: _openRecord,
+          contribution: item,
+          currency: widget.currency,
+          onViewRecords: () => _showDividendRecords(item.stock),
         ),
       for (final term in terms) _termCard(term),
     ];
@@ -2112,6 +2080,23 @@ class AnalysisPageState extends State<AnalysisPage>
         card,
       ],
     ];
+  }
+
+  void _showDividendRecords(StockModel stock) {
+    final year = _year;
+    final scope = _annualSource == IncomeSource.dividend
+        ? _scope
+        : PositionScope.all;
+    _pages.jumpToPage(3);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _visibleTab == 3) {
+        _dividendPage.currentState?.selectSecurity(
+          DividendGroup.keyOf(stock),
+          year: year,
+          scope: scope,
+        );
+      }
+    });
   }
 
   Widget _annualEmpty({bool dividend = false}) => EmptyStateWidget(

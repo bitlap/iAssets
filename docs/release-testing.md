@@ -79,3 +79,5 @@ TestFlight 构建 39 的表单保存状态及股票记录权限，检查入口�
 底部弹窗间距回归见 `test/sheet_content_spacing_test.dart`：短表单随内容收缩，隐藏变更预览不占位，修改再还原后恢复原高度；长内容、键盘和深浅主题由 `test/bottom_sheet_layout_test.dart` 覆盖。
 
 股票分组卡片回归见 `test/dividend_receipt_card_test.dart`：多账户只显示一张卡片，笔数及实际税后到账合计正确，零值保留，展开/折叠与隐私隐藏正常，逐笔只显示摘要，点击打开原账户记录详情，返回保留展开状态；`test/dividend_copy_layout_test.dart` 覆盖 31 种语言的小屏大字、年份筛选及持仓跳转。
+
+年度贡献卡片：`test/annual_dividend_contribution_test.dart` 覆盖跨账户／平仓汇总、实收金额、统一币种、收入范围分母、同月同比、闰日及缺失基数／汇率；`test/annual_dividend_card_test.dart` 覆盖 31 语言窄屏大字号、账户汇总、跳转及隐私隐藏。分析页原有测试另覆盖实际／演示账户、手机／iPad、年份及持仓范围联动。`scripts/capture_dividend_groups.py` 在专用手机和 iPad 各采集 10 个年度统计与股息记录场景。

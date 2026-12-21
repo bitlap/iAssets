@@ -1,5 +1,6 @@
 /// 英文字符串表
 const Map<String, String> stringsEn = {
+  "incomeShare": "Income share",
   "incomeMonthList": "Monthly income details",
   "planTitle": "Maturity scenarios",
   "planCash": "Withdraw all",

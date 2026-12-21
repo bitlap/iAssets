@@ -1,4 +1,4 @@
-• Tarkista ryhmät, suodattimet ja tilitiedot näkymissä Vuosittaiset tilastot ja Osingot. Tarkista kuukausikokeilun kelpoisuus, oletustilaus, uusiminen ja ostojen palautus.
+• Tarkista vuositilastoista tulo-osuudet, vuosimuutokset ja tilikohtaiset summat. Osinkotietojen tulee säilyttää jokainen maksu. Testaa avaaminen iPhonessa ja jaettu näkymä iPadissa.
 • Ota järjestelmän iCloud-avainnippu käyttöön ja testaa yhteyksien ja tunnistetietojen synkronointi sekä poistaminen laitteiden välillä. Viedyt varmuuskopiot eivät sisällä API-tunnistetietoja.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.

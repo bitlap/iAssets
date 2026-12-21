@@ -61,6 +61,25 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
   String? _filterMarket;
   PositionScope _scope = PositionScope.all;
   DividendSecurity? _selectedSecurity;
+  DividendSecurity? _initialExpansion;
+  int _selectionRevision = 0;
+
+  /// 年度贡献进入所选年份的完整股息流水，保留证券和持仓范围。
+  void selectSecurity(
+    DividendSecurity security, {
+    required int year,
+    required PositionScope scope,
+  }) {
+    setState(() {
+      _year = year;
+      _scope = scope;
+      _filterMarket = null;
+      _selectedSecurity = _initialExpansion = security;
+      _selectionRevision++;
+      _overview = _calculateOverview();
+    });
+  }
+
   late GlobalDividendOverview _overview;
 
   @override
@@ -127,7 +146,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
 
   void _applyFilters(int? year, String? market, PositionScope scope) {
     setState(() {
-      _selectedSecurity = null;
+      _selectedSecurity = _initialExpansion = null;
       _year = year;
       _filterMarket = market;
       _scope = scope;
@@ -221,6 +240,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
             DividendReceiptCard(
               key: ValueKey((
                 detail ? 'global-dividend-detail' : 'global-dividend-receipts',
+                _selectionRevision,
                 item.key,
                 _year,
                 _filterMarket,
@@ -235,6 +255,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
               onHoldings: holdings(item),
               expanded: wide ? detail || item.key == selected?.key : null,
               showDetails: !wide || detail,
+              initiallyExpanded: _initialExpansion == item.key,
               onExpansionChanged: wide
                   ? (expanded) => setState(() {
                       _selectedSecurity = expanded ? item.key : null;

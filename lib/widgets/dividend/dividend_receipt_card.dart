@@ -56,6 +56,7 @@ class DividendReceiptCard extends StatefulWidget {
   final bool? expanded;
   final ValueChanged<bool>? onExpansionChanged;
   final bool showDetails;
+  final bool initiallyExpanded;
   const DividendReceiptCard({
     super.key,
     required this.stock,
@@ -66,6 +67,7 @@ class DividendReceiptCard extends StatefulWidget {
     this.expanded,
     this.onExpansionChanged,
     this.showDetails = true,
+    this.initiallyExpanded = false,
   });
   int get recordCount =>
       accounts.fold(0, (n, account) => n + account.entries.length);
@@ -74,7 +76,13 @@ class DividendReceiptCard extends StatefulWidget {
 }
 
 class _DividendReceiptCardState extends State<DividendReceiptCard> {
-  bool _localExpanded = false;
+  late bool _localExpanded;
+  @override
+  void initState() {
+    super.initState();
+    _localExpanded = widget.initiallyExpanded;
+  }
+
   bool get _expanded => widget.expanded ?? _localExpanded;
   String count(int n) {
     final label = L10n.t('incomeEntryCount');

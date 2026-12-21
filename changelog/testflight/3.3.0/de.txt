@@ -1,4 +1,4 @@
-• Gruppen, Filter und Kontodetails in Jährliche Statistiken und Dividenden prüfen. Berechtigung zum monatlichen Testangebot, Standardtarif, Verlängerung und Käufe wiederherstellen prüfen.
+• Prüfe Einkommensanteile, Vorjahresvergleiche und Kontosummen in der Jahresstatistik. Dividendenaufzeichnungen behalten einzelne Zahlungen. Teste das Aufklappen auf dem iPhone und geteilte Bereiche auf dem iPad.
 • Aktiviere den iCloud-Schlüsselbund und teste das Synchronisieren und Entfernen von Verbindungen und Zugangsdaten auf mehreren Geräten. Exportierte Backups enthalten keine API-Zugangsdaten.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
