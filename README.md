@@ -4,8 +4,11 @@
 <p align="center">Track holdings, income and assets across currencies.</p>
 <p align="center"><a href="https://bitlap.org/iAssets/">Website</a> · <a href="docs/README.md">Docs</a> · <a href="https://github.com/bitlap/iAssets/releases">Releases</a> · <a href="https://github.com/bitlap/iAssets/issues">Feedback</a></p>
 <p align="center">
-  <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=CI" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-blue.svg" alt="BSD 3-Clause License"></a>
+  <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=Release" alt="Latest GitHub release"></a>
+  <a href="#use-and-develop"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="Requires iOS 16 or later"></a>
+  <a href="docs/android-testing.md"><img src="https://img.shields.io/badge/Android-7.0%2B_beta-3DDC84.svg" alt="Android 7.0 or later beta"></a>
+  <a href="https://github.com/bitlap/iAssets/actions/workflows/flutter-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bitlap/iAssets/flutter-ci.yml?branch=master&amp;label=CI" alt="Default branch CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-blue.svg" alt="BSD 3-Clause license"></a>
 </p>
 
 iAssets is an open-source asset tracker for iPhone, iPad, and Android phones and tablets. See stocks, dividends, deposits and assets across currencies in one place.
@@ -19,10 +22,11 @@ Beta testing requires no purchase. Android is not on Google Play yet; the App St
 
 ## Features
 
-- **Multiple accounts**: Track stock costs, dividends and closed positions by account.
-- **Income analysis**: Plan dividends and interest, compare annual contributions year over year and review monthly income.
-- **Multiple currencies**: Manage cash, deposits and custom assets, with allocation views and maturity reminders.
-- **Read-only Binance**: View spot, futures and lead trader balances. No trading or transfers.
+- **Track stock holdings** — Record the same stock in different trading accounts. Compare costs, dividends and closed positions by account, and review P&L charts and [corporate actions](docs/corporate-actions.md). Closed positions keep their trade, dividend and P&L history. Buying again starts a new position.
+- **Plan income** — Filter pending dividends and deposit interest by date and type in the [income calendar](docs/dividend-analysis.md). Record dividends separately for each account. Estimate cash available at maturity and see how changes in share counts, dividends per share and interest affect income year over year.
+- **View Binance balances** — Connect a read-only API to view spot, futures and lead trader assets. iOS credentials can sync through system iCloud Keychain; Android credentials are encrypted on this device. Credentials remain excluded from JSON exports. The app does not execute trades or transfers.
+- **Manage cash and deposits** — Track cash, deposits, investment products and custom categories. Optionally label each asset with a bank, wallet or securities firm. Review [monthly and maturity interest](docs/asset-categories.md#定期收益) and set [maturity reminders](docs/asset-categories.md#到期提醒). With notifications enabled, the default is 9 am three days before maturity. Auto-renewing deposits are excluded by default.
+- **Explore currency exposure** — See [assets by currency](docs/asset-categories.md#币种分布) and estimate how an exchange rate change would affect the total. This estimate does not count as investment income.
 
 Data stays on your device, with biometrics, Home Screen widgets, and light and dark themes. iOS offers optional iCloud sync; Android cloud sync is not available yet.
 
