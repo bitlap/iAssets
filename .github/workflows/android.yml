@@ -31,7 +31,9 @@ jobs:
           flutter-version: '3.50.3'
           cache: true
       - uses: android-actions/setup-android@v3
-      - run: flutter pub get
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - run: flutter pub get --enforce-lockfile
       - run: git diff --exit-code -- pubspec.lock
       - run: python3 -m unittest server.google_play.test_verification
       - run: flutter test test/services/android_cloud_backend_test.dart test/services/android_store_backend_test.dart --no-pub
@@ -48,4 +50,4 @@ jobs:
           arch: x86_64
           profile: pixel_7
           script: flutter drive --driver=test_driver/android_platform_driver.dart --target=integration_test/android_platform_test.dart --no-pub --no-dds -d emulator-5554
-      # No signing keys, release upload, Play account creation or paid resources.
+      # 仅编译测试，不使用签名密钥、上传或创建付费资源。
