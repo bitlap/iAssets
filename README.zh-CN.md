@@ -51,6 +51,8 @@ Android 测试说明放在各版本 Release note 的 **Android 测试版** 章�
 
 ## 界面预览
 
+### iPhone
+
 以下为 3.3.0 内测版的 iPhone 模拟器截图，使用浅色主题和演示数据。年度统计展示收入占比、同比和账户合计，股息记录保留逐笔到账；滑动切换分析标签，可查看收入和持仓占比。资产页按所选币种汇总，编辑净值时会保留原始精度。点击图片查看大图，或浏览 [iPad 展示图](docs/images/ipad-air-13)。
 
 | 汇总多币种资产 | 查看股息和利息日程 | 记录股票买卖与盈亏 |
@@ -60,6 +62,18 @@ Android 测试说明放在各版本 Release note 的 **Android 测试版** 章�
 | 查看年度收入贡献 | 看清持仓集中度 | 只读查看币安资产 |
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="查看年度收入贡献">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="看清持仓集中度">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
+
+### Android（内测版）
+
+**以下为 Android 内测版界面**，使用中文演示数据。手机展示多账户持仓、资产总览和年度收入，平板展示左右分列布局。[下载 Android 内测版](docs/android-testing.md)。
+
+| 手机 · 多账户持仓 | 手机 · 资产总览 | 手机 · 年度收入 |
+| --- | --- | --- |
+| [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="Android 内测版手机：多账户股票持仓">](docs/images/android-beta/phone/zh-light-stocks.png) | [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="Android 内测版手机：多币种资产总览">](docs/images/android-beta/phone/zh-light-assets.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="Android 内测版手机：年度收入和同比分析">](docs/images/android-beta/phone/zh-light-analysis-annual.png) |
+
+**Android 平板（内测版）· 年度统计分列**
+
+[<img src="docs/images/android-beta/tablet/zh-light-analysis-annual.png" width="760" alt="Android 内测版平板：左侧年度收入统计，右侧到账明细">](docs/images/android-beta/tablet/zh-light-analysis-annual.png)
 
 ## 本地运行
 

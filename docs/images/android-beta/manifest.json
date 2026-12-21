@@ -1,0 +1,47 @@
+{
+  "status": "beta",
+  "language": "zh",
+  "theme": "light",
+  "sourceSHA": "b2a056a967b3271354c6e84d8dfa861e4e334265",
+  "captureFlavor": "store",
+  "demoSeed": "20261221",
+  "note": "Android 适配阶段模拟器演示截图；原始 PNG 未重绘，内测标识在 README 标题和说明中展示，不将截图声明为 100010 APK 实拍。",
+  "files": [
+    {
+      "path": "docs/images/android-beta/phone/zh-light-stocks.png",
+      "device": "phone",
+      "scene": "stocks",
+      "width": 1080,
+      "height": 2424,
+      "sha256": "68c3e42e3e6bbc592fb8dc07a780bb0de2804263e7b284f0881855c79a923d43",
+      "originalCapture": "output/android-review/phone-reviewed/zh-light-stocks.png"
+    },
+    {
+      "path": "docs/images/android-beta/phone/zh-light-assets.png",
+      "device": "phone",
+      "scene": "assets",
+      "width": 1080,
+      "height": 2424,
+      "sha256": "0bf0af98a1ddeec78c98458b99b82086c1604550c80d079a9523e9b41acef1b2",
+      "originalCapture": "output/android-review/phone-reviewed/zh-light-assets.png"
+    },
+    {
+      "path": "docs/images/android-beta/phone/zh-light-analysis-annual.png",
+      "device": "phone",
+      "scene": "analysis-annual",
+      "width": 1080,
+      "height": 2424,
+      "sha256": "4b0e334a176d677a0c9d10577ea4bc6da3fc9ee48d9a56145282b0bb953c8953",
+      "originalCapture": "output/android-review/phone-reviewed/zh-light-analysis-annual.png"
+    },
+    {
+      "path": "docs/images/android-beta/tablet/zh-light-analysis-annual.png",
+      "device": "tablet",
+      "scene": "analysis-annual",
+      "width": 2560,
+      "height": 1600,
+      "sha256": "af3ec254fe581a4ae81ea8b418e7852a4b610cabc27dbf84a3f718f8b919ff8a",
+      "originalCapture": "output/android-review/tablet-reviewed/zh-light-analysis-annual.png"
+    }
+  ]
+}

@@ -37,10 +37,12 @@
 
 `docs/release-checks/` 保存带时间、源码 SHA 和实际结果的历史记录，不随新语言或新流程出现而追溯标为通过。[早期文档审查](release-checks/documentation-review.md) 和 [后续文档审查](release-checks/documentation-review-build27.md) 分别记录当时的修正及验证范围。
 
-[默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)各展示六张对应语言的 iPhone 图片。其他 Markdown 文档不嵌入截图。
+[默认英文首页](../README.md)和[简体中文首页](../README.zh-CN.md)各展示六张对应语言的 iPhone 图片，并增加三张 Android 手机截图和一张平板分列截图，独立标注「内测版／Beta」。Android 图均使用中文演示数据，英文首页明确说明截图语言。其他 Markdown 文档不嵌入截图。
 
 商店送审图比 README 多展示币种分布与到期提醒。[产品官网](https://bitlap.org/iAssets/zh-hans/)使用真实手机界面展示功能和下载入口，构建与部署见[网站维护说明](../site/README.md)。
 
 [展示图清单](images/manifest.json)覆盖简体中文、繁体中文和英文，每种语言包含 iPhone 与 iPad 各八张浅色主题展示图。图片由模拟器演示数据截图和价值标题组成。清单中每项的校验值对应最终 WebP，`originalCapture` 记录原始截图来源。原图和临时评审图只存放在忽略版本控制的 `output/` 下。模拟器截图无法替代其他语言和真机的验收。
+
+[Android 内测截图清单](images/android-beta/manifest.json)单独记录四张原始 PNG 的归档提交、设备尺寸、演示种子和 SHA-256。这些是 Android 适配阶段的模拟器截图，不是 Google Play 商店图或构建 100010 的重新采集；README 在图片区标注内测状态。仅这四张原始 PNG 作为 Android README 展示素材提交，其余原图保留在忽略目录。
 
 历史过程：[股票只读详情](implementation-checks/record-actions-compact.md)、[设置汇率与 README](implementation-checks/settings-currency-readme.md)、[首页汇总布局](implementation-checks/portfolio-summary-compact.md)。
