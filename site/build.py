@@ -108,7 +108,7 @@ def product(root, prefix, text):
     android = f'<a class="download android-download" href="{REPO}/releases">{text["android.button"]}</a>'
     ios_test = f'<a class="download ios-test" href="{TESTFLIGHT}">{text["ios.test"]}</a>'
     downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small><small>{text["beta.purchase.info"]}</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
-      <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text['android.info']}</small><small class="store-pending">{text['android.store.pending']}</small></div>{android}</article></div>
+      <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text["beta.purchase.info"]}</small><small class="store-pending">{text['android.store.pending']}</small></div>{android}</article></div>
 '''
     workflow = ''
     for number, (key, scene) in enumerate((('accounts', 'stocks'),
