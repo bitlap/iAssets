@@ -8,11 +8,6 @@ const require = createRequire(path.resolve(process.argv[2], 'package.json'));
 const { chromium } = require('playwright');
 const origin = 'http://127.0.0.1:8765/';
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
-async function newTestPage(options) {
-  const page = await browser.newPage(options);
-  await page.route('https://api.github.com/repos/bitlap/iAssets/releases?per_page=100', route => route.fulfill({json:[]}));
-  return page;
-}
 const dir = process.argv[3] || 'output/site-preview';
 await fs.mkdir(dir, {recursive:true});
 
@@ -30,7 +25,7 @@ async function checkLanguages(errors) {
   ];
   const folders = {en: '', 'zh-Hans': 'zh-hans/', 'zh-Hant': 'zh-hant/'};
   for (const [locale, expected] of scenarios) {
-    const page = await newTestPage({locale});
+    const page = await browser.newPage({locale});
     page.on('pageerror', error => errors.push(error.message));
     const visit = async (path, code, target = path) => {
       await page.goto(origin + path, {waitUntil:'commit'});
@@ -73,7 +68,7 @@ async function checkLanguages(errors) {
     }
     await page.close();
   }
-  const plain = await newTestPage({locale:'zh-CN', javaScriptEnabled:false});
+  const plain = await browser.newPage({locale:'zh-CN', javaScriptEnabled:false});
   await plain.goto(origin);
   assert.equal(await plain.locator('html').getAttribute('lang'), 'en');
   await plain.locator('nav a[lang="zh-Hans"]').click();
@@ -87,38 +82,19 @@ async function checkLanguages(errors) {
   console.log('Language routing, manual preference, direct links and fallbacks passed');
 }
 
-async function checkDownloads() {
-  const api = 'https://api.github.com/repos/bitlap/iAssets/releases?per_page=100';
-  const repo = 'https://github.com/bitlap/iAssets';
-  const name = 'iAssets-3.4.0-internal-100020-abcdef012345.apk';
-  const url = `${repo}/releases/download/v3.4.0/${name}`;
-  const fixture = {draft:false, tag_name:'v3.4.0', published_at:'2026-12-21T00:00:00Z',
-    assets:[{name, state:'uploaded', size:100, browser_download_url:url}]};
-  for (const scenario of ['available', 'pending', 'failed', 'blocked-storage']) {
-    const page = await newTestPage({locale:'en-US'});
-    let calls = 0;
-    await page.route(api, route => {
-      calls++;
-      if (scenario === 'failed') return route.fulfill({status:503, body:'unavailable'});
-      return route.fulfill({json:scenario === 'pending' ? [] : [fixture]});
-    });
-    if (scenario === 'blocked-storage') await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+async function checkPreviewPreferences() {
+  for (const blocked of [false, true]) {
+    const page = await browser.newPage({locale:'en-US'});
+    if (blocked) await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
       get() {throw new DOMException('Storage blocked', 'SecurityError');},
     }));
-    await page.goto(origin + '?lang=en', {waitUntil:'networkidle'});
-    if (scenario !== 'failed') await page.waitForFunction(() => {
-      const status = document.querySelector('.android-status');
-      return status.textContent !== status.dataset.fallback;
-    });
-    const links = await page.locator('.android-download').evaluateAll(nodes => nodes.map(a => a.href));
-    assert.deepEqual(links, Array(2).fill(scenario === 'available' || scenario === 'blocked-storage'
-      ? url : `${repo}/actions/workflows/android.yml?query=branch%3Amaster`));
-    assert.ok(await page.locator('.hero .badge').isVisible());
-    if (scenario === 'available') {
+    await page.goto(origin + '?lang=en');
+    assert.deepEqual(await page.locator('.android-download').evaluateAll(nodes => nodes.map(a => a.href)),
+      Array(2).fill('https://github.com/bitlap/iAssets/releases'));
+    if (!blocked) {
       await page.locator('[data-platform=android]').click();
       await page.locator('nav a[lang="zh-Hant"]').click();
-      await page.waitForFunction(() => document.querySelector('.android-download').href.includes('/v3.4.0/'));
-      assert.equal(calls, 1, 'Public metadata should be cached across languages');
+      await page.waitForFunction(() => document.querySelector('[data-platform=android]').getAttribute('aria-selected') === 'true');
       assert.equal(await page.locator('[data-platform=android]').getAttribute('aria-selected'), 'true');
       assert.ok((await page.locator('.art img').first().getAttribute('src')).includes('android-zh-hant-light-stocks.png'));
       await selectPreview(page, 'ios');
@@ -134,22 +110,24 @@ async function checkDownloads() {
       await page.locator('[data-platform=android]').click();
       assert.equal(await page.locator('[data-device=androidtablet]').getAttribute('aria-selected'), 'true');
       assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('android-tablet-en-light-analysis-annual.png'));
+    } else {
+      await selectPreview(page, 'androidtablet');
+      assert.equal(await page.locator('[data-device=androidtablet]').getAttribute('aria-selected'), 'true');
     }
     await page.close();
   }
-  console.log('APK download, CI fallback, cache, storage restrictions and localized platform preference passed');
+  console.log('Release-note entry, storage restrictions and localized device preference passed');
 }
 
 try {
   const errors = [];
   await checkLanguages(errors);
-  await checkDownloads();
-  const page = await newTestPage({locale:'en-US'});
+  await checkPreviewPreferences();
+  const page = await browser.newPage({locale:'en-US'});
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
   await page.route('**/*', route => {
     if (route.request().url().startsWith(origin)) return route.continue();
-    if (route.request().url().startsWith('https://api.github.com/repos/bitlap/iAssets/releases')) return route.fulfill({json:[]});
     errors.push(route.request().url());
     return route.abort();
   });
@@ -221,6 +199,8 @@ try {
         const expected = origin + 'media/' + (platform === 'android' ? 'android-' : platform === 'androidtablet' ? 'android-tablet-' : platform === 'ipad' ? 'ipad-' : '') + prefix + '-light-' + scenes[index] + (platform.startsWith('android') ? '.png' : '.webp');
         assert.equal(await preview.evaluate(a => a.href), expected);
         await preview.locator('img').scrollIntoViewIfNeeded();
+        await page.waitForFunction(image => image.complete && image.naturalWidth > 0,
+          await preview.locator('img').elementHandle());
         assert.equal(await preview.locator('img').evaluate(async img => {
           await img.decode();
           return img.currentSrc;

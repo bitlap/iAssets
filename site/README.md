@@ -54,9 +54,9 @@ iOS 卡片同时提供 App Store 正式版和 [TestFlight 测试版](https://tes
 
 页尾下载区分别用 iOS 与 Android 卡片分组，按钮归属在各自平台标题下，手机改为纵排。独立的 iPad 特性区说明分析与到账明细分栏、股息详情在右侧显示；“切换到 iPad 展示图”直接选择 iOS 下的 iPad，不跳转 GitHub 图片页。构建与部署回读覆盖三语、八场景的四种设备图片，iPad 展示图变化会触发官网 CI。
 
-`platform.mjs` 匿名查询 GitHub 公开 Release，按发布时间选取含匹配版本 internal APK 的主版本 Release，首尾按钮均指向实际最新 APK，并展示版本与构建号。排除草稿、独立测试标签、版本不符和非仓库下载地址。结果缓存五分钟，请求六秒超时；无公开 APK 时显示 CI 入口，失败时保留发布说明与 CI 入口。不把私有草稿或当前 master 当成公开下载。主版本正式发布后 Android 仍为测试版。
+Android 首尾“获取测试包”统一指向仓库的 [Releases 页面](https://github.com/bitlap/iAssets/releases)，从最新版本的发布说明中获取测试包，不直接下载 APK。此入口保留 GitHub 自身的登录权限：有权限的账号能看到最新草稿，普通访客只能看到公开版本。不使用排除草稿的 `/releases/latest`，也不把私有凭据放到静态网站。iOS 和 Android 的测试按钮均使用浅色次级样式，正式 App Store 入口使用深色样式。
 
-浏览器向 GitHub 请求公开版本元数据，不发送 App 内资产或账户数据，此请求无需登录。无 JavaScript 时 App Store、CI 与发布说明仍可访问。`test_platform.mjs` 检查公开版本筛选和下载地址，浏览器检查使用模拟响应，不依赖 GitHub 网络或额度。Android 截图与清单也会触发官网工作流，并纳入部署内容回读。
+页面不再请求或缓存 Release API 数据，`platform.mjs` 仅负责截图预览。禁用 JavaScript 时 App Store、TestFlight 与 Android 发布说明链接仍可访问。浏览器检查核对首尾测试按钮的目标、设备切换与偏好，不依赖 GitHub API 网络或额度。Android 截图与清单也会触发官网工作流，并纳入部署内容回读。
 
 ## 部署与核对
 

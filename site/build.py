@@ -105,12 +105,11 @@ def product(root, prefix, text):
         </details>'''
     download = f'''<a class="download" href="{STORE}">{text['ios.button']}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
-    android = f'<a class="download android-download" data-label="{text["android.apk"]}" href="{REPO}/actions/workflows/android.yml?query=branch%3Amaster">{text["android.button"]}</a>'
+    android = f'<a class="download android-download" href="{REPO}/releases">{text["android.button"]}</a>'
     ios_test = f'<a class="download ios-test" href="{TESTFLIGHT}">{text["ios.test"]}</a>'
     downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small><small>{text["ios.test.info"]}</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
       <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text['android.info']}</small><small class="store-pending">{text['android.store.pending']}</small></div>{android}</article></div>
-      <div class="android-status" data-pending="{text['android.pending']}" data-fallback="{text['android.fallback']}">{text['android.fallback']}</div>
-      <a class="release-notes" href="{REPO}/releases">{text['release.notes']} ↗</a>'''
+      <div class="android-status">{text['android.notes.info']}</div>'''
     workflow = ''
     for number, (key, scene) in enumerate((('accounts', 'stocks'),
                                           ('contribution', 'analysis-annual'),

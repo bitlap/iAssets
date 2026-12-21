@@ -45,11 +45,7 @@ workflow.devices	Record on your phone. Compare analysis and receipts side by sid
 beta	Beta	测试版	測試版
 ios.button	App Store	App Store	App Store
 android.button	Get test build	获取测试包	取得測試包
-android.apk	Download test APK	下载测试版 APK	下載測試版 APK
 android.info	Phone & tablet · Test Pro included	手机与平板 · 无需购买体验 Pro	手機與平板 · 無需購買體驗 Pro
-android.pending	No public APK yet. Get the CI test build.	尚无公开 APK，可从 CI 获取测试包。	尚無公開 APK，可從 CI 取得測試包。
-android.fallback	Check release notes or get the CI test build.	查看发布说明，或从 CI 获取测试包。	查看發佈說明，或從 CI 取得測試包。
-release.notes	Release notes	发布说明	發佈說明
 preview.platform	Preview platform	预览平台	預覽平台
 preview.tablet	Tablet screenshots ↗	平板截图 ↗	平板截圖 ↗
 ios.test	Get beta	获取测试版	取得測試版
@@ -61,3 +57,4 @@ ios.test.info	Beta: no purchase required	测试版无需购买	測試版無需�
 preview.device	Preview device	预览设备	預覽裝置
 preview.phone	Phone	手机	手機
 preview.android.tablet	Tablet	平板	平板
+android.notes.info	Get the test build from release notes. Drafts are visible to authorized GitHub accounts.	在版本发布说明中获取测试包，草稿仅对有权限的 GitHub 账号可见。	在版本發佈說明中取得測試包，草稿僅對有權限的 GitHub 帳號可見。
