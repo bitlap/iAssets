@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -35,6 +36,19 @@ def main():
         parser.error('An instrumentation-only APK cannot be distributed for direct installation')
     if package != 'org.bitlap.assets.internal' or debug != 'true' or not version.endswith('-internal'):
         parser.error('Only the separate internal debug APK can be distributed here')
+    apksigner = Path(os.environ['ANDROID_HOME']) / 'build-tools/36.0.0/apksigner'
+    signature = subprocess.check_output([str(apksigner), 'verify', '--print-certs', str(apk)], text=True)
+    certificates = re.findall(r'Signer #\d+ certificate SHA-256 digest: ([0-9a-f]{64})', signature)
+    if len(certificates) != 1:
+        parser.error('Expected exactly one verified APK signing certificate')
+    debug_keystore = os.environ.get('IASSETS_ANDROID_DEBUG_KEYSTORE')
+    if os.environ.get('GITHUB_ACTIONS') == 'true' and not debug_keystore:
+        parser.error('CI must explicitly select its cached debug certificate')
+    if debug_keystore:
+        certificate = subprocess.check_output(['keytool', '-exportcert', '-keystore', debug_keystore,
+            '-storepass', 'android', '-alias', 'androiddebugkey'])
+        if hashlib.sha256(certificate).hexdigest() != certificates[0]:
+            parser.error('APK signing certificate differs from the selected cached keystore')
     sha = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     if subprocess.check_output(['git','status','--porcelain'],text=True).strip():
         parser.error('Package artifacts only from a clean committed worktree')
@@ -51,6 +65,7 @@ def main():
     evidence = {'sourceSHA':sha,'builtAt':datetime.now(timezone.utc).isoformat(),
                 'package':package,'version':version,'build':build,'debuggable':True,
                 'internalPro':True,'sha256':digest,'apk':name,
+                'certificateSHA256':certificates[0],
                 'runURL':f'https://github.com/bitlap/iAssets/actions/runs/{os.environ.get("GITHUB_RUN_ID", "local")}',
                 'storeUpload':False,'googleSyncConfigured':False}
     (output/'evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')

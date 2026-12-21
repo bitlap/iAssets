@@ -57,6 +57,9 @@ android {
     }
 
     signingConfigs {
+        System.getenv("IASSETS_ANDROID_DEBUG_KEYSTORE")?.let { path ->
+            getByName("debug").storeFile = file(path)
+        }
         if (hasReleaseSigning) create("release") {
             storeFile = file(signingProperties.getProperty("storeFile"))
             storePassword = signingProperties.getProperty("storePassword")
