@@ -23,12 +23,6 @@
 
 iAssets is an open-source personal asset tracker for iPhone, iPad, Android phones and tablets. Bring stocks, funds, Binance assets, cash and deposits together, see your allocation, and view totals in your chosen currency. iOS is available on the App Store; Android has a separate test APK and is not on Google Play yet.
 
-## Android test download
-
-Android testing notes appear in the **Android test build** section of each version’s release notes. Download the APK from a published [GitHub Release](https://github.com/bitlap/iAssets/releases). **While the version is a draft, download its ZIP from [Android CI Artifacts](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster), extract it and install the APK.** The test app, named `iAssets Test Pro`, includes **Pro without purchasing** and uses a separate package so it can coexist with the store app.
-
-No Google Play account is required. The APK installs directly; quotes, exchange rates and exchange queries still require a connection. Data stays on this device while Google cloud setup is pending. See the [Android testing guide](docs/android-testing.md) for source information, checksums, signing and upgrades.
-
 ## Features
 
 - **Track stock holdings** — Record the same stock in different trading accounts. Compare costs, dividends and closed positions by account, and review P&L charts and [corporate actions](docs/corporate-actions.md). Closed positions keep their trade, dividend and P&L history. Buying again starts a new position.
