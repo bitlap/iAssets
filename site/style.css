@@ -179,6 +179,9 @@ footer {border-top:1px solid var(--line);font-size:.9rem}
 .download-options small {margin:3px 0 0;font-size:.72rem;max-width:24ch;line-height:1.5}
 .download-options .download {padding:11px 14px;border-radius:12px;font-size:.8rem;flex-shrink:0;gap:8px}
 .download-options .download svg {width:16px;height:16px}
+.ios-downloads {display:flex;flex:1;min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.download.ios-test {background:var(--soft);color:var(--accent);border:1px solid var(--line)}
+.download.ios-test:hover {background:var(--ink);color:var(--paper)}
 .badge {display:inline-block;font-size:.64rem;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--accent);vertical-align:middle}
 .android-status,.release-notes {font-size:.72rem;color:var(--quiet)}
 .release-notes {text-decoration:underline;text-underline-offset:3px}

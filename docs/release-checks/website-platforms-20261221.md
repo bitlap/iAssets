@@ -6,6 +6,8 @@ Android 原始截图来自干净归档提交 `345cc6579c24b294996be0121aee5b7eb6
 
 README 分别展示英文、简中手机图，平板改为链接。官网增加双平台下载卡片、三语手机预览切换及对应平板链接，Android 始终标测试版。匿名公开 Release 查询仅接受主版本中版本匹配的 internal APK；无公开 APK、超时或服务失败时保留 CI 和发布说明入口。
 
+同日追加：已核对用户提供的 `https://testflight.apple.com/join/ZwARcf86`，公开邀请页显示 iAssets。官网首尾及双语 README 增加 iOS TestFlight 入口，与 App Store 正式版并列；Android 仍只有测试版。此链接核对不代表新增上传或更改测试群组配置。
+
 GitHub 回读：`v3.2.0` 已公开但没有 APK；3.3.0 仍为草稿，含 `iAssets-3.3.0-internal-100010-96930f5aee75.apk`。官网不公开草稿附件，也不提前发布 3.3.0。未来同版本 Release 公开且附带有效 APK 后，按钮自动更新至该 APK，Android 测试标识保持不变。
 
 本地检查：

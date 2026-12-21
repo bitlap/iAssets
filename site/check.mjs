@@ -156,7 +156,8 @@ try {
     assert.equal(await page.locator('footer a').last().evaluate(a => a.href), privacy);
     assert.equal(await page.locator('meta[name="apple-itunes-app"]').getAttribute('content'), 'app-id=6790114856');
     assert.deepEqual(await page.locator('nav a').evaluateAll(nodes => nodes.map(a => a.href)), paths.map(p => origin+(p || '?lang=en')));
-    assert.deepEqual(await page.locator('.download:not(.android-download)').evaluateAll(nodes => nodes.map(a => a.href)), Array(2).fill('https://apps.apple.com/app/id6790114856'));
+    assert.deepEqual(await page.locator('.download:not(.android-download):not(.ios-test)').evaluateAll(nodes => nodes.map(a => a.href)), Array(2).fill('https://apps.apple.com/app/id6790114856'));
+    assert.deepEqual(await page.locator('.ios-test').evaluateAll(nodes => nodes.map(a => a.href)), Array(2).fill('https://testflight.apple.com/join/ZwARcf86'));
     const source = page.locator('.hero .actions').getByRole('link', {name:sourceLabels[code], exact:true});
     assert.equal(await source.getAttribute('href'), 'https://github.com/bitlap/iAssets');
     assert.equal(await page.locator('input,form').count(), 0);
@@ -191,6 +192,7 @@ try {
         const preview = page.locator('details[open] a.device');
         const expected = origin + 'media/' + (platform === 'android' ? 'android-' : '') + prefix + '-light-' + scenes[index] + (platform === 'android' ? '.png' : '.webp');
         assert.equal(await preview.evaluate(a => a.href), expected);
+        await preview.locator('img').scrollIntoViewIfNeeded();
         assert.equal(await preview.locator('img').evaluate(async img => {
           await img.decode();
           return img.currentSrc;

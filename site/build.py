@@ -16,6 +16,7 @@ LANGS = {'en': ('', 'EN', 'en'), 'zh-Hans': ('zh-hans/', '简', 'zh'),
          'zh-Hant': ('zh-hant/', '繁', 'zh-hant')}
 APP_ID = '6790114856'
 STORE = f'https://apps.apple.com/app/id{APP_ID}'
+TESTFLIGHT = 'https://testflight.apple.com/join/ZwARcf86'
 REPO = 'https://github.com/bitlap/iAssets'
 LANGUAGE_SCRIPT = (HERE / 'language.js').read_text(encoding='utf-8').strip()
 ICONS = {
@@ -105,7 +106,8 @@ def product(root, prefix, text):
     download = f'''<a class="download" href="{STORE}">{text['ios.button']}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5 M6 5H19V18"/></svg></a>'''
     android = f'<a class="download android-download" data-label="{text["android.apk"]}" href="{REPO}/actions/workflows/android.yml?query=branch%3Amaster">{text["android.button"]}</a>'
-    downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small></div>{download}</article>
+    ios_test = f'<a class="download ios-test" href="{TESTFLIGHT}">{text["ios.test"]}</a>'
+    downloads = f'''<div class="download-options"><article><div><strong>iOS</strong><small>iPhone · iPad</small></div><div class="ios-downloads">{download}{ios_test}</div></article>
       <article><div><strong>Android <span class="badge">{text['beta']}</span></strong><small>{text['android.info']}</small></div>{android}</article></div>
       <div class="android-status" data-pending="{text['android.pending']}" data-fallback="{text['android.fallback']}">{text['android.fallback']}</div>
       <a class="release-notes" href="{REPO}/releases">{text['release.notes']} ↗</a>'''
@@ -140,7 +142,7 @@ def product(root, prefix, text):
   <section class="tour"><h2>{text['tour']}</h2>
     <div class="showcase">{features}</div>
   </section>
-  <section class="closing"><div class="closing-downloads">{download}{android}</div><small>{text['availability']}</small></section>'''
+  <section class="closing"><div class="closing-downloads">{download}{ios_test}{android}</div><small>{text['availability']}</small></section>'''
 
 
 def build(base):

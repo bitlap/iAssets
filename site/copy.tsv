@@ -52,3 +52,4 @@ android.fallback	Check release notes or get the CI test build.	查看发布说�
 release.notes	Release notes	发布说明	發佈說明
 preview.platform	Preview platform	预览平台	預覽平台
 preview.tablet	Tablet screenshots ↗	平板截图 ↗	平板截圖 ↗
+ios.test	TestFlight Beta	TestFlight 测试版	TestFlight 測試版

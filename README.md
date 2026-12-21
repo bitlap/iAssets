@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://bitlap.org/iAssets/">Website</a> ·
   <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
+  <a href="https://testflight.apple.com/join/ZwARcf86">iOS TestFlight beta</a> ·
   <a href="docs/android-testing.md">Android test APK</a> ·
   <a href="changelog/3.3.0.md#english">3.3.0 beta notes</a> ·
   <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
