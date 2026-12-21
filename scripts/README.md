@@ -101,6 +101,8 @@ Flutter 3.50 的界面库按[官方迁移指南](https://docs.flutter.dev/releas
 
 触发后，Release Drafter 工作流按 `pubspec.yaml` 的版本创建或更新草稿，再用 `scripts/github_release_notes.py` 从 `changelog/<版本>.md` 提取简体中文、繁体中文和英文作为正文，包含直接提交的改动。版本 changelog 仅保留简体中文、繁体中文和英文；App Store 产品描述继续覆盖全部项目语言。运行 `python3 scripts/check_release_notes.py` 核对语言、条目数量及产品描述文件；缺少任一三语日志、产品描述语言或草稿版本不匹配时工作流失败，不将空说明视为成功。语言与平台文案映射见 [多语言维护说明](../docs/localization.md)。
 
+重要功能和关键使用提醒在三语日志中使用短语加粗，GitHub 生成器原样保留 Markdown；Apple 测试说明生成器输出纯文本并去掉加粗标记。只调整当前待发布版本，不批量修改历史版本。
+
 Release Drafter 仅维护草稿。已公开的同版本会在草稿动作前跳过，仅清理旧工作流遗留、正文完全一致且无附件的同版本机器人重复草稿。
 
 ## App Store 上架后同步 GitHub Release
