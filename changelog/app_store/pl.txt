@@ -6,7 +6,7 @@ Akcje, fundusze i ETF-y
 • Wyszukuj akcje, fundusze i ETF-y na różnych rynkach. Zapisuj zakupy i sprzedaż, przeglądaj zyski i straty oddzielnie od dywidend netto i sprawdzaj informacje o podziałach i scaleniach akcji. Historia transakcji i dywidend pozostaje dostępna po zamknięciu pozycji. Zapisuj akcje tej samej spółki na różnych rachunkach i porównuj koszty oraz dywidendy dla każdego z nich.
 
 Kalendarz dochodów
-• Porównuj planowane dywidendy i odsetki z lokat z ręcznie wpisanymi wpływami. Sprawdź średni miesięczny dochód i porównaj te same okresy w różnych latach.
+• Porównuj planowane dywidendy i odsetki z lokat z ręcznie wpisanymi wpływami. Sprawdź średni miesięczny dochód i porównaj te same okresy w różnych latach. Statystyki roczne pokazują udział każdej akcji w dochodzie, zmiany rok do roku i sumy według kont; historia dywidend pokazuje każdy wpływ osobno.
 
 Kryptowaluty · Pro
 • Przeglądaj aktywa spot, futures i głównego tradera Binance przez API tylko do odczytu.

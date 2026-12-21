@@ -6,7 +6,7 @@ Cổ phiếu, chứng chỉ quỹ và ETF
 • Tìm cổ phiếu, chứng chỉ quỹ và ETF trên nhiều thị trường. Ghi lại giao dịch mua bán, xem lãi lỗ riêng với cổ tức sau thuế và theo dõi thông báo chia tách, gộp cổ phiếu. Bạn vẫn có thể xem giao dịch và cổ tức sau khi đóng vị thế. Ghi nhận cùng một cổ phiếu ở nhiều tài khoản và so sánh chi phí, cổ tức theo tài khoản.
 
 Lịch thu nhập
-• Đối chiếu cổ tức và lãi tiền gửi có kỳ hạn dự kiến với số tiền thực nhận do bạn tự nhập. Xem thu nhập bình quân tháng và so sánh cùng kỳ qua các năm.
+• Đối chiếu cổ tức và lãi tiền gửi có kỳ hạn dự kiến với số tiền thực nhận do bạn tự nhập. Xem thu nhập bình quân tháng và so sánh cùng kỳ qua các năm. Thống kê năm hiển thị tỷ trọng thu nhập của từng cổ phiếu, thay đổi so với cùng kỳ và tổng theo tài khoản; lịch sử cổ tức hiển thị từng khoản nhận.
 
 Tiền mã hóa · Pro
 • Xem tài sản giao ngay, hợp đồng tương lai và nhà giao dịch dẫn dắt trên Binance qua API chỉ đọc.

@@ -6,7 +6,7 @@ Aktier, fonder och ETF:er
 • Sök efter aktier, fonder och ETF:er på flera marknader. Registrera köp och försäljningar, se vinster och förluster separat från nettoutdelningar och följ aktiesplittar och sammanläggningar. Du kan se affärer och utdelningar även efter att du sålt hela innehavet. Registrera samma aktie på flera konton och jämför kostnader och utdelningar per konto.
 
 Inkomstkalender
-• Jämför väntade utdelningar och räntor på fasträntekonton med beloppen du registrerar manuellt. Se snittet per månad och jämför samma period olika år.
+• Jämför väntade utdelningar och räntor på fasträntekonton med beloppen du registrerar manuellt. Se snittet per månad och jämför samma period olika år. Årsstatistiken visar varje akties andel av inkomsten, förändringar jämfört med föregående år och summor per konto; utdelningshistoriken visar varje inbetalning.
 
 Krypto · Pro
 • Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet.

@@ -6,7 +6,7 @@ Hisseler, fonlar ve ETF’ler
 • Farklı piyasalarda hisse, fon ve ETF arayın. Alım satımları kaydedin, kâr ve zararı net temettülerden ayrı inceleyin. Hisse bölünmelerini ve birleştirmelerini takip edin. Pozisyonu kapattıktan sonra da işlem ve temettü geçmişini görebilirsiniz. Aynı hisseyi farklı hesaplarda kaydedin ve maliyetleri ve temettüleri hesap bazında karşılaştırın.
 
 Gelir takvimi
-• Beklenen temettüleri ve vadeli mevduat faizlerini elle kaydettiğiniz ödemelerle karşılaştırın. Aylık ortalamayı görün ve farklı yılların aynı dönemlerini karşılaştırın.
+• Beklenen temettüleri ve vadeli mevduat faizlerini elle kaydettiğiniz ödemelerle karşılaştırın. Aylık ortalamayı görün ve farklı yılların aynı dönemlerini karşılaştırın. Yıllık istatistikler her hissenin gelir payını, önceki yıla göre değişimleri ve hesap bazında toplamları gösterir; temettü kayıtları her tahsilatı ayrı ayrı gösterir.
 
 Kripto varlıklar · Pro
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin.
