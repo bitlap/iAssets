@@ -665,7 +665,7 @@ void main() {
           await tap(find.byIcon(Icons.close).last);
           expect(
             tester.getCenter(find.text(L10n.t('incomeDrivers'))).dx,
-            greaterThan(width / 2),
+            lessThan(width / 2),
           );
           await tap(key('annual-kind-IncomeSource.dividend'));
           checkHistory();
@@ -690,13 +690,7 @@ void main() {
         final review = tester.widget<MonthlyIncomeReviewCard>(recap).review;
         expect(review.month, 1);
         if (width >= 840) {
-          expect(tester.getCenter(recap).dx, greaterThan(width / 2));
-          expect(
-            tester.getTopLeft(recap).dy,
-            lessThan(
-              tester.getTopLeft(find.byType(AnnualDividendCard).first).dy,
-            ),
-          );
+          expect(tester.getCenter(recap).dx, lessThan(width / 2));
         } else {
           expect(tester.getTopLeft(recap).dy, greaterThanOrEqualTo(0));
         }

@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/app_filter_dropdown.dart';
+import 'package:assets/widgets/analysis/income_filters.dart';
 import 'package:assets/widgets/common/portfolio_panes.dart';
 import 'package:assets/widgets/analysis/monthly_income_review_card.dart';
 import 'package:assets/widgets/common/monthly_amount_chart.dart';
@@ -102,7 +104,7 @@ void main() {
     expect(reviewFinder, findsOneWidget);
     if (width >= 840) {
       expect(tester.getTopLeft(chartFinder).dy, chartTop);
-      expect(tester.getCenter(reviewFinder).dx, greaterThan(width / 2));
+      expect(tester.getCenter(reviewFinder).dx, lessThan(width / 2));
       expect(
         tester.widget<PortfolioPanes>(find.byType(PortfolioPanes).last).details,
         isNotNull,
@@ -118,5 +120,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MonthlyIncomeReviewCard), findsNothing);
     await capture('annual-after-review');
+    for (final source in [IncomeSource.dividend, IncomeSource.interest]) {
+      await tester.tap(find.byKey(const ValueKey('annual-filters')));
+      await tester.pumpAndSettle();
+      final menu = find.byKey(const ValueKey('annual-source'));
+      if (menu.evaluate().isNotEmpty) {
+        tester.widget<AppFilterDropdown<IncomeSource>>(menu).onChanged(source);
+      } else {
+        await tester.tap(find.byKey(ValueKey('annual-kind-$source')));
+      }
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('annual-filters')));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('incomeDetails')), findsOneWidget);
+      await capture(
+        source == IncomeSource.dividend
+            ? 'annual-dividend-receipts'
+            : 'annual-interest-receipts',
+      );
+    }
   });
 }

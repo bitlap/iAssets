@@ -688,7 +688,7 @@ void main() {
     );
     revealVertically(tester.element(recap));
     await tester.pumpAndSettle();
-    expect(find.text('1月到账明细'), findsOneWidget);
+    expect(find.text(L10n.t('incomeDetails')), findsOneWidget);
     expect(find.text('Bank 2'), findsNothing);
     tester.widget<MonthlyIncomeReviewCard>(recap).onClose!();
     await tester.pumpAndSettle();
@@ -871,9 +871,10 @@ void main() {
       await details(2);
       await top();
       expect(find.text('1月到账明细'), findsNothing);
+      expect(find.text(L10n.t('incomeDetails')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('monthly-bar-0')));
       await tester.pumpAndSettle();
-      expect(find.text('1月到账明细'), findsOneWidget);
+      expect(find.text(L10n.t('incomeDetails')), findsOneWidget);
       expect(find.text(L10n.t('analysisAfterTaxReceived')), findsNothing);
       expect(find.text(L10n.t('dividendReceivedAmount')), findsNothing);
       expect(find.text(L10n.t('analysisDetails')), findsNothing);
@@ -1312,7 +1313,9 @@ void main() {
           );
         }
         checkCenter(
-          find.text(L10n.t('incomeHistory')),
+          find.text(
+            L10n.t(size.width == 1024 ? 'incomeDetails' : 'incomeHistory'),
+          ),
           'profitNoData',
           'analysisCurrentRates',
         );

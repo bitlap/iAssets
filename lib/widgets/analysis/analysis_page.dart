@@ -130,7 +130,7 @@ class AnalysisPageState extends State<AnalysisPage>
         ? null
         : Scrollable.maybeOf(reviewContext)?.position;
     setState(() => _selectedMonth = month);
-    if (month != null && !reveal) return;
+    if (month != null && (!reveal || wide)) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (month == null) {
@@ -1949,7 +1949,7 @@ class AnalysisPageState extends State<AnalysisPage>
           ).replaceAll('{date}', DateFormat.MMMd(L10n.intlLocale).format(today))
         : null;
     final selectedTotal = month == null ? stats.total : stats.monthly[month];
-    // 宽屏把历年趋势固定在月度图下，切换月份时只更新右侧的分析。
+    // 宽屏左栏集中展示复盘与统计分析，右栏只放到账明细列表。
     final inlineHistory = wide && stats.history.isNotEmpty;
     final showDrivers = !error && comparison.comparable;
     final history = <Widget>[
@@ -1968,12 +1968,8 @@ class AnalysisPageState extends State<AnalysisPage>
       _gap(),
       if (stats.history.isNotEmpty) _panel(_historyRows(stats)),
     ];
-    if (inlineHistory) overview.addAll([_gap(), ...history]);
 
-    final detailsTitle = month == null
-        ? L10n.t('incomeDetails')
-        : L10n.t('incomeMonthDetails')
-              .replaceAll('{month}', _monthLabel(month + 1));
+    final detailsTitle = L10n.t('incomeDetails');
     // 所选时段的股息始终按股票分组，先按来源和持仓范围筛选再汇总。
     final showReceipts = !interest;
     final periodReceipts = showReceipts
@@ -2034,69 +2030,55 @@ class AnalysisPageState extends State<AnalysisPage>
         }
       }
     }
-    final content = <Widget>[
+    final reviewWidgets = <Widget>[
       if (review != null) ...[
+        _gap(),
         MonthlyIncomeReviewCard(
           key: _monthlyReviewAnchor,
           review: review,
           onClose: () => _selectReviewMonth(null, wide: wide),
         ),
-        _gap(),
       ],
-      if (all &&
-          showReceipts &&
-          (periodReceipts.isNotEmpty || month != null)) ...[
-        _heading(detailsTitle),
-        _gap(),
-        ...periodReceipts,
-      ],
-      if (!all) ...[
-        _heading(
-          detailsTitle,
-          trailing: inlineHistory
-              ? null
-              : Flexible(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: InkWell(
-                      key: const ValueKey('annual-history'),
-                      onTap: () => _showHistory(stats, through, error),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 44),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                L10n.t('incomeSamePeriod'),
-                                style: TextStyles.body13Bold.copyWith(
-                                  color: AppColors.accent,
-                                ),
-                                textAlign: TextAlign.end,
-                              ),
-                            ),
-                            Icon(
-                              Icons.chevron_right,
-                              size: 18,
-                              color: AppColors.accent,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-        ),
-        if (inlineHistory) _gap(),
-      ],
-      if (dividend && periodReceipts.isNotEmpty) ...[_gap(), ...periodReceipts],
+    ];
+    final driverWidgets = <Widget>[
       if (showDrivers) ...[
         _gap(),
         ..._drivers(comparison, dividend: !interest, interest: !dividend),
       ],
-      if (all && !inlineHistory) ...[_gap(), ...history],
+    ];
+    if (wide) {
+      overview.addAll([
+        ...reviewWidgets,
+        ...driverWidgets,
+        if (inlineHistory) ...[_gap(), ...history],
+      ]);
+    }
+    final content = <Widget>[
+      if (!wide && review != null) ...[...reviewWidgets, _gap()],
+      _heading(
+        detailsTitle,
+        trailing: !all && !inlineHistory
+            ? Flexible(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    key: const ValueKey('annual-history'),
+                    onPressed: () => _showHistory(stats, through, error),
+                    child: Text(
+                      L10n.t('incomeSamePeriod'),
+                      textAlign: TextAlign.end,
+                    ),
+                  ),
+                ),
+              )
+            : null,
+      ),
+      _gap(),
+      if (showReceipts) ...periodReceipts,
       if (interest)
         for (final term in receipts) ...[_termCard(term), _gap(4)],
+      if (!wide) ...driverWidgets,
+      if (all && !wide) ...[_gap(), ...history],
     ];
     return _sections(
       wide,

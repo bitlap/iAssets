@@ -37,13 +37,13 @@ def main():
         '-d', args.device,
     ], root, args.device, output)
     names = [item['name'] for item in captures]
-    expected = {'annual-before-review', 'monthly-review', 'monthly-current-review', 'annual-after-review'}
+    expected = {'annual-before-review', 'monthly-review', 'monthly-current-review', 'annual-after-review', 'annual-dividend-receipts', 'annual-interest-receipts'}
     (output / 'captures.json').write_text(json.dumps(
         {'exitCode': code, 'device': args.device, 'sourceCommit': revision, 'dirtyTrackedFiles': dirty, 'names': names, 'files': [{'path': p.name, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(output.glob('*.png'))]}, indent=2) + '\n')
     if code:
         return code
     if set(names) != expected:
-        raise RuntimeError('月度复盘的四个采集状态不完整')
+        raise RuntimeError('月度复盘的六个采集状态不完整')
     return 0
 
 
