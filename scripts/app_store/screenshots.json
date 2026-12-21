@@ -37,9 +37,9 @@
         "analysis-annual": {
           "title": [
             "年度收入",
-            "按月核对"
+            "看清每股贡献"
           ],
-          "caption": "对比历年同期的股息和定期利息"
+          "caption": "对照收入占比与同比，逐笔股息独立查看"
         },
         "currency": {
           "title": [
@@ -98,9 +98,9 @@
         "analysis-annual": {
           "title": [
             "年度收入",
-            "按月核對"
+            "看清每股貢獻"
           ],
-          "caption": "比較歷年同期的股息和定存利息"
+          "caption": "對照收入佔比與年增率，逐筆股息獨立查看"
         },
         "currency": {
           "title": [
@@ -158,10 +158,10 @@
         },
         "analysis-annual": {
           "title": [
-            "Your income",
-            "by month"
+            "Understand",
+            "your income"
           ],
-          "caption": "Compare dividends and interest year over year."
+          "caption": "Compare income shares and year-over-year changes."
         },
         "currency": {
           "title": [

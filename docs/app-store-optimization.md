@@ -51,7 +51,7 @@
 | 1 | assets | 所有资产，一目了然 | 所有資產，一目瞭然 | All your assets in one place |
 | 2 | analysis-calendar | 股息和利息，何时到账 | 股息和利息，何時入帳 | Dividends and interest, by date |
 | 3 | stocks | 每笔买卖，盈亏清晰 | 每筆買賣，損益清楚 | Track trades and returns |
-| 4 | analysis-annual | 年度收入，按月核对 | 年度收入，按月核對 | Your income by month |
+| 4 | analysis-annual | 年度收入，看清每股贡献 | 年度收入，看清每股貢獻 | Understand your income |
 | 5 | currency | 汇率变化，影响多少 | 匯率變化，影響多少 | See your currency mix |
 | 6 | reminders | 定期存款，到期前提醒 | 定期存款，到期前提醒 | Get a reminder before maturity |
 | 7 | analysis-holdings | 持仓集中度，一目了然 | 持倉集中度，一目瞭然 | See your largest holdings |
