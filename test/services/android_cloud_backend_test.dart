@@ -108,8 +108,9 @@ void main() {
           bodies['new'] = fresh;
           return json({'id': 'new'});
         }
-        if (request.url.queryParameters['alt'] == 'media')
+        if (request.url.queryParameters['alt'] == 'media') {
           return http.Response(bodies[id]!, 200);
+        }
         return json({
           'files': [
             for (final e in bodies.entries)
