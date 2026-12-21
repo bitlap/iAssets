@@ -253,7 +253,7 @@ class _AnnualDividendCardState extends State<AnnualDividendCard> {
   }
 
   Widget _line(String label, String value, {bool sensitive = true}) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
+    padding: const EdgeInsets.symmetric(vertical: 2),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 12,

@@ -53,7 +53,7 @@ void main() {
               theme: AppTheme.data(mode),
               home: Scaffold(
                 body: SingleChildScrollView(
-                  child: MonthlyIncomeReviewCard(review: r),
+                  child: MonthlyIncomeReviewCard(review: r, onClose: () {}),
                 ),
               ),
             ),

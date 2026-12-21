@@ -2063,10 +2063,15 @@ class AnalysisPageState extends State<AnalysisPage>
     }
     final content = <Widget>[
       if (!wide) ...[
-        ...reviewWidgets,
-        ...driverWidgets,
-        if (all) ...[_gap(), ...history],
-        _gap(),
+        // _sections already separates the overview from this first section.
+        if (review != null) ...reviewWidgets.skip(1),
+        if (showDrivers) ...driverWidgets.skip(review == null ? 1 : 0),
+        if (all && stats.history.isNotEmpty) ...[
+          if (review != null || showDrivers) _gap(),
+          ...history,
+        ],
+        if (review != null || showDrivers || (all && stats.history.isNotEmpty))
+          _gap(),
       ],
       _heading(
         detailsTitle,
@@ -2076,6 +2081,11 @@ class AnalysisPageState extends State<AnalysisPage>
                   alignment: AlignmentDirectional.centerEnd,
                   child: TextButton(
                     key: const ValueKey('annual-history'),
+                    style: TextButton.styleFrom(
+                      textStyle: TextStyles.body13Bold,
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(44, 44),
+                    ),
                     onPressed: () => _showHistory(stats, through, error),
                     child: Text(
                       L10n.t('incomeSamePeriod'),
@@ -2291,6 +2301,11 @@ class AnalysisPageState extends State<AnalysisPage>
                 alignment: AlignmentDirectional.centerEnd,
                 child: TextButton(
                   key: const ValueKey('monthly-review-toggle'),
+                  style: TextButton.styleFrom(
+                    textStyle: TextStyles.body13Bold,
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(44, 44),
+                  ),
                   onPressed: () => _selectReviewMonth(
                     month != null
                         ? null

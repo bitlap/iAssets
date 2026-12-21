@@ -32,7 +32,7 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
     Widget detail(String label, String value) => Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: Text(label, style: TextStyles.caption)),
+        Expanded(child: Text(label, style: TextStyles.body13Grey)),
         const SizedBox(width: 8),
         Expanded(
           child: Align(
@@ -50,7 +50,7 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
     Widget change(String label, double? value) => Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 4,
+        spacing: 2,
         children: [
           Text(label, style: TextStyles.caption),
           SensitiveText(
@@ -77,41 +77,55 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 10,
+        spacing: AppLayout.sectionGap,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Text(
-                  L10n.t('monthlyReviewTitle').replaceAll('{month}', month),
-                  style: TextStyles.body13Bold,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppLayout.listItemGap,
+                  children: [
+                    Text(
+                      L10n.t('monthlyReviewTitle').replaceAll('{month}', month),
+                      style: TextStyles.body13Bold,
+                    ),
+                    if (review.current)
+                      Text(
+                        L10n.t('incomeThrough').replaceAll(
+                          '{date}',
+                          DateFormat.MMMd(L10n.intlLocale).format(review.today),
+                        ),
+                        style: TextStyles.caption,
+                      ),
+                    SensitiveText(
+                      review.total.missing > 0 && review.total.counted == 0
+                          ? '—'
+                          : CurrencyUtil.formatMoney(
+                              review.total.amount,
+                              review.currency,
+                            ),
+                      style: TextStyles.headline.copyWith(
+                        color: AppColors.warningText,
+                      ),
+                      fitWidth: true,
+                    ),
+                  ],
                 ),
               ),
               if (onClose != null)
                 IconButton(
                   onPressed: onClose,
                   tooltip: L10n.t('incomeFullYear'),
+                  style: IconButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(44, 44),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   icon: const Icon(Icons.close, size: 18),
                 ),
             ],
-          ),
-          if (review.current)
-            Text(
-              L10n.t('incomeThrough').replaceAll(
-                '{date}',
-                DateFormat.MMMd(L10n.intlLocale).format(review.today),
-              ),
-              style: TextStyles.caption,
-            ),
-          SensitiveText(
-            review.total.missing > 0 && review.total.counted == 0
-                ? '—'
-                : CurrencyUtil.formatMoney(
-                    review.total.amount,
-                    review.currency,
-                  ),
-            style: TextStyles.valueLarge.copyWith(color: AppColors.warningText),
-            fitWidth: true,
           ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,25 +135,36 @@ class MonthlyIncomeReviewCard extends StatelessWidget {
               change(L10n.t('incomeYoY'), review.yearChange),
             ],
           ),
-          const Divider(height: 1),
-          detail(
-            L10n.t('priorPeriod'),
-            hasBaseline
-                ? CurrencyUtil.formatMoney(baseline.amount, review.currency)
-                : '—',
-          ),
-          detail(
-            L10n.t('incomeYoYChange'),
-            hasChange
-                ? '${delta > 0 ? '+' : ''}${CurrencyUtil.formatMoney(delta, review.currency)}'
-                : '—',
+          const AppDivider(height: 1),
+          Column(
+            spacing: AppLayout.listItemGap,
+            children: [
+              detail(
+                L10n.t('priorPeriod'),
+                hasBaseline
+                    ? CurrencyUtil.formatMoney(baseline.amount, review.currency)
+                    : '—',
+              ),
+              detail(
+                L10n.t('incomeYoYChange'),
+                hasChange
+                    ? '${delta > 0 ? '+' : ''}${CurrencyUtil.formatMoney(delta, review.currency)}'
+                    : '—',
+              ),
+            ],
           ),
           if (driver != null) ...[
-            const Divider(height: 1),
-            Text(L10n.t('incomeMonthlyDriver'), style: TextStyles.caption),
-            SensitiveText(
-              '${driver.name}  ${driver.amount > 0 ? '+' : ''}${CurrencyUtil.formatMoney(driver.amount, review.currency)}',
-              style: TextStyles.body13,
+            const AppDivider(height: 1),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppLayout.listItemGap,
+              children: [
+                Text(L10n.t('incomeMonthlyDriver'), style: TextStyles.caption),
+                SensitiveText(
+                  '${driver.name}  ${driver.amount > 0 ? '+' : ''}${CurrencyUtil.formatMoney(driver.amount, review.currency)}',
+                  style: TextStyles.body13,
+                ),
+              ],
             ),
           ],
           if (!review.complete || review.total.missing > 0)
