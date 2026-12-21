@@ -5,6 +5,7 @@ import 'package:assets/widgets/common/currency_selector.dart';
 import 'dart:io';
 
 import 'package:assets/l10n/l10n.dart';
+import 'package:assets/l10n/android_strings.dart';
 import 'package:assets/config/asset_config.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/models/calculator_models.dart';
@@ -34,7 +35,10 @@ void main() {
 
   test('literal translation calls never refer to missing keys', () {
     final pattern = RegExp(r'''L10n\.t\(['"]([^'"\$]+)['"]\)''');
-    final catalog = L10n.translations[L10n.langEn]!;
+    final catalog = {
+      ...L10n.translations[L10n.langEn]!,
+      ...androidTranslations[L10n.langEn]!,
+    };
     for (final file in Directory(
       'lib',
     ).listSync(recursive: true).whereType<File>()) {
@@ -49,6 +53,32 @@ void main() {
         );
       }
     }
+  });
+
+  test('Android catalogs preserve keys, arguments and English fallback', () {
+    final english = androidTranslations[L10n.langEn]!;
+    final arguments = RegExp(r'\{\w+\}');
+    for (final language in L10n.languages.keys) {
+      final table = androidTranslations[language];
+      if (table != null) {
+        expect(table.keys, unorderedEquals(english.keys), reason: language);
+      }
+      for (final entry in english.entries) {
+        final text = androidText(language, entry.key, entry.key)!;
+        expect(text.trim(), isNotEmpty, reason: '$language/${entry.key}');
+        expect(
+          arguments.allMatches(text).map((m) => m.group(0)),
+          unorderedEquals(
+            arguments.allMatches(entry.value).map((m) => m.group(0)),
+          ),
+          reason: '$language/${entry.key}',
+        );
+        if (table == null) expect(text, entry.value, reason: language);
+      }
+    }
+    expect(androidText('zh', 'internalPro', 'internalPro'), '内测 Pro');
+    expect(androidText('zh_Hant', 'internalPro', 'internalPro'), '內測 Pro');
+    expect(androidText('en', 'unknownKey', 'unchanged'), isNull);
   });
 
   test('all catalogs have every key and preserve dynamic arguments', () {

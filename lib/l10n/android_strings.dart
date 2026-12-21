@@ -1,15 +1,14 @@
 /// 平台专用文案，其他语言回退英文，避免错误声称 Apple 购买或凭证同步。
 String? androidText(String language, String key, String original) {
-  final table = switch (language) {
-    'zh' => _zh,
-    'zh_Hant' => _hant,
-    _ => _en,
-  };
+  final table = androidTranslations[language] ?? androidTranslations['en']!;
   return table[key] ??
       (original.contains('iCloud')
           ? original.replaceAll('iCloud', 'Google Drive')
           : null);
 }
+
+/// Android 平台覆盖与专用键；其余语言明确回退英文。
+const androidTranslations = {'en': _en, 'zh': _zh, 'zh_Hant': _hant};
 
 const _en = {
   'internalPro': 'Test Pro',
