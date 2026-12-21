@@ -139,10 +139,18 @@ def product(root, prefix, text):
     <div class="workflow-grid">{workflow}</div>
     <div class="workflow-foot"><p class="preview-note">{text['workflow.preview']}</p><p class="device-note">{text['workflow.devices']}</p></div>
   </section>
+  <section class="tablet-feature" aria-labelledby="ipad-title">
+    <svg class="ipad-icon" viewBox="0 0 80 64" aria-hidden="true"><rect x="2" y="2" width="76" height="60" rx="8"/><path d="M9 10H71V54H9Z M35 10V54 M15 19H28 M15 27H28 M42 19H64 M42 27H64 M42 35H60"/></svg>
+    <div><div class="eyebrow">iPad</div><h2 id="ipad-title">{text['ipad.title']}</h2><p>{text['ipad.info']}</p></div>
+    <a class="ipad-feature-link" href="{REPO}/blob/master/docs/images/ipad-air-13/{prefix}-light-analysis-annual.webp">{text['ipad.preview']} ↗</a>
+  </section>
   <section class="tour"><h2>{text['tour']}</h2>
     <div class="showcase">{features}</div>
   </section>
-  <section class="closing"><div class="closing-downloads">{download}{ios_test}{android}</div><small>{text['availability']}</small></section>'''
+  <section class="closing"><div class="closing-platforms">
+    <div class="closing-platform"><h3>iOS <span>iPhone · iPad</span></h3><div class="closing-downloads">{download}{ios_test}</div></div>
+    <div class="closing-platform"><h3>Android <span class="badge">{text['beta']}</span></h3><div class="closing-downloads">{android}</div><small>{text['android.store.pending']}</small></div>
+    </div><small>{text['availability']}</small></section>'''
 
 
 def build(base):

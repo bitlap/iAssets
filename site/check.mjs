@@ -108,7 +108,7 @@ async function checkDownloads() {
     const links = await page.locator('.android-download').evaluateAll(nodes => nodes.map(a => a.href));
     assert.deepEqual(links, Array(2).fill(scenario === 'available' || scenario === 'blocked-storage'
       ? url : `${repo}/actions/workflows/android.yml?query=branch%3Amaster`));
-    assert.ok(await page.locator('.badge').isVisible());
+    assert.ok(await page.locator('.hero .badge').isVisible());
     if (scenario === 'available') {
       await page.locator('[data-platform=android]').click();
       await page.locator('nav a[lang="zh-Hant"]').click();
@@ -165,6 +165,14 @@ try {
     const sections = page.locator('summary');
     const scenes = ['stocks','analysis-annual','analysis-holdings','analysis-calendar','assets','currency','reminders','crypto'];
     const prefix = {en:'en','zh-Hans':'zh','zh-Hant':'zh-hant'}[code];
+    const platformGroups = page.locator('.closing-platform');
+    assert.equal(await platformGroups.count(), 2);
+    assert.deepEqual(await platformGroups.nth(0).locator('a').evaluateAll(nodes => nodes.map(a => a.href)),
+      ['https://apps.apple.com/app/id6790114856', 'https://testflight.apple.com/join/ZwARcf86']);
+    assert.equal(await platformGroups.nth(1).locator('.android-download').count(), 1);
+    assert.equal(await platformGroups.nth(1).locator('.ios-test').count(), 0);
+    assert.equal(await page.locator('.ipad-feature-link').getAttribute('href'),
+      `https://github.com/bitlap/iAssets/blob/master/docs/images/ipad-air-13/${prefix}-light-analysis-annual.webp`);
     assert.equal(await sections.count(), scenes.length);
     await page.locator('[data-platform=ios]').click();
     assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-analysis-annual.webp');
@@ -204,6 +212,11 @@ try {
       await page.screenshot({path:dir+'/'+(lang.slice(0,-1)||'en')+'-'+width+'-'+platform+'.png', fullPage:true});
       await page.evaluate(() => scrollTo(0,0));
       await page.screenshot({path:dir+'/'+(lang.slice(0,-1)||'en')+'-'+width+'-'+platform+'-hero.png'});
+      if (platform === 'android' && [390,1280].includes(width)) {
+        for (const [selector, label] of [['.closing','downloads'],['.tablet-feature','ipad']]) {
+          await page.locator(selector).screenshot({path:`${dir}/${lang.slice(0,-1)||'en'}-${width}-${label}.png`});
+        }
+      }
       }
     }
     await page.locator('footer a').last().click();

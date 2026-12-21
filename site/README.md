@@ -52,6 +52,8 @@ bash site/check.sh
 
 iOS 卡片同时提供 App Store 正式版和 [TestFlight 测试版](https://testflight.apple.com/join/ZwARcf86)，页尾及双语 README 也保留测试入口。Android 当前只有测试版入口，下载卡片明确提示“正式版准备中，暂未上线”。窄屏下 iOS 两个按钮自动换行，测试入口使用次级样式，与正式商店入口区分。
 
+页尾下载区分别用 iOS 与 Android 卡片分组，按钮归属在各自平台标题下，手机改为纵排。独立的 iPad 特性区说明分析与到账明细分栏、股息详情在右侧显示，并提供对应语言的大屏布局截图链接；平板截图不内嵌展示。
+
 `platform.mjs` 匿名查询 GitHub 公开 Release，按发布时间选取含匹配版本 internal APK 的主版本 Release，首尾按钮均指向实际最新 APK，并展示版本与构建号。排除草稿、独立测试标签、版本不符和非仓库下载地址。结果缓存五分钟，请求六秒超时；无公开 APK 时显示 CI 入口，失败时保留发布说明与 CI 入口。不把私有草稿或当前 master 当成公开下载。主版本正式发布后 Android 仍为测试版。
 
 浏览器向 GitHub 请求公开版本元数据，不发送 App 内资产或账户数据，此请求无需登录。无 JavaScript 时 App Store、CI 与发布说明仍可访问。`test_platform.mjs` 检查公开版本筛选和下载地址，浏览器检查使用模拟响应，不依赖 GitHub 网络或额度。Android 截图与清单也会触发官网工作流，并纳入部署内容回读。
