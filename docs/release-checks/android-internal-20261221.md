@@ -20,4 +20,8 @@
 | 构建问题 | AGP 默认关闭 flavor 的自定义资源生成，首次内测打包失败；显式启用 `resValues` 后重新编译并完成原生测试。保留首轮失败日志。 |
 | 首轮 master | PR #204 已合并为 `42c619179e2459594a9dd925843695cd0f027ecb`。[Android CI](https://github.com/bitlap/iAssets/actions/runs/50775370241)通过并生成 `iAssets-Android-internal-Pro-4`；官网通过。全量 Flutter CI 为 1252 项通过、1 项失败：原有翻译键扫描仅检查共享目录，漏计 Android 平台专用键 `internalPro`。 |
 | 翻译检查修复 | 导出 Android 平台文案注册表，静态键检查合并共享和平台英文键；新增平台三语键、动态参数及其他语言英文回退检查。保持原有共享 31 种语言的严格校验，未通过跳过断言掩盖缺失。14 项翻译测试本地通过，见 `internal-l10n-fix.log`。 |
+| 首轮产物回读 | 实际下载 Actions 产物 #17426304860，ZIP SHA-256 为 `3172f786878f8a32007c6a11bc8ac13d83b91b57849e324ae67fc75d7cd938f3`；APK 为 `3.3.0-internal`（100004），源码 `42c619179e2459594a9dd925843695cd0f027ecb`，APK SHA-256 为 `6c99501cbc037afc780b2e45abe7637b5148984c1f1897206278e66eed5e102b`。校验文件与实际 APK 一致，apksigner 验证通过；专用 API 36 ARM 模拟器直接安装、冷启动成功，显示 Test Pro。见 `output/android-internal-ci-first/`，此为首轮历史包。 |
+| 修复后 master | PR #205 合并为 `aabbaf545672ba02252476c17e64366dc2362a9f`。[Flutter CI](https://github.com/bitlap/iAssets/actions/runs/50777953397)全量 1254 项及格式／静态分析通过。[Android 任务](https://github.com/bitlap/iAssets/actions/runs/50777953436)首试商店配置原生测试通过，启动内测用例时 ADB 设备离线，尚未运行内测断言；已仅重跑失败任务，保留首次失败。 |
+| 构建 100006 | 上述 Android 任务第二次通过，产物 #17430290074，APK SHA-256 为 `49c5f0676b1c2d6bf94ef8ee180a249d53bb1b2c5acb5817c803c0f4a3a8c07f`。实际下载 ZIP 及 APK 校验一致、签名有效；从 100004 覆盖安装被拒绝。两包证书不同，CI 日志确认 `~/.android/debug.keystore` 不存在、缓存未保存。此问题不能归为正常缓存过期，修复前不将此包作为最终交付。 |
+| 签名缓存修复 | Gradle 显式读取 `IASSETS_ANDROID_DEBUG_KEYSTORE`，CI 在确定路径生成或恢复独立调试证书，并在测试前保存缓存。出包先验证 APK 签名，再与所选 keystore 导出的公开证书比较 SHA-256；不一致则停止。仅公开证书摘要进入证据，不导出私钥。原生 Gradle signingReport 本地通过，见 `explicit-debug-signing.log`。 |
 | 待完成 | 修复提交的 master CI、最终 APK 下载与独立核验待完成；Google Drive 云端配置及真实 Google Play 购买仍待接通，测试 APK 禁用云同步开关。 |
