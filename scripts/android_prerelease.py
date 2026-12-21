@@ -107,6 +107,20 @@ def ensure_tag(tag, sha):
         raise ValueError('Conflicting tag; existing tags are never moved')
 
 
+def find_release(tag):
+    matches = []
+    page = 1
+    while True:
+        releases = api(f'/releases?per_page=100&page={page}')
+        matches.extend(release for release in releases if release['tag_name'] == tag)
+        if len(releases) < 100:
+            break
+        page += 1
+    if len(matches) > 1:
+        raise ValueError('Duplicate releases for tag; preserve them for review')
+    return matches[0] if matches else None
+
+
 def publish(run, evidence, files, hashes):
     version, build = evidence['version'], evidence['build']
     tag = f'android-test-{version.removesuffix("-internal")}-{build}'
@@ -116,11 +130,10 @@ def publish(run, evidence, files, hashes):
     body += (ROOT / 'changelog/android-test.md').read_text().strip()
     body += f'\n\n[Source / 源码](https://github.com/{REPO}/commit/{run["head_sha"]}) · [CI]({run["html_url"]}) · [Evidence]({base}evidence.json)\n'
     ensure_tag(tag, run['head_sha'])
-    release = api('/releases/tags/' + tag)
+    release = find_release(tag)
     if release is None:
-        api('/releases', 'POST', {'tag_name': tag, 'target_commitish': run['head_sha'],
+        release = api('/releases', 'POST', {'tag_name': tag, 'target_commitish': run['head_sha'],
             'name': title, 'body': body, 'draft': True, 'prerelease': True, 'make_latest': 'false'})
-        release = api('/releases/tags/' + tag)
     if release['name'] != title or release['body'] != body or release['prerelease'] is not True:
         raise ValueError('Conflicting release; preserve existing content for review')
     assets = release['assets']
@@ -136,12 +149,12 @@ def publish(run, evidence, files, hashes):
             api(url, 'POST', path.read_bytes(), raw=True)
         elif asset.get('digest') != 'sha256:' + hashes[name] or asset['size'] != path.stat().st_size or asset['state'] != 'uploaded':
             raise ValueError('Conflicting asset; attachments are never overwritten')
-    release = api('/releases/tags/' + tag)
+    release = api('/releases/' + str(release['id']))
     if {a['name']: a.get('digest') for a in release['assets']} != {n: 'sha256:' + h for n, h in hashes.items()}:
         raise ValueError('Uploaded assets failed independent metadata verification')
     if release['draft']:
         api('/releases/' + str(release['id']), 'PATCH', {'draft': False, 'prerelease': True, 'make_latest': 'false'})
-    release = api('/releases/tags/' + tag)
+    release = api('/releases/' + str(release['id']))
     latest = api('/releases/latest')
     if release['draft'] or not release['prerelease'] or release['body'] != body or (latest and latest['id'] == release['id']):
         raise ValueError('Public prerelease or Latest verification failed')
