@@ -18,4 +18,6 @@
 | 文档与官网 | README 中英文主介绍、下载入口、平台区别及 docs 索引／同步／数字币／Pro／首次使用／发布测试说明已补齐，三语隐私页说明独立内测权益。官网本地 6 页、24 布局、96 次功能切换通过。见 `internal-website-check.log`。 |
 | 仓库简介 | 已在 GitHub 网页保存 iPhone／iPad／Android 手机和平板说明，新增 android 与 android-app 主题，保留官网和原有主题。 |
 | 构建问题 | AGP 默认关闭 flavor 的自定义资源生成，首次内测打包失败；显式启用 `resValues` 后重新编译并完成原生测试。保留首轮失败日志。 |
-| 待完成 | master 合并、CI APK 生成／下载与独立核验尚未执行；Google Drive 云端配置及真实 Google Play 购买仍待接通，测试 APK 禁用云同步开关。 |
+| 首轮 master | PR #204 已合并为 `42c619179e2459594a9dd925843695cd0f027ecb`。[Android CI](https://github.com/bitlap/iAssets/actions/runs/50775370241)通过并生成 `iAssets-Android-internal-Pro-4`；官网通过。全量 Flutter CI 为 1252 项通过、1 项失败：原有翻译键扫描仅检查共享目录，漏计 Android 平台专用键 `internalPro`。 |
+| 翻译检查修复 | 导出 Android 平台文案注册表，静态键检查合并共享和平台英文键；新增平台三语键、动态参数及其他语言英文回退检查。保持原有共享 31 种语言的严格校验，未通过跳过断言掩盖缺失。14 项翻译测试本地通过，见 `internal-l10n-fix.log`。 |
+| 待完成 | 修复提交的 master CI、最终 APK 下载与独立核验待完成；Google Drive 云端配置及真实 Google Play 购买仍待接通，测试 APK 禁用云同步开关。 |
