@@ -32,3 +32,5 @@
 | 每小时任务 | 已通过 Codex 工具更新原任务 `71e81b42-d1a9-42e7-b500-e9a5672d50f2`，回读仍 ACTIVE、每小时频率和当前会话不变。任务保留实际 Apple 归档主说明，并允许经独立核验的同版本 Android 测试 APK；不将其误判为未知附件。 |
 
 3.3.0 草稿和其中的 APK 尚未公开，日常测试使用 [Android CI 产物](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster)。正式发布仍须遵循 App Store 上架核对规则，不能用当前 master 或 Android 构建替换 Apple 实际归档。
+
+后续用户明确：Android 目前无论置于草稿还是正式 Release 都是测试版。生成器在两种状态及尚未附包状态均保留三语测试标识，公开下载按钮标注 Android 测试 APK；公开分发只改变可见性，不改变 APK 的测试性质。APK 本身及草稿／正式状态不因此变更。
