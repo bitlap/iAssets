@@ -2,7 +2,14 @@
 <h1 align="center">iAssets</h1>
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center">Track holdings, income and assets across currencies.</p>
-<p align="center"><a href="https://bitlap.org/iAssets/">Website</a> · <a href="docs/README.md">Docs</a> · <a href="https://github.com/bitlap/iAssets/releases">Releases</a> · <a href="https://github.com/bitlap/iAssets/issues">Feedback</a></p>
+<p align="center">
+  <a href="https://bitlap.org/iAssets/">Website</a> ·
+  <a href="https://apps.apple.com/us/app/iassets/id6790114856">Download on the App Store</a> ·
+  <a href="https://testflight.apple.com/join/ZwARcf86">iOS TestFlight beta</a> ·
+  <a href="https://github.com/bitlap/iAssets/releases">Android test APK</a> ·
+  <a href="changelog/3.3.0.md#english">3.3.0 beta notes</a> ·
+  <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
+</p>
 <p align="center">
   <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=Release" alt="Latest GitHub release"></a>
   <a href="#use-and-develop"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="Requires iOS 16 or later"></a>
@@ -12,11 +19,6 @@
 </p>
 
 iAssets is an open-source asset tracker for iPhone, iPad, and Android phones and tablets. See stocks, dividends, deposits and assets across currencies in one place.
-
-| Platform | Store version | Beta |
-| --- | --- | --- |
-| iOS / iPadOS | [App Store](https://apps.apple.com/app/id6790114856) | [TestFlight](https://testflight.apple.com/join/ZwARcf86) |
-| Android | Coming soon | [Get beta](https://github.com/bitlap/iAssets/releases) |
 
 Beta testing requires no purchase. Android is not on Google Play yet; the App Store version is available outside mainland China.
 
@@ -36,17 +38,25 @@ Beta previews with sample data. Select an image to enlarge it.
 
 ### iPhone
 
-| Asset overview | Multiple accounts | Annual income |
+| All assets in one currency | Plan dividends and interest | Track trades and returns |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="Asset overview">](docs/images/iphone-17-pro/en-light-assets.webp) | [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Multiple accounts">](docs/images/iphone-17-pro/en-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Annual income">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) |
+| [<img src="docs/images/iphone-17-pro/en-light-assets.webp" width="220" alt="Assets by bank, wallet and securities firm, totaled in one currency">](docs/images/iphone-17-pro/en-light-assets.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-calendar.webp" width="220" alt="Plan dividends and interest">](docs/images/iphone-17-pro/en-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/en-light-stocks.webp" width="220" alt="Track trades and returns">](docs/images/iphone-17-pro/en-light-stocks.webp) |
+
+| Compare income contributions | See your largest holdings | Read-only Binance balances |
+| --- | --- | --- |
+| [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Compare income contributions">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-holdings.webp" width="220" alt="See your largest holdings">](docs/images/iphone-17-pro/en-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Read-only Binance balances">](docs/images/iphone-17-pro/en-light-crypto.webp) |
 
 [iPad screenshots](docs/images/ipad-air-13/en-light-analysis-annual.webp) · [More iPhone screenshots](docs/images/iphone-17-pro)
 
 ### Android · Beta
 
-| Asset overview | Multiple accounts | Annual income |
+| All assets in one currency | Plan dividends and interest | Track trades and returns |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/en-light-assets.png" width="220" alt="Asset overview">](docs/images/android-beta/phone/en-light-assets.png) | [<img src="docs/images/android-beta/phone/en-light-stocks.png" width="220" alt="Multiple accounts">](docs/images/android-beta/phone/en-light-stocks.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-annual.png" width="220" alt="Annual income">](docs/images/android-beta/phone/en-light-analysis-annual.png) |
+| [<img src="docs/images/android-beta/phone/en-light-assets.png" width="220" alt="Assets by bank, wallet and securities firm, totaled in one currency">](docs/images/android-beta/phone/en-light-assets.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-calendar.png" width="220" alt="Plan dividends and interest">](docs/images/android-beta/phone/en-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/en-light-stocks.png" width="220" alt="Track trades and returns">](docs/images/android-beta/phone/en-light-stocks.png) |
+
+| Compare income contributions | See your largest holdings | Read-only Binance balances |
+| --- | --- | --- |
+| [<img src="docs/images/android-beta/phone/en-light-analysis-annual.png" width="220" alt="Compare income contributions">](docs/images/android-beta/phone/en-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-holdings.png" width="220" alt="See your largest holdings">](docs/images/android-beta/phone/en-light-analysis-holdings.png) | [<img src="docs/images/android-beta/phone/en-light-crypto.png" width="220" alt="Read-only Binance balances">](docs/images/android-beta/phone/en-light-crypto.png) |
 
 [Tablet screenshot](docs/images/android-beta/tablet/en-light-analysis-annual.png) · [More Android screenshots](docs/images/android-beta/phone)
 

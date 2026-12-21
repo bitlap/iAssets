@@ -2,7 +2,15 @@
 <h1 align="center">iAssets</h1>
 <p align="center">简体中文 · <a href="README.md">English</a></p>
 <p align="center">看持仓，记股息，汇总多币种资产。</p>
-<p align="center"><a href="https://bitlap.org/iAssets/zh-hans/">官网</a> · <a href="docs/README.md">文档</a> · <a href="https://github.com/bitlap/iAssets/releases">版本说明</a> · <a href="https://github.com/bitlap/iAssets/issues">反馈</a></p>
+<p align="center">
+  <a href="https://bitlap.org/iAssets/zh-hans/">官网</a> ·
+  <a href="https://apps.apple.com/us/app/iassets/id6790114856">App Store 下载</a> ·
+  <a href="https://testflight.apple.com/join/ZwARcf86">iOS TestFlight 测试版</a> ·
+  <a href="https://github.com/bitlap/iAssets/releases">Android 内测 APK</a> ·
+  <a href="changelog/3.3.0.md">3.3.0 内测更新日志</a> ·
+  <a href="docs/README.md">使用与开发文档</a> ·
+  <a href="https://github.com/bitlap/iAssets/issues">反馈</a>
+</p>
 <p align="center">
   <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="GitHub 最新正式版本"></a>
   <a href="#使用与开发"><img src="https://img.shields.io/badge/iOS-16%2B-000000.svg" alt="最低支持 iOS 16"></a>
@@ -12,11 +20,6 @@
 </p>
 
 iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理 App，集中查看股票、股息、存款与多币种资产。
-
-| 平台 | 正式版 | 测试版 |
-| --- | --- | --- |
-| iOS / iPadOS | [App Store](https://apps.apple.com/app/id6790114856) | [TestFlight](https://testflight.apple.com/join/ZwARcf86) |
-| Android | 准备中 | [获取测试版](https://github.com/bitlap/iAssets/releases) |
 
 测试版无需购买。Android 尚未上架 Google Play；App Store 正式版在中国大陆以外地区提供。
 
@@ -36,17 +39,25 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 
 ### iPhone
 
-| 资产总览 | 多账户持仓 | 年度收入 |
+| 汇总多币种资产 | 查看股息和利息日程 | 记录股票买卖与盈亏 |
 | --- | --- | --- |
-| [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="资产总览">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="多账户持仓">](docs/images/iphone-17-pro/zh-light-stocks.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="年度收入">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) |
+| [<img src="docs/images/iphone-17-pro/zh-light-assets.webp" width="220" alt="多币种资产汇总及每笔资产的银行、钱包或证券标识">](docs/images/iphone-17-pro/zh-light-assets.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-calendar.webp" width="220" alt="查看股息和利息日程">](docs/images/iphone-17-pro/zh-light-analysis-calendar.webp) | [<img src="docs/images/iphone-17-pro/zh-light-stocks.webp" width="220" alt="记录股票买卖与盈亏">](docs/images/iphone-17-pro/zh-light-stocks.webp) |
+
+| 查看年度收入贡献 | 看清持仓集中度 | 只读查看币安资产 |
+| --- | --- | --- |
+| [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="查看年度收入贡献">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-holdings.webp" width="220" alt="看清持仓集中度">](docs/images/iphone-17-pro/zh-light-analysis-holdings.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
 
 [iPad 展示图](docs/images/ipad-air-13/zh-light-analysis-annual.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
 
 ### Android（测试版）
 
-| 资产总览 | 多账户持仓 | 年度收入 |
+| 汇总多币种资产 | 查看股息和利息日程 | 记录股票买卖与盈亏 |
 | --- | --- | --- |
-| [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="资产总览">](docs/images/android-beta/phone/zh-light-assets.png) | [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="多账户持仓">](docs/images/android-beta/phone/zh-light-stocks.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="年度收入">](docs/images/android-beta/phone/zh-light-analysis-annual.png) |
+| [<img src="docs/images/android-beta/phone/zh-light-assets.png" width="220" alt="多币种资产汇总及每笔资产的银行、钱包或证券标识">](docs/images/android-beta/phone/zh-light-assets.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-calendar.png" width="220" alt="查看股息和利息日程">](docs/images/android-beta/phone/zh-light-analysis-calendar.png) | [<img src="docs/images/android-beta/phone/zh-light-stocks.png" width="220" alt="记录股票买卖与盈亏">](docs/images/android-beta/phone/zh-light-stocks.png) |
+
+| 查看年度收入贡献 | 看清持仓集中度 | 只读查看币安资产 |
+| --- | --- | --- |
+| [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="查看年度收入贡献">](docs/images/android-beta/phone/zh-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-holdings.png" width="220" alt="看清持仓集中度">](docs/images/android-beta/phone/zh-light-analysis-holdings.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="只读查看币安资产">](docs/images/android-beta/phone/zh-light-crypto.png) |
 
 [平板展示图](docs/images/android-beta/tablet/zh-light-analysis-annual.png) · [更多 Android 截图](docs/images/android-beta/phone)
 
