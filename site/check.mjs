@@ -96,7 +96,7 @@ try {
   assert.equal(sitemap.status(), 200);
   assert.deepEqual(Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]),
     paths.flatMap(p => [base + p, base + 'privacy/' + p]));
-  const layouts = [[320,700,'light'],[390,844,'dark'],[1280,920,'light']];
+  const layouts = [[320,700,'light'],[390,844,'dark'],[820,1180,'light'],[1280,920,'light']];
   for (const [code, lang] of Object.entries(locales)) {
     await page.goto(origin + lang);
     assert.equal(await page.locator('html').getAttribute('lang'), code);
@@ -114,16 +114,25 @@ try {
     assert.equal(await page.locator('script[src],input,form').count(), 0);
     assert.equal(await page.locator('script').count(), 1);
     const sections = page.locator('summary');
-    const scenes = ['assets','analysis-calendar','stocks','analysis-holdings','analysis-annual','currency','reminders','crypto'];
+    const scenes = ['stocks','analysis-annual','analysis-holdings','analysis-calendar','assets','currency','reminders','crypto'];
     const prefix = {en:'en','zh-Hans':'zh','zh-Hant':'zh-hant'}[code];
     assert.equal(await sections.count(), scenes.length);
-    assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-assets.webp');
+    assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-analysis-annual.webp');
+    assert.equal(await page.locator('.workflow-card').count(), 3);
+    assert.ok((await page.locator('.preview-note').innerText()).trim());
     for (const [width, height, colorScheme] of layouts) {
       await page.setViewportSize({width, height});
       await page.emulateMedia({colorScheme});
       assert.ok(await source.isVisible());
       const link = await source.boundingBox();
       assert.ok(link.x >= 0 && link.x + link.width <= width && link.height >= 44);
+      const cards = await page.locator('.workflow-card').evaluateAll(nodes => nodes.map(n => {
+        const r = n.getBoundingClientRect();
+        return {x:r.x, y:r.y, right:r.right, bottom:r.bottom};
+      }));
+      assert.ok(cards.every(card => card.x >= 0 && card.right <= width));
+      if (width <= 760) assert.ok(cards[1].y >= cards[0].bottom - 1);
+      else assert.ok(cards[1].x >= cards[0].right - 1 && cards[1].y === cards[0].y);
       for (let step = 1; step <= scenes.length; step++) {
         const index = step % scenes.length;
         await sections.nth(index).click();
@@ -138,7 +147,6 @@ try {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), lang+width);
       }
       await page.evaluate(() => Promise.all([...document.querySelectorAll('.art img')].map(image => image.decode())));
-      await page.setViewportSize({width, height:await page.evaluate(() => document.documentElement.scrollHeight)});
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       await page.screenshot({path:dir+'/'+(lang.slice(0,-1)||'en')+'-'+width+'.png', fullPage:true});
     }
@@ -172,7 +180,7 @@ try {
     assert.equal(page.url(), origin + (lang || '?lang=en'));
   }
   assert.deepEqual(errors, []);
-  console.log('6 pages, 18 layouts, privacy navigation, 72 feature selections and full-size links passed');
+  console.log('6 pages, 24 layouts, responsive workflow, privacy navigation, 96 feature selections and full-size links passed');
 } finally {
   await browser.close();
 }

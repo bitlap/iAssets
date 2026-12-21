@@ -2,6 +2,7 @@
   color-scheme: light dark;
   --paper:#f9fbf9; --ink:#102925; --quiet:#47615c; --accent:#007564;
   --soft:#e4f3ed; --line:#193a3520; --glow:#a6ecd9; --ring:#ffffffac;
+  --panel:#fff;
   font: 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   background:var(--paper); color:var(--ink);
 }
@@ -9,6 +10,7 @@
   :root {
     --paper:#0a1919; --ink:#f2faf7; --quiet:#acc3c1; --accent:#85ead2;
     --soft:#183331; --line:#ddffee24; --glow:#126658; --ring:#b4ffee29;
+    --panel:#102724;
   }
 }
 * {box-sizing:border-box}
@@ -47,6 +49,21 @@ small {display:block;font-size:.8rem;margin-top:12px}
 .device img {position:absolute;height:auto;width:calc(100% / .783);top:calc(-18.4% / .783);left:50%;transform:translateX(-50%)}
 .art .device {position:absolute;width:40%;left:10%;top:5%;transform:rotate(-8deg)}
 .art .device + .device {width:44%;left:45%;top:9%;transform:rotate(6deg)}
+.workflow {padding:54px 0;border-top:1px solid var(--line)}
+.section-heading {display:grid;grid-template-columns:1.15fr 1fr;align-items:end;gap:40px;margin-bottom:28px}
+.eyebrow {font-size:.78rem;font-weight:600;color:var(--accent);margin-bottom:10px;letter-spacing:.04em}
+.section-heading h2 {font-size:clamp(28px,3.6vw,40px);text-align:start;margin:0;line-height:1.25}
+.section-heading>p {margin:0;max-width:34em;font-size:.94rem}
+.workflow-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel)}
+.workflow-card {padding:26px;min-width:0}
+.workflow-card+.workflow-card {border-left:1px solid var(--line)}
+.step {display:flex;align-items:center;gap:12px;color:var(--accent);font-size:.76rem;font-weight:600;font-variant-numeric:tabular-nums}
+.workflow-card h3 {font-size:1.12rem;line-height:1.4;letter-spacing:-.025em;margin:16px 0 10px;text-wrap:balance}
+.workflow-card p {font-size:.88rem;margin:0;line-height:1.75}
+.workflow-foot {display:flex;justify-content:space-between;gap:32px}
+.workflow-foot p {font-size:.76rem;line-height:1.65;margin:16px 0 0}
+.preview-note {max-width:58ch}
+.device-note {max-width:35ch;text-align:end}
 .tour {padding:6% 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 h2 {margin:0 0 1.2em;font-size:clamp(28px,4vw,46px);text-align:center}
 .showcase {position:relative;padding:32px 52% 32px 3%;min-height:648px;align-content:center}
@@ -79,6 +96,19 @@ footer {border-top:1px solid var(--line);font-size:.9rem}
   .device {box-shadow:0 0 0 3px #131c21,0 0 0 4px #80898b,0 15px 26px #0b3a4630}
   .art::after {box-shadow:0 0 0 22px var(--soft)}
   .tour {padding:46px 0}
+  .workflow {padding:36px 0}
+  .section-heading {grid-template-columns:1fr;gap:12px;margin-bottom:22px}
+  .section-heading h2 {font-size:28px}
+  .section-heading>p {font-size:.9rem}
+  .workflow-grid {grid-template-columns:1fr;border-radius:20px}
+  .workflow-card {display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;padding:22px 18px}
+  .workflow-card+.workflow-card {border-left:0;border-top:1px solid var(--line)}
+  .step {flex-direction:column;gap:6px;padding-top:2px}
+  .workflow-card h3 {font-size:1rem;margin:0 0 8px}
+  .workflow-card p {font-size:.85rem}
+  .workflow-foot {display:block}
+  .workflow-foot p {margin-top:12px}
+  .device-note {max-width:none;text-align:start}
   .showcase {padding:0;min-height:0}
   .showcase::before {display:none}
   summary {font-size:1.02rem;gap:12px}
