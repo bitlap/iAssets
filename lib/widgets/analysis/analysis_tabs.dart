@@ -18,19 +18,22 @@ class AnalysisPager extends StatefulWidget {
     required this.itemBuilder,
     this.onPageChanged,
     this.trailing,
+    this.overview = false,
   });
 
   final PageController controller;
   final IndexedWidgetBuilder itemBuilder;
   final ValueChanged<int>? onPageChanged;
   final Widget? trailing;
+  final bool overview;
 
   @override
   State<AnalysisPager> createState() => _AnalysisPagerState();
 }
 
 class _AnalysisPagerState extends State<AnalysisPager> {
-  static const _keys = [
+  List<String> get _keys => [
+    if (widget.overview) 'cryptoOverview',
     'analysisCalendar',
     'analysisHoldings',
     'analysisAnnual',

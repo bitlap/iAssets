@@ -1,5 +1,5 @@
-• Refresh stock quotes repeatedly and check “Today's P&L” and the chart as prices change.
-• Test slow corporate-action queries and repeated refreshes. Unconfirmed splits should preserve existing profit history.
+• On iPhone and iPad, check the income calendar summary, review shortcut and source filter with standard and large text.
+• Check spacing across the Analysis tabs and annual receipts. In Overview, compare upcoming rows with short and long dates and check that their titles line up.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

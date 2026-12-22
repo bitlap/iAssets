@@ -956,6 +956,12 @@ const Map<String, String> stringsDa = {
   "positionPerformanceHint": "Positionens resultat bruger den korrigerede omkostning. Afkastgrafer og dagens resultat udelukker regnskabsændringer fra positionsrettelser.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Varmekort over beholdninger",
+  "dashboardDailyHelp": "Ændringen siden gårsdagens sidste fulde værdiansættelse omfatter ind- og udbetalinger samt valutakursændringer.",
+  "dashboardDaily": "Dagens ændring",
+  "profitChartRateHelp": "Gevinst- og tabskurven bruger dagens registrerede valutakurs. For i dag og dage uden en gemt kurs bruges den senest tilgængelige kurs.",
+  "profitTrendHint": "Tendensen vises efter to målinger",
+  "dashboardHistory": "Tendensen vises efter to dages data",
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Udbytte og aktiebeholdning",
   "analysisCalendar": "Indkomstkalender",

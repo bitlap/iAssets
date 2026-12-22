@@ -953,6 +953,12 @@ const Map<String, String> stringsMs = {
   "positionPerformanceHint": "Untung/rugi posisi menggunakan kos yang dibetulkan. Carta pulangan dan untung/rugi hari ini tidak termasuk perubahan perakaunan daripada pembetulan posisi.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Peta haba pegangan",
+  "dashboardDailyHelp": "Perubahan sejak penilaian lengkap terakhir semalam termasuk aliran masuk dan keluar wang serta perubahan kadar pertukaran.",
+  "dashboardDaily": "Perubahan harian",
+  "profitChartRateHelp": "Carta untung rugi menggunakan kadar pertukaran yang direkodkan setiap hari. Untuk hari ini atau jika kadar lama tiada, kadar terkini yang tersedia digunakan.",
+  "profitTrendHint": "Trend muncul selepas dua bacaan direkodkan",
+  "dashboardHistory": "Trend muncul selepas dua hari data direkodkan",
   "analysisTitle": "Analisis",
   "analysisSubtitle": "Dividen dan pegangan saham",
   "analysisCalendar": "Kalendar pendapatan",

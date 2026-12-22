@@ -1,5 +1,5 @@
-• Segarkan harga saham berulang kali dan pastikan “Laba/rugi hari ini” serta grafik mengikuti harga baru.
-• Uji kueri aksi korporasi yang lambat dan penyegaran berulang. Pemecahan saham yang belum dikonfirmasi harus mempertahankan riwayat laba yang ada.
+• Ketuk atau geser pada grafik ringkasan untuk melihat total dan alokasi per tanggal. Saat mata uang berubah, kurs yang tersimpan untuk tiap hari digunakan. Perubahan sejak penilaian lengkap terakhir kemarin mencakup dana masuk dan keluar serta perubahan kurs.
+• Periksa rentang bulan dan seluruh riwayat laba rugi saham. Uji sinkronisasi iCloud dan pemulihan catatan harian dari cadangan. Grafik laba rugi menggunakan kurs yang tercatat untuk setiap hari. Untuk hari ini atau jika kurs historis tidak tersedia, grafik menggunakan kurs terbaru yang tersedia.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

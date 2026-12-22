@@ -955,6 +955,12 @@ const Map<String, String> stringsDe = {
   "positionPerformanceHint": "Der Positionsgewinn/-verlust verwendet die korrigierten Kosten. Renditekurven und der heutige Gewinn/Verlust schließen buchhalterische Änderungen durch Positionskorrekturen aus.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Positions-Heatmap",
+  "dashboardDailyHelp": "Die Änderung seit der letzten vollständigen Bewertung gestern umfasst Ein- und Auszahlungen sowie Wechselkursänderungen.",
+  "dashboardDaily": "Tagesänderung",
+  "profitChartRateHelp": "Die Gewinn- und Verlustkurve verwendet den gespeicherten Tageskurs. Für heute und bei fehlenden historischen Kursen gilt der zuletzt verfügbare Wechselkurs.",
+  "profitTrendHint": "Der Verlauf erscheint nach zwei Messwerten",
+  "dashboardHistory": "Der Verlauf erscheint nach zwei Tagen mit Daten",
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Dividenden und Aktienbestände",
   "analysisCalendar": "Einnahmenkalender",

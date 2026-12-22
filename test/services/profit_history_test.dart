@@ -2,11 +2,22 @@ import 'dart:io';
 
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/asset_history.dart';
+import 'package:assets/services/profit_history_fx.dart';
 import 'package:assets/services/serde/file_io.dart';
 import 'package:assets/utils/trading_day_util.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/core_fixtures.dart';
+
+PortfolioDay fx(DateTime time, double cny) => PortfolioDay.capture(
+  assets: const [],
+  categories: const [],
+  stocks: const [],
+  cryptoUsd: 0,
+  now: time,
+  rates: {'USD': 1, 'HKD': 7.8, 'CNY': cny},
+)!;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +32,8 @@ void main() {
     }
   });
   test('daily and intraday histories round trip and convert without rewriting source', () async {
-    final time = DateTime.utc(2026, 1, 2, 12);
+    final time = DateTime(2020, 1, 2, 12).toUtc();
+    await IcloudStorage.portfolioDays(fx(time.toLocal(), 6.5));
     final snapshots = [ProfitSnapshot(time: time, totalProfit: -12.5)];
     await IcloudStorage.saveDailyProfitHistory(snapshots);
     await IcloudStorage.saveIntradayProfitHistory(snapshots);
@@ -32,8 +44,8 @@ void main() {
       targetCurrency: 'CNY',
     );
     expect(daily.single.time, time);
-    expect(daily.single.totalProfit, -100);
-    expect(intraday.single.totalProfit, -87.5);
+    expect(daily.single.totalProfit, -97.5);
+    expect(intraday.single.totalProfit, -81.25);
     expect(
       (await IcloudStorage.loadDailyProfitHistory()).single.totalProfit,
       -12.5,
@@ -42,6 +54,43 @@ void main() {
       (await IcloudStorage.loadIntradayProfitHistory()).single.totalProfit,
       -12.5,
     );
+  });
+  test('历史收益按本地日期使用总览汇率，缺失时用当前可用汇率', () async {
+    final first = DateTime(2020, 1, 2, 23, 59);
+    final next = DateTime(2020, 1, 3, 0, 1);
+    final last = DateTime(2020, 1, 4);
+    await IcloudStorage.restorePortfolio([fx(first, 6), fx(next, 6.5)]);
+    final samples = [
+      for (final time in [first, next, last])
+        ProfitSnapshot(time: time.toUtc(), totalProfit: 10),
+    ];
+    await IcloudStorage.saveDailyProfitHistory(samples);
+    final converted = await IcloudStorage.loadDailyProfitHistory(
+      targetCurrency: 'CNY',
+    );
+    expect(converted.take(2).map((p) => p.totalProfit), [60, 65]);
+    expect(converted.last.totalProfit, 70);
+    final partial = await IcloudStorage.loadDailyProfitHistory(
+      targetCurrency: 'EUR',
+    );
+    expect(partial.map((p) => p.totalProfit), [5, 5, 5]);
+    final missing = await IcloudStorage.loadDailyProfitHistory(
+      targetCurrency: 'JPY',
+    );
+    expect(missing.every((s) => s.totalProfit.isNaN), isTrue);
+    expect(
+      (await IcloudStorage.loadDailyProfitHistory()).map((p) => p.totalProfit),
+      [10, 10, 10],
+    );
+    final intraday = await convertProfitHistory(
+      samples,
+      'CNY',
+      now: last,
+      readDays: IcloudStorage.portfolioDays,
+      baseline: 12,
+    );
+    expect(intraday.map((p) => p.totalProfit), [-12, -13, -14]);
+    expect(intraday.map((p) => p.time), samples.map((p) => p.time));
   });
   test('same value within ten minutes does not duplicate snapshot or reset baseline', () async {
     await IcloudStorage.recordProfitIfNeeded(700, 'CNY');
@@ -169,7 +218,7 @@ void main() {
     expect(intraday.length + daily.length, 2);
     expect(intraday.last.totalProfit, 100);
   });
-  test('new trading day archives only the last intraday value and updates baseline', () async {
+  test('new trading day retains older history, archives the last value and updates baseline', () async {
     final now = DateTime.now();
     final priorDate = now.toUtc().subtract(const Duration(days: 2));
     // UTC 18:00 在美东冬夏令时都远离 09:00 日界线，避免前一笔意外落入另一交易日。
@@ -198,9 +247,8 @@ void main() {
     );
     await IcloudStorage.recordProfitIfNeeded(30, 'USD');
     final daily = await IcloudStorage.loadDailyProfitHistory();
-    expect(daily.length, 1);
-    expect(daily.single.time.isAtSameMomentAs(yesterday), isTrue);
-    expect(daily.single.totalProfit, 20);
+    expect(daily.map((point) => point.totalProfit), [1, 20]);
+    expect(daily.last.time.isAtSameMomentAs(yesterday), isTrue);
     final intraday = await IcloudStorage.loadIntradayProfitHistory();
     expect(intraday.length, 1);
     expect(intraday.single.totalProfit, 30);

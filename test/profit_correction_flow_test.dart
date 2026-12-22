@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/services/serde/storage_transaction.dart';
+import 'package:assets/models/stock_model.dart';
+import 'package:assets/utils/trading_day_util.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
 import 'package:assets/widgets/stock/stock_header_card.dart';
@@ -17,6 +20,59 @@ void main() {
   late Directory directory;
   setUpAll(() async => directory = await initializeTestStorage());
   tearDownAll(() => directory.deleteSync(recursive: true));
+
+  testWidgets('缺历史汇率使用当前汇率后，删除操作仍定位原始美元记录', (tester) async {
+    L10n.applyLanguage('zh');
+    final now = DateTime.now();
+    final source = ProfitSnapshot(time: now, totalProfit: 11);
+    ProfitSnapshot? removed;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ProfitChartWidget(
+            targetCurrency: 'CNY',
+            totalProfit: 11,
+            todaySeries: (
+              day: TradingDayUtil.tradingDayKey(now),
+              baseline: 10.0,
+              points: [
+                ProfitSnapshot(time: DateTime(2020), totalProfit: 9),
+                source,
+              ],
+            ),
+            onRemovePoint: (point) => removed = point,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byIcon(Icons.expand_more));
+    final plot = find.byKey(const ValueKey('profit-plot'));
+    for (var i = 0; i < 200 && plot.evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('汇率 · 未获取'), findsNothing);
+    await tester.tapAt(tester.getRect(plot).centerRight - const Offset(2, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('profit-corrections')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('删除选中数据'));
+    await tester.pumpAndSettle();
+    expect(removed, same(source));
+    // Expanding also loads daily history. Drain its file transaction before
+    // the widget test clock is disposed and the next test writes this store.
+    await tester.pumpWidget(const SizedBox.shrink());
+    for (var i = 0; i < 200 && StorageTransaction.hasPendingWork; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+      await tester.pump();
+    }
+    expect(StorageTransaction.hasPendingWork, isFalse);
+  });
 
   testWidgets('今日曲线菜单不增加卡片高度，取消、删除与重置保留持仓', (tester) async {
     L10n.applyLanguage('zh');
@@ -81,7 +137,7 @@ void main() {
     );
     expect(tester.getCenter(arrow).dx, tester.getCenter(chart).dx);
     expect(tester.getCenter(arrow).dy, tester.getCenter(menu).dy);
-    await tap(find.text('7天'));
+    await tap(find.text(AssetConfig.monthDuration(1)));
     expect(menu, findsNothing);
     await tap(find.text('今天'));
     final hint = find.text(L10n.t('profitSelectPointHint'));
@@ -101,7 +157,7 @@ void main() {
     expect(hint, findsNothing);
     await tap(menu);
     await tap(find.text('删除选中数据'));
-    await tap(find.text('7天'));
+    await tap(find.text(AssetConfig.monthDuration(1)));
     await tap(find.text('今天'));
     expect(hint, findsNothing);
     await tap(menu);

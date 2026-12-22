@@ -1,3 +1,4 @@
+import 'asset_history.dart';
 import 'serde/sync_account_binding.dart';
 import 'serde/storage_transaction.dart';
 
@@ -21,6 +22,7 @@ class BackupExportPolicy {
   static const reservedFileNames = {
     stocksFile,
     stockStateFile,
+    portfolioStateFile,
     profitSyncStateFile,
     syncDeviceFile,
     syncRequestHistoryFile,
@@ -49,6 +51,9 @@ class BackupExportPolicy {
   /// 同时保留内部文件的临时写入、历史副本等后缀名称。
   static bool isReservedName(String name) {
     final normalized = name.trim().toLowerCase();
+    if (RegExp(r'^portfolio_daily_[a-z]{3}\.json(\.|$)').hasMatch(normalized)) {
+      return true;
+    }
     return reservedFileNames.any(
       (reserved) =>
           normalized == reserved || normalized.startsWith('$reserved.'),
@@ -76,6 +81,7 @@ class BackupExportPolicy {
       final parent = await file.parent.resolveSymbolicLinks();
       const replicaDirectories = {
         '$stockStateFile.replicas',
+        '$portfolioStateFile.replicas',
         '$profitSyncStateFile.replicas',
         '$assetSyncStateFile.replicas',
         '$settingsSyncStateFile.replicas',

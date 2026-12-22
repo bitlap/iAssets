@@ -956,6 +956,12 @@ const Map<String, String> stringsPtPt = {
   "positionPerformanceHint": "O resultado da posição usa o custo corrigido. Os gráficos de rendibilidade e o resultado de hoje excluem diferenças contabilísticas das correções de posição.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Mapa de posições",
+  "dashboardDailyHelp": "Variação desde a última avaliação completa de ontem. Inclui entradas e saídas de fundos e variações cambiais.",
+  "dashboardDaily": "Variação diária",
+  "profitChartRateHelp": "O gráfico de ganhos e perdas usa a taxa de câmbio registada em cada dia. Para hoje ou quando falta a taxa histórica, usa a última disponível.",
+  "profitTrendHint": "A tendência aparece após dois registos",
+  "dashboardHistory": "A tendência surge após dois dias de dados",
   "analysisTitle": "Análise",
   "analysisSubtitle": "Dividendos e participações acionistas",
   "analysisCalendar": "Calendário de rendimentos",

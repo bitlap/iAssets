@@ -1,5 +1,5 @@
-• Opdater aktiekurser flere gange, og kontrollér, at “Dagens gevinst/tab” og grafen følger prisændringer.
-• Test langsomme forespørgsler om selskabshændelser og gentagne opdateringer. Ubekræftede aktiesplit skal bevare den eksisterende gevinsthistorik.
+• Tryk eller træk på oversigtsgrafen for at se samlet værdi og fordeling pr. dato. Ved valutaskift bruges de gemte dagskurser. Ændringen siden gårsdagens sidste fulde værdiansættelse omfatter ind- og udbetalinger samt valutakursændringer.
+• Kontrollér månedsintervaller og hele historikken for gevinst og tab på aktier. Test iCloud-synkronisering og gendannelse af daglige data fra en sikkerhedskopi. Gevinst- og tabskurven bruger dagens registrerede valutakurs. For i dag og dage uden en gemt kurs bruges den senest tilgængelige kurs.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

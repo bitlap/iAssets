@@ -1,5 +1,5 @@
-• Opakovaně obnovte kurzy akcií a ověřte, že se „Dnešní zisk/ztráta“ a graf mění s novými cenami.
-• Vyzkoušejte pomalé dotazy na firemní události a opakované obnovení. Nepotvrzené štěpení akcií musí zachovat dosavadní historii zisku.
+• Klepnutím nebo tažením po grafu přehledu zobrazíte celkovou hodnotu a rozložení aktiv podle data. Při změně měny se použijí uložené denní kurzy. Změna oproti poslednímu úplnému ocenění ze včerejška zahrnuje příchozí a odchozí platby i změny kurzů.
+• Zkontrolujte měsíční období a celou historii zisků a ztrát z akcií. Vyzkoušejte synchronizaci přes iCloud a obnovení denních údajů ze zálohy. Graf zisků a ztrát používá kurz zaznamenaný pro každý den. Pro dnešek a dny bez uloženého kurzu se použije poslední dostupný kurz.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

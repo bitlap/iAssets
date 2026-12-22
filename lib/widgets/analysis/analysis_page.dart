@@ -1,3 +1,4 @@
+import '../asset/asset_style.dart';
 import '../../utils/dividend_groups.dart';
 import '../../utils/annual_dividend_contribution.dart';
 import 'annual_dividend_card.dart';
@@ -28,12 +29,14 @@ import '../../utils/date_time_util.dart';
 import '../../utils/dividend_analysis.dart';
 import '../../utils/market_util.dart';
 import '../../utils/income_comparison.dart';
-import '../asset/asset_style.dart';
+import '../common/chart_period.dart';
 import '../asset/term_sheet.dart';
 import '../common/action_sheet.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
+import '../common/app_popup_menu.dart';
+import '../common/app_menu_selection.dart';
 import '../common/app_option_tile.dart';
 import '../common/app_ui.dart';
 import '../common/currency_selector.dart';
@@ -54,13 +57,35 @@ import '../stock/stock_detail_row.dart';
 import '../stock/stock_entry_header.dart';
 import '../stock/stock_card_identity.dart';
 import 'analysis_tabs.dart';
+import 'zoomable_heatmap.dart';
+import '../common/detail_list_sheet.dart';
 import 'income_filters.dart';
 import 'income_review_sheet.dart';
 
-part 'analysis_insights.dart';
+import '../../config/app_config.dart';
+import '../../models/asset_account.dart';
+import '../../models/asset_category.dart';
+import '../../services/asset_history.dart';
+import '../../services/icloud_storage.dart';
+import '../../services/exchange_rate_service.dart';
+import '../../utils/asset_calculator.dart';
 
-/// 收入日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
+part 'analysis_insights.dart';
+part 'overview.dart';
+
+typedef DashboardInput = ({
+  Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function() load,
+  double stockValue,
+  double cryptoUsd,
+  bool includeCrypto,
+  bool ready,
+  bool demo,
+  Future<bool> Function() refresh,
+});
+
+/// 资产总览、收入日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
 class AnalysisPage extends StatefulWidget {
+  final DashboardInput? dashboard;
   final List<ClosedPosition> closed;
   final List<StockModel> stocks;
   final Map<String, List<OperationRecord>> operations;
@@ -77,6 +102,7 @@ class AnalysisPage extends StatefulWidget {
   final ValueChanged<String>? onDeposit;
   const AnalysisPage({
     super.key,
+    this.dashboard,
     this.closed = const [],
     required this.stocks,
     required this.operations,
@@ -108,7 +134,32 @@ class AnalysisPageState extends State<AnalysisPage>
       DemoScope.read(context)?.dividendEstimatesRevision ??
       SettingsService.dividendEstimatesRevision;
   final _pages = PageController(keepPage: false);
-  int _visibleTab = 0;
+  int get _offset => widget.dashboard == null ? 0 : 1;
+  late int _visibleTab = -_offset;
+  (List<AssetBase>, List<AssetCategory>, List<String>)? _balances;
+  int _balanceRequest = 0;
+  bool _balanceError = false;
+  Future<void> _loadBalances() async {
+    final input = widget.dashboard;
+    if (input == null) return;
+    final request = ++_balanceRequest;
+    try {
+      final data = await input.load();
+      if (mounted && request == _balanceRequest) {
+        setState(() {
+          _balances = data;
+          _balanceError = false;
+        });
+      }
+    } catch (_) {
+      if (mounted && request == _balanceRequest) {
+        setState(() {
+          _balanceError = true;
+        });
+      }
+    }
+  }
+
   int _request = 0;
   bool _loading = false;
   bool _weekOnly = false;
@@ -193,10 +244,11 @@ class AnalysisPageState extends State<AnalysisPage>
   int _termGeneration = 0;
   IncomeSource _source = IncomeSource.all;
   void showCalendar() => setState(() {
-    if (_pages.hasClients) _pages.jumpToPage(0);
+    if (_pages.hasClients) _pages.jumpToPage(_offset);
     _source = IncomeSource.all;
   });
-  Future<void> reloadTerms() async {
+  Future<void> reloadTerms() => Future.wait([_loadBalances(), _loadTerms()]);
+  Future<void> _loadTerms() async {
     if (widget.loadTerms == null) return;
     final token = ++_termGeneration;
     try {
@@ -234,7 +286,7 @@ class AnalysisPageState extends State<AnalysisPage>
         .where((t) => targets.contains(DepositReminders.target(t.deposit)))
         .toList();
     setState(() {
-      if (_pages.hasClients) _pages.jumpToPage(0);
+      if (_pages.hasClients) _pages.jumpToPage(_offset);
       _source = _terms.isEmpty ? IncomeSource.all : IncomeSource.interest;
       _selected =
           matching.firstOrNull?.date ??
@@ -302,6 +354,7 @@ class AnalysisPageState extends State<AnalysisPage>
     if (oldWidget.active && !widget.active) _resetLeavingTab();
     if (oldWidget.currency != widget.currency) _selectedMonth = null;
     if (widget.active && !oldWidget.active) {
+      // Keep the last complete balances visible while refreshing on return.
       unawaited(_loadOverrides());
       unawaited(reloadTerms());
     }
@@ -328,8 +381,8 @@ class AnalysisPageState extends State<AnalysisPage>
     _reportTime(result.requestedAt);
   }
 
-  Future<void> refresh({bool force = false}) async {
-    if (_loading) return;
+  Future<bool> refresh({bool force = false, bool notify = true}) async {
+    if (_loading) return false;
     final generation = ++_request;
     final stocks = _securities;
     _requestedStocks = _signature;
@@ -350,7 +403,7 @@ class AnalysisPageState extends State<AnalysisPage>
     // initState / didUpdateWidget 期间不能同步更新父级标题。
     if (latest != null) scheduleMicrotask(() => _reportTime(latest));
     setState(() => _loading = queue.isNotEmpty);
-    if (queue.isEmpty && !force) return;
+    if (queue.isEmpty && !force) return true;
     try {
       var next = 0;
       Future<void> worker() async {
@@ -366,20 +419,24 @@ class AnalysisPageState extends State<AnalysisPage>
       await Future.wait(
         List.generate(math.min(3, queue.length), (_) => worker()),
       );
-      if (force && mounted && generation == _request) {
-        final failed = stocks.any((stock) {
-          final status = _results[_key(stock)]?.status;
-          return status == DividendSourceStatus.failed ||
-              status == DividendSourceStatus.cached;
-        });
-        if (failed) {
-          CenterToast.warning(context, L10n.t('analysisUnavailable'));
-        } else {
+      if (!mounted || generation != _request) return false;
+      final complete = !stocks.any((stock) {
+        final status = _results[_key(stock)]?.status;
+        return status == DividendSourceStatus.failed ||
+            status == DividendSourceStatus.cached;
+      });
+      if (force && notify) {
+        if (complete) {
           CenterToast.success(context, L10n.t('operationCompleted'));
+        } else {
+          CenterToast.warning(context, L10n.t('analysisUnavailable'));
         }
       }
+      return complete;
     } catch (error) {
+      if (!notify) rethrow;
       if (force && mounted) CenterToast.failure(context, error);
+      return false;
     } finally {
       if (mounted && generation == _request) {
         setState(() => _loading = false);
@@ -498,7 +555,7 @@ class AnalysisPageState extends State<AnalysisPage>
       _chosenSecurity = _expandedSecurity = security;
       _selectedPositionKey = position;
     });
-    _pages.jumpToPage(1);
+    _pages.jumpToPage(_offset + 1);
     _focusDetail(_holdingSelection);
   }
 
@@ -507,7 +564,9 @@ class AnalysisPageState extends State<AnalysisPage>
     super.build(context);
     return AnalysisPager(
       controller: _pages,
-      onPageChanged: (index) {
+      overview: widget.dashboard != null,
+      onPageChanged: (page) {
+        final index = page - _offset;
         if (index == _visibleTab) return;
         setState(() {
           _resetLeavingTab();
@@ -524,7 +583,9 @@ class AnalysisPageState extends State<AnalysisPage>
                 onCurrencyChanged: widget.onCurrencyChanged,
               ),
             ),
-      itemBuilder: (context, index) {
+      itemBuilder: (context, page) {
+        final index = page - _offset;
+        if (index < 0) return _overview();
         if (index == 3) {
           return GlobalDividendPage(
             key: _dividendPage,
@@ -582,6 +643,24 @@ class AnalysisPageState extends State<AnalysisPage>
 
   Future<void> _refreshAll() async {
     await Future.wait([reloadTerms(), refresh(force: true)]);
+  }
+
+  Future<void> _refreshDashboard() async {
+    try {
+      final results = await Future.wait([
+        widget.dashboard!.refresh(),
+        reloadTerms().then((_) => !_balanceError && !_termError),
+        refresh(force: true, notify: false),
+      ]);
+      if (!mounted || !widget.active) return;
+      if (results.every((complete) => complete)) {
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      } else {
+        CenterToast.warning(context, L10n.t('analysisUnavailable'));
+      }
+    } catch (error) {
+      if (mounted && widget.active) CenterToast.failure(context, error);
+    }
   }
 
   Widget _sections(
@@ -649,40 +728,45 @@ class AnalysisPageState extends State<AnalysisPage>
     spacing: AppLayout.listItemGap,
     children: cards,
   );
-  Widget _panel(Widget child, {bool fill = false, bool selected = false}) =>
-      Container(
-        width: double.infinity,
-        alignment: AlignmentDirectional.centerStart,
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: selected
-              ? Color.alphaBlend(
-                  AppColors.accent.withValues(alpha: .09),
-                  AppColors.surface,
-                )
-              : fill
-              ? AppColors.surfaceMuted
-              : AppColors.surface,
-          borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-          border: Border.all(
-            color: selected ? AppColors.accent : AppColors.border,
-            width: AppBorders.width,
-          ),
-        ),
-        child: DefaultTextHeightBehavior(
-          textHeightBehavior: const TextHeightBehavior(
-            applyHeightToFirstAscent: false,
-            applyHeightToLastDescent: false,
-            leadingDistribution: TextLeadingDistribution.even,
-          ),
-          // 并排卡片等高时，正文按内容收缩并居中，不把额外高度留在底部。
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [child],
-          ),
-        ),
-      );
+  Widget _panel(
+    Widget child, {
+    Key? key,
+    bool fill = false,
+    bool selected = false,
+  }) => Container(
+    key: key,
+    width: double.infinity,
+    alignment: AlignmentDirectional.centerStart,
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: selected
+          ? Color.alphaBlend(
+              AppColors.accent.withValues(alpha: .09),
+              AppColors.surface,
+            )
+          : fill
+          ? AppColors.surfaceMuted
+          : AppColors.surface,
+      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
+      border: Border.all(
+        color: selected ? AppColors.accent : AppColors.border,
+        width: AppBorders.width,
+      ),
+    ),
+    child: DefaultTextHeightBehavior(
+      textHeightBehavior: const TextHeightBehavior(
+        applyHeightToFirstAscent: false,
+        applyHeightToLastDescent: false,
+        leadingDistribution: TextLeadingDistribution.even,
+      ),
+      // 并排卡片等高时，正文按内容收缩并居中，不把额外高度留在底部。
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [child],
+      ),
+    ),
+  );
   Widget _heading(String title, {Widget? trailing}) => Row(
     children: [
       Expanded(child: Text(title, style: TextStyles.sectionTitle)),
@@ -723,8 +807,10 @@ class AnalysisPageState extends State<AnalysisPage>
     String hint,
     Color color, {
     String? change,
-  }) => _panel(
-    Column(
+    bool framed = true,
+  }) {
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: TextStyles.caption),
@@ -751,8 +837,12 @@ class AnalysisPageState extends State<AnalysisPage>
             ),
         ],
       ],
-    ),
-  );
+    );
+    return framed
+        ? _panel(content)
+        : Align(alignment: AlignmentDirectional.centerStart, child: content);
+  }
+
   Widget _metrics(Widget first, Widget second) => LayoutBuilder(
     builder: (context, c) =>
         c.maxWidth < 340 || MediaQuery.textScalerOf(context).scale(14) > 20
@@ -884,86 +974,113 @@ class AnalysisPageState extends State<AnalysisPage>
           onPressed: reloadTerms,
           child: Text(L10n.t('activityRetry')),
         ),
-      _metrics(
-        _metric(
-          L10n.t(combined ? 'incomeReceived' : 'analysisReceived'),
-          _incomeTotal(received),
-          received.missing > 0
-              ? check(received.missing)
-              : combined
-              ? ''
-              : L10n.t('analysisAfterTax'),
-          AppColors.warning,
-        ),
-        _metric(
-          L10n.t(combined ? 'incomePending' : 'analysisAnnounced'),
-          _incomeTotal(forecast),
-          forecast.missing > 0
-              ? check(forecast.missing)
-              : combined
-              ? ''
-              : L10n.t('analysisBeforeTax'),
-          AppColors.accent,
-        ),
-      ),
-      if (review.isNotEmpty) ...[
-        _gap(),
-        InkWell(
-          key: const ValueKey('income-review'),
-          onTap: () =>
-              showIncomeReview(context, () => _reviewItems(today), today),
-          child: _panel(
-            Row(
-              children: [
-                const Icon(
-                  Icons.update_rounded,
-                  size: 21,
-                  color: AppColors.warning,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Wrap(
-                    spacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        L10n.t('incomeReviewTitle'),
-                        style: TextStyles.subtitle,
-                      ),
-                      Text(
-                        IncomeRange.initial.pastLabel,
-                        style: TextStyles.caption,
-                      ),
-                    ],
-                  ),
-                ),
-                Text(
-                  _count(reviewCount),
-                  style: TextStyles.subtitle.copyWith(color: AppColors.accent),
-                ),
-                Icon(
-                  Icons.chevron_right,
-                  size: 18,
-                  color: AppColors.textSecondary,
-                ),
-              ],
-            ),
+      _panel(
+        key: const ValueKey('calendar-summary'),
+        _metrics(
+          _metric(
+            L10n.t(combined ? 'incomeReceived' : 'analysisReceived'),
+            _incomeTotal(received),
+            received.missing > 0
+                ? check(received.missing)
+                : combined
+                ? ''
+                : L10n.t('analysisAfterTax'),
+            AppColors.warning,
+            framed: false,
+          ),
+          _metric(
+            L10n.t(combined ? 'incomePending' : 'analysisAnnounced'),
+            _incomeTotal(forecast),
+            forecast.missing > 0
+                ? check(forecast.missing)
+                : combined
+                ? ''
+                : L10n.t('analysisBeforeTax'),
+            AppColors.accent,
+            framed: false,
           ),
         ),
-      ],
-      _gap(),
-      // 时间只筛选后续日程，收入类型同时筛选日历和日程。待核对弹窗独立选择。
-      IncomeRangeFilters(
-        today: today,
-        range: _upcomingRange,
-        onChanged: (range) => setState(() => _upcomingRange = range),
-        past: false,
-        source: _source,
-        onSourceChanged: (source) => setState(() => _source = source),
-        showRanges: false,
-        showPeriod: false,
       ),
+      _gap(),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Row(
+          key: const ValueKey('calendar-toolbar'),
+          children: [
+            if (review.isNotEmpty) ...[
+              Expanded(
+                flex: 2,
+                child: InkWell(
+                  key: const ValueKey('income-review'),
+                  onTap: () => showIncomeReview(
+                    context,
+                    () => _reviewItems(today),
+                    today,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    child: Row(
+                      spacing: 4,
+                      children: [
+                        const Icon(
+                          Icons.update_rounded,
+                          size: 17,
+                          color: AppColors.warning,
+                        ),
+                        Flexible(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                L10n.t('incomeReviewTitle'),
+                                style: TextStyles.body13Bold,
+                              ),
+                              Text(
+                                IncomeRange.initial.pastLabel,
+                                style: TextStyles.caption,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Flexible(
+                          child: Text(
+                            _count(reviewCount),
+                            style: TextStyles.body13.copyWith(
+                              color: AppColors.accent,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right,
+                          size: 16,
+                          color: AppColors.textSecondary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+            ],
+            Expanded(
+              child: IncomeRangeFilters(
+                today: today,
+                range: _upcomingRange,
+                onChanged: (range) => setState(() => _upcomingRange = range),
+                past: false,
+                source: _source,
+                onSourceChanged: (source) => setState(() => _source = source),
+                showRanges: false,
+                showPeriod: false,
+              ),
+            ),
+          ],
+        ),
+      ),
+      _gap(),
       _panel(
+        key: const ValueKey('calendar-grid'),
         Column(
           children: [
             _monthBar(),
@@ -1106,10 +1223,19 @@ class AnalysisPageState extends State<AnalysisPage>
           Text(L10n.t('analysisPartialData'), style: TextStyles.caption),
         ],
         if (dividends && hasProblems) ...[_gap(), _sourceStatus()],
-        _gap(),
-        if (combined) Text(L10n.t('incomeNote'), style: TextStyles.caption),
-        if (dividends)
-          Text(L10n.t('analysisDataNotice'), style: TextStyles.caption),
+        if (combined || dividends) ...[
+          _gap(),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppLayout.listItemGap,
+            children: [
+              if (combined)
+                Text(L10n.t('incomeNote'), style: TextStyles.caption),
+              if (dividends)
+                Text(L10n.t('analysisDataNotice'), style: TextStyles.caption),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -2099,7 +2225,10 @@ class AnalysisPageState extends State<AnalysisPage>
       _gap(),
       if (showReceipts) ...periodReceipts,
       if (interest)
-        for (final term in receipts) ...[_termCard(term), _gap(4)],
+        for (final (index, term) in receipts.indexed) ...[
+          if (index > 0) _gap(AppLayout.listItemGap),
+          _termCard(term),
+        ],
     ];
     return _sections(
       wide,
@@ -2114,9 +2243,11 @@ class AnalysisPageState extends State<AnalysisPage>
       )),
       empty: hasData ? null : _annualEmpty(dividend: dividend),
       footer: [
-        if (interest)
-          Text(L10n.t('incomeInterestOnly'), style: TextStyles.caption),
         _gap(),
+        if (interest) ...[
+          Text(L10n.t('incomeInterestOnly'), style: TextStyles.caption),
+          _gap(AppLayout.listItemGap),
+        ],
         Text(L10n.t('analysisCurrentRates'), style: TextStyles.caption),
         if (error ||
             stats.history.values.any((e) => e.missing > 0) ||
@@ -2174,7 +2305,7 @@ class AnalysisPageState extends State<AnalysisPage>
     final scope = _annualSource == IncomeSource.dividend
         ? _scope
         : PositionScope.all;
-    _pages.jumpToPage(3);
+    _pages.jumpToPage(_offset + 3);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _visibleTab == 3) {
         _dividendPage.currentState?.selectSecurity(

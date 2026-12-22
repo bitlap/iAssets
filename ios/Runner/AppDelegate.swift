@@ -601,7 +601,7 @@ final class ProStore {
 
 /// Documents 同步仅处理受控文件；耗时下载和文件协调均不占用主线程。
 enum StorageCloudBridge {
-  static let names = ["stock_state.json", "asset_sync_state.json", "settings_sync_state.json", "profit_sync_state.json"]
+  static let names = ["stock_state.json", "asset_sync_state.json", "settings_sync_state.json", "profit_sync_state.json", "portfolio_history.json"]
   static let legacyNames = ["stocks.json", "records.json", "dividend_records.json", "assets.json", "asset_state.json", "settings.json", "profit_history_daily.json", "profit_history_intraday.json", "today_baseline.json"]
   static let queue = DispatchQueue(label: "org.bitlap.assets.cloud-files", qos: .utility)
 

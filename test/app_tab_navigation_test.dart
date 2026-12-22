@@ -143,8 +143,8 @@ void main() {
       await staysSelected(0);
       final inner = find.byKey(const ValueKey('analysis-pages'));
       double tabIndex() => tester.widget<PageView>(inner).controller!.page!;
-      for (final index in [1, 2, 1, 2, 3]) {
-        final start = index == 2
+      for (final index in [1, 2, 3, 2, 3, 4]) {
+        final start = index == 3
             ? tester.getCenter(find.byKey(const ValueKey('analysisAnnual')))
             : tester.getCenter(inner);
         await tester.dragFrom(
@@ -160,7 +160,7 @@ void main() {
       expect(bar().selectedIndex, 1);
       await select(0);
       await staysSelected(0);
-      expect(tabIndex(), 3);
+      expect(tabIndex(), 4);
       // 动画中途开始拖动后，按钮应回到手势最终停留的页面。
       await select(3);
       await tester.pump(const Duration(milliseconds: 80));

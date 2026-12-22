@@ -2,6 +2,8 @@ iAssets: Varojen seuranta
 
 Paljonko osinkoja ja korkoja on odotettavissa tässä kuussa? Näet osakkeet, rahastot, käteisen ja talletukset valitsemassasi valuutassa.
 
+Näet päivän kokonaisarvon ja jakauman napauttamalla yleiskuvan käyrää tai vetämällä sitä pitkin. Valuutan vaihto käyttää kullekin päivälle tallennettuja kursseja.
+
 Osakkeet, rahastot ja ETF:t
 • Hae osakkeita, rahastoja ja ETF:iä eri markkinoilta. Kirjaa ostot ja myynnit, tarkastele voittoja ja tappioita erillään netto-osingoista ja seuraa osakkeiden jakamisia ja yhdistämisiä. Kaupat ja osingot näkyvät historiassa myös myynnin jälkeen. Kirjaa sama osake eri tileille ja vertaa kuluja ja osinkoja tileittäin.
 

@@ -157,7 +157,7 @@ class _AnnualDividendCardState extends State<AnnualDividendCard> {
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 6,
+              spacing: AppLayout.listItemGap,
               children: [
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,

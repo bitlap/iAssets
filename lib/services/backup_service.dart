@@ -1,3 +1,4 @@
+import 'asset_history.dart';
 import '../models/deposit_term.dart';
 import '../models/asset_activity.dart';
 
@@ -20,7 +21,7 @@ import 'serde/replicated_document.dart';
 import 'serde/reliable_profit_store.dart';
 
 /// 将股票、操作/股息记录、盈亏历史、手动资产及设置合并为 JSON 备份。
-/// 不包含交易所凭据/余额、Pro 凭据或本机隐私偏好。
+/// 资产总览只带数字币美元汇总估值，不含逐币余额、交易所凭据、Pro 凭据或本机隐私偏好。
 class BackupService {
   BackupService._();
 
@@ -129,6 +130,9 @@ class BackupService {
       'operationRecords': recordsToJson(snapshot.operations),
       'dividendRecords': dividendRecordsToJson(snapshot.dividends),
       'settings': settings,
+      'portfolioHistory': [
+        for (final day in await IcloudStorage.portfolioDays()) day.toJson(),
+      ],
       'profitHistory': rollback ? profits : _portableHistory(profits),
       'syncRecovery': recovery,
       'assets': assetsToJson(assets),
@@ -300,6 +304,9 @@ class BackupService {
       // 拒绝 NaN、Infinity 和不能序列化的备份对象，再创建回滚备份。
       jsonEncode(data);
 
+      final portfolio = data.containsKey('portfolioHistory')
+          ? AssetHistory.parseBackup(data['portfolioHistory'])
+          : null;
       final history = (data['profitHistory'] as Map?)?.cast<String, dynamic>();
       if (history != null) ReliableProfitStore.parseBackup(history);
 
@@ -361,6 +368,8 @@ class BackupService {
           );
         }
 
+        // Older backups have no portfolio field. An absent section must not erase history.
+        if (portfolio != null) await IcloudStorage.restorePortfolio(portfolio);
         if (history != null) {
           await IcloudStorage.importProfitHistory(
             rollback ? history : _portableHistory(history),
@@ -421,6 +430,7 @@ class BackupService {
         data['dividendRecords'] != null ||
         data['settings'] != null ||
         data['assets'] != null ||
+        data['portfolioHistory'] != null ||
         data['profitHistory'] != null;
   }
 

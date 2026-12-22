@@ -136,6 +136,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
   String _scope(String scope) => L10n.t(switch (scope) {
     'stocks' => 'tabStock',
     'assets' => 'tabAsset',
+    'portfolio' => 'assetTotalAssets',
     'profits' => 'syncProfitHistory',
     _ => 'syncItemSettings',
   });
@@ -610,7 +611,9 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
     ),
   );
 
-  String _kind(SyncConflict conflict) => conflict.scope == 'profits'
+  String _kind(SyncConflict conflict) => conflict.scope == 'portfolio'
+      ? 'portfolio'
+      : conflict.scope == 'profits'
       ? 'profit'
       : const {
           'field/asset_categories',
@@ -620,6 +623,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       : conflict.id.split('/').first;
 
   String _kindLabel(String kind) => L10n.t(switch (kind) {
+    'portfolio' => 'assetTotalAssets',
     'profit' => 'syncProfitHistory',
     'closed' => 'closedPositions',
     'stock' => 'syncHoldingDetails',
@@ -651,6 +655,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
 
   String _recordName(SyncConflict conflict) {
     if (conflict.scope == 'settings') return _conflictTitle(conflict);
+    if (conflict.scope == 'portfolio') return conflict.id.split('/').first;
     if (conflict.scope == 'profits') {
       return L10n.t(switch (conflict.id.split('/').first) {
         'daily' => 'syncDailyProfits',

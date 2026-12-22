@@ -15,6 +15,8 @@ import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/config/stock_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/calculator_models.dart';
+import 'package:assets/models/stock_model.dart' show ProfitSnapshot;
+import 'package:assets/utils/trading_day_util.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
@@ -396,6 +398,67 @@ void main() {
     await close();
   });
 
+  for (final wide in [false, true]) {
+    testWidgets('盈亏曲线展开和再次折叠保持同一顶部位置 wide=$wide', (tester) async {
+      tester.view.physicalSize = Size(wide ? 1024 : 360, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final now = DateTime.now();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: StockHeaderCard(
+                wide: wide,
+                selectedCurrency: 'USD',
+                totalAssets: 100,
+                totalMarketValue: 100,
+                totalCost: 80,
+                totalProfit: 20,
+                totalRealizedPL: 0,
+                totalProfitPercent: 25,
+                todayProfit: 1,
+                todayProfitPercent: 1,
+                totalSellAmount: 0,
+                todaySeries: (
+                  day: TradingDayUtil.tradingDayKey(now),
+                  baseline: 19.0,
+                  points: [
+                    ProfitSnapshot(time: now, totalProfit: 19),
+                    ProfitSnapshot(
+                      time: now.add(const Duration(seconds: 1)),
+                      totalProfit: 20,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      Rect rect(String key) => tester.getRect(find.byKey(ValueKey(key)));
+      List<double> tops() => [
+        tester.getTopLeft(find.byType(SummaryCardFrame)).dy,
+        tester.getTopLeft(find.text(r'$100.00')).dy,
+        tester.getTopLeft(find.byType(ProfitChartWidget)).dy,
+      ];
+      final initial = tops();
+      final preview = rect('profit-preview');
+      await tester.tap(find.byIcon(Icons.expand_more));
+      await tester.pumpAndSettle();
+      final expanded = tops();
+      final plot = rect('profit-plot');
+      await tester.tap(find.byIcon(Icons.expand_less));
+      await tester.pumpAndSettle();
+      expect(expanded, initial);
+      expect(tops(), initial);
+      expect(rect('profit-preview'), preview);
+      expect(plot.height, closeTo(wide ? 140 : 100, .01));
+      expect(plot.top, preview.top);
+    });
+  }
+
   for (final brightness in Brightness.values) {
     testWidgets('summary cards omit internal refresh bars in $brightness', (
       tester,
@@ -445,9 +508,9 @@ void main() {
       expect(
         toggleRect.top -
             tester.getRect(find.byKey(const ValueKey('profit-preview'))).bottom,
-        closeTo(4, .01),
+        closeTo(2, .01),
       );
-      void expectSummarySpacing(String label, Rect last) {
+      void expectSummarySpacing(String label, Rect last, {double bottom = 10}) {
         expect(find.byType(ExchangeRateNotice), findsNothing);
         expect(find.textContaining(L10n.t('exchangeRateStatus')), findsNothing);
         final frame = tester.getRect(find.byType(SummaryCardFrame));
@@ -458,18 +521,19 @@ void main() {
           tester.getRect(find.text(r'$100.00')).top - frame.top,
           closeTo(30.5, .01),
         );
-        expect(frame.bottom - last.bottom, closeTo(10.5, .01));
+        expect(frame.bottom - last.bottom, closeTo(bottom + .5, .01));
       }
 
       expectSummarySpacing(
         "${L10n.t('cryptoAll')} · ${L10n.t('assetTotalAssets')}",
         toggleRect,
+        bottom: 2,
       );
       final metricsBottom = tester.getRect(metrics.first).bottom;
       expect(
         tester.getRect(find.byKey(const ValueKey('profit-preview'))).top -
             metricsBottom,
-        closeTo(4, .01),
+        closeTo(2, .01),
       );
       await tester.tap(toggle);
       await tester.pumpAndSettle();
@@ -482,8 +546,17 @@ void main() {
       final plot = tester.getRect(
         find.byKey(const ValueKey('profit-expanded-chart')),
       );
-      expect(ranges.top - metricsBottom, closeTo(8, .01));
-      expect(plot.top - ranges.bottom, closeTo(8, .01));
+      expect(plot.top - metricsBottom, closeTo(2, .01));
+      expect(ranges.top - plot.bottom, closeTo(8, .01));
+      final collapse = tester.getRect(
+        find.widgetWithIcon(TextButton, Icons.expand_less),
+      );
+      expect(collapse.size, toggleRect.size);
+      expect(collapse.top - ranges.bottom, closeTo(2, .01));
+      expect(
+        tester.getRect(find.byType(SummaryCardFrame)).bottom - collapse.bottom,
+        closeTo(2.5, .01),
+      );
       await tester.tap(find.byIcon(Icons.expand_less));
       await tester.pumpAndSettle();
       expect(tester.getRect(toggle), toggleRect);
@@ -649,6 +722,10 @@ void main() {
         await tester.tap(find.byIcon(Icons.help_outline).at(1));
         await tester.pumpAndSettle();
         expect(find.text(StockConfig.assetTotalProfitHelp), findsOneWidget);
+        expect(
+          find.textContaining(L10n.t('profitChartRateHelp')),
+          findsOneWidget,
+        );
         expect(find.text(StockConfig.assetCostDetailLabel), findsOneWidget);
         // 标题已统一为持仓盈亏，同名文字在弹窗中只能出现一次。
         expect(
@@ -662,6 +739,16 @@ void main() {
         expect(tester.takeException(), isNull);
         Navigator.of(
           tester.element(find.text(StockConfig.assetTotalProfitHelp)),
+        ).pop();
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(Icons.help_outline).at(2));
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining(L10n.t('profitChartRateHelp')),
+          findsOneWidget,
+        );
+        Navigator.of(
+          tester.element(find.text(StockConfig.assetTodayProfitHelp)),
         ).pop();
         await tester.pumpAndSettle();
         await tester.pumpWidget(

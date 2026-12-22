@@ -24,6 +24,32 @@ void main() {
   });
   tearDown(() => root.delete(recursive: true));
 
+  test('跨交易日归档保留多年前的每日盈亏，设备同步和备份恢复不截断', () async {
+    final now = DateTime.now();
+    ProfitSnapshot old(int days, double amount) => ProfitSnapshot(
+      time: now.subtract(Duration(days: days)),
+      totalProfit: amount,
+    );
+    one.cloudDirectory = two.cloudDirectory = cloud.path;
+    await one.saveHistory('daily', [old(980, 7), old(366, 12)]);
+    await one.saveHistory('intraday', [old(2, 28)]);
+    await one.record(30);
+    for (final store in [one, two]) {
+      expect((await store.readHistory('daily')).map((s) => s.totalProfit), [
+        7,
+        12,
+        28,
+      ]);
+    }
+    final restored = ReliableProfitStore('${root.path}/restored');
+    await restored.importData(await two.exportData());
+    expect((await restored.readHistory('daily')).map((s) => s.totalProfit), [
+      7,
+      12,
+      28,
+    ]);
+  });
+
   test('删除与重置通过设备副本同步，旧基线无法覆盖新起点', () async {
     one.cloudDirectory = two.cloudDirectory = cloud.path;
     await one.record(20);

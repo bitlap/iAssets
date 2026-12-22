@@ -1,7 +1,8 @@
+import 'package:assets/widgets/common/chart_period.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:assets/config/stock_config.dart';
+import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/utils/trading_day_util.dart';
@@ -11,6 +12,21 @@ import 'package:assets/widgets/common/profit_chart.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('按日历月倒推并处理月末、跨年和闰日', () {
+    expect(
+      ChartPeriod.month.start(DateTime(2024, 3, 31)),
+      DateTime(2024, 2, 29),
+    );
+    expect(
+      ChartPeriod.year.start(DateTime(2024, 2, 29)),
+      DateTime(2023, 2, 28),
+    );
+    expect(
+      ChartPeriod.quarter.start(DateTime(2026, 2, 1)),
+      DateTime(2025, 11, 1),
+    );
+    expect(ChartPeriod.all.start(DateTime(2026)), isNull);
+  });
   setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
@@ -18,6 +34,60 @@ void main() {
           (call) async => '/tmp/iassets-tests',
         );
   });
+
+  for (final wide in [false, true]) {
+    testWidgets('盈亏预览紧凑，空状态与总览共用提示布局 wide=$wide', (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(wide ? 1024 : 360, 820);
+      addTearDown(tester.view.reset);
+      final now = DateTime.now();
+      Future<void> render(List<double> values) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: ProfitChartWidget(
+                wide: wide,
+                totalProfit: 0,
+                targetCurrency: 'USD',
+                todaySeries: (
+                  day: TradingDayUtil.tradingDayKey(now),
+                  baseline: 0.0,
+                  points: [
+                    for (final (i, value) in values.indexed)
+                      ProfitSnapshot(
+                        time: now.add(Duration(seconds: i)),
+                        totalProfit: value,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      final preview = find.byKey(const ValueKey('profit-preview'));
+      await render([1, 2]);
+      expect(tester.getSize(preview).height, 32);
+      await render([1, 1]);
+      expect(tester.getSize(preview).height, 20);
+      await render([1]);
+      expect(find.byType(TrendEmpty), findsOneWidget);
+      await render([]);
+      expect(find.text(L10n.t('profitTrendHint')), findsOneWidget);
+      final compact = tester.getSize(preview).height;
+      expect(compact, lessThan(44));
+      await tester.tap(find.byIcon(Icons.expand_more));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(find.byType(TrendEmpty)).height, compact);
+      expect(find.byIcon(Icons.show_chart_outlined), findsNothing);
+      await tester.tap(find.text(AssetConfig.monthDuration(1)));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('dashboardHistory')), findsOneWidget);
+    });
+  }
 
   testWidgets('今日曲线菜单在各语言窄屏大字体下不挤占图表或增加高度', (tester) async {
     tester.view.physicalSize = const Size(320, 720);
@@ -70,11 +140,11 @@ void main() {
           tester.getRect(find.byWidget(child)),
       ];
       final before = boundsOfButtons();
-      expect(before, hasLength(5));
+      expect(before, hasLength(6));
       for (final button in before) {
         expect(button.height, closeTo(before.first.height, .01), reason: lang);
       }
-      await tester.tap(find.text(StockConfig.profitRange360d));
+      await tester.tap(find.text(L10n.t('marketAll')));
       await tester.pumpAndSettle();
       expect(boundsOfButtons(), before, reason: lang);
       await tester.tap(find.text(StockConfig.profitRangeToday));
@@ -99,6 +169,7 @@ void main() {
       final plot = tester.getRect(
         find.byKey(const ValueKey('profit-expanded-chart')),
       );
+      expect(plot.height, 120, reason: lang);
       expect(plot.contains(tester.getCenter(hint)), isTrue, reason: lang);
       // The hint must allow a gesture to reach the chart beneath it.
       await tester.dragFrom(tester.getCenter(hint), const Offset(36, 0));
@@ -203,17 +274,44 @@ void main() {
           await tester.tapAt(Offset(rect.right - 4, rect.center.dy));
           await tester.pumpAndSettle();
           expect(find.byIcon(Icons.expand_less), findsOneWidget);
-          expect(find.text(StockConfig.profitRange7d), findsOneWidget);
+          expect(find.text(AssetConfig.monthDuration(1)), findsOneWidget);
+          final inactive = tester
+              .widget<Text>(find.text(AssetConfig.monthDuration(1)))
+              .style!
+              .color!;
+          final active = tester
+              .widget<Text>(find.text(StockConfig.profitRangeToday))
+              .style!
+              .color!;
+          if (brightness == Brightness.dark) {
+            expect(
+              inactive.computeLuminance(),
+              greaterThan(AppColors.textSecondary.computeLuminance()),
+            );
+            expect(
+              active.computeLuminance(),
+              greaterThan(AppColors.accent.computeLuminance()),
+            );
+            expect(AppColors.chartAxisLabel.a, greaterThan(.4));
+          } else {
+            expect(inactive, AppColors.textSecondary);
+            expect(active, AppColors.accent);
+            expect(AppColors.chartAxisLabel.a, closeTo(.4, .001));
+          }
           final expandedRect = tester.getRect(button);
           expect(
             expandedRect.top -
                 tester
                     .getRect(
-                      find.byKey(const ValueKey('profit-expanded-chart')),
+                      find.descendant(
+                        of: find.byType(ProfitChartWidget),
+                        matching: find.byType(Wrap),
+                      ),
                     )
                     .bottom,
-            closeTo(4, .01),
+            closeTo(2, .01),
           );
+          expect(expandedRect.size, rect.size);
           expect(expandedRect.top, greaterThan(rect.top));
           expect(
             expandedRect.bottom,
@@ -226,7 +324,7 @@ void main() {
           await tester.tapAt(expandedRect.center);
           await tester.pumpAndSettle();
           expect(find.byIcon(Icons.expand_more), findsOneWidget);
-          expect(find.text(StockConfig.profitRange7d), findsNothing);
+          expect(find.text(AssetConfig.monthDuration(1)), findsNothing);
           await tester.tapAt(Offset(rect.left + 4, rect.center.dy));
           await tester.pumpAndSettle();
           expect(find.byIcon(Icons.expand_less), findsOneWidget);

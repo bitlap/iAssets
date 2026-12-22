@@ -1,0 +1,394 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:assets/models/asset_account.dart';
+import 'package:assets/models/asset_category.dart';
+import 'package:assets/models/deposit_term.dart';
+import 'package:assets/utils/center_toast.dart';
+import 'package:assets/widgets/common/portfolio_panes.dart';
+
+import 'package:assets/services/privacy_service.dart';
+import 'package:assets/widgets/common/detail_list_sheet.dart';
+import 'package:assets/widgets/analysis/analysis_page.dart';
+import 'package:assets/widgets/analysis/analysis_tabs.dart';
+import 'package:assets/widgets/common/monthly_amount_chart.dart';
+import 'package:assets/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support/core_fixtures.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory dir;
+  setUpAll(() async {
+    dir = await initializeTestStorage();
+  });
+  tearDownAll(() async {
+    await dir.delete(recursive: true);
+  });
+  testWidgets('窄屏大字与长译文，深色总览仍可滚动查看热力图', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 720);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.7;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    addTearDown(() => L10n.applyLanguage('zh'));
+    for (final language in ['zh', 'en', 'de', 'ar', 'ja']) {
+      L10n.applyLanguage(language);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(language),
+          theme: ThemeData.dark(),
+          home: Scaffold(
+            body: Directionality(
+              textDirection: L10n.isRtl ? TextDirection.rtl : TextDirection.ltr,
+              child: AnalysisPage(
+                active: true,
+                currency: 'USD',
+                currencyInHeader: true,
+                onCurrencyChanged: (_) {},
+                onRegister: (_, _) {},
+                stocks: [
+                  for (var i = 0; i < 8; i++)
+                    stock(symbol: 'S$i', custom: true, value: 15),
+                ],
+                operations: const {},
+                dividends: const {},
+                dashboard: (
+                  load: () async => const (<Never>[], <Never>[], <Never>[]),
+                  stockValue: 120,
+                  cryptoUsd: 30,
+                  includeCrypto: true,
+                  ready: true,
+                  demo: true,
+                  refresh: () async => true,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.drag(
+        find.byType(CustomScrollView).first,
+        const Offset(0, -1400),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text(L10n.t('dashboardHeat')),
+        findsOneWidget,
+        reason: language,
+      );
+      for (var i = 0; i < 8; i++) {
+        expect(find.text('S$i company'), findsOneWidget);
+      }
+    }
+  });
+  for (final width in [360.0, 1024.0]) {
+    testWidgets('总览布局、隐私与月份跳转 $width', (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 950);
+      addTearDown(tester.view.reset);
+      final hide = PrivacyService.instance.hideAmounts;
+      addTearDown(() {
+        hide.value = false;
+      });
+      const balances = (<AssetBase>[], <AssetCategory>[], <String>[]);
+      Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function()
+      load = () async => balances;
+      Future<bool> Function() refresh = () async => true;
+      final nextYear = DateTime.now().year + 1;
+      final terms = [
+        for (final (month, day, name) in [
+          (1, 6, 'January bank'),
+          (12, 24, 'December bank'),
+        ])
+          DepositTerm(
+            TimeDeposit(
+              id: name,
+              name: name,
+              durationMonths: 1,
+              principal: 100,
+              annualRate: 2,
+              currency: 'USD',
+              startDate: DateTime(nextYear, month - 1, day),
+            ),
+          ),
+      ];
+      Widget shell(String currency, {bool active = true}) => MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            active: active,
+            loadTerms: () async => terms,
+            stocks: [
+              stock(custom: true, value: 60),
+              stock(custom: true, value: 60).openIn('IBKR'),
+            ],
+            operations: const {},
+            dividends: {
+              'TEST': [dividend(date: DateTime(DateTime.now().year))],
+            },
+            currency: currency,
+            currencyInHeader: true,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            dashboard: (
+              load: load,
+              stockValue: 120,
+              cryptoUsd: 30,
+              includeCrypto: true,
+              ready: true,
+              demo: true,
+              refresh: refresh,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpWidget(shell('USD'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AnalysisTab), findsNWidgets(5));
+      expect(
+        find.byKey(const ValueKey('portfolio-split')),
+        width > 840 ? findsOneWidget : findsNothing,
+      );
+      expect(find.textContaining('150.00'), findsOneWidget);
+      await tester.tap(find.text(L10n.t('dashboardDaily')).first);
+      await tester.pumpAndSettle();
+      final sheet = find.byType(DetailListSheet);
+      expect(tester.widget<DetailListSheet>(sheet).itemCount, 2);
+      expect(find.text(L10n.t('dashboardDailyHelp')), findsOneWidget);
+      final stockRow = find
+          .descendant(
+            of: sheet,
+            matching: find.widgetWithText(Row, L10n.t('tabStock')),
+          )
+          .first;
+      final delta = find.descendant(
+        of: stockRow,
+        matching: find.byType(FittedBox),
+      );
+      expect(
+        tester.getRect(delta).right,
+        closeTo(tester.getRect(stockRow).right, .01),
+      );
+      for (final label in ['tabStock', 'cryptoTitle']) {
+        expect(
+          find.descendant(of: sheet, matching: find.text(L10n.t(label))),
+          findsOneWidget,
+        );
+      }
+      expect(
+        find.descendant(of: sheet, matching: find.textContaining('TEST')),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: sheet, matching: find.textContaining('%')),
+        findsNothing,
+      );
+      hide.value = true;
+      await tester.pumpAndSettle();
+      expect(tester.widget<DetailListSheet>(sheet).itemCount, 0);
+      hide.value = false;
+      await tester.pumpAndSettle();
+      Navigator.pop(tester.element(sheet));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(shell('USD', active: false));
+      await tester.pumpAndSettle();
+      final pending =
+          Completer<(List<AssetBase>, List<AssetCategory>, List<String>)>();
+      load = () => pending.future;
+      await tester.pumpWidget(shell('USD'));
+      await tester.pump();
+      expect(find.textContaining('150.00'), findsOneWidget);
+      expect(find.text('80.00%'), findsWidgets);
+      pending.complete(balances);
+      await tester.pumpAndSettle();
+      final quotes = Completer<bool>();
+      refresh = () => quotes.future;
+      await tester.pumpWidget(shell('USD'));
+      await tester.pumpAndSettle();
+      final revision = CenterToast.revision;
+      final refreshing = tester
+          .widget<PortfolioPanes>(find.byType(PortfolioPanes).first)
+          .onRefresh();
+      await tester.pumpAndSettle();
+      expect(CenterToast.revision, revision);
+      quotes.complete(true);
+      await refreshing;
+      await tester.pumpAndSettle();
+      expect(CenterToast.revision, revision + 1);
+      expect(find.text(L10n.t('operationCompleted')), findsOneWidget);
+      await tester.pump(CenterToast.duration);
+      await tester.pumpAndSettle();
+
+      refresh = () async => false;
+      await tester.pumpWidget(shell('USD'));
+      await tester.pumpAndSettle();
+      await tester
+          .widget<PortfolioPanes>(find.byType(PortfolioPanes).first)
+          .onRefresh();
+      await tester.pumpAndSettle();
+      expect(CenterToast.revision, revision + 2);
+      expect(find.text(L10n.t('operationCompleted')), findsNothing);
+      await tester.pump(CenterToast.duration);
+      await tester.pumpAndSettle();
+      final chart = find.byKey(const ValueKey('asset-history-chart'));
+      expect(tester.getSize(chart).height, width >= 840 ? 140 : 100);
+      Rect section(String key) => tester.getRect(find.byKey(ValueKey(key)));
+      final metricsCard = section('overview-metrics');
+      expect(
+        metricsCard.top - section('overview-trend').bottom,
+        closeTo(8, .01),
+      );
+      final nextCard = section(
+        width >= 840 ? 'overview-monthly' : 'overview-allocation',
+      );
+      expect(nextCard.top - metricsCard.bottom, closeTo(8, .01));
+      final change = find.byKey(const ValueKey('asset-history-change'));
+      expect(
+        tester.getTopLeft(chart).dy - tester.getRect(change).bottom,
+        closeTo(2, .01),
+      );
+      await tester.tapAt(tester.getCenter(chart));
+      await tester.pumpAndSettle();
+      final close = find.byKey(const ValueKey('history-close'));
+      String? date() => tester
+          .widget<Text>(find.descendant(of: close, matching: find.byType(Text)))
+          .data;
+      final firstSelection = date();
+      final marker = find.byKey(const ValueKey('history-value'));
+      expect(marker, findsOneWidget);
+      await tester.dragFrom(
+        tester.getCenter(chart),
+        Offset(tester.getSize(chart).width * .35, 0),
+      );
+      await tester.pumpAndSettle();
+      final selected = date();
+      expect(selected, isNot(firstSelection));
+      expect(tester.getRect(chart).contains(tester.getCenter(marker)), isTrue);
+      expect(find.byKey(const ValueKey('history-date')), findsOneWidget);
+      await tester.pumpWidget(shell('CNY'));
+      await tester.pumpAndSettle();
+      expect(date(), selected);
+      expect(find.text(L10n.t('exchangeRateCannotValue')), findsNothing);
+      await tester.tap(close);
+      await tester.pumpWidget(shell('USD'));
+      await tester.pumpAndSettle();
+      expect(close, findsNothing);
+      expect(marker, findsNothing);
+      expect(
+        tester
+            .widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart))
+            .values
+            .first,
+        9,
+      );
+      if (width > 840) {
+        expect(find.text('TEST company'), findsOneWidget);
+        expect(find.byKey(const ValueKey('heat-viewport')), findsOneWidget);
+        await tester.tap(find.text(L10n.t('fxType')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(L10n.t('tradingAccount')).last);
+        await tester.pumpAndSettle();
+        expect(find.text('50.00%'), findsWidgets);
+      }
+      hide.value = true;
+      await tester.pumpAndSettle();
+      expect(find.textContaining('150.00'), findsNothing);
+      expect(find.textContaining('80.00%'), findsNothing);
+      expect(find.textContaining('50.00%'), findsNothing);
+      expect(find.text('TEST company'), findsNothing);
+      hide.value = false;
+      await tester.pumpAndSettle();
+      final viewport = find.byKey(const ValueKey('heat-viewport'));
+      if (width < 840) {
+        await tester.drag(
+          find.byType(CustomScrollView).first,
+          const Offset(0, -800),
+        );
+        await tester.pumpAndSettle();
+      }
+      if (width < 840) await tester.ensureVisible(viewport);
+      await tester.pumpAndSettle();
+      final center = tester.getCenter(viewport);
+      await tester.dragFrom(center, const Offset(-150, 0));
+      await tester.pumpAndSettle();
+      expect(viewport.hitTestable(), findsOneWidget);
+      expect(find.text('100%'), findsOneWidget);
+      final left = await tester.startGesture(center - const Offset(30, 0));
+      final right = await tester.startGesture(center + const Offset(30, 0));
+      for (final dx in [15.0, 30.0, 55.0, 70.0]) {
+        await right.moveTo(center + Offset(30 + dx, 0));
+        await left.moveTo(center - Offset(30 + dx, 0));
+        await tester.pump();
+      }
+      await left.up();
+      await right.up();
+      await tester.pumpAndSettle();
+      final label = find.text('TEST company');
+      expect(tester.getSize(label).width, greaterThan(0));
+      final fit = find.byKey(const ValueKey('heat-fit'));
+      expect(
+        find.descendant(of: fit, matching: find.text('100%')),
+        findsNothing,
+      );
+      final x = tester.getCenter(label).dx;
+      await tester.dragFrom(center, const Offset(70, 0));
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(label).dx, greaterThan(x));
+      final moved = tester.getCenter(label);
+      await tester.dragFrom(center, const Offset(-80, -60));
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(label).dx, lessThan(moved.dx));
+      expect(tester.getCenter(label).dy, lessThan(moved.dy));
+      await tester.tap(fit);
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: fit, matching: find.text('100%')),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const ValueKey('heat-plus')));
+      await tester.pumpAndSettle();
+      expect(find.text('200%'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('heat-minus')));
+      await tester.pumpAndSettle();
+      final firstEvent = find.text('January bank');
+      final lastEvent = find.text('December bank');
+      if (firstEvent.evaluate().isEmpty) {
+        await tester.drag(
+          find.byType(CustomScrollView).at(width >= 840 ? 1 : 0),
+          const Offset(0, -600),
+        );
+        await tester.pumpAndSettle();
+      }
+      expect(tester.getTopLeft(firstEvent).dx, tester.getTopLeft(lastEvent).dx);
+      final bar = find.byKey(const ValueKey('monthly-bar-0'));
+      await tester.ensureVisible(bar);
+      await tester.tap(bar);
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart))
+            .selectedMonth,
+        0,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const ValueKey('cryptoOverview')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('analysisCalendar')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<AnalysisTab>(find.byKey(const ValueKey('analysisCalendar')))
+            .selected,
+        isTrue,
+      );
+      Rect bounds(String key) => tester.getRect(find.byKey(ValueKey(key)));
+      final toolbar = bounds('calendar-toolbar');
+      expect(toolbar.top - bounds('calendar-summary').bottom, closeTo(8, .01));
+      expect(bounds('calendar-grid').top - toolbar.bottom, closeTo(8, .01));
+    });
+  }
+}

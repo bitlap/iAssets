@@ -282,16 +282,6 @@ class ReliableProfitStore {
         ..removeWhere((key, _) => remove.contains(key));
       if (previous.isNotEmpty) {
         next.addAll(_encodeHistory('daily', previous.values.toList()));
-        next.removeWhere(
-          (key, row) =>
-              key.startsWith('daily/') &&
-              now
-                      .difference(
-                        DateTime.parse((row as Map)['time'] as String),
-                      )
-                      .inDays >
-                  365,
-        );
       }
       if (series.baseline == null || reset != null) {
         next['baseline/$day'] = {

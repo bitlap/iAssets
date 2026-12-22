@@ -1,5 +1,5 @@
-• Päivitä osakekursseja toistuvasti ja tarkista, että ”Päivän voitto/tappio” ja kaavio seuraavat uusia hintoja.
-• Testaa hitaita yhtiötapahtumakyselyjä ja toistuvia päivityksiä. Vahvistamattomien osakesplittien tulee säilyttää aiempi tuottohistoria.
+• Näet päivän kokonaisarvon ja jakauman napauttamalla yleiskuvan käyrää tai vetämällä sitä pitkin. Valuutan vaihto käyttää kullekin päivälle tallennettuja kursseja. Muutos eilisestä viimeisestä täydestä arvostuksesta sisältää tulevat ja lähtevät rahavirrat sekä valuuttakurssien muutokset.
+• Tarkista osakkeiden voittojen ja tappioiden kuukausijaksot ja koko historia. Kokeile päivätietojen iCloud-synkronointia ja palautusta varmuuskopiosta. Voitto- ja tappiokaavio käyttää kullekin päivälle tallennettua valuuttakurssia. Tälle päivälle ja puuttuvien kurssien tilalle käytetään viimeisintä saatavilla olevaa kurssia.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

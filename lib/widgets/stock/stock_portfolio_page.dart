@@ -814,25 +814,28 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     );
   }
 
-  /// 统一刷新：同步云端→推送本地脏数据→拉取汇率→加载股票→拉取行情
+  /// Returns whether the requested quotes are fresh for this refresh.
+  Future<bool> refreshQuotes() async {
+    if (_demo != null) {
+      await _syncStockData();
+      return true;
+    }
+    final requestedAfter = DateTime.now();
+    await _refreshAll(forceQuotes: true);
+    return stocks.where((s) => !s.isCustom).every((s) {
+      final time = _quoteService.requestedAt(s.secid);
+      return time != null && !time.isBefore(requestedAfter);
+    });
+  }
+
   Future<void> _manualRefresh() async {
     try {
-      if (_demo != null) {
-        await _syncStockData();
-        if (mounted) CenterToast.success(context, L10n.t('operationCompleted'));
-        return;
-      }
-      final requestedAfter = DateTime.now();
-      await _refreshAll(forceQuotes: true);
+      final complete = await refreshQuotes();
       if (!mounted) return;
-      final incomplete = stocks.where((s) => !s.isCustom).any((s) {
-        final time = _quoteService.requestedAt(s.secid);
-        return time == null || time.isBefore(requestedAfter);
-      });
-      if (incomplete) {
-        CenterToast.warning(context, L10n.t('analysisUnavailable'));
-      } else {
+      if (complete) {
         CenterToast.success(context, L10n.t('operationCompleted'));
+      } else {
+        CenterToast.warning(context, L10n.t('analysisUnavailable'));
       }
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
@@ -1814,6 +1817,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 StockHeaderCard(
+                  wide: wide,
                   usesExchangeRates: usesExchangeRates,
                   selectedCurrency: selectedCurrency,
                   totalAssets: summary.totalAssets,

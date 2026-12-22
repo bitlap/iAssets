@@ -227,6 +227,8 @@ class ExchangeRateService extends ChangeNotifier {
         : ExchangeRateFreshness.cached;
   }
 
+  DateTime? get sourceUpdatedAt => _sourceUpdatedAt;
+
   /// 成功获取当前汇率的请求时间；供应商数据日期另用于 freshness 判断。
   DateTime? get lastUpdatedAt {
     effectiveRates;
@@ -258,13 +260,13 @@ class ExchangeRateService extends ChangeNotifier {
   Future<double?> conversionRate(String from, String to) async {
     if (from == to) return 1;
     final rates = await fetchRates();
-    return _conversionRate(rates, from, to);
+    return conversionRateFrom(rates, from, to);
   }
 
   /// 用于同步更新旧持仓；没有真实汇率就保留原价格，避免重解释历史成本。
   double? cachedConversionRate(String from, String to) {
     if (from == to) return 1;
-    return _conversionRate(effectiveRates, from, to);
+    return conversionRateFrom(effectiveRates, from, to);
   }
 
   static String _baseCurrency(String code) =>
@@ -274,7 +276,7 @@ class ExchangeRateService extends ChangeNotifier {
   static bool requiresExchangeRate(String from, String to) =>
       _baseCurrency(from) != _baseCurrency(to);
 
-  static double? _conversionRate(
+  static double? conversionRateFrom(
     Map<String, double>? rates,
     String from,
     String to,

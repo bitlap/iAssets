@@ -1,5 +1,5 @@
-• Aggiorna più volte le quotazioni e verifica che “Guadagno/perdita di oggi” e il grafico seguano i nuovi prezzi.
-• Prova richieste lente sulle operazioni societarie e aggiornamenti ripetuti. I frazionamenti non confermati devono conservare lo storico dei guadagni.
+• Tocca il grafico di riepilogo o trascina il dito per vedere il totale e la ripartizione per data. Quando cambi valuta si applicano i tassi salvati quel giorno. Variazione dall’ultima valutazione completa di ieri. Include entrate e uscite di fondi e variazioni dei tassi di cambio.
+• Verifica gli intervalli in mesi e la cronologia completa di profitti e perdite sulle azioni. Prova la sincronizzazione iCloud e il ripristino dei dati giornalieri dal backup. Il grafico dei profitti e delle perdite usa il tasso di cambio registrato per ogni giorno. Per oggi o se manca il tasso storico, usa l’ultimo disponibile.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

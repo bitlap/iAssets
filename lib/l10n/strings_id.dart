@@ -955,6 +955,12 @@ const Map<String, String> stringsId = {
   "positionPerformanceHint": "Laba/rugi posisi memakai biaya yang dikoreksi. Grafik imbal hasil dan laba/rugi hari ini tidak mencakup perubahan pembukuan dari koreksi posisi.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Peta panas kepemilikan",
+  "dashboardDailyHelp": "Perubahan sejak penilaian lengkap terakhir kemarin mencakup dana masuk dan keluar serta perubahan kurs.",
+  "dashboardDaily": "Perubahan harian",
+  "profitChartRateHelp": "Grafik laba rugi menggunakan kurs yang tercatat untuk setiap hari. Untuk hari ini atau jika kurs historis tidak tersedia, grafik menggunakan kurs terbaru yang tersedia.",
+  "profitTrendHint": "Tren muncul setelah dua data tercatat",
+  "dashboardHistory": "Tren muncul setelah data dua hari tersedia",
   "analysisTitle": "Analisis",
   "analysisSubtitle": "Dividen dan kepemilikan saham",
   "analysisCalendar": "Kalender pendapatan",

@@ -952,6 +952,12 @@ const Map<String, String> stringsTr = {
   "positionPerformanceHint": "Pozisyon kâr/zararı düzeltilmiş maliyeti kullanır. Getiri grafikleri ve bugünkü kâr/zarar, pozisyon düzeltmelerinin muhasebe farklarını içermez.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Pozisyon ısı haritası",
+  "dashboardDailyHelp": "Dünkü son tam değerlemeye göre değişim, para giriş ve çıkışları ile döviz kuru değişimlerini içerir.",
+  "dashboardDaily": "Günlük değişim",
+  "profitChartRateHelp": "Kâr ve zarar grafiğinde her gün için o gün kaydedilen döviz kuru kullanılır. Bugün veya geçmiş kur verisi bulunmayan günler için mevcut en son kur uygulanır.",
+  "profitTrendHint": "İki kayıt sonrasında eğilim gösterilir",
+  "dashboardHistory": "İki günlük veri olduğunda eğilim gösterilir",
   "analysisTitle": "Analiz",
   "analysisSubtitle": "Temettüler ve stoklar",
   "analysisCalendar": "Gelir takvimi",
