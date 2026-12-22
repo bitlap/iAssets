@@ -25,6 +25,7 @@ Optional environment variables:
   IOS_WIDGET_PROFILE_NAME App Store profile name for the widget extension
   IOS_MANUAL_SIGNING      true for CI distribution archive; default false
   IOS_MANAGE_BUILD_NUMBER Allow Xcode to renumber on upload; default false
+  IOS_SIGNING_CONFIG Local signing JSON; defaults to ~/.config/iassets/signing.json
 
 Choose a build number not yet uploaded. --dry-run validates
 configuration and prints the commands without building or uploading.
@@ -47,7 +48,7 @@ done
 project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 load_config() {
   local name index
-  local names=(ASC_KEY_PATH ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID BUILD_NAME BUILD_NUMBER RELEASE_OUTPUT_DIR PRO_LEGACY_CUTOFF PRO_PRIVACY_URL IOS_APP_PROFILE_NAME IOS_WIDGET_PROFILE_NAME IOS_MANUAL_SIGNING IOS_MANAGE_BUILD_NUMBER)
+  local names=(ASC_KEY_PATH ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID BUILD_NAME BUILD_NUMBER RELEASE_OUTPUT_DIR PRO_LEGACY_CUTOFF PRO_PRIVACY_URL IOS_APP_PROFILE_NAME IOS_WIDGET_PROFILE_NAME IOS_MANUAL_SIGNING IOS_MANAGE_BUILD_NUMBER IOS_SIGNING_CONFIG)
   local saved_names=() saved_values=()
   for name in "${names[@]}"; do
     if [[ ${!name+x} ]]; then
@@ -127,6 +128,22 @@ if [[ -n "${IOS_APP_PROFILE_NAME:-}" || -n "${IOS_WIDGET_PROFILE_NAME:-}" ]]; th
   [[ -n "${IOS_APP_PROFILE_NAME:-}" && -n "${IOS_WIDGET_PROFILE_NAME:-}" ]] || fail 'Set both IOS_APP_PROFILE_NAME and IOS_WIDGET_PROFILE_NAME.'
 fi
 
+# 在创建归档目录、Flutter 配置和编译前完成签名验证。CI 已有自己的隔离钥匙串。
+local_signing_config="${IOS_SIGNING_CONFIG:-$HOME/.config/iassets/signing.json}"
+if [[ -z "${IASSETS_LOCAL_SIGNING_KEYCHAIN:-}" && "${GITHUB_ACTIONS:-false}" != true ]]; then
+  if [[ -n "${IOS_SIGNING_CONFIG:-}" || -f "$local_signing_config" ]]; then
+    [[ -f "$local_signing_config" ]] || fail 'IOS_SIGNING_CONFIG must point to a local signing JSON file.'
+    [[ -n "${IOS_APP_PROFILE_NAME:-}" && -n "${IOS_WIDGET_PROFILE_NAME:-}" ]] || fail 'Isolated local signing requires both App Store profiles.'
+    export IOS_MANUAL_SIGNING=true
+    if "$dry_run"; then
+      printf 'Local signing: isolated keychain; dry-run will not read private keys or create a keychain.\n'
+    else
+      exec python3 "$project_dir/scripts/ios_local_signing.py" --config "$local_signing_config" \
+        --team "$signing_team" -- bash "$project_dir/scripts/release_ios.sh" "$@"
+    fi
+  fi
+fi
+
 output_dir="${RELEASE_OUTPUT_DIR:-$project_dir/output/ios-releases/$(date +%Y%m%d-%H%M%S)-$$}"
 [[ "$output_dir" = /* ]] || output_dir="$project_dir/$output_dir"
 # 不得覆盖已有归档、IPA 文件或上传日志。
@@ -141,7 +158,7 @@ for destination in ('export', 'upload'):
                'signingStyle': 'automatic', 'teamID': team,
                'uploadSymbols': True, 'manageAppVersionAndBuildNumber': destination == 'upload' and os.environ.get('IOS_MANAGE_BUILD_NUMBER') == 'true'}
     if os.environ.get('IOS_APP_PROFILE_NAME'):
-        options.update(signingStyle='manual', signingCertificate='Apple Distribution',
+        options.update(signingStyle='manual', signingCertificate=os.environ.get('IASSETS_SIGNING_IDENTITY', 'Apple Distribution'),
                        provisioningProfiles={
                            'org.bitlap.assets': os.environ['IOS_APP_PROFILE_NAME'],
                            'org.bitlap.assets.AssetsWidget': os.environ['IOS_WIDGET_PROFILE_NAME'],
@@ -154,8 +171,11 @@ PY
 archive_signing_args=("DEVELOPMENT_TEAM=$signing_team")
 if [[ "${IOS_MANUAL_SIGNING:-false}" == true ]]; then
   [[ -n "${IOS_APP_PROFILE_NAME:-}" && -n "${IOS_WIDGET_PROFILE_NAME:-}" ]] || fail 'Manual signing requires both profiles.'
-  archive_signing_args+=(CODE_SIGN_STYLE=Manual 'CODE_SIGN_IDENTITY=Apple Distribution'
+  archive_signing_args+=(CODE_SIGN_STYLE=Manual "CODE_SIGN_IDENTITY=${IASSETS_SIGNING_IDENTITY:-Apple Distribution}"
     "IASSETS_APP_PROFILE=$IOS_APP_PROFILE_NAME" "IASSETS_WIDGET_PROFILE=$IOS_WIDGET_PROFILE_NAME")
+fi
+if [[ -n "${IASSETS_LOCAL_SIGNING_KEYCHAIN:-}" ]]; then
+  archive_signing_args+=("OTHER_CODE_SIGN_FLAGS=--keychain \"$IASSETS_LOCAL_SIGNING_KEYCHAIN\"")
 fi
 [[ "${IOS_MANAGE_BUILD_NUMBER:-false}" == true || "${IOS_MANAGE_BUILD_NUMBER:-false}" == false ]] || fail 'IOS_MANAGE_BUILD_NUMBER must be true or false.'
 [[ "${IOS_MANUAL_SIGNING:-false}" == true || "${IOS_MANUAL_SIGNING:-false}" == false ]] || fail 'IOS_MANUAL_SIGNING must be true or false.'

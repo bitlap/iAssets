@@ -197,7 +197,7 @@ class TestReleaseDryRun(unittest.TestCase):
                 path = binary / name
                 path.write_text(f'#!/bin/sh\n{content}\n'); path.chmod(0o700)
             key = temp / 'dummy.p8'; key.write_text('not-a-real-key')
-            env = dict(os.environ, PATH=f'{binary}:{os.environ["PATH"]}', ASC_KEY_PATH=str(key),
+            env = dict(os.environ, HOME=str(temp / 'home'), PATH=f'{binary}:{os.environ["PATH"]}', ASC_KEY_PATH=str(key),
                        ASC_KEY_ID='DUMMY123', ASC_ISSUER_ID='00000000-0000-0000-0000-000000000000',
                        PRO_LEGACY_CUTOFF=ci.CUTOFF, PRO_PRIVACY_URL='https://example.org/privacy',
                        APPLE_TEAM_ID='TEAM123456', BUILD_NAME='3.0.0', BUILD_NUMBER='1000.0.1',
@@ -235,6 +235,30 @@ class TestReleaseDryRun(unittest.TestCase):
             bad = subprocess.run(['bash', 'scripts/release_ios.sh', '--dry-run'], cwd=ROOT,
                                  env=env, text=True, capture_output=True)
             self.assertNotEqual(bad.returncode, 0)
+
+    def test_local_signing_dry_run_does_not_read_credentials(self):
+        with tempfile.TemporaryDirectory() as folder:
+            temp = Path(folder)
+            binary = temp / 'bin'; binary.mkdir()
+            for name, content in [('uname', 'echo Darwin'), ('flutter', 'exit 99'),
+                                  ('xcodebuild', 'exit 99'), ('security', 'exit 99')]:
+                path = binary / name
+                path.write_text(f'#!/bin/sh\n{content}\n'); path.chmod(0o700)
+            key = temp / 'dummy.p8'; key.write_text('not-a-real-key')
+            config = temp / 'signing.json'; config.write_text('INVALID JSON: must not read keys in dry-run')
+            env = dict(os.environ, HOME=str(temp / 'home'), GITHUB_ACTIONS='false',
+                       PATH=f'{binary}:{os.environ["PATH"]}', ASC_KEY_PATH=str(key),
+                       ASC_KEY_ID='DUMMY123', ASC_ISSUER_ID='00000000-0000-0000-0000-000000000000',
+                       PRO_LEGACY_CUTOFF=ci.CUTOFF, APPLE_TEAM_ID='TEAM123456',
+                       BUILD_NAME='3.0.0', BUILD_NUMBER='1', IOS_APP_PROFILE_NAME='app-profile',
+                       IOS_WIDGET_PROFILE_NAME='widget-profile', IOS_SIGNING_CONFIG=str(config),
+                       RELEASE_OUTPUT_DIR=str(temp / 'release'))
+            result = subprocess.run(['bash', 'scripts/release_ios.sh', '--dry-run'],
+                                    cwd=ROOT, env=env, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('dry-run will not read private keys', result.stdout)
+            self.assertIn('CODE_SIGN_STYLE=Manual', result.stdout)
+            self.assertNotIn('INVALID JSON', result.stdout)
 
 
 if __name__ == '__main__':
