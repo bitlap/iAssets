@@ -69,6 +69,8 @@ TestFlight 使用 Apple 沙盒：可以测试订阅、买断及其恢复，但�
 
 ## CI 触发范围
 
+master 的 Flutter CI 按提交 SHA 使用独立并发组，保留每个提交的验证结果，供同源 Android 测试包同步核对。PR 和 develop 仍可取消被新提交替代的旧检查，tag 验证保持不取消。只关闭取消但共用同一并发组仍可能丢失排队任务，因此 master 同时隔离并发组，参见 [GitHub 并发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)。
+
 `master`、`develop` 推送及目标为这两个分支的 PR 按以下范围检查。普通分支和 PR 不运行 macOS 原生测试。相同分支或 PR 的旧检查可被新提交取代。
 
 | 变更 | 自动任务 |

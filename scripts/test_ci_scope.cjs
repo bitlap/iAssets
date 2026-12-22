@@ -62,3 +62,34 @@ test('website-only pushes and PRs bypass app jobs and release drafts', () => {
   assert.match(event('flutter-ci', 'push'), /tags:.*'\*\*'/);
   assert.deepEqual(triggers('ios-testflight').match(/^  \w+:/gm), ['  workflow_dispatch:']);
 });
+
+test('each master commit keeps its Flutter validation for Android publication', () => {
+  const { readFileSync } = require('node:fs');
+  const { join } = require('node:path');
+  const yaml = readFileSync(join(__dirname, '../.github/workflows/flutter-ci.yml'), 'utf8');
+  const concurrency = yaml.match(/^concurrency:\n([\s\S]*?)(?=\n\w)/m)[1];
+  const group = concurrency.match(/^  group: (.+)$/m)[1];
+  const cancel = concurrency.match(/^  cancel-in-progress: \$\{\{ (.+) \}\}$/m)[1];
+  // These expressions use string comparisons, booleans and startsWith, whose
+  // semantics agree with JavaScript for these GitHub context fixtures.
+  const evaluate = (expression, github) => Function('github', 'startsWith', `return (${expression})`)(
+    github, (value, prefix) => value.startsWith(prefix));
+  const policy = github => ({
+    group: group.replace(/\$\{\{\s*(.*?)\s*\}\}/g, (_, expression) => evaluate(expression, github)),
+    cancel: evaluate(cancel, github),
+  });
+  const context = (ref, sha, number = null) => ({
+    workflow: 'Flutter CI', event_name: number ? 'pull_request' : 'push',
+    event: { pull_request: { number } }, ref, sha,
+  });
+  const master = ['a', 'b', 'c'].map(sha => policy(context('refs/heads/master', sha)));
+  assert.equal(new Set(master.map(item => item.group)).size, 3);
+  assert.ok(master.every(item => item.cancel === false));
+  for (const [ref, number] of [['refs/pull/1/merge', 1], ['refs/heads/develop', null]]) {
+    const first = policy(context(ref, 'a', number));
+    const next = policy(context(ref, 'b', number));
+    assert.equal(first.group, next.group);
+    assert.equal(next.cancel, true);
+  }
+  assert.equal(policy(context('refs/tags/v3.3.0', 'a')).cancel, false);
+});
