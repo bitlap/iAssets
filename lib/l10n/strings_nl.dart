@@ -946,7 +946,10 @@ const Map<String, String> stringsNl = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Heatmap van posities",
+  "dashboardDailyHelp": "De verandering sinds de laatste volledige waardering van gisteren omvat stortingen, opnames en wisselkoersschommelingen.",
   "dashboardDaily": "Dagverschil",
+  "profitChartRateHelp": "De winst- en verliesgrafiek gebruikt de vastgelegde wisselkoers per dag. Voor vandaag en dagen zonder historische koers geldt de laatst beschikbare koers.",
+  "profitTrendHint": "De trend verschijnt na twee metingen",
   "dashboardHistory": "De trend verschijnt na twee dagen met gegevens",
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Dividenden en aandelenbezit",

@@ -14,7 +14,7 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 ## 金融术语依据
 
-2026-12-22 分析总览新增 `dashboardHeat`（持仓热力图）与 `dashboardDaily`（今日涨跌）。[Charles Schwab 的 Heat Map 说明](https://www.schwab.com/learn/story/using-thinkorswim-to-spot-sector-strength) 用颜色表示单只股票的当日价格变化，并列出每日涨跌百分比。这里的 Daily change 对应 `StockModel.changePercent`，与组合的今日盈亏分开。面积按用户持仓市值计算，红绿方向沿用用户设置。各语言对照本地 `dataSourceDescTencent` 和 `analysisHoldings`，仅新增总览标签，未改动原有行情术语。其他语言尚未逐一经过母语审校。
+2026-12-22 分析总览新增 `dashboardHeat`（持仓热力图）与 `dashboardDaily`（今日涨跌）。[Charles Schwab 的 Heat Map 说明](https://www.schwab.com/learn/story/using-thinkorswim-to-spot-sector-strength) 用颜色表示单只股票的当日价格变化，并列出每日涨跌百分比。热力图的 Daily change 对应 `StockModel.changePercent`。总览同名卡片按 `PortfolioDay.dailyChange` 比较本地相邻两日的资产余额，`dashboardDailyHelp` 说明其中包含资金进出与汇率变化。股票页的今日盈亏按交易日基线计算，`profitChartRateHelp` 说明历史汇率缺失时的折算方式。参见[计算口径](financial-terms.md)。面积按用户持仓市值计算，红绿方向沿用用户设置。各语言对照本地 `dataSourceDescTencent` 和 `analysisHoldings`，保留原有行情术语。其他语言尚未逐一经过母语审校。
 
 2026-12-18 股票卡片操作 `opChangeSecuritiesAccount` 按产品指定使用「修改证券账户」，只改变持仓的机构归属。英文 Change brokerage account 沿用 [Fidelity 证券账户介绍](https://www.fidelity.com/investing/brokerage-account) 的 Brokerage Account。股票与数字币列表的共用标题仍为「交易账户」。其余语言为本应用菜单译文，未逐语种核对机构官网。
 

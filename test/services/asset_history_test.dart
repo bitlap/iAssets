@@ -60,6 +60,43 @@ void main() {
     await SettingsService.reload();
   });
 
+  test('今日涨跌按两天各自汇率及类型汇总，排除隐藏数字币，缺昨日不跨日估算', () {
+    final yesterday = sample(1);
+    final today = sample(2, usdHkd: 10);
+    final delta = today.dailyChange([yesterday], 'USD', includeCrypto: true)!;
+    expect(delta.total, -20);
+    expect(delta.amounts[(kind: 'cash', name: 'Travel')], -20);
+    expect(delta.amounts[(kind: 'stock', name: null)], 0);
+    expect(delta.amounts.length, 3);
+    expect(delta.percent, closeTo(-20 / 116 * 100, .0001));
+    expect(
+      today.dailyChange([yesterday], 'CNY', includeCrypto: true)!.total,
+      -140,
+    );
+    expect(today.dailyChange([yesterday], 'JPY', includeCrypto: true), isNull);
+    expect(
+      sample(3).dailyChange([yesterday], 'USD', includeCrypto: true),
+      isNull,
+    );
+    final cleared = PortfolioDay.capture(
+      assets: [],
+      categories: [],
+      stocks: [],
+      cryptoUsd: 0,
+      now: today.date,
+      rates: {'USD': 1},
+    )!;
+    final removed = cleared.dailyChange(
+      [yesterday],
+      'USD',
+      includeCrypto: false,
+    )!;
+    expect(removed.total, -111);
+    expect(removed.amounts.length, 2);
+    expect(removed.amounts[(kind: 'stock', name: null)], -11);
+    expect(removed.amounts.values.reduce((a, b) => a + b), removed.total);
+  });
+
   test('原币、便士、分类和快照汇率可复算；不保存交易明细', () {
     final row = sample(1);
     expect(row.total('USD'), 116);

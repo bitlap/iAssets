@@ -8,7 +8,8 @@ import '../../models/asset_category.dart';
 import '../../models/deposit_term.dart';
 import '../../models/dividend_announcement.dart';
 import '../../models/stock_model.dart';
-import '../../utils/currency_util.dart';
+import '../asset_history.dart';
+import '../profit_history_fx.dart';
 import '../../utils/stock_calculator.dart';
 import '../../utils/trading_day_util.dart';
 import '../serde/closed_position.dart';
@@ -66,6 +67,11 @@ class DemoPortfolio {
   Future<(String, double)?> loadTodayBaseline() async =>
       (TradingDayUtil.tradingDayKey(now), todayBaseline);
 
+  // Use the same synthetic FX series as the demo overview, never user files.
+  Future<List<PortfolioDay>> portfolioDays() async =>
+      PortfolioDay.current(const [], const [], const [], 0, now: now)?.demo() ??
+      [];
+
   Future<List<ProfitSnapshot>> loadIntradayProfitHistory({
     String targetCurrency = 'USD',
   }) async {
@@ -77,36 +83,46 @@ class DemoPortfolio {
     }
     final random = math.Random(seed);
     final start = todayBaseline;
-    return [
-      for (var i = 0; i <= 18; i++)
-        ProfitSnapshot(
-          time: now.subtract(step * (18 - i)),
-          totalProfit: CurrencyUtil.convertCurrency(
-            start +
+    return convertProfitHistory(
+      [
+        for (var i = 0; i <= 18; i++)
+          ProfitSnapshot(
+            time: now.subtract(step * (18 - i)),
+            totalProfit:
+                start +
                 _change * i / 18 +
                 (i == 0 || i == 18 ? 0 : random.nextDouble() * 70 - 35),
-            'USD',
-            targetCurrency,
           ),
-        ),
-    ];
+      ],
+      targetCurrency,
+      now: now,
+      readDays: portfolioDays,
+    );
   }
 
   Future<List<ProfitSnapshot>> loadDailyProfitHistory({
     String targetCurrency = 'USD',
   }) async {
     final start = todayBaseline;
-    return [
-      for (var i = 360; i > 0; i--)
-        ProfitSnapshot(
-          time: now.subtract(Duration(days: i)),
-          totalProfit: CurrencyUtil.convertCurrency(
-            start * (1 - i / 365) + math.sin(i / 10) * 32,
-            'USD',
-            targetCurrency,
+    return convertProfitHistory(
+      [
+        for (var i = 360; i > 0; i--)
+          ProfitSnapshot(
+            time: DateTime(
+              now.year,
+              now.month,
+              now.day - i,
+              now.hour,
+              now.minute,
+              now.second,
+            ),
+            totalProfit: start * (1 - i / 365) + math.sin(i / 10) * 32,
           ),
-        ),
-    ];
+      ],
+      targetCurrency,
+      now: now,
+      readDays: portfolioDays,
+    );
   }
 
   Future<StockSnapshot> loadStockSnapshot() async => _stocks;

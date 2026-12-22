@@ -35,6 +35,60 @@ void main() {
         );
   });
 
+  for (final wide in [false, true]) {
+    testWidgets('盈亏预览紧凑，空状态与总览共用提示布局 wide=$wide', (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(wide ? 1024 : 360, 820);
+      addTearDown(tester.view.reset);
+      final now = DateTime.now();
+      Future<void> render(List<double> values) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: ProfitChartWidget(
+                wide: wide,
+                totalProfit: 0,
+                targetCurrency: 'USD',
+                todaySeries: (
+                  day: TradingDayUtil.tradingDayKey(now),
+                  baseline: 0.0,
+                  points: [
+                    for (final (i, value) in values.indexed)
+                      ProfitSnapshot(
+                        time: now.add(Duration(seconds: i)),
+                        totalProfit: value,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      final preview = find.byKey(const ValueKey('profit-preview'));
+      await render([1, 2]);
+      expect(tester.getSize(preview).height, 32);
+      await render([1, 1]);
+      expect(tester.getSize(preview).height, 20);
+      await render([1]);
+      expect(find.byType(TrendEmpty), findsOneWidget);
+      await render([]);
+      expect(find.text(L10n.t('profitTrendHint')), findsOneWidget);
+      final compact = tester.getSize(preview).height;
+      expect(compact, lessThan(44));
+      await tester.tap(find.byIcon(Icons.expand_more));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(find.byType(TrendEmpty)).height, compact);
+      expect(find.byIcon(Icons.show_chart_outlined), findsNothing);
+      await tester.tap(find.text(AssetConfig.monthDuration(1)));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('dashboardHistory')), findsOneWidget);
+    });
+  }
+
   testWidgets('今日曲线菜单在各语言窄屏大字体下不挤占图表或增加高度', (tester) async {
     tester.view.physicalSize = const Size(320, 720);
     tester.view.devicePixelRatio = 1;
@@ -115,7 +169,7 @@ void main() {
       final plot = tester.getRect(
         find.byKey(const ValueKey('profit-expanded-chart')),
       );
-      expect(plot.height, 136, reason: lang);
+      expect(plot.height, 120, reason: lang);
       expect(plot.contains(tester.getCenter(hint)), isTrue, reason: lang);
       // The hint must allow a gesture to reach the chart beneath it.
       await tester.dragFrom(tester.getCenter(hint), const Offset(36, 0));
@@ -255,8 +309,9 @@ void main() {
                       ),
                     )
                     .bottom,
-            closeTo(8, .01),
+            closeTo(2, .01),
           );
+          expect(expandedRect.size, rect.size);
           expect(expandedRect.top, greaterThan(rect.top));
           expect(
             expandedRect.bottom,

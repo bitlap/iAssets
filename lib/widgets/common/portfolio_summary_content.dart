@@ -6,6 +6,7 @@ import 'app_colors.dart';
 import 'app_tap_surface.dart';
 import 'app_ui.dart';
 import 'exchange_rate_notice.dart';
+import 'chart_period.dart';
 import 'sensitive_text.dart';
 
 /// 三个资产首页共用字号、标题、金额和汇总间距，股票可插入收益图，资产可附加定期收益入口。
@@ -115,7 +116,7 @@ class PortfolioSummaryContent extends StatelessWidget {
         const SizedBox(height: 8),
         metrics,
         if (chart != null) ...[
-          const SizedBox(height: AppLayout.listItemGap),
+          const SizedBox(height: TrendLayout.previewGap),
           chart!,
         ],
         if (usesExchangeRates || incomplete)

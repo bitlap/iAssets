@@ -962,7 +962,10 @@ const Map<String, String> stringsZh = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "持仓热力图",
+  "dashboardDailyHelp": "与昨天最后一次完整估值相比，包含资金进出和汇率变化。",
   "dashboardDaily": "今日涨跌",
+  "profitChartRateHelp": "盈亏曲线优先使用记录当天的汇率。今天或缺少历史汇率时，按当前可用汇率折算。",
+  "profitTrendHint": "有两条记录后显示趋势",
   "dashboardHistory": "记录满两天后显示趋势",
   "analysisTitle": "分析",
   "analysisSubtitle": "股息与股票持仓",

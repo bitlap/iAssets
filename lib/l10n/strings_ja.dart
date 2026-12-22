@@ -937,7 +937,11 @@ const Map<String, String> stringsJa = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "保有銘柄ヒートマップ",
+  "dashboardDailyHelp": "昨日の最後の評価額（全資産分）と比較しています。入出金と為替レートの変動を含みます。",
   "dashboardDaily": "前日比",
+  "profitChartRateHelp":
+      "損益チャートには各日の記録時の為替レートを使用します。当日分や過去のレートがない場合は、利用可能な最新レートで換算します。",
+  "profitTrendHint": "2件の記録で推移が表示されます",
   "dashboardHistory": "2日分の記録があると推移が表示されます",
   "analysisTitle": "分析",
   "analysisSubtitle": "配当金と株式保有状況",

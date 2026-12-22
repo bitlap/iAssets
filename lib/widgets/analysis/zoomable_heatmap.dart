@@ -1,0 +1,132 @@
+import 'package:flutter/gestures.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Leave one-finger scrolls and tab swipes to the page until the map is enlarged.
+class _MapScale extends ScaleGestureRecognizer {
+  bool zoomed = false;
+
+  @override
+  void handleEvent(PointerEvent event) {
+    if (!zoomed && pointerCount < 2 && event is PointerMoveEvent) return;
+    super.handleEvent(event);
+  }
+}
+
+class ZoomableHeatmap extends StatefulWidget {
+  const ZoomableHeatmap({
+    super.key,
+    required this.height,
+    required this.child,
+    required this.footer,
+  });
+  final double height;
+  final Widget child;
+  final Widget footer;
+
+  @override
+  State<ZoomableHeatmap> createState() => _ZoomableHeatmapState();
+}
+
+class _ZoomableHeatmapState extends State<ZoomableHeatmap> {
+  double scale = 1, initial = 1;
+  Offset offset = Offset.zero, anchor = Offset.zero;
+  static const maxScale = 32.0;
+
+  Offset bounded(Offset position, Size size) => Offset(
+    position.dx.clamp(size.width * (1 - scale), 0.0),
+    position.dy.clamp(size.height * (1 - scale), 0.0),
+  );
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final size = Size(box.maxWidth, widget.height);
+      final origin = bounded(offset, size);
+      void zoom(double next, Offset focus, Offset point) {
+        setState(() {
+          scale = next.clamp(1.0, maxScale);
+          offset = bounded(focus - point * scale, size);
+        });
+      }
+
+      void step(double next) {
+        final center = size.center(Offset.zero);
+        zoom(next, center, (center - origin) / scale);
+      }
+
+      return Column(
+        children: [
+          SizedBox.fromSize(
+            size: size,
+            child: RawGestureDetector(
+              key: const ValueKey('heat-viewport'),
+              behavior: HitTestBehavior.opaque,
+              gestures: {
+                _MapScale: GestureRecognizerFactoryWithHandlers<_MapScale>(
+                  _MapScale.new,
+                  (g) => g
+                    ..zoomed = scale > 1
+                    // Pan slop defaults to twice the page drag threshold.
+                    ..gestureSettings = scale > 1
+                        ? const DeviceGestureSettings(touchSlop: 6)
+                        : MediaQuery.gestureSettingsOf(context)
+                    ..onStart = (details) {
+                      initial = scale;
+                      anchor = (details.localFocalPoint - origin) / scale;
+                    }
+                    ..onUpdate = (details) => zoom(
+                      initial * details.scale,
+                      details.localFocalPoint,
+                      anchor,
+                    ),
+                ),
+              },
+              child: ClipRect(
+                child: Transform.translate(
+                  offset: origin,
+                  child: Transform.scale(
+                    key: const ValueKey('heat-transform'),
+                    alignment: Alignment.topLeft,
+                    scale: scale,
+                    child: widget.child,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Row(
+            children: [
+              IconButton(
+                key: const ValueKey('heat-minus'),
+                icon: const Icon(Icons.remove, size: 18),
+                onPressed: scale > 1 ? () => step(scale / 2) : null,
+              ),
+              InkWell(
+                key: const ValueKey('heat-fit'),
+                onTap: () => step(1),
+                child: SizedBox(
+                  width: 54,
+                  height: 44,
+                  child: Center(
+                    child: FittedBox(child: Text('${(scale * 100).round()}%')),
+                  ),
+                ),
+              ),
+              IconButton(
+                key: const ValueKey('heat-plus'),
+                icon: const Icon(Icons.add, size: 18),
+                onPressed: scale < maxScale ? () => step(scale * 2) : null,
+              ),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: widget.footer,
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+    },
+  );
+}

@@ -952,7 +952,10 @@ const Map<String, String> stringsPtBr = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa de posições",
+  "dashboardDailyHelp": "Variação desde a última avaliação completa de ontem. Inclui entradas e saídas de dinheiro e variações cambiais.",
   "dashboardDaily": "Variação diária",
+  "profitChartRateHelp": "O gráfico de lucros e perdas usa a taxa de câmbio registrada em cada dia. Para hoje ou quando falta a taxa histórica, usa a última disponível.",
+  "profitTrendHint": "A tendência aparece após dois registros",
   "dashboardHistory": "A tendência aparece após dois dias de dados",
   "analysisTitle": "Análise",
   "analysisSubtitle": "Dividendos e participações acionárias",

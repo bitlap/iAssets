@@ -16,6 +16,12 @@ import 'serde/storage_transaction.dart';
 
 const portfolioStateFile = 'portfolio_history.json';
 typedef AssetPoint = ({DateTime date, double value});
+typedef AssetGroup = ({String kind, String? name});
+typedef DailyAssetChange = ({
+  double total,
+  double? percent,
+  Map<AssetGroup, double> amounts,
+});
 typedef AssetBucket = ({
   String kind,
   String currency,
@@ -135,15 +141,16 @@ class PortfolioDay {
     List<AssetBase> assets,
     List<AssetCategory> categories,
     List<StockModel> stocks,
-    double cryptoUsd,
-  ) {
+    double cryptoUsd, {
+    DateTime? now,
+  }) {
     final fx = ExchangeRateService();
     return capture(
       assets: assets,
       categories: categories,
       stocks: stocks,
       cryptoUsd: cryptoUsd,
-      now: DateTime.now(),
+      now: now ?? DateTime.now(),
       rates: fx.effectiveRates,
       fetched: fx.lastUpdatedAt,
       source: fx.sourceUpdatedAt,
@@ -185,6 +192,39 @@ class PortfolioDay {
       sum += value;
     }
     return sum.isFinite ? sum : null;
+  }
+
+  /// Balance changes include cash flows. Never substitute an older day or a
+  /// total-only backup for yesterday's breakdown.
+  DailyAssetChange? dailyChange(
+    Iterable<PortfolioDay> history,
+    String currency, {
+    required bool includeCrypto,
+  }) {
+    final yesterday = _day(DateTime(date.year, date.month, date.day - 1));
+    final prior = history.where((d) => d.day == yesterday).firstOrNull;
+    if (prior == null || prior.legacy != null || legacy != null) return null;
+    final before = prior.total(currency, includeCrypto: includeCrypto);
+    final after = total(currency, includeCrypto: includeCrypto);
+    if (before == null || after == null || !(after - before).isFinite) {
+      return null;
+    }
+    final changes = <AssetGroup, double>{};
+    for (final frame in [prior, this]) {
+      for (final key in frame.amounts.keys) {
+        if (!includeCrypto && key.kind == 'crypto') continue;
+        final group = (kind: key.kind, name: key.name);
+        final value = frame.convert(key, currency)!;
+        changes[group] =
+            (changes[group] ?? 0) + (frame == prior ? -value : value);
+      }
+    }
+    if (changes.values.any((v) => !v.isFinite)) return null;
+    return (
+      total: after - before,
+      percent: before > 0 ? (after - before) / before * 100 : null,
+      amounts: changes,
+    );
   }
 
   Map<String, dynamic> toJson() => {

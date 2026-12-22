@@ -936,7 +936,11 @@ const Map<String, String> stringsKo = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "보유 종목 히트맵",
+  "dashboardDailyHelp": "어제 모든 자산을 마지막으로 평가한 시점과 비교합니다. 입출금과 환율 변동이 포함됩니다.",
   "dashboardDaily": "일간 등락률",
+  "profitChartRateHelp":
+      "손익 차트는 날짜별로 기록된 환율을 적용합니다. 오늘 또는 과거 환율이 없는 날에는 사용 가능한 최신 환율을 적용합니다.",
+  "profitTrendHint": "기록이 두 개 쌓이면 추이가 표시됩니다",
   "dashboardHistory": "이틀간의 기록이 쌓이면 추이가 표시됩니다",
   "analysisTitle": "분석",
   "analysisSubtitle": "배당금 및 주식보유",

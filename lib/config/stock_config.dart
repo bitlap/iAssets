@@ -6,10 +6,13 @@ import '../l10n/l10n.dart';
 class StockConfig {
   StockConfig._();
 
+  static String _profitHelp(String key) =>
+      "${L10n.t(key)}\n\n${L10n.t('profitChartRateHelp')}";
+
   // 股票顶部汇总卡片文案
   static String get assetTotalAssets => L10n.t('assetTotalAssets');
   static String get assetTodayProfit => L10n.t('assetTodayProfit');
-  static String get assetTodayProfitHelp => L10n.t('assetTodayProfitHelp');
+  static String get assetTodayProfitHelp => _profitHelp('assetTodayProfitHelp');
   static String get assetTotalCost => L10n.t('assetTotalCost');
   static String get assetTotalProfit => L10n.t('assetTotalProfit');
   static String get assetTotalDividends => L10n.t('assetTotalDividends');
@@ -17,7 +20,7 @@ class StockConfig {
   static String get assetSelectCurrency => L10n.t('assetSelectCurrency');
   static String get assetTotalCostHelp => L10n.t('assetTotalCostHelp');
   static String get assetTotalRealizedPL => L10n.t('assetTotalRealizedPL');
-  static String get assetTotalProfitHelp => L10n.t('assetTotalProfitHelp');
+  static String get assetTotalProfitHelp => _profitHelp('assetTotalProfitHelp');
   static String get assetTotalAssetsHelp => L10n.t('assetTotalAssetsHelp');
   static String get assetOverallAssetsHelp => L10n.t('assetOverallAssetsHelp');
   static String get assetTotalDividendsHelp =>

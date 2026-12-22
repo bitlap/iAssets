@@ -953,7 +953,10 @@ const Map<String, String> stringsPl = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa pozycji",
+  "dashboardDailyHelp": "Zmiana od ostatniej pełnej wyceny z wczoraj uwzględnia wpływy, wypływy i zmiany kursów walut.",
   "dashboardDaily": "Zmiana dzienna",
+  "profitChartRateHelp": "Wykres zysków i strat korzysta z kursu walutowego zapisanego dla każdego dnia. Dla dzisiejszej daty i dni bez zapisanego kursu stosuje ostatni dostępny kurs.",
+  "profitTrendHint": "Trend pojawi się po dwóch pomiarach",
   "dashboardHistory": "Trend pojawi się po zebraniu danych z dwóch dni",
   "analysisTitle": "Analiza",
   "analysisSubtitle": "Dywidendy i udziały w akcjach",

@@ -959,7 +959,10 @@ const Map<String, String> stringsCs = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa pozic",
+  "dashboardDailyHelp": "Změna oproti poslednímu úplnému ocenění ze včerejška zahrnuje příchozí a odchozí platby i změny kurzů.",
   "dashboardDaily": "Denní změna",
+  "profitChartRateHelp": "Graf zisků a ztrát používá kurz zaznamenaný pro každý den. Pro dnešek a dny bez uloženého kurzu se použije poslední dostupný kurz.",
+  "profitTrendHint": "Trend se zobrazí po dvou záznamech",
   "dashboardHistory": "Trend se zobrazí po dvou dnech záznamů",
   "analysisTitle": "Analýza",
   "analysisSubtitle": "Dividendy a držení akcií",

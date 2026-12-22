@@ -1,10 +1,10 @@
 import 'chart_period.dart';
-import 'empty_state_widget.dart';
 import 'app_popup_menu.dart';
 
 import 'dart:async';
 
 import '../../services/icloud_storage.dart';
+import '../../services/profit_history_fx.dart';
 import '../../services/serde/reliable_profit_store.dart';
 import 'demo_scope.dart';
 import '../../utils/date_time_util.dart';
@@ -25,7 +25,8 @@ import '../../utils/trading_day_util.dart';
 import '../../utils/profit_util.dart';
 import 'app_ui.dart';
 
-const _plotInsets = EdgeInsets.fromLTRB(44, 16, 8, 20);
+// The painter already reserves 8 points above the highest tick.
+const _plotInsets = EdgeInsets.fromLTRB(44, 0, 8, 20);
 
 class ProfitChartWidget extends StatefulWidget {
   final bool wide;
@@ -103,6 +104,11 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         widget.targetCurrency != oldWidget.targetCurrency) {
       _selectedIndex = null;
       _clearSelectionHint();
+      if (widget.targetCurrency != oldWidget.targetCurrency) {
+        _intradaySnapshots = [];
+        _dailySnapshots = [];
+        _snapshots = [];
+      }
       _loadSnapshots();
     }
   }
@@ -123,18 +129,16 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     if (!mounted || generation != _generation) return;
     final base = series.baseline;
     final day = TradingDayUtil.tradingDayKey(demo?.now ?? DateTime.now());
-    final intraday = <ProfitSnapshot>[
-      if (base != null && series.day == day)
-        for (final point in series.points)
-          ProfitSnapshot(
-            time: point.time,
-            totalProfit: CurrencyUtil.convertCurrency(
-              point.totalProfit - base,
-              AppConfig.defaultCurrency,
-              currency,
-            ),
-          ),
-    ];
+    final intraday = base == null || series.day != day
+        ? <ProfitSnapshot>[]
+        : await convertProfitHistory(
+            series.points,
+            currency,
+            baseline: base,
+            now: demo?.now ?? DateTime.now(),
+            readDays: demo?.portfolioDays ?? IcloudStorage.portfolioDays,
+          );
+    if (!mounted || generation != _generation) return;
     setState(() {
       _intradaySnapshots = intraday;
       _applyRange();
@@ -153,7 +157,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   void _applyRange() {
     if (_selectedRange == ChartPeriod.today) {
       // 今日快照按美东 9:00 日界过滤，与卡片使用相同基线。
-      _snapshots = _intradaySnapshots;
+      _snapshots = List.of(_intradaySnapshots);
     } else {
       final since = _selectedRange.start(_demo?.now ?? DateTime.now());
       _snapshots = [
@@ -185,7 +189,6 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             child: _buildMiniChart(),
           ),
         if (_isExpanded) ...[
-          const SizedBox(height: AppLayout.sectionGap - AppLayout.listItemGap),
           Stack(
             key: const ValueKey('profit-expanded-chart'),
             children: [
@@ -205,6 +208,9 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
                 ),
             ],
           ),
+          if (_snapshots.any((s) => !s.totalProfit.isFinite) &&
+              _snapshots.any((s) => s.totalProfit.isFinite))
+            const TrendEmpty(missingRates: true),
           const SizedBox(height: TrendLayout.periodGap),
           ChartPeriodSelector(
             includeToday: true,
@@ -217,9 +223,8 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             }),
           ),
         ],
-        SizedBox(
-          height: _isExpanded ? TrendLayout.periodGap : AppLayout.listItemGap,
-        ),
+        // Keep the full 28-point touch target in both states.
+        const SizedBox(height: TrendLayout.toggleGap),
         _buildFooter(),
       ],
     );
@@ -390,23 +395,21 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         .where((snapshot) => snapshot.totalProfit.isFinite)
         .toList();
     if (data.length < 2) {
-      return Container(
-        constraints: const BoxConstraints(minHeight: 44),
-        alignment: Alignment.center,
-        child: Text(
-          StockConfig.profitNoData,
-          textAlign: TextAlign.center,
-          style: TextStyles.caption,
-        ),
+      return TrendEmpty(
+        intraday: true,
+        missingRates: data.length < _intradaySnapshots.length,
       );
     }
+    final flat = data.every(
+      (point) => point.totalProfit == data.first.totalProfit,
+    );
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
       child: Container(
-        height: 44,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+        height: flat ? 20 : 32,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         child: CustomPaint(
-          size: const Size(double.infinity, 38),
+          size: Size.infinite,
           painter: _MiniChartPainter(
             data: data.map((s) => s.totalProfit).toList(),
             isPositive: data.last.totalProfit >= 0,
@@ -419,15 +422,14 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
 
   ProfitSnapshot? get _selectedPoint {
     final index = _selectedIndex;
-    final original = widget.todaySeries?.points;
-    if (index == null ||
-        original == null ||
-        index >= original.length ||
-        original.length != _snapshots.length ||
-        _snapshots.any((s) => !s.totalProfit.isFinite)) {
-      return null;
-    }
-    return original[index];
+    if (index == null || _selectedRange != ChartPeriod.today) return null;
+    final displayed = _snapshots
+        .where((s) => s.totalProfit.isFinite)
+        .elementAtOrNull(index);
+    if (displayed == null) return null;
+    return widget.todaySeries?.points
+        .where((p) => p.time.isAtSameMomentAs(displayed.time))
+        .firstOrNull;
   }
 
   Widget _buildChart() {
@@ -437,13 +439,21 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         .where((snapshot) => snapshot.totalProfit.isFinite)
         .toList();
     if (data.isEmpty) {
-      return ConstrainedBox(
-        constraints: BoxConstraints(minHeight: chartHeight),
-        child: EmptyStateWidget(
-          icon: Icons.show_chart_outlined,
-          title: StockConfig.profitNoData,
-        ),
+      final hint = TrendEmpty(
+        intraday: _selectedRange == ChartPeriod.today,
+        missingRates: _snapshots.isNotEmpty,
       );
+      // Keep period controls stationary when another range has a plot.
+      if (_intradaySnapshots.any((s) => s.totalProfit.isFinite) ||
+          _dailySnapshots.any((s) => s.totalProfit.isFinite)) {
+        return SizedBox(
+          height: chartHeight,
+          child: Center(
+            child: SingleChildScrollView(primary: false, child: hint),
+          ),
+        );
+      }
+      return hint;
     }
 
     return SizedBox(
@@ -748,7 +758,8 @@ class _MiniChartPainter extends CustomPainter {
     double scaleY(double val) {
       if (minVal == maxVal) return paintHeight / 2;
       return paintHeight -
-          ((val - minVal) / (maxVal - minVal)) * (paintHeight - 4);
+          1 -
+          ((val - minVal) / (maxVal - minVal)) * (paintHeight - 2);
     }
 
     double scaleX(int index) {

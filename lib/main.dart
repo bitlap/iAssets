@@ -651,13 +651,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                     _demo?.loadCategoryState ??
                                     AssetDataManager.loadCategoryState,
                                 stockValue: _stockTotalValue,
-                                todayProfit:
-                                    _stockKey.currentState?.todayProfit ?? 0,
-                                todayPercent:
-                                    _stockKey
-                                        .currentState
-                                        ?.todayProfitPercent ??
-                                    0,
                                 cryptoUsd: _showCrypto
                                     ? _crypto.totalUsd.toDouble()
                                     : 0.0,

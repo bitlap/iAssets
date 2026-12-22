@@ -992,7 +992,10 @@ const Map<String, String> stringsEn = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Holdings heatmap",
+  "dashboardDailyHelp": "Compared with yesterday’s last complete valuation. Includes money moved in or out and exchange rate changes.",
   "dashboardDaily": "Daily change",
+  "profitChartRateHelp": "The P&L chart uses each day’s recorded exchange rate. For today or when a historical rate is missing, it uses the latest available rate.",
+  "profitTrendHint": "Trend available after two data points",
   "dashboardHistory": "Trend available after two days of data",
   "analysisTitle": "Analysis",
   "analysisSubtitle": "Dividends and stock holdings",

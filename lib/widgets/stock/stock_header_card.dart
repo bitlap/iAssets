@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../common/app_colors.dart';
 import '../../utils/currency_util.dart';
 import '../../utils/profit_util.dart';
+import '../common/chart_period.dart';
 import '../common/profit_chart.dart';
 import '../common/dialog_utils.dart';
 import '../common/app_ui.dart';
@@ -66,6 +67,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
   Widget build(BuildContext context) {
     return SummaryCardFrame(
       margin: const EdgeInsets.symmetric(horizontal: 16),
+      bottomPadding: TrendLayout.toggleGap,
       gradient: StockStyle.summaryGradient,
       borderColor: StockStyle.summaryBorder,
       child: PortfolioSummaryContent(

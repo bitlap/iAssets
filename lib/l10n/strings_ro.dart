@@ -948,7 +948,10 @@ const Map<String, String> stringsRo = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Harta pozițiilor",
+  "dashboardDailyHelp": "Modificarea față de ultima evaluare completă de ieri include intrările și ieșirile de fonduri și variațiile cursului valutar.",
   "dashboardDaily": "Variație zilnică",
+  "profitChartRateHelp": "Graficul de profit și pierdere folosește cursul de schimb înregistrat pentru fiecare zi. Pentru azi sau când lipsește cursul istoric, se folosește ultimul curs disponibil.",
+  "profitTrendHint": "Tendința apare după două înregistrări",
   "dashboardHistory": "Tendința apare după două zile de date",
   "analysisTitle": "Analiza",
   "analysisSubtitle": "Dividende și acțiuni",

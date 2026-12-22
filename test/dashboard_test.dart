@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:assets/services/privacy_service.dart';
+import 'package:assets/widgets/common/detail_list_sheet.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
 import 'package:assets/widgets/analysis/analysis_tabs.dart';
 import 'package:assets/widgets/common/monthly_amount_chart.dart';
@@ -41,14 +42,15 @@ void main() {
                 currencyInHeader: true,
                 onCurrencyChanged: (_) {},
                 onRegister: (_, _) {},
-                stocks: [stock(custom: true)],
+                stocks: [
+                  for (var i = 0; i < 8; i++)
+                    stock(symbol: 'S$i', custom: true, value: 15),
+                ],
                 operations: const {},
                 dividends: const {},
                 dashboard: (
                   load: () async => const (<Never>[], <Never>[], <Never>[]),
                   stockValue: 120,
-                  todayProfit: 1,
-                  todayPercent: 1,
                   cryptoUsd: 30,
                   includeCrypto: true,
                   ready: true,
@@ -71,6 +73,9 @@ void main() {
         findsOneWidget,
         reason: language,
       );
+      for (var i = 0; i < 8; i++) {
+        expect(find.text('S$i company'), findsOneWidget);
+      }
     }
   });
   for (final width in [360.0, 1024.0]) {
@@ -102,8 +107,6 @@ void main() {
             dashboard: (
               load: () async => const (<Never>[], <Never>[], <Never>[]),
               stockValue: 120,
-              todayProfit: 1,
-              todayPercent: 1,
               cryptoUsd: 30,
               includeCrypto: true,
               ready: true,
@@ -121,6 +124,46 @@ void main() {
         width > 840 ? findsOneWidget : findsNothing,
       );
       expect(find.textContaining('150.00'), findsOneWidget);
+      await tester.tap(find.text(L10n.t('dashboardDaily')).first);
+      await tester.pumpAndSettle();
+      final sheet = find.byType(DetailListSheet);
+      expect(tester.widget<DetailListSheet>(sheet).itemCount, 2);
+      expect(find.text(L10n.t('dashboardDailyHelp')), findsOneWidget);
+      final stockRow = find
+          .descendant(
+            of: sheet,
+            matching: find.widgetWithText(Row, L10n.t('tabStock')),
+          )
+          .first;
+      final delta = find.descendant(
+        of: stockRow,
+        matching: find.byType(FittedBox),
+      );
+      expect(
+        tester.getRect(delta).right,
+        closeTo(tester.getRect(stockRow).right, .01),
+      );
+      for (final label in ['tabStock', 'cryptoTitle']) {
+        expect(
+          find.descendant(of: sheet, matching: find.text(L10n.t(label))),
+          findsOneWidget,
+        );
+      }
+      expect(
+        find.descendant(of: sheet, matching: find.textContaining('TEST')),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: sheet, matching: find.textContaining('%')),
+        findsNothing,
+      );
+      hide.value = true;
+      await tester.pumpAndSettle();
+      expect(tester.widget<DetailListSheet>(sheet).itemCount, 0);
+      hide.value = false;
+      await tester.pumpAndSettle();
+      Navigator.pop(tester.element(sheet));
+      await tester.pumpAndSettle();
       final chart = find.byKey(const ValueKey('asset-history-chart'));
       expect(tester.getSize(chart).height, width >= 840 ? 140 : 100);
       await tester.tapAt(tester.getCenter(chart));
@@ -159,7 +202,7 @@ void main() {
       );
       if (width > 840) {
         expect(find.text('TEST company'), findsOneWidget);
-        expect(find.textContaining('Top 1'), findsOneWidget);
+        expect(find.byKey(const ValueKey('heat-viewport')), findsOneWidget);
         await tester.tap(find.text(L10n.t('fxType')));
         await tester.pumpAndSettle();
         await tester.tap(find.text(L10n.t('tradingAccount')).last);
@@ -173,6 +216,54 @@ void main() {
       expect(find.textContaining('50.00%'), findsNothing);
       expect(find.text('TEST company'), findsNothing);
       hide.value = false;
+      await tester.pumpAndSettle();
+      final viewport = find.byKey(const ValueKey('heat-viewport'));
+      if (width < 840) {
+        await tester.drag(
+          find.byType(CustomScrollView).first,
+          const Offset(0, -800),
+        );
+        await tester.pumpAndSettle();
+      }
+      if (width < 840) await tester.ensureVisible(viewport);
+      await tester.pumpAndSettle();
+      final center = tester.getCenter(viewport);
+      final left = await tester.startGesture(center - const Offset(30, 0));
+      final right = await tester.startGesture(center + const Offset(30, 0));
+      for (final dx in [15.0, 30.0, 55.0, 70.0]) {
+        await right.moveTo(center + Offset(30 + dx, 0));
+        await left.moveTo(center - Offset(30 + dx, 0));
+        await tester.pump();
+      }
+      await left.up();
+      await right.up();
+      await tester.pumpAndSettle();
+      final label = find.text('TEST company');
+      expect(tester.getSize(label).width, greaterThan(0));
+      final fit = find.byKey(const ValueKey('heat-fit'));
+      expect(
+        find.descendant(of: fit, matching: find.text('100%')),
+        findsNothing,
+      );
+      final x = tester.getCenter(label).dx;
+      await tester.dragFrom(center, const Offset(70, 0));
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(label).dx, greaterThan(x));
+      final moved = tester.getCenter(label);
+      await tester.dragFrom(center, const Offset(-80, -60));
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(label).dx, lessThan(moved.dx));
+      expect(tester.getCenter(label).dy, lessThan(moved.dy));
+      await tester.tap(fit);
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: fit, matching: find.text('100%')),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const ValueKey('heat-plus')));
+      await tester.pumpAndSettle();
+      expect(find.text('200%'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('heat-minus')));
       await tester.pumpAndSettle();
       final bar = find.byKey(const ValueKey('monthly-bar-0'));
       await tester.ensureVisible(bar);

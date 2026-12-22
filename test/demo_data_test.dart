@@ -60,6 +60,16 @@ void main() {
       expect(curve.first.totalProfit, closeTo(demo.todayBaseline * 7, .001));
       final daily = await demo.loadDailyProfitHistory();
       expect(daily, hasLength(360));
+      final cny = await demo.loadDailyProfitHistory(targetCurrency: 'CNY');
+      final days = await demo.portfolioDays();
+      for (final index in [0, 180, 359]) {
+        final date = daily[index].time.toIso8601String().substring(0, 10);
+        final rate = days.singleWhere((day) => day.day == date).rates['CNY']!;
+        expect(
+          cny[index].totalProfit,
+          closeTo(daily[index].totalProfit * rate, .00001),
+        );
+      }
       expect(daily.every((point) => point.totalProfit.isFinite), isTrue);
       await demo.commitStocks([], {}, {}, base: snapshot);
       expect(

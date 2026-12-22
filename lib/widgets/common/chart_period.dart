@@ -11,7 +11,34 @@ import 'app_ui.dart';
 abstract final class TrendLayout {
   // Only the plotting canvas. Axis labels and controls sit outside it.
   static double plotHeight(bool wide) => wide ? 140 : 100;
+  static const previewGap = 2.0;
+  static const toggleGap = 2.0;
   static const periodGap = AppLayout.sectionGap;
+}
+
+class TrendEmpty extends StatelessWidget {
+  const TrendEmpty({
+    super.key,
+    this.intraday = false,
+    this.missingRates = false,
+  });
+  final bool missingRates;
+  final bool intraday;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Text(
+        missingRates
+            ? "${L10n.t('assetExchangeRate')} · ${L10n.t('exchangeRateMissing')}"
+            : L10n.t(intraday ? 'profitTrendHint' : 'dashboardHistory'),
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+      ),
+    ),
+  );
 }
 
 enum ChartPeriod {

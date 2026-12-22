@@ -385,7 +385,7 @@ class _DashboardState extends State<_Dashboard> {
         else if (inRange.length > points.length && display != null)
           empty('exchangeRateIncomplete')
         else if (!hide && points.length < 2 && total != null && display != null)
-          empty('dashboardHistory'),
+          const TrendEmpty(),
         if (points.length > 1) ...[
           const SizedBox(height: 4),
           if (display != null)
@@ -511,9 +511,74 @@ class _DashboardState extends State<_Dashboard> {
     );
   }
 
+  String groupName(String kind, String? name) => switch (kind) {
+    'stock' => t('tabStock'),
+    'crypto' => t('cryptoTitle'),
+    _ => name ?? AssetConfig.labelForType(AssetType.values.byName(kind)),
+  };
+
+  String signedMoney(double value) =>
+      CurrencyUtil.formatMoney(value, widget.currency, showPositiveSign: true);
+
+  void showDailyChange(DailyAssetChange? change) {
+    final rows = change?.amounts.entries.toList() ?? [];
+    rows.sort((a, b) => b.value.abs().compareTo(a.value.abs()));
+    showAppBottomSheet<void>(
+      context: context,
+      builder: (_) => ValueListenableBuilder(
+        valueListenable: PrivacyService.instance.hideAmounts,
+        builder: (context, hidden, _) => DetailListSheet(
+          title: t('dashboardDaily'),
+          header: null,
+          note: t('dashboardDailyHelp'),
+          empty: EmptyStateWidget(
+            icon: Icons.show_chart,
+            title: hidden ? '••••' : t('profitNoData'),
+          ),
+          itemCount: hidden ? 0 : rows.length,
+          itemBuilder: (_, index) {
+            final row = rows[index];
+            return Row(
+              key: ValueKey(('daily-change', row.key)),
+              children: [
+                Expanded(
+                  child: Text(
+                    groupName(row.key.kind, row.key.name),
+                    style: TextStyles.body13Bold,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: amount(
+                        signedMoney(row.value),
+                        size: 16,
+                        end: true,
+                        color: sign(row.value),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
   Widget metrics(bool hide) {
     final s = widget.stats;
-    final input = widget.input;
+    final change = historyError || widget.failed || hide
+        ? null
+        : live?.dailyChange(
+            days,
+            widget.currency,
+            includeCrypto: widget.input.includeCrypto,
+          );
     Widget tile(
       String title,
       String value,
@@ -552,17 +617,11 @@ class _DashboardState extends State<_Dashboard> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         tile(
-          "${t('tabStock')} · ${t('assetTodayProfit')}",
-          input.todayProfit.isFinite
-              ? CurrencyUtil.formatMoney(
-                  input.todayProfit,
-                  widget.currency,
-                  showPositiveSign: true,
-                )
-              : '—',
-          percent(input.todayPercent),
-          sign(input.todayProfit),
-          () => widget.holding(null),
+          t('dashboardDaily'),
+          change == null ? '—' : signedMoney(change.total),
+          change?.percent == null ? '—' : percent(change!.percent!),
+          sign(change?.total ?? 0),
+          () => showDailyChange(change),
         ),
         const SizedBox(width: 10),
         tile(
@@ -644,13 +703,7 @@ class _DashboardState extends State<_Dashboard> {
         if (k.kind == 'crypto' && !widget.input.includeCrypto) continue;
         if (dimension >= 2 && k.kind != 'stock') continue;
         final label = switch (dimension) {
-          0 => switch (k.kind) {
-            'stock' => t('tabStock'),
-            'crypto' => t('cryptoTitle'),
-            _ =>
-              k.name ??
-                  AssetConfig.labelForType(AssetType.values.byName(k.kind)),
-          },
+          0 => groupName(k.kind, k.name),
           1 => k.kind == 'crypto' ? t('cryptoTitle') : k.currency,
           2 => MarketUtil.marketLabel(k.market ?? ''),
           _ => accountName(k.account),
@@ -819,33 +872,34 @@ class _DashboardState extends State<_Dashboard> {
   }
 
   Widget heatmap(bool hide, bool wide) {
-    final groups = <(String, String), List<StockModel>>{};
-    if (!hide) {
-      for (final s in widget.stocks.where((s) => s.shares > 0)) {
-        groups.putIfAbsent((s.securityKey, s.currency), () => []).add(s);
-      }
-    }
     final cells = <_Cell>[];
-    for (final group in groups.values) {
-      final stock = group.first;
-      final value = group.fold(0.0, (a, s) => a + s.totalValue);
-      final profit = group.fold(0.0, (a, s) => a + s.profitLossAmount);
-      final converted = CurrencyUtil.convertCurrency(
-        value,
-        stock.currency,
-        widget.currency,
-      );
-      final rate = mode == 0
-          ? (stock.isCustom ? null : stock.changePercent)
-          : value > profit
-          ? profit / (value - profit) * 100
-          : null;
-      if (converted > 0) {
-        cells.add((stock: stock, value: converted, rate: rate));
+    if (!hide) {
+      final groups = <(String, String), List<StockModel>>{};
+      for (final stock in widget.stocks.where((s) => s.shares > 0)) {
+        groups
+            .putIfAbsent((stock.securityKey, stock.currency), () => [])
+            .add(stock);
+      }
+      for (final group in groups.values) {
+        final stock = group.first;
+        final value = group.fold(0.0, (a, s) => a + s.totalValue);
+        final profit = group.fold(0.0, (a, s) => a + s.profitLossAmount);
+        final converted = CurrencyUtil.convertCurrency(
+          value,
+          stock.currency,
+          widget.currency,
+        );
+        final rate = mode == 0
+            ? (stock.isCustom ? null : stock.changePercent)
+            : value > profit
+            ? profit / (value - profit) * 100
+            : null;
+        if (converted > 0) {
+          cells.add((stock: stock, value: converted, rate: rate));
+        }
       }
     }
     cells.sort((a, b) => b.value.compareTo(a.value));
-    final top = cells.take(6).toList();
     final sum = cells.fold(0.0, (a, c) => a + c.value);
     return card([
       heading(
@@ -858,24 +912,14 @@ class _DashboardState extends State<_Dashboard> {
           !widget.input.stockValue.isFinite ||
           (widget.input.stockValue - sum).abs() > .01)
         empty('analysisUnavailable')
-      else if (top.isEmpty)
+      else if (cells.isEmpty)
         empty()
-      else ...[
-        SizedBox(height: wide ? 202 + extraHeight : 174, child: _split(top)),
-        const SizedBox(height: 6),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 8,
-          children: [
-            Text(
-              'Top ${top.length} · ${CurrencyUtil.formatRatio(top.fold(0.0, (a, c) => a + c.value), sum)}',
-              style: small,
-            ),
-            link('analysisHoldings', () => widget.holding(null)),
-          ],
+      else
+        ZoomableHeatmap(
+          height: wide ? 202 + extraHeight : 174,
+          footer: link('analysisHoldings', () => widget.holding(null)),
+          child: _split(cells),
         ),
-      ],
     ]);
   }
 
@@ -885,51 +929,60 @@ class _DashboardState extends State<_Dashboard> {
       final n = c.rate;
       final valid = n != null && n.isFinite;
       final color = valid && n != 0 ? sign(n) : AppColors.textSecondary;
-      return Padding(
-        padding: const EdgeInsets.all(1.5),
-        child: Material(
-          color: Color.alphaBlend(
-            Colors.black.withValues(
-              alpha: valid
-                  ? 0.24 - .14 * (n.abs() / (mode == 0 ? 3 : 25)).clamp(0, 1)
-                  : .15,
-            ),
-            color,
-          ),
-          borderRadius: BorderRadius.circular(9),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => widget.holding(c.stock.securityKey),
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(4),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        c.stock.companyName,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15,
-                        ),
+      return LayoutBuilder(
+        builder: (_, box) {
+          final inset = math.min(
+            1.5,
+            math.min(box.maxWidth, box.maxHeight) / 24,
+          );
+          return Padding(
+            padding: EdgeInsets.all(inset),
+            child: Material(
+              color: Color.alphaBlend(
+                Colors.black.withValues(
+                  alpha: valid
+                      ? 0.24 -
+                            .14 * (n.abs() / (mode == 0 ? 3 : 25)).clamp(0, 1)
+                      : .15,
+                ),
+                color,
+              ),
+              borderRadius: BorderRadius.circular(inset * 6),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => widget.holding(c.stock.securityKey),
+                child: Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(inset * 2),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            c.stock.companyName,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 15,
+                            ),
+                          ),
+                          Text(
+                            valid ? percent(n) : '—',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
-                        valid ? percent(n) : '—',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       );
     }
     final sum = cells.fold(0.0, (a, c) => a + c.value);

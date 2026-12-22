@@ -27,6 +27,7 @@ import 'serde/storage_file_lock.dart';
 import 'serde/reliable_settings_store.dart';
 import 'serde/reliable_profit_store.dart';
 import 'asset_history.dart';
+import 'profit_history_fx.dart';
 import 'settings_service.dart';
 import 'platform/cloud_backend.dart';
 
@@ -709,29 +710,29 @@ class IcloudStorage {
     await pushSettingsToCloud(settings);
   }
 
+  static Future<List<ProfitSnapshot>> _displayHistory(
+    String kind,
+    String currency,
+  ) async {
+    final store = await _profits();
+    final snapshots = await store.readHistory(kind);
+    final converted = await convertProfitHistory(
+      snapshots,
+      currency,
+      now: DateTime.now(),
+      readDays: portfolioDays,
+    );
+    if (!identical(converted, snapshots)) {
+      store.inheritRevision(converted, snapshots);
+    }
+    return converted;
+  }
+
   // 收益快照 - 天粒度（历史）
   static Future<List<ProfitSnapshot>> loadDailyProfitHistory({
     String targetCurrency = AppConfig.defaultCurrency,
   }) async {
-    final store = await _profits();
-    final snapshots = await store.readHistory('daily');
-    if (targetCurrency != AppConfig.defaultCurrency) {
-      final converted = snapshots
-          .map(
-            (s) => ProfitSnapshot(
-              time: s.time,
-              totalProfit: CurrencyUtil.convertCurrency(
-                s.totalProfit,
-                AppConfig.defaultCurrency,
-                targetCurrency,
-              ),
-            ),
-          )
-          .toList();
-      store.inheritRevision(converted, snapshots);
-      return converted;
-    }
-    return snapshots;
+    return _displayHistory('daily', targetCurrency);
   }
 
   static Future<void> saveDailyProfitHistory(
@@ -744,25 +745,7 @@ class IcloudStorage {
   static Future<List<ProfitSnapshot>> loadIntradayProfitHistory({
     String targetCurrency = AppConfig.defaultCurrency,
   }) async {
-    final store = await _profits();
-    final snapshots = await store.readHistory('intraday');
-    if (targetCurrency != AppConfig.defaultCurrency) {
-      final converted = snapshots
-          .map(
-            (s) => ProfitSnapshot(
-              time: s.time,
-              totalProfit: CurrencyUtil.convertCurrency(
-                s.totalProfit,
-                AppConfig.defaultCurrency,
-                targetCurrency,
-              ),
-            ),
-          )
-          .toList();
-      store.inheritRevision(converted, snapshots);
-      return converted;
-    }
-    return snapshots;
+    return _displayHistory('intraday', targetCurrency);
   }
 
   static Future<void> saveIntradayProfitHistory(

@@ -57,6 +57,8 @@ import '../stock/stock_detail_row.dart';
 import '../stock/stock_entry_header.dart';
 import '../stock/stock_card_identity.dart';
 import 'analysis_tabs.dart';
+import 'zoomable_heatmap.dart';
+import '../common/detail_list_sheet.dart';
 import 'income_filters.dart';
 import 'income_review_sheet.dart';
 
@@ -74,8 +76,6 @@ part 'overview.dart';
 typedef DashboardInput = ({
   Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function() load,
   double stockValue,
-  double todayProfit,
-  double todayPercent,
   double cryptoUsd,
   bool includeCrypto,
   bool ready,
