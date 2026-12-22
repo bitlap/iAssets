@@ -78,6 +78,9 @@
     "historical": true
   },
   "100": {
+    "historical": true
+  },
+  "101": {
     "includeChangelog": false
   }
 }

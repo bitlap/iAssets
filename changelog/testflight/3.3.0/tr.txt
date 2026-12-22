@@ -1,5 +1,5 @@
-• Tarihe göre toplamı ve dağılımı görmek için genel bakış grafiğine dokunun veya parmağınızı üzerinde gezdirin. Para birimi değiştiğinde o gün kaydedilen kurlar kullanılır. Dünkü son tam değerlemeye göre değişim, para giriş ve çıkışları ile döviz kuru değişimlerini içerir.
-• Hisse kâr ve zarar grafiğinde aylık aralıkları ve tüm geçmişi kontrol edin. Günlük kayıtları iCloud ile eşzamanlamayı ve yedekten geri yüklemeyi deneyin. Kâr ve zarar grafiğinde her gün için o gün kaydedilen döviz kuru kullanılır. Bugün veya geçmiş kur verisi bulunmayan günler için mevcut en son kur uygulanır.
+• Genel bakış grafiğinde bir tarih seçip seçimi kaldırın. Sayfanın yerinde kaldığını ve varlık dağılımının güncel verileri gösterdiğini kontrol edin.
+• Hisse kâr ve zarar grafiğini genişletin. İki uçtaki tarihleri ve Bugün görünümündeki başlangıç ve bitiş saatlerini kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

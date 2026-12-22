@@ -4,6 +4,7 @@ import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/icloud_storage.dart';
+import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/utils/trading_day_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
@@ -132,7 +133,16 @@ void main() {
                   ),
                 )
                 .painter;
-            expect(painter.snapshots, hasLength(count));
+            final snapshots = List<ProfitSnapshot>.from(painter.snapshots);
+            expect(snapshots, hasLength(count));
+            expect(
+              find.text(AppDateTime.date(snapshots.first.time.toLocal())),
+              findsOneWidget,
+            );
+            expect(
+              find.text(AppDateTime.date(snapshots.last.time.toLocal())),
+              findsOneWidget,
+            );
           }
           await tester.tap(find.text(StockConfig.profitRangeToday));
           await tester.pumpAndSettle();

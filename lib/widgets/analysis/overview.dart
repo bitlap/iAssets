@@ -223,13 +223,6 @@ class _DashboardState extends State<_Dashboard> {
     );
   }
 
-  void selectDay(String? day) {
-    setState(() {
-      selectedDay = day;
-      selectedSlice = null;
-    });
-  }
-
   Widget card(
     List<Widget> children, {
     Key? key,
@@ -360,22 +353,7 @@ class _DashboardState extends State<_Dashboard> {
     String date(DateTime d) => DateFormat.yMd(L10n.intlLocale).format(d);
     return card(
       [
-        heading(
-          'assetTotalAssets',
-          focused == null
-              ? Text(widget.currency, style: small)
-              : InkWell(
-                  key: const ValueKey('history-close'),
-                  onTap: () => selectDay(null),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Text(
-                      '${date(focused.date)} ×',
-                      style: small.copyWith(color: AppColors.accent),
-                    ),
-                  ),
-                ),
-        ),
+        heading('assetTotalAssets', Text(widget.currency, style: small)),
         const SizedBox(height: 4),
         amount(display == null ? '—' : money(display), size: 31),
         if (focused != null && display == null)
@@ -427,11 +405,11 @@ class _DashboardState extends State<_Dashboard> {
               void pick(double dx, {bool toggle = false}) {
                 final i = painter.closest(dx, box.maxWidth);
                 if (selected == i && !toggle) return;
-                selectDay(
-                  selected == i
+                setState(() {
+                  selectedDay = selected == i
                       ? null
-                      : points[i].date.toIso8601String().substring(0, 10),
-                );
+                      : points[i].date.toIso8601String().substring(0, 10);
+                });
               }
 
               Widget marker(String label, bool top) {
@@ -510,7 +488,6 @@ class _DashboardState extends State<_Dashboard> {
             onChanged: (range) => setState(() {
               period = range;
               selectedDay = null;
-              selectedSlice = null;
             }),
           ),
         ],
@@ -704,8 +681,7 @@ class _DashboardState extends State<_Dashboard> {
   }
 
   Widget allocation(bool hide, bool wide) {
-    final chosen = hide ? null : focusDay;
-    final frame = chosen ?? live;
+    final frame = live;
     final values = <String, double>{};
     final native = <String, Map<String, double>>{};
     if (!hide && frame != null) {
@@ -755,14 +731,6 @@ class _DashboardState extends State<_Dashboard> {
           },
         ),
       ),
-      if (chosen != null)
-        InkWell(
-          onTap: () => selectDay(null),
-          child: Text(
-            '${DateFormat.yMd(L10n.intlLocale).format(chosen.date)} · ${widget.currency} ×',
-            style: small.copyWith(color: AppColors.accent),
-          ),
-        ),
       if (hide)
         const Text('••••')
       else if (frame == null && widget.balances == null && !widget.failed)

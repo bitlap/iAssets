@@ -1,5 +1,5 @@
-• Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć sumę i podział aktywów według daty. Przy zmianie waluty obowiązują kursy zapisane danego dnia. Zmiana od ostatniej pełnej wyceny z wczoraj uwzględnia wpływy, wypływy i zmiany kursów walut.
-• Sprawdź zakresy miesięczne i pełną historię zysków i strat z akcji. Przetestuj synchronizację iCloud i odtwarzanie dziennych danych z kopii zapasowej. Wykres zysków i strat korzysta z kursu walutowego zapisanego dla każdego dnia. Dla dzisiejszej daty i dni bez zapisanego kursu stosuje ostatni dostępny kurs.
+• W podsumowaniu wybierz datę na wykresie, a potem usuń zaznaczenie. Sprawdź, czy strona pozostaje na miejscu, a struktura aktywów nadal pokazuje bieżące dane.
+• Rozwiń wykres zysków i strat z akcji. Sprawdź daty na obu końcach oraz godziny rozpoczęcia i zakończenia w widoku Dzisiaj.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

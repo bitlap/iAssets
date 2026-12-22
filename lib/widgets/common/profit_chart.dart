@@ -13,7 +13,6 @@ import '../../l10n/l10n.dart';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart';
 
 import 'app_colors.dart';
 import 'app_menu_layout.dart';
@@ -460,34 +459,82 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
       height: chartHeight,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: _plotInsets,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return GestureDetector(
-                onTapDown: (details) =>
-                    _onTapDownAt(details.localPosition.dx, constraints, data),
-                onHorizontalDragUpdate: (details) =>
-                    _onTapDownAt(details.localPosition.dx, constraints, data),
-                child: CustomPaint(
-                  key: const ValueKey('profit-plot'),
-                  size: Size(constraints.maxWidth, constraints.maxHeight),
-                  painter: _ProfitChartPainter(
-                    snapshots: data,
-                    isPositive: data.last.totalProfit >= 0,
-                    color: ProfitUtil.colorOf(data.last.totalProfit),
-                    selectedIndex:
-                        _selectedIndex != null && _selectedIndex! < data.length
-                        ? _selectedIndex
-                        : null,
-                    selectedRange: _selectedRange,
-                  ),
-                ),
-              );
-            },
-          ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Padding(
+              padding: _plotInsets,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return GestureDetector(
+                    onTapDown: (details) => _onTapDownAt(
+                      details.localPosition.dx,
+                      constraints,
+                      data,
+                    ),
+                    onHorizontalDragUpdate: (details) => _onTapDownAt(
+                      details.localPosition.dx,
+                      constraints,
+                      data,
+                    ),
+                    child: CustomPaint(
+                      key: const ValueKey('profit-plot'),
+                      size: Size(constraints.maxWidth, constraints.maxHeight),
+                      painter: _ProfitChartPainter(
+                        snapshots: data,
+                        isPositive: data.last.totalProfit >= 0,
+                        color: ProfitUtil.colorOf(data.last.totalProfit),
+                        selectedIndex:
+                            _selectedIndex != null &&
+                                _selectedIndex! < data.length
+                            ? _selectedIndex
+                            : null,
+                        selectedRange: _selectedRange,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            Positioned(
+              left: _plotInsets.left,
+              right: _plotInsets.right,
+              bottom: 0,
+              height: _plotInsets.bottom,
+              child: _buildEndpointLabels(data),
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildEndpointLabels(List<ProfitSnapshot> data) {
+    Widget label(ProfitSnapshot point, Alignment alignment) => FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: alignment,
+      child: Text(
+        _selectedRange == ChartPeriod.today
+            ? AppDateTime.timestamp(point.time)
+            : AppDateTime.date(point.time.toLocal()),
+        style: TextStyles.label.copyWith(color: AppColors.chartAxisLabel),
+      ),
+    );
+
+    return Row(
+      textDirection: ui.TextDirection.ltr,
+      children: [
+        Expanded(
+          child: label(
+            data.first,
+            data.length == 1 ? Alignment.center : Alignment.centerLeft,
+          ),
+        ),
+        if (data.length > 1) ...[
+          const SizedBox(width: 8),
+          Expanded(child: label(data.last, Alignment.centerRight)),
+        ],
+      ],
     );
   }
 
@@ -642,21 +689,16 @@ class _ProfitChartPainter extends CustomPainter {
       final selX = scaleX(selectedIndex!);
       final selSnapshot = snapshots[selectedIndex!];
 
-      // 贯穿图表容器顶部与底部的垂直虚线
+      // 选中虚线只覆盖绘图区，保留底部日期标签。
       final dashPaint = Paint()
         ..color = AppColors.textPrimary.withValues(alpha: 0.5)
         ..strokeWidth = 1.5
         ..style = PaintingStyle.stroke;
       const dashLen = 5.0;
       const gapLen = 3.0;
-      final topInset = _plotInsets.top;
-      final bottomInset = _plotInsets.bottom;
-      double dashY = -topInset;
-      while (dashY < paintHeight + bottomInset) {
-        final endY = (dashY + dashLen).clamp(
-          -topInset,
-          paintHeight + bottomInset,
-        );
+      double dashY = 0;
+      while (dashY < paintHeight) {
+        final endY = (dashY + dashLen).clamp(0.0, paintHeight);
         canvas.drawLine(Offset(selX, dashY), Offset(selX, endY), dashPaint);
         dashY += dashLen + gapLen;
       }
@@ -693,7 +735,7 @@ class _ProfitChartPainter extends CustomPainter {
       // 底部日期标签
       final dateText = selectedRange == ChartPeriod.today
           ? AppDateTime.time(selSnapshot.time)
-          : DateFormat.yMd(L10n.intlLocale).format(selSnapshot.time.toLocal());
+          : AppDateTime.date(selSnapshot.time.toLocal());
       final dateTp = TextPainter(
         text: TextSpan(
           text: dateText,

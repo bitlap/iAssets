@@ -1,5 +1,5 @@
-• Ketik atau seret pada carta ringkasan untuk melihat jumlah dan agihan mengikut tarikh. Apabila mata wang ditukar, kadar yang disimpan bagi setiap hari digunakan. Perubahan sejak penilaian lengkap terakhir semalam termasuk aliran masuk dan keluar wang serta perubahan kadar pertukaran.
-• Semak julat bulan dan seluruh sejarah untung rugi saham. Cuba penyegerakan iCloud dan pemulihan rekod harian daripada sandaran. Carta untung rugi menggunakan kadar pertukaran yang direkodkan setiap hari. Untuk hari ini atau jika kadar lama tiada, kadar terkini yang tersedia digunakan.
+• Dalam Gambaran Keseluruhan, pilih tarikh pada carta dan kosongkan pilihan itu. Pastikan halaman kekal pada kedudukannya dan peruntukan aset memaparkan data semasa.
+• Kembangkan carta untung rugi saham dan semak tarikh di kedua-dua hujung serta waktu mula dan tamat dalam paparan Hari Ini.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 
