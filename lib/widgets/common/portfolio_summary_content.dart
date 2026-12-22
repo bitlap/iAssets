@@ -116,7 +116,7 @@ class PortfolioSummaryContent extends StatelessWidget {
         const SizedBox(height: 8),
         metrics,
         if (chart != null) ...[
-          const SizedBox(height: TrendLayout.previewGap),
+          const SizedBox(height: TrendLayout.plotGap),
           chart!,
         ],
         if (usesExchangeRates || incomplete)

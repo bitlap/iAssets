@@ -25,7 +25,7 @@ import '../../utils/trading_day_util.dart';
 import '../../utils/profit_util.dart';
 import 'app_ui.dart';
 
-// The painter already reserves 8 points above the highest tick.
+// The painter reserves space above the highest tick.
 const _plotInsets = EdgeInsets.fromLTRB(44, 0, 8, 20);
 
 class ProfitChartWidget extends StatefulWidget {
@@ -544,7 +544,8 @@ class _ProfitChartPainter extends CustomPainter {
     double scaleY(double val) {
       if (minVal == maxVal) return paintHeight / 2;
       return paintHeight -
-          ((val - minVal) / (maxVal - minVal)) * (paintHeight - 8);
+          ((val - minVal) / (maxVal - minVal)) *
+              (paintHeight - TrendLayout.plotTopInset);
     }
 
     double scaleX(int index) {
@@ -555,7 +556,8 @@ class _ProfitChartPainter extends CustomPainter {
     // 纵轴标签
     for (int i = 0; i <= 4; i++) {
       final val = minVal + (maxVal - minVal) * i / 4;
-      final y = paintHeight - (i / 4) * (paintHeight - 8);
+      final y =
+          paintHeight - (i / 4) * (paintHeight - TrendLayout.plotTopInset);
       final tp = TextPainter(
         text: TextSpan(
           text: CurrencyUtil.formatCompact(val),

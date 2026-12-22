@@ -390,6 +390,7 @@ class _DashboardState extends State<_Dashboard> {
           const SizedBox(height: 4),
           if (display != null)
             Wrap(
+              key: const ValueKey('asset-history-change'),
               spacing: 8,
               children: [
                 Text(t('activityChange'), style: small),
@@ -407,7 +408,7 @@ class _DashboardState extends State<_Dashboard> {
                   ),
               ],
             ),
-          const SizedBox(height: 10),
+          const SizedBox(height: TrendLayout.plotGap),
           LayoutBuilder(
             builder: (context, box) {
               final painter = _TrendPainter(
@@ -1146,7 +1147,10 @@ class _TrendPainter extends CustomPainter {
       x(i, size.width),
       max == min
           ? size.height / 2
-          : 6 + (size.height - 12) * (max - points[i].value) / (max - min),
+          : TrendLayout.plotTopInset +
+                (size.height - TrendLayout.plotTopInset - 6) *
+                    (max - points[i].value) /
+                    (max - min),
     );
     final path = Path()
       ..addPolygon([for (var i = 0; i < points.length; i++) point(i)], false);

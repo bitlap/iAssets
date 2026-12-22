@@ -166,6 +166,11 @@ void main() {
       await tester.pumpAndSettle();
       final chart = find.byKey(const ValueKey('asset-history-chart'));
       expect(tester.getSize(chart).height, width >= 840 ? 140 : 100);
+      final change = find.byKey(const ValueKey('asset-history-change'));
+      expect(
+        tester.getTopLeft(chart).dy - tester.getRect(change).bottom,
+        closeTo(2, .01),
+      );
       await tester.tapAt(tester.getCenter(chart));
       await tester.pumpAndSettle();
       final close = find.byKey(const ValueKey('history-close'));

@@ -1,5 +1,5 @@
-• Tap or drag along the overview chart to see totals and allocations by date. Switch currencies using the rates saved with each snapshot.
-• Check the month ranges and full history on the stock P&L chart. Test iCloud sync and backup restoration of daily snapshots.
+• Check daily changes by asset type, pinch and pan the holdings heatmap, and tap the overview chart to see past allocations.
+• Switch currencies and time ranges on the stock P&L chart. Check the latest available rate fallback and compare the space above both charts.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

@@ -1,5 +1,5 @@
-• Touchez la courbe de synthèse ou faites glisser le doigt pour voir le total et la répartition par date. Le changement de devise utilise les taux enregistrés ce jour-là.
-• Vérifiez les périodes en mois et tout l’historique des gains et pertes en actions. Testez la synchronisation iCloud et la restauration des relevés quotidiens.
+• Touchez la courbe de synthèse ou faites glisser le doigt pour voir le total et la répartition par date. Le changement de devise utilise les taux enregistrés ce jour-là. Variation depuis la dernière valorisation complète d’hier, y compris les entrées et sorties de fonds et les variations de change.
+• Vérifiez les périodes en mois et tout l’historique des gains et pertes en actions. Testez la synchronisation iCloud et la restauration des relevés quotidiens. Le graphique des gains et pertes utilise le taux de change enregistré pour chaque jour. Pour aujourd’hui ou si le taux historique manque, le dernier taux disponible est utilisé.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

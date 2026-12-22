@@ -11,7 +11,9 @@ import 'app_ui.dart';
 abstract final class TrendLayout {
   // Only the plotting canvas. Axis labels and controls sit outside it.
   static double plotHeight(bool wide) => wide ? 140 : 100;
-  static const previewGap = 2.0;
+  static const plotGap = 2.0;
+  // Room for the highest point and its axis label.
+  static const plotTopInset = 8.0;
   static const toggleGap = 2.0;
   static const periodGap = AppLayout.sectionGap;
 }

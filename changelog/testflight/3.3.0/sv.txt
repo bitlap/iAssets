@@ -1,5 +1,5 @@
-• Tryck eller dra på översiktsdiagrammet för att se totalvärde och fördelning per datum. Vid valutabyte används de sparade dagskurserna.
-• Kontrollera månadsintervall och hela historiken för vinst och förlust på aktier. Testa iCloud-synkning och återställning av dagliga uppgifter från en säkerhetskopia.
+• Tryck eller dra på översiktsdiagrammet för att se totalvärde och fördelning per datum. Vid valutabyte används de sparade dagskurserna. Förändringen sedan gårdagens sista fullständiga värdering inkluderar in- och utbetalningar samt ändrade valutakurser.
+• Kontrollera månadsintervall och hela historiken för vinst och förlust på aktier. Testa iCloud-synkning och återställning av dagliga uppgifter från en säkerhetskopia. Vinst- och förlustdiagrammet använder den registrerade växelkursen för varje dag. För i dag och dagar utan sparad kurs används den senast tillgängliga kursen.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

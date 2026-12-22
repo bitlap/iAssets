@@ -1,5 +1,5 @@
-• Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị và phân bổ theo ngày. Khi đổi tiền tệ, ứng dụng dùng tỷ giá đã lưu của từng ngày.
-• Kiểm tra các khoảng tháng và toàn bộ lịch sử lãi lỗ cổ phiếu. Thử đồng bộ iCloud và khôi phục dữ liệu hằng ngày từ bản sao lưu.
+• Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị và phân bổ theo ngày. Khi đổi tiền tệ, ứng dụng dùng tỷ giá đã lưu của từng ngày. So với lần định giá đầy đủ cuối cùng hôm qua. Bao gồm dòng tiền vào, dòng tiền ra và biến động tỷ giá.
+• Kiểm tra các khoảng tháng và toàn bộ lịch sử lãi lỗ cổ phiếu. Thử đồng bộ iCloud và khôi phục dữ liệu hằng ngày từ bản sao lưu. Biểu đồ lãi lỗ dùng tỷ giá đã ghi nhận cho từng ngày. Với hôm nay hoặc khi thiếu tỷ giá lịch sử, biểu đồ dùng tỷ giá mới nhất hiện có.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 
