@@ -12,6 +12,7 @@ python3 scripts/test_android_prerelease.py
 python3 scripts/test_release_notes_sync.py
 python3 scripts/test_testflight_release_notes.py
 python3 scripts/test_ios_testflight_ci.py
+python3 scripts/test_ios_local_signing.py
 python3 scripts/test_ios_toolchain.py
 python3 scripts/test_native_l10n.py
 node --test scripts/test_ci_scope.cjs

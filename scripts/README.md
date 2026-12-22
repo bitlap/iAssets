@@ -40,6 +40,28 @@ BUILD_NUMBER=2 ./scripts/release_ios.sh
 
 本地原生 XCTest 与 Release 归档配置顺序执行，不并发运行。依赖解析会重建临时插件包；若原生测试提示插件最低系统为 iOS 13，先执行 `flutter build ios --simulator --debug --config-only --no-codesign --no-pub` 恢复配置，再运行 XCTest，中间不再执行 `flutter pub get`。应用最低 iOS 版本维持 16，不手工提交生成的插件配置。
 
+### 本机隔离签名
+
+本机默认读取仓库外的 `~/.config/iassets/signing.json`，也可用 `IOS_SIGNING_CONFIG` 指定其他文件。配置引用现有 Apple Distribution 证书、对应未加密 PKCS#8 PEM 私钥及可选的中间证书；私钥须属于当前用户，权限为 `0600` 或更严格。示例：
+
+```json
+{
+  "certificate": "/absolute/private/distribution.cer",
+  "private_key": "/absolute/private/distribution-key.pem",
+  "intermediates": ["/absolute/private/wwdr.cer"]
+}
+```
+
+配置 `IOS_APP_PROFILE_NAME` 和 `IOS_WIDGET_PROFILE_NAME` 后，正常运行 `release_ios.sh` 即会启用隔离签名，自动选择这张证书进行手动分发签名。每次使用随机密码创建临时钥匙串，先完成真实签名、签名验证及团队核对，再启动 Flutter 配置和归档；单次签名操作最多等待 30 秒，失败立即停止。临时密码仅保存在进程内，不写入发布日志、环境变量或归档。登录钥匙串及原证书保持原状。
+
+可先单独验证，不构建或上传：
+
+```bash
+python3 scripts/ios_local_signing.py --config ~/.config/iassets/signing.json --team <团队ID> --check
+```
+
+构建成功、失败、Ctrl-C 或 SIGTERM 后均清理本次临时钥匙串，并保留其他应用对搜索列表的改动；中断时先停止本次构建进程组。多个工作区共用本机锁，重复发布立即提示等待。`--dry-run` 不导入凭据、不创建钥匙串；本机未配置此 JSON 时沿用既有签名方式。GitHub CI 继续使用原有 Secrets 和临时 runner 钥匙串，不读取本机配置。SIGKILL、断电等无法执行退出清理的情况需另行清理本次临时目录。
+
 `--internal-testflight` 使用 Xcode 的内部测试专用标记。此类构建不能转为外部测试或正式上架；只有内部专用构建可以临时覆盖 `PRO_LEGACY_CUTOFF`。普通分发包必须使用生产分界时间，符合清单条件时可直接复用。
 
 包含桌面和锁屏组件的版本需要主 App 与 Widget 扩展分别使用含 App Groups 权限的 App Store 描述文件。在 `release_ios.env` 中配置 `IOS_APP_PROFILE_NAME` 和 `IOS_WIDGET_PROFILE_NAME` 两个名称；脚本在导出和上传时会显式选用它们。

@@ -44,6 +44,7 @@ flutter build ios --simulator --debug --no-codesign --no-pub
 
 - [ ] 接着执行 [ios-pro-tests 的原生 XCTest](.github/workflows/flutter-ci.yml)，与归档串行。按[测试索引](docs/release-testing.md)覆盖变更及受影响的共享功能、边界、失败和升级路径。自动检查覆盖全部语言，人工重点核对变更语言、金融术语、长文案、RTL、深浅主题、大小屏、键盘与辅助功能。语言表变更后运行 `python3 scripts/sync_native_l10n.py` 并审查差异。
 - [ ] 本地上传前用相同参数运行 `./scripts/release_ios.sh --dry-run`。或按 [TestFlight CI](scripts/README.md#testflight-构建上传-ci) 手动选择已核对的源码与分发类型。仅在授权上传后执行实际命令。
+- [ ] 本机配置隔离签名时，先按[本机隔离签名](scripts/README.md#本机隔离签名)执行 `--check`，确认现有证书可无交互签名、团队匹配且退出后搜索列表恢复。凭据失效或预检超时应在归档前停止。
 - [ ] 核对归档和导出结果。App 与 Widget 的标识、版本、构建号、语言、最低系统、签名团队及 App Groups 匹配，IPA 使用生产权限，dSYM 与二进制 UUID 一致。保留归档、符号、IPA 校验值及日志。CI 产物在 7 天内下载归档。
 - [ ] 上传后回读 Apple 构建 ID、实际版本与构建号、处理结果、合规状态和警告。命令成功只证明上传请求被接受，待处理时不宣称可测试或已送审。
 

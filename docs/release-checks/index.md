@@ -8,6 +8,7 @@
 
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
+| 本机 iOS 签名修复 | 隔离签名、归档前预检与退出清理已本机实测，待合入默认分支；不新增 App 构建 | [签名修复验证](ios-local-signing-20261222.md) |
 | Android 统一版本说明 | 已迁入原 v3.3.0 草稿：一个 Android 章节及 100010 APK，三语主说明不变；日常／tag 同步规则及每小时任务已更新 | [统一 Release note](android-unified-notes-20261221.md) |
 | Android 历史独立预发布 | 曾公开 100010 并核验匿名下载，后按用户要求撤除；APK 已迁入主版本草稿，当前日常下载使用 CI | [历史下载与清理](android-prerelease-20261221.md) |
 | Android 独立内测 Pro | master CI 已分发 3.3.0-internal（100010），免购买 Pro；1254 项测试及原生验证通过，实际下载／签名／安装已核验，固定签名缓存路径 | [Android 内测出包](android-internal-20261221.md) |
