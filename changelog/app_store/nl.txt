@@ -2,7 +2,7 @@ iAssets: Vermogen & dividend
 
 Hoeveel dividend en rente verwacht je deze maand? Bekijk aandelen, fondsen, contant geld en deposito’s in je eigen valuta.
 
-Tik of sleep op de overzichtsgrafiek om het totaal en de verdeling per datum te zien. Bij een andere valuta gelden de opgeslagen dagkoersen.
+Tik of sleep op de overzichtsgrafiek om de totale waarde van je bezittingen per datum te zien. Bij een andere valuta gelden de opgeslagen dagkoersen.
 
 Aandelen, fondsen en ETF’s
 • Zoek aandelen, fondsen en ETF’s op verschillende markten. Leg aan- en verkopen vast, bekijk winst en verlies apart van nettodividend en volg aandelensplitsingen en samenvoegingen. Ook na verkoop kun je je transacties en dividend terugzien. Houd hetzelfde aandeel bij op verschillende rekeningen en vergelijk kosten en dividend per rekening.

@@ -2,7 +2,7 @@ iAssets: Dina tillgångar
 
 Hur mycket väntar du dig i utdelning och ränta den här månaden? Se aktier, fonder, kontanter och sparande i valfri valuta.
 
-Tryck eller dra på översiktsdiagrammet för att se totalvärde och fördelning per datum. Vid valutabyte används de sparade dagskurserna.
+Tryck eller dra på översiktsdiagrammet för att se tillgångarnas totala värde per datum. Vid valutabyte används de sparade dagskurserna.
 
 Aktier, fonder och ETF:er
 • Sök efter aktier, fonder och ETF:er på flera marknader. Registrera köp och försäljningar, se vinster och förluster separat från nettoutdelningar och följ aktiesplittar och sammanläggningar. Du kan se affärer och utdelningar även efter att du sålt hela innehavet. Registrera samma aktie på flera konton och jämför kostnader och utdelningar per konto.

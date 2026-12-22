@@ -2,7 +2,7 @@ iAssets: Theo dõi tài sản
 
 Tháng này bạn dự kiến nhận bao nhiêu cổ tức và tiền lãi? Xem cổ phiếu, chứng chỉ quỹ, tiền mặt và tiền gửi theo đồng tiền bạn chọn.
 
-Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị và phân bổ theo ngày. Khi đổi tiền tệ, ứng dụng dùng tỷ giá đã lưu của từng ngày.
+Chạm hoặc kéo trên biểu đồ tổng quan để xem tổng giá trị tài sản theo ngày. Khi đổi tiền tệ, ứng dụng dùng tỷ giá đã lưu của từng ngày.
 
 Cổ phiếu, chứng chỉ quỹ và ETF
 • Tìm cổ phiếu, chứng chỉ quỹ và ETF trên nhiều thị trường. Ghi lại giao dịch mua bán, xem lãi lỗ riêng với cổ tức sau thuế và theo dõi thông báo chia tách, gộp cổ phiếu. Bạn vẫn có thể xem giao dịch và cổ tức sau khi đóng vị thế. Ghi nhận cùng một cổ phiếu ở nhiều tài khoản và so sánh chi phí, cổ tức theo tài khoản.

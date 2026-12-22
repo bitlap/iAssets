@@ -2,7 +2,7 @@ iAssets: Evidența activelor
 
 Ce dividende și dobânzi aștepți luna aceasta? Vezi valoarea acțiunilor, fondurilor, numerarului și depozitelor în moneda preferată.
 
-Atingeți graficul de ansamblu sau glisați pe el pentru a vedea totalul și distribuția pe zile. La schimbarea monedei se folosesc cursurile salvate în ziua respectivă.
+Atingeți graficul de ansamblu sau glisați pe el pentru a vedea valoarea totală a activelor pe zile. La schimbarea monedei se folosesc cursurile salvate în ziua respectivă.
 
 Acțiuni, fonduri și ETF-uri
 • Caută acțiuni, fonduri și ETF-uri pe mai multe piețe. Notează cumpărările și vânzările, vezi câștigurile și pierderile separat de dividendele nete și urmărește divizările și consolidările de acțiuni. Istoricul tranzacțiilor și dividendelor rămâne disponibil după închiderea poziției. Înregistrează aceeași acțiune în mai multe conturi și compară costurile și dividendele pe cont.

@@ -2,7 +2,7 @@ iAssets: Il tuo portafoglio
 
 Quanti dividendi e interessi ti aspetti questo mese? Consulta azioni, fondi, liquidità e depositi nella valuta che preferisci.
 
-Tocca il grafico di riepilogo o trascina il dito per vedere il totale e la ripartizione per data. Quando cambi valuta si applicano i tassi salvati quel giorno.
+Tocca il grafico di riepilogo o trascina il dito per vedere il valore totale degli asset per data. Quando cambi valuta si applicano i tassi salvati quel giorno.
 
 Azioni, fondi ed ETF
 • Cerca azioni, fondi ed ETF su più mercati. Registra acquisti e vendite, consulta utili e perdite separatamente dai dividendi netti e verifica gli avvisi di frazionamento e raggruppamento azionario. Lo storico delle operazioni e dei dividendi resta disponibile anche dopo la chiusura della posizione. Registra lo stesso titolo in più conti e confronta costi e dividendi per conto.
