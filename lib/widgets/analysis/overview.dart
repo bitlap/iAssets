@@ -232,10 +232,12 @@ class _DashboardState extends State<_Dashboard> {
 
   Widget card(
     List<Widget> children, {
+    Key? key,
     bool hero = false,
-    double bottomPadding = 14,
+    double bottomPadding = 12,
   }) => Container(
-    padding: EdgeInsets.fromLTRB(14, 14, 14, bottomPadding),
+    key: key,
+    padding: EdgeInsets.fromLTRB(12, 12, 12, bottomPadding),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(16),
       border: Border.all(
@@ -513,8 +515,9 @@ class _DashboardState extends State<_Dashboard> {
           ),
         ],
       ],
+      key: const ValueKey('overview-trend'),
       hero: true,
-      bottomPadding: showPeriods ? TrendLayout.periodGap : 14,
+      bottomPadding: showPeriods ? TrendLayout.periodGap : 12,
     );
   }
 
@@ -602,7 +605,7 @@ class _DashboardState extends State<_Dashboard> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppLayout.listItemGap),
           amount(value, color: hide ? null : color),
           const SizedBox(height: 4),
           Row(
@@ -621,6 +624,7 @@ class _DashboardState extends State<_Dashboard> {
       ),
     );
     return Row(
+      key: const ValueKey('overview-metrics'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         tile(
@@ -696,7 +700,7 @@ class _DashboardState extends State<_Dashboard> {
           AppColors.accent,
         ),
       ],
-    ]);
+    ], key: const ValueKey('overview-monthly'));
   }
 
   Widget allocation(bool hide, bool wide) {
@@ -884,7 +888,7 @@ class _DashboardState extends State<_Dashboard> {
             style: small,
           ),
       ],
-    ]);
+    ], key: const ValueKey('overview-allocation'));
   }
 
   Widget heatmap(bool hide, bool wide) {
@@ -1021,53 +1025,89 @@ class _DashboardState extends State<_Dashboard> {
     );
   }
 
-  Widget upcoming() => card([
-    heading(
-      'analysisUpcoming',
-      link('analysisCalendar', () => widget.calendar(null)),
-    ),
-    if (widget.rows.isEmpty)
-      empty(widget.termError ? 'analysisUnavailable' : 'profitNoData'),
-    for (final event in widget.rows)
-      InkWell(
-        onTap: () => widget.calendar(event.date),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 9),
-          child: Row(
-            children: [
-              Text(
-                DateFormat.Md(L10n.intlLocale).format(event.date),
-                style: small.copyWith(color: AppColors.accent),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                flex: 3,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+  Widget upcoming() => LayoutBuilder(
+    builder: (context, box) {
+      final format = DateFormat.Md(L10n.intlLocale);
+      final dates = [
+        for (final event in widget.rows) format.format(event.date),
+      ];
+      final style = small.copyWith(color: AppColors.accent);
+      final dateMeasure = TextPainter(
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        locale: Localizations.maybeLocaleOf(context),
+      );
+      double dateWidth = 0;
+      for (final date in dates) {
+        dateMeasure.text = TextSpan(
+          text: date,
+          style: DefaultTextStyle.of(context).style.merge(style),
+        );
+        dateMeasure.layout();
+        dateWidth = math.max(dateWidth, dateMeasure.width);
+      }
+      dateMeasure.dispose();
+      // Keep a shared date column, with room for the title at large text sizes.
+      final columnWidth = math.min(
+        dateWidth.ceilToDouble(),
+        box.maxWidth * .30,
+      );
+      return card([
+        heading(
+          'analysisUpcoming',
+          link('analysisCalendar', () => widget.calendar(null)),
+        ),
+        if (widget.rows.isEmpty)
+          empty(widget.termError ? 'analysisUnavailable' : 'profitNoData'),
+        for (final (index, event) in widget.rows.indexed) ...[
+          const SizedBox(height: AppLayout.listItemGap),
+          InkWell(
+            onTap: () => widget.calendar(event.date),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: AppLayout.listItemGap,
+                ),
+                child: Row(
                   children: [
-                    Text(
-                      event.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    SizedBox(
+                      width: columnWidth,
+                      child: Text(dates[index], style: style),
                     ),
-                    Text(event.kind, style: small),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      flex: 3,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            event.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(event.kind, style: small),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: amount(event.amount, size: 14, end: true),
+                    ),
+                    Icon(
+                      Icons.chevron_right,
+                      size: 16,
+                      color: AppColors.textSecondary,
+                    ),
                   ],
                 ),
               ),
-              Expanded(
-                flex: 2,
-                child: amount(event.amount, size: 14, end: true),
-              ),
-              Icon(
-                Icons.chevron_right,
-                size: 16,
-                color: AppColors.textSecondary,
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
-  ]);
+        ],
+      ]);
+    },
+  );
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -1079,7 +1119,8 @@ class _DashboardState extends State<_Dashboard> {
           sliver: SliverList.separated(
             itemCount: list.length,
             itemBuilder: (_, i) => list[i],
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
+            separatorBuilder: (_, _) =>
+                const SizedBox(height: AppLayout.sectionGap),
           ),
         ),
         PortfolioPanes.bottomInset(context),

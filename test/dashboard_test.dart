@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_category.dart';
+import 'package:assets/models/deposit_term.dart';
 import 'package:assets/utils/center_toast.dart';
 import 'package:assets/widgets/common/portfolio_panes.dart';
 
@@ -98,10 +99,29 @@ void main() {
       Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function()
       load = () async => balances;
       Future<bool> Function() refresh = () async => true;
+      final nextYear = DateTime.now().year + 1;
+      final terms = [
+        for (final (month, day, name) in [
+          (1, 6, 'January bank'),
+          (12, 24, 'December bank'),
+        ])
+          DepositTerm(
+            TimeDeposit(
+              id: name,
+              name: name,
+              durationMonths: 1,
+              principal: 100,
+              annualRate: 2,
+              currency: 'USD',
+              startDate: DateTime(nextYear, month - 1, day),
+            ),
+          ),
+      ];
       Widget shell(String currency, {bool active = true}) => MaterialApp(
         home: Scaffold(
           body: AnalysisPage(
             active: active,
+            loadTerms: () async => terms,
             stocks: [
               stock(custom: true, value: 60),
               stock(custom: true, value: 60).openIn('IBKR'),
@@ -216,6 +236,16 @@ void main() {
       await tester.pumpAndSettle();
       final chart = find.byKey(const ValueKey('asset-history-chart'));
       expect(tester.getSize(chart).height, width >= 840 ? 140 : 100);
+      Rect section(String key) => tester.getRect(find.byKey(ValueKey(key)));
+      final metricsCard = section('overview-metrics');
+      expect(
+        metricsCard.top - section('overview-trend').bottom,
+        closeTo(8, .01),
+      );
+      final nextCard = section(
+        width >= 840 ? 'overview-monthly' : 'overview-allocation',
+      );
+      expect(nextCard.top - metricsCard.bottom, closeTo(8, .01));
       final change = find.byKey(const ValueKey('asset-history-change'));
       expect(
         tester.getTopLeft(chart).dy - tester.getRect(change).bottom,
@@ -324,6 +354,16 @@ void main() {
       expect(find.text('200%'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('heat-minus')));
       await tester.pumpAndSettle();
+      final firstEvent = find.text('January bank');
+      final lastEvent = find.text('December bank');
+      if (firstEvent.evaluate().isEmpty) {
+        await tester.drag(
+          find.byType(CustomScrollView).at(width >= 840 ? 1 : 0),
+          const Offset(0, -600),
+        );
+        await tester.pumpAndSettle();
+      }
+      expect(tester.getTopLeft(firstEvent).dx, tester.getTopLeft(lastEvent).dx);
       final bar = find.byKey(const ValueKey('monthly-bar-0'));
       await tester.ensureVisible(bar);
       await tester.tap(bar);
@@ -345,6 +385,10 @@ void main() {
             .selected,
         isTrue,
       );
+      Rect bounds(String key) => tester.getRect(find.byKey(ValueKey(key)));
+      final toolbar = bounds('calendar-toolbar');
+      expect(toolbar.top - bounds('calendar-summary').bottom, closeTo(8, .01));
+      expect(bounds('calendar-grid').top - toolbar.bottom, closeTo(8, .01));
     });
   }
 }

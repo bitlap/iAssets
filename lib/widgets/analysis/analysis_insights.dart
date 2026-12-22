@@ -419,7 +419,7 @@ extension _AnalysisInsights on AnalysisPageState {
             final active = selected == s.positionKey;
             final label = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 3,
+              spacing: AppLayout.listItemGap,
               children: [
                 TradingAccountLabel(
                   s.institutionId,
@@ -454,7 +454,7 @@ extension _AnalysisInsights on AnalysisPageState {
                   child: stacked
                       ? Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: 6,
+                          spacing: AppLayout.listItemGap,
                           children: [
                             label,
                             for (final (title, amount) in [

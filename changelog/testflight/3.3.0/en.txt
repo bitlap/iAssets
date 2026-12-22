@@ -1,5 +1,5 @@
-• Swipe left or right inside the overview heatmap and check that the analysis tab stays put. Pinch, pan, and tap the percentage to reset.
-• Return from Stocks to Analysis and check that the allocation chart stays visible until fresh balances are ready. Pull to refresh and check that the completion message appears once.
+• On iPhone and iPad, check the income calendar summary, review shortcut and source filter with standard and large text.
+• Check spacing across the Analysis tabs and annual receipts. In Overview, compare upcoming rows with short and long dates and check that their titles line up.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

@@ -1759,6 +1759,15 @@ void main() {
       ].map((key) => L10n.t(key)),
     );
     expect(tester.widget<FilterPill>(rangeButtons.at(2)).selected, isTrue);
+    final toolbar = tester.getRect(
+      find.byKey(const ValueKey('calendar-toolbar')),
+    );
+    final summary = tester.getRect(
+      find.byKey(const ValueKey('calendar-summary')),
+    );
+    final grid = tester.getRect(find.byKey(const ValueKey('calendar-grid')));
+    expect(toolbar.top - summary.bottom, closeTo(AppLayout.sectionGap, .01));
+    expect(grid.top - toolbar.bottom, closeTo(AppLayout.sectionGap, .01));
     final source = find.byKey(const ValueKey('income-filter'));
     final month = find.byKey(const ValueKey('calendar-week-toggle'));
     String day(int offset) {
@@ -1974,7 +1983,7 @@ void main() {
     }
   }
   for (final brightness in Brightness.values) {
-    testWidgets('等高统计卡片换行后上下边框留白对称：$brightness', (tester) async {
+    testWidgets('收入日历合计共用卡片，多行标签仍垂直居中：$brightness', (tester) async {
       tester.view.physicalSize = const Size(400, 900);
       tester.view.devicePixelRatio = 1;
       tester.platformDispatcher.textScaleFactorTestValue = 1.35;
@@ -2034,23 +2043,16 @@ void main() {
             .ancestor(of: text, matching: find.byType(Container))
             .first;
         final body = find
-            .descendant(of: card, matching: find.byType(Column))
-            .last;
+            .ancestor(of: text, matching: find.byType(Column))
+            .first;
         final border = tester.getRect(card), content = tester.getRect(body);
         cards.add(border);
         bodies.add(content);
-        expect(
-          content.top - border.top,
-          closeTo(border.bottom - content.bottom, .1),
-        );
-        expect(
-          content.left - border.left,
-          closeTo(border.right - content.right, .1),
-        );
+        expect(content.center.dy, closeTo(border.center.dy, .1));
         expect(content.top - border.top, greaterThanOrEqualTo(12));
       }
-      expect(cards.first.height, closeTo(cards.last.height, .1));
-      // 确认实际覆盖两张卡片文字换行高度不同的场景。
+      expect(cards.first, cards.last);
+      expect(bodies.first.right, lessThan(bodies.last.left));
       expect(bodies.first.height, isNot(closeTo(bodies.last.height, .1)));
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
