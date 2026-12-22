@@ -42,6 +42,8 @@ Android CI 对 PR 和相关分支执行商店配置的构建、平台测试及�
 
 [Android Release Assets 工作流](../.github/workflows/android-prerelease.yml)在 master Android 任务成功后，等待同源 Flutter CI 成功，核对 APK、构建证据和签名摘要，再更新同版本草稿中的 APK 与 Android 章节。草稿刷新和 APK 同步共用串行锁，保留已核验的构建信息；旧任务重试不能回退到更老的包，同版本已公开后日常构建不覆盖正式附件。
 
+master 的 Flutter 检查按提交独立运行，连续合并不会取消前一个 Android 包所需的同源验证。若历史任务已被取消，先重跑该提交被取消的 Flutter CI 任务，成功后重试失败的 APK 同步工作流，或以原 Android `run_id` 手动重试。可复用现有 APK；不能用其他提交的 CI 代替同源验证，也不需要重复打包。
+
 [Release Drafter 工作流](../.github/workflows/release-drafter.yml)在 master／手动触发时维护原版本草稿；推送 `v<版本>` tag 或版本发布时自动补齐 Android 章节，不创建或移动 Git tag，也不代替 App Store 上架后的正式发布门槛。历史 tag 的 Flutter CI 完成后也会补查。标签对应的主说明从实际 tag 归档读取，已公开的主说明保留原文。
 
 合并旧独立预发布时，先把原 APK 上传到同版本草稿并验证一致，再撤掉旧 Release，历史 Git tag 保留追溯。遇到重复草稿、未知附件或摘要冲突时停止；请求超时先回读，可输入原 Android `run_id` 重试。
