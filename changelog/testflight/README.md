@@ -1,5 +1,7 @@
 # TestFlight 测试说明
 
+[3.3.0（97）](../../docs/release-checks/3.3.0-97-testflight.md) 新增资产总览、曲线选点和历史构成，取消股票盈亏历史的 365 天限制。32 个地区说明已回读。内部组已可测试。97 已关联[公测组](https://testflight.apple.com/join/ZwARcf86)，95 仍在等待 Beta 审核，97 尚未提交外测，公测链接暂时无法安装此构建。
+
 [3.3.0（96）](../../docs/release-checks/3.3.0-96-testflight.md) 已在内部测试组可用，包含今日盈亏刷新与拆合股基线保护修复。32 个地区测试说明及 Beta 描述已回读，95 的旧说明未变；95 仍待 Beta 审核，96 外测尚未提交。
 
 [3.3.0（95）](../../docs/release-checks/3.3.0-95-testflight.md) 已上传普通分发包并提交现有公测群，32 个地区测试说明和 Beta 描述已回读，构建 94 说明未变。包含变更记录改名；当前等待 Beta 审核，获批后自动通知外部测试者，[公测入口](https://testflight.apple.com/join/ZwARcf86)。
