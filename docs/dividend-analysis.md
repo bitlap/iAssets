@@ -6,7 +6,7 @@
 
 | 演示组合（深色模式） | iPhone | iPad |
 | --- | --- | --- |
-| 曲线选点与历史分布 | [查看总览](screenshots/overview/phone-overview.png) | [查看分栏](screenshots/overview/pad-overview.png) |
+| 曲线选点与当前资产分布 | [查看总览](screenshots/overview/phone-overview.png) | [查看分栏](screenshots/overview/pad-overview.png) |
 | 今日涨跌 | [按资产类型查看](screenshots/overview/phone-changes.png) | [按资产类型查看](screenshots/overview/pad-changes.png) |
 
 - 每个本地自然日保留最近一次完整估值。应用加载或刷新资产时记录股票和手动资产的原币金额、数字币的美元总估值及当时可用的汇率。离线时汇率可能来自缓存。没有采样的日期不补算，至少有两天可估值的记录才显示曲线。余额变化包含资金进出和汇率变动。演示组合只在内存中模拟历史。
