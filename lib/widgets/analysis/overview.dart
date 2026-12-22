@@ -1073,7 +1073,11 @@ class _DashboardState extends State<_Dashboard> {
                   children: [
                     SizedBox(
                       width: columnWidth,
-                      child: Text(dates[index], style: style),
+                      child: Text(
+                        dates[index],
+                        style: style,
+                        textAlign: TextAlign.end,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
