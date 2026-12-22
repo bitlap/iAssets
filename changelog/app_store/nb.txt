@@ -2,7 +2,7 @@ iAssets: Dine eiendeler
 
 Hvor mye venter du i utbytte og renter denne måneden? Se aksjer, fond, kontanter og innskudd i ønsket valuta.
 
-Trykk eller dra på oversiktsgrafen for å se totalverdi og fordeling per dato. Ved valutabytte brukes de lagrede dagskursene.
+Trykk eller dra på oversiktsgrafen for å se den samlede verdien av eiendelene per dato. Ved valutabytte brukes de lagrede dagskursene.
 
 Aksjer, fond og ETF-er
 • Finn aksjer, fond og ETF-er i flere markeder. Registrer kjøp og salg, se gevinst og tap atskilt fra nettoutbytte og følg aksjesplitter og spleiser. Se handler og utbytte også etter at du har solgt hele beholdningen. Registrer samme aksje på flere kontoer og sammenlign kostnader og utbytte per konto.

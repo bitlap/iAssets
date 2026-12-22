@@ -2,7 +2,7 @@ iAssets : Portefeuille
 
 Quels dividendes et intérêts attendez-vous ce mois-ci ? Retrouvez actions, fonds, liquidités et dépôts dans la devise de votre choix.
 
-Touchez la courbe de synthèse ou faites glisser le doigt pour voir le total et la répartition par date. Le changement de devise utilise les taux enregistrés ce jour-là.
+Touchez la courbe de synthèse ou faites glisser le doigt pour voir la valeur totale des actifs par date. Le changement de devise utilise les taux enregistrés ce jour-là.
 
 Actions, fonds et ETF
 • Recherchez des actions, fonds et ETF sur plusieurs marchés. Notez vos achats et ventes, distinguez les gains et pertes des dividendes nets et suivez les divisions et regroupements d’actions. Retrouvez vos opérations et dividendes même après la clôture d’une position. Suivez une même action dans plusieurs comptes et comparez les coûts et les dividendes par compte.

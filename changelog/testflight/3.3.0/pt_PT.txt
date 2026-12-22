@@ -1,5 +1,5 @@
-• Toque ou deslize o dedo no gráfico de resumo para ver o total e a distribuição por data. Ao mudar de moeda, são usadas as taxas de câmbio guardadas em cada dia. Variação desde a última avaliação completa de ontem. Inclui entradas e saídas de fundos e variações cambiais.
-• Verifique os períodos em meses e o histórico completo de ganhos e perdas em ações. Teste a sincronização com iCloud e o restauro dos registos diários a partir da cópia de segurança. O gráfico de ganhos e perdas usa a taxa de câmbio registada em cada dia. Para hoje ou quando falta a taxa histórica, usa a última disponível.
+• Na visão geral, selecione e desmarque uma data no gráfico. Verifique se a página permanece no lugar e se a distribuição continua a mostrar os ativos atuais.
+• Expanda o gráfico de ganhos e perdas das ações. Verifique as datas nas duas extremidades e as horas de início e fim na vista Hoje.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

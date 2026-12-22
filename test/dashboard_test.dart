@@ -251,33 +251,67 @@ void main() {
         tester.getTopLeft(chart).dy - tester.getRect(change).bottom,
         closeTo(2, .01),
       );
+      Map<String, Rect> layout() => {
+        for (final key in [
+          'overview-trend',
+          'asset-history-chart',
+          'overview-metrics',
+          'overview-allocation',
+          'overview-monthly',
+        ])
+          key: section(key),
+      };
+      final initialLayout = layout();
+      final allocation = find.byKey(const ValueKey('overview-allocation'));
+      List<String?> allocationText() => tester
+          .widgetList<Text>(
+            find.descendant(of: allocation, matching: find.byType(Text)),
+          )
+          .map((text) => text.data)
+          .toList();
+      final initialAllocation = allocationText();
+      expect(initialAllocation, contains('80.00%'));
+      final marker = find.byKey(const ValueKey('history-value'));
+      final dateMarker = find.byKey(const ValueKey('history-date'));
+      String? date() => tester
+          .widget<Text>(
+            find.descendant(of: dateMarker, matching: find.byType(Text)),
+          )
+          .data;
+
       await tester.tapAt(tester.getCenter(chart));
       await tester.pumpAndSettle();
-      final close = find.byKey(const ValueKey('history-close'));
-      String? date() => tester
-          .widget<Text>(find.descendant(of: close, matching: find.byType(Text)))
-          .data;
-      final firstSelection = date();
-      final marker = find.byKey(const ValueKey('history-value'));
+      expect(layout(), initialLayout);
+      expect(allocationText(), initialAllocation);
+      expect(find.byKey(const ValueKey('history-close')), findsNothing);
       expect(marker, findsOneWidget);
+      final firstSelection = date();
+      final chartRect = tester.getRect(chart);
+      final lastPoint = chartRect.centerRight - const Offset(1, 0);
       await tester.dragFrom(
         tester.getCenter(chart),
-        Offset(tester.getSize(chart).width * .35, 0),
+        lastPoint - chartRect.center,
       );
       await tester.pumpAndSettle();
       final selected = date();
       expect(selected, isNot(firstSelection));
+      expect(layout(), initialLayout);
+      expect(allocationText(), initialAllocation);
       expect(tester.getRect(chart).contains(tester.getCenter(marker)), isTrue);
-      expect(find.byKey(const ValueKey('history-date')), findsOneWidget);
       await tester.pumpWidget(shell('CNY'));
       await tester.pumpAndSettle();
       expect(date(), selected);
       expect(find.text(L10n.t('exchangeRateCannotValue')), findsNothing);
-      await tester.tap(close);
+      final selectedLayout = layout();
+      final currentAllocation = allocationText();
+      await tester.tapAt(lastPoint);
+      await tester.pumpAndSettle();
+      expect(layout(), selectedLayout);
+      expect(allocationText(), currentAllocation);
+      expect(dateMarker, findsNothing);
+      expect(marker, findsNothing);
       await tester.pumpWidget(shell('USD'));
       await tester.pumpAndSettle();
-      expect(close, findsNothing);
-      expect(marker, findsNothing);
       expect(
         tester
             .widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart))

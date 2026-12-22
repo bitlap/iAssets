@@ -2,7 +2,7 @@ iAssets: Aset dan dividen
 
 Berapa dividen dan bunga yang Anda nantikan bulan ini? Lihat saham, reksa dana, kas, dan deposito dalam mata uang pilihan Anda.
 
-Ketuk atau geser pada grafik ringkasan untuk melihat total dan alokasi per tanggal. Saat mata uang berubah, kurs yang tersimpan untuk tiap hari digunakan.
+Ketuk atau geser pada grafik ringkasan untuk melihat nilai total aset per tanggal. Saat mata uang berubah, kurs yang tersimpan untuk tiap hari digunakan.
 
 Saham, reksa dana, dan ETF
 • Cari saham, reksa dana, dan ETF di berbagai pasar. Catat pembelian dan penjualan, lihat laba rugi terpisah dari dividen bersih, serta pantau pemecahan dan penggabungan saham. Riwayat transaksi dan dividen tetap tersedia setelah posisi ditutup. Catat saham yang sama di beberapa akun dan bandingkan biaya serta dividen tiap akun.

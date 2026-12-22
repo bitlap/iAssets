@@ -2,7 +2,7 @@ iAssets: Twój portfel
 
 Ile dywidend i odsetek spodziewasz się w tym miesiącu? Sprawdź wartość akcji, funduszy, gotówki i lokat w wybranej walucie.
 
-Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć sumę i podział aktywów według daty. Przy zmianie waluty obowiązują kursy zapisane danego dnia.
+Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć łączną wartość aktywów według daty. Przy zmianie waluty obowiązują kursy zapisane danego dnia.
 
 Akcje, fundusze i ETF-y
 • Wyszukuj akcje, fundusze i ETF-y na różnych rynkach. Zapisuj zakupy i sprzedaż, przeglądaj zyski i straty oddzielnie od dywidend netto i sprawdzaj informacje o podziałach i scaleniach akcji. Historia transakcji i dywidend pozostaje dostępna po zamknięciu pozycji. Zapisuj akcje tej samej spółki na różnych rachunkach i porównuj koszty oraz dywidendy dla każdego z nich.

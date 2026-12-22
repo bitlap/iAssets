@@ -1,5 +1,5 @@
-• Trykk eller dra på oversiktsgrafen for å se totalverdi og fordeling per dato. Ved valutabytte brukes de lagrede dagskursene. Endringen siden gårsdagens siste fullstendige verdivurdering inkluderer inn- og utbetalinger og endringer i valutakurser.
-• Sjekk månedsintervallene og hele historikken for gevinst og tap på aksjer. Test iCloud-synkronisering og gjenoppretting av daglige data fra sikkerhetskopi. Gevinst- og tapskurven bruker den registrerte valutakursen for hver dag. For i dag og dager uten lagret kurs brukes den siste tilgjengelige kursen.
+• Velg en dato i grafen i oversikten, og fjern deretter valget. Sjekk at siden holder seg på plass og at fordelingen viser dagens beholdninger.
+• Utvid grafen for gevinst og tap på aksjer, og sjekk datoene i begge ender og start- og sluttidene i I dag-visningen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

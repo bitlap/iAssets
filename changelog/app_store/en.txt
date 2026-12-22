@@ -2,7 +2,7 @@ iAssets: Stocks & Funds
 
 What’s your portfolio worth today? How much income do you expect this month?
 
-Tap or drag along the overview chart to see totals and allocations by date. Switch currencies using the rates saved with each snapshot.
+Tap or drag along the overview chart to see total asset values by date. Switch currencies using the rates saved with each snapshot.
 
 See stocks, funds, crypto, cash and deposits in your preferred currency. Open the income calendar to see which dividends and interest payments are due and which you’ve received.
 

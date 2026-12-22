@@ -2,7 +2,7 @@ iAssets: Jejak aset
 
 Berapakah dividen dan faedah yang anda jangka bulan ini? Semak saham, dana, tunai dan deposit dalam mata wang pilihan anda.
 
-Ketik atau seret pada carta ringkasan untuk melihat jumlah dan agihan mengikut tarikh. Apabila mata wang ditukar, kadar yang disimpan bagi setiap hari digunakan.
+Ketik atau seret pada carta ringkasan untuk melihat jumlah nilai aset mengikut tarikh. Apabila mata wang ditukar, kadar yang disimpan bagi setiap hari digunakan.
 
 Saham, dana dan ETF
 • Cari saham, dana dan ETF di pelbagai pasaran. Rekod belian dan jualan, semak untung rugi berasingan daripada dividen bersih serta ikuti pengumuman pecahan dan penggabungan saham. Sejarah urus niaga dan dividen masih boleh dilihat selepas kedudukan ditutup. Rekod saham yang sama dalam beberapa akaun dan bandingkan kos serta dividen mengikut akaun.

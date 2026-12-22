@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
+import 'package:assets/utils/date_time_util.dart';
 import 'package:assets/utils/trading_day_util.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -71,6 +72,21 @@ void main() {
       final preview = find.byKey(const ValueKey('profit-preview'));
       await render([1, 2]);
       expect(tester.getSize(preview).height, 32);
+      await tester.tap(find.byIcon(Icons.expand_more));
+      await tester.pumpAndSettle();
+      final plot = tester.getRect(find.byKey(const ValueKey('profit-plot')));
+      final start = tester.getRect(find.text(AppDateTime.timestamp(now)).first);
+      final end = tester.getRect(
+        find
+            .text(AppDateTime.timestamp(now.add(const Duration(seconds: 1))))
+            .last,
+      );
+      expect(start.left, closeTo(plot.left, .01));
+      expect(end.right, closeTo(plot.right, .01));
+      expect(start.top, greaterThanOrEqualTo(plot.bottom));
+      expect(end.top, closeTo(start.top, .01));
+      await tester.tap(find.byIcon(Icons.expand_less));
+      await tester.pumpAndSettle();
       await render([1, 1]);
       expect(tester.getSize(preview).height, 20);
       await render([1]);

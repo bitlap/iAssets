@@ -1,5 +1,5 @@
-• Tippe auf die Übersichtskurve oder ziehe den Finger darüber, um Gesamtwert und Verteilung je Tag zu sehen. Beim Währungswechsel gelten die gespeicherten Tageskurse. Die Änderung seit der letzten vollständigen Bewertung gestern umfasst Ein- und Auszahlungen sowie Wechselkursänderungen.
-• Prüfe die Monatszeiträume und den gesamten Verlauf der Aktiengewinne und -verluste. Teste iCloud-Sync und Wiederherstellung der Tageswerte aus einem Backup. Die Gewinn- und Verlustkurve verwendet den gespeicherten Tageskurs. Für heute und bei fehlenden historischen Kursen gilt der zuletzt verfügbare Wechselkurs.
+• Wähle in der Übersicht ein Datum im Diagramm aus und hebe die Auswahl wieder auf. Prüfe, dass die Seite nicht springt und die Vermögensaufteilung aktuell bleibt.
+• Klappe das Gewinn- und Verlustdiagramm für Aktien auf und prüfe die Datumsangaben an beiden Enden sowie die Uhrzeiten unter „Heute“.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 
