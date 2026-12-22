@@ -1,5 +1,5 @@
-• Controleer maandoverzichten voor alle inkomsten, dividenden en depositorente, werkelijke ontvangsten en beide vergelijkingen.
-• Controleer jaarlijkse bijdragen en afzonderlijke dividendontvangsten. Op iPhone volgen ontvangsten na de analyse; op iPad staat de analyse links en de ontvangsten rechts.
+• Vernieuw aandelenkoersen meerdere keren en controleer of ‘Winst/verlies vandaag’ en de grafiek de nieuwe prijzen volgen.
+• Test trage aanvragen voor bedrijfshandelingen en herhaald vernieuwen. Onbevestigde aandelensplitsingen moeten de bestaande winstgeschiedenis behouden.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

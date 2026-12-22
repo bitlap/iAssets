@@ -1,5 +1,5 @@
-• Confira os resumos mensais de toda a renda, dividendos e juros de depósitos, os recebimentos reais e as duas comparações.
-• Confira as contribuições anuais e cada recebimento de dividendos. No iPhone, os recebimentos ficam após a análise; no iPad, a análise fica à esquerda e os recebimentos à direita.
+• Atualize as cotações várias vezes e confira se “Lucro/prejuízo de hoje” e o gráfico acompanham os novos preços.
+• Teste consultas lentas de eventos corporativos e atualizações repetidas. Desdobramentos não confirmados devem preservar o histórico de ganhos existente.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

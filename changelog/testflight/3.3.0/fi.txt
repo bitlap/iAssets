@@ -1,5 +1,5 @@
-• Tarkista kaikkien tulojen, osinkojen ja talletuskorkojen kuukausikatsaukset, toteutuneet maksut ja molemmat vertailut.
-• Tarkista vuotuiset osuudet ja yksittäiset osinkomaksut. iPhonessa maksut ovat analyysin jälkeen; iPadissa analyysi on vasemmalla ja maksut oikealla.
+• Päivitä osakekursseja toistuvasti ja tarkista, että ”Päivän voitto/tappio” ja kaavio seuraavat uusia hintoja.
+• Testaa hitaita yhtiötapahtumakyselyjä ja toistuvia päivityksiä. Vahvistamattomien osakesplittien tulee säilyttää aiempi tuottohistoria.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

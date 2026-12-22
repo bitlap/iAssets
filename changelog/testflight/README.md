@@ -1,5 +1,7 @@
 # TestFlight 测试说明
 
+[3.3.0（96）](../../docs/release-checks/3.3.0-96-testflight.md) 已在内部测试组可用，包含今日盈亏刷新与拆合股基线保护修复。32 个地区测试说明及 Beta 描述已回读，95 的旧说明未变；95 仍待 Beta 审核，96 外测尚未提交。
+
 [3.3.0（95）](../../docs/release-checks/3.3.0-95-testflight.md) 已上传普通分发包并提交现有公测群，32 个地区测试说明和 Beta 描述已回读，构建 94 说明未变。包含变更记录改名；当前等待 Beta 审核，获批后自动通知外部测试者，[公测入口](https://testflight.apple.com/join/ZwARcf86)。
 
 [3.3.0（94）](../../docs/release-checks/3.3.0-94-testflight.md) 已在内部测试群可用，包含月度复盘、股息／定期同比及手机／iPad 布局。32 个地区说明及 Beta 描述已回读，构建 92 旧说明未变；真机安装待验。

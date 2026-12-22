@@ -1,5 +1,5 @@
-• Kontrollér månedsoversigter for al indkomst, udbytter og indlånsrenter, faktiske indbetalinger og begge sammenligninger.
-• Kontrollér årlige bidrag og enkelte udbyttebetalinger. På iPhone følger betalinger efter analysen; på iPad er analysen til venstre og betalinger til højre.
+• Opdater aktiekurser flere gange, og kontrollér, at “Dagens gevinst/tab” og grafen følger prisændringer.
+• Test langsomme forespørgsler om selskabshændelser og gentagne opdateringer. Ubekræftede aktiesplit skal bevare den eksisterende gevinsthistorik.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

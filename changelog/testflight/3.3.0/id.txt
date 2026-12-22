@@ -1,5 +1,5 @@
-• Periksa ulasan bulanan semua pendapatan, dividen dan bunga deposito, penerimaan aktual serta kedua perbandingan.
-• Periksa kontribusi tahunan dan setiap penerimaan dividen. Pada iPhone, penerimaan berada setelah analisis; pada iPad, analisis di kiri dan penerimaan di kanan.
+• Segarkan harga saham berulang kali dan pastikan “Laba/rugi hari ini” serta grafik mengikuti harga baru.
+• Uji kueri aksi korporasi yang lambat dan penyegaran berulang. Pemecahan saham yang belum dikonfirmasi harus mempertahankan riwayat laba yang ada.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

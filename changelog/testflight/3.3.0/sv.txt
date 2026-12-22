@@ -1,5 +1,5 @@
-• Kontrollera månadsöversikter för alla inkomster, utdelningar och inlåningsräntor, faktiska inbetalningar och båda jämförelserna.
-• Kontrollera årliga bidrag och enskilda utdelningsbetalningar. På iPhone följer inbetalningar efter analysen; på iPad ligger analysen till vänster och inbetalningar till höger.
+• Uppdatera aktiekurserna flera gånger och kontrollera att ”Dagens vinst/förlust” och diagrammet följer nya priser.
+• Testa långsamma förfrågningar om bolagshändelser och upprepade uppdateringar. Obekräftade aktiesplitter ska bevara befintlig vinsthistorik.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

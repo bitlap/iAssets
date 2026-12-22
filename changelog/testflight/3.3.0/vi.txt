@@ -1,5 +1,5 @@
-• Kiểm tra tổng kết tháng cho toàn bộ thu nhập, cổ tức và lãi tiền gửi, khoản thực nhận và cả hai phép so sánh.
-• Kiểm tra đóng góp hằng năm và từng khoản cổ tức nhận được. Trên iPhone, khoản nhận nằm sau phân tích; trên iPad, phân tích bên trái và khoản nhận bên phải.
+• Làm mới giá cổ phiếu nhiều lần và kiểm tra “Lãi/lỗ hôm nay” cùng biểu đồ cập nhật theo giá mới.
+• Kiểm tra truy vấn hành động doanh nghiệp chậm và làm mới liên tục. Các đợt chia tách cổ phiếu chưa xác nhận phải giữ nguyên lịch sử lợi nhuận hiện có.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

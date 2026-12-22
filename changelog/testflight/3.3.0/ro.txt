@@ -1,5 +1,5 @@
-• Verificați sintezele lunare pentru toate veniturile, dividende și dobânzi la depozite, încasările efective și ambele comparații.
-• Verificați contribuțiile anuale și fiecare încasare de dividende. Pe iPhone, încasările urmează analiza; pe iPad, analiza este în stânga și încasările în dreapta.
+• Actualizați cotațiile în mod repetat și verificați că „Câștig/pierdere de azi” și graficul reflectă noile prețuri.
+• Testați solicitările lente privind acțiunile corporative și actualizările repetate. Divizările de acțiuni neconfirmate trebuie să păstreze istoricul câștigurilor existent.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 
