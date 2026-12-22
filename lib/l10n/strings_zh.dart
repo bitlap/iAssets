@@ -961,6 +961,9 @@ const Map<String, String> stringsZh = {
   "positionPerformanceHint": "持仓盈亏按校正后的成本计算。收益曲线与今日盈亏不计入持仓校正产生的账面差额。",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "持仓热力图",
+  "dashboardDaily": "今日涨跌",
+  "dashboardHistory": "记录满两天后显示趋势",
   "analysisTitle": "分析",
   "analysisSubtitle": "股息与股票持仓",
   "analysisCalendar": "收入日历",

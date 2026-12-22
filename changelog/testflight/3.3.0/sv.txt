@@ -1,5 +1,5 @@
-• Uppdatera aktiekurserna flera gånger och kontrollera att ”Dagens vinst/förlust” och diagrammet följer nya priser.
-• Testa långsamma förfrågningar om bolagshändelser och upprepade uppdateringar. Obekräftade aktiesplitter ska bevara befintlig vinsthistorik.
+• Tryck eller dra på översiktsdiagrammet för att se totalvärde och fördelning per datum. Vid valutabyte används de sparade dagskurserna.
+• Kontrollera månadsintervall och hela historiken för vinst och förlust på aktier. Testa iCloud-synkning och återställning av dagliga uppgifter från en säkerhetskopia.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

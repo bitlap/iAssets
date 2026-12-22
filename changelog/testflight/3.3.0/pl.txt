@@ -1,5 +1,5 @@
-• Odśwież notowania kilka razy i sprawdź, czy „Dzisiejszy zysk/strata” i wykres uwzględniają nowe ceny.
-• Przetestuj wolne zapytania o zdarzenia korporacyjne i ponowne odświeżanie. Niepotwierdzone podziały akcji powinny zachować dotychczasową historię zysku.
+• Dotknij wykresu podsumowania lub przesuń po nim palcem, aby zobaczyć sumę i podział aktywów według daty. Przy zmianie waluty obowiązują kursy zapisane danego dnia.
+• Sprawdź zakresy miesięczne i pełną historię zysków i strat z akcji. Przetestuj synchronizację iCloud i odtwarzanie dziennych danych z kopii zapasowej.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

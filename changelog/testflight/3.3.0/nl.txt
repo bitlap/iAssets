@@ -1,5 +1,5 @@
-• Vernieuw aandelenkoersen meerdere keren en controleer of ‘Winst/verlies vandaag’ en de grafiek de nieuwe prijzen volgen.
-• Test trage aanvragen voor bedrijfshandelingen en herhaald vernieuwen. Onbevestigde aandelensplitsingen moeten de bestaande winstgeschiedenis behouden.
+• Tik of sleep op de overzichtsgrafiek om het totaal en de verdeling per datum te zien. Bij een andere valuta gelden de opgeslagen dagkoersen.
+• Controleer de perioden in maanden en de volledige winst- en verlieshistorie van aandelen. Test iCloud-synchronisatie en het herstellen van daggegevens uit een reservekopie.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

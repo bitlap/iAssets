@@ -14,6 +14,8 @@ App Store 搜索与转化文案见 [ASO 维护说明](app-store-optimization.md)
 
 ## 金融术语依据
 
+2026-12-22 分析总览新增 `dashboardHeat`（持仓热力图）与 `dashboardDaily`（今日涨跌）。[Charles Schwab 的 Heat Map 说明](https://www.schwab.com/learn/story/using-thinkorswim-to-spot-sector-strength) 用颜色表示单只股票的当日价格变化，并列出每日涨跌百分比。这里的 Daily change 对应 `StockModel.changePercent`，与组合的今日盈亏分开。面积按用户持仓市值计算，红绿方向沿用用户设置。各语言对照本地 `dataSourceDescTencent` 和 `analysisHoldings`，仅新增总览标签，未改动原有行情术语。其他语言尚未逐一经过母语审校。
+
 2026-12-18 股票卡片操作 `opChangeSecuritiesAccount` 按产品指定使用「修改证券账户」，只改变持仓的机构归属。英文 Change brokerage account 沿用 [Fidelity 证券账户介绍](https://www.fidelity.com/investing/brokerage-account) 的 Brokerage Account。股票与数字币列表的共用标题仍为「交易账户」。其余语言为本应用菜单译文，未逐语种核对机构官网。
 
 2026-12-18 新增共用界面字段 `tradingAccount`。简中按产品约定使用「交易账户」。英文采用 Trading account，参照 [IBKR 账户说明](https://www.interactivebrokers.com/support/faq/content/ib-australia-account-types-product-1117409435) 中的 Trading Account。[币安演示交易说明](https://www.binance.com/en-NG/learn/binance-demo-trading) 分列 Spot 和 Futures Accounts。这里的标题用于股票机构归属和数字币账户筛选，不改变产品名称、账户权限或现货及合约分类。其余语言为应用界面译文，未逐语种取得机构官方译名。

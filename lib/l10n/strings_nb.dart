@@ -961,6 +961,9 @@ const Map<String, String> stringsNb = {
   "positionPerformanceHint": "Posisjonsresultatet bruker den korrigerte kostnaden. Avkastningsgrafer og dagens resultat utelater regnskapsendringer fra posisjonskorrigeringer.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Varmekart for beholdninger",
+  "dashboardDaily": "Dagens endring",
+  "dashboardHistory": "Trenden vises etter to dager med data",
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Utbytte og aksjebeholdning",
   "analysisCalendar": "Inntektskalender",

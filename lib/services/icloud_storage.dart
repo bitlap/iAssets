@@ -26,6 +26,7 @@ import 'serde/reliable_asset_store.dart';
 import 'serde/storage_file_lock.dart';
 import 'serde/reliable_settings_store.dart';
 import 'serde/reliable_profit_store.dart';
+import 'asset_history.dart';
 import 'settings_service.dart';
 import 'platform/cloud_backend.dart';
 
@@ -216,6 +217,45 @@ class IcloudStorage {
     }
   }
 
+  static AssetHistory? _portfolioStore;
+
+  static Future<AssetHistory> _portfolio() async {
+    await ensureInit();
+    if (_cloudPending &&
+        !await File('$_localPath/$portfolioStateFile').exists()) {
+      throw PlatformException(code: 'cloud_pending');
+    }
+    final history = _portfolioStore ??= AssetHistory(
+      _localPath!,
+      deviceIdentity: _nativeCloud ? _deviceIdentity : null,
+      writeReplica: _nativeCloud ? _publishReplica : null,
+      readReplica: _nativeCloud ? _readReplica : null,
+      onCloudError: (error) {
+        if (error == null) {
+          _cloudWriteErrors.remove(portfolioStateFile);
+        } else {
+          _cloudWriteErrors[portfolioStateFile] = error;
+        }
+      },
+    );
+    history.store.cloudDirectory = SettingsService.cachedSyncEnabled
+        ? _cloudPath
+        : null;
+    return history;
+  }
+
+  static Future<List<PortfolioDay>> portfolioDays([
+    PortfolioDay? observation,
+  ]) async {
+    final portfolio = await _portfolio();
+    return observation == null
+        ? portfolio.read()
+        : portfolio.observe(observation);
+  }
+
+  static Future<void> restorePortfolio(List<PortfolioDay> days) async =>
+      (await _portfolio()).restore(days);
+
   static ReliableProfitStore? _profitStore;
   static Future<ReliableProfitStore> _profits() async {
     await ensureInit();
@@ -253,6 +293,7 @@ class IcloudStorage {
           assetSyncStateFile,
           settingsSyncStateFile,
           profitSyncStateFile,
+          portfolioStateFile,
           stocksFile,
           recordsFile,
           dividendRecordsFile,
@@ -272,6 +313,7 @@ class IcloudStorage {
               assetSyncStateFile,
               settingsSyncStateFile,
               profitSyncStateFile,
+              portfolioStateFile,
             ])
               '$name.previous',
           ], action);
@@ -282,6 +324,7 @@ class IcloudStorage {
           _assetStore = null;
           _settingsStore = null;
           _profitStore = null;
+          _portfolioStore = null;
           await SettingsService.reload();
           rethrow;
         }
@@ -472,11 +515,13 @@ class IcloudStorage {
     _assetStore?.resetDeviceIdentity();
     _settingsStore?.resetDeviceIdentity();
     _profitStore?.resetDeviceIdentity();
+    _portfolioStore?.store.resetDeviceIdentity();
     _lastCloudCheck = null;
     await ensureInit();
     await (await _settingsStorage()).read();
     await (await _stocks()).read();
     await (await _profits()).synchronize();
+    await portfolioDays();
     await _withAssetLock(() async => (await _assetStorage()).read());
     dataRevision.value++;
     if (pendingCloudError != null) throw pendingCloudError!;
@@ -534,6 +579,10 @@ class IcloudStorage {
         'settings',
         await (await _settingsStorage()).conflicts(unresolvedOnly: true),
       ),
+      (
+        'portfolio',
+        await (await _portfolio()).store.conflicts(unresolvedOnly: true),
+      ),
       ('profits', await (await _profits()).conflicts(unresolvedOnly: true)),
     ]) {
       for (final entry in rows.entries) {
@@ -550,6 +599,8 @@ class IcloudStorage {
   ) async {
     final fingerprint = storageFingerprint(version);
     switch (scope) {
+      case 'portfolio':
+        await (await _portfolio()).store.resolve(id, fingerprint);
       case 'profits':
         await (await _profits()).resolve(id, fingerprint);
       case 'stocks':
@@ -569,6 +620,7 @@ class IcloudStorage {
   }
 
   static Future<List<String>> recoverableScopes() async => [
+    if (await (await _portfolio()).store.canRecover()) 'portfolio',
     if (await (await _profits()).canRecover()) 'profits',
     if (await (await _stocks()).canRecover()) 'stocks',
     if (await (await _assetStorage()).canRecover()) 'assets',
@@ -577,6 +629,8 @@ class IcloudStorage {
 
   static Future<void> recoverScope(String scope) async {
     switch (scope) {
+      case 'portfolio':
+        await (await _portfolio()).store.recover();
       case 'profits':
         await (await _profits()).recover();
       case 'stocks':

@@ -81,7 +81,7 @@ void main() {
     );
     expect(tester.getCenter(arrow).dx, tester.getCenter(chart).dx);
     expect(tester.getCenter(arrow).dy, tester.getCenter(menu).dy);
-    await tap(find.text('7天'));
+    await tap(find.text(AssetConfig.monthDuration(1)));
     expect(menu, findsNothing);
     await tap(find.text('今天'));
     final hint = find.text(L10n.t('profitSelectPointHint'));
@@ -101,7 +101,7 @@ void main() {
     expect(hint, findsNothing);
     await tap(menu);
     await tap(find.text('删除选中数据'));
-    await tap(find.text('7天'));
+    await tap(find.text(AssetConfig.monthDuration(1)));
     await tap(find.text('今天'));
     expect(hint, findsNothing);
     await tap(menu);

@@ -948,6 +948,9 @@ const Map<String, String> stringsIt = {
   "positionPerformanceHint": "Il risultato della posizione usa il costo corretto. I grafici di rendimento e il risultato odierno escludono le variazioni contabili dovute alle correzioni di posizione.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Mappa delle posizioni",
+  "dashboardDaily": "Variazione giornaliera",
+  "dashboardHistory": "Il grafico apparirà dopo due giorni di dati",
   "analysisTitle": "Analisi",
   "analysisSubtitle": "Dividendi e partecipazioni azionarie",
   "analysisCalendar": "Calendario entrate",

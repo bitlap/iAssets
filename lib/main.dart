@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 
+import 'services/asset_history.dart';
 import 'services/icloud_storage.dart';
 import 'services/deposit_reminders.dart';
 import 'services/first_use.dart';
@@ -391,13 +392,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     });
   }
 
+  String? _lastPortfolioKey;
+
   Future<void> _publishWidgetSnapshot(int generation) async {
     final stock = _stockKey.currentState;
     if (stock == null || !stock.isLoaded || stock.lastRefreshedAt == null) {
       return;
     }
     try {
-      final (assets, _, _) = await AssetDataManager.loadCategoryState();
+      final (assets, categories, _) =
+          await AssetDataManager.loadCategoryState();
       if (!mounted || generation != _widgetSnapshotGeneration) return;
       final other = AssetCalculator.calculateTotalAssets(
         assets,
@@ -405,6 +409,28 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _selectedCurrency,
       );
       final stocks = stock.totalAssets;
+      // The same observation is independent of both the widget and display currency.
+      if (!_showCrypto || (_crypto.initialized && !_crypto.incomplete)) {
+        final observation = PortfolioDay.current(
+          assets,
+          categories,
+          stock.stocks,
+          _showCrypto ? _crypto.totalUsd.toDouble() : 0,
+        );
+        if (observation != null &&
+            observation.contentKey != _lastPortfolioKey) {
+          _lastPortfolioKey = observation.contentKey;
+          unawaited(
+            IcloudStorage.portfolioDays(observation).then<void>(
+              (_) {},
+              onError: (Object _) {
+                _lastPortfolioKey = null;
+                debugPrint('[AssetHistory] Could not save daily composition');
+              },
+            ),
+          );
+        }
+      }
       await WidgetSnapshotService.publishPortfolio(
         stocks: stocks,
         other: other,
@@ -620,6 +646,38 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                           children: [
                             AnalysisPage(
                               key: _analysisKey,
+                              dashboard: (
+                                load:
+                                    _demo?.loadCategoryState ??
+                                    AssetDataManager.loadCategoryState,
+                                stockValue: _stockTotalValue,
+                                todayProfit:
+                                    _stockKey.currentState?.todayProfit ?? 0,
+                                todayPercent:
+                                    _stockKey
+                                        .currentState
+                                        ?.todayProfitPercent ??
+                                    0,
+                                cryptoUsd: _showCrypto
+                                    ? _crypto.totalUsd.toDouble()
+                                    : 0.0,
+                                includeCrypto: _showCrypto,
+                                ready:
+                                    (_stockKey.currentState?.isLoaded ??
+                                        false) &&
+                                    (!_showCrypto ||
+                                        (_crypto.initialized &&
+                                            !_crypto.incomplete)),
+                                demo: _demo != null,
+                                refresh: () async {
+                                  await Future.wait([
+                                    if (_stockKey.currentState
+                                        case final stock?)
+                                      stock.refreshData(),
+                                    _refreshCrypto(),
+                                  ]);
+                                },
+                              ),
                               currencyInHeader: true,
                               loadTerms:
                                   _demo?.loadDepositTerms ??

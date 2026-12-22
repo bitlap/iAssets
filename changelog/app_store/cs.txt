@@ -2,6 +2,8 @@ iAssets: Majetek a dividendy
 
 Kolik tento měsíc očekáváte na dividendách a úrocích? Zjistěte hodnotu akcií, fondů, hotovosti a vkladů ve zvolené měně.
 
+Klepnutím nebo tažením po grafu přehledu zobrazíte celkovou hodnotu a rozložení aktiv podle data. Při změně měny se použijí uložené denní kurzy.
+
 Akcie, fondy a ETF
 • Vyhledávejte akcie, fondy a ETF na různých trzích. Zapisujte nákupy i prodeje, sledujte zisky a ztráty odděleně od čistých dividend a kontrolujte oznámení o štěpení a slučování akcií. Historie obchodů a dividend zůstane dostupná i po uzavření pozice. Evidujte stejnou akcii na více účtech a porovnejte náklady a dividendy podle účtu.
 

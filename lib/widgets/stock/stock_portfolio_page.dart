@@ -1814,6 +1814,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 StockHeaderCard(
+                  wide: wide,
                   usesExchangeRates: usesExchangeRates,
                   selectedCurrency: selectedCurrency,
                   totalAssets: summary.totalAssets,

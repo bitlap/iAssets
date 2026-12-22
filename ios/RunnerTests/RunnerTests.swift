@@ -17,6 +17,8 @@ class RunnerTests: XCTestCase {
     XCTAssertEqual(try String(contentsOf: target, encoding: .utf8), "{\"revision\":2}")
     try StorageCloudBridge.writeReplica(root: root, name: "profit_sync_state.json", device: device, content: "{\"revision\":1}")
     XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("profit_sync_state.json.replicas/" + device + ".json").path))
+    try StorageCloudBridge.writeReplica(root: root, name: "portfolio_history.json", device: device, content: "{\"revision\":1}")
+    XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("portfolio_history.json.replicas/" + device + ".json").path))
     XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "../settings.json", device: device, content: "{}"))
     XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: "../outside", content: "{}"))
     XCTAssertThrowsError(try StorageCloudBridge.writeReplica(root: root, name: "stock_state.json", device: device, content: "[]"))

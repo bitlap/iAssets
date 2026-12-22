@@ -955,6 +955,9 @@ const Map<String, String> stringsId = {
   "positionPerformanceHint": "Laba/rugi posisi memakai biaya yang dikoreksi. Grafik imbal hasil dan laba/rugi hari ini tidak mencakup perubahan pembukuan dari koreksi posisi.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Peta panas kepemilikan",
+  "dashboardDaily": "Perubahan harian",
+  "dashboardHistory": "Tren muncul setelah data dua hari tersedia",
   "analysisTitle": "Analisis",
   "analysisSubtitle": "Dividen dan kepemilikan saham",
   "analysisCalendar": "Kalender pendapatan",

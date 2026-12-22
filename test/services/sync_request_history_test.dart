@@ -4,6 +4,7 @@ import 'package:assets/services/backup_export_policy.dart';
 import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/services/serde/sync_request_history.dart';
+import 'package:assets/services/asset_history.dart';
 import 'package:assets/services/serde/reliable_profit_store.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:flutter/services.dart';
@@ -103,6 +104,10 @@ void main() {
     expect((synced['baselines'] as List).single['baseline'], 10);
     expect(
       await Directory('${cloud.path}/$profitSyncStateFile.replicas').exists(),
+      isTrue,
+    );
+    expect(
+      await Directory('${cloud.path}/$portfolioStateFile.replicas').exists(),
       isTrue,
     );
     final success = await IcloudStorage.syncRequestHistory();

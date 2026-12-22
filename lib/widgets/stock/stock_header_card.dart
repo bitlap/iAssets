@@ -20,6 +20,7 @@ import 'stock_style.dart';
 import '../common/summary_metric.dart';
 
 class StockHeaderCard extends StatefulWidget {
+  final bool wide;
   final String selectedCurrency;
   final double totalAssets;
   final bool usesExchangeRates;
@@ -38,6 +39,7 @@ class StockHeaderCard extends StatefulWidget {
 
   const StockHeaderCard({
     super.key,
+    this.wide = false,
     required this.selectedCurrency,
     required this.totalAssets,
     this.usesExchangeRates = false,
@@ -92,6 +94,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
                   child: Center(child: Icon(Icons.shield_outlined)),
                 )
               : ProfitChartWidget(
+                  wide: widget.wide,
                   todaySeries: widget.todaySeries,
                   onResetToday: widget.onResetToday,
                   onRemovePoint: widget.onRemovePoint,

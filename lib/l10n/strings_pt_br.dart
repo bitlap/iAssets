@@ -951,6 +951,9 @@ const Map<String, String> stringsPtBr = {
   "positionPerformanceHint": "O resultado da posição usa o custo ajustado. Os gráficos de retorno e o resultado de hoje excluem diferenças contábeis dos ajustes de posição.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Mapa de posições",
+  "dashboardDaily": "Variação diária",
+  "dashboardHistory": "A tendência aparece após dois dias de dados",
   "analysisTitle": "Análise",
   "analysisSubtitle": "Dividendos e participações acionárias",
   "analysisCalendar": "Calendário de renda",

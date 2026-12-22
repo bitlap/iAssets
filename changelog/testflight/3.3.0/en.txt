@@ -1,5 +1,5 @@
-• Refresh stock quotes repeatedly and check “Today's P&L” and the chart as prices change.
-• Test slow corporate-action queries and repeated refreshes. Unconfirmed splits should preserve existing profit history.
+• Tap or drag along the overview chart to see totals and allocations by date. Switch currencies using the rates saved with each snapshot.
+• Check the month ranges and full history on the stock P&L chart. Test iCloud sync and backup restoration of daily snapshots.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

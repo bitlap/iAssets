@@ -1,5 +1,5 @@
-• Oppdater aksjekursene flere ganger, og kontroller at «Dagens gevinst/tap» og diagrammet følger nye priser.
-• Test trege forespørsler om selskapshendelser og gjentatte oppdateringer. Ubekreftede aksjesplitter skal bevare eksisterende gevinsthistorikk.
+• Trykk eller dra på oversiktsgrafen for å se totalverdi og fordeling per dato. Ved valutabytte brukes de lagrede dagskursene.
+• Sjekk månedsintervallene og hele historikken for gevinst og tap på aksjer. Test iCloud-synkronisering og gjenoppretting av daglige data fra sikkerhetskopi.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

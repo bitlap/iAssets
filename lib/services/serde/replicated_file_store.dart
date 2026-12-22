@@ -19,6 +19,7 @@ class ReplicatedFileStore {
     this.name, {
     required this.validateEntities,
     required this.readLegacy,
+    this.checkExternalLegacy = false,
     required this.compatibilityFiles,
     this.cloudDirectory,
     this.onCloudError,
@@ -32,6 +33,7 @@ class ReplicatedFileStore {
     _file = AtomicDocument(directory, name, validate: _validate);
   }
   final String directory, name;
+  final bool checkExternalLegacy;
   final void Function(Map<String, Object?>) validateEntities;
   final Future<Map<String, Object?>> Function() readLegacy;
   final Map<String, Object> Function(Map<String, Object?>, ReplicatedDocument)
@@ -87,6 +89,10 @@ class ReplicatedFileStore {
       throw const FormatException('Invalid document content');
     }
   }
+
+  // Stable per-writer slot for journals. Never include the installation ID in portable backups.
+  Future<String> writerSlot() async =>
+      storageFingerprint([name, await _deviceId()]);
 
   Future<String> _deviceId() async {
     if (_device != null) return _device!;
@@ -154,6 +160,14 @@ class ReplicatedFileStore {
     return merged;
   }
 
+  Future<Map<String, Object?>> _legacyEntities() async {
+    try {
+      return await readLegacy();
+    } on TypeError {
+      throw const FormatException('Invalid legacy data');
+    }
+  }
+
   Future<ReplicatedDocument> _local() async {
     final current = await _file.read();
     if (current != null) {
@@ -168,19 +182,16 @@ class ReplicatedFileStore {
         hasLocalLegacy = true;
       }
     }
-    if (!hasLocalLegacy) {
+    // Some older stores live outside the compatibility file directory.
+    final seed = checkExternalLegacy ? await _legacyEntities() : null;
+    if (!hasLocalLegacy && (seed == null || seed.isEmpty)) {
       final cloud = await _bootstrapCloud();
       if (cloud != null) {
         await _commit(cloud);
         return cloud;
       }
     }
-    late Map<String, Object?> entities;
-    try {
-      entities = await readLegacy();
-    } on TypeError {
-      throw const FormatException('Invalid legacy data');
-    }
+    final entities = seed ?? await _legacyEntities();
     final migrated = ReplicatedDocument(
       records: {
         for (final e in entities.entries)

@@ -169,7 +169,7 @@ void main() {
     expect(intraday.length + daily.length, 2);
     expect(intraday.last.totalProfit, 100);
   });
-  test('new trading day archives only the last intraday value and updates baseline', () async {
+  test('new trading day retains older history, archives the last value and updates baseline', () async {
     final now = DateTime.now();
     final priorDate = now.toUtc().subtract(const Duration(days: 2));
     // UTC 18:00 在美东冬夏令时都远离 09:00 日界线，避免前一笔意外落入另一交易日。
@@ -198,9 +198,8 @@ void main() {
     );
     await IcloudStorage.recordProfitIfNeeded(30, 'USD');
     final daily = await IcloudStorage.loadDailyProfitHistory();
-    expect(daily.length, 1);
-    expect(daily.single.time.isAtSameMomentAs(yesterday), isTrue);
-    expect(daily.single.totalProfit, 20);
+    expect(daily.map((point) => point.totalProfit), [1, 20]);
+    expect(daily.last.time.isAtSameMomentAs(yesterday), isTrue);
     final intraday = await IcloudStorage.loadIntradayProfitHistory();
     expect(intraday.length, 1);
     expect(intraday.single.totalProfit, 30);

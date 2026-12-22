@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:assets/config/stock_config.dart';
+import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/icloud_storage.dart';
@@ -41,6 +41,11 @@ void main() {
               ProfitSnapshot(time: now, totalProfit: baseline + dailyProfit),
             ]);
             await IcloudStorage.saveDailyProfitHistory([
+              for (final days in [800, 300, 140, 60])
+                ProfitSnapshot(
+                  time: now.subtract(Duration(days: days)),
+                  totalProfit: 5,
+                ),
               ProfitSnapshot(
                 time: now.subtract(const Duration(days: 3)),
                 totalProfit: 10,
@@ -101,9 +106,34 @@ void main() {
           });
           await tester.pumpAndSettle();
           expect(await chartColor('_ProfitChartPainter'), expected);
-          await tester.tap(find.text(StockConfig.profitRange7d));
-          await tester.pumpAndSettle();
-          expect(await chartColor('_ProfitChartPainter'), AppColors.fall);
+          for (final (months, count) in [
+            (1, 2),
+            (3, 3),
+            (6, 4),
+            (12, 5),
+            (0, 6),
+          ]) {
+            await tester.tap(
+              find.text(
+                months == 0
+                    ? L10n.t('marketAll')
+                    : AssetConfig.monthDuration(months),
+              ),
+            );
+            await tester.pumpAndSettle();
+            expect(await chartColor('_ProfitChartPainter'), AppColors.fall);
+            final dynamic painter = tester
+                .widget<CustomPaint>(
+                  find.byWidgetPredicate(
+                    (w) =>
+                        w is CustomPaint &&
+                        w.painter.runtimeType.toString() ==
+                            '_ProfitChartPainter',
+                  ),
+                )
+                .painter;
+            expect(painter.snapshots, hasLength(count));
+          }
           await tester.tap(find.text(StockConfig.profitRangeToday));
           await tester.pumpAndSettle();
           expect(await chartColor('_ProfitChartPainter'), expected);

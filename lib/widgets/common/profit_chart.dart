@@ -1,3 +1,4 @@
+import 'chart_period.dart';
 import 'empty_state_widget.dart';
 import 'app_popup_menu.dart';
 
@@ -24,8 +25,10 @@ import '../../utils/trading_day_util.dart';
 import '../../utils/profit_util.dart';
 import 'app_ui.dart';
 
+const _plotInsets = EdgeInsets.fromLTRB(44, 16, 8, 20);
+
 class ProfitChartWidget extends StatefulWidget {
-  static const double footerSpacing = 6;
+  final bool wide;
 
   final TodayProfitSeries? todaySeries;
   final VoidCallback? onResetToday;
@@ -35,6 +38,7 @@ class ProfitChartWidget extends StatefulWidget {
 
   const ProfitChartWidget({
     super.key,
+    this.wide = false,
     this.todaySeries,
     this.onResetToday,
     this.onRemovePoint,
@@ -49,20 +53,12 @@ class ProfitChartWidget extends StatefulWidget {
 class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   late final _demo = DemoScope.read(context);
   bool _isExpanded = false;
-  int _selectedRange = 0;
+  ChartPeriod _selectedRange = ChartPeriod.today;
   int? _selectedIndex;
   Timer? _selectionHintTimer;
   List<ProfitSnapshot> _snapshots = [];
   List<ProfitSnapshot> _dailySnapshots = [];
   List<ProfitSnapshot> _intradaySnapshots = [];
-
-  static List<_RangeOption> get _rangeOptions => [
-    _RangeOption(StockConfig.profitRangeToday, 0),
-    _RangeOption(StockConfig.profitRange7d, 1),
-    _RangeOption(StockConfig.profitRange30d, 2),
-    _RangeOption(StockConfig.profitRange180d, 3),
-    _RangeOption(StockConfig.profitRange360d, 4),
-  ];
 
   int _generation = 0;
 
@@ -86,7 +82,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   void _showSelectionHint() {
     if (!mounted ||
         !_isExpanded ||
-        _selectedRange != 0 ||
+        _selectedRange != ChartPeriod.today ||
         _selectedIndex != null ||
         _snapshots.isEmpty) {
       return;
@@ -155,19 +151,15 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   }
 
   void _applyRange() {
-    final now = DateTime.now();
-    final todayDate = DateTime(now.year, now.month, now.day);
-
-    if (_selectedRange == 0) {
+    if (_selectedRange == ChartPeriod.today) {
       // 今日快照按美东 9:00 日界过滤，与卡片使用相同基线。
       _snapshots = _intradaySnapshots;
     } else {
-      final cutoff = todayDate.subtract(
-        Duration(days: [0, 7, 30, 180, 360][_selectedRange]),
-      );
-      _snapshots = _dailySnapshots
-          .where((s) => s.time.isAfter(cutoff))
-          .toList();
+      final since = _selectedRange.start(_demo?.now ?? DateTime.now());
+      _snapshots = [
+        for (final point in _dailySnapshots)
+          if (since == null || !point.time.isBefore(since)) point,
+      ];
     }
     _snapshots.sort((a, b) => a.time.compareTo(b.time));
   }
@@ -193,14 +185,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
             child: _buildMiniChart(),
           ),
         if (_isExpanded) ...[
-          // 汇总区已留出 listItemGap，展开时补齐按钮组上下的等距留白。
-          Padding(
-            padding: const EdgeInsets.only(
-              top: AppLayout.sectionGap - AppLayout.listItemGap,
-              bottom: AppLayout.sectionGap,
-            ),
-            child: _buildRangeSelector(),
-          ),
+          const SizedBox(height: AppLayout.sectionGap - AppLayout.listItemGap),
           Stack(
             key: const ValueKey('profit-expanded-chart'),
             children: [
@@ -220,8 +205,21 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
                 ),
             ],
           ),
+          const SizedBox(height: TrendLayout.periodGap),
+          ChartPeriodSelector(
+            includeToday: true,
+            selected: _selectedRange,
+            onChanged: (range) => setState(() {
+              _selectedRange = range;
+              _selectedIndex = null;
+              _clearSelectionHint();
+              _applyRange();
+            }),
+          ),
         ],
-        const SizedBox(height: 4),
+        SizedBox(
+          height: _isExpanded ? TrendLayout.periodGap : AppLayout.listItemGap,
+        ),
         _buildFooter(),
       ],
     );
@@ -292,7 +290,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
       ),
     );
     if (!_isExpanded ||
-        _selectedRange != 0 ||
+        _selectedRange != ChartPeriod.today ||
         (widget.onResetToday == null &&
             (_snapshots.isEmpty || widget.onRemovePoint == null))) {
       return toggle;
@@ -419,46 +417,6 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     );
   }
 
-  Widget _buildRangeSelector() {
-    return Wrap(
-      spacing: 6,
-      runSpacing: 6,
-      children: _rangeOptions.map((option) {
-        final isSelected = option.index == _selectedRange;
-        return GestureDetector(
-          onTap: () => setState(() {
-            _selectedRange = option.index;
-            _selectedIndex = null;
-            _clearSelectionHint();
-            _applyRange();
-          }),
-          // 描边仅绘制，不改变按钮尺寸或换行位置。
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: isSelected
-                  ? AppColors.warning.withValues(alpha: 0.3)
-                  : AppColors.textPrimary.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(8),
-              border: isSelected
-                  ? Border.all(color: AppColors.warning, width: 1.5)
-                  : null,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              child: Text(
-                option.label,
-                style: TextStyles.label.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ),
-          ),
-        );
-      }).toList(),
-    );
-  }
-
   ProfitSnapshot? get _selectedPoint {
     final index = _selectedIndex;
     final original = widget.todaySeries?.points;
@@ -473,12 +431,14 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   }
 
   Widget _buildChart() {
+    final chartHeight =
+        TrendLayout.plotHeight(widget.wide) + _plotInsets.vertical;
     final data = _snapshots
         .where((snapshot) => snapshot.totalProfit.isFinite)
         .toList();
     if (data.isEmpty) {
       return ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 200),
+        constraints: BoxConstraints(minHeight: chartHeight),
         child: EmptyStateWidget(
           icon: Icons.show_chart_outlined,
           title: StockConfig.profitNoData,
@@ -487,45 +447,34 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     }
 
     return SizedBox(
-      height: 200,
+      height: chartHeight,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.textPrimary.withValues(alpha: 0.08),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.only(
-              left: 44,
-              right: 8,
-              top: 16,
-              bottom: 20,
-            ),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return GestureDetector(
-                  onTapDown: (details) =>
-                      _onTapDownAt(details.localPosition.dx, constraints, data),
-                  onHorizontalDragUpdate: (details) =>
-                      _onTapDownAt(details.localPosition.dx, constraints, data),
-                  child: CustomPaint(
-                    size: Size(constraints.maxWidth, constraints.maxHeight),
-                    painter: _ProfitChartPainter(
-                      snapshots: data,
-                      isPositive: data.last.totalProfit >= 0,
-                      color: ProfitUtil.colorOf(data.last.totalProfit),
-                      selectedIndex:
-                          _selectedIndex != null &&
-                              _selectedIndex! < data.length
-                          ? _selectedIndex
-                          : null,
-                      selectedRange: _selectedRange,
-                    ),
+        child: Padding(
+          padding: _plotInsets,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return GestureDetector(
+                onTapDown: (details) =>
+                    _onTapDownAt(details.localPosition.dx, constraints, data),
+                onHorizontalDragUpdate: (details) =>
+                    _onTapDownAt(details.localPosition.dx, constraints, data),
+                child: CustomPaint(
+                  key: const ValueKey('profit-plot'),
+                  size: Size(constraints.maxWidth, constraints.maxHeight),
+                  painter: _ProfitChartPainter(
+                    snapshots: data,
+                    isPositive: data.last.totalProfit >= 0,
+                    color: ProfitUtil.colorOf(data.last.totalProfit),
+                    selectedIndex:
+                        _selectedIndex != null && _selectedIndex! < data.length
+                        ? _selectedIndex
+                        : null,
+                    selectedRange: _selectedRange,
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
         ),
       ),
@@ -550,25 +499,27 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   }
 }
 
-class _RangeOption {
-  final String label;
-  final int index;
-  const _RangeOption(this.label, this.index);
-}
+Paint _profitFill(Color color, Size size) => Paint()
+  ..shader = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [color.withValues(alpha: 0.16), color.withValues(alpha: 0)],
+  ).createShader(Offset.zero & size);
 
 class _ProfitChartPainter extends CustomPainter {
   final List<ProfitSnapshot> snapshots;
   final bool isPositive;
   final Color color;
   final int? selectedIndex;
-  final int selectedRange;
+  final ChartPeriod selectedRange;
+  final Color axisLabelColor = AppColors.chartAxisLabel;
 
   _ProfitChartPainter({
     required this.snapshots,
     required this.isPositive,
     required this.color,
     this.selectedIndex,
-    this.selectedRange = 1,
+    required this.selectedRange,
   });
 
   @override
@@ -598,10 +549,7 @@ class _ProfitChartPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: CurrencyUtil.formatCompact(val),
-          style: TextStyles.label.copyWith(
-            fontSize: 9,
-            color: AppColors.textPrimary.withValues(alpha: 0.4),
-          ),
+          style: TextStyles.label.copyWith(fontSize: 9, color: axisLabelColor),
         ),
         textDirection: ui.TextDirection.ltr,
       )..layout(maxWidth: 60);
@@ -610,7 +558,7 @@ class _ProfitChartPainter extends CustomPainter {
 
     // 网格线
     final gridPaint = Paint()
-      ..color = AppColors.textPrimary.withValues(alpha: 0.06)
+      ..color = AppColors.textPrimary.withValues(alpha: 0.045)
       ..strokeWidth = 0.5;
     for (int i = 1; i < 4; i++) {
       final y = paintHeight * i / 4;
@@ -621,18 +569,12 @@ class _ProfitChartPainter extends CustomPainter {
     if (minVal < 0 && maxVal > 0) {
       final zeroY = scaleY(0);
       final zeroPaint = Paint()
-        ..color = AppColors.textPrimary.withValues(alpha: 0.15)
+        ..color = AppColors.textPrimary.withValues(alpha: 0.11)
         ..strokeWidth = 1;
       canvas.drawLine(Offset(0, zeroY), Offset(paintWidth, zeroY), zeroPaint);
     }
 
-    // 曲线区域填充
-    final fillPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [color.withValues(alpha: 0.3), color.withValues(alpha: 0.02)],
-      ).createShader(Rect.fromLTWH(0, 0, paintWidth, paintHeight));
+    final fillPaint = _profitFill(color, size);
 
     final path = Path();
     for (int i = 0; i < data.length; i++) {
@@ -695,8 +637,8 @@ class _ProfitChartPainter extends CustomPainter {
         ..style = PaintingStyle.stroke;
       const dashLen = 5.0;
       const gapLen = 3.0;
-      const topInset = 16.0;
-      const bottomInset = 20.0;
+      final topInset = _plotInsets.top;
+      final bottomInset = _plotInsets.bottom;
       double dashY = -topInset;
       while (dashY < paintHeight + bottomInset) {
         final endY = (dashY + dashLen).clamp(
@@ -737,9 +679,9 @@ class _ProfitChartPainter extends CustomPainter {
       valueTp.paint(canvas, Offset(labelX + 5, 3));
 
       // 底部日期标签
-      final dateText = selectedRange == 0
+      final dateText = selectedRange == ChartPeriod.today
           ? AppDateTime.time(selSnapshot.time)
-          : DateFormat.Md(L10n.intlLocale).format(selSnapshot.time.toLocal());
+          : DateFormat.yMd(L10n.intlLocale).format(selSnapshot.time.toLocal());
       final dateTp = TextPainter(
         text: TextSpan(
           text: dateText,
@@ -776,6 +718,7 @@ class _ProfitChartPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _ProfitChartPainter oldDelegate) {
     return oldDelegate.snapshots != snapshots ||
+        oldDelegate.axisLabelColor != axisLabelColor ||
         oldDelegate.isPositive != isPositive ||
         oldDelegate.color != color ||
         oldDelegate.selectedIndex != selectedIndex;
@@ -817,7 +760,7 @@ class _MiniChartPainter extends CustomPainter {
     if (minVal < 0 && maxVal > 0) {
       final zeroY = scaleY(0);
       final dashPaint = Paint()
-        ..color = AppColors.textPrimary.withValues(alpha: 0.3)
+        ..color = AppColors.textPrimary.withValues(alpha: 0.16)
         ..strokeWidth = 1
         ..style = PaintingStyle.stroke;
       const dashLen = 4.0;
@@ -833,13 +776,7 @@ class _MiniChartPainter extends CustomPainter {
       }
     }
 
-    // 曲线区域填充
-    final fillPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [color.withValues(alpha: 0.35), color.withValues(alpha: 0.02)],
-      ).createShader(Rect.fromLTWH(0, 0, paintWidth, paintHeight));
+    final fillPaint = _profitFill(color, size);
 
     final path = Path();
     for (int i = 0; i < data.length; i++) {

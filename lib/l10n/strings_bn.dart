@@ -948,6 +948,9 @@ const Map<String, String> stringsBn = {
   "positionPerformanceHint": "পজিশনের লাভ-ক্ষতি সংশোধিত খরচ দিয়ে হিসাব করা হয়। রিটার্ন চার্ট ও আজকের লাভ-ক্ষতিতে পজিশন সংশোধনের হিসাবগত পরিবর্তন ধরা হয় না।",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "হোল্ডিংয়ের হিটম্যাপ",
+  "dashboardDaily": "দৈনিক পরিবর্তন",
+  "dashboardHistory": "দুই দিনের তথ্য পেলে প্রবণতা দেখা যাবে",
   "analysisTitle": "বিশ্লেষণ",
   "analysisSubtitle": "লভ্যাংশ এবং স্টক হোল্ডিং",
   "analysisCalendar": "আয়ের ক্যালেন্ডার",

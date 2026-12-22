@@ -991,6 +991,9 @@ const Map<String, String> stringsEn = {
   "positionPerformanceHint": "Position P&L uses the corrected cost. Return charts and today’s P&L exclude accounting changes from position adjustments.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Holdings heatmap",
+  "dashboardDaily": "Daily change",
+  "dashboardHistory": "Trend available after two days of data",
   "analysisTitle": "Analysis",
   "analysisSubtitle": "Dividends and stock holdings",
   "analysisCalendar": "Income calendar",

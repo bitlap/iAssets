@@ -1,3 +1,4 @@
+import '../asset/asset_style.dart';
 import '../../utils/dividend_groups.dart';
 import '../../utils/annual_dividend_contribution.dart';
 import 'annual_dividend_card.dart';
@@ -28,12 +29,14 @@ import '../../utils/date_time_util.dart';
 import '../../utils/dividend_analysis.dart';
 import '../../utils/market_util.dart';
 import '../../utils/income_comparison.dart';
-import '../asset/asset_style.dart';
+import '../common/chart_period.dart';
 import '../asset/term_sheet.dart';
 import '../common/action_sheet.dart';
 import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
+import '../common/app_popup_menu.dart';
+import '../common/app_menu_selection.dart';
 import '../common/app_option_tile.dart';
 import '../common/app_ui.dart';
 import '../common/currency_selector.dart';
@@ -57,10 +60,32 @@ import 'analysis_tabs.dart';
 import 'income_filters.dart';
 import 'income_review_sheet.dart';
 
-part 'analysis_insights.dart';
+import '../../config/app_config.dart';
+import '../../models/asset_account.dart';
+import '../../models/asset_category.dart';
+import '../../services/asset_history.dart';
+import '../../services/icloud_storage.dart';
+import '../../services/exchange_rate_service.dart';
+import '../../utils/asset_calculator.dart';
 
-/// 收入日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
+part 'analysis_insights.dart';
+part 'overview.dart';
+
+typedef DashboardInput = ({
+  Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function() load,
+  double stockValue,
+  double todayProfit,
+  double todayPercent,
+  double cryptoUsd,
+  bool includeCrypto,
+  bool ready,
+  bool demo,
+  Future<void> Function() refresh,
+});
+
+/// 资产总览、收入日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
 class AnalysisPage extends StatefulWidget {
+  final DashboardInput? dashboard;
   final List<ClosedPosition> closed;
   final List<StockModel> stocks;
   final Map<String, List<OperationRecord>> operations;
@@ -77,6 +102,7 @@ class AnalysisPage extends StatefulWidget {
   final ValueChanged<String>? onDeposit;
   const AnalysisPage({
     super.key,
+    this.dashboard,
     this.closed = const [],
     required this.stocks,
     required this.operations,
@@ -108,7 +134,33 @@ class AnalysisPageState extends State<AnalysisPage>
       DemoScope.read(context)?.dividendEstimatesRevision ??
       SettingsService.dividendEstimatesRevision;
   final _pages = PageController(keepPage: false);
-  int _visibleTab = 0;
+  int get _offset => widget.dashboard == null ? 0 : 1;
+  late int _visibleTab = -_offset;
+  (List<AssetBase>, List<AssetCategory>, List<String>)? _balances;
+  int _balanceRequest = 0;
+  bool _balanceError = false;
+  Future<void> _loadBalances() async {
+    final input = widget.dashboard;
+    if (input == null) return;
+    final request = ++_balanceRequest;
+    try {
+      final data = await input.load();
+      if (mounted && request == _balanceRequest) {
+        setState(() {
+          _balances = data;
+          _balanceError = false;
+        });
+      }
+    } catch (_) {
+      if (mounted && request == _balanceRequest) {
+        setState(() {
+          _balances = null;
+          _balanceError = true;
+        });
+      }
+    }
+  }
+
   int _request = 0;
   bool _loading = false;
   bool _weekOnly = false;
@@ -193,10 +245,11 @@ class AnalysisPageState extends State<AnalysisPage>
   int _termGeneration = 0;
   IncomeSource _source = IncomeSource.all;
   void showCalendar() => setState(() {
-    if (_pages.hasClients) _pages.jumpToPage(0);
+    if (_pages.hasClients) _pages.jumpToPage(_offset);
     _source = IncomeSource.all;
   });
-  Future<void> reloadTerms() async {
+  Future<void> reloadTerms() => Future.wait([_loadBalances(), _loadTerms()]);
+  Future<void> _loadTerms() async {
     if (widget.loadTerms == null) return;
     final token = ++_termGeneration;
     try {
@@ -234,7 +287,7 @@ class AnalysisPageState extends State<AnalysisPage>
         .where((t) => targets.contains(DepositReminders.target(t.deposit)))
         .toList();
     setState(() {
-      if (_pages.hasClients) _pages.jumpToPage(0);
+      if (_pages.hasClients) _pages.jumpToPage(_offset);
       _source = _terms.isEmpty ? IncomeSource.all : IncomeSource.interest;
       _selected =
           matching.firstOrNull?.date ??
@@ -302,6 +355,7 @@ class AnalysisPageState extends State<AnalysisPage>
     if (oldWidget.active && !widget.active) _resetLeavingTab();
     if (oldWidget.currency != widget.currency) _selectedMonth = null;
     if (widget.active && !oldWidget.active) {
+      _balances = null;
       unawaited(_loadOverrides());
       unawaited(reloadTerms());
     }
@@ -498,7 +552,7 @@ class AnalysisPageState extends State<AnalysisPage>
       _chosenSecurity = _expandedSecurity = security;
       _selectedPositionKey = position;
     });
-    _pages.jumpToPage(1);
+    _pages.jumpToPage(_offset + 1);
     _focusDetail(_holdingSelection);
   }
 
@@ -507,7 +561,9 @@ class AnalysisPageState extends State<AnalysisPage>
     super.build(context);
     return AnalysisPager(
       controller: _pages,
-      onPageChanged: (index) {
+      overview: widget.dashboard != null,
+      onPageChanged: (page) {
+        final index = page - _offset;
         if (index == _visibleTab) return;
         setState(() {
           _resetLeavingTab();
@@ -524,7 +580,9 @@ class AnalysisPageState extends State<AnalysisPage>
                 onCurrencyChanged: widget.onCurrencyChanged,
               ),
             ),
-      itemBuilder: (context, index) {
+      itemBuilder: (context, page) {
+        final index = page - _offset;
+        if (index < 0) return _overview();
         if (index == 3) {
           return GlobalDividendPage(
             key: _dividendPage,
@@ -2174,7 +2232,7 @@ class AnalysisPageState extends State<AnalysisPage>
     final scope = _annualSource == IncomeSource.dividend
         ? _scope
         : PositionScope.all;
-    _pages.jumpToPage(3);
+    _pages.jumpToPage(_offset + 3);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _visibleTab == 3) {
         _dividendPage.currentState?.selectSecurity(

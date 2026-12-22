@@ -958,6 +958,9 @@ const Map<String, String> stringsCs = {
   "positionPerformanceHint": "Výsledek pozice používá opravené náklady. Grafy výnosů a dnešní výsledek nezahrnují účetní změny způsobené opravami pozice.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Mapa pozic",
+  "dashboardDaily": "Denní změna",
+  "dashboardHistory": "Trend se zobrazí po dvou dnech záznamů",
   "analysisTitle": "Analýza",
   "analysisSubtitle": "Dividendy a držení akcií",
   "analysisCalendar": "Kalendář příjmů",

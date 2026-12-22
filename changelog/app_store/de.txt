@@ -2,6 +2,8 @@ iAssets: Vermögen & Dividenden
 
 Welche Dividenden und Zinsen stehen diesen Monat an? Sehen Sie Aktien, Fonds, Bargeld und Einlagen in Ihrer Währung.
 
+Tippe auf die Übersichtskurve oder ziehe den Finger darüber, um Gesamtwert und Verteilung je Tag zu sehen. Beim Währungswechsel gelten die gespeicherten Tageskurse.
+
 Aktien, Fonds und ETFs
 • Suchen Sie Aktien, Fonds und ETFs an verschiedenen Märkten. Erfassen Sie Käufe und Verkäufe, sehen Sie Gewinne und Verluste getrennt von Nettodividenden und prüfen Sie Hinweise zu Aktiensplits und Zusammenlegungen. Auch nach dem Verkauf bleiben Käufe, Verkäufe und Dividenden einsehbar. Erfassen Sie dieselbe Aktie in mehreren Depots und vergleichen Sie Kosten und Dividenden je Depot.
 

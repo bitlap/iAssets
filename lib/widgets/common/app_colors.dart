@@ -58,6 +58,13 @@ class AppColors {
   static Color get textTertiary =>
       isDark ? const Color(0xFF636366) : const Color(0xFF8E8E93);
 
+  // 曲线文字单独调节对比度，涨跌线沿用市场配色。
+  static Color get chartAxisLabel =>
+      textPrimary.withValues(alpha: isDark ? 0.66 : 0.4);
+  static Color get chartPeriodLabel => isDark ? headerAction : textSecondary;
+  static Color get chartPeriodSelected =>
+      isDark ? const Color(0xFF89BFFF) : accent;
+
   // 图标
   // 首页菜单和币种使用相同的中性前景色，静止时直接透出页面或卡片背景。
   static Color get headerAction =>

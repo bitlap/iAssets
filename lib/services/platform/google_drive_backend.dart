@@ -28,6 +28,7 @@ class GoogleDriveBackend implements CloudBackend {
     'asset_sync_state.json',
     'settings_sync_state.json',
     'profit_sync_state.json',
+    'portfolio_history.json',
   };
   final http.Client _client;
   final GoogleSession _session;

@@ -948,6 +948,9 @@ const Map<String, String> stringsFi = {
   "positionPerformanceHint": "Position tulos käyttää korjattua kustannusta. Tuottokaaviot ja päivän tulos eivät sisällä positiokorjausten kirjanpidollisia muutoksia.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Omistusten lämpökartta",
+  "dashboardDaily": "Päivämuutos",
+  "dashboardHistory": "Trendi näkyy kahden päivän tietojen jälkeen",
   "analysisTitle": "Analyysi",
   "analysisSubtitle": "Osingot ja osakeomistukset",
   "analysisCalendar": "Tulokalenteri",

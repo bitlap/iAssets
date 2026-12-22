@@ -962,6 +962,9 @@ const Map<String, String> stringsZhHant = {
   "positionPerformanceHint": "持倉損益依校正後的成本計算。收益曲線與今日損益不計入持倉校正產生的帳面差額。",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "持倉熱力圖",
+  "dashboardDaily": "今日漲跌",
+  "dashboardHistory": "記錄滿兩天後顯示趨勢",
   "analysisTitle": "分析",
   "analysisSubtitle": "股息與股票持倉",
   "analysisCalendar": "收入日曆",

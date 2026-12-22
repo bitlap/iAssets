@@ -936,6 +936,9 @@ const Map<String, String> stringsJa = {
       "保有損益は修正後のコストで計算します。収益グラフと当日損益には保有情報修正による帳簿上の差額を含めません。",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "保有銘柄ヒートマップ",
+  "dashboardDaily": "前日比",
+  "dashboardHistory": "2日分の記録があると推移が表示されます",
   "analysisTitle": "分析",
   "analysisSubtitle": "配当金と株式保有状況",
   "analysisCalendar": "収入カレンダー",

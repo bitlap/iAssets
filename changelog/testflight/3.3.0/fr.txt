@@ -1,5 +1,5 @@
-• Actualisez plusieurs fois les cours et vérifiez que « Gain/perte du jour » et le graphique suivent les nouveaux prix.
-• Testez les requêtes lentes sur les opérations sur titres et les actualisations répétées. Les divisions d’actions non confirmées doivent préserver l’historique des gains.
+• Touchez la courbe de synthèse ou faites glisser le doigt pour voir le total et la répartition par date. Le changement de devise utilise les taux enregistrés ce jour-là.
+• Vérifiez les périodes en mois et tout l’historique des gains et pertes en actions. Testez la synchronisation iCloud et la restauration des relevés quotidiens.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

@@ -947,6 +947,9 @@ const Map<String, String> stringsFr = {
   "positionPerformanceHint": "Le résultat de la position utilise le coût corrigé. Les graphiques de rendement et le résultat du jour excluent les écarts comptables dus aux corrections de position.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Carte des positions",
+  "dashboardDaily": "Variation du jour",
+  "dashboardHistory": "La tendance apparaît après deux jours de données",
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Dividendes et titres en actions",
   "analysisCalendar": "Calendrier des revenus",

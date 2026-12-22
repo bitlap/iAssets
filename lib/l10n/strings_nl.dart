@@ -945,6 +945,9 @@ const Map<String, String> stringsNl = {
   "positionPerformanceHint": "Het positieresultaat gebruikt de gecorrigeerde kosten. Rendementsgrafieken en het resultaat van vandaag sluiten boekhoudkundige wijzigingen door positiecorrecties uit.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Heatmap van posities",
+  "dashboardDaily": "Dagverschil",
+  "dashboardHistory": "De trend verschijnt na twee dagen met gegevens",
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Dividenden en aandelenbezit",
   "analysisCalendar": "Inkomstenkalender",

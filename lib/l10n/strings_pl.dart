@@ -952,6 +952,9 @@ const Map<String, String> stringsPl = {
   "positionPerformanceHint": "Wynik pozycji jest obliczany według skorygowanego kosztu. Wykresy zwrotu i dzisiejszy wynik nie obejmują zmian księgowych wynikających z korekt pozycji.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Mapa pozycji",
+  "dashboardDaily": "Zmiana dzienna",
+  "dashboardHistory": "Trend pojawi się po zebraniu danych z dwóch dni",
   "analysisTitle": "Analiza",
   "analysisSubtitle": "Dywidendy i udziały w akcjach",
   "analysisCalendar": "Kalendarz dochodów",

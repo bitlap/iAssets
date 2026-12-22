@@ -482,8 +482,8 @@ void main() {
       final plot = tester.getRect(
         find.byKey(const ValueKey('profit-expanded-chart')),
       );
-      expect(ranges.top - metricsBottom, closeTo(8, .01));
-      expect(plot.top - ranges.bottom, closeTo(8, .01));
+      expect(plot.top - metricsBottom, closeTo(8, .01));
+      expect(ranges.top - plot.bottom, closeTo(8, .01));
       await tester.tap(find.byIcon(Icons.expand_less));
       await tester.pumpAndSettle();
       expect(tester.getRect(toggle), toggleRect);

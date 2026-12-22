@@ -956,6 +956,9 @@ const Map<String, String> stringsSv = {
   "positionPerformanceHint": "Positionens resultat använder den korrigerade kostnaden. Avkastningsgrafer och dagens resultat utesluter bokföringsändringar från positionskorrigeringar.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Värmekarta för innehav",
+  "dashboardDaily": "Dagens förändring",
+  "dashboardHistory": "Trenden visas efter två dagars data",
   "analysisTitle": "Analys",
   "analysisSubtitle": "Utdelningar och aktieinnehav",
   "analysisCalendar": "Inkomstkalender",

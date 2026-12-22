@@ -953,6 +953,9 @@ const Map<String, String> stringsMs = {
   "positionPerformanceHint": "Untung/rugi posisi menggunakan kos yang dibetulkan. Carta pulangan dan untung/rugi hari ini tidak termasuk perubahan perakaunan daripada pembetulan posisi.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Peta haba pegangan",
+  "dashboardDaily": "Perubahan harian",
+  "dashboardHistory": "Trend muncul selepas dua hari data direkodkan",
   "analysisTitle": "Analisis",
   "analysisSubtitle": "Dividen dan pegangan saham",
   "analysisCalendar": "Kalendar pendapatan",

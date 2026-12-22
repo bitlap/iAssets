@@ -947,6 +947,9 @@ const Map<String, String> stringsRo = {
   "positionPerformanceHint": "Rezultatul poziției folosește costul corectat. Graficele de randament și rezultatul de azi exclud modificările contabile din corecțiile de poziție.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Harta pozițiilor",
+  "dashboardDaily": "Variație zilnică",
+  "dashboardHistory": "Tendința apare după două zile de date",
   "analysisTitle": "Analiza",
   "analysisSubtitle": "Dividende și acțiuni",
   "analysisCalendar": "Calendar venituri",

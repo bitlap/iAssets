@@ -950,6 +950,9 @@ const Map<String, String> stringsTh = {
   "positionPerformanceHint": "กำไรขาดทุนของสถานะคำนวณจากต้นทุนที่ปรับแก้แล้ว กราฟผลตอบแทนและกำไรขาดทุนวันนี้ไม่รวมผลต่างทางบัญชีจากการปรับแก้สถานะ",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "แผนที่ความร้อนของหุ้นที่ถือ",
+  "dashboardDaily": "การเปลี่ยนแปลงรายวัน",
+  "dashboardHistory": "แนวโน้มจะแสดงเมื่อมีข้อมูลสองวัน",
   "analysisTitle": "การวิเคราะห์",
   "analysisSubtitle": "เงินปันผลและการถือครองหุ้น",
   "analysisCalendar": "ปฏิทินรายรับ",

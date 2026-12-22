@@ -1,5 +1,5 @@
-• Aktualisiere die Aktienkurse mehrfach und prüfe, ob „Gewinn/Verlust heute“ und das Diagramm neue Preise widerspiegeln.
-• Teste langsame Abfragen zu Kapitalmaßnahmen und wiederholte Aktualisierungen. Unbestätigte Aktiensplits sollen den bisherigen Gewinnverlauf erhalten.
+• Tippe auf die Übersichtskurve oder ziehe den Finger darüber, um Gesamtwert und Verteilung je Tag zu sehen. Beim Währungswechsel gelten die gespeicherten Tageskurse.
+• Prüfe die Monatszeiträume und den gesamten Verlauf der Aktiengewinne und -verluste. Teste iCloud-Sync und Wiederherstellung der Tageswerte aus einem Backup.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

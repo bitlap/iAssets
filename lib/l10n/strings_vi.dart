@@ -952,6 +952,9 @@ const Map<String, String> stringsVi = {
   "positionPerformanceHint": "Lãi/lỗ vị thế được tính theo chi phí đã điều chỉnh. Biểu đồ lợi nhuận và lãi/lỗ hôm nay không tính chênh lệch kế toán do điều chỉnh vị thế.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "Bản đồ nhiệt danh mục",
+  "dashboardDaily": "Thay đổi trong ngày",
+  "dashboardHistory": "Xu hướng xuất hiện khi có dữ liệu của hai ngày",
   "analysisTitle": "Phân tích",
   "analysisSubtitle": "Cổ tức và nắm giữ cổ phiếu",
   "analysisCalendar": "Lịch thu nhập",

@@ -1,5 +1,5 @@
-• Actualiza las cotizaciones varias veces y comprueba que «Ganancia/pérdida del día» y el gráfico reflejen los nuevos precios.
-• Prueba consultas lentas de operaciones corporativas y actualizaciones repetidas. Los desdoblamientos sin confirmar deben conservar el historial de ganancias existente.
+• Toca o desliza el dedo por la gráfica de resumen para ver el total y la distribución por fecha. Al cambiar de moneda se usan los tipos de cambio guardados ese día.
+• Comprueba los intervalos por meses y el historial completo de ganancias y pérdidas en acciones. Prueba la sincronización con iCloud y la restauración de los registros diarios.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

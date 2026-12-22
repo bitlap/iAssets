@@ -2,6 +2,8 @@ iAssets: O seu património
 
 Quanto espera receber em dividendos e juros este mês? Consulte ações, fundos, dinheiro e depósitos na moeda que preferir.
 
+Toque ou deslize o dedo no gráfico de resumo para ver o total e a distribuição por data. Ao mudar de moeda, são usadas as taxas de câmbio guardadas em cada dia.
+
 Ações, fundos e ETF
 • Pesquise ações, fundos e ETF em vários mercados. Registe compras e vendas, veja ganhos e perdas em separado dos dividendos líquidos e consulte os avisos de desdobramentos e agrupamentos de ações. Pode consultar as operações e os dividendos mesmo depois de fechar a posição. Registe a mesma ação em várias contas e compare os custos e dividendos de cada uma.
 

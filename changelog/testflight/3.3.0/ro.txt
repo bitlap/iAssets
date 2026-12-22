@@ -1,5 +1,5 @@
-• Actualizați cotațiile în mod repetat și verificați că „Câștig/pierdere de azi” și graficul reflectă noile prețuri.
-• Testați solicitările lente privind acțiunile corporative și actualizările repetate. Divizările de acțiuni neconfirmate trebuie să păstreze istoricul câștigurilor existent.
+• Atingeți graficul de ansamblu sau glisați pe el pentru a vedea totalul și distribuția pe zile. La schimbarea monedei se folosesc cursurile salvate în ziua respectivă.
+• Verificați intervalele în luni și istoricul complet al câștigurilor și pierderilor din acțiuni. Testați sincronizarea iCloud și restaurarea datelor zilnice din copie.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

@@ -945,6 +945,9 @@ const Map<String, String> stringsAr = {
   "positionPerformanceHint": "يُحسب ربح وخسارة المركز باستخدام التكلفة المصححة. تستبعد رسوم العائد وربح وخسارة اليوم التغيرات المحاسبية الناتجة عن تصحيح المركز.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "خريطة الحيازات الحرارية",
+  "dashboardDaily": "التغير اليومي",
+  "dashboardHistory": "يظهر الاتجاه بعد تسجيل بيانات يومين",
   "analysisTitle": "التحليل",
   "analysisSubtitle": "توزيعات الأرباح وحيازات الأسهم",
   "analysisCalendar": "تقويم الدخل",

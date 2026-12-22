@@ -953,6 +953,9 @@ const Map<String, String> stringsHi = {
   "positionPerformanceHint": "पोज़िशन का लाभ-हानि सुधारी गई लागत से गणना होता है। रिटर्न चार्ट और आज के लाभ-हानि में पोज़िशन सुधार के लेखांकन अंतर शामिल नहीं होते।",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "होल्डिंग हीटमैप",
+  "dashboardDaily": "दैनिक बदलाव",
+  "dashboardHistory": "दो दिनों का डेटा मिलने पर रुझान दिखेगा",
   "analysisTitle": "विश्लेषण",
   "analysisSubtitle": "लाभांश और स्टॉक होल्डिंग्स",
   "analysisCalendar": "आय कैलेंडर",

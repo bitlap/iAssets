@@ -947,6 +947,9 @@ const Map<String, String> stringsHe = {
   "positionPerformanceHint": "הרווח וההפסד של הפוזיציה מחושבים לפי העלות המתוקנת. גרפי התשואה והרווח וההפסד היומי אינם כוללים שינויים חשבונאיים מתיקוני פוזיציה.",
 
   // 收入日历与股票分析。
+  "dashboardHeat": "מפת חום של החזקות",
+  "dashboardDaily": "שינוי יומי",
+  "dashboardHistory": "המגמה תוצג לאחר איסוף נתונים במשך יומיים",
   "analysisTitle": "ניתוח",
   "analysisSubtitle": "דיבידנדים ואחזקות מניות",
   "analysisCalendar": "לוח הכנסות",
