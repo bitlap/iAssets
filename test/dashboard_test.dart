@@ -364,6 +364,11 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(tester.getTopLeft(firstEvent).dx, tester.getTopLeft(lastEvent).dx);
+      final shortDate = find.text('1/6');
+      final longDate = find.text('12/24');
+      expect(tester.widget<Text>(shortDate).textAlign, TextAlign.end);
+      expect(tester.widget<Text>(longDate).textAlign, TextAlign.end);
+      expect(tester.getRect(shortDate).right, tester.getRect(longDate).right);
       final bar = find.byKey(const ValueKey('monthly-bar-0'));
       await tester.ensureVisible(bar);
       await tester.tap(bar);
