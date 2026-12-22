@@ -1,4 +1,10 @@
+import 'dart:async';
 import 'dart:io';
+
+import 'package:assets/models/asset_account.dart';
+import 'package:assets/models/asset_category.dart';
+import 'package:assets/utils/center_toast.dart';
+import 'package:assets/widgets/common/portfolio_panes.dart';
 
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/common/detail_list_sheet.dart';
@@ -55,7 +61,7 @@ void main() {
                   includeCrypto: true,
                   ready: true,
                   demo: true,
-                  refresh: () async {},
+                  refresh: () async => true,
                 ),
               ),
             ),
@@ -88,10 +94,14 @@ void main() {
       addTearDown(() {
         hide.value = false;
       });
-      Widget shell(String currency) => MaterialApp(
+      const balances = (<AssetBase>[], <AssetCategory>[], <String>[]);
+      Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function()
+      load = () async => balances;
+      Future<bool> Function() refresh = () async => true;
+      Widget shell(String currency, {bool active = true}) => MaterialApp(
         home: Scaffold(
           body: AnalysisPage(
-            active: true,
+            active: active,
             stocks: [
               stock(custom: true, value: 60),
               stock(custom: true, value: 60).openIn('IBKR'),
@@ -105,13 +115,13 @@ void main() {
             onCurrencyChanged: (_) {},
             onRegister: (_, _) {},
             dashboard: (
-              load: () async => const (<Never>[], <Never>[], <Never>[]),
+              load: load,
               stockValue: 120,
               cryptoUsd: 30,
               includeCrypto: true,
               ready: true,
               demo: true,
-              refresh: () async {},
+              refresh: refresh,
             ),
           ),
         ),
@@ -163,6 +173,46 @@ void main() {
       hide.value = false;
       await tester.pumpAndSettle();
       Navigator.pop(tester.element(sheet));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(shell('USD', active: false));
+      await tester.pumpAndSettle();
+      final pending =
+          Completer<(List<AssetBase>, List<AssetCategory>, List<String>)>();
+      load = () => pending.future;
+      await tester.pumpWidget(shell('USD'));
+      await tester.pump();
+      expect(find.textContaining('150.00'), findsOneWidget);
+      expect(find.text('80.00%'), findsWidgets);
+      pending.complete(balances);
+      await tester.pumpAndSettle();
+      final quotes = Completer<bool>();
+      refresh = () => quotes.future;
+      await tester.pumpWidget(shell('USD'));
+      await tester.pumpAndSettle();
+      final revision = CenterToast.revision;
+      final refreshing = tester
+          .widget<PortfolioPanes>(find.byType(PortfolioPanes).first)
+          .onRefresh();
+      await tester.pumpAndSettle();
+      expect(CenterToast.revision, revision);
+      quotes.complete(true);
+      await refreshing;
+      await tester.pumpAndSettle();
+      expect(CenterToast.revision, revision + 1);
+      expect(find.text(L10n.t('operationCompleted')), findsOneWidget);
+      await tester.pump(CenterToast.duration);
+      await tester.pumpAndSettle();
+
+      refresh = () async => false;
+      await tester.pumpWidget(shell('USD'));
+      await tester.pumpAndSettle();
+      await tester
+          .widget<PortfolioPanes>(find.byType(PortfolioPanes).first)
+          .onRefresh();
+      await tester.pumpAndSettle();
+      expect(CenterToast.revision, revision + 2);
+      expect(find.text(L10n.t('operationCompleted')), findsNothing);
+      await tester.pump(CenterToast.duration);
       await tester.pumpAndSettle();
       final chart = find.byKey(const ValueKey('asset-history-chart'));
       expect(tester.getSize(chart).height, width >= 840 ? 140 : 100);
@@ -233,6 +283,10 @@ void main() {
       if (width < 840) await tester.ensureVisible(viewport);
       await tester.pumpAndSettle();
       final center = tester.getCenter(viewport);
+      await tester.dragFrom(center, const Offset(-150, 0));
+      await tester.pumpAndSettle();
+      expect(viewport.hitTestable(), findsOneWidget);
+      expect(find.text('100%'), findsOneWidget);
       final left = await tester.startGesture(center - const Offset(30, 0));
       final right = await tester.startGesture(center + const Offset(30, 0));
       for (final dx in [15.0, 30.0, 55.0, 70.0]) {

@@ -1,5 +1,5 @@
-• Check daily changes by asset type, pinch and pan the holdings heatmap, and tap the overview chart to see past allocations.
-• Switch currencies and time ranges on the stock P&L chart. Check the latest available rate fallback and compare the space above both charts.
+• Swipe left or right inside the overview heatmap and check that the analysis tab stays put. Pinch, pan, and tap the percentage to reset.
+• Return from Stocks to Analysis and check that the allocation chart stays visible until fresh balances are ready. Pull to refresh and check that the completion message appears once.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

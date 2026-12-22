@@ -80,7 +80,7 @@ typedef DashboardInput = ({
   bool includeCrypto,
   bool ready,
   bool demo,
-  Future<void> Function() refresh,
+  Future<bool> Function() refresh,
 });
 
 /// 资产总览、收入日历、实际到账统计和持仓分析。公告从不写入资产或实际股息记录。
@@ -154,7 +154,6 @@ class AnalysisPageState extends State<AnalysisPage>
     } catch (_) {
       if (mounted && request == _balanceRequest) {
         setState(() {
-          _balances = null;
           _balanceError = true;
         });
       }
@@ -355,7 +354,7 @@ class AnalysisPageState extends State<AnalysisPage>
     if (oldWidget.active && !widget.active) _resetLeavingTab();
     if (oldWidget.currency != widget.currency) _selectedMonth = null;
     if (widget.active && !oldWidget.active) {
-      _balances = null;
+      // Keep the last complete balances visible while refreshing on return.
       unawaited(_loadOverrides());
       unawaited(reloadTerms());
     }
@@ -382,8 +381,8 @@ class AnalysisPageState extends State<AnalysisPage>
     _reportTime(result.requestedAt);
   }
 
-  Future<void> refresh({bool force = false}) async {
-    if (_loading) return;
+  Future<bool> refresh({bool force = false, bool notify = true}) async {
+    if (_loading) return false;
     final generation = ++_request;
     final stocks = _securities;
     _requestedStocks = _signature;
@@ -404,7 +403,7 @@ class AnalysisPageState extends State<AnalysisPage>
     // initState / didUpdateWidget 期间不能同步更新父级标题。
     if (latest != null) scheduleMicrotask(() => _reportTime(latest));
     setState(() => _loading = queue.isNotEmpty);
-    if (queue.isEmpty && !force) return;
+    if (queue.isEmpty && !force) return true;
     try {
       var next = 0;
       Future<void> worker() async {
@@ -420,20 +419,24 @@ class AnalysisPageState extends State<AnalysisPage>
       await Future.wait(
         List.generate(math.min(3, queue.length), (_) => worker()),
       );
-      if (force && mounted && generation == _request) {
-        final failed = stocks.any((stock) {
-          final status = _results[_key(stock)]?.status;
-          return status == DividendSourceStatus.failed ||
-              status == DividendSourceStatus.cached;
-        });
-        if (failed) {
-          CenterToast.warning(context, L10n.t('analysisUnavailable'));
-        } else {
+      if (!mounted || generation != _request) return false;
+      final complete = !stocks.any((stock) {
+        final status = _results[_key(stock)]?.status;
+        return status == DividendSourceStatus.failed ||
+            status == DividendSourceStatus.cached;
+      });
+      if (force && notify) {
+        if (complete) {
           CenterToast.success(context, L10n.t('operationCompleted'));
+        } else {
+          CenterToast.warning(context, L10n.t('analysisUnavailable'));
         }
       }
+      return complete;
     } catch (error) {
+      if (!notify) rethrow;
       if (force && mounted) CenterToast.failure(context, error);
+      return false;
     } finally {
       if (mounted && generation == _request) {
         setState(() => _loading = false);
@@ -640,6 +643,24 @@ class AnalysisPageState extends State<AnalysisPage>
 
   Future<void> _refreshAll() async {
     await Future.wait([reloadTerms(), refresh(force: true)]);
+  }
+
+  Future<void> _refreshDashboard() async {
+    try {
+      final results = await Future.wait([
+        widget.dashboard!.refresh(),
+        reloadTerms().then((_) => !_balanceError && !_termError),
+        refresh(force: true, notify: false),
+      ]);
+      if (!mounted || !widget.active) return;
+      if (results.every((complete) => complete)) {
+        CenterToast.success(context, L10n.t('operationCompleted'));
+      } else {
+        CenterToast.warning(context, L10n.t('analysisUnavailable'));
+      }
+    } catch (error) {
+      if (mounted && widget.active) CenterToast.failure(context, error);
+    }
   }
 
   Widget _sections(

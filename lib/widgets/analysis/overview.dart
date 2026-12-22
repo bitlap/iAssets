@@ -48,15 +48,14 @@ extension _DashboardPage on AnalysisPageState {
       input: widget.dashboard!,
       currency: widget.currency,
       stocks: widget.stocks,
-      balances: widget.active ? _balances : null,
+      active: widget.active,
+      balances: _balances,
       failed: _balanceError,
       termError: _termError,
       stats: stats,
       rows: rows.take(3).toList(),
       amount: _incomeTotal,
-      refresh: () async {
-        await Future.wait([widget.dashboard!.refresh(), _refreshAll()]);
-      },
+      refresh: _refreshDashboard,
       calendar: (date) {
         showCalendar();
         if (date != null) {
@@ -81,6 +80,7 @@ class _Dashboard extends StatefulWidget {
     required this.input,
     required this.currency,
     required this.stocks,
+    required this.active,
     required this.balances,
     required this.failed,
     required this.termError,
@@ -95,6 +95,7 @@ class _Dashboard extends StatefulWidget {
   final DashboardInput input;
   final String currency;
   final List<StockModel> stocks;
+  final bool active;
   final _Balance? balances;
   final bool failed, termError;
   final AnnualIncome stats;
@@ -165,6 +166,11 @@ class _DashboardState extends State<_Dashboard> {
   }
 
   void _observe({bool reload = false}) {
+    if (!widget.active) {
+      generation++;
+      signature = null;
+      return;
+    }
     final input = widget.input;
     final b = widget.balances;
     if (b == null) {
@@ -755,6 +761,15 @@ class _DashboardState extends State<_Dashboard> {
         ),
       if (hide)
         const Text('••••')
+      else if (frame == null && widget.balances == null && !widget.failed)
+        LayoutBuilder(
+          builder: (_, box) => SizedBox(
+            height: math.min(
+              math.max(0, box.maxWidth - 16) * .43,
+              wide ? 173 + extraHeight / 2 : 142,
+            ),
+          ),
+        )
       else if (invalid)
         empty('analysisUnavailable')
       else if (items.isEmpty)

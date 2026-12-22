@@ -663,12 +663,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                             !_crypto.incomplete)),
                                 demo: _demo != null,
                                 refresh: () async {
-                                  await Future.wait([
-                                    if (_stockKey.currentState
-                                        case final stock?)
-                                      stock.refreshData(),
-                                    _refreshCrypto(),
+                                  final stock = _stockKey.currentState;
+                                  final results = await Future.wait([
+                                    if (stock != null) stock.refreshQuotes(),
+                                    _refreshCrypto().then(
+                                      (_) =>
+                                          !_showCrypto || !_crypto.incomplete,
+                                    ),
                                   ]);
+                                  return results.every((complete) => complete);
                                 },
                               ),
                               currencyInHeader: true,

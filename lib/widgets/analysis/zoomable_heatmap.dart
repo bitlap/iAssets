@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Leave one-finger scrolls and tab swipes to the page until the map is enlarged.
+/// At fit scale, leave vertical scrolling to the surrounding page.
 class _MapScale extends ScaleGestureRecognizer {
   bool zoomed = false;
 
@@ -62,6 +62,20 @@ class _ZoomableHeatmapState extends State<ZoomableHeatmap> {
               key: const ValueKey('heat-viewport'),
               behavior: HitTestBehavior.opaque,
               gestures: {
+                // A horizontal swipe inside the map stays there even when
+                // the fitted map has no room to pan.
+                if (scale == 1)
+                  HorizontalDragGestureRecognizer:
+                      GestureRecognizerFactoryWithHandlers<
+                        HorizontalDragGestureRecognizer
+                      >(
+                        HorizontalDragGestureRecognizer.new,
+                        (g) => g
+                          ..gestureSettings = MediaQuery.gestureSettingsOf(
+                            context,
+                          )
+                          ..onUpdate = (_) {},
+                      ),
                 _MapScale: GestureRecognizerFactoryWithHandlers<_MapScale>(
                   _MapScale.new,
                   (g) => g
