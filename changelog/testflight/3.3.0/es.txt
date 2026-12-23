@@ -1,5 +1,5 @@
-• Vuelve a abrir la app. En Resumen, comprueba la carga de los activos totales, su distribución y los cambios diarios. Los valores guardados deben seguir visibles al actualizar.
-• Comprueba que el gráfico muestre un mes de forma predeterminada y permita cambiar de periodo.
+• Alterna entre los temas claro y oscuro. Revisa el efecto de cristal en la navegación, moneda y filtros, menús y formularios, y la legibilidad de importes y entradas.
+• En teléfono y tableta, abre menús, introduce un importe y guarda. Revisa ambas orientaciones, texto grande, espacio para el teclado y áreas seguras.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

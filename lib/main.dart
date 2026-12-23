@@ -1,3 +1,5 @@
+import 'widgets/common/app_system_bars.dart';
+
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 
@@ -149,21 +151,23 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 theme: AppTheme.data(Brightness.light),
                 darkTheme: AppTheme.data(Brightness.dark),
                 themeMode: AppTheme.mode,
-                builder: (context, child) => PrivacyGate(
-                  onFirstReady: () {
-                    if (DemoScope.read(context) != null) return;
-                    unawaited(AppReview.instance.start());
-                    unawaited(DepositReminders.instance.start());
-                  },
-                  child: Listener(
-                    onPointerDown: (_) => AppReview.instance.cancel(),
-                    child: PlatformServices.isInternal
-                        ? Banner(
-                            message: L10n.t('internalPro'),
-                            location: BannerLocation.topEnd,
-                            child: child ?? const SizedBox.shrink(),
-                          )
-                        : child ?? const SizedBox.shrink(),
+                builder: (context, child) => AppSystemBars(
+                  child: PrivacyGate(
+                    onFirstReady: () {
+                      if (DemoScope.read(context) != null) return;
+                      unawaited(AppReview.instance.start());
+                      unawaited(DepositReminders.instance.start());
+                    },
+                    child: Listener(
+                      onPointerDown: (_) => AppReview.instance.cancel(),
+                      child: PlatformServices.isInternal
+                          ? Banner(
+                              message: L10n.t('internalPro'),
+                              location: BannerLocation.topEnd,
+                              child: child ?? const SizedBox.shrink(),
+                            )
+                          : child ?? const SizedBox.shrink(),
+                    ),
                   ),
                 ),
                 home: _AppShell(

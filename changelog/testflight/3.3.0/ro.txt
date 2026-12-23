@@ -1,5 +1,5 @@
-• Redeschideți aplicația. În prezentarea generală, verificați încărcarea activelor totale, a distribuției și a variațiilor zilnice. Valorile salvate trebuie să rămână vizibile în timpul actualizării.
-• Verificați că graficul afișează implicit o lună și permite schimbarea perioadei.
+• Comutați între temele luminoasă și întunecată. Verificați efectul de sticlă al navigării, monedei și filtrelor, meniurilor și formularelor și lizibilitatea sumelor și textului.
+• Pe telefon și tabletă, deschideți meniuri, introduceți o sumă și salvați. Verificați ambele orientări, textul mare, spațiul pentru tastatură și zonele sigure.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

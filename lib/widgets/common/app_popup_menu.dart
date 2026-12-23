@@ -3,8 +3,8 @@ import 'dart:ui' show SemanticsRole;
 
 import 'package:material_ui/material_ui.dart';
 
-import 'app_borders.dart';
-import 'app_colors.dart';
+import 'app_glass.dart';
+import 'app_button_style.dart';
 
 /// 根据菜单实际高度决定展开方向，保留原有 PopupMenuItem 的选择和返回行为。
 Future<T?> showAppMenu<T>({
@@ -27,36 +27,35 @@ Future<T?> showAppMenu<T>({
     barrierDismissible: true,
     barrierLabel: MaterialLocalizations.of(context).menuDismissLabel,
     barrierColor: Colors.transparent,
-    transitionDuration: const Duration(milliseconds: 150),
+    transitionDuration: AppButtonStyle.duration(context, 180),
+    transitionBuilder: (context, animation, secondary, child) => FadeTransition(
+      opacity: CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+      child: child,
+    ),
     pageBuilder: (context, animation, secondaryAnimation) {
       final media = MediaQuery.of(context);
       final menu = themes.wrap(
         ConstrainedBox(
           constraints: constraints,
-          child: Material(
-            type: MaterialType.card,
-            color: AppColors.surfaceMenu,
-            surfaceTintColor: Colors.transparent,
-            elevation: 3,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(
-                color: AppColors.overlayBorder,
-                width: AppBorders.width,
-              ),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: IntrinsicWidth(
-              child: Semantics(
-                role: SemanticsRole.menu,
-                scopesRoute: true,
-                namesRoute: true,
-                explicitChildNodes: true,
-                label: MaterialLocalizations.of(context).popupMenuLabel,
-                child: SingleChildScrollView(
-                  primary: false,
-                  padding: menuPadding,
-                  child: ListBody(children: items),
+          child: AppGlass(
+            panel: true,
+            borderRadius: BorderRadius.circular(20),
+            child: Material(
+              type: MaterialType.card,
+              color: Colors.transparent,
+              elevation: 0,
+              child: IntrinsicWidth(
+                child: Semantics(
+                  role: SemanticsRole.menu,
+                  scopesRoute: true,
+                  namesRoute: true,
+                  explicitChildNodes: true,
+                  label: MaterialLocalizations.of(context).popupMenuLabel,
+                  child: SingleChildScrollView(
+                    primary: false,
+                    padding: menuPadding,
+                    child: ListBody(children: items),
+                  ),
                 ),
               ),
             ),
@@ -174,7 +173,11 @@ class AppPopupMenuButton<T> extends StatelessWidget {
     if (icon != null) {
       return IconButton(
         tooltip: label,
-        padding: EdgeInsets.zero,
+        style: IconButton.styleFrom(
+          minimumSize: const Size(48, 44),
+          padding: EdgeInsets.zero,
+          backgroundColor: Colors.transparent,
+        ),
         onPressed: open,
         icon: icon!,
       );

@@ -1,3 +1,4 @@
+import 'app_glass.dart';
 import 'app_borders.dart';
 import 'operation_feedback_anchor.dart';
 
@@ -15,7 +16,7 @@ import 'app_ui.dart';
 Color get _bg => AppColors.surfaceOverlay;
 Color get _borderColor => AppColors.overlayBorder;
 
-BorderRadius _radius20 = BorderRadius.circular(20);
+BorderRadius _dialogRadius = BorderRadius.circular(28);
 
 BoxDecoration dialogFrameDecoration({
   BorderRadius? borderRadius,
@@ -24,7 +25,7 @@ BoxDecoration dialogFrameDecoration({
   EdgeInsets? padding,
 }) {
   return BoxDecoration(
-    borderRadius: borderRadius ?? _radius20,
+    borderRadius: borderRadius ?? _dialogRadius,
     border: Border.all(
       color: borderColor ?? _borderColor,
       width: AppBorders.width,
@@ -56,8 +57,9 @@ Widget dialogFrame({
           .clamp(0.0, double.infinity);
 
   return Dialog(
-    backgroundColor: bgColor ?? _bg,
-    shape: RoundedRectangleBorder(borderRadius: borderRadius ?? _radius20),
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+    shape: RoundedRectangleBorder(borderRadius: borderRadius ?? _dialogRadius),
     insetPadding:
         insetPadding ??
         const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -65,16 +67,17 @@ Widget dialogFrame({
       width:
           MediaQuery.of(context).size.width *
           (widthRatio ?? AppLayout.dialogWidthRatio),
-      child: Container(
-        padding: padding ?? const EdgeInsets.all(20),
-        decoration: dialogFrameDecoration(
-          borderRadius: borderRadius,
-          bgColor: bgColor,
-          borderColor: borderColor,
-        ),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: maxContentHeight),
-          child: SingleChildScrollView(child: child),
+      child: AppGlass(
+        panel: true,
+        tint: bgColor ?? _bg,
+        borderColor: borderColor,
+        borderRadius: borderRadius ?? _dialogRadius,
+        child: Padding(
+          padding: padding ?? const EdgeInsets.all(20),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: maxContentHeight),
+            child: SingleChildScrollView(child: child),
+          ),
         ),
       ),
     ),

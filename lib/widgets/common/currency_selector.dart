@@ -1,3 +1,4 @@
+import 'app_glass.dart';
 import 'app_popup_menu.dart';
 import 'app_borders.dart';
 
@@ -67,7 +68,7 @@ class CurrencySelector {
   }
 }
 
-/// 首页与使用引导共用的无底色币种入口，保留至少 44 点的点击范围。
+/// 首页与使用引导共用的玻璃币种入口，保留至少 44 点的点击范围。
 class CurrencySelectorButton extends StatelessWidget {
   final String currency;
   final ValueChanged<BuildContext> onTap;
@@ -78,38 +79,42 @@ class CurrencySelectorButton extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => Builder(
-    builder: (buttonContext) => TextButton(
-      onPressed: () => onTap(buttonContext),
-      style: TextButton.styleFrom(
-        minimumSize: const Size(44, 44),
-        padding: const EdgeInsetsDirectional.only(start: 10, end: 7),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        foregroundColor: AppColors.headerAction,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                currency,
-                style: TextStyles.body13.copyWith(
-                  fontSize: 12.5,
-                  height: 1.2,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.headerAction,
+    builder: (buttonContext) => AppGlass(
+      shadow: false,
+      borderRadius: BorderRadius.circular(100),
+      child: TextButton(
+        onPressed: () => onTap(buttonContext),
+        style: TextButton.styleFrom(
+          minimumSize: const Size(44, 44),
+          padding: const EdgeInsetsDirectional.only(start: 10, end: 7),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          foregroundColor: AppColors.headerAction,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  currency,
+                  style: TextStyles.body13.copyWith(
+                    fontSize: 12.5,
+                    height: 1.2,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.headerAction,
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(width: 3),
-          Icon(
-            Icons.keyboard_arrow_down_rounded,
-            size: 15,
-            color: AppColors.headerAction,
-          ),
-        ],
+            const SizedBox(width: 3),
+            Icon(
+              Icons.keyboard_arrow_down_rounded,
+              size: 15,
+              color: AppColors.headerAction,
+            ),
+          ],
+        ),
       ),
     ),
   );
@@ -137,7 +142,7 @@ class CompactCurrencySelector extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: AppColors.controlBorder,
           width: AppBorders.width,

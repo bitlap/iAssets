@@ -1,5 +1,5 @@
-• Relancez l’app et vérifiez le chargement du total des actifs, de leur répartition et des variations du jour dans la vue d’ensemble. Les valeurs enregistrées doivent rester visibles pendant l’actualisation.
-• Vérifiez que le graphique est réglé par défaut sur un mois et que la période peut être modifiée.
+• Alternez les thèmes clair et sombre. Vérifiez l’effet de verre de la navigation, des devises et filtres, des menus et formulaires, ainsi que la lisibilité des montants et saisies.
+• Sur téléphone et tablette, ouvrez les menus, saisissez un montant et enregistrez. Vérifiez les deux orientations, les grands caractères, le clavier et les zones de sécurité.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

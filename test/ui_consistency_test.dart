@@ -65,12 +65,8 @@ void main() {
     await tester.pump();
     await tester.tap(find.text(L10n.t('btnSave')));
     await tester.pump();
-    await tester.tap(
-      find.ancestor(
-        of: find.text(L10n.t('btnSave')),
-        matching: find.byType(FilledButton),
-      ),
-    );
+    // 加载中只展示进度文案，重复点击仍应由同一按钮拦截。
+    await tester.tap(find.byType(FilledButton));
     expect(calls, 1);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     await tester.drag(find.byType(BottomSheet), const Offset(0, 500));

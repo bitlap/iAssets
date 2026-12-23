@@ -1,5 +1,5 @@
-• Uygulamayı yeniden açın. Genel Bakış’ta toplam varlıkların, varlık dağılımının ve günlük değişimin yüklenmesini kontrol edin. Kayıtlı değerler yenileme sırasında görünür kalmalı.
-• Varlık grafiğinin varsayılan olarak bir ay gösterdiğini ve zaman aralığının değiştirilebildiğini doğrulayın.
+• Açık ve koyu temalar arasında geçiş yapın. Gezinme, para birimi ve filtreler, menüler ve formlardaki cam efektini ve tutarlarla giriş metninin okunabilirliğini kontrol edin.
+• Telefon ve tablette menüleri açın, bir tutar girip kaydedin. Her iki yönü, büyük metni, klavye boşluğunu ve güvenli alanları kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

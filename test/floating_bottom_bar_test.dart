@@ -12,7 +12,7 @@ import 'package:flutter/rendering.dart';
 void main() {
   for (final direction in TextDirection.values) {
     for (final width in [390.0, 1024.0]) {
-      testWidgets('横栏放大不能侵入加号默认区域：$direction/$width', (tester) async {
+      testWidgets('实色回退时横栏绘制不能侵入加号区域：$direction/$width', (tester) async {
         tester.view.physicalSize = Size(width, 900);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
@@ -20,17 +20,21 @@ void main() {
         final boundaryKey = GlobalKey();
         await tester.pumpWidget(
           MaterialApp(
-            home: Directionality(
-              textDirection: direction,
-              child: RepaintBoundary(
-                key: boundaryKey,
-                child: Scaffold(
-                  backgroundColor: const Color(0xFF306060),
-                  bottomNavigationBar: FloatingBottomBar(
-                    selectedIndex: 0,
-                    labels: const ['分析', '股票', '数字币', '资产', '添加'],
-                    onSelected: (_) {},
-                    onAdd: () {},
+            home: MediaQuery(
+              // 实色模式隔离绘制边界；透明玻璃会随邻近背景的模糊采样变化。
+              data: const MediaQueryData(highContrast: true),
+              child: Directionality(
+                textDirection: direction,
+                child: RepaintBoundary(
+                  key: boundaryKey,
+                  child: Scaffold(
+                    backgroundColor: const Color(0xFF306060),
+                    bottomNavigationBar: FloatingBottomBar(
+                      selectedIndex: 0,
+                      labels: const ['分析', '股票', '数字币', '资产', '添加'],
+                      onSelected: (_) {},
+                      onAdd: () {},
+                    ),
                   ),
                 ),
               ),
