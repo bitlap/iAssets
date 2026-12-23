@@ -77,7 +77,8 @@ class CryptoPageState extends State<CryptoPage>
   );
 
   bool _hideSmall = false;
-  bool _manualRefreshing = false;
+  int _manualRefreshes = 0;
+  bool get _manualRefreshing => _manualRefreshes > 0;
   @override
   bool get wantKeepAlive => true;
   Future<void> addConnection() async {
@@ -911,8 +912,7 @@ class CryptoPageState extends State<CryptoPage>
     child: child,
   );
   Future<void> _manualRefresh() async {
-    if (_manualRefreshing) return;
-    setState(() => _manualRefreshing = true);
+    setState(() => _manualRefreshes++);
     try {
       await (widget.onRefresh ?? widget.store.refresh)();
       if (!mounted) return;
@@ -927,7 +927,7 @@ class CryptoPageState extends State<CryptoPage>
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
     } finally {
-      if (mounted) setState(() => _manualRefreshing = false);
+      if (mounted) setState(() => _manualRefreshes--);
     }
   }
 

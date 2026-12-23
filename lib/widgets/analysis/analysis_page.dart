@@ -149,7 +149,7 @@ class AnalysisPageState extends State<AnalysisPage>
   bool _balanceError = false;
   bool _balancesLoading = true;
   bool _dashboardRefreshing = false;
-  Future<void>? _analysisRefresh;
+  int _analysisRefreshes = 0;
   Future<void> _loadBalances() async {
     final input = widget.dashboard;
     if (input == null) return;
@@ -266,7 +266,7 @@ class AnalysisPageState extends State<AnalysisPage>
     padding: const EdgeInsets.all(AppLayout.sectionGap),
     child: Center(
       child: DataLoadStatus(
-        phase: _analysisRefresh == null
+        phase: _analysisRefreshes == 0
             ? DataLoadPhase.reading
             : DataLoadPhase.refreshing,
       ),
@@ -686,7 +686,7 @@ class AnalysisPageState extends State<AnalysisPage>
               final noIncome = index == 0 && widget.loadTerms != null;
               return PortfolioPanes(
                 onRefresh: _refreshAll,
-                showRefreshStatus: _analysisRefresh != null,
+                showRefreshStatus: _analysisRefreshes > 0,
                 slivers: [
                   SliverEmptyState(
                     bottomInset: FloatingBottomBar.contentInset(context),
@@ -715,18 +715,13 @@ class AnalysisPageState extends State<AnalysisPage>
     );
   }
 
-  Future<void> _refreshAll() {
-    if (_analysisRefresh case final active?) return active;
-    final future = Future.wait<void>([
-      reloadTerms(),
-      refresh(force: true).then<void>((_) {}),
-    ]);
-    setState(() {
-      _analysisRefresh = future;
-    });
-    return future.whenComplete(() {
-      if (mounted) setState(() => _analysisRefresh = null);
-    });
+  Future<void> _refreshAll() async {
+    setState(() => _analysisRefreshes++);
+    try {
+      await Future.wait([reloadTerms(), refresh(force: true)]);
+    } finally {
+      if (mounted) setState(() => _analysisRefreshes--);
+    }
   }
 
   Future<void> _refreshDashboard() async {
@@ -760,7 +755,7 @@ class AnalysisPageState extends State<AnalysisPage>
     List<Widget> footer = const [],
   }) => PortfolioPanes(
     onRefresh: _refreshAll,
-    showRefreshStatus: _analysisRefresh != null,
+    showRefreshStatus: _analysisRefreshes > 0,
     slivers: wide
         ? _sectionSlivers(overview)
         : _sectionSlivers(
@@ -2871,7 +2866,7 @@ class AnalysisPageState extends State<AnalysisPage>
     }
     return PortfolioPanes(
       onRefresh: _refreshAll,
-      showRefreshStatus: _analysisRefresh != null,
+      showRefreshStatus: _analysisRefreshes > 0,
       slivers: _sectionSlivers([
         stack([...overview, ...breakdown, ...allocation, ?scenario]),
       ]),

@@ -474,7 +474,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Timer? _priceRefreshTimer;
   bool _isForeground = true;
   Future<bool>? _refreshInFlight;
-  bool _manualRefreshing = false;
+  int _manualRefreshes = 0;
+  bool get _manualRefreshing => _manualRefreshes > 0;
   DateTime? _lastFullQuoteRequest;
   bool _usingEnglishNames = usesEnglishStockNames;
   bool _backfillAfterLoad = false;
@@ -836,8 +837,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   Future<void> _manualRefresh() async {
-    if (_manualRefreshing) return;
-    setState(() => _manualRefreshing = true);
+    setState(() => _manualRefreshes++);
     try {
       final complete = await refreshQuotes();
       if (!mounted) return;
@@ -849,7 +849,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
     } finally {
-      if (mounted) setState(() => _manualRefreshing = false);
+      if (mounted) setState(() => _manualRefreshes--);
     }
   }
 
