@@ -1,5 +1,5 @@
-• Znovu spusťte aplikaci a zkontrolujte načítání a obnovení dat v přehledu, akciích, kryptu a aktivech.
-• Obnovte data online i offline. Denní změny aktiv a zisk či ztráta akcií mají přidat bod do grafu až po úspěšném obnovení.
+• Přepněte světlý a tmavý motiv. Zkontrolujte skleněný vzhled navigace, měny a filtrů, nabídek a formulářů a čitelnost částek a zadávaného textu.
+• Na telefonu a tabletu otevřete nabídky, zadejte částku a uložte ji. Zkontrolujte obě orientace, velký text, odstup od klávesnice a bezpečné oblasti obrazovky.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

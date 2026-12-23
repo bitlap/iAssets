@@ -110,7 +110,7 @@ class _AppActionButtonState extends State<AppActionButton> {
           : DecoratedBox(
               decoration: BoxDecoration(
                 gradient: widget.gradient,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(24),
               ),
               child: button,
             ),
@@ -143,51 +143,33 @@ class AppButtonLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     liveRegion: loading,
-    child: Stack(
+    // 保留两种文案的最大尺寸，只绘制当前项，减少玻璃浮层中叠放的透明层。
+    child: IndexedStack(
+      index: loading ? 1 : 0,
       alignment: Alignment.center,
       children: [
-        ExcludeSemantics(
-          excluding: loading,
-          child: IgnorePointer(
-            ignoring: loading,
-            child: Opacity(
-              opacity: loading ? 0 : 1,
-              child: Text(text, textAlign: TextAlign.center),
+        Text(text, textAlign: TextAlign.center),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          children: [
+            SizedBox.square(
+              dimension: 16,
+              child: loading && !MediaQuery.disableAnimationsOf(context)
+                  ? const CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    )
+                  : loading
+                  ? const Icon(Icons.hourglass_top_rounded, size: 16)
+                  : const SizedBox.shrink(),
             ),
-          ),
-        ),
-        ExcludeSemantics(
-          excluding: !loading,
-          child: IgnorePointer(
-            ignoring: !loading,
-            child: Opacity(
-              opacity: loading ? 1 : 0,
-              child: Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                children: [
-                  SizedBox.square(
-                    dimension: 16,
-                    child: loading && !MediaQuery.disableAnimationsOf(context)
-                        ? const CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          )
-                        : loading
-                        ? const Icon(Icons.hourglass_top_rounded, size: 16)
-                        : const SizedBox.shrink(),
-                  ),
-                  Text(
-                    L10n.t(
-                      text == L10n.t('btnSave') ? 'btnSaving' : 'btnProcessing',
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
+            Text(
+              L10n.t(text == L10n.t('btnSave') ? 'btnSaving' : 'btnProcessing'),
+              textAlign: TextAlign.center,
             ),
-          ),
+          ],
         ),
       ],
     ),

@@ -64,6 +64,7 @@ void main() {
                   includeCrypto: true,
                   ready: true,
                   loading: false,
+                  sampling: false,
                   demo: true,
                   historyRevision: 0,
                   loadHistory: () async => [],
@@ -123,6 +124,7 @@ void main() {
               includeCrypto: true,
               ready: ready ?? !loading,
               loading: loading,
+              sampling: loading,
               demo: false,
               historyRevision: revision,
               loadHistory: () {
@@ -150,6 +152,15 @@ void main() {
       );
 
       await tester.pumpWidget(shell(loading: true));
+      expect(
+        find.byKey(const ValueKey('overview-total-loading')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('overview-daily-loading')),
+        findsOneWidget,
+      );
+      expect(allocationLoading, findsOneWidget);
       balances.complete(const (<AssetBase>[], <AssetCategory>[], <String>[]));
       await tester.pump();
       expect(trendLoading, findsOneWidget);
@@ -157,12 +168,6 @@ void main() {
       expect(allocationLoading, findsOneWidget);
       expect(inCard(trend, unavailable), findsNothing);
       expect(inCard(allocation, unavailable), findsNothing);
-
-      await tester.pumpWidget(shell(loading: false));
-      await tester.pump();
-      expect(trendLoading, findsOneWidget);
-      expect(noTrend, findsNothing);
-      expect(inCard(allocation, '80.00%'), findsWidgets);
 
       final now = DateTime.now();
       PortfolioDay sample(int offset, double amount) => PortfolioDay.capture(
@@ -175,7 +180,21 @@ void main() {
       )!;
       history.complete([sample(1, 90), sample(0, 120)]);
       await tester.pumpAndSettle();
+      expect(inCard(trend, r'$150.00'), findsOneWidget);
+      expect(inCard(allocation, '80.00%'), findsWidgets);
+      expect(inCard(trend, unavailable), findsNothing);
+      expect(inCard(allocation, unavailable), findsNothing);
+      await tester.pumpWidget(shell(loading: false));
+      await tester.pumpAndSettle();
+      expect(allocationLoading, findsNothing);
+
       expect(chart, findsOneWidget);
+      expect(
+        tester
+            .widget<ChartPeriodSelector>(find.byType(ChartPeriodSelector))
+            .selected,
+        ChartPeriod.month,
+      );
       final metrics = find.byKey(const ValueKey('overview-metrics'));
       expect(inCard(metrics, r'+$30.00'), findsOneWidget);
       await tester.pumpWidget(shell(loading: false, stockValue: 200));
@@ -260,6 +279,7 @@ void main() {
               includeCrypto: true,
               ready: true,
               loading: false,
+              sampling: false,
               demo: true,
               historyRevision: 0,
               loadHistory: () async => [],
@@ -276,6 +296,12 @@ void main() {
         width > 840 ? findsOneWidget : findsNothing,
       );
       expect(find.textContaining('150.00'), findsOneWidget);
+      expect(
+        tester
+            .widget<ChartPeriodSelector>(find.byType(ChartPeriodSelector))
+            .selected,
+        ChartPeriod.month,
+      );
       await tester.tap(find.text(L10n.t('dashboardDaily')).first);
       await tester.pumpAndSettle();
       final sheet = find.byType(DetailListSheet);
@@ -337,6 +363,15 @@ void main() {
           .onRefresh();
       await tester.pumpAndSettle();
       expect(CenterToast.revision, revision);
+      expect(
+        find.byKey(const ValueKey('overview-total-refreshing')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('overview-allocation-refreshing')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('150.00'), findsOneWidget);
       quotes.complete(true);
       await refreshing;
       await tester.pumpAndSettle();

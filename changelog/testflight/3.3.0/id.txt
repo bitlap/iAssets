@@ -1,5 +1,5 @@
-• Buka ulang aplikasi dan periksa pemuatan serta pemulihan data di Ringkasan, Saham, Kripto, dan Aset.
-• Segarkan saat online dan offline. Pastikan grafik perubahan aset harian dan laba rugi saham hanya bertambah setelah penyegaran berhasil.
+• Ganti tema terang dan gelap. Periksa efek kaca pada navigasi, mata uang dan filter, menu serta formulir, dan pastikan nominal serta teks input tetap terbaca.
+• Di ponsel dan tablet, buka menu, masukkan nominal, lalu simpan. Periksa orientasi potret dan lanskap, teks besar, jarak dari keyboard, serta area aman.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

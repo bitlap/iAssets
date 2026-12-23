@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
+
 import 'support/material_finders.dart';
 
 import 'package:assets/services/settings_service.dart';
+import 'package:assets/services/demo/demo_portfolio.dart';
 import 'package:assets/services/icloud_storage.dart';
 
 import 'dart:io';
@@ -9,6 +12,7 @@ import 'package:assets/main.dart';
 import 'package:assets/config/app_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/widgets/common/app_theme.dart';
+import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,6 +40,22 @@ void main() {
     expect(IcloudStorage.hasPendingStorageWork, isFalse);
   }
 
+  testWidgets('演示首页启动数字币查询时同步更新加载状态', (tester) async {
+    final sample = DemoPortfolio(DateTime(2026, 12, 23));
+    try {
+      await tester.pumpWidget(
+        DemoScope(portfolio: sample, child: const MyApp()),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(FloatingBottomBar), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    } finally {
+      sample.crypto.dispose();
+      sample.dividendEstimatesRevision.dispose();
+    }
+  });
+
   for (final (theme, width, height, inset, scale) in [
     ('light', 390.0, 844.0, 34.0, 1.0),
     ('dark', 390.0, 844.0, 34.0, 2.0),
@@ -44,6 +64,8 @@ void main() {
     ('light', 375.0, 667.0, 0.0, 1.0),
   ]) {
     testWidgets('真实首页底栏不重复叠加安全区：$width/$height/$inset/$scale', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
       tester.view.physicalSize = Size(width, height);
       tester.view.devicePixelRatio = 1;
       tester.view.viewPadding = FakeViewPadding(bottom: inset);
@@ -97,6 +119,8 @@ void main() {
     testWidgets('跨页切换不回跳，连点与手势同步：$theme/$width/$scale/$reduceMotion', (
       tester,
     ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
       tester.view.physicalSize = Size(width, 1200);
       tester.view.devicePixelRatio = 1;
       tester.platformDispatcher.textScaleFactorTestValue = scale;

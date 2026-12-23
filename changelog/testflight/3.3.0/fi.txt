@@ -1,5 +1,5 @@
-• Käynnistä sovellus uudelleen ja tarkista tietojen latautuminen ja palautuminen yleiskatsauksessa, osakkeissa, kryptossa ja varoissa.
-• Päivitä verkossa ja ilman yhteyttä. Tarkista, että varojen päivämuutosten ja osakkeiden tuloksen kuvaajiin lisätään pisteitä vain onnistuneen päivityksen jälkeen.
+• Vaihda vaalean ja tumman teeman välillä. Tarkista navigoinnin, valuutan ja suodattimien, valikoiden ja lomakkeiden lasitehoste sekä summien ja tekstin luettavuus.
+• Avaa puhelimella ja tabletilla valikoita, syötä summa ja tallenna. Tarkista pysty- ja vaakanäkymä, suuri teksti, näppäimistön väistäminen ja turvalliset näyttöalueet.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

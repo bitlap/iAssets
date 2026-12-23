@@ -1,5 +1,5 @@
-• Start appen på nytt og kontroller lasting og gjenoppretting av data i Oversikt, Aksjer, Krypto og Eiendeler.
-• Oppdater med og uten nett. Kontroller at daglige verdiendringer og aksjegevinst eller -tap bare legger til punkter etter en vellykket oppdatering.
+• Bytt mellom lyst og mørkt tema. Kontroller glasseffekten i navigasjon, valuta og filtre, menyer og skjemaer, og at beløp og inntastet tekst er leselige.
+• Åpne menyer, skriv inn et beløp og lagre på telefon og nettbrett. Kontroller begge retninger, stor tekst, tastaturavstand og trygge skjermområder.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

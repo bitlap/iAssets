@@ -1,3 +1,5 @@
+import 'app_glass.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
@@ -109,7 +111,7 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
       }
     }
 
-    return TapRegion(
+    final field = TapRegion(
       onTapOutside: (_) => _focusNode.unfocus(),
       child: Semantics(
         button: true,
@@ -117,9 +119,12 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
         child: InkWell(
           onTap: items.isEmpty ? null : open,
           focusNode: _focusNode,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           child: InputDecorator(
-            decoration: appInputDecoration(),
+            decoration:
+                context.findAncestorWidgetOfExactType<AppFormSheet>() != null
+                ? appInputDecoration()
+                : appInputDecoration().copyWith(fillColor: Colors.transparent),
             isFocused: _open,
             child: Row(
               children: [
@@ -137,6 +142,14 @@ class _AppFilterDropdownState<T> extends State<AppFilterDropdown<T>> {
           ),
         ),
       ),
+    );
+    if (context.findAncestorWidgetOfExactType<AppFormSheet>() != null) {
+      return field;
+    }
+    return AppGlass(
+      shadow: false,
+      borderRadius: BorderRadius.circular(16),
+      child: field,
     );
   }
 }

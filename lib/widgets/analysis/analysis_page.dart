@@ -79,6 +79,7 @@ typedef DashboardInput = ({
   bool includeCrypto,
   bool ready,
   bool loading,
+  bool sampling,
   bool demo,
   int historyRevision,
   Future<List<PortfolioDay>> Function() loadHistory,
@@ -145,10 +146,13 @@ class AnalysisPageState extends State<AnalysisPage>
   (List<AssetBase>, List<AssetCategory>, List<String>)? _balances;
   int _balanceRequest = 0;
   bool _balanceError = false;
+  bool _balancesLoading = true;
+  bool _dashboardRefreshing = false;
   Future<void> _loadBalances() async {
     final input = widget.dashboard;
     if (input == null) return;
     final request = ++_balanceRequest;
+    if (!_balancesLoading) setState(() => _balancesLoading = true);
     try {
       final data = await input.load();
       if (mounted && request == _balanceRequest) {
@@ -162,6 +166,10 @@ class AnalysisPageState extends State<AnalysisPage>
         setState(() {
           _balanceError = true;
         });
+      }
+    } finally {
+      if (mounted && request == _balanceRequest) {
+        setState(() => _balancesLoading = false);
       }
     }
   }
@@ -709,6 +717,8 @@ class AnalysisPageState extends State<AnalysisPage>
   }
 
   Future<void> _refreshDashboard() async {
+    if (_dashboardRefreshing) return;
+    setState(() => _dashboardRefreshing = true);
     try {
       final results = await Future.wait([
         widget.dashboard!.refresh(),
@@ -723,6 +733,8 @@ class AnalysisPageState extends State<AnalysisPage>
       }
     } catch (error) {
       if (mounted && widget.active) CenterToast.failure(context, error);
+    } finally {
+      if (mounted) setState(() => _dashboardRefreshing = false);
     }
   }
 

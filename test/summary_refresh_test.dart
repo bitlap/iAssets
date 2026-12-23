@@ -371,7 +371,7 @@ void main() {
           of: find.byType(AppFormSheet),
           matching: find.byType(Scrollable),
         )
-        .first;
+        .last;
     expect(scroll, findsOneWidget);
     await tester.drag(scroll, const Offset(0, -2400));
     await tester.pumpAndSettle();
@@ -391,7 +391,7 @@ void main() {
             of: find.byType(AppFormSheet),
             matching: find.byType(Scrollable),
           )
-          .first,
+          .last,
     );
     await tester.pumpAndSettle();
     expect(note.hitTestable(), findsOneWidget);

@@ -1,5 +1,5 @@
-• Reabra o app e verifique o carregamento e a recuperação dos dados em Visão geral, Ações, Cripto e Ativos.
-• Atualize com e sem conexão. Confira se os gráficos de variações diárias dos ativos e de ganhos e perdas das ações só recebem pontos após uma atualização bem-sucedida.
+• Alterne entre os temas claro e escuro. Verifique o efeito de vidro na navegação, moeda e filtros, menus e formulários e a legibilidade dos valores e textos inseridos.
+• No celular e tablet, abra menus, insira um valor e salve. Verifique ambas as orientações, texto grande, espaço para o teclado e áreas seguras.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 
