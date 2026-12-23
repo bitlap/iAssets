@@ -1,5 +1,5 @@
-• Kontrollera att rubriken bara visar aktuell valuta. Växla mellan USD och CNY via Mer → Visningsvaluta.
-• Dra översikten nedåt på iPhone och iPad. Kontrollera att statusen visas vid totala tillgångar och försvinner när uppdateringen är klar.
+• Ange en valfri tidpunkt för avslut när du ökar eller minskar en position. Kontrollera att spartidpunkten visas om fältet lämnas tomt.
+• Återställ en äldre säkerhetskopia och kontrollera att en ny sparar tidpunkten för avslut. Testa Byt konto i aktiens meny.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

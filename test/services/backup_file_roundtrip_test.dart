@@ -3,6 +3,7 @@ import '../closed_position_test.dart' show cycle;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:assets/models/stock_model.dart';
 import 'package:assets/services/backup_service.dart';
 import 'package:assets/services/demo/demo_portfolio.dart';
 import 'package:assets/services/icloud_storage.dart';
@@ -68,17 +69,29 @@ void main() {
   test('无归属历史在导入导出时忽略，旧格式4在空账本恢复有效持仓与归档', () async {
     await IcloudStorage.commitStocks([], {}, {}, closed: []);
     final held = stock().copyWith(institutionId: 'IBKR');
+    final savedAt = DateTime.utc(2026, 1, 3, 10);
+    final executedAt = DateTime(2026, 1, 2, 14, 15);
+    final timedTrade = OperationRecord(
+      date: savedAt,
+      operationTime: savedAt,
+      executedAt: executedAt,
+      type: trade().type,
+      description: 'recorded later',
+      action: TradeAction.open,
+      amount: 12,
+      shares: 10,
+    );
     await IcloudStorage.commitStocks(
       [held],
       {
-        held.positionKey: [trade()],
+        held.positionKey: [timedTrade],
         'PAST': [trade()],
       },
       {
         held.positionKey: [dividend()],
         'PAST': [dividend()],
       },
-      closed: [cycle()],
+      closed: [cycle(buy: timedTrade)],
     );
     final exported = await exportFile('held-only');
     expect(exported['version'], 4);
@@ -114,6 +127,14 @@ void main() {
       expect(restored.stocks.single.institutionId, 'IBKR');
       expect(restored.stocks.single.shares, 10);
       expect(restored.operations.keys, [held.positionKey]);
+      final restoredTrade = restored.operations[held.positionKey]!.single;
+      expect(restoredTrade.date, savedAt);
+      expect(restoredTrade.operationTime, savedAt);
+      expect(restoredTrade.executedAt, executedAt.toUtc());
+      expect(
+        restored.closed.single.operations.last.executedAt,
+        executedAt.toUtc(),
+      );
       expect(restored.dividends.keys, [held.positionKey]);
       expect(recordsToJson(restored.operations), exported['operationRecords']);
       expect(

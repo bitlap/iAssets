@@ -1,5 +1,5 @@
-• Üstte yalnızca geçerli para biriminin göründüğünü kontrol edin. Daha fazla → Görüntüleme para birimi ile USD ve CNY arasında geçiş yapın.
-• iPhone ve iPad’de genel bakışı aşağı çekin. Durumun toplam varlıkların yanında göründüğünü ve işlem bitince kaybolduğunu kontrol edin.
+• Pozisyonu artırırken veya azaltırken isteğe bağlı gerçekleşme zamanını girin. Boş bırakınca kayıt zamanının gösterildiğini kontrol edin.
+• Eski bir yedeği geri yükleyin ve yeni yedeğin gerçekleşme zamanını koruduğunu doğrulayın. Hisse menüsünde Hesabı değiştir seçeneğini kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

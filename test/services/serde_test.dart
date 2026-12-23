@@ -69,6 +69,15 @@ void main() {
     record.remove('fee');
     final restored = recordsFromJson([json])['TEST']!.single;
     expect(restored.operationTime, restored.date);
+    expect(restored.executedAt, isNull);
+    expect(
+      (recordsToJson({
+                'TEST': [restored],
+              }).single['records']
+              as List)
+          .single,
+      isNot(contains('executedAt')),
+    );
     expect(restored.fee, 0);
   });
   test('dividend round trip retains tax, currency and operation time', () {

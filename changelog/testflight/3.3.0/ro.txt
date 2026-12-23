@@ -1,5 +1,5 @@
-• Verificați că în antet apare doar moneda curentă. Comutați între USD și CNY din Mai multe → Monedă de afișare.
-• Pe iPhone și iPad, trageți prezentarea generală în jos. Verificați că starea apare lângă totalul activelor și dispare la final.
+• Introduceți data și ora executării când creșteți sau reduceți o poziție. Dacă lăsați câmpul gol, verificați că apare ora salvării.
+• Restaurați o copie mai veche și verificați că una nouă păstrează ora executării. Încercați Schimbă contul din meniul acțiunii.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

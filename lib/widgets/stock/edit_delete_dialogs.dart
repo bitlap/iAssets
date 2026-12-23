@@ -36,15 +36,18 @@ class EditStockDialog extends StatelessWidget {
     mode: isAdd
         ? (operationRecords.isEmpty ? TradeEntryMode.open : TradeEntryMode.add)
         : TradeEntryMode.reduce,
-    onTrade: (price, shares, fee, currency) async {
+    onTrade: (price, shares, fee, currency, executedAt) async {
       final closed = !isAdd && (shares - stock.shares).abs() < 1e-9;
       final action = closed
           ? TradeAction.close
           : isAdd
           ? (operationRecords.isEmpty ? TradeAction.open : TradeAction.add)
           : TradeAction.reduce;
+      final savedAt = DateTime.now();
       final record = OperationRecord(
-        date: DateTime.now(),
+        date: savedAt,
+        operationTime: savedAt,
+        executedAt: executedAt,
         type: isAdd ? StockConfig.opBuyType : StockConfig.opSellType,
         action: action,
         description: '${action.name} ${stock.symbol}',
@@ -182,7 +185,7 @@ class MoreOptionsDialog extends StatelessWidget {
           ),
           AppSheetAction(
             icon: Icons.account_balance_outlined,
-            title: L10n.t('opChangeSecuritiesAccount'),
+            title: L10n.t('opChangeAssignedAccount'),
             onTap: () => select(onChangeAccount),
           ),
           if (onAdjust != null)

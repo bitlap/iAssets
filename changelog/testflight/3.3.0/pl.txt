@@ -1,5 +1,5 @@
-• Sprawdź, czy u góry jest tylko bieżąca waluta. Przełącz USD i CNY przez Więcej → Waluta wyświetlania.
-• Na iPhonie i iPadzie przeciągnij podsumowanie w dół. Sprawdź, czy stan pojawia się obok sumy aktywów i znika po odświeżeniu.
+• Ustaw opcjonalny czas wykonania przy zwiększaniu lub zmniejszaniu pozycji. Jeśli pole jest puste, sprawdź, czy pojawia się czas zapisu.
+• Przywróć starszą kopię i sprawdź, czy nowa zachowuje czas wykonania. Użyj opcji Zmień konto w menu akcji.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

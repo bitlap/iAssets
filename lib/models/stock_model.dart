@@ -151,6 +151,7 @@ class OperationRecord {
   final String id;
   final DateTime date; // 创建时间
   final DateTime operationTime; // 操作时间（含时分秒，编辑时更新）
+  final DateTime? executedAt; // 用户填写的成交时刻，独立于账本的记账时间
   final String type;
   final String description;
   final TradeAction? action;
@@ -166,6 +167,7 @@ class OperationRecord {
     String? id,
     required this.date,
     DateTime? operationTime,
+    this.executedAt,
     required this.type,
     required this.description,
     this.action,
@@ -194,6 +196,7 @@ class OperationRecord {
       id: id,
       date: date ?? this.date,
       operationTime: operationTime ?? DateTime.now(),
+      executedAt: executedAt,
       type: type ?? this.type,
       description: description ?? this.description,
       action: action ?? this.action,
