@@ -1,5 +1,5 @@
-• Reabra o app. Na Visão geral, confira o carregamento do total de ativos, da distribuição e das variações do dia. Os valores salvos devem continuar visíveis durante a atualização.
-• Confirme que o gráfico mostra um mês por padrão e permite mudar o período.
+• Alterne entre os temas claro e escuro. Verifique o efeito de vidro na navegação, moeda e filtros, menus e formulários e a legibilidade dos valores e textos inseridos.
+• No celular e tablet, abra menus, insira um valor e salve. Verifique ambas as orientações, texto grande, espaço para o teclado e áreas seguras.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

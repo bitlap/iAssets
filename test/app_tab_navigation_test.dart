@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'support/material_finders.dart';
 
 import 'package:assets/services/settings_service.dart';
@@ -62,6 +64,8 @@ void main() {
     ('light', 375.0, 667.0, 0.0, 1.0),
   ]) {
     testWidgets('真实首页底栏不重复叠加安全区：$width/$height/$inset/$scale', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
       tester.view.physicalSize = Size(width, height);
       tester.view.devicePixelRatio = 1;
       tester.view.viewPadding = FakeViewPadding(bottom: inset);
@@ -115,6 +119,8 @@ void main() {
     testWidgets('跨页切换不回跳，连点与手势同步：$theme/$width/$scale/$reduceMotion', (
       tester,
     ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
       tester.view.physicalSize = Size(width, 1200);
       tester.view.devicePixelRatio = 1;
       tester.platformDispatcher.textScaleFactorTestValue = scale;

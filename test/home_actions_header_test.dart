@@ -123,7 +123,7 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
-    testWidgets('四页标题位置一致且只保留一个无底色菜单按钮：$brightness', (tester) async {
+    testWidgets('四页标题位置一致且只保留一个玻璃菜单按钮：$brightness', (tester) async {
       L10n.applyLanguage('zh');
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetDevicePixelRatio);

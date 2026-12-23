@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/app_glass.dart';
+
 import 'package:assets/widgets/common/action_sheet.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
@@ -27,31 +29,40 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        final glass = find
+            .ancestor(of: find.text('面板'), matching: find.byType(AppGlass))
+            .last;
+        final surface = tester.widget<AppGlass>(glass);
+        expect(surface.panel, isTrue);
+        expect(surface.borderRadius.topLeft.x, 28);
+        final backdrop = find
+            .descendant(of: glass, matching: find.byType(BackdropFilter))
+            .first;
+        expect(tester.widget<BackdropFilter>(backdrop).enabled, isTrue);
+        final decoration =
+            tester
+                    .widget<DecoratedBox>(
+                      find
+                          .descendant(
+                            of: backdrop,
+                            matching: find.byType(DecoratedBox),
+                          )
+                          .first,
+                    )
+                    .decoration
+                as BoxDecoration;
+        final colors = (decoration.gradient! as LinearGradient).colors;
+        expect(colors.every((color) => color.a >= .9 && color.a < 1), isTrue);
+        expect(decoration.border!.top.color.a, greaterThan(0));
         final material = tester.widget<Material>(
           find
               .ancestor(of: find.text('面板'), matching: find.byType(Material))
               .first,
         );
-        expect(material.color, AppColors.surfaceOverlay);
-        final shape = material.shape! as RoundedRectangleBorder;
-        if (brightness == Brightness.dark) {
-          final page = tester.widget<Scaffold>(find.byType(Scaffold));
-          expect(
-            page.backgroundColor ??
-                Theme.of(tester.element(find.byType(Scaffold)))
-                    .scaffoldBackgroundColor,
-            Colors.black,
-          );
-          expect(material.color, isNot(AppColors.surface));
-          expect(shape.side.color, AppColors.overlayBorder);
-          expect(shape.side.color.a, 1);
-          expect(
-            AppColors.surfaceMenu.computeLuminance(),
-            greaterThan(material.color!.computeLuminance()),
-          );
-        } else {
-          expect(material.color, Colors.white);
-          expect(shape.side.color, Colors.transparent);
+        expect(material.type, MaterialType.transparency);
+        if (!action) {
+          final input = tester.widget<TextField>(find.byType(TextField));
+          expect(input.decoration!.fillColor!.a, 1);
         }
         expect(tester.takeException(), isNull);
       }

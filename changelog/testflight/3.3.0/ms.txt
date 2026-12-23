@@ -1,5 +1,5 @@
-• Buka semula aplikasi. Dalam Ringkasan, semak pemuatan jumlah aset, peruntukan aset dan perubahan harian. Nilai tersimpan perlu kekal kelihatan semasa muat semula.
-• Pastikan carta aset memaparkan satu bulan secara lalai dan julat masa boleh ditukar.
+• Tukar antara tema cerah dan gelap. Semak kesan kaca pada navigasi, mata wang dan penapis, menu serta borang, dan pastikan amaun serta teks input jelas.
+• Pada telefon dan tablet, buka menu, masukkan amaun dan simpan. Semak orientasi potret dan landskap, teks besar, jarak papan kekunci serta kawasan selamat.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

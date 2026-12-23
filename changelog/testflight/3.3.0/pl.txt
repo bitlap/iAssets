@@ -1,5 +1,5 @@
-• Uruchom aplikację ponownie. W podsumowaniu sprawdź ładowanie aktywów ogółem, ich struktury i dziennych zmian. Zapisane wartości powinny pozostać widoczne podczas odświeżania.
-• Sprawdź, czy wykres aktywów domyślnie pokazuje miesiąc i pozwala zmienić zakres.
+• Przełącz jasny i ciemny motyw. Sprawdź szklany efekt nawigacji, waluty i filtrów, menu oraz formularzy i czytelność kwot i wpisywanego tekstu.
+• Na telefonie i tablecie otwórz menu, wpisz kwotę i zapisz. Sprawdź obie orientacje, duży tekst, odstęp od klawiatury i bezpieczne obszary ekranu.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

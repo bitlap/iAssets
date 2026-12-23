@@ -1,4 +1,5 @@
-import 'app_borders.dart';
+import 'app_glass.dart';
+import 'app_popup_menu.dart';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -137,14 +138,7 @@ class AnimatedHomeHeader extends StatelessWidget {
             ),
             child: currencyAction,
           ),
-          if (demo)
-            const SizedBox(width: 8)
-          else
-            Container(
-              width: 1,
-              height: 14,
-              color: AppColors.headerAction.withValues(alpha: .18),
-            ),
+          SizedBox(width: demo ? 8 : 1),
           if (compactDemo)
             IconButton(
               tooltip: L10n.t('demoExit'),
@@ -353,7 +347,7 @@ class _HeaderTitle extends StatelessWidget {
 
 enum _HomeAction { backup, privacy, settings }
 
-/// 首页快捷入口统一收进原生下拉菜单，保留键盘、返回和主题行为。
+/// 首页快捷入口统一收进玻璃下拉菜单，保留键盘、返回和主题行为。
 class _HomeActionsMenu extends StatelessWidget {
   final VoidCallback? onBackup;
   final VoidCallback? onPrivacy;
@@ -394,7 +388,7 @@ class _HomeActionsMenu extends StatelessWidget {
       ];
       final textStyle = DefaultTextStyle.of(context).style
           .merge(TextStyles.bodyRegular);
-      // 原生菜单默认按 56 点递增宽度；按最长文案计算，避免右侧多出空白。
+      // 按最长文案计算菜单宽度，避免右侧多出空白。
       var textWidth = 0.0;
       for (final action in actions) {
         final painter = TextPainter(
@@ -408,53 +402,43 @@ class _HomeActionsMenu extends StatelessWidget {
       }
       // 两侧各 12 点，图标 20 点，图文间隔 8 点；长文本仍受屏宽约束。
       final menuWidth = (textWidth.ceilToDouble() + 52).clamp(0.0, maxWidth);
-      return PopupMenuButton<_HomeAction>(
-        key: const ValueKey('home-actions-menu'),
-        tooltip: L10n.t('opMoreActions'),
-        position: PopupMenuPosition.under,
-        offset: const Offset(0, 8),
-        color: AppColors.surfaceMenu,
-        surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(
-            color: AppColors.overlayBorder,
-            width: AppBorders.width,
+      return AppGlass(
+        shadow: false,
+        borderRadius: BorderRadius.circular(100),
+        child: AppPopupMenuButton<_HomeAction>(
+          key: const ValueKey('home-actions-menu'),
+          tooltip: L10n.t('opMoreActions'),
+          constraints: BoxConstraints(
+            minWidth: menuWidth,
+            maxWidth: menuWidth,
+            maxHeight: MediaQuery.sizeOf(context).height * .65,
           ),
-        ),
-        constraints: BoxConstraints(
-          minWidth: menuWidth,
-          maxWidth: menuWidth,
-          maxHeight: MediaQuery.sizeOf(context).height * .65,
-        ),
-        style: IconButton.styleFrom(
-          minimumSize: const Size(44, 44),
-          fixedSize: const Size(44, 44),
-          padding: EdgeInsets.zero,
-          backgroundColor: Colors.transparent,
-        ),
-        icon: Icon(
-          Icons.more_horiz_rounded,
-          color: AppColors.headerAction,
-          size: 19,
-        ),
-        onSelected: (value) => actions.firstWhere((a) => a.$1 == value).$4(),
-        itemBuilder: (_) => [
-          for (final action in actions)
-            PopupMenuItem(
-              value: action.$1,
-              height: 48,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(action.$2, color: AppColors.textPrimary, size: 20),
-                  const SizedBox(width: 8),
-                  Flexible(child: Text(action.$3, style: textStyle)),
-                ],
+          icon: Icon(
+            Icons.more_horiz_rounded,
+            color: AppColors.headerAction,
+            size: 19,
+          ),
+          onSelected: (value) => actions.firstWhere((a) => a.$1 == value).$4(),
+          itemBuilder: (_) => [
+            for (final action in actions)
+              PopupMenuItem(
+                value: action.$1,
+                height: 48,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(action.$2, color: AppColors.textPrimary, size: 20),
+                    const SizedBox(width: 8),
+                    Flexible(child: Text(action.$3, style: textStyle)),
+                  ],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       );
     },
   );

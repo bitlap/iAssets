@@ -1,5 +1,5 @@
-• Buka ulang aplikasi. Di Ringkasan, periksa pemuatan total aset, alokasi aset, dan perubahan harian. Nilai tersimpan harus tetap terlihat saat menyegarkan.
-• Pastikan grafik aset menampilkan satu bulan secara default dan rentangnya bisa diubah.
+• Ganti tema terang dan gelap. Periksa efek kaca pada navigasi, mata uang dan filter, menu serta formulir, dan pastikan nominal serta teks input tetap terbaca.
+• Di ponsel dan tablet, buka menu, masukkan nominal, lalu simpan. Periksa orientasi potret dan lanskap, teks besar, jarak dari keyboard, serta area aman.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

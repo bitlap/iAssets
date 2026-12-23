@@ -41,7 +41,7 @@ class AppButtonStyle {
       TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
     ),
     shape: WidgetStatePropertyAll(
-      RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
     ),
     elevation: const WidgetStatePropertyAll(0),
     animationDuration: const Duration(milliseconds: 140),
