@@ -1,5 +1,5 @@
-• Mở lại ứng dụng và kiểm tra trạng thái tải cũng như khôi phục dữ liệu trong Tổng quan, Cổ phiếu, Tiền mã hóa và Tài sản.
-• Làm mới khi có và không có mạng. Kiểm tra rằng biểu đồ biến động tài sản hằng ngày và lãi lỗ cổ phiếu chỉ thêm điểm sau khi làm mới thành công.
+• Mở lại ứng dụng. Trong Tổng quan, kiểm tra trạng thái tải tổng tài sản, phân bổ và biến động trong ngày. Số liệu đã lưu vẫn hiển thị khi làm mới.
+• Xác nhận biểu đồ tài sản mặc định hiển thị một tháng và có thể chuyển sang khoảng thời gian khác.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

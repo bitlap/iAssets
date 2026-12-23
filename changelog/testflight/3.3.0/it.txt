@@ -1,5 +1,5 @@
-• Riapri l’app e verifica il caricamento e il ripristino dei dati in panoramica, azioni, criptovalute e patrimonio.
-• Aggiorna con e senza connessione. Verifica che i grafici delle variazioni giornaliere e dei profitti e perdite azionari aggiungano punti solo dopo un aggiornamento riuscito.
+• Riapri l’app e controlla in Panoramica il caricamento di attività totali, ripartizione e variazioni giornaliere. I valori salvati devono restare visibili durante l’aggiornamento.
+• Verifica che il grafico mostri un mese per impostazione predefinita e consenta di cambiare intervallo.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

@@ -1,5 +1,5 @@
-• Käynnistä sovellus uudelleen ja tarkista tietojen latautuminen ja palautuminen yleiskatsauksessa, osakkeissa, kryptossa ja varoissa.
-• Päivitä verkossa ja ilman yhteyttä. Tarkista, että varojen päivämuutosten ja osakkeiden tuloksen kuvaajiin lisätään pisteitä vain onnistuneen päivityksen jälkeen.
+• Käynnistä sovellus uudelleen. Tarkista yleiskatsauksessa kokonaisvarojen, varojen jakauman ja päivämuutosten lataus. Tallennettujen arvojen tulee näkyä päivityksen aikana.
+• Tarkista, että varojen kuvaaja näyttää oletuksena yhden kuukauden ja aikaväliä voi vaihtaa.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

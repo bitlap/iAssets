@@ -1,5 +1,5 @@
-• Relaunch the app and check loading and data restoration in Overview, Stocks, Crypto, and Assets.
-• Refresh online and offline. Check that daily asset changes and stock P&L add chart points only after a successful refresh.
+• Relaunch the app and open Overview. Check the loading state for total assets, asset allocation and daily changes. Saved values should stay visible during refresh.
+• Confirm the asset chart defaults to one month and can switch to other time ranges.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

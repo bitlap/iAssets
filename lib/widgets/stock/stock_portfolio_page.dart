@@ -75,6 +75,7 @@ class StockPortfolioPage extends StatefulWidget {
   final FutureOr<void> Function(String)? onCurrencyChanged;
   final VoidCallback? onHeaderChanged;
   final VoidCallback? onFreshValuation;
+  final ValueChanged<bool>? onRefreshingChanged;
 
   const StockPortfolioPage({
     super.key,
@@ -87,6 +88,7 @@ class StockPortfolioPage extends StatefulWidget {
     this.onCurrencyChanged,
     this.onHeaderChanged,
     this.onFreshValuation,
+    this.onRefreshingChanged,
   });
 
   @override
@@ -867,8 +869,10 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       publishOverview: publishOverview,
     );
     _refreshInFlight = future;
+    widget.onRefreshingChanged?.call(true);
     return future.whenComplete(() {
       _refreshInFlight = null;
+      if (mounted) widget.onRefreshingChanged?.call(false);
     });
   }
 
