@@ -1,4 +1,4 @@
-• Indiquez la date et l’heure de la transaction à l’ouverture, au renforcement ou à la réduction d’une position. Vérifiez la date et l’heure dans l’historique.
+• Recherchez une action, puis effacez la recherche. Vérifiez que le champ garde la même taille.
 • Appuyez sur Effacer et vérifiez que le champ reste en place. Laissez le champ vide pour afficher l’heure d’enregistrement.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.

@@ -1,4 +1,4 @@
-• Atur waktu transaksi saat membuka, menambah, atau mengurangi posisi. Periksa tanggal dan waktu dalam riwayat.
+• Cari saham lalu hapus kuerinya. Pastikan ukuran kolom pencarian tetap sama.
 • Pilih Kosongkan dan pastikan kolom tidak bergeser. Jika kosong, riwayat harus menampilkan waktu penyimpanan.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.

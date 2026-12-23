@@ -198,7 +198,7 @@ class AppFormSpacing {
 class AppFormFieldGroup extends StatelessWidget {
   final String label;
   final Widget child;
-  final Widget? action;
+  final AppFormFieldAction? action;
   final String? helper;
   const AppFormFieldGroup({
     super.key,
@@ -210,36 +210,38 @@ class AppFormFieldGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 文字操作的点击区覆盖标题下方的间距，无需在输入框前再加一次。
-    final inlineAction = action is AppFormFieldAction;
+    final action = this.action;
     final title = Text(label, style: TextStyles.body13Grey);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (action == null)
-          title
-        else
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    bottom: inlineAction ? AppFormSpacing.label : 0,
+        if (action == null) ...[
+          title,
+          const SizedBox(height: AppFormSpacing.label),
+        ] else
+          LayoutBuilder(
+            builder: (context, constraints) => Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      bottom: AppFormSpacing.label,
+                    ),
+                    child: title,
                   ),
-                  child: title,
                 ),
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: action!,
+                const SizedBox(width: 8),
+                // 短操作按内容占宽，只有长操作才在自己的区域内换行。
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth / 2,
+                  ),
+                  child: action,
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        if (!inlineAction) const SizedBox(height: AppFormSpacing.label),
         child,
         if (helper != null) ...[
           const SizedBox(height: AppFormSpacing.label),

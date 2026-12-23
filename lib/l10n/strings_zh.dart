@@ -611,7 +611,7 @@ const Map<String, String> stringsZh = {
   'assetRegionUS': '美国',
   'assetRegionHK': '香港',
   "institution": "银行、钱包或证券",
-  "institutionOptional": "银行、钱包或证券（选填）",
+  "institutionOptional": "银行、钱包或证券（可选）",
   "institutionChoose": "选择银行、钱包或证券",
   "institutionRemove": "移除标识",
   "institutionHelp": "仅在展开分类后显示，不会更改资产名称。",

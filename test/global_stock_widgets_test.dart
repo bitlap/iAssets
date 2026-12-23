@@ -120,6 +120,33 @@ void main() {
     );
   });
 
+  testWidgets('股票搜索清除按钮显示和隐藏时输入框尺寸保持一致', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final width in [320.0, 1024.0]) {
+      tester.view.physicalSize = Size(width, 780);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SearchStockDialog(onStockAdded: (_, _) {})),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final field = find.byType(TextField);
+      final clear = find.widgetWithIcon(IconButton, Icons.clear).hitTestable();
+      final emptyRect = tester.getRect(field);
+      expect(clear, findsNothing);
+      await tester.enterText(field, 'AAPL');
+      await tester.pump();
+      expect(clear, findsOneWidget);
+      expect(tester.getRect(field), emptyRect);
+      await tester.tap(clear);
+      await tester.pumpAndSettle();
+      expect(clear, findsNothing);
+      expect(tester.getRect(field), emptyRect);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('英文搜索只查询可见行，滚动后补齐新显示的名称', (tester) async {
     L10n.applyLanguage(L10n.langEn);
     final requests = <String>[];
