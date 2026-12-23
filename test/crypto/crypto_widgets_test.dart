@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/app_glass.dart';
+
 import '../support/material_finders.dart';
 
 import 'dart:async';
@@ -1004,7 +1006,11 @@ void main() {
                     .first,
               )
               .color,
-          AppColors.surfaceMenu,
+          Colors.transparent,
+        );
+        expect(
+          find.ancestor(of: option, matching: find.byType(AppGlass)),
+          findsOneWidget,
         );
         expect(tester.takeException(), isNull);
         await tester.tap(option);

@@ -1,3 +1,5 @@
+import 'app_system_bars.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
@@ -30,7 +32,7 @@ class AppTheme {
 
   static ThemeData data(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
-    final surface = isDark ? const Color(0xFF000000) : const Color(0xFFFFFFFF);
+    final surface = isDark ? const Color(0xFF101217) : const Color(0xFFF8FAFD);
     final surfaceElevated = isDark
         ? const Color(0xFF2C2C2E)
         : const Color(0xFFF2F2F7);
@@ -91,32 +93,33 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           borderSide: AppBorders.side(brightness: brightness),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           borderSide: AppBorders.side(brightness: brightness),
         ),
         disabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           borderSide: AppBorders.side(brightness: brightness),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           borderSide: AppBorders.side(color: accent),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           borderSide: AppBorders.side(color: AppColors.danger),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           borderSide: AppBorders.side(color: AppColors.danger),
         ),
       ),
       scaffoldBackgroundColor: surface,
       appBarTheme: AppBarTheme(
+        systemOverlayStyle: AppSystemBars.style(brightness),
         backgroundColor: surface,
         foregroundColor: textPrimary,
         surfaceTintColor: Colors.transparent,
@@ -125,7 +128,7 @@ class AppTheme {
         color: isDark ? AppColors.darkMenu : surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           side: BorderSide(
             color: isDark ? AppColors.darkPanelBorder : const Color(0xFFD1D1D6),
             width: AppBorders.width,
@@ -170,6 +173,7 @@ class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: isDark ? AppColors.darkPanel : surfaceElevated,
         surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       ),
       // 底部弹窗使用当前窗口的可用宽度，包括 iPad 横屏和分屏。
       bottomSheetTheme: const BottomSheetThemeData(

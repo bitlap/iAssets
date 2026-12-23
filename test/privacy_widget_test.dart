@@ -149,9 +149,14 @@ void main() {
   ) async {
     PrivacyService.instance.biometricLock.value = true;
     await tester.pumpWidget(
-      const MaterialApp(home: PrivacyGate(child: Text('private balance'))),
+      MaterialApp(
+        home: PrivacyGate(
+          authenticate: (_) async => false,
+          child: const Text('private balance'),
+        ),
+      ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text('iAssets is locked'), findsOneWidget);
     expect(find.text('Unlock'), findsOneWidget);
 

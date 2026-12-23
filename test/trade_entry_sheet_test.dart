@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/app_glass.dart';
+
 import 'support/material_finders.dart';
 
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
@@ -579,7 +581,11 @@ void main() {
         expect(bounds.right, lessThanOrEqualTo(anchor.right + 1));
         expect(bounds.height, lessThanOrEqualTo(844 * .45 + 1));
         expect(bounds.overlaps(anchor), isFalse);
-        expect(tester.widget<Material>(menu).color, AppColors.surfaceMenu);
+        expect(tester.widget<Material>(menu).color, Colors.transparent);
+        expect(
+          find.ancestor(of: option, matching: find.byType(AppGlass)),
+          findsOneWidget,
+        );
         if (editing) expect(find.text('23.00%'), findsWidgets);
         await tester.tap(option);
         await tester.pumpAndSettle();

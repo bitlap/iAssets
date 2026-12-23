@@ -26,13 +26,13 @@ class AppColors {
 
   // 基础表面
   static Color get surface =>
-      isDark ? const Color(0xFF000000) : const Color(0xFFFFFFFF);
+      isDark ? const Color(0xFF101217) : const Color(0xFFF8FAFD);
   static Color get surfaceElevated =>
       isDark ? const Color(0xFF2C2C2E) : const Color(0xFFF2F2F7);
   static Color get surfaceMuted =>
-      isDark ? const Color(0xFF111216) : const Color(0xFFF2F2F7);
+      isDark ? const Color(0xFF191C24) : const Color(0xFFEEF2F8);
 
-  // 浮层沿用数字币面板的灰蓝色，与纯黑页面分层。
+  // 实色浮层沿用灰蓝色，与深色内容底板分层。
   static const darkPanel = Color(0xFF15171F);
   static const darkPanelBorder = Color(0xFF2A2D39);
   static const darkMenu = Color(0xFF252833);
@@ -66,7 +66,7 @@ class AppColors {
       isDark ? const Color(0xFF89BFFF) : accent;
 
   // 图标
-  // 首页菜单和币种使用相同的中性前景色，静止时直接透出页面或卡片背景。
+  // 首页菜单和币种使用相同的中性前景色，与玻璃操作底板协调。
   static Color get headerAction =>
       isDark ? const Color(0xFFC3C5CB) : const Color(0xFF54575F);
   static Color get iconMuted =>

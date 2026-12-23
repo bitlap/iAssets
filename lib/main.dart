@@ -1,3 +1,5 @@
+import 'widgets/common/app_system_bars.dart';
+
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 
@@ -149,21 +151,23 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 theme: AppTheme.data(Brightness.light),
                 darkTheme: AppTheme.data(Brightness.dark),
                 themeMode: AppTheme.mode,
-                builder: (context, child) => PrivacyGate(
-                  onFirstReady: () {
-                    if (DemoScope.read(context) != null) return;
-                    unawaited(AppReview.instance.start());
-                    unawaited(DepositReminders.instance.start());
-                  },
-                  child: Listener(
-                    onPointerDown: (_) => AppReview.instance.cancel(),
-                    child: PlatformServices.isInternal
-                        ? Banner(
-                            message: L10n.t('internalPro'),
-                            location: BannerLocation.topEnd,
-                            child: child ?? const SizedBox.shrink(),
-                          )
-                        : child ?? const SizedBox.shrink(),
+                builder: (context, child) => AppSystemBars(
+                  child: PrivacyGate(
+                    onFirstReady: () {
+                      if (DemoScope.read(context) != null) return;
+                      unawaited(AppReview.instance.start());
+                      unawaited(DepositReminders.instance.start());
+                    },
+                    child: Listener(
+                      onPointerDown: (_) => AppReview.instance.cancel(),
+                      child: PlatformServices.isInternal
+                          ? Banner(
+                              message: L10n.t('internalPro'),
+                              location: BannerLocation.topEnd,
+                              child: child ?? const SizedBox.shrink(),
+                            )
+                          : child ?? const SizedBox.shrink(),
+                    ),
                   ),
                 ),
                 home: _AppShell(
@@ -207,17 +211,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   late final _demo = DemoScope.read(context);
   late final CryptoStore _crypto = _demo?.crypto ?? CryptoStore.instance;
   bool get _showCrypto => _demo != null || ProService.instance.isPro;
-  bool get _dashboardLoading {
-    if (_stockKey.currentState?.portfolioReady == null) return true;
-    if (_demo == null && ProService.instance.loading) return true;
-    if (!_showCrypto || _crypto.storageError != null) return false;
-    if (!_crypto.initialized) return true;
-    final errors = _crypto.errors;
-    return _crypto.syncing &&
-        _crypto.connections.any(
-          (c) => _crypto.snapshot(c.id) == null && !errors.containsKey(c.id),
-        );
-  }
+  bool _startingRates = true;
+  bool _stockRefreshPending = true;
+  Future<bool>? _cryptoRefresh;
+  int _automaticSamplesInFlight = 0;
+
+  bool get _dashboardLoading =>
+      _startingRates ||
+      _stockKey.currentState?.portfolioReady == null ||
+      (_demo == null && ProService.instance.loading) ||
+      (_showCrypto && (_cryptoRefresh != null || _crypto.syncing));
 
   bool _widgetDestination = false;
   bool _guided = false;
@@ -241,10 +244,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     super.initState();
     _crypto.addListener(_refreshHeader);
     ExchangeRateService().addListener(_refreshHeader);
+    unawaited(
+      ExchangeRateService().fetchRates().whenComplete(() {
+        if (mounted) setState(() => _startingRates = false);
+      }),
+    );
     if (_demo != null) {
       _selectedCurrency = widget.demoCurrency ?? AppConfig.defaultCurrency;
-      unawaited(ExchangeRateService().fetchRates());
-      unawaited(_crypto.refresh());
+      unawaited(_refreshCrypto());
       return;
     }
     _loadDefaultCurrency();
@@ -338,13 +345,26 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (ProService.instance.isPro) unawaited(_refreshCrypto());
   }
 
-  Future<bool> _refreshCrypto() async {
-    if (_demo != null) return _crypto.refresh();
-    if (!ProService.instance.isPro) return true;
-    final complete = await _crypto.refresh();
-    await ExchangeRateService().fetchRates();
-    _refreshHeader();
-    return complete;
+  Future<bool> _refreshCrypto() {
+    if (_demo == null && !ProService.instance.isPro) {
+      return Future.value(true);
+    }
+    if (_cryptoRefresh case final inFlight?) return inFlight;
+    final future =
+        () async {
+          final complete = await _crypto.refresh();
+          if (_demo == null) await ExchangeRateService().fetchRates();
+          return complete;
+        }().whenComplete(() {
+          _cryptoRefresh = null;
+          _refreshHeader();
+        });
+    if (mounted) {
+      setState(() {
+        _cryptoRefresh = future;
+      });
+    }
+    return future;
   }
 
   @override
@@ -424,20 +444,25 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       return;
     }
     _lastAutomaticPortfolioAttempt = now;
+    setState(() => _automaticSamplesInFlight++);
     unawaited(
-      _recordOverview().then<void>(
-        (complete) {
-          if (!complete && _lastAutomaticPortfolioAttempt == now) {
-            _lastAutomaticPortfolioAttempt = null;
-          }
-        },
-        onError: (Object error) {
-          if (_lastAutomaticPortfolioAttempt == now) {
-            _lastAutomaticPortfolioAttempt = null;
-          }
-          debugPrint('[AssetHistory] Refresh failed: ${error.runtimeType}');
-        },
-      ),
+      _recordOverview()
+          .then<void>(
+            (complete) {
+              if (!complete && _lastAutomaticPortfolioAttempt == now) {
+                _lastAutomaticPortfolioAttempt = null;
+              }
+            },
+            onError: (Object error) {
+              if (_lastAutomaticPortfolioAttempt == now) {
+                _lastAutomaticPortfolioAttempt = null;
+              }
+              debugPrint('[AssetHistory] Refresh failed: ${error.runtimeType}');
+            },
+          )
+          .whenComplete(() {
+            if (mounted) setState(() => _automaticSamplesInFlight--);
+          }),
     );
   }
 
@@ -738,6 +763,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                         (_crypto.initialized &&
                                             !_crypto.incomplete)),
                                 loading: _dashboardLoading,
+                                sampling:
+                                    _demo == null &&
+                                    (_automaticSamplesInFlight > 0 ||
+                                        (_stockRefreshPending &&
+                                            _stockKey
+                                                    .currentState
+                                                    ?.portfolioReady !=
+                                                false)),
                                 demo: _demo != null,
                                 historyRevision: _portfolioHistoryRevision,
                                 loadHistory: IcloudStorage.portfolioDays,
@@ -807,6 +840,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               onFreshValuation: _demo == null
                                   ? _recordOverviewAfterStockRefresh
                                   : null,
+                              onRefreshingChanged: (refreshing) {
+                                if (mounted) {
+                                  setState(
+                                    () => _stockRefreshPending = refreshing,
+                                  );
+                                }
+                              },
                               onCurrencyChanged: (currency) =>
                                   _changeCurrency(currency, notify: false),
                             ),

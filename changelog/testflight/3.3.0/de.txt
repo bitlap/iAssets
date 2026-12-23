@@ -1,5 +1,5 @@
-• Starten Sie die App neu und prüfen Sie, wie Daten in Übersicht, Aktien, Krypto und Vermögen geladen und wiederhergestellt werden.
-• Aktualisieren Sie online und offline. Prüfen Sie, ob Tagesänderungen des Vermögens und Aktiengewinne oder -verluste erst nach erfolgreicher Aktualisierung Diagrammpunkte hinzufügen.
+• Zwischen hellem und dunklem Design wechseln. Glasoptik von Navigation, Währung und Filtern, Menüs und Formularen sowie die Lesbarkeit von Beträgen und Eingaben prüfen.
+• Auf Smartphone und Tablet Menüs öffnen, einen Betrag eingeben und speichern. Hoch- und Querformat, große Schrift, Tastaturabstand und sichere Bildschirmbereiche prüfen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 
