@@ -997,6 +997,8 @@ const Map<String, String> stringsHi = {
   "analysisSourceHelp": "कुछ स्रोत अनुपलब्ध या असमर्थित हैं। अनुपलब्ध शेड्यूल का मतलब कोई लाभांश नहीं है।",
   "analysisUnavailable": "अस्थायी रूप से अनुपलब्ध",
   "analysisUnsupported": "समर्थित नहीं",
+  'dashboardRefreshing': 'रीफ़्रेश हो रहा है…',
+  'dashboardLoading': 'लोड हो रहा है…',
   "analysisCached": "कैश्ड डेटा, रीफ़्रेश विफल",
   "analysisRetry": "पुनः प्रयास करें",
   "analysisNoEvents": "इस तिथि पर कोई कार्यक्रम नहीं",

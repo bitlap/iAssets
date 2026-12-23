@@ -995,6 +995,8 @@ const Map<String, String> stringsPl = {
   "analysisSourceHelp": "Niektóre źródła są niedostępne lub nieobsługiwane. Brak harmonogramu nie oznacza braku dywidendy.",
   "analysisUnavailable": "Tymczasowo niedostępne",
   "analysisUnsupported": "Nieobsługiwane",
+  'dashboardRefreshing': 'Odświeżanie…',
+  'dashboardLoading': 'Wczytywanie…',
   "analysisCached": "Dane w pamięci podręcznej, odświeżenie nie powiodło się",
   "analysisRetry": "Spróbuj ponownie",
   "analysisNoEvents": "Brak wydarzeń w tym dniu",

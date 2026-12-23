@@ -990,6 +990,8 @@ const Map<String, String> stringsRo = {
   "analysisSourceHelp": "Unele surse sunt indisponibile sau neacceptate. Un program lipsă nu înseamnă că nu există dividende.",
   "analysisUnavailable": "Temporar indisponibil",
   "analysisUnsupported": "Nu este acceptat",
+  'dashboardRefreshing': 'Se actualizează…',
+  'dashboardLoading': 'Se încarcă…',
   "analysisCached": "Date stocate în cache, reîmprospătare eșuată",
   "analysisRetry": "Reîncercați",
   "analysisNoEvents": "Nu există evenimente la această dată",

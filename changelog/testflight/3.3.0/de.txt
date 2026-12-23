@@ -1,5 +1,5 @@
 • Prüfen, ob oben nur die aktuelle Währung angezeigt wird. Über Mehr → Anzeigewährung zwischen USD und CNY wechseln.
-• Auf iPhone und iPad zwischen Analyse, Aktien, Krypto und Vermögen wechseln. Währung und umgerechnete Beträge prüfen.
+• Auf iPhone und iPad die Übersicht nach unten ziehen. Prüfen, ob der Status neben dem Gesamtvermögen erscheint und danach verschwindet.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

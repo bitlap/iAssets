@@ -152,7 +152,12 @@ class _DashboardState extends State<_Dashboard>
     padding: compact
         ? EdgeInsets.zero
         : const EdgeInsets.symmetric(vertical: 6),
-    child: Text(t('btnProcessing'), style: small),
+    child: Text(
+      t(widget.refreshing ? 'dashboardRefreshing' : 'dashboardLoading'),
+      style: small,
+      maxLines: compact ? 1 : null,
+      overflow: compact ? TextOverflow.ellipsis : null,
+    ),
   );
   static const palette = [
     Color(0xff087ffe),
@@ -309,14 +314,14 @@ class _DashboardState extends State<_Dashboard>
       children: children,
     ),
   );
+  static const headingStyle = TextStyle(
+    fontWeight: FontWeight.w600,
+    fontSize: 17,
+  );
+
   Widget heading(String key, [Widget? action]) => Row(
     children: [
-      Expanded(
-        child: Text(
-          t(key),
-          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 17),
-        ),
-      ),
+      Expanded(child: Text(t(key), style: headingStyle)),
       if (action != null)
         Flexible(
           child: Align(
@@ -411,18 +416,29 @@ class _DashboardState extends State<_Dashboard>
     String date(DateTime d) => DateFormat.yMd(L10n.intlLocale).format(d);
     return card(
       [
-        heading(
-          'assetTotalAssets',
-          Wrap(
-            alignment: WrapAlignment.end,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 6,
-            children: [
-              if (waiting && display != null)
-                progress('overview-total-refreshing', compact: true),
-              Text(widget.currency, style: small),
-            ],
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(t('assetTotalAssets'), style: headingStyle),
+                  ),
+                  if (waiting && display != null) ...[
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: progress(
+                        'overview-total-refreshing',
+                        compact: true,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(widget.currency, style: small),
+          ],
         ),
         const SizedBox(height: 4),
         if (!hide && display == null && waiting)

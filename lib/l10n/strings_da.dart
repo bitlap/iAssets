@@ -999,6 +999,8 @@ const Map<String, String> stringsDa = {
   "analysisSourceHelp": "Nogle kilder er ikke tilgængelige eller understøttes ikke. En manglende tidsplan betyder ikke noget udbytte.",
   "analysisUnavailable": "Midlertidigt utilgængelig",
   "analysisUnsupported": "Ikke understøttet",
+  'dashboardRefreshing': 'Opdaterer…',
+  'dashboardLoading': 'Indlæser…',
   "analysisCached": "Cachelagrede data, opdatering mislykkedes",
   "analysisRetry": "Prøv igen",
   "analysisNoEvents": "Ingen begivenheder på denne dato",

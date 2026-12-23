@@ -1,5 +1,5 @@
 • Confira se o cabeçalho exibe apenas a moeda atual. Alterne entre USD e CNY em Mais → Moeda de exibição.
-• No iPhone e no iPad, alterne entre Análise, Ações, Cripto e Ativos. Confira a moeda e os valores convertidos.
+• No iPhone e no iPad, puxe a visão geral para baixo. Confira se o status aparece ao lado do total de ativos e some ao terminar.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

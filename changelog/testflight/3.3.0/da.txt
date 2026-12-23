@@ -1,5 +1,5 @@
 • Kontrollér, at toppen kun viser den aktuelle valuta. Skift mellem USD og CNY via Mere → Visningsvaluta.
-• Skift mellem analyse, aktier, krypto og aktiver på iPhone og iPad. Kontrollér valuta og omregnede beløb.
+• Træk oversigten ned på iPhone og iPad. Kontrollér, at status vises ved Samlede aktiver og forsvinder ved afslutning.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

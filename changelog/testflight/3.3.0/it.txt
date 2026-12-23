@@ -1,5 +1,5 @@
 • Verifica che in alto compaia solo la valuta corrente. Passa da USD a CNY da Altro → Valuta di visualizzazione.
-• Su iPhone e iPad passa tra Analisi, Azioni, Cripto e Attività. Verifica la valuta e gli importi convertiti.
+• Su iPhone e iPad, trascina il riepilogo verso il basso. Verifica che lo stato appaia accanto al totale delle attività e scompaia al termine.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

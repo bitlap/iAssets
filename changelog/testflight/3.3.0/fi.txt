@@ -1,5 +1,5 @@
 • Tarkista, että ylätunnisteessa näkyy vain nykyinen valuutta. Vaihda USD:n ja CNY:n välillä kohdassa Lisää → Näyttövaluutta.
-• Vaihda iPhonella ja iPadilla analyysin, osakkeiden, kryptojen ja varojen välillä. Tarkista valuutta ja muunnetut summat.
+• Vedä yleiskatsausta alaspäin iPhonella ja iPadilla. Tarkista, että tila näkyy kokonaisvarojen vieressä ja poistuu päivityksen valmistuttua.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

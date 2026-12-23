@@ -1,5 +1,5 @@
 • Vérifiez que l’en-tête affiche uniquement la devise actuelle. Passez de USD à CNY via Plus → Devise d’affichage.
-• Sur iPhone et iPad, passez entre Analyse, Actions, Crypto et Actifs. Vérifiez la devise et les montants convertis.
+• Sur iPhone et iPad, tirez la vue d’ensemble vers le bas. Vérifiez que l’état apparaît à côté du total des actifs puis disparaît.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

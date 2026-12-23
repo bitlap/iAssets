@@ -992,6 +992,8 @@ const Map<String, String> stringsIt = {
   "analysisSourceHelp": "Alcune fonti non sono disponibili o non sono supportate. Un programma mancante non significa nessun dividendo.",
   "analysisUnavailable": "Temporaneamente non disponibile",
   "analysisUnsupported": "Non supportato",
+  'dashboardRefreshing': 'Aggiornamento…',
+  'dashboardLoading': 'Caricamento…',
   "analysisCached": "Dati memorizzati nella cache, aggiornamento non riuscito",
   "analysisRetry": "Riprova",
   "analysisNoEvents": "Nessun evento in questa data",

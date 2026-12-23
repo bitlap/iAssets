@@ -995,6 +995,8 @@ const Map<String, String> stringsUk = {
   "analysisSourceHelp": "Деякі джерела недоступні або не підтримуються. Відсутній графік не означає відсутність дивідендів.",
   "analysisUnavailable": "Тимчасово недоступний",
   "analysisUnsupported": "Не підтримується",
+  'dashboardRefreshing': 'Оновлення…',
+  'dashboardLoading': 'Завантаження…',
   "analysisCached": "Кешовані дані, не вдалося оновити",
   "analysisRetry": "Повторіть спробу",
   "analysisNoEvents": "Немає подій на цю дату",

@@ -1,5 +1,5 @@
 • Verificați că în antet apare doar moneda curentă. Comutați între USD și CNY din Mai multe → Monedă de afișare.
-• Pe iPhone și iPad, comutați între Analiză, Acțiuni, Cripto și Active. Verificați moneda și sumele convertite.
+• Pe iPhone și iPad, trageți prezentarea generală în jos. Verificați că starea apare lângă totalul activelor și dispare la final.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

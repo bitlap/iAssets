@@ -997,6 +997,8 @@ const Map<String, String> stringsRu = {
   "analysisSourceHelp": "Некоторые источники недоступны или не поддерживаются. Отсутствие графика не означает отсутствие дивидендов.",
   "analysisUnavailable": "Временно недоступно",
   "analysisUnsupported": "Не поддерживается",
+  'dashboardRefreshing': 'Обновление…',
+  'dashboardLoading': 'Загрузка…',
   "analysisCached": "Кэшированные данные, не удалось обновить",
   "analysisRetry": "Повторить попытку",
   "analysisNoEvents": "На эту дату нет событий",
