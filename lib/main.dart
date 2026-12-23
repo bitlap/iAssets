@@ -355,7 +355,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           _cryptoRefresh = null;
           _refreshHeader();
         });
-    if (mounted) setState(() => _cryptoRefresh = future);
+    if (mounted) {
+      setState(() {
+        _cryptoRefresh = future;
+      });
+    }
     return future;
   }
 
