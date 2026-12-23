@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/data_load_status.dart';
 import 'package:assets/widgets/stock/stock_portfolio_page.dart';
 import 'package:assets/widgets/dividend/global_dividend_page.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
@@ -72,7 +73,7 @@ void main() {
           );
           if (page == '股票' || page == '资产') {
             expect(find.byType(EmptyStateWidget), findsNothing);
-            expect(find.byType(CircularProgressIndicator), findsOneWidget);
+            expect(find.byType(DataLoadStatus), findsOneWidget);
           }
           await waitForTestCondition(
             tester,

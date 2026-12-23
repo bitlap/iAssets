@@ -1,3 +1,4 @@
+import '../common/data_load_status.dart';
 import '../common/app_popup_menu.dart';
 import '../../config/institution.dart';
 import 'reminder_page.dart';
@@ -309,7 +310,9 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       _load(showOverlay: false),
       if (widget.onRefreshCrypto != null) widget.onRefreshCrypto!(),
     ]);
-    _refreshInFlight = future;
+    setState(() {
+      _refreshInFlight = future;
+    });
     try {
       await future;
       if (mounted && _lastLoadError == null) {
@@ -318,7 +321,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
     } finally {
-      _refreshInFlight = null;
+      if (mounted) setState(() => _refreshInFlight = null);
     }
   }
 
@@ -926,7 +929,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                     onPressed: _load,
                     child: Text(L10n.t('activityRetry')),
                   )
-                : const CircularProgressIndicator.adaptive(),
+                : DataLoadStatus(
+                    phase: _refreshInFlight == null
+                        ? DataLoadPhase.reading
+                        : DataLoadPhase.refreshing,
+                  ),
           ),
         ],
       );
@@ -942,6 +949,11 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
               slivers: [
                 SliverToBoxAdapter(
                   child: AssetHeader(
+                    dataPhase: _refreshInFlight != null
+                        ? DataLoadPhase.refreshing
+                        : _loadInFlight != null
+                        ? DataLoadPhase.reading
+                        : null,
                     usesExchangeRates: _usesExchangeRates,
                     assets: _assets,
                     stocks: widget.stocks,

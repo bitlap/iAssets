@@ -152,11 +152,11 @@ class _DashboardState extends State<_Dashboard>
     padding: compact
         ? EdgeInsets.zero
         : const EdgeInsets.symmetric(vertical: 6),
-    child: Text(
-      t(widget.refreshing ? 'dashboardRefreshing' : 'dashboardLoading'),
-      style: small,
-      maxLines: compact ? 1 : null,
-      overflow: compact ? TextOverflow.ellipsis : null,
+    child: DataLoadStatus(
+      phase: widget.refreshing
+          ? DataLoadPhase.refreshing
+          : DataLoadPhase.reading,
+      inline: compact,
     ),
   );
   static const palette = [
@@ -769,9 +769,15 @@ class _DashboardState extends State<_Dashboard>
         link('analysisAnnual', () => widget.annual(null)),
       ),
       if (widget.incomeLoading && s.total.counted == 0)
-        const SizedBox(
+        SizedBox(
           height: 102,
-          child: Center(child: CircularProgressIndicator.adaptive()),
+          child: Center(
+            child: DataLoadStatus(
+              phase: widget.refreshing
+                  ? DataLoadPhase.refreshing
+                  : DataLoadPhase.reading,
+            ),
+          ),
         )
       else if (widget.incomeError && s.total.counted == 0)
         empty('analysisUnavailable')

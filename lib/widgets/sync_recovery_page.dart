@@ -1,3 +1,4 @@
+import 'common/data_load_status.dart';
 import '../services/serde/closed_position.dart';
 import '../utils/currency_util.dart';
 import '../models/corporate_action.dart';
@@ -874,7 +875,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
         title: Text(L10n.t('syncRecovery'), style: TextStyles.appBarTitle),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: DataLoadStatus())
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [

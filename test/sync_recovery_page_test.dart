@@ -1,3 +1,5 @@
+import 'package:assets/widgets/common/data_load_status.dart';
+
 import 'dart:io';
 
 import 'package:assets/config/institution.dart';
@@ -21,7 +23,7 @@ Future<void> settleStorage(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 10));
     idle =
         IcloudStorage.hasPendingStorageWork ||
-            find.byType(CircularProgressIndicator).evaluate().isNotEmpty
+            find.byType(DataLoadStatus).evaluate().isNotEmpty
         ? 0
         : idle + 1;
   }

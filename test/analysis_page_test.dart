@@ -1407,7 +1407,7 @@ void main() {
     for (var index = 0; index < 4; index++) {
       pager.jumpToPage(index);
       await tester.pumpAndSettle();
-      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.text(L10n.t('dataReading')), findsOneWidget);
       expect(find.byType(EmptyStateWidget), findsNothing);
     }
 
@@ -1416,7 +1416,7 @@ void main() {
     for (var index = 0; index < 4; index++) {
       pager.jumpToPage(index);
       await tester.pumpAndSettle();
-      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.text(L10n.t('dataReading')), findsNothing);
       expect(find.byType(EmptyStateWidget), findsWidgets);
     }
   });

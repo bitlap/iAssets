@@ -1,3 +1,5 @@
+import '../common/data_load_status.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../utils/date_time_util.dart';
@@ -329,7 +331,7 @@ class _ReminderPageState extends State<ReminderPage>
                 ),
               )
             : s == null
-            ? const Center(child: CircularProgressIndicator())
+            ? const Center(child: DataLoadStatus())
             : AbsorbPointer(
                 absorbing: busy,
                 child: ListView(

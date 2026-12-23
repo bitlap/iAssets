@@ -97,7 +97,7 @@ void main() {
     final empty = find.text(L10n.t('cryptoEmpty'));
     expect(empty, findsNothing);
     expect(summary, findsNothing);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text(L10n.t('dataReading')), findsOneWidget);
 
     final firstRefresh = store.refresh();
     await tester.pump();
@@ -105,12 +105,15 @@ void main() {
     expect(empty, findsNothing);
     expect(tester.widget<PortfolioSummaryContent>(summary).amount, '—');
     expect(find.text('Account'), findsOneWidget);
+    expect(find.text(L10n.t('dataReading')), findsWidgets);
+    expect(find.text(L10n.t('dataRefreshing')), findsNothing);
 
     reader.gate!.complete();
     await firstRefresh;
     await tester.pumpAndSettle();
     final loadedAmount = tester.widget<PortfolioSummaryContent>(summary).amount;
     expect(loadedAmount, isNot('—'));
+    expect(find.text(L10n.t('dataReading')), findsNothing);
     final state = tester.state(page);
 
     pager.jumpToPage(2);
@@ -129,9 +132,12 @@ void main() {
       loadedAmount,
     );
     expect(empty, findsNothing);
+    expect(find.text(L10n.t('dataRefreshing')), findsOneWidget);
+    expect(find.text(L10n.t('dataReading')), findsNothing);
     reader.gate!.complete();
     await refresh;
     await tester.pumpAndSettle();
+    expect(find.text(L10n.t('dataRefreshing')), findsNothing);
   });
 
   testWidgets('多账户的可见组件间距不叠加默认行高，卡片内容行间距为一半', (tester) async {

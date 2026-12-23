@@ -63,6 +63,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
   DividendSecurity? _selectedSecurity;
   DividendSecurity? _initialExpansion;
   int _selectionRevision = 0;
+  bool _refreshing = false;
 
   /// 年度贡献进入所选年份的完整股息流水，保留证券和持仓范围。
   void selectSecurity(
@@ -155,9 +156,14 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
   }
 
   Future<void> _handleRefresh() async {
-    if (widget.onRefresh != null) {
-      await widget.onRefresh!();
-      if (mounted) setState(() => _overview = _calculateOverview());
+    final refresh = widget.onRefresh;
+    if (_refreshing || refresh == null) return;
+    setState(() => _refreshing = true);
+    try {
+      await refresh();
+      if (mounted) _overview = _calculateOverview();
+    } finally {
+      if (mounted) setState(() => _refreshing = false);
     }
   }
 
@@ -264,6 +270,7 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
             );
         return PortfolioPanes(
           onRefresh: _handleRefresh,
+          showRefreshStatus: _refreshing,
           slivers: [
             SliverToBoxAdapter(child: header),
             if (items.isEmpty)
