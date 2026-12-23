@@ -412,9 +412,12 @@ class _DetailState extends State<_Detail> {
           if (ctx.mounted) Navigator.pop(ctx, true);
         },
         holdings: widget.history.holdings?.call() ?? const [],
-        onOpen: (price, shares, fee, currency, account) async {
+        onOpen: (price, shares, fee, currency, account, executedAt) async {
+          final savedAt = DateTime.now();
           final record = OperationRecord(
-            date: DateTime.now(),
+            date: savedAt,
+            operationTime: savedAt,
+            executedAt: executedAt,
             type: StockConfig.opBuyType,
             action: TradeAction.open,
             description: 'open ${s.symbol}',

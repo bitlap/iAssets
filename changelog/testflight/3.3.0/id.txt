@@ -1,5 +1,5 @@
-• Isi waktu eksekusi saat menambah atau mengurangi posisi. Jika dikosongkan, pastikan waktu penyimpanan ditampilkan.
-• Pulihkan cadangan lama dan pastikan cadangan baru menyimpan waktu eksekusi. Coba Ubah akun di menu saham.
+• Atur waktu transaksi saat membuka, menambah, atau mengurangi posisi. Periksa tanggal dan waktu dalam riwayat.
+• Pilih Kosongkan dan pastikan kolom tidak bergeser. Jika kosong, riwayat harus menampilkan waktu penyimpanan.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

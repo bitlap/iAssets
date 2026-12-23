@@ -167,7 +167,20 @@ void main() {
       expect(tester.widget<TextField>(inputs.first).controller!.text, isEmpty);
       await tester.enterText(inputs.first, '25');
       await tester.enterText(inputs.at(1), '3');
-      await tester.pump();
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      final executedAt = DateTime(2024, 6, 4, 9, 45);
+      final field = find.byKey(const ValueKey('trade-execution-time'));
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      Navigator.of(tester.element(find.byType(DatePickerDialog)))
+          .pop(DateUtils.dateOnly(executedAt));
+      await tester.pumpAndSettle();
+      Navigator.of(tester.element(find.byType(TimePickerDialog)))
+          .pop(TimeOfDay.fromDateTime(executedAt));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('trade-submit')));
       for (var i = 0; i < 1000 && key.currentState!.stocks.isEmpty; i++) {
         await tester.runAsync(
@@ -182,10 +195,10 @@ void main() {
         wide ? findsOneWidget : findsNothing,
       );
       expect(key.currentState!.stocks.single.shares, 3);
-      expect(
-        key.currentState!.operationRecords['TEST']!.single.action,
-        TradeAction.open,
-      );
+      final reopenedTrade = key.currentState!.operationRecords['TEST']!.single;
+      expect(reopenedTrade.action, TradeAction.open);
+      expect(reopenedTrade.executedAt?.toLocal(), executedAt);
+      expect(reopenedTrade.operationTime, reopenedTrade.date);
       expect(key.currentState!.dividendRecords, isEmpty);
       expect(holdingDividends(), 0);
       expect(key.currentState!.closedPositions.single.id, archived.id);

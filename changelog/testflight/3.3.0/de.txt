@@ -1,5 +1,5 @@
-• Beim Aufstocken oder Reduzieren einer Position die optionale Ausführungszeit angeben. Ohne Eingabe sollte die Speicherzeit angezeigt werden.
-• Ein älteres Backup wiederherstellen und prüfen, ob neue Backups die Ausführungszeit behalten. Konto ändern im Aktienmenü prüfen.
+• Beim Eröffnen, Aufstocken oder Reduzieren einer Position den Transaktionszeitpunkt angeben und Datum und Uhrzeit im Verlauf prüfen.
+• Auswahl löschen und prüfen, ob das Feld an seiner Position bleibt. Ohne Eingabe soll der Speicherzeitpunkt erscheinen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

@@ -132,9 +132,22 @@ void main() {
       expect(tester.widget<AppActionButton>(save).onTap, isNotNull);
       await tester.ensureVisible(save);
       await tester.pump(const Duration(milliseconds: 200));
+      final executedAt = DateTime(2024, 6, 4, 9, 45);
+      final field = find.byKey(const ValueKey('trade-execution-time'));
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      Navigator.of(tester.element(find.byType(DatePickerDialog)))
+          .pop(DateUtils.dateOnly(executedAt));
+      await tester.pumpAndSettle();
+      Navigator.of(tester.element(find.byType(TimePickerDialog)))
+          .pop(TimeOfDay.fromDateTime(executedAt));
+      await tester.pumpAndSettle();
       await tester.tap(save);
       await tester.pumpAndSettle();
       expect(saved, isNotNull);
+      expect(saved!.executedAt, executedAt);
       expect(saved!.imageBytes, isNotNull);
       expect(
         CustomStockImage.decode(base64Encode(saved!.imageBytes!)),

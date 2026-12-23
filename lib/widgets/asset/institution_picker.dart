@@ -67,21 +67,11 @@ class InstitutionField extends StatelessWidget {
     return AppFormFieldGroup(
       label: L10n.t('institutionOptional'),
       helper: trading ? null : L10n.t('institutionHelp'),
-      action: value == null
-          ? null
-          : AppTapSurface(
-              onTap: () => onChanged(null),
-              minimumSize: Size(44, trading ? 22 : 32),
-              child: Align(
-                alignment: AlignmentDirectional.bottomEnd,
-                widthFactor: 1,
-                heightFactor: 1,
-                child: Text(
-                  L10n.t(trading ? 'clearInstitution' : 'institutionRemove'),
-                  style: TextStyles.body13.copyWith(color: AppColors.accent),
-                ),
-              ),
-            ),
+      action: AppFormFieldAction(
+        label: L10n.t(trading ? 'clearInstitution' : 'institutionRemove'),
+        visible: value != null,
+        onTap: value == null ? null : () => onChanged(null),
+      ),
       child: AppTapSurface(
         onTap: () => _pick(context),
         child: InputDecorator(

@@ -1,5 +1,5 @@
-• Introduceți data și ora executării când creșteți sau reduceți o poziție. Dacă lăsați câmpul gol, verificați că apare ora salvării.
-• Restaurați o copie mai veche și verificați că una nouă păstrează ora executării. Încercați Schimbă contul din meniul acțiunii.
+• Introduceți data și ora tranzacției când deschideți, creșteți sau reduceți o poziție. Verificați-le în istoric.
+• Atingeți Șterge selecția și verificați că nu se deplasează câmpul. Câmpul gol trebuie să folosească ora salvării.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

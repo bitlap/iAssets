@@ -574,6 +574,50 @@ void main() {
     expect(asset.name, '备用金');
     expect(asset.balance, 200);
   });
+  testWidgets('账户与资产机构清除后保持标题和输入框间距', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final width in [320.0, 1024.0]) {
+      tester.view.physicalSize = Size(width, 640);
+      for (final trading in [true, false]) {
+        final selection = ValueNotifier<String?>('FUTU');
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: ValueListenableBuilder(
+                valueListenable: selection,
+                builder: (_, value, _) => InstitutionField(
+                  value: value,
+                  recent: const [],
+                  trading: trading,
+                  onChanged: (value) => selection.value = value,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final label = find.text(L10n.t('institutionOptional'));
+        final input = find.byType(InputDecorator);
+        final clear = find
+            .text(L10n.t(trading ? 'clearInstitution' : 'institutionRemove'))
+            .hitTestable();
+        final labelBottom = tester.getRect(label).bottom;
+        final inputTop = tester.getRect(input).top;
+        expect(inputTop - labelBottom, closeTo(AppFormSpacing.label, .01));
+        expect(tester.getRect(clear).bottom, closeTo(labelBottom, .01));
+        await tester.tap(clear);
+        await tester.pumpAndSettle();
+        expect(selection.value, isNull);
+        expect(clear, findsNothing);
+        expect(tester.getRect(label).bottom, closeTo(labelBottom, .01));
+        expect(tester.getRect(input).top, closeTo(inputTop, .01));
+        await tester.pumpWidget(const SizedBox());
+        selection.dispose();
+      }
+    }
+  });
   testWidgets('短资产名后紧跟竖线和银行，剩余空间留在菜单前', (tester) async {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

@@ -1,3 +1,4 @@
+import 'trade_execution_time_field.dart';
 import 'trading_account.dart';
 import '../common/demo_scope.dart';
 import '../../utils/center_toast.dart';
@@ -45,6 +46,7 @@ class TradeEntrySheet extends StatefulWidget {
     double fee,
     String currency,
     String? account,
+    DateTime? executedAt,
   )?
   onOpen;
   final TradeEntryMode mode;
@@ -110,8 +112,6 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       _confirming = false;
   bool get _dividend => widget.mode == TradeEntryMode.dividend;
   bool get _sell => widget.mode == TradeEntryMode.reduce;
-  bool get _canSetExecutionTime =>
-      _sell || widget.mode == TradeEntryMode.add || widget.onTrade != null;
   double? get _p => CurrencyUtil.parseInput(_price.text);
   double? get _q => CurrencyUtil.parseInput(_shares.text);
   double? get _actualReceived => _received.text.trim().isEmpty
@@ -326,72 +326,6 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     }
   }
 
-  Future<void> _selectExecutionTime() async {
-    FocusScope.of(context).unfocus();
-    final initial = _executedAt?.toLocal() ?? DateTime.now();
-    final date = await showDatePickerDialog(context, initialDate: initial);
-    if (!mounted || date == null) return;
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(initial),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context)
-            .copyWith(alwaysUse24HourFormat: AppDateTime.uses24HourFormat),
-        child: child!,
-      ),
-    );
-    if (!mounted || time == null) return;
-    setState(() {
-      _executedAt = DateTime(
-        date.year,
-        date.month,
-        date.day,
-        time.hour,
-        time.minute,
-      );
-    });
-  }
-
-  Widget _executionTimeField() {
-    final value = _executedAt;
-    return AppFormFieldGroup(
-      label: L10n.t('entryExecutionTimeOptional'),
-      child: InkWell(
-        key: const ValueKey('trade-execution-time'),
-        borderRadius: BorderRadius.circular(16),
-        onTap: _saving ? null : _selectExecutionTime,
-        child: InputDecorator(
-          decoration: appInputDecoration().copyWith(
-            suffixIcon: value == null
-                ? Icon(
-                    Icons.event_outlined,
-                    size: 20,
-                    color: AppColors.textSecondary,
-                  )
-                : IconButton(
-                    key: const ValueKey('trade-clear-execution-time'),
-                    tooltip: L10n.t('clearInstitution'),
-                    onPressed: _saving
-                        ? null
-                        : () => setState(() => _executedAt = null),
-                    icon: Icon(
-                      Icons.close,
-                      size: 20,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-          ),
-          child: Text(
-            value == null
-                ? L10n.t('entryExecutionTimePlaceholder')
-                : AppDateTime.timestamp(value),
-            style: value == null ? TextStyles.body13Grey : TextStyles.inputText,
-          ),
-        ),
-      ),
-    );
-  }
-
   Future<void> _submit() async {
     if (_saving || !_canSave) return;
     setState(() => _submitted = true);
@@ -442,7 +376,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
         );
       } else {
         if (widget.onOpen != null) {
-          await widget.onOpen!(_p!, _q!, _f!, _currency, _account);
+          await widget.onOpen!(_p!, _q!, _f!, _currency, _account, _executedAt);
         } else {
           await widget.onTrade?.call(_p!, _q!, _f!, _currency, _executedAt);
         }
@@ -458,15 +392,6 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       }
     }
   }
-
-  ButtonStyle get _inlineActionStyle => TextButton.styleFrom(
-    // 行内操作随文字增高，不用按钮最小高度把字段标题上方撑空。
-    padding: EdgeInsets.zero,
-    minimumSize: const Size(44, 0),
-    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-    alignment: AlignmentDirectional.bottomEnd,
-    foregroundColor: AppColors.accent,
-  );
 
   String _money(double value) => CurrencyUtil.formatMoney(value, _currency);
   @override
@@ -502,11 +427,12 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    StockEntryHeader(stock: widget.stock),
+                    const SizedBox(height: AppFormSpacing.field),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: AppFormSpacing.field,
+                      spacing: AppFormSpacing.inputField,
                       children: [
-                        StockEntryHeader(stock: widget.stock),
                         if (widget.mode == TradeEntryMode.open)
                           TradingAccountField(
                             value: _account,
@@ -563,22 +489,11 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                       (widget.stock.isCustom ||
                                           widget.stock.secid.isEmpty))
                               ? null
-                              : Tooltip(
-                                  message: _referenceLabel,
-                                  child: TextButton(
-                                    key: const ValueKey(
-                                      'trade-reference-price',
-                                    ),
-                                    onPressed: _useReference,
-                                    style: _inlineActionStyle,
-                                    child: Text(
-                                      L10n.t('entryReferencePrice'),
-                                      textAlign: TextAlign.end,
-                                      style: TextStyles.body13.copyWith(
-                                        color: AppColors.accent,
-                                      ),
-                                    ),
-                                  ),
+                              : AppFormFieldAction(
+                                  key: const ValueKey('trade-reference-price'),
+                                  label: L10n.t('entryReferencePrice'),
+                                  tooltip: _referenceLabel,
+                                  onTap: _useReference,
                                 ),
                           child: widget.canSelectCurrency
                               ? Row(
@@ -607,19 +522,13 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                               ? StockConfig.searchShares
                               : StockConfig.editAddSharesLabel,
                           action: _sell
-                              ? TextButton(
+                              ? AppFormFieldAction(
                                   key: const ValueKey('trade-sell-all'),
-                                  onPressed: () =>
+                                  label: L10n.t('entrySellAll'),
+                                  onTap: () =>
                                       _shares.text = CurrencyUtil.formatInput(
                                         widget.stock.shares,
                                       ),
-                                  style: _inlineActionStyle,
-                                  child: Text(
-                                    L10n.t('entrySellAll'),
-                                    style: TextStyles.body13.copyWith(
-                                      color: AppColors.accent,
-                                    ),
-                                  ),
                                 )
                               : null,
                           helper: _dividend
@@ -671,21 +580,26 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                   hintText: StockConfig.editFeePlaceholder,
                                 ),
                         ),
-                        if (_canSetExecutionTime) _executionTimeField(),
+                        if (!_dividend)
+                          TradeExecutionTimeField(
+                            value: _executedAt,
+                            onChanged: _saving
+                                ? null
+                                : (value) =>
+                                      setState(() => _executedAt = value),
+                          ),
+                        if (_dividend)
+                          AppFormFieldGroup(
+                            label: L10n.t('dividendReceivedAmount'),
+                            helper: L10n.t('dividendReceivedHint'),
+                            child: AppNumberField(
+                              key: const ValueKey('dividend-received-amount'),
+                              controller: _received,
+                              hintText: L10n.t('dividendReceivedAmount'),
+                            ),
+                          ),
                       ],
                     ),
-                    if (_dividend) ...[
-                      const SizedBox(height: AppFormSpacing.field),
-                      AppFormFieldGroup(
-                        label: L10n.t('dividendReceivedAmount'),
-                        helper: L10n.t('dividendReceivedHint'),
-                        child: AppNumberField(
-                          key: const ValueKey('dividend-received-amount'),
-                          controller: _received,
-                          hintText: L10n.t('dividendReceivedAmount'),
-                        ),
-                      ),
-                    ],
                     if (!(_dividend && widget.dividend != null))
                       const SizedBox(height: AppFormSpacing.section),
                     if (_dividend && widget.dividend != null)

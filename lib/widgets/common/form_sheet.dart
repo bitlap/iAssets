@@ -9,6 +9,7 @@ import 'app_colors.dart';
 import 'operation_feedback_anchor.dart';
 import 'app_borders.dart';
 import 'app_ui.dart';
+import 'app_tap_surface.dart';
 import 'dialog_utils.dart';
 import 'app_button_style.dart';
 
@@ -175,6 +176,7 @@ class AppFormSpacing {
   AppFormSpacing._();
   static const double label = 6;
   static const double field = 16;
+  static const double inputField = 12;
   static const double section = 20;
   static const double inset = 20;
   static const double action = 12;
@@ -207,33 +209,94 @@ class AppFormFieldGroup extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      if (action == null)
-        Text(label, style: TextStyles.body13Grey)
-      else
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(child: Text(label, style: TextStyles.body13Grey)),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: action!,
+  Widget build(BuildContext context) {
+    // 文字操作的点击区覆盖标题下方的间距，无需在输入框前再加一次。
+    final inlineAction = action is AppFormFieldAction;
+    final title = Text(label, style: TextStyles.body13Grey);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (action == null)
+          title
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    bottom: inlineAction ? AppFormSpacing.label : 0,
+                  ),
+                  child: title,
+                ),
               ),
-            ),
-          ],
-        ),
-      const SizedBox(height: AppFormSpacing.label),
-      child,
-      if (helper != null) ...[
-        const SizedBox(height: AppFormSpacing.label),
-        Text(helper!, style: TextStyles.caption),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: action!,
+                ),
+              ),
+            ],
+          ),
+        if (!inlineAction) const SizedBox(height: AppFormSpacing.label),
+        child,
+        if (helper != null) ...[
+          const SizedBox(height: AppFormSpacing.label),
+          Text(helper!, style: TextStyles.caption),
+        ],
       ],
-    ],
-  );
+    );
+  }
+}
+
+/// 表单字段标题右侧的文字操作。
+class AppFormFieldAction extends StatelessWidget {
+  const AppFormFieldAction({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.visible = true,
+    this.tooltip,
+  });
+
+  final String label;
+  final VoidCallback? onTap;
+  final bool visible;
+  final String? tooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    final button = AppTapSurface(
+      onTap: onTap,
+      minimumSize: const Size(44, 0),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: AppFormSpacing.label),
+        child: Align(
+          alignment: AlignmentDirectional.bottomEnd,
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Text(
+            label,
+            textAlign: TextAlign.end,
+            style: TextStyles.body13Grey.copyWith(
+              color: onTap == null ? AppColors.textSecondary : AppColors.accent,
+            ),
+          ),
+        ),
+      ),
+    );
+    return Visibility(
+      visible: visible,
+      // 清除后保持标题行高度，输入框与相邻字段不会跳动。
+      maintainState: true,
+      maintainAnimation: true,
+      maintainSize: true,
+      child: tooltip == null
+          ? button
+          : Tooltip(message: tooltip!, child: button),
+    );
+  }
 }
 
 /// 内容自然展开，仅以可用窗口的九成为上限，不预占空白高度。

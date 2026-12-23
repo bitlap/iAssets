@@ -1,5 +1,5 @@
-• Vul bij het vergroten of verkleinen van een positie de uitvoeringstijd in. Controleer of bij een leeg veld de opslagtijd verschijnt.
-• Herstel een oudere back-up en controleer of een nieuwe de uitvoeringstijd behoudt. Test Rekening wijzigen in het aandelenmenu.
+• Stel het tijdstip van de transactie in bij het openen, vergroten of verkleinen van een positie. Controleer datum en tijd in de geschiedenis.
+• Tik op Wissen en controleer dat het veld op zijn plek blijft. Zonder invoer hoort de opslagtijd te verschijnen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

@@ -1,3 +1,5 @@
+import 'package:assets/config/stock_config.dart';
+import 'package:assets/widgets/common/app_ui.dart';
 import 'package:assets/widgets/common/app_glass.dart';
 
 import 'support/material_finders.dart';
@@ -235,7 +237,7 @@ void main() {
               );
               expect(
                 sharesLabel.top - before.bottom,
-                closeTo(AppFormSpacing.field, 1),
+                closeTo(AppFormSpacing.inputField, 1),
               );
             }
             final save = tester.getRect(
@@ -408,7 +410,10 @@ void main() {
         ]) {
           final before = tester.getRect(find.byKey(ValueKey(pair.$1)));
           final after = tester.getRect(find.byKey(ValueKey(pair.$2)));
-          expect(after.top - before.bottom, closeTo(AppFormSpacing.field, .01));
+          expect(
+            after.top - before.bottom,
+            closeTo(AppFormSpacing.inputField, .01),
+          );
         }
         for (final key in [
           'trade-price-group',
@@ -447,6 +452,16 @@ void main() {
           priceInput.top - referenceLabel.bottom,
           closeTo(AppFormSpacing.label, .01),
         );
+        final priceLabel = tester.getRect(find.text(StockConfig.editPriceHint));
+        expect(referenceLabel.top, closeTo(priceLabel.top, .01));
+        final referenceText = tester.widget<Text>(
+          find.descendant(
+            of: reference,
+            matching: find.text(L10n.t('entryReferencePrice')),
+          ),
+        );
+        expect(referenceText.style?.height, TextStyles.body13Grey.height);
+        expect(referenceText.style?.fontSize, TextStyles.body13Grey.fontSize);
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pumpAndSettle();
@@ -641,7 +656,7 @@ void main() {
     testWidgets('增减仓选填成交时刻并保留保存时刻（加仓=$isAdd）', (tester) async {
       L10n.applyLanguage('en');
       tester.view.devicePixelRatio = 1;
-      tester.view.physicalSize = const Size(430, 950);
+      tester.view.physicalSize = Size(isAdd ? 430 : 1024, 950);
       addTearDown(tester.view.reset);
       final position = stock(shares: 10);
       OperationRecord? saved;
@@ -657,15 +672,30 @@ void main() {
       );
       await tester.pumpAndSettle();
       final selector = find.byKey(const ValueKey('trade-execution-time'));
-      final clear = find.byKey(const ValueKey('trade-clear-execution-time'));
+      final clear = find
+          .byKey(const ValueKey('trade-clear-execution-time'))
+          .hitTestable();
       final save = find.byKey(const ValueKey('trade-submit'));
-      expect(find.text('Execution time (optional)'), findsOneWidget);
+      expect(find.text('Trade time (optional)'), findsOneWidget);
       expect(find.text('Leave blank to use save time'), findsOneWidget);
       expect(clear, findsNothing);
       await tester.enterText(find.byType(TextField).at(1), '2');
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
       await tester.ensureVisible(selector);
+      final heading = find.text('Trade time (optional)');
+      final timeGroup = find.ancestor(
+        of: selector,
+        matching: find.byType(AppFormFieldGroup),
+      );
+      final fee = find.byKey(const ValueKey('trade-fee-group'));
+      double inputOffset() =>
+          tester.getRect(selector).top - tester.getRect(fee).bottom;
+      final emptyOffset = inputOffset();
+      expect(
+        tester.getRect(timeGroup).top - tester.getRect(fee).bottom,
+        closeTo(AppFormSpacing.inputField, .01),
+      );
       await tester.tap(selector);
       await tester.pumpAndSettle();
       tester
@@ -682,11 +712,26 @@ void main() {
       final executedAt = DateTime(2024, 6, 4, 9, 45);
       expect(find.text(AppDateTime.timestamp(executedAt)), findsOneWidget);
       expect(clear, findsOneWidget);
+      expect(
+        find.descendant(of: clear, matching: find.text('Clear')),
+        findsOneWidget,
+      );
+      expect(inputOffset(), closeTo(emptyOffset, .01));
+      expect(
+        tester.getRect(selector).top - tester.getRect(heading).bottom,
+        closeTo(AppFormSpacing.label, .01),
+      );
+      expect(
+        tester.getRect(find.text('Clear').hitTestable()).bottom,
+        closeTo(tester.getRect(heading).bottom, .01),
+      );
       if (!isAdd) {
         await tester.tap(clear);
         await tester.pumpAndSettle();
         expect(find.text(AppDateTime.timestamp(executedAt)), findsNothing);
         expect(find.text('Leave blank to use save time'), findsOneWidget);
+        expect(clear, findsNothing);
+        expect(inputOffset(), closeTo(emptyOffset, .01));
       }
       final beforeSave = DateTime.now();
       await tester.tap(save);
