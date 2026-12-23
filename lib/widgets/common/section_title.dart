@@ -47,7 +47,8 @@ class SectionTitle extends StatelessWidget {
 class AnimatedHomeHeader extends StatelessWidget {
   final VoidCallback? onExitDemo;
   final double page;
-  final Widget currencyAction;
+  final String currency;
+  final ValueChanged<BuildContext> onSelectCurrency;
   final String? analysisTitle;
   final DateTime? analysisUpdatedAt;
   final String stockTitle;
@@ -65,7 +66,8 @@ class AnimatedHomeHeader extends StatelessWidget {
     this.onExitDemo,
     required this.page,
     this.analysisTitle,
-    required this.currencyAction,
+    required this.currency,
+    required this.onSelectCurrency,
     this.analysisUpdatedAt,
     required this.stockTitle,
     this.stockUpdatedAt,
@@ -134,11 +136,26 @@ class AnimatedHomeHeader extends StatelessWidget {
           // 三字母币种在窄屏大字号下按可用宽度缩放，保留标题和菜单的空间。
           ConstrainedBox(
             constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width * .24,
+              maxWidth: MediaQuery.sizeOf(context).width * .17,
             ),
-            child: currencyAction,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                currency,
+                style: TextStyles.body13.copyWith(
+                  color: AppColors.headerAction,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
           ),
-          SizedBox(width: demo ? 8 : 1),
+          const SizedBox(width: 8),
+          _HomeActionsMenu(
+            onSelectCurrency: onSelectCurrency,
+            onBackup: demo ? null : onBackup,
+            onSettings: demo ? null : onSettings,
+            onPrivacy: demo ? null : onPrivacy,
+          ),
           if (compactDemo)
             IconButton(
               tooltip: L10n.t('demoExit'),
@@ -161,12 +178,6 @@ class AnimatedHomeHeader extends StatelessWidget {
                   ),
                 ),
               ),
-            )
-          else
-            _HomeActionsMenu(
-              onBackup: onBackup,
-              onSettings: onSettings,
-              onPrivacy: onPrivacy,
             ),
         ],
       ),
@@ -345,7 +356,7 @@ class _HeaderTitle extends StatelessWidget {
   );
 }
 
-enum _HomeAction { backup, privacy, settings }
+enum _HomeAction { currency, backup, privacy, settings }
 
 /// 首页快捷入口统一收进玻璃下拉菜单，保留键盘、返回和主题行为。
 class _HomeActionsMenu extends StatelessWidget {
@@ -353,7 +364,14 @@ class _HomeActionsMenu extends StatelessWidget {
   final VoidCallback? onPrivacy;
   final VoidCallback? onSettings;
 
-  const _HomeActionsMenu({this.onBackup, this.onPrivacy, this.onSettings});
+  final ValueChanged<BuildContext>? onSelectCurrency;
+
+  const _HomeActionsMenu({
+    this.onBackup,
+    this.onPrivacy,
+    this.onSettings,
+    this.onSelectCurrency,
+  });
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
@@ -364,6 +382,13 @@ class _HomeActionsMenu extends StatelessWidget {
         320.0,
       );
       final actions = [
+        if (onSelectCurrency != null)
+          (
+            _HomeAction.currency,
+            Icons.currency_exchange_rounded,
+            L10n.t('homeMenuDisplayCurrency'),
+            () => onSelectCurrency!(context),
+          ),
         if (onBackup != null)
           (
             _HomeAction.backup,

@@ -1,5 +1,5 @@
-• Switch between light and dark themes. Check the glass appearance of navigation, currency and filters, menus and forms, and confirm amounts and input text remain readable.
-• On phone and tablet, open menus, enter an amount and save. Check portrait, landscape, large text, keyboard avoidance and safe areas.
+• Check that the header shows only the current currency. Switch between USD and CNY using More → Display currency.
+• On iPhone and iPad, switch between Analysis, Stocks, Crypto and Assets. Verify the currency and converted amounts.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

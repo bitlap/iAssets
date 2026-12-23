@@ -50,7 +50,7 @@ BoxConstraints _currencyMenuConstraints(BuildContext context) => BoxConstraints(
   maxHeight: MediaQuery.sizeOf(context).height * .45,
 );
 
-/// 优先从货币按钮下方展开，返回和点击遮罩均只关闭菜单。
+/// 优先从触发按钮下方展开，返回和点击遮罩均只关闭菜单。
 class CurrencySelector {
   static Future<void> show({
     required BuildContext context,
@@ -68,7 +68,7 @@ class CurrencySelector {
   }
 }
 
-/// 首页与使用引导共用的玻璃币种入口，保留至少 44 点的点击范围。
+/// 独立的玻璃币种入口，保留至少 44 点的点击范围。
 class CurrencySelectorButton extends StatelessWidget {
   final String currency;
   final ValueChanged<BuildContext> onTap;

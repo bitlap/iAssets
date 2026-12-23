@@ -1,5 +1,5 @@
-• Chuyển giữa giao diện sáng và tối. Kiểm tra hiệu ứng kính của điều hướng, tiền tệ và bộ lọc, menu và biểu mẫu, cùng độ rõ của số tiền và nội dung nhập.
-• Trên điện thoại và máy tính bảng, mở menu, nhập số tiền rồi lưu. Kiểm tra hai hướng màn hình, chữ lớn, khoảng tránh bàn phím và vùng an toàn.
+• Kiểm tra phần đầu chỉ hiển thị tiền tệ hiện tại. Đổi giữa USD và CNY qua Thêm → Tiền tệ hiển thị.
+• Trên iPhone và iPad, chuyển giữa Phân tích, Cổ phiếu, Tiền mã hóa và Tài sản. Kiểm tra tiền tệ và số tiền quy đổi.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

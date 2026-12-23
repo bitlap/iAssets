@@ -203,6 +203,7 @@ const Map<String, String> stringsDa = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Visningsvaluta',
   'homeMenuSettings': 'Systemindstillinger',
   'homeMenuImportExport': 'Importér og eksportér',
   "settingsTitle": "Indstillinger",

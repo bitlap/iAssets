@@ -3,7 +3,6 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/common/app_theme.dart';
-import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/common/section_title.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
@@ -14,10 +13,8 @@ AnimatedHomeHeader header({double page = 0, ValueChanged<String>? selected}) =>
     AnimatedHomeHeader(
       page: page,
       analysisTitle: L10n.t('analysisTitle'),
-      currencyAction: CurrencySelectorButton(
-        currency: 'USD',
-        onTap: (_) => selected?.call('currency'),
-      ),
+      currency: 'USD',
+      onSelectCurrency: (_) => selected?.call('currency'),
       stockTitle: L10n.t('homeTitle'),
       stockUpdatedAt: DateTime(2026, 12, 9, 21, 30),
       cryptoTitle: L10n.t('cryptoTitle'),
@@ -86,7 +83,7 @@ void main() {
     expect(tester.getTopLeft(summary), top);
   });
 
-  testWidgets('分析页窄屏大字体使用浮层，菜单和币种边缘仍可点击', (tester) async {
+  testWidgets('分析页窄屏大字体使用浮层，币种通过更多菜单切换', (tester) async {
     L10n.applyLanguage('zh');
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(320, 700);
@@ -110,15 +107,16 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.textContaining('最近更新'), findsNothing);
-    final currency = find.byType(CurrencySelectorButton);
-    expect(tester.getSize(currency).shortestSide, greaterThanOrEqualTo(44));
-    await tester.tapAt(tester.getTopLeft(currency) + const Offset(5, 3));
+    await tester.tapAt(tester.getCenter(find.text('USD')));
     await tester.pumpAndSettle();
-    expect(taps, ['currency']);
+    expect(taps, isEmpty);
     final menu = find.byKey(const ValueKey('home-actions-menu'));
     await tester.tapAt(tester.getTopLeft(menu) + const Offset(7, 5));
     await tester.pumpAndSettle();
     expect(find.text('系统设置'), findsOneWidget);
+    await tester.tap(find.text('显示币种'));
+    await tester.pumpAndSettle();
+    expect(taps, ['currency']);
     expect(tester.takeException(), isNull);
   });
 
@@ -151,13 +149,11 @@ void main() {
             expect(title.topLeft, titlePosition.topLeft);
             expect(title.height, closeTo(titlePosition.height, .01));
             final menu = find.byKey(const ValueKey('home-actions-menu'));
-            final currency = tester.getRect(
-              find.byType(CurrencySelectorButton),
-            );
+            final currency = tester.getRect(find.text('USD'));
             currencyPosition ??= currency;
             expect(currency, currencyPosition);
-            expect(currency.height, greaterThanOrEqualTo(44));
-            expect(currency.right, closeTo(tester.getRect(menu).left - 1, .01));
+            expect(currency.right, closeTo(tester.getRect(menu).left - 8, .01));
+            expect(find.byIcon(Icons.arrow_drop_down), findsNothing);
             expect(currency.center.dy, closeTo(tester.getCenter(menu).dy, .01));
             menuPosition ??= tester.getTopLeft(menu);
             expect(tester.getTopLeft(menu), menuPosition);
@@ -189,6 +185,7 @@ void main() {
       );
       final menu = find.byKey(const ValueKey('home-actions-menu'));
       for (final item in [
+        ('显示币种', 'currency', Icons.currency_exchange_rounded),
         ('导入导出', 'backup', Icons.import_export),
         ('系统设置', 'settings', Icons.settings_outlined),
         ('隐藏金额', 'privacy', Icons.shield_outlined),
@@ -201,16 +198,12 @@ void main() {
         expect(find.byIcon(item.$3), findsOneWidget);
         final option = find.byWidgetPredicate((w) => w is PopupMenuItem).first;
         final bounds = tester.getRect(option);
-        final iconBounds = tester.getRect(find.byIcon(Icons.import_export));
-        final textBounds = tester.getRect(find.text('导入导出'));
+        final iconBounds = tester.getRect(
+          find.byIcon(Icons.currency_exchange_rounded),
+        );
+        final textBounds = tester.getRect(find.text('显示币种'));
         expect(iconBounds.left - bounds.left, closeTo(12, .01));
         expect(bounds.right - textBounds.right, closeTo(12, 1));
-        expect(
-          tester
-              .getSize(find.byWidgetPredicate((w) => w is PopupMenuItem).first)
-              .width,
-          lessThanOrEqualTo(113),
-        );
         await tester.tap(find.text(item.$1));
         await tester.pumpAndSettle();
         expect(selections, hasLength(count + 1));
@@ -271,6 +264,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('home-actions-menu')));
       await tester.pumpAndSettle();
+      expect(
+        find.text(L10n.t('homeMenuDisplayCurrency')),
+        findsOneWidget,
+        reason: language,
+      );
       for (final key in [
         'homeMenuImportExport',
         'privacyHideAmounts',

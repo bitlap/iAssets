@@ -202,6 +202,7 @@ const Map<String, String> stringsUk = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Валюта відображення',
   'homeMenuSettings': 'Системні налаштування',
   'homeMenuImportExport': 'Імпорт і експорт',
   "settingsTitle": "Налаштування",

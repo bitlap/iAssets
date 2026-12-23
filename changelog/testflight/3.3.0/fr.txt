@@ -1,5 +1,5 @@
-• Alternez les thèmes clair et sombre. Vérifiez l’effet de verre de la navigation, des devises et filtres, des menus et formulaires, ainsi que la lisibilité des montants et saisies.
-• Sur téléphone et tablette, ouvrez les menus, saisissez un montant et enregistrez. Vérifiez les deux orientations, les grands caractères, le clavier et les zones de sécurité.
+• Vérifiez que l’en-tête affiche uniquement la devise actuelle. Passez de USD à CNY via Plus → Devise d’affichage.
+• Sur iPhone et iPad, passez entre Analyse, Actions, Crypto et Actifs. Vérifiez la devise et les montants convertis.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

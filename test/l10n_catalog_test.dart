@@ -1,6 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
-import 'package:assets/widgets/common/currency_selector.dart';
 
 import 'dart:io';
 
@@ -376,10 +375,8 @@ void main() {
               child: Column(
                 children: [
                   AnimatedHomeHeader(
-                    currencyAction: CurrencySelectorButton(
-                      currency: 'USD',
-                      onTap: (_) {},
-                    ),
+                    currency: 'USD',
+                    onSelectCurrency: (_) {},
                     page: 0,
                     stockTitle: L10n.t('homeTitle'),
                     cryptoTitle: L10n.t('cryptoTitle'),

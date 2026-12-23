@@ -10,7 +10,6 @@ import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/confirm_delete_dialog.dart';
-import 'package:assets/widgets/common/currency_selector.dart';
 import 'package:assets/widgets/common/demo_scope.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
@@ -136,7 +135,9 @@ void main() {
             await settle();
             await capture('$stage-$theme-home-$page');
           }
-          await tester.tap(find.byType(CurrencySelectorButton));
+          await tester.tap(find.byKey(const ValueKey('home-actions-menu')));
+          await settle();
+          await tester.tap(find.text('显示币种'));
           await settle();
           await capture('$stage-$theme-currency');
           final root = tester.element(find.byType(FloatingBottomBar));

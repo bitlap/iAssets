@@ -1,5 +1,5 @@
-• Alterne entre os temas claro e escuro. Verifique o efeito de vidro na navegação, moeda e filtros, menus e formulários e a legibilidade dos valores e textos inseridos.
-• No celular e tablet, abra menus, insira um valor e salve. Verifique ambas as orientações, texto grande, espaço para o teclado e áreas seguras.
+• Confira se o cabeçalho exibe apenas a moeda atual. Alterne entre USD e CNY em Mais → Moeda de exibição.
+• No iPhone e no iPad, alterne entre Análise, Ações, Cripto e Ativos. Confira a moeda e os valores convertidos.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

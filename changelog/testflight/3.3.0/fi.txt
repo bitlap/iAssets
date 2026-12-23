@@ -1,5 +1,5 @@
-• Vaihda vaalean ja tumman teeman välillä. Tarkista navigoinnin, valuutan ja suodattimien, valikoiden ja lomakkeiden lasitehoste sekä summien ja tekstin luettavuus.
-• Avaa puhelimella ja tabletilla valikoita, syötä summa ja tallenna. Tarkista pysty- ja vaakanäkymä, suuri teksti, näppäimistön väistäminen ja turvalliset näyttöalueet.
+• Tarkista, että ylätunnisteessa näkyy vain nykyinen valuutta. Vaihda USD:n ja CNY:n välillä kohdassa Lisää → Näyttövaluutta.
+• Vaihda iPhonella ja iPadilla analyysin, osakkeiden, kryptojen ja varojen välillä. Tarkista valuutta ja muunnetut summat.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

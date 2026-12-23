@@ -202,6 +202,7 @@ const Map<String, String> stringsDe = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Anzeigewährung',
   'homeMenuSettings': 'Systemeinstellungen',
   'homeMenuImportExport': 'Import und Export',
   "settingsTitle": "Einstellungen",

@@ -1,5 +1,5 @@
-• Przełącz jasny i ciemny motyw. Sprawdź szklany efekt nawigacji, waluty i filtrów, menu oraz formularzy i czytelność kwot i wpisywanego tekstu.
-• Na telefonie i tablecie otwórz menu, wpisz kwotę i zapisz. Sprawdź obie orientacje, duży tekst, odstęp od klawiatury i bezpieczne obszary ekranu.
+• Sprawdź, czy u góry jest tylko bieżąca waluta. Przełącz USD i CNY przez Więcej → Waluta wyświetlania.
+• Na iPhonie i iPadzie przełączaj analizę, akcje, kryptowaluty i aktywa. Sprawdź walutę i przeliczone kwoty.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

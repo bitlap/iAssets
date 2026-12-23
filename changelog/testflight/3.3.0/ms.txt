@@ -1,5 +1,5 @@
-• Tukar antara tema cerah dan gelap. Semak kesan kaca pada navigasi, mata wang dan penapis, menu serta borang, dan pastikan amaun serta teks input jelas.
-• Pada telefon dan tablet, buka menu, masukkan amaun dan simpan. Semak orientasi potret dan landskap, teks besar, jarak papan kekunci serta kawasan selamat.
+• Pastikan bahagian atas hanya menunjukkan mata wang semasa. Tukar antara USD dengan CNY melalui Lagi → Mata wang paparan.
+• Pada iPhone dan iPad, beralih antara Analisis, Saham, Kripto dan Aset. Semak mata wang serta jumlah yang ditukar.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 
