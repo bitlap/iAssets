@@ -86,6 +86,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
 
   Future<void> _load({bool notify = false, bool useSnapshot = false}) async {
     final generation = ++_generation;
+    if (_failed && _records.isEmpty) setState(() => _loading = true);
     try {
       // 筛选也包含尚无变更记录的现有资产，查看记录不触发自动转存。
       final demo = DemoScope.read(context);
@@ -287,7 +288,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                 hasScrollBody: false,
                 child: Center(child: CircularProgressIndicator()),
               )
-            else if (_failed)
+            else if (_failed && visible.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
                 child: Center(
@@ -305,6 +306,15 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
                 ),
               )
             else ...[
+              if (_failed)
+                SliverToBoxAdapter(
+                  child: Center(
+                    child: TextButton(
+                      onPressed: () => _load(notify: true),
+                      child: Text(L10n.t('activityRetry')),
+                    ),
+                  ),
+                ),
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 sliver: SliverList.builder(

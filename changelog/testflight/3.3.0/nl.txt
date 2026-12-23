@@ -1,5 +1,5 @@
-• Wissel tussen Overzicht, Aandelen en Crypto. Controleer de laadindicator bij het eerste bezoek en of geladen gegevens zichtbaar blijven bij terugkeer.
-• Klap de winst- en verliesgrafiek voor aandelen uit. Controleer de datums aan beide uiteinden en de begin- en eindtijd bij Vandaag.
+• Start de app opnieuw en controleer het laden en herstellen van gegevens in Overzicht, Aandelen, Crypto en Activa.
+• Vernieuw online en offline. Controleer of dagelijkse vermogenswijzigingen en aandelenwinst of -verlies alleen punten toevoegen na een geslaagde vernieuwing.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

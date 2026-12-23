@@ -1,5 +1,5 @@
-• Bytt mellom Oversikt, Aksjer og Krypto. Sjekk indikatoren ved første innlasting og at innlastede data fortsatt vises når du går tilbake.
-• Utvid grafen for gevinst og tap på aksjer, og sjekk datoene i begge ender og start- og sluttidene i I dag-visningen.
+• Start appen på nytt og kontroller lasting og gjenoppretting av data i Oversikt, Aksjer, Krypto og Eiendeler.
+• Oppdater med og uten nett. Kontroller at daglige verdiendringer og aksjegevinst eller -tap bare legger til punkter etter en vellykket oppdatering.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

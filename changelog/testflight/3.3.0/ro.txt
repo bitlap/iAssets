@@ -1,5 +1,5 @@
-• Comutați între Prezentare generală, Acțiuni și Cripto. Verificați indicatorul la prima încărcare și dacă datele încărcate rămân vizibile la revenire.
-• Extindeți graficul de profit și pierdere pentru acțiuni. Verificați datele de la ambele capete și orele de început și sfârșit din vizualizarea Azi.
+• Redeschideți aplicația și verificați încărcarea și restaurarea datelor în prezentarea generală, acțiuni, cripto și active.
+• Actualizați online și offline. Verificați că variațiile zilnice ale activelor și profitul sau pierderea din acțiuni adaugă puncte numai după actualizarea reușită.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

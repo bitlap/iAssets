@@ -7,6 +7,8 @@ import 'package:flutter/rendering.dart';
 import 'dart:io';
 
 import 'package:assets/services/crypto/crypto_store.dart';
+import 'package:assets/services/settings_service.dart';
+import 'package:assets/services/icloud_storage.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
@@ -22,6 +24,8 @@ void main() {
   late Directory storage;
   setUpAll(() async {
     storage = await initializeTestStorage();
+    await SettingsService.setSyncSettings(false);
+    await IcloudStorage.loadAssets(renewDeposits: false);
     await setTestPro();
   });
   tearDownAll(() => storage.deleteSync(recursive: true));
@@ -66,17 +70,15 @@ void main() {
               ),
             ),
           );
-          if (page == '股票') {
+          if (page == '股票' || page == '资产') {
             expect(find.byType(EmptyStateWidget), findsNothing);
             expect(find.byType(CircularProgressIndicator), findsOneWidget);
           }
-          for (var i = 0; i < 1000; i++) {
-            await tester.runAsync(
-              () => Future<void>.delayed(const Duration(milliseconds: 1)),
-            );
-            await tester.pump();
-            if (find.byType(EmptyStateWidget).evaluate().isNotEmpty) break;
-          }
+          await waitForTestCondition(
+            tester,
+            () => find.byType(EmptyStateWidget).evaluate().isNotEmpty,
+            description: '$page 完成读取后显示空状态',
+          );
           // 排空事务后再验证，避免旧测试留下锁等待。
           await drainTestStorage(tester);
           expect(find.byType(EmptyStateWidget), findsOneWidget);

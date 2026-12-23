@@ -207,6 +207,18 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   late final _demo = DemoScope.read(context);
   late final CryptoStore _crypto = _demo?.crypto ?? CryptoStore.instance;
   bool get _showCrypto => _demo != null || ProService.instance.isPro;
+  bool get _dashboardLoading {
+    if (_stockKey.currentState?.portfolioReady == null) return true;
+    if (_demo == null && ProService.instance.loading) return true;
+    if (!_showCrypto || _crypto.storageError != null) return false;
+    if (!_crypto.initialized) return true;
+    final errors = _crypto.errors;
+    return _crypto.syncing &&
+        _crypto.connections.any(
+          (c) => _crypto.snapshot(c.id) == null && !errors.containsKey(c.id),
+        );
+  }
+
   bool _widgetDestination = false;
   bool _guided = false;
   late final _dividendService =
@@ -326,12 +338,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (ProService.instance.isPro) unawaited(_refreshCrypto());
   }
 
-  Future<void> _refreshCrypto() async {
+  Future<bool> _refreshCrypto() async {
     if (_demo != null) return _crypto.refresh();
-    if (!ProService.instance.isPro) return;
-    await _crypto.refresh();
+    if (!ProService.instance.isPro) return true;
+    final complete = await _crypto.refresh();
     await ExchangeRateService().fetchRates();
     _refreshHeader();
+    return complete;
   }
 
   @override
@@ -392,7 +405,92 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     });
   }
 
-  String? _lastPortfolioKey;
+  int _portfolioHistoryRevision = 0;
+  DateTime? _lastAutomaticPortfolioAttempt;
+
+  void _recordOverviewAfterStockRefresh() {
+    final now = DateTime.now();
+    final last = _lastAutomaticPortfolioAttempt;
+    final hasListedHoldings =
+        _stockKey.currentState?.stocks.any(
+          (stock) => stock.shares > 0 && !stock.isCustom,
+        ) ??
+        false;
+    if (!hasListedHoldings &&
+        last != null &&
+        DateUtils.isSameDay(last, now) &&
+        now.difference(last) <
+            const Duration(minutes: AppConfig.quoteCacheTTLMin)) {
+      return;
+    }
+    _lastAutomaticPortfolioAttempt = now;
+    unawaited(
+      _recordOverview().then<void>(
+        (complete) {
+          if (!complete && _lastAutomaticPortfolioAttempt == now) {
+            _lastAutomaticPortfolioAttempt = null;
+          }
+        },
+        onError: (Object error) {
+          if (_lastAutomaticPortfolioAttempt == now) {
+            _lastAutomaticPortfolioAttempt = null;
+          }
+          debugPrint('[AssetHistory] Refresh failed: ${error.runtimeType}');
+        },
+      ),
+    );
+  }
+
+  Future<bool> _refreshOverview() async {
+    final stock = _stockKey.currentState;
+    if (stock == null || !await stock.refreshQuotes(publishOverview: false)) {
+      return false;
+    }
+    if (_demo != null) return _refreshCrypto();
+    return _recordOverview();
+  }
+
+  Future<bool> _recordOverview() async {
+    final stock = _stockKey.currentState;
+    if (stock == null || !mounted || !_foreground) return false;
+    final positions = stock.stocks;
+    final includeCrypto = _showCrypto;
+    final startedAt = DateTime.now();
+    if (ProService.instance.loading) return false;
+    final dataRevision = IcloudStorage.dataRevision.value;
+    if (!await _refreshCrypto()) return false;
+
+    final assetRevision = IcloudStorage.assetRevision.value;
+    final (assets, categories, _) = await AssetDataManager.loadCategoryState();
+    final now = DateTime.now();
+    final observation = PortfolioDay.current(
+      assets,
+      categories,
+      positions,
+      includeCrypto ? _crypto.totalUsd.toDouble() : 0,
+      now: now,
+    );
+    if (observation == null) return false;
+    final fx = ExchangeRateService();
+    final needsRates = observation.amounts.keys.any(
+      (key) => ExchangeRateService.requiresExchangeRate(key.currency, 'USD'),
+    );
+    bool isCurrent() =>
+        mounted &&
+        _foreground &&
+        identical(stock.stocks, positions) &&
+        _showCrypto == includeCrypto &&
+        (!includeCrypto ||
+            (_crypto.initialized && !_crypto.syncing && !_crypto.incomplete)) &&
+        (!needsRates || fx.canSample) &&
+        DateUtils.isSameDay(startedAt, DateTime.now()) &&
+        IcloudStorage.assetRevision.value == assetRevision &&
+        IcloudStorage.dataRevision.value == dataRevision;
+    if (!isCurrent()) return false;
+    await IcloudStorage.portfolioDays(observation, isCurrent);
+    if (mounted) setState(() => _portfolioHistoryRevision++);
+    return true;
+  }
 
   Future<void> _publishWidgetSnapshot(int generation) async {
     final stock = _stockKey.currentState;
@@ -409,28 +507,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _selectedCurrency,
       );
       final stocks = stock.totalAssets;
-      // The same observation is independent of both the widget and display currency.
-      if (!_showCrypto || (_crypto.initialized && !_crypto.incomplete)) {
-        final observation = PortfolioDay.current(
-          assets,
-          categories,
-          stock.stocks,
-          _showCrypto ? _crypto.totalUsd.toDouble() : 0,
-        );
-        if (observation != null &&
-            observation.contentKey != _lastPortfolioKey) {
-          _lastPortfolioKey = observation.contentKey;
-          unawaited(
-            IcloudStorage.portfolioDays(observation).then<void>(
-              (_) {},
-              onError: (Object _) {
-                _lastPortfolioKey = null;
-                debugPrint('[AssetHistory] Could not save daily composition');
-              },
-            ),
-          );
-        }
-      }
       await WidgetSnapshotService.publishPortfolio(
         stocks: stocks,
         other: other,
@@ -661,20 +737,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                                     (!_showCrypto ||
                                         (_crypto.initialized &&
                                             !_crypto.incomplete)),
+                                loading: _dashboardLoading,
                                 demo: _demo != null,
-                                refresh: () async {
-                                  final stock = _stockKey.currentState;
-                                  final results = await Future.wait([
-                                    if (stock != null) stock.refreshQuotes(),
-                                    _refreshCrypto().then(
-                                      (_) =>
-                                          !_showCrypto || !_crypto.incomplete,
-                                    ),
-                                  ]);
-                                  return results.every((complete) => complete);
-                                },
+                                historyRevision: _portfolioHistoryRevision,
+                                loadHistory: IcloudStorage.portfolioDays,
+                                refresh: _refreshOverview,
                               ),
                               currencyInHeader: true,
+                              stockRecordsReady:
+                                  _stockKey.currentState?.portfolioReady,
                               loadTerms:
                                   _demo?.loadDepositTerms ??
                                   IcloudStorage.loadDepositTerms,
@@ -733,6 +804,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               dividendService: _dividendService,
                               selectedCurrency: _selectedCurrency,
                               onHeaderChanged: _refreshHeader,
+                              onFreshValuation: _demo == null
+                                  ? _recordOverviewAfterStockRefresh
+                                  : null,
                               onCurrencyChanged: (currency) =>
                                   _changeCurrency(currency, notify: false),
                             ),

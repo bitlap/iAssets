@@ -1,5 +1,5 @@
-• Passez de la Vue d’ensemble aux Actions et aux Cryptos. Vérifiez l’indicateur au premier chargement et la présence des données au retour.
-• Déployez le graphique des gains et pertes sur actions. Vérifiez les dates aux deux extrémités ainsi que les heures de début et de fin dans Aujourd’hui.
+• Relancez l’app et vérifiez le chargement et la restauration des données dans la vue d’ensemble, les actions, les cryptos et les actifs.
+• Actualisez avec et sans connexion. Vérifiez que les variations quotidiennes des actifs et les gains ou pertes des actions ajoutent des points après une actualisation réussie.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

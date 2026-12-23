@@ -1,5 +1,5 @@
-• Växla mellan Översikt, Aktier och Krypto. Kontrollera indikatorn vid första inläsningen och att inlästa data fortfarande syns när du återvänder.
-• Fäll ut diagrammet för vinst och förlust för aktier. Kontrollera datumen i båda ändarna samt start- och sluttiderna under I dag.
+• Starta om appen och kontrollera inläsning och återställning av data i Översikt, Aktier, Krypto och Tillgångar.
+• Uppdatera med och utan nätanslutning. Kontrollera att dagliga tillgångsförändringar och aktiers vinst eller förlust bara lägger till punkter efter en lyckad uppdatering.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

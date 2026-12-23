@@ -479,25 +479,28 @@ class AssetHistory {
   Future<List<PortfolioDay>> read() async =>
       _days((await store.read()).visible);
 
-  Future<List<PortfolioDay>> observe(PortfolioDay observation) =>
-      StorageTransaction.guard(directory, () async {
-        final state = await store.read();
-        final key = '${observation.day}/${await store.writerSlot()}';
-        final json = observation.toJson();
-        if (state.visible[key] case final Map old) {
-          final previous = PortfolioDay.fromJson(old);
-          if (previous.captured.isAfter(observation.captured) ||
-              storageFingerprint({...old}..remove('captured')) ==
-                  storageFingerprint({...json}..remove('captured'))) {
-            return _days(state.visible);
-          }
-        }
-        final updated = await store.update(
-          (current) => {...current, key: json},
-          baseRevision: state.revision,
-        );
-        return _days(updated.visible);
-      });
+  Future<List<PortfolioDay>> observe(
+    PortfolioDay observation, {
+    bool Function()? isCurrent,
+  }) => StorageTransaction.guard(directory, () async {
+    final state = await store.read();
+    final key = '${observation.day}/${await store.writerSlot()}';
+    if (isCurrent?.call() == false) return _days(state.visible);
+    final json = observation.toJson();
+    if (state.visible[key] case final Map old) {
+      final previous = PortfolioDay.fromJson(old);
+      if (previous.captured.isAfter(observation.captured) ||
+          storageFingerprint({...old}..remove('captured')) ==
+              storageFingerprint({...json}..remove('captured'))) {
+        return _days(state.visible);
+      }
+    }
+    final updated = await store.update(
+      (current) => {...current, key: json},
+      baseRevision: state.revision,
+    );
+    return _days(updated.visible);
+  });
 
   Future<void> restore(List<PortfolioDay> days) =>
       StorageTransaction.guard(directory, () async {

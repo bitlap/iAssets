@@ -1,5 +1,5 @@
-• Wechsle zwischen Übersicht, Aktien und Krypto. Prüfe die Anzeige beim ersten Laden und ob die geladenen Daten bei der Rückkehr sichtbar bleiben.
-• Klappe das Gewinn- und Verlustdiagramm für Aktien auf und prüfe die Datumsangaben an beiden Enden sowie die Uhrzeiten unter „Heute“.
+• Starten Sie die App neu und prüfen Sie, wie Daten in Übersicht, Aktien, Krypto und Vermögen geladen und wiederhergestellt werden.
+• Aktualisieren Sie online und offline. Prüfen Sie, ob Tagesänderungen des Vermögens und Aktiengewinne oder -verluste erst nach erfolgreicher Aktualisierung Diagrammpunkte hinzufügen.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

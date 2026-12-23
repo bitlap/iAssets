@@ -477,6 +477,11 @@ void main() {
         totalProfit: 20,
         totalRealizedPL: 0,
         totalProfitPercent: 25,
+        todaySeries: const (
+          day: '',
+          baseline: null,
+          points: <ProfitSnapshot>[],
+        ),
         todayProfit: 1,
         todayProfitPercent: 1,
         totalSellAmount: 0,

@@ -106,13 +106,13 @@ class CryptoPageState extends State<CryptoPage>
 
   Decimal? _categoryAmount(CryptoWalletKind kind) {
     final store = widget.store;
-    if (store.connections.isEmpty || store.storageError != null) return null;
+    if (store.connections.isEmpty) return null;
     var total = Decimal.zero;
     for (final c in store.connections) {
       final isLead = c.role == CryptoAccountRole.lead;
       if ((kind == CryptoWalletKind.lead) != isLead) continue;
       final snapshot = store.snapshot(c.id);
-      if (snapshot == null || store.errors.containsKey(c.id)) return null;
+      if (snapshot == null) return null;
       final wallets = snapshot.wallets.where((w) => w.kind == kind).toList();
       if ((isLead && !snapshot.complete) ||
           (kind == CryptoWalletKind.futures && !snapshot.coverageComplete) ||
@@ -199,6 +199,12 @@ class CryptoPageState extends State<CryptoPage>
               Decimal.zero,
               (v, s) => v + s.totalUsd,
             );
+            // Transport errors leave the prior snapshot in the store. Use it
+            // for the displayed estimate while the account still reports the error.
+            final hasCompleteValuation =
+                snapshots.isNotEmpty &&
+                snapshots.length == connections.length &&
+                snapshots.every((snapshot) => snapshot.complete);
             final awaitingSnapshots =
                 store.syncing &&
                 store.errors.isEmpty &&
@@ -237,13 +243,10 @@ class CryptoPageState extends State<CryptoPage>
                                 ),
                               ),
                           amount: _summaryMoney(
-                            snapshots.isEmpty || store.incomplete
-                                ? null
-                                : total,
+                            hasCompleteValuation ? total : null,
                             awaitingSnapshot: awaitingSnapshots,
                           ),
-                          fitAmount:
-                              snapshots.isNotEmpty && !widget.store.incomplete,
+                          fitAmount: hasCompleteValuation,
                           incomplete:
                               !awaitingSnapshots &&
                               (store.incomplete ||
