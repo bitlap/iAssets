@@ -111,6 +111,9 @@
     "historical": true
   },
   "111": {
+    "historical": true
+  },
+  "112": {
     "includeChangelog": false
   }
 }

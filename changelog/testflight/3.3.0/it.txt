@@ -1,4 +1,4 @@
-• Imposta data e ora dell’operazione quando apri, aumenti o riduci una posizione. Controllale nella cronologia.
+• Cerca un’azione e cancella la ricerca. Verifica che il campo mantenga le stesse dimensioni.
 • Tocca Rimuovi e verifica che il campo resti al suo posto. Se vuoto, deve comparire l’ora di salvataggio.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.

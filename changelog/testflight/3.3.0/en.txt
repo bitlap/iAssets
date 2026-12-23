@@ -1,4 +1,4 @@
-• Set the optional trade time when opening, adding to, or reducing a position. Check that the trade record shows the selected date and time.
+• Search for a stock and clear the query. Check that the search field stays the same size.
 • Tap Clear and check that the field stays in place. When left blank, the trade record should show the save time.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.

@@ -1,4 +1,4 @@
-• Indique a data e a hora da operação ao abrir, aumentar ou reduzir uma posição. Confirme a data e a hora no histórico.
+• Pesquise uma ação e limpe a pesquisa. Confirme que o campo mantém o tamanho.
 • Toque em Limpar e confirme que o campo não se desloca. Em branco, deve aparecer a hora de gravação.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.

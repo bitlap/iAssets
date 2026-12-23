@@ -1,4 +1,4 @@
-• Tetapkan masa dagangan ketika membuka, menambah atau mengurangkan pegangan. Semak tarikh dan masa dalam sejarah.
+• Cari saham dan kosongkan carian. Pastikan saiz medan carian kekal sama.
 • Tekan Kosongkan dan pastikan medan tidak beralih. Medan kosong sepatutnya menggunakan masa simpan.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.

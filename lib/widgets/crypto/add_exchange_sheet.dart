@@ -170,7 +170,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                       label: L10n.t('cryptoExchange'),
                       child: InputDecorator(
                         decoration: appInputDecoration(),
-                        child: const Text('Binance'),
+                        child: Text('Binance', style: TextStyles.inputText),
                       ),
                     ),
                     const SizedBox(height: AppFormSpacing.field),

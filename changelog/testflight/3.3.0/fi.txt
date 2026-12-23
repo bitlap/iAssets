@@ -1,4 +1,4 @@
-• Anna kaupan ajankohta, kun avaat, lisäät tai vähennät positiota. Tarkista päivämäärä ja kellonaika historiasta.
+• Hae osaketta ja tyhjennä haku. Tarkista, että hakukentän koko ei muutu.
 • Valitse Tyhjennä ja tarkista, ettei kenttä siirry. Tyhjän kentän kohdalla historiassa tulee näkyä tallennusaika.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.

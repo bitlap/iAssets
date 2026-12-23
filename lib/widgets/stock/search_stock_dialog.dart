@@ -403,21 +403,21 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                     ),
                   ),
                 ),
-                if (_controller.text.isNotEmpty)
-                  IconButton(
+                ValueListenableBuilder(
+                  valueListenable: _controller,
+                  builder: (context, value, child) => Visibility(
+                    visible: value.text.isNotEmpty,
+                    maintainState: true,
+                    maintainAnimation: true,
+                    maintainSize: true,
+                    child: child!,
+                  ),
+                  child: IconButton(
                     tooltip: MaterialLocalizations.of(context)
                         .clearButtonTooltip,
                     onPressed: () {
                       _controller.clear();
-                      _debounceTimer?.cancel();
-                      ++_searchGeneration;
-                      _allResults = [];
-                      setState(() {
-                        _results = [];
-                        _isLoading = false;
-                        _hasSearched = false;
-                        _errorMessage = '';
-                      });
+                      _onSearchChanged('');
                     },
                     icon: Icon(
                       Icons.clear,
@@ -425,6 +425,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
                       size: 18,
                     ),
                   ),
+                ),
               ],
             ),
           ),

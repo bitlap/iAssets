@@ -574,6 +574,46 @@ void main() {
     expect(asset.name, '备用金');
     expect(asset.balance, 200);
   });
+  testWidgets('短标题操作只占所需宽度，隐藏前后输入框保持原位', (tester) async {
+    const label = 'Trading label';
+    const inputKey = ValueKey('test-field-input');
+    final showAction = ValueNotifier(true);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 260,
+            child: ValueListenableBuilder(
+              valueListenable: showAction,
+              builder: (_, visible, _) => AppFormFieldGroup(
+                label: label,
+                action: AppFormFieldAction(
+                  label: 'Clear',
+                  visible: visible,
+                  onTap: () => showAction.value = false,
+                ),
+                child: const SizedBox(key: inputKey, height: 44),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final title = tester.getRect(find.text(label));
+    final clear = find.text('Clear').hitTestable();
+    final action = tester.getRect(clear);
+    final input = find.byKey(inputKey);
+    final inputRect = tester.getRect(input);
+    expect(title.height, closeTo(action.height, .01));
+    expect(inputRect.top - title.bottom, closeTo(AppFormSpacing.label, .01));
+    await tester.tap(clear);
+    await tester.pumpAndSettle();
+    expect(clear, findsNothing);
+    expect(tester.getRect(input), inputRect);
+    await tester.pumpWidget(const SizedBox());
+    showAction.dispose();
+  });
+
   testWidgets('账户与资产机构清除后保持标题和输入框间距', (tester) async {
     L10n.applyLanguage('zh');
     tester.view.devicePixelRatio = 1;

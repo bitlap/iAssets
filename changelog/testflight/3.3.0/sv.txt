@@ -1,4 +1,4 @@
-• Ange tidpunkt för affären när du öppnar, ökar eller minskar en position. Kontrollera datum och tid i historiken.
+• Sök efter en aktie och rensa sökningen. Kontrollera att sökfältet behåller sin storlek.
 • Tryck på Rensa och kontrollera att fältet ligger kvar. Ett tomt fält ska använda spartidpunkten.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.

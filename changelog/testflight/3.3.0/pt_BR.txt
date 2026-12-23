@@ -1,4 +1,4 @@
-• Informe a data e a hora da operação ao abrir, aumentar ou reduzir uma posição. Confira a data e a hora no histórico.
+• Busque uma ação e limpe a busca. Confira se o campo continua do mesmo tamanho.
 • Toque em Limpar e confira se o campo continua no lugar. Se ficar vazio, o histórico deve mostrar a hora do registro.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.

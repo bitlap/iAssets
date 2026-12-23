@@ -1,4 +1,4 @@
-• Angi tidspunktet for handelen når du åpner, øker eller reduserer en posisjon. Kontroller dato og tid i historikken.
+• Søk etter en aksje og tøm søket. Kontroller at søkefeltet beholder størrelsen.
 • Trykk på Fjern og kontroller at feltet ikke flytter seg. Et tomt felt skal bruke lagringstidspunktet.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
