@@ -1,5 +1,5 @@
-• Start de app opnieuw en controleer het laden en herstellen van gegevens in Overzicht, Aandelen, Crypto en Activa.
-• Vernieuw online en offline. Controleer of dagelijkse vermogenswijzigingen en aandelenwinst of -verlies alleen punten toevoegen na een geslaagde vernieuwing.
+• Open de app opnieuw. Controleer in Overzicht het laden van het totale vermogen, de verdeling en de dagwijzigingen. Opgeslagen waarden moeten zichtbaar blijven tijdens het vernieuwen.
+• Controleer of de vermogensgrafiek standaard één maand toont en of je de periode kunt wijzigen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

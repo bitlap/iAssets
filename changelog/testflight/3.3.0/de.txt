@@ -1,5 +1,5 @@
-• Starten Sie die App neu und prüfen Sie, wie Daten in Übersicht, Aktien, Krypto und Vermögen geladen und wiederhergestellt werden.
-• Aktualisieren Sie online und offline. Prüfen Sie, ob Tagesänderungen des Vermögens und Aktiengewinne oder -verluste erst nach erfolgreicher Aktualisierung Diagrammpunkte hinzufügen.
+• Starten Sie die App neu. Prüfen Sie in der Übersicht das Laden des Gesamtvermögens, der Vermögensaufteilung und der Tagesänderung. Gespeicherte Werte sollen beim Aktualisieren sichtbar bleiben.
+• Prüfen Sie, ob das Vermögensdiagramm standardmäßig einen Monat zeigt und sich der Zeitraum ändern lässt.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

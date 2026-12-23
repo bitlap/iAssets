@@ -1,5 +1,5 @@
-• Start appen på nytt og kontroller lasting og gjenoppretting av data i Oversikt, Aksjer, Krypto og Eiendeler.
-• Oppdater med og uten nett. Kontroller at daglige verdiendringer og aksjegevinst eller -tap bare legger til punkter etter en vellykket oppdatering.
+• Start appen på nytt. Sjekk innlasting av totale eiendeler, fordeling og daglige endringer i Oversikt. Lagrede verdier skal fortsatt vises under oppdatering.
+• Sjekk at grafen viser én måned som standard, og at du kan endre perioden.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

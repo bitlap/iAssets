@@ -1,5 +1,5 @@
-• Buka ulang aplikasi dan periksa pemuatan serta pemulihan data di Ringkasan, Saham, Kripto, dan Aset.
-• Segarkan saat online dan offline. Pastikan grafik perubahan aset harian dan laba rugi saham hanya bertambah setelah penyegaran berhasil.
+• Buka ulang aplikasi. Di Ringkasan, periksa pemuatan total aset, alokasi aset, dan perubahan harian. Nilai tersimpan harus tetap terlihat saat menyegarkan.
+• Pastikan grafik aset menampilkan satu bulan secara default dan rentangnya bisa diubah.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

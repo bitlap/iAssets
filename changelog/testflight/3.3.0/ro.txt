@@ -1,5 +1,5 @@
-• Redeschideți aplicația și verificați încărcarea și restaurarea datelor în prezentarea generală, acțiuni, cripto și active.
-• Actualizați online și offline. Verificați că variațiile zilnice ale activelor și profitul sau pierderea din acțiuni adaugă puncte numai după actualizarea reușită.
+• Redeschideți aplicația. În prezentarea generală, verificați încărcarea activelor totale, a distribuției și a variațiilor zilnice. Valorile salvate trebuie să rămână vizibile în timpul actualizării.
+• Verificați că graficul afișează implicit o lună și permite schimbarea perioadei.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 
