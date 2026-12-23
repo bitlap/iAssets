@@ -19,6 +19,7 @@ class AssetCardFrame extends StatelessWidget {
   final String? detail;
   final int? detailMaxLines;
   final bool fitDetailLines;
+  final bool selected;
   final Color? detailColor;
   final Color? categoryColor;
   final VoidCallback onTap;
@@ -36,6 +37,7 @@ class AssetCardFrame extends StatelessWidget {
     this.detail,
     this.detailMaxLines = 2,
     this.fitDetailLines = false,
+    this.selected = false,
     this.detailColor,
     this.categoryColor,
     required this.onTap,
@@ -94,7 +96,9 @@ class AssetCardFrame extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: color.withValues(alpha: .16),
+          color: selected
+              ? AppColors.accent.withValues(alpha: .55)
+              : color.withValues(alpha: .16),
           width: AppBorders.width,
         ),
       ),

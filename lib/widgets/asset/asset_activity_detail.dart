@@ -115,6 +115,21 @@ class _ActivityDetailState extends State<_ActivityDetail> {
       return "${from ?? '—'}$arrow${to ?? '—'}";
     }
 
+    if (item.transfer && before != null && after != null) {
+      return [
+        _fact(
+          L10n.t('movementSource'),
+          '${_assetName(item.data)} · ${item.amount(before)}$arrow${item.amount(after)}',
+        ),
+        if (item.targetBefore case final target?)
+          _fact(
+            L10n.t('movementDestination'),
+            '${_assetName(record.destinationAfter!)} · ${item.amount(target)}$arrow${item.amount(item.targetAfter!)}',
+          ),
+        _fact(L10n.t('activityTime'), item.time, sensitive: false),
+      ];
+    }
+
     final balance = item.asset is! TimeDeposit && item.asset is! WealthProduct;
     final delta = item.delta;
     return [
@@ -217,15 +232,19 @@ class _ActivityDetailState extends State<_ActivityDetail> {
                           spacing: AppLayout.sectionGap,
                           children: [
                             Text(
-                              balance &&
-                                      item.before != null &&
-                                      item.after != null
+                              item.transfer
+                                  ? L10n.t('feeAmountLabel')
+                                  : balance &&
+                                        item.before != null &&
+                                        item.after != null
                                   ? L10n.t('activityNewBalance')
                                   : item.totalLabel,
                               style: TextStyles.body13Grey,
                             ),
                             SensitiveText(
-                              item.amount(item.asset),
+                              item.transfer
+                                  ? item.movedAmount ?? item.amount(item.asset)
+                                  : item.amount(item.asset),
                               style: TextStyles.amountLarge,
                               fitWidth: true,
                             ),

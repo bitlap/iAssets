@@ -14,7 +14,7 @@ Kripto varlıklar · Pro
 • Binance spot, vadeli işlem ve lider yatırımcı varlıklarını salt okunur API erişimiyle görüntüleyin.
 
 Farklı para birimlerinde varlıklar
-• Nakit, mevduat ve yatırımlarınızı kendi kategorilerinize ayırın. Vade hatırlatıcıları ayarlayın ve döviz kuru değişimlerinin toplam değere etkisini hesaplayın.
+• Nakit, mevduat ve yatırımlarınızı kendi kategorilerinize ayırın. Vade hatırlatıcıları ayarlayın ve döviz kuru değişimlerinin toplam değere etkisini hesaplayın. Bakiye artışlarını, azalışlarını ve aynı para birimindeki varlık hesapları arasındaki aktarımları kaydedin. Bunları değişiklik geçmişinde inceleyin.
 
 Gizlilik ve güvenlik
 • Kayıt gerekmez. Sistemin iCloud Anahtar Zinciri açıkken kimlik bilgileri aynı Apple Hesabını kullanan aygıtlar arasında eşzamanlanabilir. Geliştirici sunucularına gönderilmez veya JSON dışa aktarımlarına dahil edilmez. Uygulamayı Face ID / Touch ID ile kilitleyin ve tutarları tek dokunuşla gizleyin.

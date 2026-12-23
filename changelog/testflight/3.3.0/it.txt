@@ -1,5 +1,5 @@
-• Cerca un’azione e cancella la ricerca. Verifica che il campo mantenga le stesse dimensioni.
-• Tocca Rimuovi e verifica che il campo resti al suo posto. Se vuoto, deve comparire l’ora di salvataggio.
+• Registra aumenti e diminuzioni di saldo e trasferimenti tra conti patrimoniali nella stessa valuta. Consultali nella cronologia delle modifiche.
+• Controlla la distanza tra i campi dei moduli per attività, operazioni e dividendi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

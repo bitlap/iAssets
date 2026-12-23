@@ -9,7 +9,6 @@ import '../../utils/center_toast.dart';
 import '../../utils/dividend_analysis.dart';
 import '../common/form_sheet.dart';
 import '../common/app_number_field.dart';
-import '../common/app_ui.dart';
 import '../common/detail_panel.dart';
 import 'dividend_amount_comparison.dart';
 
@@ -140,7 +139,7 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
                 : (amount: price, currency: currency),
             onSelect: _fillAmount,
           ),
-          const SizedBox(height: AppFormSpacing.field),
+          const SizedBox(height: AppFormSpacing.inputField),
         ],
         AppNumberField(
           key: const ValueKey('estimate-amount'),
@@ -150,6 +149,7 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
               : L10n.t('dividendAmountHint'),
           label: "${L10n.t('dividendAmountLabel')} ($currency)",
         ),
+        const SizedBox(height: AppFormSpacing.inputField),
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton.icon(
@@ -177,14 +177,14 @@ class _DividendEstimateSheetState extends State<DividendEstimateSheet> {
               : input(widget.referenceShares),
           label: L10n.t('analysisEstimatedShares'),
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         AppNumberField(
           key: const ValueKey('estimate-tax'),
           controller: tax,
           hintText: '0–100',
           label: '${L10n.t('dividendTaxRateLabel')} (%)',
         ),
-        const SizedBox(height: AppLayout.sectionGap),
+        const SizedBox(height: AppFormSpacing.inputField),
         DetailNote(L10n.t('analysisEstimateHelp')),
       ],
       onConfirm: () async {

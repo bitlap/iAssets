@@ -175,9 +175,9 @@ class AppSheetBody extends StatelessWidget {
 class AppFormSpacing {
   AppFormSpacing._();
   static const double label = 6;
-  static const double field = 16;
+
+  /// 同一表单内字段及独立内容组之间的间距。
   static const double inputField = 12;
-  static const double section = 20;
   static const double inset = 20;
   static const double action = 12;
   static const double bodyBottom = 8;

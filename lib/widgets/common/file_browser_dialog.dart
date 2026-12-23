@@ -249,7 +249,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: AppFormSpacing.field),
+                          const SizedBox(height: AppFormSpacing.inputField),
                         ],
                         Text(
                           dir.path,
@@ -298,7 +298,7 @@ class _FileBrowserDialogState extends State<FileBrowserDialog> {
             },
           ),
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         confirmButton(
           autoLoading: false,
           onTap: widget.isSaveMode

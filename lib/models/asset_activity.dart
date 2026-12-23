@@ -9,6 +9,11 @@ class AssetActivity {
   final String note;
   final DateTime time;
   final Map<String, dynamic>? before, after;
+  final Map<String, dynamic>? destinationBefore, destinationAfter;
+  final String? movementAmount;
+
+  String? get destinationId =>
+      (destinationAfter ?? destinationBefore)?['id'] as String?;
   AssetActivity({
     required this.id,
     required this.assetId,
@@ -17,8 +22,17 @@ class AssetActivity {
     this.note = '',
     Map<String, dynamic>? before,
     Map<String, dynamic>? after,
+    Map<String, dynamic>? destinationBefore,
+    Map<String, dynamic>? destinationAfter,
+    this.movementAmount,
   }) : before = before == null ? null : Map.unmodifiable(before),
-       after = after == null ? null : Map.unmodifiable(after);
+       after = after == null ? null : Map.unmodifiable(after),
+       destinationBefore = destinationBefore == null
+           ? null
+           : Map.unmodifiable(destinationBefore),
+       destinationAfter = destinationAfter == null
+           ? null
+           : Map.unmodifiable(destinationAfter);
   Map<String, dynamic> toJson() => {
     'id': id,
     'assetId': assetId,
@@ -26,17 +40,41 @@ class AssetActivity {
     'note': note,
     'time': time.toIso8601String(),
     'before': before,
-    'after': after,
+    // 旧版会重写日志顶层字段，但原样保留资产快照中的扩展字段。
+    'after': movementAmount == null
+        ? after
+        : {
+            ...?after,
+            '_movement': {
+              'amount': movementAmount,
+              'destinationBefore': ?destinationBefore,
+              'destinationAfter': ?destinationAfter,
+            },
+          },
   };
-  factory AssetActivity.fromJson(Map<String, dynamic> json) => AssetActivity(
-    id: json['id'] as String,
-    assetId: json['assetId'] as String,
-    action: json['action'] as String,
-    note: json['note'] as String? ?? '',
-    time: DateTime.parse(json['time'] as String),
-    before: (json['before'] as Map?)?.cast<String, dynamic>(),
-    after: (json['after'] as Map?)?.cast<String, dynamic>(),
-  );
+
+  factory AssetActivity.fromJson(Map<String, dynamic> json) {
+    final before = (json['before'] as Map?)?.cast<String, dynamic>();
+    final storedAfter = (json['after'] as Map?)?.cast<String, dynamic>();
+    final movement = storedAfter?['_movement'] as Map?;
+    final after = movement == null
+        ? storedAfter
+        : (Map<String, dynamic>.of(storedAfter!)..remove('_movement'));
+    return AssetActivity(
+      id: json['id'] as String,
+      assetId: json['assetId'] as String,
+      action: json['action'] as String,
+      note: json['note'] as String? ?? '',
+      time: DateTime.parse(json['time'] as String),
+      before: before,
+      after: after,
+      destinationBefore: (movement?['destinationBefore'] as Map?)
+          ?.cast<String, dynamic>(),
+      destinationAfter: (movement?['destinationAfter'] as Map?)
+          ?.cast<String, dynamic>(),
+      movementAmount: movement?['amount'] as String?,
+    );
+  }
 
   AssetActivity withNote(String value) => AssetActivity(
     id: id,
@@ -45,6 +83,9 @@ class AssetActivity {
     time: time,
     before: before,
     after: after,
+    destinationBefore: destinationBefore,
+    destinationAfter: destinationAfter,
+    movementAmount: movementAmount,
     note: value,
   );
 

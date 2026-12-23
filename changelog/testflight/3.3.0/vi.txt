@@ -1,5 +1,5 @@
-• Tìm một cổ phiếu rồi xóa truy vấn. Kiểm tra ô tìm kiếm vẫn giữ nguyên kích thước.
-• Chọn Bỏ chọn và kiểm tra trường vẫn ở nguyên vị trí. Nếu để trống, lịch sử phải hiển thị thời điểm lưu.
+• Ghi lại các khoản tăng, giảm số dư và chuyển giữa các tài khoản tài sản cùng loại tiền. Xem lại trong lịch sử thay đổi.
+• Kiểm tra khoảng cách giữa các trường trong biểu mẫu tài sản, giao dịch và cổ tức.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

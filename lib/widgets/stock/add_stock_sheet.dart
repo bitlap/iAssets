@@ -335,7 +335,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildImagePicker(),
-                  const SizedBox(height: AppFormSpacing.section),
+                  const SizedBox(height: AppFormSpacing.inputField),
                   _buildIdentityFields(),
                   const SizedBox(height: AppFormSpacing.inputField),
                   TradingAccountField(
@@ -484,7 +484,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
             controller: _nameController,
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppFormSpacing.inputField),
         Expanded(
           child: _buildTextField(
             label: StockConfig.customStockCode,
@@ -540,7 +540,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
                 hintText: StockConfig.customStockPriceHint,
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppFormSpacing.inputField),
             CompactCurrencySelector(
               currency: _currency,
               onChanged: (value) => setState(() => _currency = value),

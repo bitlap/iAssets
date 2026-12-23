@@ -14,7 +14,7 @@ Tiền mã hóa · Pro
 • Xem tài sản giao ngay, hợp đồng tương lai và nhà giao dịch dẫn dắt trên Binance qua API chỉ đọc.
 
 Tài sản theo loại tiền
-• Phân loại tiền mặt, tiền gửi và các khoản đầu tư theo ý bạn. Đặt lời nhắc đáo hạn và ước tính tác động của biến động tỷ giá lên tổng tài sản.
+• Phân loại tiền mặt, tiền gửi và các khoản đầu tư theo ý bạn. Đặt lời nhắc đáo hạn và ước tính tác động của biến động tỷ giá lên tổng tài sản. Ghi lại các khoản tăng, giảm số dư và chuyển giữa các tài khoản tài sản cùng loại tiền. Xem lại trong lịch sử thay đổi.
 
 Quyền riêng tư và bảo mật
 • Không cần đăng ký. Khi bật Chuỗi khóa iCloud của hệ thống, thông tin xác thực có thể đồng bộ giữa các thiết bị dùng cùng Tài khoản Apple. Thông tin này không được gửi đến máy chủ nhà phát triển hoặc đưa vào tệp JSON xuất ra. Khóa ứng dụng bằng Face ID / Touch ID và ẩn số tiền bằng một lần chạm.

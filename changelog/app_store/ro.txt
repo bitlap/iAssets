@@ -14,7 +14,7 @@ Criptomonede · Pro
 • Vezi activele Binance spot, futures și ale traderului principal prin acces API doar pentru citire.
 
 Active în mai multe valute
-• Grupează numerarul, depozitele și investițiile în categorii proprii. Setează mementouri pentru scadențe și estimează efectul cursului valutar asupra totalului.
+• Grupează numerarul, depozitele și investițiile în categorii proprii. Setează mementouri pentru scadențe și estimează efectul cursului valutar asupra totalului. Înregistrează creșterile și scăderile de sold și transferurile între conturi de active în aceeași monedă. Verifică-le în istoricul modificărilor.
 
 Confidențialitate și securitate
 • Fără înregistrare. Când Portchei iCloud al sistemului este activat, datele de acces se pot sincroniza între dispozitive cu același Cont Apple. Nu sunt trimise serverelor dezvoltatorului și nu sunt incluse în exporturile JSON. Protejează aplicația cu Face ID / Touch ID și ascunde sumele cu o atingere.

@@ -77,6 +77,48 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+  testWidgets('转入账户筛选也显示同一条转移，两边快照可查', (tester) async {
+    L10n.applyLanguage('zh');
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(430, 900);
+    addTearDown(tester.view.reset);
+    final source = CurrentAccount(
+      id: 'transfer-source',
+      name: '备用金',
+      balance: 100,
+    );
+    final target = CashAccount(id: 'transfer-target', name: '生活费', balance: 50);
+    await tester.runAsync(
+      () => IcloudStorage.saveAssets(
+        [source, target],
+        restoredActivity: [
+          AssetActivity(
+            id: 'one-movement',
+            assetId: source.id,
+            action: 'transfer',
+            time: DateTime.now(),
+            before: {...source.toJson(), 'balance': 120},
+            after: source.toJson(),
+            destinationBefore: {...target.toJson(), 'balance': 30},
+            destinationAfter: target.toJson(),
+            movementAmount: '20',
+          ),
+        ],
+      ),
+    );
+    await tester.pumpWidget(host(AssetActivityPage(assetId: target.id)));
+    await settleStorage(tester);
+    final card = find.byType(AssetActivityCard);
+    expect(card, findsOneWidget);
+    expect(find.text('备用金 → 生活费'), findsOneWidget);
+    await tester.tap(card);
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('movementSource')), findsOneWidget);
+    expect(find.text(L10n.t('movementDestination')), findsOneWidget);
+    expect(find.textContaining('备用金 · '), findsOneWidget);
+    expect(find.textContaining('生活费 · '), findsOneWidget);
+  });
+
   testWidgets('记录筛选、卡片和详情逐行使用统一间距并适配大字体', (tester) async {
     L10n.applyLanguage('zh');
     tester.view.devicePixelRatio = 1;

@@ -1,5 +1,5 @@
-• Sök efter en aktie och rensa sökningen. Kontrollera att sökfältet behåller sin storlek.
-• Tryck på Rensa och kontrollera att fältet ligger kvar. Ett tomt fält ska använda spartidpunkten.
+• Registrera saldoökningar, saldominskningar och överföringar mellan tillgångskonton i samma valuta. Se dem i ändringshistoriken.
+• Kontrollera avståndet mellan fälten i formulären för tillgångar, affärer och utdelningar.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

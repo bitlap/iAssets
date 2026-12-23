@@ -148,7 +148,7 @@ class _PositionAdjustmentSheetState extends State<PositionAdjustmentSheet> {
                   padding: AppFormSpacing.bodyWithFooterPadding,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: AppFormSpacing.field,
+                    spacing: AppFormSpacing.inputField,
                     children: [
                       StockEntryHeader(stock: widget.stock),
                       TradingAccountField(

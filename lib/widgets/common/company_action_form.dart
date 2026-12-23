@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/stock_model.dart';
-import 'app_ui.dart';
 import 'form_sheet.dart';
 import 'detail_panel.dart';
 import '../stock/stock_entry_header.dart';
@@ -27,7 +26,7 @@ class CompanyActionForm extends StatelessWidget {
     title: title,
     fields: [
       StockEntryHeader(stock: stock),
-      const SizedBox(height: AppLayout.sectionGap),
+      const SizedBox(height: AppFormSpacing.inputField),
       ...fields,
     ],
     confirmText: confirmText,

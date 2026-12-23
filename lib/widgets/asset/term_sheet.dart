@@ -187,13 +187,13 @@ class _ReceiptFormState extends State<_ReceiptForm> {
             ),
           ),
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         AppNumberField(
           controller: amount,
           hintText: '0.00',
           label: '${L10n.t('incomeActual')} · ${term.deposit.currency}',
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         Text(L10n.t('incomeDestination'), style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         Wrap(
@@ -208,7 +208,7 @@ class _ReceiptFormState extends State<_ReceiptForm> {
               ),
           ],
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         DetailNote(L10n.t('incomeNote')),
       ],
     );

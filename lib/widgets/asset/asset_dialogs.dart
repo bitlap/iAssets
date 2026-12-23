@@ -229,13 +229,13 @@ class _BalanceDialogState extends State<_BalanceDialog> {
         Text(AssetConfig.fieldName, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, widget.hintName),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         InstitutionField(
           value: institutionId,
           recent: widget.recent,
           onChanged: (value) => setState(() => institutionId = value),
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         Text(AssetConfig.fieldBalance, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         Row(
@@ -244,7 +244,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
             Expanded(
               child: AppNumberField(controller: balanceCtrl, hintText: '0.00'),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppFormSpacing.inputField),
             _currencySelector(
               context,
               currency,
@@ -254,7 +254,7 @@ class _BalanceDialogState extends State<_BalanceDialog> {
         ),
         if (widget.asset != null)
           ChangePreview(
-            topGap: AppFormSpacing.section,
+            topGap: AppFormSpacing.inputField,
             namespace: 'asset',
             rows: [
               ..._assetIdentityPreview(
@@ -488,18 +488,18 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
       fields: [
         if (widget.rollover) ...[
           Text(AssetConfig.depositRolloverHint, style: TextStyles.body13),
-          const SizedBox(height: AppFormSpacing.field),
+          const SizedBox(height: AppFormSpacing.inputField),
         ],
         _label(AssetConfig.fieldName),
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, AssetConfig.hintTDName),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         InstitutionField(
           value: institutionId,
           recent: widget.recent,
           onChanged: (value) => setState(() => institutionId = value),
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         LayoutBuilder(
           builder: (context, constraints) {
             // 两行共享辅助列宽；大字体和长译文在列内换行，不改变左右对齐。
@@ -536,7 +536,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
             return Table(
               columnWidths: {
                 0: const FlexColumnWidth(),
-                1: const FixedColumnWidth(8),
+                1: const FixedColumnWidth(AppFormSpacing.inputField),
                 2: FixedColumnWidth(auxiliaryWidth),
               },
               defaultVerticalAlignment: TableCellVerticalAlignment.top,
@@ -578,7 +578,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
                 ),
                 const TableRow(
                   children: [
-                    SizedBox(height: AppFormSpacing.field),
+                    SizedBox(height: AppFormSpacing.inputField),
                     SizedBox.shrink(),
                     SizedBox.shrink(),
                   ],
@@ -611,7 +611,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
             );
           },
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         _label(AssetConfig.fieldStartDate),
         const SizedBox(height: AppFormSpacing.label),
         _dateButton(startDate, () async {
@@ -621,7 +621,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
           );
           if (picked != null && mounted) setState(() => startDate = picked);
         }),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         SwitchListTile(
           activeTrackColor: AppColors.accent.withValues(alpha: .6),
           activeThumbColor: AppColors.accent,
@@ -638,7 +638,7 @@ class _TimeDepositDialogState extends State<_TimeDepositDialog> {
         ),
         if (widget.td != null)
           ChangePreview(
-            topGap: 16,
+            topGap: AppFormSpacing.inputField,
             namespace: 'asset',
             rows: [
               ..._assetIdentityPreview(
@@ -861,17 +861,17 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
         _label(AssetConfig.fieldName),
         const SizedBox(height: AppFormSpacing.label),
         _dialogTextField(nameCtrl, AssetConfig.hintWPName),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         InstitutionField(
           value: institutionId,
           recent: widget.recent,
           onChanged: (value) => setState(() => institutionId = value),
         ),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         Text(AssetConfig.fieldShares, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         AppNumberField(controller: sharesCtrl, hintText: '0.00'),
-        const SizedBox(height: AppFormSpacing.field),
+        const SizedBox(height: AppFormSpacing.inputField),
         Text(AssetConfig.fieldNav, style: TextStyles.body13Grey),
         const SizedBox(height: AppFormSpacing.label),
         Row(
@@ -880,7 +880,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
             Expanded(
               child: AppNumberField(controller: navCtrl, hintText: '1.00'),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppFormSpacing.inputField),
             _currencySelector(
               context,
               currency,
@@ -890,7 +890,7 @@ class _WealthProductDialogState extends State<_WealthProductDialog> {
         ),
         if (widget.wp != null)
           ChangePreview(
-            topGap: AppFormSpacing.section,
+            topGap: AppFormSpacing.inputField,
             namespace: 'asset',
             rows: [
               ..._assetIdentityPreview(

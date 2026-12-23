@@ -9,6 +9,7 @@ import '../../config/institution.dart';
 import '../../l10n/l10n.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_activity.dart';
+import '../../models/asset_movement.dart';
 import '../../models/asset_category.dart';
 import '../../models/deposit_term.dart';
 import '../../services/icloud_storage.dart';
@@ -37,6 +38,9 @@ part 'asset_activity_detail.dart';
 enum _Action {
   create('activityCreate'),
   edit('activityEdit'),
+  increase('movementIncrease'),
+  decrease('movementDecrease'),
+  transfer('movementTransfer'),
   renew('activityRenew'),
   move('activityMove'),
   delete('activityDelete');
@@ -117,7 +121,9 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         _currentAssets = assets;
         if (_asset != null &&
             !assets.any((a) => a.id == _asset) &&
-            !records.any((r) => r.assetId == _asset)) {
+            !records.any(
+              (r) => r.assetId == _asset || r.destinationId == _asset,
+            )) {
           _asset = null;
         }
         _loading = false;
@@ -241,6 +247,13 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         record.assetId,
         () => _assetName(record.after ?? record.before!),
       );
+      if (record.destinationId case final id?) {
+        assets.putIfAbsent(
+          id,
+          () =>
+              _assetName(record.destinationAfter ?? record.destinationBefore!),
+        );
+      }
     }
     final assetGroups = <String, String>{};
     for (final entry in assets.entries) {
@@ -259,7 +272,12 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           (assets[row.assetId]?.toLowerCase().contains(query) ?? false)) {
         return true;
       }
-      for (final snapshot in [?row.before, ?row.after]) {
+      for (final snapshot in [
+        ?row.before,
+        ?row.after,
+        ?row.destinationBefore,
+        ?row.destinationAfter,
+      ]) {
         final id = snapshot['institutionId'] as String?;
         if (_assetName(snapshot).toLowerCase().contains(query) ||
             (id != null &&
@@ -276,7 +294,9 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           (r) =>
               (_days == 0 || !r.time.isBefore(cutoff)) &&
               (_action == null || r.action == _action!.name) &&
-              (selectedName == null || assets[r.assetId] == selectedName) &&
+              (selectedName == null ||
+                  assets[r.assetId] == selectedName ||
+                  assets[r.destinationId] == selectedName) &&
               matches(r),
         )
         .toList();

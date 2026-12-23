@@ -1,5 +1,5 @@
-• Zoek een aandeel en wis de zoekopdracht. Controleer dat het zoekveld even groot blijft.
-• Tik op Wissen en controleer dat het veld op zijn plek blijft. Zonder invoer hoort de opslagtijd te verschijnen.
+• Leg saldotoenames, saldoafnames en overboekingen tussen vermogensrekeningen in dezelfde valuta vast. Bekijk ze in de wijzigingsgeschiedenis.
+• Controleer de veldafstand in formulieren voor bezittingen, transacties en dividend.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

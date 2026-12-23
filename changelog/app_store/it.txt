@@ -14,7 +14,7 @@ Criptovalute · Pro
 • Consulta i beni Binance spot, futures e del lead trader tramite accesso API in sola lettura.
 
 Patrimonio in più valute
-• Organizza liquidità, depositi e investimenti in categorie personalizzate. Imposta promemoria per le scadenze e simula l’effetto dei tassi di cambio sul totale.
+• Organizza liquidità, depositi e investimenti in categorie personalizzate. Imposta promemoria per le scadenze e simula l’effetto dei tassi di cambio sul totale. Registra aumenti e diminuzioni di saldo e trasferimenti tra conti patrimoniali nella stessa valuta. Consultali nella cronologia delle modifiche.
 
 Privacy e sicurezza
 • Nessuna registrazione. Con il portachiavi iCloud di sistema attivo, le credenziali possono sincronizzarsi tra dispositivi con lo stesso Apple Account. Non vengono inviate ai server dello sviluppatore né incluse nelle esportazioni JSON. Proteggi l’app con Face ID / Touch ID e nascondi gli importi con un tocco.
