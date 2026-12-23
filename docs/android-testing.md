@@ -14,7 +14,7 @@
 | `armeabi-v7a` | 只支持 32 位 ARM 的设备 |
 | `x86_64` | 64 位 x86 设备或模拟器 |
 
-**不再为 Android 测试包创建独立 Release 或独立发布标签。** APK 与测试说明只放在同版本的原有草稿／正式 Release。GitHub 草稿仅对仓库发布者可见，APK 会随版本发布后公开；日常测试继续使用 CI 产物。公开 Assets 仅有 APK 和 GitHub 自动源码 ZIP／tar.gz，校验文件、构建证据及安装说明保留在 Actions 原始产物中（30 天）。
+**不再为 Android 测试包创建独立 Release 或独立发布标签。** APK 与测试说明只放在同版本的原有草稿／正式 Release。GitHub 草稿仅对仓库发布者可见。草稿及正式 Release 的 Android 章节均按架构列出 APK 大小与独立下载链接；日常测试仍可从 CI 获取 ZIP，再选所需 APK。公开 Assets 仅有 APK 和 GitHub 自动源码 ZIP／tar.gz，校验文件、构建证据及安装说明保留在 Actions 原始产物中（30 天）。
 
 Android 测试 APK 有自己的实际构建号和源码 SHA，章节明确标示来源，不将其冒充正式 iOS 归档或该正式源码 tag 的同源二进制。
 

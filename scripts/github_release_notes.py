@@ -80,7 +80,23 @@ def split_android(body):
     return (before + after).strip(), json.loads(matches[0]) if matches else None
 
 
-def android_section(version, state=None, draft=True):
+def android_downloads(version, apks, tag):
+    if tag is not None and tag != f'v{version}' and not re.fullmatch(r'untagged-[0-9a-f]+', tag):
+        raise ValueError('Invalid Android download tag')
+    labels = {'arm64-v8a': '多数手机和平板 / Most phones and tablets',
+              'armeabi-v7a': '32-bit ARM', 'x86_64': '64-bit x86'}
+    rows = ['| 架构 / ABI | 适用设备 / Devices | 大小 / Size | APK |',
+            '| --- | --- | ---: | --- |']
+    for item in apks:
+        abi = item['abi']
+        name = item['apk']
+        download = (f'[下载 / Download](https://github.com/bitlap/iAssets/releases/download/{tag}/{name})'
+                    if tag else f'`{name}`')
+        rows.append(f'| `{abi}` | {labels[abi]} | {item["size"] / 1_000_000:.1f} MB | {download} |')
+    return '\n'.join(rows)
+
+
+def android_section(version, state=None, draft=True, *, draft_tag=None):
     validate_android_state(state, version)
     lines = [ANDROID_START, '## Android 测试版 / Android test build']
     lines.append('Android **目前仍为测试版**，主版本 Release 公开后也不会变成 Android 正式版。\n\nAndroid **目前仍為測試版**，主版本 Release 公開後也不會變成 Android 正式版。\n\nAndroid **remains a test build**, including APKs attached to published releases.')
@@ -88,19 +104,21 @@ def android_section(version, state=None, draft=True):
         lines.append('Android 测试构建通过检查后，将在本版本附上 APK。草稿期间可从 [Android CI](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster) 获取测试产物。\n\nAndroid 測試構建通過檢查後，會在本版本附上 APK；草稿期間可由上述 CI 取得。\n\nThe verified Android test APK will be attached to this version. Use the CI artifacts while this release is a draft.')
     else:
         lines.append('<!-- android-build: ' + json.dumps(state, sort_keys=True, ensure_ascii=True) + ' -->')
-        if draft and 'apks' in state:
-            lines.append('**Android 测试 APK 已按架构附于本版本草稿。** 一般手机和平板请选择 arm64-v8a。日常测试可从 [CI 产物 / CI artifacts](https://github.com/bitlap/iAssets/actions/runs/' + str(state['runID']) + ') 下载。\n\n**Android 測試 APK 已依架構附於草稿。** 一般手機和平板請選擇 arm64-v8a。\n\n**Architecture-specific APKs are attached to this draft.** Choose arm64-v8a for most phones and tablets.')
+        if 'apks' in state:
+            if draft:
+                run = state['runID']
+                lines.append(
+                    '草稿附件需要 GitHub 发布权限。其他测试者可登录 GitHub，从 [CI 产物 / CI artifacts]'
+                    f'(https://github.com/bitlap/iAssets/actions/runs/{run}) 下载 ZIP，解压后选择对应架构。'
+                    '\n\n草稿附件需要 GitHub 發布權限。其他測試者可登入 GitHub，從上述 CI 下載。'
+                    '\n\nDraft attachments require release access. Other testers can sign in to GitHub '
+                    'and download the ZIP from CI, then select the APK for their device.'
+                )
+            lines.append(android_downloads(
+                version, android_apks(state), draft_tag if draft else f'v{version}',
+            ))
         elif draft:
             lines.append('**Android 测试 APK 已附于本版本草稿**，随主版本公开分发。日常测试可从 [CI 产物](https://github.com/bitlap/iAssets/actions/runs/' + str(state['runID']) + ') 下载。\n\nAndroid 測試 APK 已附於本版本草稿，隨主版本公開分發；日常測試請使用上述 CI 產物。\n\nThe Android test APK is attached to this draft and becomes publicly downloadable when the main release is published. Use the CI artifacts for daily testing.')
-        elif 'apks' in state:
-            base = f'https://github.com/bitlap/iAssets/releases/download/v{version}/'
-            lines.append('按设备架构下载 / 依裝置架構下載 / Download by device architecture')
-            labels = {'arm64-v8a': '多数手机和平板 / Most phones and tablets',
-                      'armeabi-v7a': '32-bit ARM', 'x86_64': '64-bit x86'}
-            lines.append('\n'.join(
-                f'- [{item["abi"]} · {labels[item["abi"]]}]({base}{item["apk"]})'
-                for item in android_apks(state)
-            ))
         else:
             lines.append(f'[下载 Android 测试版 APK / Download Android test APK](https://github.com/bitlap/iAssets/releases/download/v{version}/{state["apk"]})')
         notes = (ROOT / 'changelog/android-test.md').read_text().strip()
@@ -110,11 +128,11 @@ def android_section(version, state=None, draft=True):
     return '\n\n'.join(lines)
 
 
-def compose(base, version, state=None, draft=True):
+def compose(base, version, state=None, draft=True, *, draft_tag=None):
     base, _ = split_android(base)
     if not supports_android(version):
         return base + '\n'
-    return base + '\n\n' + android_section(version, state, draft) + '\n'
+    return base + '\n\n' + android_section(version, state, draft, draft_tag=draft_tag) + '\n'
 
 
 def render(version, android_state=None, draft=True, include_android=True):
