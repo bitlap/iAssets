@@ -1,5 +1,5 @@
-• Genstart appen, og kontrollér indlæsningen af samlede aktiver, fordeling og daglige ændringer i Oversigt. Gemte værdier skal forblive synlige under opdateringen.
-• Kontrollér, at aktivgrafen som standard viser én måned, og at perioden kan ændres.
+• Skift mellem lyst og mørkt tema. Kontroller glaseffekten i navigation, valuta og filtre, menuer og formularer samt læsbarheden af beløb og indtastet tekst.
+• Åbn menuer, indtast et beløb og gem på telefon og tablet. Kontroller begge retninger, stor tekst, plads til tastaturet og sikre skærmområder.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

@@ -1,6 +1,6 @@
 # 发布测试索引
 
-Android 内测需额外验证 `store` 包不能获得测试 Pro、`internalDebug` 包无需购买即可使用 Pro，且两者包名和本机数据隔离。单元入口为 `test/services/internal_store_backend_test.dart`，原生入口为 `integration_test/android_platform_test.dart` 与 `integration_test/android_internal_test.dart`；Actions 仅在 master 生成直接安装包。安装、签名和升级见 [Android 内测指南](android-testing.md)，真实 Google 购买验收与测试权益分开记录。
+Android 内测需额外验证 `store` 包不能获得测试 Pro、`internal` 的调试与 Release 安装包均可免购买使用测试 Pro，且两者包名和本机数据隔离。单元入口为 `test/services/internal_store_backend_test.dart`，原生入口为 `integration_test/android_platform_test.dart` 与 `integration_test/android_internal_test.dart`；Actions 验证 x86_64 Release APK 可覆盖原调试内测包并启动，仅 master 上传各架构安装包。安装、签名和升级见 [Android 内测指南](android-testing.md)，真实 Google 购买验收与测试权益分开记录。
 
 配合 [发布前检查清单](../RELEASE_CHECKLIST.md) 使用。表中列出检查场景和现有测试入口，不代表这些场景已经全部覆盖或通过。
 

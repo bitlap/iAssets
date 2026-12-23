@@ -1,3 +1,4 @@
+import 'app_glass.dart';
 import '../../utils/center_toast.dart';
 
 import 'dart:async';
@@ -118,23 +119,54 @@ class AppSheetBody extends StatelessWidget {
   const AppSheetBody({super.key, required this.child, this.footer});
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Flexible(
-        child: SingleChildScrollView(
-          padding: footer == null
-              ? AppFormSpacing.bodyPadding
-              : AppFormSpacing.bodyWithFooterPadding,
-          child: child,
-        ),
-      ),
-      if (footer != null) ...[
-        const AppDivider(height: 1),
-        Padding(padding: AppFormSpacing.footerPadding, child: footer),
-      ],
-    ],
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final footerWidget = footer;
+      final compact =
+          appSheetConstraints(context).maxHeight <
+          MediaQuery.textScalerOf(context).scale(240);
+      // 操作区按自然高度布局；极矮窗口或长错误文案时限制其高度，
+      // 让正文和操作区分别滚动，保留可访问的输入与提交入口。
+      final maxFooterHeight = box.maxHeight.isFinite
+          ? box.maxHeight - (box.maxHeight * .35).clamp(0.0, 48.0)
+          : double.infinity;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Flexible(
+            child: SingleChildScrollView(
+              padding: footerWidget == null
+                  ? AppFormSpacing.bodyPadding
+                  : compact
+                  ? const EdgeInsets.symmetric(horizontal: 20)
+                  : AppFormSpacing.bodyWithFooterPadding,
+              child: child,
+            ),
+          ),
+          if (footerWidget != null)
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: maxFooterHeight),
+              child: SingleChildScrollView(
+                primary: false,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const AppDivider(height: 1),
+                    Padding(
+                      padding: compact
+                          ? const EdgeInsets.symmetric(horizontal: 20)
+                          : AppFormSpacing.footerPadding,
+                      child: footerWidget,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    },
   );
 }
 
@@ -205,14 +237,20 @@ class AppFormFieldGroup extends StatelessWidget {
 }
 
 /// 内容自然展开，仅以可用窗口的九成为上限，不预占空白高度。
-BoxConstraints appSheetConstraints(BuildContext context) => BoxConstraints(
-  maxHeight:
+BoxConstraints appSheetConstraints(BuildContext context) {
+  final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+  final available =
       (MediaQuery.sizeOf(context).height -
-              MediaQuery.viewInsetsOf(context).bottom -
+              keyboard -
               MediaQuery.paddingOf(context).top)
-          .clamp(0, double.infinity) *
-      AppFormSheet.heightFactor,
-);
+          .clamp(0.0, double.infinity);
+  // 横屏键盘占据大部分窗口时使用剩余高度，给输入正文留出完整行高。
+  return BoxConstraints(
+    maxHeight:
+        available *
+        (keyboard > 0 && available < 320 ? 1 : AppFormSheet.heightFactor),
+  );
+}
 
 /// 股票与账户表单共用的底部弹窗，处理键盘、安全区域与固定标题。
 class AppFormSheet extends StatelessWidget {
@@ -245,86 +283,101 @@ class AppFormSheet extends StatelessWidget {
     child: ConstrainedBox(
       constraints: appSheetConstraints(context)
           .copyWith(minWidth: MediaQuery.sizeOf(context).width),
-      child: Material(
-        color: backgroundColor ?? AppColors.surfaceOverlay,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          side: BorderSide(
-            color: AppColors.isDark
-                ? AppColors.overlayBorder
-                : Colors.transparent,
-            width: AppBorders.width,
-          ),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
-                child: Column(
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: AppColors.separator,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        if (closeButtonOnRight)
-                          SizedBox(width: 48, child: action)
-                        else
-                          _closeButton(context),
-                        Expanded(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                title,
-                                textAlign: TextAlign.center,
-                                style: TextStyles.sectionTitle,
-                              ),
-                              if (subtitle != null) ...[
-                                const SizedBox(height: AppFormSpacing.label),
-                                Text(
-                                  subtitle!,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyles.body13Grey,
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                        if (closeButtonOnRight)
-                          _closeButton(context)
-                        else
-                          SizedBox(width: 48, child: action),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              if (showHeaderDivider) const AppDivider(height: 1),
-              Flexible(child: child),
-            ],
+      child: AppGlass(
+        panel: true,
+        tint: backgroundColor,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        child: Material(
+          type: MaterialType.transparency,
+          child: SafeArea(
+            top: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _header(context),
+                if (showHeaderDivider) const AppDivider(height: 1),
+                Flexible(child: child),
+              ],
+            ),
           ),
         ),
       ),
     ),
   );
 
+  Widget _header(BuildContext context) {
+    final available = appSheetConstraints(context).maxHeight;
+    final compact = available < MediaQuery.textScalerOf(context).scale(240);
+    // 矮窗口隐藏拖动柄，标题自行滚动；关闭和操作按钮保持完整点击范围。
+    final titleHeight = compact ? 48.0 : (available * .35).clamp(48.0, 180.0);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(8, compact ? 0 : 10, 8, compact ? 0 : 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (!compact) ...[
+            Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.separator,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          Row(
+            children: [
+              if (closeButtonOnRight)
+                SizedBox(width: 48, child: action)
+              else
+                _closeButton(context),
+              Expanded(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: titleHeight),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: TextStyles.sectionTitle,
+                        ),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: AppFormSpacing.label),
+                          Text(
+                            subtitle!,
+                            textAlign: TextAlign.center,
+                            style: TextStyles.body13Grey,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (closeButtonOnRight)
+                _closeButton(context)
+              else
+                SizedBox(width: 48, child: action),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _closeButton(BuildContext context) => SizedBox(
     width: 48,
-    child: IconButton(
-      onPressed: onClose,
-      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-      icon: Icon(Icons.close, color: AppColors.textSecondary),
+    child: AppGlass(
+      shadow: false,
+      borderRadius: BorderRadius.circular(100),
+      child: IconButton(
+        onPressed: onClose,
+        tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+        icon: Icon(Icons.close, color: AppColors.textSecondary),
+      ),
     ),
   );
 }
@@ -336,7 +389,7 @@ InputDecoration appInputDecoration({
   Widget? prefixIcon,
 }) {
   final border = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
+    borderRadius: BorderRadius.circular(16),
     borderSide: AppBorders.side(),
   );
   return InputDecoration(
@@ -353,15 +406,15 @@ InputDecoration appInputDecoration({
     enabledBorder: border,
     disabledBorder: border,
     errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(16),
       borderSide: AppBorders.side(color: AppColors.danger),
     ),
     focusedErrorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(16),
       borderSide: AppBorders.side(color: AppColors.danger),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(16),
       borderSide: AppBorders.side(color: AppColors.accent),
     ),
   );

@@ -1,5 +1,5 @@
-• Riapri l’app e controlla in Panoramica il caricamento di attività totali, ripartizione e variazioni giornaliere. I valori salvati devono restare visibili durante l’aggiornamento.
-• Verifica che il grafico mostri un mese per impostazione predefinita e consenta di cambiare intervallo.
+• Alterna i temi chiaro e scuro. Controlla l’effetto vetro di navigazione, valuta e filtri, menu e moduli e la leggibilità di importi e testo inserito.
+• Su telefono e tablet, apri i menu, inserisci un importo e salva. Verifica entrambi gli orientamenti, il testo grande, lo spazio per la tastiera e le aree sicure.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

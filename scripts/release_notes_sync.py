@@ -22,10 +22,17 @@ def verify_state(release, state, version):
     notes.validate_android_state(state, version)
     if state is None:
         return
-    matches = [a for a in release['assets'] if a['name'] == state['apk']]
-    if len(matches) != 1 or any((matches[0].get('digest') != 'sha256:' + state['sha256'],
-                               matches[0]['size'] != state['size'], matches[0]['state'] != 'uploaded')):
-        raise ValueError('Android section does not match the attached APK')
+    verify_apks(release, notes.android_apks(state))
+
+
+def verify_apks(release, apks, allow_missing=False):
+    for apk in apks:
+        matches = [a for a in release['assets'] if a['name'] == apk['apk']]
+        if not matches and allow_missing:
+            continue
+        if len(matches) != 1 or any((matches[0].get('digest') != 'sha256:' + apk['sha256'],
+                                   matches[0]['size'] != apk['size'], matches[0]['state'] != 'uploaded')):
+            raise ValueError('Android section does not match the attached APK')
 
 
 def tagged_base(version, tag, call=api):

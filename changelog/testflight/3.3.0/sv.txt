@@ -1,5 +1,5 @@
-• Starta om appen. Kontrollera hur totala tillgångar, fördelning och dagliga förändringar läses in i översikten. Sparade värden ska vara synliga under uppdateringen.
-• Kontrollera att tillgångsdiagrammet visar en månad som standard och att tidsperioden kan ändras.
+• Växla mellan ljust och mörkt tema. Kontrollera glaseffekten i navigering, valuta och filter, menyer och formulär samt att belopp och inmatad text är läsbara.
+• Öppna menyer, ange ett belopp och spara på telefon och surfplatta. Kontrollera båda riktningarna, stor text, tangentbordsutrymme och säkra skärmområden.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 
