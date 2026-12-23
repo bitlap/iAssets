@@ -202,6 +202,7 @@ const Map<String, String> stringsTh = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'สกุลเงินที่แสดง',
   'homeMenuSettings': 'การตั้งค่าระบบ',
   'homeMenuImportExport': 'นำเข้าและส่งออก',
   "settingsTitle": "การตั้งค่า",

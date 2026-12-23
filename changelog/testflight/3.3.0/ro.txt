@@ -1,5 +1,5 @@
-• Comutați între temele luminoasă și întunecată. Verificați efectul de sticlă al navigării, monedei și filtrelor, meniurilor și formularelor și lizibilitatea sumelor și textului.
-• Pe telefon și tabletă, deschideți meniuri, introduceți o sumă și salvați. Verificați ambele orientări, textul mare, spațiul pentru tastatură și zonele sigure.
+• Verificați că în antet apare doar moneda curentă. Comutați între USD și CNY din Mai multe → Monedă de afișare.
+• Pe iPhone și iPad, comutați între Analiză, Acțiuni, Cripto și Active. Verificați moneda și sumele convertite.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

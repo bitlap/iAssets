@@ -204,6 +204,7 @@ const Map<String, String> stringsId = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Mata uang tampilan',
   'homeMenuSettings': 'Pengaturan sistem',
   'homeMenuImportExport': 'Impor dan ekspor',
   "settingsTitle": "Pengaturan",

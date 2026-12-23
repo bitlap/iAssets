@@ -201,6 +201,7 @@ const Map<String, String> stringsBn = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'প্রদর্শনের মুদ্রা',
   'homeMenuSettings': 'সিস্টেম সেটিংস',
   'homeMenuImportExport': 'ইমপোর্ট ও এক্সপোর্ট',
   "settingsTitle": "সেটিংস",

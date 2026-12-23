@@ -202,6 +202,7 @@ const Map<String, String> stringsSv = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Visningsvaluta',
   'homeMenuSettings': 'Systeminställningar',
   'homeMenuImportExport': 'Importera och exportera',
   "settingsTitle": "Inställningar",

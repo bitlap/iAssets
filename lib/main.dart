@@ -690,16 +690,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
                               rootNavigator: true,
                             ).pop(),
                       analysisTitle: L10n.t('analysisTitle'),
-                      currencyAction: CurrencySelectorButton(
-                        currency: _selectedCurrency,
-                        onTap: (ctx) => CurrencySelector.show(
-                          context: ctx,
-                          selectedCurrency: _selectedCurrency,
-                          onOpen: _currentIndex == 1
-                              ? _stockKey.currentState?.collapseExpandedStock
-                              : null,
-                          onCurrencyChanged: _changeCurrency,
-                        ),
+                      currency: _selectedCurrency,
+                      onSelectCurrency: (ctx) => CurrencySelector.show(
+                        context: ctx,
+                        selectedCurrency: _selectedCurrency,
+                        onOpen: _currentIndex == 1
+                            ? _stockKey.currentState?.collapseExpandedStock
+                            : null,
+                        onCurrencyChanged: _changeCurrency,
                       ),
                       analysisUpdatedAt: _analysisUpdatedAt,
                       stockTitle: StockConfig.homeTitle,

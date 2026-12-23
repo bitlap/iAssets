@@ -198,6 +198,7 @@ const Map<String, String> stringsJa = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': '表示通貨',
   'homeMenuSettings': 'システム設定',
   'homeMenuImportExport': 'インポート／エクスポート',
   "settingsTitle": "設定",

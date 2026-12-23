@@ -209,14 +209,12 @@ void main() {
                           stockTitle: '股票',
                           cryptoTitle: '数字币',
                           assetTitle: '资产',
-                          currencyAction: CurrencySelectorButton(
-                            currency: currency,
-                            onTap: (anchor) => CurrencySelector.show(
-                              context: anchor,
-                              selectedCurrency: currency,
-                              onCurrencyChanged: (value) =>
-                                  setState(() => currency = value),
-                            ),
+                          currency: currency,
+                          onSelectCurrency: (anchor) => CurrencySelector.show(
+                            context: anchor,
+                            selectedCurrency: currency,
+                            onCurrencyChanged: (value) =>
+                                setState(() => currency = value),
                           ),
                           onBackup: () {},
                           onSettings: () {},
@@ -329,7 +327,9 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(selected, 1);
-          await tester.tap(find.byType(CurrencySelectorButton));
+          await tester.tap(find.byKey(const ValueKey('home-actions-menu')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(L10n.t('homeMenuDisplayCurrency')));
           await tester.pumpAndSettle();
           final option = find.widgetWithText(PopupMenuItem<String>, 'USD');
           final menuGlass = find.ancestor(

@@ -200,6 +200,7 @@ const Map<String, String> stringsPtBr = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Moeda de exibição',
   'homeMenuSettings': 'Configurações do sistema',
   'homeMenuImportExport': 'Importar e exportar',
   "settingsTitle": "Configurações",

@@ -198,6 +198,7 @@ const Map<String, String> stringsHe = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'מטבע תצוגה',
   'homeMenuSettings': 'הגדרות מערכת',
   'homeMenuImportExport': 'ייבוא וייצוא',
   "settingsTitle": "הגדרות",

@@ -1,5 +1,5 @@
-• Alterna entre los temas claro y oscuro. Revisa el efecto de cristal en la navegación, moneda y filtros, menús y formularios, y la legibilidad de importes y entradas.
-• En teléfono y tableta, abre menús, introduce un importe y guarda. Revisa ambas orientaciones, texto grande, espacio para el teclado y áreas seguras.
+• Comprueba que el encabezado solo muestra la moneda actual. Cambia entre USD y CNY desde Más → Moneda de visualización.
+• En iPhone y iPad, alterna entre Análisis, Acciones, Cripto y Activos. Verifica la moneda y los importes convertidos.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

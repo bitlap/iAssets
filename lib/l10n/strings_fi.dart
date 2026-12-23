@@ -201,6 +201,7 @@ const Map<String, String> stringsFi = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Näyttövaluutta',
   'homeMenuSettings': 'Järjestelmäasetukset',
   'homeMenuImportExport': 'Tuo ja vie',
   "settingsTitle": "Asetukset",

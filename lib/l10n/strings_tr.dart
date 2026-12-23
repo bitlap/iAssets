@@ -202,6 +202,7 @@ const Map<String, String> stringsTr = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Görüntüleme para birimi',
   'homeMenuSettings': 'Sistem ayarları',
   'homeMenuImportExport': 'İçe ve dışa aktar',
   "settingsTitle": "Ayarlar",

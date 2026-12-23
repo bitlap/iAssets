@@ -1,5 +1,5 @@
-• Wissel tussen het lichte en donkere thema. Controleer het glaseffect van navigatie, valuta en filters, menu’s en formulieren, en de leesbaarheid van bedragen en invoer.
-• Open op telefoon en tablet menu’s, voer een bedrag in en sla op. Controleer beide schermstanden, grote tekst, toetsenbordruimte en veilige schermgebieden.
+• Controleer of bovenaan alleen de huidige valuta staat. Schakel tussen USD en CNY via Meer → Weergavevaluta.
+• Wissel op iPhone en iPad tussen Analyse, Aandelen, Crypto en Activa. Controleer de valuta en omgerekende bedragen.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

@@ -1,5 +1,5 @@
-• Alterna i temi chiaro e scuro. Controlla l’effetto vetro di navigazione, valuta e filtri, menu e moduli e la leggibilità di importi e testo inserito.
-• Su telefono e tablet, apri i menu, inserisci un importo e salva. Verifica entrambi gli orientamenti, il testo grande, lo spazio per la tastiera e le aree sicure.
+• Verifica che in alto compaia solo la valuta corrente. Passa da USD a CNY da Altro → Valuta di visualizzazione.
+• Su iPhone e iPad passa tra Analisi, Azioni, Cripto e Attività. Verifica la valuta e gli importi convertiti.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

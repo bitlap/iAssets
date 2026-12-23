@@ -202,6 +202,7 @@ const Map<String, String> stringsHi = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'प्रदर्शन मुद्रा',
   'homeMenuSettings': 'सिस्टम सेटिंग',
   'homeMenuImportExport': 'इंपोर्ट और एक्सपोर्ट',
   "settingsTitle": "सेटिंग्स",

@@ -199,6 +199,7 @@ const Map<String, String> stringsPl = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Waluta wyświetlania',
   'homeMenuSettings': 'Ustawienia systemowe',
   'homeMenuImportExport': 'Import i eksport',
   "settingsTitle": "Ustawienia",

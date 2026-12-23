@@ -1,5 +1,5 @@
-• Ganti tema terang dan gelap. Periksa efek kaca pada navigasi, mata uang dan filter, menu serta formulir, dan pastikan nominal serta teks input tetap terbaca.
-• Di ponsel dan tablet, buka menu, masukkan nominal, lalu simpan. Periksa orientasi potret dan lanskap, teks besar, jarak dari keyboard, serta area aman.
+• Pastikan bagian atas hanya menampilkan mata uang saat ini. Beralih antara USD dan CNY melalui Lainnya → Mata uang tampilan.
+• Di iPhone dan iPad, buka Analisis, Saham, Kripto dan Aset. Periksa mata uang dan jumlah hasil konversi.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

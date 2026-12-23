@@ -202,6 +202,7 @@ const Map<String, String> stringsRu = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Валюта отображения',
   'homeMenuSettings': 'Системные настройки',
   'homeMenuImportExport': 'Импорт и экспорт',
   "settingsTitle": "Настройки",

@@ -200,6 +200,7 @@ const Map<String, String> stringsRo = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Monedă de afișare',
   'homeMenuSettings': 'Setări de sistem',
   'homeMenuImportExport': 'Import și export',
   "settingsTitle": "Setări",

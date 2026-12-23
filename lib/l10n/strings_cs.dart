@@ -203,6 +203,7 @@ const Map<String, String> stringsCs = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Měna zobrazení',
   'homeMenuSettings': 'Systémová nastavení',
   'homeMenuImportExport': 'Import a export',
   "settingsTitle": "Nastavení",

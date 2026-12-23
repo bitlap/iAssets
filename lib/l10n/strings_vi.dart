@@ -202,6 +202,7 @@ const Map<String, String> stringsVi = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Tiền tệ hiển thị',
   'homeMenuSettings': 'Cài đặt hệ thống',
   'homeMenuImportExport': 'Nhập và xuất',
   "settingsTitle": "Cài đặt",

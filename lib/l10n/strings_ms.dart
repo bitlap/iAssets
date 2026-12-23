@@ -201,6 +201,7 @@ const Map<String, String> stringsMs = {
   "suffixCount": "",
   "suffixWan": "",
   "suffixYi": "",
+  'homeMenuDisplayCurrency': 'Mata wang paparan',
   'homeMenuSettings': 'Tetapan sistem',
   'homeMenuImportExport': 'Import dan eksport',
   "settingsTitle": "tetapan",
