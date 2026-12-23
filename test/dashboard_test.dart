@@ -312,6 +312,20 @@ void main() {
       expect(marker, findsNothing);
       await tester.pumpWidget(shell('USD'));
       await tester.pumpAndSettle();
+      final chartElement = tester.element(chart);
+      await tester.tap(chart);
+      await tester.pumpAndSettle();
+      expect(dateMarker, findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('analysisAnnual')));
+      await tester.pumpAndSettle();
+      expect(chart, findsNothing);
+      await tester.tap(find.byKey(const ValueKey('cryptoOverview')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 140));
+      expect(tester.element(chart), same(chartElement));
+      expect(allocationText(), initialAllocation);
+      expect(dateMarker, findsNothing);
+      await tester.pumpAndSettle();
       expect(
         tester
             .widget<MonthlyAmountChart>(find.byType(MonthlyAmountChart))

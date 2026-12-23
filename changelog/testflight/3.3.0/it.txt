@@ -1,4 +1,4 @@
-• Nella panoramica seleziona e deseleziona una data del grafico. Verifica che la pagina non si sposti e che la distribuzione mostri gli asset attuali.
+• Passa tra Panoramica, Azioni e Cripto. Controlla l’indicatore al primo caricamento e verifica che i dati caricati restino visibili al ritorno.
 • Espandi il grafico di profitti e perdite delle azioni. Controlla le date alle estremità e gli orari di inizio e fine nella vista Oggi.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.

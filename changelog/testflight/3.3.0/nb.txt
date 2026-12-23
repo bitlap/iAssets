@@ -1,4 +1,4 @@
-• Velg en dato i grafen i oversikten, og fjern deretter valget. Sjekk at siden holder seg på plass og at fordelingen viser dagens beholdninger.
+• Bytt mellom Oversikt, Aksjer og Krypto. Sjekk indikatoren ved første innlasting og at innlastede data fortsatt vises når du går tilbake.
 • Utvid grafen for gevinst og tap på aksjer, og sjekk datoene i begge ender og start- og sluttidene i I dag-visningen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.

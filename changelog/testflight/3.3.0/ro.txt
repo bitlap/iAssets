@@ -1,4 +1,4 @@
-• În prezentarea generală, selectați și deselectați o dată din grafic. Verificați dacă pagina rămâne pe loc și distribuția afișează activele curente.
+• Comutați între Prezentare generală, Acțiuni și Cripto. Verificați indicatorul la prima încărcare și dacă datele încărcate rămân vizibile la revenire.
 • Extindeți graficul de profit și pierdere pentru acțiuni. Verificați datele de la ambele capete și orele de început și sfârșit din vizualizarea Azi.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.

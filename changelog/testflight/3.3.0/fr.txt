@@ -1,4 +1,4 @@
-• Dans la vue d’ensemble, sélectionnez puis désélectionnez une date du graphique. Vérifiez que la page ne bouge pas et que la répartition indique toujours les actifs actuels.
+• Passez de la Vue d’ensemble aux Actions et aux Cryptos. Vérifiez l’indicateur au premier chargement et la présence des données au retour.
 • Déployez le graphique des gains et pertes sur actions. Vérifiez les dates aux deux extrémités ainsi que les heures de début et de fin dans Aujourd’hui.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.

@@ -1,4 +1,4 @@
-• V přehledu vyberte datum v grafu a výběr zrušte. Zkontrolujte, že stránka neposkočí a rozložení aktiv stále zobrazuje aktuální stav.
+• Přepínejte mezi Přehledem, Akciemi a Kryptoměnami. Zkontrolujte indikátor prvního načítání a zda po návratu zůstávají načtená data viditelná.
 • Rozbalte graf zisku a ztráty akcií a zkontrolujte data na obou koncích i počáteční a koncový čas v zobrazení Dnes.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.

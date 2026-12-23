@@ -37,6 +37,7 @@ void main() {
         persistence: fixtures.MemoryPersistence(),
       );
       addTearDown(store.dispose);
+      if (page == '数字币') await store.initialize();
       for (final brightness in Brightness.values) {
         for (final (width, scale) in [
           (390.0, 1.0),
@@ -65,6 +66,10 @@ void main() {
               ),
             ),
           );
+          if (page == '股票') {
+            expect(find.byType(EmptyStateWidget), findsNothing);
+            expect(find.byType(CircularProgressIndicator), findsOneWidget);
+          }
           for (var i = 0; i < 1000; i++) {
             await tester.runAsync(
               () => Future<void>.delayed(const Duration(milliseconds: 1)),
@@ -72,7 +77,7 @@ void main() {
             await tester.pump();
             if (find.byType(EmptyStateWidget).evaluate().isNotEmpty) break;
           }
-          // 空状态可能先于文件读取出现；排空事务后再验证，避免旧测试留下锁等待。
+          // 排空事务后再验证，避免旧测试留下锁等待。
           await drainTestStorage(tester);
           expect(find.byType(EmptyStateWidget), findsOneWidget);
           expect(

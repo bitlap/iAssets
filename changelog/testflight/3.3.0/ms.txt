@@ -1,4 +1,4 @@
-• Dalam Gambaran Keseluruhan, pilih tarikh pada carta dan kosongkan pilihan itu. Pastikan halaman kekal pada kedudukannya dan peruntukan aset memaparkan data semasa.
+• Beralih antara Gambaran Keseluruhan, Saham dan Kripto. Semak penunjuk ketika pemuatan pertama dan pastikan data kekal kelihatan apabila kembali.
 • Kembangkan carta untung rugi saham dan semak tarikh di kedua-dua hujung serta waktu mula dan tamat dalam paparan Hari Ini.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
