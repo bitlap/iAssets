@@ -1,3 +1,5 @@
+import 'package:assets/l10n/l10n.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -180,6 +182,7 @@ void main() {
               key.currentState!.stocks.single.currentPrice == 13,
         );
         expect(done, isFalse);
+        expect(find.text(L10n.t('dataRefreshing')), findsOneWidget);
         await tester.runAsync(() async {
           expect((await IcloudStorage.loadTodayProfit()).baseline, isNull);
         });
@@ -193,6 +196,7 @@ void main() {
             );
           });
           expect(quotes.forced.length, 1);
+          expect(queuedDone, isFalse);
         }
         actions.pending.complete(
           CorporateActionResult(
@@ -213,6 +217,8 @@ void main() {
         );
         await _wait(tester, () => done && (dueSplit || queuedDone));
         await tester.runAsync(() => refresh);
+        await tester.pump();
+        expect(find.text(L10n.t('dataRefreshing')), findsNothing);
         expect(quotes.forced, everyElement(isTrue));
         if (dueSplit) {
           await tester.runAsync(() async {
