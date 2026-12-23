@@ -150,6 +150,64 @@ class AndroidVersionAssetsTests(unittest.TestCase):
             self.assertIn('already public', result['skipped'])
             self.assertEqual(len(mutations), count)
 
+    def split_artifact(self, run):
+        evidence = {key: value for key, value in self.evidence.items() if key not in ('apk', 'sha256')}
+        evidence.update(build=str(100000 + run['run_number']), sourceSHA=run['head_sha'],
+                        runURL=run['html_url'], debuggable=False, apks=[])
+        (self.directory / self.evidence['apk']).unlink()
+        for abi in publisher.notes.ANDROID_ABIS:
+            name = publisher.notes.android_apk_name('3.3.0', evidence['build'], run['head_sha'], abi)
+            data = abi.encode()
+            (self.directory / name).write_bytes(data)
+            evidence['apks'].append({'abi': abi, 'apk': name, 'sha256': hashlib.sha256(data).hexdigest(), 'size': len(data)})
+        (self.directory / 'SHA256SUMS').write_text(''.join(
+            f'{item["sha256"]}  {item["apk"]}\n' for item in evidence['apks']
+        ))
+        (self.directory / 'evidence.json').write_text(json.dumps(evidence))
+        return evidence
+
+    def test_split_release_replaces_legacy_and_recovers_after_interrupted_cleanup(self):
+        import release_notes_sync
+        notes = publisher.notes
+        legacy = publisher.validate(self.directory, self.run)
+        api, database, mutations = self.fake_api()
+        with patch.object(publisher, 'api', side_effect=api):
+            publisher.publish(self.run, *legacy)
+        run = {**self.run, 'run_number': 11, 'id': 124, 'head_sha': 'c' * 40}
+        evidence = self.split_artifact(run)
+        split = publisher.validate(self.directory, run)
+
+        def interrupt(path, method='GET', data=None, raw=False):
+            if path.startswith('/releases/assets/') and method == 'DELETE':
+                raise TimeoutError('interrupted cleanup')
+            return api(path, method, data, raw)
+
+        with patch.object(publisher, 'api', side_effect=interrupt):
+            with self.assertRaisesRegex(TimeoutError, 'cleanup'):
+                publisher.publish(run, *split)
+        transitional = notes.split_android(database[7]['body'])[1]
+        self.assertIn('replaced', transitional)
+        self.assertEqual(len(database[7]['assets']), 4)
+        release_notes_sync.sync('3.3.0', call=api)
+        self.assertEqual(notes.split_android(database[7]['body'])[1], transitional)
+        with patch.object(publisher, 'api', side_effect=api):
+            publisher.publish(run, *split)
+        state = notes.split_android(database[7]['body'])[1]
+        self.assertNotIn('replaced', state)
+        self.assertEqual({item['name'] for item in database[7]['assets']},
+                         {apk['apk'] for apk in evidence['apks']})
+        for item in evidence['apks']:
+            self.assertIn('/releases/download/v3.3.0/' + item['apk'],
+                          notes.compose(notes.render('3.3.0'), '3.3.0', state, draft=False))
+
+    def test_split_artifact_rejects_missing_architecture_and_debuggable_build(self):
+        evidence = self.split_artifact(self.run)
+        publisher.validate(self.directory, self.run)
+        for updated in ({**evidence, 'debuggable': True}, {**evidence, 'apks': evidence['apks'][:-1]}):
+            (self.directory / 'evidence.json').write_text(json.dumps(updated))
+            with self.assertRaises(ValueError):
+                publisher.validate(self.directory, self.run)
+
     def test_corrupt_target_asset_stops_before_mutations(self):
         evidence, files, hashes = publisher.validate(self.directory, self.run)
         api, database, mutations = self.fake_api()

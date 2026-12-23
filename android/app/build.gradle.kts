@@ -42,20 +42,6 @@ android {
         versionName = flutter.versionName
     }
 
-    flavorDimensions += "distribution"
-    productFlavors {
-        create("store") {
-            dimension = "distribution"
-            resValue("string", "app_name", "iAssets")
-        }
-        create("internal") {
-            dimension = "distribution"
-            applicationIdSuffix = ".internal"
-            versionNameSuffix = "-internal"
-            resValue("string", "app_name", "iAssets Test Pro")
-        }
-    }
-
     signingConfigs {
         System.getenv("IASSETS_ANDROID_DEBUG_KEYSTORE")?.let { path ->
             getByName("debug").storeFile = file(path)
@@ -70,13 +56,29 @@ android {
 
     buildTypes {
         release {
+            proguardFiles("proguard-rules.pro")
+        }
+    }
+
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("store") {
+            dimension = "distribution"
+            resValue("string", "app_name", "iAssets")
             signingConfig = signingConfigs.findByName("release")
+        }
+        create("internal") {
+            dimension = "distribution"
+            applicationIdSuffix = ".internal"
+            versionNameSuffix = "-internal"
+            resValue("string", "app_name", "iAssets Test Pro")
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 }
 
 gradle.taskGraph.whenReady {
-    if (allTasks.any { it.project == project && it.name.contains("Release") } && !hasReleaseSigning) {
+    if (allTasks.any { it.project == project && it.name.contains("StoreRelease") } && !hasReleaseSigning) {
         throw GradleException("Configure IASSETS_ANDROID_KEY_PROPERTIES or android/key.properties before building a release.")
     }
 }

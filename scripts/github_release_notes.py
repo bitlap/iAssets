@@ -9,6 +9,18 @@ ROOT = Path(__file__).resolve().parent.parent
 GITHUB_LANGUAGES = ('简体中文', '繁體中文', 'English')
 ANDROID_START = '<!-- android-test:start -->'
 ANDROID_END = '<!-- android-test:end -->'
+ANDROID_ABIS = ('arm64-v8a', 'armeabi-v7a', 'x86_64')
+
+
+def android_apk_name(version, build, sha, abi=None):
+    suffix = f'-{abi}' if abi else ''
+    return f'iAssets-{version}-internal-{build}-{sha[:12]}{suffix}.apk'
+
+
+def android_apks(state):
+    if 'apks' in state:
+        return state['apks']
+    return [{key: state[key] for key in ('apk', 'sha256', 'size')}]
 
 
 def render_source(version, source):
@@ -38,12 +50,21 @@ def validate_android_state(state, version):
     if state is None:
         return
     if (state['version'] != version or not re.fullmatch(r'[0-9a-f]{40}', state['sourceSHA'])
-            or not re.fullmatch(r'[0-9a-f]{64}', state['sha256'])
             or not re.fullmatch(r'\d+', state['build'])
-            or not isinstance(state['runID'], int) or state['runID'] <= 0
-            or not isinstance(state['size'], int) or state['size'] <= 0
-            or state['apk'] != f'iAssets-{version}-internal-{state["build"]}-{state["sourceSHA"][:12]}.apk'):
+            or not isinstance(state['runID'], int) or state['runID'] <= 0):
         raise ValueError('Invalid Android build metadata')
+    apks = android_apks(state)
+    if 'apks' in state and tuple(item.get('abi') for item in apks) != ANDROID_ABIS:
+        raise ValueError('Expected one Android APK per supported architecture')
+    for item in apks:
+        if (item['apk'] != android_apk_name(version, state['build'], state['sourceSHA'], item.get('abi'))
+                or not re.fullmatch(r'[0-9a-f]{64}', item['sha256'])
+                or not isinstance(item['size'], int) or item['size'] <= 0):
+            raise ValueError('Invalid Android build metadata')
+    if previous := state.get('replaced'):
+        if 'replaced' in previous or int(previous['build']) >= int(state['build']):
+            raise ValueError('Invalid pending Android attachment replacement')
+        validate_android_state(previous, version)
 
 
 def split_android(body):
@@ -67,8 +88,19 @@ def android_section(version, state=None, draft=True):
         lines.append('Android 测试构建通过检查后，将在本版本附上 APK。草稿期间可从 [Android CI](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster) 获取测试产物。\n\nAndroid 測試構建通過檢查後，會在本版本附上 APK；草稿期間可由上述 CI 取得。\n\nThe verified Android test APK will be attached to this version. Use the CI artifacts while this release is a draft.')
     else:
         lines.append('<!-- android-build: ' + json.dumps(state, sort_keys=True, ensure_ascii=True) + ' -->')
-        if draft:
+        if draft and 'apks' in state:
+            lines.append('**Android 测试 APK 已按架构附于本版本草稿。** 一般手机和平板请选择 arm64-v8a。日常测试可从 [CI 产物 / CI artifacts](https://github.com/bitlap/iAssets/actions/runs/' + str(state['runID']) + ') 下载。\n\n**Android 測試 APK 已依架構附於草稿。** 一般手機和平板請選擇 arm64-v8a。\n\n**Architecture-specific APKs are attached to this draft.** Choose arm64-v8a for most phones and tablets.')
+        elif draft:
             lines.append('**Android 测试 APK 已附于本版本草稿**，随主版本公开分发。日常测试可从 [CI 产物](https://github.com/bitlap/iAssets/actions/runs/' + str(state['runID']) + ') 下载。\n\nAndroid 測試 APK 已附於本版本草稿，隨主版本公開分發；日常測試請使用上述 CI 產物。\n\nThe Android test APK is attached to this draft and becomes publicly downloadable when the main release is published. Use the CI artifacts for daily testing.')
+        elif 'apks' in state:
+            base = f'https://github.com/bitlap/iAssets/releases/download/v{version}/'
+            lines.append('按设备架构下载 / 依裝置架構下載 / Download by device architecture')
+            labels = {'arm64-v8a': '多数手机和平板 / Most phones and tablets',
+                      'armeabi-v7a': '32-bit ARM', 'x86_64': '64-bit x86'}
+            lines.append('\n'.join(
+                f'- [{item["abi"]} · {labels[item["abi"]]}]({base}{item["apk"]})'
+                for item in android_apks(state)
+            ))
         else:
             lines.append(f'[下载 Android 测试版 APK / Download Android test APK](https://github.com/bitlap/iAssets/releases/download/v{version}/{state["apk"]})')
         notes = (ROOT / 'changelog/android-test.md').read_text().strip()

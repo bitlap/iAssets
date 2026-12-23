@@ -19,7 +19,7 @@
 
 只引入官方 Google 登录和购买的 Android 实现包并显式初始化，不为 iOS 引入另一套购买 SDK。插件中的 iOS／Darwin 实现供 iOS 使用，Android 注册对应 Android 实现。自定义 Swift 通道需要 Kotlin 实现，不能依赖打包器转换。
 
-内测 APK 的下载、免费测试 Pro、独立包名及升级说明见 [Android 内测指南](android-testing.md)。`store` flavor 保留正式商店规则，`internalDebug` 专供直接安装测试；iOS 不使用这两个 Android flavor。
+内测 APK 的下载、免费测试 Pro、独立包名及升级说明见 [Android 内测指南](android-testing.md)。`store` flavor 保留正式商店规则，`internal` flavor 采用 Release 模式按架构分包，供直接安装测试；iOS 不使用这两个 Android flavor。
 
 ## Google Drive
 

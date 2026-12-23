@@ -24,7 +24,7 @@ class MainActivity : FlutterFragmentActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         MethodChannel(messenger, "org.bitlap.assets/build-channel").setMethodCallHandler { call, result ->
             if (call.method == "internalPro") {
-                result.success(BuildConfig.DEBUG && BuildConfig.FLAVOR == "internal" && packageName == "org.bitlap.assets.internal")
+                result.success(BuildConfig.FLAVOR == "internal" && packageName == "org.bitlap.assets.internal")
             } else result.notImplemented()
         }
         val integrity = PlayIntegrityBridge(this)
