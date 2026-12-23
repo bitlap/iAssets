@@ -94,21 +94,37 @@ class StockDataManager {
   // Keep partial quotes for the list, but never mix them into a new chart point.
   static bool canSample(
     List<StockModel> stocks,
-    Map<String, StockQuote?> quotes,
-  ) {
-    if (!stocks.any((s) => s.shares > 0)) return false;
+    Map<String, StockQuote?> quotes, {
+    bool allowEmpty = false,
+  }) {
+    if (!allowEmpty && !stocks.any((s) => s.shares > 0)) return false;
     for (final stock in stocks) {
       if (stock.hasTradeConflict) return false;
-      if (stock.shares <= 0 || stock.isCustom) continue;
+      if (stock.shares <= 0) continue;
+      final fx = ExchangeRateService();
+      if (ExchangeRateService.requiresExchangeRate(
+            stock.currency,
+            AppConfig.defaultCurrency,
+          ) &&
+          (!fx.canSample ||
+              fx.cachedConversionRate(
+                    stock.currency,
+                    AppConfig.defaultCurrency,
+                  ) ==
+                  null)) {
+        return false;
+      }
+      if (stock.isCustom) continue;
       final quote = quotes[stock.secid];
       if (quote == null ||
           !quote.currentPrice.isFinite ||
           quote.currentPrice <= 0 ||
-          ExchangeRateService().cachedConversionRate(
+          (ExchangeRateService.requiresExchangeRate(
                 quote.currency,
                 stock.currency,
-              ) ==
-              null) {
+              ) &&
+              !fx.canSample) ||
+          fx.cachedConversionRate(quote.currency, stock.currency) == null) {
         return false;
       }
     }
@@ -126,13 +142,29 @@ class StockDataManager {
     void Function(bool)? onSampleReady,
     bool Function()? isCurrent,
   }) async {
-    if (stocks.isEmpty) return stocks;
+    if (stocks.isEmpty) {
+      onSampleReady?.call(true);
+      return stocks;
+    }
     // 名称与行情并行查询；英文名不作为行情更新时间，也不改写成本或记录。
     final names = nameService ?? StockNameService.instance;
     final namesFuture = names
         .fillMissing(stocks)
         .catchError((Object _, StackTrace _) => stocks);
+    final requestedAfter = DateTime.now();
     final quotes = await fetchQuotes(quoteService, stocks, force: forceQuotes);
+    final fresh = onSampleReady == null
+        ? null
+        : {
+            for (final entry in quotes.entries)
+              if (quoteService.requestedAt(entry.key) case final requestedAt?)
+                if (!requestedAt.isBefore(requestedAfter) &&
+                    identical(
+                      entry.value,
+                      quoteService.getCachedQuote(entry.key),
+                    ))
+                  entry.key: entry.value,
+          };
     final named = await namesFuture.timeout(
       StockNameService.maxWaitAfterQuotes,
       onTimeout: () => names.applyCachedNames(stocks),
@@ -146,7 +178,9 @@ class StockDataManager {
       await ExchangeRateService().fetchRates();
     }
     if (isCurrent?.call() == false) return stocks;
-    onSampleReady?.call(canSample(stocks, quotes));
+    if (fresh != null) {
+      onSampleReady!(canSample(stocks, fresh, allowEmpty: true));
+    }
     if (quotes.isEmpty && identical(named, stocks)) return stocks;
     final updated = quotes.isEmpty
         ? named

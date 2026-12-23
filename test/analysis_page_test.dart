@@ -1381,6 +1381,46 @@ void main() {
       await drainTestStorage(tester);
     });
   }
+  testWidgets('分析各页等本机记录读完才显示空状态', (tester) async {
+    L10n.applyLanguage('zh');
+    final terms = Completer<List<DepositTerm>>();
+    Widget shell(bool? stockReady) => MaterialApp(
+      home: Scaffold(
+        body: AnalysisPage(
+          active: true,
+          stockRecordsReady: stockReady,
+          loadTerms: () => terms.future,
+          currency: 'USD',
+          currencyInHeader: true,
+          onCurrencyChanged: (_) {},
+          onRegister: (_, _) {},
+          stocks: const [],
+          operations: const {},
+          dividends: const {},
+        ),
+      ),
+    );
+    await tester.pumpWidget(shell(null));
+    final pager = tester
+        .widget<PageView>(find.byKey(const ValueKey('analysis-pages')))
+        .controller!;
+    for (var index = 0; index < 4; index++) {
+      pager.jumpToPage(index);
+      await tester.pumpAndSettle();
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.byType(EmptyStateWidget), findsNothing);
+    }
+
+    terms.complete([]);
+    await tester.pumpWidget(shell(true));
+    for (var index = 0; index < 4; index++) {
+      pager.jumpToPage(index);
+      await tester.pumpAndSettle();
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.byType(EmptyStateWidget), findsWidgets);
+    }
+  });
+
   testWidgets('已有派息首帧展示，未缓存公告逐只补齐，不等慢请求或重复请求', (tester) async {
     tester.view.physicalSize = const Size(400, 2400);
     tester.view.devicePixelRatio = 1;

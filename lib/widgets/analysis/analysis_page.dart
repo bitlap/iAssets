@@ -66,7 +66,6 @@ import '../../config/app_config.dart';
 import '../../models/asset_account.dart';
 import '../../models/asset_category.dart';
 import '../../services/asset_history.dart';
-import '../../services/icloud_storage.dart';
 import '../../services/exchange_rate_service.dart';
 import '../../utils/asset_calculator.dart';
 
@@ -79,7 +78,10 @@ typedef DashboardInput = ({
   double cryptoUsd,
   bool includeCrypto,
   bool ready,
+  bool loading,
   bool demo,
+  int historyRevision,
+  Future<List<PortfolioDay>> Function() loadHistory,
   Future<bool> Function() refresh,
 });
 
@@ -92,6 +94,9 @@ class AnalysisPage extends StatefulWidget {
   final Map<String, List<DividendRecord>> dividends;
   final String currency;
   final bool active;
+
+  /// Null while the stock records are loading, false when the read failed.
+  final bool? stockRecordsReady;
   final bool currencyInHeader;
   final ValueChanged<String> onCurrencyChanged;
   final void Function(StockModel, DividendRecord?) onRegister;
@@ -109,6 +114,7 @@ class AnalysisPage extends StatefulWidget {
     required this.dividends,
     required this.currency,
     required this.active,
+    this.stockRecordsReady = true,
     this.currencyInHeader = false,
     required this.onCurrencyChanged,
     required this.onRegister,
@@ -240,7 +246,22 @@ class AnalysisPageState extends State<AnalysisPage>
   }
 
   List<DepositTerm> _terms = [];
+  late bool _termsLoading = widget.loadTerms != null;
   bool _termError = false;
+
+  bool get _stockRecordsLoading => widget.stockRecordsReady == null;
+  bool get _stockRecordsFailed => widget.stockRecordsReady == false;
+
+  Widget _loadingContent() => const Padding(
+    padding: EdgeInsets.all(AppLayout.sectionGap),
+    child: Center(
+      child: SizedBox(
+        width: 28,
+        height: 3,
+        child: LinearProgressIndicator(value: 0),
+      ),
+    ),
+  );
   int _termGeneration = 0;
   IncomeSource _source = IncomeSource.all;
   void showCalendar() => setState(() {
@@ -251,16 +272,21 @@ class AnalysisPageState extends State<AnalysisPage>
   Future<void> _loadTerms() async {
     if (widget.loadTerms == null) return;
     final token = ++_termGeneration;
+    if (!_termsLoading) setState(() => _termsLoading = true);
     try {
       final terms = await widget.loadTerms!();
       if (!mounted || token != _termGeneration) return;
       setState(() {
         _terms = terms;
+        _termsLoading = false;
         _termError = false;
       });
     } catch (_) {
       if (mounted && token == _termGeneration) {
-        setState(() => _termError = true);
+        setState(() {
+          _termsLoading = false;
+          _termError = true;
+        });
       }
     }
   }
@@ -586,6 +612,43 @@ class AnalysisPageState extends State<AnalysisPage>
       itemBuilder: (context, page) {
         final index = page - _offset;
         if (index < 0) return _overview();
+        final stockOnly = index == 1 || index == 3;
+        final hasStockData = index == 1
+            ? widget.stocks.any((stock) => stock.shares > 0)
+            : index == 3
+            ? _records.isNotEmpty
+            : widget.stocks.isNotEmpty ||
+                  widget.closed.isNotEmpty ||
+                  _records.isNotEmpty;
+        final source = index == 0 ? _source : _annualSource;
+        final needsStock = stockOnly || source != IncomeSource.interest;
+        final needsTerms = !stockOnly && source != IncomeSource.dividend;
+        final hasData =
+            (needsStock && hasStockData) || (needsTerms && _terms.isNotEmpty);
+        final loading =
+            (needsStock && _stockRecordsLoading) ||
+            (needsTerms && _termsLoading);
+        final failed =
+            (needsStock && _stockRecordsFailed) || (needsTerms && _termError);
+        if (!hasData && (loading || failed)) {
+          return PortfolioPanes(
+            onRefresh: _refreshAll,
+            slivers: [
+              SliverEmptyState(
+                bottomInset: FloatingBottomBar.contentInset(context),
+                child: loading
+                    ? _loadingContent()
+                    : TextButton(
+                        onPressed: () async {
+                          await widget.onRefreshRecords?.call();
+                          await _refreshAll();
+                        },
+                        child: Text(L10n.t('activityRetry')),
+                      ),
+              ),
+            ],
+          );
+        }
         if (index == 3) {
           return GlobalDividendPage(
             key: _dividendPage,
@@ -880,6 +943,12 @@ class AnalysisPageState extends State<AnalysisPage>
     );
     final days = DateUtils.getDaysInMonth(_month.year, _month.month);
     final dividends = _source != IncomeSource.interest;
+    final scheduleLoading =
+        (_source != IncomeSource.dividend && _termsLoading) ||
+        (dividends && (_stockRecordsLoading || _loading));
+    final scheduleFailed =
+        (_source != IncomeSource.dividend && _termError) ||
+        (dividends && _stockRecordsFailed);
     final combined =
         _source == IncomeSource.interest ||
         (_source == IncomeSource.all && _terms.isNotEmpty);
@@ -1160,10 +1229,19 @@ class AnalysisPageState extends State<AnalysisPage>
       if (selectedTerms.isEmpty &&
           selectedRecords.isEmpty &&
           selectedEvents.isEmpty)
-        EmptyStateWidget(
-          icon: Icons.event_busy_outlined,
-          title: L10n.t(combined ? 'incomeEmpty' : 'analysisNoEvents'),
-        ),
+        if (scheduleLoading)
+          _loadingContent()
+        else
+          EmptyStateWidget(
+            icon: Icons.event_busy_outlined,
+            title: L10n.t(
+              scheduleFailed
+                  ? 'analysisUnavailable'
+                  : combined
+                  ? 'incomeEmpty'
+                  : 'analysisNoEvents',
+            ),
+          ),
       for (final term in selectedTerms)
         if (!term.paid && term.current && !term.renewed) ...[
           _gap(),
@@ -1211,12 +1289,16 @@ class AnalysisPageState extends State<AnalysisPage>
       overview,
       content,
       detailKey: ValueKey(_selected),
-      empty: upcoming.isEmpty
-          ? EmptyStateWidget(
+      empty: upcoming.isNotEmpty
+          ? null
+          : scheduleLoading
+          ? _loadingContent()
+          : EmptyStateWidget(
               icon: Icons.schedule_outlined,
-              title: L10n.t('profitNoData'),
-            )
-          : null,
+              title: L10n.t(
+                scheduleFailed ? 'analysisUnavailable' : 'profitNoData',
+              ),
+            ),
       footer: [
         if (received.missing > 0 || forecast.missing > 0) ...[
           _gap(),
@@ -2241,7 +2323,11 @@ class AnalysisPageState extends State<AnalysisPage>
         _annualSource,
         _scope,
       )),
-      empty: hasData ? null : _annualEmpty(dividend: dividend),
+      empty: hasData
+          ? null
+          : (!interest && _stockRecordsLoading) || (!dividend && _termsLoading)
+          ? _loadingContent()
+          : _annualEmpty(dividend: dividend),
       footer: [
         _gap(),
         if (interest) ...[

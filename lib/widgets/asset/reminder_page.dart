@@ -321,7 +321,7 @@ class _ReminderPageState extends State<ReminderPage>
         title: Text(L10n.t('reminderTitle'), style: TextStyles.appBarTitle),
       ),
       body: SafeArea(
-        child: failed
+        child: failed && s == null
             ? Center(
                 child: TextButton(
                   onPressed: _load,
@@ -335,6 +335,13 @@ class _ReminderPageState extends State<ReminderPage>
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 36),
                   children: [
+                    if (failed)
+                      Center(
+                        child: TextButton(
+                          onPressed: _load,
+                          child: Text(L10n.t('activityRetry')),
+                        ),
+                      ),
                     DetailPanel.options([
                       detailOption(
                         Icons.notifications_none,

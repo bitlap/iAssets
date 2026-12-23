@@ -94,6 +94,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       AssetDataManager.saveAssets(assets, requireSuccess: true, base: base);
   List<AssetBase> _assets = [];
   bool _isLoading = false;
+  bool _hasLoaded = false;
   AssetSnapshot? _storageBase;
   bool _rolloverOpen = false;
   bool _assetDialogOpen = false;
@@ -272,6 +273,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       setState(() {
         _storageBase = IcloudStorage.assetSnapshotFor(assets);
         _assets = assets;
+        _hasLoaded = true;
         _categories = categories;
         if (!preserveExpansion) _expandedCategories.clear();
         _sectionOrder = order;
@@ -282,12 +284,15 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
     } catch (error) {
       renewalError = error;
       renewalFailed = true;
+      debugPrint('[资产] 读取失败: ${error.runtimeType}');
     } finally {
-      if (mounted && showOverlay) setState(() => _isLoading = false);
+      _lastLoadError = renewalFailed
+          ? (renewalError ?? StateError('renewal'))
+          : null;
+      if (mounted && (showOverlay || !_hasLoaded)) {
+        setState(() => _isLoading = false);
+      }
     }
-    _lastLoadError = renewalFailed
-        ? (renewalError ?? StateError('renewal'))
-        : null;
     if (mounted && renewalFailed) {
       _autoRenewTimer?.cancel();
       CenterToast.failure(
@@ -910,6 +915,22 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    if (!_hasLoaded) {
+      return PortfolioPanes(
+        onRefresh: _refreshAssets,
+        slivers: [
+          SliverEmptyState(
+            bottomInset: FloatingBottomBar.contentInset(context),
+            child: _lastLoadError != null && _loadInFlight == null
+                ? TextButton(
+                    onPressed: _load,
+                    child: Text(L10n.t('activityRetry')),
+                  )
+                : const CircularProgressIndicator.adaptive(),
+          ),
+        ],
+      );
+    }
     return Stack(
       children: [
         LayoutBuilder(
@@ -1017,7 +1038,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
             );
           },
         ),
-        if (_isLoading)
+        if (_isLoading && _loadInFlight == null)
           Container(
             color: Colors.black26,
             alignment: Alignment.center,

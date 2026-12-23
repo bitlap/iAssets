@@ -51,7 +51,10 @@ extension _DashboardPage on AnalysisPageState {
       active: widget.active && _visibleTab == -_offset,
       balances: _balances,
       failed: _balanceError,
-      termError: _termError,
+      incomeError: _termError || _stockRecordsFailed,
+      incomeLoading: _termsLoading || _stockRecordsLoading,
+      scheduleLoading: _termsLoading || _stockRecordsLoading || _loading,
+      stockRecordsReady: widget.stockRecordsReady,
       stats: stats,
       rows: rows.take(3).toList(),
       amount: _incomeTotal,
@@ -83,7 +86,10 @@ class _Dashboard extends StatefulWidget {
     required this.active,
     required this.balances,
     required this.failed,
-    required this.termError,
+    required this.incomeError,
+    required this.incomeLoading,
+    required this.scheduleLoading,
+    required this.stockRecordsReady,
     required this.stats,
     required this.rows,
     required this.amount,
@@ -97,7 +103,8 @@ class _Dashboard extends StatefulWidget {
   final List<StockModel> stocks;
   final bool active;
   final _Balance? balances;
-  final bool failed, termError;
+  final bool failed, incomeError, incomeLoading, scheduleLoading;
+  final bool? stockRecordsReady;
   final AnnualIncome stats;
   final List<_Schedule> rows;
   final String Function(ConvertedTotal) amount;
@@ -116,7 +123,6 @@ class _DashboardState extends State<_Dashboard>
   String? selectedDay;
   List<PortfolioDay> days = [];
   PortfolioDay? live;
-  String? signature;
   PortfolioDay? get focusDay =>
       days.where((d) => d.day == selectedDay).firstOrNull;
   double? value(PortfolioDay d) =>
@@ -124,8 +130,12 @@ class _DashboardState extends State<_Dashboard>
   String? selectedSlice;
 
   int generation = 0;
+  bool historyLoading = true;
   bool historyError = false;
   double? total;
+
+  bool get valuationLoading =>
+      !widget.failed && (widget.balances == null || widget.input.loading);
   static const palette = [
     Color(0xff087ffe),
     Color(0xff20b59e),
@@ -155,7 +165,8 @@ class _DashboardState extends State<_Dashboard>
   @override
   void initState() {
     super.initState();
-    _observe();
+    _updateValuation();
+    if (widget.active && !widget.input.demo) _readHistory();
   }
 
   @override
@@ -164,7 +175,11 @@ class _DashboardState extends State<_Dashboard>
     final sourceChanged = oldWidget.input.demo != widget.input.demo;
     if (sourceChanged) {
       days = [];
-      signature = null;
+      live = null;
+      total = null;
+      generation++;
+      historyLoading = true;
+      historyError = false;
     }
     if (sourceChanged || (oldWidget.active && !widget.active)) {
       dimension = mode = 0;
@@ -172,22 +187,22 @@ class _DashboardState extends State<_Dashboard>
       selectedDay = null;
       selectedSlice = null;
     }
-    _observe(reload: oldWidget.balances != widget.balances);
+    _updateValuation();
+    if (widget.active &&
+        !widget.input.demo &&
+        (sourceChanged ||
+            !oldWidget.active ||
+            oldWidget.input.historyRevision != widget.input.historyRevision)) {
+      _readHistory();
+    }
   }
 
-  void _observe({bool reload = false}) {
-    if (!widget.active) {
-      generation++;
-      signature = null;
-      return;
-    }
+  void _updateValuation() {
+    if (!widget.active) return;
     final input = widget.input;
     final b = widget.balances;
-    if (b == null) {
-      generation++;
-      live = null;
-      total = null;
-      signature = null;
+    if (b == null || input.loading || (!input.ready && live != null)) {
+      total = live?.total(widget.currency, includeCrypto: input.includeCrypto);
       return;
     }
     live = input.ready
@@ -206,26 +221,30 @@ class _DashboardState extends State<_Dashboard>
           )
         : null;
     if (total?.isFinite == false) total = null;
-    final next = live?.contentKey ?? 'unavailable';
-    if (!reload && signature == next && !historyError) return;
-    signature = next;
-    final token = ++generation;
     if (input.demo) {
       days = live?.demo() ?? [];
-      return;
+      historyLoading = false;
+      historyError = false;
     }
-    IcloudStorage.portfolioDays(live).then(
+  }
+
+  void _readHistory() {
+    final token = ++generation;
+    historyLoading = true;
+    historyError = false;
+    widget.input.loadHistory().then(
       (result) {
         if (mounted && token == generation) {
           setState(() {
             days = result;
-            historyError = false;
+            historyLoading = false;
           });
         }
       },
       onError: (Object _) {
         if (mounted && token == generation) {
           setState(() {
+            historyLoading = false;
             historyError = true;
           });
         }
@@ -370,13 +389,35 @@ class _DashboardState extends State<_Dashboard>
           empty('exchangeRateCannotValue'),
         if (widget.failed)
           TextButton(onPressed: widget.refresh, child: Text(t('activityRetry')))
-        else if (focused == null && total == null && widget.balances != null)
+        else if (!hide &&
+            !valuationLoading &&
+            !widget.input.ready &&
+            live != null)
+          Text(t('analysisCached'), style: small)
+        else if (!valuationLoading &&
+            focused == null &&
+            total == null &&
+            widget.balances != null)
           empty(
             widget.input.ready
                 ? 'exchangeRateCannotValue'
                 : 'analysisUnavailable',
           ),
-        if (!hide && historyError)
+        if (!hide &&
+            points.length < 2 &&
+            !widget.failed &&
+            (valuationLoading || historyLoading))
+          SizedBox(
+            key: const ValueKey('overview-trend-loading'),
+            height: TrendLayout.plotHeight(wide),
+            child: const Center(
+              child: SizedBox.square(
+                dimension: 20,
+                child: CircularProgressIndicator.adaptive(strokeWidth: 2),
+              ),
+            ),
+          )
+        else if (!hide && historyError)
           empty('analysisUnavailable')
         else if (inRange.length > points.length && display != null)
           empty('exchangeRateIncomplete')
@@ -569,9 +610,12 @@ class _DashboardState extends State<_Dashboard>
 
   Widget metrics(bool hide) {
     final s = widget.stats;
-    final change = historyError || widget.failed || hide
+    final today = days
+        .where((day) => DateUtils.isSameDay(day.date, s.today))
+        .firstOrNull;
+    final change = hide
         ? null
-        : live?.dailyChange(
+        : today?.dailyChange(
             days,
             widget.currency,
             includeCrypto: widget.input.includeCrypto,
@@ -581,7 +625,7 @@ class _DashboardState extends State<_Dashboard>
       String value,
       String note,
       Color color,
-      VoidCallback tap,
+      VoidCallback? tap,
     ) => Expanded(
       child: InkWell(
         onTap: tap,
@@ -619,13 +663,17 @@ class _DashboardState extends State<_Dashboard>
           change == null ? '—' : signedMoney(change.total),
           change?.percent == null ? '—' : percent(change!.percent!),
           sign(change?.total ?? 0),
-          () => showDailyChange(change),
+          change == null && (valuationLoading || historyLoading)
+              ? null
+              : () => showDailyChange(change),
         ),
         const SizedBox(width: 10),
         tile(
           t('incomeThisYear'),
-          widget.termError ? '—' : widget.amount(s.total),
-          "${t('incomeYoY')} ${s.changePercent == null || widget.termError ? '—' : percent(s.changePercent!)}",
+          widget.incomeError || (widget.incomeLoading && s.total.counted == 0)
+              ? '—'
+              : widget.amount(s.total),
+          "${t('incomeYoY')} ${s.changePercent == null || widget.incomeError || widget.incomeLoading ? '—' : percent(s.changePercent!)}",
           AppColors.warningText,
           () => widget.annual(null),
         ),
@@ -662,7 +710,12 @@ class _DashboardState extends State<_Dashboard>
         'analysisMonthly',
         link('analysisAnnual', () => widget.annual(null)),
       ),
-      if (widget.termError)
+      if (widget.incomeLoading && s.total.counted == 0)
+        const SizedBox(
+          height: 102,
+          child: Center(child: CircularProgressIndicator.adaptive()),
+        )
+      else if (widget.incomeError && s.total.counted == 0)
         empty('analysisUnavailable')
       else ...[
         MonthlyAmountChart(
@@ -743,8 +796,9 @@ class _DashboardState extends State<_Dashboard>
       ),
       if (hide)
         const Text('••••')
-      else if (frame == null && widget.balances == null && !widget.failed)
+      else if (frame == null && valuationLoading)
         LayoutBuilder(
+          key: const ValueKey('overview-allocation-loading'),
           builder: (_, box) => SizedBox(
             height: math.min(
               math.max(0, box.maxWidth - 16) * .43,
@@ -911,7 +965,14 @@ class _DashboardState extends State<_Dashboard>
           (widget.input.stockValue - sum).abs() > .01)
         empty('analysisUnavailable')
       else if (cells.isEmpty)
-        empty()
+        if (widget.stockRecordsReady == null)
+          SizedBox(height: wide ? 202 + extraHeight : 174)
+        else
+          empty(
+            widget.stockRecordsReady == false
+                ? 'analysisUnavailable'
+                : 'profitNoData',
+          )
       else
         ZoomableHeatmap(
           height: wide ? 202 + extraHeight : 174,
@@ -1036,7 +1097,10 @@ class _DashboardState extends State<_Dashboard>
           link('analysisCalendar', () => widget.calendar(null)),
         ),
         if (widget.rows.isEmpty)
-          empty(widget.termError ? 'analysisUnavailable' : 'profitNoData'),
+          if (widget.scheduleLoading)
+            const SizedBox(height: 44)
+          else
+            empty(widget.incomeError ? 'analysisUnavailable' : 'profitNoData'),
         for (final (index, event) in widget.rows.indexed) ...[
           const SizedBox(height: AppLayout.listItemGap),
           InkWell(

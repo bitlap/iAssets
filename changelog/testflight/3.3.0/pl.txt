@@ -1,5 +1,5 @@
-• Przełączaj się między Podsumowaniem, Akcjami i Krypto. Sprawdź wskaźnik pierwszego ładowania i czy wczytane dane pozostają widoczne po powrocie.
-• Rozwiń wykres zysków i strat z akcji. Sprawdź daty na obu końcach oraz godziny rozpoczęcia i zakończenia w widoku Dzisiaj.
+• Uruchom aplikację ponownie i sprawdź ładowanie oraz przywracanie danych w podsumowaniu, akcjach, kryptowalutach i aktywach.
+• Odśwież dane online i offline. Sprawdź, czy punkty dziennych zmian aktywów oraz zysków i strat z akcji są dodawane po udanym odświeżeniu.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

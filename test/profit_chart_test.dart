@@ -11,6 +11,8 @@ import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/profit_chart.dart';
 
+import 'support/core_fixtures.dart' show waitForTestCondition;
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('按日历月倒推并处理月末、跨年和闰日', () {
@@ -101,7 +103,13 @@ void main() {
       expect(find.byIcon(Icons.show_chart_outlined), findsNothing);
       await tester.tap(find.text(AssetConfig.monthDuration(1)));
       await tester.pumpAndSettle();
-      expect(find.text(L10n.t('dashboardHistory')), findsOneWidget);
+      final emptyHistory = find.text(L10n.t('dashboardHistory'));
+      await waitForTestCondition(
+        tester,
+        () => emptyHistory.evaluate().isNotEmpty,
+        description: '等待历史读取结束后显示空状态',
+      );
+      expect(emptyHistory, findsOneWidget);
     });
   }
 

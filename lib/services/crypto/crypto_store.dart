@@ -74,7 +74,7 @@ class CryptoStore extends ChangeNotifier {
   bool initialized = false;
   bool syncing = false;
   Future<void>? _initializing;
-  Future<void>? _refreshing;
+  Future<bool>? _refreshing;
   Future<void> _writes = Future.value();
 
   CryptoSnapshot? snapshot(String id) {
@@ -351,31 +351,32 @@ class CryptoStore extends ChangeNotifier {
     return task;
   }
 
-  Future<void> refresh() {
+  Future<bool> refresh() {
     if (_refreshing != null) return _refreshing!;
     final future = _refresh();
     _refreshing = future;
     return future.whenComplete(() => _refreshing = null);
   }
 
-  Future<void> _refresh() async {
-    if (!canAccess()) return;
+  Future<bool> _refresh() async {
+    if (!canAccess()) return false;
     final loaded = initialized;
     await initialize();
-    if (!initialized || !canAccess()) return;
+    if (!initialized || !canAccess()) return false;
     if (loaded) {
       try {
         await _serialize(_readConnections);
       } catch (_) {
         notifyListeners();
-        return;
+        return false;
       }
     }
     final targets = List<ExchangeConnection>.of(_connections);
     if (targets.isEmpty) {
       notifyListeners();
-      return;
+      return !incomplete;
     }
+    final refreshed = <String, CryptoSnapshot>{};
     syncing = true;
     notifyListeners();
     try {
@@ -394,6 +395,7 @@ class CryptoStore extends ChangeNotifier {
           }
           if (!current()) continue;
           _acceptSnapshot(c.id, s);
+          refreshed[c.id] = s;
           _errors.remove(c.id);
         } catch (error) {
           if (!current()) continue;
@@ -403,6 +405,12 @@ class CryptoStore extends ChangeNotifier {
         }
         notifyListeners();
       }
+      return canAccess() &&
+          !incomplete &&
+          _connections.every(
+            (connection) =>
+                identical(refreshed[connection.id], snapshot(connection.id)),
+          );
     } finally {
       syncing = false;
       notifyListeners();

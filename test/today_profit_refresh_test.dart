@@ -16,16 +16,20 @@ import 'support/core_fixtures.dart';
 
 class _Quotes implements StockQuoteService {
   double price = 13;
+  bool returnsCached = false;
+  bool fails = false;
   final forced = <bool>[];
   DateTime? time;
+  Map<String, StockQuote> cached = {};
   @override
   Future<Map<String, StockQuote?>> getStockQuotesBatch(
     List<StockSearchResult> stocks, {
     bool force = false,
   }) async {
     forced.add(force);
-    time = DateTime.now();
-    return {
+    if (fails) return {};
+    if (!returnsCached) time = DateTime.now();
+    final result = {
       for (final s in stocks)
         s.secid: StockQuote(
           code: s.code,
@@ -36,12 +40,14 @@ class _Quotes implements StockQuoteService {
           currency: 'USD',
         ),
     };
+    if (!returnsCached) cached = result;
+    return result;
   }
 
   @override
   DateTime? requestedAt(String secid) => time;
   @override
-  StockQuote? getCachedQuote(String secid) => null;
+  StockQuote? getCachedQuote(String secid) => cached[secid];
 }
 
 class _Actions extends CorporateActionService {
@@ -64,9 +70,15 @@ Future<void> _wait(WidgetTester tester, bool Function() ready) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory directory;
+  setUpAll(() async => directory = await initializeTestStorage());
+  tearDownAll(() => directory.delete(recursive: true));
   setUp(() async {
-    directory = await initializeTestStorage();
     await SettingsService.setSyncSettings(false);
+    await IcloudStorage.importProfitHistory({
+      'daily': [],
+      'intraday': [],
+      'baselines': [],
+    });
     await IcloudStorage.saveStocks(
       [stock()],
       {
@@ -75,7 +87,65 @@ void main() {
       {},
     );
   });
-  tearDown(() => directory.delete(recursive: true));
+
+  testWidgets('缓存和失败刷新都不会推进今日盈亏或曲线', (tester) async {
+    final actions = _Actions()..pending.complete(CorporateActionResult([]));
+    final quotes = _Quotes();
+    final key = GlobalKey<StockPortfolioPageState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StockPortfolioPage(
+            key: key,
+            quoteService: quotes,
+            corporateActionService: actions,
+          ),
+        ),
+      ),
+    );
+    await _wait(tester, () => key.currentState?.isLoaded == true);
+
+    Future<bool> refresh() async {
+      var done = false;
+      late Future<bool> result;
+      await tester.runAsync(() async {
+        result = key.currentState!.refreshQuotes().whenComplete(
+          () => done = true,
+        );
+      });
+      await _wait(tester, () => done);
+      return (await tester.runAsync(() => result))!;
+    }
+
+    expect(await refresh(), isTrue);
+    quotes.returnsCached = true;
+    quotes.price = 16;
+    expect(await refresh(), isFalse);
+    expect(key.currentState!.stocks.single.currentPrice, 16);
+    expect(key.currentState!.todayProfit, 0);
+
+    quotes.fails = true;
+    expect(await refresh(), isFalse);
+    expect(key.currentState!.stocks.single.currentPrice, 16);
+    expect(key.currentState!.todayProfit, 0);
+    await tester.runAsync(() async {
+      final series = await IcloudStorage.loadTodayProfit();
+      expect(series.baseline, 30);
+      expect(series.points.map((point) => point.totalProfit), [30]);
+    });
+
+    quotes.returnsCached = false;
+    quotes.fails = false;
+    quotes.price = 14;
+    expect(await refresh(), isTrue);
+    expect(key.currentState!.todayProfit, 10);
+    await tester.runAsync(() async {
+      final series = await IcloudStorage.loadTodayProfit();
+      expect(series.points.map((point) => point.totalProfit), [30, 40]);
+    });
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  });
 
   for (final dueSplit in [false, true]) {
     testWidgets(

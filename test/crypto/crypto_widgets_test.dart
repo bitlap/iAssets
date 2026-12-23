@@ -778,7 +778,7 @@ void main() {
               ),
             ],
           );
-          await store.refresh();
+          expect(await store.refresh(), isTrue);
           await tester.pumpAndSettle();
           expect(summaryText(L10n.t('cryptoUnknown')), findsNothing);
           expect(summaryText(r'$0.00'), findsOneWidget);
@@ -786,9 +786,12 @@ void main() {
           expect(find.byType(ExchangeRateNotice), findsNothing);
 
           reader.fail = true;
-          await store.refresh();
+          expect(await store.refresh(), isFalse);
           await tester.pumpAndSettle();
-          expect(summaryText(L10n.t('cryptoUnknown')), findsNWidgets(3));
+          expect(summaryText(L10n.t('cryptoUnknown')), findsNothing);
+          expect(summaryText(r'$0.00'), findsOneWidget);
+          expect(summaryText('0.00'), findsNWidgets(3));
+          expect(store.errors, isNotEmpty);
           expect(find.text(L10n.t('cryptoIncomplete')), findsNothing);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());

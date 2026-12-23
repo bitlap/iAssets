@@ -227,6 +227,10 @@ class ExchangeRateService extends ChangeNotifier {
         : ExchangeRateFreshness.cached;
   }
 
+  /// Sampling may reuse the current daily rate table verified in this session.
+  bool get canSample =>
+      _consecutiveFailures == 0 && freshness == ExchangeRateFreshness.live;
+
   DateTime? get sourceUpdatedAt => _sourceUpdatedAt;
 
   /// 成功获取当前汇率的请求时间；供应商数据日期另用于 freshness 判断。

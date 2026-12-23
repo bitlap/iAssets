@@ -74,6 +74,7 @@ class StockPortfolioPage extends StatefulWidget {
   final DividendAnnouncementService? dividendService;
   final FutureOr<void> Function(String)? onCurrencyChanged;
   final VoidCallback? onHeaderChanged;
+  final VoidCallback? onFreshValuation;
 
   const StockPortfolioPage({
     super.key,
@@ -85,6 +86,7 @@ class StockPortfolioPage extends StatefulWidget {
     this.selectedCurrency = AppConfig.defaultCurrency,
     this.onCurrencyChanged,
     this.onHeaderChanged,
+    this.onFreshValuation,
   });
 
   @override
@@ -468,7 +470,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   final ExchangeRateService _exchangeRateService = ExchangeRateService();
   Timer? _priceRefreshTimer;
   bool _isForeground = true;
-  Future<void>? _refreshInFlight;
+  Future<bool>? _refreshInFlight;
+  DateTime? _lastFullQuoteRequest;
   bool _usingEnglishNames = usesEnglishStockNames;
   bool _backfillAfterLoad = false;
 
@@ -704,16 +707,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       await _refreshInFlight;
       if (!mounted) return;
       final current = _currentSeries;
-      final amount = CurrencyUtil.convertCurrency(
-        performanceProfit,
-        selectedCurrency,
-        AppConfig.defaultCurrency,
-      );
+      final amount = current?.points.lastOrNull?.totalProfit;
       if (openedGeneration != _loadGeneration ||
           current?.day != series.day ||
           current?.baseline != baseline ||
           (reset &&
-              (!amount.isFinite ||
+              (amount == null ||
+                  !amount.isFinite ||
                   !_canRecordCorporatePerformance ||
                   stocks.any((s) => s.hasTradeConflict) ||
                   !stocks.any((s) => s.shares > 0)))) {
@@ -724,7 +724,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       final saved = point == null
           ? await IcloudStorage.resetTodayProfit(
               series.day,
-              amount,
+              amount!,
               expectedBaseline: baseline,
             )
           : await IcloudStorage.removeTodayPoint(point, baseline);
@@ -823,17 +823,12 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   /// Returns whether the requested quotes are fresh for this refresh.
-  Future<bool> refreshQuotes() async {
+  Future<bool> refreshQuotes({bool publishOverview = true}) async {
     if (_demo != null) {
       await _syncStockData();
       return true;
     }
-    final requestedAfter = DateTime.now();
-    await _refreshAll(forceQuotes: true);
-    return stocks.where((s) => !s.isCustom).every((s) {
-      final time = _quoteService.requestedAt(s.secid);
-      return time != null && !time.isBefore(requestedAfter);
-    });
+    return _refreshAll(forceQuotes: true, publishOverview: publishOverview);
   }
 
   Future<void> _manualRefresh() async {
@@ -850,26 +845,37 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     }
   }
 
-  Future<void> _refreshAll({bool forceQuotes = false}) {
+  Future<bool> _refreshAll({
+    bool forceQuotes = false,
+    bool publishOverview = true,
+  }) {
     if (_demo != null ||
         !_isForeground ||
         !mounted ||
         _positionSaving ||
         _correctingProfit) {
-      return Future.value();
+      return Future.value(false);
     }
     if (_refreshInFlight != null) {
       if (!forceQuotes) return _refreshInFlight!;
-      return _refreshInFlight!.then((_) => _refreshAll(forceQuotes: true));
+      return _refreshInFlight!.then(
+        (_) => _refreshAll(forceQuotes: true, publishOverview: publishOverview),
+      );
     }
-    final future = _performRefresh(forceQuotes: forceQuotes);
+    final future = _performRefresh(
+      forceQuotes: forceQuotes,
+      publishOverview: publishOverview,
+    );
     _refreshInFlight = future;
     return future.whenComplete(() {
       _refreshInFlight = null;
     });
   }
 
-  Future<void> _performRefresh({bool forceQuotes = false}) async {
+  Future<bool> _performRefresh({
+    required bool forceQuotes,
+    required bool publishOverview,
+  }) async {
     collapseExpandedStock();
 
     await StockDataManager.loadSettings();
@@ -878,7 +884,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
 
     final generation = _loadGeneration;
     final data = await StockDataManager.loadStocks();
-    if (!mounted || generation != _loadGeneration) return;
+    if (!mounted || generation != _loadGeneration) return false;
     // Keep changes made while awaiting disk/iCloud.
     if (!_dataDirty) {
       setState(() {
@@ -893,9 +899,13 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       });
     }
     _queryCompanyActions(force: forceQuotes);
-    await _refreshQuotesAndRecord(generation, forceQuotes: forceQuotes);
-    if (!mounted || generation != _loadGeneration) return;
+    final ready = await _refreshQuotesAndRecord(
+      generation,
+      forceQuotes: forceQuotes,
+    );
+    if (!mounted || generation != _loadGeneration) return false;
     widget.onHeaderChanged?.call();
+    if (ready && publishOverview) widget.onFreshValuation?.call();
     if (_scrollController.hasClients) {
       _scrollController.animateTo(
         0,
@@ -903,41 +913,72 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
         curve: Curves.easeOut,
       );
     }
+    return ready;
   }
 
-  Future<void> _refreshQuotesAndRecord(
+  Future<bool> _refreshQuotesAndRecord(
     int generation, {
     bool forceQuotes = false,
   }) async {
     final startedAt = DateTime.now();
     final original = stocks;
-    bool isCurrent() => mounted && generation == _loadGeneration;
+    bool isCurrent() =>
+        mounted &&
+        generation == _loadGeneration &&
+        !_positionSaving &&
+        !_correctingProfit;
+    // Co-expire the sampling batch so quotes fetched seconds apart cannot
+    // keep alternating between fresh and cached across automatic refreshes.
+    final lastFullRequest = _lastFullQuoteRequest;
+    final hasListedHoldings = original.any((s) => s.shares > 0 && !s.isCustom);
+    final fetchFullBatch =
+        forceQuotes ||
+        (hasListedHoldings &&
+            (lastFullRequest == null ||
+                startedAt.difference(lastFullRequest) >=
+                    const Duration(minutes: AppConfig.quoteCacheTTLMin)));
+    if (fetchFullBatch && hasListedHoldings) _lastFullQuoteRequest = startedAt;
     var ready = false;
     final updated = await StockDataManager.fetchQuotesAndSave(
       _quoteService,
       original,
       _operationRecords,
       _dividendRecords,
-      forceQuotes: forceQuotes,
+      forceQuotes: fetchFullBatch,
       onSampleReady: (value) => ready = value,
       isCurrent: () => isCurrent() && identical(stocks, original),
     );
-    if (!isCurrent() || !identical(stocks, original)) return;
+    if (!isCurrent() || !identical(stocks, original)) return false;
     setState(() => stocks = updated);
     // 公司行动查询与行情并行；查询完成后再采样，避免一直错过今日基线。
     await _corporateLoad;
-    if (!isCurrent() || !identical(stocks, updated)) return;
-    if (ready && _canRecordCorporatePerformance) {
+    if (!isCurrent() || !identical(stocks, updated)) return false;
+    ready = ready && _canRecordCorporatePerformance;
+    if (ready && updated.any((stock) => stock.shares > 0)) {
+      const currency = AppConfig.defaultCurrency;
+      final summary = StockDataManager.calculateAssetSummary(
+        updated,
+        _operationRecords,
+        _dividendRecords,
+        currency,
+      );
       await IcloudStorage.recordProfitIfNeeded(
-        performanceProfit,
-        selectedCurrency,
+        summary.totalProfit -
+            StockCalculator.performanceAdjustment(
+              updated,
+              _operationRecords,
+              currency,
+            ),
+        currency,
         startedAt: startedAt,
         isCurrent: () => isCurrent() && identical(stocks, updated),
       );
     }
-    if (!isCurrent()) return;
+    if (!isCurrent()) return false;
     final series = await IcloudStorage.loadTodayProfit();
-    if (isCurrent()) setState(() => _today = series);
+    if (!isCurrent() || !identical(stocks, updated)) return false;
+    setState(() => _today = series);
+    return ready;
   }
 
   // A quote may switch units before the user confirms the matching split.
@@ -962,8 +1003,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
     final future = StockDataManager.fetchExchangeRates(_exchangeRateService)
         .then((_) async {
           if (mounted && generation == _loadGeneration) {
-            await _refreshQuotesAndRecord(generation);
+            return _refreshQuotesAndRecord(generation);
           }
+          return false;
         });
     _refreshInFlight = future;
     try {
@@ -990,6 +1032,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   );
   double get totalAssets => _assetSummary.totalAssets;
   bool get isLoaded => _stocksLoaded;
+  bool? get portfolioReady =>
+      _stocksLoaded || _initialLoadFailed ? _stocksLoaded : null;
   DateTime? get lastRefreshedAt => _lastRefreshTime;
   double get totalMarketValue => _assetSummary.totalMarketValue;
   double get totalCost => _assetSummary.totalCost;
@@ -1010,16 +1054,25 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   double get totalRealizedPL => _assetSummary.totalRealizedPL;
   double get totalProfitPercent => _assetSummary.totalProfitPercent;
 
-  /// 今日盈亏 = 剔除校正账面差额后的持仓盈亏 − 同口径基线（换算到当前币种）
+  /// 今日盈亏取最新已记录的采样与基线；当前列表可以显示部分更新的行情。
   double get todayProfit {
-    final value = _demo?.todayBaseline ?? _currentSeries?.baseline;
-    if (value == null) return 0;
-    final baseline = CurrencyUtil.convertCurrency(
-      value,
+    if (_demo case final demo?) {
+      return performanceProfit -
+          CurrencyUtil.convertCurrency(
+            demo.todayBaseline,
+            AppConfig.defaultCurrency,
+            selectedCurrency,
+          );
+    }
+    final series = _currentSeries;
+    final baseline = series?.baseline;
+    final amount = series?.points.lastOrNull?.totalProfit;
+    if (baseline == null || amount == null) return 0;
+    return CurrencyUtil.convertCurrency(
+      amount - baseline,
       AppConfig.defaultCurrency,
       selectedCurrency,
     );
-    return performanceProfit - baseline;
   }
 
   /// 今日盈亏率 = 今日盈亏 ÷（当前总资产 − 今日盈亏）；分母非正时为 0。

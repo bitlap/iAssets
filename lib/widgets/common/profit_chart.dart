@@ -59,6 +59,8 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
   List<ProfitSnapshot> _snapshots = [];
   List<ProfitSnapshot> _dailySnapshots = [];
   List<ProfitSnapshot> _intradaySnapshots = [];
+  bool _intradayLoading = true, _dailyLoading = true;
+  bool _intradayFailed = false, _dailyFailed = false;
 
   int _generation = 0;
 
@@ -114,6 +116,30 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
 
   Future<void> _loadSnapshots() async {
     final generation = ++_generation;
+    _intradayLoading = true;
+    _intradayFailed = false;
+    if (_isExpanded) {
+      _dailyLoading = true;
+      _dailyFailed = false;
+    }
+    try {
+      await _readSnapshots(generation);
+    } catch (_) {
+      if (!mounted || generation != _generation) return;
+      setState(() {
+        if (_intradayLoading) {
+          _intradayLoading = false;
+          _intradayFailed = true;
+        }
+        if (_isExpanded && _dailyLoading) {
+          _dailyLoading = false;
+          _dailyFailed = true;
+        }
+      });
+    }
+  }
+
+  Future<void> _readSnapshots(int generation) async {
     final currency = widget.targetCurrency;
     final demo = _demo;
     final series =
@@ -140,6 +166,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     if (!mounted || generation != _generation) return;
     setState(() {
       _intradaySnapshots = intraday;
+      _intradayLoading = false;
       _applyRange();
     });
     if (!_isExpanded) return;
@@ -149,6 +176,7 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
     if (!mounted || generation != _generation) return;
     setState(() {
       _dailySnapshots = daily;
+      _dailyLoading = false;
       _applyRange();
     });
   }
@@ -394,6 +422,8 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         .where((snapshot) => snapshot.totalProfit.isFinite)
         .toList();
     if (data.length < 2) {
+      if (_intradayLoading) return const SizedBox(height: 32);
+      if (_intradayFailed && data.isEmpty) return _unavailable();
       return TrendEmpty(
         intraday: true,
         missingRates: data.length < _intradaySnapshots.length,
@@ -431,6 +461,10 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         .firstOrNull;
   }
 
+  Widget _unavailable() => Center(
+    child: Text(L10n.t('analysisUnavailable'), style: TextStyles.caption),
+  );
+
   Widget _buildChart() {
     final chartHeight =
         TrendLayout.plotHeight(widget.wide) + _plotInsets.vertical;
@@ -438,10 +472,13 @@ class _ProfitChartWidgetState extends State<ProfitChartWidget> {
         .where((snapshot) => snapshot.totalProfit.isFinite)
         .toList();
     if (data.isEmpty) {
-      final hint = TrendEmpty(
-        intraday: _selectedRange == ChartPeriod.today,
-        missingRates: _snapshots.isNotEmpty,
-      );
+      final today = _selectedRange == ChartPeriod.today;
+      if (today ? _intradayLoading : _dailyLoading) {
+        return SizedBox(height: chartHeight);
+      }
+      final hint = (today ? _intradayFailed : _dailyFailed)
+          ? _unavailable()
+          : TrendEmpty(intraday: today, missingRates: _snapshots.isNotEmpty);
       // Keep period controls stationary when another range has a plot.
       if (_intradaySnapshots.any((s) => s.totalProfit.isFinite) ||
           _dailySnapshots.any((s) => s.totalProfit.isFinite)) {

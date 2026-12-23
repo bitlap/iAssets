@@ -1,5 +1,5 @@
-• Přepínejte mezi Přehledem, Akciemi a Kryptoměnami. Zkontrolujte indikátor prvního načítání a zda po návratu zůstávají načtená data viditelná.
-• Rozbalte graf zisku a ztráty akcií a zkontrolujte data na obou koncích i počáteční a koncový čas v zobrazení Dnes.
+• Znovu spusťte aplikaci a zkontrolujte načítání a obnovení dat v přehledu, akciích, kryptu a aktivech.
+• Obnovte data online i offline. Denní změny aktiv a zisk či ztráta akcií mají přidat bod do grafu až po úspěšném obnovení.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

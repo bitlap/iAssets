@@ -5,8 +5,10 @@ import 'package:assets/models/asset_account.dart';
 import 'package:assets/models/asset_category.dart';
 import 'package:assets/models/deposit_term.dart';
 import 'package:assets/utils/center_toast.dart';
+import 'package:assets/widgets/common/chart_period.dart';
 import 'package:assets/widgets/common/portfolio_panes.dart';
 
+import 'package:assets/services/asset_history.dart';
 import 'package:assets/services/privacy_service.dart';
 import 'package:assets/widgets/common/detail_list_sheet.dart';
 import 'package:assets/widgets/analysis/analysis_page.dart';
@@ -61,7 +63,10 @@ void main() {
                   cryptoUsd: 30,
                   includeCrypto: true,
                   ready: true,
+                  loading: false,
                   demo: true,
+                  historyRevision: 0,
+                  loadHistory: () async => [],
                   refresh: () async => true,
                 ),
               ),
@@ -85,6 +90,120 @@ void main() {
       }
     }
   });
+  for (final width in [360.0, 1024.0]) {
+    testWidgets('总览等待估值和历史时不显示空状态 $width', (tester) async {
+      L10n.applyLanguage('zh');
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 950);
+      addTearDown(tester.view.reset);
+      final balances =
+          Completer<(List<AssetBase>, List<AssetCategory>, List<String>)>();
+      var history = Completer<List<PortfolioDay>>();
+      var historyReads = 0;
+      Widget shell({
+        required bool loading,
+        bool? ready,
+        int revision = 0,
+        double stockValue = 120,
+      }) => MaterialApp(
+        home: Scaffold(
+          body: AnalysisPage(
+            active: true,
+            currency: 'USD',
+            currencyInHeader: true,
+            onCurrencyChanged: (_) {},
+            onRegister: (_, _) {},
+            stocks: [stock(custom: true, value: stockValue)],
+            operations: const {},
+            dividends: const {},
+            dashboard: (
+              load: () => balances.future,
+              stockValue: stockValue,
+              cryptoUsd: 30,
+              includeCrypto: true,
+              ready: ready ?? !loading,
+              loading: loading,
+              demo: false,
+              historyRevision: revision,
+              loadHistory: () {
+                historyReads++;
+                return history.future;
+              },
+              refresh: () async => true,
+            ),
+          ),
+        ),
+      );
+      final chart = find.byKey(const ValueKey('asset-history-chart'));
+      final trendLoading = find.byKey(const ValueKey('overview-trend-loading'));
+      final allocationLoading = find.byKey(
+        const ValueKey('overview-allocation-loading'),
+      );
+      final trend = find.byKey(const ValueKey('overview-trend'));
+      final allocation = find.byKey(const ValueKey('overview-allocation'));
+      Finder inCard(Finder card, String label) =>
+          find.descendant(of: card, matching: find.text(label));
+      final unavailable = L10n.t('analysisUnavailable');
+      final noTrend = find.descendant(
+        of: trend,
+        matching: find.byType(TrendEmpty),
+      );
+
+      await tester.pumpWidget(shell(loading: true));
+      balances.complete(const (<AssetBase>[], <AssetCategory>[], <String>[]));
+      await tester.pump();
+      expect(trendLoading, findsOneWidget);
+      expect(historyReads, 1);
+      expect(allocationLoading, findsOneWidget);
+      expect(inCard(trend, unavailable), findsNothing);
+      expect(inCard(allocation, unavailable), findsNothing);
+
+      await tester.pumpWidget(shell(loading: false));
+      await tester.pump();
+      expect(trendLoading, findsOneWidget);
+      expect(noTrend, findsNothing);
+      expect(inCard(allocation, '80.00%'), findsWidgets);
+
+      final now = DateTime.now();
+      PortfolioDay sample(int offset, double amount) => PortfolioDay.capture(
+        assets: [],
+        categories: [],
+        stocks: [stock(custom: true, value: amount)],
+        cryptoUsd: 30,
+        rates: const {'USD': 1},
+        now: DateTime(now.year, now.month, now.day - offset, 12),
+      )!;
+      history.complete([sample(1, 90), sample(0, 120)]);
+      await tester.pumpAndSettle();
+      expect(chart, findsOneWidget);
+      final metrics = find.byKey(const ValueKey('overview-metrics'));
+      expect(inCard(metrics, r'+$30.00'), findsOneWidget);
+      await tester.pumpWidget(shell(loading: false, stockValue: 200));
+      expect(inCard(metrics, r'+$30.00'), findsOneWidget);
+      expect(historyReads, 1);
+      await tester.pumpWidget(shell(loading: false));
+
+      await tester.pumpWidget(shell(loading: true));
+      expect(chart, findsOneWidget);
+      expect(inCard(allocation, '80.00%'), findsWidgets);
+      expect(allocationLoading, findsNothing);
+      expect(inCard(allocation, unavailable), findsNothing);
+
+      await tester.pumpWidget(shell(loading: false, ready: false));
+      expect(chart, findsOneWidget);
+      expect(inCard(allocation, '80.00%'), findsWidgets);
+      expect(inCard(trend, L10n.t('analysisCached')), findsOneWidget);
+
+      history = Completer<List<PortfolioDay>>();
+      await tester.pumpWidget(shell(loading: false, revision: 1));
+      expect(chart, findsOneWidget);
+      history.complete([]);
+      await tester.pumpAndSettle();
+      expect(chart, findsNothing);
+      expect(noTrend, findsOneWidget);
+    });
+  }
+
   for (final width in [360.0, 1024.0]) {
     testWidgets('总览布局、隐私与月份跳转 $width', (tester) async {
       L10n.applyLanguage('zh');
@@ -140,7 +259,10 @@ void main() {
               cryptoUsd: 30,
               includeCrypto: true,
               ready: true,
+              loading: false,
               demo: true,
+              historyRevision: 0,
+              loadHistory: () async => [],
               refresh: refresh,
             ),
           ),

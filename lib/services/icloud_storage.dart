@@ -247,11 +247,12 @@ class IcloudStorage {
 
   static Future<List<PortfolioDay>> portfolioDays([
     PortfolioDay? observation,
+    bool Function()? isCurrent,
   ]) async {
     final portfolio = await _portfolio();
     return observation == null
         ? portfolio.read()
-        : portfolio.observe(observation);
+        : portfolio.observe(observation, isCurrent: isCurrent);
   }
 
   static Future<void> restorePortfolio(List<PortfolioDay> days) async =>

@@ -1,5 +1,5 @@
-• Alterne entre Visão geral, Ações e Cripto. Confira o indicador no primeiro carregamento e se os dados carregados continuam visíveis ao voltar.
-• Expanda o gráfico de lucros e perdas das ações. Confira as datas nas duas extremidades e os horários de início e fim em Hoje.
+• Reabra o app e verifique o carregamento e a recuperação dos dados em Visão geral, Ações, Cripto e Ativos.
+• Atualize com e sem conexão. Confira se os gráficos de variações diárias dos ativos e de ganhos e perdas das ações só recebem pontos após uma atualização bem-sucedida.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

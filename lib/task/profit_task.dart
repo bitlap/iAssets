@@ -1,14 +1,9 @@
 import '../services/corporate_action_service.dart';
 
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:workmanager/workmanager.dart';
 
 import '../config/app_config.dart';
-import '../services/settings_service.dart';
 import '../services/stock_data_manager.dart';
 import '../services/icloud_storage.dart';
 import '../services/stock_quote_service.dart';
@@ -56,11 +51,12 @@ Future<void> updateBackgroundProfit({
     final quotes = await StockDataManager.fetchQuotes(
       quoteService ?? StockQuoteService(),
       stocks,
+      force: true,
     );
     if (!StockDataManager.canSample(stocks, quotes)) return;
     stocks = StockDataManager.applyQuotes(stocks, quotes, records);
   }
-  final currency = await _readCurrency();
+  const currency = AppConfig.defaultCurrency;
   final summary = StockCalculator.calculateAssetSummary(
     stocks,
     records,
@@ -77,17 +73,4 @@ Future<void> updateBackgroundProfit({
   debugPrint(
     '[${DateTime.now().toString().substring(11, 19)}][WorkManager] ===> 后台任务执行成功 totalProfit: ${summary.totalProfit} ($currency)',
   );
-}
-
-Future<String> _readCurrency() async {
-  try {
-    final dir = await getApplicationDocumentsDirectory();
-    final file = File('${dir.path}/settings.json');
-    if (await file.exists()) {
-      final json = jsonDecode(await file.readAsString());
-      return json[SettingsService.keyDefaultCurrency] as String? ??
-          AppConfig.defaultCurrency;
-    }
-  } catch (_) {}
-  return AppConfig.defaultCurrency;
 }
