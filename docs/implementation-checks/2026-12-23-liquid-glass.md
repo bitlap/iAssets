@@ -1,6 +1,6 @@
 # Flutter 玻璃 UI 与三端检查
 
-最终交付基于 2026-12-23 拉取的 master：`3c5f56c15e8b55939f46f28567b2edab423e480d`，工作分支 `codex/liquid-glass-ui`。验收初始版本为 `3.3.0+105`，本次内测使用 `3.3.0+106`。旧 TestFlight 工作树及既有 Android 工作树均保留；没有将旧分支缺少 `android/` 误记为最新代码不支持 Android。当前发布阶段另见发布检查记录；本记录只说明 UI 验收范围。
+最终交付基于 2026-12-23 拉取的 master：`3c5f56c15e8b55939f46f28567b2edab423e480d`，工作分支 `codex/liquid-glass-ui`。验收初始版本为 `3.3.0+105`，本次内测使用 `3.3.0+106`。旧 TestFlight 工作树及既有 Android 工作树均保留；没有将旧分支缺少 `android/` 误记为最新代码不支持 Android。发布结果见[构建 106 检查记录](../release-checks/3.3.0-106-testflight.md)；本记录只说明 UI 验收范围。
 
 ## 界面与修正
 
