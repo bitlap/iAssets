@@ -1,4 +1,4 @@
-• Di Ikhtisar, pilih lalu batalkan pilihan tanggal pada grafik. Pastikan halaman tetap pada posisinya dan alokasi aset tetap menampilkan data terkini.
+• Beralih antara Ikhtisar, Saham, dan Kripto. Periksa indikator saat pertama dimuat dan pastikan data yang sudah dimuat tetap terlihat saat kembali.
 • Perluas grafik laba rugi saham dan periksa tanggal di kedua ujung serta waktu awal dan akhir pada tampilan Hari Ini.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.

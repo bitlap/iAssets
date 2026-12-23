@@ -1,4 +1,4 @@
-• W podsumowaniu wybierz datę na wykresie, a potem usuń zaznaczenie. Sprawdź, czy strona pozostaje na miejscu, a struktura aktywów nadal pokazuje bieżące dane.
+• Przełączaj się między Podsumowaniem, Akcjami i Krypto. Sprawdź wskaźnik pierwszego ładowania i czy wczytane dane pozostają widoczne po powrocie.
 • Rozwiń wykres zysków i strat z akcji. Sprawdź daty na obu końcach oraz godziny rozpoczęcia i zakończenia w widoku Dzisiaj.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.

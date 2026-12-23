@@ -1,6 +1,9 @@
 import '../support/material_finders.dart';
 
+import 'dart:async';
+
 import 'package:assets/widgets/common/portfolio_section_heading.dart';
+import 'package:assets/widgets/common/portfolio_summary_content.dart';
 import 'package:assets/widgets/common/app_filter_dropdown.dart';
 import 'package:assets/widgets/common/empty_state_widget.dart';
 import 'package:assets/widgets/common/floating_bottom_bar.dart';
@@ -56,6 +59,79 @@ void main() {
           (call) async => testDirectory.path,
         );
   });
+  testWidgets('数字币首次读取显示加载，切回时保留已加载的账户和估值', (tester) async {
+    final now = DateTime.now();
+    final reader = fixtures.FakeReader(fixtures.sample(now))
+      ..gate = Completer<void>();
+    final persistence = fixtures.MemoryPersistence()
+      ..connections = jsonEncode([
+        fixtures.connection().identified('123').toSecureJson(),
+      ]);
+    final store = CryptoStore(
+      reader: reader,
+      persistence: persistence,
+      clock: () => now,
+    );
+    final pager = PageController();
+    addTearDown(pager.dispose);
+    addTearDown(store.dispose);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: PageView(
+            controller: pager,
+            children: [
+              CryptoPage(store: store, currency: 'USD'),
+              const SizedBox(),
+              const SizedBox(),
+            ],
+          ),
+        ),
+      ),
+    );
+    final page = find.byType(CryptoPage);
+    final summary = find.byType(PortfolioSummaryContent);
+    final empty = find.text(L10n.t('cryptoEmpty'));
+    expect(empty, findsNothing);
+    expect(summary, findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    final firstRefresh = store.refresh();
+    await tester.pump();
+    expect(store.syncing, isTrue);
+    expect(empty, findsNothing);
+    expect(tester.widget<PortfolioSummaryContent>(summary).amount, '—');
+    expect(find.text('Account'), findsOneWidget);
+
+    reader.gate!.complete();
+    await firstRefresh;
+    await tester.pumpAndSettle();
+    final loadedAmount = tester.widget<PortfolioSummaryContent>(summary).amount;
+    expect(loadedAmount, isNot('—'));
+    final state = tester.state(page);
+
+    pager.jumpToPage(2);
+    await tester.pumpAndSettle();
+    expect(page, findsNothing);
+    reader.gate = Completer<void>();
+    final refresh = store.refresh();
+    await tester.pump();
+    expect(store.syncing, isTrue);
+    pager.jumpToPage(0);
+    await tester.pump();
+    expect(tester.state(page), same(state));
+    expect(find.text('Account'), findsOneWidget);
+    expect(
+      tester.widget<PortfolioSummaryContent>(summary).amount,
+      loadedAmount,
+    );
+    expect(empty, findsNothing);
+    reader.gate!.complete();
+    await refresh;
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('多账户的可见组件间距不叠加默认行高，卡片内容行间距为一半', (tester) async {
     final time = DateTime(2026, 12, 10);
     CryptoSnapshot snapshot(String uid) {
@@ -653,6 +729,7 @@ void main() {
             clock: () => time,
           );
           addTearDown(store.dispose);
+          await store.initialize();
           await tester.pumpWidget(
             MaterialApp(
               theme: AppTheme.data(brightness),

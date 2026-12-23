@@ -1,4 +1,4 @@
-• Trong Tổng quan, chọn một ngày trên biểu đồ rồi bỏ chọn. Kiểm tra trang có giữ nguyên vị trí và phân bổ tài sản có tiếp tục hiển thị dữ liệu hiện tại không.
+• Chuyển giữa Tổng quan, Cổ phiếu và Tiền mã hóa. Kiểm tra chỉ báo khi tải lần đầu và dữ liệu đã tải vẫn hiển thị khi quay lại.
 • Mở rộng biểu đồ lãi lỗ cổ phiếu, kiểm tra ngày ở hai đầu và giờ bắt đầu, kết thúc trong chế độ Hôm nay.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.

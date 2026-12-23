@@ -1,4 +1,4 @@
-• Selecciona y desmarca una fecha del gráfico en el resumen. Comprueba que la página no salte y que la distribución siga mostrando los activos actuales.
+• Cambia entre Resumen, Acciones y Cripto. Comprueba el indicador de primera carga y que los datos cargados sigan visibles al volver.
 • Despliega el gráfico de ganancias y pérdidas de acciones y revisa las fechas de ambos extremos y las horas de inicio y fin en Hoy.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.

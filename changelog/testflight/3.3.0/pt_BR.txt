@@ -1,4 +1,4 @@
-• Na visão geral, selecione e desmarque uma data no gráfico. Confira se a página fica no lugar e a distribuição continua mostrando os ativos atuais.
+• Alterne entre Visão geral, Ações e Cripto. Confira o indicador no primeiro carregamento e se os dados carregados continuam visíveis ao voltar.
 • Expanda o gráfico de lucros e perdas das ações. Confira as datas nas duas extremidades e os horários de início e fim em Hoje.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.

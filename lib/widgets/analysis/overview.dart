@@ -48,7 +48,7 @@ extension _DashboardPage on AnalysisPageState {
       input: widget.dashboard!,
       currency: widget.currency,
       stocks: widget.stocks,
-      active: widget.active,
+      active: widget.active && _visibleTab == -_offset,
       balances: _balances,
       failed: _balanceError,
       termError: _termError,
@@ -109,7 +109,8 @@ class _Dashboard extends StatefulWidget {
   State<_Dashboard> createState() => _DashboardState();
 }
 
-class _DashboardState extends State<_Dashboard> {
+class _DashboardState extends State<_Dashboard>
+    with AutomaticKeepAliveClientMixin {
   int dimension = 0, mode = 0;
   ChartPeriod period = ChartPeriod.halfYear;
   String? selectedDay;
@@ -147,6 +148,10 @@ class _DashboardState extends State<_Dashboard> {
       ? AppColors.fall
       : AppColors.textPrimary;
 
+  // 页签切换时保留已加载的估值，回到总览后再读取最新记录。
+  @override
+  bool get wantKeepAlive => true;
+
   @override
   void initState() {
     super.initState();
@@ -156,9 +161,14 @@ class _DashboardState extends State<_Dashboard> {
   @override
   void didUpdateWidget(_Dashboard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.input.demo != widget.input.demo) {
+    final sourceChanged = oldWidget.input.demo != widget.input.demo;
+    if (sourceChanged) {
       days = [];
       signature = null;
+    }
+    if (sourceChanged || (oldWidget.active && !widget.active)) {
+      dimension = mode = 0;
+      period = ChartPeriod.halfYear;
       selectedDay = null;
       selectedSlice = null;
     }
@@ -1082,39 +1092,46 @@ class _DashboardState extends State<_Dashboard> {
   );
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final wide = PortfolioPanes.fits(context, box);
-      List<Widget> pane(List<Widget> list) => [
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          sliver: SliverList.separated(
-            itemCount: list.length,
-            itemBuilder: (_, i) => list[i],
-            separatorBuilder: (_, _) =>
-                const SizedBox(height: AppLayout.sectionGap),
+  Widget build(BuildContext context) {
+    super.build(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final wide = PortfolioPanes.fits(context, box);
+        List<Widget> pane(List<Widget> list) => [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            sliver: SliverList.separated(
+              itemCount: list.length,
+              itemBuilder: (_, i) => list[i],
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: AppLayout.sectionGap),
+            ),
           ),
-        ),
-        PortfolioPanes.bottomInset(context),
-      ];
-      return ValueListenableBuilder(
-        valueListenable: PrivacyService.instance.hideAmounts,
-        builder: (context, hide, _) => PortfolioPanes(
-          onRefresh: widget.refresh,
-          slivers: pane([
-            trend(hide, wide),
-            metrics(hide),
-            if (!wide) allocation(hide, wide),
-            monthly(wide),
-            if (!wide) ...[heatmap(hide, wide), upcoming()],
-          ]),
-          details: wide
-              ? pane([allocation(hide, wide), heatmap(hide, wide), upcoming()])
-              : null,
-        ),
-      );
-    },
-  );
+          PortfolioPanes.bottomInset(context),
+        ];
+        return ValueListenableBuilder(
+          valueListenable: PrivacyService.instance.hideAmounts,
+          builder: (context, hide, _) => PortfolioPanes(
+            onRefresh: widget.refresh,
+            slivers: pane([
+              trend(hide, wide),
+              metrics(hide),
+              if (!wide) allocation(hide, wide),
+              monthly(wide),
+              if (!wide) ...[heatmap(hide, wide), upcoming()],
+            ]),
+            details: wide
+                ? pane([
+                    allocation(hide, wide),
+                    heatmap(hide, wide),
+                    upcoming(),
+                  ])
+                : null,
+          ),
+        );
+      },
+    );
+  }
 }
 
 typedef _Cell = ({StockModel stock, double value, double? rate});

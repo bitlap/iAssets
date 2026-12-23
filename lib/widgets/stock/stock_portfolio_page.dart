@@ -152,6 +152,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   bool _stocksLoaded = false;
+  bool _initialLoadFailed = false;
   StockSnapshot? _storageBase;
   List<ClosedPosition> get closedPositions => _storageBase?.closed ?? const [];
   List<DividendRecord> _allReceipts(StockModel stock) => [
@@ -571,9 +572,16 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   /// 从本地加载股票和记录，并尝试从 iCloud 拉取最新
   void _reloadAfterRecovery() {
     unawaited(_loadEstimates());
-    _syncStockData().catchError((Object error) {
-      if (mounted) CenterToast.failure(context, error);
-    });
+    if (_initialLoadFailed) setState(() => _initialLoadFailed = false);
+    final load = _syncStockData();
+    final generation = _loadGeneration;
+    unawaited(
+      load.catchError((Object error) {
+        if (!mounted || generation != _loadGeneration) return;
+        if (!_stocksLoaded) setState(() => _initialLoadFailed = true);
+        CenterToast.failure(context, error);
+      }),
+    );
   }
 
   void _onLanguageChanged() {
@@ -1792,6 +1800,24 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    if (!_stocksLoaded) {
+      return PortfolioPanes(
+        onRefresh: _manualRefresh,
+        slivers: [
+          SliverEmptyState(
+            bottomInset: FloatingBottomBar.contentInset(context),
+            child: Center(
+              child: _initialLoadFailed
+                  ? TextButton(
+                      onPressed: _reloadAfterRecovery,
+                      child: Text(L10n.t('activityRetry')),
+                    )
+                  : const CircularProgressIndicator.adaptive(),
+            ),
+          ),
+        ],
+      );
+    }
     return LayoutBuilder(
       builder: (context, constraints) {
         return _buildStockTab(PortfolioPanes.fits(context, constraints));

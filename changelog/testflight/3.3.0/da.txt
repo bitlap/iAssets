@@ -1,4 +1,4 @@
-• Vælg og fjern en dato på grafen i oversigten. Kontrollér, at siden bliver på plads, og at aktivfordelingen stadig viser de aktuelle beholdninger.
+• Skift mellem Oversigt, Aktier og Krypto. Kontrollér indlæsningsindikatoren ved første åbning, og at data stadig vises, når du vender tilbage.
 • Udvid grafen for aktieafkast, og kontrollér datoerne i begge ender samt start- og sluttidspunktet under I dag.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.

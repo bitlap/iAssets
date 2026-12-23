@@ -87,8 +87,12 @@ class CryptoPageState extends State<CryptoPage>
     await showAddExchangeSheet(context, widget.store);
   }
 
-  String _summaryMoney(Decimal? usd, {bool showSymbol = true}) {
-    if (usd == null) return L10n.t('cryptoUnknown');
+  String _summaryMoney(
+    Decimal? usd, {
+    bool showSymbol = true,
+    bool awaitingSnapshot = false,
+  }) {
+    if (usd == null) return awaitingSnapshot ? '—' : L10n.t('cryptoUnknown');
     final amount = CurrencyUtil.tryConvertCurrency(
       usd.toDouble(),
       'USD',
@@ -157,9 +161,25 @@ class CryptoPageState extends State<CryptoPage>
         ExchangeRateService(),
       ]),
       builder: (context, _) {
-        if (DemoScope.read(context) == null && !ProService.instance.isPro) {
-          return const ProGate();
+        final store = widget.store;
+        final pro = ProService.instance;
+        final needsPro = DemoScope.read(context) == null && !pro.isPro;
+        // A refresh leaves the current portfolio visible while it reads new data.
+        if ((needsPro && pro.loading) ||
+            (!needsPro && !store.initialized && store.storageError == null)) {
+          return PortfolioPanes(
+            onRefresh: _manualRefresh,
+            slivers: [
+              SliverEmptyState(
+                bottomInset: FloatingBottomBar.contentInset(context),
+                child: const Center(
+                  child: CircularProgressIndicator.adaptive(),
+                ),
+              ),
+            ],
+          );
         }
+        if (needsPro) return const ProGate();
         return LayoutBuilder(
           builder: (context, box) {
             final connections = widget.store.connections;
@@ -179,6 +199,10 @@ class CryptoPageState extends State<CryptoPage>
               Decimal.zero,
               (v, s) => v + s.totalUsd,
             );
+            final awaitingSnapshots =
+                store.syncing &&
+                store.errors.isEmpty &&
+                snapshots.length < connections.length;
             final content = <Widget>[
               for (final c in selected) ...[
                 const SizedBox(height: AppLayout.sectionGap),
@@ -213,21 +237,23 @@ class CryptoPageState extends State<CryptoPage>
                                 ),
                               ),
                           amount: _summaryMoney(
-                            snapshots.isEmpty || widget.store.incomplete
+                            snapshots.isEmpty || store.incomplete
                                 ? null
                                 : total,
+                            awaitingSnapshot: awaitingSnapshots,
                           ),
                           fitAmount:
                               snapshots.isNotEmpty && !widget.store.incomplete,
                           incomplete:
-                              widget.store.incomplete ||
-                              (snapshots.isNotEmpty &&
-                                  CurrencyUtil.tryConvertCurrency(
-                                        total.toDouble(),
-                                        'USD',
-                                        widget.currency,
-                                      ) ==
-                                      null),
+                              !awaitingSnapshots &&
+                              (store.incomplete ||
+                                  (snapshots.isNotEmpty &&
+                                      CurrencyUtil.tryConvertCurrency(
+                                            total.toDouble(),
+                                            'USD',
+                                            widget.currency,
+                                          ) ==
+                                          null)),
                           metrics: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -250,6 +276,7 @@ class CryptoPageState extends State<CryptoPage>
                                       _summaryMoney(
                                         _categoryAmount(entry.$1),
                                         showSymbol: false,
+                                        awaitingSnapshot: awaitingSnapshots,
                                       ),
                                       style: TextStyles.valueMedium,
                                     ),
@@ -298,7 +325,7 @@ class CryptoPageState extends State<CryptoPage>
               ],
             ];
             final details = <Widget>[
-              if (connections.isEmpty)
+              if (connections.isEmpty && store.storageError == null)
                 SliverEmptyState(
                   bottomInset: FloatingBottomBar.contentInset(context),
                   child: EmptyStateWidget(
@@ -306,7 +333,7 @@ class CryptoPageState extends State<CryptoPage>
                     title: L10n.t('cryptoEmpty'),
                   ),
                 )
-              else ...[
+              else if (connections.isNotEmpty) ...[
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverList.list(
@@ -484,6 +511,22 @@ class CryptoPageState extends State<CryptoPage>
     ExchangeConnection connection, {
     required bool last,
   }) {
+    final store = widget.store;
+    if (store.syncing &&
+        store.snapshot(connection.id) == null &&
+        !store.errors.containsKey(connection.id)) {
+      return const [
+        Padding(
+          padding: EdgeInsets.all(AppLayout.sectionGap),
+          child: Center(
+            child: SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator.adaptive(strokeWidth: 2),
+            ),
+          ),
+        ),
+      ];
+    }
     final details = switch (_tab) {
       1 => _balances(connection),
       2 => _positions(connection),
