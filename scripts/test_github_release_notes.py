@@ -72,6 +72,26 @@ class GitHubReleaseNotesTests(unittest.TestCase):
             renderer.compose(base, '3.4.0', state)
         self.assertNotIn('Android 测试版', renderer.compose(base, '3.2.0'))
 
+    def test_draft_downloads_use_its_own_tag_and_show_each_size(self):
+        (renderer.ROOT / 'changelog/android-test.md').write_text('## English\n\n- Test')
+        version, build, sha = '3.3.0', '100046', 'a' * 40
+        apks = [
+            {'abi': abi, 'apk': renderer.android_apk_name(version, build, sha, abi),
+             'size': (size + 1) * 1_000_000, 'sha256': 'b' * 64}
+            for abi, size in zip(renderer.ANDROID_ABIS, (32, 31, 34))
+        ]
+        state = {'version': version, 'build': build, 'sourceSHA': sha, 'runID': 123, 'apks': apks}
+        base = renderer.render('2.2.0')
+        draft = renderer.compose(base, version, state, draft_tag='untagged-deadbeef')
+        public = renderer.compose(draft, version, state, draft=False)
+        for apk, size in zip(apks, ('33.0', '32.0', '35.0')):
+            self.assertIn(f'{size} MB', draft)
+            self.assertIn('/releases/download/untagged-deadbeef/' + apk['apk'], draft)
+            self.assertIn('/releases/download/v3.3.0/' + apk['apk'], public)
+        self.assertNotIn('untagged-deadbeef', public)
+        with self.assertRaisesRegex(ValueError, 'Invalid Android download tag'):
+            renderer.compose(base, version, state, draft_tag='unrelated')
+
 
 if __name__ == '__main__':
     unittest.main()

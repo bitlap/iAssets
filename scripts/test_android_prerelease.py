@@ -197,6 +197,8 @@ class AndroidVersionAssetsTests(unittest.TestCase):
         self.assertEqual({item['name'] for item in database[7]['assets']},
                          {apk['apk'] for apk in evidence['apks']})
         for item in evidence['apks']:
+            self.assertIn('/releases/download/v3.3.0/' + item['apk'], database[7]['body'])
+            self.assertIn('大小 / Size', database[7]['body'])
             self.assertIn('/releases/download/v3.3.0/' + item['apk'],
                           notes.compose(notes.render('3.3.0'), '3.3.0', state, draft=False))
 

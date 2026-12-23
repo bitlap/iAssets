@@ -102,7 +102,7 @@ def finish_replacement(release, current, version):
             api('/releases/assets/' + str(asset['id']), 'DELETE')
     completed = {key: value for key, value in current.items() if key != 'replaced'}
     base, _ = notes.split_android(release['body'])
-    body = notes.compose(base, version, completed)
+    body = notes.compose(base, version, completed, draft_tag=release['tag_name'])
     api('/releases/' + str(release['id']), 'PATCH', {'body': body})
     return api('/releases/' + str(release['id'])), completed
 
@@ -145,14 +145,14 @@ def publish(run, evidence, files, hashes):
     note_sync.verify_state(release, state, version)
     transitional = {**state, 'replaced': previous} if previous and previous != state else state
     base = notes.render(version, include_android=False)
-    body = notes.compose(base, version, transitional)
+    body = notes.compose(base, version, transitional, draft_tag=release['tag_name'])
     changes = {'body': body, 'name': 'v' + version}
     if any(release.get(k) != v for k, v in changes.items()):
         api('/releases/' + str(release['id']), 'PATCH', changes)
     result = api('/releases/' + str(release['id']))
     result, _ = finish_replacement(result, transitional, version)
     note_sync.verify_state(result, state, version)
-    if (not result['draft'] or result['body'] != notes.compose(base, version, state)
+    if (not result['draft'] or result['body'] != notes.compose(base, version, state, draft_tag=result['tag_name'])
             or len(result['assets']) != len(apks)):
         raise ValueError('Unified version draft readback failed')
     retired = None if 'apks' in state else retire_legacy(version, run, evidence, state)
