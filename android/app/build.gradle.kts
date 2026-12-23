@@ -54,6 +54,12 @@ android {
         }
     }
 
+    buildTypes {
+        release {
+            proguardFiles("proguard-rules.pro")
+        }
+    }
+
     flavorDimensions += "distribution"
     productFlavors {
         create("store") {
