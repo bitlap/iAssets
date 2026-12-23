@@ -460,8 +460,8 @@ const Map<String, String> stringsUk = {
   "recordsDivAmountPerShare": "За акцію",
   "recordsDivShares": "Кількість акцій у портфелі",
   "recordsDivTotal": "Загальний дивіденд",
-  'entryExecutionTime': "Дата й час виконання угоди",
-  'entryExecutionTimeOptional': "Дата й час виконання угоди (необов’язково)",
+  'entryExecutionTime': "Дата й час угоди",
+  'entryExecutionTimeOptional': "Дата й час угоди (необов’язково)",
   'entryExecutionTimePlaceholder':
       "Залиште порожнім, щоб використати час збереження",
   "recordsOperationTime": "Оновлено",

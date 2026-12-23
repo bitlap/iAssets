@@ -1,5 +1,5 @@
-• Nhập thời điểm khớp lệnh khi tăng hoặc giảm vị thế. Nếu bỏ trống, kiểm tra rằng thời điểm lưu được hiển thị.
-• Khôi phục bản sao lưu cũ và kiểm tra bản sao lưu mới giữ thời điểm khớp lệnh. Thử Đổi tài khoản trong menu cổ phiếu.
+• Nhập thời điểm giao dịch khi mở, tăng hoặc giảm vị thế. Kiểm tra ngày và giờ trong lịch sử.
+• Chọn Bỏ chọn và kiểm tra trường vẫn ở nguyên vị trí. Nếu để trống, lịch sử phải hiển thị thời điểm lưu.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

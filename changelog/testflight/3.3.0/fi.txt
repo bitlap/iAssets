@@ -1,5 +1,5 @@
-• Aseta valinnainen toteutusaika, kun lisäät tai vähennät positiota. Tarkista, että tyhjä kenttä käyttää tallennusaikaa.
-• Palauta vanha varmuuskopio ja tarkista, että uusi säilyttää toteutusajan. Kokeile Vaihda tiliä osakkeen valikosta.
+• Anna kaupan ajankohta, kun avaat, lisäät tai vähennät positiota. Tarkista päivämäärä ja kellonaika historiasta.
+• Valitse Tyhjennä ja tarkista, ettei kenttä siirry. Tyhjän kentän kohdalla historiassa tulee näkyä tallennusaika.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

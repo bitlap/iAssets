@@ -1690,8 +1690,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       customLogo: customLogo,
       customLogoSpecified: true,
     ).openIn(draft.institutionId, separate: _positionKeyInUse(id));
+    final savedAt = DateTime.now();
     final record = OperationRecord(
-      date: DateTime.now(),
+      date: savedAt,
+      operationTime: savedAt,
+      executedAt: draft.executedAt,
       type: StockConfig.opBuyType,
       description: '${StockConfig.opOpenPosition} $id',
       action: TradeAction.open,

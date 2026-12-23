@@ -1,5 +1,5 @@
-• Ustaw opcjonalny czas wykonania przy zwiększaniu lub zmniejszaniu pozycji. Jeśli pole jest puste, sprawdź, czy pojawia się czas zapisu.
-• Przywróć starszą kopię i sprawdź, czy nowa zachowuje czas wykonania. Użyj opcji Zmień konto w menu akcji.
+• Ustaw czas transakcji przy otwieraniu, zwiększaniu lub zmniejszaniu pozycji. Sprawdź datę i godzinę w historii.
+• Wybierz Wyczyść i sprawdź, czy pole nie zmienia położenia. Puste pole ma używać czasu zapisu.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

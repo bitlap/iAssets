@@ -461,8 +461,8 @@ const Map<String, String> stringsNb = {
   "recordsDivAmountPerShare": "Per aksje",
   "recordsDivShares": "Aksjer",
   "recordsDivTotal": "Totalt utbytte",
-  'entryExecutionTime': "Tidspunkt for gjennomført handel",
-  'entryExecutionTimeOptional': "Tidspunkt for gjennomført handel (valgfritt)",
+  'entryExecutionTime': "Tidspunkt for handelen",
+  'entryExecutionTimeOptional': "Tidspunkt for handelen (valgfritt)",
   'entryExecutionTimePlaceholder':
       "La stå tomt for å bruke lagringstidspunktet",
   "recordsOperationTime": "Oppdatert",

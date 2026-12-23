@@ -462,8 +462,8 @@ const Map<String, String> stringsPtPt = {
   "recordsDivAmountPerShare": "Por ação",
   "recordsDivShares": "Ações detidas",
   "recordsDivTotal": "Dividendo total",
-  'entryExecutionTime': "Data e hora de execução",
-  'entryExecutionTimeOptional': "Data e hora de execução (opcional)",
+  'entryExecutionTime': "Data e hora da operação",
+  'entryExecutionTimeOptional': "Data e hora da operação (opcional)",
   'entryExecutionTimePlaceholder':
       "Deixe em branco para usar a hora de gravação",
   "recordsOperationTime": "Atualizado",

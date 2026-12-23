@@ -241,6 +241,9 @@ void main() {
         StockModel? added;
         OperationRecord? trade;
         final otherMarket = entry.key == 'NASDAQ' ? 'NYSE' : 'NASDAQ';
+        final executedAt = entry.key == 'NASDAQ' && language == L10n.langEn
+            ? DateTime(2024, 6, 4, 9, 45)
+            : null;
         await http.runWithClient(
           () async {
             await tester.pumpWidget(
@@ -329,7 +332,25 @@ void main() {
             // 搜索输入框仍保留在确认弹窗后方。
             await tester.enterText(inputs.at(1), '10');
             await tester.enterText(inputs.at(2), '2');
-            await tester.pump();
+            FocusManager.instance.primaryFocus?.unfocus();
+            await tester.pumpAndSettle();
+            expect(
+              find.text(L10n.t('entryExecutionTimePlaceholder')),
+              findsOneWidget,
+            );
+            if (executedAt != null) {
+              final field = find.byKey(const ValueKey('trade-execution-time'));
+              await tester.ensureVisible(field);
+              await tester.pumpAndSettle();
+              await tester.tap(field);
+              await tester.pumpAndSettle();
+              Navigator.of(tester.element(find.byType(DatePickerDialog)))
+                  .pop(DateUtils.dateOnly(executedAt));
+              await tester.pumpAndSettle();
+              Navigator.of(tester.element(find.byType(TimePickerDialog)))
+                  .pop(TimeOfDay.fromDateTime(executedAt));
+              await tester.pumpAndSettle();
+            }
             await tester.tap(find.byKey(const ValueKey('trade-submit')));
             await tester.pumpAndSettle();
             expect(added, isNotNull);
@@ -352,6 +373,8 @@ void main() {
             expect(added!.totalValue, 20);
             expect(trade!.amount, 10);
             expect(trade!.shares, 2);
+            expect(trade!.executedAt, executedAt);
+            expect(trade!.operationTime, trade!.date);
             expect(tester.takeException(), isNull);
           },
           () => MockClient((request) async {

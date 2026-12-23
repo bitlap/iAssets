@@ -1,5 +1,5 @@
-• Preencha a data e a hora da execução ao aumentar ou reduzir uma posição. Se deixar em branco, verifique se aparece a hora do registro.
-• Restaure um backup antigo e confirme que o novo mantém a hora da execução. Teste Alterar conta no menu da ação.
+• Informe a data e a hora da operação ao abrir, aumentar ou reduzir uma posição. Confira a data e a hora no histórico.
+• Toque em Limpar e confira se o campo continua no lugar. Se ficar vazio, o histórico deve mostrar a hora do registro.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

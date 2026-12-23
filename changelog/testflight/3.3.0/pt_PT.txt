@@ -1,5 +1,5 @@
-• Preencha a data e a hora de execução ao aumentar ou reduzir uma posição. Em branco, confirme que aparece a hora de gravação.
-• Restaure uma cópia antiga e confirme que uma nova conserva a hora de execução. Experimente Alterar conta no menu da ação.
+• Indique a data e a hora da operação ao abrir, aumentar ou reduzir uma posição. Confirme a data e a hora no histórico.
+• Toque em Limpar e confirme que o campo não se desloca. Em branco, deve aparecer a hora de gravação.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

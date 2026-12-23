@@ -1,5 +1,5 @@
-• Indica la fecha y hora de ejecución al aumentar o reducir una posición. Comprueba que, si la dejas vacía, se usa la hora de guardado.
-• Restaura una copia antigua y comprueba que las nuevas conservan la hora de ejecución. Prueba Cambiar cuenta en el menú de la acción.
+• Indica la fecha y hora de la operación al abrir, aumentar o reducir una posición. Comprueba la fecha y hora del historial.
+• Pulsa Quitar y comprueba que el campo no se mueve. Si lo dejas en blanco, el historial debe mostrar la hora de guardado.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

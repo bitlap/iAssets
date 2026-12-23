@@ -460,8 +460,8 @@ const Map<String, String> stringsEs = {
   "recordsDivAmountPerShare": "Por acción",
   "recordsDivShares": "Acciones mantenidas",
   "recordsDivTotal": "Dividendo total",
-  'entryExecutionTime': "Fecha y hora de ejecución",
-  'entryExecutionTimeOptional': "Fecha y hora de ejecución (opcional)",
+  'entryExecutionTime': "Fecha y hora de la operación",
+  'entryExecutionTimeOptional': "Fecha y hora de la operación (opcional)",
   'entryExecutionTimePlaceholder':
       "Déjalo en blanco para usar la hora de guardado",
   "recordsOperationTime": "Actualizado",

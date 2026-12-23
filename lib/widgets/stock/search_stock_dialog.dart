@@ -271,10 +271,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => _AddStockConfirmDialog(
         holdings: widget.holdings,
-        onSave: (result) async {
-          final price = result['price'] as double;
-          final shares = result['shares'] as double;
-          final fee = result['fee'] as double? ?? 0.0;
+        onOpen: (price, shares, fee, currency, account, executedAt) async {
           final totalValue = price * shares;
 
           final stockModel = StockModel(
@@ -294,13 +291,16 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
             logoUrl: StockQuoteService.getLogoUrl(stock.code, stock.market),
             marketType: stock.market,
             changePercent: quote?.changePercent ?? 0.0,
-            currency: result['currency'] as String,
+            currency: currency,
             secid: stock.secid,
           );
 
           // 创建建仓操作记录
+          final savedAt = DateTime.now();
           final buyRecord = OperationRecord(
-            date: DateTime.now(),
+            date: savedAt,
+            operationTime: savedAt,
+            executedAt: executedAt,
             type: StockConfig.opBuyType,
             description: '${StockConfig.opOpenPosition} ${stock.code}',
             action: TradeAction.open,
@@ -312,7 +312,7 @@ class _SearchStockDialogState extends State<SearchStockDialog> {
           if (widget.canAddStock?.call() == false) return;
           await widget.onStockAdded(
             stockModel.openIn(
-              result['account'] as String?,
+              account,
               separate: widget.holdings.any((s) => s.positionKey == stock.code),
             ),
             buyRecord,
@@ -772,13 +772,21 @@ class FlexibleChild extends StatelessWidget {
 /// 开仓与后续加减仓共用同一套交易表单。
 class _AddStockConfirmDialog extends StatelessWidget {
   final List<StockModel> holdings;
-  final Future<void> Function(Map<String, dynamic>) onSave;
+  final Future<void> Function(
+    double price,
+    double shares,
+    double fee,
+    String currency,
+    String? account,
+    DateTime? executedAt,
+  )
+  onOpen;
   final String stockCode, stockName, market, currency;
   final double defaultPrice;
   final bool canSelectCurrency;
   const _AddStockConfirmDialog({
     required this.holdings,
-    required this.onSave,
+    required this.onOpen,
     required this.stockCode,
     required this.stockName,
     required this.market,
@@ -804,12 +812,6 @@ class _AddStockConfirmDialog extends StatelessWidget {
     mode: TradeEntryMode.open,
     canSelectCurrency: canSelectCurrency,
     holdings: holdings,
-    onOpen: (price, shares, fee, currency, account) => onSave({
-      'account': account,
-      'price': price,
-      'shares': shares,
-      'fee': fee,
-      'currency': currency,
-    }),
+    onOpen: onOpen,
   );
 }

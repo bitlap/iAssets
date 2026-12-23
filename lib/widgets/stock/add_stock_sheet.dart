@@ -21,6 +21,7 @@ import '../common/app_number_field.dart';
 import '../common/app_ui.dart';
 import '../common/form_sheet.dart';
 import 'stock_style.dart';
+import 'trade_execution_time_field.dart';
 
 enum AddStockMethod { search, custom }
 
@@ -32,6 +33,7 @@ class CustomStockDraft {
   final double currentPrice;
   final String currency;
   final Uint8List? imageBytes;
+  final DateTime? executedAt;
 
   const CustomStockDraft({
     required this.companyName,
@@ -41,6 +43,7 @@ class CustomStockDraft {
     required this.currentPrice,
     required this.currency,
     this.imageBytes,
+    this.executedAt,
   });
 }
 
@@ -153,6 +156,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
   final _imagePicker = ImagePicker();
   late String _currency;
   Uint8List? _imageBytes;
+  DateTime? _executedAt;
   bool _pickingImage = false;
   String? _saveError;
 
@@ -299,6 +303,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
       currentPrice: price,
       currency: _currency,
       imageBytes: _imageBytes,
+      executedAt: _executedAt,
     );
     setState(() {
       _saving = true;
@@ -332,7 +337,7 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
                   _buildImagePicker(),
                   const SizedBox(height: AppFormSpacing.section),
                   _buildIdentityFields(),
-                  const SizedBox(height: AppFormSpacing.field),
+                  const SizedBox(height: AppFormSpacing.inputField),
                   TradingAccountField(
                     value: _account,
                     holdings: widget.holdings,
@@ -340,14 +345,21 @@ class _CustomStockSheetState extends State<_CustomStockSheet> {
                     duplicate: _duplicate,
                     onChanged: (v) => setState(() => _account = v),
                   ),
-                  const SizedBox(height: AppFormSpacing.field),
+                  const SizedBox(height: AppFormSpacing.inputField),
                   AppNumberField(
                     controller: _sharesController,
                     label: StockConfig.customStockShares,
                     hintText: StockConfig.customStockSharesHint,
                   ),
-                  const SizedBox(height: AppFormSpacing.field),
+                  const SizedBox(height: AppFormSpacing.inputField),
                   _buildPriceField(),
+                  const SizedBox(height: AppFormSpacing.inputField),
+                  TradeExecutionTimeField(
+                    value: _executedAt,
+                    onChanged: _saving
+                        ? null
+                        : (value) => setState(() => _executedAt = value),
+                  ),
                 ],
               ),
             ),
