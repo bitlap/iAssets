@@ -1,5 +1,5 @@
-• Check that the header shows only the current currency. Switch between USD and CNY using More → Display currency.
-• On iPhone and iPad, pull down to refresh Overview. Check that the status appears beside Total Assets and clears when done.
+• Set the optional execution time when adding to or reducing a position. Check that the record shows your selection, or the save time when left empty.
+• Restore an older backup and verify a new backup keeps the execution time. Check Change account in the stock actions menu.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

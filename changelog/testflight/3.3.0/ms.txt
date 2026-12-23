@@ -1,5 +1,5 @@
-• Pastikan bahagian atas hanya menunjukkan mata wang semasa. Tukar antara USD dengan CNY melalui Lagi → Mata wang paparan.
-• Pada iPhone dan iPad, tarik gambaran keseluruhan ke bawah. Pastikan status muncul di sebelah Jumlah Aset dan hilang selepas selesai.
+• Isi masa pelaksanaan semasa menambah atau mengurangkan pegangan. Semak bahawa masa simpan dipaparkan jika medan itu kosong.
+• Pulihkan sandaran lama dan semak bahawa sandaran baharu mengekalkan masa pelaksanaan. Cuba Tukar akaun dalam menu saham.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

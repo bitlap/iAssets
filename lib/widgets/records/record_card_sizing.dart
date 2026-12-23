@@ -40,7 +40,9 @@ class RecordCardContent {
     StockModel stock,
     OperationRecord record,
   ) {
-    final timestamp = AppDateTime.timestamp(record.operationTime);
+    final timestamp = AppDateTime.timestamp(
+      record.executedAt ?? record.operationTime,
+    );
     if (record.corporateAction case final action?) {
       return RecordCardContent._(
         title: '${corporateActionLabel(action.event)} ${stock.symbol}',

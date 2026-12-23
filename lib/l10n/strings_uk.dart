@@ -460,6 +460,10 @@ const Map<String, String> stringsUk = {
   "recordsDivAmountPerShare": "За акцію",
   "recordsDivShares": "Кількість акцій у портфелі",
   "recordsDivTotal": "Загальний дивіденд",
+  'entryExecutionTime': "Дата й час виконання угоди",
+  'entryExecutionTimeOptional': "Дата й час виконання угоди (необов’язково)",
+  'entryExecutionTimePlaceholder':
+      "Залиште порожнім, щоб використати час збереження",
   "recordsOperationTime": "Оновлено",
   "recordsDateLabel": "Створено",
   "recordsOpTotalValue": "Ринкова вартість",
@@ -935,6 +939,7 @@ const Map<String, String> stringsUk = {
   "activityNote": "Нотатка",
   "activitySaveNote": "Зберегти нотатку",
   "entrySellNet": "Чиста виручка від продажу",
+  "opChangeAssignedAccount": "Змінити рахунок",
   "opChangeSecuritiesAccount": "Змінити брокерський рахунок",
   "opAdjustPosition": "Скоригувати позицію",
   "positionFinalShares": "Підсумкова кількість акцій",

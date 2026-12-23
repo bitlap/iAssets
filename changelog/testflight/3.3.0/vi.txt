@@ -1,5 +1,5 @@
-• Kiểm tra phần đầu chỉ hiển thị tiền tệ hiện tại. Đổi giữa USD và CNY qua Thêm → Tiền tệ hiển thị.
-• Trên iPhone và iPad, kéo Tổng quan xuống để làm mới. Kiểm tra trạng thái xuất hiện cạnh Tổng tài sản và biến mất khi hoàn tất.
+• Nhập thời điểm khớp lệnh khi tăng hoặc giảm vị thế. Nếu bỏ trống, kiểm tra rằng thời điểm lưu được hiển thị.
+• Khôi phục bản sao lưu cũ và kiểm tra bản sao lưu mới giữ thời điểm khớp lệnh. Thử Đổi tài khoản trong menu cổ phiếu.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

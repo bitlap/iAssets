@@ -12,6 +12,9 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/stock_model.dart';
+import 'package:assets/utils/date_time_util.dart';
+import 'package:assets/widgets/records/record_card_sizing.dart';
+import 'package:assets/widgets/stock/edit_delete_dialogs.dart';
 import 'package:assets/widgets/stock/trade_entry_sheet.dart';
 import 'package:assets/widgets/stock/stock_entry_header.dart';
 import 'package:assets/widgets/common/app_colors.dart';
@@ -634,6 +637,70 @@ void main() {
     expect(saved!.afterTaxAmount, 18);
     expect(stock(shares: 100).shares, 100);
   });
+  for (final isAdd in [true, false]) {
+    testWidgets('增减仓选填成交时刻并保留保存时刻（加仓=$isAdd）', (tester) async {
+      L10n.applyLanguage('en');
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(430, 950);
+      addTearDown(tester.view.reset);
+      final position = stock(shares: 10);
+      OperationRecord? saved;
+      await tester.pumpWidget(
+        host(
+          EditStockDialog(
+            stock: position,
+            isAdd: isAdd,
+            operationRecords: [trade()],
+            onSave: (_, record, _) => saved = record,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final selector = find.byKey(const ValueKey('trade-execution-time'));
+      final clear = find.byKey(const ValueKey('trade-clear-execution-time'));
+      final save = find.byKey(const ValueKey('trade-submit'));
+      expect(find.text('Execution time (optional)'), findsOneWidget);
+      expect(find.text('Leave blank to use save time'), findsOneWidget);
+      expect(clear, findsNothing);
+      await tester.enterText(find.byType(TextField).at(1), '2');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(selector);
+      await tester.tap(selector);
+      await tester.pumpAndSettle();
+      tester
+          .widget<CalendarDatePicker>(find.byType(CalendarDatePicker))
+          .onDateChanged(DateTime(2024, 6, 4));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK').last);
+      await tester.pumpAndSettle();
+      final timePicker = find.byType(TimePickerDialog);
+      Navigator.of(tester.element(timePicker))
+          .pop(const TimeOfDay(hour: 9, minute: 45));
+      await tester.pumpAndSettle();
+
+      final executedAt = DateTime(2024, 6, 4, 9, 45);
+      expect(find.text(AppDateTime.timestamp(executedAt)), findsOneWidget);
+      expect(clear, findsOneWidget);
+      if (!isAdd) {
+        await tester.tap(clear);
+        await tester.pumpAndSettle();
+        expect(find.text(AppDateTime.timestamp(executedAt)), findsNothing);
+        expect(find.text('Leave blank to use save time'), findsOneWidget);
+      }
+      final beforeSave = DateTime.now();
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      final record = saved!;
+      expect(record.executedAt, isAdd ? executedAt : isNull);
+      expect(record.date, record.operationTime);
+      expect(record.operationTime.isBefore(beforeSave), isFalse);
+      expect(
+        RecordCardContent.operation(position, record).timestamp,
+        AppDateTime.timestamp(isAdd ? executedAt : record.operationTime),
+      );
+    });
+  }
   testWidgets(
     'sell overflow and all-shares cancellation keep state unchanged',
     (tester) async {
@@ -644,7 +711,7 @@ void main() {
         TradeEntrySheet(
           stock: stock(shares: 100),
           mode: TradeEntryMode.reduce,
-          onTrade: (_, _, _, _) => saved = true,
+          onTrade: (_, _, _, _, _) => saved = true,
         ),
       );
       await tester.enterText(find.byType(TextField).at(1), '101');

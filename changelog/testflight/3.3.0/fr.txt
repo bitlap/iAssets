@@ -1,5 +1,5 @@
-• Vérifiez que l’en-tête affiche uniquement la devise actuelle. Passez de USD à CNY via Plus → Devise d’affichage.
-• Sur iPhone et iPad, tirez la vue d’ensemble vers le bas. Vérifiez que l’état apparaît à côté du total des actifs puis disparaît.
+• Saisissez la date et l’heure d’exécution en renforçant ou en réduisant une position. Si le champ reste vide, vérifiez que l’heure d’enregistrement est affichée.
+• Restaurez une ancienne sauvegarde et vérifiez qu’une nouvelle conserve l’heure d’exécution. Testez Changer de compte dans le menu de l’action.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

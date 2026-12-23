@@ -89,6 +89,8 @@ List<Map<String, dynamic>> recordsToJson(
                   'id': r.id,
                   'date': r.date.toIso8601String(),
                   'operationTime': r.operationTime.toIso8601String(),
+                  if (r.executedAt case final executedAt?)
+                    'executedAt': executedAt.toUtc().toIso8601String(),
                   'type': r.type,
                   'description': r.description,
                   if (r.action != null) 'action': r.action!.name,
@@ -162,6 +164,9 @@ Map<String, List<OperationRecord>> recordsFromJson(
             operationTime: r.containsKey('operationTime')
                 ? DateTime.parse(r['operationTime'] as String)
                 : DateTime.parse(r['date'] as String),
+            executedAt: r['executedAt'] == null
+                ? null
+                : DateTime.parse(r['executedAt'] as String),
             type: r['type'] as String,
             description: r['description'] as String,
             action: TradeAction.fromName(r['action']),

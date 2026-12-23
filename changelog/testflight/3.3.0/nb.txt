@@ -1,5 +1,5 @@
-• Kontroller at toppen bare viser gjeldende valuta. Bytt mellom USD og CNY via Mer → Visningsvaluta.
-• Dra oversikten ned på iPhone og iPad. Kontroller at statusen vises ved siden av totale eiendeler og forsvinner når oppdateringen er ferdig.
+• Angi valgfritt handelstidspunkt når du øker eller reduserer en posisjon. Kontroller at lagringstidspunktet vises hvis feltet er tomt.
+• Gjenopprett en eldre sikkerhetskopi, og kontroller at en ny beholder handelstidspunktet. Prøv Endre konto i aksjemenyen.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

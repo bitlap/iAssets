@@ -459,6 +459,10 @@ const Map<String, String> stringsFr = {
   "recordsDivAmountPerShare": "Par action",
   "recordsDivShares": "Actions détenues",
   "recordsDivTotal": "Dividende total",
+  'entryExecutionTime': "Date et heure d’exécution",
+  'entryExecutionTimeOptional': "Date et heure d’exécution (facultatif)",
+  'entryExecutionTimePlaceholder':
+      "Laisser vide pour utiliser l’heure d’enregistrement",
   "recordsOperationTime": "Mis à jour",
   "recordsDateLabel": "Créé",
   "recordsOpTotalValue": "Valeur marchande",
@@ -932,6 +936,7 @@ const Map<String, String> stringsFr = {
   "activityNote": "Note",
   "activitySaveNote": "Enregistrer la note",
   "entrySellNet": "Produit net de la vente",
+  "opChangeAssignedAccount": "Changer de compte",
   "opChangeSecuritiesAccount": "Modifier le compte-titres",
   "opAdjustPosition": "Corriger la position",
   "positionFinalShares": "Nombre final d’actions",

@@ -461,6 +461,10 @@ const Map<String, String> stringsNb = {
   "recordsDivAmountPerShare": "Per aksje",
   "recordsDivShares": "Aksjer",
   "recordsDivTotal": "Totalt utbytte",
+  'entryExecutionTime': "Tidspunkt for gjennomført handel",
+  'entryExecutionTimeOptional': "Tidspunkt for gjennomført handel (valgfritt)",
+  'entryExecutionTimePlaceholder':
+      "La stå tomt for å bruke lagringstidspunktet",
   "recordsOperationTime": "Oppdatert",
   "recordsDateLabel": "Opprettet",
   "recordsOpTotalValue": "Markedsverdi",
@@ -945,6 +949,7 @@ const Map<String, String> stringsNb = {
   "activityNote": "Notat",
   "activitySaveNote": "Lagre notat",
   "entrySellNet": "Netto salgsinntekt",
+  "opChangeAssignedAccount": "Endre konto",
   "opChangeSecuritiesAccount": "Endre verdipapirkonto",
   "opAdjustPosition": "Korriger posisjon",
   "positionFinalShares": "Endelig antall aksjer",

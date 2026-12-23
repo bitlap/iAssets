@@ -324,7 +324,7 @@ void main() {
           .singleWhere((c) => c.stock.positionKey == legacy.positionKey)
           .onMoreTap();
       await t.pumpAndSettle();
-      await t.tap(find.text('修改证券账户'));
+      await t.tap(find.text('更换账户'));
       await t.pumpAndSettle();
       expect(picker, findsOneWidget);
       expect(find.byType(PositionAdjustmentSheet), findsNothing);
@@ -621,7 +621,7 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      expect(find.text(L10n.t('opChangeSecuritiesAccount')), findsOneWidget);
+      expect(find.text(L10n.t('opChangeAssignedAccount')), findsOneWidget);
       expect(t.takeException(), isNull, reason: lang);
     }
   });

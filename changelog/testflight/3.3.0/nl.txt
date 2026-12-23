@@ -1,5 +1,5 @@
-• Controleer of bovenaan alleen de huidige valuta staat. Schakel tussen USD en CNY via Meer → Weergavevaluta.
-• Trek het overzicht omlaag op iPhone en iPad. Controleer of de status naast het totaal verschijnt en na het vernieuwen verdwijnt.
+• Vul bij het vergroten of verkleinen van een positie de uitvoeringstijd in. Controleer of bij een leeg veld de opslagtijd verschijnt.
+• Herstel een oudere back-up en controleer of een nieuwe de uitvoeringstijd behoudt. Test Rekening wijzigen in het aandelenmenu.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

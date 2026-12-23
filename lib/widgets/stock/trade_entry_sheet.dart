@@ -56,6 +56,7 @@ class TradeEntrySheet extends StatefulWidget {
     double shares,
     double fee,
     String currency,
+    DateTime? executedAt,
   )?
   onTrade;
   final FutureOr<void> Function(DividendRecord)? onDividend;
@@ -91,12 +92,14 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     _q,
     _f,
     _currency,
+    _executedAt,
     if (_dividend) ...[DateUtils.dateOnly(_date), _tax, _actualReceived],
   ];
   bool get _canSave =>
       !_duplicate && _changes.hasChanges(_draft) && _error == null;
   String? _saveError;
   late DateTime _date;
+  DateTime? _executedAt;
   double _tax = .1;
   String _feeType = SettingsService.feeTypeFixed;
   double _defaultFee = 0;
@@ -107,6 +110,8 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
       _confirming = false;
   bool get _dividend => widget.mode == TradeEntryMode.dividend;
   bool get _sell => widget.mode == TradeEntryMode.reduce;
+  bool get _canSetExecutionTime =>
+      _sell || widget.mode == TradeEntryMode.add || widget.onTrade != null;
   double? get _p => CurrencyUtil.parseInput(_price.text);
   double? get _q => CurrencyUtil.parseInput(_shares.text);
   double? get _actualReceived => _received.text.trim().isEmpty
@@ -321,6 +326,72 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
     }
   }
 
+  Future<void> _selectExecutionTime() async {
+    FocusScope.of(context).unfocus();
+    final initial = _executedAt?.toLocal() ?? DateTime.now();
+    final date = await showDatePickerDialog(context, initialDate: initial);
+    if (!mounted || date == null) return;
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(initial),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(alwaysUse24HourFormat: AppDateTime.uses24HourFormat),
+        child: child!,
+      ),
+    );
+    if (!mounted || time == null) return;
+    setState(() {
+      _executedAt = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        time.hour,
+        time.minute,
+      );
+    });
+  }
+
+  Widget _executionTimeField() {
+    final value = _executedAt;
+    return AppFormFieldGroup(
+      label: L10n.t('entryExecutionTimeOptional'),
+      child: InkWell(
+        key: const ValueKey('trade-execution-time'),
+        borderRadius: BorderRadius.circular(16),
+        onTap: _saving ? null : _selectExecutionTime,
+        child: InputDecorator(
+          decoration: appInputDecoration().copyWith(
+            suffixIcon: value == null
+                ? Icon(
+                    Icons.event_outlined,
+                    size: 20,
+                    color: AppColors.textSecondary,
+                  )
+                : IconButton(
+                    key: const ValueKey('trade-clear-execution-time'),
+                    tooltip: L10n.t('clearInstitution'),
+                    onPressed: _saving
+                        ? null
+                        : () => setState(() => _executedAt = null),
+                    icon: Icon(
+                      Icons.close,
+                      size: 20,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+          ),
+          child: Text(
+            value == null
+                ? L10n.t('entryExecutionTimePlaceholder')
+                : AppDateTime.timestamp(value),
+            style: value == null ? TextStyles.body13Grey : TextStyles.inputText,
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _submit() async {
     if (_saving || !_canSave) return;
     setState(() => _submitted = true);
@@ -373,7 +444,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
         if (widget.onOpen != null) {
           await widget.onOpen!(_p!, _q!, _f!, _currency, _account);
         } else {
-          await widget.onTrade?.call(_p!, _q!, _f!, _currency);
+          await widget.onTrade?.call(_p!, _q!, _f!, _currency, _executedAt);
         }
       }
     } catch (error) {
@@ -600,6 +671,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                   hintText: StockConfig.editFeePlaceholder,
                                 ),
                         ),
+                        if (_canSetExecutionTime) _executionTimeField(),
                       ],
                     ),
                     if (_dividend) ...[

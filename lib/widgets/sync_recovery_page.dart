@@ -374,6 +374,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
       'createdAt': 'recordsDateLabel',
       'updatedAt': 'recordsOperationTime',
       'operationTime': 'recordsOperationTime',
+      'executedAt': 'entryExecutionTime',
       'time': 'recordsOperationTime',
       'action': 'syncRecordType',
       'type': kind == 'operation' ? 'syncRecordType' : 'assetCategoryName',
@@ -436,6 +437,7 @@ class _SyncRecoveryPageState extends State<SyncRecoveryPage> {
             'createdAt',
             'updatedAt',
             'operationTime',
+            'executedAt',
             'time',
           }.contains(e.key)
           ? DateTime.tryParse('$item')

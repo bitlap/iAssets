@@ -462,6 +462,10 @@ const Map<String, String> stringsRu = {
   "recordsDivAmountPerShare": "За акцию",
   "recordsDivShares": "Имеющиеся акции",
   "recordsDivTotal": "Общий дивиденд",
+  'entryExecutionTime': "Дата и время сделки",
+  'entryExecutionTimeOptional': "Дата и время сделки (необязательно)",
+  'entryExecutionTimePlaceholder':
+      "Оставьте пустым, чтобы использовать время сохранения",
   "recordsOperationTime": "Обновлено",
   "recordsDateLabel": "Создано",
   "recordsOpTotalValue": "Рыночная стоимость",
@@ -938,6 +942,7 @@ const Map<String, String> stringsRu = {
   "activityNote": "Заметка",
   "activitySaveNote": "Сохранить заметку",
   "entrySellNet": "Чистая выручка от продажи",
+  "opChangeAssignedAccount": "Сменить счёт",
   "opChangeSecuritiesAccount": "Изменить брокерский счёт",
   "opAdjustPosition": "Скорректировать позицию",
   "positionFinalShares": "Итоговое число акций",

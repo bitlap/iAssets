@@ -455,6 +455,10 @@ const Map<String, String> stringsRo = {
   "recordsDivAmountPerShare": "Pe acțiune",
   "recordsDivShares": "Acțiuni deținute",
   "recordsDivTotal": "Dividende totale",
+  'entryExecutionTime': "Data și ora executării tranzacției",
+  'entryExecutionTimeOptional': "Data și ora executării tranzacției (opțional)",
+  'entryExecutionTimePlaceholder':
+      "Lasă necompletat pentru a folosi ora salvării",
   "recordsOperationTime": "Actualizat",
   "recordsDateLabel": "Creat",
   "recordsOpTotalValue": "Valoarea de piata",
@@ -932,6 +936,7 @@ const Map<String, String> stringsRo = {
   "activityNote": "Notă",
   "activitySaveNote": "Salvează nota",
   "entrySellNet": "Încasări nete din vânzare",
+  "opChangeAssignedAccount": "Schimbă contul",
   "opChangeSecuritiesAccount": "Schimbă contul de brokeraj",
   "opAdjustPosition": "Corectează poziția",
   "positionFinalShares": "Număr final de acțiuni",
