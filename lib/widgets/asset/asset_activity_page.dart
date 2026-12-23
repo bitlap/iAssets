@@ -1,3 +1,5 @@
+import '../common/data_load_status.dart';
+
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
@@ -55,7 +57,7 @@ class AssetActivityPage extends StatefulWidget {
 class _AssetActivityPageState extends State<AssetActivityPage> {
   List<AssetActivity> _records = [];
   List<AssetBase> _currentAssets = [];
-  bool _loading = true, _failed = false;
+  bool _loading = true, _failed = false, _refreshing = false;
   _Action? _action;
   final _search = TextEditingController();
 
@@ -86,7 +88,12 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
 
   Future<void> _load({bool notify = false, bool useSnapshot = false}) async {
     final generation = ++_generation;
-    if (_failed && _records.isEmpty) setState(() => _loading = true);
+    if (notify || (_failed && _records.isEmpty)) {
+      setState(() {
+        _refreshing = notify;
+        if (_failed && _records.isEmpty) _loading = true;
+      });
+    }
     try {
       // 筛选也包含尚无变更记录的现有资产，查看记录不触发自动转存。
       final demo = DemoScope.read(context);
@@ -114,6 +121,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           _asset = null;
         }
         _loading = false;
+        _refreshing = false;
         _failed = false;
       });
       if (notify) {
@@ -124,6 +132,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
         if (notify) CenterToast.failure(context, error);
         setState(() {
           _loading = false;
+          _refreshing = false;
           _failed = true;
         });
       }
@@ -275,6 +284,7 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
     return PortfolioHistory(
       title: L10n.t('activityTitle'),
       embedded: embedded,
+      refreshing: _refreshing && !_loading,
       child: RefreshIndicator(
         onRefresh: () => _load(notify: true),
         child: CustomScrollView(
@@ -284,9 +294,15 @@ class _AssetActivityPageState extends State<AssetActivityPage> {
           slivers: [
             SliverToBoxAdapter(child: _filters(assetGroups, selectedName)),
             if (_loading)
-              const SliverFillRemaining(
+              SliverFillRemaining(
                 hasScrollBody: false,
-                child: Center(child: CircularProgressIndicator()),
+                child: Center(
+                  child: DataLoadStatus(
+                    phase: _refreshing
+                        ? DataLoadPhase.refreshing
+                        : DataLoadPhase.reading,
+                  ),
+                ),
               )
             else if (_failed && visible.isEmpty)
               SliverFillRemaining(

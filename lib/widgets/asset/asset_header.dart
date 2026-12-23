@@ -1,3 +1,4 @@
+import '../common/data_load_status.dart';
 import '../../models/stock_model.dart';
 import '../../utils/currency_exposure.dart';
 import 'currency_distribution.dart';
@@ -30,6 +31,7 @@ class AssetHeader extends StatelessWidget {
   final ValueChanged<int>? onViewTab;
   final ValueChanged<AssetBase>? onViewAsset;
   final double totalAssets;
+  final DataLoadPhase? dataPhase;
   final bool usesExchangeRates;
   final double stockTotalValue;
   final double cryptoTotalValue;
@@ -48,6 +50,7 @@ class AssetHeader extends StatelessWidget {
     this.onViewTab,
     this.onViewAsset,
     required this.totalAssets,
+    this.dataPhase,
     this.usesExchangeRates = false,
     required this.stockTotalValue,
     this.cryptoTotalValue = 0,
@@ -69,6 +72,7 @@ class AssetHeader extends StatelessWidget {
       gradient: AssetStyle.summaryGradient,
       borderColor: AssetStyle.summaryBorder,
       child: PortfolioSummaryContent(
+        dataPhase: dataPhase,
         usesExchangeRates: usesExchangeRates,
         actionLabel: StockConfig.assetPositionRatioLabel,
         onHelp: () => _showDistribution(context),

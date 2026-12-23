@@ -1,3 +1,4 @@
+import 'package:assets/widgets/common/data_load_status.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:assets/services/icloud_storage.dart';
 
@@ -99,12 +100,14 @@ Future<void> drainTestStorage(
     final pending =
         IcloudStorage.hasPendingStorageWork ||
         (waitForSpinner &&
-            find.byType(CircularProgressIndicator).evaluate().isNotEmpty);
+            (find.byType(CircularProgressIndicator).evaluate().isNotEmpty ||
+                find.byType(DataLoadStatus).evaluate().isNotEmpty));
     idle = pending ? 0 : idle + 1;
   }
   expect(IcloudStorage.hasPendingStorageWork, isFalse);
   if (waitForSpinner) {
     expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byType(DataLoadStatus), findsNothing);
   }
 }
 

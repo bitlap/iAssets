@@ -1,3 +1,4 @@
+import '../common/data_load_status.dart';
 import '../common/app_popup_menu.dart';
 import '../common/demo_scope.dart';
 import '../common/portfolio_panes.dart';
@@ -76,6 +77,7 @@ class CryptoPageState extends State<CryptoPage>
   );
 
   bool _hideSmall = false;
+  bool _manualRefreshing = false;
   @override
   bool get wantKeepAlive => true;
   Future<void> addConnection() async {
@@ -172,8 +174,10 @@ class CryptoPageState extends State<CryptoPage>
             slivers: [
               SliverEmptyState(
                 bottomInset: FloatingBottomBar.contentInset(context),
-                child: const Center(
-                  child: CircularProgressIndicator.adaptive(),
+                child: DataLoadStatus(
+                  phase: _manualRefreshing
+                      ? DataLoadPhase.refreshing
+                      : DataLoadPhase.reading,
                 ),
               ),
             ],
@@ -233,6 +237,13 @@ class CryptoPageState extends State<CryptoPage>
                         borderColor: CryptoStyle.border(CryptoStyle.lead),
                         child: PortfolioSummaryContent(
                           titleLabel: PortfolioSummaryContent.allAccountsTitle,
+                          dataPhase:
+                              _manualRefreshing ||
+                                  (store.syncing && snapshots.isNotEmpty)
+                              ? DataLoadPhase.refreshing
+                              : awaitingSnapshots
+                              ? DataLoadPhase.reading
+                              : null,
                           usesExchangeRates:
                               widget.currency != 'USD' &&
                               snapshots.any(
@@ -518,14 +529,13 @@ class CryptoPageState extends State<CryptoPage>
     if (store.syncing &&
         store.snapshot(connection.id) == null &&
         !store.errors.containsKey(connection.id)) {
-      return const [
+      return [
         Padding(
-          padding: EdgeInsets.all(AppLayout.sectionGap),
-          child: Center(
-            child: SizedBox.square(
-              dimension: 20,
-              child: CircularProgressIndicator.adaptive(strokeWidth: 2),
-            ),
+          padding: const EdgeInsets.all(AppLayout.sectionGap),
+          child: DataLoadStatus(
+            phase: _manualRefreshing
+                ? DataLoadPhase.refreshing
+                : DataLoadPhase.reading,
           ),
         ),
       ];
@@ -901,6 +911,8 @@ class CryptoPageState extends State<CryptoPage>
     child: child,
   );
   Future<void> _manualRefresh() async {
+    if (_manualRefreshing) return;
+    setState(() => _manualRefreshing = true);
     try {
       await (widget.onRefresh ?? widget.store.refresh)();
       if (!mounted) return;
@@ -914,6 +926,8 @@ class CryptoPageState extends State<CryptoPage>
       }
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
+    } finally {
+      if (mounted) setState(() => _manualRefreshing = false);
     }
   }
 

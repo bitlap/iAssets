@@ -1,3 +1,4 @@
+import '../common/data_load_status.dart';
 import '../asset/institution_picker.dart';
 import 'trading_account.dart';
 import '../../utils/date_time_util.dart';
@@ -473,6 +474,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   Timer? _priceRefreshTimer;
   bool _isForeground = true;
   Future<bool>? _refreshInFlight;
+  bool _manualRefreshing = false;
   DateTime? _lastFullQuoteRequest;
   bool _usingEnglishNames = usesEnglishStockNames;
   bool _backfillAfterLoad = false;
@@ -834,6 +836,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
   }
 
   Future<void> _manualRefresh() async {
+    if (_manualRefreshing) return;
+    setState(() => _manualRefreshing = true);
     try {
       final complete = await refreshQuotes();
       if (!mounted) return;
@@ -844,6 +848,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       }
     } catch (error) {
       if (mounted) CenterToast.failure(context, error);
+    } finally {
+      if (mounted) setState(() => _manualRefreshing = false);
     }
   }
 
@@ -868,11 +874,17 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       forceQuotes: forceQuotes,
       publishOverview: publishOverview,
     );
-    _refreshInFlight = future;
+    setState(() {
+      _refreshInFlight = future;
+    });
     widget.onRefreshingChanged?.call(true);
     return future.whenComplete(() {
-      _refreshInFlight = null;
-      if (mounted) widget.onRefreshingChanged?.call(false);
+      if (!mounted) {
+        _refreshInFlight = null;
+        return;
+      }
+      setState(() => _refreshInFlight = null);
+      widget.onRefreshingChanged?.call(false);
     });
   }
 
@@ -1869,7 +1881,11 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                       onPressed: _reloadAfterRecovery,
                       child: Text(L10n.t('activityRetry')),
                     )
-                  : const CircularProgressIndicator.adaptive(),
+                  : DataLoadStatus(
+                      phase: _manualRefreshing
+                          ? DataLoadPhase.refreshing
+                          : DataLoadPhase.reading,
+                    ),
             ),
           ),
         ],
@@ -1901,6 +1917,9 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
               children: [
                 StockHeaderCard(
                   wide: wide,
+                  dataPhase: _manualRefreshing || _refreshInFlight != null
+                      ? DataLoadPhase.refreshing
+                      : null,
                   usesExchangeRates: usesExchangeRates,
                   selectedCurrency: selectedCurrency,
                   totalAssets: summary.totalAssets,

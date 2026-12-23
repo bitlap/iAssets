@@ -1,3 +1,5 @@
+import 'data_load_status.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
@@ -78,6 +80,7 @@ class PortfolioPanes extends StatelessWidget {
     this.history,
     this.controller,
     this.detailKey,
+    this.showRefreshStatus = false,
   }) : assert(history == null || details == null);
 
   final RefreshCallback onRefresh;
@@ -86,6 +89,7 @@ class PortfolioPanes extends StatelessWidget {
   final Widget? history;
   final ScrollController? controller;
   final Key? detailKey;
+  final bool showRefreshStatus;
 
   static bool fits(BuildContext context, BoxConstraints box) =>
       box.maxWidth >= 840 &&
@@ -107,7 +111,18 @@ class PortfolioPanes extends StatelessWidget {
         primary: false,
         controller: detail ? null : controller,
         physics: const AlwaysScrollableScrollPhysics(),
-        slivers: items,
+        slivers: !detail && showRefreshStatus
+            ? [
+                const SliverToBoxAdapter(
+                  key: ValueKey('portfolio-refresh-status'),
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: AppLayout.listItemGap),
+                    child: DataLoadStatus(phase: DataLoadPhase.refreshing),
+                  ),
+                ),
+                ...items,
+              ]
+            : items,
       ),
     );
     if (details == null && history == null) return pane(slivers);
@@ -130,11 +145,13 @@ class PortfolioHistory extends StatelessWidget {
     required this.title,
     required this.embedded,
     required this.child,
+    this.refreshing = false,
   });
 
   final String title;
   final bool embedded;
   final Widget child;
+  final bool refreshing;
 
   // 记录页共用选项顺序，各页独立决定默认时间范围。
   static List<DropdownMenuItem<int>> get timeRangeItems => [
@@ -144,9 +161,24 @@ class PortfolioHistory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Widget heading(TextStyle style) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: Text(title, style: style)),
+        if (refreshing) ...[
+          const SizedBox(width: 6),
+          const Flexible(
+            child: DataLoadStatus(
+              phase: DataLoadPhase.refreshing,
+              inline: true,
+            ),
+          ),
+        ],
+      ],
+    );
     if (!embedded) {
       return Scaffold(
-        appBar: AppBar(title: Text(title, style: TextStyles.appBarTitle)),
+        appBar: AppBar(title: heading(TextStyles.appBarTitle)),
         body: SafeArea(child: child),
       );
     }
@@ -158,7 +190,7 @@ class PortfolioHistory extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Text(title, style: TextStyles.sectionTitle),
+          child: heading(TextStyles.sectionTitle),
         ),
         Expanded(
           child: Padding(
