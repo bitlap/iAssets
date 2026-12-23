@@ -1005,6 +1005,8 @@ const Map<String, String> stringsNb = {
   "analysisSourceHelp": "Noen kilder er utilgjengelige eller støttes ikke. En manglende tidsplan betyr ikke at det ikke er utbytte.",
   "analysisUnavailable": "Midlertidig utilgjengelig",
   "analysisUnsupported": "Støttes ikke",
+  'dashboardRefreshing': 'Oppdaterer…',
+  'dashboardLoading': 'Laster inn…',
   "analysisCached": "Bufret data, oppdatering mislyktes",
   "analysisRetry": "Prøv på nytt",
   "analysisNoEvents": "Ingen arrangementer på denne datoen",

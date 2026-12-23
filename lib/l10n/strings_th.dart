@@ -994,6 +994,8 @@ const Map<String, String> stringsTh = {
   "analysisSourceHelp": "แหล่งข้อมูลบางแห่งไม่พร้อมใช้งานหรือไม่รองรับ กำหนดการที่ขาดหายไปไม่ได้หมายความว่าไม่มีการจ่ายเงินปันผล",
   "analysisUnavailable": "ไม่สามารถใช้งานได้ชั่วคราว",
   "analysisUnsupported": "ไม่รองรับ",
+  'dashboardRefreshing': 'กำลังรีเฟรช…',
+  'dashboardLoading': 'กำลังโหลด…',
   "analysisCached": "ข้อมูลแคช การรีเฟรชล้มเหลว",
   "analysisRetry": "ลองอีกครั้ง",
   "analysisNoEvents": "ไม่มีกิจกรรมในวันที่นี้",

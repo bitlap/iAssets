@@ -988,6 +988,8 @@ const Map<String, String> stringsAr = {
   "analysisSourceHelp": "بعض المصادر غير متوفرة أو غير مدعومة. الجدول الزمني المفقود لا يعني عدم وجود أرباح.",
   "analysisUnavailable": "غير متاح مؤقتا",
   "analysisUnsupported": "غير معتمد",
+  'dashboardRefreshing': 'جارٍ التحديث…',
+  'dashboardLoading': 'جارٍ التحميل…',
   "analysisCached": "البيانات المخزنة مؤقتًا، فشل التحديث",
   "analysisRetry": "أعد المحاولة",
   "analysisNoEvents": "لا توجد أحداث في هذا التاريخ",

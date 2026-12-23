@@ -998,6 +998,8 @@ const Map<String, String> stringsId = {
   "analysisSourceHelp": "Beberapa sumber tidak tersedia atau tidak didukung. Jadwal yang hilang bukan berarti tidak ada dividen.",
   "analysisUnavailable": "Untuk sementara tidak tersedia",
   "analysisUnsupported": "Tidak didukung",
+  'dashboardRefreshing': 'Menyegarkan…',
+  'dashboardLoading': 'Memuat…',
   "analysisCached": "Data di-cache, penyegaran gagal",
   "analysisRetry": "Coba lagi",
   "analysisNoEvents": "Tidak ada acara pada tanggal ini",

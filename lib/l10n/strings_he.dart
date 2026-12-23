@@ -991,6 +991,8 @@ const Map<String, String> stringsHe = {
   "analysisSourceHelp": "חלק מהמקורות אינם זמינים או לא נתמכים. לוח זמנים חסר לא אומר שאין דיבידנד.",
   "analysisUnavailable": "לא זמין באופן זמני",
   "analysisUnsupported": "לא נתמך",
+  'dashboardRefreshing': 'מתבצע רענון…',
+  'dashboardLoading': 'בטעינה…',
   "analysisCached": "נתונים שנשמרו במטמון, הרענון נכשל",
   "analysisRetry": "נסה שוב",
   "analysisNoEvents": "אין אירועים בתאריך זה",

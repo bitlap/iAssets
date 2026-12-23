@@ -1,5 +1,5 @@
 • Kontrollera att rubriken bara visar aktuell valuta. Växla mellan USD och CNY via Mer → Visningsvaluta.
-• Växla mellan analys, aktier, krypto och tillgångar på iPhone och iPad. Kontrollera valutan och de omräknade beloppen.
+• Dra översikten nedåt på iPhone och iPad. Kontrollera att statusen visas vid totala tillgångar och försvinner när uppdateringen är klar.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

@@ -995,6 +995,8 @@ const Map<String, String> stringsVi = {
   "analysisSourceHelp": "Một số nguồn không có sẵn hoặc không được hỗ trợ. Thiếu lịch trình không có nghĩa là không có cổ tức.",
   "analysisUnavailable": "Tạm thời không có",
   "analysisUnsupported": "Không được hỗ trợ",
+  'dashboardRefreshing': 'Đang làm mới…',
+  'dashboardLoading': 'Đang tải…',
   "analysisCached": "Dữ liệu được lưu vào bộ nhớ đệm, làm mới không thành công",
   "analysisRetry": "Thử lại",
   "analysisNoEvents": "Không có sự kiện nào vào ngày này",

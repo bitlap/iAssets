@@ -1,5 +1,5 @@
 • Zkontrolujte, že záhlaví zobrazuje pouze aktuální měnu. Přepněte mezi USD a CNY přes Více → Měna zobrazení.
-• Na iPhonu a iPadu přepněte mezi analýzou, akciemi, kryptoměnami a aktivy. Ověřte měnu a přepočtené částky.
+• Na iPhonu a iPadu potáhněte přehled dolů. Ověřte, že se stav zobrazí vedle celkových aktiv a po dokončení zmizí.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

@@ -351,6 +351,8 @@ void main() {
       await tester.pump();
       expect(find.textContaining('150.00'), findsOneWidget);
       expect(find.text('80.00%'), findsWidgets);
+      expect(find.text('读取中…'), findsWidgets);
+      expect(find.text('刷新中…'), findsNothing);
       pending.complete(balances);
       await tester.pumpAndSettle();
       final quotes = Completer<bool>();
@@ -363,10 +365,25 @@ void main() {
           .onRefresh();
       await tester.pumpAndSettle();
       expect(CenterToast.revision, revision);
+      final totalStatus = find.byKey(
+        const ValueKey('overview-total-refreshing'),
+      );
       expect(
-        find.byKey(const ValueKey('overview-total-refreshing')),
+        find.descendant(of: totalStatus, matching: find.text('刷新中…')),
         findsOneWidget,
       );
+      final totalCard = find.byKey(const ValueKey('overview-trend'));
+      final currencyLabel = find.descendant(
+        of: totalCard,
+        matching: find.text('USD'),
+      );
+      final title = find.text(L10n.t('assetTotalAssets'));
+      expect(tester.getRect(totalStatus).left - tester.getRect(title).right, 6);
+      expect(
+        tester.getRect(totalStatus).right,
+        lessThan(tester.getRect(currencyLabel).left),
+      );
+      expect(find.text('处理中…'), findsNothing);
       expect(
         find.byKey(const ValueKey('overview-allocation-refreshing')),
         findsOneWidget,
@@ -376,6 +393,7 @@ void main() {
       await refreshing;
       await tester.pumpAndSettle();
       expect(CenterToast.revision, revision + 1);
+      expect(find.text('刷新中…'), findsNothing);
       expect(find.text(L10n.t('operationCompleted')), findsOneWidget);
       await tester.pump(CenterToast.duration);
       await tester.pumpAndSettle();

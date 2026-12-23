@@ -1004,6 +1004,8 @@ const Map<String, String> stringsZh = {
   "analysisSourceHelp": "部分来源暂不可用或尚未覆盖。未查到日程不代表不派息。",
   "analysisUnavailable": "暂不可用",
   "analysisUnsupported": "暂未覆盖",
+  'dashboardRefreshing': '刷新中…',
+  'dashboardLoading': '读取中…',
   "analysisCached": "缓存数据，刷新失败",
   "analysisRetry": "重试",
   "analysisNoEvents": "当日暂无记录或公告",

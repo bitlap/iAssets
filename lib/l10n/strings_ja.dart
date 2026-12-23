@@ -983,6 +983,8 @@ const Map<String, String> stringsJa = {
   "analysisSourceHelp": "一部のソースは利用できないか、サポートされていません。スケジュールが外れても配当がないわけではありません。",
   "analysisUnavailable": "一時的に利用できません",
   "analysisUnsupported": "サポートされていません",
+  'dashboardRefreshing': '更新中…',
+  'dashboardLoading': '読み込み中…',
   "analysisCached": "キャッシュされたデータ、更新に失敗しました",
   "analysisRetry": "再試行",
   "analysisNoEvents": "この日付にはイベントはありません",

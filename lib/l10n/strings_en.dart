@@ -1034,6 +1034,8 @@ const Map<String, String> stringsEn = {
   "analysisSourceHelp": "Some sources are unavailable or unsupported. A missing schedule does not mean no dividend.",
   "analysisUnavailable": "Temporarily unavailable",
   "analysisUnsupported": "Not supported",
+  'dashboardRefreshing': 'Refreshing…',
+  'dashboardLoading': 'Loading…',
   "analysisCached": "Cached data, refresh failed",
   "analysisRetry": "Retry",
   "analysisNoEvents": "No events on this date",

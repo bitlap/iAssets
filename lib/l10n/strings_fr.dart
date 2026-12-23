@@ -990,6 +990,8 @@ const Map<String, String> stringsFr = {
   "analysisSourceHelp": "Certaines sources ne sont pas disponibles ou ne sont pas prises en charge. Un calendrier manquant ne veut pas dire pas de dividende.",
   "analysisUnavailable": "Temporairement indisponible",
   "analysisUnsupported": "Non pris en charge",
+  'dashboardRefreshing': 'Actualisation…',
+  'dashboardLoading': 'Chargement…',
   "analysisCached": "Données mises en cache, échec de l'actualisation",
   "analysisRetry": "Réessayer",
   "analysisNoEvents": "Aucun événement à cette date",

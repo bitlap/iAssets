@@ -982,6 +982,8 @@ const Map<String, String> stringsKo = {
       "일부 소스를 사용할 수 없거나 지원되지 않습니다. 일정이 누락되었다고 해서 배당이 없는 것은 아닙니다.",
   "analysisUnavailable": "일시적으로 이용할 수 없습니다",
   "analysisUnsupported": "지원되지 않음",
+  'dashboardRefreshing': '새로 고치는 중…',
+  'dashboardLoading': '불러오는 중…',
   "analysisCached": "캐시된 데이터, 새로 고침 실패",
   "analysisRetry": "재시도",
   "analysisNoEvents": "이 날짜에는 이벤트가 없습니다.",
