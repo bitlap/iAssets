@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync a verified Android CI APK into the existing version draft."""
+"""Sync verified Android CI APKs into the existing version draft."""
 import argparse
 import hashlib
 import json
@@ -47,23 +47,64 @@ def validate(directory, run):
     version, build = evidence['version'], evidence['build']
     if not re.fullmatch(r'\d+\.\d+\.\d+-internal', version) or build != str(100000 + run['run_number']):
         raise ValueError('Unexpected internal version or build number')
-    apk_name = f'iAssets-{version}-{build}-{run["head_sha"][:12]}.apk'
-    expected = {apk_name, 'evidence.json', 'SHA256SUMS', 'README.txt'}
-    if {p.name for p in directory.iterdir()} != expected or any(p.is_symlink() or not p.is_file() for p in directory.iterdir()):
-        raise ValueError('Unexpected artifact files')
-    if any((evidence['sourceSHA'] != run['head_sha'], evidence['apk'] != apk_name,
+    split_build = 'apks' in evidence
+    if any((evidence['sourceSHA'] != run['head_sha'],
             evidence['package'] != 'org.bitlap.assets.internal', evidence['internalPro'] is not True,
-            evidence['debuggable'] is not True, evidence['storeUpload'] is not False,
+            evidence['debuggable'] is not (not split_build), evidence['storeUpload'] is not False,
             evidence['googleSyncConfigured'] is not False,
             evidence['runURL'] != run['html_url'])):
         raise ValueError('Artifact evidence does not match the successful source run')
     if not re.fullmatch(r'[0-9a-f]{64}', evidence['certificateSHA256']):
         raise ValueError('Missing verified signing certificate evidence')
+
+    state = build_state(run, evidence)
+    if not split_build:
+        apk_name = notes.android_apk_name(state['version'], build, run['head_sha'])
+        if state['apk'] != apk_name:
+            raise ValueError('Unexpected artifact APK name')
+        state['size'] = (directory / apk_name).stat().st_size
+    notes.validate_android_state(state, state['version'])
+    apks = notes.android_apks(state)
+    expected = {item['apk'] for item in apks} | {'evidence.json', 'SHA256SUMS', 'README.txt'}
+    if {p.name for p in directory.iterdir()} != expected or any(p.is_symlink() or not p.is_file() for p in directory.iterdir()):
+        raise ValueError('Unexpected artifact files')
     files = {name: directory / name for name in sorted(expected)}
     hashes = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
-    if hashes[apk_name] != evidence['sha256'] or (directory / 'SHA256SUMS').read_text().strip() != f'{hashes[apk_name]}  {apk_name}':
-        raise ValueError('APK checksum mismatch')
+    if any(hashes[apk['apk']] != apk['sha256'] or
+           files[apk['apk']].stat().st_size != apk['size'] for apk in apks):
+        raise ValueError('APK checksum or size mismatch')
+    sums = '\n'.join(f'{apk["sha256"]}  {apk["apk"]}' for apk in apks)
+    if (directory / 'SHA256SUMS').read_text().strip() != sums:
+        raise ValueError('APK checksum manifest mismatch')
     return evidence, files, hashes
+
+
+def build_state(run, evidence, files=None, hashes=None):
+    state = {'version': evidence['version'].removesuffix('-internal'), 'build': evidence['build'],
+             'sourceSHA': run['head_sha'], 'runID': run['id']}
+    if 'apks' in evidence:
+        state['apks'] = evidence['apks']
+    else:
+        apk = evidence['apk']
+        state.update(apk=apk, sha256=hashes[apk] if hashes else evidence['sha256'],
+                     size=files[apk].stat().st_size if files else 0)
+    return state
+
+
+def finish_replacement(release, current, version):
+    if not current or 'replaced' not in current:
+        return release, current
+    previous = notes.android_apks(current['replaced'])
+    note_sync.verify_apks(release, previous, allow_missing=True)
+    for apk in previous:
+        asset = next((asset for asset in release['assets'] if asset['name'] == apk['apk']), None)
+        if asset:
+            api('/releases/assets/' + str(asset['id']), 'DELETE')
+    completed = {key: value for key, value in current.items() if key != 'replaced'}
+    base, _ = notes.split_android(release['body'])
+    body = notes.compose(base, version, completed)
+    api('/releases/' + str(release['id']), 'PATCH', {'body': body})
+    return api('/releases/' + str(release['id'])), completed
 
 
 def publish(run, evidence, files, hashes):
@@ -81,32 +122,40 @@ def publish(run, evidence, files, hashes):
     if previous and int(previous['build']) > int(evidence['build']):
         return {'url': release['html_url'], 'apkURL': None, 'sourceSHA': run['head_sha'],
                 'build': evidence['build'], 'skipped': 'A newer Android build is already attached'}
-    state = {'version': version, 'build': evidence['build'], 'sourceSHA': run['head_sha'],
-             'sha256': hashes[evidence['apk']], 'apk': evidence['apk'], 'runID': run['id'],
-             'size': files[evidence['apk']].stat().st_size}
-    allowed = {state['apk']} | ({previous['apk']} if previous else set())
+    state = build_state(run, evidence, files, hashes)
+    notes.validate_android_state(state, version)
+    apks = notes.android_apks(state)
+    prior_apks = notes.android_apks(previous) if previous else []
+    replaced = notes.android_apks(previous['replaced']) if previous and 'replaced' in previous else []
+    allowed = {item['apk'] for item in apks + prior_apks + replaced}
     if len({a['name'] for a in release['assets']}) != len(release['assets']) or any(a['name'] not in allowed for a in release['assets']):
         raise ValueError('Unexpected version release attachments')
-    matching = [a for a in release['assets'] if a['name'] == state['apk']]
-    if matching:
-        note_sync.verify_state(release, state, version)
-    else:
-        url = release['upload_url'].split('{', 1)[0] + '?' + urllib.parse.urlencode({'name': state['apk']})
-        api(url, 'POST', files[state['apk']].read_bytes(), raw=True)
+    note_sync.verify_apks(release, apks, allow_missing=True)
+    release, previous = finish_replacement(release, previous, version)
+    if previous and previous['build'] == state['build'] and previous != state:
+        raise ValueError('This build number is already attached to different APKs')
+
+    attached = {asset['name'] for asset in release['assets']}
+    for apk in apks:
+        name = apk['apk']
+        if name not in attached:
+            url = release['upload_url'].split('{', 1)[0] + '?' + urllib.parse.urlencode({'name': name})
+            api(url, 'POST', files[name].read_bytes(), raw=True)
     release = api('/releases/' + str(release['id']))
     note_sync.verify_state(release, state, version)
-    body = notes.compose(notes.render(version, include_android=False), version, state, True)
+    transitional = {**state, 'replaced': previous} if previous and previous != state else state
+    base = notes.render(version, include_android=False)
+    body = notes.compose(base, version, transitional)
     changes = {'body': body, 'name': 'v' + version}
     if any(release.get(k) != v for k, v in changes.items()):
         api('/releases/' + str(release['id']), 'PATCH', changes)
-    if previous and previous['apk'] != state['apk']:
-        old = next(a for a in release['assets'] if a['name'] == previous['apk'])
-        api('/releases/assets/' + str(old['id']), 'DELETE')
     result = api('/releases/' + str(release['id']))
+    result, _ = finish_replacement(result, transitional, version)
     note_sync.verify_state(result, state, version)
-    if not result['draft'] or result['body'] != body or len(result['assets']) != 1:
+    if (not result['draft'] or result['body'] != notes.compose(base, version, state)
+            or len(result['assets']) != len(apks)):
         raise ValueError('Unified version draft readback failed')
-    retired = retire_legacy(version, run, evidence, state)
+    retired = None if 'apks' in state else retire_legacy(version, run, evidence, state)
     return {'url': result['html_url'], 'apkURL': None, 'sourceSHA': run['head_sha'],
             'build': evidence['build'], 'draft': True, 'retiredLegacyRelease': retired}
 

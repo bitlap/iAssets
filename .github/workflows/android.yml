@@ -3,10 +3,10 @@ name: Android
 on:
   pull_request:
     branches: [master, develop]
-    paths: ['android/**', 'lib/**', 'pubspec.*', 'server/google_play/**', 'test/services/android_*', 'test/services/internal_*', 'integration_test/android_*', 'scripts/android_artifact.py', '.github/workflows/android.yml']
+    paths: ['android/**', 'lib/**', 'pubspec.*', 'server/google_play/**', 'test/services/android_*', 'test/services/internal_*', 'integration_test/android_*', 'scripts/android_artifact.py', 'scripts/github_release_notes.py', '.github/workflows/android.yml']
   push:
     branches: [master, develop]
-    paths: ['android/**', 'lib/**', 'pubspec.*', 'server/google_play/**', 'test/services/android_*', 'test/services/internal_*', 'integration_test/android_*', 'scripts/android_artifact.py', '.github/workflows/android.yml']
+    paths: ['android/**', 'lib/**', 'pubspec.*', 'server/google_play/**', 'test/services/android_*', 'test/services/internal_*', 'integration_test/android_*', 'scripts/android_artifact.py', 'scripts/github_release_notes.py', '.github/workflows/android.yml']
   workflow_dispatch:
 
 permissions:
@@ -74,11 +74,15 @@ jobs:
           script: |
             flutter drive --flavor store --driver=test_driver/android_platform_driver.dart --target=integration_test/android_platform_test.dart --no-pub --no-dds -d emulator-5554
             flutter drive --flavor internal --driver=test_driver/android_platform_driver.dart --target=integration_test/android_internal_test.dart --no-pub --no-dds -d emulator-5554
-      - name: Build installable internal Pro APK
-        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
-        run: |
-          flutter build apk --debug --flavor internal --target lib/main.dart --no-pub --build-number="$((100000 + GITHUB_RUN_NUMBER))"
-          python3 scripts/android_artifact.py --apk build/app/outputs/flutter-apk/app-internal-debug.apk --output output/android-internal
+            # 同一设备从旧通用包升级时继续使用原始、递增的构建号。
+            env 'ORG_GRADLE_PROJECT_force-version-code-ignoring-abi=true' flutter build apk --release --split-per-abi --flavor internal --target lib/main.dart --build-number="$((100000 + GITHUB_RUN_NUMBER))"
+            git diff --exit-code -- pubspec.lock
+            python3 scripts/android_artifact.py --apk-dir build/app/outputs/flutter-apk --build "$((100000 + GITHUB_RUN_NUMBER))" --output output/android-internal
+            adb install -r build/app/outputs/flutter-apk/app-x86_64-internal-release.apk
+            adb shell am force-stop org.bitlap.assets.internal
+            adb shell am start -W -n org.bitlap.assets.internal/org.bitlap.assets.MainActivity
+            sleep 5
+            adb shell pidof org.bitlap.assets.internal
       - name: Upload internal Pro test package
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4

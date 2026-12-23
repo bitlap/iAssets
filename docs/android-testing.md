@@ -1,12 +1,18 @@
 # Android 内测 APK
 
-Android 手机和平板使用同一个 APK，最低 Android 7.0（API 24）。GitHub Actions 构建并验证后，附到同版本 Release 草稿，随该版本公开发布，Google Play 付款和注册仍暂停，不需要 Google Play 账号或真实付款。
+内测包按设备处理器架构构建，最低 Android 7.0（API 24）。同一架构的手机和平板使用同一个 APK。GitHub Actions 构建并验证后，附到同版本 Release 草稿，随该版本公开发布，Google Play 付款和注册仍暂停，不需要 Google Play 账号或真实付款。
 
 ## 下载与安装
 
-1. 已公开版本：打开 [GitHub Releases](https://github.com/bitlap/iAssets/releases)，查看对应 `v<版本>` 的 **Android 测试版** 章节，点击下载 APK，或在 Assets 中选择 `.apk`。
-2. 草稿阶段：打开 [Android CI](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster)，在最新成功 master 任务的 Artifacts 下载 ZIP，解压后安装 APK；下载 Actions 产物通常需要登录 GitHub。
+1. 已公开版本：打开 [GitHub Releases](https://github.com/bitlap/iAssets/releases)，查看对应 `v<版本>` 的 **Android 测试版** 章节，选择与设备架构匹配的 APK。
+2. 草稿阶段：打开 [Android CI](https://github.com/bitlap/iAssets/actions/workflows/android.yml?query=branch%3Amaster)，在最新成功 master 任务的 Artifacts 下载 ZIP，解压后选择与设备架构匹配的 APK；下载 Actions 产物通常需要登录 GitHub。
 3. 按设备提示允许该来源安装应用。核对名称 `iAssets Test Pro` 和界面的「内测 Pro」标识；包名 `org.bitlap.assets.internal` 可与正式包并存。
+
+| APK 后缀 | 适用设备 |
+| --- | --- |
+| `arm64-v8a` | 大多数 Android 手机和平板 |
+| `armeabi-v7a` | 只支持 32 位 ARM 的设备 |
+| `x86_64` | 64 位 x86 设备或模拟器 |
 
 **不再为 Android 测试包创建独立 Release 或独立发布标签。** APK 与测试说明只放在同版本的原有草稿／正式 Release。GitHub 草稿仅对仓库发布者可见，APK 会随版本发布后公开；日常测试继续使用 CI 产物。公开 Assets 仅有 APK 和 GitHub 自动源码 ZIP／tar.gz，校验文件、构建证据及安装说明保留在 Actions 原始产物中（30 天）。
 
@@ -18,7 +24,7 @@ Android 测试 APK 有自己的实际构建号和源码 SHA，章节明确标示
 
 **内测包直接开放 Pro，无需购买。**可测试不限数量、数字币只读查询、导入导出和自定义股票等功能；不显示购买和恢复入口。它不是永久买断或真实订阅，不产生商店订单，也不会给 Apple／Google 账户增加权益。备份只迁移账本，不包含 Pro 状态或交易所凭证。
 
-测试权益只在 `internalDebug` 生效。Dart 选择内测后端后，原生层还核对实际包名、flavor 和 Debug 标记；`store` 或 Release 包不能启用这份测试权益。正式包继续执行原来的商店验证，免费额度和价格规则不变。
+测试权益由 `internal` flavor 和独立包名共同控制。开发调试和 Release 模式的内测包都可以体验 Pro。正式包继续执行原来的商店验证，免费额度和价格规则不变。
 
 当前测试包仅在本机保存账本，Google Drive 登录和同步入口禁用；跨设备可手动导出／导入备份。凭证在 AndroidKeyStore 本机加密保存，不进入备份。APK 可以离开商店安装，不代表行情、汇率或交易所查询无需网络；断网时保留已有数据，使用可用缓存。
 
@@ -26,7 +32,7 @@ Android 测试 APK 有自己的实际构建号和源码 SHA，章节明确标示
 
 ## 签名与升级
 
-测试 APK 使用调试签名，CI 显式指定证书文件，并在运行模拟器前保存 master 缓存；出包时核对实际 APK 证书与该文件一致，公开证书摘要写入 `evidence.json`。缓存仍可能被清理，签名变化时 Android 将拒绝覆盖升级；**先导出账本备份，再卸载并重装**，凭证需要重新添加。正式发行将单独配置持久签名，不使用此调试证书。不要把测试包当成商店正式版本。
+Release 模式的内测包沿用原内测签名、独立包名及递增构建号，签名一致时可以覆盖升级。CI 核对每种架构的 APK 含对应的 Flutter 引擎和 AOT 代码，确认应用不可调试，并将签名摘要、文件大小及 SHA-256 写入 `evidence.json`。缓存仍可能被清理，签名变化时 Android 将拒绝覆盖升级；**先导出账本备份，再卸载并重装**，凭证需要重新添加。正式发行将单独配置持久签名，不使用此调试证书。不要把测试包当成商店正式版本。
 
 早期构建 100004／100006 的签名缓存路径有误，不能覆盖升级到修复后的包。如果已安装这两个构建，也请先备份、卸载旧内测版，再安装新包；正式版不受影响。
 
@@ -35,10 +41,10 @@ Android 测试 APK 有自己的实际构建号和源码 SHA，章节明确标示
 ```bash
 flutter pub get --enforce-lockfile
 flutter run --flavor internal
-flutter build apk --debug --flavor internal --no-pub
+env 'ORG_GRADLE_PROJECT_force-version-code-ignoring-abi=true' flutter build apk --release --split-per-abi --flavor internal
 ```
 
-Android CI 对 PR 和相关分支执行商店配置的构建、平台测试及模拟器验证，并验证内测 Pro 的原生边界。只有 `master` 推送或在 master 手动运行工作流，才在检查通过后生成普通应用入口的内测 APK 并上传产物，保留 30 天；构建号使用独立递增范围，不改变 iOS 构建号。
+Android CI 对 PR 和相关分支执行商店配置的构建、平台测试及模拟器验证，并验证内测 Pro 的原生边界。CI 构建三个 Release 模式内测 APK，并在模拟器上验证从调试内测包覆盖安装 x86_64 APK；只有 master 构建上传产物，保留 30 天；构建号使用独立递增范围，不改变 iOS 构建号。
 
 [Android Release Assets 工作流](../.github/workflows/android-prerelease.yml)在 master Android 任务成功后，等待同源 Flutter CI 成功，核对 APK、构建证据和签名摘要，再更新同版本草稿中的 APK 与 Android 章节。草稿刷新和 APK 同步共用串行锁，保留已核验的构建信息；旧任务重试不能回退到更老的包，同版本已公开后日常构建不覆盖正式附件。
 
