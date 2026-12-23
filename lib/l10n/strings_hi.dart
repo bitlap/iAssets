@@ -463,7 +463,7 @@ const Map<String, String> stringsHi = {
   "recordsDivTotal": "कुल लाभांश",
   'entryExecutionTime': "सौदा पूरा होने का समय",
   'entryExecutionTimeOptional': "सौदा पूरा होने का समय (वैकल्पिक)",
-  'entryUseSaveTime': "सहेजने का समय इस्तेमाल करें",
+  'entryExecutionTimePlaceholder': "खाली छोड़ने पर सहेजने का समय इस्तेमाल होगा",
   "recordsOperationTime": "अद्यतन किया गया",
   "recordsDateLabel": "बनाया गया",
   "recordsOpTotalValue": "बाज़ार मूल्य",

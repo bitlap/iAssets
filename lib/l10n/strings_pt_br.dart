@@ -462,7 +462,7 @@ const Map<String, String> stringsPtBr = {
   "recordsDivTotal": "Dividendo total",
   'entryExecutionTime': "Data e hora da execução",
   'entryExecutionTimeOptional': "Data e hora da execução (opcional)",
-  'entryUseSaveTime': "Usar o horário do registro",
+  'entryExecutionTimePlaceholder': "Em branco, usa o horário do registro",
   "recordsOperationTime": "Atualizado",
   "recordsDateLabel": "Criado",
   "recordsOpTotalValue": "Valor de mercado",

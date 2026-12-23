@@ -457,7 +457,8 @@ const Map<String, String> stringsRo = {
   "recordsDivTotal": "Dividende totale",
   'entryExecutionTime': "Data și ora executării tranzacției",
   'entryExecutionTimeOptional': "Data și ora executării tranzacției (opțional)",
-  'entryUseSaveTime': "Folosește ora salvării",
+  'entryExecutionTimePlaceholder':
+      "Lasă necompletat pentru a folosi ora salvării",
   "recordsOperationTime": "Actualizat",
   "recordsDateLabel": "Creat",
   "recordsOpTotalValue": "Valoarea de piata",

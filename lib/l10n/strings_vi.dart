@@ -462,7 +462,7 @@ const Map<String, String> stringsVi = {
   "recordsDivTotal": "Tổng cổ tức",
   'entryExecutionTime': "Thời điểm khớp lệnh",
   'entryExecutionTimeOptional': "Thời điểm khớp lệnh (tùy chọn)",
-  'entryUseSaveTime': "Dùng thời điểm lưu",
+  'entryExecutionTimePlaceholder': "Để trống để dùng thời điểm lưu",
   "recordsOperationTime": "Đã cập nhật",
   "recordsDateLabel": "Đã tạo",
   "recordsOpTotalValue": "Giá trị thị trường",

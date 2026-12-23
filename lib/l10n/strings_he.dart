@@ -460,7 +460,7 @@ const Map<String, String> stringsHe = {
   "recordsDivTotal": "סך דיבידנד",
   'entryExecutionTime': "מועד ביצוע העסקה",
   'entryExecutionTimeOptional': "מועד ביצוע העסקה (לא חובה)",
-  'entryUseSaveTime': "השתמש בזמן השמירה",
+  'entryExecutionTimePlaceholder': "השאר ריק כדי להשתמש בזמן השמירה",
   "recordsOperationTime": "עודכן",
   "recordsDateLabel": "נוצר",
   "recordsOpTotalValue": "ערך שוק",

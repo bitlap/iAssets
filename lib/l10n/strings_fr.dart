@@ -461,7 +461,8 @@ const Map<String, String> stringsFr = {
   "recordsDivTotal": "Dividende total",
   'entryExecutionTime': "Date et heure d’exécution",
   'entryExecutionTimeOptional': "Date et heure d’exécution (facultatif)",
-  'entryUseSaveTime': "Utiliser l’heure d’enregistrement",
+  'entryExecutionTimePlaceholder':
+      "Laisser vide pour utiliser l’heure d’enregistrement",
   "recordsOperationTime": "Mis à jour",
   "recordsDateLabel": "Créé",
   "recordsOpTotalValue": "Valeur marchande",

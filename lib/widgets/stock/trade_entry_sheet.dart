@@ -353,41 +353,39 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
   }
 
   Widget _executionTimeField() {
-    final savedAtLabel = L10n.t('entryUseSaveTime');
     final value = _executedAt;
     return AppFormFieldGroup(
       label: L10n.t('entryExecutionTimeOptional'),
-      action: value == null
-          ? null
-          : TextButton(
-              key: const ValueKey('trade-clear-execution-time'),
-              onPressed: _saving
-                  ? null
-                  : () => setState(() => _executedAt = null),
-              child: Text(savedAtLabel, textAlign: TextAlign.end),
-            ),
       child: InkWell(
         key: const ValueKey('trade-execution-time'),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         onTap: _saving ? null : _selectExecutionTime,
         child: InputDecorator(
-          decoration: appInputDecoration(),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  value == null ? savedAtLabel : AppDateTime.timestamp(value),
-                  style: value == null
-                      ? TextStyles.body13Grey
-                      : TextStyles.inputText,
-                ),
-              ),
-              Icon(
-                Icons.event_outlined,
-                size: 20,
-                color: AppColors.textSecondary,
-              ),
-            ],
+          decoration: appInputDecoration().copyWith(
+            suffixIcon: value == null
+                ? Icon(
+                    Icons.event_outlined,
+                    size: 20,
+                    color: AppColors.textSecondary,
+                  )
+                : IconButton(
+                    key: const ValueKey('trade-clear-execution-time'),
+                    tooltip: L10n.t('clearInstitution'),
+                    onPressed: _saving
+                        ? null
+                        : () => setState(() => _executedAt = null),
+                    icon: Icon(
+                      Icons.close,
+                      size: 20,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+          ),
+          child: Text(
+            value == null
+                ? L10n.t('entryExecutionTimePlaceholder')
+                : AppDateTime.timestamp(value),
+            style: value == null ? TextStyles.body13Grey : TextStyles.inputText,
           ),
         ),
       ),

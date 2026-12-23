@@ -462,7 +462,7 @@ const Map<String, String> stringsSv = {
   "recordsDivTotal": "Total utdelning",
   'entryExecutionTime': "Tidpunkt för avslut",
   'entryExecutionTimeOptional': "Tidpunkt för avslut (valfritt)",
-  'entryUseSaveTime': "Använd spartidpunkten",
+  'entryExecutionTimePlaceholder': "Lämna tomt för att använda spartidpunkten",
   "recordsOperationTime": "Uppdaterad",
   "recordsDateLabel": "Skapad",
   "recordsOpTotalValue": "Marknadsvärde",

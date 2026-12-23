@@ -462,7 +462,7 @@ const Map<String, String> stringsMs = {
   "recordsDivTotal": "Jumlah Dividen",
   'entryExecutionTime': "Masa pelaksanaan dagangan",
   'entryExecutionTimeOptional': "Masa pelaksanaan dagangan (pilihan)",
-  'entryUseSaveTime': "Gunakan masa simpan",
+  'entryExecutionTimePlaceholder': "Kosongkan untuk guna masa simpan",
   "recordsOperationTime": "dikemas kini",
   "recordsDateLabel": "Dicipta",
   "recordsOpTotalValue": "Nilai Pasaran",

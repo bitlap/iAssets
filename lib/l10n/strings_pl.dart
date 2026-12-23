@@ -461,7 +461,7 @@ const Map<String, String> stringsPl = {
   "recordsDivTotal": "Całkowita dywidenda",
   'entryExecutionTime': "Czas wykonania transakcji",
   'entryExecutionTimeOptional': "Czas wykonania transakcji (opcjonalnie)",
-  'entryUseSaveTime': "Użyj czasu zapisu",
+  'entryExecutionTimePlaceholder': "Zostaw puste, aby użyć czasu zapisu",
   "recordsOperationTime": "Zaktualizowano",
   "recordsDateLabel": "Utworzono",
   "recordsOpTotalValue": "Wartość rynkowa",

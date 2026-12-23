@@ -463,7 +463,7 @@ const Map<String, String> stringsId = {
   "recordsDivTotal": "Jumlah Dividen",
   'entryExecutionTime': "Waktu eksekusi transaksi",
   'entryExecutionTimeOptional': "Waktu eksekusi transaksi (opsional)",
-  'entryUseSaveTime': "Gunakan waktu penyimpanan",
+  'entryExecutionTimePlaceholder': "Kosongkan untuk memakai waktu penyimpanan",
   "recordsOperationTime": "Diperbarui",
   "recordsDateLabel": "Dibuat",
   "recordsOpTotalValue": "Nilai Pasar",

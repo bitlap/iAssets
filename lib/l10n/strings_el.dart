@@ -460,7 +460,7 @@ const Map<String, String> stringsEl = {
   "recordsDivTotal": "Συνολικό μέρισμα",
   'entryExecutionTime': "Ώρα εκτέλεσης συναλλαγής",
   'entryExecutionTimeOptional': "Ώρα εκτέλεσης συναλλαγής (προαιρετικό)",
-  'entryUseSaveTime': "Χρήση ώρας αποθήκευσης",
+  'entryExecutionTimePlaceholder': "Κενό πεδίο: χρήση ώρας αποθήκευσης",
   "recordsOperationTime": "Ενημερώθηκε",
   "recordsDateLabel": "Δημιουργήθηκε",
   "recordsOpTotalValue": "Αγοραία αξία",

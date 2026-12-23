@@ -462,7 +462,7 @@ const Map<String, String> stringsTh = {
   "recordsDivTotal": "เงินปันผลรวม",
   'entryExecutionTime': "เวลาที่ซื้อขายสำเร็จ",
   'entryExecutionTimeOptional': "เวลาที่ซื้อขายสำเร็จ (ไม่จำเป็น)",
-  'entryUseSaveTime': "ใช้เวลาที่บันทึก",
+  'entryExecutionTimePlaceholder': "เว้นว่างเพื่อใช้เวลาที่บันทึก",
   "recordsOperationTime": "อัปเดตแล้ว",
   "recordsDateLabel": "สร้างแล้ว",
   "recordsOpTotalValue": "มูลค่าตลาด",

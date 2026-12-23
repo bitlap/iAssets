@@ -462,7 +462,8 @@ const Map<String, String> stringsUk = {
   "recordsDivTotal": "Загальний дивіденд",
   'entryExecutionTime': "Дата й час виконання угоди",
   'entryExecutionTimeOptional': "Дата й час виконання угоди (необов’язково)",
-  'entryUseSaveTime': "Використати час збереження",
+  'entryExecutionTimePlaceholder':
+      "Залиште порожнім, щоб використати час збереження",
   "recordsOperationTime": "Оновлено",
   "recordsDateLabel": "Створено",
   "recordsOpTotalValue": "Ринкова вартість",

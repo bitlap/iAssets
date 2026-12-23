@@ -462,7 +462,7 @@ const Map<String, String> stringsCs = {
   "recordsDivTotal": "Celková dividenda",
   'entryExecutionTime': "Čas provedení obchodu",
   'entryExecutionTimeOptional': "Čas provedení obchodu (volitelné)",
-  'entryUseSaveTime': "Použít čas uložení",
+  'entryExecutionTimePlaceholder': "Ponechte prázdné pro čas uložení",
   "recordsOperationTime": "Aktualizováno",
   "recordsDateLabel": "Vytvořeno",
   "recordsOpTotalValue": "Tržní hodnota",

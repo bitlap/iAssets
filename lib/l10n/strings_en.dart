@@ -486,7 +486,7 @@ const Map<String, String> stringsEn = {
   'recordsDivTotal': 'Total Dividend',
   'entryExecutionTime': "Execution time",
   'entryExecutionTimeOptional': "Execution time (optional)",
-  'entryUseSaveTime': "Use save time",
+  'entryExecutionTimePlaceholder': "Leave blank to use save time",
   'recordsOperationTime': 'Updated',
   'recordsDateLabel': 'Created',
   'recordsOpTotalValue': 'Market Value',

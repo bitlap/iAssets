@@ -461,7 +461,7 @@ const Map<String, String> stringsFi = {
   "recordsDivTotal": "Osinko yhteensä",
   'entryExecutionTime': "Toimeksiannon toteutusaika",
   'entryExecutionTimeOptional': "Toimeksiannon toteutusaika (valinnainen)",
-  'entryUseSaveTime': "Käytä tallennusaikaa",
+  'entryExecutionTimePlaceholder': "Jätä tyhjäksi käyttääksesi tallennusaikaa",
   "recordsOperationTime": "Päivitetty",
   "recordsDateLabel": "Luotu",
   "recordsOpTotalValue": "Markkina-arvo",

@@ -476,7 +476,7 @@ const Map<String, String> stringsZh = {
   'recordsDivTotal': '总派息',
   'entryExecutionTime': "成交时间",
   'entryExecutionTimeOptional': "成交时间（可选）",
-  'entryUseSaveTime': "使用保存时间",
+  'entryExecutionTimePlaceholder': "不填用保存时间",
   'recordsOperationTime': '更新时间',
   'recordsDateLabel': '创建时间',
   'recordsOpTotalValue': '总市值',

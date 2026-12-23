@@ -463,7 +463,8 @@ const Map<String, String> stringsNb = {
   "recordsDivTotal": "Totalt utbytte",
   'entryExecutionTime': "Tidspunkt for gjennomført handel",
   'entryExecutionTimeOptional': "Tidspunkt for gjennomført handel (valgfritt)",
-  'entryUseSaveTime': "Bruk tidspunktet for lagring",
+  'entryExecutionTimePlaceholder':
+      "La stå tomt for å bruke lagringstidspunktet",
   "recordsOperationTime": "Oppdatert",
   "recordsDateLabel": "Opprettet",
   "recordsOpTotalValue": "Markedsverdi",

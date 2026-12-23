@@ -455,7 +455,7 @@ const Map<String, String> stringsKo = {
   "recordsDivTotal": "배당총액",
   'entryExecutionTime': "체결 일시",
   'entryExecutionTimeOptional': "체결 일시(선택사항)",
-  'entryUseSaveTime': "저장 시간 사용",
+  'entryExecutionTimePlaceholder': "비워두면 저장 시간 사용",
   "recordsOperationTime": "업데이트됨",
   "recordsDateLabel": "생성됨",
   "recordsOpTotalValue": "시장 가치",

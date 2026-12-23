@@ -465,7 +465,7 @@ const Map<String, String> stringsDe = {
   "recordsDivTotal": "Gesamtdividende",
   'entryExecutionTime': "Ausführungszeit",
   'entryExecutionTimeOptional': "Ausführungszeit (optional)",
-  'entryUseSaveTime': "Speicherzeit verwenden",
+  'entryExecutionTimePlaceholder': "Leer lassen für den Speicherzeitpunkt",
   "recordsOperationTime": "Aktualisiert",
   "recordsDateLabel": "Erstellt",
   "recordsOpTotalValue": "Marktwert",

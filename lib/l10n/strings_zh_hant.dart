@@ -476,7 +476,7 @@ const Map<String, String> stringsZhHant = {
   'recordsDivTotal': '總派息',
   'entryExecutionTime': "成交時間",
   'entryExecutionTimeOptional': "成交時間（可選）",
-  'entryUseSaveTime': "使用儲存時間",
+  'entryExecutionTimePlaceholder': "不填用儲存時間",
   'recordsOperationTime': '更新時間',
   'recordsDateLabel': '建立時間',
   'recordsOpTotalValue': '總市值',

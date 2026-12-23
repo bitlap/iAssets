@@ -464,7 +464,8 @@ const Map<String, String> stringsRu = {
   "recordsDivTotal": "Общий дивиденд",
   'entryExecutionTime': "Дата и время сделки",
   'entryExecutionTimeOptional': "Дата и время сделки (необязательно)",
-  'entryUseSaveTime': "Использовать время сохранения",
+  'entryExecutionTimePlaceholder':
+      "Оставьте пустым, чтобы использовать время сохранения",
   "recordsOperationTime": "Обновлено",
   "recordsDateLabel": "Создано",
   "recordsOpTotalValue": "Рыночная стоимость",

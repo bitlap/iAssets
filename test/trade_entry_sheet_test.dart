@@ -660,7 +660,7 @@ void main() {
       final clear = find.byKey(const ValueKey('trade-clear-execution-time'));
       final save = find.byKey(const ValueKey('trade-submit'));
       expect(find.text('Execution time (optional)'), findsOneWidget);
-      expect(find.text('Use save time'), findsOneWidget);
+      expect(find.text('Leave blank to use save time'), findsOneWidget);
       expect(clear, findsNothing);
       await tester.enterText(find.byType(TextField).at(1), '2');
       FocusManager.instance.primaryFocus?.unfocus();
@@ -686,7 +686,7 @@ void main() {
         await tester.tap(clear);
         await tester.pumpAndSettle();
         expect(find.text(AppDateTime.timestamp(executedAt)), findsNothing);
-        expect(find.text('Use save time'), findsOneWidget);
+        expect(find.text('Leave blank to use save time'), findsOneWidget);
       }
       final beforeSave = DateTime.now();
       await tester.tap(save);

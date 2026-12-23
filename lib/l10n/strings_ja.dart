@@ -454,7 +454,7 @@ const Map<String, String> stringsJa = {
   "recordsDivTotal": "配当金総額",
   'entryExecutionTime': "約定日時",
   'entryExecutionTimeOptional': "約定日時（任意）",
-  'entryUseSaveTime': "保存日時を使用",
+  'entryExecutionTimePlaceholder': "空欄の場合は保存日時を使用",
   "recordsOperationTime": "更新されました",
   "recordsDateLabel": "作成されました",
   "recordsOpTotalValue": "市場価値",

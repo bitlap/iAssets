@@ -463,7 +463,7 @@ const Map<String, String> stringsDa = {
   "recordsDivTotal": "Samlet udbytte",
   'entryExecutionTime': "Handlens tidspunkt",
   'entryExecutionTimeOptional': "Handlens tidspunkt (valgfrit)",
-  'entryUseSaveTime': "Brug gemmetidspunktet",
+  'entryExecutionTimePlaceholder': "Tomt felt bruger gemmetidspunktet",
   "recordsOperationTime": "Opdateret",
   "recordsDateLabel": "Oprettet",
   "recordsOpTotalValue": "Markedsværdi",

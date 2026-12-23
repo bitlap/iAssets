@@ -457,7 +457,7 @@ const Map<String, String> stringsNl = {
   "recordsDivTotal": "Totaal dividend",
   'entryExecutionTime': "Uitvoeringstijd",
   'entryExecutionTimeOptional': "Uitvoeringstijd (optioneel)",
-  'entryUseSaveTime': "Opslagtijd gebruiken",
+  'entryExecutionTimePlaceholder': "Laat leeg om de opslagtijd te gebruiken",
   "recordsOperationTime": "Bijgewerkt",
   "recordsDateLabel": "Gemaakt",
   "recordsOpTotalValue": "Marktwaarde",

@@ -462,7 +462,7 @@ const Map<String, String> stringsBn = {
   "recordsDivTotal": "মোট লভ্যাংশ",
   'entryExecutionTime': "লেনদেন সম্পন্নের সময়",
   'entryExecutionTimeOptional': "লেনদেন সম্পন্নের সময় (ঐচ্ছিক)",
-  'entryUseSaveTime': "সংরক্ষণের সময় ব্যবহার করুন",
+  'entryExecutionTimePlaceholder': "খালি রাখলে সংরক্ষণের সময় ব্যবহার হবে",
   "recordsOperationTime": "আপডেট করা হয়েছে",
   "recordsDateLabel": "তৈরি হয়েছে",
   "recordsOpTotalValue": "বাজার মূল্য",

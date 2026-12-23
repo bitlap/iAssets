@@ -462,7 +462,7 @@ const Map<String, String> stringsAr = {
   "recordsDivTotal": "إجمالي الأرباح",
   'entryExecutionTime': "وقت تنفيذ الصفقة",
   'entryExecutionTimeOptional': "وقت تنفيذ الصفقة (اختياري)",
-  'entryUseSaveTime': "استخدام وقت الحفظ",
+  'entryExecutionTimePlaceholder': "اتركه فارغًا لاستخدام وقت الحفظ",
   "recordsOperationTime": "تم التحديث",
   "recordsDateLabel": "تم إنشاؤها",
   "recordsOpTotalValue": "القيمة السوقية",

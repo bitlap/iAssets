@@ -462,7 +462,7 @@ const Map<String, String> stringsTr = {
   "recordsDivTotal": "Toplam Temettü",
   'entryExecutionTime': "İşlem gerçekleşme zamanı",
   'entryExecutionTimeOptional': "İşlem gerçekleşme zamanı (isteğe bağlı)",
-  'entryUseSaveTime': "Kayıt zamanını kullan",
+  'entryExecutionTimePlaceholder': "Kayıt zamanını kullanmak için boş bırakın",
   "recordsOperationTime": "Güncellendi",
   "recordsDateLabel": "Oluşturuldu",
   "recordsOpTotalValue": "Piyasa Değeri",
