@@ -14,7 +14,7 @@ Kryptoměny · Pro
 • Prohlížejte spotová, futures a lead trader aktiva Binance přes API pouze pro čtení.
 
 Majetek ve více měnách
-• Rozdělte hotovost, vklady a investice do vlastních kategorií. Nastavte si připomínky splatnosti a zjistěte, jak by změny měnových kurzů ovlivnily celkovou hodnotu majetku.
+• Rozdělte hotovost, vklady a investice do vlastních kategorií. Nastavte si připomínky splatnosti a zjistěte, jak by změny měnových kurzů ovlivnily celkovou hodnotu majetku. Zaznamenávejte zvýšení a snížení zůstatků i přesuny mezi majetkovými účty ve stejné měně a kontrolujte je v historii změn.
 
 Soukromí a zabezpečení
 • Bez registrace. Při zapnuté systémové Klíčence na iCloudu lze přihlašovací údaje synchronizovat mezi zařízeními se stejným účtem Apple. Neodesílají se na servery vývojáře ani se nezahrnují do exportů JSON. Chraňte aplikaci pomocí Face ID / Touch ID a skryjte částky jedním klepnutím.

@@ -14,7 +14,7 @@ Krypto · Pro
 • Se Binance-tillgångar för spot, terminer och lead trader via API-åtkomst med enbart läsbehörighet.
 
 Tillgångar i flera valutor
-• Ordna kontanter, sparande och investeringar i egna kategorier. Få påminnelser inför förfallodagar och se hur ändrade valutakurser skulle påverka totalen.
+• Ordna kontanter, sparande och investeringar i egna kategorier. Få påminnelser inför förfallodagar och se hur ändrade valutakurser skulle påverka totalen. Registrera saldoökningar, saldominskningar och överföringar mellan tillgångskonton i samma valuta. Se dem i ändringshistoriken.
 
 Integritet och säkerhet
 • Ingen registrering krävs. När systemets iCloud-nyckelring är aktiverad kan inloggningsuppgifter synkas mellan enheter med samma Apple-konto. De skickas inte till utvecklarens servrar och ingår inte i JSON-exporter. Lås appen med Face ID / Touch ID och dölj belopp med ett tryck.

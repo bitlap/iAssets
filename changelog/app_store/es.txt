@@ -14,7 +14,7 @@ Criptomonedas · Pro
 • Consulta activos de Binance al contado, de futuros y de trader principal mediante acceso API de solo lectura.
 
 Patrimonio en varias divisas
-• Agrupa efectivo, depósitos e inversiones en categorías propias. Activa recordatorios de vencimiento y simula cómo afectarían los cambios de divisa a tu patrimonio total.
+• Agrupa efectivo, depósitos e inversiones en categorías propias. Activa recordatorios de vencimiento y simula cómo afectarían los cambios de divisa a tu patrimonio total. Registra aumentos y reducciones de saldo y traspasos entre cuentas de activos en la misma divisa. Revísalos en el historial de cambios.
 
 Privacidad y seguridad
 • Sin registro. Con el llavero de iCloud del sistema activado, las credenciales pueden sincronizarse entre dispositivos de la misma cuenta de Apple. No se envían a servidores del desarrollador ni se incluyen en las exportaciones JSON. Protege la app con Face ID / Touch ID y oculta los importes con un toque.

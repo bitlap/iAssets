@@ -1,5 +1,5 @@
-• Busque uma ação e limpe a busca. Confira se o campo continua do mesmo tamanho.
-• Toque em Limpar e confira se o campo continua no lugar. Se ficar vazio, o histórico deve mostrar a hora do registro.
+• Registre aumentos e reduções de saldo e transferências entre contas de ativos na mesma moeda. Confira tudo no histórico de alterações.
+• Confira o espaçamento dos formulários de ativos, operações e dividendos.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

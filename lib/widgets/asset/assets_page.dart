@@ -17,6 +17,9 @@ import '../../services/settings_service.dart';
 import '../common/app_option_tile.dart';
 import '../common/action_sheet.dart';
 import 'asset_activity_page.dart';
+import 'asset_movement_sheet.dart';
+import '../common/app_glass.dart';
+import '../../models/asset_movement.dart';
 
 import 'dart:async';
 
@@ -99,6 +102,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
   AssetSnapshot? _storageBase;
   bool _rolloverOpen = false;
   bool _assetDialogOpen = false;
+  AssetBase? _inlineMovement;
+  final _movementFormKey = GlobalKey();
   Timer? _autoRenewTimer;
   Future<void>? _refreshInFlight;
   // 本地资产没有行情接口；只展示估值所用外部数据的请求时间。
@@ -356,6 +361,74 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
           : ProReason.assetTypeLimit,
     );
     return false;
+  }
+
+  Future<void> _saveMovement(AssetMovement movement) async {
+    if (_isLoading) throw AssetMovementProblem.unavailable;
+    setState(() => _isLoading = true);
+    try {
+      final saved =
+          await (_demo?.recordAssetMovement ??
+              IcloudStorage.recordAssetMovement)(movement);
+      if (!mounted) return;
+      setState(() {
+        _storageBase = IcloudStorage.assetSnapshotFor(saved);
+        _assets = saved;
+        _rebuildFlatItems();
+      });
+      _scheduleAutoRenewals();
+      widget.onHeaderChanged?.call();
+      CenterToast.saved(context);
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _openMovement(AssetBase asset, bool wide) async {
+    if (_isLoading || _assetDialogOpen || _inlineMovement != null) return;
+    if (wide) {
+      setState(() => _inlineMovement = asset);
+      return;
+    }
+    _assetDialogOpen = true;
+    try {
+      var saved = false;
+      final completed = await showAppBottomSheet<bool>(
+        context: context,
+        builder: (sheetContext) => AssetMovementSheet(
+          initialAsset: asset,
+          assets: _assets,
+          assetName: (a) => _assetInfo(a).$1,
+          onSave: (movement) async {
+            await _saveMovement(movement);
+            saved = true;
+          },
+          onClose: () => Navigator.pop(sheetContext, saved),
+        ),
+      );
+      if (completed == true && mounted) {
+        await Navigator.push<void>(
+          context,
+          MaterialPageRoute(builder: (_) => const AssetActivityPage()),
+        );
+      }
+    } finally {
+      _assetDialogOpen = false;
+    }
+  }
+
+  Widget? _movementPane() {
+    final asset = _inlineMovement;
+    if (asset == null) return null;
+    return AssetMovementSheet(
+      key: _movementFormKey,
+      initialAsset: asset,
+      assets: _assets,
+      assetName: (a) => _assetInfo(a).$1,
+      onSave: _saveMovement,
+      onClose: () => setState(() => _inlineMovement = null),
+      embedded: true,
+    );
   }
 
   Future<bool> _persistAssets(List<AssetBase> updated) async {
@@ -943,9 +1016,13 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         LayoutBuilder(
           builder: (context, box) {
             final wide = PortfolioPanes.fits(context, box);
+            final movementPane = _movementPane();
+            if (!wide && movementPane != null) return movementPane;
             return PortfolioPanes(
               onRefresh: _refreshAssets,
-              history: wide ? AssetActivityPage(inlineAssets: _assets) : null,
+              history: wide
+                  ? movementPane ?? AssetActivityPage(inlineAssets: _assets)
+                  : null,
               slivers: [
                 SliverToBoxAdapter(
                   child: AssetHeader(
@@ -1035,6 +1112,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                         AssetCardItem(:final asset) => _buildAssetCardItem(
                           asset,
                           index,
+                          wide: wide,
                         ),
                       };
                     },
@@ -1156,7 +1234,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
 
   // 资产条目
 
-  Widget _buildAssetCardItem(AssetBase asset, int index) {
+  Widget _buildAssetCardItem(AssetBase asset, int index, {required bool wide}) {
     return ReorderableDelayedDragStartListener(
       key: ValueKey('asset_${asset.id}'),
       index: index,
@@ -1187,7 +1265,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
         },
         child: Container(
           margin: const EdgeInsets.fromLTRB(16, AppLayout.listItemGap, 16, 0),
-          child: _buildAssetCard(asset, index),
+          child: _buildAssetCard(asset, index, wide: wide),
         ),
       ),
     );
@@ -1243,7 +1321,7 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       () => _onEditProvidentFund(account),
     ),
   };
-  Widget _buildAssetCard(AssetBase asset, int index) {
+  Widget _buildAssetCard(AssetBase asset, int index, {required bool wide}) {
     final (name, value, onTap) = _assetInfo(asset);
     String? detail;
     Color? detailColor;
@@ -1307,9 +1385,32 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
       detailMaxLines: asset is TimeDeposit ? 3 : 2,
       fitDetailLines: asset is TimeDeposit,
       onTap: onTap,
-      trailing: !canRemind && !canRollover && !canChangeCategory
-          ? null
-          : SizedBox(
+      selected: _inlineMovement?.id == asset.id,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (AssetMovement.supports(asset))
+            Tooltip(
+              message: L10n.t('movementTitle'),
+              child: AppGlass(
+                shadow: false,
+                borderRadius: BorderRadius.circular(18),
+                child: AppTapSurface(
+                  key: ValueKey('asset-movement-${asset.id}'),
+                  minimumSize: const Size(34, 30),
+                  onTap: _isLoading || _inlineMovement != null
+                      ? null
+                      : () => _openMovement(asset, wide),
+                  child: Icon(
+                    Icons.swap_horiz,
+                    size: 19,
+                    color: AppColors.accent,
+                  ),
+                ),
+              ),
+            ),
+          if (canRemind || canRollover || canChangeCategory)
+            SizedBox(
               height: 20,
               child: AppPopupMenuButton<Object>(
                 tooltip: AssetConfig.assetActions,
@@ -1378,6 +1479,8 @@ class AssetsPageState extends State<AssetsPage> with WidgetsBindingObserver {
                 ],
               ),
             ),
+        ],
+      ),
     );
   }
 

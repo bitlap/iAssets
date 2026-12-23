@@ -1,5 +1,5 @@
-• Search for a stock and clear the query. Check that the search field stays the same size.
-• Tap Clear and check that the field stays in place. When left blank, the trade record should show the save time.
+• Record balance increases and decreases, and transfers between asset accounts in the same currency. Review them in change history.
+• Check field spacing in the asset, trade and dividend forms.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

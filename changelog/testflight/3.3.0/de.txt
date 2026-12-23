@@ -1,5 +1,5 @@
-• Eine Aktie suchen und die Suche löschen. Die Größe des Suchfelds soll gleich bleiben.
-• Auswahl löschen und prüfen, ob das Feld an seiner Position bleibt. Ohne Eingabe soll der Speicherzeitpunkt erscheinen.
+• Erfasse Zu- und Abgänge sowie Umbuchungen zwischen Vermögenskonten derselben Währung und sieh sie im Änderungsverlauf nach.
+• Prüfe die Abstände in Formularen für Vermögen, Trades und Dividenden.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

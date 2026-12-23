@@ -1,3 +1,6 @@
+import 'package:assets/models/asset_activity.dart';
+import 'package:assets/models/asset_movement.dart';
+import 'package:decimal/decimal.dart';
 import 'package:assets/services/asset_data_manager.dart';
 import 'package:assets/services/settings_service.dart';
 import 'package:assets/models/asset_category.dart';
@@ -193,6 +196,152 @@ void main() {
     expect(restored, hasLength(1));
     expect(restored.single.toJson(), before.toJson());
   });
+
+  test(
+    'same-currency movement commits both assets and one retained journal row',
+    () async {
+      await setTestPro();
+      final current = CurrentAccount(
+        id: 'current',
+        currency: 'CNY',
+        balance: 1200.10,
+      );
+      final wealth = WealthProduct(
+        id: 'wealth',
+        currency: 'CNY',
+        shares: 200,
+        nav: 1.25,
+      );
+      final usd = ProvidentFundAccount(
+        id: 'usd',
+        currency: 'USD',
+        balance: 500,
+      );
+      await IcloudStorage.saveAssets([
+        current,
+        wealth,
+        usd,
+      ], restoredActivity: []);
+      final transfer = AssetMovement(
+        kind: AssetMovementKind.transfer,
+        source: current,
+        destination: wealth,
+        amount: Decimal.parse('100.10'),
+        note: '  划拨  ',
+      );
+      final saved = await IcloudStorage.recordAssetMovement(transfer);
+      expect((saved[0] as CurrentAccount).balance, 1100);
+      expect((saved[1] as WealthProduct).shares, 280.08);
+      expect((saved[1] as WealthProduct).nav, 1.25);
+      expect((saved[2] as ProvidentFundAccount).balance, 500);
+      await expectLater(
+        IcloudStorage.recordAssetMovement(transfer),
+        throwsA(AssetMovementProblem.unavailable),
+      );
+      await expectLater(
+        IcloudStorage.recordAssetMovement(
+          AssetMovement(
+            kind: AssetMovementKind.transfer,
+            source: saved.first,
+            destination: usd,
+            amount: Decimal.one,
+          ),
+        ),
+        throwsA(AssetMovementProblem.unavailable),
+      );
+      final row = (await IcloudStorage.loadAssetActivity()).single;
+      expect(row.action, 'transfer');
+      expect(row.assetId, 'current');
+      expect(row.destinationId, 'wealth');
+      expect(row.before!['balance'], 1200.10);
+      expect(row.after!['balance'], 1100);
+      expect(row.destinationBefore!['shares'], 200);
+      expect(row.destinationAfter!['shares'], 280.08);
+      expect(row.movementAmount, '100.1');
+      expect(row.note, '划拨');
+      // Build 112 only knows these top-level keys when exporting or editing notes.
+      final raw = row.toJson();
+      final olderBackup = {
+        for (final key in [
+          'id',
+          'assetId',
+          'action',
+          'time',
+          'before',
+          'after',
+        ])
+          key: raw[key],
+        'note': '旧版重新保存',
+      };
+      final restoredByNewClient = AssetActivity.fromJson(olderBackup);
+      expect(restoredByNewClient.destinationAfter, row.destinationAfter);
+      expect(restoredByNewClient.movementAmount, row.movementAmount);
+      expect(restoredByNewClient.note, '旧版重新保存');
+      expect(restoredByNewClient.after, row.after);
+
+      await IcloudStorage.annotateAssetActivity(row.id, '已核对');
+      final backup = await BackupService.exportAll();
+      await IcloudStorage.saveAssets([], restoredActivity: []);
+      expect(await BackupService.importAll(backup), isTrue);
+      expect(
+        (await IcloudStorage.loadAssetActivity()).single.toJson(),
+        row.withNote('已核对').toJson(),
+      );
+    },
+  );
+
+  test(
+    'deposit movements use principal and zero principal disables renewal',
+    () async {
+      final deposit = TimeDeposit(
+        id: 'deposit',
+        currency: 'CNY',
+        principal: 100,
+        annualRate: 5,
+        autoRenew: true,
+      );
+      final fund = ProvidentFundAccount(
+        id: 'fund',
+        currency: 'CNY',
+        balance: 100,
+      );
+      await IcloudStorage.saveAssets([deposit, fund], restoredActivity: []);
+      await expectLater(
+        IcloudStorage.recordAssetMovement(
+          AssetMovement(
+            kind: AssetMovementKind.decrease,
+            source: deposit,
+            amount: Decimal.parse('105'),
+          ),
+        ),
+        throwsA(AssetMovementProblem.insufficient),
+      );
+      final increased = await IcloudStorage.recordAssetMovement(
+        AssetMovement(
+          kind: AssetMovementKind.increase,
+          source: fund,
+          amount: Decimal.parse('0.20'),
+        ),
+      );
+      expect((increased[1] as ProvidentFundAccount).balance, 100.2);
+      final reduced = await IcloudStorage.recordAssetMovement(
+        AssetMovement(
+          kind: AssetMovementKind.decrease,
+          source: deposit,
+          amount: Decimal.fromInt(100),
+        ),
+      );
+      final updated = reduced.first as TimeDeposit;
+      expect(updated.principal, 0);
+      expect(updated.annualRate, 5);
+      expect(updated.endDate, deposit.endDate);
+      expect(updated.autoRenew, isFalse);
+      expect((await IcloudStorage.loadAssetActivity()).map((r) => r.action), [
+        'increase',
+        'decrease',
+      ]);
+    },
+  );
 
   test('balances and journal commit atomically and restored records are not regenerated', () async {
     await IcloudStorage.saveAssets([CashAccount(id: 'cash', balance: 10)]);

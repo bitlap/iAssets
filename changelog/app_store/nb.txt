@@ -14,7 +14,7 @@ Krypto · Pro
 • Se Binance-eiendeler for spot, futures og lead trader gjennom API-tilgang med bare leserettigheter.
 
 Formue i flere valutaer
-• Sorter kontanter, innskudd og investeringer i egne kategorier. Få påminnelser før forfall og se hvordan endrede valutakurser kan påvirke totalen.
+• Sorter kontanter, innskudd og investeringer i egne kategorier. Få påminnelser før forfall og se hvordan endrede valutakurser kan påvirke totalen. Registrer økninger, reduksjoner og overføringer mellom aktivakontoer i samme valuta. Se dem i endringshistorikken.
 
 Personvern og sikkerhet
 • Ingen registrering kreves. Når systemets iCloud-nøkkelring er aktivert, kan påloggingsopplysninger synkroniseres mellom enheter med samme Apple-konto. De sendes ikke til utviklerens servere og tas ikke med i JSON-eksporter. Lås appen med Face ID / Touch ID og skjul beløp med ett trykk.

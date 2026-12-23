@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../models/asset_account.dart';
 import '../../models/asset_activity.dart';
+import '../../models/asset_movement.dart';
 import '../../models/asset_category.dart';
 import '../../models/deposit_term.dart';
 import '../../models/dividend_announcement.dart';
@@ -193,6 +194,15 @@ class DemoPortfolio {
   );
   Future<void> saveAssets(List<AssetBase> assets) async =>
       _replaceAssets(assets);
+  Future<List<AssetBase>> recordAssetMovement(AssetMovement movement) async {
+    final now = DateTime.now();
+    final result = movement.apply(_assets, time: now);
+    final activity = result.activity(movement, now, _names);
+    _assets = result.replaceIn(_assets);
+    _activity.add(activity);
+    return _copy(_assets);
+  }
+
   Future<void> saveCategoryState(
     List<AssetCategory> categories,
     List<String> order,

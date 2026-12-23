@@ -14,7 +14,7 @@ Crypto · Pro
 • Bekijk Binance-spot-, futures- en lead-traderbezittingen via API-toegang met alleen leesrechten.
 
 Vermogen in meerdere valuta’s
-• Deel geld, deposito’s en beleggingen in eigen categorieën in. Stel herinneringen in voor vervaldata en bereken wat een koerswijziging van een valuta voor je totale vermogen betekent.
+• Deel geld, deposito’s en beleggingen in eigen categorieën in. Stel herinneringen in voor vervaldata en bereken wat een koerswijziging van een valuta voor je totale vermogen betekent. Leg saldotoenames, saldoafnames en overboekingen tussen vermogensrekeningen in dezelfde valuta vast. Bekijk ze in de wijzigingsgeschiedenis.
 
 Privacy en beveiliging
 • Aanmelden hoeft niet. Je gegevens worden lokaal opgeslagen. Als de iCloud-sleutelhanger van het systeem is ingeschakeld, kunnen inloggegevens synchroniseren tussen apparaten met dezelfde Apple Account. Ze worden niet naar servers van de ontwikkelaar gestuurd en niet in JSON-exports opgenomen. Beveilig de app met Face ID / Touch ID en verberg bedragen met één tik.

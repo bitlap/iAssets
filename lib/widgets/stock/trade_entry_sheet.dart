@@ -428,7 +428,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     StockEntryHeader(stock: widget.stock),
-                    const SizedBox(height: AppFormSpacing.field),
+                    const SizedBox(height: AppFormSpacing.inputField),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: AppFormSpacing.inputField,
@@ -500,7 +500,9 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(child: priceField),
-                                    const SizedBox(width: 8),
+                                    const SizedBox(
+                                      width: AppFormSpacing.inputField,
+                                    ),
                                     CompactCurrencySelector(
                                       currency: _currency,
                                       onChanged: (c) => setState(() {
@@ -601,7 +603,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
                       ],
                     ),
                     if (!(_dividend && widget.dividend != null))
-                      const SizedBox(height: AppFormSpacing.section),
+                      const SizedBox(height: AppFormSpacing.inputField),
                     if (_dividend && widget.dividend != null)
                       _dividendComparison(valid, gross, fee, total)
                     else
@@ -747,7 +749,7 @@ class _TradeEntrySheetState extends State<TradeEntrySheet> {
         changePreviewNumber(value, currency: original.currency, digits: 2);
     return ChangePreview(
       key: const ValueKey('dividend-edit-comparison'),
-      topGap: AppFormSpacing.section,
+      topGap: AppFormSpacing.inputField,
       namespace: 'dividend',
       rows: [
         ChangePreviewRow(

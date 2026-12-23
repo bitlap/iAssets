@@ -1,12 +1,15 @@
 import 'dart:io';
 
+import 'package:assets/config/asset_config.dart';
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
 import 'package:assets/widgets/asset/asset_dialogs.dart';
+import 'package:assets/widgets/asset/institution_picker.dart';
 import 'package:assets/widgets/common/action_sheet.dart';
 import 'package:assets/widgets/common/app_number_field.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/change_preview.dart';
+import 'package:assets/widgets/common/detail_panel.dart';
 import 'package:assets/widgets/common/form_sheet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -100,6 +103,12 @@ void main() {
         await tester.pumpAndSettle();
         final field = find.byType(AppNumberField);
         final button = find.byType(FilledButton);
+        expect(
+          tester.getTopLeft(find.text(AssetConfig.fieldBalance)).dy -
+              tester.getBottomLeft(find.byType(InstitutionField)).dy,
+          closeTo(12, .01),
+          reason: 'editing=$editing',
+        );
         final originalHeight = tester.getSize(find.byType(BottomSheet)).height;
         final gap = tester.getRect(button).top - tester.getRect(field).bottom;
         expect(
@@ -117,7 +126,16 @@ void main() {
             find.byKey(const ValueKey('asset-after-balance')),
             findsOneWidget,
           );
-          final preview = tester.getRect(find.byType(ChangePreview));
+          final preview = tester.getRect(
+            find.descendant(
+              of: find.byType(ChangePreview),
+              matching: find.byType(DetailPanel),
+            ),
+          );
+          expect(
+            preview.top - tester.getBottomLeft(field).dy,
+            closeTo(12, .01),
+          );
           expect(
             tester.getRect(button).top - preview.bottom,
             closeTo(AppFormSpacing.bodyBottom + AppFormSpacing.action + 1, .01),

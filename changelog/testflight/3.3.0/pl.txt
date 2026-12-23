@@ -1,5 +1,5 @@
-• Wyszukaj akcję i wyczyść zapytanie. Sprawdź, czy pole wyszukiwania zachowuje rozmiar.
-• Wybierz Wyczyść i sprawdź, czy pole nie zmienia położenia. Puste pole ma używać czasu zapisu.
+• Zapisuj zwiększenia i zmniejszenia salda oraz przesunięcia między rachunkami aktywów w tej samej walucie. Sprawdzaj je w historii zmian.
+• Sprawdź odstępy w formularzach aktywów, transakcji i dywidend.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

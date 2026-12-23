@@ -14,7 +14,7 @@ Criptoativos · Pro
 • Consulte ativos spot, de futuros e de lead trader da Binance por meio de acesso à API somente para leitura.
 
 Patrimônio em várias moedas
-• Organize dinheiro, depósitos e investimentos por categoria. Ative lembretes de vencimento e simule o impacto das variações cambiais no patrimônio por moeda.
+• Organize dinheiro, depósitos e investimentos por categoria. Ative lembretes de vencimento e simule o impacto das variações cambiais no patrimônio por moeda. Registre aumentos e reduções de saldo e transferências entre contas de ativos na mesma moeda. Confira tudo no histórico de alterações.
 
 Privacidade e segurança
 • Sem cadastro. Com as Chaves do iCloud do sistema ativadas, as credenciais podem ser sincronizadas entre dispositivos da mesma Conta Apple. Elas não são enviadas aos servidores do desenvolvedor nem incluídas nas exportações JSON. Proteja o app com Face ID / Touch ID e oculte os valores com um toque.

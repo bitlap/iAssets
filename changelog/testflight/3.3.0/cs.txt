@@ -1,5 +1,5 @@
-• Vyhledejte akcii a vymažte dotaz. Velikost vyhledávacího pole se nemá změnit.
-• Zvolte Vymazat a ověřte, že se pole neposune. Prázdné pole má použít čas uložení.
+• Zaznamenávejte zvýšení a snížení zůstatků i přesuny mezi majetkovými účty ve stejné měně a kontrolujte je v historii změn.
+• Zkontrolujte rozestupy ve formulářích pro aktiva, obchody a dividendy.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

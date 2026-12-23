@@ -218,7 +218,22 @@ void main() {
             );
             expect(
               label.top - header.bottom,
-              closeTo(AppFormSpacing.field, 1),
+              closeTo(12, 1),
+              reason: '$mode/$width/$scale',
+            );
+            final summary = find.byKey(const ValueKey('trade-summary'));
+            final tradeFields = find.ancestor(
+              of: groups.first,
+              matching: find.byWidgetPredicate(
+                (widget) =>
+                    widget is Column &&
+                    widget.spacing == AppFormSpacing.inputField,
+              ),
+            );
+            expect(
+              tester.getTopLeft(summary).dy -
+                  tester.getBottomLeft(tradeFields).dy,
+              closeTo(12, 1),
               reason: '$mode/$width/$scale',
             );
             if (mode == TradeEntryMode.reduce) {

@@ -16,7 +16,7 @@ Crypto with Pro
 • View Binance spot, futures and lead trader assets through read-only API access. No trading or transfer permissions are needed. With system iCloud Keychain enabled, credentials can sync across devices using the same Apple Account. They are not sent to developer servers or included in JSON exports.
 
 Multiple currencies
-• Organize cash, deposits and investments into your own categories. Estimate interest and set maturity reminders. See your assets by category or currency and explore how a change in exchange rates could affect your total.
+• Organize cash, deposits and investments into your own categories. Estimate interest and set maturity reminders. See your assets by category or currency and explore how a change in exchange rates could affect your total. Record balance increases and decreases, and transfers between asset accounts in the same currency. Review them in change history.
 
 Privacy and security
 • No sign-up required. Keep records on your device, lock the app with Face ID or Touch ID and hide amounts with a tap.

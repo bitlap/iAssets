@@ -14,7 +14,7 @@ Aset kripto · Pro
 • Lihat aset spot, futures, dan lead trader Binance melalui akses API hanya baca.
 
 Aset dalam berbagai mata uang
-• Kelompokkan kas, deposito, dan investasi sesuai kebutuhan. Atur pengingat jatuh tempo dan simulasikan dampak perubahan kurs terhadap total aset.
+• Kelompokkan kas, deposito, dan investasi sesuai kebutuhan. Atur pengingat jatuh tempo dan simulasikan dampak perubahan kurs terhadap total aset. Catat penambahan dan pengurangan saldo serta pemindahan antar akun aset dengan mata uang yang sama. Lihat hasilnya di riwayat perubahan.
 
 Privasi dan keamanan
 • Tanpa pendaftaran. Jika Rantai Kunci iCloud sistem diaktifkan, kredensial dapat disinkronkan antarperangkat dengan Akun Apple yang sama. Kredensial tidak dikirim ke server pengembang atau disertakan dalam ekspor JSON. Lindungi aplikasi dengan Face ID / Touch ID dan sembunyikan nominal dengan satu ketukan.

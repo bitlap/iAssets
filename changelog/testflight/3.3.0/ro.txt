@@ -1,5 +1,5 @@
-• Caută o acțiune și șterge căutarea. Verifică dacă dimensiunea câmpului rămâne aceeași.
-• Atingeți Șterge selecția și verificați că nu se deplasează câmpul. Câmpul gol trebuie să folosească ora salvării.
+• Înregistrează creșterile și scăderile de sold și transferurile între conturi de active în aceeași monedă. Verifică-le în istoricul modificărilor.
+• Verifică spațierea câmpurilor din formularele pentru active, tranzacții și dividende.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

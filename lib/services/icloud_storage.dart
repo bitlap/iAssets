@@ -2,6 +2,7 @@ import 'serde/sync_account_binding.dart';
 import 'serde/storage_transaction.dart';
 import '../utils/stock_calculator.dart';
 import '../models/asset_activity.dart';
+import '../models/asset_movement.dart';
 import '../models/deposit_term.dart';
 
 import 'dart:async';
@@ -904,6 +905,24 @@ class IcloudStorage {
           updated.any((asset) => asset is TimeDeposit && asset.autoRenew),
     );
   });
+
+  static Future<List<AssetBase>> recordAssetMovement(AssetMovement movement) =>
+      _withAssetLock(() async {
+        final store = await _assetStorage();
+        final base = await store.read();
+        final now = DateTime.now();
+        final result = movement.apply(base.assets, time: now);
+        final committed = await store.save(
+          AssetSnapshot(result.replaceIn(base.assets), [
+            ...base.activity,
+            result.activity(movement, now, base.categoryNames),
+          ], base.categoryNames),
+          base: base,
+        );
+        _assetBases[committed.assets] = committed;
+        assetRevision.value++;
+        return committed.assets;
+      });
 
   static Future<List<AssetActivity>> _readActivity() async {
     await ensureInit();

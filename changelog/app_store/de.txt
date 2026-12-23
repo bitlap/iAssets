@@ -14,7 +14,7 @@ Kryptowährungen · Pro
 • Sehen Sie Binance-Spot-, Futures- und Lead-Trader-Vermögen über einen API-Zugriff mit reinen Leserechten.
 
 Vermögen in mehreren Währungen
-• Ordnen Sie Bargeld, Einlagen und Anlagen eigenen Kategorien zu. Lassen Sie sich an Fälligkeiten erinnern und simulieren Sie, wie sich Wechselkurse auf Ihr Gesamtvermögen auswirken.
+• Ordnen Sie Bargeld, Einlagen und Anlagen eigenen Kategorien zu. Lassen Sie sich an Fälligkeiten erinnern und simulieren Sie, wie sich Wechselkurse auf Ihr Gesamtvermögen auswirken. Erfasse Zu- und Abgänge sowie Umbuchungen zwischen Vermögenskonten derselben Währung und sieh sie im Änderungsverlauf nach.
 
 Datenschutz und Sicherheit
 • Keine Registrierung nötig. Ihre Daten werden lokal gespeichert. Bei aktiviertem iCloud-Schlüsselbund des Systems können Zugangsdaten zwischen Geräten desselben Apple Accounts synchronisiert werden. Sie werden weder an Entwicklerserver gesendet noch in JSON-Exporte aufgenommen. Sperren Sie die App mit Face ID / Touch ID und blenden Sie Beträge mit einem Tippen aus.

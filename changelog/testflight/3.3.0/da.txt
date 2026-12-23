@@ -1,5 +1,5 @@
-• Søg efter en aktie, og ryd søgningen. Søgefeltet skal beholde sin størrelse.
-• Tryk på Ryd, og kontrollér at feltet bliver på plads. Et tomt felt skal bruge gemmetidspunktet.
+• Registrér stigninger, fald og overførsler mellem aktivkonti i samme valuta, og se dem i ændringshistorikken.
+• Kontrollér afstanden mellem felterne for aktiver, handler og udbytter.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

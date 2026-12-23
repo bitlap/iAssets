@@ -459,7 +459,7 @@ class _CustomCategoryDialogState extends State<_CustomCategoryDialog> {
           decoration: appInputDecoration(hintText: AssetConfig.categoryName),
         ),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: AppFormSpacing.inputField),
       AppFormFieldGroup(
         label: AssetConfig.categoryCalculation,
         child: _categoryDropdown<AssetType>(

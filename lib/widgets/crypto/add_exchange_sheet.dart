@@ -173,7 +173,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                         child: Text('Binance', style: TextStyles.inputText),
                       ),
                     ),
-                    const SizedBox(height: AppFormSpacing.field),
+                    const SizedBox(height: AppFormSpacing.inputField),
                     AppFormFieldGroup(
                       label: L10n.t('cryptoAccountRole'),
                       child: Wrap(
@@ -205,7 +205,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: AppFormSpacing.field),
+                    const SizedBox(height: AppFormSpacing.inputField),
                     if (_binanceLead) ...[
                       AppFormFieldGroup(
                         label: L10n.t('cryptoLeadMarket'),
@@ -234,14 +234,14 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                           ],
                         ),
                       ),
-                      const SizedBox(height: AppFormSpacing.field),
+                      const SizedBox(height: AppFormSpacing.inputField),
                     ],
                     _field(_name, L10n.t('cryptoName')),
-                    const SizedBox(height: AppFormSpacing.field),
+                    const SizedBox(height: AppFormSpacing.inputField),
                     _field(_key, L10n.t('cryptoApiKey'), secret: true),
-                    const SizedBox(height: AppFormSpacing.field),
+                    const SizedBox(height: AppFormSpacing.inputField),
                     _field(_secret, L10n.t('cryptoApiSecret'), secret: true),
-                    const SizedBox(height: AppFormSpacing.field),
+                    const SizedBox(height: AppFormSpacing.inputField),
                     _infoPanel(
                       title: L10n.t('cryptoNotes'),
                       body: L10n.t(_notes),
@@ -249,7 +249,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                       color: CryptoStyle.caution,
                       footer: L10n.t('cryptoRefreshHint'),
                     ),
-                    const SizedBox(height: AppFormSpacing.field),
+                    const SizedBox(height: AppFormSpacing.inputField),
                     _infoPanel(
                       title: L10n.t('cryptoScope'),
                       body: L10n.t(_scope),
@@ -368,7 +368,7 @@ class _AddExchangeSheetState extends State<AddExchangeSheet> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               test,
-                              const SizedBox(height: AppFormSpacing.field),
+                              const SizedBox(height: AppFormSpacing.inputField),
                               save,
                             ],
                           )

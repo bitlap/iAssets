@@ -269,8 +269,24 @@ void main() {
           currencyBounds.left > principalBounds.left
               ? currencyBounds.left - principalBounds.right
               : principalBounds.left - currencyBounds.right,
-          closeTo(8, 1),
+          closeTo(12, 1),
           reason: language,
+        );
+        final rateLabelBounds = tester.getRect(
+          find.text(AssetConfig.fieldAnnualRate).first,
+        );
+        final durationLabelBounds = tester.getRect(
+          find.text(AssetConfig.fieldDuration).first,
+        );
+        expect(
+          (rateLabelBounds.top < durationLabelBounds.top
+                  ? rateLabelBounds.top
+                  : durationLabelBounds.top) -
+              (principalBounds.bottom > currencyBounds.bottom
+                  ? principalBounds.bottom
+                  : currencyBounds.bottom),
+          closeTo(12, .01),
+          reason: '$language/$width/$scale',
         );
         for (final field in [
           (AssetConfig.fieldPrincipal, 'deposit-principal-input'),

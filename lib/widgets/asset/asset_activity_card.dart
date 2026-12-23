@@ -30,6 +30,23 @@ class _ActivityDisplay {
   late final after = row.after == null ? null : AssetBase.fromJson(row.after!);
   AssetBase get asset => after ?? before!;
   Map<String, dynamic> get data => row.after ?? row.before!;
+  late final targetBefore = row.destinationBefore == null
+      ? null
+      : AssetBase.fromJson(row.destinationBefore!);
+  late final targetAfter = row.destinationAfter == null
+      ? null
+      : AssetBase.fromJson(row.destinationAfter!);
+  bool get transfer => action == _Action.transfer && targetAfter != null;
+  String get title => transfer
+      ? '${_assetName(data)} ${L10n.isRtl ? '←' : '→'} ${_assetName(row.destinationAfter!)}'
+      : _assetName(data);
+  String? get movedAmount {
+    final amount = Decimal.tryParse(row.movementAmount ?? '');
+    return amount == null
+        ? null
+        : CurrencyUtil.formatMoney(amount.toDouble(), asset.currency);
+  }
+
   String get time => AppDateTime.timestamp(row.time, seconds: true);
   bool get renewal => action == _Action.renew && asset is TimeDeposit;
   bool get differentCurrency =>
@@ -40,7 +57,9 @@ class _ActivityDisplay {
       (before!.categoryKey != after!.categoryKey ||
           _category(row.before!) != _category(row.after!));
 
-  double _value(AssetBase a) => renewal && a is TimeDeposit
+  double _value(AssetBase a) => row.movementAmount != null
+      ? AssetMovement.recordedValue(a)
+      : renewal && a is TimeDeposit
       ? a.principal
       : AssetCalculator.getAssetValue(a, a.currency);
 
@@ -113,7 +132,7 @@ class _ActivityIdentity extends StatelessWidget {
             spacing: AppLayout.listItemGap,
             children: [
               Text(
-                _assetName(item.data),
+                item.title,
                 style: TextStyles.subtitle.copyWith(height: 1.2),
                 maxLines: detail ? null : 2,
                 overflow: detail ? null : TextOverflow.ellipsis,
@@ -137,7 +156,7 @@ class _ActivityIdentity extends StatelessWidget {
         final scaler = MediaQuery.textScalerOf(context);
         double amountWidth = 0;
         for (final value in [
-          item.amount(item.asset),
+          item.movedAmount ?? item.amount(item.asset),
           if (item.before != null) item.amount(item.before!),
           if (item.delta != null) item.delta!,
         ]) {
@@ -229,7 +248,14 @@ class AssetActivityCard extends StatelessWidget {
 
     final delta = item.delta;
     final rows = <TableRow>[
-      if (item.moved && !item.differentCurrency && delta == null) ...[
+      if (item.transfer && item.movedAmount != null)
+        line(
+          L10n.t('feeAmountLabel'),
+          item.movedAmount!,
+          primary: true,
+          money: true,
+        )
+      else if (item.moved && !item.differentCurrency && delta == null) ...[
         line(L10n.t('activityOldCategory'), _category(item.row.before!)),
         line(
           L10n.t('activityNewCategory'),
