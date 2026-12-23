@@ -78,7 +78,7 @@ jobs:
             env 'ORG_GRADLE_PROJECT_force-version-code-ignoring-abi=true' flutter build apk --release --split-per-abi --flavor internal --target lib/main.dart --build-number="$((100000 + GITHUB_RUN_NUMBER))"
             git diff --exit-code -- pubspec.lock
             python3 scripts/android_artifact.py --apk-dir build/app/outputs/flutter-apk --build "$((100000 + GITHUB_RUN_NUMBER))" --output output/android-internal
-            adb install -r build/app/outputs/flutter-apk/app-x86_64-internal-release.apk
+            adb install -r -g build/app/outputs/flutter-apk/app-x86_64-internal-release.apk
             adb shell am force-stop org.bitlap.assets.internal
             adb shell am start -W -n org.bitlap.assets.internal/org.bitlap.assets.MainActivity
             sleep 5
