@@ -1,5 +1,5 @@
 • Vérifiez que Modifier l’actif figure en premier dans le menu de la carte. Touchez un dépôt à terme ou un placement pour afficher ses détails.
-• Balayez le formulaire de mouvement vers la gauche ou la droite. Vérifiez que le montant, la note et l’onglet Actifs sont conservés.
+• Balayez le formulaire de mouvement. Vérifiez que la sélection suit le doigt et se cale sans vibration. Le montant, la note et l’onglet Actifs doivent être conservés.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

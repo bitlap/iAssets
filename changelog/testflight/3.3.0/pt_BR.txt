@@ -1,5 +1,5 @@
 • Confira se Editar ativo é a primeira opção do menu do cartão. Toque em um depósito a prazo ou investimento para ver os detalhes.
-• Deslize para a esquerda ou direita no formulário de movimentação. Verifique se o valor, a nota e a aba Ativos são mantidos.
+• Deslize no formulário de movimentação. Confira se o seletor acompanha o dedo e encaixa sem vibrar. O valor, a nota e a aba Ativos devem ser mantidos.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

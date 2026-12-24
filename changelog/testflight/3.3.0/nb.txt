@@ -1,5 +1,5 @@
 • Kontroller at redigering står først i menyen på eiendelskortet. Trykk på et fastrenteinnskudd eller en investering for å se detaljene.
-• Sveip til venstre eller høyre i skjemaet for eiendelsbevegelser. Kontroller at beløp, notat og valgt hovedfane beholdes.
+• Sveip i skjemaet for eiendelsbevegelser. Sjekk at markeringen følger fingeren og faller på plass uten vibrasjon. Beløp, notat og valgt hovedfane skal beholdes.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

@@ -5,6 +5,7 @@ import 'package:assets/widgets/common/action_sheet.dart';
 import 'package:assets/widgets/common/app_colors.dart';
 import 'package:assets/widgets/common/app_glass.dart';
 import 'package:assets/widgets/common/app_sliding_tab_track.dart';
+import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +13,17 @@ void main() {
   for (final embedded in [false, true]) {
     testWidgets('资产模式等宽滑动，保留金额和备注 (embedded=$embedded)', (tester) async {
       L10n.applyLanguage('zh');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      final haptics = <Object?>[];
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'HapticFeedback.vibrate') {
+          haptics.add(call.arguments);
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = embedded
           ? const Size(1032, 1376)
@@ -121,6 +133,7 @@ void main() {
 
       await tester.tap(increase);
       await tester.pumpAndSettle();
+      expect(haptics, ['HapticFeedbackType.selectionClick']);
       expect(destination, findsNothing);
       await tester.enterText(amount, '128.50');
       await tester.enterText(note, '月底调整');
@@ -142,6 +155,35 @@ void main() {
         expect(destination, next == transfer ? findsOneWidget : findsNothing);
         expect(tester.takeException(), isNull);
       }
+      haptics.clear();
+      final start = tester.getCenter(transfer);
+      final drag = await tester.startGesture(start);
+      await drag.moveBy(const Offset(-72, 0));
+      await tester.pump();
+      expect(tester.getCenter(indicator).dx, closeTo(start.dx - 72, .01));
+      expect(destination, findsOneWidget);
+      expect(appPages.page, 1);
+      await drag.up();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      final settling = tester.getCenter(indicator).dx;
+      expect(settling, lessThan(start.dx - 72));
+      expect(settling, greaterThan(tester.getCenter(decrease).dx));
+      await tester.pumpAndSettle();
+      expectIndicatorAt(decrease);
+      expect(destination, findsNothing);
+
+      final cancelled = await tester.startGesture(tester.getCenter(decrease));
+      await cancelled.moveBy(const Offset(58, 0));
+      await tester.pump();
+      expect(
+        tester.getCenter(indicator).dx,
+        closeTo(tester.getCenter(decrease).dx + 58, .01),
+      );
+      await cancelled.cancel();
+      await tester.pumpAndSettle();
+      expectIndicatorAt(decrease);
+
       Future<void> swipe(Finder origin, double dx, Finder selected) async {
         await tester.drag(origin, Offset(dx, 0));
         await tester.pumpAndSettle();
@@ -151,14 +193,16 @@ void main() {
         expect(tester.widget<TextField>(note).controller!.text, '月底调整');
       }
 
-      await swipe(transfer, -80, transfer);
-      await swipe(transfer, 80, decrease);
+      await swipe(decrease, 80, transfer);
+      await swipe(transfer, 80, transfer);
+      await swipe(transfer, -80, decrease);
       await swipe(find.text(L10n.t('movementTitle')), 80, increase);
-      await swipe(increase, 80, increase);
-      await swipe(increase, -24, increase);
-      await swipe(increase, -80, decrease);
-      await swipe(decrease, -80, transfer);
+      await swipe(increase, -80, increase);
+      await swipe(increase, 24, increase);
+      await swipe(increase, 80, decrease);
+      await swipe(decrease, 80, transfer);
       expect(destination, findsOneWidget);
+      expect(haptics, isEmpty);
 
       if (embedded) {
         final back = find.byType(BackButton);
