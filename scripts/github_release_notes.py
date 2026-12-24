@@ -12,7 +12,13 @@ ANDROID_END = '<!-- android-test:end -->'
 ANDROID_ABIS = ('arm64-v8a', 'armeabi-v7a', 'x86_64')
 
 
-def android_apk_name(version, build, sha, abi=None):
+def android_apk_name(version, abi):
+    if abi not in ANDROID_ABIS:
+        raise ValueError('Unexpected Android ABI')
+    return f'iAssets-{version}-beta-{abi}.apk'
+
+
+def legacy_apk_name(version, build, sha, abi=None):
     suffix = f'-{abi}' if abi else ''
     return f'iAssets-{version}-internal-{build}-{sha[:12]}{suffix}.apk'
 
@@ -57,7 +63,11 @@ def validate_android_state(state, version):
     if 'apks' in state and tuple(item.get('abi') for item in apks) != ANDROID_ABIS:
         raise ValueError('Expected one Android APK per supported architecture')
     for item in apks:
-        if (item['apk'] != android_apk_name(version, state['build'], state['sourceSHA'], item.get('abi'))
+        abi = item.get('abi')
+        names = {legacy_apk_name(version, state['build'], state['sourceSHA'], abi)}
+        if 'apks' in state:
+            names.add(android_apk_name(version, abi))
+        if (item['apk'] not in names
                 or not re.fullmatch(r'[0-9a-f]{64}', item['sha256'])
                 or not isinstance(item['size'], int) or item['size'] <= 0):
             raise ValueError('Invalid Android build metadata')
@@ -65,6 +75,8 @@ def validate_android_state(state, version):
         if 'replaced' in previous or int(previous['build']) >= int(state['build']):
             raise ValueError('Invalid pending Android attachment replacement')
         validate_android_state(previous, version)
+        if {a['apk'] for a in apks} & {a['apk'] for a in android_apks(previous)}:
+            raise ValueError('Replacement cannot remove a current Android APK')
 
 
 def split_android(body):

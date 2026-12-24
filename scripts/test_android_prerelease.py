@@ -87,10 +87,17 @@ class AndroidVersionAssetsTests(unittest.TestCase):
             if path.startswith('https://uploads.github.com/'):
                 from urllib.parse import parse_qs, urlparse
                 name = parse_qs(urlparse(path).query)['name'][0]
-                item = {'id': 100 + len(database[7]['assets']), 'name': name,
+                item = {'id': 100 + len(mutations), 'name': name,
                     'digest': 'sha256:' + hashlib.sha256(data).hexdigest(), 'size': len(data), 'state': 'uploaded'}
                 database[7]['assets'].append(item)
                 return copy.deepcopy(item)
+            if path.startswith('/releases/assets/') and method == 'PATCH':
+                ident = int(path.rsplit('/', 1)[1])
+                assets = database[7]['assets']
+                self.assertNotIn(data['name'], {a['name'] for a in assets})
+                asset, = [a for a in assets if a['id'] == ident]
+                asset.update(data)
+                return copy.deepcopy(asset)
             if path.startswith('/releases/assets/') and method == 'DELETE':
                 ident = int(path.rsplit('/', 1)[1])
                 for r in database.values():
@@ -154,10 +161,10 @@ class AndroidVersionAssetsTests(unittest.TestCase):
         evidence = {key: value for key, value in self.evidence.items() if key not in ('apk', 'sha256')}
         evidence.update(build=str(100000 + run['run_number']), sourceSHA=run['head_sha'],
                         runURL=run['html_url'], debuggable=False, apks=[])
-        (self.directory / self.evidence['apk']).unlink()
+        (self.directory / self.evidence['apk']).unlink(missing_ok=True)
         for abi in publisher.notes.ANDROID_ABIS:
-            name = publisher.notes.android_apk_name('3.3.0', evidence['build'], run['head_sha'], abi)
-            data = abi.encode()
+            name = publisher.notes.android_apk_name('3.3.0', abi)
+            data = (abi + evidence['build']).encode()
             (self.directory / name).write_bytes(data)
             evidence['apks'].append({'abi': abi, 'apk': name, 'sha256': hashlib.sha256(data).hexdigest(), 'size': len(data)})
         (self.directory / 'SHA256SUMS').write_text(''.join(
@@ -165,6 +172,40 @@ class AndroidVersionAssetsTests(unittest.TestCase):
         ))
         (self.directory / 'evidence.json').write_text(json.dumps(evidence))
         return evidence
+
+    def test_beta_names_survive_interrupted_rename_and_upload(self):
+        api, database, mutations = self.fake_api()
+        self.split_artifact(self.run)
+        with patch.object(publisher, 'api', side_effect=api):
+            publisher.publish(self.run, *publisher.validate(self.directory, self.run))
+        draft = database[7]
+        names = {f'iAssets-3.3.0-beta-{abi}.apk' for abi in publisher.notes.ANDROID_ABIS}
+        self.assertEqual({a['name'] for a in draft['assets']}, names)
+        run = {**self.run, 'run_number': 11, 'id': 124, 'head_sha': 'c' * 40}
+        evidence = self.split_artifact(run)
+        split = publisher.validate(self.directory, run)
+        for action in ('PATCH', 'POST'):
+            def interrupt(path, method='GET', data=None, raw=False):
+                result = api(path, method, data, raw)
+                if method == action and (path.startswith('/releases/assets/') or raw):
+                    raise TimeoutError('after mutation')
+                return result
+            with patch.object(publisher, 'api', side_effect=interrupt):
+                with self.assertRaises(TimeoutError):
+                    publisher.publish(run, *split)
+            self.assertGreaterEqual(len(draft['assets']), 3)
+            self.assertFalse(any(method == 'DELETE' for _, method in mutations))
+        with patch.object(publisher, 'api', side_effect=api):
+            publisher.publish(run, *split)
+            count = len(mutations)
+            publisher.publish(run, *split)
+            self.assertEqual(len(mutations), count)
+        self.assertEqual({a['name'] for a in draft['assets']}, names)
+        state = publisher.notes.split_android(draft['body'])[1]
+        self.assertEqual(state['apks'], evidence['apks'])
+        self.assertEqual(state['build'], '100011')
+        self.assertEqual(state['sourceSHA'], run['head_sha'])
+        self.assertNotIn('replaced', state)
 
     def test_split_release_replaces_legacy_and_recovers_after_interrupted_cleanup(self):
         import release_notes_sync
@@ -178,6 +219,13 @@ class AndroidVersionAssetsTests(unittest.TestCase):
         split = publisher.validate(self.directory, run)
 
         def interrupt(path, method='GET', data=None, raw=False):
+            if path.startswith('/releases/assets/') and method == 'PATCH':
+                ident = int(path.rsplit('/', 1)[1])
+                assets = database[7]['assets']
+                self.assertNotIn(data['name'], {a['name'] for a in assets})
+                asset, = [a for a in assets if a['id'] == ident]
+                asset.update(data)
+                return copy.deepcopy(asset)
             if path.startswith('/releases/assets/') and method == 'DELETE':
                 raise TimeoutError('interrupted cleanup')
             return api(path, method, data, raw)
