@@ -1,5 +1,5 @@
-• Registra aumentos y reducciones de saldo y traspasos entre cuentas de activos en la misma divisa. Revísalos en el historial de cambios.
-• Cambia entre Aumentar, Reducir y Transferir y comprueba que se conservan el importe y la nota. Comprueba que el calendario muestra cero ingresos pendientes y revisa la explicación del cambio de día.
+• Comprueba que Editar activo aparece primero en el menú. Toca un depósito a plazo o un producto de inversión para consultar sus detalles.
+• Desliza a izquierda o derecha en el formulario de movimiento. Comprueba que se mantienen el importe, la nota y la pestaña de activos.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

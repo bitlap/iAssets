@@ -32,6 +32,8 @@ void main() {
         balance: 20,
       );
       var closed = false;
+      final appPages = PageController(initialPage: 1);
+      addTearDown(appPages.dispose);
       Widget form(BuildContext context) => AssetMovementSheet(
         embedded: embedded,
         initialAsset: source,
@@ -43,19 +45,26 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: Builder(
-              builder: (context) => embedded
-                  ? Align(
-                      alignment: Alignment.centerRight,
-                      child: SizedBox(width: 515, child: form(context)),
-                    )
-                  : TextButton(
-                      onPressed: () => showAppBottomSheet<void>(
-                        context: context,
-                        builder: form,
-                      ),
-                      child: const Text('打开'),
-                    ),
+            body: PageView(
+              controller: appPages,
+              children: [
+                const Center(child: Text('上一顶级页')),
+                Builder(
+                  builder: (context) => embedded
+                      ? Align(
+                          alignment: Alignment.centerRight,
+                          child: SizedBox(width: 515, child: form(context)),
+                        )
+                      : TextButton(
+                          onPressed: () => showAppBottomSheet<void>(
+                            context: context,
+                            builder: form,
+                          ),
+                          child: const Text('打开'),
+                        ),
+                ),
+                const Center(child: Text('下一顶级页')),
+              ],
             ),
           ),
         ),
@@ -133,6 +142,24 @@ void main() {
         expect(destination, next == transfer ? findsOneWidget : findsNothing);
         expect(tester.takeException(), isNull);
       }
+      Future<void> swipe(Finder origin, double dx, Finder selected) async {
+        await tester.drag(origin, Offset(dx, 0));
+        await tester.pumpAndSettle();
+        expectIndicatorAt(selected);
+        expect(appPages.page, 1);
+        expect(tester.widget<TextField>(amount).controller!.text, '128.50');
+        expect(tester.widget<TextField>(note).controller!.text, '月底调整');
+      }
+
+      await swipe(transfer, -80, transfer);
+      await swipe(transfer, 80, decrease);
+      await swipe(find.text(L10n.t('movementTitle')), 80, increase);
+      await swipe(increase, 80, increase);
+      await swipe(increase, -24, increase);
+      await swipe(increase, -80, decrease);
+      await swipe(decrease, -80, transfer);
+      expect(destination, findsOneWidget);
+
       if (embedded) {
         final back = find.byType(BackButton);
         expect(tester.widget<BackButton>(back).color, AppColors.headerAction);
@@ -142,7 +169,13 @@ void main() {
         );
         await tester.tap(back);
         expect(closed, isTrue);
+      } else {
+        tester.state<NavigatorState>(find.byType(Navigator)).pop();
+        await tester.pumpAndSettle();
       }
+      await tester.flingFrom(const Offset(90, 430), const Offset(260, 0), 1200);
+      await tester.pumpAndSettle();
+      expect(appPages.page, 0);
     });
   }
 }

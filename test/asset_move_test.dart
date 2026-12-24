@@ -12,6 +12,8 @@ import 'package:assets/services/settings_service.dart';
 import 'package:assets/widgets/asset/asset_activity_page.dart';
 import 'package:assets/widgets/asset/asset_card.dart';
 import 'package:assets/widgets/asset/asset_category_sheet.dart';
+import 'package:assets/widgets/asset/asset_details.dart';
+import 'package:assets/widgets/asset/asset_movement_sheet.dart';
 import 'package:assets/widgets/asset/assets_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -160,6 +162,96 @@ void main() {
   });
 
   for (final width in [390.0, 1194.0]) {
+    testWidgets('asset actions and read-only details at width $width', (
+      tester,
+    ) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await load(tester, [
+        CashAccount(id: 'wallet', name: 'Travel wallet', balance: 120),
+        TimeDeposit(
+          id: 'deposit',
+          name: 'Fixed savings',
+          principal: 12800,
+          annualRate: 3.15,
+        ),
+        WealthProduct(id: 'wealth', name: 'Fund', shares: 123, nav: 1.25),
+      ]);
+
+      Future<void> showCard(String id, String category) async {
+        final card = find.byKey(ValueKey('asset_$id'));
+        if (card.evaluate().isEmpty) {
+          final heading = find.byKey(ValueKey('section_$category'));
+          await tester.ensureVisible(heading);
+          await tester.tap(heading);
+          await tester.pumpAndSettle();
+        }
+        await tester.ensureVisible(card);
+      }
+
+      await showCard('wallet', 'cash');
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const ValueKey('asset_wallet')),
+          matching: find.text('Travel wallet'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(AssetDetails), findsNothing);
+      expect(find.text(L10n.t('titleEditCash')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('asset-actions-wallet')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(L10n.t('assetEdit')));
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('titleEditCash')), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+
+      for (final (id, category, name, label) in [
+        ('deposit', 'timeDeposit', 'Fixed savings', 'depositMaturityAmount'),
+        ('wealth', 'wealthProduct', 'Fund', 'fieldNav'),
+      ]) {
+        await showCard(id, category);
+        await tester.tap(
+          find.descendant(
+            of: find.byKey(ValueKey('asset_$id')),
+            matching: find.text(name),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final details = find.byType(AssetDetails);
+        expect(tester.widget<AssetDetails>(details).embedded, width >= 840);
+        expect(
+          find.descendant(of: details, matching: find.text(L10n.t(label))),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: details, matching: find.byType(TextField)),
+          findsNothing,
+        );
+        final close = width >= 840
+            ? find.byType(BackButton)
+            : find.byIcon(Icons.close);
+        await tester.tap(find.descendant(of: details, matching: close));
+        await tester.pumpAndSettle();
+        expect(details, findsNothing);
+      }
+
+      await showCard('deposit', 'timeDeposit');
+      await tester.tap(find.byKey(const ValueKey('asset-movement-deposit')));
+      await tester.pumpAndSettle();
+      final movement = find.byType(AssetMovementSheet);
+      final close = width >= 840
+          ? find.byType(BackButton)
+          : find.byIcon(Icons.close);
+      await tester.tap(find.descendant(of: movement, matching: close));
+      await tester.pumpAndSettle();
+      expect(movement, findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await drainTestStorage(tester);
+    });
     testWidgets(
       'change category filters templates, cancels safely and saves at width $width',
       (tester) async {
@@ -179,7 +271,13 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          expect(find.byType(PopupMenuItem<Object>), findsOneWidget);
+          final items = tester.widgetList<PopupMenuItem<Object>>(
+            find.byType(PopupMenuItem<Object>),
+          );
+          expect(items.map((item) => (item.child as Text).data), [
+            L10n.t('assetEdit'),
+            L10n.t('assetCategoryMove'),
+          ]);
           await tester.tap(find.text(L10n.t('assetCategoryMove')));
           await tester.pumpAndSettle();
         }
@@ -342,14 +440,20 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('only deposits offer reminders when there are no other actions', (
+  testWidgets('only deposits offer reminders or rollover alongside editing', (
     tester,
   ) async {
     await load(tester, [
       WealthProduct(id: 'w'),
       TimeDeposit(id: 'future', startDate: DateTime.now()),
     ]);
-    expect(find.byType(AppPopupMenuButton<Object>), findsOneWidget);
+    expect(find.byType(AppPopupMenuButton<Object>), findsNWidgets(2));
+    await tester.tap(find.byKey(const ValueKey('asset-actions-w')));
+    await tester.pumpAndSettle();
+    expect(find.text(L10n.t('assetEdit')), findsOneWidget);
+    expect(find.text(L10n.t('reminderTitle')), findsNothing);
+    await tester.tapAt(const Offset(4, 4));
+    await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox.shrink());

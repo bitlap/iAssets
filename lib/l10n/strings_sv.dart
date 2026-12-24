@@ -885,6 +885,7 @@ const Map<String, String> stringsSv = {
   "iosFaceIDUsage": "Lås upp iAssets och skydda din finansiella information.",
   "feedbackOpenSource": "Detta är programvara med öppen källkod. Lämna förslag eller rapportera problem på GitHub.",
   "assetActions": "Åtgärder",
+  "assetEdit": "Redigera tillgång",
   "depositRollover": "Återinvestera kapital och ränta",
   "depositRolloverHint": "Det nya kapitalet är det uppskattade beloppet vid förfall. Kontrollera bankens faktiska belopp. Bekräftelsen ersätter den aktuella posten.",
   "assetSaveFailed":

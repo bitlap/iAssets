@@ -877,6 +877,7 @@ const Map<String, String> stringsAr = {
   "iosFaceIDUsage": "قم بفتح iAssets واحمي معلوماتك المالية.",
   "feedbackOpenSource": "هذا البرنامج مفتوح المصدر. يمكنك تقديم اقتراحات أو الإبلاغ عن مشكلات على GitHub.",
   "assetActions": "إجراءات",
+  "assetEdit": "تعديل الأصل",
   "depositRollover": "إعادة إيداع الأصل والفائدة",
   "depositRolloverHint": "يُملأ أصل المبلغ الجديد بإجمالي الاستحقاق التقديري. تحقق من مبلغ البنك الفعلي. سيستبدل التأكيد السجل الحالي.",
   "assetSaveFailed": "تعذر الحفظ. السجل الأصلي لم يتغير. حاول مجددًا.",

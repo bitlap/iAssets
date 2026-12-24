@@ -1,5 +1,5 @@
-• Ghi lại các khoản tăng, giảm số dư và chuyển giữa các tài khoản tài sản cùng loại tiền. Xem lại trong lịch sử thay đổi.
-• Chuyển giữa Tăng, Giảm và Chuyển để kiểm tra số tiền và ghi chú vẫn được giữ. Kiểm tra lịch thu nhập hiển thị 0 khoản chờ rà soát và xem giải thích về thời điểm sang ngày mới trong phần thay đổi trong ngày.
+• Kiểm tra mục Sửa tài sản đứng đầu menu thẻ. Chạm vào thẻ tiền gửi có kỳ hạn hoặc khoản đầu tư để xem chi tiết.
+• Vuốt sang trái hoặc phải trong biểu mẫu biến động tài sản. Kiểm tra số tiền và ghi chú vẫn được giữ, còn tab Tài sản vẫn được chọn.
 
 Cập nhật mọi thiết bị trước khi đồng bộ. Bản cũ không nhập được bản sao lưu định dạng 4 chứa dữ liệu tài khoản. Thử nâng cấp, iCloud và khôi phục giao dịch mua trên thiết bị thật. TestFlight không xác minh quyền của người dùng cũ trên bản chính thức.
 

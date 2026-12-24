@@ -877,6 +877,7 @@ const Map<String, String> stringsNl = {
   "iosFaceIDUsage": "Ontgrendel iAssets en bescherm uw financiële gegevens.",
   "feedbackOpenSource": "Deze software is opensource. Deel suggesties of meld problemen op GitHub.",
   "assetActions": "Acties",
+  "assetEdit": "Bezitting bewerken",
   "depositRollover": "Hoofdsom en rente herbeleggen",
   "depositRolloverHint": "De nieuwe hoofdsom is het geschatte eindbedrag. Controleer het werkelijke bankbedrag. Bevestigen vervangt de huidige registratie.",
   "assetSaveFailed": "Opslaan mislukt. De oorspronkelijke registratie is ongewijzigd. Probeer opnieuw.",

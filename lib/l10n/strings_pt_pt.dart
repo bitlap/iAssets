@@ -888,6 +888,7 @@ const Map<String, String> stringsPtPt = {
       "Desbloqueie iAssets e proteja as suas informações financeiras.",
   "feedbackOpenSource": "Este software é de código aberto. Envie sugestões ou comunique problemas no GitHub.",
   "assetActions": "Ações",
+  "assetEdit": "Editar ativo",
   "depositRollover": "Reaplicar capital e juros",
   "depositRolloverHint": "O novo capital usa o total estimado no vencimento. Confira o valor real do banco. A confirmação substitui o registo atual.",
   "assetSaveFailed": "Não foi possível guardar. O registo original não mudou. Tente novamente.",

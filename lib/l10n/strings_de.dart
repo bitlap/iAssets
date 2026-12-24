@@ -887,6 +887,7 @@ const Map<String, String> stringsDe = {
       "Schalten Sie iAssets frei und schützen Sie Ihre Finanzdaten.",
   "feedbackOpenSource": "Diese Software ist Open Source. Vorschläge und Fehlermeldungen sind auf GitHub willkommen.",
   "assetActions": "Aktionen",
+  "assetEdit": "Vermögenswert bearbeiten",
   "depositRollover": "Kapital und Zinsen wiederanlegen",
   "depositRolloverHint": "Als neues Kapital wird der geschätzte Fälligkeitsbetrag eingetragen. Prüfen Sie den Bankbetrag. Die Bestätigung ersetzt den aktuellen Eintrag.",
   "assetSaveFailed": "Speichern fehlgeschlagen. Der ursprüngliche Eintrag bleibt unverändert. Erneut versuchen.",

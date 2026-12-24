@@ -1,5 +1,5 @@
-• Zapisuj zwiększenia i zmniejszenia salda oraz przesunięcia między rachunkami aktywów w tej samej walucie. Sprawdzaj je w historii zmian.
-• Przełączaj między zwiększeniem, zmniejszeniem i przeniesieniem. Sprawdź, czy kwota i notatka pozostają wpisane, kalendarz pokazuje zero pozycji do sprawdzenia, a szczegóły zmiany dziennej wyjaśniają moment zmiany dnia.
+• Sprawdź, czy edycja jest pierwszą pozycją w menu karty aktywa. Dotknij lokaty lub inwestycji, aby zobaczyć szczegóły.
+• Przesuń palcem w lewo lub w prawo w formularzu ruchu aktywów. Sprawdź, czy kwota i notatka pozostają wpisane, a karta Aktywa jest nadal wybrana.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

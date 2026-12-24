@@ -1,5 +1,5 @@
-• Zaznamenávejte zvýšení a snížení zůstatků i přesuny mezi majetkovými účty ve stejné měně a kontrolujte je v historii změn.
-• Přepněte mezi zvýšením, snížením a převodem a ověřte, že částka i poznámka zůstanou vyplněné. Ověřte nulový počet příjmů ke kontrole a vysvětlení začátku dne v detailu denní změny.
+• Ověřte, že úprava je první položkou nabídky karty aktiva. Klepnutím na termínovaný vklad nebo investici zobrazte podrobnosti.
+• Přejeďte ve formuláři pro pohyb aktiv doleva nebo doprava. Částka i poznámka se mají zachovat a hlavní karta se nemá přepnout.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

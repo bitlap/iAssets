@@ -1,5 +1,5 @@
-• Registrera saldoökningar, saldominskningar och överföringar mellan tillgångskonton i samma valuta. Se dem i ändringshistoriken.
-• Växla mellan Öka, Minska och Överför och kontrollera att belopp och anteckning finns kvar. Kontrollera att inkomstkalendern visar noll poster att granska och läs när dygnet börjar under dagens förändring.
+• Kontrollera att redigering visas först i kortmenyn. Tryck på ett fasträntekonto eller en investering för att se detaljerna.
+• Svep åt vänster eller höger i formuläret för tillgångsrörelser. Kontrollera att belopp, anteckning och vald huvudflik behålls.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

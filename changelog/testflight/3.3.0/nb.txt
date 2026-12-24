@@ -1,5 +1,5 @@
-• Registrer økninger, reduksjoner og overføringer mellom aktivakontoer i samme valuta. Se dem i endringshistorikken.
-• Bytt mellom Øk, Reduser og Overfør, og sjekk at beløp og notat beholdes. Kontroller at inntektskalenderen viser null poster til kontroll, og les forklaringen av døgnskiftet under dagens endring.
+• Kontroller at redigering står først i menyen på eiendelskortet. Trykk på et fastrenteinnskudd eller en investering for å se detaljene.
+• Sveip til venstre eller høyre i skjemaet for eiendelsbevegelser. Kontroller at beløp, notat og valgt hovedfane beholdes.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

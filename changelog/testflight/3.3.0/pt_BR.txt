@@ -1,5 +1,5 @@
-• Registre aumentos e reduções de saldo e transferências entre contas de ativos na mesma moeda. Confira tudo no histórico de alterações.
-• Alterne entre Aumentar, Diminuir e Transferir e confira se o valor e a nota são mantidos. Verifique se o calendário mostra zero receitas a conferir e leia a explicação sobre a mudança de dia.
+• Confira se Editar ativo é a primeira opção do menu do cartão. Toque em um depósito a prazo ou investimento para ver os detalhes.
+• Deslize para a esquerda ou direita no formulário de movimentação. Verifique se o valor, a nota e a aba Ativos são mantidos.
 
 Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
 

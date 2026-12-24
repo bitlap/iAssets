@@ -883,6 +883,7 @@ const Map<String, String> stringsVi = {
   "iosFaceIDUsage": "Mở khóa iAssets và bảo vệ thông tin tài chính của bạn.",
   "feedbackOpenSource": "Đây là phần mềm mã nguồn mở. Bạn có thể gửi đề xuất hoặc báo cáo sự cố trên GitHub.",
   "assetActions": "Thao tác",
+  "assetEdit": "Sửa tài sản",
   "depositRollover": "Tái tục gốc và lãi",
   "depositRolloverHint": "Tiền gốc mới lấy tổng tiền đáo hạn ước tính. Hãy kiểm tra số tiền thực tế của ngân hàng. Xác nhận sẽ thay thế bản ghi hiện tại.",
   "assetSaveFailed":

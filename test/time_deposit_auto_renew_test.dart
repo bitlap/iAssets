@@ -351,7 +351,9 @@ void main() {
       await tester.tapAt(const Offset(4, 4));
       await tester.pumpAndSettle();
       for (final enabled in [true, false]) {
-        await tester.tap(find.byType(AssetCardFrame));
+        await tester.tap(find.byType(AppPopupMenuButton<Object>));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(L10n.t('assetEdit')));
         await tester.pumpAndSettle();
         expect(
           tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
@@ -541,7 +543,9 @@ void main() {
       final backup = '${storage.path}/backup.json';
       file.renameSync(backup);
       final blocker = Directory(file.path)..createSync();
-      await tester.tap(find.byType(AssetCardFrame));
+      await tester.tap(find.byType(AppPopupMenuButton<Object>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(L10n.t('assetEdit')));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.byType(SwitchListTile));
       await tester.tap(find.byType(SwitchListTile));

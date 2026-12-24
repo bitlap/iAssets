@@ -878,6 +878,7 @@ const Map<String, String> stringsBn = {
   "iosFaceIDUsage": "iAssets আনলক করুন এবং আপনার আর্থিক তথ্য রক্ষা করুন।",
   "feedbackOpenSource": "এটি ওপেন-সোর্স সফটওয়্যার। GitHub-এ পরামর্শ দিন বা সমস্যার রিপোর্ট করুন।",
   "assetActions": "পদক্ষেপ",
+  "assetEdit": "সম্পদ সম্পাদনা",
   "depositRollover": "মূলধন ও সুদ পুনরায় জমা",
   "depositRolloverHint": "নতুন মূলধনে আনুমানিক মেয়াদপূর্তির মোট টাকা দেওয়া আছে। ব্যাংকের প্রকৃত অঙ্ক যাচাই করুন। নিশ্চিত করলে বর্তমান রেকর্ড বদলে যাবে।",
   "assetSaveFailed":
