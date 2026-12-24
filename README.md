@@ -68,7 +68,16 @@ Beta previews with sample data. Select an image to enlarge it.
 | [GitHub Issues](https://github.com/bitlap/iAssets/issues) | Bug reports and feature requests |
 | [GitHub Discussions](https://github.com/bitlap/iAssets/discussions) | Questions, ideas and sharing experiences |
 | [Email](mailto:dreamylost@outlook.com) | Contact the developer at dreamylost@outlook.com |
-| WeChat | [Email the developer to request a group invitation](mailto:dreamylost@outlook.com?subject=iAssets%20WeChat%20group) |
+| [WeChat](docs/images/community/wechat-admin.jpg) | Scan to add the administrator, mention iAssets, and request a group invitation |
+
+<details>
+<summary>Show the administrator's WeChat QR code</summary>
+
+Add the administrator and mention **iAssets** to request a group invitation. Select the image to open the original.
+
+<a href="docs/images/community/wechat-admin.jpg"><img src="docs/images/community/wechat-admin.jpg" width="280" alt="WeChat contact QR code for the iAssets group administrator"></a>
+
+</details>
 
 ## Use and develop
 
