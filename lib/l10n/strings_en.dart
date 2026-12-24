@@ -922,6 +922,7 @@ const Map<String, String> stringsEn = {
   "iosFaceIDUsage": "Unlock iAssets and protect your financial information.",
   "feedbackOpenSource": "This is open-source software. Share suggestions or report issues on GitHub.",
   "assetActions": "Actions",
+  "assetEdit": "Edit asset",
   "depositRollover": "Reinvest principal and interest",
   "depositRolloverHint": "The new principal defaults to the estimated maturity total. Check the actual bank amount. Confirming replaces the current record.",
   "assetSaveFailed":

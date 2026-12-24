@@ -886,6 +886,7 @@ const Map<String, String> stringsCs = {
   "iosFaceIDUsage": "Odemkněte iAssets a chraňte své finanční informace.",
   "feedbackOpenSource": "Tento software má otevřený zdrojový kód. Návrhy a problémy můžete hlásit na GitHubu.",
   "assetActions": "Akce",
+  "assetEdit": "Upravit aktivum",
   "depositRollover": "Obnovit jistinu i úrok",
   "depositRolloverHint": "Nová jistina je odhadovaná částka při splatnosti. Ověřte skutečnou částku banky. Potvrzení nahradí aktuální záznam.",
   "assetSaveFailed":

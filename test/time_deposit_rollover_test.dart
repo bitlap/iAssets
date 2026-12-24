@@ -228,7 +228,8 @@ void main() {
               find.byWidgetPredicate((w) => w is PopupMenuItem<Object>),
             )
             .toList();
-        expect(actions, hasLength(3));
+        expect(actions, hasLength(4));
+        expect((actions.first.child as Text).data, L10n.t('assetEdit'));
         expect(find.text(L10n.t('reminderTitle')), findsOneWidget);
         expect(actions.every((action) => action.enabled), isTrue);
         expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
@@ -290,7 +291,7 @@ void main() {
     await settleStorage(tester);
     await openCardMenu(tester, 'cash');
     expect(find.text(L10n.t('depositRollover')), findsNothing);
-    expect(find.byType(PopupMenuItem<Object>), findsOneWidget);
+    expect(find.byType(PopupMenuItem<Object>), findsNWidgets(2));
     expect(find.text(L10n.t('assetCategoryMove')), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await drainTestStorage(tester);

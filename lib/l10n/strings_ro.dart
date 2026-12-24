@@ -879,6 +879,7 @@ const Map<String, String> stringsRo = {
       "Deblocați iAssets și protejați-vă informațiile financiare.",
   "feedbackOpenSource": "Acest software are codul sursă deschis. Trimite sugestii sau raportează probleme pe GitHub.",
   "assetActions": "Acțiuni",
+  "assetEdit": "Editează activul",
   "depositRollover": "Reînnoiește capitalul și dobânda",
   "depositRolloverHint": "Noul capital este totalul estimat la scadență. Verifică suma reală a băncii. Confirmarea înlocuiește înregistrarea curentă.",
   "assetSaveFailed": "Nu s-a putut salva. Înregistrarea inițială nu s-a schimbat. Încearcă din nou.",

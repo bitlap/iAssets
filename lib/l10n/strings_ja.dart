@@ -868,6 +868,7 @@ const Map<String, String> stringsJa = {
   "iosFaceIDUsage": "iAssets のロックを解除して、財務情報を保護します。",
   "feedbackOpenSource": "このソフトウェアはオープンソースです。ご提案や不具合の報告は GitHub で受け付けています。",
   "assetActions": "操作",
+  "assetEdit": "資産を編集",
   "depositRollover": "元利金を継続預入",
   "depositRolloverHint":
       "新元本には推定元利金が入ります。銀行の実際の満期金額を確認してください。確定すると現在の記録を置き換えます。",

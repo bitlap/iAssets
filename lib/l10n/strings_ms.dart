@@ -882,6 +882,7 @@ const Map<String, String> stringsMs = {
   "iosFaceIDUsage": "Buka kunci iAssets dan lindungi maklumat kewangan anda.",
   "feedbackOpenSource": "Perisian ini ialah sumber terbuka. Hantar cadangan atau laporkan masalah di GitHub.",
   "assetActions": "Tindakan",
+  "assetEdit": "Edit aset",
   "depositRollover": "Perbaharui prinsipal dan faedah",
   "depositRolloverHint": "Prinsipal baharu menggunakan anggaran jumlah matang. Semak amaun sebenar bank. Pengesahan menggantikan rekod semasa.",
   "assetSaveFailed":

@@ -884,6 +884,7 @@ const Map<String, String> stringsPl = {
   "iosFaceIDUsage": "Odblokuj iAssets i chroń swoje informacje finansowe.",
   "feedbackOpenSource": "To oprogramowanie jest otwartoźródłowe. Sugestie i problemy można zgłaszać na GitHub.",
   "assetActions": "Działania",
+  "assetEdit": "Edytuj aktywo",
   "depositRollover": "Odnów kapitał z odsetkami",
   "depositRolloverHint": "Nowy kapitał to szacowana kwota na koniec lokaty. Sprawdź faktyczną kwotę banku. Potwierdzenie zastąpi bieżący wpis.",
   "assetSaveFailed": "Nie udało się zapisać. Oryginalny wpis pozostał bez zmian. Spróbuj ponownie.",

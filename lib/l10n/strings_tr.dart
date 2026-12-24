@@ -884,6 +884,7 @@ const Map<String, String> stringsTr = {
       "iAssets'nin kilidini açın ve finansal bilgilerinizi koruyun.",
   "feedbackOpenSource": "Bu yazılım açık kaynaklıdır. GitHub üzerinden önerilerinizi paylaşabilir veya sorunları bildirebilirsiniz.",
   "assetActions": "İşlemler",
+  "assetEdit": "Varlığı düzenle",
   "depositRollover": "Anapara ve faizi yenile",
   "depositRolloverHint": "Yeni anapara tahmini vade sonu tutarıdır. Bankanın gerçek tutarını kontrol edin. Onay, mevcut kaydın yerini alır.",
   "assetSaveFailed": "Kaydedilemedi. İlk kayıt değişmedi. Yeniden deneyin.",

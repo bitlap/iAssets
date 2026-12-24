@@ -882,6 +882,7 @@ const Map<String, String> stringsHi = {
   "iosFaceIDUsage": "iAssets अनलॉक करें और अपनी वित्तीय जानकारी सुरक्षित रखें।",
   "feedbackOpenSource": "यह ओपन-सोर्स सॉफ़्टवेयर है। GitHub पर सुझाव दें या समस्याओं की रिपोर्ट करें।",
   "assetActions": "कार्रवाइयाँ",
+  "assetEdit": "एसेट संपादित करें",
   "depositRollover": "मूलधन और ब्याज फिर जमा करें",
   "depositRolloverHint": "नए मूलधन में अनुमानित परिपक्वता राशि भरी है। बैंक की वास्तविक राशि जाँचें। पुष्टि करने पर वर्तमान रिकॉर्ड बदल जाएगा।",
   "assetSaveFailed":

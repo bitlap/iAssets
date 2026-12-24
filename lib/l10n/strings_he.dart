@@ -879,6 +879,7 @@ const Map<String, String> stringsHe = {
   "feedbackOpenSource":
       "זוהי תוכנה בקוד פתוח. אפשר להציע הצעות או לדווח על בעיות ב-GitHub.",
   "assetActions": "פעולות",
+  "assetEdit": "עריכת נכס",
   "depositRollover": "חידוש הקרן והריבית",
   "depositRolloverHint": "הקרן החדשה היא הסכום המשוער לפדיון. בדקו את הסכום בפועל בבנק. האישור יחליף את הרשומה הנוכחית.",
   "assetSaveFailed": "השמירה נכשלה. הרשומה המקורית לא השתנתה. נסו שוב.",

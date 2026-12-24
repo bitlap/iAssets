@@ -1,5 +1,5 @@
-• Înregistrează creșterile și scăderile de sold și transferurile între conturi de active în aceeași monedă. Verifică-le în istoricul modificărilor.
-• Comutați între Majorare, Reducere și Transfer și verificați dacă suma și nota rămân completate. Verificați dacă în calendar apar zero venituri de verificat și citiți explicația despre schimbarea zilei.
+• Verificați dacă editarea este prima opțiune din meniul cardului. Atingeți un depozit la termen sau o investiție pentru a vedea detaliile.
+• Glisați la stânga sau la dreapta în formularul de mișcare a activelor. Verificați dacă suma, nota și fila activelor se păstrează.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

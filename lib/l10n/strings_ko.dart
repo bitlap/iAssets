@@ -867,6 +867,7 @@ const Map<String, String> stringsKo = {
   "iosFaceIDUsage": "iAssets를 잠금 해제하고 금융 정보를 보호하세요.",
   "feedbackOpenSource": "이 소프트웨어는 오픈 소스입니다. GitHub에서 제안하거나 문제를 신고해 주세요.",
   "assetActions": "작업",
+  "assetEdit": "자산 편집",
   "depositRollover": "원리금 재예치",
   "depositRolloverHint":
       "새 원금에는 예상 만기 금액이 입력됩니다. 은행의 실제 만기 금액을 확인해 주세요. 확인하면 현재 기록이 대체됩니다.",

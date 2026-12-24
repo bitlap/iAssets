@@ -881,6 +881,7 @@ const Map<String, String> stringsIt = {
       "Sblocca iAssets e proteggi le tue informazioni finanziarie.",
   "feedbackOpenSource": "Questo software è open source. Puoi inviare suggerimenti o segnalare problemi su GitHub.",
   "assetActions": "Azioni",
+  "assetEdit": "Modifica asset",
   "depositRollover": "Reinvesti capitale e interessi",
   "depositRolloverHint": "Il nuovo capitale usa il totale stimato alla scadenza. Verifica l’importo effettivo della banca. La conferma sostituisce la voce attuale.",
   "assetSaveFailed":

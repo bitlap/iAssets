@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/app_config.dart';
@@ -64,6 +65,7 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
       ? AssetMovementKind.increase
       : AssetMovementKind.transfer;
   bool _saving = false;
+  double? _swipeStartX;
   String? _saveError;
 
   List<AssetBase> get _accounts =>
@@ -91,6 +93,39 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
     _note.dispose();
     super.dispose();
   }
+
+  void _selectKind(AssetMovementKind kind) {
+    if (_saving || kind == _kind) return;
+    appSelectionFeedback();
+    setState(() {
+      _kind = kind;
+      _saveError = null;
+    });
+  }
+
+  void _finishModeSwipe(DragEndDetails details) {
+    final start = _swipeStartX;
+    _swipeStartX = null;
+    if (start == null) return;
+    final distance = details.globalPosition.dx - start;
+    if (distance.abs() < 36) return;
+    final forward =
+        (distance < 0) == (Directionality.of(context) == TextDirection.ltr);
+    final modes = AssetMovementKind.values;
+    final index = (_kind.index + (forward ? 1 : -1)).clamp(0, modes.length - 1);
+    _selectKind(modes[index]);
+  }
+
+  Widget _withModeSwipe(Widget child) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    dragStartBehavior: DragStartBehavior.down,
+    // 表单内的横划由这里处理，到第一项或最后一项也不翻动外层的应用分页。
+    onHorizontalDragStart: (details) =>
+        _swipeStartX = details.globalPosition.dx,
+    onHorizontalDragEnd: _finishModeSwipe,
+    onHorizontalDragCancel: () => _swipeStartX = null,
+    child: child,
+  );
 
   void _selectSource(String? id) {
     if (id == null) return;
@@ -269,17 +304,7 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppFormSpacing.inputField,
           children: [
-            _MovementModeTabs(
-              selected: _kind,
-              onSelected: (kind) {
-                if (kind == _kind) return;
-                appSelectionFeedback();
-                setState(() {
-                  _kind = kind;
-                  _saveError = null;
-                });
-              },
-            ),
+            _MovementModeTabs(selected: _kind, onSelected: _selectKind),
             if (!transferring)
               source
             else
@@ -327,18 +352,20 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
       ),
     );
     if (!widget.embedded) {
-      return PopScope(
-        canPop: !_saving,
-        child: AppFormSheet(
-          title: L10n.t('movementTitle'),
-          onClose: _saving ? null : widget.onClose,
-          child: body,
+      return _withModeSwipe(
+        PopScope(
+          canPop: !_saving,
+          child: AppFormSheet(
+            title: L10n.t('movementTitle'),
+            onClose: _saving ? null : widget.onClose,
+            child: body,
+          ),
         ),
       );
     }
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     final inset = FloatingBottomBar.contentInset(context);
-    return Material(
+    final panel = Material(
       color: AppColors.surface,
       child: Padding(
         padding: EdgeInsets.only(bottom: keyboard > inset ? keyboard : inset),
@@ -374,6 +401,7 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
         ),
       ),
     );
+    return _withModeSwipe(panel);
   }
 }
 

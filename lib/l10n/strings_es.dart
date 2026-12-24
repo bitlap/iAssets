@@ -883,6 +883,7 @@ const Map<String, String> stringsEs = {
   "iosFaceIDUsage": "Desbloquee iAssets y proteja su información financiera.",
   "feedbackOpenSource": "Este software es de código abierto. Puedes enviar sugerencias o informar de problemas en GitHub.",
   "assetActions": "Acciones",
+  "assetEdit": "Editar activo",
   "depositRollover": "Reinvertir capital e intereses",
   "depositRolloverHint": "El nuevo capital toma el total estimado al vencimiento. Comprueba el importe real del banco. Al confirmar se sustituye el registro actual.",
   "assetSaveFailed": "No se pudo guardar. El registro original no ha cambiado. Inténtalo de nuevo.",

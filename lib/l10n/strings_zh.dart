@@ -896,6 +896,7 @@ const Map<String, String> stringsZh = {
   "iosFaceIDUsage": "解锁 iAssets 并保护你的财务信息。",
   "feedbackOpenSource": "这是开源软件，欢迎在 GitHub 提交建议或报告问题。",
   "assetActions": "操作",
+  "assetEdit": "编辑资产",
   "depositRollover": "本息转存",
   "depositRolloverHint": "新本金默认填入估算本息，请按银行实际到期金额核对。确认后替换当前记录。",
   "assetSaveFailed": "保存失败，原记录未变，请重试。",

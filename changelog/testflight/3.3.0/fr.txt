@@ -1,5 +1,5 @@
-• Consignez les hausses et baisses de solde et les virements entre comptes d’actifs dans la même devise. Retrouvez-les dans l’historique des modifications.
-• Basculez entre Augmenter, Diminuer et Transférer. Vérifiez que le montant et la note sont conservés, que le calendrier affiche zéro revenu à vérifier et que le détail de la variation du jour indique l’heure du changement de jour.
+• Vérifiez que Modifier l’actif figure en premier dans le menu de la carte. Touchez un dépôt à terme ou un placement pour afficher ses détails.
+• Balayez le formulaire de mouvement vers la gauche ou la droite. Vérifiez que le montant, la note et l’onglet Actifs sont conservés.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

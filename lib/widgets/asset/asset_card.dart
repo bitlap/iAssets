@@ -22,7 +22,7 @@ class AssetCardFrame extends StatelessWidget {
   final bool selected;
   final Color? detailColor;
   final Color? categoryColor;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Widget? leading;
   final Widget? trailing;
 
@@ -40,7 +40,7 @@ class AssetCardFrame extends StatelessWidget {
     this.selected = false,
     this.detailColor,
     this.categoryColor,
-    required this.onTap,
+    this.onTap,
     this.leading,
     this.trailing,
   });

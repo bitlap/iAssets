@@ -886,6 +886,7 @@ const Map<String, String> stringsDa = {
   "iosFaceIDUsage": "Lås op for iAssets og beskyt dine økonomiske oplysninger.",
   "feedbackOpenSource": "Denne software er open source. Send forslag eller rapportér problemer på GitHub.",
   "assetActions": "Handlinger",
+  "assetEdit": "Rediger aktiv",
   "depositRollover": "Genindsæt kapital og renter",
   "depositRolloverHint": "Den nye hovedstol er det anslåede beløb ved udløb. Kontroller bankens faktiske beløb. Bekræftelse erstatter den aktuelle post.",
   "assetSaveFailed":
