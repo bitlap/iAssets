@@ -1,5 +1,5 @@
-• Kontrollera att redigering visas först i kortmenyn. Tryck på ett fasträntekonto eller en investering för att se detaljerna.
-• Svep i formuläret för tillgångsrörelser. Kontrollera att markeringen följer fingret och faller på plats utan vibration. Belopp, anteckning och vald huvudflik ska finnas kvar.
+• Öppna vinst och förlust under aktier. Svep för att inkludera eller exkludera utdelningar och kontrollera belopp och procent per konto.
+• Granska total utdelning och direktavkastning för de senaste 12 månaderna.
 
 Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
 

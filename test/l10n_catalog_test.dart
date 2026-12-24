@@ -398,6 +398,8 @@ void main() {
                     holdingDividends: HoldingDividends(
                       items: [
                         HoldingDividendItem(
+                          marketValue: 100,
+                          trailingReceived: 10,
                           stock: stock(),
                           byCurrency: const {
                             'CNY': (original: 864197.46, converted: 123456.78),

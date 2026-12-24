@@ -1,5 +1,5 @@
-• Periksa bahwa Edit aset berada di urutan pertama pada menu kartu. Ketuk deposito berjangka atau investasi untuk membuka detailnya.
-• Geser pada formulir pergerakan aset. Pastikan penanda mengikuti jari lalu berhenti tanpa getaran. Jumlah, catatan, dan tab Aset harus tetap sama.
+• Buka laba rugi saham. Geser untuk menyertakan atau mengecualikan dividen dan periksa jumlah serta persentase tiap akun.
+• Periksa total dividen dan imbal hasil 12 bulan terakhir.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

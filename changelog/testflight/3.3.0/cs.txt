@@ -1,5 +1,5 @@
-• Ověřte, že úprava je první položkou nabídky karty aktiva. Klepnutím na termínovaný vklad nebo investici zobrazte podrobnosti.
-• Přejeďte ve formuláři pohybu aktiv. Ověřte, že zvýraznění sleduje prst a po uvolnění se bez vibrací usadí. Částka, poznámka a hlavní karta mají zůstat stejné.
+• V akciích otevřete zisk a ztrátu. Přejetím přepněte dividendy a zkontrolujte částku i procento každého účtu.
+• Ověřte celkové dividendy a výnos za 12 měsíců.
 
 Před synchronizací aktualizujte všechna zařízení. Starší verze nenačtou zálohy ve formátu 4 s údaji o účtech. Na zařízení otestujte aktualizaci, iCloud a obnovení nákupů. TestFlight neověří nároky dřívějších uživatelů v produkční verzi.
 

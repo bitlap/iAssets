@@ -220,6 +220,7 @@ void main() {
           if (key == 'sectionFee') {
             expect(find.byType(AppNumberField), findsOneWidget);
           } else {
+            expect(find.text(L10n.t('sortByProfit')), findsNothing);
             expect(find.byType(ChoiceChip), findsNWidgets(2));
             final ascending = find.widgetWithText(
               ChoiceChip,

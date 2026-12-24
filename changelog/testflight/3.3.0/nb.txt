@@ -1,5 +1,5 @@
-• Kontroller at redigering står først i menyen på eiendelskortet. Trykk på et fastrenteinnskudd eller en investering for å se detaljene.
-• Sveip i skjemaet for eiendelsbevegelser. Sjekk at markeringen følger fingeren og faller på plass uten vibrasjon. Beløp, notat og valgt hovedfane skal beholdes.
+• Åpne gevinst og tap under aksjer. Sveip mellom visningene med og uten utbytte og kontroller beløp og prosent per konto.
+• Sjekk samlet utbytte og direkteavkastning for de siste 12 månedene.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

@@ -1,5 +1,5 @@
-• Semak bahawa Edit aset ialah pilihan pertama dalam menu kad. Ketik deposit tetap atau pelaburan untuk melihat butirannya.
-• Leret dalam borang pergerakan aset. Pastikan penanda mengikut jari dan berhenti tanpa getaran. Amaun, nota dan tab Aset perlu dikekalkan.
+• Buka untung rugi saham. Leret untuk memasukkan atau mengecualikan dividen dan semak amaun serta peratusan setiap akaun.
+• Semak jumlah dividen dan hasil dividen 12 bulan terakhir.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

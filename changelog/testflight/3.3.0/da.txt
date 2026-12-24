@@ -1,5 +1,5 @@
-• Kontrollér, at Rediger er første punkt i aktivkortets menu. Tryk på et tidsindskud eller en investering for at se detaljerne.
-• Stryg i formularen til aktivbevægelser. Kontrollér, at markeringen følger fingeren og falder på plads uden vibration, og at beløb, note og hovedfane bevares.
+• Åbn gevinst og tab under aktier. Stryg for at medtage eller udelade udbytte, og tjek beløb og procent pr. konto.
+• Kontrollér samlet udbytte og de seneste 12 måneders udbytteafkast.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

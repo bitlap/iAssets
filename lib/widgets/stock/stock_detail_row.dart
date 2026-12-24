@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../models/stock_model.dart';
 import '../../utils/market_util.dart';
+import '../common/app_borders.dart';
+import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import 'stock_card_identity.dart';
 import 'trading_account.dart';
@@ -10,12 +12,14 @@ import 'trading_account.dart';
 class StockDetailRow extends StatelessWidget {
   final StockModel stock;
   final Widget trailing;
+  final bool accountFirst;
   final int? accountCount;
   const StockDetailRow({
     super.key,
     required this.stock,
     this.accountCount,
     required this.trailing,
+    this.accountFirst = false,
   });
 
   static Widget icon(StockModel stock) => StockCardIdentity.logo(stock);
@@ -34,7 +38,9 @@ class StockDetailRow extends StatelessWidget {
               title: accountCount == null
                   ? stock.companyName
                   : '${stock.companyName} ($accountCount)',
-              subtitle: accountCount == null
+              subtitle: accountFirst
+                  ? '${stock.symbol} · ${accountName(stock.institutionId)} · ${MarketUtil.marketLabel(stock.marketType)}'
+                  : accountCount == null
                   ? withAccount(market, stock)
                   : market,
             ),
@@ -49,4 +55,28 @@ class StockDetailRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 与交易记录、股息记录弹窗共用卡片外观、列表留白和跟随列表的说明。
+class HoldingStockCard extends StatelessWidget {
+  const HoldingStockCard({
+    super.key,
+    required this.stock,
+    required this.trailing,
+  });
+
+  final StockModel stock;
+  final Widget trailing;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: AppLayout.listItemGap),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
+      border: Border.all(color: AppColors.border, width: AppBorders.width),
+    ),
+    child: StockDetailRow(stock: stock, trailing: trailing, accountFirst: true),
+  );
 }

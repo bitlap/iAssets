@@ -189,6 +189,65 @@ void main() {
       expect(result.holdingDividends.percentOf(result.totalMarketValue), 7.5);
     });
 
+    test('部分减仓后，弹窗个股按净投入计算，顶部汇总沿用有效投入', () {
+      final result = StockCalculator.calculateAssetSummary(
+        [stock(shares: 5, price: 12, profit: 20)],
+        {
+          'TEST': [
+            trade(),
+            trade(type: StockConfig.opSellType, price: 12, shares: 5),
+          ],
+        },
+        {
+          'TEST': [dividend()],
+        },
+        'USD',
+      );
+      final item = result.holdingProfits.single.values;
+      expect(item.amount(false), 20);
+      expect(item.percent(false), 50);
+      expect(item.amount(true), 29);
+      expect(item.percent(true), 72.5);
+      expect(result.holdingInvestment, 100);
+      expect(result.totalProfitPercent, 20);
+    });
+
+    test('市值股息率按本轮近12个月税后到账计算，组合分母包含无股息的持仓', () {
+      final now = DateTime.now();
+      final cutoff = DateTime(now.year - 1, now.month, now.day);
+      final first = stock(symbol: 'AAA', value: 200).openIn('FUTU');
+      final second = stock(symbol: 'AAA', value: 300).openIn('IBKR');
+      final summary = StockCalculator.calculateAssetSummary(
+        [first, second, stock(symbol: 'BBB', value: 500)],
+        {},
+        {
+          first.positionKey: [
+            dividend(date: cutoff.subtract(const Duration(days: 1))),
+            dividend(date: cutoff),
+            dividend(date: now.add(const Duration(days: 1))),
+          ],
+          second.positionKey: [
+            DividendRecord(
+              date: now,
+              amount: 1,
+              shares: 100,
+              currency: 'HKD',
+              receivedAmount: 48,
+            ),
+          ],
+        },
+        'USD',
+      );
+      final income = summary.holdingDividends;
+      expect(income.total, 24);
+      expect(income.items.first.marketYield, 4.5);
+      expect(income.items.last.marketYield, 2);
+      expect(income.marketYield(summary.totalMarketValue), 1.5);
+      expect(income.percentOf(summary.totalMarketValue), 2.4);
+      expect(income.marketYield(0), 0);
+      expect(income.marketYield(double.nan), isNaN);
+    });
+
     test('持仓股息按派息币种换算，优先用实收额，排除未来派息和清仓记录', () {
       final result = StockCalculator.calculateAssetSummary(
         [stock(), stock(symbol: 'B'), stock(symbol: 'C', shares: 0)],
@@ -507,24 +566,21 @@ void main() {
         'B',
       );
     });
-    test(
-      'equal converted profits use converted market value to break ties',
-      () {
-        final source = [
-          stock(symbol: 'HK', currency: 'HKD', profit: 80, price: 80),
-          stock(symbol: 'US', profit: 10, price: 20),
-        ];
-        expect(
-          StockCalculator.sortStocks(
-            source,
-            'profit',
-            false,
-            'USD',
-          ).map((s) => s.symbol),
-          ['US', 'HK'],
-        );
-      },
-    );
+    test('legacy profit sorting falls back to converted market value', () {
+      final source = [
+        stock(symbol: 'HK', currency: 'HKD', profit: 160, price: 80),
+        stock(symbol: 'US', profit: 10, price: 20),
+      ];
+      expect(
+        StockCalculator.sortStocks(
+          source,
+          'profit',
+          false,
+          'USD',
+        ).map((s) => s.symbol),
+        ['US', 'HK'],
+      );
+    });
     test('name sorting supports both directions', () {
       final source = [stock(symbol: 'B'), stock(symbol: 'A')];
       expect(

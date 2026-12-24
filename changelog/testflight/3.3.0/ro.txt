@@ -1,5 +1,5 @@
-• Verificați dacă editarea este prima opțiune din meniul cardului. Atingeți un depozit la termen sau o investiție pentru a vedea detaliile.
-• Glisați în formularul de mișcare a activelor. Verificați dacă selectorul urmărește degetul și se fixează fără vibrații, iar suma, nota și fila activelor rămân neschimbate.
+• În Acțiuni, deschideți profitul și pierderea. Glisați pentru a include sau exclude dividendele.
+• Verificați sumele și procentele fiecărui cont, dividendele totale și randamentul pe 12 luni.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

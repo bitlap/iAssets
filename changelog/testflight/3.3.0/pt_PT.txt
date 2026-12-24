@@ -1,5 +1,5 @@
-• Confirme se Editar ativo é a primeira opção no menu do cartão. Toque num depósito a prazo ou investimento para ver os detalhes.
-• Deslize no formulário de movimento. Confirme que o seletor acompanha o dedo e encaixa sem vibração. O montante, a nota e o separador de ativos devem manter-se.
+• Abra os ganhos e perdas em Ações. Deslize para incluir ou excluir dividendos e confirme os montantes e percentagens por conta.
+• Verifique os dividendos totais e a rendibilidade dos últimos 12 meses.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 
