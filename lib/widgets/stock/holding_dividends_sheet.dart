@@ -5,7 +5,6 @@ import '../../l10n/l10n.dart';
 import '../../models/calculator_models.dart';
 import '../../utils/currency_util.dart';
 import '../common/action_sheet.dart';
-import '../common/app_borders.dart';
 import '../common/app_colors.dart';
 import '../common/app_ui.dart';
 import '../common/form_sheet.dart';
@@ -13,94 +12,102 @@ import '../common/sensitive_text.dart';
 import '../records/record_empty_state.dart';
 import '../records/record_list.dart';
 import 'stock_detail_row.dart';
-import '../../utils/dividend_groups.dart';
+import 'holding_summary_row.dart';
 
-/// 持仓股息弹窗只汇总，不再按账户拆分：同一只股票各账户的原币与折算值
-/// 直接相加，行内不再列出账户名或提供展开入口。
+/// 每笔持仓对应一个账户。只排序副本，保留账户内各派息币种的原币与折算值。
 Future<void> showHoldingDividendsSheet(
   BuildContext context, {
   required HoldingDividends dividends,
   required String currency,
+  required double marketValue,
 }) {
-  final groups = HoldingDividendGroup.from(dividends);
-  Widget amounts(HoldingDividendGroup group) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.end,
-    spacing: AppLayout.listItemGap,
-    children: [
-      for (final entry in group.amounts.entries)
-        _DividendAmount(
-          currency: entry.key,
-          displayCurrency: currency,
-          amounts: entry.value,
-        ),
-    ],
+  final items = dividends.items.toList()
+    ..sort((a, b) {
+      final x = a.amount, y = b.amount;
+      if (x.isFinite != y.isFinite) return x.isFinite ? -1 : 1;
+      final order = y.compareTo(x);
+      return order != 0
+          ? order
+          : a.stock.positionKey.compareTo(b.stock.positionKey);
+    });
+  final summary = HoldingSummaryRow(
+    marketValue: marketValue,
+    currency: currency,
+    amountLabel: StockConfig.recordsDivLabel,
+    amount: CurrencyUtil.formatMoney(dividends.total, currency, compact: true),
+    rateLabel: L10n.t('holdingMarketYield'),
+    rate: _percent(dividends.marketYield(marketValue)),
+    color: AppColors.warningText,
   );
   return showAppBottomSheet<void>(
     context: context,
-    builder: (context) => _HoldingDividendsSheet(
-      groups: groups,
-      currency: currency,
-      amounts: amounts,
-    ),
-  );
-}
-
-class _HoldingDividendsSheet extends StatelessWidget {
-  const _HoldingDividendsSheet({
-    required this.groups,
-    required this.currency,
-    required this.amounts,
-  });
-
-  final List<HoldingDividendGroup> groups;
-  final String currency;
-  final Widget Function(HoldingDividendGroup) amounts;
-
-  @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(
-      maxHeight: MediaQuery.sizeOf(context).height * .85,
-    ),
-    child: AppFormSheet(
-      title: StockConfig.assetTotalDividends,
-      onClose: () => Navigator.pop(context),
-      child: groups.isEmpty
-          ? RecordEmptyState(
-              icon: Icons.payments_outlined,
-              title: L10n.t('dividendOverviewEmpty'),
-            )
-          : RecordList(
-              itemCount: groups.length,
-              note: StockConfig.assetTotalDividendsHelp,
-              itemBuilder: (context, index) => _HoldingDividendCard(
-                group: groups[index],
-                amounts: amounts(groups[index]),
+    builder: (context) => ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * .85,
+      ),
+      child: AppFormSheet(
+        title: StockConfig.assetTotalDividends,
+        onClose: () => Navigator.pop(context),
+        child: items.isEmpty
+            ? SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        12,
+                        AppLayout.sectionGap,
+                        12,
+                        0,
+                      ),
+                      child: summary,
+                    ),
+                    RecordEmptyState(
+                      icon: Icons.payments_outlined,
+                      title: L10n.t('dividendOverviewEmpty'),
+                    ),
+                  ],
+                ),
+              )
+            : RecordList(
+                itemCount: items.length + 1,
+                note: StockConfig.assetTotalDividendsHelp,
+                itemBuilder: (context, index) {
+                  if (index == 0) return summary;
+                  final item = items[index - 1];
+                  return HoldingStockCard(
+                    stock: item.stock,
+                    trailing: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      spacing: AppLayout.listItemGap,
+                      children: [
+                        for (final entry in item.byCurrency.entries)
+                          _DividendAmount(
+                            currency: entry.key,
+                            displayCurrency: currency,
+                            amounts: entry.value,
+                          ),
+                        SensitiveText(
+                          _percent(item.marketYield),
+                          fitWidth: true,
+                          textAlign: TextAlign.end,
+                          style: TextStyles.caption.copyWith(
+                            color: AppColors.warningText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
-            ),
+      ),
     ),
   );
 }
 
-/// 与交易记录、股息记录弹窗共用卡片外观、列表留白和跟随列表的说明。
-class _HoldingDividendCard extends StatelessWidget {
-  const _HoldingDividendCard({required this.group, required this.amounts});
-
-  final HoldingDividendGroup group;
-  final Widget amounts;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.only(bottom: AppLayout.listItemGap),
-    padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-      border: Border.all(color: AppColors.border, width: AppBorders.width),
-    ),
-    child: StockDetailRow(stock: group.stock, trailing: amounts),
-  );
-}
+String _percent(double value) =>
+    value.isFinite ? '${CurrencyUtil.formatDecimal(value)}%' : '—';
 
 class _DividendAmount extends StatelessWidget {
   const _DividendAmount({
@@ -133,6 +140,7 @@ class _DividendAmount extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
+      spacing: AppLayout.listItemGap,
       children: [
         line(
           CurrencyUtil.formatMoney(amounts.original, currency),

@@ -199,8 +199,8 @@ void main() {
           ),
         );
         expect(
-          rtl ? holding.right : holding.left,
-          closeTo(rtl ? header.right : header.left, .1),
+          rtl ? holding.left : holding.right,
+          closeTo(rtl ? header.left : header.right, .1),
           reason: reason,
         );
         expect(

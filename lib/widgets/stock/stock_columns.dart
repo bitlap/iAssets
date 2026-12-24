@@ -7,31 +7,17 @@ class StockColumns extends StatelessWidget {
 
   final Widget name;
   final Widget holdings;
-  final Widget profit;
 
-  const StockColumns({
-    super.key,
-    required this.name,
-    required this.holdings,
-    required this.profit,
-  });
+  const StockColumns({super.key, required this.name, required this.holdings});
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final remaining = constraints.maxWidth - logoWidth - logoGap;
-        return Row(
-          children: [
-            SizedBox(
-              width: logoWidth + logoGap + remaining * 2 / 5,
-              child: name,
-            ),
-            SizedBox(width: remaining * 2 / 5, child: holdings),
-            Expanded(child: profit),
-          ],
-        );
-      },
+    return Row(
+      children: [
+        Expanded(flex: 3, child: name),
+        const SizedBox(width: 8),
+        Expanded(flex: 2, child: holdings),
+      ],
     );
   }
 }

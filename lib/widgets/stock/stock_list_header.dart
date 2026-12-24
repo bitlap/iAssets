@@ -123,45 +123,22 @@ class StockListHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              holdings: AppTapSurface(
-                minimumSize: const Size(44, 0),
-                onTap: () => onColumnTap('holdings'),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        StockConfig.homeHoldingHeader,
-                        style: TextStyles.subtitleRegular.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                      SortIndicator(
-                        isActive: sortColumn == 'holdings',
-                        isAscending: sortAscending,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              profit: FittedBox(
+              holdings: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerEnd,
                 child: AppTapSurface(
                   minimumSize: const Size(44, 0),
-                  onTap: () => onColumnTap('profit'),
+                  onTap: () => onColumnTap('holdings'),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       SortIndicator(
-                        isActive: sortColumn == 'profit',
+                        isActive: sortColumn == 'holdings',
                         isAscending: sortAscending,
                       ),
                       Text(
-                        StockConfig.homeProfitHeader,
+                        StockConfig.homeHoldingHeader,
                         style: TextStyles.body13.copyWith(
                           fontWeight: FontWeight.w600,
                           color: AppColors.textSecondary,

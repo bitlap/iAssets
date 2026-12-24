@@ -1,5 +1,5 @@
-• Kart menüsünde Varlığı düzenle seçeneğinin ilk sırada olduğunu kontrol edin. Ayrıntılar için vadeli mevduat veya yatırım kartına dokunun.
-• Varlık hareketi formunda kaydırın. Seçim göstergesinin parmağınızı izlediğini ve titreşimsiz şekilde yerine oturduğunu kontrol edin. Tutar, not ve Varlıklar sekmesi korunmalı.
+• Hisselerde kâr ve zararı açın. Temettüleri dahil etmek veya çıkarmak için kaydırın.
+• Her hesabın tutarını ve yüzdesini, toplam temettüyü ve son 12 aylık temettü verimini kontrol edin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

@@ -1,5 +1,5 @@
-• Sprawdź, czy edycja jest pierwszą pozycją w menu karty aktywa. Dotknij lokaty lub inwestycji, aby zobaczyć szczegóły.
-• Przesuń palcem w formularzu ruchu aktywów. Sprawdź, czy wskaźnik podąża za palcem i zatrzymuje się bez wibracji. Kwota, notatka i wybrana karta muszą pozostać bez zmian.
+• W akcjach otwórz zysk i stratę. Przesuń, aby uwzględnić lub wykluczyć dywidendy.
+• Sprawdź kwoty i procenty na każdym rachunku, sumę dywidend i stopę dywidendy za 12 miesięcy.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

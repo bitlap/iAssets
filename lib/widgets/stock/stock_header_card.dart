@@ -18,6 +18,7 @@ import '../common/portfolio_summary_content.dart';
 import '../common/sensitive_text.dart';
 import '../../services/privacy_service.dart';
 import 'holding_dividends_sheet.dart';
+import 'holding_profit_sheet.dart';
 import 'stock_style.dart';
 import '../common/summary_metric.dart';
 
@@ -31,6 +32,8 @@ class StockHeaderCard extends StatefulWidget {
   final double totalCost;
   final double totalProfit;
   final double totalRealizedPL;
+  final List<HoldingProfitItem> holdingProfits;
+  final double holdingInvestment;
   final double totalProfitPercent;
   final TodayProfitSeries? todaySeries;
   final VoidCallback? onResetToday;
@@ -51,6 +54,8 @@ class StockHeaderCard extends StatefulWidget {
     required this.totalCost,
     required this.totalProfit,
     required this.totalRealizedPL,
+    this.holdingProfits = const [],
+    this.holdingInvestment = 0,
     required this.totalProfitPercent,
     this.todaySeries,
     this.onResetToday,
@@ -66,6 +71,13 @@ class StockHeaderCard extends StatefulWidget {
 }
 
 class _StockHeaderCardState extends State<StockHeaderCard> {
+  bool _includeDividends = true;
+  HoldingProfit get _profit => HoldingProfit(
+    widget.totalProfit,
+    widget.holdingInvestment,
+    widget.holdingDividends.total,
+  );
+
   @override
   Widget build(BuildContext context) {
     return SummaryCardFrame(
@@ -134,6 +146,11 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
           ? shortLabel
           : fullLabel;
       final dividends = widget.holdingDividends;
+      final profit = _profit;
+      final amount = profit.amount(_includeDividends);
+      final rate = _includeDividends && profit.dividends != 0
+          ? profit.percent(true)
+          : widget.totalProfitPercent;
       final percentage = dividends.percentOf(widget.totalMarketValue);
       return IntrinsicHeight(
         child: Row(
@@ -143,11 +160,10 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
             _metric(
               label: profitLabel,
               icon: Icons.trending_up,
-              color: ProfitUtil.colorOf(widget.totalProfit),
-              amount: ProfitUtil.amount(widget.totalProfit),
-              percent: ProfitUtil.percent(widget.totalProfitPercent),
-              help: StockConfig.assetTotalProfitHelp,
-              onTap: _showProfitHelpDialog,
+              color: ProfitUtil.colorOf(amount),
+              amount: ProfitUtil.amount(amount),
+              percent: ProfitUtil.percent(rate),
+              onTap: _showHoldingProfit,
             ),
             _metric(
               label: StockConfig.assetTodayProfit,
@@ -169,6 +185,7 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
               onTap: () => showHoldingDividendsSheet(
                 context,
                 dividends: dividends,
+                marketValue: widget.totalMarketValue,
                 currency: widget.selectedCurrency,
               ),
             ),
@@ -244,47 +261,17 @@ class _StockHeaderCardState extends State<StockHeaderCard> {
     );
   }
 
-  void _showProfitHelpDialog() {
-    _helpDialogFrame(
-      title: StockConfig.assetTotalProfit,
-      icon: Icons.trending_up,
-      iconColor: ProfitUtil.colorOf(widget.totalProfit),
-      children: [
-        Text(
-          StockConfig.assetTotalProfitHelp,
-          style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-        ),
-        const SizedBox(height: 8),
-        _helpLine(
-          StockConfig.assetCostDetailLabel,
-          CurrencyUtil.formatCompact(widget.totalCost),
-        ),
-      ],
-    );
-  }
-
-  Widget _helpLine(String label, String value, [Color? valueColor]) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Flexible(
-          child: Text(
-            label,
-            style: TextStyles.body13.copyWith(color: AppColors.textSecondary),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Flexible(
-          child: SensitiveText(
-            value,
-            fitWidth: true,
-            textAlign: TextAlign.end,
-            style: TextStyles.valueMedium.copyWith(
-              color: valueColor ?? AppColors.textPrimary,
-            ),
-          ),
-        ),
-      ],
+  void _showHoldingProfit() {
+    showHoldingProfitSheet(
+      context,
+      currency: widget.selectedCurrency,
+      positions: widget.holdingProfits,
+      total: _profit,
+      marketValue: widget.totalMarketValue,
+      included: _includeDividends,
+      onChanged: (value) {
+        if (mounted) setState(() => _includeDividends = value);
+      },
     );
   }
 

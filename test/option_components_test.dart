@@ -1,5 +1,6 @@
 import 'package:assets/widgets/common/app_choice_chip.dart';
 import 'package:assets/widgets/common/app_colors.dart';
+import 'package:assets/widgets/common/app_glass.dart';
 import 'package:assets/widgets/common/app_option_tile.dart';
 import 'package:assets/widgets/common/app_theme.dart';
 import 'package:assets/widgets/common/dialog_utils.dart';
@@ -64,6 +65,15 @@ void main() {
       final selected = tester.widget<ChoiceChip>(
         find.byKey(const ValueKey('selected')),
       );
+      expect(
+        find.ancestor(
+          of: find.byType(ChoiceChip),
+          matching: find.byType(AppGlass),
+        ),
+        findsNothing,
+      );
+      expect(selected.materialTapTargetSize, MaterialTapTargetSize.padded);
+      expect(selected.side!.color, selected.selectedColor);
       expect(selected.selectedColor, AppColors.primaryButton);
       expect(selected.labelStyle!.color, AppColors.onAccent);
       expect(

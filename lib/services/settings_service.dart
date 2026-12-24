@@ -199,7 +199,8 @@ class SettingsService {
   /// 读取股票排序列，默认 'holdings'
   static Future<String> getSortColumn() async {
     final settings = await _load();
-    return settings[keySortColumn] as String? ?? 'holdings';
+    // 旧版备份或同步设置中的盈亏排序回退到持仓，不改写原始备份。
+    return settings[keySortColumn] == 'name' ? 'name' : 'holdings';
   }
 
   /// 保存股票排序列

@@ -489,7 +489,7 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
       : null;
 
   // 排序状态
-  String _sortColumn = 'holdings'; // 排序字段：name（代码）、holdings（持仓价值）、profit（盈亏）。
+  String _sortColumn = 'holdings'; // 排序字段：name（代码）、holdings（持仓价值）。
   bool _sortAscending = false;
   // 市场筛选
   String? _filterMarket;
@@ -1930,6 +1930,8 @@ class StockPortfolioPageState extends State<StockPortfolioPage>
                   totalCost: summary.totalCost,
                   totalProfit: summary.totalProfit,
                   totalRealizedPL: summary.totalRealizedPL,
+                  holdingProfits: summary.holdingProfits,
+                  holdingInvestment: summary.holdingInvestment,
                   totalProfitPercent: summary.totalProfitPercent,
                   todaySeries: _demo != null
                       ? null

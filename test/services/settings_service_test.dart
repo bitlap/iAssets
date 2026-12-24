@@ -26,6 +26,14 @@ void main() {
     expect(await SettingsService.getSyncSettings(), isTrue);
   });
 
+  test('旧版按盈亏排序回退到持仓并保留升序', () async {
+    await SettingsService.setSortColumn('profit');
+    await SettingsService.setSortAscending(true);
+    await SettingsService.reload();
+    expect(await SettingsService.getSortColumn(), 'holdings');
+    expect(await SettingsService.getSortAscending(), isTrue);
+  });
+
   test(
     'retired closed-position setting is removed locally and on import',
     () async {

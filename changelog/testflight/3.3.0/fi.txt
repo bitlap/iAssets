@@ -1,5 +1,5 @@
-• Tarkista, että muokkaus on omaisuuskortin valikon ensimmäinen vaihtoehto. Avaa määräaikaistalletuksen tai sijoituksen tiedot napauttamalla.
-• Pyyhkäise omaisuuserän muutoslomakkeella. Tarkista, että valitsin seuraa sormea ja asettuu ilman värinää. Summan, muistiinpanon ja päävälilehden tulee säilyä.
+• Avaa osakkeiden voitot ja tappiot. Vaihda pyyhkäisemällä näkymää osingoilla ja ilman.
+• Tarkista tilikohtaiset summat ja prosentit sekä osinkojen yhteismäärä ja 12 kuukauden osinkotuotto.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

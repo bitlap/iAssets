@@ -304,14 +304,18 @@ void main() {
           ),
         ),
       );
-      final headerLeft = tester
-          .getTopLeft(find.text(StockConfig.homeHoldingHeader))
+      final headerRight = tester
+          .getTopRight(find.text(StockConfig.homeHoldingHeader))
           .dx;
-      expect(tester.getTopLeft(find.text('2股')).dx, closeTo(headerLeft, .01));
+      expect(tester.getTopRight(find.text('2股')).dx, closeTo(headerRight, .1));
       expect(
-        tester.getTopLeft(find.text('336.91')).dx,
-        closeTo(headerLeft, .01),
+        tester.getTopRight(find.text('0.00%')).dx,
+        closeTo(headerRight, .1),
       );
+      expect(find.text(StockConfig.homeProfitHeader), findsNothing);
+      expect(find.text('-23.17'), findsNothing);
+      expect(find.text('-3.32%'), findsNothing);
+      expect(find.text('336.91'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

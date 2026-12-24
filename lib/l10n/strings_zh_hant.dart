@@ -303,6 +303,9 @@ const Map<String, String> stringsZhHant = {
   'assetTodayProfitHelp':
       "今日損益＝扣除累計校正帳面差額後的持倉損益－美東時間9:00交易日基準。基準依相同口徑儲存，日界隨美國夏令時間調整。",
   'assetTotalCost': '持倉市值',
+  "profitWithDividends": "包含股息",
+  "profitWithoutDividends": "不包含股息",
+  "holdingProfitScope": "僅計入本輪持倉已入帳的稅後股息。切換只影響頂部持倉損益和損益率。",
   'assetTotalProfit': '持倉損益',
   'assetTotalDividends': "持倉股息",
   'assetExchangeRate': '匯率',
@@ -322,8 +325,10 @@ const Map<String, String> stringsZhHant = {
   'assetTotalAssetsHelp': '股票總資產＝持倉市值。賣出淨額不計入股票總資產；賣出所得現金若仍持有，請在資產頁記錄。',
   'assetOverallAssetsHelp':
       '總資產＝股票持倉市值＋數字幣估值＋其他資產餘額，均換算為所選幣種。股息與賣出所得不另外計入；若已記錄為現金，則按資產餘額計入。',
-  'assetTotalDividendsHelp':
-      "僅統計目前持倉週期內已入帳的稅後股息。清倉後再次買入，從零開始累計。占比為累計稅後股息 ÷ 目前持倉市值，未年化。",
+  "holdingProfitRate": "盈虧率",
+  "holdingMarketYield": "股息率",
+  "assetTotalDividendsHelp":
+      "股息為本輪持倉累計入帳的稅後金額。市值股息率＝本輪持倉近 12 個月入帳的稅後股息 ÷ 目前市值。",
   'assetTotalSellAmount': '累計賣出淨額',
   'assetCostDetailLabel': '持倉成本',
   'assetFloatProfitLabel': '持倉損益',

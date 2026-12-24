@@ -124,10 +124,6 @@ class StockCard extends StatelessWidget {
                   StockColumns(
                     name: StockCardIdentity(stock: stock),
                     holdings: _buildSharesAndPrice(),
-                    profit: Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: _buildProfitLoss(),
-                    ),
                   ),
                 ],
               ),
@@ -164,25 +160,23 @@ class StockCard extends StatelessWidget {
   Widget _buildSharesAndPrice() {
     final changeColor = ProfitUtil.colorOf(stock.changePercent);
     return Align(
-      alignment: AlignmentDirectional.centerStart,
+      alignment: AlignmentDirectional.centerEnd,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 4),
-            child: SensitiveText(
-              CurrencyUtil.formatStockShares(stock.shares),
-              fitWidth: true,
-              style: TextStyles.smallBold.copyWith(fontWeight: FontWeight.bold),
-            ),
+          SensitiveText(
+            CurrencyUtil.formatStockShares(stock.shares),
+            fitWidth: true,
+            textAlign: TextAlign.end,
+            style: TextStyles.smallBold.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: AppLayout.listItemGap),
           FittedBox(
             fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
+            alignment: AlignmentDirectional.centerEnd,
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
               mainAxisSize: MainAxisSize.min,
               children: [
                 SensitiveText(
@@ -199,39 +193,11 @@ class StockCard extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                const SizedBox(width: 14),
               ],
             ),
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildProfitLoss() {
-    final profitColor = ProfitUtil.colorOf(stock.profitLossAmount);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerEnd,
-          child: SensitiveText(
-            ProfitUtil.amount(stock.profitLossAmount),
-            style: TextStyles.smallBold.copyWith(color: profitColor),
-          ),
-        ),
-        const SizedBox(height: AppLayout.listItemGap),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerEnd,
-          child: SensitiveText(
-            ProfitUtil.percent(stock.profitLossPercent),
-            style: TextStyles.smallBold.copyWith(color: profitColor),
-          ),
-        ),
-      ],
     );
   }
 }

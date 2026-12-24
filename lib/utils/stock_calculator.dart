@@ -112,13 +112,16 @@ class StockCalculator {
     double totalSellAmount = 0.0;
     double totalCost = 0.0;
     final now = DateTime.now();
+    final trailingCutoff = DateTime(now.year - 1, now.month, now.day);
     var totalAfterTaxDividends = 0.0;
+    final positions = <HoldingProfitItem>[];
     final holdingItems = <HoldingDividendItem>[];
     var dividendUsesRates = false;
 
     for (final stock in stocks) {
       // 全部卖出时原周期的派息随持仓归档。这里仅读取当前记录，不合并同代码的归档。
       var received = 0.0;
+      var trailingReceived = 0.0;
       final payments = <String, DividendAmounts>{};
       for (final record
           in dividendRecords?[stock.positionKey] ?? const <DividendRecord>[]) {
@@ -131,6 +134,9 @@ class StockCalculator {
         );
         received += converted;
         if (stock.shares <= 0) continue;
+        if (!record.date.isBefore(trailingCutoff)) {
+          trailingReceived += converted;
+        }
         final previous = payments[record.currency];
         payments[record.currency] = (
           original: (previous?.original ?? 0) + amount,
@@ -149,28 +155,25 @@ class StockCalculator {
         stock.currency,
         targetCurrency,
       );
+      final pl = CurrencyUtil.convertCurrency(
+        stock.profitLossAmount,
+        stock.currency,
+        targetCurrency,
+      );
       if (stock.shares > 0) {
         if (payments.isNotEmpty) {
           holdingItems.add(
             HoldingDividendItem(
               stock: stock,
               byCurrency: Map.unmodifiable(payments),
+              marketValue: mv,
+              trailingReceived: trailingReceived,
             ),
           );
         }
         totalMarketValue += mv;
-        final pl = CurrencyUtil.convertCurrency(
-          stock.profitLossAmount,
-          stock.currency,
-          targetCurrency,
-        );
         openPositionPL += pl;
       } else {
-        final pl = CurrencyUtil.convertCurrency(
-          stock.profitLossAmount,
-          stock.currency,
-          targetCurrency,
-        );
         closedPositionPL += pl;
       }
 
@@ -182,16 +185,23 @@ class StockCalculator {
         targetCurrency,
       );
       if (stock.shares > 0) {
-        totalBuyAmount += CurrencyUtil.convertCurrency(
+        final investment = CurrencyUtil.convertCurrency(
           stats.netCost + stats.totalSellAmount,
           stock.currency,
           targetCurrency,
         );
-        totalCost += CurrencyUtil.convertCurrency(
+        totalBuyAmount += investment;
+        // 个股沿用股票卡片的净投入，组合比例仍用尚未扣减卖出净额的投入。
+        final netCost = CurrencyUtil.convertCurrency(
           stats.netCost,
           stock.currency,
           targetCurrency,
         );
+        totalCost += netCost;
+        positions.add((
+          stock: stock,
+          values: HoldingProfit(pl, netCost, received),
+        ));
       }
     }
 
@@ -215,6 +225,8 @@ class StockCalculator {
       totalCost: totalCost,
       totalProfit: totalProfit,
       totalRealizedPL: closedPositionPL,
+      holdingProfits: List.unmodifiable(positions),
+      holdingInvestment: totalBuyAmount,
       totalProfitPercent: totalProfitPercent,
       totalSellAmount: totalSellAmount,
       totalAfterTaxDividends: totalAfterTaxDividends,
@@ -244,7 +256,7 @@ class StockCalculator {
       );
 
   /// 排序股票列表
-  /// [sortColumn] 'name' = 按代码, 'holdings' = 按持仓价值, 'profit' = 按盈亏
+  /// [sortColumn] 'name' = 按代码, 'holdings' = 按持仓价值（含旧版盈亏排序回退）
   static List<StockModel> sortStocks(
     List<StockModel> source,
     String sortColumn,
@@ -258,7 +270,7 @@ class StockCalculator {
         case 'name':
           cmp = a.symbol.compareTo(b.symbol);
           break;
-        case 'holdings':
+        default:
           final valueA = CurrencyUtil.convertCurrency(
             a.currentPrice * a.shares,
             a.currency,
@@ -272,34 +284,6 @@ class StockCalculator {
           cmp = valueA.compareTo(valueB);
           if (cmp == 0) cmp = a.shares.compareTo(b.shares);
           break;
-        case 'profit':
-          final plA = CurrencyUtil.convertCurrency(
-            a.profitLossAmount,
-            a.currency,
-            targetCurrency,
-          );
-          final plB = CurrencyUtil.convertCurrency(
-            b.profitLossAmount,
-            b.currency,
-            targetCurrency,
-          );
-          cmp = plA.compareTo(plB);
-          if (cmp == 0) {
-            final valA = CurrencyUtil.convertCurrency(
-              a.totalValue,
-              a.currency,
-              targetCurrency,
-            );
-            final valB = CurrencyUtil.convertCurrency(
-              b.totalValue,
-              b.currency,
-              targetCurrency,
-            );
-            cmp = valA.compareTo(valB);
-          }
-          break;
-        default:
-          cmp = 0;
       }
       return ascending ? cmp : -cmp;
     });

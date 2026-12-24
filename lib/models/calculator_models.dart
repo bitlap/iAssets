@@ -36,7 +36,18 @@ class HoldingDividendItem {
   final StockModel stock;
   final Map<String, DividendAmounts> byCurrency;
 
-  const HoldingDividendItem({required this.stock, required this.byCurrency});
+  // 两者与组合市值使用同一展示币种，避免弹窗打开时再次换汇。
+  final double marketValue;
+  final double trailingReceived;
+
+  const HoldingDividendItem({
+    required this.stock,
+    required this.byCurrency,
+    required this.marketValue,
+    required this.trailingReceived,
+  });
+
+  double get marketYield => _dividendPercent(trailingReceived, marketValue);
 
   double get amount =>
       byCurrency.values.fold(0.0, (sum, item) => sum + item.converted);
@@ -54,12 +65,37 @@ class HoldingDividends {
 
   double get total => items.fold(0.0, (sum, item) => sum + item.amount);
 
-  double percentOf(double marketValue) {
-    final amount = total;
-    if (!amount.isFinite || !marketValue.isFinite) return double.nan;
-    return marketValue > 0 ? amount / marketValue * 100 : 0;
+  double percentOf(double marketValue) => _dividendPercent(total, marketValue);
+
+  double marketYield(double marketValue) => _dividendPercent(
+    items.fold<double>(0, (sum, item) => sum + item.trailingReceived),
+    marketValue,
+  );
+}
+
+double _dividendPercent(double amount, double marketValue) {
+  if (!amount.isFinite || !marketValue.isFinite) return double.nan;
+  return marketValue > 0 ? amount / marketValue * 100 : 0;
+}
+
+/// 已折算到同一显示币种。各账户持仓单独计算，汇总时使用全部持仓的有效投入。
+class HoldingProfit {
+  final double profit;
+  final double investment;
+  final double dividends;
+
+  const HoldingProfit(this.profit, this.investment, this.dividends);
+
+  double amount(bool included) => included ? profit + dividends : profit;
+
+  double percent(bool included) {
+    final value = amount(included);
+    if (!value.isFinite || !investment.isFinite) return double.nan;
+    return investment > 0 ? value / investment * 100 : 0;
   }
 }
+
+typedef HoldingProfitItem = ({StockModel stock, HoldingProfit values});
 
 /// 资产汇总结果
 class AssetSummary {
@@ -68,6 +104,8 @@ class AssetSummary {
   final double totalCost; // 未平仓股票有效净投入，包含持仓校正后的成本
   final double totalProfit; // 仅仍有持仓股票的累计盈亏，包含其部分减仓盈亏
   final double totalRealizedPL; // 历史已平仓股票盈亏，不含部分卖出
+  final List<HoldingProfitItem> holdingProfits;
+  final double holdingInvestment; // 仍持仓股票的有效投入，含校正，未扣减卖出净额
   final double totalProfitPercent; // 持仓盈亏率，仅以仍有持仓股票包含成本校正的有效投入基数为分母
   final double totalSellAmount; // 累计卖出净额，仅作为历史交易统计
   final double totalAfterTaxDividends; // 总税后股息
@@ -79,6 +117,8 @@ class AssetSummary {
     this.totalCost = 0,
     this.totalProfit = 0,
     this.totalRealizedPL = 0,
+    this.holdingProfits = const [],
+    this.holdingInvestment = 0,
     this.totalProfitPercent = 0,
     this.totalSellAmount = 0,
     this.totalAfterTaxDividends = 0,

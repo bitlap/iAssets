@@ -1,5 +1,5 @@
-• Controleer of Bewerken bovenaan het kaartmenu staat. Tik op een termijndeposito of belegging om de details te bekijken.
-• Veeg in het wijzigingsformulier. Controleer of de selectie je vinger volgt en zonder trilling op zijn plaats komt. Bedrag, notitie en het tabblad Bezittingen blijven behouden.
+• Open winst en verlies bij aandelen. Veeg om dividend mee te tellen of uit te sluiten en controleer bedragen en percentages per rekening.
+• Controleer het totale dividend en het dividendrendement over 12 maanden.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 
