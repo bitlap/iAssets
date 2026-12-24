@@ -1,5 +1,6 @@
 import 'package:assets/l10n/l10n.dart';
 import 'package:assets/models/asset_account.dart';
+import 'package:assets/models/asset_movement.dart';
 import 'package:assets/widgets/asset/asset_movement_sheet.dart';
 import 'package:assets/widgets/common/action_sheet.dart';
 import 'package:assets/widgets/common/app_colors.dart';
@@ -44,6 +45,7 @@ void main() {
         balance: 20,
       );
       var closed = false;
+      final saved = <AssetMovement>[];
       final appPages = PageController(initialPage: 1);
       addTearDown(appPages.dispose);
       Widget form(BuildContext context) => AssetMovementSheet(
@@ -51,7 +53,7 @@ void main() {
         initialAsset: source,
         assets: [source, target],
         assetName: (asset) => asset.id,
-        onSave: (_) async {},
+        onSave: (movement) async => saved.add(movement),
         onClose: () => closed = true,
       );
       await tester.pumpWidget(
@@ -156,36 +158,64 @@ void main() {
         expect(tester.takeException(), isNull);
       }
       haptics.clear();
+      final pages = find.byKey(const ValueKey('movement-pages'));
+      final width = tester.getSize(pages).width;
+      final slotWidth = tester.getSize(transfer).width;
+      final transferBody = find.byKey(const ValueKey('movement-page-transfer'));
+      final decreaseBody = find.byKey(const ValueKey('movement-page-decrease'));
       final start = tester.getCenter(transfer);
-      final drag = await tester.startGesture(start);
-      await drag.moveBy(const Offset(-72, 0));
+      final transferHeight = tester.getSize(pages).height;
+      final drag = await tester.startGesture(tester.getCenter(increase));
+      await drag.moveBy(Offset(width * .6, 0));
       await tester.pump();
-      expect(tester.getCenter(indicator).dx, closeTo(start.dx - 72, .01));
+      expect(
+        tester.getCenter(indicator).dx,
+        closeTo(start.dx - slotWidth * .6, .1),
+      );
+      final left = tester.getTopLeft(pages).dx;
+      expect(
+        tester.getTopLeft(transferBody).dx,
+        closeTo(left + width * .6, .1),
+      );
+      expect(
+        tester.getTopLeft(decreaseBody).dx,
+        closeTo(left - width * .4, .1),
+      );
+      final midwayHeight = tester.getSize(pages).height;
       expect(destination, findsOneWidget);
       expect(appPages.page, 1);
       await drag.up();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 60));
       final settling = tester.getCenter(indicator).dx;
-      expect(settling, lessThan(start.dx - 72));
+      expect(settling, lessThan(start.dx - slotWidth * .6));
       expect(settling, greaterThan(tester.getCenter(decrease).dx));
+      expect(appPages.page, 1);
       await tester.pumpAndSettle();
       expectIndicatorAt(decrease);
       expect(destination, findsNothing);
+      expect(
+        midwayHeight,
+        closeTo(transferHeight * .4 + tester.getSize(pages).height * .6, .1),
+      );
 
       final cancelled = await tester.startGesture(tester.getCenter(decrease));
-      await cancelled.moveBy(const Offset(58, 0));
+      await cancelled.moveBy(Offset(-width * .65, 0));
       await tester.pump();
       expect(
         tester.getCenter(indicator).dx,
-        closeTo(tester.getCenter(decrease).dx + 58, .01),
+        closeTo(tester.getCenter(decrease).dx + slotWidth * .65, .1),
       );
       await cancelled.cancel();
       await tester.pumpAndSettle();
       expectIndicatorAt(decrease);
 
-      Future<void> swipe(Finder origin, double dx, Finder selected) async {
-        await tester.drag(origin, Offset(dx, 0));
+      Future<void> swipe(
+        Finder origin,
+        double fraction,
+        Finder selected,
+      ) async {
+        await tester.drag(origin, Offset(width * fraction, 0));
         await tester.pumpAndSettle();
         expectIndicatorAt(selected);
         expect(appPages.page, 1);
@@ -193,17 +223,37 @@ void main() {
         expect(tester.widget<TextField>(note).controller!.text, '月底调整');
       }
 
-      await swipe(decrease, 80, transfer);
-      await swipe(transfer, 80, transfer);
-      await swipe(transfer, -80, decrease);
-      await swipe(find.text(L10n.t('movementTitle')), 80, increase);
-      await swipe(increase, -80, increase);
-      await swipe(increase, 24, increase);
-      await swipe(increase, 80, decrease);
-      await swipe(decrease, 80, transfer);
+      await swipe(decrease, -.25, decrease);
+      await tester.fling(decrease, Offset(-width * .3, 0), 1400);
+      await tester.pumpAndSettle();
+      expectIndicatorAt(transfer);
+      await swipe(transfer, -.8, transfer);
+      await swipe(find.byKey(const ValueKey('movement-preview')), .7, decrease);
+      await swipe(find.text(L10n.t('movementTitle')), .7, increase);
+      await swipe(increase, .8, increase);
+      await swipe(increase, -.7, decrease);
+      await swipe(decrease, -.7, transfer);
       expect(destination, findsOneWidget);
       expect(haptics, isEmpty);
 
+      // 连点跨页时，即使点到保存也不能提交上一页的变动。
+      final save = find.byKey(const ValueKey('movement-save'));
+      await tester.tap(increase);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.tap(save);
+      expect(saved, isEmpty);
+      await tester.tap(decrease);
+      await tester.pumpAndSettle();
+      expectIndicatorAt(decrease);
+      expect(appPages.page, 1);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(saved.single.kind, AssetMovementKind.decrease);
+      expect(saved.single.amount, AssetMovement.parseAmount('128.50'));
+      expect(saved.single.note, '月底调整');
+      expect(saved.single.destination, isNull);
+      closed = false;
       if (embedded) {
         final back = find.byType(BackButton);
         expect(tester.widget<BackButton>(back).color, AppColors.headerAction);

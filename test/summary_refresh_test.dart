@@ -108,26 +108,35 @@ void main() {
       expect(summary.holdingInvestment, 400);
       expect(summary.totalProfit, -4);
       expect(summary.holdingDividends.total, 18);
+      final rootPages = PageController(initialPage: 1);
+      addTearDown(rootPages.dispose);
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: SingleChildScrollView(
-              child: StockHeaderCard(
-                wide: wide,
-                selectedCurrency: 'USD',
-                totalAssets: summary.totalAssets,
-                totalMarketValue: summary.totalMarketValue,
-                totalCost: summary.totalCost,
-                totalProfit: summary.totalProfit,
-                totalRealizedPL: summary.totalRealizedPL,
-                totalProfitPercent: summary.totalProfitPercent,
-                holdingInvestment: summary.holdingInvestment,
-                holdingProfits: summary.holdingProfits,
-                holdingDividends: summary.holdingDividends,
-                todayProfit: 3,
-                todayProfitPercent: 1,
-                totalSellAmount: 0,
-              ),
+            body: PageView(
+              controller: rootPages,
+              children: [
+                const SizedBox.shrink(),
+                SingleChildScrollView(
+                  child: StockHeaderCard(
+                    wide: wide,
+                    selectedCurrency: 'USD',
+                    totalAssets: summary.totalAssets,
+                    totalMarketValue: summary.totalMarketValue,
+                    totalCost: summary.totalCost,
+                    totalProfit: summary.totalProfit,
+                    totalRealizedPL: summary.totalRealizedPL,
+                    totalProfitPercent: summary.totalProfitPercent,
+                    holdingInvestment: summary.holdingInvestment,
+                    holdingProfits: summary.holdingProfits,
+                    holdingDividends: summary.holdingDividends,
+                    todayProfit: 3,
+                    todayProfitPercent: 1,
+                    totalSellAmount: 0,
+                  ),
+                ),
+                const SizedBox.shrink(),
+              ],
             ),
           ),
         ),
@@ -192,9 +201,19 @@ void main() {
       final drag = await tester.startGesture(
         tester.getCenter(find.text('AAA company').first),
       );
-      await drag.moveBy(const Offset(-60, 0));
+      final pages = find.byKey(const ValueKey('holding-profit-pages'));
+      final width = tester.getSize(pages).width;
+      final left = tester.getTopLeft(pages).dx;
+      final first = find.byKey(const ValueKey('holding-profit-page-included'));
+      final second = find.byKey(const ValueKey('holding-profit-page-excluded'));
+      await drag.moveBy(Offset(-width * .6, 0));
       await tester.pump();
-      expect(tester.getCenter(indicator).dx, greaterThan(x));
+      expect(
+        tester.getCenter(indicator).dx,
+        closeTo(x + tester.getSize(indicator).width * .6, .1),
+      );
+      expect(tester.getTopLeft(first).dx, closeTo(left - width * .6, .1));
+      expect(tester.getTopLeft(second).dx, closeTo(left + width * .4, .1));
       await drag.up();
       await tester.pumpAndSettle();
       checkSummary(r'-$4.00', '-1.00%');
@@ -210,14 +229,36 @@ void main() {
             .totalProfit,
         -4,
       );
+      await tester.fling(pages, Offset(-width * .7, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(rootPages.page, 1);
+      expect(order(), withoutDividends);
       await tester.drag(
         find.text(L10n.t('profitWithoutDividends')),
-        const Offset(-80, 0),
+        Offset(width * .65, 0),
       );
       await tester.pumpAndSettle();
       expect(find.text(r'+$8.50'), findsOneWidget);
       expect(order(), withDividends);
+      await tester.drag(
+        find.text(L10n.t('profitWithDividends')),
+        Offset(width * .72, 0),
+      );
+      await tester.pumpAndSettle();
+      expect(rootPages.page, 1);
+      expect(order(), withDividends);
       await tester.tap(find.text(L10n.t('profitWithoutDividends')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      final progress =
+          (tester.getCenter(indicator).dx - x) /
+          tester.getSize(indicator).width;
+      expect(progress, inExclusiveRange(0, 1));
+      expect(tester.getTopLeft(first).dx, closeTo(left - width * progress, .1));
+      expect(
+        tester.getTopLeft(second).dx,
+        closeTo(left + width * (1 - progress), .1),
+      );
       await tester.pumpAndSettle();
       Navigator.of(tester.element(find.byType(AppFormSheet))).pop();
       await tester.pumpAndSettle();

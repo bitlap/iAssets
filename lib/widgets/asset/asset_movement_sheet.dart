@@ -52,10 +52,14 @@ class AssetMovementSheet extends StatefulWidget {
   State<AssetMovementSheet> createState() => _AssetMovementSheetState();
 }
 
+typedef _MovementState = ({
+  AssetMovement? movement,
+  AssetMovementResult? preview,
+  String? error,
+});
+
 class _AssetMovementSheetState extends State<AssetMovementSheet>
-    with
-        SingleTickerProviderStateMixin,
-        SheetModeSwipe<AssetMovementSheet, AssetMovementKind> {
+    with SheetModeSwipe<AssetMovementSheet, AssetMovementKind> {
   final _amount = TextEditingController();
   final _note = TextEditingController();
   late AssetBase _source = widget.initialAsset;
@@ -120,7 +124,7 @@ class _AssetMovementSheetState extends State<AssetMovementSheet>
   }
 
   Future<void> _submit(AssetMovement movement) async {
-    if (_saving) return;
+    if (_saving || modeInMotion || movement.kind != _kind) return;
     FocusScope.of(context).unfocus();
     setState(() {
       _saving = true;
@@ -229,21 +233,20 @@ class _AssetMovementSheetState extends State<AssetMovementSheet>
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final transferring = _kind == AssetMovementKind.transfer;
+  _MovementState _stateFor(AssetMovementKind mode) {
+    final transferring = mode == AssetMovementKind.transfer;
     final amount = AssetMovement.parseAmount(_amount.text);
     final movement = amount == null || (transferring && _target == null)
         ? null
         : AssetMovement(
-            kind: _kind,
+            kind: mode,
             source: _source,
             destination: transferring ? _target : null,
             amount: amount,
             note: _note.text,
           );
     AssetMovementResult? preview;
-    var error = _saveError;
+    var error = mode == _kind ? _saveError : null;
     if (movement != null) {
       try {
         preview = movement.apply(widget.assets, time: DateTime.now());
@@ -253,6 +256,12 @@ class _AssetMovementSheetState extends State<AssetMovementSheet>
     } else if (_amount.text.trim().isNotEmpty && amount == null) {
       error ??= L10n.t('movementInvalidAmount');
     }
+    return (movement: movement, preview: preview, error: error);
+  }
+
+  Widget _form(AssetMovementKind mode, _MovementState state) {
+    final transferring = mode == AssetMovementKind.transfer;
+    final (:preview, :error, movement: _) = state;
     final source = _account(
       label: transferring ? L10n.t('movementSource') : L10n.t('tabAsset'),
       keyName: 'movement-source',
@@ -270,9 +279,65 @@ class _AssetMovementSheetState extends State<AssetMovementSheet>
         _saveError = null;
       }),
     );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppFormSpacing.inputField,
+      children: [
+        if (!transferring)
+          source
+        else
+          LayoutBuilder(
+            builder: (context, box) =>
+                box.maxWidth < MediaQuery.textScalerOf(context).scale(310)
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: AppFormSpacing.inputField,
+                    children: [source, target],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppFormSpacing.inputField,
+                    children: [
+                      Expanded(child: source),
+                      Expanded(child: target),
+                    ],
+                  ),
+          ),
+        AppNumberField(
+          key: const ValueKey('movement-amount'),
+          controller: _amount,
+          label: '${L10n.t('feeAmountLabel')} · ${_source.currency}',
+          hintText: '0.00',
+        ),
+        AppFormFieldGroup(
+          label: L10n.t('movementNote'),
+          child: TextField(
+            key: const ValueKey('movement-note'),
+            controller: _note,
+            maxLength: 500,
+            style: TextStyles.inputText,
+            decoration: appInputDecoration().copyWith(counterText: ''),
+          ),
+        ),
+        if (preview != null) _preview(preview),
+        if (error != null)
+          Text(
+            error,
+            style: TextStyles.body13.copyWith(color: AppColors.danger),
+          ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final current = _stateFor(_kind);
     final body = AppSheetBody(
       footer: confirmButton(
-        onTap: _saving || preview == null ? null : () => _submit(movement!),
+        onTap: _saving || current.preview == null
+            ? null
+            : () => _submit(current.movement!),
         loading: _saving,
         autoLoading: false,
         text: AppConfig.btnSave,
@@ -286,48 +351,9 @@ class _AssetMovementSheetState extends State<AssetMovementSheet>
           spacing: AppFormSpacing.inputField,
           children: [
             modeTabs(),
-            if (!transferring)
-              source
-            else
-              LayoutBuilder(
-                builder: (context, box) =>
-                    box.maxWidth < MediaQuery.textScalerOf(context).scale(310)
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: AppFormSpacing.inputField,
-                        children: [source, target],
-                      )
-                    : Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: AppFormSpacing.inputField,
-                        children: [
-                          Expanded(child: source),
-                          Expanded(child: target),
-                        ],
-                      ),
-              ),
-            AppNumberField(
-              key: const ValueKey('movement-amount'),
-              controller: _amount,
-              label: '${L10n.t('feeAmountLabel')} · ${_source.currency}',
-              hintText: '0.00',
+            modePages(
+              (mode) => _form(mode, mode == _kind ? current : _stateFor(mode)),
             ),
-            AppFormFieldGroup(
-              label: L10n.t('movementNote'),
-              child: TextField(
-                key: const ValueKey('movement-note'),
-                controller: _note,
-                maxLength: 500,
-                style: TextStyles.inputText,
-                decoration: appInputDecoration().copyWith(counterText: ''),
-              ),
-            ),
-            if (preview != null) _preview(preview),
-            if (error != null)
-              Text(
-                error,
-                style: TextStyles.body13.copyWith(color: AppColors.danger),
-              ),
           ],
         ),
       ),
