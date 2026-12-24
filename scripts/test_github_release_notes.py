@@ -64,7 +64,8 @@ class GitHubReleaseNotesTests(unittest.TestCase):
         self.assertIn('草稿', draft)
         public = renderer.compose(draft, '3.3.0', state, False)
         self.assertIn('/releases/download/v3.3.0/', public)
-        self.assertEqual(renderer.split_android(public)[0], base.strip())
+        for body in (draft, public):
+            self.assertEqual(renderer.split_android(body.replace('\n', '\r\n')), (base.strip(), state))
         for invalid in [draft + draft, renderer.ANDROID_START, renderer.ANDROID_END]:
             with self.assertRaises(ValueError):
                 renderer.split_android(invalid)

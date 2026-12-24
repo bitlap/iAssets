@@ -9,17 +9,17 @@
 | 阶段 | 结果 | 记录 |
 | --- | --- | --- |
 | 本机 iOS 签名修复 | 隔离签名、归档前预检与退出清理已本机实测，已合入默认分支，构建 97 已验证 | [签名修复验证](ios-local-signing-20261222.md) |
-| Android 统一版本说明 | 已迁入原 v3.3.0 草稿：一个 Android 章节及 100010 APK，三语主说明不变；日常／tag 同步规则及每小时任务已更新 | [统一 Release note](android-unified-notes-20261221.md) |
-| Android 历史独立预发布 | 曾公开 100010 并核验匿名下载，后按用户要求撤除；APK 已迁入主版本草稿，当前日常下载使用 CI | [历史下载与清理](android-prerelease-20261221.md) |
-| Android 测试 Pro | 3.3.0-internal（100044）可从 CI 下载，手机和平板安装启动、签名与摘要已核验；已同步原版本草稿，仍为测试版 | [内测 106 / Android 100044](3.3.0-106-testflight.md) |
+| Android 统一版本说明 | 曾迁入原 v3.3.0 草稿：一个 Android 章节及 100010 APK，三语主说明不变；日常／tag 同步规则及每小时任务已更新 | [统一 Release note](android-unified-notes-20261221.md) |
+| Android 历史独立预发布 | 曾公开 100010 并核验匿名下载，后按用户要求撤除；APK 已迁入主版本草稿，当时日常下载使用 CI | [历史下载与清理](android-prerelease-20261221.md) |
+| Android 测试 Pro | 3.3.0-internal（100076）三个架构的 APK 已随 v3.3.0 公开，仍为独立测试包 | [下载核对](3.3.0-117-github.md) |
 | Android 内测历史 | master CI 已分发 3.3.0-internal（100010），免购买 Pro；1254 项测试及原生验证通过，实际下载／签名／安装已核验，固定签名缓存路径 | [Android 内测出包](android-internal-20261221.md) |
 | Android 开发适配 | 手机／平板截图、原生功能、构建与平台拆分已检查；Google Play 付款暂停，云端配置和真实购买待验收 | [Android 适配记录](android-20261221.md) |
 | 官网展示 | 三语补充多账户、年度贡献和月度复盘，手机／平板布局检查通过；已自动部署并独立核对 36 个线上地址 | [2026-12-21 官网部署](website-20261221.md) |
 | 上架后源码同步定时 | 每小时检查已启用，已核对最近运行结果。正式在售后核对 Apple 归档并同步 GitHub Release | [构建 117 送审](3.3.0-117-app-store.md) |
 | Pro 月付试用 | 已在现有 174 个可售地区配置免费试用 1 个月并独立回读；年付、买断及地区未变，新购买页待后续构建发布 | [月付试用配置](3.3.0-无构建-monthly-trial.md) |
-| App Store 送审 | 3.3.0（117）已提交，状态 WAITING_FOR_REVIEW，审核通过后自动上架 | [构建 117 送审](3.3.0-117-app-store.md) |
-| App Store 在售 | 3.2.0（72）审核通过后自动上架，已核对在售构建和美区公开版本 | [上架回读](3.2.0-72-github.md) · [送审核对](3.2.0-72-app-store.md) |
-| GitHub 源码 | [v3.2.0](https://github.com/bitlap/iAssets/releases/tag/v3.2.0) 已公开并设为 Latest，标签指向构建 72 的归档提交 | [源码发布核对](3.2.0-72-github.md) |
+| App Store 送审 | 3.3.0（117）已通过审核 | [构建 117 送审](3.3.0-117-app-store.md) |
+| App Store 在售 | 3.3.0（117）已上架，后台和美区公开页面一致 | [上架回读](3.3.0-117-github.md) · [上版记录](3.2.0-72-github.md) |
+| GitHub 源码 | [v3.3.0](https://github.com/bitlap/iAssets/releases/tag/v3.3.0) 已公开并设为 Latest，标签指向构建 117 的归档 | [源码发布核对](3.3.0-117-github.md) |
 | App Store 历史草稿 | 3.2.0 送审前曾精简 32 份更新说明，最终文案见送审记录 | [更新说明核对](3.2.0-无构建-whats-new.md) |
 | 发布文案 | 32 个 Apple 地区已同步描述、关键词和版本更新说明 | [构建 117 送审](3.3.0-117-app-store.md) |
 | TestFlight 当前 | 3.3.0（117）内测组可更新，公测组可更新。按账户查看含息盈亏和股息，修复手续费与排序按钮填充，移除股票列表盈亏排序 | [构建 117](3.3.0-117-testflight.md) |
