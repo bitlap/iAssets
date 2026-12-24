@@ -9,7 +9,7 @@
   <a href="https://github.com/bitlap/iAssets/releases">Android 内测 APK</a> ·
   <a href="changelog/3.3.0.md">3.3.0 内测更新日志</a> ·
   <a href="docs/README.md">使用与开发文档</a> ·
-  <a href="https://github.com/bitlap/iAssets/issues">反馈</a>
+  <a href="#反馈与交流">反馈与交流</a>
 </p>
 <p align="center">
   <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="GitHub 最新正式版本"></a>
@@ -61,6 +61,15 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="查看年度收入贡献">](docs/images/android-beta/phone/zh-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-holdings.png" width="220" alt="看清持仓集中度">](docs/images/android-beta/phone/zh-light-analysis-holdings.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="只读查看币安资产">](docs/images/android-beta/phone/zh-light-crypto.png) |
 
 [平板展示图](docs/images/android-beta/tablet/zh-light-analysis-annual.png) · [更多 Android 截图](docs/images/android-beta/phone)
+
+## 反馈与交流
+
+| 渠道 | 用途 |
+| --- | --- |
+| [GitHub Issues](https://github.com/bitlap/iAssets/issues) | 问题反馈与功能请求 |
+| [GitHub Discussions](https://github.com/bitlap/iAssets/discussions) | 使用交流、想法与经验分享 |
+| [邮箱](mailto:dreamylost@outlook.com) | dreamylost@outlook.com，直接联系开发者 |
+| 微信 | [邮件联系管理员申请入群](mailto:dreamylost@outlook.com?subject=iAssets%20WeChat%20group) |
 
 ## 使用与开发
 
