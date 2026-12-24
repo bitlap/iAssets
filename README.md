@@ -66,7 +66,6 @@ Beta previews with sample data. Select an image to enlarge it.
 | Channel | Use it for |
 | --- | --- |
 | [GitHub Issues](https://github.com/bitlap/iAssets/issues) | Bug reports and feature requests |
-| [GitHub Discussions](https://github.com/bitlap/iAssets/discussions) | Questions, ideas and sharing experiences |
 | [Email](mailto:dreamylost@outlook.com) | Contact the developer at dreamylost@outlook.com |
 | [WeChat](docs/images/community/wechat-admin.jpg) | Scan to add the administrator, mention iAssets, and request a group invitation |
 
