@@ -15,13 +15,13 @@
 | Android 内测历史 | master CI 已分发 3.3.0-internal（100010），免购买 Pro；1254 项测试及原生验证通过，实际下载／签名／安装已核验，固定签名缓存路径 | [Android 内测出包](android-internal-20261221.md) |
 | Android 开发适配 | 手机／平板截图、原生功能、构建与平台拆分已检查；Google Play 付款暂停，云端配置和真实购买待验收 | [Android 适配记录](android-20261221.md) |
 | 官网展示 | 三语补充多账户、年度贡献和月度复盘，手机／平板布局检查通过；已自动部署并独立核对 36 个线上地址 | [2026-12-21 官网部署](website-20261221.md) |
-| 上架后源码同步定时 | 每小时本机任务已恢复并回读启用；正式上架、公开商店与实际归档核对一致后自动同步 GitHub Release，首次定时执行待验 | [定时恢复记录](2026-12-21-release-monitor.md) |
+| 上架后源码同步定时 | 每小时检查已启用，已核对最近运行结果。正式在售后核对 Apple 归档并同步 GitHub Release | [构建 117 送审](3.3.0-117-app-store.md) |
 | Pro 月付试用 | 已在现有 174 个可售地区配置免费试用 1 个月并独立回读；年付、买断及地区未变，新购买页待后续构建发布 | [月付试用配置](3.3.0-无构建-monthly-trial.md) |
-| App Store 草稿 | 3.3.0 的 32 个地区描述、关键词与更新说明已回读，未绑定构建或送审。此前核对的 512 张后台截图尚未更新为本轮 UI，送审前另行同步 | [构建 88 文案回读](3.3.0-88-testflight.md) · [原截图记录](3.3.0-无构建-screenshots-notes.md) |
+| App Store 送审 | 3.3.0（117）已提交，状态 WAITING_FOR_REVIEW，审核通过后自动上架 | [构建 117 送审](3.3.0-117-app-store.md) |
 | App Store 在售 | 3.2.0（72）审核通过后自动上架，已核对在售构建和美区公开版本 | [上架回读](3.2.0-72-github.md) · [送审核对](3.2.0-72-app-store.md) |
 | GitHub 源码 | [v3.2.0](https://github.com/bitlap/iAssets/releases/tag/v3.2.0) 已公开并设为 Latest，标签指向构建 72 的归档提交 | [源码发布核对](3.2.0-72-github.md) |
 | App Store 历史草稿 | 3.2.0 送审前曾精简 32 份更新说明，最终文案见送审记录 | [更新说明核对](3.2.0-无构建-whats-new.md) |
-| 发布文案 | 构建 94 的三语日志及 31 语言测试重点／产品描述已核对；32 个 Apple 地区测试说明和 Beta 描述已回读，App Store 草稿最新描述待送审前同步 | [构建 94](3.3.0-94-testflight.md) · [重点强调及草稿回读](3.3.0-94-copy.md) · [历史文案检查](3.3.0-93-copy.md) |
+| 发布文案 | 32 个 Apple 地区已同步描述、关键词和版本更新说明 | [构建 117 送审](3.3.0-117-app-store.md) |
 | TestFlight 当前 | 3.3.0（117）内测组可更新，公测组可更新。按账户查看含息盈亏和股息，修复手续费与排序按钮填充，移除股票列表盈亏排序 | [构建 117](3.3.0-117-testflight.md) |
 | TestFlight 历史 | 3.3.0（116）内测组可更新，公测组可更新。资产变动滑块跟手与横滑触感修复 | [构建 116](3.3.0-116-testflight.md) |
 | TestFlight 历史 | 3.3.0（115）内测组可更新，公测组可更新。资产卡片菜单、只读详情及资产变动横划 | [构建 115](3.3.0-115-testflight.md) |
@@ -74,8 +74,8 @@
 | 上次正式版 | 3.1.0（64）已上架，GitHub 已公开 [v3.1.0](https://github.com/bitlap/iAssets/releases/tag/v3.1.0) | [上架回读与源码发布](3.1.0-64-github.md) · [送审核对](3.1.0-64-app-store.md) |
 | 历史正式版 | 3.0.0（55）已上架，实际下载安装未验证 | [ASO 上传与重新送审](3.0.0-55-aso.md) · [上架回读](3.0.0-55-age-rating.md) · [文案修订](3.0.0-55-copy-refresh.md) |
 | TestFlight历史 | 2.3.0（54）内部组可用，32个平台locale测试说明及Beta描述已回读 | [前次内测](2.3.0-54-testflight.md) |
-| 文档与图片 | [英文首页](../../README.md)和[简体中文版](../../README.zh-CN.md)各六图。三语两种设备共 [48 张展示图](../images/manifest.json)已按构建 93 的年度贡献界面重新采集；此前 32 个地区共 512 张商店图待送审前同步。 | [构建 93 展示图](3.3.0-93-screenshots.md) · [商店优化](../app-store-optimization.md) |
-| 产品官网 | [三语官网](https://bitlap.org/iAssets/)已切换至 master 自动部署。构建 93 的 24 张 iPhone 展示图已自动部署，官网检查与线上回读通过，见 [PR #196](https://github.com/bitlap/iAssets/pull/196) 及[工作流 #49](https://github.com/bitlap/iAssets/actions/runs/50702429895) | [首次自动部署](website-20261217.md) · [历次运行](https://github.com/bitlap/iAssets/actions/workflows/website.yml) · [网站维护](../../site/README.md) |
+| 文档与图片 | 最新三语 iPhone 与 iPad [48 张展示图](../images/manifest.json)来自构建 117 对应源码。32 个地区共 512 张商店截图已回读 | [构建 117 送审](3.3.0-117-app-store.md) |
+| 产品官网 | [三语官网](https://bitlap.org/iAssets/) 已更新双设备展示图，自动部署与线上回读通过 | [官网工作流](https://github.com/bitlap/iAssets/actions/runs/51511871101) |
 | 年龄分级 | 3.1.0 问卷更正，已回读 13+ 覆盖。各设备与地区的最终分级以商店为准 | [本次核对](3.1.0-64-app-store.md) · [前次记录](3.0.0-55-age-rating.md) |
 | 待验证 | 真机安装和升级、多设备同步、真实行情、购买恢复、母语审校、美区外的商店展示 | [检查边界](3.2.0-72-app-store.md) |
 
