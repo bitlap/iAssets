@@ -1,5 +1,7 @@
 # TestFlight 测试说明
 
+[3.3.0（114）](../../docs/release-checks/3.3.0-114-testflight.md) 统一资产变动 Tab 和 iPad 返回入口，收入日历保留零笔，补充总览换日说明。内测组可更新，公测组可更新。
+
 [3.3.0（112）](../../docs/release-checks/3.3.0-112-testflight.md) 统一中文「可选」文案，修复标题与股票搜索框布局。内测组可更新，公测组可更新。
 
 [3.3.0（111）](../../docs/release-checks/3.3.0-111-testflight.md) 开仓和加减仓统一「交易时间（可选）」及表单布局。内测组可更新，公测组可更新。
