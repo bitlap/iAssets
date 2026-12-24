@@ -68,6 +68,8 @@ def validate_android_state(state, version):
 
 
 def split_android(body):
+    # GitHub 网页编辑器保存 CRLF，API 写入的正文通常使用 LF。
+    body = body.replace('\r\n', '\n')
     if ANDROID_START not in body and ANDROID_END not in body:
         return body.strip(), None
     if body.count(ANDROID_START) != 1 or body.count(ANDROID_END) != 1:

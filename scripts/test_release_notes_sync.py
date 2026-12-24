@@ -38,6 +38,15 @@ class ReleaseSyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate version'):
             syncer.find_version('3.3.0', lambda path: [draft, {**draft, 'id': 201}])
 
+    def test_attachments_without_metadata_stop_sync_before_write(self):
+        release = {'id': 7, 'name': 'v3.3.0', 'tag_name': 'v3.3.0', 'draft': False,
+                   'body': '# 3.3.0', 'assets': [{'name': 'unknown.apk'}]}
+        def read_only(path):
+            self.assertTrue(path.startswith('/releases?'))
+            return [release]
+        with self.assertRaisesRegex(ValueError, 'without Android metadata'):
+            syncer.sync('3.3.0', call=read_only)
+
     def test_refreshing_older_public_version_does_not_promote_it_to_latest(self):
         release = {'id': 7, 'name': 'v3.3.0', 'tag_name': 'v3.3.0', 'draft': False,
                    'body': '# 3.3.0\n\nOriginal published wording.', 'assets': []}

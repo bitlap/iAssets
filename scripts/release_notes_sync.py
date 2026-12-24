@@ -69,6 +69,8 @@ def sync(version, tag=None, call=api):
             'target_commitish': 'master', 'draft': True, 'prerelease': False,
             'make_latest': 'false', 'body': notes.compose(base, version)})
     original, state = notes.split_android(release['body'] or '')
+    if state is None and release.get('assets'):
+        raise ValueError('Release attachments without Android metadata; preserve for review')
     verify_state(release, state, version)
     # 正式正文来自实际归档，普通 master 更新只维护 Android 章节。
     if not release['draft']:
