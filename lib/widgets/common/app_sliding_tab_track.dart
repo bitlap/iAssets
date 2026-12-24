@@ -1,0 +1,84 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'app_colors.dart';
+import 'app_ui.dart';
+
+/// 横向滑动标签共用轨道、滑块和分隔线。
+class AppSlidingTabTrack extends StatelessWidget {
+  const AppSlidingTabTrack({super.key, required this.child});
+
+  static const inset = 3.0;
+  static const minSelectionHeight = 38.0;
+  static const animationMilliseconds = 240;
+  static const trackRadius = BorderRadius.all(Radius.circular(16));
+  static const selectionRadius = BorderRadius.all(Radius.circular(13));
+
+  final Widget child;
+
+  static BoxDecoration get selectionDecoration => BoxDecoration(
+    color: AppColors.primaryButton,
+    borderRadius: selectionRadius,
+    boxShadow: const [
+      BoxShadow(color: Color(0x17000000), blurRadius: 5, offset: Offset(0, 1)),
+    ],
+  );
+
+  static TextStyle labelStyle(BuildContext context) =>
+      DefaultTextStyle.of(context).style
+          .merge(TextStyles.filterLabel)
+          .copyWith(
+            inherit: false,
+            letterSpacing: 0,
+            fontWeight: MediaQuery.boldTextOf(context)
+                ? FontWeight.bold
+                : FontWeight.w600,
+          );
+
+  static Color labelColor(double page, int index) => Color.lerp(
+    AppColors.onAccent,
+    AppColors.textSecondary,
+    (page - index).abs().clamp(0, 1),
+  )!;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppColors.isDark ? AppColors.darkPanel : AppColors.surfaceMuted,
+      borderRadius: trackRadius,
+    ),
+    child: ClipRRect(borderRadius: trackRadius, child: child),
+  );
+}
+
+class AppSlidingTabDividers extends StatelessWidget {
+  const AppSlidingTabDividers({super.key, required this.count, this.keyPrefix});
+
+  final int count;
+  final String? keyPrefix;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: LayoutBuilder(
+      builder: (context, box) {
+        const inset = AppSlidingTabTrack.inset;
+        final width = (box.maxWidth - 2 * inset) / count;
+        final side = (box.maxHeight - 2 * inset) * .28 + inset;
+        return Stack(
+          children: [
+            for (var i = 1; i < count; i++)
+              PositionedDirectional(
+                start: inset + width * i - .5,
+                top: side,
+                bottom: side,
+                width: 1,
+                child: ColoredBox(
+                  key: keyPrefix == null ? null : ValueKey('$keyPrefix-$i'),
+                  color: AppColors.textSecondary.withValues(alpha: .22),
+                ),
+              ),
+          ],
+        );
+      },
+    ),
+  );
+}

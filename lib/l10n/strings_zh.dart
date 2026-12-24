@@ -980,7 +980,8 @@ const Map<String, String> stringsZh = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "持仓热力图",
-  "dashboardDailyHelp": "与昨天最后一次完整估值相比，包含资金进出和汇率变化。",
+  "dashboardDailyHelp":
+      "按设备本地日期统计，午夜换日。与昨天最后一次完整估值相比，包含资金进出和汇率变化。股票页的今日盈亏以美东时间 09:00 换日。",
   "dashboardDaily": "今日涨跌",
   "profitChartRateHelp": "盈亏曲线优先使用记录当天的汇率。今天或缺少历史汇率时，按当前可用汇率折算。",
   "profitTrendHint": "有两条记录后显示趋势",

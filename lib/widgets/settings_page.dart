@@ -204,14 +204,6 @@ class _SettingsPageState extends State<SettingsPage> {
         elevation: 0,
         toolbarHeight: 44,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: AppColors.textPrimary,
-            size: 18,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
         title: Text(
           SettingsConfig.settingsTitle,
           style: TextStyles.sectionTitle.copyWith(fontSize: 17),

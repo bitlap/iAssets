@@ -418,26 +418,13 @@ class _DashboardState extends State<_Dashboard>
       [
         Row(
           children: [
-            Expanded(
-              child: Row(
-                children: [
-                  Flexible(
-                    child: Text(t('assetTotalAssets'), style: headingStyle),
-                  ),
-                  if (waiting && display != null) ...[
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: progress(
-                        'overview-total-refreshing',
-                        compact: true,
-                      ),
-                    ),
-                  ],
-                ],
+            Flexible(child: Text(t('assetTotalAssets'), style: headingStyle)),
+            if (waiting && display != null) ...[
+              const SizedBox(width: 6),
+              Flexible(
+                child: progress('overview-total-refreshing', compact: true),
               ),
-            ),
-            const SizedBox(width: 8),
-            Text(widget.currency, style: small),
+            ],
           ],
         ),
         const SizedBox(height: 4),

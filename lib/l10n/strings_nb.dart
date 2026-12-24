@@ -981,7 +981,7 @@ const Map<String, String> stringsNb = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Varmekart for beholdninger",
-  "dashboardDailyHelp": "Endringen siden gårsdagens siste fullstendige verdivurdering inkluderer inn- og utbetalinger og endringer i valutakurser.",
+  "dashboardDailyHelp": "Døgnet starter ved midnatt i enhetens lokale tidssone. Endringen siden gårsdagens siste fullstendige verdivurdering inkluderer inn- og utbetalinger og endringer i valutakurser. For aksjegevinst og -tap starter døgnet kl. 9 østamerikansk tid.",
   "dashboardDaily": "Dagens endring",
   "profitChartRateHelp": "Gevinst- og tapskurven bruker den registrerte valutakursen for hver dag. For i dag og dager uten lagret kurs brukes den siste tilgjengelige kursen.",
   "profitTrendHint": "Trenden vises etter to målinger",

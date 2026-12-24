@@ -972,7 +972,7 @@ const Map<String, String> stringsVi = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Bản đồ nhiệt danh mục",
-  "dashboardDailyHelp": "So với lần định giá đầy đủ cuối cùng hôm qua. Bao gồm dòng tiền vào, dòng tiền ra và biến động tỷ giá.",
+  "dashboardDailyHelp": "Ngày mới bắt đầu lúc nửa đêm theo múi giờ của thiết bị. So với lần định giá đầy đủ cuối cùng hôm qua. Bao gồm dòng tiền vào, dòng tiền ra và biến động tỷ giá. Ngày tính lãi lỗ cổ phiếu bắt đầu lúc 9 giờ sáng theo giờ miền Đông Hoa Kỳ.",
   "dashboardDaily": "Thay đổi trong ngày",
   "profitChartRateHelp": "Biểu đồ lãi lỗ dùng tỷ giá đã ghi nhận cho từng ngày. Với hôm nay hoặc khi thiếu tỷ giá lịch sử, biểu đồ dùng tỷ giá mới nhất hiện có.",
   "profitTrendHint": "Xu hướng sẽ hiển thị sau hai lần ghi nhận",

@@ -971,7 +971,7 @@ const Map<String, String> stringsPtBr = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mapa de posições",
-  "dashboardDailyHelp": "Variação desde a última avaliação completa de ontem. Inclui entradas e saídas de dinheiro e variações cambiais.",
+  "dashboardDailyHelp": "O dia começa à meia-noite no fuso horário do dispositivo. Variação desde a última avaliação completa de ontem. Inclui entradas e saídas de dinheiro e variações cambiais. Para lucros e perdas de ações, o dia começa às 9h no horário da costa leste dos EUA.",
   "dashboardDaily": "Variação diária",
   "profitChartRateHelp": "O gráfico de lucros e perdas usa a taxa de câmbio registrada em cada dia. Para hoje ou quando falta a taxa histórica, usa a última disponível.",
   "profitTrendHint": "A tendência aparece após dois registros",

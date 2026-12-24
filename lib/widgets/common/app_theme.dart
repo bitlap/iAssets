@@ -122,6 +122,8 @@ class AppTheme {
         systemOverlayStyle: AppSystemBars.style(brightness),
         backgroundColor: surface,
         foregroundColor: textPrimary,
+        iconTheme: IconThemeData(color: AppColors.headerActionFor(brightness)),
+        actionsIconTheme: IconThemeData(color: textPrimary),
         surfaceTintColor: Colors.transparent,
       ),
       popupMenuTheme: PopupMenuThemeData(

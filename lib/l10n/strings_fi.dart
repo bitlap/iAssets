@@ -968,7 +968,7 @@ const Map<String, String> stringsFi = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Omistusten lämpökartta",
-  "dashboardDailyHelp": "Muutos eilisestä viimeisestä täydestä arvostuksesta sisältää tulevat ja lähtevät rahavirrat sekä valuuttakurssien muutokset.",
+  "dashboardDailyHelp": "Vuorokausi alkaa keskiyöllä laitteen paikallisessa ajassa. Muutos eilisestä viimeisestä täydestä arvostuksesta sisältää tulevat ja lähtevät rahavirrat sekä valuuttakurssien muutokset. Osakkeiden voitto- ja tappiolaskennassa vuorokausi alkaa klo 9 Yhdysvaltain itärannikon aikaa.",
   "dashboardDaily": "Päivämuutos",
   "profitChartRateHelp": "Voitto- ja tappiokaavio käyttää kullekin päivälle tallennettua valuuttakurssia. Tälle päivälle ja puuttuvien kurssien tilalle käytetään viimeisintä saatavilla olevaa kurssia.",
   "profitTrendHint": "Trendi näkyy kahden mittauksen jälkeen",

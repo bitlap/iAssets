@@ -1097,62 +1097,57 @@ class AnalysisPageState extends State<AnalysisPage>
         child: Row(
           key: const ValueKey('calendar-toolbar'),
           children: [
-            if (review.isNotEmpty) ...[
-              Expanded(
-                flex: 2,
-                child: InkWell(
-                  key: const ValueKey('income-review'),
-                  onTap: () => showIncomeReview(
-                    context,
-                    () => _reviewItems(today),
-                    today,
-                  ),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 44),
-                    child: Row(
-                      spacing: 4,
-                      children: [
-                        const Icon(
-                          Icons.update_rounded,
-                          size: 17,
-                          color: AppColors.warning,
-                        ),
-                        Flexible(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                L10n.t('incomeReviewTitle'),
-                                style: TextStyles.body13Bold,
-                              ),
-                              Text(
-                                IncomeRange.initial.pastLabel,
-                                style: TextStyles.caption,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Flexible(
-                          child: Text(
-                            _count(reviewCount),
-                            style: TextStyles.body13.copyWith(
-                              color: AppColors.accent,
+            Expanded(
+              flex: 2,
+              child: InkWell(
+                key: const ValueKey('income-review'),
+                onTap: () =>
+                    showIncomeReview(context, () => _reviewItems(today), today),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  child: Row(
+                    spacing: 4,
+                    children: [
+                      const Icon(
+                        Icons.update_rounded,
+                        size: 17,
+                        color: AppColors.warning,
+                      ),
+                      Flexible(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              L10n.t('incomeReviewTitle'),
+                              style: TextStyles.body13Bold,
                             ),
+                            Text(
+                              IncomeRange.initial.pastLabel,
+                              style: TextStyles.caption,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Flexible(
+                        child: Text(
+                          _count(reviewCount),
+                          style: TextStyles.body13.copyWith(
+                            color: AppColors.accent,
                           ),
                         ),
-                        Icon(
-                          Icons.chevron_right,
-                          size: 16,
-                          color: AppColors.textSecondary,
-                        ),
-                      ],
-                    ),
+                      ),
+                      Icon(
+                        Icons.chevron_right,
+                        size: 16,
+                        color: AppColors.textSecondary,
+                      ),
+                    ],
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
-            ],
+            ),
+            const SizedBox(width: 8),
             Expanded(
               child: IncomeRangeFilters(
                 today: today,

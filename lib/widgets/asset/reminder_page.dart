@@ -318,7 +318,6 @@ class _ReminderPageState extends State<ReminderPage>
     final active = s != null && s.enabled && authorized;
     return Scaffold(
       appBar: AppBar(
-        leading: BackButton(color: AppColors.textPrimary),
         centerTitle: true,
         title: Text(L10n.t('reminderTitle'), style: TextStyles.appBarTitle),
       ),

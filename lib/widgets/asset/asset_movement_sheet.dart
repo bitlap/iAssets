@@ -7,11 +7,13 @@ import '../../models/asset_account.dart';
 import '../../models/asset_movement.dart';
 import '../../utils/asset_calculator.dart';
 import '../../utils/currency_util.dart';
-import '../common/app_choice_chip.dart';
+import '../common/app_action_button.dart';
+import '../common/app_button_style.dart';
 import '../common/app_colors.dart';
 import '../common/app_filter_dropdown.dart';
-import '../common/app_glass.dart';
 import '../common/app_number_field.dart';
+import '../common/app_sliding_tab_track.dart';
+import '../common/app_tap_surface.dart';
 import '../common/app_ui.dart';
 import '../common/detail_panel.dart';
 import '../common/dialog_utils.dart';
@@ -267,22 +269,16 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppFormSpacing.inputField,
           children: [
-            Wrap(
-              spacing: AppFormSpacing.label,
-              runSpacing: AppFormSpacing.label,
-              children: [
-                for (final kind in AssetMovementKind.values)
-                  appChoiceChip(
-                    key: ValueKey('movement-${kind.name}'),
-                    label: Text(assetMovementLabel(kind)),
-                    selected: _kind == kind,
-                    showCheckmark: false,
-                    onSelected: (_) => setState(() {
-                      _kind = kind;
-                      _saveError = null;
-                    }),
-                  ),
-              ],
+            _MovementModeTabs(
+              selected: _kind,
+              onSelected: (kind) {
+                if (kind == _kind) return;
+                appSelectionFeedback();
+                setState(() {
+                  _kind = kind;
+                  _saveError = null;
+                });
+              },
             ),
             if (!transferring)
               source
@@ -349,33 +345,125 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppGlass(
-              panel: true,
-              shadow: false,
-              borderRadius: BorderRadius.zero,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppFormSpacing.inset,
-                ),
-                child: Row(
-                  spacing: AppFormSpacing.label,
-                  children: [
-                    AbsorbPointer(
-                      absorbing: _saving,
-                      child: BackButton(onPressed: widget.onClose),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppFormSpacing.inset,
+              ),
+              child: Row(
+                spacing: AppFormSpacing.label,
+                children: [
+                  AbsorbPointer(
+                    absorbing: _saving,
+                    child: BackButton(
+                      color: AppColors.headerAction,
+                      onPressed: widget.onClose,
                     ),
-                    Expanded(
-                      child: Text(
-                        L10n.t('movementTitle'),
-                        style: TextStyles.sectionTitle,
-                      ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      L10n.t('movementTitle'),
+                      style: TextStyles.sectionTitle,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
             const AppDivider(height: 1),
             Expanded(child: body),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MovementModeTabs extends StatelessWidget {
+  const _MovementModeTabs({required this.selected, required this.onSelected});
+
+  final AssetMovementKind selected;
+  final ValueChanged<AssetMovementKind> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    const inset = AppSlidingTabTrack.inset;
+    const pill = AppSlidingTabTrack.selectionRadius;
+    final labels = AppSlidingTabTrack.labelStyle(context);
+    return AppSlidingTabTrack(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: selected.index.toDouble()),
+        duration: AppButtonStyle.duration(
+          context,
+          AppSlidingTabTrack.animationMilliseconds,
+        ),
+        curve: Curves.easeOutCubic,
+        builder: (context, page, _) => Stack(
+          children: [
+            Positioned.fill(
+              child: AppSlidingTabDividers(
+                count: AssetMovementKind.values.length,
+                keyPrefix: 'movement-mode-separator',
+              ),
+            ),
+            Positioned.fill(
+              child: Padding(
+                padding: const EdgeInsets.all(inset),
+                child: Align(
+                  alignment: AlignmentDirectional(page - 1.0, 0),
+                  child: FractionallySizedBox(
+                    widthFactor: 1 / AssetMovementKind.values.length,
+                    heightFactor: 1,
+                    child: DecoratedBox(
+                      key: const ValueKey('movement-mode-indicator'),
+                      decoration: AppSlidingTabTrack.selectionDecoration,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: inset),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final mode in AssetMovementKind.values)
+                      Expanded(
+                        child: Semantics(
+                          selected: mode == selected,
+                          child: AppTapSurface(
+                            key: ValueKey('movement-${mode.name}'),
+                            scaleOnPress: false,
+                            minimumSize: const Size(
+                              0,
+                              AppSlidingTabTrack.minSelectionHeight + 2 * inset,
+                            ),
+                            borderRadius: pill,
+                            onTap: () => onSelected(mode),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 4 + inset,
+                              ),
+                              child: Center(
+                                child: Text(
+                                  assetMovementLabel(mode),
+                                  textAlign: TextAlign.center,
+                                  style: labels.copyWith(
+                                    color: AppSlidingTabTrack.labelColor(
+                                      page,
+                                      mode.index,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),
