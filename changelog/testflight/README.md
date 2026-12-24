@@ -1,5 +1,7 @@
 # TestFlight 测试说明
 
+[3.3.0（116）](../../docs/release-checks/3.3.0-116-testflight.md) 资产变动滑块跟手，松手后吸附，横滑无触感。内测组可更新，公测组可更新。
+
 [3.3.0（115）](../../docs/release-checks/3.3.0-115-testflight.md) 调整资产卡片菜单和只读详情，资产变动支持横划切换。内测组可更新，公测组可更新。
 
 [3.3.0（114）](../../docs/release-checks/3.3.0-114-testflight.md) 统一资产变动 Tab 和 iPad 返回入口，收入日历保留零笔，补充总览换日说明。内测组可更新，公测组可更新。
