@@ -59,9 +59,7 @@ class _HoldingProfitSheet extends StatefulWidget {
 }
 
 class _HoldingProfitSheetState extends State<_HoldingProfitSheet>
-    with
-        SingleTickerProviderStateMixin,
-        SheetModeSwipe<_HoldingProfitSheet, _Mode> {
+    with SheetModeSwipe<_HoldingProfitSheet, _Mode> {
   @override
   List<_Mode> get modes => _Mode.values;
   @override
@@ -79,7 +77,7 @@ class _HoldingProfitSheetState extends State<_HoldingProfitSheet>
     widget.onChanged(included);
   }
 
-  Widget _values(HoldingProfit values) {
+  Widget _values(HoldingProfit values, bool included) {
     final amount = values.amount(included);
     final color = ProfitUtil.colorOf(amount);
     Widget line(String text, TextStyle style) => Directionality(
@@ -111,15 +109,6 @@ class _HoldingProfitSheetState extends State<_HoldingProfitSheet>
 
   @override
   Widget build(BuildContext context) {
-    final positions = widget.positions.toList()
-      ..sort((a, b) {
-        final x = a.values.amount(included), y = b.values.amount(included);
-        if (x.isFinite != y.isFinite) return x.isFinite ? -1 : 1;
-        final order = y.compareTo(x);
-        return order != 0
-            ? order
-            : a.stock.positionKey.compareTo(b.stock.positionKey);
-      });
     return withModeSwipe(
       AppFormSheet(
         title: StockConfig.assetTotalProfit,
@@ -136,45 +125,57 @@ class _HoldingProfitSheetState extends State<_HoldingProfitSheet>
               ),
               child: modeTabs(),
             ),
-            Flexible(
-              child: RecordList(
-                itemCount: positions.isEmpty ? 2 : positions.length + 1,
-                note: L10n.t('holdingProfitScope'),
-                itemBuilder: (context, index) {
-                  if (index == 0) {
-                    final amount = widget.total.amount(included);
-                    return HoldingSummaryRow(
-                      marketValue: widget.marketValue,
-                      currency: widget.currency,
-                      amountLabel: StockConfig.homeProfitHeader,
-                      amount: CurrencyUtil.formatMoney(
-                        amount,
-                        widget.currency,
-                        compact: true,
-                        showPositiveSign: true,
-                      ),
-                      rateLabel: L10n.t('holdingProfitRate'),
-                      rate: ProfitUtil.percent(widget.total.percent(included)),
-                      color: ProfitUtil.colorOf(amount),
-                    );
-                  }
-                  if (positions.isEmpty) {
-                    return RecordEmptyState(
-                      icon: Icons.trending_up,
-                      title: L10n.t('homeEmptyTitle'),
-                    );
-                  }
-                  final item = positions[index - 1];
-                  return HoldingStockCard(
-                    stock: item.stock,
-                    trailing: _values(item.values),
-                  );
-                },
-              ),
-            ),
+            Flexible(child: modePages(_pageFor)),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _pageFor(_Mode mode) {
+    final included = mode == _Mode.included;
+    final positions = widget.positions.toList()
+      ..sort((a, b) {
+        final x = a.values.amount(included), y = b.values.amount(included);
+        if (x.isFinite != y.isFinite) return x.isFinite ? -1 : 1;
+        final order = y.compareTo(x);
+        return order != 0
+            ? order
+            : a.stock.positionKey.compareTo(b.stock.positionKey);
+      });
+    return RecordList(
+      itemCount: positions.isEmpty ? 2 : positions.length + 1,
+      note: L10n.t('holdingProfitScope'),
+      itemBuilder: (context, index) {
+        if (index == 0) {
+          final amount = widget.total.amount(included);
+          return HoldingSummaryRow(
+            marketValue: widget.marketValue,
+            currency: widget.currency,
+            amountLabel: StockConfig.homeProfitHeader,
+            amount: CurrencyUtil.formatMoney(
+              amount,
+              widget.currency,
+              compact: true,
+              showPositiveSign: true,
+            ),
+            rateLabel: L10n.t('holdingProfitRate'),
+            rate: ProfitUtil.percent(widget.total.percent(included)),
+            color: ProfitUtil.colorOf(amount),
+          );
+        }
+        if (positions.isEmpty) {
+          return RecordEmptyState(
+            icon: Icons.trending_up,
+            title: L10n.t('homeEmptyTitle'),
+          );
+        }
+        final item = positions[index - 1];
+        return HoldingStockCard(
+          stock: item.stock,
+          trailing: _values(item.values, included),
+        );
+      },
     );
   }
 }

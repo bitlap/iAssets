@@ -18,6 +18,15 @@
 
 修改政策时核对三语正文、联系方式、目录和语言切换。发布前同时核对 App Store Connect 的隐私网址、产品描述和 TestFlight 共享简介。
 
+## Android 截图复核
+
+正式送审、上架核对和官网部署前，同时核对两端的手机和平板截图。检查三语各八个场景，特别留意股票列表、分析页、图标是否加载、平板分栏和 Android 内测标识。对照 README 对应语言的手机预览、平板链接及官网平台和设备切换。
+
+1. 运行 `python3 site/check_docs.py --release`。共享界面、演示数据、三语文案、采集脚本、iOS 图片清单或 Android 采集记录变化后，旧的复核记录失效。摘要用于提示复核，不能代替目视检查。
+2. 图片过期时，在干净工作区对专用手机和平板模拟器分别运行 `python3 scripts/capture_android.py --device <模拟器编号> --output <新目录> --language all --flavor internal --seed <同一演示种子>`。核对采集记录和实际界面，用原始 PNG 更新 `docs/images/android-beta/` 下的图片和清单，记录真实采集提交、种子、尺寸、路径和 SHA-256。
+3. 确认画面后运行 `python3 site/check_docs.py --review-android "实际重拍范围或画面未受影响的理由"`。复用图片时保留原始采集 SHA。此命令只写入清单中的复核记录，不重拍或更改图片。将清单与相应改动一同提交。
+4. 正式发布运行 `bash scripts/check_release_tools.sh --official`，官网运行 `bash site/check.sh`。两者都检查 Android 手机和平板共 48 张 PNG 的路径、尺寸、摘要与复核记录。部署后由 `site/check_live.py` 对照线上资源。
+
 ## 本地预览
 
 在仓库根目录用 Python 3.9+ 构建。以下命令只生成本地文件并启动预览。

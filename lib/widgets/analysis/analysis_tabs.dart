@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../common/app_action_button.dart';
-import '../common/app_button_style.dart';
 import '../common/app_sliding_tab_track.dart';
 import '../common/app_tap_surface.dart';
 import '../common/app_ui.dart';
@@ -98,19 +97,7 @@ class _AnalysisPagerState extends State<AnalysisPager> {
   void _select(int index) {
     if (!_pages.hasClients || _pages.page == index) return;
     appSelectionFeedback();
-    final duration = AppButtonStyle.duration(
-      context,
-      AppSlidingTabTrack.animationMilliseconds,
-    );
-    if (duration == Duration.zero) {
-      _pages.jumpToPage(index);
-    } else {
-      _pages.animateToPage(
-        index,
-        duration: duration,
-        curve: Curves.easeOutCubic,
-      );
-    }
+    AppSlidingTabTrack.animateTo(context, _pages, index);
   }
 
   @override

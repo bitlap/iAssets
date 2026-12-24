@@ -1,7 +1,9 @@
 """Check tracked Markdown references and the shared screenshot set offline."""
+import argparse
 import hashlib
 import json
 import re
+import struct
 import subprocess
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -10,7 +12,49 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\]\(<?([^\s)>]+)|<(?:img|a)\s+[^>]*?\b(?:src|href)="([^"]+)"')
 
 
-def check():
+ANDROID = ROOT / 'docs/images/android-beta/manifest.json'
+# 使用工作树内容，不依赖完整 Git 历史或 squash 前的提交仍在本地。
+UI_DIRS = ('lib/widgets/', 'lib/config/', 'lib/services/demo/', 'assets/',
+           'android/app/src/main/res/')
+UI_FILES = {'lib/main.dart', 'lib/l10n/l10n.dart', 'lib/l10n/strings_en.dart',
+            'lib/l10n/strings_zh.dart', 'lib/l10n/strings_zh_hant.dart',
+            'integration_test/readme_capture_test.dart', 'scripts/capture_android.py'}
+
+
+def review_inputs(root, tracked, android):
+    digest = hashlib.sha256()
+    for name in sorted(tracked):
+        if name in UI_FILES or name.startswith(UI_DIRS):
+            digest.update(name.encode() + b'\0' + hashlib.sha256((root / name).read_bytes()).digest())
+    capture = {k: v for k, v in android.items() if k != 'review'}
+    return {
+        'uiSha256': digest.hexdigest(),
+        'iosManifestSha256': hashlib.sha256((root / 'docs/images/manifest.json').read_bytes()).hexdigest(),
+        'androidCaptureSha256': hashlib.sha256(json.dumps(capture, sort_keys=True).encode()).hexdigest(),
+    }
+
+
+def check_review(inputs, review):
+    changed = [key for key, value in inputs.items() if review.get(key) != value]
+    if changed or not str(review.get('reason') or '').strip():
+        raise SystemExit('Android screenshot review required: ' + ', '.join(changed) +
+                         '\n复核 Android 手机和平板三语截图，更新受影响的图片后按 site/README.md 记录结果。')
+
+
+def check_android_png(image, data):
+    path = image['path']
+    expected = f"docs/images/android-beta/{image['device']}/{image['language']}-light-{image['scene']}.png"
+    if path != expected or data[:8] != b'\x89PNG\r\n\x1a\n' or data[12:16] != b'IHDR' or len(data) < 24:
+        return f'Invalid Android image or device/language/scene: {path}'
+    width, height = struct.unpack('>II', data[16:24])
+    if (width, height) != (image['width'], image['height']) or min(width, height) <= 0:
+        return f'Android screenshot size mismatch: {path}'
+    if hashlib.sha256(data).hexdigest() != image['sha256']:
+        return f'Android screenshot checksum mismatch: {path}'
+    return None
+
+
+def check(*, release=False, review_android=None):
     tracked = set(subprocess.check_output(
         ['git', 'ls-files', '-z'], cwd=ROOT, text=True).strip('\0').split('\0'))
     docs = sorted(name for name in tracked if name.endswith('.md'))
@@ -39,7 +83,13 @@ def check():
             errors.append(f'Missing or unexpected screenshot: {name}')
         elif hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != img['webpSha256']:
             errors.append(f'Screenshot checksum mismatch: {name}')
-    android = json.loads((ROOT / 'docs/images/android-beta/manifest.json').read_text())
+    android = json.loads(ANDROID.read_text())
+    scenes = json.loads((ROOT / 'scripts/app_store/screenshots.json').read_text())['order']
+    if len(set(scenes)) != 8 or manifest['order'] != scenes:
+        errors.append('Expected the eight shared screenshot scenes in display order')
+    if (android.get('status') != 'beta' or android.get('captureFlavor') != 'internal'
+            or not re.fullmatch('[0-9a-f]{40}', android.get('sourceSHA', ''))):
+        errors.append('Android screenshots require beta status, internal flavor and capture SHA')
     expected_android = {f'docs/images/android-beta/{device}/{lang}-light-{scene}.png'
                         for device in ('phone', 'tablet') for lang in ('en', 'zh', 'zh-hant')
                         for scene in manifest['order']}
@@ -47,14 +97,27 @@ def check():
         errors.append('Android screenshots must cover both devices, three languages and eight scenes')
     for image in android['files']:
         name = image['path']
-        if name not in tracked or not (ROOT / name).is_file():
+        if name not in expected_android or name not in tracked or not (ROOT / name).is_file():
             errors.append(f'Missing Android screenshot: {name}')
-        elif hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != image['sha256']:
-            errors.append(f'Android screenshot checksum mismatch: {name}')
+        elif error := check_android_png(image, (ROOT / name).read_bytes()):
+            errors.append(error)
     if errors:
         raise SystemExit('\n'.join(errors))
+    if release or review_android is not None:
+        inputs = review_inputs(ROOT, tracked, android)
+        if review_android is not None:
+            if not review_android.strip():
+                raise SystemExit('请填写实际重拍范围或复用理由。')
+            android['review'] = dict(inputs, reason=review_android.strip())
+            ANDROID.write_text(json.dumps(android, ensure_ascii=False, indent=2) + '\n')
+        check_review(inputs, android.get('review', {}))
+        print('Android beta screenshot review verified: phone + tablet, 3 languages, 8 scenes')
     print(f'Checked local links in {len(docs)} Markdown files and {len(images) + len(android["files"])} screenshots')
 
 
 if __name__ == '__main__':
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--release', action='store_true', help='Require a current Android screenshot review')
+    mode.add_argument('--review-android', metavar='REASON', help='Record a completed visual review')
+    check(**vars(parser.parse_args()))

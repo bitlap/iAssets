@@ -194,6 +194,8 @@ StoreKit 2 交易在设备端验证，应用启动、回到前台、收到交易
 
 真机/沙盒验证建议覆盖：首次购买、取消、待批准购买、恢复、跨设备恢复、订阅到期、续订、退款撤销、宽限期、订阅转买断，以及网络断开/恢复；生产环境老用户凭据单独记录验证状态。未完成的项目如实标记，不要求用户先提供人工验收证明才能继续已授权送审。Flutter 单元测试中的模拟权益不代表真实付款链路已验证。
 
+正式送审及上架核对时运行 `bash scripts/check_release_tools.sh --official`，检查 Android 内测截图是否与最新界面及 iOS 展示图一同复核。日常 CI 继续校验完整性，官网部署另由 `site/check.sh` 强制检查时效。见[Android 截图复核](../site/README.md#android-截图复核)。
+
 ## 展示图维护
 
 单独重拍简体中文时，给两台设备的 `capture_readme.py`、原图校验 `prepare_readme_images.py` 和安装 `install_app_store_images.py` 都加上 `--language zh`。渲染命令保持不变。此模式使用中文示例账户名，只替换两台设备的 16 张简体图。也可指定 `en` 或 `zh-hant`。清单中单独更新的语言以 `renderingByLanguage` 的排版记录为准，其余沿用 `rendering`。
