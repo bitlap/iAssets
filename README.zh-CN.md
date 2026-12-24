@@ -68,10 +68,10 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | --- | --- |
 | [GitHub Issues](https://github.com/bitlap/iAssets/issues) | 问题反馈与功能请求 |
 | [邮箱](mailto:dreamylost@outlook.com) | dreamylost@outlook.com，直接联系开发者 |
-| [微信](docs/images/community/wechat-admin.jpg) | 扫码添加管理员，备注 iAssets，由管理员邀请入群 |
+| [微信交流（中文）](docs/images/community/wechat-admin.jpg) | 扫码添加管理员，备注 iAssets，由管理员邀请入群 |
 
 <details>
-<summary>展开管理员微信二维码</summary>
+<summary>微信交流（中文）：展开管理员二维码</summary>
 
 扫码添加管理员，备注 **iAssets**，由管理员邀请入群。点击图片可查看原图。
 
