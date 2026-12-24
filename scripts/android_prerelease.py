@@ -59,7 +59,7 @@ def validate(directory, run):
 
     state = build_state(run, evidence)
     if not split_build:
-        apk_name = notes.android_apk_name(state['version'], build, run['head_sha'])
+        apk_name = notes.legacy_apk_name(state['version'], build, run['head_sha'])
         if state['apk'] != apk_name:
             raise ValueError('Unexpected artifact APK name')
         state['size'] = (directory / apk_name).stat().st_size
@@ -107,6 +107,35 @@ def finish_replacement(release, current, version):
     return api('/releases/' + str(release['id'])), completed
 
 
+def reserve_beta_names(release, previous, version):
+    """Keep the old draft APKs under their build-specific names until replacement succeeds."""
+    archived = []
+    renames = []
+    assets = {asset['name']: asset for asset in release['assets']}
+    for apk in previous['apks']:
+        name = notes.legacy_apk_name(version, previous['build'], previous['sourceSHA'], apk['abi'])
+        saved = {**apk, 'apk': name}
+        archived.append(saved)
+        # A previous attempt may have stopped after any individual rename.
+        if name in assets:
+            note_sync.verify_apks(release, [saved])
+            if name != apk['apk'] and apk['apk'] in assets:
+                raise ValueError('Conflicting draft APK names')
+        else:
+            note_sync.verify_apks(release, [apk])
+            renames.append((assets[apk['apk']]['id'], name))
+    for asset_id, name in renames:
+        api(f'/releases/assets/{asset_id}', 'PATCH', {'name': name})
+    path = '/releases/' + str(release['id'])
+    release = api(path)
+    previous = {**previous, 'apks': archived}
+    note_sync.verify_state(release, previous, version)
+    base, _ = notes.split_android(release['body'])
+    body = notes.compose(base, version, previous, draft_tag=release['tag_name'])
+    api(path, 'PATCH', {'body': body})
+    return api(path), previous
+
+
 def publish(run, evidence, files, hashes):
     version = evidence['version'].removesuffix('-internal')
     release = note_sync.find_version(version, api)
@@ -118,7 +147,7 @@ def publish(run, evidence, files, hashes):
     if release['name'] != 'v' + version or release['prerelease']:
         raise ValueError('Unexpected target version draft')
     _, previous = notes.split_android(release['body'] or '')
-    note_sync.verify_state(release, previous, version)
+    notes.validate_android_state(previous, version)
     if previous and int(previous['build']) > int(evidence['build']):
         return {'url': release['html_url'], 'apkURL': None, 'sourceSHA': run['head_sha'],
                 'build': evidence['build'], 'skipped': 'A newer Android build is already attached'}
@@ -127,11 +156,20 @@ def publish(run, evidence, files, hashes):
     apks = notes.android_apks(state)
     prior_apks = notes.android_apks(previous) if previous else []
     replaced = notes.android_apks(previous['replaced']) if previous and 'replaced' in previous else []
+    reserve = (previous and int(previous['build']) < int(state['build']) and
+               any(a['apk'] == b['apk'] for a in prior_apks for b in apks))
     allowed = {item['apk'] for item in apks + prior_apks + replaced}
+    if reserve:
+        allowed.update(notes.legacy_apk_name(version, previous['build'], previous['sourceSHA'], a['abi'])
+                       for a in prior_apks)
     if len({a['name'] for a in release['assets']}) != len(release['assets']) or any(a['name'] not in allowed for a in release['assets']):
         raise ValueError('Unexpected version release attachments')
-    note_sync.verify_apks(release, apks, allow_missing=True)
+    if not reserve or replaced:
+        note_sync.verify_state(release, previous, version)
     release, previous = finish_replacement(release, previous, version)
+    if reserve:
+        release, previous = reserve_beta_names(release, previous, version)
+    note_sync.verify_apks(release, apks, allow_missing=True)
     if previous and previous['build'] == state['build'] and previous != state:
         raise ValueError('This build number is already attached to different APKs')
 

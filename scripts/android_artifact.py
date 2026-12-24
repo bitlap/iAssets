@@ -76,7 +76,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     apks = []
     for abi, apk in inputs.items():
-        name = android_apk_name(version.removesuffix('-internal'), args.build, sha, abi)
+        name = android_apk_name(version.removesuffix('-internal'), abi)
         shutil.copy2(apk, output / name)
         apks.append({'abi': abi, 'apk': name, 'size': apk.stat().st_size,
                      'sha256': hashlib.sha256(apk.read_bytes()).hexdigest()})

@@ -77,7 +77,7 @@ class GitHubReleaseNotesTests(unittest.TestCase):
         (renderer.ROOT / 'changelog/android-test.md').write_text('## English\n\n- Test')
         version, build, sha = '3.3.0', '100046', 'a' * 40
         apks = [
-            {'abi': abi, 'apk': renderer.android_apk_name(version, build, sha, abi),
+            {'abi': abi, 'apk': renderer.android_apk_name(version, abi),
              'size': (size + 1) * 1_000_000, 'sha256': 'b' * 64}
             for abi, size in zip(renderer.ANDROID_ABIS, (32, 31, 34))
         ]
@@ -90,6 +90,9 @@ class GitHubReleaseNotesTests(unittest.TestCase):
             self.assertIn('/releases/download/untagged-deadbeef/' + apk['apk'], draft)
             self.assertIn('/releases/download/v3.3.0/' + apk['apk'], public)
         self.assertNotIn('untagged-deadbeef', public)
+        self.assertIn('iAssets-3.3.0-beta-arm64-v8a.apk', public)
+        with self.assertRaisesRegex(ValueError, 'current Android APK'):
+            renderer.validate_android_state({**state, 'replaced': {**state, 'build': '100045'}}, version)
         with self.assertRaisesRegex(ValueError, 'Invalid Android download tag'):
             renderer.compose(base, version, state, draft_tag='unrelated')
 

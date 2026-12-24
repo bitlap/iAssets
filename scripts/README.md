@@ -131,7 +131,7 @@ Release Drafter 工作流使用 `scripts/release_notes_sync.py` 维护一个 `v<
 
 推送正式 `v<版本>` tag 或 Release 发布时自动更新 Android 章节。tag 对应的主说明从该 tag 解析到的实际归档读取，不用当前 HEAD 代替；历史 tag 的 Flutter CI 成功后也会补查。该流程不创建或移动 tag，不公开草稿，不上传 TestFlight，不改变 Latest。
 
-Android 构建成功后，[APK 同步工作流](../.github/workflows/android-prerelease.yml)将验证过的三个架构 APK 附到同版本草稿，和草稿刷新共用串行锁。APK 来源、构建号、文件大小和各包摘要保留在托管章节内，校验文件继续留在 CI。日常构建仅更新草稿，不覆盖已公开版本的测试附件；旧任务不能回退更高构建号。草稿内 APK 未公开时，日常测试使用 Actions 产物。
+Android 构建成功后，[APK 同步工作流](../.github/workflows/android-prerelease.yml)将验证过的三个架构 APK 附到同版本草稿，和草稿刷新共用串行锁。下载文件名采用 `iAssets-<版本>-beta-<架构>.apk`，例如 `iAssets-3.3.0-beta-arm64-v8a.apk`。应用 ID 和签名沿用原内测配置。同版本草稿更新时，先将旧包改为带构建信息的临时名称，新包验证通过后再清理。APK 来源、构建号、文件大小和各包摘要保留在托管章节内，校验文件继续留在 CI。日常构建仅更新草稿，不覆盖已公开版本的测试附件；旧任务不能回退更高构建号。草稿内 APK 未公开时，日常测试使用 Actions 产物。
 
 重要功能和关键提醒继续在三语日志中加粗；Apple 文案生成器不包含 GitHub 的 Android 章节。`python3 scripts/github_release_notes.py --version <版本> --base-only` 输出主说明，`--android-state <JSON> --published` 用已核验状态生成正式版本的公开 APK 章节。`release_notes_sync.py --version <版本> --tag v<版本>` 可安全重跑，仅更新该版本章节。
 
