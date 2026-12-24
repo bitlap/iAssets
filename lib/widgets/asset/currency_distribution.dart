@@ -208,10 +208,9 @@ class _DistributionState extends State<CurrencyDistribution> {
       title: StockConfig.assetPositionRatioLabel,
       leading: group == null
           ? null
-          : IconButton(
-              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          : BackButton(
+              color: AppColors.headerAction,
               onPressed: () => setState(() => selected = null),
-              icon: Icon(Icons.chevron_left, color: AppColors.accent),
             ),
       footer: confirmButton(
         onTap: () => Navigator.pop(context),

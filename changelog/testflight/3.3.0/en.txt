@@ -1,5 +1,5 @@
 • Record balance increases and decreases, and transfers between asset accounts in the same currency. Review them in change history.
-• Check field spacing in the asset, trade and dividend forms.
+• Switch between Increase, Decrease and Transfer to check that the amount and note stay filled. Check the income calendar’s zero pending count and the day boundary in Overview’s Daily change details.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 

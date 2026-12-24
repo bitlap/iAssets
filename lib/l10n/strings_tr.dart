@@ -972,7 +972,7 @@ const Map<String, String> stringsTr = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Pozisyon ısı haritası",
-  "dashboardDailyHelp": "Dünkü son tam değerlemeye göre değişim, para giriş ve çıkışları ile döviz kuru değişimlerini içerir.",
+  "dashboardDailyHelp": "Gün, cihazın yerel saatine göre gece yarısında başlar. Dünkü son tam değerlemeye göre değişim, para giriş ve çıkışları ile döviz kuru değişimlerini içerir. Hisse senedi kâr ve zararı için gün, ABD Doğu saatiyle 09.00’da başlar.",
   "dashboardDaily": "Günlük değişim",
   "profitChartRateHelp": "Kâr ve zarar grafiğinde her gün için o gün kaydedilen döviz kuru kullanılır. Bugün veya geçmiş kur verisi bulunmayan günler için mevcut en son kur uygulanır.",
   "profitTrendHint": "İki kayıt sonrasında eğilim gösterilir",

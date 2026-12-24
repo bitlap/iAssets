@@ -1,5 +1,5 @@
 • Registe aumentos e reduções de saldo e transferências entre contas de ativos na mesma moeda. Consulte o histórico de alterações.
-• Verifique o espaçamento dos formulários de ativos, transações e dividendos.
+• Alterne entre Aumentar, Diminuir e Transferir e confirme que o montante e a nota são mantidos. Verifique se o calendário mostra zero rendimentos a conferir e consulte a explicação sobre a mudança de dia.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

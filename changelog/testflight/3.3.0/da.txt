@@ -1,5 +1,5 @@
 • Registrér stigninger, fald og overførsler mellem aktivkonti i samme valuta, og se dem i ændringshistorikken.
-• Kontrollér afstanden mellem felterne for aktiver, handler og udbytter.
+• Skift mellem Forøg, Reducer og Overfør, og kontrollér, at beløb og note bevares. Kontrollér, at indkomstkalenderen viser nul afventende poster, og læs forklaringen af døgnskiftet under dagens ændring.
 
 Opdater alle enheder før synkronisering. Ældre versioner kan ikke importere sikkerhedskopier i format 4 med kontodata. Test opdatering, iCloud og gendannelse af køb på en enhed. TestFlight kan ikke bekræfte tidligere brugeres rettigheder i produktionsversionen.
 

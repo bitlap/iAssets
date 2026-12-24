@@ -968,7 +968,7 @@ const Map<String, String> stringsFr = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Carte des positions",
-  "dashboardDailyHelp": "Variation depuis la dernière valorisation complète d’hier, y compris les entrées et sorties de fonds et les variations de change.",
+  "dashboardDailyHelp": "La journée commence à minuit dans le fuseau horaire de votre appareil. Variation depuis la dernière valorisation complète d’hier, y compris les entrées et sorties de fonds et les variations de change. Pour les gains et pertes sur actions, la journée commence à 9 h, heure de l’Est des États-Unis.",
   "dashboardDaily": "Variation du jour",
   "profitChartRateHelp": "Le graphique des gains et pertes utilise le taux de change enregistré pour chaque jour. Pour aujourd’hui ou si le taux historique manque, le dernier taux disponible est utilisé.",
   "profitTrendHint": "La tendance apparaît après deux relevés",

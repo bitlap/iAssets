@@ -1,5 +1,5 @@
 • Registrer økninger, reduksjoner og overføringer mellom aktivakontoer i samme valuta. Se dem i endringshistorikken.
-• Kontroller avstanden mellom feltene i skjemaene for eiendeler, handler og utbytte.
+• Bytt mellom Øk, Reduser og Overfør, og sjekk at beløp og notat beholdes. Kontroller at inntektskalenderen viser null poster til kontroll, og les forklaringen av døgnskiftet under dagens endring.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

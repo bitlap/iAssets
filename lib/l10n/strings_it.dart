@@ -969,7 +969,7 @@ const Map<String, String> stringsIt = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Mappa delle posizioni",
-  "dashboardDailyHelp": "Variazione dall’ultima valutazione completa di ieri. Include entrate e uscite di fondi e variazioni dei tassi di cambio.",
+  "dashboardDailyHelp": "Il giorno inizia a mezzanotte nel fuso orario del dispositivo. Variazione dall’ultima valutazione completa di ieri. Include entrate e uscite di fondi e variazioni dei tassi di cambio. Per i profitti e le perdite delle azioni, il giorno inizia alle 9:00, ora della costa orientale degli Stati Uniti.",
   "dashboardDaily": "Variazione giornaliera",
   "profitChartRateHelp": "Il grafico dei profitti e delle perdite usa il tasso di cambio registrato per ogni giorno. Per oggi o se manca il tasso storico, usa l’ultimo disponibile.",
   "profitTrendHint": "L’andamento appare dopo due rilevazioni",

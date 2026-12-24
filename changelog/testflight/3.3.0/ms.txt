@@ -1,5 +1,5 @@
 • Rekod kenaikan dan pengurangan baki serta pindahan antara akaun aset dalam mata wang yang sama. Semak dalam sejarah perubahan.
-• Semak jarak antara medan dalam borang aset, dagangan dan dividen.
+• Tukar antara Tambah, Kurang dan Pindah untuk memastikan amaun serta nota dikekalkan. Semak angka sifar dalam kalendar pendapatan dan penerangan pertukaran hari dalam butiran perubahan harian.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

@@ -954,7 +954,7 @@ const Map<String, String> stringsKo = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "보유 종목 히트맵",
-  "dashboardDailyHelp": "어제 모든 자산을 마지막으로 평가한 시점과 비교합니다. 입출금과 환율 변동이 포함됩니다.",
+  "dashboardDailyHelp": "기기의 현지 시간 기준으로 자정에 날짜가 바뀝니다. 어제 모든 자산을 마지막으로 평가한 시점과 비교합니다. 입출금과 환율 변동이 포함됩니다. 주식 손익의 기준일은 미국 동부 시간 오전 9시에 바뀝니다.",
   "dashboardDaily": "일간 등락률",
   "profitChartRateHelp":
       "손익 차트는 날짜별로 기록된 환율을 적용합니다. 오늘 또는 과거 환율이 없는 날에는 사용 가능한 최신 환율을 적용합니다.",

@@ -67,8 +67,11 @@ class AppColors {
 
   // 图标
   // 首页菜单和币种使用相同的中性前景色，与玻璃操作底板协调。
-  static Color get headerAction =>
-      isDark ? const Color(0xFFC3C5CB) : const Color(0xFF54575F);
+  static Color get headerAction => headerActionFor(_brightness);
+  static Color headerActionFor(Brightness brightness) =>
+      brightness == Brightness.dark
+      ? const Color(0xFFC3C5CB)
+      : const Color(0xFF54575F);
   static Color get iconMuted =>
       isDark ? const Color(0xFF48484A) : const Color(0xFFAEAEB2);
   static Color get switchInactiveTrack =>

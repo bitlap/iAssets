@@ -379,10 +379,7 @@ void main() {
       );
       final title = find.text(L10n.t('assetTotalAssets'));
       expect(tester.getRect(totalStatus).left - tester.getRect(title).right, 6);
-      expect(
-        tester.getRect(totalStatus).right,
-        lessThan(tester.getRect(currencyLabel).left),
-      );
+      expect(currencyLabel, findsNothing);
       expect(find.text('处理中…'), findsNothing);
       expect(
         find.byKey(const ValueKey('overview-allocation-refreshing')),

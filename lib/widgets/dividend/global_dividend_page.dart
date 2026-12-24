@@ -319,14 +319,6 @@ class GlobalDividendPageState extends State<GlobalDividendPage>
         elevation: 0,
         toolbarHeight: DividendStyle.appBarHeight,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: AppColors.textPrimary,
-            size: 18,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
         title: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

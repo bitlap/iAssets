@@ -1,5 +1,5 @@
 • Kirjaa saldon lisäykset ja vähennykset sekä siirrot saman valuutan varallisuustilien välillä. Tarkista ne muutoshistoriasta.
-• Tarkista kenttien välit varojen, kauppojen ja osinkojen lomakkeissa.
+• Vaihda lisäyksen, vähennyksen ja siirron välillä ja tarkista, että summa ja muistiinpano säilyvät. Tarkista tulokalenterin nollamäärä ja päivämuutoksen tiedoissa oleva selitys vuorokauden vaihtumisesta.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

@@ -1,5 +1,5 @@
 • Registra aumenti e diminuzioni di saldo e trasferimenti tra conti patrimoniali nella stessa valuta. Consultali nella cronologia delle modifiche.
-• Controlla la distanza tra i campi dei moduli per attività, operazioni e dividendi.
+• Passa da Aumenta a Riduci e Trasferisci per verificare che l’importo e la nota restino compilati. Controlla che il calendario mostri zero entrate da verificare e leggi quando cambia il giorno nei dettagli della variazione giornaliera.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

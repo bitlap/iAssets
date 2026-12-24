@@ -1,5 +1,5 @@
 • Leg saldotoenames, saldoafnames en overboekingen tussen vermogensrekeningen in dezelfde valuta vast. Bekijk ze in de wijzigingsgeschiedenis.
-• Controleer de veldafstand in formulieren voor bezittingen, transacties en dividend.
+• Wissel tussen Verhogen, Verlagen en Overboeken en controleer of het bedrag en de notitie behouden blijven. Controleer of de inkomstenkalender nul openstaande posten toont en lees wanneer de dag wisselt.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

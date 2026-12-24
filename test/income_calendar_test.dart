@@ -498,7 +498,7 @@ void main() {
     expect(find.byType(AppFormSheet), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
   });
-  testWidgets('跨月待核对存款登记后隐藏入口，跳转到实际结息日', (tester) async {
+  testWidgets('跨月待核对存款登记后保留零笔入口，跳转到实际结息日', (tester) async {
     tester.view.physicalSize = const Size(390, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -524,6 +524,11 @@ void main() {
     await drainTestStorage(tester);
     await tester.pumpAndSettle();
     final entry = find.byKey(const ValueKey('income-review'));
+    final zero = find.descendant(
+      of: entry,
+      matching: find.text(L10n.t('incomeEntryCount').replaceAll('{n}', '0')),
+    );
+    expect(zero, findsOneWidget);
     await tester.tap(entry);
     await tester.pumpAndSettle();
     expect(find.text(L10n.t('incomeReviewEmpty')), findsOneWidget);
@@ -539,7 +544,7 @@ void main() {
     await drainTestStorage(tester);
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
-    expect(entry, findsNothing);
+    expect(zero, findsOneWidget);
     expect(find.text(r'$117.25'), findsWidgets);
     expect(find.text(past.name), findsNWidgets(2));
     await tester.pumpWidget(const SizedBox.shrink());
@@ -572,7 +577,22 @@ void main() {
       );
       await drainTestStorage(tester);
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('income-review')), findsNothing);
+      final review = find.byKey(const ValueKey('income-review'));
+      expect(
+        find.descendant(
+          of: review,
+          matching: find.text(
+            L10n.t('incomeEntryCount').replaceAll('{n}', '0'),
+          ),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(review);
+      await tester.pumpAndSettle();
+      expect(find.text(L10n.t('incomeReviewEmpty')), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.close).hitTestable().last);
+      await tester.pumpAndSettle();
+
       Future<void> open() async {
         await tester.tap(
           find.byKey(ValueKey('income-${DepositTerm(today).id}')),

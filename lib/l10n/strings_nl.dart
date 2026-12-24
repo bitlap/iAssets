@@ -965,7 +965,7 @@ const Map<String, String> stringsNl = {
 
   // 收入日历与股票分析。
   "dashboardHeat": "Heatmap van posities",
-  "dashboardDailyHelp": "De verandering sinds de laatste volledige waardering van gisteren omvat stortingen, opnames en wisselkoersschommelingen.",
+  "dashboardDailyHelp": "De dag begint om middernacht in de lokale tijdzone van je apparaat. De verandering sinds de laatste volledige waardering van gisteren omvat stortingen, opnames en wisselkoersschommelingen. Voor winst en verlies op aandelen begint de dag om 9.00 uur Amerikaanse oostkusttijd.",
   "dashboardDaily": "Dagverschil",
   "profitChartRateHelp": "De winst- en verliesgrafiek gebruikt de vastgelegde wisselkoers per dag. Voor vandaag en dagen zonder historische koers geldt de laatst beschikbare koers.",
   "profitTrendHint": "De trend verschijnt na twee metingen",
