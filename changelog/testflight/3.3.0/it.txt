@@ -1,5 +1,5 @@
 • Controlla che Modifica asset sia la prima voce del menu della scheda. Tocca un deposito vincolato o un investimento per vedere i dettagli.
-• Scorri a sinistra o a destra nel modulo di movimento. Verifica che l’importo, la nota e la scheda Asset restino invariati.
+• Scorri nel modulo di movimento. Verifica che il selettore segua il dito e si posizioni senza vibrazioni. L’importo, la nota e la scheda Asset devono rimanere invariati.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 

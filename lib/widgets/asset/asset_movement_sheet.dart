@@ -56,7 +56,14 @@ class AssetMovementSheet extends StatefulWidget {
   State<AssetMovementSheet> createState() => _AssetMovementSheetState();
 }
 
-class _AssetMovementSheetState extends State<AssetMovementSheet> {
+class _AssetMovementSheetState extends State<AssetMovementSheet>
+    with SingleTickerProviderStateMixin {
+  static const _minSwipeDistance = 36.0;
+
+  final _modeTrackKey = GlobalKey();
+  late final AnimationController _modePosition;
+  ({double startX, double startPage, double tabWidth, double direction})?
+  _modeDrag;
   final _amount = TextEditingController();
   final _note = TextEditingController();
   late AssetBase _source = widget.initialAsset;
@@ -65,7 +72,6 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
       ? AssetMovementKind.increase
       : AssetMovementKind.transfer;
   bool _saving = false;
-  double? _swipeStartX;
   String? _saveError;
 
   List<AssetBase> get _accounts =>
@@ -81,6 +87,11 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
   void initState() {
     super.initState();
     _target = _targets.firstOrNull;
+    _modePosition = AnimationController(
+      vsync: this,
+      upperBound: AssetMovementKind.values.length - 1.0,
+      value: _kind.index.toDouble(),
+    );
     _amount.addListener(_changed);
     _note.addListener(_changed);
   }
@@ -89,42 +100,86 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
 
   @override
   void dispose() {
+    _modePosition.dispose();
     _amount.dispose();
     _note.dispose();
     super.dispose();
   }
 
-  void _selectKind(AssetMovementKind kind) {
-    if (_saving || kind == _kind) return;
-    appSelectionFeedback();
-    setState(() {
-      _kind = kind;
-      _saveError = null;
-    });
+  void _selectKind(AssetMovementKind kind, {bool feedback = false}) {
+    if (!_saving && kind != _kind) {
+      if (feedback) appSelectionFeedback();
+      setState(() {
+        _kind = kind;
+        _saveError = null;
+      });
+    }
+    _modePosition.animateTo(
+      _kind.index.toDouble(),
+      duration: AppButtonStyle.duration(
+        context,
+        AppSlidingTabTrack.animationMilliseconds,
+      ),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  void _startModeSwipe(DragStartDetails details) {
+    final track = _modeTrackKey.currentContext?.findRenderObject();
+    if (_saving || track is! RenderBox || !track.hasSize) return;
+    final width = track.size.width - 2 * AppSlidingTabTrack.inset;
+    if (width <= 0) return;
+    final onTrack = track.size.contains(
+      track.globalToLocal(details.globalPosition),
+    );
+    final ltr = Directionality.of(context) == TextDirection.ltr;
+    _modePosition.stop();
+    _modeDrag = (
+      startX: details.globalPosition.dx,
+      startPage: _modePosition.value,
+      tabWidth: width / AssetMovementKind.values.length,
+      // 拖动滑块时跟手，表单正文仍按翻页方向切换。
+      direction: onTrack == ltr ? 1.0 : -1.0,
+    );
+  }
+
+  void _updateModeSwipe(DragUpdateDetails details) {
+    final drag = _modeDrag;
+    if (drag == null || _saving) return;
+    final delta = (details.globalPosition.dx - drag.startX) * drag.direction;
+    _modePosition.value = drag.startPage + (delta / drag.tabWidth).clamp(-1, 1);
   }
 
   void _finishModeSwipe(DragEndDetails details) {
-    final start = _swipeStartX;
-    _swipeStartX = null;
-    if (start == null) return;
-    final distance = details.globalPosition.dx - start;
-    if (distance.abs() < 36) return;
-    final forward =
-        (distance < 0) == (Directionality.of(context) == TextDirection.ltr);
+    final drag = _modeDrag;
+    _modeDrag = null;
+    if (drag == null) return;
+    final distance = (details.globalPosition.dx - drag.startX) * drag.direction;
     final modes = AssetMovementKind.values;
-    final index = (_kind.index + (forward ? 1 : -1)).clamp(0, modes.length - 1);
+    final step = distance.abs() < _minSwipeDistance ? 0 : distance.sign.toInt();
+    final index = (_kind.index + step).clamp(0, modes.length - 1);
     _selectKind(modes[index]);
   }
 
-  Widget _withModeSwipe(Widget child) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    dragStartBehavior: DragStartBehavior.down,
-    // 表单内的横划由这里处理，到第一项或最后一项也不翻动外层的应用分页。
-    onHorizontalDragStart: (details) =>
-        _swipeStartX = details.globalPosition.dx,
-    onHorizontalDragEnd: _finishModeSwipe,
-    onHorizontalDragCancel: () => _swipeStartX = null,
-    child: child,
+  void _cancelModeSwipe() {
+    if (_modeDrag == null) return;
+    _modeDrag = null;
+    _selectKind(_kind);
+  }
+
+  Widget _withModeSwipe(Widget child) => Listener(
+    // Flutter 将已识别拖动的指针取消交给 onHorizontalDragEnd。
+    onPointerCancel: (_) => _cancelModeSwipe(),
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      dragStartBehavior: DragStartBehavior.down,
+      // 表单内的横划由这里处理，到第一项或最后一项也不翻动外层的应用分页。
+      onHorizontalDragStart: _startModeSwipe,
+      onHorizontalDragUpdate: _updateModeSwipe,
+      onHorizontalDragEnd: _finishModeSwipe,
+      onHorizontalDragCancel: _cancelModeSwipe,
+      child: child,
+    ),
   );
 
   void _selectSource(String? id) {
@@ -304,7 +359,12 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppFormSpacing.inputField,
           children: [
-            _MovementModeTabs(selected: _kind, onSelected: _selectKind),
+            _MovementModeTabs(
+              trackKey: _modeTrackKey,
+              position: _modePosition,
+              selected: _kind,
+              onSelected: (kind) => _selectKind(kind, feedback: true),
+            ),
             if (!transferring)
               source
             else
@@ -406,8 +466,15 @@ class _AssetMovementSheetState extends State<AssetMovementSheet> {
 }
 
 class _MovementModeTabs extends StatelessWidget {
-  const _MovementModeTabs({required this.selected, required this.onSelected});
+  const _MovementModeTabs({
+    required this.trackKey,
+    required this.position,
+    required this.selected,
+    required this.onSelected,
+  });
 
+  final Key trackKey;
+  final Animation<double> position;
   final AssetMovementKind selected;
   final ValueChanged<AssetMovementKind> onSelected;
 
@@ -417,13 +484,9 @@ class _MovementModeTabs extends StatelessWidget {
     const pill = AppSlidingTabTrack.selectionRadius;
     final labels = AppSlidingTabTrack.labelStyle(context);
     return AppSlidingTabTrack(
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(end: selected.index.toDouble()),
-        duration: AppButtonStyle.duration(
-          context,
-          AppSlidingTabTrack.animationMilliseconds,
-        ),
-        curve: Curves.easeOutCubic,
+      key: trackKey,
+      child: ValueListenableBuilder<double>(
+        valueListenable: position,
         builder: (context, page, _) => Stack(
           children: [
             Positioned.fill(

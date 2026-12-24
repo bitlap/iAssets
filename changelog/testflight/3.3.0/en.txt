@@ -1,5 +1,5 @@
 • Check that Edit asset is first in the card menu. Tap a time deposit or investment card to open its details.
-• Swipe left or right in the asset movement form. Check that the amount and note stay filled and the Assets tab stays selected.
+• Swipe in the asset movement form. Check that the selector follows your finger and settles without vibration. The amount, note and Assets tab should stay unchanged.
 
 Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
 
