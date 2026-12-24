@@ -8,7 +8,7 @@
   <a href="https://testflight.apple.com/join/ZwARcf86">iOS TestFlight beta</a> ·
   <a href="https://github.com/bitlap/iAssets/releases">Android test APK</a> ·
   <a href="changelog/3.3.0.md#english">3.3.0 beta notes</a> ·
-  <a href="https://github.com/bitlap/iAssets/issues">Feedback</a>
+  <a href="#feedback-and-community">Feedback &amp; community</a>
 </p>
 <p align="center">
   <a href="https://github.com/bitlap/iAssets/releases/latest"><img src="https://img.shields.io/github/v/release/bitlap/iAssets?label=Release" alt="Latest GitHub release"></a>
@@ -60,6 +60,23 @@ Beta previews with sample data. Select an image to enlarge it.
 | [<img src="docs/images/android-beta/phone/en-light-analysis-annual.png" width="220" alt="Compare income contributions">](docs/images/android-beta/phone/en-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-holdings.png" width="220" alt="See your largest holdings">](docs/images/android-beta/phone/en-light-analysis-holdings.png) | [<img src="docs/images/android-beta/phone/en-light-crypto.png" width="220" alt="Read-only Binance balances">](docs/images/android-beta/phone/en-light-crypto.png) |
 
 [Tablet screenshot](docs/images/android-beta/tablet/en-light-analysis-annual.png) · [More Android screenshots](docs/images/android-beta/phone)
+
+## Feedback and community
+
+| Channel | Use it for |
+| --- | --- |
+| [GitHub Issues](https://github.com/bitlap/iAssets/issues) | Bug reports and feature requests |
+| [Email](mailto:dreamylost@outlook.com) | Contact the developer at dreamylost@outlook.com |
+| [WeChat community (Chinese)](docs/images/community/wechat-admin.jpg) | Scan to add the administrator, mention iAssets, and request a group invitation |
+
+<details>
+<summary>WeChat community (Chinese): show the administrator's QR code</summary>
+
+Add the administrator and mention **iAssets** to request a group invitation. Select the image to open the original.
+
+<a href="docs/images/community/wechat-admin.jpg"><img src="docs/images/community/wechat-admin.jpg" width="280" alt="WeChat contact QR code for the iAssets group administrator"></a>
+
+</details>
 
 ## Use and develop
 
