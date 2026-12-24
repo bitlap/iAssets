@@ -4,6 +4,8 @@
 
 ## 版本与状态
 
+3.3.0（117）已更新[三语展示图](images/manifest.json)。iPhone 和 iPad 分别展示最新的股票列表和分析入口。截图使用演示数据，官网与 README 共用仓库图片，商店采用同批排版 PNG。实际送审及在售状态见[发布记录](release-checks/index.md)。
+
 [3.3.0（86）](release-checks/3.3.0-86-testflight.md) 更新三语手机和平板展示图，收入日历的待核对入口标注过去 365 天。商店产品描述和关键词仍适用。
 
 [3.3.0（93）展示图](release-checks/3.3.0-93-screenshots.md)已按年度贡献界面重新采集三语、两种设备的 48 张图片。年度统计突出收入占比与同比，股息记录保留逐笔到账，iPad 使用分栏。README 与官网引用同一批图片；App Store 后台截图尚未同步。
