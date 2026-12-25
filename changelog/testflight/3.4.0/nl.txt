@@ -1,5 +1,5 @@
+• Schat uw vermogen voor 3 maanden tot 5 jaar op basis van uw historie zonder extra invoer. Kies uit tien modellen, vergelijk er maximaal vijf tegelijk en toets fouten aan eerdere saldi. Alleen schattingen. Eerdere resultaten bieden geen garantie voor de toekomst.
 • Vernieuw het overzicht. Controleer of het totaal op gegevens wacht en of er een waarschuwing verschijnt bij ontbrekende koersen.
-• Veeg over tabbladen en inhoud bij analyse en vermogenswijzigingen. Controleer de lijstafstand en de bovenrand van pop-ups.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

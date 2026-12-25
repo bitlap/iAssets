@@ -1,7 +1,7 @@
 iAssets: Evidența activelor
 
 Prognoza activelor · Pro
-Estimează activele de la 3 luni la 5 ani din istoricul existent, fără date noi. Compară cinci modele și verifică erorile față de soldurile trecute. Doar estimări. Rezultatele trecute nu garantează rezultate viitoare.
+Estimează activele de la 3 luni la 5 ani din istoricul existent, fără date noi. Alege dintre zece modele, compară până la cinci simultan și verifică erorile față de soldurile trecute. Doar estimări. Rezultatele trecute nu garantează rezultate viitoare.
 
 Ce dividende și dobânzi aștepți luna aceasta? Vezi valoarea acțiunilor, fondurilor, numerarului și depozitelor în moneda preferată.
 
