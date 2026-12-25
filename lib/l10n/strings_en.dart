@@ -1043,7 +1043,12 @@ const Map<String, String> stringsEn = {
   "forecastSimulation": "Simulation",
   "forecastActual": "Actual assets",
   "forecastError": "Mean error",
-  "forecastMin": "Requires 7 snapshots spanning at least 14 days.",
+  "forecastProgress": "{currency} · Points: {count} · Days spanned: {days}",
+  "forecastSkipped":
+      "Days excluded because totals could not be converted: {count}",
+  "forecastCashMissing": "No eligible cash flows",
+  "forecastBacktestMissing": "No backtest samples",
+  "forecastMin": "At least 7 daily points spanning 14 days or more. All history counts, with one point per date.",
   "forecastDetail": "Estimate total assets 3 months to 5 years ahead using your existing history. No extra input needed.",
   "forecastCompareDetail":
       "Compare five models and measure forecast errors against past balances.",

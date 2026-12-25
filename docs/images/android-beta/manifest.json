@@ -493,9 +493,9 @@
     }
   ],
   "review": {
-    "uiSha256": "b39d90356b4a4d0b18ee4917e6896362406bf0e2cb7afbd8c72ae6b1b9199ffe",
+    "uiSha256": "fbc9a3becd363efb365f056ad6bf06cddf6de7fff82f5f359bdae94ae5e0b5a0",
     "iosManifestSha256": "2efa08107403cd9756db99d91a92b21ebdc31c28dbdb9574d33711473e759fac",
     "androidCaptureSha256": "e9188bc01c76e639edbd894ecda6fe54db3980c0d08183445f011469b09a99e9",
-    "reason": "平板弹窗调整后用 20aab6e7 重拍双平台三语。已逐项检查 Android 手机与平板展示和测试版角标，平板资产分布居中，手机保留底部弹窗。后续股票搜索结果及期限列宽不涉及八个预览场景。iPhone 沿用原清晰素材。"
+    "reason": "预测缺少历史记录、现金流或回测样本的提示及刷新状态已更新。已复核手机与平板的完整演示数据截图，当前八个场景均未显示这些提示或刷新过程，保留原图。"
   }
 }

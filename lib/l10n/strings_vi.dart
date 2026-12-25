@@ -1006,6 +1006,11 @@ const Map<String, String> stringsVi = {
   "forecastSimulation": "Mô phỏng",
   "forecastActual": "Tài sản thực tế",
   "forecastError": "Sai số trung bình",
+  "forecastProgress":
+      "{currency} · Số điểm: {count} · Khoảng cách ngày: {days}",
+  "forecastSkipped": "Số ngày bị loại do không thể quy đổi tổng: {count}",
+  "forecastCashMissing": "Không có dòng tiền phù hợp",
+  "forecastBacktestMissing": "Không có mẫu kiểm thử",
   "forecastMin": "Cần 7 bản ghi trải dài ít nhất 14 ngày.",
   "forecastDetail": "Ước tính tài sản từ 3 tháng đến 5 năm dựa trên lịch sử mà không cần nhập thêm.",
   "forecastCompareDetail":

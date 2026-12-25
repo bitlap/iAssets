@@ -1011,6 +1011,10 @@ const Map<String, String> stringsCs = {
   "forecastSimulation": "Simulace",
   "forecastActual": "Skutečný majetek",
   "forecastError": "Průměrná chyba",
+  "forecastProgress": "{currency} · Bodů: {count} · Rozpětí ve dnech: {days}",
+  "forecastSkipped": "Dny bez převoditelného součtu: {count}",
+  "forecastCashMissing": "Chybí peněžní toky",
+  "forecastBacktestMissing": "Chybí vzorky pro test",
   "forecastMin": "Je potřeba 7 záznamů během nejméně 14 dní.",
   "forecastDetail": "Odhadněte majetek na 3 měsíce až 5 let podle historie bez dalších vstupů.",
   "forecastCompareDetail":

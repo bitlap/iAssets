@@ -1006,6 +1006,10 @@ const Map<String, String> stringsPl = {
   "forecastSimulation": "Symulacja",
   "forecastActual": "Faktyczne aktywa",
   "forecastError": "Średni błąd",
+  "forecastProgress": "{currency} · Punkty: {count} · Odstęp w dniach: {days}",
+  "forecastSkipped": "Dni bez możliwości przeliczenia sumy: {count}",
+  "forecastCashMissing": "Brak odpowiednich przepływów",
+  "forecastBacktestMissing": "Brak próbek testowych",
   "forecastMin": "Potrzeba 7 zapisów z okresu co najmniej 14 dni.",
   "forecastDetail": "Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych.",
   "forecastCompareDetail":

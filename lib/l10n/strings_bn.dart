@@ -1001,6 +1001,10 @@ const Map<String, String> stringsBn = {
   "forecastSimulation": "সিমুলেশন",
   "forecastActual": "প্রকৃত সম্পদ",
   "forecastError": "গড় ত্রুটি",
+  "forecastProgress": "{currency} · পয়েন্ট: {count} · দিনের ব্যবধান: {days}",
+  "forecastSkipped": "মোট রূপান্তর করা যায়নি এমন দিন: {count}",
+  "forecastCashMissing": "যোগ্য নগদ প্রবাহ নেই",
+  "forecastBacktestMissing": "পরীক্ষার নমুনা নেই",
   "forecastMin": "অন্তত ১৪ দিন জুড়ে ৭টি রেকর্ড প্রয়োজন।",
   "forecastDetail":
       "নতুন তথ্য না দিয়ে ইতিহাস থেকে ৩ মাস থেকে ৫ বছরের সম্পদ অনুমান করুন।",

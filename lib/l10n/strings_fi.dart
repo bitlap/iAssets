@@ -1001,6 +1001,11 @@ const Map<String, String> stringsFi = {
   "forecastSimulation": "Simulointi",
   "forecastActual": "Todelliset varat",
   "forecastError": "Keskivirhe",
+  "forecastProgress":
+      "{currency} · Pisteitä: {count} · Aikaväli päivinä: {days}",
+  "forecastSkipped": "Päiviä ilman muunnettavaa summaa: {count}",
+  "forecastCashMissing": "Ei sopivia rahavirtoja",
+  "forecastBacktestMissing": "Ei testiaineistoa",
   "forecastMin": "Tarvitaan 7 kirjausta vähintään 14 päivän ajalta.",
   "forecastDetail": "Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja.",
   "forecastCompareDetail":

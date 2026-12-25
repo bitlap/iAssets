@@ -1015,6 +1015,10 @@ const Map<String, String> stringsNb = {
   "forecastSimulation": "Simulering",
   "forecastActual": "Faktisk formue",
   "forecastError": "Gjennomsnittlig feil",
+  "forecastProgress": "{currency} · Punkter: {count} · Spenn i dager: {days}",
+  "forecastSkipped": "Dager uten omregnbar total: {count}",
+  "forecastCashMissing": "Ingen gyldige betalinger",
+  "forecastBacktestMissing": "Ingen testdata",
   "forecastMin": "Krever 7 målinger over minst 14 dager.",
   "forecastDetail": "Anslå formuen 3 måneder til 5 år frem med historikken uten ekstra inntasting.",
   "forecastCompareDetail":

@@ -1006,6 +1006,10 @@ const Map<String, String> stringsTr = {
   "forecastSimulation": "Simülasyon",
   "forecastActual": "Gerçek varlıklar",
   "forecastError": "Ortalama hata",
+  "forecastProgress": "{currency} · Nokta: {count} · Gün farkı: {days}",
+  "forecastSkipped": "Toplamı çevrilemeyen gün sayısı: {count}",
+  "forecastCashMissing": "Uygun nakit akışı yok",
+  "forecastBacktestMissing": "Test örneği yok",
   "forecastMin": "En az 14 güne yayılan 7 kayıt gerekir.",
   "forecastDetail": "Ek veri girmeden geçmiş kayıtlarla 3 ay ile 5 yıl arasındaki varlıklarınızı tahmin edin.",
   "forecastCompareDetail":

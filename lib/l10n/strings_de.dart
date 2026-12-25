@@ -1009,6 +1009,11 @@ const Map<String, String> stringsDe = {
   "forecastSimulation": "Simulation",
   "forecastActual": "Istvermögen",
   "forecastError": "Mittlerer Fehler",
+  "forecastProgress":
+      "{currency} · Punkte: {count} · Zeitraum in Tagen: {days}",
+  "forecastSkipped": "Tage ohne umrechenbaren Gesamtwert: {count}",
+  "forecastCashMissing": "Keine geeigneten Zahlungen",
+  "forecastBacktestMissing": "Keine Testdaten",
   "forecastMin": "Mindestens 7 Stände über 14 Tage erforderlich.",
   "forecastDetail": "Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben.",
   "forecastCompareDetail": "Vergleichen Sie fünf Modelle und prüfen Sie Prognosefehler anhand früherer Kontostände.",

@@ -1,5 +1,12 @@
 part of 'analysis_page.dart';
 
+typedef _ForecastRead = ({
+  ForecastResult? data,
+  int count,
+  int span,
+  int skipped,
+});
+
 extension _ForecastData on AnalysisPageState {
   Widget _forecastGate() => Center(
     child: SingleChildScrollView(
@@ -31,7 +38,7 @@ extension _ForecastData on AnalysisPageState {
     ),
   );
 
-  Future<ForecastResult?> _estimate(int months) async {
+  Future<_ForecastRead> _estimate(int months) async {
     final input = widget.dashboard!;
     final currency = widget.currency;
     final records = _records, terms = _terms;
@@ -74,19 +81,32 @@ extension _ForecastData on AnalysisPageState {
               <PortfolioDay>[]
         : await input.loadHistory();
 
-    final history = <Observation>[];
+    final totals = <int, double>{};
+    final recorded = <int>{};
     final rates = <int, Map<String, double>>{};
     for (final d in days) {
       final day = forecastDay(d.date);
       if (day > today) continue;
+      recorded.add(day);
       final value = d.total(currency, includeCrypto: input.includeCrypto);
       if (value != null && value.isFinite) {
-        history.add((day: day, value: value));
+        totals[day] = value;
         rates[day] = d.rates;
       }
     }
-    if (history.length < forecastMinCount) return null;
-    final latest = rates.keys.reduce(math.max);
+    final count = totals.length;
+    final latest = count == 0 ? today : totals.keys.reduce(math.max);
+    final span = count == 0 ? 0 : latest - totals.keys.reduce(math.min);
+    _ForecastRead report(ForecastResult? data) => (
+      data: data,
+      count: count,
+      span: span,
+      skipped: recorded.length - count,
+    );
+    if (count < forecastMinCount || span < forecastMinDays) return report(null);
+    final history = [
+      for (final e in totals.entries) (day: e.key, value: e.value),
+    ];
     final scheduled = <CashEvent>[];
     for (final e in expected) {
       final rate = e.from == currency
@@ -150,22 +170,33 @@ extension _ForecastData on AnalysisPageState {
         }
       }
     }
-    return compute(calculateForecast, (
-      history: history,
-      flows: flows,
-      months: months,
-      scheduled: scheduled,
-      inactive: {
-        for (final f in flows)
-          if (f.stream.startsWith('div:') && !open.contains(f.stream)) f.stream,
-      },
-    ));
+    return report(
+      await compute(calculateForecast, (
+        history: history,
+        flows: flows,
+        months: months,
+        scheduled: scheduled,
+        inactive: {
+          for (final f in flows)
+            if (f.stream.startsWith('div:') && !open.contains(f.stream))
+              f.stream,
+        },
+      )),
+    );
   }
 }
 
 class _ForecastPage extends StatefulWidget {
   final AnalysisPageState owner;
-  const _ForecastPage({super.key, required this.owner});
+  final bool waiting, failed;
+  final Record revision;
+  const _ForecastPage({
+    super.key,
+    required this.owner,
+    required this.waiting,
+    required this.failed,
+    required this.revision,
+  });
   @override
   State<_ForecastPage> createState() => _ForecastState();
 }
@@ -199,19 +230,62 @@ class _ForecastState extends State<_ForecastPage> {
     AppColors.isDark ? const Color(0xff36d4bb) : const Color(0xff008675),
     AppColors.isDark ? const Color(0xffff86be) : const Color(0xffca3374),
   ][i];
-  late Future<ForecastResult?> result = estimate(months);
-  Future<ForecastResult?> estimate(int term) async {
-    final data = await owner._estimate(term);
-    if (mounted &&
-        term == months &&
-        data != null &&
-        data.paths[cashModel].isEmpty) {
-      selected.remove(cashModel);
-      if (selected.length < 2) {
-        selected.add(selected.contains(0) ? 1 : 0);
-      }
+  _ForecastRead? current;
+  int generation = 0, requestedMonths = 12;
+  bool readFailed = false, computing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _reload();
+  }
+
+  @override
+  void didUpdateWidget(_ForecastPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.revision != widget.revision ||
+        oldWidget.waiting != widget.waiting ||
+        oldWidget.failed != widget.failed) {
+      _reload();
     }
-    return data;
+  }
+
+  // Keep the last complete chart, controls and scroll position mounted.
+  // A later refresh or a new horizon supersedes any pending calculation.
+  void _reload() {
+    final token = ++generation;
+    computing = false;
+    if (widget.failed || widget.waiting) return;
+    computing = true;
+    final term = requestedMonths;
+    owner
+        ._estimate(term)
+        .then(
+          (read) {
+            if (!mounted || generation != token) return;
+            setState(() {
+              computing = false;
+              readFailed = false;
+              current = read;
+              months = term;
+              focus = null;
+              if (read.data?.paths[cashModel].isEmpty ?? false) {
+                selected.remove(cashModel);
+                if (selected.length < 2) {
+                  selected.add(selected.contains(0) ? 1 : 0);
+                }
+              }
+            });
+          },
+          onError: (Object error, StackTrace stack) {
+            if (!mounted || generation != token) return;
+            setState(() {
+              computing = false;
+              requestedMonths = months;
+              readFailed = true;
+            });
+          },
+        );
   }
 
   Widget column(List<Widget> children) => Column(
@@ -303,13 +377,13 @@ class _ForecastState extends State<_ForecastPage> {
           child: AppTapSurface(
             minimumSize: const Size(0, 36),
             onTap: () {
-              if (n == (test ? back : months)) return;
+              if (n == (test ? back : requestedMonths)) return;
               change(() {
                 if (test) {
                   back = n;
                 } else {
-                  months = n;
-                  result = estimate(n);
+                  requestedMonths = n;
+                  _reload();
                 }
               });
             },
@@ -443,13 +517,29 @@ class _ForecastState extends State<_ForecastPage> {
     );
   }
 
-  Widget requirements() => owner._panel(
+  Widget requirements(_ForecastRead read) => owner._panel(
     column([
       Text(
-        [for (int i = 0; i < keys.length; i++) name(i)].join(' · '),
+        "${t('cryptoOverview')} → ${t('assetTotalAssets')}",
         style: TextStyles.body13Bold,
       ),
       Text(t('forecastMin'), style: TextStyles.body13Grey),
+      Text(
+        t('forecastProgress')
+            .replaceAll('{count}', read.count.toString())
+            .replaceAll('{days}', read.span.toString())
+            .replaceAll('{currency}', owner.widget.currency),
+        style: TextStyles.body13Bold,
+      ),
+      if (read.skipped > 0)
+        Text(
+          t('forecastSkipped').replaceAll('{count}', read.skipped.toString()),
+          style: TextStyles.body13Grey,
+        ),
+      Text(
+        [for (int i = 0; i < keys.length; i++) name(i)].join(' · '),
+        style: TextStyles.caption,
+      ),
       Text(name(cashModel), style: TextStyles.body13Bold),
       Text(t('forecastCashMin'), style: TextStyles.body13Grey),
       Text(t('forecastBacktest'), style: TextStyles.body13Bold),
@@ -525,7 +615,11 @@ class _ForecastState extends State<_ForecastPage> {
                             Text(name(i), style: TextStyles.body13Bold),
                             Text(
                               missing
-                                  ? t('forecastCashMin')
+                                  ? t(
+                                      test
+                                          ? 'forecastTestMin'
+                                          : 'forecastCashMin',
+                                    )
                                   : t('${keys[i]}Hint'),
                               style: TextStyles.caption,
                             ),
@@ -541,7 +635,9 @@ class _ForecastState extends State<_ForecastPage> {
                           children: [
                             if (missing)
                               Text(
-                                t('forecastUnavailable'),
+                                test
+                                    ? t('forecastBacktestMissing')
+                                    : t('forecastCashMissing'),
                                 textAlign: TextAlign.end,
                                 style: TextStyles.body13Grey,
                               )
@@ -580,157 +676,154 @@ class _ForecastState extends State<_ForecastPage> {
     ]),
   );
   @override
-  Widget build(BuildContext context) => FutureBuilder(
-    future: result,
-    builder: (context, snapshot) {
-      if (snapshot.connectionState != ConnectionState.done) {
-        return owner._loadingContent();
-      }
-      final data = snapshot.data;
-      if (data == null && !snapshot.hasError) {
-        return SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 110),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 550),
-              child: column([
-                columnCompact(t('forecastUnavailable')),
-                requirements(),
-              ]),
-            ),
-          ),
-        );
-      }
-      if (data == null) {
-        return Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: columnCompact(t('analysisUnavailable')),
-          ),
-        );
-      }
-      final end = forecastDate(data.dates.first);
-      final lastDay = DateTime.utc(end.year, end.month - back + 1, 0);
-      final cutoff = forecastDay(
-        DateTime.utc(
-          lastDay.year,
-          lastDay.month,
-          math.min(end.day, lastDay.day),
+  Widget build(BuildContext context) {
+    final read = current;
+    final data = read?.data;
+    final failed = widget.failed || readFailed;
+    if (data == null && failed) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: columnCompact(t('analysisUnavailable')),
         ),
       );
-      final trials = data.trials.where((e) => e.day >= cutoff).toList();
-      final visibleTrials = model == cashModel
-          ? trials.where((t) => t.hasCash).toList()
-          : trials;
-      final missing = test
-          ? visibleTrials.isEmpty
-          : !compare && data.paths[model].isEmpty;
-      return LayoutBuilder(
-        builder: (context, box) {
-          final wide = PortfolioPanes.fits(context, box);
-          List<Widget> pane(List<Widget> items) => [
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              sliver: SliverToBoxAdapter(child: column(items)),
-            ),
-            PortfolioPanes.bottomInset(context),
-          ];
-          final chart = owner._panel(
-            column([
-              if (missing)
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: column([
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: modelMenu(),
-                    ),
-                    Text(
-                      t('forecastUnavailable'),
-                      textAlign: TextAlign.center,
-                      style: TextStyles.body13Bold,
-                    ),
-                    if (test)
-                      Text(
-                        t('forecastTestMin'),
-                        textAlign: TextAlign.center,
-                        style: TextStyles.body13Grey,
-                      ),
-                    if (model == cashModel)
-                      Text(
-                        t('forecastCashMin'),
-                        textAlign: TextAlign.center,
-                        style: TextStyles.body13Grey,
-                      ),
-                  ]),
-                )
-              else
-                ...graph(data, visibleTrials),
-              ranges(),
+    }
+    if (read == null) return owner._loadingContent();
+    if (data == null) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 110),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 550),
+            child: column([
+              columnCompact(t('forecastUnavailable')),
+              requirements(read),
             ]),
-          );
-          final info = Text(t('forecastNote'), style: TextStyles.body13Grey);
-          final basis = owner._panel(
-            column([
-              if (test)
-                owner._heading(
-                  t('forecastBacktest'),
-                  trailing: Flexible(
-                    child: Text(
-                      'n = ${visibleTrials.length}',
-                      style: TextStyles.body13Bold,
+          ),
+        ),
+      );
+    }
+    final end = forecastDate(data.dates.first);
+    final lastDay = DateTime.utc(end.year, end.month - back + 1, 0);
+    final cutoff = forecastDay(
+      DateTime.utc(lastDay.year, lastDay.month, math.min(end.day, lastDay.day)),
+    );
+    final trials = data.trials.where((e) => e.day >= cutoff).toList();
+    final visibleTrials = model == cashModel
+        ? trials.where((t) => t.hasCash).toList()
+        : trials;
+    final missing = test
+        ? visibleTrials.isEmpty
+        : !compare && data.paths[model].isEmpty;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final wide = PortfolioPanes.fits(context, box);
+        List<Widget> pane(List<Widget> items) => [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            sliver: SliverToBoxAdapter(child: column(items)),
+          ),
+          PortfolioPanes.bottomInset(context),
+        ];
+        final chart = owner._panel(
+          column([
+            if (missing)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: column([
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: modelMenu(),
+                  ),
+                  Text(
+                    test
+                        ? t('forecastBacktestMissing')
+                        : t('forecastCashMissing'),
+                    textAlign: TextAlign.center,
+                    style: TextStyles.body13Bold,
+                  ),
+                  if (test)
+                    Text(
+                      t('forecastTestMin'),
+                      textAlign: TextAlign.center,
+                      style: TextStyles.body13Grey,
                     ),
+                  if (!test && model == cashModel)
+                    Text(
+                      t('forecastCashMin'),
+                      textAlign: TextAlign.center,
+                      style: TextStyles.body13Grey,
+                    ),
+                ]),
+              )
+            else
+              ...graph(data, visibleTrials),
+            ranges(),
+          ]),
+        );
+        final info = Text(t('forecastNote'), style: TextStyles.body13Grey);
+        final basis = owner._panel(
+          column([
+            if (test)
+              owner._heading(
+                t('forecastBacktest'),
+                trailing: Flexible(
+                  child: Text(
+                    'n = ${visibleTrials.length}',
+                    style: TextStyles.body13Bold,
                   ),
                 ),
-              AppTapSurface(
-                key: const ValueKey('forecastRequirements'),
-                onTap: () =>
-                    setState(() => showRequirements = !showRequirements),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        '${date(data.history.first.day)} – ${date(data.history.last.day)} · ${data.history.length}',
-                        style: TextStyles.body13Grey,
-                      ),
-                    ),
-                    Icon(
-                      showRequirements ? Icons.expand_less : Icons.info_outline,
-                      size: 18,
-                      color: AppColors.accent,
-                    ),
-                  ],
-                ),
               ),
-              if (test)
-                Text(
-                  '${t('forecastError')} · MAPE · ${t('profitRange30d')}',
-                  style: TextStyles.body13Grey,
-                ),
-              info,
-            ]),
-          );
-          final summary = column([
-            chart,
-            if (!missing) metrics(data, visibleTrials),
-          ]);
-          return PortfolioPanes(
-            onRefresh: owner._refreshDashboard,
-            slivers: pane([
-              controls(),
-              if (!wide) summary,
-              models(data, trials),
-              if (!wide) basis,
-              if (!wide && showRequirements) requirements(),
-            ]),
-            details: wide
-                ? pane([summary, basis, if (showRequirements) requirements()])
-                : null,
-          );
-        },
-      );
-    },
-  );
+            AppTapSurface(
+              key: const ValueKey('forecastRequirements'),
+              onTap: () => setState(() => showRequirements = !showRequirements),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${date(data.history.first.day)} – ${date(data.history.last.day)} · ${data.history.length}',
+                      style: TextStyles.body13Grey,
+                    ),
+                  ),
+                  Icon(
+                    showRequirements ? Icons.expand_less : Icons.info_outline,
+                    size: 18,
+                    color: AppColors.accent,
+                  ),
+                ],
+              ),
+            ),
+            if (test)
+              Text(
+                '${t('forecastError')} · MAPE · ${t('profitRange30d')}',
+                style: TextStyles.body13Grey,
+              ),
+            if (failed)
+              Text(t('analysisUnavailable'), style: TextStyles.body13Grey),
+            info,
+          ]),
+        );
+        final summary = column([
+          chart,
+          if (!missing) metrics(data, visibleTrials),
+        ]);
+        return PortfolioPanes(
+          onRefresh: owner._refreshDashboard,
+          slivers: pane([
+            controls(),
+            if (!wide) summary,
+            models(data, trials),
+            if (!wide) basis,
+            if (!wide && showRequirements) requirements(read),
+          ]),
+          details: wide
+              ? pane([summary, basis, if (showRequirements) requirements(read)])
+              : null,
+        );
+      },
+    );
+  }
+
   Widget columnCompact(String message) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
@@ -738,11 +831,13 @@ class _ForecastState extends State<_ForecastPage> {
       const SizedBox(height: 8),
       Text(message, textAlign: TextAlign.center, style: TextStyles.body13Grey),
       IconButton(
-        onPressed: () async {
-          await owner._refreshDashboard();
-          if (mounted) setState(() => result = estimate(months));
-        },
-        icon: const Icon(Icons.refresh),
+        onPressed: widget.waiting || computing ? null : owner._refreshDashboard,
+        icon: widget.waiting || computing
+            ? const SizedBox.square(
+                dimension: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : const Icon(Icons.refresh),
       ),
     ],
   );

@@ -1002,6 +1002,11 @@ const Map<String, String> stringsTh = {
   "forecastSimulation": "การจำลอง",
   "forecastActual": "สินทรัพย์จริง",
   "forecastError": "ความคลาดเคลื่อนเฉลี่ย",
+  "forecastProgress":
+      "{currency} · จุดข้อมูล {count} จุด · ระยะห่าง {days} วัน",
+  "forecastSkipped": "วันที่ไม่รวมเนื่องจากแปลงยอดรวมไม่ได้: {count}",
+  "forecastCashMissing": "ไม่มีกระแสเงินสดที่เข้าเกณฑ์",
+  "forecastBacktestMissing": "ไม่มีตัวอย่างทดสอบ",
   "forecastMin": "ต้องมี 7 บันทึกครอบคลุมอย่างน้อย 14 วัน",
   "forecastDetail":
       "ประมาณสินทรัพย์ล่วงหน้า 3 เดือนถึง 5 ปีจากประวัติโดยไม่ต้องกรอกเพิ่ม",

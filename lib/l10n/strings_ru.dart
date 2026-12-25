@@ -1009,6 +1009,10 @@ const Map<String, String> stringsRu = {
   "forecastSimulation": "Моделирование",
   "forecastActual": "Фактические активы",
   "forecastError": "Средняя ошибка",
+  "forecastProgress": "{currency} · Точек: {count} · Интервал в днях: {days}",
+  "forecastSkipped": "Дней без пересчёта общей суммы: {count}",
+  "forecastCashMissing": "Нет подходящих поступлений или списаний",
+  "forecastBacktestMissing": "Нет данных для проверки",
   "forecastMin": "Нужно 7 записей за период не менее 14 дней.",
   "forecastDetail": "Оцените активы на срок от 3 месяцев до 5 лет по истории без дополнительного ввода.",
   "forecastCompareDetail":

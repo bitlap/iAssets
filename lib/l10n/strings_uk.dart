@@ -1007,6 +1007,10 @@ const Map<String, String> stringsUk = {
   "forecastSimulation": "Моделювання",
   "forecastActual": "Фактичні активи",
   "forecastError": "Середня похибка",
+  "forecastProgress": "{currency} · Точок: {count} · Інтервал у днях: {days}",
+  "forecastSkipped": "Днів без перерахунку загальної суми: {count}",
+  "forecastCashMissing": "Немає відповідних потоків",
+  "forecastBacktestMissing": "Немає зразків для перевірки",
   "forecastMin": "Потрібно 7 записів за період від 14 днів.",
   "forecastDetail": "Оцініть активи на строк від 3 місяців до 5 років за історією без додаткового введення.",
   "forecastCompareDetail":

@@ -647,32 +647,35 @@ class AnalysisPageState extends State<AnalysisPage>
                       ),
                     );
                   }
-                  if (_termError ||
-                      _stockRecordsFailed ||
-                      demo && _balanceError) {
-                    return Center(
-                      child: TextButton(
-                        onPressed: _refreshDashboard,
-                        child: Text(L10n.t('analysisUnavailable')),
-                      ),
-                    );
-                  }
-                  if (_termsLoading ||
-                      _stockRecordsLoading ||
-                      demo && _balances == null) {
-                    return _loadingContent();
-                  }
+                  final input = widget.dashboard!;
+                  // Only a change of valuation scope invalidates the visible
+                  // result. Refresh phases must not replace the route's state.
                   return _ForecastPage(
-                    key: ValueKey((
-                      demo,
-                      widget.currency,
-                      widget.dashboard!.historyRevision,
-                      widget.dividends,
+                    key: ValueKey((demo, widget.currency, input.includeCrypto)),
+                    waiting:
+                        _termsLoading ||
+                        _stockRecordsLoading ||
+                        demo && _balances == null ||
+                        _dashboardRefreshing ||
+                        input.sampling,
+                    failed:
+                        _termError ||
+                        _stockRecordsFailed ||
+                        demo && _balanceError,
+                    revision: (
+                      input.historyRevision,
+                      // The stock page returns a new read-only map on every
+                      // build. Compare the underlying records, not its identity.
+                      Object.hashAll(_records),
+                      Object.hashAll(
+                        widget.stocks.map((s) => (s.positionKey, s.shares)),
+                      ),
+                      _request,
                       _loading,
                       _overrides,
                       _terms,
                       _balances,
-                    )),
+                    ),
                     owner: this,
                   );
                 },

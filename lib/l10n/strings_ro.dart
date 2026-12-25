@@ -1001,6 +1001,11 @@ const Map<String, String> stringsRo = {
   "forecastSimulation": "Simulare",
   "forecastActual": "Active reale",
   "forecastError": "Eroare medie",
+  "forecastProgress": "{currency} · Puncte: {count} · Interval în zile: {days}",
+  "forecastSkipped":
+      "Zile excluse deoarece totalul nu a putut fi convertit: {count}",
+  "forecastCashMissing": "Fără fluxuri eligibile",
+  "forecastBacktestMissing": "Fără eșantioane de test",
   "forecastMin": "Sunt necesare 7 înregistrări pe cel puțin 14 zile.",
   "forecastDetail": "Estimează activele de la 3 luni la 5 ani din istoricul existent, fără date noi.",
   "forecastCompareDetail":

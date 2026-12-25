@@ -1007,6 +1007,11 @@ const Map<String, String> stringsEl = {
   "forecastSimulation": "Προσομοίωση",
   "forecastActual": "Πραγματική αξία",
   "forecastError": "Μέσο σφάλμα",
+  "forecastProgress":
+      "{currency} · Σημεία: {count} · Διάρκεια σε ημέρες: {days}",
+  "forecastSkipped": "Ημέρες χωρίς δυνατότητα μετατροπής συνόλου: {count}",
+  "forecastCashMissing": "Δεν υπάρχουν κατάλληλες ροές",
+  "forecastBacktestMissing": "Χωρίς δείγματα ελέγχου",
   "forecastMin": "Χρειάζονται 7 καταγραφές σε τουλάχιστον 14 ημέρες.",
   "forecastDetail": "Εκτίμηση περιουσίας από 3 μήνες έως 5 έτη βάσει ιστορικού χωρίς επιπλέον στοιχεία.",
   "forecastCompareDetail": "Συγκρίνετε πέντε μοντέλα και ελέγξτε τα σφάλματα με παλαιότερα υπόλοιπα.",

@@ -1006,6 +1006,10 @@ const Map<String, String> stringsHi = {
   "forecastSimulation": "सिमुलेशन",
   "forecastActual": "वास्तविक संपत्ति",
   "forecastError": "औसत त्रुटि",
+  "forecastProgress": "{currency} · बिंदु: {count} · दिनों का अंतर: {days}",
+  "forecastSkipped": "कुल राशि का रूपांतरण न होने से छूटे दिन: {count}",
+  "forecastCashMissing": "योग्य नकदी प्रवाह नहीं",
+  "forecastBacktestMissing": "परीक्षण के नमूने नहीं",
   "forecastMin": "कम से कम 14 दिनों में 7 रिकॉर्ड चाहिए।",
   "forecastDetail": "बिना नई जानकारी भरे पुराने रिकॉर्ड से 3 महीने से 5 साल तक की संपत्ति का अनुमान लगाएँ।",
   "forecastCompareDetail":

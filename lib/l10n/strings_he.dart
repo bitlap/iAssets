@@ -1000,6 +1000,10 @@ const Map<String, String> stringsHe = {
   "forecastSimulation": "הדמיה",
   "forecastActual": "נכסים בפועל",
   "forecastError": "שגיאה ממוצעת",
+  "forecastProgress": "{currency} · נקודות: {count} · טווח בימים: {days}",
+  "forecastSkipped": "ימים שבהם לא ניתן להמיר את הסכום: {count}",
+  "forecastCashMissing": "אין תזרימים מתאימים",
+  "forecastBacktestMissing": "אין דגימות לבדיקה",
   "forecastMin": "נדרשות 7 רשומות לאורך 14 ימים לפחות.",
   "forecastDetail":
       "הערכת שווי הנכסים לעוד 3 חודשים עד 5 שנים לפי ההיסטוריה ללא הזנה נוספת.",

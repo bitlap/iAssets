@@ -1009,6 +1009,10 @@ const Map<String, String> stringsSv = {
   "forecastSimulation": "Simulering",
   "forecastActual": "Faktiska tillgångar",
   "forecastError": "Medelfel",
+  "forecastProgress": "{currency} · Punkter: {count} · Spann i dagar: {days}",
+  "forecastSkipped": "Dagar utan omräkningsbar summa: {count}",
+  "forecastCashMissing": "Inga giltiga flöden",
+  "forecastBacktestMissing": "Inga testdata",
   "forecastMin": "7 värden över minst 14 dagar krävs.",
   "forecastDetail": "Uppskatta tillgångarna 3 månader till 5 år framåt med din historik utan extra inmatning.",
   "forecastCompareDetail":

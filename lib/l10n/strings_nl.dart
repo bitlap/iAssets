@@ -999,6 +999,11 @@ const Map<String, String> stringsNl = {
   "forecastSimulation": "Simulatie",
   "forecastActual": "Werkelijk vermogen",
   "forecastError": "Gemiddelde fout",
+  "forecastProgress":
+      "{currency} · Punten: {count} · Aantal dagen ertussen: {days}",
+  "forecastSkipped": "Dagen zonder omrekenbaar totaal: {count}",
+  "forecastCashMissing": "Geen geschikte kasstromen",
+  "forecastBacktestMissing": "Geen testgegevens",
   "forecastMin": "7 metingen over minstens 14 dagen vereist.",
   "forecastDetail": "Schat uw vermogen voor 3 maanden tot 5 jaar op basis van uw historie zonder extra invoer.",
   "forecastCompareDetail":

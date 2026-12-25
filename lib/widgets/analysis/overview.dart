@@ -266,7 +266,10 @@ class _DashboardState extends State<_Dashboard>
       (result) {
         if (mounted && token == generation) {
           setState(() {
-            days = result;
+            // Daily observations can overlap during an import. Keep one
+            // point per local date, as in the forecast and storage layers.
+            days = {for (final row in result) row.day: row}.values.toList()
+              ..sort((a, b) => a.day.compareTo(b.day));
             historyLoading = false;
           });
         }

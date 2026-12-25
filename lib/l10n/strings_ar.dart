@@ -998,6 +998,10 @@ const Map<String, String> stringsAr = {
   "forecastSimulation": "محاكاة",
   "forecastActual": "الأصول الفعلية",
   "forecastError": "متوسط الخطأ",
+  "forecastProgress": "{currency} · النقاط: {count} · المدة بالأيام: {days}",
+  "forecastSkipped": "أيام تعذّر تحويل إجماليها: {count}",
+  "forecastCashMissing": "لا تدفقات مؤهلة",
+  "forecastBacktestMissing": "لا عينات للاختبار",
   "forecastMin": "يلزم 7 سجلات تمتد على 14 يومًا على الأقل.",
   "forecastDetail":
       "قدّر إجمالي أصولك لفترة من 3 أشهر إلى 5 سنوات من سجلك دون إدخال إضافي.",

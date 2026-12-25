@@ -1008,6 +1008,10 @@ const Map<String, String> stringsId = {
   "forecastSimulation": "Simulasi",
   "forecastActual": "Aset aktual",
   "forecastError": "Galat rata-rata",
+  "forecastProgress": "{currency} · Titik: {count} · Rentang hari: {days}",
+  "forecastSkipped": "Hari yang totalnya tidak bisa dikonversi: {count}",
+  "forecastCashMissing": "Tidak ada arus kas yang sesuai",
+  "forecastBacktestMissing": "Tidak ada sampel uji",
   "forecastMin": "Perlu 7 catatan selama minimal 14 hari.",
   "forecastDetail": "Perkirakan aset untuk 3 bulan hingga 5 tahun dari riwayat tanpa input tambahan.",
   "forecastCompareDetail":

@@ -1004,6 +1004,10 @@ const Map<String, String> stringsPtBr = {
   "forecastSimulation": "Simulação",
   "forecastActual": "Patrimônio real",
   "forecastError": "Erro médio",
+  "forecastProgress": "{currency} · Pontos: {count} · Dias decorridos: {days}",
+  "forecastSkipped": "Dias excluídos por falta de conversão do total: {count}",
+  "forecastCashMissing": "Sem fluxos válidos",
+  "forecastBacktestMissing": "Sem amostras de teste",
   "forecastMin": "São necessários 7 registros em pelo menos 14 dias.",
   "forecastDetail": "Estime seu patrimônio de 3 meses a 5 anos com o histórico, sem inserir mais dados.",
   "forecastCompareDetail":

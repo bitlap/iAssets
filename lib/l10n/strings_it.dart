@@ -1003,6 +1003,10 @@ const Map<String, String> stringsIt = {
   "forecastSimulation": "Simulazione",
   "forecastActual": "Patrimonio reale",
   "forecastError": "Errore medio",
+  "forecastProgress": "{currency} · Punti: {count} · Giorni trascorsi: {days}",
+  "forecastSkipped": "Giorni esclusi per totale non convertibile: {count}",
+  "forecastCashMissing": "Nessun flusso idoneo",
+  "forecastBacktestMissing": "Nessun campione di test",
   "forecastMin": "Servono 7 rilevazioni su almeno 14 giorni.",
   "forecastDetail": "Stima il patrimonio da 3 mesi a 5 anni usando lo storico, senza inserire altri dati.",
   "forecastCompareDetail":
