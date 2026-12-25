@@ -1,5 +1,5 @@
-• Pro-prognosen krever 7 daglige verdier for samlede eiendeler over minst 14 dager. Oppdater sammenligningen og sjekk at diagrammet og modellvalgene beholdes.
-• På iPad sjekker du at dialoger for innskudd og handler er sentrert i stående, liggende og delt visning. Prøv å lagre med tastaturet åpent.
+• Sammenlign fem modeller og sjekk feil mot tidligere saldoer. Lineær trend · Dempet trend · Tilbake til medianen · Sammensatt vekst · Årsmønster
+• Sammensatt vekst — Minst 12 punkter over minst 365 dager, alle positive. Årsmønster — Ett punkt per måned i de siste 13 hele månedene.
 
 Oppdater alle enheter før synkronisering. Eldre versjoner kan ikke importere sikkerhetskopier i format 4 med kontodata. Test oppdatering, iCloud og gjenoppretting av kjøp på en enhet. TestFlight kan ikke bekrefte tidligere brukeres rettigheter i produksjonsversjonen.
 

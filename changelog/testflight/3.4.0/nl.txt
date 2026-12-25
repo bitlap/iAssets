@@ -1,5 +1,5 @@
-• De Pro-prognose vereist 7 dagwaarden van het totale vermogen over minstens 14 dagen. Vernieuw de vergelijking en controleer of de grafiek en modelkeuze behouden blijven.
-• Controleer op iPad of vensters voor deposito’s en transacties gecentreerd zijn in staande, liggende en gesplitste weergave. Probeer op te slaan met het toetsenbord open.
+• Vergelijk vijf modellen en toets fouten aan eerdere saldi. Lineaire trend · Gedempte trend · Terug naar de mediaan · Samengestelde groei · Jaarpatroon
+• Samengestelde groei — Minstens 12 punten over minimaal 365 dagen, allemaal positief. Jaarpatroon — Een punt per maand in de afgelopen 13 volledige maanden.
 
 Werk alle apparaten bij vóór synchronisatie. Oudere versies kunnen back-ups in formaat 4 met rekeninggegevens niet importeren. Test updates, iCloud en herstel van aankopen op een echt apparaat. TestFlight verifieert geen bestaande rechten uit de productieversie.
 

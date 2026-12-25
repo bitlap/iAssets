@@ -1,5 +1,5 @@
-• Proyeksi Pro memerlukan 7 titik harian total aset dengan rentang minimal 14 hari. Segarkan perbandingan dan pastikan grafik serta pilihan model tetap terlihat.
-• Di iPad, periksa posisi dialog deposito dan transaksi di tengah layar dalam mode potret, lanskap, dan layar terbagi. Coba simpan saat papan ketik terbuka.
+• Bandingkan lima model dan periksa galat dengan saldo terdahulu. Tren linear · Tren melambat · Kembali ke median · Pertumbuhan majemuk · Pola tahunan
+• Pertumbuhan majemuk — Minimal 12 titik selama minimal 365 hari, semuanya positif. Pola tahunan — Satu titik di setiap bulan selama 13 bulan penuh terakhir.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

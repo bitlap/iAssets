@@ -1,5 +1,5 @@
-• A previsão Pro usa 7 valores diários do património total ao longo de pelo menos 14 dias. Atualize a comparação e verifique se o gráfico e a seleção se mantêm.
-• No iPad, verifique as janelas centradas de depósitos e operações na vertical, horizontal e em ecrã dividido. Tente guardar com o teclado aberto.
+• Compare cinco modelos e verifique os erros com os saldos anteriores. Tendência linear · Tendência amortecida · Retorno à mediana · Crescimento composto · Sazonalidade anual
+• Crescimento composto — Pelo menos 12 pontos em 365 dias ou mais, todos positivos. Sazonalidade anual — Um ponto por mês nos últimos 13 meses completos.
 
 Atualize todos os dispositivos antes de sincronizar. As versões anteriores não importam cópias de segurança com dados das contas no formato 4. Teste a atualização, o iCloud e o restauro de compras num dispositivo real. O TestFlight não valida direitos de antigos utilizadores em produção.
 

@@ -1,5 +1,5 @@
-• La previsión Pro usa 7 puntos diarios del activo total en un intervalo de al menos 14 días. Actualiza la comparación y comprueba que se mantienen el gráfico y los modelos elegidos.
-• En iPad, revisa los diálogos centrados de depósitos y operaciones en vertical, horizontal y pantalla dividida. Prueba a guardar con el teclado abierto.
+• Compara cinco modelos y comprueba sus errores con saldos anteriores. Tendencia lineal · Tendencia amortiguada · Vuelta a la mediana · Crecimiento compuesto · Estacionalidad anual
+• Crecimiento compuesto — Mínimo 12 puntos en al menos 365 días, todos positivos. Estacionalidad anual — Un punto por mes en los últimos 13 meses completos.
 
 Actualiza todos los dispositivos antes de sincronizar. Las versiones anteriores no pueden importar copias con datos de cuentas en formato 4. Prueba la actualización, iCloud y la restauración de compras en un dispositivo real. TestFlight no valida los derechos de usuarios antiguos en producción.
 

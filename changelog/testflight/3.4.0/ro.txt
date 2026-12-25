@@ -1,5 +1,5 @@
-• Prognoza Pro necesită 7 valori zilnice ale activelor totale pe cel puțin 14 zile. Reîmprospătați comparația și verificați păstrarea graficului și a modelelor selectate.
-• Pe iPad, verificați centrarea ferestrelor de depozite și tranzacții în orientare portret, peisaj și ecran divizat. Încercați salvarea cu tastatura deschisă.
+• Compară cinci modele și verifică erorile față de soldurile trecute. Tendință liniară · Tendință amortizată · Revenire la mediană · Creștere compusă · Sezonalitate anuală
+• Creștere compusă — Minimum 12 puncte în cel puțin 365 de zile, toate pozitive. Sezonalitate anuală — Un punct în fiecare dintre ultimele 13 luni complete.
 
 Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
 

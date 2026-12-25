@@ -1,5 +1,5 @@
-• Die Vermögensprognose (Pro) braucht 7 Tageswerte des Gesamtvermögens über mindestens 14 Tage. Prüfen Sie beim Aktualisieren, ob Diagramm und Modellauswahl erhalten bleiben.
-• Prüfen Sie auf dem iPad im Hoch-, Quer- und geteilten Bildschirm, ob Einlagen- und Handelsdialoge zentriert sind und das Speichern mit Tastatur möglich ist.
+• Vergleichen Sie fünf Modelle und prüfen Sie Prognosefehler anhand früherer Kontostände. Linearer Trend · Gedämpfter Trend · Rückkehr zum Median · Zinseswachstum · Jahresmuster
+• Zinseswachstum — Mindestens 12 positive Werte über mindestens 365 Tage. Alle Werte positiv. Jahresmuster — Je ein Wert in den letzten 13 vollen Monaten.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 
