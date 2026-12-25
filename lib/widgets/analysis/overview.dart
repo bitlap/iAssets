@@ -460,13 +460,7 @@ class _DashboardState extends State<_Dashboard>
         if (widget.failed && !waiting)
           TextButton(onPressed: widget.refresh, child: Text(t('activityRetry')))
         else if (!waiting && widget.input.status.warning != null)
-          Text(
-            [
-              widget.input.status.warning!,
-              if (!hide && (prior != null || live != null)) t('analysisCached'),
-            ].join(' · '),
-            style: small,
-          )
+          Text(widget.input.status.warning!, style: small)
         else if (!hide &&
             !waiting &&
             widget.input.status != ValuationStatus.ready &&

@@ -336,7 +336,8 @@ void main() {
         expect(inCard(trend, r'$150.00'), findsOneWidget);
         expect(inCard(metrics, r'+$30.00'), findsOneWidget);
         expect(inCard(allocation, '80.00%'), findsWidgets);
-        expect(find.textContaining(issue.warning!), findsOneWidget);
+        expect(inCard(trend, issue.warning!), findsOneWidget);
+        expect(find.textContaining(L10n.t('analysisCached')), findsNothing);
       }
       await tester.pumpWidget(shell(loading: false, cryptoUsd: 80));
       await tester.pumpAndSettle();
