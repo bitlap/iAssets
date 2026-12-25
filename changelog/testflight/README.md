@@ -1,5 +1,7 @@
 # TestFlight 测试说明
 
+[3.4.0（120）](../../docs/release-checks/3.4.0-120-testflight.md) 请检查预测所需的总资产记录提示、刷新时的曲线和模型选择，以及 iPad 居中弹窗。内测组可更新，公测送审受阻，需待 119 审核结束后重试。
+
 [3.4.0（119）](../../docs/release-checks/3.4.0-119-testflight.md) 支持利用已有记录预测资产、对比五种模型和回测历史误差。内测组可更新，公测等待 Apple Beta 审核。
 
 [3.3.1（118）](../../docs/release-checks/3.3.1-118-testflight.md) 持仓盈亏曲线支持含息切换，跨日保留上一交易日末点。内测组可更新，公测等待 Apple Beta 审核。

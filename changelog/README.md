@@ -4,7 +4,7 @@
 
 ## 版本记录
 
-- [3.4.0](3.4.0.md) [TestFlight 测试中](../docs/release-checks/3.4.0-119-testflight.md)。新增 Pro 资产预测、五种模型对比及历史回测。
+- [3.4.0](3.4.0.md) [TestFlight 测试中](../docs/release-checks/3.4.0-120-testflight.md)。新增 Pro 资产预测、五种模型对比及历史回测。
 - [3.3.1](3.3.1.md) [TestFlight 测试中](../docs/release-checks/3.3.1-118-testflight.md)。持仓盈亏曲线支持含息切换。
 - [3.3.0](3.3.0.md) 新增持仓股息明细和分析页滑动切换，统一金额和小数显示，删除股票前提示影响。
 - [3.2.0](3.2.0.md) 支持为资产添加机构标识、查看全部持仓和修正今日盈亏曲线，统一金额显示格式。
