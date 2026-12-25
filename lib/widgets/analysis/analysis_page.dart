@@ -668,6 +668,8 @@ class AnalysisPageState extends State<AnalysisPage>
                       widget.currency,
                       widget.dashboard!.historyRevision,
                       widget.dividends,
+                      _loading,
+                      _overrides,
                       _terms,
                       _balances,
                     )),

@@ -35,6 +35,35 @@ extension _ForecastData on AnalysisPageState {
     final input = widget.dashboard!;
     final currency = widget.currency;
     final records = _records, terms = _terms;
+    final today = forecastDay(DateTime.now());
+    final expected = <({int day, double amount, String from, String stream})>[];
+    final open = {
+      for (final stock in widget.stocks)
+        if (stock.shares > 0) 'div:${stock.positionKey}',
+    };
+    for (final (stock, event) in _unrecorded) {
+      final date = event.paymentDate;
+      if (date == null ||
+          forecastDay(date) <= today ||
+          !event.announcementConfirmed ||
+          stock.shares <= 0) {
+        continue;
+      }
+      final projection = _projection(stock, event);
+      if (projection.needsAmountReview || projection.registerAmount == null) {
+        continue;
+      }
+      final net = projection.net(_shares(stock, event));
+      final from = projection.currency;
+      if (net != null && from != null && net > 0 && net.isFinite) {
+        expected.add((
+          day: forecastDay(date),
+          amount: net,
+          from: from,
+          stream: 'div:${stock.positionKey}',
+        ));
+      }
+    }
     final days = input.demo
         ? PortfolioDay.current(
                 _balances!.$1,
@@ -44,7 +73,7 @@ extension _ForecastData on AnalysisPageState {
               )?.demo() ??
               <PortfolioDay>[]
         : await input.loadHistory();
-    final today = forecastDay(DateTime.now());
+
     final history = <Observation>[];
     final rates = <int, Map<String, double>>{};
     for (final d in days) {
@@ -57,6 +86,31 @@ extension _ForecastData on AnalysisPageState {
       }
     }
     if (history.length < 7) return null;
+    final latest = rates.keys.reduce(math.max);
+    final scheduled = <CashEvent>[];
+    for (final e in expected) {
+      final rate = e.from == currency
+          ? 1.0
+          : ExchangeRateService.conversionRateFrom(
+              rates[latest]!,
+              e.from,
+              currency,
+            );
+      if (rate != null) {
+        scheduled.add((day: e.day, value: e.amount * rate, stream: e.stream));
+      }
+    }
+    // Deposits already enter the snapshot at principal plus interest.
+    // Suppress recurring receipts through the current term's maturity.
+    for (final t in terms) {
+      if (!t.paid && t.current && forecastDay(t.date) > latest) {
+        scheduled.add((
+          day: forecastDay(t.date),
+          value: 0,
+          stream: 'term:${t.deposit.id}',
+        ));
+      }
+    }
     final flows = <CashEvent>[];
     void add(DateTime date, String from, double amount, String stream) {
       final day = forecastDay(date);
@@ -100,6 +154,11 @@ extension _ForecastData on AnalysisPageState {
       history: history,
       flows: flows,
       months: months,
+      scheduled: scheduled,
+      inactive: {
+        for (final f in flows)
+          if (f.stream.startsWith('div:') && !open.contains(f.stream)) f.stream,
+      },
     ));
   }
 }

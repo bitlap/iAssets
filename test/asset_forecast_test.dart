@@ -9,11 +9,46 @@ void main() {
     int n, {
     int months = 3,
     List<CashEvent> flows = const [],
-  }) => calculateForecast((history: history(n), flows: flows, months: months));
+  }) => calculateForecast((
+    scheduled: [],
+    inactive: {},
+    history: history(n),
+    flows: flows,
+    months: months,
+  ));
+  test('scheduled amounts replace estimates only for live projections', () {
+    final flows = [
+      for (int d = 9; d <= 99; d += 30)
+        (day: d, value: 30.0, stream: 'deposit'),
+    ];
+    final result = calculateForecast((
+      history: history(100),
+      flows: flows,
+      months: 3,
+      inactive: {},
+      scheduled: [(day: 129, value: 50.0, stream: 'deposit')],
+    ))!;
+    expect(result.paths[3].first, 298);
+    expect(result.paths[3].last, 298 + 50 + result.dates.last - 129);
+    expect(
+      result.trials.map((t) => t.predictions[3]),
+      run(100, flows: flows)!.trials.map((t) => t.predictions[3]),
+    );
+    final closed = calculateForecast((
+      history: history(100),
+      flows: flows,
+      months: 3,
+      inactive: {'deposit'},
+      scheduled: [],
+    ))!;
+    expect(closed.paths[3].last, 298);
+  });
   test('insufficient span, missing days and repeated snapshots', () {
     expect(run(14), isNull);
     expect(
       calculateForecast((
+        scheduled: [],
+        inactive: {},
         history: [...history(6), ...history(6), (day: 40, value: 30.0)],
         flows: [],
         months: 3,
@@ -51,6 +86,8 @@ void main() {
     () {
       final past = run(190)!;
       final later = calculateForecast((
+        scheduled: [],
+        inactive: {},
         history: [
           ...history(190),
           for (int i = 190; i < 242; i++) (day: i, value: i * 99.0),
@@ -80,6 +117,8 @@ void main() {
   test('outliers, noise and end of month', () {
     final start = forecastDay(DateTime(2026, 1, 31));
     final data = calculateForecast((
+      scheduled: [],
+      inactive: {},
       history: [
         for (int i = 0; i < 90; i++)
           (day: start - i, value: i == 50 ? 9999.0 : 500 - i * 1.0 + i % 3),

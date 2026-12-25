@@ -15,6 +15,8 @@ typedef ForecastInput = ({
   List<Observation> history,
   List<CashEvent> flows,
   int months,
+  List<CashEvent> scheduled,
+  Set<String> inactive,
 });
 typedef Trial = ({int day, double actual, List<double> predictions});
 typedef ForecastResult = ({
@@ -45,14 +47,14 @@ double? forecastError(List<Trial> trials, int model) {
 
 /// Accept repeated flows only. The series for each account and direction
 /// is separate. Transfers and portfolio appreciation are not contributions.
-double _cashRate(List<CashEvent> events, int end) {
+Map<String, double> _cashRates(List<CashEvent> events, int end) {
   final groups = <String, List<CashEvent>>{};
   for (final e in events) {
     if (e.day <= end && e.day > end - 730 && e.value.isFinite) {
       (groups[e.stream] ??= []).add(e);
     }
   }
-  double rate = 0;
+  final rates = <String, double>{};
   for (final list in groups.values) {
     list.sort((a, b) => a.day.compareTo(b.day));
     if (list.length < 2) continue;
@@ -67,13 +69,15 @@ double _cashRate(List<CashEvent> events, int end) {
             gaps.length * .7) {
       continue;
     }
-    rate += _median(list.map((e) => e.value).toList()) / period;
+    rates[list.first.stream] =
+        _median(list.map((e) => e.value).toList()) / period;
   }
-  return rate;
+  return rates;
 }
 
 class _Fit {
-  final double base, stable, recent, cash;
+  final double base, stable, recent;
+  final Map<String, double> cash;
   final List<double> residuals;
   final int seed;
   _Fit(
@@ -112,7 +116,7 @@ class _Fit {
       last.value,
       stable,
       weighted / weights,
-      _cashRate(flows, last.day),
+      _cashRates(flows, last.day),
       [for (final n in noise) n - center],
       last.day,
     );
@@ -136,9 +140,37 @@ class _Fit {
     return result;
   }
 
-  List<double> predict(int horizon, double simulated, List<Trial> completed) {
+  List<double> predict(
+    int horizon,
+    double simulated,
+    List<Trial> completed, {
+    List<CashEvent> scheduled = const [],
+    Set<String> inactive = const {},
+  }) {
+    // A confirmed payment supersedes the extrapolated flow until its date.
+    // Neither today's schedule nor today's closed positions enter past trials.
+    final bookedThrough = <String, int>{};
+    var net = 0.0;
+    for (final e in scheduled) {
+      if (e.day <= seed || !e.value.isFinite || inactive.contains(e.stream)) {
+        continue;
+      }
+      bookedThrough[e.stream] = math.max(
+        bookedThrough[e.stream] ?? 0,
+        e.day - seed,
+      );
+      if (e.day <= seed + horizon) net += e.value;
+    }
+    for (final entry in cash.entries) {
+      if (!inactive.contains(entry.key)) {
+        net +=
+            entry.value *
+            math.max(0, horizon - (bookedThrough[entry.key] ?? 0));
+      }
+    }
     final values = [
-      for (final rate in [stable, recent, cash]) base + rate * horizon,
+      for (final rate in [stable, recent]) base + rate * horizon,
+      base + net,
       simulated,
     ];
     double sum = 0, weights = 0;
@@ -204,7 +236,13 @@ ForecastResult? calculateForecast(ForecastInput input) {
   final completed = trials.where((t) => t.day > end - 365).toList();
   final rows = [
     for (int i = 0; i < offsets.length; i++)
-      fit.predict(offsets[i], bands[i][1], completed),
+      fit.predict(
+        offsets[i],
+        bands[i][1],
+        completed,
+        scheduled: input.scheduled,
+        inactive: input.inactive,
+      ),
   ];
   return (
     history: data,
