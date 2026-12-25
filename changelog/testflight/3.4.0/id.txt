@@ -1,5 +1,5 @@
-• Proyeksi aset · Pro — Perkirakan aset untuk 3 bulan hingga 5 tahun dari riwayat tanpa input tambahan.
-• Bandingkan lima model dan periksa galat dengan saldo terdahulu. Perlu 7 catatan selama minimal 14 hari.
+• Proyeksi Pro memerlukan 7 titik harian total aset dengan rentang minimal 14 hari. Segarkan perbandingan dan pastikan grafik serta pilihan model tetap terlihat.
+• Di iPad, periksa posisi dialog deposito dan transaksi di tengah layar dalam mode potret, lanskap, dan layar terbagi. Coba simpan saat papan ketik terbuka.
 
 Perbarui semua perangkat sebelum sinkronisasi. Versi lama tidak dapat mengimpor cadangan format 4 yang berisi data akun. Uji pembaruan, iCloud, dan pemulihan pembelian di perangkat nyata. TestFlight tidak memverifikasi hak pengguna lama di versi produksi.
 

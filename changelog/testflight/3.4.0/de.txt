@@ -1,5 +1,5 @@
-• Vermögensprognose · Pro — Schätzen Sie Ihr Vermögen für 3 Monate bis 5 Jahre anhand des Verlaufs ohne weitere Eingaben.
-• Vergleichen Sie fünf Modelle und prüfen Sie Prognosefehler anhand früherer Kontostände. Mindestens 7 Stände über 14 Tage erforderlich.
+• Die Vermögensprognose (Pro) braucht 7 Tageswerte des Gesamtvermögens über mindestens 14 Tage. Prüfen Sie beim Aktualisieren, ob Diagramm und Modellauswahl erhalten bleiben.
+• Prüfen Sie auf dem iPad im Hoch-, Quer- und geteilten Bildschirm, ob Einlagen- und Handelsdialoge zentriert sind und das Speichern mit Tastatur möglich ist.
 
 Aktualisieren Sie vor der Synchronisierung alle Geräte. Ältere Versionen können Sicherungen mit Depotdaten im Format 4 nicht importieren. Updates, iCloud und Kaufwiederherstellung auf Geräten testen. TestFlight kann bestehende Ansprüche aus der Produktivversion nicht prüfen.
 

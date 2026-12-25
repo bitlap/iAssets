@@ -1,5 +1,5 @@
-• Varallisuusennuste · Pro — Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja.
-• Vertaa viittä mallia ja tarkista virheet aiemmista saldoista. Tarvitaan 7 kirjausta vähintään 14 päivän ajalta.
+• Pro-ennuste vaatii 7 päivittäistä kokonaisvarallisuuden arvoa vähintään 14 päivän ajalta. Päivitä vertailu ja tarkista, että kaavio ja mallivalinnat säilyvät.
+• Tarkista iPadilla talletus- ja kauppaikkunoiden keskitys pysty- ja vaakatilassa sekä jaetulla näytöllä. Kokeile tallentamista näppäimistö auki.
 
 Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
 

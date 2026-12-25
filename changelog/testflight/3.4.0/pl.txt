@@ -1,5 +1,5 @@
-• Prognoza aktywów · Pro — Oszacuj aktywa na okres od 3 miesięcy do 5 lat na podstawie historii bez dodatkowych danych.
-• Porównaj pięć modeli i sprawdź błędy na wcześniejszych saldach. Potrzeba 7 zapisów z okresu co najmniej 14 dni.
+• Prognoza Pro wymaga 7 dziennych wartości aktywów ogółem w okresie co najmniej 14 dni. Odśwież porównanie i sprawdź, czy wykres i wybór modeli pozostają widoczne.
+• Na iPadzie sprawdź wyśrodkowanie okien lokat i transakcji w pionie, poziomie i na podzielonym ekranie. Spróbuj zapisać przy otwartej klawiaturze.
 
 Przed synchronizacją uaktualnij wszystkie urządzenia. Starsze wersje nie importują kopii w formacie 4 z danymi rachunków. Przetestuj aktualizację, iCloud i przywracanie zakupów na urządzeniu. TestFlight nie weryfikuje uprawnień dawnych użytkowników w wersji produkcyjnej.
 

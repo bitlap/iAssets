@@ -1,5 +1,5 @@
-• Unjuran aset · Pro — Anggar aset bagi 3 bulan hingga 5 tahun berdasarkan sejarah tanpa input tambahan.
-• Bandingkan lima model dan semak ralat berdasarkan baki terdahulu. Perlu 7 rekod sepanjang sekurang-kurangnya 14 hari.
+• Ramalan Pro memerlukan 7 titik harian jumlah aset yang merangkumi sekurang-kurangnya 14 hari. Segarkan perbandingan dan semak carta serta pilihan model kekal.
+• Pada iPad, semak dialog deposit dan urus niaga di tengah skrin dalam mod potret, landskap dan skrin pisah. Cuba simpan dengan papan kekunci terbuka.
 
 Kemas kini semua peranti sebelum menyegerak. Versi lama tidak boleh mengimport sandaran format 4 dengan data akaun. Uji kemas kini, iCloud dan pemulihan pembelian pada peranti sebenar. TestFlight tidak dapat mengesahkan kelayakan pengguna lama versi sebenar.
 

@@ -1,5 +1,5 @@
-• Varlık tahmini · Pro — Ek veri girmeden geçmiş kayıtlarla 3 ay ile 5 yıl arasındaki varlıklarınızı tahmin edin.
-• Beş modeli karşılaştırın ve geçmiş bakiyelerle hataları ölçün. En az 14 güne yayılan 7 kayıt gerekir.
+• Pro tahmini için toplam varlık grafiğinde en az 14 güne yayılan 7 günlük nokta gerekir. Karşılaştırmayı yenileyip grafik ve model seçiminin korunduğunu kontrol edin.
+• iPad dikey, yatay ve bölünmüş ekrandayken mevduat ve işlem pencerelerinin ortalandığını kontrol edin. Klavye açıkken kaydetmeyi deneyin.
 
 Eşzamanlamadan önce tüm cihazları güncelleyin. Eski sürümler hesap verilerini içeren biçim 4 yedeklerini içe aktaramaz. Güncelleme, iCloud ve satın alımları geri yüklemeyi cihazda deneyin. TestFlight eski kullanıcıların canlı sürüm haklarını doğrulayamaz.
 

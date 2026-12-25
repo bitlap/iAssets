@@ -1,5 +1,5 @@
-• Prévision du patrimoine · Pro — Estimez votre patrimoine à 3 mois ou jusqu’à 5 ans à partir de votre historique, sans saisie supplémentaire.
-• Comparez cinq modèles et mesurez leurs erreurs sur vos soldes passés. 7 relevés sur au moins 14 jours sont requis.
+• Les prévisions Pro utilisent 7 points journaliers du patrimoine total sur au moins 14 jours. Actualisez la comparaison et vérifiez que le graphique et les modèles choisis restent visibles.
+• Sur iPad, vérifiez le centrage des fenêtres de dépôt et de transaction en portrait, paysage et écran partagé. Essayez d’enregistrer avec le clavier ouvert.
 
 Mettez tous les appareils à jour avant la synchronisation. Les anciennes versions ne peuvent pas importer les sauvegardes au format 4 contenant les données des comptes. Testez sur appareil la mise à jour, iCloud et la restauration des achats. TestFlight ne valide pas les droits des anciens utilisateurs en production.
 

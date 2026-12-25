@@ -1,5 +1,5 @@
-• Previsione patrimoniale · Pro — Stima il patrimonio da 3 mesi a 5 anni usando lo storico, senza inserire altri dati.
-• Confronta cinque modelli e verifica gli errori sui saldi passati. Servono 7 rilevazioni su almeno 14 giorni.
+• La previsione Pro richiede 7 valori giornalieri del patrimonio totale distribuiti su almeno 14 giorni. Aggiorna il confronto e verifica che grafico e selezione restino visibili.
+• Su iPad controlla le finestre centrate per depositi e operazioni in verticale, orizzontale e schermo diviso. Prova a salvare con la tastiera aperta.
 
 Aggiorna tutti i dispositivi prima di sincronizzare. Le versioni precedenti non importano i backup in formato 4 con i dati dei conti. Prova aggiornamento, iCloud e ripristino acquisti sul dispositivo. TestFlight non verifica i diritti degli utenti precedenti in produzione.
 
