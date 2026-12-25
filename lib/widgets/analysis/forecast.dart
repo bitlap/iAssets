@@ -831,13 +831,16 @@ class _ForecastState extends State<_ForecastPage> {
       const SizedBox(height: 8),
       Text(message, textAlign: TextAlign.center, style: TextStyles.body13Grey),
       IconButton(
+        key: const ValueKey('forecastRefresh'),
         onPressed: widget.waiting || computing ? null : owner._refreshDashboard,
-        icon: widget.waiting || computing
+        // Local recalculations can follow several independent data updates.
+        // Only show progress for the user-initiated dashboard refresh.
+        icon: owner._dashboardRefreshing
             ? const SizedBox.square(
                 dimension: 20,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : const Icon(Icons.refresh),
+            : Icon(Icons.refresh, color: AppColors.accent),
       ),
     ],
   );

@@ -42,6 +42,8 @@ void main() {
           sample(180),
           sample(2, 'CNY'),
         ];
+        final manual = Completer<bool>();
+        var refreshes = 0;
         Widget host(int revision, {bool sampling = false}) => MaterialApp(
           home: Scaffold(
             body: AnalysisPage(
@@ -65,7 +67,10 @@ void main() {
                 demo: false,
                 historyRevision: revision,
                 loadHistory: load,
-                refresh: () async => true,
+                refresh: () {
+                  refreshes++;
+                  return manual.future;
+                },
               ),
             ),
           ),
@@ -76,6 +81,40 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.textContaining('2 个点，首尾相隔 180 天'), findsOneWidget);
         expect(find.textContaining('另有 1 天'), findsOneWidget);
+        // Background sampling and local recomputation must not animate the
+        // refresh button or start a second network refresh.
+        final button = find.byKey(const ValueKey('forecastRefresh'));
+        final icon = find.descendant(
+          of: button,
+          matching: find.byIcon(Icons.refresh),
+        );
+        final previous = load;
+        final background = Completer<List<PortfolioDay>>();
+        load = () => background.future;
+        await tester.pumpWidget(host(0, sampling: true));
+        expect(icon, findsOneWidget);
+        await tester.pumpWidget(host(0));
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(icon, findsOneWidget);
+        expect(refreshes, 0);
+        background.complete(await previous());
+        load = previous;
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pump();
+        expect(
+          find.descendant(
+            of: button,
+            matching: find.byType(CircularProgressIndicator),
+          ),
+          findsOneWidget,
+        );
+        await tester.tap(button);
+        expect(refreshes, 1);
+        manual.complete(true);
+        await tester.pumpAndSettle();
+        expect(icon, findsOneWidget);
+        expect(refreshes, 1);
         load = () async => sixMonths;
         await tester.pumpWidget(host(1));
         final compare = find.text(L10n.t('forecastCompare'));
