@@ -41,10 +41,23 @@ void main() {
       inactive: {'deposit'},
       scheduled: [],
     ))!;
-    expect(closed.paths[3].last, 298);
+    expect(closed.paths[3], isEmpty);
   });
   test('insufficient span, missing days and repeated snapshots', () {
     expect(run(14), isNull);
+    expect(run(15), isNotNull);
+    expect(run(44)!.trials, isEmpty);
+    expect(run(45)!.trials, hasLength(1));
+    expect(
+      calculateForecast((
+        scheduled: [],
+        inactive: {},
+        history: [...history(5), ...history(5), (day: 30, value: 1.0)],
+        flows: [],
+        months: 3,
+      )),
+      isNull,
+    );
     expect(
       calculateForecast((
         scheduled: [],
@@ -108,12 +121,36 @@ void main() {
       expect(forecastError(past.trials, 1), 0);
       expect(
         forecastError([
-          (day: 10, actual: 0.0, predictions: [4.0]),
+          (day: 10, actual: 0.0, hasCash: false, predictions: [4.0]),
         ], 0),
         isNull,
       );
     },
   );
+  test('cash requires eligible flows and does not bias other models', () {
+    final noCash = run(60)!;
+    expect(noCash.paths[cashModel], isEmpty);
+    expect(noCash.paths.first.last, closeTo(noCash.paths[1].last, .00001));
+    expect(forecastError(noCash.trials, cashModel), isNull);
+    CashEvent event(int day, [double value = 10]) =>
+        (day: day, value: value, stream: 'a');
+    expect(run(60, flows: [event(54), event(58)])!.paths[cashModel], isEmpty);
+    expect(
+      run(60, flows: [event(54), event(59)])!.paths[cashModel],
+      isNotEmpty,
+    );
+    for (final e in [event(70), event(70, 0), event(200)]) {
+      final r = calculateForecast((
+        history: history(60),
+        flows: [],
+        scheduled: [e],
+        inactive: {},
+        months: 3,
+      ))!;
+      expect(r.paths[cashModel].isNotEmpty, e.day == 70 && e.value != 0);
+      expect(r.trials.any((t) => t.hasCash), isFalse);
+    }
+  });
   test('outliers, noise and end of month', () {
     final start = forecastDay(DateTime(2026, 1, 31));
     final data = calculateForecast((

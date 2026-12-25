@@ -66,7 +66,14 @@ void main() {
       await setTestPro();
       await tester.pumpAndSettle();
       expect(gate, findsNothing);
-      expect(find.text(L10n.t('forecastMin')), findsOneWidget);
+      for (final key in [
+        'forecastUnavailable',
+        'forecastMin',
+        'forecastCashMin',
+        'forecastTestMin',
+      ]) {
+        expect(find.text(L10n.t(key)), findsOneWidget);
+      }
       await setTestPro(enabled: false);
       await tester.pumpAndSettle();
       expect(gate, findsOneWidget);

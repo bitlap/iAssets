@@ -975,7 +975,11 @@ const Map<String, String> stringsKo = {
   "forecastRecentHint": "최근 변화 우선, 반감기 30일",
   "forecastCashHint": "정기 입출금, 배당금 및 이자",
   "forecastSimulationHint": "모의 경로 201개의 중앙값",
-  "forecastTestMin": "약 30일 간격의 기록이 필요합니다.",
+  "forecastUnavailable": "데이터가 부족해 예측할 수 없습니다",
+  "forecastCashMin":
+      "같은 출처에서 5일 이상 주기로 계속되는 입출금 2건 또는 예측 기간 내 확정된 세후 배당 1건이 필요합니다.",
+  "forecastTestMin":
+      "시작 시점에 모델 조건을 충족하고 30~33일 뒤 잔액이 있어야 합니다. 현금 흐름은 과거 기록만 사용합니다.",
   "assetForecast": "자산 예측",
   "forecastMode": "예측",
   "forecastCompare": "모델 비교",

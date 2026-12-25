@@ -18,7 +18,15 @@ typedef ForecastInput = ({
   List<CashEvent> scheduled,
   Set<String> inactive,
 });
-typedef Trial = ({int day, double actual, List<double> predictions});
+const forecastMinDays = 14;
+const forecastMinCount = 7;
+const cashModel = 3;
+typedef Trial = ({
+  int day,
+  double actual,
+  List<double> predictions,
+  bool hasCash,
+});
 typedef ForecastResult = ({
   List<Observation> history,
   List<Trial> trials,
@@ -39,7 +47,7 @@ double _median(List<double> v) {
 double? forecastError(List<Trial> trials, int model) {
   final errors = [
     for (final t in trials)
-      if (t.actual != 0)
+      if (t.actual != 0 && (model != cashModel || t.hasCash))
         (t.predictions[model] - t.actual).abs() / t.actual.abs(),
   ];
   return errors.isEmpty ? null : errors.reduce((a, b) => a + b) / errors.length;
@@ -91,7 +99,9 @@ class _Fit {
   factory _Fit.train(List<Observation> data, List<CashEvent> flows) {
     final last = data.last;
     final window = data.where((x) => x.day >= last.day - 365).toList();
-    final p = window.length >= 7 ? window : data.sublist(data.length - 7);
+    final p = window.length >= forecastMinCount
+        ? window
+        : data.sublist(data.length - forecastMinCount);
     // Bound the cost of Theil–Sen for long histories.
     final sample = p.length <= 60
         ? p
@@ -140,10 +150,31 @@ class _Fit {
     return result;
   }
 
+  // Zero-valued maturity markers suppress duplicate interest. They are
+  // not evidence of a cash flow. A confirmed payment can stand on its own.
+  bool canProjectCash(
+    int horizon,
+    List<CashEvent> scheduled,
+    Set<String> inactive,
+  ) {
+    final blocked = <String>{};
+    for (final e in scheduled) {
+      if (e.day <= seed || !e.value.isFinite || inactive.contains(e.stream)) {
+        continue;
+      }
+      if (e.day <= seed + horizon && e.value != 0) return true;
+      if (e.day >= seed + horizon) blocked.add(e.stream);
+    }
+    return cash.keys.any(
+      (key) => !inactive.contains(key) && !blocked.contains(key),
+    );
+  }
+
   List<double> predict(
     int horizon,
     double simulated,
     List<Trial> completed, {
+    required bool hasCash,
     List<CashEvent> scheduled = const [],
     Set<String> inactive = const {},
   }) {
@@ -175,6 +206,7 @@ class _Fit {
     ];
     double sum = 0, weights = 0;
     for (int i = 0; i < values.length; i++) {
+      if (i + 1 == cashModel && !hasCash) continue;
       final error = forecastError(completed, i + 1);
       final w = error == null ? 1.0 : 1 / (.01 + error);
       sum += values[i] * w;
@@ -190,36 +222,42 @@ ForecastResult? calculateForecast(ForecastInput input) {
       if (p.value.isFinite) p.day: p,
   };
   final data = byDay.values.toList()..sort((a, b) => a.day.compareTo(b.day));
-  if (data.length < 7 || data.last.day - data.first.day < 14) return null;
+  if (data.length < forecastMinCount ||
+      data.last.day - data.first.day < forecastMinDays) {
+    return null;
+  }
   final end = data.last.day;
   final trials = <Trial>[];
   // Evaluate only actual observed endpoints. Every fit (including ensemble
   // weights) is frozen at the origin, with no interpolation across the split.
   int previous = end - 731;
-  for (int i = 7; i < data.length; i++) {
+  for (int i = forecastMinCount; i < data.length; i++) {
     final target = data[i];
     if (target.day < previous + 7) continue;
     int j = i - 1;
     while (j >= 0 && data[j].day > target.day - 30) {
       j--;
     }
-    if (j < 6 ||
-        data[j].day - data.first.day < 14 ||
+    if (j < forecastMinCount - 1 ||
+        data[j].day - data.first.day < forecastMinDays ||
         target.day - data[j].day > 33) {
       continue;
     }
     final origin = data[j].day;
     final fit = _Fit.train(data.sublist(0, j + 1), input.flows);
     final h = target.day - origin;
+    final hasCash = fit.cash.isNotEmpty;
     final prediction = fit.predict(
       h,
       fit.simulate([h]).single[1],
       trials.where((t) => t.day <= origin && t.day > origin - 365).toList(),
+      hasCash: hasCash,
     );
     trials.add((
       day: target.day,
       actual: target.value,
       predictions: prediction,
+      hasCash: hasCash,
     ));
     previous = target.day;
   }
@@ -234,12 +272,14 @@ ForecastResult? calculateForecast(ForecastInput input) {
   final offsets = [for (int i = 0; i <= 60; i++) (horizon * i / 60).round()];
   final bands = fit.simulate(offsets);
   final completed = trials.where((t) => t.day > end - 365).toList();
+  final hasCash = fit.canProjectCash(horizon, input.scheduled, input.inactive);
   final rows = [
     for (int i = 0; i < offsets.length; i++)
       fit.predict(
         offsets[i],
         bands[i][1],
         completed,
+        hasCash: hasCash,
         scheduled: input.scheduled,
         inactive: input.inactive,
       ),
@@ -249,7 +289,11 @@ ForecastResult? calculateForecast(ForecastInput input) {
     trials: trials,
     dates: [for (final h in offsets) end + h],
     paths: [
-      for (int i = 0; i < 5; i++) [for (final row in rows) row[i]],
+      for (int i = 0; i < 5; i++)
+        if (i == cashModel && !hasCash)
+          <double>[]
+        else
+          [for (final row in rows) row[i]],
     ],
     low: [for (final b in bands) b.first],
     high: [for (final b in bands) b.last],

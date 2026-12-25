@@ -85,7 +85,7 @@ extension _ForecastData on AnalysisPageState {
         rates[day] = d.rates;
       }
     }
-    if (history.length < 7) return null;
+    if (history.length < forecastMinCount) return null;
     final latest = rates.keys.reduce(math.max);
     final scheduled = <CashEvent>[];
     for (final e in expected) {
@@ -181,6 +181,7 @@ class _ForecastState extends State<_ForecastPage> {
   ];
   final selected = <int>{0, 1, 2};
   int model = 0, mode = 0, months = 12, back = 6;
+  bool showRequirements = false;
   int? focus;
   bool get test => mode == 2;
   bool get compare => mode == 1;
@@ -198,7 +199,21 @@ class _ForecastState extends State<_ForecastPage> {
     AppColors.isDark ? const Color(0xff36d4bb) : const Color(0xff008675),
     AppColors.isDark ? const Color(0xffff86be) : const Color(0xffca3374),
   ][i];
-  late Future<ForecastResult?> result = owner._estimate(months);
+  late Future<ForecastResult?> result = estimate(months);
+  Future<ForecastResult?> estimate(int term) async {
+    final data = await owner._estimate(term);
+    if (mounted &&
+        term == months &&
+        data != null &&
+        data.paths[cashModel].isEmpty) {
+      selected.remove(cashModel);
+      if (selected.length < 2) {
+        selected.add(selected.contains(0) ? 1 : 0);
+      }
+    }
+    return data;
+  }
+
   Widget column(List<Widget> children) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: AppLayout.sectionGap,
@@ -294,7 +309,7 @@ class _ForecastState extends State<_ForecastPage> {
                   back = n;
                 } else {
                   months = n;
-                  result = owner._estimate(n);
+                  result = estimate(n);
                 }
               });
             },
@@ -383,7 +398,7 @@ class _ForecastState extends State<_ForecastPage> {
   );
   Widget metrics(ForecastResult data, List<Trial> trials) {
     final base = data.history.last.value;
-    final end = data.paths[model].last;
+
     final sorted = selected.toList()
       ..sort((a, b) => data.paths[a].last.compareTo(data.paths[b].last));
     final pairs = test
@@ -398,7 +413,10 @@ class _ForecastState extends State<_ForecastPage> {
           ]
         : [
             (t('forecastActual'), money(base)),
-            (t('forecastMonthly'), delta((end - base) / months)),
+            (
+              t('forecastMonthly'),
+              delta((data.paths[model].last - base) / months),
+            ),
           ];
     return IntrinsicHeight(
       child: Row(
@@ -425,6 +443,20 @@ class _ForecastState extends State<_ForecastPage> {
     );
   }
 
+  Widget requirements() => owner._panel(
+    column([
+      Text(
+        [for (int i = 0; i < keys.length; i++) name(i)].join(' · '),
+        style: TextStyles.body13Bold,
+      ),
+      Text(t('forecastMin'), style: TextStyles.body13Grey),
+      Text(name(cashModel), style: TextStyles.body13Bold),
+      Text(t('forecastCashMin'), style: TextStyles.body13Grey),
+      Text(t('forecastBacktest'), style: TextStyles.body13Bold),
+      Text(t('forecastTestMin'), style: TextStyles.body13Grey),
+    ]),
+  );
+
   Widget models(ForecastResult data, List<Trial> trials) => owner._panel(
     column([
       owner._heading(
@@ -441,27 +473,32 @@ class _ForecastState extends State<_ForecastPage> {
       for (int i = 0; i < 5; i++)
         Builder(
           builder: (context) {
+            final missing =
+                i == cashModel &&
+                (test ? !trials.any((t) => t.hasCash) : data.paths[i].isEmpty);
             final active = compare ? selected.contains(i) : model == i;
             return Semantics(
               selected: active,
               child: AppTapSurface(
-                onTap: () {
-                  if (compare && active && selected.length <= 2 ||
-                      !compare && active) {
-                    return;
-                  }
-                  change(() {
-                    if (compare) {
-                      if (active) {
-                        selected.remove(i);
-                      } else {
-                        selected.add(i);
-                      }
-                    } else {
-                      model = i;
-                    }
-                  });
-                },
+                onTap: compare && missing
+                    ? null
+                    : () {
+                        if (compare && active && selected.length <= 2 ||
+                            !compare && active) {
+                          return;
+                        }
+                        change(() {
+                          if (compare) {
+                            if (active) {
+                              selected.remove(i);
+                            } else {
+                              selected.add(i);
+                            }
+                          } else {
+                            model = i;
+                          }
+                        });
+                      },
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     vertical: 10,
@@ -487,7 +524,9 @@ class _ForecastState extends State<_ForecastPage> {
                           children: [
                             Text(name(i), style: TextStyles.body13Bold),
                             Text(
-                              t('${keys[i]}Hint'),
+                              missing
+                                  ? t('forecastCashMin')
+                                  : t('${keys[i]}Hint'),
                               style: TextStyles.caption,
                             ),
                           ],
@@ -500,19 +539,26 @@ class _ForecastState extends State<_ForecastPage> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           spacing: 4,
                           children: [
-                            SensitiveText(
-                              test
-                                  ? error(trials, i)
-                                  : money(data.paths[i].last),
-                              fitWidth: true,
-                              textAlign: TextAlign.end,
-                              style: TextStyles.bodyMedium.copyWith(
-                                color: active
-                                    ? color(i)
-                                    : AppColors.textPrimary,
+                            if (missing)
+                              Text(
+                                t('forecastUnavailable'),
+                                textAlign: TextAlign.end,
+                                style: TextStyles.body13Grey,
+                              )
+                            else
+                              SensitiveText(
+                                test
+                                    ? error(trials, i)
+                                    : money(data.paths[i].last),
+                                fitWidth: true,
+                                textAlign: TextAlign.end,
+                                style: TextStyles.bodyMedium.copyWith(
+                                  color: active
+                                      ? color(i)
+                                      : AppColors.textPrimary,
+                                ),
                               ),
-                            ),
-                            if (!test)
+                            if (!test && !missing)
                               Text(
                                 percent(
                                   data.history.last.value,
@@ -541,13 +587,25 @@ class _ForecastState extends State<_ForecastPage> {
         return owner._loadingContent();
       }
       final data = snapshot.data;
+      if (data == null && !snapshot.hasError) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 110),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 550),
+              child: column([
+                columnCompact(t('forecastUnavailable')),
+                requirements(),
+              ]),
+            ),
+          ),
+        );
+      }
       if (data == null) {
         return Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: columnCompact(
-              snapshot.hasError ? t('analysisUnavailable') : t('forecastMin'),
-            ),
+            child: columnCompact(t('analysisUnavailable')),
           ),
         );
       }
@@ -561,6 +619,12 @@ class _ForecastState extends State<_ForecastPage> {
         ),
       );
       final trials = data.trials.where((e) => e.day >= cutoff).toList();
+      final visibleTrials = model == cashModel
+          ? trials.where((t) => t.hasCash).toList()
+          : trials;
+      final missing = test
+          ? visibleTrials.isEmpty
+          : !compare && data.paths[model].isEmpty;
       return LayoutBuilder(
         builder: (context, box) {
           final wide = PortfolioPanes.fits(context, box);
@@ -573,16 +637,35 @@ class _ForecastState extends State<_ForecastPage> {
           ];
           final chart = owner._panel(
             column([
-              if (test && trials.isEmpty)
+              if (missing)
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text(
-                    t('forecastTestMin'),
-                    textAlign: TextAlign.center,
-                  ),
+                  child: column([
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: modelMenu(),
+                    ),
+                    Text(
+                      t('forecastUnavailable'),
+                      textAlign: TextAlign.center,
+                      style: TextStyles.body13Bold,
+                    ),
+                    if (test)
+                      Text(
+                        t('forecastTestMin'),
+                        textAlign: TextAlign.center,
+                        style: TextStyles.body13Grey,
+                      ),
+                    if (model == cashModel)
+                      Text(
+                        t('forecastCashMin'),
+                        textAlign: TextAlign.center,
+                        style: TextStyles.body13Grey,
+                      ),
+                  ]),
                 )
               else
-                ...graph(data, trials),
+                ...graph(data, visibleTrials),
               ranges(),
             ]),
           );
@@ -594,14 +677,30 @@ class _ForecastState extends State<_ForecastPage> {
                   t('forecastBacktest'),
                   trailing: Flexible(
                     child: Text(
-                      'n = ${trials.length}',
+                      'n = ${visibleTrials.length}',
                       style: TextStyles.body13Bold,
                     ),
                   ),
                 ),
-              Text(
-                '${date(data.history.first.day)} – ${date(data.history.last.day)} · ${data.history.length}',
-                style: TextStyles.body13Grey,
+              AppTapSurface(
+                key: const ValueKey('forecastRequirements'),
+                onTap: () =>
+                    setState(() => showRequirements = !showRequirements),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${date(data.history.first.day)} – ${date(data.history.last.day)} · ${data.history.length}',
+                        style: TextStyles.body13Grey,
+                      ),
+                    ),
+                    Icon(
+                      showRequirements ? Icons.expand_less : Icons.info_outline,
+                      size: 18,
+                      color: AppColors.accent,
+                    ),
+                  ],
+                ),
               ),
               if (test)
                 Text(
@@ -613,7 +712,7 @@ class _ForecastState extends State<_ForecastPage> {
           );
           final summary = column([
             chart,
-            if (!test || trials.isNotEmpty) metrics(data, trials),
+            if (!missing) metrics(data, visibleTrials),
           ]);
           return PortfolioPanes(
             onRefresh: owner._refreshDashboard,
@@ -622,8 +721,11 @@ class _ForecastState extends State<_ForecastPage> {
               if (!wide) summary,
               models(data, trials),
               if (!wide) basis,
+              if (!wide && showRequirements) requirements(),
             ]),
-            details: wide ? pane([summary, basis]) : null,
+            details: wide
+                ? pane([summary, basis, if (showRequirements) requirements()])
+                : null,
           );
         },
       );
@@ -638,7 +740,7 @@ class _ForecastState extends State<_ForecastPage> {
       IconButton(
         onPressed: () async {
           await owner._refreshDashboard();
-          if (mounted) setState(() => result = owner._estimate(months));
+          if (mounted) setState(() => result = estimate(months));
         },
         icon: const Icon(Icons.refresh),
       ),

@@ -1029,8 +1029,9 @@ const Map<String, String> stringsEn = {
   "forecastRecentHint": "Recent changes weigh more, with a 30-day half-life",
   "forecastCashHint": "Recurring flows, dividends and interest",
   "forecastSimulationHint": "Median of 201 simulated paths",
-  "forecastTestMin":
-      "Backtesting needs historical balances about 30 days apart.",
+  "forecastUnavailable": "Not enough data to forecast",
+  "forecastCashMin": "Also needs 2 ongoing regular flows from one source, at least 5 days per cycle, or 1 confirmed net dividend within the forecast period.",
+  "forecastTestMin": "Meet the model requirements at the start and record an actual balance 30–33 days later. Cash flow backtests use past flows only.",
   "assetForecast": "Asset forecast",
   "forecastMode": "Forecast",
   "forecastCompare": "Compare",

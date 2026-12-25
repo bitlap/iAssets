@@ -996,8 +996,9 @@ const Map<String, String> stringsPtPt = {
   "forecastRecentHint": "Mais peso aos dados recentes, meia-vida de 30 dias",
   "forecastCashHint": "Fluxos regulares, dividendos e juros",
   "forecastSimulationHint": "Mediana de 201 simulações",
-  "forecastTestMin":
-      "São necessários saldos com cerca de 30 dias de intervalo.",
+  "forecastUnavailable": "Dados insuficientes para prever",
+  "forecastCashMin": "Exige também 2 fluxos regulares ativos da mesma origem com ciclo mínimo de 5 dias ou 1 dividendo líquido confirmado no período previsto.",
+  "forecastTestMin": "Requisitos do modelo no início e saldo real 30 a 33 dias depois. Apenas fluxos anteriores.",
   "assetForecast": "Projeção patrimonial",
   "forecastMode": "Projeção",
   "forecastCompare": "Comparar",
