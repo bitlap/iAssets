@@ -985,6 +985,27 @@ const Map<String, String> stringsPtBr = {
   "analysisTitle": "Análise",
   "analysisSubtitle": "Dividendos e participações acionárias",
   "forecastMonthly": "Variação mensal estimada",
+  "forecastLinear": "Tendência linear",
+  "forecastLinearUse": "Poupança mensal estável",
+  "forecastLinearHint":
+      "Projeta a inclinação dos mínimos quadrados a partir do saldo atual.",
+  "forecastDamped": "Tendência amortecida",
+  "forecastDampedUse": "Variações mais lentas",
+  "forecastDampedHint": "Reduz a variação diária à metade a cada 90 dias.",
+  "forecastReversion": "Retorno à mediana",
+  "forecastReversionUse": "Após uma mudança pontual",
+  "forecastReversionHint":
+      "Reduz a distância à mediana pela metade a cada 90 dias.",
+  "forecastCompound": "Crescimento composto",
+  "forecastCompoundUse": "Poucos fluxos externos",
+  "forecastCompoundHint": "Taxa geométrica entre os saldos inicial e final, incluindo fluxos. Não mede a rentabilidade.",
+  "forecastCompoundMin":
+      "Ao menos 12 pontos em 365 dias ou mais, todos positivos.",
+  "forecastSeasonal": "Sazonalidade anual",
+  "forecastSeasonalUse": "Bônus ou mensalidades anuais",
+  "forecastSeasonalHint":
+      "Distribui a variação dos saldos de fechamento pelos dias do mesmo mês.",
+  "forecastSeasonalMin": "Um ponto por mês nos últimos 13 meses completos.",
   "forecastSmartUse": "Na dúvida sobre qual modelo escolher",
   "forecastStableUse": "Poupança de longo prazo com oscilações pontuais",
   "forecastRecentUse": "Mudanças recentes na renda ou nas despesas",

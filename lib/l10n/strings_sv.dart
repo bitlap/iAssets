@@ -990,6 +990,27 @@ const Map<String, String> stringsSv = {
   "analysisTitle": "Analys",
   "analysisSubtitle": "Utdelningar och aktieinnehav",
   "forecastMonthly": "Beräknad månadsändring",
+  "forecastLinear": "Linjär trend",
+  "forecastLinearUse": "Jämnt månadssparande",
+  "forecastLinearHint":
+      "Förlänger regressionslinjens lutning från senaste saldot.",
+  "forecastDamped": "Dämpad trend",
+  "forecastDampedUse": "Avtagande förändringar",
+  "forecastDampedHint": "Halverar den dagliga förändringen var 90:e dag.",
+  "forecastReversion": "Tillbaka till medianen",
+  "forecastReversionUse": "Efter en tillfällig förändring",
+  "forecastReversionHint": "Halverar avståndet till medianen var 90:e dag.",
+  "forecastCompound": "Sammansatt tillväxt",
+  "forecastCompoundUse": "Få betalningsflöden",
+  "forecastCompoundHint": "Geometrisk takt mellan första och sista saldot inklusive flöden, inte avkastning.",
+  "forecastCompoundMin":
+      "Minst 12 punkter över minst 365 dagar, alla positiva.",
+  "forecastSeasonal": "Årsmönster",
+  "forecastSeasonalUse": "Bonus eller årsavgift",
+  "forecastSeasonalHint":
+      "Fördelar månadens saldoändring över dagarna i samma månad.",
+  "forecastSeasonalMin":
+      "En punkt per månad under de senaste 13 hela månaderna.",
   "forecastSmartUse": "När du är osäker på modellvalet",
   "forecastStableUse": "Långsiktigt sparande med enstaka stora förändringar",
   "forecastRecentUse": "Nya förändringar i inkomster eller utgifter",

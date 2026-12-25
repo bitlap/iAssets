@@ -131,6 +131,11 @@ void main() {
           'Recent',
           'Cash',
           'Simulation',
+          'Linear',
+          'Damped',
+          'Reversion',
+          'Compound',
+          'Seasonal',
         ]) {
           expect(find.text(L10n.t('forecast${model}Use')), findsOneWidget);
         }
@@ -139,11 +144,28 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(help);
         await tester.pumpAndSettle();
-        expect(find.text(L10n.t('forecastUnmet')), findsOneWidget);
-        expect(find.text(L10n.t('forecastMet')), findsNWidgets(6));
+        expect(find.text(L10n.t('forecastUnmet')), findsNWidgets(5));
+        expect(find.text(L10n.t('forecastMet')), findsNWidgets(9));
         expect(find.text(L10n.t('forecastCashMin')), findsOneWidget);
         await tester.tap(find.byIcon(Icons.close));
         await tester.pumpAndSettle();
+        Future<void> choose(String key) async {
+          final row = find.text(L10n.t('forecast${key}Use'));
+          await Scrollable.ensureVisible(tester.element(row), alignment: .5);
+          await tester.pumpAndSettle();
+          await tester.tap(row);
+          await tester.pumpAndSettle();
+        }
+
+        await choose('Compound');
+        expect(find.text('3 / 5'), findsOneWidget);
+        await choose('Linear');
+        await choose('Damped');
+        expect(find.text('5 / 5'), findsOneWidget);
+        await choose('Reversion');
+        expect(find.text('5 / 5'), findsOneWidget);
+        await choose('Damped');
+        await choose('Linear');
         load = () => pending.future;
         await tester.pumpWidget(host(2, sampling: true));
         expect(find.text('3 / 5'), findsOneWidget);

@@ -989,6 +989,27 @@ const Map<String, String> stringsId = {
   "analysisTitle": "Analisis",
   "analysisSubtitle": "Dividen dan kepemilikan saham",
   "forecastMonthly": "Estimasi perubahan bulanan",
+  "forecastLinear": "Tren linear",
+  "forecastLinearUse": "Tabungan bulanan stabil",
+  "forecastLinearHint": "Lanjutkan kemiringan regresi dari saldo terakhir.",
+  "forecastDamped": "Tren melambat",
+  "forecastDampedUse": "Perubahan melambat",
+  "forecastDampedHint": "Perubahan harian berkurang separuh tiap 90 hari.",
+  "forecastReversion": "Kembali ke median",
+  "forecastReversionUse": "Setelah lonjakan sesaat",
+  "forecastReversionHint":
+      "Selisih dari median berkurang separuh tiap 90 hari.",
+  "forecastCompound": "Pertumbuhan majemuk",
+  "forecastCompoundUse": "Sedikit arus eksternal",
+  "forecastCompoundHint": "Laju geometris saldo awal hingga akhir mencakup arus kas dan bukan imbal hasil.",
+  "forecastCompoundMin":
+      "Minimal 12 titik selama minimal 365 hari, semuanya positif.",
+  "forecastSeasonal": "Pola tahunan",
+  "forecastSeasonalUse": "Bonus atau uang sekolah",
+  "forecastSeasonalHint":
+      "Sebar perubahan saldo akhir bulan ke hari-hari di bulan yang sama.",
+  "forecastSeasonalMin":
+      "Satu titik di setiap bulan selama 13 bulan penuh terakhir.",
   "forecastSmartUse": "Saat ragu memilih model",
   "forecastStableUse": "Tabungan jangka panjang dengan lonjakan sesekali",
   "forecastRecentUse": "Perubahan pemasukan atau pengeluaran terkini",

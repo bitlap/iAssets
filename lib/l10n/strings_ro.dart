@@ -981,6 +981,27 @@ const Map<String, String> stringsRo = {
   "analysisTitle": "Analiza",
   "analysisSubtitle": "Dividende și acțiuni",
   "forecastMonthly": "Variație lunară estimată",
+  "forecastLinear": "Tendință liniară",
+  "forecastLinearUse": "Economii lunare constante",
+  "forecastLinearHint": "Continuă panta regresiei de la ultimul sold.",
+  "forecastDamped": "Tendință amortizată",
+  "forecastDampedUse": "Schimbări mai lente",
+  "forecastDampedHint": "Înjumătățește variația zilnică la fiecare 90 de zile.",
+  "forecastReversion": "Revenire la mediană",
+  "forecastReversionUse": "După o schimbare bruscă",
+  "forecastReversionHint":
+      "Înjumătățește diferența față de mediană la fiecare 90 de zile.",
+  "forecastCompound": "Creștere compusă",
+  "forecastCompoundUse": "Puține fluxuri externe",
+  "forecastCompoundHint": "Rata geometrică între primul și ultimul sold include fluxurile și nu măsoară randamentul.",
+  "forecastCompoundMin":
+      "Minimum 12 puncte în cel puțin 365 de zile, toate pozitive.",
+  "forecastSeasonal": "Sezonalitate anuală",
+  "forecastSeasonalUse": "Prime sau taxe anuale",
+  "forecastSeasonalHint":
+      "Distribuie variația soldurilor lunare pe zilele aceleiași luni.",
+  "forecastSeasonalMin":
+      "Un punct în fiecare dintre ultimele 13 luni complete.",
   "forecastSmartUse": "Când nu știi ce model să alegi",
   "forecastStableUse": "Economii pe termen lung cu variații ocazionale",
   "forecastRecentUse": "Schimbări recente de venituri sau cheltuieli",

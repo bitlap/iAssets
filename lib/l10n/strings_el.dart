@@ -987,6 +987,29 @@ const Map<String, String> stringsEl = {
   "analysisTitle": "Ανάλυση",
   "analysisSubtitle": "Μερίσματα και μετοχές",
   "forecastMonthly": "Εκτιμώμενη μηνιαία μεταβολή",
+  "forecastLinear": "Γραμμική τάση",
+  "forecastLinearUse": "Σταθερή αποταμίευση",
+  "forecastLinearHint":
+      "Προεκτείνει την κλίση παλινδρόμησης από το τελευταίο υπόλοιπο.",
+  "forecastDamped": "Φθίνουσα τάση",
+  "forecastDampedUse": "Επιβράδυνση αλλαγών",
+  "forecastDampedHint":
+      "Μειώνει στο μισό την ημερήσια μεταβολή κάθε 90 ημέρες.",
+  "forecastReversion": "Επιστροφή στη διάμεσο",
+  "forecastReversionUse": "Μετά από απότομη αλλαγή",
+  "forecastReversionHint":
+      "Μειώνει στο μισό την απόσταση από τη διάμεσο κάθε 90 ημέρες.",
+  "forecastCompound": "Σύνθετη αύξηση",
+  "forecastCompoundUse": "Λίγες εξωτερικές ροές",
+  "forecastCompoundHint": "Ο γεωμετρικός ρυθμός από το αρχικό στο τελικό υπόλοιπο περιλαμβάνει ροές και δεν μετρά την απόδοση.",
+  "forecastCompoundMin":
+      "Τουλάχιστον 12 σημεία σε τουλάχιστον 365 ημέρες, όλα θετικά.",
+  "forecastSeasonal": "Ετήσια εποχικότητα",
+  "forecastSeasonalUse": "Μπόνους ή δίδακτρα",
+  "forecastSeasonalHint":
+      "Κατανέμει τη μηνιαία μεταβολή στις ημέρες του ίδιου μήνα.",
+  "forecastSeasonalMin":
+      "Ένα σημείο σε καθέναν από τους 13 τελευταίους πλήρεις μήνες.",
   "forecastSmartUse": "Αν δεν ξέρετε ποιο μοντέλο να επιλέξετε",
   "forecastStableUse": "Μακροχρόνια αποταμίευση με σπάνιες διακυμάνσεις",
   "forecastRecentUse": "Πρόσφατες αλλαγές εσόδων ή εξόδων",

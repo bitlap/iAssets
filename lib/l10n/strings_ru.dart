@@ -990,6 +990,27 @@ const Map<String, String> stringsRu = {
   "analysisTitle": "Анализ",
   "analysisSubtitle": "Дивиденды и пакеты акций",
   "forecastMonthly": "Оценка за месяц",
+  "forecastLinear": "Линейный тренд",
+  "forecastLinearUse": "Стабильные накопления",
+  "forecastLinearHint":
+      "Продлевает наклон линейной регрессии от последнего баланса.",
+  "forecastDamped": "Затухающий тренд",
+  "forecastDampedUse": "Замедление изменений",
+  "forecastDampedHint": "Снижает дневное изменение вдвое каждые 90 дней.",
+  "forecastReversion": "Возврат к медиане",
+  "forecastReversionUse": "После разового скачка",
+  "forecastReversionHint":
+      "Сокращает отклонение от медианы вдвое каждые 90 дней.",
+  "forecastCompound": "Сложный рост",
+  "forecastCompoundUse": "Мало внешних операций",
+  "forecastCompoundHint": "Средний геометрический темп от первого до последнего баланса включает потоки и не отражает доходность.",
+  "forecastCompoundMin":
+      "От 12 точек за 365 дней или больше, все значения положительны.",
+  "forecastSeasonal": "Годовая сезонность",
+  "forecastSeasonalUse": "Премии или плата за учёбу",
+  "forecastSeasonalHint":
+      "Распределяет изменение месячных остатков по дням того же месяца.",
+  "forecastSeasonalMin": "По точке за каждый из 13 предыдущих полных месяцев.",
   "forecastSmartUse": "Если сложно выбрать модель",
   "forecastStableUse": "Долгие накопления с редкими скачками",
   "forecastRecentUse": "Недавние изменения доходов или расходов",

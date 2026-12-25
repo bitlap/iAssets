@@ -24,7 +24,7 @@ Beta testing requires no purchase. Android is not on Google Play yet; the App St
 
 ## Features
 
-- **Asset forecasts (3.4 beta · Pro)** — Estimate balances 3 months to 5 years ahead from existing records. Compare five models and [backtest](docs/forecast.md) against past balances.
+- **Asset forecasts (3.4 beta · Pro)** — Estimate balances 3 months to 5 years ahead from existing records. Choose from ten models, compare up to five at once and [backtest](docs/forecast.md) against past balances.
 - **Track stock holdings** — Record the same stock in different trading accounts. Compare costs, dividends and closed positions by account, and review P&L charts and [corporate actions](docs/corporate-actions.md). Closed positions keep their trade, dividend and P&L history. Buying again starts a new position.
 - **Plan income** — Filter pending dividends and deposit interest by date and type in the [income calendar](docs/dividend-analysis.md). Record dividends separately for each account. Estimate cash available at maturity and see how changes in share counts, dividends per share and interest affect income year over year.
 - **View Binance balances** — Connect a read-only API to view spot, futures and lead trader assets. iOS credentials can sync through system iCloud Keychain; Android credentials are encrypted on this device. Credentials remain excluded from JSON exports. The app does not execute trades or transfers.

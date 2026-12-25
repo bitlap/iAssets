@@ -980,6 +980,27 @@ const Map<String, String> stringsNl = {
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Dividenden en aandelenbezit",
   "forecastMonthly": "Geschatte maandwijziging",
+  "forecastLinear": "Lineaire trend",
+  "forecastLinearUse": "Vaste spaarbedragen",
+  "forecastLinearHint":
+      "Trek de regressiehelling door vanaf het laatste saldo.",
+  "forecastDamped": "Gedempte trend",
+  "forecastDampedUse": "Afnemende groei of daling",
+  "forecastDampedHint": "Halveer de dagelijkse verandering elke 90 dagen.",
+  "forecastReversion": "Terug naar de mediaan",
+  "forecastReversionUse": "Na een uitschieter",
+  "forecastReversionHint": "Halveer de afstand tot de mediaan elke 90 dagen.",
+  "forecastCompound": "Samengestelde groei",
+  "forecastCompoundUse": "Weinig geldstromen",
+  "forecastCompoundHint": "Meetkundige groei tussen begin- en eindsaldo inclusief geldstromen, geen beleggingsrendement.",
+  "forecastCompoundMin":
+      "Minstens 12 punten over minimaal 365 dagen, allemaal positief.",
+  "forecastSeasonal": "Jaarpatroon",
+  "forecastSeasonalUse": "Bonussen of collegegeld",
+  "forecastSeasonalHint":
+      "Verdeel verschillen tussen maandsaldi over de dagen van dezelfde maand.",
+  "forecastSeasonalMin":
+      "Een punt per maand in de afgelopen 13 volledige maanden.",
   "forecastSmartUse": "Bij twijfel over de modelkeuze",
   "forecastStableUse": "Lang sparen met af en toe grote veranderingen",
   "forecastRecentUse": "Recente wijzigingen in inkomsten of uitgaven",

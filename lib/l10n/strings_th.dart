@@ -983,6 +983,27 @@ const Map<String, String> stringsTh = {
   "analysisTitle": "การวิเคราะห์",
   "analysisSubtitle": "เงินปันผลและการถือครองหุ้น",
   "forecastMonthly": "การเปลี่ยนแปลงรายเดือนโดยประมาณ",
+  "forecastLinear": "แนวโน้มเชิงเส้น",
+  "forecastLinearUse": "ออมสม่ำเสมอทุกเดือน",
+  "forecastLinearHint": "ต่อความชันของเส้นถดถอยจากยอดล่าสุด",
+  "forecastDamped": "แนวโน้มชะลอตัว",
+  "forecastDampedUse": "การเปลี่ยนแปลงช้าลง",
+  "forecastDampedHint": "ลดการเปลี่ยนแปลงรายวันลงครึ่งหนึ่งทุก 90 วัน",
+  "forecastReversion": "กลับสู่มัธยฐาน",
+  "forecastReversionUse": "หลังยอดเปลี่ยนฉับพลัน",
+  "forecastReversionHint": "ลดระยะห่างจากมัธยฐานลงครึ่งหนึ่งทุก 90 วัน",
+  "forecastCompound": "เติบโตทบต้น",
+  "forecastCompoundUse": "กระแสเงินภายนอกน้อย",
+  "forecastCompoundHint":
+      "อัตราทบต้นจากยอดแรกถึงยอดสุดท้ายรวมกระแสเงิน ไม่ใช่ผลตอบแทน",
+  "forecastCompoundMin":
+      "อย่างน้อย 12 จุดในช่วงอย่างน้อย 365 วัน ทุกจุดเป็นบวก",
+  "forecastSeasonal": "ฤดูกาลรายปี",
+  "forecastSeasonalUse": "โบนัสหรือค่าเล่าเรียน",
+  "forecastSeasonalHint":
+      "กระจายการเปลี่ยนแปลงยอดสิ้นเดือนตามวันในเดือนเดียวกัน",
+  "forecastSeasonalMin":
+      "มีอย่างน้อยหนึ่งจุดในแต่ละเดือนตลอด 13 เดือนเต็มที่ผ่านมา",
   "forecastSmartUse": "เมื่อไม่แน่ใจว่าจะเลือกแบบจำลองใด",
   "forecastStableUse": "ออมระยะยาวและมีการเปลี่ยนแปลงครั้งใหญ่บางครั้ง",
   "forecastRecentUse": "รายรับหรือรายจ่ายเพิ่งเปลี่ยน",

@@ -982,6 +982,27 @@ const Map<String, String> stringsFi = {
   "analysisTitle": "Analyysi",
   "analysisSubtitle": "Osingot ja osakeomistukset",
   "forecastMonthly": "Arvioitu kuukausimuutos",
+  "forecastLinear": "Lineaarinen trendi",
+  "forecastLinearUse": "Tasainen kuukausisäästö",
+  "forecastLinearHint":
+      "Jatkaa regressiosuoran kulmakerrointa viimeisimmästä saldosta.",
+  "forecastDamped": "Vaimeneva trendi",
+  "forecastDampedUse": "Hidastuva muutos",
+  "forecastDampedHint": "Puolittaa päivittäisen muutoksen 90 päivän välein.",
+  "forecastReversion": "Paluu mediaaniin",
+  "forecastReversionUse": "Yksittäisen heilahduksen jälkeen",
+  "forecastReversionHint": "Puolittaa eron mediaaniin 90 päivän välein.",
+  "forecastCompound": "Korkoa korolle",
+  "forecastCompoundUse": "Vähän rahavirtoja",
+  "forecastCompoundHint": "Alku- ja loppusaldon geometrinen kasvu sisältää rahavirrat eikä mittaa tuottoa.",
+  "forecastCompoundMin":
+      "Vähintään 12 pistettä ja 365 päivää, kaikki arvot positiivisia.",
+  "forecastSeasonal": "Vuotuinen kausi",
+  "forecastSeasonalUse": "Bonukset tai vuosimaksut",
+  "forecastSeasonalHint":
+      "Jakaa kuukausisaldojen muutoksen saman kuukauden päiville.",
+  "forecastSeasonalMin":
+      "Yksi piste jokaiselta edeltävältä 13 täydeltä kuukaudelta.",
   "forecastSmartUse": "Kun mallin valinta on vaikeaa",
   "forecastStableUse": "Pitkä säästöaika ja yksittäiset vaihtelut",
   "forecastRecentUse": "Viimeaikaiset tulojen tai menojen muutokset",

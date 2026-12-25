@@ -988,6 +988,27 @@ const Map<String, String> stringsUk = {
   "analysisTitle": "Аналіз",
   "analysisSubtitle": "Дивіденди та пакет акцій",
   "forecastMonthly": "Оцінка зміни за місяць",
+  "forecastLinear": "Лінійний тренд",
+  "forecastLinearUse": "Стабільні заощадження",
+  "forecastLinearHint":
+      "Продовжує нахил лінійної регресії від останнього балансу.",
+  "forecastDamped": "Згасання тренду",
+  "forecastDampedUse": "Уповільнення змін",
+  "forecastDampedHint": "Зменшує денну зміну вдвічі кожні 90 днів.",
+  "forecastReversion": "До медіани",
+  "forecastReversionUse": "Після разового стрибка",
+  "forecastReversionHint":
+      "Скорочує відхилення від медіани вдвічі кожні 90 днів.",
+  "forecastCompound": "Складне зростання",
+  "forecastCompoundUse": "Мало зовнішніх операцій",
+  "forecastCompoundHint": "Геометричний темп від першого до останнього балансу враховує потоки й не вимірює дохідність.",
+  "forecastCompoundMin":
+      "Від 12 точок за 365 днів або більше, усі значення додатні.",
+  "forecastSeasonal": "Річна сезонність",
+  "forecastSeasonalUse": "Премії чи оплата навчання",
+  "forecastSeasonalHint":
+      "Розподіляє місячні зміни за днями відповідного місяця.",
+  "forecastSeasonalMin": "По точці за кожен із 13 попередніх повних місяців.",
   "forecastSmartUse": "Якщо складно вибрати модель",
   "forecastStableUse": "Тривалі заощадження з рідкісними стрибками",
   "forecastRecentUse": "Нещодавні зміни доходів чи витрат",

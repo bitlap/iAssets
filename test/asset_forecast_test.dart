@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:assets/utils/asset_forecast.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -81,8 +83,8 @@ void main() {
           ],
         )!;
         final n = d.dates.last - d.dates.first;
-        expect(d.paths.length, 5);
-        for (final line in d.paths) {
+        expect(d.paths.length, forecastKeys.length);
+        for (final line in d.paths.where((line) => line.isNotEmpty)) {
           expect(line.first, closeTo(218, .00001));
         }
         for (final i in [1, 2, 4]) {
@@ -121,7 +123,7 @@ void main() {
       expect(forecastError(past.trials, 1), 0);
       expect(
         forecastError([
-          (day: 10, actual: 0.0, hasCash: false, predictions: [4.0]),
+          (day: 10, actual: 0.0, predictions: [4.0]),
         ], 0),
         isNull,
       );
@@ -148,7 +150,7 @@ void main() {
         months: 3,
       ))!;
       expect(r.paths[cashModel].isNotEmpty, e.day == 70 && e.value != 0);
-      expect(r.trials.any((t) => t.hasCash), isFalse);
+      expect(r.trials.any((t) => t.predictions[cashModel] != null), isFalse);
     }
   });
   test('outliers, noise and end of month', () {
@@ -167,4 +169,96 @@ void main() {
     expect(data.paths[1].last, closeTo(589, 3));
     expect(data.low.last, lessThan(data.high.last));
   });
+  ForecastResult project(List<Observation> points, {int months = 12}) =>
+      calculateForecast((
+        history: points,
+        months: months,
+        scheduled: [],
+        inactive: {},
+        flows: [],
+      ))!;
+  test('irregular dates use elapsed time for slope, damping and recovery', () {
+    final result = project([
+      for (final day in [0, 2, 3, 6, 10, 13, 19])
+        (day: day, value: 100.0 + day * 2),
+    ]);
+    final days = result.dates.last - 19;
+    expect(result.paths[5].last, closeTo(138 + days * 2, 1e-8));
+    final fade = math.pow(.5, days / 90);
+    expect(
+      result.paths[6].last,
+      closeTo(138 + 2 * (1 - fade) / (1 - math.pow(.5, 1 / 90)), 1e-8),
+    );
+    expect(result.paths[7].last, closeTo(112 + 26 * fade, 1e-8));
+    expect(result.paths[compoundModel], isEmpty);
+    expect(result.paths[seasonalModel], isEmpty);
+    for (final path in result.paths.where((p) => p.isNotEmpty)) {
+      expect(path.first, 138);
+      expect(path.length, result.dates.length);
+    }
+  });
+  test('compound growth needs positive history, sufficient span and count', () {
+    final points = [...history(11), (day: 365, value: 110.0)];
+    expect(project(points.sublist(1)).paths[compoundModel], isEmpty);
+    expect(
+      project([...history(11), (day: 364, value: 110.0)]).paths[compoundModel],
+      isEmpty,
+    );
+    expect(
+      project([...points, (day: 8, value: 0.0)]).paths[compoundModel],
+      isEmpty,
+    );
+    expect(project(points).paths[compoundModel].last, closeTo(121, 1e-8));
+    expect(
+      project([
+        ...history(11),
+        (day: 365, value: 1e300),
+      ], months: 60).paths[compoundModel],
+      isEmpty,
+    );
+  });
+  test('annual pattern uses 13 completed months, including leap day, and actual month lengths', () {
+    final closes = [
+      for (int i = 0; i < 13; i++)
+        (
+          day: forecastDay(DateTime.utc(2023, i + 2, 0)),
+          value: i == 1 ? 150.0 : 100.0,
+        ),
+    ];
+    final origin = (day: forecastDay(DateTime.utc(2024, 2, 15)), value: 400.0);
+    final points = [...closes, origin];
+    final result = project(points, months: 3);
+    final path = result.paths[seasonalModel];
+    expect(path.first, 400);
+    expect(path.last, closeTo(400 + 50 * 14 / 29 - 50, 1e-7));
+    expect(project([...points]..removeAt(5)).paths[seasonalModel], isEmpty);
+    expect(
+      project([
+        ...points,
+        (day: origin.day - 1, value: 900.0),
+      ], months: 3).paths[seasonalModel],
+      path,
+    );
+  });
+  test(
+    'extra models use only observations available at each backtest origin',
+    () {
+      final old = project(history(510));
+      final longer = project([...history(510), (day: 511, value: -35.0)]);
+      for (final model in [compoundModel, seasonalModel]) {
+        expect(old.trials.first.predictions[model], isNull);
+        expect(old.trials.last.predictions[model], isNotNull);
+        expect(forecastError(old.trials, model), isNotNull);
+        for (final trial in old.trials) {
+          expect(
+            longer.trials
+                .firstWhere((x) => x.day == trial.day)
+                .predictions[model],
+            trial.predictions[model],
+          );
+        }
+      }
+      expect(longer.paths[compoundModel], isEmpty);
+    },
+  );
 }

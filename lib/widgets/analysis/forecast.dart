@@ -203,13 +203,9 @@ class _ForecastPage extends StatefulWidget {
 
 class _ForecastState extends State<_ForecastPage> {
   static const terms = [3, 6, 12, 36, 60];
-  static const keys = [
-    'forecastSmart',
-    'forecastStable',
-    'forecastRecent',
-    'forecastCash',
-    'forecastSimulation',
-  ];
+  static const keys = forecastKeys;
+  // Restrict simultaneous curves to keep the legend readable on phones.
+  static const comparisonLimit = 5;
   final selected = <int>{0, 1, 2};
   int model = 0, mode = 0, months = 12, back = 6;
   int? focus;
@@ -228,6 +224,11 @@ class _ForecastState extends State<_ForecastPage> {
     AppColors.warningText,
     AppColors.isDark ? const Color(0xff36d4bb) : const Color(0xff008675),
     AppColors.isDark ? const Color(0xffff86be) : const Color(0xffca3374),
+    AppColors.isDark ? const Color(0xffa9cc62) : const Color(0xff58770b),
+    AppColors.isDark ? const Color(0xffe89c75) : const Color(0xffae4920),
+    AppColors.isDark ? const Color(0xff8fd9ff) : const Color(0xff18768b),
+    AppColors.isDark ? const Color(0xffee9eff) : const Color(0xff994294),
+    AppColors.isDark ? const Color(0xff99adff) : const Color(0xff43499d),
   ][i];
   _ForecastRead? current;
   int generation = 0, requestedMonths = 12;
@@ -268,10 +269,11 @@ class _ForecastState extends State<_ForecastPage> {
               current = read;
               months = term;
               focus = null;
-              if (read.data?.paths[cashModel].isEmpty ?? false) {
-                selected.remove(cashModel);
-                if (selected.length < 2) {
-                  selected.add(selected.contains(0) ? 1 : 0);
+              final data = read.data;
+              if (data != null) {
+                selected.removeWhere((i) => data.paths[i].isEmpty);
+                for (int i = 0; selected.length < 2 && i < keys.length; i++) {
+                  if (data.paths[i].isNotEmpty) selected.add(i);
                 }
               }
             });
@@ -441,7 +443,7 @@ class _ForecastState extends State<_ForecastPage> {
   Widget modelMenu() => AppPopupMenuButton<int>(
     constraints: const BoxConstraints(minWidth: 125, maxWidth: 360),
     itemBuilder: (_) => [
-      for (int i = 0; i < 5; i++)
+      for (int i = 0; i < keys.length; i++)
         PopupMenuItem(
           value: i,
           child: AppMenuSelection(
@@ -477,7 +479,7 @@ class _ForecastState extends State<_ForecastPage> {
     final pairs = test
         ? [
             (t('forecastActual'), money(trials.last.actual)),
-            (name(model), money(trials.last.predictions[model])),
+            (name(model), money(trials.last.predictions[model]!)),
           ]
         : compare
         ? [
@@ -535,12 +537,9 @@ class _ForecastState extends State<_ForecastPage> {
   Widget requirements(_ForecastRead read, List<Trial> trials) {
     final data = read.data;
     final checkingTrials = test && data != null;
-    final hasCash = checkingTrials
-        ? trials.any((trial) => trial.hasCash)
-        : data?.paths[cashModel].isNotEmpty ?? false;
-    final sampleCount = model == cashModel
-        ? trials.where((trial) => trial.hasCash).length
-        : trials.length;
+    final sampleCount = trials
+        .where((trial) => trial.predictions[model] != null)
+        .length;
     return column([
       owner._panel(
         column([
@@ -574,15 +573,13 @@ class _ForecastState extends State<_ForecastPage> {
               children: [
                 _condition(
                   name(i),
-                  i == cashModel
-                      ? hasCash
-                      : checkingTrials
-                      ? trials.isNotEmpty
-                      : data != null,
+                  checkingTrials
+                      ? trials.any((t) => t.predictions[i] != null)
+                      : data?.paths[i].isNotEmpty ?? false,
                 ),
                 Text(t('${keys[i]}Hint'), style: TextStyles.body13Grey),
-                if (i == cashModel)
-                  Text(t('forecastCashMin'), style: TextStyles.body13Grey),
+                if (i == cashModel || i == compoundModel || i == seasonalModel)
+                  Text(t('${keys[i]}Min'), style: TextStyles.body13Grey),
               ],
             ),
           ],
@@ -630,7 +627,7 @@ class _ForecastState extends State<_ForecastPage> {
               children: [
                 if (compare || test)
                   Text(
-                    compare ? '${selected.length} / 5' : 'MAPE',
+                    compare ? '${selected.length} / $comparisonLimit' : 'MAPE',
                     style: TextStyles.body13Grey,
                   ),
                 Icon(
@@ -643,19 +640,20 @@ class _ForecastState extends State<_ForecastPage> {
             ),
           ),
         ),
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < keys.length; i++)
           Builder(
             builder: (context) {
-              final missing =
-                  i == cashModel &&
-                  (test
-                      ? !trials.any((t) => t.hasCash)
-                      : data.paths[i].isEmpty);
+              final missing = test
+                  ? !trials.any((t) => t.predictions[i] != null)
+                  : data.paths[i].isEmpty;
               final active = compare ? selected.contains(i) : model == i;
+              final blocked =
+                  compare &&
+                  (missing || !active && selected.length >= comparisonLimit);
               return Semantics(
                 selected: active,
                 child: AppTapSurface(
-                  onTap: compare && missing
+                  onTap: blocked
                       ? null
                       : () {
                           if (compare && active && selected.length <= 2 ||
@@ -687,7 +685,7 @@ class _ForecastState extends State<_ForecastPage> {
                       children: [
                         Icon(
                           active ? Icons.check_circle : Icons.circle_outlined,
-                          color: color(i),
+                          color: blocked ? AppColors.textSecondary : color(i),
                           size: 18,
                         ),
                         const SizedBox(width: 8),
@@ -716,7 +714,11 @@ class _ForecastState extends State<_ForecastPage> {
                                 Text(
                                   test
                                       ? t('forecastBacktestMissing')
-                                      : t('forecastCashMissing'),
+                                      : t(
+                                          i == cashModel
+                                              ? 'forecastCashMissing'
+                                              : 'forecastUnmet',
+                                        ),
                                   textAlign: TextAlign.end,
                                   style: TextStyles.body13Grey,
                                 )
@@ -790,9 +792,9 @@ class _ForecastState extends State<_ForecastPage> {
       DateTime.utc(lastDay.year, lastDay.month, math.min(end.day, lastDay.day)),
     );
     final trials = data.trials.where((e) => e.day >= cutoff).toList();
-    final visibleTrials = model == cashModel
-        ? trials.where((t) => t.hasCash).toList()
-        : trials;
+    final visibleTrials = trials
+        .where((t) => t.predictions[model] != null)
+        .toList();
     final missing = test
         ? visibleTrials.isEmpty
         : !compare && data.paths[model].isEmpty;
@@ -819,7 +821,11 @@ class _ForecastState extends State<_ForecastPage> {
                   Text(
                     test
                         ? t('forecastBacktestMissing')
-                        : t('forecastCashMissing'),
+                        : t(
+                            model == cashModel
+                                ? 'forecastCashMissing'
+                                : 'forecastUnavailable',
+                          ),
                     textAlign: TextAlign.center,
                     style: TextStyles.body13Bold,
                   ),
@@ -829,9 +835,11 @@ class _ForecastState extends State<_ForecastPage> {
                       textAlign: TextAlign.center,
                       style: TextStyles.body13Grey,
                     ),
-                  if (!test && model == cashModel)
+                  if (model == cashModel ||
+                      model == compoundModel ||
+                      model == seasonalModel)
                     Text(
-                      t('forecastCashMin'),
+                      t('${keys[model]}Min'),
                       textAlign: TextAlign.center,
                       style: TextStyles.body13Grey,
                     ),
@@ -934,7 +942,7 @@ class _ForecastState extends State<_ForecastPage> {
     final lines = <List<double>>[
       for (final i in ids)
         test
-            ? [for (final p in trials) p.predictions[i]]
+            ? [for (final p in trials) p.predictions[i]!]
             : [for (final p in history) p.value, ...data.paths[i]],
       if (test) [for (final p in trials) p.actual],
     ];
@@ -944,12 +952,19 @@ class _ForecastState extends State<_ForecastPage> {
     ];
     final index = focus ?? dates.length - 1;
     final value = lines.first[index];
-    final simulation = !test && (compare ? ids.contains(4) : model != 3);
+    final simulation =
+        !test &&
+        (compare
+            ? ids.contains(simulationModel)
+            : model <= simulationModel && model != cashModel);
     final base = data.history.last.value;
     final diff = value - base;
     List<double> band(List<double> values) => [
       for (int i = 0; i < values.length; i++)
-        values[i] + (compare ? 0 : data.paths[model][i] - data.paths[4][i]),
+        values[i] +
+            (compare
+                ? 0
+                : data.paths[model][i] - data.paths[simulationModel][i]),
     ];
     final low = simulation ? band(data.low) : null,
         high = simulation ? band(data.high) : null;

@@ -983,6 +983,27 @@ const Map<String, String> stringsFr = {
   "analysisTitle": "Analyse",
   "analysisSubtitle": "Dividendes et titres en actions",
   "forecastMonthly": "Variation mensuelle estimée",
+  "forecastLinear": "Tendance linéaire",
+  "forecastLinearUse": "Épargne mensuelle stable",
+  "forecastLinearHint":
+      "Prolonge la pente des moindres carrés depuis le dernier solde.",
+  "forecastDamped": "Tendance amortie",
+  "forecastDampedUse": "Variation qui ralentit",
+  "forecastDampedHint":
+      "Divise la variation quotidienne par deux tous les 90 jours.",
+  "forecastReversion": "Retour à la médiane",
+  "forecastReversionUse": "Après un écart ponctuel",
+  "forecastReversionHint":
+      "Réduit de moitié l’écart à la médiane tous les 90 jours.",
+  "forecastCompound": "Croissance composée",
+  "forecastCompoundUse": "Peu de flux externes",
+  "forecastCompoundHint": "Taux géométrique entre les soldes initial et final, flux inclus. Ce taux ne mesure pas le rendement.",
+  "forecastCompoundMin":
+      "12 points minimum sur au moins 365 jours, tous positifs.",
+  "forecastSeasonal": "Saisonnalité annuelle",
+  "forecastSeasonalUse": "Primes ou frais de scolarité",
+  "forecastSeasonalHint": "Répartit la variation des soldes de fin de mois sur les jours du même mois.",
+  "forecastSeasonalMin": "Un point par mois sur les 13 derniers mois complets.",
   "forecastSmartUse": "En cas de doute sur le modèle",
   "forecastStableUse": "Épargne à long terme avec des écarts ponctuels",
   "forecastRecentUse": "Évolution récente des revenus ou dépenses",
