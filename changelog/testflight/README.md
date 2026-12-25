@@ -1,5 +1,7 @@
 # TestFlight 测试说明
 
+[3.4.0（119）](../../docs/release-checks/3.4.0-119-testflight.md) 支持利用已有记录预测资产、对比五种模型和回测历史误差。内测组可更新，公测等待 Apple Beta 审核。
+
 [3.3.1（118）](../../docs/release-checks/3.3.1-118-testflight.md) 持仓盈亏曲线支持含息切换，跨日保留上一交易日末点。内测组可更新，公测等待 Apple Beta 审核。
 
 [3.3.0（117）](../../docs/release-checks/3.3.0-117-testflight.md) 按账户查看含息盈亏和股息，修复手续费与排序按钮填充，移除股票列表盈亏排序。内测组可更新，公测组可更新。
