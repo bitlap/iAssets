@@ -48,7 +48,7 @@ Beta previews with sample data. Select an image to enlarge it.
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/en-light-analysis-annual.webp" width="220" alt="Compare income contributions">](docs/images/iphone-17-pro/en-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/en-light-analysis-forecast.webp" width="220" alt="Forecast your assets · Pro">](docs/images/iphone-17-pro/en-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/en-light-crypto.webp" width="220" alt="Read-only Binance balances">](docs/images/iphone-17-pro/en-light-crypto.webp) |
 
-[iPad screenshots](docs/images/ipad-air-13/en-light-analysis-annual.webp) · [More iPhone screenshots](docs/images/iphone-17-pro)
+[iPad screenshots](docs/images/ipad-air-13/en-light-analysis-forecast.webp) · [More iPhone screenshots](docs/images/iphone-17-pro)
 
 ### Android · Beta
 
@@ -60,7 +60,7 @@ Beta previews with sample data. Select an image to enlarge it.
 | --- | --- | --- |
 | [<img src="docs/images/android-beta/phone/en-light-analysis-annual.png" width="220" alt="Compare income contributions">](docs/images/android-beta/phone/en-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/en-light-analysis-forecast.png" width="220" alt="Forecast your assets · Pro">](docs/images/android-beta/phone/en-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/en-light-crypto.png" width="220" alt="Read-only Binance balances">](docs/images/android-beta/phone/en-light-crypto.png) |
 
-[Tablet screenshot](docs/images/android-beta/tablet/en-light-analysis-annual.png) · [More Android screenshots](docs/images/android-beta/phone)
+[Tablet screenshot](docs/images/android-beta/tablet/en-light-analysis-forecast.png) · [More Android screenshots](docs/images/android-beta/phone)
 
 ## Feedback and community
 

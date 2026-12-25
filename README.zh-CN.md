@@ -49,7 +49,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | --- | --- | --- |
 | [<img src="docs/images/iphone-17-pro/zh-light-analysis-annual.webp" width="220" alt="查看年度收入贡献">](docs/images/iphone-17-pro/zh-light-analysis-annual.webp) | [<img src="docs/images/iphone-17-pro/zh-light-analysis-forecast.webp" width="220" alt="预测资产变化 · Pro">](docs/images/iphone-17-pro/zh-light-analysis-forecast.webp) | [<img src="docs/images/iphone-17-pro/zh-light-crypto.webp" width="220" alt="只读查看币安资产">](docs/images/iphone-17-pro/zh-light-crypto.webp) |
 
-[iPad 展示图](docs/images/ipad-air-13/zh-light-analysis-annual.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
+[iPad 展示图](docs/images/ipad-air-13/zh-light-analysis-forecast.webp) · [更多 iPhone 截图](docs/images/iphone-17-pro)
 
 ### Android（测试版）
 
@@ -61,7 +61,7 @@ iAssets 是支持 iPhone、iPad 和 Android 手机／平板的开源资产管理
 | --- | --- | --- |
 | [<img src="docs/images/android-beta/phone/zh-light-analysis-annual.png" width="220" alt="查看年度收入贡献">](docs/images/android-beta/phone/zh-light-analysis-annual.png) | [<img src="docs/images/android-beta/phone/zh-light-analysis-forecast.png" width="220" alt="预测资产变化 · Pro">](docs/images/android-beta/phone/zh-light-analysis-forecast.png) | [<img src="docs/images/android-beta/phone/zh-light-crypto.png" width="220" alt="只读查看币安资产">](docs/images/android-beta/phone/zh-light-crypto.png) |
 
-[平板展示图](docs/images/android-beta/tablet/zh-light-analysis-annual.png) · [更多 Android 截图](docs/images/android-beta/phone)
+[平板展示图](docs/images/android-beta/tablet/zh-light-analysis-forecast.png) · [更多 Android 截图](docs/images/android-beta/phone)
 
 ## 反馈与交流
 
