@@ -979,6 +979,8 @@ const Map<String, String> stringsId = {
   "dashboardHeat": "Peta panas kepemilikan",
   "dashboardDailyHelp": "Hari dimulai pada tengah malam sesuai zona waktu perangkat. Perubahan sejak penilaian lengkap terakhir kemarin mencakup dana masuk dan keluar serta perubahan kurs. Hari untuk laba rugi saham dimulai pukul 09.00 waktu Timur AS.",
   "dashboardDaily": "Perubahan harian",
+  "dashboardDailyPercent": "Perubahan %",
+  "dashboardDailyFx": "Dampak kurs",
   "profitChartRateHelp": "Grafik laba rugi menggunakan kurs yang tercatat untuk setiap hari. Untuk hari ini atau jika kurs historis tidak tersedia, grafik menggunakan kurs terbaru yang tersedia.",
   "profitTrendHint": "Tren muncul setelah dua data tercatat",
   "dashboardHistory": "Tren muncul setelah data dua hari tersedia",

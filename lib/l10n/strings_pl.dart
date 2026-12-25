@@ -977,6 +977,8 @@ const Map<String, String> stringsPl = {
   "dashboardHeat": "Mapa pozycji",
   "dashboardDailyHelp": "Dzień zaczyna się o północy w lokalnej strefie czasowej urządzenia. Zmiana od ostatniej pełnej wyceny z wczoraj uwzględnia wpływy, wypływy i zmiany kursów walut. Dla zysków i strat na akcjach dzień zaczyna się o godz. 9:00 czasu wschodniego USA.",
   "dashboardDaily": "Zmiana dzienna",
+  "dashboardDailyPercent": "Zmiana w %",
+  "dashboardDailyFx": "Wpływ kursu walut",
   "profitChartRateHelp": "Wykres zysków i strat korzysta z kursu walutowego zapisanego dla każdego dnia. Dla dzisiejszej daty i dni bez zapisanego kursu stosuje ostatni dostępny kurs.",
   "profitTrendHint": "Trend pojawi się po dwóch pomiarach",
   "dashboardHistory": "Trend pojawi się po zebraniu danych z dwóch dni",

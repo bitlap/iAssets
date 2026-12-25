@@ -977,6 +977,8 @@ const Map<String, String> stringsMs = {
   "dashboardHeat": "Peta haba pegangan",
   "dashboardDailyHelp": "Hari bermula pada tengah malam mengikut zon waktu peranti. Perubahan sejak penilaian lengkap terakhir semalam termasuk aliran masuk dan keluar wang serta perubahan kadar pertukaran. Hari pengiraan untung rugi saham bermula pada pukul 9 pagi waktu Timur AS.",
   "dashboardDaily": "Perubahan harian",
+  "dashboardDailyPercent": "Perubahan %",
+  "dashboardDailyFx": "Kesan kadar tukaran",
   "profitChartRateHelp": "Carta untung rugi menggunakan kadar pertukaran yang direkodkan setiap hari. Untuk hari ini atau jika kadar lama tiada, kadar terkini yang tersedia digunakan.",
   "profitTrendHint": "Trend muncul selepas dua bacaan direkodkan",
   "dashboardHistory": "Trend muncul selepas dua hari data direkodkan",

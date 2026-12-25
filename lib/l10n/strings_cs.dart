@@ -982,6 +982,8 @@ const Map<String, String> stringsCs = {
   "dashboardHeat": "Mapa pozic",
   "dashboardDailyHelp": "Den začíná o půlnoci místního času zařízení. Změna oproti poslednímu úplnému ocenění ze včerejška zahrnuje příchozí a odchozí platby i změny kurzů. U zisku a ztráty z akcií den začíná v 9:00 východoamerického času.",
   "dashboardDaily": "Denní změna",
+  "dashboardDailyPercent": "Změna v %",
+  "dashboardDailyFx": "Vliv kurzu",
   "profitChartRateHelp": "Graf zisků a ztrát používá kurz zaznamenaný pro každý den. Pro dnešek a dny bez uloženého kurzu se použije poslední dostupný kurz.",
   "profitTrendHint": "Trend se zobrazí po dvou záznamech",
   "dashboardHistory": "Trend se zobrazí po dvou dnech záznamů",

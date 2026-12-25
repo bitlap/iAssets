@@ -1014,6 +1014,8 @@ const Map<String, String> stringsEn = {
   "dashboardHeat": "Holdings heatmap",
   "dashboardDailyHelp": "The day starts at midnight in your device’s local time zone. Compared with yesterday’s last complete valuation. Includes money moved in or out and exchange rate changes. The stock P&L day starts at 9:00 a.m. U.S. Eastern time.",
   "dashboardDaily": "Daily change",
+  "dashboardDailyPercent": "Change %",
+  "dashboardDailyFx": "FX impact",
   "profitChartRateHelp": "The P&L chart uses each day’s recorded exchange rate. For today or when a historical rate is missing, it uses the latest available rate.",
   "profitTrendHint": "Trend available after two data points",
   "dashboardHistory": "Trend available after two days of data",

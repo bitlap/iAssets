@@ -486,12 +486,16 @@ void main() {
         findsNothing,
       );
       expect(
-        find.descendant(of: sheet, matching: find.textContaining('%')),
-        findsNothing,
+        find.descendant(
+          of: sheet,
+          matching: find.text(L10n.t('dashboardDailyFx')),
+        ),
+        findsOneWidget,
       );
       hide.value = true;
       await tester.pumpAndSettle();
       expect(tester.widget<DetailListSheet>(sheet).itemCount, 0);
+      expect(find.text(L10n.t('dashboardDailyFx')), findsNothing);
       hide.value = false;
       await tester.pumpAndSettle();
       Navigator.pop(tester.element(sheet));

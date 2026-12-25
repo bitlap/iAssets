@@ -63,6 +63,7 @@ import '../dividend/dividend_announcement_sheet.dart';
 import '../dividend/dividend_announcement_fields.dart';
 import '../dividend/dividend_record_sheet.dart';
 import '../dividend/global_dividend_page.dart';
+import '../stock/holding_summary_row.dart';
 import '../stock/stock_detail_row.dart';
 import '../stock/stock_entry_header.dart';
 import '../stock/stock_card_identity.dart';

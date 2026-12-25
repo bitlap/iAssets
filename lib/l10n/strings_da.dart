@@ -980,6 +980,8 @@ const Map<String, String> stringsDa = {
   "dashboardHeat": "Varmekort over beholdninger",
   "dashboardDailyHelp": "Dagen starter ved midnat i enhedens lokale tidszone. Ændringen siden gårsdagens sidste fulde værdiansættelse omfatter ind- og udbetalinger samt valutakursændringer. For aktiers gevinst og tab starter dagen kl. 9 amerikansk østkysttid.",
   "dashboardDaily": "Dagens ændring",
+  "dashboardDailyPercent": "Ændring i %",
+  "dashboardDailyFx": "Valutakurseffekt",
   "profitChartRateHelp": "Gevinst- og tabskurven bruger dagens registrerede valutakurs. For i dag og dage uden en gemt kurs bruges den senest tilgængelige kurs.",
   "profitTrendHint": "Tendensen vises efter to målinger",
   "dashboardHistory": "Tendensen vises efter to dages data",

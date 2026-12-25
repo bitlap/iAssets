@@ -986,6 +986,8 @@ const Map<String, String> stringsZhHant = {
   "dashboardDailyHelp":
       "依裝置本地日期統計，午夜換日。與昨天最後一次完整估值相比，包含資金進出和匯率變化。股票頁的今日損益以美東時間 09:00 換日。",
   "dashboardDaily": "今日漲跌",
+  "dashboardDailyPercent": "漲跌幅",
+  "dashboardDailyFx": "匯率漲跌",
   "profitChartRateHelp": "損益曲線優先使用記錄當天的匯率。當日或缺少歷史匯率時，按目前可用的匯率換算。",
   "profitTrendHint": "有兩筆記錄後顯示趨勢",
   "dashboardHistory": "記錄滿兩天後顯示趨勢",

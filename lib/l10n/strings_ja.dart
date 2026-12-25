@@ -959,6 +959,8 @@ const Map<String, String> stringsJa = {
   "dashboardHeat": "保有銘柄ヒートマップ",
   "dashboardDailyHelp": "端末の現地時間で午前0時に日付が切り替わります。昨日の最後の評価額（全資産分）と比較しています。入出金と為替レートの変動を含みます。株式の損益は米国東部時間の午前9時を日付の区切りとします。",
   "dashboardDaily": "前日比",
+  "dashboardDailyPercent": "騰落率",
+  "dashboardDailyFx": "為替影響",
   "profitChartRateHelp":
       "損益チャートには各日の記録時の為替レートを使用します。当日分や過去のレートがない場合は、利用可能な最新レートで換算します。",
   "profitTrendHint": "2件の記録で推移が表示されます",

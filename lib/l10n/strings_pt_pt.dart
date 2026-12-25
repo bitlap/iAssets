@@ -981,6 +981,8 @@ const Map<String, String> stringsPtPt = {
   "dashboardHeat": "Mapa de posições",
   "dashboardDailyHelp": "O dia começa à meia-noite no fuso horário do dispositivo. Variação desde a última avaliação completa de ontem. Inclui entradas e saídas de fundos e variações cambiais. Para os ganhos e perdas em ações, o dia começa às 9h, hora da costa leste dos EUA.",
   "dashboardDaily": "Variação diária",
+  "dashboardDailyPercent": "Variação %",
+  "dashboardDailyFx": "Efeito cambial",
   "profitChartRateHelp": "O gráfico de ganhos e perdas usa a taxa de câmbio registada em cada dia. Para hoje ou quando falta a taxa histórica, usa a última disponível.",
   "profitTrendHint": "A tendência aparece após dois registos",
   "dashboardHistory": "A tendência surge após dois dias de dados",

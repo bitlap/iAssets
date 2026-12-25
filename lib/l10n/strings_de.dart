@@ -980,6 +980,8 @@ const Map<String, String> stringsDe = {
   "dashboardHeat": "Positions-Heatmap",
   "dashboardDailyHelp": "Der Tag beginnt um Mitternacht in der lokalen Zeitzone des Geräts. Die Änderung seit der letzten vollständigen Bewertung gestern umfasst Ein- und Auszahlungen sowie Wechselkursänderungen. Für Aktiengewinne und -verluste beginnt der Tag um 9:00 Uhr US-Ostküstenzeit.",
   "dashboardDaily": "Tagesänderung",
+  "dashboardDailyPercent": "Änderung in %",
+  "dashboardDailyFx": "Wechselkurseffekt",
   "profitChartRateHelp": "Die Gewinn- und Verlustkurve verwendet den gespeicherten Tageskurs. Für heute und bei fehlenden historischen Kursen gilt der zuletzt verfügbare Wechselkurs.",
   "profitTrendHint": "Der Verlauf erscheint nach zwei Messwerten",
   "dashboardHistory": "Der Verlauf erscheint nach zwei Tagen mit Daten",

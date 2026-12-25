@@ -980,6 +980,8 @@ const Map<String, String> stringsSv = {
   "dashboardHeat": "Värmekarta för innehav",
   "dashboardDailyHelp": "Dygnet börjar vid midnatt i enhetens lokala tidszon. Förändringen sedan gårdagens sista fullständiga värdering inkluderar in- och utbetalningar samt ändrade valutakurser. För vinst och förlust på aktier börjar dygnet kl. 9.00 amerikansk östkusttid.",
   "dashboardDaily": "Dagens förändring",
+  "dashboardDailyPercent": "Förändring i %",
+  "dashboardDailyFx": "Valutakurseffekt",
   "profitChartRateHelp": "Vinst- och förlustdiagrammet använder den registrerade växelkursen för varje dag. För i dag och dagar utan sparad kurs används den senast tillgängliga kursen.",
   "profitTrendHint": "Trenden visas efter två mätningar",
   "dashboardHistory": "Trenden visas efter två dagars data",

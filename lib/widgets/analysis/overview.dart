@@ -631,7 +631,21 @@ class _DashboardState extends State<_Dashboard>
         valueListenable: PrivacyService.instance.hideAmounts,
         builder: (context, hidden, _) => DetailListSheet(
           title: t('dashboardDaily'),
-          header: null,
+          header: hidden || change == null
+              ? null
+              : HoldingSummaryRow(
+                  first: (t('activityChange'), signedMoney(change.total)),
+                  middle: (
+                    t('dashboardDailyPercent'),
+                    change.percent == null ? '—' : percent(change.percent!),
+                  ),
+                  last: (
+                    t('dashboardDailyFx'),
+                    change.exchangeRateChange == null
+                        ? '—'
+                        : signedMoney(change.exchangeRateChange!),
+                  ),
+                ),
           note: t('dashboardDailyHelp'),
           empty: EmptyStateWidget(
             icon: Icons.show_chart,
