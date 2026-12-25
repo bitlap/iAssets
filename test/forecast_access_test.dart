@@ -125,6 +125,25 @@ void main() {
         await tester.tap(compare);
         await tester.pumpAndSettle();
         expect(find.text('3 / 5'), findsOneWidget);
+        for (final model in [
+          'Smart',
+          'Stable',
+          'Recent',
+          'Cash',
+          'Simulation',
+        ]) {
+          expect(find.text(L10n.t('forecast${model}Use')), findsOneWidget);
+        }
+        final help = find.byKey(const ValueKey('forecastModelHelp'));
+        await tester.ensureVisible(help);
+        await tester.pumpAndSettle();
+        await tester.tap(help);
+        await tester.pumpAndSettle();
+        expect(find.text(L10n.t('forecastUnmet')), findsOneWidget);
+        expect(find.text(L10n.t('forecastMet')), findsNWidgets(6));
+        expect(find.text(L10n.t('forecastCashMin')), findsOneWidget);
+        await tester.tap(find.byIcon(Icons.close));
+        await tester.pumpAndSettle();
         load = () => pending.future;
         await tester.pumpWidget(host(2, sampling: true));
         expect(find.text('3 / 5'), findsOneWidget);

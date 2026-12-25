@@ -988,6 +988,13 @@ const Map<String, String> stringsEs = {
   "analysisTitle": "Análisis",
   "analysisSubtitle": "Dividendos y tenencias de acciones",
   "forecastMonthly": "Cambio mensual estimado",
+  "forecastSmartUse": "Si dudas qué modelo elegir",
+  "forecastStableUse": "Ahorro a largo plazo con cambios puntuales",
+  "forecastRecentUse": "Cambios recientes en ingresos o gastos",
+  "forecastCashUse": "Ahorro, intereses o dividendos periódicos",
+  "forecastSimulationUse": "Rango de posibles resultados",
+  "forecastMet": "Se cumple",
+  "forecastUnmet": "No se cumple",
   "forecastSmartHint": "Ponderación por errores anteriores",
   "forecastStableHint": "Pendiente mediana para reducir valores extremos",
   "forecastRecentHint":

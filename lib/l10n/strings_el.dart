@@ -987,6 +987,13 @@ const Map<String, String> stringsEl = {
   "analysisTitle": "Ανάλυση",
   "analysisSubtitle": "Μερίσματα και μετοχές",
   "forecastMonthly": "Εκτιμώμενη μηνιαία μεταβολή",
+  "forecastSmartUse": "Αν δεν ξέρετε ποιο μοντέλο να επιλέξετε",
+  "forecastStableUse": "Μακροχρόνια αποταμίευση με σπάνιες διακυμάνσεις",
+  "forecastRecentUse": "Πρόσφατες αλλαγές εσόδων ή εξόδων",
+  "forecastCashUse": "Τακτική αποταμίευση, τόκοι ή μερίσματα",
+  "forecastSimulationUse": "Εύρος πιθανών διακυμάνσεων",
+  "forecastMet": "Πληρούνται",
+  "forecastUnmet": "Δεν πληρούνται",
   "forecastSmartHint": "Στάθμιση βάσει παλιών σφαλμάτων",
   "forecastStableHint": "Η διάμεση κλίση μετριάζει ακραίες τιμές",
   "forecastRecentHint":

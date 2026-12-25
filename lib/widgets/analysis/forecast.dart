@@ -212,7 +212,6 @@ class _ForecastState extends State<_ForecastPage> {
   ];
   final selected = <int>{0, 1, 2};
   int model = 0, mode = 0, months = 12, back = 6;
-  bool showRequirements = false;
   int? focus;
   bool get test => mode == 2;
   bool get compare => mode == 1;
@@ -517,164 +516,246 @@ class _ForecastState extends State<_ForecastPage> {
     );
   }
 
-  Widget requirements(_ForecastRead read) => owner._panel(
-    column([
-      Text(
-        "${t('cryptoOverview')} → ${t('assetTotalAssets')}",
-        style: TextStyles.body13Bold,
-      ),
-      Text(t('forecastMin'), style: TextStyles.body13Grey),
-      Text(
-        t('forecastProgress')
-            .replaceAll('{count}', read.count.toString())
-            .replaceAll('{days}', read.span.toString())
-            .replaceAll('{currency}', owner.widget.currency),
-        style: TextStyles.body13Bold,
-      ),
-      if (read.skipped > 0)
-        Text(
-          t('forecastSkipped').replaceAll('{count}', read.skipped.toString()),
-          style: TextStyles.body13Grey,
+  Widget _condition(String title, bool met) => Row(
+    children: [
+      Expanded(flex: 2, child: Text(title, style: TextStyles.body13Bold)),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Text(
+          t(met ? 'forecastMet' : 'forecastUnmet'),
+          textAlign: TextAlign.end,
+          style: TextStyles.body13Bold.copyWith(
+            color: met ? AppColors.accent : AppColors.warningText,
+          ),
         ),
-      Text(
-        [for (int i = 0; i < keys.length; i++) name(i)].join(' · '),
-        style: TextStyles.caption,
       ),
-      Text(name(cashModel), style: TextStyles.body13Bold),
-      Text(t('forecastCashMin'), style: TextStyles.body13Grey),
-      Text(t('forecastBacktest'), style: TextStyles.body13Bold),
-      Text(t('forecastTestMin'), style: TextStyles.body13Grey),
-    ]),
+    ],
   );
 
-  Widget models(ForecastResult data, List<Trial> trials) => owner._panel(
-    column([
-      owner._heading(
-        test ? t('forecastError') : t('assetForecast'),
-        trailing: Text(
-          compare
-              ? '${selected.length} / 5'
-              : test
-              ? 'MAPE'
-              : 'Pro',
-          style: TextStyles.body13Grey,
-        ),
+  Widget requirements(_ForecastRead read, List<Trial> trials) {
+    final data = read.data;
+    final checkingTrials = test && data != null;
+    final hasCash = checkingTrials
+        ? trials.any((trial) => trial.hasCash)
+        : data?.paths[cashModel].isNotEmpty ?? false;
+    final sampleCount = model == cashModel
+        ? trials.where((trial) => trial.hasCash).length
+        : trials.length;
+    return column([
+      owner._panel(
+        column([
+          _condition(
+            "${t('cryptoOverview')} → ${t('assetTotalAssets')}",
+            data != null,
+          ),
+          Text(t('forecastMin'), style: TextStyles.body13Grey),
+          Text(
+            t('forecastProgress')
+                .replaceAll('{count}', read.count.toString())
+                .replaceAll('{days}', read.span.toString())
+                .replaceAll('{currency}', owner.widget.currency),
+            style: TextStyles.body13Bold,
+          ),
+          if (read.skipped > 0)
+            Text(
+              t('forecastSkipped')
+                  .replaceAll('{count}', read.skipped.toString()),
+              style: TextStyles.body13Grey,
+            ),
+        ]),
       ),
-      for (int i = 0; i < 5; i++)
-        Builder(
-          builder: (context) {
-            final missing =
-                i == cashModel &&
-                (test ? !trials.any((t) => t.hasCash) : data.paths[i].isEmpty);
-            final active = compare ? selected.contains(i) : model == i;
-            return Semantics(
-              selected: active,
-              child: AppTapSurface(
-                onTap: compare && missing
-                    ? null
-                    : () {
-                        if (compare && active && selected.length <= 2 ||
-                            !compare && active) {
-                          return;
-                        }
-                        change(() {
-                          if (compare) {
-                            if (active) {
-                              selected.remove(i);
-                            } else {
-                              selected.add(i);
-                            }
-                          } else {
-                            model = i;
+      owner._panel(
+        column([
+          for (int i = 0; i < keys.length; i++) ...[
+            if (i > 0) const AppDivider(height: 1),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 4,
+              children: [
+                _condition(
+                  name(i),
+                  i == cashModel
+                      ? hasCash
+                      : checkingTrials
+                      ? trials.isNotEmpty
+                      : data != null,
+                ),
+                Text(t('${keys[i]}Hint'), style: TextStyles.body13Grey),
+                if (i == cashModel)
+                  Text(t('forecastCashMin'), style: TextStyles.body13Grey),
+              ],
+            ),
+          ],
+        ]),
+      ),
+      owner._panel(
+        column([
+          _condition(
+            "${t('forecastBacktest')} · ${period(back)}",
+            sampleCount > 0,
+          ),
+          if (data != null)
+            Text(
+              '${name(model)} · n = $sampleCount',
+              style: TextStyles.body13Bold,
+            ),
+          Text(t('forecastTestMin'), style: TextStyles.body13Grey),
+        ]),
+      ),
+    ]);
+  }
+
+  Future<void> _help(_ForecastRead read, List<Trial> trials) =>
+      showAppBottomSheet<void>(
+        context: context,
+        builder: (context) => AppFormSheet(
+          title: t(test ? 'forecastBacktest' : 'assetForecast'),
+          onClose: () => Navigator.pop(context),
+          child: AppSheetBody(child: requirements(read, trials)),
+        ),
+      );
+
+  Widget models(_ForecastRead read, List<Trial> trials) {
+    final data = read.data!;
+    return owner._panel(
+      column([
+        owner._heading(
+          test ? t('forecastError') : t('assetForecast'),
+          trailing: AppTapSurface(
+            key: const ValueKey('forecastModelHelp'),
+            onTap: () => _help(read, trials),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 6,
+              children: [
+                if (compare || test)
+                  Text(
+                    compare ? '${selected.length} / 5' : 'MAPE',
+                    style: TextStyles.body13Grey,
+                  ),
+                Icon(
+                  Icons.info_outline,
+                  size: 20,
+                  color: AppColors.accent,
+                  semanticLabel: t('assetForecast'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        for (int i = 0; i < 5; i++)
+          Builder(
+            builder: (context) {
+              final missing =
+                  i == cashModel &&
+                  (test
+                      ? !trials.any((t) => t.hasCash)
+                      : data.paths[i].isEmpty);
+              final active = compare ? selected.contains(i) : model == i;
+              return Semantics(
+                selected: active,
+                child: AppTapSurface(
+                  onTap: compare && missing
+                      ? null
+                      : () {
+                          if (compare && active && selected.length <= 2 ||
+                              !compare && active) {
+                            return;
                           }
-                        });
-                      },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 10,
-                    horizontal: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: active ? color(i).withValues(alpha: .09) : null,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        active ? Icons.check_circle : Icons.circle_outlined,
-                        color: color(i),
-                        size: 18,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        flex: 3,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: 4,
-                          children: [
-                            Text(name(i), style: TextStyles.body13Bold),
-                            Text(
-                              missing
-                                  ? t(
-                                      test
-                                          ? 'forecastTestMin'
-                                          : 'forecastCashMin',
-                                    )
-                                  : t('${keys[i]}Hint'),
-                              style: TextStyles.caption,
-                            ),
-                          ],
+                          change(() {
+                            if (compare) {
+                              if (active) {
+                                selected.remove(i);
+                              } else {
+                                selected.add(i);
+                              }
+                            } else {
+                              model = i;
+                            }
+                          });
+                        },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 10,
+                      horizontal: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: active ? color(i).withValues(alpha: .09) : null,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          active ? Icons.check_circle : Icons.circle_outlined,
+                          color: color(i),
+                          size: 18,
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        flex: 2,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: 4,
-                          children: [
-                            if (missing)
+                        const SizedBox(width: 8),
+                        Expanded(
+                          flex: 3,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 4,
+                            children: [
+                              Text(name(i), style: TextStyles.body13Bold),
                               Text(
-                                test
-                                    ? t('forecastBacktestMissing')
-                                    : t('forecastCashMissing'),
-                                textAlign: TextAlign.end,
-                                style: TextStyles.body13Grey,
-                              )
-                            else
-                              SensitiveText(
-                                test
-                                    ? error(trials, i)
-                                    : money(data.paths[i].last),
-                                fitWidth: true,
-                                textAlign: TextAlign.end,
-                                style: TextStyles.bodyMedium.copyWith(
-                                  color: active
-                                      ? color(i)
-                                      : AppColors.textPrimary,
-                                ),
-                              ),
-                            if (!test && !missing)
-                              Text(
-                                percent(
-                                  data.history.last.value,
-                                  data.paths[i].last,
-                                ),
-                                textAlign: TextAlign.end,
+                                t('${keys[i]}Use'),
                                 style: TextStyles.caption,
                               ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 6),
+                        Expanded(
+                          flex: 2,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: 4,
+                            children: [
+                              if (missing)
+                                Text(
+                                  test
+                                      ? t('forecastBacktestMissing')
+                                      : t('forecastCashMissing'),
+                                  textAlign: TextAlign.end,
+                                  style: TextStyles.body13Grey,
+                                )
+                              else
+                                SensitiveText(
+                                  test
+                                      ? error(trials, i)
+                                      : money(data.paths[i].last),
+                                  fitWidth: true,
+                                  textAlign: TextAlign.end,
+                                  style: TextStyles.bodyMedium.copyWith(
+                                    color: active
+                                        ? color(i)
+                                        : AppColors.textPrimary,
+                                  ),
+                                ),
+                              if (!test && !missing)
+                                Text(
+                                  percent(
+                                    data.history.last.value,
+                                    data.paths[i].last,
+                                  ),
+                                  textAlign: TextAlign.end,
+                                  style: TextStyles.caption,
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
-        ),
-    ]),
-  );
+              );
+            },
+          ),
+      ]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final read = current;
@@ -697,7 +778,7 @@ class _ForecastState extends State<_ForecastPage> {
             constraints: const BoxConstraints(maxWidth: 550),
             child: column([
               columnCompact(t('forecastUnavailable')),
-              requirements(read),
+              requirements(read, const []),
             ]),
           ),
         ),
@@ -776,7 +857,7 @@ class _ForecastState extends State<_ForecastPage> {
               ),
             AppTapSurface(
               key: const ValueKey('forecastRequirements'),
-              onTap: () => setState(() => showRequirements = !showRequirements),
+              onTap: () => _help(read, trials),
               child: Row(
                 children: [
                   Expanded(
@@ -785,11 +866,7 @@ class _ForecastState extends State<_ForecastPage> {
                       style: TextStyles.body13Grey,
                     ),
                   ),
-                  Icon(
-                    showRequirements ? Icons.expand_less : Icons.info_outline,
-                    size: 18,
-                    color: AppColors.accent,
-                  ),
+                  Icon(Icons.info_outline, size: 18, color: AppColors.accent),
                 ],
               ),
             ),
@@ -812,13 +889,10 @@ class _ForecastState extends State<_ForecastPage> {
           slivers: pane([
             controls(),
             if (!wide) summary,
-            models(data, trials),
+            models(read, trials),
             if (!wide) basis,
-            if (!wide && showRequirements) requirements(read),
           ]),
-          details: wide
-              ? pane([summary, basis, if (showRequirements) requirements(read)])
-              : null,
+          details: wide ? pane([summary, basis]) : null,
         );
       },
     );

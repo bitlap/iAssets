@@ -104,7 +104,9 @@ void main() {
       await tester.tap(limits);
       await tester.pumpAndSettle();
       expect(find.text(L10n.t('forecastMin')), findsOneWidget);
-      await tester.tap(limits);
+      expect(find.text(L10n.t('forecastSmartHint')), findsOneWidget);
+      expect(find.text(L10n.t('forecastMet')), findsWidgets);
+      await tester.tap(find.byIcon(Icons.close));
       await tester.pumpAndSettle();
       final cash = find.text(L10n.t('forecastCash'));
       revealVertically(tester.element(cash), alignment: .5);

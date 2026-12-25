@@ -981,6 +981,13 @@ const Map<String, String> stringsRo = {
   "analysisTitle": "Analiza",
   "analysisSubtitle": "Dividende și acțiuni",
   "forecastMonthly": "Variație lunară estimată",
+  "forecastSmartUse": "Când nu știi ce model să alegi",
+  "forecastStableUse": "Economii pe termen lung cu variații ocazionale",
+  "forecastRecentUse": "Schimbări recente de venituri sau cheltuieli",
+  "forecastCashUse": "Economii, dobânzi sau dividende regulate",
+  "forecastSimulationUse": "Interval de rezultate posibile",
+  "forecastMet": "Îndeplinit",
+  "forecastUnmet": "Neîndeplinit",
   "forecastSmartHint": "Ponderat după erorile trecute",
   "forecastStableHint": "Panta mediană limitează valorile extreme",
   "forecastRecentHint":
