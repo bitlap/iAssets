@@ -184,7 +184,7 @@ void main() {
           .toIso8601String();
       await open(tester);
       final upgrade = find.text(L10n.t('proUpgradeLifetime'));
-      await tester.scrollUntilVisible(upgrade, 250);
+      await tester.scrollUntilVisible(upgrade.hitTestable(), 250);
       await tester.tap(upgrade);
       await tester.pumpAndSettle();
       await tester.tap(purchaseButton);

@@ -1,0 +1,6 @@
+• Asset forecast · Pro — Estimate total assets 3 months to 5 years ahead using your existing history. No extra input needed.
+• Compare five models and measure forecast errors against past balances. Requires 7 snapshots spanning at least 14 days.
+
+Update all devices before syncing. Backups with trading account data use format 4, which older versions cannot import. Device upgrades, iCloud sync and purchase restoration need testing. The TestFlight sandbox cannot verify production legacy eligibility.
+
+https://github.com/bitlap/iAssets/issues

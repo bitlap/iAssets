@@ -1,0 +1,6 @@
+• Varallisuusennuste · Pro — Arvioi varallisuutesi 3 kuukaudesta 5 vuoteen historian avulla ilman lisätietoja.
+• Vertaa viittä mallia ja tarkista virheet aiemmista saldoista. Tarvitaan 7 kirjausta vähintään 14 päivän ajalta.
+
+Päivitä kaikki laitteet ennen synkronointia. Vanhat versiot eivät tuo tilitietoja sisältäviä varmuuskopioita muodossa 4. Testaa päivitys, iCloud ja ostojen palautus laitteella. TestFlight ei voi vahvistaa tuotantoversion vanhojen käyttäjien oikeuksia.
+
+https://github.com/bitlap/iAssets/issues

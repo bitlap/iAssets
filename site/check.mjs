@@ -103,13 +103,13 @@ async function checkPreviewPreferences() {
       await page.locator('nav a[lang="en"]').click();
       await page.waitForFunction(() => document.querySelector('[data-device=ipad]').getAttribute('aria-selected') === 'true');
       assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
-      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('ipad-en-light-analysis-annual.webp'));
+      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('ipad-en-light-analysis-forecast.webp'));
       await selectPreview(page, 'androidtablet');
       await page.locator('[data-platform=ios]').click();
       assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
       await page.locator('[data-platform=android]').click();
       assert.equal(await page.locator('[data-device=androidtablet]').getAttribute('aria-selected'), 'true');
-      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('android-tablet-en-light-analysis-annual.png'));
+      assert.ok((await page.locator('.art img').last().getAttribute('src')).includes('android-tablet-en-light-analysis-forecast.png'));
     } else {
       await selectPreview(page, 'androidtablet');
       assert.equal(await page.locator('[data-device=androidtablet]').getAttribute('aria-selected'), 'true');
@@ -158,7 +158,7 @@ try {
     assert.equal(await page.locator('input,form').count(), 0);
     assert.equal(await page.locator('script').count(), 2);
     const sections = page.locator('summary');
-    const scenes = ['stocks','analysis-annual','analysis-holdings','analysis-calendar','assets','currency','reminders','crypto'];
+    const scenes = ['stocks','analysis-annual','analysis-forecast','analysis-calendar','assets','currency','reminders','crypto'];
     const prefix = {en:'en','zh-Hans':'zh','zh-Hant':'zh-hant'}[code];
     const platformGroups = page.locator('.closing-platform');
     assert.equal(await platformGroups.count(), 2);
@@ -169,11 +169,11 @@ try {
     await page.locator('.ipad-feature-link').click();
     assert.equal(await page.locator('[data-device=ipad]').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('.art img').last().getAttribute('src'),
-      `${lang ? '../' : './'}media/ipad-${prefix}-light-analysis-annual.webp`);
+      `${lang ? '../' : './'}media/ipad-${prefix}-light-analysis-forecast.webp`);
     await selectPreview(page, 'ios');
     assert.equal(await sections.count(), scenes.length);
     await selectPreview(page, 'ios');
-    assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-analysis-annual.webp');
+    assert.equal(await page.locator('.art img').last().evaluate(img => img.src), origin + 'media/' + prefix + '-light-analysis-forecast.webp');
     assert.equal(await page.locator('.workflow-card').count(), 3);
     assert.ok((await page.locator('.preview-note').innerText()).trim());
     for (const [width, height, colorScheme] of layouts) {

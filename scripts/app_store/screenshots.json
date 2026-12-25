@@ -6,7 +6,7 @@
     "analysis-annual",
     "currency",
     "reminders",
-    "analysis-holdings",
+    "analysis-forecast",
     "crypto"
   ],
   "languages": {
@@ -55,12 +55,12 @@
           ],
           "caption": "可为每笔存款单独设置提醒"
         },
-        "analysis-holdings": {
+        "analysis-forecast": {
           "title": [
-            "持仓集中度",
-            "一目了然"
+            "用已有记录",
+            "预测资产变化"
           ],
-          "caption": "查看每只股票和各个市场的持仓占比"
+          "caption": "五种模型可对比，历史误差可回测 · Pro"
         },
         "crypto": {
           "title": [
@@ -116,12 +116,12 @@
           ],
           "caption": "可為每筆存款個別設定提醒"
         },
-        "analysis-holdings": {
+        "analysis-forecast": {
           "title": [
-            "持倉集中度",
-            "一目瞭然"
+            "用既有紀錄",
+            "預測資產變化"
           ],
-          "caption": "查看每檔股票和各市場的持倉占比"
+          "caption": "比較五種模型，回測歷史誤差 · Pro"
         },
         "crypto": {
           "title": [
@@ -177,12 +177,12 @@
           ],
           "caption": "Set an alert for each term deposit."
         },
-        "analysis-holdings": {
+        "analysis-forecast": {
           "title": [
-            "See your largest",
-            "holdings"
+            "Forecast your",
+            "assets"
           ],
-          "caption": "See how much you hold by stock and market."
+          "caption": "Compare five models and backtest estimates with Pro."
         },
         "crypto": {
           "title": [

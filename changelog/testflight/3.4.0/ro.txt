@@ -1,0 +1,6 @@
+• Prognoza activelor · Pro — Estimează activele de la 3 luni la 5 ani din istoricul existent, fără date noi.
+• Compară cinci modele și verifică erorile față de soldurile trecute. Sunt necesare 7 înregistrări pe cel puțin 14 zile.
+
+Actualizează toate dispozitivele înainte de sincronizare. Versiunile vechi nu importă copii de siguranță în formatul 4 cu datele conturilor. Testează actualizarea, iCloud și restaurarea cumpărăturilor pe dispozitiv. TestFlight nu poate verifica eligibilitatea utilizatorilor vechi în producție.
+
+https://github.com/bitlap/iAssets/issues

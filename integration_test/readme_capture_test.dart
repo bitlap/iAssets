@@ -310,7 +310,7 @@ void main() {
             for (final (label, scene) in [
               ('analysisCalendar', 'analysis-calendar'),
               ('analysisAnnual', 'analysis-annual'),
-              ('analysisHoldings', 'analysis-holdings'),
+              ('assetForecast', 'analysis-forecast'),
               if (review) ('dividendOverviewTitle', 'analysis-dividends'),
             ]) {
               final filter = find.widgetWithText(AnalysisTab, L10n.t(label));
@@ -340,6 +340,14 @@ void main() {
                 isTrue,
                 reason: scene,
               );
+              if (scene == 'analysis-forecast') {
+                final ready = find.text(L10n.t('forecastCompare'));
+                for (int i = 0; i < 100 && ready.evaluate().isEmpty; i++) {
+                  await tester.pump(const Duration(milliseconds: 100));
+                }
+                expect(ready, findsOneWidget);
+                await tester.pumpAndSettle();
+              }
               final scrolls = tester.stateList<ScrollableState>(
                 find.descendant(
                   of: find.byType(AnalysisPage),

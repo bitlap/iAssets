@@ -1,0 +1,219 @@
+import 'dart:math' as math;
+
+/// Local calendar days, independent of daylight saving transitions.
+int forecastDay(DateTime d) =>
+    DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/
+    Duration.millisecondsPerDay;
+DateTime forecastDate(int day) => DateTime.fromMillisecondsSinceEpoch(
+  day * Duration.millisecondsPerDay,
+  isUtc: true,
+);
+
+typedef Observation = ({int day, double value});
+typedef CashEvent = ({int day, double value, String stream});
+typedef ForecastInput = ({
+  List<Observation> history,
+  List<CashEvent> flows,
+  int months,
+});
+typedef Trial = ({int day, double actual, List<double> predictions});
+typedef ForecastResult = ({
+  List<Observation> history,
+  List<Trial> trials,
+  List<int> dates,
+  List<List<double>> paths,
+  List<double> low,
+  List<double> high,
+});
+
+double _median(List<double> v) {
+  if (v.isEmpty) return 0;
+  v.sort();
+  return v[v.length ~/ 2] / 2 + v[(v.length - 1) ~/ 2] / 2;
+}
+
+/// Mean absolute percentage error. Zero actuals remain visible on the
+/// chart but have no defined percentage.
+double? forecastError(List<Trial> trials, int model) {
+  final errors = [
+    for (final t in trials)
+      if (t.actual != 0)
+        (t.predictions[model] - t.actual).abs() / t.actual.abs(),
+  ];
+  return errors.isEmpty ? null : errors.reduce((a, b) => a + b) / errors.length;
+}
+
+/// Accept repeated flows only. The series for each account and direction
+/// is separate. Transfers and portfolio appreciation are not contributions.
+double _cashRate(List<CashEvent> events, int end) {
+  final groups = <String, List<CashEvent>>{};
+  for (final e in events) {
+    if (e.day <= end && e.day > end - 730 && e.value.isFinite) {
+      (groups[e.stream] ??= []).add(e);
+    }
+  }
+  double rate = 0;
+  for (final list in groups.values) {
+    list.sort((a, b) => a.day.compareTo(b.day));
+    if (list.length < 2) continue;
+    final gaps = [
+      for (int i = 1; i < list.length; i++)
+        (list[i].day - list[i - 1].day).toDouble(),
+    ];
+    final period = _median(gaps);
+    if (period < 5 ||
+        end - list.last.day > period * 1.5 ||
+        gaps.where((g) => (g - period).abs() <= period * .25).length <
+            gaps.length * .7) {
+      continue;
+    }
+    rate += _median(list.map((e) => e.value).toList()) / period;
+  }
+  return rate;
+}
+
+class _Fit {
+  final double base, stable, recent, cash;
+  final List<double> residuals;
+  final int seed;
+  _Fit(
+    this.base,
+    this.stable,
+    this.recent,
+    this.cash,
+    this.residuals,
+    this.seed,
+  );
+  factory _Fit.train(List<Observation> data, List<CashEvent> flows) {
+    final last = data.last;
+    final window = data.where((x) => x.day >= last.day - 365).toList();
+    final p = window.length >= 7 ? window : data.sublist(data.length - 7);
+    // Bound the cost of Theil–Sen for long histories.
+    final sample = p.length <= 60
+        ? p
+        : [for (int i = 0; i < 60; i++) p[(i * (p.length - 1) / 59).round()]];
+    final stable = _median([
+      for (int i = 1; i < sample.length; i++)
+        for (int j = 0; j < i; j++)
+          (sample[i].value - sample[j].value) / (sample[i].day - sample[j].day),
+    ]);
+    double weighted = 0, weights = 0;
+    final noise = <double>[];
+    for (int i = 1; i < p.length; i++) {
+      final gap = p[i].day - p[i - 1].day;
+      final change = p[i].value - p[i - 1].value;
+      final w = math.pow(.5, (last.day - p[i].day) / 30).toDouble();
+      weighted += change * w;
+      weights += gap * w;
+      noise.add((change - stable * gap) / math.sqrt(gap));
+    }
+    final center = _median([...noise]);
+    return _Fit(
+      last.value,
+      stable,
+      weighted / weights,
+      _cashRate(flows, last.day),
+      [for (final n in noise) n - center],
+      last.day,
+    );
+  }
+  // Fixed seed and independent paths ensure reproducible quantiles.
+  List<List<double>> simulate(List<int> horizons) {
+    final random = math.Random(seed);
+    final paths = List.filled(201, base);
+    int elapsed = 0;
+    final result = <List<double>>[];
+    for (final h in horizons) {
+      while (elapsed < h) {
+        for (int i = 0; i < paths.length; i++) {
+          paths[i] += stable + residuals[random.nextInt(residuals.length)];
+        }
+        elapsed++;
+      }
+      final sorted = [...paths]..sort();
+      result.add([sorted[20], sorted[100], sorted[180]]);
+    }
+    return result;
+  }
+
+  List<double> predict(int horizon, double simulated, List<Trial> completed) {
+    final values = [
+      for (final rate in [stable, recent, cash]) base + rate * horizon,
+      simulated,
+    ];
+    double sum = 0, weights = 0;
+    for (int i = 0; i < values.length; i++) {
+      final error = forecastError(completed, i + 1);
+      final w = error == null ? 1.0 : 1 / (.01 + error);
+      sum += values[i] * w;
+      weights += w;
+    }
+    return [sum / weights, ...values];
+  }
+}
+
+ForecastResult? calculateForecast(ForecastInput input) {
+  final byDay = {
+    for (final p in input.history)
+      if (p.value.isFinite) p.day: p,
+  };
+  final data = byDay.values.toList()..sort((a, b) => a.day.compareTo(b.day));
+  if (data.length < 7 || data.last.day - data.first.day < 14) return null;
+  final end = data.last.day;
+  final trials = <Trial>[];
+  // Evaluate only actual observed endpoints. Every fit (including ensemble
+  // weights) is frozen at the origin, with no interpolation across the split.
+  int previous = end - 731;
+  for (int i = 7; i < data.length; i++) {
+    final target = data[i];
+    if (target.day < previous + 7) continue;
+    int j = i - 1;
+    while (j >= 0 && data[j].day > target.day - 30) {
+      j--;
+    }
+    if (j < 6 ||
+        data[j].day - data.first.day < 14 ||
+        target.day - data[j].day > 33) {
+      continue;
+    }
+    final origin = data[j].day;
+    final fit = _Fit.train(data.sublist(0, j + 1), input.flows);
+    final h = target.day - origin;
+    final prediction = fit.predict(
+      h,
+      fit.simulate([h]).single[1],
+      trials.where((t) => t.day <= origin && t.day > origin - 365).toList(),
+    );
+    trials.add((
+      day: target.day,
+      actual: target.value,
+      predictions: prediction,
+    ));
+    previous = target.day;
+  }
+  final fit = _Fit.train(data, input.flows);
+  final date = forecastDate(end);
+  final last = DateTime.utc(date.year, date.month + input.months + 1, 0);
+  final horizon =
+      forecastDay(
+        DateTime.utc(last.year, last.month, math.min(date.day, last.day)),
+      ) -
+      end;
+  final offsets = [for (int i = 0; i <= 60; i++) (horizon * i / 60).round()];
+  final bands = fit.simulate(offsets);
+  final completed = trials.where((t) => t.day > end - 365).toList();
+  final rows = [
+    for (int i = 0; i < offsets.length; i++)
+      fit.predict(offsets[i], bands[i][1], completed),
+  ];
+  return (
+    history: data,
+    trials: trials,
+    dates: [for (final h in offsets) end + h],
+    paths: [
+      for (int i = 0; i < 5; i++) [for (final row in rows) row[i]],
+    ],
+    low: [for (final b in bands) b.first],
+    high: [for (final b in bands) b.last],
+  );
+}

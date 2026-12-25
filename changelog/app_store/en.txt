@@ -1,5 +1,8 @@
 iAssets: Stocks & Funds
 
+Asset forecast · Pro
+Estimate total assets 3 months to 5 years ahead using your existing history. No extra input needed. Compare five models and measure forecast errors against past balances. Estimates only. Past performance does not predict future results.
+
 What’s your portfolio worth today? How much income do you expect this month?
 
 Tap or drag along the overview chart to see total asset values by date. Switch currencies using the rates saved with each snapshot.

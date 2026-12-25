@@ -2,7 +2,7 @@ key	en	zh-Hans	zh-Hant
 title	iAssets — Stock portfolio, dividends and deposits	iAssets — 股票、股息与多币种资产管理	iAssets — 股票、股息與多幣別資產管理
 headline	All your assets.	资产一目了然，	資產一目瞭然，
 accent	One clear view.	收入心中有数。	收入心中有數。
-intro	Track stocks across accounts. Bring holdings, dividends and deposit interest into one view, in your preferred currency.	分账户记清股票持仓，将股息、定期与其他资产汇总成你熟悉的币种。	分帳戶記清股票持倉，將股息、定存與其他資產彙總為你熟悉的幣別。
+intro	Track balances and income across accounts. Explore five asset forecast models in the 3.4 Pro beta.	分账户看资产与收入。3.4 测试版新增 Pro 资产预测，用五种模型对比未来走势。	分帳戶看資產與收入。3.4 測試版新增 Pro 資產預測，用五種模型比較未來走勢。
 languages	Language	语言	語言
 platform	iOS · Android Beta	iOS · Android 内测版	iOS · Android 內測版
 download	Download on the App Store	在 App Store 下载	在 App Store 下載
@@ -20,8 +20,8 @@ analysis-calendar	Income calendar	收入日历	收入日曆
 analysis-calendar.info	Check dividend dates and deposit interest by month. Compare estimates with the amounts you record.	按月查看预计派息和定期利息，逐笔核对实际到账金额。	按月查看預計配息和定存利息，逐筆核對實際入帳金額。
 stocks	Stocks across accounts	多账户股票持仓	多帳戶股票持倉
 stocks.info	Keep trades, costs and dividends separate for the same stock in different accounts. Your history stays available after you sell.	同一只股票可在不同交易账户分别记录买卖、成本和股息，平仓后仍可查看历史。	同一檔股票可在不同交易帳戶分別記錄買賣、成本及股息，平倉後仍可查看歷史。
-analysis-holdings	Holdings analysis	持仓分析	持倉分析
-analysis-holdings.info	Review all holdings by market value and compare the share of each stock and market.	按市值从高到低查看全部持仓，比较每只股票和各个市场的占比。	依市值由高到低查看所有持倉，比較每檔股票與各市場的占比。
+analysis-forecast	Asset forecast · Pro	资产预测 · Pro	資產預測 · Pro
+analysis-forecast.info	Use your history to project balances from 3 months to 5 years ahead. Compare five models and backtest against actual balances. Available in the 3.4 beta.	用已有记录估算未来 3 个月至 5 年的资产变化。对比五种模型，用实际余额回测。限 3.4 测试版。	用既有紀錄估算未來 3 個月至 5 年的資產變化。比較五種模型，用實際餘額回測。限 3.4 測試版。
 analysis-annual	Annual income & monthly reviews	年度收入与月度复盘	年度收入與月度回顧
 analysis-annual.info	Compare each stock’s income share, year-over-year change and account totals. Select a month to review dividends and deposit interest; individual dividend receipts stay in dividend records.	按股票查看收入占比、同比和账户合计。点选月份复盘股息与定期利息，股息记录保留逐笔到账。	依股票查看收入佔比、年增率及帳戶合計。點選月份回顧股息與定存利息，股息記錄保留逐筆入帳。
 currency	Currency mix	币种分布	幣別分布

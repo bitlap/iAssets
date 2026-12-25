@@ -1,0 +1,6 @@
+• Projeção patrimonial · Pro — Estime seu patrimônio de 3 meses a 5 anos com o histórico, sem inserir mais dados.
+• Compare cinco modelos e verifique os erros com os saldos anteriores. São necessários 7 registros em pelo menos 14 dias.
+
+Atualize todos os dispositivos antes de sincronizar. Versões anteriores não importam backups com dados de contas no formato 4. Teste atualização, iCloud e restauração de compras em dispositivos reais. O TestFlight não valida direitos de usuários antigos em produção.
+
+https://github.com/bitlap/iAssets/issues

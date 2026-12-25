@@ -1,5 +1,8 @@
 iAssets: Varlık ve temettü
 
+Varlık tahmini · Pro
+Ek veri girmeden geçmiş kayıtlarla 3 ay ile 5 yıl arasındaki varlıklarınızı tahmin edin. Beş modeli karşılaştırın ve geçmiş bakiyelerle hataları ölçün. Yalnızca tahmindir. Geçmiş sonuçlar geleceği garanti etmez.
+
 Bu ay ne kadar temettü ve faiz bekliyorsunuz? Hisseleri, fonları, nakdi ve mevduatı seçtiğiniz para biriminde görün.
 
 Tarihe göre toplam varlık değerini görmek için genel bakış grafiğine dokunun veya parmağınızı üzerinde gezdirin. Para birimi değiştiğinde o gün kaydedilen kurlar kullanılır.

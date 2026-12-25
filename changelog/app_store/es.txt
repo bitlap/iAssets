@@ -1,5 +1,8 @@
 iAssets: Tu cartera
 
+Proyección patrimonial · Pro
+Estima tu patrimonio de 3 meses a 5 años usando tu historial sin añadir datos. Compara cinco modelos y comprueba sus errores con saldos anteriores. Solo estimaciones. Los resultados pasados no garantizan resultados futuros.
+
 ¿Cuánto esperas cobrar este mes en dividendos e intereses? Consulta acciones, fondos, efectivo y depósitos en tu moneda.
 
 Toca o desliza el dedo por la gráfica de resumen para ver el valor total de los activos por fecha. Al cambiar de moneda se usan los tipos de cambio guardados ese día.

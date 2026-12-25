@@ -1,3 +1,10 @@
+import '../pro/pro_page.dart';
+import '../common/app_action_button.dart';
+import '../common/app_tap_surface.dart';
+import '../common/app_sliding_tab_track.dart';
+import '../../services/pro_service.dart';
+import '../../services/icloud_storage.dart';
+import '../../utils/asset_forecast.dart';
 import '../common/data_load_status.dart';
 import '../asset/asset_style.dart';
 import '../../utils/dividend_groups.dart';
@@ -72,6 +79,7 @@ import '../../utils/asset_calculator.dart';
 
 part 'analysis_insights.dart';
 part 'overview.dart';
+part 'forecast.dart';
 
 typedef DashboardInput = ({
   Future<(List<AssetBase>, List<AssetCategory>, List<String>)> Function() load,
@@ -142,7 +150,7 @@ class AnalysisPageState extends State<AnalysisPage>
       DemoScope.read(context)?.dividendEstimatesRevision ??
       SettingsService.dividendEstimatesRevision;
   final _pages = PageController(keepPage: false);
-  int get _offset => widget.dashboard == null ? 0 : 1;
+  int get _offset => widget.dashboard == null ? 0 : 2;
   late int _visibleTab = -_offset;
   (List<AssetBase>, List<AssetCategory>, List<String>)? _balances;
   int _balanceRequest = 0;
@@ -621,7 +629,55 @@ class AnalysisPageState extends State<AnalysisPage>
             ),
       itemBuilder: (context, page) {
         final index = page - _offset;
-        if (index < 0) return _overview();
+        if (index == -2) return _overview();
+        if (index == -1) {
+          return ListenableBuilder(
+            listenable: ProService.instance,
+            builder: (context, _) {
+              final demo = widget.dashboard!.demo;
+              if (!demo && !ProService.instance.isPro) return _forecastGate();
+              return ValueListenableBuilder(
+                valueListenable: PrivacyService.instance.hideAmounts,
+                builder: (context, hidden, _) {
+                  if (hidden) {
+                    return Center(
+                      child: Text(
+                        L10n.t('widgetHidden'),
+                        style: TextStyles.body13Grey,
+                      ),
+                    );
+                  }
+                  if (_termError ||
+                      _stockRecordsFailed ||
+                      demo && _balanceError) {
+                    return Center(
+                      child: TextButton(
+                        onPressed: _refreshDashboard,
+                        child: Text(L10n.t('analysisUnavailable')),
+                      ),
+                    );
+                  }
+                  if (_termsLoading ||
+                      _stockRecordsLoading ||
+                      demo && _balances == null) {
+                    return _loadingContent();
+                  }
+                  return _ForecastPage(
+                    key: ValueKey((
+                      demo,
+                      widget.currency,
+                      widget.dashboard!.historyRevision,
+                      widget.dividends,
+                      _terms,
+                      _balances,
+                    )),
+                    owner: this,
+                  );
+                },
+              );
+            },
+          );
+        }
         final stockOnly = index == 1 || index == 3;
         final hasStockData = index == 1
             ? widget.stocks.any((stock) => stock.shares > 0)

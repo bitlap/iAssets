@@ -1,0 +1,6 @@
+• Tillgångsprognos · Pro — Uppskatta tillgångarna 3 månader till 5 år framåt med din historik utan extra inmatning.
+• Jämför fem modeller och kontrollera felen mot tidigare saldon. 7 värden över minst 14 dagar krävs.
+
+Uppdatera alla enheter före synkronisering. Äldre versioner kan inte importera säkerhetskopior i format 4 med kontouppgifter. Testa uppdatering, iCloud och återställning av köp på en enhet. TestFlight kan inte verifiera tidigare användares rättigheter i produktionsversionen.
+
+https://github.com/bitlap/iAssets/issues
